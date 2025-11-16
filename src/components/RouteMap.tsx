@@ -1,0 +1,108 @@
+/// <reference types="@types/google.maps" />
+import { useEffect, useRef, useState } from 'react';
+import { Card } from '@/components/ui/card';
+import { useGoogleMaps } from '@/hooks/useGoogleMaps';
+import { Skeleton } from '@/components/ui/skeleton';
+
+interface RouteMapProps {
+  origin?: { lat: number; lng: number };
+  destination?: { lat: number; lng: number };
+  waypoints?: { lat: number; lng: number }[];
+  onDistanceCalculated?: (distance: number, duration: number) => void;
+}
+
+export const RouteMap = ({ origin, destination, waypoints = [], onDistanceCalculated }: RouteMapProps) => {
+  const mapRef = useRef<HTMLDivElement>(null);
+  const mapInstanceRef = useRef<google.maps.Map | null>(null);
+  const directionsServiceRef = useRef<google.maps.DirectionsService | null>(null);
+  const directionsRendererRef = useRef<google.maps.DirectionsRenderer | null>(null);
+  const { loaded } = useGoogleMaps();
+  const [isCalculating, setIsCalculating] = useState(false);
+
+  useEffect(() => {
+    if (!loaded || !mapRef.current || mapInstanceRef.current) return;
+
+    mapInstanceRef.current = new google.maps.Map(mapRef.current, {
+      center: { lat: 13.0827, lng: 80.2707 }, // Chennai coordinates
+      zoom: 10,
+      styles: [
+        {
+          featureType: 'poi',
+          elementType: 'labels',
+          stylers: [{ visibility: 'off' }],
+        },
+      ],
+    });
+
+    directionsServiceRef.current = new google.maps.DirectionsService();
+    directionsRendererRef.current = new google.maps.DirectionsRenderer({
+      map: mapInstanceRef.current,
+      suppressMarkers: false,
+      polylineOptions: {
+        strokeColor: '#3b82f6',
+        strokeWeight: 5,
+      },
+    });
+  }, [loaded]);
+
+  useEffect(() => {
+    if (!loaded || !origin || !destination || !directionsServiceRef.current || !directionsRendererRef.current) {
+      return;
+    }
+
+    setIsCalculating(true);
+
+    const waypointsFormatted = waypoints.map(wp => ({
+      location: new google.maps.LatLng(wp.lat, wp.lng),
+      stopover: true,
+    }));
+
+    directionsServiceRef.current.route(
+      {
+        origin: new google.maps.LatLng(origin.lat, origin.lng),
+        destination: new google.maps.LatLng(destination.lat, destination.lng),
+        waypoints: waypointsFormatted,
+        travelMode: google.maps.TravelMode.DRIVING,
+      },
+      (result, status) => {
+        setIsCalculating(false);
+        if (status === google.maps.DirectionsStatus.OK && result) {
+          directionsRendererRef.current?.setDirections(result);
+
+          const route = result.routes[0];
+          let totalDistance = 0;
+          let totalDuration = 0;
+
+          route.legs.forEach((leg) => {
+            totalDistance += leg.distance?.value || 0;
+            totalDuration += leg.duration?.value || 0;
+          });
+
+          const distanceInKm = totalDistance / 1000;
+          const durationInMinutes = totalDuration / 60;
+
+          onDistanceCalculated?.(distanceInKm, durationInMinutes);
+        }
+      }
+    );
+  }, [loaded, origin, destination, waypoints, onDistanceCalculated]);
+
+  if (!loaded) {
+    return (
+      <Card className="w-full h-[400px] p-4">
+        <Skeleton className="w-full h-full" />
+      </Card>
+    );
+  }
+
+  return (
+    <Card className="w-full h-[400px] overflow-hidden relative">
+      {isCalculating && (
+        <div className="absolute inset-0 bg-background/50 z-10 flex items-center justify-center">
+          <div className="text-sm font-medium">Calculating route...</div>
+        </div>
+      )}
+      <div ref={mapRef} className="w-full h-full" />
+    </Card>
+  );
+};

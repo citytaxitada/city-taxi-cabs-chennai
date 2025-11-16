@@ -1,14 +1,18 @@
 import { useState } from "react";
-import { Calendar, Clock, MapPin, Search, Plus, X, Users, Baby, Luggage } from "lucide-react";
+import { Calendar, Clock, Search, Plus, Users, Baby, Luggage, MapPinned } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { LocationAutocomplete } from "@/components/LocationAutocomplete";
+import { RouteMap } from "@/components/RouteMap";
 
 interface Location {
   id: number;
   value: string;
+  placeId?: string;
+  coordinates?: { lat: number; lng: number };
 }
 
 const Hero = () => {
@@ -21,6 +25,9 @@ const Hero = () => {
   const [kids, setKids] = useState("0");
   const [bags23kg, setBags23kg] = useState("1");
   const [bags15kg, setBags15kg] = useState("0");
+  const [distance, setDistance] = useState<number>(0);
+  const [duration, setDuration] = useState<number>(0);
+  const [estimatedFare, setEstimatedFare] = useState<number>(0);
 
   const addPickupLocation = () => {
     if (pickupLocations.length < 3) {
@@ -46,13 +53,26 @@ const Hero = () => {
     }
   };
 
-  const updatePickupLocation = (id: number, value: string) => {
-    setPickupLocations(pickupLocations.map(loc => loc.id === id ? { ...loc, value } : loc));
+  const updatePickupLocation = (id: number, value: string, placeId?: string, coordinates?: { lat: number; lng: number }) => {
+    setPickupLocations(pickupLocations.map(loc => loc.id === id ? { ...loc, value, placeId, coordinates } : loc));
   };
 
-  const updateDropoffLocation = (id: number, value: string) => {
-    setDropoffLocations(dropoffLocations.map(loc => loc.id === id ? { ...loc, value } : loc));
+  const updateDropoffLocation = (id: number, value: string, placeId?: string, coordinates?: { lat: number; lng: number }) => {
+    setDropoffLocations(dropoffLocations.map(loc => loc.id === id ? { ...loc, value, placeId, coordinates } : loc));
   };
+
+  const handleDistanceCalculated = (distanceKm: number, durationMin: number) => {
+    setDistance(distanceKm);
+    setDuration(durationMin);
+    
+    // Base fare calculation: ₹12/km + base charge
+    const baseFare = distanceKm * 12 + 200;
+    setEstimatedFare(Math.round(baseFare));
+  };
+
+  const hasValidLocations = 
+    pickupLocations[0]?.coordinates && 
+    dropoffLocations[dropoffLocations.length - 1]?.coordinates;
 
   const handleSearch = () => {
     console.log("Searching...", { 
@@ -131,28 +151,14 @@ const Hero = () => {
                 )}
               </div>
               {pickupLocations.map((location, index) => (
-                <div key={location.id} className="relative flex gap-2">
-                  <div className="relative flex-1">
-                    <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground z-10" />
-                    <Input
-                      placeholder={`Pickup location ${index + 1}`}
-                      className="pl-10"
-                      value={location.value}
-                      onChange={(e) => updatePickupLocation(location.id, e.target.value)}
-                    />
-                  </div>
-                  {pickupLocations.length > 1 && (
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => removePickupLocation(location.id)}
-                      className="h-10 w-10"
-                    >
-                      <X className="h-4 w-4" />
-                    </Button>
-                  )}
-                </div>
+                <LocationAutocomplete
+                  key={location.id}
+                  value={location.value}
+                  onChange={(value, placeId, coordinates) => updatePickupLocation(location.id, value, placeId, coordinates)}
+                  onRemove={pickupLocations.length > 1 ? () => removePickupLocation(location.id) : undefined}
+                  placeholder={`Pickup location ${index + 1}`}
+                  showRemove={pickupLocations.length > 1}
+                />
               ))}
             </div>
             
@@ -174,28 +180,14 @@ const Hero = () => {
                 )}
               </div>
               {dropoffLocations.map((location, index) => (
-                <div key={location.id} className="relative flex gap-2">
-                  <div className="relative flex-1">
-                    <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground z-10" />
-                    <Input
-                      placeholder={`Drop-off location ${index + 1}`}
-                      className="pl-10"
-                      value={location.value}
-                      onChange={(e) => updateDropoffLocation(location.id, e.target.value)}
-                    />
-                  </div>
-                  {dropoffLocations.length > 1 && (
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => removeDropoffLocation(location.id)}
-                      className="h-10 w-10"
-                    >
-                      <X className="h-4 w-4" />
-                    </Button>
-                  )}
-                </div>
+                <LocationAutocomplete
+                  key={location.id}
+                  value={location.value}
+                  onChange={(value, placeId, coordinates) => updateDropoffLocation(location.id, value, placeId, coordinates)}
+                  onRemove={dropoffLocations.length > 1 ? () => removeDropoffLocation(location.id) : undefined}
+                  placeholder={`Drop-off location ${index + 1}`}
+                  showRemove={dropoffLocations.length > 1}
+                />
               ))}
             </div>
             
@@ -291,6 +283,38 @@ const Hero = () => {
             </div>
           </div>
           
+          {/* Map and Route Display */}
+          {hasValidLocations && (
+            <div className="mb-6 space-y-4">
+              <RouteMap
+                origin={pickupLocations[0].coordinates}
+                destination={dropoffLocations[dropoffLocations.length - 1].coordinates}
+                waypoints={[
+                  ...pickupLocations.slice(1).filter(l => l.coordinates).map(l => l.coordinates!),
+                  ...dropoffLocations.slice(0, -1).filter(l => l.coordinates).map(l => l.coordinates!),
+                ]}
+                onDistanceCalculated={handleDistanceCalculated}
+              />
+              
+              {distance > 0 && (
+                <div className="grid grid-cols-3 gap-4 p-4 bg-muted/50 rounded-lg">
+                  <div className="text-center">
+                    <div className="text-sm text-muted-foreground mb-1">Distance</div>
+                    <div className="text-lg font-bold">{distance.toFixed(1)} km</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-sm text-muted-foreground mb-1">Duration</div>
+                    <div className="text-lg font-bold">{Math.round(duration)} min</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-sm text-muted-foreground mb-1">Est. Fare</div>
+                    <div className="text-lg font-bold text-primary">₹{estimatedFare}</div>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
           <Button 
             className="w-full bg-gradient-to-r from-primary to-secondary hover:opacity-90 transition-opacity text-lg h-12"
             onClick={handleSearch}
