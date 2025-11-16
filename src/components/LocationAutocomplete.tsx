@@ -1,0 +1,86 @@
+/// <reference types="@types/google.maps" />
+import { useEffect, useRef, useState } from 'react';
+import { MapPin, X } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { useGoogleMaps } from '@/hooks/useGoogleMaps';
+
+interface LocationAutocompleteProps {
+  value: string;
+  onChange: (value: string, placeId?: string, coordinates?: { lat: number; lng: number }) => void;
+  onRemove?: () => void;
+  placeholder: string;
+  showRemove?: boolean;
+}
+
+export const LocationAutocomplete = ({
+  value,
+  onChange,
+  onRemove,
+  placeholder,
+  showRemove = false,
+}: LocationAutocompleteProps) => {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const autocompleteRef = useRef<google.maps.places.Autocomplete | null>(null);
+  const { loaded } = useGoogleMaps();
+  const [inputValue, setInputValue] = useState(value);
+
+  useEffect(() => {
+    setInputValue(value);
+  }, [value]);
+
+  useEffect(() => {
+    if (!loaded || !inputRef.current || autocompleteRef.current) return;
+
+    const autocomplete = new google.maps.places.Autocomplete(inputRef.current, {
+      componentRestrictions: { country: 'in' },
+      fields: ['place_id', 'formatted_address', 'geometry'],
+    });
+
+    autocomplete.addListener('place_changed', () => {
+      const place = autocomplete.getPlace();
+      if (place.formatted_address && place.place_id) {
+        const lat = place.geometry?.location?.lat();
+        const lng = place.geometry?.location?.lng();
+        const coords = lat && lng ? { lat, lng } : undefined;
+        
+        setInputValue(place.formatted_address);
+        onChange(place.formatted_address, place.place_id, coords);
+      }
+    });
+
+    autocompleteRef.current = autocomplete;
+  }, [loaded, onChange]);
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const newValue = e.target.value;
+    setInputValue(newValue);
+    onChange(newValue);
+  };
+
+  return (
+    <div className="relative flex gap-2">
+      <div className="relative flex-1">
+        <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground z-10" />
+        <Input
+          ref={inputRef}
+          placeholder={placeholder}
+          className="pl-10"
+          value={inputValue}
+          onChange={handleInputChange}
+        />
+      </div>
+      {showRemove && (
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          onClick={onRemove}
+          className="h-10 w-10"
+        >
+          <X className="h-4 w-4" />
+        </Button>
+      )}
+    </div>
+  );
+};
