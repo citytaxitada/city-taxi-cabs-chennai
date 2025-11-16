@@ -7,6 +7,7 @@ import FAQ from "@/components/FAQ";
 import Footer from "@/components/Footer";
 import FloatingButtons from "@/components/FloatingButtons";
 import Chatbot from "@/components/Chatbot";
+import CookieConsent from "@/components/CookieConsent";
 
 const Index = () => {
   const organizationSchema = {
@@ -142,28 +143,6 @@ const Index = () => {
     ]
   };
 
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "How do I book a cab with City Cabs Outstation?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "You can book a cab by calling +91 84282 97982, through WhatsApp, or by filling out our online booking form. Our team will confirm your booking within minutes."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What are your operating hours?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "We operate 24/7 throughout the year. You can book a cab at any time, day or night, including holidays and weekends."
-        }
-      }
-    ]
-  };
 
   const aggregateRatingSchema = {
     "@context": "https://schema.org",
@@ -213,6 +192,10 @@ const Index = () => {
         <meta name="keywords" content="chennai outstation cabs, chennai to pondicherry cabs, chennai airport cab, one way cab chennai, chennai to tirupati cabs, chennai to bangalore cabs, chennai cab service, airport cab chennai, chennai outstation cab booking, chennai cabs, outstation cab service chennai" />
         <meta name="author" content="City Cabs Outstation" />
         <meta name="robots" content="index, follow" />
+        <meta name="geo.region" content="IN-TN" />
+        <meta name="geo.placename" content="Chennai" />
+        <meta name="geo.position" content="13.0827;80.2707" />
+        <meta name="ICBM" content="13.0827, 80.2707" />
         <meta property="og:title" content="City Cabs Outstation - Chennai's Best Cab Service" />
         <meta property="og:description" content="Reliable outstation cab booking from Chennai. Airport cab transfers, one way cabs, tour packages. Available 24/7. Best cab service in Chennai." />
         <meta property="og:type" content="website" />
@@ -238,9 +221,6 @@ const Index = () => {
           {JSON.stringify(breadcrumbSchema)}
         </script>
         <script type="application/ld+json">
-          {JSON.stringify(faqSchema)}
-        </script>
-        <script type="application/ld+json">
           {JSON.stringify(aggregateRatingSchema)}
         </script>
         <script type="application/ld+json">
@@ -259,6 +239,7 @@ const Index = () => {
         <Footer />
         <FloatingButtons />
         <Chatbot />
+        <CookieConsent />
       </div>
     </>
   );

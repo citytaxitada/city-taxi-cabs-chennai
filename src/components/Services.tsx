@@ -61,7 +61,7 @@ const Services = () => {
                     <Icon className="h-6 w-6 text-primary" />
                   </div>
                   <CardTitle className="text-xl">{service.title}</CardTitle>
-                  <CardDescription className="text-base">
+                  <CardDescription className="text-base text-justify">
                     {service.description}
                   </CardDescription>
                 </CardHeader>
