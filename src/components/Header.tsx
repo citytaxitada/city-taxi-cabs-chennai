@@ -43,7 +43,7 @@ const Header = () => {
             href="https://www.google.com/search?q=City+Cabs+Outstation"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:flex items-center justify-center w-10 h-10 rounded-full hover:bg-muted transition-colors"
+            className="flex items-center justify-center w-10 h-10 rounded-full hover:bg-muted transition-colors"
             aria-label="View our Google Business Profile"
           >
             <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
