@@ -1,6 +1,7 @@
 import { Phone, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import logo from "@/assets/city-cabs-logo.png";
 
 const Header = () => {
   const menuItems = ["Home", "Services", "Tariff", "Blog", "About", "Contact"];
@@ -9,16 +10,18 @@ const Header = () => {
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between px-4">
         {/* Logo */}
-        <div className="flex items-center gap-3">
-          <div className="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center text-white font-bold text-xl">
-            CC
-          </div>
-          <div className="flex flex-col">
-            <div className="text-lg font-bold leading-tight">
+        <div className="flex items-center gap-2">
+          <img 
+            src={logo} 
+            alt="City Cabs Outstation Logo" 
+            className="w-10 h-10 object-contain"
+          />
+          <div className="flex flex-col justify-center">
+            <div className="text-sm md:text-base font-bold leading-tight whitespace-nowrap">
               <span className="text-primary">City Cabs</span>{" "}
               <span className="text-secondary">Outstation</span>
             </div>
-            <p className="text-xs text-muted-foreground">Urban Ride! Seamless Journey</p>
+            <p className="text-[10px] md:text-xs text-muted-foreground leading-tight">Urban Ride! Seamless Journey</p>
           </div>
         </div>
 
