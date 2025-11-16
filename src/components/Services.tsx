@@ -5,37 +5,37 @@ const services = [
   {
     icon: Car,
     title: "Outstation Cabs",
-    description: "Comfortable and reliable cab service for outstation travel across Tamil Nadu. Professional drivers, well-maintained vehicles, and competitive pricing.",
+    description: "Comfortable inter-city cab travel to Pondicherry, Tirupati, Bangalore and more destinations across Tamil Nadu. Professional drivers and well-maintained vehicles ensure safe journeys.",
     features: ["24/7 Availability", "Clean Vehicles", "Experienced Drivers"]
   },
   {
     icon: Plane,
     title: "Airport Transfers (MAA)",
-    description: "Hassle-free Chennai Airport pickup and drop services. On-time arrivals, flight tracking, and meet & greet services for a smooth journey.",
+    description: "Reliable Chennai Airport cab pickup and drop services with flight tracking, meet & greet, and on-time guarantee. Available 24/7 for all domestic and international flights.",
     features: ["Flight Tracking", "Meet & Greet", "On-Time Guarantee"]
   },
   {
     icon: ArrowRight,
     title: "One Way Cabs",
-    description: "Save up to 50% with our one-way cab service. Pay only for the distance traveled without worrying about return charges.",
+    description: "Cost-effective one-way cab booking without return charges. Pay only for the distance you travel to your destination. Ideal for single trip requirements.",
     features: ["No Return Charges", "Transparent Pricing", "Flexible Booking"]
   },
   {
     icon: Clock,
     title: "Full Day Cabs",
-    description: "Book our full day cab packages for local Chennai travel. Perfect for business meetings, shopping, or sightseeing with 8-10 hours of service.",
-    features: ["8-10 Hour Package", "80-100 km Limit", "Multiple Stops"]
+    description: "Hire cabs for full day local sightseeing, business meetings, or shopping trips with flexible 8-12 hour packages. Unlimited stops within city limits.",
+    features: ["8-12 Hour Package", "100km Limit", "Multiple Stops"]
   },
   {
     icon: Clock,
     title: "Hourly Rentals",
-    description: "Flexible hourly car rental service for your convenience. Ideal for quick errands, meetings, or short trips around Chennai.",
+    description: "Flexible hourly cab rental packages starting from 4 hours. Perfect for multiple stops and short duration trips with transparent per-hour pricing.",
     features: ["Minimum 4 Hours", "Pay Per Hour", "Local Use"]
   },
   {
     icon: Package,
     title: "Tour Packages",
-    description: "Customized tour packages for popular destinations. Explore South India with our well-planned itineraries and experienced drivers.",
+    description: "Customized multi-day tour cab packages to popular destinations like Kodaikanal, Ooty, and Kerala with experienced drivers. Complete itinerary planning available.",
     features: ["Custom Itineraries", "Tourist Guides", "All-Inclusive Packages"]
   }
 ];
@@ -45,9 +45,9 @@ const Services = () => {
     <section id="services" className="py-16 md:py-24 bg-muted/30">
       <div className="container px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Our Premium Services</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">Our Cab Services</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Comprehensive cab booking solutions for all your travel needs across Chennai and beyond
+            Premium outstation and airport cab booking services tailored to your travel needs
           </p>
         </div>
 

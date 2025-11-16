@@ -3,16 +3,22 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 const Header = () => {
-  const menuItems = ["Home", "Services", "Tariff", "About", "Contact"];
+  const menuItems = ["Home", "Services", "Tariff", "Blog", "About", "Contact"];
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between px-4">
         {/* Logo */}
-        <div className="flex items-center gap-2">
-          <div className="text-xl font-bold">
-            <span className="text-primary">City Cabs</span>{" "}
-            <span className="text-secondary">Outstation</span>
+        <div className="flex items-center gap-3">
+          <div className="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center text-white font-bold text-xl">
+            CC
+          </div>
+          <div className="flex flex-col">
+            <div className="text-lg font-bold leading-tight">
+              <span className="text-primary">City Cabs</span>{" "}
+              <span className="text-secondary">Outstation</span>
+            </div>
+            <p className="text-xs text-muted-foreground">Urban Ride! Seamless Journey</p>
           </div>
         </div>
 
@@ -35,11 +41,6 @@ const Header = () => {
             <a href="tel:+918428297982">
               <Phone className="h-4 w-4 mr-2" />
               Call Now
-            </a>
-          </Button>
-          <Button size="sm" className="hidden sm:flex" asChild>
-            <a href="https://api.whatsapp.com/send/?phone=447424366129&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer">
-              WhatsApp
             </a>
           </Button>
 
