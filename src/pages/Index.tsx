@@ -13,6 +13,32 @@ const Index = () => {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "Organization",
+        "@id": "https://citycabsoutstation.com/#organization",
+        "name": "City Cabs Outstation",
+        "url": "https://citycabsoutstation.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://citycabsoutstation.com/logo.png"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+918428297982",
+          "contactType": "customer service",
+          "availableLanguage": ["en", "ta"]
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Chennai",
+          "addressRegion": "Tamil Nadu",
+          "addressCountry": "IN"
+        },
+        "sameAs": [
+          "https://www.facebook.com/citycabsoutstation",
+          "https://twitter.com/citycabschennai"
+        ]
+      },
+      {
         "@type": "LocalBusiness",
         "@id": "https://citycabsoutstation.com/#business",
         "name": "City Cabs Outstation",
@@ -32,7 +58,7 @@ const Index = () => {
         },
         "url": "https://citycabsoutstation.com",
         "priceRange": "$$",
-        "servesCuisine": "Cab Services",
+        "openingHours": "Mo-Su 00:00-23:59",
         "areaServed": {
           "@type": "City",
           "name": "Chennai"
@@ -49,7 +75,34 @@ const Index = () => {
           "@type": "State",
           "name": "Tamil Nadu"
         },
-        "description": "Reliable outstation cab booking services from Chennai to various destinations including Pondicherry, Tirupati, Bangalore, and more."
+        "description": "Reliable outstation cab booking services from Chennai to various destinations including Pondicherry, Tirupati, Bangalore, and more.",
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Cab Service Packages",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "One-Way Cab Transfer"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Airport Transfer Service"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Full Day Cab Rental"
+              }
+            }
+          ]
+        }
       },
       {
         "@type": "WebSite",
@@ -58,16 +111,11 @@ const Index = () => {
         "name": "City Cabs Outstation",
         "publisher": {
           "@id": "https://citycabsoutstation.com/#business"
-        }
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://citycabsoutstation.com/#organization",
-        "name": "City Cabs Outstation",
-        "url": "https://citycabsoutstation.com",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://citycabsoutstation.com/logo.png"
+        },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://citycabsoutstation.com/search?q={search_term_string}",
+          "query-input": "required name=search_term_string"
         }
       },
       {
@@ -91,6 +139,61 @@ const Index = () => {
             }
           }
         ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://citycabsoutstation.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I book a cab with City Cabs Outstation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can book a cab by calling +91 84282 97982, through WhatsApp, or by filling out our online booking form. Our team will confirm your booking within minutes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are your operating hours?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We operate 24/7 throughout the year. You can book a cab at any time, day or night, including holidays and weekends."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "AggregateRating",
+        "@id": "https://citycabsoutstation.com/#rating",
+        "itemReviewed": {
+          "@id": "https://citycabsoutstation.com/#business"
+        },
+        "ratingValue": "4.8",
+        "bestRating": "5",
+        "worstRating": "1",
+        "ratingCount": "250"
+      },
+      {
+        "@type": "Product",
+        "@id": "https://citycabsoutstation.com/#product",
+        "name": "Chennai Outstation Cab Service",
+        "description": "Comfortable one-way and round-trip cab service from Chennai to various destinations.",
+        "brand": {
+          "@type": "Brand",
+          "name": "City Cabs Outstation"
+        },
+        "offers": {
+          "@type": "AggregateOffer",
+          "url": "https://citycabsoutstation.com",
+          "priceCurrency": "INR",
+          "lowPrice": "12",
+          "highPrice": "18",
+          "offerCount": "6",
+          "availability": "https://schema.org/InStock"
+        },
+        "aggregateRating": {
+          "@id": "https://citycabsoutstation.com/#rating"
+        }
       }
     ]
   };
@@ -98,19 +201,19 @@ const Index = () => {
   return (
     <>
       <Helmet>
-        <title>City Cabs Outstation | Chennai's Best Outstation Cab Service | Airport Transfers | One Way Cabs</title>
+        <title>City Cabs Outstation Chennai | Best Outstation Cab Service | Airport Transfers | One Way Cabs</title>
         <meta name="description" content="Book reliable outstation cabs from Chennai. Airport transfers, one way cabs, full day rentals. Available 24/7. Competitive rates. Call +91 84282 97982 for instant booking." />
-        <meta name="keywords" content="chennai outstation cabs, chennai to pondicherry cabs, chennai airport taxi, one way cab chennai, chennai to tirupati cabs, chennai to bangalore cabs" />
+        <meta name="keywords" content="chennai outstation cabs, chennai to pondicherry cabs, chennai airport cab, one way cab chennai, chennai to tirupati cabs, chennai to bangalore cabs, chennai cab service, airport cab chennai" />
         <meta name="author" content="City Cabs Outstation" />
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content="City Cabs Outstation - Chennai's Best Cab Service" />
-        <meta property="og:description" content="Reliable outstation cab booking from Chennai. Airport transfers, one way cabs, tour packages. Available 24/7." />
+        <meta property="og:description" content="Reliable outstation cab booking from Chennai. Airport transfers, one way cabs, tour packages. Available 24/7. Best cab service in Chennai." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://citycabsoutstation.com" />
         <meta property="og:image" content="https://citycabsoutstation.com/og-image.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="City Cabs Outstation - Chennai's Best Cab Service" />
-        <meta name="twitter:description" content="Book reliable outstation cabs from Chennai. Available 24/7." />
+        <meta name="twitter:description" content="Book reliable outstation cabs from Chennai. Available 24/7. Best cab service with professional drivers." />
         <link rel="canonical" href="https://citycabsoutstation.com" />
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}

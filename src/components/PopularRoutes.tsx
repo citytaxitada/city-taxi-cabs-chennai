@@ -9,7 +9,9 @@ const routes = [
   { from: "Chennai", to: "Gummidipoondi", distance: "60 km", duration: "1.5 hours" },
   { from: "Chennai", to: "Bangalore", distance: "350 km", duration: "6 hours" },
   { from: "Chennai", to: "Sullurupeta", distance: "80 km", duration: "2 hours" },
-  { from: "Chennai", to: "Sri City", distance: "100 km", duration: "2 hours" }
+  { from: "Chennai", to: "Sri City", distance: "100 km", duration: "2 hours" },
+  { from: "Chennai", to: "Kanchipuram", distance: "75 km", duration: "1.5 hours" },
+  { from: "Chennai", to: "Vellore", distance: "140 km", duration: "3 hours" }
 ];
 
 const PopularRoutes = () => {
@@ -19,7 +21,7 @@ const PopularRoutes = () => {
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">Popular Outstation Routes</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Book cabs for these frequently traveled routes from Chennai
+            Book outstation cabs for these frequently traveled routes from Chennai
           </p>
         </div>
 
