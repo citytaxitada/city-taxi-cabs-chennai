@@ -189,7 +189,7 @@ const Index = () => {
     <>
       <Helmet>
         <title>City Cabs Chennai | Best Outstation Cab Service | Airport Cab Transfers | One Way Cabs</title>
-        <meta name="description" content="Book reliable outstation cabs from Chennai. Airport cab transfers, one way cabs, full day cab rentals. Available 24/7. Competitive rates. Call +91 84282 97982 for instant booking." />
+        <meta name="description" content="Chennai outstation taxi - one-way & round trips with professional drivers. 24/7 service, best rates, airport transfers. Book now!" />
         <meta name="keywords" content="chennai outstation cabs, chennai to pondicherry cabs, chennai airport cab, one way cab chennai, chennai to tirupati cabs, chennai to bangalore cabs, chennai cab service, airport cab chennai, chennai outstation cab booking, chennai cabs, outstation cab service chennai" />
         <meta name="author" content="City Cabs Chennai" />
         <link rel="canonical" href="https://cabschennai.in/" />
