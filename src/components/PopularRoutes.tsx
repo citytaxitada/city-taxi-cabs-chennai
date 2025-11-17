@@ -16,7 +16,7 @@ const routes = [
 
 const PopularRoutes = () => {
   return (
-    <section className="py-16 md:py-24">
+    <section id="routes" className="py-16 md:py-24">
       <div className="container px-4">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">Popular Outstation Routes</h2>

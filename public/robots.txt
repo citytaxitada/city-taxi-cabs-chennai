@@ -12,3 +12,12 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+# Sitemap location
+Sitemap: https://cabschennai.in/sitemap.xml
+
+# Allow all resources
+Allow: /assets/
+Allow: /images/
+Allow: /*.css$
+Allow: /*.js$

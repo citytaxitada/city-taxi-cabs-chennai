@@ -4,7 +4,14 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import logo from "@/assets/city-cabs-logo.webp";
 
 const Header = () => {
-  const menuItems = ["Home", "Services", "Tariff", "Blog", "About", "Contact"];
+  const menuItems = [
+    { name: "Home", href: "#home" },
+    { name: "Services", href: "#services" },
+    { name: "About", href: "#about" },
+    { name: "Routes", href: "#routes" },
+    { name: "FAQ", href: "#faq" },
+    { name: "Contact", href: "#contact" }
+  ];
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -13,12 +20,13 @@ const Header = () => {
         <div className="flex items-center gap-3">
           <img 
             src={logo} 
-            alt="City Cabs Outstation Logo" 
+            alt="City Cabs Chennai - Outstation Taxi Service Logo" 
             className="w-12 h-12 object-contain"
+            loading="lazy"
           />
           <div className="flex flex-col justify-center">
             <div className="text-lg md:text-xl font-bold leading-tight">
-              <span className="text-primary">City Cabs Outstation</span>
+              <span className="text-primary">City Cabs Chennai</span>
             </div>
             <p className="text-xs md:text-sm text-secondary font-medium leading-tight italic">Urban Rides, Seamless Journeys</p>
           </div>
@@ -28,11 +36,11 @@ const Header = () => {
         <nav className="hidden md:flex items-center gap-6">
           {menuItems.map((item) => (
             <a
-              key={item}
-              href={`#${item.toLowerCase()}`}
+              key={item.name}
+              href={item.href}
               className="text-sm font-medium transition-colors hover:text-primary"
             >
-              {item}
+              {item.name}
             </a>
           ))}
         </nav>
@@ -40,7 +48,7 @@ const Header = () => {
         {/* CTA Buttons */}
         <div className="flex items-center gap-2">
           <a 
-            href="https://www.google.com/search?q=City+Cabs+Outstation"
+            href="https://www.google.com/search?q=City+Cabs+Chennai"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center w-10 h-10 rounded-full hover:bg-muted transition-colors"
@@ -65,11 +73,11 @@ const Header = () => {
               <nav className="flex flex-col gap-4 mt-8">
                 {menuItems.map((item) => (
                   <a
-                    key={item}
-                    href={`#${item.toLowerCase()}`}
+                    key={item.name}
+                    href={item.href}
                     className="text-lg font-medium transition-colors hover:text-primary"
                   >
-                    {item}
+                    {item.name}
                   </a>
                 ))}
               </nav>
