@@ -119,10 +119,10 @@ const Hero = () => {
           {/* Service Type Selection */}
           <div className="mb-6">
             <Label htmlFor="serviceType" className="mb-2 block">Select Service Type</Label>
-            <Select value={serviceType} onValueChange={setServiceType}>
-              <SelectTrigger className="w-full">
-                <SelectValue placeholder="Choose your service" />
-              </SelectTrigger>
+                <Select value={serviceType} onValueChange={setServiceType}>
+                  <SelectTrigger className="w-full" aria-label="Select service type">
+                    <SelectValue placeholder="Choose your service" />
+                  </SelectTrigger>
               <SelectContent>
                 <SelectItem value="outstation-oneway">Outstation One Way</SelectItem>
                 <SelectItem value="airport-transfer">Airport Transfer</SelectItem>
@@ -144,6 +144,7 @@ const Hero = () => {
                     size="sm" 
                     onClick={addPickupLocation}
                     className="h-7 text-xs"
+                    aria-label="Add another pickup location"
                   >
                     <Plus className="h-3 w-3 mr-1" />
                     Add
@@ -173,6 +174,7 @@ const Hero = () => {
                     size="sm" 
                     onClick={addDropoffLocation}
                     className="h-7 text-xs"
+                    aria-label="Add another drop-off location"
                   >
                     <Plus className="h-3 w-3 mr-1" />
                     Add

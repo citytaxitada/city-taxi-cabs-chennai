@@ -1,7 +1,7 @@
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import logo from "@/assets/city-cabs-logo.webp";
+import logo from "@/assets/city-cabs-logo-optimized.webp";
 
 const Header = () => {
   const menuItems = [
@@ -22,7 +22,9 @@ const Header = () => {
             src={logo} 
             alt="City Cabs Chennai - Outstation Taxi Service Logo" 
             className="w-16 h-16 object-contain"
-            loading="lazy"
+            width="64"
+            height="64"
+            fetchPriority="high"
           />
           <div className="flex flex-col justify-center">
             <div className="text-xl md:text-2xl font-bold leading-tight">
@@ -65,7 +67,7 @@ const Header = () => {
           {/* Mobile Menu */}
           <Sheet>
             <SheetTrigger asChild className="md:hidden">
-              <Button variant="ghost" size="icon">
+              <Button variant="ghost" size="icon" aria-label="Open navigation menu">
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
