@@ -89,7 +89,7 @@ const Hero = () => {
   };
 
   return (
-    <section className="relative bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-16 md:py-24">
+    <section id="home" className="relative bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-16 md:py-24">
       <div className="container px-4">
         <div className="max-w-4xl mx-auto text-center mb-12">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary text-center">

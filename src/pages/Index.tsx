@@ -3,19 +3,21 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import PopularRoutes from "@/components/PopularRoutes";
+import AboutSection from "@/components/AboutSection";
 import FAQ from "@/components/FAQ";
 import Footer from "@/components/Footer";
 import FloatingButtons from "@/components/FloatingButtons";
 import Chatbot from "@/components/Chatbot";
 import CookieConsent from "@/components/CookieConsent";
+import SocialShare from "@/components/SocialShare";
 
 const Index = () => {
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "City Cabs Outstation",
-    "url": "https://citycabsoutstation.com",
-    "logo": "https://citycabsoutstation.com/logo.png",
+    "name": "City Cabs Chennai",
+    "url": "https://cabschennai.in",
+    "logo": "https://cabschennai.in/logo.png",
     "contactPoint": {
       "@type": "ContactPoint",
       "telephone": "+918428297982",
@@ -29,7 +31,7 @@ const Index = () => {
       "addressCountry": "IN"
     },
     "sameAs": [
-      "https://www.facebook.com/citycabsoutstation",
+      "https://www.facebook.com/citycabschennai",
       "https://twitter.com/citycabschennai"
     ]
   };
@@ -37,8 +39,8 @@ const Index = () => {
   const localBusinessSchema = {
     "@context": "https://schema.org",
     "@type": "TaxiService",
-    "name": "City Cabs Outstation",
-    "image": "https://citycabsoutstation.com/logo.png",
+    "name": "City Cabs Chennai",
+    "image": "https://cabschennai.in/logo.png",
     "telephone": "+918428297982",
     "address": {
       "@type": "PostalAddress",
@@ -52,7 +54,7 @@ const Index = () => {
       "latitude": "13.0827",
       "longitude": "80.2707"
     },
-    "url": "https://citycabsoutstation.com",
+    "url": "https://cabschennai.in",
     "priceRange": "$$",
     "openingHours": "Mo-Su 00:00-23:59",
     "areaServed": {
@@ -67,8 +69,8 @@ const Index = () => {
     "serviceType": "Outstation Cab Booking",
     "provider": {
       "@type": "Organization",
-      "name": "City Cabs Outstation",
-      "url": "https://citycabsoutstation.com"
+      "name": "City Cabs Chennai",
+      "url": "https://cabschennai.in"
     },
     "areaServed": {
       "@type": "State",
@@ -107,15 +109,15 @@ const Index = () => {
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "url": "https://citycabsoutstation.com",
-    "name": "City Cabs Outstation",
+    "url": "https://cabschennai.in",
+    "name": "City Cabs Chennai",
     "publisher": {
       "@type": "Organization",
-      "name": "City Cabs Outstation"
+      "name": "City Cabs Chennai"
     },
     "potentialAction": {
       "@type": "SearchAction",
-      "target": "https://citycabsoutstation.com/search?q={search_term_string}",
+      "target": "https://cabschennai.in/search?q={search_term_string}",
       "query-input": "required name=search_term_string"
     }
   };
@@ -128,7 +130,7 @@ const Index = () => {
         "@type": "ListItem",
         "position": 1,
         "item": {
-          "@id": "https://citycabsoutstation.com",
+          "@id": "https://cabschennai.in",
           "name": "Home"
         }
       },
@@ -136,20 +138,19 @@ const Index = () => {
         "@type": "ListItem",
         "position": 2,
         "item": {
-          "@id": "https://citycabsoutstation.com/#services",
+          "@id": "https://cabschennai.in/#services",
           "name": "Services"
         }
       }
     ]
   };
 
-
   const aggregateRatingSchema = {
     "@context": "https://schema.org",
     "@type": "AggregateRating",
     "itemReviewed": {
       "@type": "Organization",
-      "name": "City Cabs Outstation"
+      "name": "City Cabs Chennai"
     },
     "ratingValue": "4.8",
     "bestRating": "5",
@@ -164,11 +165,11 @@ const Index = () => {
     "description": "Comfortable one-way and round-trip cab service from Chennai to various destinations.",
     "brand": {
       "@type": "Brand",
-      "name": "City Cabs Outstation"
+      "name": "City Cabs Chennai"
     },
     "offers": {
       "@type": "AggregateOffer",
-      "url": "https://citycabsoutstation.com",
+      "url": "https://cabschennai.in",
       "priceCurrency": "INR",
       "lowPrice": "12",
       "highPrice": "18",
@@ -187,24 +188,11 @@ const Index = () => {
   return (
     <>
       <Helmet>
-        <title>City Cabs Outstation Chennai | Best Outstation Cab Service | Airport Cab Transfers | One Way Cabs</title>
+        <title>City Cabs Chennai | Best Outstation Cab Service | Airport Cab Transfers | One Way Cabs</title>
         <meta name="description" content="Book reliable outstation cabs from Chennai. Airport cab transfers, one way cabs, full day cab rentals. Available 24/7. Competitive rates. Call +91 84282 97982 for instant booking." />
         <meta name="keywords" content="chennai outstation cabs, chennai to pondicherry cabs, chennai airport cab, one way cab chennai, chennai to tirupati cabs, chennai to bangalore cabs, chennai cab service, airport cab chennai, chennai outstation cab booking, chennai cabs, outstation cab service chennai" />
-        <meta name="author" content="City Cabs Outstation" />
-        <meta name="robots" content="index, follow" />
-        <meta name="geo.region" content="IN-TN" />
-        <meta name="geo.placename" content="Chennai" />
-        <meta name="geo.position" content="13.0827;80.2707" />
-        <meta name="ICBM" content="13.0827, 80.2707" />
-        <meta property="og:title" content="City Cabs Outstation - Chennai's Best Cab Service" />
-        <meta property="og:description" content="Reliable outstation cab booking from Chennai. Airport cab transfers, one way cabs, tour packages. Available 24/7. Best cab service in Chennai." />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://citycabsoutstation.com" />
-        <meta property="og:image" content="https://citycabsoutstation.com/og-image.jpg" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="City Cabs Outstation - Chennai's Best Cab Service" />
-        <meta name="twitter:description" content="Book reliable outstation cabs from Chennai. Available 24/7. Best cab service with professional drivers." />
-        <link rel="canonical" href="https://citycabsoutstation.com" />
+        <meta name="author" content="City Cabs Chennai" />
+        <link rel="canonical" href="https://cabschennai.in/" />
         <script type="application/ld+json">
           {JSON.stringify(organizationSchema)}
         </script>
@@ -233,11 +221,13 @@ const Index = () => {
         <main className="flex-1">
           <Hero />
           <Services />
+          <AboutSection />
           <PopularRoutes />
           <FAQ />
         </main>
         <Footer />
         <FloatingButtons />
+        <SocialShare />
         <Chatbot />
         <CookieConsent />
       </div>
