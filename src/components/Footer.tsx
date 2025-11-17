@@ -1,4 +1,4 @@
-import { Phone, Mail, MapPin, Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
+import { Phone, Mail, MapPin, Facebook, Twitter, Instagram, Linkedin, Youtube } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const Footer = () => {
@@ -45,17 +45,20 @@ const Footer = () => {
               Chennai's most trusted outstation cab service provider. Safe, comfortable, and affordable rides across Tamil Nadu.
             </p>
             <div className="flex gap-2">
-              <a href="#" className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-colors" aria-label="Facebook">
+              <a href="https://www.facebook.com/www.citytaxi.co.in/" target="_blank" rel="noopener noreferrer" className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-colors" aria-label="Follow us on Facebook">
                 <Facebook className="h-4 w-4 text-primary" />
               </a>
-              <a href="#" className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-colors" aria-label="Twitter">
+              <a href="https://x.com/AirportTaxi_Cab?mx=2" target="_blank" rel="noopener noreferrer" className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-colors" aria-label="Follow us on Twitter">
                 <Twitter className="h-4 w-4 text-primary" />
               </a>
-              <a href="#" className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-colors" aria-label="Instagram">
+              <a href="https://www.instagram.com/city_taxi_chennai/" target="_blank" rel="noopener noreferrer" className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-colors" aria-label="Follow us on Instagram">
                 <Instagram className="h-4 w-4 text-primary" />
               </a>
-              <a href="#" className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-colors" aria-label="LinkedIn">
+              <a href="https://www.linkedin.com/in/city-taxi-461053227/?originalSubdomain=in" target="_blank" rel="noopener noreferrer" className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-colors" aria-label="Follow us on LinkedIn">
                 <Linkedin className="h-4 w-4 text-primary" />
+              </a>
+              <a href="https://www.youtube.com/watch?v=KdbiEkFErcQ" target="_blank" rel="noopener noreferrer" className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-colors" aria-label="Watch us on YouTube">
+                <Youtube className="h-4 w-4 text-primary" />
               </a>
             </div>
           </div>

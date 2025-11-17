@@ -10,7 +10,7 @@ const AboutSection = () => {
             Chennai's Premier Outstation Cab Service Provider
           </h2>
           <div className="prose prose-lg max-w-none mb-12">
-            <p className="text-muted-foreground text-center mb-8">
+            <p className="text-muted-foreground text-justify mb-8">
               Welcome to City Cabs Chennai, your trusted partner for reliable and comfortable outstation cab services in Chennai. 
               With years of experience in the transportation industry, we have established ourselves as one of the most dependable 
               cab service providers in Tamil Nadu. Our commitment to customer satisfaction and safety has made us the preferred 
@@ -20,7 +20,7 @@ const AboutSection = () => {
             <div className="grid md:grid-cols-2 gap-6 mb-8">
               <div>
                 <h3 className="text-xl font-semibold mb-3">Why Choose Our Cab Service?</h3>
-                <p className="text-muted-foreground">
+                <p className="text-muted-foreground text-justify">
                   Our outstation cab booking service is designed to provide you with a seamless travel experience. Whether you're 
                   planning a trip from Chennai to Pondicherry, Bangalore, Tirupati, or any other destination, we offer competitive 
                   rates and well-maintained vehicles. Our professional drivers are experienced, courteous, and familiar with all 
@@ -29,7 +29,7 @@ const AboutSection = () => {
               </div>
               <div>
                 <h3 className="text-xl font-semibold mb-3">Comprehensive Cab Solutions</h3>
-                <p className="text-muted-foreground">
+                <p className="text-muted-foreground text-justify">
                   We specialize in various cab services including one-way taxi service, round-trip bookings, airport transfers, 
                   corporate travel solutions, and wedding car rentals. Our fleet includes sedans, SUVs, and luxury vehicles to 
                   suit every budget and requirement. With transparent pricing, no hidden charges, and 24/7 customer support, 
@@ -80,7 +80,7 @@ const AboutSection = () => {
               </Card>
             </div>
 
-            <p className="text-muted-foreground">
+            <p className="text-muted-foreground text-justify">
               Book your Chennai outstation cab today and experience the difference of traveling with a professional cab service. 
               Our easy online booking system allows you to reserve your cab in just a few clicks, or you can call us directly 
               at +91 84282 97982 for instant booking assistance. We serve all major cities and tourist destinations from Chennai, 

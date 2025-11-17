@@ -9,7 +9,7 @@ import Footer from "@/components/Footer";
 import FloatingButtons from "@/components/FloatingButtons";
 import Chatbot from "@/components/Chatbot";
 import CookieConsent from "@/components/CookieConsent";
-import SocialShare from "@/components/SocialShare";
+
 
 const Index = () => {
   const organizationSchema = {
@@ -227,7 +227,6 @@ const Index = () => {
         </main>
         <Footer />
         <FloatingButtons />
-        <SocialShare />
         <Chatbot />
         <CookieConsent />
       </div>
