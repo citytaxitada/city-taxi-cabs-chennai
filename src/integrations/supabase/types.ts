@@ -14,16 +14,149 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      bookings: {
+        Row: {
+          adults: number
+          bags_15kg: number
+          bags_23kg: number
+          base_fare: number
+          booking_reference: string
+          child_seat_charge: number | null
+          created_at: string | null
+          customer_address: string | null
+          customer_email: string
+          customer_name: string
+          customer_phone: string
+          distance_km: number | null
+          dropoff_locations: Json
+          extra_baggage_charge: number | null
+          id: string
+          kids: number
+          night_surcharge: number | null
+          pickup_date: string
+          pickup_locations: Json
+          pickup_time: string
+          service_type: Database["public"]["Enums"]["service_type"]
+          special_notes: string | null
+          status: Database["public"]["Enums"]["booking_status"] | null
+          total_fare: number
+          updated_at: string | null
+          vehicle_id: string | null
+        }
+        Insert: {
+          adults?: number
+          bags_15kg?: number
+          bags_23kg?: number
+          base_fare: number
+          booking_reference: string
+          child_seat_charge?: number | null
+          created_at?: string | null
+          customer_address?: string | null
+          customer_email: string
+          customer_name: string
+          customer_phone: string
+          distance_km?: number | null
+          dropoff_locations: Json
+          extra_baggage_charge?: number | null
+          id?: string
+          kids?: number
+          night_surcharge?: number | null
+          pickup_date: string
+          pickup_locations: Json
+          pickup_time: string
+          service_type: Database["public"]["Enums"]["service_type"]
+          special_notes?: string | null
+          status?: Database["public"]["Enums"]["booking_status"] | null
+          total_fare: number
+          updated_at?: string | null
+          vehicle_id?: string | null
+        }
+        Update: {
+          adults?: number
+          bags_15kg?: number
+          bags_23kg?: number
+          base_fare?: number
+          booking_reference?: string
+          child_seat_charge?: number | null
+          created_at?: string | null
+          customer_address?: string | null
+          customer_email?: string
+          customer_name?: string
+          customer_phone?: string
+          distance_km?: number | null
+          dropoff_locations?: Json
+          extra_baggage_charge?: number | null
+          id?: string
+          kids?: number
+          night_surcharge?: number | null
+          pickup_date?: string
+          pickup_locations?: Json
+          pickup_time?: string
+          service_type?: Database["public"]["Enums"]["service_type"]
+          special_notes?: string | null
+          status?: Database["public"]["Enums"]["booking_status"] | null
+          total_fare?: number
+          updated_at?: string | null
+          vehicle_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bookings_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "vehicles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      vehicles: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          id: string
+          image_url: string | null
+          name: string
+          pax: number
+          rate_per_km: number
+          vehicle_type: Database["public"]["Enums"]["vehicle_type"]
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          name: string
+          pax: number
+          rate_per_km: number
+          vehicle_type: Database["public"]["Enums"]["vehicle_type"]
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          name?: string
+          pax?: number
+          rate_per_km?: number
+          vehicle_type?: Database["public"]["Enums"]["vehicle_type"]
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      generate_booking_reference: { Args: never; Returns: string }
     }
     Enums: {
-      [_ in never]: never
+      booking_status: "pending" | "confirmed" | "cancelled" | "completed"
+      service_type:
+        | "outstation_oneway"
+        | "airport_transfer"
+        | "fullday"
+        | "halfday"
+      vehicle_type: "sedan" | "suv" | "maxi_cab"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +283,15 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      booking_status: ["pending", "confirmed", "cancelled", "completed"],
+      service_type: [
+        "outstation_oneway",
+        "airport_transfer",
+        "fullday",
+        "halfday",
+      ],
+      vehicle_type: ["sedan", "suv", "maxi_cab"],
+    },
   },
 } as const
