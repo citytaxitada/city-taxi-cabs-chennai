@@ -399,6 +399,7 @@ const Hero = () => {
           onSelectVehicle={handleVehicleSelect}
           distance={distance}
           serviceType={serviceType}
+          adults={parseInt(adults)}
         />
 
         <BookingForm
