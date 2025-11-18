@@ -1,7 +1,7 @@
 /// <reference types="@types/google.maps" />
 import { useEffect, useState } from 'react';
 
-const GOOGLE_MAPS_API_KEY = 'AIzaSyA28dnZHc4KY1d8diEOrJnw9Nr2eiSgrlY';
+const GOOGLE_MAPS_API_KEY = 'AIzaSyBED1JxhdF5KYTnoKR7Md4wC6O3EO_3vSA';
 
 let isLoading = false;
 let isLoaded = false;
