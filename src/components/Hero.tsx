@@ -7,6 +7,10 @@ import { Card } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { LocationAutocomplete } from "@/components/LocationAutocomplete";
 import { RouteMap } from "@/components/RouteMap";
+import { QuotationModal } from "@/components/booking/QuotationModal";
+import { BookingForm } from "@/components/booking/BookingForm";
+import { ConfirmationModal } from "@/components/booking/ConfirmationModal";
+import { toast } from "sonner";
 
 interface Location {
   id: number;
@@ -28,6 +32,14 @@ const Hero = () => {
   const [distance, setDistance] = useState<number>(0);
   const [duration, setDuration] = useState<number>(0);
   const [estimatedFare, setEstimatedFare] = useState<number>(0);
+  
+  // Modal states
+  const [showQuotationModal, setShowQuotationModal] = useState(false);
+  const [showBookingForm, setShowBookingForm] = useState(false);
+  const [showConfirmation, setShowConfirmation] = useState(false);
+  const [selectedVehicle, setSelectedVehicle] = useState<any>(null);
+  const [quotedPrice, setQuotedPrice] = useState(0);
+  const [bookingReference, setBookingReference] = useState("");
 
   const addPickupLocation = () => {
     if (pickupLocations.length < 3) {
@@ -75,17 +87,56 @@ const Hero = () => {
     dropoffLocations[dropoffLocations.length - 1]?.coordinates;
 
   const handleSearch = () => {
-    console.log("Searching...", { 
-      serviceType, 
-      pickupDate, 
-      pickupTime, 
-      pickupLocations, 
-      dropoffLocations,
-      adults,
-      kids,
-      bags23kg,
-      bags15kg
-    });
+    // Validation
+    if (!serviceType) {
+      toast.error("Please select a service type");
+      return;
+    }
+    if (!pickupLocations[0]?.coordinates) {
+      toast.error("Please enter a valid pickup location");
+      return;
+    }
+    if (!dropoffLocations[dropoffLocations.length - 1]?.coordinates) {
+      toast.error("Please enter a valid drop-off location");
+      return;
+    }
+    if (!pickupDate || !pickupTime) {
+      toast.error("Please select pickup date and time");
+      return;
+    }
+    if (!distance || distance === 0) {
+      toast.error("Please wait for route calculation to complete");
+      return;
+    }
+
+    setShowQuotationModal(true);
+  };
+
+  const handleVehicleSelect = (vehicle: any, price: number) => {
+    setSelectedVehicle(vehicle);
+    setQuotedPrice(price);
+    setShowQuotationModal(false);
+    setShowBookingForm(true);
+  };
+
+  const handleBookingSuccess = (ref: string) => {
+    setBookingReference(ref);
+    setShowBookingForm(false);
+    setShowConfirmation(true);
+  };
+
+  const tripDetails = {
+    serviceType,
+    pickupLocations,
+    dropoffLocations,
+    pickupDate,
+    pickupTime,
+    adults: parseInt(adults),
+    kids: parseInt(kids),
+    bags23kg: parseInt(bags23kg),
+    bags15kg: parseInt(bags15kg),
+    distance,
+    duration
   };
 
   return (
@@ -325,6 +376,40 @@ const Hero = () => {
             Search Available Cabs
           </Button>
         </Card>
+
+        {/* Modals */}
+        <QuotationModal
+          open={showQuotationModal}
+          onClose={() => setShowQuotationModal(false)}
+          onSelectVehicle={handleVehicleSelect}
+          distance={distance}
+          serviceType={serviceType}
+        />
+
+        <BookingForm
+          open={showBookingForm}
+          onClose={() => setShowBookingForm(false)}
+          onSubmitSuccess={handleBookingSuccess}
+          tripDetails={tripDetails}
+          selectedVehicle={selectedVehicle}
+          quotedPrice={quotedPrice}
+        />
+
+        <ConfirmationModal
+          open={showConfirmation}
+          onClose={() => {
+            setShowConfirmation(false);
+            // Reset form
+            setServiceType("");
+            setPickupDate("");
+            setPickupTime("");
+            setPickupLocations([{ id: 1, value: "" }]);
+            setDropoffLocations([{ id: 1, value: "" }]);
+            setDistance(0);
+            setDuration(0);
+          }}
+          bookingReference={bookingReference}
+        />
       </div>
     </section>
   );
