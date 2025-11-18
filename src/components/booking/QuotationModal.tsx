@@ -5,6 +5,10 @@ import { Card } from "@/components/ui/card";
 import { Check, X, ChevronDown, ChevronUp } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { Skeleton } from "@/components/ui/skeleton";
+import sedanImage from "@/assets/sedan-hyundai-aura.webp";
+import suvImage from "@/assets/suv-crysta-white.webp";
+import maxiCabImage from "@/assets/maxicab-tempo-traveller.webp";
 
 interface Vehicle {
   id: string;
@@ -49,35 +53,75 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, servi
     setLoading(false);
   };
 
-  const calculatePrice = (ratePerKm: number) => {
+  const calculatePrice = (ratePerKm: number, vehicleType: string) => {
+    // Fixed pricing for Airport Transfer
+    if (serviceType === "airport_transfer") {
+      const fixedPrices: Record<string, number> = {
+        sedan: 800,
+        suv: 1400,
+        maxi_cab: 3500
+      };
+      return fixedPrices[vehicleType] || 800;
+    }
+    
     const baseCharge = 200;
     const distanceCharge = distance * ratePerKm;
     const total = distance < 50 ? baseCharge + distanceCharge : distanceCharge;
     return Math.round(total);
   };
 
-  const inclusions = [
-    "Driver allowance included",
-    "Fuel charges covered",
-    "Air conditioning",
-    "Unlimited kilometers (outstation)",
-    "Tolls & parking up to ₹100"
-  ];
+  const getVehicleInclusions = (vehicleType: string) => {
+    const baseInclusions = [
+      "Cab charges",
+      "Fuel Charges",
+      "Driver Charges",
+      "Air Conditioning"
+    ];
+    
+    if (vehicleType === "sedan") {
+      return [...baseInclusions, "15km (Extra KM Rs. 25 for local only)"];
+    } else if (vehicleType === "suv") {
+      return [...baseInclusions, "20km (Extra KM Rs. 35 for local only)"];
+    } else if (vehicleType === "maxi_cab") {
+      return [...baseInclusions, "20km (Extra KM Rs. 35 for local only)"];
+    }
+    return baseInclusions;
+  };
 
-  const exclusions = [
-    "Extra tolls above ₹100",
-    "Night charges (10pm-6am, +20%)",
-    "State permits if required",
-    "Extra baggage above 20kg"
-  ];
+  const getVehicleExclusions = (vehicleType: string) => {
+    const baseExclusions = [
+      "Airport Parking",
+      "Toll Plaza Fee",
+      "Interstate Permits if required",
+      "Rooftop Carrier"
+    ];
+    
+    if (vehicleType === "sedan") {
+      return [...baseExclusions, "Waiting Charges (Rs.150/hour)"];
+    } else if (vehicleType === "suv") {
+      return [...baseExclusions, "Waiting Charges (Rs.200/hour)"];
+    }
+    return baseExclusions;
+  };
 
   const getVehicleImage = (type: string) => {
     const images: Record<string, string> = {
-      sedan: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=400",
-      suv: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=400",
-      maxi_cab: "https://images.unsplash.com/photo-1570125909232-eb263c188f7e?w=400"
+      sedan: sedanImage,
+      suv: suvImage,
+      maxi_cab: maxiCabImage
     };
-    return images[type] || images.sedan;
+    return images[type] || sedanImage;
+  };
+
+  const getVehicleDescription = (vehicleType: string, pax: number) => {
+    if (vehicleType === "sedan") {
+      return "Comfortable sedan up to 4 passengers and 2 bags";
+    } else if (vehicleType === "suv") {
+      return "Spacious SUV for 7 passengers and 3 bags";
+    } else if (vehicleType === "maxi_cab") {
+      return `Comfortable maxi cab for ${pax} passengers with ample luggage space`;
+    }
+    return `Up to ${pax} passengers`;
   };
 
   return (
@@ -93,12 +137,24 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, servi
         </DialogHeader>
 
         {loading ? (
-          <div className="text-center py-12">Loading vehicles...</div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+            {[1, 2, 3].map((i) => (
+              <Card key={i} className="p-6">
+                <Skeleton className="w-full h-48 mb-4" />
+                <Skeleton className="h-6 w-3/4 mb-2" />
+                <Skeleton className="h-4 w-full mb-4" />
+                <Skeleton className="h-8 w-1/2 mb-2" />
+                <Skeleton className="h-12 w-full" />
+              </Card>
+            ))}
+          </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
             {vehicles.map((vehicle) => {
-              const quotedPrice = calculatePrice(vehicle.rate_per_km);
+              const quotedPrice = calculatePrice(vehicle.rate_per_km, vehicle.vehicle_type);
               const isExpanded = expandedInclusions === vehicle.id;
+              const inclusions = getVehicleInclusions(vehicle.vehicle_type);
+              const exclusions = getVehicleExclusions(vehicle.vehicle_type);
 
               return (
                 <Card key={vehicle.id} className="p-6 flex flex-col">
@@ -110,7 +166,7 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, servi
                   
                   <h3 className="text-xl font-bold mb-2">{vehicle.name}</h3>
                   <p className="text-sm text-muted-foreground mb-4">
-                    {vehicle.description} • Up to {vehicle.pax} passengers
+                    {getVehicleDescription(vehicle.vehicle_type, vehicle.pax)}
                   </p>
 
                   <div className="mb-4">
