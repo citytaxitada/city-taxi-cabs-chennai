@@ -149,7 +149,7 @@ export const BookingForm = ({
         </DialogHeader>
 
         <div className="mt-6">
-          {step === 1 && (
+          {step === 1 && selectedVehicle && tripDetails && (
             <div className="space-y-4">
               <h3 className="font-semibold text-lg">Trip Summary</h3>
               <div className="bg-muted/50 p-4 rounded-lg space-y-2">
@@ -178,6 +178,12 @@ export const BookingForm = ({
                   <span className="text-primary">₹{quotedPrice}</span>
                 </div>
               </div>
+            </div>
+          )}
+
+          {step === 1 && (!selectedVehicle || !tripDetails) && (
+            <div className="text-center py-8 text-muted-foreground">
+              Loading trip details...
             </div>
           )}
 
