@@ -260,16 +260,31 @@ const Hero = () => {
             
             <div className="space-y-2">
               <Label htmlFor="time">Pickup Time</Label>
-              <div className="relative">
-                <Clock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground z-10" />
-                <Input
-                  id="time"
-                  type="time"
-                  className="pl-10"
-                  value={pickupTime}
-                  onChange={(e) => setPickupTime(e.target.value)}
-                />
-              </div>
+              <Select value={pickupTime} onValueChange={(value) => {
+                setPickupTime(value);
+                // Auto-focus next input after time selection
+                setTimeout(() => {
+                  const adultsInput = document.getElementById('adults');
+                  adultsInput?.focus();
+                }, 100);
+              }}>
+                <SelectTrigger className="pl-10">
+                  <Clock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground z-10" />
+                  <SelectValue placeholder="Select time" />
+                </SelectTrigger>
+                <SelectContent>
+                  {Array.from({ length: 96 }, (_, i) => {
+                    const hour = Math.floor(i / 4);
+                    const minute = (i % 4) * 15;
+                    const timeStr = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
+                    return (
+                      <SelectItem key={timeStr} value={timeStr}>
+                        {timeStr}
+                      </SelectItem>
+                    );
+                  })}
+                </SelectContent>
+              </Select>
             </div>
           </div>
 
@@ -373,7 +388,7 @@ const Hero = () => {
             onClick={handleSearch}
           >
             <Search className="mr-2 h-5 w-5" />
-            Search Available Cabs
+            Get Quotation
           </Button>
         </Card>
 
