@@ -25,9 +25,10 @@ interface QuotationModalProps {
   onSelectVehicle: (vehicle: Vehicle, quotedPrice: number) => void;
   distance: number;
   serviceType: string;
+  adults: number;
 }
 
-export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, serviceType }: QuotationModalProps) => {
+export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, serviceType, adults }: QuotationModalProps) => {
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [loading, setLoading] = useState(true);
   const [expandedInclusions, setExpandedInclusions] = useState<string | null>(null);
@@ -36,13 +37,14 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, servi
     if (open) {
       fetchVehicles();
     }
-  }, [open]);
+  }, [open, adults]);
 
   const fetchVehicles = async () => {
     setLoading(true);
     const { data, error } = await supabase
       .from('vehicles')
       .select('*')
+      .gte('pax', adults) // Only fetch vehicles with capacity >= adults
       .order('pax', { ascending: true });
     
     if (error) {
