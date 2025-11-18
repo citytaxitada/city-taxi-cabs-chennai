@@ -55,7 +55,7 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, servi
 
   const calculatePrice = (ratePerKm: number, vehicleType: string) => {
     // Fixed pricing for Airport Transfer
-    if (serviceType === "airport_transfer") {
+    if (serviceType === "airport-transfer") {
       const fixedPrices: Record<string, number> = {
         sedan: 800,
         suv: 1400,
@@ -119,7 +119,7 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, servi
     } else if (vehicleType === "suv") {
       return "Spacious SUV for 7 passengers and 3 bags";
     } else if (vehicleType === "maxi_cab") {
-      return `Comfortable maxi cab for ${pax} passengers with ample luggage space`;
+      return "Comfortable maxi cab for 12 passengers with 5 Bags";
     }
     return `Up to ${pax} passengers`;
   };
