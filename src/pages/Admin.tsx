@@ -9,6 +9,7 @@ import { toast } from 'sonner';
 import { Loader2, LogOut, Users, Car, Calendar, Settings } from 'lucide-react';
 import { BookingsTable } from '@/components/admin/BookingsTable';
 import { VehiclesManager } from '@/components/admin/VehiclesManager';
+import { UserRolesManager } from '@/components/admin/UserRolesManager';
 import { supabase } from '@/integrations/supabase/client';
 
 export default function Admin() {
@@ -170,7 +171,7 @@ export default function Admin() {
           </div>
 
           <Tabs defaultValue="bookings" className="w-full">
-            <TabsList className="grid w-full grid-cols-2">
+            <TabsList className="grid w-full grid-cols-3">
               <TabsTrigger value="bookings">
                 <Calendar className="mr-2 h-4 w-4" />
                 Bookings
@@ -178,6 +179,10 @@ export default function Admin() {
               <TabsTrigger value="vehicles">
                 <Car className="mr-2 h-4 w-4" />
                 Vehicles
+              </TabsTrigger>
+              <TabsTrigger value="users">
+                <Users className="mr-2 h-4 w-4" />
+                User Roles
               </TabsTrigger>
             </TabsList>
             
@@ -200,6 +205,18 @@ export default function Admin() {
                 <Card>
                   <CardContent className="py-12 text-center text-muted-foreground">
                     You need admin access to manage vehicles
+                  </CardContent>
+                </Card>
+              )}
+            </TabsContent>
+
+            <TabsContent value="users" className="mt-6">
+              {hasAdminAccess ? (
+                <UserRolesManager />
+              ) : (
+                <Card>
+                  <CardContent className="py-12 text-center text-muted-foreground">
+                    You need admin access to manage user roles
                   </CardContent>
                 </Card>
               )}
