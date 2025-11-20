@@ -26,9 +26,10 @@ interface BookingDetailsDialogProps {
   onOpenChange: (open: boolean) => void;
   onUpdate: () => void;
   mode: 'view' | 'edit';
+  serialNumber: number;
 }
 
-export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mode }: BookingDetailsDialogProps) {
+export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mode, serialNumber }: BookingDetailsDialogProps) {
   const [isEditing, setIsEditing] = useState(mode === 'edit');
   const [loading, setLoading] = useState(false);
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
@@ -45,6 +46,15 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
     payment_status: 'pending',
     driver_name: '',
     driver_phone: '',
+    cab_number: '',
+    pickup_date: '',
+    pickup_time: '',
+    service_type: 'airport_transfer' as Database['public']['Enums']['service_type'],
+    total_fare: 0,
+    adults: 1,
+    kids: 0,
+    bags_23kg: 0,
+    bags_15kg: 0,
   });
   const [sendEmail, setSendEmail] = useState(false);
   const [sendSMS, setSendSMS] = useState(false);
@@ -70,6 +80,15 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
         payment_status: booking.payment_status || 'pending',
         driver_name: booking.driver_name || '',
         driver_phone: booking.driver_phone || '',
+        cab_number: booking.vehicles?.name || '',
+        pickup_date: booking.pickup_date || '',
+        pickup_time: booking.pickup_time || '',
+        service_type: booking.service_type || 'airport_transfer',
+        total_fare: booking.total_fare || 0,
+        adults: booking.adults || 1,
+        kids: booking.kids || 0,
+        bags_23kg: booking.bags_23kg || 0,
+        bags_15kg: booking.bags_15kg || 0,
       });
       setShowGatewayFee(paymentMethod === 'card');
     }
@@ -108,6 +127,14 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
           payment_status: formData.payment_status,
           driver_name: formData.driver_name,
           driver_phone: formData.driver_phone,
+          pickup_date: formData.pickup_date,
+          pickup_time: formData.pickup_time,
+          service_type: formData.service_type,
+          total_fare: formData.total_fare,
+          adults: formData.adults,
+          kids: formData.kids,
+          bags_23kg: formData.bags_23kg,
+          bags_15kg: formData.bags_15kg,
         })
         .eq('id', booking.id);
 
@@ -115,7 +142,7 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
 
       // Send notifications if requested
       if (sendEmail || sendSMS) {
-        await supabase.functions.invoke('send-booking-notification', {
+        const { data: notifData, error: notifError } = await supabase.functions.invoke('send-booking-notification', {
           body: {
             booking: {
               ...booking,
@@ -127,14 +154,36 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
             sendSMS,
           },
         });
+        
+        if (!notifError && notifData) {
+          // Update notification timestamps
+          await supabase
+            .from('bookings')
+            .update({
+              email_sent_at: sendEmail ? new Date().toISOString() : booking.email_sent_at,
+              sms_sent_at: sendSMS ? new Date().toISOString() : booking.sms_sent_at,
+            })
+            .eq('id', booking.id);
+        }
       }
 
       // Send invoice if requested
       if (sendInvoice) {
-        await supabase.functions.invoke('send-invoice', {
+        const { error: invoiceError } = await supabase.functions.invoke('send-invoice', {
           body: { bookingId: booking.id },
         });
-        toast.success('Invoice sent successfully');
+        
+        if (!invoiceError) {
+          // Update invoice timestamp
+          await supabase
+            .from('bookings')
+            .update({
+              invoice_sent: true,
+              invoice_sent_at: new Date().toISOString(),
+            })
+            .eq('id', booking.id);
+          toast.success('Invoice sent successfully');
+        }
       }
 
       toast.success('Booking updated successfully!', {
@@ -153,11 +202,8 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
   const getLocationName = (location: any) => {
     if (!location) return 'N/A';
     if (typeof location === 'string') return location;
-    return location.name || location.address || 'Unknown location';
+    return location.name || location.address || 'N/A';
   };
-
-  const pickupLocation = getLocationName(booking?.pickup_locations);
-  const dropoffLocation = getLocationName(booking?.dropoff_locations);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -166,8 +212,10 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
           <DialogTitle>
             {isEditing ? 'Edit Booking' : 'Booking Details'}
           </DialogTitle>
-          <DialogDescription>
-            Booking Reference: <span className="font-semibold">{booking?.booking_reference}</span>
+          <DialogDescription className="space-y-1">
+            <div>Serial No: <span className="font-semibold">#{String(serialNumber).padStart(2, '0')}</span></div>
+            <div>Booking Reference: <span className="font-semibold">{booking?.booking_reference}</span></div>
+            <div>Booked on: <span className="font-semibold">{new Date(booking?.created_at).toLocaleString()}</span></div>
           </DialogDescription>
         </DialogHeader>
 
@@ -251,16 +299,53 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
                 )}
               </div>
               <div>
-                <Label>Pickup Date & Time</Label>
-                <p className="text-sm text-muted-foreground mt-1">
-                  {booking?.pickup_date} at {booking?.pickup_time}
-                </p>
+                <Label htmlFor="pickup_date">Pickup Date</Label>
+                {isEditing ? (
+                  <Input
+                    id="pickup_date"
+                    type="date"
+                    value={formData.pickup_date}
+                    onChange={(e) => setFormData({ ...formData, pickup_date: e.target.value })}
+                  />
+                ) : (
+                  <p className="text-sm text-muted-foreground mt-1">{formData.pickup_date}</p>
+                )}
               </div>
               <div>
-                <Label>Service Type</Label>
-                <p className="text-sm text-muted-foreground mt-1 capitalize">
-                  {booking?.service_type?.replace(/_/g, ' ')}
-                </p>
+                <Label htmlFor="pickup_time">Pickup Time</Label>
+                {isEditing ? (
+                  <Input
+                    id="pickup_time"
+                    type="time"
+                    value={formData.pickup_time}
+                    onChange={(e) => setFormData({ ...formData, pickup_time: e.target.value })}
+                  />
+                ) : (
+                  <p className="text-sm text-muted-foreground mt-1">{formData.pickup_time}</p>
+                )}
+              </div>
+              <div>
+                <Label htmlFor="service_type">Service Type</Label>
+                {isEditing ? (
+                  <Select
+                    value={formData.service_type}
+                    onValueChange={(value: Database['public']['Enums']['service_type']) => setFormData({ ...formData, service_type: value })}
+                  >
+                    <SelectTrigger id="service_type">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="airport_transfer">Airport Transfer</SelectItem>
+                      <SelectItem value="outstation_oneway">Outstation One Way</SelectItem>
+                      <SelectItem value="fullday">Full Day</SelectItem>
+                      <SelectItem value="halfday">Half Day</SelectItem>
+                    </SelectContent>
+                  </Select>
+                ) : (
+                  <p className="text-sm text-muted-foreground mt-1 capitalize">
+                    {formData.service_type?.replace(/_/g, ' ')}
+                  </p>
+                )}
               </div>
               <div>
                 <Label>Distance</Label>
@@ -269,10 +354,153 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
                 </p>
               </div>
               <div>
-                <Label>Total Fare</Label>
-                <p className="text-sm font-semibold text-muted-foreground mt-1">
-                  ₹{booking?.total_fare?.toLocaleString()}
-                </p>
+                <Label htmlFor="total_fare">Total Fare</Label>
+                {isEditing ? (
+                  <Input
+                    id="total_fare"
+                    type="number"
+                    value={formData.total_fare}
+                    onChange={(e) => setFormData({ ...formData, total_fare: parseFloat(e.target.value) })}
+                  />
+                ) : (
+                  <p className="text-sm font-semibold text-muted-foreground mt-1">
+                    ₹{formData.total_fare?.toLocaleString()}
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Passenger & Baggage Details */}
+          <div className="space-y-3 pt-2">
+            <h3 className="font-semibold text-sm">Passenger & Baggage</h3>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div>
+                <Label htmlFor="adults">Adults</Label>
+                {isEditing ? (
+                  <Input
+                    id="adults"
+                    type="number"
+                    min="1"
+                    value={formData.adults}
+                    onChange={(e) => setFormData({ ...formData, adults: parseInt(e.target.value) })}
+                  />
+                ) : (
+                  <p className="text-sm text-muted-foreground mt-1">{formData.adults}</p>
+                )}
+              </div>
+              <div>
+                <Label htmlFor="kids">Kids</Label>
+                {isEditing ? (
+                  <Input
+                    id="kids"
+                    type="number"
+                    min="0"
+                    value={formData.kids}
+                    onChange={(e) => setFormData({ ...formData, kids: parseInt(e.target.value) })}
+                  />
+                ) : (
+                  <p className="text-sm text-muted-foreground mt-1">{formData.kids}</p>
+                )}
+              </div>
+              <div>
+                <Label htmlFor="bags_23kg">Bags 23kg</Label>
+                {isEditing ? (
+                  <Input
+                    id="bags_23kg"
+                    type="number"
+                    min="0"
+                    value={formData.bags_23kg}
+                    onChange={(e) => setFormData({ ...formData, bags_23kg: parseInt(e.target.value) })}
+                  />
+                ) : (
+                  <p className="text-sm text-muted-foreground mt-1">{formData.bags_23kg}</p>
+                )}
+              </div>
+              <div>
+                <Label htmlFor="bags_15kg">Bags 15kg</Label>
+                {isEditing ? (
+                  <Input
+                    id="bags_15kg"
+                    type="number"
+                    min="0"
+                    value={formData.bags_15kg}
+                    onChange={(e) => setFormData({ ...formData, bags_15kg: parseInt(e.target.value) })}
+                  />
+                ) : (
+                  <p className="text-sm text-muted-foreground mt-1">{formData.bags_15kg}</p>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Vehicle & Driver Details */}
+          <div className="space-y-3 pt-2">
+            <h3 className="font-semibold text-sm">Vehicle & Driver Assignment</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <Label htmlFor="vehicle_id">Assigned Vehicle</Label>
+                {isEditing ? (
+                  <Select
+                    value={formData.vehicle_id}
+                    onValueChange={(value) => setFormData({ ...formData, vehicle_id: value })}
+                  >
+                    <SelectTrigger id="vehicle_id">
+                      <SelectValue placeholder="Select vehicle" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="unassigned">No vehicle assigned</SelectItem>
+                      {vehicles.map((vehicle) => (
+                        <SelectItem key={vehicle.id} value={vehicle.id}>
+                          {vehicle.name} ({vehicle.vehicle_type})
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                ) : (
+                  <p className="text-sm text-muted-foreground mt-1">
+                    {formData.vehicle_id === 'unassigned' || !formData.vehicle_id 
+                      ? 'Not assigned' 
+                      : vehicles.find(v => v.id === formData.vehicle_id)?.name || 'N/A'}
+                  </p>
+                )}
+              </div>
+              <div>
+                <Label htmlFor="cab_number">Cab Number</Label>
+                {isEditing ? (
+                  <Input
+                    id="cab_number"
+                    value={formData.cab_number}
+                    onChange={(e) => setFormData({ ...formData, cab_number: e.target.value })}
+                    placeholder="e.g., TN 01 AB 1234"
+                  />
+                ) : (
+                  <p className="text-sm text-muted-foreground mt-1">{formData.cab_number || 'N/A'}</p>
+                )}
+              </div>
+              <div>
+                <Label htmlFor="driver_name">Driver Name</Label>
+                {isEditing ? (
+                  <Input
+                    id="driver_name"
+                    value={formData.driver_name}
+                    onChange={(e) => setFormData({ ...formData, driver_name: e.target.value })}
+                  />
+                ) : (
+                  <p className="text-sm text-muted-foreground mt-1">{formData.driver_name || 'Not assigned'}</p>
+                )}
+              </div>
+              <div>
+                <Label htmlFor="driver_phone">Driver Mobile</Label>
+                {isEditing ? (
+                  <Input
+                    id="driver_phone"
+                    value={formData.driver_phone}
+                    onChange={(e) => setFormData({ ...formData, driver_phone: e.target.value })}
+                  />
+                ) : (
+                  <p className="text-sm text-muted-foreground mt-1">{formData.driver_phone || 'N/A'}</p>
+                )}
               </div>
             </div>
           </div>
@@ -326,44 +554,50 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
             </div>
           </div>
 
-          {/* Trip Details (continued) */}
+          {/* Special Notes */}
           <div className="space-y-3 pt-2">
-            <h3 className="font-semibold text-sm">Trip Details</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <Label>Pickup Location</Label>
-                <p className="text-sm text-muted-foreground mt-1">{pickupLocation}</p>
-              </div>
-              <div>
-                <Label>Drop-off Location</Label>
-                <p className="text-sm text-muted-foreground mt-1">{dropoffLocation}</p>
-              </div>
-              <div>
-                <Label>Pickup Date & Time</Label>
-                <p className="text-sm text-muted-foreground mt-1">
-                  {booking?.pickup_date} at {booking?.pickup_time}
-                </p>
-              </div>
-              <div>
-                <Label>Service Type</Label>
-                <p className="text-sm text-muted-foreground mt-1 capitalize">
-                  {booking?.service_type?.replace(/_/g, ' ')}
-                </p>
-              </div>
-              <div>
-                <Label>Distance</Label>
-                <p className="text-sm text-muted-foreground mt-1">
-                  {booking?.distance_km ? `${booking.distance_km} km` : 'N/A'}
-                </p>
-              </div>
-              <div>
-                <Label>Total Fare</Label>
-                <p className="text-sm font-semibold text-muted-foreground mt-1">
-                  ₹{booking?.total_fare?.toLocaleString()}
-                </p>
+            <h3 className="font-semibold text-sm">Special Notes</h3>
+            {isEditing ? (
+              <Textarea
+                value={formData.special_notes}
+                onChange={(e) => setFormData({ ...formData, special_notes: e.target.value })}
+                placeholder="Any special instructions..."
+                rows={3}
+              />
+            ) : (
+              <p className="text-sm text-muted-foreground">{formData.special_notes || 'None'}</p>
+            )}
+          </div>
+
+          {/* Communication History */}
+          {!isEditing && (
+            <div className="space-y-3 pt-2 border-t">
+              <h3 className="font-semibold text-sm">Communication History</h3>
+              <div className="grid grid-cols-1 gap-2 text-xs text-muted-foreground">
+                {booking?.email_sent_at && (
+                  <div className="flex items-center gap-2">
+                    <Mail className="h-3 w-3" />
+                    <span>Email sent: {new Date(booking.email_sent_at).toLocaleString()}</span>
+                  </div>
+                )}
+                {booking?.sms_sent_at && (
+                  <div className="flex items-center gap-2">
+                    <MessageSquare className="h-3 w-3" />
+                    <span>SMS sent: {new Date(booking.sms_sent_at).toLocaleString()}</span>
+                  </div>
+                )}
+                {booking?.invoice_sent_at && (
+                  <div className="flex items-center gap-2">
+                    <FileText className="h-3 w-3" />
+                    <span>Invoice sent: {new Date(booking.invoice_sent_at).toLocaleString()}</span>
+                  </div>
+                )}
+                {!booking?.email_sent_at && !booking?.sms_sent_at && !booking?.invoice_sent_at && (
+                  <p className="text-muted-foreground">No communications sent yet</p>
+                )}
               </div>
             </div>
-          </div>
+          )}
 
           {/* Notification Options */}
           {isEditing && (
