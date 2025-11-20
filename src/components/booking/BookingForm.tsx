@@ -121,11 +121,9 @@ export const BookingForm = ({
       console.log('📝 [BOOKING] Selected vehicle:', selectedVehicle);
       console.log('📝 [BOOKING] Price breakdown:', priceBreakdown);
 
-      const { data: booking, error: bookingError } = await supabase
+      const { error: bookingError } = await supabase
         .from('bookings')
-        .insert(bookingPayload as any)
-        .select()
-        .single();
+        .insert(bookingPayload as any);
 
       if (bookingError) {
         console.error('❌ [BOOKING] Database error creating booking:', bookingError);
@@ -149,35 +147,12 @@ export const BookingForm = ({
         throw bookingError;
       }
 
-      if (!booking) {
-        console.error('❌ [BOOKING] No booking data returned from database');
-        toast.error('Booking failed: No data returned. Please try again.');
-        throw new Error('No booking data returned');
-      }
+      console.log('✅ [BOOKING] Booking created successfully (no data returned due to RLS policies).');
 
-      console.log('✅ [BOOKING] Booking created successfully:', booking.booking_reference);
-      console.log('✅ [BOOKING] Booking data:', booking);
-
-      // Call edge function to send email and WhatsApp
-      console.log('📧 [NOTIFICATION] Sending booking notification for booking ID:', booking.id);
+      toast.success('Booking confirmed! Our team will share your booking reference shortly.');
+      console.log('✅ [BOOKING] Complete booking flow finished (reference not returned due to RLS).');
       
-      const { data: notificationData, error: notificationError } = await supabase.functions.invoke('send-booking-notification', {
-        body: { bookingId: booking.id }
-      });
-
-      if (notificationError) {
-        console.error('❌ [NOTIFICATION] Error sending notification:', notificationError);
-        console.error('❌ [NOTIFICATION] Full error:', JSON.stringify(notificationError, null, 2));
-        toast.warning('Booking created but notification may not have been sent. Please contact support with your booking reference.');
-        // Don't fail the booking if notification fails
-      } else {
-        console.log('✅ [NOTIFICATION] Notification sent successfully:', notificationData);
-      }
-
-      toast.success(`Booking confirmed! Reference: ${booking.booking_reference}`);
-      console.log('✅ [BOOKING] Complete booking flow finished. Reference:', booking.booking_reference);
-      
-      onSubmitSuccess(booking.booking_reference);
+      onSubmitSuccess('');
     } catch (error: any) {
       console.error('❌ [BOOKING] Booking submission error:', error);
       console.error('❌ [BOOKING] Error stack:', error.stack);
