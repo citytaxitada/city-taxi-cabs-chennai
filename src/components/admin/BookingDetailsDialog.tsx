@@ -5,10 +5,12 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import { Checkbox } from '@/components/ui/checkbox';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
-import { Loader2 } from 'lucide-react';
+import { Loader2, Mail, MessageSquare, FileText } from 'lucide-react';
 import { Database } from '@/integrations/supabase/types';
+import { LocationAutocomplete } from '@/components/LocationAutocomplete';
 
 type BookingStatus = Database['public']['Enums']['booking_status'];
 
@@ -37,10 +39,24 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
     status: 'pending' as BookingStatus,
     vehicle_id: '',
     special_notes: '',
+    pickup_location: '',
+    dropoff_location: '',
+    payment_method: 'cash',
+    payment_status: 'pending',
+    driver_name: '',
+    driver_phone: '',
   });
+  const [sendEmail, setSendEmail] = useState(false);
+  const [sendSMS, setSendSMS] = useState(false);
+  const [sendInvoice, setSendInvoice] = useState(false);
+  const [showGatewayFee, setShowGatewayFee] = useState(false);
 
   useEffect(() => {
     if (booking) {
+      const pickupLoc = getLocationName(booking.pickup_locations);
+      const dropoffLoc = getLocationName(booking.dropoff_locations);
+      const paymentMethod = booking.payment_method || 'cash';
+      
       setFormData({
         customer_name: booking.customer_name || '',
         customer_email: booking.customer_email || '',
@@ -48,7 +64,14 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
         status: booking.status || 'pending',
         vehicle_id: booking.vehicle_id || 'unassigned',
         special_notes: booking.special_notes || '',
+        pickup_location: pickupLoc,
+        dropoff_location: dropoffLoc,
+        payment_method: paymentMethod,
+        payment_status: booking.payment_status || 'pending',
+        driver_name: booking.driver_name || '',
+        driver_phone: booking.driver_phone || '',
       });
+      setShowGatewayFee(paymentMethod === 'card');
     }
     fetchVehicles();
   }, [booking]);
@@ -79,12 +102,44 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
           status: formData.status,
           vehicle_id: formData.vehicle_id === 'unassigned' ? null : formData.vehicle_id,
           special_notes: formData.special_notes,
+          pickup_locations: { name: formData.pickup_location },
+          dropoff_locations: { name: formData.dropoff_location },
+          payment_method: formData.payment_method,
+          payment_status: formData.payment_status,
+          driver_name: formData.driver_name,
+          driver_phone: formData.driver_phone,
         })
         .eq('id', booking.id);
 
       if (error) throw error;
 
-      toast.success('Booking updated successfully');
+      // Send notifications if requested
+      if (sendEmail || sendSMS) {
+        await supabase.functions.invoke('send-booking-notification', {
+          body: {
+            booking: {
+              ...booking,
+              ...formData,
+              id: booking.id,
+            },
+            notificationType: 'update',
+            sendEmail,
+            sendSMS,
+          },
+        });
+      }
+
+      // Send invoice if requested
+      if (sendInvoice) {
+        await supabase.functions.invoke('send-invoice', {
+          body: { bookingId: booking.id },
+        });
+        toast.success('Invoice sent successfully');
+      }
+
+      toast.success('Booking updated successfully!', {
+        description: 'Customer has been notified of the changes.',
+      });
       onUpdate();
       onOpenChange(false);
     } catch (error) {
@@ -173,6 +228,110 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <Label>Pickup Location</Label>
+                {isEditing ? (
+                  <LocationAutocomplete
+                    value={formData.pickup_location}
+                    onChange={(value) => setFormData({ ...formData, pickup_location: value })}
+                    placeholder="Enter pickup location"
+                  />
+                ) : (
+                  <p className="text-sm text-muted-foreground mt-1">{formData.pickup_location}</p>
+                )}
+              </div>
+              <div>
+                <Label>Drop-off Location</Label>
+                {isEditing ? (
+                  <LocationAutocomplete
+                    value={formData.dropoff_location}
+                    onChange={(value) => setFormData({ ...formData, dropoff_location: value })}
+                    placeholder="Enter drop-off location"
+                  />
+                ) : (
+                  <p className="text-sm text-muted-foreground mt-1">{formData.dropoff_location}</p>
+                )}
+              </div>
+              <div>
+                <Label>Pickup Date & Time</Label>
+                <p className="text-sm text-muted-foreground mt-1">
+                  {booking?.pickup_date} at {booking?.pickup_time}
+                </p>
+              </div>
+              <div>
+                <Label>Service Type</Label>
+                <p className="text-sm text-muted-foreground mt-1 capitalize">
+                  {booking?.service_type?.replace(/_/g, ' ')}
+                </p>
+              </div>
+              <div>
+                <Label>Distance</Label>
+                <p className="text-sm text-muted-foreground mt-1">
+                  {booking?.distance_km ? `${booking.distance_km} km` : 'N/A'}
+                </p>
+              </div>
+              <div>
+                <Label>Total Fare</Label>
+                <p className="text-sm font-semibold text-muted-foreground mt-1">
+                  ₹{booking?.total_fare?.toLocaleString()}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Payment Details */}
+          <div className="space-y-3 pt-2">
+            <h3 className="font-semibold text-sm">Payment Details</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <Label htmlFor="payment_method">Payment Method</Label>
+                <Select
+                  value={formData.payment_method}
+                  onValueChange={(value) => {
+                    setFormData({ ...formData, payment_method: value });
+                    setShowGatewayFee(value === 'card');
+                  }}
+                  disabled={!isEditing}
+                >
+                  <SelectTrigger id="payment_method">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="cash">Cash</SelectItem>
+                    <SelectItem value="card">Card</SelectItem>
+                    <SelectItem value="upi">UPI</SelectItem>
+                  </SelectContent>
+                </Select>
+                {showGatewayFee && (
+                  <p className="text-xs text-orange-600 mt-1">
+                    ⚠️ 3.5% additional charges for payment gateway
+                  </p>
+                )}
+              </div>
+              <div>
+                <Label htmlFor="payment_status">Payment Status</Label>
+                <Select
+                  value={formData.payment_status}
+                  onValueChange={(value) => setFormData({ ...formData, payment_status: value })}
+                  disabled={!isEditing}
+                >
+                  <SelectTrigger id="payment_status">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="pending">Pending</SelectItem>
+                    <SelectItem value="paid">Paid</SelectItem>
+                    <SelectItem value="failed">Failed</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+          </div>
+
+          {/* Trip Details (continued) */}
+          <div className="space-y-3 pt-2">
+            <h3 className="font-semibold text-sm">Trip Details</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <Label>Pickup Location</Label>
                 <p className="text-sm text-muted-foreground mt-1">{pickupLocation}</p>
               </div>
               <div>
@@ -206,39 +365,47 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
             </div>
           </div>
 
-          {/* Vehicle Assignment */}
-          <div>
-            <Label htmlFor="vehicle_id">Assign Vehicle</Label>
-            <Select
-              value={formData.vehicle_id}
-              onValueChange={(value) => setFormData({ ...formData, vehicle_id: value })}
-              disabled={!isEditing}
-            >
-              <SelectTrigger id="vehicle_id">
-                <SelectValue placeholder="Select a vehicle" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="unassigned">No vehicle assigned</SelectItem>
-                {vehicles.map((vehicle) => (
-                  <SelectItem key={vehicle.id} value={vehicle.id}>
-                    {vehicle.name} ({vehicle.vehicle_type})
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-
-          {/* Special Notes */}
-          <div>
-            <Label htmlFor="special_notes">Special Notes</Label>
-            <Textarea
-              id="special_notes"
-              value={formData.special_notes}
-              onChange={(e) => setFormData({ ...formData, special_notes: e.target.value })}
-              disabled={!isEditing}
-              rows={3}
-            />
-          </div>
+          {/* Notification Options */}
+          {isEditing && (
+            <div className="space-y-3 pt-2 border-t">
+              <h3 className="font-semibold text-sm">Notify Customer</h3>
+              <div className="space-y-2">
+                <div className="flex items-center space-x-2">
+                  <Checkbox
+                    id="send_email"
+                    checked={sendEmail}
+                    onCheckedChange={(checked) => setSendEmail(checked as boolean)}
+                  />
+                  <Label htmlFor="send_email" className="flex items-center gap-2 cursor-pointer">
+                    <Mail className="h-4 w-4" />
+                    Send Email Notification
+                  </Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <Checkbox
+                    id="send_sms"
+                    checked={sendSMS}
+                    onCheckedChange={(checked) => setSendSMS(checked as boolean)}
+                  />
+                  <Label htmlFor="send_sms" className="flex items-center gap-2 cursor-pointer">
+                    <MessageSquare className="h-4 w-4" />
+                    Send SMS Notification
+                  </Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <Checkbox
+                    id="send_invoice"
+                    checked={sendInvoice}
+                    onCheckedChange={(checked) => setSendInvoice(checked as boolean)}
+                  />
+                  <Label htmlFor="send_invoice" className="flex items-center gap-2 cursor-pointer">
+                    <FileText className="h-4 w-4" />
+                    Send Tax Invoice
+                  </Label>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
 
         <DialogFooter>
