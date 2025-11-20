@@ -39,7 +39,7 @@ serve(async (req) => {
     const requestBody = await req.json();
     console.log("📧 [EDGE] Request body:", JSON.stringify(requestBody, null, 2));
     
-    const { bookingId } = requestBody;
+    const bookingId = requestBody.booking?.id || requestBody.bookingId;
     console.log("📧 [EDGE] Processing notification for booking ID:", bookingId);
 
     // Initialize Supabase client
