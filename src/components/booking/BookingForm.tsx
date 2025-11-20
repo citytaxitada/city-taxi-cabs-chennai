@@ -121,38 +121,52 @@ export const BookingForm = ({
       console.log('📝 [BOOKING] Selected vehicle:', selectedVehicle);
       console.log('📝 [BOOKING] Price breakdown:', priceBreakdown);
 
-      const { error: bookingError } = await supabase
+      const { data: booking, error: bookingError } = await supabase
         .from('bookings')
-        .insert(bookingPayload as any);
+        .insert(bookingPayload as any)
+        .select('id, booking_reference')
+        .single();
 
       if (bookingError) {
         console.error('❌ [BOOKING] Database error creating booking:', bookingError);
-        console.error('❌ [BOOKING] Error code:', bookingError.code);
-        console.error('❌ [BOOKING] Error message:', bookingError.message);
-        console.error('❌ [BOOKING] Error details:', bookingError.details);
-        console.error('❌ [BOOKING] Error hint:', bookingError.hint);
+        console.error('❌ [BOOKING] Full error:', JSON.stringify(bookingError, null, 2));
+        console.error('❌ [BOOKING] Booking payload:', JSON.stringify(bookingPayload, null, 2));
         
-        // User-friendly error messages based on error code
-        if (bookingError.code === '42501') {
-          toast.error('Permission denied. Please refresh the page and try again. If the issue persists, contact support.');
-        } else if (bookingError.code === '23505') {
-          toast.error('This booking already exists. Please try again with different details.');
-        } else if (bookingError.code === '23503') {
-          toast.error('Invalid vehicle selected. Please refresh the page and try again.');
-        } else if (bookingError.code === '23502') {
-          toast.error('Missing required information. Please fill in all fields.');
+        if (bookingError.code === 'PGRST116') {
+          toast.error('Booking failed: Unable to retrieve booking details. Please contact support.');
+        } else if (bookingError.message.includes('violates')) {
+          toast.error('Booking failed: Invalid data provided. Please check your details.');
         } else {
-          toast.error(`Booking failed: ${bookingError.message}. Please try again or contact support.`);
+          toast.error('Booking failed. Please try again or contact support.');
         }
+        
         throw bookingError;
       }
 
-      console.log('✅ [BOOKING] Booking created successfully (no data returned due to RLS policies).');
+      if (!booking) {
+        console.error('❌ [BOOKING] No booking data returned from database');
+        toast.error('Booking failed: No data returned. Please try again.');
+        throw new Error('No booking data returned');
+      }
 
-      toast.success('Booking confirmed! Our team will share your booking reference shortly.');
-      console.log('✅ [BOOKING] Complete booking flow finished (reference not returned due to RLS).');
+      console.log('✅ [BOOKING] Booking created successfully:', booking.booking_reference);
+
+      // Send notifications via edge function
+      console.log('📧 [NOTIFICATION] Sending booking notification for booking ID:', booking.id);
       
-      onSubmitSuccess('');
+      const { error: notificationError } = await supabase.functions.invoke('send-booking-notification', {
+        body: { bookingId: booking.id }
+      });
+
+      if (notificationError) {
+        console.error('❌ [NOTIFICATION] Error sending notification:', notificationError);
+        toast.warning('Booking created but notifications may be delayed. Your reference: ' + booking.booking_reference);
+      } else {
+        console.log('✅ [NOTIFICATION] Notification sent successfully');
+        toast.success(`Booking confirmed! Reference: ${booking.booking_reference}`);
+      }
+      
+      onSubmitSuccess(booking.booking_reference);
     } catch (error: any) {
       console.error('❌ [BOOKING] Booking submission error:', error);
       console.error('❌ [BOOKING] Error stack:', error.stack);
