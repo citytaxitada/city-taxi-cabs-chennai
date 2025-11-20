@@ -1,7 +1,8 @@
-import { Menu } from "lucide-react";
+import { Menu, LogIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import logo from "@/assets/city-cabs-logo-optimized.webp";
+import { Link } from "react-router-dom";
+import logo from "@/assets/city-cabs-logo.webp";
 
 const Header = () => {
   const menuItems = [
@@ -49,6 +50,13 @@ const Header = () => {
 
         {/* CTA Buttons */}
         <div className="flex items-center gap-2">
+          <Link to="/auth">
+            <Button variant="outline" size="sm" className="hidden md:flex items-center gap-2">
+              <LogIn className="h-4 w-4" />
+              Admin
+            </Button>
+          </Link>
+          
           <a 
             href="https://www.google.com/search?q=City+Cabs+Chennai"
             target="_blank"
@@ -73,6 +81,13 @@ const Header = () => {
             </SheetTrigger>
             <SheetContent>
               <nav className="flex flex-col gap-4 mt-8">
+                <Link
+                  to="/auth"
+                  className="text-lg font-medium transition-colors hover:text-primary flex items-center gap-2"
+                >
+                  <LogIn className="h-4 w-4" />
+                  Admin Login
+                </Link>
                 {menuItems.map((item) => (
                   <a
                     key={item.name}
