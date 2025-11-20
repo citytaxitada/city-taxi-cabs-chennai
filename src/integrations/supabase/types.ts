@@ -21,6 +21,8 @@ export type Database = {
           bags_23kg: number
           base_fare: number
           booking_reference: string
+          cancellation_remarks: string | null
+          cancelled_by: string | null
           child_seat_charge: number | null
           created_at: string | null
           customer_address: string | null
@@ -32,6 +34,10 @@ export type Database = {
           driver_name: string | null
           driver_phone: string | null
           dropoff_locations: Json
+          edit_history: Json | null
+          edit_remarks: string | null
+          edited_at: string | null
+          edited_by: string | null
           email_sent_at: string | null
           extra_baggage_charge: number | null
           id: string
@@ -60,6 +66,8 @@ export type Database = {
           bags_23kg?: number
           base_fare: number
           booking_reference: string
+          cancellation_remarks?: string | null
+          cancelled_by?: string | null
           child_seat_charge?: number | null
           created_at?: string | null
           customer_address?: string | null
@@ -71,6 +79,10 @@ export type Database = {
           driver_name?: string | null
           driver_phone?: string | null
           dropoff_locations: Json
+          edit_history?: Json | null
+          edit_remarks?: string | null
+          edited_at?: string | null
+          edited_by?: string | null
           email_sent_at?: string | null
           extra_baggage_charge?: number | null
           id?: string
@@ -99,6 +111,8 @@ export type Database = {
           bags_23kg?: number
           base_fare?: number
           booking_reference?: string
+          cancellation_remarks?: string | null
+          cancelled_by?: string | null
           child_seat_charge?: number | null
           created_at?: string | null
           customer_address?: string | null
@@ -110,6 +124,10 @@ export type Database = {
           driver_name?: string | null
           driver_phone?: string | null
           dropoff_locations?: Json
+          edit_history?: Json | null
+          edit_remarks?: string | null
+          edited_at?: string | null
+          edited_by?: string | null
           email_sent_at?: string | null
           extra_baggage_charge?: number | null
           id?: string

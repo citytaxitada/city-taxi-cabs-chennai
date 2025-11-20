@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import { useAuth } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/button';
@@ -11,16 +11,23 @@ import { BookingsTable } from '@/components/admin/BookingsTable';
 import { VehiclesManager } from '@/components/admin/VehiclesManager';
 import { UserRolesManager } from '@/components/admin/UserRolesManager';
 import { supabase } from '@/integrations/supabase/client';
+import { format } from 'date-fns';
+
+type BookingFilterStatus = 'all' | 'pending' | 'confirmed' | 'completed' | 'cancelled' | 'deleted' | 'edited';
 
 export default function Admin() {
   const navigate = useNavigate();
   const { user, role, loading, signOut, hasAdminAccess } = useAuth();
+  const [currentTime, setCurrentTime] = useState(new Date());
+  const [statusFilter, setStatusFilter] = useState<BookingFilterStatus>('all');
   const [stats, setStats] = useState({
     totalBookings: 0,
     pendingBookings: 0,
     confirmedBookings: 0,
     completedBookings: 0,
     cancelledBookings: 0,
+    deletedBookings: 0,
+    editedBookings: 0,
     totalVehicles: 0,
   });
 
@@ -36,34 +43,45 @@ export default function Admin() {
     }
   }, [user, hasAdminAccess]);
 
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentTime(new Date());
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
   const fetchStats = async () => {
     try {
-      // Fetch bookings stats
       const { data: bookings, error: bookingsError } = await supabase
         .from('bookings')
-        .select('status', { count: 'exact' });
+        .select('status, deleted_at, edited_at');
 
       if (bookingsError) throw bookingsError;
 
-      const pending = bookings?.filter(b => b.status === 'pending').length || 0;
-      const confirmed = bookings?.filter(b => b.status === 'confirmed').length || 0;
-      const completed = bookings?.filter(b => b.status === 'completed').length || 0;
-      const cancelled = bookings?.filter(b => b.status === 'cancelled').length || 0;
+      const activeBookings = bookings?.filter(b => !b.deleted_at) || [];
+      const totalBookings = activeBookings.length;
+      const pendingBookings = activeBookings.filter(b => b.status === 'pending').length;
+      const confirmedBookings = activeBookings.filter(b => b.status === 'confirmed').length;
+      const completedBookings = activeBookings.filter(b => b.status === 'completed').length;
+      const cancelledBookings = activeBookings.filter(b => b.status === 'cancelled').length;
+      const deletedBookings = bookings?.filter(b => b.deleted_at).length || 0;
+      const editedBookings = activeBookings.filter(b => b.edited_at).length;
 
-      // Fetch vehicles count
-      const { count: vehiclesCount, error: vehiclesError } = await supabase
+      const { count: vehicleCount, error: vehiclesError } = await supabase
         .from('vehicles')
         .select('*', { count: 'exact', head: true });
 
       if (vehiclesError) throw vehiclesError;
 
       setStats({
-        totalBookings: bookings?.length || 0,
-        pendingBookings: pending,
-        confirmedBookings: confirmed,
-        completedBookings: completed,
-        cancelledBookings: cancelled,
-        totalVehicles: vehiclesCount || 0,
+        totalBookings,
+        pendingBookings,
+        confirmedBookings,
+        completedBookings,
+        cancelledBookings,
+        deletedBookings,
+        editedBookings,
+        totalVehicles: vehicleCount || 0,
       });
     } catch (error) {
       console.error('Error fetching stats:', error);
@@ -103,7 +121,7 @@ export default function Admin() {
         {/* Header */}
         <header className="bg-background border-b sticky top-0 z-10">
           <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-6">
               <Button
                 variant="ghost"
                 size="sm"
@@ -114,16 +132,30 @@ export default function Admin() {
                 Back to Home
               </Button>
               <div>
-                <h1 className="text-2xl font-bold text-foreground">City Cabs Admin</h1>
-                <p className="text-sm text-muted-foreground">
-                  Welcome back! Role: <span className="font-semibold capitalize">{role || 'User'}</span>
-                </p>
+                <h1 className="text-3xl font-bold text-foreground animate-pulse">Dashboard</h1>
+                <div className="flex items-center gap-3 mt-1">
+                  <Calendar className="h-4 w-4 text-muted-foreground" />
+                  <span className="text-sm font-bold animate-pulse">
+                    {format(currentTime, 'dd/MM/yyyy')}
+                  </span>
+                  <span className="text-sm font-bold text-blue-600 animate-pulse">
+                    {format(currentTime, 'HH:mm:ss')}
+                  </span>
+                </div>
               </div>
             </div>
-            <Button variant="outline" onClick={handleSignOut}>
-              <LogOut className="mr-2 h-4 w-4" />
-              Sign Out
-            </Button>
+            <div className="flex gap-2">
+              <Link to="/admin/settings">
+                <Button variant="outline" size="sm">
+                  <Settings className="h-4 w-4 mr-2" />
+                  Dashboard Settings
+                </Button>
+              </Link>
+              <Button variant="outline" onClick={handleSignOut}>
+                <LogOut className="mr-2 h-4 w-4" />
+                Sign Out
+              </Button>
+            </div>
           </div>
         </header>
 
@@ -139,59 +171,103 @@ export default function Admin() {
             </Card>
           )}
 
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5 mb-8">
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Total Bookings</CardTitle>
-                <Calendar className="h-4 w-4 text-muted-foreground" />
+          {/* Stats Cards - Top */}
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 mb-8">
+            <Card 
+              className="cursor-pointer hover:shadow-lg transition-shadow"
+              onClick={() => setStatusFilter('all')}
+            >
+              <CardHeader className="pb-2">
+                <CardTitle className="text-xs font-medium text-muted-foreground">
+                  Total Bookings
+                </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">{stats.totalBookings}</div>
-                <p className="text-xs text-muted-foreground">All time bookings</p>
+                <div className="text-2xl font-bold text-primary">{stats.totalBookings}</div>
               </CardContent>
             </Card>
 
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Completed</CardTitle>
-                <Calendar className="h-4 w-4 text-muted-foreground" />
+            <Card 
+              className="cursor-pointer hover:shadow-lg transition-shadow"
+              onClick={() => setStatusFilter('completed')}
+            >
+              <CardHeader className="pb-2">
+                <CardTitle className="text-xs font-medium text-muted-foreground">
+                  Completed
+                </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold text-blue-600">{stats.completedBookings}</div>
-                <p className="text-xs text-muted-foreground">Successfully completed</p>
               </CardContent>
             </Card>
 
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Pending</CardTitle>
-                <Users className="h-4 w-4 text-muted-foreground" />
+            <Card 
+              className="cursor-pointer hover:shadow-lg transition-shadow"
+              onClick={() => setStatusFilter('pending')}
+            >
+              <CardHeader className="pb-2">
+                <CardTitle className="text-xs font-medium text-muted-foreground">
+                  Pending
+                </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold text-yellow-600">{stats.pendingBookings}</div>
-                <p className="text-xs text-muted-foreground">Awaiting action</p>
               </CardContent>
             </Card>
 
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Confirmed</CardTitle>
-                <Calendar className="h-4 w-4 text-muted-foreground" />
+            <Card 
+              className="cursor-pointer hover:shadow-lg transition-shadow"
+              onClick={() => setStatusFilter('confirmed')}
+            >
+              <CardHeader className="pb-2">
+                <CardTitle className="text-xs font-medium text-muted-foreground">
+                  Confirmed
+                </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold text-green-600">{stats.confirmedBookings}</div>
-                <p className="text-xs text-muted-foreground">Ready to go</p>
               </CardContent>
             </Card>
 
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Cancelled</CardTitle>
-                <Settings className="h-4 w-4 text-muted-foreground" />
+            <Card 
+              className="cursor-pointer hover:shadow-lg transition-shadow"
+              onClick={() => setStatusFilter('cancelled')}
+            >
+              <CardHeader className="pb-2">
+                <CardTitle className="text-xs font-medium text-muted-foreground">
+                  Cancelled
+                </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold text-red-600">{stats.cancelledBookings}</div>
-                <p className="text-xs text-muted-foreground">Cancelled bookings</p>
+              </CardContent>
+            </Card>
+
+            <Card 
+              className="cursor-pointer hover:shadow-lg transition-shadow"
+              onClick={() => setStatusFilter('edited')}
+            >
+              <CardHeader className="pb-2">
+                <CardTitle className="text-xs font-medium text-muted-foreground">
+                  Edited
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold text-purple-600">{stats.editedBookings}</div>
+              </CardContent>
+            </Card>
+
+            <Card 
+              className="cursor-pointer hover:shadow-lg transition-shadow"
+              onClick={() => setStatusFilter('deleted')}
+            >
+              <CardHeader className="pb-2">
+                <CardTitle className="text-xs font-medium text-muted-foreground">
+                  Deleted
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold text-gray-600">{stats.deletedBookings}</div>
               </CardContent>
             </Card>
           </div>
@@ -214,7 +290,7 @@ export default function Admin() {
             
             <TabsContent value="bookings" className="mt-6">
               {hasAdminAccess ? (
-                <BookingsTable />
+                <BookingsTable statusFilter={statusFilter} onStatsChange={fetchStats} />
               ) : (
                 <Card>
                   <CardContent className="py-12 text-center text-muted-foreground">

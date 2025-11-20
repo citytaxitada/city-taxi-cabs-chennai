@@ -3,16 +3,18 @@ import { supabase } from '@/integrations/supabase/client';
 import { Database } from '@/integrations/supabase/types';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 import { toast } from 'sonner';
 import { Loader2, Search, Calendar, Phone, Mail, Eye, Pencil, Trash2, MapPin } from 'lucide-react';
-import { format } from 'date-fns';
+import { format, differenceInDays, parseISO } from 'date-fns';
 import { BookingDetailsDialog } from './BookingDetailsDialog';
 
 type BookingStatus = Database['public']['Enums']['booking_status'];
+type BookingFilterStatus = 'all' | 'pending' | 'confirmed' | 'completed' | 'cancelled' | 'deleted' | 'edited';
 
 interface Booking {
   id: string;
@@ -31,29 +33,41 @@ interface Booking {
   dropoff_locations: any;
   vehicle_id: string | null;
   special_notes: string | null;
+  deleted_at: string | null;
+  edited_at: string | null;
+  edited_by: string | null;
+  edit_remarks: string | null;
+  edit_history: any;
+  cancelled_by: string | null;
+  cancellation_remarks: string | null;
 }
 
-export function BookingsTable() {
+interface BookingsTableProps {
+  statusFilter?: BookingFilterStatus;
+  onStatsChange?: () => void;
+}
+
+export function BookingsTable({ statusFilter: parentStatusFilter = 'all', onStatsChange }: BookingsTableProps) {
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
-  const [statusFilter, setStatusFilter] = useState<string>('all');
+  const [localStatusFilter, setLocalStatusFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
   const [dialogMode, setDialogMode] = useState<'view' | 'edit'>('view');
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [bookingToDelete, setBookingToDelete] = useState<string | null>(null);
-  const [deletedCount, setDeletedCount] = useState(0);
+
+  const statusFilter = parentStatusFilter || localStatusFilter;
 
   useEffect(() => {
     fetchBookings();
-    fetchDeletedCount();
     
     // Subscribe to realtime changes
     const channel = supabase
       .channel('bookings-changes')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'bookings' }, () => {
         fetchBookings();
-        fetchDeletedCount();
+        onStatsChange?.();
       })
       .subscribe();
 
@@ -67,7 +81,6 @@ export function BookingsTable() {
       const { data, error } = await supabase
         .from('bookings')
         .select('*')
-        .is('deleted_at', null)
         .order('pickup_date', { ascending: false })
         .order('pickup_time', { ascending: false })
         .order('created_at', { ascending: false });
@@ -82,30 +95,25 @@ export function BookingsTable() {
     }
   };
 
-  const fetchDeletedCount = async () => {
-    try {
-      const { count, error } = await supabase
-        .from('bookings')
-        .select('*', { count: 'exact', head: true })
-        .not('deleted_at', 'is', null);
-
-      if (error) throw error;
-      setDeletedCount(count || 0);
-    } catch (error) {
-      console.error('Error fetching deleted count:', error);
-    }
-  };
-
   const updateBookingStatus = async (bookingId: string, newStatus: BookingStatus) => {
     try {
+      const { data: { user } } = await supabase.auth.getUser();
+      const updates: any = { status: newStatus };
+
+      if (newStatus === 'cancelled') {
+        updates.cancelled_by = user?.id;
+        // You can prompt for cancellation remarks here
+      }
+
       const { error } = await supabase
         .from('bookings')
-        .update({ status: newStatus })
+        .update(updates)
         .eq('id', bookingId);
 
       if (error) throw error;
       toast.success('Booking status updated');
       fetchBookings();
+      onStatsChange?.();
     } catch (error) {
       console.error('Error updating booking:', error);
       toast.error('Failed to update booking status');
@@ -125,6 +133,7 @@ export function BookingsTable() {
       
       toast.success('Booking deleted successfully');
       fetchBookings();
+      onStatsChange?.();
     } catch (error) {
       console.error('Error deleting booking:', error);
       toast.error('Failed to delete booking');
@@ -163,7 +172,18 @@ export function BookingsTable() {
   };
 
   const filteredBookings = bookings.filter(booking => {
-    const matchesStatus = statusFilter === 'all' || booking.status === statusFilter;
+    // Filter by status
+    let matchesStatus = false;
+    if (statusFilter === 'all') {
+      matchesStatus = !booking.deleted_at;
+    } else if (statusFilter === 'deleted') {
+      matchesStatus = !!booking.deleted_at;
+    } else if (statusFilter === 'edited') {
+      matchesStatus = !!booking.edited_at && !booking.deleted_at;
+    } else {
+      matchesStatus = booking.status === statusFilter && !booking.deleted_at;
+    }
+
     const matchesSearch = 
       booking.booking_reference.toLowerCase().includes(searchQuery.toLowerCase()) ||
       booking.customer_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -172,6 +192,21 @@ export function BookingsTable() {
     
     return matchesStatus && matchesSearch;
   });
+
+  const getDateColor = (pickupDate: string) => {
+    const daysUntil = differenceInDays(parseISO(pickupDate), new Date());
+    return daysUntil <= 2 ? 'text-red-600 font-bold' : '';
+  };
+
+  const stats = {
+    total: filteredBookings.length,
+    completed: filteredBookings.filter(b => b.status === 'completed' && !b.deleted_at).length,
+    pending: filteredBookings.filter(b => b.status === 'pending' && !b.deleted_at).length,
+    confirmed: filteredBookings.filter(b => b.status === 'confirmed' && !b.deleted_at).length,
+    cancelled: filteredBookings.filter(b => b.status === 'cancelled' && !b.deleted_at).length,
+    edited: filteredBookings.filter(b => b.edited_at && !b.deleted_at).length,
+    deleted: bookings.filter(b => b.deleted_at).length,
+  };
 
   if (loading) {
     return (
@@ -194,18 +229,22 @@ export function BookingsTable() {
             className="pl-10"
           />
         </div>
-        <Select value={statusFilter} onValueChange={setStatusFilter}>
-          <SelectTrigger className="w-full sm:w-[180px]">
-            <SelectValue placeholder="Filter by status" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All Statuses</SelectItem>
-            <SelectItem value="pending">Pending</SelectItem>
-            <SelectItem value="confirmed">Confirmed</SelectItem>
-            <SelectItem value="completed">Completed</SelectItem>
-            <SelectItem value="cancelled">Cancelled</SelectItem>
-          </SelectContent>
-        </Select>
+        {!parentStatusFilter && (
+          <Select value={localStatusFilter} onValueChange={setLocalStatusFilter}>
+            <SelectTrigger className="w-full sm:w-[180px]">
+              <SelectValue placeholder="Filter by status" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Statuses</SelectItem>
+              <SelectItem value="pending">Pending</SelectItem>
+              <SelectItem value="confirmed">Confirmed</SelectItem>
+              <SelectItem value="completed">Completed</SelectItem>
+              <SelectItem value="cancelled">Cancelled</SelectItem>
+              <SelectItem value="edited">Edited</SelectItem>
+              <SelectItem value="deleted">Deleted</SelectItem>
+            </SelectContent>
+          </Select>
+        )}
       </div>
 
       {/* Table */}
@@ -257,11 +296,11 @@ export function BookingsTable() {
                     </TableCell>
                     <TableCell>
                       <div className="space-y-1">
-                        <div className="flex items-center gap-1 text-sm">
+                        <div className={`flex items-center gap-1 text-sm ${getDateColor(booking.pickup_date)}`}>
                           <Calendar className="h-3 w-3" />
-                          {format(new Date(booking.pickup_date), 'MMM dd, yyyy')}
+                          {format(new Date(booking.pickup_date), 'dd/MM/yyyy')}
                         </div>
-                        <div className="text-xs text-muted-foreground">
+                        <div className="text-xs font-semibold text-blue-600">
                           {booking.pickup_time.substring(0, 5)}
                         </div>
                       </div>
@@ -288,20 +327,33 @@ export function BookingsTable() {
                       ₹{booking.total_fare.toLocaleString()}
                     </TableCell>
                     <TableCell>
-                      <Select
-                        value={booking.status}
-                        onValueChange={(value: BookingStatus) => updateBookingStatus(booking.id, value)}
-                      >
-                        <SelectTrigger className="w-[130px]">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="pending">Pending</SelectItem>
-                          <SelectItem value="confirmed">Confirmed</SelectItem>
-                          <SelectItem value="completed">Completed</SelectItem>
-                          <SelectItem value="cancelled">Cancelled</SelectItem>
-                        </SelectContent>
-                      </Select>
+                      <div className="space-y-1">
+                        <Select
+                          value={booking.status}
+                          onValueChange={(value: BookingStatus) => updateBookingStatus(booking.id, value)}
+                          disabled={!!booking.deleted_at}
+                        >
+                          <SelectTrigger className="w-[130px]">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="pending">Pending</SelectItem>
+                            <SelectItem value="confirmed">Confirmed</SelectItem>
+                            <SelectItem value="completed">Completed</SelectItem>
+                            <SelectItem value="cancelled">Cancelled</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        {booking.edited_at && (
+                          <Badge variant="outline" className="text-xs bg-purple-50 text-purple-700 border-purple-200">
+                            Edited
+                          </Badge>
+                        )}
+                        {booking.cancellation_remarks && booking.status === 'cancelled' && (
+                          <div className="text-xs text-red-600 mt-1">
+                            Reason: {booking.cancellation_remarks}
+                          </div>
+                        )}
+                      </div>
                     </TableCell>
                     <TableCell className="text-center">
                       <div className="flex items-center justify-center gap-2">
@@ -346,13 +398,55 @@ export function BookingsTable() {
       </div>
 
       {/* Summary */}
-      <div className="flex flex-wrap gap-4 text-sm">
-        <div className="font-semibold text-foreground">Total Bookings: <span className="text-primary">{filteredBookings.length}</span></div>
-        <div className="text-muted-foreground">Completed: <span className="text-blue-600 font-medium">{filteredBookings.filter(b => b.status === 'completed').length}</span></div>
-        <div className="text-muted-foreground">Pending: <span className="text-yellow-600 font-medium">{filteredBookings.filter(b => b.status === 'pending').length}</span></div>
-        <div className="text-muted-foreground">Confirmed: <span className="text-green-600 font-medium">{filteredBookings.filter(b => b.status === 'confirmed').length}</span></div>
-        <div className="text-muted-foreground">Cancelled: <span className="text-red-600 font-medium">{filteredBookings.filter(b => b.status === 'cancelled').length}</span></div>
-        <div className="text-muted-foreground">Deleted: <span className="text-gray-600 font-medium">{deletedCount}</span></div>
+      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 mt-6">
+        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => setLocalStatusFilter('all')}>
+          <CardContent className="p-4">
+            <div className="text-xs text-muted-foreground mb-1">Total Bookings</div>
+            <div className="text-2xl font-bold text-primary">{stats.total}</div>
+          </CardContent>
+        </Card>
+
+        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => setLocalStatusFilter('completed')}>
+          <CardContent className="p-4">
+            <div className="text-xs text-muted-foreground mb-1">Completed</div>
+            <div className="text-2xl font-bold text-blue-600">{stats.completed}</div>
+          </CardContent>
+        </Card>
+
+        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => setLocalStatusFilter('pending')}>
+          <CardContent className="p-4">
+            <div className="text-xs text-muted-foreground mb-1">Pending</div>
+            <div className="text-2xl font-bold text-yellow-600">{stats.pending}</div>
+          </CardContent>
+        </Card>
+
+        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => setLocalStatusFilter('confirmed')}>
+          <CardContent className="p-4">
+            <div className="text-xs text-muted-foreground mb-1">Confirmed</div>
+            <div className="text-2xl font-bold text-green-600">{stats.confirmed}</div>
+          </CardContent>
+        </Card>
+
+        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => setLocalStatusFilter('cancelled')}>
+          <CardContent className="p-4">
+            <div className="text-xs text-muted-foreground mb-1">Cancelled</div>
+            <div className="text-2xl font-bold text-red-600">{stats.cancelled}</div>
+          </CardContent>
+        </Card>
+
+        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => setLocalStatusFilter('edited')}>
+          <CardContent className="p-4">
+            <div className="text-xs text-muted-foreground mb-1">Edited</div>
+            <div className="text-2xl font-bold text-purple-600">{stats.edited}</div>
+          </CardContent>
+        </Card>
+
+        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => setLocalStatusFilter('deleted')}>
+          <CardContent className="p-4">
+            <div className="text-xs text-muted-foreground mb-1">Deleted</div>
+            <div className="text-2xl font-bold text-gray-600">{stats.deleted}</div>
+          </CardContent>
+        </Card>
       </div>
 
       {/* Booking Details Dialog */}
