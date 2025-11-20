@@ -35,14 +35,23 @@ serve(async (req) => {
   }
 
   try {
-    const { bookingId } = await req.json();
+    console.log("📧 [EDGE] Notification function called");
+    const requestBody = await req.json();
+    console.log("📧 [EDGE] Request body:", JSON.stringify(requestBody, null, 2));
+    
+    const { bookingId } = requestBody;
+    console.log("📧 [EDGE] Processing notification for booking ID:", bookingId);
 
     // Initialize Supabase client
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    console.log("📧 [EDGE] Supabase URL:", supabaseUrl);
+    console.log("📧 [EDGE] Service role key present:", !!supabaseKey);
+    
     const supabase = createClient(supabaseUrl, supabaseKey);
 
     // Fetch booking details
+    console.log("📧 [EDGE] Fetching booking details...");
     const { data: booking, error: bookingError } = await supabase
       .from("bookings")
       .select(`
@@ -52,24 +61,38 @@ serve(async (req) => {
       .eq("id", bookingId)
       .single();
 
-    if (bookingError || !booking) {
+    if (bookingError) {
+      console.error("❌ [EDGE] Error fetching booking:", bookingError);
+      throw new Error(`Booking fetch error: ${bookingError.message}`);
+    }
+
+    if (!booking) {
+      console.error("❌ [EDGE] Booking not found for ID:", bookingId);
       throw new Error("Booking not found");
     }
+    
+    console.log("✅ [EDGE] Booking fetched successfully:", booking.booking_reference);
 
     const bookingData = booking as unknown as BookingData;
 
     // Initialize Resend
-    const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
+    const resendApiKey = Deno.env.get("RESEND_API_KEY");
+    console.log("📧 [EDGE] Resend API key present:", !!resendApiKey);
+    const resend = new Resend(resendApiKey);
 
     // Format pickup locations
+    console.log("📧 [EDGE] Formatting locations...");
     const pickupText = bookingData.pickup_locations
       .map((loc: any) => loc.value)
       .join(" → ");
     const dropoffText = bookingData.dropoff_locations
       .map((loc: any) => loc.value)
       .join(" → ");
+    console.log("📧 [EDGE] Pickup:", pickupText);
+    console.log("📧 [EDGE] Dropoff:", dropoffText);
 
     // Send email
+    console.log("📧 [EDGE] Preparing email...");
     const emailHtml = `
       <h2>New Booking Request - ${bookingData.booking_reference}</h2>
       <table style="border-collapse: collapse; width: 100%; max-width: 600px;">
@@ -133,12 +156,14 @@ serve(async (req) => {
       </p>
     `;
 
-    await resend.emails.send({
+    console.log("📧 [EDGE] Sending email to booking@citycabs.in...");
+    const emailResult = await resend.emails.send({
       from: "City Cabs Chennai <booking@citycabs.in>",
       to: ["booking@citycabs.in"],
       subject: `New Booking #${bookingData.booking_reference} - ${bookingData.customer_name}`,
       html: emailHtml,
     });
+    console.log("✅ [EDGE] Email sent successfully:", emailResult);
 
     // Format WhatsApp message
     const whatsappMessage = `🚖 *New Booking Request*
@@ -174,18 +199,30 @@ ${bookingData.special_notes ? `📝 *Notes*: ${bookingData.special_notes}\n` : '
 
     // Note: WhatsApp API integration would go here
     // For now, we'll log the message
-    console.log("WhatsApp message to send to +918428297982:", whatsappMessage);
+    console.log("📱 [EDGE] WhatsApp message prepared for +918428297982");
+    console.log("📱 [EDGE] WhatsApp message content:", whatsappMessage);
 
+    console.log("✅ [EDGE] Notification processing complete");
     return new Response(
-      JSON.stringify({ success: true, message: "Notifications sent successfully" }),
+      JSON.stringify({ 
+        success: true, 
+        message: "Notifications sent successfully",
+        bookingReference: bookingData.booking_reference
+      }),
       {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       }
     );
   } catch (error: any) {
-    console.error("Error in send-booking-notification:", error);
+    console.error("❌ [EDGE] Error in send-booking-notification:", error);
+    console.error("❌ [EDGE] Error stack:", error.stack);
+    console.error("❌ [EDGE] Error details:", JSON.stringify(error, null, 2));
+    
     return new Response(
-      JSON.stringify({ error: error.message }),
+      JSON.stringify({ 
+        error: error.message || "Unknown error occurred",
+        details: error.toString()
+      }),
       {
         status: 500,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
