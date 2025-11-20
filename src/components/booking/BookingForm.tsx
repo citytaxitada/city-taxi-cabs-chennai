@@ -120,7 +120,19 @@ export const BookingForm = ({
         .select()
         .single();
 
-      if (bookingError) throw bookingError;
+      if (bookingError) {
+        console.error('Database error creating booking:', bookingError);
+        toast.error(`Booking failed: ${bookingError.message}`);
+        throw bookingError;
+      }
+
+      if (!booking) {
+        console.error('No booking data returned from database');
+        toast.error('Booking failed: No data returned');
+        throw new Error('No booking data returned');
+      }
+
+      console.log('Booking created successfully:', booking.booking_reference);
 
       // Call edge function to send email and WhatsApp
       const { error: notificationError } = await supabase.functions.invoke('send-booking-notification', {
@@ -129,13 +141,16 @@ export const BookingForm = ({
 
       if (notificationError) {
         console.error('Notification error:', notificationError);
+        toast.error('Booking created but notification failed');
         // Don't fail the booking if notification fails
       }
 
+      toast.success(`Booking confirmed! Reference: ${booking.booking_reference}`);
       onSubmitSuccess(booking.booking_reference);
     } catch (error: any) {
-      console.error('Booking error:', error);
-      toast.error("Failed to create booking. Please try again.");
+      console.error('Booking submission error:', error);
+      const errorMessage = error?.message || 'Unknown error occurred';
+      toast.error(`Failed to create booking: ${errorMessage}`);
     } finally {
       setLoading(false);
     }
