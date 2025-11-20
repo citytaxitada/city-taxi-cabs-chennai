@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { toast } from 'sonner';
-import { Loader2, LogOut, Users, Car, Calendar, Settings } from 'lucide-react';
+import { Loader2, LogOut, Users, Car, Calendar, Settings, ArrowLeft } from 'lucide-react';
 import { BookingsTable } from '@/components/admin/BookingsTable';
 import { VehiclesManager } from '@/components/admin/VehiclesManager';
 import { UserRolesManager } from '@/components/admin/UserRolesManager';
@@ -97,11 +97,22 @@ export default function Admin() {
         {/* Header */}
         <header className="bg-background border-b sticky top-0 z-10">
           <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-bold text-foreground">City Cabs Admin</h1>
-              <p className="text-sm text-muted-foreground">
-                Welcome back! Role: <span className="font-semibold capitalize">{role || 'User'}</span>
-              </p>
+            <div className="flex items-center gap-4">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => navigate('/')}
+                className="gap-2"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                Back to Home
+              </Button>
+              <div>
+                <h1 className="text-2xl font-bold text-foreground">City Cabs Admin</h1>
+                <p className="text-sm text-muted-foreground">
+                  Welcome back! Role: <span className="font-semibold capitalize">{role || 'User'}</span>
+                </p>
+              </div>
             </div>
             <Button variant="outline" onClick={handleSignOut}>
               <LogOut className="mr-2 h-4 w-4" />

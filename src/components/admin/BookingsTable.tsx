@@ -6,9 +6,11 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 import { toast } from 'sonner';
-import { Loader2, Search, Calendar, Phone, Mail } from 'lucide-react';
+import { Loader2, Search, Calendar, Phone, Mail, Eye, Pencil, Trash2, MapPin } from 'lucide-react';
 import { format } from 'date-fns';
+import { BookingDetailsDialog } from './BookingDetailsDialog';
 
 type BookingStatus = Database['public']['Enums']['booking_status'];
 
@@ -27,6 +29,8 @@ interface Booking {
   created_at: string;
   pickup_locations: any;
   dropoff_locations: any;
+  vehicle_id: string | null;
+  special_notes: string | null;
 }
 
 export function BookingsTable() {
@@ -34,6 +38,10 @@ export function BookingsTable() {
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
+  const [dialogMode, setDialogMode] = useState<'view' | 'edit'>('view');
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [bookingToDelete, setBookingToDelete] = useState<string | null>(null);
 
   useEffect(() => {
     fetchBookings();
@@ -82,6 +90,34 @@ export function BookingsTable() {
       console.error('Error updating booking:', error);
       toast.error('Failed to update booking status');
     }
+  };
+
+  const handleDeleteBooking = async () => {
+    if (!bookingToDelete) return;
+
+    try {
+      const { error } = await supabase
+        .from('bookings')
+        .delete()
+        .eq('id', bookingToDelete);
+
+      if (error) throw error;
+      
+      toast.success('Booking deleted successfully');
+      fetchBookings();
+    } catch (error) {
+      console.error('Error deleting booking:', error);
+      toast.error('Failed to delete booking');
+    } finally {
+      setDeleteDialogOpen(false);
+      setBookingToDelete(null);
+    }
+  };
+
+  const getLocationName = (location: any) => {
+    if (!location) return 'N/A';
+    if (typeof location === 'string') return location;
+    return location.name || location.address || 'Unknown';
   };
 
   const getStatusColor = (status: string) => {
@@ -157,18 +193,19 @@ export function BookingsTable() {
               <TableRow>
                 <TableHead>Booking Ref</TableHead>
                 <TableHead>Customer</TableHead>
-                <TableHead>Pickup Date</TableHead>
-                <TableHead>Service Type</TableHead>
+                <TableHead>Pickup Details</TableHead>
+                <TableHead>Route</TableHead>
+                <TableHead>Service</TableHead>
                 <TableHead>Distance</TableHead>
                 <TableHead>Fare</TableHead>
                 <TableHead>Status</TableHead>
-                <TableHead>Actions</TableHead>
+                <TableHead className="text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {filteredBookings.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={8} className="text-center py-8 text-muted-foreground">
+                  <TableCell colSpan={9} className="text-center py-8 text-muted-foreground">
                     No bookings found
                   </TableCell>
                 </TableRow>
@@ -192,10 +229,26 @@ export function BookingsTable() {
                       </div>
                     </TableCell>
                     <TableCell>
-                      <div className="flex items-center gap-1 text-sm">
-                        <Calendar className="h-3 w-3" />
-                        {format(new Date(booking.pickup_date), 'MMM dd, yyyy')}
-                        <span className="text-muted-foreground">at {booking.pickup_time}</span>
+                      <div className="space-y-1">
+                        <div className="flex items-center gap-1 text-sm">
+                          <Calendar className="h-3 w-3" />
+                          {format(new Date(booking.pickup_date), 'MMM dd, yyyy')}
+                        </div>
+                        <div className="text-xs text-muted-foreground">
+                          at {booking.pickup_time}
+                        </div>
+                      </div>
+                    </TableCell>
+                    <TableCell>
+                      <div className="space-y-1 text-xs">
+                        <div className="flex items-start gap-1">
+                          <MapPin className="h-3 w-3 mt-0.5 flex-shrink-0 text-green-600" />
+                          <span className="line-clamp-2">{getLocationName(booking.pickup_locations)}</span>
+                        </div>
+                        <div className="flex items-start gap-1">
+                          <MapPin className="h-3 w-3 mt-0.5 flex-shrink-0 text-red-600" />
+                          <span className="line-clamp-2">{getLocationName(booking.dropoff_locations)}</span>
+                        </div>
                       </div>
                     </TableCell>
                     <TableCell>
@@ -206,11 +259,6 @@ export function BookingsTable() {
                     </TableCell>
                     <TableCell className="font-semibold">
                       ₹{booking.total_fare.toLocaleString()}
-                    </TableCell>
-                    <TableCell>
-                      <Badge className={getStatusColor(booking.status)}>
-                        {booking.status}
-                      </Badge>
                     </TableCell>
                     <TableCell>
                       <Select
@@ -228,6 +276,40 @@ export function BookingsTable() {
                         </SelectContent>
                       </Select>
                     </TableCell>
+                    <TableCell className="text-right">
+                      <div className="flex items-center justify-end gap-2">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => {
+                            setSelectedBooking(booking);
+                            setDialogMode('view');
+                          }}
+                        >
+                          <Eye className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => {
+                            setSelectedBooking(booking);
+                            setDialogMode('edit');
+                          }}
+                        >
+                          <Pencil className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => {
+                            setBookingToDelete(booking.id);
+                            setDeleteDialogOpen(true);
+                          }}
+                        >
+                          <Trash2 className="h-4 w-4 text-destructive" />
+                        </Button>
+                      </div>
+                    </TableCell>
                   </TableRow>
                 ))
               )}
@@ -243,6 +325,35 @@ export function BookingsTable() {
         <div>Confirmed: {filteredBookings.filter(b => b.status === 'confirmed').length}</div>
         <div>Completed: {filteredBookings.filter(b => b.status === 'completed').length}</div>
       </div>
+
+      {/* Booking Details Dialog */}
+      {selectedBooking && (
+        <BookingDetailsDialog
+          booking={selectedBooking}
+          open={!!selectedBooking}
+          onOpenChange={(open) => !open && setSelectedBooking(null)}
+          onUpdate={fetchBookings}
+          mode={dialogMode}
+        />
+      )}
+
+      {/* Delete Confirmation Dialog */}
+      <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This action cannot be undone. This will permanently delete the booking.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={handleDeleteBooking} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+              Delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
