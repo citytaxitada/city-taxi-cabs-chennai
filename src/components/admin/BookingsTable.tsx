@@ -193,7 +193,8 @@ export function BookingsTable() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Booking Ref</TableHead>
+            <TableHead>S.No</TableHead>
+            <TableHead>Booking Ref</TableHead>
                 <TableHead>Customer</TableHead>
                 <TableHead>Pickup Details</TableHead>
                 <TableHead>Route</TableHead>
@@ -336,6 +337,7 @@ export function BookingsTable() {
           onOpenChange={(open) => !open && setSelectedBooking(null)}
           onUpdate={fetchBookings}
           mode={dialogMode}
+          serialNumber={bookings.findIndex(b => b.id === selectedBooking.id) + 1}
         />
       )}
 

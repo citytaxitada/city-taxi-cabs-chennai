@@ -31,9 +31,11 @@ export type Database = {
           driver_name: string | null
           driver_phone: string | null
           dropoff_locations: Json
+          email_sent_at: string | null
           extra_baggage_charge: number | null
           id: string
           invoice_sent: boolean | null
+          invoice_sent_at: string | null
           kids: number
           night_surcharge: number | null
           payment_method: string | null
@@ -43,6 +45,7 @@ export type Database = {
           pickup_time: string
           reminder_sent: boolean | null
           service_type: Database["public"]["Enums"]["service_type"]
+          sms_sent_at: string | null
           special_notes: string | null
           status: Database["public"]["Enums"]["booking_status"] | null
           total_fare: number
@@ -66,9 +69,11 @@ export type Database = {
           driver_name?: string | null
           driver_phone?: string | null
           dropoff_locations: Json
+          email_sent_at?: string | null
           extra_baggage_charge?: number | null
           id?: string
           invoice_sent?: boolean | null
+          invoice_sent_at?: string | null
           kids?: number
           night_surcharge?: number | null
           payment_method?: string | null
@@ -78,6 +83,7 @@ export type Database = {
           pickup_time: string
           reminder_sent?: boolean | null
           service_type: Database["public"]["Enums"]["service_type"]
+          sms_sent_at?: string | null
           special_notes?: string | null
           status?: Database["public"]["Enums"]["booking_status"] | null
           total_fare: number
@@ -101,9 +107,11 @@ export type Database = {
           driver_name?: string | null
           driver_phone?: string | null
           dropoff_locations?: Json
+          email_sent_at?: string | null
           extra_baggage_charge?: number | null
           id?: string
           invoice_sent?: boolean | null
+          invoice_sent_at?: string | null
           kids?: number
           night_surcharge?: number | null
           payment_method?: string | null
@@ -113,6 +121,7 @@ export type Database = {
           pickup_time?: string
           reminder_sent?: boolean | null
           service_type?: Database["public"]["Enums"]["service_type"]
+          sms_sent_at?: string | null
           special_notes?: string | null
           status?: Database["public"]["Enums"]["booking_status"] | null
           total_fare?: number
