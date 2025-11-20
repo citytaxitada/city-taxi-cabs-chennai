@@ -92,65 +92,102 @@ export const BookingForm = ({
         "halfday": "halfday"
       };
 
+      const bookingPayload = {
+        service_type: (serviceTypeMap[tripDetails.serviceType] || tripDetails.serviceType),
+        vehicle_id: selectedVehicle.id,
+        pickup_locations: tripDetails.pickupLocations,
+        dropoff_locations: tripDetails.dropoffLocations,
+        pickup_date: tripDetails.pickupDate,
+        pickup_time: tripDetails.pickupTime,
+        customer_name: name.trim(),
+        customer_phone: phone.trim(),
+        customer_email: email.trim(),
+        customer_address: address.trim() || undefined,
+        adults: tripDetails.adults,
+        kids: tripDetails.kids,
+        bags_23kg: tripDetails.bags23kg,
+        bags_15kg: tripDetails.bags15kg,
+        distance_km: tripDetails.distance,
+        base_fare: priceBreakdown.baseFare,
+        night_surcharge: priceBreakdown.nightSurcharge,
+        extra_baggage_charge: priceBreakdown.extraBaggage,
+        child_seat_charge: priceBreakdown.childSeat,
+        total_fare: finalPrice,
+        special_notes: notes.trim() || undefined
+      };
+
+      console.log('📝 [BOOKING] Creating booking with payload:', JSON.stringify(bookingPayload, null, 2));
+      console.log('📝 [BOOKING] Trip details:', tripDetails);
+      console.log('📝 [BOOKING] Selected vehicle:', selectedVehicle);
+      console.log('📝 [BOOKING] Price breakdown:', priceBreakdown);
+
       const { data: booking, error: bookingError } = await supabase
         .from('bookings')
-        .insert({
-          service_type: (serviceTypeMap[tripDetails.serviceType] || tripDetails.serviceType),
-          vehicle_id: selectedVehicle.id,
-          pickup_locations: tripDetails.pickupLocations,
-          dropoff_locations: tripDetails.dropoffLocations,
-          pickup_date: tripDetails.pickupDate,
-          pickup_time: tripDetails.pickupTime,
-          customer_name: name.trim(),
-          customer_phone: phone.trim(),
-          customer_email: email.trim(),
-          customer_address: address.trim() || undefined,
-          adults: tripDetails.adults,
-          kids: tripDetails.kids,
-          bags_23kg: tripDetails.bags23kg,
-          bags_15kg: tripDetails.bags15kg,
-          distance_km: tripDetails.distance,
-          base_fare: priceBreakdown.baseFare,
-          night_surcharge: priceBreakdown.nightSurcharge,
-          extra_baggage_charge: priceBreakdown.extraBaggage,
-          child_seat_charge: priceBreakdown.childSeat,
-          total_fare: finalPrice,
-          special_notes: notes.trim() || undefined
-        } as any)
+        .insert(bookingPayload as any)
         .select()
         .single();
 
       if (bookingError) {
-        console.error('Database error creating booking:', bookingError);
-        toast.error(`Booking failed: ${bookingError.message}`);
+        console.error('❌ [BOOKING] Database error creating booking:', bookingError);
+        console.error('❌ [BOOKING] Error code:', bookingError.code);
+        console.error('❌ [BOOKING] Error message:', bookingError.message);
+        console.error('❌ [BOOKING] Error details:', bookingError.details);
+        console.error('❌ [BOOKING] Error hint:', bookingError.hint);
+        
+        // User-friendly error messages based on error code
+        if (bookingError.code === '42501') {
+          toast.error('Permission denied. Please refresh the page and try again. If the issue persists, contact support.');
+        } else if (bookingError.code === '23505') {
+          toast.error('This booking already exists. Please try again with different details.');
+        } else if (bookingError.code === '23503') {
+          toast.error('Invalid vehicle selected. Please refresh the page and try again.');
+        } else if (bookingError.code === '23502') {
+          toast.error('Missing required information. Please fill in all fields.');
+        } else {
+          toast.error(`Booking failed: ${bookingError.message}. Please try again or contact support.`);
+        }
         throw bookingError;
       }
 
       if (!booking) {
-        console.error('No booking data returned from database');
-        toast.error('Booking failed: No data returned');
+        console.error('❌ [BOOKING] No booking data returned from database');
+        toast.error('Booking failed: No data returned. Please try again.');
         throw new Error('No booking data returned');
       }
 
-      console.log('Booking created successfully:', booking.booking_reference);
+      console.log('✅ [BOOKING] Booking created successfully:', booking.booking_reference);
+      console.log('✅ [BOOKING] Booking data:', booking);
 
       // Call edge function to send email and WhatsApp
-      const { error: notificationError } = await supabase.functions.invoke('send-booking-notification', {
+      console.log('📧 [NOTIFICATION] Sending booking notification for booking ID:', booking.id);
+      
+      const { data: notificationData, error: notificationError } = await supabase.functions.invoke('send-booking-notification', {
         body: { bookingId: booking.id }
       });
 
       if (notificationError) {
-        console.error('Notification error:', notificationError);
-        toast.error('Booking created but notification failed');
+        console.error('❌ [NOTIFICATION] Error sending notification:', notificationError);
+        console.error('❌ [NOTIFICATION] Full error:', JSON.stringify(notificationError, null, 2));
+        toast.warning('Booking created but notification may not have been sent. Please contact support with your booking reference.');
         // Don't fail the booking if notification fails
+      } else {
+        console.log('✅ [NOTIFICATION] Notification sent successfully:', notificationData);
       }
 
       toast.success(`Booking confirmed! Reference: ${booking.booking_reference}`);
+      console.log('✅ [BOOKING] Complete booking flow finished. Reference:', booking.booking_reference);
+      
       onSubmitSuccess(booking.booking_reference);
     } catch (error: any) {
-      console.error('Booking submission error:', error);
-      const errorMessage = error?.message || 'Unknown error occurred';
-      toast.error(`Failed to create booking: ${errorMessage}`);
+      console.error('❌ [BOOKING] Booking submission error:', error);
+      console.error('❌ [BOOKING] Error stack:', error.stack);
+      console.error('❌ [BOOKING] Error details:', JSON.stringify(error, null, 2));
+      
+      // Only show error toast if we haven't already shown one (avoid double errors)
+      if (!error.code || error.code === 'PGRST116') {
+        const errorMessage = error?.message || 'Unknown error occurred';
+        toast.error(`Failed to create booking: ${errorMessage}. Please try again or contact support.`);
+      }
     } finally {
       setLoading(false);
     }
