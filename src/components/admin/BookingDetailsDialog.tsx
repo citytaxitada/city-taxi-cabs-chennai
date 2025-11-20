@@ -46,7 +46,7 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
         customer_email: booking.customer_email || '',
         customer_phone: booking.customer_phone || '',
         status: booking.status || 'pending',
-        vehicle_id: booking.vehicle_id || '',
+        vehicle_id: booking.vehicle_id || 'unassigned',
         special_notes: booking.special_notes || '',
       });
     }
@@ -77,7 +77,7 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
           customer_email: formData.customer_email,
           customer_phone: formData.customer_phone,
           status: formData.status,
-          vehicle_id: formData.vehicle_id || null,
+          vehicle_id: formData.vehicle_id === 'unassigned' ? null : formData.vehicle_id,
           special_notes: formData.special_notes,
         })
         .eq('id', booking.id);
@@ -218,7 +218,7 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
                 <SelectValue placeholder="Select a vehicle" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">No vehicle assigned</SelectItem>
+                <SelectItem value="unassigned">No vehicle assigned</SelectItem>
                 {vehicles.map((vehicle) => (
                   <SelectItem key={vehicle.id} value={vehicle.id}>
                     {vehicle.name} ({vehicle.vehicle_type})
