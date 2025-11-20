@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
+import { z } from "zod";
 
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -45,20 +46,31 @@ export const BookingForm = ({
     childSeat: 0
   });
 
+  // Zod validation schema
+  const bookingSchema = z.object({
+    name: z.string().trim().min(1, "Name is required").max(100, "Name must be less than 100 characters"),
+    phone: z.string().trim().regex(/^\+?[\d\s-]{10,15}$/, "Please enter a valid phone number (10-15 digits)"),
+    email: z.string().trim().email("Invalid email address").max(255, "Email must be less than 255 characters"),
+    address: z.string().max(500, "Address must be less than 500 characters").optional(),
+    notes: z.string().max(1000, "Notes must be less than 1000 characters").optional()
+  });
+
   const validateStep2 = () => {
-    if (!name.trim()) {
-      toast.error("Please enter your name");
+    try {
+      bookingSchema.parse({
+        name,
+        phone,
+        email,
+        address: address || undefined,
+        notes: notes || undefined
+      });
+      return true;
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        toast.error(error.errors[0].message);
+      }
       return false;
     }
-    if (!phone.trim() || !/^\+?[\d\s-]{10,}$/.test(phone)) {
-      toast.error("Please enter a valid phone number");
-      return false;
-    }
-    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      toast.error("Please enter a valid email address");
-      return false;
-    }
-    return true;
   };
 
   const getTimeOfDay = (time: string) => {
@@ -116,10 +128,7 @@ export const BookingForm = ({
         special_notes: notes.trim() || undefined
       };
 
-      console.log('📝 [BOOKING] Creating booking with payload:', JSON.stringify(bookingPayload, null, 2));
-      console.log('📝 [BOOKING] Trip details:', tripDetails);
-      console.log('📝 [BOOKING] Selected vehicle:', selectedVehicle);
-      console.log('📝 [BOOKING] Price breakdown:', priceBreakdown);
+      console.log('📝 [BOOKING] Creating booking for service type:', serviceTypeMap[tripDetails.serviceType] || tripDetails.serviceType);
 
       const { data: booking, error: bookingError } = await supabase
         .from('bookings')
@@ -128,9 +137,7 @@ export const BookingForm = ({
         .single();
 
       if (bookingError) {
-        console.error('❌ [BOOKING] Database error creating booking:', bookingError);
-        console.error('❌ [BOOKING] Full error:', JSON.stringify(bookingError, null, 2));
-        console.error('❌ [BOOKING] Booking payload:', JSON.stringify(bookingPayload, null, 2));
+        console.error('❌ [BOOKING] Database error:', bookingError.code);
         
         if (bookingError.code === 'PGRST116') {
           toast.error('Booking failed: Unable to retrieve booking details. Please contact support.');
@@ -144,33 +151,31 @@ export const BookingForm = ({
       }
 
       if (!booking) {
-        console.error('❌ [BOOKING] No booking data returned from database');
+        console.error('❌ [BOOKING] No booking data returned');
         toast.error('Booking failed: No data returned. Please try again.');
         throw new Error('No booking data returned');
       }
 
-      console.log('✅ [BOOKING] Booking created successfully:', booking.booking_reference);
+      console.log('✅ [BOOKING] Booking created:', booking.booking_reference);
 
       // Send notifications via edge function
-      console.log('📧 [NOTIFICATION] Sending booking notification for booking ID:', booking.id);
+      console.log('📧 [NOTIFICATION] Sending notification');
       
       const { error: notificationError } = await supabase.functions.invoke('send-booking-notification', {
         body: { bookingId: booking.id }
       });
 
       if (notificationError) {
-        console.error('❌ [NOTIFICATION] Error sending notification:', notificationError);
+        console.error('❌ [NOTIFICATION] Notification error');
         toast.warning('Booking created but notifications may be delayed. Your reference: ' + booking.booking_reference);
       } else {
-        console.log('✅ [NOTIFICATION] Notification sent successfully');
+        console.log('✅ [NOTIFICATION] Notification sent');
         toast.success(`Booking confirmed! Reference: ${booking.booking_reference}`);
       }
       
       onSubmitSuccess(booking.booking_reference);
     } catch (error: any) {
-      console.error('❌ [BOOKING] Booking submission error:', error);
-      console.error('❌ [BOOKING] Error stack:', error.stack);
-      console.error('❌ [BOOKING] Error details:', JSON.stringify(error, null, 2));
+      console.error('❌ [BOOKING] Error:', error.message || 'Unknown error');
       
       // Only show error toast if we haven't already shown one (avoid double errors)
       if (!error.code || error.code === 'PGRST116') {
