@@ -193,8 +193,8 @@ export function BookingsTable() {
           <Table>
             <TableHeader>
               <TableRow>
-            <TableHead>S.No</TableHead>
-            <TableHead>Booking Ref</TableHead>
+                <TableHead className="w-[60px]">Sl. No.</TableHead>
+                <TableHead>Booking ID</TableHead>
                 <TableHead>Customer</TableHead>
                 <TableHead>Pickup Details</TableHead>
                 <TableHead>Route</TableHead>
@@ -208,13 +208,16 @@ export function BookingsTable() {
             <TableBody>
               {filteredBookings.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={9} className="text-center py-8 text-muted-foreground">
+                  <TableCell colSpan={10} className="text-center py-8 text-muted-foreground">
                     No bookings found
                   </TableCell>
                 </TableRow>
               ) : (
-                filteredBookings.map((booking) => (
+                filteredBookings.map((booking, index) => (
                   <TableRow key={booking.id}>
+                    <TableCell className="text-muted-foreground">
+                      {index + 1}
+                    </TableCell>
                     <TableCell className="font-medium">
                       {booking.booking_reference}
                     </TableCell>
@@ -322,11 +325,12 @@ export function BookingsTable() {
       </div>
 
       {/* Summary */}
-      <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
-        <div>Total: {filteredBookings.length} bookings</div>
-        <div>Pending: {filteredBookings.filter(b => b.status === 'pending').length}</div>
-        <div>Confirmed: {filteredBookings.filter(b => b.status === 'confirmed').length}</div>
-        <div>Completed: {filteredBookings.filter(b => b.status === 'completed').length}</div>
+      <div className="flex flex-wrap gap-4 text-sm">
+        <div className="font-semibold text-foreground">Total Bookings: <span className="text-primary">{filteredBookings.length}</span></div>
+        <div className="text-muted-foreground">Completed: <span className="text-blue-600 font-medium">{filteredBookings.filter(b => b.status === 'completed').length}</span></div>
+        <div className="text-muted-foreground">Pending: <span className="text-yellow-600 font-medium">{filteredBookings.filter(b => b.status === 'pending').length}</span></div>
+        <div className="text-muted-foreground">Confirmed: <span className="text-green-600 font-medium">{filteredBookings.filter(b => b.status === 'confirmed').length}</span></div>
+        <div className="text-muted-foreground">Cancelled: <span className="text-red-600 font-medium">{filteredBookings.filter(b => b.status === 'cancelled').length}</span></div>
       </div>
 
       {/* Booking Details Dialog */}

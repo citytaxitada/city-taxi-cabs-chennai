@@ -19,6 +19,8 @@ export default function Admin() {
     totalBookings: 0,
     pendingBookings: 0,
     confirmedBookings: 0,
+    completedBookings: 0,
+    cancelledBookings: 0,
     totalVehicles: 0,
   });
 
@@ -45,6 +47,8 @@ export default function Admin() {
 
       const pending = bookings?.filter(b => b.status === 'pending').length || 0;
       const confirmed = bookings?.filter(b => b.status === 'confirmed').length || 0;
+      const completed = bookings?.filter(b => b.status === 'completed').length || 0;
+      const cancelled = bookings?.filter(b => b.status === 'cancelled').length || 0;
 
       // Fetch vehicles count
       const { count: vehiclesCount, error: vehiclesError } = await supabase
@@ -57,6 +61,8 @@ export default function Admin() {
         totalBookings: bookings?.length || 0,
         pendingBookings: pending,
         confirmedBookings: confirmed,
+        completedBookings: completed,
+        cancelledBookings: cancelled,
         totalVehicles: vehiclesCount || 0,
       });
     } catch (error) {
@@ -133,7 +139,7 @@ export default function Admin() {
             </Card>
           )}
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 mb-8">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5 mb-8">
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">Total Bookings</CardTitle>
@@ -141,42 +147,51 @@ export default function Admin() {
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold">{stats.totalBookings}</div>
-                <p className="text-xs text-muted-foreground">
-                  {stats.pendingBookings} pending, {stats.confirmedBookings} confirmed
-                </p>
+                <p className="text-xs text-muted-foreground">All time bookings</p>
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Active Vehicles</CardTitle>
-                <Car className="h-4 w-4 text-muted-foreground" />
+                <CardTitle className="text-sm font-medium">Completed</CardTitle>
+                <Calendar className="h-4 w-4 text-muted-foreground" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">{stats.totalVehicles}</div>
-                <p className="text-xs text-muted-foreground">Manage your fleet</p>
+                <div className="text-2xl font-bold text-blue-600">{stats.completedBookings}</div>
+                <p className="text-xs text-muted-foreground">Successfully completed</p>
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Pending Actions</CardTitle>
+                <CardTitle className="text-sm font-medium">Pending</CardTitle>
                 <Users className="h-4 w-4 text-muted-foreground" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">{stats.pendingBookings}</div>
-                <p className="text-xs text-muted-foreground">Require attention</p>
+                <div className="text-2xl font-bold text-yellow-600">{stats.pendingBookings}</div>
+                <p className="text-xs text-muted-foreground">Awaiting action</p>
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">System Status</CardTitle>
+                <CardTitle className="text-sm font-medium">Confirmed</CardTitle>
+                <Calendar className="h-4 w-4 text-muted-foreground" />
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold text-green-600">{stats.confirmedBookings}</div>
+                <p className="text-xs text-muted-foreground">Ready to go</p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">Cancelled</CardTitle>
                 <Settings className="h-4 w-4 text-muted-foreground" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold text-green-600">Online</div>
-                <p className="text-xs text-muted-foreground">All systems operational</p>
+                <div className="text-2xl font-bold text-red-600">{stats.cancelledBookings}</div>
+                <p className="text-xs text-muted-foreground">Cancelled bookings</p>
               </CardContent>
             </Card>
           </div>
