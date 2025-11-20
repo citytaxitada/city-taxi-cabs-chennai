@@ -42,15 +42,18 @@ export function BookingsTable() {
   const [dialogMode, setDialogMode] = useState<'view' | 'edit'>('view');
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [bookingToDelete, setBookingToDelete] = useState<string | null>(null);
+  const [deletedCount, setDeletedCount] = useState(0);
 
   useEffect(() => {
     fetchBookings();
+    fetchDeletedCount();
     
     // Subscribe to realtime changes
     const channel = supabase
       .channel('bookings-changes')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'bookings' }, () => {
         fetchBookings();
+        fetchDeletedCount();
       })
       .subscribe();
 
@@ -64,6 +67,7 @@ export function BookingsTable() {
       const { data, error } = await supabase
         .from('bookings')
         .select('*')
+        .is('deleted_at', null)
         .order('pickup_date', { ascending: false })
         .order('pickup_time', { ascending: false })
         .order('created_at', { ascending: false });
@@ -75,6 +79,20 @@ export function BookingsTable() {
       toast.error('Failed to load bookings');
     } finally {
       setLoading(false);
+    }
+  };
+
+  const fetchDeletedCount = async () => {
+    try {
+      const { count, error } = await supabase
+        .from('bookings')
+        .select('*', { count: 'exact', head: true })
+        .not('deleted_at', 'is', null);
+
+      if (error) throw error;
+      setDeletedCount(count || 0);
+    } catch (error) {
+      console.error('Error fetching deleted count:', error);
     }
   };
 
@@ -100,7 +118,7 @@ export function BookingsTable() {
     try {
       const { error } = await supabase
         .from('bookings')
-        .delete()
+        .update({ deleted_at: new Date().toISOString() })
         .eq('id', bookingToDelete);
 
       if (error) throw error;
@@ -119,7 +137,10 @@ export function BookingsTable() {
   const getLocationName = (location: any) => {
     if (!location) return 'N/A';
     if (typeof location === 'string') return location;
-    return location.name || location.address || 'Unknown';
+    if (Array.isArray(location) && location.length > 0) {
+      return location[0]?.value || location[0]?.address || location[0]?.name || 'N/A';
+    }
+    return location.value || location.name || location.address || 'N/A';
   };
 
   const getStatusColor = (status: string) => {
@@ -196,13 +217,13 @@ export function BookingsTable() {
                 <TableHead className="w-[60px]">Sl. No.</TableHead>
                 <TableHead>Booking ID</TableHead>
                 <TableHead>Customer</TableHead>
-                <TableHead>Pickup Details</TableHead>
-                <TableHead>Route</TableHead>
+                <TableHead>Pickup Date & Time</TableHead>
+                <TableHead>Pickup & Drop Location</TableHead>
                 <TableHead>Service</TableHead>
                 <TableHead>Distance</TableHead>
                 <TableHead>Fare</TableHead>
                 <TableHead>Status</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
+                <TableHead className="text-center">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -241,7 +262,7 @@ export function BookingsTable() {
                           {format(new Date(booking.pickup_date), 'MMM dd, yyyy')}
                         </div>
                         <div className="text-xs text-muted-foreground">
-                          at {booking.pickup_time}
+                          {booking.pickup_time.substring(0, 5)}
                         </div>
                       </div>
                     </TableCell>
@@ -282,8 +303,8 @@ export function BookingsTable() {
                         </SelectContent>
                       </Select>
                     </TableCell>
-                    <TableCell className="text-right">
-                      <div className="flex items-center justify-end gap-2">
+                    <TableCell className="text-center">
+                      <div className="flex items-center justify-center gap-2">
                         <Button
                           variant="ghost"
                           size="sm"
@@ -331,6 +352,7 @@ export function BookingsTable() {
         <div className="text-muted-foreground">Pending: <span className="text-yellow-600 font-medium">{filteredBookings.filter(b => b.status === 'pending').length}</span></div>
         <div className="text-muted-foreground">Confirmed: <span className="text-green-600 font-medium">{filteredBookings.filter(b => b.status === 'confirmed').length}</span></div>
         <div className="text-muted-foreground">Cancelled: <span className="text-red-600 font-medium">{filteredBookings.filter(b => b.status === 'cancelled').length}</span></div>
+        <div className="text-muted-foreground">Deleted: <span className="text-gray-600 font-medium">{deletedCount}</span></div>
       </div>
 
       {/* Booking Details Dialog */}

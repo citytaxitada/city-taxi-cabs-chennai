@@ -27,6 +27,7 @@ export type Database = {
           customer_email: string
           customer_name: string
           customer_phone: string
+          deleted_at: string | null
           distance_km: number | null
           driver_name: string | null
           driver_phone: string | null
@@ -65,6 +66,7 @@ export type Database = {
           customer_email: string
           customer_name: string
           customer_phone: string
+          deleted_at?: string | null
           distance_km?: number | null
           driver_name?: string | null
           driver_phone?: string | null
@@ -103,6 +105,7 @@ export type Database = {
           customer_email?: string
           customer_name?: string
           customer_phone?: string
+          deleted_at?: string | null
           distance_km?: number | null
           driver_name?: string | null
           driver_phone?: string | null
