@@ -6,19 +6,19 @@ import logo from "@/assets/city-cabs-logo.webp";
 
 const Header = () => {
   const menuItems = [
-    { name: "Home", href: "#home" },
+    { name: "Home", href: "/" },
+    { name: "About", href: "/about" },
     { name: "Services", href: "#services" },
-    { name: "About", href: "#about" },
     { name: "Routes", href: "#routes" },
+    { name: "Contact", href: "/contact" },
     { name: "FAQ", href: "#faq" },
-    { name: "Contact", href: "#contact" }
   ];
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between px-4">
         {/* Logo */}
-        <div className="flex items-center gap-3">
+        <Link to="/" className="flex items-center gap-3">
           <img 
             src={logo} 
             alt="City Cabs Chennai - Outstation Taxi Service Logo" 
@@ -33,18 +33,28 @@ const Header = () => {
             </div>
             <p className="text-xs md:text-sm text-secondary font-medium leading-tight italic">Urban Rides, Seamless Journeys</p>
           </div>
-        </div>
+        </Link>
 
         {/* Desktop Menu */}
         <nav className="hidden md:flex items-center gap-6">
           {menuItems.map((item) => (
-            <a
-              key={item.name}
-              href={item.href}
-              className="text-sm font-medium transition-colors hover:text-primary"
-            >
-              {item.name}
-            </a>
+            item.href.startsWith('#') ? (
+              <a
+                key={item.name}
+                href={item.href}
+                className="text-sm font-medium transition-colors hover:text-primary"
+              >
+                {item.name}
+              </a>
+            ) : (
+              <Link
+                key={item.name}
+                to={item.href}
+                className="text-sm font-medium transition-colors hover:text-primary"
+              >
+                {item.name}
+              </Link>
+            )
           ))}
         </nav>
 
@@ -89,13 +99,23 @@ const Header = () => {
                   Admin Login
                 </Link>
                 {menuItems.map((item) => (
-                  <a
-                    key={item.name}
-                    href={item.href}
-                    className="text-lg font-medium transition-colors hover:text-primary"
-                  >
-                    {item.name}
-                  </a>
+                  item.href.startsWith('#') ? (
+                    <a
+                      key={item.name}
+                      href={item.href}
+                      className="text-lg font-medium transition-colors hover:text-primary"
+                    >
+                      {item.name}
+                    </a>
+                  ) : (
+                    <Link
+                      key={item.name}
+                      to={item.href}
+                      className="text-lg font-medium transition-colors hover:text-primary"
+                    >
+                      {item.name}
+                    </Link>
+                  )
                 ))}
               </nav>
             </SheetContent>

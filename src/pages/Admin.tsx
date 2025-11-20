@@ -1,21 +1,67 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import { useAuth } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { toast } from 'sonner';
 import { Loader2, LogOut, Users, Car, Calendar, Settings } from 'lucide-react';
+import { BookingsTable } from '@/components/admin/BookingsTable';
+import { VehiclesManager } from '@/components/admin/VehiclesManager';
+import { supabase } from '@/integrations/supabase/client';
 
 export default function Admin() {
   const navigate = useNavigate();
   const { user, role, loading, signOut, hasAdminAccess } = useAuth();
+  const [stats, setStats] = useState({
+    totalBookings: 0,
+    pendingBookings: 0,
+    confirmedBookings: 0,
+    totalVehicles: 0,
+  });
 
   useEffect(() => {
     if (!loading && !user) {
       navigate('/auth');
     }
   }, [user, loading, navigate]);
+
+  useEffect(() => {
+    if (user && hasAdminAccess) {
+      fetchStats();
+    }
+  }, [user, hasAdminAccess]);
+
+  const fetchStats = async () => {
+    try {
+      // Fetch bookings stats
+      const { data: bookings, error: bookingsError } = await supabase
+        .from('bookings')
+        .select('status', { count: 'exact' });
+
+      if (bookingsError) throw bookingsError;
+
+      const pending = bookings?.filter(b => b.status === 'pending').length || 0;
+      const confirmed = bookings?.filter(b => b.status === 'confirmed').length || 0;
+
+      // Fetch vehicles count
+      const { count: vehiclesCount, error: vehiclesError } = await supabase
+        .from('vehicles')
+        .select('*', { count: 'exact', head: true });
+
+      if (vehiclesError) throw vehiclesError;
+
+      setStats({
+        totalBookings: bookings?.length || 0,
+        pendingBookings: pending,
+        confirmedBookings: confirmed,
+        totalVehicles: vehiclesCount || 0,
+      });
+    } catch (error) {
+      console.error('Error fetching stats:', error);
+    }
+  };
 
   const handleSignOut = async () => {
     const { error } = await signOut();
@@ -82,8 +128,10 @@ export default function Admin() {
                 <Calendar className="h-4 w-4 text-muted-foreground" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">0</div>
-                <p className="text-xs text-muted-foreground">+0% from last month</p>
+                <div className="text-2xl font-bold">{stats.totalBookings}</div>
+                <p className="text-xs text-muted-foreground">
+                  {stats.pendingBookings} pending, {stats.confirmedBookings} confirmed
+                </p>
               </CardContent>
             </Card>
 
@@ -93,19 +141,19 @@ export default function Admin() {
                 <Car className="h-4 w-4 text-muted-foreground" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">3</div>
-                <p className="text-xs text-muted-foreground">Sedan, SUV, Maxi Cab</p>
+                <div className="text-2xl font-bold">{stats.totalVehicles}</div>
+                <p className="text-xs text-muted-foreground">Manage your fleet</p>
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Total Users</CardTitle>
+                <CardTitle className="text-sm font-medium">Pending Actions</CardTitle>
                 <Users className="h-4 w-4 text-muted-foreground" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">1</div>
-                <p className="text-xs text-muted-foreground">Registered admins</p>
+                <div className="text-2xl font-bold">{stats.pendingBookings}</div>
+                <p className="text-xs text-muted-foreground">Require attention</p>
               </CardContent>
             </Card>
 
@@ -121,49 +169,42 @@ export default function Admin() {
             </Card>
           </div>
 
-          <Card>
-            <CardHeader>
-              <CardTitle>Admin Dashboard</CardTitle>
-              <CardDescription>
-                Manage your cab booking system
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                <p className="text-sm text-muted-foreground">
-                  Welcome to the City Cabs admin dashboard. Here you'll be able to:
-                </p>
-                <ul className="list-disc list-inside space-y-2 text-sm">
-                  <li>View and manage all bookings</li>
-                  <li>Update vehicle information and pricing</li>
-                  <li>Manage user roles and permissions</li>
-                  <li>View analytics and reports</li>
-                  <li>Configure system settings</li>
-                </ul>
-                <div className="pt-4 border-t">
-                  <p className="text-sm font-medium mb-2">Quick Actions</p>
-                  <div className="grid gap-2 sm:grid-cols-2">
-                    <Button variant="outline" className="justify-start" disabled={!hasAdminAccess}>
-                      <Calendar className="mr-2 h-4 w-4" />
-                      View Bookings
-                    </Button>
-                    <Button variant="outline" className="justify-start" disabled={!hasAdminAccess}>
-                      <Car className="mr-2 h-4 w-4" />
-                      Manage Vehicles
-                    </Button>
-                    <Button variant="outline" className="justify-start" disabled={!hasAdminAccess}>
-                      <Users className="mr-2 h-4 w-4" />
-                      User Management
-                    </Button>
-                    <Button variant="outline" className="justify-start" disabled={!hasAdminAccess}>
-                      <Settings className="mr-2 h-4 w-4" />
-                      Settings
-                    </Button>
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+          <Tabs defaultValue="bookings" className="w-full">
+            <TabsList className="grid w-full grid-cols-2">
+              <TabsTrigger value="bookings">
+                <Calendar className="mr-2 h-4 w-4" />
+                Bookings
+              </TabsTrigger>
+              <TabsTrigger value="vehicles">
+                <Car className="mr-2 h-4 w-4" />
+                Vehicles
+              </TabsTrigger>
+            </TabsList>
+            
+            <TabsContent value="bookings" className="mt-6">
+              {hasAdminAccess ? (
+                <BookingsTable />
+              ) : (
+                <Card>
+                  <CardContent className="py-12 text-center text-muted-foreground">
+                    You need admin access to view bookings
+                  </CardContent>
+                </Card>
+              )}
+            </TabsContent>
+            
+            <TabsContent value="vehicles" className="mt-6">
+              {hasAdminAccess ? (
+                <VehiclesManager />
+              ) : (
+                <Card>
+                  <CardContent className="py-12 text-center text-muted-foreground">
+                    You need admin access to manage vehicles
+                  </CardContent>
+                </Card>
+              )}
+            </TabsContent>
+          </Tabs>
         </main>
       </div>
     </>

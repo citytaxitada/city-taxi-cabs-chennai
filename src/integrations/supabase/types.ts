@@ -112,6 +112,45 @@ export type Database = {
           },
         ]
       }
+      pricing_rules: {
+        Row: {
+          base_distance_km: number
+          created_at: string
+          id: string
+          is_active: boolean | null
+          maxi_cab_rate: number
+          night_surcharge_percent: number | null
+          route_name: string
+          sedan_rate: number
+          suv_rate: number
+          updated_at: string
+        }
+        Insert: {
+          base_distance_km: number
+          created_at?: string
+          id?: string
+          is_active?: boolean | null
+          maxi_cab_rate?: number
+          night_surcharge_percent?: number | null
+          route_name: string
+          sedan_rate?: number
+          suv_rate?: number
+          updated_at?: string
+        }
+        Update: {
+          base_distance_km?: number
+          created_at?: string
+          id?: string
+          is_active?: boolean | null
+          maxi_cab_rate?: number
+          night_surcharge_percent?: number | null
+          route_name?: string
+          sedan_rate?: number
+          suv_rate?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
@@ -136,6 +175,66 @@ export type Database = {
           phone?: string | null
           updated_at?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      seasonal_pricing: {
+        Row: {
+          created_at: string
+          end_date: string
+          id: string
+          is_active: boolean | null
+          multiplier: number
+          name: string
+          start_date: string
+        }
+        Insert: {
+          created_at?: string
+          end_date: string
+          id?: string
+          is_active?: boolean | null
+          multiplier?: number
+          name: string
+          start_date: string
+        }
+        Update: {
+          created_at?: string
+          end_date?: string
+          id?: string
+          is_active?: boolean | null
+          multiplier?: number
+          name?: string
+          start_date?: string
+        }
+        Relationships: []
+      }
+      surcharges: {
+        Row: {
+          amount: number
+          charge_type: string
+          created_at: string
+          description: string | null
+          id: string
+          is_active: boolean | null
+          name: string
+        }
+        Insert: {
+          amount: number
+          charge_type: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean | null
+          name: string
+        }
+        Update: {
+          amount?: number
+          charge_type?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean | null
+          name?: string
         }
         Relationships: []
       }
