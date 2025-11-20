@@ -29,29 +29,56 @@ interface BookingData {
   };
 }
 
+const validateUUID = (id: string): boolean => {
+  const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  return uuidRegex.test(id);
+};
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
-    console.log("📧 [EDGE] Notification function called");
+    // Verify JWT token
+    const authHeader = req.headers.get('authorization');
+    if (!authHeader) {
+      throw new Error('Missing authorization header');
+    }
+
     const requestBody = await req.json();
-    console.log("📧 [EDGE] Request body:", JSON.stringify(requestBody, null, 2));
-    
     const bookingId = requestBody.booking?.id || requestBody.bookingId;
-    console.log("📧 [EDGE] Processing notification for booking ID:", bookingId);
+    
+    if (!validateUUID(bookingId)) {
+      throw new Error('Invalid booking ID format');
+    }
 
     // Initialize Supabase client
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-    console.log("📧 [EDGE] Supabase URL:", supabaseUrl);
-    console.log("📧 [EDGE] Service role key present:", !!supabaseKey);
+    const token = authHeader.replace('Bearer ', '');
     
-    const supabase = createClient(supabaseUrl, supabaseKey);
+    const supabase = createClient(supabaseUrl, supabaseKey, {
+      global: { headers: { Authorization: `Bearer ${token}` } }
+    });
+
+    // Verify user has admin/manager role
+    const { data: { user } } = await supabase.auth.getUser(token);
+    if (!user) {
+      throw new Error('Unauthorized');
+    }
+
+    const { data: userRole } = await supabase
+      .from('user_roles')
+      .select('role')
+      .eq('user_id', user.id)
+      .maybeSingle();
+
+    if (!userRole || !['admin', 'manager'].includes(userRole.role)) {
+      throw new Error('Insufficient permissions');
+    }
 
     // Fetch booking details
-    console.log("📧 [EDGE] Fetching booking details...");
     const { data: booking, error: bookingError } = await supabase
       .from("bookings")
       .select(`
@@ -61,38 +88,25 @@ serve(async (req) => {
       .eq("id", bookingId)
       .single();
 
-    if (bookingError) {
-      console.error("❌ [EDGE] Error fetching booking:", bookingError);
-      throw new Error(`Booking fetch error: ${bookingError.message}`);
+    if (bookingError || !booking) {
+      throw new Error(`Failed to fetch booking: ${bookingError?.message || 'Not found'}`);
     }
-
-    if (!booking) {
-      console.error("❌ [EDGE] Booking not found for ID:", bookingId);
-      throw new Error("Booking not found");
-    }
-    
-    console.log("✅ [EDGE] Booking fetched successfully:", booking.booking_reference);
 
     const bookingData = booking as unknown as BookingData;
 
     // Initialize Resend
     const resendApiKey = Deno.env.get("RESEND_API_KEY");
-    console.log("📧 [EDGE] Resend API key present:", !!resendApiKey);
     const resend = new Resend(resendApiKey);
 
     // Format pickup locations
-    console.log("📧 [EDGE] Formatting locations...");
     const pickupText = bookingData.pickup_locations
       .map((loc: any) => loc.value)
       .join(" → ");
     const dropoffText = bookingData.dropoff_locations
       .map((loc: any) => loc.value)
       .join(" → ");
-    console.log("📧 [EDGE] Pickup:", pickupText);
-    console.log("📧 [EDGE] Dropoff:", dropoffText);
 
     // Send email
-    console.log("📧 [EDGE] Preparing email...");
     const emailHtml = `
       <h2>New Booking Request - ${bookingData.booking_reference}</h2>
       <table style="border-collapse: collapse; width: 100%; max-width: 600px;">
@@ -156,14 +170,16 @@ serve(async (req) => {
       </p>
     `;
 
-    console.log("📧 [EDGE] Sending email to booking@citycabs.in...");
-    const emailResult = await resend.emails.send({
+    const { error: emailError } = await resend.emails.send({
       from: "City Cabs Chennai <booking@citycabs.in>",
       to: ["booking@citycabs.in"],
       subject: `New Booking #${bookingData.booking_reference} - ${bookingData.customer_name}`,
       html: emailHtml,
     });
-    console.log("✅ [EDGE] Email sent successfully:", emailResult);
+
+    if (emailError) {
+      throw emailError;
+    }
 
     // Format WhatsApp message
     const whatsappMessage = `🚖 *New Booking Request*
@@ -197,34 +213,24 @@ Baggage: ${bookingData.bags_23kg} x 23kg, ${bookingData.bags_15kg} x 15kg
 ${bookingData.special_notes ? `📝 *Notes*: ${bookingData.special_notes}\n` : ''}
 ⚡ *Action*: Confirm within 1 hour!`;
 
-    // Note: WhatsApp API integration would go here
-    // For now, we'll log the message
-    console.log("📱 [EDGE] WhatsApp message prepared for +918428297982");
-    console.log("📱 [EDGE] WhatsApp message content:", whatsappMessage);
-
-    console.log("✅ [EDGE] Notification processing complete");
     return new Response(
       JSON.stringify({ 
         success: true, 
         message: "Notifications sent successfully",
-        bookingReference: bookingData.booking_reference
+        bookingReference: bookingData.booking_reference,
+        whatsappMessage
       }),
       {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       }
     );
   } catch (error: any) {
-    console.error("❌ [EDGE] Error in send-booking-notification:", error);
-    console.error("❌ [EDGE] Error stack:", error.stack);
-    console.error("❌ [EDGE] Error details:", JSON.stringify(error, null, 2));
-    
     return new Response(
       JSON.stringify({ 
-        error: error.message || "Unknown error occurred",
-        details: error.toString()
+        error: error.message || "Unknown error occurred"
       }),
       {
-        status: 500,
+        status: error.message.includes('Unauthorized') || error.message.includes('permissions') ? 403 : 500,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       }
     );

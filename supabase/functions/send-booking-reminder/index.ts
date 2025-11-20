@@ -26,8 +26,6 @@ serve(async (req) => {
     const targetDate = threeHoursLater.toISOString().split('T')[0];
     const targetTime = threeHoursLater.toTimeString().split(' ')[0];
 
-    console.log('Checking for bookings at:', targetDate, targetTime);
-
     // Find bookings that are 3 hours away and haven't had reminders sent
     const { data: upcomingBookings, error: fetchError } = await supabase
       .from("bookings")
@@ -38,11 +36,8 @@ serve(async (req) => {
       .in("status", ["confirmed", "pending"]);
 
     if (fetchError) {
-      console.error('Error fetching bookings:', fetchError);
       throw fetchError;
     }
-
-    console.log(`Found ${upcomingBookings?.length || 0} bookings needing reminders`);
 
     const results = [];
 
@@ -87,7 +82,6 @@ serve(async (req) => {
         });
 
         if (emailError) {
-          console.error('Error sending reminder email:', emailError);
           throw emailError;
         }
 
@@ -102,10 +96,7 @@ serve(async (req) => {
           reference: booking.booking_reference,
           success: true,
         });
-
-        console.log(`Reminder sent for booking ${booking.booking_reference}`);
       } catch (error: any) {
-        console.error(`Error processing booking ${booking.id}:`, error);
         results.push({
           bookingId: booking.id,
           reference: booking.booking_reference,
@@ -127,7 +118,6 @@ serve(async (req) => {
       }
     );
   } catch (error: any) {
-    console.error("Error in send-booking-reminder:", error);
     return new Response(
       JSON.stringify({ error: error.message }),
       {

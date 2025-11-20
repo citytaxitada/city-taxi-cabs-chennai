@@ -11,15 +11,50 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
+const validateUUID = (id: string): boolean => {
+  const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  return uuidRegex.test(id);
+};
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
+    // Verify JWT token
+    const authHeader = req.headers.get('authorization');
+    if (!authHeader) {
+      throw new Error('Missing authorization header');
+    }
+
     const { bookingId } = await req.json();
     
-    const supabase = createClient(supabaseUrl, supabaseServiceKey);
+    if (!validateUUID(bookingId)) {
+      throw new Error('Invalid booking ID format');
+    }
+    
+    const token = authHeader.replace('Bearer ', '');
+    
+    const supabase = createClient(supabaseUrl, supabaseServiceKey, {
+      global: { headers: { Authorization: `Bearer ${token}` } }
+    });
+
+    // Verify user has admin/manager role
+    const { data: { user } } = await supabase.auth.getUser(token);
+    if (!user) {
+      throw new Error('Unauthorized');
+    }
+
+    const { data: userRole } = await supabase
+      .from('user_roles')
+      .select('role')
+      .eq('user_id', user.id)
+      .maybeSingle();
+
+    if (!userRole || !['admin', 'manager'].includes(userRole.role)) {
+      throw new Error('Insufficient permissions');
+    }
 
     // Fetch booking details
     const { data: booking, error: bookingError } = await supabase
@@ -46,21 +81,21 @@ serve(async (req) => {
     // Mark invoice as sent
     await supabase
       .from("bookings")
-      .update({ invoice_sent: true })
+      .update({ 
+        invoice_sent: true,
+        invoice_sent_at: new Date().toISOString()
+      })
       .eq("id", bookingId);
-
-    console.log("Invoice sent successfully:", data);
 
     return new Response(JSON.stringify({ success: true, data }), {
       status: 200,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (error: any) {
-    console.error("Error sending invoice:", error);
     return new Response(
       JSON.stringify({ error: error.message }),
       {
-        status: 500,
+        status: error.message.includes('Unauthorized') || error.message.includes('permissions') ? 403 : 500,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       }
     );
@@ -80,7 +115,10 @@ function generateInvoiceHTML(booking: any): string {
     ? booking.dropoff_locations 
     : booking.dropoff_locations?.name || '';
   
-  const mapUrl = `https://maps.googleapis.com/maps/api/staticmap?size=600x300&markers=color:green|label:A|${encodeURIComponent(pickupLoc)}&markers=color:red|label:B|${encodeURIComponent(dropoffLoc)}&path=color:0x0000ff|weight:5|${encodeURIComponent(pickupLoc)}|${encodeURIComponent(dropoffLoc)}&key=AIzaSyBED1JxhdF5KYTnoKR7Md4wC6O3EO_3vSA`;
+  const googleMapsKey = Deno.env.get("GOOGLE_MAPS_API_KEY");
+  const mapUrl = googleMapsKey 
+    ? `https://maps.googleapis.com/maps/api/staticmap?size=600x300&markers=color:green|label:A|${encodeURIComponent(pickupLoc)}&markers=color:red|label:B|${encodeURIComponent(dropoffLoc)}&path=color:0x0000ff|weight:5|${encodeURIComponent(pickupLoc)}|${encodeURIComponent(dropoffLoc)}&key=${googleMapsKey}`
+    : '';
 
   return `
 <!DOCTYPE html>
@@ -250,10 +288,10 @@ function generateInvoiceHTML(booking: any): string {
     ` : ''}
   </table>
 
-  <div class="map-section">
+  ${mapUrl ? `<div class="map-section">
     <h3 style="color: #2563eb;">Route Map</h3>
     <img src="${mapUrl}" alt="Route Map" />
-  </div>
+  </div>` : ''}
 
   <h3 style="color: #2563eb; margin-top: 30px;">Fare Breakdown</h3>
   <table>
