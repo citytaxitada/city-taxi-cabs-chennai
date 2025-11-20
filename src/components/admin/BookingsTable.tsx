@@ -64,6 +64,8 @@ export function BookingsTable() {
       const { data, error } = await supabase
         .from('bookings')
         .select('*')
+        .order('pickup_date', { ascending: false })
+        .order('pickup_time', { ascending: false })
         .order('created_at', { ascending: false });
 
       if (error) throw error;

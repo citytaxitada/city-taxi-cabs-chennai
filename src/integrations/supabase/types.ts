@@ -28,14 +28,20 @@ export type Database = {
           customer_name: string
           customer_phone: string
           distance_km: number | null
+          driver_name: string | null
+          driver_phone: string | null
           dropoff_locations: Json
           extra_baggage_charge: number | null
           id: string
+          invoice_sent: boolean | null
           kids: number
           night_surcharge: number | null
+          payment_method: string | null
+          payment_status: string | null
           pickup_date: string
           pickup_locations: Json
           pickup_time: string
+          reminder_sent: boolean | null
           service_type: Database["public"]["Enums"]["service_type"]
           special_notes: string | null
           status: Database["public"]["Enums"]["booking_status"] | null
@@ -57,14 +63,20 @@ export type Database = {
           customer_name: string
           customer_phone: string
           distance_km?: number | null
+          driver_name?: string | null
+          driver_phone?: string | null
           dropoff_locations: Json
           extra_baggage_charge?: number | null
           id?: string
+          invoice_sent?: boolean | null
           kids?: number
           night_surcharge?: number | null
+          payment_method?: string | null
+          payment_status?: string | null
           pickup_date: string
           pickup_locations: Json
           pickup_time: string
+          reminder_sent?: boolean | null
           service_type: Database["public"]["Enums"]["service_type"]
           special_notes?: string | null
           status?: Database["public"]["Enums"]["booking_status"] | null
@@ -86,14 +98,20 @@ export type Database = {
           customer_name?: string
           customer_phone?: string
           distance_km?: number | null
+          driver_name?: string | null
+          driver_phone?: string | null
           dropoff_locations?: Json
           extra_baggage_charge?: number | null
           id?: string
+          invoice_sent?: boolean | null
           kids?: number
           night_surcharge?: number | null
+          payment_method?: string | null
+          payment_status?: string | null
           pickup_date?: string
           pickup_locations?: Json
           pickup_time?: string
+          reminder_sent?: boolean | null
           service_type?: Database["public"]["Enums"]["service_type"]
           special_notes?: string | null
           status?: Database["public"]["Enums"]["booking_status"] | null
