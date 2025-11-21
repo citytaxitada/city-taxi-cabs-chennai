@@ -16,6 +16,18 @@ const validateUUID = (id: string): boolean => {
   return uuidRegex.test(id);
 };
 
+const escapeHtml = (text: string | null | undefined): string => {
+  if (!text) return '';
+  const map: Record<string, string> = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
+  };
+  return String(text).replace(/[&<>"']/g, (m) => map[m]);
+};
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -226,10 +238,10 @@ function generateInvoiceHTML(booking: any): string {
       <div class="logo">🚕 CITY CABS</div>
       <div style="color: #6b7280; font-size: 10pt;">Chennai's Premium Cab Service</div>
     </div>
-    <div style="text-align: right;">
+      <div style="text-align: right;">
       <div class="invoice-title">TAX INVOICE</div>
       <div style="font-size: 12pt; color: #6b7280;">
-        Invoice #: ${booking.booking_reference}
+        Invoice #: ${escapeHtml(booking.booking_reference)}
       </div>
       <div style="font-size: 10pt; color: #6b7280;">
         Date: ${currentDate}
@@ -249,10 +261,10 @@ function generateInvoiceHTML(booking: any): string {
 
     <div class="customer-details">
       <h3>Bill To:</h3>
-      <strong>${booking.customer_name}</strong><br>
-      ${booking.customer_address || 'N/A'}<br>
-      Email: ${booking.customer_email}<br>
-      Phone: ${booking.customer_phone}
+      <strong>${escapeHtml(booking.customer_name)}</strong><br>
+      ${escapeHtml(booking.customer_address) || 'N/A'}<br>
+      Email: ${escapeHtml(booking.customer_email)}<br>
+      Phone: ${escapeHtml(booking.customer_phone)}
     </div>
   </div>
 
@@ -260,30 +272,30 @@ function generateInvoiceHTML(booking: any): string {
   <table>
     <tr>
       <td><strong>Booking Reference:</strong></td>
-      <td>${booking.booking_reference}</td>
+      <td>${escapeHtml(booking.booking_reference)}</td>
       <td><strong>Service Type:</strong></td>
-      <td style="text-transform: capitalize;">${booking.service_type?.replace(/_/g, ' ')}</td>
+      <td style="text-transform: capitalize;">${escapeHtml(booking.service_type?.replace(/_/g, ' '))}</td>
     </tr>
     <tr>
       <td><strong>Pickup Date & Time:</strong></td>
-      <td>${booking.pickup_date} ${booking.pickup_time}</td>
+      <td>${escapeHtml(booking.pickup_date)} ${escapeHtml(booking.pickup_time)}</td>
       <td><strong>Distance:</strong></td>
-      <td>${booking.distance_km || 'N/A'} km</td>
+      <td>${escapeHtml(booking.distance_km) || 'N/A'} km</td>
     </tr>
     <tr>
       <td><strong>Pickup Location:</strong></td>
-      <td colspan="3">${pickupLoc}</td>
+      <td colspan="3">${escapeHtml(pickupLoc)}</td>
     </tr>
     <tr>
       <td><strong>Drop-off Location:</strong></td>
-      <td colspan="3">${dropoffLoc}</td>
+      <td colspan="3">${escapeHtml(dropoffLoc)}</td>
     </tr>
     ${booking.driver_name ? `
     <tr>
       <td><strong>Driver Name:</strong></td>
-      <td>${booking.driver_name}</td>
+      <td>${escapeHtml(booking.driver_name)}</td>
       <td><strong>Driver Phone:</strong></td>
-      <td>${booking.driver_phone || 'N/A'}</td>
+      <td>${escapeHtml(booking.driver_phone)}</td>
     </tr>
     ` : ''}
   </table>
@@ -347,7 +359,7 @@ function generateInvoiceHTML(booking: any): string {
   ${booking.special_notes ? `
   <div style="margin-top: 20px;">
     <strong>Special Notes:</strong><br>
-    ${booking.special_notes}
+    ${escapeHtml(booking.special_notes)}
   </div>
   ` : ''}
 

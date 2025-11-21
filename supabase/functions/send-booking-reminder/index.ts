@@ -17,6 +17,21 @@ serve(async (req) => {
   }
 
   try {
+    // Verify webhook signature for security
+    const signature = req.headers.get('x-webhook-signature');
+    const secret = Deno.env.get('WEBHOOK_SECRET');
+    
+    if (secret && signature !== secret) {
+      console.error('Invalid webhook signature');
+      return new Response(
+        JSON.stringify({ error: 'Invalid signature' }),
+        {
+          status: 401,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        }
+      );
+    }
+
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
     // Get current time + 3 hours
