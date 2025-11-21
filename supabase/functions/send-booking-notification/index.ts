@@ -34,6 +34,18 @@ const validateUUID = (id: string): boolean => {
   return uuidRegex.test(id);
 };
 
+const escapeHtml = (text: string | null | undefined): string => {
+  if (!text) return '';
+  const map: Record<string, string> = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
+  };
+  return String(text).replace(/[&<>"']/g, (m) => map[m]);
+};
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -108,43 +120,43 @@ serve(async (req) => {
 
     // Send email
     const emailHtml = `
-      <h2>New Booking Request - ${bookingData.booking_reference}</h2>
+      <h2>New Booking Request - ${escapeHtml(bookingData.booking_reference)}</h2>
       <table style="border-collapse: collapse; width: 100%; max-width: 600px;">
         <tr style="background: #f5f5f5;">
           <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Booking Reference</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">${bookingData.booking_reference}</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(bookingData.booking_reference)}</td>
         </tr>
         <tr>
           <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Customer Name</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">${bookingData.customer_name}</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(bookingData.customer_name)}</td>
         </tr>
         <tr style="background: #f5f5f5;">
           <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Phone</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">${bookingData.customer_phone}</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(bookingData.customer_phone)}</td>
         </tr>
         <tr>
           <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Email</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">${bookingData.customer_email}</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(bookingData.customer_email)}</td>
         </tr>
         <tr style="background: #f5f5f5;">
           <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Service Type</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">${bookingData.service_type.replace(/_/g, ' ')}</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(bookingData.service_type.replace(/_/g, ' '))}</td>
         </tr>
         <tr>
           <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Vehicle</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">${bookingData.vehicles.name}</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(bookingData.vehicles.name)}</td>
         </tr>
         <tr style="background: #f5f5f5;">
           <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Pickup</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">${pickupText}</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(pickupText)}</td>
         </tr>
         <tr>
           <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Drop-off</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">${dropoffText}</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(dropoffText)}</td>
         </tr>
         <tr style="background: #f5f5f5;">
           <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Date & Time</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">${bookingData.pickup_date} at ${bookingData.pickup_time}</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(bookingData.pickup_date)} at ${escapeHtml(bookingData.pickup_time)}</td>
         </tr>
         <tr>
           <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Passengers</td>
@@ -161,7 +173,7 @@ serve(async (req) => {
         ${bookingData.special_notes ? `
         <tr style="background: #f5f5f5;">
           <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Special Notes</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">${bookingData.special_notes}</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(bookingData.special_notes)}</td>
         </tr>
         ` : ''}
       </table>
