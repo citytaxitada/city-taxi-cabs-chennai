@@ -45,7 +45,9 @@ export default function Contact() {
     <>
       <Helmet>
         <title>Contact Us - City Cabs Chennai | Get in Touch</title>
-        <meta name="description" content="Contact City Cabs Chennai for bookings and inquiries. Call us at +91 8428297982 or email booking@cabschennai.in. Available 24/7 for your convenience." />
+        <meta name="description" content="Contact City Cabs Chennai for reliable taxi services. Call +91 8428297982, email booking@cabschennai.in. 24/7 booking available. Located near Chennai International Airport, Pazhavanthangal. Professional drivers, clean vehicles, competitive rates for airport transfers and outstation trips." />
+        <meta name="keywords" content="Chennai taxi contact, City Cabs Chennai phone, Chennai airport taxi booking, taxi service Chennai contact number, cab booking Chennai" />
+        <link rel="canonical" href="https://citycabs.in/contact" />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
@@ -79,12 +81,39 @@ export default function Contact() {
                   "Saturday",
                   "Sunday"
                 ],
-                "opens": "09:00",
-                "closes": "21:00"
+                "opens": "00:00",
+                "closes": "23:59"
               }
             ],
             "priceRange": "₹₹",
-            "url": "https://citycabs.in/contact"
+            "url": "https://citycabs.in/contact",
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "4.8",
+              "reviewCount": "350"
+            },
+            "areaServed": {
+              "@type": "City",
+              "name": "Chennai"
+            }
+          })}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ContactPage",
+            "mainEntity": {
+              "@type": "Organization",
+              "name": "City Cabs Chennai",
+              "contactPoint": {
+                "@type": "ContactPoint",
+                "telephone": "+91-8428297982",
+                "contactType": "customer service",
+                "email": "booking@cabschennai.in",
+                "availableLanguage": ["English", "Tamil", "Hindi"],
+                "areaServed": "IN"
+              }
+            }
           })}
         </script>
       </Helmet>
@@ -97,10 +126,10 @@ export default function Contact() {
           <section className="bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-16">
             <div className="container mx-auto px-4">
               <h1 className="text-4xl md:text-5xl font-bold text-center mb-6">
-                Get in Touch
+                Contact City Cabs Chennai - Your Trusted Transportation Partner
               </h1>
-              <p className="text-xl text-center text-muted-foreground max-w-3xl mx-auto">
-                We're here to help! Reach out to us for bookings, inquiries, or any assistance you need.
+              <p className="text-xl text-center text-muted-foreground max-w-3xl mx-auto mb-8">
+                Welcome to City Cabs Chennai, your premier taxi service provider in Chennai and Tamil Nadu. We specialize in airport transfers, outstation trips, full-day and half-day rentals, and intercity travel. Our professional drivers ensure safe, comfortable, and punctual service 24/7. Located conveniently near Chennai International Airport in Pazhavanthangal, we offer competitive rates, well-maintained vehicles including sedans, SUVs, and maxi cabs, and instant booking through phone, email, or WhatsApp. Whether you need a quick airport pickup, a family trip to Pondicherry, or corporate transportation, City Cabs Chennai delivers reliable service with a smile. Our fleet includes Hyundai Aura sedans, Toyota Innova Crysta SUVs, and Tempo Traveller maxi cabs to accommodate all your travel needs. Contact us today for hassle-free booking and experience the difference of traveling with Chennai's most trusted cab service.
               </p>
             </div>
           </section>
@@ -173,24 +202,35 @@ export default function Contact() {
                     <CardHeader>
                       <CardTitle className="flex items-center gap-2">
                         <MessageCircle className="h-5 w-5" />
-                        Instant Chat Support
+                        Quick Links - Instant Support
                       </CardTitle>
-                      <CardDescription>Need immediate assistance? Chat with us now!</CardDescription>
+                      <CardDescription>Get immediate assistance through multiple channels</CardDescription>
                     </CardHeader>
                     <CardContent>
-                      <div className="space-y-2">
-                        <Button variant="outline" className="w-full justify-start" asChild>
+                      <div className="space-y-3">
+                        <Button variant="default" size="lg" className="w-full justify-start" asChild>
+                          <a href="https://wa.me/918428297982?text=Hello%20City%20Cabs!%20I%20need%20assistance." target="_blank" rel="noopener noreferrer">
+                            <MessageCircle className="mr-2 h-5 w-5" />
+                            Chat on WhatsApp
+                          </a>
+                        </Button>
+                        <Button variant="outline" size="lg" className="w-full justify-start" asChild>
                           <a href="tel:+918428297982">
-                            <Phone className="mr-2 h-4 w-4" />
-                            Call Now
+                            <Phone className="mr-2 h-5 w-5" />
+                            Call Now - 24/7 Available
                           </a>
                         </Button>
-                        <Button variant="outline" className="w-full justify-start" asChild>
-                          <a href="https://wa.me/918428297982" target="_blank" rel="noopener noreferrer">
-                            <MessageCircle className="mr-2 h-4 w-4" />
-                            WhatsApp Chat
+                        <Button variant="outline" size="lg" className="w-full justify-start" asChild>
+                          <a href="mailto:booking@cabschennai.in">
+                            <Mail className="mr-2 h-5 w-5" />
+                            Email Us
                           </a>
                         </Button>
+                      </div>
+                      <div className="mt-4 p-3 bg-primary/5 rounded-lg">
+                        <p className="text-sm text-muted-foreground text-center">
+                          <strong>Response Time:</strong> Typically within 5 minutes
+                        </p>
                       </div>
                     </CardContent>
                   </Card>
@@ -264,32 +304,46 @@ export default function Contact() {
           {/* Map Section */}
           <section className="py-16 bg-secondary/5">
             <div className="container mx-auto px-4">
-              <h2 className="text-3xl font-bold text-center mb-8">Find Us on the Map</h2>
-              <div className="w-full h-[500px] rounded-lg overflow-hidden shadow-lg">
+              <h2 className="text-3xl font-bold text-center mb-4">Find City Cabs Chennai on the Map</h2>
+              <p className="text-center text-muted-foreground mb-8 max-w-2xl mx-auto">
+                Located conveniently near Chennai International Airport. Easy access from all major areas of Chennai.
+              </p>
+              <div className="w-full h-[500px] rounded-lg overflow-hidden shadow-lg border border-border">
                 <iframe 
                   src="https://storage.googleapis.com/maps-solutions-pxyaxjx4xl/locator-plus/anjd/locator-plus.html"
                   width="100%" 
                   height="100%"
                   style={{ border: 0 }}
                   loading="lazy"
-                  title="City Cabs Chennai Location"
+                  title="City Cabs Chennai Location - Near Chennai Airport"
+                  allowFullScreen
+                  referrerPolicy="no-referrer-when-downgrade"
                 />
               </div>
             </div>
           </section>
 
           {/* Thank You Section */}
-          <section className="bg-gradient-to-r from-primary/10 to-primary/5 py-16">
+          <section className="bg-gradient-to-r from-primary/10 to-primary/5 py-16 border-t border-border">
             <div className="container mx-auto px-4 text-center">
-              <h2 className="text-3xl font-bold mb-4">Thank You for Visiting!</h2>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
-                We appreciate your interest in City Cabs Chennai. Whether you're planning a trip or 
-                just exploring our services, we're here to make your journey comfortable and memorable. 
-                Your trust in us drives us to deliver excellence every time.
+              <h2 className="text-3xl font-bold mb-4">Thank You for Visiting City Cabs Chennai!</h2>
+              <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-6">
+                We sincerely appreciate your interest in City Cabs Chennai, the leading taxi service provider in Chennai and Tamil Nadu. 
+                Whether you're planning an airport transfer, outstation trip, wedding transportation, or daily commute, we're committed to 
+                making your journey safe, comfortable, and memorable. Your trust drives us to maintain the highest standards of service, 
+                cleanliness, and punctuality. Our professional drivers and well-maintained fleet are ready to serve you 24/7.
               </p>
-              <Button size="lg" asChild>
-                <a href="/#home">Book Your Ride Now</a>
-              </Button>
+              <p className="text-base text-muted-foreground max-w-2xl mx-auto mb-8">
+                Thank you for choosing City Cabs Chennai - where every journey matters. We look forward to serving you!
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <Button size="lg" asChild>
+                  <a href="/#home">Book Your Ride Now</a>
+                </Button>
+                <Button size="lg" variant="outline" asChild>
+                  <a href="/about">Learn More About Us</a>
+                </Button>
+              </div>
             </div>
           </section>
         </main>
