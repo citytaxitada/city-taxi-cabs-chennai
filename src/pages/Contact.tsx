@@ -123,12 +123,12 @@ export default function Contact() {
         
         <main className="flex-1">
           {/* Hero Section */}
-          <section className="bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-16">
+          <section className="bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-16 border-b-4 border-primary">
             <div className="container mx-auto px-4">
-              <h1 className="text-4xl md:text-5xl font-bold text-center mb-6">
+              <h1 className="text-4xl md:text-5xl font-bold text-center mb-6 text-primary">
                 Contact City Cabs Chennai - Your Trusted Transportation Partner
               </h1>
-              <p className="text-xl text-center text-muted-foreground max-w-3xl mx-auto mb-8">
+              <p className="text-xl text-center text-muted-foreground max-w-3xl mx-auto mb-8" style={{ textAlign: 'justify' }}>
                 Welcome to City Cabs Chennai, your premier taxi service provider in Chennai and Tamil Nadu. We specialize in airport transfers, outstation trips, full-day and half-day rentals, and intercity travel. Our professional drivers ensure safe, comfortable, and punctual service 24/7. Located conveniently near Chennai International Airport in Pazhavanthangal, we offer competitive rates, well-maintained vehicles including sedans, SUVs, and maxi cabs, and instant booking through phone, email, or WhatsApp. Whether you need a quick airport pickup, a family trip to Pondicherry, or corporate transportation, City Cabs Chennai delivers reliable service with a smile. Our fleet includes Hyundai Aura sedans, Toyota Innova Crysta SUVs, and Tempo Traveller maxi cabs to accommodate all your travel needs. Contact us today for hassle-free booking and experience the difference of traveling with Chennai's most trusted cab service.
               </p>
             </div>
@@ -304,18 +304,18 @@ export default function Contact() {
           {/* Map Section */}
           <section className="py-16 bg-secondary/5">
             <div className="container mx-auto px-4">
-              <h2 className="text-3xl font-bold text-center mb-4">Find City Cabs Chennai on the Map</h2>
-              <p className="text-center text-muted-foreground mb-8 max-w-2xl mx-auto">
-                Located conveniently near Chennai International Airport. Easy access from all major areas of Chennai.
+              <h2 className="text-3xl font-bold text-center mb-4 text-primary">Find City Cabs Chennai on the Map</h2>
+              <p className="text-center text-muted-foreground mb-8 max-w-2xl mx-auto" style={{ textAlign: 'justify' }}>
+                Located conveniently near Chennai International Airport in Pazhavanthangal. Easy access from all major areas of Chennai including T Nagar, Anna Nagar, Velachery, and OMR. Our strategic location ensures quick pickup for airport transfers and outstation trips.
               </p>
-              <div className="w-full h-[500px] rounded-lg overflow-hidden shadow-lg border border-border">
+              <div className="w-full h-[500px] rounded-lg overflow-hidden shadow-lg border-2 border-primary/20">
                 <iframe 
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.5366408356547!2d80.14184931482213!3d13.004444390842907!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5267e4e8e0b0f9%3A0x1c8c8c8c8c8c8c8c!2s16th%20St%2C%20Nehru%20Colony%2C%20Pazhavanthangal%2C%20Chennai%2C%20Tamil%20Nadu%20600061!5e0!3m2!1sen!2sin!4v1637234567890!5m2!1sen!2sin"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.020304305831!2d80.13816431482259!3d13.004789390843203!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5267bf8b52a2d5%3A0x6c8f5f5f5f5f5f5f!2sCity%20Taxi!5e0!3m2!1sen!2sin!4v1637234567890!5m2!1sen!2sin"
                   width="100%" 
                   height="100%"
                   style={{ border: 0 }}
                   loading="lazy"
-                  title="City Cabs Chennai Location - Near Chennai Airport"
+                  title="City Cabs Chennai Location Map - Near Chennai International Airport, Pazhavanthangal"
                   allowFullScreen
                   referrerPolicy="no-referrer-when-downgrade"
                 />
@@ -323,24 +323,134 @@ export default function Contact() {
             </div>
           </section>
 
+          {/* FAQ Section */}
+          <section className="py-16 bg-background">
+            <div className="container mx-auto px-4">
+              <h2 className="text-3xl font-bold text-center mb-4 text-primary">Frequently Asked Questions - Chennai Taxi Services</h2>
+              <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto" style={{ textAlign: 'justify' }}>
+                Get answers to common questions about City Cabs Chennai taxi services, airport transfers, outstation trips, vehicle options, booking process, payment methods, and more.
+              </p>
+              
+              <div className="max-w-4xl mx-auto space-y-4">
+                <Card className="border-l-4 border-l-primary">
+                  <CardHeader>
+                    <CardTitle className="text-xl text-primary">What taxi services does City Cabs Chennai offer?</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground" style={{ textAlign: 'justify' }}>
+                      City Cabs Chennai provides comprehensive taxi services including airport transfers to Chennai International Airport, outstation trips to popular destinations like Pondicherry, Tirupati, Coimbatore, and Bangalore, full-day rentals (12 hours/120 km), half-day rentals (4 hours/40 km), corporate transportation, wedding car rentals, and intercity travel across Tamil Nadu. We operate 24/7 with professional drivers and well-maintained vehicles.
+                    </p>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-l-4 border-l-secondary">
+                  <CardHeader>
+                    <CardTitle className="text-xl text-primary">What types of vehicles are available for booking?</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground" style={{ textAlign: 'justify' }}>
+                      Our diverse fleet includes Hyundai Aura sedans (4 passengers), Toyota Innova Crysta SUVs (6-7 passengers), and Tempo Traveller maxi cabs (12-17 passengers). All vehicles are air-conditioned, regularly serviced, sanitized, and equipped with GPS tracking for your safety and comfort. Choose the perfect vehicle based on your group size and luggage requirements.
+                    </p>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-l-4 border-l-primary">
+                  <CardHeader>
+                    <CardTitle className="text-xl text-primary">How do I book a taxi with City Cabs Chennai?</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground" style={{ textAlign: 'justify' }}>
+                      Booking is quick and easy! Call us at +91 8428297982 for instant booking, message us on WhatsApp for quick quotes, email booking@cabschennai.in with your travel details, or use our online booking form on this website. We accept advance bookings and provide immediate confirmation with driver details sent to your phone and email.
+                    </p>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-l-4 border-l-secondary">
+                  <CardHeader>
+                    <CardTitle className="text-xl text-primary">What are your taxi rates and pricing structure?</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground" style={{ textAlign: 'justify' }}>
+                      We offer transparent, competitive pricing with no hidden charges. Sedan rates start at ₹12/km, SUV rates at ₹18/km, and Maxi Cab rates at ₹22/km. Airport transfers have fixed rates based on distance. Outstation trips are calculated based on distance and duration. Driver allowance, toll charges, and parking fees are additional. Request a free quote for accurate pricing tailored to your specific journey.
+                    </p>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-l-4 border-l-primary">
+                  <CardHeader>
+                    <CardTitle className="text-xl text-primary">What areas does City Cabs Chennai serve?</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground" style={{ textAlign: 'justify' }}>
+                      Based in Pazhavanthangal near Chennai International Airport, we serve all areas of Chennai including T Nagar, Anna Nagar, Velachery, OMR, Guindy, Adyar, Mylapore, and surrounding suburbs. For outstation trips, we cover Tamil Nadu, Kerala, Karnataka, and Andhra Pradesh. Popular routes include Chennai to Pondicherry, Chennai to Bangalore, Chennai to Coimbatore, Chennai to Tirupati, and Chennai to Madurai.
+                    </p>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-l-4 border-l-secondary">
+                  <CardHeader>
+                    <CardTitle className="text-xl text-primary">Is advance booking required for Chennai taxi services?</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground" style={{ textAlign: 'justify' }}>
+                      While we accept last-minute bookings based on availability, advance booking is recommended especially during peak seasons, holidays, festivals, weekends, and for outstation trips. Advance booking ensures vehicle availability, better planning, preferred vehicle selection, and confirmed driver assignment. Book at least 24-48 hours in advance for outstation trips and 2-4 hours for local Chennai taxi services.
+                    </p>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          </section>
+
+          {/* Live Chat Widget Section */}
+          <section className="py-16 bg-gradient-to-r from-secondary/5 to-primary/5 border-y-2 border-primary">
+            <div className="container mx-auto px-4">
+              <div className="max-w-3xl mx-auto text-center">
+                <MessageCircle className="h-16 w-16 text-primary mx-auto mb-4" />
+                <h2 className="text-3xl font-bold mb-4 text-primary">Need Immediate Assistance? Chat With Us Now!</h2>
+                <p className="text-lg text-muted-foreground mb-8" style={{ textAlign: 'justify' }}>
+                  Get instant support through our live chat channels. Whether you need urgent taxi booking, have questions about our services, want to modify an existing booking, or need assistance with your journey, our customer support team is available 24/7 to help you. Connect via WhatsApp for fastest response time or call us directly for immediate booking confirmation.
+                </p>
+                <div className="grid gap-4 md:grid-cols-2 max-w-2xl mx-auto">
+                  <Button size="lg" className="h-16 text-lg bg-primary hover:bg-primary/90" asChild>
+                    <a href="https://wa.me/918428297982?text=Hello%20City%20Cabs!%20I%20need%20assistance%20with%20booking." target="_blank" rel="noopener noreferrer">
+                      <MessageCircle className="mr-2 h-6 w-6" />
+                      WhatsApp Live Chat
+                    </a>
+                  </Button>
+                  <Button size="lg" variant="outline" className="h-16 text-lg border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground" asChild>
+                    <a href="tel:+918428297982">
+                      <Phone className="mr-2 h-6 w-6" />
+                      Call Now - 24/7
+                    </a>
+                  </Button>
+                </div>
+                <div className="mt-6 p-4 bg-primary/10 rounded-lg border-2 border-primary/20">
+                  <p className="text-sm font-semibold text-primary">
+                    ⚡ Average Response Time: Under 2 Minutes | Available in English, Tamil & Hindi
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
           {/* Thank You Section */}
-          <section className="bg-gradient-to-r from-primary/10 to-primary/5 py-16 border-t border-border">
+          <section className="bg-gradient-to-r from-primary/10 to-secondary/10 py-16 border-t-4 border-primary">
             <div className="container mx-auto px-4 text-center">
-              <h2 className="text-3xl font-bold mb-4">Thank You for Visiting City Cabs Chennai!</h2>
-              <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-6">
+              <h2 className="text-3xl font-bold mb-4 text-primary">Thank You for Choosing City Cabs Chennai!</h2>
+              <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-6" style={{ textAlign: 'justify' }}>
                 We sincerely appreciate your interest in City Cabs Chennai, the leading taxi service provider in Chennai and Tamil Nadu. 
-                Whether you're planning an airport transfer, outstation trip, wedding transportation, or daily commute, we're committed to 
+                Whether you're planning an airport transfer, outstation trip, wedding transportation, corporate travel, or daily commute, we're committed to 
                 making your journey safe, comfortable, and memorable. Your trust drives us to maintain the highest standards of service, 
                 cleanliness, and punctuality. Our professional drivers and well-maintained fleet are ready to serve you 24/7.
               </p>
-              <p className="text-base text-muted-foreground max-w-2xl mx-auto mb-8">
-                Thank you for choosing City Cabs Chennai - where every journey matters. We look forward to serving you!
+              <p className="text-base text-muted-foreground max-w-2xl mx-auto mb-8" style={{ textAlign: 'justify' }}>
+                Thank you for choosing City Cabs Chennai - where every journey matters. We look forward to serving you and making your travel experience exceptional!
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <Button size="lg" asChild>
+                <Button size="lg" className="bg-primary hover:bg-primary/90" asChild>
                   <a href="/#home">Book Your Ride Now</a>
                 </Button>
-                <Button size="lg" variant="outline" asChild>
+                <Button size="lg" variant="outline" className="border-2 border-secondary text-secondary hover:bg-secondary hover:text-secondary-foreground" asChild>
                   <a href="/about">Learn More About Us</a>
                 </Button>
               </div>
