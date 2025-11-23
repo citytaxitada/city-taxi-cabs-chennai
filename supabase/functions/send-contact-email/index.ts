@@ -1,0 +1,115 @@
+import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import { Resend } from "https://esm.sh/resend@4.0.0";
+
+const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type",
+};
+
+interface ContactEmailRequest {
+  name: string;
+  email: string;
+  phone: string;
+  message: string;
+}
+
+const escapeHtml = (text: string): string => {
+  const map: { [key: string]: string } = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
+  };
+  return text.replace(/[&<>"']/g, (m) => map[m]);
+};
+
+const handler = async (req: Request): Promise<Response> => {
+  // Handle CORS preflight requests
+  if (req.method === "OPTIONS") {
+    return new Response(null, { headers: corsHeaders });
+  }
+
+  try {
+    const { name, email, phone, message }: ContactEmailRequest = await req.json();
+
+    console.log("Contact form submission received:", { name, email, phone });
+
+    // Send email to business
+    const businessEmail = await resend.emails.send({
+      from: "City Cabs Contact <onboarding@resend.dev>",
+      to: ["booking@cabschennai.in"],
+      subject: `New Contact Form Submission from ${escapeHtml(name)}`,
+      html: `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+          <h2 style="color: #333;">New Contact Form Submission</h2>
+          <div style="background: #f5f5f5; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+            <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+            <p><strong>Phone:</strong> ${escapeHtml(phone)}</p>
+            <p><strong>Message:</strong></p>
+            <p style="white-space: pre-wrap;">${escapeHtml(message)}</p>
+          </div>
+          <p style="color: #666; font-size: 12px;">This email was sent from the City Cabs contact form.</p>
+        </div>
+      `,
+    });
+
+    // Send confirmation email to customer
+    const confirmationEmail = await resend.emails.send({
+      from: "City Cabs <onboarding@resend.dev>",
+      to: [email],
+      subject: "Thank you for contacting City Cabs!",
+      html: `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+          <h2 style="color: #333;">Thank You for Reaching Out!</h2>
+          <p>Dear ${escapeHtml(name)},</p>
+          <p>We have received your message and will get back to you as soon as possible.</p>
+          <div style="background: #f0f9ff; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #3b82f6;">
+            <p><strong>Your message:</strong></p>
+            <p style="white-space: pre-wrap;">${escapeHtml(message)}</p>
+          </div>
+          <p>Our team typically responds within 24 hours during business hours.</p>
+          <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd;">
+            <p><strong>Contact Information:</strong></p>
+            <p>📞 Phone: +91 8428297982</p>
+            <p>✉️ Email: booking@cabschennai.in</p>
+            <p>📍 Address: 12/20, 16th St, near Chennai International airport, Nehru Colony, Pazhavanthangal, Chennai, Tamil Nadu 600061, India</p>
+          </div>
+          <p style="margin-top: 30px;">Best regards,<br>The City Cabs Team</p>
+        </div>
+      `,
+    });
+
+    console.log("Emails sent successfully:", { businessEmail, confirmationEmail });
+
+    return new Response(
+      JSON.stringify({ 
+        success: true,
+        businessEmailId: businessEmail.data?.id,
+        confirmationEmailId: confirmationEmail.data?.id
+      }), 
+      {
+        status: 200,
+        headers: {
+          "Content-Type": "application/json",
+          ...corsHeaders,
+        },
+      }
+    );
+  } catch (error: any) {
+    console.error("Error in send-contact-email function:", error);
+    return new Response(
+      JSON.stringify({ error: error.message }),
+      {
+        status: 500,
+        headers: { "Content-Type": "application/json", ...corsHeaders },
+      }
+    );
+  }
+};
+
+serve(handler);

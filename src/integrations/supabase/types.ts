@@ -340,12 +340,31 @@ export type Database = {
         }
         Relationships: []
       }
+      visitors: {
+        Row: {
+          id: string
+          last_updated: string | null
+          visit_count: number
+        }
+        Insert: {
+          id?: string
+          last_updated?: string | null
+          visit_count?: number
+        }
+        Update: {
+          id?: string
+          last_updated?: string | null
+          visit_count?: number
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
       generate_booking_reference: { Args: never; Returns: string }
+      get_visitor_count: { Args: never; Returns: number }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -353,6 +372,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      increment_visitor_count: { Args: never; Returns: number }
     }
     Enums: {
       app_role: "admin" | "manager" | "operator"
