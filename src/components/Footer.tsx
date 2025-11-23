@@ -1,7 +1,10 @@
-import { Phone, Mail, MapPin, Facebook, Twitter, Instagram, Linkedin, Youtube } from "lucide-react";
+import { Phone, Mail, MapPin, Facebook, Twitter, Instagram, Linkedin, Youtube, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useVisitorCounter } from "@/hooks/useVisitorCounter";
 
 const Footer = () => {
+  const { visitorCount, loading, formatCount } = useVisitorCounter();
+  
   const popularRoutes = [
     "Chennai to Pondicherry",
     "Chennai to Tirupati",
@@ -67,12 +70,10 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold mb-2 text-xs">Quick Links</h4>
             <ul className="space-y-1 text-xs">
-              <li><a href="#home" className="text-muted-foreground hover:text-primary transition-colors">Home</a></li>
-              <li><a href="#services" className="text-muted-foreground hover:text-primary transition-colors">Services</a></li>
-              <li><a href="#tariff" className="text-muted-foreground hover:text-primary transition-colors">Tariff</a></li>
-              <li><a href="#blog" className="text-muted-foreground hover:text-primary transition-colors">Blog</a></li>
-              <li><a href="#about" className="text-muted-foreground hover:text-primary transition-colors">About Us</a></li>
-              <li><a href="#contact" className="text-muted-foreground hover:text-primary transition-colors">Contact</a></li>
+              <li><a href="/" className="text-muted-foreground hover:text-primary transition-colors">Home</a></li>
+              <li><a href="/about" className="text-muted-foreground hover:text-primary transition-colors">About Us</a></li>
+              <li><a href="/contact" className="text-muted-foreground hover:text-primary transition-colors">Contact</a></li>
+              <li><a href="/#services" className="text-muted-foreground hover:text-primary transition-colors">Services</a></li>
               <li><a href="https://www.citytaxi.co.in" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">Taxi Service</a></li>
             </ul>
           </div>
@@ -109,27 +110,44 @@ const Footer = () => {
               <li className="flex items-start gap-1.5">
                 <Phone className="h-3 w-3 text-primary mt-0.5 flex-shrink-0" />
                 <a href="tel:+918428297982" className="text-muted-foreground hover:text-primary transition-colors">
-                  +91 84282 97982
+                  +91 8428297982
                 </a>
               </li>
               <li className="flex items-start gap-1.5">
                 <Mail className="h-3 w-3 text-primary mt-0.5 flex-shrink-0" />
-                <a href="mailto:support@citytaxi.co.in" className="text-muted-foreground hover:text-primary transition-colors break-all">
-                  support@citytaxi.co.in
+                <a href="mailto:booking@cabschennai.in" className="text-muted-foreground hover:text-primary transition-colors break-all">
+                  booking@cabschennai.in
                 </a>
               </li>
               <li className="flex items-start gap-1.5">
                 <MapPin className="h-3 w-3 text-primary mt-0.5 flex-shrink-0" />
                 <span className="text-muted-foreground">
-                  Chennai, Tamil Nadu<br />Pin: 600001-600200
+                  12/20, 16th St, near Chennai International airport,<br />
+                  Nehru Colony, Pazhavanthangal,<br />
+                  Chennai, Tamil Nadu 600061
                 </span>
               </li>
             </ul>
           </div>
         </div>
 
+        {/* Visitor Counter */}
+        <div className="mt-6 pt-6 border-t">
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <div className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary/10 to-secondary/10 rounded-lg border border-primary/20">
+              <Eye className="h-5 w-5 text-primary animate-pulse" />
+              <div className="text-left">
+                <p className="text-xs text-muted-foreground">Total Visitors</p>
+                <p className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                  {loading ? "..." : formatCount(visitorCount)}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div className="border-t mt-4 pt-4 text-center text-xs text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} City Cabs Outstation. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} City Cabs Chennai. All rights reserved.</p>
         </div>
       </div>
     </footer>
