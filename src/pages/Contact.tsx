@@ -310,7 +310,7 @@ export default function Contact() {
               </p>
               <div className="w-full h-[500px] rounded-lg overflow-hidden shadow-lg border border-border">
                 <iframe 
-                  src="https://storage.googleapis.com/maps-solutions-pxyaxjx4xl/locator-plus/anjd/locator-plus.html"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.5366408356547!2d80.14184931482213!3d13.004444390842907!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5267e4e8e0b0f9%3A0x1c8c8c8c8c8c8c8c!2s16th%20St%2C%20Nehru%20Colony%2C%20Pazhavanthangal%2C%20Chennai%2C%20Tamil%20Nadu%20600061!5e0!3m2!1sen!2sin!4v1637234567890!5m2!1sen!2sin"
                   width="100%" 
                   height="100%"
                   style={{ border: 0 }}
