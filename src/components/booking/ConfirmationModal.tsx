@@ -7,12 +7,34 @@ interface ConfirmationModalProps {
   open: boolean;
   onClose: () => void;
   bookingReference: string;
+  bookingDate?: string;
+  bookingTime?: string;
 }
 
-export const ConfirmationModal = ({ open, onClose, bookingReference }: ConfirmationModalProps) => {
+export const ConfirmationModal = ({ open, onClose, bookingReference, bookingDate, bookingTime }: ConfirmationModalProps) => {
   const copyToClipboard = () => {
     navigator.clipboard.writeText(bookingReference);
     toast.success("Booking reference copied to clipboard!");
+  };
+
+  const formatDate = (date?: string) => {
+    if (!date) return '';
+    const d = new Date(date);
+    return d.toLocaleDateString('en-IN', { 
+      weekday: 'short', 
+      year: 'numeric', 
+      month: 'short', 
+      day: 'numeric' 
+    });
+  };
+
+  const formatTime = (time?: string) => {
+    if (!time) return '';
+    const [hours, minutes] = time.split(':');
+    const h = parseInt(hours);
+    const period = h >= 12 ? 'PM' : 'AM';
+    const displayHour = h % 12 || 12;
+    return `${displayHour}:${minutes} ${period}`;
   };
 
   return (
@@ -41,6 +63,14 @@ export const ConfirmationModal = ({ open, onClose, bookingReference }: Confirmat
                 <Copy className="h-4 w-4" />
               </Button>
             </div>
+            {bookingDate && bookingTime && (
+              <div className="mt-4 text-sm">
+                <p className="text-muted-foreground">Pickup Date & Time</p>
+                <p className="font-semibold text-base mt-1">
+                  {formatDate(bookingDate)} at {formatTime(bookingTime)}
+                </p>
+              </div>
+            )}
           </div>
 
           <div className="bg-muted/50 p-4 rounded-lg space-y-2">
