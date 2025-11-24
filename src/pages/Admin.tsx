@@ -6,10 +6,12 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { toast } from 'sonner';
-import { Loader2, LogOut, Users, Car, Calendar, Settings, ArrowLeft } from 'lucide-react';
+import { Loader2, LogOut, Users, Car, Calendar, Settings, ArrowLeft, CheckCircle2, Clock, XCircle, CalendarCheck, Edit3, Trash2 } from 'lucide-react';
 import { BookingsTable } from '@/components/admin/BookingsTable';
 import { VehiclesManager } from '@/components/admin/VehiclesManager';
 import { UserRolesManager } from '@/components/admin/UserRolesManager';
+import { DriverActivityCard } from '@/components/admin/DriverActivityCard';
+import { RevenueSummaryCard } from '@/components/admin/RevenueSummaryCard';
 import { supabase } from '@/integrations/supabase/client';
 import { format } from 'date-fns';
 
@@ -174,13 +176,16 @@ export default function Admin() {
           {/* Stats Cards - Top */}
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 mb-8">
             <Card 
-              className="cursor-pointer hover:shadow-lg transition-shadow"
+              className="cursor-pointer hover:shadow-lg hover:scale-105 transition-all animate-fade-in border-primary/20"
               onClick={() => setStatusFilter('all')}
             >
               <CardHeader className="pb-2">
-                <CardTitle className="text-xs font-medium text-muted-foreground">
-                  Total Bookings
-                </CardTitle>
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-xs font-medium text-muted-foreground">
+                    Total Bookings
+                  </CardTitle>
+                  <Calendar className="h-4 w-4 text-primary" />
+                </div>
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold text-primary">{stats.totalBookings}</div>
@@ -188,27 +193,33 @@ export default function Admin() {
             </Card>
 
             <Card 
-              className="cursor-pointer hover:shadow-lg transition-shadow"
+              className="cursor-pointer hover:shadow-lg hover:scale-105 transition-all animate-fade-in"
               onClick={() => setStatusFilter('completed')}
             >
               <CardHeader className="pb-2">
-                <CardTitle className="text-xs font-medium text-muted-foreground">
-                  Completed
-                </CardTitle>
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-xs font-medium text-muted-foreground">
+                    Completed
+                  </CardTitle>
+                  <CheckCircle2 className="h-4 w-4 text-green-600" />
+                </div>
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold text-blue-600">{stats.completedBookings}</div>
+                <div className="text-2xl font-bold text-green-600">{stats.completedBookings}</div>
               </CardContent>
             </Card>
 
             <Card 
-              className="cursor-pointer hover:shadow-lg transition-shadow"
+              className="cursor-pointer hover:shadow-lg hover:scale-105 transition-all animate-fade-in"
               onClick={() => setStatusFilter('pending')}
             >
               <CardHeader className="pb-2">
-                <CardTitle className="text-xs font-medium text-muted-foreground">
-                  Pending
-                </CardTitle>
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-xs font-medium text-muted-foreground">
+                    Pending
+                  </CardTitle>
+                  <Clock className="h-4 w-4 text-yellow-600" />
+                </div>
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold text-yellow-600">{stats.pendingBookings}</div>
@@ -216,27 +227,33 @@ export default function Admin() {
             </Card>
 
             <Card 
-              className="cursor-pointer hover:shadow-lg transition-shadow"
+              className="cursor-pointer hover:shadow-lg hover:scale-105 transition-all animate-fade-in"
               onClick={() => setStatusFilter('confirmed')}
             >
               <CardHeader className="pb-2">
-                <CardTitle className="text-xs font-medium text-muted-foreground">
-                  Confirmed
-                </CardTitle>
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-xs font-medium text-muted-foreground">
+                    Confirmed
+                  </CardTitle>
+                  <CalendarCheck className="h-4 w-4 text-blue-600" />
+                </div>
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold text-green-600">{stats.confirmedBookings}</div>
+                <div className="text-2xl font-bold text-blue-600">{stats.confirmedBookings}</div>
               </CardContent>
             </Card>
 
             <Card 
-              className="cursor-pointer hover:shadow-lg transition-shadow"
+              className="cursor-pointer hover:shadow-lg hover:scale-105 transition-all animate-fade-in"
               onClick={() => setStatusFilter('cancelled')}
             >
               <CardHeader className="pb-2">
-                <CardTitle className="text-xs font-medium text-muted-foreground">
-                  Cancelled
-                </CardTitle>
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-xs font-medium text-muted-foreground">
+                    Cancelled
+                  </CardTitle>
+                  <XCircle className="h-4 w-4 text-red-600" />
+                </div>
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold text-red-600">{stats.cancelledBookings}</div>
@@ -244,13 +261,16 @@ export default function Admin() {
             </Card>
 
             <Card 
-              className="cursor-pointer hover:shadow-lg transition-shadow"
+              className="cursor-pointer hover:shadow-lg hover:scale-105 transition-all animate-fade-in"
               onClick={() => setStatusFilter('edited')}
             >
               <CardHeader className="pb-2">
-                <CardTitle className="text-xs font-medium text-muted-foreground">
-                  Edited
-                </CardTitle>
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-xs font-medium text-muted-foreground">
+                    Edited
+                  </CardTitle>
+                  <Edit3 className="h-4 w-4 text-purple-600" />
+                </div>
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold text-purple-600">{stats.editedBookings}</div>
@@ -258,18 +278,27 @@ export default function Admin() {
             </Card>
 
             <Card 
-              className="cursor-pointer hover:shadow-lg transition-shadow"
+              className="cursor-pointer hover:shadow-lg hover:scale-105 transition-all animate-fade-in"
               onClick={() => setStatusFilter('deleted')}
             >
               <CardHeader className="pb-2">
-                <CardTitle className="text-xs font-medium text-muted-foreground">
-                  Deleted
-                </CardTitle>
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-xs font-medium text-muted-foreground">
+                    Deleted
+                  </CardTitle>
+                  <Trash2 className="h-4 w-4 text-muted-foreground" />
+                </div>
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold text-gray-600">{stats.deletedBookings}</div>
+                <div className="text-2xl font-bold text-muted-foreground">{stats.deletedBookings}</div>
               </CardContent>
             </Card>
+          </div>
+
+          {/* Driver Activity & Revenue Section */}
+          <div className="grid md:grid-cols-2 gap-6 mb-8">
+            <DriverActivityCard />
+            <RevenueSummaryCard />
           </div>
 
           <Tabs defaultValue="bookings" className="w-full">
