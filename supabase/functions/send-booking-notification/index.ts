@@ -52,12 +52,6 @@ serve(async (req) => {
   }
 
   try {
-    // Verify JWT token
-    const authHeader = req.headers.get('authorization');
-    if (!authHeader) {
-      throw new Error('Missing authorization header');
-    }
-
     const requestBody = await req.json();
     const bookingId = requestBody.booking?.id || requestBody.bookingId;
     
@@ -65,30 +59,11 @@ serve(async (req) => {
       throw new Error('Invalid booking ID format');
     }
 
-    // Initialize Supabase client
+    // Initialize Supabase client with service role key
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-    const token = authHeader.replace('Bearer ', '');
     
-    const supabase = createClient(supabaseUrl, supabaseKey, {
-      global: { headers: { Authorization: `Bearer ${token}` } }
-    });
-
-    // Verify user has admin/manager role
-    const { data: { user } } = await supabase.auth.getUser(token);
-    if (!user) {
-      throw new Error('Unauthorized');
-    }
-
-    const { data: userRole } = await supabase
-      .from('user_roles')
-      .select('role')
-      .eq('user_id', user.id)
-      .maybeSingle();
-
-    if (!userRole || !['admin', 'manager'].includes(userRole.role)) {
-      throw new Error('Insufficient permissions');
-    }
+    const supabase = createClient(supabaseUrl, supabaseKey);
 
     // Fetch booking details
     const { data: booking, error: bookingError } = await supabase

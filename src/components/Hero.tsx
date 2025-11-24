@@ -40,6 +40,8 @@ const Hero = () => {
   const [selectedVehicle, setSelectedVehicle] = useState<any>(null);
   const [quotedPrice, setQuotedPrice] = useState(0);
   const [bookingReference, setBookingReference] = useState("");
+  const [bookingDate, setBookingDate] = useState("");
+  const [bookingTime, setBookingTime] = useState("");
 
   const addPickupLocation = () => {
     if (pickupLocations.length < 3) {
@@ -119,8 +121,10 @@ const Hero = () => {
     setShowBookingForm(true);
   };
 
-  const handleBookingSuccess = (ref: string) => {
+  const handleBookingSuccess = (ref: string, date: string, time: string) => {
     setBookingReference(ref);
+    setBookingDate(date);
+    setBookingTime(time);
     setShowBookingForm(false);
     setShowConfirmation(true);
   };
@@ -425,6 +429,8 @@ const Hero = () => {
             setDuration(0);
           }}
           bookingReference={bookingReference}
+          bookingDate={bookingDate}
+          bookingTime={bookingTime}
         />
       </div>
     </section>

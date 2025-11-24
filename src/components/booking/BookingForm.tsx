@@ -13,7 +13,7 @@ import { toast } from "sonner";
 interface BookingFormProps {
   open: boolean;
   onClose: () => void;
-  onSubmitSuccess: (bookingRef: string) => void;
+  onSubmitSuccess: (bookingRef: string, bookingDate: string, bookingTime: string) => void;
   tripDetails: any;
   selectedVehicle: any;
   quotedPrice: number;
@@ -166,14 +166,14 @@ export const BookingForm = ({
       });
 
       if (notificationError) {
-        console.error('❌ [NOTIFICATION] Notification error');
+        console.error('❌ [NOTIFICATION] Notification error:', notificationError);
         toast.warning('Booking created but notifications may be delayed. Your reference: ' + booking.booking_reference);
       } else {
         console.log('✅ [NOTIFICATION] Notification sent');
         toast.success(`Booking confirmed! Reference: ${booking.booking_reference}`);
       }
       
-      onSubmitSuccess(booking.booking_reference);
+      onSubmitSuccess(booking.booking_reference, tripDetails.pickupDate, tripDetails.pickupTime);
     } catch (error: any) {
       console.error('❌ [BOOKING] Error:', error.message || 'Unknown error');
       
