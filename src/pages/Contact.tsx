@@ -310,12 +310,12 @@ export default function Contact() {
               </p>
               <div className="w-full h-[500px] rounded-lg overflow-hidden shadow-lg border-2 border-primary/20">
                 <iframe 
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.3895799999996!2d80.26847731482265!3d13.082699990808955!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5265e8f5f5f5f5%3A0x5f5f5f5f5f5f5f5f!2sCity%20Cab%20Outstation!5e0!3m2!1sen!2sin!4v1637234567890!5m2!1sen!2sin&q=12%2F20%2C+16th+St%2C+near+Chennai+International+airport%2C+Nehru+Colony%2C+Pazhavanthangal%2C+Chennai%2C+Tamil+Nadu+600061"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.389!2d80.268477!3d13.0827!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDA0JzU3LjgiTiA4MMKwMTYnMDYuNSJF!5e0!3m2!1sen!2sin!4v1637234567890!5m2!1sen!2sin"
                   width="100%" 
                   height="100%"
                   style={{ border: 0 }}
                   loading="lazy"
-                  title="City Cab Outstation - Chennai Airport Taxi Service Location Map"
+                  title="City Cab Outstation - Chennai Airport Taxi Service Location Map - 12/20, 16th St, Nehru Colony, Pazhavanthangal, Chennai 600061"
                   allowFullScreen
                   referrerPolicy="no-referrer-when-downgrade"
                 />
