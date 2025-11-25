@@ -8,11 +8,11 @@ const Header = () => {
   const menuItems = [
     { name: "Home", href: "/" },
     { name: "About", href: "/about" },
-    { name: "Services", href: "#services" },
-    { name: "Routes", href: "#routes" },
+    { name: "Services", href: "/#services" },
+    { name: "Routes", href: "/#routes" },
     { name: "Blog", href: "/blog" },
     { name: "Contact", href: "/contact" },
-    { name: "FAQ", href: "#faq" },
+    { name: "FAQ", href: "/#faq" },
   ];
 
   return (
@@ -39,23 +39,13 @@ const Header = () => {
         {/* Desktop Menu */}
         <nav className="hidden md:flex items-center gap-6">
           {menuItems.map((item) => (
-            item.href.startsWith('#') ? (
-              <a
-                key={item.name}
-                href={item.href}
-                className="text-sm font-medium transition-colors hover:text-primary"
-              >
-                {item.name}
-              </a>
-            ) : (
-              <Link
-                key={item.name}
-                to={item.href}
-                className="text-sm font-medium transition-colors hover:text-primary"
-              >
-                {item.name}
-              </Link>
-            )
+            <Link
+              key={item.name}
+              to={item.href}
+              className="text-sm font-medium transition-colors hover:text-primary"
+            >
+              {item.name}
+            </Link>
           ))}
         </nav>
 
@@ -100,23 +90,13 @@ const Header = () => {
                   Admin Login
                 </Link>
                 {menuItems.map((item) => (
-                  item.href.startsWith('#') ? (
-                    <a
-                      key={item.name}
-                      href={item.href}
-                      className="text-lg font-medium transition-colors hover:text-primary"
-                    >
-                      {item.name}
-                    </a>
-                  ) : (
-                    <Link
-                      key={item.name}
-                      to={item.href}
-                      className="text-lg font-medium transition-colors hover:text-primary"
-                    >
-                      {item.name}
-                    </Link>
-                  )
+                  <Link
+                    key={item.name}
+                    to={item.href}
+                    className="text-lg font-medium transition-colors hover:text-primary"
+                  >
+                    {item.name}
+                  </Link>
                 ))}
               </nav>
             </SheetContent>
