@@ -129,6 +129,23 @@ const Footer = () => {
               </li>
             </ul>
           </div>
+
+          {/* Useful Links */}
+          <div className="md:col-span-2 lg:col-span-4">
+            <h4 className="font-semibold mb-2 text-xs">Useful Links</h4>
+            <ul className="flex flex-wrap gap-x-6 gap-y-1 text-xs">
+              <li>
+                <a href="https://www.flightradar24.com" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
+                  Flight Tracking
+                </a>
+              </li>
+              <li>
+                <a href="https://www.railyatri.in/live-train-status" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
+                  Rail Tracking
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
 
         {/* Visitor Counter */}
