@@ -1,0 +1,115 @@
+import { Helmet } from "react-helmet";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Calendar, User } from "lucide-react";
+
+const Blog = () => {
+  const blogPosts = [
+    {
+      id: 1,
+      title: "Top 10 Tourist Destinations Near Chennai",
+      excerpt: "Explore the best tourist spots within 300 km from Chennai. From historic temples to pristine beaches, discover your next weekend getaway.",
+      date: "2024-01-15",
+      author: "City Cabs Team",
+      image: "https://images.unsplash.com/photo-1624138784614-87fd1b6528f8?w=800&auto=format&fit=crop"
+    },
+    {
+      id: 2,
+      title: "Essential Tips for Outstation Travel from Chennai",
+      excerpt: "Planning an outstation trip? Read our comprehensive guide on what to pack, best routes, and how to make your journey comfortable.",
+      date: "2024-01-10",
+      author: "City Cabs Team",
+      image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&auto=format&fit=crop"
+    },
+    {
+      id: 3,
+      title: "Chennai Airport Transfer Guide",
+      excerpt: "Everything you need to know about airport transfers in Chennai - timing, routes, pricing, and tips for a hassle-free journey.",
+      date: "2024-01-05",
+      author: "City Cabs Team",
+      image: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&auto=format&fit=crop"
+    }
+  ];
+
+  return (
+    <>
+      <Helmet>
+        <title>Blog - Travel Tips & Guides | City Cabs Chennai</title>
+        <meta name="description" content="Read our latest blog posts about travel destinations, tips for outstation trips, airport transfers, and more from City Cabs Chennai." />
+        <meta name="keywords" content="chennai travel blog, outstation travel tips, chennai tourist destinations, airport transfer guide" />
+        <link rel="canonical" href="https://cabschennai.in/blog" />
+      </Helmet>
+
+      <div className="min-h-screen bg-background">
+        <Header />
+        
+        <main className="container mx-auto px-4 py-16">
+          <div className="max-w-4xl mx-auto">
+            <h1 className="text-4xl md:text-5xl font-bold text-center mb-4 text-primary">
+              Travel Blog
+            </h1>
+            <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
+              Discover travel tips, destination guides, and expert advice for your journeys across Tamil Nadu
+            </p>
+
+            <div className="space-y-8">
+              {blogPosts.map((post) => (
+                <Card key={post.id} className="overflow-hidden hover:shadow-lg transition-shadow">
+                  <div className="md:flex">
+                    <div className="md:w-1/3">
+                      <img 
+                        src={post.image} 
+                        alt={post.title}
+                        className="w-full h-48 md:h-full object-cover"
+                      />
+                    </div>
+                    <div className="md:w-2/3">
+                      <CardHeader>
+                        <CardTitle className="text-2xl text-primary hover:text-secondary transition-colors cursor-pointer">
+                          {post.title}
+                        </CardTitle>
+                        <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                          <span className="flex items-center gap-1">
+                            <Calendar className="h-4 w-4" />
+                            {new Date(post.date).toLocaleDateString('en-US', { 
+                              year: 'numeric', 
+                              month: 'long', 
+                              day: 'numeric' 
+                            })}
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <User className="h-4 w-4" />
+                            {post.author}
+                          </span>
+                        </div>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-muted-foreground mb-4">
+                          {post.excerpt}
+                        </p>
+                        <button className="text-primary hover:text-secondary font-medium transition-colors">
+                          Read More →
+                        </button>
+                      </CardContent>
+                    </div>
+                  </div>
+                </Card>
+              ))}
+            </div>
+
+            <div className="mt-12 text-center">
+              <p className="text-muted-foreground">
+                More articles coming soon! Stay tuned for travel tips and destination guides.
+              </p>
+            </div>
+          </div>
+        </main>
+
+        <Footer />
+      </div>
+    </>
+  );
+};
+
+export default Blog;

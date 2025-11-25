@@ -144,13 +144,13 @@ const Hero = () => {
   };
 
   return (
-    <section id="home" className="relative bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-16 md:py-24">
-      <div className="container px-4">
-        <div className="max-w-4xl mx-auto text-center mb-12">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary text-center">
+    <section id="home" className="relative bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-8 md:py-16 lg:py-24">
+      <div className="container px-2 sm:px-4">
+        <div className="max-w-4xl mx-auto text-center mb-8 md:mb-12">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary text-center px-2">
             Chennai's Most Trusted Outstation Cab Service
           </h1>
-          <p className="text-lg md:text-xl text-muted-foreground mb-8 text-center">
+          <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-6 md:mb-8 text-center px-2">
             Safe, Comfortable & Affordable Cab Booking Across Chennai
           </p>
           
@@ -160,7 +160,7 @@ const Hero = () => {
               href="https://api.whatsapp.com/send/?phone=447424366129&text&type=phone_number&app_absent=0"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xl md:text-2xl font-bold text-secondary hover:text-secondary/90 transition-colors"
+              className="inline-flex items-center gap-2 text-lg sm:text-xl md:text-2xl font-bold text-secondary hover:text-secondary/90 transition-colors"
             >
               📱 Instant Booking
             </a>
@@ -168,8 +168,8 @@ const Hero = () => {
         </div>
 
         {/* Booking Form */}
-        <Card className="max-w-4xl mx-auto p-6 md:p-8 border-2 border-primary/20 shadow-xl">
-          <h2 className="text-2xl font-bold mb-6 text-center">Book Your Cab Now</h2>
+        <Card className="max-w-4xl mx-auto p-3 sm:p-4 md:p-6 lg:p-8 border-2 border-primary/20 shadow-xl">
+          <h2 className="text-xl sm:text-2xl font-bold mb-4 md:mb-6 text-center">Book Your Cab Now</h2>
           
           {/* Service Type Selection */}
           <div className="mb-6">
