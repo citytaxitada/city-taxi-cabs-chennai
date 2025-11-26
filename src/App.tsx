@@ -10,8 +10,12 @@ import AdminSettings from "./pages/AdminSettings";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Blog from "./pages/Blog";
+import Tariff from "./pages/Tariff";
+import SriCity from "./pages/SriCity";
+import TravelGuide from "./pages/TravelGuide";
 import NotFound from "./pages/NotFound";
 import FloatingButtons from "./components/FloatingButtons";
+import Chatbot from "./components/Chatbot";
 
 const queryClient = new QueryClient();
 
@@ -22,6 +26,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <FloatingButtons />
+        <Chatbot />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/auth" element={<Auth />} />
@@ -30,6 +35,9 @@ const App = () => (
           <Route path="/about" element={<About />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/tariff" element={<Tariff />} />
+          <Route path="/sri-city" element={<SriCity />} />
+          <Route path="/travel-guide" element={<TravelGuide />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
