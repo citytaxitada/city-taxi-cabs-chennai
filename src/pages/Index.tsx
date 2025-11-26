@@ -6,8 +6,6 @@ import PopularRoutes from "@/components/PopularRoutes";
 import AboutSection from "@/components/AboutSection";
 import FAQ from "@/components/FAQ";
 import Footer from "@/components/Footer";
-import FloatingButtons from "@/components/FloatingButtons";
-import Chatbot from "@/components/Chatbot";
 import CookieConsent from "@/components/CookieConsent";
 
 
@@ -226,8 +224,6 @@ const Index = () => {
           <FAQ />
         </main>
         <Footer />
-        <FloatingButtons />
-        <Chatbot />
         <CookieConsent />
       </div>
     </>

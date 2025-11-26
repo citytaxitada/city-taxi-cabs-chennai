@@ -1,0 +1,247 @@
+import { Helmet } from "react-helmet";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { MapPin, Clock, Car, Building2, GraduationCap, Phone, MessageCircle } from "lucide-react";
+
+const SriCity = () => {
+  const sriCitySchema = {
+    "@context": "https://schema.org",
+    "@type": "TaxiService",
+    "name": "Chennai to Sri City Cab Service",
+    "description": "Reliable cab service from Chennai Airport to Sri City, Tada, Krea University. Affordable one-way and round trip taxi service.",
+    "areaServed": ["Chennai", "Sri City", "Tada", "Andhra Pradesh"]
+  };
+
+  return (
+    <>
+      <Helmet>
+        <title>Chennai to Sri City Cab Service | Krea University Taxi | Tada Drop Taxi</title>
+        <meta name="description" content="Affordable Chennai to Sri City cab service. Direct taxi from Chennai Airport to Sri City, Krea University, Tada. One-way ₹2500, Round trip available. Book 24/7." />
+        <meta name="keywords" content="Chennai to Sri City cab, Chennai Airport to Sri City taxi, Krea University cab service, Tada taxi Chennai, Sri City drop taxi, Chennai to Andhra Pradesh cab" />
+        <script type="application/ld+json">
+          {JSON.stringify(sriCitySchema)}
+        </script>
+      </Helmet>
+
+      <div className="min-h-screen bg-background">
+        <Header />
+        
+        {/* Hero Section */}
+        <section className="bg-gradient-to-r from-primary/10 to-secondary/10 py-12 mt-16">
+          <div className="container px-4">
+            <h1 className="text-4xl md:text-5xl font-bold text-center mb-4">
+              Chennai to <span className="text-primary">Sri City</span> Cab Service
+            </h1>
+            <p className="text-center text-lg text-muted-foreground max-w-3xl mx-auto" style={{ textAlign: 'justify' }}>
+              City Cab Outstation provides reliable, comfortable, and affordable cab service from Chennai to Sri City (Tada, Andhra Pradesh). Whether you're traveling to Sri City Industrial Park, Krea University, or residential areas, we ensure safe and timely transportation 24/7.
+            </p>
+          </div>
+        </section>
+
+        {/* Main Content */}
+        <section className="container px-4 py-12">
+          {/* About Sri City */}
+          <Card className="mb-8">
+            <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
+              <CardTitle className="flex items-center gap-2">
+                <Building2 className="h-6 w-6 text-primary" />
+                About Sri City, Tada - Andhra Pradesh
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="p-6 space-y-4">
+              <p className="text-muted-foreground" style={{ textAlign: 'justify' }}>
+                Sri City is a rapidly growing integrated business city located at Tada in the Tirupati district of Andhra Pradesh, near the Tamil Nadu border. Strategically positioned approximately 55-60 kilometers north of Chennai city center and just 22 kilometers from Chennai International Airport, Sri City has emerged as a major industrial and educational hub in South India. The city spans over 7,200 acres and hosts more than 180 manufacturing companies across diverse sectors including automotive, electronics, pharmaceuticals, food processing, textiles, and consumer goods.
+              </p>
+              <p className="text-muted-foreground" style={{ textAlign: 'justify' }}>
+                Sri City is home to several prestigious educational institutions, most notably Krea University, which offers world-class undergraduate and postgraduate programs in liberal arts, sciences, business, and public policy. The township features modern residential complexes, commercial establishments, healthcare facilities, and recreational amenities, making it a self-sustained city. Major companies with operations in Sri City include Isuzu Motors, Colgate-Palmolive, Pepsi, Cadbury, Alstom, and many other multinational corporations. The city's excellent connectivity to Chennai, Tirupati, and other major cities through well-maintained highways makes it an attractive destination for business and education.
+              </p>
+              <p className="text-muted-foreground" style={{ textAlign: 'justify' }}>
+                For students, professionals, and business travelers, Sri City represents an important destination that requires reliable transportation services. City Cab Outstation specializes in providing seamless connectivity between Chennai (including the airport) and Sri City, catering to the needs of corporate employees, students, faculty members, and visitors to the industrial park.
+              </p>
+            </CardContent>
+          </Card>
+
+          {/* How to Reach Sri City from Chennai Airport */}
+          <Card className="mb-8">
+            <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
+              <CardTitle className="flex items-center gap-2">
+                <MapPin className="h-6 w-6 text-primary" />
+                How to Reach Sri City / Krea University from Chennai Airport?
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="p-6 space-y-4">
+              <div className="bg-primary/10 p-4 rounded-lg mb-4">
+                <h3 className="font-semibold text-lg mb-2">Quick Facts:</h3>
+                <ul className="space-y-2">
+                  <li className="flex items-start gap-2">
+                    <MapPin className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                    <span><strong>Distance:</strong> Approximately 22-30 km from Chennai Airport</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Clock className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                    <span><strong>Travel Time:</strong> 30-45 minutes (depending on traffic)</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Car className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                    <span><strong>Best Route:</strong> Via Chennai Bypass Road / Grand Northern Trunk Road (NH16)</span>
+                  </li>
+                </ul>
+              </div>
+
+              <h3 className="font-semibold text-lg text-primary">Route Description:</h3>
+              <p className="text-muted-foreground" style={{ textAlign: 'justify' }}>
+                The journey from Chennai International Airport to Sri City is straightforward and well-connected via NH16 (National Highway 16), formerly known as Grand Northern Trunk Road. Upon exiting Chennai Airport, you take the airport approach road and connect to the Chennai Outer Ring Road. From there, you head north towards Ponneri, following the NH16 highway. The route passes through areas like Minjur and Gummidipoondi before reaching Tada, where Sri City is located. The highway is a four-lane divided carriageway in excellent condition, ensuring a smooth and comfortable drive.
+              </p>
+              <p className="text-muted-foreground" style={{ textAlign: 'justify' }}>
+                For travelers heading specifically to Krea University, the campus is located within the Sri City township. After entering Sri City from the main entrance on NH16, you follow the internal roads to reach the university campus. The entire route is well-signposted with clear directions to Sri City and its various zones. Most of the journey is on well-maintained national highway, making it suitable for comfortable sedan and SUV travel at any time of day or night.
+              </p>
+
+              <h3 className="font-semibold text-lg text-primary mt-4">Transportation Options:</h3>
+              <p className="text-muted-foreground" style={{ textAlign: 'justify' }}>
+                While there are limited public transportation options available from Chennai Airport to Sri City, the most convenient and reliable method is to book a private cab service. City Cab Outstation offers dedicated airport-to-Sri-City transfer services with professional drivers who are familiar with the route and Sri City campus locations. Unlike buses or trains, which may require multiple transfers and significantly longer travel time, a direct cab service provides door-to-door convenience, especially valuable for students with luggage, business travelers with tight schedules, or families visiting the area.
+              </p>
+              <p className="text-muted-foreground" style={{ textAlign: 'justify' }}>
+                Our cab service is particularly beneficial for Krea University students and parents during admission season, semester breaks, and academic year beginnings. We offer flexible pickup and drop-off options, can accommodate excess baggage, and provide comfortable seating for long journeys. For corporate employees working in Sri City's industrial parks, we offer both one-way and round-trip options, as well as daily commute packages for regular travelers.
+              </p>
+
+              <h3 className="font-semibold text-lg text-primary mt-4">Why Choose City Cab Outstation?</h3>
+              <ul className="space-y-3 text-muted-foreground">
+                <li className="flex items-start gap-2" style={{ textAlign: 'justify' }}>
+                  <Car className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                  <span><strong>Route Expertise:</strong> Our drivers are thoroughly familiar with the Chennai-Sri City route, alternative paths during heavy traffic, and exact locations within Sri City including all company zones and Krea University campus gates.</span>
+                </li>
+                <li className="flex items-start gap-2" style={{ textAlign: 'justify' }}>
+                  <Clock className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                  <span><strong>24/7 Availability:</strong> We understand that flights arrive at all hours. Our service is available round-the-clock, including early morning and late night pickups from the airport.</span>
+                </li>
+                <li className="flex items-start gap-2" style={{ textAlign: 'justify' }}>
+                  <Car className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                  <span><strong>Comfortable Fleet:</strong> Choose from sedans for solo travelers or small groups, SUVs for families with luggage, or spacious vehicles for student groups.</span>
+                </li>
+                <li className="flex items-start gap-2" style={{ textAlign: 'justify' }}>
+                  <Building2 className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                  <span><strong>Corporate Packages:</strong> Special rates for corporate clients, industrial park employees, and regular commuters between Chennai and Sri City.</span>
+                </li>
+                <li className="flex items-start gap-2" style={{ textAlign: 'justify' }}>
+                  <GraduationCap className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                  <span><strong>Student-Friendly Service:</strong> We offer discounted rates for Krea University students and can accommodate academic schedules, semester breaks, and group bookings.</span>
+                </li>
+              </ul>
+            </CardContent>
+          </Card>
+
+          {/* Pricing */}
+          <Card className="mb-8">
+            <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
+              <CardTitle className="flex items-center gap-2">
+                <Car className="h-6 w-6 text-primary" />
+                Chennai to Sri City Cab Tariff
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="p-6">
+              <div className="grid md:grid-cols-3 gap-6 mb-4">
+                <div className="border rounded-lg p-4 bg-card">
+                  <h3 className="font-semibold text-primary mb-2">Sedan (One-Way)</h3>
+                  <p className="text-2xl font-bold mb-2">₹2,500 - ₹2,800</p>
+                  <p className="text-sm text-muted-foreground">Swift Dzire, Etios, Aura</p>
+                </div>
+                <div className="border rounded-lg p-4 bg-card">
+                  <h3 className="font-semibold text-primary mb-2">SUV (One-Way)</h3>
+                  <p className="text-2xl font-bold mb-2">₹3,500 - ₹4,000</p>
+                  <p className="text-sm text-muted-foreground">Innova, Ertiga, XUV</p>
+                </div>
+                <div className="border rounded-lg p-4 bg-card">
+                  <h3 className="font-semibold text-primary mb-2">Round Trip</h3>
+                  <p className="text-2xl font-bold mb-2">Call for Quote</p>
+                  <p className="text-sm text-muted-foreground">Same day or multi-day</p>
+                </div>
+              </div>
+              <p className="text-sm text-muted-foreground" style={{ textAlign: 'justify' }}>
+                <strong>Note:</strong> Toll charges (approximately ₹100-150) are additional. Night surcharge may apply for bookings between 10 PM and 6 AM. Prices may vary during peak seasons or festive periods.
+              </p>
+            </CardContent>
+          </Card>
+
+          {/* Popular Pickup Points */}
+          <Card className="mb-8">
+            <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
+              <CardTitle>Popular Pickup & Drop Points</CardTitle>
+            </CardHeader>
+            <CardContent className="p-6">
+              <div className="grid md:grid-cols-2 gap-6">
+                <div>
+                  <h3 className="font-semibold mb-3 text-primary">Chennai Pickup Points:</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li className="flex items-start gap-2">
+                      <MapPin className="h-4 w-4 text-primary mt-1 flex-shrink-0" />
+                      <span>Chennai International Airport (Domestic & International Terminals)</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <MapPin className="h-4 w-4 text-primary mt-1 flex-shrink-0" />
+                      <span>Chennai Central Railway Station</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <MapPin className="h-4 w-4 text-primary mt-1 flex-shrink-0" />
+                      <span>Tambaram Railway Station</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <MapPin className="h-4 w-4 text-primary mt-1 flex-shrink-0" />
+                      <span>All areas in Chennai city</span>
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <h3 className="font-semibold mb-3 text-primary">Sri City Drop Points:</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li className="flex items-start gap-2">
+                      <MapPin className="h-4 w-4 text-primary mt-1 flex-shrink-0" />
+                      <span>Krea University Campus</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <MapPin className="h-4 w-4 text-primary mt-1 flex-shrink-0" />
+                      <span>Sri City Industrial Park (all zones)</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <MapPin className="h-4 w-4 text-primary mt-1 flex-shrink-0" />
+                      <span>Sri City Residential Areas</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <MapPin className="h-4 w-4 text-primary mt-1 flex-shrink-0" />
+                      <span>Tada Town</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* CTA Section */}
+          <div className="text-center space-y-6 py-8">
+            <h2 className="text-2xl md:text-3xl font-bold">
+              Book Your Chennai to Sri City Cab Now
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto" style={{ textAlign: 'justify' }}>
+              Experience hassle-free travel from Chennai Airport to Sri City, Krea University, or anywhere in Tada. Available 24/7 with instant booking confirmation.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <Button size="lg" className="bg-gradient-to-r from-primary to-secondary hover:opacity-90">
+                <Phone className="mr-2 h-5 w-5" />
+                Call: +91 84282 97982
+              </Button>
+              <Button size="lg" className="bg-green-600 hover:bg-green-700">
+                <MessageCircle className="mr-2 h-5 w-5" />
+                WhatsApp Booking
+              </Button>
+            </div>
+          </div>
+        </section>
+
+        <Footer />
+      </div>
+    </>
+  );
+};
+
+export default SriCity;
