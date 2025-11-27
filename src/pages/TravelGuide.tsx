@@ -11,7 +11,56 @@ const TravelGuide = () => {
       <Helmet>
         <title>How to Reach Mahabalipuram & Kanchipuram from Chennai Airport | Travel Guide</title>
         <meta name="description" content="Complete travel guide to reach Mahabalipuram and Kanchipuram from Chennai Airport. Distance, routes, cab booking, tourist attractions. Book Chennai cab service." />
-        <meta name="keywords" content="Chennai Airport to Mahabalipuram, Chennai Airport to Kanchipuram, Mahabalipuram cab booking, Kanchipuram taxi Chennai, temple town tour" />
+        <meta name="keywords" content="Chennai Airport to Mahabalipuram, Chennai Airport to Kanchipuram, Mahabalipuram cab booking, Kanchipuram taxi Chennai, temple town tour, ECR coastal drive, Kanchipuram silk sarees" />
+        <link rel="canonical" href="https://cabschennai.in/travel-guide" />
+        <meta property="og:title" content="How to Reach Mahabalipuram & Kanchipuram from Chennai Airport | Travel Guide" />
+        <meta property="og:description" content="Complete travel guide to reach Mahabalipuram and Kanchipuram from Chennai Airport. Distance, routes, cab booking, tourist attractions." />
+        <meta property="og:url" content="https://cabschennai.in/travel-guide" />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Mahabalipuram & Kanchipuram Travel Guide from Chennai Airport" />
+        <meta name="twitter:description" content="Complete travel guide with distances, routes, attractions, and cab booking information." />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "TravelAction",
+            "name": "Chennai Airport to Mahabalipuram & Kanchipuram Travel Guide",
+            "description": "Comprehensive travel guide covering routes, distances, attractions, and transportation options from Chennai Airport to Mahabalipuram and Kanchipuram.",
+            "provider": {
+              "@type": "Organization",
+              "name": "City Cabs Chennai",
+              "url": "https://cabschennai.in"
+            }
+          })}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "TouristDestination",
+            "name": "Mahabalipuram UNESCO World Heritage Site",
+            "description": "Ancient port city established by Pallava dynasty featuring rock-cut temples, Shore Temple, Five Rathas, and Arjuna's Penance.",
+            "touristType": "History enthusiasts, Beach lovers, Photographers",
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": "12.6269",
+              "longitude": "80.1928"
+            }
+          })}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "TouristDestination",
+            "name": "Kanchipuram - City of Thousand Temples",
+            "description": "One of India's seven sacred cities, famous for ancient temples and handloom silk sarees.",
+            "touristType": "Pilgrims, History enthusiasts, Shopping enthusiasts",
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": "12.8342",
+              "longitude": "79.7036"
+            }
+          })}
+        </script>
       </Helmet>
 
       <div className="min-h-screen bg-background">

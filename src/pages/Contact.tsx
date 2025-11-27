@@ -47,7 +47,14 @@ export default function Contact() {
         <title>Contact Us - City Cabs Chennai | Get in Touch</title>
         <meta name="description" content="Contact City Cabs Chennai for reliable taxi services. Call +91 8428297982, email booking@cabschennai.in. 24/7 booking available. Located near Chennai International Airport, Pazhavanthangal. Professional drivers, clean vehicles, competitive rates for airport transfers and outstation trips." />
         <meta name="keywords" content="Chennai taxi contact, City Cabs Chennai phone, Chennai airport taxi booking, taxi service Chennai contact number, cab booking Chennai" />
-        <link rel="canonical" href="https://citycabs.in/contact" />
+        <link rel="canonical" href="https://cabschennai.in/contact" />
+        <meta property="og:title" content="Contact Us - City Cabs Chennai | Get in Touch" />
+        <meta property="og:description" content="Contact City Cabs Chennai for reliable taxi services. Call +91 8428297982, email booking@cabschennai.in. 24/7 booking available." />
+        <meta property="og:url" content="https://cabschennai.in/contact" />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Contact Us - City Cabs Chennai" />
+        <meta name="twitter:description" content="Contact City Cabs Chennai for reliable taxi services. Available 24/7." />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
@@ -86,7 +93,7 @@ export default function Contact() {
               }
             ],
             "priceRange": "₹₹",
-            "url": "https://citycabs.in/contact",
+            "url": "https://cabschennai.in/contact",
             "aggregateRating": {
               "@type": "AggregateRating",
               "ratingValue": "4.8",
