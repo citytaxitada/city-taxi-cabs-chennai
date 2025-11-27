@@ -12,6 +12,8 @@ import { VehiclesManager } from '@/components/admin/VehiclesManager';
 import { UserRolesManager } from '@/components/admin/UserRolesManager';
 import { DriverActivityCard } from '@/components/admin/DriverActivityCard';
 import { RevenueSummaryCard } from '@/components/admin/RevenueSummaryCard';
+import { AdminSidebar } from '@/components/admin/AdminSidebar';
+import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import { supabase } from '@/integrations/supabase/client';
 import { format } from 'date-fns';
 
@@ -119,11 +121,16 @@ export default function Admin() {
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
 
-      <div className="min-h-screen bg-muted/30">
-        {/* Header */}
-        <header className="bg-background border-b sticky top-0 z-10">
-          <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-            <div className="flex items-center gap-6">
+      <SidebarProvider>
+        <div className="min-h-screen flex w-full bg-muted/30">
+          <AdminSidebar />
+          
+          <div className="flex-1 flex flex-col">
+            {/* Header */}
+            <header className="bg-background border-b sticky top-0 z-10">
+              <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+                <div className="flex items-center gap-6">
+                  <SidebarTrigger />
               <Button
                 variant="ghost"
                 size="sm"
@@ -153,16 +160,16 @@ export default function Admin() {
                   Dashboard Settings
                 </Button>
               </Link>
-              <Button variant="outline" onClick={handleSignOut}>
-                <LogOut className="mr-2 h-4 w-4" />
-                Sign Out
-              </Button>
-            </div>
-          </div>
-        </header>
+                  <Button variant="outline" onClick={handleSignOut}>
+                    <LogOut className="mr-2 h-4 w-4" />
+                    Sign Out
+                  </Button>
+                </div>
+              </div>
+            </header>
 
-        {/* Main Content */}
-        <main className="container mx-auto px-4 py-8">
+            {/* Main Content */}
+            <main className="container mx-auto px-4 py-8">
           {!hasAdminAccess && (
             <Card className="mb-6 border-yellow-500/50 bg-yellow-500/10">
               <CardContent className="pt-6">
@@ -351,10 +358,12 @@ export default function Admin() {
                   </CardContent>
                 </Card>
               )}
-            </TabsContent>
-          </Tabs>
-        </main>
+              </TabsContent>
+            </Tabs>
+          </main>
+        </div>
       </div>
+      </SidebarProvider>
     </>
   );
 }

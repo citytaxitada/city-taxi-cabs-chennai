@@ -8,8 +8,9 @@ import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
+import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious, PaginationEllipsis } from '@/components/ui/pagination';
 import { toast } from 'sonner';
-import { Loader2, Search, Calendar, Phone, Mail, Eye, Pencil, Trash2, MapPin } from 'lucide-react';
+import { Loader2, Search, Calendar, Phone, Mail, Eye, Pencil, Trash2, MapPin, Download } from 'lucide-react';
 import { format, differenceInDays, parseISO } from 'date-fns';
 import { BookingDetailsDialog } from './BookingDetailsDialog';
 
@@ -56,6 +57,8 @@ export function BookingsTable({ statusFilter: parentStatusFilter = 'all', onStat
   const [dialogMode, setDialogMode] = useState<'view' | 'edit'>('view');
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [bookingToDelete, setBookingToDelete] = useState<string | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
 
   const statusFilter = parentStatusFilter || localStatusFilter;
 
@@ -208,6 +211,47 @@ export function BookingsTable({ statusFilter: parentStatusFilter = 'all', onStat
     deleted: bookings.filter(b => b.deleted_at).length,
   };
 
+  // Pagination
+  const totalPages = Math.ceil(filteredBookings.length / itemsPerPage);
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const endIndex = startIndex + itemsPerPage;
+  const paginatedBookings = filteredBookings.slice(startIndex, endIndex);
+
+  const handleExportCSV = () => {
+    const headers = ['Sl. No.', 'Booking ID', 'Customer Name', 'Email', 'Phone', 'Pickup Date', 'Pickup Time', 'Pickup Location', 'Drop Location', 'Service', 'Distance (km)', 'Fare (₹)', 'Status'];
+    const rows = filteredBookings.map((booking, index) => [
+      index + 1,
+      booking.booking_reference,
+      booking.customer_name,
+      booking.customer_email,
+      booking.customer_phone,
+      format(new Date(booking.pickup_date), 'dd/MM/yyyy'),
+      booking.pickup_time.substring(0, 5),
+      getLocationName(booking.pickup_locations),
+      getLocationName(booking.dropoff_locations),
+      getServiceTypeLabel(booking.service_type),
+      booking.distance_km || '-',
+      booking.total_fare,
+      booking.status
+    ]);
+
+    const csvContent = [
+      headers.join(','),
+      ...rows.map(row => row.map(cell => `"${cell}"`).join(','))
+    ].join('\n');
+
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    link.setAttribute('href', url);
+    link.setAttribute('download', `bookings_${format(new Date(), 'yyyy-MM-dd')}.csv`);
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    toast.success('Bookings exported successfully');
+  };
+
   if (loading) {
     return (
       <div className="flex justify-center items-center py-12">
@@ -218,8 +262,17 @@ export function BookingsTable({ statusFilter: parentStatusFilter = 'all', onStat
 
   return (
     <div className="space-y-4">
-      {/* Filters */}
+      {/* Filters & Export */}
       <div className="flex flex-col sm:flex-row gap-4">
+        <Button 
+          onClick={handleExportCSV} 
+          variant="outline" 
+          size="sm"
+          className="sm:order-last"
+        >
+          <Download className="h-4 w-4 mr-2" />
+          Export CSV
+        </Button>
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
@@ -266,17 +319,17 @@ export function BookingsTable({ statusFilter: parentStatusFilter = 'all', onStat
               </TableRow>
             </TableHeader>
             <TableBody>
-              {filteredBookings.length === 0 ? (
+              {paginatedBookings.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={10} className="text-center py-8 text-muted-foreground">
                     No bookings found
                   </TableCell>
                 </TableRow>
               ) : (
-                filteredBookings.map((booking, index) => (
+                paginatedBookings.map((booking, index) => (
                   <TableRow key={booking.id}>
                     <TableCell className="text-muted-foreground">
-                      {index + 1}
+                      {startIndex + index + 1}
                     </TableCell>
                     <TableCell className="font-medium">
                       {booking.booking_reference}
@@ -396,6 +449,54 @@ export function BookingsTable({ statusFilter: parentStatusFilter = 'all', onStat
           </Table>
         </div>
       </div>
+
+      {/* Pagination */}
+      {totalPages > 1 && (
+        <Pagination>
+          <PaginationContent>
+            <PaginationItem>
+              <PaginationPrevious 
+                onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
+                className={currentPage === 1 ? 'pointer-events-none opacity-50' : 'cursor-pointer'}
+              />
+            </PaginationItem>
+            
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => {
+              if (
+                page === 1 ||
+                page === totalPages ||
+                (page >= currentPage - 1 && page <= currentPage + 1)
+              ) {
+                return (
+                  <PaginationItem key={page}>
+                    <PaginationLink
+                      onClick={() => setCurrentPage(page)}
+                      isActive={currentPage === page}
+                      className="cursor-pointer"
+                    >
+                      {page}
+                    </PaginationLink>
+                  </PaginationItem>
+                );
+              } else if (page === currentPage - 2 || page === currentPage + 2) {
+                return (
+                  <PaginationItem key={page}>
+                    <PaginationEllipsis />
+                  </PaginationItem>
+                );
+              }
+              return null;
+            })}
+
+            <PaginationItem>
+              <PaginationNext 
+                onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
+                className={currentPage === totalPages ? 'pointer-events-none opacity-50' : 'cursor-pointer'}
+              />
+            </PaginationItem>
+          </PaginationContent>
+        </Pagination>
+      )}
 
       {/* Summary */}
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 mt-6">

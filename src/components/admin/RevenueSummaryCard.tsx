@@ -1,35 +1,97 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { DollarSign, TrendingUp } from 'lucide-react';
+import { DollarSign, TrendingUp, TrendingDown } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { supabase } from '@/integrations/supabase/client';
+import { startOfDay, startOfWeek, startOfMonth, endOfDay, format, subWeeks, eachDayOfInterval } from 'date-fns';
 
 export function RevenueSummaryCard() {
-  // Simulated data - replace with actual API calls
   const [revenueStats, setRevenueStats] = useState({
     today: 0,
     week: 0,
-    month: 0
+    month: 0,
+    lastWeek: 0
   });
-
-  const [chartData, setChartData] = useState([
-    { name: 'Mon', revenue: 4000 },
-    { name: 'Tue', revenue: 3000 },
-    { name: 'Wed', revenue: 5000 },
-    { name: 'Thu', revenue: 4500 },
-    { name: 'Fri', revenue: 6000 },
-    { name: 'Sat', revenue: 8000 },
-    { name: 'Sun', revenue: 7000 }
-  ]);
+  const [chartData, setChartData] = useState<Array<{ name: string; revenue: number }>>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Simulate fetching revenue data
-    // TODO: Replace with actual Supabase query
-    setRevenueStats({
-      today: 12500,
-      week: 45000,
-      month: 185000
-    });
+    fetchRevenueData();
   }, []);
+
+  const fetchRevenueData = async () => {
+    try {
+      const now = new Date();
+      const todayStart = startOfDay(now);
+      const weekStart = startOfWeek(now, { weekStartsOn: 1 });
+      const monthStart = startOfMonth(now);
+      const lastWeekStart = startOfWeek(subWeeks(now, 1), { weekStartsOn: 1 });
+      const lastWeekEnd = endOfDay(subWeeks(now, 1));
+
+      // Fetch all bookings for this month
+      const { data: bookings, error } = await supabase
+        .from('bookings')
+        .select('total_fare, created_at, status, deleted_at')
+        .gte('created_at', monthStart.toISOString())
+        .is('deleted_at', null)
+        .in('status', ['confirmed', 'completed']);
+
+      if (error) throw error;
+
+      const bookingsData = bookings || [];
+
+      // Calculate today's revenue
+      const todayRevenue = bookingsData
+        .filter(b => new Date(b.created_at) >= todayStart)
+        .reduce((sum, b) => sum + Number(b.total_fare), 0);
+
+      // Calculate this week's revenue
+      const weekRevenue = bookingsData
+        .filter(b => new Date(b.created_at) >= weekStart)
+        .reduce((sum, b) => sum + Number(b.total_fare), 0);
+
+      // Calculate this month's revenue
+      const monthRevenue = bookingsData
+        .reduce((sum, b) => sum + Number(b.total_fare), 0);
+
+      // Calculate last week's revenue
+      const lastWeekRevenue = bookingsData
+        .filter(b => {
+          const createdAt = new Date(b.created_at);
+          return createdAt >= lastWeekStart && createdAt <= lastWeekEnd;
+        })
+        .reduce((sum, b) => sum + Number(b.total_fare), 0);
+
+      // Prepare chart data for the current week
+      const weekDays = eachDayOfInterval({ start: weekStart, end: now });
+      const chartDataMap = weekDays.map(day => {
+        const dayRevenue = bookingsData
+          .filter(b => {
+            const createdAt = new Date(b.created_at);
+            return createdAt >= startOfDay(day) && createdAt <= endOfDay(day);
+          })
+          .reduce((sum, b) => sum + Number(b.total_fare), 0);
+
+        return {
+          name: format(day, 'EEE'),
+          revenue: dayRevenue
+        };
+      });
+
+      setRevenueStats({
+        today: todayRevenue,
+        week: weekRevenue,
+        month: monthRevenue,
+        lastWeek: lastWeekRevenue
+      });
+
+      setChartData(chartDataMap);
+    } catch (error) {
+      console.error('Error fetching revenue data:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <Card className="animate-fade-in">
@@ -87,8 +149,23 @@ export function RevenueSummaryCard() {
         </div>
 
         <div className="mt-4 flex items-center justify-center gap-2 text-sm">
-          <TrendingUp className="h-4 w-4 text-green-600" />
-          <span className="text-green-600 font-semibold">+12.5%</span>
+          {revenueStats.week >= revenueStats.lastWeek ? (
+            <>
+              <TrendingUp className="h-4 w-4 text-green-600" />
+              <span className="text-green-600 font-semibold">
+                +{revenueStats.lastWeek > 0 
+                  ? ((revenueStats.week - revenueStats.lastWeek) / revenueStats.lastWeek * 100).toFixed(1)
+                  : '100'}%
+              </span>
+            </>
+          ) : (
+            <>
+              <TrendingDown className="h-4 w-4 text-red-600" />
+              <span className="text-red-600 font-semibold">
+                {((revenueStats.week - revenueStats.lastWeek) / revenueStats.lastWeek * 100).toFixed(1)}%
+              </span>
+            </>
+          )}
           <span className="text-muted-foreground">vs last week</span>
         </div>
       </CardContent>
