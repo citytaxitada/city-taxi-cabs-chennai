@@ -174,11 +174,6 @@ export const BookingForm = ({
       } else {
         console.log('✅ [NOTIFICATION] Notification sent');
         toast.success(`Booking confirmed! Reference: ${booking.booking_reference}`);
-        
-        // Open customer WhatsApp in new tab
-        if (notificationData?.customerWhatsappUrl) {
-          window.open(notificationData.customerWhatsappUrl, '_blank');
-        }
       }
       
       onSubmitSuccess(booking.booking_reference, tripDetails.pickupDate, tripDetails.pickupTime);

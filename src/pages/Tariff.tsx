@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Phone, MessageCircle, Car, MapPin, Clock, IndianRupee } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Tariff = () => {
   const tariffSchema = {
@@ -32,9 +33,11 @@ const Tariff = () => {
         {/* Hero Section */}
         <section className="bg-gradient-to-r from-primary/10 to-secondary/10 py-12 mt-16">
           <div className="container px-4">
-            <h1 className="text-4xl md:text-5xl font-bold text-center mb-4">
-              City Cab Outstation <span className="text-primary">Tariff</span>
-            </h1>
+            <Link to="/">
+              <h1 className="text-4xl md:text-5xl font-bold text-center mb-4">
+                City Cab Outstation <span className="text-primary">Tariff</span>
+              </h1>
+            </Link>
             <p className="text-center text-lg text-muted-foreground max-w-3xl mx-auto" style={{ textAlign: 'justify' }}>
               Welcome to City Cab Outstation Chennai's comprehensive tariff page. We offer transparent, competitive pricing for all types of cab services including airport transfers, local Chennai packages, outstation one-way drops, round trip services, tour packages, and pilgrim packages. Our rates are designed to provide maximum value while maintaining premium service quality.
             </p>
