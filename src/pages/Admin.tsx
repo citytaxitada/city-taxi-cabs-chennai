@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { toast } from 'sonner';
-import { Loader2, LogOut, Users, Car, Calendar, Settings, ArrowLeft, CheckCircle2, Clock, XCircle, CalendarCheck, Edit3, Trash2 } from 'lucide-react';
+import { Loader2, LogOut, Users, Car, Calendar, Settings, ArrowLeft, CheckCircle2, Clock, XCircle, CalendarCheck, Edit3, Trash2, FileText } from 'lucide-react';
 import { BookingsTable } from '@/components/admin/BookingsTable';
 import { VehiclesManager } from '@/components/admin/VehiclesManager';
 import { UserRolesManager } from '@/components/admin/UserRolesManager';
@@ -154,17 +154,23 @@ export default function Admin() {
               </div>
             </div>
             <div className="flex gap-2">
+              <Link to="/admin/reports">
+                <Button variant="outline" size="sm">
+                  <FileText className="h-4 w-4 mr-2" />
+                  Reports
+                </Button>
+              </Link>
               <Link to="/admin/settings">
                 <Button variant="outline" size="sm">
                   <Settings className="h-4 w-4 mr-2" />
                   Dashboard Settings
                 </Button>
               </Link>
-                  <Button variant="outline" onClick={handleSignOut}>
-                    <LogOut className="mr-2 h-4 w-4" />
-                    Sign Out
-                  </Button>
-                </div>
+              <Button variant="outline" onClick={handleSignOut}>
+                <LogOut className="mr-2 h-4 w-4" />
+                Sign Out
+              </Button>
+            </div>
               </div>
             </header>
 

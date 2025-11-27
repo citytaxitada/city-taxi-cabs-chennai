@@ -1,4 +1,4 @@
-import { Calendar, Car, Users, Settings, LayoutDashboard } from "lucide-react";
+import { Calendar, Car, Users, Settings, LayoutDashboard, FileText } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
 import {
@@ -16,6 +16,7 @@ import {
 
 const navigationItems = [
   { title: "Dashboard", url: "/admin", icon: LayoutDashboard, end: true },
+  { title: "Reports", url: "/admin/reports", icon: FileText, end: false },
   { title: "Settings", url: "/admin/settings", icon: Settings, end: false },
 ];
 
