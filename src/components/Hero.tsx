@@ -197,13 +197,6 @@ const Hero = () => {
                 <SelectItem value="luxury-rental">Crysta/Hycross/Fortuner Rental</SelectItem>
               </SelectContent>
             </Select>
-            
-            {/* Itinerary popup for specific services */}
-            {showItineraryPopup && (
-              <div className="mt-2 p-3 bg-yellow-50 border border-yellow-200 rounded-md text-sm text-yellow-800 animate-pulse">
-                ⚠️ Please fill the detailed requirement in the Customer Note Section (Mandatory)
-              </div>
-            )}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
@@ -311,6 +304,12 @@ const Hero = () => {
                       }}
                     />
                   </div>
+                  {/* Itinerary popup when end date is selected */}
+                  {showItineraryPopup && (
+                    <div className="mt-2 p-3 bg-yellow-50 border border-yellow-200 rounded-md text-sm text-yellow-800">
+                      <strong>⚠️ Important:</strong> Please fill the detailed itinerary in the Customer Note Section (Mandatory)
+                    </div>
+                  )}
                 </div>
                 
                 <div className="space-y-2">
