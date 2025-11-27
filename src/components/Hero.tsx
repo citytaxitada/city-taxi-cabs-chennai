@@ -22,13 +22,16 @@ interface Location {
 const Hero = () => {
   const [pickupDate, setPickupDate] = useState("");
   const [pickupTime, setPickupTime] = useState("");
+  const [endDate, setEndDate] = useState("");
+  const [endTime, setEndTime] = useState("");
   const [serviceType, setServiceType] = useState("");
   const [pickupLocations, setPickupLocations] = useState<Location[]>([{ id: 1, value: "" }]);
   const [dropoffLocations, setDropoffLocations] = useState<Location[]>([{ id: 1, value: "" }]);
-  const [adults, setAdults] = useState("1");
+  const [adults, setAdults] = useState("0");
   const [kids, setKids] = useState("0");
-  const [bags23kg, setBags23kg] = useState("1");
+  const [bags23kg, setBags23kg] = useState("0");
   const [bags15kg, setBags15kg] = useState("0");
+  const [showItineraryPopup, setShowItineraryPopup] = useState(false);
   const [distance, setDistance] = useState<number>(0);
   const [duration, setDuration] = useState<number>(0);
   const [estimatedFare, setEstimatedFare] = useState<number>(0);
@@ -174,17 +177,32 @@ const Hero = () => {
           {/* Service Type Selection */}
           <div className="mb-6">
             <Label htmlFor="serviceType" className="mb-2 block">Select Service Type</Label>
-                <Select value={serviceType} onValueChange={setServiceType}>
+                <Select value={serviceType} onValueChange={(value) => {
+                  setServiceType(value);
+                  // Show popup for specific service types
+                  if (value === "luxury-rental") {
+                    setShowItineraryPopup(true);
+                    setTimeout(() => setShowItineraryPopup(false), 10000);
+                  }
+                }}>
                   <SelectTrigger className="w-full" aria-label="Select service type">
                     <SelectValue placeholder="Choose your service" />
                   </SelectTrigger>
               <SelectContent>
+                <SelectItem value="airport-transfer">Airport Transfers</SelectItem>
                 <SelectItem value="outstation-oneway">Outstation One Way</SelectItem>
-                <SelectItem value="airport-transfer">Airport Transfer</SelectItem>
-                <SelectItem value="fullday">Full Day Cab</SelectItem>
-                <SelectItem value="halfday">Half Day Cab</SelectItem>
+                <SelectItem value="outstation-roundtrip">Outstation Round Trip</SelectItem>
+                <SelectItem value="local-cab">Half Day/Full Day (Local Only)</SelectItem>
+                <SelectItem value="luxury-rental">Crysta/Hycross/Fortuner Rental</SelectItem>
               </SelectContent>
             </Select>
+            
+            {/* Itinerary popup for specific services */}
+            {showItineraryPopup && (
+              <div className="mt-2 p-3 bg-yellow-50 border border-yellow-200 rounded-md text-sm text-yellow-800 animate-pulse">
+                ⚠️ Please fill the detailed requirement in the Customer Note Section (Mandatory)
+              </div>
+            )}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
@@ -249,7 +267,7 @@ const Hero = () => {
             </div>
             
             <div className="space-y-2">
-              <Label htmlFor="date">Pickup Date (DD-MM-YYYY)</Label>
+              <Label htmlFor="date">Pickup Date</Label>
               <div className="relative">
                 <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground z-10" />
                 <Input
@@ -264,19 +282,12 @@ const Hero = () => {
             
             <div className="space-y-2">
               <Label htmlFor="time">Pickup Time</Label>
-              <Select value={pickupTime} onValueChange={(value) => {
-                setPickupTime(value);
-                // Auto-focus next input after time selection
-                setTimeout(() => {
-                  const adultsInput = document.getElementById('adults');
-                  adultsInput?.focus();
-                }, 100);
-              }}>
-                <SelectTrigger className="pl-10">
+              <Select value={pickupTime} onValueChange={setPickupTime}>
+                <SelectTrigger className="pl-10 h-auto">
                   <Clock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground z-10" />
                   <SelectValue placeholder="Select time" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="max-h-80">
                   {Array.from({ length: 96 }, (_, i) => {
                     const hour = Math.floor(i / 4);
                     const minute = (i % 4) * 15;
@@ -290,6 +301,53 @@ const Hero = () => {
                 </SelectContent>
               </Select>
             </div>
+            
+            {/* End Date & Time for Round Trip */}
+            {serviceType === "outstation-roundtrip" && (
+              <>
+                <div className="space-y-2">
+                  <Label htmlFor="endDate">End Date</Label>
+                  <div className="relative">
+                    <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground z-10" />
+                    <Input
+                      id="endDate"
+                      type="date"
+                      className="pl-10"
+                      value={endDate}
+                      onChange={(e) => {
+                        setEndDate(e.target.value);
+                        if (e.target.value) {
+                          setShowItineraryPopup(true);
+                          setTimeout(() => setShowItineraryPopup(false), 10000);
+                        }
+                      }}
+                    />
+                  </div>
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="endTime">End Time</Label>
+                  <Select value={endTime} onValueChange={setEndTime}>
+                    <SelectTrigger className="pl-10 h-auto">
+                      <Clock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground z-10" />
+                      <SelectValue placeholder="Select time" />
+                    </SelectTrigger>
+                    <SelectContent className="max-h-80">
+                      {Array.from({ length: 96 }, (_, i) => {
+                        const hour = Math.floor(i / 4);
+                        const minute = (i % 4) * 15;
+                        const timeStr = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
+                        return (
+                          <SelectItem key={timeStr} value={timeStr}>
+                            {timeStr}
+                          </SelectItem>
+                        );
+                      })}
+                    </SelectContent>
+                  </Select>
+                </div>
+              </>
+            )}
           </div>
 
           {/* Passengers and Baggage */}
@@ -299,14 +357,16 @@ const Hero = () => {
                 <Users className="h-3 w-3" />
                 Adults
               </Label>
-              <Input
-                id="adults"
-                type="number"
-                min="1"
-                max="8"
-                value={adults}
-                onChange={(e) => setAdults(e.target.value)}
-              />
+              <Select value={adults} onValueChange={setAdults}>
+                <SelectTrigger>
+                  <SelectValue placeholder="0" />
+                </SelectTrigger>
+                <SelectContent>
+                  {Array.from({ length: 9 }, (_, i) => (
+                    <SelectItem key={i} value={i.toString()}>{i}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
             
             <div className="space-y-2">
@@ -314,14 +374,16 @@ const Hero = () => {
                 <Baby className="h-3 w-3" />
                 Kids
               </Label>
-              <Input
-                id="kids"
-                type="number"
-                min="0"
-                max="4"
-                value={kids}
-                onChange={(e) => setKids(e.target.value)}
-              />
+              <Select value={kids} onValueChange={setKids}>
+                <SelectTrigger>
+                  <SelectValue placeholder="0" />
+                </SelectTrigger>
+                <SelectContent>
+                  {Array.from({ length: 5 }, (_, i) => (
+                    <SelectItem key={i} value={i.toString()}>{i}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
             
             <div className="space-y-2">
@@ -329,14 +391,16 @@ const Hero = () => {
                 <Luggage className="h-3 w-3" />
                 23kg Bags
               </Label>
-              <Input
-                id="bags23"
-                type="number"
-                min="0"
-                max="6"
-                value={bags23kg}
-                onChange={(e) => setBags23kg(e.target.value)}
-              />
+              <Select value={bags23kg} onValueChange={setBags23kg}>
+                <SelectTrigger>
+                  <SelectValue placeholder="0" />
+                </SelectTrigger>
+                <SelectContent>
+                  {Array.from({ length: 7 }, (_, i) => (
+                    <SelectItem key={i} value={i.toString()}>{i}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
             
             <div className="space-y-2">
@@ -344,14 +408,16 @@ const Hero = () => {
                 <Luggage className="h-3 w-3" />
                 15kg Bags
               </Label>
-              <Input
-                id="bags15"
-                type="number"
-                min="0"
-                max="6"
-                value={bags15kg}
-                onChange={(e) => setBags15kg(e.target.value)}
-              />
+              <Select value={bags15kg} onValueChange={setBags15kg}>
+                <SelectTrigger>
+                  <SelectValue placeholder="0" />
+                </SelectTrigger>
+                <SelectContent>
+                  {Array.from({ length: 7 }, (_, i) => (
+                    <SelectItem key={i} value={i.toString()}>{i}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
           </div>
           

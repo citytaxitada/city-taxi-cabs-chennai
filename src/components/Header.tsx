@@ -1,7 +1,7 @@
 import { Menu, LogIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Link } from "react-router-dom";
+import { NavLink } from "@/components/NavLink";
 import logo from "@/assets/city-cabs-logo.webp";
 
 const Header = () => {
@@ -20,7 +20,7 @@ const Header = () => {
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between px-4">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-3">
+        <NavLink to="/" className="flex items-center gap-3">
           <img 
             src={logo} 
             alt="City Cabs Chennai - Outstation Taxi Service Logo" 
@@ -35,29 +35,29 @@ const Header = () => {
             </div>
             <p className="text-xs md:text-sm text-secondary font-medium leading-tight italic">Urban Rides, Seamless Journeys</p>
           </div>
-        </Link>
+        </NavLink>
 
         {/* Desktop Menu */}
         <nav className="hidden md:flex items-center gap-6">
           {menuItems.map((item) => (
-            <Link
+            <NavLink
               key={item.name}
               to={item.href}
               className="text-sm font-medium transition-colors hover:text-primary"
             >
               {item.name}
-            </Link>
+            </NavLink>
           ))}
         </nav>
 
         {/* CTA Buttons */}
         <div className="flex items-center gap-2">
-          <Link to="/auth">
+          <NavLink to="/auth">
             <Button variant="outline" size="sm" className="hidden md:flex items-center gap-2">
               <LogIn className="h-4 w-4" />
               Admin
             </Button>
-          </Link>
+          </NavLink>
           
           <a 
             href="https://www.google.com/search?q=City+Cabs+Chennai"
@@ -83,21 +83,21 @@ const Header = () => {
             </SheetTrigger>
             <SheetContent>
               <nav className="flex flex-col gap-4 mt-8">
-                <Link
+                <NavLink
                   to="/auth"
                   className="text-lg font-medium transition-colors hover:text-primary flex items-center gap-2"
                 >
                   <LogIn className="h-4 w-4" />
                   Admin Login
-                </Link>
+                </NavLink>
                 {menuItems.map((item) => (
-                  <Link
+                  <NavLink
                     key={item.name}
                     to={item.href}
                     className="text-lg font-medium transition-colors hover:text-primary"
                   >
                     {item.name}
-                  </Link>
+                  </NavLink>
                 ))}
               </nav>
             </SheetContent>

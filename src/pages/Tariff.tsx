@@ -55,15 +55,15 @@ const Tariff = () => {
               <div className="grid md:grid-cols-3 gap-6 mb-4">
                 <div className="border rounded-lg p-4 bg-card">
                   <h3 className="font-semibold text-primary mb-2">Sedan</h3>
-                  <p className="text-2xl font-bold">₹900 - ₹1,200</p>
+                  <p className="text-2xl font-bold">₹600 - ₹1,200</p>
                 </div>
                 <div className="border rounded-lg p-4 bg-card">
                   <h3 className="font-semibold text-primary mb-2">Premium Sedan</h3>
-                  <p className="text-2xl font-bold">₹1,200 - ₹1,500</p>
+                  <p className="text-2xl font-bold">₹1,300 - ₹1,500</p>
                 </div>
                 <div className="border rounded-lg p-4 bg-card">
-                  <h3 className="font-semibold text-primary mb-2">SUV/MUV</h3>
-                  <p className="text-2xl font-bold">₹1,800 - ₹2,200</p>
+                  <h3 className="font-semibold text-primary mb-2">SUV/MUV/Crysta</h3>
+                  <p className="text-2xl font-bold">₹1,200 - ₹2,500</p>
                 </div>
               </div>
               <p className="text-muted-foreground" style={{ textAlign: 'justify' }}>
@@ -115,15 +115,15 @@ const Tariff = () => {
               <div className="grid md:grid-cols-3 gap-6 mb-4">
                 <div className="border rounded-lg p-4 bg-card">
                   <h3 className="font-semibold text-primary mb-2">Sedan</h3>
-                  <p className="text-2xl font-bold">₹13 - ₹14/km</p>
+                  <p className="text-2xl font-bold">₹14 - ₹15/km</p>
                 </div>
                 <div className="border rounded-lg p-4 bg-card">
                   <h3 className="font-semibold text-primary mb-2">Premium Sedan</h3>
                   <p className="text-2xl font-bold">₹15/km</p>
                 </div>
                 <div className="border rounded-lg p-4 bg-card">
-                  <h3 className="font-semibold text-primary mb-2">SUV/MUV</h3>
-                  <p className="text-2xl font-bold">₹18 - ₹19/km</p>
+                  <h3 className="font-semibold text-primary mb-2">SUV/MUV/Innova</h3>
+                  <p className="text-2xl font-bold">₹20 - ₹21/km</p>
                 </div>
               </div>
               <p className="text-muted-foreground" style={{ textAlign: 'justify' }}>
@@ -147,11 +147,11 @@ const Tariff = () => {
               <div className="grid md:grid-cols-2 gap-6 mb-4">
                 <div className="border rounded-lg p-4 bg-card">
                   <h3 className="font-semibold text-primary mb-2">Sedan</h3>
-                  <p className="text-2xl font-bold">₹12/km</p>
+                  <p className="text-2xl font-bold">₹13/km</p>
                 </div>
                 <div className="border rounded-lg p-4 bg-card">
                   <h3 className="font-semibold text-primary mb-2">SUV/MUV</h3>
-                  <p className="text-2xl font-bold">₹16/km</p>
+                  <p className="text-2xl font-bold">₹17/km</p>
                 </div>
               </div>
               <p className="text-muted-foreground mb-2" style={{ textAlign: 'justify' }}>
@@ -296,15 +296,11 @@ const Tariff = () => {
                 </li>
                 <li className="flex items-start gap-2" style={{ textAlign: 'justify' }}>
                   <IndianRupee className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                  <span>Tariff may vary based on specific route, travel date (peak season/festive days), vehicle availability, and vehicle model chosen.</span>
+                  <span>Driver bata (daily allowance) is charged at ₹400-500 per day for outstation trips. If travelled 500km in same day ₹600 flat.</span>
                 </li>
                 <li className="flex items-start gap-2" style={{ textAlign: 'justify' }}>
                   <IndianRupee className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                  <span>Driver bata (daily allowance) is charged at ₹400-500 per day for outstation trips where the driver needs overnight accommodation.</span>
-                </li>
-                <li className="flex items-start gap-2" style={{ textAlign: 'justify' }}>
-                  <IndianRupee className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                  <span>For one-way trips, minimum kilometer charges may apply based on the destination to cover return fuel costs.</span>
+                  <span>For one-way trips, minimum 140 kilometer charges may apply based on the destination to cover return fuel costs.</span>
                 </li>
                 <li className="flex items-start gap-2" style={{ textAlign: 'justify' }}>
                   <IndianRupee className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
@@ -316,7 +312,7 @@ const Tariff = () => {
                 </li>
                 <li className="flex items-start gap-2" style={{ textAlign: 'justify' }}>
                   <IndianRupee className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                  <span>We accept multiple payment methods including cash, UPI, credit/debit cards, and all major digital wallets for your convenience.</span>
+                  <span>We accept multiple payment methods including cash, UPI, credit/debit/international/AMEX cards, and all major digital wallets for your convenience. Payment gateway charges 3.5% applicable for card payments.</span>
                 </li>
                 <li className="flex items-start gap-2" style={{ textAlign: 'justify' }}>
                   <IndianRupee className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
