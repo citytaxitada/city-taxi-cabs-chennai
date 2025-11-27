@@ -91,7 +91,7 @@ export const ConfirmationModal = ({ open, onClose, bookingReference, bookingDate
               <p>
                 WhatsApp:{" "}
                 <a
-                  href="https://api.whatsapp.com/send/?phone=918428297982"
+                  href="https://wa.me/918428297982"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-primary hover:underline"

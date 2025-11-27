@@ -2,44 +2,52 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 
 const faqs = [
   {
-    question: "How do I book a cab with City Cabs Outstation?",
-    answer: "You can book a cab by calling +91 84282 97982, through WhatsApp, or by filling out our online booking form. Our team will confirm your booking within minutes."
+    question: "How do I book an outstation cab from Chennai?",
+    answer: "Booking a cab with City Cabs Chennai is easy! You can book instantly by calling +91 84282 97982, messaging us on WhatsApp at +91 84282 97982, or filling out our online booking form on the website. Our team will confirm your booking within minutes and send you the driver details before your trip. We operate 24/7, so you can book anytime."
   },
   {
-    question: "What are your operating hours?",
-    answer: "We operate 24/7 throughout the year. You can book a cab at any time, day or night, including holidays and weekends."
+    question: "What is the one-way cab fare from Chennai to Bangalore?",
+    answer: "One-way cab fare from Chennai to Bangalore starts from ₹4,200 for a sedan and ₹6,000 for an SUV. The fare includes distance charges of approximately 350km. Additional charges apply for tolls (₹500-600), parking, and night surcharges if applicable. For accurate quotes based on your specific pickup and drop location, contact us with your travel details."
   },
   {
-    question: "Do you provide one-way cab services?",
-    answer: "Yes, we offer one-way cab services at competitive rates. You only pay for the distance traveled without any return charges."
+    question: "Do you provide airport pickup services in Chennai?",
+    answer: "Yes, we specialize in Chennai Airport (MAA) transfers with reliable pickup and drop services. Our drivers track your flight arrivals in real-time and provide meet & greet services at the terminal. Airport transfer fares range from ₹600-₹2,500 depending on your destination within Chennai and vehicle type chosen. We're available 24/7 for all domestic and international flights."
   },
   {
-    question: "Are your drivers experienced and verified?",
-    answer: "All our drivers are professionally trained, experienced, and undergo thorough background verification. They are well-versed with routes and committed to passenger safety."
+    question: "Are your drivers experienced and verified for outstation trips?",
+    answer: "Absolutely! All our drivers undergo thorough background verification, possess valid licenses, and have extensive experience driving on highways and long-distance routes. They are professionally trained, well-versed with popular routes across Tamil Nadu, Karnataka, Andhra Pradesh, and Kerala, and are committed to passenger safety and comfort throughout the journey."
   },
   {
-    question: "What is your cancellation policy?",
-    answer: "Free cancellation is available up to 6 hours before the scheduled pickup time. Cancellations made within 6 hours may incur a nominal charge."
+    question: "What is your cancellation policy for cab bookings?",
+    answer: "We offer flexible cancellation terms. Free cancellation is available up to 6 hours before the scheduled pickup time without any charges. Cancellations made between 3-6 hours before pickup may incur 25% of the booking amount, and cancellations within 3 hours of pickup time will incur 50% of the total fare. No-shows are charged 100% of the booking amount."
   },
   {
-    question: "Do you provide airport pickup and drop services?",
-    answer: "Yes, we specialize in Chennai Airport (MAA) transfers with flight tracking, meet & greet services, and on-time guarantee."
+    question: "Can I make multiple stops during an outstation trip?",
+    answer: "Yes, you can request multiple stops during your journey. For round trip and full-day packages, multiple stops are included within the package limits. For one-way trips, additional stops can be accommodated with prior notice, and you'll only be charged for the total distance traveled. Please inform us about your intended stops when making the booking for better route planning."
   },
   {
-    question: "What types of vehicles do you offer?",
-    answer: "We offer a range of well-maintained vehicles including sedans, SUVs, and luxury cars to suit your comfort and budget requirements."
+    question: "What types of vehicles are available for booking?",
+    answer: "We offer a diverse fleet of well-maintained vehicles to suit every need and budget: Sedans (Swift Dzire, Honda Amaze, Hyundai Aura) for 4 passengers, Premium Sedans (Honda City, Ciaz) for comfortable travel, SUVs/MUVs (Innova Crysta, Marazzo, Ertiga) for 6-7 passengers, and Luxury vehicles (Fortuner, Toyota Hycross) for premium comfort. All vehicles are sanitized, air-conditioned, and regularly serviced."
   },
   {
-    question: "How is the fare calculated?",
-    answer: "Fares are calculated based on distance, vehicle type, and trip duration. We provide transparent pricing with no hidden charges. You'll receive a quote before booking."
+    question: "How is the cab fare calculated for outstation trips?",
+    answer: "Outstation one-way fares are calculated at ₹14-15/km for sedans and ₹20-21/km for SUVs, with minimum kilometer charges based on the route. Round trip fares are ₹13/km for sedans and ₹17/km for SUVs with a minimum of 250km per day. Additional charges include driver bata (₹400-600/day), toll charges (actual), parking fees, night surcharges (10-20% for trips between 10 PM-6 AM), and applicable GST. We provide transparent pricing with no hidden charges."
   },
   {
-    question: "Can I make multiple stops during my journey?",
-    answer: "Yes, you can request multiple stops. For full-day and hourly rental packages, multiple stops are included within the package limits."
+    question: "What payment methods do you accept for cab bookings?",
+    answer: "We accept multiple convenient payment options including Cash, all major UPI apps (Google Pay, PhonePe, Paytm), Credit/Debit/International/AMEX cards, and all major digital wallets. For card payments processed through the payment gateway, a convenience fee of 3.5% is applicable. You can choose to pay online while booking or pay the driver directly after the trip completion."
   },
   {
-    question: "What payment methods do you accept?",
-    answer: "We accept cash, UPI, credit/debit cards, and all major digital payment methods for your convenience."
+    question: "Do you provide cabs for Tirupati darshan from Chennai?",
+    answer: "Yes, we offer specialized pilgrim packages for Tirupati Balaji darshan from Chennai. Our Tirupati package includes round-trip transportation, experienced drivers familiar with the route and temple timings, waiting time at Tirumala temple, and accommodation of elderly passengers with wheelchair assistance if needed. Package starts from ₹4,500 for sedan and ₹6,500 for SUV. We can also arrange for VIP darshan tickets through our local contacts upon request."
+  },
+  {
+    question: "Is there a minimum kilometer charge for one-way drop trips?",
+    answer: "Yes, for one-way drop trips, minimum kilometer charges of 140km apply for certain routes to cover the return fuel costs for the driver. This ensures sustainable pricing while offering you the convenience of one-way service. The minimum charge varies based on your specific destination and route. Contact our team with your travel details for an accurate quote and transparent pricing."
+  },
+  {
+    question: "Can I book a cab for multiple days or outstation tour packages?",
+    answer: "Absolutely! We offer flexible multi-day tour packages for family vacations, honeymoon trips, corporate travel, and group tours. Our customizable packages cover popular destinations like Ooty-Coonoor-Mysore circuit, Kodaikanal tour, Rameshwaram-Madurai temple circuit, Pondicherry-Mahabalipuram coastal tour, and Kerala backwaters exploration. Packages include vehicle, driver, fuel, and driver accommodation. Contact us with your itinerary and we'll create a personalized package for you."
   }
 ];
 

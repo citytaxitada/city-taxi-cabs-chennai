@@ -24,8 +24,10 @@ const Index = () => {
     },
     "address": {
       "@type": "PostalAddress",
+      "streetAddress": "Chennai Metropolitan Area",
       "addressLocality": "Chennai",
       "addressRegion": "Tamil Nadu",
+      "postalCode": "600001",
       "addressCountry": "IN"
     },
     "sameAs": [
@@ -55,10 +57,57 @@ const Index = () => {
     "url": "https://cabschennai.in",
     "priceRange": "$$",
     "openingHours": "Mo-Su 00:00-23:59",
-    "areaServed": {
-      "@type": "City",
-      "name": "Chennai"
-    }
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Chennai",
+        "geo": {
+          "@type": "GeoCircle",
+          "geoMidpoint": {
+            "@type": "GeoCoordinates",
+            "latitude": "13.0827",
+            "longitude": "80.2707"
+          },
+          "geoRadius": "50000"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Sri City"
+      },
+      {
+        "@type": "City",
+        "name": "Tada"
+      },
+      {
+        "@type": "City",
+        "name": "Gummidipoondi"
+      },
+      {
+        "@type": "City",
+        "name": "Sullurupeta"
+      },
+      {
+        "@type": "City",
+        "name": "Nellore"
+      },
+      {
+        "@type": "City",
+        "name": "Pondicherry"
+      },
+      {
+        "@type": "City",
+        "name": "Vellore"
+      },
+      {
+        "@type": "State",
+        "name": "Tamil Nadu"
+      },
+      {
+        "@type": "State",
+        "name": "Andhra Pradesh"
+      }
+    ]
   };
 
   const serviceSchema = {
@@ -70,10 +119,48 @@ const Index = () => {
       "name": "City Cabs Chennai",
       "url": "https://cabschennai.in"
     },
-    "areaServed": {
-      "@type": "State",
-      "name": "Tamil Nadu"
-    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Chennai"
+      },
+      {
+        "@type": "City",
+        "name": "Sri City"
+      },
+      {
+        "@type": "City",
+        "name": "Tada"
+      },
+      {
+        "@type": "City",
+        "name": "Gummidipoondi"
+      },
+      {
+        "@type": "City",
+        "name": "Sullurupeta"
+      },
+      {
+        "@type": "City",
+        "name": "Nellore"
+      },
+      {
+        "@type": "City",
+        "name": "Pondicherry"
+      },
+      {
+        "@type": "City",
+        "name": "Vellore"
+      },
+      {
+        "@type": "State",
+        "name": "Tamil Nadu"
+      },
+      {
+        "@type": "State",
+        "name": "Andhra Pradesh"
+      }
+    ],
     "description": "Reliable outstation cab booking services from Chennai to various destinations including Pondicherry, Tirupati, Bangalore, and more.",
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
@@ -186,11 +273,23 @@ const Index = () => {
   return (
     <>
       <Helmet>
-        <title>City Cabs Chennai | Best Outstation Cab Service | Airport Cab Transfers | One Way Cabs</title>
-        <meta name="description" content="Chennai outstation taxi - one-way & round trips with professional drivers. 24/7 service, best rates, airport transfers. Book now!" />
-        <meta name="keywords" content="chennai outstation cabs, chennai to pondicherry cabs, chennai airport cab, one way cab chennai, chennai to tirupati cabs, chennai to bangalore cabs, chennai cab service, airport cab chennai, chennai outstation cab booking, chennai cabs, outstation cab service chennai" />
+        <title>City Cabs Chennai | Outstation Taxi Service | One Way & Round Trip</title>
+        <meta name="description" content="Best outstation cab service from Chennai to Bangalore, Pondicherry, Tirupati, Vellore & more. Affordable one-way drop taxi, round trip cabs. 24/7 booking. Starting ₹13/km." />
+        <meta name="keywords" content="Chennai outstation cab, one way taxi Chennai, Chennai to Bangalore cab, Chennai airport taxi, drop taxi service Chennai, round trip cab Chennai, Chennai to Pondicherry taxi, Chennai to Tirupati cab, outstation taxi rates Chennai, cab booking Chennai, taxi service Chennai, Chennai cab service areas 600001 600002 600003 600004 600005 600006 600007 600008 600009 600010 600011 600012 600013 600014 600015 600016 600017 600018 600019 600020 600021 600022 600023 600024 600025 600026 600027 600028 600029 600030 600031 600032 600033 600034 600035 600036 600037 600040 600041 600042 600079 600082 600083 600084 600085 600086 600087 600088 600089 600090 600091 600092 600093 600094 600095 600096 600097 600098 600099 600100 600101 600102 600103 600104 600105 600106 600107 600108 600113 600114 600115 600116 600117 600118 600119 600120, Sri City cab booking, Tada taxi service, Gummidipoondi cab, Sullurupeta taxi, Nellore cab booking, Vellore taxi service" />
         <meta name="author" content="City Cabs Chennai" />
         <link rel="canonical" href="https://cabschennai.in/" />
+        <meta property="og:title" content="City Cabs Chennai - Reliable Outstation Taxi Service" />
+        <meta property="og:description" content="Best outstation cab service from Chennai. One-way drop & round trip cabs to all destinations. 24/7 booking available." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://cabschennai.in/" />
+        <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="City Cabs Chennai - Outstation Taxi Service" />
+        <meta name="twitter:description" content="Affordable outstation cab booking from Chennai. 24/7 service, verified drivers, transparent pricing." />
+        <meta name="geo.region" content="IN-TN" />
+        <meta name="geo.placename" content="Chennai" />
+        <meta name="geo.position" content="13.0827;80.2707" />
+        <meta name="ICBM" content="13.0827, 80.2707" />
         <script type="application/ld+json">
           {JSON.stringify(organizationSchema)}
         </script>
