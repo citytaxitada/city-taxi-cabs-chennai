@@ -158,7 +158,7 @@ serve(async (req) => {
     `;
 
     const { error: emailError } = await resend.emails.send({
-      from: "City Cabs Chennai <booking@citycabs.in>",
+      from: "City Cabs Chennai <onboarding@resend.dev>",
       to: ["booking@citycabs.in"],
       subject: `New Booking #${bookingData.booking_reference} - ${bookingData.customer_name}`,
       html: emailHtml,
