@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import PricingRulesManager from '@/components/admin/pricing/PricingRulesManager';
 import SeasonalPricingManager from '@/components/admin/pricing/SeasonalPricingManager';
 import SurchargesManager from '@/components/admin/pricing/SurchargesManager';
+import { ReportScheduler } from '@/components/admin/ReportScheduler';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 export default function AdminSettings() {
@@ -51,12 +52,14 @@ export default function AdminSettings() {
             </div>
           </TabsContent>
 
-          <TabsContent value="notifications">
+          <TabsContent value="notifications" className="space-y-6">
+            <ReportScheduler />
+            
             <Card>
               <CardHeader>
-                <CardTitle>Notification Settings</CardTitle>
+                <CardTitle>Other Notification Settings</CardTitle>
                 <CardDescription>
-                  Configure SMS, WhatsApp, and Email notifications
+                  Configure SMS, WhatsApp notifications
                 </CardDescription>
               </CardHeader>
               <CardContent>
