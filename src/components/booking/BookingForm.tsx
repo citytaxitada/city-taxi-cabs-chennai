@@ -99,7 +99,10 @@ export const BookingForm = ({
       // Create booking record with proper type mapping
       const serviceTypeMap: Record<string, string> = {
         "outstation-oneway": "outstation_oneway",
+        "outstation-roundtrip": "outstation_oneway", // Round trip uses same DB enum
         "airport-transfer": "airport_transfer",
+        "local-cab": "fullday", // Half/full day maps to fullday
+        "luxury-rental": "fullday", // Luxury rental maps to fullday
         "fullday": "fullday",
         "halfday": "halfday"
       };
@@ -161,7 +164,7 @@ export const BookingForm = ({
       // Send notifications via edge function
       console.log('📧 [NOTIFICATION] Sending notification');
       
-      const { error: notificationError } = await supabase.functions.invoke('send-booking-notification', {
+      const { data: notificationData, error: notificationError } = await supabase.functions.invoke('send-booking-notification', {
         body: { bookingId: booking.id }
       });
 
@@ -171,6 +174,11 @@ export const BookingForm = ({
       } else {
         console.log('✅ [NOTIFICATION] Notification sent');
         toast.success(`Booking confirmed! Reference: ${booking.booking_reference}`);
+        
+        // Open customer WhatsApp in new tab
+        if (notificationData?.customerWhatsappUrl) {
+          window.open(notificationData.customerWhatsappUrl, '_blank');
+        }
       }
       
       onSubmitSuccess(booking.booking_reference, tripDetails.pickupDate, tripDetails.pickupTime);

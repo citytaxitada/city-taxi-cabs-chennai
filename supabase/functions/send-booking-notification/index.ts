@@ -157,15 +157,87 @@ serve(async (req) => {
       </p>
     `;
 
-    const { error: emailError } = await resend.emails.send({
+    // Send to admin
+    const { error: adminEmailError } = await resend.emails.send({
       from: "City Cabs Chennai <booking@citycabs.in>",
       to: ["citytaxitada@gmail.com"],
       subject: `New Booking #${bookingData.booking_reference} - ${bookingData.customer_name}`,
       html: emailHtml,
     });
 
-    if (emailError) {
-      throw emailError;
+    if (adminEmailError) {
+      console.error('Admin email error:', adminEmailError);
+    }
+
+    // Send confirmation to customer
+    const customerEmailHtml = `
+      <h2>Booking Confirmation - ${escapeHtml(bookingData.booking_reference)}</h2>
+      <p>Dear ${escapeHtml(bookingData.customer_name)},</p>
+      <p>Thank you for booking with City Cabs Chennai! Your booking has been confirmed.</p>
+      
+      <table style="border-collapse: collapse; width: 100%; max-width: 600px; margin: 20px 0;">
+        <tr style="background: #f5f5f5;">
+          <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Booking Reference</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(bookingData.booking_reference)}</td>
+        </tr>
+        <tr>
+          <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Service Type</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(bookingData.service_type.replace(/_/g, ' '))}</td>
+        </tr>
+        <tr style="background: #f5f5f5;">
+          <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Vehicle</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(bookingData.vehicles.name)}</td>
+        </tr>
+        <tr>
+          <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Pickup</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(pickupText)}</td>
+        </tr>
+        <tr style="background: #f5f5f5;">
+          <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Drop-off</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(dropoffText)}</td>
+        </tr>
+        <tr>
+          <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Date & Time</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(bookingData.pickup_date)} at ${escapeHtml(bookingData.pickup_time)}</td>
+        </tr>
+        <tr style="background: #f5f5f5;">
+          <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Passengers</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">${bookingData.adults} Adults, ${bookingData.kids} Kids</td>
+        </tr>
+        <tr>
+          <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Estimated Fare</td>
+          <td style="padding: 10px; border: 1px solid #ddd; font-size: 18px; font-weight: bold; color: #0066cc;">₹${bookingData.total_fare}</td>
+        </tr>
+      </table>
+
+      <p style="margin-top: 20px;">
+        <strong>What's Next?</strong><br>
+        • Our team will contact you within 1 hour to confirm<br>
+        • Driver details will be shared before your pickup<br>
+        • Keep your booking reference handy
+      </p>
+
+      <p style="margin-top: 20px;">
+        <strong>Contact Us:</strong><br>
+        Email: booking@citycabs.in<br>
+        Phone: +91-84282-97982<br>
+        WhatsApp: <a href="https://wa.me/918428297982">Click to Chat</a>
+      </p>
+
+      <p style="margin-top: 20px; color: #666;">
+        Thank you for choosing City Cabs Chennai!
+      </p>
+    `;
+
+    const { error: customerEmailError } = await resend.emails.send({
+      from: "City Cabs Chennai <booking@citycabs.in>",
+      to: [bookingData.customer_email],
+      subject: `Booking Confirmed - ${bookingData.booking_reference}`,
+      html: customerEmailHtml,
+    });
+
+    if (customerEmailError) {
+      console.error('Customer email error:', customerEmailError);
     }
 
     // Format WhatsApp message
@@ -200,12 +272,40 @@ Baggage: ${bookingData.bags_23kg} x 23kg, ${bookingData.bags_15kg} x 15kg
 ${bookingData.special_notes ? `📝 *Notes*: ${bookingData.special_notes}\n` : ''}
 ⚡ *Action*: Confirm within 1 hour!`;
 
+    // Generate customer WhatsApp message
+    const customerWhatsappMessage = `🚖 *Booking Confirmed*
+
+Thank you for booking with City Cabs Chennai!
+
+📋 *Your Booking*
+━━━━━━━━━━━━━━━━
+Reference: *${bookingData.booking_reference}*
+Service: ${bookingData.service_type.replace(/_/g, ' ')}
+Vehicle: ${bookingData.vehicles.name}
+
+📍 *Trip Details*
+━━━━━━━━━━━━━━━━
+From: ${pickupText}
+To: ${dropoffText}
+Date: ${bookingData.pickup_date}
+Time: ${bookingData.pickup_time}
+
+💰 *Estimated Fare*: ₹${bookingData.total_fare}
+
+📞 We'll contact you within 1 hour to confirm your booking.
+
+Need help? Reply to this message!`;
+
+    // Generate WhatsApp URLs
+    const customerWhatsappUrl = `https://wa.me/${bookingData.customer_phone.replace(/\D/g, '')}?text=${encodeURIComponent(customerWhatsappMessage)}`;
+    
     return new Response(
       JSON.stringify({ 
         success: true, 
         message: "Notifications sent successfully",
         bookingReference: bookingData.booking_reference,
-        whatsappMessage
+        whatsappMessage,
+        customerWhatsappUrl
       }),
       {
         headers: { ...corsHeaders, "Content-Type": "application/json" },

@@ -10,6 +10,7 @@ import { RouteMap } from "@/components/RouteMap";
 import { QuotationModal } from "@/components/booking/QuotationModal";
 import { BookingForm } from "@/components/booking/BookingForm";
 import { ConfirmationModal } from "@/components/booking/ConfirmationModal";
+import { TimePicker } from "@/components/booking/TimePicker";
 import { toast } from "sonner";
 
 interface Location {
@@ -282,24 +283,11 @@ const Hero = () => {
             
             <div className="space-y-2">
               <Label htmlFor="time">Pickup Time</Label>
-              <Select value={pickupTime} onValueChange={setPickupTime}>
-                <SelectTrigger className="pl-10 h-auto">
-                  <Clock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground z-10" />
-                  <SelectValue placeholder="Select time" />
-                </SelectTrigger>
-                <SelectContent className="max-h-80">
-                  {Array.from({ length: 96 }, (_, i) => {
-                    const hour = Math.floor(i / 4);
-                    const minute = (i % 4) * 15;
-                    const timeStr = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
-                    return (
-                      <SelectItem key={timeStr} value={timeStr}>
-                        {timeStr}
-                      </SelectItem>
-                    );
-                  })}
-                </SelectContent>
-              </Select>
+              <TimePicker
+                value={pickupTime}
+                onChange={setPickupTime}
+                placeholder="Select time"
+              />
             </div>
             
             {/* End Date & Time for Round Trip */}
@@ -327,24 +315,11 @@ const Hero = () => {
                 
                 <div className="space-y-2">
                   <Label htmlFor="endTime">End Time</Label>
-                  <Select value={endTime} onValueChange={setEndTime}>
-                    <SelectTrigger className="pl-10 h-auto">
-                      <Clock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground z-10" />
-                      <SelectValue placeholder="Select time" />
-                    </SelectTrigger>
-                    <SelectContent className="max-h-80">
-                      {Array.from({ length: 96 }, (_, i) => {
-                        const hour = Math.floor(i / 4);
-                        const minute = (i % 4) * 15;
-                        const timeStr = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
-                        return (
-                          <SelectItem key={timeStr} value={timeStr}>
-                            {timeStr}
-                          </SelectItem>
-                        );
-                      })}
-                    </SelectContent>
-                  </Select>
+                  <TimePicker
+                    value={endTime}
+                    onChange={setEndTime}
+                    placeholder="Select time"
+                  />
                 </div>
               </>
             )}

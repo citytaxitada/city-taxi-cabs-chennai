@@ -1,26 +1,56 @@
 import { Menu, LogIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { NavLink } from "@/components/NavLink";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import logo from "@/assets/city-cabs-logo.webp";
+import { useState } from "react";
 
 const Header = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [isSheetOpen, setIsSheetOpen] = useState(false);
+
+  const scrollToSection = (sectionId: string) => {
+    setIsSheetOpen(false);
+    
+    // If not on home page, navigate to home first
+    if (location.pathname !== '/') {
+      navigate('/');
+      setTimeout(() => {
+        const element = document.getElementById(sectionId);
+        if (element) {
+          const offset = 80;
+          const elementPosition = element.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - offset;
+          window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+        }
+      }, 100);
+    } else {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        const offset = 80;
+        const elementPosition = element.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - offset;
+        window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+      }
+    }
+  };
+
   const menuItems = [
-    { name: "Home", href: "/" },
-    { name: "About", href: "/about" },
-    { name: "Services", href: "/#services" },
-    { name: "Tariff", href: "/tariff" },
-    { name: "Routes", href: "/#routes" },
-    { name: "Blog", href: "/blog" },
-    { name: "Contact", href: "/contact" },
-    { name: "FAQ", href: "/#faq" },
+    { name: "Home", href: "/", isSection: false },
+    { name: "Services", href: "services", isSection: true },
+    { name: "Tariff", href: "/tariff", isSection: false },
+    { name: "FAQ", href: "faq", isSection: true },
+    { name: "About", href: "/about", isSection: false },
+    { name: "Blog", href: "/blog", isSection: false },
+    { name: "Contact", href: "/contact", isSection: false },
   ];
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between px-4">
         {/* Logo */}
-        <NavLink to="/" className="flex items-center gap-3">
+        <Link to="/" className="flex items-center gap-3">
           <img 
             src={logo} 
             alt="City Cabs Chennai - Outstation Taxi Service Logo" 
@@ -35,29 +65,39 @@ const Header = () => {
             </div>
             <p className="text-xs md:text-sm text-secondary font-medium leading-tight italic">Urban Rides, Seamless Journeys</p>
           </div>
-        </NavLink>
+        </Link>
 
         {/* Desktop Menu */}
         <nav className="hidden md:flex items-center gap-6">
           {menuItems.map((item) => (
-            <NavLink
-              key={item.name}
-              to={item.href}
-              className="text-sm font-medium transition-colors hover:text-primary"
-            >
-              {item.name}
-            </NavLink>
+            item.isSection ? (
+              <button
+                key={item.name}
+                onClick={() => scrollToSection(item.href)}
+                className="text-sm font-medium transition-colors hover:text-primary"
+              >
+                {item.name}
+              </button>
+            ) : (
+              <Link
+                key={item.name}
+                to={item.href}
+                className="text-sm font-medium transition-colors hover:text-primary"
+              >
+                {item.name}
+              </Link>
+            )
           ))}
         </nav>
 
         {/* CTA Buttons */}
         <div className="flex items-center gap-2">
-          <NavLink to="/auth">
+          <Link to="/auth">
             <Button variant="outline" size="sm" className="hidden md:flex items-center gap-2">
               <LogIn className="h-4 w-4" />
               Admin
             </Button>
-          </NavLink>
+          </Link>
           
           <a 
             href="https://www.google.com/search?q=City+Cabs+Chennai"
@@ -75,7 +115,7 @@ const Header = () => {
           </a>
 
           {/* Mobile Menu */}
-          <Sheet>
+          <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
             <SheetTrigger asChild className="md:hidden">
               <Button variant="ghost" size="icon" aria-label="Open navigation menu">
                 <Menu className="h-5 w-5" />
@@ -83,21 +123,33 @@ const Header = () => {
             </SheetTrigger>
             <SheetContent>
               <nav className="flex flex-col gap-4 mt-8">
-                <NavLink
+                <Link
                   to="/auth"
                   className="text-lg font-medium transition-colors hover:text-primary flex items-center gap-2"
+                  onClick={() => setIsSheetOpen(false)}
                 >
                   <LogIn className="h-4 w-4" />
                   Admin Login
-                </NavLink>
+                </Link>
                 {menuItems.map((item) => (
-                  <NavLink
-                    key={item.name}
-                    to={item.href}
-                    className="text-lg font-medium transition-colors hover:text-primary"
-                  >
-                    {item.name}
-                  </NavLink>
+                  item.isSection ? (
+                    <button
+                      key={item.name}
+                      onClick={() => scrollToSection(item.href)}
+                      className="text-lg font-medium transition-colors hover:text-primary text-left"
+                    >
+                      {item.name}
+                    </button>
+                  ) : (
+                    <Link
+                      key={item.name}
+                      to={item.href}
+                      className="text-lg font-medium transition-colors hover:text-primary"
+                      onClick={() => setIsSheetOpen(false)}
+                    >
+                      {item.name}
+                    </Link>
+                  )
                 ))}
               </nav>
             </SheetContent>
