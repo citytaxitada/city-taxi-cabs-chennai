@@ -37,7 +37,7 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, servi
     if (open) {
       fetchVehicles();
     }
-  }, [open, adults]);
+  }, [open]);
 
   const fetchVehicles = async () => {
     setLoading(true);
@@ -126,6 +126,36 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, servi
     return `Up to ${pax} passengers`;
   };
 
+  const getServiceLabel = () => {
+    switch (serviceType) {
+      case "airport-transfer":
+        return "Airport Transfer";
+      case "outstation-oneway":
+        return "Outstation One Way";
+      case "outstation-roundtrip":
+        return "Outstation Round Trip";
+      case "local-cab":
+        return "Local Half/Full Day";
+      case "luxury-rental":
+        return "Crysta/Hycross/Fortuner Rental";
+      default:
+        return serviceType || "Custom";
+    }
+  };
+
+  const getTariffSummary = () => {
+    if (serviceType === "airport-transfer") {
+      return "Airport/Railway transfer base tariff: Sedan ₹600–₹1,200, Premium Sedan ₹1,300–₹1,500, SUV/MUV/Crysta ₹1,200–₹2,500.";
+    }
+    if (serviceType === "outstation-oneway") {
+      return "Outstation one-way drop: Sedan ₹14–₹15/km, Premium Sedan ₹15/km, SUV/MUV/Innova ₹20–₹21/km.";
+    }
+    if (serviceType === "outstation-roundtrip") {
+      return "Outstation round trip: Sedan ₹13/km, SUV/MUV ₹17/km (minimum 250 km per day).";
+    }
+    return "";
+  };
+
   return (
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
@@ -134,8 +164,13 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, servi
             Get Instant Quotes for Your Trip
           </DialogTitle>
           <p className="text-center text-muted-foreground">
-            Distance: {distance.toFixed(1)} km • Service: {serviceType}
+            Distance: {distance.toFixed(1)} km • Service: {getServiceLabel()}
           </p>
+          {getTariffSummary() && (
+            <p className="mt-2 text-xs text-muted-foreground text-center">
+              {getTariffSummary()} For complete details, please refer to the Tariff page.
+            </p>
+          )}
         </DialogHeader>
 
         {loading ? (
