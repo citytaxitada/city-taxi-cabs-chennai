@@ -121,7 +121,8 @@ const Header = () => {
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
-            <SheetContent>
+            <SheetContent side="right" className="w-[300px] bg-background/95 backdrop-blur-md border-l"
+>
               <nav className="flex flex-col gap-4 mt-8">
                 <Link
                   to="/auth"

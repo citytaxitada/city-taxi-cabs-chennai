@@ -91,10 +91,10 @@ export const ConfirmationModal = ({ open, onClose, bookingReference, bookingDate
               <p>
                 WhatsApp:{" "}
                 <a
-                  href="https://wa.me/918428297982"
+                  href={`https://wa.me/918428297982?text=${encodeURIComponent(`Hi! I have a booking with reference ${bookingReference}. Pickup on ${formatDate(bookingDate)} at ${formatTime(bookingTime)}. I need assistance.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary hover:underline"
+                  className="text-primary hover:underline font-semibold"
                 >
                   Chat Now
                 </a>

@@ -176,6 +176,25 @@ export const BookingForm = ({
         toast.success(`Booking confirmed! Reference: ${booking.booking_reference}`);
       }
       
+      // Send WhatsApp message to customer
+      const customerWhatsAppMessage = encodeURIComponent(
+        `🎉 Thank you for booking with City Cabs Chennai!\n\n` +
+        `📋 Booking Reference: ${booking.booking_reference}\n` +
+        `📅 Pickup Date: ${tripDetails.pickupDate}\n` +
+        `🕐 Pickup Time: ${tripDetails.pickupTime}\n` +
+        `📍 From: ${tripDetails.pickupLocations[0]?.value || 'Chennai'}\n` +
+        `📍 To: ${tripDetails.dropoffLocations[tripDetails.dropoffLocations.length - 1]?.value || 'Destination'}\n` +
+        `🚗 Vehicle: ${selectedVehicle.name}\n` +
+        `💰 Total Fare: ₹${finalPrice}\n\n` +
+        `We'll contact you shortly with driver details. Safe travels!`
+      );
+      
+      // Open customer WhatsApp in new tab (non-blocking)
+      if (phone.trim().startsWith('+')) {
+        const cleanPhone = phone.trim().replace(/[^0-9]/g, '');
+        window.open(`https://wa.me/${cleanPhone}?text=${customerWhatsAppMessage}`, '_blank');
+      }
+      
       onSubmitSuccess(booking.booking_reference, tripDetails.pickupDate, tripDetails.pickupTime);
     } catch (error: any) {
       console.error('❌ [BOOKING] Error:', error.message || 'Unknown error');
