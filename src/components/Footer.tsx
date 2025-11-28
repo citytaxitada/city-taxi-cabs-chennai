@@ -1,6 +1,7 @@
 import { Phone, Mail, MapPin, Facebook, Twitter, Instagram, Linkedin, Youtube, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useVisitorCounter } from "@/hooks/useVisitorCounter";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   const { visitorCount, loading, formatCount } = useVisitorCounter();
@@ -70,13 +71,20 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold mb-2 text-xs">Quick Links</h4>
             <ul className="space-y-1 text-xs">
-              <li><a href="/" className="text-muted-foreground hover:text-primary transition-colors">Home</a></li>
-              <li><a href="/about" className="text-muted-foreground hover:text-primary transition-colors">About Us</a></li>
-              <li><a href="/tariff" className="text-muted-foreground hover:text-primary transition-colors">Tariff</a></li>
-              <li><a href="/blog" className="text-muted-foreground hover:text-primary transition-colors">Blog</a></li>
-              <li><a href="/contact" className="text-muted-foreground hover:text-primary transition-colors">Contact</a></li>
-              <li><a href="/#services" className="text-muted-foreground hover:text-primary transition-colors">Services</a></li>
-              <li><a href="/sri-city" className="text-muted-foreground hover:text-primary transition-colors">Sri City Service</a></li>
+              <li><Link to="/" className="text-muted-foreground hover:text-primary transition-colors">Home</Link></li>
+              <li><Link to="/about" className="text-muted-foreground hover:text-primary transition-colors">About Us</Link></li>
+              <li><Link to="/tariff" className="text-muted-foreground hover:text-primary transition-colors">Tariff</Link></li>
+              <li><Link to="/blog" className="text-muted-foreground hover:text-primary transition-colors">Blog</Link></li>
+              <li><Link to="/contact" className="text-muted-foreground hover:text-primary transition-colors">Contact</Link></li>
+              <li>
+                <button 
+                  onClick={scrollToBooking} 
+                  className="text-muted-foreground hover:text-primary transition-colors text-left"
+                >
+                  Services
+                </button>
+              </li>
+              <li><Link to="/sri-city" className="text-muted-foreground hover:text-primary transition-colors">Sri City Service</Link></li>
               <li><a href="https://www.citytaxi.co.in" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">Taxi Service</a></li>
             </ul>
           </div>
@@ -88,18 +96,18 @@ const Footer = () => {
               <ul className="space-y-1 text-xs">
                 {popularRoutes.slice(0, 5).map((route, index) => (
                   <li key={index}>
-                    <a href={`#route-${index}`} className="text-muted-foreground hover:text-primary transition-colors">
+                    <button onClick={scrollToBooking} className="text-muted-foreground hover:text-primary transition-colors text-left">
                       {route}
-                    </a>
+                    </button>
                   </li>
                 ))}
               </ul>
               <ul className="space-y-1 text-xs">
                 {popularRoutes.slice(5).map((route, index) => (
                   <li key={index + 5}>
-                    <a href={`#route-${index + 5}`} className="text-muted-foreground hover:text-primary transition-colors">
+                    <button onClick={scrollToBooking} className="text-muted-foreground hover:text-primary transition-colors text-left">
                       {route}
-                    </a>
+                    </button>
                   </li>
                 ))}
               </ul>
@@ -125,9 +133,9 @@ const Footer = () => {
               <li className="flex items-start gap-1.5">
                 <MapPin className="h-3 w-3 text-primary mt-0.5 flex-shrink-0" />
                 <span className="text-muted-foreground">
-                  12/20, 16th St, near Chennai International airport,<br />
-                  Nehru Colony, Pazhavanthangal,<br />
-                  Chennai, Tamil Nadu 600061
+                  #W 303, 20th St, C-Sector,<br />
+                  Anna Nagar West Extension,<br />
+                  Chennai, Tamil Nadu 600101, India
                 </span>
               </li>
             </ul>
