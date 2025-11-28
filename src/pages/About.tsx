@@ -14,13 +14,13 @@ export default function About() {
         "url": "https://cabschennai.in/about",
         "name": "About City Cabs Chennai",
         "description": "Learn about City Cabs Chennai - Your trusted partner for premium outstation cab services in Chennai.",
-        "isPartOf": { "@id": "https://cabschennai.in/#website" }
+        "isPartOf": { "@id": "https://cabschennai.in/about#website" }
       },
       {
         "@type": "LocalBusiness",
         "@id": "https://cabschennai.in/about#localbusiness",
         "name": "City Cabs Chennai",
-        "image": "https://cabschennai.in/logo.png",
+        "image": { "@id": "https://cabschennai.in/about#logo" },
         "url": "https://cabschennai.in",
         "address": {
           "@type": "PostalAddress",
@@ -30,12 +30,55 @@ export default function About() {
           "postalCode": "600101",
           "addressCountry": "IN"
         },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": "13.0827",
-          "longitude": "80.2707"
-        },
-        "telephone": "+918428297982"
+        "geo": { "@id": "https://cabschennai.in/about#geo" },
+        "telephone": "+918428297982",
+        "aggregateRating": { "@id": "https://cabschennai.in/about#rating" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://cabschennai.in/about#faqpage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How long has City Cabs Chennai been in service?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "City Cabs Chennai has been serving customers for years, growing to become one of Chennai's most trusted names in outstation travel with thousands of satisfied customers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What makes City Cabs Chennai different from other taxi services?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We stand out with our professional drivers, well-maintained vehicles, transparent pricing, 24/7 customer support, and commitment to safety and customer satisfaction."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are City Cabs Chennai drivers verified?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, all our drivers are thoroughly verified, trained, and experienced. We prioritize your safety and comfort with professional, courteous drivers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the company's mission?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Our mission is to provide safe, reliable, and comfortable transportation services that exceed customer expectations through professional service and modern vehicles."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you serve corporate clients?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, we serve both families and corporate clients with dedicated service, reliable transportation solutions, and flexible booking options for business travel needs."
+            }
+          }
+        ]
       },
       {
         "@type": "Review",
@@ -46,6 +89,15 @@ export default function About() {
         "reviewBody": "Excellent service with professional drivers and well-maintained vehicles. Highly recommended for outstation trips."
       },
       {
+        "@type": "AggregateRating",
+        "@id": "https://cabschennai.in/about#rating",
+        "itemReviewed": { "@id": "https://cabschennai.in/about#localbusiness" },
+        "ratingValue": "4.8",
+        "bestRating": "5",
+        "worstRating": "1",
+        "ratingCount": "250"
+      },
+      {
         "@type": "BreadcrumbList",
         "@id": "https://cabschennai.in/about#breadcrumb",
         "itemListElement": [
@@ -54,14 +106,18 @@ export default function About() {
         ]
       },
       {
+        "@type": "WebSite",
+        "@id": "https://cabschennai.in/about#website",
+        "url": "https://cabschennai.in",
+        "name": "City Cabs Chennai",
+        "publisher": { "@id": "https://cabschennai.in/about#organization" }
+      },
+      {
         "@type": "Organization",
         "@id": "https://cabschennai.in/about#organization",
         "name": "City Cabs Chennai",
         "url": "https://cabschennai.in",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://cabschennai.in/logo.png"
-        },
+        "logo": { "@id": "https://cabschennai.in/about#logo" },
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
@@ -76,7 +132,22 @@ export default function About() {
         "@id": "https://cabschennai.in/about#webpage",
         "url": "https://cabschennai.in/about",
         "name": "About City Cabs Chennai",
-        "description": "Professional taxi service in Chennai with experienced drivers and well-maintained fleet."
+        "description": "Professional taxi service in Chennai with experienced drivers and well-maintained fleet.",
+        "isPartOf": { "@id": "https://cabschennai.in/about#website" }
+      },
+      {
+        "@type": "GeoCoordinates",
+        "@id": "https://cabschennai.in/about#geo",
+        "latitude": "13.0827",
+        "longitude": "80.2707"
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://cabschennai.in/about#logo",
+        "url": "https://cabschennai.in/logo.png",
+        "width": "250",
+        "height": "60",
+        "caption": "City Cabs Chennai Logo"
       }
     ]
   };

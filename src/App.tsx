@@ -14,6 +14,8 @@ import Blog from "./pages/Blog";
 import Tariff from "./pages/Tariff";
 import SriCity from "./pages/SriCity";
 import TravelGuide from "./pages/TravelGuide";
+import BookReliableCab from "./pages/BookReliableCab";
+import ReliableCabService from "./pages/ReliableCabService";
 import NotFound from "./pages/NotFound";
 import FloatingButtons from "./components/FloatingButtons";
 import Chatbot from "./components/Chatbot";
@@ -40,6 +42,8 @@ const App = () => (
           <Route path="/tariff" element={<Tariff />} />
           <Route path="/sri-city" element={<SriCity />} />
           <Route path="/travel-guide" element={<TravelGuide />} />
+          <Route path="/book-reliable-cab-in-chennai" element={<BookReliableCab />} />
+          <Route path="/reliable-cab-booking-service" element={<ReliableCabService />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
