@@ -6,6 +6,18 @@ const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
 const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
 const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
+const escapeHtml = (text: string | null | undefined): string => {
+  if (!text) return '';
+  const map: Record<string, string> = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
+  };
+  return String(text).replace(/[&<>"']/g, (m) => map[m]);
+};
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -16,21 +28,33 @@ serve(async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
+  // Verify webhook signature for security
+  const signature = req.headers.get('x-webhook-signature');
+  const secret = Deno.env.get('WEBHOOK_SECRET');
+  
+  if (!secret) {
+    console.error('WEBHOOK_SECRET not configured');
+    return new Response(
+      JSON.stringify({ error: 'Server configuration error' }),
+      {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      }
+    );
+  }
+  
+  if (signature !== secret) {
+    console.error('Invalid webhook signature');
+    return new Response(
+      JSON.stringify({ error: 'Invalid signature' }),
+      {
+        status: 401,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      }
+    );
+  }
+
   try {
-    // Verify webhook signature for security
-    const signature = req.headers.get('x-webhook-signature');
-    const secret = Deno.env.get('WEBHOOK_SECRET');
-    
-    if (secret && signature !== secret) {
-      console.error('Invalid webhook signature');
-      return new Response(
-        JSON.stringify({ error: 'Invalid signature' }),
-        {
-          status: 401,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        }
-      );
-    }
 
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
@@ -77,16 +101,16 @@ serve(async (req) => {
               
               <div style="background-color: #f3f4f6; padding: 15px; border-radius: 8px; margin: 20px 0;">
                 <h3 style="margin-top: 0;">Booking Details</h3>
-                <p><strong>Reference:</strong> ${booking.booking_reference}</p>
-                <p><strong>Customer:</strong> ${booking.customer_name}</p>
-                <p><strong>Phone:</strong> ${booking.customer_phone}</p>
-                <p><strong>Email:</strong> ${booking.customer_email}</p>
-                <p><strong>Pickup Date & Time:</strong> ${booking.pickup_date} at ${booking.pickup_time}</p>
-                <p><strong>Pickup Location:</strong> ${pickupLoc}</p>
-                <p><strong>Drop-off Location:</strong> ${dropoffLoc}</p>
-                <p><strong>Service Type:</strong> ${booking.service_type?.replace(/_/g, ' ')}</p>
-                <p><strong>Total Fare:</strong> ₹${booking.total_fare}</p>
-                ${booking.driver_name ? `<p><strong>Driver:</strong> ${booking.driver_name} (${booking.driver_phone})</p>` : '<p style="color: #ef4444;"><strong>⚠️ No driver assigned yet!</strong></p>'}
+                <p><strong>Reference:</strong> ${escapeHtml(booking.booking_reference)}</p>
+                <p><strong>Customer:</strong> ${escapeHtml(booking.customer_name)}</p>
+                <p><strong>Phone:</strong> ${escapeHtml(booking.customer_phone)}</p>
+                <p><strong>Email:</strong> ${escapeHtml(booking.customer_email)}</p>
+                <p><strong>Pickup Date & Time:</strong> ${escapeHtml(booking.pickup_date)} at ${escapeHtml(booking.pickup_time)}</p>
+                <p><strong>Pickup Location:</strong> ${escapeHtml(pickupLoc)}</p>
+                <p><strong>Drop-off Location:</strong> ${escapeHtml(dropoffLoc)}</p>
+                <p><strong>Service Type:</strong> ${escapeHtml(booking.service_type?.replace(/_/g, ' '))}</p>
+                <p><strong>Total Fare:</strong> ₹${escapeHtml(booking.total_fare?.toString())}</p>
+                ${booking.driver_name ? `<p><strong>Driver:</strong> ${escapeHtml(booking.driver_name)} (${escapeHtml(booking.driver_phone)})</p>` : '<p style="color: #ef4444;"><strong>⚠️ No driver assigned yet!</strong></p>'}
               </div>
               
               <p style="color: #6b7280; font-size: 12px;">
