@@ -58,69 +58,158 @@ export default function Contact() {
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "LocalBusiness",
-            "name": "City Cabs Chennai",
-            "image": "https://citycabs.in/logo.png",
-            "telephone": "+91-8428297982",
-            "email": "booking@cabschennai.in",
-            "address": {
-              "@type": "PostalAddress",
-              "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
-              "addressLocality": "Chennai",
-              "addressRegion": "Tamil Nadu",
-              "postalCode": "600101",
-              "addressCountry": "IN"
-            },
-            "geo": {
-              "@type": "GeoCoordinates",
-              "latitude": "13.0827",
-              "longitude": "80.2707"
-            },
-            "openingHoursSpecification": [
+            "@graph": [
               {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": [
-                  "Monday",
-                  "Tuesday",
-                  "Wednesday",
-                  "Thursday",
-                  "Friday",
-                  "Saturday",
-                  "Sunday"
-                ],
-                "opens": "00:00",
-                "closes": "23:59"
-              }
-            ],
-            "priceRange": "₹₹",
-            "url": "https://cabschennai.in/contact",
-            "aggregateRating": {
-              "@type": "AggregateRating",
-              "ratingValue": "4.8",
-              "reviewCount": "350"
-            },
-            "areaServed": {
-              "@type": "City",
-              "name": "Chennai"
-            }
-          })}
-        </script>
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "ContactPage",
-            "mainEntity": {
-              "@type": "Organization",
-              "name": "City Cabs Chennai",
-              "contactPoint": {
-                "@type": "ContactPoint",
-                "telephone": "+91-8428297982",
-                "contactType": "customer service",
+                "@type": "ContactPage",
+                "@id": "https://cabschennai.in/contact#contactpage",
+                "url": "https://cabschennai.in/contact",
+                "name": "Contact City Cabs Chennai",
+                "description": "Get in touch with City Cabs Chennai for reliable taxi services",
+                "isPartOf": { "@id": "https://cabschennai.in/contact#website" }
+              },
+              {
+                "@type": "LocalBusiness",
+                "@id": "https://cabschennai.in/contact#localbusiness",
+                "name": "City Cabs Chennai",
+                "image": { "@id": "https://cabschennai.in/contact#logo" },
+                "telephone": "+918428297982",
                 "email": "booking@cabschennai.in",
-                "availableLanguage": ["English", "Tamil", "Hindi"],
-                "areaServed": "IN"
+                "url": "https://cabschennai.in",
+                "address": {
+                  "@type": "PostalAddress",
+                  "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
+                  "addressLocality": "Chennai",
+                  "addressRegion": "Tamil Nadu",
+                  "postalCode": "600101",
+                  "addressCountry": "IN"
+                },
+                "geo": { "@id": "https://cabschennai.in/contact#geo" },
+                "openingHoursSpecification": {
+                  "@type": "OpeningHoursSpecification",
+                  "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+                  "opens": "00:00",
+                  "closes": "23:59"
+                },
+                "priceRange": "₹₹",
+                "aggregateRating": { "@id": "https://cabschennai.in/contact#rating" },
+                "areaServed": { "@type": "City", "name": "Chennai" }
+              },
+              {
+                "@type": "Organization",
+                "@id": "https://cabschennai.in/contact#organization",
+                "name": "City Cabs Chennai",
+                "url": "https://cabschennai.in",
+                "logo": { "@id": "https://cabschennai.in/contact#logo" },
+                "contactPoint": {
+                  "@type": "ContactPoint",
+                  "telephone": "+918428297982",
+                  "contactType": "customer service",
+                  "email": "booking@cabschennai.in",
+                  "availableLanguage": ["English", "Tamil", "Hindi"],
+                  "areaServed": "IN"
+                },
+                "address": {
+                  "@type": "PostalAddress",
+                  "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
+                  "addressLocality": "Chennai",
+                  "addressRegion": "Tamil Nadu",
+                  "postalCode": "600101",
+                  "addressCountry": "IN"
+                }
+              },
+              {
+                "@type": "WebPage",
+                "@id": "https://cabschennai.in/contact#webpage",
+                "url": "https://cabschennai.in/contact",
+                "name": "Contact City Cabs Chennai",
+                "description": "Contact City Cabs Chennai for reliable taxi services",
+                "isPartOf": { "@id": "https://cabschennai.in/contact#website" }
+              },
+              {
+                "@type": "GeoCoordinates",
+                "@id": "https://cabschennai.in/contact#geo",
+                "latitude": "13.0827",
+                "longitude": "80.2707"
+              },
+              {
+                "@type": "FAQPage",
+                "@id": "https://cabschennai.in/contact#faqpage",
+                "mainEntity": [
+                  {
+                    "@type": "Question",
+                    "name": "What is the phone number to contact City Cabs Chennai?",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "You can reach City Cabs Chennai at +91 8428297982. We are available 24/7 for bookings and customer support."
+                    }
+                  },
+                  {
+                    "@type": "Question",
+                    "name": "What is the email address for booking?",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Email us at booking@cabschennai.in for reservations and inquiries. We typically respond within 24 hours."
+                    }
+                  },
+                  {
+                    "@type": "Question",
+                    "name": "Where is City Cabs Chennai located?",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "We are located at #W 303, 20th St, C-Sector, Anna Nagar West Extension, Chennai, Tamil Nadu 600101, India. Conveniently near Chennai International Airport."
+                    }
+                  },
+                  {
+                    "@type": "Question",
+                    "name": "What are the office hours?",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Our office is open Monday to Sunday from 09:00 to 21:00. However, our 24/7 booking service is always available for your convenience."
+                    }
+                  },
+                  {
+                    "@type": "Question",
+                    "name": "How can I get immediate assistance?",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "For immediate assistance, call +91 8428297982 or send a WhatsApp message. Our response time is typically within 5 minutes."
+                    }
+                  }
+                ]
+              },
+              {
+                "@type": "BreadcrumbList",
+                "@id": "https://cabschennai.in/contact#breadcrumb",
+                "itemListElement": [
+                  { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cabschennai.in/" },
+                  { "@type": "ListItem", "position": 2, "name": "Contact", "item": "https://cabschennai.in/contact" }
+                ]
+              },
+              {
+                "@type": "WebSite",
+                "@id": "https://cabschennai.in/contact#website",
+                "url": "https://cabschennai.in",
+                "name": "City Cabs Chennai",
+                "publisher": { "@id": "https://cabschennai.in/contact#organization" }
+              },
+              {
+                "@type": "ImageObject",
+                "@id": "https://cabschennai.in/contact#logo",
+                "url": "https://cabschennai.in/logo.png",
+                "width": "250",
+                "height": "60",
+                "caption": "City Cabs Chennai Logo"
+              },
+              {
+                "@type": "AggregateRating",
+                "@id": "https://cabschennai.in/contact#rating",
+                "itemReviewed": { "@id": "https://cabschennai.in/contact#localbusiness" },
+                "ratingValue": "4.8",
+                "bestRating": "5",
+                "worstRating": "1",
+                "ratingCount": "350"
               }
-            }
+            ]
           })}
         </script>
       </Helmet>

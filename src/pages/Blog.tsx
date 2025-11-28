@@ -51,7 +51,30 @@ const Blog = () => {
         "author": { "@type": "Person", "name": "City Cabs Team" },
         "publisher": { "@id": "https://cabschennai.in/blog#organization" },
         "image": "https://images.unsplash.com/photo-1624138784614-87fd1b6528f8",
-        "description": "Explore the best tourist spots within 300 km from Chennai"
+        "description": "Explore the best tourist spots within 300 km from Chennai. From historic temples to pristine beaches, discover your next weekend getaway.",
+        "url": "https://cabschennai.in/blog/top-10-tourist-destinations-near-chennai"
+      },
+      {
+        "@type": "BlogPosting",
+        "@id": "https://cabschennai.in/blog#post2",
+        "headline": "Essential Tips for Outstation Travel from Chennai",
+        "datePublished": "2024-01-10",
+        "author": { "@type": "Person", "name": "City Cabs Team" },
+        "publisher": { "@id": "https://cabschennai.in/blog#organization" },
+        "image": "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800",
+        "description": "Planning an outstation trip? Read our comprehensive guide on what to pack, best routes, and how to make your journey comfortable.",
+        "url": "https://cabschennai.in/blog/essential-tips-outstation-travel"
+      },
+      {
+        "@type": "BlogPosting",
+        "@id": "https://cabschennai.in/blog#post3",
+        "headline": "Chennai Airport Transfer Guide",
+        "datePublished": "2024-01-05",
+        "author": { "@type": "Person", "name": "City Cabs Team" },
+        "publisher": { "@id": "https://cabschennai.in/blog#organization" },
+        "image": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05",
+        "description": "Everything you need to know about airport transfers in Chennai - timing, routes, pricing, and tips for a hassle-free journey.",
+        "url": "https://cabschennai.in/blog/chennai-airport-transfer-guide"
       },
       {
         "@type": "LocalBusiness",
@@ -74,14 +97,25 @@ const Blog = () => {
         "url": "https://cabschennai.in",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://cabschennai.in/logo.png"
+          "url": "https://cabschennai.in/logo.png",
+          "width": "250",
+          "height": "60"
         }
       },
       {
         "@type": "WebPage",
         "@id": "https://cabschennai.in/blog#webpage",
         "url": "https://cabschennai.in/blog",
-        "name": "Travel Blog - City Cabs Chennai"
+        "name": "Travel Blog - City Cabs Chennai",
+        "description": "Travel tips, destination guides, and expert advice for journeys across Tamil Nadu",
+        "isPartOf": { "@id": "https://cabschennai.in/blog#website" }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cabschennai.in/blog#website",
+        "url": "https://cabschennai.in",
+        "name": "City Cabs Chennai",
+        "publisher": { "@id": "https://cabschennai.in/blog#organization" }
       },
       {
         "@type": "BreadcrumbList",
