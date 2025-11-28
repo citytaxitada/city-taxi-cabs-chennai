@@ -145,9 +145,53 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, servi
 
   const getTariffSummary = () => {
     if (serviceType === "airport-transfer") {
-      return "Airport/Railway transfer base tariff: Sedan ₹600–₹1,200, Premium Sedan ₹1,300–₹1,500, SUV/MUV/Crysta ₹1,200–₹2,500.";
+      return (
+        <div className="bg-primary/10 p-4 rounded-lg border border-primary/20">
+          <h4 className="font-semibold mb-2">Airport Transfer Base Rates:</h4>
+          <ul className="text-sm space-y-1">
+            <li>• Sedan: ₹600–₹1,200</li>
+            <li>• Premium Sedan: ₹1,300–₹1,500</li>
+            <li>• SUV/MUV/Crysta: ₹1,200–₹2,500</li>
+          </ul>
+        </div>
+      );
     }
     if (serviceType === "outstation-oneway") {
+      return (
+        <div className="bg-primary/10 p-4 rounded-lg border border-primary/20">
+          <h4 className="font-semibold mb-2">One-Way Drop Rates (per km):</h4>
+          <ul className="text-sm space-y-1">
+            <li>• Sedan: ₹14–₹15/km</li>
+            <li>• Premium Sedan: ₹15/km</li>
+            <li>• SUV/MUV: ₹20–₹21/km</li>
+          </ul>
+        </div>
+      );
+    }
+    if (serviceType === "outstation-roundtrip") {
+      return (
+        <div className="bg-primary/10 p-4 rounded-lg border border-primary/20">
+          <h4 className="font-semibold mb-2">Round Trip Rates (250 km/day min):</h4>
+          <ul className="text-sm space-y-1">
+            <li>• Sedan: ₹13/km</li>
+            <li>• SUV/MUV: ₹17/km</li>
+          </ul>
+        </div>
+      );
+    }
+    if (serviceType === "local-cab") {
+      return (
+        <div className="bg-primary/10 p-4 rounded-lg border border-primary/20">
+          <h4 className="font-semibold mb-2">Local Package (8hrs/80km):</h4>
+          <ul className="text-sm space-y-1">
+            <li>• Sedan: ₹2,200–₹2,500</li>
+            <li>• SUV/MUV: ₹3,200–₹3,800</li>
+          </ul>
+        </div>
+      );
+    }
+    return null;
+  };
       return "Outstation one-way drop: Sedan ₹14–₹15/km, Premium Sedan ₹15/km, SUV/MUV/Innova ₹20–₹21/km.";
     }
     if (serviceType === "outstation-roundtrip") {

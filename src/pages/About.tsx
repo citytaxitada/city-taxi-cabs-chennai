@@ -5,11 +5,90 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Car, Users, Award, Clock } from 'lucide-react';
 
 export default function About() {
+  const schemaGraph = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": "https://cabschennai.in/about#aboutpage",
+        "url": "https://cabschennai.in/about",
+        "name": "About City Cabs Chennai",
+        "description": "Learn about City Cabs Chennai - Your trusted partner for premium outstation cab services in Chennai.",
+        "isPartOf": { "@id": "https://cabschennai.in/#website" }
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://cabschennai.in/about#localbusiness",
+        "name": "City Cabs Chennai",
+        "image": "https://cabschennai.in/logo.png",
+        "url": "https://cabschennai.in",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
+          "addressLocality": "Chennai",
+          "addressRegion": "Tamil Nadu",
+          "postalCode": "600101",
+          "addressCountry": "IN"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "13.0827",
+          "longitude": "80.2707"
+        },
+        "telephone": "+918428297982"
+      },
+      {
+        "@type": "Review",
+        "@id": "https://cabschennai.in/about#review",
+        "itemReviewed": { "@id": "https://cabschennai.in/about#localbusiness" },
+        "author": { "@type": "Person", "name": "Verified Customer" },
+        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+        "reviewBody": "Excellent service with professional drivers and well-maintained vehicles. Highly recommended for outstation trips."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cabschennai.in/about#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cabschennai.in/" },
+          { "@type": "ListItem", "position": 2, "name": "About", "item": "https://cabschennai.in/about" }
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://cabschennai.in/about#organization",
+        "name": "City Cabs Chennai",
+        "url": "https://cabschennai.in",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://cabschennai.in/logo.png"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
+          "addressLocality": "Chennai",
+          "addressRegion": "Tamil Nadu",
+          "postalCode": "600101",
+          "addressCountry": "IN"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cabschennai.in/about#webpage",
+        "url": "https://cabschennai.in/about",
+        "name": "About City Cabs Chennai",
+        "description": "Professional taxi service in Chennai with experienced drivers and well-maintained fleet."
+      }
+    ]
+  };
+
   return (
     <>
       <Helmet>
         <title>About Us - City Cabs Chennai | Premium Outstation Taxi Service</title>
         <meta name="description" content="Learn about City Cabs Chennai - Your trusted partner for premium outstation cab services in Chennai. Professional drivers, well-maintained fleet, and 24/7 customer support." />
+        <script type="application/ld+json">
+          {JSON.stringify(schemaGraph)}
+        </script>
       </Helmet>
 
       <div className="min-h-screen flex flex-col">

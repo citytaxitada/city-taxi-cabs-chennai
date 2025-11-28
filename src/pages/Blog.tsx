@@ -32,6 +32,68 @@ const Blog = () => {
     }
   ];
 
+  const schemaGraph = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Blog",
+        "@id": "https://cabschennai.in/blog#blog",
+        "url": "https://cabschennai.in/blog",
+        "name": "City Cabs Chennai Blog",
+        "description": "Travel tips, destination guides, and expert advice for journeys across Tamil Nadu",
+        "publisher": { "@id": "https://cabschennai.in/blog#organization" }
+      },
+      {
+        "@type": "BlogPosting",
+        "@id": "https://cabschennai.in/blog#post1",
+        "headline": "Top 10 Tourist Destinations Near Chennai",
+        "datePublished": "2024-01-15",
+        "author": { "@type": "Person", "name": "City Cabs Team" },
+        "publisher": { "@id": "https://cabschennai.in/blog#organization" },
+        "image": "https://images.unsplash.com/photo-1624138784614-87fd1b6528f8",
+        "description": "Explore the best tourist spots within 300 km from Chennai"
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://cabschennai.in/blog#localbusiness",
+        "name": "City Cabs Chennai",
+        "url": "https://cabschennai.in",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
+          "addressLocality": "Chennai",
+          "addressRegion": "Tamil Nadu",
+          "postalCode": "600101",
+          "addressCountry": "IN"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://cabschennai.in/blog#organization",
+        "name": "City Cabs Chennai",
+        "url": "https://cabschennai.in",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://cabschennai.in/logo.png"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cabschennai.in/blog#webpage",
+        "url": "https://cabschennai.in/blog",
+        "name": "Travel Blog - City Cabs Chennai"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cabschennai.in/blog#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cabschennai.in/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://cabschennai.in/blog" }
+        ]
+      }
+    ]
+  };
+
   return (
     <>
       <Helmet>
@@ -39,6 +101,9 @@ const Blog = () => {
         <meta name="description" content="Read our latest blog posts about travel destinations, tips for outstation trips, airport transfers, and more from City Cabs Chennai." />
         <meta name="keywords" content="chennai travel blog, outstation travel tips, chennai tourist destinations, airport transfer guide" />
         <link rel="canonical" href="https://cabschennai.in/blog" />
+        <script type="application/ld+json">
+          {JSON.stringify(schemaGraph)}
+        </script>
       </Helmet>
 
       <div className="min-h-screen bg-background">

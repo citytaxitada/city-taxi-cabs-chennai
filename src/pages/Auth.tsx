@@ -79,11 +79,41 @@ export default function Auth() {
     }
   };
 
+  const schemaGraph = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://cabschennai.in/auth#webpage",
+        "url": "https://cabschennai.in/auth",
+        "name": "Admin Login - City Cabs Chennai",
+        "description": "Admin authentication portal for City Cabs Chennai"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cabschennai.in/auth#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cabschennai.in/" },
+          { "@type": "ListItem", "position": 2, "name": "Admin Login", "item": "https://cabschennai.in/auth" }
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://cabschennai.in/auth#organization",
+        "name": "City Cabs Chennai",
+        "url": "https://cabschennai.in"
+      }
+    ]
+  };
+
   return (
     <>
       <Helmet>
         <title>Admin Login - City Cabs Chennai</title>
         <meta name="robots" content="noindex, nofollow" />
+        <script type="application/ld+json">
+          {JSON.stringify(schemaGraph)}
+        </script>
       </Helmet>
 
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 via-background to-secondary/5 px-4">
