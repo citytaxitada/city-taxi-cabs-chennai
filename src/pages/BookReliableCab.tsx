@@ -166,7 +166,9 @@ export default function BookReliableCab() {
         "itemReviewed": { "@id": "https://cabschennai.in/book-reliable-cab-in-chennai#localbusiness" },
         "author": { "@type": "Person", "name": "Verified Chennai Customer" },
         "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "reviewBody": "Excellent reliable cab service in Chennai. Professional driver, clean vehicle, punctual pickup. Highly recommend for airport transfers and outstation trips."
+        "reviewBody": "Excellent reliable cab service in Chennai. Professional driver, clean vehicle, punctual pickup. Highly recommend for airport transfers and outstation trips.",
+        "datePublished": "2024-11-15",
+        "publisher": { "@id": "https://cabschennai.in/book-reliable-cab-in-chennai#organization" }
       },
       {
         "@type": "AggregateRating",
