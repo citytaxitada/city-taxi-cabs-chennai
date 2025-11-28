@@ -82,6 +82,7 @@ const Header = () => {
               <Link
                 key={item.name}
                 to={item.href}
+                onClick={() => window.scrollTo(0, 0)}
                 className="text-sm font-medium transition-colors hover:text-primary"
               >
                 {item.name}
@@ -127,7 +128,10 @@ const Header = () => {
                 <Link
                   to="/auth"
                   className="text-lg font-medium transition-colors hover:text-primary flex items-center gap-2"
-                  onClick={() => setIsSheetOpen(false)}
+                  onClick={() => {
+                    setIsSheetOpen(false);
+                    window.scrollTo(0, 0);
+                  }}
                 >
                   <LogIn className="h-4 w-4" />
                   Admin Login
@@ -146,7 +150,10 @@ const Header = () => {
                       key={item.name}
                       to={item.href}
                       className="text-lg font-medium transition-colors hover:text-primary"
-                      onClick={() => setIsSheetOpen(false)}
+                      onClick={() => {
+                        setIsSheetOpen(false);
+                        window.scrollTo(0, 0);
+                      }}
                     >
                       {item.name}
                     </Link>

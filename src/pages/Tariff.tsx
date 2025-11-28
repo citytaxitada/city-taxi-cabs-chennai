@@ -38,7 +38,7 @@ const Tariff = () => {
                 City Cab Outstation <span className="text-primary">Tariff</span>
               </h1>
             </Link>
-            <p className="text-center text-lg text-muted-foreground max-w-3xl mx-auto" style={{ textAlign: 'justify' }}>
+            <p className="text-center text-lg text-muted-foreground max-w-3xl mx-auto text-justify">
               Welcome to City Cab Outstation Chennai's comprehensive tariff page. We offer transparent, competitive pricing for all types of cab services including airport transfers, local Chennai packages, outstation one-way drops, round trip services, tour packages, and pilgrim packages. Our rates are designed to provide maximum value while maintaining premium service quality.
             </p>
           </div>
@@ -81,7 +81,7 @@ const Tariff = () => {
           {/* Local Chennai */}
           <Card className="mb-8">
             <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
-              <CardTitle className="flex items-center gap-2">
+              <CardTitle className="flex items-center gap-2 text-center md:text-left">
                 <Clock className="h-6 w-6 text-primary" />
                 Local Chennai (8 Hours / 80 Km)
               </CardTitle>
@@ -97,7 +97,7 @@ const Tariff = () => {
                   <p className="text-2xl font-bold">₹3,200 - ₹3,800</p>
                 </div>
               </div>
-              <p className="text-muted-foreground" style={{ textAlign: 'justify' }}>
+              <p className="text-muted-foreground text-justify">
                 The local Chennai package is perfect for a full day of city use spanning 8 hours and covering up to 80 kilometers. This package is ideal for attending multiple business meetings across the city, running errands at various locations, shopping trips to different malls and markets, or comprehensive Chennai city sightseeing covering temples, beaches, museums, and historical monuments. The driver will be at your disposal for the entire duration, allowing you to plan your itinerary flexibly. Multiple stops are included within the package limits, and our experienced drivers can also suggest popular local attractions if you're new to Chennai.
               </p>
               <p className="text-sm text-muted-foreground mt-2 italic">
@@ -129,7 +129,7 @@ const Tariff = () => {
                   <p className="text-2xl font-bold">₹20 - ₹21/km</p>
                 </div>
               </div>
-              <p className="text-muted-foreground" style={{ textAlign: 'justify' }}>
+              <p className="text-muted-foreground text-justify">
                 Our outstation one-way drop service is the most economical option for intercity travel when you don't need a return journey. Pay only for the distance you travel from Chennai to your destination city without any mandatory return charges. This service is best suited for one-way relocations, single-direction business trips, students traveling to educational institutions, or tourists continuing their journey to another city. The fare is calculated per kilometer with minimum kilometer charges based on the specific route. Driver bata (daily allowance), toll charges, state permit fees, and parking charges are additional and will be calculated based on actual expenses incurred during the journey.
               </p>
               <p className="text-sm text-muted-foreground mt-2 italic">
@@ -157,10 +157,10 @@ const Tariff = () => {
                   <p className="text-2xl font-bold">₹17/km</p>
                 </div>
               </div>
-              <p className="text-muted-foreground mb-2" style={{ textAlign: 'justify' }}>
+              <p className="text-muted-foreground mb-2 text-justify">
                 <strong>Minimum: 250 km per day</strong>
               </p>
-              <p className="text-muted-foreground" style={{ textAlign: 'justify' }}>
+              <p className="text-muted-foreground text-justify">
                 The outstation round trip service is perfect for families and business travelers who want to use the same cab for both onward and return journeys. This package offers better value compared to one-way trips when you need return transportation. Ideal for 2-day or 3-day family vacation trips, weekend getaways, business visits with return on the same day or next day, and multi-city tours covering several destinations before returning to Chennai. The same driver stays with you throughout the trip, providing consistency and building familiarity. The minimum billing is 250 kilometers per day, which typically covers most round trip scenarios. Driver bata (overnight stay and food allowance) is included for multi-day trips. Additional charges apply for toll, parking, and interstate permits.
               </p>
               <p className="text-sm text-muted-foreground mt-2 italic">
@@ -178,7 +178,7 @@ const Tariff = () => {
               </CardTitle>
             </CardHeader>
             <CardContent className="p-6">
-              <p className="text-muted-foreground mb-4" style={{ textAlign: 'justify' }}>
+              <p className="text-muted-foreground mb-4 text-justify">
                 We offer specialized tour packages to popular tourist destinations around Chennai and Tamil Nadu. Our tour packages are designed to cover the most scenic and culturally rich locations, providing you with a comprehensive travel experience. Popular destinations include:
               </p>
               <div className="grid md:grid-cols-2 gap-4 mb-4">
@@ -211,7 +211,7 @@ const Tariff = () => {
                   </li>
                 </ul>
               </div>
-              <p className="text-muted-foreground" style={{ textAlign: 'justify' }}>
+              <p className="text-muted-foreground text-justify">
                 Tour packages can be customized based on your preferences and can be charged either on a per-kilometer basis or as a fixed package rate depending on the itinerary. These packages are perfect for family outings, group tours, school or college educational trips, and photography enthusiasts. Our drivers are familiar with the routes and can guide you to the best viewpoints, local eateries, and hidden gems at each destination.
               </p>
               <p className="text-sm text-muted-foreground mt-2 italic">
@@ -229,7 +229,7 @@ const Tariff = () => {
               </CardTitle>
             </CardHeader>
             <CardContent className="p-6">
-              <p className="text-muted-foreground mb-4" style={{ textAlign: 'justify' }}>
+              <p className="text-muted-foreground mb-4 text-justify">
                 City Cab Outstation offers dedicated pilgrim packages to major religious destinations across South India. We understand the spiritual significance of these journeys and ensure comfortable, respectful, and punctual service. Our pilgrim packages include visits to:
               </p>
               <div className="grid md:grid-cols-2 gap-4 mb-4">
@@ -262,7 +262,7 @@ const Tariff = () => {
                   </li>
                 </ul>
               </div>
-              <p className="text-muted-foreground mb-4" style={{ textAlign: 'justify' }}>
+              <p className="text-muted-foreground mb-4 text-justify">
                 Our pilgrim packages are designed keeping in mind the needs of devotees, including early morning departures for temple visits, waiting time at temples, and accommodation of multiple family members or groups. We offer spacious vehicles suitable for elderly passengers and ensure respectful, patient service throughout the journey. Packages can be customized for single-day, two-day, or multi-day pilgrim tours covering multiple temples.
               </p>
               <div className="bg-primary/10 p-4 rounded-lg">
@@ -289,35 +289,35 @@ const Tariff = () => {
           {/* Important Notes */}
           <Card className="mb-8 border-primary/30">
             <CardHeader className="bg-gradient-to-r from-primary/10 to-secondary/10">
-              <CardTitle className="text-primary">Important Terms & Conditions</CardTitle>
+              <CardTitle className="text-primary text-center md:text-left">Important Terms & Conditions</CardTitle>
             </CardHeader>
             <CardContent className="p-6">
               <ul className="space-y-3 text-muted-foreground">
-                <li className="flex items-start gap-2" style={{ textAlign: 'justify' }}>
+                <li className="flex items-start gap-2 text-justify">
                   <IndianRupee className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
                   <span>All fares mentioned are base rates. Additional charges apply for toll gates, parking fees, interstate permit charges, and hill station entry fees wherever applicable.</span>
                 </li>
-                <li className="flex items-start gap-2" style={{ textAlign: 'justify' }}>
+                <li className="flex items-start gap-2 text-justify">
                   <IndianRupee className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
                   <span>Driver bata (daily allowance) is charged at ₹400-500 per day for outstation trips. If travelled 500km in same day ₹600 flat.</span>
                 </li>
-                <li className="flex items-start gap-2" style={{ textAlign: 'justify' }}>
+                <li className="flex items-start gap-2 text-justify">
                   <IndianRupee className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
                   <span>For one-way trips, minimum 140 kilometer charges may apply based on the destination to cover return fuel costs.</span>
                 </li>
-                <li className="flex items-start gap-2" style={{ textAlign: 'justify' }}>
+                <li className="flex items-start gap-2 text-justify">
                   <IndianRupee className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
                   <span>GST (Goods and Services Tax) is applicable as per government regulations and will be added to the final billing amount.</span>
                 </li>
-                <li className="flex items-start gap-2" style={{ textAlign: 'justify' }}>
+                <li className="flex items-start gap-2 text-justify">
                   <IndianRupee className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
                   <span>Night surcharge (10-20%) may apply for bookings between 10 PM to 6 AM depending on the service type.</span>
                 </li>
-                <li className="flex items-start gap-2" style={{ textAlign: 'justify' }}>
+                <li className="flex items-start gap-2 text-justify">
                   <IndianRupee className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
                   <span>We accept multiple payment methods including cash, UPI, credit/debit/international/AMEX cards, and all major digital wallets for your convenience. Payment gateway charges 3.5% applicable for card payments.</span>
                 </li>
-                <li className="flex items-start gap-2" style={{ textAlign: 'justify' }}>
+                <li className="flex items-start gap-2 text-justify">
                   <IndianRupee className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
                   <span>For accurate quotations tailored to your specific requirements, please contact our customer service team with your journey details.</span>
                 </li>
@@ -330,7 +330,7 @@ const Tariff = () => {
             <h2 className="text-2xl md:text-3xl font-bold">
               Ready to Book Your Cab?
             </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto" style={{ textAlign: 'justify' }}>
+            <p className="text-muted-foreground max-w-2xl mx-auto text-justify">
               Get in touch with us for personalized quotes and immediate booking confirmation. Our customer service team is available 24/7 to assist you with all your transportation needs.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">

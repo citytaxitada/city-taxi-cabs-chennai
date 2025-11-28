@@ -114,9 +114,9 @@ const Blog = () => {
             <h1 className="text-4xl md:text-5xl font-bold text-center mb-4 text-primary">
               Travel Blog
             </h1>
-            <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-              Discover travel tips, destination guides, and expert advice for your journeys across Tamil Nadu
-            </p>
+              <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto text-justify">
+                Discover travel tips, destination guides, and expert advice for your journeys across Tamil Nadu
+              </p>
 
             <div className="space-y-8">
               {blogPosts.map((post) => (
@@ -149,10 +149,10 @@ const Blog = () => {
                           </span>
                         </div>
                       </CardHeader>
-                      <CardContent>
-                        <p className="text-muted-foreground mb-4">
-                          {post.excerpt}
-                        </p>
+                        <CardContent>
+                          <p className="text-muted-foreground mb-4 text-justify">
+                            {post.excerpt}
+                          </p>
                         <button className="text-primary hover:text-secondary font-medium transition-colors">
                           Read More →
                         </button>
