@@ -192,13 +192,6 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, servi
     }
     return null;
   };
-      return "Outstation one-way drop: Sedan ₹14–₹15/km, Premium Sedan ₹15/km, SUV/MUV/Innova ₹20–₹21/km.";
-    }
-    if (serviceType === "outstation-roundtrip") {
-      return "Outstation round trip: Sedan ₹13/km, SUV/MUV ₹17/km (minimum 250 km per day).";
-    }
-    return "";
-  };
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
@@ -210,11 +203,9 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, servi
           <p className="text-center text-muted-foreground">
             Distance: {distance.toFixed(1)} km • Service: {getServiceLabel()}
           </p>
-          {getTariffSummary() && (
-            <p className="mt-2 text-xs text-muted-foreground text-center">
-              {getTariffSummary()} For complete details, please refer to the Tariff page.
-            </p>
-          )}
+          <div className="mt-3">
+            {getTariffSummary()}
+          </div>
         </DialogHeader>
 
         {loading ? (
