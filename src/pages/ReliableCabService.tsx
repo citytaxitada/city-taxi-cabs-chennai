@@ -98,60 +98,6 @@ export default function ReliableCabService() {
         "aggregateRating": { "@id": "https://cabschennai.in/reliable-cab-booking-service#rating" }
       },
       {
-        "@type": "FAQPage",
-        "@id": "https://cabschennai.in/reliable-cab-booking-service#faqpage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What makes City Cabs Chennai a reliable cab service?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "City Cabs Chennai is reliable due to our verified drivers, well-maintained vehicles, GPS tracking, 24/7 availability, transparent pricing, and on-time service. We have served over 10,000 satisfied customers with a 4.8 star rating."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Are your drivers verified and trained?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, all our drivers undergo thorough background verification, police clearance, and professional training. They are experienced, courteous, and familiar with routes across Tamil Nadu for safe and comfortable journeys."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do you ensure vehicle reliability and safety?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Our vehicles undergo regular maintenance checks, safety inspections, and thorough cleaning. All cabs are equipped with GPS tracking, first-aid kits, and emergency contact systems for your safety."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do you provide service during late night and early morning hours?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, City Cabs Chennai operates 24/7 including late night and early morning hours. We are available for airport transfers, emergency trips, and outstation travel at any time of day or night."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is your cancellation and refund policy?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Free cancellation is allowed up to 2 hours before pickup for outstation trips and 30 minutes for local/airport transfers. Full refund is provided for cancellations within the free cancellation window."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How can I track my booked cab?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Once your booking is confirmed, you will receive driver details including name, photo, vehicle number, and phone number. You can also call our support team anytime for real-time location updates."
-            }
-          }
-        ]
-      },
-      {
         "@type": "BreadcrumbList",
         "@id": "https://cabschennai.in/reliable-cab-booking-service#breadcrumb",
         "itemListElement": [

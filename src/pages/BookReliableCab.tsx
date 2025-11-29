@@ -99,60 +99,6 @@ export default function BookReliableCab() {
         "aggregateRating": { "@id": "https://cabschennai.in/book-reliable-cab-in-chennai#rating" }
       },
       {
-        "@type": "FAQPage",
-        "@id": "https://cabschennai.in/book-reliable-cab-in-chennai#faqpage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How can I book a reliable cab in Chennai?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "You can book a cab with City Cabs Chennai by calling +91 8428297982, sending a WhatsApp message, or emailing booking@cabschennai.in. We offer instant booking confirmation and 24/7 availability."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What types of cabs are available for booking in Chennai?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "We offer sedans (Hyundai Aura), SUVs (Toyota Innova Crysta), and maxi cabs (Tempo Traveller) to accommodate different group sizes and travel needs in Chennai."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Are Chennai airport transfers available 24/7?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, City Cabs Chennai provides 24/7 airport transfer service from Chennai International Airport with flight tracking, meet & greet service, and on-time pickups."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is the rate for outstation cabs from Chennai?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Outstation one-way rates start from ₹14/km for sedan and ₹20/km for SUV. Round trip rates are ₹13/km for sedan and ₹17/km for SUV with 250km minimum per day."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is advance booking required for Chennai cab service?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "While advance booking is recommended for outstation trips and airport transfers, City Cabs Chennai also accepts last-minute bookings based on vehicle availability."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What payment methods are accepted?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "We accept cash, UPI payments, bank transfers, and all major digital payment methods. Payment can be made before or after the trip based on your preference."
-            }
-          }
-        ]
-      },
-      {
         "@type": "BreadcrumbList",
         "@id": "https://cabschennai.in/book-reliable-cab-in-chennai#breadcrumb",
         "itemListElement": [

@@ -101,52 +101,6 @@ const Index = () => {
         ]
       },
       {
-        "@type": "FAQPage",
-        "@id": "https://cabschennai.in/#faqpage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What is the cost for Chennai outstation cab?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "One-way outstation cabs start from ₹14/km for sedan and ₹20/km for SUV. Round trip rates are ₹13/km for sedan and ₹17/km for SUV with 250km minimum per day."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is airport transfer available 24/7?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, City Cabs Chennai provides 24/7 airport transfer service from Chennai International Airport with flight tracking and meet & greet service."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I book a cab with City Cabs Chennai?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "You can book a cab by calling +91 8428297982, sending a WhatsApp message to the same number, or emailing booking@cabschennai.in. We provide instant booking confirmation."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What types of vehicles are available?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "We offer sedans (4+1 passengers, Hyundai Aura), SUVs (6+1 passengers, Toyota Innova Crysta), and maxi cabs (12+1 passengers, Tempo Traveller) for different group sizes."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is included in the cab fare?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The fare includes driver charges, fuel costs, and taxes. Toll charges and parking fees are extra. No hidden charges—transparent pricing for all services."
-            }
-          }
-        ]
-      },
-      {
         "@type": "GeoCoordinates",
         "@id": "https://cabschennai.in/#geocoordinates",
         "latitude": "13.0827",
