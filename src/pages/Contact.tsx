@@ -132,52 +132,6 @@ export default function Contact() {
                 "longitude": "80.2707"
               },
               {
-                "@type": "FAQPage",
-                "@id": "https://cabschennai.in/contact#faqpage",
-                "mainEntity": [
-                  {
-                    "@type": "Question",
-                    "name": "What is the phone number to contact City Cabs Chennai?",
-                    "acceptedAnswer": {
-                      "@type": "Answer",
-                      "text": "You can reach City Cabs Chennai at +91 8428297982. We are available 24/7 for bookings and customer support."
-                    }
-                  },
-                  {
-                    "@type": "Question",
-                    "name": "What is the email address for booking?",
-                    "acceptedAnswer": {
-                      "@type": "Answer",
-                      "text": "Email us at booking@cabschennai.in for reservations and inquiries. We typically respond within 24 hours."
-                    }
-                  },
-                  {
-                    "@type": "Question",
-                    "name": "Where is City Cabs Chennai located?",
-                    "acceptedAnswer": {
-                      "@type": "Answer",
-                      "text": "We are located at #W 303, 20th St, C-Sector, Anna Nagar West Extension, Chennai, Tamil Nadu 600101, India. Conveniently near Chennai International Airport."
-                    }
-                  },
-                  {
-                    "@type": "Question",
-                    "name": "What are the office hours?",
-                    "acceptedAnswer": {
-                      "@type": "Answer",
-                      "text": "Our office is open Monday to Sunday from 09:00 to 21:00. However, our 24/7 booking service is always available for your convenience."
-                    }
-                  },
-                  {
-                    "@type": "Question",
-                    "name": "How can I get immediate assistance?",
-                    "acceptedAnswer": {
-                      "@type": "Answer",
-                      "text": "For immediate assistance, call +91 8428297982 or send a WhatsApp message. Our response time is typically within 5 minutes."
-                    }
-                  }
-                ]
-              },
-              {
                 "@type": "BreadcrumbList",
                 "@id": "https://cabschennai.in/contact#breadcrumb",
                 "itemListElement": [

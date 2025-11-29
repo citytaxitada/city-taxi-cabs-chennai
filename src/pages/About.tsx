@@ -35,52 +35,6 @@ export default function About() {
         "aggregateRating": { "@id": "https://cabschennai.in/about#rating" }
       },
       {
-        "@type": "FAQPage",
-        "@id": "https://cabschennai.in/about#faqpage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How long has City Cabs Chennai been in service?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "City Cabs Chennai has been serving customers for years, growing to become one of Chennai's most trusted names in outstation travel with thousands of satisfied customers."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What makes City Cabs Chennai different from other taxi services?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "We stand out with our professional drivers, well-maintained vehicles, transparent pricing, 24/7 customer support, and commitment to safety and customer satisfaction."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Are City Cabs Chennai drivers verified?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, all our drivers are thoroughly verified, trained, and experienced. We prioritize your safety and comfort with professional, courteous drivers."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is the company's mission?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Our mission is to provide safe, reliable, and comfortable transportation services that exceed customer expectations through professional service and modern vehicles."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do you serve corporate clients?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, we serve both families and corporate clients with dedicated service, reliable transportation solutions, and flexible booking options for business travel needs."
-            }
-          }
-        ]
-      },
-      {
         "@type": "Review",
         "@id": "https://cabschennai.in/about#review",
         "itemReviewed": { "@id": "https://cabschennai.in/about#localbusiness" },
