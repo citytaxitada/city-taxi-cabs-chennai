@@ -18,77 +18,85 @@ const CancellationPolicy = () => {
       {
         "@type": "WebPage",
         "@id": "https://cabschennai.in/cancellation-policy",
-        "url": "https://cabschennai.in/cancellation-policy",
-        "name": "Cancellation Policy - City Cabs Chennai",
-        "description": "Cancellation Policy for City Cabs Chennai bookings. Learn about our cancellation terms and charges.",
-        "inLanguage": "en-IN",
-        "isPartOf": {
+        url: "https://cabschennai.in/cancellation-policy",
+        name: "Cancellation Policy - City Cabs Chennai",
+        description:
+          "Cancellation Policy for City Cabs Chennai bookings. Learn about our cancellation terms and charges.",
+        inLanguage: "en-IN",
+        isPartOf: {
           "@type": "WebSite",
           "@id": "https://cabschennai.in",
-          "name": "City Cabs Chennai",
-          "url": "https://cabschennai.in"
+          name: "City Cabs Chennai",
+          url: "https://cabschennai.in",
         },
-        "breadcrumb": {
+        breadcrumb: {
           "@type": "BreadcrumbList",
-          "itemListElement": [
+          itemListElement: [
             {
               "@type": "ListItem",
-              "position": 1,
-              "name": "Home",
-              "item": "https://cabschennai.in"
+              position: 1,
+              name: "Home",
+              item: "https://cabschennai.in",
             },
             {
               "@type": "ListItem",
-              "position": 2,
-              "name": "Cancellation Policy"
-            }
-          ]
+              position: 2,
+              name: "Cancellation Policy",
+            },
+          ],
         },
-        "publisher": {
+        publisher: {
           "@type": "Organization",
           "@id": "https://cabschennai.in/#organization",
-          "name": "City Cabs Chennai",
-          "url": "https://cabschennai.in",
-          "logo": {
+          name: "City Cabs Chennai",
+          url: "https://cabschennai.in",
+          logo: {
             "@type": "ImageObject",
-            "url": "https://cabschennai.in/city-cabs-logo.webp"
+            url: "https://cabschennai.in/city-cabs-logo.webp",
           },
-          "contactPoint": {
+          contactPoint: {
             "@type": "ContactPoint",
-            "telephone": "+91-8428297982",
-            "contactType": "Customer Service",
-            "email": "booking@cabschennai.in",
-            "availableLanguage": ["en", "ta"]
-          }
-        }
-      }
-    ]
+            telephone: "+91-8428297982",
+            contactType: "Customer Service",
+            email: "booking@cabschennai.in",
+            availableLanguage: ["en", "ta"],
+          },
+        },
+      },
+    ],
   };
 
   return (
     <>
       <Helmet>
         <title>Cancellation Policy - City Cabs Chennai</title>
-        <meta name="description" content="Cancellation Policy for City Cabs Chennai bookings. Learn about our cancellation terms and charges." />
+        <meta
+          name="description"
+          content="Cancellation Policy for City Cabs Chennai bookings. Learn about our cancellation terms and charges."
+        />
         <meta name="keywords" content="cancellation policy, refund, City Cabs Chennai, booking cancellation" />
         <link rel="canonical" href="https://cabschennai.in/cancellation-policy" />
-        
+
         {/* Open Graph */}
         <meta property="og:type" content="website" />
         <meta property="og:title" content="Cancellation Policy - City Cabs Chennai" />
-        <meta property="og:description" content="Cancellation Policy for City Cabs Chennai bookings. Learn about our cancellation terms and charges." />
+        <meta
+          property="og:description"
+          content="Cancellation Policy for City Cabs Chennai bookings. Learn about our cancellation terms and charges."
+        />
         <meta property="og:url" content="https://cabschennai.in/cancellation-policy" />
         <meta property="og:site_name" content="City Cabs Chennai" />
-        
+
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:title" content="Cancellation Policy - City Cabs Chennai" />
-        <meta name="twitter:description" content="Cancellation Policy for City Cabs Chennai bookings. Learn about our cancellation terms and charges." />
-        
+        <meta
+          name="twitter:description"
+          content="Cancellation Policy for City Cabs Chennai bookings. Learn about our cancellation terms and charges."
+        />
+
         {/* Structured Data */}
-        <script type="application/ld+json">
-          {JSON.stringify(structuredData)}
-        </script>
+        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
       </Helmet>
       <div className="min-h-screen flex flex-col">
         <Header />
@@ -107,9 +115,9 @@ const CancellationPolicy = () => {
                 </BreadcrumbItem>
               </BreadcrumbList>
             </Breadcrumb>
-            
+
             <h1 className="text-4xl font-bold text-foreground mb-8">Cancellation Policy</h1>
-            
+
             <article className="prose prose-lg max-w-none text-foreground/90 space-y-6">
               <section>
                 <h2 className="text-2xl font-semibold text-foreground mb-4">Free Cancellation</h2>
@@ -119,28 +127,46 @@ const CancellationPolicy = () => {
               <section>
                 <h2 className="text-2xl font-semibold text-foreground mb-4">Cancellation Charges</h2>
                 <ul className="list-disc pl-6 space-y-2">
-                  <li><strong>12-24 hours before pickup:</strong> 25% of the total fare</li>
-                  <li><strong>6-12 hours before pickup:</strong> 0% of the total fare</li>
-                  <li><strong>Less than 6 hours before pickup:</strong> 10% of the total fare</li>
-                  <li><strong>No-show:</strong> 25% of the total fare</li>
+                  <li>
+                    <strong>12-24 hours before pickup:</strong> 0% of the total fare
+                  </li>
+                  <li>
+                    <strong>6-12 hours before pickup:</strong> 0% of the total fare
+                  </li>
+                  <li>
+                    <strong>Less than 6 hours before pickup:</strong> 10% of the total fare
+                  </li>
+                  <li>
+                    <strong>No-show:</strong> 25% of the total fare
+                  </li>
                 </ul>
               </section>
 
               <section>
                 <h2 className="text-2xl font-semibold text-foreground mb-4">How to Cancel</h2>
                 <p>To cancel your booking, please contact us immediately at:</p>
-                <p>Phone: +91 8428297982<br/>Email: booking@cabschennai.in</p>
+                <p>
+                  Phone: +91 8428297982
+                  <br />
+                  Email: booking@cabschennai.in
+                </p>
                 <p>Please provide your booking reference number when cancelling.</p>
               </section>
 
               <section>
                 <h2 className="text-2xl font-semibold text-foreground mb-4">Driver Cancellation</h2>
-                <p>If we cancel your booking due to unavailability of vehicles or any other reason from our side, you will receive a full refund within 5-7 business days.</p>
+                <p>
+                  If we cancel your booking due to unavailability of vehicles or any other reason from our side, you
+                  will receive a full refund within 5-7 business days.
+                </p>
               </section>
 
               <section>
                 <h2 className="text-2xl font-semibold text-foreground mb-4">Force Majeure</h2>
-                <p>In case of circumstances beyond our control (natural disasters, strikes, etc.), both parties may cancel without penalty.</p>
+                <p>
+                  In case of circumstances beyond our control (natural disasters, strikes, etc.), both parties may
+                  cancel without penalty.
+                </p>
               </section>
             </article>
           </div>
