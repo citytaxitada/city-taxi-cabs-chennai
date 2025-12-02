@@ -1,21 +1,138 @@
 import { Helmet } from "react-helmet";
+import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
 
 const BestPractices = () => {
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://cabschennai.in/best-practices",
+        "url": "https://cabschennai.in/best-practices",
+        "name": "Best Practices - Cab Booking | City Cabs Chennai",
+        "description": "Best practices for booking and using cab services with City Cabs Chennai. Tips for a smooth and safe journey.",
+        "inLanguage": "en-IN",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://cabschennai.in",
+          "name": "City Cabs Chennai",
+          "url": "https://cabschennai.in"
+        },
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://cabschennai.in"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Best Practices"
+            }
+          ]
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://cabschennai.in/#organization",
+          "name": "City Cabs Chennai",
+          "url": "https://cabschennai.in",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://cabschennai.in/city-cabs-logo.webp"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+91-8428297982",
+            "contactType": "Customer Service",
+            "email": "booking@cabschennai.in",
+            "availableLanguage": ["en", "ta"]
+          }
+        }
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Book a Cab Safely with City Cabs Chennai",
+        "description": "Step-by-step guide to booking and using cab services safely",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "Plan Ahead",
+            "text": "Book at least 24 hours in advance for outstation trips and provide accurate pickup/drop-off locations"
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Verify Driver",
+            "text": "Check driver name and vehicle number before boarding"
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Safety First",
+            "text": "Share trip details with family, wear seat belts, and report any issues immediately"
+          }
+        ]
+      }
+    ]
+  };
+
   return (
     <>
       <Helmet>
         <title>Best Practices - Cab Booking | City Cabs Chennai</title>
         <meta name="description" content="Best practices for booking and using cab services with City Cabs Chennai. Tips for a smooth and safe journey." />
+        <meta name="keywords" content="cab booking tips, best practices, safety tips, City Cabs Chennai, travel guide, booking guide" />
+        <link rel="canonical" href="https://cabschennai.in/best-practices" />
+        
+        {/* Open Graph */}
+        <meta property="og:type" content="article" />
+        <meta property="og:title" content="Best Practices - Cab Booking | City Cabs Chennai" />
+        <meta property="og:description" content="Best practices for booking and using cab services with City Cabs Chennai. Tips for a smooth and safe journey." />
+        <meta property="og:url" content="https://cabschennai.in/best-practices" />
+        <meta property="og:site_name" content="City Cabs Chennai" />
+        
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Best Practices - Cab Booking | City Cabs Chennai" />
+        <meta name="twitter:description" content="Best practices for booking and using cab services with City Cabs Chennai. Tips for a smooth and safe journey." />
+        
+        {/* Structured Data */}
+        <script type="application/ld+json">
+          {JSON.stringify(structuredData)}
+        </script>
       </Helmet>
       <div className="min-h-screen flex flex-col">
         <Header />
         <main className="flex-grow bg-background">
-          <div className="container mx-auto px-4 py-16">
+          <div className="container mx-auto px-4 py-8">
+            <Breadcrumb className="mb-6">
+              <BreadcrumbList>
+                <BreadcrumbItem>
+                  <BreadcrumbLink asChild>
+                    <Link to="/">Home</Link>
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbPage>Best Practices</BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
+            
             <h1 className="text-4xl font-bold text-foreground mb-8">Best Practices - Cab Booking</h1>
             
-            <div className="prose prose-lg max-w-none text-foreground/90 space-y-6">
+            <article className="prose prose-lg max-w-none text-foreground/90 space-y-6">
               <section>
                 <h2 className="text-2xl font-semibold text-foreground mb-4">Before Booking</h2>
                 <ul className="list-disc pl-6 space-y-2">
@@ -97,7 +214,7 @@ const BestPractices = () => {
                 <p>For any assistance during your journey, contact us:</p>
                 <p>24/7 Helpline: +91 8428297982<br/>Email: booking@cabschennai.in</p>
               </section>
-            </div>
+            </article>
           </div>
         </main>
         <Footer />

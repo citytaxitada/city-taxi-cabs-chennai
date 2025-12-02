@@ -1,21 +1,116 @@
 import { Helmet } from "react-helmet";
+import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
 
 const CancellationPolicy = () => {
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://cabschennai.in/cancellation-policy",
+        "url": "https://cabschennai.in/cancellation-policy",
+        "name": "Cancellation Policy - City Cabs Chennai",
+        "description": "Cancellation Policy for City Cabs Chennai bookings. Learn about our cancellation terms and charges.",
+        "inLanguage": "en-IN",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://cabschennai.in",
+          "name": "City Cabs Chennai",
+          "url": "https://cabschennai.in"
+        },
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://cabschennai.in"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Cancellation Policy"
+            }
+          ]
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://cabschennai.in/#organization",
+          "name": "City Cabs Chennai",
+          "url": "https://cabschennai.in",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://cabschennai.in/city-cabs-logo.webp"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+91-8428297982",
+            "contactType": "Customer Service",
+            "email": "booking@cabschennai.in",
+            "availableLanguage": ["en", "ta"]
+          }
+        }
+      }
+    ]
+  };
+
   return (
     <>
       <Helmet>
         <title>Cancellation Policy - City Cabs Chennai</title>
         <meta name="description" content="Cancellation Policy for City Cabs Chennai bookings. Learn about our cancellation terms and charges." />
+        <meta name="keywords" content="cancellation policy, refund, City Cabs Chennai, booking cancellation" />
+        <link rel="canonical" href="https://cabschennai.in/cancellation-policy" />
+        
+        {/* Open Graph */}
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Cancellation Policy - City Cabs Chennai" />
+        <meta property="og:description" content="Cancellation Policy for City Cabs Chennai bookings. Learn about our cancellation terms and charges." />
+        <meta property="og:url" content="https://cabschennai.in/cancellation-policy" />
+        <meta property="og:site_name" content="City Cabs Chennai" />
+        
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="Cancellation Policy - City Cabs Chennai" />
+        <meta name="twitter:description" content="Cancellation Policy for City Cabs Chennai bookings. Learn about our cancellation terms and charges." />
+        
+        {/* Structured Data */}
+        <script type="application/ld+json">
+          {JSON.stringify(structuredData)}
+        </script>
       </Helmet>
       <div className="min-h-screen flex flex-col">
         <Header />
         <main className="flex-grow bg-background">
-          <div className="container mx-auto px-4 py-16">
+          <div className="container mx-auto px-4 py-8">
+            <Breadcrumb className="mb-6">
+              <BreadcrumbList>
+                <BreadcrumbItem>
+                  <BreadcrumbLink asChild>
+                    <Link to="/">Home</Link>
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbPage>Cancellation Policy</BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
+            
             <h1 className="text-4xl font-bold text-foreground mb-8">Cancellation Policy</h1>
             
-            <div className="prose prose-lg max-w-none text-foreground/90 space-y-6">
+            <article className="prose prose-lg max-w-none text-foreground/90 space-y-6">
               <section>
                 <h2 className="text-2xl font-semibold text-foreground mb-4">Free Cancellation</h2>
                 <p>Bookings can be cancelled free of charge up to 24 hours before the scheduled pickup time.</p>
@@ -25,9 +120,9 @@ const CancellationPolicy = () => {
                 <h2 className="text-2xl font-semibold text-foreground mb-4">Cancellation Charges</h2>
                 <ul className="list-disc pl-6 space-y-2">
                   <li><strong>12-24 hours before pickup:</strong> 25% of the total fare</li>
-                  <li><strong>6-12 hours before pickup:</strong> 50% of the total fare</li>
-                  <li><strong>Less than 6 hours before pickup:</strong> 75% of the total fare</li>
-                  <li><strong>No-show:</strong> 100% of the total fare</li>
+                  <li><strong>6-12 hours before pickup:</strong> 0% of the total fare</li>
+                  <li><strong>Less than 6 hours before pickup:</strong> 10% of the total fare</li>
+                  <li><strong>No-show:</strong> 25% of the total fare</li>
                 </ul>
               </section>
 
@@ -47,7 +142,7 @@ const CancellationPolicy = () => {
                 <h2 className="text-2xl font-semibold text-foreground mb-4">Force Majeure</h2>
                 <p>In case of circumstances beyond our control (natural disasters, strikes, etc.), both parties may cancel without penalty.</p>
               </section>
-            </div>
+            </article>
           </div>
         </main>
         <Footer />
