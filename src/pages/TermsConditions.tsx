@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SocialShare from "@/components/SocialShare";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -61,6 +62,43 @@ const TermsConditions = () => {
             "availableLanguage": ["en", "ta"]
           }
         }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What payment methods do you accept?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We accept cash, card, and UPI payments. Card/UPI payments include a 3.5% gateway fee. Advance payment may be required for long-distance trips."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are my responsibilities as a customer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Customers must provide accurate pickup details, be punctual, treat drivers respectfully, follow safety regulations, and report issues immediately. No smoking or alcohol consumption in vehicles."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is your baggage policy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Standard baggage allowance is included in the fare. Excess baggage may incur additional charges. We are not responsible for damage unless proven to be due to our negligence."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which law governs these terms?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "These terms are governed by the laws of India. Any disputes will be subject to the exclusive jurisdiction of courts in Chennai, Tamil Nadu."
+            }
+          }
+        ]
       }
     ]
   };
@@ -110,14 +148,24 @@ const TermsConditions = () => {
             
             <h1 className="text-4xl font-bold text-foreground mb-8">Terms & Conditions</h1>
             
+            <SocialShare 
+              url="https://cabschennai.in/terms-conditions"
+              title="Terms & Conditions - City Cabs Chennai"
+              description="Read our terms and conditions for using City Cabs Chennai services."
+            />
+            
             <article className="prose prose-lg max-w-none text-foreground/90 space-y-6">
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">Acceptance of Terms</h2>
+                <h2 id="acceptance-of-terms" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#acceptance-of-terms" className="no-underline hover:underline">Acceptance of Terms</a>
+                </h2>
                 <p>By booking a cab through City Cabs Chennai, you agree to be bound by these Terms and Conditions. Please read them carefully before making a reservation.</p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">Booking and Payment</h2>
+                <h2 id="booking-and-payment" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#booking-and-payment" className="no-underline hover:underline">Booking and Payment</a>
+                </h2>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>All bookings are subject to availability</li>
                   <li>Payment can be made via cash, card, or UPI</li>
@@ -128,7 +176,9 @@ const TermsConditions = () => {
               </section>
 
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">Customer Responsibilities</h2>
+                <h2 id="customer-responsibilities" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#customer-responsibilities" className="no-underline hover:underline">Customer Responsibilities</a>
+                </h2>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>Provide accurate pickup and drop-off details</li>
                   <li>Be ready at the pickup location at scheduled time</li>
@@ -140,7 +190,9 @@ const TermsConditions = () => {
               </section>
 
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">Liability and Insurance</h2>
+                <h2 id="liability-and-insurance" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#liability-and-insurance" className="no-underline hover:underline">Liability and Insurance</a>
+                </h2>
                 <p>All vehicles are insured as per Indian motor vehicle laws. City Cabs Chennai is not liable for:</p>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>Personal belongings left in vehicles</li>
@@ -150,22 +202,30 @@ const TermsConditions = () => {
               </section>
 
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">Baggage Policy</h2>
+                <h2 id="baggage-policy" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#baggage-policy" className="no-underline hover:underline">Baggage Policy</a>
+                </h2>
                 <p>Standard baggage allowance is included in the fare. Excess baggage may incur additional charges. We are not responsible for damage to baggage during the trip unless proven to be due to our negligence.</p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">Modifications and Amendments</h2>
+                <h2 id="modifications-and-amendments" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#modifications-and-amendments" className="no-underline hover:underline">Modifications and Amendments</a>
+                </h2>
                 <p>City Cabs Chennai reserves the right to modify these terms at any time. Changes will be effective immediately upon posting on our website.</p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">Governing Law</h2>
+                <h2 id="governing-law" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#governing-law" className="no-underline hover:underline">Governing Law</a>
+                </h2>
                 <p>These terms are governed by the laws of India. Any disputes will be subject to the exclusive jurisdiction of courts in Chennai, Tamil Nadu.</p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">Contact Information</h2>
+                <h2 id="contact-information" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#contact-information" className="no-underline hover:underline">Contact Information</a>
+                </h2>
                 <p>For questions about these terms, contact us at:</p>
                 <p>Email: booking@cabschennai.in<br/>Phone: +91 8428297982</p>
               </section>

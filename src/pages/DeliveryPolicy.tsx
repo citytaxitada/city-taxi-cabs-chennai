@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SocialShare from "@/components/SocialShare";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -61,6 +62,43 @@ const DeliveryPolicy = () => {
             "availableLanguage": ["en", "ta"]
           }
         }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When will I receive driver details?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You will receive driver details (name, phone, vehicle details) 24 hours before pickup and a reminder notification 3 hours before pickup time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How early will the driver arrive?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For airport transfers, the driver arrives 15 minutes before scheduled time. For outstation trips, at exact scheduled time. For local packages, within 10-15 minutes of scheduled time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are your vehicles well-maintained?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, all our vehicles are well-maintained, regularly serviced, clean and sanitized before each trip, equipped with air conditioning, and insured with compliance to transport regulations."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if there are delays?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If there are any delays or changes from our side, we will notify you immediately via phone or SMS. In case of significant delays, you may cancel without penalty."
+            }
+          }
+        ]
       }
     ]
   };
@@ -110,14 +148,24 @@ const DeliveryPolicy = () => {
             
             <h1 className="text-4xl font-bold text-foreground mb-8">Service Delivery Policy</h1>
             
+            <SocialShare 
+              url="https://cabschennai.in/delivery-policy"
+              title="Service Delivery Policy - City Cabs Chennai"
+              description="Learn about our commitment to timely and quality cab service."
+            />
+            
             <article className="prose prose-lg max-w-none text-foreground/90 space-y-6">
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">Service Commitment</h2>
+                <h2 id="service-commitment" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#service-commitment" className="no-underline hover:underline">Service Commitment</a>
+                </h2>
                 <p>City Cabs Chennai is committed to providing timely and reliable cab services. Our drivers arrive at the designated pickup location at the scheduled time.</p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">Booking Confirmation</h2>
+                <h2 id="booking-confirmation" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#booking-confirmation" className="no-underline hover:underline">Booking Confirmation</a>
+                </h2>
                 <p>Once you complete your booking, you will receive:</p>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>Instant booking confirmation via email and SMS</li>
@@ -127,7 +175,9 @@ const DeliveryPolicy = () => {
               </section>
 
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">Pickup Standards</h2>
+                <h2 id="pickup-standards" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#pickup-standards" className="no-underline hover:underline">Pickup Standards</a>
+                </h2>
                 <ul className="list-disc pl-6 space-y-2">
                   <li><strong>Airport Transfers:</strong> Driver will arrive 15 minutes before scheduled time</li>
                   <li><strong>Outstation Trips:</strong> Driver will arrive at exact scheduled time</li>
@@ -136,7 +186,9 @@ const DeliveryPolicy = () => {
               </section>
 
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">Vehicle Quality</h2>
+                <h2 id="vehicle-quality" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#vehicle-quality" className="no-underline hover:underline">Vehicle Quality</a>
+                </h2>
                 <p>All our vehicles are:</p>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>Well-maintained and regularly serviced</li>
@@ -147,12 +199,16 @@ const DeliveryPolicy = () => {
               </section>
 
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">Delays and Changes</h2>
+                <h2 id="delays-and-changes" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#delays-and-changes" className="no-underline hover:underline">Delays and Changes</a>
+                </h2>
                 <p>If there are any delays or changes from our side, we will notify you immediately via phone or SMS. In case of significant delays, you may choose to cancel without penalty.</p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">Customer Support</h2>
+                <h2 id="customer-support" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#customer-support" className="no-underline hover:underline">Customer Support</a>
+                </h2>
                 <p>Our 24/7 customer support is available to assist you during your journey:</p>
                 <p>Phone: +91 8428297982<br/>Email: booking@cabschennai.in</p>
               </section>

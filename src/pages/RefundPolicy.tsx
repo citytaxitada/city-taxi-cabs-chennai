@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SocialShare from "@/components/SocialShare";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -61,6 +62,43 @@ const RefundPolicy = () => {
             "availableLanguage": ["en", "ta"]
           }
         }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How long does it take to receive my refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Online payments (Card/UPI) are refunded in 5-7 business days, cash advances via bank transfer in 7-10 business days, and wallet credits are instant."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will I get a full refund if I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Refund amounts depend on our cancellation policy terms and when the cancellation is made relative to the scheduled pickup time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are there any non-refundable charges?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, payment gateway processing fees of 3.5% for card/UPI payments are non-refundable and will be deducted from the refund amount."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are refunds processed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Refunds are processed through the same payment method used for the original booking. For cash payments, refunds are made via bank transfer to provided account details."
+            }
+          }
+        ]
       }
     ]
   };
@@ -110,14 +148,24 @@ const RefundPolicy = () => {
             
             <h1 className="text-4xl font-bold text-foreground mb-8">Refund Policy</h1>
             
+            <SocialShare 
+              url="https://cabschennai.in/refund-policy"
+              title="Refund Policy - City Cabs Chennai"
+              description="Learn about City Cabs Chennai refund process and timelines."
+            />
+            
             <article className="prose prose-lg max-w-none text-foreground/90 space-y-6">
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">Refund Eligibility</h2>
+                <h2 id="refund-eligibility" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#refund-eligibility" className="no-underline hover:underline">Refund Eligibility</a>
+                </h2>
                 <p>Refunds are processed based on our cancellation policy terms. The refund amount depends on when the cancellation is made relative to the scheduled pickup time.</p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">Refund Timeline</h2>
+                <h2 id="refund-timeline" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#refund-timeline" className="no-underline hover:underline">Refund Timeline</a>
+                </h2>
                 <ul className="list-disc pl-6 space-y-2">
                   <li><strong>Online Payment (Card/UPI):</strong> 5-7 business days</li>
                   <li><strong>Cash Advance:</strong> Bank transfer within 7-10 business days</li>
@@ -126,12 +174,16 @@ const RefundPolicy = () => {
               </section>
 
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">Refund Method</h2>
+                <h2 id="refund-method" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#refund-method" className="no-underline hover:underline">Refund Method</a>
+                </h2>
                 <p>Refunds will be processed through the same payment method used for the original booking. For cash payments, refunds will be made via bank transfer to the account details provided.</p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">Service Issues</h2>
+                <h2 id="service-issues" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#service-issues" className="no-underline hover:underline">Service Issues</a>
+                </h2>
                 <p>If you experience service issues such as:</p>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>Driver not arriving at pickup location</li>
@@ -142,12 +194,16 @@ const RefundPolicy = () => {
               </section>
 
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">Processing Fee</h2>
+                <h2 id="processing-fee" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#processing-fee" className="no-underline hover:underline">Processing Fee</a>
+                </h2>
                 <p>A payment gateway processing fee of 3.5% (for card/UPI payments) is non-refundable and will be deducted from the refund amount.</p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">Contact for Refunds</h2>
+                <h2 id="contact-for-refunds" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#contact-for-refunds" className="no-underline hover:underline">Contact for Refunds</a>
+                </h2>
                 <p>For refund-related queries, contact us at:</p>
                 <p>Email: booking@cabschennai.in<br/>Phone: +91 8428297982</p>
               </section>
