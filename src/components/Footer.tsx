@@ -142,7 +142,7 @@ const Footer = () => {
           </div>
 
           {/* Useful Links */}
-          <div className="md:col-span-2 lg:col-span-4">
+          <div className="md:col-span-2 lg:col-span-2">
             <h4 className="font-semibold mb-2 text-xs">Useful Links</h4>
             <ul className="flex flex-wrap gap-x-6 gap-y-1 text-xs">
               <li>
@@ -154,6 +154,43 @@ const Footer = () => {
                 <a href="https://www.railyatri.in/live-train-status" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
                   Rail Tracking
                 </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Policies */}
+          <div className="md:col-span-2 lg:col-span-2">
+            <h4 className="font-semibold mb-2 text-xs">Policies & Guidelines</h4>
+            <ul className="flex flex-wrap gap-x-6 gap-y-1 text-xs">
+              <li>
+                <Link to="/privacy-policy" className="text-muted-foreground hover:text-primary transition-colors">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link to="/cancellation-policy" className="text-muted-foreground hover:text-primary transition-colors">
+                  Cancellation Policy
+                </Link>
+              </li>
+              <li>
+                <Link to="/refund-policy" className="text-muted-foreground hover:text-primary transition-colors">
+                  Refund Policy
+                </Link>
+              </li>
+              <li>
+                <Link to="/delivery-policy" className="text-muted-foreground hover:text-primary transition-colors">
+                  Delivery Policy
+                </Link>
+              </li>
+              <li>
+                <Link to="/terms-conditions" className="text-muted-foreground hover:text-primary transition-colors">
+                  Terms & Conditions
+                </Link>
+              </li>
+              <li>
+                <Link to="/best-practices" className="text-muted-foreground hover:text-primary transition-colors">
+                  Best Practices
+                </Link>
               </li>
             </ul>
           </div>

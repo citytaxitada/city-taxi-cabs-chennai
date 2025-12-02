@@ -16,6 +16,12 @@ import SriCity from "./pages/SriCity";
 import TravelGuide from "./pages/TravelGuide";
 import BookReliableCab from "./pages/BookReliableCab";
 import ReliableCabService from "./pages/ReliableCabService";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import CancellationPolicy from "./pages/CancellationPolicy";
+import RefundPolicy from "./pages/RefundPolicy";
+import DeliveryPolicy from "./pages/DeliveryPolicy";
+import TermsConditions from "./pages/TermsConditions";
+import BestPractices from "./pages/BestPractices";
 import NotFound from "./pages/NotFound";
 import FloatingButtons from "./components/FloatingButtons";
 import Chatbot from "./components/Chatbot";
@@ -44,6 +50,12 @@ const App = () => (
           <Route path="/travel-guide" element={<TravelGuide />} />
           <Route path="/book-reliable-cab-in-chennai" element={<BookReliableCab />} />
           <Route path="/reliable-cab-booking-service" element={<ReliableCabService />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/cancellation-policy" element={<CancellationPolicy />} />
+          <Route path="/refund-policy" element={<RefundPolicy />} />
+          <Route path="/delivery-policy" element={<DeliveryPolicy />} />
+          <Route path="/terms-conditions" element={<TermsConditions />} />
+          <Route path="/best-practices" element={<BestPractices />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
