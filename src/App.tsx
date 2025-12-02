@@ -22,6 +22,8 @@ import RefundPolicy from "./pages/RefundPolicy";
 import DeliveryPolicy from "./pages/DeliveryPolicy";
 import TermsConditions from "./pages/TermsConditions";
 import BestPractices from "./pages/BestPractices";
+import ServicesPage from "./pages/ServicesPage";
+import FAQPage from "./pages/FAQPage";
 import NotFound from "./pages/NotFound";
 import FloatingButtons from "./components/FloatingButtons";
 import Chatbot from "./components/Chatbot";
@@ -48,6 +50,8 @@ const App = () => (
           <Route path="/blog" element={<Blog />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/tariff" element={<Tariff />} />
+          <Route path="/services" element={<ServicesPage />} />
+          <Route path="/faq" element={<FAQPage />} />
           <Route path="/sri-city" element={<SriCity />} />
           <Route path="/travel-guide" element={<TravelGuide />} />
           <Route path="/book-reliable-cab-in-chennai" element={<BookReliableCab />} />

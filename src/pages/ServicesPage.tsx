@@ -1,0 +1,211 @@
+import { Helmet } from "react-helmet";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import Services from "@/components/Services";
+import { Link } from "react-router-dom";
+import { ChevronRight, Home } from "lucide-react";
+import SocialShare from "@/components/SocialShare";
+
+const ServicesPage = () => {
+  const pageUrl = "https://cabschennai.in/services";
+  const pageTitle = "Cab Services in Chennai | Outstation, Airport & Local Taxi | City Cabs";
+
+  const schemaData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://cabschennai.in/#organization",
+        "name": "City Cabs Chennai",
+        "url": "https://cabschennai.in",
+        "logo": "https://cabschennai.in/city-cabs-logo.webp",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+91-8428297982",
+          "contactType": "customer service",
+          "areaServed": "IN",
+          "availableLanguage": ["English", "Tamil", "Hindi"]
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": pageUrl,
+        "url": pageUrl,
+        "name": pageTitle,
+        "description": "Professional cab services in Chennai including outstation trips, airport transfers, local rentals, and tour packages. 24/7 availability with transparent pricing.",
+        "isPartOf": { "@id": "https://cabschennai.in/#website" },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://cabschennai.in/og-image.jpg"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://cabschennai.in"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Services",
+            "item": pageUrl
+          }
+        ]
+      },
+      {
+        "@type": "Service",
+        "serviceType": "Outstation Cab Service",
+        "provider": { "@id": "https://cabschennai.in/#organization" },
+        "areaServed": {
+          "@type": "State",
+          "name": "Tamil Nadu"
+        },
+        "description": "Premium inter-city cab services connecting Chennai to major destinations across South India"
+      },
+      {
+        "@type": "Service",
+        "serviceType": "Airport Transfer Service",
+        "provider": { "@id": "https://cabschennai.in/#organization" },
+        "areaServed": {
+          "@type": "City",
+          "name": "Chennai"
+        },
+        "description": "24/7 Chennai Airport pickup and drop services with flight tracking"
+      },
+      {
+        "@type": "Service",
+        "serviceType": "One Way Cab Service",
+        "provider": { "@id": "https://cabschennai.in/#organization" },
+        "description": "Affordable one-way taxi service from Chennai without return charges"
+      },
+      {
+        "@type": "Service",
+        "serviceType": "Full Day Cab Rental",
+        "provider": { "@id": "https://cabschennai.in/#organization" },
+        "description": "8-12 hour cab rental packages for local sightseeing and business travel"
+      },
+      {
+        "@type": "Service",
+        "serviceType": "Hourly Cab Rental",
+        "provider": { "@id": "https://cabschennai.in/#organization" },
+        "description": "Flexible hourly cab rental starting from 4 hours"
+      },
+      {
+        "@type": "Service",
+        "serviceType": "Tour Packages",
+        "provider": { "@id": "https://cabschennai.in/#organization" },
+        "description": "Multi-day tour packages to hill stations, pilgrimage sites, and tourist destinations"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What types of cab services do you offer in Chennai?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We offer outstation cabs, airport transfers, one-way drops, full-day and hourly rentals, and customized tour packages. All services are available 24/7 with sedan, SUV, and maxi cab options."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I book a cab with City Cabs Chennai?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can book instantly by calling +91 84282 97982, messaging on WhatsApp, or using our online booking form. We confirm bookings within minutes with driver details."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are your cab fares fixed or metered?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We offer transparent fixed pricing based on distance and vehicle type. No hidden charges - what we quote is what you pay. Toll and parking charges are additional."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you provide cabs for outstation trips from Chennai?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, we specialize in outstation trips to destinations like Pondicherry, Bangalore, Tirupati, Coimbatore, Madurai, and all major cities in Tamil Nadu, Karnataka, Andhra Pradesh, and Kerala."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What vehicles are available for booking?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We offer Sedans (Swift Dzire, Honda Amaze), SUVs (Innova Crysta, Ertiga), and Maxi Cabs (Tempo Traveller) for groups. All vehicles are well-maintained and air-conditioned."
+            }
+          }
+        ]
+      }
+    ]
+  };
+
+  return (
+    <>
+      <Helmet>
+        <title>{pageTitle}</title>
+        <meta name="description" content="Professional cab services in Chennai including outstation trips, airport transfers, local rentals, and tour packages. 24/7 availability with transparent pricing." />
+        <meta name="keywords" content="cab services Chennai, outstation cabs, airport taxi Chennai, car rental Chennai, taxi service, one way cab, full day rental" />
+        <link rel="canonical" href={pageUrl} />
+        
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content="Professional cab services in Chennai including outstation trips, airport transfers, local rentals, and tour packages." />
+        <meta property="og:url" content={pageUrl} />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
+        
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content="Professional cab services in Chennai. 24/7 outstation, airport transfers, local rentals." />
+        
+        <script type="application/ld+json">
+          {JSON.stringify(schemaData)}
+        </script>
+      </Helmet>
+
+      <Header />
+      
+      <main className="min-h-screen">
+        {/* Breadcrumb Navigation */}
+        <nav className="container px-4 py-4" aria-label="Breadcrumb">
+          <ol className="flex items-center gap-2 text-sm text-muted-foreground">
+            <li>
+              <Link to="/" className="flex items-center gap-1 hover:text-primary transition-colors">
+                <Home className="h-4 w-4" />
+                Home
+              </Link>
+            </li>
+            <ChevronRight className="h-4 w-4" />
+            <li>
+              <span className="text-foreground font-medium">Services</span>
+            </li>
+          </ol>
+        </nav>
+
+        {/* Social Share */}
+        <div className="container px-4">
+        <SocialShare 
+            url={pageUrl} 
+            title="Cab Services in Chennai | City Cabs"
+            description="Professional cab services including outstation trips, airport transfers, local rentals, and tour packages."
+          />
+        </div>
+
+        {/* Services Component */}
+        <Services />
+      </main>
+
+      <Footer />
+    </>
+  );
+};
+
+export default ServicesPage;

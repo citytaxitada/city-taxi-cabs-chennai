@@ -1,6 +1,9 @@
-import { MapPin, ArrowRight } from "lucide-react";
+import { useState } from "react";
+import { MapPin, ArrowRight, Info } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import RouteDetailModal from "@/components/RouteDetailModal";
+import { routeDetails, getRouteByDestination, RouteDetail } from "@/data/routeDetails";
 
 const routes = [
   { from: "Chennai", to: "Pondicherry", distance: "150 km", duration: "3 hours" },
@@ -15,7 +18,19 @@ const routes = [
 ];
 
 const PopularRoutes = () => {
+  const [selectedRoute, setSelectedRoute] = useState<RouteDetail | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleRouteClick = (destination: string) => {
+    const routeDetail = getRouteByDestination(destination);
+    if (routeDetail) {
+      setSelectedRoute(routeDetail);
+      setIsModalOpen(true);
+    }
+  };
+
   return (
+    <>
     <section id="routes" className="py-16 md:py-24">
       <div className="container px-4">
         <div className="text-center mb-12">
@@ -27,7 +42,11 @@ const PopularRoutes = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
           {routes.map((route, index) => (
-            <Card key={index} className="hover:shadow-lg transition-all hover:scale-105 border-2 hover:border-primary/50 cursor-pointer">
+            <Card 
+              key={index} 
+              className="hover:shadow-lg transition-all hover:scale-105 border-2 hover:border-primary/50 cursor-pointer group"
+              onClick={() => handleRouteClick(route.to)}
+            >
               <CardContent className="p-6">
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
@@ -40,10 +59,18 @@ const PopularRoutes = () => {
                     <span className="font-semibold">{route.to}</span>
                   </div>
                 </div>
-                <div className="flex justify-between text-sm text-muted-foreground">
+                <div className="flex justify-between text-sm text-muted-foreground mb-3">
                   <span>📍 {route.distance}</span>
                   <span>⏱️ {route.duration}</span>
                 </div>
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  className="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
+                >
+                  <Info className="h-4 w-4 mr-2" />
+                  View Details
+                </Button>
               </CardContent>
             </Card>
           ))}
@@ -55,7 +82,14 @@ const PopularRoutes = () => {
           </Button>
         </div>
       </div>
+
+      <RouteDetailModal 
+        route={selectedRoute}
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+      />
     </section>
+    </>
   );
 };
 
