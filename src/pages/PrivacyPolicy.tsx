@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SocialShare from "@/components/SocialShare";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -61,6 +62,43 @@ const PrivacyPolicy = () => {
             "availableLanguage": ["en", "ta"]
           }
         }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What information do you collect?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We collect information you provide directly when booking a cab, including your name, email address, phone number, pickup and drop-off locations, and payment information."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you use my information?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We use your information to process bookings, communicate about trips, send confirmations and reminders, improve our services, and comply with legal obligations."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you share my information with third parties?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We do not sell your personal information. We may share your information with drivers assigned to your booking and third-party service providers who assist us in operating our business."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I access or delete my personal information?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You have the right to access, correct, or delete your personal information. Contact us at booking@cabschennai.in for any privacy-related requests."
+            }
+          }
+        ]
       }
     ]
   };
@@ -110,14 +148,24 @@ const PrivacyPolicy = () => {
             
             <h1 className="text-4xl font-bold text-foreground mb-8">Privacy Policy</h1>
             
+            <SocialShare 
+              url="https://cabschennai.in/privacy-policy"
+              title="Privacy Policy - City Cabs Chennai"
+              description="Learn how City Cabs Chennai collects, uses, and protects your personal information."
+            />
+            
             <article className="prose prose-lg max-w-none text-foreground/90 space-y-6">
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">Information We Collect</h2>
+                <h2 id="information-we-collect" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#information-we-collect" className="no-underline hover:underline">Information We Collect</a>
+                </h2>
                 <p>We collect information you provide directly to us when booking a cab, including your name, email address, phone number, pickup and drop-off locations, and payment information.</p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">How We Use Your Information</h2>
+                <h2 id="how-we-use-your-information" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#how-we-use-your-information" className="no-underline hover:underline">How We Use Your Information</a>
+                </h2>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>To process and manage your bookings</li>
                   <li>To communicate with you about your trips</li>
@@ -128,22 +176,30 @@ const PrivacyPolicy = () => {
               </section>
 
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">Data Security</h2>
+                <h2 id="data-security" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#data-security" className="no-underline hover:underline">Data Security</a>
+                </h2>
                 <p>We implement appropriate technical and organizational measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction.</p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">Sharing Your Information</h2>
+                <h2 id="sharing-your-information" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#sharing-your-information" className="no-underline hover:underline">Sharing Your Information</a>
+                </h2>
                 <p>We do not sell your personal information. We may share your information with drivers assigned to your booking and third-party service providers who assist us in operating our business.</p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">Your Rights</h2>
+                <h2 id="your-rights" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#your-rights" className="no-underline hover:underline">Your Rights</a>
+                </h2>
                 <p>You have the right to access, correct, or delete your personal information. Contact us at booking@cabschennai.in for any privacy-related requests.</p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">Contact Us</h2>
+                <h2 id="contact-us" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#contact-us" className="no-underline hover:underline">Contact Us</a>
+                </h2>
                 <p>If you have questions about this Privacy Policy, please contact us at:</p>
                 <p>Email: booking@cabschennai.in<br/>Phone: +91 8428297982</p>
               </section>

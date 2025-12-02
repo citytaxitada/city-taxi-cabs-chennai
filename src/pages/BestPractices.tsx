@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SocialShare from "@/components/SocialShare";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -83,6 +84,43 @@ const BestPractices = () => {
             "text": "Share trip details with family, wear seat belts, and report any issues immediately"
           }
         ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How far in advance should I book a cab?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Book at least 24 hours in advance for outstation trips to ensure availability and better planning."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What safety measures should I take?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Always verify driver identity, wear seat belts, share trip details with family, sit in the back seat, and report any suspicious behavior immediately."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I keep belongings in the trunk?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Keep valuables with you, not in the trunk. Always check for belongings before exiting the vehicle."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should I bring for long distance trips?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Carry snacks and water, plan for meal and restroom breaks, inform the driver about special requirements, and keep entertainment handy."
+            }
+          }
+        ]
       }
     ]
   };
@@ -132,9 +170,17 @@ const BestPractices = () => {
             
             <h1 className="text-4xl font-bold text-foreground mb-8">Best Practices - Cab Booking</h1>
             
+            <SocialShare 
+              url="https://cabschennai.in/best-practices"
+              title="Best Practices - Cab Booking | City Cabs Chennai"
+              description="Tips and best practices for booking and using cab services safely with City Cabs Chennai."
+            />
+            
             <article className="prose prose-lg max-w-none text-foreground/90 space-y-6">
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">Before Booking</h2>
+                <h2 id="before-booking" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#before-booking" className="no-underline hover:underline">Before Booking</a>
+                </h2>
                 <ul className="list-disc pl-6 space-y-2">
                   <li><strong>Plan Ahead:</strong> Book at least 24 hours in advance for outstation trips</li>
                   <li><strong>Accurate Details:</strong> Provide correct pickup and drop-off locations</li>
@@ -145,7 +191,9 @@ const BestPractices = () => {
               </section>
 
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">On Booking Day</h2>
+                <h2 id="on-booking-day" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#on-booking-day" className="no-underline hover:underline">On Booking Day</a>
+                </h2>
                 <ul className="list-disc pl-6 space-y-2">
                   <li><strong>Be Punctual:</strong> Be ready 10-15 minutes before pickup time</li>
                   <li><strong>Verify Driver:</strong> Check driver name and vehicle number before boarding</li>
@@ -155,7 +203,9 @@ const BestPractices = () => {
               </section>
 
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">During the Journey</h2>
+                <h2 id="during-the-journey" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#during-the-journey" className="no-underline hover:underline">During the Journey</a>
+                </h2>
                 <ul className="list-disc pl-6 space-y-2">
                   <li><strong>Seat Belt:</strong> Always wear seat belts</li>
                   <li><strong>Respect Driver:</strong> Treat driver with courtesy and respect</li>
@@ -167,7 +217,9 @@ const BestPractices = () => {
               </section>
 
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">Safety Tips</h2>
+                <h2 id="safety-tips" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#safety-tips" className="no-underline hover:underline">Safety Tips</a>
+                </h2>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>Share trip details with family or friends</li>
                   <li>Verify driver identity before entering the vehicle</li>
@@ -179,7 +231,9 @@ const BestPractices = () => {
               </section>
 
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">Payment Best Practices</h2>
+                <h2 id="payment-best-practices" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#payment-best-practices" className="no-underline hover:underline">Payment Best Practices</a>
+                </h2>
                 <ul className="list-disc pl-6 space-y-2">
                   <li><strong>Get Invoice:</strong> Always request a receipt/invoice</li>
                   <li><strong>Verify Amount:</strong> Check fare matches the booking quote</li>
@@ -189,7 +243,9 @@ const BestPractices = () => {
               </section>
 
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">After the Trip</h2>
+                <h2 id="after-the-trip" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#after-the-trip" className="no-underline hover:underline">After the Trip</a>
+                </h2>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>Check for belongings before exiting the vehicle</li>
                   <li>Provide feedback about your experience</li>
@@ -199,7 +255,9 @@ const BestPractices = () => {
               </section>
 
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">For Long Distance Trips</h2>
+                <h2 id="for-long-distance-trips" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#for-long-distance-trips" className="no-underline hover:underline">For Long Distance Trips</a>
+                </h2>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>Carry snacks and water</li>
                   <li>Plan for meal and restroom breaks</li>
@@ -210,7 +268,9 @@ const BestPractices = () => {
               </section>
 
               <section>
-                <h2 className="text-2xl font-semibold text-foreground mb-4">Customer Support</h2>
+                <h2 id="customer-support" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#customer-support" className="no-underline hover:underline">Customer Support</a>
+                </h2>
                 <p>For any assistance during your journey, contact us:</p>
                 <p>24/7 Helpline: +91 8428297982<br/>Email: booking@cabschennai.in</p>
               </section>
