@@ -1,11 +1,227 @@
 import { Helmet } from "react-helmet";
+import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SocialShare from "@/components/SocialShare";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { MapPin, Clock, Car, Camera, Phone, MessageCircle } from "lucide-react";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { MapPin, Clock, Car, Camera, Phone, MessageCircle, Home } from "lucide-react";
 
 const TravelGuide = () => {
+  const schemaGraph = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://cabschennai.in/travel-guide#webpage",
+        "url": "https://cabschennai.in/travel-guide",
+        "name": "How to Reach Mahabalipuram & Kanchipuram from Chennai Airport | Travel Guide",
+        "description": "Complete travel guide to reach Mahabalipuram and Kanchipuram from Chennai Airport with distances, routes, and cab booking.",
+        "isPartOf": { "@id": "https://cabschennai.in/travel-guide#website" }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cabschennai.in/travel-guide#website",
+        "url": "https://cabschennai.in",
+        "name": "City Cabs Chennai",
+        "publisher": { "@id": "https://cabschennai.in/travel-guide#organization" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://cabschennai.in/travel-guide#organization",
+        "name": "City Cabs Chennai",
+        "url": "https://cabschennai.in",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://cabschennai.in/logo.png",
+          "width": "250",
+          "height": "60"
+        }
+      },
+      {
+        "@type": "TouristDestination",
+        "@id": "https://cabschennai.in/travel-guide#mahabalipuram",
+        "name": "Mahabalipuram UNESCO World Heritage Site",
+        "description": "Ancient port city established by Pallava dynasty featuring rock-cut temples, Shore Temple, Five Rathas, and Arjuna's Penance.",
+        "touristType": "History enthusiasts, Beach lovers, Photographers",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "12.6269",
+          "longitude": "80.1928"
+        }
+      },
+      {
+        "@type": "TouristDestination",
+        "@id": "https://cabschennai.in/travel-guide#kanchipuram",
+        "name": "Kanchipuram - City of Thousand Temples",
+        "description": "One of India's seven sacred cities, famous for ancient temples and handloom silk sarees.",
+        "touristType": "Pilgrims, History enthusiasts, Shopping enthusiasts",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "12.8342",
+          "longitude": "79.7036"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cabschennai.in/travel-guide#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cabschennai.in/" },
+          { "@type": "ListItem", "position": 2, "name": "Travel Guide", "item": "https://cabschennai.in/travel-guide" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://cabschennai.in/travel-guide#howto-mahabalipuram",
+        "name": "How to Reach Mahabalipuram from Chennai Airport",
+        "description": "Step-by-step guide to travel from Chennai Airport to Mahabalipuram",
+        "totalTime": "PT1H30M",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Exit Chennai Airport",
+            "text": "Exit Chennai International Airport and head towards the taxi pickup area"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Take OMR/ECR Route",
+            "text": "Connect to Old Mahabalipuram Road (OMR) which merges into East Coast Road (ECR)"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Follow ECR Coastal Highway",
+            "text": "Drive along the scenic East Coast Road passing Sholinganallur, Kelambakkam, and Kovalam"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "Arrive at Mahabalipuram",
+            "text": "Reach Mahabalipuram in approximately 1-1.5 hours covering 55-60 km"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://cabschennai.in/travel-guide#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the distance from Chennai Airport to Mahabalipuram?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mahabalipuram is approximately 55-60 km from Chennai Airport. The journey takes about 1 hour 15 minutes to 1 hour 45 minutes via the scenic East Coast Road (ECR)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the distance from Chennai Airport to Kanchipuram?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Kanchipuram is approximately 70-75 km from Chennai Airport. The journey takes about 1.5 to 2 hours via GST Road (NH 45)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I visit both Mahabalipuram and Kanchipuram in one day?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, we offer combined tour packages covering both destinations. A full-day tour of 10-12 hours allows you to explore Shore Temple, Five Rathas in Mahabalipuram and main temples in Kanchipuram."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the best time to visit Mahabalipuram temples?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The best time to visit is October to March for pleasant weather. Shore Temple is best visited during sunrise or sunset for magnificent views and photography."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should I wear when visiting Kanchipuram temples?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Modest clothing is required. Men should wear dhoti or full pants, women should wear sarees, salwar kameez, or long skirts. Avoid shorts, sleeveless tops, and revealing clothing."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "Service",
+        "@id": "https://cabschennai.in/travel-guide#tour-service",
+        "name": "Mahabalipuram & Kanchipuram Tour Service",
+        "description": "Heritage tour cab service from Chennai Airport to Mahabalipuram and Kanchipuram",
+        "provider": { "@id": "https://cabschennai.in/travel-guide#organization" },
+        "offers": {
+          "@type": "Offer",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "price": "3500",
+            "priceCurrency": "INR",
+            "minPrice": "3500",
+            "maxPrice": "9500"
+          }
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://cabschennai.in/travel-guide#article",
+        "headline": "Complete Travel Guide: Mahabalipuram & Kanchipuram from Chennai Airport",
+        "author": { "@type": "Organization", "name": "City Cabs Chennai" },
+        "publisher": { "@id": "https://cabschennai.in/travel-guide#organization" },
+        "datePublished": "2024-01-01",
+        "dateModified": "2025-01-01"
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://cabschennai.in/travel-guide#localbusiness",
+        "name": "City Cabs Chennai",
+        "url": "https://cabschennai.in",
+        "telephone": "+91-8428297982"
+      }
+    ]
+  };
+
+  const faqs = [
+    {
+      question: "What is the distance from Chennai Airport to Mahabalipuram?",
+      answer: "Mahabalipuram is approximately 55-60 km from Chennai Airport. The journey takes about 1 hour 15 minutes to 1 hour 45 minutes via the scenic East Coast Road (ECR)."
+    },
+    {
+      question: "What is the distance from Chennai Airport to Kanchipuram?",
+      answer: "Kanchipuram is approximately 70-75 km from Chennai Airport. The journey takes about 1.5 to 2 hours via GST Road (NH 45)."
+    },
+    {
+      question: "Can I visit both Mahabalipuram and Kanchipuram in one day?",
+      answer: "Yes, we offer combined tour packages covering both destinations. A full-day tour of 10-12 hours allows you to explore Shore Temple, Five Rathas in Mahabalipuram and main temples in Kanchipuram. Sedan package: ₹6,500-7,500, SUV package: ₹8,000-9,500."
+    },
+    {
+      question: "What is the best time to visit Mahabalipuram temples?",
+      answer: "The best time to visit is October to March for pleasant weather. Shore Temple is best visited during sunrise or sunset for magnificent views and photography. Summer (April-June) can be very hot."
+    },
+    {
+      question: "What should I wear when visiting Kanchipuram temples?",
+      answer: "Modest clothing is required. Men should wear dhoti or full pants, women should wear sarees, salwar kameez, or long skirts. Avoid shorts, sleeveless tops, and revealing clothing."
+    }
+  ];
+
   return (
     <>
       <Helmet>
@@ -21,53 +237,35 @@ const TravelGuide = () => {
         <meta name="twitter:title" content="Mahabalipuram & Kanchipuram Travel Guide from Chennai Airport" />
         <meta name="twitter:description" content="Complete travel guide with distances, routes, attractions, and cab booking information." />
         <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "TravelAction",
-            "name": "Chennai Airport to Mahabalipuram & Kanchipuram Travel Guide",
-            "description": "Comprehensive travel guide covering routes, distances, attractions, and transportation options from Chennai Airport to Mahabalipuram and Kanchipuram.",
-            "provider": {
-              "@type": "Organization",
-              "name": "City Cabs Chennai",
-              "url": "https://cabschennai.in"
-            }
-          })}
-        </script>
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "TouristDestination",
-            "name": "Mahabalipuram UNESCO World Heritage Site",
-            "description": "Ancient port city established by Pallava dynasty featuring rock-cut temples, Shore Temple, Five Rathas, and Arjuna's Penance.",
-            "touristType": "History enthusiasts, Beach lovers, Photographers",
-            "geo": {
-              "@type": "GeoCoordinates",
-              "latitude": "12.6269",
-              "longitude": "80.1928"
-            }
-          })}
-        </script>
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "TouristDestination",
-            "name": "Kanchipuram - City of Thousand Temples",
-            "description": "One of India's seven sacred cities, famous for ancient temples and handloom silk sarees.",
-            "touristType": "Pilgrims, History enthusiasts, Shopping enthusiasts",
-            "geo": {
-              "@type": "GeoCoordinates",
-              "latitude": "12.8342",
-              "longitude": "79.7036"
-            }
-          })}
+          {JSON.stringify(schemaGraph)}
         </script>
       </Helmet>
 
       <div className="min-h-screen bg-background">
         <Header />
         
+        {/* Breadcrumb */}
+        <div className="container px-4 pt-20 pb-4">
+          <Breadcrumb>
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbLink asChild>
+                  <Link to="/" className="flex items-center gap-1">
+                    <Home className="h-4 w-4" />
+                    Home
+                  </Link>
+                </BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbPage>Travel Guide</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+        </div>
+
         {/* Hero Section */}
-        <section className="bg-gradient-to-r from-primary/10 to-secondary/10 py-12 mt-16">
+        <section className="bg-gradient-to-r from-primary/10 to-secondary/10 py-12">
           <div className="container px-4">
             <h1 className="text-4xl md:text-5xl font-bold text-center mb-4">
               Travel Guide: <span className="text-primary">Mahabalipuram</span> & <span className="text-primary">Kanchipuram</span>
@@ -78,10 +276,19 @@ const TravelGuide = () => {
           </div>
         </section>
 
+        {/* Social Share */}
+        <div className="container px-4">
+          <SocialShare 
+            url="https://cabschennai.in/travel-guide"
+            title="Mahabalipuram & Kanchipuram Travel Guide from Chennai Airport"
+            description="Complete travel guide with distances, routes, attractions, and cab booking information for Tamil Nadu heritage sites."
+          />
+        </div>
+
         {/* Main Content */}
         <section className="container px-4 py-12">
           {/* Mahabalipuram Section */}
-          <Card className="mb-8">
+          <Card className="mb-8" id="mahabalipuram">
             <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
               <CardTitle className="flex items-center gap-2">
                 <Camera className="h-6 w-6 text-primary" />
@@ -178,7 +385,7 @@ const TravelGuide = () => {
           </Card>
 
           {/* Kanchipuram Section */}
-          <Card className="mb-8">
+          <Card className="mb-8" id="kanchipuram">
             <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
               <CardTitle className="flex items-center gap-2">
                 <MapPin className="h-6 w-6 text-primary" />
@@ -275,7 +482,7 @@ const TravelGuide = () => {
           </Card>
 
           {/* Combined Tour Option */}
-          <Card className="mb-8 border-primary/30">
+          <Card className="mb-8 border-primary/30" id="combined-tour">
             <CardHeader className="bg-gradient-to-r from-primary/10 to-secondary/10">
               <CardTitle className="text-primary">Combined Mahabalipuram + Kanchipuram Tour</CardTitle>
             </CardHeader>
@@ -298,7 +505,7 @@ const TravelGuide = () => {
           </Card>
 
           {/* Tips for Travelers */}
-          <Card className="mb-8">
+          <Card className="mb-8" id="travel-tips">
             <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
               <CardTitle>Travel Tips & Recommendations</CardTitle>
             </CardHeader>
@@ -329,6 +536,25 @@ const TravelGuide = () => {
                   <span><strong>Shopping:</strong> Kanchipuram silk sarees, stone sculptures, and handicrafts in Mahabalipuram. Negotiate prices and buy from reputable shops.</span>
                 </li>
               </ul>
+            </CardContent>
+          </Card>
+
+          {/* FAQ Section */}
+          <Card className="mb-8" id="travel-guide-faq">
+            <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
+              <CardTitle>Frequently Asked Questions</CardTitle>
+            </CardHeader>
+            <CardContent className="p-6">
+              <Accordion type="single" collapsible className="w-full">
+                {faqs.map((faq, index) => (
+                  <AccordionItem key={index} value={`faq-${index}`}>
+                    <AccordionTrigger className="text-left">{faq.question}</AccordionTrigger>
+                    <AccordionContent className="text-muted-foreground">
+                      {faq.answer}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
             </CardContent>
           </Card>
 
