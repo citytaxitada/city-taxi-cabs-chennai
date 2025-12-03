@@ -64,8 +64,7 @@ const Tariff = () => {
         "name": "City Cab Outstation Chennai",
         "description": "Affordable outstation cab tariff from Chennai - One way drop, Round trip, Airport transfer, Local packages",
         "provider": { "@id": "https://cabschennai.in/tariff#organization" },
-        "areaServed": ["Chennai", "Tamil Nadu", "South India"],
-        "priceRange": "₹₹"
+        "areaServed": ["Chennai", "Tamil Nadu", "South India"]
       },
       {
         "@type": "Service",
@@ -175,6 +174,7 @@ const Tariff = () => {
         "@type": "LocalBusiness",
         "@id": "https://cabschennai.in/tariff#localbusiness",
         "name": "City Cabs Chennai",
+        "image": "https://cabschennai.in/og-image.jpg",
         "url": "https://cabschennai.in",
         "telephone": "+91-8428297982",
         "address": {
@@ -184,6 +184,12 @@ const Tariff = () => {
           "addressRegion": "Tamil Nadu",
           "postalCode": "600061",
           "addressCountry": "IN"
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "00:00",
+          "closes": "23:59"
         }
       }
     ]
