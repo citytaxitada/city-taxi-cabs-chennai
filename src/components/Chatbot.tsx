@@ -35,17 +35,29 @@ const Chatbot = () => {
     scrollToBottom();
   }, [messages, isLoading]);
 
+  // Get Indian female voice
+  const getIndianFemaleVoice = () => {
+    const voices = window.speechSynthesis.getVoices();
+    const indianVoice = voices.find(v => v.lang.includes('en-IN'));
+    if (indianVoice) return indianVoice;
+    const hindiVoice = voices.find(v => v.lang.includes('hi'));
+    if (hindiVoice) return hindiVoice;
+    return voices.find(v => v.lang.includes('en')) || voices[0];
+  };
+
   // Text-to-speech function
   const speakText = (text: string) => {
     if (!voiceEnabled || !('speechSynthesis' in window)) return;
     
-    // Cancel any ongoing speech
     window.speechSynthesis.cancel();
     
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = 'en-IN';
-    utterance.rate = 0.9;
+    utterance.rate = 0.75;
     utterance.pitch = 1;
+    
+    const voice = getIndianFemaleVoice();
+    if (voice) utterance.voice = voice;
     
     utterance.onstart = () => setIsSpeaking(true);
     utterance.onend = () => setIsSpeaking(false);
