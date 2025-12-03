@@ -108,8 +108,15 @@ const Chatbot = () => {
         throw error;
       }
 
-      const botResponse = data?.response || 
+      let botResponse = data?.response || 
         "I apologize for the inconvenience. Please call/WhatsApp +91 84282 97982 for immediate assistance.";
+      
+      // Remove asterisks and add line breaks between sentences
+      botResponse = botResponse
+        .replace(/\*+/g, '')
+        .replace(/\. /g, '.\n\n')
+        .replace(/: /g, ':\n')
+        .trim();
       
       setMessages(prev => [...prev, { role: "bot", content: botResponse }]);
       
