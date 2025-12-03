@@ -36,7 +36,7 @@ export default function About() {
         "@type": "LocalBusiness",
         "@id": "https://cabschennai.in/about#localbusiness",
         "name": "City Cabs Chennai",
-        "image": { "@id": "https://cabschennai.in/about#logo" },
+        "image": "https://cabschennai.in/og-image.jpg",
         "url": "https://cabschennai.in",
         "address": {
           "@type": "PostalAddress",
@@ -48,7 +48,13 @@ export default function About() {
         },
         "geo": { "@id": "https://cabschennai.in/about#geo" },
         "telephone": "+918428297982",
-        "aggregateRating": { "@id": "https://cabschennai.in/about#rating" }
+        "aggregateRating": { "@id": "https://cabschennai.in/about#rating" },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "00:00",
+          "closes": "23:59"
+        }
       },
       {
         "@type": "Review",

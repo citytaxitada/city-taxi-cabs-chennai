@@ -64,8 +64,7 @@ const SriCity = () => {
         "name": "Chennai to Sri City Cab Service",
         "description": "Reliable cab service from Chennai Airport to Sri City, Tada, Krea University. Affordable one-way and round trip taxi service.",
         "provider": { "@id": "https://cabschennai.in/sri-city#organization" },
-        "areaServed": ["Chennai", "Sri City", "Tada", "Andhra Pradesh"],
-        "priceRange": "₹₹"
+        "areaServed": ["Chennai", "Sri City", "Tada", "Andhra Pradesh"]
       },
       {
         "@type": "Place",
@@ -173,6 +172,7 @@ const SriCity = () => {
         "@type": "LocalBusiness",
         "@id": "https://cabschennai.in/sri-city#localbusiness",
         "name": "City Cabs Chennai",
+        "image": "https://cabschennai.in/og-image.jpg",
         "url": "https://cabschennai.in",
         "telephone": "+91-8428297982",
         "address": {
@@ -182,6 +182,12 @@ const SriCity = () => {
           "addressRegion": "Tamil Nadu",
           "postalCode": "600061",
           "addressCountry": "IN"
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "00:00",
+          "closes": "23:59"
         }
       }
     ]

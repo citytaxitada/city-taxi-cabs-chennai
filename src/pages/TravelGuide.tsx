@@ -193,8 +193,23 @@ const TravelGuide = () => {
         "@type": "LocalBusiness",
         "@id": "https://cabschennai.in/travel-guide#localbusiness",
         "name": "City Cabs Chennai",
+        "image": "https://cabschennai.in/og-image.jpg",
         "url": "https://cabschennai.in",
-        "telephone": "+91-8428297982"
+        "telephone": "+91-8428297982",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "12/20, 16th St, Nehru Colony, Pazhavanthangal",
+          "addressLocality": "Chennai",
+          "addressRegion": "Tamil Nadu",
+          "postalCode": "600061",
+          "addressCountry": "IN"
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "00:00",
+          "closes": "23:59"
+        }
       }
     ]
   };
