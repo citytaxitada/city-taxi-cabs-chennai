@@ -109,32 +109,34 @@ const Chatbot = () => {
             </div>
           </CardHeader>
           <CardContent className="p-4">
-            {/* Messages */}
-            <div className="h-[300px] overflow-y-auto mb-4 space-y-3 scrollbar-thin">
-              {messages.map((msg, index) => (
-                <div
-                  key={index}
-                  className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
-                >
+            {/* Messages - newest at top */}
+            <div className="h-[300px] overflow-y-auto mb-4 space-y-3 scrollbar-thin flex flex-col-reverse">
+              <div className="space-y-3">
+                {isLoading && (
+                  <div className="flex justify-start">
+                    <div className="bg-muted rounded-lg p-3 flex items-center gap-2">
+                      <Loader2 className="h-4 w-4 animate-spin text-primary" />
+                      <span className="text-sm text-muted-foreground">Typing...</span>
+                    </div>
+                  </div>
+                )}
+                {[...messages].reverse().map((msg, index) => (
                   <div
-                    className={`max-w-[85%] rounded-lg p-3 ${
-                      msg.role === "user"
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-muted text-foreground"
-                    }`}
+                    key={index}
+                    className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
                   >
-                    <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
+                    <div
+                      className={`max-w-[85%] rounded-lg p-3 ${
+                        msg.role === "user"
+                          ? "bg-primary text-primary-foreground"
+                          : "bg-muted text-foreground"
+                      }`}
+                    >
+                      <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
+                    </div>
                   </div>
-                </div>
-              ))}
-              {isLoading && (
-                <div className="flex justify-start">
-                  <div className="bg-muted rounded-lg p-3 flex items-center gap-2">
-                    <Loader2 className="h-4 w-4 animate-spin text-primary" />
-                    <span className="text-sm text-muted-foreground">Typing...</span>
-                  </div>
-                </div>
-              )}
+                ))}
+              </div>
             </div>
 
             {/* Input */}
