@@ -6,10 +6,54 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Phone, Mail, MapPin, Clock, MessageCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import { useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+
+const contactFaqs = [
+  {
+    question: "What taxi services does City Cabs Chennai offer?",
+    answer: "City Cabs Chennai provides comprehensive taxi services including airport transfers to Chennai International Airport, outstation trips to popular destinations like Pondicherry, Tirupati, Coimbatore, and Bangalore, full-day rentals (12 hours/120 km), half-day rentals (4 hours/40 km), corporate transportation, wedding car rentals, and intercity travel across Tamil Nadu. We operate 24/7 with professional drivers and well-maintained vehicles."
+  },
+  {
+    question: "What types of vehicles are available for booking?",
+    answer: "Our diverse fleet includes Hyundai Aura sedans (4 passengers), Toyota Innova Crysta SUVs (6-7 passengers), and Tempo Traveller maxi cabs (12-17 passengers). All vehicles are air-conditioned, regularly serviced, sanitized, and equipped with GPS tracking for your safety and comfort. Choose the perfect vehicle based on your group size and luggage requirements."
+  },
+  {
+    question: "How do I book a taxi with City Cabs Chennai?",
+    answer: "Booking is quick and easy! Call us at +91 8428297982 for instant booking, message us on WhatsApp for quick quotes, email booking@cabschennai.in with your travel details, or use our online booking form on this website. We accept advance bookings and provide immediate confirmation with driver details sent to your phone and email."
+  },
+  {
+    question: "What are your taxi rates and pricing structure?",
+    answer: "We offer transparent, competitive pricing with no hidden charges. Sedan rates start at ₹12/km, SUV rates at ₹18/km, and Maxi Cab rates at ₹22/km. Airport transfers have fixed rates based on distance. Outstation trips are calculated based on distance and duration. Driver allowance, toll charges, and parking fees are additional. Request a free quote for accurate pricing tailored to your specific journey."
+  },
+  {
+    question: "What areas does City Cabs Chennai serve?",
+    answer: "Based in Pazhavanthangal near Chennai International Airport, we serve all areas of Chennai including T Nagar, Anna Nagar, Velachery, OMR, Guindy, Adyar, Mylapore, and surrounding suburbs. For outstation trips, we cover Tamil Nadu, Kerala, Karnataka, and Andhra Pradesh. Popular routes include Chennai to Pondicherry, Chennai to Bangalore, Chennai to Coimbatore, Chennai to Tirupati, and Chennai to Madurai."
+  },
+  {
+    question: "Is advance booking required for Chennai taxi services?",
+    answer: "While we accept last-minute bookings based on availability, advance booking is recommended especially during peak seasons, holidays, festivals, weekends, and for outstation trips. Advance booking ensures vehicle availability, better planning, preferred vehicle selection, and confirmed driver assignment. Book at least 24-48 hours in advance for outstation trips and 2-4 hours for local Chennai taxi services."
+  },
+  {
+    question: "What is one-way drop service and how does it work?",
+    answer: "Our one-way drop service allows you to travel from Chennai to any destination without paying for return journey. You only pay for the distance traveled one way plus applicable toll charges. This is ideal for airport pickups/drops, intercity relocations, and outstation travel where you don't need a return ride. Minimum charges apply based on route (typically 140km minimum). Book via phone, WhatsApp, or our website for instant quotes."
+  },
+  {
+    question: "How do I book airport pickup for late-night or early morning flights?",
+    answer: "We provide 24/7 airport transfer services for all flight timings including red-eye and early morning flights. Our drivers track your flight status in real-time to adjust for delays. For international arrivals, we offer meet & greet service at the terminal exit with name board display. Book at least 4 hours in advance for domestic flights and 6 hours for international arrivals. Night surcharge of 10% applies between 10 PM - 6 AM."
+  },
+  {
+    question: "What is the one-way fare from Chennai Airport to popular destinations?",
+    answer: "One-way drop fares from Chennai Airport (MAA): To T Nagar/Anna Nagar: ₹800-1000 (Sedan), To OMR/Velachery: ₹700-900, To Pondicherry: ₹2400-2800, To Tirupati: ₹2200-2600, To Bangalore: ₹4500-5500. Fares include fuel and driver charges. Toll, parking, and night surcharges are extra. SUVs cost approximately 40% more. Get exact quotes by sharing your pickup and drop locations."
+  },
+  {
+    question: "Do you provide airport transfers for both domestic and international terminals?",
+    answer: "Yes, we serve both Domestic Terminal 1 (T1) and International Terminal (T3) at Chennai International Airport (MAA). Our drivers are familiar with terminal layouts, pickup zones, and airport protocols. For arrivals, we wait at designated pickup points with name boards. For departures, we drop at the correct terminal entrance based on your airline. We also provide assistance with luggage and can arrange wheelchair support on request."
+  }
+];
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -41,130 +85,155 @@ export default function Contact() {
     }
   };
 
+  const schemaData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ContactPage",
+        "@id": "https://cabschennai.in/contact#contactpage",
+        "url": "https://cabschennai.in/contact",
+        "name": "Contact City Cabs Chennai",
+        "description": "Get in touch with City Cabs Chennai for reliable taxi services",
+        "isPartOf": { "@id": "https://cabschennai.in/#website" }
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://cabschennai.in/#localbusiness",
+        "name": "City Cabs Chennai",
+        "image": "https://cabschennai.in/og-image.jpg",
+        "telephone": "+918428297982",
+        "email": "booking@cabschennai.in",
+        "url": "https://cabschennai.in",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
+          "addressLocality": "Chennai",
+          "addressRegion": "Tamil Nadu",
+          "postalCode": "600101",
+          "addressCountry": "IN"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "12.9941",
+          "longitude": "80.1709"
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        "priceRange": "₹₹",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "bestRating": "5",
+          "worstRating": "1",
+          "ratingCount": "350"
+        },
+        "areaServed": { "@type": "City", "name": "Chennai" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://cabschennai.in/#organization",
+        "name": "City Cabs Chennai",
+        "url": "https://cabschennai.in",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://cabschennai.in/og-image.jpg",
+          "width": "1200",
+          "height": "630"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+918428297982",
+          "contactType": "customer service",
+          "email": "booking@cabschennai.in",
+          "availableLanguage": ["English", "Tamil", "Hindi"],
+          "areaServed": "IN"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cabschennai.in/contact#webpage",
+        "url": "https://cabschennai.in/contact",
+        "name": "Contact City Cabs Chennai - 24/7 Taxi Booking",
+        "description": "Contact City Cabs Chennai for reliable taxi services. Call +91 8428297982 for airport transfers, outstation cabs, and local taxi booking.",
+        "isPartOf": { "@id": "https://cabschennai.in/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cabschennai.in/contact#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cabschennai.in/" },
+          { "@type": "ListItem", "position": 2, "name": "Contact", "item": "https://cabschennai.in/contact" }
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cabschennai.in/#website",
+        "url": "https://cabschennai.in",
+        "name": "City Cabs Chennai",
+        "publisher": { "@id": "https://cabschennai.in/#organization" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": contactFaqs.map(faq => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      },
+      {
+        "@type": "TaxiService",
+        "@id": "https://cabschennai.in/#taxiservice",
+        "name": "City Cabs Chennai Airport Transfer",
+        "serviceType": "Airport Transfer",
+        "provider": { "@id": "https://cabschennai.in/#organization" },
+        "areaServed": {
+          "@type": "City",
+          "name": "Chennai"
+        },
+        "availableChannel": {
+          "@type": "ServiceChannel",
+          "servicePhone": "+918428297982",
+          "serviceUrl": "https://cabschennai.in"
+        }
+      },
+      {
+        "@type": "Place",
+        "@id": "https://cabschennai.in/contact#airport",
+        "name": "Chennai International Airport",
+        "alternateName": "MAA",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "12.9941",
+          "longitude": "80.1709"
+        }
+      }
+    ]
+  };
+
   return (
     <>
       <Helmet>
-        <title>Contact Us - City Cabs Chennai | Get in Touch</title>
-        <meta name="description" content="Contact City Cabs Chennai for reliable taxi services. Call +91 8428297982, email booking@cabschennai.in. 24/7 booking available. Located near Chennai International Airport, Pazhavanthangal. Professional drivers, clean vehicles, competitive rates for airport transfers and outstation trips." />
-        <meta name="keywords" content="Chennai taxi contact, City Cabs Chennai phone, Chennai airport taxi booking, taxi service Chennai contact number, cab booking Chennai" />
+        <title>Contact Us - City Cabs Chennai | 24/7 Taxi Booking | +91 8428297982</title>
+        <meta name="description" content="Contact City Cabs Chennai for reliable taxi services. Call +91 8428297982, email booking@cabschennai.in. 24/7 airport transfers, outstation cabs, one-way drops. Located near Chennai International Airport." />
+        <meta name="keywords" content="Chennai taxi contact, City Cabs Chennai phone, Chennai airport taxi booking, taxi service Chennai contact number, cab booking Chennai, one way cab Chennai" />
         <link rel="canonical" href="https://cabschennai.in/contact" />
-        <meta property="og:title" content="Contact Us - City Cabs Chennai | Get in Touch" />
+        <meta property="og:title" content="Contact Us - City Cabs Chennai | 24/7 Taxi Booking" />
         <meta property="og:description" content="Contact City Cabs Chennai for reliable taxi services. Call +91 8428297982, email booking@cabschennai.in. 24/7 booking available." />
         <meta property="og:url" content="https://cabschennai.in/contact" />
         <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Contact Us - City Cabs Chennai" />
         <meta name="twitter:description" content="Contact City Cabs Chennai for reliable taxi services. Available 24/7." />
         <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@graph": [
-              {
-                "@type": "ContactPage",
-                "@id": "https://cabschennai.in/contact#contactpage",
-                "url": "https://cabschennai.in/contact",
-                "name": "Contact City Cabs Chennai",
-                "description": "Get in touch with City Cabs Chennai for reliable taxi services",
-                "isPartOf": { "@id": "https://cabschennai.in/contact#website" }
-              },
-              {
-                "@type": "LocalBusiness",
-                "@id": "https://cabschennai.in/contact#localbusiness",
-                "name": "City Cabs Chennai",
-                "image": { "@id": "https://cabschennai.in/contact#logo" },
-                "telephone": "+918428297982",
-                "email": "booking@cabschennai.in",
-                "url": "https://cabschennai.in",
-                "address": {
-                  "@type": "PostalAddress",
-                  "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
-                  "addressLocality": "Chennai",
-                  "addressRegion": "Tamil Nadu",
-                  "postalCode": "600101",
-                  "addressCountry": "IN"
-                },
-                "geo": { "@id": "https://cabschennai.in/contact#geo" },
-                "openingHoursSpecification": {
-                  "@type": "OpeningHoursSpecification",
-                  "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-                  "opens": "00:00",
-                  "closes": "23:59"
-                },
-                "priceRange": "₹₹",
-                "aggregateRating": { "@id": "https://cabschennai.in/contact#rating" },
-                "areaServed": { "@type": "City", "name": "Chennai" }
-              },
-              {
-                "@type": "Organization",
-                "@id": "https://cabschennai.in/contact#organization",
-                "name": "City Cabs Chennai",
-                "url": "https://cabschennai.in",
-                "logo": { "@id": "https://cabschennai.in/contact#logo" },
-                "contactPoint": {
-                  "@type": "ContactPoint",
-                  "telephone": "+918428297982",
-                  "contactType": "customer service",
-                  "email": "booking@cabschennai.in",
-                  "availableLanguage": ["English", "Tamil", "Hindi"],
-                  "areaServed": "IN"
-                },
-                "address": {
-                  "@type": "PostalAddress",
-                  "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
-                  "addressLocality": "Chennai",
-                  "addressRegion": "Tamil Nadu",
-                  "postalCode": "600101",
-                  "addressCountry": "IN"
-                }
-              },
-              {
-                "@type": "WebPage",
-                "@id": "https://cabschennai.in/contact#webpage",
-                "url": "https://cabschennai.in/contact",
-                "name": "Contact City Cabs Chennai",
-                "description": "Contact City Cabs Chennai for reliable taxi services",
-                "isPartOf": { "@id": "https://cabschennai.in/contact#website" }
-              },
-              {
-                "@type": "GeoCoordinates",
-                "@id": "https://cabschennai.in/contact#geo",
-                "latitude": "13.0827",
-                "longitude": "80.2707"
-              },
-              {
-                "@type": "BreadcrumbList",
-                "@id": "https://cabschennai.in/contact#breadcrumb",
-                "itemListElement": [
-                  { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cabschennai.in/" },
-                  { "@type": "ListItem", "position": 2, "name": "Contact", "item": "https://cabschennai.in/contact" }
-                ]
-              },
-              {
-                "@type": "WebSite",
-                "@id": "https://cabschennai.in/contact#website",
-                "url": "https://cabschennai.in",
-                "name": "City Cabs Chennai",
-                "publisher": { "@id": "https://cabschennai.in/contact#organization" }
-              },
-              {
-                "@type": "ImageObject",
-                "@id": "https://cabschennai.in/contact#logo",
-                "url": "https://cabschennai.in/logo.png",
-                "width": "250",
-                "height": "60",
-                "caption": "City Cabs Chennai Logo"
-              },
-              {
-                "@type": "AggregateRating",
-                "@id": "https://cabschennai.in/contact#rating",
-                "itemReviewed": { "@id": "https://cabschennai.in/contact#localbusiness" },
-                "ratingValue": "4.8",
-                "bestRating": "5",
-                "worstRating": "1",
-                "ratingCount": "350"
-              }
-            ]
-          })}
+          {JSON.stringify(schemaData)}
         </script>
       </Helmet>
 
@@ -198,7 +267,7 @@ export default function Contact() {
                     <CardContent className="space-y-6">
                       <div className="flex items-start gap-4">
                         <div className="p-3 bg-primary/10 rounded-lg">
-                          <Phone className="h-5 w-5 text-primary" />
+                          <Phone className="h-5 w-5 text-primary" aria-hidden="true" />
                         </div>
                         <div>
                           <h3 className="font-semibold mb-1">Phone</h3>
@@ -209,7 +278,7 @@ export default function Contact() {
 
                       <div className="flex items-start gap-4">
                         <div className="p-3 bg-primary/10 rounded-lg">
-                          <Mail className="h-5 w-5 text-primary" />
+                          <Mail className="h-5 w-5 text-primary" aria-hidden="true" />
                         </div>
                         <div>
                           <h3 className="font-semibold mb-1">Email</h3>
@@ -220,7 +289,7 @@ export default function Contact() {
 
                       <div className="flex items-start gap-4">
                         <div className="p-3 bg-primary/10 rounded-lg">
-                          <MapPin className="h-5 w-5 text-primary" />
+                          <MapPin className="h-5 w-5 text-primary" aria-hidden="true" />
                         </div>
                         <div>
                           <h3 className="font-semibold mb-1">Address</h3>
@@ -234,7 +303,7 @@ export default function Contact() {
 
                       <div className="flex items-start gap-4">
                         <div className="p-3 bg-primary/10 rounded-lg">
-                          <Clock className="h-5 w-5 text-primary" />
+                          <Clock className="h-5 w-5 text-primary" aria-hidden="true" />
                         </div>
                         <div>
                           <h3 className="font-semibold mb-1">Business Hours</h3>
@@ -251,7 +320,7 @@ export default function Contact() {
                   <Card>
                     <CardHeader>
                       <CardTitle className="flex items-center gap-2">
-                        <MessageCircle className="h-5 w-5" />
+                        <MessageCircle className="h-5 w-5" aria-hidden="true" />
                         Quick Links - Instant Support
                       </CardTitle>
                       <CardDescription>Get immediate assistance through multiple channels</CardDescription>
@@ -259,20 +328,20 @@ export default function Contact() {
                     <CardContent>
                       <div className="space-y-3">
                         <Button variant="default" size="lg" className="w-full justify-start" asChild>
-                          <a href="https://wa.me/918428297982?text=Hello%20City%20Cabs!%20I%20need%20assistance." target="_blank" rel="noopener noreferrer">
-                            <MessageCircle className="mr-2 h-5 w-5" />
+                          <a href="https://wa.me/918428297982?text=Hello%20City%20Cabs!%20I%20need%20assistance." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp with City Cabs Chennai">
+                            <MessageCircle className="mr-2 h-5 w-5" aria-hidden="true" />
                             Chat on WhatsApp
                           </a>
                         </Button>
                         <Button variant="outline" size="lg" className="w-full justify-start" asChild>
-                          <a href="tel:+918428297982">
-                            <Phone className="mr-2 h-5 w-5" />
+                          <a href="tel:+918428297982" aria-label="Call City Cabs Chennai at +91 8428297982">
+                            <Phone className="mr-2 h-5 w-5" aria-hidden="true" />
                             Call Now - 24/7 Available
                           </a>
                         </Button>
                         <Button variant="outline" size="lg" className="w-full justify-start" asChild>
-                          <a href="mailto:booking@cabschennai.in">
-                            <Mail className="mr-2 h-5 w-5" />
+                          <a href="mailto:booking@cabschennai.in" aria-label="Email City Cabs Chennai">
+                            <Mail className="mr-2 h-5 w-5" aria-hidden="true" />
                             Email Us
                           </a>
                         </Button>
@@ -301,6 +370,7 @@ export default function Contact() {
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                           required
+                          aria-required="true"
                         />
                       </div>
 
@@ -312,6 +382,7 @@ export default function Contact() {
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                           required
+                          aria-required="true"
                         />
                       </div>
 
@@ -323,6 +394,7 @@ export default function Contact() {
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                           required
+                          aria-required="true"
                         />
                       </div>
 
@@ -334,6 +406,7 @@ export default function Contact() {
                           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                           rows={5}
                           required
+                          aria-required="true"
                         />
                       </div>
 
@@ -351,102 +424,54 @@ export default function Contact() {
             </div>
           </section>
 
-          {/* Map Section */}
+          {/* Map Section - Centered on Chennai International Airport */}
           <section className="py-16 bg-secondary/5">
             <div className="container mx-auto px-4">
-              <h2 className="text-3xl font-bold text-center mb-4 text-primary">Find City Cabs Chennai on the Map</h2>
+              <h2 className="text-3xl font-bold text-center mb-4 text-primary">Chennai International Airport (MAA) - Service Area</h2>
               <p className="text-center text-muted-foreground mb-8 max-w-2xl mx-auto text-justify">
-                Located conveniently near Chennai International Airport in Pazhavanthangal. Easy access from all major areas of Chennai including T Nagar, Anna Nagar, Velachery, and OMR. Our strategic location ensures quick pickup for airport transfers and outstation trips.
+                We provide 24/7 airport pickup and drop services at Chennai International Airport (MAA). Our drivers are stationed near the airport for quick pickups. Easy access to all terminals - Domestic (T1) and International (T3). Book your airport transfer now!
               </p>
               <div className="w-full h-[500px] rounded-lg overflow-hidden shadow-lg border-2 border-primary/20">
                 <iframe 
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.389!2d80.268477!3d13.0827!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDA0JzU3LjgiTiA4MMKwMTYnMDYuNSJF!5e0!3m2!1sen!2sin!4v1637234567890!5m2!1sen!2sin"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.9368799999!2d80.16898!3d12.9941!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525f0d7c4e7f8d%3A0x7e8a7a7a7a7a7a7a!2sChennai%20International%20Airport!5e0!3m2!1sen!2sin!4v1701590000000!5m2!1sen!2sin"
                   width="100%" 
                   height="100%"
                   style={{ border: 0 }}
                   loading="lazy"
-                  title="City Cab Outstation - Chennai Airport Taxi Service Location Map - 12/20, 16th St, Nehru Colony, Pazhavanthangal, Chennai 600061"
+                  title="Chennai International Airport (MAA) - City Cabs Chennai Service Area Map"
                   allowFullScreen
                   referrerPolicy="no-referrer-when-downgrade"
+                  aria-label="Google Maps showing Chennai International Airport location"
                 />
               </div>
             </div>
           </section>
 
-          {/* FAQ Section */}
+          {/* FAQ Section with Accordion */}
           <section className="py-16 bg-background">
             <div className="container mx-auto px-4">
               <h2 className="text-3xl font-bold text-center mb-4 text-primary">Frequently Asked Questions - Chennai Taxi Services</h2>
               <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto text-justify">
-                Get answers to common questions about City Cabs Chennai taxi services, airport transfers, outstation trips, vehicle options, booking process, payment methods, and more.
+                Get answers to common questions about City Cabs Chennai taxi services, airport transfers, outstation trips, one-way drops, vehicle options, booking process, payment methods, and more.
               </p>
               
-              <div className="max-w-4xl mx-auto space-y-4">
-                <Card className="border-l-4 border-l-primary">
-                  <CardHeader>
-                    <CardTitle className="text-xl text-primary">What taxi services does City Cabs Chennai offer?</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground text-justify">
-                      City Cabs Chennai provides comprehensive taxi services including airport transfers to Chennai International Airport, outstation trips to popular destinations like Pondicherry, Tirupati, Coimbatore, and Bangalore, full-day rentals (12 hours/120 km), half-day rentals (4 hours/40 km), corporate transportation, wedding car rentals, and intercity travel across Tamil Nadu. We operate 24/7 with professional drivers and well-maintained vehicles.
-                    </p>
-                  </CardContent>
-                </Card>
-
-                <Card className="border-l-4 border-l-secondary">
-                  <CardHeader>
-                    <CardTitle className="text-xl text-primary">What types of vehicles are available for booking?</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground text-justify">
-                      Our diverse fleet includes Hyundai Aura sedans (4 passengers), Toyota Innova Crysta SUVs (6-7 passengers), and Tempo Traveller maxi cabs (12-17 passengers). All vehicles are air-conditioned, regularly serviced, sanitized, and equipped with GPS tracking for your safety and comfort. Choose the perfect vehicle based on your group size and luggage requirements.
-                    </p>
-                  </CardContent>
-                </Card>
-
-                <Card className="border-l-4 border-l-primary">
-                  <CardHeader>
-                    <CardTitle className="text-xl text-primary">How do I book a taxi with City Cabs Chennai?</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground text-justify">
-                      Booking is quick and easy! Call us at +91 8428297982 for instant booking, message us on WhatsApp for quick quotes, email booking@cabschennai.in with your travel details, or use our online booking form on this website. We accept advance bookings and provide immediate confirmation with driver details sent to your phone and email.
-                    </p>
-                  </CardContent>
-                </Card>
-
-                <Card className="border-l-4 border-l-secondary">
-                  <CardHeader>
-                    <CardTitle className="text-xl text-primary">What are your taxi rates and pricing structure?</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground text-justify">
-                      We offer transparent, competitive pricing with no hidden charges. Sedan rates start at ₹12/km, SUV rates at ₹18/km, and Maxi Cab rates at ₹22/km. Airport transfers have fixed rates based on distance. Outstation trips are calculated based on distance and duration. Driver allowance, toll charges, and parking fees are additional. Request a free quote for accurate pricing tailored to your specific journey.
-                    </p>
-                  </CardContent>
-                </Card>
-
-                <Card className="border-l-4 border-l-primary">
-                  <CardHeader>
-                    <CardTitle className="text-xl text-primary">What areas does City Cabs Chennai serve?</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground text-justify">
-                      Based in Pazhavanthangal near Chennai International Airport, we serve all areas of Chennai including T Nagar, Anna Nagar, Velachery, OMR, Guindy, Adyar, Mylapore, and surrounding suburbs. For outstation trips, we cover Tamil Nadu, Kerala, Karnataka, and Andhra Pradesh. Popular routes include Chennai to Pondicherry, Chennai to Bangalore, Chennai to Coimbatore, Chennai to Tirupati, and Chennai to Madurai.
-                    </p>
-                  </CardContent>
-                </Card>
-
-                <Card className="border-l-4 border-l-secondary">
-                  <CardHeader>
-                    <CardTitle className="text-xl text-primary">Is advance booking required for Chennai taxi services?</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground text-justify">
-                      While we accept last-minute bookings based on availability, advance booking is recommended especially during peak seasons, holidays, festivals, weekends, and for outstation trips. Advance booking ensures vehicle availability, better planning, preferred vehicle selection, and confirmed driver assignment. Book at least 24-48 hours in advance for outstation trips and 2-4 hours for local Chennai taxi services.
-                    </p>
-                  </CardContent>
-                </Card>
+              <div className="max-w-4xl mx-auto">
+                <Accordion type="single" collapsible className="space-y-3">
+                  {contactFaqs.map((faq, index) => (
+                    <AccordionItem 
+                      key={index} 
+                      value={`faq-${index}`}
+                      className="border rounded-lg px-6 bg-background shadow-sm"
+                    >
+                      <AccordionTrigger className="text-left hover:no-underline py-4">
+                        <span className="font-semibold text-primary text-sm md:text-base">{faq.question}</span>
+                      </AccordionTrigger>
+                      <AccordionContent className="text-muted-foreground text-sm md:text-base pb-4 text-justify">
+                        {faq.answer}
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
               </div>
             </div>
           </section>
@@ -455,21 +480,21 @@ export default function Contact() {
           <section className="py-16 bg-gradient-to-r from-secondary/5 to-primary/5 border-y-2 border-primary">
             <div className="container mx-auto px-4">
               <div className="max-w-3xl mx-auto text-center">
-                <MessageCircle className="h-16 w-16 text-primary mx-auto mb-4" />
+                <MessageCircle className="h-16 w-16 text-primary mx-auto mb-4" aria-hidden="true" />
                 <h2 className="text-3xl font-bold mb-4 text-primary">Need Immediate Assistance? Chat With Us Now!</h2>
                 <p className="text-lg text-muted-foreground mb-8 text-justify">
                   Get instant support through our live chat channels. Whether you need urgent taxi booking, have questions about our services, want to modify an existing booking, or need assistance with your journey, our customer support team is available 24/7 to help you. Connect via WhatsApp for fastest response time or call us directly for immediate booking confirmation.
                 </p>
                 <div className="grid gap-4 md:grid-cols-2 max-w-2xl mx-auto">
                   <Button size="lg" className="h-16 text-lg bg-primary hover:bg-primary/90" asChild>
-                    <a href="https://wa.me/918428297982?text=Hello%20City%20Cabs!%20I%20need%20assistance%20with%20booking." target="_blank" rel="noopener noreferrer">
-                      <MessageCircle className="mr-2 h-6 w-6" />
+                    <a href="https://wa.me/918428297982?text=Hello%20City%20Cabs!%20I%20need%20assistance%20with%20booking." target="_blank" rel="noopener noreferrer" aria-label="Start WhatsApp chat with City Cabs Chennai">
+                      <MessageCircle className="mr-2 h-6 w-6" aria-hidden="true" />
                       WhatsApp Live Chat
                     </a>
                   </Button>
                   <Button size="lg" variant="outline" className="h-16 text-lg border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground" asChild>
-                    <a href="tel:+918428297982">
-                      <Phone className="mr-2 h-6 w-6" />
+                    <a href="tel:+918428297982" aria-label="Call City Cabs Chennai now">
+                      <Phone className="mr-2 h-6 w-6" aria-hidden="true" />
                       Call Now - 24/7
                     </a>
                   </Button>
@@ -498,10 +523,10 @@ export default function Contact() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <Button size="lg" className="bg-primary hover:bg-primary/90" asChild>
-                  <a href="/#home">Book Your Ride Now</a>
+                  <a href="/#home" aria-label="Book your ride now with City Cabs Chennai">Book Your Ride Now</a>
                 </Button>
                 <Button size="lg" variant="outline" className="border-2 border-secondary text-secondary hover:bg-secondary hover:text-secondary-foreground" asChild>
-                  <a href="/about">Learn More About Us</a>
+                  <a href="/about" aria-label="Learn more about City Cabs Chennai">Learn More About Us</a>
                 </Button>
               </div>
             </div>
