@@ -192,6 +192,11 @@ const Footer = () => {
                   Best Practices
                 </Link>
               </li>
+              <li>
+                <Link to="/data-deletion" className="text-muted-foreground hover:text-primary transition-colors">
+                  Data Deletion
+                </Link>
+              </li>
             </ul>
           </div>
         </div>

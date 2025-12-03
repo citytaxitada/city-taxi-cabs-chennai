@@ -46,6 +46,61 @@ const escapeHtml = (text: string | null | undefined): string => {
   return String(text).replace(/[&<>"']/g, (m) => map[m]);
 };
 
+// Send WhatsApp message using Cloud API
+async function sendWhatsAppMessage(to: string, message: string): Promise<boolean> {
+  try {
+    const accessToken = Deno.env.get("WHATSAPP_ACCESS_TOKEN");
+    const phoneNumberId = Deno.env.get("WHATSAPP_PHONE_NUMBER_ID");
+
+    if (!accessToken || !phoneNumberId) {
+      console.log("WhatsApp credentials not configured, skipping WhatsApp notification");
+      return false;
+    }
+
+    // Clean phone number
+    let cleanPhone = to.replace(/\D/g, "");
+    if (cleanPhone.startsWith("0")) {
+      cleanPhone = "91" + cleanPhone.substring(1);
+    } else if (!cleanPhone.startsWith("91") && cleanPhone.length === 10) {
+      cleanPhone = "91" + cleanPhone;
+    }
+
+    const response = await fetch(
+      `https://graph.facebook.com/v18.0/${phoneNumberId}/messages`,
+      {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${accessToken}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          messaging_product: "whatsapp",
+          recipient_type: "individual",
+          to: cleanPhone,
+          type: "text",
+          text: { 
+            preview_url: true,
+            body: message 
+          }
+        }),
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      console.error("WhatsApp API error:", result);
+      return false;
+    }
+
+    console.log("WhatsApp message sent to:", cleanPhone);
+    return true;
+  } catch (error) {
+    console.error("WhatsApp send error:", error);
+    return false;
+  }
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -93,7 +148,7 @@ serve(async (req) => {
       .map((loc: any) => loc.value)
       .join(" → ");
 
-    // Send email
+    // Send email to admin
     const emailHtml = `
       <h2>New Booking Request - ${escapeHtml(bookingData.booking_reference)}</h2>
       <table style="border-collapse: collapse; width: 100%; max-width: 600px;">
@@ -119,7 +174,7 @@ serve(async (req) => {
         </tr>
         <tr>
           <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Vehicle</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(bookingData.vehicles.name)}</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(bookingData.vehicles?.name || 'Not specified')}</td>
         </tr>
         <tr style="background: #f5f5f5;">
           <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Pickup</td>
@@ -157,10 +212,10 @@ serve(async (req) => {
       </p>
     `;
 
-    // Send to admin
+    // Send to admin - UPDATED EMAIL ADDRESS
     const { error: adminEmailError } = await resend.emails.send({
-      from: "City Cabs Chennai <booking@citycabs.in>",
-      to: ["citytaxitada@gmail.com"],
+      from: "City Cabs Chennai <booking@cabschennai.in>",
+      to: ["booking@cabschennai.in"],
       subject: `New Booking #${bookingData.booking_reference} - ${bookingData.customer_name}`,
       html: emailHtml,
     });
@@ -186,7 +241,7 @@ serve(async (req) => {
         </tr>
         <tr style="background: #f5f5f5;">
           <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Vehicle</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(bookingData.vehicles.name)}</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(bookingData.vehicles?.name || 'Not specified')}</td>
         </tr>
         <tr>
           <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Pickup</td>
@@ -219,7 +274,7 @@ serve(async (req) => {
 
       <p style="margin-top: 20px;">
         <strong>Contact Us:</strong><br>
-        Email: booking@citycabs.in<br>
+        Email: booking@cabschennai.in<br>
         Phone: +91-84282-97982<br>
         WhatsApp: <a href="https://wa.me/918428297982">Click to Chat</a>
       </p>
@@ -230,7 +285,7 @@ serve(async (req) => {
     `;
 
     const { error: customerEmailError } = await resend.emails.send({
-      from: "City Cabs Chennai <booking@citycabs.in>",
+      from: "City Cabs Chennai <booking@cabschennai.in>",
       to: [bookingData.customer_email],
       subject: `Booking Confirmed - ${bookingData.booking_reference}`,
       html: customerEmailHtml,
@@ -240,14 +295,47 @@ serve(async (req) => {
       console.error('Customer email error:', customerEmailError);
     }
 
-    // Format WhatsApp message
-    const whatsappMessage = `🚖 *New Booking Request*
+    // Update email_sent_at timestamp
+    await supabase
+      .from("bookings")
+      .update({ email_sent_at: new Date().toISOString() })
+      .eq("id", bookingId);
+
+    // Send WhatsApp message to customer
+    const customerWhatsappMessage = `🚖 *Booking Confirmed!*
+
+Dear ${bookingData.customer_name},
+
+Thank you for booking with City Cabs Chennai!
+
+📋 *Booking Reference:* ${bookingData.booking_reference}
+
+📍 *Trip Details:*
+From: ${pickupText}
+To: ${dropoffText}
+Date: ${bookingData.pickup_date}
+Time: ${bookingData.pickup_time}
+
+🚗 Vehicle: ${bookingData.vehicles?.name || 'Will be assigned'}
+👥 Passengers: ${bookingData.adults} Adults, ${bookingData.kids} Kids
+💰 Estimated Fare: ₹${bookingData.total_fare}
+
+📞 We'll contact you within 1 hour to confirm.
+
+Need help? Reply to this message!
+
+🌐 https://cabschennai.in`;
+
+    const whatsappSent = await sendWhatsAppMessage(bookingData.customer_phone, customerWhatsappMessage);
+
+    // Format WhatsApp message for admin (fallback wa.me link)
+    const adminWhatsappMessage = `🚖 *New Booking Request*
 
 📋 *Booking Details*
 ━━━━━━━━━━━━━━━━
 Reference: *${bookingData.booking_reference}*
 Service: ${bookingData.service_type.replace(/_/g, ' ')}
-Vehicle: ${bookingData.vehicles.name}
+Vehicle: ${bookingData.vehicles?.name || 'Not specified'}
 
 👤 *Customer*
 ━━━━━━━━━━━━━━━━
@@ -272,46 +360,24 @@ Baggage: ${bookingData.bags_23kg} x 23kg, ${bookingData.bags_15kg} x 15kg
 ${bookingData.special_notes ? `📝 *Notes*: ${bookingData.special_notes}\n` : ''}
 ⚡ *Action*: Confirm within 1 hour!`;
 
-    // Generate customer WhatsApp message
-    const customerWhatsappMessage = `🚖 *Booking Confirmed*
-
-Thank you for booking with City Cabs Chennai!
-
-📋 *Your Booking*
-━━━━━━━━━━━━━━━━
-Reference: *${bookingData.booking_reference}*
-Service: ${bookingData.service_type.replace(/_/g, ' ')}
-Vehicle: ${bookingData.vehicles.name}
-
-📍 *Trip Details*
-━━━━━━━━━━━━━━━━
-From: ${pickupText}
-To: ${dropoffText}
-Date: ${bookingData.pickup_date}
-Time: ${bookingData.pickup_time}
-
-💰 *Estimated Fare*: ₹${bookingData.total_fare}
-
-📞 We'll contact you within 1 hour to confirm your booking.
-
-Need help? Reply to this message!`;
-
-    // Generate WhatsApp URLs
-    const customerWhatsappUrl = `https://wa.me/${bookingData.customer_phone.replace(/\D/g, '')}?text=${encodeURIComponent(customerWhatsappMessage)}`;
+    // Generate WhatsApp URLs (fallback)
+    const customerWhatsappUrl = `https://wa.me/${bookingData.customer_phone.replace(/\D/g, '')}?text=${encodeURIComponent(`Hi ${bookingData.customer_name}, your booking ${bookingData.booking_reference} is confirmed!`)}`;
     
     return new Response(
       JSON.stringify({ 
         success: true, 
         message: "Notifications sent successfully",
         bookingReference: bookingData.booking_reference,
-        whatsappMessage,
-        customerWhatsappUrl
+        whatsappMessage: adminWhatsappMessage,
+        customerWhatsappUrl,
+        whatsappApiSent: whatsappSent
       }),
       {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       }
     );
   } catch (error: any) {
+    console.error("Notification error:", error);
     return new Response(
       JSON.stringify({ 
         error: error.message || "Unknown error occurred"
