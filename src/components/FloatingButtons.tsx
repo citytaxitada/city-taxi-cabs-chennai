@@ -22,7 +22,7 @@ const FloatingButtons = () => {
     <>
       {/* WhatsApp Button */}
       <a
-        href="https://api.whatsapp.com/send/?phone=447424366129&text&type=phone_number&app_absent=0"
+        href="https://wa.me/918428297982?text=Hi%2C%20I%20need%20a%20cab%20booking"
         target="_blank"
         rel="noopener noreferrer"
         className="fixed bottom-24 right-4 md:right-6 z-40 group"
