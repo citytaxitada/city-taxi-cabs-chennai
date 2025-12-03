@@ -1,8 +1,24 @@
 import { Helmet } from 'react-helmet';
+import { Link } from 'react-router-dom';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import SocialShare from '@/components/SocialShare';
 import { Card, CardContent } from '@/components/ui/card';
-import { Car, Users, Award, Clock } from 'lucide-react';
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Car, Users, Award, Clock, Home } from 'lucide-react';
 
 export default function About() {
   const schemaGraph = {
@@ -24,10 +40,10 @@ export default function About() {
         "url": "https://cabschennai.in",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
+          "streetAddress": "12/20, 16th St, Nehru Colony, Pazhavanthangal",
           "addressLocality": "Chennai",
           "addressRegion": "Tamil Nadu",
-          "postalCode": "600101",
+          "postalCode": "600061",
           "addressCountry": "IN"
         },
         "geo": { "@id": "https://cabschennai.in/about#geo" },
@@ -74,11 +90,17 @@ export default function About() {
         "logo": { "@id": "https://cabschennai.in/about#logo" },
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
+          "streetAddress": "12/20, 16th St, Nehru Colony, Pazhavanthangal",
           "addressLocality": "Chennai",
           "addressRegion": "Tamil Nadu",
-          "postalCode": "600101",
+          "postalCode": "600061",
           "addressCountry": "IN"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+91-8428297982",
+          "contactType": "Customer Service",
+          "availableLanguage": ["English", "Tamil", "Hindi"]
         }
       },
       {
@@ -92,8 +114,8 @@ export default function About() {
       {
         "@type": "GeoCoordinates",
         "@id": "https://cabschennai.in/about#geo",
-        "latitude": "13.0827",
-        "longitude": "80.2707"
+        "latitude": "12.9941",
+        "longitude": "80.1709"
       },
       {
         "@type": "ImageObject",
@@ -102,15 +124,85 @@ export default function About() {
         "width": "250",
         "height": "60",
         "caption": "City Cabs Chennai Logo"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://cabschennai.in/about#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Who is City Cabs Chennai?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "City Cabs Chennai is a premier outstation cab service provider based in Chennai, offering reliable, comfortable, and affordable taxi services across Tamil Nadu and South India since many years."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What areas does City Cabs Chennai serve?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We serve Chennai and all major destinations across Tamil Nadu, Andhra Pradesh, Karnataka, and Kerala. Popular routes include Chennai to Bangalore, Pondicherry, Tirupati, Madurai, and many more."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are your drivers verified and professional?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, all our drivers are thoroughly background-verified, professionally trained, and experienced in long-distance travel. They prioritize passenger safety and comfort."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What types of vehicles do you offer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We offer a diverse fleet including Sedans (Swift Dzire, Etios), SUVs (Innova, Ertiga), and Maxi Cabs for groups. All vehicles are well-maintained and air-conditioned."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is City Cabs Chennai available 24/7?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, our booking and customer support services are available 24/7. You can book a cab any time of day or night for airport transfers, emergency travel, or planned trips."
+            }
+          }
+        ]
       }
     ]
   };
+
+  const faqs = [
+    {
+      question: "Who is City Cabs Chennai?",
+      answer: "City Cabs Chennai is a premier outstation cab service provider based in Chennai, offering reliable, comfortable, and affordable taxi services across Tamil Nadu and South India since many years. We've grown to become one of Chennai's most trusted names in outstation travel."
+    },
+    {
+      question: "What areas does City Cabs Chennai serve?",
+      answer: "We serve Chennai and all major destinations across Tamil Nadu, Andhra Pradesh, Karnataka, and Kerala. Popular routes include Chennai to Bangalore, Pondicherry, Tirupati, Madurai, Coimbatore, Ooty, and many more."
+    },
+    {
+      question: "Are your drivers verified and professional?",
+      answer: "Yes, all our drivers are thoroughly background-verified, professionally trained, and experienced in long-distance travel. They prioritize passenger safety and comfort, and are familiar with routes across South India."
+    },
+    {
+      question: "What types of vehicles do you offer?",
+      answer: "We offer a diverse fleet including Sedans (Swift Dzire, Etios, Hyundai Aura), SUVs (Innova, Ertiga, Crysta), and Maxi Cabs for groups. All vehicles are well-maintained, air-conditioned, and regularly serviced."
+    },
+    {
+      question: "Is City Cabs Chennai available 24/7?",
+      answer: "Yes, our booking and customer support services are available 24/7. You can book a cab any time of day or night for airport transfers, emergency travel, or planned trips."
+    }
+  ];
 
   return (
     <>
       <Helmet>
         <title>About Us - City Cabs Chennai | Premium Outstation Taxi Service</title>
         <meta name="description" content="Learn about City Cabs Chennai - Your trusted partner for premium outstation cab services in Chennai. Professional drivers, well-maintained fleet, and 24/7 customer support." />
+        <link rel="canonical" href="https://cabschennai.in/about" />
         <script type="application/ld+json">
           {JSON.stringify(schemaGraph)}
         </script>
@@ -120,6 +212,26 @@ export default function About() {
         <Header />
         
         <main className="flex-1">
+          {/* Breadcrumb */}
+          <div className="container mx-auto px-4 pt-20 pb-4">
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbItem>
+                  <BreadcrumbLink asChild>
+                    <Link to="/" className="flex items-center gap-1">
+                      <Home className="h-4 w-4" />
+                      Home
+                    </Link>
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbPage>About</BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
+          </div>
+
           {/* Hero Section */}
           <section className="bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-16">
             <div className="container mx-auto px-4">
@@ -133,8 +245,17 @@ export default function About() {
             </div>
           </section>
 
+          {/* Social Share */}
+          <div className="container mx-auto px-4">
+            <SocialShare 
+              url="https://cabschennai.in/about"
+              title="About City Cabs Chennai | Premium Outstation Taxi Service"
+              description="Your trusted partner for premium outstation cab services in Chennai. Professional drivers, well-maintained fleet, and 24/7 support."
+            />
+          </div>
+
           {/* Our Story */}
-          <section className="py-16 bg-background">
+          <section className="py-16 bg-background" id="our-story">
             <div className="container mx-auto px-4">
               <div className="max-w-4xl mx-auto">
                 <h2 className="text-3xl font-bold mb-6">Our Story</h2>
@@ -160,7 +281,7 @@ export default function About() {
           </section>
 
           {/* Why Choose Us */}
-          <section className="py-16 bg-muted/30">
+          <section className="py-16 bg-muted/30" id="why-choose-us">
             <div className="container mx-auto px-4">
               <h2 className="text-3xl font-bold text-center mb-12">Why Choose City Cabs?</h2>
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -224,7 +345,7 @@ export default function About() {
           </section>
 
           {/* Our Mission */}
-          <section className="py-16 bg-background">
+          <section className="py-16 bg-background" id="our-mission">
             <div className="container mx-auto px-4">
               <div className="max-w-4xl mx-auto">
                 <h2 className="text-3xl font-bold mb-6">Our Mission</h2>
@@ -238,7 +359,7 @@ export default function About() {
           </section>
 
           {/* Our Values */}
-          <section className="py-16 bg-muted/30">
+          <section className="py-16 bg-muted/30" id="our-values">
             <div className="container mx-auto px-4">
               <div className="max-w-4xl mx-auto">
                 <h2 className="text-3xl font-bold mb-8">Our Core Values</h2>
@@ -269,6 +390,25 @@ export default function About() {
                     </p>
                   </div>
                 </div>
+              </div>
+            </div>
+          </section>
+
+          {/* FAQ Section */}
+          <section className="py-16 bg-background" id="about-faq">
+            <div className="container mx-auto px-4">
+              <div className="max-w-4xl mx-auto">
+                <h2 className="text-3xl font-bold mb-8">Frequently Asked Questions</h2>
+                <Accordion type="single" collapsible className="w-full">
+                  {faqs.map((faq, index) => (
+                    <AccordionItem key={index} value={`faq-${index}`}>
+                      <AccordionTrigger className="text-left">{faq.question}</AccordionTrigger>
+                      <AccordionContent className="text-muted-foreground">
+                        {faq.answer}
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
               </div>
             </div>
           </section>

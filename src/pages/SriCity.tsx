@@ -1,18 +1,214 @@
 import { Helmet } from "react-helmet";
+import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SocialShare from "@/components/SocialShare";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { MapPin, Clock, Car, Building2, GraduationCap, Phone, MessageCircle } from "lucide-react";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { MapPin, Clock, Car, Building2, GraduationCap, Phone, MessageCircle, Home } from "lucide-react";
 
 const SriCity = () => {
-  const sriCitySchema = {
+  const schemaGraph = {
     "@context": "https://schema.org",
-    "@type": "TaxiService",
-    "name": "Chennai to Sri City Cab Service",
-    "description": "Reliable cab service from Chennai Airport to Sri City, Tada, Krea University. Affordable one-way and round trip taxi service.",
-    "areaServed": ["Chennai", "Sri City", "Tada", "Andhra Pradesh"]
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://cabschennai.in/sri-city#webpage",
+        "url": "https://cabschennai.in/sri-city",
+        "name": "Chennai to Sri City Cab Service | Krea University Taxi | Tada Drop Taxi",
+        "description": "Affordable Chennai to Sri City cab service. Direct taxi from Chennai Airport to Sri City, Krea University, Tada.",
+        "isPartOf": { "@id": "https://cabschennai.in/sri-city#website" }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cabschennai.in/sri-city#website",
+        "url": "https://cabschennai.in",
+        "name": "City Cabs Chennai",
+        "publisher": { "@id": "https://cabschennai.in/sri-city#organization" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://cabschennai.in/sri-city#organization",
+        "name": "City Cabs Chennai",
+        "url": "https://cabschennai.in",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://cabschennai.in/logo.png",
+          "width": "250",
+          "height": "60"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+91-8428297982",
+          "contactType": "Customer Service",
+          "availableLanguage": ["English", "Tamil", "Hindi"]
+        }
+      },
+      {
+        "@type": "TaxiService",
+        "@id": "https://cabschennai.in/sri-city#taxiservice",
+        "name": "Chennai to Sri City Cab Service",
+        "description": "Reliable cab service from Chennai Airport to Sri City, Tada, Krea University. Affordable one-way and round trip taxi service.",
+        "provider": { "@id": "https://cabschennai.in/sri-city#organization" },
+        "areaServed": ["Chennai", "Sri City", "Tada", "Andhra Pradesh"],
+        "priceRange": "₹₹"
+      },
+      {
+        "@type": "Place",
+        "@id": "https://cabschennai.in/sri-city#sricityplace",
+        "name": "Sri City",
+        "description": "Integrated business city located at Tada in Tirupati district of Andhra Pradesh, featuring industrial parks and educational institutions.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Tada",
+          "addressRegion": "Andhra Pradesh",
+          "addressCountry": "IN"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "13.6167",
+          "longitude": "80.0333"
+        }
+      },
+      {
+        "@type": "EducationalOrganization",
+        "@id": "https://cabschennai.in/sri-city#kreauniversity",
+        "name": "Krea University",
+        "description": "World-class university in Sri City offering undergraduate and postgraduate programs in liberal arts, sciences, business, and public policy.",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Sri City",
+          "addressLocality": "Tada",
+          "addressRegion": "Andhra Pradesh",
+          "addressCountry": "IN"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cabschennai.in/sri-city#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cabschennai.in/" },
+          { "@type": "ListItem", "position": 2, "name": "Sri City", "item": "https://cabschennai.in/sri-city" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://cabschennai.in/sri-city#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How far is Sri City from Chennai Airport?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sri City is approximately 22-30 km from Chennai International Airport (MAA). The journey takes about 30-45 minutes depending on traffic conditions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the cab fare from Chennai Airport to Krea University?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sedan one-way fare is ₹2,500-2,800 and SUV one-way fare is ₹3,500-4,000. Toll charges (approximately ₹100-150) are additional."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you offer student discounts for Krea University trips?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, we offer discounted rates for Krea University students and can accommodate academic schedules, semester breaks, and group bookings."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is 24/7 cab service available for Sri City airport transfers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, our service is available round-the-clock including early morning and late night pickups from Chennai Airport for Sri City travelers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What route is taken from Chennai Airport to Sri City?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The journey follows NH16 (National Highway 16) via Chennai Outer Ring Road, passing through Ponneri, Minjur, and Gummidipoondi before reaching Tada where Sri City is located."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "Service",
+        "@id": "https://cabschennai.in/sri-city#service",
+        "name": "Chennai Airport to Sri City Transfer",
+        "description": "Direct cab service from Chennai International Airport to Sri City Industrial Park and Krea University",
+        "provider": { "@id": "https://cabschennai.in/sri-city#organization" },
+        "areaServed": ["Chennai Airport", "Sri City", "Tada", "Krea University"],
+        "offers": {
+          "@type": "Offer",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "price": "2500",
+            "priceCurrency": "INR",
+            "minPrice": "2500",
+            "maxPrice": "4000"
+          }
+        }
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://cabschennai.in/sri-city#localbusiness",
+        "name": "City Cabs Chennai",
+        "url": "https://cabschennai.in",
+        "telephone": "+91-8428297982",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "12/20, 16th St, Nehru Colony, Pazhavanthangal",
+          "addressLocality": "Chennai",
+          "addressRegion": "Tamil Nadu",
+          "postalCode": "600061",
+          "addressCountry": "IN"
+        }
+      }
+    ]
   };
+
+  const faqs = [
+    {
+      question: "How far is Sri City from Chennai Airport?",
+      answer: "Sri City is approximately 22-30 km from Chennai International Airport (MAA). The journey takes about 30-45 minutes depending on traffic conditions via NH16."
+    },
+    {
+      question: "What is the cab fare from Chennai Airport to Krea University?",
+      answer: "Sedan one-way fare is ₹2,500-2,800 and SUV one-way fare is ₹3,500-4,000. Toll charges (approximately ₹100-150) are additional. Night surcharge may apply for late night pickups."
+    },
+    {
+      question: "Do you offer student discounts for Krea University trips?",
+      answer: "Yes, we offer discounted rates for Krea University students and can accommodate academic schedules, semester breaks, and group bookings. Contact us for special student packages."
+    },
+    {
+      question: "Is 24/7 cab service available for Sri City airport transfers?",
+      answer: "Yes, our service is available round-the-clock including early morning and late night pickups from Chennai Airport for Sri City travelers. We track flight timings for punctual service."
+    },
+    {
+      question: "What route is taken from Chennai Airport to Sri City?",
+      answer: "The journey follows NH16 (National Highway 16) via Chennai Outer Ring Road, passing through Ponneri, Minjur, and Gummidipoondi before reaching Tada where Sri City is located. It's a well-maintained four-lane highway."
+    }
+  ];
 
   return (
     <>
@@ -20,16 +216,37 @@ const SriCity = () => {
         <title>Chennai to Sri City Cab Service | Krea University Taxi | Tada Drop Taxi</title>
         <meta name="description" content="Affordable Chennai to Sri City cab service. Direct taxi from Chennai Airport to Sri City, Krea University, Tada. One-way ₹2500, Round trip available. Book 24/7." />
         <meta name="keywords" content="Chennai to Sri City cab, Chennai Airport to Sri City taxi, Krea University cab service, Tada taxi Chennai, Sri City drop taxi, Chennai to Andhra Pradesh cab" />
+        <link rel="canonical" href="https://cabschennai.in/sri-city" />
         <script type="application/ld+json">
-          {JSON.stringify(sriCitySchema)}
+          {JSON.stringify(schemaGraph)}
         </script>
       </Helmet>
 
       <div className="min-h-screen bg-background">
         <Header />
         
+        {/* Breadcrumb */}
+        <div className="container px-4 pt-20 pb-4">
+          <Breadcrumb>
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbLink asChild>
+                  <Link to="/" className="flex items-center gap-1">
+                    <Home className="h-4 w-4" />
+                    Home
+                  </Link>
+                </BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbPage>Sri City</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+        </div>
+
         {/* Hero Section */}
-        <section className="bg-gradient-to-r from-primary/10 to-secondary/10 py-12 mt-16">
+        <section className="bg-gradient-to-r from-primary/10 to-secondary/10 py-12">
           <div className="container px-4">
             <h1 className="text-4xl md:text-5xl font-bold text-center mb-4">
               Chennai to <span className="text-primary">Sri City</span> Cab Service
@@ -40,10 +257,19 @@ const SriCity = () => {
           </div>
         </section>
 
+        {/* Social Share */}
+        <div className="container px-4">
+          <SocialShare 
+            url="https://cabschennai.in/sri-city"
+            title="Chennai to Sri City Cab Service | Krea University Taxi"
+            description="Direct taxi from Chennai Airport to Sri City, Krea University, Tada. One-way from ₹2500. Book 24/7."
+          />
+        </div>
+
         {/* Main Content */}
         <section className="container px-4 py-12">
           {/* About Sri City */}
-          <Card className="mb-8">
+          <Card className="mb-8" id="about-sri-city">
             <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
               <CardTitle className="flex items-center gap-2">
                 <Building2 className="h-6 w-6 text-primary" />
@@ -64,7 +290,7 @@ const SriCity = () => {
           </Card>
 
           {/* How to Reach Sri City from Chennai Airport */}
-          <Card className="mb-8">
+          <Card className="mb-8" id="how-to-reach">
             <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
               <CardTitle className="flex items-center gap-2">
                 <MapPin className="h-6 w-6 text-primary" />
@@ -133,7 +359,7 @@ const SriCity = () => {
           </Card>
 
           {/* Pricing */}
-          <Card className="mb-8">
+          <Card className="mb-8" id="pricing">
             <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
               <CardTitle className="flex items-center gap-2">
                 <Car className="h-6 w-6 text-primary" />
@@ -165,7 +391,7 @@ const SriCity = () => {
           </Card>
 
           {/* Popular Pickup Points */}
-          <Card className="mb-8">
+          <Card className="mb-8" id="pickup-points">
             <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
               <CardTitle>Popular Pickup & Drop Points</CardTitle>
             </CardHeader>
@@ -214,6 +440,25 @@ const SriCity = () => {
                   </ul>
                 </div>
               </div>
+            </CardContent>
+          </Card>
+
+          {/* FAQ Section */}
+          <Card className="mb-8" id="sri-city-faq">
+            <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
+              <CardTitle>Frequently Asked Questions</CardTitle>
+            </CardHeader>
+            <CardContent className="p-6">
+              <Accordion type="single" collapsible className="w-full">
+                {faqs.map((faq, index) => (
+                  <AccordionItem key={index} value={`faq-${index}`}>
+                    <AccordionTrigger className="text-left">{faq.question}</AccordionTrigger>
+                    <AccordionContent className="text-muted-foreground">
+                      {faq.answer}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
             </CardContent>
           </Card>
 

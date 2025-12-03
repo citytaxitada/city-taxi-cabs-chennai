@@ -1,8 +1,18 @@
 import { Helmet } from "react-helmet";
+import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SocialShare from "@/components/SocialShare";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Calendar, User } from "lucide-react";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+import { Calendar, User, Home } from "lucide-react";
 
 const Blog = () => {
   const blogPosts = [
@@ -83,10 +93,10 @@ const Blog = () => {
         "url": "https://cabschennai.in",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
+          "streetAddress": "12/20, 16th St, Nehru Colony, Pazhavanthangal",
           "addressLocality": "Chennai",
           "addressRegion": "Tamil Nadu",
-          "postalCode": "600101",
+          "postalCode": "600061",
           "addressCountry": "IN"
         }
       },
@@ -100,6 +110,11 @@ const Blog = () => {
           "url": "https://cabschennai.in/logo.png",
           "width": "250",
           "height": "60"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+91-8428297982",
+          "contactType": "Customer Service"
         }
       },
       {
@@ -124,6 +139,14 @@ const Blog = () => {
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cabschennai.in/" },
           { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://cabschennai.in/blog" }
         ]
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cabschennai.in/blog#collectionpage",
+        "url": "https://cabschennai.in/blog",
+        "name": "Travel Blog Articles",
+        "description": "Collection of travel guides and tips for Chennai and Tamil Nadu",
+        "isPartOf": { "@id": "https://cabschennai.in/blog#website" }
       }
     ]
   };
@@ -144,15 +167,42 @@ const Blog = () => {
         <Header />
         
         <main className="container mx-auto px-4 py-16">
+          {/* Breadcrumb */}
+          <div className="pt-4 pb-8">
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbItem>
+                  <BreadcrumbLink asChild>
+                    <Link to="/" className="flex items-center gap-1">
+                      <Home className="h-4 w-4" />
+                      Home
+                    </Link>
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbPage>Blog</BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
+          </div>
+
           <div className="max-w-4xl mx-auto">
             <h1 className="text-4xl md:text-5xl font-bold text-center mb-4 text-primary">
               Travel Blog
             </h1>
-              <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto text-justify">
-                Discover travel tips, destination guides, and expert advice for your journeys across Tamil Nadu
-              </p>
+            <p className="text-center text-muted-foreground mb-8 max-w-2xl mx-auto text-justify">
+              Discover travel tips, destination guides, and expert advice for your journeys across Tamil Nadu
+            </p>
 
-            <div className="space-y-8">
+            {/* Social Share */}
+            <SocialShare 
+              url="https://cabschennai.in/blog"
+              title="Travel Blog - City Cabs Chennai"
+              description="Travel tips, destination guides, and expert advice for journeys across Tamil Nadu and South India."
+            />
+
+            <div className="space-y-8 mt-8">
               {blogPosts.map((post) => (
                 <Card key={post.id} className="overflow-hidden hover:shadow-lg transition-shadow">
                   <div className="md:flex">
@@ -161,6 +211,7 @@ const Blog = () => {
                         src={post.image} 
                         alt={post.title}
                         className="w-full h-48 md:h-full object-cover"
+                        loading="lazy"
                       />
                     </div>
                     <div className="md:w-2/3">
@@ -170,7 +221,7 @@ const Blog = () => {
                         </CardTitle>
                         <div className="flex items-center gap-4 text-sm text-muted-foreground">
                           <span className="flex items-center gap-1">
-                            <Calendar className="h-4 w-4" />
+                            <Calendar className="h-4 w-4" aria-hidden="true" />
                             {new Date(post.date).toLocaleDateString('en-US', { 
                               year: 'numeric', 
                               month: 'long', 
@@ -178,15 +229,15 @@ const Blog = () => {
                             })}
                           </span>
                           <span className="flex items-center gap-1">
-                            <User className="h-4 w-4" />
+                            <User className="h-4 w-4" aria-hidden="true" />
                             {post.author}
                           </span>
                         </div>
                       </CardHeader>
-                        <CardContent>
-                          <p className="text-muted-foreground mb-4 text-justify">
-                            {post.excerpt}
-                          </p>
+                      <CardContent>
+                        <p className="text-muted-foreground mb-4 text-justify">
+                          {post.excerpt}
+                        </p>
                         <button className="text-primary hover:text-secondary font-medium transition-colors">
                           Read More →
                         </button>
