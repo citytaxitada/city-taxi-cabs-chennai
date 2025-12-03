@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Volume2, VolumeX, Pause, Play, Square } from "lucide-react";
+import { Volume2, Pause, Play, Square } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Popover,
@@ -12,21 +12,37 @@ const VoiceReader = () => {
   const [isSupported, setIsSupported] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
-  const [rate, setRate] = useState(0.9);
+  const [rate, setRate] = useState(0.75);
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     setIsSupported('speechSynthesis' in window);
   }, []);
 
-  const getPageContent = (): string => {
-    // Get main content, excluding navigation, footer, and interactive elements
-    const mainContent = document.querySelector('main') || document.body;
+  const getIndianFemaleVoice = () => {
+    const voices = window.speechSynthesis.getVoices();
+    // Try to find Indian English female voice
+    const indianFemale = voices.find(v => 
+      v.lang.includes('en-IN') && v.name.toLowerCase().includes('female')
+    );
+    if (indianFemale) return indianFemale;
     
-    // Clone to avoid modifying the actual DOM
+    // Try Indian English voice
+    const indianVoice = voices.find(v => v.lang.includes('en-IN'));
+    if (indianVoice) return indianVoice;
+    
+    // Try Hindi voice
+    const hindiVoice = voices.find(v => v.lang.includes('hi'));
+    if (hindiVoice) return hindiVoice;
+    
+    // Fallback to any English voice
+    return voices.find(v => v.lang.includes('en')) || voices[0];
+  };
+
+  const getPageContent = (): string => {
+    const mainContent = document.querySelector('main') || document.body;
     const clone = mainContent.cloneNode(true) as HTMLElement;
     
-    // Remove elements we don't want to read
     const selectorsToRemove = [
       'nav', 'footer', 'header', 'script', 'style', 'noscript',
       'button', 'input', 'textarea', 'select', 'form',
@@ -38,11 +54,9 @@ const VoiceReader = () => {
       clone.querySelectorAll(selector).forEach(el => el.remove());
     });
     
-    // Get text content and clean it up
     let text = clone.textContent || '';
     text = text.replace(/\s+/g, ' ').trim();
     
-    // Limit length for performance
     if (text.length > 5000) {
       text = text.substring(0, 5000) + '... Content truncated for reading.';
     }
@@ -53,7 +67,6 @@ const VoiceReader = () => {
   const startReading = () => {
     if (!isSupported) return;
     
-    // Cancel any ongoing speech
     window.speechSynthesis.cancel();
     
     const content = getPageContent();
@@ -63,6 +76,9 @@ const VoiceReader = () => {
     utterance.lang = 'en-IN';
     utterance.rate = rate;
     utterance.pitch = 1;
+    
+    const voice = getIndianFemaleVoice();
+    if (voice) utterance.voice = voice;
     
     utterance.onstart = () => {
       setIsSpeaking(true);
@@ -105,87 +121,61 @@ const VoiceReader = () => {
   if (!isSupported) return null;
 
   return (
-    <div className="fixed bottom-24 right-4 md:right-6 z-40 voice-reader">
+    <div className="fixed bottom-[220px] right-4 z-40 voice-reader">
       <Popover open={isOpen} onOpenChange={setIsOpen}>
         <PopoverTrigger asChild>
           <Button
-            className={`w-12 h-12 rounded-full shadow-lg transition-all hover:scale-110 ${
+            size="icon"
+            className={`h-10 w-10 rounded-full shadow-lg transition-all hover:scale-110 ${
               isSpeaking 
                 ? 'bg-green-500 hover:bg-green-600' 
-                : 'bg-secondary hover:bg-secondary/90'
+                : 'bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20'
             }`}
-            size="icon"
             aria-label="Listen to page content"
-            title="Listen to this page"
           >
-            {isSpeaking ? (
-              <Volume2 className="h-5 w-5 text-white animate-pulse" />
-            ) : (
-              <Volume2 className="h-5 w-5 text-white" />
-            )}
+            <Volume2 className={`h-4 w-4 ${isSpeaking ? 'text-white animate-pulse' : 'text-foreground'}`} />
           </Button>
         </PopoverTrigger>
-        <PopoverContent className="w-64 p-4" side="left" align="end">
-          <div className="space-y-4">
-            <div className="text-sm font-medium">🔊 Page Voice Reader</div>
+        <PopoverContent className="w-48 p-3" side="left" align="end">
+          <div className="space-y-3">
+            <p className="text-xs font-medium flex items-center gap-1">
+              <Volume2 className="h-3 w-3" /> Listen
+            </p>
             
             {!isSpeaking ? (
-              <Button 
-                onClick={startReading} 
-                className="w-full"
-                variant="default"
-              >
-                <Play className="h-4 w-4 mr-2" />
-                Start Reading
+              <Button onClick={startReading} size="sm" className="w-full text-xs">
+                <Play className="h-3 w-3 mr-1" /> Play
               </Button>
             ) : (
-              <div className="flex gap-2">
+              <div className="flex flex-col gap-2">
                 {isPaused ? (
-                  <Button 
-                    onClick={resumeReading} 
-                    className="flex-1"
-                    variant="default"
-                  >
-                    <Play className="h-4 w-4 mr-1" />
-                    Resume
+                  <Button onClick={resumeReading} size="sm" className="w-full text-xs">
+                    <Play className="h-3 w-3 mr-1" /> Resume
                   </Button>
                 ) : (
-                  <Button 
-                    onClick={pauseReading} 
-                    className="flex-1"
-                    variant="outline"
-                  >
-                    <Pause className="h-4 w-4 mr-1" />
-                    Pause
+                  <Button onClick={pauseReading} size="sm" variant="outline" className="w-full text-xs">
+                    <Pause className="h-3 w-3 mr-1" /> Pause
                   </Button>
                 )}
-                <Button 
-                  onClick={stopReading} 
-                  variant="destructive"
-                  size="icon"
-                >
-                  <Square className="h-4 w-4" />
+                <Button onClick={stopReading} size="sm" variant="destructive" className="w-full text-xs">
+                  <Square className="h-3 w-3 mr-1" /> Stop
                 </Button>
               </div>
             )}
             
-            <div className="space-y-2">
-              <label className="text-xs text-muted-foreground">
-                Speed: {rate.toFixed(1)}x
+            <div className="space-y-1">
+              <label className="text-[10px] text-muted-foreground">
+                Speed: {rate.toFixed(2)}x
               </label>
               <Slider
                 value={[rate]}
                 onValueChange={(value) => setRate(value[0])}
                 min={0.5}
-                max={1.5}
-                step={0.1}
+                max={1.0}
+                step={0.05}
                 className="w-full"
               />
             </div>
-            
-            <p className="text-xs text-muted-foreground">
-              Uses your browser's built-in text-to-speech to read page content aloud.
-            </p>
           </div>
         </PopoverContent>
       </Popover>

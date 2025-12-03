@@ -38,14 +38,21 @@ const Chatbot = () => {
   // Get Indian female voice
   const getIndianFemaleVoice = () => {
     const voices = window.speechSynthesis.getVoices();
+    // Try Indian English female voice
+    const indianFemale = voices.find(v => 
+      v.lang.includes('en-IN') && v.name.toLowerCase().includes('female')
+    );
+    if (indianFemale) return indianFemale;
+    // Try Indian English
     const indianVoice = voices.find(v => v.lang.includes('en-IN'));
     if (indianVoice) return indianVoice;
+    // Try Hindi
     const hindiVoice = voices.find(v => v.lang.includes('hi'));
     if (hindiVoice) return hindiVoice;
     return voices.find(v => v.lang.includes('en')) || voices[0];
   };
 
-  // Text-to-speech function
+  // Text-to-speech function with natural speed
   const speakText = (text: string) => {
     if (!voiceEnabled || !('speechSynthesis' in window)) return;
     
@@ -53,7 +60,7 @@ const Chatbot = () => {
     
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = 'en-IN';
-    utterance.rate = 0.75;
+    utterance.rate = 0.75; // Natural speaking speed
     utterance.pitch = 1;
     
     const voice = getIndianFemaleVoice();
