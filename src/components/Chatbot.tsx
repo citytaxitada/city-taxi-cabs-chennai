@@ -1,93 +1,77 @@
 import { useState } from "react";
-import { MessageCircle, X, Send } from "lucide-react";
+import { MessageCircle, X, Send, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/components/ui/use-toast";
 
-// FAQ data synced with FAQ component
-const faqs = [
-  {
-    question: "How do I book a cab with City Cabs Outstation?",
-    answer: "You can book a cab by calling +91 84282 97982, through WhatsApp, or by filling out our online booking form. Our team will confirm your booking within minutes."
-  },
-  {
-    question: "What are your operating hours?",
-    answer: "We operate 24/7 throughout the year. You can book a cab at any time, day or night, including holidays and weekends."
-  },
-  {
-    question: "Do you provide one-way cab services?",
-    answer: "Yes, we offer one-way cab services at competitive rates. You only pay for the distance traveled without any return charges."
-  },
-  {
-    question: "Are your drivers experienced and verified?",
-    answer: "All our drivers are professionally trained, experienced, and undergo thorough background verification. They are well-versed with routes and committed to passenger safety."
-  },
-  {
-    question: "What is your cancellation policy?",
-    answer: "Free cancellation is available up to 6 hours before the scheduled pickup time. Cancellations made within 6 hours may incur a nominal charge."
-  },
-  {
-    question: "Do you provide airport pickup and drop services?",
-    answer: "Yes, we specialize in Chennai Airport (MAA) transfers with flight tracking, meet & greet services, and on-time guarantee."
-  },
-  {
-    question: "What types of vehicles do you offer?",
-    answer: "We offer a range of well-maintained vehicles including sedans, SUVs, and luxury cars to suit your comfort and budget requirements."
-  },
-  {
-    question: "How is the fare calculated?",
-    answer: "Fares are calculated based on distance, vehicle type, and trip duration. We provide transparent pricing with no hidden charges. You'll receive a quote before booking."
-  },
-  {
-    question: "Can I make multiple stops during my journey?",
-    answer: "Yes, you can request multiple stops. For full-day and hourly rental packages, multiple stops are included within the package limits."
-  },
-  {
-    question: "What payment methods do you accept?",
-    answer: "We accept cash, UPI, credit/debit cards, and all major digital payment methods for your convenience."
-  }
-];
+interface Message {
+  role: "user" | "bot";
+  content: string;
+}
 
 const Chatbot = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [message, setMessage] = useState("");
-  const [messages, setMessages] = useState([
-    { role: "bot", content: "Hello! How can I help you today? Ask me anything about our cab services!" }
+  const [isLoading, setIsLoading] = useState(false);
+  const [messages, setMessages] = useState<Message[]>([
+    { role: "bot", content: "Hello! I'm City Cabs Assistant. How can I help you today? Ask me about our cab services, routes, pricing, or booking!" }
   ]);
+  const { toast } = useToast();
 
-  const handleSend = () => {
-    if (!message.trim()) return;
+  const handleSend = async () => {
+    if (!message.trim() || isLoading) return;
 
-    setMessages(prev => [...prev, { role: "user", content: message }]);
-    
-    setTimeout(() => {
-      let response = "Thank you for your question. Please call/WhatsApp +91 84282 97982 for detailed assistance.";
-      
-      const lowerMessage = message.toLowerCase();
-      
-      // Check for immediate/urgent booking requests
-      if (lowerMessage.includes("immediate") || lowerMessage.includes("now") || 
-          lowerMessage.includes("urgent") || lowerMessage.includes("asap") ||
-          lowerMessage.includes("right now") || lowerMessage.includes("quickly")) {
-        response = "For immediate cab booking, please call or WhatsApp us at +91 84282 97982. We're available 24/7!";
-      }
-      // Check against FAQ questions
-      else {
-        for (const faq of faqs) {
-          const keywords = faq.question.toLowerCase().split(' ').filter(word => word.length > 3);
-          const matchedKeywords = keywords.filter(keyword => lowerMessage.includes(keyword));
-          
-          if (matchedKeywords.length >= 2) {
-            response = faq.answer;
-            break;
-          }
-        }
-      }
-      
-      setMessages(prev => [...prev, { role: "bot", content: response }]);
-    }, 500);
-    
+    const userMessage = message.trim();
     setMessage("");
+    
+    // Add user message immediately
+    setMessages(prev => [...prev, { role: "user", content: userMessage }]);
+    setIsLoading(true);
+
+    try {
+      const { data, error } = await supabase.functions.invoke('chatbot', {
+        body: { 
+          message: userMessage,
+          conversationHistory: messages.slice(-6) // Send recent history for context
+        }
+      });
+
+      if (error) {
+        console.error('Chatbot error:', error);
+        throw error;
+      }
+
+      const botResponse = data?.response || 
+        "I apologize for the inconvenience. Please call/WhatsApp +91 84282 97982 for immediate assistance.";
+      
+      setMessages(prev => [...prev, { role: "bot", content: botResponse }]);
+
+    } catch (error) {
+      console.error('Error calling chatbot:', error);
+      
+      // Fallback response
+      setMessages(prev => [...prev, { 
+        role: "bot", 
+        content: "I'm having trouble connecting right now. For immediate assistance, please call/WhatsApp +91 84282 97982. We're available 24/7!" 
+      }]);
+      
+      toast({
+        title: "Connection issue",
+        description: "Using offline mode. Call +91 84282 97982 for assistance.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      handleSend();
+    }
   };
 
   return (
@@ -98,6 +82,7 @@ const Chatbot = () => {
           onClick={() => setIsOpen(true)}
           className="fixed bottom-6 right-4 md:right-6 z-50 w-14 h-14 rounded-full shadow-2xl bg-gradient-to-r from-primary to-secondary hover:opacity-90 transition-all hover:scale-110"
           size="icon"
+          aria-label="Open chat assistant"
         >
           <MessageCircle className="h-6 w-6" />
         </Button>
@@ -105,15 +90,19 @@ const Chatbot = () => {
 
       {/* Chat Window */}
       {isOpen && (
-        <Card className="fixed bottom-6 right-4 md:right-6 z-50 w-[350px] md:w-[400px] shadow-2xl animate-scale-in">
-          <CardHeader className="bg-gradient-to-r from-primary to-secondary text-white rounded-t-lg">
+        <Card className="fixed bottom-6 right-4 md:right-6 z-50 w-[350px] md:w-[400px] shadow-2xl animate-scale-in border-border">
+          <CardHeader className="bg-gradient-to-r from-primary to-secondary text-white rounded-t-lg py-3">
             <div className="flex items-center justify-between">
-              <CardTitle className="text-lg">City Cabs Assistant</CardTitle>
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
+                <CardTitle className="text-lg">City Cabs Assistant</CardTitle>
+              </div>
               <Button
                 variant="ghost"
                 size="icon"
                 onClick={() => setIsOpen(false)}
-                className="text-white hover:bg-white/20"
+                className="text-white hover:bg-white/20 h-8 w-8"
+                aria-label="Close chat"
               >
                 <X className="h-5 w-5" />
               </Button>
@@ -121,23 +110,31 @@ const Chatbot = () => {
           </CardHeader>
           <CardContent className="p-4">
             {/* Messages */}
-            <div className="h-[300px] overflow-y-auto mb-4 space-y-3">
+            <div className="h-[300px] overflow-y-auto mb-4 space-y-3 scrollbar-thin">
               {messages.map((msg, index) => (
                 <div
                   key={index}
                   className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
                 >
                   <div
-                    className={`max-w-[80%] rounded-lg p-3 ${
+                    className={`max-w-[85%] rounded-lg p-3 ${
                       msg.role === "user"
                         ? "bg-primary text-primary-foreground"
-                        : "bg-muted"
+                        : "bg-muted text-foreground"
                     }`}
                   >
-                    <p className="text-sm">{msg.content}</p>
+                    <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
                   </div>
                 </div>
               ))}
+              {isLoading && (
+                <div className="flex justify-start">
+                  <div className="bg-muted rounded-lg p-3 flex items-center gap-2">
+                    <Loader2 className="h-4 w-4 animate-spin text-primary" />
+                    <span className="text-sm text-muted-foreground">Typing...</span>
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Input */}
@@ -145,13 +142,47 @@ const Chatbot = () => {
               <Input
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                onKeyPress={(e) => e.key === "Enter" && handleSend()}
-                placeholder="Type your message..."
+                onKeyPress={handleKeyPress}
+                placeholder="Ask about our cab services..."
                 className="flex-1"
+                disabled={isLoading}
+                aria-label="Type your message"
               />
-              <Button onClick={handleSend} size="icon" className="bg-primary">
-                <Send className="h-4 w-4" />
+              <Button 
+                onClick={handleSend} 
+                size="icon" 
+                className="bg-primary hover:bg-primary/90"
+                disabled={isLoading || !message.trim()}
+                aria-label="Send message"
+              >
+                {isLoading ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Send className="h-4 w-4" />
+                )}
               </Button>
+            </div>
+            
+            {/* Quick Actions */}
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button
+                onClick={() => setMessage("What are your rates?")}
+                className="text-xs px-2 py-1 bg-muted hover:bg-muted/80 rounded-full text-muted-foreground transition-colors"
+              >
+                Rates
+              </button>
+              <button
+                onClick={() => setMessage("How do I book a cab?")}
+                className="text-xs px-2 py-1 bg-muted hover:bg-muted/80 rounded-full text-muted-foreground transition-colors"
+              >
+                Book a cab
+              </button>
+              <button
+                onClick={() => setMessage("Chennai to Pondicherry")}
+                className="text-xs px-2 py-1 bg-muted hover:bg-muted/80 rounded-full text-muted-foreground transition-colors"
+              >
+                Routes
+              </button>
             </div>
           </CardContent>
         </Card>
