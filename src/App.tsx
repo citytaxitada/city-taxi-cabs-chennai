@@ -29,6 +29,8 @@ import NotFound from "./pages/NotFound";
 import FloatingButtons from "./components/FloatingButtons";
 import Chatbot from "./components/Chatbot";
 import ScrollToTop from "./components/ScrollToTop";
+import VoiceReader from "./components/VoiceReader";
+import GoogleTranslate from "./components/GoogleTranslate";
 
 const queryClient = new QueryClient();
 
@@ -41,6 +43,8 @@ const App = () => (
         <ScrollToTop />
         <FloatingButtons />
         <Chatbot />
+        <VoiceReader />
+        <GoogleTranslate />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/auth" element={<Auth />} />
