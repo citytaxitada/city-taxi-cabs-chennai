@@ -31,6 +31,7 @@ import Chatbot from "./components/Chatbot";
 import ScrollToTop from "./components/ScrollToTop";
 import VoiceReader from "./components/VoiceReader";
 import GoogleTranslate from "./components/GoogleTranslate";
+import CookieConsent from "./components/CookieConsent";
 
 const queryClient = new QueryClient();
 
@@ -45,6 +46,7 @@ const App = () => (
         <Chatbot />
         <VoiceReader />
         <GoogleTranslate />
+        <CookieConsent />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/auth" element={<Auth />} />
