@@ -28,6 +28,66 @@ interface QuotationModalProps {
   adults: number;
 }
 
+// Airport Transfer pricing slabs
+const AIRPORT_TRANSFER_PRICING = {
+  sedan: [
+    { maxKm: 10, price: 600 },
+    { maxKm: 15, price: 700 },
+    { maxKm: 20, price: 800 },
+    { maxKm: 25, price: 950 },
+    { maxKm: 30, price: 1200 },
+    { maxKm: 40, price: 1400 },
+    { maxKm: 50, price: 1600 },
+    { maxKm: 60, price: 1800 },
+  ],
+  suv: [
+    { maxKm: 10, price: 900 },
+    { maxKm: 15, price: 1000 },
+    { maxKm: 20, price: 1200 },
+    { maxKm: 25, price: 1400 },
+    { maxKm: 30, price: 1700 },
+    { maxKm: 35, price: 1800 },
+    { maxKm: 40, price: 2000 },
+    { maxKm: 45, price: 2200 },
+    { maxKm: 50, price: 2400 },
+    { maxKm: 60, price: 2700 },
+  ],
+  maxi_cab: [
+    { maxKm: 35, price: 2500 },
+    { maxKm: 50, price: 3200 },
+    { maxKm: 75, price: 4300 },
+    { maxKm: 90, price: 4300 },
+  ],
+};
+
+// Outstation One-Way pricing
+const OUTSTATION_ONEWAY_PRICING = {
+  sedan: { baseKm: 130, basePrice: 2220, extraPerKm: 14 },
+  suv: { baseKm: 130, basePrice: 3220, extraPerKm: 20 },
+  maxi_cab: { baseKm: 130, basePrice: 7600, extraPerKm: 20 },
+};
+
+// Outstation Round Trip pricing
+const OUTSTATION_ROUNDTRIP_PRICING = {
+  sedan: { baseKm: 250, basePrice: 3700, extraPerKm: 13 },
+  suv: { baseKm: 250, basePrice: 5100, extraPerKm: 17 },
+  maxi_cab: { baseKm: 240, basePrice: 7600, extraPerKm: 20 },
+};
+
+// Half/Full Day pricing
+const LOCAL_PACKAGE_PRICING = {
+  halfday: {
+    sedan: { hours: 6, km: 60, price: 1800 },
+    suv: { hours: 6, km: 60, price: 1800 },
+    maxi_cab: { hours: 4, km: 40, price: 2500 },
+  },
+  fullday: {
+    sedan: { hours: 12, km: 120, price: 3300 },
+    suv: { hours: 12, km: 120, price: 3300 },
+    maxi_cab: { hours: 9, km: 90, price: 3300 },
+  },
+};
+
 export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, serviceType, adults }: QuotationModalProps) => {
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [loading, setLoading] = useState(true);
@@ -44,7 +104,7 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, servi
     const { data, error } = await supabase
       .from('vehicles')
       .select('*')
-      .gte('pax', adults) // Only fetch vehicles with capacity >= adults
+      .gte('pax', adults)
       .order('pax', { ascending: true });
     
     if (error) {
@@ -55,21 +115,68 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, servi
     setLoading(false);
   };
 
-  const calculatePrice = (ratePerKm: number, vehicleType: string) => {
-    // Fixed pricing for Airport Transfer
-    if (serviceType === "airport-transfer") {
-      const fixedPrices: Record<string, number> = {
-        sedan: 800,
-        suv: 1400,
-        maxi_cab: 3500
-      };
-      return fixedPrices[vehicleType] || 800;
+  const calculateAirportTransferPrice = (vehicleType: string, distanceKm: number): number => {
+    const slabs = AIRPORT_TRANSFER_PRICING[vehicleType as keyof typeof AIRPORT_TRANSFER_PRICING];
+    if (!slabs) return 800;
+    
+    for (const slab of slabs) {
+      if (distanceKm <= slab.maxKm) {
+        return slab.price;
+      }
+    }
+    return slabs[slabs.length - 1].price;
+  };
+
+  const calculateOutstationOnewayPrice = (vehicleType: string, distanceKm: number): number => {
+    const pricing = OUTSTATION_ONEWAY_PRICING[vehicleType as keyof typeof OUTSTATION_ONEWAY_PRICING];
+    if (!pricing) return 2220;
+    
+    if (distanceKm <= pricing.baseKm) {
+      return pricing.basePrice;
+    }
+    const extraKm = distanceKm - pricing.baseKm;
+    return pricing.basePrice + (extraKm * pricing.extraPerKm);
+  };
+
+  const calculateRoundTripPrice = (vehicleType: string, distanceKm: number): number => {
+    const pricing = OUTSTATION_ROUNDTRIP_PRICING[vehicleType as keyof typeof OUTSTATION_ROUNDTRIP_PRICING];
+    if (!pricing) return 3700;
+    
+    if (distanceKm <= pricing.baseKm) {
+      return pricing.basePrice;
+    }
+    const extraKm = distanceKm - pricing.baseKm;
+    return pricing.basePrice + (extraKm * pricing.extraPerKm);
+  };
+
+  const calculateLocalPackagePrice = (vehicleType: string, packageType: 'halfday' | 'fullday'): number => {
+    const pricing = LOCAL_PACKAGE_PRICING[packageType][vehicleType as keyof typeof LOCAL_PACKAGE_PRICING.halfday];
+    return pricing?.price || 1800;
+  };
+
+  const calculatePrice = (ratePerKm: number, vehicleType: string): number => {
+    // Service type mapping
+    const normalizedType = serviceType.toLowerCase().replace(/-/g, '_');
+    
+    if (normalizedType === "airport_transfer" || normalizedType === "airport-transfer") {
+      return calculateAirportTransferPrice(vehicleType, distance);
     }
     
-    const baseCharge = 200;
-    const distanceCharge = distance * ratePerKm;
-    const total = distance < 50 ? baseCharge + distanceCharge : distanceCharge;
-    return Math.round(total);
+    if (normalizedType === "outstation_oneway" || normalizedType === "outstation-oneway") {
+      return calculateOutstationOnewayPrice(vehicleType, distance);
+    }
+    
+    if (normalizedType === "outstation_roundtrip" || normalizedType === "outstation-roundtrip" || normalizedType === "fullday") {
+      return calculateRoundTripPrice(vehicleType, distance);
+    }
+    
+    if (normalizedType === "halfday" || normalizedType === "local_cab" || normalizedType === "local-cab") {
+      // For half day, use fixed package pricing
+      return calculateLocalPackagePrice(vehicleType, 'halfday');
+    }
+    
+    // Default to outstation one-way calculation
+    return calculateOutstationOnewayPrice(vehicleType, distance);
   };
 
   const getVehicleInclusions = (vehicleType: string) => {
@@ -126,16 +233,32 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, servi
     return `Up to ${pax} passengers`;
   };
 
+  const getVehicleTypeLabel = (vehicleType: string) => {
+    if (vehicleType === "sedan") return "Sedan Cab";
+    if (vehicleType === "suv") return "SUV Cab";
+    if (vehicleType === "maxi_cab") return "Crysta/Maxi Cab";
+    return vehicleType;
+  };
+
   const getServiceLabel = () => {
-    switch (serviceType) {
+    const normalizedType = serviceType.toLowerCase().replace(/-/g, '_');
+    switch (normalizedType) {
+      case "airport_transfer":
       case "airport-transfer":
         return "Airport Transfer";
+      case "outstation_oneway":
       case "outstation-oneway":
         return "Outstation One Way";
+      case "outstation_roundtrip":
       case "outstation-roundtrip":
         return "Outstation Round Trip";
+      case "local_cab":
       case "local-cab":
-        return "Local Half/Full Day";
+      case "halfday":
+        return "Local Half Day";
+      case "fullday":
+        return "Local Full Day";
+      case "luxury_rental":
       case "luxury-rental":
         return "Crysta/Hycross/Fortuner Rental";
       default:
@@ -144,48 +267,53 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, servi
   };
 
   const getTariffSummary = () => {
-    if (serviceType === "airport-transfer") {
+    const normalizedType = serviceType.toLowerCase().replace(/-/g, '_');
+    
+    if (normalizedType === "airport_transfer" || normalizedType === "airport-transfer") {
       return (
         <div className="bg-primary/10 p-4 rounded-lg border border-primary/20">
-          <h4 className="font-semibold mb-2">Airport Transfer Base Rates:</h4>
+          <h4 className="font-semibold mb-2">Airport Transfer Rates:</h4>
           <ul className="text-sm space-y-1">
-            <li>• Sedan: ₹600–₹1,200</li>
-            <li>• Premium Sedan: ₹1,300–₹1,500</li>
-            <li>• SUV/MUV/Crysta: ₹1,200–₹2,500</li>
+            <li>• Sedan: ₹600 (0-10km) to ₹1,800 (0-60km)</li>
+            <li>• SUV: ₹900 (0-10km) to ₹2,700 (0-60km)</li>
+            <li>• Crysta: ₹2,500 (0-35km) to ₹4,300 (0-90km)</li>
           </ul>
         </div>
       );
     }
-    if (serviceType === "outstation-oneway") {
+    if (normalizedType === "outstation_oneway" || normalizedType === "outstation-oneway") {
       return (
         <div className="bg-primary/10 p-4 rounded-lg border border-primary/20">
-          <h4 className="font-semibold mb-2">One-Way Drop Rates (per km):</h4>
+          <h4 className="font-semibold mb-2">Outstation One-Way Rates:</h4>
           <ul className="text-sm space-y-1">
-            <li>• Sedan: ₹14–₹15/km</li>
-            <li>• Premium Sedan: ₹15/km</li>
-            <li>• SUV/MUV: ₹20–₹21/km</li>
+            <li>• Sedan: ₹2,220 (up to 130km) + ₹14/km extra</li>
+            <li>• SUV: ₹3,220 (up to 130km) + ₹20/km extra</li>
+            <li>• Crysta: ₹7,600 (up to 130km) + ₹20/km extra</li>
           </ul>
         </div>
       );
     }
-    if (serviceType === "outstation-roundtrip") {
+    if (normalizedType === "outstation_roundtrip" || normalizedType === "outstation-roundtrip" || normalizedType === "fullday") {
       return (
         <div className="bg-primary/10 p-4 rounded-lg border border-primary/20">
-          <h4 className="font-semibold mb-2">Round Trip Rates (250 km/day min):</h4>
+          <h4 className="font-semibold mb-2">Outstation Round Trip Rates:</h4>
           <ul className="text-sm space-y-1">
-            <li>• Sedan: ₹13/km</li>
-            <li>• SUV/MUV: ₹17/km</li>
+            <li>• Sedan: ₹3,700 (up to 250km) + ₹13/km extra</li>
+            <li>• SUV: ₹5,100 (up to 250km) + ₹17/km extra</li>
+            <li>• Crysta: ₹7,600 (up to 240km) + ₹20/km extra</li>
           </ul>
         </div>
       );
     }
-    if (serviceType === "local-cab") {
+    if (normalizedType === "local_cab" || normalizedType === "local-cab" || normalizedType === "halfday") {
       return (
         <div className="bg-primary/10 p-4 rounded-lg border border-primary/20">
-          <h4 className="font-semibold mb-2">Local Package (8hrs/80km):</h4>
+          <h4 className="font-semibold mb-2">Local Package Rates:</h4>
           <ul className="text-sm space-y-1">
-            <li>• Sedan: ₹2,200–₹2,500</li>
-            <li>• SUV/MUV: ₹3,200–₹3,800</li>
+            <li>• Sedan/SUV Half Day: ₹1,800 (6hrs/60km)</li>
+            <li>• Sedan/SUV Full Day: ₹3,300 (12hrs/120km)</li>
+            <li>• Crysta Half Day: ₹2,500 (4hrs/40km)</li>
+            <li>• Crysta Full Day: ₹3,300 (9hrs/90km)</li>
           </ul>
         </div>
       );
@@ -234,6 +362,7 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, servi
                     src={getVehicleImage(vehicle.vehicle_type)}
                     alt={vehicle.name}
                     className="w-full h-48 object-cover rounded-lg mb-4"
+                    loading="lazy"
                   />
                   
                   <h3 className="text-xl font-bold mb-2">{vehicle.name}</h3>
@@ -249,10 +378,9 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, servi
                   <div className="mb-6">
                     <div className="text-sm text-muted-foreground">Total Estimate</div>
                     <div className="flex items-baseline gap-2">
-                      <span className="text-3xl font-bold text-primary">₹{quotedPrice}</span>
+                      <span className="text-3xl font-bold text-primary">₹{Math.round(quotedPrice).toLocaleString()}</span>
                       <span className="text-sm font-medium text-muted-foreground">
-                        ({vehicle.vehicle_type === 'sedan' ? 'Sedan Cab' : 
-                          vehicle.vehicle_type === 'suv' ? 'SUV Cab' : 'Maxi Cab'})
+                        ({getVehicleTypeLabel(vehicle.vehicle_type)})
                       </span>
                     </div>
                   </div>

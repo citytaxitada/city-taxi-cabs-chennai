@@ -244,9 +244,8 @@ const Index = () => {
           <PopularRoutes />
           <FAQ />
         </main>
-        <Footer />
-        <CookieConsent />
-      </div>
+      <Footer />
+    </div>
     </>
   );
 };
