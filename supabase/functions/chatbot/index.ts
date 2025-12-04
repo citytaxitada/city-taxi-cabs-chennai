@@ -263,13 +263,11 @@ serve(async (req) => {
       )
       ?.join('\n') || '';
 
-    // English-only response style (no Tamil/Hindi responses, only Tamil greeting)
+    // English-only response style
     const responseStyle = `
 RESPONSE STYLE:
-- Respond ONLY in English (no Tamil, no Hindi)
-- The only Tamil phrase allowed is greeting: "Ungalukku Vanakkam"
+- Respond ONLY in English (no Tamil, no Hindi, no other languages)
 - Keep responses brief, friendly, and professional
-- Use "Sir" or "Madam" respectfully
 - Always say "Rupees" instead of Rs. or ₹ symbol
 - Do NOT use asterisks or markdown formatting
 - Keep sentences short and clear for voice output

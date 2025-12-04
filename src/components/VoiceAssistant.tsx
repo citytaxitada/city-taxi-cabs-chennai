@@ -268,9 +268,9 @@ const VoiceAssistant = () => {
     // Shuffle topics on open
     const shuffled = [...ALL_TOPICS].sort(() => Math.random() - 0.5);
     setDisplayTopics(shuffled.slice(0, 4));
-    // Tamil greeting "Ungalukku Vanakkam" then English
+    // Simple English greeting
     setTimeout(() => {
-      speakText("Ungalukku Vanakkam. This is City Cabs Chennai. How can I help you today?");
+      speakText("Welcome to City Cabs Chennai. How may I assist you today?");
     }, 500);
   };
 
