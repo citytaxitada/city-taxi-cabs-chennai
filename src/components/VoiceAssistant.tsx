@@ -73,46 +73,31 @@ const VoiceAssistant = () => {
     setDisplayTopics(shuffled.slice(0, 4));
   }, [isOpen]);
 
-  // Get Tamil Nadu female voice - soft, humble tone
-  const getTamilFemaleVoice = () => {
+  // Get Indian female voice - same as Chatbot
+  const getIndianFemaleVoice = () => {
     const voices = window.speechSynthesis.getVoices();
-    
-    // Priority: Indian English female voices for Tamil Nadu accent
-    const preferredVoices = voices.filter(v => {
-      const nameLower = v.name.toLowerCase();
-      const lang = v.lang.toLowerCase();
-      
-      // Look for Indian English female voices
-      return (
-        (lang === 'en-in' || lang.includes('india')) ||
-        nameLower.includes('indian') ||
-        nameLower.includes('rishi') ||
-        nameLower.includes('veena') ||
-        nameLower.includes('lekha')
-      );
-    });
-    
-    // Fallback to any female English voice
-    const femaleVoices = voices.filter(v => {
-      const nameLower = v.name.toLowerCase();
-      return (
-        v.lang.startsWith('en') &&
-        (nameLower.includes('female') || 
-         nameLower.includes('samantha') || 
-         nameLower.includes('victoria') ||
-         nameLower.includes('karen') ||
-         nameLower.includes('moira') ||
-         nameLower.includes('fiona') ||
-         nameLower.includes('zira') ||
-         nameLower.includes('susan'))
-      );
-    });
-
-    return preferredVoices[0] || femaleVoices[0] || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    // Try Indian English female voice
+    const indianFemale = voices.find(v => 
+      v.lang.includes('en-IN') && v.name.toLowerCase().includes('female')
+    );
+    if (indianFemale) return indianFemale;
+    // Try Indian English
+    const indianVoice = voices.find(v => v.lang.includes('en-IN'));
+    if (indianVoice) return indianVoice;
+    // English female fallback
+    const femaleVoice = voices.find(v => 
+      v.lang.startsWith('en') && 
+      (v.name.toLowerCase().includes('female') || 
+       v.name.toLowerCase().includes('samantha') ||
+       v.name.toLowerCase().includes('victoria') ||
+       v.name.toLowerCase().includes('karen'))
+    );
+    if (femaleVoice) return femaleVoice;
+    return voices.find(v => v.lang.startsWith('en')) || voices[0];
   };
 
-  // Format text for Tamil Nadu style speech
-  const formatForTamilSpeech = (text: string): string => {
+  // Format text for speech - simple formatting only
+  const formatForSpeech = (text: string): string => {
     let formatted = text;
     
     // Replace rupee symbols with "Rupees"
@@ -123,31 +108,23 @@ const VoiceAssistant = () => {
     formatted = formatted.replace(/\+91\s*84282\s*97982/g, 'plus 91, 84282, 97982');
     formatted = formatted.replace(/\+91\s*(\d{5})\s*(\d{5})/g, 'plus 91, $1, $2');
     
-    // Place name pronunciations
-    formatted = formatted.replace(/Gummidipoondi/gi, 'Gum-mi-di-poon-di');
-    formatted = formatted.replace(/Sriperumbudur/gi, 'Sree-pe-rum-bu-dur');
-    formatted = formatted.replace(/Mamallapuram/gi, 'Ma-mal-li-pu-ram');
-    formatted = formatted.replace(/Mahabalipuram/gi, 'Ma-ha-ba-li-pu-ram');
-    formatted = formatted.replace(/Puzhal/gi, 'Pu-zhal');
-    formatted = formatted.replace(/Kanchipuram/gi, 'Kaan-chi-pu-ram');
-    
     return formatted;
   };
 
-  // Text-to-speech - Tamil Nadu female voice, soft and humble
+  // Text-to-speech - same settings as Chatbot (rate 0.75, en-IN)
   const speakText = (text: string) => {
     if (!('speechSynthesis' in window)) return;
     
     window.speechSynthesis.cancel();
     
-    const formattedText = formatForTamilSpeech(text);
+    const formattedText = formatForSpeech(text);
     const utterance = new SpeechSynthesisUtterance(formattedText);
-    utterance.lang = 'en-IN'; // Indian English for Tamil Nadu accent
-    utterance.rate = 0.65; // Slower, soft speech
-    utterance.pitch = 1.1; // Slightly higher for feminine tone
+    utterance.lang = 'en-IN'; // Indian English
+    utterance.rate = 0.75; // Same as Chatbot - natural speed
+    utterance.pitch = 1;
     utterance.volume = 0.9;
     
-    const voice = getTamilFemaleVoice();
+    const voice = getIndianFemaleVoice();
     if (voice) utterance.voice = voice;
     
     utterance.onstart = () => {
@@ -190,7 +167,7 @@ const VoiceAssistant = () => {
         recognitionRef.current = new SpeechRecognition();
         recognitionRef.current.continuous = false;
         recognitionRef.current.interimResults = true;
-        recognitionRef.current.lang = 'en-IN'; // Indian English for better Tamil accent recognition
+        recognitionRef.current.lang = 'en-IN'; // Indian English
 
         recognitionRef.current.onresult = (event) => {
           const current = event.resultIndex;
@@ -199,7 +176,8 @@ const VoiceAssistant = () => {
           setTranscript(transcriptText);
           
           if (result.isFinal) {
-            handleVoiceQuery(transcriptText);
+            // Wait a moment before processing to allow user to complete
+            setTimeout(() => handleVoiceQuery(transcriptText), 500);
           }
         };
 
@@ -258,13 +236,13 @@ const VoiceAssistant = () => {
     
     try {
       const { data, error } = await supabase.functions.invoke('chatbot', {
-        body: { message: query, conversationHistory: [], tamilMode: true }
+        body: { message: query, conversationHistory: [], tamilMode: false }
       });
 
       if (error) throw error;
 
       let botResponse = data?.response || 
-        "Sorry Sir, I am having trouble. Please call plus 91, 84282, 97982.";
+        "Sorry, I am having trouble. Please call plus 91, 84282, 97982.";
       
       // Clean response - remove asterisks and formatting
       botResponse = botResponse
@@ -277,7 +255,7 @@ const VoiceAssistant = () => {
 
     } catch (error) {
       console.error('Error processing voice query:', error);
-      const fallback = "Sorry Sir, connection problem. Please call plus 91, 84282, 97982.";
+      const fallback = "Sorry, connection problem. Please call plus 91, 84282, 97982.";
       setResponse(fallback);
       speakText(fallback);
     } finally {
@@ -290,9 +268,9 @@ const VoiceAssistant = () => {
     // Shuffle topics on open
     const shuffled = [...ALL_TOPICS].sort(() => Math.random() - 0.5);
     setDisplayTopics(shuffled.slice(0, 4));
-    // Tamil greeting - soft, humble
+    // Tamil greeting "Ungalukku Vanakkam" then English
     setTimeout(() => {
-      speakText("Vanakkam Sir. City Cabs Chennai. Ungalukku cab book pannalaama? Pickup enga irundhu Sir?");
+      speakText("Ungalukku Vanakkam. This is City Cabs Chennai. How can I help you today?");
     }, 500);
   };
 
@@ -358,12 +336,12 @@ const VoiceAssistant = () => {
                     <span className="w-2 h-10 bg-[#EA4335] rounded animate-pulse" style={{ animationDelay: '450ms' }} />
                     <span className="w-2 h-8 bg-[#4285F4] rounded animate-pulse" style={{ animationDelay: '600ms' }} />
                   </div>
-                  <p className="text-sm text-muted-foreground">Listening Sir...</p>
+                  <p className="text-sm text-muted-foreground">Listening...</p>
                 </div>
               ) : isProcessing ? (
                 <div className="flex flex-col items-center gap-2">
                   <Loader2 className="h-8 w-8 animate-spin text-[#4285F4]" />
-                  <p className="text-sm text-muted-foreground">Processing Sir...</p>
+                  <p className="text-sm text-muted-foreground">Processing...</p>
                 </div>
               ) : isSpeaking ? (
                 <div className="flex flex-col items-center gap-2">
@@ -374,11 +352,11 @@ const VoiceAssistant = () => {
                     <span className="w-2 h-5 bg-[#EA4335] rounded animate-pulse" />
                   </div>
                   <p className="text-sm text-muted-foreground">
-                    {isPaused ? 'Paused Sir' : 'Speaking Sir...'}
+                    {isPaused ? 'Paused' : 'Speaking...'}
                   </p>
                 </div>
               ) : (
-                <p className="text-sm text-muted-foreground">Mic-ஐ tap பண்ணுங்க Sir</p>
+                <p className="text-sm text-muted-foreground">Tap the mic to speak</p>
               )}
             </div>
 
@@ -397,8 +375,8 @@ const VoiceAssistant = () => {
               </div>
             )}
 
-            {/* Controls */}
-            <div className="flex justify-center gap-3">
+            {/* Controls - centered with equal spacing */}
+            <div className="flex justify-center items-center gap-4">
               {/* Mic Button - Half Blue/Half Red for brand */}
               <button
                 onClick={isListening ? stopListening : startListening}
@@ -417,17 +395,23 @@ const VoiceAssistant = () => {
                 <Mic className="h-7 w-7 text-white" />
               </button>
 
-              {/* Pause/Play Button - only show when speaking */}
+              {/* Pause/Play Button - Brand colors, same size as mic, centered */}
               {isSpeaking && (
                 <button
                   onClick={togglePauseResume}
-                  className="w-12 h-12 rounded-full bg-muted hover:bg-muted/80 transition-all flex items-center justify-center"
+                  className="w-16 h-16 rounded-full transition-all flex items-center justify-center hover:scale-105"
+                  style={{
+                    background: isPaused 
+                      ? 'linear-gradient(90deg, #34A853 50%, #34A853 50%)'  // Green when paused
+                      : 'linear-gradient(90deg, #4285F4 50%, #EA4335 50%)', // Blue/Red brand colors
+                    boxShadow: '0 4px 15px rgba(0,0,0,0.2)'
+                  }}
                   aria-label={isPaused ? "Resume speaking" : "Pause speaking"}
                 >
                   {isPaused ? (
-                    <Play className="h-5 w-5 text-foreground" />
+                    <Play className="h-7 w-7 text-white" />
                   ) : (
-                    <Pause className="h-5 w-5 text-foreground" />
+                    <Pause className="h-7 w-7 text-white" />
                   )}
                 </button>
               )}
