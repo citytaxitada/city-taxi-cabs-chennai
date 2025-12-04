@@ -29,7 +29,6 @@ import NotFound from "./pages/NotFound";
 import FloatingButtons from "./components/FloatingButtons";
 import Chatbot from "./components/Chatbot";
 import ScrollToTop from "./components/ScrollToTop";
-import VoiceReader from "./components/VoiceReader";
 import CookieConsent from "./components/CookieConsent";
 
 const queryClient = new QueryClient();
@@ -43,7 +42,6 @@ const App = () => (
         <ScrollToTop />
         <FloatingButtons />
         <Chatbot />
-        <VoiceReader />
         <CookieConsent />
         <Routes>
           <Route path="/" element={<Index />} />
