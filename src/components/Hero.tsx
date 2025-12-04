@@ -83,9 +83,35 @@ const Hero = () => {
     setDistance(distanceKm);
     setDuration(durationMin);
     
-    // Base fare calculation: ₹12/km + base charge
-    const baseFare = distanceKm * 12 + 200;
-    setEstimatedFare(Math.round(baseFare));
+    // Calculate fare based on service type using proper slab-based pricing
+    let fare = 0;
+    const normalizedType = serviceType.toLowerCase().replace(/-/g, '_');
+    
+    if (normalizedType === "airport_transfer" || normalizedType === "airport-transfer") {
+      // Airport Transfer - Sedan pricing slabs
+      if (distanceKm <= 10) fare = 600;
+      else if (distanceKm <= 15) fare = 700;
+      else if (distanceKm <= 20) fare = 800;
+      else if (distanceKm <= 25) fare = 950;
+      else if (distanceKm <= 30) fare = 1200;
+      else if (distanceKm <= 40) fare = 1400;
+      else if (distanceKm <= 50) fare = 1600;
+      else fare = 1800;
+    } else if (normalizedType === "outstation_oneway" || normalizedType === "outstation-oneway") {
+      // Outstation One-Way - Sedan: base 2220 for 130km, then ₹14/km
+      fare = distanceKm <= 130 ? 2220 : 2220 + (distanceKm - 130) * 14;
+    } else if (normalizedType === "outstation_roundtrip" || normalizedType === "outstation-roundtrip") {
+      // Outstation Round Trip - Sedan: base 3700 for 250km, then ₹13/km
+      fare = distanceKm <= 250 ? 3700 : 3700 + (distanceKm - 250) * 13;
+    } else if (normalizedType === "local_cab" || normalizedType === "local-cab") {
+      // Half Day default
+      fare = 1800;
+    } else {
+      // Default to Half Day package
+      fare = 1800;
+    }
+    
+    setEstimatedFare(Math.round(fare));
   };
 
   const hasValidLocations = 

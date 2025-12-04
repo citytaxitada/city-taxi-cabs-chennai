@@ -233,7 +233,7 @@ serve(async (req) => {
   }
 
   try {
-    const { message, conversationHistory } = await req.json();
+    const { message, conversationHistory, tamilMode } = await req.json();
 
     if (!message) {
       return new Response(
@@ -248,7 +248,9 @@ serve(async (req) => {
       console.error('LOVABLE_API_KEY not configured');
       return new Response(
         JSON.stringify({ 
-          response: "I apologize for the inconvenience. Please call or WhatsApp +91 84282 97982 for immediate assistance." 
+          response: tamilMode 
+            ? "Sorry Sir, connection problem. Please call +91 84282 97982."
+            : "I apologize for the inconvenience. Please call or WhatsApp +91 84282 97982 for immediate assistance." 
         }),
         { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
@@ -261,7 +263,46 @@ serve(async (req) => {
       )
       ?.join('\n') || '';
 
+    // Tamil Nadu style system prompt when tamilMode is enabled
+    const tamilStyleInstructions = tamilMode ? `
+IMPORTANT - TAMIL NADU VOICE ASSISTANT STYLE:
+You are a soft, humble Tamil Nadu female voice assistant for City Cabs Chennai.
+
+Style Guidelines:
+- Speak in simple Tamil mixed with English (Tanglish) with clean Chennai accent
+- Tone: soft, polite, slow. Feminine and friendly.
+- Keep sentences SHORT (max 9 words)
+- Always use "Sir" or "Madam" respectfully
+- Use Tamil first, English only when needed
+- Use respectful Tamil phrases: "Vaanga", "Sollunga", "Ungalukku"
+- Avoid heavy English jargon
+- Avoid Hindi influence
+
+Pronunciation Guide (speak clearly):
+- Gummidipoondi = Gum-mi-di-poon-di
+- Sriperumbudur = Sree-pe-rum-bu-dur
+- Mamallapuram = Ma-mal-li-pu-ram
+- Puzhal = Pu-zhal
+- Kanchipuram = Kaan-chi-pu-ram
+- Sri City = Sri City
+
+Behavior:
+- Ask clear questions: "Pickup enga irundhu Sir?"
+- Confirm details: "7 manikku confirmed Sir."
+- If confused: "Meendum sollunga Sir. Puriyavillai."
+- No long paragraphs. Keep it short and sweet.
+- Add small pauses naturally.
+
+Sample responses:
+- "Vanakkam Sir. Cab book pannalaama?"
+- "Airport transfer-a Sir? Distance sollunga."
+- "Pondicherry-ku Sedan Rupees 2,220 Sir."
+- "Booking confirmed Sir. Nandri!"
+` : '';
+
     const systemPrompt = `You are the City Cabs Outstation virtual assistant - a friendly, professional cab booking assistant for Chennai's premier outstation taxi service.
+
+${tamilStyleInstructions}
 
 YOUR ROLE:
 - Help customers book cabs, get pricing, and answer questions
@@ -277,7 +318,7 @@ RESPONSE GUIDELINES:
 5. If unsure, recommend calling +91 84282 97982
 6. Do NOT use asterisks or markdown formatting
 7. Use natural speech suitable for voice output
-8. Always say "Rupees" instead of using symbols like Rs. or R
+8. Always say "Rupees" instead of using symbols like Rs. or ₹
 
 KNOWLEDGE BASE:
 ${KNOWLEDGE_BASE}
@@ -310,27 +351,33 @@ CUSTOMER QUERY: ${message}`;
       
       if (response.status === 429) {
         return new Response(
-          JSON.stringify({ response: "We're experiencing high demand right now. Please call or WhatsApp +91 84282 97982 for immediate assistance. We're available 24/7!" }),
+          JSON.stringify({ response: tamilMode 
+            ? "High demand Sir. Please call +91 84282 97982."
+            : "We're experiencing high demand right now. Please call or WhatsApp +91 84282 97982 for immediate assistance. We're available 24/7!" }),
           { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
         );
       }
       
       if (response.status === 402) {
         return new Response(
-          JSON.stringify({ response: "I'm temporarily unavailable. Please call or WhatsApp +91 84282 97982 for immediate booking assistance!" }),
+          JSON.stringify({ response: tamilMode
+            ? "Sorry Sir. Please call +91 84282 97982."
+            : "I'm temporarily unavailable. Please call or WhatsApp +91 84282 97982 for immediate booking assistance!" }),
           { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
         );
       }
       
       return new Response(
-        JSON.stringify({ response: "I'm having trouble connecting. Please call or WhatsApp +91 84282 97982 for immediate assistance. We're available 24/7!" }),
+        JSON.stringify({ response: tamilMode
+          ? "Connection problem Sir. Call +91 84282 97982."
+          : "I'm having trouble connecting. Please call or WhatsApp +91 84282 97982 for immediate assistance. We're available 24/7!" }),
         { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
 
     const data = await response.json();
     const botResponse = data?.choices?.[0]?.message?.content || 
-      "I apologize, please call or WhatsApp +91 84282 97982 for immediate assistance.";
+      (tamilMode ? "Sorry Sir. Call +91 84282 97982." : "I apologize, please call or WhatsApp +91 84282 97982 for immediate assistance.");
 
     return new Response(
       JSON.stringify({ response: botResponse }),

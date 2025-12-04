@@ -148,71 +148,104 @@ serve(async (req) => {
       .map((loc: any) => loc.value)
       .join(" → ");
 
-    // Send email to admin
+    // City Cabs logo URL (hosted)
+    const logoUrl = "https://cabschennai.in/city-cabs-logo.webp";
+
+    // Send email to admin with City Cabs branding
     const emailHtml = `
-      <h2>New Booking Request - ${escapeHtml(bookingData.booking_reference)}</h2>
-      <table style="border-collapse: collapse; width: 100%; max-width: 600px;">
-        <tr style="background: #f5f5f5;">
-          <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Booking Reference</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(bookingData.booking_reference)}</td>
-        </tr>
-        <tr>
-          <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Customer Name</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(bookingData.customer_name)}</td>
-        </tr>
-        <tr style="background: #f5f5f5;">
-          <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Phone</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(bookingData.customer_phone)}</td>
-        </tr>
-        <tr>
-          <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Email</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(bookingData.customer_email)}</td>
-        </tr>
-        <tr style="background: #f5f5f5;">
-          <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Service Type</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(bookingData.service_type.replace(/_/g, ' '))}</td>
-        </tr>
-        <tr>
-          <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Vehicle</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(bookingData.vehicles?.name || 'Not specified')}</td>
-        </tr>
-        <tr style="background: #f5f5f5;">
-          <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Pickup</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(pickupText)}</td>
-        </tr>
-        <tr>
-          <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Drop-off</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(dropoffText)}</td>
-        </tr>
-        <tr style="background: #f5f5f5;">
-          <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Date & Time</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(bookingData.pickup_date)} at ${escapeHtml(bookingData.pickup_time)}</td>
-        </tr>
-        <tr>
-          <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Passengers</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">${bookingData.adults} Adults, ${bookingData.kids} Kids</td>
-        </tr>
-        <tr style="background: #f5f5f5;">
-          <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Baggage</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">${bookingData.bags_23kg} x 23kg, ${bookingData.bags_15kg} x 15kg</td>
-        </tr>
-        <tr>
-          <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Total Quote</td>
-          <td style="padding: 10px; border: 1px solid #ddd; font-size: 18px; font-weight: bold; color: #0066cc;">₹${bookingData.total_fare}</td>
-        </tr>
-        ${bookingData.special_notes ? `
-        <tr style="background: #f5f5f5;">
-          <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Special Notes</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(bookingData.special_notes)}</td>
-        </tr>
-        ` : ''}
-      </table>
-      <p style="margin-top: 20px; color: #666;">
-        <strong>Action Required:</strong> Contact the customer within 1 hour to confirm booking and assign driver.
-      </p>
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      </head>
+      <body style="margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f5f5f5;">
+        <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff;">
+          <!-- Header with Logo -->
+          <div style="background: linear-gradient(90deg, #4285F4 50%, #EA4335 50%); padding: 20px; text-align: center;">
+            <img src="${logoUrl}" alt="City Cabs Chennai" style="width: 80px; height: 80px; border-radius: 50%; background: white; padding: 5px;">
+            <h1 style="color: white; margin: 10px 0 5px 0; font-size: 24px;">City Cabs Chennai</h1>
+            <p style="color: white; margin: 0; font-style: italic; font-size: 14px;">Urban Rides, Seamless Journeys</p>
+          </div>
+          
+          <!-- Booking Reference Banner -->
+          <div style="background: #4285F4; color: white; padding: 15px; text-align: center;">
+            <h2 style="margin: 0; font-size: 20px;">New Booking Request</h2>
+            <p style="margin: 5px 0 0 0; font-size: 24px; font-weight: bold;">${escapeHtml(bookingData.booking_reference)}</p>
+          </div>
+          
+          <!-- Booking Details -->
+          <div style="padding: 20px;">
+            <table style="border-collapse: collapse; width: 100%;">
+              <tr style="background: #f8f9fa;">
+                <td style="padding: 12px; border: 1px solid #dee2e6; font-weight: bold; color: #4285F4;">Customer Name</td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">${escapeHtml(bookingData.customer_name)}</td>
+              </tr>
+              <tr>
+                <td style="padding: 12px; border: 1px solid #dee2e6; font-weight: bold; color: #4285F4;">Phone</td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">${escapeHtml(bookingData.customer_phone)}</td>
+              </tr>
+              <tr style="background: #f8f9fa;">
+                <td style="padding: 12px; border: 1px solid #dee2e6; font-weight: bold; color: #4285F4;">Email</td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">${escapeHtml(bookingData.customer_email)}</td>
+              </tr>
+              <tr>
+                <td style="padding: 12px; border: 1px solid #dee2e6; font-weight: bold; color: #4285F4;">Service Type</td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">${escapeHtml(bookingData.service_type.replace(/_/g, ' '))}</td>
+              </tr>
+              <tr style="background: #f8f9fa;">
+                <td style="padding: 12px; border: 1px solid #dee2e6; font-weight: bold; color: #4285F4;">Vehicle</td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">${escapeHtml(bookingData.vehicles?.name || 'Not specified')}</td>
+              </tr>
+              <tr>
+                <td style="padding: 12px; border: 1px solid #dee2e6; font-weight: bold; color: #4285F4;">Pickup</td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">${escapeHtml(pickupText)}</td>
+              </tr>
+              <tr style="background: #f8f9fa;">
+                <td style="padding: 12px; border: 1px solid #dee2e6; font-weight: bold; color: #4285F4;">Drop-off</td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">${escapeHtml(dropoffText)}</td>
+              </tr>
+              <tr>
+                <td style="padding: 12px; border: 1px solid #dee2e6; font-weight: bold; color: #4285F4;">Date & Time</td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">${escapeHtml(bookingData.pickup_date)} at ${escapeHtml(bookingData.pickup_time)}</td>
+              </tr>
+              <tr style="background: #f8f9fa;">
+                <td style="padding: 12px; border: 1px solid #dee2e6; font-weight: bold; color: #4285F4;">Passengers</td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">${bookingData.adults} Adults, ${bookingData.kids} Kids</td>
+              </tr>
+              <tr>
+                <td style="padding: 12px; border: 1px solid #dee2e6; font-weight: bold; color: #4285F4;">Baggage</td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">${bookingData.bags_23kg} x 23kg, ${bookingData.bags_15kg} x 15kg</td>
+              </tr>
+              <tr style="background: linear-gradient(90deg, #4285F4 0%, #EA4335 100%);">
+                <td style="padding: 15px; border: 1px solid #dee2e6; font-weight: bold; color: white;">Total Quote</td>
+                <td style="padding: 15px; border: 1px solid #dee2e6; font-size: 24px; font-weight: bold; color: white;">₹${bookingData.total_fare}</td>
+              </tr>
+              ${bookingData.special_notes ? `
+              <tr style="background: #fff3cd;">
+                <td style="padding: 12px; border: 1px solid #dee2e6; font-weight: bold; color: #856404;">Special Notes</td>
+                <td style="padding: 12px; border: 1px solid #dee2e6; color: #856404;">${escapeHtml(bookingData.special_notes)}</td>
+              </tr>
+              ` : ''}
+            </table>
+          </div>
+          
+          <!-- Action Required -->
+          <div style="background: #EA4335; color: white; padding: 15px; text-align: center;">
+            <p style="margin: 0; font-weight: bold;">⚡ Action Required: Contact customer within 1 hour!</p>
+          </div>
+          
+          <!-- Footer -->
+          <div style="background: #f8f9fa; padding: 15px; text-align: center; font-size: 12px; color: #666;">
+            <p style="margin: 0;">City Cabs Chennai | +91-84282-97982 | booking@cabschennai.in</p>
+            <p style="margin: 5px 0 0 0;">https://cabschennai.in</p>
+          </div>
+        </div>
+      </body>
+      </html>
     `;
 
-    // Send to admin - UPDATED EMAIL ADDRESS
+    // Send to admin
     const { error: adminEmailError } = await resend.emails.send({
       from: "City Cabs Chennai <booking@cabschennai.in>",
       to: ["booking@cabschennai.in"],
@@ -224,64 +257,100 @@ serve(async (req) => {
       console.error('Admin email error:', adminEmailError);
     }
 
-    // Send confirmation to customer
+    // Send confirmation to customer with City Cabs branding
     const customerEmailHtml = `
-      <h2>Booking Confirmation - ${escapeHtml(bookingData.booking_reference)}</h2>
-      <p>Dear ${escapeHtml(bookingData.customer_name)},</p>
-      <p>Thank you for booking with City Cabs Chennai! Your booking has been confirmed.</p>
-      
-      <table style="border-collapse: collapse; width: 100%; max-width: 600px; margin: 20px 0;">
-        <tr style="background: #f5f5f5;">
-          <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Booking Reference</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(bookingData.booking_reference)}</td>
-        </tr>
-        <tr>
-          <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Service Type</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(bookingData.service_type.replace(/_/g, ' '))}</td>
-        </tr>
-        <tr style="background: #f5f5f5;">
-          <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Vehicle</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(bookingData.vehicles?.name || 'Not specified')}</td>
-        </tr>
-        <tr>
-          <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Pickup</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(pickupText)}</td>
-        </tr>
-        <tr style="background: #f5f5f5;">
-          <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Drop-off</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(dropoffText)}</td>
-        </tr>
-        <tr>
-          <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Date & Time</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(bookingData.pickup_date)} at ${escapeHtml(bookingData.pickup_time)}</td>
-        </tr>
-        <tr style="background: #f5f5f5;">
-          <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Passengers</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">${bookingData.adults} Adults, ${bookingData.kids} Kids</td>
-        </tr>
-        <tr>
-          <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Estimated Fare</td>
-          <td style="padding: 10px; border: 1px solid #ddd; font-size: 18px; font-weight: bold; color: #0066cc;">₹${bookingData.total_fare}</td>
-        </tr>
-      </table>
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      </head>
+      <body style="margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f5f5f5;">
+        <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff;">
+          <!-- Header with Logo -->
+          <div style="background: linear-gradient(90deg, #4285F4 50%, #EA4335 50%); padding: 20px; text-align: center;">
+            <img src="${logoUrl}" alt="City Cabs Chennai" style="width: 80px; height: 80px; border-radius: 50%; background: white; padding: 5px;">
+            <h1 style="color: white; margin: 10px 0 5px 0; font-size: 24px;">City Cabs Chennai</h1>
+            <p style="color: white; margin: 0; font-style: italic; font-size: 14px;">Urban Rides, Seamless Journeys</p>
+          </div>
+          
+          <!-- Confirmation Banner -->
+          <div style="background: #34A853; color: white; padding: 20px; text-align: center;">
+            <h2 style="margin: 0; font-size: 24px;">✓ Booking Confirmed!</h2>
+            <p style="margin: 10px 0 0 0; font-size: 28px; font-weight: bold;">${escapeHtml(bookingData.booking_reference)}</p>
+          </div>
+          
+          <!-- Greeting -->
+          <div style="padding: 20px 20px 10px 20px;">
+            <p style="margin: 0; font-size: 16px;">Dear <strong>${escapeHtml(bookingData.customer_name)}</strong>,</p>
+            <p style="margin: 10px 0; color: #666;">Thank you for booking with City Cabs Chennai! Your booking has been confirmed.</p>
+          </div>
+          
+          <!-- Booking Details -->
+          <div style="padding: 0 20px 20px 20px;">
+            <table style="border-collapse: collapse; width: 100%;">
+              <tr style="background: #4285F4; color: white;">
+                <td colspan="2" style="padding: 10px; font-weight: bold;">Trip Details</td>
+              </tr>
+              <tr style="background: #f8f9fa;">
+                <td style="padding: 12px; border: 1px solid #dee2e6; font-weight: bold;">Service Type</td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">${escapeHtml(bookingData.service_type.replace(/_/g, ' '))}</td>
+              </tr>
+              <tr>
+                <td style="padding: 12px; border: 1px solid #dee2e6; font-weight: bold;">Vehicle</td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">${escapeHtml(bookingData.vehicles?.name || 'Will be assigned')}</td>
+              </tr>
+              <tr style="background: #f8f9fa;">
+                <td style="padding: 12px; border: 1px solid #dee2e6; font-weight: bold;">Pickup</td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">${escapeHtml(pickupText)}</td>
+              </tr>
+              <tr>
+                <td style="padding: 12px; border: 1px solid #dee2e6; font-weight: bold;">Drop-off</td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">${escapeHtml(dropoffText)}</td>
+              </tr>
+              <tr style="background: #f8f9fa;">
+                <td style="padding: 12px; border: 1px solid #dee2e6; font-weight: bold;">Date & Time</td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">${escapeHtml(bookingData.pickup_date)} at ${escapeHtml(bookingData.pickup_time)}</td>
+              </tr>
+              <tr>
+                <td style="padding: 12px; border: 1px solid #dee2e6; font-weight: bold;">Passengers</td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">${bookingData.adults} Adults, ${bookingData.kids} Kids</td>
+              </tr>
+              <tr style="background: linear-gradient(90deg, #4285F4, #EA4335); color: white;">
+                <td style="padding: 15px; border: 1px solid #dee2e6; font-weight: bold;">Estimated Fare</td>
+                <td style="padding: 15px; border: 1px solid #dee2e6; font-size: 24px; font-weight: bold;">₹${bookingData.total_fare}</td>
+              </tr>
+            </table>
+          </div>
 
-      <p style="margin-top: 20px;">
-        <strong>What's Next?</strong><br>
-        • Our team will contact you within 1 hour to confirm<br>
-        • Driver details will be shared before your pickup<br>
-        • Keep your booking reference handy
-      </p>
+          <!-- What's Next -->
+          <div style="background: #f8f9fa; padding: 20px; margin: 0 20px 20px 20px; border-radius: 8px; border-left: 4px solid #4285F4;">
+            <h3 style="margin: 0 0 10px 0; color: #4285F4;">What's Next?</h3>
+            <ul style="margin: 0; padding-left: 20px; color: #666;">
+              <li>Our team will contact you within 1 hour to confirm</li>
+              <li>Driver details will be shared before your pickup</li>
+              <li>Keep your booking reference handy</li>
+            </ul>
+          </div>
 
-      <p style="margin-top: 20px;">
-        <strong>Contact Us:</strong><br>
-        Email: booking@cabschennai.in<br>
-        Phone: +91-84282-97982<br>
-        WhatsApp: <a href="https://wa.me/918428297982">Click to Chat</a>
-      </p>
-
-      <p style="margin-top: 20px; color: #666;">
-        Thank you for choosing City Cabs Chennai!
-      </p>
+          <!-- Contact Us -->
+          <div style="background: #EA4335; color: white; padding: 20px; text-align: center;">
+            <h3 style="margin: 0 0 10px 0;">Need Help?</h3>
+            <p style="margin: 5px 0;">📧 booking@cabschennai.in</p>
+            <p style="margin: 5px 0;">📞 +91-84282-97982</p>
+            <p style="margin: 10px 0 0 0;">
+              <a href="https://wa.me/918428297982" style="color: white; text-decoration: underline;">💬 WhatsApp Us</a>
+            </p>
+          </div>
+          
+          <!-- Footer -->
+          <div style="padding: 20px; text-align: center; font-size: 12px; color: #666;">
+            <p style="margin: 0;">Thank you for choosing City Cabs Chennai!</p>
+            <p style="margin: 5px 0;">🌐 <a href="https://cabschennai.in" style="color: #4285F4;">cabschennai.in</a></p>
+          </div>
+        </div>
+      </body>
+      </html>
     `;
 
     const { error: customerEmailError } = await resend.emails.send({
