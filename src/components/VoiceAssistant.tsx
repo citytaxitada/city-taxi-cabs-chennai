@@ -35,10 +35,10 @@ declare global {
 
 // All topics from website content - will be shuffled
 const ALL_TOPICS = [
-  { label: "Cab to Pondicherry", query: "Book a cab to Pondicherry" },
-  { label: "Airport pickup rates", query: "What are airport pickup rates?" },
+  { label: "Pondicherry cab", query: "Book a cab to Pondicherry" },
+  { label: "Airport rate", query: "What are airport pickup rates?" },
   { label: "Tirupati trip", query: "Book a cab to Tirupati" },
-  { label: "Contact us", query: "What is your contact number?" },
+  { label: "Contact number", query: "What is your contact number?" },
   { label: "Bangalore cab", query: "Book a cab to Bangalore" },
   { label: "Tariff details", query: "What are your tariff rates?" },
   { label: "Cancel booking", query: "What is your cancellation policy?" },
@@ -49,12 +49,8 @@ const ALL_TOPICS = [
   { label: "Vellore trip", query: "Book a cab to Vellore" },
   { label: "Sri City drop", query: "Book a cab to Sri City" },
   { label: "Round trip", query: "What are round trip rates?" },
-  { label: "Half day package", query: "What is half day package price?" },
-  { label: "Full day package", query: "What is full day package price?" },
-  { label: "Night charges", query: "Do you have night surcharge?" },
-  { label: "Waiting charges", query: "What are waiting charges?" },
-  { label: "Airport toll", query: "Are toll charges included?" },
-  { label: "Book for tomorrow", query: "How to book a cab for tomorrow?" },
+  { label: "Half day", query: "What is half day package price?" },
+  { label: "Full day", query: "What is full day package price?" },
 ];
 
 const VoiceAssistant = () => {
@@ -65,7 +61,6 @@ const VoiceAssistant = () => {
   const [response, setResponse] = useState("");
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
-  const [voiceGender, setVoiceGender] = useState<'male' | 'female'>('female');
   const recognitionRef = useRef<SpeechRecognition | null>(null);
   const { toast } = useToast();
 
@@ -78,70 +73,81 @@ const VoiceAssistant = () => {
     setDisplayTopics(shuffled.slice(0, 4));
   }, [isOpen]);
 
-  // Get English voice based on gender - strictly English only
-  const getEnglishVoice = (gender: 'male' | 'female') => {
+  // Get Tamil Nadu female voice - soft, humble tone
+  const getTamilFemaleVoice = () => {
     const voices = window.speechSynthesis.getVoices();
     
-    // Filter ONLY English voices (exclude Indian English which may have accent issues)
-    const englishVoices = voices.filter(v => 
-      (v.lang === 'en-US' || v.lang === 'en-GB' || v.lang === 'en-AU') &&
-      !v.lang.includes('hi')
-    );
-    
-    if (englishVoices.length === 0) {
-      // Fallback to any English voice
-      return voices.find(v => v.lang.startsWith('en-')) || voices[0];
-    }
-
-    // Try to find voice matching gender
-    const genderVoices = englishVoices.filter(v => {
+    // Priority: Indian English female voices for Tamil Nadu accent
+    const preferredVoices = voices.filter(v => {
       const nameLower = v.name.toLowerCase();
-      if (gender === 'female') {
-        return nameLower.includes('female') || nameLower.includes('samantha') || 
-               nameLower.includes('victoria') || nameLower.includes('karen') ||
-               nameLower.includes('moira') || nameLower.includes('tessa') ||
-               nameLower.includes('fiona') || nameLower.includes('zira') ||
-               nameLower.includes('susan') || nameLower.includes('hazel');
-      } else {
-        return nameLower.includes('male') || nameLower.includes('daniel') || 
-               nameLower.includes('alex') || nameLower.includes('fred') ||
-               nameLower.includes('thomas') || nameLower.includes('david') ||
-               nameLower.includes('mark') || nameLower.includes('james');
-      }
+      const lang = v.lang.toLowerCase();
+      
+      // Look for Indian English female voices
+      return (
+        (lang === 'en-in' || lang.includes('india')) ||
+        nameLower.includes('indian') ||
+        nameLower.includes('rishi') ||
+        nameLower.includes('veena') ||
+        nameLower.includes('lekha')
+      );
+    });
+    
+    // Fallback to any female English voice
+    const femaleVoices = voices.filter(v => {
+      const nameLower = v.name.toLowerCase();
+      return (
+        v.lang.startsWith('en') &&
+        (nameLower.includes('female') || 
+         nameLower.includes('samantha') || 
+         nameLower.includes('victoria') ||
+         nameLower.includes('karen') ||
+         nameLower.includes('moira') ||
+         nameLower.includes('fiona') ||
+         nameLower.includes('zira') ||
+         nameLower.includes('susan'))
+      );
     });
 
-    return genderVoices[0] || englishVoices[0];
+    return preferredVoices[0] || femaleVoices[0] || voices.find(v => v.lang.startsWith('en')) || voices[0];
   };
 
-  // Format text for natural speech
-  const formatForSpeech = (text: string): string => {
+  // Format text for Tamil Nadu style speech
+  const formatForTamilSpeech = (text: string): string => {
     let formatted = text;
     
     // Replace rupee symbols with "Rupees"
     formatted = formatted.replace(/₹\s*/g, 'Rupees ');
     formatted = formatted.replace(/Rs\.?\s*/gi, 'Rupees ');
-    formatted = formatted.replace(/R\s+(\d)/g, 'Rupees $1');
     
     // Format phone numbers for natural reading with pauses
     formatted = formatted.replace(/\+91\s*84282\s*97982/g, 'plus 91, 84282, 97982');
     formatted = formatted.replace(/\+91\s*(\d{5})\s*(\d{5})/g, 'plus 91, $1, $2');
     
+    // Place name pronunciations
+    formatted = formatted.replace(/Gummidipoondi/gi, 'Gum-mi-di-poon-di');
+    formatted = formatted.replace(/Sriperumbudur/gi, 'Sree-pe-rum-bu-dur');
+    formatted = formatted.replace(/Mamallapuram/gi, 'Ma-mal-li-pu-ram');
+    formatted = formatted.replace(/Mahabalipuram/gi, 'Ma-ha-ba-li-pu-ram');
+    formatted = formatted.replace(/Puzhal/gi, 'Pu-zhal');
+    formatted = formatted.replace(/Kanchipuram/gi, 'Kaan-chi-pu-ram');
+    
     return formatted;
   };
 
-  // Text-to-speech - English only with alternating voices
+  // Text-to-speech - Tamil Nadu female voice, soft and humble
   const speakText = (text: string) => {
     if (!('speechSynthesis' in window)) return;
     
     window.speechSynthesis.cancel();
     
-    const formattedText = formatForSpeech(text);
+    const formattedText = formatForTamilSpeech(text);
     const utterance = new SpeechSynthesisUtterance(formattedText);
-    utterance.lang = 'en-US'; // Force English
-    utterance.rate = 0.75; // Natural speaking rate
-    utterance.pitch = 1;
+    utterance.lang = 'en-IN'; // Indian English for Tamil Nadu accent
+    utterance.rate = 0.65; // Slower, soft speech
+    utterance.pitch = 1.1; // Slightly higher for feminine tone
+    utterance.volume = 0.9;
     
-    const voice = getEnglishVoice(voiceGender);
+    const voice = getTamilFemaleVoice();
     if (voice) utterance.voice = voice;
     
     utterance.onstart = () => {
@@ -151,8 +157,6 @@ const VoiceAssistant = () => {
     utterance.onend = () => {
       setIsSpeaking(false);
       setIsPaused(false);
-      // Alternate voice gender for next response
-      setVoiceGender(prev => prev === 'female' ? 'male' : 'female');
     };
     utterance.onerror = () => {
       setIsSpeaking(false);
@@ -186,7 +190,7 @@ const VoiceAssistant = () => {
         recognitionRef.current = new SpeechRecognition();
         recognitionRef.current.continuous = false;
         recognitionRef.current.interimResults = true;
-        recognitionRef.current.lang = 'en-US'; // Force English recognition
+        recognitionRef.current.lang = 'en-IN'; // Indian English for better Tamil accent recognition
 
         recognitionRef.current.onresult = (event) => {
           const current = event.resultIndex;
@@ -231,7 +235,7 @@ const VoiceAssistant = () => {
       setResponse("");
       stopSpeaking();
       try {
-        recognitionRef.current.lang = 'en-US'; // Ensure English
+        recognitionRef.current.lang = 'en-IN';
         recognitionRef.current.start();
         setIsListening(true);
       } catch (error) {
@@ -254,13 +258,13 @@ const VoiceAssistant = () => {
     
     try {
       const { data, error } = await supabase.functions.invoke('chatbot', {
-        body: { message: query, conversationHistory: [] }
+        body: { message: query, conversationHistory: [], tamilMode: true }
       });
 
       if (error) throw error;
 
       let botResponse = data?.response || 
-        "I apologize for the inconvenience. Please call or WhatsApp plus 91, 84282, 97982 for immediate assistance.";
+        "Sorry Sir, I am having trouble. Please call plus 91, 84282, 97982.";
       
       // Clean response - remove asterisks and formatting
       botResponse = botResponse
@@ -273,7 +277,7 @@ const VoiceAssistant = () => {
 
     } catch (error) {
       console.error('Error processing voice query:', error);
-      const fallback = "I'm having trouble right now. Please call plus 91, 84282, 97982 for assistance.";
+      const fallback = "Sorry Sir, connection problem. Please call plus 91, 84282, 97982.";
       setResponse(fallback);
       speakText(fallback);
     } finally {
@@ -286,9 +290,9 @@ const VoiceAssistant = () => {
     // Shuffle topics on open
     const shuffled = [...ALL_TOPICS].sort(() => Math.random() - 0.5);
     setDisplayTopics(shuffled.slice(0, 4));
-    // Greet user
+    // Tamil greeting - soft, humble
     setTimeout(() => {
-      speakText("Hello! I'm your City Cabs voice assistant. Tap the microphone and tell me where you'd like to go.");
+      speakText("Vanakkam Sir. City Cabs Chennai. Ungalukku cab book pannalaama? Pickup enga irundhu Sir?");
     }, 500);
   };
 
@@ -321,7 +325,7 @@ const VoiceAssistant = () => {
       {/* Voice Assistant Modal */}
       {isOpen && (
         <Card className="fixed bottom-6 right-4 md:right-6 z-50 w-[320px] md:w-[360px] shadow-2xl animate-scale-in border-border overflow-hidden">
-          <CardHeader className="py-3 bg-gradient-to-r from-primary to-primary/80">
+          <CardHeader className="py-3 bg-gradient-to-r from-[#4285F4] to-[#EA4335]">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <img 
@@ -354,12 +358,12 @@ const VoiceAssistant = () => {
                     <span className="w-2 h-10 bg-[#EA4335] rounded animate-pulse" style={{ animationDelay: '450ms' }} />
                     <span className="w-2 h-8 bg-[#4285F4] rounded animate-pulse" style={{ animationDelay: '600ms' }} />
                   </div>
-                  <p className="text-sm text-muted-foreground">Listening...</p>
+                  <p className="text-sm text-muted-foreground">Listening Sir...</p>
                 </div>
               ) : isProcessing ? (
                 <div className="flex flex-col items-center gap-2">
                   <Loader2 className="h-8 w-8 animate-spin text-[#4285F4]" />
-                  <p className="text-sm text-muted-foreground">Processing...</p>
+                  <p className="text-sm text-muted-foreground">Processing Sir...</p>
                 </div>
               ) : isSpeaking ? (
                 <div className="flex flex-col items-center gap-2">
@@ -370,11 +374,11 @@ const VoiceAssistant = () => {
                     <span className="w-2 h-5 bg-[#EA4335] rounded animate-pulse" />
                   </div>
                   <p className="text-sm text-muted-foreground">
-                    {isPaused ? 'Paused' : 'Speaking...'}
+                    {isPaused ? 'Paused Sir' : 'Speaking Sir...'}
                   </p>
                 </div>
               ) : (
-                <p className="text-sm text-muted-foreground">Tap the mic to speak</p>
+                <p className="text-sm text-muted-foreground">Mic-ஐ tap பண்ணுங்க Sir</p>
               )}
             </div>
 
@@ -388,7 +392,7 @@ const VoiceAssistant = () => {
 
             {/* Response */}
             {response && (
-              <div className="bg-blue-50 dark:bg-blue-950/30 rounded-lg p-3 mb-4 max-h-[150px] overflow-y-auto">
+              <div className="bg-gradient-to-r from-[#4285F4]/10 to-[#EA4335]/10 rounded-lg p-3 mb-4 max-h-[150px] overflow-y-auto border border-primary/10">
                 <p className="text-sm text-foreground whitespace-pre-wrap">{response}</p>
               </div>
             )}
@@ -435,7 +439,7 @@ const VoiceAssistant = () => {
                 <button
                   key={idx}
                   onClick={() => handleVoiceQuery(topic.query)}
-                  className="text-xs px-3 py-1 bg-muted hover:bg-muted/80 rounded-full text-muted-foreground transition-colors"
+                  className="text-xs px-3 py-1 bg-gradient-to-r from-[#4285F4]/10 to-[#EA4335]/10 hover:from-[#4285F4]/20 hover:to-[#EA4335]/20 rounded-full text-muted-foreground transition-colors border border-primary/10"
                 >
                   {topic.label}
                 </button>

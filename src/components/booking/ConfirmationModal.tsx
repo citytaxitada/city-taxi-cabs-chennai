@@ -2,6 +2,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, Copy } from "lucide-react";
 import { toast } from "sonner";
+import cityCabsLogo from "@/assets/city-cabs-logo-optimized.webp";
 
 interface ConfirmationModalProps {
   open: boolean;
@@ -9,9 +10,17 @@ interface ConfirmationModalProps {
   bookingReference: string;
   bookingDate?: string;
   bookingTime?: string;
+  quotedPrice?: number;
 }
 
-export const ConfirmationModal = ({ open, onClose, bookingReference, bookingDate, bookingTime }: ConfirmationModalProps) => {
+export const ConfirmationModal = ({ 
+  open, 
+  onClose, 
+  bookingReference, 
+  bookingDate, 
+  bookingTime,
+  quotedPrice 
+}: ConfirmationModalProps) => {
   const copyToClipboard = () => {
     navigator.clipboard.writeText(bookingReference);
     toast.success("Booking reference copied to clipboard!");
@@ -41,19 +50,29 @@ export const ConfirmationModal = ({ open, onClose, bookingReference, bookingDate
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <div className="flex justify-center mb-4">
-            <CheckCircle2 className="h-16 w-16 text-green-600" />
+          {/* City Cabs Logo and Branding */}
+          <div className="flex flex-col items-center mb-4">
+            <img 
+              src={cityCabsLogo} 
+              alt="City Cabs Chennai" 
+              className="w-20 h-20 rounded-full object-contain bg-white border-2 border-primary/20 shadow-md mb-2"
+            />
+            <p className="text-sm text-muted-foreground italic">Urban Rides, Seamless Journeys</p>
           </div>
-          <DialogTitle className="text-2xl font-bold text-center">
+          
+          <div className="flex justify-center mb-2">
+            <CheckCircle2 className="h-14 w-14 text-green-600" />
+          </div>
+          <DialogTitle className="text-2xl font-bold text-center bg-gradient-to-r from-[#4285F4] to-[#EA4335] bg-clip-text text-transparent">
             Booking Submitted Successfully!
           </DialogTitle>
         </DialogHeader>
 
-        <div className="space-y-6 py-4">
+        <div className="space-y-5 py-4">
           <div className="text-center">
             <p className="text-sm text-muted-foreground mb-2">Your Booking Reference</p>
             <div className="flex items-center justify-center gap-2">
-              <div className="text-2xl font-bold text-primary">{bookingReference}</div>
+              <div className="text-2xl font-bold text-[#4285F4]">{bookingReference}</div>
               <Button
                 variant="ghost"
                 size="icon"
@@ -63,6 +82,15 @@ export const ConfirmationModal = ({ open, onClose, bookingReference, bookingDate
                 <Copy className="h-4 w-4" />
               </Button>
             </div>
+            
+            {/* Quoted Price Display */}
+            {quotedPrice && quotedPrice > 0 && (
+              <div className="mt-3 p-3 bg-gradient-to-r from-[#4285F4]/10 to-[#EA4335]/10 rounded-lg border border-primary/20">
+                <p className="text-sm text-muted-foreground">Estimated Fare</p>
+                <p className="text-2xl font-bold text-[#EA4335]">₹{quotedPrice.toLocaleString('en-IN')}</p>
+              </div>
+            )}
+            
             {bookingDate && bookingTime && (
               <div className="mt-4 text-sm">
                 <p className="text-muted-foreground">Pickup Date & Time</p>
@@ -73,8 +101,8 @@ export const ConfirmationModal = ({ open, onClose, bookingReference, bookingDate
             )}
           </div>
 
-          <div className="bg-muted/50 p-4 rounded-lg space-y-2">
-            <p className="text-sm font-semibold">What happens next?</p>
+          <div className="bg-gradient-to-r from-[#4285F4]/5 to-[#EA4335]/5 p-4 rounded-lg border border-primary/10 space-y-2">
+            <p className="text-sm font-semibold text-[#4285F4]">What happens next?</p>
             <ul className="text-sm space-y-1 text-muted-foreground">
               <li>✓ You'll receive a confirmation email shortly</li>
               <li>✓ Our team will call/email within 1 hour</li>
@@ -84,9 +112,9 @@ export const ConfirmationModal = ({ open, onClose, bookingReference, bookingDate
           </div>
 
           <div className="space-y-2">
-            <p className="text-sm font-semibold">Contact Us</p>
+            <p className="text-sm font-semibold text-[#EA4335]">Contact Us</p>
             <div className="text-sm space-y-1">
-              <p>Email: booking@citycabs.in</p>
+              <p>Email: booking@cabschennai.in</p>
               <p>Phone: +91-84282-97982</p>
               <p>
                 WhatsApp:{" "}
@@ -94,7 +122,7 @@ export const ConfirmationModal = ({ open, onClose, bookingReference, bookingDate
                   href={`https://wa.me/918428297982?text=${encodeURIComponent(`Hi! I have a booking with reference ${bookingReference}. Pickup on ${formatDate(bookingDate)} at ${formatTime(bookingTime)}. I need assistance.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary hover:underline font-semibold"
+                  className="text-[#4285F4] hover:underline font-semibold"
                 >
                   Chat Now
                 </a>
@@ -103,7 +131,10 @@ export const ConfirmationModal = ({ open, onClose, bookingReference, bookingDate
           </div>
         </div>
 
-        <Button onClick={onClose} className="w-full">
+        <Button 
+          onClick={onClose} 
+          className="w-full bg-gradient-to-r from-[#4285F4] to-[#EA4335] hover:from-[#4285F4]/90 hover:to-[#EA4335]/90 text-white"
+        >
           Close
         </Button>
       </DialogContent>
