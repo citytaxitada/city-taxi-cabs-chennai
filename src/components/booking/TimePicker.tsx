@@ -45,12 +45,12 @@ export const TimePicker = ({ value, onChange, placeholder = "Select time", class
         <Button
           variant="outline"
           className={cn(
-            "w-full justify-start text-left font-normal pl-10",
+            "w-full justify-start text-left font-normal pl-10 relative",
             !value && "text-muted-foreground",
             className
           )}
         >
-          <Clock className="absolute left-3 h-4 w-4 text-muted-foreground" />
+          <Clock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           {formatDisplayTime(value)}
         </Button>
       </PopoverTrigger>

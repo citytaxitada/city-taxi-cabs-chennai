@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/components/ui/use-toast";
+import cityCabsLogo from "@/assets/city-cabs-logo-optimized.webp";
 
 interface SpeechRecognitionEvent extends Event {
   results: SpeechRecognitionResultList;
@@ -32,6 +33,30 @@ declare global {
   }
 }
 
+// All topics from website content - will be shuffled
+const ALL_TOPICS = [
+  { label: "Cab to Pondicherry", query: "Book a cab to Pondicherry" },
+  { label: "Airport pickup rates", query: "What are airport pickup rates?" },
+  { label: "Tirupati trip", query: "Book a cab to Tirupati" },
+  { label: "Contact us", query: "What is your contact number?" },
+  { label: "Bangalore cab", query: "Book a cab to Bangalore" },
+  { label: "Tariff details", query: "What are your tariff rates?" },
+  { label: "Cancel booking", query: "What is your cancellation policy?" },
+  { label: "Payment methods", query: "What payment methods do you accept?" },
+  { label: "Sedan rates", query: "What are sedan cab rates?" },
+  { label: "SUV rates", query: "What are SUV cab rates?" },
+  { label: "Maxi cab rates", query: "What are maxi cab rates?" },
+  { label: "Vellore trip", query: "Book a cab to Vellore" },
+  { label: "Sri City drop", query: "Book a cab to Sri City" },
+  { label: "Round trip", query: "What are round trip rates?" },
+  { label: "Local cab", query: "What are local cab package rates?" },
+  { label: "Refund policy", query: "What is your refund policy?" },
+  { label: "Night charges", query: "Do you have night surcharge?" },
+  { label: "Waiting charges", query: "What are waiting charges?" },
+  { label: "Airport toll", query: "Are toll charges included?" },
+  { label: "Book for tomorrow", query: "How to book a cab for tomorrow?" },
+];
+
 const VoiceAssistant = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isListening, setIsListening] = useState(false);
@@ -42,32 +67,47 @@ const VoiceAssistant = () => {
   const recognitionRef = useRef<SpeechRecognition | null>(null);
   const { toast } = useToast();
 
-  // Get Indian female voice
-  const getIndianFemaleVoice = () => {
+  // Shuffle and pick random topics
+  const [displayTopics, setDisplayTopics] = useState<typeof ALL_TOPICS>([]);
+  
+  useEffect(() => {
+    // Shuffle and pick 3-4 random topics
+    const shuffled = [...ALL_TOPICS].sort(() => Math.random() - 0.5);
+    setDisplayTopics(shuffled.slice(0, 4));
+  }, [isOpen]);
+
+  // Get English voice only (no Hindi fallback)
+  const getEnglishVoice = () => {
     const voices = window.speechSynthesis.getVoices();
+    // Prefer Indian English female
     const indianFemale = voices.find(v => 
-      v.lang.includes('en-IN') && v.name.toLowerCase().includes('female')
+      v.lang === 'en-IN' && v.name.toLowerCase().includes('female')
     );
     if (indianFemale) return indianFemale;
-    const indianVoice = voices.find(v => v.lang.includes('en-IN'));
+    // Then Indian English any
+    const indianVoice = voices.find(v => v.lang === 'en-IN');
     if (indianVoice) return indianVoice;
-    const hindiVoice = voices.find(v => v.lang.includes('hi'));
-    if (hindiVoice) return hindiVoice;
-    return voices.find(v => v.lang.includes('en')) || voices[0];
+    // Then US English female
+    const usFemale = voices.find(v => 
+      v.lang === 'en-US' && v.name.toLowerCase().includes('female')
+    );
+    if (usFemale) return usFemale;
+    // Then any English voice
+    return voices.find(v => v.lang.startsWith('en-')) || voices[0];
   };
 
-  // Text-to-speech
+  // Text-to-speech - English only
   const speakText = (text: string) => {
     if (!('speechSynthesis' in window)) return;
     
     window.speechSynthesis.cancel();
     
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'en-IN';
-    utterance.rate = 0.75;
+    utterance.lang = 'en-US'; // Force English
+    utterance.rate = 0.85;
     utterance.pitch = 1;
     
-    const voice = getIndianFemaleVoice();
+    const voice = getEnglishVoice();
     if (voice) utterance.voice = voice;
     
     utterance.onstart = () => setIsSpeaking(true);
@@ -90,7 +130,7 @@ const VoiceAssistant = () => {
         recognitionRef.current = new SpeechRecognition();
         recognitionRef.current.continuous = false;
         recognitionRef.current.interimResults = true;
-        recognitionRef.current.lang = 'en-IN';
+        recognitionRef.current.lang = 'en-US'; // Force English recognition
 
         recognitionRef.current.onresult = (event) => {
           const current = event.resultIndex;
@@ -202,20 +242,18 @@ const VoiceAssistant = () => {
 
   return (
     <>
-      {/* Voice Assistant Button - Google Style */}
+      {/* Voice Assistant Button - City Cabs branded */}
       {!isOpen && (
         <Button
           onClick={handleOpen}
-          className="fixed bottom-56 right-4 md:right-6 z-40 w-12 h-12 rounded-full shadow-lg transition-all hover:scale-110 p-0 overflow-hidden"
+          className="fixed bottom-56 right-4 md:right-6 z-40 w-12 h-12 rounded-full shadow-lg transition-all hover:scale-110 p-0 overflow-hidden border-2 border-primary/30"
           style={{
-            background: 'linear-gradient(135deg, #4285F4 0%, #34A853 25%, #FBBC05 50%, #EA4335 75%, #4285F4 100%)',
-            backgroundSize: '300% 300%',
-            animation: 'gradient-shift 3s ease infinite',
+            background: 'linear-gradient(90deg, #4285F4 50%, #EA4335 50%)',
           }}
-          aria-label="Open voice assistant"
+          aria-label="Open City Cabs voice assistant"
         >
-          <div className="w-full h-full flex items-center justify-center bg-white/90 rounded-full m-[2px]">
-            <Mic className="h-5 w-5 text-[#4285F4]" />
+          <div className="w-full h-full flex items-center justify-center">
+            <Mic className="h-5 w-5 text-white" />
           </div>
         </Button>
       )}
@@ -223,15 +261,15 @@ const VoiceAssistant = () => {
       {/* Voice Assistant Modal */}
       {isOpen && (
         <Card className="fixed bottom-6 right-4 md:right-6 z-50 w-[320px] md:w-[360px] shadow-2xl animate-scale-in border-border overflow-hidden">
-          <CardHeader className="py-3" style={{
-            background: 'linear-gradient(135deg, #4285F4, #34A853)',
-          }}>
+          <CardHeader className="py-3 bg-gradient-to-r from-primary to-primary/80">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center">
-                  <Mic className="h-4 w-4 text-[#4285F4]" />
-                </div>
-                <CardTitle className="text-lg text-white">Voice Assistant</CardTitle>
+                <img 
+                  src={cityCabsLogo} 
+                  alt="City Cabs" 
+                  className="w-8 h-8 rounded-full object-contain bg-white p-0.5"
+                />
+                <CardTitle className="text-base text-white">City Cabs Voice Assistance</CardTitle>
               </div>
               <Button
                 variant="ghost"
@@ -293,42 +331,37 @@ const VoiceAssistant = () => {
               </div>
             )}
 
-            {/* Mic Button */}
+            {/* Mic Button - Half Blue/Half Red for brand */}
             <div className="flex justify-center">
-              <Button
+              <button
                 onClick={isListening ? stopListening : startListening}
                 disabled={isProcessing}
-                className={`w-16 h-16 rounded-full transition-all ${
-                  isListening 
-                    ? 'bg-red-500 hover:bg-red-600 animate-pulse' 
-                    : 'bg-[#4285F4] hover:bg-[#3367D6]'
-                }`}
+                className={`w-16 h-16 rounded-full transition-all flex items-center justify-center ${
+                  isListening ? 'animate-pulse' : ''
+                } ${isProcessing ? 'opacity-50 cursor-not-allowed' : 'hover:scale-105'}`}
+                style={{
+                  background: isListening 
+                    ? 'linear-gradient(90deg, #EA4335 50%, #EA4335 50%)' 
+                    : 'linear-gradient(90deg, #4285F4 50%, #EA4335 50%)',
+                  boxShadow: '0 4px 15px rgba(0,0,0,0.2)'
+                }}
                 aria-label={isListening ? "Stop listening" : "Start listening"}
               >
                 <Mic className="h-7 w-7 text-white" />
-              </Button>
+              </button>
             </div>
 
-            {/* Quick Prompts */}
+            {/* Quick Prompts - Shuffled topics */}
             <div className="mt-4 flex flex-wrap gap-2 justify-center">
-              <button
-                onClick={() => handleVoiceQuery("Book a cab to Pondicherry")}
-                className="text-xs px-3 py-1 bg-muted hover:bg-muted/80 rounded-full text-muted-foreground transition-colors"
-              >
-                Cab to Pondicherry
-              </button>
-              <button
-                onClick={() => handleVoiceQuery("Airport pickup rates")}
-                className="text-xs px-3 py-1 bg-muted hover:bg-muted/80 rounded-full text-muted-foreground transition-colors"
-              >
-                Airport rates
-              </button>
-              <button
-                onClick={() => handleVoiceQuery("Contact number")}
-                className="text-xs px-3 py-1 bg-muted hover:bg-muted/80 rounded-full text-muted-foreground transition-colors"
-              >
-                Contact
-              </button>
+              {displayTopics.map((topic, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => handleVoiceQuery(topic.query)}
+                  className="text-xs px-3 py-1 bg-muted hover:bg-muted/80 rounded-full text-muted-foreground transition-colors"
+                >
+                  {topic.label}
+                </button>
+              ))}
             </div>
 
             {/* Stop Speaking */}
@@ -345,14 +378,6 @@ const VoiceAssistant = () => {
           </CardContent>
         </Card>
       )}
-
-      {/* CSS for gradient animation */}
-      <style>{`
-        @keyframes gradient-shift {
-          0%, 100% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-        }
-      `}</style>
     </>
   );
 };

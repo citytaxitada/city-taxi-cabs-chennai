@@ -248,7 +248,13 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, servi
 
                   <div className="mb-6">
                     <div className="text-sm text-muted-foreground">Total Estimate</div>
-                    <div className="text-3xl font-bold text-primary">₹{quotedPrice}</div>
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-3xl font-bold text-primary">₹{quotedPrice}</span>
+                      <span className="text-sm font-medium text-muted-foreground">
+                        ({vehicle.vehicle_type === 'sedan' ? 'Sedan Cab' : 
+                          vehicle.vehicle_type === 'suv' ? 'SUV Cab' : 'Maxi Cab'})
+                      </span>
+                    </div>
                   </div>
 
                   <Collapsible open={isExpanded} onOpenChange={(open) => setExpandedInclusions(open ? vehicle.id : null)}>
