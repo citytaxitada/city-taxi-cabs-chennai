@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { Mic, X, Loader2 } from "lucide-react";
+import { Mic, X, Loader2, Pause, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
@@ -45,12 +45,12 @@ const ALL_TOPICS = [
   { label: "Payment methods", query: "What payment methods do you accept?" },
   { label: "Sedan rates", query: "What are sedan cab rates?" },
   { label: "SUV rates", query: "What are SUV cab rates?" },
-  { label: "Maxi cab rates", query: "What are maxi cab rates?" },
+  { label: "Crysta rates", query: "What are Crysta cab rates?" },
   { label: "Vellore trip", query: "Book a cab to Vellore" },
   { label: "Sri City drop", query: "Book a cab to Sri City" },
   { label: "Round trip", query: "What are round trip rates?" },
-  { label: "Local cab", query: "What are local cab package rates?" },
-  { label: "Refund policy", query: "What is your refund policy?" },
+  { label: "Half day package", query: "What is half day package price?" },
+  { label: "Full day package", query: "What is full day package price?" },
   { label: "Night charges", query: "Do you have night surcharge?" },
   { label: "Waiting charges", query: "What are waiting charges?" },
   { label: "Airport toll", query: "Are toll charges included?" },
@@ -64,6 +64,8 @@ const VoiceAssistant = () => {
   const [transcript, setTranscript] = useState("");
   const [response, setResponse] = useState("");
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const [voiceGender, setVoiceGender] = useState<'male' | 'female'>('female');
   const recognitionRef = useRef<SpeechRecognition | null>(null);
   const { toast } = useToast();
 
@@ -71,55 +73,109 @@ const VoiceAssistant = () => {
   const [displayTopics, setDisplayTopics] = useState<typeof ALL_TOPICS>([]);
   
   useEffect(() => {
-    // Shuffle and pick 3-4 random topics
+    // Shuffle and pick 4 random topics
     const shuffled = [...ALL_TOPICS].sort(() => Math.random() - 0.5);
     setDisplayTopics(shuffled.slice(0, 4));
   }, [isOpen]);
 
-  // Get English voice only (no Hindi fallback)
-  const getEnglishVoice = () => {
+  // Get English voice based on gender - strictly English only
+  const getEnglishVoice = (gender: 'male' | 'female') => {
     const voices = window.speechSynthesis.getVoices();
-    // Prefer Indian English female
-    const indianFemale = voices.find(v => 
-      v.lang === 'en-IN' && v.name.toLowerCase().includes('female')
+    
+    // Filter ONLY English voices (exclude Indian English which may have accent issues)
+    const englishVoices = voices.filter(v => 
+      (v.lang === 'en-US' || v.lang === 'en-GB' || v.lang === 'en-AU') &&
+      !v.lang.includes('hi')
     );
-    if (indianFemale) return indianFemale;
-    // Then Indian English any
-    const indianVoice = voices.find(v => v.lang === 'en-IN');
-    if (indianVoice) return indianVoice;
-    // Then US English female
-    const usFemale = voices.find(v => 
-      v.lang === 'en-US' && v.name.toLowerCase().includes('female')
-    );
-    if (usFemale) return usFemale;
-    // Then any English voice
-    return voices.find(v => v.lang.startsWith('en-')) || voices[0];
+    
+    if (englishVoices.length === 0) {
+      // Fallback to any English voice
+      return voices.find(v => v.lang.startsWith('en-')) || voices[0];
+    }
+
+    // Try to find voice matching gender
+    const genderVoices = englishVoices.filter(v => {
+      const nameLower = v.name.toLowerCase();
+      if (gender === 'female') {
+        return nameLower.includes('female') || nameLower.includes('samantha') || 
+               nameLower.includes('victoria') || nameLower.includes('karen') ||
+               nameLower.includes('moira') || nameLower.includes('tessa') ||
+               nameLower.includes('fiona') || nameLower.includes('zira') ||
+               nameLower.includes('susan') || nameLower.includes('hazel');
+      } else {
+        return nameLower.includes('male') || nameLower.includes('daniel') || 
+               nameLower.includes('alex') || nameLower.includes('fred') ||
+               nameLower.includes('thomas') || nameLower.includes('david') ||
+               nameLower.includes('mark') || nameLower.includes('james');
+      }
+    });
+
+    return genderVoices[0] || englishVoices[0];
   };
 
-  // Text-to-speech - English only
+  // Format text for natural speech
+  const formatForSpeech = (text: string): string => {
+    let formatted = text;
+    
+    // Replace rupee symbols with "Rupees"
+    formatted = formatted.replace(/₹\s*/g, 'Rupees ');
+    formatted = formatted.replace(/Rs\.?\s*/gi, 'Rupees ');
+    formatted = formatted.replace(/R\s+(\d)/g, 'Rupees $1');
+    
+    // Format phone numbers for natural reading with pauses
+    formatted = formatted.replace(/\+91\s*84282\s*97982/g, 'plus 91, 84282, 97982');
+    formatted = formatted.replace(/\+91\s*(\d{5})\s*(\d{5})/g, 'plus 91, $1, $2');
+    
+    return formatted;
+  };
+
+  // Text-to-speech - English only with alternating voices
   const speakText = (text: string) => {
     if (!('speechSynthesis' in window)) return;
     
     window.speechSynthesis.cancel();
     
-    const utterance = new SpeechSynthesisUtterance(text);
+    const formattedText = formatForSpeech(text);
+    const utterance = new SpeechSynthesisUtterance(formattedText);
     utterance.lang = 'en-US'; // Force English
-    utterance.rate = 0.85;
+    utterance.rate = 0.75; // Natural speaking rate
     utterance.pitch = 1;
     
-    const voice = getEnglishVoice();
+    const voice = getEnglishVoice(voiceGender);
     if (voice) utterance.voice = voice;
     
-    utterance.onstart = () => setIsSpeaking(true);
-    utterance.onend = () => setIsSpeaking(false);
-    utterance.onerror = () => setIsSpeaking(false);
+    utterance.onstart = () => {
+      setIsSpeaking(true);
+      setIsPaused(false);
+    };
+    utterance.onend = () => {
+      setIsSpeaking(false);
+      setIsPaused(false);
+      // Alternate voice gender for next response
+      setVoiceGender(prev => prev === 'female' ? 'male' : 'female');
+    };
+    utterance.onerror = () => {
+      setIsSpeaking(false);
+      setIsPaused(false);
+    };
     
     window.speechSynthesis.speak(utterance);
+  };
+
+  const togglePauseResume = () => {
+    if (isPaused) {
+      window.speechSynthesis.resume();
+      setIsPaused(false);
+    } else {
+      window.speechSynthesis.pause();
+      setIsPaused(true);
+    }
   };
 
   const stopSpeaking = () => {
     window.speechSynthesis.cancel();
     setIsSpeaking(false);
+    setIsPaused(false);
   };
 
   // Initialize speech recognition
@@ -175,6 +231,7 @@ const VoiceAssistant = () => {
       setResponse("");
       stopSpeaking();
       try {
+        recognitionRef.current.lang = 'en-US'; // Ensure English
         recognitionRef.current.start();
         setIsListening(true);
       } catch (error) {
@@ -203,9 +260,9 @@ const VoiceAssistant = () => {
       if (error) throw error;
 
       let botResponse = data?.response || 
-        "I apologize for the inconvenience. Please call or WhatsApp +91 84282 97982 for immediate assistance.";
+        "I apologize for the inconvenience. Please call or WhatsApp plus 91, 84282, 97982 for immediate assistance.";
       
-      // Clean response
+      // Clean response - remove asterisks and formatting
       botResponse = botResponse
         .replace(/\*+/g, '')
         .replace(/\. /g, '. ')
@@ -216,7 +273,7 @@ const VoiceAssistant = () => {
 
     } catch (error) {
       console.error('Error processing voice query:', error);
-      const fallback = "I'm having trouble right now. Please call +91 84282 97982 for assistance.";
+      const fallback = "I'm having trouble right now. Please call plus 91, 84282, 97982 for assistance.";
       setResponse(fallback);
       speakText(fallback);
     } finally {
@@ -226,6 +283,9 @@ const VoiceAssistant = () => {
 
   const handleOpen = () => {
     setIsOpen(true);
+    // Shuffle topics on open
+    const shuffled = [...ALL_TOPICS].sort(() => Math.random() - 0.5);
+    setDisplayTopics(shuffled.slice(0, 4));
     // Greet user
     setTimeout(() => {
       speakText("Hello! I'm your City Cabs voice assistant. Tap the microphone and tell me where you'd like to go.");
@@ -309,7 +369,9 @@ const VoiceAssistant = () => {
                     <span className="w-2 h-3 bg-[#FBBC05] rounded animate-pulse" />
                     <span className="w-2 h-5 bg-[#EA4335] rounded animate-pulse" />
                   </div>
-                  <p className="text-sm text-muted-foreground">Speaking...</p>
+                  <p className="text-sm text-muted-foreground">
+                    {isPaused ? 'Paused' : 'Speaking...'}
+                  </p>
                 </div>
               ) : (
                 <p className="text-sm text-muted-foreground">Tap the mic to speak</p>
@@ -331,8 +393,9 @@ const VoiceAssistant = () => {
               </div>
             )}
 
-            {/* Mic Button - Half Blue/Half Red for brand */}
-            <div className="flex justify-center">
+            {/* Controls */}
+            <div className="flex justify-center gap-3">
+              {/* Mic Button - Half Blue/Half Red for brand */}
               <button
                 onClick={isListening ? stopListening : startListening}
                 disabled={isProcessing}
@@ -349,6 +412,21 @@ const VoiceAssistant = () => {
               >
                 <Mic className="h-7 w-7 text-white" />
               </button>
+
+              {/* Pause/Play Button - only show when speaking */}
+              {isSpeaking && (
+                <button
+                  onClick={togglePauseResume}
+                  className="w-12 h-12 rounded-full bg-muted hover:bg-muted/80 transition-all flex items-center justify-center"
+                  aria-label={isPaused ? "Resume speaking" : "Pause speaking"}
+                >
+                  {isPaused ? (
+                    <Play className="h-5 w-5 text-foreground" />
+                  ) : (
+                    <Pause className="h-5 w-5 text-foreground" />
+                  )}
+                </button>
+              )}
             </div>
 
             {/* Quick Prompts - Shuffled topics */}
@@ -363,18 +441,6 @@ const VoiceAssistant = () => {
                 </button>
               ))}
             </div>
-
-            {/* Stop Speaking */}
-            {isSpeaking && (
-              <div className="mt-3 text-center">
-                <button 
-                  onClick={stopSpeaking}
-                  className="text-xs text-primary hover:underline"
-                >
-                  Stop speaking
-                </button>
-              </div>
-            )}
           </CardContent>
         </Card>
       )}

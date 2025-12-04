@@ -5,7 +5,7 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
-// Complete website knowledge base with full content
+// Complete website knowledge base with updated pricing
 const KNOWLEDGE_BASE = `
 === CITY CABS OUTSTATION - COMPLETE KNOWLEDGE BASE ===
 
@@ -19,31 +19,28 @@ COMPANY INFORMATION:
 
 === SERVICES OFFERED ===
 
-1. OUTSTATION ONE-WAY DROP:
+1. AIRPORT TRANSFER:
+   - Chennai International Airport (MAA) pickup and drop
+   - Meet and greet service
+   - Flight tracking for delays
+   - Distance-based pricing
+
+2. OUTSTATION ONE-WAY DROP:
    - Door-to-door pickup and drop service
-   - Minimum billing: 140 km
+   - Minimum billing: 130 km
    - Professional drivers with local knowledge
    - Available 24/7
-   - Perfect for airport transfers, railway station pickups
 
-2. OUTSTATION ROUND TRIP:
+3. OUTSTATION ROUND TRIP:
    - Multi-day tours with same vehicle and driver
-   - Minimum billing: 250 km/day
+   - Minimum billing: 250 km/day (Sedan/SUV) or 240 km/day (Crysta)
    - Driver stays with you throughout
    - Ideal for pilgrimages, family trips, business tours
 
-3. LOCAL CHENNAI PACKAGE:
-   - 8 hours / 80 km package
-   - Perfect for city tours, shopping, meetings
-   - Multiple stops within Chennai
-   - Air-conditioned comfort
-
-4. AIRPORT/RAILWAY STATION TRANSFER:
-   - Chennai International Airport (MAA) pickup/drop
-   - Chennai Central Railway Station service
-   - Meet & greet at arrival
-   - Flight tracking for delays
-   - 15 km radius coverage
+4. LOCAL PACKAGE (Half Day / Full Day):
+   - Half Day: 6 hours / 60 km (Sedan/SUV) or 4 hours / 40 km (Crysta)
+   - Full Day: 12 hours / 120 km (Sedan/SUV) or 9 hours / 90 km (Crysta)
+   - Multiple stops within city
 
 === VEHICLE FLEET ===
 
@@ -52,97 +49,120 @@ COMPANY INFORMATION:
    - Best for: 2-4 passengers with light luggage
    - Features: AC, comfortable seating, good boot space
 
-2. PREMIUM SEDAN (4+1 Seater):
-   - Honda Amaze, Hyundai Xcent
-   - Best for: Business travel, small families
-   - Features: Premium interiors, extra legroom
-
-3. SUV (6+1 Seater):
+2. SUV (6+1 Seater):
    - Toyota Innova, Maruti Ertiga, Mahindra Marazzo
    - Best for: Families, groups up to 6
    - Features: Spacious, large luggage capacity
 
-4. LUXURY SUV (6+1 Seater):
-   - Toyota Innova Crysta
-   - Best for: VIP travel, corporate
+3. CRYSTA / MAXI CAB (6-12 Seater):
+   - Toyota Innova Crysta, Tempo Traveller
+   - Best for: VIP travel, corporate, large groups
    - Features: Captain seats, premium comfort
 
-5. TEMPO TRAVELLER (12-17 Seater):
-   - Best for: Large groups, pilgrimages
-   - Features: Push-back seats, AC, music system
+=== DETAILED TARIFF (UPDATED 2024) ===
 
-=== DETAILED TARIFF ===
+*** AIRPORT TRANSFER PRICING ***
 
-AIRPORT/RAILWAY TRANSFER (within 15 km):
-- SEDAN: ₹600 - ₹1,200
-- PREMIUM SEDAN: ₹1,300 - ₹1,500
-- SUV: ₹1,200 - ₹2,500
-- LUXURY SUV: ₹2,500 - ₹3,500
-- Extra: Toll, parking, airport entry charges
+SEDAN:
+- 0-10 km: Rupees 600
+- 0-15 km: Rupees 700
+- 0-20 km: Rupees 800
+- 0-25 km: Rupees 950
+- 0-30 km: Rupees 1,200
+- 0-40 km: Rupees 1,400
+- 0-50 km: Rupees 1,600
+- 0-60 km: Rupees 1,800
 
-LOCAL CHENNAI (8 hrs/80 km):
-- SEDAN: ₹2,200 - ₹2,500 | Extra km: ₹14 | Extra hr: ₹150
-- PREMIUM SEDAN: ₹2,500 - ₹2,800 | Extra km: ₹15 | Extra hr: ₹175
-- SUV: ₹3,200 - ₹3,500 | Extra km: ₹18 | Extra hr: ₹200
-- LUXURY SUV: ₹3,500 - ₹3,800 | Extra km: ₹21 | Extra hr: ₹225
+SUV:
+- 0-10 km: Rupees 900
+- 0-15 km: Rupees 1,000
+- 0-20 km: Rupees 1,200
+- 0-25 km: Rupees 1,400
+- 0-30 km: Rupees 1,700
+- 0-35 km: Rupees 1,800
+- 0-40 km: Rupees 2,000
+- 0-45 km: Rupees 2,200
+- 0-50 km: Rupees 2,400
+- 0-60 km: Rupees 2,700
 
-OUTSTATION ONE-WAY (min 140 km):
-- SEDAN: ₹14-15/km
-- PREMIUM SEDAN: ₹15/km
-- SUV: ₹18-19/km
-- LUXURY SUV: ₹20-21/km
-- TEMPO TRAVELLER: ₹25-28/km
-- Driver bata: ₹400 (included for >300km)
+CRYSTA:
+- 0-35 km: Rupees 2,500
+- 0-50 km: Rupees 3,200
+- 0-75 km: Rupees 4,300
+- 0-90 km: Rupees 4,300
 
-OUTSTATION ROUND TRIP (min 250 km/day):
-- SEDAN: ₹13/km | Driver bata: ₹400/day
-- SUV: ₹17/km | Driver bata: ₹500/day
-- LUXURY SUV: ₹19/km | Driver bata: ₹500/day
+*** OUTSTATION ONE-WAY PRICING ***
 
-ADDITIONAL CHARGES:
+SEDAN:
+- Base fare (up to 130 km): Rupees 2,220
+- Additional per km: Rupees 14
+
+SUV:
+- Base fare (up to 130 km): Rupees 3,220
+- Additional per km: Rupees 20
+
+CRYSTA:
+- Base fare (up to 130 km): Rupees 7,600
+- Additional per km: Rupees 20
+
+*** OUTSTATION ROUND TRIP PRICING ***
+
+SEDAN:
+- Base fare (up to 250 km): Rupees 3,700
+- Additional per km: Rupees 13
+
+SUV:
+- Base fare (up to 250 km): Rupees 5,100
+- Additional per km: Rupees 17
+
+CRYSTA:
+- Base fare (up to 240 km): Rupees 7,600
+- Additional per km: Rupees 20
+
+*** HALF DAY / FULL DAY LOCAL PACKAGE ***
+
+SEDAN / SUV:
+- Half Day (6 hours, 60 km): Rupees 1,800
+- Full Day (12 hours, 120 km): Rupees 3,300
+
+CRYSTA:
+- Half Day (4 hours, 40 km): Rupees 2,500
+- Full Day (9 hours, 90 km): Rupees 3,300
+
+*** ADDITIONAL CHARGES ***
 - Night charges (10 PM - 6 AM): 10% extra
-- Extra baggage (23kg+): ₹100-200
-- Child seat: ₹200
 - Toll and parking: Actual as per receipt
+- Interstate permits: As applicable
 
 === POPULAR ROUTES & FARES ===
 
 1. Chennai to Pondicherry: 150 km | 3-3.5 hrs
-   - Sedan: ₹2,100-2,250 | SUV: ₹2,700-2,850
+   - Sedan: Rupees 2,220 (one-way) | SUV: Rupees 3,220 (one-way)
    - Attractions: French Quarter, Auroville, Rock Beach
 
 2. Chennai to Tirupati: 135 km | 3 hrs
-   - Sedan: ₹1,890-2,025 | SUV: ₹2,430-2,565
+   - Sedan: Rupees 2,220 (one-way) | SUV: Rupees 3,220 (one-way)
    - Famous for: Tirumala Venkateswara Temple
 
 3. Chennai to Bangalore: 350 km | 6 hrs
-   - Sedan: ₹4,900-5,250 | SUV: ₹6,300-6,650
+   - Sedan: Rupees 5,300 (one-way) | SUV: Rupees 7,620 (one-way)
    - Via: Vellore, Krishnagiri
 
 4. Chennai to Vellore: 140 km | 2.5 hrs
-   - Sedan: ₹1,960-2,100 | SUV: ₹2,520-2,660
+   - Sedan: Rupees 2,220 (one-way) | SUV: Rupees 3,220 (one-way)
    - Famous for: CMC Hospital, Golden Temple
 
 5. Chennai to Kanchipuram: 75 km | 1.5 hrs
-   - Sedan: ₹1,050-1,125 | SUV: ₹1,350-1,425
+   - Sedan: Rupees 2,220 (one-way) | SUV: Rupees 3,220 (one-way)
    - Famous for: Silk sarees, Ancient temples
 
 6. Chennai to Mahabalipuram: 60 km | 1.5 hrs
-   - Sedan: ₹840-900 | SUV: ₹1,080-1,140
+   - Sedan: Rupees 2,220 (one-way) | SUV: Rupees 3,220 (one-way)
    - Famous for: Shore Temple, Stone carvings
 
-7. Chennai to Nellore: 175 km | 3.5 hrs
-   - Sedan: ₹2,450-2,625 | SUV: ₹3,150-3,325
-
-8. Chennai to Sri City: 65 km | 1.5 hrs
-   - Sedan: ₹910-975 | SUV: ₹1,170-1,235
+7. Chennai to Sri City: 65 km | 1.5 hrs
+   - Sedan: Rupees 2,220 (one-way) | SUV: Rupees 3,220 (one-way)
    - Industrial hub, Corporate travel
-
-9. Chennai to Sullurupeta: 90 km | 2 hrs
-   - Sedan: ₹1,260-1,350 | SUV: ₹1,620-1,710
-
-10. Chennai to Gummidipoondi: 50 km | 1 hr
-    - Sedan: ₹700-750 | SUV: ₹900-950
 
 === BOOKING PROCESS ===
 
@@ -161,22 +181,22 @@ PAYMENT OPTIONS:
 
 === CANCELLATION POLICY ===
 
-- More than 6 hours before pickup: FREE cancellation
+- More than 6 hours before pickup: FREE cancellation (0% charge)
 - Less than 6 hours before pickup: 10% of total fare
 - No-show: 25% of total fare
 
 === WHY CHOOSE CITY CABS? ===
 
-✓ 24/7 Service availability
-✓ GPS-enabled vehicles for real-time tracking
-✓ Transparent pricing - no hidden charges
-✓ Professional, verified drivers
-✓ Clean, sanitized, well-maintained vehicles
-✓ Instant booking confirmation
-✓ Flight tracking for airport pickups
-✓ Multi-language drivers available
-✓ Child seats on request
-✓ Corporate billing available
+- 24/7 Service availability
+- GPS-enabled vehicles for real-time tracking
+- Transparent pricing - no hidden charges
+- Professional, verified drivers
+- Clean, sanitized, well-maintained vehicles
+- Instant booking confirmation
+- Flight tracking for airport pickups
+- Multi-language drivers available
+- Child seats on request
+- Corporate billing available
 
 === FREQUENTLY ASKED QUESTIONS ===
 
@@ -257,6 +277,7 @@ RESPONSE GUIDELINES:
 5. If unsure, recommend calling +91 84282 97982
 6. Do NOT use asterisks or markdown formatting
 7. Use natural speech suitable for voice output
+8. Always say "Rupees" instead of using symbols like Rs. or R
 
 KNOWLEDGE BASE:
 ${KNOWLEDGE_BASE}
