@@ -28,6 +28,7 @@ import DataDeletion from "./pages/DataDeletion";
 import NotFound from "./pages/NotFound";
 import FloatingButtons from "./components/FloatingButtons";
 import Chatbot from "./components/Chatbot";
+import VoiceAssistant from "./components/VoiceAssistant";
 import ScrollToTop from "./components/ScrollToTop";
 import CookieConsent from "./components/CookieConsent";
 
@@ -42,6 +43,7 @@ const App = () => (
         <ScrollToTop />
         <FloatingButtons />
         <Chatbot />
+        <VoiceAssistant />
         <CookieConsent />
         <Routes>
           <Route path="/" element={<Index />} />

@@ -35,7 +35,7 @@ const FloatingButtons = () => {
         </div>
       </a>
 
-      {/* Call Button */}
+      {/* Call Button - positioned below voice assistant */}
       <a
         href="tel:+918428297982"
         className="fixed bottom-40 right-4 md:right-6 z-40 group"
