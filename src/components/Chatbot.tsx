@@ -46,7 +46,7 @@ const Chatbot = () => {
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isListening, setIsListening] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
-    { role: "bot", content: "Ungalukku Vanakkam! I'm City Cabs Assistant. How can I help you today? Ask me about our cab services, routes, pricing, or booking!" }
+    { role: "bot", content: "Welcome to City Cabs Chennai. How may I assist you today?" }
   ]);
   const { toast } = useToast();
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -149,15 +149,6 @@ const Chatbot = () => {
     // Try Indian English
     const indianVoice = voices.find(v => v.lang.includes('en-IN'));
     if (indianVoice) return indianVoice;
-    // English female fallback (no Hindi)
-    const femaleVoice = voices.find(v => 
-      v.lang.startsWith('en') && 
-      (v.name.toLowerCase().includes('female') || 
-       v.name.toLowerCase().includes('samantha') ||
-       v.name.toLowerCase().includes('victoria') ||
-       v.name.toLowerCase().includes('karen'))
-    );
-    if (femaleVoice) return femaleVoice;
     return voices.find(v => v.lang.startsWith('en')) || voices[0];
   };
 
