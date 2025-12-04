@@ -7,13 +7,17 @@
     <link rel="alternate" hreflang="x-default" href="https://cabschennai.in/" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-D9J5PQYECS"></script>
+    <!-- Google Analytics - Defer for performance -->
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-D9J5PQYECS"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-D9J5PQYECS');
+      gtag('config', 'G-D9J5PQYECS', { 'send_page_view': false });
+      // Defer page view to after load
+      window.addEventListener('load', function() {
+        gtag('event', 'page_view');
+      });
     </script>
     
     <!-- Primary Meta Tags -->
@@ -55,7 +59,10 @@
     
     <!-- Preconnect for performance -->
     <link rel="preconnect" href="https://maps.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="dns-prefetch" href="https://maps.googleapis.com" />
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
     
     <!-- Preload critical assets -->
     <link rel="preload" as="image" href="/src/assets/city-cabs-logo-optimized.webp" fetchpriority="high" />
