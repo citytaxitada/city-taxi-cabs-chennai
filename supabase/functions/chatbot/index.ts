@@ -13,7 +13,7 @@ COMPANY INFORMATION:
 - Name: City Cabs Outstation
 - Phone/WhatsApp: +91 84282 97982
 - Email: booking@cabschennai.in
-- Address: 12/20, 16th St, near Chennai International Airport, Nehru Colony, Pazhavanthangal, Chennai, Tamil Nadu 600061, India
+- Address: #W 303, 20th St, C-Sector, Anna Nagar West Extension, Chennai, Tamil Nadu 600101, India
 - Business Hours: 24/7 Service for Reservations | Office: Monday-Sunday 09:00-21:00
 - Website: https://cabschennai.in
 

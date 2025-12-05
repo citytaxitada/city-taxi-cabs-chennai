@@ -40,10 +40,10 @@ export default function About() {
         "url": "https://cabschennai.in",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "12/20, 16th St, Nehru Colony, Pazhavanthangal",
+          "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
           "addressLocality": "Chennai",
           "addressRegion": "Tamil Nadu",
-          "postalCode": "600061",
+          "postalCode": "600101",
           "addressCountry": "IN"
         },
         "geo": { "@id": "https://cabschennai.in/about#geo" },
@@ -96,10 +96,10 @@ export default function About() {
         "logo": { "@id": "https://cabschennai.in/about#logo" },
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "12/20, 16th St, Nehru Colony, Pazhavanthangal",
+          "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
           "addressLocality": "Chennai",
           "addressRegion": "Tamil Nadu",
-          "postalCode": "600061",
+          "postalCode": "600101",
           "addressCountry": "IN"
         },
         "contactPoint": {
