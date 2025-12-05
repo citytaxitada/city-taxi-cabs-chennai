@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -45,6 +45,17 @@ export const BookingForm = ({
     extraBaggage: 0,
     childSeat: 0
   });
+
+  // Sync price when quotedPrice prop changes (fixes ₹0 bug)
+  useEffect(() => {
+    if (quotedPrice > 0) {
+      setFinalPrice(quotedPrice);
+      setPriceBreakdown(prev => ({
+        ...prev,
+        baseFare: quotedPrice
+      }));
+    }
+  }, [quotedPrice]);
 
   // Zod validation schema
   const bookingSchema = z.object({
