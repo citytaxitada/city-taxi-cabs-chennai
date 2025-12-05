@@ -497,6 +497,8 @@ const Hero = () => {
           bookingReference={bookingReference}
           bookingDate={bookingDate}
           bookingTime={bookingTime}
+          quotedPrice={quotedPrice}
+          vehicleType={selectedVehicle?.name}
         />
       </div>
     </section>

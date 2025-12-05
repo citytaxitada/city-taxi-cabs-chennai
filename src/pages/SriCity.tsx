@@ -177,10 +177,10 @@ const SriCity = () => {
         "telephone": "+91-8428297982",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "12/20, 16th St, Nehru Colony, Pazhavanthangal",
+          "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
           "addressLocality": "Chennai",
           "addressRegion": "Tamil Nadu",
-          "postalCode": "600061",
+          "postalCode": "600101",
           "addressCountry": "IN"
         },
         "openingHoursSpecification": {

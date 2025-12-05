@@ -77,7 +77,7 @@ const handler = async (req: Request): Promise<Response> => {
             <p><strong>Contact Information:</strong></p>
             <p>📞 Phone: +91 8428297982</p>
             <p>✉️ Email: booking@cabschennai.in</p>
-            <p>📍 Address: 12/20, 16th St, near Chennai International airport, Nehru Colony, Pazhavanthangal, Chennai, Tamil Nadu 600061, India</p>
+            <p>📍 Address: #W 303, 20th St, C-Sector, Anna Nagar West Extension, Chennai, Tamil Nadu 600101, India</p>
           </div>
           <p style="margin-top: 30px;">Best regards,<br>The City Cabs Team</p>
         </div>

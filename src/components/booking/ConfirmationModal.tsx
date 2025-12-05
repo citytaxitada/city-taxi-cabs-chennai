@@ -2,7 +2,6 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, Copy } from "lucide-react";
 import { toast } from "sonner";
-import cityCabsLogo from "@/assets/city-cabs-logo-optimized.webp";
 
 interface ConfirmationModalProps {
   open: boolean;
@@ -11,6 +10,7 @@ interface ConfirmationModalProps {
   bookingDate?: string;
   bookingTime?: string;
   quotedPrice?: number;
+  vehicleType?: string;
 }
 
 export const ConfirmationModal = ({ 
@@ -19,7 +19,8 @@ export const ConfirmationModal = ({
   bookingReference, 
   bookingDate, 
   bookingTime,
-  quotedPrice 
+  quotedPrice,
+  vehicleType
 }: ConfirmationModalProps) => {
   const copyToClipboard = () => {
     navigator.clipboard.writeText(bookingReference);
@@ -53,18 +54,17 @@ export const ConfirmationModal = ({
           {/* City Cabs Logo and Branding */}
           <div className="flex flex-col items-center mb-4">
             <img 
-              src={cityCabsLogo} 
+              src="/city-cabs-logo-new.webp" 
               alt="City Cabs Chennai" 
-              className="w-20 h-20 rounded-full object-contain bg-white border-2 border-primary/20 shadow-md mb-2"
+              className="w-24 h-24 object-contain mb-2"
             />
-            <p className="text-sm text-muted-foreground italic">Urban Rides, Seamless Journeys</p>
           </div>
           
           <div className="flex justify-center mb-2">
-            <CheckCircle2 className="h-14 w-14 text-green-600" />
+            <CheckCircle2 className="h-12 w-12 text-green-600" />
           </div>
-          <DialogTitle className="text-2xl font-bold text-center bg-gradient-to-r from-[#4285F4] to-[#EA4335] bg-clip-text text-transparent">
-            Booking Submitted Successfully!
+          <DialogTitle className="text-2xl font-bold text-center bg-gradient-to-r from-[#4285F4] to-[#F5A623] bg-clip-text text-transparent">
+            Booking Confirmed!
           </DialogTitle>
         </DialogHeader>
 
@@ -83,11 +83,14 @@ export const ConfirmationModal = ({
               </Button>
             </div>
             
-            {/* Quoted Price Display */}
+            {/* Quoted Price Display with Vehicle Type */}
             {quotedPrice && quotedPrice > 0 && (
-              <div className="mt-3 p-3 bg-gradient-to-r from-[#4285F4]/10 to-[#EA4335]/10 rounded-lg border border-primary/20">
+              <div className="mt-3 p-4 bg-gradient-to-r from-[#4285F4]/10 to-[#F5A623]/10 rounded-lg border border-primary/20">
                 <p className="text-sm text-muted-foreground">Estimated Fare</p>
-                <p className="text-2xl font-bold text-[#EA4335]">₹{quotedPrice.toLocaleString('en-IN')}</p>
+                <p className="text-3xl font-bold text-[#1a365d]">
+                  ₹{quotedPrice.toLocaleString('en-IN')}
+                  {vehicleType && <span className="text-base font-normal text-muted-foreground ml-2">- {vehicleType}</span>}
+                </p>
               </div>
             )}
             

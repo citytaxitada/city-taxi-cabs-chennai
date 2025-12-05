@@ -31,7 +31,7 @@ const contactFaqs = [
   },
   {
     question: "What areas does City Cabs Chennai serve?",
-    answer: "Based in Pazhavanthangal near Chennai International Airport, we serve all areas of Chennai including T Nagar, Anna Nagar, Velachery, OMR, Guindy, Adyar, Mylapore, and surrounding suburbs. For outstation trips, we cover Tamil Nadu, Kerala, Karnataka, and Andhra Pradesh. Popular routes include Chennai to Pondicherry, Chennai to Bangalore, Chennai to Coimbatore, Chennai to Tirupati, and Chennai to Madurai."
+    answer: "Based in Anna Nagar West Extension, Chennai, we serve all areas of Chennai including T Nagar, Anna Nagar, Velachery, OMR, Guindy, Adyar, Mylapore, and surrounding suburbs. For outstation trips, we cover Tamil Nadu, Kerala, Karnataka, and Andhra Pradesh. Popular routes include Chennai to Pondicherry, Chennai to Bangalore, Chennai to Coimbatore, Chennai to Tirupati, and Chennai to Madurai."
   },
   {
     question: "Is advance booking required for Chennai taxi services?",
@@ -248,7 +248,7 @@ export default function Contact() {
                 Contact City Cabs Chennai - Your Trusted Transportation Partner
               </h1>
               <p className="text-xl text-center text-muted-foreground max-w-3xl mx-auto mb-8 text-justify">
-                Welcome to City Cabs Chennai, your premier taxi service provider in Chennai and Tamil Nadu. We specialize in airport transfers, outstation trips, full-day and half-day rentals, and intercity travel. Our professional drivers ensure safe, comfortable, and punctual service 24/7. Located conveniently near Chennai International Airport in Pazhavanthangal, we offer competitive rates, well-maintained vehicles including sedans, SUVs, and maxi cabs, and instant booking through phone, email, or WhatsApp. Whether you need a quick airport pickup, a family trip to Pondicherry, or corporate transportation, City Cabs Chennai delivers reliable service with a smile. Our fleet includes Hyundai Aura sedans, Toyota Innova Crysta SUVs, and Tempo Traveller maxi cabs to accommodate all your travel needs. Contact us today for hassle-free booking and experience the difference of traveling with Chennai's most trusted cab service.
+                Welcome to City Cabs Chennai, your premier taxi service provider in Chennai and Tamil Nadu. We specialize in airport transfers, outstation trips, full-day and half-day rentals, and intercity travel. Our professional drivers ensure safe, comfortable, and punctual service 24/7. Located in Anna Nagar West Extension, Chennai, we offer competitive rates, well-maintained vehicles including sedans, SUVs, and maxi cabs, and instant booking through phone, email, or WhatsApp. Whether you need a quick airport pickup, a family trip to Pondicherry, or corporate transportation, City Cabs Chennai delivers reliable service with a smile. Our fleet includes Hyundai Aura sedans, Toyota Innova Crysta SUVs, and Tempo Traveller maxi cabs to accommodate all your travel needs. Contact us today for hassle-free booking and experience the difference of traveling with Chennai's most trusted cab service.
               </p>
             </div>
           </section>
