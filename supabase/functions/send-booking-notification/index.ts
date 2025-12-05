@@ -342,19 +342,20 @@ serve(async (req) => {
         <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
           
           <!-- Header with Logo -->
-          <div style="background: linear-gradient(135deg, #1a365d 0%, #2563eb 50%, #f59e0b 100%); padding: 30px; text-align: center;">
-            <img src="${logoUrl}" alt="City Cabs Chennai" style="width: 140px; height: auto; margin-bottom: 10px;">
+          <div style="background: linear-gradient(135deg, #1a365d 0%, #2563eb 50%, #f59e0b 100%); padding: 20px; text-align: center;">
+            <img src="${logoUrl}" alt="City Cabs Chennai" style="width: 60px; height: 60px; margin-bottom: 5px; border-radius: 8px; background: white; padding: 5px;">
+            <p style="margin: 0; font-size: 12px; color: white; font-weight: 600;">CITY CABS CHENNAI</p>
           </div>
           
           <!-- Confirmation Banner -->
-          <div style="background: #16a34a; color: white; padding: 20px; text-align: center;">
-            <p style="margin: 0; font-size: 28px;">✓ Booking Confirmed!</p>
+          <div style="background: #16a34a; color: white; padding: 12px; text-align: center;">
+            <p style="margin: 0; font-size: 20px; font-weight: 600;">✓ Booking Confirmed!</p>
           </div>
           
           <!-- Booking Reference -->
-          <div style="background: #1e40af; color: white; padding: 20px; text-align: center;">
-            <p style="margin: 0 0 5px 0; font-size: 14px; opacity: 0.9;">Your Booking Reference</p>
-            <p style="margin: 0; font-size: 36px; font-weight: bold; letter-spacing: 3px;">${escapeHtml(bookingData.booking_reference)}</p>
+          <div style="background: #1e40af; color: white; padding: 15px; text-align: center;">
+            <p style="margin: 0 0 3px 0; font-size: 11px; opacity: 0.9;">Your Booking Reference</p>
+            <p style="margin: 0; font-size: 26px; font-weight: bold; letter-spacing: 2px;">${escapeHtml(bookingData.booking_reference)}</p>
           </div>
           
           <!-- Greeting -->
@@ -403,10 +404,10 @@ serve(async (req) => {
           </div>
           
           <!-- Fare Box -->
-          <div style="margin: 0 25px 25px 25px; background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); border-radius: 12px; padding: 25px; text-align: center;">
-            <p style="margin: 0 0 8px 0; color: rgba(255,255,255,0.9); font-size: 14px;">Estimated Fare</p>
-            <p style="margin: 0; color: white; font-size: 42px; font-weight: bold;">${formattedFare}</p>
-            <p style="margin: 8px 0 0 0; color: rgba(255,255,255,0.8); font-size: 12px;">*Final fare may vary based on actual distance traveled</p>
+          <div style="margin: 0 25px 20px 25px; background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); border-radius: 10px; padding: 18px; text-align: center;">
+            <p style="margin: 0 0 5px 0; color: rgba(255,255,255,0.9); font-size: 12px;">Estimated Fare</p>
+            <p style="margin: 0; color: white; font-size: 32px; font-weight: bold;">${formattedFare}</p>
+            <p style="margin: 8px 0 0 0; color: rgba(255,255,255,0.75); font-size: 10px; line-height: 1.4;">*Toll, Parking, Interstate Permit, Heavy Luggage, Rooftop Carrier & Waiting Charges are not included in the estimated fare.</p>
           </div>
           
           <!-- What's Next -->
@@ -421,23 +422,23 @@ serve(async (req) => {
           </div>
           
           <!-- Contact Box -->
-          <div style="margin: 0 25px 25px 25px; background: #fef3c7; border-radius: 12px; padding: 20px; text-align: center;">
-            <h4 style="margin: 0 0 15px 0; color: #92400e;">📞 Need Help?</h4>
-            <p style="margin: 0 0 10px 0;">
-              <a href="tel:+918428297982" style="color: #1e40af; font-size: 20px; font-weight: bold; text-decoration: none;">+91-84282-97982</a>
+          <div style="margin: 0 25px 15px 25px; background: #fef3c7; border-radius: 10px; padding: 15px; text-align: center;">
+            <h4 style="margin: 0 0 10px 0; color: #92400e; font-size: 13px;">📞 Need Help?</h4>
+            <p style="margin: 0 0 8px 0;">
+              <a href="tel:+918428297982" style="color: #1e40af; font-size: 16px; font-weight: bold; text-decoration: none;">+91-84282-97982</a>
             </p>
             <p style="margin: 0;">
-              <a href="https://wa.me/918428297982" style="background: #25D366; color: white; padding: 10px 20px; border-radius: 25px; text-decoration: none; display: inline-block; font-weight: 600;">💬 WhatsApp Us</a>
+              <a href="https://wa.me/918428297982?text=Hi!%20I%20have%20a%20booking%20query." style="background: #25D366; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; display: inline-block; font-weight: 600; font-size: 12px;">💬 WhatsApp Us</a>
             </p>
           </div>
           
           <!-- Footer -->
-          <div style="background: #1a365d; color: white; padding: 25px; text-align: center;">
-            <img src="${logoUrl}" alt="City Cabs Chennai" style="width: 80px; height: auto; margin-bottom: 15px; opacity: 0.9;">
-            <p style="margin: 0 0 5px 0; font-weight: 600;">City Cabs Chennai</p>
-            <p style="margin: 0 0 10px 0; font-size: 13px; opacity: 0.8; font-style: italic;">Urban Rides, Seamless Journeys</p>
-            <p style="margin: 0; font-size: 12px; opacity: 0.7;">#W 303, 20th St, C-Sector, Anna Nagar West Extension, Chennai 600101</p>
-            <p style="margin: 10px 0 0 0; font-size: 12px; opacity: 0.7;">📧 booking@cabschennai.in | 🌐 cabschennai.in</p>
+          <div style="background: linear-gradient(135deg, #1a365d 0%, #0f172a 100%); color: white; padding: 20px; text-align: center;">
+            <img src="${logoUrl}" alt="City Cabs Chennai" style="width: 50px; height: 50px; margin-bottom: 10px; border-radius: 8px; background: white; padding: 5px;">
+            <p style="margin: 0 0 3px 0; font-weight: 700; font-size: 14px; color: #f59e0b;">City Cabs Chennai</p>
+            <p style="margin: 0 0 8px 0; font-size: 11px; color: #94a3b8; font-style: italic;">Urban Rides, Seamless Journeys</p>
+            <p style="margin: 0; font-size: 10px; color: #cbd5e1;">#W 303, 20th St, C-Sector, Anna Nagar West Extension, Chennai 600101</p>
+            <p style="margin: 6px 0 0 0; font-size: 10px; color: #60a5fa;">📧 booking@cabschennai.in | 🌐 cabschennai.in</p>
           </div>
         </div>
       </body>
