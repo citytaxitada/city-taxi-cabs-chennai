@@ -25,6 +25,7 @@ import BestPractices from "./pages/BestPractices";
 import ServicesPage from "./pages/ServicesPage";
 import FAQPage from "./pages/FAQPage";
 import DataDeletion from "./pages/DataDeletion";
+import HotelComparison from "./pages/HotelComparison";
 import NotFound from "./pages/NotFound";
 import FloatingButtons from "./components/FloatingButtons";
 import Chatbot from "./components/Chatbot";
@@ -68,6 +69,7 @@ const App = () => (
           <Route path="/terms-conditions" element={<TermsConditions />} />
           <Route path="/best-practices" element={<BestPractices />} />
           <Route path="/data-deletion" element={<DataDeletion />} />
+          <Route path="/hotel-comparison" element={<HotelComparison />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

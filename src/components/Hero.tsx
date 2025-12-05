@@ -184,17 +184,6 @@ const Hero = () => {
             Safe, Comfortable & Affordable Cab Booking Across Chennai
           </p>
           
-          {/* Blinking CTA */}
-          <div className="animate-pulse">
-            <a 
-              href="https://api.whatsapp.com/send/?phone=447424366129&text&type=phone_number&app_absent=0"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-lg sm:text-xl md:text-2xl font-bold text-secondary hover:text-secondary/90 transition-colors"
-            >
-              📱 Instant Booking
-            </a>
-          </div>
         </div>
 
         {/* Booking Form */}

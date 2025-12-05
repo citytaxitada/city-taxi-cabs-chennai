@@ -63,7 +63,7 @@ const Header = () => {
             <div className="text-xl md:text-2xl font-bold leading-tight">
               <span className="text-primary">City Cabs Chennai</span>
             </div>
-            <p className="text-xs md:text-sm text-secondary font-medium leading-tight italic">Urban Rides, Seamless Journeys</p>
+            <p className="text-[10px] sm:text-xs md:text-sm text-secondary font-medium leading-tight italic whitespace-nowrap">Urban Rides, Seamless Journeys</p>
           </div>
         </Link>
 
