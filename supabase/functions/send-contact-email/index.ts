@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { Resend } from "https://esm.sh/resend@4.0.0";
+import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 
 const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
 
@@ -9,12 +10,29 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type",
 };
 
-interface ContactEmailRequest {
-  name: string;
-  email: string;
-  phone: string;
-  message: string;
-}
+// Server-side input validation schema
+const contactEmailSchema = z.object({
+  name: z.string()
+    .trim()
+    .min(1, "Name is required")
+    .max(100, "Name must be less than 100 characters")
+    .regex(/^[a-zA-Z\s\-'.]+$/, "Name contains invalid characters"),
+  email: z.string()
+    .trim()
+    .email("Invalid email address")
+    .max(255, "Email must be less than 255 characters"),
+  phone: z.string()
+    .trim()
+    .min(10, "Phone must be at least 10 digits")
+    .max(15, "Phone must be less than 15 digits")
+    .regex(/^\+?[\d\s\-]+$/, "Phone contains invalid characters"),
+  message: z.string()
+    .trim()
+    .min(1, "Message is required")
+    .max(2000, "Message must be less than 2000 characters"),
+});
+
+type ContactEmailRequest = z.infer<typeof contactEmailSchema>;
 
 const escapeHtml = (text: string): string => {
   const map: { [key: string]: string } = {
@@ -34,9 +52,28 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
-    const { name, email, phone, message }: ContactEmailRequest = await req.json();
+    const rawBody = await req.json();
+    
+    // Validate input using Zod schema
+    const validationResult = contactEmailSchema.safeParse(rawBody);
+    
+    if (!validationResult.success) {
+      const errorMessages = validationResult.error.errors
+        .map(err => `${err.path.join('.')}: ${err.message}`)
+        .join(', ');
+      console.error("Validation failed:", errorMessages);
+      return new Response(
+        JSON.stringify({ error: `Validation failed: ${errorMessages}` }),
+        {
+          status: 400,
+          headers: { "Content-Type": "application/json", ...corsHeaders },
+        }
+      );
+    }
+    
+    const { name, email, phone, message } = validationResult.data;
 
-    console.log("Contact form submission received:", { name, email, phone });
+    console.log("Contact form submission received (validated)");
 
     // Send email to business
     const businessEmail = await resend.emails.send({
