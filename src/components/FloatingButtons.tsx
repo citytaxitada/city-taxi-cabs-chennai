@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { ArrowUp, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-const LANGUAGES = [
+const PRIORITY_LANGUAGES = [
   { code: 'ta', name: 'Tamil', native: 'தமிழ்' },
   { code: 'te', name: 'Telugu', native: 'తెలుగు' },
   { code: 'en', name: 'English', native: 'English' },
@@ -14,6 +14,31 @@ const LANGUAGES = [
   { code: 'ar', name: 'Arabic', native: 'العربية' },
   { code: 'fr', name: 'French', native: 'Français' },
 ];
+
+const MORE_LANGUAGES = [
+  { code: 'pt', name: 'Portuguese', native: 'Português' },
+  { code: 'de', name: 'German', native: 'Deutsch' },
+  { code: 'ja', name: 'Japanese', native: '日本語' },
+  { code: 'ko', name: 'Korean', native: '한국어' },
+  { code: 'ru', name: 'Russian', native: 'Русский' },
+  { code: 'it', name: 'Italian', native: 'Italiano' },
+  { code: 'th', name: 'Thai', native: 'ไทย' },
+  { code: 'vi', name: 'Vietnamese', native: 'Tiếng Việt' },
+  { code: 'id', name: 'Indonesian', native: 'Bahasa' },
+  { code: 'nl', name: 'Dutch', native: 'Nederlands' },
+  { code: 'pl', name: 'Polish', native: 'Polski' },
+  { code: 'tr', name: 'Turkish', native: 'Türkçe' },
+  { code: 'bn', name: 'Bengali', native: 'বাংলা' },
+  { code: 'mr', name: 'Marathi', native: 'मराठी' },
+  { code: 'gu', name: 'Gujarati', native: 'ગુજરાતી' },
+  { code: 'pa', name: 'Punjabi', native: 'ਪੰਜਾਬੀ' },
+  { code: 'ur', name: 'Urdu', native: 'اردو' },
+  { code: 'ms', name: 'Malay', native: 'Melayu' },
+  { code: 'sv', name: 'Swedish', native: 'Svenska' },
+  { code: 'el', name: 'Greek', native: 'Ελληνικά' },
+];
+
+const ALL_LANGUAGES = [...PRIORITY_LANGUAGES, ...MORE_LANGUAGES];
 
 const FloatingButtons = () => {
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -52,15 +77,15 @@ const FloatingButtons = () => {
       switch (event.key) {
         case 'ArrowDown':
           event.preventDefault();
-          setSelectedIndex(prev => (prev + 1) % LANGUAGES.length);
+          setSelectedIndex(prev => (prev + 1) % ALL_LANGUAGES.length);
           break;
         case 'ArrowUp':
           event.preventDefault();
-          setSelectedIndex(prev => (prev - 1 + LANGUAGES.length) % LANGUAGES.length);
+          setSelectedIndex(prev => (prev - 1 + ALL_LANGUAGES.length) % ALL_LANGUAGES.length);
           break;
         case 'Enter':
           event.preventDefault();
-          translatePage(LANGUAGES[selectedIndex].code);
+          translatePage(ALL_LANGUAGES[selectedIndex].code);
           break;
         case 'Escape':
           setShowLanguageDropdown(false);
@@ -68,7 +93,7 @@ const FloatingButtons = () => {
         default:
           // First letter navigation
           const key = event.key.toLowerCase();
-          const index = LANGUAGES.findIndex(lang => 
+          const index = ALL_LANGUAGES.findIndex(lang => 
             lang.name.toLowerCase().startsWith(key)
           );
           if (index !== -1) {
@@ -91,8 +116,28 @@ const FloatingButtons = () => {
   const translatePage = (langCode: string) => {
     setShowLanguageDropdown(false);
     
-    // Load Google Translate script if not loaded
-    if (!(window as any).google?.translate) {
+    // Set translation cookie for Google Translate
+    const setCookie = (name: string, value: string, days: number) => {
+      const expires = new Date();
+      expires.setTime(expires.getTime() + days * 24 * 60 * 60 * 1000);
+      document.cookie = `${name}=${value};expires=${expires.toUTCString()};path=/`;
+    };
+    
+    // Set the googtrans cookie to trigger translation
+    setCookie('googtrans', `/en/${langCode}`, 1);
+    document.cookie = `googtrans=/en/${langCode};path=/;domain=${window.location.hostname}`;
+    
+    // Initialize Google Translate if not loaded
+    if (!(window as any).google?.translate?.TranslateElement) {
+      // Create hidden container
+      if (!document.getElementById('google_translate_element')) {
+        const translateDiv = document.createElement('div');
+        translateDiv.id = 'google_translate_element';
+        translateDiv.style.cssText = 'position:absolute;left:-9999px;top:-9999px;';
+        document.body.appendChild(translateDiv);
+      }
+      
+      // Load script
       const script = document.createElement('script');
       script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
       script.async = true;
@@ -102,35 +147,29 @@ const FloatingButtons = () => {
         new (window as any).google.translate.TranslateElement(
           { 
             pageLanguage: 'en',
-            includedLanguages: 'ta,te,en,hi,kn,ml,es,zh-CN,ar,fr',
-            layout: (window as any).google.translate.TranslateElement.InlineLayout.SIMPLE
+            autoDisplay: false
           },
           'google_translate_element'
         );
-        
-        // Trigger translation after initialization
-        setTimeout(() => triggerTranslation(langCode), 500);
+        // Trigger translation after init
+        setTimeout(() => triggerTranslation(langCode), 800);
       };
-      
-      // Create hidden container for Google Translate
-      if (!document.getElementById('google_translate_element')) {
-        const translateDiv = document.createElement('div');
-        translateDiv.id = 'google_translate_element';
-        translateDiv.style.display = 'none';
-        document.body.appendChild(translateDiv);
-      }
     } else {
       triggerTranslation(langCode);
     }
   };
 
   const triggerTranslation = (langCode: string) => {
-    // Find and click the language option in Google Translate
+    // Method 1: Use select dropdown
     const selectElement = document.querySelector('.goog-te-combo') as HTMLSelectElement;
     if (selectElement) {
       selectElement.value = langCode;
-      selectElement.dispatchEvent(new Event('change'));
+      selectElement.dispatchEvent(new Event('change', { bubbles: true }));
+      return;
     }
+    
+    // Method 2: Reload with cookie set (fallback)
+    window.location.reload();
   };
 
   const toggleLanguageDropdown = () => {
@@ -161,26 +200,42 @@ const FloatingButtons = () => {
           </div>
         </button>
 
-        {/* Language Dropdown */}
+        {/* Language Dropdown - Compact Size */}
         {showLanguageDropdown && (
-          <div className="absolute bottom-14 right-0 w-48 bg-white rounded-lg shadow-xl border border-gray-200 py-2 animate-fade-in max-h-80 overflow-y-auto">
-            <div className="px-3 py-2 text-xs font-semibold text-gray-500 border-b">
-              Select Language
+          <div className="absolute bottom-14 right-0 w-36 bg-white rounded-lg shadow-xl border border-gray-200 py-1 animate-fade-in max-h-64 overflow-y-auto">
+            <div className="px-2 py-1 text-[10px] font-semibold text-gray-500 border-b sticky top-0 bg-white">
+              Top Languages
             </div>
-            {LANGUAGES.map((lang, index) => (
+            {PRIORITY_LANGUAGES.map((lang, index) => (
               <button
                 key={lang.code}
                 onClick={() => translatePage(lang.code)}
                 onMouseEnter={() => setSelectedIndex(index)}
-                className={`w-full px-3 py-2 text-left text-sm hover:bg-primary/10 flex items-center justify-between transition-colors ${
+                className={`w-full px-2 py-1.5 text-left text-xs hover:bg-primary/10 flex items-center justify-between transition-colors ${
                   selectedIndex === index ? 'bg-primary/10' : ''
                 }`}
               >
                 <span className="font-medium">{lang.name}</span>
-                <span className="text-xs text-muted-foreground">{lang.native}</span>
+                <span className="text-[10px] text-muted-foreground">{lang.native}</span>
               </button>
             ))}
-            <div className="px-3 py-1 text-[10px] text-gray-400 border-t mt-1">
+            <div className="px-2 py-1 text-[10px] font-semibold text-gray-500 border-y sticky bg-white">
+              More Languages
+            </div>
+            {MORE_LANGUAGES.map((lang, index) => (
+              <button
+                key={lang.code}
+                onClick={() => translatePage(lang.code)}
+                onMouseEnter={() => setSelectedIndex(index + PRIORITY_LANGUAGES.length)}
+                className={`w-full px-2 py-1.5 text-left text-xs hover:bg-primary/10 flex items-center justify-between transition-colors ${
+                  selectedIndex === index + PRIORITY_LANGUAGES.length ? 'bg-primary/10' : ''
+                }`}
+              >
+                <span className="font-medium">{lang.name}</span>
+                <span className="text-[10px] text-muted-foreground">{lang.native}</span>
+              </button>
+            ))}
+            <div className="px-2 py-1 text-[9px] text-gray-400 border-t">
               Press first letter to jump
             </div>
           </div>
