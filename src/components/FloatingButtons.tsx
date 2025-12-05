@@ -245,11 +245,9 @@ const FloatingButtons = () => {
       {/* Voice Assistant Button - positioned in VoiceAssistant.tsx */}
 
       {/* WhatsApp Button */}
-      <a
-        href="https://wa.me/918428297982?text=Hi%2C%20I%20need%20a%20cab%20booking"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed bottom-24 right-4 md:right-6 z-40 group"
+      <button
+        onClick={() => window.open('https://wa.me/918428297982?text=Hi%2C%20I%20need%20a%20cab%20booking', '_blank', 'noopener,noreferrer')}
+        className="fixed bottom-24 right-4 md:right-6 z-40 group cursor-pointer"
         aria-label="Contact us on WhatsApp"
       >
         <div 
@@ -262,7 +260,7 @@ const FloatingButtons = () => {
             </svg>
           </div>
         </div>
-      </a>
+      </button>
 
       {/* Call Button */}
       <a
