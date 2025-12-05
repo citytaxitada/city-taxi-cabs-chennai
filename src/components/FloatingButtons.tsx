@@ -1,9 +1,25 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { ArrowUp, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
+const LANGUAGES = [
+  { code: 'ta', name: 'Tamil', native: 'தமிழ்' },
+  { code: 'te', name: 'Telugu', native: 'తెలుగు' },
+  { code: 'en', name: 'English', native: 'English' },
+  { code: 'hi', name: 'Hindi', native: 'हिन्दी' },
+  { code: 'kn', name: 'Kannada', native: 'ಕನ್ನಡ' },
+  { code: 'ml', name: 'Malayalam', native: 'മലയാളം' },
+  { code: 'es', name: 'Spanish', native: 'Español' },
+  { code: 'zh-CN', name: 'Chinese', native: '中文' },
+  { code: 'ar', name: 'Arabic', native: 'العربية' },
+  { code: 'fr', name: 'French', native: 'Français' },
+];
+
 const FloatingButtons = () => {
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [showLanguageDropdown, setShowLanguageDropdown] = useState(false);
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -14,64 +30,164 @@ const FloatingButtons = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setShowLanguageDropdown(false);
+      }
+    };
+
+    if (showLanguageDropdown) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [showLanguageDropdown]);
+
+  // Keyboard navigation
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (!showLanguageDropdown) return;
+
+      switch (event.key) {
+        case 'ArrowDown':
+          event.preventDefault();
+          setSelectedIndex(prev => (prev + 1) % LANGUAGES.length);
+          break;
+        case 'ArrowUp':
+          event.preventDefault();
+          setSelectedIndex(prev => (prev - 1 + LANGUAGES.length) % LANGUAGES.length);
+          break;
+        case 'Enter':
+          event.preventDefault();
+          translatePage(LANGUAGES[selectedIndex].code);
+          break;
+        case 'Escape':
+          setShowLanguageDropdown(false);
+          break;
+        default:
+          // First letter navigation
+          const key = event.key.toLowerCase();
+          const index = LANGUAGES.findIndex(lang => 
+            lang.name.toLowerCase().startsWith(key)
+          );
+          if (index !== -1) {
+            setSelectedIndex(index);
+          }
+          break;
+      }
+    };
+
+    if (showLanguageDropdown) {
+      document.addEventListener("keydown", handleKeyDown);
+    }
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [showLanguageDropdown, selectedIndex]);
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  // Initialize Google Translate
-  const initGoogleTranslate = () => {
-    // Create Google Translate element if it doesn't exist
-    if (!document.getElementById('google_translate_element')) {
-      const translateDiv = document.createElement('div');
-      translateDiv.id = 'google_translate_element';
-      translateDiv.style.position = 'fixed';
-      translateDiv.style.top = '70px';
-      translateDiv.style.right = '16px';
-      translateDiv.style.zIndex = '9999';
-      translateDiv.style.background = 'white';
-      translateDiv.style.borderRadius = '8px';
-      translateDiv.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
-      translateDiv.style.padding = '8px';
-      document.body.appendChild(translateDiv);
-
-      // Load Google Translate script
+  const translatePage = (langCode: string) => {
+    setShowLanguageDropdown(false);
+    
+    // Load Google Translate script if not loaded
+    if (!(window as any).google?.translate) {
       const script = document.createElement('script');
       script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
       script.async = true;
       document.body.appendChild(script);
-
-      // Initialize Google Translate
+      
       (window as any).googleTranslateElementInit = () => {
         new (window as any).google.translate.TranslateElement(
-          { pageLanguage: 'en', layout: (window as any).google.translate.TranslateElement.InlineLayout.SIMPLE },
+          { 
+            pageLanguage: 'en',
+            includedLanguages: 'ta,te,en,hi,kn,ml,es,zh-CN,ar,fr',
+            layout: (window as any).google.translate.TranslateElement.InlineLayout.SIMPLE
+          },
           'google_translate_element'
         );
+        
+        // Trigger translation after initialization
+        setTimeout(() => triggerTranslation(langCode), 500);
       };
-    } else {
-      // Toggle visibility
-      const translateEl = document.getElementById('google_translate_element');
-      if (translateEl) {
-        translateEl.style.display = translateEl.style.display === 'none' ? 'block' : 'none';
+      
+      // Create hidden container for Google Translate
+      if (!document.getElementById('google_translate_element')) {
+        const translateDiv = document.createElement('div');
+        translateDiv.id = 'google_translate_element';
+        translateDiv.style.display = 'none';
+        document.body.appendChild(translateDiv);
       }
+    } else {
+      triggerTranslation(langCode);
     }
+  };
+
+  const triggerTranslation = (langCode: string) => {
+    // Find and click the language option in Google Translate
+    const selectElement = document.querySelector('.goog-te-combo') as HTMLSelectElement;
+    if (selectElement) {
+      selectElement.value = langCode;
+      selectElement.dispatchEvent(new Event('change'));
+    }
+  };
+
+  const toggleLanguageDropdown = () => {
+    setShowLanguageDropdown(!showLanguageDropdown);
+    setSelectedIndex(0);
   };
 
   return (
     <>
-      {/* Google Translate Button */}
-      <button
-        onClick={initGoogleTranslate}
-        className="fixed bottom-72 right-4 md:right-6 z-40 group"
-        aria-label="Translate page"
-      >
-        <div className="w-12 h-12 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-lg hover:scale-110 transition-all border-2 border-transparent hover:border-primary/30" style={{ borderImage: 'linear-gradient(135deg, #4285F4, #EA4335) 1' }}>
-          {/* Google Translate Icon */}
-          <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0014.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04z" fill="#4285F4"/>
-            <path d="M18.5 10h-2l-4.5 12h2l1.12-3h4.75l1.13 3h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z" fill="#EA4335"/>
-          </svg>
-        </div>
-      </button>
+      {/* Google Translate Button with Dropdown */}
+      <div className="fixed bottom-72 right-4 md:right-6 z-40" ref={dropdownRef}>
+        <button
+          onClick={toggleLanguageDropdown}
+          className="group"
+          aria-label="Translate page"
+          aria-expanded={showLanguageDropdown}
+        >
+          <div 
+            className="w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-all"
+            style={{ background: 'linear-gradient(135deg, #4285F4, #EA4335)', padding: '2px' }}
+          >
+            <div className="w-full h-full rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center">
+              <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0014.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04z" fill="#4285F4"/>
+                <path d="M18.5 10h-2l-4.5 12h2l1.12-3h4.75l1.13 3h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z" fill="#EA4335"/>
+              </svg>
+            </div>
+          </div>
+        </button>
+
+        {/* Language Dropdown */}
+        {showLanguageDropdown && (
+          <div className="absolute bottom-14 right-0 w-48 bg-white rounded-lg shadow-xl border border-gray-200 py-2 animate-fade-in max-h-80 overflow-y-auto">
+            <div className="px-3 py-2 text-xs font-semibold text-gray-500 border-b">
+              Select Language
+            </div>
+            {LANGUAGES.map((lang, index) => (
+              <button
+                key={lang.code}
+                onClick={() => translatePage(lang.code)}
+                onMouseEnter={() => setSelectedIndex(index)}
+                className={`w-full px-3 py-2 text-left text-sm hover:bg-primary/10 flex items-center justify-between transition-colors ${
+                  selectedIndex === index ? 'bg-primary/10' : ''
+                }`}
+              >
+                <span className="font-medium">{lang.name}</span>
+                <span className="text-xs text-muted-foreground">{lang.native}</span>
+              </button>
+            ))}
+            <div className="px-3 py-1 text-[10px] text-gray-400 border-t mt-1">
+              Press first letter to jump
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Voice Assistant Button - positioned in VoiceAssistant.tsx */}
 
       {/* WhatsApp Button */}
       <a
@@ -81,21 +197,31 @@ const FloatingButtons = () => {
         className="fixed bottom-24 right-4 md:right-6 z-40 group"
         aria-label="Contact us on WhatsApp"
       >
-        <div className="w-12 h-12 rounded-full bg-[#25D366]/90 backdrop-blur-sm flex items-center justify-center shadow-lg hover:scale-110 transition-all hover:bg-[#25D366]">
-          <svg viewBox="0 0 24 24" className="h-5 w-5 text-white fill-current">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-          </svg>
+        <div 
+          className="w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-all"
+          style={{ background: 'linear-gradient(135deg, #4285F4, #EA4335)', padding: '2px' }}
+        >
+          <div className="w-full h-full rounded-full bg-[#25D366] flex items-center justify-center">
+            <svg viewBox="0 0 24 24" className="h-5 w-5 text-white fill-current">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+          </div>
         </div>
       </a>
 
-      {/* Call Button - positioned below voice assistant */}
+      {/* Call Button */}
       <a
         href="tel:+918428297982"
         className="fixed bottom-40 right-4 md:right-6 z-40 group"
         aria-label="Call us now"
       >
-        <div className="w-12 h-12 rounded-full bg-secondary/90 backdrop-blur-sm flex items-center justify-center shadow-lg hover:scale-110 transition-all animate-pulse hover:bg-secondary">
-          <Phone className="h-5 w-5 text-white" />
+        <div 
+          className="w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-all animate-pulse"
+          style={{ background: 'linear-gradient(135deg, #4285F4, #EA4335)', padding: '2px' }}
+        >
+          <div className="w-full h-full rounded-full bg-secondary flex items-center justify-center">
+            <Phone className="h-5 w-5 text-white" />
+          </div>
         </div>
       </a>
 

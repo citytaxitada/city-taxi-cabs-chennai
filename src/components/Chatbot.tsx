@@ -157,13 +157,33 @@ const Chatbot = () => {
     return voices.find(v => v.lang.startsWith('en')) || voices[0];
   };
 
+  // Format text for speech - digit-by-digit phone numbers
+  const formatForSpeech = (text: string): string => {
+    let formatted = text;
+    
+    // Replace rupee symbols with "Rupees"
+    formatted = formatted.replace(/₹\s*/g, 'Rupees ');
+    formatted = formatted.replace(/Rs\.?\s*/gi, 'Rupees ');
+    
+    // Format phone numbers for digit-by-digit reading in groups
+    // +91 84282 97982 → "plus nine one, eight four two eight two, nine seven nine eight two"
+    formatted = formatted.replace(/\+91\s*84282\s*97982/g, 'plus nine one, eight four two eight two, nine seven nine eight two');
+    formatted = formatted.replace(/\+91\s*(\d)(\d)(\d)(\d)(\d)\s*(\d)(\d)(\d)(\d)(\d)/g, 
+      (_, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10) => 
+        `plus nine one, ${d1} ${d2} ${d3} ${d4} ${d5}, ${d6} ${d7} ${d8} ${d9} ${d10}`
+    );
+    
+    return formatted;
+  };
+
   // Text-to-speech function with soft, medium speed
   const speakText = (text: string) => {
     if (!voiceEnabled || !('speechSynthesis' in window)) return;
     
     window.speechSynthesis.cancel();
     
-    const utterance = new SpeechSynthesisUtterance(text);
+    const formattedText = formatForSpeech(text);
+    const utterance = new SpeechSynthesisUtterance(formattedText);
     utterance.lang = 'en-US'; // US English for better soft voice support
     utterance.rate = 0.85; // Medium speed - easy to understand
     utterance.pitch = 1.05; // Slightly higher for softer tone
