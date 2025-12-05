@@ -16,6 +16,7 @@ import {
   UtensilsCrossed, Music, Sparkles, GraduationCap, Shirt
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { HotelSearchAutocomplete } from '@/components/HotelSearchAutocomplete';
 
 // Comprehensive hotel data with all amenities
 const hotels = [
@@ -675,22 +676,44 @@ export default function HotelComparison() {
                 Amenities, Distance to Railway Stations, Malls & Ratings. Choose the perfect stay with unbiased comparison. City Cabs provides Airport Transfer, Outstation Cab Service, and Local Full-Day Cabs.
               </p>
 
-              {/* Hotel Search */}
-              <div className="max-w-xl mx-auto mb-6">
-                <div className="relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                  <Input
-                    ref={searchInputRef}
-                    type="text"
-                    placeholder="Search hotels in South India (e.g., ITC, Taj, Hyatt...)"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-10 h-12 text-base"
+              {/* Google Places Hotel Search */}
+              <div className="max-w-2xl mx-auto mb-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <HotelSearchAutocomplete 
+                    placeholder="Search Hotel 1..."
+                    onSelect={(hotel) => console.log('Hotel 1:', hotel)}
+                  />
+                  <HotelSearchAutocomplete 
+                    placeholder="Search Hotel 2..."
+                    onSelect={(hotel) => console.log('Hotel 2:', hotel)}
+                  />
+                  <HotelSearchAutocomplete 
+                    placeholder="Search Hotel 3..."
+                    onSelect={(hotel) => console.log('Hotel 3:', hotel)}
+                  />
+                  <HotelSearchAutocomplete 
+                    placeholder="Search Hotel 4..."
+                    onSelect={(hotel) => console.log('Hotel 4:', hotel)}
                   />
                 </div>
                 <p className="text-xs text-center text-muted-foreground mt-2">
-                  Search by hotel name, locality, or category
+                  🔍 Google Places API - Search hotels in Chennai & Tamil Nadu only
                 </p>
+              </div>
+              
+              {/* Quick Filter */}
+              <div className="max-w-xl mx-auto mb-6">
+                <div className="relative">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Input
+                    ref={searchInputRef}
+                    type="text"
+                    placeholder="Quick filter: ITC, Taj, Leela, Hyatt..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="pl-9 h-10 text-sm"
+                  />
+                </div>
               </div>
               
               {/* CTA Buttons */}

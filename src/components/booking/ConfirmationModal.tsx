@@ -52,27 +52,28 @@ export const ConfirmationModal = ({
       <DialogContent className="max-w-md">
         <DialogHeader>
           {/* City Cabs Logo and Branding */}
-          <div className="flex flex-col items-center mb-4">
+          <div className="flex flex-col items-center mb-3">
             <img 
               src="/city-cabs-logo-new.webp" 
               alt="City Cabs Chennai" 
-              className="w-24 h-24 object-contain mb-2"
+              className="w-16 h-16 object-contain"
             />
+            <span className="text-[10px] font-semibold text-primary">CITY CABS</span>
           </div>
           
-          <div className="flex justify-center mb-2">
-            <CheckCircle2 className="h-12 w-12 text-green-600" />
+          <div className="flex justify-center mb-1">
+            <CheckCircle2 className="h-10 w-10 text-green-600" />
           </div>
-          <DialogTitle className="text-2xl font-bold text-center bg-gradient-to-r from-[#4285F4] to-[#F5A623] bg-clip-text text-transparent">
+          <DialogTitle className="text-xl font-bold text-center bg-gradient-to-r from-[#4285F4] to-[#F5A623] bg-clip-text text-transparent">
             Booking Confirmed!
           </DialogTitle>
         </DialogHeader>
 
-        <div className="space-y-5 py-4">
+        <div className="space-y-4 py-3">
           <div className="text-center">
-            <p className="text-sm text-muted-foreground mb-2">Your Booking Reference</p>
+            <p className="text-xs text-muted-foreground mb-1">Your Booking Reference</p>
             <div className="flex items-center justify-center gap-2">
-              <div className="text-2xl font-bold text-[#4285F4]">{bookingReference}</div>
+              <div className="text-xl font-bold text-[#4285F4]">{bookingReference}</div>
               <Button
                 variant="ghost"
                 size="icon"
@@ -85,38 +86,41 @@ export const ConfirmationModal = ({
             
             {/* Quoted Price Display with Vehicle Type */}
             {quotedPrice && quotedPrice > 0 && (
-              <div className="mt-3 p-4 bg-gradient-to-r from-[#4285F4]/10 to-[#F5A623]/10 rounded-lg border border-primary/20">
-                <p className="text-sm text-muted-foreground">Estimated Fare</p>
-                <p className="text-3xl font-bold text-[#1a365d]">
+              <div className="mt-3 p-3 bg-gradient-to-r from-[#4285F4]/10 to-[#F5A623]/10 rounded-lg border border-primary/20">
+                <p className="text-xs text-muted-foreground">Estimated Fare</p>
+                <p className="text-2xl font-bold text-[#1a365d]">
                   ₹{quotedPrice.toLocaleString('en-IN')}
-                  {vehicleType && <span className="text-base font-normal text-muted-foreground ml-2">- {vehicleType}</span>}
+                  {vehicleType && <span className="text-sm font-normal text-muted-foreground ml-2">- {vehicleType}</span>}
+                </p>
+                <p className="text-[10px] text-muted-foreground mt-2 leading-tight">
+                  *Toll, Parking, Interstate Permit, Heavy Luggage, Rooftop Carrier & Waiting Charges are not included in the estimated fare.
                 </p>
               </div>
             )}
             
             {bookingDate && bookingTime && (
-              <div className="mt-4 text-sm">
+              <div className="mt-3 text-xs">
                 <p className="text-muted-foreground">Pickup Date & Time</p>
-                <p className="font-semibold text-base mt-1">
+                <p className="font-semibold text-sm mt-0.5">
                   {formatDate(bookingDate)} at {formatTime(bookingTime)}
                 </p>
               </div>
             )}
           </div>
 
-          <div className="bg-gradient-to-r from-[#4285F4]/5 to-[#EA4335]/5 p-4 rounded-lg border border-primary/10 space-y-2">
-            <p className="text-sm font-semibold text-[#4285F4]">What happens next?</p>
-            <ul className="text-sm space-y-1 text-muted-foreground">
-              <li>✓ You'll receive a confirmation email shortly</li>
-              <li>✓ Our team will call/email within 1 hour</li>
-              <li>✓ Driver details will be shared before pickup</li>
-              <li>✓ Keep your booking reference handy</li>
+          <div className="bg-gradient-to-r from-[#4285F4]/5 to-[#EA4335]/5 p-3 rounded-lg border border-primary/10">
+            <p className="text-xs font-semibold text-[#4285F4] mb-1">What happens next?</p>
+            <ul className="text-xs space-y-0.5 text-muted-foreground">
+              <li>✓ Confirmation email shortly</li>
+              <li>✓ Team call/email within 1 hour</li>
+              <li>✓ Driver details before pickup</li>
+              <li>✓ Keep booking reference handy</li>
             </ul>
           </div>
 
-          <div className="space-y-2">
-            <p className="text-sm font-semibold text-[#EA4335]">Contact Us</p>
-            <div className="text-sm space-y-1">
+          <div className="space-y-1">
+            <p className="text-xs font-semibold text-[#EA4335]">Contact Us</p>
+            <div className="text-xs space-y-0.5">
               <p>Email: booking@cabschennai.in</p>
               <p>Phone: +91-84282-97982</p>
               <p>
@@ -125,7 +129,11 @@ export const ConfirmationModal = ({
                   href={`https://wa.me/918428297982?text=${encodeURIComponent(`Hi! I have a booking with reference ${bookingReference}. Pickup on ${formatDate(bookingDate)} at ${formatTime(bookingTime)}. I need assistance.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#4285F4] hover:underline font-semibold"
+                  className="text-[#25D366] hover:underline font-semibold"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    window.open(`https://wa.me/918428297982?text=${encodeURIComponent(`Hi! I have a booking with reference ${bookingReference}. Pickup on ${formatDate(bookingDate)} at ${formatTime(bookingTime)}. I need assistance.`)}`, '_blank');
+                  }}
                 >
                   Chat Now
                 </a>
