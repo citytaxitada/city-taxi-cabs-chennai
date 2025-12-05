@@ -100,9 +100,13 @@ const VoiceAssistant = () => {
     formatted = formatted.replace(/₹\s*/g, 'Rupees ');
     formatted = formatted.replace(/Rs\.?\s*/gi, 'Rupees ');
     
-    // Format phone numbers for natural reading with pauses
-    formatted = formatted.replace(/\+91\s*84282\s*97982/g, 'plus 91, 84282, 97982');
-    formatted = formatted.replace(/\+91\s*(\d{5})\s*(\d{5})/g, 'plus 91, $1, $2');
+    // Format phone numbers for digit-by-digit reading in groups
+    // +91 84282 97982 → "plus nine one, eight four two eight two, nine seven nine eight two"
+    formatted = formatted.replace(/\+91\s*84282\s*97982/g, 'plus nine one, eight four two eight two, nine seven nine eight two');
+    formatted = formatted.replace(/\+91\s*(\d)(\d)(\d)(\d)(\d)\s*(\d)(\d)(\d)(\d)(\d)/g, 
+      (_, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10) => 
+        `plus nine one, ${d1} ${d2} ${d3} ${d4} ${d5}, ${d6} ${d7} ${d8} ${d9} ${d10}`
+    );
     
     return formatted;
   };
@@ -280,20 +284,18 @@ const VoiceAssistant = () => {
 
   return (
     <>
-      {/* Voice Assistant Button - City Cabs branded */}
+      {/* Voice Assistant Button - City Cabs branded with gradient border */}
       {!isOpen && (
-        <Button
+        <button
           onClick={handleOpen}
-          className="fixed bottom-56 right-4 md:right-6 z-40 w-12 h-12 rounded-full shadow-lg transition-all hover:scale-110 p-0 overflow-hidden border-2 border-primary/30"
-          style={{
-            background: 'linear-gradient(90deg, #4285F4 50%, #EA4335 50%)',
-          }}
+          className="fixed bottom-56 right-4 md:right-6 z-40 w-12 h-12 rounded-full shadow-lg transition-all hover:scale-110"
+          style={{ background: 'linear-gradient(135deg, #4285F4, #EA4335)', padding: '2px' }}
           aria-label="Open City Cabs voice assistant"
         >
-          <div className="w-full h-full flex items-center justify-center">
+          <div className="w-full h-full rounded-full bg-gradient-to-r from-[#4285F4] to-[#EA4335] flex items-center justify-center">
             <Mic className="h-5 w-5 text-white" />
           </div>
-        </Button>
+        </button>
       )}
 
       {/* Voice Assistant Modal */}
