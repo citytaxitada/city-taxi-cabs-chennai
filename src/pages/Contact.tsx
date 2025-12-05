@@ -427,21 +427,21 @@ export default function Contact() {
           {/* Map Section - Centered on Chennai International Airport */}
           <section className="py-16 bg-secondary/5">
             <div className="container mx-auto px-4">
-              <h2 className="text-3xl font-bold text-center mb-4 text-primary">Chennai International Airport (MAA) - Service Area</h2>
+              <h2 className="text-3xl font-bold text-center mb-4 text-primary">City Cabs Chennai - Anna Nagar West Extension Office</h2>
               <p className="text-center text-muted-foreground mb-8 max-w-2xl mx-auto text-justify">
-                We provide 24/7 airport pickup and drop services at Chennai International Airport (MAA). Our drivers are stationed near the airport for quick pickups. Easy access to all terminals - Domestic (T1) and International (T3). Book your airport transfer now!
+                Visit our office at #W 303, 20th St, C-Sector, Anna Nagar West Extension, Chennai 600101. We provide 24/7 taxi services across Chennai including airport transfers, outstation trips, and local rides. Easy access from Anna Nagar Metro Station and key localities.
               </p>
               <div className="w-full h-[500px] rounded-lg overflow-hidden shadow-lg border-2 border-primary/20">
                 <iframe 
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.9368799999!2d80.16898!3d12.9941!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525f0d7c4e7f8d%3A0x7e8a7a7a7a7a7a7a!2sChennai%20International%20Airport!5e0!3m2!1sen!2sin!4v1701590000000!5m2!1sen!2sin"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.5!2d80.1995!3d13.095!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5264!2sAnna%20Nagar%20West%20Extension!5e0!3m2!1sen!2sin!4v1701590000000!5m2!1sen!2sin"
                   width="100%" 
                   height="100%"
                   style={{ border: 0 }}
                   loading="lazy"
-                  title="Chennai International Airport (MAA) - City Cabs Chennai Service Area Map"
+                  title="City Cabs Chennai Office - Anna Nagar West Extension Map"
                   allowFullScreen
                   referrerPolicy="no-referrer-when-downgrade"
-                  aria-label="Google Maps showing Chennai International Airport location"
+                  aria-label="Google Maps showing City Cabs Chennai office at Anna Nagar West Extension"
                 />
               </div>
             </div>

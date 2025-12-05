@@ -73,26 +73,22 @@ const VoiceAssistant = () => {
     setDisplayTopics(shuffled.slice(0, 4));
   }, [isOpen]);
 
-  // Get Indian female voice - same as Chatbot
-  const getIndianFemaleVoice = () => {
+  // Get soft female voice - same as Chatbot for consistency
+  const getSoftFemaleVoice = () => {
     const voices = window.speechSynthesis.getVoices();
-    // Try Indian English female voice
-    const indianFemale = voices.find(v => 
-      v.lang.includes('en-IN') && v.name.toLowerCase().includes('female')
-    );
-    if (indianFemale) return indianFemale;
-    // Try Indian English
-    const indianVoice = voices.find(v => v.lang.includes('en-IN'));
-    if (indianVoice) return indianVoice;
-    // English female fallback
-    const femaleVoice = voices.find(v => 
+    // Priority list of soft, natural female voices
+    const preferredVoices = ['Samantha', 'Victoria', 'Karen', 'Moira', 'Fiona', 'Google UK English Female', 'Microsoft Zira'];
+    for (const name of preferredVoices) {
+      const voice = voices.find(v => v.name.includes(name));
+      if (voice) return voice;
+    }
+    // Fallback to any English female voice
+    const englishFemale = voices.find(v => 
       v.lang.startsWith('en') && 
-      (v.name.toLowerCase().includes('female') || 
-       v.name.toLowerCase().includes('samantha') ||
-       v.name.toLowerCase().includes('victoria') ||
-       v.name.toLowerCase().includes('karen'))
+      (v.name.toLowerCase().includes('female') || v.name.toLowerCase().includes('woman'))
     );
-    if (femaleVoice) return femaleVoice;
+    if (englishFemale) return englishFemale;
+    // Final fallback to any English voice
     return voices.find(v => v.lang.startsWith('en')) || voices[0];
   };
 
@@ -111,7 +107,7 @@ const VoiceAssistant = () => {
     return formatted;
   };
 
-  // Text-to-speech - same settings as Chatbot (rate 0.75, en-IN)
+  // Text-to-speech - soft female voice with medium speed
   const speakText = (text: string) => {
     if (!('speechSynthesis' in window)) return;
     
@@ -119,12 +115,12 @@ const VoiceAssistant = () => {
     
     const formattedText = formatForSpeech(text);
     const utterance = new SpeechSynthesisUtterance(formattedText);
-    utterance.lang = 'en-IN'; // Indian English
-    utterance.rate = 0.75; // Same as Chatbot - natural speed
-    utterance.pitch = 1;
+    utterance.lang = 'en-US'; // US English for better soft voice support
+    utterance.rate = 0.85; // Medium speed - easy to understand
+    utterance.pitch = 1.05; // Slightly higher for softer tone
     utterance.volume = 0.9;
     
-    const voice = getIndianFemaleVoice();
+    const voice = getSoftFemaleVoice();
     if (voice) utterance.voice = voice;
     
     utterance.onstart = () => {
@@ -176,8 +172,8 @@ const VoiceAssistant = () => {
           setTranscript(transcriptText);
           
           if (result.isFinal) {
-            // Wait a moment before processing to allow user to complete
-            setTimeout(() => handleVoiceQuery(transcriptText), 500);
+            // Wait longer before processing to allow user to complete speaking - medium speed
+            setTimeout(() => handleVoiceQuery(transcriptText), 800);
           }
         };
 

@@ -138,32 +138,38 @@ const Chatbot = () => {
     }
   };
 
-  // Get Indian female voice
-  const getIndianFemaleVoice = () => {
+  // Get soft female voice - prioritize gentle, natural voices
+  const getSoftFemaleVoice = () => {
     const voices = window.speechSynthesis.getVoices();
-    // Try Indian English female voice
-    const indianFemale = voices.find(v => 
-      v.lang.includes('en-IN') && v.name.toLowerCase().includes('female')
+    // Priority list of soft, natural female voices
+    const preferredVoices = ['Samantha', 'Victoria', 'Karen', 'Moira', 'Fiona', 'Google UK English Female', 'Microsoft Zira'];
+    for (const name of preferredVoices) {
+      const voice = voices.find(v => v.name.includes(name));
+      if (voice) return voice;
+    }
+    // Fallback to any English female voice
+    const englishFemale = voices.find(v => 
+      v.lang.startsWith('en') && 
+      (v.name.toLowerCase().includes('female') || v.name.toLowerCase().includes('woman'))
     );
-    if (indianFemale) return indianFemale;
-    // Try Indian English
-    const indianVoice = voices.find(v => v.lang.includes('en-IN'));
-    if (indianVoice) return indianVoice;
+    if (englishFemale) return englishFemale;
+    // Final fallback to any English voice
     return voices.find(v => v.lang.startsWith('en')) || voices[0];
   };
 
-  // Text-to-speech function with natural speed
+  // Text-to-speech function with soft, medium speed
   const speakText = (text: string) => {
     if (!voiceEnabled || !('speechSynthesis' in window)) return;
     
     window.speechSynthesis.cancel();
     
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'en-IN';
-    utterance.rate = 0.75; // Natural speaking speed
-    utterance.pitch = 1;
+    utterance.lang = 'en-US'; // US English for better soft voice support
+    utterance.rate = 0.85; // Medium speed - easy to understand
+    utterance.pitch = 1.05; // Slightly higher for softer tone
+    utterance.volume = 0.9;
     
-    const voice = getIndianFemaleVoice();
+    const voice = getSoftFemaleVoice();
     if (voice) utterance.voice = voice;
     
     utterance.onstart = () => setIsSpeaking(true);
