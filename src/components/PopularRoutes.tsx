@@ -77,7 +77,11 @@ const PopularRoutes = () => {
         </div>
 
         <div className="text-center">
-          <Button size="lg" className="bg-gradient-to-r from-primary to-secondary hover:opacity-90">
+          <Button 
+            size="lg" 
+            className="bg-gradient-to-r from-primary to-secondary hover:opacity-90"
+            onClick={() => window.location.href = "/routes"}
+          >
             View All Routes
           </Button>
         </div>

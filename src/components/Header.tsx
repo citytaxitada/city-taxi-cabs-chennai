@@ -39,6 +39,7 @@ const Header = () => {
   const menuItems = [
     { name: "Home", href: "/", isSection: false },
     { name: "Services", href: "/services", isSection: false },
+    { name: "Routes", href: "/routes", isSection: false },
     { name: "Tariff", href: "/tariff", isSection: false },
     { name: "FAQ", href: "/faq", isSection: false },
     { name: "About", href: "/about", isSection: false },

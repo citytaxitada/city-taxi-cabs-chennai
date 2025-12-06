@@ -134,35 +134,24 @@ CRYSTA:
 - Toll and parking: Actual as per receipt
 - Interstate permits: As applicable
 
-=== POPULAR ROUTES & FARES ===
+=== POPULAR ROUTES & FARES (30+ Destinations) ===
 
-1. Chennai to Pondicherry: 150 km | 3-3.5 hrs
-   - Sedan: Rupees 2,220 (one-way) | SUV: Rupees 3,220 (one-way)
-   - Attractions: French Quarter, Auroville, Rock Beach
+1. Chennai to Pondicherry: 150 km | 3 hrs - Sedan ₹3,000-3,500 | SUV ₹4,500-4,800 | Maxi ₹11,600-12,000
+2. Chennai to Tirupati: 135 km | 2.5 hrs - Sedan ₹3,500-4,200 | SUV ₹6,700-7,900 | Maxi ₹15,700-18,500
+3. Chennai to Bangalore: 350 km | 6 hrs - Sedan ₹6,500-7,000 | SUV ₹8,600-9,300 | Maxi ₹21,500-23,500
+4. Chennai to Vellore: 140 km | 3 hrs - Sedan ₹2,500-3,000 | SUV ₹3,600-4,500 | Maxi ₹7,800-8,500
+5. Chennai to Kanchipuram: 75 km | 1.5 hrs - Sedan ₹2,200-2,500 | SUV ₹2,700-3,200 | Maxi ₹7,300-7,800
+6. Chennai to Mahabalipuram: 60 km | 1.5 hrs - Sedan ₹1,800-2,200 | SUV ₹2,800-3,200 | Maxi ₹7,000-7,500
+7. Chennai to Sri City: 100 km | 2 hrs - Sedan ₹3,000-3,500 | SUV ₹5,500-6,500 | Maxi ₹11,500-14,000
+8. Chennai to Ooty: 560 km | 9 hrs - Sedan ₹10,000-11,500 | SUV ₹14,500-16,000 | Maxi ₹33,000-38,000
+9. Chennai to Kodaikanal: 465 km | 8 hrs - Sedan ₹8,500-9,500 | SUV ₹12,500-14,000 | Maxi ₹29,000-33,000
+10. Chennai to Madurai: 460 km | 7.5 hrs - Sedan ₹8,500-9,500 | SUV ₹12,000-13,500 | Maxi ₹28,000-32,000
+11. Chennai to Rameswaram: 580 km | 9.5 hrs - Sedan ₹10,500-12,000 | SUV ₹15,000-17,000 | Maxi ₹35,000-40,000
+12. Chennai to Kanyakumari: 700 km | 11 hrs - Sedan ₹12,500-14,000 | SUV ₹18,000-20,000 | Maxi ₹42,000-48,000
 
-2. Chennai to Tirupati: 135 km | 3 hrs
-   - Sedan: Rupees 2,220 (one-way) | SUV: Rupees 3,220 (one-way)
-   - Famous for: Tirumala Venkateswara Temple
+More: Coimbatore, Thanjavur, Trichy, Mysore, Hyderabad, Yelagiri, Thiruvannamalai, Kumbakonam, Chidambaram, Salem, Cuddalore, Hosur, Sriperumbudur, Tiruttani, Auroville, Vijayawada, Nagapattinam, Yercaud, Gummidipoondi, Nellore, Sullurupeta
 
-3. Chennai to Bangalore: 350 km | 6 hrs
-   - Sedan: Rupees 5,300 (one-way) | SUV: Rupees 7,620 (one-way)
-   - Via: Vellore, Krishnagiri
-
-4. Chennai to Vellore: 140 km | 2.5 hrs
-   - Sedan: Rupees 2,220 (one-way) | SUV: Rupees 3,220 (one-way)
-   - Famous for: CMC Hospital, Golden Temple
-
-5. Chennai to Kanchipuram: 75 km | 1.5 hrs
-   - Sedan: Rupees 2,220 (one-way) | SUV: Rupees 3,220 (one-way)
-   - Famous for: Silk sarees, Ancient temples
-
-6. Chennai to Mahabalipuram: 60 km | 1.5 hrs
-   - Sedan: Rupees 2,220 (one-way) | SUV: Rupees 3,220 (one-way)
-   - Famous for: Shore Temple, Stone carvings
-
-7. Chennai to Sri City: 65 km | 1.5 hrs
-   - Sedan: Rupees 2,220 (one-way) | SUV: Rupees 3,220 (one-way)
-   - Industrial hub, Corporate travel
+For complete route details with filtering: https://cabschennai.in/routes
 
 === BOOKING PROCESS ===
 
