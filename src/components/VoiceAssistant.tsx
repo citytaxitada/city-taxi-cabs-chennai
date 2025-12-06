@@ -51,6 +51,14 @@ const ALL_TOPICS = [
   { label: "Round trip", query: "What are round trip rates?" },
   { label: "Half day", query: "What is half day package price?" },
   { label: "Full day", query: "What is full day package price?" },
+  { label: "Ooty trip", query: "Book a cab to Ooty" },
+  { label: "Kodaikanal cab", query: "What is the fare to Kodaikanal?" },
+  { label: "Madurai fare", query: "How much for Chennai to Madurai cab?" },
+  { label: "Rameswaram", query: "Book a cab to Rameswaram" },
+  { label: "Mahabalipuram", query: "What is the fare to Mahabalipuram?" },
+  { label: "Kanchipuram", query: "Book a cab to Kanchipuram" },
+  { label: "All routes", query: "What are all the routes available?" },
+  { label: "Hill station", query: "Which hill stations can I visit from Chennai?" },
 ];
 
 const VoiceAssistant = () => {
