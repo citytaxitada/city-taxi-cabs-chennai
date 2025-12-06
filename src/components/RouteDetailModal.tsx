@@ -7,7 +7,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { 
   MapPin, Clock, Car, Utensils, Landmark, Users, Leaf, 
   Lightbulb, ArrowRight, Phone, Building2, GraduationCap, 
-  Factory, TreePine, PartyPopper, ChefHat
+  Factory, TreePine, PartyPopper, ChefHat, ExternalLink
 } from "lucide-react";
 import { RouteDetail } from "@/data/routeDetails";
 
@@ -139,6 +139,17 @@ const RouteDetailModal = ({ route, isOpen, onClose }: RouteDetailModalProps) => 
                     </div>
                   </CardContent>
                 </Card>
+
+                {/* Trust Note */}
+                {route.transportation.trustNote && (
+                  <Card className="bg-primary/5 border-primary/20">
+                    <CardContent className="pt-6">
+                      <p className="text-sm text-foreground/80 leading-relaxed">
+                        {route.transportation.trustNote}
+                      </p>
+                    </CardContent>
+                  </Card>
+                )}
 
                 <Button onClick={scrollToBooking} size="lg" className="w-full">
                   <Phone className="mr-2 h-4 w-4" /> Get Exact Quote
@@ -388,6 +399,50 @@ const RouteDetailModal = ({ route, isOpen, onClose }: RouteDetailModalProps) => 
                     </div>
                   </CardContent>
                 </Card>
+
+                {/* Farm Highlights Section */}
+                {route.agriculture.farmHighlights && route.agriculture.farmHighlights.length > 0 && (
+                  <Card className="border-green-200 bg-green-50/50 dark:bg-green-950/20 dark:border-green-800">
+                    <CardHeader>
+                      <CardTitle className="text-lg flex items-center gap-2 text-green-700 dark:text-green-400">
+                        🥭 Featured Farms & Seasonal Produce
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      {route.agriculture.farmHighlights.map((farm, idx) => (
+                        <div key={idx} className="space-y-3 p-4 bg-white/50 dark:bg-green-900/20 rounded-lg">
+                          <h4 className="font-semibold text-green-800 dark:text-green-300">{farm.name}</h4>
+                          <p className="text-sm text-muted-foreground leading-relaxed">{farm.description}</p>
+                          <div className="grid grid-cols-2 gap-2 text-sm">
+                            <span><strong>Season:</strong> {farm.season}</span>
+                            <span><strong>Price:</strong> {farm.priceRange}</span>
+                          </div>
+                          <div>
+                            <strong className="text-sm">Varieties Available:</strong>
+                            <div className="flex flex-wrap gap-1 mt-1">
+                              {farm.varieties.map((variety, i) => (
+                                <Badge key={i} variant="outline" className="bg-yellow-50 dark:bg-yellow-950 text-yellow-800 dark:text-yellow-300 border-yellow-300">
+                                  {variety}
+                                </Badge>
+                              ))}
+                            </div>
+                          </div>
+                          <p className="text-xs text-muted-foreground">{farm.minOrder}</p>
+                          <p className="text-xs text-muted-foreground">{farm.contact}</p>
+                          <a 
+                            href={farm.googleProfileLink} 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            className="text-sm text-primary hover:underline inline-flex items-center gap-1"
+                          >
+                            <ExternalLink className="h-3 w-3" />
+                            View Google Business Profile & Get Directions
+                          </a>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+                )}
               </TabsContent>
 
               {/* Travel Tips Tab */}

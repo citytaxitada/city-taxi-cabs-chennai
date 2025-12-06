@@ -1,3 +1,14 @@
+export interface FarmHighlight {
+  name: string;
+  description: string;
+  season: string;
+  varieties: string[];
+  priceRange: string;
+  minOrder: string;
+  contact: string;
+  googleProfileLink: string;
+}
+
 export interface RouteDetail {
   id: string;
   from: string;
@@ -21,6 +32,7 @@ export interface RouteDetail {
       vehicleType: string;
       fare: string;
     }[];
+    trustNote?: string;
   };
   enRouteAttractions: {
     touristSpots: {
@@ -65,6 +77,7 @@ export interface RouteDetail {
     vegetables: string[];
     fruits: string[];
     specialties: string[];
+    farmHighlights?: FarmHighlight[];
   };
   travelTips: {
     bestSeason: string;
@@ -73,6 +86,9 @@ export interface RouteDetail {
     additionalTips: string[];
   };
 }
+
+const CITY_CABS_TRUST_NOTE = (destination: string) => 
+  `City Cabs Outstation is Chennai's most trusted outstation cab service for safe and comfortable travel to ${destination}. Our experienced drivers, well-maintained sedans, SUVs, and maxi cabs, combined with transparent pricing and 24/7 customer support, make us the preferred choice for Chennai airport taxi, one-way drop, and round trip services. Book your reliable Chennai cab today for a hassle-free journey with door-to-door pickup from anywhere in Chennai.`;
 
 export const routeDetails: RouteDetail[] = [
   {
@@ -109,10 +125,11 @@ export const routeDetails: RouteDetail[] = [
         }
       ],
       estimatedFares: [
-        { vehicleType: "Sedan", fare: "₹2,400 - ₹2,800" },
-        { vehicleType: "SUV", fare: "₹3,500 - ₹4,000" },
-        { vehicleType: "Maxi Cab", fare: "₹5,500 - ₹6,500" }
-      ]
+        { vehicleType: "Sedan", fare: "₹3,000 - ₹3,500" },
+        { vehicleType: "SUV", fare: "₹4,500 - ₹4,800" },
+        { vehicleType: "Maxi Cab", fare: "₹11,600 - ₹12,000" }
+      ],
+      trustNote: CITY_CABS_TRUST_NOTE("Pondicherry")
     },
     enRouteAttractions: {
       touristSpots: [
@@ -271,10 +288,11 @@ export const routeDetails: RouteDetail[] = [
         }
       ],
       estimatedFares: [
-        { vehicleType: "Sedan", fare: "₹2,200 - ₹2,600" },
-        { vehicleType: "SUV", fare: "₹3,200 - ₹3,800" },
-        { vehicleType: "Maxi Cab", fare: "₹5,000 - ₹6,000" }
-      ]
+        { vehicleType: "Sedan", fare: "₹3,500 - ₹4,200" },
+        { vehicleType: "SUV", fare: "₹6,700 - ₹7,900" },
+        { vehicleType: "Maxi Cab", fare: "₹15,700 - ₹18,500" }
+      ],
+      trustNote: CITY_CABS_TRUST_NOTE("Tirupati")
     },
     enRouteAttractions: {
       touristSpots: [
@@ -431,10 +449,11 @@ export const routeDetails: RouteDetail[] = [
         }
       ],
       estimatedFares: [
-        { vehicleType: "Sedan", fare: "₹2,800 - ₹3,200" },
-        { vehicleType: "SUV", fare: "₹4,000 - ₹4,500" },
-        { vehicleType: "Maxi Cab", fare: "₹6,000 - ₹7,000" }
-      ]
+        { vehicleType: "Sedan", fare: "₹4,000 - ₹4,500" },
+        { vehicleType: "SUV", fare: "₹6,500 - ₹7,600" },
+        { vehicleType: "Maxi Cab", fare: "₹15,700 - ₹18,500" }
+      ],
+      trustNote: CITY_CABS_TRUST_NOTE("Nellore")
     },
     enRouteAttractions: {
       touristSpots: [
@@ -565,7 +584,7 @@ export const routeDetails: RouteDetail[] = [
       ]
     },
     transportation: {
-      modeOptions: ["Sedan (4 passengers)", "SUV (6-7 passengers)"],
+      modeOptions: ["Sedan (4 passengers)", "SUV (6-7 passengers)", "Maxi Cab (10-12 passengers)"],
       routeOptions: [
         {
           name: "NH16 (Old NH5)",
@@ -581,9 +600,11 @@ export const routeDetails: RouteDetail[] = [
         }
       ],
       estimatedFares: [
-        { vehicleType: "Sedan", fare: "₹1,200 - ₹1,500" },
-        { vehicleType: "SUV", fare: "₹1,800 - ₹2,200" }
-      ]
+        { vehicleType: "Sedan", fare: "₹1,800 - ₹2,200" },
+        { vehicleType: "SUV", fare: "₹2,800 - ₹3,500" },
+        { vehicleType: "Maxi Cab", fare: "₹7,500 - ₹8,500" }
+      ],
+      trustNote: CITY_CABS_TRUST_NOTE("Gummidipoondi")
     },
     enRouteAttractions: {
       touristSpots: [
@@ -672,7 +693,19 @@ export const routeDetails: RouteDetail[] = [
       mainCrops: ["Paddy (decreasing due to industrialization)", "Groundnut"],
       vegetables: ["Local varieties for domestic consumption"],
       fruits: ["Coconut", "Banana"],
-      specialties: ["Fish from Pulicat Lake area"]
+      specialties: ["Fish from Pulicat Lake area"],
+      farmHighlights: [
+        {
+          name: "Kokilammal Mango Farm (Arambakkam)",
+          description: "Famous Arambakkam mango fruits - seasonal organic and natural mangoes from the border of Andhra Pradesh and Tamil Nadu. Large production of variety of mango fruits, more familiar in the Gummidipoondi, Sri City, and Thiruvallur regions. They supply only naturally ripened mango fruits (No Chemical, No Wax, No Spray). Sure you will get addicted to their real and natural taste! Quality, Quantity, Taste, Safety, Hygiene - Guaranteed. Farm visits available during mango season with option to pluck mangoes yourself.",
+          season: "April to August",
+          varieties: ["Banganapalli", "Senthooram", "Jawwari", "Himampasanth (Limited)", "Alphonsa (Limited)"],
+          priceRange: "₹150 - ₹170 per kg",
+          minOrder: "Minimum 10 kg for delivery across South India with reasonable shipment charges",
+          contact: "Online booking available with doorstep delivery",
+          googleProfileLink: "https://share.google/HxEYV7stnIGDcTKwh"
+        }
+      ]
     },
     travelTips: {
       bestSeason: "Year-round",
@@ -725,10 +758,11 @@ export const routeDetails: RouteDetail[] = [
         }
       ],
       estimatedFares: [
-        { vehicleType: "Sedan", fare: "₹4,500 - ₹5,500" },
-        { vehicleType: "SUV", fare: "₹6,500 - ₹7,500" },
-        { vehicleType: "Maxi Cab", fare: "₹9,500 - ₹11,000" }
-      ]
+        { vehicleType: "Sedan", fare: "₹6,500 - ₹7,000" },
+        { vehicleType: "SUV", fare: "₹8,600 - ₹9,300" },
+        { vehicleType: "Maxi Cab", fare: "₹21,500 - ₹23,500" }
+      ],
+      trustNote: CITY_CABS_TRUST_NOTE("Bangalore")
     },
     enRouteAttractions: {
       touristSpots: [
@@ -874,7 +908,7 @@ export const routeDetails: RouteDetail[] = [
       ]
     },
     transportation: {
-      modeOptions: ["Sedan (4 passengers)", "SUV (6-7 passengers)"],
+      modeOptions: ["Sedan (4 passengers)", "SUV (6-7 passengers)", "Maxi Cab (10-12 passengers)"],
       routeOptions: [
         {
           name: "NH16",
@@ -884,9 +918,11 @@ export const routeDetails: RouteDetail[] = [
         }
       ],
       estimatedFares: [
-        { vehicleType: "Sedan", fare: "₹1,600 - ₹2,000" },
-        { vehicleType: "SUV", fare: "₹2,400 - ₹2,800" }
-      ]
+        { vehicleType: "Sedan", fare: "₹3,200 - ₹3,700" },
+        { vehicleType: "SUV", fare: "₹5,500 - ₹6,500" },
+        { vehicleType: "Maxi Cab", fare: "₹11,500 - ₹14,000" }
+      ],
+      trustNote: CITY_CABS_TRUST_NOTE("Sullurupeta")
     },
     enRouteAttractions: {
       touristSpots: [
@@ -914,65 +950,72 @@ export const routeDetails: RouteDetail[] = [
         },
         {
           name: "Nearby Temples",
-          description: "Several ancient temples in surrounding villages"
+          description: "Several temples in surrounding villages"
         }
       ],
       educationalInstitutions: [
         { name: "Government Schools", type: "Public Education" },
-        { name: "Private Schools", type: "Private Education" }
+        { name: "Junior Colleges", type: "Higher Secondary" }
       ],
       industries: [
-        { name: "Sri City (nearby)", type: "Special Economic Zone" },
         { name: "Agriculture", type: "Primary Sector" },
-        { name: "Small-scale Industries", type: "Manufacturing" }
+        { name: "Sri City (nearby)", type: "Industrial Hub" },
+        { name: "Small businesses", type: "Local Commerce" }
       ],
       landmarks: [
         "Sullurupeta Railway Station",
-        "NH16 Junction",
-        "Sri City entrance (nearby)"
+        "Bus Stand Junction",
+        "Agricultural Markets",
+        "Gateway to Sri City"
       ]
     },
     localCulture: {
-      population: "Approximately 40,000",
-      demographics: "Telugu-speaking population with growing migrant worker community",
-      culture: "Traditional Andhra village culture with increasing modernization due to nearby industrial development.",
+      population: "Approximately 30,000",
+      demographics: "Predominantly Telugu-speaking agricultural community",
+      culture: "Traditional Andhra culture with strong agricultural roots. Growing urbanization due to proximity to Sri City.",
       traditions: [
-        "Telugu festivals and celebrations",
-        "Agricultural traditions",
-        "Temple festivals"
+        "Agricultural festivals",
+        "Village temple celebrations",
+        "Traditional weddings and ceremonies"
       ],
       festivals: [
-        "Ugadi",
         "Sankranti",
-        "Local temple festivals"
+        "Ugadi",
+        "Local temple festivals",
+        "Bonalu"
       ],
       cuisine: [
         "Traditional Andhra meals",
-        "Local vegetarian and non-vegetarian dishes"
+        "Rice-based dishes",
+        "Pickles and papads",
+        "Local snacks"
       ],
       mainActivities: [
-        "Employment in Sri City industries",
-        "Agriculture",
-        "Trading and commerce"
+        "Agriculture and farming",
+        "Employment in Sri City",
+        "Small-scale trading",
+        "Transportation services"
       ]
     },
     agriculture: {
       mainCrops: ["Paddy", "Groundnut", "Pulses"],
-      vegetables: ["Local varieties"],
-      fruits: ["Mango", "Banana", "Coconut"],
+      vegetables: ["Tomatoes", "Chillies", "Brinjal"],
+      fruits: ["Mango", "Banana"],
       specialties: ["Traditional farming practices"]
     },
     travelTips: {
       bestSeason: "October to March",
-      recommendedDuration: "Transit stop or day visit",
+      recommendedDuration: "Transit point or day trip",
       thingsToCarry: [
-        "Water and snacks",
-        "ID proof for Sri City if visiting"
+        "ID proof",
+        "Cash (limited ATMs)",
+        "Water and snacks"
       ],
       additionalTips: [
-        "Good transit point for Sri City visits",
+        "Use as base for Sri City visits",
         "Combine with Tada Falls trip",
-        "Limited accommodation - plan accordingly"
+        "Book return cab in advance",
+        "Local transport limited"
       ]
     }
   },
@@ -983,31 +1026,32 @@ export const routeDetails: RouteDetail[] = [
     distance: "100 km",
     duration: "2 hours",
     overview: {
-      summary: "Sri City is a world-class integrated business city and Special Economic Zone (SEZ) located on the Tamil Nadu-Andhra Pradesh border. It hosts major multinational companies and educational institutions including Krea University.",
-      bestTimeToVisit: "Year-round (primarily business destination)",
+      summary: "Sri City is a world-class integrated business city spanning 100 sq km, hosting multinational companies from over 30 countries. It's a model industrial township with excellent infrastructure, green spaces, and sustainable practices.",
+      bestTimeToVisit: "Year-round (business destination)",
       highlights: [
-        "Multi-product Special Economic Zone",
-        "Krea University campus",
-        "Japanese Industrial Zone",
-        "World-class infrastructure",
-        "Proximity to Chennai and Tirupati"
+        "Integrated business city with 180+ companies",
+        "Japanese Zone with major manufacturers",
+        "World-class educational institutions (Krea, IIIT)",
+        "Sustainable township with green practices",
+        "Multi-product Special Economic Zone"
       ]
     },
     transportation: {
       modeOptions: ["Sedan (4 passengers)", "SUV (6-7 passengers)", "Maxi Cab (10-12 passengers)"],
       routeOptions: [
         {
-          name: "NH16 via Gummidipoondi",
+          name: "NH16 via Sullurupeta",
           description: "Main highway route with good road conditions",
           distance: "100 km",
           duration: "2 hours"
         }
       ],
       estimatedFares: [
-        { vehicleType: "Sedan", fare: "₹2,000 - ₹2,400" },
-        { vehicleType: "SUV", fare: "₹3,000 - ₹3,500" },
-        { vehicleType: "Maxi Cab", fare: "₹4,500 - ₹5,500" }
-      ]
+        { vehicleType: "Sedan", fare: "₹3,000 - ₹3,500" },
+        { vehicleType: "SUV", fare: "₹5,500 - ₹6,500" },
+        { vehicleType: "Maxi Cab", fare: "₹11,500 - ₹14,000" }
+      ],
+      trustNote: CITY_CABS_TRUST_NOTE("Sri City")
     },
     enRouteAttractions: {
       touristSpots: [
@@ -1148,10 +1192,11 @@ export const routeDetails: RouteDetail[] = [
         }
       ],
       estimatedFares: [
-        { vehicleType: "Sedan", fare: "₹1,500 - ₹1,800" },
-        { vehicleType: "SUV", fare: "₹2,200 - ₹2,600" },
-        { vehicleType: "Maxi Cab", fare: "₹3,500 - ₹4,000" }
-      ]
+        { vehicleType: "Sedan", fare: "₹2,200 - ₹2,500" },
+        { vehicleType: "SUV", fare: "₹2,700 - ₹3,200" },
+        { vehicleType: "Maxi Cab", fare: "₹7,300 - ₹7,800" }
+      ],
+      trustNote: CITY_CABS_TRUST_NOTE("Kanchipuram")
     },
     enRouteAttractions: {
       touristSpots: [
@@ -1303,10 +1348,11 @@ export const routeDetails: RouteDetail[] = [
         }
       ],
       estimatedFares: [
-        { vehicleType: "Sedan", fare: "₹2,400 - ₹2,800" },
-        { vehicleType: "SUV", fare: "₹3,500 - ₹4,000" },
-        { vehicleType: "Maxi Cab", fare: "₹5,500 - ₹6,500" }
-      ]
+        { vehicleType: "Sedan", fare: "₹2,500 - ₹3,000" },
+        { vehicleType: "SUV", fare: "₹3,600 - ₹4,500" },
+        { vehicleType: "Maxi Cab", fare: "₹7,800 - ₹8,500" }
+      ],
+      trustNote: CITY_CABS_TRUST_NOTE("Vellore")
     },
     enRouteAttractions: {
       touristSpots: [
