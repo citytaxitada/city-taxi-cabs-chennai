@@ -84,9 +84,10 @@ export const LocationAutocomplete = ({
             variant="ghost"
             size="icon"
             onClick={onRemove}
-            className="h-10 w-10"
+            className="h-10 w-10 min-w-[44px] min-h-[44px]"
+            aria-label={`Remove ${placeholder}`}
           >
-            <X className="h-4 w-4" />
+            <X className="h-4 w-4" aria-hidden="true" />
           </Button>
         )}
       </div>

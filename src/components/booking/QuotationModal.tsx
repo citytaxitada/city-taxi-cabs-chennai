@@ -360,9 +360,12 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, servi
                 <Card key={vehicle.id} className="p-6 flex flex-col">
                   <img
                     src={getVehicleImage(vehicle.vehicle_type)}
-                    alt={vehicle.name}
+                    alt={`${vehicle.name} - ${getVehicleDescription(vehicle.vehicle_type, vehicle.pax)}`}
                     className="w-full h-48 object-cover rounded-lg mb-4"
                     loading="lazy"
+                    decoding="async"
+                    width={300}
+                    height={192}
                   />
                   
                   <h3 className="text-xl font-bold mb-2">{vehicle.name}</h3>

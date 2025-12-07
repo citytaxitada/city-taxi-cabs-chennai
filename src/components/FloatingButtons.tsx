@@ -284,8 +284,9 @@ const FloatingButtons = () => {
           onClick={scrollToTop}
           className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 w-14 h-14 rounded-full bg-transparent border-2 border-secondary shadow-lg hover:scale-110 hover:bg-secondary/10 transition-all animate-fade-in p-0"
           variant="ghost"
+          aria-label="Scroll back to top of page"
         >
-          <ArrowUp className="h-6 w-6 text-secondary" />
+          <ArrowUp className="h-6 w-6 text-secondary" aria-hidden="true" />
         </Button>
       )}
     </>

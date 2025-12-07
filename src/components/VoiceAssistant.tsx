@@ -429,7 +429,8 @@ const VoiceAssistant = () => {
                 <button
                   key={idx}
                   onClick={() => handleVoiceQuery(topic.query)}
-                  className="text-xs px-3 py-1 bg-gradient-to-r from-[#4285F4]/10 to-[#EA4335]/10 hover:from-[#4285F4]/20 hover:to-[#EA4335]/20 rounded-full text-muted-foreground transition-colors border border-primary/10"
+                  className="text-xs px-3 py-2 min-h-[44px] bg-gradient-to-r from-[#4285F4]/10 to-[#EA4335]/10 hover:from-[#4285F4]/20 hover:to-[#EA4335]/20 rounded-full text-muted-foreground transition-colors border border-primary/10"
+                  aria-label={`Ask about ${topic.label}`}
                 >
                   {topic.label}
                 </button>
