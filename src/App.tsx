@@ -1,40 +1,60 @@
+import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Skeleton } from "@/components/ui/skeleton";
+
+// Eagerly loaded - critical for initial render
 import Index from "./pages/Index";
-import Auth from "./pages/Auth";
-import Admin from "./pages/Admin";
-import AdminSettings from "./pages/AdminSettings";
-import Reports from "./pages/Reports";
-import About from "./pages/About";
-import Contact from "./pages/Contact";
-import Blog from "./pages/Blog";
-import Tariff from "./pages/Tariff";
-import SriCity from "./pages/SriCity";
-import TravelGuide from "./pages/TravelGuide";
-import BookReliableCab from "./pages/BookReliableCab";
-import ReliableCabService from "./pages/ReliableCabService";
-import PrivacyPolicy from "./pages/PrivacyPolicy";
-import CancellationPolicy from "./pages/CancellationPolicy";
-import RefundPolicy from "./pages/RefundPolicy";
-import DeliveryPolicy from "./pages/DeliveryPolicy";
-import TermsConditions from "./pages/TermsConditions";
-import BestPractices from "./pages/BestPractices";
-import ServicesPage from "./pages/ServicesPage";
-import FAQPage from "./pages/FAQPage";
-import DataDeletion from "./pages/DataDeletion";
-import HotelComparison from "./pages/HotelComparison";
-import RoutesPage from "./pages/Routes";
-import NotFound from "./pages/NotFound";
-import FloatingButtons from "./components/FloatingButtons";
-import Chatbot from "./components/Chatbot";
-import VoiceAssistant from "./components/VoiceAssistant";
 import ScrollToTop from "./components/ScrollToTop";
-import CookieConsent from "./components/CookieConsent";
+
+// Lazy loaded - non-critical pages
+const Auth = lazy(() => import("./pages/Auth"));
+const Admin = lazy(() => import("./pages/Admin"));
+const AdminSettings = lazy(() => import("./pages/AdminSettings"));
+const Reports = lazy(() => import("./pages/Reports"));
+const About = lazy(() => import("./pages/About"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Blog = lazy(() => import("./pages/Blog"));
+const Tariff = lazy(() => import("./pages/Tariff"));
+const SriCity = lazy(() => import("./pages/SriCity"));
+const TravelGuide = lazy(() => import("./pages/TravelGuide"));
+const BookReliableCab = lazy(() => import("./pages/BookReliableCab"));
+const ReliableCabService = lazy(() => import("./pages/ReliableCabService"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const CancellationPolicy = lazy(() => import("./pages/CancellationPolicy"));
+const RefundPolicy = lazy(() => import("./pages/RefundPolicy"));
+const DeliveryPolicy = lazy(() => import("./pages/DeliveryPolicy"));
+const TermsConditions = lazy(() => import("./pages/TermsConditions"));
+const BestPractices = lazy(() => import("./pages/BestPractices"));
+const ServicesPage = lazy(() => import("./pages/ServicesPage"));
+const FAQPage = lazy(() => import("./pages/FAQPage"));
+const DataDeletion = lazy(() => import("./pages/DataDeletion"));
+const HotelComparison = lazy(() => import("./pages/HotelComparison"));
+const RoutesPage = lazy(() => import("./pages/Routes"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+
+// Lazy loaded global components - loaded after initial render
+const FloatingButtons = lazy(() => import("./components/FloatingButtons"));
+const Chatbot = lazy(() => import("./components/Chatbot"));
+const VoiceAssistant = lazy(() => import("./components/VoiceAssistant"));
+const CookieConsent = lazy(() => import("./components/CookieConsent"));
 
 const queryClient = new QueryClient();
+
+// Loading fallback component
+const PageLoader = () => (
+  <div className="min-h-screen flex items-center justify-center">
+    <div className="space-y-4 w-full max-w-md px-4">
+      <Skeleton className="h-8 w-3/4 mx-auto" />
+      <Skeleton className="h-4 w-full" />
+      <Skeleton className="h-4 w-5/6" />
+      <Skeleton className="h-32 w-full" />
+    </div>
+  </div>
+);
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -43,37 +63,40 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <ScrollToTop />
-        <FloatingButtons />
-        <Chatbot />
-        <VoiceAssistant />
-        <CookieConsent />
+        {/* Lazy load floating components after initial render */}
+        <Suspense fallback={null}>
+          <FloatingButtons />
+          <Chatbot />
+          <VoiceAssistant />
+          <CookieConsent />
+        </Suspense>
         <Routes>
           <Route path="/" element={<Index />} />
-          <Route path="/auth" element={<Auth />} />
-          <Route path="/admin" element={<Admin />} />
-          <Route path="/admin/settings" element={<AdminSettings />} />
-          <Route path="/admin/reports" element={<Reports />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/tariff" element={<Tariff />} />
-          <Route path="/services" element={<ServicesPage />} />
-          <Route path="/faq" element={<FAQPage />} />
-          <Route path="/sri-city" element={<SriCity />} />
-          <Route path="/travel-guide" element={<TravelGuide />} />
-          <Route path="/book-reliable-cab-in-chennai" element={<BookReliableCab />} />
-          <Route path="/reliable-cab-booking-service" element={<ReliableCabService />} />
-          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-          <Route path="/cancellation-policy" element={<CancellationPolicy />} />
-          <Route path="/refund-policy" element={<RefundPolicy />} />
-          <Route path="/delivery-policy" element={<DeliveryPolicy />} />
-          <Route path="/terms-conditions" element={<TermsConditions />} />
-          <Route path="/best-practices" element={<BestPractices />} />
-          <Route path="/data-deletion" element={<DataDeletion />} />
-          <Route path="/hotel-comparison" element={<HotelComparison />} />
-          <Route path="/routes" element={<RoutesPage />} />
+          <Route path="/auth" element={<Suspense fallback={<PageLoader />}><Auth /></Suspense>} />
+          <Route path="/admin" element={<Suspense fallback={<PageLoader />}><Admin /></Suspense>} />
+          <Route path="/admin/settings" element={<Suspense fallback={<PageLoader />}><AdminSettings /></Suspense>} />
+          <Route path="/admin/reports" element={<Suspense fallback={<PageLoader />}><Reports /></Suspense>} />
+          <Route path="/about" element={<Suspense fallback={<PageLoader />}><About /></Suspense>} />
+          <Route path="/blog" element={<Suspense fallback={<PageLoader />}><Blog /></Suspense>} />
+          <Route path="/contact" element={<Suspense fallback={<PageLoader />}><Contact /></Suspense>} />
+          <Route path="/tariff" element={<Suspense fallback={<PageLoader />}><Tariff /></Suspense>} />
+          <Route path="/services" element={<Suspense fallback={<PageLoader />}><ServicesPage /></Suspense>} />
+          <Route path="/faq" element={<Suspense fallback={<PageLoader />}><FAQPage /></Suspense>} />
+          <Route path="/sri-city" element={<Suspense fallback={<PageLoader />}><SriCity /></Suspense>} />
+          <Route path="/travel-guide" element={<Suspense fallback={<PageLoader />}><TravelGuide /></Suspense>} />
+          <Route path="/book-reliable-cab-in-chennai" element={<Suspense fallback={<PageLoader />}><BookReliableCab /></Suspense>} />
+          <Route path="/reliable-cab-booking-service" element={<Suspense fallback={<PageLoader />}><ReliableCabService /></Suspense>} />
+          <Route path="/privacy-policy" element={<Suspense fallback={<PageLoader />}><PrivacyPolicy /></Suspense>} />
+          <Route path="/cancellation-policy" element={<Suspense fallback={<PageLoader />}><CancellationPolicy /></Suspense>} />
+          <Route path="/refund-policy" element={<Suspense fallback={<PageLoader />}><RefundPolicy /></Suspense>} />
+          <Route path="/delivery-policy" element={<Suspense fallback={<PageLoader />}><DeliveryPolicy /></Suspense>} />
+          <Route path="/terms-conditions" element={<Suspense fallback={<PageLoader />}><TermsConditions /></Suspense>} />
+          <Route path="/best-practices" element={<Suspense fallback={<PageLoader />}><BestPractices /></Suspense>} />
+          <Route path="/data-deletion" element={<Suspense fallback={<PageLoader />}><DataDeletion /></Suspense>} />
+          <Route path="/hotel-comparison" element={<Suspense fallback={<PageLoader />}><HotelComparison /></Suspense>} />
+          <Route path="/routes" element={<Suspense fallback={<PageLoader />}><RoutesPage /></Suspense>} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
+          <Route path="*" element={<Suspense fallback={<PageLoader />}><NotFound /></Suspense>} />
         </Routes>
       </BrowserRouter>
     </TooltipProvider>
