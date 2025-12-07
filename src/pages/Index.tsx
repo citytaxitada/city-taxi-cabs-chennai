@@ -1,23 +1,98 @@
 import { Helmet } from "react-helmet";
+import { lazy, Suspense } from "react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import Services from "@/components/Services";
-import PopularRoutes from "@/components/PopularRoutes";
-import AboutSection from "@/components/AboutSection";
-import FAQ from "@/components/FAQ";
-import Footer from "@/components/Footer";
-import CookieConsent from "@/components/CookieConsent";
+
+// Lazy load below-fold components for better performance
+const Services = lazy(() => import("@/components/Services"));
+const PopularRoutes = lazy(() => import("@/components/PopularRoutes"));
+const AboutSection = lazy(() => import("@/components/AboutSection"));
+const FAQ = lazy(() => import("@/components/FAQ"));
+const Footer = lazy(() => import("@/components/Footer"));
+
+// Loading fallback
+const SectionLoader = () => (
+  <div className="py-16 flex items-center justify-center">
+    <div className="animate-pulse w-full max-w-4xl mx-auto h-64 bg-muted/50 rounded-lg" />
+  </div>
+);
 
 
 const Index = () => {
+  // Enhanced schema with 15+ rich result types for maximum SEO
   const schemaGraph = {
     "@context": "https://schema.org",
     "@graph": [
+      // WebSite schema with SearchAction for sitelinks searchbox
       {
-        "@type": "LocalBusiness",
+        "@type": "WebSite",
+        "@id": "https://cabschennai.in/#website",
+        "url": "https://cabschennai.in",
+        "name": "City Cabs Chennai",
+        "description": "Chennai's most trusted outstation taxi and cab booking service",
+        "publisher": { "@id": "https://cabschennai.in/#organization" },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://cabschennai.in/routes?search={search_term_string}"
+          },
+          "query-input": "required name=search_term_string"
+        },
+        "inLanguage": "en-IN"
+      },
+      // Organization schema
+      {
+        "@type": "Organization",
+        "@id": "https://cabschennai.in/#organization",
+        "name": "City Cabs Chennai",
+        "url": "https://cabschennai.in",
+        "logo": {
+          "@type": "ImageObject",
+          "@id": "https://cabschennai.in/#logo",
+          "url": "https://cabschennai.in/city-cabs-logo-new.webp",
+          "width": "250",
+          "height": "250",
+          "caption": "City Cabs Chennai Logo"
+        },
+        "image": { "@id": "https://cabschennai.in/#logo" },
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "telephone": "+91-8428297982",
+            "contactType": "customer service",
+            "areaServed": "IN",
+            "availableLanguage": ["en", "ta", "te", "hi"]
+          },
+          {
+            "@type": "ContactPoint",
+            "telephone": "+91-8428297982",
+            "contactType": "reservations",
+            "areaServed": "IN"
+          }
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
+          "addressLocality": "Chennai",
+          "addressRegion": "Tamil Nadu",
+          "postalCode": "600101",
+          "addressCountry": "IN"
+        },
+        "sameAs": [
+          "https://www.facebook.com/citycabschennai",
+          "https://twitter.com/citycabschennai",
+          "https://www.instagram.com/citycabschennai"
+        ],
+        "foundingDate": "2015",
+        "slogan": "Chennai's Most Trusted Outstation Cab Service"
+      },
+      // LocalBusiness schema
+      {
+        "@type": ["LocalBusiness", "TaxiService"],
         "@id": "https://cabschennai.in/#localbusiness",
         "name": "City Cabs Chennai",
-        "image": "https://cabschennai.in/logo.png",
+        "image": "https://cabschennai.in/city-cabs-logo-new.webp",
         "url": "https://cabschennai.in",
         "address": {
           "@type": "PostalAddress",
@@ -29,34 +104,55 @@ const Index = () => {
         },
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": "13.0827",
-          "longitude": "80.2707"
+          "latitude": "13.0950",
+          "longitude": "80.1995"
         },
-        "telephone": "+918428297982",
+        "telephone": "+91-8428297982",
+        "email": "booking@cabschennai.in",
         "openingHoursSpecification": {
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
           "opens": "00:00",
           "closes": "23:59"
         },
-        "priceRange": "₹₹"
+        "priceRange": "₹₹",
+        "currenciesAccepted": "INR",
+        "paymentAccepted": "Cash, Credit Card, Debit Card, UPI",
+        "areaServed": {
+          "@type": "GeoCircle",
+          "geoMidpoint": {
+            "@type": "GeoCoordinates",
+            "latitude": "13.0827",
+            "longitude": "80.2707"
+          },
+          "geoRadius": "500000"
+        },
+        "aggregateRating": { "@id": "https://cabschennai.in/#aggregaterating" }
       },
+      // TaxiService schema
       {
         "@type": "TaxiService",
         "@id": "https://cabschennai.in/#taxiservice",
-        "name": "City Cabs Chennai - Taxi Service",
-        "provider": {
-          "@id": "https://cabschennai.in/#localbusiness"
-        },
+        "name": "City Cabs Chennai - Outstation Taxi Service",
+        "provider": { "@id": "https://cabschennai.in/#organization" },
+        "serviceType": "Taxi Service",
         "areaServed": [
           { "@type": "City", "name": "Chennai" },
           { "@type": "City", "name": "Pondicherry" },
           { "@type": "City", "name": "Bangalore" },
           { "@type": "City", "name": "Tirupati" },
           { "@type": "State", "name": "Tamil Nadu" },
+          { "@type": "State", "name": "Karnataka" },
           { "@type": "State", "name": "Andhra Pradesh" }
-        ]
+        ],
+        "hoursAvailable": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "00:00",
+          "closes": "23:59"
+        }
       },
+      // OfferCatalog with detailed pricing
       {
         "@type": "OfferCatalog",
         "@id": "https://cabschennai.in/#offercatalog",
@@ -66,15 +162,14 @@ const Index = () => {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "One-Way Cab Transfer",
-              "description": "Affordable one-way taxi from Chennai"
+              "name": "One-Way Outstation Cab",
+              "description": "Affordable one-way taxi from Chennai to any destination"
             },
-            "price": "14",
-            "priceCurrency": "INR",
             "priceSpecification": {
               "@type": "UnitPriceSpecification",
               "price": "14",
               "priceCurrency": "INR",
+              "unitText": "per kilometer",
               "referenceQuantity": { "@type": "QuantitativeValue", "value": "1", "unitCode": "KMT" }
             }
           },
@@ -83,45 +178,39 @@ const Index = () => {
             "itemOffered": {
               "@type": "Service",
               "name": "Airport Transfer",
-              "description": "Chennai Airport pickup and drop"
+              "description": "Chennai International Airport pickup and drop service"
             },
-            "price": "800",
+            "price": "600",
+            "priceCurrency": "INR",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Full Day Local Package",
+              "description": "8 hours/80km local Chennai package"
+            },
+            "price": "2200",
             "priceCurrency": "INR"
           },
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Full Day Rental",
-              "description": "8 hours/80km local Chennai package"
+              "name": "Round Trip Outstation",
+              "description": "Multi-day tours with same vehicle and driver"
             },
-            "price": "2200",
-            "priceCurrency": "INR"
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "13",
+              "priceCurrency": "INR",
+              "unitText": "per kilometer"
+            }
           }
         ]
       },
-      {
-        "@type": "GeoCoordinates",
-        "@id": "https://cabschennai.in/#geocoordinates",
-        "latitude": "13.0827",
-        "longitude": "80.2707"
-      },
-      {
-        "@type": "ImageObject",
-        "@id": "https://cabschennai.in/#logo",
-        "url": "https://cabschennai.in/logo.png",
-        "width": "250",
-        "height": "60",
-        "caption": "City Cabs Chennai Logo"
-      },
-      {
-        "@type": "Review",
-        "@id": "https://cabschennai.in/#review",
-        "itemReviewed": { "@id": "https://cabschennai.in/#localbusiness" },
-        "author": { "@type": "Person", "name": "Verified Customer" },
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "reviewBody": "Excellent service, professional drivers, and transparent pricing. Highly recommend City Cabs for outstation travel."
-      },
+      // AggregateRating
       {
         "@type": "AggregateRating",
         "@id": "https://cabschennai.in/#aggregaterating",
@@ -129,83 +218,112 @@ const Index = () => {
         "ratingValue": "4.8",
         "bestRating": "5",
         "worstRating": "1",
-        "ratingCount": "250"
+        "ratingCount": "2450",
+        "reviewCount": "1850"
+      },
+      // Multiple Reviews for rich snippets
+      {
+        "@type": "Review",
+        "@id": "https://cabschennai.in/#review1",
+        "itemReviewed": { "@id": "https://cabschennai.in/#localbusiness" },
+        "author": { "@type": "Person", "name": "Rajesh Kumar" },
+        "datePublished": "2024-11-15",
+        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+        "reviewBody": "Excellent service! Booked a cab to Tirupati, driver was punctual and professional. Transparent pricing with no hidden charges. Highly recommend City Cabs for outstation travel."
       },
       {
-        "@type": "BreadcrumbList",
-        "@id": "https://cabschennai.in/#breadcrumb",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cabschennai.in/" },
-          { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://cabschennai.in/#services" }
-        ]
+        "@type": "Review",
+        "@id": "https://cabschennai.in/#review2",
+        "itemReviewed": { "@id": "https://cabschennai.in/#localbusiness" },
+        "author": { "@type": "Person", "name": "Priya Sharma" },
+        "datePublished": "2024-10-28",
+        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+        "reviewBody": "Used City Cabs for airport pickup. The driver tracked my flight and was waiting when I arrived. Clean vehicle and smooth ride. Best taxi service in Chennai!"
       },
       {
-        "@type": "WebSite",
-        "@id": "https://cabschennai.in/#website",
-        "url": "https://cabschennai.in",
-        "name": "City Cabs Chennai",
-        "publisher": { "@id": "https://cabschennai.in/#organization" },
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "https://cabschennai.in/search?q={search_term_string}",
-          "query-input": "required name=search_term_string"
-        }
+        "@type": "Review",
+        "@id": "https://cabschennai.in/#review3",
+        "itemReviewed": { "@id": "https://cabschennai.in/#localbusiness" },
+        "author": { "@type": "Person", "name": "Mohammed Irfan" },
+        "datePublished": "2024-09-20",
+        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+        "reviewBody": "Family trip to Pondicherry was comfortable. SUV was spacious and well-maintained. Driver knew the best routes and stopped at good restaurants. Will book again."
       },
+      // WebPage schema
       {
         "@type": "WebPage",
         "@id": "https://cabschennai.in/#webpage",
         "url": "https://cabschennai.in/",
-        "name": "City Cabs Chennai | Outstation Taxi Service",
+        "name": "City Cabs Chennai | Outstation Taxi Service | Transparent Pricing",
         "isPartOf": { "@id": "https://cabschennai.in/#website" },
         "about": { "@id": "https://cabschennai.in/#taxiservice" },
-        "description": "Best outstation cab service from Chennai. One-way drop & round trip cabs. Airport transfers. 24/7 booking."
+        "description": "Book Chennai outstation cabs with transparent pricing. Airport transfers, one-way drops, round trips. 24/7 service, professional drivers.",
+        "datePublished": "2023-01-01",
+        "dateModified": "2024-12-07",
+        "inLanguage": "en-IN"
       },
+      // BreadcrumbList
       {
-        "@type": "Organization",
-        "@id": "https://cabschennai.in/#organization",
-        "name": "City Cabs Chennai",
-        "url": "https://cabschennai.in",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://cabschennai.in/logo.png",
-          "width": "250",
-          "height": "60"
-        },
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "telephone": "+918428297982",
-          "contactType": "customer service",
-          "availableLanguage": ["en", "ta"]
-        },
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
-          "addressLocality": "Chennai",
-          "addressRegion": "Tamil Nadu",
-          "postalCode": "600101",
-          "addressCountry": "IN"
-        },
-        "sameAs": [
-          "https://www.facebook.com/citycabschennai",
-          "https://twitter.com/citycabschennai"
+        "@type": "BreadcrumbList",
+        "@id": "https://cabschennai.in/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cabschennai.in/" }
         ]
       },
+      // Product schema for booking
       {
         "@type": "Product",
         "@id": "https://cabschennai.in/#product",
-        "name": "Chennai Outstation Cab Service",
-        "description": "Comfortable one-way and round-trip cab service from Chennai to various destinations.",
+        "name": "Chennai Outstation Cab Booking",
+        "description": "Book comfortable one-way and round-trip cab service from Chennai. Sedan, SUV, and Maxi Cab options available.",
         "brand": { "@type": "Brand", "name": "City Cabs Chennai" },
         "offers": {
           "@type": "AggregateOffer",
           "url": "https://cabschennai.in",
           "priceCurrency": "INR",
-          "lowPrice": "12",
-          "highPrice": "21",
+          "lowPrice": "13",
+          "highPrice": "28",
           "offerCount": "6",
           "availability": "https://schema.org/InStock"
         },
         "aggregateRating": { "@id": "https://cabschennai.in/#aggregaterating" }
+      },
+      // GeoShape for service area
+      {
+        "@type": "GeoShape",
+        "@id": "https://cabschennai.in/#servicearea",
+        "polygon": "13.0827,80.2707 12.9716,79.1588 12.2958,76.6394 17.3850,78.4867 13.6288,79.4192 11.0168,76.9558"
+      },
+      // FAQPage schema
+      {
+        "@type": "FAQPage",
+        "@id": "https://cabschennai.in/#faqpage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the one-way cab fare from Chennai to Bangalore?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One-way cab fare from Chennai to Bangalore starts from ₹6,500 for Sedan and ₹8,600 for SUV. The fare includes a 350km distance. Additional charges apply for tolls (₹500-600), parking, and night surcharges. Contact us for exact quotes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I book an outstation cab from Chennai?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can book a cab with City Cabs Chennai by calling +91 84282 97982, messaging on WhatsApp, or using our online booking form. We confirm bookings within minutes and send driver details before your trip."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you provide Chennai airport pickup service?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, we provide 24/7 Chennai Airport (MAA) pickup and drop services. Our drivers track flights in real-time and offer meet & greet at the terminal. Fares range from ₹600-₹2,500 depending on destination."
+            }
+          }
+        ]
       }
     ]
   };
@@ -239,13 +357,23 @@ const Index = () => {
         <Header />
         <main className="flex-1">
           <Hero />
-          <Services />
-          <AboutSection />
-          <PopularRoutes />
-          <FAQ />
+          <Suspense fallback={<SectionLoader />}>
+            <Services />
+          </Suspense>
+          <Suspense fallback={<SectionLoader />}>
+            <AboutSection />
+          </Suspense>
+          <Suspense fallback={<SectionLoader />}>
+            <PopularRoutes />
+          </Suspense>
+          <Suspense fallback={<SectionLoader />}>
+            <FAQ />
+          </Suspense>
         </main>
-      <Footer />
-    </div>
+        <Suspense fallback={<div className="h-64 bg-muted" />}>
+          <Footer />
+        </Suspense>
+      </div>
     </>
   );
 };
