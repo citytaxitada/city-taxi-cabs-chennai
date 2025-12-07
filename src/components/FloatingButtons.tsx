@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { ArrowUp, Phone } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowUp, ArrowDown, Phone } from "lucide-react";
 
 const PRIORITY_LANGUAGES = [
   { code: 'ta', name: 'Tamil', native: 'தமிழ்' },
@@ -41,18 +40,38 @@ const MORE_LANGUAGES = [
 const ALL_LANGUAGES = [...PRIORITY_LANGUAGES, ...MORE_LANGUAGES];
 
 const FloatingButtons = () => {
-  const [showBackToTop, setShowBackToTop] = useState(false);
+  const [isAtTop, setIsAtTop] = useState(true);
+  const [isAtBottom, setIsAtBottom] = useState(false);
+  const [showScrollButton, setShowScrollButton] = useState(false);
   const [showLanguageDropdown, setShowLanguageDropdown] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
-      setShowBackToTop(window.scrollY > 300);
+      const scrollY = window.scrollY;
+      const windowHeight = window.innerHeight;
+      const documentHeight = document.documentElement.scrollHeight;
+      
+      // Show button after scrolling 100px
+      setShowScrollButton(scrollY > 100 || documentHeight > windowHeight + 200);
+      
+      // Check if at top (within 100px)
+      setIsAtTop(scrollY < 100);
+      
+      // Check if at bottom (within 100px of bottom)
+      setIsAtBottom(scrollY + windowHeight >= documentHeight - 100);
     };
 
+    // Initial check
+    handleScroll();
+    
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("resize", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
   }, []);
 
   // Close dropdown when clicking outside
@@ -111,6 +130,10 @@ const FloatingButtons = () => {
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const scrollToBottom = () => {
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
   };
 
   const translatePage = (langCode: string) => {
@@ -278,16 +301,45 @@ const FloatingButtons = () => {
         </div>
       </a>
 
-      {/* Back to Top Button */}
-      {showBackToTop && (
-        <Button
-          onClick={scrollToTop}
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 w-14 h-14 rounded-full bg-transparent border-2 border-secondary shadow-lg hover:scale-110 hover:bg-secondary/10 transition-all animate-fade-in p-0"
-          variant="ghost"
-          aria-label="Scroll back to top of page"
+      {/* Smart Dual-Arrow Scroll Button */}
+      {showScrollButton && (
+        <div 
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 flex flex-col rounded-full overflow-hidden shadow-lg animate-fade-in"
+          style={{ background: 'linear-gradient(135deg, #4285F4, #EA4335)', padding: '2px' }}
         >
-          <ArrowUp className="h-6 w-6 text-secondary" aria-hidden="true" />
-        </Button>
+          <div className="flex flex-col bg-background rounded-full overflow-hidden">
+            {/* Up Arrow */}
+            <button
+              onClick={scrollToTop}
+              disabled={isAtTop}
+              className={`p-2.5 transition-all duration-200 ${
+                isAtTop 
+                  ? 'opacity-30 cursor-not-allowed' 
+                  : 'hover:bg-secondary/20 cursor-pointer'
+              }`}
+              aria-label="Scroll to top"
+            >
+              <ArrowUp className={`h-5 w-5 ${isAtTop ? 'text-muted-foreground' : 'text-secondary'}`} />
+            </button>
+            
+            {/* Divider */}
+            <div className="h-px bg-border mx-1" />
+            
+            {/* Down Arrow */}
+            <button
+              onClick={scrollToBottom}
+              disabled={isAtBottom}
+              className={`p-2.5 transition-all duration-200 ${
+                isAtBottom 
+                  ? 'opacity-30 cursor-not-allowed' 
+                  : 'hover:bg-secondary/20 cursor-pointer'
+              }`}
+              aria-label="Scroll to bottom"
+            >
+              <ArrowDown className={`h-5 w-5 ${isAtBottom ? 'text-muted-foreground' : 'text-secondary'}`} />
+            </button>
+          </div>
+        </div>
       )}
     </>
   );
