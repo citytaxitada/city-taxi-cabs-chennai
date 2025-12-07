@@ -303,37 +303,40 @@ const FloatingButtons = () => {
         <Phone className="h-5 w-5 text-primary" />
       </a>
 
-      {/* Section-wise Scroll Button - Transparent with Chevrons */}
+      {/* Center-Bottom Section Scroll Button - Transparent Dual Arrow */}
       {showScrollButton && (
         <div 
-          className="fixed bottom-6 right-4 z-40 w-12 rounded-full bg-white/10 backdrop-blur-sm flex flex-col items-center py-1 shadow-lg transition-all"
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 w-14 h-14 rounded-full flex flex-col items-center justify-center overflow-hidden transition-all"
           style={{
-            border: '2px solid transparent',
-            backgroundImage: 'linear-gradient(rgba(255,255,255,0.1), rgba(255,255,255,0.1)), linear-gradient(135deg, #4285F4, #EA4335)',
-            backgroundOrigin: 'border-box',
-            backgroundClip: 'padding-box, border-box'
+            background: 'transparent',
+            border: '1.5px solid rgba(255,255,255,0.25)'
           }}
         >
+          {/* UP Arrow - Top Half */}
           <button
             onClick={() => scrollToSection('up')}
             disabled={isAtTop}
-            className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${
-              isAtTop ? 'opacity-30 cursor-not-allowed' : 'hover:bg-white/20 active:scale-95'
+            className={`w-full h-1/2 flex items-center justify-center transition-all ${
+              isAtTop ? 'opacity-25 cursor-not-allowed' : 'hover:bg-white/10 active:scale-95'
             }`}
             aria-label="Previous section"
           >
-            <ChevronUp className="w-5 h-5 text-white" strokeWidth={2.5} />
+            <ChevronUp className="w-4 h-4 text-white/60" strokeWidth={1.5} />
           </button>
-          <div className="w-6 h-px bg-white/30" />
+          
+          {/* Thin Divider Line */}
+          <div className="w-8 h-px bg-white/20" />
+          
+          {/* DOWN Arrow - Bottom Half */}
           <button
             onClick={() => scrollToSection('down')}
             disabled={isAtBottom}
-            className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${
-              isAtBottom ? 'opacity-30 cursor-not-allowed' : 'hover:bg-white/20 active:scale-95'
+            className={`w-full h-1/2 flex items-center justify-center transition-all ${
+              isAtBottom ? 'opacity-25 cursor-not-allowed' : 'hover:bg-white/10 active:scale-95'
             }`}
             aria-label="Next section"
           >
-            <ChevronDown className="w-5 h-5 text-white" strokeWidth={2.5} />
+            <ChevronDown className="w-4 h-4 text-white/60" strokeWidth={1.5} />
           </button>
         </div>
       )}
