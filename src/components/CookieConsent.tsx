@@ -26,18 +26,36 @@ const CookieConsent = () => {
   if (!showConsent) return null;
 
   return (
-    <Card className="fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:max-w-md z-[100] p-4 shadow-2xl border-2 animate-slide-up">
+    <aside 
+      className="fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:max-w-md z-[100] p-4 shadow-2xl border-2 animate-slide-up bg-background rounded-lg"
+      role="dialog"
+      aria-labelledby="cookie-consent-title"
+      aria-describedby="cookie-consent-description"
+    >
       <div className="flex items-start gap-3">
         <div className="flex-1">
-          <h3 className="font-semibold text-sm mb-2">🍪 Cookie Consent</h3>
-          <p className="text-xs text-muted-foreground mb-4">
+          <h2 id="cookie-consent-title" className="font-semibold text-sm mb-2">
+            <span aria-hidden="true">🍪</span> Cookie Consent
+          </h2>
+          <p id="cookie-consent-description" className="text-xs text-muted-foreground mb-4">
             We use cookies to enhance your browsing experience, serve personalized content, and analyze our traffic. By clicking "Accept", you consent to our use of cookies.
           </p>
           <div className="flex gap-2">
-            <Button onClick={handleAccept} size="sm" className="text-xs">
+            <Button 
+              onClick={handleAccept} 
+              size="sm" 
+              className="text-xs min-h-[44px] min-w-[44px] px-4 focus:ring-2 focus:ring-primary focus:ring-offset-2"
+              aria-label="Accept cookies"
+            >
               Accept
             </Button>
-            <Button onClick={handleDeny} variant="outline" size="sm" className="text-xs">
+            <Button 
+              onClick={handleDeny} 
+              variant="outline" 
+              size="sm" 
+              className="text-xs min-h-[44px] min-w-[44px] px-4 focus:ring-2 focus:ring-primary focus:ring-offset-2"
+              aria-label="Deny cookies"
+            >
               Deny
             </Button>
           </div>
@@ -46,13 +64,13 @@ const CookieConsent = () => {
           variant="ghost"
           size="icon"
           onClick={handleDeny}
-          className="h-6 w-6 p-0"
-          aria-label="Close cookie consent"
+          className="h-10 w-10 p-0 min-h-[44px] min-w-[44px] focus:ring-2 focus:ring-primary focus:ring-offset-2"
+          aria-label="Close cookie consent dialog"
         >
-          <X className="h-4 w-4" />
+          <X className="h-4 w-4" aria-hidden="true" />
         </Button>
       </div>
-    </Card>
+    </aside>
   );
 };
 

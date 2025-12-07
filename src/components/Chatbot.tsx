@@ -411,28 +411,32 @@ const Chatbot = () => {
             </div>
             
             {/* Quick Actions */}
-            <div className="mt-3 flex flex-wrap gap-2">
+            <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Quick question buttons">
               <button
                 onClick={() => setMessage("What are your rates?")}
-                className="text-xs px-2 py-1 bg-muted hover:bg-muted/80 rounded-full text-muted-foreground transition-colors"
+                className="text-xs px-3 py-2 min-h-[44px] min-w-[44px] bg-muted hover:bg-muted/80 rounded-full text-muted-foreground transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+                aria-label="Ask about cab rates"
               >
                 Rates
               </button>
               <button
                 onClick={() => setMessage("How do I book a cab?")}
-                className="text-xs px-2 py-1 bg-muted hover:bg-muted/80 rounded-full text-muted-foreground transition-colors"
+                className="text-xs px-3 py-2 min-h-[44px] min-w-[44px] bg-muted hover:bg-muted/80 rounded-full text-muted-foreground transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+                aria-label="Ask how to book a cab"
               >
                 Book a cab
               </button>
               <button
                 onClick={() => setMessage("Chennai to Pondicherry fare")}
-                className="text-xs px-2 py-1 bg-muted hover:bg-muted/80 rounded-full text-muted-foreground transition-colors"
+                className="text-xs px-3 py-2 min-h-[44px] min-w-[44px] bg-muted hover:bg-muted/80 rounded-full text-muted-foreground transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+                aria-label="Ask about route fares"
               >
                 Routes
               </button>
               <button
                 onClick={() => setMessage("Airport pickup services")}
-                className="text-xs px-2 py-1 bg-muted hover:bg-muted/80 rounded-full text-muted-foreground transition-colors"
+                className="text-xs px-3 py-2 min-h-[44px] min-w-[44px] bg-muted hover:bg-muted/80 rounded-full text-muted-foreground transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+                aria-label="Ask about airport services"
               >
                 Airport
               </button>
@@ -441,11 +445,12 @@ const Chatbot = () => {
             {/* Voice Status */}
             {voiceEnabled && (
               <div className="mt-2 text-xs text-center text-muted-foreground">
-                🔊 Voice responses enabled
+                <span aria-hidden="true">🔊</span> Voice responses enabled
                 {isSpeaking && (
                   <button 
                     onClick={stopSpeaking}
-                    className="ml-2 text-primary hover:underline"
+                    className="ml-2 text-primary hover:underline min-h-[44px] px-2 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+                    aria-label="Stop voice output"
                   >
                     Stop speaking
                   </button>

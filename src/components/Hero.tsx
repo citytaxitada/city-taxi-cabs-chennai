@@ -343,11 +343,11 @@ const Hero = () => {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
             <div className="space-y-2">
               <Label htmlFor="adults" className="flex items-center gap-1 text-sm">
-                <Users className="h-3 w-3" />
+                <Users className="h-3 w-3" aria-hidden="true" />
                 Adults
               </Label>
               <Select value={adults} onValueChange={setAdults}>
-                <SelectTrigger>
+                <SelectTrigger aria-label="Select number of adults" className="min-h-[44px] focus:ring-2 focus:ring-primary">
                   <SelectValue placeholder="0" />
                 </SelectTrigger>
                 <SelectContent>
@@ -360,11 +360,11 @@ const Hero = () => {
             
             <div className="space-y-2">
               <Label htmlFor="kids" className="flex items-center gap-1 text-sm">
-                <Baby className="h-3 w-3" />
+                <Baby className="h-3 w-3" aria-hidden="true" />
                 Kids
               </Label>
               <Select value={kids} onValueChange={setKids}>
-                <SelectTrigger>
+                <SelectTrigger aria-label="Select number of kids" className="min-h-[44px] focus:ring-2 focus:ring-primary">
                   <SelectValue placeholder="0" />
                 </SelectTrigger>
                 <SelectContent>
@@ -377,11 +377,11 @@ const Hero = () => {
             
             <div className="space-y-2">
               <Label htmlFor="bags23" className="flex items-center gap-1 text-sm">
-                <Luggage className="h-3 w-3" />
+                <Luggage className="h-3 w-3" aria-hidden="true" />
                 23kg Bags
               </Label>
               <Select value={bags23kg} onValueChange={setBags23kg}>
-                <SelectTrigger>
+                <SelectTrigger aria-label="Select number of 23kg bags" className="min-h-[44px] focus:ring-2 focus:ring-primary">
                   <SelectValue placeholder="0" />
                 </SelectTrigger>
                 <SelectContent>
@@ -394,11 +394,11 @@ const Hero = () => {
             
             <div className="space-y-2">
               <Label htmlFor="bags15" className="flex items-center gap-1 text-sm">
-                <Luggage className="h-3 w-3" />
+                <Luggage className="h-3 w-3" aria-hidden="true" />
                 15kg Bags
               </Label>
               <Select value={bags15kg} onValueChange={setBags15kg}>
-                <SelectTrigger>
+                <SelectTrigger aria-label="Select number of 15kg bags" className="min-h-[44px] focus:ring-2 focus:ring-primary">
                   <SelectValue placeholder="0" />
                 </SelectTrigger>
                 <SelectContent>
