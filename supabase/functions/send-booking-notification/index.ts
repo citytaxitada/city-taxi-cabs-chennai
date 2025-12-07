@@ -28,6 +28,8 @@ interface BookingData {
   special_notes: string;
   pickup_locations: any[];
   dropoff_locations: any[];
+  created_at: string;
+  email_sent_at: string | null;
   vehicles: {
     name: string;
     vehicle_type: string;
@@ -165,13 +167,38 @@ serve(async (req) => {
     }
 
     const bookingData = booking as unknown as BookingData;
-    
-    // Log for debugging
-    console.log("Booking data:", {
-      reference: bookingData.booking_reference,
-      total_fare: bookingData.total_fare,
-      base_fare: bookingData.base_fare
-    });
+
+    // SECURITY: Prevent abuse by checking booking age and notification status
+    const createdAt = new Date(bookingData.created_at);
+    const now = new Date();
+    const bookingAgeMinutes = (now.getTime() - createdAt.getTime()) / (1000 * 60);
+    const maxAgeMinutes = 10; // Only allow notifications for bookings created within 10 minutes
+
+    // Check if notification was already sent
+    if (booking.email_sent_at) {
+      console.log("Notification already sent for booking:", bookingId);
+      return new Response(
+        JSON.stringify({ 
+          success: false, 
+          error: "Notification already sent for this booking" 
+        }),
+        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    // Check booking age to prevent abuse on old bookings
+    if (bookingAgeMinutes > maxAgeMinutes) {
+      console.warn("Rejected notification request for old booking:", bookingId, "Age:", bookingAgeMinutes, "minutes");
+      return new Response(
+        JSON.stringify({ 
+          success: false, 
+          error: "Notification window expired" 
+        }),
+        { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    console.log("Processing notification for booking:", bookingData.booking_reference);
 
     // Initialize Resend
     const resendApiKey = Deno.env.get("RESEND_API_KEY");
