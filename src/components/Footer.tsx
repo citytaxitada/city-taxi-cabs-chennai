@@ -50,19 +50,19 @@ const Footer = () => {
               Chennai's most trusted outstation cab service provider. Safe, comfortable, and affordable rides across Tamil Nadu.
             </p>
             <nav className="flex gap-2" aria-label="Social media links">
-              <a href="https://www.facebook.com/www.citytaxi.co.in/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 min-w-[44px] min-h-[44px] rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" aria-label="Follow us on Facebook">
+              <a href="https://www.facebook.com/profile.php?id=61584287678172" target="_blank" rel="noopener noreferrer" className="w-10 h-10 min-w-[44px] min-h-[44px] rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" aria-label="Follow us on Facebook">
                 <Facebook className="h-4 w-4 text-primary" aria-hidden="true" />
               </a>
               <a href="https://x.com/AirportTaxi_Cab?mx=2" target="_blank" rel="noopener noreferrer" className="w-10 h-10 min-w-[44px] min-h-[44px] rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" aria-label="Follow us on Twitter">
                 <Twitter className="h-4 w-4 text-primary" aria-hidden="true" />
               </a>
-              <a href="https://www.instagram.com/city_taxi_chennai/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 min-w-[44px] min-h-[44px] rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" aria-label="Follow us on Instagram">
+              <a href="https://www.instagram.com/citycabsoutstation/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 min-w-[44px] min-h-[44px] rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" aria-label="Follow us on Instagram">
                 <Instagram className="h-4 w-4 text-primary" aria-hidden="true" />
               </a>
               <a href="https://www.linkedin.com/in/city-taxi-461053227/?originalSubdomain=in" target="_blank" rel="noopener noreferrer" className="w-10 h-10 min-w-[44px] min-h-[44px] rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" aria-label="Follow us on LinkedIn">
                 <Linkedin className="h-4 w-4 text-primary" aria-hidden="true" />
               </a>
-              <a href="https://www.youtube.com/watch?v=KdbiEkFErcQ" target="_blank" rel="noopener noreferrer" className="w-10 h-10 min-w-[44px] min-h-[44px] rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" aria-label="Watch us on YouTube">
+              <a href="https://www.youtube.com/@taxitrends" target="_blank" rel="noopener noreferrer" className="w-10 h-10 min-w-[44px] min-h-[44px] rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" aria-label="Watch us on YouTube">
                 <Youtube className="h-4 w-4 text-primary" aria-hidden="true" />
               </a>
             </nav>
