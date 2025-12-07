@@ -1,5 +1,6 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
+// Expanded FAQs for AEO/Voice Search Optimization (20+ questions)
 const faqs = [
   {
     question: "How do I book an outstation cab from Chennai?",
@@ -7,7 +8,7 @@ const faqs = [
   },
   {
     question: "What is the one-way cab fare from Chennai to Bangalore?",
-    answer: "One-way cab fare from Chennai to Bangalore starts from ₹4,200 for a sedan and ₹6,000 for an SUV. The fare includes distance charges of approximately 350km. Additional charges apply for tolls (₹500-600), parking, and night surcharges if applicable. For accurate quotes based on your specific pickup and drop location, contact us with your travel details."
+    answer: "One-way cab fare from Chennai to Bangalore starts from ₹6,500 for a sedan and ₹8,600 for an SUV. The fare includes distance charges of approximately 350km. Additional charges apply for tolls (₹500-600), parking, and night surcharges if applicable. For accurate quotes based on your specific pickup and drop location, contact us with your travel details."
   },
   {
     question: "Do you provide airport pickup services in Chennai?",
@@ -43,11 +44,43 @@ const faqs = [
   },
   {
     question: "Is there a minimum kilometer charge for one-way drop trips?",
-    answer: "Yes, for one-way drop trips, minimum kilometer charges of 140km apply for certain routes to cover the return fuel costs for the driver. This ensures sustainable pricing while offering you the convenience of one-way service. The minimum charge varies based on your specific destination and route. Contact our team with your travel details for an accurate quote and transparent pricing."
+    answer: "Yes, for one-way drop trips, minimum kilometer charges of 130km apply for certain routes to cover the return fuel costs for the driver. This ensures sustainable pricing while offering you the convenience of one-way service. The minimum charge varies based on your specific destination and route. Contact our team with your travel details for an accurate quote and transparent pricing."
   },
   {
     question: "Can I book a cab for multiple days or outstation tour packages?",
     answer: "Absolutely! We offer flexible multi-day tour packages for family vacations, honeymoon trips, corporate travel, and group tours. Our customizable packages cover popular destinations like Ooty-Coonoor-Mysore circuit, Kodaikanal tour, Rameshwaram-Madurai temple circuit, Pondicherry-Mahabalipuram coastal tour, and Kerala backwaters exploration. Packages include vehicle, driver, fuel, and driver accommodation. Contact us with your itinerary and we'll create a personalized package for you."
+  },
+  {
+    question: "How much does a cab from Chennai to Pondicherry cost?",
+    answer: "Chennai to Pondicherry cab fare ranges from ₹3,000-₹3,500 for Sedan, ₹4,500-₹4,800 for SUV, and ₹11,600-₹12,000 for Maxi Cab. The journey covers 150km and takes approximately 3 hours via ECR or OMR route. We recommend the scenic East Coast Road for beautiful views."
+  },
+  {
+    question: "What is the best cab service in Chennai for outstation travel?",
+    answer: "City Cabs Chennai is rated 4.8/5 by over 2,450 customers for outstation travel. We're known for transparent pricing, verified professional drivers, well-maintained vehicles, and 24/7 customer support. Our fleet includes Sedans, SUVs, and Maxi Cabs to suit all group sizes and budgets."
+  },
+  {
+    question: "Do you offer cab service for corporate travel and events?",
+    answer: "Yes, we provide dedicated corporate travel solutions including employee transportation, airport transfers for business travelers, conference shuttles, and event transportation. We offer monthly billing, GST invoices, and priority booking for corporate clients. Contact us for customized corporate packages."
+  },
+  {
+    question: "Is it safe to book a cab late at night from Chennai?",
+    answer: "Yes, City Cabs operates 24/7 with safety as our priority. All our night trips feature GPS-tracked vehicles, verified drivers with emergency contact numbers, and real-time trip sharing option. Our drivers are experienced in night driving and familiar with all routes. A night surcharge of 10-20% applies for trips between 10 PM and 6 AM."
+  },
+  {
+    question: "Can I book a cab for wedding or special occasions?",
+    answer: "Yes, we offer premium decorated vehicles for weddings, engagements, and special occasions. Our wedding car fleet includes decorated Innova Crysta, Toyota Fortuner, and luxury sedans. We also provide chauffeur service with uniformed drivers. Book at least 2 weeks in advance for wedding vehicle arrangements."
+  },
+  {
+    question: "Do you provide child seats or infant carriers in cabs?",
+    answer: "Yes, child safety seats and infant carriers are available on request at no extra charge. Please mention your requirement while booking so we can arrange the appropriate safety seat. Our drivers are trained to properly install and secure child seats for safe travel."
+  },
+  {
+    question: "What if my flight is delayed for airport pickup?",
+    answer: "We track all flights in real-time, so our drivers adjust their arrival time based on your actual flight landing. There's no extra charge for flight delays. For delays beyond 1 hour after landing, minimal waiting charges may apply. Our 24/7 support team coordinates with you throughout."
+  },
+  {
+    question: "Can I change my booking date or destination after confirmation?",
+    answer: "Yes, changes are free up to 24 hours before your scheduled pickup. For changes within 24 hours, a nominal modification fee may apply depending on vehicle availability. Contact our support team at +91 84282 97982 to make any changes to your booking."
   }
 ];
 
@@ -58,7 +91,7 @@ const FAQ = () => {
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">Frequently Asked Questions</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Find answers to common questions about our cab booking services
+            Find answers to common questions about our Chennai cab booking services
           </p>
         </div>
 
@@ -78,7 +111,7 @@ const FAQ = () => {
         </div>
       </div>
 
-      {/* JSON-LD Schema */}
+      {/* JSON-LD Schema for FAQPage */}
       <script type="application/ld+json">
         {JSON.stringify({
           "@context": "https://schema.org",
