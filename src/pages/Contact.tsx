@@ -438,6 +438,8 @@ export default function Contact() {
                   height="100%"
                   style={{ border: 0 }}
                   loading="lazy"
+                  // @ts-ignore - fetchpriority is valid HTML attribute
+                  fetchpriority="low"
                   title="City Cabs Chennai Office - Anna Nagar West Extension Map"
                   allowFullScreen
                   referrerPolicy="no-referrer-when-downgrade"
