@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/components/ui/use-toast";
+import { useAssistantState } from "@/hooks/useAssistantState";
 import cityCabsLogo from "@/assets/city-cabs-outstation-logo.png";
 
 interface Message {
@@ -40,10 +41,11 @@ declare global {
 }
 
 const Chatbot = () => {
-  const [isOpen, setIsOpen] = useState(false);
+  const { activeAssistant, openChatbot, closeAll } = useAssistantState();
+  const isOpen = activeAssistant === "chatbot";
   const [message, setMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [voiceEnabled, setVoiceEnabled] = useState(true); // Voice enabled by default
+  const [voiceEnabled, setVoiceEnabled] = useState(true);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isListening, setIsListening] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
@@ -284,7 +286,7 @@ const Chatbot = () => {
       {/* Chat Toggle Button */}
       {!isOpen && (
         <Button
-          onClick={() => setIsOpen(true)}
+          onClick={openChatbot}
           className="fixed bottom-6 right-4 md:right-6 z-50 w-12 h-12 rounded-full shadow-lg bg-gradient-to-r from-primary to-secondary hover:opacity-90 transition-all hover:scale-110"
           size="icon"
           aria-label="Open chat assistant"
@@ -331,7 +333,7 @@ const Chatbot = () => {
                   size="icon"
                   onClick={() => {
                     stopSpeaking();
-                    setIsOpen(false);
+                    closeAll();
                   }}
                   className="text-white hover:bg-white/20 h-8 w-8"
                   aria-label="Close chat"
