@@ -75,7 +75,7 @@ export const TimePicker = ({ value, onChange, placeholder = "Select time", class
           className={cn(
             "w-full justify-start text-left font-normal pl-10 relative",
             "focus:ring-2 focus:ring-primary focus:border-primary",
-            "hover:border-primary/50 transition-colors",
+            "hover:border-primary transition-colors",
             !value && "text-muted-foreground",
             className
           )}
