@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/components/ui/use-toast";
+import cityCabsLogo from "@/assets/city-cabs-logo-optimized.webp";
 
 interface Message {
   role: "user" | "bot";
@@ -298,7 +299,11 @@ const Chatbot = () => {
           <CardHeader className="bg-gradient-to-r from-primary to-secondary text-white rounded-t-lg py-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
+                <img 
+                  src={cityCabsLogo} 
+                  alt="City Cabs" 
+                  className="w-8 h-8 rounded-full object-contain bg-white p-0.5"
+                />
                 <CardTitle className="text-lg">City Cabs Assistant</CardTitle>
               </div>
               <div className="flex items-center gap-1">
