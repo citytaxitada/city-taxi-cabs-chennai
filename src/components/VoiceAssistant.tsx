@@ -319,7 +319,7 @@ const VoiceAssistant = () => {
 
       {/* Voice Assistant Modal */}
       {isOpen && (
-        <Card className="fixed bottom-6 right-4 md:right-6 z-50 w-[320px] md:w-[360px] shadow-2xl animate-scale-in border-border overflow-hidden">
+        <Card className="fixed bottom-24 right-4 md:right-6 z-[60] w-[320px] md:w-[360px] shadow-2xl animate-scale-in border-border overflow-hidden">
           <CardHeader className="py-3 bg-gradient-to-r from-[#4285F4] to-[#EA4335]">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
