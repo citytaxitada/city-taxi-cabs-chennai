@@ -201,7 +201,7 @@ const Hero = () => {
                     setTimeout(() => setShowItineraryPopup(false), 10000);
                   }
                 }}>
-                  <SelectTrigger className="w-full focus:ring-2 focus:ring-primary focus:border-primary hover:border-primary transition-colors" aria-label="Select service type">
+                  <SelectTrigger className="w-full focus:ring-2 focus:ring-primary focus:border-primary hover:bg-primary/10 transition-colors" aria-label="Select service type">
                     <SelectValue placeholder="Choose your service" />
                   </SelectTrigger>
               <SelectContent>
@@ -282,7 +282,7 @@ const Hero = () => {
                 <Input
                   id="date"
                   type="date"
-                  className="pl-10 focus:ring-2 focus:ring-primary focus:border-primary hover:border-primary transition-colors"
+                  className="pl-10 focus:ring-2 focus:ring-primary focus:border-primary hover:bg-primary/10 transition-colors"
                   value={pickupDate}
                   onChange={(e) => setPickupDate(e.target.value)}
                   min={new Date().toISOString().split('T')[0]}
@@ -310,7 +310,7 @@ const Hero = () => {
                     <Input
                       id="endDate"
                       type="date"
-                      className="pl-10 focus:ring-2 focus:ring-primary focus:border-primary hover:border-primary transition-colors"
+                      className="pl-10 focus:ring-2 focus:ring-primary focus:border-primary hover:bg-primary/10 transition-colors"
                       value={endDate}
                       onChange={(e) => {
                         setEndDate(e.target.value);
@@ -351,7 +351,7 @@ const Hero = () => {
                 Adults
               </Label>
               <Select value={adults} onValueChange={setAdults}>
-                <SelectTrigger aria-label="Select number of adults" className="min-h-[44px] focus:ring-2 focus:ring-primary focus:border-primary hover:border-primary transition-colors">
+                <SelectTrigger aria-label="Select number of adults" className="min-h-[44px] focus:ring-2 focus:ring-primary focus:border-primary hover:bg-primary/10 transition-colors">
                   <SelectValue placeholder="0" />
                 </SelectTrigger>
                 <SelectContent>
@@ -368,7 +368,7 @@ const Hero = () => {
                 Kids
               </Label>
               <Select value={kids} onValueChange={setKids}>
-                <SelectTrigger aria-label="Select number of kids" className="min-h-[44px] focus:ring-2 focus:ring-primary focus:border-primary hover:border-primary transition-colors">
+                <SelectTrigger aria-label="Select number of kids" className="min-h-[44px] focus:ring-2 focus:ring-primary focus:border-primary hover:bg-primary/10 transition-colors">
                   <SelectValue placeholder="0" />
                 </SelectTrigger>
                 <SelectContent>
@@ -385,7 +385,7 @@ const Hero = () => {
                 23kg Bags
               </Label>
               <Select value={bags23kg} onValueChange={setBags23kg}>
-                <SelectTrigger aria-label="Select number of 23kg bags" className="min-h-[44px] focus:ring-2 focus:ring-primary focus:border-primary hover:border-primary transition-colors">
+                <SelectTrigger aria-label="Select number of 23kg bags" className="min-h-[44px] focus:ring-2 focus:ring-primary focus:border-primary hover:bg-primary/10 transition-colors">
                   <SelectValue placeholder="0" />
                 </SelectTrigger>
                 <SelectContent>
@@ -402,7 +402,7 @@ const Hero = () => {
                 15kg Bags
               </Label>
               <Select value={bags15kg} onValueChange={setBags15kg}>
-                <SelectTrigger aria-label="Select number of 15kg bags" className="min-h-[44px] focus:ring-2 focus:ring-primary focus:border-primary hover:border-primary transition-colors">
+                <SelectTrigger aria-label="Select number of 15kg bags" className="min-h-[44px] focus:ring-2 focus:ring-primary focus:border-primary hover:bg-primary/10 transition-colors">
                   <SelectValue placeholder="0" />
                 </SelectTrigger>
                 <SelectContent>
