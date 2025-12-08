@@ -306,7 +306,7 @@ const VoiceAssistant = () => {
   return (
     <>
       {/* Voice Assistant Button - City Cabs branded with gradient border */}
-      {!isOpen && (
+      {activeAssistant === "none" && (
         <button
           onClick={handleOpen}
           className="fixed bottom-56 right-4 md:right-6 z-50 w-12 h-12 rounded-full shadow-lg transition-all hover:scale-110"
