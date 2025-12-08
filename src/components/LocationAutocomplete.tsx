@@ -73,7 +73,7 @@ export const LocationAutocomplete = ({
           <Input
             ref={inputRef}
             placeholder={placeholder}
-            className="pl-10"
+            className="pl-10 focus:ring-2 focus:ring-primary focus:border-primary hover:border-primary/50 transition-colors"
             value={inputValue}
             onChange={handleInputChange}
           />
