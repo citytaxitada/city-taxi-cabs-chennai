@@ -201,7 +201,7 @@ const Hero = () => {
                     setTimeout(() => setShowItineraryPopup(false), 10000);
                   }
                 }}>
-                  <SelectTrigger className="w-full" aria-label="Select service type">
+                  <SelectTrigger className="w-full focus:ring-2 focus:ring-primary focus:border-primary hover:border-primary/50" aria-label="Select service type">
                     <SelectValue placeholder="Choose your service" />
                   </SelectTrigger>
               <SelectContent>
@@ -282,7 +282,7 @@ const Hero = () => {
                 <Input
                   id="date"
                   type="date"
-                  className="pl-10"
+                  className="pl-10 focus:ring-2 focus:ring-primary focus:border-primary hover:border-primary/50"
                   value={pickupDate}
                   onChange={(e) => setPickupDate(e.target.value)}
                 />
@@ -308,7 +308,7 @@ const Hero = () => {
                     <Input
                       id="endDate"
                       type="date"
-                      className="pl-10"
+                      className="pl-10 focus:ring-2 focus:ring-primary focus:border-primary hover:border-primary/50"
                       value={endDate}
                       onChange={(e) => {
                         setEndDate(e.target.value);

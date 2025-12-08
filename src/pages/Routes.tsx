@@ -34,6 +34,7 @@ const Routes = () => {
   const [destinationType, setDestinationType] = useState<DestinationType | "all">("all");
   const [distanceRange, setDistanceRange] = useState<DistanceRange | "all">("all");
   const [fareRange, setFareRange] = useState<FareRange | "all">("all");
+  const [showFilters, setShowFilters] = useState(false);
 
   const filteredRoutes = useMemo(() => {
     return filterRoutes(allRoutes, {
@@ -259,71 +260,93 @@ const Routes = () => {
         </section>
 
         {/* Filters Section */}
-        <section className="py-6 border-b sticky top-16 bg-background/95 backdrop-blur-sm z-40">
+        <section className="py-4 border-b sticky top-16 bg-background/95 backdrop-blur-sm z-40">
           <div className="container px-4">
-            <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
-              <div className="flex items-center gap-2 w-full md:w-auto">
-                <Filter className="h-5 w-5 text-muted-foreground" />
-                <span className="font-medium">Filter Routes:</span>
-              </div>
-              
-              <div className="grid grid-cols-2 md:flex gap-3 w-full md:w-auto">
-                {/* Search */}
-                <div className="relative col-span-2 md:col-span-1">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input
-                    type="text"
-                    placeholder="Search destination..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-10 w-full md:w-48"
-                  />
+            {/* Mobile Toggle Button */}
+            <div className="md:hidden">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setShowFilters(!showFilters)}
+                className="w-full justify-between"
+              >
+                <span className="flex items-center gap-2">
+                  <Filter className="h-4 w-4" />
+                  Filter Routes
+                  {hasActiveFilters && (
+                    <Badge variant="secondary" className="ml-2 text-xs">Active</Badge>
+                  )}
+                </span>
+                <span className={`transition-transform ${showFilters ? 'rotate-180' : ''}`}>▼</span>
+              </Button>
+            </div>
+
+            {/* Filter Controls - Collapsible on mobile, always visible on desktop */}
+            <div className={`${showFilters ? 'block' : 'hidden'} md:block mt-4 md:mt-0`}>
+              <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
+                <div className="hidden md:flex items-center gap-2">
+                  <Filter className="h-5 w-5 text-muted-foreground" />
+                  <span className="font-medium">Filter Routes:</span>
                 </div>
+                
+                <div className="grid grid-cols-2 md:flex gap-3 w-full md:w-auto">
+                  {/* Search */}
+                  <div className="relative col-span-2 md:col-span-1">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input
+                      type="text"
+                      placeholder="Search destination..."
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      className="pl-10 w-full md:w-48"
+                    />
+                  </div>
 
-                {/* Destination Type */}
-                <Select value={destinationType} onValueChange={(v) => setDestinationType(v as DestinationType | "all")}>
-                  <SelectTrigger className="w-full md:w-40">
-                    <SelectValue placeholder="Type" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">All Types</SelectItem>
-                    {Object.entries(destinationTypeLabels).map(([key, label]) => (
-                      <SelectItem key={key} value={key}>{label}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                  {/* Destination Type */}
+                  <Select value={destinationType} onValueChange={(v) => setDestinationType(v as DestinationType | "all")}>
+                    <SelectTrigger className="w-full md:w-40">
+                      <SelectValue placeholder="Type" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Types</SelectItem>
+                      {Object.entries(destinationTypeLabels).map(([key, label]) => (
+                        <SelectItem key={key} value={key}>{label}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
 
-                {/* Distance Range */}
-                <Select value={distanceRange} onValueChange={(v) => setDistanceRange(v as DistanceRange | "all")}>
-                  <SelectTrigger className="w-full md:w-36">
-                    <SelectValue placeholder="Distance" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">Any Distance</SelectItem>
-                    {Object.entries(distanceRangeLabels).map(([key, label]) => (
-                      <SelectItem key={key} value={key}>{label}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                  {/* Distance Range */}
+                  <Select value={distanceRange} onValueChange={(v) => setDistanceRange(v as DistanceRange | "all")}>
+                    <SelectTrigger className="w-full md:w-36">
+                      <SelectValue placeholder="Distance" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">Any Distance</SelectItem>
+                      {Object.entries(distanceRangeLabels).map(([key, label]) => (
+                        <SelectItem key={key} value={key}>{label}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
 
-                {/* Fare Range */}
-                <Select value={fareRange} onValueChange={(v) => setFareRange(v as FareRange | "all")}>
-                  <SelectTrigger className="w-full md:w-40">
-                    <SelectValue placeholder="Fare" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">Any Fare</SelectItem>
-                    {Object.entries(fareRangeLabels).map(([key, label]) => (
-                      <SelectItem key={key} value={key}>{label}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                  {/* Fare Range */}
+                  <Select value={fareRange} onValueChange={(v) => setFareRange(v as FareRange | "all")}>
+                    <SelectTrigger className="w-full md:w-40">
+                      <SelectValue placeholder="Fare" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">Any Fare</SelectItem>
+                      {Object.entries(fareRangeLabels).map(([key, label]) => (
+                        <SelectItem key={key} value={key}>{label}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
 
-                {hasActiveFilters && (
-                  <Button variant="ghost" size="sm" onClick={clearFilters} className="gap-1">
-                    <X className="h-4 w-4" /> Clear
-                  </Button>
-                )}
+                  {hasActiveFilters && (
+                    <Button variant="ghost" size="sm" onClick={clearFilters} className="gap-1">
+                      <X className="h-4 w-4" /> Clear
+                    </Button>
+                  )}
+                </div>
               </div>
             </div>
 

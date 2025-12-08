@@ -200,9 +200,12 @@ const FloatingButtons = () => {
           </div>
         </button>
 
-        {/* Language Dropdown - Compact Size */}
+        {/* Language Dropdown - Compact Size - No Translation Applied */}
         {showLanguageDropdown && (
-          <div className="absolute bottom-14 right-0 w-36 bg-white rounded-lg shadow-xl border border-gray-200 py-1 animate-fade-in max-h-64 overflow-y-auto">
+          <div 
+            className="notranslate absolute bottom-14 right-0 w-36 bg-white rounded-lg shadow-xl border border-gray-200 py-1 animate-fade-in max-h-64 overflow-y-auto"
+            translate="no"
+          >
             <div className="px-2 py-1 text-[10px] font-semibold text-gray-500 border-b sticky top-0 bg-white">
               Top Languages
             </div>
