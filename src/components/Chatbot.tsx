@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/components/ui/use-toast";
-import cityCabsLogo from "@/assets/city-cabs-logo-optimized.webp";
+import cityCabsLogo from "@/assets/city-cabs-outstation-logo.png";
 
 interface Message {
   role: "user" | "bot";
