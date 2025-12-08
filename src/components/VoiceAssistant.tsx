@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/components/ui/use-toast";
+import { useAssistantState } from "@/hooks/useAssistantState";
 import cityCabsLogo from "@/assets/city-cabs-outstation-logo.png";
 
 interface SpeechRecognitionEvent extends Event {
@@ -73,7 +74,8 @@ const ALL_TOPICS = [
 ];
 
 const VoiceAssistant = () => {
-  const [isOpen, setIsOpen] = useState(false);
+  const { activeAssistant, openVoiceAssistant, closeAll } = useAssistantState();
+  const isOpen = activeAssistant === "voice";
   const [isListening, setIsListening] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [transcript, setTranscript] = useState("");
@@ -283,7 +285,7 @@ const VoiceAssistant = () => {
   };
 
   const handleOpen = () => {
-    setIsOpen(true);
+    openVoiceAssistant();
     // Shuffle topics on open
     const shuffled = [...ALL_TOPICS].sort(() => Math.random() - 0.5);
     setDisplayTopics(shuffled.slice(0, 4));
@@ -296,7 +298,7 @@ const VoiceAssistant = () => {
   const handleClose = () => {
     stopSpeaking();
     stopListening();
-    setIsOpen(false);
+    closeAll();
     setTranscript("");
     setResponse("");
   };

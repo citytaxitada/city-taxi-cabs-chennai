@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Skeleton } from "@/components/ui/skeleton";
+import { AssistantStateProvider } from "@/hooks/useAssistantState";
 
 // Eagerly loaded - critical for initial render
 import Index from "./pages/Index";
@@ -65,9 +66,11 @@ const App = () => (
         <ScrollToTop />
         {/* Lazy load floating components after initial render */}
         <Suspense fallback={null}>
-          <FloatingButtons />
-          <Chatbot />
-          <VoiceAssistant />
+          <AssistantStateProvider>
+            <FloatingButtons />
+            <Chatbot />
+            <VoiceAssistant />
+          </AssistantStateProvider>
           <CookieConsent />
         </Suspense>
         <Routes>
