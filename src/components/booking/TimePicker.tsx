@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Clock } from "lucide-react";
@@ -9,13 +9,39 @@ interface TimePickerProps {
   onChange: (time: string) => void;
   placeholder?: string;
   className?: string;
+  selectedDate?: string; // YYYY-MM-DD format
 }
 
-export const TimePicker = ({ value, onChange, placeholder = "Select time", className }: TimePickerProps) => {
+export const TimePicker = ({ value, onChange, placeholder = "Select time", className, selectedDate }: TimePickerProps) => {
   const [open, setOpen] = useState(false);
   const [selectedHour, setSelectedHour] = useState<number | null>(null);
 
   const hours = Array.from({ length: 24 }, (_, i) => i);
+
+  // Filter available hours based on current time when date is today
+  const availableHours = useMemo(() => {
+    const now = new Date();
+    const today = now.toISOString().split('T')[0];
+    
+    if (selectedDate === today) {
+      const currentHour = now.getHours();
+      return hours.filter(h => h >= currentHour);
+    }
+    return hours;
+  }, [selectedDate, hours]);
+
+  // Get available minutes for the selected hour
+  const getAvailableMinutes = (hour: number) => {
+    const allMinutes = [0, 15, 30, 45];
+    const now = new Date();
+    const today = now.toISOString().split('T')[0];
+    
+    if (selectedDate === today && hour === now.getHours()) {
+      const currentMinute = now.getMinutes();
+      return allMinutes.filter(m => m > currentMinute);
+    }
+    return allMinutes;
+  };
 
   const handleHourSelect = (hour: number) => {
     setSelectedHour(hour);
@@ -39,6 +65,8 @@ export const TimePicker = ({ value, onChange, placeholder = "Select time", class
     return `${displayHour}:${minutes} ${period}`;
   };
 
+  const availableMinutes = selectedHour !== null ? getAvailableMinutes(selectedHour) : [];
+
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
@@ -61,7 +89,7 @@ export const TimePicker = ({ value, onChange, placeholder = "Select time", class
           <div>
             <div className="text-sm font-medium mb-3 text-center">Select Hour</div>
             <div className="grid grid-cols-6 gap-2">
-              {hours.map((hour) => (
+              {availableHours.map((hour) => (
                 <Button
                   key={hour}
                   variant="outline"
@@ -72,6 +100,11 @@ export const TimePicker = ({ value, onChange, placeholder = "Select time", class
                 </Button>
               ))}
             </div>
+            {availableHours.length === 0 && (
+              <p className="text-sm text-muted-foreground text-center py-4">
+                No available times for today. Please select a future date.
+              </p>
+            )}
           </div>
         ) : (
           <div>
@@ -88,34 +121,22 @@ export const TimePicker = ({ value, onChange, placeholder = "Select time", class
               </div>
             </div>
             <div className="grid grid-cols-4 gap-2">
-              <Button
-                variant="outline"
-                className="h-12 hover:bg-primary hover:text-primary-foreground"
-                onClick={() => handleMinuteSelect(0)}
-              >
-                00
-              </Button>
-              <Button
-                variant="outline"
-                className="h-12 hover:bg-primary hover:text-primary-foreground"
-                onClick={() => handleMinuteSelect(15)}
-              >
-                15
-              </Button>
-              <Button
-                variant="outline"
-                className="h-12 hover:bg-primary hover:text-primary-foreground"
-                onClick={() => handleMinuteSelect(30)}
-              >
-                30
-              </Button>
-              <Button
-                variant="outline"
-                className="h-12 hover:bg-primary hover:text-primary-foreground"
-                onClick={() => handleMinuteSelect(45)}
-              >
-                45
-              </Button>
+              {availableMinutes.length > 0 ? (
+                availableMinutes.map((minute) => (
+                  <Button
+                    key={minute}
+                    variant="outline"
+                    className="h-12 hover:bg-primary hover:text-primary-foreground"
+                    onClick={() => handleMinuteSelect(minute)}
+                  >
+                    {minute.toString().padStart(2, '0')}
+                  </Button>
+                ))
+              ) : (
+                <p className="col-span-4 text-sm text-muted-foreground text-center py-4">
+                  No available times for this hour.
+                </p>
+              )}
             </div>
           </div>
         )}
