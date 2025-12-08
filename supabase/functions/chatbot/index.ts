@@ -136,22 +136,50 @@ CRYSTA:
 
 === POPULAR ROUTES & FARES (30+ Destinations) ===
 
-1. Chennai to Pondicherry: 150 km | 3 hrs - Sedan ₹3,000-3,500 | SUV ₹4,500-4,800 | Maxi ₹11,600-12,000
-2. Chennai to Tirupati: 135 km | 2.5 hrs - Sedan ₹3,500-4,200 | SUV ₹6,700-7,900 | Maxi ₹15,700-18,500
-3. Chennai to Bangalore: 350 km | 6 hrs - Sedan ₹6,500-7,000 | SUV ₹8,600-9,300 | Maxi ₹21,500-23,500
-4. Chennai to Vellore: 140 km | 3 hrs - Sedan ₹2,500-3,000 | SUV ₹3,600-4,500 | Maxi ₹7,800-8,500
-5. Chennai to Kanchipuram: 75 km | 1.5 hrs - Sedan ₹2,200-2,500 | SUV ₹2,700-3,200 | Maxi ₹7,300-7,800
-6. Chennai to Mahabalipuram: 60 km | 1.5 hrs - Sedan ₹1,800-2,200 | SUV ₹2,800-3,200 | Maxi ₹7,000-7,500
-7. Chennai to Sri City: 100 km | 2 hrs - Sedan ₹3,000-3,500 | SUV ₹5,500-6,500 | Maxi ₹11,500-14,000
-8. Chennai to Ooty: 560 km | 9 hrs - Sedan ₹10,000-11,500 | SUV ₹14,500-16,000 | Maxi ₹33,000-38,000
-9. Chennai to Kodaikanal: 465 km | 8 hrs - Sedan ₹8,500-9,500 | SUV ₹12,500-14,000 | Maxi ₹29,000-33,000
-10. Chennai to Madurai: 460 km | 7.5 hrs - Sedan ₹8,500-9,500 | SUV ₹12,000-13,500 | Maxi ₹28,000-32,000
-11. Chennai to Rameswaram: 580 km | 9.5 hrs - Sedan ₹10,500-12,000 | SUV ₹15,000-17,000 | Maxi ₹35,000-40,000
-12. Chennai to Kanyakumari: 700 km | 11 hrs - Sedan ₹12,500-14,000 | SUV ₹18,000-20,000 | Maxi ₹42,000-48,000
+PILGRIMAGE ROUTES:
+1. Chennai to Tirupati: 135 km | 2.5 hrs - Sedan ₹3,500-4,200 | SUV ₹6,700-7,900 | Maxi ₹15,700-18,500
+2. Chennai to Kanchipuram: 75 km | 1.5 hrs - Sedan ₹2,200-2,500 | SUV ₹2,700-3,200 | Maxi ₹7,300-7,800
+3. Chennai to Rameswaram: 580 km | 9.5 hrs - Sedan ₹10,500-12,000 | SUV ₹15,000-17,000 | Maxi ₹35,000-40,000
+4. Chennai to Kanyakumari: 700 km | 11 hrs - Sedan ₹12,500-14,000 | SUV ₹18,000-20,000 | Maxi ₹42,000-48,000
+5. Chennai to Madurai: 460 km | 7.5 hrs - Sedan ₹8,500-9,500 | SUV ₹12,000-13,500 | Maxi ₹28,000-32,000
+6. Chennai to Thanjavur: 340 km | 5.5 hrs - Sedan ₹6,000-6,800 | SUV ₹8,500-9,500 | Maxi ₹20,000-23,000
+7. Chennai to Trichy: 330 km | 5.5 hrs - Sedan ₹5,800-6,500 | SUV ₹8,200-9,200 | Maxi ₹19,500-22,000
+8. Chennai to Kumbakonam: 290 km | 5 hrs - Sedan ₹5,200-5,800 | SUV ₹7,500-8,500 | Maxi ₹17,500-20,000
+9. Chennai to Thiruvannamalai: 200 km | 4 hrs - Sedan ₹3,600-4,200 | SUV ₹5,200-6,000 | Maxi ₹12,000-14,000
+10. Chennai to Chidambaram: 245 km | 4.5 hrs - Sedan ₹4,400-5,000 | SUV ₹6,300-7,200 | Maxi ₹14,800-17,000
+11. Chennai to Tiruttani: 85 km | 2 hrs - Sedan ₹2,000-2,400 | SUV ₹3,000-3,500 | Maxi ₹7,500-8,500
+12. Chennai to Nagapattinam: 320 km | 5.5 hrs - Sedan ₹5,600-6,400 | SUV ₹8,000-9,000 | Maxi ₹19,000-21,500
 
-More: Coimbatore, Thanjavur, Trichy, Mysore, Hyderabad, Yelagiri, Thiruvannamalai, Kumbakonam, Chidambaram, Salem, Cuddalore, Hosur, Sriperumbudur, Tiruttani, Auroville, Vijayawada, Nagapattinam, Yercaud, Gummidipoondi, Nellore, Sullurupeta
+BEACH DESTINATIONS:
+13. Chennai to Pondicherry: 150 km | 3 hrs - Sedan ₹3,000-3,500 | SUV ₹4,500-4,800 | Maxi ₹11,600-12,000
+14. Chennai to Mahabalipuram: 60 km | 1.5 hrs - Sedan ₹1,800-2,200 | SUV ₹2,800-3,200 | Maxi ₹7,000-7,500
+15. Chennai to Cuddalore: 190 km | 3.5 hrs - Sedan ₹3,400-4,000 | SUV ₹4,900-5,700 | Maxi ₹11,500-13,500
 
-For complete route details with filtering: https://cabschennai.in/routes
+HILL STATIONS:
+16. Chennai to Ooty: 560 km | 9 hrs - Sedan ₹10,000-11,500 | SUV ₹14,500-16,000 | Maxi ₹33,000-38,000
+17. Chennai to Kodaikanal: 465 km | 8 hrs - Sedan ₹8,500-9,500 | SUV ₹12,500-14,000 | Maxi ₹29,000-33,000
+18. Chennai to Yelagiri: 230 km | 4 hrs - Sedan ₹4,200-4,800 | SUV ₹6,000-7,000 | Maxi ₹14,000-16,000
+19. Chennai to Yercaud: 365 km | 6 hrs - Sedan ₹6,500-7,200 | SUV ₹9,200-10,500 | Maxi ₹21,500-24,500
+
+CITY TO CITY:
+20. Chennai to Bangalore: 350 km | 6 hrs - Sedan ₹6,500-7,000 | SUV ₹8,600-9,300 | Maxi ₹21,500-23,500
+21. Chennai to Vellore: 140 km | 3 hrs - Sedan ₹2,500-3,000 | SUV ₹3,600-4,500 | Maxi ₹7,800-8,500
+22. Chennai to Nellore: 180 km | 3.5 hrs - Sedan ₹4,000-4,500 | SUV ₹6,500-7,600 | Maxi ₹15,700-18,500
+23. Chennai to Mysore: 480 km | 8 hrs - Sedan ₹8,800-9,800 | SUV ₹12,500-14,000 | Maxi ₹29,000-33,000
+24. Chennai to Coimbatore: 510 km | 8 hrs - Sedan ₹9,000-10,000 | SUV ₹13,000-14,500 | Maxi ₹30,000-34,000
+25. Chennai to Salem: 340 km | 5.5 hrs - Sedan ₹6,000-6,800 | SUV ₹8,500-9,500 | Maxi ₹20,000-23,000
+26. Chennai to Hyderabad: 630 km | 10 hrs - Sedan ₹11,500-13,000 | SUV ₹16,500-18,500 | Maxi ₹38,000-43,000
+27. Chennai to Vijayawada: 400 km | 6.5 hrs - Sedan ₹7,200-8,000 | SUV ₹10,200-11,500 | Maxi ₹24,000-27,000
+28. Chennai to Auroville: 160 km | 3 hrs - Sedan ₹3,200-3,800 | SUV ₹4,800-5,500 | Maxi ₹12,000-13,500
+
+INDUSTRIAL ZONES:
+29. Chennai to Sri City: 100 km | 2 hrs - Sedan ₹3,000-3,500 | SUV ₹5,500-6,500 | Maxi ₹11,500-14,000
+30. Chennai to Gummidipoondi: 60 km | 1.5 hrs - Sedan ₹1,800-2,200 | SUV ₹2,800-3,500 | Maxi ₹7,500-8,500
+31. Chennai to Sullurupeta: 80 km | 2 hrs - Sedan ₹3,200-3,700 | SUV ₹5,500-6,500 | Maxi ₹11,500-14,000
+32. Chennai to Hosur: 45 km | 1 hr - Sedan ₹1,500-1,800 | SUV ₹2,200-2,600 | Maxi ₹5,500-6,500
+33. Chennai to Sriperumbudur: 45 km | 1 hr - Sedan ₹1,500-1,800 | SUV ₹2,200-2,600 | Maxi ₹5,500-6,500
+
+ROUTE FILTERING: Users can filter routes by destination type (Pilgrimage, Beach, Hill Station, City, Industrial), distance range (0-100km, 100-200km, 200-400km, 400+km), and fare range (Under ₹3,000, ₹3,000-5,000, ₹5,000-8,000, ₹8,000+) at https://cabschennai.in/routes
 
 === BOOKING PROCESS ===
 

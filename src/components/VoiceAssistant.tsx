@@ -33,7 +33,7 @@ declare global {
   }
 }
 
-// All topics from website content - will be shuffled
+// All topics from website content - will be shuffled (30+ routes synced)
 const ALL_TOPICS = [
   { label: "Pondicherry cab", query: "Book a cab to Pondicherry" },
   { label: "Airport rate", query: "What are airport pickup rates?" },
@@ -59,6 +59,17 @@ const ALL_TOPICS = [
   { label: "Kanchipuram", query: "Book a cab to Kanchipuram" },
   { label: "All routes", query: "What are all the routes available?" },
   { label: "Hill station", query: "Which hill stations can I visit from Chennai?" },
+  { label: "Coimbatore cab", query: "What is the fare to Coimbatore?" },
+  { label: "Thanjavur trip", query: "Book a cab to Thanjavur" },
+  { label: "Trichy cab", query: "What is the fare to Trichy?" },
+  { label: "Mysore trip", query: "Book a cab to Mysore" },
+  { label: "Yelagiri hills", query: "What is the fare to Yelagiri?" },
+  { label: "Yercaud trip", query: "Book a cab to Yercaud" },
+  { label: "Kanyakumari", query: "What is the fare to Kanyakumari?" },
+  { label: "Hyderabad cab", query: "Book a cab to Hyderabad" },
+  { label: "Kumbakonam", query: "What is the fare to Kumbakonam?" },
+  { label: "Thiruvannamalai", query: "Book a cab to Thiruvannamalai" },
+  { label: "Filter routes", query: "How can I filter routes on your website?" },
 ];
 
 const VoiceAssistant = () => {
@@ -296,7 +307,7 @@ const VoiceAssistant = () => {
       {!isOpen && (
         <button
           onClick={handleOpen}
-          className="fixed bottom-56 right-4 md:right-6 z-40 w-12 h-12 rounded-full shadow-lg transition-all hover:scale-110"
+          className="fixed bottom-56 right-4 md:right-6 z-50 w-12 h-12 rounded-full shadow-lg transition-all hover:scale-110"
           style={{ background: 'linear-gradient(135deg, #4285F4, #EA4335)', padding: '2px' }}
           aria-label="Open City Cabs voice assistant"
         >

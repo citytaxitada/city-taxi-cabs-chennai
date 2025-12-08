@@ -54,7 +54,7 @@ const Routes = () => {
       }
     } else {
       // Scroll to booking section on homepage
-      window.location.href = "/#book";
+      window.location.href = "/#home";
     }
   };
 
