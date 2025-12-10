@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -57,6 +57,37 @@ const PageLoader = () => (
   </div>
 );
 
+// Deferred global components - load after page is interactive
+const DeferredGlobalComponents = () => {
+  const [shouldRender, setShouldRender] = useState(false);
+
+  useEffect(() => {
+    // Use requestIdleCallback for non-critical components, fallback to setTimeout
+    const loadDeferred = () => setShouldRender(true);
+    
+    if ('requestIdleCallback' in window) {
+      const id = requestIdleCallback(loadDeferred, { timeout: 2000 });
+      return () => cancelIdleCallback(id);
+    } else {
+      const timer = setTimeout(loadDeferred, 1500);
+      return () => clearTimeout(timer);
+    }
+  }, []);
+
+  if (!shouldRender) return null;
+
+  return (
+    <Suspense fallback={null}>
+      <AssistantStateProvider>
+        <FloatingButtons />
+        <Chatbot />
+        <VoiceAssistant />
+      </AssistantStateProvider>
+      <CookieConsent />
+    </Suspense>
+  );
+};
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
@@ -64,15 +95,8 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <ScrollToTop />
-        {/* Lazy load floating components after initial render */}
-        <Suspense fallback={null}>
-          <AssistantStateProvider>
-            <FloatingButtons />
-            <Chatbot />
-            <VoiceAssistant />
-          </AssistantStateProvider>
-          <CookieConsent />
-        </Suspense>
+        {/* Deferred global components - load after page is interactive */}
+        <DeferredGlobalComponents />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/auth" element={<Suspense fallback={<PageLoader />}><Auth /></Suspense>} />

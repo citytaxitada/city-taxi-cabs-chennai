@@ -16,8 +16,17 @@ export const RouteMap = ({ origin, destination, waypoints = [], onDistanceCalcul
   const mapInstanceRef = useRef<google.maps.Map | null>(null);
   const directionsServiceRef = useRef<google.maps.DirectionsService | null>(null);
   const directionsRendererRef = useRef<google.maps.DirectionsRenderer | null>(null);
-  const { loaded } = useGoogleMaps();
+  // Load maps eagerly only when route map is needed (origin/destination exist)
+  const shouldLoad = !!(origin && destination);
+  const { loaded, loadMaps } = useGoogleMaps();
   const [isCalculating, setIsCalculating] = useState(false);
+
+  // Trigger map loading when coordinates are available
+  useEffect(() => {
+    if (shouldLoad && !loaded) {
+      loadMaps();
+    }
+  }, [shouldLoad, loaded, loadMaps]);
 
   useEffect(() => {
     if (!loaded || !mapRef.current || mapInstanceRef.current) return;
