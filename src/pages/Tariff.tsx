@@ -595,12 +595,12 @@ const Tariff = () => {
               </Button>
             </div>
             <div className="flex gap-4 justify-center mt-6">
-              <a href="/booking" className="text-primary hover:underline font-medium">
+              <Link to="/#home" className="text-primary hover:underline font-medium">
                 Book Online →
-              </a>
-              <a href="/contact" className="text-primary hover:underline font-medium">
+              </Link>
+              <Link to="/contact" className="text-primary hover:underline font-medium">
                 Contact Us →
-              </a>
+              </Link>
             </div>
           </div>
         </section>

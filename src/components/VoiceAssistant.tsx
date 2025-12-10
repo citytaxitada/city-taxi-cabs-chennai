@@ -205,13 +205,37 @@ const VoiceAssistant = () => {
         recognitionRef.current.onerror = (event) => {
           console.error('Speech recognition error:', event.error);
           setIsListening(false);
-          if (event.error !== 'no-speech') {
-            toast({
-              title: "Voice Error",
-              description: "Could not recognize speech. Please try again.",
-              variant: "destructive",
-            });
+          
+          // Provide specific error messages for different error types
+          let errorMessage = "Could not recognize speech. Please try again.";
+          let errorTitle = "Voice Error";
+          
+          switch (event.error) {
+            case 'not-allowed':
+              errorTitle = "Microphone Access Denied";
+              errorMessage = "Please allow microphone access in your browser settings, then try again.";
+              break;
+            case 'no-speech':
+              // Don't show toast for no-speech, just silently stop
+              return;
+            case 'network':
+              errorMessage = "Network error. Please check your connection.";
+              break;
+            case 'audio-capture':
+              errorMessage = "No microphone detected. Please connect a microphone.";
+              break;
+            case 'aborted':
+              // User or system aborted, no need to show error
+              return;
+            default:
+              errorMessage = "Voice recognition error. Please try again.";
           }
+          
+          toast({
+            title: errorTitle,
+            description: errorMessage,
+            variant: "destructive",
+          });
         };
 
         recognitionRef.current.onend = () => {
