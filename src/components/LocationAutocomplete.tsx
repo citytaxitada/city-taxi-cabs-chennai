@@ -22,13 +22,20 @@ export const LocationAutocomplete = ({
 }: LocationAutocompleteProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const autocompleteRef = useRef<google.maps.places.Autocomplete | null>(null);
-  const { loaded, error } = useGoogleMaps();
+  const { loaded, error, loadMaps } = useGoogleMaps();
   const [inputValue, setInputValue] = useState(value);
   const [apiError, setApiError] = useState<string | null>(null);
 
   useEffect(() => {
     setInputValue(value);
   }, [value]);
+
+  // Load Google Maps on focus (lazy loading)
+  const handleFocus = () => {
+    if (!loaded) {
+      loadMaps();
+    }
+  };
 
   useEffect(() => {
     if (!loaded || !inputRef.current || autocompleteRef.current) return;
@@ -76,6 +83,7 @@ export const LocationAutocomplete = ({
             className="pl-10 focus:ring-2 focus:ring-primary focus:border-primary hover:bg-primary/10 transition-colors"
             value={inputValue}
             onChange={handleInputChange}
+            onFocus={handleFocus}
           />
         </div>
         {showRemove && (
