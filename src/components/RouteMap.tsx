@@ -89,8 +89,14 @@ export const RouteMap = ({ origin, destination, waypoints = [], onDistanceCalcul
 
   if (!loaded) {
     return (
-      <Card className="w-full h-[400px] p-4">
-        <Skeleton className="w-full h-full" />
+      <Card className="w-full h-[400px] p-4 bg-muted/30">
+        <div className="w-full h-full flex flex-col items-center justify-center gap-4">
+          <Skeleton className="w-full h-full rounded-lg" />
+          <div className="absolute flex flex-col items-center gap-2">
+            <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+            <span className="text-sm text-muted-foreground">Loading map...</span>
+          </div>
+        </div>
       </Card>
     );
   }

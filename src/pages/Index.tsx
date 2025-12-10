@@ -294,37 +294,7 @@ const Index = () => {
         "@id": "https://cabschennai.in/#servicearea",
         "polygon": "13.0827,80.2707 12.9716,79.1588 12.2958,76.6394 17.3850,78.4867 13.6288,79.4192 11.0168,76.9558"
       },
-      // FAQPage schema
-      {
-        "@type": "FAQPage",
-        "@id": "https://cabschennai.in/#faqpage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What is the one-way cab fare from Chennai to Bangalore?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "One-way cab fare from Chennai to Bangalore starts from ₹6,500 for Sedan and ₹8,600 for SUV. The fare includes a 350km distance. Additional charges apply for tolls (₹500-600), parking, and night surcharges. Contact us for exact quotes."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I book an outstation cab from Chennai?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "You can book a cab with City Cabs Chennai by calling +91 84282 97982, messaging on WhatsApp, or using our online booking form. We confirm bookings within minutes and send driver details before your trip."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do you provide Chennai airport pickup service?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, we provide 24/7 Chennai Airport (MAA) pickup and drop services. Our drivers track flights in real-time and offer meet & greet at the terminal. Fares range from ₹600-₹2,500 depending on destination."
-            }
-          }
-        ]
-      }
+      // Note: FAQPage schema is defined in the FAQ component to avoid duplication
     ]
   };
 
