@@ -2,10 +2,9 @@ import { Phone, Mail, MapPin, Facebook, Twitter, Instagram, Linkedin, Youtube, E
 import { Button } from "@/components/ui/button";
 import { useVisitorCounter } from "@/hooks/useVisitorCounter";
 import { Link } from "react-router-dom";
-import { memo, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 
-// Memoize the Footer to prevent unnecessary re-renders
-const Footer = memo(() => {
+const Footer = () => {
   const [shouldLoadCounter, setShouldLoadCounter] = useState(false);
   
   // Defer loading the visitor counter until after initial paint
@@ -242,8 +241,6 @@ const Footer = memo(() => {
       </div>
     </footer>
   );
-});
-
-Footer.displayName = 'Footer';
+};
 
 export default Footer;
