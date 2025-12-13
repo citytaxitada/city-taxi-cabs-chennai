@@ -1,7 +1,7 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { Helmet } from 'react-helmet';
 import Header from '@/components/Header';
-import Footer from '@/components/Footer';
+const Footer = lazy(() => import('@/components/Footer'));
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -1305,7 +1305,9 @@ export default function HotelComparison() {
           </section>
         </main>
 
-        <Footer />
+        <Suspense fallback={<div className="h-64 bg-card"></div>}>
+          <Footer />
+        </Suspense>
       </div>
     </>
   );

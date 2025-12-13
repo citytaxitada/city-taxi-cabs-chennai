@@ -1,6 +1,7 @@
+import { lazy, Suspense, useState } from 'react';
 import { Helmet } from 'react-helmet';
 import Header from '@/components/Header';
-import Footer from '@/components/Footer';
+const Footer = lazy(() => import('@/components/Footer'));
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -9,7 +10,6 @@ import { Textarea } from '@/components/ui/textarea';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Phone, Mail, MapPin, Clock, MessageCircle } from 'lucide-react';
 import { toast } from 'sonner';
-import { useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 
 const contactFaqs = [
@@ -535,7 +535,9 @@ export default function Contact() {
           </section>
         </main>
 
-        <Footer />
+        <Suspense fallback={<div className="h-64 bg-card"></div>}>
+          <Footer />
+        </Suspense>
       </div>
     </>
   );

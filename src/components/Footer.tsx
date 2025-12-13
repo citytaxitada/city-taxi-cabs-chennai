@@ -2,9 +2,19 @@ import { Phone, Mail, MapPin, Facebook, Twitter, Instagram, Linkedin, Youtube, E
 import { Button } from "@/components/ui/button";
 import { useVisitorCounter } from "@/hooks/useVisitorCounter";
 import { Link } from "react-router-dom";
+import { memo, useState, useEffect } from "react";
 
-const Footer = () => {
-  const { visitorCount, loading, formatCount } = useVisitorCounter();
+// Memoize the Footer to prevent unnecessary re-renders
+const Footer = memo(() => {
+  const [shouldLoadCounter, setShouldLoadCounter] = useState(false);
+  
+  // Defer loading the visitor counter until after initial paint
+  useEffect(() => {
+    const timer = setTimeout(() => setShouldLoadCounter(true), 2000);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const { visitorCount, loading, formatCount } = useVisitorCounter(shouldLoadCounter);
   
   const popularRoutes = [
     "Chennai to Pondicherry",
@@ -232,6 +242,8 @@ const Footer = () => {
       </div>
     </footer>
   );
-};
+});
+
+Footer.displayName = 'Footer';
 
 export default Footer;

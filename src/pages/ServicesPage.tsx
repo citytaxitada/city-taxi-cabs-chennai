@@ -1,10 +1,12 @@
+import { lazy, Suspense } from "react";
 import { Helmet } from "react-helmet";
 import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import Services from "@/components/Services";
 import { Link } from "react-router-dom";
 import { ChevronRight, Home } from "lucide-react";
 import SocialShare from "@/components/SocialShare";
+
+const Services = lazy(() => import("@/components/Services"));
+const Footer = lazy(() => import("@/components/Footer"));
 
 const ServicesPage = () => {
   const pageUrl = "https://cabschennai.in/services";
@@ -200,10 +202,14 @@ const ServicesPage = () => {
         </div>
 
         {/* Services Component */}
-        <Services />
+        <Suspense fallback={<div className="min-h-[400px] flex items-center justify-center"><div className="animate-pulse bg-muted h-8 w-32 rounded"></div></div>}>
+          <Services />
+        </Suspense>
       </main>
 
-      <Footer />
+      <Suspense fallback={<div className="h-64 bg-card"></div>}>
+        <Footer />
+      </Suspense>
     </>
   );
 };
