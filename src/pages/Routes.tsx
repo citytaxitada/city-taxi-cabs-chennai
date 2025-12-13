@@ -1,8 +1,6 @@
 import { useState, useMemo, lazy, Suspense } from "react";
 import { Helmet } from "react-helmet";
-import { MapPin, ArrowRight, Info, Filter, Search, Car, X, Phone } from "lucide-react";
-import taxiClipartLeft from "@/assets/taxi-clipart-left.webp";
-import taxiClipartRight from "@/assets/taxi-clipart-right.webp";
+import { MapPin, ArrowRight, Filter, Search, Car, X, Phone } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -239,29 +237,7 @@ const Routes = () => {
               </ol>
             </nav>
 
-            <div className="text-center max-w-4xl mx-auto relative">
-              {/* Taxi Clipart Images */}
-              <div className="hidden md:block absolute -left-16 lg:-left-24 top-1/2 -translate-y-1/2">
-                <img 
-                  src={taxiClipartLeft} 
-                  alt="Yellow taxi cab illustration for Chennai outstation cab service" 
-                  className="w-20 lg:w-28 h-auto opacity-90"
-                  loading="lazy"
-                  width="112"
-                  height="112"
-                />
-              </div>
-              <div className="hidden md:block absolute -right-16 lg:-right-24 top-1/2 -translate-y-1/2">
-                <img 
-                  src={taxiClipartRight} 
-                  alt="Professional taxi cab clipart for Chennai taxi booking service" 
-                  className="w-20 lg:w-28 h-auto opacity-90 transform scale-x-[-1]"
-                  loading="lazy"
-                  width="112"
-                  height="112"
-                />
-              </div>
-              
+            <div className="text-center max-w-4xl mx-auto">
               <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
                 Popular Outstation Cab Routes from Chennai
               </h1>
@@ -457,15 +433,30 @@ const Routes = () => {
                         </div>
                       </div>
 
-                      {/* Action Button */}
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
-                      >
-                        <Info className="h-4 w-4 mr-2" />
-                        {route.hasDetailedInfo ? 'View Details' : 'Get Quote'}
-                      </Button>
+                      {/* Action Buttons */}
+                      <div className="flex gap-2">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="flex-1 group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleRouteClick(route.to, route.hasDetailedInfo);
+                          }}
+                        >
+                          {route.hasDetailedInfo ? 'View Details' : 'Get Quote'}
+                        </Button>
+                        <Button
+                          size="sm"
+                          className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            window.location.href = `/?pickup=Chennai&drop=${encodeURIComponent(route.to)}#book`;
+                          }}
+                        >
+                          Book Cab
+                        </Button>
+                      </div>
                     </CardContent>
                   </Card>
                 ))}
