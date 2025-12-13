@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 
-export const useVisitorCounter = () => {
+export const useVisitorCounter = (enabled: boolean = true) => {
   const [visitorCount, setVisitorCount] = useState<number>(0);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!enabled) return;
+
     const trackVisit = async () => {
       try {
         // Increment visitor count on page load
@@ -52,7 +54,7 @@ export const useVisitorCounter = () => {
       fetchCount();
       setLoading(false);
     }
-  }, []);
+  }, [enabled]);
 
   const formatCount = (count: number): string => {
     return count.toLocaleString();

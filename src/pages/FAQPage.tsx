@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useState, lazy, Suspense } from "react";
 import { Helmet } from "react-helmet";
 import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+const Footer = lazy(() => import("@/components/Footer"));
 import { Link } from "react-router-dom";
 import { ChevronRight, Home, Search } from "lucide-react";
 import SocialShare from "@/components/SocialShare";
@@ -356,7 +356,9 @@ const FAQPage = () => {
         </section>
       </main>
 
-      <Footer />
+      <Suspense fallback={<div className="h-64 bg-card"></div>}>
+        <Footer />
+      </Suspense>
     </>
   );
 };

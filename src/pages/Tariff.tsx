@@ -1,7 +1,8 @@
+import { lazy, Suspense } from "react";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+const Footer = lazy(() => import("@/components/Footer"));
 import SocialShare from "@/components/SocialShare";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -605,7 +606,9 @@ const Tariff = () => {
           </div>
         </section>
 
-        <Footer />
+        <Suspense fallback={<div className="h-64 bg-card"></div>}>
+          <Footer />
+        </Suspense>
       </div>
     </>
   );

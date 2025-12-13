@@ -1,6 +1,8 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, lazy, Suspense } from "react";
 import { Helmet } from "react-helmet";
-import { MapPin, ArrowRight, Info, Filter, Search, Car, X } from "lucide-react";
+import { MapPin, ArrowRight, Info, Filter, Search, Car, X, Phone } from "lucide-react";
+import taxiClipartLeft from "@/assets/taxi-clipart-left.webp";
+import taxiClipartRight from "@/assets/taxi-clipart-right.webp";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,7 +15,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+const Footer = lazy(() => import("@/components/Footer"));
 import RouteDetailModal from "@/components/RouteDetailModal";
 import { getRouteByDestination, RouteDetail } from "@/data/routeDetails";
 import {
@@ -237,7 +239,29 @@ const Routes = () => {
               </ol>
             </nav>
 
-            <div className="text-center max-w-4xl mx-auto">
+            <div className="text-center max-w-4xl mx-auto relative">
+              {/* Taxi Clipart Images */}
+              <div className="hidden md:block absolute -left-16 lg:-left-24 top-1/2 -translate-y-1/2">
+                <img 
+                  src={taxiClipartLeft} 
+                  alt="Yellow taxi cab illustration for Chennai outstation cab service" 
+                  className="w-20 lg:w-28 h-auto opacity-90"
+                  loading="lazy"
+                  width="112"
+                  height="112"
+                />
+              </div>
+              <div className="hidden md:block absolute -right-16 lg:-right-24 top-1/2 -translate-y-1/2">
+                <img 
+                  src={taxiClipartRight} 
+                  alt="Professional taxi cab clipart for Chennai taxi booking service" 
+                  className="w-20 lg:w-28 h-auto opacity-90 transform scale-x-[-1]"
+                  loading="lazy"
+                  width="112"
+                  height="112"
+                />
+              </div>
+              
               <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
                 Popular Outstation Cab Routes from Chennai
               </h1>
@@ -474,10 +498,10 @@ const Routes = () => {
               </Button>
               <Button 
                 size="lg" 
-                variant="outline" 
-                className="border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary"
+                className="bg-white/20 backdrop-blur-sm border-2 border-white text-white hover:bg-white hover:text-primary font-semibold"
                 onClick={() => window.open("tel:+918428297982")}
               >
+                <Phone className="h-5 w-5 mr-2" />
                 Call +91 84282 97982
               </Button>
             </div>
@@ -485,7 +509,9 @@ const Routes = () => {
         </section>
       </main>
 
-      <Footer />
+      <Suspense fallback={<div className="h-64 bg-card"></div>}>
+        <Footer />
+      </Suspense>
 
       <RouteDetailModal
         route={selectedRoute}
