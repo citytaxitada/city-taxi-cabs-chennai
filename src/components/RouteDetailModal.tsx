@@ -22,12 +22,8 @@ const RouteDetailModal = ({ route, isOpen, onClose }: RouteDetailModalProps) => 
 
   const scrollToBooking = () => {
     onClose();
-    setTimeout(() => {
-      const bookingSection = document.getElementById('booking');
-      if (bookingSection) {
-        bookingSection.scrollIntoView({ behavior: 'smooth' });
-      }
-    }, 300);
+    // Navigate to homepage with pre-filled destination and scroll to booking section
+    window.location.href = `/?pickup=Chennai&drop=${encodeURIComponent(route.to)}#book`;
   };
 
   return (

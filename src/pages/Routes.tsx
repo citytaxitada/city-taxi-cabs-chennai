@@ -433,30 +433,14 @@ const Routes = () => {
                         </div>
                       </div>
 
-                      {/* Action Buttons */}
-                      <div className="flex gap-2">
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="flex-1 group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleRouteClick(route.to, route.hasDetailedInfo);
-                          }}
-                        >
-                          {route.hasDetailedInfo ? 'View Details' : 'Get Quote'}
-                        </Button>
-                        <Button
-                          size="sm"
-                          className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            window.location.href = `/?pickup=Chennai&drop=${encodeURIComponent(route.to)}#book`;
-                          }}
-                        >
-                          Book Cab
-                        </Button>
-                      </div>
+                      {/* Action Button */}
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
+                      >
+                        {route.hasDetailedInfo ? 'View Details' : 'Get Quote'}
+                      </Button>
                     </CardContent>
                   </Card>
                 ))}
