@@ -715,6 +715,8 @@ export default function HotelComparison() {
         "url": "https://cabschennai.in/hotel-comparison",
         "name": "Compare Best Hotels in Chennai | Live Ratings & Airport Transfer",
         "description": "Compare top 5-star hotels in Chennai with live ratings, amenities, distances to railway stations, malls, and book airport taxi transfers with City Cabs Chennai.",
+        "datePublished": "2024-01-15",
+        "dateModified": "2025-12-18",
         "isPartOf": { "@id": "https://cabschennai.in/#website" }
       },
       {
