@@ -35,6 +35,8 @@ const FAQPage = lazy(() => import("./pages/FAQPage"));
 const DataDeletion = lazy(() => import("./pages/DataDeletion"));
 const HotelComparison = lazy(() => import("./pages/HotelComparison"));
 const RoutesPage = lazy(() => import("./pages/Routes"));
+const Locations = lazy(() => import("./pages/Locations"));
+const LocalityPage = lazy(() => import("./pages/LocalityPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 // Lazy loaded global components - loaded after initial render
@@ -122,6 +124,8 @@ const App = () => (
           <Route path="/data-deletion" element={<Suspense fallback={<PageLoader />}><DataDeletion /></Suspense>} />
           <Route path="/hotel-comparison" element={<Suspense fallback={<PageLoader />}><HotelComparison /></Suspense>} />
           <Route path="/routes" element={<Suspense fallback={<PageLoader />}><RoutesPage /></Suspense>} />
+          <Route path="/locations" element={<Suspense fallback={<PageLoader />}><Locations /></Suspense>} />
+          <Route path="/chennai/:locality" element={<Suspense fallback={<PageLoader />}><LocalityPage /></Suspense>} />
           {/* Redirect common booking URLs to homepage */}
           <Route path="/book" element={<Navigate to="/#home" replace />} />
           <Route path="/booking" element={<Navigate to="/#home" replace />} />

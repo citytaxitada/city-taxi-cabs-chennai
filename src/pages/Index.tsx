@@ -2,9 +2,11 @@ import { Helmet } from "react-helmet";
 import { lazy, Suspense } from "react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import TimestampBadge from "@/components/TimestampBadge";
 
 // Lazy load below-fold components for better performance
 const Services = lazy(() => import("@/components/Services"));
+const ServiceCoverage = lazy(() => import("@/components/ServiceCoverage"));
 const PopularRoutes = lazy(() => import("@/components/PopularRoutes"));
 const AboutSection = lazy(() => import("@/components/AboutSection"));
 const FAQ = lazy(() => import("@/components/FAQ"));
@@ -326,9 +328,16 @@ const Index = () => {
       <div className="min-h-screen flex flex-col">
         <Header />
         <main className="flex-1">
+          {/* Timestamp Badge */}
+          <div className="flex justify-center pt-4">
+            <TimestampBadge />
+          </div>
           <Hero />
           <Suspense fallback={<SectionLoader />}>
             <Services />
+          </Suspense>
+          <Suspense fallback={<SectionLoader />}>
+            <ServiceCoverage />
           </Suspense>
           <Suspense fallback={<SectionLoader />}>
             <AboutSection />
