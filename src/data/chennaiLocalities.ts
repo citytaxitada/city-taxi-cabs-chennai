@@ -14,8 +14,9 @@ export interface ChennaiLocality {
   landmarks: string[];
 }
 
-// Priority 10 localities for initial launch
+// 30+ localities for comprehensive Chennai coverage
 export const chennaiLocalities: ChennaiLocality[] = [
+  // ===== EXISTING 10 LOCALITIES =====
   {
     slug: "anna-nagar",
     name: "Anna Nagar",
@@ -305,6 +306,596 @@ export const chennaiLocalities: ChennaiLocality[] = [
     latitude: 13.0569,
     longitude: 80.2425,
     landmarks: ["Music Academy", "US Consulate", "Hotel Savera", "Sterling Road"]
+  },
+  
+  // ===== NEW 20 LOCALITIES =====
+  
+  // NORTH CHENNAI (5 new)
+  {
+    slug: "perambur",
+    name: "Perambur",
+    zone: "north",
+    pinCodes: ["600011", "600012"],
+    description: "Perambur is a historic North Chennai locality, home to the Integral Coach Factory (ICF), one of India's largest railway coach manufacturing units. This working-class neighborhood has excellent rail connectivity and is a major hub for travel to North Tamil Nadu and Andhra Pradesh destinations.",
+    pickupPoints: [
+      "Perambur Railway Station",
+      "ICF Colony",
+      "Perambur High Road",
+      "Vyasarpadi Junction",
+      "Perambur Barracks Road",
+      "Sembium"
+    ],
+    popularRoutes: [
+      { destination: "Tirupati", distance: "130 km", fare: "₹3,200" },
+      { destination: "Nellore", distance: "175 km", fare: "₹4,200" },
+      { destination: "Chennai Airport", distance: "22 km", fare: "₹800" },
+      { destination: "Vellore", distance: "140 km", fare: "₹2,900" }
+    ],
+    faqs: [
+      { question: "How to book a cab from Perambur to Tirupati?", answer: "Call +91 8428297982 or book online. Perambur to Tirupati sedan fare is ₹3,200-3,800. Early morning pickup available for darshan." },
+      { question: "Are cabs available from ICF Colony Perambur?", answer: "Yes, City Cabs provides doorstep pickup from ICF Colony and all Perambur areas. 24/7 service available." },
+      { question: "What is the taxi fare from Perambur to Chennai Airport?", answer: "Airport transfer from Perambur costs ₹700-900 for sedan. Journey takes 45-60 minutes depending on traffic." }
+    ],
+    latitude: 13.1072,
+    longitude: 80.2394,
+    landmarks: ["Integral Coach Factory", "Perambur Railway Station", "Sembium", "Vyasarpadi"]
+  },
+  {
+    slug: "tondiarpet",
+    name: "Tondiarpet",
+    zone: "north",
+    pinCodes: ["600081", "600021"],
+    description: "Tondiarpet is one of Chennai's oldest neighborhoods in North Chennai, known for its fishing harbor and traditional markets. Located near the port, it offers quick access to destinations in North Tamil Nadu. City Cabs provides reliable taxi services for Tondiarpet residents traveling outstation.",
+    pickupPoints: [
+      "Tondiarpet Market",
+      "Tondiarpet High Road",
+      "Fishing Harbor",
+      "Stanley Hospital",
+      "Royapuram Junction",
+      "Basin Bridge"
+    ],
+    popularRoutes: [
+      { destination: "Tirupati", distance: "135 km", fare: "₹3,300" },
+      { destination: "Srikalahasti", distance: "115 km", fare: "₹2,800" },
+      { destination: "Chennai Airport", distance: "25 km", fare: "₹900" },
+      { destination: "Nellore", distance: "180 km", fare: "₹4,300" }
+    ],
+    faqs: [
+      { question: "Can I book a cab from Tondiarpet to Tirupati?", answer: "Yes, one-way sedan fare from Tondiarpet to Tirupati is ₹3,300-3,800. Book 24 hours in advance for guaranteed availability." },
+      { question: "Are airport cabs available from Tondiarpet?", answer: "Yes, airport transfer from Tondiarpet costs ₹800-1,000. Pre-book for early morning flights." },
+      { question: "What is the best route from Tondiarpet to outstation destinations?", answer: "Via Ponneri-Tada route for Tirupati/Nellore. City Cabs drivers know the fastest routes avoiding traffic." }
+    ],
+    latitude: 13.1247,
+    longitude: 80.2878,
+    landmarks: ["Tondiarpet Market", "Stanley Hospital", "Fishing Harbor", "Basin Bridge"]
+  },
+  {
+    slug: "royapuram",
+    name: "Royapuram",
+    zone: "north",
+    pinCodes: ["600013"],
+    description: "Royapuram is a port-side locality in North Chennai, home to Chennai Port and historic George Town. This industrial area has excellent connectivity to North India destinations. City Cabs serves Royapuram with reliable outstation and airport cab services for port employees and residents.",
+    pickupPoints: [
+      "Chennai Port",
+      "Royapuram Railway Station",
+      "George Town",
+      "First Line Beach",
+      "Old Jail Road",
+      "Kasimedu"
+    ],
+    popularRoutes: [
+      { destination: "Tirupati", distance: "132 km", fare: "₹3,200" },
+      { destination: "Chennai Central", distance: "5 km", fare: "₹250" },
+      { destination: "Chennai Airport", distance: "23 km", fare: "₹850" },
+      { destination: "Bangalore", distance: "360 km", fare: "₹7,000" }
+    ],
+    faqs: [
+      { question: "Are cabs available from Chennai Port Royapuram?", answer: "Yes, City Cabs serves Chennai Port area 24/7. Pickup from port gates for outstation and airport travel." },
+      { question: "What is the fare from Royapuram to Chennai Central?", answer: "Just ₹200-300 for local transfer. Quick 15-20 minute ride to Chennai Central Railway Station." },
+      { question: "Can I book a cab from Royapuram for Tirupati pilgrimage?", answer: "Yes, one-way fare ₹3,200-3,700. Round trip packages also available with temple darshan time included." }
+    ],
+    latitude: 13.1100,
+    longitude: 80.2920,
+    landmarks: ["Chennai Port", "George Town", "Kasimedu", "First Line Beach"]
+  },
+  {
+    slug: "ennore",
+    name: "Ennore",
+    zone: "north",
+    pinCodes: ["600057", "600120"],
+    description: "Ennore is an industrial suburb in North Chennai, home to Ennore Port and major thermal power stations. This rapidly developing area serves as a gateway to destinations in North Tamil Nadu and Andhra Pradesh. City Cabs provides 24/7 cab services for Ennore's industrial workforce.",
+    pickupPoints: [
+      "Ennore Port",
+      "Ennore Thermal Power Station",
+      "Ennore Kuppam",
+      "Tiruvottiyur High Road",
+      "Kathivakkam",
+      "Vallur"
+    ],
+    popularRoutes: [
+      { destination: "Tirupati", distance: "120 km", fare: "₹3,000" },
+      { destination: "Pulicat Lake", distance: "25 km", fare: "₹700" },
+      { destination: "Chennai Airport", distance: "30 km", fare: "₹1,100" },
+      { destination: "Tada (Sri City)", distance: "50 km", fare: "₹1,500" }
+    ],
+    faqs: [
+      { question: "Are cabs available from Ennore Port area?", answer: "Yes, City Cabs serves Ennore Port, thermal plants, and industrial areas 24/7. Shift drop and pickup available." },
+      { question: "What is the taxi fare from Ennore to Tirupati?", answer: "Sedan fare ₹3,000-3,500. Ennore has excellent highway access to Tirupati via Ponneri." },
+      { question: "Can I book a cab from Ennore to Pulicat Lake?", answer: "Yes, day trip to Pulicat Lake starts at ₹1,500. Perfect for bird watching and boating." }
+    ],
+    latitude: 13.2142,
+    longitude: 80.3189,
+    landmarks: ["Ennore Port", "Thermal Power Station", "Kathivakkam", "Vallur"]
+  },
+  {
+    slug: "kolathur",
+    name: "Kolathur",
+    zone: "north",
+    pinCodes: ["600099", "600050"],
+    description: "Kolathur is a fast-growing residential suburb in North Chennai, known for affordable housing and excellent connectivity to the city center. With proximity to the Chennai Bypass, Kolathur offers easy access to outstation destinations. City Cabs serves Kolathur with reliable taxi services.",
+    pickupPoints: [
+      "Kolathur Bus Stand",
+      "Retteri Junction",
+      "Kolathur Lake",
+      "Puzhal Road",
+      "Villivakkam Junction",
+      "Ambattur Industrial Estate"
+    ],
+    popularRoutes: [
+      { destination: "Tirupati", distance: "135 km", fare: "₹3,400" },
+      { destination: "Vellore", distance: "130 km", fare: "₹2,700" },
+      { destination: "Chennai Airport", distance: "20 km", fare: "₹750" },
+      { destination: "Bangalore", distance: "340 km", fare: "₹6,500" }
+    ],
+    faqs: [
+      { question: "How to book a cab from Kolathur to Tirupati?", answer: "Call +91 8428297982 or book online. Kolathur to Tirupati sedan fare is ₹3,400-3,900. Doorstep pickup available." },
+      { question: "Are cabs available from Retteri Junction?", answer: "Yes, City Cabs serves Retteri, Villivakkam, and all Kolathur areas. 24/7 booking available." },
+      { question: "What is the airport taxi fare from Kolathur?", answer: "Chennai Airport transfer from Kolathur costs ₹700-900. Takes 40-50 minutes via Chennai Bypass." }
+    ],
+    latitude: 13.1233,
+    longitude: 80.2128,
+    landmarks: ["Kolathur Lake", "Retteri Junction", "Ambattur Industrial Estate", "Puzhal"]
+  },
+  
+  // SOUTH CHENNAI (7 new)
+  {
+    slug: "thiruvanmiyur",
+    name: "Thiruvanmiyur",
+    zone: "south",
+    pinCodes: ["600041"],
+    description: "Thiruvanmiyur is a premium coastal locality in South Chennai, marking the beginning of ECR (East Coast Road). Known for the ancient Marundeeswarar Temple and scenic beach, it's a popular starting point for Pondicherry and Mahabalipuram trips. City Cabs provides 24/7 outstation services from Thiruvanmiyur.",
+    pickupPoints: [
+      "Thiruvanmiyur Bus Depot",
+      "Marundeeswarar Temple",
+      "Thiruvanmiyur Beach",
+      "LIC Colony",
+      "ECR Junction",
+      "Indira Nagar"
+    ],
+    popularRoutes: [
+      { destination: "Pondicherry", distance: "140 km", fare: "₹2,900" },
+      { destination: "Mahabalipuram", distance: "45 km", fare: "₹1,200" },
+      { destination: "Chennai Airport", distance: "18 km", fare: "₹650" },
+      { destination: "Auroville", distance: "135 km", fare: "₹3,200" }
+    ],
+    faqs: [
+      { question: "What is the cab fare from Thiruvanmiyur to Pondicherry?", answer: "Sedan fare ₹2,900-3,400. Scenic ECR route takes 2.5-3 hours. SUV fare ₹4,200-4,800." },
+      { question: "Can I book a cab from Thiruvanmiyur to Mahabalipuram?", answer: "Yes, one-way fare ₹1,200-1,500. Perfect for day trips to shore temple and monuments." },
+      { question: "Are airport cabs available from Thiruvanmiyur?", answer: "Yes, airport transfer ₹600-800. Pre-book for early morning/late night flights." }
+    ],
+    latitude: 12.9830,
+    longitude: 80.2594,
+    landmarks: ["Marundeeswarar Temple", "Thiruvanmiyur Beach", "ECR Junction", "LIC Colony"]
+  },
+  {
+    slug: "besant-nagar",
+    name: "Besant Nagar",
+    zone: "south",
+    pinCodes: ["600090"],
+    description: "Besant Nagar is an upscale coastal locality in South Chennai, famous for Elliot's Beach (Bessie Beach) and the Velankanni Church. This premium residential area attracts tourists and residents alike. City Cabs provides reliable taxi services for beach lovers and outstation travelers from Besant Nagar.",
+    pickupPoints: [
+      "Elliot's Beach",
+      "Velankanni Church",
+      "Kalakshetra Colony",
+      "Besant Nagar Bus Stand",
+      "Theosophical Society Gate",
+      "2nd Avenue"
+    ],
+    popularRoutes: [
+      { destination: "Pondicherry", distance: "150 km", fare: "₹3,000" },
+      { destination: "Mahabalipuram", distance: "50 km", fare: "₹1,300" },
+      { destination: "Chennai Airport", distance: "17 km", fare: "₹600" },
+      { destination: "Yelagiri", distance: "220 km", fare: "₹4,400" }
+    ],
+    faqs: [
+      { question: "How to book a cab from Besant Nagar to Pondicherry?", answer: "Call +91 8428297982. Besant Nagar to Pondicherry sedan fare ₹3,000-3,500. ECR scenic route recommended." },
+      { question: "Are cabs available from Elliot's Beach area?", answer: "Yes, City Cabs serves all Besant Nagar areas including Elliot's Beach 24/7. Beach-side hotel pickups available." },
+      { question: "What is the airport taxi fare from Besant Nagar?", answer: "Airport transfer costs ₹550-750. Quick 30-35 minute ride via Adyar." }
+    ],
+    latitude: 13.0007,
+    longitude: 80.2670,
+    landmarks: ["Elliot's Beach", "Velankanni Church", "Kalakshetra", "Theosophical Society"]
+  },
+  {
+    slug: "perungudi",
+    name: "Perungudi",
+    zone: "south",
+    pinCodes: ["600096"],
+    description: "Perungudi is a major IT hub on OMR, home to Olympia Tech Park, Ascendas IT Park, and numerous software companies. Located at the starting point of the IT corridor, Perungudi has high demand for airport and outstation cabs. City Cabs serves IT professionals with 24/7 taxi services.",
+    pickupPoints: [
+      "Olympia Tech Park",
+      "Ascendas IT Park",
+      "Perungudi Bus Stand",
+      "Perungudi Toll Plaza",
+      "NIOT",
+      "Kandanchavadi"
+    ],
+    popularRoutes: [
+      { destination: "Chennai Airport", distance: "14 km", fare: "₹550" },
+      { destination: "Pondicherry", distance: "140 km", fare: "₹2,900" },
+      { destination: "Mahabalipuram", distance: "40 km", fare: "₹1,100" },
+      { destination: "Bangalore", distance: "340 km", fare: "₹6,500" }
+    ],
+    faqs: [
+      { question: "Are cabs available from Perungudi IT parks?", answer: "Yes, City Cabs provides pickup from all Perungudi IT parks including Olympia, Ascendas, and others. Corporate billing available." },
+      { question: "What is the airport fare from Perungudi?", answer: "Airport transfer ₹500-650. Quick 25-30 minute ride. Flight tracking available." },
+      { question: "Can I book late night cabs from Perungudi?", answer: "Yes, 24/7 service for IT shift drops and pickups. Night surcharge applies after 10 PM." }
+    ],
+    latitude: 12.9634,
+    longitude: 80.2435,
+    landmarks: ["Olympia Tech Park", "Perungudi Toll", "NIOT", "Kandanchavadi"]
+  },
+  {
+    slug: "pallikaranai",
+    name: "Pallikaranai",
+    zone: "south",
+    pinCodes: ["600100"],
+    description: "Pallikaranai is a growing residential suburb in South Chennai, located along the IT corridor. Known for the Pallikaranai Marshland (wetland ecosystem), this area offers affordable housing near major IT parks. City Cabs provides reliable taxi services for Pallikaranai residents.",
+    pickupPoints: [
+      "Pallikaranai Signal",
+      "Velachery Road Junction",
+      "Medavakkam Road",
+      "Pallikaranai Marshland",
+      "Okkiyam Thoraipakkam Road",
+      "Koot Road"
+    ],
+    popularRoutes: [
+      { destination: "Chennai Airport", distance: "13 km", fare: "₹500" },
+      { destination: "Pondicherry", distance: "145 km", fare: "₹3,000" },
+      { destination: "Mahabalipuram", distance: "35 km", fare: "₹950" },
+      { destination: "Tirupati", distance: "145 km", fare: "₹3,500" }
+    ],
+    faqs: [
+      { question: "How to book a cab from Pallikaranai?", answer: "Call +91 8428297982 or book online. Doorstep pickup from all Pallikaranai areas." },
+      { question: "What is the airport taxi fare from Pallikaranai?", answer: "Airport transfer ₹450-600. 20-25 minute journey via Velachery." },
+      { question: "Are cabs available for early morning airport drops?", answer: "Yes, City Cabs operates 24/7. Pre-book for 3 AM, 4 AM pickups." }
+    ],
+    latitude: 12.9383,
+    longitude: 80.2051,
+    landmarks: ["Pallikaranai Marshland", "Velachery Road", "Medavakkam Road", "Koot Road"]
+  },
+  {
+    slug: "medavakkam",
+    name: "Medavakkam",
+    zone: "south",
+    pinCodes: ["600100"],
+    description: "Medavakkam is a rapidly developing residential suburb in South Chennai, offering affordable housing with good connectivity to OMR IT corridor. Located between Velachery and Sholinganallur, Medavakkam residents frequently book cabs for airport transfers and outstation trips.",
+    pickupPoints: [
+      "Medavakkam Junction",
+      "Medavakkam Tank",
+      "Jalladianpet",
+      "Perumbakkam Road",
+      "Kovilambakkam",
+      "Keelkattalai"
+    ],
+    popularRoutes: [
+      { destination: "Chennai Airport", distance: "11 km", fare: "₹450" },
+      { destination: "Pondicherry", distance: "150 km", fare: "₹3,100" },
+      { destination: "Mahabalipuram", distance: "40 km", fare: "₹1,100" },
+      { destination: "Bangalore", distance: "335 km", fare: "₹6,400" }
+    ],
+    faqs: [
+      { question: "Are cabs available from Medavakkam to Chennai Airport?", answer: "Yes, airport transfer ₹400-550. Quick 20-25 minute ride via Velachery." },
+      { question: "What is the taxi fare from Medavakkam to Pondicherry?", answer: "Sedan fare ₹3,100-3,600. Journey takes 3 hours via OMR-ECR." },
+      { question: "Can I book round trip cabs from Medavakkam?", answer: "Yes, round trip packages available with 250km/day minimum. Driver accommodation included." }
+    ],
+    latitude: 12.9200,
+    longitude: 80.1928,
+    landmarks: ["Medavakkam Tank", "Jalladianpet", "Kovilambakkam", "Perumbakkam"]
+  },
+  {
+    slug: "sholinganallur",
+    name: "Sholinganallur",
+    zone: "south",
+    pinCodes: ["600119"],
+    description: "Sholinganallur is the heart of Chennai's IT corridor on OMR, home to SIPCOT IT Park, RMZ Millenia, and major MNCs. This tech hub has the highest demand for corporate cabs and airport transfers. City Cabs serves IT professionals and residents with premium taxi services.",
+    pickupPoints: [
+      "SIPCOT IT Park",
+      "RMZ Millenia",
+      "Sholinganallur Junction",
+      "Kazhipattur",
+      "Semmencherry",
+      "Navalur OMR"
+    ],
+    popularRoutes: [
+      { destination: "Chennai Airport", distance: "18 km", fare: "₹700" },
+      { destination: "Pondicherry", distance: "125 km", fare: "₹2,700" },
+      { destination: "Mahabalipuram", distance: "25 km", fare: "₹700" },
+      { destination: "Bangalore", distance: "330 km", fare: "₹6,300" }
+    ],
+    faqs: [
+      { question: "Are cabs available from SIPCOT IT Park?", answer: "Yes, City Cabs provides 24/7 pickup from all IT parks in Sholinganallur. Corporate accounts available." },
+      { question: "What is the airport fare from Sholinganallur?", answer: "Airport transfer ₹650-850. Takes 35-45 minutes depending on traffic." },
+      { question: "Can I book daily office cabs from Sholinganallur?", answer: "Yes, monthly corporate packages available for IT employees. Contact for custom quotes." }
+    ],
+    latitude: 12.9010,
+    longitude: 80.2279,
+    landmarks: ["SIPCOT IT Park", "RMZ Millenia", "Kazhipattur", "Navalur"]
+  },
+  {
+    slug: "chromepet",
+    name: "Chromepet",
+    zone: "south",
+    pinCodes: ["600044"],
+    description: "Chromepet is a major residential and industrial suburb in South Chennai, known for footwear manufacturing and leather industries. With excellent rail connectivity and proximity to Chennai Airport, Chromepet is a popular base for outstation travel. City Cabs serves Chromepet 24/7.",
+    pickupPoints: [
+      "Chromepet Railway Station",
+      "GST Road Chromepet",
+      "Hasthinapuram",
+      "MIT Road",
+      "Radha Nagar",
+      "Pallavaram Junction"
+    ],
+    popularRoutes: [
+      { destination: "Chennai Airport", distance: "5 km", fare: "₹300" },
+      { destination: "Pondicherry", distance: "145 km", fare: "₹2,900" },
+      { destination: "Tirupati", distance: "130 km", fare: "₹3,200" },
+      { destination: "Madurai", distance: "450 km", fare: "₹8,500" }
+    ],
+    faqs: [
+      { question: "What is the airport fare from Chromepet?", answer: "Just ₹250-350! Chromepet is very close to Chennai Airport. 10-15 minute ride." },
+      { question: "Are cabs available from Chromepet Railway Station?", answer: "Yes, train arrival pickups available. Pre-book with train number for guaranteed pickup." },
+      { question: "Can I book a cab from Chromepet to Madurai?", answer: "Yes, one-way sedan fare ₹8,500-9,500. 7-8 hour journey via NH44." }
+    ],
+    latitude: 12.9516,
+    longitude: 80.1416,
+    landmarks: ["Chromepet Railway Station", "MIT", "Hasthinapuram", "Pallavaram"]
+  },
+  
+  // CENTRAL CHENNAI (4 new)
+  {
+    slug: "mylapore",
+    name: "Mylapore",
+    zone: "central",
+    pinCodes: ["600004"],
+    description: "Mylapore is one of Chennai's oldest and most culturally significant neighborhoods, home to the iconic Kapaleeshwarar Temple and San Thome Cathedral. This heritage locality attracts tourists and devotees year-round. City Cabs provides reliable taxi services for temple visits and outstation trips from Mylapore.",
+    pickupPoints: [
+      "Kapaleeshwarar Temple",
+      "San Thome Cathedral",
+      "Luz Corner",
+      "Mylapore Tank",
+      "R.K. Salai",
+      "Mandaveli"
+    ],
+    popularRoutes: [
+      { destination: "Tirupati", distance: "135 km", fare: "₹3,400" },
+      { destination: "Mahabalipuram", distance: "55 km", fare: "₹1,400" },
+      { destination: "Chennai Airport", distance: "15 km", fare: "₹600" },
+      { destination: "Pondicherry", distance: "155 km", fare: "₹3,200" }
+    ],
+    faqs: [
+      { question: "Can I book a cab from Mylapore to Tirupati?", answer: "Yes, one-way sedan fare ₹3,400-3,900. Early morning pickup available for darshan." },
+      { question: "Are cabs available near Kapaleeshwarar Temple?", answer: "Yes, City Cabs serves all Mylapore areas 24/7. Temple vicinity pickup available." },
+      { question: "What is the airport taxi fare from Mylapore?", answer: "Airport transfer ₹550-700. Takes 30-40 minutes via Adyar." }
+    ],
+    latitude: 13.0339,
+    longitude: 80.2676,
+    landmarks: ["Kapaleeshwarar Temple", "San Thome Cathedral", "Mylapore Tank", "Luz Corner"]
+  },
+  {
+    slug: "egmore",
+    name: "Egmore",
+    zone: "central",
+    pinCodes: ["600008"],
+    description: "Egmore is a historic Central Chennai locality, home to Chennai Egmore Railway Station, Government Museum, and Connemara Public Library. This heritage area serves as a major transit hub for travelers across South India. City Cabs provides 24/7 station pickup and outstation services from Egmore.",
+    pickupPoints: [
+      "Egmore Railway Station",
+      "Government Museum",
+      "Egmore High Road",
+      "Poonamallee High Road",
+      "Kilpauk Garden",
+      "Sterling Road"
+    ],
+    popularRoutes: [
+      { destination: "Chennai Airport", distance: "15 km", fare: "₹550" },
+      { destination: "Tirupati", distance: "140 km", fare: "₹3,500" },
+      { destination: "Bangalore", distance: "350 km", fare: "₹6,700" },
+      { destination: "Pondicherry", distance: "160 km", fare: "₹3,300" }
+    ],
+    faqs: [
+      { question: "Are cabs available at Egmore Railway Station?", answer: "Yes, City Cabs provides train arrival pickups 24/7. Pre-book with train number for guaranteed service." },
+      { question: "What is the fare from Egmore to Chennai Airport?", answer: "Airport transfer ₹500-650. Takes 30-40 minutes via Anna Salai." },
+      { question: "Can I book outstation cabs from Egmore?", answer: "Yes, all outstation destinations available. Egmore has excellent highway connectivity." }
+    ],
+    latitude: 13.0732,
+    longitude: 80.2609,
+    landmarks: ["Egmore Railway Station", "Government Museum", "Connemara Library", "Kilpauk Garden"]
+  },
+  {
+    slug: "kilpauk",
+    name: "Kilpauk",
+    zone: "central",
+    pinCodes: ["600010"],
+    description: "Kilpauk is a central Chennai locality known for Kilpauk Medical College Hospital, one of Chennai's premier government hospitals. This well-connected residential area offers easy access to all parts of the city. City Cabs provides reliable taxi services for medical travel and outstation trips from Kilpauk.",
+    pickupPoints: [
+      "Kilpauk Medical College",
+      "Kilpauk Garden",
+      "Poonamallee High Road",
+      "Kilpauk Bridge",
+      "Aminjikarai Junction",
+      "Chetpet"
+    ],
+    popularRoutes: [
+      { destination: "Chennai Airport", distance: "17 km", fare: "₹650" },
+      { destination: "Vellore CMC", distance: "135 km", fare: "₹2,800" },
+      { destination: "Tirupati", distance: "145 km", fare: "₹3,500" },
+      { destination: "Bangalore", distance: "345 km", fare: "₹6,600" }
+    ],
+    faqs: [
+      { question: "Are cabs available from Kilpauk Medical College?", answer: "Yes, 24/7 pickup from KMC and surrounding areas. Medical emergency travel available." },
+      { question: "What is the fare from Kilpauk to Vellore CMC?", answer: "Sedan fare ₹2,800-3,300. 2.5-3 hour journey. Medical travel packages available." },
+      { question: "Can I book airport cabs from Kilpauk?", answer: "Yes, airport transfer ₹600-750. Pre-book for early morning flights." }
+    ],
+    latitude: 13.0833,
+    longitude: 80.2417,
+    landmarks: ["Kilpauk Medical College", "Kilpauk Garden", "Aminjikarai", "Chetpet"]
+  },
+  {
+    slug: "kodambakkam",
+    name: "Kodambakkam",
+    zone: "central",
+    pinCodes: ["600024"],
+    description: "Kodambakkam is Chennai's entertainment hub, home to the Tamil film industry's major studios and production houses. Often called 'Kollywood', this vibrant locality attracts film industry professionals and tourists. City Cabs serves Kodambakkam with reliable taxi services for studios and outstation travel.",
+    pickupPoints: [
+      "Kodambakkam High Road",
+      "AVM Studios",
+      "Vadapalani Junction",
+      "Ashok Pillar",
+      "Mahalingapuram",
+      "West Mambalam"
+    ],
+    popularRoutes: [
+      { destination: "Chennai Airport", distance: "14 km", fare: "₹550" },
+      { destination: "Pondicherry", distance: "155 km", fare: "₹3,100" },
+      { destination: "Tirupati", distance: "140 km", fare: "₹3,400" },
+      { destination: "Rameshwaram", distance: "550 km", fare: "₹10,500" }
+    ],
+    faqs: [
+      { question: "Are cabs available from Kodambakkam film studios?", answer: "Yes, City Cabs serves all studios and production houses. Film industry packages available." },
+      { question: "What is the airport fare from Kodambakkam?", answer: "Airport transfer ₹500-650. Takes 30-35 minutes via Guindy." },
+      { question: "Can I book a cab from Vadapalani Temple?", answer: "Yes, temple area pickup available 24/7. Tirupati packages from Vadapalani also available." }
+    ],
+    latitude: 13.0510,
+    longitude: 80.2206,
+    landmarks: ["AVM Studios", "Vadapalani Temple", "Ashok Pillar", "Mahalingapuram"]
+  },
+  
+  // WEST CHENNAI (4 new)
+  {
+    slug: "vadapalani",
+    name: "Vadapalani",
+    zone: "west",
+    pinCodes: ["600026"],
+    description: "Vadapalani is a major hub in West Chennai, famous for the Vadapalani Murugan Temple and its proximity to the film industry. This well-connected locality offers excellent access to highways for outstation travel. City Cabs provides 24/7 taxi services for temple visits and long-distance trips from Vadapalani.",
+    pickupPoints: [
+      "Vadapalani Murugan Temple",
+      "Vadapalani Bus Terminus",
+      "Arcot Road",
+      "Forum Vijaya Mall",
+      "Vadapalani Metro Station",
+      "100 Feet Road"
+    ],
+    popularRoutes: [
+      { destination: "Tirupati", distance: "140 km", fare: "₹3,400" },
+      { destination: "Chennai Airport", distance: "12 km", fare: "₹500" },
+      { destination: "Palani", distance: "350 km", fare: "₹6,800" },
+      { destination: "Bangalore", distance: "340 km", fare: "₹6,500" }
+    ],
+    faqs: [
+      { question: "Can I book a cab from Vadapalani Temple to Palani?", answer: "Yes, Vadapalani to Palani (Lord Murugan temple tour) sedan fare ₹6,800-7,500. Pilgrimage packages available." },
+      { question: "What is the airport fare from Vadapalani?", answer: "Airport transfer ₹450-600. Quick 25-30 minute ride via Guindy." },
+      { question: "Are cabs available from Forum Vijaya Mall?", answer: "Yes, City Cabs provides pickup from Forum Vijaya Mall and all Vadapalani areas." }
+    ],
+    latitude: 13.0525,
+    longitude: 80.2128,
+    landmarks: ["Vadapalani Murugan Temple", "Forum Vijaya Mall", "Vadapalani Metro", "Arcot Road"]
+  },
+  {
+    slug: "ashok-nagar",
+    name: "Ashok Nagar",
+    zone: "west",
+    pinCodes: ["600083"],
+    description: "Ashok Nagar is a well-planned residential locality in West Chennai, known for its organized streets and middle-class housing. With excellent connectivity via Arcot Road, Ashok Nagar offers easy access to outstation destinations. City Cabs serves Ashok Nagar residents with reliable taxi services.",
+    pickupPoints: [
+      "Ashok Nagar Bus Stand",
+      "6th Avenue",
+      "10th Avenue",
+      "Arcot Road Junction",
+      "West K.K. Nagar",
+      "Ashok Pillar"
+    ],
+    popularRoutes: [
+      { destination: "Chennai Airport", distance: "13 km", fare: "₹500" },
+      { destination: "Pondicherry", distance: "155 km", fare: "₹3,100" },
+      { destination: "Tirupati", distance: "140 km", fare: "₹3,400" },
+      { destination: "Ooty", distance: "530 km", fare: "₹9,500" }
+    ],
+    faqs: [
+      { question: "How to book a cab from Ashok Nagar?", answer: "Call +91 8428297982 or book online. Doorstep pickup from all Ashok Nagar avenues." },
+      { question: "What is the airport taxi fare from Ashok Nagar?", answer: "Airport transfer ₹450-600. Takes 25-30 minutes via Guindy." },
+      { question: "Are outstation cabs available 24/7?", answer: "Yes, City Cabs operates 24/7 in Ashok Nagar. Early morning and late night pickups available." }
+    ],
+    latitude: 13.0375,
+    longitude: 80.2128,
+    landmarks: ["Ashok Nagar 6th Avenue", "Arcot Road", "Ashok Pillar", "K.K. Nagar"]
+  },
+  {
+    slug: "kk-nagar",
+    name: "K.K. Nagar",
+    zone: "west",
+    pinCodes: ["600078"],
+    description: "K.K. Nagar (Kalaignar Karunanidhi Nagar) is a prominent residential locality in West Chennai, known for organized streets and good civic amenities. Well-connected via Arcot Road and Inner Ring Road, K.K. Nagar offers excellent outstation travel options. City Cabs provides reliable taxi services here.",
+    pickupPoints: [
+      "K.K. Nagar Bus Stand",
+      "100 Feet Road",
+      "P.T. Rajan Salai",
+      "Anna Arch",
+      "South K.K. Nagar",
+      "Nesapakkam"
+    ],
+    popularRoutes: [
+      { destination: "Chennai Airport", distance: "11 km", fare: "₹450" },
+      { destination: "Tirupati", distance: "138 km", fare: "₹3,300" },
+      { destination: "Pondicherry", distance: "158 km", fare: "₹3,200" },
+      { destination: "Madurai", distance: "460 km", fare: "₹8,800" }
+    ],
+    faqs: [
+      { question: "Are cabs available from K.K. Nagar 100 Feet Road?", answer: "Yes, City Cabs serves all K.K. Nagar areas 24/7. Pickup from 100 Feet Road, Anna Arch, and all streets." },
+      { question: "What is the airport fare from K.K. Nagar?", answer: "Airport transfer ₹400-550. Quick 20-25 minute ride via Guindy." },
+      { question: "Can I book a round trip to Tirupati from K.K. Nagar?", answer: "Yes, round trip packages available with darshan time. Sedan ₹6,500-7,500, SUV ₹9,500-11,000." }
+    ],
+    latitude: 13.0333,
+    longitude: 80.2000,
+    landmarks: ["K.K. Nagar 100 Feet Road", "Anna Arch", "Nesapakkam", "P.T. Rajan Salai"]
+  },
+  {
+    slug: "mogappair",
+    name: "Mogappair",
+    zone: "west",
+    pinCodes: ["600037", "600107"],
+    description: "Mogappair is a rapidly growing residential suburb in West Chennai, located near Ambattur Industrial Estate. With excellent connectivity to Chennai Bypass and Inner Ring Road, Mogappair offers quick access to airport and outstation destinations. City Cabs serves Mogappair with 24/7 taxi services.",
+    pickupPoints: [
+      "Mogappair Bus Terminus",
+      "Golden Flats",
+      "Mogappair East",
+      "Mogappair West",
+      "Nolambur",
+      "Ambattur OT"
+    ],
+    popularRoutes: [
+      { destination: "Chennai Airport", distance: "18 km", fare: "₹700" },
+      { destination: "Tirupati", distance: "135 km", fare: "₹3,300" },
+      { destination: "Vellore", distance: "125 km", fare: "₹2,600" },
+      { destination: "Bangalore", distance: "335 km", fare: "₹6,400" }
+    ],
+    faqs: [
+      { question: "How to book a cab from Mogappair to Chennai Airport?", answer: "Call +91 8428297982. Airport transfer ₹650-800. Takes 35-45 minutes via Chennai Bypass." },
+      { question: "Are cabs available from Mogappair Golden Flats?", answer: "Yes, doorstep pickup from Golden Flats and all Mogappair areas 24/7." },
+      { question: "What is the taxi fare from Mogappair to Tirupati?", answer: "One-way sedan fare ₹3,300-3,800. Early morning pickup available for darshan." }
+    ],
+    latitude: 13.0833,
+    longitude: 80.1750,
+    landmarks: ["Mogappair Golden Flats", "Nolambur", "Ambattur OT", "Anna Nagar West Extension"]
   }
 ];
 
@@ -316,9 +907,9 @@ export const getLocalitiesByZone = (zone: 'north' | 'south' | 'central' | 'west'
 export const getLocalityBySlug = (slug: string) => 
   chennaiLocalities.find(loc => loc.slug === slug);
 
-// Get top localities for home page (8-12 featured)
+// Get top localities for home page (featured)
 export const getTopLocalities = () => 
-  chennaiLocalities.slice(0, 10);
+  chennaiLocalities.slice(0, 12);
 
 // Zone labels
 export const zoneLabels = {
