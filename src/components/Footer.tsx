@@ -144,6 +144,7 @@ const Footer = () => {
             <Link to="/delivery-policy" className="text-muted-foreground hover:text-primary transition-colors py-1">Delivery Policy</Link>
             <Link to="/data-deletion" className="text-muted-foreground hover:text-primary transition-colors py-1">Data Deletion</Link>
             <Link to="/best-practices" className="text-muted-foreground hover:text-primary transition-colors py-1">Best Practices</Link>
+            <Link to="/sitemap" className="text-muted-foreground hover:text-primary transition-colors py-1">Sitemap</Link>
           </nav>
         </div>
 
