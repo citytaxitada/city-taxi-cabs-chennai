@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import { Link } from "react-router-dom";
 import { ChevronRight, Home } from "lucide-react";
 import SocialShare from "@/components/SocialShare";
+import TimestampBadge from "@/components/TimestampBadge";
 
 const Services = lazy(() => import("@/components/Services"));
 const Footer = lazy(() => import("@/components/Footer"));
@@ -35,6 +36,8 @@ const ServicesPage = () => {
         "url": pageUrl,
         "name": pageTitle,
         "description": "Professional cab services in Chennai including outstation trips, airport transfers, local rentals, and tour packages. 24/7 availability with transparent pricing.",
+        "datePublished": "2024-01-15",
+        "dateModified": "2025-12-18",
         "isPartOf": { "@id": "https://cabschennai.in/#website" },
         "primaryImageOfPage": {
           "@type": "ImageObject",
@@ -194,11 +197,12 @@ const ServicesPage = () => {
 
         {/* Social Share */}
         <div className="container px-4">
-        <SocialShare 
+          <SocialShare 
             url={pageUrl} 
             title="Cab Services in Chennai | City Cabs"
             description="Professional cab services including outstation trips, airport transfers, local rentals, and tour packages."
           />
+          <TimestampBadge className="mt-4" />
         </div>
 
         {/* Services Component */}
