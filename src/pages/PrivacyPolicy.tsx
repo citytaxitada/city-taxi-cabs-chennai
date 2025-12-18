@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SocialShare from "@/components/SocialShare";
+import TimestampBadge from "@/components/TimestampBadge";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -23,6 +24,8 @@ const PrivacyPolicy = () => {
         "name": "Privacy Policy - City Cabs Chennai",
         "description": "Privacy Policy for City Cabs Chennai. Learn how we collect, use, and protect your personal information.",
         "inLanguage": "en-IN",
+        "datePublished": "2024-01-15",
+        "dateModified": "2025-12-18",
         "isPartOf": {
           "@type": "WebSite",
           "@id": "https://cabschennai.in",
@@ -146,9 +149,13 @@ const PrivacyPolicy = () => {
               </BreadcrumbList>
             </Breadcrumb>
             
+            <div className="flex justify-center mb-6">
+              <TimestampBadge />
+            </div>
+
             <h1 className="text-4xl font-bold text-foreground mb-8">Privacy Policy</h1>
             
-            <SocialShare 
+            <SocialShare
               url="https://cabschennai.in/privacy-policy"
               title="Privacy Policy - City Cabs Chennai"
               description="Learn how City Cabs Chennai collects, uses, and protects your personal information."

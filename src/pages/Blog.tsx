@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 const Footer = lazy(() => import("@/components/Footer"));
 import SocialShare from "@/components/SocialShare";
+import TimestampBadge from "@/components/TimestampBadge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Breadcrumb,
@@ -132,7 +133,9 @@ const Blog = () => {
         "url": "https://cabschennai.in/blog",
         "name": "Travel Blog - City Cabs Chennai",
         "description": "Travel tips, destination guides, and expert advice for journeys across Tamil Nadu",
-        "isPartOf": { "@id": "https://cabschennai.in/blog#website" }
+        "isPartOf": { "@id": "https://cabschennai.in/blog#website" },
+        "datePublished": "2024-01-15",
+        "dateModified": "2025-12-18"
       },
       {
         "@type": "WebSite",
@@ -176,6 +179,11 @@ const Blog = () => {
         <Header />
         
         <main className="container mx-auto px-4 py-16">
+          {/* Timestamp Badge */}
+          <div className="flex justify-center pt-4 pb-2">
+            <TimestampBadge />
+          </div>
+
           {/* Breadcrumb */}
           <div className="pt-4 pb-8">
             <Breadcrumb>

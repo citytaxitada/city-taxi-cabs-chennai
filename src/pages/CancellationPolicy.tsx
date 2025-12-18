@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SocialShare from "@/components/SocialShare";
+import TimestampBadge from "@/components/TimestampBadge";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -24,6 +25,8 @@ const CancellationPolicy = () => {
         description:
           "Cancellation Policy for City Cabs Chennai bookings. Learn about our cancellation terms and charges.",
         inLanguage: "en-IN",
+        datePublished: "2024-01-15",
+        dateModified: "2025-12-18",
         isPartOf: {
           "@type": "WebSite",
           "@id": "https://cabschennai.in",
@@ -154,9 +157,13 @@ const CancellationPolicy = () => {
               </BreadcrumbList>
             </Breadcrumb>
 
+            <div className="flex justify-center mb-6">
+              <TimestampBadge />
+            </div>
+
             <h1 className="text-4xl font-bold text-foreground mb-8">Cancellation Policy</h1>
 
-            <SocialShare 
+            <SocialShare
               url="https://cabschennai.in/cancellation-policy"
               title="Cancellation Policy - City Cabs Chennai"
               description="Learn about City Cabs Chennai cancellation terms and charges."

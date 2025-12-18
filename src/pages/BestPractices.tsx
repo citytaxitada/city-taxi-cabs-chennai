@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SocialShare from "@/components/SocialShare";
+import TimestampBadge from "@/components/TimestampBadge";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -23,6 +24,8 @@ const BestPractices = () => {
         "name": "Best Practices - Cab Booking | City Cabs Chennai",
         "description": "Best practices for booking and using cab services with City Cabs Chennai. Tips for a smooth and safe journey.",
         "inLanguage": "en-IN",
+        "datePublished": "2024-01-15",
+        "dateModified": "2025-12-18",
         "isPartOf": {
           "@type": "WebSite",
           "@id": "https://cabschennai.in",
@@ -168,9 +171,13 @@ const BestPractices = () => {
               </BreadcrumbList>
             </Breadcrumb>
             
+            <div className="flex justify-center mb-6">
+              <TimestampBadge />
+            </div>
+
             <h1 className="text-4xl font-bold text-foreground mb-8">Best Practices - Cab Booking</h1>
             
-            <SocialShare 
+            <SocialShare
               url="https://cabschennai.in/best-practices"
               title="Best Practices - Cab Booking | City Cabs Chennai"
               description="Tips and best practices for booking and using cab services safely with City Cabs Chennai."

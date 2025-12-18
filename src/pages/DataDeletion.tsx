@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SocialShare from "@/components/SocialShare";
+import TimestampBadge from "@/components/TimestampBadge";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -26,7 +27,9 @@ const DataDeletion = () => {
         "name": pageTitle,
         "description": "Learn how to request deletion of your personal data from City Cabs Chennai. We respect your privacy and provide clear data deletion procedures.",
         "isPartOf": { "@id": "https://cabschennai.in/#website" },
-        "breadcrumb": { "@id": `${pageUrl}#breadcrumb` }
+        "breadcrumb": { "@id": `${pageUrl}#breadcrumb` },
+        "datePublished": "2024-01-15",
+        "dateModified": "2025-12-18"
       },
       {
         "@type": "BreadcrumbList",
@@ -130,6 +133,10 @@ const DataDeletion = () => {
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
+
+          <div className="flex justify-center mb-6">
+            <TimestampBadge />
+          </div>
 
           <article className="prose prose-sm max-w-none">
             <h1 className="text-3xl font-bold mb-6 flex items-center gap-3">

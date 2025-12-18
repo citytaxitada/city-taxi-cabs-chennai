@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SocialShare from "@/components/SocialShare";
+import TimestampBadge from "@/components/TimestampBadge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
@@ -31,7 +32,9 @@ const TravelGuide = () => {
         "url": "https://cabschennai.in/travel-guide",
         "name": "How to Reach Mahabalipuram & Kanchipuram from Chennai Airport | Travel Guide",
         "description": "Complete travel guide to reach Mahabalipuram and Kanchipuram from Chennai Airport with distances, routes, and cab booking.",
-        "isPartOf": { "@id": "https://cabschennai.in/travel-guide#website" }
+        "isPartOf": { "@id": "https://cabschennai.in/travel-guide#website" },
+        "datePublished": "2024-01-15",
+        "dateModified": "2025-12-18"
       },
       {
         "@type": "WebSite",
@@ -259,8 +262,13 @@ const TravelGuide = () => {
       <div className="min-h-screen bg-background">
         <Header />
         
+        {/* Timestamp Badge */}
+        <div className="container px-4 pt-20 pb-2 flex justify-center">
+          <TimestampBadge />
+        </div>
+
         {/* Breadcrumb */}
-        <div className="container px-4 pt-20 pb-4">
+        <div className="container px-4 pt-2 pb-4">
           <Breadcrumb>
             <BreadcrumbList>
               <BreadcrumbItem>
