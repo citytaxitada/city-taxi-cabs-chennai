@@ -261,7 +261,7 @@ const Index = () => {
         "about": { "@id": "https://cabschennai.in/#taxiservice" },
         "description": "Book Chennai outstation cabs with transparent pricing. Airport transfers, one-way drops, round trips. 24/7 service, professional drivers.",
         "datePublished": "2023-01-01",
-        "dateModified": "2024-12-07",
+        "dateModified": "2025-12-18",
         "inLanguage": "en-IN"
       },
       // BreadcrumbList
