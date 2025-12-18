@@ -307,14 +307,14 @@ const LocalityPage = () => {
               </h2>
               <div className="aspect-video rounded-lg overflow-hidden border">
                 <iframe
-                  src={`https://www.google.com/maps/embed/v1/place?key=AIzaSyC_K62aSajuiLERSuaYNDpgfJ-P6rns6n8&q=${encodeURIComponent(locality.name + ', Chennai, Tamil Nadu')}&zoom=14`}
+                  src="https://www.google.com/maps/d/u/0/embed?mid=1RkWrJJpO_D8O6YqJ8qFvZn0J7QmK8cQ&ehbc=2E312F"
                   width="100%"
                   height="100%"
                   style={{ border: 0 }}
                   allowFullScreen
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  title={`${locality.name} Map`}
+                  title={`City Cabs Chennai Service Locations - ${locality.name}`}
                 />
               </div>
             </div>
