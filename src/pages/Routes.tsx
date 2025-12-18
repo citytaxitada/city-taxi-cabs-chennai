@@ -1,6 +1,7 @@
 import { useState, useMemo, lazy, Suspense } from "react";
 import { Helmet } from "react-helmet";
 import { MapPin, ArrowRight, Filter, Search, Car, X, Phone } from "lucide-react";
+import TimestampBadge from "@/components/TimestampBadge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -77,7 +78,9 @@ const Routes = () => {
         "url": "https://cabschennai.in/routes",
         "name": "Popular Cab Routes from Chennai | City Cabs Outstation",
         "description": "Explore 30+ popular outstation cab routes from Chennai. Book reliable taxi service to Pondicherry, Tirupati, Bangalore, Ooty, Kodaikanal & more destinations.",
-        "isPartOf": { "@id": "https://cabschennai.in/#website" }
+        "isPartOf": { "@id": "https://cabschennai.in/#website" },
+        "datePublished": "2024-01-15",
+        "dateModified": "2025-12-18"
       },
       {
         "@type": "BreadcrumbList",
@@ -226,6 +229,11 @@ const Routes = () => {
       <Header />
 
       <main className="min-h-screen bg-background">
+        {/* Timestamp Badge */}
+        <div className="container px-4 pt-4 pb-2 flex justify-center">
+          <TimestampBadge />
+        </div>
+
         {/* Hero Section */}
         <section className="bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-12 md:py-16">
           <div className="container px-4">

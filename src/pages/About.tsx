@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import Header from '@/components/Header';
 const Footer = lazy(() => import('@/components/Footer'));
 import SocialShare from '@/components/SocialShare';
+import TimestampBadge from '@/components/TimestampBadge';
 import { Card, CardContent } from '@/components/ui/card';
 import {
   Breadcrumb,
@@ -116,7 +117,9 @@ export default function About() {
         "url": "https://cabschennai.in/about",
         "name": "About City Cabs Chennai",
         "description": "Professional taxi service in Chennai with experienced drivers and well-maintained fleet.",
-        "isPartOf": { "@id": "https://cabschennai.in/about#website" }
+        "isPartOf": { "@id": "https://cabschennai.in/about#website" },
+        "datePublished": "2024-01-15",
+        "dateModified": "2025-12-18"
       },
       {
         "@type": "GeoCoordinates",
@@ -237,6 +240,11 @@ export default function About() {
                 </BreadcrumbItem>
               </BreadcrumbList>
             </Breadcrumb>
+          </div>
+
+          {/* Timestamp Badge */}
+          <div className="container mx-auto px-4 pt-2 pb-4 flex justify-center">
+            <TimestampBadge />
           </div>
 
           {/* Hero Section */}

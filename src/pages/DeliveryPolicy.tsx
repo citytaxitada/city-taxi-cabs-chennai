@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SocialShare from "@/components/SocialShare";
+import TimestampBadge from "@/components/TimestampBadge";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -23,6 +24,8 @@ const DeliveryPolicy = () => {
         "name": "Service Delivery Policy - City Cabs Chennai",
         "description": "Service Delivery Policy for City Cabs Chennai. Learn about our commitment to timely and quality service.",
         "inLanguage": "en-IN",
+        "datePublished": "2024-01-15",
+        "dateModified": "2025-12-18",
         "isPartOf": {
           "@type": "WebSite",
           "@id": "https://cabschennai.in",
@@ -146,9 +149,13 @@ const DeliveryPolicy = () => {
               </BreadcrumbList>
             </Breadcrumb>
             
+            <div className="flex justify-center mb-6">
+              <TimestampBadge />
+            </div>
+
             <h1 className="text-4xl font-bold text-foreground mb-8">Service Delivery Policy</h1>
             
-            <SocialShare 
+            <SocialShare
               url="https://cabschennai.in/delivery-policy"
               title="Service Delivery Policy - City Cabs Chennai"
               description="Learn about our commitment to timely and quality cab service."

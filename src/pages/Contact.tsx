@@ -2,6 +2,7 @@ import { lazy, Suspense, useState } from 'react';
 import { Helmet } from 'react-helmet';
 import Header from '@/components/Header';
 const Footer = lazy(() => import('@/components/Footer'));
+import TimestampBadge from '@/components/TimestampBadge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -159,7 +160,9 @@ export default function Contact() {
         "url": "https://cabschennai.in/contact",
         "name": "Contact City Cabs Chennai - 24/7 Taxi Booking",
         "description": "Contact City Cabs Chennai for reliable taxi services. Call +91 8428297982 for airport transfers, outstation cabs, and local taxi booking.",
-        "isPartOf": { "@id": "https://cabschennai.in/#website" }
+        "isPartOf": { "@id": "https://cabschennai.in/#website" },
+        "datePublished": "2024-01-15",
+        "dateModified": "2025-12-18"
       },
       {
         "@type": "BreadcrumbList",
@@ -241,6 +244,11 @@ export default function Contact() {
         <Header />
         
         <main className="flex-1">
+          {/* Timestamp Badge */}
+          <div className="container mx-auto px-4 pt-4 pb-2 flex justify-center">
+            <TimestampBadge />
+          </div>
+
           {/* Hero Section */}
           <section className="bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-16 border-b-4 border-primary">
             <div className="container mx-auto px-4">

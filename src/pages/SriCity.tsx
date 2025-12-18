@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SocialShare from "@/components/SocialShare";
+import TimestampBadge from "@/components/TimestampBadge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
@@ -31,7 +32,9 @@ const SriCity = () => {
         "url": "https://cabschennai.in/sri-city",
         "name": "Chennai to Sri City Cab Service | Krea University Taxi | Tada Drop Taxi",
         "description": "Affordable Chennai to Sri City cab service. Direct taxi from Chennai Airport to Sri City, Krea University, Tada.",
-        "isPartOf": { "@id": "https://cabschennai.in/sri-city#website" }
+        "isPartOf": { "@id": "https://cabschennai.in/sri-city#website" },
+        "datePublished": "2024-01-15",
+        "dateModified": "2025-12-18"
       },
       {
         "@type": "WebSite",
@@ -231,8 +234,13 @@ const SriCity = () => {
       <div className="min-h-screen bg-background">
         <Header />
         
+        {/* Timestamp Badge */}
+        <div className="container px-4 pt-20 pb-2 flex justify-center">
+          <TimestampBadge />
+        </div>
+
         {/* Breadcrumb */}
-        <div className="container px-4 pt-20 pb-4">
+        <div className="container px-4 pt-2 pb-4">
           <Breadcrumb>
             <BreadcrumbList>
               <BreadcrumbItem>

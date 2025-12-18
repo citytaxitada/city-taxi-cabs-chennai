@@ -5,6 +5,7 @@ const Footer = lazy(() => import("@/components/Footer"));
 import { Link } from "react-router-dom";
 import { ChevronRight, Home, Search } from "lucide-react";
 import SocialShare from "@/components/SocialShare";
+import TimestampBadge from "@/components/TimestampBadge";
 import { Input } from "@/components/ui/input";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
@@ -177,7 +178,9 @@ const FAQPage = () => {
         "url": pageUrl,
         "name": pageTitle,
         "description": "Find answers to frequently asked questions about City Cabs Chennai services, booking, pricing, cancellation, and more.",
-        "isPartOf": { "@id": "https://cabschennai.in/#website" }
+        "isPartOf": { "@id": "https://cabschennai.in/#website" },
+        "datePublished": "2024-01-15",
+        "dateModified": "2025-12-18"
       },
       {
         "@type": "BreadcrumbList",
@@ -231,6 +234,11 @@ const FAQPage = () => {
       <Header />
       
       <main className="min-h-screen">
+        {/* Timestamp Badge */}
+        <div className="container px-4 pt-4 pb-2 flex justify-center">
+          <TimestampBadge />
+        </div>
+
         {/* Breadcrumb Navigation */}
         <nav className="container px-4 py-4" aria-label="Breadcrumb">
           <ol className="flex items-center gap-2 text-sm text-muted-foreground">

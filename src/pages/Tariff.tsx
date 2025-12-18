@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 const Footer = lazy(() => import("@/components/Footer"));
 import SocialShare from "@/components/SocialShare";
+import TimestampBadge from "@/components/TimestampBadge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
@@ -32,7 +33,9 @@ const Tariff = () => {
         "url": "https://cabschennai.in/tariff",
         "name": "Chennai Outstation Cab Tariff 2025 | One Way & Round Trip Taxi Rates",
         "description": "City Cab Outstation Chennai tariff for one-way drop, round trip, airport transfer, local packages, tour & pilgrim services.",
-        "isPartOf": { "@id": "https://cabschennai.in/tariff#website" }
+        "isPartOf": { "@id": "https://cabschennai.in/tariff#website" },
+        "datePublished": "2024-01-15",
+        "dateModified": "2025-12-18"
       },
       {
         "@type": "WebSite",
@@ -234,8 +237,13 @@ const Tariff = () => {
       <div className="min-h-screen bg-background">
         <Header />
         
+        {/* Timestamp Badge */}
+        <div className="container px-4 pt-20 pb-2 flex justify-center">
+          <TimestampBadge />
+        </div>
+
         {/* Breadcrumb */}
-        <div className="container px-4 pt-20 pb-4">
+        <div className="container px-4 pt-2 pb-4">
           <Breadcrumb>
             <BreadcrumbList>
               <BreadcrumbItem>

@@ -306,8 +306,8 @@ const LocalityPage = () => {
                 {locality.name} Location
               </h2>
               <div className="aspect-video rounded-lg overflow-hidden border">
-                <iframe
-                  src="https://www.google.com/maps/d/u/0/embed?mid=1RkWrJJpO_D8O6YqJ8qFvZn0J7QmK8cQ&ehbc=2E312F"
+              <iframe
+                  src={`https://maps.google.com/maps?q=${locality.latitude},${locality.longitude}&z=14&output=embed`}
                   width="100%"
                   height="100%"
                   style={{ border: 0 }}

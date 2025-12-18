@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SocialShare from "@/components/SocialShare";
+import TimestampBadge from "@/components/TimestampBadge";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -23,6 +24,8 @@ const RefundPolicy = () => {
         "name": "Refund Policy - City Cabs Chennai",
         "description": "Refund Policy for City Cabs Chennai. Learn about our refund process and timelines.",
         "inLanguage": "en-IN",
+        "datePublished": "2024-01-15",
+        "dateModified": "2025-12-18",
         "isPartOf": {
           "@type": "WebSite",
           "@id": "https://cabschennai.in",
@@ -146,9 +149,13 @@ const RefundPolicy = () => {
               </BreadcrumbList>
             </Breadcrumb>
             
+            <div className="flex justify-center mb-6">
+              <TimestampBadge />
+            </div>
+
             <h1 className="text-4xl font-bold text-foreground mb-8">Refund Policy</h1>
             
-            <SocialShare 
+            <SocialShare
               url="https://cabschennai.in/refund-policy"
               title="Refund Policy - City Cabs Chennai"
               description="Learn about City Cabs Chennai refund process and timelines."
