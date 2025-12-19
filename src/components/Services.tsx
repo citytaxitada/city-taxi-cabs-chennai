@@ -115,9 +115,9 @@ const Services = () => {
       <div className="container px-4 max-w-7xl mx-auto">
         {/* Header Section */}
         <header className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
             Professional Cab Services in Chennai
-          </h1>
+          </h2>
           <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
             Comprehensive taxi and cab rental solutions for all your travel needs in Chennai and beyond. From airport transfers to outstation journeys, experience reliable transportation with City Cabs Chennai.
           </p>
@@ -145,9 +145,9 @@ const Services = () => {
                             <Icon className="h-7 w-7 text-primary" />
                           </div>
                           <div>
-                            <CardTitle className="text-2xl md:text-3xl mb-2 text-foreground">
+                            <h3 className="text-2xl md:text-3xl mb-2 text-foreground font-bold">
                               {service.title}
-                            </CardTitle>
+                            </h3>
                             <p className="text-muted-foreground font-medium">
                               {service.shortDescription}
                             </p>
@@ -165,7 +165,7 @@ const Services = () => {
 
                         {/* Features List */}
                         <div>
-                          <h3 className="font-semibold text-lg mb-3 text-foreground">Key Features & Benefits:</h3>
+                          <h4 className="font-semibold text-lg mb-3 text-foreground">Key Features & Benefits:</h4>
                           <ul className="grid sm:grid-cols-2 gap-3">
                             {service.features.map((feature, idx) => (
                               <li key={idx} className="flex items-start gap-2 text-sm text-foreground/80">
@@ -221,9 +221,9 @@ const Services = () => {
 
         {/* Bottom CTA Section */}
         <div className="mt-16 text-center p-8 bg-muted/30 rounded-2xl">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4 text-foreground">
+          <h3 className="text-2xl md:text-3xl font-bold mb-4 text-foreground">
             Ready to Book Your Ride?
-          </h2>
+          </h3>
           <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
             Experience premium cab services in Chennai with transparent pricing, professional drivers, and 24/7 customer support. Book now for instant confirmation.
           </p>

@@ -2,7 +2,7 @@ import { Menu, LogIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import logo from "@/assets/city-cabs-logo.webp";
+import logo from "@/assets/city-cabs-logo-optimized.webp";
 import { useState } from "react";
 
 const Header = () => {
@@ -48,10 +48,10 @@ const Header = () => {
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between px-4">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-3">
+        <Link to="/" className="flex items-center gap-3" aria-label="City Cabs Chennai - Go to homepage">
           <img 
             src={logo} 
-            alt="City Cabs Chennai - Outstation Taxi Service Logo" 
+            alt="City Cabs Chennai Logo" 
             className="w-16 h-16 object-contain"
             width="64"
             height="64"
