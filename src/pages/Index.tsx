@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useMemo } from "react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import TimestampBadge from "@/components/TimestampBadge";
@@ -12,17 +12,17 @@ const AboutSection = lazy(() => import("@/components/AboutSection"));
 const FAQ = lazy(() => import("@/components/FAQ"));
 const Footer = lazy(() => import("@/components/Footer"));
 
-// Loading fallback
+// Minimal loading fallback - less DOM nodes = faster paint
 const SectionLoader = () => (
-  <div className="py-16 flex items-center justify-center">
-    <div className="animate-pulse w-full max-w-4xl mx-auto h-64 bg-muted/50 rounded-lg" />
+  <div className="py-16 flex items-center justify-center" aria-hidden="true">
+    <div className="w-full max-w-4xl mx-auto h-48 bg-muted/30 rounded-lg skeleton" />
   </div>
 );
 
 
 const Index = () => {
-  // Enhanced schema with 15+ rich result types for maximum SEO
-  const schemaGraph = {
+  // Memoize schema to prevent re-computation on each render
+  const schemaGraph = useMemo(() => ({
     "@context": "https://schema.org",
     "@graph": [
       // WebSite schema with SearchAction for sitelinks searchbox
@@ -298,7 +298,7 @@ const Index = () => {
       },
       // Note: FAQPage schema is defined in the FAQ component to avoid duplication
     ]
-  };
+  }), []);
 
   return (
     <>

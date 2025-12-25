@@ -55,6 +55,8 @@ const Header = () => {
             className="w-16 h-16 object-contain"
             width="64"
             height="64"
+            loading="eager"
+            decoding="async"
             fetchPriority="high"
           />
           <div className="flex flex-col justify-center">
