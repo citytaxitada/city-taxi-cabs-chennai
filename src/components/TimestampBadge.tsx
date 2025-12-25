@@ -25,10 +25,12 @@ const TimestampBadge = ({ className = "" }: TimestampBadgeProps) => {
     <div className={`inline-flex items-center gap-2 px-3 py-1.5 bg-card border border-border/50 rounded-full shadow-sm ${className}`}>
       <img 
         src={logo} 
-        alt="City Cabs" 
+        alt="" 
         className="w-5 h-5 object-contain"
         width="20"
         height="20"
+        loading="lazy"
+        decoding="async"
       />
       <CalendarClock className="w-3.5 h-3.5 text-primary" />
       <span className="text-xs font-medium text-foreground">
