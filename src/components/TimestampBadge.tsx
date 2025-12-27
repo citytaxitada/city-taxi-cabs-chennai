@@ -6,16 +6,30 @@ interface TimestampBadgeProps {
 }
 
 const TimestampBadge = ({ className = "" }: TimestampBadgeProps) => {
-  const now = new Date();
+  // Calculate the last 15-day update date
+  const getLastUpdateDate = () => {
+    const now = new Date();
+    const startOfYear = new Date(now.getFullYear(), 0, 1);
+    const daysSinceStart = Math.floor((now.getTime() - startOfYear.getTime()) / (1000 * 60 * 60 * 24));
+    const intervalsPassed = Math.floor(daysSinceStart / 15);
+    const lastUpdateDay = intervalsPassed * 15;
+    
+    const lastUpdate = new Date(startOfYear);
+    lastUpdate.setDate(lastUpdate.getDate() + lastUpdateDay);
+    lastUpdate.setHours(9, 0, 0, 0); // Set to 9:00 AM IST
+    
+    return lastUpdate;
+  };
+
+  const lastUpdate = getLastUpdateDate();
   
-  // Format: DD MMM YYYY | HH:MM IST
-  const formattedDate = now.toLocaleDateString('en-IN', {
+  const formattedDate = lastUpdate.toLocaleDateString('en-IN', {
     day: '2-digit',
     month: 'short',
     year: 'numeric'
   });
   
-  const formattedTime = now.toLocaleTimeString('en-IN', {
+  const formattedTime = lastUpdate.toLocaleTimeString('en-IN', {
     hour: '2-digit',
     minute: '2-digit',
     hour12: false
