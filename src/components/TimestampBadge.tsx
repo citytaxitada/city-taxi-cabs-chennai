@@ -6,17 +6,21 @@ interface TimestampBadgeProps {
 }
 
 const TimestampBadge = ({ className = "" }: TimestampBadgeProps) => {
-  // Calculate the last 15-day update date
+  // Calculate the last 15-day update date (1st and 15th of each month)
   const getLastUpdateDate = () => {
     const now = new Date();
-    const startOfYear = new Date(now.getFullYear(), 0, 1);
-    const daysSinceStart = Math.floor((now.getTime() - startOfYear.getTime()) / (1000 * 60 * 60 * 24));
-    const intervalsPassed = Math.floor(daysSinceStart / 15);
-    const lastUpdateDay = intervalsPassed * 15;
+    const day = now.getDate();
+    const month = now.getMonth();
+    const year = now.getFullYear();
     
-    const lastUpdate = new Date(startOfYear);
-    lastUpdate.setDate(lastUpdate.getDate() + lastUpdateDay);
-    lastUpdate.setHours(9, 0, 0, 0); // Set to 9:00 AM IST
+    let lastUpdate: Date;
+    if (day >= 15) {
+      // Last update was 15th of current month
+      lastUpdate = new Date(year, month, 15, 9, 0, 0);
+    } else {
+      // Last update was 1st of current month
+      lastUpdate = new Date(year, month, 1, 9, 0, 0);
+    }
     
     return lastUpdate;
   };
