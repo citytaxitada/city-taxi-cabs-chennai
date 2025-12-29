@@ -180,7 +180,7 @@ const FloatingButtons = () => {
   return (
     <>
       {/* Google Translate Button with Dropdown */}
-      <div className="fixed bottom-[340px] right-4 md:right-6 z-[60]" ref={dropdownRef}>
+      <div className="fixed bottom-72 right-4 md:right-6 z-50" ref={dropdownRef}>
         <button
           onClick={toggleLanguageDropdown}
           className="group"
@@ -250,7 +250,7 @@ const FloatingButtons = () => {
       {/* WhatsApp Button */}
       <button
         onClick={() => window.open('https://wa.me/918428297982?text=Hi%2C%20I%20need%20a%20cab%20booking', '_blank', 'noopener,noreferrer')}
-        className="fixed bottom-[100px] right-4 md:right-6 z-[60] group cursor-pointer"
+        className="fixed bottom-24 right-4 md:right-6 z-50 group cursor-pointer"
         aria-label="Contact us on WhatsApp"
       >
         <div 
@@ -268,7 +268,7 @@ const FloatingButtons = () => {
       {/* Call Button */}
       <a
         href="tel:+918428297982"
-        className="fixed bottom-[220px] right-4 md:right-6 z-[60] group"
+        className="fixed bottom-48 right-4 md:right-6 z-50 group"
         aria-label="Call us now"
       >
         <div 
