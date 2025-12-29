@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/components/ui/use-toast";
 import { useAssistantState } from "@/hooks/useAssistantState";
-import cityCabsLogo from "@/assets/city-cabs-outstation-logo.png";
+import cityCabsLogo from "@/assets/city-cabs-logo-64.webp";
 
 interface SpeechRecognitionEvent extends Event {
   results: SpeechRecognitionResultList;

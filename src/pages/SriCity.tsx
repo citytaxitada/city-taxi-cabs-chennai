@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SocialShare from "@/components/SocialShare";
 import TimestampBadge from "@/components/TimestampBadge";
+import SEOHead from "@/components/SEOHead";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
@@ -221,6 +222,7 @@ const SriCity = () => {
 
   return (
     <>
+      <SEOHead path="/sri-city" />
       <Helmet>
         <title>Chennai to Sri City Cab Service | Krea University Taxi | Tada Drop Taxi</title>
         <meta name="description" content="Affordable Chennai to Sri City cab service. Direct taxi from Chennai Airport to Sri City, Krea University, Tada. One-way ₹2500, Round trip available. Book 24/7." />

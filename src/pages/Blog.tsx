@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 const Footer = lazy(() => import("@/components/Footer"));
 import SocialShare from "@/components/SocialShare";
 import TimestampBadge from "@/components/TimestampBadge";
+import SEOHead from "@/components/SEOHead";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Breadcrumb,
@@ -165,6 +166,7 @@ const Blog = () => {
 
   return (
     <>
+      <SEOHead path="/blog" />
       <Helmet>
         <title>Blog - Travel Tips & Guides | City Cabs Chennai</title>
         <meta name="description" content="Read our latest blog posts about travel destinations, tips for outstation trips, airport transfers, and more from City Cabs Chennai." />

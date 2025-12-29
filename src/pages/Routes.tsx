@@ -2,6 +2,7 @@ import { useState, useMemo, lazy, Suspense } from "react";
 import { Helmet } from "react-helmet";
 import { MapPin, ArrowRight, Filter, Search, Car, X, Phone } from "lucide-react";
 import TimestampBadge from "@/components/TimestampBadge";
+import SEOHead from "@/components/SEOHead";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -209,6 +210,7 @@ const Routes = () => {
 
   return (
     <>
+      <SEOHead path="/routes" />
       <Helmet>
         <title>Popular Cab Routes from Chennai | 30+ Destinations | City Cabs</title>
         <meta 

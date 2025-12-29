@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet';
 import Header from '@/components/Header';
 const Footer = lazy(() => import('@/components/Footer'));
 import TimestampBadge from '@/components/TimestampBadge';
+import SEOHead from '@/components/SEOHead';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -222,6 +223,7 @@ export default function Contact() {
 
   return (
     <>
+      <SEOHead path="/contact" />
       <Helmet>
         <title>Contact Us - City Cabs Chennai | 24/7 Taxi Booking | +91 8428297982</title>
         <meta name="description" content="Contact City Cabs Chennai for reliable taxi services. Call +91 8428297982, email booking@cabschennai.in. 24/7 airport transfers, outstation cabs, one-way drops. Located near Chennai International Airport." />

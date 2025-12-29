@@ -2,7 +2,7 @@ import { Menu, LogIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import logo from "@/assets/city-cabs-logo.webp";
+import logo from "@/assets/city-cabs-logo-64.webp";
 import { useState } from "react";
 
 const Header = () => {
