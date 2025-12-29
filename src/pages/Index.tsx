@@ -1,18 +1,31 @@
 import { Helmet } from "react-helmet";
+import { lazy, Suspense, useMemo } from "react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import Services from "@/components/Services";
-import ServiceCoverage from "@/components/ServiceCoverage";
-import PopularRoutes from "@/components/PopularRoutes";
-import AboutSection from "@/components/AboutSection";
-import FAQ from "@/components/FAQ";
-import Footer from "@/components/Footer";
 import TimestampBadge from "@/components/TimestampBadge";
 
+// Lazy load below-fold components for better performance
+const Services = lazy(() => import("@/components/Services"));
+const ServiceCoverage = lazy(() => import("@/components/ServiceCoverage"));
+const PopularRoutes = lazy(() => import("@/components/PopularRoutes"));
+const AboutSection = lazy(() => import("@/components/AboutSection"));
+const FAQ = lazy(() => import("@/components/FAQ"));
+const Footer = lazy(() => import("@/components/Footer"));
+
+// Minimal loading fallback - less DOM nodes = faster paint
+const SectionLoader = () => (
+  <div className="py-16 flex items-center justify-center" aria-hidden="true">
+    <div className="w-full max-w-4xl mx-auto h-48 bg-muted/30 rounded-lg skeleton" />
+  </div>
+);
+
+
 const Index = () => {
-  const schemaGraph = {
+  // Memoize schema to prevent re-computation on each render
+  const schemaGraph = useMemo(() => ({
     "@context": "https://schema.org",
     "@graph": [
+      // WebSite schema with SearchAction for sitelinks searchbox
       {
         "@type": "WebSite",
         "@id": "https://cabschennai.in/#website",
@@ -30,6 +43,7 @@ const Index = () => {
         },
         "inLanguage": "en-IN"
       },
+      // Organization schema
       {
         "@type": "Organization",
         "@id": "https://cabschennai.in/#organization",
@@ -75,6 +89,7 @@ const Index = () => {
         "foundingDate": "2015",
         "slogan": "Chennai's Most Trusted Outstation Cab Service"
       },
+      // LocalBusiness schema
       {
         "@type": ["LocalBusiness", "TaxiService"],
         "@id": "https://cabschennai.in/#localbusiness",
@@ -116,6 +131,7 @@ const Index = () => {
         },
         "aggregateRating": { "@id": "https://cabschennai.in/#aggregaterating" }
       },
+      // TaxiService schema
       {
         "@type": "TaxiService",
         "@id": "https://cabschennai.in/#taxiservice",
@@ -138,6 +154,7 @@ const Index = () => {
           "closes": "23:59"
         }
       },
+      // OfferCatalog with detailed pricing
       {
         "@type": "OfferCatalog",
         "@id": "https://cabschennai.in/#offercatalog",
@@ -195,6 +212,7 @@ const Index = () => {
           }
         ]
       },
+      // AggregateRating
       {
         "@type": "AggregateRating",
         "@id": "https://cabschennai.in/#aggregaterating",
@@ -205,6 +223,7 @@ const Index = () => {
         "ratingCount": "2450",
         "reviewCount": "1850"
       },
+      // Multiple Reviews for rich snippets
       {
         "@type": "Review",
         "@id": "https://cabschennai.in/#review1",
@@ -232,6 +251,7 @@ const Index = () => {
         "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
         "reviewBody": "Family trip to Pondicherry was comfortable. SUV was spacious and well-maintained. Driver knew the best routes and stopped at good restaurants. Will book again."
       },
+      // WebPage schema
       {
         "@type": "WebPage",
         "@id": "https://cabschennai.in/#webpage",
@@ -244,6 +264,7 @@ const Index = () => {
         "dateModified": "2025-12-18",
         "inLanguage": "en-IN"
       },
+      // BreadcrumbList
       {
         "@type": "BreadcrumbList",
         "@id": "https://cabschennai.in/#breadcrumb",
@@ -251,6 +272,7 @@ const Index = () => {
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cabschennai.in/" }
         ]
       },
+      // Product schema for booking
       {
         "@type": "Product",
         "@id": "https://cabschennai.in/#product",
@@ -268,13 +290,15 @@ const Index = () => {
         },
         "aggregateRating": { "@id": "https://cabschennai.in/#aggregaterating" }
       },
+      // GeoShape for service area
       {
         "@type": "GeoShape",
         "@id": "https://cabschennai.in/#servicearea",
         "polygon": "13.0827,80.2707 12.9716,79.1588 12.2958,76.6394 17.3850,78.4867 13.6288,79.4192 11.0168,76.9558"
-      }
+      },
+      // Note: FAQPage schema is defined in the FAQ component to avoid duplication
     ]
-  };
+  }), []);
 
   return (
     <>
@@ -309,13 +333,25 @@ const Index = () => {
             <TimestampBadge />
           </div>
           <Hero />
-          <Services />
-          <ServiceCoverage />
-          <AboutSection />
-          <PopularRoutes />
-          <FAQ />
+          <Suspense fallback={<SectionLoader />}>
+            <Services />
+          </Suspense>
+          <Suspense fallback={<SectionLoader />}>
+            <ServiceCoverage />
+          </Suspense>
+          <Suspense fallback={<SectionLoader />}>
+            <AboutSection />
+          </Suspense>
+          <Suspense fallback={<SectionLoader />}>
+            <PopularRoutes />
+          </Suspense>
+          <Suspense fallback={<SectionLoader />}>
+            <FAQ />
+          </Suspense>
         </main>
-        <Footer />
+        <Suspense fallback={<div className="h-64 bg-muted" />}>
+          <Footer />
+        </Suspense>
       </div>
     </>
   );

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, lazy, Suspense } from "react";
 import { Calendar, Search, Plus, Users, Baby, Luggage } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -7,11 +7,13 @@ import { Card } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { LocationAutocomplete } from "@/components/LocationAutocomplete";
 import { toast } from "sonner";
-import { RouteMap } from "@/components/RouteMap";
-import { QuotationModal } from "@/components/booking/QuotationModal";
-import { BookingForm } from "@/components/booking/BookingForm";
-import { ConfirmationModal } from "@/components/booking/ConfirmationModal";
-import { TimePicker } from "@/components/booking/TimePicker";
+
+// Lazy load heavy components for better FCP/LCP
+const RouteMap = lazy(() => import("@/components/RouteMap").then(m => ({ default: m.RouteMap })));
+const QuotationModal = lazy(() => import("@/components/booking/QuotationModal").then(m => ({ default: m.QuotationModal })));
+const BookingForm = lazy(() => import("@/components/booking/BookingForm").then(m => ({ default: m.BookingForm })));
+const ConfirmationModal = lazy(() => import("@/components/booking/ConfirmationModal").then(m => ({ default: m.ConfirmationModal })));
+const TimePicker = lazy(() => import("@/components/booking/TimePicker").then(m => ({ default: m.TimePicker })));
 
 interface Location {
   id: number;
@@ -292,12 +294,14 @@ const Hero = () => {
             
             <div className="space-y-2">
               <Label htmlFor="time">Pickup Time</Label>
-              <TimePicker
-                value={pickupTime}
-                onChange={setPickupTime}
-                placeholder="Select time"
-                selectedDate={pickupDate}
-              />
+              <Suspense fallback={<Input placeholder="Loading..." disabled className="h-10" />}>
+                <TimePicker
+                  value={pickupTime}
+                  onChange={setPickupTime}
+                  placeholder="Select time"
+                  selectedDate={pickupDate}
+                />
+              </Suspense>
             </div>
             
             {/* End Date & Time for Round Trip */}
@@ -332,12 +336,14 @@ const Hero = () => {
                 
                 <div className="space-y-2">
                   <Label htmlFor="endTime">End Time</Label>
-                  <TimePicker
-                    value={endTime}
-                    onChange={setEndTime}
-                    placeholder="Select time"
-                    selectedDate={endDate}
-                  />
+                  <Suspense fallback={<Input placeholder="Loading..." disabled className="h-10" />}>
+                    <TimePicker
+                      value={endTime}
+                      onChange={setEndTime}
+                      placeholder="Select time"
+                      selectedDate={endDate}
+                    />
+                  </Suspense>
                 </div>
               </>
             )}
@@ -417,15 +423,17 @@ const Hero = () => {
           {/* Map and Route Display */}
           {hasValidLocations && (
             <div className="mb-6 space-y-4">
-              <RouteMap
-                origin={pickupLocations[0].coordinates}
-                destination={dropoffLocations[dropoffLocations.length - 1].coordinates}
-                waypoints={[
-                  ...pickupLocations.slice(1).filter(l => l.coordinates).map(l => l.coordinates!),
-                  ...dropoffLocations.slice(0, -1).filter(l => l.coordinates).map(l => l.coordinates!),
-                ]}
-                onDistanceCalculated={handleDistanceCalculated}
-              />
+              <Suspense fallback={<div className="h-64 bg-muted/50 rounded-lg animate-pulse flex items-center justify-center text-muted-foreground">Loading map...</div>}>
+                <RouteMap
+                  origin={pickupLocations[0].coordinates}
+                  destination={dropoffLocations[dropoffLocations.length - 1].coordinates}
+                  waypoints={[
+                    ...pickupLocations.slice(1).filter(l => l.coordinates).map(l => l.coordinates!),
+                    ...dropoffLocations.slice(0, -1).filter(l => l.coordinates).map(l => l.coordinates!),
+                  ]}
+                  onDistanceCalculated={handleDistanceCalculated}
+                />
+              </Suspense>
               
               {distance > 0 && (
                 <div className="grid grid-cols-3 gap-4 p-4 bg-muted/50 rounded-lg">
@@ -457,47 +465,53 @@ const Hero = () => {
 
         {/* Modals - Only render when needed */}
         {showQuotationModal && (
-          <QuotationModal
-            open={showQuotationModal}
-            onClose={() => setShowQuotationModal(false)}
-            onSelectVehicle={handleVehicleSelect}
-            distance={distance}
-            serviceType={serviceType}
-            adults={parseInt(adults)}
-          />
+          <Suspense fallback={null}>
+            <QuotationModal
+              open={showQuotationModal}
+              onClose={() => setShowQuotationModal(false)}
+              onSelectVehicle={handleVehicleSelect}
+              distance={distance}
+              serviceType={serviceType}
+              adults={parseInt(adults)}
+            />
+          </Suspense>
         )}
 
         {showBookingForm && (
-          <BookingForm
-            open={showBookingForm}
-            onClose={() => setShowBookingForm(false)}
-            onSubmitSuccess={handleBookingSuccess}
-            tripDetails={tripDetails}
-            selectedVehicle={selectedVehicle}
-            quotedPrice={quotedPrice}
-          />
+          <Suspense fallback={null}>
+            <BookingForm
+              open={showBookingForm}
+              onClose={() => setShowBookingForm(false)}
+              onSubmitSuccess={handleBookingSuccess}
+              tripDetails={tripDetails}
+              selectedVehicle={selectedVehicle}
+              quotedPrice={quotedPrice}
+            />
+          </Suspense>
         )}
 
         {showConfirmation && (
-          <ConfirmationModal
-            open={showConfirmation}
-            onClose={() => {
-              setShowConfirmation(false);
-              // Reset form
-              setServiceType("");
-              setPickupDate("");
-              setPickupTime("");
-              setPickupLocations([{ id: 1, value: "" }]);
-              setDropoffLocations([{ id: 1, value: "" }]);
-              setDistance(0);
-              setDuration(0);
-            }}
-            bookingReference={bookingReference}
-            bookingDate={bookingDate}
-            bookingTime={bookingTime}
-            quotedPrice={quotedPrice}
-            vehicleType={selectedVehicle?.name}
-          />
+          <Suspense fallback={null}>
+            <ConfirmationModal
+              open={showConfirmation}
+              onClose={() => {
+                setShowConfirmation(false);
+                // Reset form
+                setServiceType("");
+                setPickupDate("");
+                setPickupTime("");
+                setPickupLocations([{ id: 1, value: "" }]);
+                setDropoffLocations([{ id: 1, value: "" }]);
+                setDistance(0);
+                setDuration(0);
+              }}
+              bookingReference={bookingReference}
+              bookingDate={bookingDate}
+              bookingTime={bookingTime}
+              quotedPrice={quotedPrice}
+              vehicleType={selectedVehicle?.name}
+            />
+          </Suspense>
         )}
       </div>
     </section>

@@ -7,6 +7,26 @@
     <link rel="alternate" hreflang="en-IN" href="https://cabschennai.in/" />
     <link rel="alternate" hreflang="x-default" href="https://cabschennai.in/" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Critical CSS - Inline for faster FCP -->
+    <style>
+      /* Critical above-the-fold styles */
+      *,*::before,*::after{box-sizing:border-box;border-width:0;border-style:solid}
+      html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:system-ui,-apple-system,sans-serif}
+      body{margin:0;line-height:inherit;background-color:#fff;color:#0a0a0a}
+      #root{min-height:100vh;display:flex;flex-direction:column}
+      .container{width:100%;max-width:1280px;margin:0 auto;padding:0 1rem}
+      /* Header critical styles */
+      header{position:sticky;top:0;z-index:50;width:100%;border-bottom:1px solid #e5e7eb;background:rgba(255,255,255,0.95);backdrop-filter:blur(8px)}
+      header .container{display:flex;height:4rem;align-items:center;justify-content:space-between}
+      /* Hero section placeholder to prevent layout shift */
+      .hero-section{min-height:600px;background:linear-gradient(135deg,rgba(37,99,235,0.1),#fff,rgba(239,68,68,0.1))}
+      /* Loading skeleton */
+      .skeleton{background:linear-gradient(90deg,#f0f0f0 25%,#e0e0e0 50%,#f0f0f0 75%);background-size:200% 100%;animation:shimmer 1.5s infinite}
+      @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+      /* Font display swap */
+      @font-face{font-display:swap}
+    </style>
 
     <!-- Primary Meta Tags - Optimized for SEO/AEO -->
     <title>Chennai Cab Service | Outstation Taxi | Transparent Pricing</title>
@@ -17,11 +37,14 @@
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <link rel="canonical" href="https://cabschennai.in/" />
 
-    <!-- Preconnect for performance -->
+    <!-- Preconnect for performance - HIGHEST PRIORITY -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="dns-prefetch" href="https://maps.googleapis.com" />
     <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+    
+    <!-- Preload critical assets -->
+    <link rel="preload" as="image" href="/city-cabs-logo-new.webp" type="image/webp" fetchpriority="high" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
@@ -58,15 +81,19 @@
     <link rel="author" href="https://cabschennai.in/about" />
     <meta name="rating" content="General" />
 
-    <!-- Google Analytics & Ads -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-D9J5PQYECS"></script>
+    <!-- Google Analytics & Ads - Defer for performance (moved to end of head) -->
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-D9J5PQYECS"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-D9J5PQYECS');
-      gtag('config', 'G-3CNEFRGGR7');
+      gtag('config', 'G-D9J5PQYECS', { 'send_page_view': false });
+      gtag('config', 'G-3CNEFRGGR7', { 'send_page_view': false });
       gtag('config', 'AW-17492977111');
+      // Defer page view to after load
+      window.addEventListener('load', function() {
+        setTimeout(function() { gtag('event', 'page_view'); }, 100);
+      });
     </script>
 </head>
 

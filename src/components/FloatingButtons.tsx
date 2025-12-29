@@ -203,7 +203,7 @@ const FloatingButtons = () => {
         {/* Language Dropdown - Compact Size - No Translation Applied */}
         {showLanguageDropdown && (
           <div 
-            className="notranslate absolute bottom-14 right-0 w-36 bg-white rounded-lg shadow-xl border border-gray-200 py-1 animate-fade-in max-h-64 overflow-y-auto z-[70]"
+            className="notranslate absolute bottom-14 right-0 w-36 bg-white rounded-lg shadow-xl border border-gray-200 py-1 animate-fade-in max-h-64 overflow-y-auto"
             translate="no"
           >
             <div className="px-2 py-1 text-[10px] font-semibold text-gray-500 border-b sticky top-0 bg-white">
@@ -268,7 +268,7 @@ const FloatingButtons = () => {
       {/* Call Button */}
       <a
         href="tel:+918428297982"
-        className="fixed bottom-48 right-4 md:right-6 z-50 group"
+        className="fixed bottom-40 right-4 md:right-6 z-50 group"
         aria-label="Call us now"
       >
         <div 
