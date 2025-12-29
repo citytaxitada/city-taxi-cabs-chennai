@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { User, Session } from '@supabase/supabase-js';
+import { User, Session, AuthError } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 
 export type UserRole = 'admin' | 'manager' | 'operator' | null;
@@ -66,6 +66,51 @@ export const useAuth = () => {
     }
   };
 
+  const sendOtp = async (
+    identifier: string, 
+    type: 'email' | 'phone'
+  ): Promise<{ error: AuthError | null }> => {
+    const redirectUrl = `${window.location.origin}/admin`;
+    
+    if (type === 'email') {
+      const { error } = await supabase.auth.signInWithOtp({
+        email: identifier,
+        options: {
+          emailRedirectTo: redirectUrl,
+        },
+      });
+      return { error };
+    } else {
+      const { error } = await supabase.auth.signInWithOtp({
+        phone: identifier,
+      });
+      return { error };
+    }
+  };
+
+  const verifyOtp = async (
+    identifier: string, 
+    token: string,
+    type: 'email' | 'phone'
+  ): Promise<{ error: AuthError | null }> => {
+    if (type === 'email') {
+      const { error } = await supabase.auth.verifyOtp({
+        email: identifier,
+        token,
+        type: 'email',
+      });
+      return { error };
+    } else {
+      const { error } = await supabase.auth.verifyOtp({
+        phone: identifier,
+        token,
+        type: 'sms',
+      });
+      return { error };
+    }
+  };
+
+  // Keep legacy methods for backward compatibility
   const signUp = async (email: string, password: string, fullName: string, phone?: string) => {
     const redirectUrl = `${window.location.origin}/`;
     
@@ -107,6 +152,8 @@ export const useAuth = () => {
     session,
     role,
     loading,
+    sendOtp,
+    verifyOtp,
     signUp,
     signIn,
     signOut,
