@@ -6,6 +6,8 @@ interface OptimizedImageProps {
   src: string;
   alt: string;
   className?: string;
+  containerClassName?: string;
+  imgClassName?: string;
   width?: number;
   height?: number;
   priority?: boolean;
@@ -25,6 +27,8 @@ export const OptimizedImage = ({
   src,
   alt,
   className,
+  containerClassName,
+  imgClassName,
   width,
   height,
   priority = false,
@@ -72,14 +76,13 @@ export const OptimizedImage = ({
   return (
     <div
       ref={containerRef}
-      className={cn('relative overflow-hidden', className)}
+      className={cn('relative overflow-hidden', containerClassName, className)}
       style={{ width, height }}
     >
       {/* Loading skeleton */}
       {!isLoaded && (
         <Skeleton
           className="absolute inset-0 w-full h-full"
-          style={{ width, height }}
         />
       )}
 
@@ -97,15 +100,10 @@ export const OptimizedImage = ({
           fetchPriority={priority ? 'high' : 'low'}
           onLoad={handleLoad}
           className={cn(
-            'transition-opacity duration-300',
+            'transition-opacity duration-300 w-full h-full object-cover',
             isLoaded ? 'opacity-100' : 'opacity-0',
-            className
+            imgClassName
           )}
-          style={{
-            objectFit: 'cover',
-            width: '100%',
-            height: '100%',
-          }}
         />
       )}
     </div>

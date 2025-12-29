@@ -27,7 +27,7 @@ const CookieConsent = () => {
 
   return (
     <aside 
-      className="fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:max-w-md z-[100] p-4 shadow-2xl border-2 animate-slide-up bg-background rounded-lg"
+      className="fixed bottom-4 left-4 max-w-sm z-40 p-4 shadow-2xl border-2 animate-slide-up bg-background rounded-lg"
       role="dialog"
       aria-labelledby="cookie-consent-title"
       aria-describedby="cookie-consent-description"

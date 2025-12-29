@@ -2,7 +2,6 @@ import { Menu, LogIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import logo from "@/assets/city-cabs-logo-64.webp";
 import { useState } from "react";
 
 const Header = () => {
@@ -46,24 +45,24 @@ const Header = () => {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-16 items-center justify-between px-4">
+      <div className="container flex min-h-16 py-2 items-center justify-between px-4">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-3" aria-label="City Cabs Chennai - Go to homepage">
+        <Link to="/" className="flex items-center gap-2 sm:gap-3" aria-label="City Cabs Chennai - Go to homepage">
           <img 
-            src={logo} 
+            src="/city-cabs-logo-64.webp" 
             alt="City Cabs Chennai Logo" 
-            className="w-16 h-16 object-contain"
+            className="w-12 h-12 sm:w-16 sm:h-16 object-contain flex-shrink-0"
             width="64"
             height="64"
             loading="eager"
             decoding="async"
             fetchPriority="high"
           />
-          <div className="flex flex-col justify-center">
-            <div className="text-xl md:text-2xl font-bold leading-tight">
+          <div className="flex flex-col justify-center min-w-0">
+            <div className="text-lg sm:text-xl md:text-2xl font-bold leading-tight">
               <span className="text-primary">City Cabs Chennai</span>
             </div>
-            <p className="text-[10px] sm:text-xs md:text-sm text-secondary font-medium leading-tight italic whitespace-nowrap">Urban Rides, Seamless Journeys</p>
+            <p className="text-[9px] sm:text-xs md:text-sm text-secondary font-medium leading-tight italic truncate">Urban Rides, Seamless Journeys</p>
           </div>
         </Link>
 
