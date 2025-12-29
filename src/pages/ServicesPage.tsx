@@ -180,7 +180,7 @@ const ServicesPage = () => {
 
       <Header />
       
-      <main className="min-h-screen pt-16">
+      <main className="min-h-screen" style={{ paddingTop: 'var(--header-h, 80px)' }}>
         {/* Breadcrumb Navigation */}
         <nav className="container px-4 py-4" aria-label="Breadcrumb">
           <ol className="flex items-center gap-2 text-sm text-muted-foreground">
