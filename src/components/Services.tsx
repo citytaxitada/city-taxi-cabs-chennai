@@ -111,7 +111,7 @@ const Services = () => {
   };
 
   return (
-    <section id="services" className="py-16 md:py-24 bg-background scroll-mt-[calc(var(--header-h,96px)+16px)]">
+    <section id="services" className="py-16 md:py-24 bg-background scroll-mt-32 md:scroll-mt-28">
       <div className="container px-4 max-w-7xl mx-auto">
         {/* Header Section */}
         <header className="text-center mb-16 pr-16 sm:pr-0">
