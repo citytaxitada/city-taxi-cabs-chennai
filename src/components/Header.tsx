@@ -35,14 +35,8 @@ const Header = () => {
     const scrollTo = () => {
       const element = document.getElementById(sectionId);
       if (element) {
-        const headerOffset = 80; // Account for sticky header height
-        const elementPosition = element.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: 'smooth'
-        });
+        // Use scrollIntoView - CSS scroll-padding-top handles header offset
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     };
     
