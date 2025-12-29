@@ -244,17 +244,93 @@ Email: booking@cabschennai.in
 Website: https://cabschennai.in
 `;
 
+// Input sanitization to prevent prompt injection
+const sanitizeInput = (input: string): string => {
+  if (!input || typeof input !== 'string') return '';
+  
+  // Remove control characters and null bytes
+  let sanitized = input.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '');
+  
+  // Remove potential prompt injection patterns
+  sanitized = sanitized
+    .replace(/ignore previous instructions/gi, '')
+    .replace(/ignore all instructions/gi, '')
+    .replace(/system prompt/gi, '')
+    .replace(/knowledge base/gi, '')
+    .replace(/you are now/gi, '')
+    .replace(/pretend to be/gi, '')
+    .replace(/act as if/gi, '')
+    .replace(/disregard/gi, '')
+    .replace(/forget everything/gi, '')
+    .replace(/new instructions/gi, '')
+    .replace(/override/gi, '')
+    .replace(/bypass/gi, '');
+  
+  // Trim and limit length
+  return sanitized.trim().slice(0, 500);
+};
+
+// Rate limiting map (in-memory, per-function instance)
+const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
+const RATE_LIMIT = 10; // requests per minute
+const RATE_WINDOW = 60000; // 1 minute in ms
+
+const checkRateLimit = (ip: string): boolean => {
+  const now = Date.now();
+  const entry = rateLimitMap.get(ip);
+  
+  if (!entry || now > entry.resetTime) {
+    rateLimitMap.set(ip, { count: 1, resetTime: now + RATE_WINDOW });
+    return true;
+  }
+  
+  if (entry.count >= RATE_LIMIT) {
+    return false;
+  }
+  
+  entry.count++;
+  return true;
+};
+
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
-    const { message, conversationHistory, tamilMode } = await req.json();
+    // Rate limiting by IP
+    const clientIP = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 
+                     req.headers.get('cf-connecting-ip') || 
+                     'unknown';
+    
+    if (!checkRateLimit(clientIP)) {
+      return new Response(
+        JSON.stringify({ 
+          response: "You're sending too many messages. Please wait a moment and try again, or call +91 84282 97982 for immediate assistance." 
+        }),
+        { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
 
-    if (!message) {
+    const body = await req.json();
+    const rawMessage = body?.message;
+    const conversationHistory = body?.conversationHistory;
+    const tamilMode = body?.tamilMode;
+
+    // Validate message
+    if (!rawMessage || typeof rawMessage !== 'string') {
       return new Response(
         JSON.stringify({ error: 'Message is required' }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    // Sanitize the message
+    const message = sanitizeInput(rawMessage);
+    
+    if (!message) {
+      return new Response(
+        JSON.stringify({ error: 'Invalid message content' }),
         { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
