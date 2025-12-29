@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 const Footer = lazy(() => import("@/components/Footer"));
 import SocialShare from "@/components/SocialShare";
 import TimestampBadge from "@/components/TimestampBadge";
+import SEOHead from "@/components/SEOHead";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
@@ -234,6 +235,7 @@ const Tariff = () => {
         </script>
       </Helmet>
 
+      <SEOHead path="/tariff" />
       <div className="min-h-screen bg-background">
         <Header />
         

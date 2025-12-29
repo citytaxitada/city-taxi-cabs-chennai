@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { ChevronRight, Home } from "lucide-react";
 import SocialShare from "@/components/SocialShare";
 import TimestampBadge from "@/components/TimestampBadge";
+import SEOHead from "@/components/SEOHead";
 
 const Services = lazy(() => import("@/components/Services"));
 const Footer = lazy(() => import("@/components/Footer"));
@@ -155,6 +156,7 @@ const ServicesPage = () => {
 
   return (
     <>
+      <SEOHead path="/services" />
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content="Professional cab services in Chennai including outstation trips, airport transfers, local rentals, and tour packages. 24/7 availability with transparent pricing." />
@@ -178,7 +180,7 @@ const ServicesPage = () => {
 
       <Header />
       
-      <main className="min-h-screen">
+      <main className="min-h-screen pt-16">
         {/* Breadcrumb Navigation */}
         <nav className="container px-4 py-4" aria-label="Breadcrumb">
           <ol className="flex items-center gap-2 text-sm text-muted-foreground">

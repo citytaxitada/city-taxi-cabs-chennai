@@ -3,6 +3,7 @@ import { lazy, Suspense, useMemo } from "react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import TimestampBadge from "@/components/TimestampBadge";
+import SEOHead from "@/components/SEOHead";
 
 // Lazy load below-fold components for better performance
 const Services = lazy(() => import("@/components/Services"));
@@ -302,6 +303,7 @@ const Index = () => {
 
   return (
     <>
+      <SEOHead path="/" />
       <Helmet>
         <title>City Cabs Chennai | Outstation Taxi Service | One Way & Round Trip</title>
         <meta name="description" content="Best outstation cab service from Chennai to Bangalore, Pondicherry, Tirupati, Vellore & more. Affordable one-way drop taxi, round trip cabs. 24/7 booking. Starting ₹13/km." />

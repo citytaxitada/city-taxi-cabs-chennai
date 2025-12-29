@@ -5,6 +5,7 @@ import { Search, MapPin, Filter, ChevronRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import TimestampBadge from "@/components/TimestampBadge";
+import SEOHead from "@/components/SEOHead";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -103,6 +104,7 @@ const Locations = () => {
         <script type="application/ld+json">{JSON.stringify(schemaMarkup)}</script>
       </Helmet>
 
+      <SEOHead path="/locations" />
       <div className="min-h-screen flex flex-col">
         <Header />
         

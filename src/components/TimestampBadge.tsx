@@ -1,24 +1,24 @@
 import { CalendarClock } from "lucide-react";
-import logo from "@/assets/city-cabs-logo.webp";
+import logo from "@/assets/city-cabs-logo-64.webp";
 
 interface TimestampBadgeProps {
   className?: string;
 }
 
 const TimestampBadge = ({ className = "" }: TimestampBadgeProps) => {
+  // Calculate the most recent 15-day milestone date for fresh content signal
   const now = new Date();
+  const startOfYear = new Date(now.getFullYear(), 0, 1);
+  const dayOfYear = Math.floor((now.getTime() - startOfYear.getTime()) / (1000 * 60 * 60 * 24));
+  const milestone = Math.floor(dayOfYear / 15) * 15;
+  const milestoneDate = new Date(startOfYear);
+  milestoneDate.setDate(milestoneDate.getDate() + milestone);
   
-  // Format: DD MMM YYYY | HH:MM IST
-  const formattedDate = now.toLocaleDateString('en-IN', {
+  // Format: DD MMM YYYY
+  const formattedDate = milestoneDate.toLocaleDateString('en-IN', {
     day: '2-digit',
     month: 'short',
     year: 'numeric'
-  });
-  
-  const formattedTime = now.toLocaleTimeString('en-IN', {
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false
   });
 
   return (
@@ -34,7 +34,7 @@ const TimestampBadge = ({ className = "" }: TimestampBadgeProps) => {
       />
       <CalendarClock className="w-3.5 h-3.5 text-primary" />
       <span className="text-xs font-medium text-foreground">
-        Updated on: {formattedDate} | {formattedTime} IST
+        Updated on: {formattedDate}
       </span>
     </div>
   );

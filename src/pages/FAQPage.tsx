@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import { ChevronRight, Home, Search } from "lucide-react";
 import SocialShare from "@/components/SocialShare";
 import TimestampBadge from "@/components/TimestampBadge";
+import SEOHead from "@/components/SEOHead";
 import { Input } from "@/components/ui/input";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
@@ -215,6 +216,7 @@ const FAQPage = () => {
 
   return (
     <>
+      <SEOHead path="/faq" />
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content="Find answers to frequently asked questions about City Cabs Chennai services, booking, pricing, cancellation policies, and more." />

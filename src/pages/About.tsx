@@ -5,6 +5,7 @@ import Header from '@/components/Header';
 const Footer = lazy(() => import('@/components/Footer'));
 import SocialShare from '@/components/SocialShare';
 import TimestampBadge from '@/components/TimestampBadge';
+import SEOHead from '@/components/SEOHead';
 import { Card, CardContent } from '@/components/ui/card';
 import {
   Breadcrumb,
@@ -209,6 +210,7 @@ export default function About() {
 
   return (
     <>
+      <SEOHead path="/about" />
       <Helmet>
         <title>About Us - City Cabs Chennai | Premium Outstation Taxi Service</title>
         <meta name="description" content="Learn about City Cabs Chennai - Your trusted partner for premium outstation cab services in Chennai. Professional drivers, well-maintained fleet, and 24/7 customer support." />
