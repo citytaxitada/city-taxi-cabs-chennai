@@ -111,10 +111,10 @@ const Services = () => {
   };
 
   return (
-    <section id="services" className="py-16 md:py-24 bg-background scroll-mt-[var(--header-h,80px)]">
-      <div className="container pl-4 pr-20 sm:pr-4 max-w-7xl mx-auto">
+    <section id="services" className="py-16 md:py-24 bg-background scroll-mt-[calc(var(--header-h,96px)+16px)]">
+      <div className="container px-4 max-w-7xl mx-auto">
         {/* Header Section */}
-        <header className="text-center mb-16">
+        <header className="text-center mb-16 pr-16 sm:pr-0">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
             Professional Cab Services in Chennai
           </h2>
