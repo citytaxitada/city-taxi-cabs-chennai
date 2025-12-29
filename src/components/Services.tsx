@@ -111,8 +111,8 @@ const Services = () => {
   };
 
   return (
-    <section id="services" className="py-16 md:py-24 bg-background">
-      <div className="container px-4 max-w-7xl mx-auto">
+    <section id="services" className="py-16 md:py-24 bg-background scroll-mt-[var(--header-h,80px)]">
+      <div className="container pl-4 pr-20 sm:pr-4 max-w-7xl mx-auto">
         {/* Header Section */}
         <header className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
@@ -133,7 +133,7 @@ const Services = () => {
               <article 
                 key={service.slug} 
                 id={service.slug}
-                className="scroll-mt-20"
+                className="scroll-mt-[calc(var(--header-h,80px)+16px)]"
               >
                 <Card className="overflow-hidden hover:shadow-xl transition-all duration-300 border-2 hover:border-primary/50">
                   <div className={`grid md:grid-cols-2 gap-0 ${isEven ? '' : 'md:grid-flow-dense'}`}>

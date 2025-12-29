@@ -104,9 +104,9 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
-  html {
-    scroll-padding-top: 5rem;
-  }
+html {
+  scroll-padding-top: var(--header-h, 80px);
+}
 
   body {
     @apply bg-background text-foreground;
