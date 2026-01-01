@@ -1,10 +1,4 @@
-import { useEffect, useRef, useState } from "react";
-
-interface ReCaptchaProps {
-  onVerify: (token: string) => void;
-  onExpire?: () => void;
-  onError?: () => void;
-}
+import { useEffect, useState, useCallback, useImperativeHandle, forwardRef } from "react";
 
 const RECAPTCHA_SITE_KEY = "6LcY8DwsAAAAAFZVPd6y_dxN1qQayVtSI1ij4Mwb";
 
@@ -12,74 +6,77 @@ declare global {
   interface Window {
     grecaptcha: {
       ready: (callback: () => void) => void;
-      render: (container: HTMLElement, options: {
-        sitekey: string;
-        callback: (token: string) => void;
-        'expired-callback'?: () => void;
-        'error-callback'?: () => void;
-      }) => number;
-      reset: (widgetId?: number) => void;
+      execute: (siteKey: string, options: { action: string }) => Promise<string>;
     };
-    onRecaptchaLoad?: () => void;
   }
 }
 
-export const ReCaptcha = ({ onVerify, onExpire, onError }: ReCaptchaProps) => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const widgetIdRef = useRef<number | null>(null);
-  const [isLoaded, setIsLoaded] = useState(false);
+export interface ReCaptchaHandle {
+  executeAsync: () => Promise<string>;
+}
 
-  useEffect(() => {
-    // Check if script already exists
-    const existingScript = document.querySelector('script[src*="recaptcha"]');
-    
-    if (existingScript && window.grecaptcha) {
-      setIsLoaded(true);
-      return;
-    }
+interface ReCaptchaProps {
+  action?: string;
+}
 
-    // Define callback for when reCAPTCHA loads
-    window.onRecaptchaLoad = () => {
-      setIsLoaded(true);
-    };
+export const ReCaptcha = forwardRef<ReCaptchaHandle, ReCaptchaProps>(
+  ({ action = "booking_submit" }, ref) => {
+    const [isLoaded, setIsLoaded] = useState(false);
 
-    // Load the reCAPTCHA script
-    const script = document.createElement("script");
-    script.src = `https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoad&render=explicit`;
-    script.async = true;
-    script.defer = true;
-    document.head.appendChild(script);
-
-    return () => {
-      // Cleanup callback
-      delete window.onRecaptchaLoad;
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!isLoaded || !containerRef.current || widgetIdRef.current !== null) {
-      return;
-    }
-
-    // Render the reCAPTCHA widget
-    window.grecaptcha.ready(() => {
-      if (containerRef.current && widgetIdRef.current === null) {
-        widgetIdRef.current = window.grecaptcha.render(containerRef.current, {
-          sitekey: RECAPTCHA_SITE_KEY,
-          callback: onVerify,
-          'expired-callback': onExpire,
-          'error-callback': onError
-        });
+    useEffect(() => {
+      // Check if script already exists
+      const existingScript = document.querySelector('script[src*="recaptcha"]');
+      
+      if (existingScript && window.grecaptcha) {
+        setIsLoaded(true);
+        return;
       }
-    });
-  }, [isLoaded, onVerify, onExpire, onError]);
 
-  return (
-    <div className="flex flex-col items-start">
-      <div ref={containerRef} className="recaptcha-container" />
-      {!isLoaded && (
-        <div className="text-sm text-muted-foreground">Loading verification...</div>
-      )}
-    </div>
-  );
-};
+      // Load the reCAPTCHA v3 script
+      const script = document.createElement("script");
+      script.src = `https://www.google.com/recaptcha/api.js?render=${RECAPTCHA_SITE_KEY}`;
+      script.async = true;
+      script.defer = true;
+      script.onload = () => {
+        window.grecaptcha.ready(() => {
+          setIsLoaded(true);
+        });
+      };
+      document.head.appendChild(script);
+    }, []);
+
+    const executeAsync = useCallback(async (): Promise<string> => {
+      if (!isLoaded || !window.grecaptcha) {
+        throw new Error("reCAPTCHA not loaded");
+      }
+      
+      const token = await window.grecaptcha.execute(RECAPTCHA_SITE_KEY, { action });
+      return token;
+    }, [isLoaded, action]);
+
+    useImperativeHandle(ref, () => ({
+      executeAsync
+    }), [executeAsync]);
+
+    // reCAPTCHA v3 badge is shown automatically by Google
+    // We just need a hidden container for accessibility
+    return (
+      <div className="text-xs text-muted-foreground">
+        {!isLoaded ? (
+          <span>Loading security verification...</span>
+        ) : (
+          <span>This site is protected by reCAPTCHA and the Google{" "}
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="underline">
+              Privacy Policy
+            </a>{" "}and{" "}
+            <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" className="underline">
+              Terms of Service
+            </a>{" "}apply.
+          </span>
+        )}
+      </div>
+    );
+  }
+);
+
+ReCaptcha.displayName = "ReCaptcha";
