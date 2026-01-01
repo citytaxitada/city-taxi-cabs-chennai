@@ -20,3 +20,6 @@ verify_jwt = false
 
 [functions.submit-indexnow]
 verify_jwt = false
+
+[functions.verify-recaptcha]
+verify_jwt = false

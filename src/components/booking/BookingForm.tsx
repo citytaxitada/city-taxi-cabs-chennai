@@ -1,14 +1,15 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { z } from "zod";
 
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { ReCaptcha } from "@/components/ReCaptcha";
 
 interface BookingFormProps {
   open: boolean;
@@ -36,6 +37,10 @@ export const BookingForm = ({
   const [email, setEmail] = useState("");
   const [address, setAddress] = useState("");
   const [notes, setNotes] = useState("");
+  
+  // reCAPTCHA state
+  const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
+  const [verifyingCaptcha, setVerifyingCaptcha] = useState(false);
   
   // Price adjustments
   const [finalPrice, setFinalPrice] = useState(quotedPrice);
@@ -103,7 +108,56 @@ export const BookingForm = ({
     setStep(step - 1);
   };
 
+  // reCAPTCHA handlers
+  const handleRecaptchaVerify = useCallback((token: string) => {
+    setRecaptchaToken(token);
+  }, []);
+
+  const handleRecaptchaExpire = useCallback(() => {
+    setRecaptchaToken(null);
+  }, []);
+
+  const handleRecaptchaError = useCallback(() => {
+    setRecaptchaToken(null);
+    toast.error("reCAPTCHA error. Please try again.");
+  }, []);
+
+  const verifyRecaptcha = async (): Promise<boolean> => {
+    if (!recaptchaToken) {
+      toast.error("Please complete the reCAPTCHA verification");
+      return false;
+    }
+
+    setVerifyingCaptcha(true);
+    try {
+      const { data, error } = await supabase.functions.invoke('verify-recaptcha', {
+        body: { token: recaptchaToken }
+      });
+
+      if (error || !data?.success) {
+        console.error('❌ [RECAPTCHA] Verification failed:', error || data?.error);
+        toast.error("reCAPTCHA verification failed. Please try again.");
+        setRecaptchaToken(null);
+        return false;
+      }
+
+      console.log('✅ [RECAPTCHA] Verification successful');
+      return true;
+    } catch (error) {
+      console.error('❌ [RECAPTCHA] Error:', error);
+      toast.error("Verification failed. Please try again.");
+      setRecaptchaToken(null);
+      return false;
+    } finally {
+      setVerifyingCaptcha(false);
+    }
+  };
+
   const handleSubmit = async () => {
+    // Verify reCAPTCHA first
+    const isVerified = await verifyRecaptcha();
+    if (!isVerified) return;
+
     setLoading(true);
     
     try {
@@ -331,16 +385,29 @@ export const BookingForm = ({
                   rows={3}
                 />
               </div>
+
+              <div className="space-y-2 pt-4">
+                <Label>Security Verification *</Label>
+                <ReCaptcha
+                  onVerify={handleRecaptchaVerify}
+                  onExpire={handleRecaptchaExpire}
+                  onError={handleRecaptchaError}
+                />
+              </div>
             </div>
           )}
         </div>
 
         <div className="flex justify-between mt-6">
-          <Button onClick={handleNext} disabled={loading} className="w-full">
-            {loading ? (
+          <Button 
+            onClick={handleNext} 
+            disabled={loading || verifyingCaptcha || !recaptchaToken} 
+            className="w-full"
+          >
+            {loading || verifyingCaptcha ? (
               <>
                 <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                Booking...
+                {verifyingCaptcha ? 'Verifying...' : 'Booking...'}
               </>
             ) : (
               'Confirm Booking'
