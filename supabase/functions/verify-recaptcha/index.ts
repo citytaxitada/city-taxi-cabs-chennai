@@ -5,6 +5,8 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
+const SCORE_THRESHOLD = 0.5; // Minimum score to pass (0.0-1.0, higher = more likely human)
+
 serve(async (req) => {
   // Handle CORS preflight requests
   if (req.method === 'OPTIONS') {
@@ -12,7 +14,7 @@ serve(async (req) => {
   }
 
   try {
-    const { token } = await req.json();
+    const { token, action } = await req.json();
 
     if (!token) {
       console.error('❌ [RECAPTCHA] No token provided');
@@ -32,7 +34,7 @@ serve(async (req) => {
       );
     }
 
-    console.log('🔐 [RECAPTCHA] Verifying token...');
+    console.log('🔐 [RECAPTCHA v3] Verifying token for action:', action || 'unknown');
 
     // Verify with Google's reCAPTCHA API
     const verifyResponse = await fetch('https://www.google.com/recaptcha/api/siteverify', {
@@ -45,15 +47,33 @@ serve(async (req) => {
 
     const verifyResult = await verifyResponse.json();
 
-    console.log('📋 [RECAPTCHA] Verification result:', verifyResult.success ? 'SUCCESS' : 'FAILED');
+    console.log('📋 [RECAPTCHA v3] Result - Success:', verifyResult.success, 
+                'Score:', verifyResult.score, 
+                'Action:', verifyResult.action);
 
     if (verifyResult.success) {
-      return new Response(
-        JSON.stringify({ success: true }),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
+      // v3 returns a score (0.0 - 1.0), higher = more likely human
+      const score = verifyResult.score || 0;
+      
+      if (score >= SCORE_THRESHOLD) {
+        console.log('✅ [RECAPTCHA v3] Passed with score:', score);
+        return new Response(
+          JSON.stringify({ success: true, score }),
+          { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      } else {
+        console.warn('⚠️ [RECAPTCHA v3] Low score detected:', score);
+        return new Response(
+          JSON.stringify({ 
+            success: false, 
+            error: 'Verification failed - please try again',
+            score
+          }),
+          { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
     } else {
-      console.error('❌ [RECAPTCHA] Verification failed:', verifyResult['error-codes']);
+      console.error('❌ [RECAPTCHA v3] Verification failed:', verifyResult['error-codes']);
       return new Response(
         JSON.stringify({ 
           success: false, 
@@ -65,7 +85,7 @@ serve(async (req) => {
     }
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-    console.error('❌ [RECAPTCHA] Error:', errorMessage);
+    console.error('❌ [RECAPTCHA v3] Error:', errorMessage);
     return new Response(
       JSON.stringify({ success: false, error: 'Verification failed' }),
       { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
