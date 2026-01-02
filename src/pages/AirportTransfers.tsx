@@ -8,6 +8,7 @@ import SEOHead from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { supabase } from "@/integrations/supabase/client";
 
 interface District {
@@ -56,9 +57,52 @@ const AirportTransfers = () => {
     { from: "Chennai Airport", to: "Coimbatore", distance: "505 km", time: "8 hrs", price: "₹8,500" },
     { from: "Chennai Airport", to: "Madurai", distance: "460 km", time: "7 hrs", price: "₹7,800" },
     { from: "Chennai Airport", to: "Trichy", distance: "330 km", time: "5 hrs", price: "₹5,600" },
-    { from: "Chennai Airport", to: "Pondicherry", distance: "150 km", time: "3 hrs", price: "₹2,800" },
-    { from: "Chennai Airport", to: "Tirupati", distance: "135 km", time: "2.5 hrs", price: "₹2,400" },
+    { from: "Chennai Airport", to: "Pondicherry", distance: "150 km", time: "3 hrs", price: "₹3,000" },
+    { from: "Chennai Airport", to: "Tirupati", distance: "135 km", time: "2.5 hrs", price: "₹3,500" },
     { from: "Chennai Airport", to: "Vellore", distance: "145 km", time: "3 hrs", price: "₹2,600" },
+  ];
+
+  const airportFaqs = [
+    {
+      question: "How do I book a cab from Chennai Airport?",
+      answer: "Book online at cabschennai.in or call +91 84282 97982. Provide your flight number, and we'll track it for on-time pickup at arrivals."
+    },
+    {
+      question: "Is there extra charge for late night/early morning flights?",
+      answer: "A nominal night surcharge (10-15%) applies for pickups between 10 PM - 6 AM. This is shown upfront during booking."
+    },
+    {
+      question: "What if my flight is delayed?",
+      answer: "We track your flight in real-time. If delayed, we adjust pickup time automatically. No extra waiting charges for flight delays."
+    },
+    {
+      question: "Can I book a round trip or multi-day outstation?",
+      answer: "Yes! Book round trips, multi-day tours, or one-way drops. We offer special packages for NRI visitors touring Tamil Nadu."
+    },
+    {
+      question: "How much luggage can I carry?",
+      answer: "Sedan: 2 large bags + 1 cabin bag. SUV: 4 large bags + 2 cabin bags. For extra luggage, we recommend SUV or Tempo Traveller."
+    },
+    {
+      question: "Do you offer meet & greet service at Chennai Airport?",
+      answer: "Yes! Our driver waits at the arrivals exit with a name board. We also assist with luggage and guide you to the vehicle."
+    },
+    {
+      question: "What payment methods are accepted?",
+      answer: "We accept Cash, UPI (Google Pay, PhonePe, Paytm), Credit/Debit cards, and International cards. 3.5% gateway fee for card payments."
+    },
+    {
+      question: "Can I cancel or modify my airport transfer booking?",
+      answer: "Free cancellation up to 6 hours before pickup. 25% charge for 3-6 hours, 50% within 3 hours. Modifications are free up to 24 hours before."
+    },
+    {
+      question: "Is Chennai Airport pickup available for international flights?",
+      answer: "Yes! We track both domestic and international flights. For international arrivals, we account for immigration and customs clearance time."
+    },
+    {
+      question: "Do you provide child seats or infant carriers?",
+      answer: "Yes, child safety seats and infant carriers are available on request at no extra charge. Please mention your requirement while booking."
+    }
   ];
 
   const features = [
@@ -76,7 +120,7 @@ const AirportTransfers = () => {
     "name": "Chennai Airport Cab Booking - City Cabs",
     "description": "Book reliable airport taxi from Chennai International Airport (MAA) to all 38 districts in Tamil Nadu. 24/7 pickup, flight tracking, meet & greet service.",
     "url": "https://cabschennai.in/airport-transfers",
-    "telephone": "+919444409991",
+    "telephone": "+918428297982",
     "priceRange": "₹₹",
     "areaServed": [
       {
@@ -100,7 +144,7 @@ const AirportTransfers = () => {
       "@type": "LocalBusiness",
       "name": "City Cabs Chennai",
       "image": "https://cabschennai.in/city-cabs-logo.webp",
-      "telephone": "+919444409991"
+      "telephone": "+918428297982"
     },
     "potentialAction": {
       "@type": "ReserveAction",
@@ -110,6 +154,19 @@ const AirportTransfers = () => {
         "urlTemplate": "https://cabschennai.in/?pickup=Chennai+Airport"
       }
     }
+  };
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": airportFaqs.map(faq => ({
+      "@type": "Question",
+      "name": faq.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.answer
+      }
+    }))
   };
 
   return (
@@ -125,6 +182,7 @@ const AirportTransfers = () => {
         <meta property="og:url" content="https://cabschennai.in/airport-transfers" />
         <meta property="og:type" content="website" />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
       <Header />
@@ -153,9 +211,9 @@ const AirportTransfers = () => {
                   </a>
                 </Button>
                 <Button size="lg" variant="outline" asChild>
-                  <a href="tel:+919444409991">
+                  <a href="tel:+918428297982">
                     <Phone className="w-5 h-5 mr-2" />
-                    Call: 94444 09991
+                    Call: 84282 97982
                   </a>
                 </Button>
               </div>
@@ -276,8 +334,8 @@ const AirportTransfers = () => {
                   <p className="text-sm text-muted-foreground">Toyota Innova, Ertiga</p>
                 </CardHeader>
                 <CardContent className="text-center">
-                  <p className="text-3xl font-bold text-primary">₹18<span className="text-base font-normal">/km</span></p>
-                  <p className="text-sm text-muted-foreground mt-2">6 passengers, 4 bags</p>
+                  <p className="text-3xl font-bold text-primary">₹20<span className="text-base font-normal">/km</span></p>
+                  <p className="text-sm text-muted-foreground mt-2">5 passengers, 4 bags</p>
                   <Button className="w-full mt-4" asChild>
                     <a href="/#booking">Book SUV</a>
                   </Button>
@@ -305,40 +363,22 @@ const AirportTransfers = () => {
         <section className="py-12 bg-muted/30">
           <div className="container mx-auto px-4 max-w-4xl">
             <h2 className="text-2xl font-bold text-center mb-8">Airport Transfer FAQs</h2>
-            <div className="space-y-4">
-              <Card>
-                <CardContent className="p-4">
-                  <h3 className="font-semibold mb-2">How do I book a cab from Chennai Airport?</h3>
-                  <p className="text-sm text-muted-foreground">
-                    Book online at cabschennai.in or call +91 94444 09991. Provide your flight number, and we'll track it for on-time pickup at arrivals.
-                  </p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardContent className="p-4">
-                  <h3 className="font-semibold mb-2">Is there extra charge for late night/early morning flights?</h3>
-                  <p className="text-sm text-muted-foreground">
-                    A nominal night surcharge (10-15%) applies for pickups between 10 PM - 6 AM. This is shown upfront during booking.
-                  </p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardContent className="p-4">
-                  <h3 className="font-semibold mb-2">What if my flight is delayed?</h3>
-                  <p className="text-sm text-muted-foreground">
-                    We track your flight in real-time. If delayed, we adjust pickup time automatically. No extra waiting charges for flight delays.
-                  </p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardContent className="p-4">
-                  <h3 className="font-semibold mb-2">Can I book a round trip or multi-day outstation?</h3>
-                  <p className="text-sm text-muted-foreground">
-                    Yes! Book round trips, multi-day tours, or one-way drops. We offer special packages for NRI visitors touring Tamil Nadu.
-                  </p>
-                </CardContent>
-              </Card>
-            </div>
+            <Accordion type="single" collapsible className="space-y-4">
+              {airportFaqs.map((faq, index) => (
+                <AccordionItem 
+                  key={index} 
+                  value={`faq-${index}`} 
+                  className="border rounded-lg px-6 bg-background"
+                >
+                  <AccordionTrigger className="text-left hover:no-underline">
+                    <span className="font-semibold">{faq.question}</span>
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground">
+                    {faq.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
           </div>
         </section>
 
@@ -356,7 +396,7 @@ const AirportTransfers = () => {
                 <a href="/#booking">Book Online Now</a>
               </Button>
               <Button size="lg" variant="outline" className="bg-transparent border-primary-foreground text-primary-foreground hover:bg-primary-foreground/10" asChild>
-                <a href="https://wa.me/919444409991" target="_blank" rel="noopener noreferrer">
+                <a href="https://wa.me/918428297982" target="_blank" rel="noopener noreferrer">
                   WhatsApp Us
                 </a>
               </Button>
