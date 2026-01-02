@@ -6,11 +6,12 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { toast } from 'sonner';
-import { Loader2, LogOut, Users, Car, Calendar, Settings, ArrowLeft, CheckCircle2, Clock, XCircle, CalendarCheck, Edit3, Trash2, FileText } from 'lucide-react';
+import { Loader2, LogOut, Users, Car, Calendar, Settings, ArrowLeft, CheckCircle2, Clock, XCircle, CalendarCheck, Edit3, Trash2, FileText, MapPin } from 'lucide-react';
 import { BookingsTable } from '@/components/admin/BookingsTable';
 import { VehiclesManager } from '@/components/admin/VehiclesManager';
 import { UserRolesManager } from '@/components/admin/UserRolesManager';
 import { DriverActivityCard } from '@/components/admin/DriverActivityCard';
+import { LocationsManager } from '@/components/admin/LocationsManager';
 import { RevenueSummaryCard } from '@/components/admin/RevenueSummaryCard';
 import { AdminSidebar } from '@/components/admin/AdminSidebar';
 import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
@@ -315,7 +316,7 @@ export default function Admin() {
           </div>
 
           <Tabs defaultValue="bookings" className="w-full">
-            <TabsList className="grid w-full grid-cols-3">
+            <TabsList className="grid w-full grid-cols-4">
               <TabsTrigger value="bookings">
                 <Calendar className="mr-2 h-4 w-4" />
                 Bookings
@@ -323,6 +324,10 @@ export default function Admin() {
               <TabsTrigger value="vehicles">
                 <Car className="mr-2 h-4 w-4" />
                 Vehicles
+              </TabsTrigger>
+              <TabsTrigger value="locations">
+                <MapPin className="mr-2 h-4 w-4" />
+                Locations
               </TabsTrigger>
               <TabsTrigger value="users">
                 <Users className="mr-2 h-4 w-4" />
@@ -349,6 +354,18 @@ export default function Admin() {
                 <Card>
                   <CardContent className="py-12 text-center text-muted-foreground">
                     You need admin access to manage vehicles
+                  </CardContent>
+                </Card>
+              )}
+            </TabsContent>
+
+            <TabsContent value="locations" className="mt-6">
+              {hasAdminAccess ? (
+                <LocationsManager />
+              ) : (
+                <Card>
+                  <CardContent className="py-12 text-center text-muted-foreground">
+                    You need admin access to manage locations
                   </CardContent>
                 </Card>
               )}
