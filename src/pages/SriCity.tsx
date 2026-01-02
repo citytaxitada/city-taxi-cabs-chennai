@@ -117,7 +117,7 @@ const SriCity = () => {
             "name": "How far is Sri City from Chennai Airport?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sri City is approximately 22-30 km from Chennai International Airport (MAA). The journey takes about 30-45 minutes depending on traffic conditions."
+              "text": "Sri City is approximately 90-100 km from Chennai International Airport (MAA). The journey takes about 2.5-3 hours depending on traffic conditions via NH16."
             }
           },
           {
@@ -125,7 +125,7 @@ const SriCity = () => {
             "name": "What is the cab fare from Chennai Airport to Krea University?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sedan one-way fare is ₹2,500-2,800 and SUV one-way fare is ₹3,500-4,000. Toll charges (approximately ₹100-150) are additional."
+              "text": "Sedan one-way fare is ₹3,000-3,300 and SUV one-way fare is ₹5,500-5,800. Round trip: Sedan ₹4,500, SUV ₹6,600. Toll charges are additional."
             }
           },
           {
@@ -165,10 +165,10 @@ const SriCity = () => {
           "@type": "Offer",
           "priceSpecification": {
             "@type": "PriceSpecification",
-            "price": "2500",
+            "price": "3000",
             "priceCurrency": "INR",
-            "minPrice": "2500",
-            "maxPrice": "4000"
+            "minPrice": "3000",
+            "maxPrice": "6600"
           }
         }
       },
@@ -200,11 +200,11 @@ const SriCity = () => {
   const faqs = [
     {
       question: "How far is Sri City from Chennai Airport?",
-      answer: "Sri City is approximately 22-30 km from Chennai International Airport (MAA). The journey takes about 30-45 minutes depending on traffic conditions via NH16."
+      answer: "Sri City is approximately 90-100 km from Chennai International Airport (MAA). The journey takes about 2.5-3 hours depending on traffic conditions via NH16."
     },
     {
       question: "What is the cab fare from Chennai Airport to Krea University?",
-      answer: "Sedan one-way fare is ₹2,500-2,800 and SUV one-way fare is ₹3,500-4,000. Toll charges (approximately ₹100-150) are additional. Night surcharge may apply for late night pickups."
+      answer: "Sedan one-way fare is ₹3,000-3,300 and SUV one-way fare is ₹5,500-5,800. Round trip fares: Sedan ₹4,500, SUV ₹6,600. Toll charges (approximately ₹150-200) are additional."
     },
     {
       question: "Do you offer student discounts for Krea University trips?",
@@ -225,7 +225,7 @@ const SriCity = () => {
       <SEOHead path="/sri-city" />
       <Helmet>
         <title>Chennai to Sri City Cab Service | Krea University Taxi | Tada Drop Taxi</title>
-        <meta name="description" content="Affordable Chennai to Sri City cab service. Direct taxi from Chennai Airport to Sri City, Krea University, Tada. One-way ₹2500, Round trip available. Book 24/7." />
+        <meta name="description" content="Affordable Chennai to Sri City cab service. Direct taxi from Chennai Airport to Sri City, Krea University, Tada. One-way from ₹3000, Round trip ₹4500. Book 24/7." />
         <meta name="keywords" content="Chennai to Sri City cab, Chennai Airport to Sri City taxi, Krea University cab service, Tada taxi Chennai, Sri City drop taxi, Chennai to Andhra Pradesh cab" />
         <link rel="canonical" href="https://cabschennai.in/sri-city" />
         <script type="application/ld+json">
@@ -278,7 +278,7 @@ const SriCity = () => {
           <SocialShare 
             url="https://cabschennai.in/sri-city"
             title="Chennai to Sri City Cab Service | Krea University Taxi"
-            description="Direct taxi from Chennai Airport to Sri City, Krea University, Tada. One-way from ₹2500. Book 24/7."
+            description="Direct taxi from Chennai Airport to Sri City, Krea University, Tada. One-way from ₹3000. Book 24/7."
           />
         </div>
 
@@ -294,7 +294,7 @@ const SriCity = () => {
             </CardHeader>
             <CardContent className="p-6 space-y-4">
               <p className="text-muted-foreground" style={{ textAlign: 'justify' }}>
-                Sri City is a rapidly growing integrated business city located at Tada in the Tirupati district of Andhra Pradesh, near the Tamil Nadu border. Strategically positioned approximately 55-60 kilometers north of Chennai city center and just 22 kilometers from Chennai International Airport, Sri City has emerged as a major industrial and educational hub in South India. The city spans over 7,200 acres and hosts more than 180 manufacturing companies across diverse sectors including automotive, electronics, pharmaceuticals, food processing, textiles, and consumer goods.
+                Sri City is a rapidly growing integrated business city located at Tada in the Tirupati district of Andhra Pradesh, near the Tamil Nadu border. Strategically positioned approximately 90-100 kilometers from Chennai International Airport, Sri City has emerged as a major industrial and educational hub in South India. The city spans over 7,200 acres and hosts more than 180 manufacturing companies across diverse sectors including automotive, electronics, pharmaceuticals, food processing, textiles, and consumer goods.
               </p>
               <p className="text-muted-foreground" style={{ textAlign: 'justify' }}>
                 Sri City is home to several prestigious educational institutions, most notably Krea University, which offers world-class undergraduate and postgraduate programs in liberal arts, sciences, business, and public policy. The township features modern residential complexes, commercial establishments, healthcare facilities, and recreational amenities, making it a self-sustained city. Major companies with operations in Sri City include Isuzu Motors, Colgate-Palmolive, Pepsi, Cadbury, Alstom, and many other multinational corporations. The city's excellent connectivity to Chennai, Tirupati, and other major cities through well-maintained highways makes it an attractive destination for business and education.
@@ -319,11 +319,11 @@ const SriCity = () => {
                 <ul className="space-y-2">
                   <li className="flex items-start gap-2">
                     <MapPin className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                    <span><strong>Distance:</strong> Approximately 22-30 km from Chennai Airport</span>
+                    <span><strong>Distance:</strong> Approximately 90-100 km from Chennai Airport</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Clock className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                    <span><strong>Travel Time:</strong> 30-45 minutes (depending on traffic)</span>
+                    <span><strong>Travel Time:</strong> 02:30-03:00 hours (depending on traffic)</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Car className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
@@ -383,21 +383,26 @@ const SriCity = () => {
               </CardTitle>
             </CardHeader>
             <CardContent className="p-6">
-              <div className="grid md:grid-cols-3 gap-6 mb-4">
+              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-4">
                 <div className="border rounded-lg p-4 bg-card">
                   <h3 className="font-semibold text-primary mb-2">Sedan (One-Way)</h3>
-                  <p className="text-2xl font-bold mb-2">₹2,500 - ₹2,800</p>
+                  <p className="text-2xl font-bold mb-2">₹3,000 - ₹3,300</p>
                   <p className="text-sm text-muted-foreground">Swift Dzire, Etios, Aura</p>
                 </div>
                 <div className="border rounded-lg p-4 bg-card">
                   <h3 className="font-semibold text-primary mb-2">SUV (One-Way)</h3>
-                  <p className="text-2xl font-bold mb-2">₹3,500 - ₹4,000</p>
+                  <p className="text-2xl font-bold mb-2">₹5,500 - ₹5,800</p>
                   <p className="text-sm text-muted-foreground">Innova, Ertiga, XUV</p>
                 </div>
                 <div className="border rounded-lg p-4 bg-card">
-                  <h3 className="font-semibold text-primary mb-2">Round Trip</h3>
-                  <p className="text-2xl font-bold mb-2">Call for Quote</p>
-                  <p className="text-sm text-muted-foreground">Same day or multi-day</p>
+                  <h3 className="font-semibold text-primary mb-2">Sedan (Round Trip)</h3>
+                  <p className="text-2xl font-bold mb-2">₹4,500</p>
+                  <p className="text-sm text-muted-foreground">Same day return</p>
+                </div>
+                <div className="border rounded-lg p-4 bg-card">
+                  <h3 className="font-semibold text-primary mb-2">SUV (Round Trip)</h3>
+                  <p className="text-2xl font-bold mb-2">₹6,600</p>
+                  <p className="text-sm text-muted-foreground">Same day return</p>
                 </div>
               </div>
               <p className="text-sm text-muted-foreground" style={{ textAlign: 'justify' }}>
@@ -422,7 +427,7 @@ const SriCity = () => {
                     </li>
                     <li className="flex items-start gap-2">
                       <MapPin className="h-4 w-4 text-primary mt-1 flex-shrink-0" />
-                      <span>Chennai Central Railway Station</span>
+                      <span>Chennai Central MGR Railway Station</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <MapPin className="h-4 w-4 text-primary mt-1 flex-shrink-0" />

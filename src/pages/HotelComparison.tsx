@@ -763,7 +763,7 @@ export default function HotelComparison() {
           },
           {
             "@type": "Question",
-            "name": "What is the distance from Chennai Central Railway Station to major hotels?",
+            "name": "What is the distance from Chennai Central MGR Railway Station to major hotels?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "From Chennai Central: Taj Coromandel is 5km (15 min), Hyatt Regency is 6km (18 min), The Leela Palace is 8km (20 min), ITC Grand Chola is 12km (30 min). City Cabs offers railway station pickup and drop services."
@@ -807,7 +807,7 @@ export default function HotelComparison() {
       <Helmet>
         <title>Compare Best Hotels in Chennai | Railway Station & Mall Distances | City Cabs</title>
         <meta name="description" content="Compare top 5-star hotels in Chennai - ITC Grand Chola, Leela Palace, Taj Coromandel, Hyatt Regency. Distances to Central/Egmore Railway Stations, Phoenix Mall, Express Avenue. Book airport taxi with City Cabs." />
-        <meta name="keywords" content="Best Hotels Chennai, Chennai Hotel Comparison, Hotels near Chennai Airport, Hotels near Chennai Central Railway Station, Hotels near Phoenix Mall Chennai, Chennai Business Hotels, 5 Star Hotels Chennai, Airport Transfer Chennai, Chennai Outstation Taxi" />
+        <meta name="keywords" content="Best Hotels Chennai, Chennai Hotel Comparison, Hotels near Chennai Airport, Hotels near Chennai Central MGR Railway Station, Hotels near Phoenix Mall Chennai, Chennai Business Hotels, 5 Star Hotels Chennai, Airport Transfer Chennai, Chennai Outstation Taxi" />
         <link rel="canonical" href="https://cabschennai.in/hotel-comparison" />
         <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
       </Helmet>
