@@ -189,7 +189,7 @@ const Hero = () => {
         </div>
 
         {/* Booking Form */}
-        <Card className="max-w-4xl mx-auto p-3 sm:p-4 md:p-6 lg:p-8 border-2 border-primary/20 shadow-xl">
+        <Card id="booking" className="max-w-4xl mx-auto p-3 sm:p-4 md:p-6 lg:p-8 border-2 border-primary/20 shadow-xl scroll-mt-24">
           <h2 className="text-xl sm:text-2xl font-bold mb-4 md:mb-6 text-center">Book Your Cab Now</h2>
           
           {/* Service Type Selection */}

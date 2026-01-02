@@ -1,5 +1,6 @@
 import { useState, useMemo, lazy, Suspense } from "react";
 import { Helmet } from "react-helmet";
+import { Link, useNavigate } from "react-router-dom";
 import { MapPin, ArrowRight, Filter, Search, Car, X, Phone } from "lucide-react";
 import TimestampBadge from "@/components/TimestampBadge";
 import SEOHead from "@/components/SEOHead";
@@ -30,6 +31,7 @@ import {
 } from "@/data/allRoutes";
 
 const Routes = () => {
+  const navigate = useNavigate();
   const [selectedRoute, setSelectedRoute] = useState<RouteDetail | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -55,8 +57,8 @@ const Routes = () => {
         setIsModalOpen(true);
       }
     } else {
-      // Scroll to booking section on homepage
-      window.location.href = "/#home";
+      // Navigate to home with booking section
+      navigate("/#booking");
     }
   };
 
@@ -241,7 +243,7 @@ const Routes = () => {
           <div className="container px-4">
             <nav className="mb-6" aria-label="Breadcrumb">
               <ol className="flex items-center space-x-2 text-sm text-muted-foreground">
-                <li><a href="/" className="hover:text-primary">Home</a></li>
+                <li><Link to="/" className="hover:text-primary">Home</Link></li>
                 <li>/</li>
                 <li className="text-foreground font-medium">Routes</li>
               </ol>
@@ -477,7 +479,7 @@ const Routes = () => {
               <Button 
                 size="lg" 
                 variant="secondary"
-                onClick={() => window.location.href = "/#book"}
+                onClick={() => navigate("/#booking")}
               >
                 Book Now
               </Button>

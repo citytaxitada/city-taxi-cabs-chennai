@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
@@ -18,12 +19,14 @@ interface RouteDetailModalProps {
 }
 
 const RouteDetailModal = ({ route, isOpen, onClose }: RouteDetailModalProps) => {
+  const navigate = useNavigate();
+  
   if (!route) return null;
 
   const scrollToBooking = () => {
     onClose();
     // Navigate to homepage with pre-filled destination and scroll to booking section
-    window.location.href = `/?pickup=Chennai&drop=${encodeURIComponent(route.to)}#book`;
+    navigate(`/?pickup=Chennai&drop=${encodeURIComponent(route.to)}#booking`);
   };
 
   return (

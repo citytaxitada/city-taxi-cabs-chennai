@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { MapPin, ArrowRight, Info } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -18,6 +19,7 @@ const routes = [
 ];
 
 const PopularRoutes = () => {
+  const navigate = useNavigate();
   const [selectedRoute, setSelectedRoute] = useState<RouteDetail | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -80,7 +82,7 @@ const PopularRoutes = () => {
           <Button 
             size="lg" 
             className="bg-gradient-to-r from-primary to-secondary hover:opacity-90"
-            onClick={() => window.location.href = "/routes"}
+            onClick={() => navigate("/routes")}
           >
             View All Routes
           </Button>
