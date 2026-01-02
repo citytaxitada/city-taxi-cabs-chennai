@@ -391,7 +391,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     ],
     faqs: [
       { question: "Are cabs available from Chennai Port Royapuram?", answer: "Yes, City Cabs serves Chennai Port area 24/7. Pickup from port gates for outstation and airport travel." },
-      { question: "What is the fare from Royapuram to Chennai Central?", answer: "Just ₹200-300 for local transfer. Quick 15-20 minute ride to Chennai Central Railway Station." },
+      { question: "What is the fare from Royapuram to Chennai Central?", answer: "Just ₹200-300 for local transfer. Quick 15-20 minute ride to Chennai Central MGR Railway Station." },
       { question: "Can I book a cab from Royapuram for Tirupati pilgrimage?", answer: "Yes, one-way fare ₹3,200-3,700. Round trip packages also available with temple darshan time included." }
     ],
     latitude: 13.1100,
