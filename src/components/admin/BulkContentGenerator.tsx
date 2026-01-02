@@ -9,11 +9,13 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { toast } from 'sonner';
 import { 
   Play, Pause, RotateCcw, CheckCircle2, XCircle, Clock, 
   Sparkles, FileText, HelpCircle, Search as SearchIcon, Loader2,
-  AlertCircle, RefreshCw
+  AlertCircle, RefreshCw, ChevronDown, Settings2
 } from 'lucide-react';
 
 interface Location {
@@ -41,6 +43,17 @@ type GenerationType = 'content' | 'faqs' | 'seo';
 const DELAY_BETWEEN_REQUESTS = 3000; // 3 seconds to avoid rate limits
 const RATE_LIMIT_BACKOFF = 30000; // 30 seconds backoff on rate limit
 
+// Prompt templates for different content focuses
+const PROMPT_TEMPLATES = {
+  default: '',
+  temples: 'Focus especially on temples, pilgrimage sites, and religious significance. Include details about festivals, timings, and spiritual importance.',
+  industrial: 'Focus on industrial zones, IT parks, SIPCOT areas, and corporate hubs. Include information about major companies and business travel needs.',
+  tourist: 'Focus on tourist attractions, scenic spots, viewpoints, and recreational activities. Include best time to visit and photography spots.',
+  connectivity: 'Focus on transportation connectivity - airports, railway stations, bus terminals, and highway access. Include travel time estimates.',
+  medical: 'Focus on hospitals, medical colleges, healthcare facilities, and medical tourism aspects.',
+  educational: 'Focus on educational institutions, universities, colleges, and student-friendly areas.',
+};
+
 export function BulkContentGenerator() {
   const [locations, setLocations] = useState<Location[]>([]);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
@@ -58,6 +71,12 @@ export function BulkContentGenerator() {
   const [progress, setProgress] = useState(0);
   const [rateLimitPaused, setRateLimitPaused] = useState(false);
   const [rateLimitCountdown, setRateLimitCountdown] = useState(0);
+  
+  // Custom prompt state
+  const [showAdvanced, setShowAdvanced] = useState(false);
+  const [customPrompt, setCustomPrompt] = useState('');
+  const [promptMode, setPromptMode] = useState<'append' | 'replace'>('append');
+  const [promptTemplate, setPromptTemplate] = useState<string>('default');
   
   const pauseRef = useRef(false);
   const abortRef = useRef(false);
@@ -194,6 +213,10 @@ export function BulkContentGenerator() {
       timestamp: new Date(),
     }]);
 
+    // Build the custom prompt to send
+    const templatePrompt = promptTemplate !== 'default' ? PROMPT_TEMPLATES[promptTemplate as keyof typeof PROMPT_TEMPLATES] : '';
+    const effectiveCustomPrompt = customPrompt || templatePrompt;
+
     try {
       const { data, error } = await supabase.functions.invoke('generate-location-content', {
         body: {
@@ -203,6 +226,8 @@ export function BulkContentGenerator() {
           cityTown: location.city_town,
           generateType: type,
           replaceExisting,
+          customPrompt: effectiveCustomPrompt || undefined,
+          promptMode: effectiveCustomPrompt ? promptMode : undefined,
         }
       });
 
@@ -520,6 +545,66 @@ export function BulkContentGenerator() {
               </Label>
             </div>
           </div>
+
+          {/* Advanced Options - Custom Prompt */}
+          <Collapsible open={showAdvanced} onOpenChange={setShowAdvanced}>
+            <CollapsibleTrigger asChild>
+              <Button variant="ghost" size="sm" className="flex items-center gap-2 text-muted-foreground hover:text-foreground">
+                <Settings2 className="h-4 w-4" />
+                Advanced Options
+                <ChevronDown className={`h-4 w-4 transition-transform ${showAdvanced ? 'rotate-180' : ''}`} />
+              </Button>
+            </CollapsibleTrigger>
+            <CollapsibleContent className="space-y-4 pt-4">
+              <div className="grid gap-4 p-4 border rounded-lg bg-muted/30">
+                <div className="space-y-2">
+                  <Label htmlFor="prompt-template">Prompt Template</Label>
+                  <Select value={promptTemplate} onValueChange={setPromptTemplate} disabled={isGenerating}>
+                    <SelectTrigger id="prompt-template">
+                      <SelectValue placeholder="Select a template" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="default">Default (Balanced)</SelectItem>
+                      <SelectItem value="temples">Temples & Pilgrimage</SelectItem>
+                      <SelectItem value="industrial">Industrial & IT Zones</SelectItem>
+                      <SelectItem value="tourist">Tourist Attractions</SelectItem>
+                      <SelectItem value="connectivity">Transport Connectivity</SelectItem>
+                      <SelectItem value="medical">Medical & Healthcare</SelectItem>
+                      <SelectItem value="educational">Educational Institutions</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <Label htmlFor="custom-prompt">Custom Prompt Addition</Label>
+                    <Select value={promptMode} onValueChange={(v) => setPromptMode(v as 'append' | 'replace')} disabled={isGenerating}>
+                      <SelectTrigger className="w-32">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="append">Append</SelectItem>
+                        <SelectItem value="replace">Replace</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <Textarea
+                    id="custom-prompt"
+                    placeholder="Add custom instructions for AI generation... (e.g., 'Include more details about local cuisine and street food options')"
+                    value={customPrompt}
+                    onChange={(e) => setCustomPrompt(e.target.value)}
+                    disabled={isGenerating}
+                    className="min-h-[80px]"
+                  />
+                  <p className="text-xs text-muted-foreground">
+                    {promptMode === 'append' 
+                      ? 'Your prompt will be added to the default instructions.' 
+                      : 'Your prompt will replace the default instructions (use with caution).'}
+                  </p>
+                </div>
+              </div>
+            </CollapsibleContent>
+          </Collapsible>
 
           {/* Location List */}
           <ScrollArea className="h-[300px] border rounded-md p-4">

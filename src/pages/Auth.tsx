@@ -165,9 +165,27 @@ export default function Auth() {
       </Helmet>
 
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 via-background to-secondary/5 px-4">
-        <Card className="w-full max-w-md">
-          <CardHeader className="text-center">
-            <CardTitle className="text-2xl">City Cabs Admin</CardTitle>
+        <Card className="w-full max-w-md relative">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => navigate('/')}
+            className="absolute left-4 top-4"
+          >
+            <ArrowLeft className="h-4 w-4 mr-1" />
+            Home
+          </Button>
+          <CardHeader className="text-center pt-12">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => navigate('/')}
+              className="absolute left-4 top-4"
+            >
+              <ArrowLeft className="h-4 w-4 mr-1" />
+              Back to Home
+            </Button>
+            <CardTitle className="text-2xl mt-4">City Cabs Admin</CardTitle>
             <CardDescription>
               {step === 'identifier' 
                 ? 'Sign in with OTP' 
