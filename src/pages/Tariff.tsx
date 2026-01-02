@@ -22,9 +22,132 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Phone, MessageCircle, Car, MapPin, Clock, IndianRupee, Home } from "lucide-react";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Phone, MessageCircle, Car, MapPin, Clock, IndianRupee, Home, Users, Briefcase, Info, CheckCircle } from "lucide-react";
+
+// Pricing data for tables
+const airportTransferSlabs = [
+  { distance: "0-10 km", sedan: "₹600", suv: "₹900", maxiCab: "-" },
+  { distance: "0-15 km", sedan: "₹700", suv: "₹1,000", maxiCab: "-" },
+  { distance: "0-20 km", sedan: "₹800", suv: "₹1,200", maxiCab: "-" },
+  { distance: "0-25 km", sedan: "₹950", suv: "₹1,400", maxiCab: "-" },
+  { distance: "0-30 km", sedan: "₹1,200", suv: "₹1,700", maxiCab: "-" },
+  { distance: "0-35 km", sedan: "-", suv: "₹1,800", maxiCab: "₹2,500" },
+  { distance: "0-40 km", sedan: "₹1,400", suv: "₹2,000", maxiCab: "-" },
+  { distance: "0-45 km", sedan: "-", suv: "₹2,200", maxiCab: "-" },
+  { distance: "0-50 km", sedan: "₹1,600", suv: "₹2,400", maxiCab: "₹3,200" },
+  { distance: "0-60 km", sedan: "₹1,800", suv: "₹2,700", maxiCab: "-" },
+  { distance: "0-75 km", sedan: "-", suv: "-", maxiCab: "₹4,300" },
+];
+
+const outstationOnewayPricing = [
+  { vehicle: "Sedan (Swift Dzire, Aura)", baseKm: "130 km", basePrice: "₹2,220", extraKm: "₹14/km", driverBata: "₹400/day", pax: "4" },
+  { vehicle: "SUV (Innova, Crysta)", baseKm: "130 km", basePrice: "₹3,220", extraKm: "₹20/km", driverBata: "₹400/day", pax: "5" },
+  { vehicle: "Maxi Cab (Tempo Traveller)", baseKm: "130 km", basePrice: "₹7,600", extraKm: "₹20/km", driverBata: "₹500/day", pax: "12-14" },
+];
+
+const outstationRoundtripPricing = [
+  { vehicle: "Sedan (Swift Dzire, Aura)", baseKmDay: "250 km/day", basePrice: "₹3,700", extraKm: "₹13/km", driverBata: "₹400/day", pax: "4" },
+  { vehicle: "SUV (Innova, Crysta)", baseKmDay: "250 km/day", basePrice: "₹5,100", extraKm: "₹17/km", driverBata: "₹400/day", pax: "5" },
+  { vehicle: "Maxi Cab (Tempo Traveller)", baseKmDay: "240 km/day", basePrice: "₹7,600", extraKm: "₹20/km", driverBata: "₹500/day", pax: "12-14" },
+];
+
+const localPackagePricing = [
+  { package: "Half Day (6 hrs / 60 km)", sedan: "₹1,800", suv: "₹1,800", maxiCab: "₹2,500 (4 hrs / 40 km)" },
+  { package: "Full Day (12 hrs / 120 km)", sedan: "₹3,300", suv: "₹3,300", maxiCab: "₹3,300 (9 hrs / 90 km)" },
+];
+
+const popularRoutesPricing = [
+  { route: "Chennai to Pondicherry", distance: "150 km", sedan: "₹3,000+", suv: "₹4,500+", maxiCab: "₹11,600+" },
+  { route: "Chennai to Tirupati", distance: "135 km", sedan: "₹3,500+", suv: "₹6,700+", maxiCab: "₹15,700+" },
+  { route: "Chennai to Bangalore", distance: "350 km", sedan: "₹6,500+", suv: "₹8,600+", maxiCab: "₹21,500+" },
+  { route: "Chennai to Vellore", distance: "140 km", sedan: "₹2,600+", suv: "₹4,000+", maxiCab: "₹10,500+" },
+  { route: "Chennai to Madurai", distance: "460 km", sedan: "₹8,500+", suv: "₹12,000+", maxiCab: "₹28,000+" },
+  { route: "Chennai to Coimbatore", distance: "510 km", sedan: "₹9,000+", suv: "₹13,000+", maxiCab: "₹30,000+" },
+  { route: "Chennai to Trichy", distance: "330 km", sedan: "₹5,600+", suv: "₹8,000+", maxiCab: "₹18,500+" },
+  { route: "Chennai to Nellore", distance: "180 km", sedan: "₹4,000+", suv: "₹6,500+", maxiCab: "₹15,700+" },
+  { route: "Chennai to Kanchipuram", distance: "75 km", sedan: "₹1,800+", suv: "₹2,800+", maxiCab: "₹7,600+" },
+  { route: "Chennai to Mahabalipuram", distance: "60 km", sedan: "₹1,500+", suv: "₹2,400+", maxiCab: "₹6,500+" },
+  { route: "Chennai to Salem", distance: "340 km", sedan: "₹5,800+", suv: "₹8,200+", maxiCab: "₹19,000+" },
+  { route: "Chennai to Ooty", distance: "560 km", sedan: "₹9,500+", suv: "₹13,500+", maxiCab: "₹32,000+" },
+  { route: "Chennai to Kodaikanal", distance: "470 km", sedan: "₹8,200+", suv: "₹11,800+", maxiCab: "₹27,500+" },
+  { route: "Chennai to Rameswaram", distance: "580 km", sedan: "₹10,000+", suv: "₹14,500+", maxiCab: "₹33,000+" },
+  { route: "Chennai to Yercaud", distance: "360 km", sedan: "₹6,200+", suv: "₹9,000+", maxiCab: "₹20,000+" },
+];
 
 const Tariff = () => {
+  // Expanded FAQs for Google Q&A and Voice Search (AEO)
+  const faqs = [
+    {
+      question: "What is the per km rate for outstation one-way drop from Chennai?",
+      answer: "Our outstation one-way drop rates are: Sedan ₹14/km (min 130 km = ₹2,220), SUV ₹20/km (min 130 km = ₹3,220), Maxi Cab ₹20/km (min 130 km = ₹7,600). Driver bata ₹400-500/day is extra."
+    },
+    {
+      question: "How much does a cab from Chennai Airport to city cost?",
+      answer: "Chennai Airport to city center costs ₹600-₹1,200 for Sedan (0-40 km range) and ₹900-₹2,000 for SUV. Price depends on distance. Night surcharge (10%) applies between 10 PM - 6 AM."
+    },
+    {
+      question: "What is included in the Local Chennai 8-hour package?",
+      answer: "Half Day: 6 hours / 60 km at ₹1,800 (Sedan/SUV). Full Day: 12 hours / 120 km at ₹3,300. Extra hours ₹150/hr, extra km ₹14-20/km. Toll, parking, and driver bata are included."
+    },
+    {
+      question: "Are toll charges included in the cab fare?",
+      answer: "No, toll charges, parking fees, interstate permit charges (₹500-1,500), and hill station entry fees are additional and charged as per actuals during the journey."
+    },
+    {
+      question: "What is the driver bata (allowance) for outstation trips?",
+      answer: "Driver bata is ₹400/day for Sedan/SUV and ₹500/day for Maxi Cab. For single-day trips exceeding 500 km, a flat ₹600 applies. This covers driver's food and night stay."
+    },
+    {
+      question: "What is the minimum fare for an outstation one-way trip?",
+      answer: "Minimum billing: Sedan ₹2,220 (130 km), SUV ₹3,220 (130 km), Maxi Cab ₹7,600 (130 km). This covers return fuel costs for the driver's empty return journey."
+    },
+    {
+      question: "What payment methods do you accept?",
+      answer: "We accept Cash, UPI (Google Pay, PhonePe, Paytm), Credit/Debit cards, International cards, AMEX, and digital wallets. A 3.5% payment gateway charge applies for card payments."
+    },
+    {
+      question: "Do you provide baby seats or child safety seats?",
+      answer: "Yes! Child safety seats and infant carriers are available on request at no extra charge. Please mention your requirement while booking to ensure availability."
+    },
+    {
+      question: "What is the cancellation policy for cab bookings?",
+      answer: "Free cancellation up to 6 hours before pickup. 25% charge for 3-6 hours, 50% within 3 hours. No-show is charged 100%. Modifications are free up to 24 hours before pickup."
+    },
+    {
+      question: "Can I book a round trip cab for multiple days?",
+      answer: "Yes! Multi-day round trips are charged at ₹13/km (Sedan), ₹17/km (SUV), ₹20/km (Maxi Cab) with 250 km/day minimum. Driver bata ₹400-500/day is additional."
+    },
+    {
+      question: "What vehicles are available for outstation trips?",
+      answer: "Sedan: Swift Dzire, Hyundai Aura (4 pax, 3 bags). SUV: Innova, Crysta (5 pax, 4 bags). Maxi Cab: Tempo Traveller (12-14 pax, 12 bags). All are AC, well-maintained vehicles."
+    },
+    {
+      question: "Is night surcharge applicable and how much?",
+      answer: "Yes, 10-15% night surcharge applies for pickups between 10 PM - 6 AM. This is displayed upfront during booking. Airport transfers show exact fare including night surcharge."
+    },
+    {
+      question: "Do you provide AC cabs only or non-AC also?",
+      answer: "All our cabs are fully air-conditioned. We do not operate non-AC vehicles. Climate-controlled comfort is guaranteed for all journeys, including summer travel."
+    },
+    {
+      question: "What is the fare from Chennai to Tirupati?",
+      answer: "Chennai to Tirupati (135 km, 2.5 hrs): Sedan ₹3,500+, SUV ₹6,700+, Maxi Cab ₹15,700+. Toll ₹500-700, permit ₹500 extra. Same-day return and VIP darshan packages available."
+    },
+    {
+      question: "Do you provide Tempo Traveller or Maxi Cab for groups?",
+      answer: "Yes! 12-seater and 14-seater Tempo Travellers available for groups, weddings, corporate events, and pilgrim tours. Rates: ₹20/km one-way, ₹7,600 base (130 km minimum)."
+    }
+  ];
+
+  // Comprehensive JSON-LD Schema for Rich Results
   const schemaGraph = {
     "@context": "https://schema.org",
     "@graph": [
@@ -32,51 +155,114 @@ const Tariff = () => {
         "@type": "WebPage",
         "@id": "https://cabschennai.in/tariff#webpage",
         "url": "https://cabschennai.in/tariff",
-        "name": "Chennai Outstation Cab Tariff 2025 | One Way & Round Trip Taxi Rates",
-        "description": "City Cab Outstation Chennai tariff for one-way drop, round trip, airport transfer, local packages, tour & pilgrim services.",
-        "isPartOf": { "@id": "https://cabschennai.in/tariff#website" },
+        "name": "Chennai Cab Tariff 2026 | Outstation & Airport Taxi Rates | City Cabs",
+        "description": "Chennai outstation cab tariff: Sedan ₹14/km, SUV ₹20/km. Airport transfer from ₹600. Local package ₹1,800. Book 24/7 at +91 84282 97982.",
+        "isPartOf": { "@id": "https://cabschennai.in#website" },
         "datePublished": "2024-01-15",
-        "dateModified": "2025-12-18"
+        "dateModified": "2026-01-02",
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": [".price-summary", ".faq-answer", ".route-price"]
+        }
       },
       {
         "@type": "WebSite",
-        "@id": "https://cabschennai.in/tariff#website",
+        "@id": "https://cabschennai.in#website",
         "url": "https://cabschennai.in",
         "name": "City Cabs Chennai",
-        "publisher": { "@id": "https://cabschennai.in/tariff#organization" }
+        "publisher": { "@id": "https://cabschennai.in#organization" }
       },
       {
         "@type": "Organization",
-        "@id": "https://cabschennai.in/tariff#organization",
+        "@id": "https://cabschennai.in#organization",
         "name": "City Cabs Chennai",
         "url": "https://cabschennai.in",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://cabschennai.in/logo.png",
-          "width": "250",
-          "height": "60"
+          "url": "https://cabschennai.in/city-cabs-logo-512.png",
+          "width": "512",
+          "height": "512"
         },
         "contactPoint": {
           "@type": "ContactPoint",
           "telephone": "+91-8428297982",
           "contactType": "Customer Service",
           "availableLanguage": ["English", "Tamil", "Hindi"]
-        }
+        },
+        "sameAs": [
+          "https://wa.me/918428297982"
+        ]
       },
       {
         "@type": "TaxiService",
         "@id": "https://cabschennai.in/tariff#taxiservice",
         "name": "City Cab Outstation Chennai",
         "description": "Affordable outstation cab tariff from Chennai - One way drop, Round trip, Airport transfer, Local packages",
-        "provider": { "@id": "https://cabschennai.in/tariff#organization" },
-        "areaServed": ["Chennai", "Tamil Nadu", "South India"]
+        "provider": { "@id": "https://cabschennai.in#organization" },
+        "areaServed": {
+          "@type": "GeoCircle",
+          "geoMidpoint": {
+            "@type": "GeoCoordinates",
+            "latitude": 13.0827,
+            "longitude": 80.2707
+          },
+          "geoRadius": "600"
+        },
+        "serviceType": "Outstation Cab Service"
       },
+      // Product schemas for each vehicle type
+      {
+        "@type": "Product",
+        "name": "Sedan Outstation Cab - Chennai",
+        "description": "Comfortable sedan cab (Swift Dzire, Hyundai Aura) for 4 passengers with 3 bags capacity",
+        "brand": { "@id": "https://cabschennai.in#organization" },
+        "offers": {
+          "@type": "AggregateOffer",
+          "lowPrice": "14",
+          "highPrice": "15",
+          "priceCurrency": "INR",
+          "unitText": "per kilometer",
+          "offerCount": "38",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "Product",
+        "name": "SUV Outstation Cab - Chennai",
+        "description": "Spacious SUV cab (Toyota Innova, Crysta) for 5 passengers with 4 bags capacity",
+        "brand": { "@id": "https://cabschennai.in#organization" },
+        "offers": {
+          "@type": "AggregateOffer",
+          "lowPrice": "17",
+          "highPrice": "20",
+          "priceCurrency": "INR",
+          "unitText": "per kilometer",
+          "offerCount": "38",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "Product",
+        "name": "Tempo Traveller / Maxi Cab - Chennai",
+        "description": "12-14 seater Tempo Traveller for group travel, weddings, and corporate events",
+        "brand": { "@id": "https://cabschennai.in#organization" },
+        "offers": {
+          "@type": "AggregateOffer",
+          "lowPrice": "20",
+          "highPrice": "25",
+          "priceCurrency": "INR",
+          "unitText": "per kilometer",
+          "offerCount": "38",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      // Service offerings
       {
         "@type": "Service",
         "@id": "https://cabschennai.in/tariff#airport-transfer",
-        "name": "Airport/Railway Transfer Service",
-        "description": "Pick-up and drop service to Chennai Airport and major railway stations",
-        "provider": { "@id": "https://cabschennai.in/tariff#organization" },
+        "name": "Chennai Airport Transfer Service",
+        "description": "Pick-up and drop service to Chennai Airport (MAA) and major railway stations. Starting ₹600.",
+        "provider": { "@id": "https://cabschennai.in#organization" },
         "offers": {
           "@type": "Offer",
           "priceSpecification": {
@@ -84,43 +270,28 @@ const Tariff = () => {
             "price": "600",
             "priceCurrency": "INR",
             "minPrice": "600",
-            "maxPrice": "2500"
+            "maxPrice": "4300"
           }
         }
       },
       {
         "@type": "Service",
         "@id": "https://cabschennai.in/tariff#local-chennai",
-        "name": "Local Chennai Package",
-        "description": "8 hours / 80 km local Chennai cab package for city travel",
-        "provider": { "@id": "https://cabschennai.in/tariff#organization" },
+        "name": "Local Chennai Cab Package",
+        "description": "Half day (6 hrs / 60 km) and Full day (12 hrs / 120 km) packages for city travel",
+        "provider": { "@id": "https://cabschennai.in#organization" },
         "offers": {
           "@type": "Offer",
           "priceSpecification": {
             "@type": "PriceSpecification",
-            "price": "2200",
+            "price": "1800",
             "priceCurrency": "INR",
-            "minPrice": "2200",
-            "maxPrice": "3800"
+            "minPrice": "1800",
+            "maxPrice": "3300"
           }
         }
       },
-      {
-        "@type": "Service",
-        "@id": "https://cabschennai.in/tariff#outstation-oneway",
-        "name": "Outstation One-Way Drop",
-        "description": "One-way drop taxi service from Chennai to outstation destinations",
-        "provider": { "@id": "https://cabschennai.in/tariff#organization" },
-        "offers": {
-          "@type": "Offer",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": "14",
-            "priceCurrency": "INR",
-            "unitText": "per kilometer"
-          }
-        }
-      },
+      // BreadcrumbList
       {
         "@type": "BreadcrumbList",
         "@id": "https://cabschennai.in/tariff#breadcrumb",
@@ -129,52 +300,57 @@ const Tariff = () => {
           { "@type": "ListItem", "position": 2, "name": "Tariff", "item": "https://cabschennai.in/tariff" }
         ]
       },
+      // FAQPage schema
       {
         "@type": "FAQPage",
         "@id": "https://cabschennai.in/tariff#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What is the per km rate for outstation one-way drop from Chennai?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Our outstation one-way drop rates are: Sedan ₹14-15/km, Premium Sedan ₹15/km, SUV/MUV/Innova ₹20-21/km. Minimum 140 km billing applies."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is included in the Local Chennai 8-hour package?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The Local Chennai package includes 8 hours and 80 km of travel within Chennai. Sedan costs ₹2,200-2,500 and SUV/MUV costs ₹3,200-3,800. Extra km and hours charged separately."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Are toll charges included in the cab fare?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No, toll charges, parking fees, interstate permit charges, and hill station entry fees are additional and charged as per actuals during the journey."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is the driver bata (allowance) for outstation trips?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Driver bata is charged at ₹400-500 per day for outstation trips. If travelling 500km in the same day, a flat ₹600 applies."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What payment methods do you accept?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "We accept cash, UPI, credit/debit/international/AMEX cards, and all major digital wallets. A 3.5% payment gateway charge applies for card payments."
+        "mainEntity": faqs.map(faq => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      },
+      // ItemList for routes
+      {
+        "@type": "ItemList",
+        "name": "Chennai Outstation Cab Routes & Fares",
+        "numberOfItems": popularRoutesPricing.length,
+        "itemListElement": popularRoutesPricing.map((route, index) => ({
+          "@type": "ListItem",
+          "position": index + 1,
+          "item": {
+            "@type": "TaxiReservation",
+            "name": route.route,
+            "description": `${route.route} - ${route.distance} - Sedan ${route.sedan}, SUV ${route.suv}`,
+            "pickupLocation": {
+              "@type": "Place",
+              "name": "Chennai"
+            },
+            "dropoffLocation": {
+              "@type": "Place",
+              "name": route.route.replace("Chennai to ", "")
             }
           }
-        ]
+        }))
       },
+      // HowTo schema for booking
+      {
+        "@type": "HowTo",
+        "name": "How to Book Chennai Outstation Cab",
+        "description": "Simple steps to book a cab from Chennai for outstation, airport transfer, or local trips",
+        "step": [
+          { "@type": "HowToStep", "position": 1, "text": "Visit cabschennai.in or call +91 84282 97982" },
+          { "@type": "HowToStep", "position": 2, "text": "Enter pickup location, drop location, and travel date" },
+          { "@type": "HowToStep", "position": 3, "text": "Select vehicle type: Sedan, SUV, or Maxi Cab" },
+          { "@type": "HowToStep", "position": 4, "text": "Review fare estimate and confirm booking" },
+          { "@type": "HowToStep", "position": 5, "text": "Receive confirmation via WhatsApp with driver details" }
+        ],
+        "totalTime": "PT5M"
+      },
+      // LocalBusiness
       {
         "@type": "LocalBusiness",
         "@id": "https://cabschennai.in/tariff#localbusiness",
@@ -182,6 +358,7 @@ const Tariff = () => {
         "image": "https://cabschennai.in/og-image.jpg",
         "url": "https://cabschennai.in",
         "telephone": "+91-8428297982",
+        "priceRange": "₹₹",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
@@ -189,6 +366,11 @@ const Tariff = () => {
           "addressRegion": "Tamil Nadu",
           "postalCode": "600101",
           "addressCountry": "IN"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 13.0827,
+          "longitude": 80.2707
         },
         "openingHoursSpecification": {
           "@type": "OpeningHoursSpecification",
@@ -200,36 +382,17 @@ const Tariff = () => {
     ]
   };
 
-  const faqs = [
-    {
-      question: "What is the per km rate for outstation one-way drop from Chennai?",
-      answer: "Our outstation one-way drop rates are: Sedan ₹14-15/km, Premium Sedan ₹15/km, SUV/MUV/Innova ₹20-21/km. Minimum 140 km billing applies to cover return fuel costs."
-    },
-    {
-      question: "What is included in the Local Chennai 8-hour package?",
-      answer: "The Local Chennai package includes 8 hours and 80 km of travel within Chennai. Sedan costs ₹2,200-2,500 and SUV/MUV costs ₹3,200-3,800. Extra km and hours are charged separately."
-    },
-    {
-      question: "Are toll charges included in the cab fare?",
-      answer: "No, toll charges, parking fees, interstate permit charges, and hill station entry fees are additional and charged as per actuals during the journey."
-    },
-    {
-      question: "What is the driver bata (allowance) for outstation trips?",
-      answer: "Driver bata is charged at ₹400-500 per day for outstation trips. If travelling 500km in the same day, a flat ₹600 applies."
-    },
-    {
-      question: "What payment methods do you accept?",
-      answer: "We accept cash, UPI, credit/debit/international/AMEX cards, and all major digital wallets. A 3.5% payment gateway charge applies for card payments."
-    }
-  ];
-
   return (
     <>
       <Helmet>
-        <title>Chennai Outstation Cab Tariff 2025 | One Way & Round Trip Taxi Rates</title>
-        <meta name="description" content="City Cab Outstation Chennai tariff for one-way drop, round trip, airport transfer, local packages, tour & pilgrim services. Affordable rates starting ₹13/km." />
-        <meta name="keywords" content="Chennai one way cab tariff, outstation taxi rates Chennai, Chennai to outstation cab price, affordable drop taxi Chennai, Chennai airport taxi fare, round trip cab tariff" />
+        <title>Chennai Cab Tariff 2026 | Outstation & Airport Taxi Rates | City Cabs</title>
+        <meta name="description" content="Chennai outstation cab tariff: Sedan ₹14/km, SUV ₹20/km. Airport transfer from ₹600. Local package ₹1,800. Book 24/7 at +91 84282 97982. Transparent pricing, no hidden charges." />
+        <meta name="keywords" content="Chennai cab tariff 2026, outstation taxi rates Chennai, Chennai to Pondicherry cab fare, Chennai airport taxi price, Chennai one way cab, round trip cab Chennai, tempo traveller Chennai, maxi cab Chennai" />
         <link rel="canonical" href="https://cabschennai.in/tariff" />
+        <meta property="og:title" content="Chennai Cab Tariff 2026 | Outstation & Airport Taxi Rates" />
+        <meta property="og:description" content="Sedan ₹14/km, SUV ₹20/km. Airport transfer from ₹600. Local package ₹1,800. Transparent pricing for all Chennai cab services." />
+        <meta property="og:url" content="https://cabschennai.in/tariff" />
+        <meta property="og:type" content="website" />
         <script type="application/ld+json">
           {JSON.stringify(schemaGraph)}
         </script>
@@ -267,302 +430,386 @@ const Tariff = () => {
         {/* Hero Section */}
         <section className="bg-gradient-to-r from-primary/10 to-secondary/10 py-12">
           <div className="container px-4">
-            <Link to="/">
-              <h1 className="text-4xl md:text-5xl font-bold text-center mb-4">
-                City Cab Outstation <span className="text-primary">Tariff</span>
-              </h1>
-            </Link>
-            <p className="text-center text-lg text-muted-foreground max-w-3xl mx-auto text-justify">
-              Welcome to City Cab Outstation Chennai's comprehensive tariff page. We offer transparent, competitive pricing for all types of cab services including airport transfers, local Chennai packages, outstation one-way drops, round trip services, tour packages, and pilgrim packages. Our rates are designed to provide maximum value while maintaining premium service quality.
+            <h1 className="text-4xl md:text-5xl font-bold text-center mb-4">
+              Chennai Cab <span className="text-primary">Tariff 2026</span>
+            </h1>
+            <p className="text-center text-lg text-muted-foreground max-w-3xl mx-auto mb-6">
+              Transparent, competitive pricing for outstation cabs, airport transfers, local packages, and group travel. No hidden charges.
             </p>
+            
+            {/* Quick Pricing Summary - GEO Optimized */}
+            <div className="price-summary bg-background rounded-xl p-6 max-w-4xl mx-auto shadow-lg border">
+              <h2 className="text-xl font-semibold text-center mb-4 text-primary">Quick Pricing Summary</h2>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                <div className="p-3 bg-primary/5 rounded-lg">
+                  <p className="text-2xl font-bold text-primary">₹600</p>
+                  <p className="text-sm text-muted-foreground">Airport Transfer (min)</p>
+                </div>
+                <div className="p-3 bg-primary/5 rounded-lg">
+                  <p className="text-2xl font-bold text-primary">₹14/km</p>
+                  <p className="text-sm text-muted-foreground">Outstation One-Way</p>
+                </div>
+                <div className="p-3 bg-primary/5 rounded-lg">
+                  <p className="text-2xl font-bold text-primary">₹13/km</p>
+                  <p className="text-sm text-muted-foreground">Round Trip</p>
+                </div>
+                <div className="p-3 bg-primary/5 rounded-lg">
+                  <p className="text-2xl font-bold text-primary">₹1,800</p>
+                  <p className="text-sm text-muted-foreground">Local Half Day</p>
+                </div>
+              </div>
+              <p className="text-xs text-center text-muted-foreground mt-4">
+                <Clock className="inline h-3 w-3 mr-1" />
+                Prices last updated: January 2026
+              </p>
+            </div>
           </div>
         </section>
 
         {/* Social Share */}
-        <div className="container px-4">
+        <div className="container px-4 pt-6">
           <SocialShare 
             url="https://cabschennai.in/tariff"
-            title="Chennai Outstation Cab Tariff 2025 | City Cabs Chennai"
-            description="Check our transparent pricing for airport transfers, local packages, outstation one-way & round trips. Starting ₹13/km."
+            title="Chennai Cab Tariff 2026 | City Cabs Chennai"
+            description="Sedan ₹14/km, SUV ₹20/km. Airport transfer from ₹600. Transparent pricing."
           />
         </div>
 
         {/* Main Content */}
-        <section className="container px-4 py-12">
-          {/* Airport / Railway Transfer */}
+        <section className="container px-4 py-8">
+          
+          {/* Airport / Railway Transfer Table */}
           <Card className="mb-8" id="airport-transfer">
             <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
               <CardTitle className="flex items-center gap-2">
                 <MapPin className="h-6 w-6 text-primary" />
-                Airport / Railway Station Transfer
+                Airport / Railway Station Transfer Tariff
               </CardTitle>
             </CardHeader>
             <CardContent className="p-6">
-              <div className="grid md:grid-cols-3 gap-6 mb-4">
-                <div className="border rounded-lg p-4 bg-card">
-                  <h3 className="font-semibold text-primary mb-2">Sedan</h3>
-                  <p className="text-2xl font-bold">₹600 - ₹1,200</p>
-                </div>
-                <div className="border rounded-lg p-4 bg-card">
-                  <h3 className="font-semibold text-primary mb-2">Premium Sedan</h3>
-                  <p className="text-2xl font-bold">₹1,300 - ₹1,500</p>
-                </div>
-                <div className="border rounded-lg p-4 bg-card">
-                  <h3 className="font-semibold text-primary mb-2">SUV/MUV/Crysta</h3>
-                  <p className="text-2xl font-bold">₹1,200 - ₹2,500</p>
-                </div>
+              <p className="text-muted-foreground mb-4">
+                Fixed fare slabs for Chennai Airport (MAA), Chennai Central, Egmore, and Tambaram railway stations. No hidden charges.
+              </p>
+              
+              <div className="overflow-x-auto">
+                <Table aria-label="Airport Transfer Pricing Table">
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead scope="col" className="font-semibold">Distance</TableHead>
+                      <TableHead scope="col" className="font-semibold">Sedan (4 pax)</TableHead>
+                      <TableHead scope="col" className="font-semibold">SUV (5 pax)</TableHead>
+                      <TableHead scope="col" className="font-semibold">Maxi Cab (12-14 pax)</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {airportTransferSlabs.map((slab, index) => (
+                      <TableRow key={index}>
+                        <TableCell className="font-medium">{slab.distance}</TableCell>
+                        <TableCell>{slab.sedan}</TableCell>
+                        <TableCell>{slab.suv}</TableCell>
+                        <TableCell>{slab.maxiCab}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
               </div>
-              <p className="text-muted-foreground" style={{ textAlign: 'justify' }}>
-                Our airport and railway station transfer services are specifically designed for travelers who need urgent, on-time pick-ups and drops. We monitor flight and train schedules to ensure punctual service. This tariff includes pick-up from any location in Chennai to Chennai Airport (MAA) or major railway stations like Chennai Central, Chennai Egmore, and Tambaram. The service is ideal for business travelers, families, and individuals who value time and reliability. Our professional drivers ensure safe handling of luggage and provide meet-and-greet services at airports.
-              </p>
-              <p className="text-sm text-muted-foreground mt-2 italic">
-                <strong>Who is this suitable for?</strong> Business travelers, families with luggage, tourists arriving in Chennai, and anyone needing reliable point-to-point airport or railway station transfers.
-              </p>
+              
+              <div className="mt-4 p-4 bg-muted/50 rounded-lg">
+                <p className="text-sm flex items-start gap-2">
+                  <Info className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                  <span><strong>Note:</strong> 10% night surcharge applies for pickups between 10 PM - 6 AM. Meet & greet service included at airport arrivals.</span>
+                </p>
+              </div>
             </CardContent>
           </Card>
 
-          {/* Local Chennai */}
-          <Card className="mb-8" id="local-chennai">
-            <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
-              <CardTitle className="flex items-center gap-2 text-center md:text-left">
-                <Clock className="h-6 w-6 text-primary" />
-                Local Chennai (8 Hours / 80 Km)
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="p-6">
-              <div className="grid md:grid-cols-2 gap-6 mb-4">
-                <div className="border rounded-lg p-4 bg-card">
-                  <h3 className="font-semibold text-primary mb-2">Sedan</h3>
-                  <p className="text-2xl font-bold">₹2,200 - ₹2,500</p>
-                </div>
-                <div className="border rounded-lg p-4 bg-card">
-                  <h3 className="font-semibold text-primary mb-2">SUV/MUV</h3>
-                  <p className="text-2xl font-bold">₹3,200 - ₹3,800</p>
-                </div>
-              </div>
-              <p className="text-muted-foreground text-justify">
-                The local Chennai package is perfect for a full day of city use spanning 8 hours and covering up to 80 kilometers. This package is ideal for attending multiple business meetings across the city, running errands at various locations, shopping trips to different malls and markets, or comprehensive Chennai city sightseeing covering temples, beaches, museums, and historical monuments. The driver will be at your disposal for the entire duration, allowing you to plan your itinerary flexibly. Multiple stops are included within the package limits, and our experienced drivers can also suggest popular local attractions if you're new to Chennai.
-              </p>
-              <p className="text-sm text-muted-foreground mt-2 italic">
-                <strong>Who is this suitable for?</strong> Business professionals with multiple meetings, families on shopping trips, tourists exploring Chennai, corporate delegates, and anyone needing flexible city transportation for a full day.
-              </p>
-            </CardContent>
-          </Card>
-
-          {/* Outstation One-Way */}
+          {/* Outstation One-Way Table */}
           <Card className="mb-8" id="outstation-oneway">
             <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
               <CardTitle className="flex items-center gap-2">
                 <Car className="h-6 w-6 text-primary" />
-                Outstation One-Way Drop
+                Outstation One-Way Drop Tariff
               </CardTitle>
             </CardHeader>
             <CardContent className="p-6">
-              <div className="grid md:grid-cols-3 gap-6 mb-4">
-                <div className="border rounded-lg p-4 bg-card">
-                  <h3 className="font-semibold text-primary mb-2">Sedan</h3>
-                  <p className="text-2xl font-bold">₹14 - ₹15/km</p>
+              <p className="text-muted-foreground mb-4">
+                Pay only for the distance you travel. Ideal for one-way relocations, airport drops to other cities, and intercity travel.
+              </p>
+              
+              <div className="overflow-x-auto">
+                <Table aria-label="Outstation One-Way Pricing Table">
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead scope="col" className="font-semibold">Vehicle Type</TableHead>
+                      <TableHead scope="col" className="font-semibold">Base Distance</TableHead>
+                      <TableHead scope="col" className="font-semibold">Base Price</TableHead>
+                      <TableHead scope="col" className="font-semibold">Extra Per Km</TableHead>
+                      <TableHead scope="col" className="font-semibold">Driver Bata</TableHead>
+                      <TableHead scope="col" className="font-semibold">Capacity</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {outstationOnewayPricing.map((item, index) => (
+                      <TableRow key={index}>
+                        <TableCell className="font-medium">{item.vehicle}</TableCell>
+                        <TableCell>{item.baseKm}</TableCell>
+                        <TableCell className="text-primary font-semibold">{item.basePrice}</TableCell>
+                        <TableCell>{item.extraKm}</TableCell>
+                        <TableCell>{item.driverBata}</TableCell>
+                        <TableCell>
+                          <span className="flex items-center gap-1">
+                            <Users className="h-4 w-4" />
+                            {item.pax}
+                          </span>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+              
+              <div className="mt-4 grid md:grid-cols-2 gap-4">
+                <div className="p-4 bg-muted/50 rounded-lg">
+                  <p className="text-sm flex items-start gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
+                    <span><strong>Included:</strong> Fuel, driver, AC, taxes</span>
+                  </p>
                 </div>
-                <div className="border rounded-lg p-4 bg-card">
-                  <h3 className="font-semibold text-primary mb-2">Premium Sedan</h3>
-                  <p className="text-2xl font-bold">₹15/km</p>
-                </div>
-                <div className="border rounded-lg p-4 bg-card">
-                  <h3 className="font-semibold text-primary mb-2">SUV/MUV/Innova</h3>
-                  <p className="text-2xl font-bold">₹20 - ₹21/km</p>
+                <div className="p-4 bg-muted/50 rounded-lg">
+                  <p className="text-sm flex items-start gap-2">
+                    <Info className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                    <span><strong>Extra:</strong> Toll, parking, interstate permit (₹500-1,500)</span>
+                  </p>
                 </div>
               </div>
-              <p className="text-muted-foreground text-justify">
-                Our outstation one-way drop service is the most economical option for intercity travel when you don't need a return journey. Pay only for the distance you travel from Chennai to your destination city without any mandatory return charges. This service is best suited for one-way relocations, single-direction business trips, students traveling to educational institutions, or tourists continuing their journey to another city. The fare is calculated per kilometer with minimum kilometer charges based on the specific route. Driver bata (daily allowance), toll charges, state permit fees, and parking charges are additional and will be calculated based on actual expenses incurred during the journey.
-              </p>
-              <p className="text-sm text-muted-foreground mt-2 italic">
-                <strong>Who is this suitable for?</strong> Solo travelers, small families, students relocating, professionals on one-way business trips, and budget-conscious travelers who need point-to-point intercity drop service.
-              </p>
             </CardContent>
           </Card>
 
-          {/* Outstation Round Trip */}
+          {/* Outstation Round Trip Table */}
           <Card className="mb-8" id="outstation-roundtrip">
             <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
               <CardTitle className="flex items-center gap-2">
                 <Car className="h-6 w-6 text-primary" />
-                Outstation Round Trip
+                Outstation Round Trip Tariff
               </CardTitle>
             </CardHeader>
             <CardContent className="p-6">
-              <div className="grid md:grid-cols-2 gap-6 mb-4">
-                <div className="border rounded-lg p-4 bg-card">
-                  <h3 className="font-semibold text-primary mb-2">Sedan</h3>
-                  <p className="text-2xl font-bold">₹13/km</p>
-                </div>
-                <div className="border rounded-lg p-4 bg-card">
-                  <h3 className="font-semibold text-primary mb-2">SUV/MUV</h3>
-                  <p className="text-2xl font-bold">₹17/km</p>
-                </div>
+              <p className="text-muted-foreground mb-4">
+                Best value for return journeys. Same driver stays with you. Perfect for weekend trips, multi-day tours, and family vacations.
+              </p>
+              
+              <div className="overflow-x-auto">
+                <Table aria-label="Outstation Round Trip Pricing Table">
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead scope="col" className="font-semibold">Vehicle Type</TableHead>
+                      <TableHead scope="col" className="font-semibold">Base Km/Day</TableHead>
+                      <TableHead scope="col" className="font-semibold">Base Price</TableHead>
+                      <TableHead scope="col" className="font-semibold">Extra Per Km</TableHead>
+                      <TableHead scope="col" className="font-semibold">Driver Bata</TableHead>
+                      <TableHead scope="col" className="font-semibold">Capacity</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {outstationRoundtripPricing.map((item, index) => (
+                      <TableRow key={index}>
+                        <TableCell className="font-medium">{item.vehicle}</TableCell>
+                        <TableCell>{item.baseKmDay}</TableCell>
+                        <TableCell className="text-primary font-semibold">{item.basePrice}</TableCell>
+                        <TableCell>{item.extraKm}</TableCell>
+                        <TableCell>{item.driverBata}</TableCell>
+                        <TableCell>
+                          <span className="flex items-center gap-1">
+                            <Users className="h-4 w-4" />
+                            {item.pax}
+                          </span>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
               </div>
-              <p className="text-muted-foreground mb-2 text-justify">
-                <strong>Minimum: 250 km per day</strong>
-              </p>
-              <p className="text-muted-foreground text-justify">
-                The outstation round trip service is perfect for families and business travelers who want to use the same cab for both onward and return journeys. This package offers better value compared to one-way trips when you need return transportation. Ideal for 2-day or 3-day family vacation trips, weekend getaways, business visits with return on the same day or next day, and multi-city tours covering several destinations before returning to Chennai. The same driver stays with you throughout the trip, providing consistency and building familiarity. The minimum billing is 250 kilometers per day, which typically covers most round trip scenarios. Driver bata (overnight stay and food allowance) is included for multi-day trips. Additional charges apply for toll, parking, and interstate permits.
-              </p>
-              <p className="text-sm text-muted-foreground mt-2 italic">
-                <strong>Who is this suitable for?</strong> Families planning weekend trips, business travelers with return journeys, groups visiting multiple cities, tourists on 2-3 day tours, and anyone preferring the same cab and driver for round trip convenience.
-              </p>
             </CardContent>
           </Card>
 
-          {/* Tour Packages */}
-          <Card className="mb-8" id="tour-packages">
+          {/* Local Package Table */}
+          <Card className="mb-8" id="local-chennai">
             <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
               <CardTitle className="flex items-center gap-2">
-                <MapPin className="h-6 w-6 text-primary" />
-                Tour Packages
+                <Clock className="h-6 w-6 text-primary" />
+                Local Chennai Package Tariff
               </CardTitle>
             </CardHeader>
             <CardContent className="p-6">
-              <p className="text-muted-foreground mb-4 text-justify">
-                We offer specialized tour packages to popular tourist destinations around Chennai and Tamil Nadu. Our tour packages are designed to cover the most scenic and culturally rich locations, providing you with a comprehensive travel experience. Popular destinations include:
+              <p className="text-muted-foreground mb-4">
+                Flexible packages for city travel, shopping, business meetings, and Chennai sightseeing.
               </p>
-              <div className="grid md:grid-cols-2 gap-4 mb-4">
-                <ul className="space-y-2">
-                  <li className="flex items-start gap-2">
-                    <MapPin className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                    <span><strong>Mahabalipuram:</strong> Ancient rock-cut temples and beach</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <MapPin className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                    <span><strong>Pondicherry:</strong> French colonial architecture and beaches</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <MapPin className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                    <span><strong>Vellore:</strong> Vellore Fort and Golden Temple</span>
-                  </li>
-                </ul>
-                <ul className="space-y-2">
-                  <li className="flex items-start gap-2">
-                    <MapPin className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                    <span><strong>Kanchipuram:</strong> City of thousand temples</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <MapPin className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                    <span><strong>Yelagiri:</strong> Hill station and trekking</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <MapPin className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                    <span><strong>Kodaikanal:</strong> Princess of Hill Stations</span>
-                  </li>
-                </ul>
+              
+              <div className="overflow-x-auto">
+                <Table aria-label="Local Package Pricing Table">
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead scope="col" className="font-semibold">Package</TableHead>
+                      <TableHead scope="col" className="font-semibold">Sedan (4 pax)</TableHead>
+                      <TableHead scope="col" className="font-semibold">SUV (5 pax)</TableHead>
+                      <TableHead scope="col" className="font-semibold">Maxi Cab (12-14 pax)</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {localPackagePricing.map((item, index) => (
+                      <TableRow key={index}>
+                        <TableCell className="font-medium">{item.package}</TableCell>
+                        <TableCell className="text-primary font-semibold">{item.sedan}</TableCell>
+                        <TableCell className="text-primary font-semibold">{item.suv}</TableCell>
+                        <TableCell>{item.maxiCab}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
               </div>
-              <p className="text-muted-foreground text-justify">
-                Tour packages can be customized based on your preferences and can be charged either on a per-kilometer basis or as a fixed package rate depending on the itinerary. These packages are perfect for family outings, group tours, school or college educational trips, and photography enthusiasts. Our drivers are familiar with the routes and can guide you to the best viewpoints, local eateries, and hidden gems at each destination.
-              </p>
-              <p className="text-sm text-muted-foreground mt-2 italic">
-                <strong>Who is this suitable for?</strong> Families seeking sightseeing experiences, groups of friends on adventure trips, photographers, history enthusiasts, and tourists wanting comprehensive guided tours.
-              </p>
+              
+              <div className="mt-4 p-4 bg-muted/50 rounded-lg">
+                <p className="text-sm"><strong>Extra charges:</strong> Extra hour ₹150/hr | Extra km ₹14-20/km depending on vehicle</p>
+              </div>
             </CardContent>
           </Card>
 
-          {/* Pilgrim Packages */}
-          <Card className="mb-8" id="pilgrim-packages">
+          {/* Popular Routes Pricing Table */}
+          <Card className="mb-8" id="popular-routes">
             <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
               <CardTitle className="flex items-center gap-2">
                 <MapPin className="h-6 w-6 text-primary" />
-                Pilgrim Packages
+                Popular Routes from Chennai - Estimated Fares
               </CardTitle>
             </CardHeader>
             <CardContent className="p-6">
-              <p className="text-muted-foreground mb-4 text-justify">
-                City Cab Outstation offers dedicated pilgrim packages to major religious destinations across South India. We understand the spiritual significance of these journeys and ensure comfortable, respectful, and punctual service. Our pilgrim packages include visits to:
+              <p className="text-muted-foreground mb-4">
+                One-way drop fares for popular destinations. Prices include base fare + minimum km charges. Toll, parking, permit extra.
               </p>
-              <div className="grid md:grid-cols-2 gap-4 mb-4">
-                <ul className="space-y-2">
-                  <li className="flex items-start gap-2">
-                    <MapPin className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                    <span><strong>Tirupati:</strong> Lord Venkateswara Temple</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <MapPin className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                    <span><strong>Rameswaram:</strong> Ramanathaswamy Temple</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <MapPin className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                    <span><strong>Madurai:</strong> Meenakshi Amman Temple</span>
-                  </li>
-                </ul>
-                <ul className="space-y-2">
-                  <li className="flex items-start gap-2">
-                    <MapPin className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                    <span><strong>Velankanni:</strong> Basilica of Our Lady of Good Health</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <MapPin className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                    <span><strong>Palani:</strong> Murugan Temple</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <MapPin className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                    <span><strong>Kumbakonam:</strong> Temple town</span>
-                  </li>
-                </ul>
+              
+              <div className="overflow-x-auto">
+                <Table aria-label="Popular Routes Pricing Table">
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead scope="col" className="font-semibold">Route</TableHead>
+                      <TableHead scope="col" className="font-semibold">Distance</TableHead>
+                      <TableHead scope="col" className="font-semibold route-price">Sedan</TableHead>
+                      <TableHead scope="col" className="font-semibold route-price">SUV</TableHead>
+                      <TableHead scope="col" className="font-semibold route-price">Maxi Cab</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {popularRoutesPricing.map((route, index) => (
+                      <TableRow key={index}>
+                        <TableCell className="font-medium">
+                          <Link to="/routes" className="hover:text-primary hover:underline">
+                            {route.route}
+                          </Link>
+                        </TableCell>
+                        <TableCell>{route.distance}</TableCell>
+                        <TableCell className="route-price text-primary">{route.sedan}</TableCell>
+                        <TableCell className="route-price">{route.suv}</TableCell>
+                        <TableCell className="route-price">{route.maxiCab}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
               </div>
-              <p className="text-muted-foreground mb-4 text-justify">
-                Our pilgrim packages are designed keeping in mind the needs of devotees, including early morning departures for temple visits, waiting time at temples, and accommodation of multiple family members or groups. We offer spacious vehicles suitable for elderly passengers and ensure respectful, patient service throughout the journey. Packages can be customized for single-day, two-day, or multi-day pilgrim tours covering multiple temples.
-              </p>
-              <div className="bg-primary/10 p-4 rounded-lg">
-                <p className="text-center font-semibold text-primary mb-2">
-                  For exact fare and customized pilgrim packages:
-                </p>
-                <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                  <Button className="bg-gradient-to-r from-primary to-secondary hover:opacity-90">
-                    <Phone className="mr-2 h-4 w-4" />
-                    Call +91 84282 97982
+              
+              <div className="mt-4 text-center">
+                <Link to="/routes">
+                  <Button variant="outline" className="gap-2">
+                    <MapPin className="h-4 w-4" />
+                    View All 35+ Routes with Detailed Info
                   </Button>
-                  <Button className="bg-green-600 hover:bg-green-700">
-                    <MessageCircle className="mr-2 h-4 w-4" />
-                    WhatsApp Now
-                  </Button>
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Vehicle Comparison */}
+          <Card className="mb-8" id="vehicle-comparison">
+            <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
+              <CardTitle className="flex items-center gap-2">
+                <Car className="h-6 w-6 text-primary" />
+                Choose Your Vehicle
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="p-6">
+              <div className="grid md:grid-cols-3 gap-6">
+                <div className="border rounded-lg p-5 bg-card text-center">
+                  <Car className="h-12 w-12 mx-auto mb-3 text-primary" />
+                  <h3 className="font-semibold text-lg mb-2">Sedan</h3>
+                  <p className="text-sm text-muted-foreground mb-3">Swift Dzire, Hyundai Aura</p>
+                  <ul className="text-sm space-y-1 text-left">
+                    <li>✓ 4 passengers</li>
+                    <li>✓ 3 large bags</li>
+                    <li>✓ AC, music system</li>
+                    <li>✓ Budget-friendly</li>
+                  </ul>
+                  <p className="mt-4 text-xl font-bold text-primary">From ₹14/km</p>
+                </div>
+                
+                <div className="border-2 border-primary rounded-lg p-5 bg-primary/5 text-center relative">
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground px-3 py-1 rounded-full text-xs font-semibold">POPULAR</span>
+                  <Car className="h-12 w-12 mx-auto mb-3 text-primary" />
+                  <h3 className="font-semibold text-lg mb-2">SUV</h3>
+                  <p className="text-sm text-muted-foreground mb-3">Toyota Innova, Crysta</p>
+                  <ul className="text-sm space-y-1 text-left">
+                    <li>✓ 5 passengers</li>
+                    <li>✓ 4 large bags</li>
+                    <li>✓ Extra legroom</li>
+                    <li>✓ Premium comfort</li>
+                  </ul>
+                  <p className="mt-4 text-xl font-bold text-primary">From ₹20/km</p>
+                </div>
+                
+                <div className="border rounded-lg p-5 bg-card text-center">
+                  <Briefcase className="h-12 w-12 mx-auto mb-3 text-primary" />
+                  <h3 className="font-semibold text-lg mb-2">Maxi Cab</h3>
+                  <p className="text-sm text-muted-foreground mb-3">Tempo Traveller</p>
+                  <ul className="text-sm space-y-1 text-left">
+                    <li>✓ 12-14 passengers</li>
+                    <li>✓ 12+ bags</li>
+                    <li>✓ Group travel</li>
+                    <li>✓ Weddings, events</li>
+                  </ul>
+                  <p className="mt-4 text-xl font-bold text-primary">From ₹20/km</p>
                 </div>
               </div>
-              <p className="text-sm text-muted-foreground mt-4 italic">
-                <strong>Who is this suitable for?</strong> Devotees visiting temples, elderly pilgrims needing comfortable transport, families on spiritual journeys, and groups organizing religious tours.
-              </p>
             </CardContent>
           </Card>
 
           {/* Important Notes */}
           <Card className="mb-8 border-primary/30" id="terms-conditions">
             <CardHeader className="bg-gradient-to-r from-primary/10 to-secondary/10">
-              <CardTitle className="text-primary text-center md:text-left">Important Terms & Conditions</CardTitle>
+              <CardTitle className="text-primary">Important Terms & Conditions</CardTitle>
             </CardHeader>
             <CardContent className="p-6">
               <ul className="space-y-3 text-muted-foreground">
-                <li className="flex items-start gap-2 text-justify">
+                <li className="flex items-start gap-2">
                   <IndianRupee className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                  <span>All fares mentioned are base rates. Additional charges apply for toll gates, parking fees, interstate permit charges, and hill station entry fees wherever applicable.</span>
+                  <span>All fares are base rates. Toll, parking, interstate permit (₹500-1,500), and hill station fees are additional.</span>
                 </li>
-                <li className="flex items-start gap-2 text-justify">
+                <li className="flex items-start gap-2">
                   <IndianRupee className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                  <span>Driver bata (daily allowance) is charged at ₹400-500 per day for outstation trips. If travelled 500km in same day ₹600 flat.</span>
+                  <span>Driver bata: ₹400/day (Sedan/SUV), ₹500/day (Maxi Cab). ₹600 flat if 500+ km same day.</span>
                 </li>
-                <li className="flex items-start gap-2 text-justify">
+                <li className="flex items-start gap-2">
                   <IndianRupee className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                  <span>For one-way trips, minimum 140 kilometer charges may apply based on the destination to cover return fuel costs.</span>
+                  <span>One-way minimum: 130 km billing. Round trip minimum: 250 km/day.</span>
                 </li>
-                <li className="flex items-start gap-2 text-justify">
+                <li className="flex items-start gap-2">
                   <IndianRupee className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                  <span>GST (Goods and Services Tax) is applicable as per government regulations and will be added to the final billing amount.</span>
+                  <span>Night surcharge 10-15% applies for 10 PM - 6 AM bookings.</span>
                 </li>
-                <li className="flex items-start gap-2 text-justify">
+                <li className="flex items-start gap-2">
                   <IndianRupee className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                  <span>Night surcharge (10-20%) may apply for bookings between 10 PM to 6 AM depending on the service type.</span>
+                  <span>Payment: Cash, UPI, Cards (3.5% gateway fee), Digital wallets accepted.</span>
                 </li>
-                <li className="flex items-start gap-2 text-justify">
+                <li className="flex items-start gap-2">
                   <IndianRupee className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                  <span>We accept multiple payment methods including cash, UPI, credit/debit/international/AMEX cards, and all major digital wallets for your convenience. Payment gateway charges 3.5% applicable for card payments.</span>
-                </li>
-                <li className="flex items-start gap-2 text-justify">
-                  <IndianRupee className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                  <span>For accurate quotations tailored to your specific requirements, please contact our customer service team with your journey details.</span>
+                  <span>GST applicable as per government regulations.</span>
                 </li>
               </ul>
             </CardContent>
@@ -578,7 +825,7 @@ const Tariff = () => {
                 {faqs.map((faq, index) => (
                   <AccordionItem key={index} value={`faq-${index}`}>
                     <AccordionTrigger className="text-left">{faq.question}</AccordionTrigger>
-                    <AccordionContent className="text-muted-foreground">
+                    <AccordionContent className="text-muted-foreground faq-answer">
                       {faq.answer}
                     </AccordionContent>
                   </AccordionItem>
@@ -588,26 +835,36 @@ const Tariff = () => {
           </Card>
 
           {/* CTA Section */}
-          <div className="text-center space-y-6 py-8">
+          <div className="text-center space-y-6 py-8 bg-gradient-to-r from-primary/5 to-secondary/5 rounded-xl p-8">
             <h2 className="text-2xl md:text-3xl font-bold">
               Ready to Book Your Cab?
             </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-justify">
-              Get in touch with us for personalized quotes and immediate booking confirmation. Our customer service team is available 24/7 to assist you with all your transportation needs.
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Get instant quotes and booking confirmation. Available 24/7 for all your transportation needs.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <Button size="lg" className="bg-gradient-to-r from-primary to-secondary hover:opacity-90">
-                <Phone className="mr-2 h-5 w-5" />
-                Call Now: +91 84282 97982
-              </Button>
-              <Button size="lg" className="bg-green-600 hover:bg-green-700">
-                <MessageCircle className="mr-2 h-5 w-5" />
-                WhatsApp Us
-              </Button>
+              <a href="tel:+918428297982">
+                <Button size="lg" className="bg-gradient-to-r from-primary to-secondary hover:opacity-90">
+                  <Phone className="mr-2 h-5 w-5" />
+                  Call: +91 84282 97982
+                </Button>
+              </a>
+              <a href="https://wa.me/918428297982?text=Hi%2C%20I%20need%20a%20cab%20booking.%20Please%20share%20the%20fare%20details." target="_blank" rel="noopener noreferrer">
+                <Button size="lg" className="bg-green-600 hover:bg-green-700">
+                  <MessageCircle className="mr-2 h-5 w-5" />
+                  WhatsApp Us
+                </Button>
+              </a>
             </div>
-            <div className="flex gap-4 justify-center mt-6">
-              <Link to="/#home" className="text-primary hover:underline font-medium">
+            <div className="flex gap-4 justify-center mt-6 flex-wrap">
+              <Link to="/" className="text-primary hover:underline font-medium">
                 Book Online →
+              </Link>
+              <Link to="/airport-transfers" className="text-primary hover:underline font-medium">
+                Airport Transfers →
+              </Link>
+              <Link to="/routes" className="text-primary hover:underline font-medium">
+                All Routes →
               </Link>
               <Link to="/contact" className="text-primary hover:underline font-medium">
                 Contact Us →
