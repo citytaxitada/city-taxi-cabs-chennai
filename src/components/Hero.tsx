@@ -1,5 +1,6 @@
 import { useState, lazy, Suspense } from "react";
-import { Calendar, Search, Plus, Users, Baby, Luggage } from "lucide-react";
+import { Calendar, Search, Plus, Users, Baby, Luggage, Plane, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -186,6 +187,17 @@ const Hero = () => {
             Safe, Comfortable & Affordable Cab Booking Across Chennai
           </p>
           
+          {/* Airport Transfer Quick Link */}
+          <div className="flex flex-wrap justify-center gap-3 mb-6">
+            <Link 
+              to="/airport-transfers" 
+              className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 hover:bg-primary/20 text-primary rounded-full text-sm font-medium transition-colors"
+            >
+              <Plane className="h-4 w-4" />
+              Chennai Airport Transfers - 24/7 Service
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
 
         {/* Booking Form */}
