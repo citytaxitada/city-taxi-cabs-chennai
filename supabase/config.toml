@@ -23,3 +23,6 @@ verify_jwt = false
 
 [functions.verify-recaptcha]
 verify_jwt = false
+
+[functions.generate-location-content]
+verify_jwt = true

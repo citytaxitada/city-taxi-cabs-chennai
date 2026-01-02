@@ -12,7 +12,7 @@ import { Switch } from '@/components/ui/switch';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { toast } from 'sonner';
-import { Plus, Pencil, Trash2, Search, MapPin, FileText, HelpCircle, Loader2, ExternalLink } from 'lucide-react';
+import { Plus, Pencil, Trash2, Search, MapPin, FileText, HelpCircle, Loader2, ExternalLink, Sparkles } from 'lucide-react';
 import { LocationContentEditor } from './LocationContentEditor';
 import { LocationFAQsEditor } from './LocationFAQsEditor';
 
@@ -43,6 +43,7 @@ export function LocationsManager() {
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [editingLocation, setEditingLocation] = useState<Location | null>(null);
   const [selectedLocation, setSelectedLocation] = useState<Location | null>(null);
+  const [generatingAI, setGeneratingAI] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     district: '',
     taluk: '',
@@ -196,6 +197,32 @@ export function LocationsManager() {
     
     return matchesSearch && matchesRegion;
   });
+
+  const handleGenerateAI = async (location: Location, type: 'content' | 'faqs' | 'seo') => {
+    setGeneratingAI(`${location.id}-${type}`);
+    try {
+      const { data, error } = await supabase.functions.invoke('generate-location-content', {
+        body: {
+          locationId: location.id,
+          district: location.district,
+          taluk: location.taluk,
+          cityTown: location.city_town,
+          generateType: type,
+        }
+      });
+
+      if (error) throw error;
+      if (data?.error) throw new Error(data.error);
+
+      toast.success(`AI generated ${type} successfully!`);
+      fetchLocations();
+    } catch (error: any) {
+      console.error('AI generation error:', error);
+      toast.error(error.message || `Failed to generate ${type}`);
+    } finally {
+      setGeneratingAI(null);
+    }
+  };
 
   if (selectedLocation) {
     return (
@@ -474,6 +501,19 @@ export function LocationsManager() {
                     </TableCell>
                     <TableCell className="text-right">
                       <div className="flex justify-end gap-1">
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => handleGenerateAI(location, 'content')}
+                          disabled={generatingAI === `${location.id}-content`}
+                          title="AI Generate Content"
+                        >
+                          {generatingAI === `${location.id}-content` ? (
+                            <Loader2 className="h-4 w-4 animate-spin" />
+                          ) : (
+                            <Sparkles className="h-4 w-4 text-yellow-500" />
+                          )}
+                        </Button>
                         <Button
                           variant="ghost"
                           size="icon"

@@ -87,6 +87,7 @@ const Footer = () => {
             <Link to="/services" className="text-muted-foreground hover:text-primary transition-colors py-1">Services</Link>
             <Link to="/locations" className="text-muted-foreground hover:text-primary transition-colors py-1">Locations</Link>
             <Link to="/routes" className="text-muted-foreground hover:text-primary transition-colors py-1">Routes</Link>
+            <Link to="/tamil-nadu" className="text-muted-foreground hover:text-primary transition-colors py-1">Tamil Nadu Routes</Link>
             <Link to="/tariff" className="text-muted-foreground hover:text-primary transition-colors py-1">Tariff</Link>
             <Link to="/faq" className="text-muted-foreground hover:text-primary transition-colors py-1">FAQ</Link>
             <Link to="/blog" className="text-muted-foreground hover:text-primary transition-colors py-1">Blog</Link>
@@ -113,6 +114,24 @@ const Footer = () => {
             ))}
             <Link to="/routes" className="text-primary hover:text-secondary font-medium transition-colors py-1">
               View All Routes →
+            </Link>
+          </nav>
+        </div>
+
+        {/* Tamil Nadu Districts */}
+        <div className="py-4 border-b">
+          <p className="font-semibold text-xs mb-2">Cab Service by District</p>
+          <nav className="flex flex-wrap gap-x-4 gap-y-1 text-xs" aria-label="Tamil Nadu districts">
+            <Link to="/tamil-nadu/thiruvallur" className="text-muted-foreground hover:text-primary transition-colors py-1">Thiruvallur</Link>
+            <Link to="/tamil-nadu/kanchipuram" className="text-muted-foreground hover:text-primary transition-colors py-1">Kanchipuram</Link>
+            <Link to="/tamil-nadu/vellore" className="text-muted-foreground hover:text-primary transition-colors py-1">Vellore</Link>
+            <Link to="/tamil-nadu/madurai" className="text-muted-foreground hover:text-primary transition-colors py-1">Madurai</Link>
+            <Link to="/tamil-nadu/coimbatore" className="text-muted-foreground hover:text-primary transition-colors py-1">Coimbatore</Link>
+            <Link to="/tamil-nadu/tiruchirappalli" className="text-muted-foreground hover:text-primary transition-colors py-1">Tiruchirappalli</Link>
+            <Link to="/tamil-nadu/salem" className="text-muted-foreground hover:text-primary transition-colors py-1">Salem</Link>
+            <Link to="/tamil-nadu/thanjavur" className="text-muted-foreground hover:text-primary transition-colors py-1">Thanjavur</Link>
+            <Link to="/tamil-nadu" className="text-primary hover:text-secondary font-medium transition-colors py-1">
+              View All Districts →
             </Link>
           </nav>
         </div>
