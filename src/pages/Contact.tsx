@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState } from 'react';
 import { Helmet } from 'react-helmet';
+import { Link } from 'react-router-dom';
 import Header from '@/components/Header';
 const Footer = lazy(() => import('@/components/Footer'));
 import TimestampBadge from '@/components/TimestampBadge';
@@ -534,12 +535,16 @@ export default function Contact() {
                 Thank you for choosing City Cabs Chennai - where every journey matters. We look forward to serving you and making your travel experience exceptional!
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <Button size="lg" className="bg-primary hover:bg-primary/90" asChild>
-                  <a href="/#home" aria-label="Book your ride now with City Cabs Chennai">Book Your Ride Now</a>
-                </Button>
-                <Button size="lg" variant="outline" className="border-2 border-secondary text-secondary hover:bg-secondary hover:text-secondary-foreground" asChild>
-                  <a href="/about" aria-label="Learn more about City Cabs Chennai">Learn More About Us</a>
-                </Button>
+                <Link to="/#booking">
+                  <Button size="lg" className="bg-primary hover:bg-primary/90" aria-label="Book your ride now with City Cabs Chennai">
+                    Book Your Ride Now
+                  </Button>
+                </Link>
+                <Link to="/about">
+                  <Button size="lg" variant="outline" className="border-2 border-secondary text-secondary hover:bg-secondary hover:text-secondary-foreground" aria-label="Learn more about City Cabs Chennai">
+                    Learn More About Us
+                  </Button>
+                </Link>
               </div>
             </div>
           </section>

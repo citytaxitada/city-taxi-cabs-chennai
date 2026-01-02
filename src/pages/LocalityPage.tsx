@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet";
-import { useParams, Link, Navigate } from "react-router-dom";
+import { useParams, Link, Navigate, useNavigate } from "react-router-dom";
 import { MapPin, Phone, Clock, Car, ChevronRight, Navigation } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -24,6 +24,7 @@ import {
 import { getLocalityBySlug, zoneLabels } from "@/data/chennaiLocalities";
 
 const LocalityPage = () => {
+  const navigate = useNavigate();
   const { locality: localitySlug } = useParams<{ locality: string }>();
   const locality = localitySlug ? getLocalityBySlug(localitySlug) : null;
 
@@ -105,7 +106,7 @@ const LocalityPage = () => {
   };
 
   const scrollToBooking = () => {
-    window.location.href = `/?pickup=${encodeURIComponent(locality.name + ', Chennai')}#book`;
+    navigate(`/?pickup=${encodeURIComponent(locality.name + ', Chennai')}#booking`);
   };
 
   return (
@@ -265,7 +266,7 @@ const LocalityPage = () => {
                         size="sm" 
                         className="w-full mt-3"
                         onClick={() => {
-                          window.location.href = `/?pickup=${encodeURIComponent(locality.name + ', Chennai')}&drop=${encodeURIComponent(route.destination)}#book`;
+                          navigate(`/?pickup=${encodeURIComponent(locality.name + ', Chennai')}&drop=${encodeURIComponent(route.destination)}#booking`);
                         }}
                       >
                         Book This Route
