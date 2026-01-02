@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { ArrowUp, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import FloatingBackButton from "./FloatingBackButton";
 
 const PRIORITY_LANGUAGES = [
   { code: 'ta', name: 'Tamil', native: 'தமிழ்' },
@@ -179,6 +180,9 @@ const FloatingButtons = () => {
 
   return (
     <>
+      {/* Floating Back Button */}
+      <FloatingBackButton />
+
       {/* Google Translate Button with Dropdown */}
       <div className="fixed bottom-72 right-4 md:right-6 z-50" ref={dropdownRef}>
         <button

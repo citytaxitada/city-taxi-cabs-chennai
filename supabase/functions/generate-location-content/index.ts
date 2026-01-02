@@ -116,7 +116,7 @@ serve(async (req) => {
   }
 
   try {
-    const { locationId, district, taluk, cityTown, generateType, replaceExisting } = await req.json();
+    const { locationId, district, taluk, cityTown, generateType, replaceExisting, customPrompt, promptMode } = await req.json();
 
     if (!LOVABLE_API_KEY) {
       return new Response(JSON.stringify({ 
@@ -132,6 +132,11 @@ serve(async (req) => {
 
     const locationName = cityTown || taluk || district;
     const fullLocation = [cityTown, taluk, district].filter(Boolean).join(', ');
+    
+    // Log if custom prompt is being used
+    if (customPrompt) {
+      console.log(`Using custom prompt (${promptMode} mode) for ${locationName}:`, customPrompt.substring(0, 100));
+    }
 
     let systemPrompt = '';
     let userPrompt = '';
@@ -183,6 +188,16 @@ Return ONLY the JSON object, no markdown code blocks, no other text.`;
         status: 400,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
+    }
+
+    // Apply custom prompt modifications
+    if (customPrompt) {
+      if (promptMode === 'replace') {
+        userPrompt = customPrompt;
+      } else {
+        // Append mode (default)
+        userPrompt = `${userPrompt}\n\nAdditional instructions: ${customPrompt}`;
+      }
     }
 
     console.log(`Generating ${generateType} for ${locationName} (ID: ${locationId})`);
