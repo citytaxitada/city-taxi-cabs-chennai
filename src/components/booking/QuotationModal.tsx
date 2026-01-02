@@ -101,10 +101,10 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, servi
 
   const fetchVehicles = async () => {
     setLoading(true);
+    // Fetch ALL vehicles regardless of passenger count to always show Sedan, SUV, Maxi Cab
     const { data, error } = await supabase
       .from('vehicles')
       .select('*')
-      .gte('pax', adults)
       .order('pax', { ascending: true });
     
     if (error) {
@@ -114,6 +114,9 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, servi
     }
     setLoading(false);
   };
+
+  // Check if passenger count exceeds vehicle capacity
+  const exceedsCapacity = (vehiclePax: number) => adults > vehiclePax;
 
   const calculateAirportTransferPrice = (vehicleType: string, distanceKm: number): number => {
     const slabs = AIRPORT_TRANSFER_PRICING[vehicleType as keyof typeof AIRPORT_TRANSFER_PRICING];
@@ -356,8 +359,15 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, servi
               const inclusions = getVehicleInclusions(vehicle.vehicle_type);
               const exclusions = getVehicleExclusions(vehicle.vehicle_type);
 
+              const isOverCapacity = exceedsCapacity(vehicle.pax);
+
               return (
-                <Card key={vehicle.id} className="p-6 flex flex-col">
+                <Card key={vehicle.id} className={`p-6 flex flex-col ${isOverCapacity ? 'border-amber-500/50' : ''}`}>
+                  {isOverCapacity && (
+                    <div className="bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-200 text-xs px-3 py-1 rounded-full mb-2 text-center">
+                      ⚠️ Capacity: {vehicle.pax} passengers (You selected {adults})
+                    </div>
+                  )}
                   <img
                     src={getVehicleImage(vehicle.vehicle_type)}
                     alt={`${vehicle.name} - ${getVehicleDescription(vehicle.vehicle_type, vehicle.pax)}`}

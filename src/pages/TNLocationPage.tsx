@@ -1,0 +1,618 @@
+import { useEffect, useState } from "react";
+import { Helmet } from "react-helmet";
+import { useParams, Link, Navigate, useNavigate } from "react-router-dom";
+import { MapPin, Phone, Clock, Car, ChevronRight, Navigation, Train, Bus, Building2, Landmark, GraduationCap, Factory, Utensils, Mountain, Info } from "lucide-react";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import TimestampBadge from "@/components/TimestampBadge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { 
+  Breadcrumb, 
+  BreadcrumbItem, 
+  BreadcrumbLink, 
+  BreadcrumbList, 
+  BreadcrumbPage, 
+  BreadcrumbSeparator 
+} from "@/components/ui/breadcrumb";
+import { supabase } from "@/integrations/supabase/client";
+
+interface TNLocation {
+  id: string;
+  state: string;
+  district: string;
+  taluk: string | null;
+  city_town: string | null;
+  industrial_zone: string | null;
+  assembly_constituency: string | null;
+  region: string | null;
+  slug: string;
+  latitude: number | null;
+  longitude: number | null;
+  meta_title: string | null;
+  meta_description: string | null;
+  hero_description: string | null;
+}
+
+interface LocationContent {
+  id: string;
+  content_type: string;
+  name: string;
+  description: string | null;
+  distance_km: number | null;
+  cab_fare_estimate: string | null;
+  source_url: string | null;
+  is_featured: boolean;
+}
+
+interface LocationFAQ {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+const contentTypeIcons: Record<string, React.ReactNode> = {
+  airport: <Navigation className="w-5 h-5" />,
+  railway: <Train className="w-5 h-5" />,
+  bus_stand: <Bus className="w-5 h-5" />,
+  temple: <Landmark className="w-5 h-5" />,
+  historical: <Building2 className="w-5 h-5" />,
+  school: <GraduationCap className="w-5 h-5" />,
+  college: <GraduationCap className="w-5 h-5" />,
+  industrial: <Factory className="w-5 h-5" />,
+  food: <Utensils className="w-5 h-5" />,
+  attraction: <Mountain className="w-5 h-5" />,
+  connectivity: <MapPin className="w-5 h-5" />,
+  culture: <Info className="w-5 h-5" />,
+  festival: <Info className="w-5 h-5" />,
+};
+
+const contentTypeLabels: Record<string, string> = {
+  airport: "Airports",
+  railway: "Railway Stations",
+  bus_stand: "Bus Stands",
+  temple: "Temples & Religious Sites",
+  historical: "Historical Places",
+  school: "Schools",
+  college: "Colleges & Universities",
+  industrial: "Industrial Zones",
+  food: "Local Food & Restaurants",
+  attraction: "Tourist Attractions",
+  connectivity: "Connectivity & Transport",
+  culture: "Culture & Lifestyle",
+  festival: "Festivals & Events",
+};
+
+const regionLabels: Record<string, string> = {
+  north: "North Tamil Nadu",
+  south: "South Tamil Nadu",
+  east: "East Tamil Nadu",
+  west: "West Tamil Nadu",
+  central: "Central Tamil Nadu",
+};
+
+const TNLocationPage = () => {
+  const navigate = useNavigate();
+  const { district, taluk, city } = useParams<{ district: string; taluk?: string; city?: string }>();
+  
+  const [location, setLocation] = useState<TNLocation | null>(null);
+  const [content, setContent] = useState<LocationContent[]>([]);
+  const [faqs, setFaqs] = useState<LocationFAQ[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [notFound, setNotFound] = useState(false);
+
+  // Build slug from params
+  const slug = city 
+    ? `${district}/${taluk}/${city}` 
+    : taluk 
+      ? `${district}/${taluk}` 
+      : district || '';
+
+  useEffect(() => {
+    const fetchLocation = async () => {
+      if (!slug) {
+        setNotFound(true);
+        setLoading(false);
+        return;
+      }
+
+      setLoading(true);
+      
+      // Fetch location by slug
+      const { data: locationData, error: locationError } = await supabase
+        .from('tn_locations')
+        .select('*')
+        .eq('slug', slug)
+        .eq('is_active', true)
+        .maybeSingle();
+
+      if (locationError || !locationData) {
+        console.error('Location fetch error:', locationError);
+        setNotFound(true);
+        setLoading(false);
+        return;
+      }
+
+      setLocation(locationData);
+
+      // Fetch content and FAQs in parallel
+      const [contentResult, faqsResult] = await Promise.all([
+        supabase
+          .from('tn_location_content')
+          .select('*')
+          .eq('location_id', locationData.id)
+          .order('sort_order', { ascending: true }),
+        supabase
+          .from('tn_location_faqs')
+          .select('*')
+          .eq('location_id', locationData.id)
+          .order('sort_order', { ascending: true })
+      ]);
+
+      if (contentResult.data) setContent(contentResult.data);
+      if (faqsResult.data) setFaqs(faqsResult.data);
+      
+      setLoading(false);
+    };
+
+    fetchLocation();
+  }, [slug]);
+
+  if (notFound) {
+    return <Navigate to="/tamil-nadu" replace />;
+  }
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex flex-col">
+        <Header />
+        <main className="flex-1 container px-4 py-12">
+          <div className="space-y-4 max-w-4xl mx-auto">
+            <Skeleton className="h-8 w-3/4" />
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-5/6" />
+            <Skeleton className="h-64 w-full" />
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  if (!location) {
+    return <Navigate to="/tamil-nadu" replace />;
+  }
+
+  // Build location name
+  const locationName = location.city_town || location.taluk || location.district;
+  const fullLocationName = [location.city_town, location.taluk, location.district]
+    .filter(Boolean)
+    .join(', ');
+
+  // Top 5 cab industry keywords integrated
+  const topKeywords = [
+    `outstation cabs service from Chennai Airport to ${locationName}`,
+    `Chennai to ${locationName} one way cab booking`,
+    `${locationName} to Chennai airport cab service`,
+    `online cab booking Chennai to ${locationName}`,
+    `Chennai Airport Transfers to ${locationName}`,
+  ];
+
+  // SEO meta
+  const pageTitle = location.meta_title || 
+    `Cab Service from Chennai to ${locationName} | Outstation Taxi | City Cabs`;
+  const pageDescription = location.meta_description ||
+    `Book reliable cab service from Chennai Airport to ${locationName}. One way outstation taxi, round trip cabs, airport transfers. Online booking, transparent pricing. Call +91 8428297982.`;
+
+  const canonicalUrl = `https://cabschennai.in/tamil-nadu/${location.slug}`;
+
+  // Group content by type
+  const contentByType = content.reduce((acc, item) => {
+    if (!acc[item.content_type]) acc[item.content_type] = [];
+    acc[item.content_type].push(item);
+    return acc;
+  }, {} as Record<string, LocationContent[]>);
+
+  // Schema markup for SEO
+  const schemaMarkup = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${canonicalUrl}#webpage`,
+        "url": canonicalUrl,
+        "name": pageTitle,
+        "description": pageDescription,
+        "isPartOf": { "@id": "https://cabschennai.in/#website" },
+        "dateModified": new Date().toISOString().split('T')[0],
+        "inLanguage": "en-IN"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${canonicalUrl}#breadcrumb`,
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cabschennai.in/" },
+          { "@type": "ListItem", "position": 2, "name": "Tamil Nadu", "item": "https://cabschennai.in/tamil-nadu" },
+          { "@type": "ListItem", "position": 3, "name": location.district, "item": `https://cabschennai.in/tamil-nadu/${location.district.toLowerCase().replace(/\s+/g, '-')}` },
+          ...(location.taluk ? [{ "@type": "ListItem", "position": 4, "name": location.taluk, "item": canonicalUrl }] : [])
+        ]
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": `${canonicalUrl}#localbusiness`,
+        "name": `City Cabs Chennai - ${locationName}`,
+        "image": "https://cabschennai.in/city-cabs-logo-new.webp",
+        "telephone": "+91-8428297982",
+        "email": "booking@cabschennai.in",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": locationName,
+          "addressRegion": "Tamil Nadu",
+          "addressCountry": "IN"
+        },
+        ...(location.latitude && location.longitude ? {
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": location.latitude,
+            "longitude": location.longitude
+          }
+        } : {}),
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        "priceRange": "₹₹"
+      },
+      {
+        "@type": "TaxiService",
+        "name": `Outstation Cab Service - Chennai to ${locationName}`,
+        "provider": {
+          "@type": "Organization",
+          "name": "City Cabs Chennai",
+          "url": "https://cabschennai.in"
+        },
+        "areaServed": [
+          { "@type": "City", "name": "Chennai" },
+          { "@type": "Place", "name": locationName }
+        ],
+        "serviceType": ["Airport Transfer", "Outstation Cab", "One Way Drop"]
+      },
+      ...(faqs.length > 0 ? [{
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faq`,
+        "mainEntity": faqs.map(faq => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }] : [])
+    ]
+  };
+
+  const scrollToBooking = () => {
+    navigate(`/?pickup=Chennai&drop=${encodeURIComponent(locationName)}#booking`);
+  };
+
+  return (
+    <>
+      <Helmet>
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDescription} />
+        <meta name="keywords" content={topKeywords.join(', ')} />
+        <link rel="canonical" href={canonicalUrl} />
+        
+        {/* Hreflang for global audience */}
+        <link rel="alternate" hrefLang="en-IN" href={canonicalUrl} />
+        <link rel="alternate" hrefLang="en" href={canonicalUrl} />
+        <link rel="alternate" hrefLang="ta" href={canonicalUrl} />
+        <link rel="alternate" hrefLang="x-default" href={canonicalUrl} />
+        
+        {/* Google Discovery/Card compatible */}
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+        
+        {/* Open Graph */}
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={pageDescription} />
+        <meta property="og:url" content={canonicalUrl} />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="en_IN" />
+        <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
+        
+        {/* Twitter */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={pageDescription} />
+        
+        {/* Geo tags */}
+        {location.latitude && location.longitude && (
+          <>
+            <meta name="geo.position" content={`${location.latitude};${location.longitude}`} />
+            <meta name="ICBM" content={`${location.latitude}, ${location.longitude}`} />
+          </>
+        )}
+        <meta name="geo.region" content="IN-TN" />
+        <meta name="geo.placename" content={locationName} />
+        
+        <script type="application/ld+json">{JSON.stringify(schemaMarkup)}</script>
+      </Helmet>
+
+      <div className="min-h-screen flex flex-col">
+        <Header />
+
+        <main className="flex-1">
+          {/* Hero Section */}
+          <section className="bg-gradient-to-br from-primary/5 via-background to-secondary/5 py-8 md:py-12">
+            <div className="container px-4">
+              <div className="flex justify-center mb-4">
+                <TimestampBadge />
+              </div>
+
+              {/* Breadcrumb */}
+              <Breadcrumb className="mb-6">
+                <BreadcrumbList>
+                  <BreadcrumbItem>
+                    <BreadcrumbLink asChild>
+                      <Link to="/">Home</Link>
+                    </BreadcrumbLink>
+                  </BreadcrumbItem>
+                  <BreadcrumbSeparator />
+                  <BreadcrumbItem>
+                    <BreadcrumbLink asChild>
+                      <Link to="/tamil-nadu">Tamil Nadu</Link>
+                    </BreadcrumbLink>
+                  </BreadcrumbItem>
+                  <BreadcrumbSeparator />
+                  <BreadcrumbItem>
+                    <BreadcrumbLink asChild>
+                      <Link to={`/tamil-nadu/${location.district.toLowerCase().replace(/\s+/g, '-')}`}>
+                        {location.district}
+                      </Link>
+                    </BreadcrumbLink>
+                  </BreadcrumbItem>
+                  {location.taluk && (
+                    <>
+                      <BreadcrumbSeparator />
+                      <BreadcrumbItem>
+                        <BreadcrumbPage>{location.taluk}</BreadcrumbPage>
+                      </BreadcrumbItem>
+                    </>
+                  )}
+                </BreadcrumbList>
+              </Breadcrumb>
+
+              <div className="max-w-4xl mx-auto">
+                <div className="flex flex-wrap items-center gap-2 mb-4">
+                  <Badge variant="secondary">{location.district}</Badge>
+                  {location.region && (
+                    <Badge variant="outline">{regionLabels[location.region] || location.region}</Badge>
+                  )}
+                  {location.industrial_zone && (
+                    <Badge className="bg-amber-500/20 text-amber-700 dark:text-amber-300 border-amber-500/30">
+                      {location.industrial_zone}
+                    </Badge>
+                  )}
+                </div>
+
+                <h1 className="text-3xl md:text-4xl font-bold mb-4">
+                  Outstation Cab Service from Chennai to{' '}
+                  <span className="text-primary">{locationName}</span>
+                </h1>
+                
+                <p className="text-lg text-muted-foreground mb-6">
+                  {location.hero_description || 
+                    `Book reliable outstation cab service from Chennai Airport to ${locationName}. One way drops, round trips, airport transfers with transparent pricing. Professional drivers, 24/7 availability.`}
+                </p>
+
+                <div className="flex flex-wrap gap-3">
+                  <Button size="lg" onClick={scrollToBooking}>
+                    <Car className="w-4 h-4 mr-2" />
+                    Book Cab to {locationName}
+                  </Button>
+                  <a href="tel:+918428297982">
+                    <Button size="lg" variant="outline">
+                      <Phone className="w-4 h-4 mr-2" />
+                      Call Now
+                    </Button>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Key Info Cards */}
+          <section className="py-8 border-b">
+            <div className="container px-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
+                <Card>
+                  <CardContent className="p-4 flex items-center gap-3">
+                    <Clock className="w-8 h-8 text-primary" />
+                    <div>
+                      <p className="text-sm text-muted-foreground">Service Hours</p>
+                      <p className="font-semibold">24/7 Available</p>
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardContent className="p-4 flex items-center gap-3">
+                    <MapPin className="w-8 h-8 text-primary" />
+                    <div>
+                      <p className="text-sm text-muted-foreground">District</p>
+                      <p className="font-semibold">{location.district}</p>
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardContent className="p-4 flex items-center gap-3">
+                    <Navigation className="w-8 h-8 text-primary" />
+                    <div>
+                      <p className="text-sm text-muted-foreground">State</p>
+                      <p className="font-semibold">{location.state}</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          </section>
+
+          {/* Content Sections */}
+          {Object.entries(contentByType).map(([type, items]) => (
+            <section key={type} className="py-8 border-b">
+              <div className="container px-4 max-w-4xl mx-auto">
+                <div className="flex items-center gap-2 mb-6">
+                  <span className="text-primary">{contentTypeIcons[type]}</span>
+                  <h2 className="text-2xl font-bold">
+                    {contentTypeLabels[type] || type} near {locationName}
+                  </h2>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {items.map((item) => (
+                    <Card key={item.id} className="hover:border-primary/50 transition-colors">
+                      <CardContent className="p-4">
+                        <div className="flex items-start justify-between gap-4">
+                          <div className="flex-1">
+                            <h3 className="font-semibold flex items-center gap-2">
+                              {item.name}
+                              {item.is_featured && (
+                                <Badge variant="secondary" className="text-xs">Featured</Badge>
+                              )}
+                            </h3>
+                            {item.description && (
+                              <p className="text-sm text-muted-foreground mt-1 line-clamp-2">
+                                {item.description}
+                              </p>
+                            )}
+                            {item.distance_km && (
+                              <p className="text-sm mt-2">
+                                <span className="text-muted-foreground">Distance:</span>{' '}
+                                <span className="font-medium">{item.distance_km} km</span>
+                              </p>
+                            )}
+                          </div>
+                          {item.cab_fare_estimate && (
+                            <div className="text-right flex-shrink-0">
+                              <p className="text-lg font-bold text-primary">{item.cab_fare_estimate}</p>
+                              <p className="text-xs text-muted-foreground">Est. fare</p>
+                            </div>
+                          )}
+                        </div>
+                        <Button 
+                          variant="outline" 
+                          size="sm" 
+                          className="w-full mt-3"
+                          onClick={() => {
+                            navigate(`/?pickup=Chennai&drop=${encodeURIComponent(item.name)}#booking`);
+                          }}
+                        >
+                          Book Cab to {item.name}
+                          <ChevronRight className="w-4 h-4 ml-1" />
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+            </section>
+          ))}
+
+          {/* FAQs */}
+          {faqs.length > 0 && (
+            <section className="py-8">
+              <div className="container px-4 max-w-4xl mx-auto">
+                <h2 className="text-2xl font-bold mb-6">
+                  Frequently Asked Questions
+                </h2>
+                <Accordion type="single" collapsible className="w-full">
+                  {faqs.map((faq, idx) => (
+                    <AccordionItem key={faq.id} value={`faq-${idx}`}>
+                      <AccordionTrigger className="text-left">
+                        {faq.question}
+                      </AccordionTrigger>
+                      <AccordionContent>
+                        {faq.answer}
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+              </div>
+            </section>
+          )}
+
+          {/* Map */}
+          {location.latitude && location.longitude && (
+            <section className="py-8 bg-muted/30">
+              <div className="container px-4 max-w-4xl mx-auto">
+                <h2 className="text-2xl font-bold mb-6 text-center">
+                  {locationName} Location
+                </h2>
+                <div className="aspect-video rounded-lg overflow-hidden border">
+                  <iframe
+                    src={`https://maps.google.com/maps?q=${location.latitude},${location.longitude}&z=12&output=embed`}
+                    width="100%"
+                    height="100%"
+                    style={{ border: 0 }}
+                    allowFullScreen
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    title={`City Cabs Service Area - ${locationName}`}
+                  />
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* Disclaimer */}
+          <section className="py-4 bg-muted/20">
+            <div className="container px-4 max-w-4xl mx-auto">
+              <p className="text-xs text-muted-foreground text-center">
+                <strong>Disclaimer:</strong> Information sourced from official government websites including TN Tourism, 
+                TN Education Department, SIPCOT, AAI, and Election Commission of India. Data is provided for 
+                informational purposes only. Please verify current details with official sources before making decisions.
+              </p>
+            </div>
+          </section>
+
+          {/* CTA */}
+          <section className="py-12 bg-gradient-to-r from-primary/10 to-secondary/10">
+            <div className="container px-4 text-center">
+              <h2 className="text-2xl md:text-3xl font-bold mb-4">
+                Ready to Book Your Cab to {locationName}?
+              </h2>
+              <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
+                Get transparent pricing, verified drivers, and 24/7 availability. 
+                Book online or call us for instant confirmation.
+              </p>
+              <div className="flex flex-wrap gap-3 justify-center">
+                <Button size="lg" onClick={scrollToBooking}>
+                  Book Online Now
+                </Button>
+                <a href="tel:+918428297982">
+                  <Button size="lg" variant="outline">
+                    <Phone className="w-4 h-4 mr-2" />
+                    +91 8428297982
+                  </Button>
+                </a>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <Footer />
+      </div>
+    </>
+  );
+};
+
+export default TNLocationPage;
