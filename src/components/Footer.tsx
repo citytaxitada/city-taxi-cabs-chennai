@@ -1,11 +1,12 @@
 import { Phone, Mail, MapPin, Facebook, Twitter, Instagram, Linkedin, Youtube, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useVisitorCounter } from "@/hooks/useVisitorCounter";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 
 const Footer = () => {
   const [shouldLoadCounter, setShouldLoadCounter] = useState(false);
+  const navigate = useNavigate();
   
   // Defer loading the visitor counter until after initial paint
   useEffect(() => {
@@ -28,8 +29,7 @@ const Footer = () => {
   ];
 
   const scrollToBooking = () => {
-    const element = document.querySelector('#home');
-    element?.scrollIntoView({ behavior: 'smooth' });
+    navigate('/#booking');
   };
 
   return (

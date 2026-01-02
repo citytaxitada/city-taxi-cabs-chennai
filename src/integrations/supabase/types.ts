@@ -328,6 +328,154 @@ export type Database = {
         }
         Relationships: []
       }
+      tn_location_content: {
+        Row: {
+          cab_fare_estimate: string | null
+          content_type: string
+          created_at: string | null
+          description: string | null
+          distance_km: number | null
+          id: string
+          is_featured: boolean | null
+          location_id: string | null
+          name: string
+          sort_order: number | null
+          source_url: string | null
+        }
+        Insert: {
+          cab_fare_estimate?: string | null
+          content_type: string
+          created_at?: string | null
+          description?: string | null
+          distance_km?: number | null
+          id?: string
+          is_featured?: boolean | null
+          location_id?: string | null
+          name: string
+          sort_order?: number | null
+          source_url?: string | null
+        }
+        Update: {
+          cab_fare_estimate?: string | null
+          content_type?: string
+          created_at?: string | null
+          description?: string | null
+          distance_km?: number | null
+          id?: string
+          is_featured?: boolean | null
+          location_id?: string | null
+          name?: string
+          sort_order?: number | null
+          source_url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tn_location_content_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "tn_locations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tn_location_faqs: {
+        Row: {
+          answer: string
+          created_at: string | null
+          id: string
+          location_id: string | null
+          question: string
+          sort_order: number | null
+        }
+        Insert: {
+          answer: string
+          created_at?: string | null
+          id?: string
+          location_id?: string | null
+          question: string
+          sort_order?: number | null
+        }
+        Update: {
+          answer?: string
+          created_at?: string | null
+          id?: string
+          location_id?: string | null
+          question?: string
+          sort_order?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tn_location_faqs_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "tn_locations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tn_locations: {
+        Row: {
+          assembly_constituency: string | null
+          city_town: string | null
+          created_at: string | null
+          district: string
+          hero_description: string | null
+          id: string
+          industrial_zone: string | null
+          is_active: boolean | null
+          latitude: number | null
+          longitude: number | null
+          meta_description: string | null
+          meta_title: string | null
+          priority: number | null
+          region: string | null
+          slug: string
+          state: string
+          taluk: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          assembly_constituency?: string | null
+          city_town?: string | null
+          created_at?: string | null
+          district: string
+          hero_description?: string | null
+          id?: string
+          industrial_zone?: string | null
+          is_active?: boolean | null
+          latitude?: number | null
+          longitude?: number | null
+          meta_description?: string | null
+          meta_title?: string | null
+          priority?: number | null
+          region?: string | null
+          slug: string
+          state?: string
+          taluk?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          assembly_constituency?: string | null
+          city_town?: string | null
+          created_at?: string | null
+          district?: string
+          hero_description?: string | null
+          id?: string
+          industrial_zone?: string | null
+          is_active?: boolean | null
+          latitude?: number | null
+          longitude?: number | null
+          meta_description?: string | null
+          meta_title?: string | null
+          priority?: number | null
+          region?: string | null
+          slug?: string
+          state?: string
+          taluk?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string

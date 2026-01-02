@@ -37,6 +37,8 @@ const HotelComparison = lazy(() => import("./pages/HotelComparison"));
 const RoutesPage = lazy(() => import("./pages/Routes"));
 const Locations = lazy(() => import("./pages/Locations"));
 const LocalityPage = lazy(() => import("./pages/LocalityPage"));
+const TNLocationsIndex = lazy(() => import("./pages/TNLocationsIndex"));
+const TNLocationPage = lazy(() => import("./pages/TNLocationPage"));
 const Sitemap = lazy(() => import("./pages/Sitemap"));
 const IndexNowKey = lazy(() => import("./pages/IndexNowKey"));
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -128,6 +130,11 @@ const App = () => (
           <Route path="/routes" element={<Suspense fallback={<PageLoader />}><RoutesPage /></Suspense>} />
           <Route path="/locations" element={<Suspense fallback={<PageLoader />}><Locations /></Suspense>} />
           <Route path="/chennai/:locality" element={<Suspense fallback={<PageLoader />}><LocalityPage /></Suspense>} />
+          {/* Tamil Nadu District Routes */}
+          <Route path="/tamil-nadu" element={<Suspense fallback={<PageLoader />}><TNLocationsIndex /></Suspense>} />
+          <Route path="/tamil-nadu/:district" element={<Suspense fallback={<PageLoader />}><TNLocationPage /></Suspense>} />
+          <Route path="/tamil-nadu/:district/:taluk" element={<Suspense fallback={<PageLoader />}><TNLocationPage /></Suspense>} />
+          <Route path="/tamil-nadu/:district/:taluk/:city" element={<Suspense fallback={<PageLoader />}><TNLocationPage /></Suspense>} />
           <Route path="/sitemap" element={<Suspense fallback={<PageLoader />}><Sitemap /></Suspense>} />
           {/* IndexNow key verification */}
           <Route path="/dd6a039fe78d4a1e9ac833c53719014a.txt" element={<Suspense fallback={null}><IndexNowKey /></Suspense>} />
