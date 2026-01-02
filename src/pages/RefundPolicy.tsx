@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SEOHead from "@/components/SEOHead";
 import SocialShare from "@/components/SocialShare";
 import TimestampBadge from "@/components/TimestampBadge";
 import {
@@ -108,6 +109,7 @@ const RefundPolicy = () => {
 
   return (
     <>
+      <SEOHead path="/refund-policy" />
       <Helmet>
         <title>Refund Policy - City Cabs Chennai</title>
         <meta name="description" content="Refund Policy for City Cabs Chennai. Learn about our refund process and timelines." />

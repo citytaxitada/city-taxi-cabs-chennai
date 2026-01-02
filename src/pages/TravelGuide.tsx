@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SEOHead from "@/components/SEOHead";
 import SocialShare from "@/components/SocialShare";
 import TimestampBadge from "@/components/TimestampBadge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -242,6 +243,7 @@ const TravelGuide = () => {
 
   return (
     <>
+      <SEOHead path="/travel-guide" />
       <Helmet>
         <title>How to Reach Mahabalipuram & Kanchipuram from Chennai Airport | Travel Guide</title>
         <meta name="description" content="Complete travel guide to reach Mahabalipuram and Kanchipuram from Chennai Airport. Distance, routes, cab booking, tourist attractions. Book Chennai cab service." />

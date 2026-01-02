@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SEOHead from "@/components/SEOHead";
 import SocialShare from "@/components/SocialShare";
 import TimestampBadge from "@/components/TimestampBadge";
 import {
@@ -109,6 +110,7 @@ const CancellationPolicy = () => {
 
   return (
     <>
+      <SEOHead path="/cancellation-policy" />
       <Helmet>
         <title>Cancellation Policy - City Cabs Chennai</title>
         <meta

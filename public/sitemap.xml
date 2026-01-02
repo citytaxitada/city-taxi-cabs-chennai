@@ -5,313 +5,331 @@
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
   <url>
     <loc>https://cabschennai.in/</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/services</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/faq</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/about</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/contact</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/tariff</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/blog</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/sri-city</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/travel-guide</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/book-reliable-cab-in-chennai</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/reliable-cab-booking-service</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/privacy-policy</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/cancellation-policy</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/refund-policy</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/delivery-policy</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/terms-conditions</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/best-practices</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cabschennai.in/data-deletion</loc>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/hotel-comparison</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/routes</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/locations</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
-  <!-- Existing Chennai Localities -->
+  <url>
+    <loc>https://cabschennai.in/airport-transfers</loc>
+    <lastmod>2026-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cabschennai.in/tamil-nadu</loc>
+    <lastmod>2026-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cabschennai.in/sitemap</loc>
+    <lastmod>2026-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <!-- Chennai Localities -->
   <url>
     <loc>https://cabschennai.in/chennai/anna-nagar</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/chennai/t-nagar</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/chennai/adyar</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/chennai/velachery</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/chennai/omr</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/chennai/tambaram</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/chennai/porur</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/chennai/ecr</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/chennai/guindy</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/chennai/nungambakkam</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <!-- New North Chennai Localities -->
+  <!-- North Chennai Localities -->
   <url>
     <loc>https://cabschennai.in/chennai/perambur</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/chennai/tondiarpet</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/chennai/royapuram</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/chennai/ennore</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/chennai/kolathur</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <!-- New South Chennai Localities -->
+  <!-- South Chennai Localities -->
   <url>
     <loc>https://cabschennai.in/chennai/thiruvanmiyur</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/chennai/besant-nagar</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/chennai/perungudi</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/chennai/pallikaranai</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/chennai/medavakkam</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/chennai/sholinganallur</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/chennai/chromepet</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <!-- New Central Chennai Localities -->
+  <!-- Central Chennai Localities -->
   <url>
     <loc>https://cabschennai.in/chennai/mylapore</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/chennai/egmore</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/chennai/kilpauk</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/chennai/kodambakkam</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <!-- New West Chennai Localities -->
+  <!-- West Chennai Localities -->
   <url>
     <loc>https://cabschennai.in/chennai/vadapalani</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/chennai/ashok-nagar</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/chennai/kk-nagar</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cabschennai.in/chennai/mogappair</loc>
-    <lastmod>2025-12-18</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://cabschennai.in/sitemap</loc>
-    <lastmod>2025-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
 </urlset>
