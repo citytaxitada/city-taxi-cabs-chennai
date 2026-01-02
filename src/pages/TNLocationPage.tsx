@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet";
 import { useParams, Link, Navigate, useNavigate } from "react-router-dom";
-import { MapPin, Phone, Clock, Car, ChevronRight, Navigation, Train, Bus, Building2, Landmark, GraduationCap, Factory, Utensils, Mountain, Info } from "lucide-react";
+import { MapPin, Phone, Clock, Car, ChevronRight, Navigation, Train, Bus, Building2, Landmark, GraduationCap, Factory, Utensils, Mountain, Info, ArrowLeft, Hospital, Hotel, Waves, TreePine } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import TimestampBadge from "@/components/TimestampBadge";
@@ -67,12 +67,17 @@ const contentTypeIcons: Record<string, React.ReactNode> = {
   historical: <Building2 className="w-5 h-5" />,
   school: <GraduationCap className="w-5 h-5" />,
   college: <GraduationCap className="w-5 h-5" />,
+  educational: <GraduationCap className="w-5 h-5" />,
   industrial: <Factory className="w-5 h-5" />,
   food: <Utensils className="w-5 h-5" />,
   attraction: <Mountain className="w-5 h-5" />,
   connectivity: <MapPin className="w-5 h-5" />,
   culture: <Info className="w-5 h-5" />,
   festival: <Info className="w-5 h-5" />,
+  hospital: <Hospital className="w-5 h-5" />,
+  hotel: <Hotel className="w-5 h-5" />,
+  beach: <Waves className="w-5 h-5" />,
+  hill_station: <TreePine className="w-5 h-5" />,
 };
 
 const contentTypeLabels: Record<string, string> = {
@@ -83,12 +88,17 @@ const contentTypeLabels: Record<string, string> = {
   historical: "Historical Places",
   school: "Schools",
   college: "Colleges & Universities",
+  educational: "Educational Institutions",
   industrial: "Industrial Zones",
   food: "Local Food & Restaurants",
   attraction: "Tourist Attractions",
   connectivity: "Connectivity & Transport",
   culture: "Culture & Lifestyle",
   festival: "Festivals & Events",
+  hospital: "Hospitals & Healthcare",
+  hotel: "Hotels & Accommodations",
+  beach: "Beaches",
+  hill_station: "Hill Stations",
 };
 
 const regionLabels: Record<string, string> = {
@@ -221,10 +231,84 @@ const TNLocationPage = () => {
     return acc;
   }, {} as Record<string, LocationContent[]>);
 
-  // Schema markup for SEO
+  // Build breadcrumb items based on location depth
+  const buildBreadcrumbItems = () => {
+    const items = [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cabschennai.in/" },
+      { "@type": "ListItem", "position": 2, "name": "Tamil Nadu", "item": "https://cabschennai.in/tamil-nadu" },
+    ];
+    
+    const districtSlug = location.district.toLowerCase().replace(/\s+/g, '-');
+    items.push({ 
+      "@type": "ListItem", 
+      "position": 3, 
+      "name": location.district, 
+      "item": `https://cabschennai.in/tamil-nadu/${districtSlug}` 
+    });
+    
+    if (location.taluk) {
+      const talukSlug = location.taluk.toLowerCase().replace(/\s+/g, '-');
+      if (location.city_town) {
+        items.push({ 
+          "@type": "ListItem", 
+          "position": 4, 
+          "name": location.taluk, 
+          "item": `https://cabschennai.in/tamil-nadu/${districtSlug}/${talukSlug}` 
+        });
+        items.push({ 
+          "@type": "ListItem", 
+          "position": 5, 
+          "name": location.city_town, 
+          "item": canonicalUrl 
+        });
+      } else {
+        items.push({ 
+          "@type": "ListItem", 
+          "position": 4, 
+          "name": location.taluk, 
+          "item": canonicalUrl 
+        });
+      }
+    }
+    
+    return items;
+  };
+
+  // Schema markup for SEO/AEO/GEO with enhanced rich results
   const schemaMarkup = {
     "@context": "https://schema.org",
     "@graph": [
+      // Website reference
+      {
+        "@type": "WebSite",
+        "@id": "https://cabschennai.in/#website",
+        "url": "https://cabschennai.in",
+        "name": "City Cabs Chennai",
+        "publisher": { "@id": "https://cabschennai.in/#organization" }
+      },
+      // Organization
+      {
+        "@type": "Organization",
+        "@id": "https://cabschennai.in/#organization",
+        "name": "City Cabs Chennai",
+        "url": "https://cabschennai.in",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://cabschennai.in/city-cabs-logo-new.webp"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+91-8428297982",
+          "contactType": "customer service",
+          "areaServed": "IN",
+          "availableLanguage": ["English", "Tamil", "Hindi"]
+        },
+        "sameAs": [
+          "https://www.facebook.com/cabschennai",
+          "https://www.instagram.com/cabschennai"
+        ]
+      },
+      // WebPage
       {
         "@type": "WebPage",
         "@id": `${canonicalUrl}#webpage`,
@@ -232,19 +316,18 @@ const TNLocationPage = () => {
         "name": pageTitle,
         "description": pageDescription,
         "isPartOf": { "@id": "https://cabschennai.in/#website" },
+        "about": { "@id": `${canonicalUrl}#localbusiness` },
         "dateModified": new Date().toISOString().split('T')[0],
-        "inLanguage": "en-IN"
+        "inLanguage": "en-IN",
+        "breadcrumb": { "@id": `${canonicalUrl}#breadcrumb` }
       },
+      // BreadcrumbList
       {
         "@type": "BreadcrumbList",
         "@id": `${canonicalUrl}#breadcrumb`,
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cabschennai.in/" },
-          { "@type": "ListItem", "position": 2, "name": "Tamil Nadu", "item": "https://cabschennai.in/tamil-nadu" },
-          { "@type": "ListItem", "position": 3, "name": location.district, "item": `https://cabschennai.in/tamil-nadu/${location.district.toLowerCase().replace(/\s+/g, '-')}` },
-          ...(location.taluk ? [{ "@type": "ListItem", "position": 4, "name": location.taluk, "item": canonicalUrl }] : [])
-        ]
+        "itemListElement": buildBreadcrumbItems()
       },
+      // LocalBusiness
       {
         "@type": "LocalBusiness",
         "@id": `${canonicalUrl}#localbusiness`,
@@ -252,6 +335,7 @@ const TNLocationPage = () => {
         "image": "https://cabschennai.in/city-cabs-logo-new.webp",
         "telephone": "+91-8428297982",
         "email": "booking@cabschennai.in",
+        "url": canonicalUrl,
         "address": {
           "@type": "PostalAddress",
           "addressLocality": locationName,
@@ -263,7 +347,8 @@ const TNLocationPage = () => {
             "@type": "GeoCoordinates",
             "latitude": location.latitude,
             "longitude": location.longitude
-          }
+          },
+          "hasMap": `https://maps.google.com/maps?q=${location.latitude},${location.longitude}`
         } : {}),
         "openingHoursSpecification": {
           "@type": "OpeningHoursSpecification",
@@ -271,22 +356,75 @@ const TNLocationPage = () => {
           "opens": "00:00",
           "closes": "23:59"
         },
-        "priceRange": "₹₹"
+        "priceRange": "₹₹",
+        "areaServed": [
+          { "@type": "City", "name": "Chennai" },
+          { "@type": "Place", "name": locationName },
+          { "@type": "State", "name": "Tamil Nadu" }
+        ]
       },
+      // TaxiService with OfferCatalog
       {
         "@type": "TaxiService",
+        "@id": `${canonicalUrl}#taxiservice`,
         "name": `Outstation Cab Service - Chennai to ${locationName}`,
-        "provider": {
-          "@type": "Organization",
-          "name": "City Cabs Chennai",
-          "url": "https://cabschennai.in"
-        },
+        "description": `Book reliable outstation cab service from Chennai Airport to ${locationName}. One way drops, round trips, airport transfers.`,
+        "provider": { "@id": "https://cabschennai.in/#organization" },
         "areaServed": [
           { "@type": "City", "name": "Chennai" },
           { "@type": "Place", "name": locationName }
         ],
-        "serviceType": ["Airport Transfer", "Outstation Cab", "One Way Drop"]
+        "serviceType": ["Airport Transfer", "Outstation Cab", "One Way Drop", "Round Trip"],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": `Cab Options to ${locationName}`,
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Sedan (Swift Dzire, Hyundai Aura)",
+                "description": "Comfortable sedan for up to 4 passengers"
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "priceCurrency": "INR",
+                "price": "14",
+                "unitText": "per km"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "SUV (Toyota Innova, Ertiga)",
+                "description": "Spacious SUV for up to 6 passengers"
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "priceCurrency": "INR",
+                "price": "18",
+                "unitText": "per km"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Tempo Traveller",
+                "description": "Large vehicle for up to 12 passengers"
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "priceCurrency": "INR",
+                "price": "25",
+                "unitText": "per km"
+              }
+            }
+          ]
+        }
       },
+      // FAQPage (only if FAQs exist)
       ...(faqs.length > 0 ? [{
         "@type": "FAQPage",
         "@id": `${canonicalUrl}#faq`,
@@ -300,6 +438,10 @@ const TNLocationPage = () => {
         }))
       }] : [])
     ]
+  };
+
+  const handleBack = () => {
+    navigate(-1);
   };
 
   const scrollToBooking = () => {
@@ -356,7 +498,12 @@ const TNLocationPage = () => {
           {/* Hero Section */}
           <section className="bg-gradient-to-br from-primary/5 via-background to-secondary/5 py-8 md:py-12">
             <div className="container px-4">
-              <div className="flex justify-center mb-4">
+              {/* Back Button */}
+              <div className="flex items-center justify-between mb-4">
+                <Button variant="ghost" size="sm" onClick={handleBack} className="gap-1">
+                  <ArrowLeft className="w-4 h-4" />
+                  Back
+                </Button>
                 <TimestampBadge />
               </div>
 

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet";
-import { Link } from "react-router-dom";
-import { MapPin, Search, Filter } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { MapPin, Search, ArrowLeft } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -30,6 +30,7 @@ const regionLabels: Record<string, string> = {
 };
 
 const TNLocationsIndex = () => {
+  const navigate = useNavigate();
   const [locations, setLocations] = useState<TNLocation[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
@@ -78,19 +79,40 @@ const TNLocationsIndex = () => {
 
   const schemaMarkup = {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "Tamil Nadu Cab Service Locations | City Cabs Chennai",
-    "description": "Book outstation cab service from Chennai to all districts and taluks in Tamil Nadu. Airport transfers, one way drops, round trips.",
-    "url": "https://cabschennai.in/tamil-nadu",
-    "mainEntity": {
-      "@type": "ItemList",
-      "itemListElement": Object.keys(locationsByDistrict).map((district, idx) => ({
-        "@type": "ListItem",
-        "position": idx + 1,
-        "name": district,
-        "url": `https://cabschennai.in/tamil-nadu/${district.toLowerCase().replace(/\s+/g, '-')}`
-      }))
-    }
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://cabschennai.in/#website",
+        "url": "https://cabschennai.in",
+        "name": "City Cabs Chennai"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cabschennai.in/tamil-nadu#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cabschennai.in/" },
+          { "@type": "ListItem", "position": 2, "name": "Tamil Nadu", "item": "https://cabschennai.in/tamil-nadu" }
+        ]
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cabschennai.in/tamil-nadu#webpage",
+        "name": "Tamil Nadu Cab Service Locations | City Cabs Chennai",
+        "description": "Book outstation cab service from Chennai to all districts and taluks in Tamil Nadu. Airport transfers, one way drops, round trips.",
+        "url": "https://cabschennai.in/tamil-nadu",
+        "isPartOf": { "@id": "https://cabschennai.in/#website" },
+        "breadcrumb": { "@id": "https://cabschennai.in/tamil-nadu#breadcrumb" },
+        "mainEntity": {
+          "@type": "ItemList",
+          "itemListElement": Object.keys(locationsByDistrict).map((district, idx) => ({
+            "@type": "ListItem",
+            "position": idx + 1,
+            "name": district,
+            "url": `https://cabschennai.in/tamil-nadu/${district.toLowerCase().replace(/\s+/g, '-')}`
+          }))
+        }
+      }
+    ]
   };
 
   return (
@@ -121,15 +143,21 @@ const TNLocationsIndex = () => {
         <main className="flex-1">
           {/* Hero */}
           <section className="bg-gradient-to-br from-primary/5 via-background to-secondary/5 py-12">
-            <div className="container px-4 text-center">
-              <h1 className="text-3xl md:text-4xl font-bold mb-4">
-                Outstation Cab Service to{' '}
-                <span className="text-primary">Tamil Nadu</span>
-              </h1>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
-                Book reliable cab service from Chennai Airport to all districts, taluks, 
-                and industrial zones in Tamil Nadu. Transparent pricing, 24/7 availability.
-              </p>
+            <div className="container px-4">
+              <Button variant="ghost" size="sm" onClick={() => navigate(-1)} className="gap-1 mb-4">
+                <ArrowLeft className="w-4 h-4" />
+                Back
+              </Button>
+              <div className="text-center">
+                <h1 className="text-3xl md:text-4xl font-bold mb-4">
+                  Outstation Cab Service to{' '}
+                  <span className="text-primary">Tamil Nadu</span>
+                </h1>
+                <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
+                  Book reliable cab service from Chennai Airport to all districts, taluks, 
+                  and industrial zones in Tamil Nadu. Transparent pricing, 24/7 availability.
+                </p>
+              </div>
 
               {/* Search and Filters */}
               <div className="flex flex-col md:flex-row gap-4 max-w-xl mx-auto">

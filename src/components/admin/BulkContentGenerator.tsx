@@ -7,10 +7,13 @@ import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Switch } from '@/components/ui/switch';
+import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
 import { 
   Play, Pause, RotateCcw, CheckCircle2, XCircle, Clock, 
-  Sparkles, FileText, HelpCircle, Search as SearchIcon, Loader2 
+  Sparkles, FileText, HelpCircle, Search as SearchIcon, Loader2,
+  AlertCircle, RefreshCw
 } from 'lucide-react';
 
 interface Location {
@@ -28,14 +31,15 @@ interface GenerationLog {
   locationId: string;
   locationName: string;
   type: 'content' | 'faqs' | 'seo';
-  status: 'pending' | 'processing' | 'success' | 'error';
+  status: 'pending' | 'processing' | 'success' | 'error' | 'skipped';
   message?: string;
   timestamp: Date;
 }
 
 type GenerationType = 'content' | 'faqs' | 'seo';
 
-const DELAY_BETWEEN_REQUESTS = 2500; // 2.5 seconds to avoid rate limits
+const DELAY_BETWEEN_REQUESTS = 3000; // 3 seconds to avoid rate limits
+const RATE_LIMIT_BACKOFF = 30000; // 30 seconds backoff on rate limit
 
 export function BulkContentGenerator() {
   const [locations, setLocations] = useState<Location[]>([]);
@@ -48,9 +52,12 @@ export function BulkContentGenerator() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [generateTypes, setGenerateTypes] = useState<Set<GenerationType>>(new Set(['content', 'faqs', 'seo']));
+  const [replaceExisting, setReplaceExisting] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [logs, setLogs] = useState<GenerationLog[]>([]);
   const [progress, setProgress] = useState(0);
+  const [rateLimitPaused, setRateLimitPaused] = useState(false);
+  const [rateLimitCountdown, setRateLimitCountdown] = useState(0);
   
   const pauseRef = useRef(false);
   const abortRef = useRef(false);
@@ -59,11 +66,24 @@ export function BulkContentGenerator() {
     fetchLocationsWithStatus();
   }, []);
 
+  // Rate limit countdown timer
+  useEffect(() => {
+    if (rateLimitCountdown > 0) {
+      const timer = setTimeout(() => {
+        setRateLimitCountdown(prev => prev - 1);
+      }, 1000);
+      return () => clearTimeout(timer);
+    } else if (rateLimitPaused && rateLimitCountdown === 0) {
+      setRateLimitPaused(false);
+      pauseRef.current = false;
+      setIsPaused(false);
+    }
+  }, [rateLimitCountdown, rateLimitPaused]);
+
   const fetchLocationsWithStatus = async () => {
     try {
       setLoading(true);
       
-      // Fetch locations
       const { data: locData, error: locError } = await supabase
         .from('tn_locations')
         .select('id, district, taluk, city_town, slug')
@@ -73,17 +93,14 @@ export function BulkContentGenerator() {
 
       if (locError) throw locError;
 
-      // Fetch content counts
       const { data: contentData } = await supabase
         .from('tn_location_content')
         .select('location_id');
 
-      // Fetch FAQ counts
       const { data: faqData } = await supabase
         .from('tn_location_faqs')
         .select('location_id');
 
-      // Check SEO (meta_title exists)
       const { data: seoData } = await supabase
         .from('tn_locations')
         .select('id, meta_title')
@@ -166,10 +183,9 @@ export function BulkContentGenerator() {
 
   const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
-  const generateForLocation = async (location: Location, type: GenerationType): Promise<boolean> => {
+  const generateForLocation = async (location: Location, type: GenerationType): Promise<{ success: boolean; shouldRetry?: boolean }> => {
     const locationName = getLocationName(location);
     
-    // Add processing log
     setLogs(prev => [...prev, {
       locationId: location.id,
       locationName,
@@ -186,31 +202,74 @@ export function BulkContentGenerator() {
           taluk: location.taluk,
           cityTown: location.city_town,
           generateType: type,
+          replaceExisting,
         }
       });
 
-      if (error) throw error;
-      if (data?.error) throw new Error(data.error);
+      // Handle function invocation error
+      if (error) {
+        const errorMessage = error.message || 'Function invocation failed';
+        
+        // Check if it's a rate limit error
+        if (errorMessage.includes('429') || errorMessage.toLowerCase().includes('rate limit')) {
+          setLogs(prev => prev.map(log => 
+            log.locationId === location.id && log.type === type && log.status === 'processing'
+              ? { ...log, status: 'error', message: 'Rate limited - will retry' }
+              : log
+          ));
+          return { success: false, shouldRetry: true };
+        }
+        
+        throw new Error(errorMessage);
+      }
 
-      // Update log to success
+      // Handle response with success:false
+      if (data && data.success === false) {
+        const errorMessage = data.error || 'Generation failed';
+        
+        // Check for rate limit in response
+        if (data.retryAfter || errorMessage.toLowerCase().includes('rate limit')) {
+          setLogs(prev => prev.map(log => 
+            log.locationId === location.id && log.type === type && log.status === 'processing'
+              ? { ...log, status: 'error', message: 'Rate limited - will retry' }
+              : log
+          ));
+          return { success: false, shouldRetry: true };
+        }
+        
+        // Check for credits exhausted
+        if (errorMessage.toLowerCase().includes('credit')) {
+          throw new Error('AI credits exhausted. Please add funds to continue.');
+        }
+        
+        throw new Error(errorMessage);
+      }
+
       setLogs(prev => prev.map(log => 
         log.locationId === location.id && log.type === type && log.status === 'processing'
           ? { ...log, status: 'success', message: 'Generated successfully' }
           : log
       ));
 
-      return true;
+      return { success: true };
     } catch (error: any) {
       console.error(`Error generating ${type} for ${locationName}:`, error);
       
-      // Update log to error
+      const errorMessage = error.message || 'Generation failed';
+      
       setLogs(prev => prev.map(log => 
         log.locationId === location.id && log.type === type && log.status === 'processing'
-          ? { ...log, status: 'error', message: error.message || 'Generation failed' }
+          ? { ...log, status: 'error', message: errorMessage }
           : log
       ));
 
-      return false;
+      // Check if we should abort on critical errors
+      if (errorMessage.toLowerCase().includes('credit')) {
+        abortRef.current = true;
+        toast.error('AI credits exhausted. Generation stopped.');
+      }
+
+      return { success: false };
     }
   };
 
@@ -229,6 +288,8 @@ export function BulkContentGenerator() {
     setIsPaused(false);
     pauseRef.current = false;
     abortRef.current = false;
+    setRateLimitPaused(false);
+    setRateLimitCountdown(0);
     setLogs([]);
     setCurrentIndex(0);
     setProgress(0);
@@ -246,29 +307,61 @@ export function BulkContentGenerator() {
       for (const type of generateTypes) {
         if (abortRef.current) break;
 
-        // Wait while paused
+        // Wait while paused (including rate limit pause)
         while (pauseRef.current) {
           await sleep(500);
           if (abortRef.current) break;
         }
 
-        // Skip if already has this type
-        if (
-          (type === 'content' && location.has_content) ||
-          (type === 'faqs' && location.has_faqs) ||
-          (type === 'seo' && location.has_seo)
-        ) {
-          completedTasks++;
-          setProgress((completedTasks / totalTasks) * 100);
-          continue;
+        // Skip if already has this type and not replacing
+        if (!replaceExisting) {
+          if (
+            (type === 'content' && location.has_content) ||
+            (type === 'faqs' && location.has_faqs) ||
+            (type === 'seo' && location.has_seo)
+          ) {
+            setLogs(prev => [...prev, {
+              locationId: location.id,
+              locationName: getLocationName(location),
+              type,
+              status: 'skipped',
+              message: 'Already exists',
+              timestamp: new Date(),
+            }]);
+            completedTasks++;
+            setProgress((completedTasks / totalTasks) * 100);
+            continue;
+          }
         }
 
-        await generateForLocation(location, type);
+        const result = await generateForLocation(location, type);
+        
+        // Handle rate limit with automatic backoff
+        if (!result.success && result.shouldRetry) {
+          toast.warning('Rate limited. Waiting 30 seconds before continuing...');
+          setRateLimitPaused(true);
+          setRateLimitCountdown(30);
+          pauseRef.current = true;
+          setIsPaused(true);
+          
+          // Wait for countdown
+          await sleep(RATE_LIMIT_BACKOFF);
+          
+          if (!abortRef.current) {
+            setRateLimitPaused(false);
+            pauseRef.current = false;
+            setIsPaused(false);
+            
+            // Retry the same request
+            await generateForLocation(location, type);
+          }
+        }
+        
         completedTasks++;
         setProgress((completedTasks / totalTasks) * 100);
 
         // Delay between requests to avoid rate limits
-        if (completedTasks < totalTasks) {
+        if (completedTasks < totalTasks && !abortRef.current) {
           await sleep(DELAY_BETWEEN_REQUESTS);
         }
       }
@@ -276,17 +369,18 @@ export function BulkContentGenerator() {
 
     setIsGenerating(false);
     setIsPaused(false);
+    setRateLimitPaused(false);
     
-    // Refresh locations to update status
     await fetchLocationsWithStatus();
     
     const successCount = logs.filter(l => l.status === 'success').length;
     const errorCount = logs.filter(l => l.status === 'error').length;
+    const skippedCount = logs.filter(l => l.status === 'skipped').length;
     
     if (errorCount === 0) {
-      toast.success(`Generation complete! ${successCount} items generated.`);
+      toast.success(`Generation complete! ${successCount} items generated, ${skippedCount} skipped.`);
     } else {
-      toast.warning(`Generation complete. ${successCount} succeeded, ${errorCount} failed.`);
+      toast.warning(`Generation complete. ${successCount} succeeded, ${errorCount} failed, ${skippedCount} skipped.`);
     }
   };
 
@@ -298,6 +392,8 @@ export function BulkContentGenerator() {
   const resumeGeneration = () => {
     pauseRef.current = false;
     setIsPaused(false);
+    setRateLimitPaused(false);
+    setRateLimitCountdown(0);
   };
 
   const stopGeneration = () => {
@@ -305,6 +401,8 @@ export function BulkContentGenerator() {
     pauseRef.current = false;
     setIsGenerating(false);
     setIsPaused(false);
+    setRateLimitPaused(false);
+    setRateLimitCountdown(0);
   };
 
   const getStatusIcon = (status: GenerationLog['status']) => {
@@ -313,6 +411,7 @@ export function BulkContentGenerator() {
       case 'processing': return <Loader2 className="h-4 w-4 animate-spin text-primary" />;
       case 'success': return <CheckCircle2 className="h-4 w-4 text-green-500" />;
       case 'error': return <XCircle className="h-4 w-4 text-destructive" />;
+      case 'skipped': return <RefreshCw className="h-4 w-4 text-muted-foreground" />;
     }
   };
 
@@ -408,6 +507,18 @@ export function BulkContentGenerator() {
                 SEO
               </Button>
             </div>
+
+            <div className="flex items-center gap-2 ml-4">
+              <Switch
+                id="replace-mode"
+                checked={replaceExisting}
+                onCheckedChange={setReplaceExisting}
+                disabled={isGenerating}
+              />
+              <Label htmlFor="replace-mode" className="text-sm">
+                Replace existing
+              </Label>
+            </div>
           </div>
 
           {/* Location List */}
@@ -458,8 +569,14 @@ export function BulkContentGenerator() {
                 </span>
               </div>
               <Progress value={progress} className="h-2" />
-              <div className="text-xs text-muted-foreground">
-                {Math.round(progress)}% complete
+              <div className="flex items-center justify-between text-xs text-muted-foreground">
+                <span>{Math.round(progress)}% complete</span>
+                {rateLimitPaused && (
+                  <span className="flex items-center gap-1 text-amber-500">
+                    <AlertCircle className="h-3 w-3" />
+                    Rate limited - resuming in {rateLimitCountdown}s
+                  </span>
+                )}
               </div>
             </div>
           )}
@@ -473,17 +590,17 @@ export function BulkContentGenerator() {
               </Button>
             ) : (
               <>
-                {isPaused ? (
+                {isPaused && !rateLimitPaused ? (
                   <Button onClick={resumeGeneration} variant="outline">
                     <Play className="h-4 w-4 mr-2" />
                     Resume
                   </Button>
-                ) : (
+                ) : !rateLimitPaused ? (
                   <Button onClick={pauseGeneration} variant="outline">
                     <Pause className="h-4 w-4 mr-2" />
                     Pause
                   </Button>
-                )}
+                ) : null}
                 <Button onClick={stopGeneration} variant="destructive">
                   Stop
                 </Button>
@@ -502,17 +619,27 @@ export function BulkContentGenerator() {
           {/* Generation Log */}
           {logs.length > 0 && (
             <div className="space-y-2">
-              <h4 className="font-medium text-sm">Generation Log</h4>
-              <ScrollArea className="h-[200px] border rounded-md p-2">
-                <div className="space-y-1">
+              <h4 className="text-sm font-medium">Generation Log</h4>
+              <ScrollArea className="h-[200px] border rounded-md p-4">
+                <div className="space-y-2">
                   {logs.slice().reverse().map((log, idx) => (
-                    <div key={idx} className="flex items-center gap-2 text-sm p-1">
+                    <div 
+                      key={`${log.locationId}-${log.type}-${idx}`}
+                      className="flex items-start gap-2 text-sm"
+                    >
                       {getStatusIcon(log.status)}
-                      <span className="font-medium">{log.locationName}</span>
-                      <Badge variant="outline" className="text-xs">{log.type}</Badge>
-                      {log.message && (
-                        <span className="text-muted-foreground text-xs">{log.message}</span>
-                      )}
+                      <div className="flex-1">
+                        <span className="font-medium">{log.locationName}</span>
+                        <span className="text-muted-foreground"> - {log.type}</span>
+                        {log.message && (
+                          <span className={`ml-2 ${log.status === 'error' ? 'text-destructive' : 'text-muted-foreground'}`}>
+                            ({log.message})
+                          </span>
+                        )}
+                      </div>
+                      <span className="text-xs text-muted-foreground">
+                        {log.timestamp.toLocaleTimeString()}
+                      </span>
                     </div>
                   ))}
                 </div>
