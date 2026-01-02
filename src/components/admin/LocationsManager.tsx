@@ -15,6 +15,7 @@ import { toast } from 'sonner';
 import { Plus, Pencil, Trash2, Search, MapPin, FileText, HelpCircle, Loader2, ExternalLink, Sparkles } from 'lucide-react';
 import { LocationContentEditor } from './LocationContentEditor';
 import { LocationFAQsEditor } from './LocationFAQsEditor';
+import { BulkContentGenerator } from './BulkContentGenerator';
 
 interface Location {
   id: string;
@@ -452,6 +453,18 @@ export function LocationsManager() {
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
         </div>
       ) : (
+        <Tabs defaultValue="locations" className="space-y-4">
+          <TabsList>
+            <TabsTrigger value="locations">Locations List</TabsTrigger>
+            <TabsTrigger value="bulk-generator">
+              <Sparkles className="h-4 w-4 mr-2" />
+              Bulk AI Generator
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent value="bulk-generator">
+            <BulkContentGenerator />
+          </TabsContent>
+          <TabsContent value="locations">
         <Card>
           <CardHeader>
             <CardTitle>Tamil Nadu Locations ({filteredLocations.length})</CardTitle>
@@ -562,6 +575,8 @@ export function LocationsManager() {
             </Table>
           </CardContent>
         </Card>
+          </TabsContent>
+        </Tabs>
       )}
     </div>
   );
