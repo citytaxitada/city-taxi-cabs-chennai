@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { MapPin, Search, ArrowLeft } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SEOHead from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
@@ -117,6 +118,7 @@ const TNLocationsIndex = () => {
 
   return (
     <>
+      <SEOHead path="/tamil-nadu" />
       <Helmet>
         <title>Tamil Nadu Cab Service | Outstation Taxi to All Districts | City Cabs Chennai</title>
         <meta name="description" content="Book outstation cab service from Chennai to all districts in Tamil Nadu. Thiruvallur, Kanchipuram, Vellore, Trichy, Madurai, Coimbatore and more. Airport transfers, one way drops." />
