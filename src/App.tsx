@@ -40,6 +40,7 @@ const LocalityPage = lazy(() => import("./pages/LocalityPage"));
 const TNLocationsIndex = lazy(() => import("./pages/TNLocationsIndex"));
 const TNLocationPage = lazy(() => import("./pages/TNLocationPage"));
 const Sitemap = lazy(() => import("./pages/Sitemap"));
+const AirportTransfers = lazy(() => import("./pages/AirportTransfers"));
 const IndexNowKey = lazy(() => import("./pages/IndexNowKey"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
@@ -136,6 +137,7 @@ const App = () => (
           <Route path="/tamil-nadu/:district/:taluk" element={<Suspense fallback={<PageLoader />}><TNLocationPage /></Suspense>} />
           <Route path="/tamil-nadu/:district/:taluk/:city" element={<Suspense fallback={<PageLoader />}><TNLocationPage /></Suspense>} />
           <Route path="/sitemap" element={<Suspense fallback={<PageLoader />}><Sitemap /></Suspense>} />
+          <Route path="/airport-transfers" element={<Suspense fallback={<PageLoader />}><AirportTransfers /></Suspense>} />
           {/* IndexNow key verification */}
           <Route path="/dd6a039fe78d4a1e9ac833c53719014a.txt" element={<Suspense fallback={null}><IndexNowKey /></Suspense>} />
           {/* Redirect common booking URLs to homepage */}

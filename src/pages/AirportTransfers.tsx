@@ -1,0 +1,373 @@
+import { useState, useEffect } from "react";
+import { Helmet } from "react-helmet";
+import { Link } from "react-router-dom";
+import { Plane, MapPin, Clock, Shield, Phone, Car, ArrowRight, Star, Users, Briefcase } from "lucide-react";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import SEOHead from "@/components/SEOHead";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { supabase } from "@/integrations/supabase/client";
+
+interface District {
+  district: string;
+  slug: string;
+  location_count: number;
+  meta_description: string | null;
+}
+
+const AirportTransfers = () => {
+  const [districts, setDistricts] = useState<District[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchDistricts = async () => {
+      const { data, error } = await supabase
+        .from('tn_locations')
+        .select('district, slug, meta_description')
+        .is('taluk', null)
+        .eq('is_active', true)
+        .order('district');
+      
+      if (!error && data) {
+        // Get location counts for each district
+        const { data: counts } = await supabase
+          .from('tn_locations')
+          .select('district')
+          .eq('is_active', true);
+        
+        const countMap: Record<string, number> = {};
+        counts?.forEach(loc => {
+          countMap[loc.district] = (countMap[loc.district] || 0) + 1;
+        });
+
+        setDistricts(data.map(d => ({
+          ...d,
+          location_count: countMap[d.district] || 1
+        })));
+      }
+      setLoading(false);
+    };
+    fetchDistricts();
+  }, []);
+
+  const popularRoutes = [
+    { from: "Chennai Airport", to: "Coimbatore", distance: "505 km", time: "8 hrs", price: "₹8,500" },
+    { from: "Chennai Airport", to: "Madurai", distance: "460 km", time: "7 hrs", price: "₹7,800" },
+    { from: "Chennai Airport", to: "Trichy", distance: "330 km", time: "5 hrs", price: "₹5,600" },
+    { from: "Chennai Airport", to: "Pondicherry", distance: "150 km", time: "3 hrs", price: "₹2,800" },
+    { from: "Chennai Airport", to: "Tirupati", distance: "135 km", time: "2.5 hrs", price: "₹2,400" },
+    { from: "Chennai Airport", to: "Vellore", distance: "145 km", time: "3 hrs", price: "₹2,600" },
+  ];
+
+  const features = [
+    { icon: Clock, title: "24/7 Airport Pickup", desc: "Round-the-clock service for all flights including red-eye arrivals" },
+    { icon: Shield, title: "Flight Tracking", desc: "We monitor your flight and adjust pickup time for delays" },
+    { icon: Users, title: "Meet & Greet", desc: "Driver waits at arrivals with your name board" },
+    { icon: Briefcase, title: "Luggage Assistance", desc: "Free help with bags, extra space for heavy luggage" },
+    { icon: Car, title: "Clean AC Vehicles", desc: "Sanitized sedans, SUVs and tempo travellers" },
+    { icon: Star, title: "Fixed Pricing", desc: "No surge pricing, no hidden charges, pay what you see" },
+  ];
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "TaxiService",
+    "name": "Chennai Airport Cab Booking - City Cabs",
+    "description": "Book reliable airport taxi from Chennai International Airport (MAA) to all 38 districts in Tamil Nadu. 24/7 pickup, flight tracking, meet & greet service.",
+    "url": "https://cabschennai.in/airport-transfers",
+    "telephone": "+919444409991",
+    "priceRange": "₹₹",
+    "areaServed": [
+      {
+        "@type": "Airport",
+        "name": "Chennai International Airport",
+        "iataCode": "MAA",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Chennai",
+          "addressRegion": "Tamil Nadu",
+          "addressCountry": "IN"
+        }
+      },
+      {
+        "@type": "State",
+        "name": "Tamil Nadu"
+      }
+    ],
+    "serviceType": "Airport Transfer",
+    "provider": {
+      "@type": "LocalBusiness",
+      "name": "City Cabs Chennai",
+      "image": "https://cabschennai.in/city-cabs-logo.webp",
+      "telephone": "+919444409991"
+    },
+    "potentialAction": {
+      "@type": "ReserveAction",
+      "name": "Book Airport Cab",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://cabschennai.in/?pickup=Chennai+Airport"
+      }
+    }
+  };
+
+  return (
+    <>
+      <SEOHead path="/airport-transfers" />
+      <Helmet>
+        <title>Chennai Airport Cab Booking | Airport Taxi to All 38 TN Districts | City Cabs</title>
+        <meta name="description" content="Book Chennai Airport cab to any Tamil Nadu district. 24/7 airport pickup & drop, flight tracking, meet & greet. Sedan ₹14/km, SUV ₹18/km. NRI & international travelers welcome!" />
+        <meta name="keywords" content="chennai airport cab, MAA airport taxi, chennai airport to coimbatore, chennai airport to madurai, airport pickup chennai, outstation cab from airport, NRI airport transfer" />
+        <link rel="canonical" href="https://cabschennai.in/airport-transfers" />
+        <meta property="og:title" content="Chennai Airport Cab Booking | 24/7 Airport Taxi Service" />
+        <meta property="og:description" content="Reliable airport transfers from Chennai Airport to all 38 Tamil Nadu districts. Fixed prices, no surge, flight tracking included." />
+        <meta property="og:url" content="https://cabschennai.in/airport-transfers" />
+        <meta property="og:type" content="website" />
+        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+      </Helmet>
+
+      <Header />
+
+      <main className="min-h-screen bg-background">
+        {/* Hero Section */}
+        <section className="bg-gradient-to-br from-primary/10 via-background to-accent/10 py-16 md:py-24">
+          <div className="container mx-auto px-4">
+            <div className="max-w-4xl mx-auto text-center">
+              <Badge variant="secondary" className="mb-4">
+                <Plane className="w-4 h-4 mr-1" />
+                Chennai International Airport (MAA)
+              </Badge>
+              <h1 className="text-3xl md:text-5xl font-bold text-foreground mb-4">
+                Chennai Airport Cab Booking
+              </h1>
+              <p className="text-lg md:text-xl text-muted-foreground mb-8">
+                Reliable airport taxi service to <strong>all 38 Tamil Nadu districts</strong>. 
+                24/7 pickup, flight tracking, meet & greet. Perfect for NRI & international travelers.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Button size="lg" asChild>
+                  <a href="/#booking">
+                    <Car className="w-5 h-5 mr-2" />
+                    Book Airport Cab Now
+                  </a>
+                </Button>
+                <Button size="lg" variant="outline" asChild>
+                  <a href="tel:+919444409991">
+                    <Phone className="w-5 h-5 mr-2" />
+                    Call: 94444 09991
+                  </a>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Features */}
+        <section className="py-12 bg-muted/30">
+          <div className="container mx-auto px-4">
+            <h2 className="text-2xl font-bold text-center mb-8">Why Choose Our Airport Transfer Service?</h2>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+              {features.map((feature, idx) => (
+                <Card key={idx} className="text-center border-none shadow-sm">
+                  <CardContent className="pt-6">
+                    <feature.icon className="w-10 h-10 mx-auto text-primary mb-3" />
+                    <h3 className="font-semibold text-sm mb-1">{feature.title}</h3>
+                    <p className="text-xs text-muted-foreground">{feature.desc}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Popular Routes */}
+        <section className="py-12">
+          <div className="container mx-auto px-4">
+            <h2 className="text-2xl font-bold text-center mb-2">Popular Airport Taxi Routes</h2>
+            <p className="text-muted-foreground text-center mb-8">Most booked routes from Chennai Airport (MAA)</p>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
+              {popularRoutes.map((route, idx) => (
+                <Card key={idx} className="hover:shadow-md transition-shadow">
+                  <CardContent className="p-4">
+                    <div className="flex items-center gap-2 mb-2">
+                      <Plane className="w-4 h-4 text-primary" />
+                      <span className="text-sm font-medium">{route.from}</span>
+                      <ArrowRight className="w-4 h-4 text-muted-foreground" />
+                      <span className="text-sm font-medium">{route.to}</span>
+                    </div>
+                    <div className="flex justify-between text-sm text-muted-foreground">
+                      <span>{route.distance}</span>
+                      <span>{route.time}</span>
+                      <span className="font-semibold text-primary">{route.price}+</span>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* All Districts */}
+        <section className="py-12 bg-muted/30">
+          <div className="container mx-auto px-4">
+            <h2 className="text-2xl font-bold text-center mb-2">Airport Cab to All 38 Tamil Nadu Districts</h2>
+            <p className="text-muted-foreground text-center mb-8">
+              Click any district for detailed fare, route info and booking
+            </p>
+            
+            {loading ? (
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+                {[...Array(38)].map((_, i) => (
+                  <div key={i} className="h-16 bg-muted animate-pulse rounded-lg" />
+                ))}
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+                {districts.map((district) => (
+                  <Link
+                    key={district.slug}
+                    to={`/tamil-nadu/${district.slug}`}
+                    className="group"
+                  >
+                    <Card className="hover:shadow-md hover:border-primary/50 transition-all h-full">
+                      <CardContent className="p-3 flex items-center justify-between">
+                        <div>
+                          <p className="font-medium text-sm group-hover:text-primary transition-colors">
+                            {district.district}
+                          </p>
+                          <p className="text-xs text-muted-foreground">
+                            {district.location_count} locations
+                          </p>
+                        </div>
+                        <MapPin className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                      </CardContent>
+                    </Card>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* Pricing Section */}
+        <section className="py-12">
+          <div className="container mx-auto px-4">
+            <h2 className="text-2xl font-bold text-center mb-8">Airport Transfer Pricing</h2>
+            <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+              <Card className="border-2 hover:border-primary transition-colors">
+                <CardHeader className="text-center pb-2">
+                  <CardTitle className="text-lg">Sedan</CardTitle>
+                  <p className="text-sm text-muted-foreground">Swift Dzire, Honda Amaze</p>
+                </CardHeader>
+                <CardContent className="text-center">
+                  <p className="text-3xl font-bold text-primary">₹14<span className="text-base font-normal">/km</span></p>
+                  <p className="text-sm text-muted-foreground mt-2">4 passengers, 2 bags</p>
+                  <Button className="w-full mt-4" asChild>
+                    <a href="/#booking">Book Sedan</a>
+                  </Button>
+                </CardContent>
+              </Card>
+              
+              <Card className="border-2 border-primary">
+                <CardHeader className="text-center pb-2">
+                  <Badge className="absolute -top-2 left-1/2 -translate-x-1/2">Popular</Badge>
+                  <CardTitle className="text-lg">SUV</CardTitle>
+                  <p className="text-sm text-muted-foreground">Toyota Innova, Ertiga</p>
+                </CardHeader>
+                <CardContent className="text-center">
+                  <p className="text-3xl font-bold text-primary">₹18<span className="text-base font-normal">/km</span></p>
+                  <p className="text-sm text-muted-foreground mt-2">6 passengers, 4 bags</p>
+                  <Button className="w-full mt-4" asChild>
+                    <a href="/#booking">Book SUV</a>
+                  </Button>
+                </CardContent>
+              </Card>
+              
+              <Card className="border-2 hover:border-primary transition-colors">
+                <CardHeader className="text-center pb-2">
+                  <CardTitle className="text-lg">Tempo Traveller</CardTitle>
+                  <p className="text-sm text-muted-foreground">12-26 Seater</p>
+                </CardHeader>
+                <CardContent className="text-center">
+                  <p className="text-3xl font-bold text-primary">₹25<span className="text-base font-normal">/km</span></p>
+                  <p className="text-sm text-muted-foreground mt-2">Groups & families</p>
+                  <Button className="w-full mt-4" asChild>
+                    <a href="/#booking">Book Tempo</a>
+                  </Button>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ Section */}
+        <section className="py-12 bg-muted/30">
+          <div className="container mx-auto px-4 max-w-4xl">
+            <h2 className="text-2xl font-bold text-center mb-8">Airport Transfer FAQs</h2>
+            <div className="space-y-4">
+              <Card>
+                <CardContent className="p-4">
+                  <h3 className="font-semibold mb-2">How do I book a cab from Chennai Airport?</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Book online at cabschennai.in or call +91 94444 09991. Provide your flight number, and we'll track it for on-time pickup at arrivals.
+                  </p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-4">
+                  <h3 className="font-semibold mb-2">Is there extra charge for late night/early morning flights?</h3>
+                  <p className="text-sm text-muted-foreground">
+                    A nominal night surcharge (10-15%) applies for pickups between 10 PM - 6 AM. This is shown upfront during booking.
+                  </p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-4">
+                  <h3 className="font-semibold mb-2">What if my flight is delayed?</h3>
+                  <p className="text-sm text-muted-foreground">
+                    We track your flight in real-time. If delayed, we adjust pickup time automatically. No extra waiting charges for flight delays.
+                  </p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-4">
+                  <h3 className="font-semibold mb-2">Can I book a round trip or multi-day outstation?</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Yes! Book round trips, multi-day tours, or one-way drops. We offer special packages for NRI visitors touring Tamil Nadu.
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="py-16 bg-primary text-primary-foreground">
+          <div className="container mx-auto px-4 text-center">
+            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+              Ready to Book Your Airport Transfer?
+            </h2>
+            <p className="text-lg opacity-90 mb-6">
+              24/7 pickup from Chennai Airport to anywhere in Tamil Nadu
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button size="lg" variant="secondary" asChild>
+                <a href="/#booking">Book Online Now</a>
+              </Button>
+              <Button size="lg" variant="outline" className="bg-transparent border-primary-foreground text-primary-foreground hover:bg-primary-foreground/10" asChild>
+                <a href="https://wa.me/919444409991" target="_blank" rel="noopener noreferrer">
+                  WhatsApp Us
+                </a>
+              </Button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </>
+  );
+};
+
+export default AirportTransfers;
