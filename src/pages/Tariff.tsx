@@ -69,6 +69,7 @@ const popularRoutesPricing = [
   { route: "Chennai to Tirupati", distance: "135 km", sedan: "₹3,500+", suv: "₹6,700+", maxiCab: "₹15,700+" },
   { route: "Chennai to Bangalore", distance: "350 km", sedan: "₹6,500+", suv: "₹8,600+", maxiCab: "₹21,500+" },
   { route: "Chennai to Vellore", distance: "140 km", sedan: "₹2,600+", suv: "₹4,000+", maxiCab: "₹10,500+" },
+  { route: "Chennai to Sri City / Krea University", distance: "90-100 km", sedan: "₹3,000-₹3,300", suv: "₹5,500-₹5,800", maxiCab: "RT: Sedan ₹4,500 / SUV ₹6,600" },
   { route: "Chennai to Madurai", distance: "460 km", sedan: "₹8,500+", suv: "₹12,000+", maxiCab: "₹28,000+" },
   { route: "Chennai to Coimbatore", distance: "510 km", sedan: "₹9,000+", suv: "₹13,000+", maxiCab: "₹30,000+" },
   { route: "Chennai to Trichy", distance: "330 km", sedan: "₹5,600+", suv: "₹8,000+", maxiCab: "₹18,500+" },

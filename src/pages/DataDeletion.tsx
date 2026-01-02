@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SEOHead from "@/components/SEOHead";
 import SocialShare from "@/components/SocialShare";
 import TimestampBadge from "@/components/TimestampBadge";
 import {
@@ -102,6 +103,7 @@ const DataDeletion = () => {
 
   return (
     <>
+      <SEOHead path="/data-deletion" />
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content="Request deletion of your personal data from City Cabs Chennai. Clear procedures for data removal, privacy protection, and GDPR compliance." />

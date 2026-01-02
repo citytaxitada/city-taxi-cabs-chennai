@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SEOHead from "@/components/SEOHead";
 import TimestampBadge from "@/components/TimestampBadge";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
@@ -76,6 +77,7 @@ const Sitemap = () => {
 
   return (
     <>
+      <SEOHead path="/sitemap" />
       <Helmet>
         <title>Site Map - City Cabs Chennai | Complete Website Navigation</title>
         <meta name="description" content="Navigate City Cabs Chennai website easily. Find all pages including services, locations, routes, tariff, and booking information in one place." />

@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SEOHead from "@/components/SEOHead";
 import SocialShare from "@/components/SocialShare";
 import TimestampBadge from "@/components/TimestampBadge";
 import {
@@ -108,6 +109,7 @@ const TermsConditions = () => {
 
   return (
     <>
+      <SEOHead path="/terms-conditions" />
       <Helmet>
         <title>Terms & Conditions - City Cabs Chennai</title>
         <meta name="description" content="Terms and Conditions for using City Cabs Chennai services. Read our terms before booking." />

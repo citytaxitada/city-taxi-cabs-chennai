@@ -1,6 +1,7 @@
 import { Helmet } from 'react-helmet';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import SEOHead from '@/components/SEOHead';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Car, Clock, Shield, CheckCircle, Users, Star, Phone, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -180,6 +181,7 @@ export default function ReliableCabService() {
 
   return (
     <>
+      <SEOHead path="/reliable-cab-booking-service" />
       <Helmet>
         <title>Reliable Cab Booking Service in Chennai | Professional Drivers & Clean Vehicles</title>
         <meta name="description" content="Experience Chennai's most reliable cab service with City Cabs. Verified drivers, well-maintained vehicles, GPS tracking, 24/7 availability. Trusted by 10,000+ customers. Call +91 8428297982 for instant booking." />

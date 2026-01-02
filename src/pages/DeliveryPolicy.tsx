@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SEOHead from "@/components/SEOHead";
 import SocialShare from "@/components/SocialShare";
 import TimestampBadge from "@/components/TimestampBadge";
 import {
@@ -108,6 +109,7 @@ const DeliveryPolicy = () => {
 
   return (
     <>
+      <SEOHead path="/delivery-policy" />
       <Helmet>
         <title>Service Delivery Policy - City Cabs Chennai</title>
         <meta name="description" content="Service Delivery Policy for City Cabs Chennai. Learn about our commitment to timely and quality service." />

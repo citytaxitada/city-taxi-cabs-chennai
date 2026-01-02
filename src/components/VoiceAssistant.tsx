@@ -34,44 +34,57 @@ declare global {
   }
 }
 
-// All topics from website content - will be shuffled (30+ routes synced)
-const ALL_TOPICS = [
-  { label: "Pondicherry cab", query: "Book a cab to Pondicherry" },
-  { label: "Airport rate", query: "What are airport pickup rates?" },
-  { label: "Tirupati trip", query: "Book a cab to Tirupati" },
-  { label: "Contact number", query: "What is your contact number?" },
-  { label: "Bangalore cab", query: "Book a cab to Bangalore" },
-  { label: "Tariff details", query: "What are your tariff rates?" },
-  { label: "Cancel booking", query: "What is your cancellation policy?" },
-  { label: "Payment methods", query: "What payment methods do you accept?" },
-  { label: "Sedan rates", query: "What are sedan cab rates?" },
-  { label: "SUV rates", query: "What are SUV cab rates?" },
-  { label: "Crysta rates", query: "What are Crysta cab rates?" },
-  { label: "Vellore trip", query: "Book a cab to Vellore" },
-  { label: "Sri City drop", query: "Book a cab to Sri City" },
-  { label: "Round trip", query: "What are round trip rates?" },
-  { label: "Half day", query: "What is half day package price?" },
-  { label: "Full day", query: "What is full day package price?" },
-  { label: "Ooty trip", query: "Book a cab to Ooty" },
-  { label: "Kodaikanal cab", query: "What is the fare to Kodaikanal?" },
-  { label: "Madurai fare", query: "How much for Chennai to Madurai cab?" },
-  { label: "Rameswaram", query: "Book a cab to Rameswaram" },
-  { label: "Mahabalipuram", query: "What is the fare to Mahabalipuram?" },
-  { label: "Kanchipuram", query: "Book a cab to Kanchipuram" },
-  { label: "All routes", query: "What are all the routes available?" },
-  { label: "Hill station", query: "Which hill stations can I visit from Chennai?" },
-  { label: "Coimbatore cab", query: "What is the fare to Coimbatore?" },
-  { label: "Thanjavur trip", query: "Book a cab to Thanjavur" },
-  { label: "Trichy cab", query: "What is the fare to Trichy?" },
-  { label: "Mysore trip", query: "Book a cab to Mysore" },
-  { label: "Yelagiri hills", query: "What is the fare to Yelagiri?" },
-  { label: "Yercaud trip", query: "Book a cab to Yercaud" },
-  { label: "Kanyakumari", query: "What is the fare to Kanyakumari?" },
-  { label: "Hyderabad cab", query: "Book a cab to Hyderabad" },
-  { label: "Kumbakonam", query: "What is the fare to Kumbakonam?" },
-  { label: "Thiruvannamalai", query: "Book a cab to Thiruvannamalai" },
-  { label: "Filter routes", query: "How can I filter routes on your website?" },
-];
+// Categorized topics for context-aware smart suggestions
+const TOPIC_CATEGORIES = {
+  popular: [
+    { label: "Airport rate", query: "What are airport pickup rates?" },
+    { label: "Tariff details", query: "What are your tariff rates?" },
+    { label: "Contact number", query: "What is your contact number?" },
+    { label: "Book now", query: "How can I book a cab?" },
+  ],
+  routes: [
+    { label: "Pondicherry cab", query: "Book a cab to Pondicherry" },
+    { label: "Tirupati trip", query: "Book a cab to Tirupati" },
+    { label: "Sri City fare", query: "What is the fare to Sri City?" },
+    { label: "Krea University", query: "How much for a cab to Krea University from Chennai Airport?" },
+    { label: "Sri City RT", query: "What is the round trip fare to Sri City?" },
+    { label: "Bangalore cab", query: "Book a cab to Bangalore" },
+    { label: "Ooty trip", query: "Book a cab to Ooty" },
+    { label: "Kodaikanal cab", query: "What is the fare to Kodaikanal?" },
+    { label: "Madurai fare", query: "How much for Chennai to Madurai cab?" },
+    { label: "Hill station", query: "Which hill stations can I visit from Chennai?" },
+    { label: "Vellore trip", query: "Book a cab to Vellore" },
+    { label: "Rameswaram", query: "Book a cab to Rameswaram" },
+    { label: "Mahabalipuram", query: "What is the fare to Mahabalipuram?" },
+    { label: "Kanchipuram", query: "Book a cab to Kanchipuram" },
+  ],
+  pricing: [
+    { label: "Sedan rates", query: "What are sedan cab rates?" },
+    { label: "SUV rates", query: "What are SUV cab rates?" },
+    { label: "Crysta rates", query: "What are Crysta cab rates?" },
+    { label: "Round trip", query: "What are round trip rates?" },
+    { label: "Half day", query: "What is half day package price?" },
+    { label: "Full day", query: "What is full day package price?" },
+  ],
+  booking: [
+    { label: "Cancel booking", query: "What is your cancellation policy?" },
+    { label: "Payment methods", query: "What payment methods do you accept?" },
+    { label: "Refund policy", query: "What is your refund policy?" },
+  ],
+};
+
+// Smart topic selection - picks one from each category for variety
+const getSmartTopics = () => {
+  const topics: { label: string; query: string }[] = [];
+  Object.values(TOPIC_CATEGORIES).forEach(category => {
+    const shuffled = [...category].sort(() => Math.random() - 0.5);
+    topics.push(shuffled[0]);
+  });
+  return topics;
+};
+
+// All topics flattened for backward compatibility
+const ALL_TOPICS = Object.values(TOPIC_CATEGORIES).flat();
 
 const VoiceAssistant = () => {
   const { activeAssistant, openVoiceAssistant, closeAll } = useAssistantState();
@@ -89,9 +102,8 @@ const VoiceAssistant = () => {
   const [displayTopics, setDisplayTopics] = useState<typeof ALL_TOPICS>([]);
   
   useEffect(() => {
-    // Shuffle and pick 4 random topics
-    const shuffled = [...ALL_TOPICS].sort(() => Math.random() - 0.5);
-    setDisplayTopics(shuffled.slice(0, 4));
+    // Use smart topic selection for better UX variety
+    setDisplayTopics(getSmartTopics());
   }, [isOpen]);
 
   // Get soft female voice - same as Chatbot for consistency
@@ -310,9 +322,8 @@ const VoiceAssistant = () => {
 
   const handleOpen = () => {
     openVoiceAssistant();
-    // Shuffle topics on open
-    const shuffled = [...ALL_TOPICS].sort(() => Math.random() - 0.5);
-    setDisplayTopics(shuffled.slice(0, 4));
+    // Use smart topic selection for variety
+    setDisplayTopics(getSmartTopics());
     // Simple English greeting
     setTimeout(() => {
       speakText("Welcome to City Cabs Chennai. How may I assist you today?");

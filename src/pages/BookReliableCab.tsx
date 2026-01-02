@@ -1,6 +1,7 @@
 import { Helmet } from 'react-helmet';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import SEOHead from '@/components/SEOHead';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Car, Clock, Shield, DollarSign, Users, MapPin, Phone, Calendar } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -181,6 +182,7 @@ export default function BookReliableCab() {
 
   return (
     <>
+      <SEOHead path="/book-reliable-cab-in-chennai" />
       <Helmet>
         <title>Book Reliable Cab in Chennai | 24/7 Airport & Outstation Taxi Service</title>
         <meta name="description" content="Book reliable cabs in Chennai for airport transfers, outstation trips & local rentals. Professional drivers, clean vehicles, transparent pricing. Call +91 8428297982 for instant booking. Available 24/7." />

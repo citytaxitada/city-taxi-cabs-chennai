@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { Helmet } from 'react-helmet';
 import Header from '@/components/Header';
+import SEOHead from '@/components/SEOHead';
 const Footer = lazy(() => import('@/components/Footer'));
 import TimestampBadge from '@/components/TimestampBadge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -804,6 +805,7 @@ export default function HotelComparison() {
 
   return (
     <>
+      <SEOHead path="/hotel-comparison" />
       <Helmet>
         <title>Compare Best Hotels in Chennai | Railway Station & Mall Distances | City Cabs</title>
         <meta name="description" content="Compare top 5-star hotels in Chennai - ITC Grand Chola, Leela Palace, Taj Coromandel, Hyatt Regency. Distances to Central/Egmore Railway Stations, Phoenix Mall, Express Avenue. Book airport taxi with City Cabs." />

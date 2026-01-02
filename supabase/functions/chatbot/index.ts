@@ -173,7 +173,10 @@ CITY TO CITY:
 28. Chennai to Auroville: 160 km | 3 hrs - Sedan ₹3,200-3,800 | SUV ₹4,800-5,500 | Maxi ₹12,000-13,500
 
 INDUSTRIAL ZONES:
-29. Chennai to Sri City: 100 km | 2 hrs - Sedan ₹3,000-3,500 | SUV ₹5,500-6,500 | Maxi ₹11,500-14,000
+29. Chennai to Sri City / Krea University: 90-100 km | 2.5-3 hrs
+    One-Way: Sedan ₹3,000-3,300 | SUV ₹5,500-5,800
+    Round Trip: Sedan ₹4,500 | SUV ₹6,600
+    Toll charges additional (₹150-200)
 30. Chennai to Gummidipoondi: 60 km | 1.5 hrs - Sedan ₹1,800-2,200 | SUV ₹2,800-3,500 | Maxi ₹7,500-8,500
 31. Chennai to Sullurupeta: 80 km | 2 hrs - Sedan ₹3,200-3,700 | SUV ₹5,500-6,500 | Maxi ₹11,500-14,000
 32. Chennai to Hosur: 45 km | 1 hr - Sedan ₹1,500-1,800 | SUV ₹2,200-2,600 | Maxi ₹5,500-6,500
@@ -237,6 +240,12 @@ A: Yes, in suitable carriers with prior notice
 
 Q: What if my flight is delayed?
 A: We track flights and adjust pickup accordingly
+
+Q: What is the round trip fare from Chennai to Sri City?
+A: Round trip fare to Sri City/Krea University: Sedan ₹4,500, SUV ₹6,600. One-way: Sedan ₹3,000-3,300, SUV ₹5,500-5,800. Distance is 90-100 km, travel time 2.5-3 hours. Toll charges extra.
+
+Q: How to reach Krea University from Chennai Airport?
+A: We provide direct cabs from Chennai Airport to Krea University in Sri City. Distance 90-100 km, travel time 2.5-3 hours. One-way Sedan ₹3,000-3,300, SUV ₹5,500-5,800. Book via WhatsApp +91 84282 97982.
 
 === CONTACT FOR BOOKING ===
 Phone/WhatsApp: +91 84282 97982
