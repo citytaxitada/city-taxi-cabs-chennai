@@ -113,9 +113,9 @@ const Services = () => {
   return (
     <section
       id="services"
-      className="relative z-0 bg-background pb-16 md:pb-24 pt-[calc(4rem+var(--header-h,80px))] md:pt-[calc(6rem+var(--header-h,80px))] -mt-[var(--header-h,80px)] scroll-mt-32 md:scroll-mt-28"
+      className="relative z-0 bg-background py-16 md:py-24"
     >
-      <div className="container pl-4 pr-24 sm:px-4 max-w-7xl mx-auto">
+      <div className="container px-4 max-w-7xl mx-auto">
         {/* Header Section */}
         <header className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
