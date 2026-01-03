@@ -8,7 +8,18 @@ const Header = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
+
+  // Track scroll position for opaque header
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 10);
+    };
+    handleScroll(); // Check initial state
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   // Measure header height and set CSS variable for scroll-padding
   useEffect(() => {
@@ -60,7 +71,14 @@ const Header = () => {
   ];
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header 
+      ref={headerRef} 
+      className={`sticky top-0 z-50 w-full border-b transition-all duration-200 ${
+        isScrolled 
+          ? 'bg-background shadow-sm' 
+          : 'bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60'
+      }`}
+    >
       <div className="container flex min-h-16 py-2 items-center justify-between px-4">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2 sm:gap-3" aria-label="City Cabs Chennai - Go to homepage">
