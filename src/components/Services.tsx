@@ -113,7 +113,7 @@ const Services = () => {
   return (
     <section
       id="services"
-      className="relative z-0 bg-background py-16 md:py-24"
+      className="relative z-0 bg-background py-16 md:py-24 scroll-mt-[calc(var(--header-h,80px)+16px)]"
     >
       <div className="container px-4 max-w-7xl mx-auto">
         {/* SEO Header Section */}
