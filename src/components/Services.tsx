@@ -116,17 +116,7 @@ const Services = () => {
       className="relative z-0 bg-background py-16 md:py-24"
     >
       <div className="container px-4 max-w-7xl mx-auto">
-        {/* Header Section */}
-        <header className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
-            Professional Cab Services in Chennai
-          </h2>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Comprehensive taxi and cab rental solutions for all your travel needs in Chennai and beyond. From airport transfers to outstation journeys, experience reliable transportation with City Cabs Chennai.
-          </p>
-        </header>
-
-        {/* Services Grid */}
+        {/* Services Grid - Header is now in ServicesPage hero */}
         <div className="space-y-12">
           {services.map((service, index) => {
             const Icon = service.icon;
