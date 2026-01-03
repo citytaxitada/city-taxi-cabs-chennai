@@ -2,10 +2,12 @@ import { lazy, Suspense } from "react";
 import { Helmet } from "react-helmet";
 import Header from "@/components/Header";
 import { Link } from "react-router-dom";
-import { ChevronRight, Home } from "lucide-react";
+import { ChevronRight, Home, Car, Phone } from "lucide-react";
 import SocialShare from "@/components/SocialShare";
 import TimestampBadge from "@/components/TimestampBadge";
 import SEOHead from "@/components/SEOHead";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 
 const Services = lazy(() => import("@/components/Services"));
 const Footer = lazy(() => import("@/components/Footer"));
@@ -180,9 +182,42 @@ const ServicesPage = () => {
 
       <Header />
       
-      <main className="min-h-screen" style={{ paddingTop: 'var(--header-h, 80px)' }}>
+      <main className="min-h-screen bg-background">
+        {/* Hero Section */}
+        <section className="bg-gradient-to-br from-primary/10 via-background to-accent/10 py-16 md:py-24">
+          <div className="container mx-auto px-4">
+            <div className="max-w-4xl mx-auto text-center">
+              <Badge variant="secondary" className="mb-4">
+                <Car className="w-4 h-4 mr-1" />
+                City Cabs Chennai
+              </Badge>
+              <h1 className="text-3xl md:text-5xl font-bold text-foreground mb-4">
+                Cab Services in Chennai
+              </h1>
+              <p className="text-lg md:text-xl text-muted-foreground mb-8">
+                Professional outstation, airport transfers, local rentals, and tour packages.
+                24/7 availability with transparent pricing.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Button size="lg" asChild>
+                  <a href="/#booking">
+                    <Car className="w-5 h-5 mr-2" />
+                    Book Cab Now
+                  </a>
+                </Button>
+                <Button size="lg" variant="outline" asChild>
+                  <a href="tel:+918428297982">
+                    <Phone className="w-5 h-5 mr-2" />
+                    Call: 84282 97982
+                  </a>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Breadcrumb Navigation */}
-        <nav className="container px-4 py-4" aria-label="Breadcrumb">
+        <nav className="container px-4 py-4 bg-muted/30" aria-label="Breadcrumb">
           <ol className="flex items-center gap-2 text-sm text-muted-foreground">
             <li>
               <Link to="/" className="flex items-center gap-1 hover:text-primary transition-colors">
@@ -198,7 +233,7 @@ const ServicesPage = () => {
         </nav>
 
         {/* Social Share */}
-        <div className="container px-4">
+        <div className="container px-4 py-4">
           <SocialShare 
             url={pageUrl} 
             title="Cab Services in Chennai | City Cabs"
