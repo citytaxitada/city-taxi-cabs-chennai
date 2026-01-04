@@ -2,6 +2,7 @@ import { Car, Plane, ArrowRight, Clock, MapPin, Package, CheckCircle2 } from "lu
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 
 const services = [
   {
@@ -133,10 +134,14 @@ const Services = () => {
             const isEven = index % 2 === 0;
             
             return (
-              <article 
+              <motion.article 
                 key={service.slug} 
                 id={service.slug}
                 className="scroll-mt-[calc(var(--header-h,80px)+16px)]"
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
               >
                 <Card className="overflow-hidden hover:shadow-xl transition-all duration-300 border-2 hover:border-primary/50">
                   <div className={`grid md:grid-cols-2 gap-0 ${isEven ? '' : 'md:grid-flow-dense'}`}>
@@ -217,7 +222,7 @@ const Services = () => {
                     </div>
                   </div>
                 </Card>
-              </article>
+              </motion.article>
             );
           })}
         </div>
