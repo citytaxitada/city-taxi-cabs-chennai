@@ -23,6 +23,14 @@ const staticPages = [
   { path: '/sri-city', priority: '0.7', changefreq: 'weekly' },
   { path: '/hotel-comparison', priority: '0.6', changefreq: 'monthly' },
   { path: '/airport-transfers', priority: '0.8', changefreq: 'weekly' },
+  // Route Pages
+  { path: '/chennai-to-pondicherry-taxi', priority: '0.9', changefreq: 'weekly' },
+  { path: '/chennai-to-tirupati-cab', priority: '0.9', changefreq: 'weekly' },
+  { path: '/chennai-to-bangalore-taxi', priority: '0.9', changefreq: 'weekly' },
+  // Service Landing Pages
+  { path: '/outstation-taxi-chennai', priority: '0.9', changefreq: 'weekly' },
+  { path: '/one-way-cab-chennai', priority: '0.9', changefreq: 'weekly' },
+  { path: '/round-trip-taxi-chennai', priority: '0.9', changefreq: 'weekly' },
   { path: '/sitemap', priority: '0.5', changefreq: 'monthly' },
   { path: '/privacy-policy', priority: '0.3', changefreq: 'yearly' },
   { path: '/terms-conditions', priority: '0.3', changefreq: 'yearly' },

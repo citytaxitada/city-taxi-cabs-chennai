@@ -1,8 +1,8 @@
-import { Phone, Mail, MapPin, Facebook, Twitter, Instagram, Linkedin, Youtube, Eye } from "lucide-react";
+import { Phone, Mail, MapPin, Facebook, Twitter, Instagram, Linkedin, Youtube, Eye, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useVisitorCounter } from "@/hooks/useVisitorCounter";
 import { Link, useNavigate } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 
 const Footer = () => {
   const [shouldLoadCounter, setShouldLoadCounter] = useState(false);
@@ -17,20 +17,87 @@ const Footer = () => {
   const { visitorCount, loading, formatCount } = useVisitorCounter(shouldLoadCounter);
   
   const popularRoutes = [
-    { name: "Chennai to Pondicherry", path: "/routes" },
-    { name: "Chennai to Tirupati", path: "/routes" },
+    { name: "Chennai to Pondicherry", path: "/chennai-to-pondicherry-taxi" },
+    { name: "Chennai to Tirupati", path: "/chennai-to-tirupati-cab" },
+    { name: "Chennai to Bangalore", path: "/chennai-to-bangalore-taxi" },
     { name: "Chennai to Nellore", path: "/routes" },
-    { name: "Chennai to Bangalore", path: "/routes" },
-    { name: "Chennai to Gummidipoondi", path: "/routes" },
-    { name: "Chennai to Sullurupeta", path: "/routes" },
-    { name: "Chennai to Sri City", path: "/routes" },
-    { name: "Chennai to Kanchipuram", path: "/routes" },
-    { name: "Chennai to Vellore", path: "/routes" }
+    { name: "Chennai to Vellore", path: "/routes" },
+    { name: "Chennai to Coimbatore", path: "/routes" },
+  ];
+
+  const servicePages = [
+    { name: "Outstation Taxi", path: "/outstation-taxi-chennai" },
+    { name: "One Way Cab", path: "/one-way-cab-chennai" },
+    { name: "Round Trip Taxi", path: "/round-trip-taxi-chennai" },
+    { name: "Airport Transfers", path: "/airport-transfers" },
   ];
 
   const scrollToBooking = () => {
     navigate('/#booking');
   };
+
+  // LocalBusiness Schema for Footer
+  const localBusinessSchema = useMemo(() => ({
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": "https://cabschennai.in/#localbusiness",
+    "name": "City Cabs Chennai",
+    "alternateName": "City Taxi Chennai",
+    "description": "Chennai's trusted outstation cab service provider. Airport transfers, one-way drops, round trips across Tamil Nadu.",
+    "url": "https://cabschennai.in",
+    "telephone": "+91-8428297982",
+    "email": "booking@cabschennai.in",
+    "image": "https://cabschennai.in/city-cabs-logo-512.png",
+    "logo": "https://cabschennai.in/city-cabs-logo-512.png",
+    "priceRange": "₹₹",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
+      "addressLocality": "Chennai",
+      "addressRegion": "Tamil Nadu",
+      "postalCode": "600101",
+      "addressCountry": "IN"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 13.0827,
+      "longitude": 80.2707
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "00:00",
+      "closes": "23:59"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.8",
+      "bestRating": "5",
+      "worstRating": "1",
+      "ratingCount": "2450"
+    },
+    "areaServed": [
+      { "@type": "City", "name": "Chennai" },
+      { "@type": "State", "name": "Tamil Nadu" },
+      { "@type": "Country", "name": "India" }
+    ],
+    "sameAs": [
+      "https://www.facebook.com/www.citytaxi.co.in/",
+      "https://x.com/AirportTaxi_Cab",
+      "https://www.instagram.com/city_taxi_chennai/",
+      "https://www.linkedin.com/in/city-taxi-461053227/"
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Cab Services",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Outstation Taxi" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Airport Transfer" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "One Way Cab" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Round Trip Taxi" } }
+      ]
+    }
+  }), []);
 
   return (
     <footer className="bg-card border-t" role="contentinfo">
@@ -137,6 +204,25 @@ const Footer = () => {
           </nav>
         </div>
 
+        {/* Cab Services */}
+        <div className="py-4 border-b">
+          <p className="font-semibold text-xs mb-2">Cab Services</p>
+          <nav className="flex flex-wrap gap-x-4 gap-y-1 text-xs" aria-label="Cab services">
+            {servicePages.map((page, index) => (
+              <Link 
+                key={index}
+                to={page.path}
+                className="text-muted-foreground hover:text-primary transition-colors py-1"
+              >
+                {page.name}
+              </Link>
+            ))}
+            <Link to="/services" className="text-primary hover:text-secondary font-medium transition-colors py-1">
+              All Services →
+            </Link>
+          </nav>
+        </div>
+
         {/* Useful Links - Horizontal */}
         <div className="py-4 border-b">
           <p className="font-semibold text-xs mb-2">Useful Links</p>
@@ -168,22 +254,42 @@ const Footer = () => {
           </nav>
         </div>
 
-        {/* Contact Info - Compact Horizontal */}
+        {/* Contact Info - Enhanced NAP */}
         <div className="py-4 border-b">
-          <p className="font-semibold text-xs mb-2">Contact Us</p>
-          <address className="not-italic flex flex-wrap gap-x-6 gap-y-2 text-xs">
-            <a href="tel:+918428297982" className="flex items-center gap-1.5 text-muted-foreground hover:text-primary transition-colors">
-              <Phone className="h-3 w-3 text-primary" aria-hidden="true" />
-              +91 8428297982
-            </a>
-            <a href="mailto:booking@cabschennai.in" className="flex items-center gap-1.5 text-muted-foreground hover:text-primary transition-colors">
-              <Mail className="h-3 w-3 text-primary" aria-hidden="true" />
-              booking@cabschennai.in
-            </a>
-            <span className="flex items-start gap-1.5 text-muted-foreground">
+          <p className="font-semibold text-xs mb-2">Contact Us - Available 24/7</p>
+          <address className="not-italic space-y-3 text-xs" itemScope itemType="https://schema.org/LocalBusiness">
+            <meta itemProp="name" content="City Cabs Chennai" />
+            <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5">
+                <Phone className="h-3 w-3 text-primary" aria-hidden="true" />
+                <a href="tel:+918428297982" className="text-muted-foreground hover:text-primary transition-colors font-medium" itemProp="telephone">
+                  +91 8428297982
+                </a>
+              </div>
+              <span className="text-muted-foreground">|</span>
+              <div className="flex items-center gap-1.5">
+                <Mail className="h-3 w-3 text-primary" aria-hidden="true" />
+                <a href="mailto:booking@cabschennai.in" className="text-muted-foreground hover:text-primary transition-colors" itemProp="email">
+                  booking@cabschennai.in
+                </a>
+              </div>
+            </div>
+            <div className="flex items-start gap-1.5" itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
               <MapPin className="h-3 w-3 text-primary mt-0.5 flex-shrink-0" aria-hidden="true" />
-              #W 303, 20th St, C-Sector, Anna Nagar West Extension, Chennai, TN 600101
-            </span>
+              <span className="text-muted-foreground">
+                <span itemProp="streetAddress">#W 303, 20th St, C-Sector, Anna Nagar West Extension</span>,{" "}
+                <span itemProp="addressLocality">Chennai</span>,{" "}
+                <span itemProp="addressRegion">Tamil Nadu</span>{" "}
+                <span itemProp="postalCode">600101</span>,{" "}
+                <span itemProp="addressCountry">India</span>
+              </span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <Clock className="h-3 w-3 text-primary" aria-hidden="true" />
+              <span className="text-muted-foreground">
+                <strong>Operating Hours:</strong> 24 Hours, 7 Days a Week | <strong>Response Time:</strong> Within 5 minutes
+              </span>
+            </div>
           </address>
         </div>
 
@@ -203,8 +309,15 @@ const Footer = () => {
         {/* Copyright */}
         <div className="pt-3 text-center text-xs text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} City Cabs Chennai. All rights reserved.</p>
+          <p className="mt-1">Trusted by 10,000+ customers across Tamil Nadu</p>
         </div>
       </div>
+
+      {/* LocalBusiness Schema */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+      />
     </footer>
   );
 };
