@@ -42,6 +42,15 @@ const TNLocationPage = lazy(() => import("./pages/TNLocationPage"));
 const Sitemap = lazy(() => import("./pages/Sitemap"));
 const AirportTransfers = lazy(() => import("./pages/AirportTransfers"));
 const IndexNowKey = lazy(() => import("./pages/IndexNowKey"));
+
+// New Route & Service Pages
+const ChennaiToPondicherryTaxi = lazy(() => import("./pages/ChennaiToPondicherryTaxi"));
+const ChennaiToTirupatiCab = lazy(() => import("./pages/ChennaiToTirupatiCab"));
+const ChennaiToBangaloreTaxi = lazy(() => import("./pages/ChennaiToBangaloreTaxi"));
+const OutstationTaxiChennai = lazy(() => import("./pages/OutstationTaxiChennai"));
+const OneWayCabChennai = lazy(() => import("./pages/OneWayCabChennai"));
+const RoundTripTaxiChennai = lazy(() => import("./pages/RoundTripTaxiChennai"));
+
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 // Lazy loaded global components - loaded after initial render
@@ -138,6 +147,17 @@ const App = () => (
           <Route path="/tamil-nadu/:district/:taluk/:city" element={<Suspense fallback={<PageLoader />}><TNLocationPage /></Suspense>} />
           <Route path="/sitemap" element={<Suspense fallback={<PageLoader />}><Sitemap /></Suspense>} />
           <Route path="/airport-transfers" element={<Suspense fallback={<PageLoader />}><AirportTransfers /></Suspense>} />
+          
+          {/* Outstation Route Pages */}
+          <Route path="/chennai-to-pondicherry-taxi" element={<Suspense fallback={<PageLoader />}><ChennaiToPondicherryTaxi /></Suspense>} />
+          <Route path="/chennai-to-tirupati-cab" element={<Suspense fallback={<PageLoader />}><ChennaiToTirupatiCab /></Suspense>} />
+          <Route path="/chennai-to-bangalore-taxi" element={<Suspense fallback={<PageLoader />}><ChennaiToBangaloreTaxi /></Suspense>} />
+          
+          {/* Service Landing Pages */}
+          <Route path="/outstation-taxi-chennai" element={<Suspense fallback={<PageLoader />}><OutstationTaxiChennai /></Suspense>} />
+          <Route path="/one-way-cab-chennai" element={<Suspense fallback={<PageLoader />}><OneWayCabChennai /></Suspense>} />
+          <Route path="/round-trip-taxi-chennai" element={<Suspense fallback={<PageLoader />}><RoundTripTaxiChennai /></Suspense>} />
+          
           {/* IndexNow key verification */}
           <Route path="/dd6a039fe78d4a1e9ac833c53719014a.txt" element={<Suspense fallback={null}><IndexNowKey /></Suspense>} />
           {/* Redirect common booking URLs to homepage */}

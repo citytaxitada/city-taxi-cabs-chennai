@@ -1,6 +1,12 @@
-import { Menu, LogIn } from "lucide-react";
+import { Menu, LogIn, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
 
@@ -63,11 +69,23 @@ const Header = () => {
   const menuItems = [
     { name: "Home", href: "/", isSection: false },
     { name: "Services", href: "/services", isSection: false },
-    { name: "Routes", href: "/routes", isSection: false },
-    { name: "Airport Transfers", href: "/airport-transfers", isSection: false },
+    { name: "Tariff", href: "/tariff", isSection: false },
     { name: "Tamil Nadu", href: "/tamil-nadu", isSection: false },
-    { name: "Locations", href: "/locations", isSection: false },
     { name: "Contact", href: "/contact", isSection: false },
+  ];
+
+  const outstationRoutes = [
+    { name: "Chennai to Pondicherry", href: "/chennai-to-pondicherry-taxi" },
+    { name: "Chennai to Tirupati", href: "/chennai-to-tirupati-cab" },
+    { name: "Chennai to Bangalore", href: "/chennai-to-bangalore-taxi" },
+    { name: "All Routes", href: "/routes" },
+  ];
+
+  const servicePages = [
+    { name: "Outstation Taxi", href: "/outstation-taxi-chennai" },
+    { name: "One Way Cab", href: "/one-way-cab-chennai" },
+    { name: "Round Trip Taxi", href: "/round-trip-taxi-chennai" },
+    { name: "Airport Transfers", href: "/airport-transfers" },
   ];
 
   return (
@@ -101,7 +119,7 @@ const Header = () => {
         </Link>
 
         {/* Desktop Menu */}
-        <nav className="hidden md:flex items-center gap-6">
+        <nav className="hidden md:flex items-center gap-4" aria-label="Main navigation">
           {menuItems.map((item) => (
             item.isSection ? (
               <button
@@ -122,6 +140,23 @@ const Header = () => {
               </Link>
             )
           ))}
+          
+          {/* Outstation Routes Dropdown */}
+          <DropdownMenu>
+            <DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium transition-colors hover:text-primary">
+              Routes
+              <ChevronDown className="h-4 w-4" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" className="w-56">
+              {outstationRoutes.map((route) => (
+                <DropdownMenuItem key={route.name} asChild>
+                  <Link to={route.href} className="w-full cursor-pointer">
+                    {route.name}
+                  </Link>
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
         </nav>
 
         {/* CTA Buttons */}
@@ -192,6 +227,42 @@ const Header = () => {
                     </Link>
                   )
                 ))}
+                
+                {/* Mobile Outstation Routes */}
+                <div className="border-t pt-4 mt-2">
+                  <p className="text-sm text-muted-foreground mb-2">Popular Routes</p>
+                  {outstationRoutes.map((route) => (
+                    <Link
+                      key={route.name}
+                      to={route.href}
+                      className="block py-2 text-base font-medium transition-colors hover:text-primary"
+                      onClick={() => {
+                        setIsSheetOpen(false);
+                        window.scrollTo(0, 0);
+                      }}
+                    >
+                      {route.name}
+                    </Link>
+                  ))}
+                </div>
+                
+                {/* Mobile Service Pages */}
+                <div className="border-t pt-4 mt-2">
+                  <p className="text-sm text-muted-foreground mb-2">Our Services</p>
+                  {servicePages.map((page) => (
+                    <Link
+                      key={page.name}
+                      to={page.href}
+                      className="block py-2 text-base font-medium transition-colors hover:text-primary"
+                      onClick={() => {
+                        setIsSheetOpen(false);
+                        window.scrollTo(0, 0);
+                      }}
+                    >
+                      {page.name}
+                    </Link>
+                  ))}
+                </div>
               </nav>
             </SheetContent>
           </Sheet>
