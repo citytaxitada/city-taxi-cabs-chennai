@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+import { Helmet } from "react-helmet";
 import { Car, Plane, ArrowRight, Clock, MapPin, Package, CheckCircle2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -111,7 +113,68 @@ const Services = () => {
     }
   };
 
+  // JSON-LD structured data for services
+  const servicesSchema = useMemo(() => ({
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Chennai Cab Services",
+    "description": "Professional taxi and cab rental services in Chennai for outstation travel, airport transfers, and local trips.",
+    "numberOfItems": services.length,
+    "itemListElement": services.map((service, index) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "item": {
+        "@type": "Service",
+        "@id": `https://cabschennai.in/services#${service.slug}`,
+        "name": service.title,
+        "description": service.shortDescription,
+        "provider": {
+          "@type": "LocalBusiness",
+          "name": "City Cabs Chennai",
+          "telephone": "+91-9876543210",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Chennai",
+            "addressRegion": "Tamil Nadu",
+            "addressCountry": "IN"
+          },
+          "areaServed": {
+            "@type": "State",
+            "name": "Tamil Nadu"
+          }
+        },
+        "serviceType": "Taxi Service",
+        "offers": {
+          "@type": "Offer",
+          "availability": "https://schema.org/InStock",
+          "priceCurrency": "INR",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "priceCurrency": "INR"
+          }
+        },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": service.title,
+          "itemListElement": service.features.map((feature, idx) => ({
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": feature
+            }
+          }))
+        }
+      }
+    }))
+  }), []);
+
   return (
+    <>
+      <Helmet>
+        <script type="application/ld+json">
+          {JSON.stringify(servicesSchema)}
+        </script>
+      </Helmet>
     <section
       id="services"
       className="relative z-0 bg-background py-16 md:py-24 scroll-mt-[calc(var(--header-h,80px)+16px)]"
@@ -242,6 +305,7 @@ const Services = () => {
         </div>
       </div>
     </section>
+    </>
   );
 };
 

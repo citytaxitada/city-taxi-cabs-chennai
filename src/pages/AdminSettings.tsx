@@ -1,15 +1,73 @@
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowLeft, Settings } from 'lucide-react';
+import { ArrowLeft, Settings, FileText, Download, Send, Loader2, CheckCircle2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import PricingRulesManager from '@/components/admin/pricing/PricingRulesManager';
 import SeasonalPricingManager from '@/components/admin/pricing/SeasonalPricingManager';
 import SurchargesManager from '@/components/admin/pricing/SurchargesManager';
 import { ReportScheduler } from '@/components/admin/ReportScheduler';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { supabase } from '@/integrations/supabase/client';
+import { toast } from 'sonner';
 
 export default function AdminSettings() {
   const navigate = useNavigate();
+  const [generatingSitemap, setGeneratingSitemap] = useState(false);
+  const [submittingIndexNow, setSubmittingIndexNow] = useState(false);
+  const [sitemapData, setSitemapData] = useState<{ xml: string; urlCount: number } | null>(null);
+
+  const handleGenerateSitemap = async () => {
+    setGeneratingSitemap(true);
+    try {
+      const { data, error } = await supabase.functions.invoke('generate-sitemap');
+      if (error) throw error;
+      setSitemapData({ xml: data.sitemap, urlCount: data.urlCount });
+      toast.success(`Sitemap generated with ${data.urlCount} URLs`);
+    } catch (error: any) {
+      console.error('Sitemap generation error:', error);
+      toast.error(error.message || 'Failed to generate sitemap');
+    } finally {
+      setGeneratingSitemap(false);
+    }
+  };
+
+  const handleDownloadSitemap = () => {
+    if (!sitemapData?.xml) {
+      toast.error('Generate sitemap first');
+      return;
+    }
+    const blob = new Blob([sitemapData.xml], { type: 'application/xml' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'sitemap.xml';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast.success('Sitemap downloaded');
+  };
+
+  const handleSubmitIndexNow = async () => {
+    setSubmittingIndexNow(true);
+    try {
+      const { data, error } = await supabase.functions.invoke('submit-indexnow', {
+        body: { submitAll: true }
+      });
+      if (error) throw error;
+      if (data.success) {
+        toast.success(`${data.urlsSubmitted} URLs submitted to IndexNow`);
+      } else {
+        toast.error(data.message || 'IndexNow submission failed');
+      }
+    } catch (error: any) {
+      console.error('IndexNow error:', error);
+      toast.error(error.message || 'Failed to submit to IndexNow');
+    } finally {
+      setSubmittingIndexNow(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -73,7 +131,69 @@ export default function AdminSettings() {
             </Card>
           </TabsContent>
 
-          <TabsContent value="system">
+          <TabsContent value="system" className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <FileText className="h-5 w-5" />
+                  SEO Tools
+                </CardTitle>
+                <CardDescription>
+                  Sitemap generation and search engine notifications
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="space-y-4">
+                  <div className="flex flex-wrap gap-3">
+                    <Button onClick={handleGenerateSitemap} disabled={generatingSitemap}>
+                      {generatingSitemap ? (
+                        <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                      ) : (
+                        <FileText className="h-4 w-4 mr-2" />
+                      )}
+                      Generate Sitemap
+                    </Button>
+                    <Button 
+                      onClick={handleDownloadSitemap} 
+                      variant="outline"
+                      disabled={!sitemapData}
+                    >
+                      <Download className="h-4 w-4 mr-2" />
+                      Download sitemap.xml
+                    </Button>
+                  </div>
+                  
+                  {sitemapData && (
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                      <CheckCircle2 className="h-4 w-4 text-green-500" />
+                      Sitemap ready with {sitemapData.urlCount} URLs
+                    </div>
+                  )}
+                </div>
+
+                <div className="border-t pt-4">
+                  <h4 className="font-medium mb-3">Search Engine Notifications</h4>
+                  <div className="flex flex-wrap gap-3">
+                    <Button 
+                      onClick={handleSubmitIndexNow} 
+                      variant="secondary"
+                      disabled={submittingIndexNow}
+                    >
+                      {submittingIndexNow ? (
+                        <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                      ) : (
+                        <Send className="h-4 w-4 mr-2" />
+                      )}
+                      Submit All URLs to IndexNow
+                    </Button>
+                  </div>
+                  <p className="text-xs text-muted-foreground mt-2">
+                    Notifies Bing, Yandex, and other search engines about new/updated pages for faster indexing.
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+
             <Card>
               <CardHeader>
                 <CardTitle>System Configuration</CardTitle>

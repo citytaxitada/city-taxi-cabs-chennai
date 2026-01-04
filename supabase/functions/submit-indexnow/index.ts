@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -8,8 +9,8 @@ const corsHeaders = {
 const INDEXNOW_KEY = "dd6a039fe78d4a1e9ac833c53719014a";
 const HOST = "cabschennai.in";
 
-// All website URLs to submit
-const SITE_URLS = [
+// Static website URLs
+const STATIC_URLS = [
   "/",
   "/services",
   "/routes",
@@ -34,7 +35,10 @@ const SITE_URLS = [
   "/sitemap",
   "/airport-transfers",
   "/tamil-nadu",
-  // Chennai localities
+];
+
+// Chennai localities
+const CHENNAI_LOCALITIES = [
   "/chennai/anna-nagar",
   "/chennai/t-nagar",
   "/chennai/adyar",
@@ -58,10 +62,50 @@ serve(async (req) => {
   }
 
   try {
-    console.log("Starting IndexNow submission...");
+    const body = await req.json().catch(() => ({}));
+    const { urls, submitAll } = body;
 
-    // Build full URLs
-    const urlList = SITE_URLS.map((path) => `https://${HOST}${path}`);
+    console.log("Starting IndexNow submission...", { urls, submitAll });
+
+    let urlList: string[] = [];
+
+    if (urls && Array.isArray(urls) && urls.length > 0) {
+      // Submit specific URLs provided
+      urlList = urls.map((url: string) => 
+        url.startsWith('http') ? url : `https://${HOST}${url}`
+      );
+    } else if (submitAll) {
+      // Fetch all TN locations from database and combine with static URLs
+      const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
+      const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+      const supabase = createClient(supabaseUrl, supabaseKey);
+
+      const { data: tnLocations, error } = await supabase
+        .from("tn_locations")
+        .select("slug")
+        .eq("is_active", true);
+
+      if (error) {
+        console.error("Error fetching TN locations:", error);
+        throw error;
+      }
+
+      const tnUrls = (tnLocations || []).map(
+        (loc: { slug: string }) => `https://${HOST}/tamil-nadu/${loc.slug}`
+      );
+
+      urlList = [
+        ...STATIC_URLS.map((path) => `https://${HOST}${path}`),
+        ...CHENNAI_LOCALITIES.map((path) => `https://${HOST}${path}`),
+        ...tnUrls,
+      ];
+    } else {
+      // Default to static URLs only
+      urlList = [
+        ...STATIC_URLS.map((path) => `https://${HOST}${path}`),
+        ...CHENNAI_LOCALITIES.map((path) => `https://${HOST}${path}`),
+      ];
+    }
 
     // IndexNow API payload
     const payload = {
