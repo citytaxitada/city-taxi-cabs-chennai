@@ -126,6 +126,18 @@ export function LocationsManager() {
         toast.success('Location added successfully');
       }
 
+      // Submit to IndexNow for faster indexing
+      const newUrl = `https://cabschennai.in/tamil-nadu/${slug}`;
+      try {
+        await supabase.functions.invoke('submit-indexnow', {
+          body: { urls: [newUrl] }
+        });
+        toast.success('Submitted to search engines');
+      } catch (indexError) {
+        console.error('IndexNow submission failed:', indexError);
+        // Don't fail the whole operation if IndexNow fails
+      }
+
       setIsAddDialogOpen(false);
       setEditingLocation(null);
       resetForm();
