@@ -2,12 +2,20 @@ import { lazy, Suspense } from "react";
 import { Helmet } from "react-helmet";
 import Header from "@/components/Header";
 import { Link } from "react-router-dom";
-import { ChevronRight, Home, Car, Phone } from "lucide-react";
+import { Home, Car, Phone } from "lucide-react";
 import SocialShare from "@/components/SocialShare";
 import TimestampBadge from "@/components/TimestampBadge";
 import SEOHead from "@/components/SEOHead";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
 
 const Services = lazy(() => import("@/components/Services"));
 const Footer = lazy(() => import("@/components/Footer"));
@@ -217,20 +225,24 @@ const ServicesPage = () => {
         </section>
 
         {/* Breadcrumb Navigation */}
-        <nav className="container px-4 py-4 bg-muted/30" aria-label="Breadcrumb">
-          <ol className="flex items-center gap-2 text-sm text-muted-foreground">
-            <li>
-              <Link to="/" className="flex items-center gap-1 hover:text-primary transition-colors">
-                <Home className="h-4 w-4" />
-                Home
-              </Link>
-            </li>
-            <ChevronRight className="h-4 w-4" />
-            <li>
-              <span className="text-foreground font-medium">Services</span>
-            </li>
-          </ol>
-        </nav>
+        <div className="container px-4 py-4 bg-muted/30">
+          <Breadcrumb>
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbLink asChild>
+                  <Link to="/" className="flex items-center gap-1">
+                    <Home className="h-4 w-4" />
+                    Home
+                  </Link>
+                </BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbPage>Services</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+        </div>
 
         {/* Social Share */}
         <div className="container px-4 py-4">
