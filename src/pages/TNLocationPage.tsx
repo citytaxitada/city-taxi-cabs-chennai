@@ -524,12 +524,8 @@ const TNLocationPage = () => {
         <meta name="twitter:description" content={pageDescription} />
         
         {/* Geo tags */}
-        {location.latitude && location.longitude && (
-          <>
-            <meta name="geo.position" content={`${location.latitude};${location.longitude}`} />
-            <meta name="ICBM" content={`${location.latitude}, ${location.longitude}`} />
-          </>
-        )}
+        {location.latitude && location.longitude && <meta name="geo.position" content={`${location.latitude};${location.longitude}`} />}
+        {location.latitude && location.longitude && <meta name="ICBM" content={`${location.latitude}, ${location.longitude}`} />}
         <meta name="geo.region" content="IN-TN" />
         <meta name="geo.placename" content={locationName} />
         
