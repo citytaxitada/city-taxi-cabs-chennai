@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { Mic, X, Loader2, Pause, Play } from "lucide-react";
+import { Mic, X, Loader2, Pause, Play, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
@@ -464,18 +464,46 @@ const VoiceAssistant = () => {
               )}
             </div>
 
-            {/* Quick Prompts - Shuffled topics */}
-            <div className="mt-4 flex flex-wrap gap-2 justify-center">
-              {displayTopics.map((topic, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => handleVoiceQuery(topic.query)}
-                  className="text-xs px-3 py-2 min-h-[44px] bg-gradient-to-r from-[#4285F4]/10 to-[#EA4335]/10 hover:from-[#4285F4]/20 hover:to-[#EA4335]/20 rounded-full text-muted-foreground transition-colors border border-primary/10"
-                  aria-label={`Ask about ${topic.label}`}
-                >
-                  {topic.label}
-                </button>
-              ))}
+            {/* Quick Prompts - Scrollable topics with arrows */}
+            <div className="mt-4 relative">
+              <button
+                onClick={() => {
+                  const container = document.getElementById('voice-topics-scroll');
+                  if (container) container.scrollBy({ left: -120, behavior: 'smooth' });
+                }}
+                className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-7 h-7 flex items-center justify-center bg-background/90 border border-border rounded-full shadow-md hover:bg-muted transition-colors"
+                aria-label="Scroll left"
+              >
+                <ChevronLeft className="w-4 h-4 text-muted-foreground" />
+              </button>
+              
+              <div 
+                id="voice-topics-scroll"
+                className="flex gap-2 overflow-x-auto scrollbar-hide px-8 py-1"
+                style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+              >
+                {displayTopics.map((topic, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => handleVoiceQuery(topic.query)}
+                    className="text-xs px-3 py-2 min-h-[44px] whitespace-nowrap bg-gradient-to-r from-[#4285F4]/10 to-[#EA4335]/10 hover:from-[#4285F4]/20 hover:to-[#EA4335]/20 rounded-full text-muted-foreground transition-colors border border-primary/10 flex-shrink-0"
+                    aria-label={`Ask about ${topic.label}`}
+                  >
+                    {topic.label}
+                  </button>
+                ))}
+              </div>
+              
+              <button
+                onClick={() => {
+                  const container = document.getElementById('voice-topics-scroll');
+                  if (container) container.scrollBy({ left: 120, behavior: 'smooth' });
+                }}
+                className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-7 h-7 flex items-center justify-center bg-background/90 border border-border rounded-full shadow-md hover:bg-muted transition-colors"
+                aria-label="Scroll right"
+              >
+                <ChevronRight className="w-4 h-4 text-muted-foreground" />
+              </button>
             </div>
           </CardContent>
         </Card>
