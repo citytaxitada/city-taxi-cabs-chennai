@@ -469,10 +469,42 @@ const TNLocationPage = () => {
         <meta name="keywords" content={topKeywords.join(', ')} />
         <link rel="canonical" href={canonicalUrl} />
         
-        {/* Hreflang for global audience */}
+        {/* Comprehensive hreflang tags for global airport travelers */}
+        {/* Primary India audience */}
         <link rel="alternate" hrefLang="en-IN" href={canonicalUrl} />
-        <link rel="alternate" hrefLang="en" href={canonicalUrl} />
+        
+        {/* Major English-speaking countries with significant NRI population */}
+        <link rel="alternate" hrefLang="en-US" href={canonicalUrl} />
+        <link rel="alternate" hrefLang="en-GB" href={canonicalUrl} />
+        <link rel="alternate" hrefLang="en-AU" href={canonicalUrl} />
+        <link rel="alternate" hrefLang="en-CA" href={canonicalUrl} />
+        
+        {/* Gulf countries - major NRI destinations */}
+        <link rel="alternate" hrefLang="en-AE" href={canonicalUrl} />
+        <link rel="alternate" hrefLang="en-SG" href={canonicalUrl} />
+        <link rel="alternate" hrefLang="en-MY" href={canonicalUrl} />
+        <link rel="alternate" hrefLang="en-QA" href={canonicalUrl} />
+        <link rel="alternate" hrefLang="en-KW" href={canonicalUrl} />
+        <link rel="alternate" hrefLang="en-BH" href={canonicalUrl} />
+        <link rel="alternate" hrefLang="en-OM" href={canonicalUrl} />
+        <link rel="alternate" hrefLang="en-SA" href={canonicalUrl} />
+        
+        {/* European countries with NRI travelers */}
+        <link rel="alternate" hrefLang="en-DE" href={canonicalUrl} />
+        <link rel="alternate" hrefLang="en-FR" href={canonicalUrl} />
+        <link rel="alternate" hrefLang="en-NL" href={canonicalUrl} />
+        
+        {/* Tamil language for native speakers */}
         <link rel="alternate" hrefLang="ta" href={canonicalUrl} />
+        <link rel="alternate" hrefLang="ta-IN" href={canonicalUrl} />
+        <link rel="alternate" hrefLang="ta-SG" href={canonicalUrl} />
+        <link rel="alternate" hrefLang="ta-MY" href={canonicalUrl} />
+        <link rel="alternate" hrefLang="ta-LK" href={canonicalUrl} />
+        
+        {/* Generic English fallback */}
+        <link rel="alternate" hrefLang="en" href={canonicalUrl} />
+        
+        {/* Default fallback for unmatched languages */}
         <link rel="alternate" hrefLang="x-default" href={canonicalUrl} />
         
         {/* Google Discovery/Card compatible */}
