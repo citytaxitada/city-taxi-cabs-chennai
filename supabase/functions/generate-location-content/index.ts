@@ -10,17 +10,19 @@ const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 
-// Normalized content type taxonomy
+// Normalized content type taxonomy - expanded for E-E-A-T
 const VALID_CONTENT_TYPES = [
-  'airport', 'railway', 'bus_stand', 'attraction', 'temple', 
+  'airport', 'railway', 'bus_stand', 'junction', 'attraction', 'temple', 
   'industrial', 'hospital', 'educational', 'hotel', 'food', 
-  'connectivity', 'historical', 'beach', 'hill_station'
+  'connectivity', 'historical', 'beach', 'hill_station',
+  'government', 'court', 'school', 'university'
 ];
 
 // Map common AI-generated types to our taxonomy
 const CONTENT_TYPE_ALIASES: Record<string, string> = {
   'railway_station': 'railway',
   'train_station': 'railway',
+  'railway_junction': 'junction',
   'bus_station': 'bus_stand',
   'bus_terminal': 'bus_stand',
   'tourist_attraction': 'attraction',
@@ -31,21 +33,29 @@ const CONTENT_TYPE_ALIASES: Record<string, string> = {
   'sipcot': 'industrial',
   'factory': 'industrial',
   'college': 'educational',
-  'school': 'educational',
-  'university': 'educational',
   'restaurant': 'food',
   'cuisine': 'food',
   'dining': 'food',
+  'local_specialty': 'food',
   'accommodation': 'hotel',
   'resort': 'hotel',
   'lodging': 'hotel',
   'transport': 'connectivity',
+  'nearby_town': 'connectivity',
+  'nearby_city': 'connectivity',
   'heritage': 'historical',
   'monument': 'historical',
   'museum': 'historical',
   'nature': 'attraction',
   'park': 'attraction',
   'waterfall': 'attraction',
+  'govt_office': 'government',
+  'district_collectorate': 'government',
+  'municipality': 'government',
+  'panchayat': 'government',
+  'district_court': 'court',
+  'high_court': 'court',
+  'judiciary': 'court',
 };
 
 function normalizeContentType(type: string): string {
@@ -59,7 +69,6 @@ function parseDistance(value: any): number | null {
   if (value === null || value === undefined) return null;
   if (typeof value === 'number') return isNaN(value) ? null : value;
   if (typeof value === 'string') {
-    // Extract number from strings like "120 km", "~100", "approximately 50"
     const match = value.match(/[\d.]+/);
     if (match) {
       const num = parseFloat(match[0]);
@@ -86,7 +95,7 @@ function validateContentItem(item: any, index: number): { valid: boolean; data?:
       name,
       description: item.description?.toString().trim() || null,
       distance_km: parseDistance(item.distance_km),
-      cab_fare_estimate: item.cab_fare_estimate?.toString().trim() || null,
+      cab_fare_estimate: null, // No pricing - removed per business requirement
       is_featured: Boolean(item.is_featured),
     }
   };
@@ -133,7 +142,6 @@ serve(async (req) => {
     const locationName = cityTown || taluk || district;
     const fullLocation = [cityTown, taluk, district].filter(Boolean).join(', ');
     
-    // Log if custom prompt is being used
     if (customPrompt) {
       console.log(`Using custom prompt (${promptMode} mode) for ${locationName}:`, customPrompt.substring(0, 100));
     }
@@ -142,42 +150,67 @@ serve(async (req) => {
     let userPrompt = '';
 
     if (generateType === 'content') {
-      systemPrompt = `You are a local travel and cab service expert for Tamil Nadu, India. Generate SEO-optimized content for cab service location pages. Your responses must be in valid JSON format only - no markdown, no code blocks.`;
+      systemPrompt = `You are a local travel and SEO expert for Tamil Nadu, India. Generate E-E-A-T optimized content for cab service location pages targeting international travelers arriving at Chennai Airport. Your responses must be in valid JSON format only - no markdown, no code blocks.`;
       
-      userPrompt = `Generate comprehensive location content for "${locationName}" in ${fullLocation}, Tamil Nadu for a cab booking website (City Cabs Chennai).
+      userPrompt = `Generate comprehensive E-E-A-T focused location content for "${locationName}" in ${fullLocation} for City Cabs Chennai - targeting international travelers booking outstation cabs from Chennai Airport.
 
 Return a JSON array of content items. Each item should have:
-- content_type: One of "airport", "railway", "bus_stand", "attraction", "temple", "industrial", "hospital", "educational", "hotel", "food", "connectivity", "historical", "beach", "hill_station"
+- content_type: One of "airport", "railway", "junction", "bus_stand", "attraction", "temple", "industrial", "hospital", "educational", "school", "university", "hotel", "food", "connectivity", "historical", "beach", "hill_station", "government", "court"
 - name: The actual name of the place/landmark (REQUIRED)
-- description: 2-3 sentences about the place and why travelers visit
-- distance_km: Distance from Chennai as a NUMBER only (e.g., 120, not "120 km")
-- cab_fare_estimate: Estimated one-way cab fare from Chennai (e.g., "₹2,500 - ₹3,000")
+- description: 2-3 SEO-rich sentences with relevant keywords. Focus on WHY travelers visit and LOCAL significance.
+- distance_km: Distance from Chennai as a NUMBER only (e.g., 120)
 - is_featured: true for major landmarks, false for others
 
-Include 8-15 relevant items covering transportation hubs, temples, industrial zones, hospitals, educational institutions, hotels, and natural attractions.
+IMPORTANT - Generate content in these E-E-A-T focused categories:
+1. Tourist Attractions & Landmarks (with pilgrimage/heritage tags)
+2. Temples & Religious Sites (mention festivals, timings)
+3. Educational Institutions (major schools, colleges, universities)
+4. Government Offices (District Collectorate, Municipality, Taluk Office)
+5. Courts & Legal (District Court if applicable)
+6. Railway Junctions & Bus Terminals
+7. Connectivity (nearby major towns/cities with distances)
+8. Local Specialties & Culture (famous food, crafts, festivals)
+9. Industrial Zones (IT parks, SIPCOT, SEZs if applicable)
+10. Hospitals & Healthcare facilities
+
+DO NOT include any cab fare estimates or pricing information.
+Generate 12-18 relevant items covering diverse categories for comprehensive SEO coverage.
 
 Return ONLY the JSON array, no markdown code blocks, no other text.`;
     } else if (generateType === 'faqs') {
-      systemPrompt = `You are a customer service expert for a cab company in Tamil Nadu, India. Generate helpful FAQs for location-specific pages. Your responses must be in valid JSON format only - no markdown, no code blocks.`;
+      systemPrompt = `You are a customer service expert for City Cabs Chennai, specializing in outstation one-way cab bookings for international travelers arriving at Chennai MAA Airport. Generate helpful FAQs. Your responses must be in valid JSON format only - no markdown, no code blocks.`;
       
-      userPrompt = `Generate 8-10 frequently asked questions for "${locationName}" in ${fullLocation}, Tamil Nadu for a cab booking website (City Cabs Chennai).
+      userPrompt = `Generate 8-10 FAQs for "${locationName}" in ${fullLocation} targeting INTERNATIONAL TRAVELERS booking outstation one-way cabs from Chennai Airport (MAA).
 
 Return a JSON array of FAQ items. Each item should have:
-- question: A natural, commonly asked question about cab services to/from this location (REQUIRED)
+- question: A natural, commonly asked question about booking cabs to this location (REQUIRED)
 - answer: A helpful, detailed answer (2-4 sentences) with specific information (REQUIRED)
 
-Include questions about distance, travel time, fare estimates, booking process, pickup points, local attractions, and best time to travel.
+IMPORTANT - FAQs must focus on OUTSTATION ONE-WAY CAB BOOKING:
+1. How to book one-way cab from Chennai Airport to ${locationName}?
+2. What is the distance and travel time from Chennai Airport to ${locationName}?
+3. Where will the driver meet me at Chennai Airport?
+4. What if my international flight is delayed?
+5. Can I book a cab for someone arriving from abroad?
+6. What payment options are available for international travelers?
+7. Is there any waiting charge at Chennai Airport?
+8. What vehicle types are available for outstation travel?
+9. Can I make multiple stops during the journey?
+10. What is the cancellation policy for airport pickups?
+
+Keep answers focused on booking process, NOT on pricing (direct to booking form for quotes).
+Mention WhatsApp booking: +91 8428297982
 
 Return ONLY the JSON array, no markdown code blocks, no other text.`;
     } else if (generateType === 'seo') {
-      systemPrompt = `You are an SEO expert specializing in local cab service websites in India. Generate optimized meta content. Your responses must be in valid JSON format only - no markdown, no code blocks.`;
+      systemPrompt = `You are an SEO expert specializing in local cab service websites in India, targeting international travelers. Generate optimized meta content. Your responses must be in valid JSON format only - no markdown, no code blocks.`;
       
-      userPrompt = `Generate SEO metadata for "${locationName}" in ${fullLocation}, Tamil Nadu for a cab booking website (City Cabs Chennai).
+      userPrompt = `Generate SEO metadata for "${locationName}" in ${fullLocation} for City Cabs Chennai - targeting international travelers booking outstation cabs from Chennai Airport.
 
 Return a JSON object with:
-- meta_title: SEO title under 60 chars including location and "Cab Service" or "Taxi Booking"
-- meta_description: 150-160 chars meta description with call-to-action and keywords
-- hero_description: 2-3 sentence hero section description highlighting cab services and key destinations
+- meta_title: SEO title under 60 chars. Format: "Chennai Airport to ${locationName} Cab | One-Way Taxi"
+- meta_description: 150-160 chars focusing on international travelers, airport pickup, one-way outstation cab booking. Include call-to-action.
+- hero_description: 2-3 sentences for hero section. Focus on: Chennai Airport pickup, flight tracking, meet & greet, one-way outstation service. For international travelers arriving in India.
 
 Return ONLY the JSON object, no markdown code blocks, no other text.`;
     } else {
@@ -195,7 +228,6 @@ Return ONLY the JSON object, no markdown code blocks, no other text.`;
       if (promptMode === 'replace') {
         userPrompt = customPrompt;
       } else {
-        // Append mode (default)
         userPrompt = `${userPrompt}\n\nAdditional instructions: ${customPrompt}`;
       }
     }
@@ -266,13 +298,11 @@ Return ONLY the JSON object, no markdown code blocks, no other text.`;
     // Parse the JSON from the response
     let parsedContent;
     try {
-      // Remove markdown code blocks if present
       let cleanedText = generatedText
         .replace(/```json\s*/gi, '')
         .replace(/```\s*/gi, '')
         .trim();
       
-      // Try to find JSON array or object
       const arrayMatch = cleanedText.match(/\[[\s\S]*\]/);
       const objectMatch = cleanedText.match(/\{[\s\S]*\}/);
       
@@ -307,7 +337,6 @@ Return ONLY the JSON object, no markdown code blocks, no other text.`;
         });
       }
 
-      // Delete existing content if replaceExisting is true
       if (replaceExisting) {
         const { error: deleteError } = await supabase
           .from('tn_location_content')
@@ -376,7 +405,6 @@ Return ONLY the JSON object, no markdown code blocks, no other text.`;
         });
       }
 
-      // Delete existing FAQs if replaceExisting is true
       if (replaceExisting) {
         const { error: deleteError } = await supabase
           .from('tn_location_faqs')

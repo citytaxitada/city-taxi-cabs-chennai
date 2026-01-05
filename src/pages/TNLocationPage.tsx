@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet";
 import { useParams, Link, Navigate, useNavigate } from "react-router-dom";
-import { MapPin, Phone, Clock, Car, ChevronRight, Navigation, Train, Bus, Building2, Landmark, GraduationCap, Factory, Utensils, Mountain, Info, ArrowLeft, Hospital, Hotel, Waves, TreePine } from "lucide-react";
+import { MapPin, Phone, Clock, Car, ChevronRight, Navigation, Train, Bus, Building2, Landmark, GraduationCap, Factory, Utensils, Mountain, Info, ArrowLeft, Hospital, Hotel, Waves, TreePine, Plane, Scale, Building, School } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import TimestampBadge from "@/components/TimestampBadge";
@@ -59,46 +59,75 @@ interface LocationFAQ {
   answer: string;
 }
 
+// Districts/towns with LOCAL service availability
+const LOCAL_SERVICE_TN_DISTRICTS = ['chennai', 'kanchipuram', 'thiruvallur', 'chengalpattu'];
+const LOCAL_SERVICE_AP_TOWNS = ['sri city', 'tada', 'varadaiahpalem', 'sri kalahasthi', 'sathyavedu', 'sullurupeta'];
+
+// Helper to check if location has local services
+const hasLocalService = (location: TNLocation): boolean => {
+  const district = location.district.toLowerCase();
+  const cityTown = (location.city_town || '').toLowerCase();
+  const taluk = (location.taluk || '').toLowerCase();
+  
+  // Check TN districts with local service
+  if (LOCAL_SERVICE_TN_DISTRICTS.includes(district)) return true;
+  
+  // Check AP towns with local service
+  if (LOCAL_SERVICE_AP_TOWNS.some(town => 
+    cityTown.includes(town) || taluk.includes(town) || district.includes(town)
+  )) return true;
+  
+  return false;
+};
+
 const contentTypeIcons: Record<string, React.ReactNode> = {
-  airport: <Navigation className="w-5 h-5" />,
+  airport: <Plane className="w-5 h-5" />,
   railway: <Train className="w-5 h-5" />,
   bus_stand: <Bus className="w-5 h-5" />,
+  junction: <Train className="w-5 h-5" />,
   temple: <Landmark className="w-5 h-5" />,
   historical: <Building2 className="w-5 h-5" />,
-  school: <GraduationCap className="w-5 h-5" />,
+  school: <School className="w-5 h-5" />,
   college: <GraduationCap className="w-5 h-5" />,
+  university: <GraduationCap className="w-5 h-5" />,
   educational: <GraduationCap className="w-5 h-5" />,
   industrial: <Factory className="w-5 h-5" />,
   food: <Utensils className="w-5 h-5" />,
   attraction: <Mountain className="w-5 h-5" />,
-  connectivity: <MapPin className="w-5 h-5" />,
+  connectivity: <Navigation className="w-5 h-5" />,
   culture: <Info className="w-5 h-5" />,
   festival: <Info className="w-5 h-5" />,
   hospital: <Hospital className="w-5 h-5" />,
   hotel: <Hotel className="w-5 h-5" />,
   beach: <Waves className="w-5 h-5" />,
   hill_station: <TreePine className="w-5 h-5" />,
+  government: <Building className="w-5 h-5" />,
+  court: <Scale className="w-5 h-5" />,
 };
 
 const contentTypeLabels: Record<string, string> = {
   airport: "Airports",
   railway: "Railway Stations",
   bus_stand: "Bus Stands",
+  junction: "Railway Junctions",
   temple: "Temples & Religious Sites",
   historical: "Historical Places",
   school: "Schools",
-  college: "Colleges & Universities",
+  college: "Colleges",
+  university: "Universities",
   educational: "Educational Institutions",
   industrial: "Industrial Zones",
-  food: "Local Food & Restaurants",
+  food: "Local Food & Specialties",
   attraction: "Tourist Attractions",
-  connectivity: "Connectivity & Transport",
+  connectivity: "Connectivity & Nearby Towns",
   culture: "Culture & Lifestyle",
   festival: "Festivals & Events",
   hospital: "Hospitals & Healthcare",
   hotel: "Hotels & Accommodations",
   beach: "Beaches",
   hill_station: "Hill Stations",
+  government: "Government Offices",
+  court: "Courts & Legal",
 };
 
 const regionLabels: Record<string, string> = {
@@ -592,22 +621,49 @@ const TNLocationPage = () => {
                       {location.industrial_zone}
                     </Badge>
                   )}
+                  {/* Service Type Badge */}
+                  {hasLocalService(location) ? (
+                    <Badge className="bg-green-500/20 text-green-700 dark:text-green-300 border-green-500/30">
+                      Local + Outstation
+                    </Badge>
+                  ) : (
+                    <Badge className="bg-blue-500/20 text-blue-700 dark:text-blue-300 border-blue-500/30">
+                      Outstation Only
+                    </Badge>
+                  )}
                 </div>
 
                 <h1 className="text-3xl md:text-4xl font-bold mb-4">
-                  Outstation Cab Service from Chennai to{' '}
-                  <span className="text-primary">{locationName}</span>
+                  {hasLocalService(location) 
+                    ? `Cab Service in ${locationName} - Local & Outstation`
+                    : `Outstation Cab from Chennai Airport to ${locationName}`
+                  }
                 </h1>
                 
                 <p className="text-lg text-muted-foreground mb-6">
                   {location.hero_description || 
-                    `Book reliable outstation cab service from Chennai Airport to ${locationName}. One way drops, round trips, airport transfers with transparent pricing. Professional drivers, 24/7 availability.`}
+                    (hasLocalService(location)
+                      ? `Book reliable cab service in ${locationName}. Local packages, outstation drops, airport transfers from Chennai MAA. Professional drivers, 24/7 availability.`
+                      : `Arriving at Chennai Airport? Book your one-way outstation cab to ${locationName}. Door-to-door service, flight tracking, transparent pricing. Perfect for international travelers.`
+                    )
+                  }
                 </p>
+
+                {/* Service info for international travelers */}
+                {!hasLocalService(location) && (
+                  <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 mb-6">
+                    <p className="text-sm font-medium text-primary mb-1">🛫 For International Travelers</p>
+                    <p className="text-sm text-muted-foreground">
+                      We track your flight arrival at Chennai MAA Airport. Meet & greet service at arrivals. 
+                      Multi-language drivers available. Pay by UPI, Card, or Cash.
+                    </p>
+                  </div>
+                )}
 
                 <div className="flex flex-wrap gap-3">
                   <Button size="lg" onClick={scrollToBooking}>
                     <Car className="w-4 h-4 mr-2" />
-                    Book Cab to {locationName}
+                    Get Quote for {locationName}
                   </Button>
                   <a href="tel:+918428297982">
                     <Button size="lg" variant="outline">
@@ -678,33 +734,27 @@ const TNLocationPage = () => {
                               )}
                             </h3>
                             {item.description && (
-                              <p className="text-sm text-muted-foreground mt-1 line-clamp-2">
+                              <p className="text-sm text-muted-foreground mt-1 line-clamp-3">
                                 {item.description}
                               </p>
                             )}
                             {item.distance_km && (
                               <p className="text-sm mt-2">
-                                <span className="text-muted-foreground">Distance:</span>{' '}
+                                <span className="text-muted-foreground">From Chennai:</span>{' '}
                                 <span className="font-medium">{item.distance_km} km</span>
                               </p>
                             )}
                           </div>
-                          {item.cab_fare_estimate && (
-                            <div className="text-right flex-shrink-0">
-                              <p className="text-lg font-bold text-primary">{item.cab_fare_estimate}</p>
-                              <p className="text-xs text-muted-foreground">Est. fare</p>
-                            </div>
-                          )}
                         </div>
                         <Button 
-                          variant="outline" 
+                          variant="default" 
                           size="sm" 
                           className="w-full mt-3"
                           onClick={() => {
-                            navigate(`/?pickup=Chennai&drop=${encodeURIComponent(item.name)}#booking`);
+                            navigate(`/?pickup=Chennai Airport&drop=${encodeURIComponent(item.name)}#booking`);
                           }}
                         >
-                          Book Cab to {item.name}
+                          Get Quote
                           <ChevronRight className="w-4 h-4 ml-1" />
                         </Button>
                       </CardContent>

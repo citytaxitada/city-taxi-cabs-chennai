@@ -34,42 +34,36 @@ declare global {
   }
 }
 
-// Categorized topics for context-aware smart suggestions
+// Categorized topics for context-aware smart suggestions - International traveler focused
 const TOPIC_CATEGORIES = {
   popular: [
-    { label: "Airport rate", query: "What are airport pickup rates?" },
-    { label: "Tariff details", query: "What are your tariff rates?" },
+    { label: "Airport pickup", query: "How do I book a cab from Chennai Airport?" },
+    { label: "One-way drop", query: "I need a one-way cab from Chennai Airport" },
+    { label: "WhatsApp booking", query: "How can I book via WhatsApp?" },
     { label: "Contact number", query: "What is your contact number?" },
-    { label: "Book now", query: "How can I book a cab?" },
+  ],
+  international: [
+    { label: "Arriving India", query: "I'm arriving at Chennai Airport, how do I book a cab?" },
+    { label: "Flight delay", query: "What if my international flight is delayed?" },
+    { label: "Meet & greet", query: "Where will the driver meet me at Chennai Airport?" },
+    { label: "Payment options", query: "Can I pay with international credit card?" },
+    { label: "Book for family", query: "Can I book a cab for someone arriving from abroad?" },
   ],
   routes: [
-    { label: "Pondicherry cab", query: "Book a cab to Pondicherry" },
-    { label: "Tirupati trip", query: "Book a cab to Tirupati" },
-    { label: "Sri City fare", query: "What is the fare to Sri City?" },
-    { label: "Krea University", query: "How much for a cab to Krea University from Chennai Airport?" },
-    { label: "Sri City RT", query: "What is the round trip fare to Sri City?" },
-    { label: "Bangalore cab", query: "Book a cab to Bangalore" },
-    { label: "Ooty trip", query: "Book a cab to Ooty" },
-    { label: "Kodaikanal cab", query: "What is the fare to Kodaikanal?" },
-    { label: "Madurai fare", query: "How much for Chennai to Madurai cab?" },
-    { label: "Hill station", query: "Which hill stations can I visit from Chennai?" },
-    { label: "Vellore trip", query: "Book a cab to Vellore" },
-    { label: "Rameswaram", query: "Book a cab to Rameswaram" },
-    { label: "Mahabalipuram", query: "What is the fare to Mahabalipuram?" },
-    { label: "Kanchipuram", query: "Book a cab to Kanchipuram" },
-  ],
-  pricing: [
-    { label: "Sedan rates", query: "What are sedan cab rates?" },
-    { label: "SUV rates", query: "What are SUV cab rates?" },
-    { label: "Crysta rates", query: "What are Crysta cab rates?" },
-    { label: "Round trip", query: "What are round trip rates?" },
-    { label: "Half day", query: "What is half day package price?" },
-    { label: "Full day", query: "What is full day package price?" },
+    { label: "Airport to Tirupati", query: "Book cab from Chennai Airport to Tirupati" },
+    { label: "Airport to Pondicherry", query: "One-way cab from Chennai Airport to Pondicherry" },
+    { label: "Airport to Bangalore", query: "Cab from Chennai Airport to Bangalore" },
+    { label: "Airport to Ooty", query: "How to book cab from Chennai Airport to Ooty?" },
+    { label: "Airport to Madurai", query: "Chennai Airport to Madurai one-way cab" },
+    { label: "Airport to Vellore", query: "Cab from Chennai Airport to Vellore" },
+    { label: "Airport to Kodaikanal", query: "Book cab from Chennai Airport to Kodaikanal" },
+    { label: "Airport to Sri City", query: "Cab from Chennai Airport to Sri City" },
   ],
   booking: [
-    { label: "Cancel booking", query: "What is your cancellation policy?" },
-    { label: "Payment methods", query: "What payment methods do you accept?" },
-    { label: "Refund policy", query: "What is your refund policy?" },
+    { label: "Cancellation", query: "What is your cancellation policy for airport pickups?" },
+    { label: "Vehicle types", query: "What vehicle types are available for outstation?" },
+    { label: "Waiting charge", query: "Is there waiting charge at Chennai Airport?" },
+    { label: "Get quote", query: "How do I get a quote for my trip?" },
   ],
 };
 
