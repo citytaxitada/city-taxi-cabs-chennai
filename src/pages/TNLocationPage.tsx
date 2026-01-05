@@ -119,12 +119,20 @@ const TNLocationPage = () => {
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
 
+  // Check for duplicate URL pattern (e.g., /kanchipuram/kanchipuram)
+  // If taluk equals district (normalized), redirect to district-only URL
+  const isDuplicateUrl = taluk && !city && 
+    district?.toLowerCase().replace(/\s+/g, '-') === taluk?.toLowerCase().replace(/\s+/g, '-');
+
   // Build slug from params
   const slug = city 
     ? `${district}/${taluk}/${city}` 
     : taluk 
       ? `${district}/${taluk}` 
       : district || '';
+  
+  // Canonical URL - for duplicate patterns, point to district-only
+  const canonicalSlug = isDuplicateUrl ? district : slug;
 
   useEffect(() => {
     const fetchLocation = async () => {
@@ -176,6 +184,11 @@ const TNLocationPage = () => {
     fetchLocation();
   }, [slug]);
 
+  // Redirect duplicate URLs to canonical district URL
+  if (isDuplicateUrl) {
+    return <Navigate to={`/tamil-nadu/${district}`} replace />;
+  }
+
   if (notFound) {
     return <Navigate to="/tamil-nadu" replace />;
   }
@@ -222,7 +235,7 @@ const TNLocationPage = () => {
   const pageDescription = location.meta_description ||
     `Book reliable cab service from Chennai Airport to ${locationName}. One way outstation taxi, round trip cabs, airport transfers. Online booking, transparent pricing. Call +91 8428297982.`;
 
-  const canonicalUrl = `https://cabschennai.in/tamil-nadu/${location.slug}`;
+  const canonicalUrl = `https://cabschennai.in/tamil-nadu/${canonicalSlug || location.slug}`;
 
   // Group content by type
   const contentByType = content.reduce((acc, item) => {
