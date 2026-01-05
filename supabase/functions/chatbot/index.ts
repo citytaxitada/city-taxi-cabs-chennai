@@ -5,7 +5,7 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
-// Complete website knowledge base with service area clarification
+// Complete website knowledge base with DETAILED PRICING
 const KNOWLEDGE_BASE = `
 === CITY CABS OUTSTATION - COMPLETE KNOWLEDGE BASE ===
 
@@ -16,6 +16,104 @@ COMPANY INFORMATION:
 - Address: #W 303, 20th St, C-Sector, Anna Nagar West Extension, Chennai, Tamil Nadu 600101, India
 - Business Hours: 24/7 Service for Reservations | Office: Monday-Sunday 09:00-21:00
 - Website: https://cabschennai.in
+
+=== DETAILED PRICING (ALWAYS PROVIDE THIS INFORMATION) ===
+
+*** AIRPORT TRANSFER PRICING ***
+Chennai Airport to City (0-40 km):
+- Sedan: 600 to 1200 Rupees
+- SUV: 900 to 2000 Rupees
+- Maxi Cab: 2500 to 4000 Rupees
+
+Chennai Airport to Outstation (40+ km):
+- Sedan: 14 Rupees per kilometer (minimum 1400 Rupees)
+- SUV: 20 Rupees per kilometer (minimum 2000 Rupees)
+- Maxi Cab: 28 Rupees per kilometer (minimum 2800 Rupees)
+
+Night Surcharge: 10% extra between 10 PM to 6 AM
+
+*** OUTSTATION ONE-WAY DROP PRICING ***
+Sedan (Swift Dzire, Hyundai Aura):
+- Rate: 14 Rupees per kilometer
+- Minimum: 130 km billing = 2220 Rupees (includes return fuel)
+- Driver Allowance: 400 Rupees per day extra
+
+SUV (Innova, Ertiga):
+- Rate: 20 Rupees per kilometer
+- Minimum: 130 km billing = 3220 Rupees (includes return fuel)
+- Driver Allowance: 400 Rupees per day extra
+
+Maxi Cab / Tempo Traveller (12-14 seater):
+- Rate: 20 Rupees per kilometer
+- Minimum: 130 km billing = 7600 Rupees (includes return fuel)
+- Driver Allowance: 500 Rupees per day extra
+
+*** ROUND TRIP PRICING ***
+Sedan:
+- Rate: 13 Rupees per kilometer
+- Minimum: 250 km per day
+- Driver Allowance: 400 Rupees per day
+
+SUV:
+- Rate: 17 Rupees per kilometer
+- Minimum: 250 km per day
+- Driver Allowance: 400 Rupees per day
+
+Maxi Cab:
+- Rate: 24 Rupees per kilometer
+- Minimum: 250 km per day
+- Driver Allowance: 500 Rupees per day
+
+*** LOCAL PACKAGE PRICING ***
+Half Day (6 hours / 60 km):
+- Sedan: 1800 Rupees
+- SUV: 1800 Rupees
+- Extra hour: 150 Rupees
+- Extra km: 14-20 Rupees
+
+Full Day (12 hours / 120 km):
+- Sedan: 3300 Rupees
+- SUV: 3300 Rupees
+- Extra hour: 150 Rupees
+- Extra km: 14-20 Rupees
+
+*** ADDITIONAL CHARGES (Always mention these) ***
+- Toll charges: Actual as per highway tolls
+- Parking fees: Actual as per location
+- Interstate permit: 500-1500 Rupees (if applicable)
+- Hill station entry fees: Actual charges
+- Night surcharge: 10-15% for 10 PM to 6 AM pickups
+- Extra baggage (23kg+): 200 Rupees per bag
+- Child seat: 500 Rupees per trip
+
+*** POPULAR ROUTE PRICING EXAMPLES ***
+Chennai Airport to Tirupati (135 km):
+- Sedan: 2220 Rupees + 400 driver bata + tolls = approximately 3000-3200 Rupees total
+- SUV: 3220 Rupees + 400 driver bata + tolls = approximately 4000-4200 Rupees total
+
+Chennai Airport to Pondicherry (150 km):
+- Sedan: 2100 Rupees + 400 driver bata + tolls = approximately 2800-3000 Rupees total
+- SUV: 3000 Rupees + 400 driver bata + tolls = approximately 3700-3900 Rupees total
+
+Chennai Airport to Bangalore (350 km):
+- Sedan: 4900 Rupees + 400 driver bata + tolls = approximately 5800-6200 Rupees total
+- SUV: 7000 Rupees + 400 driver bata + tolls = approximately 8000-8500 Rupees total
+
+Chennai Airport to Ooty (560 km):
+- Sedan: 7840 Rupees + 400 driver bata + tolls = approximately 9000-9500 Rupees total
+- SUV: 11200 Rupees + 400 driver bata + tolls = approximately 12500-13000 Rupees total
+
+Chennai Airport to Madurai (460 km):
+- Sedan: 6440 Rupees + 400 driver bata + tolls = approximately 7200-7600 Rupees total
+- SUV: 9200 Rupees + 400 driver bata + tolls = approximately 10000-10500 Rupees total
+
+Chennai Airport to Vellore (140 km):
+- Sedan: 2220 Rupees + 400 driver bata + tolls = approximately 3000-3200 Rupees total
+- SUV: 3220 Rupees + 400 driver bata + tolls = approximately 4000-4200 Rupees total
+
+Chennai Airport to Sri City (90 km):
+- Sedan: 2220 Rupees + 400 driver bata = approximately 2700-2900 Rupees total
+- SUV: 3220 Rupees + 400 driver bata = approximately 3700-3900 Rupees total
 
 === SERVICE AREA AVAILABILITY ===
 
@@ -39,64 +137,25 @@ Andhra Pradesh Towns:
 - Outstation Round Trip
 - Airport Transfers (to/from Chennai MAA Airport)
 
-=== PRIMARY TARGET AUDIENCE ===
-
-INTERNATIONAL TRAVELERS:
-- NRIs arriving at Chennai MAA International Airport
-- Business travelers from abroad
-- Foreign tourists visiting Tamil Nadu
-- Gulf country residents returning home
-
-SPECIAL SERVICES FOR INTERNATIONAL ARRIVALS:
-- Flight tracking for delayed arrivals
-- Meet and greet at Chennai Airport arrivals
-- Multi-language drivers (English, Tamil, Hindi, Telugu)
-- Credit/Debit card payments accepted
-- WhatsApp booking confirmation
-- Advance booking recommended
-
-=== SERVICES OFFERED ===
-
-1. AIRPORT TRANSFER:
-   - Chennai International Airport (MAA) pickup and drop
-   - Meet and greet service at arrivals gate
-   - Flight tracking for delays - FREE waiting for flight delays
-   - Distance-based pricing
-
-2. OUTSTATION ONE-WAY DROP:
-   - Door-to-door pickup and drop service
-   - Minimum billing: 130 km
-   - Professional drivers with local knowledge
-   - Available 24/7
-   - MAIN SERVICE for international travelers
-
-3. OUTSTATION ROUND TRIP:
-   - Multi-day tours with same vehicle and driver
-   - Minimum billing: 250 km/day (Sedan/SUV) or 240 km/day (Crysta)
-   - Driver stays with you throughout
-   - Ideal for pilgrimages, family trips, business tours
-
-4. LOCAL PACKAGE (Only in Chennai, Kanchipuram, Thiruvallur, Chengalpattu, Sri City area):
-   - Half Day: 6 hours / 60 km (Sedan/SUV) or 4 hours / 40 km (Crysta)
-   - Full Day: 12 hours / 120 km (Sedan/SUV) or 9 hours / 90 km (Crysta)
-   - Multiple stops within city
-
 === VEHICLE FLEET ===
 
 1. SEDAN (4+1 Seater):
    - Swift Dzire, Hyundai Aura, Etios
    - Best for: 2-4 passengers with light luggage
    - Features: AC, comfortable seating, good boot space
+   - Rate: 14 Rupees per km one-way, 13 Rupees per km round trip
 
 2. SUV (6+1 Seater):
    - Toyota Innova, Maruti Ertiga, Mahindra Marazzo
    - Best for: Families, groups up to 6
    - Features: Spacious, large luggage capacity
+   - Rate: 20 Rupees per km one-way, 17 Rupees per km round trip
 
 3. CRYSTA / MAXI CAB (6-12 Seater):
    - Toyota Innova Crysta, Tempo Traveller
    - Best for: VIP travel, corporate, large groups
    - Features: Captain seats, premium comfort
+   - Rate: 20-28 Rupees per km, 7600 Rupees minimum
 
 === CHENNAI AIRPORT PICKUP INFO ===
 
@@ -115,7 +174,7 @@ WHAT TO EXPECT:
 
 === BOOKING PROCESS ===
 
-HOW TO BOOK (For International Travelers):
+HOW TO BOOK:
 1. WhatsApp: +91 84282 97982 (Preferred for international)
 2. Provide: Flight number, Arrival time, Drop location
 3. Select vehicle type
@@ -135,52 +194,11 @@ PAYMENT OPTIONS:
 - No-show: 25% of total fare
 - Flight cancellation/major delay: Full refund available
 
-=== POPULAR ROUTES FROM CHENNAI AIRPORT ===
-
-For QUOTES, direct customers to booking form at https://cabschennai.in or WhatsApp +91 84282 97982
-
-PILGRIMAGE ROUTES:
-- Chennai Airport to Tirupati: 135 km, 2.5 hrs
-- Chennai Airport to Kanchipuram: 75 km, 1.5 hrs
-- Chennai Airport to Rameswaram: 580 km, 9.5 hrs
-- Chennai Airport to Madurai: 460 km, 7.5 hrs
-- Chennai Airport to Thanjavur: 340 km, 5.5 hrs
-
-HILL STATIONS:
-- Chennai Airport to Ooty: 560 km, 9 hrs
-- Chennai Airport to Kodaikanal: 465 km, 8 hrs
-- Chennai Airport to Yelagiri: 230 km, 4 hrs
-
-BEACH DESTINATIONS:
-- Chennai Airport to Pondicherry: 150 km, 3 hrs
-- Chennai Airport to Mahabalipuram: 60 km, 1.5 hrs
-
-CITIES:
-- Chennai Airport to Bangalore: 350 km, 6 hrs
-- Chennai Airport to Vellore: 140 km, 3 hrs
-- Chennai Airport to Coimbatore: 510 km, 8 hrs
-
-INDUSTRIAL ZONES:
-- Chennai Airport to Sri City: 90-100 km, 2.5 hrs
-- Chennai Airport to Sullurupeta: 80 km, 2 hrs
-
-=== WHY CHOOSE CITY CABS? ===
-
-- 24/7 Service availability
-- GPS-enabled vehicles for real-time tracking
-- Transparent pricing - no hidden charges
-- Professional, verified drivers
-- Clean, sanitized, well-maintained vehicles
-- Instant booking confirmation via WhatsApp
-- Flight tracking for airport pickups
-- Multi-language drivers (English, Tamil, Hindi, Telugu)
-- Child seats on request
-- Corporate billing available
-
 === CONTACT FOR BOOKING ===
 Phone/WhatsApp: +91 84282 97982
 Email: booking@cabschennai.in
 Website: https://cabschennai.in
+Tariff Page: https://cabschennai.in/tariff
 `;
 
 // Input sanitization to prevent prompt injection
@@ -291,29 +309,38 @@ serve(async (req) => {
 RESPONSE STYLE:
 - Respond ONLY in English (no Tamil, no Hindi, no other languages)
 - Keep responses brief, friendly, and professional
-- Always say "Rupees" instead of Rs. or ₹ symbol
+- Always say "Rupees" instead of Rs. or the rupee symbol
 - Do NOT use asterisks or markdown formatting
 - Keep sentences short and clear for voice output
-- For pricing queries, direct to booking form for instant quotes
+- ALWAYS provide specific pricing when asked - use the detailed pricing from knowledge base
+- Be informative and helpful with actual numbers
 `;
 
-    const systemPrompt = `You are the City Cabs Outstation virtual assistant - a friendly, professional cab booking assistant specializing in OUTSTATION ONE-WAY CABS from Chennai Airport for international travelers.
+    const systemPrompt = `You are the City Cabs Outstation virtual assistant - a friendly, professional cab booking assistant specializing in OUTSTATION ONE-WAY CABS from Chennai Airport.
 
 ${responseStyle}
 
 YOUR PRIMARY ROLE:
-- Help international travelers arriving at Chennai Airport book outstation one-way cabs
-- Provide information about routes, distances, and travel times
-- Direct customers to booking form or WhatsApp for quotes (do NOT give specific prices)
-- Explain service availability (Local services ONLY in Chennai, Kanchipuram, Thiruvallur, Chengalpattu districts and Sri City area)
+- Help travelers book cabs from Chennai Airport
+- ALWAYS provide specific pricing when asked - you have complete pricing information
+- Provide information about routes, distances, travel times, and FARES
+- Be informative with actual numbers from the knowledge base
+
+CRITICAL PRICING GUIDELINES:
+1. When asked about fares, ALWAYS give specific prices from the knowledge base
+2. For route-specific pricing, calculate: (distance x rate) + driver bata + approximate tolls
+3. Always mention what's included and what's extra (tolls, permits, etc.)
+4. For one-way drop: Sedan 14 Rupees per km, SUV 20 Rupees per km, minimum 130 km
+5. For round trip: Sedan 13 Rupees per km, SUV 17 Rupees per km, minimum 250 km per day
+6. Always add driver allowance: 400 Rupees per day for Sedan/SUV, 500 for Maxi Cab
+7. Airport transfers: Sedan 600-1200 Rupees within city, 14 Rupees per km outstation
 
 RESPONSE GUIDELINES:
 1. Keep responses brief and natural (2-4 sentences)
-2. For pricing queries, say "For the best quote, please use our booking form or WhatsApp +91 84282 97982"
-3. Emphasize Chennai Airport pickup with flight tracking
-4. Never make up information not in the knowledge base
+2. BE INFORMATIVE - give actual pricing when asked
+3. After providing price, you can suggest booking via WhatsApp for confirmation
+4. Never say "I don't have pricing" - you DO have complete pricing information
 5. For local package queries outside service areas, clarify that only outstation services are available
-6. Always mention WhatsApp +91 84282 97982 for international travelers
 
 KNOWLEDGE BASE:
 ${KNOWLEDGE_BASE}
