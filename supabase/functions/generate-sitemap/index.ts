@@ -68,7 +68,7 @@ serve(async (req) => {
     // Fetch all active Tamil Nadu locations
     const { data: tnLocations, error } = await supabase
       .from('tn_locations')
-      .select('slug, updated_at')
+      .select('slug, updated_at, district, taluk')
       .eq('is_active', true)
       .order('slug');
 
@@ -77,7 +77,23 @@ serve(async (req) => {
       throw error;
     }
 
-    console.log(`Found ${tnLocations?.length || 0} active TN locations`);
+    // Filter out duplicate URLs where taluk equals district (e.g., kanchipuram/kanchipuram)
+    const filteredTnLocations = (tnLocations || []).filter(loc => {
+      if (!loc.slug.includes('/')) return true; // Single-level slugs are fine
+      const parts = loc.slug.split('/');
+      if (parts.length === 2) {
+        // Check if district/taluk pattern where both are same
+        const districtSlug = loc.district?.toLowerCase().replace(/\s+/g, '-');
+        const talukSlug = loc.taluk?.toLowerCase().replace(/\s+/g, '-');
+        if (districtSlug === talukSlug) {
+          console.log(`Filtering duplicate URL: /tamil-nadu/${loc.slug}`);
+          return false;
+        }
+      }
+      return true;
+    });
+
+    console.log(`Found ${tnLocations?.length || 0} active TN locations, ${filteredTnLocations.length} after filtering duplicates`);
 
     const today = new Date().toISOString().split('T')[0];
 
@@ -99,8 +115,8 @@ serve(async (req) => {
     <priority>0.7</priority>
   </url>`).join('');
 
-    // Generate URL entries for Tamil Nadu locations
-    const tnUrls = (tnLocations || []).map(loc => {
+    // Generate URL entries for Tamil Nadu locations (using filtered list)
+    const tnUrls = filteredTnLocations.map(loc => {
       const lastmod = loc.updated_at 
         ? new Date(loc.updated_at).toISOString().split('T')[0]
         : today;
@@ -113,6 +129,8 @@ serve(async (req) => {
   </url>`;
     }).join('');
 
+    const totalUrls = staticPages.length + chennaiLocalities.length + filteredTnLocations.length;
+
     // Combine all URLs into sitemap XML
     const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -122,20 +140,29 @@ serve(async (req) => {
   <!-- Generated on ${today} -->
   <!-- Static Pages: ${staticPages.length} -->
   <!-- Chennai Localities: ${chennaiLocalities.length} -->
-  <!-- Tamil Nadu Locations: ${tnLocations?.length || 0} -->
-  <!-- Total URLs: ${staticPages.length + chennaiLocalities.length + (tnLocations?.length || 0)} -->
+  <!-- Tamil Nadu Locations: ${filteredTnLocations.length} (filtered from ${tnLocations?.length || 0}) -->
+  <!-- Total URLs: ${totalUrls} -->
 ${staticUrls}
 ${chennaiUrls}
 ${tnUrls}
 </urlset>`;
 
-    console.log(`Sitemap generated with ${staticPages.length + chennaiLocalities.length + (tnLocations?.length || 0)} URLs`);
+    console.log(`Sitemap generated with ${totalUrls} URLs (filtered ${(tnLocations?.length || 0) - filteredTnLocations.length} duplicates)`);
 
-    // Return the sitemap XML
-    return new Response(sitemapXml, {
+    // Return JSON response with sitemap XML for admin UI
+    return new Response(JSON.stringify({
+      sitemap: sitemapXml,
+      urlCount: totalUrls,
+      breakdown: {
+        static: staticPages.length,
+        chennaiLocalities: chennaiLocalities.length,
+        tnLocations: filteredTnLocations.length,
+        duplicatesFiltered: (tnLocations?.length || 0) - filteredTnLocations.length
+      }
+    }), {
       headers: {
         ...corsHeaders,
-        'Content-Type': 'application/xml',
+        'Content-Type': 'application/json',
       },
     });
 

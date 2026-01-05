@@ -82,7 +82,7 @@ serve(async (req) => {
 
       const { data: tnLocations, error } = await supabase
         .from("tn_locations")
-        .select("slug")
+        .select("slug, district, taluk")
         .eq("is_active", true);
 
       if (error) {
@@ -90,7 +90,21 @@ serve(async (req) => {
         throw error;
       }
 
-      const tnUrls = (tnLocations || []).map(
+      // Filter out duplicate URLs where taluk equals district
+      const filteredTnLocations = (tnLocations || []).filter(
+        (loc: { slug: string; district: string; taluk: string | null }) => {
+          if (!loc.slug.includes('/')) return true;
+          const parts = loc.slug.split('/');
+          if (parts.length === 2 && loc.district && loc.taluk) {
+            const districtSlug = loc.district.toLowerCase().replace(/\s+/g, '-');
+            const talukSlug = loc.taluk.toLowerCase().replace(/\s+/g, '-');
+            if (districtSlug === talukSlug) return false;
+          }
+          return true;
+        }
+      );
+
+      const tnUrls = filteredTnLocations.map(
         (loc: { slug: string }) => `https://${HOST}/tamil-nadu/${loc.slug}`
       );
 
