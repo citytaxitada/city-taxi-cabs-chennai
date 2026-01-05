@@ -34,51 +34,50 @@ declare global {
   }
 }
 
-// Categorized topics for context-aware smart suggestions - International traveler focused
-const TOPIC_CATEGORIES = {
-  popular: [
-    { label: "Airport pickup", query: "How do I book a cab from Chennai Airport?" },
-    { label: "One-way drop", query: "I need a one-way cab from Chennai Airport" },
-    { label: "WhatsApp booking", query: "How can I book via WhatsApp?" },
-    { label: "Contact number", query: "What is your contact number?" },
-  ],
-  international: [
-    { label: "Arriving India", query: "I'm arriving at Chennai Airport, how do I book a cab?" },
-    { label: "Flight delay", query: "What if my international flight is delayed?" },
-    { label: "Meet & greet", query: "Where will the driver meet me at Chennai Airport?" },
-    { label: "Payment options", query: "Can I pay with international credit card?" },
-    { label: "Book for family", query: "Can I book a cab for someone arriving from abroad?" },
-  ],
-  routes: [
-    { label: "Airport to Tirupati", query: "Book cab from Chennai Airport to Tirupati" },
-    { label: "Airport to Pondicherry", query: "One-way cab from Chennai Airport to Pondicherry" },
-    { label: "Airport to Bangalore", query: "Cab from Chennai Airport to Bangalore" },
-    { label: "Airport to Ooty", query: "How to book cab from Chennai Airport to Ooty?" },
-    { label: "Airport to Madurai", query: "Chennai Airport to Madurai one-way cab" },
-    { label: "Airport to Vellore", query: "Cab from Chennai Airport to Vellore" },
-    { label: "Airport to Kodaikanal", query: "Book cab from Chennai Airport to Kodaikanal" },
-    { label: "Airport to Sri City", query: "Cab from Chennai Airport to Sri City" },
-  ],
-  booking: [
-    { label: "Cancellation", query: "What is your cancellation policy for airport pickups?" },
-    { label: "Vehicle types", query: "What vehicle types are available for outstation?" },
-    { label: "Waiting charge", query: "Is there waiting charge at Chennai Airport?" },
-    { label: "Get quote", query: "How do I get a quote for my trip?" },
-  ],
-};
+// Always-visible topics (FAQ, Tariff, Airport Cabs) - these appear on every refresh
+const PERSISTENT_TOPICS = [
+  { label: "FAQ", query: "What are frequently asked questions about City Cabs?" },
+  { label: "Tariff", query: "What are your cab tariff rates?" },
+  { label: "Airport Cabs", query: "How do I book airport pickup from Chennai Airport?" },
+];
 
-// Smart topic selection - picks one from each category for variety
+// Rotating topics that shuffle on each refresh
+const ROTATING_TOPICS = [
+  { label: "Cab Booking", query: "How do I book a cab with City Cabs?" },
+  { label: "One Way Cab Service", query: "Tell me about one-way cab service from Chennai" },
+  { label: "Pondicherry", query: "Book one-way cab from Chennai to Pondicherry" },
+  { label: "Tirupati", query: "Book cab from Chennai Airport to Tirupati" },
+  { label: "Bangalore", query: "One-way cab from Chennai to Bangalore" },
+  { label: "Ooty", query: "How to book cab from Chennai Airport to Ooty?" },
+  { label: "Madurai", query: "Chennai Airport to Madurai one-way cab" },
+  { label: "Vellore", query: "Cab from Chennai Airport to Vellore" },
+  { label: "WhatsApp Booking", query: "How can I book via WhatsApp?" },
+  { label: "Contact Number", query: "What is your contact number?" },
+  { label: "Flight Delay", query: "What if my flight is delayed?" },
+  { label: "Payment Options", query: "Can I pay with international credit card?" },
+  { label: "Cancellation", query: "What is your cancellation policy?" },
+  { label: "Vehicle Types", query: "What vehicle types are available?" },
+  { label: "Kodaikanal", query: "Book cab from Chennai Airport to Kodaikanal" },
+  { label: "Sri City", query: "Cab from Chennai Airport to Sri City" },
+  { label: "Round Trip", query: "Tell me about round trip cab service" },
+  { label: "Corporate Booking", query: "Do you provide corporate cab services?" },
+];
+
+// Smart topic selection - always includes persistent topics + shuffled rotating ones
 const getSmartTopics = () => {
-  const topics: { label: string; query: string }[] = [];
-  Object.values(TOPIC_CATEGORIES).forEach(category => {
-    const shuffled = [...category].sort(() => Math.random() - 0.5);
-    topics.push(shuffled[0]);
-  });
-  return topics;
+  // Shuffle persistent topics for variety in their order
+  const shuffledPersistent = [...PERSISTENT_TOPICS].sort(() => Math.random() - 0.5);
+  
+  // Shuffle and pick 2-3 rotating topics
+  const shuffledRotating = [...ROTATING_TOPICS].sort(() => Math.random() - 0.5);
+  const selectedRotating = shuffledRotating.slice(0, 3);
+  
+  // Combine and shuffle final list (persistent always included, but position varies)
+  return [...shuffledPersistent, ...selectedRotating].sort(() => Math.random() - 0.5);
 };
 
 // All topics flattened for backward compatibility
-const ALL_TOPICS = Object.values(TOPIC_CATEGORIES).flat();
+const ALL_TOPICS = [...PERSISTENT_TOPICS, ...ROTATING_TOPICS];
 
 const VoiceAssistant = () => {
   const { activeAssistant, openVoiceAssistant, closeAll } = useAssistantState();
