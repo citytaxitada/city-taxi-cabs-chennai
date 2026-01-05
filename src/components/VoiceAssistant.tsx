@@ -1,5 +1,5 @@
-import { useState, useRef, useEffect } from "react";
-import { Mic, X, Loader2, Pause, Play, ChevronLeft, ChevronRight } from "lucide-react";
+import { useState, useRef, useEffect, useCallback } from "react";
+import { Mic, X, Loader2, Pause, Play, ChevronLeft, ChevronRight, Sparkles, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
@@ -34,50 +34,107 @@ declare global {
   }
 }
 
-// Always-visible topics (FAQ, Tariff, Airport Cabs) - these appear on every refresh
-const PERSISTENT_TOPICS = [
-  { label: "FAQ", query: "What are frequently asked questions about City Cabs?" },
-  { label: "Tariff", query: "What are your cab tariff rates?" },
-  { label: "Airport Cabs", query: "How do I book airport pickup from Chennai Airport?" },
+interface Topic {
+  label: string;
+  query: string;
+  category: 'faq' | 'tariff' | 'routes' | 'services' | 'general';
+}
+
+// FAQ Topics synced from main FAQ component
+const FAQ_TOPICS: Topic[] = [
+  { label: "Book Outstation Cab", query: "How do I book an outstation cab from Chennai?", category: 'faq' },
+  { label: "Chennai to Bangalore Fare", query: "What is the one-way cab fare from Chennai to Bangalore?", category: 'faq' },
+  { label: "Airport Pickup", query: "Do you provide airport pickup services in Chennai?", category: 'faq' },
+  { label: "Driver Verification", query: "Are your drivers experienced and verified for outstation trips?", category: 'faq' },
+  { label: "Cancellation Policy", query: "What is your cancellation policy for cab bookings?", category: 'faq' },
+  { label: "Multiple Stops", query: "Can I make multiple stops during an outstation trip?", category: 'faq' },
+  { label: "Vehicle Types", query: "What types of vehicles are available for booking?", category: 'faq' },
+  { label: "Fare Calculation", query: "How is the cab fare calculated for outstation trips?", category: 'faq' },
+  { label: "Payment Methods", query: "What payment methods do you accept for cab bookings?", category: 'faq' },
+  { label: "Tirupati Darshan", query: "Do you provide cabs for Tirupati darshan from Chennai?", category: 'faq' },
+  { label: "Minimum Kilometer", query: "Is there a minimum kilometer charge for one-way drop trips?", category: 'faq' },
+  { label: "Multi-day Booking", query: "Can I book a cab for multiple days or outstation tour packages?", category: 'faq' },
+  { label: "Chennai to Pondicherry", query: "How much does a cab from Chennai to Pondicherry cost?", category: 'faq' },
+  { label: "Best Cab Service", query: "What is the best cab service in Chennai for outstation travel?", category: 'faq' },
+  { label: "Corporate Travel", query: "Do you offer cab service for corporate travel and events?", category: 'faq' },
+  { label: "Night Booking Safety", query: "Is it safe to book a cab late at night from Chennai?", category: 'faq' },
+  { label: "Wedding Cars", query: "Can I book a cab for wedding or special occasions?", category: 'faq' },
+  { label: "Child Seats", query: "Do you provide child seats or infant carriers in cabs?", category: 'faq' },
+  { label: "Flight Delay", query: "What if my flight is delayed for airport pickup?", category: 'faq' },
+  { label: "Modify Booking", query: "Can I change my booking date or destination after confirmation?", category: 'faq' },
 ];
 
-// Rotating topics that shuffle on each refresh
-const ROTATING_TOPICS = [
-  { label: "Cab Booking", query: "How do I book a cab with City Cabs?" },
-  { label: "One Way Cab Service", query: "Tell me about one-way cab service from Chennai" },
-  { label: "Pondicherry", query: "Book one-way cab from Chennai to Pondicherry" },
-  { label: "Tirupati", query: "Book cab from Chennai Airport to Tirupati" },
-  { label: "Bangalore", query: "One-way cab from Chennai to Bangalore" },
-  { label: "Ooty", query: "How to book cab from Chennai Airport to Ooty?" },
-  { label: "Madurai", query: "Chennai Airport to Madurai one-way cab" },
-  { label: "Vellore", query: "Cab from Chennai Airport to Vellore" },
-  { label: "WhatsApp Booking", query: "How can I book via WhatsApp?" },
-  { label: "Contact Number", query: "What is your contact number?" },
-  { label: "Flight Delay", query: "What if my flight is delayed?" },
-  { label: "Payment Options", query: "Can I pay with international credit card?" },
-  { label: "Cancellation", query: "What is your cancellation policy?" },
-  { label: "Vehicle Types", query: "What vehicle types are available?" },
-  { label: "Kodaikanal", query: "Book cab from Chennai Airport to Kodaikanal" },
-  { label: "Sri City", query: "Cab from Chennai Airport to Sri City" },
-  { label: "Round Trip", query: "Tell me about round trip cab service" },
-  { label: "Corporate Booking", query: "Do you provide corporate cab services?" },
+// Tariff Topics synced from Tariff page
+const TARIFF_TOPICS: Topic[] = [
+  { label: "Outstation Per KM Rate", query: "What is the per kilometer rate for outstation one-way drop from Chennai? Outstation one-way drop rates are Sedan 14 rupees per kilometer with minimum 130 kilometers equals 2220 rupees. SUV 20 rupees per kilometer minimum 130 kilometers equals 3220 rupees. Maxi Cab 20 rupees per kilometer minimum 130 kilometers equals 7600 rupees. Driver allowance 400 to 500 rupees per day is extra.", category: 'tariff' },
+  { label: "Airport to City Cost", query: "How much does a cab from Chennai Airport to city cost? Chennai Airport to city center costs 600 to 1200 rupees for Sedan within 0 to 40 kilometer range and 900 to 2000 rupees for SUV. Night surcharge of 10 percent applies between 10 PM to 6 AM.", category: 'tariff' },
+  { label: "Local Package", query: "What is included in the Local Chennai package? Half Day package includes 6 hours and 60 kilometers at 1800 rupees for Sedan or SUV. Full Day includes 12 hours and 120 kilometers at 3300 rupees. Extra hours cost 150 rupees per hour. Extra kilometers cost 14 to 20 rupees per kilometer.", category: 'tariff' },
+  { label: "Toll Charges", query: "Are toll charges included in the cab fare? No, toll charges, parking fees, interstate permit charges of 500 to 1500 rupees, and hill station entry fees are additional and charged as per actuals during the journey.", category: 'tariff' },
+  { label: "Driver Allowance", query: "What is the driver bata allowance for outstation trips? Driver allowance is 400 rupees per day for Sedan and SUV, and 500 rupees per day for Maxi Cab. For single day trips exceeding 500 kilometers, a flat 600 rupees applies. This covers driver's food and night stay.", category: 'tariff' },
+  { label: "Minimum Fare", query: "What is the minimum fare for an outstation one-way trip? Minimum billing is Sedan 2220 rupees for 130 kilometers, SUV 3220 rupees for 130 kilometers, Maxi Cab 7600 rupees for 130 kilometers. This covers return fuel costs.", category: 'tariff' },
+  { label: "Night Surcharge", query: "Is night surcharge applicable and how much? Yes, 10 to 15 percent night surcharge applies for pickups between 10 PM to 6 AM. This is displayed upfront during booking.", category: 'tariff' },
+  { label: "Tempo Traveller", query: "Do you provide Tempo Traveller or Maxi Cab for groups? Yes! 12 seater and 14 seater Tempo Travellers available for groups, weddings, and corporate events. Rates are 20 rupees per kilometer one-way with 7600 rupees base for 130 kilometer minimum.", category: 'tariff' },
 ];
 
-// Smart topic selection - always includes persistent topics + shuffled rotating ones
-const getSmartTopics = () => {
-  // Shuffle persistent topics for variety in their order
-  const shuffledPersistent = [...PERSISTENT_TOPICS].sort(() => Math.random() - 0.5);
-  
-  // Shuffle and pick 2-3 rotating topics
-  const shuffledRotating = [...ROTATING_TOPICS].sort(() => Math.random() - 0.5);
-  const selectedRotating = shuffledRotating.slice(0, 3);
-  
-  // Combine and shuffle final list (persistent always included, but position varies)
-  return [...shuffledPersistent, ...selectedRotating].sort(() => Math.random() - 0.5);
+// Quick Pricing Summary for voice
+const PRICING_SUMMARY: Topic = {
+  label: "Quick Pricing",
+  query: "Tell me about your pricing. Airport Transfer starts from 600 rupees minimum. Outstation One-Way is 14 rupees per kilometer. Round Trip is 13 rupees per kilometer. Local Half Day is 1800 rupees. For more details, visit our tariff page at cabschennai.in/tariff",
+  category: 'tariff'
 };
 
-// All topics flattened for backward compatibility
-const ALL_TOPICS = [...PERSISTENT_TOPICS, ...ROTATING_TOPICS];
+// Route & Destination Topics
+const ROUTE_TOPICS: Topic[] = [
+  { label: "Pondicherry", query: "Book one-way cab from Chennai to Pondicherry. Distance is 150 kilometers taking approximately 3 hours.", category: 'routes' },
+  { label: "Tirupati", query: "Book cab from Chennai Airport to Tirupati. Distance is 135 kilometers taking approximately 2.5 hours.", category: 'routes' },
+  { label: "Bangalore", query: "One-way cab from Chennai to Bangalore. Distance is 350 kilometers taking approximately 6 hours.", category: 'routes' },
+  { label: "Ooty", query: "How to book cab from Chennai Airport to Ooty? Distance is 560 kilometers taking approximately 10 hours.", category: 'routes' },
+  { label: "Madurai", query: "Chennai Airport to Madurai one-way cab. Distance is 460 kilometers taking approximately 8 hours.", category: 'routes' },
+  { label: "Vellore", query: "Cab from Chennai Airport to Vellore. Distance is 140 kilometers taking approximately 3 hours.", category: 'routes' },
+  { label: "Kodaikanal", query: "Book cab from Chennai Airport to Kodaikanal. Distance is 470 kilometers taking approximately 9 hours.", category: 'routes' },
+  { label: "Sri City", query: "Cab from Chennai Airport to Sri City. Distance is 90 to 100 kilometers taking approximately 2 hours.", category: 'routes' },
+  { label: "Coimbatore", query: "Chennai to Coimbatore cab. Distance is 510 kilometers taking approximately 9 hours.", category: 'routes' },
+  { label: "Trichy", query: "Chennai to Trichy cab service. Distance is 330 kilometers taking approximately 6 hours.", category: 'routes' },
+  { label: "Rameswaram", query: "Chennai to Rameswaram pilgrimage cab. Distance is 580 kilometers taking approximately 10 hours.", category: 'routes' },
+  { label: "Mahabalipuram", query: "Chennai to Mahabalipuram day trip. Distance is 60 kilometers taking approximately 1.5 hours.", category: 'routes' },
+  { label: "Kanchipuram", query: "Chennai to Kanchipuram temple tour. Distance is 75 kilometers taking approximately 2 hours.", category: 'routes' },
+  { label: "Nellore", query: "Chennai to Nellore cab service. Distance is 180 kilometers taking approximately 3.5 hours.", category: 'routes' },
+  { label: "Salem", query: "Chennai to Salem cab service. Distance is 340 kilometers taking approximately 6 hours.", category: 'routes' },
+  { label: "Yercaud", query: "Chennai to Yercaud hill station cab. Distance is 360 kilometers taking approximately 6.5 hours.", category: 'routes' },
+];
+
+// Service Topics
+const SERVICE_TOPICS: Topic[] = [
+  { label: "Airport Cabs", query: "Tell me about airport transfer services. We provide 24/7 Chennai Airport pickup and drop. Drivers track your flight in real-time. Meet and greet at terminal. Prices start from 600 rupees.", category: 'services' },
+  { label: "One Way Drop", query: "Tell me about one-way cab service from Chennai. Pay only for one-way travel with no return charges. Sedan at 14 rupees per kilometer. SUV at 20 rupees per kilometer.", category: 'services' },
+  { label: "Round Trip", query: "Tell me about round trip cab service. Book for multi-day tours with flexible itinerary. Sedan at 13 rupees per kilometer. SUV at 17 rupees per kilometer. Minimum 250 kilometers per day.", category: 'services' },
+  { label: "Local Packages", query: "Tell me about local Chennai cab packages. Half Day package is 6 hours and 60 kilometers at 1800 rupees. Full Day is 12 hours and 120 kilometers at 3300 rupees.", category: 'services' },
+  { label: "Tempo Traveller", query: "Tell me about Tempo Traveller and Maxi Cab services. 12 to 14 seater vehicles for group travel, weddings, and corporate events. Rate is 20 rupees per kilometer.", category: 'services' },
+];
+
+// General Topics
+const GENERAL_TOPICS: Topic[] = [
+  { label: "Book Now", query: "How do I book a cab with City Cabs? You can book by calling plus 91 8 4 2 8 2 9 7 9 8 2, or via WhatsApp, or through our website booking form.", category: 'general' },
+  { label: "Contact", query: "What is your contact number? Call us at plus 91 8 4 2 8 2 9 7 9 8 2 or message on WhatsApp at the same number. We are available 24 hours 7 days a week.", category: 'general' },
+  { label: "WhatsApp Booking", query: "How can I book via WhatsApp? Send your travel details to plus 91 8 4 2 8 2 9 7 9 8 2 on WhatsApp. Include pickup location, drop location, date, time, and vehicle preference.", category: 'general' },
+  { label: "24/7 Service", query: "Do you operate 24 hours? Yes, City Cabs operates 24 hours a day, 7 days a week, 365 days a year including holidays.", category: 'general' },
+];
+
+// All topics combined
+const ALL_TOPICS: Topic[] = [
+  PRICING_SUMMARY,
+  ...FAQ_TOPICS,
+  ...TARIFF_TOPICS,
+  ...ROUTE_TOPICS,
+  ...SERVICE_TOPICS,
+  ...GENERAL_TOPICS,
+];
+
+// Priority topics that always appear first (shuffled among themselves)
+const PRIORITY_LABELS = ['Quick Pricing', 'Airport Cabs', 'Outstation Per KM Rate', 'Book Now', 'Pondicherry', 'Tirupati'];
+
+// Local storage key for user preferences
+const USER_TOPICS_KEY = 'citycabs_voice_topics';
 
 const VoiceAssistant = () => {
   const { activeAssistant, openVoiceAssistant, closeAll } = useAssistantState();
@@ -89,15 +146,73 @@ const VoiceAssistant = () => {
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const recognitionRef = useRef<SpeechRecognition | null>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
 
-  // Shuffle and pick random topics
-  const [displayTopics, setDisplayTopics] = useState<typeof ALL_TOPICS>([]);
-  
+  // Topics state with user preference tracking
+  const [displayTopics, setDisplayTopics] = useState<Topic[]>([]);
+  const [userSelectedTopics, setUserSelectedTopics] = useState<string[]>([]);
+
+  // Load user preferences from localStorage
   useEffect(() => {
-    // Use smart topic selection for better UX variety
-    setDisplayTopics(getSmartTopics());
-  }, [isOpen]);
+    try {
+      const saved = localStorage.getItem(USER_TOPICS_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          setUserSelectedTopics(parsed.slice(0, 3)); // Keep only top 3
+        }
+      }
+    } catch (e) {
+      console.log('Could not load topic preferences');
+    }
+  }, []);
+
+  // Smart topic selection based on user preferences
+  const getSmartTopics = useCallback(() => {
+    // Start with user's preferred topics (if any)
+    const preferredTopics: Topic[] = [];
+    userSelectedTopics.forEach(label => {
+      const topic = ALL_TOPICS.find(t => t.label === label);
+      if (topic) preferredTopics.push(topic);
+    });
+
+    // Get priority topics (excluding user preferences already added)
+    const priorityTopics = ALL_TOPICS.filter(t => 
+      PRIORITY_LABELS.includes(t.label) && !userSelectedTopics.includes(t.label)
+    );
+
+    // Get remaining topics
+    const remainingTopics = ALL_TOPICS.filter(t => 
+      !PRIORITY_LABELS.includes(t.label) && !userSelectedTopics.includes(t.label)
+    );
+
+    // Shuffle priority topics
+    const shuffledPriority = [...priorityTopics].sort(() => Math.random() - 0.5);
+    
+    // Shuffle remaining topics
+    const shuffledRemaining = [...remainingTopics].sort(() => Math.random() - 0.5);
+
+    // Combine: user preferences first, then priority, then rest
+    return [...preferredTopics, ...shuffledPriority, ...shuffledRemaining];
+  }, [userSelectedTopics]);
+
+  useEffect(() => {
+    if (isOpen) {
+      setDisplayTopics(getSmartTopics());
+    }
+  }, [isOpen, getSmartTopics]);
+
+  // Track topic selection for personalization
+  const trackTopicSelection = (label: string) => {
+    const newSelections = [label, ...userSelectedTopics.filter(t => t !== label)].slice(0, 3);
+    setUserSelectedTopics(newSelections);
+    try {
+      localStorage.setItem(USER_TOPICS_KEY, JSON.stringify(newSelections));
+    } catch (e) {
+      console.log('Could not save topic preference');
+    }
+  };
 
   // Get soft female voice - same as Chatbot for consistency
   const getSoftFemaleVoice = () => {
@@ -118,21 +233,50 @@ const VoiceAssistant = () => {
     return voices.find(v => v.lang.startsWith('en')) || voices[0];
   };
 
-  // Format text for speech - simple formatting only
+  // Format text for speech - improved pronunciation
   const formatForSpeech = (text: string): string => {
     let formatted = text;
     
-    // Replace rupee symbols with "Rupees"
-    formatted = formatted.replace(/₹\s*/g, 'Rupees ');
-    formatted = formatted.replace(/Rs\.?\s*/gi, 'Rupees ');
+    // Replace rupee symbols with "rupees"
+    formatted = formatted.replace(/₹\s*/g, 'rupees ');
+    formatted = formatted.replace(/Rs\.?\s*/gi, 'rupees ');
+    formatted = formatted.replace(/INR\s*/gi, 'rupees ');
+    
+    // Fix "hrs" and "hours" pronunciation
+    formatted = formatted.replace(/(\d+)\s*hrs?\b/gi, '$1 hours');
+    formatted = formatted.replace(/(\d+)\s*hr\b/gi, '$1 hour');
+    
+    // Fix "km" and "kilometers" pronunciation
+    formatted = formatted.replace(/(\d+)\s*kms?\b/gi, '$1 kilometers');
+    formatted = formatted.replace(/(\d+)\s*km\b/gi, '$1 kilometers');
+    formatted = formatted.replace(/\/km\b/gi, ' per kilometer');
+    formatted = formatted.replace(/per km\b/gi, 'per kilometer');
+    
+    // Fix time expressions
+    formatted = formatted.replace(/(\d+)\s*PM/gi, '$1 P M');
+    formatted = formatted.replace(/(\d+)\s*AM/gi, '$1 A M');
+    
+    // Fix percentage
+    formatted = formatted.replace(/(\d+)%/g, '$1 percent');
+    
+    // Fix common abbreviations
+    formatted = formatted.replace(/\bpax\b/gi, 'passengers');
+    formatted = formatted.replace(/\bmin\b/gi, 'minimum');
+    formatted = formatted.replace(/\bmax\b/gi, 'maximum');
+    formatted = formatted.replace(/\bapprox\b/gi, 'approximately');
+    formatted = formatted.replace(/\betc\b/gi, 'etcetera');
+    formatted = formatted.replace(/\bAC\b/g, 'air conditioned');
+    formatted = formatted.replace(/\bSUV\b/g, 'S U V');
+    formatted = formatted.replace(/\bMAA\b/g, 'M A A');
     
     // Format phone numbers for digit-by-digit reading in groups
     // +91 84282 97982 → "plus nine one, eight four two eight two, nine seven nine eight two"
-    formatted = formatted.replace(/\+91\s*84282\s*97982/g, 'plus nine one, eight four two eight two, nine seven nine eight two');
-    formatted = formatted.replace(/\+91\s*(\d)(\d)(\d)(\d)(\d)\s*(\d)(\d)(\d)(\d)(\d)/g, 
-      (_, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10) => 
-        `plus nine one, ${d1} ${d2} ${d3} ${d4} ${d5}, ${d6} ${d7} ${d8} ${d9} ${d10}`
-    );
+    formatted = formatted.replace(/\+91\s*84282\s*97982/g, 'plus 91, 8 4 2 8 2, 9 7 9 8 2');
+    formatted = formatted.replace(/\+91\s*8428297982/g, 'plus 91, 8 4 2 8 2, 9 7 9 8 2');
+    formatted = formatted.replace(/8428297982/g, '8 4 2 8 2, 9 7 9 8 2');
+    
+    // Clean up multiple spaces
+    formatted = formatted.replace(/\s+/g, ' ').trim();
     
     return formatted;
   };
@@ -279,8 +423,13 @@ const VoiceAssistant = () => {
     }
   };
 
-  const handleVoiceQuery = async (query: string) => {
+  const handleVoiceQuery = async (query: string, topicLabel?: string) => {
     if (!query.trim()) return;
+    
+    // Track topic if selected from suggestions
+    if (topicLabel) {
+      trackTopicSelection(topicLabel);
+    }
     
     setIsProcessing(true);
     
@@ -292,7 +441,7 @@ const VoiceAssistant = () => {
       if (error) throw error;
 
       let botResponse = data?.response || 
-        "Sorry, I am having trouble. Please call plus 91, 84282, 97982.";
+        "Sorry, I am having trouble. Please call plus 91, 8 4 2 8 2, 9 7 9 8 2.";
       
       // Clean response - remove asterisks and formatting
       botResponse = botResponse
@@ -305,7 +454,7 @@ const VoiceAssistant = () => {
 
     } catch (error) {
       console.error('Error processing voice query:', error);
-      const fallback = "Sorry, connection problem. Please call plus 91, 84282, 97982.";
+      const fallback = "Sorry, connection problem. Please call plus 91, 8 4 2 8 2, 9 7 9 8 2.";
       setResponse(fallback);
       speakText(fallback);
     } finally {
@@ -313,9 +462,13 @@ const VoiceAssistant = () => {
     }
   };
 
+  const handleTopicClick = (topic: Topic) => {
+    handleVoiceQuery(topic.query, topic.label);
+  };
+
   const handleOpen = () => {
     openVoiceAssistant();
-    // Use smart topic selection for variety
+    // Refresh topics with smart selection
     setDisplayTopics(getSmartTopics());
     // Simple English greeting
     setTimeout(() => {
@@ -329,6 +482,35 @@ const VoiceAssistant = () => {
     closeAll();
     setTranscript("");
     setResponse("");
+  };
+
+  // Scroll handlers
+  const scrollLeft = () => {
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollBy({ left: -150, behavior: 'smooth' });
+    }
+  };
+
+  const scrollRight = () => {
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollBy({ left: 150, behavior: 'smooth' });
+    }
+  };
+
+  // Category colors for visual variety
+  const getCategoryStyle = (category: Topic['category']) => {
+    switch (category) {
+      case 'tariff':
+        return 'from-emerald-500/15 to-teal-500/15 border-emerald-500/20 hover:from-emerald-500/25 hover:to-teal-500/25';
+      case 'routes':
+        return 'from-blue-500/15 to-indigo-500/15 border-blue-500/20 hover:from-blue-500/25 hover:to-indigo-500/25';
+      case 'services':
+        return 'from-amber-500/15 to-orange-500/15 border-amber-500/20 hover:from-amber-500/25 hover:to-orange-500/25';
+      case 'faq':
+        return 'from-purple-500/15 to-pink-500/15 border-purple-500/20 hover:from-purple-500/25 hover:to-pink-500/25';
+      default:
+        return 'from-[#4285F4]/15 to-[#EA4335]/15 border-primary/20 hover:from-[#4285F4]/25 hover:to-[#EA4335]/25';
+    }
   };
 
   return (
@@ -349,7 +531,7 @@ const VoiceAssistant = () => {
 
       {/* Voice Assistant Modal */}
       {isOpen && (
-        <Card className="fixed bottom-24 right-4 md:right-6 z-[60] w-[320px] md:w-[360px] shadow-2xl animate-scale-in border-border overflow-hidden">
+        <Card className="fixed bottom-24 right-4 md:right-6 z-[60] w-[320px] md:w-[380px] shadow-2xl animate-scale-in border-border overflow-hidden">
           <CardHeader className="py-3 bg-gradient-to-r from-[#4285F4] to-[#EA4335]">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -464,29 +646,36 @@ const VoiceAssistant = () => {
               )}
             </div>
 
-            {/* Quick Prompts - Scrollable topics with arrows */}
-            <div className="mt-4 relative">
+            {/* Topic Header with sparkle */}
+            <div className="mt-4 flex items-center gap-2 mb-2">
+              <Sparkles className="w-4 h-4 text-amber-500" />
+              <span className="text-xs font-medium text-muted-foreground">Popular Topics</span>
+              <div className="flex-1 h-px bg-border" />
+            </div>
+
+            {/* Scrollable Topics with Navigation Arrows */}
+            <div className="relative">
+              {/* Left Arrow */}
               <button
-                onClick={() => {
-                  const container = document.getElementById('voice-topics-scroll');
-                  if (container) container.scrollBy({ left: -120, behavior: 'smooth' });
-                }}
-                className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-7 h-7 flex items-center justify-center bg-background/90 border border-border rounded-full shadow-md hover:bg-muted transition-colors"
+                onClick={scrollLeft}
+                className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-7 h-7 flex items-center justify-center bg-background/95 border border-border rounded-full shadow-md hover:bg-muted transition-all hover:scale-110"
                 aria-label="Scroll left"
               >
-                <ChevronLeft className="w-4 h-4 text-muted-foreground" />
+                <ChevronLeft className="w-4 h-4 text-foreground" />
               </button>
               
+              {/* Topics Container */}
               <div 
-                id="voice-topics-scroll"
-                className="flex gap-2 overflow-x-auto scrollbar-hide px-8 py-1"
+                ref={scrollContainerRef}
+                className="flex gap-2 overflow-x-auto scrollbar-hide px-9 py-2"
                 style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
               >
                 {displayTopics.map((topic, idx) => (
                   <button
-                    key={idx}
-                    onClick={() => handleVoiceQuery(topic.query)}
-                    className="text-xs px-3 py-2 min-h-[44px] whitespace-nowrap bg-gradient-to-r from-[#4285F4]/10 to-[#EA4335]/10 hover:from-[#4285F4]/20 hover:to-[#EA4335]/20 rounded-full text-muted-foreground transition-colors border border-primary/10 flex-shrink-0"
+                    key={`${topic.label}-${idx}`}
+                    onClick={() => handleTopicClick(topic)}
+                    disabled={isProcessing}
+                    className={`text-xs px-3 py-2 min-h-[40px] whitespace-nowrap bg-gradient-to-r ${getCategoryStyle(topic.category)} rounded-full text-foreground/80 transition-all border flex-shrink-0 hover:shadow-md hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed`}
                     aria-label={`Ask about ${topic.label}`}
                   >
                     {topic.label}
@@ -494,16 +683,47 @@ const VoiceAssistant = () => {
                 ))}
               </div>
               
+              {/* Right Arrow */}
               <button
-                onClick={() => {
-                  const container = document.getElementById('voice-topics-scroll');
-                  if (container) container.scrollBy({ left: 120, behavior: 'smooth' });
-                }}
-                className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-7 h-7 flex items-center justify-center bg-background/90 border border-border rounded-full shadow-md hover:bg-muted transition-colors"
+                onClick={scrollRight}
+                className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-7 h-7 flex items-center justify-center bg-background/95 border border-border rounded-full shadow-md hover:bg-muted transition-all hover:scale-110"
                 aria-label="Scroll right"
               >
-                <ChevronRight className="w-4 h-4 text-muted-foreground" />
+                <ChevronRight className="w-4 h-4 text-foreground" />
               </button>
+            </div>
+
+            {/* Quick Pricing Summary Card */}
+            <div className="mt-3 p-3 rounded-lg bg-gradient-to-br from-emerald-500/10 via-teal-500/5 to-cyan-500/10 border border-emerald-500/20">
+              <div className="flex items-center gap-2 mb-2">
+                <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">Quick Pricing</span>
+              </div>
+              <div className="grid grid-cols-2 gap-1.5 text-xs">
+                <div className="flex items-center gap-1">
+                  <span className="font-bold text-foreground">₹600</span>
+                  <span className="text-muted-foreground">Airport (min)</span>
+                </div>
+                <div className="flex items-center gap-1">
+                  <span className="font-bold text-foreground">₹14/km</span>
+                  <span className="text-muted-foreground">One-Way</span>
+                </div>
+                <div className="flex items-center gap-1">
+                  <span className="font-bold text-foreground">₹13/km</span>
+                  <span className="text-muted-foreground">Round Trip</span>
+                </div>
+                <div className="flex items-center gap-1">
+                  <span className="font-bold text-foreground">₹1,800</span>
+                  <span className="text-muted-foreground">Half Day</span>
+                </div>
+              </div>
+              <a 
+                href="/tariff" 
+                target="_blank"
+                className="flex items-center gap-1 mt-2 text-xs text-emerald-600 dark:text-emerald-400 hover:underline"
+              >
+                <ExternalLink className="w-3 h-3" />
+                View full tariff
+              </a>
             </div>
           </CardContent>
         </Card>
