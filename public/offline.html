@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offline - City Cabs Chennai</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #4285F4 0%, #EA4335 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .logo {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 20px;
+    }
+    h1 {
+      color: #1a365d;
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      color: #4285F4;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+    .icon {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+    p {
+      color: #666;
+      margin-bottom: 15px;
+      line-height: 1.6;
+    }
+    .contact {
+      background: linear-gradient(135deg, #4285F4, #EA4335);
+      color: white;
+      padding: 15px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      display: inline-block;
+      font-weight: 600;
+      margin-top: 15px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .contact:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(66, 133, 244, 0.4);
+    }
+    .phone {
+      font-size: 20px;
+      font-weight: 700;
+      color: #4285F4;
+      margin-top: 20px;
+    }
+    .retry {
+      margin-top: 20px;
+      padding: 10px 25px;
+      background: #f0f0f0;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 500;
+      color: #333;
+      transition: background 0.2s;
+    }
+    .retry:hover {
+      background: #e0e0e0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="/city-cabs-logo-new.webp" alt="City Cabs Chennai" class="logo" width="80" height="80">
+    <div class="subtitle">CITY CABS</div>
+    
+    <div class="icon">📶</div>
+    
+    <h1>You're Offline</h1>
+    
+    <p>It looks like you've lost your internet connection. Don't worry - you can still reach us!</p>
+    
+    <p><strong>For immediate booking assistance:</strong></p>
+    
+    <a href="tel:+918428297982" class="contact">
+      📞 Call Now
+    </a>
+    
+    <div class="phone">+91 84282 97982</div>
+    
+    <p style="margin-top: 20px; font-size: 14px;">Available 24/7 for airport transfers and outstation cabs</p>
+    
+    <button class="retry" onclick="window.location.reload()">
+      ↻ Try Again
+    </button>
+  </div>
+</body>
+</html>

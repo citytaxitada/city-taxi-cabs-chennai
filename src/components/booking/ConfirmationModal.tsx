@@ -56,6 +56,9 @@ export const ConfirmationModal = ({
             <img 
               src="/city-cabs-logo-new.webp" 
               alt="City Cabs Chennai" 
+              width={64}
+              height={64}
+              loading="eager"
               className="w-16 h-16 object-contain"
             />
             <span className="text-[10px] font-semibold text-primary">CITY CABS</span>
