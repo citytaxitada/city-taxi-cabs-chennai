@@ -1,12 +1,11 @@
 import { useState, lazy, Suspense, useMemo, useCallback, memo } from "react";
-import { Calendar, Search, Plus, Users, Baby, Luggage, Plane, ArrowRight } from "lucide-react";
+import { Calendar, Search, Plus, Users, Baby, Luggage, Plane, ArrowRight, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { LocationAutocomplete } from "@/components/LocationAutocomplete";
 import { toast } from "sonner";
 
 // Lazy load heavy components for better FCP/LCP
@@ -15,6 +14,21 @@ const QuotationModal = lazy(() => import("@/components/booking/QuotationModal").
 const BookingForm = lazy(() => import("@/components/booking/BookingForm").then(m => ({ default: m.BookingForm })));
 const ConfirmationModal = lazy(() => import("@/components/booking/ConfirmationModal").then(m => ({ default: m.ConfirmationModal })));
 const TimePicker = lazy(() => import("@/components/booking/TimePicker").then(m => ({ default: m.TimePicker })));
+
+// Lazy load LocationAutocomplete - heavy due to Google Maps dependency
+const LocationAutocomplete = lazy(() => 
+  import("@/components/LocationAutocomplete").then(m => ({ default: m.LocationAutocomplete }))
+);
+
+// Skeleton fallback for location inputs
+const LocationSkeleton = () => (
+  <div className="relative flex gap-2">
+    <div className="relative flex-1">
+      <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground z-10" />
+      <div className="h-10 w-full bg-muted animate-pulse rounded-md pl-10" />
+    </div>
+  </div>
+);
 
 // Memoized passenger/baggage selector for better INP
 const CountSelector = memo(({ 
@@ -288,14 +302,15 @@ const Hero = () => {
                 )}
               </div>
               {pickupLocations.map((location, index) => (
-                <LocationAutocomplete
-                  key={location.id}
-                  value={location.value}
-                  onChange={(value, placeId, coordinates) => updatePickupLocation(location.id, value, placeId, coordinates)}
-                  onRemove={pickupLocations.length > 1 ? () => removePickupLocation(location.id) : undefined}
-                  placeholder={`Pickup location ${index + 1}`}
-                  showRemove={pickupLocations.length > 1}
-                />
+                <Suspense key={location.id} fallback={<LocationSkeleton />}>
+                  <LocationAutocomplete
+                    value={location.value}
+                    onChange={(value, placeId, coordinates) => updatePickupLocation(location.id, value, placeId, coordinates)}
+                    onRemove={pickupLocations.length > 1 ? () => removePickupLocation(location.id) : undefined}
+                    placeholder={`Pickup location ${index + 1}`}
+                    showRemove={pickupLocations.length > 1}
+                  />
+                </Suspense>
               ))}
             </div>
             
@@ -318,14 +333,15 @@ const Hero = () => {
                 )}
               </div>
               {dropoffLocations.map((location, index) => (
-                <LocationAutocomplete
-                  key={location.id}
-                  value={location.value}
-                  onChange={(value, placeId, coordinates) => updateDropoffLocation(location.id, value, placeId, coordinates)}
-                  onRemove={dropoffLocations.length > 1 ? () => removeDropoffLocation(location.id) : undefined}
-                  placeholder={`Drop-off location ${index + 1}`}
-                  showRemove={dropoffLocations.length > 1}
-                />
+                <Suspense key={location.id} fallback={<LocationSkeleton />}>
+                  <LocationAutocomplete
+                    value={location.value}
+                    onChange={(value, placeId, coordinates) => updateDropoffLocation(location.id, value, placeId, coordinates)}
+                    onRemove={dropoffLocations.length > 1 ? () => removeDropoffLocation(location.id) : undefined}
+                    placeholder={`Drop-off location ${index + 1}`}
+                    showRemove={dropoffLocations.length > 1}
+                  />
+                </Suspense>
               ))}
             </div>
             
