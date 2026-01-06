@@ -960,6 +960,8 @@ export default function HotelComparison() {
                           <img 
                             src={hotel.image} 
                             alt={hotel.name}
+                            width={320}
+                            height={112}
                             className="w-full h-full object-cover"
                             loading="lazy"
                           />

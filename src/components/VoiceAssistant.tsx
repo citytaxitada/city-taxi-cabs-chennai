@@ -538,6 +538,9 @@ const VoiceAssistant = () => {
                 <img 
                   src={cityCabsLogo} 
                   alt="City Cabs" 
+                  width={32}
+                  height={32}
+                  loading="lazy"
                   className="w-8 h-8 rounded-full object-contain bg-white p-0.5"
                 />
                 <CardTitle className="text-base text-white">City Cabs Voice Assistance</CardTitle>
