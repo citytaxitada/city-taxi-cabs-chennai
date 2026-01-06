@@ -9,42 +9,80 @@
     <link rel="alternate" hreflang="x-default" href="https://cabschennai.in/" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
-    <!-- Critical CSS - Inline for faster FCP -->
+    <!-- Freshness Signal - Auto-updated -->
+    <meta name="date" content="2026-01-06" />
+    <meta name="last-modified" content="2026-01-06" />
+    
+    <!-- Preconnect for performance - HIGHEST PRIORITY -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://maps.googleapis.com" />
+    <link rel="dns-prefetch" href="https://ihgybpoknhzdaqcbaytl.supabase.co" />
+    
+    <!-- Preload critical fonts with font-display: swap -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" /></noscript>
+    
+    <!-- Preload LCP critical assets - logo and hero background -->
+    <link rel="preload" as="image" href="/city-cabs-logo-64.webp" type="image/webp" fetchpriority="high" />
+    
+    <!-- Critical CSS - Inline for faster FCP/LCP -->
     <style>
-      /* Critical above-the-fold styles */
+      /* Critical above-the-fold styles - Expanded for LCP optimization */
       *,*::before,*::after{box-sizing:border-box;border-width:0;border-style:solid}
-      html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:system-ui,-apple-system,sans-serif}
-      body{margin:0;line-height:inherit;background-color:#fff;color:#0a0a0a}
+      html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:'Inter',system-ui,-apple-system,sans-serif;scroll-behavior:smooth}
+      body{margin:0;line-height:inherit;background-color:hsl(0 0% 100%);color:hsl(0 0% 3.9%)}
       #root{min-height:100vh;display:flex;flex-direction:column}
       .container{width:100%;max-width:1280px;margin:0 auto;padding:0 1rem}
       /* Header critical styles */
-      header{position:sticky;top:0;z-index:50;width:100%;border-bottom:1px solid #e5e7eb;background:rgba(255,255,255,0.95);backdrop-filter:blur(8px)}
+      header{position:sticky;top:0;z-index:50;width:100%;border-bottom:1px solid hsl(0 0% 89.8%);background:hsla(0,0%,100%,0.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
       header .container{display:flex;height:4rem;align-items:center;justify-content:space-between}
-      /* Hero section placeholder to prevent layout shift */
-      .hero-section{min-height:600px;background:linear-gradient(135deg,rgba(37,99,235,0.1),#fff,rgba(239,68,68,0.1))}
-      /* Loading skeleton */
-      .skeleton{background:linear-gradient(90deg,#f0f0f0 25%,#e0e0e0 50%,#f0f0f0 75%);background-size:200% 100%;animation:shimmer 1.5s infinite}
+      /* Hero section - Critical LCP element styling */
+      .hero-section,section[id="home"]{min-height:600px;background:linear-gradient(135deg,hsla(221,83%,53%,0.1),hsl(0 0% 100%),hsla(0,84%,60%,0.1));padding-top:2rem;padding-bottom:4rem}
+      /* Booking card - LCP element */
+      .booking-card,[id="booking"]{background:hsl(0 0% 100%);border:2px solid hsla(221,83%,53%,0.2);border-radius:0.75rem;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1),0 10px 10px -5px rgba(0,0,0,0.04);padding:1.5rem}
+      /* Primary button - Critical CTA */
+      .btn-primary{background:linear-gradient(to right,hsl(221.2 83.2% 53.3%),hsl(0 72.2% 50.6%));color:white;font-weight:600;padding:0.75rem 1.5rem;border-radius:0.5rem;cursor:pointer;transition:opacity 0.2s}
+      .btn-primary:hover{opacity:0.9}
+      /* Typography - Critical text */
+      h1{font-size:clamp(1.875rem,5vw,3.75rem);font-weight:700;line-height:1.1;margin-bottom:1rem}
+      h2{font-size:1.5rem;font-weight:700;margin-bottom:1rem}
+      /* Loading skeleton - Improved */
+      .skeleton{background:linear-gradient(90deg,hsl(0 0% 96.1%) 25%,hsl(0 0% 91%) 50%,hsl(0 0% 96.1%) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite}
       @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
-      /* Font display swap */
-      @font-face{font-display:swap}
+      /* Form inputs - Critical for booking form */
+      input,select,button{font-family:inherit;font-size:100%}
+      input[type="date"],input[type="text"],select{height:2.75rem;padding:0.5rem 0.75rem;border:1px solid hsl(0 0% 89.8%);border-radius:0.375rem;width:100%}
+      input:focus,select:focus{outline:2px solid hsl(221.2 83.2% 53.3%);outline-offset:-1px}
+      /* Grid layout */
+      .grid{display:grid}.gap-4{gap:1rem}
+      @media(min-width:768px){.md\\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+      /* Flex utilities */
+      .flex{display:flex}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}
+      .flex-col{flex-direction:column}.flex-1{flex:1 1 0%}
+      /* Spacing */
+      .mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.p-4{padding:1rem}.py-8{padding-top:2rem;padding-bottom:2rem}
+      /* Text */
+      .text-center{text-align:center}.font-bold{font-weight:700}
+      /* Colors using CSS variables */
+      .text-primary{color:hsl(221.2 83.2% 53.3%)}.bg-primary{background-color:hsl(221.2 83.2% 53.3%)}
+      .text-muted-foreground{color:hsl(0 0% 45.1%)}
+      /* Gradient text */
+      .bg-clip-text{-webkit-background-clip:text;background-clip:text}.text-transparent{color:transparent}
+      .bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}
+      .from-primary{--tw-gradient-from:hsl(221.2 83.2% 53.3%);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}
+      .to-secondary{--tw-gradient-to:hsl(0 72.2% 50.6%)}
     </style>
 
     <!-- Primary Meta Tags - Optimized for SEO/AEO -->
     <title>Chennai Cab Service | Outstation Taxi | Transparent Pricing</title>
     <meta name="title" content="Chennai Cab Service | Outstation Taxi | Transparent Pricing" />
-    <meta name="description" content="Book Chennai outstation cabs with transparent pricing. Airport transfers, one-way drops, round trips. 24/7 service, professional drivers. Get quote now!">
+    <meta name="description" content="Book Chennai outstation cabs with transparent pricing. Airport transfers from ₹600, one-way drops ₹14/km. 24/7 service, professional drivers. Get quote now!">
     <meta name="keywords" content="Chennai cab service, Chennai outstation taxi, Chennai to Bangalore cab, Chennai airport taxi, one way cab Chennai, transparent pricing cab, round trip taxi service, reliable taxi Chennai, safe cab booking, professional drivers Chennai">
     <meta name="author" content="City Cabs Chennai" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <link rel="canonical" href="https://cabschennai.in/" />
-
-    <!-- Preconnect for performance - HIGHEST PRIORITY -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="dns-prefetch" href="https://maps.googleapis.com" />
-    
-    <!-- Preload critical assets - optimized 64x64 logo -->
-    <link rel="preload" as="image" href="/city-cabs-logo-64.webp" type="image/webp" fetchpriority="high" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
@@ -52,6 +90,7 @@
     <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:site_name" content="City Cabs Chennai" />
+    <meta property="og:updated_time" content="2026-01-06T00:00:00+05:30" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -73,11 +112,11 @@
     <meta name="geo.position" content="13.0827;80.2707" />
     <meta name="ICBM" content="13.0827, 80.2707" />
     
-    <!-- Social Meta Tags - Optimized -->
-    <meta property="og:title" content="Chennai Cab Service | Outstation Taxi | Transparent Pricing">
-    <meta name="twitter:title" content="Chennai Cab Service | Outstation Taxi | Transparent Pricing">
-    <meta property="og:description" content="Book Chennai outstation cabs with transparent pricing. Airport transfers, one-way drops, round trips. 24/7 service, professional drivers. Get quote now!">
-    <meta name="twitter:description" content="Book Chennai outstation cabs with transparent pricing. Airport transfers, one-way drops, round trips. 24/7 service, professional drivers. Get quote now!">
+    <!-- Social Meta Tags - Optimized with pricing -->
+    <meta property="og:title" content="Chennai Cab Service | Outstation Taxi | From ₹13/km">
+    <meta name="twitter:title" content="Chennai Cab Service | Outstation Taxi | From ₹13/km">
+    <meta property="og:description" content="Book Chennai outstation cabs with transparent pricing. Airport transfers from ₹600, one-way drops ₹14/km. 24/7 service, professional drivers. Get quote now!">
+    <meta name="twitter:description" content="Book Chennai outstation cabs with transparent pricing. Airport transfers from ₹600, one-way drops ₹14/km. 24/7 service, professional drivers. Get quote now!">
     
     <!-- LLM/AI Crawler hints -->
     <link rel="author" href="https://cabschennai.in/about" />

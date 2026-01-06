@@ -114,59 +114,93 @@ const AirportTransfers = () => {
     { icon: Star, title: "Fixed Pricing", desc: "No surge pricing, no hidden charges, pay what you see" },
   ];
 
+  // Current date for freshness signals
+  const currentDate = new Date().toISOString().split('T')[0];
+
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "TaxiService",
-    "name": "Chennai Airport Cab Booking - City Cabs",
-    "description": "Book reliable airport taxi from Chennai International Airport (MAA) to all 38 districts in Tamil Nadu. 24/7 pickup, flight tracking, meet & greet service.",
-    "url": "https://cabschennai.in/airport-transfers",
-    "telephone": "+918428297982",
-    "priceRange": "₹₹",
-    "areaServed": [
+    "@graph": [
       {
-        "@type": "Airport",
-        "name": "Chennai International Airport",
-        "iataCode": "MAA",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Chennai",
-          "addressRegion": "Tamil Nadu",
-          "addressCountry": "IN"
+        "@type": "TaxiService",
+        "@id": "https://cabschennai.in/airport-transfers#taxiservice",
+        "name": "Chennai Airport Cab Booking - City Cabs",
+        "description": "Book reliable airport taxi from Chennai International Airport (MAA) to all 38 districts in Tamil Nadu. 24/7 pickup, flight tracking, meet & greet service.",
+        "url": "https://cabschennai.in/airport-transfers",
+        "telephone": "+918428297982",
+        "priceRange": "₹₹",
+        "areaServed": [
+          {
+            "@type": "Airport",
+            "name": "Chennai International Airport",
+            "iataCode": "MAA",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Chennai",
+              "addressRegion": "Tamil Nadu",
+              "addressCountry": "IN"
+            }
+          },
+          {
+            "@type": "State",
+            "name": "Tamil Nadu"
+          }
+        ],
+        "serviceType": "Airport Transfer",
+        "provider": {
+          "@type": "LocalBusiness",
+          "name": "City Cabs Chennai",
+          "image": "https://cabschennai.in/city-cabs-logo.webp",
+          "telephone": "+918428297982"
+        },
+        "potentialAction": {
+          "@type": "ReserveAction",
+          "name": "Book Airport Cab",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://cabschennai.in/?pickup=Chennai+Airport"
+          }
+        },
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "INR",
+          "lowPrice": "600",
+          "highPrice": "25000",
+          "offerCount": "3"
         }
       },
       {
-        "@type": "State",
-        "name": "Tamil Nadu"
+        "@type": "WebPage",
+        "@id": "https://cabschennai.in/airport-transfers#webpage",
+        "url": "https://cabschennai.in/airport-transfers",
+        "name": "Chennai Airport Cab Booking | Airport Taxi to All 38 TN Districts",
+        "description": "Book Chennai Airport cab to any Tamil Nadu district. 24/7 airport pickup & drop, flight tracking, meet & greet. Sedan ₹14/km, SUV ₹18/km.",
+        "datePublished": "2024-01-01",
+        "dateModified": currentDate,
+        "inLanguage": "en-IN",
+        "isPartOf": {
+          "@id": "https://cabschennai.in/#website"
+        },
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cabschennai.in/" },
+            { "@type": "ListItem", "position": 2, "name": "Airport Transfers", "item": "https://cabschennai.in/airport-transfers" }
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://cabschennai.in/airport-transfers#faq",
+        "mainEntity": airportFaqs.map(faq => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
       }
-    ],
-    "serviceType": "Airport Transfer",
-    "provider": {
-      "@type": "LocalBusiness",
-      "name": "City Cabs Chennai",
-      "image": "https://cabschennai.in/city-cabs-logo.webp",
-      "telephone": "+918428297982"
-    },
-    "potentialAction": {
-      "@type": "ReserveAction",
-      "name": "Book Airport Cab",
-      "target": {
-        "@type": "EntryPoint",
-        "urlTemplate": "https://cabschennai.in/?pickup=Chennai+Airport"
-      }
-    }
-  };
-
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": airportFaqs.map(faq => ({
-      "@type": "Question",
-      "name": faq.question,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": faq.answer
-      }
-    }))
+    ]
   };
 
   return (
@@ -181,8 +215,8 @@ const AirportTransfers = () => {
         <meta property="og:description" content="Reliable airport transfers from Chennai Airport to all 38 Tamil Nadu districts. Fixed prices, no surge, flight tracking included." />
         <meta property="og:url" content="https://cabschennai.in/airport-transfers" />
         <meta property="og:type" content="website" />
+        <meta name="revised" content={currentDate} />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
       <Header />
