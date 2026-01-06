@@ -22,6 +22,9 @@ const SectionLoader = () => (
 
 
 const Index = () => {
+  // Get current date for freshness signals
+  const currentDate = new Date().toISOString().split('T')[0];
+  
   // Memoize schema to prevent re-computation on each render
   const schemaGraph = useMemo(() => ({
     "@context": "https://schema.org",
@@ -42,7 +45,8 @@ const Index = () => {
           },
           "query-input": "required name=search_term_string"
         },
-        "inLanguage": "en-IN"
+        "inLanguage": "en-IN",
+        "dateModified": currentDate
       },
       // Organization schema
       {
@@ -252,7 +256,7 @@ const Index = () => {
         "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
         "reviewBody": "Family trip to Pondicherry was comfortable. SUV was spacious and well-maintained. Driver knew the best routes and stopped at good restaurants. Will book again."
       },
-      // WebPage schema
+      // WebPage schema with dynamic dateModified
       {
         "@type": "WebPage",
         "@id": "https://cabschennai.in/#webpage",
@@ -260,10 +264,14 @@ const Index = () => {
         "name": "City Cabs Chennai | Outstation Taxi Service | Transparent Pricing",
         "isPartOf": { "@id": "https://cabschennai.in/#website" },
         "about": { "@id": "https://cabschennai.in/#taxiservice" },
-        "description": "Book Chennai outstation cabs with transparent pricing. Airport transfers, one-way drops, round trips. 24/7 service, professional drivers.",
+        "description": "Book Chennai outstation cabs with transparent pricing. Airport transfers from ₹600, one-way drops ₹14/km. 24/7 service, professional drivers.",
         "datePublished": "2023-01-01",
-        "dateModified": "2025-12-18",
-        "inLanguage": "en-IN"
+        "dateModified": currentDate,
+        "inLanguage": "en-IN",
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": ["h1", ".hero-description", "#booking h2"]
+        }
       },
       // BreadcrumbList
       {
@@ -299,15 +307,16 @@ const Index = () => {
       },
       // Note: FAQPage schema is defined in the FAQ component to avoid duplication
     ]
-  }), []);
+  }), [currentDate]);
 
   return (
     <>
       <SEOHead path="/" />
       <Helmet>
         <title>City Cabs Chennai | Outstation Taxi Service | One Way & Round Trip</title>
-        <meta name="description" content="Best outstation cab service from Chennai to Bangalore, Pondicherry, Tirupati, Vellore & more. Affordable one-way drop taxi, round trip cabs. 24/7 booking. Starting ₹13/km." />
-        <meta name="keywords" content="Chennai outstation cab, one way taxi Chennai, Chennai to Bangalore cab, Chennai airport taxi, drop taxi service Chennai, round trip cab Chennai, Chennai to Pondicherry taxi, Chennai to Tirupati cab, outstation taxi rates Chennai, cab booking Chennai, taxi service Chennai, Chennai cab service areas 600001 600002 600003 600004 600005 600006 600007 600008 600009 600010 600011 600012 600013 600014 600015 600016 600017 600018 600019 600020 600021 600022 600023 600024 600025 600026 600027 600028 600029 600030 600031 600032 600033 600034 600035 600036 600037 600040 600041 600042 600079 600082 600083 600084 600085 600086 600087 600088 600089 600090 600091 600092 600093 600094 600095 600096 600097 600098 600099 600100 600101 600102 600103 600104 600105 600106 600107 600108 600113 600114 600115 600116 600117 600118 600119 600120, Sri City cab booking, Tada taxi service, Gummidipoondi cab, Sullurupeta taxi, Nellore cab booking, Vellore taxi service" />
+        <meta name="description" content="Best outstation cab service from Chennai. Airport transfers from ₹600, one-way ₹14/km, round trip ₹13/km. 24/7 booking to Bangalore, Pondicherry, Tirupati & more." />
+        <meta name="keywords" content="Chennai outstation cab, one way taxi Chennai, Chennai to Bangalore cab, Chennai airport taxi, drop taxi service Chennai, round trip cab Chennai, Chennai to Pondicherry taxi, Chennai to Tirupati cab, outstation taxi rates Chennai, cab booking Chennai, taxi service Chennai" />
+        <meta name="revised" content={currentDate} />
         <meta name="author" content="City Cabs Chennai" />
         <link rel="canonical" href="https://cabschennai.in/" />
         <meta property="og:title" content="City Cabs Chennai - Reliable Outstation Taxi Service" />

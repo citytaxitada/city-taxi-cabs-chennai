@@ -2,14 +2,21 @@ import { Helmet } from "react-helmet";
 
 interface SEOHeadProps {
   path: string; // e.g., "/" or "/about" or "/services"
+  dateModified?: string; // ISO date string for freshness signals
 }
 
-const SEOHead = ({ path }: SEOHeadProps) => {
+const SEOHead = ({ path, dateModified }: SEOHeadProps) => {
   const baseUrl = "https://cabschennai.in";
   const fullUrl = `${baseUrl}${path === "/" ? "" : path}`;
+  const currentDate = dateModified || new Date().toISOString().split('T')[0];
 
   return (
     <Helmet>
+      {/* Freshness signals for search engines */}
+      <meta name="date" content={currentDate} />
+      <meta name="last-modified" content={currentDate} />
+      <meta property="article:modified_time" content={`${currentDate}T00:00:00+05:30`} />
+      
       {/* Comprehensive hreflang tags for global airport travelers */}
       {/* Primary India audience */}
       <link rel="alternate" hrefLang="en-IN" href={fullUrl} />

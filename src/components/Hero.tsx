@@ -1,4 +1,4 @@
-import { useState, lazy, Suspense } from "react";
+import { useState, lazy, Suspense, useMemo, useCallback, memo } from "react";
 import { Calendar, Search, Plus, Users, Baby, Luggage, Plane, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -15,6 +15,41 @@ const QuotationModal = lazy(() => import("@/components/booking/QuotationModal").
 const BookingForm = lazy(() => import("@/components/booking/BookingForm").then(m => ({ default: m.BookingForm })));
 const ConfirmationModal = lazy(() => import("@/components/booking/ConfirmationModal").then(m => ({ default: m.ConfirmationModal })));
 const TimePicker = lazy(() => import("@/components/booking/TimePicker").then(m => ({ default: m.TimePicker })));
+
+// Memoized passenger/baggage selector for better INP
+const CountSelector = memo(({ 
+  value, 
+  onChange, 
+  label, 
+  icon: Icon, 
+  maxCount = 9,
+  ariaLabel 
+}: { 
+  value: string; 
+  onChange: (v: string) => void; 
+  label: string; 
+  icon: React.ElementType;
+  maxCount?: number;
+  ariaLabel: string;
+}) => (
+  <div className="space-y-2">
+    <Label className="flex items-center gap-1 text-sm">
+      <Icon className="h-3 w-3" aria-hidden="true" />
+      {label}
+    </Label>
+    <Select value={value} onValueChange={onChange}>
+      <SelectTrigger aria-label={ariaLabel} className="min-h-[44px] focus:ring-2 focus:ring-primary focus:border-primary hover:bg-primary/10 transition-colors">
+        <SelectValue placeholder="0" />
+      </SelectTrigger>
+      <SelectContent>
+        {Array.from({ length: maxCount }, (_, i) => (
+          <SelectItem key={i} value={i.toString()}>{i}</SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  </div>
+));
+CountSelector.displayName = 'CountSelector';
 
 interface Location {
   id: number;
@@ -74,15 +109,16 @@ const Hero = () => {
     }
   };
 
-  const updatePickupLocation = (id: number, value: string, placeId?: string, coordinates?: { lat: number; lng: number }) => {
-    setPickupLocations(pickupLocations.map(loc => loc.id === id ? { ...loc, value, placeId, coordinates } : loc));
-  };
+  const updatePickupLocation = useCallback((id: number, value: string, placeId?: string, coordinates?: { lat: number; lng: number }) => {
+    setPickupLocations(prev => prev.map(loc => loc.id === id ? { ...loc, value, placeId, coordinates } : loc));
+  }, []);
 
-  const updateDropoffLocation = (id: number, value: string, placeId?: string, coordinates?: { lat: number; lng: number }) => {
-    setDropoffLocations(dropoffLocations.map(loc => loc.id === id ? { ...loc, value, placeId, coordinates } : loc));
-  };
+  const updateDropoffLocation = useCallback((id: number, value: string, placeId?: string, coordinates?: { lat: number; lng: number }) => {
+    setDropoffLocations(prev => prev.map(loc => loc.id === id ? { ...loc, value, placeId, coordinates } : loc));
+  }, []);
 
-  const handleDistanceCalculated = (distanceKm: number, durationMin: number) => {
+  // Memoized fare calculation for better INP
+  const handleDistanceCalculated = useCallback((distanceKm: number, durationMin: number) => {
     setDistance(distanceKm);
     setDuration(durationMin);
     
@@ -115,13 +151,16 @@ const Hero = () => {
     }
     
     setEstimatedFare(Math.round(fare));
-  };
+  }, [serviceType]);
 
-  const hasValidLocations = 
+  // Memoize validity check to prevent re-renders
+  const hasValidLocations = useMemo(() => 
     pickupLocations[0]?.coordinates && 
-    dropoffLocations[dropoffLocations.length - 1]?.coordinates;
+    dropoffLocations[dropoffLocations.length - 1]?.coordinates,
+    [pickupLocations, dropoffLocations]
+  );
 
-  const handleSearch = () => {
+  const handleSearch = useCallback(() => {
     // Validation
     if (!serviceType) {
       toast.error("Please select a service type");
@@ -145,24 +184,25 @@ const Hero = () => {
     }
 
     setShowQuotationModal(true);
-  };
+  }, [serviceType, pickupLocations, dropoffLocations, pickupDate, pickupTime, distance]);
 
-  const handleVehicleSelect = (vehicle: any, price: number) => {
+  const handleVehicleSelect = useCallback((vehicle: any, price: number) => {
     setSelectedVehicle(vehicle);
     setQuotedPrice(price);
     setShowQuotationModal(false);
     setShowBookingForm(true);
-  };
+  }, []);
 
-  const handleBookingSuccess = (ref: string, date: string, time: string) => {
+  const handleBookingSuccess = useCallback((ref: string, date: string, time: string) => {
     setBookingReference(ref);
     setBookingDate(date);
     setBookingTime(time);
     setShowBookingForm(false);
     setShowConfirmation(true);
-  };
+  }, []);
 
-  const tripDetails = {
+  // Memoize trip details to prevent recreation on each render
+  const tripDetails = useMemo(() => ({
     serviceType,
     pickupLocations,
     dropoffLocations,
@@ -174,7 +214,7 @@ const Hero = () => {
     bags15kg: parseInt(bags15kg),
     distance,
     duration
-  };
+  }), [serviceType, pickupLocations, dropoffLocations, pickupDate, pickupTime, adults, kids, bags23kg, bags15kg, distance, duration]);
 
   return (
     <section id="home" className="relative bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-8 md:py-16 lg:py-24">
@@ -361,75 +401,40 @@ const Hero = () => {
             )}
           </div>
 
-          {/* Passengers and Baggage */}
+          {/* Passengers and Baggage - Using memoized selectors for better INP */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-            <div className="space-y-2">
-              <Label htmlFor="adults" className="flex items-center gap-1 text-sm">
-                <Users className="h-3 w-3" aria-hidden="true" />
-                Adults
-              </Label>
-              <Select value={adults} onValueChange={setAdults}>
-                <SelectTrigger aria-label="Select number of adults" className="min-h-[44px] focus:ring-2 focus:ring-primary focus:border-primary hover:bg-primary/10 transition-colors">
-                  <SelectValue placeholder="0" />
-                </SelectTrigger>
-                <SelectContent>
-                  {Array.from({ length: 9 }, (_, i) => (
-                    <SelectItem key={i} value={i.toString()}>{i}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            
-            <div className="space-y-2">
-              <Label htmlFor="kids" className="flex items-center gap-1 text-sm">
-                <Baby className="h-3 w-3" aria-hidden="true" />
-                Kids
-              </Label>
-              <Select value={kids} onValueChange={setKids}>
-                <SelectTrigger aria-label="Select number of kids" className="min-h-[44px] focus:ring-2 focus:ring-primary focus:border-primary hover:bg-primary/10 transition-colors">
-                  <SelectValue placeholder="0" />
-                </SelectTrigger>
-                <SelectContent>
-                  {Array.from({ length: 5 }, (_, i) => (
-                    <SelectItem key={i} value={i.toString()}>{i}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            
-            <div className="space-y-2">
-              <Label htmlFor="bags23" className="flex items-center gap-1 text-sm">
-                <Luggage className="h-3 w-3" aria-hidden="true" />
-                23kg Bags
-              </Label>
-              <Select value={bags23kg} onValueChange={setBags23kg}>
-                <SelectTrigger aria-label="Select number of 23kg bags" className="min-h-[44px] focus:ring-2 focus:ring-primary focus:border-primary hover:bg-primary/10 transition-colors">
-                  <SelectValue placeholder="0" />
-                </SelectTrigger>
-                <SelectContent>
-                  {Array.from({ length: 7 }, (_, i) => (
-                    <SelectItem key={i} value={i.toString()}>{i}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            
-            <div className="space-y-2">
-              <Label htmlFor="bags15" className="flex items-center gap-1 text-sm">
-                <Luggage className="h-3 w-3" aria-hidden="true" />
-                15kg Bags
-              </Label>
-              <Select value={bags15kg} onValueChange={setBags15kg}>
-                <SelectTrigger aria-label="Select number of 15kg bags" className="min-h-[44px] focus:ring-2 focus:ring-primary focus:border-primary hover:bg-primary/10 transition-colors">
-                  <SelectValue placeholder="0" />
-                </SelectTrigger>
-                <SelectContent>
-                  {Array.from({ length: 7 }, (_, i) => (
-                    <SelectItem key={i} value={i.toString()}>{i}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
+            <CountSelector 
+              value={adults} 
+              onChange={setAdults} 
+              label="Adults" 
+              icon={Users} 
+              maxCount={9}
+              ariaLabel="Select number of adults"
+            />
+            <CountSelector 
+              value={kids} 
+              onChange={setKids} 
+              label="Kids" 
+              icon={Baby} 
+              maxCount={5}
+              ariaLabel="Select number of kids"
+            />
+            <CountSelector 
+              value={bags23kg} 
+              onChange={setBags23kg} 
+              label="23kg Bags" 
+              icon={Luggage} 
+              maxCount={7}
+              ariaLabel="Select number of 23kg bags"
+            />
+            <CountSelector 
+              value={bags15kg} 
+              onChange={setBags15kg} 
+              label="15kg Bags" 
+              icon={Luggage} 
+              maxCount={7}
+              ariaLabel="Select number of 15kg bags"
+            />
           </div>
           
           {/* Map and Route Display */}
