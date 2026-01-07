@@ -203,18 +203,35 @@ const AirportTransfers = () => {
     ]
   };
 
+  const seo = {
+    title: "Chennai Airport Taxi Service | MAA Airport Pickup & Drop | City Cabs",
+    description: "Chennai Airport taxi from ₹600. 24/7 pickup, flight tracking, meet & greet. Pickup from Terminal 1 & International. Book online or call +91 84282 97982.",
+    keywords: "Chennai airport taxi, MAA airport cab, airport transfer Chennai, Chennai airport pickup"
+  };
+
   return (
     <>
       <SEOHead path="/airport-transfers" />
       <Helmet>
-        <title>Chennai Airport Cab Booking | Airport Taxi to All 38 TN Districts | City Cabs</title>
-        <meta name="description" content="Book Chennai Airport cab to any Tamil Nadu district. 24/7 airport pickup & drop, flight tracking, meet & greet. Sedan ₹14/km, SUV ₹18/km. NRI & international travelers welcome!" />
-        <meta name="keywords" content="chennai airport cab, MAA airport taxi, chennai airport to coimbatore, chennai airport to madurai, airport pickup chennai, outstation cab from airport, NRI airport transfer" />
+        <title>{seo.title}</title>
+        <meta name="description" content={seo.description} />
+        <meta name="keywords" content={seo.keywords} />
         <link rel="canonical" href="https://cabschennai.in/airport-transfers" />
-        <meta property="og:title" content="Chennai Airport Cab Booking | 24/7 Airport Taxi Service" />
-        <meta property="og:description" content="Reliable airport transfers from Chennai Airport to all 38 Tamil Nadu districts. Fixed prices, no surge, flight tracking included." />
+        
+        {/* Open Graph - matches title/description */}
+        <meta property="og:title" content={seo.title} />
+        <meta property="og:description" content={seo.description} />
         <meta property="og:url" content="https://cabschennai.in/airport-transfers" />
         <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
+        <meta property="og:site_name" content="City Cabs Chennai" />
+        
+        {/* Twitter - matches title/description */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={seo.title} />
+        <meta name="twitter:description" content={seo.description} />
+        <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
+        
         <meta name="revised" content={currentDate} />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>

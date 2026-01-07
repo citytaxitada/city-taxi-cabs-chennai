@@ -210,23 +210,35 @@ const Routes = () => {
     ]
   };
 
+  const seo = {
+    title: "Popular Cab Routes from Chennai | 30+ Outstation Destinations | City Cabs",
+    description: "Explore 30+ outstation cab routes from Chennai. One-way drops to Bangalore, Pondicherry, Tirupati, Madurai. Compare fares, book online 24/7.",
+    keywords: "Chennai cab routes, outstation destinations Chennai, Chennai to Pondicherry cab, Chennai to Tirupati taxi"
+  };
+
   return (
     <>
       <SEOHead path="/routes" />
       <Helmet>
-        <title>Popular Cab Routes from Chennai | 30+ Destinations | City Cabs</title>
-        <meta 
-          name="description" 
-          content="Explore 30+ popular outstation cab routes from Chennai. Book reliable taxi to Pondicherry, Tirupati, Bangalore, Ooty, Kodaikanal. Sedan, SUV, Maxi Cab available. Call +91 84282 97982" 
-        />
-        <meta name="keywords" content="Chennai cab routes, outstation taxi Chennai, Chennai to Pondicherry cab, Chennai to Tirupati taxi, Chennai airport cab, one-way drop Chennai, round trip cab Chennai, Chennai cab booking, reliable taxi service Chennai, best cab service Chennai" />
+        <title>{seo.title}</title>
+        <meta name="description" content={seo.description} />
+        <meta name="keywords" content={seo.keywords} />
         <link rel="canonical" href="https://cabschennai.in/routes" />
-        <meta property="og:title" content="Popular Cab Routes from Chennai | City Cabs Outstation" />
-        <meta property="og:description" content="Book reliable outstation cabs from Chennai to 30+ destinations. Pilgrimage, beach, hill station routes available." />
+        
+        {/* Open Graph - matches title/description */}
+        <meta property="og:title" content={seo.title} />
+        <meta property="og:description" content={seo.description} />
         <meta property="og:url" content="https://cabschennai.in/routes" />
         <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
+        <meta property="og:site_name" content="City Cabs Chennai" />
+        
+        {/* Twitter - matches title/description */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Popular Cab Routes from Chennai | City Cabs" />
+        <meta name="twitter:title" content={seo.title} />
+        <meta name="twitter:description" content={seo.description} />
+        <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
+        
         <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
       </Helmet>
 

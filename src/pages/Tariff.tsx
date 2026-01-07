@@ -383,17 +383,34 @@ const Tariff = () => {
     ]
   };
 
+  const seo = {
+    title: "Chennai Cab Tariff 2026 | Outstation & Airport Taxi Rates | City Cabs",
+    description: "Chennai cab tariff: Sedan ₹14/km, SUV ₹20/km. Airport transfer from ₹600. Local package ₹1,800. Transparent pricing, no hidden charges.",
+    keywords: "Chennai cab tariff 2026, outstation taxi rates, Chennai airport taxi price, cab fare Chennai"
+  };
+
   return (
     <>
       <Helmet>
-        <title>Chennai Cab Tariff 2026 | Outstation & Airport Taxi Rates | City Cabs</title>
-        <meta name="description" content="Chennai outstation cab tariff: Sedan ₹14/km, SUV ₹20/km. Airport transfer from ₹600. Local package ₹1,800. Book 24/7 at +91 84282 97982. Transparent pricing, no hidden charges." />
-        <meta name="keywords" content="Chennai cab tariff 2026, outstation taxi rates Chennai, Chennai to Pondicherry cab fare, Chennai airport taxi price, Chennai one way cab, round trip cab Chennai, tempo traveller Chennai, maxi cab Chennai" />
+        <title>{seo.title}</title>
+        <meta name="description" content={seo.description} />
+        <meta name="keywords" content={seo.keywords} />
         <link rel="canonical" href="https://cabschennai.in/tariff" />
-        <meta property="og:title" content="Chennai Cab Tariff 2026 | Outstation & Airport Taxi Rates" />
-        <meta property="og:description" content="Sedan ₹14/km, SUV ₹20/km. Airport transfer from ₹600. Local package ₹1,800. Transparent pricing for all Chennai cab services." />
+        
+        {/* Open Graph - matches title/description */}
+        <meta property="og:title" content={seo.title} />
+        <meta property="og:description" content={seo.description} />
         <meta property="og:url" content="https://cabschennai.in/tariff" />
         <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
+        <meta property="og:site_name" content="City Cabs Chennai" />
+        
+        {/* Twitter - matches title/description */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={seo.title} />
+        <meta name="twitter:description" content={seo.description} />
+        <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
+        
         <script type="application/ld+json">
           {JSON.stringify(schemaGraph)}
         </script>

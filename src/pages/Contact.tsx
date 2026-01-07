@@ -230,22 +230,35 @@ export default function Contact() {
     ]
   };
 
+  const seo = {
+    title: "Contact City Cabs Chennai | 24/7 Taxi Booking | +91 8428297982",
+    description: "Contact City Cabs Chennai for reliable taxi services. Call +91 8428297982, email booking@cabschennai.in. 24/7 airport transfers, outstation cabs, one-way drops.",
+    keywords: "Chennai taxi contact, City Cabs phone number, Chennai cab booking, taxi service contact Chennai"
+  };
+
   return (
     <>
       <SEOHead path="/contact" />
       <Helmet>
-        <title>Contact Us - City Cabs Chennai | 24/7 Taxi Booking | +91 8428297982</title>
-        <meta name="description" content="Contact City Cabs Chennai for reliable taxi services. Call +91 8428297982, email booking@cabschennai.in. 24/7 airport transfers, outstation cabs, one-way drops. Located near Chennai International Airport." />
-        <meta name="keywords" content="Chennai taxi contact, City Cabs Chennai phone, Chennai airport taxi booking, taxi service Chennai contact number, cab booking Chennai, one way cab Chennai" />
+        <title>{seo.title}</title>
+        <meta name="description" content={seo.description} />
+        <meta name="keywords" content={seo.keywords} />
         <link rel="canonical" href="https://cabschennai.in/contact" />
-        <meta property="og:title" content="Contact Us - City Cabs Chennai | 24/7 Taxi Booking" />
-        <meta property="og:description" content="Contact City Cabs Chennai for reliable taxi services. Call +91 8428297982, email booking@cabschennai.in. 24/7 booking available." />
+        
+        {/* Open Graph - matches title/description */}
+        <meta property="og:title" content={seo.title} />
+        <meta property="og:description" content={seo.description} />
         <meta property="og:url" content="https://cabschennai.in/contact" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
+        <meta property="og:site_name" content="City Cabs Chennai" />
+        
+        {/* Twitter - matches title/description */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Contact Us - City Cabs Chennai" />
-        <meta name="twitter:description" content="Contact City Cabs Chennai for reliable taxi services. Available 24/7." />
+        <meta name="twitter:title" content={seo.title} />
+        <meta name="twitter:description" content={seo.description} />
+        <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
+        
         <script type="application/ld+json">
           {JSON.stringify(schemaData)}
         </script>

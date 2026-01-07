@@ -249,20 +249,20 @@ const TNLocationPage = () => {
     .filter(Boolean)
     .join(', ');
 
-  // Top 5 cab industry keywords integrated
-  const topKeywords = [
-    `outstation cabs service from Chennai Airport to ${locationName}`,
-    `Chennai to ${locationName} one way cab booking`,
-    `${locationName} to Chennai airport cab service`,
-    `online cab booking Chennai to ${locationName}`,
-    `Chennai Airport Transfers to ${locationName}`,
-  ];
+  // Top 5 unique keywords for this specific location - prevents cannibalization
+  const pageKeywords = [
+    `Chennai to ${locationName} cab`,
+    `${locationName} taxi from Chennai`,
+    `${locationName} airport transfer`,
+    `one way cab Chennai to ${locationName}`,
+    `${locationName} outstation taxi`
+  ].join(", ");
 
-  // SEO meta
+  // Unique SEO meta per location - dynamically generated to prevent duplicates
   const pageTitle = location.meta_title || 
-    `Cab Service from Chennai to ${locationName} | Outstation Taxi | City Cabs`;
+    `Chennai to ${locationName} Cab | Outstation Taxi Service | City Cabs`;
   const pageDescription = location.meta_description ||
-    `Book reliable cab service from Chennai Airport to ${locationName}. One way outstation taxi, round trip cabs, airport transfers. Online booking, transparent pricing. Call +91 8428297982.`;
+    `Book cab from Chennai to ${locationName}. One-way drop, round trip, airport transfers. Sedan ₹14/km, SUV ₹20/km. 24/7 service. Call +91 8428297982.`;
 
   const canonicalUrl = `https://cabschennai.in/tamil-nadu/${canonicalSlug || location.slug}`;
 
@@ -495,7 +495,7 @@ const TNLocationPage = () => {
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
-        <meta name="keywords" content={topKeywords.join(', ')} />
+        <meta name="keywords" content={pageKeywords} />
         <link rel="canonical" href={canonicalUrl} />
         
         {/* Comprehensive hreflang tags for global airport travelers */}

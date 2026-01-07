@@ -208,13 +208,35 @@ export default function About() {
     }
   ];
 
+  const seo = {
+    title: "About City Cabs Chennai | Trusted Outstation Taxi Since 2015",
+    description: "Chennai's trusted outstation cab provider since 2015. Professional drivers, well-maintained fleet, 24/7 support. Serving 10,000+ happy customers across Tamil Nadu.",
+    keywords: "City Cabs Chennai, Chennai cab company, trusted taxi service Chennai, about City Cabs"
+  };
+
   return (
     <>
       <SEOHead path="/about" />
       <Helmet>
-        <title>About Us - City Cabs Chennai | Premium Outstation Taxi Service</title>
-        <meta name="description" content="Learn about City Cabs Chennai - Your trusted partner for premium outstation cab services in Chennai. Professional drivers, well-maintained fleet, and 24/7 customer support." />
+        <title>{seo.title}</title>
+        <meta name="description" content={seo.description} />
+        <meta name="keywords" content={seo.keywords} />
         <link rel="canonical" href="https://cabschennai.in/about" />
+        
+        {/* Open Graph - matches title/description */}
+        <meta property="og:title" content={seo.title} />
+        <meta property="og:description" content={seo.description} />
+        <meta property="og:url" content="https://cabschennai.in/about" />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
+        <meta property="og:site_name" content="City Cabs Chennai" />
+        
+        {/* Twitter - matches title/description */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={seo.title} />
+        <meta name="twitter:description" content={seo.description} />
+        <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
+        
         <script type="application/ld+json">
           {JSON.stringify(schemaGraph)}
         </script>

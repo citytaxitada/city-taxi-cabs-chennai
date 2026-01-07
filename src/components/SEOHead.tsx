@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet";
+import { siteConfig } from "@/config/seoConfig";
 
 interface SEOHeadProps {
   path: string; // e.g., "/" or "/about" or "/services"
@@ -6,7 +7,7 @@ interface SEOHeadProps {
 }
 
 const SEOHead = ({ path, dateModified }: SEOHeadProps) => {
-  const baseUrl = "https://cabschennai.in";
+  const baseUrl = siteConfig.siteUrl;
   const fullUrl = `${baseUrl}${path === "/" ? "" : path}`;
   const currentDate = dateModified || new Date().toISOString().split('T')[0];
 
@@ -16,6 +17,12 @@ const SEOHead = ({ path, dateModified }: SEOHeadProps) => {
       <meta name="date" content={currentDate} />
       <meta name="last-modified" content={currentDate} />
       <meta property="article:modified_time" content={`${currentDate}T00:00:00+05:30`} />
+      
+      {/* Geo-targeting meta tags for local SEO (GEO) */}
+      <meta name="geo.region" content={siteConfig.geo.region} />
+      <meta name="geo.placename" content={siteConfig.geo.placename} />
+      <meta name="geo.position" content={siteConfig.geo.position} />
+      <meta name="ICBM" content={siteConfig.geo.ICBM} />
       
       {/* Comprehensive hreflang tags for global airport travelers */}
       {/* Primary India audience */}
