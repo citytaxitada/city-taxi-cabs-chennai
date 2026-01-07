@@ -109,13 +109,40 @@ const LocalityPage = () => {
     navigate(`/?pickup=${encodeURIComponent(locality.name + ', Chennai')}#booking`);
   };
 
+  // Unique SEO for each locality page - prevents cannibalization
+  const pageTitle = `Cab Service in ${locality.name}, Chennai | Airport & Outstation Taxi | City Cabs`;
+  const pageDescription = `Book reliable cab from ${locality.name}, Chennai. Airport transfers, outstation to Tirupati, Pondicherry, Bangalore. Doorstep pickup, 24/7 service. Call +91 8428297982.`;
+  const pageKeywords = `${locality.name} cab service, taxi in ${locality.name}, ${locality.name} airport cab, outstation cab from ${locality.name}, ${locality.name} to Tirupati taxi`;
+  const canonicalUrl = `https://cabschennai.in/chennai/${locality.slug}`;
+
   return (
     <>
       <Helmet>
-        <title>Cab Service in {locality.name}, Chennai | Outstation Taxi | City Cabs</title>
-        <meta name="description" content={`Book reliable cab service in ${locality.name}, Chennai. Outstation taxi to Tirupati, Pondicherry, Bangalore. Airport transfers, doorstep pickup. Call +91 8428297982.`} />
-        <meta name="keywords" content={`cab ${locality.name}, taxi ${locality.name} Chennai, outstation cab ${locality.name}, ${locality.name} airport taxi, ${locality.name} cab booking`} />
-        <link rel="canonical" href={`https://cabschennai.in/chennai/${locality.slug}`} />
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDescription} />
+        <meta name="keywords" content={pageKeywords} />
+        <link rel="canonical" href={canonicalUrl} />
+        
+        {/* Geo-targeting for locality */}
+        <meta name="geo.region" content="IN-TN" />
+        <meta name="geo.placename" content={`${locality.name}, Chennai`} />
+        <meta name="geo.position" content={`${locality.latitude};${locality.longitude}`} />
+        <meta name="ICBM" content={`${locality.latitude}, ${locality.longitude}`} />
+        
+        {/* Open Graph - must match title/description exactly */}
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={pageDescription} />
+        <meta property="og:url" content={canonicalUrl} />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
+        <meta property="og:site_name" content="City Cabs Chennai" />
+        
+        {/* Twitter - must match title/description exactly */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={pageDescription} />
+        <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
+        
         <script type="application/ld+json">{JSON.stringify(schemaMarkup)}</script>
       </Helmet>
 

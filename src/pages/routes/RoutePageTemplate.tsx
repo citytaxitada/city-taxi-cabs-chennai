@@ -71,8 +71,17 @@ const RoutePageTemplate = ({
 }: RoutePageProps) => {
   const navigate = useNavigate();
   const pageUrl = `https://cabschennai.in/${slug}`;
-  const pageTitle = `${from} to ${to} Taxi | One Way & Round Trip Cab Booking | City Cabs`;
-  const pageDescription = `Book ${from} to ${to} cab starting ₹${sedanFare}. ${distance}, ${duration} drive. One-way drop, round trip, airport transfer. 24/7 booking. Call +91 84282 97982.`;
+  // Unique title pattern for route pages - prevents cannibalization with home/services pages
+  const pageTitle = `Chennai to ${to} Cab | ₹${sedanFare} | ${distance} | ${duration} | City Cabs`;
+  const pageDescription = `Book ${from} to ${to} taxi for ₹${sedanFare} (Sedan), ₹${suvFare} (SUV). ${distance} journey in ${duration}. One-way drop, round trip available. 24/7 booking. Call +91 84282 97982.`;
+  // Unique keywords per route - focus on destination-specific terms
+  const pageKeywords = [
+    `Chennai to ${to} cab`,
+    `${to} taxi from Chennai`,
+    `${from} to ${to} one way cab`,
+    `${to} drop taxi`,
+    `${to} cab fare from Chennai`
+  ].join(", ");
 
   const schemaMarkup = useMemo(() => ({
     "@context": "https://schema.org",
@@ -173,18 +182,22 @@ const RoutePageTemplate = ({
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
-        <meta name="keywords" content={`${from} to ${to} cab, ${from} ${to} taxi, one way cab ${from} ${to}, ${to} from ${from} taxi fare, outstation cab ${from}`} />
+        <meta name="keywords" content={pageKeywords} />
         <link rel="canonical" href={pageUrl} />
         
+        {/* Open Graph - must match title/description exactly */}
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDescription} />
         <meta property="og:url" content={pageUrl} />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
+        <meta property="og:site_name" content="City Cabs Chennai" />
         
+        {/* Twitter - must match title/description exactly */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content={pageDescription} />
+        <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
         
         <script type="application/ld+json">{JSON.stringify(schemaMarkup)}</script>
       </Helmet>

@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import TimestampBadge from "@/components/TimestampBadge";
 import SEOHead from "@/components/SEOHead";
+import { siteConfig, pageSEO } from "@/config/seoConfig";
 
 // Lazy load below-fold components for better performance
 const Services = lazy(() => import("@/components/Services"));
@@ -309,28 +310,33 @@ const Index = () => {
     ]
   }), [currentDate]);
 
+  const seo = pageSEO.home;
+  
   return (
     <>
       <SEOHead path="/" />
       <Helmet>
-        <title>City Cabs Chennai | Outstation Taxi Service | One Way & Round Trip</title>
-        <meta name="description" content="Best outstation cab service from Chennai. Airport transfers from ₹600, one-way ₹14/km, round trip ₹13/km. 24/7 booking to Bangalore, Pondicherry, Tirupati & more." />
-        <meta name="keywords" content="Chennai outstation cab, one way taxi Chennai, Chennai to Bangalore cab, Chennai airport taxi, drop taxi service Chennai, round trip cab Chennai, Chennai to Pondicherry taxi, Chennai to Tirupati cab, outstation taxi rates Chennai, cab booking Chennai, taxi service Chennai" />
+        <title>{seo.title}</title>
+        <meta name="description" content={seo.description} />
+        <meta name="keywords" content={seo.keywords.join(", ")} />
         <meta name="revised" content={currentDate} />
         <meta name="author" content="City Cabs Chennai" />
-        <link rel="canonical" href="https://cabschennai.in/" />
-        <meta property="og:title" content="City Cabs Chennai - Reliable Outstation Taxi Service" />
-        <meta property="og:description" content="Best outstation cab service from Chennai. One-way drop & round trip cabs to all destinations. 24/7 booking available." />
+        <link rel="canonical" href={`${siteConfig.siteUrl}/`} />
+        
+        {/* Open Graph - matches unique title/description */}
+        <meta property="og:title" content={seo.title} />
+        <meta property="og:description" content={seo.description} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://cabschennai.in/" />
-        <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
+        <meta property="og:url" content={`${siteConfig.siteUrl}/`} />
+        <meta property="og:image" content={`${siteConfig.siteUrl}${siteConfig.defaultImage}`} />
+        <meta property="og:site_name" content={siteConfig.siteName} />
+        
+        {/* Twitter - matches unique title/description */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="City Cabs Chennai - Outstation Taxi Service" />
-        <meta name="twitter:description" content="Affordable outstation cab booking from Chennai. 24/7 service, verified drivers, transparent pricing." />
-        <meta name="geo.region" content="IN-TN" />
-        <meta name="geo.placename" content="Chennai" />
-        <meta name="geo.position" content="13.0827;80.2707" />
-        <meta name="ICBM" content="13.0827, 80.2707" />
+        <meta name="twitter:title" content={seo.title} />
+        <meta name="twitter:description" content={seo.description} />
+        <meta name="twitter:image" content={`${siteConfig.siteUrl}${siteConfig.defaultImage}`} />
+        
         <script type="application/ld+json">
           {JSON.stringify(schemaGraph)}
         </script>
