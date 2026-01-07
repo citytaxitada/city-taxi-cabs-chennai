@@ -10,6 +10,8 @@ import { ReportScheduler } from '@/components/admin/ReportScheduler';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import SEOValidator from '@/components/admin/SEOValidator';
+import CompactPerformanceMonitor from '@/components/admin/CompactPerformanceMonitor';
 
 export default function AdminSettings() {
   const navigate = useNavigate();
@@ -161,109 +163,87 @@ export default function AdminSettings() {
           </TabsContent>
 
           <TabsContent value="system" className="space-y-6">
+            {/* SEO Validation Dashboard */}
+            <SEOValidator />
+
+            {/* Core Web Vitals / PageSpeed */}
+            <CompactPerformanceMonitor />
+
+            {/* SEO Tools */}
             <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
+              <CardHeader className="pb-3">
+                <CardTitle className="flex items-center gap-2 text-lg">
                   <FileText className="h-5 w-5" />
-                  SEO Tools
+                  Sitemap & Indexing
                 </CardTitle>
                 <CardDescription>
-                  Sitemap generation and search engine notifications
+                  Generate sitemap and notify search engines
                 </CardDescription>
               </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="space-y-4">
-                  <div className="flex flex-wrap gap-3">
-                    <Button onClick={handleGenerateSitemap} disabled={generatingSitemap}>
-                      {generatingSitemap ? (
-                        <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                      ) : (
-                        <FileText className="h-4 w-4 mr-2" />
-                      )}
-                      Generate Sitemap
-                    </Button>
-                    <Button 
-                      onClick={handleDownloadSitemap} 
-                      variant="outline"
-                      disabled={!sitemapData}
-                    >
-                      <Download className="h-4 w-4 mr-2" />
-                      Download sitemap.xml
-                    </Button>
-                  </div>
-                  
-                  {sitemapData && (
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <CheckCircle2 className="h-4 w-4 text-green-500" />
-                      Sitemap ready with {sitemapData.urlCount} URLs
-                    </div>
-                  )}
-                </div>
-
-                <div className="border-t pt-4">
-                  <h4 className="font-medium mb-3">Search Engine Notifications</h4>
-                  <div className="flex flex-wrap gap-3">
-                    <Button 
-                      onClick={handleSubmitIndexNow} 
-                      variant="secondary"
-                      disabled={submittingIndexNow}
-                    >
-                      {submittingIndexNow ? (
-                        <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                      ) : (
-                        <Send className="h-4 w-4 mr-2" />
-                      )}
-                      Submit to IndexNow
-                    </Button>
-                    <Button 
-                      onClick={handleSubmitGoogle} 
-                      variant="secondary"
-                      disabled={submittingGoogle}
-                    >
-                      {submittingGoogle ? (
-                        <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                      ) : (
-                        <Send className="h-4 w-4 mr-2" />
-                      )}
-                      Submit to Google
-                    </Button>
-                  </div>
-                  <div className="flex flex-wrap gap-4 mt-2">
-                    <p className="text-xs text-muted-foreground">
-                      <strong>IndexNow:</strong> Notifies Bing, Yandex for faster indexing.
-                    </p>
-                    {googleStatus && (
-                      <div className={`flex items-center gap-1 text-xs ${googleStatus.success ? 'text-green-600' : 'text-amber-600'}`}>
-                        {googleStatus.success ? (
-                          <CheckCircle2 className="h-3 w-3" />
-                        ) : (
-                          <AlertCircle className="h-3 w-3" />
-                        )}
-                        {googleStatus.message}
-                      </div>
+              <CardContent className="space-y-4">
+                <div className="flex flex-wrap gap-2">
+                  <Button size="sm" onClick={handleGenerateSitemap} disabled={generatingSitemap}>
+                    {generatingSitemap ? (
+                      <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                    ) : (
+                      <FileText className="h-4 w-4 mr-2" />
                     )}
+                    Generate Sitemap
+                  </Button>
+                  <Button 
+                    size="sm"
+                    onClick={handleDownloadSitemap} 
+                    variant="outline"
+                    disabled={!sitemapData}
+                  >
+                    <Download className="h-4 w-4 mr-2" />
+                    Download
+                  </Button>
+                  <Button 
+                    size="sm"
+                    onClick={handleSubmitIndexNow} 
+                    variant="secondary"
+                    disabled={submittingIndexNow}
+                  >
+                    {submittingIndexNow ? (
+                      <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                    ) : (
+                      <Send className="h-4 w-4 mr-2" />
+                    )}
+                    IndexNow
+                  </Button>
+                  <Button 
+                    size="sm"
+                    onClick={handleSubmitGoogle} 
+                    variant="secondary"
+                    disabled={submittingGoogle}
+                  >
+                    {submittingGoogle ? (
+                      <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                    ) : (
+                      <Send className="h-4 w-4 mr-2" />
+                    )}
+                    Google
+                  </Button>
+                </div>
+                
+                {sitemapData && (
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <CheckCircle2 className="h-4 w-4 text-green-500" />
+                    Sitemap ready with {sitemapData.urlCount} URLs
                   </div>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    <strong>Google:</strong> Requires service account with Indexing API enabled.
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle>System Configuration</CardTitle>
-                <CardDescription>
-                  General system settings and preferences
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground">
-                  Configure system-wide settings including date formats, time zones, and more.
-                </p>
-                <div className="mt-4 p-4 bg-muted/50 rounded-lg">
-                  <p className="text-sm">Coming soon: System configuration options</p>
-                </div>
+                )}
+                
+                {googleStatus && (
+                  <div className={`flex items-center gap-1 text-xs ${googleStatus.success ? 'text-green-600' : 'text-amber-600'}`}>
+                    {googleStatus.success ? (
+                      <CheckCircle2 className="h-3 w-3" />
+                    ) : (
+                      <AlertCircle className="h-3 w-3" />
+                    )}
+                    {googleStatus.message}
+                  </div>
+                )}
               </CardContent>
             </Card>
           </TabsContent>
