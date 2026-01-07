@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowLeft, Settings, FileText, Download, Send, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
+import { ArrowLeft, Settings, FileText, Download, Send, Loader2, CheckCircle2, AlertCircle, Activity } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import PricingRulesManager from '@/components/admin/pricing/PricingRulesManager';
 import SeasonalPricingManager from '@/components/admin/pricing/SeasonalPricingManager';
@@ -12,6 +12,14 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import SEOValidator from '@/components/admin/SEOValidator';
 import CompactPerformanceMonitor from '@/components/admin/CompactPerformanceMonitor';
+import OverallScoreCircle from '@/components/admin/OverallScoreCircle';
+import KeywordsAnalyzer from '@/components/admin/KeywordsAnalyzer';
+import URLIssuesTable from '@/components/admin/URLIssuesTable';
+import SystemReportGenerator from '@/components/admin/SystemReportGenerator';
+import { useWebVitals, getMetricStatus } from '@/hooks/useWebVitals';
+import { pageSEO } from '@/config/seoConfig';
+import { allRoutes } from '@/data/allRoutes';
+import { chennaiLocalities } from '@/data/chennaiLocalities';
 
 export default function AdminSettings() {
   const navigate = useNavigate();
@@ -20,6 +28,87 @@ export default function AdminSettings() {
   const [submittingGoogle, setSubmittingGoogle] = useState(false);
   const [googleStatus, setGoogleStatus] = useState<{ success: boolean; message: string } | null>(null);
   const [sitemapData, setSitemapData] = useState<{ xml: string; urlCount: number } | null>(null);
+  const [tnLocationsCount, setTnLocationsCount] = useState(0);
+  
+  const { metrics } = useWebVitals();
+
+  // Fetch TN locations count
+  useEffect(() => {
+    const fetchTNLocations = async () => {
+      const { count } = await supabase
+        .from('tn_locations')
+        .select('*', { count: 'exact', head: true })
+        .eq('is_active', true);
+      setTnLocationsCount(count || 0);
+    };
+    fetchTNLocations();
+  }, []);
+
+  // Calculate SEO stats
+  const seoStats = useMemo(() => {
+    let errors = 0;
+    let warnings = 0;
+
+    Object.values(pageSEO).forEach(data => {
+      if (data.title.length > 60) warnings++;
+      if (data.description.length > 160) warnings++;
+    });
+
+    allRoutes.forEach(route => {
+      const title = `Chennai to ${route.to} Cab | ₹${route.sedanFare.min} | ${route.distanceDisplay} | City Cabs`;
+      if (title.length > 60) warnings++;
+    });
+
+    return {
+      totalPages: Object.keys(pageSEO).length + allRoutes.length + chennaiLocalities.length + tnLocationsCount,
+      staticPages: Object.keys(pageSEO).length,
+      routePages: allRoutes.length,
+      localityPages: chennaiLocalities.length,
+      tnLocationPages: tnLocationsCount,
+      errors,
+      warnings
+    };
+  }, [tnLocationsCount]);
+
+  // Calculate overall score
+  const overallScore = useMemo(() => {
+    let totalScore = 0;
+    const weights = { webVitals: 35, seoHealth: 35, metaTags: 15, keywords: 15 };
+
+    // Core Web Vitals Score (35%)
+    const vitalsToCheck = ['LCP', 'INP', 'CLS', 'FCP', 'TTFB'] as const;
+    let vitalsScore = 0;
+    let vitalsCount = 0;
+    
+    vitalsToCheck.forEach(name => {
+      const value = metrics[name];
+      if (value !== null) {
+        const status = getMetricStatus(name, value);
+        vitalsScore += status === 'good' ? 100 : status === 'needs-improvement' ? 60 : 20;
+        vitalsCount++;
+      }
+    });
+    
+    const webVitalsScore = vitalsCount > 0 ? (vitalsScore / vitalsCount) : 50;
+    totalScore += (webVitalsScore * weights.webVitals) / 100;
+
+    // SEO Health Score (35%)
+    const errorPenalty = Math.min(seoStats.errors * 10, 50);
+    const warningPenalty = Math.min(seoStats.warnings * 3, 30);
+    const seoScore = Math.max(0, 100 - errorPenalty - warningPenalty);
+    totalScore += (seoScore * weights.seoHealth) / 100;
+
+    // Meta Tags Score (15%)
+    const metaScore = seoStats.totalPages > 0 
+      ? Math.max(0, 100 - ((seoStats.errors + seoStats.warnings) / seoStats.totalPages) * 100)
+      : 50;
+    totalScore += (metaScore * weights.metaTags) / 100;
+
+    // Keywords Score (15%)
+    totalScore += (80 * weights.keywords) / 100;
+
+    return Math.round(totalScore);
+  }, [metrics, seoStats]);
 
   const handleGenerateSitemap = async () => {
     setGeneratingSitemap(true);
@@ -119,7 +208,7 @@ export default function AdminSettings() {
       </header>
 
       <main className="container mx-auto px-4 py-8">
-        <Tabs defaultValue="pricing" className="space-y-6">
+        <Tabs defaultValue="system" className="space-y-6">
           <TabsList className="grid w-full max-w-md grid-cols-3">
             <TabsTrigger value="pricing">Pricing</TabsTrigger>
             <TabsTrigger value="notifications">Notifications</TabsTrigger>
@@ -131,7 +220,7 @@ export default function AdminSettings() {
               <div>
                 <h2 className="text-xl font-semibold mb-2">Pricing Management</h2>
                 <p className="text-muted-foreground">
-                  Configure base rates, seasonal pricing, and additional surcharges. These settings directly affect the quotations shown to customers in the booking form.
+                  Configure base rates, seasonal pricing, and additional surcharges.
                 </p>
               </div>
               
@@ -163,13 +252,78 @@ export default function AdminSettings() {
           </TabsContent>
 
           <TabsContent value="system" className="space-y-6">
-            {/* SEO Validation Dashboard */}
-            <SEOValidator />
+            {/* Overall Health Score + Quick Stats + Download Report */}
+            <Card>
+              <CardContent className="pt-6">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                  {/* Overall Score Circle */}
+                  <div className="flex justify-center lg:justify-start">
+                    <OverallScoreCircle 
+                      metrics={metrics} 
+                      seoStats={seoStats}
+                    />
+                  </div>
 
-            {/* Core Web Vitals / PageSpeed */}
+                  {/* Quick Stats */}
+                  <div className="space-y-3">
+                    <h3 className="text-sm font-semibold text-muted-foreground">QUICK STATS</h3>
+                    <div className="grid grid-cols-2 gap-2">
+                      <div className="p-3 rounded-lg bg-primary/5 border border-primary/20">
+                        <p className="text-2xl font-bold text-primary">{seoStats.totalPages}</p>
+                        <p className="text-xs text-muted-foreground">Total Pages</p>
+                      </div>
+                      <div className="p-3 rounded-lg bg-muted/50">
+                        <p className="text-2xl font-bold">{seoStats.staticPages}</p>
+                        <p className="text-xs text-muted-foreground">Static</p>
+                      </div>
+                      <div className="p-3 rounded-lg bg-muted/50">
+                        <p className="text-2xl font-bold">{seoStats.routePages}</p>
+                        <p className="text-xs text-muted-foreground">Routes</p>
+                      </div>
+                      <div className="p-3 rounded-lg bg-muted/50">
+                        <p className="text-2xl font-bold">{seoStats.localityPages}</p>
+                        <p className="text-xs text-muted-foreground">Localities</p>
+                      </div>
+                      <div className={`p-3 rounded-lg ${seoStats.errors > 0 ? 'bg-red-500/10 border border-red-500/30' : 'bg-emerald-500/10 border border-emerald-500/30'}`}>
+                        <p className={`text-2xl font-bold ${seoStats.errors > 0 ? 'text-red-600' : 'text-emerald-600'}`}>
+                          {seoStats.errors}
+                        </p>
+                        <p className="text-xs text-muted-foreground">Errors</p>
+                      </div>
+                      <div className={`p-3 rounded-lg ${seoStats.warnings > 0 ? 'bg-amber-500/10 border border-amber-500/30' : 'bg-emerald-500/10 border border-emerald-500/30'}`}>
+                        <p className={`text-2xl font-bold ${seoStats.warnings > 0 ? 'text-amber-600' : 'text-emerald-600'}`}>
+                          {seoStats.warnings}
+                        </p>
+                        <p className="text-xs text-muted-foreground">Warnings</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Download Report */}
+                  <div className="flex flex-col justify-between">
+                    <SystemReportGenerator 
+                      metrics={metrics}
+                      overallScore={overallScore}
+                      seoStats={seoStats}
+                    />
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Core Web Vitals */}
             <CompactPerformanceMonitor />
 
-            {/* SEO Tools */}
+            {/* SEO Validation */}
+            <SEOValidator />
+
+            {/* Keywords Analysis */}
+            <KeywordsAnalyzer />
+
+            {/* URL-Specific Issues */}
+            <URLIssuesTable />
+
+            {/* Sitemap & Indexing */}
             <Card>
               <CardHeader className="pb-3">
                 <CardTitle className="flex items-center gap-2 text-lg">
