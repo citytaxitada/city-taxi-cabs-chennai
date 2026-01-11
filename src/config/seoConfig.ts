@@ -3,7 +3,7 @@
 // to prevent duplicate content issues and improve search rankings
 
 export const siteConfig = {
-  siteName: "City Cabs Chennai",
+  siteName: "City Cabs Outstation",
   siteUrl: "https://cabschennai.in",
   defaultImage: "/og-image.jpg",
   phone: "+91-8428297982",

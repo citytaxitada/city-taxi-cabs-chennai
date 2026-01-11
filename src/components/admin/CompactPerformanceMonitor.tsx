@@ -141,6 +141,10 @@ const CompactMetricGauge = ({ name, value, icon, isCoreVital = false }: CompactM
 const CompactPerformanceMonitor = () => {
   const { metrics, history, clearHistory } = useWebVitals();
 
+  // Check if any metrics have loaded
+  const hasMetrics = Object.values(metrics).some(v => v !== null);
+  const metricsCount = Object.values(metrics).filter(v => v !== null).length;
+
   const getOverallStatus = () => {
     const statuses = Object.entries(metrics)
       .filter(([_, value]) => value !== null)
@@ -179,8 +183,26 @@ const CompactPerformanceMonitor = () => {
       </CardHeader>
 
       <CardContent className="pt-0 space-y-4">
+        {/* Loading State */}
+        {!hasMetrics && (
+          <div className="flex items-center justify-center gap-2 p-3 rounded-lg bg-muted/50 border border-muted text-sm">
+            <RefreshCw className="h-4 w-4 animate-spin text-muted-foreground" />
+            <span className="text-muted-foreground">
+              Collecting metrics... Navigate the site to gather data
+            </span>
+          </div>
+        )}
+
+        {/* Metrics Count Indicator */}
+        {hasMetrics && metricsCount < 5 && (
+          <div className="flex items-center justify-center gap-2 p-2 rounded-lg bg-blue-500/10 border border-blue-500/20 text-xs text-blue-700 dark:text-blue-300">
+            <Activity className="h-3.5 w-3.5" />
+            <span>{metricsCount}/5 metrics collected. Interact with the page to collect more.</span>
+          </div>
+        )}
+
         {/* Overall Status Banner - Compact */}
-        {overallStatus && (
+        {overallStatus && metricsCount >= 3 && (
           <div className={`flex items-center justify-center gap-2 p-2 rounded-lg text-sm font-medium ${
             overallStatus === 'good' 
               ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30' 

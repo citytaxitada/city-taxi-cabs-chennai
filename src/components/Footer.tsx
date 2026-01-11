@@ -41,9 +41,9 @@ const Footer = () => {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "@id": "https://cabschennai.in/#localbusiness",
-    "name": "City Cabs Chennai",
-    "alternateName": "City Taxi Chennai",
-    "description": "Chennai's trusted outstation cab service provider. Airport transfers, one-way drops, round trips across Tamil Nadu.",
+    "name": "City Cabs Outstation",
+    "alternateName": "City Cabs Chennai",
+    "description": "Chennai's trusted outstation cab service. Airport transfers, one-way drops, round trips across Tamil Nadu.",
     "url": "https://cabschennai.in",
     "telephone": "+91-8428297982",
     "email": "booking@cabschennai.in",
@@ -123,7 +123,7 @@ const Footer = () => {
               <span className="text-secondary">Outstation</span>
             </p>
             <p className="text-xs text-muted-foreground mt-1 max-w-md">
-              Chennai's most trusted outstation cab service provider. Safe, comfortable, and affordable rides across Tamil Nadu.
+              Chennai's most trusted outstation cab service. Safe, comfortable, and affordable rides across Tamil Nadu.
             </p>
           </div>
           <nav className="flex gap-2" aria-label="Social media links">

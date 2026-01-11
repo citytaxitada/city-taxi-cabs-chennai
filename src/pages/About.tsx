@@ -31,14 +31,14 @@ export default function About() {
         "@type": "AboutPage",
         "@id": "https://cabschennai.in/about#aboutpage",
         "url": "https://cabschennai.in/about",
-        "name": "About City Cabs Chennai",
-        "description": "Learn about City Cabs Chennai - Your trusted partner for premium outstation cab services in Chennai.",
+        "name": "About City Cabs Outstation",
+        "description": "Learn about City Cabs Outstation - Your trusted partner for premium outstation cab services in Chennai.",
         "isPartOf": { "@id": "https://cabschennai.in/about#website" }
       },
       {
         "@type": "LocalBusiness",
         "@id": "https://cabschennai.in/about#localbusiness",
-        "name": "City Cabs Chennai",
+        "name": "City Cabs Outstation",
         "image": "https://cabschennai.in/og-image.jpg",
         "url": "https://cabschennai.in",
         "address": {
@@ -88,13 +88,13 @@ export default function About() {
         "@type": "WebSite",
         "@id": "https://cabschennai.in/about#website",
         "url": "https://cabschennai.in",
-        "name": "City Cabs Chennai",
+        "name": "City Cabs Outstation",
         "publisher": { "@id": "https://cabschennai.in/about#organization" }
       },
       {
         "@type": "Organization",
         "@id": "https://cabschennai.in/about#organization",
-        "name": "City Cabs Chennai",
+        "name": "City Cabs Outstation",
         "url": "https://cabschennai.in",
         "logo": { "@id": "https://cabschennai.in/about#logo" },
         "address": {
@@ -116,7 +116,7 @@ export default function About() {
         "@type": "WebPage",
         "@id": "https://cabschennai.in/about#webpage",
         "url": "https://cabschennai.in/about",
-        "name": "About City Cabs Chennai",
+        "name": "About City Cabs Outstation",
         "description": "Professional taxi service in Chennai with experienced drivers and well-maintained fleet.",
         "isPartOf": { "@id": "https://cabschennai.in/about#website" },
         "datePublished": "2024-01-15",
@@ -142,15 +142,15 @@ export default function About() {
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Who is City Cabs Chennai?",
+            "name": "Who is City Cabs Outstation?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "City Cabs Chennai is a premier outstation cab service provider based in Chennai, offering reliable, comfortable, and affordable taxi services across Tamil Nadu and South India since many years."
+              "text": "City Cabs Outstation is a premier outstation cab service provider based in Chennai, offering reliable, comfortable, and affordable taxi services across Tamil Nadu and South India since many years."
             }
           },
           {
             "@type": "Question",
-            "name": "What areas does City Cabs Chennai serve?",
+            "name": "What areas does City Cabs Outstation serve?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "We serve Chennai and all major destinations across Tamil Nadu, Andhra Pradesh, Karnataka, and Kerala. Popular routes include Chennai to Bangalore, Pondicherry, Tirupati, Madurai, and many more."
@@ -174,7 +174,7 @@ export default function About() {
           },
           {
             "@type": "Question",
-            "name": "Is City Cabs Chennai available 24/7?",
+            "name": "Is City Cabs Outstation available 24/7?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes, our booking and customer support services are available 24/7. You can book a cab any time of day or night for airport transfers, emergency travel, or planned trips."
@@ -187,11 +187,11 @@ export default function About() {
 
   const faqs = [
     {
-      question: "Who is City Cabs Chennai?",
-      answer: "City Cabs Chennai is a premier outstation cab service provider based in Chennai, offering reliable, comfortable, and affordable taxi services across Tamil Nadu and South India since many years. We've grown to become one of Chennai's most trusted names in outstation travel."
+      question: "Who is City Cabs Outstation?",
+      answer: "City Cabs Outstation is a premier outstation cab service provider based in Chennai, offering reliable, comfortable, and affordable taxi services across Tamil Nadu and South India since many years. We've grown to become one of Chennai's most trusted names in outstation travel."
     },
     {
-      question: "What areas does City Cabs Chennai serve?",
+      question: "What areas does City Cabs Outstation serve?",
       answer: "We serve Chennai and all major destinations across Tamil Nadu, Andhra Pradesh, Karnataka, and Kerala. Popular routes include Chennai to Bangalore, Pondicherry, Tirupati, Madurai, Coimbatore, Ooty, and many more."
     },
     {
@@ -203,15 +203,15 @@ export default function About() {
       answer: "We offer a diverse fleet including Sedans (Swift Dzire, Etios, Hyundai Aura), SUVs (Innova, Ertiga, Crysta), and Maxi Cabs for groups. All vehicles are well-maintained, air-conditioned, and regularly serviced."
     },
     {
-      question: "Is City Cabs Chennai available 24/7?",
+      question: "Is City Cabs Outstation available 24/7?",
       answer: "Yes, our booking and customer support services are available 24/7. You can book a cab any time of day or night for airport transfers, emergency travel, or planned trips."
     }
   ];
 
   const seo = {
-    title: "About City Cabs Chennai | Trusted Outstation Taxi Since 2015",
+    title: "About City Cabs Outstation | Trusted Outstation Taxi Since 2015",
     description: "Chennai's trusted outstation cab provider since 2015. Professional drivers, well-maintained fleet, 24/7 support. Serving 10,000+ happy customers across Tamil Nadu.",
-    keywords: "City Cabs Chennai, Chennai cab company, trusted taxi service Chennai, about City Cabs"
+    keywords: "City Cabs Outstation, Chennai cab company, trusted taxi service Chennai, about City Cabs"
   };
 
   return (
@@ -229,7 +229,7 @@ export default function About() {
         <meta property="og:url" content="https://cabschennai.in/about" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
-        <meta property="og:site_name" content="City Cabs Chennai" />
+        <meta property="og:site_name" content="City Cabs Outstation" />
         
         {/* Twitter - matches title/description */}
         <meta name="twitter:card" content="summary_large_image" />
@@ -275,7 +275,7 @@ export default function About() {
           <section className="bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-16">
             <div className="container mx-auto px-4">
               <h1 className="text-4xl md:text-5xl font-bold text-center mb-6">
-                About City Cabs Chennai
+                About City Cabs Outstation
               </h1>
               <p className="text-xl text-center text-muted-foreground max-w-3xl mx-auto text-justify">
                 Your trusted partner for premium outstation taxi services in Chennai. 
@@ -288,7 +288,7 @@ export default function About() {
           <div className="container mx-auto px-4">
             <SocialShare 
               url="https://cabschennai.in/about"
-              title="About City Cabs Chennai | Premium Outstation Taxi Service"
+              title="About City Cabs Outstation | Premium Outstation Taxi Service"
               description="Your trusted partner for premium outstation cab services in Chennai. Professional drivers, well-maintained fleet, and 24/7 support."
             />
           </div>
@@ -322,7 +322,7 @@ export default function About() {
           {/* Why Choose Us */}
           <section className="py-16 bg-muted/30" id="why-choose-us">
             <div className="container mx-auto px-4">
-              <h2 className="text-3xl font-bold text-center mb-12">Why Choose City Cabs?</h2>
+              <h2 className="text-3xl font-bold text-center mb-12">Why Choose City Cabs Outstation?</h2>
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
                 <Card>
                   <CardContent className="pt-6">
