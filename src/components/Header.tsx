@@ -99,10 +99,10 @@ const Header = () => {
     >
       <div className="container flex min-h-16 py-2 items-center justify-between px-4">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-2 sm:gap-3" aria-label="City Cabs Chennai - Go to homepage">
+        <Link to="/" className="flex items-center gap-2 sm:gap-3" aria-label="City Cabs Outstation - Go to homepage">
           <img 
             src="/city-cabs-logo-64.webp" 
-            alt="City Cabs Chennai Logo" 
+            alt="City Cabs Outstation Logo" 
             className="w-12 h-12 sm:w-16 sm:h-16 object-contain flex-shrink-0"
             width="64"
             height="64"
@@ -112,7 +112,7 @@ const Header = () => {
           />
           <div className="flex flex-col justify-center min-w-0">
             <div className="text-lg sm:text-xl md:text-2xl font-bold leading-tight">
-              <span className="text-primary">City Cabs Chennai</span>
+              <span className="text-primary">City Cabs Outstation</span>
             </div>
             <p className="text-[9px] sm:text-xs md:text-sm text-secondary font-medium leading-tight italic truncate">Urban Rides, Seamless Journeys</p>
           </div>

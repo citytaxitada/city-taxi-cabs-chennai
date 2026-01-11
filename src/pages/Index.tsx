@@ -35,7 +35,7 @@ const Index = () => {
         "@type": "WebSite",
         "@id": "https://cabschennai.in/#website",
         "url": "https://cabschennai.in",
-        "name": "City Cabs Chennai",
+        "name": "City Cabs Outstation",
         "description": "Chennai's most trusted outstation taxi and cab booking service",
         "publisher": { "@id": "https://cabschennai.in/#organization" },
         "potentialAction": {
@@ -53,7 +53,7 @@ const Index = () => {
       {
         "@type": "Organization",
         "@id": "https://cabschennai.in/#organization",
-        "name": "City Cabs Chennai",
+        "name": "City Cabs Outstation",
         "url": "https://cabschennai.in",
         "logo": {
           "@type": "ImageObject",
@@ -61,7 +61,7 @@ const Index = () => {
           "url": "https://cabschennai.in/city-cabs-logo-new.webp",
           "width": "250",
           "height": "250",
-          "caption": "City Cabs Chennai Logo"
+          "caption": "City Cabs Outstation Logo"
         },
         "image": { "@id": "https://cabschennai.in/#logo" },
         "contactPoint": [
