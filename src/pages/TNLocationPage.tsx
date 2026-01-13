@@ -682,7 +682,7 @@ const TNLocationPage = () => {
           <section className="py-8 border-b">
             <div className="container px-4">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
-                <Card>
+                <Card className="info-card">
                   <CardContent className="p-4 flex items-center gap-3">
                     <Clock className="w-8 h-8 text-primary" />
                     <div>
@@ -691,7 +691,7 @@ const TNLocationPage = () => {
                     </div>
                   </CardContent>
                 </Card>
-                <Card>
+                <Card className="info-card">
                   <CardContent className="p-4 flex items-center gap-3">
                     <MapPin className="w-8 h-8 text-primary" />
                     <div>
@@ -700,7 +700,7 @@ const TNLocationPage = () => {
                     </div>
                   </CardContent>
                 </Card>
-                <Card>
+                <Card className="info-card">
                   <CardContent className="p-4 flex items-center gap-3">
                     <Navigation className="w-8 h-8 text-primary" />
                     <div>
@@ -725,10 +725,10 @@ const TNLocationPage = () => {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {items.map((item) => (
-                    <Card key={item.id} className="hover:border-primary/50 transition-colors">
-                      <CardContent className="p-4">
-                        <div className="flex items-start justify-between gap-4">
-                          <div className="flex-1">
+                    <Card key={item.id} className="content-block-card rounded-lg">
+                      <CardContent className="p-4 flex-1">
+                        <div className="flex items-start justify-between gap-4 h-full">
+                          <div className="flex-1 flex flex-col">
                             <h3 className="font-semibold flex items-center gap-2">
                               {item.name}
                               {item.is_featured && (
@@ -736,7 +736,7 @@ const TNLocationPage = () => {
                               )}
                             </h3>
                             {item.description && (
-                              <p className="text-sm text-muted-foreground mt-1 line-clamp-3">
+                              <p className="text-sm text-muted-foreground mt-1 line-clamp-3 flex-1">
                                 {item.description}
                               </p>
                             )}

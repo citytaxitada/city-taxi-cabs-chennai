@@ -25,6 +25,7 @@ interface Location {
   taluk: string | null;
   city_town: string | null;
   slug: string;
+  location_type?: string;
   has_content?: boolean;
   has_faqs?: boolean;
   has_seo?: boolean;
@@ -128,7 +129,7 @@ export function BulkContentGenerator() {
       
       const { data: locData, error: locError } = await supabase
         .from('tn_locations')
-        .select('id, district, taluk, city_town, slug')
+        .select('id, district, taluk, city_town, slug, location_type')
         .eq('is_active', true)
         .order('district')
         .order('taluk');
@@ -559,6 +560,9 @@ export function BulkContentGenerator() {
                       <span className="font-medium">{loc.district}</span>
                       {loc.taluk && <span className="text-muted-foreground"> / {loc.taluk}</span>}
                       {loc.city_town && <span className="text-muted-foreground"> / {loc.city_town}</span>}
+                      {loc.location_type && (
+                        <Badge variant="outline" className="ml-2 text-xs capitalize">{loc.location_type}</Badge>
+                      )}
                     </div>
                   </div>
                   <div className="flex gap-1">
