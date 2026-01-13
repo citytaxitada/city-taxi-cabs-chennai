@@ -233,7 +233,7 @@ const TNLocationsIndex = () => {
                       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                         {locs.map(loc => (
                           <Link key={loc.id} to={`/tamil-nadu/${loc.slug}`}>
-                            <Card className="hover:border-primary/50 transition-colors h-full">
+                            <Card className="location-card h-full rounded-lg">
                               <CardContent className="p-4">
                                 <h3 className="font-semibold mb-2">
                                   {loc.city_town || loc.taluk || loc.district}

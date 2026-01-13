@@ -417,6 +417,7 @@ export type Database = {
         Row: {
           assembly_constituency: string | null
           city_town: string | null
+          content_status: string | null
           created_at: string | null
           district: string
           hero_description: string | null
@@ -424,6 +425,7 @@ export type Database = {
           industrial_zone: string | null
           is_active: boolean | null
           latitude: number | null
+          location_type: string | null
           longitude: number | null
           meta_description: string | null
           meta_title: string | null
@@ -437,6 +439,7 @@ export type Database = {
         Insert: {
           assembly_constituency?: string | null
           city_town?: string | null
+          content_status?: string | null
           created_at?: string | null
           district: string
           hero_description?: string | null
@@ -444,6 +447,7 @@ export type Database = {
           industrial_zone?: string | null
           is_active?: boolean | null
           latitude?: number | null
+          location_type?: string | null
           longitude?: number | null
           meta_description?: string | null
           meta_title?: string | null
@@ -457,6 +461,7 @@ export type Database = {
         Update: {
           assembly_constituency?: string | null
           city_town?: string | null
+          content_status?: string | null
           created_at?: string | null
           district?: string
           hero_description?: string | null
@@ -464,6 +469,7 @@ export type Database = {
           industrial_zone?: string | null
           is_active?: boolean | null
           latitude?: number | null
+          location_type?: string | null
           longitude?: number | null
           meta_description?: string | null
           meta_title?: string | null

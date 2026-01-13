@@ -181,4 +181,55 @@ html {
     background-size: 200% 200%;
     animation: gradient-flow 3s ease infinite;
   }
+
+  /* Brand gradient border animation */
+  .brand-border-card {
+    position: relative;
+    border: 2px solid transparent;
+    background: linear-gradient(var(--background), var(--background)) padding-box,
+                linear-gradient(135deg, hsl(221 83% 53%), hsl(0 84% 60%)) border-box;
+    transition: all 0.3s ease;
+  }
+
+  .brand-border-card:hover {
+    box-shadow: 0 4px 20px -5px hsl(221 83% 53% / 0.3);
+  }
+
+  /* Content block card - equal height and visible border */
+  .content-block-card {
+    position: relative;
+    border: 1.5px solid hsl(221 83% 53% / 0.3);
+    background: hsl(var(--card));
+    transition: all 0.2s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .content-block-card:hover {
+    border-color: hsl(221 83% 53% / 0.6);
+    box-shadow: 0 2px 12px -4px hsl(221 83% 53% / 0.25);
+  }
+
+  /* Info card with subtle brand border */
+  .info-card {
+    border: 1.5px solid hsl(221 83% 53% / 0.25);
+    background: linear-gradient(135deg, hsl(221 83% 53% / 0.03), hsl(0 84% 60% / 0.03));
+    transition: all 0.2s ease;
+  }
+
+  .info-card:hover {
+    border-color: hsl(221 83% 53% / 0.4);
+  }
+
+  /* Location card with brand accent */
+  .location-card {
+    border: 1.5px solid hsl(var(--border));
+    transition: all 0.2s ease;
+  }
+
+  .location-card:hover {
+    border-color: hsl(221 83% 53% / 0.5);
+    background: linear-gradient(135deg, hsl(221 83% 53% / 0.02), hsl(0 84% 60% / 0.02));
+  }
 }
