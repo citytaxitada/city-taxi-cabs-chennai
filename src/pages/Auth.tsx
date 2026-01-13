@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import { useAuth } from '@/hooks/useAuth';
@@ -7,20 +7,23 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { toast } from 'sonner';
-import { Loader2, Mail, Phone, ArrowLeft } from 'lucide-react';
-import { useEffect } from 'react';
+import { Loader2, Mail, Phone, ArrowLeft, Lock, Eye, EyeOff, KeyRound } from 'lucide-react';
 import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp';
 
-type AuthStep = 'identifier' | 'otp';
+type AuthMethod = 'password' | 'otp';
+type AuthStep = 'credentials' | 'otp';
 type IdentifierType = 'email' | 'phone';
 
 export default function Auth() {
   const navigate = useNavigate();
-  const { sendOtp, verifyOtp, user } = useAuth();
+  const { sendOtp, verifyOtp, signIn, user } = useAuth();
   const [loading, setLoading] = useState(false);
-  const [step, setStep] = useState<AuthStep>('identifier');
+  const [authMethod, setAuthMethod] = useState<AuthMethod>('password');
+  const [step, setStep] = useState<AuthStep>('credentials');
   const [identifierType, setIdentifierType] = useState<IdentifierType>('email');
-  const [identifier, setIdentifier] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [otp, setOtp] = useState('');
 
   useEffect(() => {
@@ -30,49 +33,71 @@ export default function Auth() {
   }, [user, navigate]);
 
   const formatPhoneNumber = (phone: string): string => {
-    // Remove all non-digit characters
     const cleaned = phone.replace(/\D/g, '');
-    
-    // If it starts with 91 and has 12 digits, it's already formatted
     if (cleaned.startsWith('91') && cleaned.length === 12) {
       return `+${cleaned}`;
     }
-    
-    // If it's a 10-digit Indian number, add +91
     if (cleaned.length === 10) {
       return `+91${cleaned}`;
     }
-    
-    // Return with + prefix if not already there
     return cleaned.startsWith('+') ? phone : `+${cleaned}`;
   };
 
-  const validateIdentifier = (): boolean => {
-    if (identifierType === 'email') {
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(identifier)) {
-        toast.error('Please enter a valid email address');
-        return false;
-      }
-    } else {
-      const cleanedPhone = identifier.replace(/\D/g, '');
-      if (cleanedPhone.length < 10) {
-        toast.error('Please enter a valid phone number');
-        return false;
-      }
-    }
-    return true;
+  const validateEmail = (email: string): boolean => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
   };
 
+  // Password Login Handler
+  const handlePasswordLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!email || !password) {
+      toast.error('Please enter email and password');
+      return;
+    }
+
+    if (!validateEmail(email)) {
+      toast.error('Please enter a valid email address');
+      return;
+    }
+
+    setLoading(true);
+    
+    const { error } = await signIn(email, password);
+    
+    if (error) {
+      toast.error(error.message || 'Invalid email or password');
+      setLoading(false);
+    } else {
+      toast.success('Successfully logged in!');
+      navigate('/admin');
+    }
+  };
+
+  // OTP Login Handlers
   const handleSendOtp = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    const identifier = identifierType === 'email' ? email : email;
     
     if (!identifier) {
       toast.error(`Please enter your ${identifierType === 'email' ? 'email' : 'phone number'}`);
       return;
     }
 
-    if (!validateIdentifier()) return;
+    if (identifierType === 'email' && !validateEmail(identifier)) {
+      toast.error('Please enter a valid email address');
+      return;
+    }
+
+    if (identifierType === 'phone') {
+      const cleanedPhone = identifier.replace(/\D/g, '');
+      if (cleanedPhone.length < 10) {
+        toast.error('Please enter a valid phone number');
+        return;
+      }
+    }
 
     setLoading(true);
     
@@ -102,6 +127,7 @@ export default function Auth() {
 
     setLoading(true);
     
+    const identifier = identifierType === 'email' ? email : email;
     const formattedIdentifier = identifierType === 'phone' 
       ? formatPhoneNumber(identifier) 
       : identifier;
@@ -118,13 +144,20 @@ export default function Auth() {
   };
 
   const handleBack = () => {
-    setStep('identifier');
+    setStep('credentials');
     setOtp('');
+  };
+
+  const toggleAuthMethod = () => {
+    setAuthMethod(prev => prev === 'password' ? 'otp' : 'password');
+    setStep('credentials');
+    setOtp('');
+    setPassword('');
   };
 
   const toggleIdentifierType = () => {
     setIdentifierType(prev => prev === 'email' ? 'phone' : 'email');
-    setIdentifier('');
+    setEmail('');
   };
 
   const schemaGraph = {
@@ -178,13 +211,99 @@ export default function Auth() {
           <CardHeader className="text-center pt-16 sm:pt-14">
             <CardTitle className="text-2xl mt-4">City Cabs Admin</CardTitle>
             <CardDescription>
-              {step === 'identifier' 
-                ? 'Sign in with OTP' 
-                : `Enter the code sent to your ${identifierType === 'email' ? 'email' : 'phone'}`}
+              {authMethod === 'password' 
+                ? 'Sign in with your credentials'
+                : step === 'credentials' 
+                  ? 'Sign in with OTP' 
+                  : `Enter the code sent to your ${identifierType === 'email' ? 'email' : 'phone'}`}
             </CardDescription>
           </CardHeader>
           <CardContent>
-            {step === 'identifier' ? (
+            {/* Password Login Form */}
+            {authMethod === 'password' && (
+              <form onSubmit={handlePasswordLogin} className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="email">Email Address</Label>
+                  <div className="relative">
+                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input
+                      id="email"
+                      type="email"
+                      placeholder="admin@citycabs.in"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      disabled={loading}
+                      className="pl-10"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="password">Password</Label>
+                  <div className="relative">
+                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input
+                      id="password"
+                      type={showPassword ? 'text' : 'password'}
+                      placeholder="••••••••"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      disabled={loading}
+                      className="pl-10 pr-10"
+                      required
+                    />
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8 p-0"
+                      onClick={() => setShowPassword(!showPassword)}
+                    >
+                      {showPassword ? (
+                        <EyeOff className="h-4 w-4 text-muted-foreground" />
+                      ) : (
+                        <Eye className="h-4 w-4 text-muted-foreground" />
+                      )}
+                    </Button>
+                  </div>
+                </div>
+                
+                <Button type="submit" className="w-full" disabled={loading}>
+                  {loading ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      Signing In...
+                    </>
+                  ) : (
+                    'Sign In'
+                  )}
+                </Button>
+
+                <div className="relative">
+                  <div className="absolute inset-0 flex items-center">
+                    <span className="w-full border-t" />
+                  </div>
+                  <div className="relative flex justify-center text-xs uppercase">
+                    <span className="bg-card px-2 text-muted-foreground">or</span>
+                  </div>
+                </div>
+
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="w-full"
+                  onClick={toggleAuthMethod}
+                  disabled={loading}
+                >
+                  <KeyRound className="mr-2 h-4 w-4" />
+                  Sign in with OTP
+                </Button>
+              </form>
+            )}
+
+            {/* OTP Login - Step 1: Enter Identifier */}
+            {authMethod === 'otp' && step === 'credentials' && (
               <form onSubmit={handleSendOtp} className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="identifier">
@@ -200,8 +319,8 @@ export default function Auth() {
                       id="identifier"
                       type={identifierType === 'email' ? 'email' : 'tel'}
                       placeholder={identifierType === 'email' ? 'admin@citycabs.in' : '+91 98765 43210'}
-                      value={identifier}
-                      onChange={(e) => setIdentifier(e.target.value)}
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
                       disabled={loading}
                       className="pl-10"
                       required
@@ -229,27 +348,42 @@ export default function Auth() {
                   </div>
                 </div>
 
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="w-full"
-                  onClick={toggleIdentifierType}
-                  disabled={loading}
-                >
-                  {identifierType === 'email' ? (
-                    <>
-                      <Phone className="mr-2 h-4 w-4" />
-                      Use Phone Number
-                    </>
-                  ) : (
-                    <>
-                      <Mail className="mr-2 h-4 w-4" />
-                      Use Email Address
-                    </>
-                  )}
-                </Button>
+                <div className="flex gap-2">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="flex-1"
+                    onClick={toggleIdentifierType}
+                    disabled={loading}
+                  >
+                    {identifierType === 'email' ? (
+                      <>
+                        <Phone className="mr-2 h-4 w-4" />
+                        Use Phone
+                      </>
+                    ) : (
+                      <>
+                        <Mail className="mr-2 h-4 w-4" />
+                        Use Email
+                      </>
+                    )}
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="flex-1"
+                    onClick={toggleAuthMethod}
+                    disabled={loading}
+                  >
+                    <Lock className="mr-2 h-4 w-4" />
+                    Password
+                  </Button>
+                </div>
               </form>
-            ) : (
+            )}
+
+            {/* OTP Login - Step 2: Enter OTP */}
+            {authMethod === 'otp' && step === 'otp' && (
               <form onSubmit={handleVerifyOtp} className="space-y-6">
                 <div className="space-y-4">
                   <div className="flex justify-center">
@@ -270,7 +404,7 @@ export default function Auth() {
                     </InputOTP>
                   </div>
                   <p className="text-sm text-center text-muted-foreground">
-                    Sent to: <span className="font-medium text-foreground">{identifier}</span>
+                    Sent to: <span className="font-medium text-foreground">{email}</span>
                   </p>
                 </div>
                 
@@ -310,7 +444,7 @@ export default function Auth() {
             )}
 
             <p className="text-xs text-muted-foreground text-center mt-4">
-              New accounts are created automatically on first login
+              Contact admin for login credentials
             </p>
           </CardContent>
         </Card>
