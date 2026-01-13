@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -12,10 +12,11 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { toast } from 'sonner';
+import { ContentPreviewModal } from './ContentPreviewModal';
 import { 
   Play, Pause, RotateCcw, CheckCircle2, XCircle, Clock, 
   Sparkles, FileText, HelpCircle, Search as SearchIcon, Loader2,
-  AlertCircle, RefreshCw, ChevronDown, Settings2
+  AlertCircle, RefreshCw, ChevronDown, Settings2, Eye, Zap
 } from 'lucide-react';
 
 interface Location {
@@ -38,20 +39,26 @@ interface GenerationLog {
   timestamp: Date;
 }
 
+interface GeneratedData {
+  content?: any[];
+  faqs?: any[];
+  seo?: any;
+}
+
 type GenerationType = 'content' | 'faqs' | 'seo';
 
-const DELAY_BETWEEN_REQUESTS = 3000; // 3 seconds to avoid rate limits
-const RATE_LIMIT_BACKOFF = 30000; // 30 seconds backoff on rate limit
+const DELAY_BETWEEN_REQUESTS = 2000;
+const RATE_LIMIT_BACKOFF = 30000;
+const MAX_RETRIES = 3;
 
-// Prompt templates for different content focuses
 const PROMPT_TEMPLATES = {
   default: '',
-  temples: 'Focus especially on temples, pilgrimage sites, and religious significance. Include details about festivals, timings, and spiritual importance.',
-  industrial: 'Focus on industrial zones, IT parks, SIPCOT areas, and corporate hubs. Include information about major companies and business travel needs.',
-  tourist: 'Focus on tourist attractions, scenic spots, viewpoints, and recreational activities. Include best time to visit and photography spots.',
-  connectivity: 'Focus on transportation connectivity - airports, railway stations, bus terminals, and highway access. Include travel time estimates.',
-  medical: 'Focus on hospitals, medical colleges, healthcare facilities, and medical tourism aspects.',
-  educational: 'Focus on educational institutions, universities, colleges, and student-friendly areas.',
+  temples: 'Focus especially on temples, pilgrimage sites, and religious significance. Include details about festivals, timings, and spiritual importance for travelers seeking darshan.',
+  industrial: 'Focus on industrial zones, IT parks, SIPCOT areas, and corporate hubs. Include information about major companies, business hotels, and corporate travel needs.',
+  tourist: 'Focus on tourist attractions, scenic spots, viewpoints, and recreational activities. Include best time to visit, photography spots, and nearby attractions.',
+  connectivity: 'Focus on transportation connectivity - airports, railway stations, bus terminals, and highway access. Include travel time estimates from Chennai.',
+  medical: 'Focus on hospitals, medical colleges, healthcare facilities, and medical tourism aspects. Include major hospitals and specialty treatments.',
+  educational: 'Focus on educational institutions, universities, colleges, and student-friendly areas. Include exam centers and educational tourism.',
 };
 
 export function BulkContentGenerator() {
@@ -61,7 +68,6 @@ export function BulkContentGenerator() {
   const [districtFilter, setDistrictFilter] = useState<string>('all');
   const [statusFilter, setStatusFilter] = useState<string>('all');
   
-  // Generation state
   const [isGenerating, setIsGenerating] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [generateTypes, setGenerateTypes] = useState<Set<GenerationType>>(new Set(['content', 'faqs', 'seo']));
@@ -72,20 +78,36 @@ export function BulkContentGenerator() {
   const [rateLimitPaused, setRateLimitPaused] = useState(false);
   const [rateLimitCountdown, setRateLimitCountdown] = useState(0);
   
-  // Custom prompt state
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [customPrompt, setCustomPrompt] = useState('');
   const [promptMode, setPromptMode] = useState<'append' | 'replace'>('append');
   const [promptTemplate, setPromptTemplate] = useState<string>('default');
   
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const [previewLocation, setPreviewLocation] = useState<Location | null>(null);
+  const [previewData, setPreviewData] = useState<GeneratedData>({});
+  
   const pauseRef = useRef(false);
   const abortRef = useRef(false);
+
+  const refreshSession = useCallback(async () => {
+    try {
+      const { data, error } = await supabase.auth.refreshSession();
+      if (error) {
+        console.error('Session refresh failed:', error);
+        return false;
+      }
+      return !!data.session;
+    } catch (e) {
+      console.error('Session refresh error:', e);
+      return false;
+    }
+  }, []);
 
   useEffect(() => {
     fetchLocationsWithStatus();
   }, []);
 
-  // Rate limit countdown timer
   useEffect(() => {
     if (rateLimitCountdown > 0) {
       const timer = setTimeout(() => {
@@ -102,6 +124,7 @@ export function BulkContentGenerator() {
   const fetchLocationsWithStatus = async () => {
     try {
       setLoading(true);
+      await refreshSession();
       
       const { data: locData, error: locError } = await supabase
         .from('tn_locations')
@@ -149,32 +172,25 @@ export function BulkContentGenerator() {
 
   const filteredLocations = locations.filter(loc => {
     const matchesDistrict = districtFilter === 'all' || loc.district === districtFilter;
-    
     if (statusFilter === 'all') return matchesDistrict;
     if (statusFilter === 'missing_content') return matchesDistrict && !loc.has_content;
     if (statusFilter === 'missing_faqs') return matchesDistrict && !loc.has_faqs;
     if (statusFilter === 'missing_seo') return matchesDistrict && !loc.has_seo;
+    if (statusFilter === 'missing_any') return matchesDistrict && (!loc.has_content || !loc.has_faqs || !loc.has_seo);
     if (statusFilter === 'complete') return matchesDistrict && loc.has_content && loc.has_faqs && loc.has_seo;
-    
     return matchesDistrict;
   });
 
   const toggleSelect = (id: string) => {
     const newSet = new Set(selectedIds);
-    if (newSet.has(id)) {
-      newSet.delete(id);
-    } else {
-      newSet.add(id);
-    }
+    if (newSet.has(id)) newSet.delete(id);
+    else newSet.add(id);
     setSelectedIds(newSet);
   };
 
   const selectAll = () => {
-    if (selectedIds.size === filteredLocations.length) {
-      setSelectedIds(new Set());
-    } else {
-      setSelectedIds(new Set(filteredLocations.map(l => l.id)));
-    }
+    if (selectedIds.size === filteredLocations.length) setSelectedIds(new Set());
+    else setSelectedIds(new Set(filteredLocations.map(l => l.id)));
   };
 
   const selectMissing = () => {
@@ -184,6 +200,7 @@ export function BulkContentGenerator() {
       (generateTypes.has('seo') && !l.has_seo)
     );
     setSelectedIds(new Set(missing.map(l => l.id)));
+    toast.success(`Selected ${missing.length} locations with missing content`);
   };
 
   const toggleGenerateType = (type: GenerationType) => {
@@ -196,13 +213,11 @@ export function BulkContentGenerator() {
     setGenerateTypes(newSet);
   };
 
-  const getLocationName = (loc: Location) => {
-    return loc.city_town || loc.taluk || loc.district;
-  };
+  const getLocationName = (loc: Location) => loc.city_town || loc.taluk || loc.district;
 
   const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
-  const generateForLocation = async (location: Location, type: GenerationType): Promise<{ success: boolean; shouldRetry?: boolean }> => {
+  const generateForLocation = async (location: Location, type: GenerationType, retryCount = 0): Promise<{ success: boolean; data?: any; shouldRetry?: boolean }> => {
     const locationName = getLocationName(location);
     
     setLogs(prev => [...prev, {
@@ -213,7 +228,6 @@ export function BulkContentGenerator() {
       timestamp: new Date(),
     }]);
 
-    // Build the custom prompt to send
     const templatePrompt = promptTemplate !== 'default' ? PROMPT_TEMPLATES[promptTemplate as keyof typeof PROMPT_TEMPLATES] : '';
     const effectiveCustomPrompt = customPrompt || templatePrompt;
 
@@ -231,65 +245,43 @@ export function BulkContentGenerator() {
         }
       });
 
-      // Handle function invocation error
       if (error) {
         const errorMessage = error.message || 'Function invocation failed';
-        
-        // Check if it's a rate limit error
         if (errorMessage.includes('429') || errorMessage.toLowerCase().includes('rate limit')) {
-          setLogs(prev => prev.map(log => 
-            log.locationId === location.id && log.type === type && log.status === 'processing'
-              ? { ...log, status: 'error', message: 'Rate limited - will retry' }
-              : log
-          ));
           return { success: false, shouldRetry: true };
         }
-        
+        if (errorMessage.includes('JWT') && retryCount < MAX_RETRIES) {
+          await refreshSession();
+          return generateForLocation(location, type, retryCount + 1);
+        }
         throw new Error(errorMessage);
       }
 
-      // Handle response with success:false
       if (data && data.success === false) {
-        const errorMessage = data.error || 'Generation failed';
-        
-        // Check for rate limit in response
-        if (data.retryAfter || errorMessage.toLowerCase().includes('rate limit')) {
-          setLogs(prev => prev.map(log => 
-            log.locationId === location.id && log.type === type && log.status === 'processing'
-              ? { ...log, status: 'error', message: 'Rate limited - will retry' }
-              : log
-          ));
+        if (data.retryAfter || data.error?.toLowerCase().includes('rate limit')) {
           return { success: false, shouldRetry: true };
         }
-        
-        // Check for credits exhausted
-        if (errorMessage.toLowerCase().includes('credit')) {
-          throw new Error('AI credits exhausted. Please add funds to continue.');
+        if (data.error?.toLowerCase().includes('credit')) {
+          throw new Error('AI credits exhausted');
         }
-        
-        throw new Error(errorMessage);
+        throw new Error(data.error);
       }
 
       setLogs(prev => prev.map(log => 
         log.locationId === location.id && log.type === type && log.status === 'processing'
-          ? { ...log, status: 'success', message: 'Generated successfully' }
+          ? { ...log, status: 'success', message: 'Generated & saved' }
           : log
       ));
 
-      return { success: true };
+      return { success: true, data: data?.data };
     } catch (error: any) {
-      console.error(`Error generating ${type} for ${locationName}:`, error);
-      
-      const errorMessage = error.message || 'Generation failed';
-      
       setLogs(prev => prev.map(log => 
         log.locationId === location.id && log.type === type && log.status === 'processing'
-          ? { ...log, status: 'error', message: errorMessage }
+          ? { ...log, status: 'error', message: error.message }
           : log
       ));
 
-      // Check if we should abort on critical errors
-      if (errorMessage.toLowerCase().includes('credit')) {
+      if (error.message?.toLowerCase().includes('credit')) {
         abortRef.current = true;
         toast.error('AI credits exhausted. Generation stopped.');
       }
@@ -304,19 +296,13 @@ export function BulkContentGenerator() {
       return;
     }
 
-    if (generateTypes.size === 0) {
-      toast.error('Please select at least one generation type');
-      return;
-    }
-
+    await refreshSession();
+    
     setIsGenerating(true);
     setIsPaused(false);
     pauseRef.current = false;
     abortRef.current = false;
-    setRateLimitPaused(false);
-    setRateLimitCountdown(0);
     setLogs([]);
-    setCurrentIndex(0);
     setProgress(0);
 
     const selectedLocations = locations.filter(l => selectedIds.has(l.id));
@@ -329,22 +315,22 @@ export function BulkContentGenerator() {
       const location = selectedLocations[i];
       setCurrentIndex(i);
 
+      if (i > 0 && i % 10 === 0) {
+        await refreshSession();
+      }
+
       for (const type of generateTypes) {
         if (abortRef.current) break;
 
-        // Wait while paused (including rate limit pause)
         while (pauseRef.current) {
           await sleep(500);
           if (abortRef.current) break;
         }
 
-        // Skip if already has this type and not replacing
         if (!replaceExisting) {
-          if (
-            (type === 'content' && location.has_content) ||
-            (type === 'faqs' && location.has_faqs) ||
-            (type === 'seo' && location.has_seo)
-          ) {
+          if ((type === 'content' && location.has_content) ||
+              (type === 'faqs' && location.has_faqs) ||
+              (type === 'seo' && location.has_seo)) {
             setLogs(prev => [...prev, {
               locationId: location.id,
               locationName: getLocationName(location),
@@ -361,23 +347,16 @@ export function BulkContentGenerator() {
 
         const result = await generateForLocation(location, type);
         
-        // Handle rate limit with automatic backoff
         if (!result.success && result.shouldRetry) {
-          toast.warning('Rate limited. Waiting 30 seconds before continuing...');
+          toast.warning('Rate limited. Waiting 30s...');
           setRateLimitPaused(true);
           setRateLimitCountdown(30);
           pauseRef.current = true;
-          setIsPaused(true);
-          
-          // Wait for countdown
           await sleep(RATE_LIMIT_BACKOFF);
           
           if (!abortRef.current) {
-            setRateLimitPaused(false);
             pauseRef.current = false;
-            setIsPaused(false);
-            
-            // Retry the same request
+            setRateLimitPaused(false);
             await generateForLocation(location, type);
           }
         }
@@ -385,7 +364,6 @@ export function BulkContentGenerator() {
         completedTasks++;
         setProgress((completedTasks / totalTasks) * 100);
 
-        // Delay between requests to avoid rate limits
         if (completedTasks < totalTasks && !abortRef.current) {
           await sleep(DELAY_BETWEEN_REQUESTS);
         }
@@ -393,42 +371,16 @@ export function BulkContentGenerator() {
     }
 
     setIsGenerating(false);
-    setIsPaused(false);
-    setRateLimitPaused(false);
-    
     await fetchLocationsWithStatus();
     
     const successCount = logs.filter(l => l.status === 'success').length;
     const errorCount = logs.filter(l => l.status === 'error').length;
-    const skippedCount = logs.filter(l => l.status === 'skipped').length;
-    
-    if (errorCount === 0) {
-      toast.success(`Generation complete! ${successCount} items generated, ${skippedCount} skipped.`);
-    } else {
-      toast.warning(`Generation complete. ${successCount} succeeded, ${errorCount} failed, ${skippedCount} skipped.`);
-    }
+    toast.success(`Done! ${successCount} generated, ${errorCount} errors`);
   };
 
-  const pauseGeneration = () => {
-    pauseRef.current = true;
-    setIsPaused(true);
-  };
-
-  const resumeGeneration = () => {
-    pauseRef.current = false;
-    setIsPaused(false);
-    setRateLimitPaused(false);
-    setRateLimitCountdown(0);
-  };
-
-  const stopGeneration = () => {
-    abortRef.current = true;
-    pauseRef.current = false;
-    setIsGenerating(false);
-    setIsPaused(false);
-    setRateLimitPaused(false);
-    setRateLimitCountdown(0);
-  };
+  const pauseGeneration = () => { pauseRef.current = true; setIsPaused(true); };
+  const resumeGeneration = () => { pauseRef.current = false; setIsPaused(false); setRateLimitPaused(false); };
+  const stopGeneration = () => { abortRef.current = true; setIsGenerating(false); setIsPaused(false); };
 
   const getStatusIcon = (status: GenerationLog['status']) => {
     switch (status) {
@@ -444,6 +396,14 @@ export function BulkContentGenerator() {
     ? locations.filter(l => selectedIds.has(l.id))[currentIndex]
     : null;
 
+  const stats = {
+    total: locations.length,
+    withContent: locations.filter(l => l.has_content).length,
+    withFaqs: locations.filter(l => l.has_faqs).length,
+    withSeo: locations.filter(l => l.has_seo).length,
+    complete: locations.filter(l => l.has_content && l.has_faqs && l.has_seo).length,
+  };
+
   if (loading) {
     return (
       <div className="flex items-center justify-center py-12">
@@ -454,25 +414,47 @@ export function BulkContentGenerator() {
 
   return (
     <div className="space-y-6">
+      {/* Stats Cards */}
+      <div className="grid grid-cols-5 gap-4">
+        <Card><CardContent className="pt-4 text-center">
+          <div className="text-2xl font-bold">{stats.total}</div>
+          <div className="text-xs text-muted-foreground">Total Locations</div>
+        </CardContent></Card>
+        <Card><CardContent className="pt-4 text-center">
+          <div className="text-2xl font-bold text-blue-500">{stats.withContent}</div>
+          <div className="text-xs text-muted-foreground">With Content</div>
+        </CardContent></Card>
+        <Card><CardContent className="pt-4 text-center">
+          <div className="text-2xl font-bold text-purple-500">{stats.withFaqs}</div>
+          <div className="text-xs text-muted-foreground">With FAQs</div>
+        </CardContent></Card>
+        <Card><CardContent className="pt-4 text-center">
+          <div className="text-2xl font-bold text-orange-500">{stats.withSeo}</div>
+          <div className="text-xs text-muted-foreground">With SEO</div>
+        </CardContent></Card>
+        <Card><CardContent className="pt-4 text-center">
+          <div className="text-2xl font-bold text-green-500">{stats.complete}</div>
+          <div className="text-xs text-muted-foreground">Complete</div>
+        </CardContent></Card>
+      </div>
+
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Sparkles className="h-5 w-5 text-primary" />
-            Bulk AI Content Generator
+            Bulk AI Content Generator v2.0
           </CardTitle>
           <CardDescription>
-            Select locations and generate content, FAQs, and SEO metadata in bulk
+            SEO/AEO/GEO optimized content with SEMRUSH keywords for Chennai Airport outstation cabs
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           {/* Filters */}
           <div className="flex flex-wrap gap-4">
             <Select value={districtFilter} onValueChange={setDistrictFilter}>
-              <SelectTrigger className="w-[180px]">
-                <SelectValue placeholder="Filter by district" />
-              </SelectTrigger>
+              <SelectTrigger className="w-[180px]"><SelectValue placeholder="Filter by district" /></SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All Districts</SelectItem>
+                <SelectItem value="all">All Districts ({locations.length})</SelectItem>
                 {districts.map(d => (
                   <SelectItem key={d} value={d}>{d}</SelectItem>
                 ))}
@@ -480,11 +462,10 @@ export function BulkContentGenerator() {
             </Select>
 
             <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger className="w-[180px]">
-                <SelectValue placeholder="Filter by status" />
-              </SelectTrigger>
+              <SelectTrigger className="w-[200px]"><SelectValue placeholder="Filter by status" /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Locations</SelectItem>
+                <SelectItem value="missing_any">Missing Any Content</SelectItem>
                 <SelectItem value="missing_content">Missing Content</SelectItem>
                 <SelectItem value="missing_faqs">Missing FAQs</SelectItem>
                 <SelectItem value="missing_seo">Missing SEO</SelectItem>
@@ -496,6 +477,7 @@ export function BulkContentGenerator() {
               {selectedIds.size === filteredLocations.length ? 'Deselect All' : 'Select All'}
             </Button>
             <Button variant="outline" size="sm" onClick={selectMissing}>
+              <Zap className="h-4 w-4 mr-1" />
               Select Missing Only
             </Button>
           </div>
@@ -504,52 +486,32 @@ export function BulkContentGenerator() {
           <div className="flex flex-wrap items-center gap-4">
             <span className="text-sm font-medium">Generate:</span>
             <div className="flex gap-2">
-              <Button
-                variant={generateTypes.has('content') ? 'default' : 'outline'}
-                size="sm"
-                onClick={() => toggleGenerateType('content')}
-                disabled={isGenerating}
-              >
-                <FileText className="h-4 w-4 mr-1" />
-                Content
-              </Button>
-              <Button
-                variant={generateTypes.has('faqs') ? 'default' : 'outline'}
-                size="sm"
-                onClick={() => toggleGenerateType('faqs')}
-                disabled={isGenerating}
-              >
-                <HelpCircle className="h-4 w-4 mr-1" />
-                FAQs
-              </Button>
-              <Button
-                variant={generateTypes.has('seo') ? 'default' : 'outline'}
-                size="sm"
-                onClick={() => toggleGenerateType('seo')}
-                disabled={isGenerating}
-              >
-                <SearchIcon className="h-4 w-4 mr-1" />
-                SEO
-              </Button>
+              {(['content', 'faqs', 'seo'] as GenerationType[]).map(type => (
+                <Button
+                  key={type}
+                  variant={generateTypes.has(type) ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => toggleGenerateType(type)}
+                  disabled={isGenerating}
+                >
+                  {type === 'content' && <FileText className="h-4 w-4 mr-1" />}
+                  {type === 'faqs' && <HelpCircle className="h-4 w-4 mr-1" />}
+                  {type === 'seo' && <SearchIcon className="h-4 w-4 mr-1" />}
+                  {type.toUpperCase()}
+                </Button>
+              ))}
             </div>
 
             <div className="flex items-center gap-2 ml-4">
-              <Switch
-                id="replace-mode"
-                checked={replaceExisting}
-                onCheckedChange={setReplaceExisting}
-                disabled={isGenerating}
-              />
-              <Label htmlFor="replace-mode" className="text-sm">
-                Replace existing
-              </Label>
+              <Switch id="replace-mode" checked={replaceExisting} onCheckedChange={setReplaceExisting} disabled={isGenerating} />
+              <Label htmlFor="replace-mode" className="text-sm">Replace existing</Label>
             </div>
           </div>
 
-          {/* Advanced Options - Custom Prompt */}
+          {/* Advanced Options */}
           <Collapsible open={showAdvanced} onOpenChange={setShowAdvanced}>
             <CollapsibleTrigger asChild>
-              <Button variant="ghost" size="sm" className="flex items-center gap-2 text-muted-foreground hover:text-foreground">
+              <Button variant="ghost" size="sm" className="flex items-center gap-2 text-muted-foreground">
                 <Settings2 className="h-4 w-4" />
                 Advanced Options
                 <ChevronDown className={`h-4 w-4 transition-transform ${showAdvanced ? 'rotate-180' : ''}`} />
@@ -558,11 +520,9 @@ export function BulkContentGenerator() {
             <CollapsibleContent className="space-y-4 pt-4">
               <div className="grid gap-4 p-4 border rounded-lg bg-muted/30">
                 <div className="space-y-2">
-                  <Label htmlFor="prompt-template">Prompt Template</Label>
+                  <Label>Prompt Template</Label>
                   <Select value={promptTemplate} onValueChange={setPromptTemplate} disabled={isGenerating}>
-                    <SelectTrigger id="prompt-template">
-                      <SelectValue placeholder="Select a template" />
-                    </SelectTrigger>
+                    <SelectTrigger><SelectValue /></SelectTrigger>
                     <SelectContent>
                       <SelectItem value="default">Default (Balanced)</SelectItem>
                       <SelectItem value="temples">Temples & Pilgrimage</SelectItem>
@@ -574,33 +534,15 @@ export function BulkContentGenerator() {
                     </SelectContent>
                   </Select>
                 </div>
-
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <Label htmlFor="custom-prompt">Custom Prompt Addition</Label>
-                    <Select value={promptMode} onValueChange={(v) => setPromptMode(v as 'append' | 'replace')} disabled={isGenerating}>
-                      <SelectTrigger className="w-32">
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="append">Append</SelectItem>
-                        <SelectItem value="replace">Replace</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
+                  <Label>Custom Prompt</Label>
                   <Textarea
-                    id="custom-prompt"
-                    placeholder="Add custom instructions for AI generation... (e.g., 'Include more details about local cuisine and street food options')"
+                    placeholder="Add custom instructions..."
                     value={customPrompt}
                     onChange={(e) => setCustomPrompt(e.target.value)}
                     disabled={isGenerating}
                     className="min-h-[80px]"
                   />
-                  <p className="text-xs text-muted-foreground">
-                    {promptMode === 'append' 
-                      ? 'Your prompt will be added to the default instructions.' 
-                      : 'Your prompt will replace the default instructions (use with caution).'}
-                  </p>
                 </div>
               </div>
             </CollapsibleContent>
@@ -610,16 +552,9 @@ export function BulkContentGenerator() {
           <ScrollArea className="h-[300px] border rounded-md p-4">
             <div className="space-y-2">
               {filteredLocations.map(loc => (
-                <div 
-                  key={loc.id} 
-                  className="flex items-center justify-between p-2 hover:bg-muted/50 rounded-md"
-                >
+                <div key={loc.id} className="flex items-center justify-between p-2 hover:bg-muted/50 rounded-md">
                   <div className="flex items-center gap-3">
-                    <Checkbox
-                      checked={selectedIds.has(loc.id)}
-                      onCheckedChange={() => toggleSelect(loc.id)}
-                      disabled={isGenerating}
-                    />
+                    <Checkbox checked={selectedIds.has(loc.id)} onCheckedChange={() => toggleSelect(loc.id)} disabled={isGenerating} />
                     <div>
                       <span className="font-medium">{loc.district}</span>
                       {loc.taluk && <span className="text-muted-foreground"> / {loc.taluk}</span>}
@@ -627,42 +562,31 @@ export function BulkContentGenerator() {
                     </div>
                   </div>
                   <div className="flex gap-1">
-                    <Badge variant={loc.has_content ? 'default' : 'outline'} className="text-xs">
-                      Content
-                    </Badge>
-                    <Badge variant={loc.has_faqs ? 'default' : 'outline'} className="text-xs">
-                      FAQs
-                    </Badge>
-                    <Badge variant={loc.has_seo ? 'default' : 'outline'} className="text-xs">
-                      SEO
-                    </Badge>
+                    <Badge variant={loc.has_content ? 'default' : 'outline'} className="text-xs">Content</Badge>
+                    <Badge variant={loc.has_faqs ? 'default' : 'outline'} className="text-xs">FAQs</Badge>
+                    <Badge variant={loc.has_seo ? 'default' : 'outline'} className="text-xs">SEO</Badge>
                   </div>
                 </div>
               ))}
             </div>
           </ScrollArea>
 
-          {/* Progress Section */}
+          {/* Progress */}
           {isGenerating && (
             <div className="space-y-3 p-4 bg-muted/30 rounded-lg">
               <div className="flex items-center justify-between">
                 <span className="text-sm font-medium">
                   Processing: {currentLocation ? getLocationName(currentLocation) : '...'}
                 </span>
-                <span className="text-sm text-muted-foreground">
-                  {currentIndex + 1} / {selectedIds.size} locations
-                </span>
+                <span className="text-sm text-muted-foreground">{currentIndex + 1} / {selectedIds.size}</span>
               </div>
               <Progress value={progress} className="h-2" />
-              <div className="flex items-center justify-between text-xs text-muted-foreground">
-                <span>{Math.round(progress)}% complete</span>
-                {rateLimitPaused && (
-                  <span className="flex items-center gap-1 text-amber-500">
-                    <AlertCircle className="h-3 w-3" />
-                    Rate limited - resuming in {rateLimitCountdown}s
-                  </span>
-                )}
-              </div>
+              {rateLimitPaused && (
+                <div className="flex items-center gap-1 text-amber-500 text-xs">
+                  <AlertCircle className="h-3 w-3" />
+                  Rate limited - resuming in {rateLimitCountdown}s
+                </div>
+              )}
             </div>
           )}
 
@@ -671,47 +595,31 @@ export function BulkContentGenerator() {
             {!isGenerating ? (
               <Button onClick={startGeneration} disabled={selectedIds.size === 0}>
                 <Play className="h-4 w-4 mr-2" />
-                Start Generation ({selectedIds.size} locations)
+                Generate ({selectedIds.size} locations × {generateTypes.size} types)
               </Button>
             ) : (
               <>
                 {isPaused && !rateLimitPaused ? (
-                  <Button onClick={resumeGeneration} variant="outline">
-                    <Play className="h-4 w-4 mr-2" />
-                    Resume
-                  </Button>
+                  <Button onClick={resumeGeneration} variant="outline"><Play className="h-4 w-4 mr-2" />Resume</Button>
                 ) : !rateLimitPaused ? (
-                  <Button onClick={pauseGeneration} variant="outline">
-                    <Pause className="h-4 w-4 mr-2" />
-                    Pause
-                  </Button>
+                  <Button onClick={pauseGeneration} variant="outline"><Pause className="h-4 w-4 mr-2" />Pause</Button>
                 ) : null}
-                <Button onClick={stopGeneration} variant="destructive">
-                  Stop
-                </Button>
+                <Button onClick={stopGeneration} variant="destructive">Stop</Button>
               </>
             )}
-            <Button 
-              variant="outline" 
-              onClick={fetchLocationsWithStatus}
-              disabled={isGenerating}
-            >
-              <RotateCcw className="h-4 w-4 mr-2" />
-              Refresh
+            <Button variant="outline" onClick={fetchLocationsWithStatus} disabled={isGenerating}>
+              <RotateCcw className="h-4 w-4 mr-2" />Refresh
             </Button>
           </div>
 
-          {/* Generation Log */}
+          {/* Log */}
           {logs.length > 0 && (
             <div className="space-y-2">
-              <h4 className="text-sm font-medium">Generation Log</h4>
+              <h4 className="text-sm font-medium">Generation Log ({logs.filter(l => l.status === 'success').length} success, {logs.filter(l => l.status === 'error').length} errors)</h4>
               <ScrollArea className="h-[200px] border rounded-md p-4">
                 <div className="space-y-2">
                   {logs.slice().reverse().map((log, idx) => (
-                    <div 
-                      key={`${log.locationId}-${log.type}-${idx}`}
-                      className="flex items-start gap-2 text-sm"
-                    >
+                    <div key={`${log.locationId}-${log.type}-${idx}`} className="flex items-start gap-2 text-sm">
                       {getStatusIcon(log.status)}
                       <div className="flex-1">
                         <span className="font-medium">{log.locationName}</span>
@@ -722,9 +630,7 @@ export function BulkContentGenerator() {
                           </span>
                         )}
                       </div>
-                      <span className="text-xs text-muted-foreground">
-                        {log.timestamp.toLocaleTimeString()}
-                      </span>
+                      <span className="text-xs text-muted-foreground">{log.timestamp.toLocaleTimeString()}</span>
                     </div>
                   ))}
                 </div>
@@ -733,6 +639,19 @@ export function BulkContentGenerator() {
           )}
         </CardContent>
       </Card>
+
+      <ContentPreviewModal
+        open={previewOpen}
+        onClose={() => setPreviewOpen(false)}
+        locationName={previewLocation ? getLocationName(previewLocation) : ''}
+        generatedContent={previewData.content}
+        generatedFaqs={previewData.faqs}
+        generatedSeo={previewData.seo}
+        onApprove={() => {
+          setPreviewOpen(false);
+          toast.success('Content approved and saved');
+        }}
+      />
     </div>
   );
 }

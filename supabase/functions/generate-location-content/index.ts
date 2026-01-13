@@ -10,6 +10,19 @@ const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 
+// Top SEMRUSH-validated keywords for outstation cab industry
+const TOP_INDUSTRY_KEYWORDS = [
+  'cabs in chennai',
+  'taxi in chennai',
+  'outstation cab chennai',
+  'one way cab chennai',
+  'drop taxi chennai',
+  'airport taxi chennai',
+  'car travels chennai',
+  'book cab online',
+  '24/7 taxi service',
+];
+
 // Normalized content type taxonomy - expanded for E-E-A-T
 const VALID_CONTENT_TYPES = [
   'airport', 'railway', 'bus_stand', 'junction', 'attraction', 'temple', 
@@ -150,69 +163,152 @@ serve(async (req) => {
     let userPrompt = '';
 
     if (generateType === 'content') {
-      systemPrompt = `You are a local travel and SEO expert for Tamil Nadu, India. Generate E-E-A-T optimized content for cab service location pages targeting international travelers arriving at Chennai Airport. Your responses must be in valid JSON format only - no markdown, no code blocks.`;
-      
-      userPrompt = `Generate comprehensive E-E-A-T focused location content for "${locationName}" in ${fullLocation} for City Cabs Chennai - targeting international travelers booking outstation cabs from Chennai Airport.
+      // Enhanced SEO/AEO/GEO optimized content prompt
+      systemPrompt = `You are an E-E-A-T certified local travel and SEO/AEO/GEO expert for Tamil Nadu, India.
+Generate content optimized for:
+- SEO (Search Engine Optimization) - keyword-rich, structured, internal linking opportunities
+- AEO (Answer Engine Optimization) - direct answers for voice search & AI assistants like Siri, Alexa, Google Assistant
+- GEO (Generative Engine Optimization) - conversational, entity-rich for AI summaries in ChatGPT, Perplexity, Gemini
 
-Return a JSON array of content items. Each item should have:
+Your content targets international travelers arriving at Chennai MAA International Airport.
+Focus on outstation cab booking to and from Chennai & Chennai Airport.
+
+TOP INDUSTRY KEYWORDS TO INCLUDE NATURALLY (not stuffed, max 2-3% density):
+${TOP_INDUSTRY_KEYWORDS.map(k => `- ${k}`).join('\n')}
+
+Your responses must be in valid JSON format only - no markdown, no code blocks.`;
+      
+      userPrompt = `Generate comprehensive E-E-A-T focused location content for "${locationName}" in ${fullLocation} for City Cabs Chennai.
+
+TARGET AUDIENCE: International travelers booking outstation one-way cabs from Chennai Airport (MAA).
+
+Return a JSON array of 12-18 content items. Each item should have:
 - content_type: One of "airport", "railway", "junction", "bus_stand", "attraction", "temple", "industrial", "hospital", "educational", "school", "university", "hotel", "food", "connectivity", "historical", "beach", "hill_station", "government", "court"
 - name: The actual name of the place/landmark (REQUIRED)
-- description: 2-3 SEO-rich sentences with relevant keywords. Focus on WHY travelers visit and LOCAL significance.
+- description: 2-3 SEO-rich sentences. Include phrases like "Chennai Airport to ${locationName}", "outstation cab from Chennai", "taxi service". Focus on WHY travelers visit and cab service relevance.
 - distance_km: Distance from Chennai as a NUMBER only (e.g., 120)
-- is_featured: true for major landmarks, false for others
+- is_featured: true for major landmarks (3-5 items), false for others
 
-IMPORTANT - Generate content in these E-E-A-T focused categories:
-1. Tourist Attractions & Landmarks (with pilgrimage/heritage tags)
-2. Temples & Religious Sites (mention festivals, timings)
+CONTENT CATEGORIES TO COVER (E-E-A-T focused):
+1. Tourist Attractions & Landmarks - mention "book cab to visit [place]"
+2. Temples & Religious Sites - include pilgrimage tourism keywords
 3. Educational Institutions (major schools, colleges, universities)
 4. Government Offices (District Collectorate, Municipality, Taluk Office)
 5. Courts & Legal (District Court if applicable)
-6. Railway Junctions & Bus Terminals
-7. Connectivity (nearby major towns/cities with distances)
-8. Local Specialties & Culture (famous food, crafts, festivals)
-9. Industrial Zones (IT parks, SIPCOT, SEZs if applicable)
-10. Hospitals & Healthcare facilities
+6. Railway Junctions & Bus Terminals - connectivity keywords
+7. Nearby Major Towns (with distances from Chennai)
+8. Local Specialties & Culture (festivals, crafts, cuisine)
+9. Industrial Zones (IT parks, SIPCOT, SEZs) - corporate travel
+10. Hospitals & Healthcare - medical tourism
+
+KEYWORD INTEGRATION EXAMPLES:
+- "International travelers can book a one way cab from Chennai Airport to ${locationName}"
+- "City Cabs Chennai provides 24/7 taxi service for outstation travel"
+- "Drop taxi available for ${locationName} from Chennai"
 
 DO NOT include any cab fare estimates or pricing information.
-Generate 12-18 relevant items covering diverse categories for comprehensive SEO coverage.
-
 Return ONLY the JSON array, no markdown code blocks, no other text.`;
+
     } else if (generateType === 'faqs') {
-      systemPrompt = `You are a customer service expert for City Cabs Chennai, specializing in outstation one-way cab bookings for international travelers arriving at Chennai MAA Airport. Generate helpful FAQs. Your responses must be in valid JSON format only - no markdown, no code blocks.`;
+      // Enhanced AEO-optimized FAQ prompt
+      systemPrompt = `You are an AEO (Answer Engine Optimization) expert for City Cabs Chennai.
+Generate FAQs optimized for:
+- Google Featured Snippets (direct, concise answers)
+- Voice Search (natural language, conversational)
+- AI Assistants (Siri, Google Assistant, Alexa)
+- Generative AI (ChatGPT, Perplexity, Gemini search answers)
+
+Focus on international travelers arriving at Chennai MAA International Airport.
+Your responses must be in valid JSON format only - no markdown, no code blocks.`;
       
-      userPrompt = `Generate 8-10 FAQs for "${locationName}" in ${fullLocation} targeting INTERNATIONAL TRAVELERS booking outstation one-way cabs from Chennai Airport (MAA).
+      userPrompt = `Generate 8-12 FAQs for "${locationName}" in ${fullLocation} targeting INTERNATIONAL TRAVELERS booking outstation one-way cabs from Chennai Airport.
 
 Return a JSON array of FAQ items. Each item should have:
-- question: A natural, commonly asked question about booking cabs to this location (REQUIRED)
-- answer: A helpful, detailed answer (2-4 sentences) with specific information (REQUIRED)
+- question: A natural, commonly asked question (voice-search friendly, starts with How/What/Where/When/Can)
+- answer: A helpful, detailed answer (80-150 words) with specific information
 
-IMPORTANT - FAQs must focus on OUTSTATION ONE-WAY CAB BOOKING:
-1. How to book one-way cab from Chennai Airport to ${locationName}?
-2. What is the distance and travel time from Chennai Airport to ${locationName}?
-3. Where will the driver meet me at Chennai Airport?
-4. What if my international flight is delayed?
-5. Can I book a cab for someone arriving from abroad?
-6. What payment options are available for international travelers?
-7. Is there any waiting charge at Chennai Airport?
-8. What vehicle types are available for outstation travel?
-9. Can I make multiple stops during the journey?
-10. What is the cancellation policy for airport pickups?
+REQUIRED FAQ TOPICS (include these exact questions customized for ${locationName}):
+1. "How to book a cab from Chennai Airport to ${locationName}?"
+   Answer: Include WhatsApp booking: +91 8428297982, online booking at cabschennai.in, 24/7 availability
 
-Keep answers focused on booking process, NOT on pricing (direct to booking form for quotes).
-Mention WhatsApp booking: +91 8428297982
+2. "What is the distance and travel time from Chennai Airport to ${locationName}?"
+   Answer: Include exact distance in km and approximate travel time
+
+3. "Where will the driver meet me at Chennai Airport for ${locationName} trip?"
+   Answer: Mention arrivals gate, flight tracking, meet & greet service
+
+4. "What if my international flight to Chennai is delayed?"
+   Answer: Mention flight tracking, free waiting, 24/7 customer support
+
+5. "What are the cab options available for Chennai to ${locationName}?"
+   Answer: Sedan (Etios, Dzire), SUV (Innova Crysta), mention one-way drop taxi
+
+6. "Is there any toll or extra charge for Chennai to ${locationName} cab?"
+   Answer: Mention toll included/separate, no hidden charges, transparent pricing
+
+7. "Can I book a cab for someone arriving from abroad at Chennai Airport?"
+   Answer: Yes, third-party booking available, share flight details, WhatsApp updates
+
+8. "What payment options are available for international travelers?"
+   Answer: UPI, Cards, Cash, foreign card accepted at many locations
+
+ADDITIONAL FAQS (choose 2-4 relevant ones):
+- Night travel safety and driver verification
+- Cancellation and modification policy
+- Multiple stops during the journey
+- Child seat availability
+- Pet-friendly cabs
+- Luggage capacity
+
+KEYWORD INTEGRATION IN ANSWERS:
+- Use "outstation cab from Chennai" naturally
+- Include "one way drop taxi"
+- Mention "24/7 taxi service Chennai"
+- Reference "book cab online"
 
 Return ONLY the JSON array, no markdown code blocks, no other text.`;
+
     } else if (generateType === 'seo') {
-      systemPrompt = `You are an SEO expert specializing in local cab service websites in India, targeting international travelers. Generate optimized meta content. Your responses must be in valid JSON format only - no markdown, no code blocks.`;
+      // Enhanced SEO/AEO/GEO meta content prompt
+      systemPrompt = `You are an SEO/AEO/GEO expert specializing in local cab service websites in India.
+Generate optimized meta content for:
+- Google Search (meta title 50-60 chars, description 150-160 chars)
+- Voice Search / Featured Snippets
+- AI-generated answers (Perplexity, ChatGPT search)
+
+Target international travelers booking outstation cabs from Chennai Airport.
+Your responses must be in valid JSON format only - no markdown, no code blocks.`;
       
-      userPrompt = `Generate SEO metadata for "${locationName}" in ${fullLocation} for City Cabs Chennai - targeting international travelers booking outstation cabs from Chennai Airport.
+      userPrompt = `Generate SEO metadata for "${locationName}" in ${fullLocation} for City Cabs Chennai.
 
 Return a JSON object with:
-- meta_title: SEO title under 60 chars. Format: "Chennai Airport to ${locationName} Cab | One-Way Taxi"
-- meta_description: 150-160 chars focusing on international travelers, airport pickup, one-way outstation cab booking. Include call-to-action.
-- hero_description: 2-3 sentences for hero section. Focus on: Chennai Airport pickup, flight tracking, meet & greet, one-way outstation service. For international travelers arriving in India.
+- meta_title: SEO title 50-60 chars. Format: "Chennai Airport to ${locationName} Cab | One-Way Taxi Service"
+  Include: location name, "cab" or "taxi", service type
+  
+- meta_description: 150-160 chars. Structure: [Service] + [Benefit] + [CTA]
+  Include: "Chennai Airport to ${locationName}", "one-way cab", "24/7", price indicator "from ₹X/km"
+  End with CTA: "Book now!" or "Get instant quote!"
+  
+- hero_description: 2-3 sentences for hero section (150-250 chars). 
+  Focus on:
+  - International travelers arriving at Chennai MAA Airport
+  - Flight tracking & meet and greet service
+  - One-way outstation cab service
+  - WhatsApp booking: +91 8428297982
+  Include action words: Book, Call, WhatsApp
+  
+KEYWORD REQUIREMENTS:
+- meta_title MUST include "Chennai" and "${locationName}" and "Cab" or "Taxi"
+- meta_description MUST include "Chennai Airport" and "one-way"
+- hero_description MUST include CTA and WhatsApp number
+
+EXAMPLES:
+meta_title: "Chennai Airport to Pondicherry Cab | One-Way Taxi ₹14/km"
+meta_description: "Book one-way cab from Chennai Airport to Pondicherry. Flight tracking, meet & greet, 24/7 service from ₹14/km. Clean cabs, verified drivers. Book now!"
+hero_description: "Arriving at Chennai Airport? Book your outstation cab to ${locationName} with flight tracking and meet & greet service. 24/7 availability, one-way drops. WhatsApp: +91 8428297982"
 
 Return ONLY the JSON object, no markdown code blocks, no other text.`;
+
     } else {
       return new Response(JSON.stringify({ 
         success: false, 
