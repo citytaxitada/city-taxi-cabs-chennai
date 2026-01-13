@@ -643,12 +643,14 @@ export function BulkContentGenerator() {
       <ContentPreviewModal
         open={previewOpen}
         onClose={() => setPreviewOpen(false)}
+        locationId={previewLocation?.id || ''}
         locationName={previewLocation ? getLocationName(previewLocation) : ''}
         generatedContent={previewData.content}
         generatedFaqs={previewData.faqs}
         generatedSeo={previewData.seo}
         onApprove={() => {
           setPreviewOpen(false);
+          fetchLocationsWithStatus();
           toast.success('Content approved and saved');
         }}
       />

@@ -25,8 +25,12 @@ import {
   Edit3,
   Save,
   Eye,
+  Loader2,
+  FileDown,
 } from 'lucide-react';
 import { TOP_INDUSTRY_KEYWORDS, getLocationKeywords } from '@/data/internalLinksMap';
+import { supabase } from '@/integrations/supabase/client';
+import { toast } from 'sonner';
 
 interface ContentItem {
   content_type: string;
@@ -50,6 +54,7 @@ interface SEOData {
 interface ContentPreviewModalProps {
   open: boolean;
   onClose: () => void;
+  locationId: string;
   locationName: string;
   generatedContent?: ContentItem[];
   generatedFaqs?: FAQItem[];
@@ -203,6 +208,7 @@ const calculateScore = (checks: { pass: boolean }[]) => {
 export function ContentPreviewModal({
   open,
   onClose,
+  locationId,
   locationName,
   generatedContent = [],
   generatedFaqs = [],
@@ -212,6 +218,7 @@ export function ContentPreviewModal({
 }: ContentPreviewModalProps) {
   const [activeTab, setActiveTab] = useState('overview');
   const [isEditing, setIsEditing] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
   const [editedSeo, setEditedSeo] = useState(generatedSeo);
   
   const seoChecks = generatedSeo ? validateSEO(generatedSeo, locationName) : [];
@@ -233,6 +240,118 @@ export function ContentPreviewModal({
     if (score >= 80) return 'bg-green-500';
     if (score >= 60) return 'bg-yellow-500';
     return 'bg-red-500';
+  };
+
+  // Save all content to database
+  const handleSaveAll = async () => {
+    if (!locationId) {
+      toast.error('Location ID is missing');
+      return;
+    }
+
+    setIsSaving(true);
+    try {
+      // Save SEO data to tn_locations
+      if (editedSeo || generatedSeo) {
+        const seoData = editedSeo || generatedSeo;
+        const { error: seoError } = await supabase
+          .from('tn_locations')
+          .update({
+            meta_title: seoData?.meta_title,
+            meta_description: seoData?.meta_description,
+            hero_description: seoData?.hero_description,
+            updated_at: new Date().toISOString(),
+          })
+          .eq('id', locationId);
+
+        if (seoError) throw seoError;
+      }
+
+      // Delete existing content and insert new
+      if (generatedContent.length > 0) {
+        await supabase
+          .from('tn_location_content')
+          .delete()
+          .eq('location_id', locationId);
+
+        const contentToInsert = generatedContent.map((item, idx) => ({
+          location_id: locationId,
+          content_type: item.content_type,
+          name: item.name,
+          description: item.description,
+          distance_km: item.distance_km,
+          is_featured: item.is_featured,
+          sort_order: idx + 1,
+        }));
+
+        const { error: contentError } = await supabase
+          .from('tn_location_content')
+          .insert(contentToInsert);
+
+        if (contentError) throw contentError;
+      }
+
+      // Delete existing FAQs and insert new
+      if (generatedFaqs.length > 0) {
+        await supabase
+          .from('tn_location_faqs')
+          .delete()
+          .eq('location_id', locationId);
+
+        const faqsToInsert = generatedFaqs.map((faq, idx) => ({
+          location_id: locationId,
+          question: faq.question,
+          answer: faq.answer,
+          sort_order: idx + 1,
+        }));
+
+        const { error: faqError } = await supabase
+          .from('tn_location_faqs')
+          .insert(faqsToInsert);
+
+        if (faqError) throw faqError;
+      }
+
+      toast.success(`Content saved for ${locationName}`);
+      onApprove();
+    } catch (error: any) {
+      console.error('Save error:', error);
+      toast.error(error.message || 'Failed to save content');
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  // Save as draft (just SEO for now)
+  const handleSaveDraft = async () => {
+    if (!locationId) {
+      toast.error('Location ID is missing');
+      return;
+    }
+
+    setIsSaving(true);
+    try {
+      const seoData = editedSeo || generatedSeo;
+      if (seoData) {
+        const { error } = await supabase
+          .from('tn_locations')
+          .update({
+            meta_title: seoData.meta_title,
+            meta_description: seoData.meta_description,
+            hero_description: seoData.hero_description,
+            updated_at: new Date().toISOString(),
+          })
+          .eq('id', locationId);
+
+        if (error) throw error;
+      }
+      
+      toast.success('Draft saved successfully');
+    } catch (error: any) {
+      toast.error(error.message || 'Failed to save draft');
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   return (
@@ -621,8 +740,20 @@ export function ContentPreviewModal({
             </Badge>
           </div>
           <div className="flex gap-2">
-            <Button variant="outline" onClick={onClose}>
+            <Button variant="outline" onClick={onClose} disabled={isSaving}>
               Cancel
+            </Button>
+            <Button 
+              variant="secondary"
+              onClick={handleSaveDraft}
+              disabled={isSaving}
+            >
+              {isSaving ? (
+                <Loader2 className="h-4 w-4 mr-1 animate-spin" />
+              ) : (
+                <FileDown className="h-4 w-4 mr-1" />
+              )}
+              Save Draft
             </Button>
             {isEditing && editedSeo && (
               <Button 
@@ -631,14 +762,19 @@ export function ContentPreviewModal({
                   onEdit?.('seo', editedSeo);
                   setIsEditing(false);
                 }}
+                disabled={isSaving}
               >
                 <Save className="h-4 w-4 mr-1" />
                 Save Edits
               </Button>
             )}
-            <Button onClick={onApprove}>
-              <CheckCircle2 className="h-4 w-4 mr-1" />
-              Approve & Publish
+            <Button onClick={handleSaveAll} disabled={isSaving}>
+              {isSaving ? (
+                <Loader2 className="h-4 w-4 mr-1 animate-spin" />
+              ) : (
+                <CheckCircle2 className="h-4 w-4 mr-1" />
+              )}
+              Save & Publish
             </Button>
           </div>
         </DialogFooter>
