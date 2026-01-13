@@ -164,27 +164,18 @@ export default function Auth() {
         </script>
       </Helmet>
 
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 via-background to-secondary/5 px-4">
-        <Card className="w-full max-w-md relative">
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 via-background to-secondary/5 px-4 py-8">
+        <Card className="w-full max-w-md relative mx-4">
           <Button
             variant="ghost"
             size="sm"
             onClick={() => navigate('/')}
-            className="absolute left-4 top-4"
+            className="absolute left-2 top-2 sm:left-4 sm:top-4 min-h-[44px] min-w-[44px] z-10"
           >
             <ArrowLeft className="h-4 w-4 mr-1" />
-            Home
+            <span className="hidden sm:inline">Home</span>
           </Button>
-          <CardHeader className="text-center pt-12">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => navigate('/')}
-              className="absolute left-4 top-4"
-            >
-              <ArrowLeft className="h-4 w-4 mr-1" />
-              Back to Home
-            </Button>
+          <CardHeader className="text-center pt-16 sm:pt-14">
             <CardTitle className="text-2xl mt-4">City Cabs Admin</CardTitle>
             <CardDescription>
               {step === 'identifier' 

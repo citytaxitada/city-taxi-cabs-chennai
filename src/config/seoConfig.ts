@@ -3,7 +3,7 @@
 // to prevent duplicate content issues and improve search rankings
 
 export const siteConfig = {
-  siteName: "City Cabs Outstation",
+  siteName: "City Cabs Chennai",
   siteUrl: "https://cabschennai.in",
   defaultImage: "/og-image.jpg",
   phone: "+91-8428297982",
@@ -16,19 +16,26 @@ export const siteConfig = {
   }
 };
 
+// Top 5 Trending Keywords (Based on Google Trends 5-year data):
+// 1. "cabs in chennai" - Primary (highest volume)
+// 2. "taxi in chennai" - Secondary
+// 3. "car rental in chennai" - For local services
+// 4. "car travels in chennai" - For outstation
+// 5. "drop taxi" / "one way cab" / "online cab booking" - Action keywords
+
 // Page-specific SEO data for all static pages (~35 pages)
 // Each page has UNIQUE title, description, and keywords to prevent cannibalization
 export const pageSEO = {
   home: {
-    title: "City Cabs Chennai | Outstation Taxi Service | One Way & Round Trip",
-    description: "Best outstation cab service from Chennai. Airport transfers from ₹600, one-way ₹14/km, round trip ₹13/km. 24/7 booking to Bangalore, Pondicherry, Tirupati & more.",
-    keywords: ["Chennai outstation cab", "one way taxi Chennai", "drop taxi service Chennai"],
-    h1: "Chennai Outstation Cab Service"
+    title: "Cabs in Chennai | Taxi in Chennai | Outstation & Airport | 24/7",
+    description: "Book cabs in Chennai for outstation trips & airport transfers. Taxi in Chennai from ₹13/km. Car rental in Chennai with professional drivers. One way cab, drop taxi service. Get quote now!",
+    keywords: ["cabs in chennai", "taxi in chennai", "car rental in chennai", "car travels in chennai", "drop taxi", "one way cab Chennai", "online cab booking"],
+    h1: "Cabs in Chennai - Outstation & Airport Taxi Service"
   },
   services: {
-    title: "Cab Services in Chennai | Airport, Outstation & Local Taxi | City Cabs",
-    description: "Professional taxi services - airport transfers, outstation trips, local rentals, tour packages. 24/7 availability, transparent pricing, verified drivers.",
-    keywords: ["cab services Chennai", "Chennai taxi services", "local taxi rental Chennai"],
+    title: "Cab Services in Chennai | Taxi in Chennai | Airport & Outstation",
+    description: "Professional taxi services in Chennai - airport transfers, outstation trips, car rental in Chennai. 24/7 availability, transparent pricing, verified drivers.",
+    keywords: ["cab services Chennai", "taxi in chennai", "car rental in chennai", "local taxi rental Chennai"],
     h1: "Cab Services in Chennai"
   },
   about: {
@@ -74,15 +81,15 @@ export const pageSEO = {
     h1: "Book Reliable Cab in Chennai"
   },
   oneWayCab: {
-    title: "One Way Cab Chennai | Drop Taxi Service | Pay Only One Side | City Cabs",
-    description: "One-way drop taxi from Chennai. Pay only for one side journey. Sedan ₹14/km, SUV ₹20/km. No return fare. 24/7 booking to any destination.",
-    keywords: ["one way cab Chennai", "drop taxi Chennai", "single side taxi"],
+    title: "One Way Cab Chennai | Drop Taxi | Pay Only One Side | City Cabs",
+    description: "One-way drop taxi from Chennai. Pay only for one side journey. Best cabs in Chennai, taxi in Chennai from ₹14/km. No return fare. 24/7 online cab booking.",
+    keywords: ["one way cab Chennai", "drop taxi", "cabs in chennai", "online cab booking", "single side taxi"],
     h1: "One Way Cab Chennai"
   },
   roundTrip: {
-    title: "Round Trip Taxi Chennai | Multi-Day Outstation Tours | City Cabs",
-    description: "Round trip cab packages from Chennai. ₹13/km sedan, ₹17/km SUV. 250km/day included. Temple tours, weekend getaways, corporate travel. Same driver throughout.",
-    keywords: ["round trip taxi Chennai", "multi-day cab Chennai", "outstation tour packages"],
+    title: "Round Trip Taxi Chennai | Car Travels in Chennai | City Cabs",
+    description: "Round trip cab packages from Chennai. Car travels in Chennai ₹13/km. 250km/day included. Temple tours, weekend getaways. Book taxi online 24/7.",
+    keywords: ["round trip taxi Chennai", "car travels in chennai", "multi-day cab Chennai", "outstation tour packages"],
     h1: "Round Trip Taxi from Chennai"
   },
   outstationTaxi: {
