@@ -16,6 +16,29 @@ export const siteConfig = {
   }
 };
 
+// Centralized NAP (Name, Address, Phone) for structured data consistency
+export const companyNAP = {
+  name: "City Cabs Chennai",
+  telephone: "+918428297982",
+  email: "booking@cabschennai.in",
+  address: {
+    "@type": "PostalAddress" as const,
+    streetAddress: "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
+    addressLocality: "Chennai",
+    addressRegion: "Tamil Nadu",
+    postalCode: "600101",
+    addressCountry: "IN"
+  },
+  openingHours: "Mo-Su 00:00-23:59",
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification" as const,
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    opens: "00:00",
+    closes: "23:59"
+  },
+  responseTime: "Within 5 minutes"
+};
+
 // Top 5 Trending Keywords (Based on Google Trends 5-year data):
 // 1. "cabs in chennai" - Primary (highest volume)
 // 2. "taxi in chennai" - Secondary

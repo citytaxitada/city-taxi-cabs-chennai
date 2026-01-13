@@ -85,7 +85,22 @@ const Locations = () => {
         "@type": "LocalBusiness",
         "name": "City Cabs Chennai",
         "image": "https://cabschennai.in/city-cabs-logo-new.webp",
-        "telephone": "+91-8428297982",
+        "telephone": "+918428297982",
+        "email": "booking@cabschennai.in",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
+          "addressLocality": "Chennai",
+          "addressRegion": "Tamil Nadu",
+          "postalCode": "600101",
+          "addressCountry": "IN"
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "00:00",
+          "closes": "23:59"
+        },
         "areaServed": chennaiLocalities.map(loc => ({
           "@type": "City",
           "name": `${loc.name}, Chennai`

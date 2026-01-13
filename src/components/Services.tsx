@@ -131,11 +131,14 @@ const Services = () => {
         "provider": {
           "@type": "LocalBusiness",
           "name": "City Cabs Chennai",
-          "telephone": "+91-9876543210",
+          "telephone": "+918428297982",
+          "email": "booking@cabschennai.in",
           "address": {
             "@type": "PostalAddress",
+            "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
             "addressLocality": "Chennai",
             "addressRegion": "Tamil Nadu",
+            "postalCode": "600101",
             "addressCountry": "IN"
           },
           "areaServed": {
