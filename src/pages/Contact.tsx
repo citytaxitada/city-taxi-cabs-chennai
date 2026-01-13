@@ -135,13 +135,7 @@ export default function Contact() {
           "closes": "23:59"
         },
         "priceRange": "₹₹",
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.8",
-          "bestRating": "5",
-          "worstRating": "1",
-          "ratingCount": "350"
-        },
+        "aggregateRating": { "@id": "https://cabschennai.in/#aggregaterating" },
         "areaServed": { "@type": "City", "name": "Chennai" }
       },
       {
