@@ -69,13 +69,7 @@ const Footer = () => {
       "opens": "00:00",
       "closes": "23:59"
     },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.8",
-      "bestRating": "5",
-      "worstRating": "1",
-      "ratingCount": "2450"
-    },
+    "aggregateRating": { "@id": "https://cabschennai.in/#aggregaterating" },
     "areaServed": [
       { "@type": "City", "name": "Chennai" },
       { "@type": "State", "name": "Tamil Nadu" },

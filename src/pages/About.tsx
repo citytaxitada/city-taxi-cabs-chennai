@@ -31,14 +31,14 @@ export default function About() {
         "@type": "AboutPage",
         "@id": "https://cabschennai.in/about#aboutpage",
         "url": "https://cabschennai.in/about",
-        "name": "About City Cabs Outstation",
-        "description": "Learn about City Cabs Outstation - Your trusted partner for premium outstation cab services in Chennai.",
-        "isPartOf": { "@id": "https://cabschennai.in/about#website" }
+        "name": "About City Cabs Chennai",
+        "description": "Learn about City Cabs Chennai - Your trusted partner for premium outstation cab services in Chennai.",
+        "isPartOf": { "@id": "https://cabschennai.in/#website" }
       },
       {
         "@type": "LocalBusiness",
-        "@id": "https://cabschennai.in/about#localbusiness",
-        "name": "City Cabs Outstation",
+        "@id": "https://cabschennai.in/#localbusiness",
+        "name": "City Cabs Chennai",
         "image": "https://cabschennai.in/og-image.jpg",
         "url": "https://cabschennai.in",
         "address": {
@@ -51,7 +51,7 @@ export default function About() {
         },
         "geo": { "@id": "https://cabschennai.in/about#geo" },
         "telephone": "+918428297982",
-        "aggregateRating": { "@id": "https://cabschennai.in/about#rating" },
+        "aggregateRating": { "@id": "https://cabschennai.in/#aggregaterating" },
         "openingHoursSpecification": {
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
@@ -62,19 +62,10 @@ export default function About() {
       {
         "@type": "Review",
         "@id": "https://cabschennai.in/about#review",
-        "itemReviewed": { "@id": "https://cabschennai.in/about#localbusiness" },
+        "itemReviewed": { "@id": "https://cabschennai.in/#localbusiness" },
         "author": { "@type": "Person", "name": "Verified Customer" },
         "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
         "reviewBody": "Excellent service with professional drivers and well-maintained vehicles. Highly recommended for outstation trips."
-      },
-      {
-        "@type": "AggregateRating",
-        "@id": "https://cabschennai.in/about#rating",
-        "itemReviewed": { "@id": "https://cabschennai.in/about#localbusiness" },
-        "ratingValue": "4.8",
-        "bestRating": "5",
-        "worstRating": "1",
-        "ratingCount": "250"
       },
       {
         "@type": "BreadcrumbList",
@@ -86,15 +77,15 @@ export default function About() {
       },
       {
         "@type": "WebSite",
-        "@id": "https://cabschennai.in/about#website",
+        "@id": "https://cabschennai.in/#website",
         "url": "https://cabschennai.in",
-        "name": "City Cabs Outstation",
-        "publisher": { "@id": "https://cabschennai.in/about#organization" }
+        "name": "City Cabs Chennai",
+        "publisher": { "@id": "https://cabschennai.in/#organization" }
       },
       {
         "@type": "Organization",
-        "@id": "https://cabschennai.in/about#organization",
-        "name": "City Cabs Outstation",
+        "@id": "https://cabschennai.in/#organization",
+        "name": "City Cabs Chennai",
         "url": "https://cabschennai.in",
         "logo": { "@id": "https://cabschennai.in/about#logo" },
         "address": {

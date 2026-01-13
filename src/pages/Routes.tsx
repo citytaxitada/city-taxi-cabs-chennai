@@ -95,7 +95,7 @@ const Routes = () => {
       {
         "@type": "LocalBusiness",
         "@id": "https://cabschennai.in/#localbusiness",
-        "name": "City Cabs Outstation",
+        "name": "City Cabs Chennai",
         "image": "https://cabschennai.in/city-cabs-logo-new.webp",
         "telephone": "+91-8428297982",
         "email": "booking@cabschennai.in",
@@ -200,13 +200,6 @@ const Routes = () => {
           ]
         }
       },
-      {
-        "@type": "AggregateRating",
-        "itemReviewed": { "@id": "https://cabschennai.in/#localbusiness" },
-        "ratingValue": "4.8",
-        "reviewCount": "2450",
-        "bestRating": "5"
-      }
     ]
   };
 
