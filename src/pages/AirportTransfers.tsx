@@ -150,7 +150,16 @@ const AirportTransfers = () => {
           "@type": "LocalBusiness",
           "name": "City Cabs Chennai",
           "image": "https://cabschennai.in/city-cabs-logo.webp",
-          "telephone": "+918428297982"
+          "telephone": "+918428297982",
+          "email": "booking@cabschennai.in",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
+            "addressLocality": "Chennai",
+            "addressRegion": "Tamil Nadu",
+            "postalCode": "600101",
+            "addressCountry": "IN"
+          }
         },
         "potentialAction": {
           "@type": "ReserveAction",
