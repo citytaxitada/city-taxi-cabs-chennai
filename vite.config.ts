@@ -24,6 +24,9 @@ export default defineConfig(({ mode }) => ({
       ],
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,webp,avif,svg,woff2}'],
+        cleanupOutdatedCaches: true,
+        skipWaiting: true,
+        clientsClaim: true,
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
@@ -80,8 +83,9 @@ export default defineConfig(({ mode }) => ({
             }
           }
         ],
-        navigateFallback: '/offline.html',
-        navigateFallbackDenylist: [/^\/api/, /^\/admin/]
+        // Disable navigateFallback to prevent offline page showing in preview
+        navigateFallback: null,
+        navigateFallbackDenylist: [/^\/api/, /^\/admin/, /^\/auth/, /^\/__/]
       },
       manifest: {
         name: 'City Cabs Chennai - Airport Taxi & Outstation Cabs',

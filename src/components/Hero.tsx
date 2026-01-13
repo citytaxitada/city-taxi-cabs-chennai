@@ -238,7 +238,7 @@ const Hero = () => {
             Chennai's Most Trusted Outstation Cab Service
           </h1>
           <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-6 md:mb-8 text-center px-2">
-            Safe, Comfortable & Affordable Cab Booking Across Chennai
+            Safe, Comfortable & Affordable Cab Booking Across Chennai, Gummidipoondi, Tamil Nadu, Puducherry, Sri City, Tada & Nellore
           </p>
           
           {/* Airport Transfer Quick Link */}
