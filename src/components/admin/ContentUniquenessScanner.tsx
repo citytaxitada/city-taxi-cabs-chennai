@@ -405,40 +405,79 @@ const ContentUniquenessScanner = () => {
   const regenerateAllDuplicateQuestions = async () => {
     setRegenerating('all');
     let regenerated = 0;
+    let failed = 0;
 
     try {
+      // Get all unique location IDs from duplicate questions
       const uniqueLocationIds = [...new Set(duplicateQuestions.flatMap(d => d.locationIds))];
+      const totalLocations = uniqueLocationIds.length;
       
-      for (const locationId of uniqueLocationIds.slice(0, 5)) { // Limit to 5 at a time
-        const { data: location, error: locError } = await supabase
-          .from('tn_locations')
-          .select('id, district, taluk, city_town, location_type')
-          .eq('id', locationId)
-          .single();
+      toast.info(`Starting regeneration for ${totalLocations} locations...`, { duration: 3000 });
 
-        if (locError) continue;
+      // Process ALL locations, not just 5
+      for (let i = 0; i < uniqueLocationIds.length; i++) {
+        const locationId = uniqueLocationIds[i];
+        
+        try {
+          const { data: location, error: locError } = await supabase
+            .from('tn_locations')
+            .select('id, district, taluk, city_town, location_type')
+            .eq('id', locationId)
+            .single();
 
-        const { data, error } = await supabase.functions.invoke('generate-location-content', {
-          body: {
-            locationId: location.id,
-            district: location.district,
-            taluk: location.taluk,
-            cityTown: location.city_town,
-            generateType: 'faqs',
-            replaceExisting: true,
-            locationType: location.location_type || 'town'
+          if (locError) {
+            failed++;
+            continue;
           }
-        });
 
-        if (!error && data?.success) {
-          regenerated++;
+          // First delete existing FAQs for this location to ensure fresh generation
+          const { error: deleteError } = await supabase
+            .from('tn_location_faqs')
+            .delete()
+            .eq('location_id', locationId);
+
+          if (deleteError) {
+            console.error(`Failed to delete FAQs for ${locationId}:`, deleteError);
+          }
+
+          // Generate new FAQs
+          const { data, error } = await supabase.functions.invoke('generate-location-content', {
+            body: {
+              locationId: location.id,
+              district: location.district,
+              taluk: location.taluk,
+              cityTown: location.city_town,
+              generateType: 'faqs',
+              replaceExisting: true,
+              locationType: location.location_type || 'town'
+            }
+          });
+
+          if (!error && data?.success) {
+            regenerated++;
+          } else {
+            failed++;
+          }
+
+          // Progress toast every 10 locations
+          if ((i + 1) % 10 === 0) {
+            toast.info(`Progress: ${i + 1}/${totalLocations} locations processed...`, { duration: 2000 });
+          }
+
+          // Small delay to avoid rate limiting
+          await new Promise(resolve => setTimeout(resolve, 300));
+        } catch (err) {
+          failed++;
+          console.error(`Error processing location ${locationId}:`, err);
         }
-
-        // Small delay to avoid rate limiting
-        await new Promise(resolve => setTimeout(resolve, 500));
       }
 
-      toast.success(`Regenerated FAQs for ${regenerated} locations`);
+      if (regenerated > 0) {
+        toast.success(`✅ Regenerated FAQs for ${regenerated} locations${failed > 0 ? ` (${failed} failed)` : ''}`);
+      } else {
+        toast.error('Failed to regenerate any FAQs');
+      }
+      
       scanContent();
     } catch (error) {
       console.error('Error regenerating all:', error);
