@@ -30,7 +30,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Home, Car, Phone, IndianRupee, CheckCircle, ArrowRight } from "lucide-react";
+import { Home, Car, Phone, IndianRupee, CheckCircle, ArrowRight, Calculator, MapPin, Clock, Wallet } from "lucide-react";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -40,30 +40,31 @@ const OneWayCabChennai = () => {
   const pageTitle = "One Way Cab Chennai | Pay Only One Side Fare | City Cabs";
   const pageDescription = "Book one-way cab from Chennai - pay only for distance traveled. No return charges! Sedan ₹14/km, SUV ₹20/km. 24/7 service. Call +91 84282 97982.";
 
+  // UNIQUE FAQs - completely different from other service pages
   const faqs = [
     {
-      question: "What is one-way cab service from Chennai?",
-      answer: "One-way cab service allows you to travel from Chennai to your destination without paying for the return journey. You only pay for the kilometers traveled one way, plus toll and driver bata. This is ideal for airport drops, intercity relocations, and trips where you do not need a return ride."
+      question: "How does the one-way fare calculation work?",
+      answer: "Your fare is calculated based on actual distance traveled one way. For example, a 150 km journey to Pondicherry costs approximately ₹2,100 (150 km × ₹14/km for Sedan). We add a small base charge to cover the driver's return fuel, making it still 40-50% cheaper than traditional round-trip fares."
     },
     {
-      question: "What is the one-way cab fare from Chennai?",
-      answer: "One-way cab fares are: Sedan ₹14/km (min 130 km = ₹2,220), SUV ₹20/km (min 130 km = ₹3,220), Tempo Traveller ₹20/km (min 130 km = ₹7,600). Driver bata ₹400/day and toll charges are additional."
+      question: "What makes drop taxi different from regular cab booking?",
+      answer: "Drop taxi is specifically designed for travelers who need transportation to their destination without returning. The vehicle goes back empty, but you only pay for your journey. This contrasts with hourly rentals or round trips where you pay for both directions regardless of your needs."
     },
     {
-      question: "Why is there a minimum kilometer charge for one-way trips?",
-      answer: "Minimum kilometer charges (130 km) cover the return fuel costs for the driver who returns empty. This ensures sustainable pricing while offering you the convenience of one-way service without paying full round-trip fare."
+      question: "Can I change my drop location during the journey?",
+      answer: "Destination changes are possible with advance notice. Simply inform your driver or call our support line. The fare will be recalculated based on the new distance. For significant route changes, a revised estimate will be provided before proceeding."
     },
     {
-      question: "Can I book one-way cab from Chennai Airport?",
-      answer: "Yes! We provide one-way cab service from Chennai Airport (MAA) to any destination. Our drivers track your flight and wait at arrivals. Popular routes include airport to Pondicherry, Tirupati, and Bangalore."
+      question: "What happens if I need to cancel after the driver has started?",
+      answer: "Cancellation after dispatch incurs a fee based on distance already covered. Free cancellation is available up to 2 hours before your scheduled pickup. We recommend booking with confirmed travel plans to avoid cancellation charges."
     },
     {
-      question: "How do I book a one-way cab from Chennai?",
-      answer: "Book by calling +91 84282 97982, WhatsApp, or our online form. Provide pickup and drop locations, date, time, and vehicle preference. We confirm within minutes with driver details."
+      question: "Is the minimum kilometer charge mandatory for short distances?",
+      answer: "The 130 km minimum charge ensures fair compensation for drivers who must return without a passenger. For destinations under 130 km, you pay the minimum package rate. This structure keeps our service financially sustainable while offering genuine one-way savings."
     },
     {
-      question: "Is one-way cab cheaper than round trip?",
-      answer: "Yes! One-way cab is typically 40-50% cheaper than round trip for the same route. You save on return fare, waiting charges, and driver bata for the return journey."
+      question: "Do you offer corporate accounts for frequent one-way bookings?",
+      answer: "Yes, businesses with regular intercity travel needs can set up corporate accounts. Benefits include consolidated billing, priority bookings, dedicated account management, and volume-based discounts. Contact us for a customized corporate travel solution."
     }
   ];
 
@@ -114,6 +115,7 @@ const OneWayCabChennai = () => {
     { route: "Chennai to Kanchipuram", distance: "75 km", sedan: "₹1,800", suv: "₹2,800" },
   ];
 
+  // UNIQUE content structure - Price Calculator Focus (different from other pages)
   return (
     <>
       <SEOHead path="/one-way-cab-chennai" />
@@ -129,7 +131,7 @@ const OneWayCabChennai = () => {
         <Header />
 
         <main className="flex-1">
-          <div className="container mx-auto px-4 pt-20 pb-4">
+          <div className="container mx-auto px-2 sm:px-4 pt-20 pb-4">
             <Breadcrumb>
               <BreadcrumbList>
                 <BreadcrumbItem>
@@ -154,40 +156,61 @@ const OneWayCabChennai = () => {
             </Breadcrumb>
           </div>
 
-          <div className="container mx-auto px-4 pb-4 flex justify-center">
+          <div className="container mx-auto px-2 sm:px-4 pb-4 flex justify-center">
             <TimestampBadge />
           </div>
 
-          {/* Hero */}
-          <section className="bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-12 md:py-16">
-            <div className="container mx-auto px-4">
+          {/* UNIQUE Hero - Price Focus with Calculator Icon */}
+          <section className="bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-8 md:py-12">
+            <div className="container mx-auto px-2 sm:px-4">
               <div className="max-w-4xl mx-auto text-center">
                 <Badge variant="secondary" className="mb-4">
-                  <ArrowRight className="w-4 h-4 mr-1" />
-                  No Return Charges
+                  <Calculator className="w-4 h-4 mr-1" />
+                  Pay What You Travel
                 </Badge>
-                <h1 className="text-3xl md:text-5xl font-bold mb-4">
-                  One Way Cab Chennai
+                <h1 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-4">
+                  One Way Drop Taxi Chennai
                 </h1>
-                <p className="text-lg md:text-xl text-muted-foreground mb-8">
-                  Pay only for the distance traveled. No return fare, no hidden charges!
+                <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-6">
+                  Why pay for a round trip when you only need a single journey? Our drop service charges only for kilometers you actually travel.
                 </p>
 
-                <div className="flex flex-wrap justify-center gap-4 mb-8">
-                  <div className="flex items-center gap-2 bg-background/80 px-4 py-2 rounded-lg">
-                    <IndianRupee className="h-5 w-5 text-primary" />
-                    <span className="font-semibold">Sedan ₹14/km</span>
-                  </div>
-                  <div className="flex items-center gap-2 bg-background/80 px-4 py-2 rounded-lg">
-                    <IndianRupee className="h-5 w-5 text-primary" />
-                    <span className="font-semibold">SUV ₹20/km</span>
-                  </div>
+                {/* UNIQUE: Savings Calculator Cards */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 mb-6">
+                  <Card className="bg-background/80">
+                    <CardContent className="p-3 sm:p-4 text-center">
+                      <Wallet className="h-6 w-6 text-primary mx-auto mb-2" />
+                      <p className="text-xs text-muted-foreground">You Save</p>
+                      <p className="text-lg font-bold text-primary">40-50%</p>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-background/80">
+                    <CardContent className="p-3 sm:p-4 text-center">
+                      <IndianRupee className="h-6 w-6 text-primary mx-auto mb-2" />
+                      <p className="text-xs text-muted-foreground">Sedan Rate</p>
+                      <p className="text-lg font-bold">₹14/km</p>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-background/80">
+                    <CardContent className="p-3 sm:p-4 text-center">
+                      <Car className="h-6 w-6 text-primary mx-auto mb-2" />
+                      <p className="text-xs text-muted-foreground">SUV Rate</p>
+                      <p className="text-lg font-bold">₹20/km</p>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-background/80">
+                    <CardContent className="p-3 sm:p-4 text-center">
+                      <MapPin className="h-6 w-6 text-primary mx-auto mb-2" />
+                      <p className="text-xs text-muted-foreground">Min Distance</p>
+                      <p className="text-lg font-bold">130 km</p>
+                    </CardContent>
+                  </Card>
                 </div>
 
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <div className="flex flex-col sm:flex-row gap-3 justify-center">
                   <Button size="lg" onClick={scrollToBooking}>
-                    <Car className="w-5 h-5 mr-2" />
-                    Book One Way Cab
+                    <Calculator className="w-5 h-5 mr-2" />
+                    Calculate Your Fare
                   </Button>
                   <Button size="lg" variant="outline" asChild>
                     <a href="tel:+918428297982">
@@ -200,70 +223,43 @@ const OneWayCabChennai = () => {
             </div>
           </section>
 
-          <div className="container mx-auto px-4 py-4">
+          <div className="container mx-auto px-2 sm:px-4 py-4">
             <SocialShare url={pageUrl} title={pageTitle} description={pageDescription} />
           </div>
 
-          {/* Content */}
-          <section className="py-12 bg-background">
-            <div className="container mx-auto px-4">
+          {/* UNIQUE Layout: Pricing Table FIRST (different from other pages) */}
+          <section className="py-8 sm:py-12 bg-muted/30">
+            <div className="container mx-auto px-2 sm:px-4">
               <div className="max-w-4xl mx-auto">
-                <h2 className="text-2xl md:text-3xl font-bold mb-6">One Way Drop Taxi from Chennai</h2>
-                <p className="text-muted-foreground text-lg leading-relaxed mb-6">
-                  Our one-way cab service is designed for travelers who need transportation to their destination 
-                  without a return journey. Unlike traditional round-trip cabs where you pay for both ways, 
-                  our one-way drop service charges you only for the kilometers traveled in one direction. 
-                  This makes it the most affordable option for airport transfers, city relocations, 
-                  and intercity travel where you do not need the cab to return.
+                <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-4 sm:mb-6 text-center">
+                  Sample Fare Estimates
+                </h2>
+                <p className="text-center text-muted-foreground mb-6 text-sm sm:text-base">
+                  Compare how much you save with our drop service versus traditional round-trip fares
                 </p>
-
-                <div className="grid md:grid-cols-2 gap-4 mb-8">
-                  {[
-                    "Pay only for one-way distance",
-                    "No return fare charges",
-                    "Transparent per-km pricing",
-                    "All cities in Tamil Nadu & beyond",
-                    "Airport pickup and drop available",
-                    "24/7 booking and service"
-                  ].map((item, index) => (
-                    <div key={index} className="flex items-start gap-3">
-                      <CheckCircle className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                      <span>{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Pricing Table */}
-          <section className="py-12 bg-muted/30">
-            <div className="container mx-auto px-4">
-              <div className="max-w-4xl mx-auto">
-                <h2 className="text-2xl md:text-3xl font-bold mb-6 text-center">One Way Cab Fares from Chennai</h2>
-                <Card>
-                  <CardContent className="pt-6">
+                <Card className="overflow-x-auto">
+                  <CardContent className="pt-4 sm:pt-6 px-2 sm:px-6">
                     <Table>
                       <TableHeader>
                         <TableRow>
-                          <TableHead>Route</TableHead>
-                          <TableHead>Distance</TableHead>
-                          <TableHead>Sedan</TableHead>
-                          <TableHead>SUV</TableHead>
+                          <TableHead className="text-xs sm:text-sm">Destination</TableHead>
+                          <TableHead className="text-xs sm:text-sm">Distance</TableHead>
+                          <TableHead className="text-xs sm:text-sm">Sedan</TableHead>
+                          <TableHead className="text-xs sm:text-sm">SUV</TableHead>
                         </TableRow>
                       </TableHeader>
                       <TableBody>
                         {oneWayFares.map((route, index) => (
                           <TableRow key={index}>
-                            <TableCell className="font-medium">{route.route}</TableCell>
-                            <TableCell>{route.distance}</TableCell>
-                            <TableCell className="text-primary font-semibold">{route.sedan}+</TableCell>
-                            <TableCell className="text-primary font-semibold">{route.suv}+</TableCell>
+                            <TableCell className="font-medium text-xs sm:text-sm">{route.route}</TableCell>
+                            <TableCell className="text-xs sm:text-sm">{route.distance}</TableCell>
+                            <TableCell className="text-primary font-semibold text-xs sm:text-sm">{route.sedan}+</TableCell>
+                            <TableCell className="text-primary font-semibold text-xs sm:text-sm">{route.suv}+</TableCell>
                           </TableRow>
                         ))}
                       </TableBody>
                     </Table>
-                    <p className="text-sm text-muted-foreground mt-4">
+                    <p className="text-xs text-muted-foreground mt-4">
                       * Toll charges and driver bata (₹400/day) are additional
                     </p>
                   </CardContent>
@@ -272,18 +268,73 @@ const OneWayCabChennai = () => {
             </div>
           </section>
 
-          {/* FAQs */}
-          <section className="py-12 bg-background">
-            <div className="container mx-auto px-4">
+          {/* UNIQUE Content: How It Works (different narrative) */}
+          <section className="py-8 sm:py-12 bg-background">
+            <div className="container mx-auto px-2 sm:px-4">
               <div className="max-w-4xl mx-auto">
-                <h2 className="text-2xl md:text-3xl font-bold mb-6">Frequently Asked Questions</h2>
-                <Accordion type="single" collapsible className="space-y-4">
+                <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-4 sm:mb-6">
+                  How Drop Taxi Saves You Money
+                </h2>
+                <div className="prose prose-sm dark:prose-invert max-w-none">
+                  <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-4">
+                    Traditional taxi services charge you for the entire journey — including the vehicle's return trip that you don't even take. 
+                    Our drop service eliminates this wasteful expense by charging only for your actual travel distance.
+                  </p>
+                  <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-6">
+                    This model works perfectly for airport transfers where you have a flight to catch, corporate relocations when employees move cities, 
+                    hospital visits where the patient stays overnight, or university admissions where students are dropped off for the semester.
+                  </p>
+                </div>
+
+                {/* UNIQUE: Comparison instead of simple list */}
+                <div className="grid md:grid-cols-2 gap-4 mb-6">
+                  <Card className="border-destructive/30 bg-destructive/5">
+                    <CardHeader className="pb-2">
+                      <CardTitle className="text-base sm:text-lg flex items-center gap-2">
+                        <span className="text-destructive">✗</span> Traditional Round Trip
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="text-sm text-muted-foreground">
+                      <ul className="space-y-2">
+                        <li>Pay for return journey you don't use</li>
+                        <li>Double the actual travel cost</li>
+                        <li>Driver waiting charges add up</li>
+                        <li>Inflexible pricing structure</li>
+                      </ul>
+                    </CardContent>
+                  </Card>
+                  <Card className="border-primary/30 bg-primary/5">
+                    <CardHeader className="pb-2">
+                      <CardTitle className="text-base sm:text-lg flex items-center gap-2">
+                        <span className="text-primary">✓</span> Our Drop Service
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="text-sm text-muted-foreground">
+                      <ul className="space-y-2">
+                        <li>Pay only for kilometers traveled</li>
+                        <li>Save 40-50% on intercity trips</li>
+                        <li>No waiting or return charges</li>
+                        <li>Transparent per-km pricing</li>
+                      </ul>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* FAQs - at the end for this page (unique ordering) */}
+          <section className="py-8 sm:py-12 bg-muted/30">
+            <div className="container mx-auto px-2 sm:px-4">
+              <div className="max-w-4xl mx-auto">
+                <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-4 sm:mb-6">Common Questions About Drop Taxi</h2>
+                <Accordion type="single" collapsible className="space-y-3">
                   {faqs.map((faq, index) => (
-                    <AccordionItem key={index} value={`faq-${index}`} className="border rounded-lg px-6 bg-card">
+                    <AccordionItem key={index} value={`faq-${index}`} className="border rounded-lg px-4 sm:px-6 bg-card">
                       <AccordionTrigger className="text-left hover:no-underline">
-                        <span className="font-semibold">{faq.question}</span>
+                        <span className="font-semibold text-sm sm:text-base">{faq.question}</span>
                       </AccordionTrigger>
-                      <AccordionContent className="text-muted-foreground">
+                      <AccordionContent className="text-muted-foreground text-sm">
                         {faq.answer}
                       </AccordionContent>
                     </AccordionItem>
