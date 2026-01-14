@@ -3,6 +3,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import { 
   Search, 
   AlertTriangle, 
@@ -13,7 +15,11 @@ import {
   ChevronDown,
   ChevronUp,
   Trash2,
-  Copy
+  Copy,
+  Edit3,
+  RotateCcw,
+  Loader2,
+  Sparkles
 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import {
@@ -40,6 +46,15 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
 
 interface DuplicateFAQ {
@@ -53,6 +68,8 @@ interface DuplicateQuestion {
   question: string;
   count: number;
   locations: string[];
+  ids: string[];
+  locationIds: string[];
 }
 
 interface ContentStats {
@@ -64,6 +81,14 @@ interface ContentStats {
   uniquenessScore: number;
 }
 
+interface EditFAQData {
+  id: string;
+  question: string;
+  answer: string;
+  locationName: string;
+  locationId: string;
+}
+
 const ContentUniquenessScanner = () => {
   const [loading, setLoading] = useState(false);
   const [duplicateAnswers, setDuplicateAnswers] = useState<DuplicateFAQ[]>([]);
@@ -71,12 +96,15 @@ const ContentUniquenessScanner = () => {
   const [stats, setStats] = useState<ContentStats | null>(null);
   const [expandedSection, setExpandedSection] = useState<string | null>('summary');
   const [deleting, setDeleting] = useState(false);
+  const [regenerating, setRegenerating] = useState<string | null>(null);
+  const [editDialogOpen, setEditDialogOpen] = useState(false);
+  const [editingFAQ, setEditingFAQ] = useState<EditFAQData | null>(null);
+  const [saving, setSaving] = useState(false);
 
   const scanContent = async () => {
     setLoading(true);
     
     try {
-      // Fetch all FAQs with location info
       const { data: faqs, error } = await supabase
         .from('tn_location_faqs')
         .select(`
@@ -84,36 +112,34 @@ const ContentUniquenessScanner = () => {
           question,
           answer,
           location_id,
-          tn_locations!inner(district, taluk, city_town)
+          tn_locations!inner(id, district, taluk, city_town)
         `)
         .order('answer');
 
       if (error) throw error;
 
-      // Analyze duplicate answers
       const answerMap = new Map<string, { count: number; locations: string[]; ids: string[] }>();
-      const questionMap = new Map<string, { count: number; locations: string[] }>();
+      const questionMap = new Map<string, { count: number; locations: string[]; ids: string[]; locationIds: string[] }>();
 
       faqs?.forEach((faq: any) => {
         const locationName = faq.tn_locations.city_town || faq.tn_locations.taluk || faq.tn_locations.district;
         
-        // Track answers
-        const answerKey = faq.answer.substring(0, 100); // First 100 chars as key
+        const answerKey = faq.answer.substring(0, 100);
         const existing = answerMap.get(answerKey) || { count: 0, locations: [], ids: [] };
         existing.count++;
         existing.locations.push(locationName);
         existing.ids.push(faq.id);
         answerMap.set(answerKey, existing);
 
-        // Track questions
         const questionKey = faq.question.toLowerCase().trim();
-        const existingQ = questionMap.get(questionKey) || { count: 0, locations: [] };
+        const existingQ = questionMap.get(questionKey) || { count: 0, locations: [], ids: [], locationIds: [] };
         existingQ.count++;
         existingQ.locations.push(locationName);
+        existingQ.ids.push(faq.id);
+        existingQ.locationIds.push(faq.tn_locations.id);
         questionMap.set(questionKey, existingQ);
       });
 
-      // Filter to only duplicates
       const duplicateAnswersList: DuplicateFAQ[] = [];
       answerMap.forEach((value, key) => {
         if (value.count > 1) {
@@ -132,19 +158,19 @@ const ContentUniquenessScanner = () => {
           duplicateQuestionsList.push({
             question: key,
             count: value.count,
-            locations: value.locations.slice(0, 5)
+            locations: value.locations.slice(0, 5),
+            ids: value.ids,
+            locationIds: value.locationIds
           });
         }
       });
 
-      // Sort by count descending
       duplicateAnswersList.sort((a, b) => b.count - a.count);
       duplicateQuestionsList.sort((a, b) => b.count - a.count);
 
       setDuplicateAnswers(duplicateAnswersList);
       setDuplicateQuestions(duplicateQuestionsList);
 
-      // Calculate stats
       const totalFAQs = faqs?.length || 0;
       const uniqueAnswers = answerMap.size;
       const duplicateAnswersCount = duplicateAnswersList.reduce((sum, d) => sum + d.count - 1, 0);
@@ -184,7 +210,7 @@ const ContentUniquenessScanner = () => {
       if (error) throw error;
 
       toast.success(`Deleted ${idsToDelete.length} duplicate FAQs`);
-      scanContent(); // Refresh
+      scanContent();
     } catch (error) {
       console.error('Error deleting FAQs:', error);
       toast.error('Failed to delete FAQs');
@@ -199,7 +225,6 @@ const ContentUniquenessScanner = () => {
 
     try {
       for (const dup of duplicateAnswers) {
-        // Keep first, delete rest
         const idsToDelete = dup.ids.slice(1);
         if (idsToDelete.length > 0) {
           const { error } = await supabase
@@ -220,6 +245,206 @@ const ContentUniquenessScanner = () => {
       toast.error('Failed to delete all duplicates');
     } finally {
       setDeleting(false);
+    }
+  };
+
+  const deleteQuestionDuplicates = async (ids: string[], keepFirst: boolean = true) => {
+    setDeleting(true);
+    const idsToDelete = keepFirst ? ids.slice(1) : ids;
+    
+    try {
+      const { error } = await supabase
+        .from('tn_location_faqs')
+        .delete()
+        .in('id', idsToDelete);
+
+      if (error) throw error;
+
+      toast.success(`Deleted ${idsToDelete.length} duplicate questions`);
+      scanContent();
+    } catch (error) {
+      console.error('Error deleting question duplicates:', error);
+      toast.error('Failed to delete question duplicates');
+    } finally {
+      setDeleting(false);
+    }
+  };
+
+  const deleteAllQuestionDuplicates = async () => {
+    setDeleting(true);
+    let totalDeleted = 0;
+
+    try {
+      for (const dup of duplicateQuestions) {
+        const idsToDelete = dup.ids.slice(1);
+        if (idsToDelete.length > 0) {
+          const { error } = await supabase
+            .from('tn_location_faqs')
+            .delete()
+            .in('id', idsToDelete);
+          
+          if (!error) {
+            totalDeleted += idsToDelete.length;
+          }
+        }
+      }
+
+      toast.success(`Deleted ${totalDeleted} duplicate questions`);
+      scanContent();
+    } catch (error) {
+      console.error('Error deleting all question duplicates:', error);
+      toast.error('Failed to delete all question duplicates');
+    } finally {
+      setDeleting(false);
+    }
+  };
+
+  const openEditDialog = async (faqId: string, question: string, locationName: string) => {
+    try {
+      const { data, error } = await supabase
+        .from('tn_location_faqs')
+        .select('id, question, answer, location_id')
+        .eq('id', faqId)
+        .single();
+
+      if (error) throw error;
+
+      setEditingFAQ({
+        id: data.id,
+        question: data.question,
+        answer: data.answer,
+        locationName,
+        locationId: data.location_id
+      });
+      setEditDialogOpen(true);
+    } catch (error) {
+      console.error('Error fetching FAQ:', error);
+      toast.error('Failed to load FAQ for editing');
+    }
+  };
+
+  const saveFAQEdit = async () => {
+    if (!editingFAQ) return;
+    setSaving(true);
+
+    try {
+      const { error } = await supabase
+        .from('tn_location_faqs')
+        .update({
+          question: editingFAQ.question,
+          answer: editingFAQ.answer
+        })
+        .eq('id', editingFAQ.id);
+
+      if (error) throw error;
+
+      toast.success('FAQ updated successfully');
+      setEditDialogOpen(false);
+      setEditingFAQ(null);
+      scanContent();
+    } catch (error) {
+      console.error('Error saving FAQ:', error);
+      toast.error('Failed to save FAQ');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const regenerateFAQ = async (locationId: string, faqIds: string[], locationName: string) => {
+    setRegenerating(locationId);
+
+    try {
+      // Get location details
+      const { data: location, error: locError } = await supabase
+        .from('tn_locations')
+        .select('id, district, taluk, city_town, location_type')
+        .eq('id', locationId)
+        .single();
+
+      if (locError) throw locError;
+
+      // Delete the duplicate FAQs first (keep first one)
+      if (faqIds.length > 1) {
+        const { error: deleteError } = await supabase
+          .from('tn_location_faqs')
+          .delete()
+          .in('id', faqIds.slice(1));
+
+        if (deleteError) throw deleteError;
+      }
+
+      // Call edge function to regenerate unique FAQs
+      const { data, error } = await supabase.functions.invoke('generate-location-content', {
+        body: {
+          locationId: location.id,
+          district: location.district,
+          taluk: location.taluk,
+          cityTown: location.city_town,
+          generateType: 'faqs',
+          replaceExisting: true,
+          locationType: location.location_type || 'town'
+        }
+      });
+
+      if (error) throw error;
+
+      if (data?.success) {
+        toast.success(`Regenerated unique FAQs for ${locationName}`);
+        scanContent();
+      } else {
+        throw new Error(data?.error || 'Failed to regenerate FAQs');
+      }
+    } catch (error) {
+      console.error('Error regenerating FAQs:', error);
+      toast.error(`Failed to regenerate FAQs: ${error instanceof Error ? error.message : 'Unknown error'}`);
+    } finally {
+      setRegenerating(null);
+    }
+  };
+
+  const regenerateAllDuplicateQuestions = async () => {
+    setRegenerating('all');
+    let regenerated = 0;
+
+    try {
+      const uniqueLocationIds = [...new Set(duplicateQuestions.flatMap(d => d.locationIds))];
+      
+      for (const locationId of uniqueLocationIds.slice(0, 5)) { // Limit to 5 at a time
+        const { data: location, error: locError } = await supabase
+          .from('tn_locations')
+          .select('id, district, taluk, city_town, location_type')
+          .eq('id', locationId)
+          .single();
+
+        if (locError) continue;
+
+        const { data, error } = await supabase.functions.invoke('generate-location-content', {
+          body: {
+            locationId: location.id,
+            district: location.district,
+            taluk: location.taluk,
+            cityTown: location.city_town,
+            generateType: 'faqs',
+            replaceExisting: true,
+            locationType: location.location_type || 'town'
+          }
+        });
+
+        if (!error && data?.success) {
+          regenerated++;
+        }
+
+        // Small delay to avoid rate limiting
+        await new Promise(resolve => setTimeout(resolve, 500));
+      }
+
+      toast.success(`Regenerated FAQs for ${regenerated} locations`);
+      scanContent();
+    } catch (error) {
+      console.error('Error regenerating all:', error);
+      toast.error('Failed to regenerate all FAQs');
+    } finally {
+      setRegenerating(null);
     }
   };
 
@@ -400,7 +625,7 @@ const ContentUniquenessScanner = () => {
         </Collapsible>
       )}
 
-      {/* Duplicate Questions Section */}
+      {/* Duplicate Questions Section - Enhanced with Edit/Delete/Regenerate */}
       {duplicateQuestions.length > 0 && (
         <Collapsible 
           open={expandedSection === 'questions'} 
@@ -416,17 +641,69 @@ const ContentUniquenessScanner = () => {
                       Duplicate FAQ Questions ({duplicateQuestions.length} patterns)
                     </CardTitle>
                   </div>
-                  {expandedSection === 'questions' ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                  <div className="flex items-center gap-2">
+                    <AlertDialog>
+                      <AlertDialogTrigger asChild>
+                        <Button variant="outline" size="sm" disabled={deleting || regenerating === 'all'}>
+                          {regenerating === 'all' ? (
+                            <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                          ) : (
+                            <Sparkles className="h-4 w-4 mr-2" />
+                          )}
+                          Regenerate All
+                        </Button>
+                      </AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>Regenerate All Duplicate FAQs?</AlertDialogTitle>
+                          <AlertDialogDescription>
+                            This will use AI to regenerate unique FAQs for locations with duplicate questions.
+                            This process may take a few minutes. Max 5 locations at a time.
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel>Cancel</AlertDialogCancel>
+                          <AlertDialogAction onClick={regenerateAllDuplicateQuestions}>
+                            Regenerate
+                          </AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
+                    <AlertDialog>
+                      <AlertDialogTrigger asChild>
+                        <Button variant="destructive" size="sm" disabled={deleting}>
+                          <Trash2 className="h-4 w-4 mr-2" />
+                          Delete All
+                        </Button>
+                      </AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>Delete All Duplicate Questions?</AlertDialogTitle>
+                          <AlertDialogDescription>
+                            This will delete all duplicate FAQ questions, keeping only the first occurrence of each.
+                            This action cannot be undone.
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel>Cancel</AlertDialogCancel>
+                          <AlertDialogAction onClick={deleteAllQuestionDuplicates}>
+                            Delete All
+                          </AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
+                    {expandedSection === 'questions' ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                  </div>
                 </div>
               </CardHeader>
             </CollapsibleTrigger>
             <CollapsibleContent>
-              <CardContent className="pt-0 max-h-64 overflow-y-auto">
+              <CardContent className="pt-0 max-h-96 overflow-y-auto">
                 <div className="space-y-2">
                   {duplicateQuestions.slice(0, 15).map((dup, idx) => (
-                    <div key={idx} className="flex items-start gap-2 p-2 rounded-lg bg-amber-500/10">
+                    <div key={idx} className="flex items-start gap-2 p-3 rounded-lg bg-amber-500/10 border border-amber-500/20">
                       <Copy className="h-4 w-4 text-amber-600 flex-shrink-0 mt-1" />
-                      <div className="flex-1">
+                      <div className="flex-1 min-w-0">
                         <p className="text-sm font-medium text-amber-700 dark:text-amber-300">
                           {dup.question}
                         </p>
@@ -434,7 +711,39 @@ const ContentUniquenessScanner = () => {
                           Appears {dup.count} times in: {dup.locations.join(', ')}
                         </p>
                       </div>
-                      <Badge variant="outline">{dup.count}x</Badge>
+                      <div className="flex items-center gap-1 flex-shrink-0">
+                        <Badge variant="outline">{dup.count}x</Badge>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="h-7 px-2"
+                          onClick={() => openEditDialog(dup.ids[0], dup.question, dup.locations[0])}
+                        >
+                          <Edit3 className="h-3.5 w-3.5" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="h-7 px-2"
+                          onClick={() => regenerateFAQ(dup.locationIds[0], dup.ids, dup.locations[0])}
+                          disabled={regenerating === dup.locationIds[0]}
+                        >
+                          {regenerating === dup.locationIds[0] ? (
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          ) : (
+                            <RotateCcw className="h-3.5 w-3.5" />
+                          )}
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="h-7 px-2 text-red-500 hover:text-red-600"
+                          onClick={() => deleteQuestionDuplicates(dup.ids)}
+                          disabled={deleting}
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </Button>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -458,6 +767,56 @@ const ContentUniquenessScanner = () => {
           </CardContent>
         </Card>
       )}
+
+      {/* Edit FAQ Dialog */}
+      <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
+        <DialogContent className="sm:max-w-[600px]">
+          <DialogHeader>
+            <DialogTitle>Edit FAQ</DialogTitle>
+            <DialogDescription>
+              Edit the FAQ for {editingFAQ?.locationName}. Make the question and answer unique.
+            </DialogDescription>
+          </DialogHeader>
+          {editingFAQ && (
+            <div className="space-y-4 py-4">
+              <div className="space-y-2">
+                <Label htmlFor="faq-question">Question</Label>
+                <Input
+                  id="faq-question"
+                  value={editingFAQ.question}
+                  onChange={(e) => setEditingFAQ({ ...editingFAQ, question: e.target.value })}
+                  placeholder="Enter a unique question..."
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="faq-answer">Answer</Label>
+                <Textarea
+                  id="faq-answer"
+                  value={editingFAQ.answer}
+                  onChange={(e) => setEditingFAQ({ ...editingFAQ, answer: e.target.value })}
+                  placeholder="Enter a unique answer..."
+                  rows={5}
+                />
+              </div>
+            </div>
+          )}
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setEditDialogOpen(false)}>
+              Cancel
+            </Button>
+            <Button onClick={saveFAQEdit} disabled={saving}>
+              {saving ? (
+                <>
+                  <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                  Saving...
+                </>
+              ) : (
+                'Save Changes'
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };

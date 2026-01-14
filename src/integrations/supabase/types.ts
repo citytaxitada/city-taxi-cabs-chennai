@@ -298,6 +298,39 @@ export type Database = {
         }
         Relationships: []
       }
+      seo_tool_logs: {
+        Row: {
+          action: string
+          created_at: string
+          error_message: string | null
+          id: string
+          response_data: Json | null
+          status: string
+          tool_name: string
+          urls_count: number | null
+        }
+        Insert: {
+          action: string
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          response_data?: Json | null
+          status?: string
+          tool_name: string
+          urls_count?: number | null
+        }
+        Update: {
+          action?: string
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          response_data?: Json | null
+          status?: string
+          tool_name?: string
+          urls_count?: number | null
+        }
+        Relationships: []
+      }
       surcharges: {
         Row: {
           amount: number
