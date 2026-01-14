@@ -1,9 +1,10 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
+import { Textarea } from '@/components/ui/textarea';
 import { 
   Link2, 
   Search, 
@@ -16,7 +17,10 @@ import {
   Wrench,
   Loader2,
   Sparkles,
-  Check
+  Check,
+  Edit2,
+  Save,
+  X
 } from 'lucide-react';
 import { pageSEO, siteConfig } from '@/config/seoConfig';
 import { allRoutes } from '@/data/allRoutes';
@@ -48,6 +52,7 @@ import { supabase } from '@/integrations/supabase/client';
 interface URLIssue {
   url: string;
   title: string;
+  description: string;
   issues: {
     type: 'error' | 'warning' | 'info';
     message: string;
@@ -58,6 +63,15 @@ interface URLIssue {
   pageKey?: string;
 }
 
+interface SEOFix {
+  id: string;
+  page_path: string;
+  fixed_title: string | null;
+  fixed_description: string | null;
+  added_keywords: string[] | null;
+  is_active: boolean;
+}
+
 const URLIssuesTable = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [expanded, setExpanded] = useState(false);
@@ -66,7 +80,33 @@ const URLIssuesTable = () => {
   const [fixing, setFixing] = useState<string | null>(null);
   const [fixingBatch, setFixingBatch] = useState(false);
   const [fixPreviewOpen, setFixPreviewOpen] = useState(false);
-  const [currentFix, setCurrentFix] = useState<{ original: string; fixed: string; type: string } | null>(null);
+  const [editDialogOpen, setEditDialogOpen] = useState(false);
+  const [currentFix, setCurrentFix] = useState<{ 
+    original: string; 
+    fixed: string; 
+    type: string;
+    page: URLIssue | null;
+    field: 'title' | 'description';
+  } | null>(null);
+  const [editValue, setEditValue] = useState('');
+  const [appliedFixes, setAppliedFixes] = useState<Map<string, SEOFix>>(new Map());
+
+  // Load applied fixes from database
+  useEffect(() => {
+    const loadAppliedFixes = async () => {
+      const { data, error } = await supabase
+        .from('seo_fixes')
+        .select('*')
+        .eq('is_active', true);
+      
+      if (data && !error) {
+        const fixMap = new Map<string, SEOFix>();
+        data.forEach(fix => fixMap.set(fix.page_path, fix as SEOFix));
+        setAppliedFixes(fixMap);
+      }
+    };
+    loadAppliedFixes();
+  }, []);
 
   const urlAnalysis = useMemo(() => {
     const issues: URLIssue[] = [];
@@ -86,20 +126,25 @@ const URLIssuesTable = () => {
       const url = pathMap[key] || `/${key.replace(/([A-Z])/g, '-$1').toLowerCase()}`;
       const pageIssues: URLIssue['issues'] = [];
 
-      if (data.title.length > 60) {
+      // Check if fix is already applied
+      const existingFix = appliedFixes.get(url);
+      const effectiveTitle = existingFix?.fixed_title || data.title;
+      const effectiveDesc = existingFix?.fixed_description || data.description;
+
+      if (effectiveTitle.length > 60) {
         pageIssues.push({
           type: 'warning',
-          message: `Title ${data.title.length} chars (max 60)`,
-          fix: data.title.substring(0, 57) + '...',
+          message: `Title ${effectiveTitle.length} chars (max 60)`,
+          fix: effectiveTitle.substring(0, 57) + '...',
           fixType: 'truncate'
         });
       }
 
-      if (data.description.length > 160) {
+      if (effectiveDesc.length > 160) {
         pageIssues.push({
           type: 'warning',
-          message: `Description ${data.description.length} chars (max 160)`,
-          fix: data.description.substring(0, 157) + '...',
+          message: `Description ${effectiveDesc.length} chars (max 160)`,
+          fix: effectiveDesc.substring(0, 157) + '...',
           fixType: 'ai-rewrite'
         });
       }
@@ -114,7 +159,8 @@ const URLIssuesTable = () => {
 
       issues.push({
         url,
-        title: data.title,
+        title: effectiveTitle,
+        description: effectiveDesc,
         issues: pageIssues,
         pageType: 'static',
         pageKey: key
@@ -123,21 +169,28 @@ const URLIssuesTable = () => {
 
     // Analyze route pages
     allRoutes.forEach(route => {
-      const title = `Chennai to ${route.to} Cab | ₹${route.sedanFare.min} | ${route.distanceDisplay} | City Cabs`;
+      const url = `/routes/${route.id}`;
+      const existingFix = appliedFixes.get(url);
+      const defaultTitle = `Chennai to ${route.to} Cab | ₹${route.sedanFare.min} | ${route.distanceDisplay} | City Cabs`;
+      const defaultDesc = `Book Chennai to ${route.to} cab for ₹${route.sedanFare.min}. ${route.distanceDisplay} journey in ${route.duration}.`;
+      
+      const effectiveTitle = existingFix?.fixed_title || defaultTitle;
+      const effectiveDesc = existingFix?.fixed_description || defaultDesc;
       const pageIssues: URLIssue['issues'] = [];
 
-      if (title.length > 60) {
+      if (effectiveTitle.length > 60) {
         pageIssues.push({
           type: 'warning',
-          message: `Title ${title.length} chars (max 60)`,
+          message: `Title ${effectiveTitle.length} chars (max 60)`,
           fix: `Chennai to ${route.to} Cab | ₹${route.sedanFare.min} | City Cabs`,
           fixType: 'truncate'
         });
       }
 
       issues.push({
-        url: `/routes/${route.id}`,
-        title,
+        url,
+        title: effectiveTitle,
+        description: effectiveDesc,
         issues: pageIssues,
         pageType: 'route',
         pageKey: route.id
@@ -146,21 +199,28 @@ const URLIssuesTable = () => {
 
     // Analyze locality pages
     chennaiLocalities.forEach(locality => {
-      const title = `Cab Service in ${locality.name}, Chennai | Airport & Outstation Taxi`;
+      const url = `/locations/${locality.slug}`;
+      const existingFix = appliedFixes.get(url);
+      const defaultTitle = `Cab Service in ${locality.name}, Chennai | Airport & Outstation Taxi`;
+      const defaultDesc = `Book reliable cab service in ${locality.name}, Chennai. Airport transfers, outstation trips.`;
+      
+      const effectiveTitle = existingFix?.fixed_title || defaultTitle;
+      const effectiveDesc = existingFix?.fixed_description || defaultDesc;
       const pageIssues: URLIssue['issues'] = [];
 
-      if (title.length > 60) {
+      if (effectiveTitle.length > 60) {
         pageIssues.push({
           type: 'warning',
-          message: `Title ${title.length} chars (max 60)`,
+          message: `Title ${effectiveTitle.length} chars (max 60)`,
           fix: `Cab in ${locality.name}, Chennai | City Cabs`,
           fixType: 'truncate'
         });
       }
 
       issues.push({
-        url: `/locations/${locality.slug}`,
-        title,
+        url,
+        title: effectiveTitle,
+        description: effectiveDesc,
         issues: pageIssues,
         pageType: 'locality',
         pageKey: locality.slug
@@ -168,7 +228,7 @@ const URLIssuesTable = () => {
     });
 
     return issues;
-  }, []);
+  }, [appliedFixes]);
 
   const filteredUrls = useMemo(() => {
     let filtered = urlAnalysis;
@@ -191,56 +251,85 @@ const URLIssuesTable = () => {
   const errorCount = urlAnalysis.reduce((sum, u) => sum + u.issues.filter(i => i.type === 'error').length, 0);
   const warningCount = urlAnalysis.reduce((sum, u) => sum + u.issues.filter(i => i.type === 'warning').length, 0);
 
+  const saveFix = async (page: URLIssue, fixedTitle?: string, fixedDesc?: string, fixType?: string) => {
+    try {
+      const existingFix = appliedFixes.get(page.url);
+      
+      const fixData = {
+        page_path: page.url,
+        page_type: page.pageType,
+        page_key: page.pageKey,
+        original_title: page.title,
+        fixed_title: fixedTitle || existingFix?.fixed_title || null,
+        original_description: page.description,
+        fixed_description: fixedDesc || existingFix?.fixed_description || null,
+        fix_type: fixType || 'manual-edit',
+        is_active: true
+      };
+
+      const { data, error } = await supabase
+        .from('seo_fixes')
+        .upsert(fixData, { onConflict: 'page_path' })
+        .select()
+        .single();
+
+      if (error) throw error;
+
+      // Update local state
+      setAppliedFixes(prev => {
+        const newMap = new Map(prev);
+        newMap.set(page.url, data as SEOFix);
+        return newMap;
+      });
+
+      return true;
+    } catch (error) {
+      console.error('Save fix error:', error);
+      throw error;
+    }
+  };
+
   const handleFix = async (page: URLIssue, issue: URLIssue['issues'][0], issueIdx: number) => {
     const fixKey = `${page.url}-${issueIdx}`;
     setFixing(fixKey);
 
     try {
       if (issue.fixType === 'truncate' && issue.fix) {
-        // Show preview for truncate
         setCurrentFix({
           original: page.title,
           fixed: issue.fix,
-          type: 'Title Truncation'
+          type: 'Title Truncation',
+          page,
+          field: 'title'
         });
+        setEditValue(issue.fix);
         setFixPreviewOpen(true);
-        
-        // Log the fix for developer reference
-        console.log('SEO Fix Applied:', {
-          page: page.url,
-          pageType: page.pageType,
-          pageKey: page.pageKey,
-          issue: issue.message,
-          fix: issue.fix
-        });
-
-        toast.success(`Fix prepared for ${page.url}. Update seoConfig.ts to persist.`);
       } else if (issue.fixType === 'ai-rewrite') {
-        // Use AI to rewrite the description
+        toast.info('Generating AI description...', { duration: 2000 });
+        
         const { data, error } = await supabase.functions.invoke('generate-location-content', {
           body: {
             district: 'Chennai',
             cityTown: page.pageKey,
             generateType: 'seo',
-            customPrompt: `Rewrite this meta description to be under 160 characters while keeping the main keywords: "${page.title}"`
+            customPrompt: `Rewrite this meta description to be under 160 characters while keeping the main keywords. Current: "${page.description}"`
           }
         });
 
         if (error) throw error;
 
-        if (data?.success && data?.data?.meta_description) {
-          setCurrentFix({
-            original: page.title,
-            fixed: data.data.meta_description,
-            type: 'AI Rewritten Description'
-          });
-          setFixPreviewOpen(true);
-          toast.success('AI generated a new description. Review and apply.');
-        } else {
-          throw new Error('AI did not return a valid description');
-        }
+        const newDescription = data?.data?.meta_description || page.description.substring(0, 157) + '...';
+        
+        setCurrentFix({
+          original: page.description,
+          fixed: newDescription,
+          type: 'AI Rewritten Description',
+          page,
+          field: 'description'
+        });
+        setEditValue(newDescription);
+        setFixPreviewOpen(true);
       } else if (issue.fixType === 'add-keywords') {
-        // Suggest keywords based on page type
         const suggestedKeywords = [
           'outstation cab Chennai',
           'one way taxi',
@@ -253,17 +342,30 @@ const URLIssuesTable = () => {
           `Suggested keywords for ${page.url}:\n${suggestedKeywords.slice(0, 3).join(', ')}`,
           { duration: 5000 }
         );
-
-        console.log('Keyword Suggestions:', {
-          page: page.url,
-          suggestions: suggestedKeywords
-        });
       }
     } catch (error) {
       console.error('Fix error:', error);
       toast.error(`Failed to fix: ${error instanceof Error ? error.message : 'Unknown error'}`);
     } finally {
       setFixing(null);
+    }
+  };
+
+  const handleApplyFix = async () => {
+    if (!currentFix?.page) return;
+
+    try {
+      if (currentFix.field === 'title') {
+        await saveFix(currentFix.page, editValue, undefined, 'title-truncate');
+      } else {
+        await saveFix(currentFix.page, undefined, editValue, 'description-rewrite');
+      }
+      
+      toast.success('Fix saved to database!');
+      setFixPreviewOpen(false);
+      setCurrentFix(null);
+    } catch (error) {
+      toast.error('Failed to save fix');
     }
   };
 
@@ -275,6 +377,7 @@ const URLIssuesTable = () => {
 
     setFixingBatch(true);
     let fixed = 0;
+    let failed = 0;
 
     try {
       for (const page of filteredUrls) {
@@ -283,22 +386,51 @@ const URLIssuesTable = () => {
           const key = `${page.url}-${issueIdx}`;
           
           if (selectedIssues.has(key) && issue.fixType === 'truncate' && issue.fix) {
-            console.log('Batch Fix:', {
-              page: page.url,
-              issue: issue.message,
-              fix: issue.fix
-            });
-            fixed++;
+            try {
+              await saveFix(page, issue.fix, undefined, 'title-truncate');
+              fixed++;
+            } catch {
+              failed++;
+            }
           }
         }
       }
 
-      toast.success(`Prepared ${fixed} fixes. Update seoConfig.ts to persist changes.`);
+      if (failed > 0) {
+        toast.warning(`Fixed ${fixed} issues, ${failed} failed`);
+      } else {
+        toast.success(`Successfully fixed ${fixed} issues!`);
+      }
       setSelectedIssues(new Set());
     } catch (error) {
       toast.error('Batch fix failed');
     } finally {
       setFixingBatch(false);
+    }
+  };
+
+  const handleEditPage = (page: URLIssue) => {
+    setCurrentFix({
+      original: page.title,
+      fixed: page.title,
+      type: 'Manual Edit',
+      page,
+      field: 'title'
+    });
+    setEditValue(page.title);
+    setEditDialogOpen(true);
+  };
+
+  const handleSaveEdit = async () => {
+    if (!currentFix?.page) return;
+
+    try {
+      await saveFix(currentFix.page, editValue, undefined, 'manual-edit');
+      toast.success('Changes saved!');
+      setEditDialogOpen(false);
+      setCurrentFix(null);
+    } catch (error) {
+      toast.error('Failed to save');
     }
   };
 
@@ -337,6 +469,7 @@ const URLIssuesTable = () => {
                     <CardTitle className="text-lg">URL-Specific Issues</CardTitle>
                     <CardDescription className="text-xs">
                       {issueCount} pages with issues • {warningCount} warnings • {errorCount} errors
+                      {appliedFixes.size > 0 && ` • ${appliedFixes.size} fixes applied`}
                     </CardDescription>
                   </div>
                 </div>
@@ -406,7 +539,7 @@ const URLIssuesTable = () => {
                       <TableHead className="w-[180px]">URL</TableHead>
                       <TableHead>Issue</TableHead>
                       <TableHead className="w-[80px]">Type</TableHead>
-                      <TableHead className="w-[100px]">Action</TableHead>
+                      <TableHead className="w-[120px]">Actions</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -439,6 +572,11 @@ const URLIssuesTable = () => {
                                       {page.url.length > 22 ? page.url.substring(0, 22) + '...' : page.url}
                                       <ExternalLink className="h-3 w-3" />
                                     </a>
+                                    {appliedFixes.has(page.url) && (
+                                      <Badge variant="outline" className="mt-1 text-[9px] bg-emerald-500/10 text-emerald-600">
+                                        Fixed
+                                      </Badge>
+                                    )}
                                   </TableCell>
                                 </>
                               )}
@@ -467,29 +605,39 @@ const URLIssuesTable = () => {
                                 </Badge>
                               </TableCell>
                               <TableCell>
-                                {(issue.fix || issue.fixType) && (
+                                <div className="flex gap-1">
                                   <Button 
                                     size="sm" 
                                     variant="ghost" 
                                     className="h-6 px-2 text-xs"
-                                    onClick={() => handleFix(page, issue, issueIdx)}
-                                    disabled={fixing === issueKey}
+                                    onClick={() => handleEditPage(page)}
                                   >
-                                    {fixing === issueKey ? (
-                                      <Loader2 className="h-3 w-3 animate-spin" />
-                                    ) : issue.fixType === 'ai-rewrite' ? (
-                                      <>
-                                        <Sparkles className="h-3 w-3 mr-1" />
-                                        AI Fix
-                                      </>
-                                    ) : (
-                                      <>
-                                        <Wrench className="h-3 w-3 mr-1" />
-                                        Fix
-                                      </>
-                                    )}
+                                    <Edit2 className="h-3 w-3" />
                                   </Button>
-                                )}
+                                  {(issue.fix || issue.fixType) && (
+                                    <Button 
+                                      size="sm" 
+                                      variant="ghost" 
+                                      className="h-6 px-2 text-xs"
+                                      onClick={() => handleFix(page, issue, issueIdx)}
+                                      disabled={fixing === issueKey}
+                                    >
+                                      {fixing === issueKey ? (
+                                        <Loader2 className="h-3 w-3 animate-spin" />
+                                      ) : issue.fixType === 'ai-rewrite' ? (
+                                        <>
+                                          <Sparkles className="h-3 w-3 mr-1" />
+                                          AI
+                                        </>
+                                      ) : (
+                                        <>
+                                          <Wrench className="h-3 w-3 mr-1" />
+                                          Fix
+                                        </>
+                                      )}
+                                    </Button>
+                                  )}
+                                </div>
                               </TableCell>
                             </TableRow>
                           );
@@ -517,7 +665,16 @@ const URLIssuesTable = () => {
                           <TableCell>
                             <Badge variant="outline" className="text-[10px]">{page.pageType}</Badge>
                           </TableCell>
-                          <TableCell>-</TableCell>
+                          <TableCell>
+                            <Button 
+                              size="sm" 
+                              variant="ghost" 
+                              className="h-6 px-2 text-xs"
+                              onClick={() => handleEditPage(page)}
+                            >
+                              <Edit2 className="h-3 w-3" />
+                            </Button>
+                          </TableCell>
                         </TableRow>
                       )
                     ))}
@@ -539,7 +696,7 @@ const URLIssuesTable = () => {
           <DialogHeader>
             <DialogTitle>Fix Preview: {currentFix?.type}</DialogTitle>
             <DialogDescription>
-              Review the proposed change before applying.
+              Review and edit the fix before saving.
             </DialogDescription>
           </DialogHeader>
           {currentFix && (
@@ -556,29 +713,60 @@ const URLIssuesTable = () => {
                 </div>
               </div>
               <div className="space-y-2">
-                <p className="text-xs font-semibold text-muted-foreground">FIXED</p>
-                <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
-                  <p className="text-sm text-emerald-600 dark:text-emerald-400">
-                    {currentFix.fixed}
-                  </p>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    {currentFix.fixed.length} characters
-                  </p>
-                </div>
+                <p className="text-xs font-semibold text-muted-foreground">FIXED (editable)</p>
+                <Textarea
+                  value={editValue}
+                  onChange={(e) => setEditValue(e.target.value)}
+                  className={`min-h-[80px] ${editValue.length > (currentFix.field === 'title' ? 60 : 160) ? 'border-amber-500' : 'border-emerald-500'}`}
+                />
+                <p className={`text-xs ${editValue.length > (currentFix.field === 'title' ? 60 : 160) ? 'text-amber-600' : 'text-emerald-600'}`}>
+                  {editValue.length} characters (max {currentFix.field === 'title' ? 60 : 160})
+                </p>
               </div>
             </div>
           )}
           <DialogFooter>
             <Button variant="outline" onClick={() => setFixPreviewOpen(false)}>
+              <X className="h-4 w-4 mr-2" />
               Cancel
             </Button>
-            <Button onClick={() => {
-              toast.success('Fix applied! Update seoConfig.ts to persist.');
-              console.log('Fix Applied:', currentFix);
-              setFixPreviewOpen(false);
-            }}>
-              <CheckCircle2 className="h-4 w-4 mr-2" />
-              Apply Fix
+            <Button onClick={handleApplyFix}>
+              <Save className="h-4 w-4 mr-2" />
+              Save Fix
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Edit Dialog */}
+      <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
+        <DialogContent className="sm:max-w-[500px]">
+          <DialogHeader>
+            <DialogTitle>Edit SEO: {currentFix?.page?.url}</DialogTitle>
+            <DialogDescription>
+              Manually edit the title. Changes save to database.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4 py-4">
+            <div className="space-y-2">
+              <label className="text-sm font-medium">Title</label>
+              <Textarea
+                value={editValue}
+                onChange={(e) => setEditValue(e.target.value)}
+                className={`min-h-[60px] ${editValue.length > 60 ? 'border-amber-500' : ''}`}
+              />
+              <p className={`text-xs ${editValue.length > 60 ? 'text-amber-600' : 'text-muted-foreground'}`}>
+                {editValue.length}/60 characters
+              </p>
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setEditDialogOpen(false)}>
+              Cancel
+            </Button>
+            <Button onClick={handleSaveEdit}>
+              <Save className="h-4 w-4 mr-2" />
+              Save Changes
             </Button>
           </DialogFooter>
         </DialogContent>

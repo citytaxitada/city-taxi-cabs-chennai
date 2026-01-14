@@ -3,6 +3,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Textarea } from '@/components/ui/textarea';
 import { 
   Search, 
   AlertTriangle, 
@@ -13,7 +15,12 @@ import {
   ExternalLink,
   RefreshCw,
   ChevronDown,
-  ChevronUp
+  ChevronUp,
+  Edit2,
+  Sparkles,
+  Trash2,
+  Loader2,
+  Save
 } from 'lucide-react';
 import { pageSEO, siteConfig } from '@/config/seoConfig';
 import { allRoutes } from '@/data/allRoutes';
@@ -32,11 +39,24 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { toast } from 'sonner';
 
 interface SEOIssue {
+  id: string;
   type: 'error' | 'warning' | 'info';
   message: string;
   page?: string;
+  pageType?: string;
+  fixable?: boolean;
+  suggestedFix?: string;
 }
 
 interface PageSEOData {
@@ -45,6 +65,7 @@ interface PageSEOData {
   description: string;
   keywords: string[];
   type: 'static' | 'route' | 'locality' | 'tn-location';
+  pageKey?: string;
 }
 
 interface KeywordDensityResult {
@@ -79,6 +100,13 @@ const SEOValidator = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [tnLocationsCount, setTnLocationsCount] = useState(0);
   const [expandedSection, setExpandedSection] = useState<string | null>('summary');
+  const [selectedIssues, setSelectedIssues] = useState<Set<string>>(new Set());
+  const [fixingIssue, setFixingIssue] = useState<string | null>(null);
+  const [editDialogOpen, setEditDialogOpen] = useState(false);
+  const [currentIssue, setCurrentIssue] = useState<SEOIssue | null>(null);
+  const [editTitle, setEditTitle] = useState('');
+  const [editDescription, setEditDescription] = useState('');
+  const [fixingBatch, setFixingBatch] = useState(false);
 
   // Fetch TN locations count
   useEffect(() => {
@@ -133,7 +161,8 @@ const SEOValidator = () => {
         title: data.title,
         description: data.description,
         keywords: data.keywords,
-        type: 'static'
+        type: 'static',
+        pageKey: key
       });
     });
 
@@ -145,7 +174,8 @@ const SEOValidator = () => {
         title,
         description: `Book Chennai to ${route.to} cab for ₹${route.sedanFare.min}. ${route.distanceDisplay} journey in ${route.duration}.`,
         keywords: [`Chennai to ${route.to} cab`, `${route.to} taxi from Chennai`],
-        type: 'route'
+        type: 'route',
+        pageKey: route.id
       });
     });
 
@@ -157,7 +187,8 @@ const SEOValidator = () => {
         title,
         description: `Book reliable cab service in ${locality.name}, Chennai. Airport transfers, outstation trips.`,
         keywords: [`${locality.name} cab service`, `taxi ${locality.name} Chennai`],
-        type: 'locality'
+        type: 'locality',
+        pageKey: locality.slug
       });
     });
 
@@ -170,6 +201,7 @@ const SEOValidator = () => {
     const titleMap = new Map<string, string[]>();
     const descMap = new Map<string, string[]>();
     let keywordStuffingCount = 0;
+    let issueId = 0;
 
     allPages.forEach(page => {
       // Track duplicates
@@ -184,35 +216,49 @@ const SEOValidator = () => {
       // Title length check
       if (page.title.length > 60) {
         issues.push({
+          id: `issue-${issueId++}`,
           type: 'warning',
           message: `Title too long (${page.title.length} chars, max 60)`,
-          page: page.path
+          page: page.path,
+          pageType: page.type,
+          fixable: true,
+          suggestedFix: page.title.substring(0, 57) + '...'
         });
       }
 
       // Description length check
       if (page.description.length > 160) {
         issues.push({
+          id: `issue-${issueId++}`,
           type: 'warning',
           message: `Description too long (${page.description.length} chars, max 160)`,
-          page: page.path
+          page: page.path,
+          pageType: page.type,
+          fixable: true,
+          suggestedFix: page.description.substring(0, 157) + '...'
         });
       }
 
       if (page.description.length < 120) {
         issues.push({
+          id: `issue-${issueId++}`,
           type: 'info',
           message: `Description could be longer (${page.description.length} chars, aim for 150-160)`,
-          page: page.path
+          page: page.path,
+          pageType: page.type,
+          fixable: true
         });
       }
 
       // Keywords check
       if (page.keywords.length < 3) {
         issues.push({
+          id: `issue-${issueId++}`,
           type: 'info',
           message: `Few keywords (${page.keywords.length}, recommend 3-5)`,
-          page: page.path
+          page: page.path,
+          pageType: page.type,
+          fixable: false
         });
       }
 
@@ -225,9 +271,12 @@ const SEOValidator = () => {
         keywordStuffingCount++;
         stuffedKeywords.forEach(kw => {
           issues.push({
+            id: `issue-${issueId++}`,
             type: 'warning',
-            message: `Keyword stuffing detected: "${kw.keyword}" appears ${kw.count} times (${kw.density.toFixed(1)}% density)`,
-            page: page.path
+            message: `Keyword stuffing: "${kw.keyword}" appears ${kw.count}x (${kw.density.toFixed(1)}%)`,
+            page: page.path,
+            pageType: page.type,
+            fixable: true
           });
         });
       }
@@ -237,9 +286,11 @@ const SEOValidator = () => {
     titleMap.forEach((paths, title) => {
       if (paths.length > 1) {
         issues.push({
+          id: `issue-${issueId++}`,
           type: 'error',
-          message: `Duplicate title found on ${paths.length} pages: "${title.substring(0, 50)}..."`,
-          page: paths.join(', ')
+          message: `Duplicate title on ${paths.length} pages: "${title.substring(0, 40)}..."`,
+          page: paths.join(', '),
+          fixable: true
         });
       }
     });
@@ -247,9 +298,11 @@ const SEOValidator = () => {
     descMap.forEach((paths, desc) => {
       if (paths.length > 1) {
         issues.push({
+          id: `issue-${issueId++}`,
           type: 'error',
           message: `Duplicate description on ${paths.length} pages`,
-          page: paths.join(', ')
+          page: paths.join(', '),
+          fixable: true
         });
       }
     });
@@ -279,9 +332,179 @@ const SEOValidator = () => {
     ).slice(0, 50);
   }, [allPages, searchQuery]);
 
+  // Filter issues by search
+  const filteredIssues = useMemo(() => {
+    if (!searchQuery) return seoAnalysis.issues;
+    return seoAnalysis.issues.filter(issue => 
+      issue.message.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (issue.page && issue.page.toLowerCase().includes(searchQuery.toLowerCase()))
+    );
+  }, [seoAnalysis.issues, searchQuery]);
+
   const handleRefresh = () => {
     setIsLoading(true);
     setTimeout(() => setIsLoading(false), 500);
+  };
+
+  const toggleIssueSelection = (issueId: string) => {
+    const newSelected = new Set(selectedIssues);
+    if (newSelected.has(issueId)) {
+      newSelected.delete(issueId);
+    } else {
+      newSelected.add(issueId);
+    }
+    setSelectedIssues(newSelected);
+  };
+
+  const selectAllFixable = () => {
+    const fixable = new Set<string>();
+    filteredIssues.forEach(issue => {
+      if (issue.fixable) {
+        fixable.add(issue.id);
+      }
+    });
+    setSelectedIssues(fixable);
+  };
+
+  const handleAIFix = async (issue: SEOIssue) => {
+    if (!issue.page) return;
+    
+    setFixingIssue(issue.id);
+    
+    try {
+      const page = allPages.find(p => p.path === issue.page?.split(',')[0]?.trim());
+      if (!page) throw new Error('Page not found');
+
+      let fixType = 'title';
+      let prompt = '';
+
+      if (issue.message.includes('Title')) {
+        fixType = 'title';
+        prompt = `Rewrite this meta title to be under 60 characters while keeping the main keywords. Focus on Chennai cab service. Current: "${page.title}"`;
+      } else if (issue.message.includes('Description')) {
+        fixType = 'description';
+        prompt = `Rewrite this meta description to be between 150-160 characters while keeping the main keywords. Current: "${page.description}"`;
+      } else if (issue.message.includes('stuffing')) {
+        fixType = 'description';
+        prompt = `Rewrite this content to reduce keyword density while maintaining SEO value. Avoid repeating: "${issue.message.match(/"([^"]+)"/)?.[1]}". Current: "${page.title} ${page.description}"`;
+      }
+
+      const { data, error } = await supabase.functions.invoke('generate-location-content', {
+        body: {
+          district: 'Chennai',
+          cityTown: page.pageKey || 'Chennai',
+          generateType: 'seo',
+          customPrompt: prompt
+        }
+      });
+
+      if (error) throw error;
+
+      const fixedContent = fixType === 'title' 
+        ? data?.data?.meta_title || issue.suggestedFix 
+        : data?.data?.meta_description || issue.suggestedFix;
+
+      // Save to database
+      await supabase.from('seo_fixes').upsert({
+        page_path: page.path,
+        page_type: page.type,
+        page_key: page.pageKey,
+        original_title: page.title,
+        fixed_title: fixType === 'title' ? fixedContent : null,
+        original_description: page.description,
+        fixed_description: fixType === 'description' ? fixedContent : null,
+        fix_type: `ai-${fixType}`,
+        is_active: true
+      }, { onConflict: 'page_path' });
+
+      toast.success(`AI fix applied: ${fixedContent?.substring(0, 50)}...`);
+    } catch (error) {
+      console.error('AI fix error:', error);
+      toast.error('AI fix failed');
+    } finally {
+      setFixingIssue(null);
+    }
+  };
+
+  const handleEditIssue = (issue: SEOIssue) => {
+    setCurrentIssue(issue);
+    const page = allPages.find(p => p.path === issue.page?.split(',')[0]?.trim());
+    if (page) {
+      setEditTitle(page.title);
+      setEditDescription(page.description);
+    }
+    setEditDialogOpen(true);
+  };
+
+  const handleSaveEdit = async () => {
+    if (!currentIssue?.page) return;
+
+    try {
+      const pagePath = currentIssue.page.split(',')[0].trim();
+      const page = allPages.find(p => p.path === pagePath);
+      
+      if (!page) throw new Error('Page not found');
+
+      await supabase.from('seo_fixes').upsert({
+        page_path: page.path,
+        page_type: page.type,
+        page_key: page.pageKey,
+        original_title: page.title,
+        fixed_title: editTitle !== page.title ? editTitle : null,
+        original_description: page.description,
+        fixed_description: editDescription !== page.description ? editDescription : null,
+        fix_type: 'manual-edit',
+        is_active: true
+      }, { onConflict: 'page_path' });
+
+      toast.success('Changes saved!');
+      setEditDialogOpen(false);
+    } catch (error) {
+      toast.error('Failed to save');
+    }
+  };
+
+  const handleBatchAIFix = async () => {
+    if (selectedIssues.size === 0) {
+      toast.error('No issues selected');
+      return;
+    }
+
+    setFixingBatch(true);
+    let fixed = 0;
+    let failed = 0;
+
+    for (const issueId of selectedIssues) {
+      const issue = seoAnalysis.issues.find(i => i.id === issueId);
+      if (issue?.fixable) {
+        try {
+          await handleAIFix(issue);
+          fixed++;
+        } catch {
+          failed++;
+        }
+      }
+    }
+
+    setFixingBatch(false);
+    setSelectedIssues(new Set());
+    
+    if (failed > 0) {
+      toast.warning(`Fixed ${fixed}, failed ${failed}`);
+    } else {
+      toast.success(`Fixed ${fixed} issues!`);
+    }
+  };
+
+  const handleDeleteIgnore = async (issue: SEOIssue) => {
+    // Log ignored issues
+    await supabase.from('seo_tool_logs').insert({
+      tool_name: 'seo_validator',
+      action: 'ignore_issue',
+      status: 'success',
+      response_data: { issue: issue.message, page: issue.page }
+    });
+    toast.success('Issue marked as ignored');
   };
 
   return (
@@ -347,7 +570,7 @@ const SEOValidator = () => {
         </CardContent>
       </Card>
 
-      {/* Issues Section */}
+      {/* Issues Section with Actions */}
       {seoAnalysis.issues.length > 0 && (
         <Collapsible open={expandedSection === 'issues'} onOpenChange={() => setExpandedSection(expandedSection === 'issues' ? null : 'issues')}>
           <Card>
@@ -363,24 +586,137 @@ const SEOValidator = () => {
               </CardHeader>
             </CollapsibleTrigger>
             <CollapsibleContent>
-              <CardContent className="pt-0 max-h-64 overflow-y-auto">
-                <div className="space-y-2">
-                  {seoAnalysis.issues.slice(0, 20).map((issue, idx) => (
-                    <div key={idx} className={`flex items-start gap-2 p-2 rounded-lg text-sm ${
-                      issue.type === 'error' ? 'bg-red-500/10 text-red-700 dark:text-red-300' :
-                      issue.type === 'warning' ? 'bg-amber-500/10 text-amber-700 dark:text-amber-300' :
-                      'bg-blue-500/10 text-blue-700 dark:text-blue-300'
-                    }`}>
-                      {issue.type === 'error' ? <XCircle className="h-4 w-4 flex-shrink-0 mt-0.5" /> :
-                       issue.type === 'warning' ? <AlertTriangle className="h-4 w-4 flex-shrink-0 mt-0.5" /> :
-                       <CheckCircle2 className="h-4 w-4 flex-shrink-0 mt-0.5" />}
-                      <div>
-                        <p className="font-medium">{issue.message}</p>
-                        {issue.page && <p className="text-xs opacity-70 mt-0.5">{issue.page}</p>}
-                      </div>
-                    </div>
-                  ))}
+              <CardContent className="pt-0 space-y-4">
+                {/* Actions Bar */}
+                <div className="flex gap-2 flex-wrap">
+                  <div className="relative flex-1 min-w-[200px]">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input
+                      placeholder="Search issues..."
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      className="pl-9 h-9"
+                    />
+                  </div>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={selectAllFixable}
+                  >
+                    Select All Fixable
+                  </Button>
+                  {selectedIssues.size > 0 && (
+                    <Button
+                      size="sm"
+                      onClick={handleBatchAIFix}
+                      disabled={fixingBatch}
+                    >
+                      {fixingBatch ? (
+                        <Loader2 className="h-4 w-4 mr-1 animate-spin" />
+                      ) : (
+                        <Sparkles className="h-4 w-4 mr-1" />
+                      )}
+                      AI Fix Selected ({selectedIssues.size})
+                    </Button>
+                  )}
                 </div>
+
+                {/* Issues Table */}
+                <div className="rounded-md border max-h-80 overflow-y-auto">
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead className="w-[40px]"></TableHead>
+                        <TableHead className="w-[60px]">Type</TableHead>
+                        <TableHead>Issue</TableHead>
+                        <TableHead className="w-[150px]">Page</TableHead>
+                        <TableHead className="w-[140px]">Actions</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {filteredIssues.slice(0, 50).map((issue) => (
+                        <TableRow key={issue.id}>
+                          <TableCell>
+                            {issue.fixable && (
+                              <Checkbox
+                                checked={selectedIssues.has(issue.id)}
+                                onCheckedChange={() => toggleIssueSelection(issue.id)}
+                              />
+                            )}
+                          </TableCell>
+                          <TableCell>
+                            <Badge 
+                              variant="outline"
+                              className={`text-[10px] ${
+                                issue.type === 'error' ? 'border-red-500/50 text-red-600 bg-red-500/10' :
+                                issue.type === 'warning' ? 'border-amber-500/50 text-amber-600 bg-amber-500/10' :
+                                'border-blue-500/50 text-blue-600 bg-blue-500/10'
+                              }`}
+                            >
+                              {issue.type}
+                            </Badge>
+                          </TableCell>
+                          <TableCell className="text-xs">
+                            <div className="flex items-start gap-1.5">
+                              {issue.type === 'error' ? <XCircle className="h-3.5 w-3.5 text-red-500 flex-shrink-0 mt-0.5" /> :
+                               issue.type === 'warning' ? <AlertTriangle className="h-3.5 w-3.5 text-amber-500 flex-shrink-0 mt-0.5" /> :
+                               <CheckCircle2 className="h-3.5 w-3.5 text-blue-500 flex-shrink-0 mt-0.5" />}
+                              <span>{issue.message}</span>
+                            </div>
+                          </TableCell>
+                          <TableCell className="text-xs font-mono text-muted-foreground">
+                            {issue.page && (
+                              issue.page.length > 25 
+                                ? issue.page.substring(0, 25) + '...' 
+                                : issue.page
+                            )}
+                          </TableCell>
+                          <TableCell>
+                            <div className="flex gap-1">
+                              <Button
+                                size="sm"
+                                variant="ghost"
+                                className="h-6 px-2"
+                                onClick={() => handleEditIssue(issue)}
+                                title="Edit"
+                              >
+                                <Edit2 className="h-3 w-3" />
+                              </Button>
+                              {issue.fixable && (
+                                <Button
+                                  size="sm"
+                                  variant="ghost"
+                                  className="h-6 px-2"
+                                  onClick={() => handleAIFix(issue)}
+                                  disabled={fixingIssue === issue.id}
+                                  title="AI Fix"
+                                >
+                                  {fixingIssue === issue.id ? (
+                                    <Loader2 className="h-3 w-3 animate-spin" />
+                                  ) : (
+                                    <Sparkles className="h-3 w-3" />
+                                  )}
+                                </Button>
+                              )}
+                              <Button
+                                size="sm"
+                                variant="ghost"
+                                className="h-6 px-2 text-muted-foreground hover:text-destructive"
+                                onClick={() => handleDeleteIgnore(issue)}
+                                title="Ignore"
+                              >
+                                <Trash2 className="h-3 w-3" />
+                              </Button>
+                            </div>
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  Showing {Math.min(50, filteredIssues.length)} of {filteredIssues.length} issues
+                </p>
               </CardContent>
             </CollapsibleContent>
           </Card>
@@ -462,6 +798,51 @@ const SEOValidator = () => {
           </CollapsibleContent>
         </Card>
       </Collapsible>
+
+      {/* Edit Dialog */}
+      <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
+        <DialogContent className="sm:max-w-[600px]">
+          <DialogHeader>
+            <DialogTitle>Edit SEO Meta Tags</DialogTitle>
+            <DialogDescription>
+              Page: {currentIssue?.page?.split(',')[0]?.trim()}
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4 py-4">
+            <div className="space-y-2">
+              <label className="text-sm font-medium">Title</label>
+              <Textarea
+                value={editTitle}
+                onChange={(e) => setEditTitle(e.target.value)}
+                className={`min-h-[60px] ${editTitle.length > 60 ? 'border-amber-500' : ''}`}
+              />
+              <p className={`text-xs ${editTitle.length > 60 ? 'text-amber-600' : 'text-muted-foreground'}`}>
+                {editTitle.length}/60 characters
+              </p>
+            </div>
+            <div className="space-y-2">
+              <label className="text-sm font-medium">Description</label>
+              <Textarea
+                value={editDescription}
+                onChange={(e) => setEditDescription(e.target.value)}
+                className={`min-h-[80px] ${editDescription.length > 160 ? 'border-amber-500' : editDescription.length < 120 ? 'border-blue-500' : 'border-emerald-500'}`}
+              />
+              <p className={`text-xs ${editDescription.length > 160 ? 'text-amber-600' : editDescription.length < 120 ? 'text-blue-600' : 'text-emerald-600'}`}>
+                {editDescription.length}/160 characters {editDescription.length < 120 && '(aim for 150-160)'}
+              </p>
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setEditDialogOpen(false)}>
+              Cancel
+            </Button>
+            <Button onClick={handleSaveEdit}>
+              <Save className="h-4 w-4 mr-2" />
+              Save Changes
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
