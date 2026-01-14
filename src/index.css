@@ -248,4 +248,98 @@ html {
     border-color: hsl(221 83% 53% / 0.7);
     box-shadow: 0 0 0 2px hsl(221 83% 53% / 0.1);
   }
+
+  /* MOBILE OPTIMIZATION - Phase 6 */
+  
+  /* Mobile-first compact containers */
+  .container-compact {
+    @apply px-2 sm:px-4 lg:px-6;
+  }
+
+  /* Compact card padding for mobile */
+  .card-compact {
+    @apply p-3 sm:p-4 lg:p-6;
+  }
+
+  /* Full-width mobile layouts */
+  .mobile-full-width {
+    @apply -mx-2 px-2 sm:mx-0 sm:px-0;
+  }
+
+  /* Tighter line heights for mobile */
+  .text-tight {
+    @apply leading-snug sm:leading-normal;
+  }
+
+  /* Compact spacing utilities */
+  .gap-compact {
+    @apply gap-2 sm:gap-4 lg:gap-6;
+  }
+
+  .py-compact {
+    @apply py-6 sm:py-8 lg:py-12;
+  }
+
+  .mb-compact {
+    @apply mb-3 sm:mb-4 lg:mb-6;
+  }
+
+  /* Service page unique layout variations */
+  .service-layout-1 {
+    @apply grid-cols-1 md:grid-cols-2;
+  }
+
+  .service-layout-2 {
+    @apply grid-cols-1 lg:grid-cols-3;
+  }
+
+  .service-layout-3 {
+    @apply flex flex-col lg:flex-row;
+  }
+
+  /* Content uniqueness - alternating styles */
+  .content-section-alt:nth-child(odd) {
+    @apply bg-background;
+  }
+
+  .content-section-alt:nth-child(even) {
+    @apply bg-muted/30;
+  }
+
+  /* Keyword density helper - visual indicator for admin */
+  .keyword-highlight {
+    @apply bg-primary/10 px-1 rounded;
+  }
+
+  /* SEO content block with unique styling */
+  .seo-content-block {
+    @apply prose prose-sm dark:prose-invert max-w-none;
+    @apply leading-relaxed text-foreground/90;
+  }
+
+  .seo-content-block h2 {
+    @apply text-xl sm:text-2xl font-bold text-foreground mb-4;
+  }
+
+  .seo-content-block h3 {
+    @apply text-lg sm:text-xl font-semibold text-foreground mb-3;
+  }
+
+  .seo-content-block p {
+    @apply mb-4 text-sm sm:text-base;
+  }
+
+  /* Entity-based content styling */
+  .entity-mention {
+    @apply font-medium text-foreground;
+  }
+
+  /* AI/AEO/GEO optimized answer blocks */
+  .aeo-answer {
+    @apply p-4 rounded-lg bg-muted/50 border-l-4 border-primary;
+  }
+
+  .aeo-answer p:first-child {
+    @apply font-medium text-foreground;
+  }
 }

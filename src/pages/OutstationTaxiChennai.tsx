@@ -22,7 +22,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Home, Car, Phone, MapPin, Clock, Shield, IndianRupee, CheckCircle, Users, Star } from "lucide-react";
+import { Home, Car, Phone, MapPin, Navigation, Shield, Clock, Star, Route, Plane } from "lucide-react";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -32,30 +32,31 @@ const OutstationTaxiChennai = () => {
   const pageTitle = "Outstation Taxi Chennai | Book Intercity Cab Service | City Cabs";
   const pageDescription = "Book outstation taxi from Chennai starting ₹14/km. One-way drops, round trips to Bangalore, Pondicherry, Tirupati, Coimbatore. 24/7 service. Call +91 84282 97982.";
 
+  // UNIQUE FAQs - completely different from one-way and round-trip pages
   const faqs = [
     {
-      question: "What is the per km rate for outstation taxi from Chennai?",
-      answer: "Outstation taxi rates from Chennai are: Sedan ₹14/km (min 130 km), SUV ₹20/km (min 130 km), Tempo Traveller ₹20-25/km. Driver bata ₹400-500/day is additional. Toll and parking charges as per actuals."
+      question: "What routes do you cover from Chennai?",
+      answer: "Our network spans all four South Indian states. Popular corridors include the NH48 to Bangalore, ECR to Pondicherry, NH48 via Vellore to Tirupati, and NH44 corridor to Hyderabad. We also serve tier-2 cities, industrial zones, pilgrimage sites, and hill stations across Tamil Nadu, Karnataka, Andhra Pradesh, and Kerala."
     },
     {
-      question: "Which cities can I travel to from Chennai by outstation cab?",
-      answer: "We provide outstation cab service from Chennai to all major cities including Bangalore (350 km), Pondicherry (150 km), Tirupati (135 km), Coimbatore (510 km), Madurai (460 km), Ooty (560 km), Hyderabad (620 km), and more."
+      question: "How do interstate permits work for cross-border travel?",
+      answer: "For destinations in Karnataka, Andhra Pradesh, Telangana, or Kerala, our vehicles carry valid permits. Some routes require specific border permits which we arrange in advance. The permit cost is included in your fare for standard routes; specialty permits are charged at actuals and communicated during booking."
     },
     {
-      question: "Do you offer one-way outstation taxi from Chennai?",
-      answer: "Yes! Our one-way drop service is very popular. You only pay for the distance traveled one way. Minimum charges apply based on route to cover return fuel costs for the driver."
+      question: "Can I request a specific driver for my trip?",
+      answer: "Regular customers can request preferred drivers based on past experience. While we cannot always guarantee availability, we prioritize such requests. For first-time bookings, we assign experienced highway drivers based on destination expertise — our Tirupati drivers know temple logistics, Ooty drivers navigate ghats expertly."
     },
     {
-      question: "How do I book an outstation taxi from Chennai?",
-      answer: "Book instantly by calling +91 84282 97982, WhatsApp, or using our online booking form. We confirm within minutes and send driver details before pickup. Advance booking recommended for long trips."
+      question: "What happens if there's a vehicle breakdown during the journey?",
+      answer: "Our fleet undergoes rigorous maintenance, but we're prepared for contingencies. If a breakdown occurs, we dispatch a replacement vehicle within 2-3 hours to most locations. You're not charged for waiting time during such incidents. Drivers carry emergency contacts and coordinate replacements seamlessly."
     },
     {
-      question: "What vehicles are available for outstation travel?",
-      answer: "We offer Sedans (Swift Dzire, Hyundai Aura) for 4 passengers, SUVs (Innova, Crysta, Ertiga) for 6-7 passengers, and Tempo Traveller (12-14 seater) for groups. All vehicles are AC and well-maintained."
+      question: "Do you offer luggage assistance for relocations?",
+      answer: "Yes, we handle relocation moves frequently. Our SUVs and Tempo Travellers accommodate substantial luggage. For moves with excess baggage, we can arrange a dedicated cargo vehicle traveling alongside. Discuss your specific requirements during booking so we can suggest the optimal vehicle configuration."
     },
     {
-      question: "Are your outstation cab drivers experienced?",
-      answer: "Yes, all our drivers are verified, experienced in highway driving, and familiar with routes across Tamil Nadu, Karnataka, Andhra Pradesh, and Kerala. They prioritize passenger safety and comfort."
+      question: "How early should I book for peak travel seasons?",
+      answer: "For major festivals (Diwali, Pongal), summer holidays, and long weekends, booking 3-5 days in advance ensures vehicle availability. Regular weekdays typically allow same-day bookings. Airport transfers should be confirmed at least 4 hours ahead for reliable pickup timing."
     }
   ];
 
@@ -95,21 +96,39 @@ const OutstationTaxiChennai = () => {
           "name": faq.question,
           "acceptedAnswer": { "@type": "Answer", "text": faq.answer }
         }))
-      },
-      {
-        "@type": "WebPage",
-        "@id": `${pageUrl}#webpage`,
-        "url": pageUrl,
-        "name": pageTitle,
-        "description": pageDescription,
-        "isPartOf": { "@id": "https://cabschennai.in/#website" }
       }
     ]
   }), [faqs]);
 
-  const scrollToBooking = () => {
-    navigate("/#booking");
-  };
+  const scrollToBooking = () => navigate("/#booking");
+
+  // UNIQUE: Route Corridor Cards (completely different approach from other pages)
+  const routeCorridors = [
+    {
+      corridor: "NH48 Corridor",
+      cities: ["Bangalore", "Vellore", "Chittor", "Kolar"],
+      keyFeature: "IT Corridor Express",
+      icon: Route
+    },
+    {
+      corridor: "ECR Coastal",
+      cities: ["Mahabalipuram", "Pondicherry", "Cuddalore"],
+      keyFeature: "Scenic Beach Route",
+      icon: Navigation
+    },
+    {
+      corridor: "Pilgrimage Belt",
+      cities: ["Tirupati", "Srikalahasti", "Kanchi", "Rameshwaram"],
+      keyFeature: "Temple Town Expertise",
+      icon: Star
+    },
+    {
+      corridor: "Hill Station Routes",
+      cities: ["Ooty", "Kodaikanal", "Coorg", "Munnar"],
+      keyFeature: "Ghat Road Specialists",
+      icon: MapPin
+    },
+  ];
 
   const popularRoutes = [
     { name: "Chennai to Bangalore", distance: "350 km", fare: "₹6,500+", link: "/chennai-to-bangalore-taxi" },
@@ -128,12 +147,6 @@ const OutstationTaxiChennai = () => {
         <meta name="description" content={pageDescription} />
         <meta name="keywords" content="outstation taxi Chennai, intercity cab Chennai, Chennai outstation cab, one way cab Chennai, round trip taxi Chennai, Chennai to Bangalore cab" />
         <link rel="canonical" href={pageUrl} />
-        
-        <meta property="og:title" content={pageTitle} />
-        <meta property="og:description" content={pageDescription} />
-        <meta property="og:url" content={pageUrl} />
-        <meta property="og:type" content="website" />
-        
         <script type="application/ld+json">{JSON.stringify(schemaMarkup)}</script>
       </Helmet>
 
@@ -141,8 +154,7 @@ const OutstationTaxiChennai = () => {
         <Header />
 
         <main className="flex-1">
-          {/* Breadcrumb */}
-          <div className="container mx-auto px-4 pt-20 pb-4">
+          <div className="container mx-auto px-2 sm:px-4 pt-20 pb-4">
             <Breadcrumb>
               <BreadcrumbList>
                 <BreadcrumbItem>
@@ -167,44 +179,49 @@ const OutstationTaxiChennai = () => {
             </Breadcrumb>
           </div>
 
-          <div className="container mx-auto px-4 pb-4 flex justify-center">
+          <div className="container mx-auto px-2 sm:px-4 pb-4 flex justify-center">
             <TimestampBadge />
           </div>
 
-          {/* Hero */}
-          <section className="bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-12 md:py-16">
-            <div className="container mx-auto px-4">
+          {/* UNIQUE Hero - Network/Coverage Focus */}
+          <section className="bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-8 md:py-12">
+            <div className="container mx-auto px-2 sm:px-4">
               <div className="max-w-4xl mx-auto text-center">
                 <Badge variant="secondary" className="mb-4">
-                  <Car className="w-4 h-4 mr-1" />
-                  #1 Outstation Cab Service
+                  <Navigation className="w-4 h-4 mr-1" />
+                  South India's Road Network
                 </Badge>
-                <h1 className="text-3xl md:text-5xl font-bold mb-4">
-                  Outstation Taxi Chennai
+                <h1 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-4">
+                  Intercity Cab Network from Chennai
                 </h1>
-                <p className="text-lg md:text-xl text-muted-foreground mb-8">
-                  Book reliable intercity cab service from Chennai to any city. One-way drops, round trips, and multi-day packages.
+                <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-6">
+                  Four states. Hundreds of destinations. One trusted partner for all your intercity journeys.
                 </p>
-                
-                <div className="flex flex-wrap justify-center gap-4 mb-8">
-                  <div className="flex items-center gap-2 bg-background/80 px-4 py-2 rounded-lg">
-                    <IndianRupee className="h-5 w-5 text-primary" />
-                    <span className="font-semibold">From ₹14/km</span>
+
+                {/* UNIQUE: Coverage Stats */}
+                <div className="grid grid-cols-4 gap-2 sm:gap-4 mb-6 max-w-xl mx-auto">
+                  <div className="text-center p-2 sm:p-3 bg-background/80 rounded-lg">
+                    <p className="text-xl sm:text-2xl font-bold text-primary">4</p>
+                    <p className="text-[10px] sm:text-xs text-muted-foreground">States</p>
                   </div>
-                  <div className="flex items-center gap-2 bg-background/80 px-4 py-2 rounded-lg">
-                    <Star className="h-5 w-5 text-primary" />
-                    <span className="font-semibold">4.8★ Rating</span>
+                  <div className="text-center p-2 sm:p-3 bg-background/80 rounded-lg">
+                    <p className="text-xl sm:text-2xl font-bold text-primary">50+</p>
+                    <p className="text-[10px] sm:text-xs text-muted-foreground">Cities</p>
                   </div>
-                  <div className="flex items-center gap-2 bg-background/80 px-4 py-2 rounded-lg">
-                    <Clock className="h-5 w-5 text-primary" />
-                    <span className="font-semibold">24/7 Service</span>
+                  <div className="text-center p-2 sm:p-3 bg-background/80 rounded-lg">
+                    <p className="text-xl sm:text-2xl font-bold text-primary">24/7</p>
+                    <p className="text-[10px] sm:text-xs text-muted-foreground">Booking</p>
+                  </div>
+                  <div className="text-center p-2 sm:p-3 bg-background/80 rounded-lg">
+                    <p className="text-xl sm:text-2xl font-bold text-primary">4.8★</p>
+                    <p className="text-[10px] sm:text-xs text-muted-foreground">Rating</p>
                   </div>
                 </div>
 
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <div className="flex flex-col sm:flex-row gap-3 justify-center">
                   <Button size="lg" onClick={scrollToBooking}>
                     <Car className="w-5 h-5 mr-2" />
-                    Book Outstation Cab
+                    Book Your Route
                   </Button>
                   <Button size="lg" variant="outline" asChild>
                     <a href="tel:+918428297982">
@@ -217,59 +234,61 @@ const OutstationTaxiChennai = () => {
             </div>
           </section>
 
-          <div className="container mx-auto px-4 py-4">
+          <div className="container mx-auto px-2 sm:px-4 py-4">
             <SocialShare url={pageUrl} title={pageTitle} description={pageDescription} />
           </div>
 
-          {/* Content */}
-          <section className="py-12 bg-background">
-            <div className="container mx-auto px-4">
-              <div className="max-w-4xl mx-auto">
-                <h2 className="text-2xl md:text-3xl font-bold mb-6">Chennai Outstation Cab Service</h2>
-                <p className="text-muted-foreground text-lg leading-relaxed mb-6">
-                  City Cabs Chennai is your trusted partner for outstation travel from Chennai. We provide reliable, 
-                  comfortable, and affordable intercity cab services to all major destinations across Tamil Nadu, 
-                  Karnataka, Andhra Pradesh, Telangana, and Kerala. Whether you need a one-way drop to Bangalore, 
-                  a round trip to Pondicherry, or a multi-day tour to Ooty and Coimbatore, we have the perfect 
-                  vehicle and package for you.
-                </p>
-                
-                <div className="grid md:grid-cols-2 gap-4 mb-8">
-                  {[
-                    "One-way drops without return charges",
-                    "Round trip packages with driver accommodation",
-                    "Multi-day tour packages",
-                    "Corporate travel solutions",
-                    "24/7 booking and customer support",
-                    "Verified and experienced drivers"
-                  ].map((item, index) => (
-                    <div key={index} className="flex items-start gap-3">
-                      <CheckCircle className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                      <span>{item}</span>
-                    </div>
-                  ))}
-                </div>
+          {/* UNIQUE Layout: Route Corridors FIRST */}
+          <section className="py-8 sm:py-12 bg-background">
+            <div className="container mx-auto px-2 sm:px-4">
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-2 text-center">
+                Our Route Expertise
+              </h2>
+              <p className="text-center text-muted-foreground mb-6 text-sm sm:text-base max-w-2xl mx-auto">
+                Different routes demand different expertise. Our drivers are matched to corridors they know best.
+              </p>
+              
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-6xl mx-auto mb-8">
+                {routeCorridors.map((corridor, index) => {
+                  const Icon = corridor.icon;
+                  return (
+                    <Card key={index} className="hover:shadow-lg transition-shadow">
+                      <CardHeader className="pb-2">
+                        <div className="flex items-center gap-2 mb-1">
+                          <Icon className="h-5 w-5 text-primary" />
+                          <CardTitle className="text-base">{corridor.corridor}</CardTitle>
+                        </div>
+                        <Badge variant="outline" className="w-fit text-xs">{corridor.keyFeature}</Badge>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-sm text-muted-foreground">
+                          {corridor.cities.join(" • ")}
+                        </p>
+                      </CardContent>
+                    </Card>
+                  );
+                })}
               </div>
             </div>
           </section>
 
-          {/* Popular Routes */}
-          <section className="py-12 bg-muted/30">
-            <div className="container mx-auto px-4">
-              <h2 className="text-2xl md:text-3xl font-bold mb-8 text-center">Popular Outstation Routes</h2>
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          {/* Popular Routes Grid */}
+          <section className="py-8 sm:py-12 bg-muted/30">
+            <div className="container mx-auto px-2 sm:px-4">
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-6 text-center">Popular Destinations</h2>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
                 {popularRoutes.map((route, index) => (
                   <Card key={index} className="hover:shadow-lg transition-shadow">
                     <CardHeader className="pb-2">
-                      <CardTitle className="text-lg">{route.name}</CardTitle>
+                      <CardTitle className="text-base sm:text-lg">{route.name}</CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <div className="flex justify-between items-center mb-4">
-                        <span className="text-muted-foreground">{route.distance}</span>
+                      <div className="flex justify-between items-center mb-3">
+                        <span className="text-sm text-muted-foreground">{route.distance}</span>
                         <span className="font-bold text-primary">{route.fare}</span>
                       </div>
-                      <Button asChild variant="outline" className="w-full">
-                        <Link to={route.link}>View Details</Link>
+                      <Button asChild variant="outline" className="w-full" size="sm">
+                        <Link to={route.link}>View Route Details</Link>
                       </Button>
                     </CardContent>
                   </Card>
@@ -278,18 +297,55 @@ const OutstationTaxiChennai = () => {
             </div>
           </section>
 
-          {/* FAQs */}
-          <section className="py-12 bg-background">
-            <div className="container mx-auto px-4">
+          {/* UNIQUE Content: Why Choose Us for Intercity */}
+          <section className="py-8 sm:py-12 bg-background">
+            <div className="container mx-auto px-2 sm:px-4">
               <div className="max-w-4xl mx-auto">
-                <h2 className="text-2xl md:text-3xl font-bold mb-6">Frequently Asked Questions</h2>
-                <Accordion type="single" collapsible className="space-y-4">
+                <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-4 sm:mb-6">
+                  Built for Long-Distance Comfort
+                </h2>
+                <div className="prose prose-sm dark:prose-invert max-w-none mb-6">
+                  <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
+                    Highway journeys spanning 4-8 hours demand more than just a vehicle — they require drivers who understand pacing, 
+                    rest stops, and route-specific challenges. Our intercity fleet features vehicles maintained specifically for 
+                    extended highway use, with enhanced suspension for NH roads, efficient AC systems, and ample boot space for luggage.
+                  </p>
+                </div>
+
+                {/* Service Differentiators */}
+                <div className="grid sm:grid-cols-3 gap-4">
+                  <Card className="text-center p-4">
+                    <Shield className="h-8 w-8 text-primary mx-auto mb-2" />
+                    <h3 className="font-semibold mb-1 text-sm sm:text-base">Verified Drivers</h3>
+                    <p className="text-xs text-muted-foreground">Background checks and highway experience verification for all long-distance drivers</p>
+                  </Card>
+                  <Card className="text-center p-4">
+                    <Clock className="h-8 w-8 text-primary mx-auto mb-2" />
+                    <h3 className="font-semibold mb-1 text-sm sm:text-base">Rest Stop Planning</h3>
+                    <p className="text-xs text-muted-foreground">Drivers know the best refreshment stops on every major route</p>
+                  </Card>
+                  <Card className="text-center p-4">
+                    <Plane className="h-8 w-8 text-primary mx-auto mb-2" />
+                    <h3 className="font-semibold mb-1 text-sm sm:text-base">Airport Coordination</h3>
+                    <p className="text-xs text-muted-foreground">Seamless pickup timing for outstation trips from Chennai Airport</p>
+                  </Card>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* FAQs */}
+          <section className="py-8 sm:py-12 bg-muted/30">
+            <div className="container mx-auto px-2 sm:px-4">
+              <div className="max-w-4xl mx-auto">
+                <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-4 sm:mb-6">Intercity Travel Essentials</h2>
+                <Accordion type="single" collapsible className="space-y-3">
                   {faqs.map((faq, index) => (
-                    <AccordionItem key={index} value={`faq-${index}`} className="border rounded-lg px-6 bg-card">
+                    <AccordionItem key={index} value={`faq-${index}`} className="border rounded-lg px-4 sm:px-6 bg-card">
                       <AccordionTrigger className="text-left hover:no-underline">
-                        <span className="font-semibold">{faq.question}</span>
+                        <span className="font-semibold text-sm sm:text-base">{faq.question}</span>
                       </AccordionTrigger>
-                      <AccordionContent className="text-muted-foreground">
+                      <AccordionContent className="text-muted-foreground text-sm">
                         {faq.answer}
                       </AccordionContent>
                     </AccordionItem>

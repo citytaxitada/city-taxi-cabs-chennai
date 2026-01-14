@@ -6,7 +6,7 @@ import SEOHead from "@/components/SEOHead";
 import TimestampBadge from "@/components/TimestampBadge";
 import SocialShare from "@/components/SocialShare";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
   Breadcrumb,
@@ -22,15 +22,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import { Home, Car, Phone, IndianRupee, CheckCircle, RotateCcw } from "lucide-react";
+import { Home, Car, Phone, IndianRupee, Map, Calendar, Users, Compass, Mountain, Sun } from "lucide-react";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -40,30 +32,31 @@ const RoundTripTaxiChennai = () => {
   const pageTitle = "Round Trip Taxi Chennai | Multi-Day Cab Rental | City Cabs";
   const pageDescription = "Book round trip taxi from Chennai. Sedan ₹13/km, SUV ₹17/km. 250 km/day minimum. Multi-day packages for tours. 24/7 service. Call +91 84282 97982.";
 
+  // UNIQUE FAQs - completely different from one-way and outstation pages
   const faqs = [
     {
-      question: "What is the round trip cab fare from Chennai?",
-      answer: "Round trip fares are: Sedan ₹13/km (250 km/day min), SUV ₹17/km (250 km/day min), Tempo Traveller ₹20/km (240 km/day min). Driver bata ₹400-500/day is additional. Toll and parking as per actuals."
+      question: "How is the daily kilometer limit calculated for multi-day trips?",
+      answer: "Each day of your trip includes a 250 km allowance. For a 3-day tour, your package covers 750 km total. If you travel less, the minimum still applies. Extra kilometers beyond your daily limit are charged at the standard per-km rate for your vehicle type."
     },
     {
-      question: "What does 250 km per day minimum mean?",
-      answer: "For round trips, minimum 250 km is charged per day regardless of actual distance traveled. If you travel 400 km in 2 days, you will be billed for 500 km (250 x 2). Extra km beyond 250/day is charged at applicable rate."
+      question: "What does driver bata cover during overnight stays?",
+      answer: "Driver bata (₹400-500 daily) covers your driver's meals and basic accommodation. Drivers typically arrange their own lodging near your hotel. If you prefer the driver stays at your accommodation, you would provide a room or cover those additional costs."
     },
     {
-      question: "Is driver accommodation included in round trip?",
-      answer: "Driver bata (₹400-500/day) covers driver food and stay during multi-day trips. For overnight stays, driver manages their own accommodation. If you prefer driver to stay at your hotel, accommodation charges apply."
+      question: "Can we customize our itinerary mid-trip?",
+      answer: "Flexibility is a core advantage of round trip packages. You can add destinations, extend stops, or modify the route with reasonable notice. We recommend discussing major changes 24 hours ahead so we can adjust logistics. Minor adjustments can be made on the go."
     },
     {
-      question: "Can I modify my round trip itinerary?",
-      answer: "Yes! Round trip packages are flexible. You can change destinations, add stops, or extend days with prior notice. Additional distance is charged at per-km rate. Contact us 24 hours before to modify itinerary."
+      question: "What's included versus excluded in the package price?",
+      answer: "Included: Vehicle with fuel (per km rate), professional driver, AC throughout, and flexible scheduling. Excluded: Toll fees (paid as actuals), parking charges, inter-state permits for certain routes, hill station entry fees, and driver bata. We provide a detailed breakdown before confirmation."
     },
     {
-      question: "What is included in round trip package?",
-      answer: "Round trip includes: vehicle with driver, fuel charges (per km rate), driver bata, AC, and flexibility to visit multiple destinations. Toll, parking, state permits, and hill station entry fees are additional."
+      question: "How do night halts work on extended tours?",
+      answer: "For overnight stops, the vehicle remains with you. There's no additional rental charge for stationary hours. The driver rests nearby and is available for your scheduled departure the next morning. We recommend ending each day's travel by 8 PM for driver safety."
     },
     {
-      question: "How do I book a multi-day round trip?",
-      answer: "Call +91 84282 97982 or WhatsApp with your itinerary including pickup date, destinations, number of days, and vehicle preference. We will provide a detailed quote within minutes."
+      question: "Is there a difference between weekend and weekday rates?",
+      answer: "Standard per-km rates remain consistent regardless of the day. However, during peak seasons (Diwali, Pongal, summer holidays), a seasonal surcharge may apply due to higher demand. We always communicate any surcharges upfront during booking."
     }
   ];
 
@@ -106,13 +99,36 @@ const RoundTripTaxiChennai = () => {
 
   const scrollToBooking = () => navigate("/#booking");
 
-  const roundTripPackages = [
-    { destination: "Pondicherry Weekend", days: "2 Days", km: "500 km", sedan: "₹7,000", suv: "₹9,500" },
-    { destination: "Tirupati Darshan", days: "2 Days", km: "500 km", sedan: "₹7,500", suv: "₹10,000" },
-    { destination: "Ooty-Coonoor Tour", days: "3 Days", km: "750 km", sedan: "₹11,000", suv: "₹14,500" },
-    { destination: "Bangalore + Mysore", days: "3 Days", km: "750 km", sedan: "₹11,500", suv: "₹15,000" },
-    { destination: "Kerala Backwaters", days: "4 Days", km: "1000 km", sedan: "₹15,000", suv: "₹19,500" },
-    { destination: "Madurai + Rameshwaram", days: "3 Days", km: "750 km", sedan: "₹11,500", suv: "₹15,000" },
+  // UNIQUE: Curated Itinerary Cards (different from pricing tables)
+  const curatedItineraries = [
+    { 
+      title: "Pondicherry Beach Retreat",
+      days: 2,
+      highlights: ["French Quarter Walk", "Auroville Meditation", "Paradise Beach", "Promenade Sunset"],
+      icon: Sun,
+      bestFor: "Couples & Friends"
+    },
+    { 
+      title: "Tirupati Spiritual Journey",
+      days: 2,
+      highlights: ["Tirumala Darshan", "Padmavathi Temple", "Srikalahasti", "Kanipakam"],
+      icon: Compass,
+      bestFor: "Families & Seniors"
+    },
+    { 
+      title: "Nilgiri Hills Explorer",
+      days: 3,
+      highlights: ["Ooty Botanical Gardens", "Coonoor Tea Estates", "Nilgiri Mountain Railway", "Doddabetta Peak"],
+      icon: Mountain,
+      bestFor: "Nature Lovers"
+    },
+    { 
+      title: "Karnataka Heritage Trail",
+      days: 4,
+      highlights: ["Bangalore Gardens", "Mysore Palace", "Chamundi Hills", "Brindavan Gardens"],
+      icon: Map,
+      bestFor: "History Enthusiasts"
+    },
   ];
 
   return (
@@ -130,7 +146,7 @@ const RoundTripTaxiChennai = () => {
         <Header />
 
         <main className="flex-1">
-          <div className="container mx-auto px-4 pt-20 pb-4">
+          <div className="container mx-auto px-2 sm:px-4 pt-20 pb-4">
             <Breadcrumb>
               <BreadcrumbList>
                 <BreadcrumbItem>
@@ -155,40 +171,54 @@ const RoundTripTaxiChennai = () => {
             </Breadcrumb>
           </div>
 
-          <div className="container mx-auto px-4 pb-4 flex justify-center">
+          <div className="container mx-auto px-2 sm:px-4 pb-4 flex justify-center">
             <TimestampBadge />
           </div>
 
-          {/* Hero */}
-          <section className="bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-12 md:py-16">
-            <div className="container mx-auto px-4">
+          {/* UNIQUE Hero - Itinerary Focus with Travel Theme */}
+          <section className="bg-gradient-to-br from-secondary/10 via-background to-primary/10 py-8 md:py-12">
+            <div className="container mx-auto px-2 sm:px-4">
               <div className="max-w-4xl mx-auto text-center">
                 <Badge variant="secondary" className="mb-4">
-                  <RotateCcw className="w-4 h-4 mr-1" />
-                  Multi-Day Packages
+                  <Map className="w-4 h-4 mr-1" />
+                  Explore South India
                 </Badge>
-                <h1 className="text-3xl md:text-5xl font-bold mb-4">
-                  Round Trip Taxi Chennai
+                <h1 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-4">
+                  Multi-Day Tour Packages from Chennai
                 </h1>
-                <p className="text-lg md:text-xl text-muted-foreground mb-8">
-                  Flexible multi-day cab rental for tours, pilgrimages, and family vacations
+                <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-6">
+                  Your dedicated vehicle and driver for the entire journey. No rushing, no waiting — travel on your schedule.
                 </p>
 
-                <div className="flex flex-wrap justify-center gap-4 mb-8">
-                  <div className="flex items-center gap-2 bg-background/80 px-4 py-2 rounded-lg">
-                    <IndianRupee className="h-5 w-5 text-primary" />
-                    <span className="font-semibold">Sedan ₹13/km</span>
-                  </div>
-                  <div className="flex items-center gap-2 bg-background/80 px-4 py-2 rounded-lg">
-                    <IndianRupee className="h-5 w-5 text-primary" />
-                    <span className="font-semibold">SUV ₹17/km</span>
-                  </div>
+                {/* UNIQUE: Trip Duration Cards */}
+                <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-6 max-w-lg mx-auto">
+                  <Card className="bg-background/80">
+                    <CardContent className="p-3 sm:p-4 text-center">
+                      <Calendar className="h-5 w-5 sm:h-6 sm:w-6 text-primary mx-auto mb-1" />
+                      <p className="text-xs text-muted-foreground">Weekend</p>
+                      <p className="text-sm sm:text-base font-bold">2-3 Days</p>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-background/80">
+                    <CardContent className="p-3 sm:p-4 text-center">
+                      <Users className="h-5 w-5 sm:h-6 sm:w-6 text-primary mx-auto mb-1" />
+                      <p className="text-xs text-muted-foreground">Family</p>
+                      <p className="text-sm sm:text-base font-bold">4-5 Days</p>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-background/80">
+                    <CardContent className="p-3 sm:p-4 text-center">
+                      <Compass className="h-5 w-5 sm:h-6 sm:w-6 text-primary mx-auto mb-1" />
+                      <p className="text-xs text-muted-foreground">Grand Tour</p>
+                      <p className="text-sm sm:text-base font-bold">7+ Days</p>
+                    </CardContent>
+                  </Card>
                 </div>
 
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <div className="flex flex-col sm:flex-row gap-3 justify-center">
                   <Button size="lg" onClick={scrollToBooking}>
-                    <Car className="w-5 h-5 mr-2" />
-                    Book Round Trip
+                    <Map className="w-5 h-5 mr-2" />
+                    Plan Your Tour
                   </Button>
                   <Button size="lg" variant="outline" asChild>
                     <a href="tel:+918428297982">
@@ -201,74 +231,93 @@ const RoundTripTaxiChennai = () => {
             </div>
           </section>
 
-          <div className="container mx-auto px-4 py-4">
+          <div className="container mx-auto px-2 sm:px-4 py-4">
             <SocialShare url={pageUrl} title={pageTitle} description={pageDescription} />
           </div>
 
-          {/* Content */}
-          <section className="py-12 bg-background">
-            <div className="container mx-auto px-4">
-              <div className="max-w-4xl mx-auto">
-                <h2 className="text-2xl md:text-3xl font-bold mb-6">Chennai Round Trip Cab Service</h2>
-                <p className="text-muted-foreground text-lg leading-relaxed mb-6">
-                  Planning a multi-day trip from Chennai? Our round trip cab service offers the flexibility 
-                  to explore multiple destinations at your own pace. With competitive per-kilometer rates 
-                  and experienced drivers who know the best routes and hidden gems, we make your tour 
-                  memorable and hassle-free. From weekend getaways to Pondicherry to week-long Kerala 
-                  explorations, our round trip packages cover it all.
-                </p>
-
-                <div className="grid md:grid-cols-2 gap-4 mb-8">
-                  {[
-                    "Lower per-km rate than one-way",
-                    "Flexible multi-day itineraries",
-                    "Visit multiple destinations",
-                    "Driver stays with you throughout",
-                    "No kilometer wastage charges",
-                    "Ideal for family vacations & tours"
-                  ].map((item, index) => (
-                    <div key={index} className="flex items-start gap-3">
-                      <CheckCircle className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                      <span>{item}</span>
-                    </div>
-                  ))}
-                </div>
+          {/* UNIQUE Layout: Curated Itineraries FIRST */}
+          <section className="py-8 sm:py-12 bg-background">
+            <div className="container mx-auto px-2 sm:px-4">
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-2 text-center">
+                Curated Travel Experiences
+              </h2>
+              <p className="text-center text-muted-foreground mb-6 text-sm sm:text-base max-w-2xl mx-auto">
+                These aren't just cab bookings — they're doorways to unforgettable journeys. Each itinerary is crafted based on our most popular routes.
+              </p>
+              
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-6xl mx-auto">
+                {curatedItineraries.map((itinerary, index) => {
+                  const Icon = itinerary.icon;
+                  return (
+                    <Card key={index} className="hover:shadow-lg transition-shadow h-full">
+                      <CardHeader className="pb-2">
+                        <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-2">
+                          <Icon className="h-5 w-5 text-primary" />
+                        </div>
+                        <CardTitle className="text-base sm:text-lg">{itinerary.title}</CardTitle>
+                        <Badge variant="outline" className="w-fit">{itinerary.days} Days</Badge>
+                      </CardHeader>
+                      <CardContent>
+                        <ul className="text-xs sm:text-sm text-muted-foreground space-y-1 mb-3">
+                          {itinerary.highlights.map((h, i) => (
+                            <li key={i} className="flex items-center gap-2">
+                              <span className="text-primary">•</span> {h}
+                            </li>
+                          ))}
+                        </ul>
+                        <p className="text-xs text-muted-foreground">
+                          <span className="font-medium">Best for:</span> {itinerary.bestFor}
+                        </p>
+                      </CardContent>
+                    </Card>
+                  );
+                })}
               </div>
             </div>
           </section>
 
-          {/* Packages Table */}
-          <section className="py-12 bg-muted/30">
-            <div className="container mx-auto px-4">
-              <div className="max-w-5xl mx-auto">
-                <h2 className="text-2xl md:text-3xl font-bold mb-6 text-center">Popular Round Trip Packages</h2>
-                <Card>
-                  <CardContent className="pt-6">
-                    <Table>
-                      <TableHeader>
-                        <TableRow>
-                          <TableHead>Destination</TableHead>
-                          <TableHead>Duration</TableHead>
-                          <TableHead>Distance</TableHead>
-                          <TableHead>Sedan</TableHead>
-                          <TableHead>SUV</TableHead>
-                        </TableRow>
-                      </TableHeader>
-                      <TableBody>
-                        {roundTripPackages.map((pkg, index) => (
-                          <TableRow key={index}>
-                            <TableCell className="font-medium">{pkg.destination}</TableCell>
-                            <TableCell>{pkg.days}</TableCell>
-                            <TableCell>{pkg.km}</TableCell>
-                            <TableCell className="text-primary font-semibold">{pkg.sedan}+</TableCell>
-                            <TableCell className="text-primary font-semibold">{pkg.suv}+</TableCell>
-                          </TableRow>
-                        ))}
-                      </TableBody>
-                    </Table>
-                    <p className="text-sm text-muted-foreground mt-4">
-                      * Driver bata (₹400-500/day), toll, parking, and permits are additional
-                    </p>
+          {/* UNIQUE Content: Why Round Trip Works */}
+          <section className="py-8 sm:py-12 bg-muted/30">
+            <div className="container mx-auto px-2 sm:px-4">
+              <div className="max-w-4xl mx-auto">
+                <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-4 sm:mb-6">
+                  The Freedom of Having Your Own Vehicle
+                </h2>
+                <div className="prose prose-sm dark:prose-invert max-w-none mb-6">
+                  <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-4">
+                    Imagine exploring Ooty's tea gardens without checking bus timings, or staying an extra hour at Mysore Palace because your kids aren't ready to leave. 
+                    That's the luxury of a round-trip package — a private vehicle that moves with your rhythm.
+                  </p>
+                  <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
+                    Unlike packaged group tours where you're herded from one spot to another, our service puts you in control. 
+                    Stop for local cuisine, take the scenic detour, or simply enjoy the journey without the stress of navigating unfamiliar roads.
+                  </p>
+                </div>
+
+                {/* UNIQUE: Pricing Breakdown Card */}
+                <Card className="bg-primary/5 border-primary/20">
+                  <CardHeader>
+                    <CardTitle className="text-base sm:text-lg flex items-center gap-2">
+                      <IndianRupee className="h-5 w-5 text-primary" />
+                      Transparent Pricing Structure
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="grid sm:grid-cols-3 gap-4">
+                    <div className="text-center p-3 bg-background rounded-lg">
+                      <p className="text-2xl font-bold text-primary">₹13/km</p>
+                      <p className="text-sm text-muted-foreground">Sedan</p>
+                      <p className="text-xs text-muted-foreground">250 km/day included</p>
+                    </div>
+                    <div className="text-center p-3 bg-background rounded-lg">
+                      <p className="text-2xl font-bold text-primary">₹17/km</p>
+                      <p className="text-sm text-muted-foreground">SUV</p>
+                      <p className="text-xs text-muted-foreground">250 km/day included</p>
+                    </div>
+                    <div className="text-center p-3 bg-background rounded-lg">
+                      <p className="text-2xl font-bold text-primary">₹20/km</p>
+                      <p className="text-sm text-muted-foreground">Tempo Traveller</p>
+                      <p className="text-xs text-muted-foreground">240 km/day included</p>
+                    </div>
                   </CardContent>
                 </Card>
               </div>
@@ -276,17 +325,17 @@ const RoundTripTaxiChennai = () => {
           </section>
 
           {/* FAQs */}
-          <section className="py-12 bg-background">
-            <div className="container mx-auto px-4">
+          <section className="py-8 sm:py-12 bg-background">
+            <div className="container mx-auto px-2 sm:px-4">
               <div className="max-w-4xl mx-auto">
-                <h2 className="text-2xl md:text-3xl font-bold mb-6">Frequently Asked Questions</h2>
-                <Accordion type="single" collapsible className="space-y-4">
+                <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-4 sm:mb-6">Planning Your Multi-Day Trip</h2>
+                <Accordion type="single" collapsible className="space-y-3">
                   {faqs.map((faq, index) => (
-                    <AccordionItem key={index} value={`faq-${index}`} className="border rounded-lg px-6 bg-card">
+                    <AccordionItem key={index} value={`faq-${index}`} className="border rounded-lg px-4 sm:px-6 bg-card">
                       <AccordionTrigger className="text-left hover:no-underline">
-                        <span className="font-semibold">{faq.question}</span>
+                        <span className="font-semibold text-sm sm:text-base">{faq.question}</span>
                       </AccordionTrigger>
-                      <AccordionContent className="text-muted-foreground">
+                      <AccordionContent className="text-muted-foreground text-sm">
                         {faq.answer}
                       </AccordionContent>
                     </AccordionItem>
