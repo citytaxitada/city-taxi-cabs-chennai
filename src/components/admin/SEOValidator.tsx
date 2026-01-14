@@ -47,6 +47,33 @@ interface PageSEOData {
   type: 'static' | 'route' | 'locality' | 'tn-location';
 }
 
+interface KeywordDensityResult {
+  keyword: string;
+  count: number;
+  density: number;
+  isStuffed: boolean;
+}
+
+// Keywords to check for stuffing
+const STUFFING_KEYWORDS = [
+  'chennai', 'cab', 'taxi', 'best', 'cheap', 'top', 'service', 
+  'booking', 'book', 'airport', 'outstation', 'one way', 'drop'
+];
+
+// Check for keyword stuffing in text
+const analyzeKeywordDensity = (text: string, keywords: string[]): KeywordDensityResult[] => {
+  const wordCount = text.split(/\s+/).length;
+  return keywords.map(keyword => {
+    const regex = new RegExp(keyword, 'gi');
+    const matches = text.match(regex);
+    const count = matches ? matches.length : 0;
+    const density = (count / wordCount) * 100;
+    // Flag as stuffed if keyword appears more than 3% of total words
+    const isStuffed = density > 3 || count > 5;
+    return { keyword, count, density, isStuffed };
+  }).filter(r => r.count > 0);
+};
+
 const SEOValidator = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -137,11 +164,12 @@ const SEOValidator = () => {
     return pages;
   }, []);
 
-  // Analyze SEO issues
+  // Analyze SEO issues including keyword stuffing
   const seoAnalysis = useMemo(() => {
     const issues: SEOIssue[] = [];
     const titleMap = new Map<string, string[]>();
     const descMap = new Map<string, string[]>();
+    let keywordStuffingCount = 0;
 
     allPages.forEach(page => {
       // Track duplicates
@@ -187,6 +215,22 @@ const SEOValidator = () => {
           page: page.path
         });
       }
+
+      // Keyword stuffing detection in title and description
+      const combinedText = `${page.title} ${page.description}`;
+      const densityResults = analyzeKeywordDensity(combinedText, STUFFING_KEYWORDS);
+      const stuffedKeywords = densityResults.filter(r => r.isStuffed);
+      
+      if (stuffedKeywords.length > 0) {
+        keywordStuffingCount++;
+        stuffedKeywords.forEach(kw => {
+          issues.push({
+            type: 'warning',
+            message: `Keyword stuffing detected: "${kw.keyword}" appears ${kw.count} times (${kw.density.toFixed(1)}% density)`,
+            page: page.path
+          });
+        });
+      }
     });
 
     // Check for duplicates
@@ -220,7 +264,8 @@ const SEOValidator = () => {
         tnLocationPages: tnLocationsCount,
         errors: issues.filter(i => i.type === 'error').length,
         warnings: issues.filter(i => i.type === 'warning').length,
-        infos: issues.filter(i => i.type === 'info').length
+        infos: issues.filter(i => i.type === 'info').length,
+        keywordStuffing: keywordStuffingCount
       }
     };
   }, [allPages, tnLocationsCount]);
@@ -259,7 +304,7 @@ const SEOValidator = () => {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-3">
             <div className="p-3 rounded-lg bg-primary/5 border border-primary/20 text-center">
               <p className="text-2xl font-bold text-primary">{seoAnalysis.stats.totalPages}</p>
               <p className="text-xs text-muted-foreground">Total Pages</p>
@@ -291,6 +336,12 @@ const SEOValidator = () => {
                 {seoAnalysis.stats.warnings}
               </p>
               <p className="text-xs text-muted-foreground">Warnings</p>
+            </div>
+            <div className={`p-3 rounded-lg text-center ${seoAnalysis.stats.keywordStuffing > 0 ? 'bg-orange-500/10 border border-orange-500/30' : 'bg-emerald-500/10 border border-emerald-500/30'}`}>
+              <p className={`text-2xl font-bold ${seoAnalysis.stats.keywordStuffing > 0 ? 'text-orange-600' : 'text-emerald-600'}`}>
+                {seoAnalysis.stats.keywordStuffing}
+              </p>
+              <p className="text-xs text-muted-foreground">Stuffing</p>
             </div>
           </div>
         </CardContent>

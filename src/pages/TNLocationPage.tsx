@@ -567,21 +567,21 @@ const TNLocationPage = () => {
         <Header />
 
         <main className="flex-1">
-          {/* Hero Section */}
-          <section className="bg-gradient-to-br from-primary/5 via-background to-secondary/5 py-8 md:py-12">
-            <div className="container px-4">
+          {/* Hero Section - Mobile Optimized */}
+          <section className="bg-gradient-to-br from-primary/5 via-background to-secondary/5 py-6 md:py-12">
+            <div className="container-compact px-2 sm:px-4">
               {/* Back Button */}
-              <div className="flex items-center justify-between mb-4">
-                <Button variant="ghost" size="sm" onClick={handleBack} className="gap-1">
+              <div className="flex items-center justify-between mb-3">
+                <Button variant="ghost" size="sm" onClick={handleBack} className="gap-1 h-8 px-2">
                   <ArrowLeft className="w-4 h-4" />
                   Back
                 </Button>
                 <TimestampBadge />
               </div>
 
-              {/* Breadcrumb */}
-              <Breadcrumb className="mb-6">
-                <BreadcrumbList>
+              {/* Breadcrumb - Compact */}
+              <Breadcrumb className="mb-4 text-xs sm:text-sm">
+                <BreadcrumbList className="flex-wrap">
                   <BreadcrumbItem>
                     <BreadcrumbLink asChild>
                       <Link to="/">Home</Link>
@@ -590,7 +590,7 @@ const TNLocationPage = () => {
                   <BreadcrumbSeparator />
                   <BreadcrumbItem>
                     <BreadcrumbLink asChild>
-                      <Link to="/tamil-nadu">Tamil Nadu</Link>
+                      <Link to="/tamil-nadu">TN</Link>
                     </BreadcrumbLink>
                   </BreadcrumbItem>
                   <BreadcrumbSeparator />
@@ -613,63 +613,62 @@ const TNLocationPage = () => {
               </Breadcrumb>
 
               <div className="max-w-4xl mx-auto">
-                <div className="flex flex-wrap items-center gap-2 mb-4">
-                  <Badge variant="secondary">{location.district}</Badge>
+                <div className="flex flex-wrap items-center gap-1.5 mb-3">
+                  <Badge variant="secondary" className="text-xs px-2 py-0">{location.district}</Badge>
                   {location.region && (
-                    <Badge variant="outline">{regionLabels[location.region] || location.region}</Badge>
+                    <Badge variant="outline" className="text-xs px-2 py-0">{regionLabels[location.region] || location.region}</Badge>
                   )}
                   {location.industrial_zone && (
-                    <Badge className="bg-amber-500/20 text-amber-700 dark:text-amber-300 border-amber-500/30">
+                    <Badge className="bg-amber-500/20 text-amber-700 dark:text-amber-300 border-amber-500/30 text-xs px-2 py-0">
                       {location.industrial_zone}
                     </Badge>
                   )}
                   {/* Service Type Badge */}
                   {hasLocalService(location) ? (
-                    <Badge className="bg-green-500/20 text-green-700 dark:text-green-300 border-green-500/30">
+                    <Badge className="bg-green-500/20 text-green-700 dark:text-green-300 border-green-500/30 text-xs px-2 py-0">
                       Local + Outstation
                     </Badge>
                   ) : (
-                    <Badge className="bg-blue-500/20 text-blue-700 dark:text-blue-300 border-blue-500/30">
+                    <Badge className="bg-blue-500/20 text-blue-700 dark:text-blue-300 border-blue-500/30 text-xs px-2 py-0">
                       Outstation Only
                     </Badge>
                   )}
                 </div>
 
-                <h1 className="text-3xl md:text-4xl font-bold mb-4">
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3">
                   {hasLocalService(location) 
-                    ? `Cab Service in ${locationName} - Local & Outstation`
-                    : `Outstation Cab from Chennai Airport to ${locationName}`
+                    ? `Cab Service in ${locationName}`
+                    : `Chennai to ${locationName} Cab`
                   }
                 </h1>
                 
-                <p className="text-lg text-muted-foreground mb-6">
+                <p className="text-sm sm:text-base md:text-lg text-muted-foreground mb-4">
                   {location.hero_description || 
                     (hasLocalService(location)
-                      ? `Book reliable cab service in ${locationName}. Local packages, outstation drops, airport transfers from Chennai MAA. Professional drivers, 24/7 availability.`
-                      : `Arriving at Chennai Airport? Book your one-way outstation cab to ${locationName}. Door-to-door service, flight tracking, transparent pricing. Perfect for international travelers.`
+                      ? `Book reliable cab service in ${locationName}. Local packages, airport transfers from Chennai MAA.`
+                      : `Arriving at Chennai Airport? Book one-way cab to ${locationName}. Door-to-door, transparent pricing.`
                     )
                   }
                 </p>
 
-                {/* Service info for international travelers */}
+                {/* Service info for international travelers - Compact */}
                 {!hasLocalService(location) && (
-                  <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 mb-6">
-                    <p className="text-sm font-medium text-primary mb-1">🛫 For International Travelers</p>
-                    <p className="text-sm text-muted-foreground">
-                      We track your flight arrival at Chennai MAA Airport. Meet & greet service at arrivals. 
-                      Multi-language drivers available. Pay by UPI, Card, or Cash.
+                  <div className="bg-primary/5 border border-primary/20 rounded-lg p-3 mb-4 text-sm">
+                    <p className="font-medium text-primary mb-0.5">🛫 For International Travelers</p>
+                    <p className="text-xs text-muted-foreground">
+                      Flight tracking at Chennai MAA. Meet & greet at arrivals. Pay by UPI, Card, or Cash.
                     </p>
                   </div>
                 )}
 
-                <div className="flex flex-wrap gap-3">
-                  <Button size="lg" onClick={scrollToBooking}>
-                    <Car className="w-4 h-4 mr-2" />
-                    Get Quote for {locationName}
+                <div className="flex flex-wrap gap-2">
+                  <Button size="sm" className="h-9 sm:h-10" onClick={scrollToBooking}>
+                    <Car className="w-4 h-4 mr-1.5" />
+                    Get Quote
                   </Button>
                   <a href="tel:+918428297982">
-                    <Button size="lg" variant="outline">
-                      <Phone className="w-4 h-4 mr-2" />
+                    <Button size="sm" variant="outline" className="h-9 sm:h-10">
+                      <Phone className="w-4 h-4 mr-1.5" />
                       Call Now
                     </Button>
                   </a>
@@ -678,34 +677,34 @@ const TNLocationPage = () => {
             </div>
           </section>
 
-          {/* Key Info Cards */}
-          <section className="py-8 border-b">
-            <div className="container px-4">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
+          {/* Key Info Cards - Compact */}
+          <section className="py-4 md:py-8 border-b">
+            <div className="container-compact px-2 sm:px-4">
+              <div className="grid grid-cols-3 gap-2 sm:gap-4 max-w-4xl mx-auto">
                 <Card className="info-card">
-                  <CardContent className="p-4 flex items-center gap-3">
-                    <Clock className="w-8 h-8 text-primary" />
+                  <CardContent className="p-2 sm:p-4 flex flex-col sm:flex-row items-center gap-1 sm:gap-3 text-center sm:text-left">
+                    <Clock className="w-5 h-5 sm:w-8 sm:h-8 text-primary" />
                     <div>
-                      <p className="text-sm text-muted-foreground">Service Hours</p>
-                      <p className="font-semibold">24/7 Available</p>
+                      <p className="text-[10px] sm:text-sm text-muted-foreground">Hours</p>
+                      <p className="text-xs sm:text-base font-semibold">24/7</p>
                     </div>
                   </CardContent>
                 </Card>
                 <Card className="info-card">
-                  <CardContent className="p-4 flex items-center gap-3">
-                    <MapPin className="w-8 h-8 text-primary" />
+                  <CardContent className="p-2 sm:p-4 flex flex-col sm:flex-row items-center gap-1 sm:gap-3 text-center sm:text-left">
+                    <MapPin className="w-5 h-5 sm:w-8 sm:h-8 text-primary" />
                     <div>
-                      <p className="text-sm text-muted-foreground">District</p>
-                      <p className="font-semibold">{location.district}</p>
+                      <p className="text-[10px] sm:text-sm text-muted-foreground">District</p>
+                      <p className="text-xs sm:text-base font-semibold line-clamp-1">{location.district}</p>
                     </div>
                   </CardContent>
                 </Card>
                 <Card className="info-card">
-                  <CardContent className="p-4 flex items-center gap-3">
-                    <Navigation className="w-8 h-8 text-primary" />
+                  <CardContent className="p-2 sm:p-4 flex flex-col sm:flex-row items-center gap-1 sm:gap-3 text-center sm:text-left">
+                    <Navigation className="w-5 h-5 sm:w-8 sm:h-8 text-primary" />
                     <div>
-                      <p className="text-sm text-muted-foreground">State</p>
-                      <p className="font-semibold">{location.state}</p>
+                      <p className="text-[10px] sm:text-sm text-muted-foreground">State</p>
+                      <p className="text-xs sm:text-base font-semibold">TN</p>
                     </div>
                   </CardContent>
                 </Card>
@@ -713,36 +712,36 @@ const TNLocationPage = () => {
             </div>
           </section>
 
-          {/* Content Sections */}
+          {/* Content Sections - Mobile Optimized */}
           {Object.entries(contentByType).map(([type, items]) => (
-            <section key={type} className="py-8 border-b">
-              <div className="container px-4 max-w-4xl mx-auto">
-                <div className="flex items-center gap-2 mb-6">
+            <section key={type} className="py-4 md:py-8 border-b">
+              <div className="container-compact px-2 sm:px-4 max-w-4xl mx-auto">
+                <div className="flex items-center gap-2 mb-3 md:mb-6">
                   <span className="text-primary">{contentTypeIcons[type]}</span>
-                  <h2 className="text-2xl font-bold">
+                  <h2 className="text-lg sm:text-xl md:text-2xl font-bold">
                     {contentTypeLabels[type] || type} near {locationName}
                   </h2>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-4">
                   {items.map((item) => (
                     <Card key={item.id} className="content-block-card rounded-lg">
-                      <CardContent className="p-4 flex-1">
-                        <div className="flex items-start justify-between gap-4 h-full">
+                      <CardContent className="p-3 sm:p-4 flex-1">
+                        <div className="flex items-start justify-between gap-3 h-full">
                           <div className="flex-1 flex flex-col">
-                            <h3 className="font-semibold flex items-center gap-2">
+                            <h3 className="font-semibold text-sm sm:text-base flex items-center gap-1.5">
                               {item.name}
                               {item.is_featured && (
-                                <Badge variant="secondary" className="text-xs">Featured</Badge>
+                                <Badge variant="secondary" className="text-[10px] px-1">Featured</Badge>
                               )}
                             </h3>
                             {item.description && (
-                              <p className="text-sm text-muted-foreground mt-1 line-clamp-3 flex-1">
+                              <p className="text-xs sm:text-sm text-muted-foreground mt-1 line-clamp-2 sm:line-clamp-3 flex-1">
                                 {item.description}
                               </p>
                             )}
                             {item.distance_km && (
-                              <p className="text-sm mt-2">
-                                <span className="text-muted-foreground">From Chennai:</span>{' '}
+                              <p className="text-xs mt-1.5">
+                                <span className="text-muted-foreground">Chennai:</span>{' '}
                                 <span className="font-medium">{item.distance_km} km</span>
                               </p>
                             )}
@@ -767,20 +766,20 @@ const TNLocationPage = () => {
             </section>
           ))}
 
-          {/* FAQs */}
+          {/* FAQs - Compact */}
           {faqs.length > 0 && (
-            <section className="py-8">
-              <div className="container px-4 max-w-4xl mx-auto">
-                <h2 className="text-2xl font-bold mb-6">
+            <section className="py-4 md:py-8">
+              <div className="container-compact px-2 sm:px-4 max-w-4xl mx-auto">
+                <h2 className="text-lg sm:text-xl md:text-2xl font-bold mb-4">
                   Frequently Asked Questions
                 </h2>
                 <Accordion type="single" collapsible className="w-full">
                   {faqs.map((faq, idx) => (
                     <AccordionItem key={faq.id} value={`faq-${idx}`}>
-                      <AccordionTrigger className="text-left">
+                      <AccordionTrigger className="text-left text-sm sm:text-base py-3">
                         {faq.question}
                       </AccordionTrigger>
-                      <AccordionContent>
+                      <AccordionContent className="text-sm">
                         {faq.answer}
                       </AccordionContent>
                     </AccordionItem>
@@ -790,11 +789,11 @@ const TNLocationPage = () => {
             </section>
           )}
 
-          {/* Map */}
+          {/* Map - Compact */}
           {location.latitude && location.longitude && (
-            <section className="py-8 bg-muted/30">
-              <div className="container px-4 max-w-4xl mx-auto">
-                <h2 className="text-2xl font-bold mb-6 text-center">
+            <section className="py-4 md:py-8 bg-muted/30">
+              <div className="container-compact px-2 sm:px-4 max-w-4xl mx-auto">
+                <h2 className="text-lg sm:text-xl md:text-2xl font-bold mb-4 text-center">
                   {locationName} Location
                 </h2>
                 <div className="aspect-video rounded-lg overflow-hidden border">
@@ -814,34 +813,31 @@ const TNLocationPage = () => {
           )}
 
           {/* Disclaimer */}
-          <section className="py-4 bg-muted/20">
-            <div className="container px-4 max-w-4xl mx-auto">
-              <p className="text-xs text-muted-foreground text-center">
-                <strong>Disclaimer:</strong> Information sourced from official government websites including TN Tourism, 
-                TN Education Department, SIPCOT, AAI, and Election Commission of India. Data is provided for 
-                informational purposes only. Please verify current details with official sources before making decisions.
+          <section className="py-3 bg-muted/20">
+            <div className="container-compact px-2 sm:px-4 max-w-4xl mx-auto">
+              <p className="text-[10px] sm:text-xs text-muted-foreground text-center">
+                <strong>Disclaimer:</strong> Information sourced from official sources. Please verify current details before making decisions.
               </p>
             </div>
           </section>
 
-          {/* CTA */}
-          <section className="py-12 bg-gradient-to-r from-primary/10 to-secondary/10">
-            <div className="container px-4 text-center">
-              <h2 className="text-2xl md:text-3xl font-bold mb-4">
+          {/* CTA - Compact */}
+          <section className="py-6 md:py-12 bg-gradient-to-r from-primary/10 to-secondary/10">
+            <div className="container-compact px-2 sm:px-4 text-center">
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-3">
                 Ready to Book Your Cab to {locationName}?
               </h2>
-              <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
-                Get transparent pricing, verified drivers, and 24/7 availability. 
-                Book online or call us for instant confirmation.
+              <p className="text-sm text-muted-foreground mb-4 max-w-xl mx-auto">
+                Transparent pricing, verified drivers, 24/7 availability.
               </p>
-              <div className="flex flex-wrap gap-3 justify-center">
-                <Button size="lg" onClick={scrollToBooking}>
+              <div className="flex flex-wrap gap-2 justify-center">
+                <Button size="sm" className="h-9 sm:h-10" onClick={scrollToBooking}>
                   Book Online Now
                 </Button>
                 <a href="tel:+918428297982">
-                  <Button size="lg" variant="outline">
-                    <Phone className="w-4 h-4 mr-2" />
-                    +91 8428297982
+                  <Button size="sm" variant="outline" className="h-9 sm:h-10">
+                    <Phone className="w-4 h-4 mr-1.5" />
+                    Call Now
                   </Button>
                 </a>
               </div>

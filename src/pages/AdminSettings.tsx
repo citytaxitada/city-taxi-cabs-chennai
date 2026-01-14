@@ -16,6 +16,7 @@ import OverallScoreCircle from '@/components/admin/OverallScoreCircle';
 import KeywordsAnalyzer from '@/components/admin/KeywordsAnalyzer';
 import URLIssuesTable from '@/components/admin/URLIssuesTable';
 import SystemReportGenerator from '@/components/admin/SystemReportGenerator';
+import ContentUniquenessScanner from '@/components/admin/ContentUniquenessScanner';
 import { useWebVitals, getMetricStatus } from '@/hooks/useWebVitals';
 import { pageSEO } from '@/config/seoConfig';
 import { allRoutes } from '@/data/allRoutes';
@@ -319,6 +320,9 @@ export default function AdminSettings() {
 
             {/* Keywords Analysis */}
             <KeywordsAnalyzer />
+
+            {/* Content Uniqueness Scanner */}
+            <ContentUniquenessScanner />
 
             {/* URL-Specific Issues */}
             <URLIssuesTable />
