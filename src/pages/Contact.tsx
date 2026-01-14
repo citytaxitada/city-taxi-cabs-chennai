@@ -19,7 +19,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { Phone, Mail, MapPin, Clock, MessageCircle, Home } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, MessageCircle, Home, Building2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 
@@ -66,6 +66,24 @@ const contactFaqs = [
   }
 ];
 
+const branchOffices = [
+  {
+    name: "Head Office - Anna Nagar",
+    address: "#W 303, 20th St, C-Sector, Anna Nagar West Extension, Chennai 600101",
+    mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.5!2d80.1995!3d13.095!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5264!2sAnna%20Nagar%20West%20Extension!5e0!3m2!1sen!2sin!4v1701590000000!5m2!1sen!2sin"
+  },
+  {
+    name: "Gummidipoondi Branch",
+    address: "#4/99, K.A.T Complex, GNT Rd, Gummidipoondi, Thiruvallur, Tamil Nadu 601201",
+    mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15532.5!2d80.1095!3d13.4067!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a528d2b5c8a2f75%3A0x6b37f9e6c1c2e8a1!2sGummidipoondi%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1701590000001!5m2!1sen!2sin"
+  },
+  {
+    name: "Sri City Branch",
+    address: "#H2JF+38F, Sri City, Tada, Andhra Pradesh 524401",
+    mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15524.5!2d79.9895!3d13.5567!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a4d3d7f8c9e1b2d%3A0x5e4a9f8c7b6d5e4a!2sSri%20City%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1701590000002!5m2!1sen!2sin"
+  }
+];
+
 export default function Contact() {
   const [formData, setFormData] = useState({
     name: '',
@@ -109,8 +127,8 @@ export default function Contact() {
       },
       {
         "@type": "LocalBusiness",
-        "@id": "https://cabschennai.in/#localbusiness",
-        "name": "City Cabs Chennai",
+        "@id": "https://cabschennai.in/#localbusiness-hq",
+        "name": "City Cabs Chennai - Head Office",
         "image": "https://cabschennai.in/og-image.jpg",
         "telephone": "+918428297982",
         "email": "booking@cabschennai.in",
@@ -125,8 +143,8 @@ export default function Contact() {
         },
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": "12.9941",
-          "longitude": "80.1709"
+          "latitude": "13.095",
+          "longitude": "80.1995"
         },
         "openingHoursSpecification": {
           "@type": "OpeningHoursSpecification",
@@ -135,8 +153,47 @@ export default function Contact() {
           "closes": "23:59"
         },
         "priceRange": "₹₹",
-        "aggregateRating": { "@id": "https://cabschennai.in/#aggregaterating" },
         "areaServed": { "@type": "City", "name": "Chennai" }
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://cabschennai.in/#localbusiness-gummidipoondi",
+        "name": "City Cabs Chennai - Gummidipoondi Branch",
+        "telephone": "+918428297982",
+        "email": "booking@cabschennai.in",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "#4/99, K.A.T Complex, GNT Rd",
+          "addressLocality": "Gummidipoondi",
+          "addressRegion": "Thiruvallur, Tamil Nadu",
+          "postalCode": "601201",
+          "addressCountry": "IN"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "13.4067",
+          "longitude": "80.1095"
+        }
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://cabschennai.in/#localbusiness-sricity",
+        "name": "City Cabs Chennai - Sri City Branch",
+        "telephone": "+918428297982",
+        "email": "booking@cabschennai.in",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "#H2JF+38F, Sri City, Tada",
+          "addressLocality": "Sri City",
+          "addressRegion": "Andhra Pradesh",
+          "postalCode": "524401",
+          "addressCountry": "IN"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "13.5567",
+          "longitude": "79.9895"
+        }
       },
       {
         "@type": "Organization",
@@ -166,7 +223,7 @@ export default function Contact() {
         "description": "Contact City Cabs Chennai for reliable taxi services. Call +91 8428297982 for airport transfers, outstation cabs, and local taxi booking.",
         "isPartOf": { "@id": "https://cabschennai.in/#website" },
         "datePublished": "2024-01-15",
-        "dateModified": "2025-12-18"
+        "dateModified": "2026-01-14"
       },
       {
         "@type": "BreadcrumbList",
@@ -287,31 +344,23 @@ export default function Contact() {
             <TimestampBadge />
           </div>
 
-          {/* Hero Section */}
-          <section className="bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-16 border-b-4 border-primary">
+          {/* Contact Information & Form - Moved to Top */}
+          <section className="py-12 bg-gradient-to-br from-primary/10 via-background to-secondary/10 border-b-4 border-primary">
             <div className="container mx-auto px-4">
-              <h1 className="text-4xl md:text-5xl font-bold text-center mb-6 text-primary">
+              <h1 className="text-4xl md:text-5xl font-bold text-center mb-10 text-primary">
                 Contact City Cabs Chennai - Your Trusted Transportation Partner
               </h1>
-              <p className="text-xl text-center text-muted-foreground max-w-3xl mx-auto mb-8 text-justify">
-                Welcome to City Cabs Chennai, your premier taxi service provider in Chennai and Tamil Nadu. We specialize in airport transfers, outstation trips, full-day and half-day rentals, and intercity travel. Our professional drivers ensure safe, comfortable, and punctual service 24/7. Located in Anna Nagar West Extension, Chennai, we offer competitive rates, well-maintained vehicles including sedans, SUVs, and maxi cabs, and instant booking through phone, email, or WhatsApp. Whether you need a quick airport pickup, a family trip to Pondicherry, or corporate transportation, City Cabs Chennai delivers reliable service with a smile. Our fleet includes Hyundai Aura sedans, Toyota Innova Crysta SUVs, and Tempo Traveller maxi cabs to accommodate all your travel needs. Contact us today for hassle-free booking and experience the difference of traveling with Chennai's most trusted cab service.
-              </p>
-            </div>
-          </section>
-
-          {/* Contact Information & Form */}
-          <section className="py-16 bg-background">
-            <div className="container mx-auto px-4">
+              
               <div className="grid gap-8 lg:grid-cols-2">
                 {/* Contact Information */}
                 <div className="space-y-6">
-                  <Card>
+                  <Card className="brand-border-card rounded-lg">
                     <CardHeader>
                       <CardTitle>Contact Information</CardTitle>
                       <CardDescription>Get in touch with us through any of these channels</CardDescription>
                     </CardHeader>
-                    <CardContent className="space-y-6">
-                      <div className="flex items-start gap-4">
+                    <CardContent className="space-y-4">
+                      <div className="flex items-start gap-4 p-4 rounded-lg contact-input-border">
                         <div className="p-3 bg-primary/10 rounded-lg">
                           <Phone className="h-5 w-5 text-primary" aria-hidden="true" />
                         </div>
@@ -322,7 +371,7 @@ export default function Contact() {
                         </div>
                       </div>
 
-                      <div className="flex items-start gap-4">
+                      <div className="flex items-start gap-4 p-4 rounded-lg contact-input-border">
                         <div className="p-3 bg-primary/10 rounded-lg">
                           <Mail className="h-5 w-5 text-primary" aria-hidden="true" />
                         </div>
@@ -333,12 +382,12 @@ export default function Contact() {
                         </div>
                       </div>
 
-                      <div className="flex items-start gap-4">
+                      <div className="flex items-start gap-4 p-4 rounded-lg contact-input-border">
                         <div className="p-3 bg-primary/10 rounded-lg">
                           <MapPin className="h-5 w-5 text-primary" aria-hidden="true" />
                         </div>
                         <div>
-                          <h3 className="font-semibold mb-1">Address</h3>
+                          <h3 className="font-semibold mb-1">Head Office Address</h3>
                           <p className="text-muted-foreground">
                             #W 303, 20th St, C-Sector,<br />
                             Anna Nagar West Extension,<br />
@@ -347,7 +396,7 @@ export default function Contact() {
                         </div>
                       </div>
 
-                      <div className="flex items-start gap-4">
+                      <div className="flex items-start gap-4 p-4 rounded-lg contact-input-border">
                         <div className="p-3 bg-primary/10 rounded-lg">
                           <Clock className="h-5 w-5 text-primary" aria-hidden="true" />
                         </div>
@@ -363,7 +412,7 @@ export default function Contact() {
                     </CardContent>
                   </Card>
 
-                  <Card>
+                  <Card className="brand-border-card rounded-lg">
                     <CardHeader>
                       <CardTitle className="flex items-center gap-2">
                         <MessageCircle className="h-5 w-5" aria-hidden="true" />
@@ -379,20 +428,20 @@ export default function Contact() {
                             Chat on WhatsApp
                           </a>
                         </Button>
-                        <Button variant="outline" size="lg" className="w-full justify-start" asChild>
+                        <Button variant="outline" size="lg" className="w-full justify-start border-primary text-primary hover:bg-primary/10" asChild>
                           <a href="tel:+918428297982" aria-label="Call City Cabs Chennai at +91 8428297982">
                             <Phone className="mr-2 h-5 w-5" aria-hidden="true" />
                             Call Now - 24/7 Available
                           </a>
                         </Button>
-                        <Button variant="outline" size="lg" className="w-full justify-start" asChild>
+                        <Button variant="outline" size="lg" className="w-full justify-start border-primary text-primary hover:bg-primary/10" asChild>
                           <a href="mailto:booking@cabschennai.in" aria-label="Email City Cabs Chennai">
                             <Mail className="mr-2 h-5 w-5" aria-hidden="true" />
                             Email Us
                           </a>
                         </Button>
                       </div>
-                      <div className="mt-4 p-3 bg-primary/5 rounded-lg">
+                      <div className="mt-4 p-3 bg-primary/5 rounded-lg contact-input-border">
                         <p className="text-sm text-muted-foreground text-center">
                           <strong>Response Time:</strong> Typically within 5 minutes
                         </p>
@@ -402,7 +451,7 @@ export default function Contact() {
                 </div>
 
                 {/* Contact Form */}
-                <Card>
+                <Card className="brand-border-card rounded-lg">
                   <CardHeader>
                     <CardTitle>Send us a Message</CardTitle>
                     <CardDescription>Fill out the form below and we'll get back to you soon</CardDescription>
@@ -417,6 +466,7 @@ export default function Contact() {
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                           required
                           aria-required="true"
+                          className="contact-input-border focus:border-primary"
                         />
                       </div>
 
@@ -429,6 +479,7 @@ export default function Contact() {
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                           required
                           aria-required="true"
+                          className="contact-input-border focus:border-primary"
                         />
                       </div>
 
@@ -441,6 +492,7 @@ export default function Contact() {
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                           required
                           aria-required="true"
+                          className="contact-input-border focus:border-primary"
                         />
                       </div>
 
@@ -453,6 +505,7 @@ export default function Contact() {
                           rows={5}
                           required
                           aria-required="true"
+                          className="contact-input-border focus:border-primary"
                         />
                       </div>
 
@@ -470,33 +523,52 @@ export default function Contact() {
             </div>
           </section>
 
-          {/* Map Section - Centered on Chennai International Airport */}
-          <section className="py-16 bg-secondary/5">
+          {/* Branch Offices Section - 3 Horizontal Cards with Maps */}
+          <section className="py-16 bg-background">
             <div className="container mx-auto px-4">
-              <h2 className="text-3xl font-bold text-center mb-4 text-primary">City Cabs Chennai - Anna Nagar West Extension Office</h2>
-              <p className="text-center text-muted-foreground mb-8 max-w-2xl mx-auto text-justify">
-                Visit our office at #W 303, 20th St, C-Sector, Anna Nagar West Extension, Chennai 600101. We provide 24/7 taxi services across Chennai including airport transfers, outstation trips, and local rides. Easy access from Anna Nagar Metro Station and key localities.
+              <h2 className="text-3xl font-bold text-center mb-4 text-primary">
+                <Building2 className="inline-block h-8 w-8 mr-2 mb-1" />
+                Our Branch Offices
+              </h2>
+              <p className="text-center text-muted-foreground mb-10 max-w-2xl mx-auto">
+                Visit any of our conveniently located offices across Tamil Nadu and Andhra Pradesh for in-person assistance with your travel needs.
               </p>
-              <div className="w-full h-[500px] rounded-lg overflow-hidden shadow-lg border-2 border-primary/20">
-                <iframe 
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.5!2d80.1995!3d13.095!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5264!2sAnna%20Nagar%20West%20Extension!5e0!3m2!1sen!2sin!4v1701590000000!5m2!1sen!2sin"
-                  width="100%" 
-                  height="100%"
-                  style={{ border: 0 }}
-                  loading="lazy"
-                  // @ts-ignore - fetchpriority is valid HTML attribute
-                  fetchpriority="low"
-                  title="City Cabs Chennai Office - Anna Nagar West Extension Map"
-                  allowFullScreen
-                  referrerPolicy="no-referrer-when-downgrade"
-                  aria-label="Google Maps showing City Cabs Chennai office at Anna Nagar West Extension"
-                />
+              
+              <div className="grid gap-6 md:grid-cols-3">
+                {branchOffices.map((office, index) => (
+                  <Card key={index} className="brand-border-card rounded-lg overflow-hidden h-full flex flex-col">
+                    <CardHeader className="pb-3">
+                      <CardTitle className="flex items-center gap-2 text-lg">
+                        <MapPin className="h-5 w-5 text-primary flex-shrink-0" />
+                        {office.name}
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="flex-1 flex flex-col">
+                      <p className="text-muted-foreground text-sm mb-4 flex-1">
+                        {office.address}
+                      </p>
+                      <div className="w-full h-[200px] rounded-lg overflow-hidden border-2 border-primary/20">
+                        <iframe 
+                          src={office.mapEmbed}
+                          width="100%" 
+                          height="100%"
+                          style={{ border: 0 }}
+                          loading="lazy"
+                          title={`${office.name} Location Map`}
+                          allowFullScreen
+                          referrerPolicy="no-referrer-when-downgrade"
+                          aria-label={`Google Maps showing ${office.name}`}
+                        />
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
               </div>
             </div>
           </section>
 
           {/* FAQ Section with Accordion */}
-          <section className="py-16 bg-background">
+          <section className="py-16 bg-secondary/5">
             <div className="container mx-auto px-4">
               <h2 className="text-3xl font-bold text-center mb-4 text-primary">Frequently Asked Questions - Chennai Taxi Services</h2>
               <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto text-justify">
@@ -524,7 +596,7 @@ export default function Contact() {
             </div>
           </section>
 
-          {/* Live Chat Widget Section */}
+          {/* Live Chat Widget Section - Uniform CTA Styles */}
           <section className="py-16 bg-gradient-to-r from-secondary/5 to-primary/5 border-y-2 border-primary">
             <div className="container mx-auto px-4">
               <div className="max-w-3xl mx-auto text-center">
@@ -534,13 +606,15 @@ export default function Contact() {
                   Get instant support through our live chat channels. Whether you need urgent taxi booking, have questions about our services, want to modify an existing booking, or need assistance with your journey, our customer support team is available 24/7 to help you. Connect via WhatsApp for fastest response time or call us directly for immediate booking confirmation.
                 </p>
                 <div className="grid gap-4 md:grid-cols-2 max-w-2xl mx-auto">
+                  {/* Blue Filled Button */}
                   <Button size="lg" className="h-16 text-lg bg-primary hover:bg-primary/90" asChild>
                     <a href="https://wa.me/918428297982?text=Hello%20City%20Cabs!%20I%20need%20assistance%20with%20booking." target="_blank" rel="noopener noreferrer" aria-label="Start WhatsApp chat with City Cabs Chennai">
                       <MessageCircle className="mr-2 h-6 w-6" aria-hidden="true" />
                       WhatsApp Live Chat
                     </a>
                   </Button>
-                  <Button size="lg" variant="outline" className="h-16 text-lg border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground" asChild>
+                  {/* Blue Border, No Fill Button */}
+                  <Button size="lg" variant="outline" className="h-16 text-lg border-2 border-primary text-primary bg-transparent hover:bg-primary/10" asChild>
                     <a href="tel:+918428297982" aria-label="Call City Cabs Chennai now">
                       <Phone className="mr-2 h-6 w-6" aria-hidden="true" />
                       Call Now - 24/7
@@ -556,7 +630,7 @@ export default function Contact() {
             </div>
           </section>
 
-          {/* Thank You Section */}
+          {/* Thank You Section - Uniform CTA Styles */}
           <section className="bg-gradient-to-r from-primary/10 to-secondary/10 py-16 border-t-4 border-primary">
             <div className="container mx-auto px-4 text-center">
               <h2 className="text-3xl font-bold mb-4 text-primary">Thank You for Choosing City Cabs Chennai!</h2>
@@ -570,16 +644,30 @@ export default function Contact() {
                 Thank you for choosing City Cabs Chennai - where every journey matters. We look forward to serving you and making your travel experience exceptional!
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                {/* Blue Filled Button */}
                 <Link to="/#booking">
                   <Button size="lg" className="bg-primary hover:bg-primary/90" aria-label="Book your ride now with City Cabs Chennai">
                     Book Your Ride Now
                   </Button>
                 </Link>
+                {/* Red Border, No Fill Button */}
                 <Link to="/about">
-                  <Button size="lg" variant="outline" className="border-2 border-secondary text-secondary hover:bg-secondary hover:text-secondary-foreground" aria-label="Learn more about City Cabs Chennai">
+                  <Button size="lg" variant="outline" className="border-2 border-secondary text-secondary bg-transparent hover:bg-secondary/10" aria-label="Learn more about City Cabs Chennai">
                     Learn More About Us
                   </Button>
                 </Link>
+              </div>
+            </div>
+          </section>
+
+          {/* About Paragraph - Moved to Bottom for SEO */}
+          <section className="py-16 bg-background border-t">
+            <div className="container mx-auto px-4">
+              <div className="max-w-4xl mx-auto">
+                <h2 className="text-2xl font-bold text-center mb-6 text-primary">About City Cabs Chennai</h2>
+                <p className="text-lg text-muted-foreground text-justify leading-relaxed">
+                  Welcome to City Cabs Chennai, your premier taxi service provider in Chennai and Tamil Nadu. We specialize in airport transfers, outstation trips, full-day and half-day rentals, and intercity travel. Our professional drivers ensure safe, comfortable, and punctual service 24/7. Located in Anna Nagar West Extension, Chennai, we offer competitive rates, well-maintained vehicles including sedans, SUVs, and maxi cabs, and instant booking through phone, email, or WhatsApp. Whether you need a quick airport pickup, a family trip to Pondicherry, or corporate transportation, City Cabs Chennai delivers reliable service with a smile. Our fleet includes Hyundai Aura sedans, Toyota Innova Crysta SUVs, and Tempo Traveller maxi cabs to accommodate all your travel needs. Contact us today for hassle-free booking and experience the difference of traveling with Chennai's most trusted cab service.
+                </p>
               </div>
             </div>
           </section>
