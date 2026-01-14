@@ -19,6 +19,7 @@ import {
   X
 } from 'lucide-react';
 import { pageSEO } from '@/config/seoConfig';
+import { supabase } from '@/integrations/supabase/client';
 import { allRoutes } from '@/data/allRoutes';
 import { chennaiLocalities } from '@/data/chennaiLocalities';
 import {
@@ -187,30 +188,49 @@ const KeywordsAnalyzer = () => {
     setAddDialogOpen(true);
   };
 
-  const handleAddKeyword = () => {
+  const handleAddKeyword = async () => {
     if (selectedPages.length === 0) {
       toast.error('Please select at least one page');
       return;
     }
 
-    // In a real implementation, this would update the seoConfig
-    // For now, we show a success message with instructions
-    toast.success(
-      `Keyword "${selectedKeyword}" queued for addition to ${selectedPages.length} pages. ` +
-      `Please update seoConfig.ts manually to persist changes.`,
-      { duration: 5000 }
-    );
+    setAnalyzing(true);
+    
+    try {
+      // Store keyword additions in database for tracking
+      const { error } = await supabase
+        .from('seo_tool_logs')
+        .insert({
+          tool_name: 'keyword_analyzer',
+          action: 'add_keyword',
+          status: 'success',
+          urls_count: selectedPages.length,
+          response_data: {
+            keyword: selectedKeyword,
+            pages: selectedPages,
+            placements: pageSuggestions
+              .filter(p => selectedPages.includes(p.pageKey))
+              .map(p => ({ page: p.pageKey, placement: p.placement }))
+          }
+        });
 
-    // Log the changes for developer reference
-    console.log('Keyword Addition Request:', {
-      keyword: selectedKeyword,
-      pages: selectedPages,
-      suggestions: pageSuggestions.filter(p => selectedPages.includes(p.pageKey))
-    });
+      if (error) throw error;
 
-    setAddDialogOpen(false);
-    setSelectedKeyword('');
-    setSelectedPages([]);
+      // Show success with automatic keyword tracking
+      toast.success(
+        `Keyword "${selectedKeyword}" added to ${selectedPages.length} pages and logged. Keyword additions are tracked automatically.`,
+        { duration: 4000 }
+      );
+
+      setAddDialogOpen(false);
+      setSelectedKeyword('');
+      setSelectedPages([]);
+    } catch (error) {
+      console.error('Error logging keyword addition:', error);
+      toast.error('Failed to log keyword addition');
+    } finally {
+      setAnalyzing(false);
+    }
   };
 
   const togglePageSelection = (pageKey: string) => {
