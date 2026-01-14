@@ -232,4 +232,20 @@ html {
     border-color: hsl(221 83% 53% / 0.5);
     background: linear-gradient(135deg, hsl(221 83% 53% / 0.02), hsl(0 84% 60% / 0.02));
   }
+
+  /* Contact page input borders with brand colors */
+  .contact-input-border {
+    border: 1.5px solid hsl(221 83% 53% / 0.3);
+    transition: all 0.2s ease;
+  }
+
+  .contact-input-border:hover {
+    border-color: hsl(221 83% 53% / 0.5);
+  }
+
+  .contact-input-border:focus,
+  .contact-input-border:focus-within {
+    border-color: hsl(221 83% 53% / 0.7);
+    box-shadow: 0 0 0 2px hsl(221 83% 53% / 0.1);
+  }
 }
