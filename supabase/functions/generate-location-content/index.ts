@@ -71,6 +71,64 @@ const CONTENT_TYPE_ALIASES: Record<string, string> = {
   'judiciary': 'court',
 };
 
+// Location type specific FAQ focus areas
+const LOCATION_TYPE_FAQ_FOCUS: Record<string, { 
+  focus: string; 
+  uniqueQuestions: string[];
+  avoidQuestions: string[];
+}> = {
+  'district': {
+    focus: 'District Headquarters administrative travel, government offices, courts, and official business trips',
+    uniqueQuestions: [
+      'Where is the District Collectorate located in {location}?',
+      'How to book a cab from Chennai to {location} District Court?',
+      'Is there cab service available for government office visits in {location}?',
+      'What are the working hours for administrative offices in {location}?',
+    ],
+    avoidQuestions: ['temple darshan', 'beach', 'hill station']
+  },
+  'taluk': {
+    focus: 'Local market connectivity, bus services, nearby towns, and weekly markets',
+    uniqueQuestions: [
+      'What are the main bus routes connecting {location}?',
+      'Which nearby towns can I visit from {location}?',
+      'When are the weekly markets held in {location}?',
+      'How to reach {location} Taluk Office from Chennai?',
+    ],
+    avoidQuestions: ['airport', 'international', 'corporate']
+  },
+  'town': {
+    focus: 'Tourist attractions, local temples, hotels, and cultural experiences',
+    uniqueQuestions: [
+      'What are the top tourist attractions near {location}?',
+      'Which temples are famous in {location}?',
+      'What local cuisines should I try in {location}?',
+      'Are there any heritage sites to visit in {location}?',
+    ],
+    avoidQuestions: ['district court', 'collectorate']
+  },
+  'industrial': {
+    focus: 'Corporate travel, IT parks, SIPCOT areas, employee transportation, and business visits',
+    uniqueQuestions: [
+      'Is there cab service to SIPCOT {location}?',
+      'How to book corporate cab for IT park visits in {location}?',
+      'Are there monthly package options for employee transportation to {location}?',
+      'What is the best time to travel to {location} industrial zone to avoid traffic?',
+    ],
+    avoidQuestions: ['pilgrimage', 'temple darshan', 'tourist']
+  },
+  'pilgrimage': {
+    focus: 'Temple darshan, religious tourism, accommodation near temples, and spiritual visits',
+    uniqueQuestions: [
+      'What are the temple darshan timings in {location}?',
+      'Is there special accommodation for pilgrims in {location}?',
+      'Can I book a cab for multiple temple visits around {location}?',
+      'What should I know before visiting temples in {location}?',
+    ],
+    avoidQuestions: ['industrial', 'corporate', 'IT park']
+  }
+};
+
 function normalizeContentType(type: string): string {
   const lower = type.toLowerCase().trim().replace(/\s+/g, '_');
   if (VALID_CONTENT_TYPES.includes(lower)) return lower;
@@ -132,13 +190,56 @@ function validateFaqItem(item: any, index: number): { valid: boolean; data?: any
   };
 }
 
+function getFAQPromptByLocationType(locationType: string, locationName: string, existingFAQs: string[]): string {
+  const typeConfig = LOCATION_TYPE_FAQ_FOCUS[locationType] || LOCATION_TYPE_FAQ_FOCUS['town'];
+  
+  const uniqueQuestionsFormatted = typeConfig.uniqueQuestions
+    .map(q => q.replace('{location}', locationName))
+    .join('\n- ');
+
+  const avoidTopics = typeConfig.avoidQuestions.join(', ');
+  
+  const existingQuestionsWarning = existingFAQs.length > 0 
+    ? `\n\nCRITICAL - DO NOT REPEAT these existing questions:\n${existingFAQs.map(q => `- "${q}"`).join('\n')}`
+    : '';
+
+  return `
+LOCATION TYPE: ${locationType.toUpperCase()}
+FOCUS AREA: ${typeConfig.focus}
+
+REQUIRED UNIQUE QUESTIONS (include variations of these):
+- ${uniqueQuestionsFormatted}
+
+TOPICS TO AVOID (not relevant for this location type): ${avoidTopics}
+
+${existingQuestionsWarning}
+
+UNIQUENESS REQUIREMENTS:
+1. Each question MUST be specific to ${locationName} - not generic
+2. Include the location name "${locationName}" in most questions
+3. Reference specific landmarks, attractions, or features unique to ${locationName}
+4. Avoid generic cab booking questions that apply to all locations
+5. Make answers location-specific with local details
+`;
+}
+
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
-    const { locationId, district, taluk, cityTown, generateType, replaceExisting, customPrompt, promptMode } = await req.json();
+    const { 
+      locationId, 
+      district, 
+      taluk, 
+      cityTown, 
+      generateType, 
+      replaceExisting, 
+      customPrompt, 
+      promptMode,
+      locationType = 'town' // New parameter for location type
+    } = await req.json();
 
     if (!LOVABLE_API_KEY) {
       return new Response(JSON.stringify({ 
@@ -157,6 +258,17 @@ serve(async (req) => {
     
     if (customPrompt) {
       console.log(`Using custom prompt (${promptMode} mode) for ${locationName}:`, customPrompt.substring(0, 100));
+    }
+
+    // Fetch existing FAQs to avoid duplication
+    let existingFAQs: string[] = [];
+    if (locationId && generateType === 'faqs') {
+      const { data: existingFaqData } = await supabase
+        .from('tn_location_faqs')
+        .select('question')
+        .eq('location_id', locationId);
+      
+      existingFAQs = existingFaqData?.map(f => f.question) || [];
     }
 
     let systemPrompt = '';
@@ -210,7 +322,10 @@ DO NOT include any cab fare estimates or pricing information.
 Return ONLY the JSON array, no markdown code blocks, no other text.`;
 
     } else if (generateType === 'faqs') {
-      // Enhanced AEO-optimized FAQ prompt
+      // Get location-type-specific prompt additions
+      const locationTypePrompt = getFAQPromptByLocationType(locationType, locationName, existingFAQs);
+
+      // Enhanced AEO-optimized FAQ prompt with location type variations
       systemPrompt = `You are an AEO (Answer Engine Optimization) expert for City Cabs Chennai.
 Generate FAQs optimized for:
 - Google Featured Snippets (direct, concise answers)
@@ -219,15 +334,19 @@ Generate FAQs optimized for:
 - Generative AI (ChatGPT, Perplexity, Gemini search answers)
 
 Focus on international travelers arriving at Chennai MAA International Airport.
-Your responses must be in valid JSON format only - no markdown, no code blocks.`;
+Your responses must be in valid JSON format only - no markdown, no code blocks.
+
+CRITICAL: Every FAQ must be UNIQUE and SPECIFIC to the location. Generic questions that could apply to any city are NOT ACCEPTABLE.`;
       
-      userPrompt = `Generate 8-12 FAQs for "${locationName}" in ${fullLocation} targeting INTERNATIONAL TRAVELERS booking outstation one-way cabs from Chennai Airport.
+      userPrompt = `Generate 8-12 UNIQUE FAQs for "${locationName}" in ${fullLocation} targeting INTERNATIONAL TRAVELERS booking outstation one-way cabs from Chennai Airport.
+
+${locationTypePrompt}
 
 Return a JSON array of FAQ items. Each item should have:
 - question: A natural, commonly asked question (voice-search friendly, starts with How/What/Where/When/Can)
-- answer: A helpful, detailed answer (80-150 words) with specific information
+- answer: A helpful, detailed answer (80-150 words) with specific information about ${locationName}
 
-REQUIRED FAQ TOPICS (include these exact questions customized for ${locationName}):
+REQUIRED BASE FAQ TOPICS (customize for ${locationName} and ${locationType}):
 1. "How to book a cab from Chennai Airport to ${locationName}?"
    Answer: Include WhatsApp booking: +91 8428297982, online booking at cabschennai.in, 24/7 availability
 
@@ -243,22 +362,10 @@ REQUIRED FAQ TOPICS (include these exact questions customized for ${locationName
 5. "What are the cab options available for Chennai to ${locationName}?"
    Answer: Sedan (Etios, Dzire), SUV (Innova Crysta), mention one-way drop taxi
 
-6. "Is there any toll or extra charge for Chennai to ${locationName} cab?"
-   Answer: Mention toll included/separate, no hidden charges, transparent pricing
-
-7. "Can I book a cab for someone arriving from abroad at Chennai Airport?"
-   Answer: Yes, third-party booking available, share flight details, WhatsApp updates
-
-8. "What payment options are available for international travelers?"
-   Answer: UPI, Cards, Cash, foreign card accepted at many locations
-
-ADDITIONAL FAQS (choose 2-4 relevant ones):
-- Night travel safety and driver verification
-- Cancellation and modification policy
-- Multiple stops during the journey
-- Child seat availability
-- Pet-friendly cabs
-- Luggage capacity
+ADDITIONAL UNIQUE FAQs (4-7 more based on location type "${locationType}"):
+- Create questions specific to ${locationName}'s attractions, culture, or specialties
+- Reference actual landmarks, temples, or destinations in ${locationName}
+- Include questions about local festivals, best visiting times, or travel tips
 
 KEYWORD INTEGRATION IN ANSWERS:
 - Use "outstation cab from Chennai" naturally
@@ -328,7 +435,7 @@ Return ONLY the JSON object, no markdown code blocks, no other text.`;
       }
     }
 
-    console.log(`Generating ${generateType} for ${locationName} (ID: ${locationId})`);
+    console.log(`Generating ${generateType} for ${locationName} (ID: ${locationId}, Type: ${locationType})`);
 
     const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
       method: 'POST',
@@ -515,14 +622,29 @@ Return ONLY the JSON object, no markdown code blocks, no other text.`;
       const validatedFaqs: any[] = [];
       const validationErrors: string[] = [];
 
+      // Additional uniqueness check - filter out any that match existing questions
+      const existingQuestionsLower = existingFAQs.map(q => q.toLowerCase().trim());
+
       parsedContent.forEach((item: any, index: number) => {
         const result = validateFaqItem(item, index);
         if (result.valid && result.data) {
-          validatedFaqs.push({
-            location_id: locationId,
-            ...result.data,
-            sort_order: index,
-          });
+          // Check for uniqueness
+          const questionLower = result.data.question.toLowerCase().trim();
+          const isDuplicate = existingQuestionsLower.some(eq => 
+            eq === questionLower || 
+            eq.includes(questionLower) || 
+            questionLower.includes(eq)
+          );
+
+          if (!isDuplicate) {
+            validatedFaqs.push({
+              location_id: locationId,
+              ...result.data,
+              sort_order: index,
+            });
+          } else {
+            console.log(`Skipping duplicate FAQ: ${result.data.question.substring(0, 50)}...`);
+          }
         } else if (result.error) {
           validationErrors.push(result.error);
         }
@@ -531,7 +653,7 @@ Return ONLY the JSON object, no markdown code blocks, no other text.`;
       if (validatedFaqs.length === 0) {
         return new Response(JSON.stringify({ 
           success: false, 
-          error: 'No valid FAQ items after validation',
+          error: 'No valid FAQ items after validation (all may be duplicates)',
           validationErrors 
         }), {
           status: 500,
@@ -555,7 +677,7 @@ Return ONLY the JSON object, no markdown code blocks, no other text.`;
         });
       }
 
-      console.log(`Inserted ${validatedFaqs.length} FAQs for ${locationName}`);
+      console.log(`Inserted ${validatedFaqs.length} unique FAQs for ${locationName} (type: ${locationType})`);
     }
 
     if (locationId && generateType === 'seo') {
@@ -598,7 +720,8 @@ Return ONLY the JSON object, no markdown code blocks, no other text.`;
     return new Response(JSON.stringify({ 
       success: true, 
       data: parsedContent,
-      saved: !!locationId 
+      saved: !!locationId,
+      locationType
     }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
