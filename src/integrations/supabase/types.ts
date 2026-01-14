@@ -298,6 +298,60 @@ export type Database = {
         }
         Relationships: []
       }
+      seo_fixes: {
+        Row: {
+          added_keywords: string[] | null
+          applied_at: string
+          applied_by: string | null
+          created_at: string
+          fix_type: string
+          fixed_description: string | null
+          fixed_title: string | null
+          id: string
+          is_active: boolean | null
+          original_description: string | null
+          original_title: string | null
+          page_key: string | null
+          page_path: string
+          page_type: string
+          updated_at: string
+        }
+        Insert: {
+          added_keywords?: string[] | null
+          applied_at?: string
+          applied_by?: string | null
+          created_at?: string
+          fix_type: string
+          fixed_description?: string | null
+          fixed_title?: string | null
+          id?: string
+          is_active?: boolean | null
+          original_description?: string | null
+          original_title?: string | null
+          page_key?: string | null
+          page_path: string
+          page_type: string
+          updated_at?: string
+        }
+        Update: {
+          added_keywords?: string[] | null
+          applied_at?: string
+          applied_by?: string | null
+          created_at?: string
+          fix_type?: string
+          fixed_description?: string | null
+          fixed_title?: string | null
+          id?: string
+          is_active?: boolean | null
+          original_description?: string | null
+          original_title?: string | null
+          page_key?: string | null
+          page_path?: string
+          page_type?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       seo_tool_logs: {
         Row: {
           action: string
