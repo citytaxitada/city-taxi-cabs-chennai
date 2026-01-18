@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { MessageCircle, X, Send, Loader2, Volume2, VolumeX, Mic, MicOff } from "lucide-react";
+import { MessageCircle, X, Send, Loader2, Volume2, VolumeX, Mic, MicOff, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -7,6 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/components/ui/use-toast";
 import { useAssistantState } from "@/hooks/useAssistantState";
 import cityCabsLogo from "@/assets/city-cabs-logo-64.webp";
+import { Link } from "react-router-dom";
 
 interface Message {
   role: "user" | "bot";
@@ -40,6 +41,39 @@ declare global {
   }
 }
 
+interface Topic {
+  label: string;
+  query: string;
+  category: 'faq' | 'tariff' | 'routes' | 'services' | 'general';
+}
+
+// Popular Topics for quick access
+const POPULAR_TOPICS: Topic[] = [
+  { label: "Airport Cabs", query: "Tell me about airport transfer services", category: 'services' },
+  { label: "Outstation Per KM Rate", query: "What is the per kilometer rate for outstation one-way drop from Chennai?", category: 'tariff' },
+  { label: "Chennai to Pondicherry", query: "How much does a cab from Chennai to Pondicherry cost?", category: 'routes' },
+  { label: "Tirupati", query: "Do you provide cabs for Tirupati darshan from Chennai?", category: 'routes' },
+  { label: "Bangalore", query: "What is the one-way cab fare from Chennai to Bangalore?", category: 'routes' },
+  { label: "Vehicle Types", query: "What types of vehicles are available for booking?", category: 'faq' },
+  { label: "Driver Allowance", query: "What is the driver bata allowance for outstation trips?", category: 'tariff' },
+  { label: "Book Now", query: "How do I book a cab with City Cabs?", category: 'general' },
+  { label: "Toll Charges", query: "Are toll charges included in the cab fare?", category: 'tariff' },
+  { label: "Cancellation Policy", query: "What is your cancellation policy for cab bookings?", category: 'faq' },
+  { label: "Night Surcharge", query: "Is night surcharge applicable and how much?", category: 'tariff' },
+  { label: "Tempo Traveller", query: "Do you provide Tempo Traveller or Maxi Cab for groups?", category: 'services' },
+  { label: "Local Package", query: "What is included in the Local Chennai package?", category: 'tariff' },
+  { label: "Payment Methods", query: "What payment methods do you accept for cab bookings?", category: 'faq' },
+  { label: "24/7 Service", query: "Do you operate 24 hours?", category: 'general' },
+];
+
+// Quick Pricing Summary
+const PRICING_SUMMARY = {
+  airport: "₹600 min",
+  oneway: "₹14/km",
+  roundtrip: "₹13/km",
+  local: "₹1800"
+};
+
 const Chatbot = () => {
   const { activeAssistant, openChatbot, closeAll } = useAssistantState();
   const isOpen = activeAssistant === "chatbot";
@@ -55,6 +89,32 @@ const Chatbot = () => {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const messagesContainerRef = useRef<HTMLDivElement>(null);
   const recognitionRef = useRef<SpeechRecognition | null>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+  // Get category style for topic buttons
+  const getCategoryStyle = (category: Topic['category']) => {
+    switch (category) {
+      case 'tariff': return 'bg-green-100 text-green-800 hover:bg-green-200';
+      case 'routes': return 'bg-blue-100 text-blue-800 hover:bg-blue-200';
+      case 'services': return 'bg-purple-100 text-purple-800 hover:bg-purple-200';
+      case 'faq': return 'bg-orange-100 text-orange-800 hover:bg-orange-200';
+      case 'general': return 'bg-gray-100 text-gray-800 hover:bg-gray-200';
+      default: return 'bg-muted text-muted-foreground hover:bg-muted/80';
+    }
+  };
+
+  // Scroll functions for topic navigation
+  const scrollLeft = () => {
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollBy({ left: -150, behavior: 'smooth' });
+    }
+  };
+
+  const scrollRight = () => {
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollBy({ left: 150, behavior: 'smooth' });
+    }
+  };
 
   // Auto-scroll to bottom when new messages arrive
   const scrollToBottom = () => {
@@ -214,6 +274,10 @@ const Chatbot = () => {
     setVoiceEnabled(!voiceEnabled);
   };
 
+  const handleTopicClick = (query: string) => {
+    setMessage(query);
+  };
+
   const handleSend = async () => {
     if (!message.trim() || isLoading) return;
 
@@ -350,7 +414,7 @@ const Chatbot = () => {
             {/* Messages Container - scrolls to bottom */}
             <div 
               ref={messagesContainerRef}
-              className="h-[300px] overflow-y-auto mb-4 space-y-3 scrollbar-thin"
+              className="h-[220px] overflow-y-auto mb-3 space-y-3 scrollbar-thin"
             >
               {messages.map((msg, index) => (
                 <div
@@ -420,36 +484,65 @@ const Chatbot = () => {
               </Button>
             </div>
             
-            {/* Quick Actions */}
-            <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Quick question buttons">
-              <button
-                onClick={() => setMessage("What are your rates?")}
-                className="text-xs px-3 py-2 min-h-[44px] min-w-[44px] bg-muted hover:bg-muted/80 rounded-full text-muted-foreground transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
-                aria-label="Ask about cab rates"
-              >
-                Rates
-              </button>
-              <button
-                onClick={() => setMessage("How do I book a cab?")}
-                className="text-xs px-3 py-2 min-h-[44px] min-w-[44px] bg-muted hover:bg-muted/80 rounded-full text-muted-foreground transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
-                aria-label="Ask how to book a cab"
-              >
-                Book a cab
-              </button>
-              <button
-                onClick={() => setMessage("Chennai to Pondicherry fare")}
-                className="text-xs px-3 py-2 min-h-[44px] min-w-[44px] bg-muted hover:bg-muted/80 rounded-full text-muted-foreground transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
-                aria-label="Ask about route fares"
-              >
-                Routes
-              </button>
-              <button
-                onClick={() => setMessage("Airport pickup services")}
-                className="text-xs px-3 py-2 min-h-[44px] min-w-[44px] bg-muted hover:bg-muted/80 rounded-full text-muted-foreground transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
-                aria-label="Ask about airport services"
-              >
-                Airport
-              </button>
+            {/* Popular Topics with Scroll */}
+            <div className="mt-3">
+              <p className="text-xs text-muted-foreground mb-2 font-medium">Popular Topics</p>
+              <div className="flex items-center gap-1">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={scrollLeft}
+                  className="h-7 w-7 shrink-0 bg-muted/50 hover:bg-muted"
+                  aria-label="Scroll left"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </Button>
+                <div 
+                  ref={scrollContainerRef}
+                  className="flex gap-2 overflow-x-auto scrollbar-hide scroll-smooth flex-1"
+                  style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+                >
+                  {POPULAR_TOPICS.map((topic, index) => (
+                    <button
+                      key={index}
+                      onClick={() => handleTopicClick(topic.query)}
+                      className={`text-xs px-3 py-1.5 rounded-full whitespace-nowrap transition-colors shrink-0 ${getCategoryStyle(topic.category)}`}
+                      aria-label={`Ask about ${topic.label}`}
+                    >
+                      {topic.label}
+                    </button>
+                  ))}
+                </div>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={scrollRight}
+                  className="h-7 w-7 shrink-0 bg-muted/50 hover:bg-muted"
+                  aria-label="Scroll right"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </Button>
+              </div>
+            </div>
+
+            {/* Quick Pricing Section */}
+            <div className="mt-3 p-3 bg-green-50 dark:bg-green-950/30 rounded-lg border border-green-200 dark:border-green-800">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h4 className="text-xs font-semibold text-green-800 dark:text-green-200 mb-1">Quick Pricing</h4>
+                  <p className="text-xs text-green-700 dark:text-green-300">
+                    {PRICING_SUMMARY.airport} Airport | {PRICING_SUMMARY.oneway} One-Way | {PRICING_SUMMARY.local} Local
+                  </p>
+                </div>
+                <Link 
+                  to="/tariff" 
+                  className="text-xs text-green-600 dark:text-green-400 hover:underline flex items-center gap-1"
+                  onClick={() => closeAll()}
+                >
+                  View Tariff
+                  <ExternalLink className="h-3 w-3" />
+                </Link>
+              </div>
             </div>
             
             {/* Voice Status */}
