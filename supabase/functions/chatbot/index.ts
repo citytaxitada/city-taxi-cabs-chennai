@@ -226,7 +226,7 @@ const sanitizeInput = (input: string): string => {
 
 // Rate limiting
 const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
-const RATE_LIMIT = 10;
+const RATE_LIMIT = 15; // Increased for Gemini free tier
 const RATE_WINDOW = 60000;
 
 const checkRateLimit = (ip: string): boolean => {
@@ -268,7 +268,6 @@ serve(async (req) => {
     const body = await req.json();
     const rawMessage = body?.message;
     const conversationHistory = body?.conversationHistory;
-    const tamilMode = body?.tamilMode;
 
     if (!rawMessage || typeof rawMessage !== 'string') {
       return new Response(
@@ -286,10 +285,11 @@ serve(async (req) => {
       );
     }
 
-    const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
+    // Use GEMINI_API_KEY for free Google Gemini API access
+    const GEMINI_API_KEY = Deno.env.get('GEMINI_API_KEY');
     
-    if (!LOVABLE_API_KEY) {
-      console.error('LOVABLE_API_KEY not configured');
+    if (!GEMINI_API_KEY) {
+      console.error('GEMINI_API_KEY not configured');
       return new Response(
         JSON.stringify({ 
           response: "I apologize for the inconvenience. Please call or WhatsApp +91 84282 97982 for immediate assistance." 
@@ -349,37 +349,64 @@ ${conversationContext ? `CONVERSATION HISTORY:\n${conversationContext}` : ''}
 
 CUSTOMER QUERY: ${message}`;
 
-    const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${LOVABLE_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: 'google/gemini-2.5-flash',
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: message }
-        ],
-        max_tokens: 512,
-        temperature: 0.7,
-      }),
-    });
+    // Call Google Gemini API directly (Free tier: 15 RPM, 1M tokens/day)
+    const geminiResponse = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          contents: [
+            {
+              parts: [
+                { text: systemPrompt }
+              ]
+            }
+          ],
+          generationConfig: {
+            temperature: 0.7,
+            maxOutputTokens: 512,
+            topP: 0.95,
+            topK: 40
+          },
+          safetySettings: [
+            {
+              category: "HARM_CATEGORY_HARASSMENT",
+              threshold: "BLOCK_MEDIUM_AND_ABOVE"
+            },
+            {
+              category: "HARM_CATEGORY_HATE_SPEECH",
+              threshold: "BLOCK_MEDIUM_AND_ABOVE"
+            },
+            {
+              category: "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+              threshold: "BLOCK_MEDIUM_AND_ABOVE"
+            },
+            {
+              category: "HARM_CATEGORY_DANGEROUS_CONTENT",
+              threshold: "BLOCK_MEDIUM_AND_ABOVE"
+            }
+          ]
+        }),
+      }
+    );
 
-    if (!response.ok) {
-      const errorText = await response.text();
-      console.error('AI Gateway error:', response.status, errorText);
+    if (!geminiResponse.ok) {
+      const errorText = await geminiResponse.text();
+      console.error('Gemini API error:', geminiResponse.status, errorText);
       
-      if (response.status === 429) {
+      if (geminiResponse.status === 429) {
         return new Response(
           JSON.stringify({ response: "We're experiencing high demand right now. Please call or WhatsApp +91 84282 97982 for immediate assistance. We're available 24/7!" }),
           { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
         );
       }
       
-      if (response.status === 402) {
+      if (geminiResponse.status === 400) {
         return new Response(
-          JSON.stringify({ response: "I'm temporarily unavailable. Please call or WhatsApp +91 84282 97982 for immediate booking assistance!" }),
+          JSON.stringify({ response: "I'm having trouble understanding. Please rephrase your question or call +91 84282 97982 for assistance." }),
           { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
         );
       }
@@ -390,8 +417,10 @@ CUSTOMER QUERY: ${message}`;
       );
     }
 
-    const data = await response.json();
-    const botResponse = data?.choices?.[0]?.message?.content || 
+    const data = await geminiResponse.json();
+    
+    // Extract text from Gemini response format
+    const botResponse = data?.candidates?.[0]?.content?.parts?.[0]?.text || 
       "I apologize, please call or WhatsApp +91 84282 97982 for immediate assistance.";
 
     return new Response(
