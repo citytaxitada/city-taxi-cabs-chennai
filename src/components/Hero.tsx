@@ -235,23 +235,40 @@ const Hero = () => {
       <div className="container px-2 sm:px-4">
         <div className="max-w-4xl mx-auto text-center mb-8 md:mb-12">
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary text-center px-2">
-            Chennai's Most Trusted Outstation Cab Service
+            Cabs in Chennai - Outstation & Airport Taxi Service
           </h1>
-          <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-6 md:mb-8 text-center px-2">
-            Safe, Comfortable & Affordable Cab Booking Across Chennai, Gummidipoondi, Tamil Nadu, Puducherry, Sri City, Tada & Nellore
+          <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-6 md:mb-8 text-center px-2 hero-description">
+            Book taxi in Chennai from ₹13/km. One way cab, drop taxi, airport transfers. 24/7 service across Tamil Nadu, Puducherry & Andhra Pradesh
           </p>
           
-          {/* Airport Transfer Quick Link */}
-          <div className="flex flex-wrap justify-center gap-3 mb-6">
+          {/* Internal Links for SEO */}
+          <nav aria-label="Quick links" className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-6">
             <Link 
               to="/airport-transfers" 
-              className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 hover:bg-primary/20 text-primary rounded-full text-sm font-medium transition-colors"
+              className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 bg-primary/10 hover:bg-primary/20 text-primary rounded-full text-xs sm:text-sm font-medium transition-colors"
             >
-              <Plane className="h-4 w-4" />
-              Chennai Airport Transfers - 24/7 Service
-              <ArrowRight className="h-4 w-4" />
+              <Plane className="h-4 w-4" aria-hidden="true" />
+              Airport Transfers
             </Link>
-          </div>
+            <Link 
+              to="/one-way-cab-chennai" 
+              className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 bg-secondary/10 hover:bg-secondary/20 text-secondary-foreground rounded-full text-xs sm:text-sm font-medium transition-colors"
+            >
+              One Way Cab
+            </Link>
+            <Link 
+              to="/routes" 
+              className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 bg-accent/50 hover:bg-accent text-accent-foreground rounded-full text-xs sm:text-sm font-medium transition-colors"
+            >
+              Popular Routes
+            </Link>
+            <Link 
+              to="/tariff" 
+              className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 bg-muted hover:bg-muted/80 text-muted-foreground rounded-full text-xs sm:text-sm font-medium transition-colors"
+            >
+              View Tariff
+            </Link>
+          </nav>
         </div>
 
         {/* Booking Form */}

@@ -51,7 +51,7 @@ export const companyNAP = {
 export const pageSEO = {
   home: {
     title: "Cabs in Chennai | Taxi in Chennai | Outstation & Airport | 24/7",
-    description: "Book cabs in Chennai for outstation trips & airport transfers. Taxi in Chennai from ₹13/km. Car rental in Chennai with professional drivers. One way cab, drop taxi service. Get quote now!",
+    description: "Book cabs in Chennai for outstation & airport. Taxi from ₹13/km. One way cab, drop taxi, 24/7 booking. Call +91 8428297982",
     keywords: ["cabs in chennai", "taxi in chennai", "car rental in chennai", "car travels in chennai", "drop taxi", "one way cab Chennai", "online cab booking"],
     h1: "Cabs in Chennai - Outstation & Airport Taxi Service"
   },
