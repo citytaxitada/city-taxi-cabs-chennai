@@ -279,7 +279,7 @@ const Index = () => {
         "inLanguage": "en-IN",
         "speakable": {
           "@type": "SpeakableSpecification",
-          "cssSelector": ["h1", ".hero-description", "#booking h2"]
+          "cssSelector": [".hero-title", ".hero-description", ".booking-title"]
         }
       },
       // BreadcrumbList

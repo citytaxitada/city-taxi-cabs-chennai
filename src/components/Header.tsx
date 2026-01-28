@@ -161,9 +161,9 @@ const Header = () => {
 
         {/* CTA Buttons */}
         <div className="flex items-center gap-2">
-          <Link to="/auth">
+          <Link to="/auth" aria-label="Admin login page">
             <Button variant="outline" size="sm" className="hidden md:flex items-center gap-2">
-              <LogIn className="h-4 w-4" />
+              <LogIn className="h-4 w-4" aria-hidden="true" />
               Admin
             </Button>
           </Link>
