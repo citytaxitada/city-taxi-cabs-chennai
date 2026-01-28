@@ -1,10 +1,18 @@
 import { Helmet } from "react-helmet";
 import { lazy, Suspense, useMemo } from "react";
+import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import TimestampBadge from "@/components/TimestampBadge";
 import SEOHead from "@/components/SEOHead";
 import { siteConfig, pageSEO } from "@/config/seoConfig";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbList,
+  BreadcrumbPage,
+} from "@/components/ui/breadcrumb";
+import { Home } from "lucide-react";
 
 // Lazy load below-fold components for better performance
 const Services = lazy(() => import("@/components/Services"));
@@ -345,8 +353,21 @@ const Index = () => {
       <div className="min-h-screen flex flex-col">
         <Header />
         <main className="flex-1">
+          {/* Breadcrumb for SEO */}
+          <nav aria-label="Breadcrumb" className="container mx-auto px-4 pt-20 pb-2">
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbItem>
+                  <BreadcrumbPage className="flex items-center gap-1 text-primary font-medium">
+                    <Home className="h-4 w-4" aria-hidden="true" />
+                    Home
+                  </BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
+          </nav>
           {/* Timestamp Badge */}
-          <div className="flex justify-center pt-4">
+          <div className="flex justify-center pb-2">
             <TimestampBadge />
           </div>
           <Hero />
