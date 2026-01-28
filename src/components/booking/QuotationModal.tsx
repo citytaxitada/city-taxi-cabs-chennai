@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Check, X, ChevronDown, ChevronUp } from "lucide-react";
+import { Check, X, ChevronDown, ChevronUp, ArrowLeft, Users, Briefcase } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -24,6 +24,7 @@ interface QuotationModalProps {
   onClose: () => void;
   onSelectVehicle: (vehicle: Vehicle, quotedPrice: number) => void;
   distance: number;
+  duration?: number;
   serviceType: string;
   adults: number;
 }
@@ -88,7 +89,21 @@ const LOCAL_PACKAGE_PRICING = {
   },
 };
 
-export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, serviceType, adults }: QuotationModalProps) => {
+// Boot space in liters (petrol/diesel variants, not CNG)
+const BOOT_SPACE: Record<string, { liters: number; label: string }> = {
+  sedan: { liters: 378, label: "378L Boot" },
+  suv: { liters: 300, label: "300L Boot" },
+  maxi_cab: { liters: 500, label: "500L Boot" },
+};
+
+// Vehicle seating
+const VEHICLE_SEATS: Record<string, number> = {
+  sedan: 4,
+  suv: 7,
+  maxi_cab: 12,
+};
+
+export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, duration = 0, serviceType, adults }: QuotationModalProps) => {
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [loading, setLoading] = useState(true);
   const [expandedInclusions, setExpandedInclusions] = useState<string | null>(null);
@@ -225,22 +240,13 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, servi
     return images[type] || sedanImage;
   };
 
-  const getVehicleDescription = (vehicleType: string, pax: number) => {
-    if (vehicleType === "sedan") {
-      return "Comfortable sedan up to 4 passengers and 2 bags";
-    } else if (vehicleType === "suv") {
-      return "Spacious SUV for 7 passengers and 3 bags";
-    } else if (vehicleType === "maxi_cab") {
-      return "Comfortable maxi cab for 12 passengers with 5 Bags";
+  const getVehicleDisplayName = (vehicleType: string) => {
+    switch (vehicleType) {
+      case "sedan": return "Maruti Swift Dzire";
+      case "suv": return "Toyota Innova";
+      case "maxi_cab": return "Force Tempo Traveller";
+      default: return "";
     }
-    return `Up to ${pax} passengers`;
-  };
-
-  const getVehicleTypeLabel = (vehicleType: string) => {
-    if (vehicleType === "sedan") return "Sedan Cab";
-    if (vehicleType === "suv") return "SUV Cab";
-    if (vehicleType === "maxi_cab") return "Crysta/Maxi Cab";
-    return vehicleType;
   };
 
   const getServiceLabel = () => {
@@ -261,160 +267,131 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, servi
         return "Local Half Day";
       case "fullday":
         return "Local Full Day";
-      case "luxury_rental":
-      case "luxury-rental":
-        return "Crysta/Hycross/Fortuner Rental";
       default:
         return serviceType || "Custom";
     }
   };
 
-  const getTariffSummary = () => {
-    const normalizedType = serviceType.toLowerCase().replace(/-/g, '_');
-    
-    if (normalizedType === "airport_transfer" || normalizedType === "airport-transfer") {
-      return (
-        <div className="bg-primary/10 p-4 rounded-lg border border-primary/20">
-          <h4 className="font-semibold mb-2">Airport Transfer Rates:</h4>
-          <ul className="text-sm space-y-1">
-            <li>• Sedan: ₹600 (0-10km) to ₹1,800 (0-60km)</li>
-            <li>• SUV: ₹900 (0-10km) to ₹2,700 (0-60km)</li>
-            <li>• Crysta: ₹2,500 (0-35km) to ₹4,300 (0-90km)</li>
-          </ul>
-        </div>
-      );
-    }
-    if (normalizedType === "outstation_oneway" || normalizedType === "outstation-oneway") {
-      return (
-        <div className="bg-primary/10 p-4 rounded-lg border border-primary/20">
-          <h4 className="font-semibold mb-2">Outstation One-Way Rates:</h4>
-          <ul className="text-sm space-y-1">
-            <li>• Sedan: ₹2,220 (up to 130km) + ₹14/km extra</li>
-            <li>• SUV: ₹3,220 (up to 130km) + ₹20/km extra</li>
-            <li>• Crysta: ₹7,600 (up to 130km) + ₹20/km extra</li>
-          </ul>
-        </div>
-      );
-    }
-    if (normalizedType === "outstation_roundtrip" || normalizedType === "outstation-roundtrip" || normalizedType === "fullday") {
-      return (
-        <div className="bg-primary/10 p-4 rounded-lg border border-primary/20">
-          <h4 className="font-semibold mb-2">Outstation Round Trip Rates:</h4>
-          <ul className="text-sm space-y-1">
-            <li>• Sedan: ₹3,700 (up to 250km) + ₹13/km extra</li>
-            <li>• SUV: ₹5,100 (up to 250km) + ₹17/km extra</li>
-            <li>• Crysta: ₹7,600 (up to 240km) + ₹20/km extra</li>
-          </ul>
-        </div>
-      );
-    }
-    if (normalizedType === "local_cab" || normalizedType === "local-cab" || normalizedType === "halfday") {
-      return (
-        <div className="bg-primary/10 p-4 rounded-lg border border-primary/20">
-          <h4 className="font-semibold mb-2">Local Package Rates:</h4>
-          <ul className="text-sm space-y-1">
-            <li>• Sedan/SUV Half Day: ₹1,800 (6hrs/60km)</li>
-            <li>• Sedan/SUV Full Day: ₹3,300 (12hrs/120km)</li>
-            <li>• Crysta Half Day: ₹2,500 (4hrs/40km)</li>
-            <li>• Crysta Full Day: ₹3,300 (9hrs/90km)</li>
-          </ul>
-        </div>
-      );
-    }
-    return null;
+  const formatDuration = (mins: number) => {
+    if (mins < 60) return `${Math.round(mins)} min`;
+    const hours = Math.floor(mins / 60);
+    const remainingMins = Math.round(mins % 60);
+    return remainingMins > 0 ? `${hours}h ${remainingMins}m` : `${hours}h`;
   };
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
-        <DialogHeader>
-          <DialogTitle className="text-2xl md:text-3xl font-bold text-center">
-            Get Instant Quotes for Your Trip
+      <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto p-3 sm:p-4 md:p-6">
+        <DialogHeader className="pb-2">
+          <div className="flex items-center gap-2 mb-2">
+            <Button variant="ghost" size="sm" onClick={onClose} className="h-8 px-2">
+              <ArrowLeft className="h-4 w-4 mr-1" /> Back
+            </Button>
+          </div>
+          <DialogTitle className="text-xl md:text-2xl font-bold text-center">
+            Select Your Vehicle
           </DialogTitle>
-          <p className="text-center text-muted-foreground">
-            Distance: {distance.toFixed(1)} km • Service: {getServiceLabel()}
-          </p>
-          <div className="mt-3">
-            {getTariffSummary()}
+          {/* Trip Summary - Distance, Duration, Service */}
+          <div className="flex flex-wrap justify-center gap-3 sm:gap-4 text-sm mt-2 p-3 bg-muted/50 rounded-lg">
+            <div className="text-center">
+              <span className="text-muted-foreground">Distance</span>
+              <p className="font-bold text-primary">{distance.toFixed(1)} km</p>
+            </div>
+            {duration > 0 && (
+              <div className="text-center">
+                <span className="text-muted-foreground">Duration</span>
+                <p className="font-bold">{formatDuration(duration)}</p>
+              </div>
+            )}
+            <div className="text-center">
+              <span className="text-muted-foreground">Service</span>
+              <p className="font-bold">{getServiceLabel()}</p>
+            </div>
           </div>
         </DialogHeader>
 
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
             {[1, 2, 3].map((i) => (
-              <Card key={i} className="p-6">
-                <Skeleton className="w-full h-48 mb-4" />
-                <Skeleton className="h-6 w-3/4 mb-2" />
-                <Skeleton className="h-4 w-full mb-4" />
-                <Skeleton className="h-8 w-1/2 mb-2" />
-                <Skeleton className="h-12 w-full" />
+              <Card key={i} className="p-4">
+                <Skeleton className="w-full h-20 mb-3" />
+                <Skeleton className="h-5 w-3/4 mb-2" />
+                <Skeleton className="h-4 w-1/2 mb-3" />
+                <Skeleton className="h-8 w-full" />
               </Card>
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mt-4">
             {vehicles.map((vehicle) => {
               const quotedPrice = calculatePrice(vehicle.rate_per_km, vehicle.vehicle_type);
               const isExpanded = expandedInclusions === vehicle.id;
               const inclusions = getVehicleInclusions(vehicle.vehicle_type);
               const exclusions = getVehicleExclusions(vehicle.vehicle_type);
-
               const isOverCapacity = exceedsCapacity(vehicle.pax);
+              const seats = VEHICLE_SEATS[vehicle.vehicle_type] || vehicle.pax;
+              const bootSpace = BOOT_SPACE[vehicle.vehicle_type];
 
               return (
-                <Card key={vehicle.id} className={`p-6 flex flex-col ${isOverCapacity ? 'border-amber-500/50' : ''}`}>
+                <Card key={vehicle.id} className={`p-3 sm:p-4 flex flex-col ${isOverCapacity ? 'border-amber-500/50' : 'hover:border-primary/50 transition-colors'}`}>
                   {isOverCapacity && (
-                    <div className="bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-200 text-xs px-3 py-1 rounded-full mb-2 text-center">
-                      ⚠️ Capacity: {vehicle.pax} passengers (You selected {adults})
+                    <div className="bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-200 text-[10px] px-2 py-1 rounded-full mb-2 text-center">
+                      ⚠️ Capacity: {vehicle.pax} (You: {adults})
                     </div>
                   )}
+                  
+                  {/* Compact Vehicle Image */}
                   <img
                     src={getVehicleImage(vehicle.vehicle_type)}
-                    alt={`${vehicle.name} - ${getVehicleDescription(vehicle.vehicle_type, vehicle.pax)}`}
-                    className="w-full h-48 object-cover rounded-lg mb-4"
+                    alt={getVehicleDisplayName(vehicle.vehicle_type)}
+                    className="w-full h-20 sm:h-24 object-cover rounded-lg mb-2"
                     loading="lazy"
                     decoding="async"
-                    width={300}
-                    height={192}
+                    width={200}
+                    height={96}
                   />
                   
-                  <h3 className="text-xl font-bold mb-2">{vehicle.name}</h3>
-                  <p className="text-sm text-muted-foreground mb-4">
-                    {getVehicleDescription(vehicle.vehicle_type, vehicle.pax)}
-                  </p>
-
-                  <div className="mb-4">
-                    <div className="text-sm text-muted-foreground">Base Rate</div>
-                    <div className="text-lg">₹{vehicle.rate_per_km}/km</div>
+                  {/* Vehicle Name */}
+                  <h3 className="text-base sm:text-lg font-bold mb-1">{getVehicleDisplayName(vehicle.vehicle_type)}</h3>
+                  
+                  {/* Seating + Boot Space */}
+                  <div className="flex items-center gap-3 text-xs sm:text-sm text-muted-foreground mb-2">
+                    <span className="flex items-center gap-1">
+                      <Users className="h-3.5 w-3.5" />
+                      {seats} Seats
+                    </span>
+                    {bootSpace && (
+                      <span className="flex items-center gap-1">
+                        <Briefcase className="h-3.5 w-3.5" />
+                        {bootSpace.label}
+                      </span>
+                    )}
                   </div>
 
-                  <div className="mb-6">
-                    <div className="text-sm text-muted-foreground">Total Estimate</div>
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-3xl font-bold text-primary">₹{Math.round(quotedPrice).toLocaleString()}</span>
-                      <span className="text-sm font-medium text-muted-foreground">
-                        ({getVehicleTypeLabel(vehicle.vehicle_type)})
-                      </span>
-                    </div>
+                  {/* Price Only - No Base Rate */}
+                  <div className="mb-3">
+                    <span className="text-2xl sm:text-3xl font-bold text-primary">
+                      ₹{Math.round(quotedPrice).toLocaleString()}
+                    </span>
                   </div>
 
                   <Collapsible open={isExpanded} onOpenChange={(open) => setExpandedInclusions(open ? vehicle.id : null)}>
                     <CollapsibleTrigger asChild>
-                      <Button variant="ghost" className="w-full mb-2">
-                        <span className="flex items-center gap-2">
-                          What's Included/Excluded
-                          {isExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                      <Button variant="ghost" size="sm" className="w-full mb-2 text-xs h-8">
+                        <span className="flex items-center gap-1">
+                          Inclusions
+                          {isExpanded ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
                         </span>
                       </Button>
                     </CollapsibleTrigger>
                     
-                    <CollapsibleContent className="space-y-4 mt-2">
+                    <CollapsibleContent className="space-y-3 mt-2">
                       <div>
-                        <h4 className="font-semibold text-sm mb-2 text-green-600">✓ Included</h4>
-                        <ul className="space-y-1">
+                        <h4 className="font-semibold text-xs mb-1.5 text-green-600">✓ Included</h4>
+                        <ul className="space-y-0.5">
                           {inclusions.map((item, idx) => (
-                            <li key={idx} className="text-xs flex items-start gap-2">
-                              <Check className="h-3 w-3 text-green-600 mt-0.5 flex-shrink-0" />
+                            <li key={idx} className="text-[10px] sm:text-xs flex items-start gap-1.5">
+                              <Check className="h-2.5 w-2.5 text-green-600 mt-0.5 flex-shrink-0" />
                               <span>{item}</span>
                             </li>
                           ))}
@@ -422,11 +399,11 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, servi
                       </div>
                       
                       <div>
-                        <h4 className="font-semibold text-sm mb-2 text-red-600">✗ Excluded</h4>
-                        <ul className="space-y-1">
+                        <h4 className="font-semibold text-xs mb-1.5 text-red-600">✗ Excluded</h4>
+                        <ul className="space-y-0.5">
                           {exclusions.map((item, idx) => (
-                            <li key={idx} className="text-xs flex items-start gap-2">
-                              <X className="h-3 w-3 text-red-600 mt-0.5 flex-shrink-0" />
+                            <li key={idx} className="text-[10px] sm:text-xs flex items-start gap-1.5">
+                              <X className="h-2.5 w-2.5 text-red-600 mt-0.5 flex-shrink-0" />
                               <span>{item}</span>
                             </li>
                           ))}
@@ -436,10 +413,10 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, servi
                   </Collapsible>
 
                   <Button
-                    className="w-full mt-auto"
+                    className="w-full mt-auto text-sm h-9"
                     onClick={() => onSelectVehicle(vehicle, quotedPrice)}
                   >
-                    Select {vehicle.vehicle_type.replace('_', ' ').toUpperCase()}
+                    Select
                   </Button>
                 </Card>
               );

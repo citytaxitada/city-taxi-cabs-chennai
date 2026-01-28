@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Loader2 } from "lucide-react";
+import { Loader2, ArrowLeft } from "lucide-react";
 import { z } from "zod";
 
 import { supabase } from "@/integrations/supabase/client";
@@ -14,6 +14,7 @@ import { ReCaptcha, ReCaptchaHandle } from "@/components/ReCaptcha";
 interface BookingFormProps {
   open: boolean;
   onClose: () => void;
+  onBack?: () => void;
   onSubmitSuccess: (bookingRef: string, bookingDate: string, bookingTime: string) => void;
   tripDetails: any;
   selectedVehicle: any;
@@ -23,6 +24,7 @@ interface BookingFormProps {
 export const BookingForm = ({
   open,
   onClose,
+  onBack,
   onSubmitSuccess,
   tripDetails,
   selectedVehicle,
@@ -265,6 +267,13 @@ export const BookingForm = ({
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
+          {onBack && (
+            <div className="flex items-center gap-2 mb-2">
+              <Button variant="ghost" size="sm" onClick={onBack} className="h-8 px-2">
+                <ArrowLeft className="h-4 w-4 mr-1" /> Back
+              </Button>
+            </div>
+          )}
           <DialogTitle className="text-2xl font-bold">
             Complete Your Booking
           </DialogTitle>

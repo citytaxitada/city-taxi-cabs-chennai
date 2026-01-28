@@ -1,5 +1,5 @@
 import { useState, lazy, Suspense, useMemo, useCallback, memo } from "react";
-import { Calendar as CalendarIcon, Search, Plus, Users, Baby, Luggage, Plane, ArrowRight, MapPin, Car, RotateCcw } from "lucide-react";
+import { Calendar as CalendarIcon, Search, Plus, Users, Baby, Luggage, Plane, ArrowRight, MapPin, Car, RotateCcw, IndianRupee } from "lucide-react";
 import { Link } from "react-router-dom";
 import { format } from "date-fns";
 import { Button } from "@/components/ui/button";
@@ -23,6 +23,19 @@ const TimePicker = lazy(() => import("@/components/booking/TimePicker").then(m =
 const LocationAutocomplete = lazy(() => 
   import("@/components/LocationAutocomplete").then(m => ({ default: m.LocationAutocomplete }))
 );
+
+// Rental package options
+const RENTAL_PACKAGES = [
+  { value: "4hr-40km", label: "4 Hours 40KM", hours: 4, km: 40 },
+  { value: "5hr-50km", label: "5 Hours 50KM", hours: 5, km: 50 },
+  { value: "6hr-60km", label: "6 Hours 60KM", hours: 6, km: 60 },
+  { value: "7hr-70km", label: "7 Hours 70KM", hours: 7, km: 70 },
+  { value: "8hr-80km", label: "8 Hours 80KM", hours: 8, km: 80 },
+  { value: "9hr-90km", label: "9 Hours 90KM", hours: 9, km: 90 },
+  { value: "10hr-100km", label: "10 Hours 100KM", hours: 10, km: 100 },
+  { value: "11hr-110km", label: "11 Hours 110KM", hours: 11, km: 110 },
+  { value: "12hr-120km", label: "12 Hours 120KM", hours: 12, km: 120 },
+];
 
 // Skeleton fallback for location inputs
 const LocationSkeleton = () => (
@@ -50,13 +63,13 @@ const CountSelector = memo(({
   maxCount?: number;
   ariaLabel: string;
 }) => (
-  <div className="space-y-2">
-    <Label className="flex items-center gap-1 text-sm">
+  <div className="space-y-1">
+    <Label className="flex items-center gap-1 text-xs sm:text-sm">
       <Icon className="h-3 w-3" aria-hidden="true" />
       {label}
     </Label>
     <Select value={value} onValueChange={onChange}>
-      <SelectTrigger aria-label={ariaLabel} className="min-h-[44px] focus:ring-2 focus:ring-primary focus:border-primary hover:bg-primary/10 transition-colors">
+      <SelectTrigger aria-label={ariaLabel} className="min-h-[40px] focus:ring-2 focus:ring-primary focus:border-primary hover:bg-primary/10 transition-colors text-sm">
         <SelectValue placeholder="0" />
       </SelectTrigger>
       <SelectContent>
@@ -92,6 +105,10 @@ const Hero = () => {
   const [distance, setDistance] = useState<number>(0);
   const [duration, setDuration] = useState<number>(0);
   const [estimatedFare, setEstimatedFare] = useState<number>(0);
+  
+  // New fields
+  const [flightNumber, setFlightNumber] = useState("");
+  const [rentalPackage, setRentalPackage] = useState("");
   
   // Modal states
   const [showQuotationModal, setShowQuotationModal] = useState(false);
@@ -200,9 +217,13 @@ const Hero = () => {
       toast.error("Please wait for route calculation to complete");
       return;
     }
+    if (serviceType === "local-cab" && !rentalPackage) {
+      toast.error("Please select a rental package");
+      return;
+    }
 
     setShowQuotationModal(true);
-  }, [serviceType, pickupLocations, dropoffLocations, pickupDate, pickupTime, distance]);
+  }, [serviceType, pickupLocations, dropoffLocations, pickupDate, pickupTime, distance, rentalPackage]);
 
   const handleVehicleSelect = useCallback((vehicle: any, price: number) => {
     setSelectedVehicle(vehicle);
@@ -219,6 +240,13 @@ const Hero = () => {
     setShowConfirmation(true);
   }, []);
 
+  // Check if section has data for border highlight
+  const hasServiceType = !!serviceType;
+  const hasPickupLocation = !!pickupLocations[0]?.value;
+  const hasDropoffLocation = !!dropoffLocations[0]?.value;
+  const hasDateTime = !!pickupDate && !!pickupTime;
+  const hasPassengers = parseInt(adults) > 0 || parseInt(kids) > 0;
+
   // Memoize trip details to prevent recreation on each render
   const tripDetails = useMemo(() => ({
     serviceType,
@@ -231,58 +259,50 @@ const Hero = () => {
     bags23kg: parseInt(bags23kg),
     bags15kg: parseInt(bags15kg),
     distance,
-    duration
-  }), [serviceType, pickupLocations, dropoffLocations, pickupDate, pickupTime, adults, kids, bags23kg, bags15kg, distance, duration]);
+    duration,
+    flightNumber,
+    rentalPackage
+  }), [serviceType, pickupLocations, dropoffLocations, pickupDate, pickupTime, adults, kids, bags23kg, bags15kg, distance, duration, flightNumber, rentalPackage]);
 
   return (
-    <section id="home" className="relative bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-8 md:py-16 lg:py-24">
+    <section id="home" className="relative bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-6 md:py-12 lg:py-20">
       <div className="container px-2 sm:px-4">
-        <div className="max-w-4xl mx-auto text-center mb-8 md:mb-12">
-          <h1 className="hero-title text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary text-center px-2">
+        <div className="max-w-4xl mx-auto text-center mb-6 md:mb-10">
+          <h1 className="hero-title text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 md:mb-5 bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary text-center px-2">
             Cabs in Chennai - Outstation & Airport Taxi Service
           </h1>
-          <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-6 md:mb-8 text-center px-2 hero-description">
+          <p className="text-sm sm:text-base md:text-lg text-muted-foreground mb-4 md:mb-6 text-center px-2 hero-description">
             Book taxi in Chennai from ₹13/km. One way cab, drop taxi, airport transfers. 24/7 service across Tamil Nadu, Puducherry & Andhra Pradesh
           </p>
           
-          {/* Internal Links for SEO */}
-          <nav aria-label="Quick links" className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-6">
-            <Link 
-              to="/airport-transfers" 
-              className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 bg-primary/10 hover:bg-primary/20 text-primary rounded-full text-xs sm:text-sm font-medium transition-colors"
-            >
-              <Plane className="h-4 w-4" aria-hidden="true" />
-              Airport Transfers
-            </Link>
-            <Link 
-              to="/one-way-cab-chennai" 
-              className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 bg-secondary/10 hover:bg-secondary/20 text-secondary-foreground rounded-full text-xs sm:text-sm font-medium transition-colors"
-            >
-              One Way Cab
-            </Link>
-            <Link 
-              to="/routes" 
-              className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 bg-accent/50 hover:bg-accent text-accent-foreground rounded-full text-xs sm:text-sm font-medium transition-colors"
-            >
-              Popular Routes
-            </Link>
-            <Link 
-              to="/tariff" 
-              className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 bg-muted hover:bg-muted/80 text-foreground rounded-full text-xs sm:text-sm font-medium transition-colors"
-            >
-              View Tariff
-            </Link>
+          {/* Internal Links for SEO - Uniform Styling */}
+          <nav aria-label="Quick links" className="flex flex-wrap justify-center gap-2 mb-4">
+            {[
+              { to: "/airport-transfers", label: "Airport Transfers", icon: Plane },
+              { to: "/one-way-cab-chennai", label: "One Way Cab", icon: ArrowRight },
+              { to: "/routes", label: "Popular Routes", icon: MapPin },
+              { to: "/tariff", label: "View Tariff", icon: IndianRupee },
+            ].map((link) => (
+              <Link 
+                key={link.to}
+                to={link.to} 
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary/10 hover:bg-primary/20 text-primary rounded-full text-xs sm:text-sm font-medium transition-all hover:scale-105 border border-primary/20"
+              >
+                <link.icon className="h-3.5 w-3.5" aria-hidden="true" />
+                {link.label}
+              </Link>
+            ))}
           </nav>
         </div>
 
-        {/* Booking Form */}
-        <Card id="booking" className="max-w-4xl mx-auto p-3 sm:p-4 md:p-6 lg:p-8 border-2 border-primary/20 shadow-xl scroll-mt-24 bg-gradient-to-br from-background via-background to-primary/5">
-          <h2 className="booking-title text-xl sm:text-2xl font-bold mb-4 md:mb-6 text-center">Book Your Cab Now</h2>
+        {/* Booking Form - Compact Layout */}
+        <Card id="booking" className="max-w-4xl mx-auto p-2 sm:p-3 md:p-4 lg:p-6 border-2 border-primary/20 shadow-xl scroll-mt-24 bg-gradient-to-br from-background via-background to-primary/5">
+          <h2 className="booking-title text-lg sm:text-xl font-bold mb-3 md:mb-4 text-center">Book Your Cab Now</h2>
           
-          {/* Service Type Selection - Animated Pills */}
-          <div className="mb-4 sm:mb-6">
-            <Label className="mb-2 block text-sm font-medium">Select Service Type</Label>
-            <div className="flex flex-wrap gap-1.5 sm:gap-2">
+          {/* Service Type Selection - Animated Pills with section border */}
+          <div className={cn("mb-3 sm:mb-4 p-2 rounded-lg transition-all", hasServiceType && "section-filled")}>
+            <Label className="mb-1.5 block text-xs sm:text-sm font-medium">Select Service Type</Label>
+            <div className="flex flex-wrap gap-1 sm:gap-1.5">
               {[
                 { value: "airport-transfer", label: "Airport Transfer", icon: Plane },
                 { value: "outstation-oneway", label: "One Way", icon: ArrowRight },
@@ -294,35 +314,71 @@ const Hero = () => {
                   type="button"
                   onClick={() => setServiceType(option.value)}
                   className={cn(
-                    "flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-full border-2 text-xs sm:text-sm font-medium",
+                    "flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-full border-2 text-[11px] sm:text-xs font-medium",
                     "transition-all duration-200 ease-out",
                     serviceType === option.value
                       ? "bg-gradient-to-r from-primary to-secondary text-white border-transparent shadow-lg scale-105"
                       : "bg-background border-border hover:border-primary/50 hover:bg-primary/5"
                   )}
                 >
-                  <option.icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                  <option.icon className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                   {option.label}
                 </button>
               ))}
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          {/* Flight Number for Airport Transfer */}
+          {serviceType === "airport-transfer" && (
+            <div className="mb-3 sm:mb-4">
+              <Label className="mb-1.5 block text-xs sm:text-sm font-medium flex items-center gap-1.5">
+                <Plane className="h-3.5 w-3.5" />
+                Flight No.
+              </Label>
+              <Input
+                value={flightNumber}
+                onChange={(e) => setFlightNumber(e.target.value.toUpperCase())}
+                placeholder="e.g. 6E 1234"
+                className="h-9 text-sm"
+              />
+            </div>
+          )}
+
+          {/* Rental Package Dropdown for Local Cab */}
+          {serviceType === "local-cab" && (
+            <div className="mb-3 sm:mb-4">
+              <Label className="mb-1.5 block text-xs sm:text-sm font-medium">Select Rental Package</Label>
+              <Select value={rentalPackage} onValueChange={setRentalPackage}>
+                <SelectTrigger className="h-9 text-sm hover:bg-primary/10 transition-colors">
+                  <SelectValue placeholder="Select package" />
+                </SelectTrigger>
+                <SelectContent>
+                  {RENTAL_PACKAGES.map((pkg) => (
+                    <SelectItem key={pkg.value} value={pkg.value}>
+                      {pkg.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          )}
+
+          {/* Locations Grid */}
+          <div className={cn("grid grid-cols-1 md:grid-cols-2 gap-3 mb-3", hasPickupLocation && hasDropoffLocation && "")}>
             {/* Pickup Locations */}
-            <div className="space-y-3">
+            <div className={cn("space-y-2 p-2 rounded-lg transition-all", hasPickupLocation && "section-filled")}>
               <div className="flex items-center justify-between">
-                <Label>Pickup Location(s)</Label>
+                <Label className="text-xs sm:text-sm">Pickup Location(s)</Label>
                 {pickupLocations.length < 3 && (
                   <Button 
                     type="button" 
                     variant="ghost" 
                     size="sm" 
                     onClick={addPickupLocation}
-                    className="h-7 text-xs"
+                    className="h-6 text-xs px-2"
                     aria-label="Add another pickup location"
                   >
-                    <Plus className="h-3 w-3 mr-1" />
+                    <Plus className="h-3 w-3 mr-0.5" />
                     Add
                   </Button>
                 )}
@@ -341,19 +397,19 @@ const Hero = () => {
             </div>
             
             {/* Dropoff Locations */}
-            <div className="space-y-3">
+            <div className={cn("space-y-2 p-2 rounded-lg transition-all", hasDropoffLocation && "section-filled")}>
               <div className="flex items-center justify-between">
-                <Label>Drop-off Location(s)</Label>
+                <Label className="text-xs sm:text-sm">Drop-off Location(s)</Label>
                 {dropoffLocations.length < 3 && (
                   <Button 
                     type="button" 
                     variant="ghost" 
                     size="sm" 
                     onClick={addDropoffLocation}
-                    className="h-7 text-xs"
+                    className="h-6 text-xs px-2"
                     aria-label="Add another drop-off location"
                   >
-                    <Plus className="h-3 w-3 mr-1" />
+                    <Plus className="h-3 w-3 mr-0.5" />
                     Add
                   </Button>
                 )}
@@ -370,21 +426,24 @@ const Hero = () => {
                 </Suspense>
               ))}
             </div>
-            
-            <div className="space-y-2">
-              <Label>Pickup Date</Label>
+          </div>
+
+          {/* Date/Time Row - Compact */}
+          <div className={cn("grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3 mb-3 p-2 rounded-lg transition-all", hasDateTime && "section-filled")}>
+            <div className="space-y-1">
+              <Label className="text-xs sm:text-sm">Pickup Date</Label>
               <Popover>
                 <PopoverTrigger asChild>
                   <Button
                     variant="outline"
                     className={cn(
-                      "w-full justify-start text-left font-normal pl-10 relative h-10",
+                      "w-full justify-start text-left font-normal pl-8 relative h-9 text-xs sm:text-sm",
                       "hover:bg-primary/10 transition-colors",
                       !pickupDate && "text-muted-foreground"
                     )}
                   >
-                    <CalendarIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    {pickupDate ? format(new Date(pickupDate), "PPP") : "Select date"}
+                    <CalendarIcon className="absolute left-2 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
+                    {pickupDate ? format(new Date(pickupDate), "MMM d") : "Date"}
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent className="w-auto p-0" align="start">
@@ -400,35 +459,35 @@ const Hero = () => {
               </Popover>
             </div>
             
-            <div className="space-y-2">
-              <Label htmlFor="time">Pickup Time</Label>
-              <Suspense fallback={<Input placeholder="Loading..." disabled className="h-10" />}>
+            <div className="space-y-1">
+              <Label className="text-xs sm:text-sm">Pickup Time</Label>
+              <Suspense fallback={<Input placeholder="..." disabled className="h-9" />}>
                 <TimePicker
                   value={pickupTime}
                   onChange={setPickupTime}
-                  placeholder="Select time"
+                  placeholder="Time"
                   selectedDate={pickupDate}
                 />
               </Suspense>
             </div>
             
             {/* End Date & Time for Round Trip */}
-            {serviceType === "outstation-roundtrip" && (
+            {serviceType === "outstation-roundtrip" ? (
               <>
-                <div className="space-y-2">
-                  <Label>End Date</Label>
+                <div className="space-y-1">
+                  <Label className="text-xs sm:text-sm">End Date</Label>
                   <Popover>
                     <PopoverTrigger asChild>
                       <Button
                         variant="outline"
                         className={cn(
-                          "w-full justify-start text-left font-normal pl-10 relative h-10",
+                          "w-full justify-start text-left font-normal pl-8 relative h-9 text-xs sm:text-sm",
                           "hover:bg-primary/10 transition-colors",
                           !endDate && "text-muted-foreground"
                         )}
                       >
-                        <CalendarIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                        {endDate ? format(new Date(endDate), "PPP") : "Select end date"}
+                        <CalendarIcon className="absolute left-2 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
+                        {endDate ? format(new Date(endDate), "MMM d") : "Date"}
                       </Button>
                     </PopoverTrigger>
                     <PopoverContent className="w-auto p-0" align="start">
@@ -453,31 +512,36 @@ const Hero = () => {
                       />
                     </PopoverContent>
                   </Popover>
-                  {/* Itinerary popup when end date is selected */}
-                  {showItineraryPopup && (
-                    <div className="mt-2 p-3 bg-accent/50 border border-accent rounded-md text-sm text-accent-foreground">
-                      <strong>⚠️ Important:</strong> Please fill the detailed itinerary in the Customer Note Section (Mandatory)
-                    </div>
-                  )}
                 </div>
                 
-                <div className="space-y-2">
-                  <Label htmlFor="endTime">End Time</Label>
-                  <Suspense fallback={<Input placeholder="Loading..." disabled className="h-10" />}>
+                <div className="space-y-1">
+                  <Label className="text-xs sm:text-sm">End Time</Label>
+                  <Suspense fallback={<Input placeholder="..." disabled className="h-9" />}>
                     <TimePicker
                       value={endTime}
                       onChange={setEndTime}
-                      placeholder="Select time"
+                      placeholder="Time"
                       selectedDate={endDate}
                     />
                   </Suspense>
                 </div>
               </>
+            ) : (
+              <>
+                <div className="col-span-2" />
+              </>
             )}
           </div>
 
-          {/* Passengers and Baggage - Using memoized selectors for better INP */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+          {/* Itinerary popup when end date is selected */}
+          {showItineraryPopup && (
+            <div className="mb-3 p-2 bg-accent/50 border border-accent rounded-md text-xs text-accent-foreground">
+              <strong>⚠️ Important:</strong> Please fill the detailed itinerary in the Customer Note Section (Mandatory)
+            </div>
+          )}
+
+          {/* Passengers and Baggage - Compact Grid */}
+          <div className={cn("grid grid-cols-4 gap-2 mb-3 p-2 rounded-lg transition-all", hasPassengers && "section-filled")}>
             <CountSelector 
               value={adults} 
               onChange={setAdults} 
@@ -497,7 +561,7 @@ const Hero = () => {
             <CountSelector 
               value={bags23kg} 
               onChange={setBags23kg} 
-              label="23kg Bags" 
+              label="23kg" 
               icon={Luggage} 
               maxCount={7}
               ariaLabel="Select number of 23kg bags"
@@ -505,17 +569,17 @@ const Hero = () => {
             <CountSelector 
               value={bags15kg} 
               onChange={setBags15kg} 
-              label="15kg Bags" 
+              label="15kg" 
               icon={Luggage} 
               maxCount={7}
               ariaLabel="Select number of 15kg bags"
             />
           </div>
           
-          {/* Map and Route Display */}
+          {/* Map and Route Display - Compact, NO fare display before quotation */}
           {hasValidLocations && (
-            <div className="mb-6 space-y-4">
-              <Suspense fallback={<div className="h-64 bg-muted/50 rounded-lg animate-pulse flex items-center justify-center text-muted-foreground">Loading map...</div>}>
+            <div className="mb-3">
+              <Suspense fallback={<div className="h-[200px] bg-muted/50 rounded-lg animate-pulse flex items-center justify-center text-muted-foreground text-sm">Loading map...</div>}>
                 <RouteMap
                   origin={pickupLocations[0].coordinates}
                   destination={dropoffLocations[dropoffLocations.length - 1].coordinates}
@@ -526,33 +590,24 @@ const Hero = () => {
                   onDistanceCalculated={handleDistanceCalculated}
                 />
               </Suspense>
-              
-              {distance > 0 && (
-                <div className="grid grid-cols-3 gap-4 p-4 bg-muted/50 rounded-lg">
-                  <div className="text-center">
-                    <div className="text-sm text-muted-foreground mb-1">Distance</div>
-                    <div className="text-lg font-bold">{distance.toFixed(1)} km</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-sm text-muted-foreground mb-1">Duration</div>
-                    <div className="text-lg font-bold">{Math.round(duration)} min</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-sm text-muted-foreground mb-1">Est. Fare</div>
-                    <div className="text-lg font-bold text-primary">₹{estimatedFare}</div>
-                  </div>
-                </div>
-              )}
             </div>
           )}
 
           <Button 
-            className="w-full bg-gradient-to-r from-primary to-secondary hover:opacity-90 transition-opacity text-lg h-12"
+            className="w-full bg-gradient-to-r from-primary to-secondary hover:opacity-90 transition-opacity text-sm sm:text-base h-10 sm:h-11"
             onClick={handleSearch}
           >
-            <Search className="mr-2 h-5 w-5" />
+            <Search className="mr-2 h-4 w-4" />
             Get Quotation
           </Button>
+
+          {/* Important Note with Running Border */}
+          <div className="running-border mt-3">
+            <div className="running-border-inner flex items-center gap-2 text-xs sm:text-sm text-muted-foreground">
+              <span className="text-primary font-medium">📌 Note:</span>
+              Airport Parking/Toll Plaza fee if any will be charged extra
+            </div>
+          </div>
         </Card>
 
         {/* Modals - Only render when needed */}
@@ -563,6 +618,7 @@ const Hero = () => {
               onClose={() => setShowQuotationModal(false)}
               onSelectVehicle={handleVehicleSelect}
               distance={distance}
+              duration={duration}
               serviceType={serviceType}
               adults={parseInt(adults)}
             />
@@ -574,6 +630,10 @@ const Hero = () => {
             <BookingForm
               open={showBookingForm}
               onClose={() => setShowBookingForm(false)}
+              onBack={() => {
+                setShowBookingForm(false);
+                setShowQuotationModal(true);
+              }}
               onSubmitSuccess={handleBookingSuccess}
               tripDetails={tripDetails}
               selectedVehicle={selectedVehicle}
@@ -596,6 +656,8 @@ const Hero = () => {
                 setDropoffLocations([{ id: 1, value: "" }]);
                 setDistance(0);
                 setDuration(0);
+                setFlightNumber("");
+                setRentalPackage("");
               }}
               bookingReference={bookingReference}
               bookingDate={bookingDate}
