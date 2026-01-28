@@ -1,12 +1,16 @@
 import { useState, lazy, Suspense, useMemo, useCallback, memo } from "react";
-import { Calendar, Search, Plus, Users, Baby, Luggage, Plane, ArrowRight, MapPin } from "lucide-react";
+import { Calendar as CalendarIcon, Search, Plus, Users, Baby, Luggage, Plane, ArrowRight, MapPin, Car, RotateCcw } from "lucide-react";
 import { Link } from "react-router-dom";
+import { format } from "date-fns";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Calendar } from "@/components/ui/calendar";
 import { toast } from "sonner";
+import { cn } from "@/lib/utils";
 
 // Lazy load heavy components for better FCP/LCP
 const RouteMap = lazy(() => import("@/components/RouteMap").then(m => ({ default: m.RouteMap })));
@@ -272,31 +276,36 @@ const Hero = () => {
         </div>
 
         {/* Booking Form */}
-        <Card id="booking" className="max-w-4xl mx-auto p-3 sm:p-4 md:p-6 lg:p-8 border-2 border-primary/20 shadow-xl scroll-mt-24">
+        <Card id="booking" className="max-w-4xl mx-auto p-3 sm:p-4 md:p-6 lg:p-8 border-2 border-primary/20 shadow-xl scroll-mt-24 bg-gradient-to-br from-background via-background to-primary/5">
           <h2 className="booking-title text-xl sm:text-2xl font-bold mb-4 md:mb-6 text-center">Book Your Cab Now</h2>
           
-          {/* Service Type Selection */}
-          <div className="mb-6">
-            <Label htmlFor="serviceType" className="mb-2 block">Select Service Type</Label>
-                <Select value={serviceType} onValueChange={(value) => {
-                  setServiceType(value);
-                  // Show popup for specific service types
-                  if (value === "luxury-rental") {
-                    setShowItineraryPopup(true);
-                    setTimeout(() => setShowItineraryPopup(false), 10000);
-                  }
-                }}>
-                  <SelectTrigger className="w-full focus:ring-2 focus:ring-primary focus:border-primary hover:bg-primary/10 transition-colors" aria-label="Select service type">
-                    <SelectValue placeholder="Choose your service" />
-                  </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="airport-transfer">Airport Transfers</SelectItem>
-                <SelectItem value="outstation-oneway">Outstation One Way</SelectItem>
-                <SelectItem value="outstation-roundtrip">Outstation Round Trip</SelectItem>
-                <SelectItem value="local-cab">Half Day/Full Day (Local Only)</SelectItem>
-                <SelectItem value="luxury-rental">Crysta/Hycross/Fortuner Rental</SelectItem>
-              </SelectContent>
-            </Select>
+          {/* Service Type Selection - Animated Pills */}
+          <div className="mb-4 sm:mb-6">
+            <Label className="mb-2 block text-sm font-medium">Select Service Type</Label>
+            <div className="flex flex-wrap gap-1.5 sm:gap-2">
+              {[
+                { value: "airport-transfer", label: "Airport Transfer", icon: Plane },
+                { value: "outstation-oneway", label: "One Way", icon: ArrowRight },
+                { value: "outstation-roundtrip", label: "Round Trip", icon: RotateCcw },
+                { value: "local-cab", label: "Local Rental", icon: Car },
+              ].map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  onClick={() => setServiceType(option.value)}
+                  className={cn(
+                    "flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-full border-2 text-xs sm:text-sm font-medium",
+                    "transition-all duration-200 ease-out",
+                    serviceType === option.value
+                      ? "bg-gradient-to-r from-primary to-secondary text-white border-transparent shadow-lg scale-105"
+                      : "bg-background border-border hover:border-primary/50 hover:bg-primary/5"
+                  )}
+                >
+                  <option.icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                  {option.label}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
@@ -363,18 +372,32 @@ const Hero = () => {
             </div>
             
             <div className="space-y-2">
-              <Label htmlFor="date">Pickup Date</Label>
-              <div className="relative">
-                <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground z-10" />
-                <Input
-                  id="date"
-                  type="date"
-                  className="pl-10 focus:ring-2 focus:ring-primary focus:border-primary hover:bg-primary/10 transition-colors"
-                  value={pickupDate}
-                  onChange={(e) => setPickupDate(e.target.value)}
-                  min={new Date().toISOString().split('T')[0]}
-                />
-              </div>
+              <Label>Pickup Date</Label>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button
+                    variant="outline"
+                    className={cn(
+                      "w-full justify-start text-left font-normal pl-10 relative h-10",
+                      "hover:bg-primary/10 transition-colors",
+                      !pickupDate && "text-muted-foreground"
+                    )}
+                  >
+                    <CalendarIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    {pickupDate ? format(new Date(pickupDate), "PPP") : "Select date"}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0" align="start">
+                  <Calendar
+                    mode="single"
+                    selected={pickupDate ? new Date(pickupDate) : undefined}
+                    onSelect={(date) => setPickupDate(date?.toISOString().split('T')[0] || "")}
+                    disabled={(date) => date < new Date(new Date().setHours(0,0,0,0))}
+                    initialFocus
+                    className="pointer-events-auto"
+                  />
+                </PopoverContent>
+              </Popover>
             </div>
             
             <div className="space-y-2">
@@ -393,27 +416,46 @@ const Hero = () => {
             {serviceType === "outstation-roundtrip" && (
               <>
                 <div className="space-y-2">
-                  <Label htmlFor="endDate">End Date</Label>
-                  <div className="relative">
-                    <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground z-10" />
-                    <Input
-                      id="endDate"
-                      type="date"
-                      className="pl-10 focus:ring-2 focus:ring-primary focus:border-primary hover:bg-primary/10 transition-colors"
-                      value={endDate}
-                      onChange={(e) => {
-                        setEndDate(e.target.value);
-                        if (e.target.value) {
-                          setShowItineraryPopup(true);
-                          setTimeout(() => setShowItineraryPopup(false), 10000);
-                        }
-                      }}
-                      min={pickupDate || new Date().toISOString().split('T')[0]}
-                    />
-                  </div>
+                  <Label>End Date</Label>
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <Button
+                        variant="outline"
+                        className={cn(
+                          "w-full justify-start text-left font-normal pl-10 relative h-10",
+                          "hover:bg-primary/10 transition-colors",
+                          !endDate && "text-muted-foreground"
+                        )}
+                      >
+                        <CalendarIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                        {endDate ? format(new Date(endDate), "PPP") : "Select end date"}
+                      </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                      <Calendar
+                        mode="single"
+                        selected={endDate ? new Date(endDate) : undefined}
+                        onSelect={(date) => {
+                          const dateStr = date?.toISOString().split('T')[0] || "";
+                          setEndDate(dateStr);
+                          if (dateStr) {
+                            setShowItineraryPopup(true);
+                            setTimeout(() => setShowItineraryPopup(false), 10000);
+                          }
+                        }}
+                        disabled={(date) => {
+                          const minDate = pickupDate ? new Date(pickupDate) : new Date();
+                          minDate.setHours(0, 0, 0, 0);
+                          return date < minDate;
+                        }}
+                        initialFocus
+                        className="pointer-events-auto"
+                      />
+                    </PopoverContent>
+                  </Popover>
                   {/* Itinerary popup when end date is selected */}
                   {showItineraryPopup && (
-                    <div className="mt-2 p-3 bg-yellow-50 border border-yellow-200 rounded-md text-sm text-yellow-800">
+                    <div className="mt-2 p-3 bg-accent/50 border border-accent rounded-md text-sm text-accent-foreground">
                       <strong>⚠️ Important:</strong> Please fill the detailed itinerary in the Customer Note Section (Mandatory)
                     </div>
                   )}
