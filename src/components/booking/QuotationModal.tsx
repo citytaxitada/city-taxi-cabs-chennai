@@ -27,9 +27,10 @@ interface QuotationModalProps {
   duration?: number;
   serviceType: string;
   adults: number;
+  rentalPackage?: string;
 }
 
-// Airport Transfer pricing slabs
+// Airport Transfer pricing slabs (Updated Jan 2026)
 const AIRPORT_TRANSFER_PRICING = {
   sedan: [
     { maxKm: 10, price: 600 },
@@ -37,9 +38,12 @@ const AIRPORT_TRANSFER_PRICING = {
     { maxKm: 20, price: 800 },
     { maxKm: 25, price: 950 },
     { maxKm: 30, price: 1200 },
+    { maxKm: 35, price: 1400 },
     { maxKm: 40, price: 1400 },
+    { maxKm: 45, price: 1600 },
     { maxKm: 50, price: 1600 },
     { maxKm: 60, price: 1800 },
+    { maxKm: 120, price: 2220 },
   ],
   suv: [
     { maxKm: 10, price: 900 },
@@ -52,41 +56,43 @@ const AIRPORT_TRANSFER_PRICING = {
     { maxKm: 45, price: 2200 },
     { maxKm: 50, price: 2400 },
     { maxKm: 60, price: 2700 },
+    { maxKm: 120, price: 4850 },
   ],
   maxi_cab: [
-    { maxKm: 35, price: 2500 },
-    { maxKm: 50, price: 3200 },
-    { maxKm: 75, price: 4300 },
-    { maxKm: 90, price: 4300 },
+    { maxKm: 35, price: 3500 },
+    { maxKm: 40, price: 4000 },
+    { maxKm: 45, price: 4500 },
+    { maxKm: 50, price: 5000 },
+    { maxKm: 60, price: 5500 },
+    { maxKm: 120, price: 7700 },
   ],
 };
 
 // Outstation One-Way pricing
 const OUTSTATION_ONEWAY_PRICING = {
   sedan: { baseKm: 130, basePrice: 2220, extraPerKm: 14 },
-  suv: { baseKm: 130, basePrice: 3220, extraPerKm: 20 },
-  maxi_cab: { baseKm: 130, basePrice: 7600, extraPerKm: 20 },
+  suv: { baseKm: 130, basePrice: 3100, extraPerKm: 20 },
+  maxi_cab: { baseKm: 250, basePrice: 7000, extraPerKm: 24 },
 };
 
-// Outstation Round Trip pricing
+// Outstation Round Trip pricing (per day)
 const OUTSTATION_ROUNDTRIP_PRICING = {
-  sedan: { baseKm: 250, basePrice: 3700, extraPerKm: 13 },
-  suv: { baseKm: 250, basePrice: 5100, extraPerKm: 17 },
-  maxi_cab: { baseKm: 240, basePrice: 7600, extraPerKm: 20 },
+  sedan: { baseKm: 250, basePrice: 3650, extraPerKm: 13 },
+  suv: { baseKm: 250, basePrice: 4850, extraPerKm: 17 },
+  maxi_cab: { baseKm: 250, basePrice: 7000, extraPerKm: 24 },
 };
 
-// Half/Full Day pricing
-const LOCAL_PACKAGE_PRICING = {
-  halfday: {
-    sedan: { hours: 6, km: 60, price: 1800 },
-    suv: { hours: 6, km: 60, price: 1800 },
-    maxi_cab: { hours: 4, km: 40, price: 2500 },
-  },
-  fullday: {
-    sedan: { hours: 12, km: 120, price: 3300 },
-    suv: { hours: 12, km: 120, price: 3300 },
-    maxi_cab: { hours: 9, km: 90, price: 3300 },
-  },
+// Local Rental Package pricing (all packages)
+const LOCAL_PACKAGE_PRICING: Record<string, Record<string, { hours: number; km: number; price: number }>> = {
+  "4hr-40km": { sedan: { hours: 4, km: 40, price: 1300 }, suv: { hours: 4, km: 40, price: 2000 }, maxi_cab: { hours: 4, km: 40, price: 3500 } },
+  "5hr-50km": { sedan: { hours: 5, km: 50, price: 1550 }, suv: { hours: 5, km: 50, price: 2700 }, maxi_cab: { hours: 5, km: 50, price: 3500 } },
+  "6hr-60km": { sedan: { hours: 6, km: 60, price: 1800 }, suv: { hours: 6, km: 60, price: 2700 }, maxi_cab: { hours: 6, km: 60, price: 4000 } },
+  "7hr-70km": { sedan: { hours: 7, km: 70, price: 2050 }, suv: { hours: 7, km: 70, price: 3400 }, maxi_cab: { hours: 7, km: 70, price: 4500 } },
+  "8hr-80km": { sedan: { hours: 8, km: 80, price: 2300 }, suv: { hours: 8, km: 80, price: 3400 }, maxi_cab: { hours: 8, km: 80, price: 5000 } },
+  "9hr-90km": { sedan: { hours: 9, km: 90, price: 2550 }, suv: { hours: 9, km: 90, price: 3800 }, maxi_cab: { hours: 9, km: 90, price: 5500 } },
+  "10hr-100km": { sedan: { hours: 10, km: 100, price: 2800 }, suv: { hours: 10, km: 100, price: 3800 }, maxi_cab: { hours: 10, km: 100, price: 6000 } },
+  "11hr-110km": { sedan: { hours: 11, km: 110, price: 3050 }, suv: { hours: 11, km: 110, price: 4150 }, maxi_cab: { hours: 11, km: 110, price: 6500 } },
+  "12hr-120km": { sedan: { hours: 12, km: 120, price: 3300 }, suv: { hours: 12, km: 120, price: 4700 }, maxi_cab: { hours: 12, km: 120, price: 7000 } },
 };
 
 // Boot space in liters (petrol/diesel variants, not CNG)
@@ -103,7 +109,7 @@ const VEHICLE_SEATS: Record<string, number> = {
   maxi_cab: 12,
 };
 
-export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, duration = 0, serviceType, adults }: QuotationModalProps) => {
+export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, duration = 0, serviceType, adults, rentalPackage }: QuotationModalProps) => {
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [loading, setLoading] = useState(true);
   const [expandedInclusions, setExpandedInclusions] = useState<string | null>(null);
@@ -158,7 +164,7 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, durat
 
   const calculateRoundTripPrice = (vehicleType: string, distanceKm: number): number => {
     const pricing = OUTSTATION_ROUNDTRIP_PRICING[vehicleType as keyof typeof OUTSTATION_ROUNDTRIP_PRICING];
-    if (!pricing) return 3700;
+    if (!pricing) return 3650;
     
     if (distanceKm <= pricing.baseKm) {
       return pricing.basePrice;
@@ -167,9 +173,14 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, durat
     return pricing.basePrice + (extraKm * pricing.extraPerKm);
   };
 
-  const calculateLocalPackagePrice = (vehicleType: string, packageType: 'halfday' | 'fullday'): number => {
-    const pricing = LOCAL_PACKAGE_PRICING[packageType][vehicleType as keyof typeof LOCAL_PACKAGE_PRICING.halfday];
-    return pricing?.price || 1800;
+  const calculateLocalPackagePrice = (vehicleType: string, packageKey: string): number => {
+    const packagePricing = LOCAL_PACKAGE_PRICING[packageKey];
+    if (packagePricing && packagePricing[vehicleType as keyof typeof packagePricing]) {
+      return packagePricing[vehicleType as keyof typeof packagePricing].price;
+    }
+    // Default to 6hr-60km if package not found
+    const defaultPackage = LOCAL_PACKAGE_PRICING["6hr-60km"];
+    return defaultPackage?.[vehicleType as keyof typeof defaultPackage]?.price || 1800;
   };
 
   const calculatePrice = (ratePerKm: number, vehicleType: string): number => {
@@ -189,8 +200,8 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, durat
     }
     
     if (normalizedType === "halfday" || normalizedType === "local_cab" || normalizedType === "local-cab") {
-      // For half day, use fixed package pricing
-      return calculateLocalPackagePrice(vehicleType, 'halfday');
+      // Use rental package pricing with the selected package
+      return calculateLocalPackagePrice(vehicleType, rentalPackage || '6hr-60km');
     }
     
     // Default to outstation one-way calculation
@@ -243,9 +254,32 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, durat
   const getVehicleDisplayName = (vehicleType: string) => {
     switch (vehicleType) {
       case "sedan": return "Maruti Swift Dzire";
-      case "suv": return "Toyota Innova";
+      case "suv": return "Toyota Innova Crysta";
       case "maxi_cab": return "Force Tempo Traveller";
       default: return "";
+    }
+  };
+
+  // Get all vehicle models for display
+  const getVehicleModels = (vehicleType: string): string[] => {
+    switch (vehicleType) {
+      case "sedan": 
+        return [
+          "Maruti - Swift Dzire/Ciaz/Fronx",
+          "Toyota - Etios/Yaris/Taisor/Glanza",
+          "Hyundai - Aura/Xcent/Verna",
+          "Honda - Amaze/City",
+          "Tata - Zest/Indigo"
+        ];
+      case "suv": 
+        return [
+          "Toyota - Innova/Crysta/Hyrider/Hycross",
+          "Mahindra - Xylo/Marazzo/XUV300"
+        ];
+      case "maxi_cab": 
+        return ["Force - Tempo Traveller/Urbania"];
+      default: 
+        return [];
     }
   };
 
@@ -263,6 +297,7 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, durat
         return "Outstation Round Trip";
       case "local_cab":
       case "local-cab":
+        return `Local Rental${rentalPackage ? ` (${rentalPackage.replace('-', ' / ')})` : ''}`;
       case "halfday":
         return "Local Half Day";
       case "fullday":

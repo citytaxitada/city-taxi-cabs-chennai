@@ -449,9 +449,22 @@ const Hero = () => {
                 <PopoverContent className="w-auto p-0" align="start">
                   <Calendar
                     mode="single"
-                    selected={pickupDate ? new Date(pickupDate) : undefined}
-                    onSelect={(date) => setPickupDate(date?.toISOString().split('T')[0] || "")}
-                    disabled={(date) => date < new Date(new Date().setHours(0,0,0,0))}
+                    selected={pickupDate ? new Date(pickupDate + 'T00:00:00') : undefined}
+                    onSelect={(date) => {
+                      if (date) {
+                        const year = date.getFullYear();
+                        const month = String(date.getMonth() + 1).padStart(2, '0');
+                        const day = String(date.getDate()).padStart(2, '0');
+                        setPickupDate(`${year}-${month}-${day}`);
+                      } else {
+                        setPickupDate("");
+                      }
+                    }}
+                    disabled={(date) => {
+                      const today = new Date();
+                      today.setHours(0, 0, 0, 0);
+                      return date < today;
+                    }}
                     initialFocus
                     className="pointer-events-auto"
                   />
@@ -493,17 +506,22 @@ const Hero = () => {
                     <PopoverContent className="w-auto p-0" align="start">
                       <Calendar
                         mode="single"
-                        selected={endDate ? new Date(endDate) : undefined}
+                        selected={endDate ? new Date(endDate + 'T00:00:00') : undefined}
                         onSelect={(date) => {
-                          const dateStr = date?.toISOString().split('T')[0] || "";
-                          setEndDate(dateStr);
-                          if (dateStr) {
+                          if (date) {
+                            const year = date.getFullYear();
+                            const month = String(date.getMonth() + 1).padStart(2, '0');
+                            const day = String(date.getDate()).padStart(2, '0');
+                            const dateStr = `${year}-${month}-${day}`;
+                            setEndDate(dateStr);
                             setShowItineraryPopup(true);
                             setTimeout(() => setShowItineraryPopup(false), 10000);
+                          } else {
+                            setEndDate("");
                           }
                         }}
                         disabled={(date) => {
-                          const minDate = pickupDate ? new Date(pickupDate) : new Date();
+                          const minDate = pickupDate ? new Date(pickupDate + 'T00:00:00') : new Date();
                           minDate.setHours(0, 0, 0, 0);
                           return date < minDate;
                         }}
@@ -621,6 +639,7 @@ const Hero = () => {
               duration={duration}
               serviceType={serviceType}
               adults={parseInt(adults)}
+              rentalPackage={rentalPackage}
             />
           </Suspense>
         )}

@@ -34,34 +34,41 @@ import { Phone, MessageCircle, Car, MapPin, Clock, IndianRupee, Home, Users, Bri
 
 // Pricing data for tables
 const airportTransferSlabs = [
-  { distance: "0-10 km", sedan: "₹600", suv: "₹900", maxiCab: "-" },
-  { distance: "0-15 km", sedan: "₹700", suv: "₹1,000", maxiCab: "-" },
-  { distance: "0-20 km", sedan: "₹800", suv: "₹1,200", maxiCab: "-" },
-  { distance: "0-25 km", sedan: "₹950", suv: "₹1,400", maxiCab: "-" },
-  { distance: "0-30 km", sedan: "₹1,200", suv: "₹1,700", maxiCab: "-" },
-  { distance: "0-35 km", sedan: "-", suv: "₹1,800", maxiCab: "₹2,500" },
-  { distance: "0-40 km", sedan: "₹1,400", suv: "₹2,000", maxiCab: "-" },
-  { distance: "0-45 km", sedan: "-", suv: "₹2,200", maxiCab: "-" },
-  { distance: "0-50 km", sedan: "₹1,600", suv: "₹2,400", maxiCab: "₹3,200" },
-  { distance: "0-60 km", sedan: "₹1,800", suv: "₹2,700", maxiCab: "-" },
-  { distance: "0-75 km", sedan: "-", suv: "-", maxiCab: "₹4,300" },
+  { distance: "0-10 km", sedan: "₹600", suv: "₹900", maxiCab: "₹3,500" },
+  { distance: "0-15 km", sedan: "₹700", suv: "₹1,000", maxiCab: "₹3,500" },
+  { distance: "0-20 km", sedan: "₹800", suv: "₹1,200", maxiCab: "₹3,500" },
+  { distance: "0-25 km", sedan: "₹950", suv: "₹1,400", maxiCab: "₹3,500" },
+  { distance: "0-30 km", sedan: "₹1,200", suv: "₹1,700", maxiCab: "₹3,500" },
+  { distance: "0-35 km", sedan: "₹1,400", suv: "₹1,800", maxiCab: "₹3,500" },
+  { distance: "0-40 km", sedan: "₹1,400", suv: "₹2,000", maxiCab: "₹4,000" },
+  { distance: "0-45 km", sedan: "₹1,600", suv: "₹2,200", maxiCab: "₹4,500" },
+  { distance: "0-50 km", sedan: "₹1,600", suv: "₹2,400", maxiCab: "₹5,000" },
+  { distance: "0-60 km", sedan: "₹1,800", suv: "₹2,700", maxiCab: "₹5,500" },
+  { distance: "0-75-120 km", sedan: "₹2,220", suv: "₹4,850", maxiCab: "₹7,700" },
 ];
 
 const outstationOnewayPricing = [
-  { vehicle: "Sedan (Swift Dzire, Aura)", baseKm: "130 km", basePrice: "₹2,220", extraKm: "₹14/km", driverBata: "₹400/day", pax: "4" },
-  { vehicle: "SUV (Innova, Crysta)", baseKm: "130 km", basePrice: "₹3,220", extraKm: "₹20/km", driverBata: "₹400/day", pax: "5" },
-  { vehicle: "Maxi Cab (Tempo Traveller)", baseKm: "130 km", basePrice: "₹7,600", extraKm: "₹20/km", driverBata: "₹500/day", pax: "12-14" },
+  { vehicle: "Sedan (Swift Dzire, Aura, Verna)", baseKm: "130 km", basePrice: "₹2,220", extraKm: "₹14/km", driverBata: "₹400/day", pax: "4", formula: "130×14 + 400" },
+  { vehicle: "SUV (Innova, Crysta, Hycross)", baseKm: "130 km", basePrice: "₹3,100", extraKm: "₹20/km", driverBata: "₹500/day", pax: "6/7", formula: "130×20 + 500" },
+  { vehicle: "Maxi Cab (Tempo Traveller, Urbania)", baseKm: "250 km", basePrice: "₹7,000", extraKm: "₹24/km", driverBata: "₹1,000/day", pax: "12", formula: "250×24 + 1000" },
 ];
 
 const outstationRoundtripPricing = [
-  { vehicle: "Sedan (Swift Dzire, Aura)", baseKmDay: "250 km/day", basePrice: "₹3,700", extraKm: "₹13/km", driverBata: "₹400/day", pax: "4" },
-  { vehicle: "SUV (Innova, Crysta)", baseKmDay: "250 km/day", basePrice: "₹5,100", extraKm: "₹17/km", driverBata: "₹400/day", pax: "5" },
-  { vehicle: "Maxi Cab (Tempo Traveller)", baseKmDay: "240 km/day", basePrice: "₹7,600", extraKm: "₹20/km", driverBata: "₹500/day", pax: "12-14" },
+  { vehicle: "Sedan (Swift Dzire, Aura, Verna)", baseKmDay: "250 km/day", basePrice: "₹3,650", extraKm: "₹13/km", driverBata: "₹400/day", pax: "4", formula: "250×13 + 400" },
+  { vehicle: "SUV (Innova, Crysta, Hycross)", baseKmDay: "250 km/day", basePrice: "₹4,850", extraKm: "₹17/km", driverBata: "₹600/day", pax: "6/7", formula: "250×17 + 600" },
+  { vehicle: "Maxi Cab (Tempo Traveller, Urbania)", baseKmDay: "250 km/day", basePrice: "₹7,000", extraKm: "₹24/km", driverBata: "₹1,000/day", pax: "12", formula: "250×24 + 1000" },
 ];
 
 const localPackagePricing = [
-  { package: "Half Day (6 hrs / 60 km)", sedan: "₹1,800", suv: "₹1,800", maxiCab: "₹2,500 (4 hrs / 40 km)" },
-  { package: "Full Day (12 hrs / 120 km)", sedan: "₹3,300", suv: "₹3,300", maxiCab: "₹3,300 (9 hrs / 90 km)" },
+  { package: "4 Hours 40KM", sedan: "₹1,300", suv: "₹2,000", maxiCab: "₹3,500" },
+  { package: "5 Hours 50KM", sedan: "₹1,550", suv: "₹2,700", maxiCab: "₹3,500" },
+  { package: "6 Hours 60KM", sedan: "₹1,800", suv: "₹2,700", maxiCab: "₹4,000" },
+  { package: "7 Hours 70KM", sedan: "₹2,050", suv: "₹3,400", maxiCab: "₹4,500" },
+  { package: "8 Hours 80KM", sedan: "₹2,300", suv: "₹3,400", maxiCab: "₹5,000" },
+  { package: "9 Hours 90KM", sedan: "₹2,550", suv: "₹3,800", maxiCab: "₹5,500" },
+  { package: "10 Hours 100KM", sedan: "₹2,800", suv: "₹3,800", maxiCab: "₹6,000" },
+  { package: "11 Hours 110KM", sedan: "₹3,050", suv: "₹4,150", maxiCab: "₹6,500" },
+  { package: "12 Hours 120KM", sedan: "₹3,300", suv: "₹4,700", maxiCab: "₹7,000" },
 ];
 
 const popularRoutesPricing = [
@@ -514,28 +521,32 @@ const Tariff = () => {
                   <TableHeader>
                     <TableRow>
                       <TableHead scope="col" className="font-semibold">Distance</TableHead>
-                      <TableHead scope="col" className="font-semibold">Sedan (4 pax)</TableHead>
-                      <TableHead scope="col" className="font-semibold">SUV (5 pax)</TableHead>
-                      <TableHead scope="col" className="font-semibold">Maxi Cab (12-14 pax)</TableHead>
+                      <TableHead scope="col" className="font-semibold">Sedan (4 Seats)</TableHead>
+                      <TableHead scope="col" className="font-semibold">SUV (6/7 Seats)</TableHead>
+                      <TableHead scope="col" className="font-semibold">Maxi Cab (12 Seats)</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {airportTransferSlabs.map((slab, index) => (
                       <TableRow key={index}>
                         <TableCell className="font-medium">{slab.distance}</TableCell>
-                        <TableCell>{slab.sedan}</TableCell>
-                        <TableCell>{slab.suv}</TableCell>
-                        <TableCell>{slab.maxiCab}</TableCell>
+                        <TableCell className="text-primary font-semibold">{slab.sedan}</TableCell>
+                        <TableCell className="text-primary font-semibold">{slab.suv}</TableCell>
+                        <TableCell className="text-primary font-semibold">{slab.maxiCab}</TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
                 </Table>
               </div>
               
-              <div className="mt-4 p-4 bg-muted/50 rounded-lg">
+              <div className="mt-4 p-4 bg-muted/50 rounded-lg space-y-2">
                 <p className="text-sm flex items-start gap-2">
                   <Info className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
                   <span><strong>Note:</strong> 10% night surcharge applies for pickups between 10 PM - 6 AM. Meet & greet service included at airport arrivals.</span>
+                </p>
+                <p className="text-sm flex items-start gap-2">
+                  <Info className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                  <span><strong>Extra:</strong> Toll, Parking, Interstate Permit/Tax, Roof top Carrier and Hill Charges, Pet charges, Additional luggage charges if any will be charged extra with prior information.</span>
                 </p>
               </div>
             </CardContent>
@@ -668,9 +679,9 @@ const Tariff = () => {
                   <TableHeader>
                     <TableRow>
                       <TableHead scope="col" className="font-semibold">Package</TableHead>
-                      <TableHead scope="col" className="font-semibold">Sedan (4 pax)</TableHead>
-                      <TableHead scope="col" className="font-semibold">SUV (5 pax)</TableHead>
-                      <TableHead scope="col" className="font-semibold">Maxi Cab (12-14 pax)</TableHead>
+                      <TableHead scope="col" className="font-semibold">Sedan (4 Seats)</TableHead>
+                      <TableHead scope="col" className="font-semibold">SUV (6/7 Seats)</TableHead>
+                      <TableHead scope="col" className="font-semibold">Maxi Cab (12 Seats)</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
