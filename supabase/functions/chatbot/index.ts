@@ -285,11 +285,11 @@ serve(async (req) => {
       );
     }
 
-    // Use Lovable AI Gateway (free tier included with Lovable Cloud)
-    const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
+    // Use Google Gemini API directly (free tier: 15 RPM, 1M tokens/day)
+    const GEMINI_API_KEY = Deno.env.get('GEMINI_API_KEY');
     
-    if (!LOVABLE_API_KEY) {
-      console.error('LOVABLE_API_KEY not configured');
+    if (!GEMINI_API_KEY) {
+      console.error('GEMINI_API_KEY not configured');
       return new Response(
         JSON.stringify({ 
           response: "I apologize for the inconvenience. Please call or WhatsApp +91 84282 97982 for immediate assistance." 
@@ -349,38 +349,36 @@ ${conversationContext ? `CONVERSATION HISTORY:\n${conversationContext}` : ''}
 
 CUSTOMER QUERY: ${message}`;
 
-    // Call Lovable AI Gateway (free tier included with Lovable Cloud)
-    const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${LOVABLE_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: 'google/gemini-2.5-flash',
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: message }
-        ],
-        max_tokens: 512,
-        temperature: 0.7,
-      }),
-    });
+    // Call Google Gemini API directly (free tier) - using gemini-2.5-flash (may have separate quota)
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          contents: [
+            {
+              role: 'user',
+              parts: [{ text: systemPrompt }]
+            }
+          ],
+          generationConfig: {
+            maxOutputTokens: 512,
+            temperature: 0.7,
+          },
+        }),
+      }
+    );
 
     if (!response.ok) {
       const errorText = await response.text();
-      console.error('AI Gateway error:', response.status, errorText);
+      console.error('Gemini API error:', response.status, errorText);
       
       if (response.status === 429) {
         return new Response(
           JSON.stringify({ response: "We're experiencing high demand right now. Please call or WhatsApp +91 84282 97982 for immediate assistance. We're available 24/7!" }),
-          { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-        );
-      }
-      
-      if (response.status === 402) {
-        return new Response(
-          JSON.stringify({ response: "I'm temporarily unavailable. Please call or WhatsApp +91 84282 97982 for immediate booking assistance!" }),
           { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
         );
       }
@@ -392,7 +390,7 @@ CUSTOMER QUERY: ${message}`;
     }
 
     const data = await response.json();
-    const botResponse = data?.choices?.[0]?.message?.content || 
+    const botResponse = data?.candidates?.[0]?.content?.parts?.[0]?.text || 
       "I apologize, please call or WhatsApp +91 84282 97982 for immediate assistance.";
 
     return new Response(
