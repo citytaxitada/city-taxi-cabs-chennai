@@ -24,6 +24,7 @@ import {
   BreadcrumbSeparator 
 } from "@/components/ui/breadcrumb";
 import { supabase } from "@/integrations/supabase/client";
+import { cn } from "@/lib/utils";
 
 interface TNLocation {
   id: string;
@@ -712,52 +713,66 @@ const TNLocationPage = () => {
             </div>
           </section>
 
-          {/* Content Sections - Mobile Optimized */}
-          {Object.entries(contentByType).map(([type, items]) => (
-            <section key={type} className="py-4 md:py-8 border-b">
+          {/* Content Sections - Mobile Optimized with Alternating Backgrounds */}
+          {Object.entries(contentByType).map(([type, items], sectionIndex) => (
+            <section 
+              key={type} 
+              className={cn(
+                "py-6 md:py-10",
+                sectionIndex % 2 === 0 ? "bg-background" : "bg-muted/30"
+              )}
+            >
               <div className="container-compact px-2 sm:px-4 max-w-4xl mx-auto">
-                <div className="flex items-center gap-2 mb-3 md:mb-6">
-                  <span className="text-primary">{contentTypeIcons[type]}</span>
+                <div className="flex items-center gap-2.5 mb-4 md:mb-6">
+                  <div className="p-2 rounded-lg bg-primary/10 text-primary">
+                    {contentTypeIcons[type]}
+                  </div>
                   <h2 className="text-lg sm:text-xl md:text-2xl font-bold">
                     {contentTypeLabels[type] || type} near {locationName}
                   </h2>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                   {items.map((item) => (
-                    <Card key={item.id} className="content-block-card rounded-lg">
-                      <CardContent className="p-3 sm:p-4 flex-1">
-                        <div className="flex items-start justify-between gap-3 h-full">
-                          <div className="flex-1 flex flex-col">
-                            <h3 className="font-semibold text-sm sm:text-base flex items-center gap-1.5">
-                              {item.name}
-                              {item.is_featured && (
-                                <Badge variant="secondary" className="text-[10px] px-1">Featured</Badge>
-                              )}
-                            </h3>
-                            {item.description && (
-                              <p className="text-xs sm:text-sm text-muted-foreground mt-1 line-clamp-2 sm:line-clamp-3 flex-1">
-                                {item.description}
-                              </p>
+                    <Card 
+                      key={item.id} 
+                      className="content-block-card rounded-lg overflow-hidden hover:shadow-md transition-shadow duration-200"
+                    >
+                      <CardContent className="p-0 flex flex-col h-full">
+                        {/* Content Area */}
+                        <div className="p-3 sm:p-4 flex-1">
+                          <h3 className="font-semibold text-sm sm:text-base flex items-center gap-1.5 flex-wrap">
+                            {item.name}
+                            {item.is_featured && (
+                              <Badge variant="secondary" className="text-[10px] px-1.5 bg-secondary/20">Featured</Badge>
                             )}
-                            {item.distance_km && (
-                              <p className="text-xs mt-1.5">
-                                <span className="text-muted-foreground">Chennai:</span>{' '}
-                                <span className="font-medium">{item.distance_km} km</span>
-                              </p>
-                            )}
-                          </div>
+                          </h3>
+                          {item.description && (
+                            <p className="text-xs sm:text-sm text-muted-foreground mt-1.5 line-clamp-3">
+                              {item.description}
+                            </p>
+                          )}
+                          {item.distance_km && (
+                            <p className="text-xs mt-2 flex items-center gap-1">
+                              <MapPin className="w-3 h-3 text-primary" />
+                              <span className="text-muted-foreground">Chennai:</span>{' '}
+                              <span className="font-medium">{item.distance_km} km</span>
+                            </p>
+                          )}
                         </div>
-                        <Button 
-                          variant="default" 
-                          size="sm" 
-                          className="w-full mt-3"
-                          onClick={() => {
-                            navigate(`/?pickup=Chennai Airport&drop=${encodeURIComponent(item.name)}#booking`);
-                          }}
-                        >
-                          Get Quote
-                          <ChevronRight className="w-4 h-4 ml-1" />
-                        </Button>
+                        {/* CTA Button - Always at bottom */}
+                        <div className="px-3 pb-3 sm:px-4 sm:pb-4 mt-auto border-t border-border/50 pt-3">
+                          <Button 
+                            variant="default" 
+                            size="sm" 
+                            className="w-full bg-gradient-to-r from-primary to-primary/90 hover:from-primary/90 hover:to-primary"
+                            onClick={() => {
+                              navigate(`/?pickup=Chennai Airport&drop=${encodeURIComponent(item.name)}#booking`);
+                            }}
+                          >
+                            Get Quote
+                            <ChevronRight className="w-4 h-4 ml-1" />
+                          </Button>
+                        </div>
                       </CardContent>
                     </Card>
                   ))}
