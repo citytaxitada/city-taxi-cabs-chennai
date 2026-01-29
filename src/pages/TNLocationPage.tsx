@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet";
 import { useParams, Link, Navigate, useNavigate } from "react-router-dom";
-import { MapPin, Phone, Clock, Car, ChevronRight, Navigation, Train, Bus, Building2, Landmark, GraduationCap, Factory, Utensils, Mountain, Info, ArrowLeft, Hospital, Hotel, Waves, TreePine, Plane, Scale, Building, School } from "lucide-react";
+import { MapPin, Phone, Clock, Car, ChevronRight, Navigation, Train, Bus, Building2, Landmark, GraduationCap, Factory, Utensils, Mountain, Info, ArrowLeft, Hospital, Hotel, Waves, TreePine, Plane, Scale, Building, School, ExternalLink } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SEOHead from "@/components/SEOHead";
 import TimestampBadge from "@/components/TimestampBadge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -25,6 +26,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
+import { getNearbyDistrictLinks, getRoutesForDistrict } from "@/data/internalLinksMap";
 
 interface TNLocation {
   id: string;
@@ -493,51 +495,20 @@ const TNLocationPage = () => {
     navigate(`/?pickup=Chennai&drop=${encodeURIComponent(locationName)}#booking`);
   };
 
+  // Get nearby districts and routes for internal linking (Phase 5)
+  const districtKey = location.district.toLowerCase().replace(/\s+/g, '-');
+  const nearbyDistricts = getNearbyDistrictLinks(districtKey);
+  const relatedRoutes = getRoutesForDistrict(districtKey);
+
   return (
     <>
+      {/* SEOHead for hreflang tags (Phase 6) */}
+      <SEOHead path={`/tamil-nadu/${canonicalSlug || location.slug}`} />
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
         <meta name="keywords" content={pageKeywords} />
         <link rel="canonical" href={canonicalUrl} />
-        
-        {/* Comprehensive hreflang tags for global airport travelers */}
-        {/* Primary India audience */}
-        <link rel="alternate" hrefLang="en-IN" href={canonicalUrl} />
-        
-        {/* Major English-speaking countries with significant NRI population */}
-        <link rel="alternate" hrefLang="en-US" href={canonicalUrl} />
-        <link rel="alternate" hrefLang="en-GB" href={canonicalUrl} />
-        <link rel="alternate" hrefLang="en-AU" href={canonicalUrl} />
-        <link rel="alternate" hrefLang="en-CA" href={canonicalUrl} />
-        
-        {/* Gulf countries - major NRI destinations */}
-        <link rel="alternate" hrefLang="en-AE" href={canonicalUrl} />
-        <link rel="alternate" hrefLang="en-SG" href={canonicalUrl} />
-        <link rel="alternate" hrefLang="en-MY" href={canonicalUrl} />
-        <link rel="alternate" hrefLang="en-QA" href={canonicalUrl} />
-        <link rel="alternate" hrefLang="en-KW" href={canonicalUrl} />
-        <link rel="alternate" hrefLang="en-BH" href={canonicalUrl} />
-        <link rel="alternate" hrefLang="en-OM" href={canonicalUrl} />
-        <link rel="alternate" hrefLang="en-SA" href={canonicalUrl} />
-        
-        {/* European countries with NRI travelers */}
-        <link rel="alternate" hrefLang="en-DE" href={canonicalUrl} />
-        <link rel="alternate" hrefLang="en-FR" href={canonicalUrl} />
-        <link rel="alternate" hrefLang="en-NL" href={canonicalUrl} />
-        
-        {/* Tamil language for native speakers */}
-        <link rel="alternate" hrefLang="ta" href={canonicalUrl} />
-        <link rel="alternate" hrefLang="ta-IN" href={canonicalUrl} />
-        <link rel="alternate" hrefLang="ta-SG" href={canonicalUrl} />
-        <link rel="alternate" hrefLang="ta-MY" href={canonicalUrl} />
-        <link rel="alternate" hrefLang="ta-LK" href={canonicalUrl} />
-        
-        {/* Generic English fallback */}
-        <link rel="alternate" hrefLang="en" href={canonicalUrl} />
-        
-        {/* Default fallback for unmatched languages */}
-        <link rel="alternate" hrefLang="x-default" href={canonicalUrl} />
         
         {/* Google Discovery/Card compatible */}
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
@@ -822,6 +793,59 @@ const TNLocationPage = () => {
                     referrerPolicy="no-referrer-when-downgrade"
                     title={`City Cabs Service Area - ${locationName}`}
                   />
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* Nearby Districts - Internal Linking (Phase 5) */}
+          {nearbyDistricts.length > 0 && (
+            <section className="py-6 md:py-10 bg-background border-t">
+              <div className="container-compact px-2 sm:px-4 max-w-4xl mx-auto">
+                <h2 className="text-lg sm:text-xl md:text-2xl font-bold mb-4">
+                  Cab Service to Nearby Districts
+                </h2>
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 sm:gap-3">
+                  {nearbyDistricts.map((district, idx) => (
+                    <Link
+                      key={idx}
+                      to={district.url}
+                      className="flex items-center gap-2 p-3 bg-muted/50 rounded-lg hover:bg-primary/10 transition-colors group"
+                    >
+                      <MapPin className="w-4 h-4 text-primary flex-shrink-0" />
+                      <span className="text-sm font-medium group-hover:text-primary transition-colors line-clamp-1">
+                        {district.text}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* Related Routes - Internal Linking (Phase 5) */}
+          {relatedRoutes.length > 0 && (
+            <section className="py-6 md:py-10 bg-muted/30">
+              <div className="container-compact px-2 sm:px-4 max-w-4xl mx-auto">
+                <h2 className="text-lg sm:text-xl md:text-2xl font-bold mb-4">
+                  Popular Routes from Chennai
+                </h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {relatedRoutes.slice(0, 6).map((route, idx) => (
+                    <Link
+                      key={idx}
+                      to={route.url}
+                      className="flex items-center justify-between p-4 bg-background rounded-lg border hover:border-primary/50 hover:shadow-md transition-all group"
+                    >
+                      <div className="flex items-center gap-3">
+                        <Car className="w-5 h-5 text-primary" />
+                        <span className="font-medium group-hover:text-primary transition-colors">
+                          {route.text}
+                        </span>
+                      </div>
+                      <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                    </Link>
+                  ))}
                 </div>
               </div>
             </section>
