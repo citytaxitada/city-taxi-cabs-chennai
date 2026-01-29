@@ -14,6 +14,33 @@ export type Database = {
   }
   public: {
     Tables: {
+      airport_transfer_slabs: {
+        Row: {
+          created_at: string
+          id: string
+          is_active: boolean | null
+          max_km: number
+          price: number
+          vehicle_type: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_active?: boolean | null
+          max_km: number
+          price: number
+          vehicle_type: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_active?: boolean | null
+          max_km?: number
+          price?: number
+          vehicle_type?: string
+        }
+        Relationships: []
+      }
       bookings: {
         Row: {
           adults: number
@@ -159,6 +186,81 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      local_rental_packages: {
+        Row: {
+          created_at: string
+          hours: number
+          id: string
+          is_active: boolean | null
+          km_limit: number
+          maxi_cab_price: number
+          package_key: string
+          sedan_price: number
+          sort_order: number | null
+          suv_price: number
+        }
+        Insert: {
+          created_at?: string
+          hours: number
+          id?: string
+          is_active?: boolean | null
+          km_limit: number
+          maxi_cab_price: number
+          package_key: string
+          sedan_price: number
+          sort_order?: number | null
+          suv_price: number
+        }
+        Update: {
+          created_at?: string
+          hours?: number
+          id?: string
+          is_active?: boolean | null
+          km_limit?: number
+          maxi_cab_price?: number
+          package_key?: string
+          sedan_price?: number
+          sort_order?: number | null
+          suv_price?: number
+        }
+        Relationships: []
+      }
+      outstation_pricing: {
+        Row: {
+          base_km: number
+          base_price: number
+          created_at: string
+          driver_bata: number
+          extra_per_km: number
+          id: string
+          is_active: boolean | null
+          trip_type: string
+          vehicle_type: string
+        }
+        Insert: {
+          base_km: number
+          base_price: number
+          created_at?: string
+          driver_bata: number
+          extra_per_km: number
+          id?: string
+          is_active?: boolean | null
+          trip_type: string
+          vehicle_type: string
+        }
+        Update: {
+          base_km?: number
+          base_price?: number
+          created_at?: string
+          driver_bata?: number
+          extra_per_km?: number
+          id?: string
+          is_active?: boolean | null
+          trip_type?: string
+          vehicle_type?: string
+        }
+        Relationships: []
       }
       pricing_rules: {
         Row: {
