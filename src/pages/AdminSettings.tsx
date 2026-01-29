@@ -18,6 +18,8 @@ import OverallScoreCircle from '@/components/admin/OverallScoreCircle';
 import SystemReportGenerator from '@/components/admin/SystemReportGenerator';
 import ContentUniquenessScanner from '@/components/admin/ContentUniquenessScanner';
 import SEODashboard from '@/components/admin/SEODashboard';
+import URLAuditDashboard from '@/components/admin/URLAuditDashboard';
+import RedirectManager from '@/components/admin/RedirectManager';
 import { useWebVitals, getMetricStatus } from '@/hooks/useWebVitals';
 import { pageSEO } from '@/config/seoConfig';
 import { allRoutes } from '@/data/allRoutes';
@@ -324,6 +326,12 @@ export default function AdminSettings() {
 
             {/* Unified SEO Dashboard */}
             <SEODashboard />
+
+            {/* URL Audit Dashboard */}
+            <URLAuditDashboard />
+
+            {/* Redirect Manager */}
+            <RedirectManager />
 
             {/* Content Uniqueness Scanner */}
             <ContentUniquenessScanner />

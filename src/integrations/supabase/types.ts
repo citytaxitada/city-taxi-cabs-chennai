@@ -328,6 +328,42 @@ export type Database = {
         }
         Relationships: []
       }
+      redirects: {
+        Row: {
+          created_at: string | null
+          from_path: string
+          hit_count: number | null
+          id: string
+          is_active: boolean | null
+          last_hit_at: string | null
+          status_code: number | null
+          to_path: string
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          from_path: string
+          hit_count?: number | null
+          id?: string
+          is_active?: boolean | null
+          last_hit_at?: string | null
+          status_code?: number | null
+          to_path: string
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          from_path?: string
+          hit_count?: number | null
+          id?: string
+          is_active?: boolean | null
+          last_hit_at?: string | null
+          status_code?: number | null
+          to_path?: string
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
       report_schedules: {
         Row: {
           created_at: string
@@ -530,6 +566,7 @@ export type Database = {
           name: string
           sort_order: number | null
           source_url: string | null
+          word_count: number | null
         }
         Insert: {
           cab_fare_estimate?: string | null
@@ -543,6 +580,7 @@ export type Database = {
           name: string
           sort_order?: number | null
           source_url?: string | null
+          word_count?: number | null
         }
         Update: {
           cab_fare_estimate?: string | null
@@ -556,6 +594,7 @@ export type Database = {
           name?: string
           sort_order?: number | null
           source_url?: string | null
+          word_count?: number | null
         }
         Relationships: [
           {
@@ -607,6 +646,7 @@ export type Database = {
           assembly_constituency: string | null
           city_town: string | null
           content_status: string | null
+          content_word_count: number | null
           created_at: string | null
           district: string
           hero_description: string | null
@@ -629,6 +669,7 @@ export type Database = {
           assembly_constituency?: string | null
           city_town?: string | null
           content_status?: string | null
+          content_word_count?: number | null
           created_at?: string | null
           district: string
           hero_description?: string | null
@@ -651,6 +692,7 @@ export type Database = {
           assembly_constituency?: string | null
           city_town?: string | null
           content_status?: string | null
+          content_word_count?: number | null
           created_at?: string | null
           district?: string
           hero_description?: string | null
@@ -668,6 +710,45 @@ export type Database = {
           state?: string
           taluk?: string | null
           updated_at?: string | null
+        }
+        Relationships: []
+      }
+      url_audit: {
+        Row: {
+          canonical_url: string | null
+          classification: string | null
+          created_at: string | null
+          has_canonical_conflict: boolean | null
+          id: string
+          last_audited: string | null
+          notes: string | null
+          redirect_target: string | null
+          url: string
+          word_count: number | null
+        }
+        Insert: {
+          canonical_url?: string | null
+          classification?: string | null
+          created_at?: string | null
+          has_canonical_conflict?: boolean | null
+          id?: string
+          last_audited?: string | null
+          notes?: string | null
+          redirect_target?: string | null
+          url: string
+          word_count?: number | null
+        }
+        Update: {
+          canonical_url?: string | null
+          classification?: string | null
+          created_at?: string | null
+          has_canonical_conflict?: boolean | null
+          id?: string
+          last_audited?: string | null
+          notes?: string | null
+          redirect_target?: string | null
+          url?: string
+          word_count?: number | null
         }
         Relationships: []
       }

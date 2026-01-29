@@ -129,7 +129,7 @@ export function BulkContentGenerator() {
       
       const { data: locData, error: locError } = await supabase
         .from('tn_locations')
-        .select('id, district, taluk, city_town, slug, location_type')
+        .select('id, district, taluk, city_town, slug, location_type, content_word_count')
         .eq('is_active', true)
         .order('district')
         .order('taluk');
@@ -158,6 +158,7 @@ export function BulkContentGenerator() {
         has_content: contentSet.has(loc.id),
         has_faqs: faqSet.has(loc.id),
         has_seo: seoSet.has(loc.id),
+        word_count: (loc as any).content_word_count || 0,
       }));
 
       setLocations(enrichedLocations);
@@ -418,6 +419,7 @@ export function BulkContentGenerator() {
     withFaqs: locations.filter(l => l.has_faqs).length,
     withSeo: locations.filter(l => l.has_seo).length,
     complete: locations.filter(l => l.has_content && l.has_faqs && l.has_seo).length,
+    lowWordCount: locations.filter(l => (l as any).word_count > 0 && (l as any).word_count < 700).length,
   };
 
   if (loading) {
