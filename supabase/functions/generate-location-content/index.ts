@@ -6,7 +6,7 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
-const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
+const GEMINI_API_KEY = Deno.env.get('GEMINI_API_KEY');
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 
@@ -241,10 +241,10 @@ serve(async (req) => {
       locationType = 'town' // New parameter for location type
     } = await req.json();
 
-    if (!LOVABLE_API_KEY) {
+    if (!GEMINI_API_KEY) {
       return new Response(JSON.stringify({ 
         success: false, 
-        error: 'LOVABLE_API_KEY is not configured' 
+        error: 'GEMINI_API_KEY is not configured' 
       }), {
         status: 500,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -437,48 +437,46 @@ Return ONLY the JSON object, no markdown code blocks, no other text.`;
 
     console.log(`Generating ${generateType} for ${locationName} (ID: ${locationId}, Type: ${locationType})`);
 
-    const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${LOVABLE_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: 'google/gemini-2.5-flash',
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: userPrompt }
-        ],
-      }),
-    });
+    // Use Google Gemini Free Tier API directly
+    const combinedPrompt = `${systemPrompt}\n\n${userPrompt}`;
+    
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          contents: [
+            { role: 'user', parts: [{ text: combinedPrompt }] }
+          ],
+          generationConfig: {
+            temperature: 0.7,
+            maxOutputTokens: 8192
+          }
+        }),
+      }
+    );
 
     if (!response.ok) {
       const errorText = await response.text();
-      console.error('AI Gateway error:', response.status, errorText);
+      console.error('Gemini API error:', response.status, errorText);
       
       if (response.status === 429) {
         return new Response(JSON.stringify({ 
           success: false, 
           error: 'Rate limit exceeded. Please try again in a few moments.',
-          retryAfter: 30 
+          retryAfter: 60 
         }), {
           status: 429,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
-      }
-      if (response.status === 402) {
-        return new Response(JSON.stringify({ 
-          success: false, 
-          error: 'AI credits exhausted. Please add funds to continue.' 
-        }), {
-          status: 402,
           headers: { ...corsHeaders, 'Content-Type': 'application/json' },
         });
       }
       
       return new Response(JSON.stringify({ 
         success: false, 
-        error: `AI Gateway error: ${response.status}` 
+        error: `Gemini API error: ${response.status}` 
       }), {
         status: 500,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -486,12 +484,14 @@ Return ONLY the JSON object, no markdown code blocks, no other text.`;
     }
 
     const aiResponse = await response.json();
-    const generatedText = aiResponse.choices?.[0]?.message?.content;
+    const generatedText = aiResponse.candidates?.[0]?.content?.parts?.[0]?.text;
 
     if (!generatedText) {
+      console.error('No content in Gemini response:', JSON.stringify(aiResponse));
       return new Response(JSON.stringify({ 
         success: false, 
-        error: 'No content generated from AI' 
+        error: 'No content generated from AI',
+        details: aiResponse.candidates?.[0]?.finishReason || 'Unknown'
       }), {
         status: 500,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },

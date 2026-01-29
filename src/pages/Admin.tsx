@@ -1,4 +1,4 @@
-import { useEffect, useState, lazy, Suspense } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import { useAuth } from '@/hooks/useAuth';
@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { toast } from 'sonner';
-import { Loader2, LogOut, Users, Car, Calendar, Settings, ArrowLeft, CheckCircle2, Clock, XCircle, CalendarCheck, Edit3, Trash2, FileText, MapPin, Activity } from 'lucide-react';
+import { Loader2, LogOut, Users, Car, Calendar, Settings, ArrowLeft, CheckCircle2, Clock, XCircle, CalendarCheck, Edit3, Trash2, FileText, MapPin } from 'lucide-react';
 import { BookingsTable } from '@/components/admin/BookingsTable';
 import { VehiclesManager } from '@/components/admin/VehiclesManager';
 import { UserRolesManager } from '@/components/admin/UserRolesManager';
@@ -17,9 +17,6 @@ import { AdminSidebar } from '@/components/admin/AdminSidebar';
 import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import { supabase } from '@/integrations/supabase/client';
 import { format } from 'date-fns';
-
-// Lazy load Performance Monitor
-const PerformanceMonitor = lazy(() => import('@/components/admin/PerformanceMonitor'));
 
 type BookingFilterStatus = 'all' | 'pending' | 'confirmed' | 'completed' | 'cancelled' | 'deleted' | 'edited';
 
@@ -319,7 +316,7 @@ export default function Admin() {
           </div>
 
           <Tabs defaultValue="bookings" className="w-full">
-            <TabsList className="grid w-full grid-cols-5">
+            <TabsList className="grid w-full grid-cols-4">
               <TabsTrigger value="bookings">
                 <Calendar className="mr-2 h-4 w-4" />
                 Bookings
@@ -335,10 +332,6 @@ export default function Admin() {
               <TabsTrigger value="users">
                 <Users className="mr-2 h-4 w-4" />
                 User Roles
-              </TabsTrigger>
-              <TabsTrigger value="performance">
-                <Activity className="mr-2 h-4 w-4" />
-                Performance
               </TabsTrigger>
             </TabsList>
             
@@ -385,24 +378,6 @@ export default function Admin() {
                 <Card>
                   <CardContent className="py-12 text-center text-muted-foreground">
                     You need admin access to manage user roles
-                  </CardContent>
-                </Card>
-              )}
-            </TabsContent>
-
-            <TabsContent value="performance" className="mt-6">
-              {hasAdminAccess ? (
-                <Suspense fallback={
-                  <div className="flex items-center justify-center py-12">
-                    <Loader2 className="h-8 w-8 animate-spin text-primary" />
-                  </div>
-                }>
-                  <PerformanceMonitor />
-                </Suspense>
-              ) : (
-                <Card>
-                  <CardContent className="py-12 text-center text-muted-foreground">
-                    You need admin access to view performance metrics
                   </CardContent>
                 </Card>
               )}
