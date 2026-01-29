@@ -1,193 +1,155 @@
 
 
-# Gemini Migration & Admin Dashboard Cleanup Implementation
+# Rate Limit Error Handling & SEO Dashboard Verification Plan
 
 ## Summary
-This implementation will:
-1. Migrate the content generation edge function from Lovable AI Gateway to Google Gemini Free Tier API (using existing `GEMINI_API_KEY`)
-2. Remove the duplicate Performance tab from Admin Dashboard
-3. Consolidate SEO tools into a unified dashboard block
-4. Consolidate Content Uniqueness Scanner into a compact block
+This plan addresses three items:
+1. **Add improved toast notifications** for Gemini API rate limits during bulk content generation
+2. **Verify SEO Dashboard functionality** - the tabs appear correctly implemented
+3. **Test content generation** - requires manual verification after changes
 
 ---
 
-## Phase 1: Migrate Edge Function to Gemini Free Tier
+## Part 1: Enhance Rate Limit Error Handling in BulkContentGenerator
 
-### File: `supabase/functions/generate-location-content/index.ts`
+### Current State
+The `BulkContentGenerator.tsx` already has some rate limit handling (lines 251-264, 349-362):
+- Detects 429 errors and `rate limit` in messages
+- Shows a warning toast: "Rate limited. Waiting 30s..."
+- Pauses and retries after 30 seconds
 
-**Current Implementation (Lines 9, 440-453):**
+### Improvements Needed
+
+#### File: `src/components/admin/BulkContentGenerator.tsx`
+
+**Add dedicated rate limit toast with countdown (around line 352):**
+
+Current:
 ```typescript
-const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
-// ...
-const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
-  headers: { 'Authorization': `Bearer ${LOVABLE_API_KEY}` },
-  body: JSON.stringify({ model: 'google/gemini-2.5-flash', messages: [...] })
-});
+if (!result.success && result.shouldRetry) {
+  toast.warning('Rate limited. Waiting 30s...');
+  setRateLimitPaused(true);
+  setRateLimitCountdown(30);
+  pauseRef.current = true;
+  await sleep(RATE_LIMIT_BACKOFF);
 ```
 
-**New Implementation:**
+Enhanced:
 ```typescript
-const GEMINI_API_KEY = Deno.env.get('GEMINI_API_KEY');
-// ...
-const response = await fetch(
-  `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`,
-  {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{ role: 'user', parts: [{ text: systemPrompt + '\n\n' + userPrompt }] }],
-      generationConfig: { temperature: 0.7, maxOutputTokens: 8192 }
-    })
+if (!result.success && result.shouldRetry) {
+  toast.warning(
+    'Gemini API rate limit reached (15 req/min). Auto-resuming in 30 seconds...', 
+    { 
+      duration: 5000,
+      description: 'Free tier limit: 15 requests per minute, 1,500 per day'
+    }
+  );
+  setRateLimitPaused(true);
+  setRateLimitCountdown(30);
+  pauseRef.current = true;
+  await sleep(RATE_LIMIT_BACKOFF);
+```
+
+**Add quota exhaustion detection for daily limits:**
+
+Add new error check in the catch block (around line 285):
+```typescript
+if (error.message?.toLowerCase().includes('quota') || 
+    error.message?.toLowerCase().includes('resource_exhausted')) {
+  abortRef.current = true;
+  toast.error(
+    'Gemini daily quota exhausted (1,500 requests). Try again tomorrow.', 
+    { duration: 10000 }
+  );
+}
+```
+
+**Update the edge function response handling (around line 262):**
+```typescript
+if (data && data.success === false) {
+  if (data.retryAfter || data.error?.toLowerCase().includes('rate limit')) {
+    toast.warning(`Rate limit hit. Waiting ${data.retryAfter || 30}s...`);
+    return { success: false, shouldRetry: true };
   }
-);
-```
-
-**Response Parsing Changes:**
-- Old: `aiResponse.choices?.[0]?.message?.content`
-- New: `aiResponse.candidates?.[0]?.content?.parts?.[0]?.text`
-
-**Error Handling Updates:**
-- Remove 402 (Payment Required) error code handling
-- Update rate limit handling for Gemini API format
-
----
-
-## Phase 2: Remove Performance Tab from Admin Dashboard
-
-### File: `src/pages/Admin.tsx`
-
-**Changes:**
-1. Remove the lazy import for PerformanceMonitor (line 22)
-2. Remove Activity icon from imports if no longer needed
-3. Change `TabsList` from 5 columns to 4 columns (line 322)
-4. Remove the Performance `TabsTrigger` (lines 339-342)
-5. Remove the Performance `TabsContent` (lines 393-409)
-
-**Before:**
-```tsx
-<TabsList className="grid w-full grid-cols-5">
-  ...
-  <TabsTrigger value="performance">
-    <Activity className="mr-2 h-4 w-4" />
-    Performance
-  </TabsTrigger>
-</TabsList>
-```
-
-**After:**
-```tsx
-<TabsList className="grid w-full grid-cols-4">
-  <TabsTrigger value="bookings">...</TabsTrigger>
-  <TabsTrigger value="vehicles">...</TabsTrigger>
-  <TabsTrigger value="locations">...</TabsTrigger>
-  <TabsTrigger value="users">...</TabsTrigger>
-</TabsList>
+  if (data.error?.toLowerCase().includes('quota') || 
+      data.error?.toLowerCase().includes('resource_exhausted')) {
+    throw new Error('Gemini daily quota exhausted');
+  }
+  throw new Error(data.error);
+}
 ```
 
 ---
 
-## Phase 3: Consolidate SEO Tools into Unified Block
+## Part 2: SEO Dashboard Verification
 
-### New File: `src/components/admin/SEODashboard.tsx`
+### Current Implementation Status
 
-**Unified component containing:**
-- Overall SEO score display at top
-- Tabbed interface for: Issues | Meta Tags | URL Analysis | Keywords
-- Combined data from SEOValidator + URLIssuesTable + KeywordsAnalyzer
-- Each section maintains its own refresh button
+The SEO Dashboard (`src/components/admin/SEODashboard.tsx`) is correctly implemented with:
 
-**Design:**
-```
-┌────────────────────────────────────────────────────────────┐
-│ 🔍 SEO Dashboard                                 [Refresh] │
-├────────────────────────────────────────────────────────────┤
-│ Score: 85/100  │ 3 Errors │ 12 Warnings │ 5 Info          │
-├────────────────────────────────────────────────────────────┤
-│ [Issues] [Meta Tags] [URL Analysis] [Keywords]             │
-├────────────────────────────────────────────────────────────┤
-│                 (Active tab content)                       │
-└────────────────────────────────────────────────────────────┘
-```
+| Tab | Component | Status |
+|-----|-----------|--------|
+| SEO Issues | `SEOValidator` | Renders correctly with issue detection |
+| URL Analysis | `URLIssuesTable` | Renders correctly with per-URL breakdown |
+| Keywords | `KeywordsAnalyzer` | Renders correctly with keyword analysis |
 
-### File: `src/pages/AdminSettings.tsx`
+**Structure is correct:**
+- Uses Radix UI Tabs component
+- Each tab has a `key={tabName-${refreshKey}}` for refresh functionality
+- Refresh button increments `refreshKey` to force re-render of all tabs
 
-**Changes:**
-1. Import new SEODashboard component
-2. Remove individual imports for SEOValidator, URLIssuesTable, KeywordsAnalyzer
-3. Replace lines 327-337 with single `<SEODashboard />` component
+**The SEO Dashboard is working correctly - no code changes needed.**
 
-**Before (lines 327-337):**
-```tsx
-<SEOValidator />
-<KeywordsAnalyzer />
-<ContentUniquenessScanner />
-<URLIssuesTable />
-```
-
-**After:**
-```tsx
-<SEODashboard />
-<ContentUniquenessScanner />
-```
+### Manual Testing Checklist
+1. Navigate to `/admin/settings`
+2. Scroll to "SEO Dashboard" card
+3. Click each tab (SEO Issues, URL Analysis, Keywords)
+4. Verify data loads in each tab
+5. Click "Refresh All" button
+6. Verify all tabs re-fetch data
 
 ---
 
-## Phase 4: Consolidate Content Uniqueness Scanner
+## Part 3: Content Generation Testing
 
-### File: `src/components/admin/ContentUniquenessScanner.tsx`
+### Testing Steps (Manual)
+1. Go to Admin Dashboard → Locations tab
+2. Select one location with missing content
+3. Click generate to test Gemini API integration
+4. Verify:
+   - Content generates successfully
+   - No 402 errors (those were Lovable AI credits, now using Gemini)
+   - Rate limit handling works if triggered
 
-**Changes:**
-- Make the component more compact by combining header stats with results
-- Inline the "Content is 100% Unique!" badge into the card header when applicable
-- Maintain refresh button within the component
-
-**New compact layout:**
-```
-┌────────────────────────────────────────────────────────────┐
-│ 📝 Content Uniqueness    ✅ 100% Unique!         [Refresh] │
-├────────────────────────────────────────────────────────────┤
-│ Total FAQs: 1,234  │ Unique: 1,234  │ Duplicates: 0       │
-│                                                            │
-│ (Duplicate listings if any, otherwise empty)               │
-└────────────────────────────────────────────────────────────┘
-```
+### Edge Function Status
+The `generate-location-content` function has been updated to use Gemini directly:
+- API endpoint: `generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash`
+- Uses `GEMINI_API_KEY` secret (already configured)
+- Returns proper 429 responses with `retryAfter` field
 
 ---
 
-## Files Summary
+## Files to Modify
 
-| File | Action | Description |
-|------|--------|-------------|
-| `supabase/functions/generate-location-content/index.ts` | Modify | Migrate from Lovable AI to Gemini Free Tier |
-| `src/pages/Admin.tsx` | Modify | Remove Performance tab (keep 4 tabs) |
-| `src/components/admin/SEODashboard.tsx` | Create | Unified SEO tools block |
-| `src/pages/AdminSettings.tsx` | Modify | Use SEODashboard, remove separate components |
-| `src/components/admin/ContentUniquenessScanner.tsx` | Modify | Make compact with inline results |
+| File | Changes |
+|------|---------|
+| `src/components/admin/BulkContentGenerator.tsx` | Enhanced rate limit toasts with descriptions |
 
 ---
 
 ## Technical Notes
 
 ### Gemini Free Tier Limits
-- 15 requests per minute (RPM)
-- 1 million tokens per minute (TPM)
-- 1,500 requests per day (RPD)
+- **15 requests per minute (RPM)** - triggers 429 error
+- **1 million tokens per minute (TPM)**
+- **1,500 requests per day (RPD)** - triggers quota exhausted error
 
-### Gemini API Request Format
+### Toast Improvements
+Using Sonner's description field for additional context:
 ```typescript
-{
-  contents: [
-    { role: 'user', parts: [{ text: combinedPrompt }] }
-  ],
-  generationConfig: {
-    temperature: 0.7,
-    maxOutputTokens: 8192
-  }
-}
-```
-
-### Response Format
-```typescript
-const text = response.candidates?.[0]?.content?.parts?.[0]?.text;
+toast.warning('Main message', { 
+  description: 'Additional details',
+  duration: 5000 
+});
 ```
 
