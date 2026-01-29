@@ -1,170 +1,193 @@
 
-# Dynamic Pricing Database Implementation Plan
 
-## Overview
-This plan will migrate the hardcoded pricing formulas in `usePricingEngine.tsx` to database-driven pricing, allowing admins to edit all tariffs from the dashboard. We'll create new database tables and corresponding admin UI components.
+# Gemini Migration & Admin Dashboard Cleanup Implementation
 
----
-
-## Phase 1: Database Schema Changes
-
-### New Tables to Create
-
-#### 1. `airport_transfer_slabs` Table
-Stores the slab-based pricing for airport transfers.
-
-| Column | Type | Description |
-|--------|------|-------------|
-| id | uuid | Primary key |
-| vehicle_type | text | 'sedan', 'suv', 'maxi_cab' |
-| max_km | numeric | Maximum km for this slab (e.g., 10, 15, 20) |
-| price | numeric | Fixed price for this slab |
-| is_active | boolean | Enable/disable |
-| created_at | timestamp | Created timestamp |
-
-**RLS**: Public read, admin-only write.
-
-#### 2. `outstation_pricing` Table  
-Stores one-way and round-trip outstation pricing formulas.
-
-| Column | Type | Description |
-|--------|------|-------------|
-| id | uuid | Primary key |
-| trip_type | text | 'one_way' or 'round_trip' |
-| vehicle_type | text | 'sedan', 'suv', 'maxi_cab' |
-| base_km | numeric | Minimum km (130 for one-way, 250/day for round) |
-| base_price | numeric | Price for base km |
-| extra_per_km | numeric | Rate for additional km |
-| driver_bata | numeric | Driver allowance |
-| is_active | boolean | Enable/disable |
-| created_at | timestamp | Created timestamp |
-
-**RLS**: Public read, admin-only write.
-
-#### 3. `local_rental_packages` Table
-Stores fixed-price local rental packages.
-
-| Column | Type | Description |
-|--------|------|-------------|
-| id | uuid | Primary key |
-| package_key | text | '4hr-40km', '5hr-50km', etc. |
-| hours | integer | Duration in hours |
-| km_limit | integer | Included kilometers |
-| sedan_price | numeric | Sedan price |
-| suv_price | numeric | SUV price |
-| maxi_cab_price | numeric | Maxi Cab price |
-| is_active | boolean | Enable/disable |
-| sort_order | integer | Display order |
-| created_at | timestamp | Created timestamp |
-
-**RLS**: Public read, admin-only write.
+## Summary
+This implementation will:
+1. Migrate the content generation edge function from Lovable AI Gateway to Google Gemini Free Tier API (using existing `GEMINI_API_KEY`)
+2. Remove the duplicate Performance tab from Admin Dashboard
+3. Consolidate SEO tools into a unified dashboard block
+4. Consolidate Content Uniqueness Scanner into a compact block
 
 ---
 
-## Phase 2: Admin Dashboard Components
+## Phase 1: Migrate Edge Function to Gemini Free Tier
 
-### New Components to Create
+### File: `supabase/functions/generate-location-content/index.ts`
 
-#### 1. `AirportTransferSlabsManager.tsx`
-- Table view of all slabs by vehicle type
-- Add/Edit/Delete slabs
-- Visual slab chart showing price tiers
-- Group slabs by vehicle type (Sedan | SUV | Maxi Cab tabs)
+**Current Implementation (Lines 9, 440-453):**
+```typescript
+const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
+// ...
+const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
+  headers: { 'Authorization': `Bearer ${LOVABLE_API_KEY}` },
+  body: JSON.stringify({ model: 'google/gemini-2.5-flash', messages: [...] })
+});
+```
 
-#### 2. `OutstationPricingManager.tsx`
-- Side-by-side view: One-Way vs Round-Trip
-- Edit base km, base price, extra per km, driver bata
-- Per vehicle type rows
-- Preview calculator showing sample prices
+**New Implementation:**
+```typescript
+const GEMINI_API_KEY = Deno.env.get('GEMINI_API_KEY');
+// ...
+const response = await fetch(
+  `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`,
+  {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{ role: 'user', parts: [{ text: systemPrompt + '\n\n' + userPrompt }] }],
+      generationConfig: { temperature: 0.7, maxOutputTokens: 8192 }
+    })
+  }
+);
+```
 
-#### 3. `LocalPackagePricingManager.tsx`
-- Table of all packages (4hr-40km to 12hr-120km)
-- Edit prices for all 3 vehicle types in each row
-- Add custom packages
-- Sort order control
+**Response Parsing Changes:**
+- Old: `aiResponse.choices?.[0]?.message?.content`
+- New: `aiResponse.candidates?.[0]?.content?.parts?.[0]?.text`
+
+**Error Handling Updates:**
+- Remove 402 (Payment Required) error code handling
+- Update rate limit handling for Gemini API format
 
 ---
 
-## Phase 3: Code Changes
+## Phase 2: Remove Performance Tab from Admin Dashboard
 
-### File: `src/hooks/usePricingEngine.tsx`
+### File: `src/pages/Admin.tsx`
 
 **Changes:**
-1. Add new state for database-loaded pricing:
-   - `airportSlabs`
-   - `outstationPricing`
-   - `localPackages`
+1. Remove the lazy import for PerformanceMonitor (line 22)
+2. Remove Activity icon from imports if no longer needed
+3. Change `TabsList` from 5 columns to 4 columns (line 322)
+4. Remove the Performance `TabsTrigger` (lines 339-342)
+5. Remove the Performance `TabsContent` (lines 393-409)
 
-2. Modify `fetchPricingData()` to load all 3 new tables
+**Before:**
+```tsx
+<TabsList className="grid w-full grid-cols-5">
+  ...
+  <TabsTrigger value="performance">
+    <Activity className="mr-2 h-4 w-4" />
+    Performance
+  </TabsTrigger>
+</TabsList>
+```
 
-3. Update calculation functions to use database values with fallback to current hardcoded values for backwards compatibility
+**After:**
+```tsx
+<TabsList className="grid w-full grid-cols-4">
+  <TabsTrigger value="bookings">...</TabsTrigger>
+  <TabsTrigger value="vehicles">...</TabsTrigger>
+  <TabsTrigger value="locations">...</TabsTrigger>
+  <TabsTrigger value="users">...</TabsTrigger>
+</TabsList>
+```
+
+---
+
+## Phase 3: Consolidate SEO Tools into Unified Block
+
+### New File: `src/components/admin/SEODashboard.tsx`
+
+**Unified component containing:**
+- Overall SEO score display at top
+- Tabbed interface for: Issues | Meta Tags | URL Analysis | Keywords
+- Combined data from SEOValidator + URLIssuesTable + KeywordsAnalyzer
+- Each section maintains its own refresh button
+
+**Design:**
+```
+┌────────────────────────────────────────────────────────────┐
+│ 🔍 SEO Dashboard                                 [Refresh] │
+├────────────────────────────────────────────────────────────┤
+│ Score: 85/100  │ 3 Errors │ 12 Warnings │ 5 Info          │
+├────────────────────────────────────────────────────────────┤
+│ [Issues] [Meta Tags] [URL Analysis] [Keywords]             │
+├────────────────────────────────────────────────────────────┤
+│                 (Active tab content)                       │
+└────────────────────────────────────────────────────────────┘
+```
 
 ### File: `src/pages/AdminSettings.tsx`
 
 **Changes:**
-1. Import new manager components
-2. Add them to the Pricing tab
+1. Import new SEODashboard component
+2. Remove individual imports for SEOValidator, URLIssuesTable, KeywordsAnalyzer
+3. Replace lines 327-337 with single `<SEODashboard />` component
 
----
-
-## Phase 4: Migration Data
-
-Pre-populate the new tables with current hardcoded values:
-
-### Airport Transfer Slabs
-```text
-Sedan: 0-10km=₹600, 10-15km=₹700, 15-20km=₹800, ... up to 120km=₹2220
-SUV: 0-10km=₹900, 10-15km=₹1000, 15-20km=₹1200, ... up to 120km=₹4850
-Maxi Cab: 0-35km=₹3500, 35-40km=₹4000, ... up to 120km=₹7700
+**Before (lines 327-337):**
+```tsx
+<SEOValidator />
+<KeywordsAnalyzer />
+<ContentUniquenessScanner />
+<URLIssuesTable />
 ```
 
-### Outstation Pricing
-```text
-One-Way Sedan: Base 130km=₹2220, Extra @₹14/km, Bata=₹400
-One-Way SUV: Base 130km=₹3100, Extra @₹20/km, Bata=₹500
-One-Way Maxi: Base 250km=₹7000, Extra @₹24/km, Bata=₹1000
-
-Round-Trip Sedan: Base 250km/day=₹3650, Extra @₹13/km, Bata=₹400/day
-Round-Trip SUV: Base 250km/day=₹4850, Extra @₹17/km, Bata=₹600/day
-Round-Trip Maxi: Base 250km/day=₹7000, Extra @₹24/km, Bata=₹1000/day
-```
-
-### Local Packages
-```text
-4hr-40km: Sedan=₹1300, SUV=₹2000, Maxi=₹3500
-5hr-50km: Sedan=₹1550, SUV=₹2700, Maxi=₹3500
-... through 12hr-120km: Sedan=₹3300, SUV=₹4700, Maxi=₹7000
+**After:**
+```tsx
+<SEODashboard />
+<ContentUniquenessScanner />
 ```
 
 ---
 
-## Phase 5: Date Picker Verification
+## Phase 4: Consolidate Content Uniqueness Scanner
 
-The date picker implementation in Hero.tsx appears correct:
-- Uses `new Date(pickupDate + 'T00:00:00')` to avoid timezone offset issues
-- Formats output as `YYYY-MM-DD` correctly
-- Browser testing confirmed it works
+### File: `src/components/admin/ContentUniquenessScanner.tsx`
 
-**No changes needed** - the date picker is functioning correctly.
+**Changes:**
+- Make the component more compact by combining header stats with results
+- Inline the "Content is 100% Unique!" badge into the card header when applicable
+- Maintain refresh button within the component
+
+**New compact layout:**
+```
+┌────────────────────────────────────────────────────────────┐
+│ 📝 Content Uniqueness    ✅ 100% Unique!         [Refresh] │
+├────────────────────────────────────────────────────────────┤
+│ Total FAQs: 1,234  │ Unique: 1,234  │ Duplicates: 0       │
+│                                                            │
+│ (Duplicate listings if any, otherwise empty)               │
+└────────────────────────────────────────────────────────────┘
+```
 
 ---
 
-## Summary of Files to Create/Modify
+## Files Summary
 
 | File | Action | Description |
 |------|--------|-------------|
-| Database Migration | Create | 3 new tables with RLS |
-| `src/components/admin/pricing/AirportTransferSlabsManager.tsx` | Create | Manage airport slabs |
-| `src/components/admin/pricing/OutstationPricingManager.tsx` | Create | Manage outstation rates |
-| `src/components/admin/pricing/LocalPackagePricingManager.tsx` | Create | Manage local packages |
-| `src/hooks/usePricingEngine.tsx` | Modify | Load from database |
-| `src/pages/AdminSettings.tsx` | Modify | Add new components |
+| `supabase/functions/generate-location-content/index.ts` | Modify | Migrate from Lovable AI to Gemini Free Tier |
+| `src/pages/Admin.tsx` | Modify | Remove Performance tab (keep 4 tabs) |
+| `src/components/admin/SEODashboard.tsx` | Create | Unified SEO tools block |
+| `src/pages/AdminSettings.tsx` | Modify | Use SEODashboard, remove separate components |
+| `src/components/admin/ContentUniquenessScanner.tsx` | Modify | Make compact with inline results |
 
 ---
 
 ## Technical Notes
 
-- All new tables will have public SELECT access for pricing calculations
-- Admin-only INSERT/UPDATE/DELETE via RLS policies using `has_role()` function
-- Fallback to hardcoded values if database returns empty (backward compatibility)
-- TypeScript types will be auto-generated in `types.ts` after migration
+### Gemini Free Tier Limits
+- 15 requests per minute (RPM)
+- 1 million tokens per minute (TPM)
+- 1,500 requests per day (RPD)
+
+### Gemini API Request Format
+```typescript
+{
+  contents: [
+    { role: 'user', parts: [{ text: combinedPrompt }] }
+  ],
+  generationConfig: {
+    temperature: 0.7,
+    maxOutputTokens: 8192
+  }
+}
+```
+
+### Response Format
+```typescript
+const text = response.candidates?.[0]?.content?.parts?.[0]?.text;
+```
+
