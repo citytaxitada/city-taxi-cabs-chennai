@@ -212,8 +212,8 @@ serve(async (req) => {
       .map((loc: any) => loc.value)
       .join(" → ");
 
-    // City Cabs new logo URL (hosted on live site)
-    const logoUrl = "https://cabschennai.in/city-cabs-logo-new.webp";
+    // City Cabs high-resolution PNG logo URL (hosted on live site) - crisp at 80-90px display
+    const logoUrl = "https://cabschennai.in/city-cabs-logo-512.png";
     
     // Calculate total fare - use total_fare or fallback to base_fare
     const displayFare = bookingData.total_fare > 0 ? bookingData.total_fare : bookingData.base_fare;
@@ -357,115 +357,129 @@ serve(async (req) => {
       console.error('Admin email error:', adminEmailError);
     }
 
-    // Professional Customer Confirmation Email
+    // Get vehicle type display name
+    const vehicleTypeName = bookingData.vehicles?.name || 'Vehicle will be assigned';
+
+    // Professional Customer Confirmation Email - Enhanced Design
     const customerEmailHtml = `
       <!DOCTYPE html>
       <html>
       <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Booking Confirmed - City Cabs Chennai</title>
       </head>
-      <body style="margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; background-color: #f0f4f8;">
-        <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+      <body style="margin: 0; padding: 0; font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; background-color: #f8fafc;">
+        <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff;">
           
-          <!-- Header with Logo -->
-          <div style="background: linear-gradient(135deg, #1a365d 0%, #2563eb 50%, #f59e0b 100%); padding: 20px; text-align: center;">
-            <img src="${logoUrl}" alt="City Cabs Chennai" style="width: 60px; height: 60px; margin-bottom: 5px; border-radius: 8px; background: white; padding: 5px;">
-            <p style="margin: 0; font-size: 12px; color: white; font-weight: 600;">CITY CABS CHENNAI</p>
+          <!-- Clean Header with Crystal Clear Logo -->
+          <div style="background: #ffffff; padding: 28px 24px; text-align: center; border-bottom: 3px solid #4285F4;">
+            <img src="${logoUrl}" alt="City Cabs Chennai" style="width: 80px; height: 80px; object-fit: contain;">
+            <p style="margin: 12px 0 0 0; font-size: 18px; font-weight: 700; color: #1a365d; letter-spacing: 1px;">CITY CABS CHENNAI</p>
+            <p style="margin: 4px 0 0 0; font-size: 11px; color: #64748b; font-style: italic;">Urban Rides, Seamless Journeys</p>
           </div>
           
-          <!-- Confirmation Banner -->
-          <div style="background: #16a34a; color: white; padding: 12px; text-align: center;">
-            <p style="margin: 0; font-size: 20px; font-weight: 600;">✓ Booking Confirmed!</p>
+          <!-- Success Banner -->
+          <div style="background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%); color: white; padding: 16px; text-align: center;">
+            <p style="margin: 0; font-size: 22px; font-weight: 700;">✓ Booking Confirmed!</p>
           </div>
           
-          <!-- Booking Reference -->
-          <div style="background: #1e40af; color: white; padding: 15px; text-align: center;">
-            <p style="margin: 0 0 3px 0; font-size: 11px; opacity: 0.9;">Your Booking Reference</p>
-            <p style="margin: 0; font-size: 26px; font-weight: bold; letter-spacing: 2px;">${escapeHtml(bookingData.booking_reference)}</p>
+          <!-- PROMINENT Booking Reference Card -->
+          <div style="margin: 24px; background: linear-gradient(135deg, #1e40af 0%, #4285F4 100%); border-radius: 16px; padding: 24px; text-align: center; box-shadow: 0 8px 24px rgba(30, 64, 175, 0.25);">
+            <p style="margin: 0 0 8px 0; font-size: 12px; color: rgba(255,255,255,0.9); text-transform: uppercase; letter-spacing: 1px;">Your Booking Reference</p>
+            <p style="margin: 0; font-size: 36px; font-weight: 800; color: #ffffff; letter-spacing: 3px; text-shadow: 0 2px 4px rgba(0,0,0,0.2);">${escapeHtml(bookingData.booking_reference)}</p>
+            <p style="margin: 8px 0 0 0; font-size: 11px; color: rgba(255,255,255,0.75);">Please save this reference for future communication</p>
           </div>
           
           <!-- Greeting -->
-          <div style="padding: 25px 25px 15px 25px;">
+          <div style="padding: 0 24px 16px 24px;">
             <p style="margin: 0; font-size: 18px; color: #1e293b;">Dear <strong>${escapeHtml(bookingData.customer_name)}</strong>,</p>
-            <p style="margin: 10px 0 0 0; color: #64748b; line-height: 1.6;">Thank you for choosing City Cabs Chennai! Your booking has been confirmed. Please find your trip details below.</p>
+            <p style="margin: 12px 0 0 0; color: #64748b; line-height: 1.6; font-size: 14px;">Thank you for choosing City Cabs Chennai! Your booking has been confirmed and we're excited to serve you.</p>
           </div>
           
-          <!-- Trip Details Card -->
-          <div style="margin: 0 25px 20px 25px; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;">
-            <div style="background: #f8fafc; padding: 15px; border-bottom: 1px solid #e2e8f0;">
-              <h3 style="margin: 0; color: #1a365d; font-size: 16px;">🚗 Trip Details</h3>
+          <!-- PROMINENT Pickup Date & Time -->
+          <div style="margin: 0 24px 20px 24px; background: linear-gradient(135deg, #f59e0b 0%, #F5A623 100%); border-radius: 12px; padding: 18px; text-align: center;">
+            <p style="margin: 0 0 6px 0; font-size: 12px; color: rgba(0,0,0,0.6); text-transform: uppercase; letter-spacing: 1px;">📅 Pickup Date & Time</p>
+            <p style="margin: 0; font-size: 22px; font-weight: 700; color: #1a365d;">${formatDisplayDate(bookingData.pickup_date)} at ${formatDisplayTime(bookingData.pickup_time)}</p>
+          </div>
+          
+          <!-- Trip Details Card with Better Hierarchy -->
+          <div style="margin: 0 24px 20px 24px; border: 2px solid #e2e8f0; border-radius: 16px; overflow: hidden;">
+            <div style="background: #f8fafc; padding: 14px 18px; border-bottom: 2px solid #e2e8f0;">
+              <h3 style="margin: 0; color: #1a365d; font-size: 16px; font-weight: 700;">🚗 Trip Details</h3>
             </div>
-            <div style="padding: 20px;">
-              <table style="width: 100%; border-collapse: collapse;">
-                <tr>
-                  <td style="padding: 12px 0; color: #64748b; border-bottom: 1px solid #f1f5f9;">Service</td>
-                  <td style="padding: 12px 0; font-weight: 600; color: #1e293b; text-align: right; border-bottom: 1px solid #f1f5f9;">${escapeHtml(serviceTypeName)}</td>
-                </tr>
-                <tr>
-                  <td style="padding: 12px 0; color: #64748b; border-bottom: 1px solid #f1f5f9;">Vehicle</td>
-                  <td style="padding: 12px 0; font-weight: 600; color: #1e293b; text-align: right; border-bottom: 1px solid #f1f5f9;">${escapeHtml(bookingData.vehicles?.name || 'Will be assigned')}</td>
-                </tr>
-                <tr>
-                  <td style="padding: 12px 0; color: #64748b; border-bottom: 1px solid #f1f5f9;">📍 Pickup</td>
-                  <td style="padding: 12px 0; font-weight: 600; color: #1e293b; text-align: right; border-bottom: 1px solid #f1f5f9;">${escapeHtml(pickupText)}</td>
-                </tr>
-                <tr>
-                  <td style="padding: 12px 0; color: #64748b; border-bottom: 1px solid #f1f5f9;">📍 Drop-off</td>
-                  <td style="padding: 12px 0; font-weight: 600; color: #1e293b; text-align: right; border-bottom: 1px solid #f1f5f9;">${escapeHtml(dropoffText)}</td>
-                </tr>
-                <tr>
-                  <td style="padding: 12px 0; color: #64748b; border-bottom: 1px solid #f1f5f9;">📅 Date</td>
-                  <td style="padding: 12px 0; font-weight: 600; color: #1e293b; text-align: right; border-bottom: 1px solid #f1f5f9;">${formatDisplayDate(bookingData.pickup_date)}</td>
-                </tr>
-                <tr>
-                  <td style="padding: 12px 0; color: #64748b; border-bottom: 1px solid #f1f5f9;">⏰ Time</td>
-                  <td style="padding: 12px 0; font-weight: 600; color: #1e293b; text-align: right; border-bottom: 1px solid #f1f5f9;">${formatDisplayTime(bookingData.pickup_time)}</td>
-                </tr>
-                <tr>
-                  <td style="padding: 12px 0; color: #64748b;">👥 Passengers</td>
-                  <td style="padding: 12px 0; font-weight: 600; color: #1e293b; text-align: right;">${bookingData.adults} Adults, ${bookingData.kids} Kids</td>
-                </tr>
-              </table>
-            </div>
+            <table style="width: 100%; border-collapse: collapse;">
+              <tr style="background: #ffffff;">
+                <td style="padding: 14px 18px; color: #64748b; border-bottom: 1px solid #f1f5f9; font-size: 13px;">Service Type</td>
+                <td style="padding: 14px 18px; font-weight: 600; color: #1e293b; text-align: right; border-bottom: 1px solid #f1f5f9; font-size: 13px;">${escapeHtml(serviceTypeName)}</td>
+              </tr>
+              <tr style="background: #fafafa;">
+                <td style="padding: 14px 18px; color: #64748b; border-bottom: 1px solid #f1f5f9; font-size: 13px;">Vehicle</td>
+                <td style="padding: 14px 18px; font-weight: 600; color: #1e293b; text-align: right; border-bottom: 1px solid #f1f5f9; font-size: 13px;">${escapeHtml(vehicleTypeName)}</td>
+              </tr>
+              <tr style="background: #ffffff;">
+                <td style="padding: 14px 18px; color: #64748b; border-bottom: 1px solid #f1f5f9; font-size: 13px;">📍 Pickup</td>
+                <td style="padding: 14px 18px; font-weight: 700; color: #1a365d; text-align: right; border-bottom: 1px solid #f1f5f9; font-size: 13px;">${escapeHtml(pickupText)}</td>
+              </tr>
+              <tr style="background: #fafafa;">
+                <td style="padding: 14px 18px; color: #64748b; border-bottom: 1px solid #f1f5f9; font-size: 13px;">📍 Drop-off</td>
+                <td style="padding: 14px 18px; font-weight: 700; color: #1a365d; text-align: right; border-bottom: 1px solid #f1f5f9; font-size: 13px;">${escapeHtml(dropoffText)}</td>
+              </tr>
+              <tr style="background: #ffffff;">
+                <td style="padding: 14px 18px; color: #64748b; font-size: 13px;">👥 Passengers</td>
+                <td style="padding: 14px 18px; font-weight: 600; color: #1e293b; text-align: right; font-size: 13px;">${bookingData.adults} Adults${bookingData.kids > 0 ? `, ${bookingData.kids} Kids` : ''}</td>
+              </tr>
+            </table>
           </div>
           
-          <!-- Fare Box -->
-          <div style="margin: 0 25px 20px 25px; background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); border-radius: 10px; padding: 18px; text-align: center;">
-            <p style="margin: 0 0 5px 0; color: rgba(255,255,255,0.9); font-size: 12px;">Estimated Fare</p>
-            <p style="margin: 0; color: white; font-size: 32px; font-weight: bold;">${formattedFare}</p>
-            <p style="margin: 8px 0 0 0; color: rgba(255,255,255,0.75); font-size: 10px; line-height: 1.4;">*Toll, Parking, Interstate Permit, Heavy Luggage, Rooftop Carrier & Waiting Charges are not included in the estimated fare.</p>
+          <!-- PROMINENT Estimated Fare Box -->
+          <div style="margin: 0 24px 24px 24px; background: linear-gradient(135deg, #1e40af 0%, #4285F4 50%, #F5A623 100%); border-radius: 16px; padding: 24px; text-align: center; box-shadow: 0 6px 20px rgba(30, 64, 175, 0.2);">
+            <p style="margin: 0 0 6px 0; color: rgba(255,255,255,0.9); font-size: 13px; text-transform: uppercase; letter-spacing: 1px;">Estimated Fare</p>
+            <p style="margin: 0; color: white; font-size: 42px; font-weight: 800; text-shadow: 0 2px 4px rgba(0,0,0,0.2);">${formattedFare}</p>
+            <p style="margin: 6px 0 0 0; color: rgba(255,255,255,0.85); font-size: 13px; font-weight: 500;">${escapeHtml(vehicleTypeName)}</p>
+            <p style="margin: 14px 0 0 0; color: rgba(255,255,255,0.7); font-size: 10px; line-height: 1.5; max-width: 400px; margin-left: auto; margin-right: auto;">*Toll, Parking, Interstate Permit, Heavy Luggage, Rooftop Carrier & Waiting Charges are not included in the estimated fare.</p>
           </div>
           
-          <!-- What's Next -->
-          <div style="margin: 0 25px 25px 25px; background: #f0f9ff; border-radius: 12px; padding: 20px; border-left: 4px solid #2563eb;">
-            <h4 style="margin: 0 0 15px 0; color: #1e40af;">📋 What Happens Next?</h4>
-            <ul style="margin: 0; padding-left: 20px; color: #334155; line-height: 1.8;">
-              <li>Our team will contact you within 1 hour to confirm</li>
-              <li>Driver details will be shared 2 hours before pickup</li>
-              <li>Please keep your booking reference handy</li>
-              <li>You can reach us anytime for any queries</li>
-            </ul>
+          <!-- What Happens Next - Enhanced -->
+          <div style="margin: 0 24px 24px 24px; background: #f0f9ff; border-radius: 16px; padding: 20px; border-left: 5px solid #4285F4;">
+            <h4 style="margin: 0 0 16px 0; color: #1e40af; font-size: 15px; font-weight: 700;">📋 What Happens Next?</h4>
+            <table style="width: 100%; border-collapse: collapse;">
+              <tr>
+                <td style="padding: 8px 0; vertical-align: top; width: 28px;"><span style="display: inline-block; width: 22px; height: 22px; background: #16a34a; color: white; border-radius: 50%; text-align: center; line-height: 22px; font-size: 12px; font-weight: 600;">✓</span></td>
+                <td style="padding: 8px 0; color: #334155; font-size: 13px; line-height: 1.5;">You'll receive a confirmation call/email within <strong>1 hour</strong></td>
+              </tr>
+              <tr>
+                <td style="padding: 8px 0; vertical-align: top;"><span style="display: inline-block; width: 22px; height: 22px; background: #16a34a; color: white; border-radius: 50%; text-align: center; line-height: 22px; font-size: 12px; font-weight: 600;">✓</span></td>
+                <td style="padding: 8px 0; color: #334155; font-size: 13px; line-height: 1.5;">Driver details shared <strong>2 hours before pickup</strong></td>
+              </tr>
+              <tr>
+                <td style="padding: 8px 0; vertical-align: top;"><span style="display: inline-block; width: 22px; height: 22px; background: #16a34a; color: white; border-radius: 50%; text-align: center; line-height: 22px; font-size: 12px; font-weight: 600;">✓</span></td>
+                <td style="padding: 8px 0; color: #334155; font-size: 13px; line-height: 1.5;">Keep your booking reference <strong>${escapeHtml(bookingData.booking_reference)}</strong> handy</td>
+              </tr>
+              <tr>
+                <td style="padding: 8px 0; vertical-align: top;"><span style="display: inline-block; width: 22px; height: 22px; background: #16a34a; color: white; border-radius: 50%; text-align: center; line-height: 22px; font-size: 12px; font-weight: 600;">✓</span></td>
+                <td style="padding: 8px 0; color: #334155; font-size: 13px; line-height: 1.5;">Reach us anytime for any queries</td>
+              </tr>
+            </table>
           </div>
           
-          <!-- Contact Box -->
-          <div style="margin: 0 25px 15px 25px; background: #fef3c7; border-radius: 10px; padding: 15px; text-align: center;">
-            <h4 style="margin: 0 0 10px 0; color: #92400e; font-size: 13px;">📞 Need Help?</h4>
-            <p style="margin: 0 0 8px 0;">
-              <a href="tel:+918428297982" style="color: #1e40af; font-size: 16px; font-weight: bold; text-decoration: none;">+91-84282-97982</a>
+          <!-- Contact Box with WhatsApp CTA -->
+          <div style="margin: 0 24px 24px 24px; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 16px; padding: 20px; text-align: center;">
+            <h4 style="margin: 0 0 14px 0; color: #1a365d; font-size: 15px; font-weight: 700;">📞 Need Assistance?</h4>
+            <p style="margin: 0 0 12px 0;">
+              <a href="tel:+918428297982" style="color: #1e40af; font-size: 20px; font-weight: 700; text-decoration: none;">+91-84282-97982</a>
             </p>
-            <p style="margin: 0;">
-              <a href="https://wa.me/918428297982?text=Hi!%20I%20have%20a%20booking%20query." style="background: #25D366; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; display: inline-block; font-weight: 600; font-size: 12px;">💬 WhatsApp Us</a>
-            </p>
+            <a href="https://wa.me/918428297982?text=Hi!%20I%20have%20a%20booking%20with%20reference%20${encodeURIComponent(bookingData.booking_reference)}.%20I%20need%20assistance." style="display: inline-block; background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); color: white; padding: 12px 28px; border-radius: 30px; text-decoration: none; font-weight: 700; font-size: 14px; box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);">💬 Chat on WhatsApp</a>
+            <p style="margin: 12px 0 0 0; font-size: 12px; color: #64748b;">📧 booking@cabschennai.in</p>
           </div>
           
-          <!-- Footer -->
-          <div style="background: linear-gradient(135deg, #1a365d 0%, #0f172a 100%); color: white; padding: 20px; text-align: center;">
-            <img src="${logoUrl}" alt="City Cabs Chennai" style="width: 50px; height: 50px; margin-bottom: 10px; border-radius: 8px; background: white; padding: 5px;">
-            <p style="margin: 0 0 3px 0; font-weight: 700; font-size: 14px; color: #f59e0b;">City Cabs Chennai</p>
-            <p style="margin: 0 0 8px 0; font-size: 11px; color: #94a3b8; font-style: italic;">Urban Rides, Seamless Journeys</p>
-            <p style="margin: 0; font-size: 10px; color: #cbd5e1;">#W 303, 20th St, C-Sector, Anna Nagar West Extension, Chennai 600101</p>
-            <p style="margin: 6px 0 0 0; font-size: 10px; color: #60a5fa;">📧 booking@cabschennai.in | 🌐 cabschennai.in</p>
+          <!-- Compact Professional Footer -->
+          <div style="background: #1a365d; color: white; padding: 24px; text-align: center;">
+            <img src="${logoUrl}" alt="City Cabs Chennai" style="width: 48px; height: 48px; margin-bottom: 10px; object-fit: contain;">
+            <p style="margin: 0 0 4px 0; font-weight: 700; font-size: 14px; color: #F5A623;">CITY CABS CHENNAI</p>
+            <p style="margin: 0 0 10px 0; font-size: 11px; color: #94a3b8; font-style: italic;">Urban Rides, Seamless Journeys</p>
+            <p style="margin: 0 0 6px 0; font-size: 11px; color: #cbd5e1;">#W 303, 20th St, C-Sector, Anna Nagar West Extension, Chennai 600101</p>
+            <p style="margin: 0; font-size: 11px; color: #60a5fa;">📧 booking@cabschennai.in | 🌐 cabschennai.in</p>
           </div>
         </div>
       </body>
