@@ -631,7 +631,31 @@ Return ONLY the JSON object, no markdown code blocks, no other text.`;
         });
       }
 
-      console.log(`Inserted ${validatedItems.length} content items for ${locationName}`);
+      // Calculate total word count from all content items
+      const totalWordCount = validatedItems.reduce((sum, item) => {
+        const descWords = item.description ? item.description.split(/\s+/).length : 0;
+        const nameWords = item.name ? item.name.split(/\s+/).length : 0;
+        return sum + descWords + nameWords;
+      }, 0);
+
+      // Update word count on location and content items
+      await supabase
+        .from('tn_locations')
+        .update({ content_word_count: totalWordCount })
+        .eq('id', locationId);
+
+      // Update word_count on each content item
+      for (const item of validatedItems) {
+        const itemWordCount = (item.description ? item.description.split(/\s+/).length : 0) + 
+                              (item.name ? item.name.split(/\s+/).length : 0);
+        await supabase
+          .from('tn_location_content')
+          .update({ word_count: itemWordCount })
+          .eq('location_id', locationId)
+          .eq('name', item.name);
+      }
+
+      console.log(`Inserted ${validatedItems.length} content items for ${locationName} (${totalWordCount} words)`);
     }
 
     if (locationId && generateType === 'faqs') {
