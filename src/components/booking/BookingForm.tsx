@@ -40,9 +40,10 @@ export const BookingForm = ({
   const [address, setAddress] = useState("");
   const [notes, setNotes] = useState("");
   
-  // reCAPTCHA ref
+  // reCAPTCHA ref and state
   const recaptchaRef = useRef<ReCaptchaHandle>(null);
   const [verifyingCaptcha, setVerifyingCaptcha] = useState(false);
+  const [recaptchaReady, setRecaptchaReady] = useState(false);
   
   // Price adjustments
   const [finalPrice, setFinalPrice] = useState(quotedPrice);
@@ -112,7 +113,13 @@ export const BookingForm = ({
 
   const verifyRecaptcha = async (): Promise<boolean> => {
     if (!recaptchaRef.current) {
-      toast.error("Security verification not ready. Please wait and try again.");
+      toast.error("Security verification not initialized. Please refresh the page.");
+      return false;
+    }
+
+    // Check if reCAPTCHA is ready - if not, show helpful message
+    if (!recaptchaReady) {
+      toast.error("Security verification is still loading. Please wait a moment and try again.");
       return false;
     }
 
@@ -400,7 +407,11 @@ export const BookingForm = ({
               </div>
 
               <div className="pt-4">
-                <ReCaptcha ref={recaptchaRef} action="booking_submit" />
+                <ReCaptcha 
+                  ref={recaptchaRef} 
+                  action="booking_submit" 
+                  onReady={() => setRecaptchaReady(true)}
+                />
               </div>
             </div>
           )}
@@ -409,13 +420,18 @@ export const BookingForm = ({
         <div className="flex justify-between mt-6">
           <Button 
             onClick={handleNext} 
-            disabled={loading || verifyingCaptcha} 
+            disabled={loading || verifyingCaptcha || !recaptchaReady} 
             className="w-full"
           >
             {loading || verifyingCaptcha ? (
               <>
                 <Loader2 className="h-4 w-4 mr-2 animate-spin" />
                 {verifyingCaptcha ? 'Verifying...' : 'Booking...'}
+              </>
+            ) : !recaptchaReady ? (
+              <>
+                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                Loading Security...
               </>
             ) : (
               'Confirm Booking'
