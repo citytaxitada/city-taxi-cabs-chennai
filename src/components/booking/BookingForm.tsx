@@ -125,13 +125,30 @@ export const BookingForm = ({
         body: { token, action: 'booking_submit' }
       });
 
-      if (error || !data?.success) {
-        console.error('❌ [RECAPTCHA] Verification failed:', error || data?.error);
+      if (error) {
+        console.error('❌ [RECAPTCHA] Network/invoke error:', error);
         toast.error("Security verification failed. Please try again.");
         return false;
       }
 
-      console.log('✅ [RECAPTCHA] Verification successful, score:', data.score);
+      if (!data?.success) {
+        // Log detailed diagnostics for debugging but show simple message to user
+        console.error('❌ [RECAPTCHA] Verification failed:', {
+          error: data?.error,
+          codes: data?.codes,
+          score: data?.score,
+          action: data?.action,
+          hostname: data?.hostname
+        });
+        toast.error("Security verification failed. Please try again.");
+        return false;
+      }
+
+      console.log('✅ [RECAPTCHA] Verification successful:', {
+        score: data.score,
+        action: data.action,
+        hostname: data.hostname
+      });
       return true;
     } catch (error) {
       console.error('❌ [RECAPTCHA] Error:', error);
