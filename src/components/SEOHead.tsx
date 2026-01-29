@@ -13,6 +13,9 @@ const SEOHead = ({ path, dateModified }: SEOHeadProps) => {
 
   return (
     <Helmet>
+      {/* Self-referencing canonical URL for SEO */}
+      <link rel="canonical" href={fullUrl} />
+      
       {/* Freshness signals for search engines */}
       <meta name="date" content={currentDate} />
       <meta name="last-modified" content={currentDate} />
