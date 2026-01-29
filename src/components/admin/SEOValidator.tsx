@@ -410,12 +410,18 @@ const SEOValidator = () => {
         throw error;
       }
 
-      // Check if data indicates rate limit
-      if (data?.error?.toLowerCase().includes('rate limit') || data?.retryAfter) {
-        throw new Error('RATE_LIMIT');
-      }
-      if (data?.error?.toLowerCase().includes('quota') || data?.error?.toLowerCase().includes('resource_exhausted')) {
-        throw new Error('QUOTA_EXHAUSTED');
+      // Preferred path: function returns 200 with { success:false, errorType, retryAfter }
+      if (data?.success === false) {
+        if (data.errorType === 'quota_exhausted') {
+          throw new Error('QUOTA_EXHAUSTED');
+        }
+        if (data.errorType === 'rate_limit' || data.retryAfter) {
+          const seconds = typeof data.retryAfter === 'number' ? data.retryAfter : 60;
+          const e: any = new Error('RATE_LIMIT');
+          e.retryAfter = seconds;
+          throw e;
+        }
+        throw new Error(data.error || 'AI fix failed');
       }
 
       const fixedContent = fixType === 'title' 
@@ -439,7 +445,8 @@ const SEOValidator = () => {
     } catch (error: any) {
       console.error('AI fix error:', error);
       if (error.message === 'RATE_LIMIT') {
-        toast.warning('Gemini rate limit hit (15 req/min). Wait 60 seconds.', {
+        const secs = typeof error.retryAfter === 'number' ? error.retryAfter : 60;
+        toast.warning(`Gemini rate limit hit. Wait ~${secs}s and retry.`, {
           duration: 5000,
           description: 'Free tier: 15 requests/min, 1,500/day'
         });
