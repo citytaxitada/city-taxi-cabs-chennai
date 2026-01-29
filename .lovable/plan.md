@@ -1,322 +1,170 @@
 
-# Comprehensive Booking Section UX Enhancement Plan
+# Dynamic Pricing Database Implementation Plan
 
 ## Overview
-This plan addresses all the user's requirements for improving the booking section's mobile UX, visual polish, and booking flow navigation. The changes involve significant restructuring of the booking form layout, quotation modal, and adding a multi-step booking flow with back navigation.
+This plan will migrate the hardcoded pricing formulas in `usePricingEngine.tsx` to database-driven pricing, allowing admins to edit all tariffs from the dashboard. We'll create new database tables and corresponding admin UI components.
 
 ---
 
-## Technical Changes Summary
+## Phase 1: Database Schema Changes
 
-### 1. Booking Section Layout Optimization (Hero.tsx)
+### New Tables to Create
 
-**A. Space Optimization for Mobile UX:**
-- Reduce form padding from `p-3 sm:p-4 md:p-6 lg:p-8` to `p-2 sm:p-3 md:p-4 lg:p-6`
-- Make fields more compact using tighter grid gaps
-- Combine Date and Time into same row on mobile
-- Use 2-column grid for Adults/Kids/Bags on mobile instead of 4
+#### 1. `airport_transfer_slabs` Table
+Stores the slab-based pricing for airport transfers.
 
-**B. Add Section Borders on Selection:**
-- Create new styling for completed/filled sections
-- Add visual border highlight when a section has valid data
-- Use brand gradient border for completed sections
+| Column | Type | Description |
+|--------|------|-------------|
+| id | uuid | Primary key |
+| vehicle_type | text | 'sedan', 'suv', 'maxi_cab' |
+| max_km | numeric | Maximum km for this slab (e.g., 10, 15, 20) |
+| price | numeric | Fixed price for this slab |
+| is_active | boolean | Enable/disable |
+| created_at | timestamp | Created timestamp |
 
-**C. Pickup Date & Time Spacing:**
-- Keep date/time on same line with proper spacing as shown in screenshot
-- Ensure proper label alignment
+**RLS**: Public read, admin-only write.
 
-**D. Add Flight Number Field:**
-- New input field specifically for Airport Transfer service type
-- Shows conditionally when `serviceType === "airport-transfer"`
-- Labeled "Flight No." with airplane icon
+#### 2. `outstation_pricing` Table  
+Stores one-way and round-trip outstation pricing formulas.
 
-**E. Local Rental Package Dropdown:**
-- When `serviceType === "local-cab"`, show dropdown with:
-  - 4 Hours 40KM
-  - 5 Hours 50KM
-  - 6 Hours 60KM
-  - 7 Hours 70KM
-  - 8 Hours 80KM
-  - 9 Hours 90KM
-  - 10 Hours 100KM
-  - 11 Hours 110KM
-  - 12 Hours 120KM
+| Column | Type | Description |
+|--------|------|-------------|
+| id | uuid | Primary key |
+| trip_type | text | 'one_way' or 'round_trip' |
+| vehicle_type | text | 'sedan', 'suv', 'maxi_cab' |
+| base_km | numeric | Minimum km (130 for one-way, 250/day for round) |
+| base_price | numeric | Price for base km |
+| extra_per_km | numeric | Rate for additional km |
+| driver_bata | numeric | Driver allowance |
+| is_active | boolean | Enable/disable |
+| created_at | timestamp | Created timestamp |
 
-**F. Remove Estimated Fare/Distance/Duration Before Get Quotation:**
-- Remove the `distance > 0` info panel (lines 530-545)
-- Only show route map for visual confirmation
-- Distance/duration/fare displayed ONLY in QuotationModal after clicking "Get Quotation"
+**RLS**: Public read, admin-only write.
+
+#### 3. `local_rental_packages` Table
+Stores fixed-price local rental packages.
+
+| Column | Type | Description |
+|--------|------|-------------|
+| id | uuid | Primary key |
+| package_key | text | '4hr-40km', '5hr-50km', etc. |
+| hours | integer | Duration in hours |
+| km_limit | integer | Included kilometers |
+| sedan_price | numeric | Sedan price |
+| suv_price | numeric | SUV price |
+| maxi_cab_price | numeric | Maxi Cab price |
+| is_active | boolean | Enable/disable |
+| sort_order | integer | Display order |
+| created_at | timestamp | Created timestamp |
+
+**RLS**: Public read, admin-only write.
 
 ---
 
-### 2. Google Map Size Reduction (RouteMap.tsx)
+## Phase 2: Admin Dashboard Components
+
+### New Components to Create
+
+#### 1. `AirportTransferSlabsManager.tsx`
+- Table view of all slabs by vehicle type
+- Add/Edit/Delete slabs
+- Visual slab chart showing price tiers
+- Group slabs by vehicle type (Sedan | SUV | Maxi Cab tabs)
+
+#### 2. `OutstationPricingManager.tsx`
+- Side-by-side view: One-Way vs Round-Trip
+- Edit base km, base price, extra per km, driver bata
+- Per vehicle type rows
+- Preview calculator showing sample prices
+
+#### 3. `LocalPackagePricingManager.tsx`
+- Table of all packages (4hr-40km to 12hr-120km)
+- Edit prices for all 3 vehicle types in each row
+- Add custom packages
+- Sort order control
+
+---
+
+## Phase 3: Code Changes
+
+### File: `src/hooks/usePricingEngine.tsx`
 
 **Changes:**
-- Reduce height from `h-[400px]` to `h-[200px]` on mobile, `h-[250px]` on desktop
-- Make map more compact for route visualization
-- Keep zoom level sufficient to show route
+1. Add new state for database-loaded pricing:
+   - `airportSlabs`
+   - `outstationPricing`
+   - `localPackages`
+
+2. Modify `fetchPricingData()` to load all 3 new tables
+
+3. Update calculation functions to use database values with fallback to current hardcoded values for backwards compatibility
+
+### File: `src/pages/AdminSettings.tsx`
+
+**Changes:**
+1. Import new manager components
+2. Add them to the Pricing tab
 
 ---
 
-### 3. Quick Links Button Styling (Hero.tsx lines 249-275)
+## Phase 4: Migration Data
 
-**Issue:** "One Way Cab" and "View Tariff" buttons have inconsistent styling
+Pre-populate the new tables with current hardcoded values:
 
-**Fix:**
-- All four buttons should have consistent pill styling with visible background
-- Add icons to all buttons for visual consistency:
-  - Airport Transfers: Plane icon (exists)
-  - One Way Cab: ArrowRight icon (add)
-  - Popular Routes: MapPin icon (add)
-  - View Tariff: DollarSign/IndianRupee icon (add)
-- Use same hover effect for all: `hover:scale-105` transition
-
----
-
-### 4. QuotationModal Enhancement (QuotationModal.tsx)
-
-**A. Remove Base Rate/Pricing Info:**
-- Remove "Base Rate ₹XX/km" section (lines 386-389)
-- Remove detailed tariff summaries (Airport Transfer Rates, Outstation Rates) from getTariffSummary() - lines 272-325
-- Show ONLY the total quoted price
-
-**B. Compact Vehicle Cards:**
-- Reduce vehicle image size from `h-48` to `h-24` (much smaller)
-- Show seating capacity prominently: "4 Seats", "7 Seats", "12 Seats"
-- Add boot space in liters:
-  - Sedan (Swift Dzire): 378L boot space
-  - SUV (Innova): 300L boot space  
-  - Maxi Cab (Tempo Traveller): 500L boot space
-
-**C. Add Back Button Navigation:**
-- Add Back button in QuotationModal to return to booking form
-- Implement step-based navigation with proper state preservation
-- Booking data preserved when navigating back
-
----
-
-### 5. Multi-Step Booking Flow with Back Navigation
-
-**New State Management:**
-```typescript
-const [bookingStep, setBookingStep] = useState<'form' | 'quotation' | 'details' | 'confirmation'>('form');
-```
-
-**Flow:**
-1. **Step 1 (Form)**: Initial booking form → Click "Get Quotation"
-2. **Step 2 (Quotation)**: Vehicle selection → Back returns to Step 1 (form preserved)
-3. **Step 3 (Details)**: BookingForm → Back returns to Step 2 (selection preserved)
-4. **Step 4 (Confirmation)**: Success confirmation
-
-**All form data preserved when navigating back.**
-
----
-
-### 6. Note with Running Border Animation (Hero.tsx & index.css)
-
-**Add animated border around the note:**
+### Airport Transfer Slabs
 ```text
-"Note: Airport Parking/Toll Plaza fee if any will be charged extra"
+Sedan: 0-10km=₹600, 10-15km=₹700, 15-20km=₹800, ... up to 120km=₹2220
+SUV: 0-10km=₹900, 10-15km=₹1000, 15-20km=₹1200, ... up to 120km=₹4850
+Maxi Cab: 0-35km=₹3500, 35-40km=₹4000, ... up to 120km=₹7700
 ```
 
-**Implementation:**
-- Create CSS animation for gradient border
-- Use brand colors (blue-red gradient)
-- Running/marching ants animation effect
+### Outstation Pricing
+```text
+One-Way Sedan: Base 130km=₹2220, Extra @₹14/km, Bata=₹400
+One-Way SUV: Base 130km=₹3100, Extra @₹20/km, Bata=₹500
+One-Way Maxi: Base 250km=₹7000, Extra @₹24/km, Bata=₹1000
 
-**CSS Addition (index.css):**
-```css
-@keyframes border-run {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 100% 50%; }
-}
+Round-Trip Sedan: Base 250km/day=₹3650, Extra @₹13/km, Bata=₹400/day
+Round-Trip SUV: Base 250km/day=₹4850, Extra @₹17/km, Bata=₹600/day
+Round-Trip Maxi: Base 250km/day=₹7000, Extra @₹24/km, Bata=₹1000/day
+```
 
-.running-border {
-  background: linear-gradient(90deg, 
-    hsl(var(--primary)), 
-    hsl(var(--secondary)), 
-    hsl(var(--primary))
-  );
-  background-size: 200% 100%;
-  animation: border-run 2s linear infinite;
-  padding: 2px;
-  border-radius: 0.5rem;
-}
+### Local Packages
+```text
+4hr-40km: Sedan=₹1300, SUV=₹2000, Maxi=₹3500
+5hr-50km: Sedan=₹1550, SUV=₹2700, Maxi=₹3500
+... through 12hr-120km: Sedan=₹3300, SUV=₹4700, Maxi=₹7000
 ```
 
 ---
 
-## Files to Modify
+## Phase 5: Date Picker Verification
 
-| File | Changes |
-|------|---------|
-| `src/components/Hero.tsx` | Layout optimization, add Flight No. field, rental package dropdown, remove pre-quotation fare display, add running border note, fix quick link buttons, add section borders |
-| `src/components/RouteMap.tsx` | Reduce map height for mobile |
-| `src/components/booking/QuotationModal.tsx` | Remove base rates, add back button, compact vehicle cards with seating/boot info |
-| `src/index.css` | Add running border animation |
+The date picker implementation in Hero.tsx appears correct:
+- Uses `new Date(pickupDate + 'T00:00:00')` to avoid timezone offset issues
+- Formats output as `YYYY-MM-DD` correctly
+- Browser testing confirmed it works
 
----
-
-## Detailed Implementation
-
-### Hero.tsx Changes
-
-**1. Add new state for Flight Number and Rental Package:**
-```typescript
-const [flightNumber, setFlightNumber] = useState("");
-const [rentalPackage, setRentalPackage] = useState("");
-```
-
-**2. Rental Package Options:**
-```typescript
-const RENTAL_PACKAGES = [
-  { value: "4hr-40km", label: "4 Hours 40KM", hours: 4, km: 40 },
-  { value: "5hr-50km", label: "5 Hours 50KM", hours: 5, km: 50 },
-  { value: "6hr-60km", label: "6 Hours 60KM", hours: 6, km: 60 },
-  { value: "7hr-70km", label: "7 Hours 70KM", hours: 7, km: 70 },
-  { value: "8hr-80km", label: "8 Hours 80KM", hours: 8, km: 80 },
-  { value: "9hr-90km", label: "9 Hours 90KM", hours: 9, km: 90 },
-  { value: "10hr-100km", label: "10 Hours 100KM", hours: 10, km: 100 },
-  { value: "11hr-110km", label: "11 Hours 110KM", hours: 11, km: 110 },
-  { value: "12hr-120km", label: "12 Hours 120KM", hours: 12, km: 120 },
-];
-```
-
-**3. Quick Links - Uniform Button Styling:**
-```jsx
-<nav className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-6">
-  {[
-    { to: "/airport-transfers", label: "Airport Transfers", icon: Plane },
-    { to: "/one-way-cab-chennai", label: "One Way Cab", icon: ArrowRight },
-    { to: "/routes", label: "Popular Routes", icon: MapPin },
-    { to: "/tariff", label: "View Tariff", icon: IndianRupee },
-  ].map((link) => (
-    <Link 
-      key={link.to}
-      to={link.to} 
-      className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 bg-primary/10 hover:bg-primary/20 text-primary rounded-full text-xs sm:text-sm font-medium transition-all hover:scale-105 border border-primary/20"
-    >
-      <link.icon className="h-4 w-4" />
-      {link.label}
-    </Link>
-  ))}
-</nav>
-```
-
-**4. Section Border on Selection:**
-- Add conditional `border-2 border-primary/50` class when section has data
-
-### RouteMap.tsx Changes
-
-```jsx
-// Change from h-[400px] to responsive
-<Card className="w-full h-[200px] md:h-[250px] overflow-hidden relative">
-```
-
-### QuotationModal.tsx Changes
-
-**1. Vehicle Card Structure:**
-```jsx
-<Card className="p-4 flex flex-col">
-  {/* Compact image */}
-  <img src={...} className="w-full h-24 object-cover rounded-lg mb-3" />
-  
-  {/* Vehicle name + capacity */}
-  <h3 className="font-bold text-lg">{vehicle.name}</h3>
-  <div className="flex items-center gap-4 text-sm text-muted-foreground mb-2">
-    <span className="flex items-center gap-1">
-      <Users className="h-4 w-4" />
-      {vehicle.pax} Seats
-    </span>
-    <span className="flex items-center gap-1">
-      <Luggage className="h-4 w-4" />
-      {getBootSpace(vehicle.vehicle_type)}
-    </span>
-  </div>
-  
-  {/* Price only - no base rate */}
-  <div className="text-2xl font-bold text-primary mb-3">
-    ₹{Math.round(quotedPrice).toLocaleString()}
-  </div>
-  
-  <Button onClick={() => onSelectVehicle(vehicle, quotedPrice)}>
-    Select
-  </Button>
-</Card>
-```
-
-**2. Boot Space Helper:**
-```typescript
-const getBootSpace = (vehicleType: string) => {
-  switch (vehicleType) {
-    case 'sedan': return '378L Boot';
-    case 'suv': return '300L Boot';
-    case 'maxi_cab': return '500L Boot';
-    default: return '';
-  }
-};
-```
-
-**3. Remove getTariffSummary() content and Base Rate section**
-
-**4. Add Back Button:**
-```jsx
-<DialogHeader>
-  <div className="flex items-center gap-2">
-    <Button variant="ghost" size="sm" onClick={onClose}>
-      <ArrowLeft className="h-4 w-4 mr-1" /> Back
-    </Button>
-    <DialogTitle>Select Your Vehicle</DialogTitle>
-  </div>
-</DialogHeader>
-```
+**No changes needed** - the date picker is functioning correctly.
 
 ---
 
-## Visual Preview
+## Summary of Files to Create/Modify
 
-### Quick Links (After)
-```
-[ ✈️ Airport Transfers ] [ → One Way Cab ] [ 📍 Popular Routes ] [ ₹ View Tariff ]
-     ↑ All have same consistent styling with icons and hover effects
-```
-
-### Vehicle Cards (After)
-```
-┌─────────────────────────────────┐
-│ [  Compact Vehicle Image  ]    │
-├─────────────────────────────────┤
-│ Maruti Swift Dzire              │
-│ 👥 4 Seats   🧳 378L Boot       │
-│                                 │
-│ ₹2,220                          │
-│ [ Select ]                      │
-└─────────────────────────────────┘
-```
-
-### Running Border Note (After)
-```
-╔══════════════════════════════════════════════╗
-║ 📌 Note: Airport Parking/Toll Plaza fee if  ║
-║    any will be charged extra                 ║
-╚══════════════════════════════════════════════╝
-        ↑ Animated gradient border (blue → red → blue)
-```
+| File | Action | Description |
+|------|--------|-------------|
+| Database Migration | Create | 3 new tables with RLS |
+| `src/components/admin/pricing/AirportTransferSlabsManager.tsx` | Create | Manage airport slabs |
+| `src/components/admin/pricing/OutstationPricingManager.tsx` | Create | Manage outstation rates |
+| `src/components/admin/pricing/LocalPackagePricingManager.tsx` | Create | Manage local packages |
+| `src/hooks/usePricingEngine.tsx` | Modify | Load from database |
+| `src/pages/AdminSettings.tsx` | Modify | Add new components |
 
 ---
 
-## Summary
+## Technical Notes
 
-| Feature | Status |
-|---------|--------|
-| Mobile layout optimization | Compact padding, tighter grids |
-| Google Map size reduction | `h-[200px]` mobile, `h-[250px]` desktop |
-| Remove pre-quotation fare/distance | Hidden until Get Quotation clicked |
-| Flight No. field for Airport Transfer | New conditional field |
-| Local Rental package dropdown | 4hr-40km to 12hr-120km options |
-| Uniform quick link buttons | All 4 buttons with icons, same style |
-| Section borders on selection | Visual highlight when filled |
-| Remove Base Rate/pricing from vehicle cards | Clean display only total |
-| Compact vehicle images + seating info | h-24 image, seats & boot space |
-| Back button navigation | Preserve form data through flow |
-| Running border note animation | Brand gradient animated border |
+- All new tables will have public SELECT access for pricing calculations
+- Admin-only INSERT/UPDATE/DELETE via RLS policies using `has_role()` function
+- Fallback to hardcoded values if database returns empty (backward compatibility)
+- TypeScript types will be auto-generated in `types.ts` after migration
