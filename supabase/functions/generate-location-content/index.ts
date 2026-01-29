@@ -462,25 +462,62 @@ Return ONLY the JSON object, no markdown code blocks, no other text.`;
     if (!response.ok) {
       const errorText = await response.text();
       console.error('Gemini API error:', response.status, errorText);
-      
-      if (response.status === 429) {
-        return new Response(JSON.stringify({ 
-          success: false, 
-          error: 'Rate limit exceeded. Please try again in a few moments.',
-          retryAfter: 60 
-        }), {
-          status: 429,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+
+      // Try to extract retry delay from Gemini error payload
+      let retryAfter = 60;
+      let errorType: 'rate_limit' | 'quota_exhausted' | 'unknown' = 'unknown';
+
+      try {
+        const parsed = JSON.parse(errorText);
+        const details = parsed?.error?.details;
+        const retryDelayRaw: string | undefined = details?.find((d: any) => d?.['@type']?.includes('RetryInfo'))?.retryDelay;
+        if (typeof retryDelayRaw === 'string') {
+          const m = retryDelayRaw.match(/(\d+)/);
+          if (m) retryAfter = Math.max(1, Number(m[1]));
+        }
+
+        const quotaFailure = details?.find((d: any) => d?.['@type']?.includes('QuotaFailure'));
+        const violations = quotaFailure?.violations ?? [];
+        const quotaIdJoined = violations.map((v: any) => String(v?.quotaId ?? '')).join(' ');
+        if (quotaIdJoined.includes('PerDay')) {
+          errorType = 'quota_exhausted';
+        } else if (response.status === 429 || parsed?.error?.status === 'RESOURCE_EXHAUSTED') {
+          errorType = 'rate_limit';
+        }
+      } catch {
+        // ignore JSON parse issues
       }
-      
-      return new Response(JSON.stringify({ 
-        success: false, 
-        error: `Gemini API error: ${response.status}` 
-      }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+
+      // Important: return 200 so supabase.functions.invoke doesn't throw (prevents blank screen)
+      if (response.status === 429) {
+        return new Response(
+          JSON.stringify({
+            success: false,
+            error:
+              errorType === 'quota_exhausted'
+                ? 'Gemini daily quota exhausted. Please try again tomorrow.'
+                : 'Rate limit exceeded. Please try again in a few moments.',
+            errorType,
+            retryAfter,
+          }),
+          {
+            status: 200,
+            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          }
+        );
+      }
+
+      return new Response(
+        JSON.stringify({
+          success: false,
+          error: `Gemini API error: ${response.status}`,
+          errorType,
+        }),
+        {
+          status: 500,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        }
+      );
     }
 
     const aiResponse = await response.json();
