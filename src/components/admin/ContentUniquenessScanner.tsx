@@ -79,6 +79,12 @@ interface ContentStats {
   uniqueQuestions: number;
   duplicateQuestions: number;
   uniquenessScore: number;
+  // Word count metrics
+  totalLocations: number;
+  locationsWithContent: number;
+  avgWordCount: number;
+  lowWordCountPages: number;
+  wordCountScore: number;
 }
 
 interface EditFAQData {
@@ -88,6 +94,17 @@ interface EditFAQData {
   locationName: string;
   locationId: string;
 }
+
+interface LocationWordCount {
+  id: string;
+  name: string;
+  slug: string;
+  wordCount: number;
+  hasUniqueIntro: boolean;
+  faqCount: number;
+}
+
+const MINIMUM_WORD_COUNT = 700;
 
 const ContentUniquenessScanner = () => {
   const [loading, setLoading] = useState(false);
@@ -100,11 +117,13 @@ const ContentUniquenessScanner = () => {
   const [editDialogOpen, setEditDialogOpen] = useState(false);
   const [editingFAQ, setEditingFAQ] = useState<EditFAQData | null>(null);
   const [saving, setSaving] = useState(false);
+  const [lowWordCountLocations, setLowWordCountLocations] = useState<LocationWordCount[]>([]);
 
   const scanContent = async () => {
     setLoading(true);
     
     try {
+      // Fetch FAQs with location data
       const { data: faqs, error } = await supabase
         .from('tn_location_faqs')
         .select(`
@@ -118,6 +137,64 @@ const ContentUniquenessScanner = () => {
 
       if (error) throw error;
 
+      // Fetch locations with word counts
+      const { data: locations, error: locError } = await supabase
+        .from('tn_locations')
+        .select('id, district, taluk, city_town, slug, content_word_count, hero_description')
+        .eq('is_active', true);
+
+      if (locError) throw locError;
+
+      // Calculate word count metrics
+      const totalLocations = locations?.length || 0;
+      const locationsWithContent = locations?.filter(l => (l.content_word_count || 0) > 0).length || 0;
+      const totalWords = locations?.reduce((sum, l) => sum + (l.content_word_count || 0), 0) || 0;
+      const avgWordCount = totalLocations > 0 ? Math.round(totalWords / totalLocations) : 0;
+      
+      // Count FAQs per location
+      const faqCountMap = new Map<string, number>();
+      faqs?.forEach((faq: any) => {
+        const count = faqCountMap.get(faq.location_id) || 0;
+        faqCountMap.set(faq.location_id, count + 1);
+      });
+
+      // Check for unique intros (hero_description should be unique per location)
+      const introSet = new Set<string>();
+      const duplicateIntros = new Set<string>();
+      locations?.forEach(l => {
+        if (l.hero_description) {
+          const introKey = l.hero_description.substring(0, 100).toLowerCase();
+          if (introSet.has(introKey)) {
+            duplicateIntros.add(introKey);
+          }
+          introSet.add(introKey);
+        }
+      });
+
+      // Find locations with low word count
+      const lowWordCountList: LocationWordCount[] = (locations || [])
+        .filter(l => (l.content_word_count || 0) < MINIMUM_WORD_COUNT)
+        .map(l => {
+          const heroIntro = l.hero_description?.substring(0, 100).toLowerCase() || '';
+          return {
+            id: l.id,
+            name: l.city_town || l.taluk || l.district,
+            slug: l.slug,
+            wordCount: l.content_word_count || 0,
+            hasUniqueIntro: !duplicateIntros.has(heroIntro),
+            faqCount: faqCountMap.get(l.id) || 0
+          };
+        })
+        .sort((a, b) => a.wordCount - b.wordCount);
+
+      setLowWordCountLocations(lowWordCountList);
+
+      const lowWordCountPages = lowWordCountList.length;
+      const wordCountScore = totalLocations > 0 
+        ? Math.round(((totalLocations - lowWordCountPages) / totalLocations) * 100) 
+        : 100;
+
+      // Process FAQ duplicates
       const answerMap = new Map<string, { count: number; locations: string[]; ids: string[] }>();
       const questionMap = new Map<string, { count: number; locations: string[]; ids: string[]; locationIds: string[] }>();
 
@@ -176,9 +253,12 @@ const ContentUniquenessScanner = () => {
       const duplicateAnswersCount = duplicateAnswersList.reduce((sum, d) => sum + d.count - 1, 0);
       const uniqueQuestions = questionMap.size;
       const duplicateQuestionsCount = duplicateQuestionsList.reduce((sum, d) => sum + d.count - 1, 0);
-      const uniquenessScore = totalFAQs > 0 
+      
+      // Combined uniqueness score including word count
+      const faqUniquenessScore = totalFAQs > 0 
         ? Math.round(((uniqueAnswers / totalFAQs) * 100 + (uniqueQuestions / totalFAQs) * 100) / 2)
         : 100;
+      const uniquenessScore = Math.round((faqUniquenessScore * 0.6) + (wordCountScore * 0.4));
 
       setStats({
         totalFAQs,
@@ -186,7 +266,13 @@ const ContentUniquenessScanner = () => {
         duplicateAnswers: duplicateAnswersCount,
         uniqueQuestions,
         duplicateQuestions: duplicateQuestionsCount,
-        uniquenessScore
+        uniquenessScore,
+        // Word count metrics
+        totalLocations,
+        locationsWithContent,
+        avgWordCount,
+        lowWordCountPages,
+        wordCountScore
       });
 
     } catch (error) {
@@ -544,7 +630,8 @@ const ContentUniquenessScanner = () => {
                 />
               </div>
               
-              <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+              {/* FAQ Stats */}
+              <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-4">
                 <div className="p-3 rounded-lg bg-primary/5 border border-primary/20 text-center">
                   <p className="text-2xl font-bold text-primary">{stats.totalFAQs}</p>
                   <p className="text-xs text-muted-foreground">Total FAQs</p>
@@ -582,10 +669,144 @@ const ContentUniquenessScanner = () => {
                   <p className="text-xs text-muted-foreground">Duplicate Questions</p>
                 </div>
               </div>
+
+              {/* Word Count Stats */}
+              <div className="border-t pt-4 mt-4">
+                <h4 className="text-sm font-medium mb-3 flex items-center gap-2">
+                  <FileText className="h-4 w-4" />
+                  Word Count Analysis (Min: {MINIMUM_WORD_COUNT} words)
+                </h4>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                  <div className="p-3 rounded-lg bg-primary/5 border border-primary/20 text-center">
+                    <p className="text-2xl font-bold text-primary">{stats.totalLocations}</p>
+                    <p className="text-xs text-muted-foreground">Total Locations</p>
+                  </div>
+                  <div className="p-3 rounded-lg bg-blue-500/10 border border-blue-500/30 text-center">
+                    <p className="text-2xl font-bold text-blue-600">{stats.avgWordCount}</p>
+                    <p className="text-xs text-muted-foreground">Avg Word Count</p>
+                  </div>
+                  <div className={`p-3 rounded-lg text-center ${
+                    stats.lowWordCountPages > 0 
+                      ? 'bg-amber-500/10 border border-amber-500/30' 
+                      : 'bg-emerald-500/10 border border-emerald-500/30'
+                  }`}>
+                    <p className={`text-2xl font-bold ${
+                      stats.lowWordCountPages > 0 ? 'text-amber-600' : 'text-emerald-600'
+                    }`}>
+                      {stats.lowWordCountPages}
+                    </p>
+                    <p className="text-xs text-muted-foreground">Below {MINIMUM_WORD_COUNT} Words</p>
+                  </div>
+                  <div className={`p-3 rounded-lg text-center ${
+                    stats.wordCountScore >= 80 
+                      ? 'bg-emerald-500/10 border border-emerald-500/30' 
+                      : stats.wordCountScore >= 50
+                        ? 'bg-amber-500/10 border border-amber-500/30'
+                        : 'bg-red-500/10 border border-red-500/30'
+                  }`}>
+                    <p className={`text-2xl font-bold ${
+                      stats.wordCountScore >= 80 ? 'text-emerald-600' : 
+                      stats.wordCountScore >= 50 ? 'text-amber-600' : 'text-red-600'
+                    }`}>
+                      {stats.wordCountScore}%
+                    </p>
+                    <p className="text-xs text-muted-foreground">Word Count Score</p>
+                  </div>
+                </div>
+              </div>
             </>
           )}
         </CardContent>
       </Card>
+
+      {/* Low Word Count Pages Section */}
+      {lowWordCountLocations.length > 0 && (
+        <Collapsible 
+          open={expandedSection === 'wordcount'} 
+          onOpenChange={() => setExpandedSection(expandedSection === 'wordcount' ? null : 'wordcount')}
+        >
+          <Card>
+            <CollapsibleTrigger asChild>
+              <CardHeader className="cursor-pointer hover:bg-muted/50 transition-colors pb-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <FileText className="h-5 w-5 text-amber-500" />
+                    <CardTitle className="text-lg">
+                      Low Word Count Pages ({lowWordCountLocations.length})
+                    </CardTitle>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Badge variant="outline" className="bg-amber-500/10 text-amber-600 border-amber-500/30">
+                      Below {MINIMUM_WORD_COUNT} words
+                    </Badge>
+                    {expandedSection === 'wordcount' ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                  </div>
+                </div>
+              </CardHeader>
+            </CollapsibleTrigger>
+            <CollapsibleContent>
+              <CardContent className="pt-0 max-h-96 overflow-y-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Location</TableHead>
+                      <TableHead className="w-24 text-right">Words</TableHead>
+                      <TableHead className="w-24 text-right">FAQs</TableHead>
+                      <TableHead className="w-28">Unique Intro</TableHead>
+                      <TableHead className="w-20">Status</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {lowWordCountLocations.slice(0, 30).map((loc) => (
+                      <TableRow key={loc.id}>
+                        <TableCell className="font-medium">
+                          <a 
+                            href={`/tamil-nadu/${loc.slug}`} 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            className="text-primary hover:underline"
+                          >
+                            {loc.name}
+                          </a>
+                        </TableCell>
+                        <TableCell className="text-right">
+                          <span className={loc.wordCount < 400 ? 'text-red-600 font-medium' : 'text-amber-600'}>
+                            {loc.wordCount}
+                          </span>
+                        </TableCell>
+                        <TableCell className="text-right">{loc.faqCount}</TableCell>
+                        <TableCell>
+                          {loc.hasUniqueIntro ? (
+                            <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600 border-emerald-500/30">
+                              <CheckCircle2 className="h-3 w-3 mr-1" />
+                              Yes
+                            </Badge>
+                          ) : (
+                            <Badge variant="outline" className="bg-red-500/10 text-red-600 border-red-500/30">
+                              <XCircle className="h-3 w-3 mr-1" />
+                              Duplicate
+                            </Badge>
+                          )}
+                        </TableCell>
+                        <TableCell>
+                          <Badge variant={loc.wordCount < 400 ? 'destructive' : 'secondary'}>
+                            {loc.wordCount < 400 ? 'Critical' : 'Low'}
+                          </Badge>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+                {lowWordCountLocations.length > 30 && (
+                  <p className="text-xs text-muted-foreground text-center py-2">
+                    Showing 30 of {lowWordCountLocations.length} pages with low word count
+                  </p>
+                )}
+              </CardContent>
+            </CollapsibleContent>
+          </Card>
+        </Collapsible>
+      )}
 
       {/* Duplicate Answers Section */}
       {duplicateAnswers.length > 0 && (

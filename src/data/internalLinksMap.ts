@@ -13,6 +13,11 @@ export const internalLinksMap = {
     vellore: '/routes/chennai-to-vellore',
     kanchipuram: '/routes/chennai-to-kanchipuram',
     mahabalipuram: '/routes/chennai-to-mahabalipuram',
+    ooty: '/routes/chennai-to-ooty',
+    kodaikanal: '/routes/chennai-to-kodaikanal',
+    rameshwaram: '/routes/chennai-to-rameshwaram',
+    thanjavur: '/routes/chennai-to-thanjavur',
+    kumbakonam: '/routes/chennai-to-kumbakonam',
   },
   services: {
     airport: '/services/airport-transfers',
@@ -27,12 +32,116 @@ export const internalLinksMap = {
     about: '/about',
     faq: '/faq',
     booking: '/#booking',
+    tamilNadu: '/tamil-nadu',
+    locations: '/locations',
   },
   cta: {
     booking: '/?service=outstation#booking',
     whatsapp: 'https://wa.me/918428297982',
     call: 'tel:+918428297982',
   }
+};
+
+// District hub pages for internal linking
+export const districtHubs: Record<string, string> = {
+  chennai: '/tamil-nadu/chennai',
+  kanchipuram: '/tamil-nadu/kanchipuram',
+  thiruvallur: '/tamil-nadu/thiruvallur',
+  chengalpattu: '/tamil-nadu/chengalpattu',
+  vellore: '/tamil-nadu/vellore',
+  tiruvannamalai: '/tamil-nadu/tiruvannamalai',
+  villupuram: '/tamil-nadu/villupuram',
+  cuddalore: '/tamil-nadu/cuddalore',
+  salem: '/tamil-nadu/salem',
+  namakkal: '/tamil-nadu/namakkal',
+  erode: '/tamil-nadu/erode',
+  tiruppur: '/tamil-nadu/tiruppur',
+  coimbatore: '/tamil-nadu/coimbatore',
+  nilgiris: '/tamil-nadu/nilgiris',
+  dindigul: '/tamil-nadu/dindigul',
+  madurai: '/tamil-nadu/madurai',
+  theni: '/tamil-nadu/theni',
+  virudhunagar: '/tamil-nadu/virudhunagar',
+  ramanathapuram: '/tamil-nadu/ramanathapuram',
+  sivaganga: '/tamil-nadu/sivaganga',
+  thanjavur: '/tamil-nadu/thanjavur',
+  tiruvarur: '/tamil-nadu/tiruvarur',
+  nagapattinam: '/tamil-nadu/nagapattinam',
+  karaikal: '/tamil-nadu/karaikal',
+  pudukkottai: '/tamil-nadu/pudukkottai',
+  tiruchirappalli: '/tamil-nadu/tiruchirappalli',
+  ariyalur: '/tamil-nadu/ariyalur',
+  perambalur: '/tamil-nadu/perambalur',
+  krishnagiri: '/tamil-nadu/krishnagiri',
+  dharmapuri: '/tamil-nadu/dharmapuri',
+  tirunelveli: '/tamil-nadu/tirunelveli',
+  thoothukudi: '/tamil-nadu/thoothukudi',
+  kanyakumari: '/tamil-nadu/kanyakumari',
+  tenkasi: '/tamil-nadu/tenkasi',
+  kallakurichi: '/tamil-nadu/kallakurichi',
+  ranipet: '/tamil-nadu/ranipet',
+  tirupattur: '/tamil-nadu/tirupattur',
+  mayiladuthurai: '/tamil-nadu/mayiladuthurai',
+};
+
+// Nearby districts mapping for internal linking
+export const nearbyDistrictsMap: Record<string, string[]> = {
+  chennai: ['kanchipuram', 'chengalpattu', 'thiruvallur'],
+  kanchipuram: ['chennai', 'chengalpattu', 'vellore', 'thiruvallur'],
+  chengalpattu: ['chennai', 'kanchipuram', 'villupuram', 'cuddalore'],
+  thiruvallur: ['chennai', 'kanchipuram', 'vellore', 'ranipet'],
+  vellore: ['thiruvallur', 'kanchipuram', 'tiruvannamalai', 'ranipet', 'tirupattur'],
+  tiruvannamalai: ['vellore', 'villupuram', 'krishnagiri', 'kallakurichi'],
+  villupuram: ['chengalpattu', 'tiruvannamalai', 'cuddalore', 'kallakurichi'],
+  cuddalore: ['villupuram', 'nagapattinam', 'ariyalur', 'mayiladuthurai'],
+  salem: ['namakkal', 'erode', 'dharmapuri', 'krishnagiri', 'tiruvannamalai'],
+  namakkal: ['salem', 'erode', 'tiruchirappalli', 'karur'],
+  erode: ['salem', 'namakkal', 'tiruppur', 'coimbatore'],
+  tiruppur: ['erode', 'coimbatore', 'dindigul', 'karur'],
+  coimbatore: ['erode', 'tiruppur', 'nilgiris', 'dindigul'],
+  nilgiris: ['coimbatore'],
+  dindigul: ['coimbatore', 'tiruppur', 'madurai', 'theni'],
+  madurai: ['dindigul', 'theni', 'virudhunagar', 'sivaganga', 'ramanathapuram'],
+  theni: ['dindigul', 'madurai', 'virudhunagar'],
+  virudhunagar: ['madurai', 'theni', 'thoothukudi', 'ramanathapuram', 'sivaganga'],
+  ramanathapuram: ['madurai', 'sivaganga', 'virudhunagar'],
+  sivaganga: ['madurai', 'ramanathapuram', 'pudukkottai'],
+  thanjavur: ['tiruchirappalli', 'pudukkottai', 'tiruvarur', 'nagapattinam'],
+  tiruvarur: ['thanjavur', 'nagapattinam', 'mayiladuthurai'],
+  nagapattinam: ['thanjavur', 'tiruvarur', 'cuddalore', 'mayiladuthurai'],
+  pudukkottai: ['thanjavur', 'sivaganga', 'tiruchirappalli'],
+  tiruchirappalli: ['thanjavur', 'pudukkottai', 'ariyalur', 'perambalur', 'namakkal'],
+  ariyalur: ['tiruchirappalli', 'cuddalore', 'perambalur'],
+  perambalur: ['tiruchirappalli', 'ariyalur', 'salem'],
+  krishnagiri: ['salem', 'dharmapuri', 'tiruvannamalai', 'vellore'],
+  dharmapuri: ['salem', 'krishnagiri'],
+  tirunelveli: ['thoothukudi', 'kanyakumari', 'tenkasi'],
+  thoothukudi: ['tirunelveli', 'virudhunagar', 'ramanathapuram'],
+  kanyakumari: ['tirunelveli', 'tenkasi'],
+  tenkasi: ['tirunelveli', 'kanyakumari', 'virudhunagar'],
+  kallakurichi: ['villupuram', 'tiruvannamalai', 'salem'],
+  ranipet: ['vellore', 'thiruvallur', 'tirupattur'],
+  tirupattur: ['vellore', 'ranipet', 'krishnagiri'],
+  mayiladuthurai: ['cuddalore', 'nagapattinam', 'tiruvarur'],
+};
+
+// Route to location mapping (which routes serve which districts)
+export const routeToLocationsMap: Record<string, string[]> = {
+  bangalore: ['vellore', 'ranipet', 'krishnagiri', 'dharmapuri'],
+  tirupati: ['thiruvallur', 'ranipet', 'vellore'],
+  pondicherry: ['chengalpattu', 'villupuram', 'cuddalore'],
+  madurai: ['madurai', 'dindigul', 'sivaganga', 'theni'],
+  coimbatore: ['coimbatore', 'erode', 'tiruppur', 'nilgiris'],
+  trichy: ['tiruchirappalli', 'ariyalur', 'perambalur', 'pudukkottai'],
+  salem: ['salem', 'namakkal', 'dharmapuri', 'krishnagiri'],
+  vellore: ['vellore', 'ranipet', 'tirupattur', 'tiruvannamalai'],
+  kanchipuram: ['kanchipuram', 'chengalpattu'],
+  mahabalipuram: ['chengalpattu', 'kanchipuram'],
+  ooty: ['nilgiris', 'coimbatore'],
+  kodaikanal: ['dindigul', 'theni', 'madurai'],
+  rameshwaram: ['ramanathapuram', 'sivaganga', 'madurai'],
+  thanjavur: ['thanjavur', 'tiruvarur', 'nagapattinam'],
+  kumbakonam: ['thanjavur', 'tiruvarur', 'mayiladuthurai'],
 };
 
 // Top SEMRUSH-validated keywords for outstation cab industry
@@ -90,10 +199,42 @@ export const getLocationKeywords = (locationName: string): string[] => {
   ];
 };
 
+// Get nearby district links for a given district
+export const getNearbyDistrictLinks = (district: string): { text: string; url: string }[] => {
+  const districtLower = district.toLowerCase().replace(/\s+/g, '-');
+  const nearby = nearbyDistrictsMap[districtLower] || [];
+  
+  return nearby
+    .filter(d => districtHubs[d])
+    .map(d => ({
+      text: `Chennai to ${d.charAt(0).toUpperCase() + d.slice(1)} Cab`,
+      url: districtHubs[d]
+    }));
+};
+
+// Get route links that serve a specific district
+export const getRoutesForDistrict = (district: string): { text: string; url: string }[] => {
+  const districtLower = district.toLowerCase().replace(/\s+/g, '-');
+  const routes: { text: string; url: string }[] = [];
+  
+  for (const [routeKey, districts] of Object.entries(routeToLocationsMap)) {
+    if (districts.includes(districtLower) && internalLinksMap.routes[routeKey as keyof typeof internalLinksMap.routes]) {
+      const routeName = routeKey.charAt(0).toUpperCase() + routeKey.slice(1);
+      routes.push({
+        text: `Chennai to ${routeName} Route`,
+        url: internalLinksMap.routes[routeKey as keyof typeof internalLinksMap.routes]
+      });
+    }
+  }
+  
+  return routes;
+};
+
 // Get relevant internal links based on location
 export const getRelevantInternalLinks = (
   district: string, 
-  includeRoutes = true
+  includeRoutes = true,
+  includeNearbyDistricts = true
 ): { text: string; url: string }[] => {
   const links: { text: string; url: string }[] = [
     { text: 'Book Outstation Cab', url: internalLinksMap.cta.booking },
@@ -101,10 +242,14 @@ export const getRelevantInternalLinks = (
     { text: 'Airport Transfers', url: internalLinksMap.services.airport },
   ];
   
-  // Add route links for nearby destinations
+  // Add route links for this district
   if (includeRoutes) {
+    const routeLinks = getRoutesForDistrict(district);
+    links.push(...routeLinks.slice(0, 3));
+    
+    // Add general route links for major destinations
     const districtLower = district.toLowerCase();
-    if (districtLower.includes('chennai') || districtLower.includes('kancheepuram')) {
+    if (districtLower.includes('chennai') || districtLower.includes('kancheepuram') || districtLower.includes('kanchipuram')) {
       links.push({ text: 'Chennai to Bangalore', url: internalLinksMap.routes.bangalore });
       links.push({ text: 'Chennai to Pondicherry', url: internalLinksMap.routes.pondicherry });
     }
@@ -113,7 +258,19 @@ export const getRelevantInternalLinks = (
     }
   }
   
-  return links;
+  // Add nearby district links
+  if (includeNearbyDistricts) {
+    const nearbyLinks = getNearbyDistrictLinks(district);
+    links.push(...nearbyLinks.slice(0, 3));
+  }
+  
+  // Remove duplicates
+  const seen = new Set<string>();
+  return links.filter(link => {
+    if (seen.has(link.url)) return false;
+    seen.add(link.url);
+    return true;
+  });
 };
 
 // Validate internal link exists
@@ -123,7 +280,41 @@ export const validateInternalLink = (url: string): boolean => {
     ...Object.values(internalLinksMap.services),
     ...Object.values(internalLinksMap.pages),
     ...Object.values(internalLinksMap.cta),
+    ...Object.values(districtHubs),
   ];
   
   return allLinks.includes(url) || url.startsWith('/tamil-nadu/') || url.startsWith('/routes/');
+};
+
+// Get all district hub pages for sitemap
+export const getAllDistrictHubUrls = (): string[] => {
+  return Object.values(districtHubs);
+};
+
+// Get breadcrumb structure for a location
+export const getBreadcrumbsForLocation = (
+  district: string,
+  taluk?: string | null,
+  cityTown?: string | null
+): { name: string; url: string }[] => {
+  const breadcrumbs = [
+    { name: 'Home', url: '/' },
+    { name: 'Tamil Nadu', url: '/tamil-nadu' },
+  ];
+  
+  const districtSlug = district.toLowerCase().replace(/\s+/g, '-');
+  breadcrumbs.push({ name: district, url: `/tamil-nadu/${districtSlug}` });
+  
+  if (taluk) {
+    const talukSlug = taluk.toLowerCase().replace(/\s+/g, '-');
+    if (cityTown) {
+      breadcrumbs.push({ name: taluk, url: `/tamil-nadu/${districtSlug}/${talukSlug}` });
+      const citySlug = cityTown.toLowerCase().replace(/\s+/g, '-');
+      breadcrumbs.push({ name: cityTown, url: `/tamil-nadu/${districtSlug}/${talukSlug}/${citySlug}` });
+    } else {
+      breadcrumbs.push({ name: taluk, url: `/tamil-nadu/${districtSlug}/${talukSlug}` });
+    }
+  }
+  
+  return breadcrumbs;
 };
