@@ -1,6 +1,6 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { CheckCircle2, Copy } from "lucide-react";
+import { CheckCircle2, Copy, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 
 interface ConfirmationModalProps {
@@ -47,110 +47,130 @@ export const ConfirmationModal = ({
     return `${displayHour}:${minutes} ${period}`;
   };
 
+  const whatsappMessage = encodeURIComponent(
+    `Hi! I have a booking with reference ${bookingReference}. Pickup on ${formatDate(bookingDate)} at ${formatTime(bookingTime)}. I need assistance.`
+  );
+
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="max-w-md">
-        <DialogHeader>
-          {/* City Cabs Logo and Branding */}
-          <div className="flex flex-col items-center mb-3">
-            <img 
-              src="/city-cabs-logo-new.webp" 
-              alt="City Cabs Chennai" 
-              width={64}
-              height={64}
-              loading="eager"
-              className="w-16 h-16 object-contain"
-            />
-            <span className="text-[10px] font-semibold text-primary">CITY CABS</span>
+      <DialogContent className="max-w-md p-0 overflow-hidden">
+        {/* Clean Header with Crystal Clear Logo */}
+        <div className="bg-background border-b-4 border-primary pt-6 pb-4 text-center">
+          <img 
+            src="/city-cabs-logo-512.png" 
+            alt="City Cabs Chennai" 
+            width={80}
+            height={80}
+            loading="eager"
+            className="w-20 h-20 object-contain mx-auto"
+          />
+          <p className="text-sm font-bold text-primary mt-2 tracking-wide">CITY CABS CHENNAI</p>
+        </div>
+        
+        <DialogHeader className="px-6 pt-4 pb-2">
+          {/* Success Icon */}
+          <div className="flex justify-center mb-2">
+            <div className="w-14 h-14 rounded-full bg-green-100 flex items-center justify-center">
+              <CheckCircle2 className="h-8 w-8 text-green-600" />
+            </div>
           </div>
-          
-          <div className="flex justify-center mb-1">
-            <CheckCircle2 className="h-10 w-10 text-green-600" />
-          </div>
-          <DialogTitle className="text-xl font-bold text-center bg-gradient-to-r from-[#4285F4] to-[#F5A623] bg-clip-text text-transparent">
+          <DialogTitle className="text-2xl font-bold text-center text-green-600">
             Booking Confirmed!
           </DialogTitle>
         </DialogHeader>
 
-        <div className="space-y-4 py-3">
-          <div className="text-center">
-            <p className="text-xs text-muted-foreground mb-1">Your Booking Reference</p>
+        <div className="space-y-4 px-6 pb-6">
+          {/* PROMINENT Booking Reference Card */}
+          <div className="bg-gradient-to-r from-primary to-primary/80 rounded-xl p-5 text-center shadow-lg">
+            <p className="text-[11px] text-white/80 uppercase tracking-wider mb-1">Your Booking Reference</p>
             <div className="flex items-center justify-center gap-2">
-              <div className="text-xl font-bold text-[#4285F4]">{bookingReference}</div>
+              <span className="text-3xl font-extrabold text-white tracking-widest">{bookingReference}</span>
               <Button
                 variant="ghost"
                 size="icon"
                 onClick={copyToClipboard}
-                className="h-8 w-8"
+                className="h-8 w-8 text-white/80 hover:text-white hover:bg-white/20"
               >
                 <Copy className="h-4 w-4" />
               </Button>
             </div>
-            
-            {/* Quoted Price Display with Vehicle Type */}
-            {quotedPrice && quotedPrice > 0 && (
-              <div className="mt-3 p-3 bg-gradient-to-r from-[#4285F4]/10 to-[#F5A623]/10 rounded-lg border border-primary/20">
-                <p className="text-xs text-muted-foreground">Estimated Fare</p>
-                <p className="text-2xl font-bold text-[#1a365d]">
-                  ₹{quotedPrice.toLocaleString('en-IN')}
-                  {vehicleType && <span className="text-sm font-normal text-muted-foreground ml-2">- {vehicleType}</span>}
-                </p>
-                <p className="text-[10px] text-muted-foreground mt-2 leading-tight">
-                  *Toll, Parking, Interstate Permit, Heavy Luggage, Rooftop Carrier & Waiting Charges are not included in the estimated fare.
-                </p>
-              </div>
-            )}
-            
-            {bookingDate && bookingTime && (
-              <div className="mt-3 text-xs">
-                <p className="text-muted-foreground">Pickup Date & Time</p>
-                <p className="font-semibold text-sm mt-0.5">
-                  {formatDate(bookingDate)} at {formatTime(bookingTime)}
-                </p>
-              </div>
-            )}
+            <p className="text-[10px] text-white/70 mt-2">Please save this reference for future communication</p>
           </div>
+          
+          {/* Pickup Date & Time Highlight */}
+          {bookingDate && bookingTime && (
+            <div className="bg-gradient-to-r from-amber-400 to-amber-500 rounded-xl p-4 text-center">
+              <p className="text-[11px] text-amber-900/70 uppercase tracking-wider mb-1">📅 Pickup Date & Time</p>
+              <p className="text-lg font-bold text-amber-900">
+                {formatDate(bookingDate)} at {formatTime(bookingTime)}
+              </p>
+            </div>
+          )}
+          
+          {/* PROMINENT Estimated Fare with Vehicle Type */}
+          {quotedPrice && quotedPrice > 0 && (
+            <div className="bg-gradient-to-r from-primary via-primary/90 to-secondary/80 rounded-xl p-5 text-center shadow-lg">
+              <p className="text-[11px] text-white/80 uppercase tracking-wider mb-1">Estimated Fare</p>
+              <p className="text-4xl font-extrabold text-white">
+                ₹{quotedPrice.toLocaleString('en-IN')}
+              </p>
+              {vehicleType && (
+                <p className="text-sm text-white/90 font-medium mt-1">{vehicleType}</p>
+              )}
+              <p className="text-[9px] text-white/60 mt-3 leading-tight max-w-[280px] mx-auto">
+                *Toll, Parking, Interstate Permit, Heavy Luggage, Rooftop Carrier & Waiting Charges are not included.
+              </p>
+            </div>
+          )}
 
-          <div className="bg-gradient-to-r from-[#4285F4]/5 to-[#EA4335]/5 p-3 rounded-lg border border-primary/10">
-            <p className="text-xs font-semibold text-[#4285F4] mb-1">What happens next?</p>
-            <ul className="text-xs space-y-0.5 text-muted-foreground">
-              <li>✓ Confirmation email shortly</li>
-              <li>✓ Team call/email within 1 hour</li>
-              <li>✓ Driver details before pickup</li>
-              <li>✓ Keep booking reference handy</li>
+          {/* What happens next - Enhanced with checkmarks */}
+          <div className="bg-primary/5 border-l-4 border-primary rounded-r-xl p-4">
+            <p className="text-sm font-bold text-primary mb-3">📋 What Happens Next?</p>
+            <ul className="text-xs space-y-2 text-muted-foreground">
+              <li className="flex items-start gap-2">
+                <span className="flex-shrink-0 w-5 h-5 bg-green-500 text-white rounded-full flex items-center justify-center text-[10px] font-bold">✓</span>
+                <span>Confirmation call/email within <strong className="text-foreground">1 hour</strong></span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="flex-shrink-0 w-5 h-5 bg-green-500 text-white rounded-full flex items-center justify-center text-[10px] font-bold">✓</span>
+                <span>Driver details shared <strong className="text-foreground">before pickup</strong></span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="flex-shrink-0 w-5 h-5 bg-green-500 text-white rounded-full flex items-center justify-center text-[10px] font-bold">✓</span>
+                <span>Keep booking reference <strong className="text-foreground">{bookingReference}</strong> handy</span>
+              </li>
             </ul>
           </div>
 
-          <div className="space-y-1">
-            <p className="text-xs font-semibold text-[#EA4335]">Contact Us</p>
-            <div className="text-xs space-y-0.5">
-              <p>Email: booking@cabschennai.in</p>
-              <p>Phone: +91-84282-97982</p>
-              <p>
-                WhatsApp:{" "}
-                <a
-                  href={`https://wa.me/918428297982?text=${encodeURIComponent(`Hi! I have a booking with reference ${bookingReference}. Pickup on ${formatDate(bookingDate)} at ${formatTime(bookingTime)}. I need assistance.`)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#25D366] hover:underline font-semibold"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    window.open(`https://wa.me/918428297982?text=${encodeURIComponent(`Hi! I have a booking with reference ${bookingReference}. Pickup on ${formatDate(bookingDate)} at ${formatTime(bookingTime)}. I need assistance.`)}`, '_blank');
-                  }}
-                >
-                  Chat Now
-                </a>
-              </p>
-            </div>
+          {/* Contact Section with WhatsApp CTA Button */}
+          <div className="border border-border rounded-xl p-4 text-center space-y-3">
+            <p className="text-sm font-bold text-foreground">📞 Need Assistance?</p>
+            <p className="text-lg font-bold text-primary">+91-84282-97982</p>
+            
+            {/* WhatsApp CTA Button */}
+            <a
+              href={`https://wa.me/918428297982?text=${whatsappMessage}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-[#25D366] to-[#128C7E] text-white px-6 py-2.5 rounded-full font-semibold text-sm shadow-md hover:shadow-lg transition-shadow"
+            >
+              <MessageCircle className="h-4 w-4" />
+              Chat on WhatsApp
+            </a>
+            
+            <p className="text-xs text-muted-foreground">📧 booking@cabschennai.in</p>
           </div>
         </div>
 
-        <Button 
-          onClick={onClose} 
-          className="w-full bg-gradient-to-r from-[#4285F4] to-[#EA4335] hover:from-[#4285F4]/90 hover:to-[#EA4335]/90 text-white"
-        >
-          Close
-        </Button>
+        {/* Close Button */}
+        <div className="px-6 pb-6">
+          <Button 
+            onClick={onClose} 
+            className="w-full bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 text-white font-semibold py-3"
+          >
+            Close
+          </Button>
+        </div>
       </DialogContent>
     </Dialog>
   );
