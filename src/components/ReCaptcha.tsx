@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback, useImperativeHandle, forwardRef } from "react";
 
-const RECAPTCHA_SITE_KEY = "6LfXCVosAAAAAPd6ZHzGS1w1RH-prCzxitZY9sGy";
+const RECAPTCHA_SITE_KEY = "6LcMFVosAAAAAGhN-vfeMfQYLFNyNmJebqTRXBZb";
 
 declare global {
   interface Window {
