@@ -262,6 +262,10 @@ export function BulkContentGenerator() {
         if (data.retryAfter || data.error?.toLowerCase().includes('rate limit')) {
           return { success: false, shouldRetry: true };
         }
+        if (data.error?.toLowerCase().includes('quota') || 
+            data.error?.toLowerCase().includes('resource_exhausted')) {
+          throw new Error('Gemini daily quota exhausted');
+        }
         if (data.error?.toLowerCase().includes('credit')) {
           throw new Error('AI credits exhausted');
         }
@@ -285,6 +289,14 @@ export function BulkContentGenerator() {
       if (error.message?.toLowerCase().includes('credit')) {
         abortRef.current = true;
         toast.error('AI credits exhausted. Generation stopped.');
+      }
+
+      if (error.message?.toLowerCase().includes('quota') || 
+          error.message?.toLowerCase().includes('resource_exhausted')) {
+        abortRef.current = true;
+        toast.error('Gemini daily quota exhausted (1,500 requests). Try again tomorrow.', { 
+          duration: 10000 
+        });
       }
 
       return { success: false };
@@ -349,7 +361,10 @@ export function BulkContentGenerator() {
         const result = await generateForLocation(location, type);
         
         if (!result.success && result.shouldRetry) {
-          toast.warning('Rate limited. Waiting 30s...');
+          toast.warning('Gemini API rate limit reached (15 req/min). Auto-resuming in 30 seconds...', { 
+            duration: 5000,
+            description: 'Free tier limit: 15 requests per minute, 1,500 per day'
+          });
           setRateLimitPaused(true);
           setRateLimitCountdown(30);
           pauseRef.current = true;
