@@ -1,7 +1,7 @@
-import { useState, useMemo, useEffect } from 'react'; // Content Audit Phase
+import { useState, useMemo, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowLeft, Settings, FileText, Download, Send, Loader2, CheckCircle2, AlertCircle, Activity } from 'lucide-react';
+import { ArrowLeft, Settings, FileText, Download, Send, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import PricingRulesManager from '@/components/admin/pricing/PricingRulesManager';
 import SeasonalPricingManager from '@/components/admin/pricing/SeasonalPricingManager';
@@ -13,13 +13,11 @@ import { ReportScheduler } from '@/components/admin/ReportScheduler';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
-import SEOValidator from '@/components/admin/SEOValidator';
 import CompactPerformanceMonitor from '@/components/admin/CompactPerformanceMonitor';
 import OverallScoreCircle from '@/components/admin/OverallScoreCircle';
-import KeywordsAnalyzer from '@/components/admin/KeywordsAnalyzer';
-import URLIssuesTable from '@/components/admin/URLIssuesTable';
 import SystemReportGenerator from '@/components/admin/SystemReportGenerator';
 import ContentUniquenessScanner from '@/components/admin/ContentUniquenessScanner';
+import SEODashboard from '@/components/admin/SEODashboard';
 import { useWebVitals, getMetricStatus } from '@/hooks/useWebVitals';
 import { pageSEO } from '@/config/seoConfig';
 import { allRoutes } from '@/data/allRoutes';
@@ -324,17 +322,11 @@ export default function AdminSettings() {
             {/* Core Web Vitals */}
             <CompactPerformanceMonitor />
 
-            {/* SEO Validation */}
-            <SEOValidator />
-
-            {/* Keywords Analysis */}
-            <KeywordsAnalyzer />
+            {/* Unified SEO Dashboard */}
+            <SEODashboard />
 
             {/* Content Uniqueness Scanner */}
             <ContentUniquenessScanner />
-
-            {/* URL-Specific Issues */}
-            <URLIssuesTable />
 
             {/* Sitemap & Indexing */}
             <Card>

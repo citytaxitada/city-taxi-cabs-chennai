@@ -491,24 +491,36 @@ const ContentUniquenessScanner = () => {
     scanContent();
   }, []);
 
+  const isFullyUnique = stats && stats.duplicateAnswers === 0 && stats.duplicateQuestions === 0;
+
   return (
     <div className="space-y-4">
-      {/* Summary Stats */}
+      {/* Summary Stats Card */}
       <Card>
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-3">
               <FileText className="h-5 w-5 text-primary" />
-              <CardTitle className="text-lg">Content Uniqueness Scanner</CardTitle>
+              <div>
+                <CardTitle className="text-lg flex items-center gap-2">
+                  Content Uniqueness Scanner
+                  {isFullyUnique && (
+                    <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600 border-emerald-500/30">
+                      <CheckCircle2 className="h-3 w-3 mr-1" />
+                      100% Unique
+                    </Badge>
+                  )}
+                </CardTitle>
+                <CardDescription className="text-xs">
+                  Detect duplicate content, FAQs, and keyword stuffing across all location pages
+                </CardDescription>
+              </div>
             </div>
             <Button variant="outline" size="sm" onClick={scanContent} disabled={loading}>
               <RefreshCw className={`h-4 w-4 mr-2 ${loading ? 'animate-spin' : ''}`} />
               Scan
             </Button>
           </div>
-          <CardDescription>
-            Detect duplicate content, FAQs, and keyword stuffing across all location pages
-          </CardDescription>
         </CardHeader>
         <CardContent>
           {stats && (
