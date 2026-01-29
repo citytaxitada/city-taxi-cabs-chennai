@@ -53,7 +53,17 @@ serve(async (req) => {
 
     if (verifyResult.success) {
       // v3 returns a score (0.0 - 1.0), higher = more likely human
-      const score = verifyResult.score || 0;
+      // v2 keys don't return a score - treat undefined as passed (v2 mode)
+      const score = verifyResult.score;
+      
+      // If score is undefined (v2 keys), treat as passed since success=true
+      if (score === undefined) {
+        console.log('✅ [RECAPTCHA] Passed (v2 mode - no score returned)');
+        return new Response(
+          JSON.stringify({ success: true, score: 1.0 }),
+          { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
       
       if (score >= SCORE_THRESHOLD) {
         console.log('✅ [RECAPTCHA v3] Passed with score:', score);
