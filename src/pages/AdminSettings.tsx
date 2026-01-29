@@ -6,6 +6,9 @@ import { useNavigate } from 'react-router-dom';
 import PricingRulesManager from '@/components/admin/pricing/PricingRulesManager';
 import SeasonalPricingManager from '@/components/admin/pricing/SeasonalPricingManager';
 import SurchargesManager from '@/components/admin/pricing/SurchargesManager';
+import AirportTransferSlabsManager from '@/components/admin/pricing/AirportTransferSlabsManager';
+import OutstationPricingManager from '@/components/admin/pricing/OutstationPricingManager';
+import LocalPackagePricingManager from '@/components/admin/pricing/LocalPackagePricingManager';
 import { ReportScheduler } from '@/components/admin/ReportScheduler';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { supabase } from '@/integrations/supabase/client';
@@ -221,10 +224,16 @@ export default function AdminSettings() {
               <div>
                 <h2 className="text-xl font-semibold mb-2">Pricing Management</h2>
                 <p className="text-muted-foreground">
-                  Configure base rates, seasonal pricing, and additional surcharges.
+                  Configure all pricing formulas, slabs, and packages from the database.
                 </p>
               </div>
               
+              {/* New Dynamic Pricing Managers */}
+              <AirportTransferSlabsManager />
+              <OutstationPricingManager />
+              <LocalPackagePricingManager />
+              
+              {/* Legacy Pricing Managers */}
               <PricingRulesManager />
               <SeasonalPricingManager />
               <SurchargesManager />
