@@ -398,7 +398,25 @@ const SEOValidator = () => {
         }
       });
 
-      if (error) throw error;
+      if (error) {
+        // Check for rate limit or quota errors
+        const errorMessage = error.message?.toLowerCase() || '';
+        if (errorMessage.includes('429') || errorMessage.includes('rate limit')) {
+          throw new Error('RATE_LIMIT');
+        }
+        if (errorMessage.includes('quota') || errorMessage.includes('resource_exhausted')) {
+          throw new Error('QUOTA_EXHAUSTED');
+        }
+        throw error;
+      }
+
+      // Check if data indicates rate limit
+      if (data?.error?.toLowerCase().includes('rate limit') || data?.retryAfter) {
+        throw new Error('RATE_LIMIT');
+      }
+      if (data?.error?.toLowerCase().includes('quota') || data?.error?.toLowerCase().includes('resource_exhausted')) {
+        throw new Error('QUOTA_EXHAUSTED');
+      }
 
       const fixedContent = fixType === 'title' 
         ? data?.data?.meta_title || issue.suggestedFix 
@@ -418,9 +436,20 @@ const SEOValidator = () => {
       }, { onConflict: 'page_path' });
 
       toast.success(`AI fix applied: ${fixedContent?.substring(0, 50)}...`);
-    } catch (error) {
+    } catch (error: any) {
       console.error('AI fix error:', error);
-      toast.error('AI fix failed');
+      if (error.message === 'RATE_LIMIT') {
+        toast.warning('Gemini rate limit hit (15 req/min). Wait 60 seconds.', {
+          duration: 5000,
+          description: 'Free tier: 15 requests/min, 1,500/day'
+        });
+      } else if (error.message === 'QUOTA_EXHAUSTED') {
+        toast.error('Gemini daily quota exhausted (1,500 requests). Try tomorrow.', {
+          duration: 10000
+        });
+      } else {
+        toast.error('AI fix failed');
+      }
     } finally {
       setFixingIssue(null);
     }
@@ -473,14 +502,23 @@ const SEOValidator = () => {
     setFixingBatch(true);
     let fixed = 0;
     let failed = 0;
+    let quotaExhausted = false;
 
     for (const issueId of selectedIssues) {
+      if (quotaExhausted) break;
+      
       const issue = seoAnalysis.issues.find(i => i.id === issueId);
       if (issue?.fixable) {
         try {
           await handleAIFix(issue);
           fixed++;
-        } catch {
+          // Add delay to avoid rate limiting
+          await new Promise(resolve => setTimeout(resolve, 4000));
+        } catch (error: any) {
+          if (error.message === 'QUOTA_EXHAUSTED') {
+            quotaExhausted = true;
+            toast.error('Gemini daily quota exhausted. Stopping batch.', { duration: 10000 });
+          }
           failed++;
         }
       }
@@ -489,9 +527,11 @@ const SEOValidator = () => {
     setFixingBatch(false);
     setSelectedIssues(new Set());
     
-    if (failed > 0) {
+    if (quotaExhausted) {
+      toast.warning(`Fixed ${fixed} before quota hit. Try again tomorrow.`);
+    } else if (failed > 0) {
       toast.warning(`Fixed ${fixed}, failed ${failed}`);
-    } else {
+    } else if (fixed > 0) {
       toast.success(`Fixed ${fixed} issues!`);
     }
   };
