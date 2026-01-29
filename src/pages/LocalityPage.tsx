@@ -3,6 +3,7 @@ import { useParams, Link, Navigate, useNavigate } from "react-router-dom";
 import { MapPin, Phone, Clock, Car, ChevronRight, Navigation } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SEOHead from "@/components/SEOHead";
 import TimestampBadge from "@/components/TimestampBadge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -127,6 +128,8 @@ const LocalityPage = () => {
 
   return (
     <>
+      {/* SEOHead for hreflang tags (Phase 6) */}
+      <SEOHead path={`/chennai/${locality.slug}`} />
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
@@ -343,8 +346,9 @@ const LocalityPage = () => {
               <h2 className="text-2xl font-bold mb-6 text-center">
                 {locality.name} Location
               </h2>
-              <div className="aspect-video rounded-lg overflow-hidden border">
-              <iframe
+              {/* Phase 8: CLS prevention with aspect-ratio container */}
+              <div className="aspect-video rounded-lg overflow-hidden border" style={{ minHeight: '300px' }}>
+                <iframe
                   src={`https://maps.google.com/maps?q=${locality.latitude},${locality.longitude}&z=14&output=embed`}
                   width="100%"
                   height="100%"
