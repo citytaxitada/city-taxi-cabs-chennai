@@ -95,6 +95,10 @@ const Hero = () => {
   const [endDate, setEndDate] = useState("");
   const [endTime, setEndTime] = useState("");
   const [serviceType, setServiceType] = useState("");
+
+  // Control popovers so selecting a date closes them reliably
+  const [pickupDateOpen, setPickupDateOpen] = useState(false);
+  const [endDateOpen, setEndDateOpen] = useState(false);
   const [pickupLocations, setPickupLocations] = useState<Location[]>([{ id: 1, value: "" }]);
   const [dropoffLocations, setDropoffLocations] = useState<Location[]>([{ id: 1, value: "" }]);
   const [adults, setAdults] = useState("0");
@@ -432,7 +436,7 @@ const Hero = () => {
           <div className={cn("grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3 mb-3 p-2 rounded-lg transition-all", hasDateTime && "section-filled")}>
             <div className="space-y-1">
               <Label className="text-xs sm:text-sm">Pickup Date</Label>
-              <Popover>
+              <Popover open={pickupDateOpen} onOpenChange={setPickupDateOpen}>
                 <PopoverTrigger asChild>
                   <Button
                     variant="outline"
@@ -443,7 +447,7 @@ const Hero = () => {
                     )}
                   >
                     <CalendarIcon className="absolute left-2 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
-                    {pickupDate ? format(new Date(pickupDate), "MMM d") : "Date"}
+                    {pickupDate ? format(new Date(pickupDate + 'T00:00:00'), "MMM d") : "Date"}
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent className="w-auto p-0" align="start">
@@ -456,6 +460,7 @@ const Hero = () => {
                         const month = String(date.getMonth() + 1).padStart(2, '0');
                         const day = String(date.getDate()).padStart(2, '0');
                         setPickupDate(`${year}-${month}-${day}`);
+                        setPickupDateOpen(false);
                       } else {
                         setPickupDate("");
                       }
@@ -489,7 +494,7 @@ const Hero = () => {
               <>
                 <div className="space-y-1">
                   <Label className="text-xs sm:text-sm">End Date</Label>
-                  <Popover>
+                  <Popover open={endDateOpen} onOpenChange={setEndDateOpen}>
                     <PopoverTrigger asChild>
                       <Button
                         variant="outline"
@@ -500,7 +505,7 @@ const Hero = () => {
                         )}
                       >
                         <CalendarIcon className="absolute left-2 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
-                        {endDate ? format(new Date(endDate), "MMM d") : "Date"}
+                        {endDate ? format(new Date(endDate + 'T00:00:00'), "MMM d") : "Date"}
                       </Button>
                     </PopoverTrigger>
                     <PopoverContent className="w-auto p-0" align="start">
@@ -514,6 +519,7 @@ const Hero = () => {
                             const day = String(date.getDate()).padStart(2, '0');
                             const dateStr = `${year}-${month}-${day}`;
                             setEndDate(dateStr);
+                            setEndDateOpen(false);
                             setShowItineraryPopup(true);
                             setTimeout(() => setShowItineraryPopup(false), 10000);
                           } else {
