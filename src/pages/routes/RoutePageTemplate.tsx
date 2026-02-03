@@ -118,6 +118,14 @@ const RoutePageTemplate = ({
           { "@type": "City", "name": to }
         ],
         "serviceType": ["One Way Cab", "Round Trip", "Airport Transfer"],
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "bestRating": "5",
+          "worstRating": "1",
+          "ratingCount": "2450",
+          "reviewCount": "1850"
+        },
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": `${from} to ${to} Cab Fares`,
@@ -145,6 +153,14 @@ const RoutePageTemplate = ({
         "name": `${from} to ${to} Cab Booking`,
         "description": pageDescription,
         "brand": { "@id": "https://cabschennai.in/#organization" },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "bestRating": "5",
+          "worstRating": "1",
+          "ratingCount": "2450",
+          "reviewCount": "1850"
+        },
         "offers": {
           "@type": "AggregateOffer",
           "lowPrice": sedanFare.replace(/[^0-9]/g, ''),

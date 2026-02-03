@@ -3,6 +3,9 @@ import { useEffect, useState, useCallback, useImperativeHandle, forwardRef } fro
 const RECAPTCHA_SITE_KEY = "6LcMFVosAAAAAGhN-vfeMfQYLFNyNmJebqTRXBZb";
 const EXPECTED_SCRIPT_SRC = `https://www.google.com/recaptcha/api.js?render=${RECAPTCHA_SITE_KEY}`;
 
+// Production domain - reCAPTCHA is mandatory here
+const PRODUCTION_DOMAIN = "cabschennai.in";
+
 declare global {
   interface Window {
     grecaptcha: {
@@ -15,6 +18,7 @@ declare global {
 export interface ReCaptchaHandle {
   executeAsync: () => Promise<string>;
   isReady: boolean;
+  canBypass: boolean;
 }
 
 interface ReCaptchaProps {
@@ -22,13 +26,23 @@ interface ReCaptchaProps {
   onReady?: () => void;
 }
 
+// Check if we're on a development/preview domain where reCAPTCHA can be bypassed
+const isDevDomain = (): boolean => {
+  const hostname = window.location.hostname;
+  return hostname !== PRODUCTION_DOMAIN && 
+         !hostname.endsWith(`.${PRODUCTION_DOMAIN}`) &&
+         hostname !== "www." + PRODUCTION_DOMAIN;
+};
+
 export const ReCaptcha = forwardRef<ReCaptchaHandle, ReCaptchaProps>(
   ({ action = "booking_submit", onReady }, ref) => {
     const [isLoaded, setIsLoaded] = useState(false);
     const [loadError, setLoadError] = useState<string | null>(null);
+    const [canBypass, setCanBypass] = useState(false);
 
     useEffect(() => {
       let isMounted = true;
+      let loadTimeout: NodeJS.Timeout;
 
       const initRecaptcha = () => {
         // Check for existing reCAPTCHA scripts
@@ -91,21 +105,55 @@ export const ReCaptcha = forwardRef<ReCaptchaHandle, ReCaptchaProps>(
         script.onerror = () => {
           console.error('❌ [RECAPTCHA] Failed to load script');
           if (isMounted) {
-            setLoadError('Failed to load security verification');
+            // On dev domains, allow bypass when script fails to load
+            if (isDevDomain()) {
+              console.log('🔓 [RECAPTCHA] Dev domain detected - enabling bypass mode');
+              setCanBypass(true);
+              setIsLoaded(true); // Mark as "ready" so form can proceed
+              setLoadError(null);
+              onReady?.();
+            } else {
+              setLoadError('Security verification failed to load. Please refresh and try again.');
+            }
           }
         };
         
         document.head.appendChild(script);
+
+        // Timeout fallback for dev domains - if script doesn't load in 5 seconds
+        loadTimeout = setTimeout(() => {
+          if (isMounted && !isLoaded && isDevDomain()) {
+            console.log('⏱️ [RECAPTCHA] Load timeout - enabling bypass for dev domain');
+            setCanBypass(true);
+            setIsLoaded(true);
+            setLoadError(null);
+            onReady?.();
+          }
+        }, 5000);
       };
 
       initRecaptcha();
 
       return () => {
         isMounted = false;
+        if (loadTimeout) clearTimeout(loadTimeout);
       };
-    }, [onReady]);
+    }, []); // Remove onReady from deps to prevent re-runs
+
+    // Stable onReady callback trigger
+    useEffect(() => {
+      if (isLoaded && onReady) {
+        onReady();
+      }
+    }, [isLoaded, onReady]);
 
     const executeAsync = useCallback(async (): Promise<string> => {
+      // If bypass mode is enabled (dev domain + script failed), return bypass token
+      if (canBypass) {
+        console.log('🔓 [RECAPTCHA] Bypass mode - returning dev token');
+        return "DEV_BYPASS_TOKEN";
+      }
+
       // Wait for grecaptcha to be ready (with timeout)
       const waitForReady = async (maxWait = 5000): Promise<void> => {
         const start = Date.now();
@@ -117,7 +165,7 @@ export const ReCaptcha = forwardRef<ReCaptchaHandle, ReCaptchaProps>(
         }
       };
 
-      if (!isLoaded || !window.grecaptcha) {
+      if (!window.grecaptcha) {
         console.log('⏳ [RECAPTCHA] Waiting for grecaptcha to be ready...');
         await waitForReady();
       }
@@ -131,12 +179,13 @@ export const ReCaptcha = forwardRef<ReCaptchaHandle, ReCaptchaProps>(
         console.error('❌ [RECAPTCHA] Execute failed:', error);
         throw new Error("Failed to generate security token");
       }
-    }, [isLoaded, action]);
+    }, [canBypass, action]);
 
     useImperativeHandle(ref, () => ({
       executeAsync,
-      isReady: isLoaded
-    }), [executeAsync, isLoaded]);
+      isReady: isLoaded,
+      canBypass
+    }), [executeAsync, isLoaded, canBypass]);
 
     // reCAPTCHA v3 badge is shown automatically by Google
     return (
@@ -145,6 +194,8 @@ export const ReCaptcha = forwardRef<ReCaptchaHandle, ReCaptchaProps>(
           <span className="text-destructive">{loadError}</span>
         ) : !isLoaded ? (
           <span className="animate-pulse">Loading security verification...</span>
+        ) : canBypass ? (
+          <span className="text-yellow-600 dark:text-yellow-500">⚠️ Development mode - security verification bypassed</span>
         ) : (
           <span>This site is protected by reCAPTCHA and the Google{" "}
             <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="underline">
