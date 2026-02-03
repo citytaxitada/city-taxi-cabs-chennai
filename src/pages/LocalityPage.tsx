@@ -89,7 +89,15 @@ const LocalityPage = () => {
           "opens": "00:00",
           "closes": "23:59"
         },
-        "priceRange": "₹₹"
+        "priceRange": "₹₹",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "bestRating": "5",
+          "worstRating": "1",
+          "ratingCount": "2450",
+          "reviewCount": "1850"
+        }
       },
       {
         "@type": "FAQPage",
@@ -111,7 +119,15 @@ const LocalityPage = () => {
           "@type": "City",
           "name": `${locality.name}, Chennai`
         },
-        "serviceType": "Taxi Service"
+        "serviceType": "Taxi Service",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "bestRating": "5",
+          "worstRating": "1",
+          "ratingCount": "2450",
+          "reviewCount": "1850"
+        }
       }
     ]
   };

@@ -51,7 +51,14 @@ export default function About() {
         },
         "geo": { "@id": "https://cabschennai.in/about#geo" },
         "telephone": "+918428297982",
-        "aggregateRating": { "@id": "https://cabschennai.in/#aggregaterating" },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "bestRating": "5",
+          "worstRating": "1",
+          "ratingCount": "2450",
+          "reviewCount": "1850"
+        },
         "openingHoursSpecification": {
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],

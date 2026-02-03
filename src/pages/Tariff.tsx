@@ -216,7 +216,15 @@ const Tariff = () => {
           },
           "geoRadius": "600"
         },
-        "serviceType": "Outstation Cab Service"
+        "serviceType": "Outstation Cab Service",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "bestRating": "5",
+          "worstRating": "1",
+          "ratingCount": "2450",
+          "reviewCount": "1850"
+        }
       },
       // Product schemas for each vehicle type
       {

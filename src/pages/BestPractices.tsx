@@ -68,6 +68,22 @@ const BestPractices = () => {
         }
       },
       {
+        "@type": "TaxiService",
+        "@id": "https://cabschennai.in/best-practices#taxiservice",
+        "name": "City Cabs Chennai",
+        "description": "Reliable taxi and cab service in Chennai for airport transfers, outstation trips, and local travel.",
+        "provider": { "@id": "https://cabschennai.in/#organization" },
+        "areaServed": { "@type": "City", "name": "Chennai" },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "bestRating": "5",
+          "worstRating": "1",
+          "ratingCount": "2450",
+          "reviewCount": "1850"
+        }
+      },
+      {
         "@type": "HowTo",
         "name": "How to Book a Cab Safely with City Cabs Chennai",
         "description": "Step-by-step guide to booking and using cab services safely",

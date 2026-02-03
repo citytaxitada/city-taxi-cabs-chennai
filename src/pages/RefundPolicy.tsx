@@ -68,6 +68,22 @@ const RefundPolicy = () => {
         }
       },
       {
+        "@type": "TaxiService",
+        "@id": "https://cabschennai.in/refund-policy#taxiservice",
+        "name": "City Cabs Chennai",
+        "description": "Reliable taxi and cab service in Chennai for airport transfers, outstation trips, and local travel.",
+        "provider": { "@id": "https://cabschennai.in/#organization" },
+        "areaServed": { "@type": "City", "name": "Chennai" },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "bestRating": "5",
+          "worstRating": "1",
+          "ratingCount": "2450",
+          "reviewCount": "1850"
+        }
+      },
+      {
         "@type": "FAQPage",
         "mainEntity": [
           {
