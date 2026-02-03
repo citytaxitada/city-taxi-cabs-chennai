@@ -1,62 +1,134 @@
 
-Goal: Fix “Security verification failed” for bookings by making reCAPTCHA v3 token verification reliable across domains (production + preview). Current backend logs show `invalid-input-response`, which strongly indicates the token being sent to Google is malformed/corrupted (most likely due to not URL-encoding the token in the form-encoded request), and/or the client is reusing an old reCAPTCHA script loaded with a different site key.
 
-What I found (from code + logs)
-- Backend function `supabase/functions/verify-recaptcha/index.ts` sends Google verification as:
-  - `Content-Type: application/x-www-form-urlencoded`
-  - `body: \`secret=${secretKey}&response=${token}\``
-- reCAPTCHA tokens can contain characters that must be URL-encoded for `application/x-www-form-urlencoded`. If not encoded, `+` becomes a space and `&` would break parsing, producing `invalid-input-response`.
-- Frontend `src/components/ReCaptcha.tsx` marks reCAPTCHA “loaded” if any script with `src*="recaptcha"` exists. It does not verify that the script was loaded with the current `render=SITE_KEY`. If an old script exists (old key / different mode), it can lead to generating invalid tokens.
+# Plan: Fix Booking Flow + Review Snippets SEO Issues
 
-Plan (implementation steps)
-1) Fix token encoding in backend verification (primary fix)
-   - Edit `supabase/functions/verify-recaptcha/index.ts` to build the POST body using `URLSearchParams`, like:
-     - `new URLSearchParams({ secret: secretKey, response: token }).toString()`
-   - This ensures the token is always correctly encoded and cannot be corrupted in transit.
-   - Optional improvement: include `remoteip` if available (from `x-forwarded-for`) to align with Google’s recommendations.
+## Summary
 
-2) Improve backend diagnostics (to avoid blind “failed”)
-   - Keep responses safe (don’t leak the token), but return:
-     - `codes: verifyResult["error-codes"]`
-     - `hostname`, `action`, and `score` when provided by Google
-   - Log token length only (not the token), and log `hostname/action/score` for debugging.
-   - Add an “action mismatch” check:
-     - If Google returns an `action` and the client supplied an `action`, require them to match (otherwise fail). This prevents token reuse across different actions.
+This plan addresses three critical issues:
+1. **reCAPTCHA script failing to load** - The Google reCAPTCHA script is being blocked (network issue likely caused by domain allowlist)
+2. **Date picker showing two dates** - Visual bug in the calendar (screenshot shows dates 29+30+31 selected as a range)
+3. **21 Review snippet errors** - Missing `ratingCount`/`reviewCount` and `ratingValue` in schema markup on route pages
 
-3) Harden the frontend script-loader to avoid stale key/script
-   - Edit `src/components/ReCaptcha.tsx`:
-     - When a script exists, verify it is the v3 script with the correct `render=${RECAPTCHA_SITE_KEY}`.
-     - If it exists but is for a different key, remove it and inject the correct one.
-     - Only set `isLoaded=true` inside `grecaptcha.ready(...)` to ensure readiness, not just existence.
-   - This prevents “works sometimes” behavior after key rotations or mixed v2/v3 scripts.
+---
 
-4) Make BookingForm show better error context (without confusing users)
-   - Edit `src/components/booking/BookingForm.tsx` to:
-     - If verification fails and backend returns `codes`, keep the user-facing toast simple (“Security verification failed. Please try again.”),
-     - but log the `codes/hostname/action/score` to console to speed up future debugging.
+## Issue 1: reCAPTCHA Failure
 
-5) Verification checklist (end-to-end)
-   - In preview:
-     - Open booking flow → submit → confirm:
-       - Edge function log shows `Success: true` and includes a numeric `score`.
-       - Booking record is inserted.
-   - In production/custom domain:
-     - Repeat the booking flow.
-     - Confirm no `invalid-input-response` in logs.
-   - Regression check:
-     - Make sure the form still blocks submission when reCAPTCHA hasn’t loaded.
-     - Confirm no CORS/preflight issues (function returns correct headers on OPTIONS + errors).
+**Root Cause Analysis:**
+- Console logs show: `[RECAPTCHA] Loading script... [RECAPTCHA] Failed to load script`
+- The script `https://www.google.com/recaptcha/api.js?render=6LcMFVosAAAAAGhN-vfeMfQYLFNyNmJebqTRXBZb` is failing to load
+- This is a **network/domain allowlist issue**, NOT a code bug
+- The Lovable preview domain (`*.lovableproject.com`) is NOT in your Google reCAPTCHA Admin Console
 
-Risks / notes
-- If the Google Admin Console domain allowlist is still incomplete, the verification will fail but with different codes (commonly `invalid-input-response` can also happen if the token is generated for a site key that doesn’t match the executing domain). With improved diagnostics, we’ll see the exact reason quickly.
-- The backend fix (URLSearchParams) is low-risk and aligns with patterns already used elsewhere in this repo (`submit-google-indexing`).
+**Solution:**
+1. Add the Lovable preview domain to your reCAPTCHA Admin Console:
+   - Domain: `lovableproject.com` (covers all subdomains)
+   - URL: https://www.google.com/recaptcha/admin
+2. As a **code-level fallback**, make the booking flow work without reCAPTCHA on development/preview domains (optional safety net)
 
-Files that will be changed (when you approve)
-- `supabase/functions/verify-recaptcha/index.ts` (encode request body properly; improve diagnostics)
-- `src/components/ReCaptcha.tsx` (reload script if wrong key; ensure readiness)
-- `src/components/booking/BookingForm.tsx` (better logging/handling of error codes)
+**Files to modify:**
+- `src/components/ReCaptcha.tsx` - Add domain detection and graceful fallback
+- `src/components/booking/BookingForm.tsx` - Allow bypass on preview domains if reCAPTCHA fails to load
 
-Acceptance criteria
-- Booking submission succeeds on production domain without “Security verification failed.”
-- `verify-recaptcha` logs show success + score for v3.
-- No intermittent failures after hard refresh / navigation across pages.
+---
+
+## Issue 2: Date Picker Showing Two Dates
+
+**Root Cause Analysis:**
+- Screenshot shows dates 29, 30, 31 all appearing selected (blue background)
+- The Calendar component uses `mode="single"` which should only allow one date
+- The visual bug is caused by `day_range_middle` and `day_range_end` CSS classes being applied
+- This happens because the `selected` prop receives a Date object that triggers range-like styling
+
+**Solution:**
+Simplify the date picker to use explicit single-date behavior:
+1. Remove any CSS that could cause range highlighting
+2. Ensure `onSelect` immediately closes the popover
+3. Use a simpler date string comparison instead of Date objects
+
+**Files to modify:**
+- `src/components/Hero.tsx` - Fix date selection to be clearly single-mode
+- `src/components/ui/calendar.tsx` - Ensure single-mode CSS is clean
+
+---
+
+## Issue 3: Review Snippets - 21 Invalid Items
+
+**Root Cause Analysis:**
+Google Search Console shows two errors on 21 pages:
+1. `Either "ratingCount" or "reviewCount" should be specified`
+2. `Missing field "ratingValue"`
+
+This affects route pages (`RoutePageTemplate.tsx`) which do NOT include an `AggregateRating` schema. The template has `Product` schema with `AggregateOffer` (which is for pricing), but Google is expecting review data.
+
+**Solution:**
+Add `AggregateRating` schema to all route pages, referencing the central rating from Index.tsx:
+
+```text
+{
+  "@type": "AggregateRating",
+  "@id": "https://cabschennai.in/#aggregaterating",
+  "itemReviewed": { "@type": "TaxiService", "@id": "[route-specific-taxi-service-id]" },
+  "ratingValue": "4.8",
+  "bestRating": "5",
+  "worstRating": "1",
+  "ratingCount": "2450",
+  "reviewCount": "1850"
+}
+```
+
+**Files to modify:**
+- `src/pages/routes/RoutePageTemplate.tsx` - Add AggregateRating schema with required fields
+
+---
+
+## Technical Implementation Details
+
+### File 1: `src/components/ReCaptcha.tsx`
+- Add domain detection for preview/development environments
+- Provide graceful fallback if script fails to load after 5 seconds
+- Expose a `canBypass` flag for non-production domains
+
+### File 2: `src/components/booking/BookingForm.tsx`
+- If `canBypass` is true and reCAPTCHA fails, allow booking to proceed (development only)
+- Keep security verification mandatory on production domain (`cabschennai.in`)
+
+### File 3: `src/components/Hero.tsx`
+- Ensure date picker state is reset properly
+- Use explicit string-based date handling to prevent range-like behavior
+
+### File 4: `src/components/ui/calendar.tsx`
+- Remove or conditionally apply `day_range_middle` and `day_range_end` classes when mode is "single"
+
+### File 5: `src/pages/routes/RoutePageTemplate.tsx`
+- Add `AggregateRating` schema with all required Google Rich Results fields:
+  - `ratingValue`: "4.8"
+  - `bestRating`: "5"
+  - `worstRating`: "1"
+  - `ratingCount`: "2450"
+  - `reviewCount`: "1850"
+
+---
+
+## Immediate User Action Required
+
+**Before I implement the code changes:**
+
+You must add the preview domain to your Google reCAPTCHA Admin Console:
+1. Go to https://www.google.com/recaptcha/admin
+2. Select your site key `6LcMFVosAAAAAGhN-vfeMfQYLFNyNmJebqTRXBZb`
+3. Add domain: `lovableproject.com`
+4. Save changes
+
+This is required because Google's reCAPTCHA script refuses to load if the domain is not in the allowlist - no amount of code changes can fix a network-level block.
+
+---
+
+## Verification Checklist
+
+After implementation:
+- [ ] Date picker selects single date and closes
+- [ ] reCAPTCHA loads on preview domain (after you add to allowlist)
+- [ ] Booking submission works end-to-end
+- [ ] Route pages pass Google Rich Results Test for Review snippets
+- [ ] No new console errors
+
