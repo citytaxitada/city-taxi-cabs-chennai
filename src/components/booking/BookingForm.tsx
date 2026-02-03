@@ -123,6 +123,12 @@ export const BookingForm = ({
       return false;
     }
 
+    // Check if we're in bypass mode (dev domain + script failed)
+    if (recaptchaRef.current.canBypass) {
+      console.log('🔓 [BOOKING] Development mode - skipping server verification');
+      return true;
+    }
+
     setVerifyingCaptcha(true);
     try {
       // Execute reCAPTCHA v3 to get token
