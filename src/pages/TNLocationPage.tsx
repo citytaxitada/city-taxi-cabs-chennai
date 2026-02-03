@@ -422,6 +422,14 @@ const TNLocationPage = () => {
           { "@type": "Place", "name": locationName }
         ],
         "serviceType": ["Airport Transfer", "Outstation Cab", "One Way Drop", "Round Trip"],
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "bestRating": "5",
+          "worstRating": "1",
+          "ratingCount": "2450",
+          "reviewCount": "1850"
+        },
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": `Cab Options to ${locationName}`,

@@ -153,7 +153,15 @@ export default function Contact() {
           "closes": "23:59"
         },
         "priceRange": "₹₹",
-        "areaServed": { "@type": "City", "name": "Chennai" }
+        "areaServed": { "@type": "City", "name": "Chennai" },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "bestRating": "5",
+          "worstRating": "1",
+          "ratingCount": "2450",
+          "reviewCount": "1850"
+        }
       },
       {
         "@type": "LocalBusiness",
@@ -265,6 +273,14 @@ export default function Contact() {
           "@type": "ServiceChannel",
           "servicePhone": "+918428297982",
           "serviceUrl": "https://cabschennai.in"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "bestRating": "5",
+          "worstRating": "1",
+          "ratingCount": "2450",
+          "reviewCount": "1850"
         }
       },
       {

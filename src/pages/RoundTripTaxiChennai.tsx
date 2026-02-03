@@ -76,6 +76,14 @@ const RoundTripTaxiChennai = () => {
           "highPrice": "20",
           "priceCurrency": "INR",
           "unitText": "per kilometer"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "bestRating": "5",
+          "worstRating": "1",
+          "ratingCount": "2450",
+          "reviewCount": "1850"
         }
       },
       {
