@@ -60,6 +60,7 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
   const [sendSMS, setSendSMS] = useState(false);
   const [sendInvoice, setSendInvoice] = useState(false);
   const [showGatewayFee, setShowGatewayFee] = useState(false);
+  const [autoInvoiceTriggered, setAutoInvoiceTriggered] = useState(false);
 
   useEffect(() => {
     if (booking) {
@@ -112,6 +113,13 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
   const handleSave = async () => {
     setLoading(true);
     try {
+      // Check if we should auto-send invoice (completed + paid + not already sent)
+      const shouldAutoSendInvoice = 
+        formData.status === 'completed' && 
+        formData.payment_status === 'paid' && 
+        !booking.invoice_sent &&
+        !autoInvoiceTriggered;
+
       const { error } = await supabase
         .from('bookings')
         .update({
@@ -167,27 +175,33 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
         }
       }
 
-      // Send invoice if requested
-      if (sendInvoice) {
-        const { error: invoiceError } = await supabase.functions.invoke('send-invoice', {
-          body: { bookingId: booking.id },
-        });
-        
-        if (!invoiceError) {
-          // Update invoice timestamp
-          await supabase
-            .from('bookings')
-            .update({
-              invoice_sent: true,
-              invoice_sent_at: new Date().toISOString(),
-            })
-            .eq('id', booking.id);
-          toast.success('Invoice sent successfully');
+      // Send invoice if manually requested OR auto-send when completed + paid
+      const shouldSendInvoice = sendInvoice || shouldAutoSendInvoice;
+      
+      if (shouldSendInvoice) {
+        try {
+          const { error: invoiceError } = await supabase.functions.invoke('send-invoice', {
+            body: { bookingId: booking.id },
+          });
+          
+          if (!invoiceError) {
+            setAutoInvoiceTriggered(true);
+            toast.success(shouldAutoSendInvoice 
+              ? '🧾 Invoice auto-sent to customer (ride completed & paid)' 
+              : 'Invoice sent successfully'
+            );
+          } else {
+            console.error('Invoice error:', invoiceError);
+            toast.error('Failed to send invoice');
+          }
+        } catch (invoiceErr) {
+          console.error('Invoice send error:', invoiceErr);
+          // Don't block the update if invoice fails
         }
       }
 
       toast.success('Booking updated successfully!', {
-        description: 'Customer has been notified of the changes.',
+        description: sendEmail || sendSMS ? 'Customer has been notified of the changes.' : undefined,
       });
       onUpdate();
       onOpenChange(false);
@@ -631,12 +645,24 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
                     id="send_invoice"
                     checked={sendInvoice}
                     onCheckedChange={(checked) => setSendInvoice(checked as boolean)}
+                    disabled={booking?.invoice_sent}
                   />
                   <Label htmlFor="send_invoice" className="flex items-center gap-2 cursor-pointer">
                     <FileText className="h-4 w-4" />
                     Send Tax Invoice
+                    {booking?.invoice_sent && <span className="text-xs text-muted-foreground">(Already sent)</span>}
                   </Label>
                 </div>
+                
+                {/* Auto-invoice indicator */}
+                {formData.status === 'completed' && formData.payment_status === 'paid' && !booking?.invoice_sent && !sendInvoice && (
+                  <div className="mt-3 p-3 bg-green-50 border border-green-200 rounded-lg">
+                    <p className="text-sm text-green-800 flex items-center gap-2">
+                      <FileText className="h-4 w-4" />
+                      <span>✨ Invoice will be <strong>auto-sent</strong> when you save (ride completed & payment received)</span>
+                    </p>
+                  </div>
+                )}
               </div>
             </div>
           )}

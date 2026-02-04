@@ -29,3 +29,12 @@ verify_jwt = true
 
 [functions.generate-sitemap]
 verify_jwt = false
+
+[functions.send-invoice]
+verify_jwt = true
+
+[functions.send-scheduled-report]
+verify_jwt = false
+
+[functions.send-booking-reminder]
+verify_jwt = false
