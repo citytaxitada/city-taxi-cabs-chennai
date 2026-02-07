@@ -147,5 +147,14 @@
     </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    
+    <!-- Google Analytics - GA4 for Ad Performance Tracking (non-blocking) -->
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-7RMK0VW792"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7RMK0VW792');
+    </script>
   </body>
 </html>

@@ -144,8 +144,8 @@ const CancellationPolicy = () => {
       <div className="min-h-screen flex flex-col">
         <Header />
         <main className="flex-grow bg-background">
-          <div className="container mx-auto px-4 py-8">
-            <Breadcrumb className="mb-6">
+          <div className="container mx-auto px-4 py-6">
+            <Breadcrumb className="mb-4">
               <BreadcrumbList>
                 <BreadcrumbItem>
                   <BreadcrumbLink asChild>
@@ -159,11 +159,11 @@ const CancellationPolicy = () => {
               </BreadcrumbList>
             </Breadcrumb>
 
-            <div className="flex justify-center mb-6">
+            <div className="flex justify-center mb-4">
               <TimestampBadge />
             </div>
 
-            <h1 className="text-4xl font-bold text-foreground mb-8">Cancellation Policy</h1>
+            <h1 className="text-4xl font-bold text-foreground mb-6">Cancellation Policy</h1>
 
             <SocialShare
               url="https://cabschennai.in/cancellation-policy"

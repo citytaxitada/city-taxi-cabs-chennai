@@ -46,7 +46,7 @@ const SocialShare = ({ url, title, description }: SocialShareProps) => {
   ];
 
   return (
-    <div className="flex items-center gap-2 py-4 border-y border-border/50">
+    <div className="flex items-center gap-2 py-2 border-y border-border/50">
       <span className="text-sm font-medium text-muted-foreground">Share:</span>
       <div className="flex gap-2">
         {shareLinks.map((link) => (

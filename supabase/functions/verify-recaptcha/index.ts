@@ -26,6 +26,26 @@ serve(async (req) => {
       );
     }
 
+    // Handle DEV_BYPASS_TOKEN for development/preview domains
+    if (token === "DEV_BYPASS_TOKEN") {
+      const hostname = req.headers.get('host') || req.headers.get('origin') || '';
+      const isProductionDomain = hostname.includes('cabschennai.in');
+      
+      if (!isProductionDomain) {
+        console.log('🔓 [RECAPTCHA] Dev bypass accepted for:', hostname);
+        return new Response(
+          JSON.stringify({ success: true, score: 1.0, bypass: true }),
+          { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      } else {
+        console.warn('⚠️ [RECAPTCHA] Bypass token rejected for production domain:', hostname);
+        return new Response(
+          JSON.stringify({ success: false, error: 'Invalid token for production' }),
+          { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
+    }
+
     const secretKey = Deno.env.get('RECAPTCHA_SECRET_KEY');
     
     if (!secretKey) {

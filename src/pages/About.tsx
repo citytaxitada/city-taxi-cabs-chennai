@@ -245,7 +245,7 @@ export default function About() {
         
         <main className="flex-1">
           {/* Breadcrumb */}
-          <div className="container mx-auto px-4 pt-20 pb-4">
+          <div className="container mx-auto px-4 pt-18 pb-1">
             <Breadcrumb>
               <BreadcrumbList>
                 <BreadcrumbItem>
@@ -265,12 +265,12 @@ export default function About() {
           </div>
 
           {/* Timestamp Badge */}
-          <div className="container mx-auto px-4 pt-2 pb-4 flex justify-center">
+          <div className="container mx-auto px-4 pb-2 flex justify-center">
             <TimestampBadge />
           </div>
 
           {/* Hero Section */}
-          <section className="bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-16">
+          <section className="bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-10 md:py-12">
             <div className="container mx-auto px-4">
               <h1 className="text-4xl md:text-5xl font-bold text-center mb-6">
                 About City Cabs Outstation

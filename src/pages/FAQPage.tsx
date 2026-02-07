@@ -253,12 +253,12 @@ const FAQPage = () => {
       
       <main className="min-h-screen">
         {/* Timestamp Badge */}
-        <div className="container px-4 pt-4 pb-2 flex justify-center">
+        <div className="container px-4 pt-18 pb-1 flex justify-center">
           <TimestampBadge />
         </div>
 
         {/* Breadcrumb Navigation */}
-        <nav className="container px-4 py-4" aria-label="Breadcrumb">
+        <nav className="container px-4 py-2" aria-label="Breadcrumb">
           <ol className="flex items-center gap-2 text-sm text-muted-foreground">
             <li>
               <Link to="/" className="flex items-center gap-1 hover:text-primary transition-colors">
@@ -283,7 +283,7 @@ const FAQPage = () => {
         </div>
 
         {/* FAQ Content */}
-        <section className="py-12 md:py-16">
+        <section className="py-8 md:py-10">
           <div className="container px-4">
             {/* Header */}
             <div className="text-center mb-12">

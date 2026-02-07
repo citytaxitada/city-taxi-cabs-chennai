@@ -1,6 +1,7 @@
 import * as React from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { DayPicker } from "react-day-picker";
+import { isToday } from "date-fns";
 
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
@@ -10,6 +11,10 @@ export type CalendarProps = React.ComponentProps<typeof DayPicker>;
 function Calendar({ className, classNames, showOutsideDays = true, ...props }: CalendarProps) {
   // Determine if we're in single mode (not range mode)
   const isSingleMode = props.mode === "single" || !props.mode;
+  
+  // Check if another date (not today) is selected
+  const selectedDate = props.selected as Date | undefined;
+  const hasNonTodaySelection = selectedDate && !isToday(selectedDate);
   
   return (
     <DayPicker
@@ -37,7 +42,10 @@ function Calendar({ className, classNames, showOutsideDays = true, ...props }: C
         day_range_end: isSingleMode ? "" : "day-range-end",
         day_selected:
           "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground focus:bg-primary focus:text-primary-foreground",
-        day_today: "bg-accent text-accent-foreground",
+        // Fade today's indicator when another date is selected
+        day_today: hasNonTodaySelection 
+          ? "bg-accent/30 text-accent-foreground/60" 
+          : "bg-accent text-accent-foreground",
         day_outside:
           "day-outside text-muted-foreground opacity-50 aria-selected:bg-accent/50 aria-selected:text-muted-foreground aria-selected:opacity-30",
         day_disabled: "text-muted-foreground opacity-50",

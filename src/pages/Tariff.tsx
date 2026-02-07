@@ -436,12 +436,12 @@ const Tariff = () => {
         <Header />
         
         {/* Timestamp Badge */}
-        <div className="container px-4 pt-20 pb-2 flex justify-center">
+        <div className="container px-4 pt-18 pb-1 flex justify-center">
           <TimestampBadge />
         </div>
 
         {/* Breadcrumb */}
-        <div className="container px-4 pt-2 pb-4">
+        <div className="container px-4 pb-2">
           <Breadcrumb>
             <BreadcrumbList>
               <BreadcrumbItem>
