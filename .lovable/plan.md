@@ -1,220 +1,194 @@
 
-## Implementation Plan: PageStickyNav Integration, Contact Page SEO Enhancements & Address Updates
 
-This plan covers applying PageStickyNav to remaining pages, adding geo-coordinates for local SEO, updating addresses, and enhancing meta descriptions with location-based keywords.
+## Implementation Plan: Social Share Toggle Enhancement & PageStickyNav Site-Wide Integration
 
----
-
-### 1. Apply PageStickyNav to Remaining Policy Pages
-
-**Files to Update:**
-
-| Page | File Path | Breadcrumb Label |
-|------|-----------|------------------|
-| Refund Policy | `src/pages/RefundPolicy.tsx` | "Refund Policy" |
-| Cancellation Policy | `src/pages/CancellationPolicy.tsx` | "Cancellation Policy" |
-| Terms & Conditions | `src/pages/TermsConditions.tsx` | "Terms & Conditions" |
-| Delivery Policy | `src/pages/DeliveryPolicy.tsx` | "Service Delivery Policy" |
-| Best Practices | `src/pages/BestPractices.tsx` | "Best Practices" |
-
-**Changes for Each:**
-- Add `import PageStickyNav from "@/components/PageStickyNav";`
-- Remove old Breadcrumb, TimestampBadge, and SocialShare components
-- Insert `<PageStickyNav />` component after `<Header />`
-- Remove redundant imports (Breadcrumb components, TimestampBadge, SocialShare)
+This plan addresses adding YouTube, Instagram, and LinkedIn to social share with a toggle-style single icon, and applying PageStickyNav to ALL remaining pages across the site.
 
 ---
 
-### 2. Apply PageStickyNav to Route Pages
+### 1. Enhanced Social Share with Toggle Dropdown
 
-**Files to Update:**
+**Goal:** Combine all social share options (Facebook, Twitter, WhatsApp, LinkedIn, YouTube, Instagram, Copy Link) into a single share icon with a toggle dropdown
 
-| Page | File Path |
-|------|-----------|
-| Routes Hub | `src/pages/Routes.tsx` |
-| Route Page Template | `src/pages/routes/RoutePageTemplate.tsx` |
+**Component:** `src/components/PageStickyNav.tsx`
 
-The RoutePageTemplate is used by all individual route pages (ChennaiToPondicherryTaxi, ChennaiToTirupatiCab, ChennaiToBangaloreTaxi, etc.), so updating the template will automatically apply to all route pages.
+**New Design:**
+- Replace individual social icons with a single Share button
+- Clicking the button toggles a dropdown/popover with all social options
+- Uses Radix Popover or DropdownMenu for smooth toggle interaction
+- Includes: Facebook, Twitter (X), WhatsApp, LinkedIn, YouTube, Instagram, Copy Link
+
+**Social Links:**
+```typescript
+const allShareLinks = [
+  { name: "Facebook", url: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}` },
+  { name: "Twitter", url: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}` },
+  { name: "WhatsApp", url: `https://wa.me/?text=${encodedTitle}%20${encodedUrl}` },
+  { name: "LinkedIn", url: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}` },
+  { name: "YouTube", url: "https://www.youtube.com/@CityCabsChennai" }, // Channel link
+  { name: "Instagram", url: "https://www.instagram.com/cabschennai" }, // Profile link
+  { name: "Copy Link", onClick: copyLink }
+];
+```
+
+**UI Pattern:**
+- Single Share2 icon button on the right side of PageStickyNav
+- Click toggles a dropdown panel with all 7 options in a compact grid or list
+- Each option has an icon + label
+- Dropdown auto-closes on selection
 
 ---
 
-### 3. Contact Page SEO Enhancements
+### 2. Apply PageStickyNav to ALL Remaining Pages
 
-**File:** `src/pages/Contact.tsx`
+**Current Coverage:** Index, About, Contact, ServicesPage, Tariff, FAQPage, PrivacyPolicy, RefundPolicy, CancellationPolicy, TermsConditions, DeliveryPolicy, BestPractices, Routes, RoutePageTemplate
 
-#### 3.1 Add Geo-Coordinates Schema
-Add precise geo-coordinates for enhanced "cabs near me" SEO:
+**Pages Needing PageStickyNav:**
 
-| Location | Latitude | Longitude |
-|----------|----------|-----------|
-| Chennai (Anna Nagar Head Office) | 13.0950 | 80.1995 |
-| Gummidipoondi | 13.4067 | 80.1095 |
-| Sri City | 13.5567 | 79.9895 |
+| Page | File Path | Breadcrumb |
+|------|-----------|------------|
+| Airport Transfers | `src/pages/AirportTransfers.tsx` | Services → Airport Transfers |
+| Outstation Taxi | `src/pages/OutstationTaxiChennai.tsx` | Services → Outstation Taxi |
+| One Way Cab | `src/pages/OneWayCabChennai.tsx` | Services → One Way Cab |
+| Round Trip Taxi | `src/pages/RoundTripTaxiChennai.tsx` | Services → Round Trip |
+| Blog | `src/pages/Blog.tsx` | Blog |
+| Travel Guide | `src/pages/TravelGuide.tsx` | Travel Guide |
+| Sri City | `src/pages/SriCity.tsx` | Sri City |
+| Locations (Chennai) | `src/pages/Locations.tsx` | Locations |
+| Locality Page | `src/pages/LocalityPage.tsx` | Locations → [Locality] |
+| TN Locations Index | `src/pages/TNLocationsIndex.tsx` | Tamil Nadu |
+| TN Location Page | `src/pages/TNLocationPage.tsx` | Tamil Nadu → [District] → [Location] |
+| Data Deletion | `src/pages/DataDeletion.tsx` | Data Deletion |
+| Hotel Comparison | `src/pages/HotelComparison.tsx` | Hotel Comparison |
+| Book Reliable Cab | `src/pages/BookReliableCab.tsx` | Book Reliable Cab |
+| Reliable Cab Service | `src/pages/ReliableCabService.tsx` | Reliable Cab Service |
+| Sitemap | `src/pages/Sitemap.tsx` | Sitemap |
 
-These coordinates will be added to:
-- JSON-LD LocalBusiness schema for each branch
-- GeoCircle/GeoShape service area definitions
-
-#### 3.2 Update Meta Keywords & Description
-Update `seo` object to include local SEO keywords naturally:
-
-**Current:**
-```typescript
-keywords: "Chennai taxi contact, City Cabs phone number, Chennai cab booking, taxi service contact Chennai"
-```
-
-**Updated:**
-```typescript
-keywords: "Chennai taxi contact, cabs near me Chennai, cab near Gummidipoondi, taxi in Sri City, airport cab Chennai, City Cabs booking"
-```
-
-**Updated Description:**
-```typescript
-description: "Contact City Cabs Chennai for reliable taxi services across Chennai, Gummidipoondi, and Sri City. Call +91 8428297982 for 24/7 airport transfers, outstation cabs, and one-way drops."
-```
-
-#### 3.3 Enhance Page Content with Location Keywords
-Add a natural paragraph mentioning service areas with geo-context:
-- "Looking for cabs near Gummidipoondi or taxi in Sri City?"
-- "Airport cab service from Chennai International Airport (MAA)"
-- Natural integration without keyword stuffing
+**Note:** Individual route pages (ChennaiToPondicherryTaxi, ChennaiToTirupatiCab, ChennaiToBangaloreTaxi) use `RoutePageTemplate` which already has PageStickyNav applied.
 
 ---
 
-### 4. Address Updates
+### 3. Page Count Verification
 
-**File:** `src/pages/Contact.tsx`
+**Static Pages (17):**
+- Index, About, Contact, Services, Tariff, FAQ, Privacy, Refund, Cancellation, Terms, Delivery, Best Practices, Blog, Travel Guide, Sri City, Hotel Comparison, Data Deletion, Sitemap
 
-#### 4.1 Update Sri City Address
-**Line 74:** Change `Central Expy` to `Central Expressway`
+**Service Pages (5):**
+- Airport Transfers, Outstation, One Way, Round Trip, Routes Hub
 
-```typescript
-// Current:
-address: "Near KREA University, Central Expy, Appaiahpalem, Chengambakkam, Sri City, Andhra Pradesh 517646"
+**Route Template Pages (3+):**
+- Chennai to Pondicherry, Chennai to Tirupati, Chennai to Bangalore (all use RoutePageTemplate)
 
-// Updated:
-address: "Near KREA University, Central Expressway, Appaiahpalem, Chengambakkam, Sri City, Andhra Pradesh 517646"
-```
+**Dynamic Location Pages:**
+- Locations Hub (Chennai)
+- LocalityPage (50+ Chennai localities from data file)
+- TNLocationsIndex
+- TNLocationPage (442+ Tamil Nadu locations from database)
 
-#### 4.2 Update Gummidipoondi Address
-**Line 69:** Add "Apple Scans" to address
-
-```typescript
-// Current:
-address: "#4/99, K.A.T Complex, GNT Rd, Gummidipoondi, Thiruvallur, Tamil Nadu 601201"
-
-// Updated:
-address: "#4/99, K.A.T Complex, Apple Scans, GNT Road, Gummidipoondi, Thiruvallur, Tamil Nadu 601201"
-```
-
-Also update the corresponding JSON-LD schema entries (lines 164-175 and 184-196).
+**Total Coverage:** All 442+ pages will have PageStickyNav through either:
+1. Direct implementation (static pages)
+2. Template-based (RoutePageTemplate for route pages)
+3. Dynamic page components (LocalityPage, TNLocationPage)
 
 ---
 
-### 5. Enhanced GeoCoordinates Schema for Local SEO
+### 4. Also Update SocialShare.tsx Component
 
-Add enhanced geo-targeting in the schema for "cabs near me" queries:
+The standalone `SocialShare.tsx` component is still used by some pages. Update it to match the new toggle pattern with all 7 social options.
 
-```typescript
-{
-  "@type": "Service",
-  "serviceType": "Taxi Service",
-  "areaServed": [
-    {
-      "@type": "GeoCircle",
-      "geoMidpoint": {
-        "@type": "GeoCoordinates",
-        "latitude": "13.0950",
-        "longitude": "80.1995"
-      },
-      "geoRadius": "50 km",
-      "name": "Chennai Metropolitan Area"
-    },
-    {
-      "@type": "GeoCircle", 
-      "geoMidpoint": {
-        "@type": "GeoCoordinates",
-        "latitude": "13.4067",
-        "longitude": "80.1095"
-      },
-      "geoRadius": "25 km",
-      "name": "Gummidipoondi Area"
-    },
-    {
-      "@type": "GeoCircle",
-      "geoMidpoint": {
-        "@type": "GeoCoordinates",
-        "latitude": "13.5567",
-        "longitude": "79.9895"
-      },
-      "geoRadius": "20 km",
-      "name": "Sri City Area"
-    }
-  ]
-}
-```
+**File:** `src/components/SocialShare.tsx`
 
 ---
 
-## Summary of Changes
+## Summary of Files to Modify
 
-| Task | Files | Changes |
-|------|-------|---------|
-| PageStickyNav - Policy Pages | RefundPolicy, CancellationPolicy, TermsConditions, DeliveryPolicy, BestPractices | Replace breadcrumb/timestamp/social with PageStickyNav |
-| PageStickyNav - Routes | Routes.tsx, RoutePageTemplate.tsx | Add PageStickyNav component |
-| Geo-coordinates SEO | Contact.tsx | Add GeoCircle schema for all 3 locations |
-| Meta keywords update | Contact.tsx | Add "cabs near me", "cab near Gummidipoondi", "taxi in Sri City" |
-| Sri City address fix | Contact.tsx | Change "Central Expy" → "Central Expressway" |
-| Gummidipoondi address fix | Contact.tsx | Add "Apple Scans" and change "GNT Rd" → "GNT Road" |
-| Schema updates | Contact.tsx | Update JSON-LD with corrected addresses |
+| Category | Files | Changes |
+|----------|-------|---------|
+| Core Component | `PageStickyNav.tsx` | Add toggle dropdown with YouTube, Instagram, LinkedIn |
+| Core Component | `SocialShare.tsx` | Add YouTube, Instagram, LinkedIn icons |
+| Service Pages | `AirportTransfers.tsx`, `OutstationTaxiChennai.tsx`, `OneWayCabChennai.tsx`, `RoundTripTaxiChennai.tsx` | Replace breadcrumb/timestamp/social with PageStickyNav |
+| Content Pages | `Blog.tsx`, `TravelGuide.tsx`, `SriCity.tsx` | Replace breadcrumb/timestamp/social with PageStickyNav |
+| Location Pages | `Locations.tsx`, `LocalityPage.tsx`, `TNLocationsIndex.tsx`, `TNLocationPage.tsx` | Replace breadcrumb/timestamp/social with PageStickyNav |
+| Other Pages | `DataDeletion.tsx`, `HotelComparison.tsx`, `BookReliableCab.tsx`, `ReliableCabService.tsx`, `Sitemap.tsx` | Replace breadcrumb/timestamp/social with PageStickyNav |
+
+**Total Files:** ~20 files
 
 ---
 
 ## Technical Details
 
-### PageStickyNav Integration Pattern
+### PageStickyNav with Toggle Share Dropdown
 
-For each policy page, the transformation follows this pattern:
+The component will be enhanced with a Popover-based share menu:
 
-**Before (example from RefundPolicy.tsx):**
 ```tsx
-<Header />
-<main className="flex-grow bg-background">
-  <div className="container mx-auto px-4 py-6">
-    <Breadcrumb className="mb-4">...</Breadcrumb>
-    <div className="flex justify-center mb-4">
-      <TimestampBadge />
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Share2 } from "lucide-react";
+
+// Inside PageStickyNav component:
+<Popover>
+  <PopoverTrigger asChild>
+    <Button variant="ghost" size="icon" className="h-8 w-8">
+      <Share2 className="h-4 w-4" />
+    </Button>
+  </PopoverTrigger>
+  <PopoverContent className="w-48 p-2" align="end">
+    <div className="grid gap-1">
+      {allShareLinks.map((link) => (
+        <Button
+          key={link.name}
+          variant="ghost"
+          size="sm"
+          className="justify-start"
+          onClick={() => link.onClick ? link.onClick() : window.open(link.url, '_blank')}
+        >
+          {link.icon}
+          <span className="ml-2">{link.name}</span>
+        </Button>
+      ))}
     </div>
-    <h1>...</h1>
-    <SocialShare ... />
+  </PopoverContent>
+</Popover>
 ```
 
-**After:**
+### Social Icons SVGs
+
+New icons to add:
+- **LinkedIn:** Standard LinkedIn logo SVG
+- **YouTube:** YouTube play button SVG
+- **Instagram:** Instagram camera SVG
+
+### Dynamic Breadcrumb Examples
+
+For dynamic pages like TNLocationPage:
+
 ```tsx
-<Header />
+const breadcrumbs = [
+  { label: "Tamil Nadu", href: "/tamil-nadu" },
+  { label: location.district, href: `/tamil-nadu/${districtSlug}` },
+  ...(location.taluk ? [{ label: location.taluk, href: `/tamil-nadu/${districtSlug}/${talukSlug}` }] : []),
+  { label: locationName } // Current page - no href
+];
+
 <PageStickyNav 
-  breadcrumbs={[{ label: "Refund Policy" }]}
-  shareUrl="https://cabschennai.in/refund-policy"
-  shareTitle="Refund Policy - City Cabs Chennai"
-  shareDescription="Learn about City Cabs Chennai refund process and timelines."
+  breadcrumbs={breadcrumbs}
+  shareUrl={canonicalUrl}
+  shareTitle={pageTitle}
+  shareDescription={pageDescription}
 />
-<main className="flex-grow bg-background">
-  <div className="container mx-auto px-4 py-6">
-    <h1>...</h1>
 ```
 
-### SEO Keyword Integration (Natural, No Stuffing)
+### Page Transformation Pattern
 
-The Contact page's About section will be enhanced with a location-focused paragraph:
+For each page, the transformation removes:
+- Import of Breadcrumb components
+- Import of TimestampBadge
+- Import of SocialShare
+- Individual breadcrumb JSX
+- Individual timestamp badge JSX
+- Individual social share JSX
 
-```tsx
-<p className="text-lg text-muted-foreground text-justify leading-relaxed">
-  Welcome to City Cabs Chennai, your premier taxi service provider serving Chennai, 
-  Gummidipoondi, Sri City, and surrounding areas. Whether you're looking for a 
-  cab near Gummidipoondi for factory commutes, need a reliable taxi in Sri City 
-  for corporate travel, or require airport transfers from Chennai International 
-  Airport, we've got you covered...
-</p>
-```
+And adds:
+- Import of PageStickyNav
+- Single PageStickyNav component after Header
 
-This ensures keywords appear naturally within helpful content rather than being stuffed into meta tags or repeated unnaturally.
