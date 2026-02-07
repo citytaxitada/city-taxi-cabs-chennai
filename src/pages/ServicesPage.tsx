@@ -1,21 +1,11 @@
 import { lazy, Suspense } from "react";
 import { Helmet } from "react-helmet";
 import Header from "@/components/Header";
-import { Link } from "react-router-dom";
-import { Home, Car, Phone } from "lucide-react";
-import SocialShare from "@/components/SocialShare";
-import TimestampBadge from "@/components/TimestampBadge";
+import { Car, Phone } from "lucide-react";
+import PageStickyNav from "@/components/PageStickyNav";
 import SEOHead from "@/components/SEOHead";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
 
 const Services = lazy(() => import("@/components/Services"));
 const Footer = lazy(() => import("@/components/Footer"));
@@ -190,6 +180,14 @@ const ServicesPage = () => {
 
       <Header />
       
+      {/* Sticky Navigation Bar */}
+      <PageStickyNav 
+        breadcrumbs={[{ label: "Services" }]}
+        shareUrl={pageUrl}
+        shareTitle="Cab Services in Chennai | City Cabs"
+        shareDescription="Professional cab services including outstation trips, airport transfers, local rentals, and tour packages."
+      />
+      
       <main className="min-h-screen bg-background">
         {/* Hero Section */}
         <section className="bg-gradient-to-br from-primary/10 via-background to-accent/10 py-10 md:py-12">
@@ -223,36 +221,6 @@ const ServicesPage = () => {
             </div>
           </div>
         </section>
-
-        {/* Breadcrumb Navigation */}
-        <div className="container px-4 py-2 bg-muted/30">
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbLink asChild>
-                  <Link to="/" className="flex items-center gap-1">
-                    <Home className="h-4 w-4" />
-                    Home
-                  </Link>
-                </BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbPage>Services</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
-        </div>
-
-        {/* Social Share */}
-        <div className="container px-4 py-2">
-          <SocialShare 
-            url={pageUrl} 
-            title="Cab Services in Chennai | City Cabs"
-            description="Professional cab services including outstation trips, airport transfers, local rentals, and tour packages."
-          />
-          <TimestampBadge className="mt-4" />
-        </div>
 
         {/* Services Component */}
         <Suspense fallback={<div className="min-h-[400px] flex items-center justify-center"><div className="animate-pulse bg-muted h-8 w-32 rounded"></div></div>}>

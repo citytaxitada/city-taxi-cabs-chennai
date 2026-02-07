@@ -3,19 +3,11 @@ import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 const Footer = lazy(() => import("@/components/Footer"));
+import PageStickyNav from "@/components/PageStickyNav";
 import SocialShare from "@/components/SocialShare";
-import TimestampBadge from "@/components/TimestampBadge";
 import SEOHead from "@/components/SEOHead";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
 import {
   Accordion,
   AccordionContent,
@@ -30,7 +22,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Phone, MessageCircle, Car, MapPin, Clock, IndianRupee, Home, Users, Briefcase, Info, CheckCircle } from "lucide-react";
+import { Phone, MessageCircle, Car, MapPin, Clock, IndianRupee, Users, Briefcase, Info, CheckCircle } from "lucide-react";
 
 // Pricing data for tables
 const airportTransferSlabs = [
@@ -435,30 +427,13 @@ const Tariff = () => {
       <div className="min-h-screen bg-background">
         <Header />
         
-        {/* Timestamp Badge */}
-        <div className="container px-4 pt-18 pb-1 flex justify-center">
-          <TimestampBadge />
-        </div>
-
-        {/* Breadcrumb */}
-        <div className="container px-4 pb-2">
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbLink asChild>
-                  <Link to="/" className="flex items-center gap-1">
-                    <Home className="h-4 w-4" />
-                    Home
-                  </Link>
-                </BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbPage>Tariff</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
-        </div>
+        {/* Sticky Navigation Bar */}
+        <PageStickyNav 
+          breadcrumbs={[{ label: "Tariff" }]}
+          shareUrl="https://cabschennai.in/tariff"
+          shareTitle={seo.title}
+          shareDescription={seo.description}
+        />
 
         {/* Hero Section */}
         <section className="bg-gradient-to-r from-primary/10 to-secondary/10 py-12">

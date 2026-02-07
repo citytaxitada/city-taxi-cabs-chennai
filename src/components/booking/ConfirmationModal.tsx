@@ -1,7 +1,8 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { CheckCircle2, Copy, MessageCircle } from "lucide-react";
+import { CheckCircle2, Copy, MessageCircle, X } from "lucide-react";
 import { toast } from "sonner";
+import { Link } from "react-router-dom";
 
 interface ConfirmationModalProps {
   open: boolean;
@@ -51,9 +52,28 @@ export const ConfirmationModal = ({
     `Hi! I have a booking with reference ${bookingReference}. Pickup on ${formatDate(bookingDate)} at ${formatTime(bookingTime)}. I need assistance.`
   );
 
+  const navLinks = [
+    { to: "/", label: "Home" },
+    { to: "/services", label: "Services" },
+    { to: "/tariff", label: "Tariff" },
+    { to: "/contact", label: "Contact" },
+    { to: "/faq", label: "FAQ" }
+  ];
+
   return (
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent className="max-w-md p-0 overflow-hidden">
+        {/* Close Button */}
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={onClose}
+          className="absolute right-3 top-3 z-10 h-8 w-8 rounded-full bg-background/80 hover:bg-background"
+        >
+          <X className="h-4 w-4" />
+          <span className="sr-only">Close</span>
+        </Button>
+
         {/* Clean Header with Crystal Clear Logo */}
         <div className="bg-background border-b-4 border-primary pt-6 pb-4 text-center">
           <img 
@@ -79,7 +99,7 @@ export const ConfirmationModal = ({
           </DialogTitle>
         </DialogHeader>
 
-        <div className="space-y-4 px-6 pb-6">
+        <div className="space-y-4 px-6 pb-4">
           {/* PROMINENT Booking Reference Card */}
           <div className="bg-gradient-to-r from-primary to-primary/80 rounded-xl p-5 text-center shadow-lg">
             <p className="text-[11px] text-white/80 uppercase tracking-wider mb-1">Your Booking Reference</p>
@@ -147,7 +167,7 @@ export const ConfirmationModal = ({
             <p className="text-sm font-bold text-foreground">📞 Need Assistance?</p>
             <p className="text-lg font-bold text-primary">+91-84282-97982</p>
             
-            {/* WhatsApp CTA Button */}
+            {/* WhatsApp CTA Button - Fixed link */}
             <a
               href={`https://wa.me/918428297982?text=${whatsappMessage}`}
               target="_blank"
@@ -159,6 +179,24 @@ export const ConfirmationModal = ({
             </a>
             
             <p className="text-xs text-muted-foreground">📧 booking@cabschennai.in</p>
+          </div>
+
+          {/* Internal Navigation Links */}
+          <div className="flex flex-wrap justify-center gap-2 pt-2 border-t border-border/50">
+            {navLinks.map((link, index) => (
+              <span key={link.to} className="flex items-center">
+                <Link 
+                  to={link.to} 
+                  onClick={onClose}
+                  className="text-sm text-primary hover:underline font-medium"
+                >
+                  {link.label}
+                </Link>
+                {index < navLinks.length - 1 && (
+                  <span className="text-muted-foreground/50 mx-2">|</span>
+                )}
+              </span>
+            ))}
           </div>
         </div>
 

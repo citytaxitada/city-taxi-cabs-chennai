@@ -1,27 +1,17 @@
 import { lazy, Suspense } from 'react';
 import { Helmet } from 'react-helmet';
-import { Link } from 'react-router-dom';
 import Header from '@/components/Header';
 const Footer = lazy(() => import('@/components/Footer'));
-import SocialShare from '@/components/SocialShare';
-import TimestampBadge from '@/components/TimestampBadge';
+import PageStickyNav from '@/components/PageStickyNav';
 import SEOHead from '@/components/SEOHead';
 import { Card, CardContent } from '@/components/ui/card';
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Car, Users, Award, Clock, Home } from 'lucide-react';
+import { Car, Users, Award, Clock } from 'lucide-react';
 
 export default function About() {
   const schemaGraph = {
@@ -243,32 +233,15 @@ export default function About() {
       <div className="min-h-screen flex flex-col">
         <Header />
         
+        {/* Sticky Navigation Bar */}
+        <PageStickyNav 
+          breadcrumbs={[{ label: "About" }]}
+          shareUrl="https://cabschennai.in/about"
+          shareTitle="About City Cabs Outstation | Premium Outstation Taxi Service"
+          shareDescription="Your trusted partner for premium outstation cab services in Chennai. Professional drivers, well-maintained fleet, and 24/7 support."
+        />
+        
         <main className="flex-1">
-          {/* Breadcrumb */}
-          <div className="container mx-auto px-4 pt-18 pb-1">
-            <Breadcrumb>
-              <BreadcrumbList>
-                <BreadcrumbItem>
-                  <BreadcrumbLink asChild>
-                    <Link to="/" className="flex items-center gap-1">
-                      <Home className="h-4 w-4" />
-                      Home
-                    </Link>
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                  <BreadcrumbPage>About</BreadcrumbPage>
-                </BreadcrumbItem>
-              </BreadcrumbList>
-            </Breadcrumb>
-          </div>
-
-          {/* Timestamp Badge */}
-          <div className="container mx-auto px-4 pb-2 flex justify-center">
-            <TimestampBadge />
-          </div>
-
           {/* Hero Section */}
           <section className="bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-10 md:py-12">
             <div className="container mx-auto px-4">
@@ -281,15 +254,6 @@ export default function About() {
               </p>
             </div>
           </section>
-
-          {/* Social Share */}
-          <div className="container mx-auto px-4">
-            <SocialShare 
-              url="https://cabschennai.in/about"
-              title="About City Cabs Outstation | Premium Outstation Taxi Service"
-              description="Your trusted partner for premium outstation cab services in Chennai. Professional drivers, well-maintained fleet, and 24/7 support."
-            />
-          </div>
 
           {/* Our Story */}
           <section className="py-16 bg-background" id="our-story">

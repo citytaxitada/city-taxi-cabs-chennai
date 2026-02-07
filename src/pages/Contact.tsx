@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
 import Header from '@/components/Header';
 const Footer = lazy(() => import('@/components/Footer'));
-import TimestampBadge from '@/components/TimestampBadge';
+import PageStickyNav from '@/components/PageStickyNav';
 import SEOHead from '@/components/SEOHead';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -11,15 +11,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
-import { Phone, Mail, MapPin, Clock, MessageCircle, Home, Building2 } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, MessageCircle, Building2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 
@@ -68,18 +60,18 @@ const contactFaqs = [
 
 const branchOffices = [
   {
-    name: "Head Office - Anna Nagar",
+    name: "City Cabs Chennai Head Office - Anna Nagar",
     address: "#W 303, 20th St, C-Sector, Anna Nagar West Extension, Chennai 600101",
     mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.5!2d80.1995!3d13.095!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5264!2sAnna%20Nagar%20West%20Extension!5e0!3m2!1sen!2sin!4v1701590000000!5m2!1sen!2sin"
   },
   {
-    name: "Gummidipoondi Branch",
+    name: "City Cabs Gummidipoondi Branch",
     address: "#4/99, K.A.T Complex, GNT Rd, Gummidipoondi, Thiruvallur, Tamil Nadu 601201",
     mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15532.5!2d80.1095!3d13.4067!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a528d2b5c8a2f75%3A0x6b37f9e6c1c2e8a1!2sGummidipoondi%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1701590000001!5m2!1sen!2sin"
   },
   {
-    name: "Sri City Branch",
-    address: "#H2JF+38F, Sri City, Tada, Andhra Pradesh 524401",
+    name: "City Cabs Sri City Branch",
+    address: "Near KREA University, Central Expy, Appaiahpalem, Chengambakkam, Sri City, Andhra Pradesh 517646",
     mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15524.5!2d79.9895!3d13.5567!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a4d3d7f8c9e1b2d%3A0x5e4a9f8c7b6d5e4a!2sSri%20City%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1701590000002!5m2!1sen!2sin"
   }
 ];
@@ -191,10 +183,10 @@ export default function Contact() {
         "email": "booking@cabschennai.in",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "#H2JF+38F, Sri City, Tada",
+          "streetAddress": "Near KREA University, Central Expy, Appaiahpalem, Chengambakkam",
           "addressLocality": "Sri City",
           "addressRegion": "Andhra Pradesh",
-          "postalCode": "524401",
+          "postalCode": "517646",
           "addressCountry": "IN"
         },
         "geo": {
@@ -334,32 +326,15 @@ export default function Contact() {
       <div className="min-h-screen flex flex-col">
         <Header />
         
+        {/* Sticky Navigation Bar */}
+        <PageStickyNav 
+          breadcrumbs={[{ label: "Contact" }]}
+          shareUrl="https://cabschennai.in/contact"
+          shareTitle={seo.title}
+          shareDescription={seo.description}
+        />
+        
         <main className="flex-1">
-          {/* Breadcrumb */}
-          <div className="container mx-auto px-4 pt-18 pb-1">
-            <Breadcrumb>
-              <BreadcrumbList>
-                <BreadcrumbItem>
-                  <BreadcrumbLink asChild>
-                    <Link to="/" className="flex items-center gap-1">
-                      <Home className="h-4 w-4" />
-                      Home
-                    </Link>
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                  <BreadcrumbPage>Contact</BreadcrumbPage>
-                </BreadcrumbItem>
-              </BreadcrumbList>
-            </Breadcrumb>
-          </div>
-
-          {/* Timestamp Badge */}
-          <div className="container mx-auto px-4 pb-2 flex justify-center">
-            <TimestampBadge />
-          </div>
-
           {/* Contact Information & Form - Moved to Top */}
           <section className="py-12 bg-gradient-to-br from-primary/10 via-background to-secondary/10 border-b-4 border-primary">
             <div className="container mx-auto px-4">
@@ -544,7 +519,7 @@ export default function Contact() {
             <div className="container mx-auto px-4">
               <h2 className="text-3xl font-bold text-center mb-4 text-primary">
                 <Building2 className="inline-block h-8 w-8 mr-2 mb-1" />
-                Our Branch Offices
+                City Cabs Chennai Branch Offices
               </h2>
               <p className="text-center text-muted-foreground mb-10 max-w-2xl mx-auto">
                 Visit any of our conveniently located offices across Tamil Nadu and Andhra Pradesh for in-person assistance with your travel needs.
