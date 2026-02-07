@@ -4,7 +4,7 @@ import { MapPin, Phone, Clock, Car, ChevronRight, Navigation } from "lucide-reac
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
-import TimestampBadge from "@/components/TimestampBadge";
+import PageStickyNav from "@/components/PageStickyNav";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -14,14 +14,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { 
-  Breadcrumb, 
-  BreadcrumbItem, 
-  BreadcrumbLink, 
-  BreadcrumbList, 
-  BreadcrumbPage, 
-  BreadcrumbSeparator 
-} from "@/components/ui/breadcrumb";
 import { getLocalityBySlug, zoneLabels } from "@/data/chennaiLocalities";
 
 const LocalityPage = () => {
@@ -177,37 +169,21 @@ const LocalityPage = () => {
 
       <div className="min-h-screen flex flex-col">
         <Header />
+        
+        <PageStickyNav 
+          breadcrumbs={[
+            { label: "Locations", href: "/locations" },
+            { label: locality.name }
+          ]}
+          shareUrl={canonicalUrl}
+          shareTitle={pageTitle}
+          shareDescription={pageDescription}
+        />
 
         <main className="flex-1">
           {/* Hero Section */}
           <section className="bg-gradient-to-br from-primary/5 via-background to-secondary/5 py-8 md:py-12">
             <div className="container px-4">
-              {/* Timestamp Badge */}
-              <div className="flex justify-center mb-4">
-                <TimestampBadge />
-              </div>
-
-              {/* Breadcrumb */}
-              <Breadcrumb className="mb-6">
-                <BreadcrumbList>
-                  <BreadcrumbItem>
-                    <BreadcrumbLink asChild>
-                      <Link to="/">Home</Link>
-                    </BreadcrumbLink>
-                  </BreadcrumbItem>
-                  <BreadcrumbSeparator />
-                  <BreadcrumbItem>
-                    <BreadcrumbLink asChild>
-                      <Link to="/locations">Locations</Link>
-                    </BreadcrumbLink>
-                  </BreadcrumbItem>
-                  <BreadcrumbSeparator />
-                  <BreadcrumbItem>
-                    <BreadcrumbPage>{locality.name}</BreadcrumbPage>
-                  </BreadcrumbItem>
-                </BreadcrumbList>
-              </Breadcrumb>
-
               <div className="max-w-4xl mx-auto">
                 <div className="flex items-center gap-2 mb-4">
                   <Badge variant="secondary">{zoneLabels[locality.zone]}</Badge>

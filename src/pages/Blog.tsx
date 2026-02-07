@@ -3,19 +3,10 @@ import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 const Footer = lazy(() => import("@/components/Footer"));
-import SocialShare from "@/components/SocialShare";
-import TimestampBadge from "@/components/TimestampBadge";
 import SEOHead from "@/components/SEOHead";
+import PageStickyNav from "@/components/PageStickyNav";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
-import { Calendar, User, Home } from "lucide-react";
+import { Calendar, User } from "lucide-react";
 
 const Blog = () => {
   const blogPosts = [
@@ -180,32 +171,14 @@ const Blog = () => {
       <div className="min-h-screen bg-background">
         <Header />
         
-        <main className="container mx-auto px-4 py-16">
-          {/* Timestamp Badge */}
-          <div className="flex justify-center pt-4 pb-2">
-            <TimestampBadge />
-          </div>
-
-          {/* Breadcrumb */}
-          <div className="pt-4 pb-8">
-            <Breadcrumb>
-              <BreadcrumbList>
-                <BreadcrumbItem>
-                  <BreadcrumbLink asChild>
-                    <Link to="/" className="flex items-center gap-1">
-                      <Home className="h-4 w-4" />
-                      Home
-                    </Link>
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                  <BreadcrumbPage>Blog</BreadcrumbPage>
-                </BreadcrumbItem>
-              </BreadcrumbList>
-            </Breadcrumb>
-          </div>
-
+        <PageStickyNav 
+          breadcrumbs={[{ label: "Blog" }]}
+          shareUrl="https://cabschennai.in/blog"
+          shareTitle="Travel Blog - City Cabs Chennai"
+          shareDescription="Travel tips, destination guides, and expert advice for journeys across Tamil Nadu and South India."
+        />
+        
+        <main className="container mx-auto px-4 py-8">
           <div className="max-w-4xl mx-auto">
             <h1 className="text-4xl md:text-5xl font-bold text-center mb-4 text-primary">
               Travel Blog
@@ -214,14 +187,7 @@ const Blog = () => {
               Discover travel tips, destination guides, and expert advice for your journeys across Tamil Nadu
             </p>
 
-            {/* Social Share */}
-            <SocialShare 
-              url="https://cabschennai.in/blog"
-              title="Travel Blog - City Cabs Chennai"
-              description="Travel tips, destination guides, and expert advice for journeys across Tamil Nadu and South India."
-            />
-
-            <div className="space-y-8 mt-8">
+            <div className="space-y-8">
               {blogPosts.map((post) => (
                 <Card key={post.id} className="overflow-hidden hover:shadow-lg transition-shadow">
                   <div className="md:flex">

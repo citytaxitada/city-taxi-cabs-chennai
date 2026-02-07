@@ -2,26 +2,17 @@ import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import SocialShare from "@/components/SocialShare";
-import TimestampBadge from "@/components/TimestampBadge";
 import SEOHead from "@/components/SEOHead";
+import PageStickyNav from "@/components/PageStickyNav";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { MapPin, Clock, Car, Building2, GraduationCap, Phone, MessageCircle, Home } from "lucide-react";
+import { MapPin, Clock, Car, Building2, GraduationCap, Phone, MessageCircle } from "lucide-react";
 
 const SriCity = () => {
   const schemaGraph = {
@@ -252,30 +243,12 @@ const SriCity = () => {
       <div className="min-h-screen bg-background">
         <Header />
         
-        {/* Timestamp Badge */}
-        <div className="container px-4 pt-20 pb-2 flex justify-center">
-          <TimestampBadge />
-        </div>
-
-        {/* Breadcrumb */}
-        <div className="container px-4 pt-2 pb-4">
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbLink asChild>
-                  <Link to="/" className="flex items-center gap-1">
-                    <Home className="h-4 w-4" />
-                    Home
-                  </Link>
-                </BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbPage>Sri City</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
-        </div>
+        <PageStickyNav 
+          breadcrumbs={[{ label: "Sri City" }]}
+          shareUrl="https://cabschennai.in/sri-city"
+          shareTitle="Chennai to Sri City Cab Service | Krea University Taxi"
+          shareDescription="Direct taxi from Chennai Airport to Sri City, Krea University, Tada. One-way from ₹3000. Book 24/7."
+        />
 
         {/* Hero Section */}
         <section className="bg-gradient-to-r from-primary/10 to-secondary/10 py-12">
@@ -288,15 +261,6 @@ const SriCity = () => {
             </p>
           </div>
         </section>
-
-        {/* Social Share */}
-        <div className="container px-4">
-          <SocialShare 
-            url="https://cabschennai.in/sri-city"
-            title="Chennai to Sri City Cab Service | Krea University Taxi"
-            description="Direct taxi from Chennai Airport to Sri City, Krea University, Tada. One-way from ₹3000. Book 24/7."
-          />
-        </div>
 
         {/* Main Content */}
         <section className="container px-4 py-12">
