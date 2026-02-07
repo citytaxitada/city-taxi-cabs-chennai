@@ -877,7 +877,7 @@ const Tariff = () => {
             <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
               <CardTitle className="flex items-center gap-2">
                 <Car className="h-6 w-6 text-primary" />
-                Choose Your Vehicle
+                Choose Your One Way Drop Taxi Vehicle
               </CardTitle>
             </CardHeader>
             <CardContent className="p-6">
