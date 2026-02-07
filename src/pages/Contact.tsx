@@ -336,7 +336,7 @@ export default function Contact() {
         
         <main className="flex-1">
           {/* Breadcrumb */}
-          <div className="container mx-auto px-4 pt-20 pb-4">
+          <div className="container mx-auto px-4 pt-18 pb-1">
             <Breadcrumb>
               <BreadcrumbList>
                 <BreadcrumbItem>
@@ -356,7 +356,7 @@ export default function Contact() {
           </div>
 
           {/* Timestamp Badge */}
-          <div className="container mx-auto px-4 pt-2 pb-4 flex justify-center">
+          <div className="container mx-auto px-4 pb-2 flex justify-center">
             <TimestampBadge />
           </div>
 

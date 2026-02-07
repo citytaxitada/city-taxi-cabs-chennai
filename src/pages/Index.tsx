@@ -354,7 +354,7 @@ const Index = () => {
         <Header />
         <main className="flex-1">
           {/* Breadcrumb for SEO */}
-          <nav aria-label="Breadcrumb" className="container mx-auto px-4 pt-20 pb-2">
+          <nav aria-label="Breadcrumb" className="container mx-auto px-4 pt-18 pb-1">
             <Breadcrumb>
               <BreadcrumbList>
                 <BreadcrumbItem>
@@ -367,7 +367,7 @@ const Index = () => {
             </Breadcrumb>
           </nav>
           {/* Timestamp Badge */}
-          <div className="flex justify-center pb-2">
+          <div className="flex justify-center pb-1">
             <TimestampBadge />
           </div>
           <Hero />

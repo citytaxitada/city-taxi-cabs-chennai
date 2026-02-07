@@ -192,7 +192,7 @@ const ServicesPage = () => {
       
       <main className="min-h-screen bg-background">
         {/* Hero Section */}
-        <section className="bg-gradient-to-br from-primary/10 via-background to-accent/10 py-16 md:py-24">
+        <section className="bg-gradient-to-br from-primary/10 via-background to-accent/10 py-10 md:py-12">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center">
               <Badge variant="secondary" className="mb-4">
@@ -225,7 +225,7 @@ const ServicesPage = () => {
         </section>
 
         {/* Breadcrumb Navigation */}
-        <div className="container px-4 py-4 bg-muted/30">
+        <div className="container px-4 py-2 bg-muted/30">
           <Breadcrumb>
             <BreadcrumbList>
               <BreadcrumbItem>
@@ -245,7 +245,7 @@ const ServicesPage = () => {
         </div>
 
         {/* Social Share */}
-        <div className="container px-4 py-4">
+        <div className="container px-4 py-2">
           <SocialShare 
             url={pageUrl} 
             title="Cab Services in Chennai | City Cabs"
