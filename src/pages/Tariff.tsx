@@ -118,8 +118,8 @@ const popularRoutesPricing = [
   {
     route: "Chennai to Sri City, Krea University",
     distance: "90 km",
-    sedan: "₹3,000",
-    suv: "₹5,500",
+    sedan: "₹3,000+",
+    suv: "₹5,500+",
     maxiCab: "₹12,500+",
   },
   { route: "Chennai to Madurai", distance: "460 km", sedan: "₹8,500+", suv: "₹12,000+", maxiCab: "₹28,000+" },
