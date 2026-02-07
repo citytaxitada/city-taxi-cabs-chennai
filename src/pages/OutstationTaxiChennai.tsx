@@ -3,26 +3,17 @@ import { Helmet } from "react-helmet";
 import { Link, useNavigate } from "react-router-dom";
 import Header from "@/components/Header";
 import SEOHead from "@/components/SEOHead";
-import TimestampBadge from "@/components/TimestampBadge";
-import SocialShare from "@/components/SocialShare";
+import PageStickyNav from "@/components/PageStickyNav";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Home, Car, Phone, MapPin, Navigation, Shield, Clock, Star, Route, Plane } from "lucide-react";
+import { Car, Phone, MapPin, Navigation, Shield, Clock, Star, Route, Plane } from "lucide-react";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -152,37 +143,18 @@ const OutstationTaxiChennai = () => {
 
       <div className="min-h-screen flex flex-col">
         <Header />
+        
+        <PageStickyNav 
+          breadcrumbs={[
+            { label: "Services", href: "/services" },
+            { label: "Outstation Taxi Chennai" }
+          ]}
+          shareUrl={pageUrl}
+          shareTitle={pageTitle}
+          shareDescription={pageDescription}
+        />
 
         <main className="flex-1">
-          <div className="container mx-auto px-2 sm:px-4 pt-20 pb-4">
-            <Breadcrumb>
-              <BreadcrumbList>
-                <BreadcrumbItem>
-                  <BreadcrumbLink asChild>
-                    <Link to="/" className="flex items-center gap-1">
-                      <Home className="h-4 w-4" />
-                      Home
-                    </Link>
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                  <BreadcrumbLink asChild>
-                    <Link to="/services">Services</Link>
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                  <BreadcrumbPage>Outstation Taxi Chennai</BreadcrumbPage>
-                </BreadcrumbItem>
-              </BreadcrumbList>
-            </Breadcrumb>
-          </div>
-
-          <div className="container mx-auto px-2 sm:px-4 pb-4 flex justify-center">
-            <TimestampBadge />
-          </div>
-
           {/* UNIQUE Hero - Network/Coverage Focus */}
           <section className="bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-8 md:py-12">
             <div className="container mx-auto px-2 sm:px-4">
@@ -233,10 +205,6 @@ const OutstationTaxiChennai = () => {
               </div>
             </div>
           </section>
-
-          <div className="container mx-auto px-2 sm:px-4 py-4">
-            <SocialShare url={pageUrl} title={pageTitle} description={pageDescription} />
-          </div>
 
           {/* UNIQUE Layout: Route Corridors FIRST */}
           <section className="py-8 sm:py-12 bg-background">

@@ -3,25 +3,16 @@ import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
-import SocialShare from "@/components/SocialShare";
-import TimestampBadge from "@/components/TimestampBadge";
+import PageStickyNav from "@/components/PageStickyNav";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { MapPin, Clock, Car, Camera, Phone, MessageCircle, Home } from "lucide-react";
+import { MapPin, Clock, Car, Camera, Phone, MessageCircle } from "lucide-react";
 
 const TravelGuide = () => {
   const schemaGraph = {
@@ -280,30 +271,12 @@ const TravelGuide = () => {
       <div className="min-h-screen bg-background">
         <Header />
         
-        {/* Timestamp Badge */}
-        <div className="container px-4 pt-20 pb-2 flex justify-center">
-          <TimestampBadge />
-        </div>
-
-        {/* Breadcrumb */}
-        <div className="container px-4 pt-2 pb-4">
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbLink asChild>
-                  <Link to="/" className="flex items-center gap-1">
-                    <Home className="h-4 w-4" />
-                    Home
-                  </Link>
-                </BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbPage>Travel Guide</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
-        </div>
+        <PageStickyNav 
+          breadcrumbs={[{ label: "Travel Guide" }]}
+          shareUrl="https://cabschennai.in/travel-guide"
+          shareTitle="Mahabalipuram & Kanchipuram Travel Guide from Chennai Airport"
+          shareDescription="Complete travel guide with distances, routes, attractions, and cab booking information for Tamil Nadu heritage sites."
+        />
 
         {/* Hero Section */}
         <section className="bg-gradient-to-r from-primary/10 to-secondary/10 py-12">
@@ -316,15 +289,6 @@ const TravelGuide = () => {
             </p>
           </div>
         </section>
-
-        {/* Social Share */}
-        <div className="container px-4">
-          <SocialShare 
-            url="https://cabschennai.in/travel-guide"
-            title="Mahabalipuram & Kanchipuram Travel Guide from Chennai Airport"
-            description="Complete travel guide with distances, routes, attractions, and cab booking information for Tamil Nadu heritage sites."
-          />
-        </div>
 
         {/* Main Content */}
         <section className="container px-4 py-12">

@@ -5,6 +5,7 @@ import { Plane, MapPin, Clock, Shield, Phone, Car, ArrowRight, Star, Users, Brie
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
+import PageStickyNav from "@/components/PageStickyNav";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -246,6 +247,16 @@ const AirportTransfers = () => {
       </Helmet>
 
       <Header />
+      
+      <PageStickyNav 
+        breadcrumbs={[
+          { label: "Services", href: "/services" },
+          { label: "Airport Transfers" }
+        ]}
+        shareUrl="https://cabschennai.in/airport-transfers"
+        shareTitle="Chennai Airport Taxi Service | City Cabs"
+        shareDescription="Chennai Airport taxi from ₹600. 24/7 pickup, flight tracking, meet & greet."
+      />
 
       <main className="min-h-screen bg-background">
         {/* Hero Section */}

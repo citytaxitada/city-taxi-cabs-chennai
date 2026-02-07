@@ -4,20 +4,12 @@ import { Link } from "react-router-dom";
 import { Search, MapPin, Filter, ChevronRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import TimestampBadge from "@/components/TimestampBadge";
+import PageStickyNav from "@/components/PageStickyNav";
 import SEOHead from "@/components/SEOHead";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { 
-  Breadcrumb, 
-  BreadcrumbItem, 
-  BreadcrumbLink, 
-  BreadcrumbList, 
-  BreadcrumbPage, 
-  BreadcrumbSeparator 
-} from "@/components/ui/breadcrumb";
 import { chennaiLocalities, zoneLabels } from "@/data/chennaiLocalities";
 
 type ZoneFilter = 'all' | 'north' | 'south' | 'central' | 'west';
@@ -123,30 +115,17 @@ const Locations = () => {
       <div className="min-h-screen flex flex-col">
         <Header />
         
+        <PageStickyNav 
+          breadcrumbs={[{ label: "Locations" }]}
+          shareUrl="https://cabschennai.in/locations"
+          shareTitle="Chennai Cab Service Locations | All Areas Covered | City Cabs"
+          shareDescription="Find cab services in all Chennai localities - Anna Nagar, T. Nagar, Adyar, Velachery, OMR, Tambaram & more."
+        />
+        
         <main className="flex-1">
           {/* Hero Section */}
           <section className="bg-gradient-to-br from-primary/5 via-background to-secondary/5 py-8 md:py-12">
             <div className="container px-4">
-              {/* Timestamp Badge */}
-              <div className="flex justify-center mb-4">
-                <TimestampBadge />
-              </div>
-
-              {/* Breadcrumb */}
-              <Breadcrumb className="mb-6">
-                <BreadcrumbList>
-                  <BreadcrumbItem>
-                    <BreadcrumbLink asChild>
-                      <Link to="/">Home</Link>
-                    </BreadcrumbLink>
-                  </BreadcrumbItem>
-                  <BreadcrumbSeparator />
-                  <BreadcrumbItem>
-                    <BreadcrumbPage>Locations</BreadcrumbPage>
-                  </BreadcrumbItem>
-                </BreadcrumbList>
-              </Breadcrumb>
-
               <div className="text-center max-w-3xl mx-auto">
                 <h1 className="text-3xl md:text-4xl font-bold mb-4">
                   Chennai <span className="text-primary">Cab Service</span> Locations

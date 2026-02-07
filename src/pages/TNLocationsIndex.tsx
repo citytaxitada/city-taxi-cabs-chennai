@@ -5,6 +5,7 @@ import { MapPin, Search, ArrowLeft } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
+import PageStickyNav from "@/components/PageStickyNav";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
@@ -142,14 +143,17 @@ const TNLocationsIndex = () => {
       <div className="min-h-screen flex flex-col">
         <Header />
 
+        <PageStickyNav 
+          breadcrumbs={[{ label: "Tamil Nadu" }]}
+          shareUrl="https://cabschennai.in/tamil-nadu"
+          shareTitle="Tamil Nadu Cab Service | All Districts | City Cabs Chennai"
+          shareDescription="Book outstation cab service from Chennai to all districts in Tamil Nadu."
+        />
+
         <main className="flex-1">
           {/* Hero - Mobile Optimized */}
           <section className="bg-gradient-to-br from-primary/5 via-background to-secondary/5 py-6 md:py-12">
             <div className="container-compact px-2 sm:px-4">
-              <Button variant="ghost" size="sm" onClick={() => navigate(-1)} className="gap-1 mb-3">
-                <ArrowLeft className="w-4 h-4" />
-                Back
-              </Button>
               <div className="text-center">
                 <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3">
                   Outstation Cab Service to{' '}
