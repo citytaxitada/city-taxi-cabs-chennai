@@ -120,7 +120,7 @@ const popularRoutesPricing = [
     distance: "90 km",
     sedan: "₹3,000",
     suv: "₹5,500",
-    maxiCab: "₹12,500",
+    maxiCab: "₹12,500+",
   },
   { route: "Chennai to Madurai", distance: "460 km", sedan: "₹8,500+", suv: "₹12,000+", maxiCab: "₹28,000+" },
   { route: "Chennai to Coimbatore", distance: "510 km", sedan: "₹9,000+", suv: "₹13,000+", maxiCab: "₹30,000+" },
