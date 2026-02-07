@@ -1,18 +1,8 @@
 import { Helmet } from "react-helmet";
-import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
-import SocialShare from "@/components/SocialShare";
-import TimestampBadge from "@/components/TimestampBadge";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+import PageStickyNav from "@/components/PageStickyNav";
 
 const BestPractices = () => {
   const structuredData = {
@@ -173,33 +163,15 @@ const BestPractices = () => {
       </Helmet>
       <div className="min-h-screen flex flex-col">
         <Header />
+        <PageStickyNav 
+          breadcrumbs={[{ label: "Best Practices" }]}
+          shareUrl="https://cabschennai.in/best-practices"
+          shareTitle="Best Practices - Cab Booking | City Cabs Chennai"
+          shareDescription="Tips and best practices for booking and using cab services safely with City Cabs Chennai."
+        />
         <main className="flex-grow bg-background">
-          <div className="container mx-auto px-4 py-8">
-            <Breadcrumb className="mb-6">
-              <BreadcrumbList>
-                <BreadcrumbItem>
-                  <BreadcrumbLink asChild>
-                    <Link to="/">Home</Link>
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                  <BreadcrumbPage>Best Practices</BreadcrumbPage>
-                </BreadcrumbItem>
-              </BreadcrumbList>
-            </Breadcrumb>
-            
-            <div className="flex justify-center mb-6">
-              <TimestampBadge />
-            </div>
-
-            <h1 className="text-4xl font-bold text-foreground mb-8">Best Practices - Cab Booking</h1>
-            
-            <SocialShare
-              url="https://cabschennai.in/best-practices"
-              title="Best Practices - Cab Booking | City Cabs Chennai"
-              description="Tips and best practices for booking and using cab services safely with City Cabs Chennai."
-            />
+          <div className="container mx-auto px-4 py-6">
+            <h1 className="text-4xl font-bold text-foreground mb-6">Best Practices - Cab Booking</h1>
             
             <article className="prose prose-lg max-w-none text-foreground/90 space-y-6">
               <section>

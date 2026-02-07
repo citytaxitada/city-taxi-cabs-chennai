@@ -1,18 +1,8 @@
 import { Helmet } from "react-helmet";
-import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
-import SocialShare from "@/components/SocialShare";
-import TimestampBadge from "@/components/TimestampBadge";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+import PageStickyNav from "@/components/PageStickyNav";
 
 const RefundPolicy = () => {
   const structuredData = {
@@ -151,33 +141,15 @@ const RefundPolicy = () => {
       </Helmet>
       <div className="min-h-screen flex flex-col">
         <Header />
+        <PageStickyNav 
+          breadcrumbs={[{ label: "Refund Policy" }]}
+          shareUrl="https://cabschennai.in/refund-policy"
+          shareTitle="Refund Policy - City Cabs Chennai"
+          shareDescription="Learn about City Cabs Chennai refund process and timelines."
+        />
         <main className="flex-grow bg-background">
           <div className="container mx-auto px-4 py-6">
-            <Breadcrumb className="mb-4">
-              <BreadcrumbList>
-                <BreadcrumbItem>
-                  <BreadcrumbLink asChild>
-                    <Link to="/">Home</Link>
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                  <BreadcrumbPage>Refund Policy</BreadcrumbPage>
-                </BreadcrumbItem>
-              </BreadcrumbList>
-            </Breadcrumb>
-            
-            <div className="flex justify-center mb-4">
-              <TimestampBadge />
-            </div>
-
             <h1 className="text-4xl font-bold text-foreground mb-6">Refund Policy</h1>
-            
-            <SocialShare
-              url="https://cabschennai.in/refund-policy"
-              title="Refund Policy - City Cabs Chennai"
-              description="Learn about City Cabs Chennai refund process and timelines."
-            />
             
             <article className="prose prose-lg max-w-none text-foreground/90 space-y-6">
               <section>
