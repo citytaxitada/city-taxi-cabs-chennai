@@ -1,161 +1,163 @@
 
-# Plan: Fix 21 Review Snippet Errors Across All Affected Pages
 
-## Problem Summary
+## Implementation Plan: Google Analytics, reCAPTCHA Fix, Calendar Styling & UX Improvements
 
-Google Search Console reports 21 pages with two review snippet errors:
-1. `Either "ratingCount" or "reviewCount" should be specified`
-2. `Missing field "ratingValue"`
-
-These errors occur on pages that have `TaxiService`, `LocalBusiness`, or `Service` schema types without the required `AggregateRating` object.
-
-## Affected Pages (Grouped by Template)
-
-### Group 1: TNLocationPage.tsx (5+ pages)
-- /tamil-nadu/coimbatore
-- /tamil-nadu/thanjavur
-- /tamil-nadu/salem
-- /tamil-nadu/madurai
-- /tamil-nadu/tiruchirappalli
-- /tamil-nadu/kanchipuram
-
-### Group 2: LocalityPage.tsx (3 pages)
-- /chennai/velachery
-- /chennai/ecr
-- /chennai/porur
-
-### Group 3: Standalone Pages (12 pages)
-- /contact - Contact.tsx
-- /faq - FAQPage.tsx
-- /sri-city - SriCity.tsx
-- /best-practices - BestPractices.tsx
-- /refund-policy - RefundPolicy.tsx
-- /data-deletion - DataDeletion.tsx
-- /terms-conditions - TermsConditions.tsx
-- /round-trip-taxi-chennai - RoundTripTaxiChennai.tsx
-- /tariff - Tariff.tsx
-- /travel-guide - TravelGuide.tsx
-- /about - About.tsx
+This plan addresses your multi-part request covering analytics integration, booking flow fixes, visual improvements, and spacing optimization.
 
 ---
 
-## Solution: Add AggregateRating to All Schema Markup
+### 1. Google Analytics for Ad Performance Tracking
 
-Per the project's centralized template architecture, I will add the consistent `AggregateRating` object to all affected pages:
+**Goal:** Add tracking code `G-7RMK0VW792` without affecting page speed
 
-```text
-{
-  "@type": "AggregateRating",
-  "ratingValue": "4.8",
-  "bestRating": "5",
-  "worstRating": "1",
-  "ratingCount": "2450",
-  "reviewCount": "1850"
-}
-```
+**Approach:**
+- Add the tracking script to `index.html` using the `defer` attribute and non-blocking loading pattern
+- Place it alongside existing GA4 codes (G-D9J5PQYECS and G-3CNEFRGGR7)
+- Use `preconnect` for Google Tag Manager domain if not already present
 
-This references the centralized rating from Index.tsx for consistency.
+**File:** `index.html`
 
 ---
 
-## Implementation Details
+### 2. Fix reCAPTCHA Security Issue
 
-### File 1: src/pages/TNLocationPage.tsx
-- Add `aggregateRating` to the `TaxiService` schema (line ~413-425)
-- This template serves 350+ Tamil Nadu location pages
-- One change fixes all TN location pages
+**Problem:** Booking cannot complete due to reCAPTCHA verification failures. The current implementation:
+- Uses a specific site key that may have domain restrictions
+- In dev/preview domains, the bypass mode should allow bookings to proceed
+- Backend has proper verification but frontend may not be handling edge cases
 
-### File 2: src/pages/LocalityPage.tsx
-- Add `aggregateRating` to the `LocalBusiness` schema (line ~57-93)
-- Add `aggregateRating` to the `Service` schema (line ~106-115)
-- This template serves 30 Chennai locality pages
-- One change fixes all Chennai locality pages
+**Root Cause Analysis:**
+Looking at the code, when reCAPTCHA verification fails or times out on preview domains, the `DEV_BYPASS_TOKEN` is sent to the backend. However, the backend (`verify-recaptcha` edge function) doesn't recognize this token and returns an error.
 
-### File 3: src/pages/Contact.tsx
-- Add `aggregateRating` to the `TaxiService` schema (line ~254-269)
-- Add `aggregateRating` to all three `LocalBusiness` schemas (HQ, Gummidipoondi, Sri City branches)
+**Solution:**
+1. Update the `verify-recaptcha` edge function to recognize `DEV_BYPASS_TOKEN` and return success for non-production domains
+2. Add proper hostname validation to ensure bypass only works on preview/dev domains
+3. Improve frontend error handling and user feedback
 
-### File 4: src/pages/FAQPage.tsx
-- The current schema only has FAQPage and WebPage types
-- Add `TaxiService` with `aggregateRating` to fix the review snippet eligibility
-
-### File 5: src/pages/SriCity.tsx
-- Add `aggregateRating` to the `TaxiService` schema (line ~66-72)
-- Add `aggregateRating` to the `LocalBusiness` schema (line ~176-196)
-
-### File 6: src/pages/Tariff.tsx
-- Add `aggregateRating` to the `TaxiService` schema (line ~204-220)
-- Add `aggregateRating` to the `LocalBusiness` schema (line ~361-368)
-
-### File 7: src/pages/RoundTripTaxiChennai.tsx
-- Add `aggregateRating` to the `Service` schema (line ~67-80)
-
-### File 8: src/pages/About.tsx
-- The `LocalBusiness` schema already references `aggregateRating` via `@id` (line 54)
-- Verify the referenced `@id` exists in the graph or add the full object
-
-### Remaining Files (to check and fix similarly):
-- src/pages/BestPractices.tsx
-- src/pages/RefundPolicy.tsx
-- src/pages/DataDeletion.tsx
-- src/pages/TermsConditions.tsx
-- src/pages/TravelGuide.tsx
+**Files:**
+- `supabase/functions/verify-recaptcha/index.ts` - Add bypass token handling
+- `src/components/ReCaptcha.tsx` - Improve error handling
+- `src/components/booking/BookingForm.tsx` - Better error messages
 
 ---
 
-## Technical Approach
+### 3. Date Picker Current Date Styling
 
-For each file, I will add the `aggregateRating` property to existing `TaxiService`, `LocalBusiness`, or `Service` schema objects:
+**Goal:** When a user selects another date, the current day indicator should appear faded
 
-```javascript
-{
-  "@type": "TaxiService",
-  // ... existing properties
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.8",
-    "bestRating": "5",
-    "worstRating": "1",
-    "ratingCount": "2450",
-    "reviewCount": "1850"
+**Current State:** The calendar shows `day_today` with `bg-accent text-accent-foreground` styling regardless of selection state
+
+**Solution:**
+Update the `Calendar` component to apply a faded style to today's date when a different date is selected. This requires checking if there's a selected value and if it differs from today.
+
+**File:** `src/components/ui/calendar.tsx`
+
+**Change:** Modify `day_today` styling to be conditional:
+- When today IS selected: full accent colors
+- When another date is selected: faded/muted version (e.g., `opacity-50` or lighter background)
+
+---
+
+### 4. Invoice Section Location
+
+The invoice functionality is located in the **Admin Dashboard** under the booking details:
+
+1. Go to `/admin` (Admin Dashboard)
+2. Navigate to **Bookings** tab
+3. Click the **Edit** (pencil icon) on any booking
+4. In the booking details dialog, you'll find the **Notifications** section at the bottom
+5. The "Send Tax Invoice" checkbox is there
+6. **Auto-Invoice:** When a booking status is set to "Completed" AND payment status is "Paid", the invoice is automatically sent
+
+---
+
+### 5. Reduce Unwanted Blank Space Across Pages
+
+**Problem:** Excessive spacing around:
+- Breadcrumbs
+- Timestamp badges
+- Headings
+- Social share icons
+
+**Analysis of Current Spacing:**
+- `Index.tsx`: Breadcrumb has `pt-20 pb-2`, Timestamp has `pb-2` with centered flex
+- `About.tsx`: Breadcrumb has `pt-20 pb-4`, Timestamp has `pt-2 pb-4`
+- `Contact.tsx`: Breadcrumb has `pt-20 pb-4`, Timestamp has `pt-2 pb-4`
+- `ServicesPage.tsx`: Hero section has `py-16 md:py-24`, then breadcrumb with `py-4`, social share with `py-4`
+- `Tariff.tsx`: Similar pattern with `pt-20 pb-4` for breadcrumb
+
+**Proposed Changes:**
+Standardize and tighten spacing across all pages:
+
+| Element | Current | Proposed |
+|---------|---------|----------|
+| Breadcrumb container | `pt-20 pb-4` | `pt-18 pb-1` |
+| Timestamp wrapper | `pt-2 pb-4` | `pb-2` (remove top padding) |
+| Social Share | `py-4` | `py-2` |
+| Section padding (hero/content) | `py-16` | `py-10 md:py-12` |
+
+**Files to Update:**
+- `src/pages/Index.tsx`
+- `src/pages/About.tsx`
+- `src/pages/Contact.tsx`
+- `src/pages/ServicesPage.tsx`
+- `src/pages/Tariff.tsx`
+- `src/pages/FAQPage.tsx`
+- `src/pages/TermsConditions.tsx`
+- `src/pages/PrivacyPolicy.tsx`
+- `src/pages/RefundPolicy.tsx`
+- `src/pages/CancellationPolicy.tsx`
+- (And other similar page files)
+
+**SocialShare Component:**
+- `src/components/SocialShare.tsx` - Reduce `py-4` to `py-2`
+
+---
+
+## Summary of Changes
+
+| Task | Files | Priority |
+|------|-------|----------|
+| Add GA tracking code | `index.html` | High |
+| Fix reCAPTCHA bypass | `verify-recaptcha/index.ts`, `ReCaptcha.tsx`, `BookingForm.tsx` | Critical |
+| Date picker today styling | `calendar.tsx` | Medium |
+| Reduce page spacing | ~15+ page files, `SocialShare.tsx` | High |
+
+---
+
+## Technical Details
+
+### reCAPTCHA Bypass Fix (Critical)
+
+The edge function will be updated to:
+
+```typescript
+// Check for development bypass token
+if (token === "DEV_BYPASS_TOKEN") {
+  const hostname = req.headers.get('host') || '';
+  const isProductionDomain = hostname.includes('cabschennai.in');
+  
+  if (!isProductionDomain) {
+    console.log('🔓 [RECAPTCHA] Dev bypass accepted for:', hostname);
+    return new Response(
+      JSON.stringify({ success: true, score: 1.0, bypass: true }),
+      { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+    );
   }
 }
 ```
 
----
+### Calendar Today Styling Fix
 
-## Verification After Implementation
+The calendar will check if selected date differs from today and apply conditional styling:
 
-1. Test each affected URL in Google Rich Results Test
-2. Confirm no "Missing ratingValue" or "Missing ratingCount" errors
-3. Verify schema validates without warnings
-4. Request re-crawl in Google Search Console for priority pages
+```typescript
+day_today: cn(
+  "bg-accent text-accent-foreground",
+  // When selected and not today, fade today's indicator
+  props.selected && !isToday(props.selected as Date) && "bg-accent/30 text-accent-foreground/60"
+),
+```
 
----
+This plan ensures smooth booking flow, proper analytics tracking, and improved UX with tighter, more professional spacing throughout the site.
 
-## Files to be Modified
-
-| File | Changes |
-|------|---------|
-| src/pages/TNLocationPage.tsx | Add aggregateRating to TaxiService |
-| src/pages/LocalityPage.tsx | Add aggregateRating to LocalBusiness and Service |
-| src/pages/Contact.tsx | Add aggregateRating to TaxiService and LocalBusiness schemas |
-| src/pages/FAQPage.tsx | Add TaxiService with aggregateRating |
-| src/pages/SriCity.tsx | Add aggregateRating to TaxiService and LocalBusiness |
-| src/pages/Tariff.tsx | Add aggregateRating to TaxiService and LocalBusiness |
-| src/pages/RoundTripTaxiChennai.tsx | Add aggregateRating to Service |
-| src/pages/About.tsx | Verify/add aggregateRating reference |
-| src/pages/BestPractices.tsx | Add aggregateRating if needed |
-| src/pages/RefundPolicy.tsx | Add aggregateRating if needed |
-| src/pages/DataDeletion.tsx | Add aggregateRating if needed |
-| src/pages/TermsConditions.tsx | Add aggregateRating if needed |
-| src/pages/TravelGuide.tsx | Add aggregateRating if needed |
-
----
-
-## Expected Outcome
-
-- All 21 review snippet errors resolved in Google Search Console
-- Rich results eligibility improved for all affected pages
-- Consistent rating data (4.8/5 with 2450 ratings, 1850 reviews) across all pages
-- Better visibility in Google search results with star ratings
