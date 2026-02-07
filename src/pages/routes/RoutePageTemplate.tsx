@@ -3,19 +3,10 @@ import { Helmet } from "react-helmet";
 import { Link, useNavigate } from "react-router-dom";
 import Header from "@/components/Header";
 import SEOHead from "@/components/SEOHead";
-import TimestampBadge from "@/components/TimestampBadge";
-import SocialShare from "@/components/SocialShare";
+import PageStickyNav from "@/components/PageStickyNav";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
 import {
   Accordion,
   AccordionContent,
@@ -30,7 +21,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Home, MapPin, Clock, Car, Phone, IndianRupee, Navigation, CheckCircle } from "lucide-react";
+import { MapPin, Clock, Car, Phone, IndianRupee, Navigation, CheckCircle } from "lucide-react";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -221,39 +212,17 @@ const RoutePageTemplate = ({
 
       <div className="min-h-screen flex flex-col">
         <Header />
+        <PageStickyNav 
+          breadcrumbs={[
+            { label: "Routes", href: "/routes" },
+            { label: `${from} to ${to}` }
+          ]}
+          shareUrl={pageUrl}
+          shareTitle={pageTitle}
+          shareDescription={pageDescription}
+        />
 
         <main className="flex-1">
-          {/* Breadcrumb */}
-          <div className="container mx-auto px-4 pt-20 pb-4">
-            <Breadcrumb>
-              <BreadcrumbList>
-                <BreadcrumbItem>
-                  <BreadcrumbLink asChild>
-                    <Link to="/" className="flex items-center gap-1">
-                      <Home className="h-4 w-4" />
-                      Home
-                    </Link>
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                  <BreadcrumbLink asChild>
-                    <Link to="/routes">Routes</Link>
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                  <BreadcrumbPage>{from} to {to}</BreadcrumbPage>
-                </BreadcrumbItem>
-              </BreadcrumbList>
-            </Breadcrumb>
-          </div>
-
-          {/* Timestamp */}
-          <div className="container mx-auto px-4 pb-4 flex justify-center">
-            <TimestampBadge />
-          </div>
-
           {/* Hero Section */}
           <section className="bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-12 md:py-16">
             <div className="container mx-auto px-4">
@@ -300,15 +269,6 @@ const RoutePageTemplate = ({
               </div>
             </div>
           </section>
-
-          {/* Social Share */}
-          <div className="container mx-auto px-4 py-4">
-            <SocialShare 
-              url={pageUrl}
-              title={pageTitle}
-              description={pageDescription}
-            />
-          </div>
 
           {/* Route Description */}
           <section className="py-12 bg-background">

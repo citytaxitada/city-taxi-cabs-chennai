@@ -66,12 +66,12 @@ const branchOffices = [
   },
   {
     name: "City Cabs Gummidipoondi Branch",
-    address: "#4/99, K.A.T Complex, GNT Rd, Gummidipoondi, Thiruvallur, Tamil Nadu 601201",
+    address: "#4/99, K.A.T Complex, Apple Scans, GNT Road, Gummidipoondi, Thiruvallur, Tamil Nadu 601201",
     mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15532.5!2d80.1095!3d13.4067!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a528d2b5c8a2f75%3A0x6b37f9e6c1c2e8a1!2sGummidipoondi%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1701590000001!5m2!1sen!2sin"
   },
   {
     name: "City Cabs Sri City Branch",
-    address: "Near KREA University, Central Expy, Appaiahpalem, Chengambakkam, Sri City, Andhra Pradesh 517646",
+    address: "Near KREA University, Central Expressway, Appaiahpalem, Chengambakkam, Sri City, Andhra Pradesh 517646",
     mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15524.5!2d79.9895!3d13.5567!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a4d3d7f8c9e1b2d%3A0x5e4a9f8c7b6d5e4a!2sSri%20City%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1701590000002!5m2!1sen!2sin"
   }
 ];
@@ -163,7 +163,7 @@ export default function Contact() {
         "email": "booking@cabschennai.in",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "#4/99, K.A.T Complex, GNT Rd",
+          "streetAddress": "#4/99, K.A.T Complex, Apple Scans, GNT Road",
           "addressLocality": "Gummidipoondi",
           "addressRegion": "Thiruvallur, Tamil Nadu",
           "postalCode": "601201",
@@ -183,7 +183,7 @@ export default function Contact() {
         "email": "booking@cabschennai.in",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Near KREA University, Central Expy, Appaiahpalem, Chengambakkam",
+          "streetAddress": "Near KREA University, Central Expressway, Appaiahpalem, Chengambakkam",
           "addressLocality": "Sri City",
           "addressRegion": "Andhra Pradesh",
           "postalCode": "517646",
@@ -257,10 +257,38 @@ export default function Contact() {
         "name": "City Cabs Chennai Airport Transfer",
         "serviceType": "Airport Transfer",
         "provider": { "@id": "https://cabschennai.in/#organization" },
-        "areaServed": {
-          "@type": "City",
-          "name": "Chennai"
-        },
+        "areaServed": [
+          {
+            "@type": "GeoCircle",
+            "geoMidpoint": {
+              "@type": "GeoCoordinates",
+              "latitude": "13.0950",
+              "longitude": "80.1995"
+            },
+            "geoRadius": "50 km",
+            "name": "Chennai Metropolitan Area"
+          },
+          {
+            "@type": "GeoCircle",
+            "geoMidpoint": {
+              "@type": "GeoCoordinates",
+              "latitude": "13.4067",
+              "longitude": "80.1095"
+            },
+            "geoRadius": "25 km",
+            "name": "Gummidipoondi Area"
+          },
+          {
+            "@type": "GeoCircle",
+            "geoMidpoint": {
+              "@type": "GeoCoordinates",
+              "latitude": "13.5567",
+              "longitude": "79.9895"
+            },
+            "geoRadius": "20 km",
+            "name": "Sri City Area"
+          }
+        ],
         "availableChannel": {
           "@type": "ServiceChannel",
           "servicePhone": "+918428297982",
@@ -291,8 +319,8 @@ export default function Contact() {
 
   const seo = {
     title: "Contact City Cabs Chennai | 24/7 Taxi Booking | +91 8428297982",
-    description: "Contact City Cabs Chennai for reliable taxi services. Call +91 8428297982, email booking@cabschennai.in. 24/7 airport transfers, outstation cabs, one-way drops.",
-    keywords: "Chennai taxi contact, City Cabs phone number, Chennai cab booking, taxi service contact Chennai"
+    description: "Contact City Cabs Chennai for reliable taxi services across Chennai, Gummidipoondi, and Sri City. Call +91 8428297982 for 24/7 airport transfers, outstation cabs, and one-way drops.",
+    keywords: "Chennai taxi contact, cabs near me Chennai, cab near Gummidipoondi, taxi in Sri City, airport cab Chennai, City Cabs booking"
   };
 
   return (

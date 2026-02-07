@@ -2,8 +2,8 @@ import { useState, useMemo, lazy, Suspense } from "react";
 import { Helmet } from "react-helmet";
 import { Link, useNavigate } from "react-router-dom";
 import { MapPin, ArrowRight, Filter, Search, Car, X, Phone } from "lucide-react";
-import TimestampBadge from "@/components/TimestampBadge";
 import SEOHead from "@/components/SEOHead";
+import PageStickyNav from "@/components/PageStickyNav";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -236,24 +236,17 @@ const Routes = () => {
       </Helmet>
 
       <Header />
+      <PageStickyNav 
+        breadcrumbs={[{ label: "Routes" }]}
+        shareUrl="https://cabschennai.in/routes"
+        shareTitle={seo.title}
+        shareDescription={seo.description}
+      />
 
       <main className="min-h-screen bg-background">
-        {/* Timestamp Badge */}
-        <div className="container px-4 pt-4 pb-2 flex justify-center">
-          <TimestampBadge />
-        </div>
-
         {/* Hero Section */}
         <section className="bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-12 md:py-16">
           <div className="container px-4">
-            <nav className="mb-6" aria-label="Breadcrumb">
-              <ol className="flex items-center space-x-2 text-sm text-muted-foreground">
-                <li><Link to="/" className="hover:text-primary">Home</Link></li>
-                <li>/</li>
-                <li className="text-foreground font-medium">Routes</li>
-              </ol>
-            </nav>
-
             <div className="text-center max-w-4xl mx-auto">
               <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
                 Popular Outstation Cab Routes from Chennai
