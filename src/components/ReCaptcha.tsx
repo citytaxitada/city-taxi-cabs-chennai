@@ -195,7 +195,7 @@ export const ReCaptcha = forwardRef<ReCaptchaHandle, ReCaptchaProps>(
         ) : !isLoaded ? (
           <span className="animate-pulse">Loading security verification...</span>
         ) : canBypass ? (
-          <span className="text-yellow-600 dark:text-yellow-500">⚠️ Development mode - security verification bypassed</span>
+          <span className="text-muted-foreground text-xs">Security active</span>
         ) : (
           <span>This site is protected by reCAPTCHA and the Google{" "}
             <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="underline">

@@ -1,18 +1,8 @@
 import { Helmet } from "react-helmet";
-import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
-import SocialShare from "@/components/SocialShare";
-import TimestampBadge from "@/components/TimestampBadge";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+import PageStickyNav from "@/components/PageStickyNav";
 
 const PrivacyPolicy = () => {
   const structuredData = {
@@ -135,33 +125,18 @@ const PrivacyPolicy = () => {
       </Helmet>
       <div className="min-h-screen flex flex-col">
         <Header />
+        
+        {/* Sticky Navigation Bar */}
+        <PageStickyNav 
+          breadcrumbs={[{ label: "Privacy Policy" }]}
+          shareUrl="https://cabschennai.in/privacy-policy"
+          shareTitle="Privacy Policy - City Cabs Chennai"
+          shareDescription="Learn how City Cabs Chennai collects, uses, and protects your personal information."
+        />
+        
         <main className="flex-grow bg-background">
           <div className="container mx-auto px-4 py-6">
-            <Breadcrumb className="mb-4">
-              <BreadcrumbList>
-                <BreadcrumbItem>
-                  <BreadcrumbLink asChild>
-                    <Link to="/">Home</Link>
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                  <BreadcrumbPage>Privacy Policy</BreadcrumbPage>
-                </BreadcrumbItem>
-              </BreadcrumbList>
-            </Breadcrumb>
-            
-            <div className="flex justify-center mb-4">
-              <TimestampBadge />
-            </div>
-
             <h1 className="text-4xl font-bold text-foreground mb-6">Privacy Policy</h1>
-            
-            <SocialShare
-              url="https://cabschennai.in/privacy-policy"
-              title="Privacy Policy - City Cabs Chennai"
-              description="Learn how City Cabs Chennai collects, uses, and protects your personal information."
-            />
             
             <article className="prose prose-lg max-w-none text-foreground/90 space-y-6">
               <section>

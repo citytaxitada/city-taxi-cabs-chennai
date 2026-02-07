@@ -2,10 +2,8 @@ import { useState, lazy, Suspense } from "react";
 import { Helmet } from "react-helmet";
 import Header from "@/components/Header";
 const Footer = lazy(() => import("@/components/Footer"));
-import { Link } from "react-router-dom";
-import { ChevronRight, Home, Search } from "lucide-react";
-import SocialShare from "@/components/SocialShare";
-import TimestampBadge from "@/components/TimestampBadge";
+import { Search } from "lucide-react";
+import PageStickyNav from "@/components/PageStickyNav";
 import SEOHead from "@/components/SEOHead";
 import { Input } from "@/components/ui/input";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -251,36 +249,15 @@ const FAQPage = () => {
 
       <Header />
       
+      {/* Sticky Navigation Bar */}
+      <PageStickyNav 
+        breadcrumbs={[{ label: "FAQ" }]}
+        shareUrl={pageUrl}
+        shareTitle="FAQ | City Cabs Chennai"
+        shareDescription="Find answers to frequently asked questions about cab services, booking, pricing, and more."
+      />
+      
       <main className="min-h-screen">
-        {/* Timestamp Badge */}
-        <div className="container px-4 pt-18 pb-1 flex justify-center">
-          <TimestampBadge />
-        </div>
-
-        {/* Breadcrumb Navigation */}
-        <nav className="container px-4 py-2" aria-label="Breadcrumb">
-          <ol className="flex items-center gap-2 text-sm text-muted-foreground">
-            <li>
-              <Link to="/" className="flex items-center gap-1 hover:text-primary transition-colors">
-                <Home className="h-4 w-4" />
-                Home
-              </Link>
-            </li>
-            <ChevronRight className="h-4 w-4" />
-            <li>
-              <span className="text-foreground font-medium">FAQ</span>
-            </li>
-          </ol>
-        </nav>
-
-        {/* Social Share */}
-        <div className="container px-4">
-        <SocialShare 
-            url={pageUrl} 
-            title="FAQ | City Cabs Chennai"
-            description="Find answers to frequently asked questions about cab services, booking, pricing, and more."
-          />
-        </div>
 
         {/* FAQ Content */}
         <section className="py-8 md:py-10">

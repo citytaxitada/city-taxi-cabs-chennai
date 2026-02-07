@@ -351,44 +351,66 @@ export const BookingForm = ({
                 </div>
               </div>
               
-              <h3 className="font-semibold text-lg mt-6">Your Details</h3>
+              <h3 className="font-semibold text-lg mt-4">Your Details</h3>
               
-              <div className="space-y-2">
-                <Label htmlFor="name">Full Name *</Label>
-                <Input
-                  id="name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Enter your full name"
-                  maxLength={100}
-                />
+              {/* Row 1: Name + Phone */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <Label htmlFor="name">Full Name *</Label>
+                  <Input
+                    id="name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Enter your full name"
+                    maxLength={100}
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <Label htmlFor="phone">Phone Number *</Label>
+                  <Input
+                    id="phone"
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="+91-XXXXXXXXXX"
+                    maxLength={20}
+                  />
+                </div>
               </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="phone">Phone Number *</Label>
-                <Input
-                  id="phone"
-                  type="tel"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="+91-XXXXXXXXXX"
-                  maxLength={20}
-                />
+              {/* Row 2: Email + Flight No */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <Label htmlFor="email">Email Address *</Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="your@email.com"
+                    maxLength={255}
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <Label htmlFor="flightNo">Flight No. (Optional)</Label>
+                  <Input
+                    id="flightNo"
+                    value={notes.match(/Flight:\s*([A-Z0-9-]+)/i)?.[1] || ''}
+                    onChange={(e) => {
+                      const flightNo = e.target.value.toUpperCase();
+                      // Extract existing notes without flight info
+                      const existingNotes = notes.replace(/Flight:\s*[A-Z0-9-]+\s*/i, '').trim();
+                      setNotes(flightNo ? `Flight: ${flightNo}${existingNotes ? ` | ${existingNotes}` : ''}` : existingNotes);
+                    }}
+                    placeholder="e.g., AI-123"
+                    maxLength={20}
+                  />
+                </div>
               </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="email">Email Address *</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="your@email.com"
-                  maxLength={255}
-                />
-              </div>
-
-              <div className="space-y-2">
+              <div className="space-y-1">
                 <Label htmlFor="address">Pickup Address (Optional)</Label>
                 <Textarea
                   id="address"
@@ -396,19 +418,24 @@ export const BookingForm = ({
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder="Enter detailed pickup address"
                   maxLength={500}
-                  rows={3}
+                  rows={2}
                 />
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-1">
                 <Label htmlFor="notes">Special Requests (Optional)</Label>
                 <Textarea
                   id="notes"
-                  value={notes}
-                  onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Any special requirements or notes"
+                  value={notes.replace(/Flight:\s*[A-Z0-9-]+\s*\|?\s*/i, '').trim()}
+                  onChange={(e) => {
+                    const flightMatch = notes.match(/Flight:\s*([A-Z0-9-]+)/i);
+                    const flightPart = flightMatch ? `Flight: ${flightMatch[1]}` : '';
+                    const newNotes = e.target.value.trim();
+                    setNotes(flightPart && newNotes ? `${flightPart} | ${newNotes}` : flightPart || newNotes);
+                  }}
+                  placeholder="Any special requirements"
                   maxLength={1000}
-                  rows={3}
+                  rows={2}
                 />
               </div>
 
