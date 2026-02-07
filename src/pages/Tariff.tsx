@@ -141,7 +141,7 @@ const Tariff = () => {
     {
       question: "What is the per km rate for outstation one-way drop from Chennai?",
       answer:
-        "Our outstation one-way drop rates are: Sedan ₹14/km (min 130 km = ₹2,220), SUV ₹20/km (min 130 km = ₹3,220), Maxi Cab ₹20/km (min 130 km = ₹7,600). Driver bata ₹400-500/day is extra.",
+        "Our outstation one-way drop rates are: Sedan ₹14/km (min 130 km = ₹2,220), SUV ₹20/km (min 130 km = ₹3,220), Maxi Cab ₹20/km (min 130 km = ₹7,600). Driver bata ₹400-500/day is included.",
     },
     {
       question: "How much does a cab from Chennai Airport to city cost?",
