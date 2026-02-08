@@ -380,3 +380,46 @@ The website has a solid SEO foundation with proper technical implementation incl
 - High priority: 1 week
 - Full optimization: 2-3 weeks
 
+---
+
+## 13. Fixes Applied (Session: 2026-02-08)
+
+### ✅ Completed Fixes
+
+| Fix | Status | File(s) Modified |
+|-----|--------|------------------|
+| Broken internal links | ✅ Fixed | `src/data/internalLinksMap.ts` |
+| Social media schema (Index.tsx) | ✅ Fixed | `src/pages/Index.tsx` |
+| Social media schema (TNLocationPage.tsx) | ✅ Fixed | `src/pages/TNLocationPage.tsx` |
+| Duplicate hreflang/canonical (TNLocationsIndex) | ✅ Fixed | `src/pages/TNLocationsIndex.tsx` |
+| Missing anchor IDs on Routes page | ✅ Fixed | `src/pages/Routes.tsx` |
+| Missing static pages in sitemap | ✅ Fixed | `supabase/functions/generate-sitemap/index.ts` |
+
+### Changes Summary
+
+1. **internalLinksMap.ts**:
+   - Routes now point to existing static pages (e.g., `/chennai-to-bangalore-taxi`)
+   - Routes without pages point to anchors on `/routes` hub (e.g., `/routes#madurai`)
+   - Services point to correct URLs (e.g., `/airport-transfers`)
+
+2. **Index.tsx & TNLocationPage.tsx**:
+   - Updated `sameAs` schema array to match Footer.tsx social URLs
+   - Added LinkedIn and YouTube to social profiles
+
+3. **TNLocationsIndex.tsx**:
+   - Removed manual hreflang and canonical tags
+   - SEOHead component now handles these globally
+
+4. **Routes.tsx**:
+   - Added `id` attribute to route cards for anchor navigation
+   - Added `scroll-mt-24` class for proper scroll offset
+
+5. **generate-sitemap/index.ts**:
+   - Added `/book-reliable-cab-in-chennai` and `/reliable-cab-booking-service` to static pages
+
+### Remaining Work (User Action Required)
+
+1. **Content Generation**: Use BulkContentGenerator in admin dashboard to populate 352 TN location pages with 700+ word unique content
+2. **Verify Rich Results**: Run Google Rich Results Test on homepage to confirm schema fixes
+3. **Submit Sitemap**: Regenerate sitemap via admin dashboard and submit to Google Search Console
+

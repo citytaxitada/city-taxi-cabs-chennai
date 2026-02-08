@@ -382,7 +382,8 @@ const Routes = () => {
                 {filteredRoutes.map((route) => (
                   <Card
                     key={route.id}
-                    className="hover:shadow-lg transition-all hover:scale-[1.02] border-2 hover:border-primary/50 cursor-pointer group"
+                    id={route.to.toLowerCase().replace(/\s+/g, '-')}
+                    className="hover:shadow-lg transition-all hover:scale-[1.02] border-2 hover:border-primary/50 cursor-pointer group scroll-mt-24"
                     onClick={() => handleRouteClick(route.to, route.hasDetailedInfo)}
                   >
                     <CardContent className="p-6">

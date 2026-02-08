@@ -40,6 +40,9 @@ const staticPages = [
   { path: '/best-practices', priority: '0.3', changefreq: 'yearly' },
   { path: '/data-deletion', priority: '0.3', changefreq: 'yearly' },
   { path: '/tamil-nadu', priority: '0.8', changefreq: 'weekly' },
+  // Additional landing pages
+  { path: '/book-reliable-cab-in-chennai', priority: '0.8', changefreq: 'weekly' },
+  { path: '/reliable-cab-booking-service', priority: '0.7', changefreq: 'weekly' },
 ];
 
 // Chennai localities
