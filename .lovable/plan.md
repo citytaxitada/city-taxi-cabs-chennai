@@ -1,467 +1,271 @@
 
 
-## Comprehensive Implementation Plan: Admin Dashboard Fixes, PageStickyNav Site-Wide Integration & Activity History
+## Implementation Plan: Fix Social Share Links, Booking Form Textarea, Invoice Redesign & Confirmation Modal Enhancements
 
-This plan addresses all identified issues including Admin Dashboard fixes, PageStickyNav site-wide rollout, and the new Activity History feature.
-
----
-
-### Issue Analysis Summary
-
-| Issue | Root Cause | Solution |
-|-------|-----------|----------|
-| User Roles failed to load | Query uses `profiles:user_id` join syntax which fails with PostgREST schema cache | Change to separate profile fetch and client-side merge |
-| Missing user (bookings@cabschennai.in) | User exists with profile but NO admin role assigned | Insert admin role for this user |
-| Delete booking fails | Need to verify RLS policies allow UPDATE with deleted_at field | Review and fix RLS if needed |
-| Social share toggle | Already implemented with all 7 options | Verified working - no changes needed |
-| PageStickyNav missing | 5 remaining pages + TNLocationPage need integration | Apply PageStickyNav to all remaining pages |
-| Activity History | New feature request | Create new database table + UI component |
+This plan addresses all the identified issues across social sharing, booking form, invoice email design, and confirmation modal.
 
 ---
 
-### Part 1: Database Migrations
+### Issue Summary
 
-**1.1 Create Activity History Table**
+| Issue | Location | Problem | Solution |
+|-------|----------|---------|----------|
+| Wrong YouTube URL | PageStickyNav, SocialShare | Uses `@CityCabsChennai` | Update to `@taxitrends` |
+| Wrong Instagram URL | PageStickyNav, SocialShare | Uses `cabschennai` | Update to `city_taxi_chennai` |
+| Special Request textarea | BookingForm.tsx | Space typing not allowed (onChange strips spaces via `.trim()`) | Remove premature trimming in onChange |
+| Invoice ugly design | send-invoice edge function | Plain text-like, no logo, no colors | Redesign with gradient header, City Cabs logo, colored sections |
+| No route map in invoice | send-invoice edge function | Map section exists but may not render due to missing API key | Ensure map renders; add distance info prominently |
+| Confirmation modal close button not visible | ConfirmationModal.tsx | Close button exists but may have styling issues | Improve visibility with contrast |
+| Internal links missing | ConfirmationModal.tsx | Already present (lines 184-200) but need verification | Verify and enhance visibility |
 
-```sql
--- Create activity_type enum
-CREATE TYPE public.activity_type AS ENUM (
-  'booking_created',
-  'booking_updated', 
-  'booking_deleted',
-  'booking_status_changed',
-  'booking_cancelled',
-  'user_role_assigned',
-  'user_role_removed',
-  'vehicle_added',
-  'vehicle_updated',
-  'location_added',
-  'location_updated',
-  'login',
-  'logout'
-);
+---
 
--- Create activity_logs table
-CREATE TABLE public.activity_logs (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id UUID REFERENCES auth.users(id) ON DELETE SET NULL,
-  activity_type activity_type NOT NULL,
-  entity_type TEXT NOT NULL, -- 'booking', 'vehicle', 'user_role', 'location'
-  entity_id UUID,
-  entity_reference TEXT, -- e.g., booking_reference
-  description TEXT NOT NULL,
-  old_data JSONB,
-  new_data JSONB,
-  ip_address TEXT,
-  user_agent TEXT,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
-);
+### Part 1: Fix Social Share Links (YouTube & Instagram)
 
--- Create index for faster queries
-CREATE INDEX idx_activity_logs_user_id ON public.activity_logs(user_id);
-CREATE INDEX idx_activity_logs_entity_type ON public.activity_logs(entity_type);
-CREATE INDEX idx_activity_logs_created_at ON public.activity_logs(created_at DESC);
-CREATE INDEX idx_activity_logs_activity_type ON public.activity_logs(activity_type);
+**Files to update:**
+1. `src/components/PageStickyNav.tsx`
+2. `src/components/SocialShare.tsx`
+3. `src/components/Footer.tsx` (already correct for Instagram but YouTube needs update)
 
--- Enable RLS
-ALTER TABLE public.activity_logs ENABLE ROW LEVEL SECURITY;
+**Changes:**
 
--- RLS Policies: Only admins can view activity logs
-CREATE POLICY "Admins can view activity logs"
-  ON public.activity_logs
-  FOR SELECT
-  TO authenticated
-  USING (public.has_role(auth.uid(), 'admin'));
+| Platform | Current URL | Correct URL |
+|----------|-------------|-------------|
+| YouTube | `https://www.youtube.com/@CityCabsChennai` | `https://www.youtube.com/@taxitrends` |
+| Instagram | `https://www.instagram.com/cabschennai` | `https://www.instagram.com/city_taxi_chennai/` |
 
--- Admins and managers can insert activity logs
-CREATE POLICY "Admins and managers can insert activity logs"
-  ON public.activity_logs
-  FOR INSERT
-  TO authenticated
-  WITH CHECK (
-    public.has_role(auth.uid(), 'admin') OR 
-    public.has_role(auth.uid(), 'manager')
-  );
+**PageStickyNav.tsx (Lines 87-98):**
+```typescript
+// YouTube - Change from:
+url: "https://www.youtube.com/@CityCabsChennai"
+// To:
+url: "https://www.youtube.com/@taxitrends"
 
--- Enable realtime for live updates
-ALTER PUBLICATION supabase_realtime ADD TABLE public.activity_logs;
+// Instagram - Change from:
+url: "https://www.instagram.com/cabschennai"
+// To:
+url: "https://www.instagram.com/city_taxi_chennai/"
 ```
 
-**1.2 Add Admin Role for Missing User**
+**SocialShare.tsx (Lines 75-86):**
+Same changes as above.
 
-```sql
--- Assign admin role to bookings@cabschennai.in
-INSERT INTO public.user_roles (user_id, role)
-VALUES ('f14f16c7-500d-4b4f-9496-9aa8647fede6', 'admin')
-ON CONFLICT (user_id, role) DO NOTHING;
-
--- Update profile name for better identification
-UPDATE public.profiles 
-SET full_name = 'Bookings Admin'
-WHERE user_id = 'f14f16c7-500d-4b4f-9496-9aa8647fede6';
-```
+**Footer.tsx (Lines 79-83 Schema & Line 136-137):**
+Update YouTube link from video URL to channel URL `https://www.youtube.com/@taxitrends`
 
 ---
 
-### Part 2: Fix UserRolesManager Query
+### Part 2: Fix Special Request Textarea Space Issue
 
-**File:** `src/components/admin/UserRolesManager.tsx`
+**File:** `src/components/booking/BookingForm.tsx`
 
-**Problem:** The query `profiles:user_id (full_name)` fails because PostgREST doesn't recognize the relationship.
-
-**Solution:** Fetch user_roles and profiles separately, then merge on client side:
+**Problem (Lines 429-434):**
+The onChange handler uses `.trim()` which removes leading/trailing spaces while typing, making it impossible to type spaces at the beginning or end of words properly.
 
 ```typescript
-const fetchUserRoles = async () => {
-  try {
-    // Fetch roles first
-    const { data: roles, error: rolesError } = await supabase
-      .from("user_roles")
-      .select("*")
-      .order("created_at", { ascending: false });
+// Current problematic code:
+onChange={(e) => {
+  const flightMatch = notes.match(/Flight:\s*([A-Z0-9-]+)/i);
+  const flightPart = flightMatch ? `Flight: ${flightMatch[1]}` : '';
+  const newNotes = e.target.value.trim(); // <-- Problem: Trims while typing
+  setNotes(flightPart && newNotes ? `${flightPart} | ${newNotes}` : flightPart || newNotes);
+}}
+```
 
-    if (rolesError) throw rolesError;
+**Solution:**
+Remove `.trim()` from onChange. Only trim on final submission.
 
-    // Get unique user IDs
-    const userIds = [...new Set(roles?.map(r => r.user_id) || [])];
-    
-    // Fetch profiles for these users
-    const { data: profiles, error: profilesError } = await supabase
-      .from("profiles")
-      .select("user_id, full_name")
-      .in("user_id", userIds);
-
-    if (profilesError) throw profilesError;
-
-    // Create lookup map and merge
-    const profileMap = new Map(profiles?.map(p => [p.user_id, p]) || []);
-    const enrichedRoles = roles?.map(role => ({
-      ...role,
-      profiles: profileMap.get(role.user_id) || { full_name: "Unknown User" }
-    })) || [];
-
-    setUserRoles(enrichedRoles);
-  } catch (error: any) {
-    console.error("Error fetching user roles:", error);
-    toast.error("Failed to load user roles");
-  } finally {
-    setLoading(false);
-  }
-};
+```typescript
+// Fixed code:
+onChange={(e) => {
+  const flightMatch = notes.match(/Flight:\s*([A-Z0-9-]+)/i);
+  const flightPart = flightMatch ? `Flight: ${flightMatch[1]}` : '';
+  const newNotes = e.target.value; // <-- No trim during typing
+  setNotes(flightPart ? `${flightPart} | ${newNotes}` : newNotes);
+}}
 ```
 
 ---
 
-### Part 3: Fix Delete Booking (Verify RLS)
+### Part 3: Redesign Tax Invoice Email (Professional & Colorful)
 
-The trigger `sanitize_booking_insert_trigger` has tgtype=7 which means BEFORE INSERT only (not UPDATE). The delete function does a soft-delete via UPDATE:
+**File:** `supabase/functions/send-invoice/index.ts`
 
-```typescript
-const { error } = await supabase
-  .from('bookings')
-  .update({ deleted_at: new Date().toISOString() })
-  .eq('id', bookingToDelete);
-```
+**Current State (from screenshot):**
+- Plain white background
+- Simple emoji for logo (🚕)
+- Basic text layout
+- No City Cabs logo image
+- Missing route map (API key issue)
+- Dull, unprofessional appearance
 
-Current RLS policies should allow this for admins. Need to verify the UPDATE policy allows setting `deleted_at`. If still failing, add explicit handling in the update policies.
+**New Design Features:**
 
----
+1. **Header with Gradient Background & Logo**
+   - Blue to red gradient matching brand colors (#4285F4 to #EA4335)
+   - City Cabs logo prominently displayed
+   - Clean invoice title with white text
 
-### Part 4: Create Activity History Component
+2. **Colorful Section Cards**
+   - From/To details in styled cards with colored borders
+   - Booking details in a blue-accented table
+   - Fare breakdown with gradient header rows
 
-**New File:** `src/components/admin/ActivityHistoryCard.tsx`
+3. **Route Map Section**
+   - Prominent route map with Google Static Maps API
+   - Distance and duration info highlighted
+   - Blue bordered container
 
-```typescript
-interface ActivityLog {
-  id: string;
-  user_id: string;
-  activity_type: string;
-  entity_type: string;
-  entity_id: string | null;
-  entity_reference: string | null;
-  description: string;
-  old_data: any;
-  new_data: any;
-  created_at: string;
-  profiles?: { full_name: string };
-}
-```
+4. **Payment Status Badges**
+   - Green badge for "PAID"
+   - Amber badge for "PENDING"
 
-**Features:**
-- Real-time updates using Supabase subscription
-- Filter by activity type, entity type, date range
-- Pagination (10 items per page)
-- Shows: User name, Action, Entity, Timestamp, Changes (diff view)
-- Color-coded activity types (create=green, update=blue, delete=red)
-- Export to CSV option
+5. **Professional Footer**
+   - Terms & conditions
+   - Thank you message with brand colors
 
----
+**Key HTML/CSS Changes:**
 
-### Part 5: Toggle View for Dashboard Cards
+```html
+<!-- New header with logo and gradient -->
+<div style="background: linear-gradient(135deg, #4285F4 0%, #EA4335 100%); padding: 30px; text-align: center; border-radius: 12px 12px 0 0;">
+  <img src="https://cabschennai.in/city-cabs-logo-512.png" alt="City Cabs Chennai" width="80" height="80" style="border-radius: 10px; background: white; padding: 8px;" />
+  <h1 style="color: white; margin: 15px 0 5px; font-size: 28px;">TAX INVOICE</h1>
+  <p style="color: rgba(255,255,255,0.9); font-size: 14px;">Invoice #: ${booking.booking_reference}</p>
+</div>
 
-**File:** `src/pages/Admin.tsx`
+<!-- Colored booking details card -->
+<div style="background: linear-gradient(135deg, #f8fafc, #e2e8f0); border-left: 4px solid #4285F4; padding: 20px; margin: 20px 0; border-radius: 8px;">
+  ...booking details...
+</div>
 
-Add state and toggle switch:
-
-```typescript
-const [showActivityCards, setShowActivityCards] = useState(true);
-
-// In JSX before the cards section:
-<div className="flex items-center justify-between mb-4">
-  <h3 className="text-lg font-semibold">Activity Overview</h3>
-  <div className="flex items-center gap-2">
-    <Label htmlFor="activity-toggle" className="text-sm text-muted-foreground">
-      Show Cards
-    </Label>
-    <Switch 
-      id="activity-toggle"
-      checked={showActivityCards} 
-      onCheckedChange={setShowActivityCards} 
-    />
+<!-- Route map with enhanced styling -->
+<div style="border: 3px solid #4285F4; border-radius: 12px; padding: 15px; margin: 20px 0;">
+  <h3 style="color: #4285F4; text-align: center; margin-bottom: 15px;">📍 Route Map</h3>
+  <img src="${mapUrl}" alt="Route Map" style="width: 100%; border-radius: 8px;" />
+  <div style="text-align: center; margin-top: 10px; background: #f0f9ff; padding: 10px; border-radius: 8px;">
+    <strong>Distance:</strong> ${booking.distance_km} km
   </div>
 </div>
-{showActivityCards && (
-  <div className="grid md:grid-cols-2 gap-6 mb-8">
-    <DriverActivityCard />
-    <RevenueSummaryCard />
-  </div>
-)}
+
+<!-- Fare breakdown with gradient header -->
+<table style="width: 100%; border-collapse: collapse;">
+  <thead>
+    <tr style="background: linear-gradient(135deg, #4285F4, #3b82f6);">
+      <th style="color: white; padding: 12px; text-align: left;">Description</th>
+      <th style="color: white; padding: 12px; text-align: right;">Amount (₹)</th>
+    </tr>
+  </thead>
+  ...
+</table>
 ```
 
 ---
 
-### Part 6: New Booking Popup with Flickering Animation
+### Part 4: Enhance Confirmation Modal
 
-**File:** `src/pages/Admin.tsx`
+**File:** `src/components/booking/ConfirmationModal.tsx`
 
-Add realtime subscription for new bookings:
+**Issues to Fix:**
+
+1. **Close Button Visibility**
+   - Current: `bg-background/80` may blend with white header
+   - Fix: Add border and stronger contrast
+
+2. **Internal Links**
+   - Already present (lines 185-200)
+   - Enhance visibility with better styling
+
+**Changes:**
 
 ```typescript
-useEffect(() => {
-  if (!user || !hasAdminAccess) return;
+// Improve close button visibility (Line 67-75)
+<Button
+  variant="ghost"
+  size="icon"
+  onClick={onClose}
+  className="absolute right-3 top-3 z-10 h-10 w-10 rounded-full bg-gray-100 hover:bg-gray-200 border border-gray-300 shadow-sm"
+>
+  <X className="h-5 w-5 text-gray-600" />
+  <span className="sr-only">Close</span>
+</Button>
 
-  const channel = supabase
-    .channel('new-bookings-alert')
-    .on(
-      'postgres_changes',
-      { event: 'INSERT', schema: 'public', table: 'bookings' },
-      (payload) => {
-        toast.success(
-          <div className="animate-flicker">
-            <strong className="text-lg">New Booking Received!</strong>
-            <p className="text-sm mt-1">{payload.new.customer_name}</p>
-            <p className="text-xs text-muted-foreground">{payload.new.booking_reference}</p>
-          </div>,
-          { duration: 15000 }
-        );
-        fetchStats(); // Refresh dashboard stats
-      }
-    )
-    .subscribe();
-
-  return () => supabase.removeChannel(channel);
-}, [user, hasAdminAccess]);
-```
-
-**File:** `src/index.css`
-
-Add flickering animation:
-
-```css
-@keyframes flicker {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  25% { opacity: 0.8; transform: scale(1.02); }
-  50% { opacity: 1; transform: scale(1); }
-  75% { opacity: 0.9; transform: scale(1.01); }
-}
-
-.animate-flicker {
-  animation: flicker 0.8s ease-in-out infinite;
-}
+// Enhance internal links visibility (Lines 185-200)
+<div className="flex flex-wrap justify-center gap-3 pt-3 border-t border-border/50 bg-muted/30 -mx-6 px-6 py-4">
+  {navLinks.map((link, index) => (
+    <Link 
+      key={link.to}
+      to={link.to} 
+      onClick={onClose}
+      className="text-sm text-primary hover:underline font-semibold px-3 py-1 bg-primary/10 rounded-full"
+    >
+      {link.label}
+    </Link>
+  ))}
+</div>
 ```
 
 ---
 
-### Part 7: Add New Tab for Activity History in Admin Dashboard
+### Part 5: Footer Social Links Consistency
 
-**File:** `src/pages/Admin.tsx`
+**File:** `src/components/Footer.tsx`
 
-Add new tab in the TabsList:
-
+**Current YouTube link (Line 136):** Links to a video, not the channel
 ```typescript
-<TabsList className="grid w-full grid-cols-5">
-  <TabsTrigger value="bookings">...</TabsTrigger>
-  <TabsTrigger value="vehicles">...</TabsTrigger>
-  <TabsTrigger value="locations">...</TabsTrigger>
-  <TabsTrigger value="users">...</TabsTrigger>
-  <TabsTrigger value="activity">
-    <Clock className="mr-2 h-4 w-4" />
-    Activity
-  </TabsTrigger>
-</TabsList>
-
-<TabsContent value="activity" className="mt-6">
-  {hasAdminAccess ? (
-    <ActivityHistoryCard />
-  ) : (
-    <Card>
-      <CardContent className="py-12 text-center text-muted-foreground">
-        You need admin access to view activity history
-      </CardContent>
-    </Card>
-  )}
-</TabsContent>
+href="https://www.youtube.com/watch?v=KdbiEkFErcQ"
 ```
 
----
-
-### Part 8: Log Admin Activities
-
-Update BookingsTable.tsx, UserRolesManager.tsx, VehiclesManager.tsx, and LocationsManager.tsx to log activities:
-
+**Fix:**
 ```typescript
-// Helper function to log activity
-const logActivity = async (
-  activityType: string,
-  entityType: string,
-  entityId: string | null,
-  entityReference: string | null,
-  description: string,
-  oldData?: any,
-  newData?: any
-) => {
-  try {
-    await supabase.from('activity_logs').insert({
-      user_id: (await supabase.auth.getUser()).data.user?.id,
-      activity_type: activityType,
-      entity_type: entityType,
-      entity_id: entityId,
-      entity_reference: entityReference,
-      description: description,
-      old_data: oldData || null,
-      new_data: newData || null
-    });
-  } catch (error) {
-    console.error('Failed to log activity:', error);
-  }
-};
-
-// Example usage in booking status update:
-await logActivity(
-  'booking_status_changed',
-  'booking',
-  bookingId,
-  booking.booking_reference,
-  `Changed booking status from ${oldStatus} to ${newStatus}`,
-  { status: oldStatus },
-  { status: newStatus }
-);
+href="https://www.youtube.com/@taxitrends"
 ```
 
----
-
-### Part 9: Apply PageStickyNav to Remaining Pages
-
-**Pages to Update (5):**
-
-| Page | File | Breadcrumb |
-|------|------|------------|
-| Data Deletion | `src/pages/DataDeletion.tsx` | "Data Deletion Policy" |
-| Hotel Comparison | `src/pages/HotelComparison.tsx` | "Hotel Comparison" |
-| Book Reliable Cab | `src/pages/BookReliableCab.tsx` | "Book Reliable Cab" |
-| Reliable Cab Service | `src/pages/ReliableCabService.tsx` | "Reliable Cab Service" |
-| Sitemap | `src/pages/Sitemap.tsx` | "Sitemap" |
-
-**Changes for each page:**
-1. Add import: `import PageStickyNav from "@/components/PageStickyNav";`
-2. Remove old imports: Breadcrumb components, TimestampBadge, SocialShare
-3. Insert `<PageStickyNav />` after `<Header />`
-4. Remove old breadcrumb, timestamp, social share JSX
-
----
-
-### Part 10: Update TNLocationPage with PageStickyNav
-
-**File:** `src/pages/TNLocationPage.tsx`
-
-Replace the manual breadcrumb/timestamp section (lines 553-593) with PageStickyNav:
-
+**Schema sameAs (Lines 79-83):**
 ```typescript
-// Build dynamic breadcrumbs
-const districtSlug = location.district.toLowerCase().replace(/\s+/g, '-');
-const dynamicBreadcrumbs = [
-  { label: "Tamil Nadu", href: "/tamil-nadu" },
-  { label: location.district, href: `/tamil-nadu/${districtSlug}` },
-  ...(location.taluk ? [{ label: location.taluk }] : []),
-  ...(location.city_town && location.city_town !== location.taluk 
-    ? [{ label: location.city_town }] : [])
-];
-
-// Replace hero section breadcrumb with PageStickyNav after Header:
-<Header />
-<PageStickyNav 
-  breadcrumbs={dynamicBreadcrumbs}
-  shareUrl={canonicalUrl}
-  shareTitle={pageTitle}
-  shareDescription={pageDescription}
-/>
+"sameAs": [
+  "https://www.facebook.com/www.citytaxi.co.in/",
+  "https://x.com/AirportTaxi_Cab",
+  "https://www.instagram.com/city_taxi_chennai/",
+  "https://www.linkedin.com/in/city-taxi-461053227/",
+  "https://www.youtube.com/@taxitrends" // Add this
+]
 ```
 
 ---
 
-### Part 11: Social Share Verification
+## Summary of Files to Modify
 
-The PageStickyNav component already includes all 7 social options working correctly:
-- Facebook (share)
-- Twitter/X (share)
-- WhatsApp (share)
-- LinkedIn (share)
-- YouTube (profile link: @CityCabsChennai)
-- Instagram (profile link: @cabschennai)
-- Copy Link (utility)
-
-All pages using PageStickyNav automatically get this toggle-style share menu.
-
----
-
-## Page Coverage Verification
-
-**Total 442+ Pages Coverage:**
-
-| Category | Count | Method |
-|----------|-------|--------|
-| Static Pages | 22 | Direct PageStickyNav implementation |
-| Service Pages | 5 | Direct PageStickyNav implementation |
-| Route Template Pages | 3+ | RoutePageTemplate.tsx (already done) |
-| Chennai Localities | 50+ | LocalityPage.tsx (already done) |
-| Tamil Nadu Locations | 442+ | TNLocationPage.tsx (to be updated) |
-
----
-
-## Summary of Files to Modify/Create
-
-| Category | Files | Changes |
-|----------|-------|---------|
-| Database | SQL Migration | Create activity_logs table, add admin role |
-| New Component | `ActivityHistoryCard.tsx` | Activity history display with filters |
-| Fix | `UserRolesManager.tsx` | Change query to separate fetch approach |
-| Enhancement | `Admin.tsx` | Add toggle view, new booking popup, activity tab |
-| CSS | `index.css` | Add flicker animation |
-| PageStickyNav | 5 pages | DataDeletion, HotelComparison, BookReliableCab, ReliableCabService, Sitemap |
-| PageStickyNav | `TNLocationPage.tsx` | Replace manual breadcrumb with PageStickyNav |
-| Activity Logging | BookingsTable, UserRolesManager, VehiclesManager, LocationsManager | Add activity logging calls |
+| File | Changes |
+|------|---------|
+| `src/components/PageStickyNav.tsx` | Update YouTube URL to `@taxitrends`, Instagram to `city_taxi_chennai` |
+| `src/components/SocialShare.tsx` | Update YouTube URL to `@taxitrends`, Instagram to `city_taxi_chennai` |
+| `src/components/Footer.tsx` | Update YouTube link to `@taxitrends`, update schema sameAs array |
+| `src/components/booking/BookingForm.tsx` | Remove `.trim()` from Special Request textarea onChange |
+| `src/components/booking/ConfirmationModal.tsx` | Improve close button visibility, enhance internal links styling |
+| `supabase/functions/send-invoice/index.ts` | Complete redesign with gradient header, logo, colored sections, enhanced route map |
 
 ---
 
 ## Technical Implementation Order
 
-1. **Database migration** - Create activity_logs table and add missing user role
-2. **Fix UserRolesManager** - Change query approach
-3. **Create ActivityHistoryCard component**
-4. **Update Admin.tsx** - Add toggle, realtime popup, activity tab
-5. **Add activity logging** to all admin components
-6. **Apply PageStickyNav** to 5 remaining static pages
-7. **Update TNLocationPage** with dynamic breadcrumb PageStickyNav
-8. **Add CSS animation** for new booking popup
-9. **Testing** - Verify all changes work correctly
+1. **Social Links Fix** - Update all 3 files with correct URLs
+2. **Textarea Fix** - Remove trim() from BookingForm
+3. **Confirmation Modal** - Improve close button and links
+4. **Invoice Redesign** - Complete HTML/CSS overhaul in edge function
+5. **Deploy & Test** - Deploy edge function and test invoice email
+
+---
+
+## Invoice Redesign - Complete New Template
+
+The invoice will be redesigned to match the professional look of the booking confirmation modal with:
+
+- Gradient header (#4285F4 → #EA4335) with centered logo
+- Card-based layout for From/To sections
+- Blue-accented booking details table
+- Prominent route map with distance highlight
+- Colorful fare breakdown table with gradient header
+- Payment status badges with appropriate colors
+- Professional footer with brand consistency
 
