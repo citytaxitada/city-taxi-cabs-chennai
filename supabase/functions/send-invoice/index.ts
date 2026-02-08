@@ -115,261 +115,272 @@ serve(async (req) => {
 });
 
 function generateInvoiceHTML(booking: any): string {
-  const currentDate = new Date().toLocaleDateString("en-IN");
+  const currentDate = new Date().toLocaleDateString("en-IN", {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  });
   const gstAmount = (booking.total_fare * 0.05).toFixed(2);
   const totalWithGST = (booking.total_fare * 1.05).toFixed(2);
   
-  // Generate static map URL
-  const pickupLoc = typeof booking.pickup_locations === 'string' 
-    ? booking.pickup_locations 
-    : booking.pickup_locations?.name || '';
-  const dropoffLoc = typeof booking.dropoff_locations === 'string' 
-    ? booking.dropoff_locations 
-    : booking.dropoff_locations?.name || '';
+  // Extract pickup and dropoff locations
+  const pickupLoc = Array.isArray(booking.pickup_locations) 
+    ? booking.pickup_locations[0]?.value || booking.pickup_locations[0]?.name || ''
+    : typeof booking.pickup_locations === 'string' 
+      ? booking.pickup_locations 
+      : booking.pickup_locations?.name || '';
+      
+  const dropoffLoc = Array.isArray(booking.dropoff_locations) 
+    ? booking.dropoff_locations[booking.dropoff_locations.length - 1]?.value || booking.dropoff_locations[0]?.name || ''
+    : typeof booking.dropoff_locations === 'string' 
+      ? booking.dropoff_locations 
+      : booking.dropoff_locations?.name || '';
   
+  // Generate static map URL with route
   const googleMapsKey = Deno.env.get("GOOGLE_MAPS_API_KEY");
   const mapUrl = googleMapsKey 
-    ? `https://maps.googleapis.com/maps/api/staticmap?size=600x300&markers=color:green|label:A|${encodeURIComponent(pickupLoc)}&markers=color:red|label:B|${encodeURIComponent(dropoffLoc)}&path=color:0x0000ff|weight:5|${encodeURIComponent(pickupLoc)}|${encodeURIComponent(dropoffLoc)}&key=${googleMapsKey}`
+    ? `https://maps.googleapis.com/maps/api/staticmap?size=580x280&scale=2&maptype=roadmap&markers=color:0x4285F4|label:A|${encodeURIComponent(pickupLoc)}&markers=color:0xEA4335|label:B|${encodeURIComponent(dropoffLoc)}&path=color:0x4285F4|weight:4|${encodeURIComponent(pickupLoc)}|${encodeURIComponent(dropoffLoc)}&key=${googleMapsKey}`
     : '';
+
+  // Format pickup date
+  const pickupDateFormatted = booking.pickup_date 
+    ? new Date(booking.pickup_date).toLocaleDateString('en-IN', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })
+    : 'N/A';
+
+  // Format time to 12-hour
+  const formatTime = (time: string) => {
+    if (!time) return '';
+    const [hours, minutes] = time.split(':');
+    const h = parseInt(hours);
+    const period = h >= 12 ? 'PM' : 'AM';
+    const displayHour = h % 12 || 12;
+    return `${displayHour}:${minutes} ${period}`;
+  };
+
+  const paymentStatusColor = booking.payment_status === 'paid' ? '#10b981' : '#f59e0b';
+  const paymentStatusBg = booking.payment_status === 'paid' ? '#d1fae5' : '#fef3c7';
 
   return `
 <!DOCTYPE html>
 <html>
 <head>
   <meta charset="utf-8">
-  <style>
-    @page { 
-      size: A4; 
-      margin: 20mm; 
-    }
-    body {
-      font-family: Arial, sans-serif;
-      font-size: 12pt;
-      line-height: 1.6;
-      color: #333;
-      max-width: 210mm;
-      margin: 0 auto;
-      padding: 20px;
-    }
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 3px solid #2563eb;
-      padding-bottom: 20px;
-      margin-bottom: 30px;
-    }
-    .logo {
-      font-size: 24pt;
-      font-weight: bold;
-      color: #2563eb;
-    }
-    .invoice-title {
-      font-size: 28pt;
-      font-weight: bold;
-      color: #1e40af;
-    }
-    .company-details, .customer-details {
-      margin-bottom: 20px;
-    }
-    .company-details h3, .customer-details h3 {
-      color: #2563eb;
-      margin-bottom: 10px;
-      font-size: 14pt;
-    }
-    .details-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      margin-bottom: 30px;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 20px 0;
-    }
-    th {
-      background-color: #2563eb;
-      color: white;
-      padding: 12px;
-      text-align: left;
-      font-weight: bold;
-    }
-    td {
-      padding: 10px 12px;
-      border-bottom: 1px solid #e5e7eb;
-    }
-    .total-row {
-      font-weight: bold;
-      background-color: #f3f4f6;
-    }
-    .grand-total {
-      background-color: #2563eb;
-      color: white;
-      font-size: 14pt;
-    }
-    .map-section {
-      margin: 30px 0;
-      text-align: center;
-    }
-    .map-section img {
-      max-width: 100%;
-      border: 2px solid #e5e7eb;
-      border-radius: 8px;
-    }
-    .footer {
-      margin-top: 40px;
-      padding-top: 20px;
-      border-top: 2px solid #e5e7eb;
-      text-align: center;
-      font-size: 10pt;
-      color: #6b7280;
-    }
-    .info-row {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 5px;
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tax Invoice - ${escapeHtml(booking.booking_reference)}</title>
 </head>
-<body>
-  <div class="header">
-    <div>
-      <div class="logo">🚕 CITY CABS</div>
-      <div style="color: #6b7280; font-size: 10pt;">Chennai's Premium Cab Service</div>
-    </div>
-      <div style="text-align: right;">
-      <div class="invoice-title">TAX INVOICE</div>
-      <div style="font-size: 12pt; color: #6b7280;">
-        Invoice #: ${escapeHtml(booking.booking_reference)}
-      </div>
-      <div style="font-size: 10pt; color: #6b7280;">
-        Date: ${currentDate}
-      </div>
-    </div>
-  </div>
+<body style="margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f3f4f6; line-height: 1.6;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #f3f4f6; padding: 20px 0;">
+    <tr>
+      <td align="center">
+        <table width="600" cellpadding="0" cellspacing="0" style="background-color: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+          
+          <!-- Header with Gradient and Logo -->
+          <tr>
+            <td style="background: linear-gradient(135deg, #4285F4 0%, #EA4335 100%); padding: 30px; text-align: center;">
+              <img src="https://cabschennai.in/city-cabs-logo-512.png" alt="City Cabs Chennai" width="80" height="80" style="border-radius: 12px; background: white; padding: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);" />
+              <h1 style="color: white; margin: 15px 0 5px; font-size: 28px; font-weight: 700; text-shadow: 0 2px 4px rgba(0,0,0,0.2);">TAX INVOICE</h1>
+              <p style="color: rgba(255,255,255,0.95); font-size: 14px; margin: 5px 0;">Invoice #: <strong>${escapeHtml(booking.booking_reference)}</strong></p>
+              <p style="color: rgba(255,255,255,0.85); font-size: 12px; margin: 5px 0;">Generated on ${currentDate}</p>
+            </td>
+          </tr>
 
-  <div class="details-grid">
-    <div class="company-details">
-      <h3>From:</h3>
-      <strong>City Cabs Chennai</strong><br>
-      Chennai, Tamil Nadu<br>
-      Email: booking@cabschennai.in<br>
-      Phone: +91 XXXX XXXXXX<br>
-      <strong>GSTIN:</strong> XXXXXXXXXXXX
-    </div>
+          <!-- Company & Customer Info Cards -->
+          <tr>
+            <td style="padding: 25px;">
+              <table width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <!-- From Card -->
+                  <td width="48%" valign="top" style="background: linear-gradient(135deg, #eff6ff, #dbeafe); border-left: 4px solid #4285F4; padding: 18px; border-radius: 10px;">
+                    <p style="margin: 0 0 8px; font-size: 11px; color: #4285F4; text-transform: uppercase; font-weight: 700; letter-spacing: 1px;">From</p>
+                    <p style="margin: 0; font-size: 16px; font-weight: 700; color: #1e3a5f;">City Cabs Chennai</p>
+                    <p style="margin: 5px 0 0; font-size: 12px; color: #64748b; line-height: 1.5;">
+                      Chennai, Tamil Nadu<br>
+                      📧 booking@cabschennai.in<br>
+                      📞 +91-8428297982
+                    </p>
+                  </td>
+                  <td width="4%"></td>
+                  <!-- To Card -->
+                  <td width="48%" valign="top" style="background: linear-gradient(135deg, #fef3f2, #fee2e2); border-left: 4px solid #EA4335; padding: 18px; border-radius: 10px;">
+                    <p style="margin: 0 0 8px; font-size: 11px; color: #EA4335; text-transform: uppercase; font-weight: 700; letter-spacing: 1px;">Bill To</p>
+                    <p style="margin: 0; font-size: 16px; font-weight: 700; color: #1e3a5f;">${escapeHtml(booking.customer_name)}</p>
+                    <p style="margin: 5px 0 0; font-size: 12px; color: #64748b; line-height: 1.5;">
+                      📧 ${escapeHtml(booking.customer_email)}<br>
+                      📞 ${escapeHtml(booking.customer_phone)}
+                      ${booking.customer_address ? `<br>📍 ${escapeHtml(booking.customer_address)}` : ''}
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
 
-    <div class="customer-details">
-      <h3>Bill To:</h3>
-      <strong>${escapeHtml(booking.customer_name)}</strong><br>
-      ${escapeHtml(booking.customer_address) || 'N/A'}<br>
-      Email: ${escapeHtml(booking.customer_email)}<br>
-      Phone: ${escapeHtml(booking.customer_phone)}
-    </div>
-  </div>
+          <!-- Booking Details Card -->
+          <tr>
+            <td style="padding: 0 25px 25px;">
+              <div style="background: linear-gradient(135deg, #f8fafc, #f1f5f9); border-radius: 12px; padding: 20px; border: 1px solid #e2e8f0;">
+                <p style="margin: 0 0 15px; font-size: 16px; font-weight: 700; color: #4285F4;">📋 Booking Details</p>
+                <table width="100%" cellpadding="8" cellspacing="0" style="font-size: 13px;">
+                  <tr>
+                    <td style="color: #64748b; border-bottom: 1px solid #e2e8f0;">Booking Reference</td>
+                    <td style="font-weight: 600; color: #1e3a5f; border-bottom: 1px solid #e2e8f0;">${escapeHtml(booking.booking_reference)}</td>
+                  </tr>
+                  <tr>
+                    <td style="color: #64748b; border-bottom: 1px solid #e2e8f0;">Service Type</td>
+                    <td style="font-weight: 600; color: #1e3a5f; text-transform: capitalize; border-bottom: 1px solid #e2e8f0;">${escapeHtml(booking.service_type?.replace(/_/g, ' '))}</td>
+                  </tr>
+                  <tr>
+                    <td style="color: #64748b; border-bottom: 1px solid #e2e8f0;">📅 Pickup Date</td>
+                    <td style="font-weight: 600; color: #1e3a5f; border-bottom: 1px solid #e2e8f0;">${pickupDateFormatted} at ${formatTime(booking.pickup_time)}</td>
+                  </tr>
+                  <tr>
+                    <td style="color: #64748b; border-bottom: 1px solid #e2e8f0;">📍 Pickup Location</td>
+                    <td style="font-weight: 600; color: #1e3a5f; border-bottom: 1px solid #e2e8f0;">${escapeHtml(pickupLoc)}</td>
+                  </tr>
+                  <tr>
+                    <td style="color: #64748b; border-bottom: 1px solid #e2e8f0;">📍 Drop Location</td>
+                    <td style="font-weight: 600; color: #1e3a5f; border-bottom: 1px solid #e2e8f0;">${escapeHtml(dropoffLoc)}</td>
+                  </tr>
+                  ${booking.driver_name ? `
+                  <tr>
+                    <td style="color: #64748b; border-bottom: 1px solid #e2e8f0;">🚗 Driver</td>
+                    <td style="font-weight: 600; color: #1e3a5f; border-bottom: 1px solid #e2e8f0;">${escapeHtml(booking.driver_name)} (${escapeHtml(booking.driver_phone)})</td>
+                  </tr>
+                  ` : ''}
+                  <tr>
+                    <td style="color: #64748b;">👥 Passengers</td>
+                    <td style="font-weight: 600; color: #1e3a5f;">${booking.adults || 1} Adults, ${booking.kids || 0} Kids</td>
+                  </tr>
+                </table>
+              </div>
+            </td>
+          </tr>
 
-  <h3 style="color: #2563eb; margin-top: 30px;">Booking Details</h3>
-  <table>
-    <tr>
-      <td><strong>Booking Reference:</strong></td>
-      <td>${escapeHtml(booking.booking_reference)}</td>
-      <td><strong>Service Type:</strong></td>
-      <td style="text-transform: capitalize;">${escapeHtml(booking.service_type?.replace(/_/g, ' '))}</td>
+          ${mapUrl ? `
+          <!-- Route Map Section -->
+          <tr>
+            <td style="padding: 0 25px 25px;">
+              <div style="border: 3px solid #4285F4; border-radius: 12px; overflow: hidden;">
+                <p style="margin: 0; padding: 12px 15px; background: linear-gradient(135deg, #4285F4, #3b82f6); color: white; font-size: 14px; font-weight: 700; text-align: center;">
+                  📍 Route Map
+                </p>
+                <img src="${mapUrl}" alt="Route Map" style="width: 100%; display: block;" />
+                <div style="background: linear-gradient(135deg, #eff6ff, #dbeafe); padding: 15px; text-align: center;">
+                  <p style="margin: 0; font-size: 20px; font-weight: 700; color: #1e3a5f;">
+                    📏 Distance: ${booking.distance_km || 'N/A'} km
+                  </p>
+                </div>
+              </div>
+            </td>
+          </tr>
+          ` : ''}
+
+          <!-- Fare Breakdown Table -->
+          <tr>
+            <td style="padding: 0 25px 25px;">
+              <table width="100%" cellpadding="0" cellspacing="0" style="border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0;">
+                <thead>
+                  <tr>
+                    <th style="background: linear-gradient(135deg, #4285F4, #3b82f6); color: white; padding: 14px 18px; text-align: left; font-size: 14px; font-weight: 600;">Description</th>
+                    <th style="background: linear-gradient(135deg, #4285F4, #3b82f6); color: white; padding: 14px 18px; text-align: right; font-size: 14px; font-weight: 600;">Amount (₹)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="padding: 12px 18px; border-bottom: 1px solid #e2e8f0; color: #374151;">Base Fare</td>
+                    <td style="padding: 12px 18px; border-bottom: 1px solid #e2e8f0; text-align: right; font-weight: 600; color: #1e3a5f;">₹${(booking.base_fare || 0).toFixed(2)}</td>
+                  </tr>
+                  ${booking.night_surcharge > 0 ? `
+                  <tr>
+                    <td style="padding: 12px 18px; border-bottom: 1px solid #e2e8f0; color: #374151;">Night Surcharge</td>
+                    <td style="padding: 12px 18px; border-bottom: 1px solid #e2e8f0; text-align: right; font-weight: 600; color: #1e3a5f;">₹${booking.night_surcharge.toFixed(2)}</td>
+                  </tr>
+                  ` : ''}
+                  ${booking.extra_baggage_charge > 0 ? `
+                  <tr>
+                    <td style="padding: 12px 18px; border-bottom: 1px solid #e2e8f0; color: #374151;">Extra Baggage Charge</td>
+                    <td style="padding: 12px 18px; border-bottom: 1px solid #e2e8f0; text-align: right; font-weight: 600; color: #1e3a5f;">₹${booking.extra_baggage_charge.toFixed(2)}</td>
+                  </tr>
+                  ` : ''}
+                  ${booking.child_seat_charge > 0 ? `
+                  <tr>
+                    <td style="padding: 12px 18px; border-bottom: 1px solid #e2e8f0; color: #374151;">Child Seat Charge</td>
+                    <td style="padding: 12px 18px; border-bottom: 1px solid #e2e8f0; text-align: right; font-weight: 600; color: #1e3a5f;">₹${booking.child_seat_charge.toFixed(2)}</td>
+                  </tr>
+                  ` : ''}
+                  <tr style="background: #f8fafc;">
+                    <td style="padding: 12px 18px; border-bottom: 1px solid #e2e8f0; color: #374151; font-weight: 600;">Subtotal</td>
+                    <td style="padding: 12px 18px; border-bottom: 1px solid #e2e8f0; text-align: right; font-weight: 700; color: #1e3a5f;">₹${booking.total_fare.toFixed(2)}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 12px 18px; border-bottom: 1px solid #e2e8f0; color: #374151;">GST (5%)</td>
+                    <td style="padding: 12px 18px; border-bottom: 1px solid #e2e8f0; text-align: right; font-weight: 600; color: #1e3a5f;">₹${gstAmount}</td>
+                  </tr>
+                  <tr style="background: linear-gradient(135deg, #4285F4, #EA4335);">
+                    <td style="padding: 16px 18px; color: white; font-size: 16px; font-weight: 700;">GRAND TOTAL</td>
+                    <td style="padding: 16px 18px; text-align: right; color: white; font-size: 20px; font-weight: 800;">₹${totalWithGST}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Payment Status Badge -->
+          <tr>
+            <td style="padding: 0 25px 25px;">
+              <div style="background: ${paymentStatusBg}; border-left: 4px solid ${paymentStatusColor}; border-radius: 10px; padding: 18px;">
+                <table width="100%" cellpadding="0" cellspacing="0">
+                  <tr>
+                    <td>
+                      <p style="margin: 0 0 5px; font-size: 12px; color: #64748b;">Payment Method</p>
+                      <p style="margin: 0; font-size: 16px; font-weight: 700; color: #1e3a5f; text-transform: uppercase;">${booking.payment_method || 'N/A'}</p>
+                    </td>
+                    <td style="text-align: right;">
+                      <span style="display: inline-block; background: ${paymentStatusColor}; color: white; padding: 8px 20px; border-radius: 20px; font-size: 14px; font-weight: 700; text-transform: uppercase;">
+                        ${booking.payment_status || 'PENDING'}
+                      </span>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+            </td>
+          </tr>
+
+          ${booking.special_notes ? `
+          <!-- Special Notes -->
+          <tr>
+            <td style="padding: 0 25px 25px;">
+              <div style="background: #fefce8; border-left: 4px solid #eab308; border-radius: 10px; padding: 15px;">
+                <p style="margin: 0 0 5px; font-size: 12px; color: #854d0e; font-weight: 700;">📝 Special Notes</p>
+                <p style="margin: 0; font-size: 13px; color: #713f12;">${escapeHtml(booking.special_notes)}</p>
+              </div>
+            </td>
+          </tr>
+          ` : ''}
+
+          <!-- Footer -->
+          <tr>
+            <td style="background: linear-gradient(135deg, #1e3a5f, #1e40af); padding: 25px; text-align: center;">
+              <p style="margin: 0 0 10px; font-size: 10px; color: rgba(255,255,255,0.8); line-height: 1.6;">
+                <strong>Terms & Conditions:</strong> This is a computer-generated invoice. Payment is due within 7 days from the date of invoice.
+              </p>
+              <p style="margin: 0 0 15px; font-size: 11px; color: rgba(255,255,255,0.9);">
+                For queries, contact: <a href="mailto:booking@cabschennai.in" style="color: #93c5fd; text-decoration: none;">booking@cabschennai.in</a> | 📞 +91-8428297982
+              </p>
+              <p style="margin: 0; font-size: 16px; font-weight: 700; color: white;">
+                🙏 Thank you for choosing City Cabs Chennai!
+              </p>
+              <p style="margin: 10px 0 0; font-size: 11px; color: rgba(255,255,255,0.7);">
+                Safe Travels • Professional Service • 24/7 Support
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
     </tr>
-    <tr>
-      <td><strong>Pickup Date & Time:</strong></td>
-      <td>${escapeHtml(booking.pickup_date)} ${escapeHtml(booking.pickup_time)}</td>
-      <td><strong>Distance:</strong></td>
-      <td>${escapeHtml(booking.distance_km) || 'N/A'} km</td>
-    </tr>
-    <tr>
-      <td><strong>Pickup Location:</strong></td>
-      <td colspan="3">${escapeHtml(pickupLoc)}</td>
-    </tr>
-    <tr>
-      <td><strong>Drop-off Location:</strong></td>
-      <td colspan="3">${escapeHtml(dropoffLoc)}</td>
-    </tr>
-    ${booking.driver_name ? `
-    <tr>
-      <td><strong>Driver Name:</strong></td>
-      <td>${escapeHtml(booking.driver_name)}</td>
-      <td><strong>Driver Phone:</strong></td>
-      <td>${escapeHtml(booking.driver_phone)}</td>
-    </tr>
-    ` : ''}
   </table>
-
-  ${mapUrl ? `<div class="map-section">
-    <h3 style="color: #2563eb;">Route Map</h3>
-    <img src="${mapUrl}" alt="Route Map" />
-  </div>` : ''}
-
-  <h3 style="color: #2563eb; margin-top: 30px;">Fare Breakdown</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Description</th>
-        <th style="text-align: right;">Amount (₹)</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Base Fare</td>
-        <td style="text-align: right;">₹${booking.base_fare?.toFixed(2) || '0.00'}</td>
-      </tr>
-      ${booking.night_surcharge > 0 ? `
-      <tr>
-        <td>Night Surcharge</td>
-        <td style="text-align: right;">₹${booking.night_surcharge.toFixed(2)}</td>
-      </tr>
-      ` : ''}
-      ${booking.extra_baggage_charge > 0 ? `
-      <tr>
-        <td>Extra Baggage Charge</td>
-        <td style="text-align: right;">₹${booking.extra_baggage_charge.toFixed(2)}</td>
-      </tr>
-      ` : ''}
-      ${booking.child_seat_charge > 0 ? `
-      <tr>
-        <td>Child Seat Charge</td>
-        <td style="text-align: right;">₹${booking.child_seat_charge.toFixed(2)}</td>
-      </tr>
-      ` : ''}
-      <tr class="total-row">
-        <td>Subtotal</td>
-        <td style="text-align: right;">₹${booking.total_fare.toFixed(2)}</td>
-      </tr>
-      <tr>
-        <td>GST (5%)</td>
-        <td style="text-align: right;">₹${gstAmount}</td>
-      </tr>
-      <tr class="grand-total">
-        <td><strong>GRAND TOTAL</strong></td>
-        <td style="text-align: right;"><strong>₹${totalWithGST}</strong></td>
-      </tr>
-    </tbody>
-  </table>
-
-  <div style="margin-top: 30px; padding: 15px; background-color: #f3f4f6; border-radius: 8px;">
-    <strong>Payment Method:</strong> ${booking.payment_method?.toUpperCase() || 'N/A'}<br>
-    <strong>Payment Status:</strong> <span style="color: ${booking.payment_status === 'paid' ? '#10b981' : '#f59e0b'}; font-weight: bold;">${booking.payment_status?.toUpperCase() || 'PENDING'}</span>
-  </div>
-
-  ${booking.special_notes ? `
-  <div style="margin-top: 20px;">
-    <strong>Special Notes:</strong><br>
-    ${escapeHtml(booking.special_notes)}
-  </div>
-  ` : ''}
-
-  <div class="footer">
-    <strong>Terms & Conditions</strong><br>
-    This is a computer-generated invoice and does not require a signature.<br>
-    Payment is due within 7 days from the date of invoice.<br>
-    For queries, contact: booking@cabschennai.in<br><br>
-    <strong>Thank you for choosing City Cabs Chennai!</strong>
-  </div>
 </body>
 </html>
   `;

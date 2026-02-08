@@ -426,12 +426,12 @@ export const BookingForm = ({
                 <Label htmlFor="notes">Special Requests (Optional)</Label>
                 <Textarea
                   id="notes"
-                  value={notes.replace(/Flight:\s*[A-Z0-9-]+\s*\|?\s*/i, '').trim()}
+                  value={notes.replace(/Flight:\s*[A-Z0-9-]+\s*\|?\s*/i, '')}
                   onChange={(e) => {
                     const flightMatch = notes.match(/Flight:\s*([A-Z0-9-]+)/i);
                     const flightPart = flightMatch ? `Flight: ${flightMatch[1]}` : '';
-                    const newNotes = e.target.value.trim();
-                    setNotes(flightPart && newNotes ? `${flightPart} | ${newNotes}` : flightPart || newNotes);
+                    const newNotes = e.target.value;
+                    setNotes(flightPart ? `${flightPart} | ${newNotes}` : newNotes);
                   }}
                   placeholder="Any special requirements"
                   maxLength={1000}
