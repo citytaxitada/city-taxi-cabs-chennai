@@ -43,8 +43,23 @@ export const ReCaptcha = forwardRef<ReCaptchaHandle, ReCaptchaProps>(
     useEffect(() => {
       let isMounted = true;
       let loadTimeout: NodeJS.Timeout;
+      let readyTimeout: NodeJS.Timeout;
+
+      // Cache dev domain check at the start
+      const isDev = isDevDomain();
 
       const initRecaptcha = () => {
+        // IMMEDIATE BYPASS for dev/preview domains - form can submit immediately
+        if (isDev) {
+          console.log('🔓 [RECAPTCHA] Dev/preview domain detected - enabling bypass immediately');
+          setCanBypass(true);
+          setIsLoaded(true);
+          setLoadError(null);
+          onReady?.();
+          return; // Don't try to load reCAPTCHA script on dev domains
+        }
+
+        // PRODUCTION DOMAIN - Load reCAPTCHA normally
         // Check for existing reCAPTCHA scripts
         const existingScripts = document.querySelectorAll('script[src*="recaptcha"]');
         
@@ -75,7 +90,7 @@ export const ReCaptcha = forwardRef<ReCaptchaHandle, ReCaptchaProps>(
         }
 
         // Load the reCAPTCHA v3 script with correct site key
-        console.log('📥 [RECAPTCHA] Loading script...');
+        console.log('📥 [RECAPTCHA] Loading script for production...');
         
         const script = document.createElement("script");
         script.src = EXPECTED_SCRIPT_SRC;
@@ -105,31 +120,19 @@ export const ReCaptcha = forwardRef<ReCaptchaHandle, ReCaptchaProps>(
         script.onerror = () => {
           console.error('❌ [RECAPTCHA] Failed to load script');
           if (isMounted) {
-            // On dev domains, allow bypass when script fails to load
-            if (isDevDomain()) {
-              console.log('🔓 [RECAPTCHA] Dev domain detected - enabling bypass mode');
-              setCanBypass(true);
-              setIsLoaded(true); // Mark as "ready" so form can proceed
-              setLoadError(null);
-              onReady?.();
-            } else {
-              setLoadError('Security verification failed to load. Please refresh and try again.');
-            }
+            setLoadError('Security verification failed to load. Please refresh and try again.');
           }
         };
         
         document.head.appendChild(script);
 
-        // Timeout fallback for dev domains - if script doesn't load in 5 seconds
+        // Timeout fallback - if script doesn't load in 10 seconds
         loadTimeout = setTimeout(() => {
-          if (isMounted && !isLoaded && isDevDomain()) {
-            console.log('⏱️ [RECAPTCHA] Load timeout - enabling bypass for dev domain');
-            setCanBypass(true);
-            setIsLoaded(true);
-            setLoadError(null);
-            onReady?.();
+          if (isMounted && !isLoaded) {
+            console.error('⏱️ [RECAPTCHA] Load timeout on production');
+            setLoadError('Security verification timed out. Please refresh and try again.');
           }
-        }, 5000);
+        }, 10000);
       };
 
       initRecaptcha();
@@ -137,6 +140,7 @@ export const ReCaptcha = forwardRef<ReCaptchaHandle, ReCaptchaProps>(
       return () => {
         isMounted = false;
         if (loadTimeout) clearTimeout(loadTimeout);
+        if (readyTimeout) clearTimeout(readyTimeout);
       };
     }, []); // Remove onReady from deps to prevent re-runs
 
