@@ -88,9 +88,11 @@ const Index = () => {
           "addressCountry": "IN"
         },
         "sameAs": [
-          "https://www.facebook.com/citycabschennai",
-          "https://twitter.com/citycabschennai",
-          "https://www.instagram.com/citycabschennai"
+          "https://www.facebook.com/www.citytaxi.co.in/",
+          "https://x.com/AirportTaxi_Cab",
+          "https://www.instagram.com/city_taxi_chennai/",
+          "https://www.linkedin.com/in/city-taxi-461053227/",
+          "https://www.youtube.com/@taxitrends"
         ],
         "foundingDate": "2015",
         "slogan": "Chennai's Most Trusted Outstation Cab Service"

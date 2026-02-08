@@ -124,12 +124,7 @@ const TNLocationsIndex = () => {
         <title>Tamil Nadu Cab Service | Outstation Taxi to All Districts | City Cabs Chennai</title>
         <meta name="description" content="Book outstation cab service from Chennai to all districts in Tamil Nadu. Thiruvallur, Kanchipuram, Vellore, Trichy, Madurai, Coimbatore and more. Airport transfers, one way drops." />
         <meta name="keywords" content="outstation cabs Tamil Nadu, Chennai to Tamil Nadu taxi, cab service all districts TN, Chennai airport transfers, one way cab booking Tamil Nadu" />
-        <link rel="canonical" href="https://cabschennai.in/tamil-nadu" />
-        
-        <link rel="alternate" hrefLang="en-IN" href="https://cabschennai.in/tamil-nadu" />
-        <link rel="alternate" hrefLang="en" href="https://cabschennai.in/tamil-nadu" />
-        <link rel="alternate" hrefLang="ta" href="https://cabschennai.in/tamil-nadu" />
-        <link rel="alternate" hrefLang="x-default" href="https://cabschennai.in/tamil-nadu" />
+        {/* Canonical handled by SEOHead, hreflang tags handled by SEOHead globally */}
         
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
         
