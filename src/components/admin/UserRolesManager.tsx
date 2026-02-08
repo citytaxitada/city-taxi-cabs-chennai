@@ -48,18 +48,38 @@ export function UserRolesManager() {
 
   const fetchUserRoles = async () => {
     try {
-      const { data, error } = await supabase
+      // Fetch roles first
+      const { data: roles, error: rolesError } = await supabase
         .from("user_roles")
-        .select(`
-          *,
-          profiles:user_id (
-            full_name
-          )
-        `)
+        .select("*")
         .order("created_at", { ascending: false });
 
-      if (error) throw error;
-      setUserRoles(data as any || []);
+      if (rolesError) throw rolesError;
+
+      // Get unique user IDs
+      const userIds = [...new Set(roles?.map(r => r.user_id) || [])];
+      
+      // Fetch profiles for these users
+      let profileMap = new Map<string, { full_name: string }>();
+      
+      if (userIds.length > 0) {
+        const { data: profiles, error: profilesError } = await supabase
+          .from("profiles")
+          .select("user_id, full_name")
+          .in("user_id", userIds);
+
+        if (!profilesError && profiles) {
+          profileMap = new Map(profiles.map(p => [p.user_id, { full_name: p.full_name }]));
+        }
+      }
+
+      // Merge profiles into roles
+      const enrichedRoles = roles?.map(role => ({
+        ...role,
+        profiles: profileMap.get(role.user_id) || { full_name: "Unknown User" }
+      })) || [];
+
+      setUserRoles(enrichedRoles);
     } catch (error: any) {
       console.error("Error fetching user roles:", error);
       toast.error("Failed to load user roles");

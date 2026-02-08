@@ -378,4 +378,16 @@ html {
     padding: 0.75rem;
     transition: border-color 0.2s ease;
   }
+
+  /* Flickering animation for new booking popup */
+  @keyframes flicker {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    25% { opacity: 0.85; transform: scale(1.02); }
+    50% { opacity: 1; transform: scale(1); }
+    75% { opacity: 0.9; transform: scale(1.01); }
+  }
+
+  .animate-flicker {
+    animation: flicker 0.8s ease-in-out infinite;
+  }
 }

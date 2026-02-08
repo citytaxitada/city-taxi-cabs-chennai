@@ -14,6 +14,51 @@ export type Database = {
   }
   public: {
     Tables: {
+      activity_logs: {
+        Row: {
+          activity_type: Database["public"]["Enums"]["activity_type"]
+          created_at: string
+          description: string
+          entity_id: string | null
+          entity_reference: string | null
+          entity_type: string
+          id: string
+          ip_address: string | null
+          new_data: Json | null
+          old_data: Json | null
+          user_agent: string | null
+          user_id: string
+        }
+        Insert: {
+          activity_type: Database["public"]["Enums"]["activity_type"]
+          created_at?: string
+          description: string
+          entity_id?: string | null
+          entity_reference?: string | null
+          entity_type: string
+          id?: string
+          ip_address?: string | null
+          new_data?: Json | null
+          old_data?: Json | null
+          user_agent?: string | null
+          user_id: string
+        }
+        Update: {
+          activity_type?: Database["public"]["Enums"]["activity_type"]
+          created_at?: string
+          description?: string
+          entity_id?: string | null
+          entity_reference?: string | null
+          entity_type?: string
+          id?: string
+          ip_address?: string | null
+          new_data?: Json | null
+          old_data?: Json | null
+          user_agent?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       airport_transfer_slabs: {
         Row: {
           created_at: string
@@ -841,6 +886,20 @@ export type Database = {
       increment_visitor_count: { Args: never; Returns: number }
     }
     Enums: {
+      activity_type:
+        | "booking_created"
+        | "booking_updated"
+        | "booking_deleted"
+        | "booking_status_changed"
+        | "booking_cancelled"
+        | "user_role_assigned"
+        | "user_role_removed"
+        | "vehicle_added"
+        | "vehicle_updated"
+        | "location_added"
+        | "location_updated"
+        | "login"
+        | "logout"
       app_role: "admin" | "manager" | "operator"
       booking_status: "pending" | "confirmed" | "cancelled" | "completed"
       service_type:
@@ -976,6 +1035,21 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      activity_type: [
+        "booking_created",
+        "booking_updated",
+        "booking_deleted",
+        "booking_status_changed",
+        "booking_cancelled",
+        "user_role_assigned",
+        "user_role_removed",
+        "vehicle_added",
+        "vehicle_updated",
+        "location_added",
+        "location_updated",
+        "login",
+        "logout",
+      ],
       app_role: ["admin", "manager", "operator"],
       booking_status: ["pending", "confirmed", "cancelled", "completed"],
       service_type: [
