@@ -63,14 +63,14 @@ export const ConfirmationModal = ({
   return (
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent className="max-w-md p-0 overflow-hidden">
-        {/* Close Button */}
+        {/* Close Button - High Visibility */}
         <Button
           variant="ghost"
           size="icon"
           onClick={onClose}
-          className="absolute right-3 top-3 z-10 h-8 w-8 rounded-full bg-background/80 hover:bg-background"
+          className="absolute right-3 top-3 z-20 h-10 w-10 rounded-full bg-gray-100 hover:bg-gray-200 border-2 border-gray-300 shadow-md"
         >
-          <X className="h-4 w-4" />
+          <X className="h-5 w-5 text-gray-700" />
           <span className="sr-only">Close</span>
         </Button>
 
@@ -181,21 +181,17 @@ export const ConfirmationModal = ({
             <p className="text-xs text-muted-foreground">📧 booking@cabschennai.in</p>
           </div>
 
-          {/* Internal Navigation Links */}
-          <div className="flex flex-wrap justify-center gap-2 pt-2 border-t border-border/50">
-            {navLinks.map((link, index) => (
-              <span key={link.to} className="flex items-center">
-                <Link 
-                  to={link.to} 
-                  onClick={onClose}
-                  className="text-sm text-primary hover:underline font-medium"
-                >
-                  {link.label}
-                </Link>
-                {index < navLinks.length - 1 && (
-                  <span className="text-muted-foreground/50 mx-2">|</span>
-                )}
-              </span>
+          {/* Internal Navigation Links - Enhanced Visibility */}
+          <div className="flex flex-wrap justify-center gap-2 pt-3 border-t border-border/50 bg-muted/30 -mx-6 px-6 py-3 rounded-b-lg">
+            {navLinks.map((link) => (
+              <Link 
+                key={link.to}
+                to={link.to} 
+                onClick={onClose}
+                className="text-sm text-primary hover:text-primary/80 font-semibold px-3 py-1.5 bg-primary/10 hover:bg-primary/20 rounded-full transition-colors"
+              >
+                {link.label}
+              </Link>
             ))}
           </div>
         </div>
