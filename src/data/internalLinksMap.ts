@@ -3,28 +3,30 @@
 
 export const internalLinksMap = {
   routes: {
-    bangalore: '/routes/chennai-to-bangalore',
-    tirupati: '/routes/chennai-to-tirupati',
-    pondicherry: '/routes/chennai-to-pondicherry',
-    madurai: '/routes/chennai-to-madurai',
-    coimbatore: '/routes/chennai-to-coimbatore',
-    trichy: '/routes/chennai-to-trichy',
-    salem: '/routes/chennai-to-salem',
-    vellore: '/routes/chennai-to-vellore',
-    kanchipuram: '/routes/chennai-to-kanchipuram',
-    mahabalipuram: '/routes/chennai-to-mahabalipuram',
-    ooty: '/routes/chennai-to-ooty',
-    kodaikanal: '/routes/chennai-to-kodaikanal',
-    rameshwaram: '/routes/chennai-to-rameshwaram',
-    thanjavur: '/routes/chennai-to-thanjavur',
-    kumbakonam: '/routes/chennai-to-kumbakonam',
+    // Existing static route pages
+    bangalore: '/chennai-to-bangalore-taxi',
+    tirupati: '/chennai-to-tirupati-cab',
+    pondicherry: '/chennai-to-pondicherry-taxi',
+    // Routes that link to /routes hub with anchor
+    madurai: '/routes#madurai',
+    coimbatore: '/routes#coimbatore',
+    trichy: '/routes#trichy',
+    salem: '/routes#salem',
+    vellore: '/routes#vellore',
+    kanchipuram: '/routes#kanchipuram',
+    mahabalipuram: '/routes#mahabalipuram',
+    ooty: '/routes#ooty',
+    kodaikanal: '/routes#kodaikanal',
+    rameshwaram: '/routes#rameshwaram',
+    thanjavur: '/routes#thanjavur',
+    kumbakonam: '/routes#kumbakonam',
   },
   services: {
-    airport: '/services/airport-transfers',
-    outstation: '/services/outstation-cabs',
-    roundtrip: '/services/round-trip',
+    airport: '/airport-transfers',
+    outstation: '/outstation-taxi-chennai',
+    roundtrip: '/round-trip-taxi-chennai',
     oneWay: '/one-way-cab-chennai',
-    localRental: '/services/local-rentals',
+    localRental: '/tariff', // Links to tariff which shows local packages
   },
   pages: {
     tariff: '/tariff',
@@ -34,6 +36,7 @@ export const internalLinksMap = {
     booking: '/#booking',
     tamilNadu: '/tamil-nadu',
     locations: '/locations',
+    routes: '/routes',
   },
   cta: {
     booking: '/?service=outstation#booking',
