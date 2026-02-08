@@ -2,16 +2,7 @@ import { Helmet } from "react-helmet";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
-import SocialShare from "@/components/SocialShare";
-import TimestampBadge from "@/components/TimestampBadge";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+import PageStickyNav from "@/components/PageStickyNav";
 import { Trash2, Clock, Mail, Shield, FileText, CheckCircle } from "lucide-react";
 
 const DataDeletion = () => {
@@ -137,25 +128,15 @@ const DataDeletion = () => {
       </Helmet>
 
       <Header />
+      <PageStickyNav 
+        breadcrumbs={[{ label: "Data Deletion Policy" }]}
+        shareUrl={pageUrl}
+        shareTitle={pageTitle}
+        shareDescription="Request deletion of your personal data from City Cabs Chennai."
+      />
 
       <main className="min-h-screen bg-background">
         <div className="container px-4 py-8 max-w-4xl mx-auto">
-          <Breadcrumb className="mb-6">
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbLink href="/">Home</BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbPage>Data Deletion Policy</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
-
-          <div className="flex justify-center mb-6">
-            <TimestampBadge />
-          </div>
-
           <article className="prose prose-sm max-w-none">
             <h1 className="text-3xl font-bold mb-6 flex items-center gap-3">
               <Trash2 className="h-8 w-8 text-primary" />
@@ -288,10 +269,6 @@ const DataDeletion = () => {
               Last updated: {new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })}
             </p>
           </article>
-
-          <div className="mt-8 pt-6 border-t">
-            <SocialShare url={pageUrl} title={pageTitle} description="Request deletion of your personal data from City Cabs Chennai." />
-          </div>
         </div>
       </main>
 

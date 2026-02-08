@@ -5,14 +5,17 @@ import { useAuth } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Switch } from '@/components/ui/switch';
+import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
-import { Loader2, LogOut, Users, Car, Calendar, Settings, ArrowLeft, CheckCircle2, Clock, XCircle, CalendarCheck, Edit3, Trash2, FileText, MapPin } from 'lucide-react';
+import { Loader2, LogOut, Users, Car, Calendar, Settings, ArrowLeft, CheckCircle2, Clock, XCircle, CalendarCheck, Edit3, Trash2, FileText, MapPin, History } from 'lucide-react';
 import { BookingsTable } from '@/components/admin/BookingsTable';
 import { VehiclesManager } from '@/components/admin/VehiclesManager';
 import { UserRolesManager } from '@/components/admin/UserRolesManager';
 import { DriverActivityCard } from '@/components/admin/DriverActivityCard';
 import { LocationsManager } from '@/components/admin/LocationsManager';
 import { RevenueSummaryCard } from '@/components/admin/RevenueSummaryCard';
+import { ActivityHistoryCard } from '@/components/admin/ActivityHistoryCard';
 import { AdminSidebar } from '@/components/admin/AdminSidebar';
 import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import { supabase } from '@/integrations/supabase/client';
@@ -25,6 +28,7 @@ export default function Admin() {
   const { user, role, loading, signOut, hasAdminAccess } = useAuth();
   const [currentTime, setCurrentTime] = useState(new Date());
   const [statusFilter, setStatusFilter] = useState<BookingFilterStatus>('all');
+  const [showActivityCards, setShowActivityCards] = useState(true);
   const [stats, setStats] = useState({
     totalBookings: 0,
     pendingBookings: 0,
@@ -54,6 +58,34 @@ export default function Admin() {
     }, 1000);
     return () => clearInterval(timer);
   }, []);
+
+  // Realtime subscription for new bookings
+  useEffect(() => {
+    if (!user || !hasAdminAccess) return;
+
+    const channel = supabase
+      .channel('new-bookings-alert')
+      .on(
+        'postgres_changes',
+        { event: 'INSERT', schema: 'public', table: 'bookings' },
+        (payload: any) => {
+          toast.success(
+            <div className="animate-flicker">
+              <strong className="text-lg">🔔 New Booking Received!</strong>
+              <p className="text-sm mt-1">{payload.new.customer_name}</p>
+              <p className="text-xs text-muted-foreground">{payload.new.booking_reference}</p>
+            </div>,
+            { duration: 15000 }
+          );
+          fetchStats();
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [user, hasAdminAccess]);
 
   const fetchStats = async () => {
     try {
@@ -309,14 +341,29 @@ export default function Admin() {
             </Card>
           </div>
 
-          {/* Driver Activity & Revenue Section */}
-          <div className="grid md:grid-cols-2 gap-6 mb-8">
-            <DriverActivityCard />
-            <RevenueSummaryCard />
+          {/* Driver Activity & Revenue Section Toggle */}
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-lg font-semibold">Activity Overview</h3>
+            <div className="flex items-center gap-2">
+              <Label htmlFor="activity-toggle" className="text-sm text-muted-foreground">
+                Show Cards
+              </Label>
+              <Switch 
+                id="activity-toggle"
+                checked={showActivityCards} 
+                onCheckedChange={setShowActivityCards} 
+              />
+            </div>
           </div>
+          {showActivityCards && (
+            <div className="grid md:grid-cols-2 gap-6 mb-8">
+              <DriverActivityCard />
+              <RevenueSummaryCard />
+            </div>
+          )}
 
           <Tabs defaultValue="bookings" className="w-full">
-            <TabsList className="grid w-full grid-cols-4">
+            <TabsList className="grid w-full grid-cols-5">
               <TabsTrigger value="bookings">
                 <Calendar className="mr-2 h-4 w-4" />
                 Bookings
@@ -332,6 +379,10 @@ export default function Admin() {
               <TabsTrigger value="users">
                 <Users className="mr-2 h-4 w-4" />
                 User Roles
+              </TabsTrigger>
+              <TabsTrigger value="activity">
+                <History className="mr-2 h-4 w-4" />
+                Activity
               </TabsTrigger>
             </TabsList>
             
@@ -378,6 +429,18 @@ export default function Admin() {
                 <Card>
                   <CardContent className="py-12 text-center text-muted-foreground">
                     You need admin access to manage user roles
+                  </CardContent>
+                </Card>
+              )}
+            </TabsContent>
+
+            <TabsContent value="activity" className="mt-6">
+              {hasAdminAccess ? (
+                <ActivityHistoryCard />
+              ) : (
+                <Card>
+                  <CardContent className="py-12 text-center text-muted-foreground">
+                    You need admin access to view activity history
                   </CardContent>
                 </Card>
               )}

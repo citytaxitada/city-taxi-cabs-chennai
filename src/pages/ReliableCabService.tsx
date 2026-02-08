@@ -2,6 +2,7 @@ import { Helmet } from 'react-helmet';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import SEOHead from '@/components/SEOHead';
+import PageStickyNav from '@/components/PageStickyNav';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Car, Clock, Shield, CheckCircle, Users, Star, Phone, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -207,6 +208,12 @@ export default function ReliableCabService() {
 
       <div className="min-h-screen flex flex-col">
         <Header />
+        <PageStickyNav 
+          breadcrumbs={[{ label: "Reliable Cab Service" }]}
+          shareUrl="https://cabschennai.in/reliable-cab-booking-service"
+          shareTitle="Reliable Cab Booking Service Chennai - City Cabs"
+          shareDescription="Chennai's most reliable taxi service."
+        />
         
         <main className="flex-1">
           {/* Hero Section */}

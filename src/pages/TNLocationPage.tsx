@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet";
 import { useParams, Link, Navigate, useNavigate } from "react-router-dom";
-import { MapPin, Phone, Clock, Car, ChevronRight, Navigation, Train, Bus, Building2, Landmark, GraduationCap, Factory, Utensils, Mountain, Info, ArrowLeft, Hospital, Hotel, Waves, TreePine, Plane, Scale, Building, School, ExternalLink } from "lucide-react";
+import { MapPin, Phone, Clock, Car, ChevronRight, Navigation, Train, Bus, Building2, Landmark, GraduationCap, Factory, Utensils, Mountain, Info, Hospital, Hotel, Waves, TreePine, Plane, Scale, Building, School, ExternalLink } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
-import TimestampBadge from "@/components/TimestampBadge";
+import PageStickyNav from "@/components/PageStickyNav";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -16,14 +16,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { 
-  Breadcrumb, 
-  BreadcrumbItem, 
-  BreadcrumbLink, 
-  BreadcrumbList, 
-  BreadcrumbPage, 
-  BreadcrumbSeparator 
-} from "@/components/ui/breadcrumb";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import { getNearbyDistrictLinks, getRoutesForDistrict } from "@/data/internalLinksMap";
@@ -495,6 +487,27 @@ const TNLocationPage = () => {
     ]
   };
 
+  // Build dynamic breadcrumbs for PageStickyNav
+  const buildDynamicBreadcrumbs = (): { label: string; href?: string }[] => {
+    const districtSlug = location.district.toLowerCase().replace(/\s+/g, '-');
+    const breadcrumbs: { label: string; href?: string }[] = [
+      { label: "Tamil Nadu", href: "/tamil-nadu" },
+      { label: location.district, href: `/tamil-nadu/${districtSlug}` },
+    ];
+    
+    if (location.taluk) {
+      const talukSlug = location.taluk.toLowerCase().replace(/\s+/g, '-');
+      if (location.city_town && location.city_town !== location.taluk) {
+        breadcrumbs.push({ label: location.taluk, href: `/tamil-nadu/${districtSlug}/${talukSlug}` });
+        breadcrumbs.push({ label: location.city_town });
+      } else {
+        breadcrumbs.push({ label: location.taluk });
+      }
+    }
+    
+    return breadcrumbs;
+  };
+
   const handleBack = () => {
     navigate(-1);
   };
@@ -545,53 +558,17 @@ const TNLocationPage = () => {
 
       <div className="min-h-screen flex flex-col">
         <Header />
+        <PageStickyNav 
+          breadcrumbs={buildDynamicBreadcrumbs()}
+          shareUrl={canonicalUrl}
+          shareTitle={pageTitle}
+          shareDescription={pageDescription}
+        />
 
         <main className="flex-1">
           {/* Hero Section - Mobile Optimized */}
           <section className="bg-gradient-to-br from-primary/5 via-background to-secondary/5 py-6 md:py-12">
             <div className="container-compact px-2 sm:px-4">
-              {/* Back Button */}
-              <div className="flex items-center justify-between mb-3">
-                <Button variant="ghost" size="sm" onClick={handleBack} className="gap-1 h-8 px-2">
-                  <ArrowLeft className="w-4 h-4" />
-                  Back
-                </Button>
-                <TimestampBadge />
-              </div>
-
-              {/* Breadcrumb - Compact */}
-              <Breadcrumb className="mb-4 text-xs sm:text-sm">
-                <BreadcrumbList className="flex-wrap">
-                  <BreadcrumbItem>
-                    <BreadcrumbLink asChild>
-                      <Link to="/">Home</Link>
-                    </BreadcrumbLink>
-                  </BreadcrumbItem>
-                  <BreadcrumbSeparator />
-                  <BreadcrumbItem>
-                    <BreadcrumbLink asChild>
-                      <Link to="/tamil-nadu">TN</Link>
-                    </BreadcrumbLink>
-                  </BreadcrumbItem>
-                  <BreadcrumbSeparator />
-                  <BreadcrumbItem>
-                    <BreadcrumbLink asChild>
-                      <Link to={`/tamil-nadu/${location.district.toLowerCase().replace(/\s+/g, '-')}`}>
-                        {location.district}
-                      </Link>
-                    </BreadcrumbLink>
-                  </BreadcrumbItem>
-                  {location.taluk && (
-                    <>
-                      <BreadcrumbSeparator />
-                      <BreadcrumbItem>
-                        <BreadcrumbPage>{location.taluk}</BreadcrumbPage>
-                      </BreadcrumbItem>
-                    </>
-                  )}
-                </BreadcrumbList>
-              </Breadcrumb>
-
               <div className="max-w-4xl mx-auto">
                 <div className="flex flex-wrap items-center gap-1.5 mb-3">
                   <Badge variant="secondary" className="text-xs px-2 py-0">{location.district}</Badge>

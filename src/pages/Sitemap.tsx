@@ -4,8 +4,7 @@ import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
-import TimestampBadge from "@/components/TimestampBadge";
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
+import PageStickyNav from "@/components/PageStickyNav";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Home, MapPin, Route, Building2, FileText, Phone, ChevronDown, ChevronRight, Plane, Car, Clock, Info, BookOpen, HelpCircle, Hotel, Globe } from "lucide-react";
@@ -91,30 +90,17 @@ const Sitemap = () => {
       </Helmet>
 
       <Header />
+      <PageStickyNav 
+        breadcrumbs={[{ label: "Sitemap" }]}
+        shareUrl="https://cabschennai.in/sitemap"
+        shareTitle="Site Map - City Cabs Chennai"
+        shareDescription="Complete website navigation for City Cabs Chennai."
+      />
 
       <main className="min-h-screen bg-background">
         {/* Hero Section */}
         <section className="bg-gradient-to-b from-primary/5 to-background py-8 md:py-12">
           <div className="container px-4">
-            <TimestampBadge />
-            
-            <Breadcrumb className="mb-4">
-              <BreadcrumbList>
-                <BreadcrumbItem>
-                  <BreadcrumbLink asChild>
-                    <Link to="/" className="flex items-center gap-1">
-                      <Home className="h-3 w-3" />
-                      Home
-                    </Link>
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                  <BreadcrumbPage>Sitemap</BreadcrumbPage>
-                </BreadcrumbItem>
-              </BreadcrumbList>
-            </Breadcrumb>
-
             <h1 className="text-2xl md:text-3xl font-bold mb-3">
               <span className="text-primary">Site</span>{" "}
               <span className="text-secondary">Map</span>
