@@ -258,7 +258,13 @@ const Tariff = () => {
           contactType: "Customer Service",
           availableLanguage: ["English", "Tamil", "Hindi"],
         },
-        sameAs: ["https://wa.me/918428297982"],
+        sameAs: [
+          "https://www.facebook.com/www.citytaxi.co.in/",
+          "https://x.com/AirportTaxi_Cab",
+          "https://www.instagram.com/city_taxi_chennai/",
+          "https://www.linkedin.com/in/city-taxi-461053227/",
+          "https://www.youtube.com/@taxitrends"
+        ],
       },
       {
         "@type": "TaxiService",
