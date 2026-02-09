@@ -137,7 +137,18 @@ const RoundTripTaxiChennai = () => {
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
         <meta name="keywords" content="round trip taxi Chennai, multi day cab Chennai, tour package Chennai, Chennai Ooty cab, Chennai Pondicherry round trip, outstation tour Chennai" />
-        <link rel="canonical" href={pageUrl} />
+        
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={pageDescription} />
+        <meta property="og:url" content={pageUrl} />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
+        <meta property="og:site_name" content="City Cabs Chennai" />
+        
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={pageDescription} />
+        <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(schemaMarkup)}</script>
       </Helmet>
 

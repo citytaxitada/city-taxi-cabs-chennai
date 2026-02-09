@@ -83,7 +83,7 @@ const Routes = () => {
         "description": "Explore 30+ popular outstation cab routes from Chennai. Book reliable taxi service to Pondicherry, Tirupati, Bangalore, Ooty, Kodaikanal & more destinations.",
         "isPartOf": { "@id": "https://cabschennai.in/#website" },
         "datePublished": "2024-01-15",
-        "dateModified": "2025-12-18"
+        "dateModified": new Date().toISOString().split('T')[0]
       },
       {
         "@type": "BreadcrumbList",
@@ -113,6 +113,21 @@ const Routes = () => {
           "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
           "opens": "00:00",
           "closes": "23:59"
+        },
+        "sameAs": [
+          "https://www.facebook.com/www.citytaxi.co.in/",
+          "https://x.com/AirportTaxi_Cab",
+          "https://www.instagram.com/city_taxi_chennai/",
+          "https://www.linkedin.com/in/city-taxi-461053227/",
+          "https://www.youtube.com/@taxitrends"
+        ],
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "bestRating": "5",
+          "worstRating": "1",
+          "ratingCount": "2450",
+          "reviewCount": "1850"
         }
       },
       {
@@ -206,7 +221,7 @@ const Routes = () => {
   const seo = {
     title: "Popular Cab Routes from Chennai | 30+ Outstation Destinations | City Cabs",
     description: "Explore 30+ outstation cab routes from Chennai. One-way drops to Bangalore, Pondicherry, Tirupati, Madurai. Compare fares, book online 24/7.",
-    keywords: "Chennai cab routes, outstation destinations Chennai, Chennai to Pondicherry cab, Chennai to Tirupati taxi"
+    keywords: "Chennai cab routes, outstation destinations Chennai, Chennai to Pondicherry cab, Chennai to Tirupati taxi, drop taxi Chennai"
   };
 
   return (
@@ -216,7 +231,7 @@ const Routes = () => {
         <title>{seo.title}</title>
         <meta name="description" content={seo.description} />
         <meta name="keywords" content={seo.keywords} />
-        <link rel="canonical" href="https://cabschennai.in/routes" />
+        
         
         {/* Open Graph - matches title/description */}
         <meta property="og:title" content={seo.title} />

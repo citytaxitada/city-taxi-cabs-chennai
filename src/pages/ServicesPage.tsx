@@ -29,7 +29,14 @@ const ServicesPage = () => {
           "contactType": "customer service",
           "areaServed": "IN",
           "availableLanguage": ["English", "Tamil", "Hindi"]
-        }
+        },
+        "sameAs": [
+          "https://www.facebook.com/www.citytaxi.co.in/",
+          "https://x.com/AirportTaxi_Cab",
+          "https://www.instagram.com/city_taxi_chennai/",
+          "https://www.linkedin.com/in/city-taxi-461053227/",
+          "https://www.youtube.com/@taxitrends"
+        ]
       },
       {
         "@type": "WebPage",
@@ -38,7 +45,7 @@ const ServicesPage = () => {
         "name": pageTitle,
         "description": "Professional cab services in Chennai including outstation trips, airport transfers, local rentals, and tour packages. 24/7 availability with transparent pricing.",
         "datePublished": "2024-01-15",
-        "dateModified": "2025-12-18",
+        "dateModified": new Date().toISOString().split('T')[0],
         "isPartOf": { "@id": "https://cabschennai.in/#website" },
         "primaryImageOfPage": {
           "@type": "ImageObject",
@@ -107,6 +114,21 @@ const ServicesPage = () => {
         "description": "Multi-day tour packages to hill stations, pilgrimage sites, and tourist destinations"
       },
       {
+        "@type": "Service",
+        "serviceType": "Drop Taxi Service",
+        "provider": { "@id": "https://cabschennai.in/#organization" },
+        "description": "Affordable one-way drop taxi from Chennai. Pay only for distance traveled, no return charges."
+      },
+      {
+        "@type": "AggregateRating",
+        "itemReviewed": { "@id": "https://cabschennai.in/#organization" },
+        "ratingValue": "4.8",
+        "bestRating": "5",
+        "worstRating": "1",
+        "ratingCount": "2450",
+        "reviewCount": "1850"
+      },
+      {
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -160,8 +182,7 @@ const ServicesPage = () => {
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content="Professional cab services in Chennai including outstation trips, airport transfers, local rentals, and tour packages. 24/7 availability with transparent pricing." />
-        <meta name="keywords" content="cab services Chennai, outstation cabs, airport taxi Chennai, car rental Chennai, taxi service, one way cab, full day rental" />
-        <link rel="canonical" href={pageUrl} />
+        <meta name="keywords" content="cab services Chennai, outstation cabs, airport taxi Chennai, car rental Chennai, taxi service, one way cab, full day rental, drop taxi Chennai" />
         
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content="Professional cab services in Chennai including outstation trips, airport transfers, local rentals, and tour packages." />
@@ -172,6 +193,8 @@ const ServicesPage = () => {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content="Professional cab services in Chennai. 24/7 outstation, airport transfers, local rentals." />
+        <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
+        <meta property="og:site_name" content="City Cabs Chennai" />
         
         <script type="application/ld+json">
           {JSON.stringify(schemaData)}

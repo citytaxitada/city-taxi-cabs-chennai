@@ -61,13 +61,21 @@ const OutstationTaxiChennai = () => {
         "serviceType": "Outstation Cab Service",
         "provider": { "@id": "https://cabschennai.in/#organization" },
         "areaServed": { "@type": "State", "name": "Tamil Nadu" },
-        "description": "Premium outstation taxi service from Chennai to all major cities. One-way drops, round trips, corporate travel.",
+        "description": "Premium outstation taxi service from Chennai to all major cities. One-way drops, round trips, drop taxi, corporate travel.",
         "offers": {
           "@type": "AggregateOffer",
           "lowPrice": "14",
           "highPrice": "25",
           "priceCurrency": "INR",
           "unitText": "per kilometer"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "bestRating": "5",
+          "worstRating": "1",
+          "ratingCount": "2450",
+          "reviewCount": "1850"
         }
       },
       {
@@ -136,8 +144,19 @@ const OutstationTaxiChennai = () => {
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
-        <meta name="keywords" content="outstation taxi Chennai, intercity cab Chennai, Chennai outstation cab, one way cab Chennai, round trip taxi Chennai, Chennai to Bangalore cab" />
-        <link rel="canonical" href={pageUrl} />
+        <meta name="keywords" content="outstation taxi Chennai, intercity cab Chennai, Chennai outstation cab, one way cab Chennai, round trip taxi Chennai, Chennai to Bangalore cab, drop taxi Chennai" />
+        
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={pageDescription} />
+        <meta property="og:url" content={pageUrl} />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
+        <meta property="og:site_name" content="City Cabs Chennai" />
+        
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={pageDescription} />
+        <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(schemaMarkup)}</script>
       </Helmet>
 

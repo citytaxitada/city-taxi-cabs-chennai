@@ -211,9 +211,16 @@ export default function Contact() {
           "telephone": "+918428297982",
           "contactType": "customer service",
           "email": "booking@cabschennai.in",
-          "availableLanguage": ["English", "Tamil", "Hindi"],
+        "availableLanguage": ["English", "Tamil", "Hindi"],
           "areaServed": "IN"
-        }
+        },
+        "sameAs": [
+          "https://www.facebook.com/www.citytaxi.co.in/",
+          "https://x.com/AirportTaxi_Cab",
+          "https://www.instagram.com/city_taxi_chennai/",
+          "https://www.linkedin.com/in/city-taxi-461053227/",
+          "https://www.youtube.com/@taxitrends"
+        ]
       },
       {
         "@type": "WebPage",
@@ -223,7 +230,7 @@ export default function Contact() {
         "description": "Contact City Cabs Chennai for reliable taxi services. Call +91 8428297982 for airport transfers, outstation cabs, and local taxi booking.",
         "isPartOf": { "@id": "https://cabschennai.in/#website" },
         "datePublished": "2024-01-15",
-        "dateModified": "2026-01-14"
+        "dateModified": new Date().toISOString().split('T')[0]
       },
       {
         "@type": "BreadcrumbList",
@@ -320,7 +327,7 @@ export default function Contact() {
   const seo = {
     title: "Contact City Cabs Chennai | 24/7 Taxi Booking | +91 8428297982",
     description: "Contact City Cabs Chennai for reliable taxi services across Chennai, Gummidipoondi, and Sri City. Call +91 8428297982 for 24/7 airport transfers, outstation cabs, and one-way drops.",
-    keywords: "Chennai taxi contact, cabs near me Chennai, cab near Gummidipoondi, taxi in Sri City, airport cab Chennai, City Cabs booking"
+    keywords: "Chennai taxi contact, cabs near me Chennai, cab near Gummidipoondi, taxi in Sri City, airport cab Chennai, City Cabs booking, drop taxi Chennai"
   };
 
   return (
@@ -330,7 +337,7 @@ export default function Contact() {
         <title>{seo.title}</title>
         <meta name="description" content={seo.description} />
         <meta name="keywords" content={seo.keywords} />
-        <link rel="canonical" href="https://cabschennai.in/contact" />
+        
         
         {/* Open Graph - matches title/description */}
         <meta property="og:title" content={seo.title} />
