@@ -160,7 +160,22 @@ const AirportTransfers = () => {
             "addressRegion": "Tamil Nadu",
             "postalCode": "600101",
             "addressCountry": "IN"
-          }
+          },
+          "sameAs": [
+            "https://www.facebook.com/www.citytaxi.co.in/",
+            "https://x.com/AirportTaxi_Cab",
+            "https://www.instagram.com/city_taxi_chennai/",
+            "https://www.linkedin.com/in/city-taxi-461053227/",
+            "https://www.youtube.com/@taxitrends"
+          ]
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "bestRating": "5",
+          "worstRating": "1",
+          "ratingCount": "2450",
+          "reviewCount": "1850"
         },
         "potentialAction": {
           "@type": "ReserveAction",
@@ -216,7 +231,7 @@ const AirportTransfers = () => {
   const seo = {
     title: "Chennai Airport Taxi Service | MAA Airport Pickup & Drop | City Cabs",
     description: "Chennai Airport taxi from ₹600. 24/7 pickup, flight tracking, meet & greet. Pickup from Terminal 1 & International. Book online or call +91 84282 97982.",
-    keywords: "Chennai airport taxi, MAA airport cab, airport transfer Chennai, Chennai airport pickup"
+    keywords: "Chennai airport taxi, MAA airport cab, airport transfer Chennai, Chennai airport pickup, drop taxi Chennai airport"
   };
 
   return (
@@ -226,7 +241,7 @@ const AirportTransfers = () => {
         <title>{seo.title}</title>
         <meta name="description" content={seo.description} />
         <meta name="keywords" content={seo.keywords} />
-        <link rel="canonical" href="https://cabschennai.in/airport-transfers" />
+        
         
         {/* Open Graph - matches title/description */}
         <meta property="og:title" content={seo.title} />

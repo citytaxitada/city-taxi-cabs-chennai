@@ -98,28 +98,35 @@ export default function About() {
           "telephone": "+91-8428297982",
           "contactType": "Customer Service",
           "availableLanguage": ["English", "Tamil", "Hindi"]
-        }
+        },
+        "sameAs": [
+          "https://www.facebook.com/www.citytaxi.co.in/",
+          "https://x.com/AirportTaxi_Cab",
+          "https://www.instagram.com/city_taxi_chennai/",
+          "https://www.linkedin.com/in/city-taxi-461053227/",
+          "https://www.youtube.com/@taxitrends"
+        ]
       },
       {
         "@type": "WebPage",
         "@id": "https://cabschennai.in/about#webpage",
         "url": "https://cabschennai.in/about",
-        "name": "About City Cabs Outstation",
+        "name": "About City Cabs Chennai",
         "description": "Professional taxi service in Chennai with experienced drivers and well-maintained fleet.",
-        "isPartOf": { "@id": "https://cabschennai.in/about#website" },
+        "isPartOf": { "@id": "https://cabschennai.in/#website" },
         "datePublished": "2024-01-15",
-        "dateModified": "2025-12-18"
+        "dateModified": new Date().toISOString().split('T')[0]
       },
       {
         "@type": "GeoCoordinates",
         "@id": "https://cabschennai.in/about#geo",
-        "latitude": "12.9941",
-        "longitude": "80.1709"
+        "latitude": "13.0950",
+        "longitude": "80.1995"
       },
       {
         "@type": "ImageObject",
         "@id": "https://cabschennai.in/about#logo",
-        "url": "https://cabschennai.in/logo.png",
+        "url": "https://cabschennai.in/city-cabs-logo-512.png",
         "width": "250",
         "height": "60",
         "caption": "City Cabs Chennai Logo"
@@ -199,7 +206,7 @@ export default function About() {
   const seo = {
     title: "About City Cabs Outstation | Trusted Outstation Taxi Since 2015",
     description: "Chennai's trusted outstation cab provider since 2015. Professional drivers, well-maintained fleet, 24/7 support. Serving 10,000+ happy customers across Tamil Nadu.",
-    keywords: "City Cabs Outstation, Chennai cab company, trusted taxi service Chennai, about City Cabs"
+    keywords: "City Cabs Outstation, Chennai cab company, trusted taxi service Chennai, about City Cabs, drop taxi Chennai"
   };
 
   return (
@@ -209,7 +216,7 @@ export default function About() {
         <title>{seo.title}</title>
         <meta name="description" content={seo.description} />
         <meta name="keywords" content={seo.keywords} />
-        <link rel="canonical" href="https://cabschennai.in/about" />
+        
         
         {/* Open Graph - matches title/description */}
         <meta property="og:title" content={seo.title} />
@@ -217,7 +224,7 @@ export default function About() {
         <meta property="og:url" content="https://cabschennai.in/about" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
-        <meta property="og:site_name" content="City Cabs Outstation" />
+        <meta property="og:site_name" content="City Cabs Chennai" />
         
         {/* Twitter - matches title/description */}
         <meta name="twitter:card" content="summary_large_image" />

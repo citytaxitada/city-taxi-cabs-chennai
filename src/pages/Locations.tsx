@@ -96,7 +96,22 @@ const Locations = () => {
         "areaServed": chennaiLocalities.map(loc => ({
           "@type": "City",
           "name": `${loc.name}, Chennai`
-        }))
+        })),
+        "sameAs": [
+          "https://www.facebook.com/www.citytaxi.co.in/",
+          "https://x.com/AirportTaxi_Cab",
+          "https://www.instagram.com/city_taxi_chennai/",
+          "https://www.linkedin.com/in/city-taxi-461053227/",
+          "https://www.youtube.com/@taxitrends"
+        ],
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "bestRating": "5",
+          "worstRating": "1",
+          "ratingCount": "2450",
+          "reviewCount": "1850"
+        }
       }
     ]
   };
@@ -106,8 +121,20 @@ const Locations = () => {
       <Helmet>
         <title>Chennai Cab Service Locations | All Areas Covered | City Cabs</title>
         <meta name="description" content="Find cab services in all Chennai localities - Anna Nagar, T. Nagar, Adyar, Velachery, OMR, Tambaram & more. Doorstep pickup, outstation cabs, airport transfers. 24/7 service." />
-        <meta name="keywords" content="Chennai cab localities, taxi service Chennai areas, cab booking Anna Nagar, T Nagar cab, Adyar taxi, Velachery cab, OMR taxi service, Chennai outstation cab pickup locations" />
-        <link rel="canonical" href="https://cabschennai.in/locations" />
+        <meta name="keywords" content="Chennai cab localities, taxi service Chennai areas, cab booking Anna Nagar, T Nagar cab, Adyar taxi, Velachery cab, OMR taxi service, Chennai outstation cab pickup locations, drop taxi pickup Chennai" />
+        
+        <meta property="og:title" content="Chennai Cab Service Locations | All Areas Covered | City Cabs" />
+        <meta property="og:description" content="Find cab services in all Chennai localities - Anna Nagar, T. Nagar, Adyar, Velachery, OMR & more." />
+        <meta property="og:url" content="https://cabschennai.in/locations" />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
+        <meta property="og:site_name" content="City Cabs Chennai" />
+        
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Chennai Cab Service Locations | City Cabs" />
+        <meta name="twitter:description" content="Find cab services in all Chennai localities. 24/7 doorstep pickup." />
+        <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
+        
         <script type="application/ld+json">{JSON.stringify(schemaMarkup)}</script>
       </Helmet>
 

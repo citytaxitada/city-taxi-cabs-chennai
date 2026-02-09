@@ -179,7 +179,7 @@ const FAQPage = () => {
         "description": "Find answers to frequently asked questions about City Cabs Chennai services, booking, pricing, cancellation, and more.",
         "isPartOf": { "@id": "https://cabschennai.in/#website" },
         "datePublished": "2024-01-15",
-        "dateModified": "2025-12-18"
+        "dateModified": new Date().toISOString().split('T')[0]
       },
       {
         "@type": "BreadcrumbList",
@@ -234,13 +234,19 @@ const FAQPage = () => {
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content="Find answers to frequently asked questions about City Cabs Chennai services, booking, pricing, cancellation policies, and more." />
-        <meta name="keywords" content="cab FAQ Chennai, taxi questions, outstation cab FAQ, airport transfer FAQ, cab booking help" />
-        <link rel="canonical" href={pageUrl} />
+        <meta name="keywords" content="cab FAQ Chennai, taxi questions, outstation cab FAQ, airport transfer FAQ, cab booking help, drop taxi FAQ" />
         
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content="Find answers to common questions about cab services in Chennai." />
         <meta property="og:url" content={pageUrl} />
         <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
+        <meta property="og:site_name" content="City Cabs Chennai" />
+        
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content="Find answers to common questions about cab services in Chennai." />
+        <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
         
         <script type="application/ld+json">
           {JSON.stringify(schemaData)}

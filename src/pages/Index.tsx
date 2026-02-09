@@ -323,7 +323,7 @@ const Index = () => {
         <meta name="keywords" content={seo.keywords.join(", ")} />
         <meta name="revised" content={currentDate} />
         <meta name="author" content="City Cabs Chennai" />
-        <link rel="canonical" href={`${siteConfig.siteUrl}/`} />
+        
         
         {/* Open Graph - matches unique title/description */}
         <meta property="og:title" content={seo.title} />

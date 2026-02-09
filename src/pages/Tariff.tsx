@@ -228,7 +228,7 @@ const Tariff = () => {
           "Chennai outstation cab tariff: Sedan ₹14/km, SUV ₹20/km. Airport transfer from ₹600. Local package ₹1,800. Book 24/7 at +91 84282 97982.",
         isPartOf: { "@id": "https://cabschennai.in#website" },
         datePublished: "2024-01-15",
-        dateModified: "2026-01-02",
+        dateModified: new Date().toISOString().split('T')[0],
         speakable: {
           "@type": "SpeakableSpecification",
           cssSelector: [".price-summary", ".faq-answer", ".route-price"],
@@ -468,7 +468,7 @@ const Tariff = () => {
     title: "Chennai Cab Tariff 2026 | Outstation & Airport Taxi Rates | City Cabs",
     description:
       "Chennai cab tariff: Sedan ₹14/km, SUV ₹20/km. Airport transfer from ₹600. Local package ₹1,800. Transparent pricing, no hidden charges.",
-    keywords: "Chennai cab tariff 2026, outstation taxi rates, Chennai airport taxi price, cab fare Chennai",
+    keywords: "Chennai cab tariff 2026, outstation taxi rates, Chennai airport taxi price, cab fare Chennai, drop taxi rate Chennai",
   };
 
   return (
@@ -477,7 +477,7 @@ const Tariff = () => {
         <title>{seo.title}</title>
         <meta name="description" content={seo.description} />
         <meta name="keywords" content={seo.keywords} />
-        <link rel="canonical" href="https://cabschennai.in/tariff" />
+        
 
         {/* Open Graph - matches title/description */}
         <meta property="og:title" content={seo.title} />
