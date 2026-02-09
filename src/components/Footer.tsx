@@ -125,7 +125,7 @@ const Footer = () => {
             <a href="https://www.facebook.com/www.citytaxi.co.in/" target="_blank" rel="noopener noreferrer" className="w-9 h-9 min-w-[36px] min-h-[36px] rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 hover:scale-110 transition-all focus:outline-none focus:ring-2 focus:ring-primary" aria-label="Follow us on Facebook">
               <Facebook className="h-4 w-4 text-primary" aria-hidden="true" />
             </a>
-            <a href="https://x.com/AirportTaxi_Cab?mx=2" target="_blank" rel="noopener noreferrer" className="w-9 h-9 min-w-[36px] min-h-[36px] rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 hover:scale-110 transition-all focus:outline-none focus:ring-2 focus:ring-primary" aria-label="Follow us on Twitter">
+            <a href="https://x.com/AirportTaxi_Cab" target="_blank" rel="noopener noreferrer" className="w-9 h-9 min-w-[36px] min-h-[36px] rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 hover:scale-110 transition-all focus:outline-none focus:ring-2 focus:ring-primary" aria-label="Follow us on Twitter">
               <Twitter className="h-4 w-4 text-primary" aria-hidden="true" />
             </a>
             <a href="https://www.instagram.com/city_taxi_chennai/" target="_blank" rel="noopener noreferrer" className="w-9 h-9 min-w-[36px] min-h-[36px] rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 hover:scale-110 transition-all focus:outline-none focus:ring-2 focus:ring-primary" aria-label="Follow us on Instagram">
