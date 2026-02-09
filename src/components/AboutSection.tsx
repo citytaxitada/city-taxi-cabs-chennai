@@ -1,21 +1,14 @@
 import { Car, Shield, Clock, Award } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
-
 const AboutSection = () => {
-  return (
-    <section id="about" className="py-16 bg-background">
+  return <section id="about" className="py-16 bg-background">
       <div className="container px-4">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-6">
             Chennai's Premier Outstation Cab Service Provider
           </h2>
           <div className="prose prose-lg max-w-none mb-12">
-            <p className="text-muted-foreground text-justify mb-8">
-              Welcome to City Cabs Chennai, your trusted partner for reliable and comfortable outstation cab services in Chennai. 
-              With years of experience in the transportation industry, we have established ourselves as one of the most dependable 
-              cab service providers in Tamil Nadu. Our commitment to customer satisfaction and safety has made us the preferred 
-              choice for thousands of travelers across Chennai and beyond.
-            </p>
+            <p className="text-muted-foreground text-justify mb-8">Welcome to City Cabs Chennai, your trusted partner for reliable and comfortable outstation cab services in Chennai. With years of experience in the transportation industry, we have established ourselves as one of the most dependable cab service providers in Tamil Nadu. Our commitment to customer satisfaction and safety has made us the preferred choice for thousands of travelers across Chennai and beyond.</p>
             
             <div className="grid md:grid-cols-2 gap-6 mb-8">
               <div>
@@ -89,8 +82,6 @@ const AboutSection = () => {
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default AboutSection;

@@ -3,35 +3,52 @@ import { Button } from "@/components/ui/button";
 import { useVisitorCounter } from "@/hooks/useVisitorCounter";
 import { Link, useNavigate } from "react-router-dom";
 import { useState, useEffect, useMemo } from "react";
-
 const Footer = () => {
   const [shouldLoadCounter, setShouldLoadCounter] = useState(false);
   const navigate = useNavigate();
-  
+
   // Defer loading the visitor counter until after initial paint
   useEffect(() => {
     const timer = setTimeout(() => setShouldLoadCounter(true), 2000);
     return () => clearTimeout(timer);
   }, []);
-
-  const { visitorCount, loading, formatCount } = useVisitorCounter(shouldLoadCounter);
-  
-  const popularRoutes = [
-    { name: "Chennai to Pondicherry", path: "/chennai-to-pondicherry-taxi" },
-    { name: "Chennai to Tirupati", path: "/chennai-to-tirupati-cab" },
-    { name: "Chennai to Bangalore", path: "/chennai-to-bangalore-taxi" },
-    { name: "Chennai to Nellore", path: "/routes" },
-    { name: "Chennai to Vellore", path: "/routes" },
-    { name: "Chennai to Coimbatore", path: "/routes" },
-  ];
-
-  const servicePages = [
-    { name: "Outstation Taxi", path: "/outstation-taxi-chennai" },
-    { name: "One Way Cab", path: "/one-way-cab-chennai" },
-    { name: "Round Trip Taxi", path: "/round-trip-taxi-chennai" },
-    { name: "Airport Transfers", path: "/airport-transfers" },
-  ];
-
+  const {
+    visitorCount,
+    loading,
+    formatCount
+  } = useVisitorCounter(shouldLoadCounter);
+  const popularRoutes = [{
+    name: "Chennai to Pondicherry",
+    path: "/chennai-to-pondicherry-taxi"
+  }, {
+    name: "Chennai to Tirupati",
+    path: "/chennai-to-tirupati-cab"
+  }, {
+    name: "Chennai to Bangalore",
+    path: "/chennai-to-bangalore-taxi"
+  }, {
+    name: "Chennai to Nellore",
+    path: "/routes"
+  }, {
+    name: "Chennai to Vellore",
+    path: "/routes"
+  }, {
+    name: "Chennai to Coimbatore",
+    path: "/routes"
+  }];
+  const servicePages = [{
+    name: "Outstation Taxi",
+    path: "/outstation-taxi-chennai"
+  }, {
+    name: "One Way Cab",
+    path: "/one-way-cab-chennai"
+  }, {
+    name: "Round Trip Taxi",
+    path: "/round-trip-taxi-chennai"
+  }, {
+    name: "Airport Transfers",
+    path: "/airport-transfers"
+  }];
   const scrollToBooking = () => {
     navigate('/#booking');
   };
@@ -69,42 +86,55 @@ const Footer = () => {
       "opens": "00:00",
       "closes": "23:59"
     },
-    "aggregateRating": { "@id": "https://cabschennai.in/#aggregaterating" },
-    "areaServed": [
-      { "@type": "City", "name": "Chennai" },
-      { "@type": "State", "name": "Tamil Nadu" },
-      { "@type": "Country", "name": "India" }
-    ],
-    "sameAs": [
-      "https://www.facebook.com/www.citytaxi.co.in/",
-      "https://x.com/AirportTaxi_Cab",
-      "https://www.instagram.com/city_taxi_chennai/",
-      "https://www.linkedin.com/in/city-taxi-461053227/",
-      "https://www.youtube.com/@taxitrends"
-    ],
+    "aggregateRating": {
+      "@id": "https://cabschennai.in/#aggregaterating"
+    },
+    "areaServed": [{
+      "@type": "City",
+      "name": "Chennai"
+    }, {
+      "@type": "State",
+      "name": "Tamil Nadu"
+    }, {
+      "@type": "Country",
+      "name": "India"
+    }],
+    "sameAs": ["https://www.facebook.com/www.citytaxi.co.in/", "https://x.com/AirportTaxi_Cab", "https://www.instagram.com/city_taxi_chennai/", "https://www.linkedin.com/in/city-taxi-461053227/", "https://www.youtube.com/@taxitrends"],
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
       "name": "Cab Services",
-      "itemListElement": [
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Outstation Taxi" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Airport Transfer" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "One Way Cab" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Round Trip Taxi" } }
-      ]
+      "itemListElement": [{
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Outstation Taxi"
+        }
+      }, {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Airport Transfer"
+        }
+      }, {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "One Way Cab"
+        }
+      }, {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Round Trip Taxi"
+        }
+      }]
     }
   }), []);
-
-  return (
-    <footer className="bg-card border-t" role="contentinfo">
+  return <footer className="bg-card border-t" role="contentinfo">
       {/* Book Now CTA */}
       <div className="container px-4 py-6 text-center border-b">
         <p className="text-xl font-bold mb-3">Ready to Book Your Cab?</p>
-        <Button 
-          onClick={scrollToBooking}
-          size="lg"
-          className="bg-gradient-to-r from-primary to-secondary hover:opacity-90 min-h-[44px] focus:ring-2 focus:ring-primary focus:ring-offset-2"
-          aria-label="Book your cab now"
-        >
+        <Button onClick={scrollToBooking} size="lg" className="bg-gradient-to-r from-primary to-secondary hover:opacity-90 min-h-[44px] focus:ring-2 focus:ring-primary focus:ring-offset-2" aria-label="Book your cab now">
           Book Now
         </Button>
       </div>
@@ -165,16 +195,9 @@ const Footer = () => {
         <div className="py-4 border-b">
           <p className="font-semibold text-xs mb-2">Popular Routes</p>
           <nav className="flex flex-wrap gap-x-4 gap-y-1 text-xs" aria-label="Popular routes">
-            {popularRoutes.map((route, index) => (
-              <Link 
-                key={index}
-                to={route.path}
-                className="text-muted-foreground hover:text-primary transition-colors py-1"
-                aria-label={`Book ${route.name} cab`}
-              >
+            {popularRoutes.map((route, index) => <Link key={index} to={route.path} className="text-muted-foreground hover:text-primary transition-colors py-1" aria-label={`Book ${route.name} cab`}>
                 {route.name}
-              </Link>
-            ))}
+              </Link>)}
             <Link to="/routes" className="text-primary hover:text-secondary font-medium transition-colors py-1">
               View All Routes →
             </Link>
@@ -203,15 +226,9 @@ const Footer = () => {
         <div className="py-4 border-b">
           <p className="font-semibold text-xs mb-2">Cab Services</p>
           <nav className="flex flex-wrap gap-x-4 gap-y-1 text-xs" aria-label="Cab services">
-            {servicePages.map((page, index) => (
-              <Link 
-                key={index}
-                to={page.path}
-                className="text-muted-foreground hover:text-primary transition-colors py-1"
-              >
+            {servicePages.map((page, index) => <Link key={index} to={page.path} className="text-muted-foreground hover:text-primary transition-colors py-1">
                 {page.name}
-              </Link>
-            ))}
+              </Link>)}
             <Link to="/services" className="text-primary hover:text-secondary font-medium transition-colors py-1">
               All Services →
             </Link>
@@ -281,8 +298,7 @@ const Footer = () => {
             </div>
             <div className="flex items-center gap-1.5">
               <Clock className="h-3 w-3 text-primary" aria-hidden="true" />
-              <span className="text-muted-foreground">
-                <strong>Operating Hours:</strong> 24 Hours, 7 Days a Week | <strong>Response Time:</strong> Within 5 minutes
+              <span className="text-muted-foreground">Operating Hours: 24 Hours, 7 Days a Week | Response Time: Within 5 minutes<strong>Operating Hours:</strong> 24 Hours, 7 Days a Week | <strong>Response Time:</strong> Within 5 minutes
               </span>
             </div>
           </address>
@@ -309,12 +325,9 @@ const Footer = () => {
       </div>
 
       {/* LocalBusiness Schema */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-      />
-    </footer>
-  );
+      <script type="application/ld+json" dangerouslySetInnerHTML={{
+      __html: JSON.stringify(localBusinessSchema)
+    }} />
+    </footer>;
 };
-
 export default Footer;
