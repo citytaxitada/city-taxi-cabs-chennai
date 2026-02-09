@@ -175,7 +175,14 @@ const RoutePageTemplate = ({
         "name": "City Cabs Chennai",
         "url": "https://cabschennai.in",
         "telephone": "+91-8428297982",
-        "logo": "https://cabschennai.in/city-cabs-logo-512.png"
+        "logo": "https://cabschennai.in/city-cabs-logo-512.png",
+        "sameAs": [
+          "https://www.facebook.com/www.citytaxi.co.in/",
+          "https://x.com/AirportTaxi_Cab",
+          "https://www.instagram.com/city_taxi_chennai/",
+          "https://www.linkedin.com/in/city-taxi-461053227/",
+          "https://www.youtube.com/@taxitrends"
+        ]
       }
     ]
   }), [from, to, distance, duration, sedanFare, suvFare, maxiCabFare, faqs, pageUrl, pageTitle, pageDescription]);
