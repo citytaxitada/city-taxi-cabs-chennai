@@ -64,7 +64,7 @@ const CookieConsent = () => {
           variant="ghost"
           size="icon"
           onClick={handleDeny}
-          className="h-12 w-12 p-0 min-h-[48px] min-w-[48px] focus:ring-2 focus:ring-primary focus:ring-offset-2"
+          className="h-12 w-12 p-0 min-h-[48px] min-w-[48px] flex-shrink-0 focus:ring-2 focus:ring-primary focus:ring-offset-2"
           aria-label="Close cookie consent dialog"
         >
           <X className="h-4 w-4" aria-hidden="true" />

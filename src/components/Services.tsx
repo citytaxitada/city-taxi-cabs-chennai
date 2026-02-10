@@ -1,10 +1,9 @@
-import { useMemo } from "react";
+import { useMemo, useEffect, useRef } from "react";
 import { Helmet } from "react-helmet";
 import { Car, Plane, ArrowRight, Clock, MapPin, Package, CheckCircle2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
 const services = [{
   icon: Car,
   title: "Outstation Cab Services Chennai",
@@ -55,6 +54,22 @@ const services = [{
   keywords: "Chennai tour packages, Ooty tour from Chennai, Kodaikanal cab package, multi-day taxi tour"
 }];
 const Services = () => {
+  const servicesRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('is-visible');
+      }),
+      { threshold: 0.1, rootMargin: '-50px' }
+    );
+    const el = servicesRef.current;
+    if (el) {
+      el.querySelectorAll('.animate-on-scroll').forEach(child => observer.observe(child));
+    }
+    return () => observer.disconnect();
+  }, []);
+
   const scrollToBooking = () => {
     const bookingSection = document.getElementById('booking');
     if (bookingSection) {
@@ -138,23 +153,11 @@ const Services = () => {
         </header>
 
         {/* Services Grid */}
-        <div className="space-y-12">
+        <div className="space-y-12" ref={servicesRef}>
           {services.map((service, index) => {
             const Icon = service.icon;
             const isEven = index % 2 === 0;
-            return <motion.article key={service.slug} id={service.slug} className="scroll-mt-[calc(var(--header-h,80px)+16px)]" initial={{
-              opacity: 0,
-              y: 40
-            }} whileInView={{
-              opacity: 1,
-              y: 0
-            }} viewport={{
-              once: true,
-              margin: "-100px"
-            }} transition={{
-              duration: 0.5,
-              delay: index * 0.1
-            }}>
+            return <article key={service.slug} id={service.slug} className="scroll-mt-[calc(var(--header-h,80px)+16px)] animate-on-scroll" style={{ animationDelay: `${index * 0.1}s` }}>
                 <Card className="overflow-hidden hover:shadow-xl transition-all duration-300 border-2 hover:border-primary/50">
                   <div className={`grid md:grid-cols-2 gap-0 ${isEven ? '' : 'md:grid-flow-dense'}`}>
                     {/* Content Section */}
@@ -228,7 +231,7 @@ const Services = () => {
                     </div>
                   </div>
                 </Card>
-              </motion.article>;
+              </article>;
           })}
         </div>
 
