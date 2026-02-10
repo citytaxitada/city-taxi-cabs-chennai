@@ -158,7 +158,7 @@ export default defineConfig(({ mode }) => ({
           'query': ['@tanstack/react-query'],
           // Visualization - loaded on demand
           'charts': ['recharts'],
-          // Animation - deferred loading
+          // Animation - loaded on demand by pages that use it
           'motion': ['framer-motion'],
           // Backend - loaded when needed
           'supabase': ['@supabase/supabase-js'],
