@@ -1,119 +1,130 @@
 
 
-# Fix Meta, Schema, Hreflang & Add "Drop Taxi" Across 12 Key Pages
+# Performance Optimization Plan: Mobile Score 64 to 93+
 
-## Overview
-
-This plan addresses three categories of fixes across 12 page files:
-1. **Remove duplicate canonical tags** (SEOHead already handles this)
-2. **Add missing sameAs, AggregateRating, OG/Twitter tags, and fix stale dates**
-3. **Add "drop taxi" keyword** to relevant service pages' meta keywords and schema descriptions
-4. **Ensure hreflang consistency** by removing any manual hreflang/canonical and relying on SEOHead globally
-
-All hreflang tags (21 regions) are already handled by `SEOHead.tsx` -- the fix is ensuring no page duplicates them manually.
+## Current Scores (from PageSpeed report Feb 10, 2026)
+- Performance: **64** (target: 93+)
+- Accessibility: **93** (target: 95+ -- fix touch targets)
+- Best Practices: **100** (maintain)
+- SEO: **100** (maintain)
 
 ---
 
-## Changes Per File
+## Root Causes Identified
 
-### 1. `src/pages/Index.tsx`
-- Remove manual `<link rel="canonical">` (line 326) -- SEOHead handles it
-- "Drop taxi" already in seoConfig keywords -- no change needed
+### 1. Render-Blocking: Google Fonts loaded via `<link>` in index.html
+The font stylesheet preload/print-swap trick at line 21-23 of `index.html` still causes a render-blocking request. The inline critical CSS already defines the `Inter` font-family with system-ui fallback, so we can defer font loading further.
 
-### 2. `src/pages/About.tsx`
-- Remove manual `<link rel="canonical">` (line 212)
-- Fix `og:site_name` from "City Cabs Outstation" to "City Cabs Chennai" (line 220)
-- Add `sameAs` array to Organization schema (after line 101)
-- Fix geo coordinates from Airport (12.9941, 80.1709) to Anna Nagar office (13.0950, 80.1995) (lines 116-117)
-- Fix logo URL from `/logo.png` to `/city-cabs-logo-512.png` (line 122)
-- Update `dateModified` from "2025-12-18" to dynamic `new Date().toISOString().split('T')[0]` (line 111)
-- Fix `isPartOf` reference from `#about#website` to `#website` (line 109)
-- Fix WebPage name from "About City Cabs Outstation" to "About City Cabs Chennai" (line 107)
-- Add "drop taxi Chennai" to meta keywords (line 202)
+### 2. Framer Motion loaded on homepage (Services.tsx)
+`framer-motion` is imported in `Services.tsx` which is lazy-loaded but still pulls in ~45KB+ of animation JS. The Services component is below-the-fold and uses simple fade-in animations that can be replaced with CSS `@keyframes` + Intersection Observer or just CSS-only animations.
 
-### 3. `src/pages/ServicesPage.tsx`
-- Remove manual `<link rel="canonical">` (line 164)
-- Add `sameAs` array to Organization schema (after line 32)
-- Add `AggregateRating` referencing global `@id` to schema
-- Update `dateModified` from "2025-12-18" to dynamic value (line 41)
-- Add `og:site_name` and `og:image` to Twitter Card tags
-- Add "drop taxi" to meta keywords (line 163)
-- Add a "Drop Taxi Service" entry to the Service schema list
+### 3. Large inline critical CSS in index.html
+74 lines of inline CSS in `<head>` increases HTML document size and time-to-first-byte. Some of it duplicates Tailwind output. Can be trimmed to only truly critical above-the-fold styles.
 
-### 4. `src/pages/Contact.tsx`
-- Remove manual `<link rel="canonical">` (line 333)
-- Add `sameAs` array to Organization schema (after line 216)
-- Update `dateModified` from "2026-01-14" to dynamic value (line 226)
-- Add "drop taxi" to meta keywords (line 323)
+### 4. Call button has `animate-pulse` running continuously
+The call button in `FloatingButtons.tsx` (line 279) has `animate-pulse` which causes constant GPU compositing, hurting performance on mobile. This is also flagged for touch targets.
 
-### 5. `src/pages/AirportTransfers.tsx`
-- Remove manual `<link rel="canonical">` (line 229)
-- Add `sameAs` array to the provider LocalBusiness (after line 163)
-- Add `AggregateRating` to the TaxiService schema
-- Add "drop taxi Chennai airport" to meta keywords (line 219)
+### 5. Touch target sizing issues (Accessibility 93 to 95+)
+From the screenshots, three elements fail touch target requirements:
+- Cookie consent close button -- already `min-h-[48px] min-w-[48px]`, but the rendered class may not apply correctly due to Radix button size override
+- WhatsApp button -- `w-12 h-12` (48px) but the inner gradient wrapper may reduce clickable area
+- Call button -- same issue
 
-### 6. `src/pages/Routes.tsx`
-- Remove manual `<link rel="canonical">` (line 219)
-- Add `sameAs` array to LocalBusiness schema (after line 116)
-- Add `AggregateRating` referencing `@id` to LocalBusiness schema
-- Update `dateModified` from "2025-12-18" to dynamic value (line 86)
-- Add "drop taxi" to meta keywords (line 209)
+### 6. GA4 inline script is parser-blocking
+The inline `<script>` block at lines 153-158 of `index.html` (gtag config) executes synchronously even though the external script uses `defer`. This blocks parsing.
 
-### 7. `src/pages/FAQPage.tsx`
-- Remove manual `<link rel="canonical">` (line 238)
-- Add `og:image`, `og:site_name`, and `twitter:image` meta tags
-- Update `dateModified` from "2025-12-18" to dynamic value (line 182)
-- Add "drop taxi FAQ" to meta keywords (line 237)
-
-### 8. `src/pages/Tariff.tsx`
-- Remove manual `<link rel="canonical">` (line 480)
-- Note: SEOHead is at line 499, after Helmet -- order is fine, React Helmet merges them
-- Add "drop taxi rate" to meta keywords (line 471)
-
-### 9. `src/pages/Locations.tsx`
-- Remove manual `<link rel="canonical">` (line 110)
-- Add `sameAs` array to LocalBusiness schema (after line 99)
-- Add `AggregateRating` to LocalBusiness schema
-- Add OG and Twitter Card meta tags (currently missing entirely)
-- Add `og:site_name` as "City Cabs Chennai"
-- Add "drop taxi pickup" to meta keywords (line 109)
-
-### 10. `src/pages/OneWayCabChennai.tsx`
-- Remove manual `<link rel="canonical">` (line 117)
-- Add `AggregateRating` to Service schema (after line 77)
-- Add OG and Twitter Card meta tags (currently missing)
-- "Drop taxi" already in keywords -- no keyword change needed
-
-### 11. `src/pages/OutstationTaxiChennai.tsx`
-- Remove manual `<link rel="canonical">` (line 140)
-- Add `AggregateRating` to Service schema (after line 71)
-- Add OG and Twitter Card meta tags (currently missing)
-- Add "drop taxi" to meta keywords (line 139)
-
-### 12. `src/pages/RoundTripTaxiChennai.tsx`
-- Remove manual `<link rel="canonical">` (line 140)
-- Add OG and Twitter Card meta tags (currently missing)
-- AggregateRating already exists in schema -- no change needed
+### 7. Excessive JSON-LD schema on homepage
+The Index.tsx schema graph is ~300 lines of JSON-LD injected as a single script tag. This adds to DOM parsing time on mobile.
 
 ---
 
-## Safety Measures
+## Implementation Plan
 
-- **No structural/layout changes** -- only meta tags and JSON-LD schema modifications
-- **No content text changes** -- only SEO metadata
-- **SEOHead remains the single source of truth** for canonical and hreflang (21 regions)
-- All `sameAs` arrays use the verified correct URLs from Footer.tsx
-- All `AggregateRating` values use the standardized 4.8 / 2450 / 1850 numbers
-- Dynamic `dateModified` prevents stale freshness signals
-- "Drop taxi" keyword additions are natural and relevant to each page's context
+### File 1: `src/components/Services.tsx`
+**Replace framer-motion with CSS-only animations**
+- Remove `import { motion } from "framer-motion"` (line 7)
+- Replace `<motion.article>` with plain `<article>` elements
+- Add a CSS class `animate-fade-in-up` using Intersection Observer via a simple `useEffect` or just CSS `@keyframes` with `animation-timeline: view()` fallback
+- This removes the entire `framer-motion` chunk (~45KB gzip) from the critical path
 
-## Hreflang Coverage
+### File 2: `src/components/FloatingButtons.tsx`
+**Fix touch targets and remove animate-pulse**
+- Remove `animate-pulse` from the Call button (line 279) -- continuous animation wastes GPU
+- Increase outer touch target wrappers to ensure 48x48px minimum clickable area with proper spacing
+- Add `min-h-[48px] min-w-[48px]` to WhatsApp button and Call anchor wrappers
+- Ensure 8px minimum spacing between stacked floating buttons
 
-The `SEOHead.tsx` component already provides complete hreflang coverage for all pages:
-- 8 English regional variants (IN, US, GB, AU, CA, DE, FR, NL)
-- 7 Gulf/Asia variants (AE, SG, MY, QA, KW, BH, OM, SA)
-- 4 Tamil variants (ta, ta-IN, ta-SG, ta-MY, ta-LK)
-- 2 fallbacks (en, x-default)
+### File 3: `src/components/CookieConsent.tsx`
+**Fix close button touch target**
+- The close button already has `h-12 w-12 min-h-[48px] min-w-[48px]` but needs `shrink-0` to prevent flex compression
+- Add `flex-shrink-0` to ensure the button maintains its 48px size even in tight flex layouts
 
-By removing manual canonical/hreflang from individual pages, SEOHead becomes the **single source of truth** -- no duplication, no conflicts.
+### File 4: `index.html`
+**Optimize render-blocking resources and GA script**
+- Move the Google Font `<link rel="preload">` and `<link rel="stylesheet">` to use `requestIdleCallback` JS loading instead of `<link>` tags, or remove them entirely and rely on the system font stack already defined in critical CSS (strongest approach)
+- Wrap the inline GA4 config script in a `setTimeout` or move it to `defer` execution
+- Trim critical CSS: remove duplicated grid/flex utility definitions that Tailwind already provides
+- Update stale `meta name="date"` from `2026-01-11` to dynamic (or remove -- SEOHead handles it)
+
+### File 5: `src/index.css`
+**Add CSS-only scroll-triggered animations** (replacement for framer-motion)
+- Add `@keyframes fade-in-up` animation
+- Add `.animate-on-scroll` class using `animation-timeline: view()` for modern browsers with a fallback using `.is-visible` class toggled by a tiny Intersection Observer
+
+### File 6: `vite.config.ts`
+**Remove framer-motion from manual chunks** (since it will no longer be imported)
+- Remove `'motion': ['framer-motion']` from `manualChunks` (line 162)
+
+---
+
+## Summary of Performance Impact
+
+| Change | Estimated Impact |
+|--------|-----------------|
+| Remove framer-motion from homepage | -45KB JS, faster TTI |
+| Remove animate-pulse from Call button | Reduces continuous GPU compositing |
+| Defer/remove Google Fonts link | Eliminates render-blocking request |
+| Defer GA4 inline script | Reduces parser-blocking time |
+| Trim inline critical CSS | Smaller HTML document, faster TTFB |
+| Fix touch targets | Accessibility 93 to 95+ |
+
+## Technical Details
+
+### CSS Animation Replacement (for framer-motion)
+```css
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-on-scroll {
+  opacity: 0;
+  animation: fade-in-up 0.5s ease-out forwards;
+  animation-play-state: paused;
+}
+.animate-on-scroll.is-visible {
+  animation-play-state: running;
+}
+```
+
+### Intersection Observer (lightweight, ~10 lines)
+```typescript
+useEffect(() => {
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('is-visible');
+    }),
+    { threshold: 0.1, rootMargin: '-100px' }
+  );
+  document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+  return () => observer.disconnect();
+}, []);
+```
+
+### Files Modified (6 total)
+1. `src/components/Services.tsx` -- Remove framer-motion, use CSS animations
+2. `src/components/FloatingButtons.tsx` -- Fix touch targets, remove animate-pulse
+3. `src/components/CookieConsent.tsx` -- Fix close button flex-shrink
+4. `index.html` -- Defer fonts/GA, trim critical CSS
+5. `src/index.css` -- Add scroll animation CSS
+6. `vite.config.ts` -- Clean up manual chunks
 
