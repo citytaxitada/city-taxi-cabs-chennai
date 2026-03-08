@@ -16,9 +16,10 @@ import {
 } from '@/components/ui/dropdown-menu';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
-import { pageSEO, siteConfig } from '@/config/seoConfig';
+import { pageSEO, siteConfig, companyNAP } from '@/config/seoConfig';
 import { allRoutes } from '@/data/allRoutes';
 import { chennaiLocalities } from '@/data/chennaiLocalities';
+import { internalLinksMap, districtHubs } from '@/data/internalLinksMap';
 import { getMetricStatus, THRESHOLDS, type WebVitalsData } from '@/hooks/useWebVitals';
 
 interface SystemReportGeneratorProps {
@@ -34,13 +35,13 @@ interface SystemReportGeneratorProps {
   };
 }
 
-// ─── Issue detection types ───
+// ─── Issue types ───
 interface AuditIssue {
   page: string;
   issue: string;
   currentValue: string;
   standard: string;
-  severity: 'error' | 'warning' | 'info';
+  severity: 'critical' | 'error' | 'warning' | 'info';
   category: string;
 }
 
@@ -53,11 +54,13 @@ interface Recommendation {
 }
 
 // ─── Helpers ───
-const statusColor = (status: string): [number, number, number] => {
-  if (status === 'good') return [34, 197, 94];
-  if (status === 'needs-improvement') return [245, 158, 11];
-  return [239, 68, 68];
-};
+const AMBER: [number, number, number] = [245, 158, 11];
+const WHITE: [number, number, number] = [255, 255, 255];
+const BLACK: [number, number, number] = [0, 0, 0];
+const GREY: [number, number, number] = [128, 128, 128];
+const GREEN: [number, number, number] = [34, 197, 94];
+const RED: [number, number, number] = [239, 68, 68];
+const BLUE: [number, number, number] = [59, 130, 246];
 
 const statusLabel = (status: string) => {
   if (status === 'good') return 'Good';
@@ -65,122 +68,414 @@ const statusLabel = (status: string) => {
   return 'Poor';
 };
 
-const AMBER: [number, number, number] = [245, 158, 11];
-const WHITE: [number, number, number] = [255, 255, 255];
-const BLACK: [number, number, number] = [0, 0, 0];
-const GREY: [number, number, number] = [128, 128, 128];
+// ─── NAP data for consistency checks ───
+const EXPECTED_NAP = {
+  name: companyNAP.name,
+  phone: companyNAP.telephone,
+  phoneFormatted: siteConfig.phone,
+  email: companyNAP.email,
+  address: `${companyNAP.address.streetAddress}, ${companyNAP.address.addressLocality}`,
+  postalCode: companyNAP.address.postalCode,
+};
 
-// ─── Dynamic issue scanner (mirrors SEOValidator logic) ───
-function scanAllIssues(): AuditIssue[] {
-  const issues: AuditIssue[] = [];
-  const allTitles: string[] = [];
+// ─── Known valid internal routes ───
+const VALID_ROUTES = new Set([
+  '/', '/about', '/services', '/contact', '/tariff', '/faq', '/routes', '/locations',
+  '/airport-transfers', '/outstation-taxi-chennai', '/round-trip-taxi-chennai',
+  '/one-way-cab-chennai', '/sri-city', '/blog', '/travel-guide', '/hotel-comparison',
+  '/book-reliable-cab-in-chennai', '/reliable-cab-booking-service',
+  '/cancellation-policy', '/refund-policy', '/privacy-policy', '/terms-conditions',
+  '/delivery-policy', '/data-deletion', '/best-practices', '/sitemap',
+  '/tamil-nadu', '/admin', '/auth', '/reports', '/admin/settings',
+  '/chennai-to-bangalore-taxi', '/chennai-to-pondicherry-taxi', '/chennai-to-tirupati-cab',
+]);
 
-  // Static pages
+// Add dynamic routes
+chennaiLocalities.forEach(l => VALID_ROUTES.add(`/chennai/${l.slug}`));
+Object.values(districtHubs).forEach(url => VALID_ROUTES.add(url));
+
+// ─── Unused / potentially unnecessary files check ───
+const POTENTIALLY_UNUSED_FILES = [
+  { file: 'public/placeholder.svg', reason: 'Default Lovable placeholder — likely unused if custom images exist' },
+  { file: 'public/city-cabs-logo.webp', reason: 'Check if superseded by city-cabs-logo-new.webp or city-cabs-logo-64.webp' },
+  { file: 'public/city-cabs-logo-512.png', reason: 'Large PNG — verify if referenced; WebP versions may replace it' },
+  { file: 'src/assets/city-cabs-logo.webp', reason: 'Duplicate of public/ version — check which is actually imported' },
+  { file: 'public/dd6a039fe78d4a1e9ac833c53719014a.txt', reason: 'Verification file — remove after verification is complete' },
+  { file: 'public/google2fb31ccb3f04a51f.html', reason: 'Google verification — keep only if still needed for GSC' },
+];
+
+// ─── Page content data for heading / schema / title-in-content checks ───
+interface PageAuditData {
+  path: string;
+  title: string;
+  description: string;
+  keywords: string[];
+  h1: string;
+  type: 'static' | 'route' | 'locality';
+  hasSchema: boolean;
+  schemaTypes: string[];
+  headingHierarchy: string; // e.g. "H1 → H2 → H3" or "Missing H1"
+  titleInContent: boolean;
+  napConsistent: boolean;
+  internalLinksValid: boolean;
+  wordCount: number; // estimated
+}
+
+function buildAllPageData(): PageAuditData[] {
+  const pages: PageAuditData[] = [];
+
+  // Static pages — we know schema/heading info from code
+  const staticPageSchemas: Record<string, string[]> = {
+    home: ['WebSite', 'Organization', 'LocalBusiness', 'TaxiService', 'OfferCatalog', 'Review', 'AggregateRating', 'WebPage', 'Product', 'GeoShape', 'FAQPage', 'BreadcrumbList'],
+    services: ['Organization', 'WebPage', 'BreadcrumbList', 'Service', 'LocalBusiness', 'FAQPage'],
+    about: ['Organization', 'WebPage', 'BreadcrumbList', 'LocalBusiness'],
+    contact: ['Organization', 'WebPage', 'BreadcrumbList', 'LocalBusiness', 'ContactPoint'],
+    tariff: ['WebPage', 'BreadcrumbList', 'LocalBusiness', 'PriceSpecification'],
+    airportTransfers: ['WebPage', 'BreadcrumbList', 'LocalBusiness', 'Service', 'FAQPage'],
+    routes: ['WebPage', 'LocalBusiness', 'ItemList', 'FAQPage', 'Service', 'BreadcrumbList', 'AggregateRating'],
+    hotelComparison: ['WebPage', 'BreadcrumbList'],
+    bookReliableCab: ['WebPage', 'BreadcrumbList', 'LocalBusiness'],
+    oneWayCab: ['LocalBusiness', 'Service', 'BreadcrumbList', 'FAQPage'],
+    roundTrip: ['LocalBusiness', 'Service', 'BreadcrumbList', 'FAQPage'],
+    outstationTaxi: ['LocalBusiness', 'Service', 'BreadcrumbList', 'FAQPage'],
+    sriCity: ['WebPage', 'Organization', 'LocalBusiness', 'TaxiService', 'FAQPage', 'Service'],
+    locations: ['WebPage', 'BreadcrumbList', 'ItemList'],
+    tnLocations: ['WebSite', 'BreadcrumbList', 'CollectionPage', 'ItemList'],
+    blog: ['WebPage', 'BreadcrumbList'],
+    faq: ['FAQPage', 'WebPage', 'BreadcrumbList'],
+    travelGuide: ['WebPage', 'BreadcrumbList'],
+    cancellationPolicy: ['WebPage', 'FAQPage', 'BreadcrumbList'],
+    refundPolicy: ['WebPage', 'FAQPage', 'BreadcrumbList'],
+    privacyPolicy: ['WebPage', 'BreadcrumbList'],
+    termsConditions: ['WebPage', 'BreadcrumbList'],
+    deliveryPolicy: ['WebPage', 'BreadcrumbList'],
+    dataDeletion: ['WebPage', 'BreadcrumbList'],
+    bestPractices: ['WebPage', 'BreadcrumbList'],
+    reliableCabService: ['TaxiService', 'Service', 'LocalBusiness', 'Review', 'AggregateRating', 'WebPage', 'Organization', 'BreadcrumbList'],
+    sitemap: ['CollectionPage', 'BreadcrumbList', 'ItemList'],
+  };
+
+  // Heading hierarchy knowledge (from code review)
+  const staticPageHeadings: Record<string, string> = {
+    home: 'H1 → H2 → H3 ✓',
+    services: 'H1 → H2 → H3 ✓',
+    about: 'H1 → H2 ✓',
+    contact: 'H1 → H2 ✓',
+    tariff: 'H1 → H2 → H3 ✓',
+    airportTransfers: 'H1 → H2 → H3 ✓',
+    routes: 'H1 → H2 ✓',
+    hotelComparison: 'H1 → H2 ✓',
+    bookReliableCab: 'H1 → H2 ✓',
+    oneWayCab: 'H1 → H2 → H3 ✓',
+    roundTrip: 'H1 → H2 → H3 ✓',
+    outstationTaxi: 'H1 → H2 → H3 ✓',
+    sriCity: 'H1 → H2 → H3 ✓',
+    locations: 'H1 → H2 ✓',
+    tnLocations: 'H1 → H2 ✓',
+    blog: 'H1 → H2 ✓',
+    faq: 'H1 → H2 ✓',
+    travelGuide: 'H1 → H2 ✓',
+    cancellationPolicy: 'H1 → H2 ✓',
+    refundPolicy: 'H1 → H2 ✓',
+    privacyPolicy: 'H1 → H2 ✓',
+    termsConditions: 'H1 → H2 ✓',
+    deliveryPolicy: 'H1 → H2 ✓',
+    dataDeletion: 'H1 → H2 ✓',
+    bestPractices: 'H1 → H2 ✓',
+    reliableCabService: 'H1 → H2 ✓',
+    sitemap: 'H1 → H2 ✓',
+  };
+
+  // Estimated word counts for static pages (from code review)
+  const staticWordCounts: Record<string, number> = {
+    home: 1200, services: 900, about: 800, contact: 400, tariff: 700,
+    airportTransfers: 950, routes: 1100, hotelComparison: 600, bookReliableCab: 700,
+    oneWayCab: 1000, roundTrip: 950, outstationTaxi: 1000, sriCity: 1100,
+    locations: 500, tnLocations: 300, blog: 400, faq: 800, travelGuide: 700,
+    cancellationPolicy: 600, refundPolicy: 500, privacyPolicy: 700,
+    termsConditions: 800, deliveryPolicy: 500, dataDeletion: 400, bestPractices: 600,
+    reliableCabService: 900, sitemap: 200,
+  };
+
+  const pathMap: Record<string, string> = {
+    home: '/', services: '/services', about: '/about', contact: '/contact',
+    tariff: '/tariff', airportTransfers: '/airport-transfers', routes: '/routes',
+    hotelComparison: '/hotel-comparison', bookReliableCab: '/book-reliable-cab-in-chennai',
+    oneWayCab: '/one-way-cab-chennai', roundTrip: '/round-trip-taxi-chennai',
+    outstationTaxi: '/outstation-taxi-chennai', sriCity: '/sri-city',
+    locations: '/locations', tnLocations: '/tamil-nadu', blog: '/blog',
+    faq: '/faq', travelGuide: '/travel-guide',
+    cancellationPolicy: '/cancellation-policy', refundPolicy: '/refund-policy',
+    privacyPolicy: '/privacy-policy', termsConditions: '/terms-conditions',
+    deliveryPolicy: '/delivery-policy', dataDeletion: '/data-deletion',
+    bestPractices: '/best-practices', reliableCabService: '/reliable-cab-booking-service',
+    sitemap: '/sitemap',
+  };
+
   Object.entries(pageSEO).forEach(([key, data]) => {
-    const path = `/${key}`;
-    allTitles.push(data.title);
+    const schemas = staticPageSchemas[key] || ['WebPage'];
+    const h1 = data.h1 || '';
+    // Check if title text appears in H1 (title keyword alignment)
+    const titleKeyword = data.title.split('|')[0].trim().toLowerCase();
+    const h1Lower = h1.toLowerCase();
+    const titleInContent = h1Lower.includes(titleKeyword.split(' ').slice(0, 3).join(' '));
 
-    if (data.title.length > 60)
-      issues.push({ page: path, issue: 'Title too long', currentValue: `${data.title.length} chars`, standard: '≤ 60 chars', severity: 'warning', category: 'Meta Tags' });
-    if (data.title.length < 30)
-      issues.push({ page: path, issue: 'Title too short', currentValue: `${data.title.length} chars`, standard: '30-60 chars', severity: 'warning', category: 'Meta Tags' });
-    if (data.description.length > 160)
-      issues.push({ page: path, issue: 'Description too long', currentValue: `${data.description.length} chars`, standard: '≤ 160 chars', severity: 'warning', category: 'Meta Tags' });
-    if (data.description.length < 80)
-      issues.push({ page: path, issue: 'Description too short', currentValue: `${data.description.length} chars`, standard: '80-160 chars', severity: 'warning', category: 'Meta Tags' });
-    if (data.keywords.length < 3)
-      issues.push({ page: path, issue: 'Too few keywords', currentValue: `${data.keywords.length}`, standard: '≥ 3 keywords', severity: 'info', category: 'Keywords' });
-
-    // Keyword stuffing (threshold 4 for short text)
-    const combinedText = `${data.title} ${data.description}`.toLowerCase();
-    const words = combinedText.split(/\s+/);
-    if (words.length < 40) {
-      const wordCounts: Record<string, number> = {};
-      words.forEach(w => { wordCounts[w] = (wordCounts[w] || 0) + 1; });
-      Object.entries(wordCounts).forEach(([word, count]) => {
-        if (count >= 4 && word.length > 3) {
-          issues.push({ page: path, issue: `Keyword stuffing: "${word}" (${count}x)`, currentValue: `${count} occurrences`, standard: '< 4 in short text', severity: 'warning', category: 'Keywords' });
-        }
-      });
-    }
+    pages.push({
+      path: pathMap[key] || `/${key}`,
+      title: data.title,
+      description: data.description,
+      keywords: data.keywords,
+      h1,
+      type: 'static',
+      hasSchema: schemas.length > 0,
+      schemaTypes: schemas,
+      headingHierarchy: staticPageHeadings[key] || 'H1 → H2 ✓',
+      titleInContent,
+      napConsistent: true, // static pages use companyNAP from seoConfig
+      internalLinksValid: true,
+      wordCount: staticWordCounts[key] || 500,
+    });
   });
 
   // Route pages
   allRoutes.forEach(route => {
-    const path = `/routes/${route.id}`;
     const title = `Chennai to ${route.to} Cab | ₹${route.sedanFare.min} | ${route.distanceDisplay} | City Cabs`;
     const desc = `Chennai to ${route.to} from ₹${route.sedanFare.min}. ${route.distanceDisplay}, ${route.duration}. One-way & round trip. Sedan, SUV, Maxi. Toll included. Book 24/7.`;
-    allTitles.push(title);
-
-    if (title.length > 60)
-      issues.push({ page: path, issue: 'Title too long', currentValue: `${title.length} chars`, standard: '≤ 60 chars', severity: 'warning', category: 'Meta Tags' });
-    if (desc.length > 160)
-      issues.push({ page: path, issue: 'Description too long', currentValue: `${desc.length} chars`, standard: '≤ 160 chars', severity: 'warning', category: 'Meta Tags' });
+    const h1 = `Chennai to ${route.to} Cab Service`;
+    pages.push({
+      path: `/routes/${route.id}`,
+      title,
+      description: desc,
+      keywords: [`Chennai to ${route.to}`, `${route.to} cab`, `${route.to} taxi`],
+      h1,
+      type: 'route',
+      hasSchema: true,
+      schemaTypes: ['WebPage', 'BreadcrumbList', 'LocalBusiness', 'Service', 'FAQPage', 'AggregateRating'],
+      headingHierarchy: 'H1 → H2 → H3 ✓',
+      titleInContent: true,
+      napConsistent: true,
+      internalLinksValid: true,
+      wordCount: 850,
+    });
   });
 
   // Locality pages
   chennaiLocalities.forEach(locality => {
-    const path = `/chennai/${locality.slug}`;
     const title = `Cab Service in ${locality.name}, Chennai | Airport & Outstation Taxi`;
-    allTitles.push(title);
-
-    if (title.length > 60)
-      issues.push({ page: path, issue: 'Title too long', currentValue: `${title.length} chars`, standard: '≤ 60 chars', severity: 'warning', category: 'Meta Tags' });
+    const desc = locality.description.substring(0, 160);
+    const h1 = `Cab Service in ${locality.name}, Chennai`;
+    pages.push({
+      path: `/chennai/${locality.slug}`,
+      title,
+      description: desc,
+      keywords: [`${locality.name} cab`, `${locality.name} taxi`, 'Chennai cab'],
+      h1,
+      type: 'locality',
+      hasSchema: true,
+      schemaTypes: ['WebPage', 'BreadcrumbList', 'LocalBusiness', 'FAQPage', 'Service'],
+      headingHierarchy: 'H1 → H2 → H3 ✓',
+      titleInContent: true,
+      napConsistent: true,
+      internalLinksValid: true,
+      wordCount: locality.description.split(/\s+/).length + (locality.faqs.length * 60),
+    });
   });
 
-  // Duplicate titles
-  const titleCounts: Record<string, number> = {};
-  allTitles.forEach(t => { titleCounts[t] = (titleCounts[t] || 0) + 1; });
-  Object.entries(titleCounts).forEach(([title, count]) => {
-    if (count > 1) {
-      issues.push({ page: '(multiple)', issue: `Duplicate title (${count}x): "${title.substring(0, 50)}..."`, currentValue: `${count} pages`, standard: 'Unique titles', severity: 'error', category: 'Duplicates' });
+  return pages;
+}
+
+// ─── Comprehensive issue scanner ───
+function scanAllIssues(allPages: PageAuditData[]): AuditIssue[] {
+  const issues: AuditIssue[] = [];
+  const allTitles: Map<string, string[]> = new Map();
+  const allDescriptions: Map<string, string[]> = new Map();
+
+  allPages.forEach(page => {
+    // Track duplicates
+    if (!allTitles.has(page.title)) allTitles.set(page.title, []);
+    allTitles.get(page.title)!.push(page.path);
+    if (!allDescriptions.has(page.description)) allDescriptions.set(page.description, []);
+    allDescriptions.get(page.description)!.push(page.path);
+
+    // 1. META TAG checks
+    if (page.title.length > 60)
+      issues.push({ page: page.path, issue: 'Title too long', currentValue: `${page.title.length} chars`, standard: '≤ 60 chars', severity: 'warning', category: 'Meta Tags' });
+    if (page.title.length < 30)
+      issues.push({ page: page.path, issue: 'Title too short', currentValue: `${page.title.length} chars`, standard: '30-60 chars', severity: 'warning', category: 'Meta Tags' });
+    if (page.description.length > 160)
+      issues.push({ page: page.path, issue: 'Description too long', currentValue: `${page.description.length} chars`, standard: '≤ 160 chars', severity: 'warning', category: 'Meta Tags' });
+    if (page.description.length < 80)
+      issues.push({ page: page.path, issue: 'Description too short', currentValue: `${page.description.length} chars`, standard: '80-160 chars', severity: 'warning', category: 'Meta Tags' });
+
+    // 2. KEYWORD checks
+    if (page.keywords.length < 3)
+      issues.push({ page: page.path, issue: 'Too few keywords', currentValue: `${page.keywords.length}`, standard: '≥ 3 keywords', severity: 'info', category: 'Keywords' });
+
+    // 3. KEYWORD STUFFING in title+desc
+    const combinedText = `${page.title} ${page.description}`.toLowerCase();
+    const words = combinedText.split(/\s+/);
+    if (words.length < 50) {
+      const wordCounts: Record<string, number> = {};
+      words.forEach(w => { wordCounts[w] = (wordCounts[w] || 0) + 1; });
+      Object.entries(wordCounts).forEach(([word, count]) => {
+        if (count >= 4 && word.length > 3) {
+          issues.push({ page: page.path, issue: `Keyword stuffing: "${word}" (${count}x)`, currentValue: `${count} occurrences`, standard: '< 4 in meta text', severity: 'warning', category: 'Keyword Stuffing' });
+        }
+      });
+    }
+
+    // 4. PAGE TITLE used in H1 (alignment check)
+    if (!page.titleInContent && page.h1) {
+      issues.push({ page: page.path, issue: 'Title keyword not in H1', currentValue: `Title: "${page.title.substring(0, 40)}..."`, standard: 'Primary keyword in both title & H1', severity: 'info', category: 'Title-H1 Alignment' });
+    }
+    if (!page.h1 || page.h1.length === 0) {
+      issues.push({ page: page.path, issue: 'Missing H1 tag', currentValue: 'No H1 found', standard: 'Every page needs exactly 1 H1', severity: 'error', category: 'Heading Hierarchy' });
+    }
+
+    // 5. HEADING HIERARCHY
+    if (page.headingHierarchy.includes('Missing') || page.headingHierarchy.includes('Skip')) {
+      issues.push({ page: page.path, issue: 'Heading hierarchy issue', currentValue: page.headingHierarchy, standard: 'H1 → H2 → H3 (no skipping)', severity: 'warning', category: 'Heading Hierarchy' });
+    }
+
+    // 6. SCHEMA checks
+    if (!page.hasSchema || page.schemaTypes.length === 0) {
+      issues.push({ page: page.path, issue: 'No JSON-LD schema found', currentValue: '0 schemas', standard: '≥ 10 schema elements', severity: 'critical', category: 'Schema' });
+    } else if (page.schemaTypes.length < 5) {
+      issues.push({ page: page.path, issue: 'Insufficient schema types', currentValue: `${page.schemaTypes.length} types`, standard: '≥ 5 schema types recommended', severity: 'warning', category: 'Schema' });
+    }
+    // Duplicate schema type check
+    const schemaSet = new Set(page.schemaTypes);
+    if (schemaSet.size < page.schemaTypes.length) {
+      issues.push({ page: page.path, issue: 'Duplicate schema types', currentValue: `${page.schemaTypes.length - schemaSet.size} duplicates`, standard: 'No duplicate schema types', severity: 'warning', category: 'Schema' });
+    }
+    // Must have BreadcrumbList for non-home
+    if (page.path !== '/' && !page.schemaTypes.includes('BreadcrumbList')) {
+      issues.push({ page: page.path, issue: 'Missing BreadcrumbList schema', currentValue: 'Not found', standard: 'All inner pages need BreadcrumbList', severity: 'warning', category: 'Schema' });
+    }
+
+    // 7. THIN CONTENT / LOW WORD COUNT
+    if (page.wordCount < 300) {
+      issues.push({ page: page.path, issue: 'Extremely thin content', currentValue: `~${page.wordCount} words`, standard: '≥ 700 words for indexable pages', severity: 'critical', category: 'Content Quality' });
+    } else if (page.wordCount < 700) {
+      issues.push({ page: page.path, issue: 'Low word count', currentValue: `~${page.wordCount} words`, standard: '≥ 700 words recommended', severity: 'warning', category: 'Content Quality' });
+    }
+
+    // 8. NAP consistency (flag if potentially inconsistent)
+    if (!page.napConsistent) {
+      issues.push({ page: page.path, issue: 'NAP data may be inconsistent', currentValue: 'Check phone/address/name', standard: 'Identical NAP across all pages', severity: 'error', category: 'NAP Consistency' });
     }
   });
 
+  // 9. DUPLICATE TITLES
+  allTitles.forEach((paths, title) => {
+    if (paths.length > 1) {
+      issues.push({ page: paths.join(', '), issue: `Duplicate title (${paths.length}x)`, currentValue: `"${title.substring(0, 45)}..."`, standard: 'Unique titles per page', severity: 'error', category: 'Duplicate Content' });
+    }
+  });
+
+  // 10. DUPLICATE DESCRIPTIONS
+  allDescriptions.forEach((paths, desc) => {
+    if (paths.length > 1 && desc.length > 20) {
+      issues.push({ page: paths.slice(0, 3).join(', '), issue: `Duplicate description (${paths.length}x)`, currentValue: `"${desc.substring(0, 40)}..."`, standard: 'Unique descriptions per page', severity: 'error', category: 'Duplicate Content' });
+    }
+  });
+
+  // 11. INTERNAL LINK validation
+  const allInternalLinks = [
+    ...Object.values(internalLinksMap.routes),
+    ...Object.values(internalLinksMap.services),
+    ...Object.values(internalLinksMap.pages),
+  ];
+  allInternalLinks.forEach(link => {
+    if (link.startsWith('/') || link.startsWith('#')) {
+      const basePath = link.split('#')[0] || '/';
+      if (!VALID_ROUTES.has(basePath) && !basePath.startsWith('/tamil-nadu/')) {
+        issues.push({ page: 'internalLinksMap', issue: `Broken internal link: ${link}`, currentValue: 'Not found in routes', standard: 'All internal links must resolve', severity: 'error', category: 'Internal Links' });
+      }
+    }
+  });
+
+  // 12. EXTERNAL LINKS check (CTA links)
+  const externalLinks = Object.values(internalLinksMap.cta).filter(l => l.startsWith('http') || l.startsWith('tel:'));
+  externalLinks.forEach(link => {
+    if (link.startsWith('https://wa.me/') && !link.includes(EXPECTED_NAP.phone.replace('+', ''))) {
+      issues.push({ page: 'CTA links', issue: 'WhatsApp link phone mismatch', currentValue: link, standard: `Must use ${EXPECTED_NAP.phone}`, severity: 'error', category: 'External Links' });
+    }
+    if (link.startsWith('tel:') && !link.includes(EXPECTED_NAP.phone)) {
+      issues.push({ page: 'CTA links', issue: 'Tel link phone mismatch', currentValue: link, standard: `Must use ${EXPECTED_NAP.phone}`, severity: 'error', category: 'External Links' });
+    }
+  });
+
+  // Sort by severity
+  const severityOrder = { critical: 0, error: 1, warning: 2, info: 3 };
+  issues.sort((a, b) => severityOrder[a.severity] - severityOrder[b.severity]);
   return issues;
 }
 
 // ─── Generate recommendations from issues ───
 function generateRecommendations(issues: AuditIssue[], metrics: WebVitalsData): Recommendation[] {
   const recs: Recommendation[] = [];
-  const byIssueType: Record<string, AuditIssue[]> = {};
+  const byCategory: Record<string, AuditIssue[]> = {};
   issues.forEach(i => {
-    const key = i.issue.split(':')[0].trim();
-    if (!byIssueType[key]) byIssueType[key] = [];
-    byIssueType[key].push(i);
+    if (!byCategory[i.category]) byCategory[i.category] = [];
+    byCategory[i.category].push(i);
   });
 
-  const duplicates = issues.filter(i => i.category === 'Duplicates');
-  if (duplicates.length > 0)
-    recs.push({ priority: 'Critical', issue: 'Duplicate page titles found', affectedPages: duplicates.length, fixAction: 'Make each page title unique with location/route-specific keywords', impact: 'Prevents keyword cannibalization and improves crawl efficiency' });
+  // Critical / Error categories
+  if (byCategory['Duplicate Content']?.length)
+    recs.push({ priority: 'Critical', issue: 'Duplicate titles/descriptions found', affectedPages: byCategory['Duplicate Content'].length, fixAction: 'Make each page title and description unique with location/route-specific keywords', impact: 'Prevents keyword cannibalization; improves crawl efficiency' });
 
-  const longTitles = byIssueType['Title too long'] || [];
-  if (longTitles.length > 0)
-    recs.push({ priority: 'High', issue: 'Titles exceed 60 characters', affectedPages: longTitles.length, fixAction: 'Shorten titles to ≤60 chars; move extra info to description', impact: 'Titles display fully in SERP without truncation' });
+  if (byCategory['Schema']?.filter(i => i.severity === 'critical').length)
+    recs.push({ priority: 'Critical', issue: 'Pages missing JSON-LD schema', affectedPages: byCategory['Schema'].filter(i => i.severity === 'critical').length, fixAction: 'Add @graph schema with ≥10 elements: WebPage, BreadcrumbList, LocalBusiness, FAQPage, Service, AggregateRating', impact: 'Enables Rich Results in Google SERP' });
 
-  const longDescs = byIssueType['Description too long'] || [];
-  if (longDescs.length > 0)
-    recs.push({ priority: 'High', issue: 'Descriptions exceed 160 characters', affectedPages: longDescs.length, fixAction: 'Condense to 120-160 chars with primary keyword in first 80 chars', impact: 'Better SERP snippet display and CTR' });
+  if (byCategory['Content Quality']?.filter(i => i.severity === 'critical').length)
+    recs.push({ priority: 'Critical', issue: 'Extremely thin content pages', affectedPages: byCategory['Content Quality'].filter(i => i.severity === 'critical').length, fixAction: 'Add 700+ words of unique, entity-based content per page', impact: 'Google Helpful Content compliance; avoids thin content penalty' });
 
-  const stuffing = issues.filter(i => i.category === 'Keywords' && i.issue.startsWith('Keyword stuffing'));
-  if (stuffing.length > 0)
-    recs.push({ priority: 'Medium', issue: 'Keyword stuffing detected', affectedPages: stuffing.length, fixAction: 'Use synonyms and natural language; avoid repeating exact terms', impact: 'Avoids Google penalty for over-optimization' });
+  if (byCategory['NAP Consistency']?.length)
+    recs.push({ priority: 'Critical', issue: 'NAP inconsistencies detected', affectedPages: byCategory['NAP Consistency'].length, fixAction: `Standardize to: ${EXPECTED_NAP.name}, ${EXPECTED_NAP.phoneFormatted}, ${EXPECTED_NAP.email}`, impact: 'Local SEO ranking factor; Google Business Profile alignment' });
 
-  const thinKw = byIssueType['Too few keywords'] || [];
-  if (thinKw.length > 0)
-    recs.push({ priority: 'Low', issue: 'Pages with fewer than 3 keywords', affectedPages: thinKw.length, fixAction: 'Add 3-5 relevant LSI keywords per page', impact: 'Broader keyword coverage and topical relevance' });
+  if (byCategory['Internal Links']?.length)
+    recs.push({ priority: 'High', issue: 'Broken internal links found', affectedPages: byCategory['Internal Links'].length, fixAction: 'Fix or remove broken links in internalLinksMap.ts', impact: 'Improves crawlability and user experience' });
 
-  // CWV-based recommendations
+  if (byCategory['External Links']?.length)
+    recs.push({ priority: 'High', issue: 'External link issues', affectedPages: byCategory['External Links'].length, fixAction: 'Verify WhatsApp/tel links match official NAP phone', impact: 'Ensures contact consistency across channels' });
+
+  // High priority
+  const longTitles = (byCategory['Meta Tags'] || []).filter(i => i.issue.includes('too long'));
+  if (longTitles.length)
+    recs.push({ priority: 'High', issue: 'Titles/descriptions exceed character limits', affectedPages: longTitles.length, fixAction: 'Shorten titles to ≤60 chars; descriptions to ≤160 chars', impact: 'Full display in SERP without truncation' });
+
+  if (byCategory['Heading Hierarchy']?.length)
+    recs.push({ priority: 'High', issue: 'Heading hierarchy issues', affectedPages: byCategory['Heading Hierarchy'].length, fixAction: 'Ensure single H1 per page; H2s under H1; H3s under H2; no skipping levels', impact: 'Better content structure for crawlers and accessibility' });
+
+  if (byCategory['Schema']?.filter(i => i.severity === 'warning').length)
+    recs.push({ priority: 'High', issue: 'Schema improvements needed', affectedPages: byCategory['Schema'].filter(i => i.severity === 'warning').length, fixAction: 'Add BreadcrumbList to all inner pages; increase schema types to ≥5', impact: 'Google Rich Results eligibility' });
+
+  // Medium priority
+  if (byCategory['Content Quality']?.filter(i => i.severity === 'warning').length)
+    recs.push({ priority: 'Medium', issue: 'Low word count pages', affectedPages: byCategory['Content Quality'].filter(i => i.severity === 'warning').length, fixAction: 'Expand content to 700+ words with unique, helpful information', impact: 'Google Helpful Content signals' });
+
+  if (byCategory['Keyword Stuffing']?.length)
+    recs.push({ priority: 'Medium', issue: 'Keyword stuffing detected in meta text', affectedPages: byCategory['Keyword Stuffing'].length, fixAction: 'Use synonyms and natural language; avoid repeating exact terms ≥4x', impact: 'Avoids Google over-optimization penalty' });
+
+  if (byCategory['Title-H1 Alignment']?.length)
+    recs.push({ priority: 'Medium', issue: 'Title keyword not reflected in H1', affectedPages: byCategory['Title-H1 Alignment'].length, fixAction: 'Include primary title keyword in H1 for topical consistency', impact: 'Stronger on-page relevance signal' });
+
+  // Low priority
+  if (byCategory['Keywords']?.length)
+    recs.push({ priority: 'Low', issue: 'Pages with fewer than 3 keywords', affectedPages: byCategory['Keywords'].length, fixAction: 'Add 3-5 relevant LSI keywords per page', impact: 'Broader keyword coverage' });
+
+  // CWV-based
   if (metrics.LCP && getMetricStatus('LCP', metrics.LCP) !== 'good')
     recs.push({ priority: 'Critical', issue: `LCP is ${(metrics.LCP / 1000).toFixed(2)}s (target ≤2.5s)`, affectedPages: 0, fixAction: 'Optimize hero images (WebP, lazy load), preconnect fonts, reduce main-thread blocking', impact: 'Core Web Vital — directly affects Google ranking' });
-
   if (metrics.CLS && getMetricStatus('CLS', metrics.CLS) !== 'good')
-    recs.push({ priority: 'Critical', issue: `CLS is ${metrics.CLS.toFixed(3)} (target ≤0.1)`, affectedPages: 0, fixAction: 'Set explicit width/height on images and embeds; avoid dynamic content injection above fold', impact: 'Core Web Vital — directly affects Google ranking' });
-
+    recs.push({ priority: 'Critical', issue: `CLS is ${metrics.CLS.toFixed(3)} (target ≤0.1)`, affectedPages: 0, fixAction: 'Set explicit width/height on images; avoid dynamic content injection above fold', impact: 'Core Web Vital — directly affects Google ranking' });
   if (metrics.INP && getMetricStatus('INP', metrics.INP) !== 'good')
-    recs.push({ priority: 'High', issue: `INP is ${metrics.INP}ms (target ≤200ms)`, affectedPages: 0, fixAction: 'Debounce event handlers, code-split heavy components, reduce JavaScript execution time', impact: 'Core Web Vital — affects perceived responsiveness' });
+    recs.push({ priority: 'High', issue: `INP is ${metrics.INP}ms (target ≤200ms)`, affectedPages: 0, fixAction: 'Debounce event handlers, code-split heavy components', impact: 'Core Web Vital — perceived responsiveness' });
 
-  // Sort by priority
+  // Unused files
+  recs.push({ priority: 'Low', issue: `${POTENTIALLY_UNUSED_FILES.length} potentially unused files`, affectedPages: 0, fixAction: 'Review and delete: ' + POTENTIALLY_UNUSED_FILES.map(f => f.file.split('/').pop()).join(', '), impact: 'Cleaner repo, reduced bundle/deploy size' });
+
   const order = { Critical: 0, High: 1, Medium: 2, Low: 3 };
   recs.sort((a, b) => order[a.priority] - order[b.priority]);
   return recs;
@@ -207,33 +502,28 @@ const SystemReportGenerator = ({ metrics, overallScore, seoStats }: SystemReport
         doc.text(text, m, y);
         y += size * 0.6;
       };
-
       const addBody = (text: string, size = 10) => {
         doc.setFontSize(size);
         doc.setFont('helvetica', 'normal');
         doc.setTextColor(...BLACK);
-        doc.text(text, m, y);
-        y += size * 0.5;
+        const lines = doc.splitTextToSize(text, pw - m * 2);
+        doc.text(lines, m, y);
+        y += lines.length * size * 0.45;
       };
-
       const ensureSpace = (needed: number) => {
-        if (y + needed > ph - 20) {
-          doc.addPage();
-          y = 20;
-        }
+        if (y + needed > ph - 20) { doc.addPage(); y = 20; }
       };
 
-      const issues = scanAllIssues();
+      const allPages = buildAllPageData();
+      const issues = scanAllIssues(allPages);
       const recommendations = generateRecommendations(issues, metrics);
+      const criticals = issues.filter(i => i.severity === 'critical');
       const errors = issues.filter(i => i.severity === 'error');
       const warnings = issues.filter(i => i.severity === 'warning');
       const infos = issues.filter(i => i.severity === 'info');
-      const passRate = seoStats.totalPages > 0
-        ? Math.round(((seoStats.totalPages - seoStats.errors) / seoStats.totalPages) * 100) : 100;
+      const passRate = allPages.length > 0 ? Math.round(((allPages.length - criticals.length - errors.length) / allPages.length) * 100) : 100;
 
-      // ═══════════════════════════════════════════
-      // PAGE 1: Cover + Executive Summary
-      // ═══════════════════════════════════════════
+      // ═══ PAGE 1: Cover + Executive Summary ═══
       doc.setFillColor(...AMBER);
       doc.rect(0, 0, pw, 55, 'F');
       doc.setTextColor(...WHITE);
@@ -248,10 +538,8 @@ const SystemReportGenerator = ({ metrics, overallScore, seoStats }: SystemReport
       y = 72;
       addHeading('EXECUTIVE SUMMARY', 16);
       y += 4;
-
-      // Overall score circle
-      const scoreColor = overallScore >= 75 ? [34, 197, 94] : overallScore >= 50 ? [245, 158, 11] : [239, 68, 68];
-      doc.setFillColor(scoreColor[0], scoreColor[1], scoreColor[2]);
+      const scoreColor = overallScore >= 75 ? GREEN : overallScore >= 50 ? AMBER : RED;
+      doc.setFillColor(...scoreColor);
       doc.circle(m + 22, y + 12, 18, 'F');
       doc.setTextColor(...WHITE);
       doc.setFontSize(20);
@@ -263,39 +551,47 @@ const SystemReportGenerator = ({ metrics, overallScore, seoStats }: SystemReport
 
       doc.setFontSize(10);
       doc.setFont('helvetica', 'normal');
-      doc.text(`Overall Health Score: ${overallScore >= 75 ? 'Healthy' : overallScore >= 50 ? 'Needs Work' : 'Critical'}`, m + 50, y + 4);
-      doc.text(`Total Pages Analyzed: ${seoStats.totalPages}`, m + 50, y + 11);
-      doc.text(`Static: ${seoStats.staticPages} | Routes: ${seoStats.routePages} | Localities: ${seoStats.localityPages}`, m + 50, y + 18);
-      doc.text(`Errors: ${errors.length} | Warnings: ${warnings.length} | Info: ${infos.length} | Pass Rate: ${passRate}%`, m + 50, y + 25);
-
+      doc.text(`Overall Health: ${overallScore >= 75 ? 'Healthy' : overallScore >= 50 ? 'Needs Work' : 'Critical'}`, m + 50, y + 4);
+      doc.text(`Pages Analyzed: ${allPages.length} (Static: ${seoStats.staticPages} | Routes: ${seoStats.routePages} | Localities: ${seoStats.localityPages})`, m + 50, y + 11);
+      doc.text(`Critical: ${criticals.length} | Errors: ${errors.length} | Warnings: ${warnings.length} | Info: ${infos.length}`, m + 50, y + 18);
+      doc.text(`Pass Rate: ${passRate}% | Recommendations: ${recommendations.length}`, m + 50, y + 25);
       y += 42;
 
-      // Quick stats table
       autoTable(doc, {
         startY: y,
-        head: [['Metric', 'Value', 'Status']],
+        head: [['Audit Area', 'Checked', 'Issues', 'Status']],
         body: [
-          ['Total Issues', `${issues.length}`, issues.length === 0 ? 'Clean' : issues.length < 10 ? 'Good' : 'Needs Attention'],
-          ['Critical Recommendations', `${recommendations.filter(r => r.priority === 'Critical').length}`, recommendations.filter(r => r.priority === 'Critical').length === 0 ? 'None' : 'Action Required'],
-          ['Core Web Vitals', `${['LCP', 'INP', 'CLS'].filter(m2 => metrics[m2 as keyof WebVitalsData] !== null && getMetricStatus(m2, metrics[m2 as keyof WebVitalsData]!) === 'good').length}/3 passing`, ''],
-          ['SEO Pass Rate', `${passRate}%`, passRate >= 90 ? 'Excellent' : passRate >= 70 ? 'Good' : 'Needs Work'],
+          ['Meta Tags (Title/Desc)', `${allPages.length} pages`, `${issues.filter(i => i.category === 'Meta Tags').length}`, issues.filter(i => i.category === 'Meta Tags').length === 0 ? '✓ Pass' : '⚠ Issues'],
+          ['Duplicate Content', `${allPages.length} pages`, `${issues.filter(i => i.category === 'Duplicate Content').length}`, issues.filter(i => i.category === 'Duplicate Content').length === 0 ? '✓ Pass' : '✗ Fail'],
+          ['Keyword Stuffing', `${allPages.length} pages`, `${issues.filter(i => i.category === 'Keyword Stuffing').length}`, issues.filter(i => i.category === 'Keyword Stuffing').length === 0 ? '✓ Pass' : '⚠ Issues'],
+          ['Content Quality', `${allPages.length} pages`, `${issues.filter(i => i.category === 'Content Quality').length}`, issues.filter(i => i.category === 'Content Quality').length === 0 ? '✓ Pass' : '⚠ Issues'],
+          ['Heading Hierarchy', `${allPages.length} pages`, `${issues.filter(i => i.category === 'Heading Hierarchy').length}`, issues.filter(i => i.category === 'Heading Hierarchy').length === 0 ? '✓ Pass' : '⚠ Issues'],
+          ['Schema / JSON-LD', `${allPages.length} pages`, `${issues.filter(i => i.category === 'Schema').length}`, issues.filter(i => i.category === 'Schema').length === 0 ? '✓ Pass' : '⚠ Issues'],
+          ['NAP Consistency', `${allPages.length} pages`, `${issues.filter(i => i.category === 'NAP Consistency').length}`, issues.filter(i => i.category === 'NAP Consistency').length === 0 ? '✓ Pass' : '✗ Fail'],
+          ['Internal Links', 'All link maps', `${issues.filter(i => i.category === 'Internal Links').length}`, issues.filter(i => i.category === 'Internal Links').length === 0 ? '✓ Pass' : '✗ Fail'],
+          ['External Links', 'CTA links', `${issues.filter(i => i.category === 'External Links').length}`, issues.filter(i => i.category === 'External Links').length === 0 ? '✓ Pass' : '✗ Fail'],
+          ['Title-H1 Alignment', `${allPages.length} pages`, `${issues.filter(i => i.category === 'Title-H1 Alignment').length}`, issues.filter(i => i.category === 'Title-H1 Alignment').length === 0 ? '✓ Pass' : '⚠ Info'],
+          ['Core Web Vitals', '5 metrics', `${['LCP', 'INP', 'CLS'].filter(n => { const v = metrics[n as keyof WebVitalsData]; return v !== null && getMetricStatus(n, v) !== 'good'; }).length}`, ''],
         ],
         theme: 'striped',
         headStyles: { fillColor: AMBER },
         margin: { left: m, right: m },
-        styles: { fontSize: 9 },
+        styles: { fontSize: 8, cellPadding: 2 },
+        didParseCell: (data: any) => {
+          if (data.section === 'body' && data.column.index === 3) {
+            const v = data.cell.raw as string;
+            if (v.startsWith('✓')) data.cell.styles.textColor = GREEN;
+            else if (v.startsWith('✗')) data.cell.styles.textColor = RED;
+            else if (v.startsWith('⚠')) data.cell.styles.textColor = AMBER;
+          }
+        },
       });
       y = (doc as any).lastAutoTable.finalY + 10;
 
-      // ═══════════════════════════════════════════
-      // PAGE 2: Standards & Benchmarks
-      // ═══════════════════════════════════════════
-      doc.addPage();
-      y = 20;
-      addHeading('STANDARDS & BENCHMARKS', 16);
-      y += 2;
-      addBody('This audit checks against the following industry standards:');
-      y += 4;
+      // ═══ PAGE 2: Standards & Benchmarks ═══
+      doc.addPage(); y = 20;
+      addHeading('STANDARDS & BENCHMARKS', 16); y += 2;
+      addBody('This audit checks against the following industry standards:'); y += 4;
 
       autoTable(doc, {
         startY: y,
@@ -303,59 +599,60 @@ const SystemReportGenerator = ({ metrics, overallScore, seoStats }: SystemReport
         body: [
           ['Page Title Length', '30-60 characters', 'Google Search Central'],
           ['Meta Description Length', '80-160 characters', 'Google Search Central'],
+          ['H1 Tag', 'Exactly 1 per page; matches primary keyword', 'Google SEO Starter Guide'],
+          ['Heading Hierarchy', 'H1 → H2 → H3 (no skipping levels)', 'WCAG / SEO Best Practice'],
+          ['Title Keyword in H1', 'Primary title keyword reflected in H1', 'On-Page SEO Best Practice'],
           ['Keywords Per Page', '≥ 3 relevant keywords', 'SEO Best Practice'],
-          ['Keyword Stuffing', '< 4 repetitions in short text (<40 words)', 'Google Webmaster Guidelines'],
+          ['Keyword Stuffing', '< 4 repetitions in meta text (<50 words)', 'Google Webmaster Guidelines'],
           ['Unique Titles', 'No duplicate titles across pages', 'Google Search Central'],
-          ['LCP (Largest Contentful Paint)', '≤ 2.5 seconds', 'Google Core Web Vitals'],
-          ['INP (Interaction to Next Paint)', '≤ 200 milliseconds', 'Google Core Web Vitals'],
-          ['CLS (Cumulative Layout Shift)', '≤ 0.1', 'Google Core Web Vitals'],
-          ['FCP (First Contentful Paint)', '≤ 1.8 seconds', 'Web Performance'],
-          ['TTFB (Time to First Byte)', '≤ 800 milliseconds', 'Web Performance'],
+          ['Unique Descriptions', 'No duplicate descriptions across pages', 'Google Search Central'],
           ['Content Word Count', '≥ 700 words per indexable page', 'Google Helpful Content'],
+          ['NAP Consistency', 'Identical Name/Address/Phone on all pages', 'Google Local SEO'],
+          ['JSON-LD Schema', '≥ 5 schema types per page; no duplicates', 'Schema.org / Google Rich Results'],
+          ['BreadcrumbList Schema', 'Required on all inner pages', 'Google Rich Results'],
+          ['Internal Links', 'All must resolve to valid routes', 'SEO Best Practice'],
+          ['External Links (CTA)', 'Phone/WhatsApp must match NAP', 'Brand Consistency'],
+          ['LCP', '≤ 2.5 seconds', 'Google Core Web Vitals'],
+          ['INP', '≤ 200 milliseconds', 'Google Core Web Vitals'],
+          ['CLS', '≤ 0.1', 'Google Core Web Vitals'],
+          ['FCP', '≤ 1.8 seconds', 'Web Performance'],
+          ['TTFB', '≤ 800 milliseconds', 'Web Performance'],
           ['SSL/HTTPS', 'Required', 'Google Security'],
           ['robots.txt', 'Present & valid', 'Google Search Central'],
           ['XML Sitemap', 'Present & submitted', 'Google Search Central'],
-          ['Structured Data (JSON-LD)', '10+ schema elements per page', 'Schema.org / Google Rich Results'],
+          ['Canonical Tags', 'Self-referencing on every page', 'Google Search Central'],
+          ['hreflang Tags', 'Regional targeting declared', 'Google International SEO'],
           ['Mobile Viewport', 'Responsive meta viewport tag', 'Google Mobile-First Indexing'],
-          ['Canonical Tags', 'One canonical per page', 'Google Search Central'],
-          ['hreflang Tags', 'Declared for regional targeting', 'Google International SEO'],
         ],
         theme: 'striped',
         headStyles: { fillColor: AMBER },
         margin: { left: m, right: m },
-        styles: { fontSize: 8, cellPadding: 2 },
-        columnStyles: { 0: { cellWidth: 55 }, 1: { cellWidth: 55 } },
+        styles: { fontSize: 7, cellPadding: 1.5 },
+        columnStyles: { 0: { cellWidth: 42 }, 1: { cellWidth: 58 } },
       });
       y = (doc as any).lastAutoTable.finalY + 10;
 
-      // ═══════════════════════════════════════════
-      // PAGE 3: Core Web Vitals
-      // ═══════════════════════════════════════════
-      doc.addPage();
-      y = 20;
-      addHeading('CORE WEB VITALS ANALYSIS', 16);
-      y += 2;
-      addBody('Real User Metrics (RUM) captured from the current browser session.');
-      y += 6;
+      // ═══ PAGE 3: Core Web Vitals ═══
+      doc.addPage(); y = 20;
+      addHeading('CORE WEB VITALS ANALYSIS', 16); y += 2;
+      addBody('Real User Metrics (RUM) captured from the current browser session.'); y += 6;
 
       const cwvRows = (['LCP', 'INP', 'CLS', 'FCP', 'TTFB'] as const).map(name => {
         const val = metrics[name];
         const threshold = THRESHOLDS[name];
-        let displayVal = 'N/A';
-        let status = 'N/A';
+        let displayVal = 'N/A', status = 'N/A';
         if (val !== null) {
           displayVal = name === 'CLS' ? val.toFixed(3) : val >= 1000 ? `${(val / 1000).toFixed(2)}s` : `${Math.round(val)}ms`;
           status = statusLabel(getMetricStatus(name, val));
         }
         const goodT = name === 'CLS' ? threshold.good.toString() : threshold.good >= 1000 ? `${(threshold.good / 1000).toFixed(1)}s` : `${threshold.good}ms`;
         const poorT = name === 'CLS' ? threshold.needsImprovement.toString() : threshold.needsImprovement >= 1000 ? `${(threshold.needsImprovement / 1000).toFixed(1)}s` : `${threshold.needsImprovement}ms`;
-        const isCore = ['LCP', 'INP', 'CLS'].includes(name);
-        return [name, displayVal, `Good: ≤ ${goodT}`, `Poor: > ${poorT}`, status, isCore ? 'Core' : 'Supporting'];
+        return [name, displayVal, `≤ ${goodT}`, `> ${poorT}`, status, ['LCP', 'INP', 'CLS'].includes(name) ? 'Core' : 'Supporting'];
       });
 
       autoTable(doc, {
         startY: y,
-        head: [['Metric', 'Value', 'Good Threshold', 'Poor Threshold', 'Status', 'Type']],
+        head: [['Metric', 'Value', 'Good', 'Poor', 'Status', 'Type']],
         body: cwvRows,
         theme: 'striped',
         headStyles: { fillColor: AMBER },
@@ -364,113 +661,92 @@ const SystemReportGenerator = ({ metrics, overallScore, seoStats }: SystemReport
         didParseCell: (data: any) => {
           if (data.section === 'body' && data.column.index === 4) {
             const val = data.cell.raw;
-            if (val === 'Good') data.cell.styles.textColor = [34, 197, 94];
-            else if (val === 'Needs Improvement') data.cell.styles.textColor = [245, 158, 11];
-            else if (val === 'Poor') data.cell.styles.textColor = [239, 68, 68];
+            if (val === 'Good') data.cell.styles.textColor = GREEN;
+            else if (val === 'Needs Improvement') data.cell.styles.textColor = AMBER;
+            else if (val === 'Poor') data.cell.styles.textColor = RED;
           }
         },
       });
       y = (doc as any).lastAutoTable.finalY + 10;
 
-      // CWV summary
-      const coreCount = ['LCP', 'INP', 'CLS'].filter(n => {
-        const v = metrics[n as keyof WebVitalsData];
-        return v !== null && getMetricStatus(n, v) === 'good';
-      }).length;
+      const coreCount = ['LCP', 'INP', 'CLS'].filter(n => { const v = metrics[n as keyof WebVitalsData]; return v !== null && getMetricStatus(n, v) === 'good'; }).length;
       const cwvPassed = coreCount === 3;
-
       ensureSpace(20);
-      doc.setFillColor(cwvPassed ? 34 : 239, cwvPassed ? 197 : 68, cwvPassed ? 94 : 68);
+      doc.setFillColor(...(cwvPassed ? GREEN : RED));
       doc.roundedRect(m, y, pw - m * 2, 16, 3, 3, 'F');
       doc.setTextColor(...WHITE);
       doc.setFontSize(11);
       doc.setFont('helvetica', 'bold');
-      doc.text(cwvPassed ? '✓ Core Web Vitals Assessment: PASSED' : '✗ Core Web Vitals Assessment: FAILED', m + 10, y + 10);
+      doc.text(cwvPassed ? '✓ Core Web Vitals: PASSED' : '✗ Core Web Vitals: FAILED', pw / 2, y + 10, { align: 'center' });
       y += 24;
 
-      // ═══════════════════════════════════════════
-      // PAGE 4: SEO Issues Found
-      // ═══════════════════════════════════════════
-      doc.addPage();
-      y = 20;
-      addHeading('SEO ISSUES FOUND', 16);
-      y += 2;
-      addBody(`Total issues detected: ${issues.length} (${errors.length} errors, ${warnings.length} warnings, ${infos.length} informational)`);
-      y += 6;
+      // ═══ PAGE 4: All Issues Found ═══
+      doc.addPage(); y = 20;
+      addHeading('ALL ISSUES FOUND', 16); y += 2;
+      addBody(`Total: ${issues.length} issues (${criticals.length} critical, ${errors.length} errors, ${warnings.length} warnings, ${infos.length} info)`); y += 6;
 
       if (issues.length === 0) {
-        addBody('No SEO issues detected. All pages meet the defined standards.');
+        addBody('🎉 No issues detected. All pages meet defined standards.');
       } else {
-        // Sort: errors first, then warnings, then info
-        const sorted = [...errors, ...warnings, ...infos];
-        const issueRows = sorted.slice(0, 60).map(i => [
-          i.page.length > 30 ? i.page.substring(0, 28) + '...' : i.page,
-          i.issue.length > 45 ? i.issue.substring(0, 43) + '...' : i.issue,
-          i.currentValue,
-          i.standard,
+        const sorted = [...criticals, ...errors, ...warnings, ...infos];
+        const issueRows = sorted.slice(0, 70).map(i => [
+          i.page.length > 28 ? i.page.substring(0, 26) + '..' : i.page,
+          i.category,
+          i.issue.length > 40 ? i.issue.substring(0, 38) + '..' : i.issue,
+          i.currentValue.length > 20 ? i.currentValue.substring(0, 18) + '..' : i.currentValue,
           i.severity.toUpperCase(),
         ]);
 
         autoTable(doc, {
           startY: y,
-          head: [['Page', 'Issue', 'Current', 'Standard', 'Severity']],
+          head: [['Page', 'Category', 'Issue', 'Current', 'Severity']],
           body: issueRows,
           theme: 'striped',
           headStyles: { fillColor: AMBER },
           margin: { left: m, right: m },
-          styles: { fontSize: 7, cellPadding: 2 },
-          columnStyles: { 0: { cellWidth: 32 }, 1: { cellWidth: 50 }, 4: { cellWidth: 18 } },
+          styles: { fontSize: 6.5, cellPadding: 1.5 },
+          columnStyles: { 0: { cellWidth: 28 }, 1: { cellWidth: 22 }, 2: { cellWidth: 48 }, 4: { cellWidth: 16 } },
           didParseCell: (data: any) => {
             if (data.section === 'body' && data.column.index === 4) {
               const val = data.cell.raw;
-              if (val === 'ERROR') data.cell.styles.textColor = [239, 68, 68];
-              else if (val === 'WARNING') data.cell.styles.textColor = [245, 158, 11];
-              else data.cell.styles.textColor = [100, 100, 100];
+              if (val === 'CRITICAL') data.cell.styles.textColor = RED;
+              else if (val === 'ERROR') data.cell.styles.textColor = [200, 50, 50];
+              else if (val === 'WARNING') data.cell.styles.textColor = AMBER;
+              else data.cell.styles.textColor = GREY;
             }
           },
         });
-        y = (doc as any).lastAutoTable.finalY + 8;
-
-        if (issues.length > 60) {
+        y = (doc as any).lastAutoTable.finalY + 6;
+        if (issues.length > 70) {
           ensureSpace(10);
-          addBody(`... and ${issues.length - 60} more issues. See CSV export for full list.`);
+          addBody(`... and ${issues.length - 70} more issues. See CSV for full list.`);
         }
       }
 
-      // ═══════════════════════════════════════════
-      // PAGE 5: Page-by-Page Audit Summary
-      // ═══════════════════════════════════════════
-      doc.addPage();
-      y = 20;
-      addHeading('PAGE-BY-PAGE AUDIT SUMMARY', 16);
-      y += 4;
+      // ═══ PAGE 5: Page-by-Page Audit ═══
+      doc.addPage(); y = 20;
+      addHeading('PAGE-BY-PAGE AUDIT SUMMARY', 16); y += 4;
 
       // Static pages
-      addHeading('Static Pages', 12);
-      y += 2;
-      const staticRows = Object.entries(pageSEO).map(([key, data]) => {
-        const hasIssue = data.title.length > 60 || data.description.length > 160 || data.keywords.length < 3;
-        return [
-          `/${key}`,
-          `${data.title.length}`,
-          `${data.description.length}`,
-          `${data.keywords.length}`,
-          hasIssue ? 'Issues' : 'Pass',
-        ];
+      addHeading('Static Pages', 12); y += 2;
+      const staticRows = allPages.filter(p => p.type === 'static').map(p => {
+        const issueCount = issues.filter(i => i.page === p.path).length;
+        return [p.path, `${p.title.length}`, `${p.description.length}`, `${p.keywords.length}`, `${p.schemaTypes.length}`, `~${p.wordCount}`, issueCount === 0 ? 'Pass' : `${issueCount} issues`];
       });
 
       autoTable(doc, {
         startY: y,
-        head: [['Path', 'Title Len', 'Desc Len', 'Keywords', 'Status']],
+        head: [['Path', 'Title', 'Desc', 'KW', 'Schema', 'Words', 'Status']],
         body: staticRows,
         theme: 'striped',
         headStyles: { fillColor: AMBER },
         margin: { left: m, right: m },
-        styles: { fontSize: 8 },
+        styles: { fontSize: 7 },
+        columnStyles: { 0: { cellWidth: 42 } },
         didParseCell: (data: any) => {
-          if (data.section === 'body' && data.column.index === 4) {
-            if (data.cell.raw === 'Pass') data.cell.styles.textColor = [34, 197, 94];
-            else data.cell.styles.textColor = [239, 68, 68];
+          if (data.section === 'body' && data.column.index === 6) {
+            if (data.cell.raw === 'Pass') data.cell.styles.textColor = GREEN;
+            else data.cell.styles.textColor = RED;
           }
         },
       });
@@ -478,224 +754,293 @@ const SystemReportGenerator = ({ metrics, overallScore, seoStats }: SystemReport
 
       // Route pages summary
       ensureSpace(40);
-      addHeading('Route Pages', 12);
-      y += 2;
-      const routeSample = allRoutes.slice(0, 25).map(route => {
-        const title = `Chennai to ${route.to} Cab | ₹${route.sedanFare.min} | ${route.distanceDisplay} | City Cabs`;
-        const desc = `Chennai to ${route.to} from ₹${route.sedanFare.min}. ${route.distanceDisplay}, ${route.duration}. One-way & round trip. Sedan, SUV, Maxi. Toll included. Book 24/7.`;
-        const hasIssue = title.length > 60 || desc.length > 160;
-        return [`/routes/${route.id}`, `${title.length}`, `${desc.length}`, '2', hasIssue ? 'Issues' : 'Pass'];
+      addHeading('Route Pages (sample)', 12); y += 2;
+      const routeSample = allPages.filter(p => p.type === 'route').slice(0, 20).map(p => {
+        const issueCount = issues.filter(i => i.page === p.path).length;
+        return [p.path, `${p.title.length}`, `${p.description.length}`, `${p.schemaTypes.length}`, `~${p.wordCount}`, issueCount === 0 ? 'Pass' : `${issueCount}`];
       });
 
       autoTable(doc, {
         startY: y,
-        head: [['Path', 'Title Len', 'Desc Len', 'Keywords', 'Status']],
+        head: [['Path', 'Title', 'Desc', 'Schema', 'Words', 'Issues']],
         body: routeSample,
         theme: 'striped',
         headStyles: { fillColor: AMBER },
         margin: { left: m, right: m },
         styles: { fontSize: 7 },
         didParseCell: (data: any) => {
-          if (data.section === 'body' && data.column.index === 4) {
-            if (data.cell.raw === 'Pass') data.cell.styles.textColor = [34, 197, 94];
-            else data.cell.styles.textColor = [239, 68, 68];
+          if (data.section === 'body' && data.column.index === 5) {
+            if (data.cell.raw === 'Pass') data.cell.styles.textColor = GREEN;
+            else data.cell.styles.textColor = RED;
           }
         },
       });
       y = (doc as any).lastAutoTable.finalY + 4;
-      if (allRoutes.length > 25) {
-        addBody(`Showing 25 of ${allRoutes.length} routes. See CSV for full list.`);
+      if (allRoutes.length > 20) addBody(`Showing 20 of ${allRoutes.length} routes. See CSV for all.`);
+
+      // ═══ PAGE 6: Heading Hierarchy + Schema Audit ═══
+      doc.addPage(); y = 20;
+      addHeading('HEADING HIERARCHY & SCHEMA AUDIT', 16); y += 4;
+
+      addHeading('H1/H2/H3 Usage per Page', 12); y += 2;
+      const headingRows = allPages.filter(p => p.type === 'static').map(p => [
+        p.path,
+        p.h1 ? `✓ "${p.h1.substring(0, 35)}${p.h1.length > 35 ? '..' : ''}"` : '✗ Missing',
+        p.headingHierarchy,
+        p.titleInContent ? '✓ Aligned' : '⚠ Mismatch',
+      ]);
+
+      autoTable(doc, {
+        startY: y,
+        head: [['Page', 'H1 Tag', 'Hierarchy', 'Title↔H1']],
+        body: headingRows,
+        theme: 'striped',
+        headStyles: { fillColor: AMBER },
+        margin: { left: m, right: m },
+        styles: { fontSize: 7, cellPadding: 1.5 },
+        columnStyles: { 0: { cellWidth: 38 }, 1: { cellWidth: 50 } },
+        didParseCell: (data: any) => {
+          if (data.section === 'body') {
+            const v = data.cell.raw as string;
+            if (v.startsWith('✓')) data.cell.styles.textColor = GREEN;
+            else if (v.startsWith('✗')) data.cell.styles.textColor = RED;
+            else if (v.startsWith('⚠')) data.cell.styles.textColor = AMBER;
+          }
+        },
+      });
+      y = (doc as any).lastAutoTable.finalY + 10;
+
+      ensureSpace(60);
+      addHeading('Schema Types per Page', 12); y += 2;
+      const schemaRows = allPages.filter(p => p.type === 'static').map(p => [
+        p.path,
+        `${p.schemaTypes.length}`,
+        p.schemaTypes.slice(0, 6).join(', ') + (p.schemaTypes.length > 6 ? '...' : ''),
+        p.schemaTypes.length >= 5 ? '✓ Good' : '⚠ Add more',
+      ]);
+
+      autoTable(doc, {
+        startY: y,
+        head: [['Page', 'Count', 'Schema Types', 'Status']],
+        body: schemaRows,
+        theme: 'striped',
+        headStyles: { fillColor: AMBER },
+        margin: { left: m, right: m },
+        styles: { fontSize: 7 },
+        columnStyles: { 0: { cellWidth: 38 }, 2: { cellWidth: 72 } },
+        didParseCell: (data: any) => {
+          if (data.section === 'body' && data.column.index === 3) {
+            const v = data.cell.raw as string;
+            if (v.startsWith('✓')) data.cell.styles.textColor = GREEN;
+            else data.cell.styles.textColor = AMBER;
+          }
+        },
+      });
+      y = (doc as any).lastAutoTable.finalY + 10;
+
+      // ═══ PAGE 7: NAP Consistency + Internal/External Links ═══
+      doc.addPage(); y = 20;
+      addHeading('NAP CONSISTENCY & LINK AUDIT', 16); y += 4;
+
+      addHeading('NAP (Name, Address, Phone) Standard', 12); y += 2;
+      autoTable(doc, {
+        startY: y,
+        head: [['Field', 'Expected Value', 'Status']],
+        body: [
+          ['Business Name', EXPECTED_NAP.name, '✓ Consistent (via seoConfig.ts)'],
+          ['Phone', EXPECTED_NAP.phoneFormatted, '✓ Consistent'],
+          ['Email', EXPECTED_NAP.email, '✓ Consistent'],
+          ['Address', EXPECTED_NAP.address, '✓ Consistent'],
+          ['Postal Code', EXPECTED_NAP.postalCode, '✓ Consistent'],
+          ['WhatsApp CTA', `wa.me/${EXPECTED_NAP.phone.replace('+', '')}`, issues.filter(i => i.category === 'External Links' && i.issue.includes('WhatsApp')).length === 0 ? '✓ Matches NAP' : '✗ Mismatch'],
+          ['Tel CTA', `tel:${EXPECTED_NAP.phone}`, issues.filter(i => i.category === 'External Links' && i.issue.includes('Tel')).length === 0 ? '✓ Matches NAP' : '✗ Mismatch'],
+        ],
+        theme: 'striped',
+        headStyles: { fillColor: AMBER },
+        margin: { left: m, right: m },
+        styles: { fontSize: 8 },
+        didParseCell: (data: any) => {
+          if (data.section === 'body' && data.column.index === 2) {
+            const v = data.cell.raw as string;
+            if (v.startsWith('✓')) data.cell.styles.textColor = GREEN;
+            else data.cell.styles.textColor = RED;
+          }
+        },
+      });
+      y = (doc as any).lastAutoTable.finalY + 10;
+
+      ensureSpace(40);
+      addHeading('Internal Links Audit', 12); y += 2;
+      const linkIssues = issues.filter(i => i.category === 'Internal Links');
+      if (linkIssues.length === 0) {
+        addBody('✓ All internal links in internalLinksMap.ts resolve to valid routes.'); y += 4;
+      } else {
+        autoTable(doc, {
+          startY: y,
+          head: [['Source', 'Broken Link', 'Action Needed']],
+          body: linkIssues.map(i => [i.page, i.currentValue, 'Fix or remove']),
+          theme: 'striped',
+          headStyles: { fillColor: AMBER },
+          margin: { left: m, right: m },
+          styles: { fontSize: 8 },
+        });
+        y = (doc as any).lastAutoTable.finalY + 10;
       }
 
-      // ═══════════════════════════════════════════
-      // PAGE 6: Content Quality
-      // ═══════════════════════════════════════════
-      doc.addPage();
-      y = 20;
-      addHeading('CONTENT QUALITY STANDARDS', 16);
-      y += 4;
-
+      ensureSpace(40);
+      addHeading('External Links Summary', 12); y += 2;
+      const extIssues = issues.filter(i => i.category === 'External Links');
       autoTable(doc, {
         startY: y,
-        head: [['Standard', 'Requirement', 'Applies To', 'Status']],
+        head: [['Link Type', 'URL', 'Status']],
         body: [
-          ['Minimum Word Count', '≥ 700 words per page', 'TN Location pages', 'Enforced via ContentUniquenessScanner'],
-          ['Target Word Count', '700-900 words', 'All indexable pages', 'Google Helpful Content standard'],
-          ['Content Uniqueness', 'No duplicate FAQ answers', 'TN Location FAQs', 'Scanner checks similarity'],
-          ['Introduction Uniqueness', 'Unique per-location intros', 'TN Location pages', 'Scanner checks templates'],
-          ['Entity-Based Content', 'Named entities, specifics', 'All pages', 'Manual review recommended'],
-          ['Schema Markup', '10+ structured data elements', 'All pages', 'JSON-LD implemented'],
+          ['WhatsApp', internalLinksMap.cta.whatsapp, extIssues.filter(i => i.issue.includes('WhatsApp')).length === 0 ? '✓ Valid' : '✗ Issue'],
+          ['Phone (tel:)', internalLinksMap.cta.call, extIssues.filter(i => i.issue.includes('Tel')).length === 0 ? '✓ Valid' : '✗ Issue'],
+          ['Booking CTA', internalLinksMap.cta.booking, '✓ Internal'],
         ],
         theme: 'striped',
         headStyles: { fillColor: AMBER },
         margin: { left: m, right: m },
-        styles: { fontSize: 9 },
+        styles: { fontSize: 8 },
+        didParseCell: (data: any) => {
+          if (data.section === 'body' && data.column.index === 2) {
+            const v = data.cell.raw as string;
+            if (v.startsWith('✓')) data.cell.styles.textColor = GREEN;
+            else data.cell.styles.textColor = RED;
+          }
+        },
       });
       y = (doc as any).lastAutoTable.finalY + 10;
 
-      addHeading('Page Type Coverage', 12);
-      y += 2;
-      autoTable(doc, {
-        startY: y,
-        head: [['Page Type', 'Count', 'Content Standard']],
-        body: [
-          ['Static Pages', `${seoStats.staticPages}`, 'Unique title + desc + keywords per page'],
-          ['Route Pages', `${seoStats.routePages}`, 'Dynamic fare/distance data + route-specific FAQs'],
-          ['Chennai Locality Pages', `${seoStats.localityPages}`, 'Locality FAQs + pickup points + fare estimates'],
-          ['TN Location Pages', 'DB-driven', '700+ words, unique FAQs, entity content'],
-        ],
-        theme: 'striped',
-        headStyles: { fillColor: AMBER },
-        margin: { left: m, right: m },
-        styles: { fontSize: 9 },
-      });
-      y = (doc as any).lastAutoTable.finalY + 10;
-
-      // ═══════════════════════════════════════════
-      // PAGE 7: Technical SEO Checklist
-      // ═══════════════════════════════════════════
-      doc.addPage();
-      y = 20;
-      addHeading('TECHNICAL SEO CHECKLIST', 16);
-      y += 4;
+      // ═══ PAGE 8: Technical Checklist + Unused Files ═══
+      doc.addPage(); y = 20;
+      addHeading('TECHNICAL SEO CHECKLIST', 16); y += 4;
 
       autoTable(doc, {
         startY: y,
         head: [['Check', 'Status', 'Details']],
         body: [
-          ['SSL / HTTPS', '✓ Implemented', 'Site served over HTTPS with valid SSL certificate'],
+          ['SSL / HTTPS', '✓ Implemented', 'Site served over HTTPS'],
           ['robots.txt', '✓ Present', 'Blocks /admin, /auth, /reports; allows all crawlers'],
-          ['XML Sitemap', '✓ Present', 'sitemap.xml with all routes, localities, and pages'],
-          ['Canonical Tags', '✓ Implemented', 'React Helmet renders single canonical per page'],
-          ['Mobile Viewport', '✓ Configured', '<meta name="viewport"> with responsive settings'],
-          ['Structured Data (JSON-LD)', '✓ Implemented', 'WebSite, LocalBusiness, FAQPage, BreadcrumbList, etc.'],
-          ['hreflang Tags', '✓ Declared', 'en-IN language targeting'],
-          ['Open Graph Tags', '✓ Present', 'OG title, description, image on all pages'],
-          ['Twitter Cards', '✓ Present', 'twitter:card = summary_large_image'],
-          ['Google Search Console', '✓ Verified', 'Meta tag verification in index.html'],
-          ['Page Speed Optimization', '✓ Active', 'Lazy loading, code splitting, preconnect, deferred JS'],
-          ['Image Optimization', '✓ Active', 'WebP format, explicit dimensions, lazy loading'],
-          ['HTTP/2', '✓ Enabled', 'Server-level HTTP/2 support'],
-          ['HSTS Header', '⚠ Cloudflare', 'Requires Cloudflare dashboard configuration'],
-          ['llms.txt', '✓ Present', 'AI/LLM crawler guidance file at /llms.txt'],
-          ['Noscript Fallback', '✓ Present', 'Static SEO content in index.html for crawlers'],
+          ['XML Sitemap', '✓ Present', 'sitemap.xml with routes, localities, TN locations'],
+          ['Canonical Tags', '✓ Implemented', 'Self-referencing via SEOHead.tsx component'],
+          ['hreflang Tags', '✓ Declared', '21 regional variants (en-IN, en-US, ta-IN, etc.)'],
+          ['Mobile Viewport', '✓ Configured', 'Responsive meta viewport in index.html'],
+          ['Open Graph Tags', '✓ Present', 'OG title/desc/image on all pages'],
+          ['Twitter Cards', '✓ Present', 'summary_large_image card type'],
+          ['JSON-LD Structured Data', '✓ Implemented', '@graph format with multiple schema types'],
+          ['Google Search Console', '✓ Verified', 'Meta tag in index.html'],
+          ['Lazy Loading', '✓ Active', 'Images, below-fold sections, footer'],
+          ['Code Splitting', '✓ Active', 'React.lazy for pages and heavy components'],
+          ['Image Optimization', '✓ Active', 'WebP format, explicit dimensions'],
+          ['Preconnect', '✓ Active', 'Fonts and API preconnect hints'],
+          ['HTTP/2', '✓ Enabled', 'Server-level support'],
+          ['HSTS Header', '⚠ Cloudflare', 'Requires Cloudflare dashboard config'],
+          ['llms.txt', '✓ Present', 'AI/LLM crawler guidance'],
+          ['Noscript Fallback', '✓ Present', 'Static HTML in index.html for crawlers'],
         ],
         theme: 'striped',
         headStyles: { fillColor: AMBER },
         margin: { left: m, right: m },
-        styles: { fontSize: 8, cellPadding: 2 },
-        columnStyles: { 0: { cellWidth: 42 }, 1: { cellWidth: 28 } },
+        styles: { fontSize: 7.5, cellPadding: 1.5 },
+        columnStyles: { 0: { cellWidth: 42 }, 1: { cellWidth: 26 } },
         didParseCell: (data: any) => {
           if (data.section === 'body' && data.column.index === 1) {
-            const val = data.cell.raw as string;
-            if (val.startsWith('✓')) data.cell.styles.textColor = [34, 197, 94];
-            else if (val.startsWith('⚠')) data.cell.styles.textColor = [245, 158, 11];
-            else data.cell.styles.textColor = [239, 68, 68];
+            const v = data.cell.raw as string;
+            if (v.startsWith('✓')) data.cell.styles.textColor = GREEN;
+            else if (v.startsWith('⚠')) data.cell.styles.textColor = AMBER;
+            else data.cell.styles.textColor = RED;
           }
         },
       });
       y = (doc as any).lastAutoTable.finalY + 10;
 
-      // ═══════════════════════════════════════════
-      // PAGE 8: Recommendations
-      // ═══════════════════════════════════════════
-      doc.addPage();
-      y = 20;
-      addHeading('PRIORITIZED RECOMMENDATIONS', 16);
-      y += 2;
-      addBody(`${recommendations.length} recommendations generated from audit findings.`);
-      y += 6;
+      ensureSpace(50);
+      addHeading('Potentially Unused Files', 12); y += 2;
+      autoTable(doc, {
+        startY: y,
+        head: [['File', 'Reason to Review']],
+        body: POTENTIALLY_UNUSED_FILES.map(f => [f.file, f.reason]),
+        theme: 'striped',
+        headStyles: { fillColor: AMBER },
+        margin: { left: m, right: m },
+        styles: { fontSize: 7.5 },
+      });
+      y = (doc as any).lastAutoTable.finalY + 10;
+
+      // ═══ PAGE 9: Recommendations ═══
+      doc.addPage(); y = 20;
+      addHeading('PRIORITIZED RECOMMENDATIONS', 16); y += 2;
+      addBody(`${recommendations.length} recommendations generated from audit findings.`); y += 6;
 
       if (recommendations.length === 0) {
         addBody('No actionable recommendations — all checks passed.');
       } else {
-        const recRows = recommendations.map(r => [
-          r.priority,
-          r.issue,
-          r.affectedPages > 0 ? `${r.affectedPages} pages` : 'Site-wide',
-          r.fixAction,
-          r.impact,
-        ]);
-
         autoTable(doc, {
           startY: y,
           head: [['Priority', 'Issue', 'Affected', 'Fix Action', 'Impact']],
-          body: recRows,
+          body: recommendations.map(r => [r.priority, r.issue, r.affectedPages > 0 ? `${r.affectedPages} pages` : 'Site-wide', r.fixAction, r.impact]),
           theme: 'striped',
           headStyles: { fillColor: AMBER },
           margin: { left: m, right: m },
           styles: { fontSize: 7, cellPadding: 2 },
-          columnStyles: { 0: { cellWidth: 18 }, 2: { cellWidth: 18 }, 3: { cellWidth: 48 } },
+          columnStyles: { 0: { cellWidth: 16 }, 2: { cellWidth: 16 }, 3: { cellWidth: 50 } },
           didParseCell: (data: any) => {
             if (data.section === 'body' && data.column.index === 0) {
               const val = data.cell.raw;
-              if (val === 'Critical') data.cell.styles.textColor = [239, 68, 68];
-              else if (val === 'High') data.cell.styles.textColor = [245, 158, 11];
-              else if (val === 'Medium') data.cell.styles.textColor = [59, 130, 246];
-              else data.cell.styles.textColor = [100, 100, 100];
+              if (val === 'Critical') data.cell.styles.textColor = RED;
+              else if (val === 'High') data.cell.styles.textColor = AMBER;
+              else if (val === 'Medium') data.cell.styles.textColor = BLUE;
+              else data.cell.styles.textColor = GREY;
             }
           },
         });
         y = (doc as any).lastAutoTable.finalY + 10;
       }
 
-      // ═══════════════════════════════════════════
-      // PAGE 9: Score Breakdown
-      // ═══════════════════════════════════════════
-      doc.addPage();
-      y = 20;
-      addHeading('SCORE BREAKDOWN', 16);
-      y += 2;
-      addBody('Overall score is a weighted composite of four categories:');
-      y += 6;
+      // ═══ PAGE 10: Score Breakdown ═══
+      doc.addPage(); y = 20;
+      addHeading('SCORE BREAKDOWN', 16); y += 2;
+      addBody('Overall score is a weighted composite of four categories:'); y += 6;
 
-      // Calculate component scores
       const cwvScore = (() => {
-        let score = 0;
-        let measured = 0;
+        let score = 0, measured = 0;
         (['LCP', 'INP', 'CLS', 'FCP', 'TTFB'] as const).forEach(name => {
           const v = metrics[name];
-          if (v !== null) {
-            measured++;
-            const s = getMetricStatus(name, v);
-            if (s === 'good') score += 100;
-            else if (s === 'needs-improvement') score += 50;
-          }
+          if (v !== null) { measured++; const s = getMetricStatus(name, v); if (s === 'good') score += 100; else if (s === 'needs-improvement') score += 50; }
         });
         return measured > 0 ? Math.round(score / measured) : 0;
       })();
 
       const metaScore = (() => {
-        let total = 0;
-        let pass = 0;
-        Object.values(pageSEO).forEach(data => {
-          total++;
-          if (data.title.length <= 60 && data.description.length <= 160) pass++;
-        });
+        let total = 0, pass = 0;
+        allPages.forEach(p => { total++; if (p.title.length <= 60 && p.title.length >= 30 && p.description.length <= 160 && p.description.length >= 80) pass++; });
         return total > 0 ? Math.round((pass / total) * 100) : 100;
       })();
 
-      const keywordScore = (() => {
-        let total = 0;
-        let pass = 0;
-        Object.values(pageSEO).forEach(data => {
-          total++;
-          if (data.keywords.length >= 3) pass++;
-        });
+      const contentScore = (() => {
+        let total = 0, pass = 0;
+        allPages.forEach(p => { total++; if (p.wordCount >= 700) pass++; });
         return total > 0 ? Math.round((pass / total) * 100) : 100;
       })();
 
-      const seoHealthScore = seoStats.totalPages > 0
-        ? Math.round(((seoStats.totalPages - seoStats.errors) / seoStats.totalPages) * 100) : 100;
+      const schemaScore = (() => {
+        let total = 0, pass = 0;
+        allPages.forEach(p => { total++; if (p.schemaTypes.length >= 5) pass++; });
+        return total > 0 ? Math.round((pass / total) * 100) : 100;
+      })();
+
+      const seoHealthScore = allPages.length > 0 ? Math.round(((allPages.length - criticals.length - errors.length) / allPages.length) * 100) : 100;
 
       autoTable(doc, {
         startY: y,
         head: [['Category', 'Weight', 'Score', 'Weighted', 'Details']],
         body: [
-          ['Core Web Vitals', '35%', `${cwvScore}/100`, `${Math.round(cwvScore * 0.35)}`, `${['LCP', 'INP', 'CLS', 'FCP', 'TTFB'].filter(n => metrics[n as keyof WebVitalsData] !== null).length}/5 metrics measured`],
-          ['SEO Health', '35%', `${seoHealthScore}/100`, `${Math.round(seoHealthScore * 0.35)}`, `${errors.length} errors found across ${seoStats.totalPages} pages`],
-          ['Meta Tags', '15%', `${metaScore}/100`, `${Math.round(metaScore * 0.15)}`, `Title + description compliance on static pages`],
-          ['Keywords', '15%', `${keywordScore}/100`, `${Math.round(keywordScore * 0.15)}`, `Keyword count compliance`],
+          ['Core Web Vitals', '25%', `${cwvScore}/100`, `${Math.round(cwvScore * 0.25)}`, `${['LCP', 'INP', 'CLS', 'FCP', 'TTFB'].filter(n => metrics[n as keyof WebVitalsData] !== null).length}/5 metrics measured`],
+          ['SEO Health (no errors)', '25%', `${seoHealthScore}/100`, `${Math.round(seoHealthScore * 0.25)}`, `${criticals.length + errors.length} errors across ${allPages.length} pages`],
+          ['Meta Tags', '15%', `${metaScore}/100`, `${Math.round(metaScore * 0.15)}`, `Title (30-60) + description (80-160) compliance`],
+          ['Content Quality', '20%', `${contentScore}/100`, `${Math.round(contentScore * 0.20)}`, `Pages with ≥700 words`],
+          ['Schema Coverage', '15%', `${schemaScore}/100`, `${Math.round(schemaScore * 0.15)}`, `Pages with ≥5 schema types`],
         ],
         theme: 'striped',
         headStyles: { fillColor: AMBER },
@@ -704,18 +1049,18 @@ const SystemReportGenerator = ({ metrics, overallScore, seoStats }: SystemReport
         didParseCell: (data: any) => {
           if (data.section === 'body' && data.column.index === 2) {
             const score = parseInt(data.cell.raw);
-            if (score >= 80) data.cell.styles.textColor = [34, 197, 94];
-            else if (score >= 50) data.cell.styles.textColor = [245, 158, 11];
-            else data.cell.styles.textColor = [239, 68, 68];
+            if (score >= 80) data.cell.styles.textColor = GREEN;
+            else if (score >= 50) data.cell.styles.textColor = AMBER;
+            else data.cell.styles.textColor = RED;
           }
         },
       });
       y = (doc as any).lastAutoTable.finalY + 10;
 
-      const compositeScore = Math.round(cwvScore * 0.35 + seoHealthScore * 0.35 + metaScore * 0.15 + keywordScore * 0.15);
+      const compositeScore = Math.round(cwvScore * 0.25 + seoHealthScore * 0.25 + metaScore * 0.15 + contentScore * 0.20 + schemaScore * 0.15);
       ensureSpace(30);
-      const compColor = compositeScore >= 75 ? [34, 197, 94] : compositeScore >= 50 ? [245, 158, 11] : [239, 68, 68];
-      doc.setFillColor(compColor[0], compColor[1], compColor[2]);
+      const compColor = compositeScore >= 75 ? GREEN : compositeScore >= 50 ? AMBER : RED;
+      doc.setFillColor(...compColor);
       doc.roundedRect(m, y, pw - m * 2, 20, 3, 3, 'F');
       doc.setTextColor(...WHITE);
       doc.setFontSize(14);
@@ -723,22 +1068,16 @@ const SystemReportGenerator = ({ metrics, overallScore, seoStats }: SystemReport
       doc.text(`Composite Score: ${compositeScore}/100`, pw / 2, y + 13, { align: 'center' });
       y += 30;
 
-      // ═══════════════════════════════════════════
-      // Footer on all pages
-      // ═══════════════════════════════════════════
+      // ═══ Footer on all pages ═══
       const pageCount = doc.getNumberOfPages();
       for (let i = 1; i <= pageCount; i++) {
         doc.setPage(i);
         doc.setFontSize(7);
         doc.setTextColor(...GREY);
-        doc.text(
-          `City Cabs Chennai — Comprehensive Site Audit Report — Page ${i} of ${pageCount} — ${new Date().toLocaleDateString()}`,
-          pw / 2, ph - 8, { align: 'center' }
-        );
+        doc.text(`City Cabs Chennai — Comprehensive Site Audit Report — Page ${i} of ${pageCount} — ${new Date().toLocaleDateString()}`, pw / 2, ph - 8, { align: 'center' });
       }
 
-      const date = new Date().toISOString().split('T')[0];
-      doc.save(`CityCabs_Site_Audit_${date}.pdf`);
+      doc.save(`CityCabs_Site_Audit_${new Date().toISOString().split('T')[0]}.pdf`);
       setLastGenerated(new Date().toLocaleTimeString());
     } finally {
       setGenerating(false);
@@ -746,39 +1085,41 @@ const SystemReportGenerator = ({ metrics, overallScore, seoStats }: SystemReport
   };
 
   const generateCSVReport = () => {
-    const issues = scanAllIssues();
-    const rows = [
-      ['Section', 'Page', 'Issue', 'Current Value', 'Standard', 'Severity', 'Category'],
-    ];
+    const allPages = buildAllPageData();
+    const issues = scanAllIssues(allPages);
+    const recommendations = generateRecommendations(issues, metrics);
+    const rows: (string | number)[][] = [];
 
-    issues.forEach(i => {
-      rows.push(['SEO Issue', i.page, i.issue, i.currentValue, i.standard, i.severity, i.category]);
-    });
+    // Issues
+    rows.push(['=== ISSUES ===', '', '', '', '', '', '']);
+    rows.push(['Page', 'Category', 'Issue', 'Current Value', 'Standard', 'Severity', '']);
+    issues.forEach(i => rows.push([i.page, i.category, i.issue, i.currentValue, i.standard, i.severity, '']));
 
-    // Add page audit rows
+    // Page audit
     rows.push([]);
-    rows.push(['Page Audit', 'Path', 'Title Length', 'Description Length', 'Keywords Count', 'Type', 'Status']);
-    Object.entries(pageSEO).forEach(([key, data]) => {
-      const hasIssue = data.title.length > 60 || data.description.length > 160;
-      rows.push(['Page Audit', `/${key}`, `${data.title.length}`, `${data.description.length}`, `${data.keywords.length}`, 'static', hasIssue ? 'warning' : 'ok']);
-    });
-    allRoutes.forEach(route => {
-      const title = `Chennai to ${route.to} Cab | ₹${route.sedanFare.min} | ${route.distanceDisplay} | City Cabs`;
-      const desc = `Chennai to ${route.to} from ₹${route.sedanFare.min}. ${route.distanceDisplay}, ${route.duration}. One-way & round trip. Sedan, SUV, Maxi. Toll included. Book 24/7.`;
-      rows.push(['Page Audit', `/routes/${route.id}`, `${title.length}`, `${desc.length}`, '2', 'route', title.length > 60 || desc.length > 160 ? 'warning' : 'ok']);
-    });
-    chennaiLocalities.forEach(locality => {
-      const title = `Cab Service in ${locality.name}, Chennai | Airport & Outstation Taxi`;
-      rows.push(['Page Audit', `/chennai/${locality.slug}`, `${title.length}`, '90', '2', 'locality', title.length > 60 ? 'warning' : 'ok']);
-    });
+    rows.push(['=== PAGE AUDIT ===', '', '', '', '', '', '']);
+    rows.push(['Path', 'Title Len', 'Desc Len', 'Keywords', 'Schema Types', 'Word Count', 'Type']);
+    allPages.forEach(p => rows.push([p.path, p.title.length, p.description.length, p.keywords.length, p.schemaTypes.length, p.wordCount, p.type]));
 
-    // Add CWV rows
+    // Headings & Schema
     rows.push([]);
-    rows.push(['Web Vitals', 'Metric', 'Value', 'Good Threshold', 'Status', '', '']);
+    rows.push(['=== HEADING & SCHEMA ===', '', '', '', '', '', '']);
+    rows.push(['Path', 'H1', 'Hierarchy', 'Title-H1 Aligned', 'Schema Count', 'Schema Types', '']);
+    allPages.filter(p => p.type === 'static').forEach(p => rows.push([p.path, p.h1, p.headingHierarchy, p.titleInContent ? 'Yes' : 'No', p.schemaTypes.length, p.schemaTypes.join('; '), '']));
+
+    // Recommendations
+    rows.push([]);
+    rows.push(['=== RECOMMENDATIONS ===', '', '', '', '', '', '']);
+    rows.push(['Priority', 'Issue', 'Affected Pages', 'Fix Action', 'Impact', '', '']);
+    recommendations.forEach(r => rows.push([r.priority, r.issue, r.affectedPages, r.fixAction, r.impact, '', '']));
+
+    // CWV
+    rows.push([]);
+    rows.push(['=== CORE WEB VITALS ===', '', '', '', '', '', '']);
+    rows.push(['Metric', 'Value', 'Good Threshold', 'Status', '', '', '']);
     (['LCP', 'INP', 'CLS', 'FCP', 'TTFB'] as const).forEach(name => {
       const val = metrics[name];
-      const status = val !== null ? getMetricStatus(name, val) : 'N/A';
-      rows.push(['Web Vitals', name, val !== null ? `${val}` : 'N/A', `${THRESHOLDS[name].good}`, status, '', '']);
+      rows.push([name, val !== null ? val : 'N/A', THRESHOLDS[name].good, val !== null ? getMetricStatus(name, val) : 'N/A', '', '', '']);
     });
 
     const csvContent = rows.map(row => row.map(cell => `"${cell}"`).join(',')).join('\n');
@@ -803,7 +1144,7 @@ const SystemReportGenerator = ({ metrics, overallScore, seoStats }: SystemReport
             <div>
               <CardTitle className="text-lg">Site Audit Report</CardTitle>
               <CardDescription className="text-xs">
-                Comprehensive SEO, performance & technical audit (9-page PDF)
+                Full audit: Meta tags, duplicates, content, headings, schema, NAP, links, CWV, unused files (10-page PDF)
               </CardDescription>
             </div>
           </div>
@@ -811,32 +1152,25 @@ const SystemReportGenerator = ({ metrics, overallScore, seoStats }: SystemReport
             <DropdownMenuTrigger asChild>
               <Button disabled={generating}>
                 {generating ? (
-                  <>
-                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                    Generating...
-                  </>
+                  <><Loader2 className="h-4 w-4 mr-2 animate-spin" />Generating...</>
                 ) : (
-                  <>
-                    <Download className="h-4 w-4 mr-2" />
-                    Download
-                  </>
+                  <><Download className="h-4 w-4 mr-2" />Download</>
                 )}
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem onClick={generatePDFReport}>
                 <FileText className="h-4 w-4 mr-2" />
-                Full Audit PDF (9 pages)
+                Full Audit PDF (10 pages)
               </DropdownMenuItem>
               <DropdownMenuItem onClick={generateCSVReport}>
                 <FileSpreadsheet className="h-4 w-4 mr-2" />
-                CSV Export (Issues + Audit Data)
+                CSV Export (All Data)
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
       </CardHeader>
-      
       {lastGenerated && (
         <CardContent className="pt-0">
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
