@@ -42,19 +42,12 @@ All colors MUST be HSL.
     --radius: 0.5rem;
 
     --sidebar-background: 0 0% 98%;
-
     --sidebar-foreground: 240 5.3% 26.1%;
-
     --sidebar-primary: 240 5.9% 10%;
-
     --sidebar-primary-foreground: 0 0% 98%;
-
     --sidebar-accent: 240 4.8% 95.9%;
-
     --sidebar-accent-foreground: 240 5.9% 10%;
-
     --sidebar-border: 220 13% 91%;
-
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
@@ -141,48 +134,7 @@ html {
     animation: shimmer 1.5s infinite;
   }
 
-  /* Brand gradient border animation */
-  @keyframes gradient-flow {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
-
-  .card-gradient-border {
-    position: relative;
-  }
-
-  .card-gradient-border::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(
-      135deg,
-      hsl(var(--primary) / 0.3),
-      hsl(var(--secondary) / 0.2),
-      hsl(var(--primary) / 0.3)
-    );
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-  }
-
-  .card-gradient-border:hover::before {
-    background: linear-gradient(
-      135deg,
-      hsl(var(--primary) / 0.5),
-      hsl(var(--secondary) / 0.4),
-      hsl(var(--primary) / 0.5)
-    );
-    background-size: 200% 200%;
-    animation: gradient-flow 3s ease infinite;
-  }
-
-  /* Brand gradient border animation */
+  /* Brand gradient border - static (GPU-friendly, no continuous animation) */
   .brand-border-card {
     position: relative;
     border: 2px solid transparent;
@@ -195,7 +147,7 @@ html {
     box-shadow: 0 4px 20px -5px hsl(221 83% 53% / 0.3);
   }
 
-  /* Content block card - equal height and visible border */
+  /* Content block card */
   .content-block-card {
     position: relative;
     border: 1.5px solid hsl(221 83% 53% / 0.3);
@@ -233,7 +185,7 @@ html {
     background: linear-gradient(135deg, hsl(221 83% 53% / 0.02), hsl(0 84% 60% / 0.02));
   }
 
-  /* Contact page input borders with brand colors */
+  /* Contact page input borders */
   .contact-input-border {
     border: 1.5px solid hsl(221 83% 53% / 0.3);
     transition: all 0.2s ease;
@@ -249,29 +201,23 @@ html {
     box-shadow: 0 0 0 2px hsl(221 83% 53% / 0.1);
   }
 
-  /* MOBILE OPTIMIZATION - Phase 6 */
-  
-  /* Mobile-first compact containers */
+  /* MOBILE OPTIMIZATION */
   .container-compact {
     @apply px-2 sm:px-4 lg:px-6;
   }
 
-  /* Compact card padding for mobile */
   .card-compact {
     @apply p-3 sm:p-4 lg:p-6;
   }
 
-  /* Full-width mobile layouts */
   .mobile-full-width {
     @apply -mx-2 px-2 sm:mx-0 sm:px-0;
   }
 
-  /* Tighter line heights for mobile */
   .text-tight {
     @apply leading-snug sm:leading-normal;
   }
 
-  /* Compact spacing utilities */
   .gap-compact {
     @apply gap-2 sm:gap-4 lg:gap-6;
   }
@@ -284,19 +230,6 @@ html {
     @apply mb-3 sm:mb-4 lg:mb-6;
   }
 
-  /* Service page unique layout variations */
-  .service-layout-1 {
-    @apply grid-cols-1 md:grid-cols-2;
-  }
-
-  .service-layout-2 {
-    @apply grid-cols-1 lg:grid-cols-3;
-  }
-
-  .service-layout-3 {
-    @apply flex flex-col lg:flex-row;
-  }
-
   /* Content uniqueness - alternating styles */
   .content-section-alt:nth-child(odd) {
     @apply bg-background;
@@ -306,27 +239,9 @@ html {
     @apply bg-muted/30;
   }
 
-  /* Keyword density helper - visual indicator for admin */
+  /* Keyword density helper */
   .keyword-highlight {
     @apply bg-primary/10 px-1 rounded;
-  }
-
-  /* SEO content block with unique styling */
-  .seo-content-block {
-    @apply prose prose-sm dark:prose-invert max-w-none;
-    @apply leading-relaxed text-foreground/90;
-  }
-
-  .seo-content-block h2 {
-    @apply text-xl sm:text-2xl font-bold text-foreground mb-4;
-  }
-
-  .seo-content-block h3 {
-    @apply text-lg sm:text-xl font-semibold text-foreground mb-3;
-  }
-
-  .seo-content-block p {
-    @apply mb-4 text-sm sm:text-base;
   }
 
   /* Entity-based content styling */
@@ -334,40 +249,16 @@ html {
     @apply font-medium text-foreground;
   }
 
-  /* AI/AEO/GEO optimized answer blocks */
-  .aeo-answer {
-    @apply p-4 rounded-lg bg-muted/50 border-l-4 border-primary;
-  }
-
-  .aeo-answer p:first-child {
-    @apply font-medium text-foreground;
-  }
-
-  /* Running border animation for important notes */
-  @keyframes border-run {
-    0% { background-position: 0% 50%; }
-    100% { background-position: 200% 50%; }
-  }
-
+  /* Static gradient border for important notes (GPU-composited) */
   .running-border {
     position: relative;
     border-radius: 0.5rem;
-    background: linear-gradient(
-      90deg,
-      hsl(var(--primary)),
-      hsl(var(--secondary)),
-      hsl(var(--primary)),
-      hsl(var(--secondary)),
-      hsl(var(--primary))
-    );
-    background-size: 200% 100%;
-    animation: border-run 3s linear infinite;
-    padding: 2px;
+    border: 2px solid transparent;
+    background: linear-gradient(hsl(var(--background)), hsl(var(--background))) padding-box,
+                linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)), hsl(var(--primary))) border-box;
   }
 
   .running-border-inner {
-    background: hsl(var(--background));
-    border-radius: calc(0.5rem - 2px);
     padding: 0.75rem 1rem;
   }
 
@@ -379,7 +270,7 @@ html {
     transition: border-color 0.2s ease;
   }
 
-  /* Flickering animation for new booking popup */
+  /* Flickering animation for new booking popup (admin only) */
   @keyframes flicker {
     0%, 100% { opacity: 1; transform: scale(1); }
     25% { opacity: 0.85; transform: scale(1.02); }
@@ -391,7 +282,7 @@ html {
     animation: flicker 0.8s ease-in-out infinite;
   }
 
-  /* CSS-only scroll-triggered animations (replaces framer-motion) */
+  /* CSS-only scroll-triggered animations */
   @keyframes fade-in-up {
     from { opacity: 0; transform: translateY(40px); }
     to { opacity: 1; transform: translateY(0); }

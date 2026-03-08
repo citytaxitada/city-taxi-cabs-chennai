@@ -188,11 +188,12 @@ const FloatingButtons = () => {
         <button
           onClick={toggleLanguageDropdown}
           className="group"
-          aria-label="Translate page"
+          aria-label="Translate this page to another language"
           aria-expanded={showLanguageDropdown}
+          aria-haspopup="listbox"
         >
           <div 
-            className="w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-all"
+            className="w-14 h-14 min-w-[48px] min-h-[48px] rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-all"
             style={{ background: 'linear-gradient(135deg, #4285F4, #EA4335)', padding: '2px' }}
           >
             <div className="w-full h-full rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center">
