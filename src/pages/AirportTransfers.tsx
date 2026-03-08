@@ -165,6 +165,39 @@ const AirportTransfers = () => {
         }
       },
       {
+        "@type": "LocalBusiness",
+        "@id": "https://cabschennai.in/airport-transfers#localbusiness",
+        "name": "City Cabs Chennai",
+        "image": "https://cabschennai.in/city-cabs-logo-new.webp",
+        "telephone": "+918428297982",
+        "email": "booking@cabschennai.in",
+        "url": "https://cabschennai.in",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
+          "addressLocality": "Chennai",
+          "addressRegion": "Tamil Nadu",
+          "postalCode": "600101",
+          "addressCountry": "IN"
+        },
+        "priceRange": "₹₹",
+        "sameAs": [
+          "https://www.facebook.com/www.citytaxi.co.in/",
+          "https://x.com/AirportTaxi_Cab",
+          "https://www.instagram.com/city_taxi_chennai/",
+          "https://www.linkedin.com/in/city-taxi-461053227/",
+          "https://www.youtube.com/@taxitrends"
+        ],
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "bestRating": "5",
+          "worstRating": "1",
+          "ratingCount": "2450",
+          "reviewCount": "1850"
+        }
+      },
+      {
         "@type": "WebPage",
         "@id": "https://cabschennai.in/airport-transfers#webpage",
         "url": "https://cabschennai.in/airport-transfers",
