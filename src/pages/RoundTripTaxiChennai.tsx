@@ -55,19 +55,21 @@ const RoundTripTaxiChennai = () => {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Service",
-        "@id": `${pageUrl}#service`,
-        "name": "Round Trip Taxi Service Chennai",
-        "serviceType": "Round Trip Cab Service",
-        "provider": { "@id": "https://cabschennai.in/#organization" },
-        "description": "Multi-day round trip cab service from Chennai. Flexible itinerary, 250 km/day packages.",
-        "offers": {
-          "@type": "AggregateOffer",
-          "lowPrice": "13",
-          "highPrice": "20",
-          "priceCurrency": "INR",
-          "unitText": "per kilometer"
+        "@type": "LocalBusiness",
+        "@id": `${pageUrl}#localbusiness`,
+        "name": "City Cabs Chennai",
+        "image": "https://cabschennai.in/city-cabs-logo-new.webp",
+        "telephone": "+918428297982",
+        "url": "https://cabschennai.in",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
+          "addressLocality": "Chennai",
+          "addressRegion": "Tamil Nadu",
+          "postalCode": "600101",
+          "addressCountry": "IN"
         },
+        "priceRange": "₹₹",
         "aggregateRating": {
           "@type": "AggregateRating",
           "ratingValue": "4.8",
@@ -75,6 +77,21 @@ const RoundTripTaxiChennai = () => {
           "worstRating": "1",
           "ratingCount": "2450",
           "reviewCount": "1850"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": `${pageUrl}#service`,
+        "name": "Round Trip Taxi Service Chennai",
+        "serviceType": "Round Trip Cab Service",
+        "provider": { "@id": `${pageUrl}#localbusiness` },
+        "description": "Multi-day round trip cab service from Chennai. Flexible itinerary, 250 km/day packages.",
+        "offers": {
+          "@type": "AggregateOffer",
+          "lowPrice": "13",
+          "highPrice": "20",
+          "priceCurrency": "INR",
+          "unitText": "per kilometer"
         }
       },
       {

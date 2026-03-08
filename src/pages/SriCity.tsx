@@ -54,12 +54,21 @@ const SriCity = () => {
         }
       },
       {
-        "@type": "TaxiService",
-        "@id": "https://cabschennai.in/sri-city#taxiservice",
-        "name": "Chennai to Sri City Cab Service",
-        "description": "Reliable cab service from Chennai Airport to Sri City, Tada, Krea University. Affordable one-way and round trip taxi service.",
-        "provider": { "@id": "https://cabschennai.in/sri-city#organization" },
-        "areaServed": ["Chennai", "Sri City", "Tada", "Andhra Pradesh"],
+        "@type": "LocalBusiness",
+        "@id": "https://cabschennai.in/sri-city#localbusiness",
+        "name": "City Cabs Chennai",
+        "image": "https://cabschennai.in/city-cabs-logo-new.webp",
+        "telephone": "+918428297982",
+        "url": "https://cabschennai.in",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
+          "addressLocality": "Chennai",
+          "addressRegion": "Tamil Nadu",
+          "postalCode": "600101",
+          "addressCountry": "IN"
+        },
+        "priceRange": "₹₹",
         "aggregateRating": {
           "@type": "AggregateRating",
           "ratingValue": "4.8",
@@ -68,6 +77,14 @@ const SriCity = () => {
           "ratingCount": "2450",
           "reviewCount": "1850"
         }
+      },
+      {
+        "@type": "TaxiService",
+        "@id": "https://cabschennai.in/sri-city#taxiservice",
+        "name": "Chennai to Sri City Cab Service",
+        "description": "Reliable cab service from Chennai Airport to Sri City, Tada, Krea University. Affordable one-way and round trip taxi service.",
+        "provider": { "@id": "https://cabschennai.in/sri-city#localbusiness" },
+        "areaServed": ["Chennai", "Sri City", "Tada", "Andhra Pradesh"]
       },
       {
         "@type": "Place",
