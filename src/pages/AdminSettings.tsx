@@ -1,7 +1,13 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowLeft, Settings, FileText, Download, Send, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
+import { ArrowLeft, Settings, FileText, Download, Send, Loader2, CheckCircle2, AlertCircle, RefreshCw } from 'lucide-react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { useNavigate } from 'react-router-dom';
 import PricingRulesManager from '@/components/admin/pricing/PricingRulesManager';
 import SeasonalPricingManager from '@/components/admin/pricing/SeasonalPricingManager';
@@ -33,6 +39,8 @@ export default function AdminSettings() {
   const [googleStatus, setGoogleStatus] = useState<{ success: boolean; message: string } | null>(null);
   const [sitemapData, setSitemapData] = useState<{ xml: string; urlCount: number } | null>(null);
   const [tnLocationsCount, setTnLocationsCount] = useState(0);
+  const [refreshKey, setRefreshKey] = useState(0);
+  const [isRefreshing, setIsRefreshing] = useState(false);
   
   const { metrics } = useWebVitals();
 
@@ -193,6 +201,90 @@ export default function AdminSettings() {
     }
   };
 
+  // Master refresh for all sections
+  const handleRefreshAll = useCallback(async () => {
+    setIsRefreshing(true);
+    setRefreshKey(k => k + 1);
+    // Re-fetch TN locations count
+    const { count } = await supabase
+      .from('tn_locations')
+      .select('*', { count: 'exact', head: true })
+      .eq('is_active', true);
+    setTnLocationsCount(count || 0);
+    toast.success('All sections refreshed');
+    setTimeout(() => setIsRefreshing(false), 1000);
+  }, []);
+
+  // Master download all data as CSV/JSON
+  const handleDownloadAll = useCallback((format: 'csv' | 'json') => {
+    const allData = {
+      seoStats,
+      webVitals: metrics,
+      overallScore,
+      staticPages: Object.entries(pageSEO).map(([key, data]) => ({
+        page: key,
+        title: data.title,
+        titleLength: data.title.length,
+        description: data.description,
+        descLength: data.description.length,
+        keywords: data.keywords.join('; '),
+        keywordCount: data.keywords.length
+      })),
+      routes: allRoutes.map(r => ({
+        route: `Chennai to ${r.to}`,
+        distance: r.distanceDisplay,
+        duration: r.duration,
+        sedanFare: r.sedanFare.min,
+        suvFare: r.suvFare.min,
+        type: r.destinationType
+      })),
+      localities: chennaiLocalities.map(l => ({
+        name: l.name,
+        zone: l.zone,
+        slug: l.slug,
+        pinCodes: l.pinCodes.join(', ')
+      }))
+    };
+
+    if (format === 'json') {
+      const blob = new Blob([JSON.stringify(allData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `admin-dashboard-data-${new Date().toISOString().split('T')[0]}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    } else {
+      // CSV: flatten static pages
+      const headers = ['Page', 'Title', 'Title Length', 'Description', 'Desc Length', 'Keywords', 'Keyword Count'];
+      const rows = allData.staticPages.map(p => [
+        p.page, `"${p.title}"`, p.titleLength, `"${p.description}"`, p.descLength, `"${p.keywords}"`, p.keywordCount
+      ]);
+      // Add routes
+      rows.push([], ['--- Routes ---']);
+      rows.push(['Route', 'Distance', 'Duration', 'Sedan Fare', 'SUV Fare', 'Type']);
+      allData.routes.forEach(r => rows.push([r.route, r.distance, r.duration, r.sedanFare, r.suvFare, r.type]));
+      // Add localities
+      rows.push([], ['--- Localities ---']);
+      rows.push(['Name', 'Zone', 'Slug', 'Pin Codes']);
+      allData.localities.forEach(l => rows.push([l.name, l.zone, l.slug, `"${l.pinCodes}"`]));
+
+      const csv = [headers.join(','), ...rows.map(r => (r as any[]).join(','))].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `admin-dashboard-data-${new Date().toISOString().split('T')[0]}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+    toast.success(`Data exported as ${format.toUpperCase()}`);
+  }, [seoStats, metrics, overallScore]);
+
   return (
     <div className="min-h-screen bg-background">
       <header className="border-b bg-card sticky top-0 z-10">
@@ -208,6 +300,35 @@ export default function AdminSettings() {
           </Button>
           <Settings className="h-6 w-6 text-primary" />
           <h1 className="text-2xl font-bold">Dashboard Settings</h1>
+          
+          <div className="ml-auto flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleRefreshAll}
+              disabled={isRefreshing}
+              className="gap-2"
+            >
+              <RefreshCw className={`h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`} />
+              Refresh All
+            </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" size="sm" className="gap-2">
+                  <Download className="h-4 w-4" />
+                  Export All
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <DropdownMenuItem onClick={() => handleDownloadAll('csv')}>
+                  Download as CSV
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => handleDownloadAll('json')}>
+                  Download as JSON
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
         </div>
       </header>
 
