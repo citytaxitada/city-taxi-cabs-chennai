@@ -323,11 +323,6 @@ const Footer = () => {
           <p className="mt-1">Trusted by 10,000+ customers across Tamil Nadu</p>
         </div>
       </div>
-
-      {/* LocalBusiness Schema */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{
-      __html: JSON.stringify(localBusinessSchema)
-    }} />
     </footer>;
 };
 export default Footer;
