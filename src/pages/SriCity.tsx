@@ -188,36 +188,6 @@ const SriCity = () => {
           }
         }
       },
-      {
-        "@type": "LocalBusiness",
-        "@id": "https://cabschennai.in/sri-city#localbusiness",
-        "name": "City Cabs Chennai",
-        "image": "https://cabschennai.in/og-image.jpg",
-        "url": "https://cabschennai.in",
-        "telephone": "+91-8428297982",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
-          "addressLocality": "Chennai",
-          "addressRegion": "Tamil Nadu",
-          "postalCode": "600101",
-          "addressCountry": "IN"
-        },
-        "openingHoursSpecification": {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-          "opens": "00:00",
-          "closes": "23:59"
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.8",
-          "bestRating": "5",
-          "worstRating": "1",
-          "ratingCount": "2450",
-          "reviewCount": "1850"
-        }
-      }
     ]
   };
 

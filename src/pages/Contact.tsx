@@ -300,14 +300,6 @@ export default function Contact() {
           "@type": "ServiceChannel",
           "servicePhone": "+918428297982",
           "serviceUrl": "https://cabschennai.in"
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.8",
-          "bestRating": "5",
-          "worstRating": "1",
-          "ratingCount": "2450",
-          "reviewCount": "1850"
         }
       },
       {
