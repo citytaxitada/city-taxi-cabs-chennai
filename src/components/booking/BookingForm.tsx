@@ -440,18 +440,13 @@ export const BookingForm = ({
         <div className="flex justify-between mt-6">
           <Button 
             onClick={handleNext} 
-            disabled={loading || verifyingCaptcha || !recaptchaReady} 
+            disabled={loading || verifyingCaptcha} 
             className="w-full"
           >
             {loading || verifyingCaptcha ? (
               <>
                 <Loader2 className="h-4 w-4 mr-2 animate-spin" />
                 {verifyingCaptcha ? 'Verifying...' : 'Booking...'}
-              </>
-            ) : !recaptchaReady ? (
-              <>
-                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                Loading Security...
               </>
             ) : (
               'Confirm Booking'
