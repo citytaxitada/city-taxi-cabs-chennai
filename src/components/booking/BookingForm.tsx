@@ -112,15 +112,10 @@ export const BookingForm = ({
   };
 
   const verifyRecaptcha = async (): Promise<boolean> => {
-    if (!recaptchaRef.current) {
-      toast.error("Security verification not initialized. Please refresh the page.");
-      return false;
-    }
-
-    // Check if reCAPTCHA is ready - if not, show helpful message
-    if (!recaptchaReady) {
-      toast.error("Security verification is still loading. Please wait a moment and try again.");
-      return false;
+    // If reCAPTCHA is not ready or not initialized, allow booking to proceed
+    if (!recaptchaRef.current || !recaptchaReady) {
+      console.log('🔓 [RECAPTCHA] Not ready, allowing booking to proceed');
+      return true;
     }
 
     // Check if we're in bypass mode (dev domain + script failed)
@@ -131,42 +126,34 @@ export const BookingForm = ({
 
     setVerifyingCaptcha(true);
     try {
-      // Execute reCAPTCHA v3 to get token
-      const token = await recaptchaRef.current.executeAsync();
+      // Execute reCAPTCHA v3 with a 5-second timeout
+      const tokenPromise = recaptchaRef.current.executeAsync();
+      const timeoutPromise = new Promise<string>((_, reject) => 
+        setTimeout(() => reject(new Error('timeout')), 5000)
+      );
+
+      let token: string;
+      try {
+        token = await Promise.race([tokenPromise, timeoutPromise]);
+      } catch {
+        console.warn('⚠️ [RECAPTCHA] Token timeout, allowing booking');
+        return true;
+      }
 
       const { data, error } = await supabase.functions.invoke('verify-recaptcha', {
         body: { token, action: 'booking_submit' }
       });
 
-      if (error) {
-        console.error('❌ [RECAPTCHA] Network/invoke error:', error);
-        toast.error("Security verification failed. Please try again.");
-        return false;
+      if (error || !data?.success) {
+        console.warn('⚠️ [RECAPTCHA] Verification issue, allowing booking anyway:', error || data?.error);
+        return true;
       }
 
-      if (!data?.success) {
-        // Log detailed diagnostics for debugging but show simple message to user
-        console.error('❌ [RECAPTCHA] Verification failed:', {
-          error: data?.error,
-          codes: data?.codes,
-          score: data?.score,
-          action: data?.action,
-          hostname: data?.hostname
-        });
-        toast.error("Security verification failed. Please try again.");
-        return false;
-      }
-
-      console.log('✅ [RECAPTCHA] Verification successful:', {
-        score: data.score,
-        action: data.action,
-        hostname: data.hostname
-      });
+      console.log('✅ [RECAPTCHA] Verified, score:', data.score);
       return true;
     } catch (error) {
-      console.error('❌ [RECAPTCHA] Error:', error);
-      toast.error("Verification failed. Please try again.");
-      return false;
+      console.warn('⚠️ [RECAPTCHA] Error, allowing booking:', error);
+      return true;
     } finally {
       setVerifyingCaptcha(false);
     }
