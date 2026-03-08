@@ -22,7 +22,7 @@ import KeywordsAnalyzer from './KeywordsAnalyzer';
 
 const SEODashboard = () => {
   const [activeTab, setActiveTab] = useState('issues');
-  const [refreshKey, setRefreshKey] = useState(0);
+  
   const [indexNowLoading, setIndexNowLoading] = useState(false);
   const [sitemapLoading, setSitemapLoading] = useState(false);
   const [lastIndexNowResult, setLastIndexNowResult] = useState<{ success: boolean; count: number } | null>(null);
@@ -139,17 +139,6 @@ const SEODashboard = () => {
                   {sitemapStats.totalUrls}
                 </Badge>
               )}
-            </Button>
-
-            {/* Refresh Button */}
-            <Button 
-              variant="outline" 
-              size="sm" 
-              onClick={handleRefresh}
-              className="gap-2"
-            >
-              <RefreshCw className="h-4 w-4" />
-              Refresh
             </Button>
           </div>
         </div>
