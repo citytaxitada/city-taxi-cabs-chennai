@@ -62,10 +62,10 @@ const RoutePageTemplate = ({
 }: RoutePageProps) => {
   const navigate = useNavigate();
   const pageUrl = `https://cabschennai.in/${slug}`;
-  // SEO-optimized title under 60 chars: "Chennai to [Dest] Cab ₹[fare] | [distance] | City Cabs"
-  const pageTitle = `Chennai to ${to} Cab ₹${sedanFare} | ${distance} | City Cabs`;
-  // Meta description under 160 chars
-  const pageDescription = `${from} to ${to} cab ₹${sedanFare}. ${distance}, ${duration}. One-way & round trip. 24/7 booking +91 84282 97982.`;
+  // SEO-optimized title under 60 chars
+  const pageTitle = `Chennai to ${to} Cab ₹${sedanFare} | ${distance}`;
+  // Meta description under 160 chars - avoids repeating keywords from title
+  const pageDescription = `${to} from ₹${sedanFare}. ${distance}, ${duration}. One-way & round trip. Sedan, SUV, Maxi. 24/7 booking +91 84282 97982.`;
   // Unique keywords per route - focus on destination-specific terms
   const pageKeywords = [
     `Chennai to ${to} cab`,

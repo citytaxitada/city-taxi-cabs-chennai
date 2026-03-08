@@ -50,164 +50,164 @@ export const companyNAP = {
 // Each page has UNIQUE title, description, and keywords to prevent cannibalization
 export const pageSEO = {
   home: {
-    title: "Cabs in Chennai | Taxi in Chennai | Outstation & Airport | 24/7",
-    description: "Book cabs in Chennai for outstation & airport. Taxi from ₹13/km. One way cab, drop taxi, 24/7 booking. Call +91 8428297982",
+    title: "Cabs in Chennai | Outstation & Airport Taxi | 24/7",
+    description: "Outstation and airport transfers from ₹13/km. One way drop, round trip, local rental. Verified drivers, transparent pricing. Call +91 8428297982.",
     keywords: ["cabs in chennai", "taxi in chennai", "car rental in chennai", "car travels in chennai", "drop taxi", "one way cab Chennai", "online cab booking"],
     h1: "Cabs in Chennai - Outstation & Airport Taxi Service"
   },
   services: {
-    title: "Cab Services in Chennai | Taxi in Chennai | Airport & Outstation",
-    description: "Professional taxi services in Chennai - airport transfers, outstation trips, car rental in Chennai. 24/7 availability, transparent pricing, verified drivers.",
+    title: "Taxi Services in Chennai | Airport & Outstation",
+    description: "Professional transfers, outstation trips, and local rentals. 24/7 availability, transparent pricing, verified drivers. Sedan, SUV & Maxi options.",
     keywords: ["cab services Chennai", "taxi in chennai", "car rental in chennai", "local taxi rental Chennai"],
     h1: "Cab Services in Chennai"
   },
   about: {
-    title: "About City Cabs Chennai | Trusted Outstation Taxi Since 2015",
-    description: "Chennai's trusted outstation cab provider since 2015. Professional drivers, well-maintained fleet, 24/7 support. Serving 10,000+ happy customers across Tamil Nadu.",
+    title: "About City Cabs Chennai | Trusted Since 2015",
+    description: "Trusted outstation provider since 2015. Professional drivers, well-maintained fleet, 24/7 support. Serving 10,000+ happy customers across Tamil Nadu.",
     keywords: ["City Cabs Chennai", "Chennai cab company", "trusted taxi service Chennai"],
     h1: "About City Cabs Chennai"
   },
   contact: {
-    title: "Contact City Cabs Chennai | 24/7 Taxi Booking | +91 8428297982",
-    description: "Contact City Cabs Chennai for reliable taxi services. Call +91 8428297982, email booking@cabschennai.in. 24/7 airport transfers, outstation cabs, one-way drops.",
+    title: "Contact City Cabs | 24/7 Booking | +91 8428297982",
+    description: "Reach us for reliable transfers across Tamil Nadu. Call +91 8428297982 or email booking@cabschennai.in. Airport pickups, outstation drops, local rentals.",
     keywords: ["Chennai taxi contact", "cab booking number Chennai", "City Cabs phone"],
     h1: "Contact City Cabs Chennai"
   },
   tariff: {
-    title: "Chennai Cab Tariff 2026 | Outstation & Airport Taxi Rates | City Cabs",
-    description: "Chennai outstation cab tariff: Sedan ₹14/km, SUV ₹20/km. Airport transfer from ₹600. Local package ₹1,800. Transparent pricing, no hidden charges.",
+    title: "Chennai Cab Tariff 2026 | Rates from ₹14/km",
+    description: "Outstation sedan ₹14/km, SUV ₹20/km. Airport transfer from ₹600. Local 8hr package ₹1,800. Transparent pricing with no hidden charges.",
     keywords: ["Chennai cab tariff", "outstation taxi rates", "Chennai airport taxi price"],
     h1: "Chennai Cab Tariff 2026"
   },
   airportTransfers: {
-    title: "Chennai Airport Taxi Service | MAA Airport Pickup & Drop | City Cabs",
-    description: "Chennai Airport taxi from ₹600. Flight tracking, meet & greet, 24/7 service. Pickup from Terminal 1 & International. Professional drivers, fixed rates.",
+    title: "Chennai Airport Transfers | MAA Pickup & Drop",
+    description: "Airport pickup from ₹600. Flight tracking, meet & greet at Terminal 1 and International. Professional drivers, fixed rates, 24/7 availability.",
     keywords: ["Chennai airport taxi", "MAA airport cab", "airport transfer Chennai"],
     h1: "Chennai Airport Taxi Service"
   },
   routes: {
-    title: "Popular Cab Routes from Chennai | 30+ Outstation Destinations | City Cabs",
-    description: "Explore 30+ outstation cab routes from Chennai. One-way drops to Bangalore, Pondicherry, Tirupati, Madurai. Compare fares, book online 24/7.",
+    title: "30+ Outstation Routes from Chennai | City Cabs",
+    description: "Explore popular outstation routes. One-way drops to Bangalore, Pondicherry, Tirupati, Madurai. Compare fares across sedan, SUV, and Maxi options.",
     keywords: ["Chennai cab routes", "outstation destinations Chennai", "popular taxi routes"],
     h1: "Popular Cab Routes from Chennai"
   },
   hotelComparison: {
-    title: "Compare Best Hotels in Chennai | Distance to Airport & Stations | City Cabs",
-    description: "Compare 5-star hotels in Chennai - ITC Grand Chola, Leela Palace, Taj. See distances to airport, railway stations, malls. Book airport taxi with us.",
+    title: "Compare Hotels in Chennai | Airport Distance Guide",
+    description: "Compare 5-star hotels — ITC Grand Chola, Leela Palace, Taj Coromandel. See distances to airport, railway stations, malls. Plan your stay efficiently.",
     keywords: ["Chennai hotel comparison", "hotels near airport Chennai", "best hotels Chennai"],
     h1: "Compare Best Hotels in Chennai"
   },
   bookReliableCab: {
-    title: "Book Reliable Cab in Chennai | 24/7 Verified Drivers | City Cabs",
-    description: "Book trusted cabs with verified drivers for airport transfers, outstation trips. Clean vehicles, transparent pricing. Call +91 8428297982 for instant booking.",
+    title: "Book Reliable Cab in Chennai | Verified Drivers",
+    description: "Trusted vehicles with verified drivers for airport transfers and outstation trips. Clean fleet, transparent pricing. Call +91 8428297982 to reserve.",
     keywords: ["book cab Chennai", "reliable taxi Chennai", "verified drivers Chennai"],
     h1: "Book Reliable Cab in Chennai"
   },
   oneWayCab: {
-    title: "One Way Cab Chennai | Drop Taxi | Pay Only One Side | City Cabs",
-    description: "One-way drop taxi from Chennai. Pay only for one side journey. Best cabs in Chennai, taxi in Chennai from ₹14/km. No return fare. 24/7 online cab booking.",
+    title: "One Way Cab Chennai | Drop Taxi from ₹14/km",
+    description: "Pay only for one side of the journey. No return fare charged. Sedan, SUV, and Maxi options. Instant confirmation with 24/7 availability.",
     keywords: ["one way cab Chennai", "drop taxi", "cabs in chennai", "online cab booking", "single side taxi"],
     h1: "One Way Cab Chennai"
   },
   roundTrip: {
-    title: "Round Trip Taxi Chennai | Car Travels in Chennai | City Cabs",
-    description: "Round trip cab packages from Chennai. Car travels in Chennai ₹13/km. 250km/day included. Temple tours, weekend getaways. Book taxi online 24/7.",
+    title: "Round Trip Taxi Chennai | ₹13/km All Inclusive",
+    description: "Multi-day packages with 250km/day included. Temple tours, weekend getaways, corporate travel. Sedan, SUV, and Maxi vehicles. 24/7 online reservation.",
     keywords: ["round trip taxi Chennai", "car travels in chennai", "multi-day cab Chennai", "outstation tour packages"],
     h1: "Round Trip Taxi from Chennai"
   },
   outstationTaxi: {
-    title: "Outstation Taxi Chennai | Intercity Cab Booking | City Cabs",
-    description: "Outstation taxi from Chennai to 50+ destinations. One-way & round trip. Bangalore, Pondicherry, Tirupati, Madurai. Online booking, instant confirmation.",
+    title: "Outstation Taxi Chennai | 50+ Destinations",
+    description: "Intercity travel to Bangalore, Pondicherry, Tirupati, Madurai and 50+ destinations. One-way and round trip options. Instant online confirmation.",
     keywords: ["outstation taxi Chennai", "intercity cab Chennai", "long distance taxi"],
     h1: "Outstation Taxi from Chennai"
   },
   sriCity: {
-    title: "Chennai to Sri City Cab | Krea University Taxi | City Cabs",
-    description: "Chennai to Sri City cab from ₹3,000. Daily corporate travel, Krea University pickup. 90 km, 2 hours. Round trip & monthly packages available.",
+    title: "Chennai to Sri City Cab | Krea University Taxi",
+    description: "Sri City transfers from ₹3,000. Daily corporate travel, Krea University pickup. 90 km, 2 hours. Round trip and monthly packages available.",
     keywords: ["Chennai to Sri City cab", "Krea University taxi", "Sri City drop taxi"],
     h1: "Chennai to Sri City Cab Service"
   },
   locations: {
-    title: "Cab Service Locations in Chennai | 30 Localities Covered | City Cabs",
-    description: "Cab pickup from 30+ Chennai localities. Anna Nagar, T Nagar, OMR, Velachery, Adyar & more. Doorstep pickup, 24/7 service. Find your area.",
+    title: "Cab Pickup Locations in Chennai | 30+ Areas",
+    description: "Doorstep pickup from Anna Nagar, T Nagar, OMR, Velachery, Adyar and 30+ localities. Airport transfers, outstation drops. Find your nearest area.",
     keywords: ["Chennai cab locations", "taxi service areas Chennai", "cab pickup Chennai"],
     h1: "Cab Service Locations in Chennai"
   },
   tnLocations: {
-    title: "Tamil Nadu Cab Service | 350+ Locations | Chennai Outstation Taxi",
-    description: "Outstation cab service across Tamil Nadu. 350+ cities, towns & industrial areas covered. Chennai airport to any TN destination. Book online 24/7.",
+    title: "Tamil Nadu Cab Service | 350+ Locations Covered",
+    description: "Outstation travel across Tamil Nadu. 350+ cities, towns, and industrial areas covered. Airport to any destination. Sedan, SUV, and Maxi vehicles.",
     keywords: ["Tamil Nadu cab service", "TN outstation taxi", "Chennai to TN cab"],
     h1: "Tamil Nadu Cab Service"
   },
   blog: {
-    title: "Travel Blog | Chennai Cab Tips & Destination Guides | City Cabs",
-    description: "Travel tips, destination guides, and cab booking advice. Best routes from Chennai, travel hacks, seasonal recommendations from City Cabs Chennai.",
+    title: "Travel Blog | Tips & Guides | City Cabs Chennai",
+    description: "Travel tips, destination guides, and route recommendations. Best scenic routes, travel hacks, and seasonal suggestions from local experts.",
     keywords: ["Chennai travel blog", "cab booking tips", "destination guides Chennai"],
     h1: "Travel Blog"
   },
   faq: {
-    title: "Frequently Asked Questions | Chennai Cab Booking Help | City Cabs",
-    description: "Find answers to common questions about Chennai cab booking, fares, cancellation policy, vehicle types, payment methods. 24/7 customer support.",
+    title: "FAQ | Common Questions Answered | City Cabs",
+    description: "Find answers about fares, vehicle types, cancellation policy, payment methods, and 24/7 customer support. Everything you need to know before you ride.",
     keywords: ["Chennai cab FAQ", "taxi booking questions", "cab help Chennai"],
     h1: "Frequently Asked Questions"
   },
   travelGuide: {
-    title: "Chennai Travel Guide | Tourist Places & Trip Planning | City Cabs",
-    description: "Complete Chennai travel guide. Tourist attractions, day trips, weekend getaways. Plan your trip with cab fare estimates. Expert local knowledge.",
+    title: "Chennai Travel Guide | Places to Visit & Tips",
+    description: "Complete guide to tourist attractions, day trips, and weekend getaways from Chennai. Trip planning with fare estimates and expert local knowledge.",
     keywords: ["Chennai travel guide", "tourist places Chennai", "trip planning Chennai"],
     h1: "Chennai Travel Guide"
   },
   cancellationPolicy: {
-    title: "Cancellation Policy | Chennai Cab Booking Terms | City Cabs",
-    description: "Understand our cab booking cancellation policy. Free cancellation up to 6 hours before pickup. Modification and refund terms explained.",
+    title: "Cancellation Policy | Booking Terms | City Cabs",
+    description: "Free cancellation up to 6 hours before pickup. Understand modification and refund terms. Transparent policies for hassle-free travel planning.",
     keywords: ["cab cancellation policy", "Chennai taxi booking terms", "refund policy"],
     h1: "Cancellation Policy"
   },
   refundPolicy: {
-    title: "Refund Policy | Chennai Cab Payment Terms | City Cabs",
-    description: "Refund policy for Chennai cab bookings. Processing time, eligibility, payment reversal procedures. Transparent terms for customer peace of mind.",
+    title: "Refund Policy | Payment Terms | City Cabs",
+    description: "Refund processing time, eligibility criteria, and payment reversal procedures. Transparent terms designed for your peace of mind.",
     keywords: ["cab refund policy", "Chennai taxi refund", "payment refund"],
     h1: "Refund Policy"
   },
   privacyPolicy: {
-    title: "Privacy Policy | Data Protection | City Cabs Chennai",
-    description: "How City Cabs Chennai protects your personal information. Data collection, usage, security measures. Your privacy is our priority.",
+    title: "Privacy Policy | Data Protection | City Cabs",
+    description: "How we protect your personal information. Data collection practices, usage policies, and security measures. Your privacy matters to us.",
     keywords: ["privacy policy", "data protection Chennai cab", "personal information"],
     h1: "Privacy Policy"
   },
   termsConditions: {
-    title: "Terms & Conditions | Chennai Cab Service Agreement | City Cabs",
-    description: "Terms and conditions for using City Cabs Chennai services. Booking terms, passenger responsibilities, liability, dispute resolution.",
+    title: "Terms & Conditions | Service Agreement | City Cabs",
+    description: "Booking terms, passenger responsibilities, liability, and dispute resolution. Read before using our services for a smooth experience.",
     keywords: ["terms conditions", "cab service agreement", "booking terms Chennai"],
     h1: "Terms & Conditions"
   },
   deliveryPolicy: {
-    title: "Service Delivery Policy | Chennai Cab Standards | City Cabs",
-    description: "Our commitment to service delivery. Vehicle quality, driver standards, pickup punctuality, customer support. What you can expect from us.",
+    title: "Service Delivery Policy | Standards | City Cabs",
+    description: "Our commitment to vehicle quality, driver standards, pickup punctuality, and customer support. What you can expect from every ride.",
     keywords: ["service delivery", "cab standards Chennai", "service commitment"],
     h1: "Service Delivery Policy"
   },
   dataDeletion: {
-    title: "Data Deletion Request | Privacy Rights | City Cabs Chennai",
-    description: "Request deletion of your personal data from City Cabs Chennai. GDPR compliant process, timeline, what gets deleted. Exercise your privacy rights.",
+    title: "Data Deletion Request | Privacy Rights | City Cabs",
+    description: "Request deletion of your personal data. GDPR compliant process with clear timeline. Exercise your privacy rights easily and transparently.",
     keywords: ["data deletion", "privacy rights", "delete my data"],
     h1: "Data Deletion Policy"
   },
   bestPractices: {
-    title: "Cab Booking Best Practices | Travel Tips | City Cabs Chennai",
-    description: "Tips for a smooth cab booking experience. Before booking, during travel, safety guidelines, payment advice. Make the most of your journey.",
+    title: "Booking Best Practices | Travel Tips | City Cabs",
+    description: "Tips for a smooth ride experience. Pre-travel checklist, safety guidelines, payment advice. Make the most of your journey with us.",
     keywords: ["cab booking tips", "travel best practices", "Chennai taxi tips"],
     h1: "Best Practices for Cab Booking"
   },
   reliableCabService: {
-    title: "Why Choose City Cabs | Reliable Chennai Taxi Service | City Cabs",
-    description: "Why City Cabs Chennai is the most trusted taxi service. Verified drivers, transparent pricing, 24/7 support, clean vehicles. Our promise to you.",
+    title: "Why Choose City Cabs | Trusted & Reliable",
+    description: "Verified drivers, transparent pricing, 24/7 support, and clean vehicles. Discover why thousands trust us for their outstation and airport travel.",
     keywords: ["reliable cab Chennai", "trusted taxi service", "why City Cabs"],
     h1: "Reliable Cab Service in Chennai"
   },
   sitemap: {
     title: "Sitemap | All Pages | City Cabs Chennai",
-    description: "Complete sitemap of City Cabs Chennai website. Find all pages - services, routes, locations, policies, blog posts. Navigate easily.",
+    description: "Complete sitemap with all pages — services, routes, locations, policies, and guides. Navigate our website easily and find what you need.",
     keywords: ["sitemap", "all pages", "website navigation"],
     h1: "Sitemap"
   }
