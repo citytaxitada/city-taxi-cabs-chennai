@@ -125,7 +125,8 @@ export default function BookReliableCab() {
         "ratingValue": "4.8",
         "bestRating": "5",
         "worstRating": "1",
-        "ratingCount": "250"
+        "ratingCount": "2450",
+        "reviewCount": "1850"
       },
       {
         "@type": "WebPage",

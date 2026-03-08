@@ -58,12 +58,21 @@ const BestPractices = () => {
         }
       },
       {
-        "@type": "TaxiService",
-        "@id": "https://cabschennai.in/best-practices#taxiservice",
+        "@type": "LocalBusiness",
+        "@id": "https://cabschennai.in/best-practices#localbusiness",
         "name": "City Cabs Chennai",
-        "description": "Reliable taxi and cab service in Chennai for airport transfers, outstation trips, and local travel.",
-        "provider": { "@id": "https://cabschennai.in/#organization" },
-        "areaServed": { "@type": "City", "name": "Chennai" },
+        "image": "https://cabschennai.in/city-cabs-logo-new.webp",
+        "telephone": "+918428297982",
+        "url": "https://cabschennai.in",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
+          "addressLocality": "Chennai",
+          "addressRegion": "Tamil Nadu",
+          "postalCode": "600101",
+          "addressCountry": "IN"
+        },
+        "priceRange": "₹₹",
         "aggregateRating": {
           "@type": "AggregateRating",
           "ratingValue": "4.8",
