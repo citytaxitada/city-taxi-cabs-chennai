@@ -2,7 +2,7 @@ import { useState, useMemo, useEffect, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowLeft, Settings, FileText, Download, Send, Loader2, CheckCircle2, AlertCircle, RefreshCw, FileSpreadsheet } from 'lucide-react';
-import * as XLSX from 'xlsx';
+
 import {
   DropdownMenu,
   DropdownMenuContent,
