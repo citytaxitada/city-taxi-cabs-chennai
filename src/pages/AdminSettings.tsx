@@ -2,7 +2,7 @@ import { useState, useMemo, useEffect, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowLeft, Settings, FileText, Download, Send, Loader2, CheckCircle2, AlertCircle, RefreshCw, FileSpreadsheet } from 'lucide-react';
-import * as XLSX from 'xlsx';
+
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -259,21 +259,25 @@ export default function AdminSettings() {
     };
 
     if (format === 'xlsx') {
-      const wb = XLSX.utils.book_new();
-      const wsPages = XLSX.utils.json_to_sheet(staticPages);
-      wsPages['!cols'] = [{ wch: 20 }, { wch: 55 }, { wch: 12 }, { wch: 60 }, { wch: 12 }, { wch: 50 }, { wch: 14 }];
-      XLSX.utils.book_append_sheet(wb, wsPages, 'Static Pages');
+      import('xlsx').then((XLSX) => {
+        const wb = XLSX.utils.book_new();
+        const wsPages = XLSX.utils.json_to_sheet(staticPages);
+        wsPages['!cols'] = [{ wch: 20 }, { wch: 55 }, { wch: 12 }, { wch: 60 }, { wch: 12 }, { wch: 50 }, { wch: 14 }];
+        XLSX.utils.book_append_sheet(wb, wsPages, 'Static Pages');
 
-      const wsRoutes = XLSX.utils.json_to_sheet(routes);
-      wsRoutes['!cols'] = [{ wch: 30 }, { wch: 12 }, { wch: 12 }, { wch: 12 }, { wch: 12 }, { wch: 15 }];
-      XLSX.utils.book_append_sheet(wb, wsRoutes, 'Routes');
+        const wsRoutes = XLSX.utils.json_to_sheet(routes);
+        wsRoutes['!cols'] = [{ wch: 30 }, { wch: 12 }, { wch: 12 }, { wch: 12 }, { wch: 12 }, { wch: 15 }];
+        XLSX.utils.book_append_sheet(wb, wsRoutes, 'Routes');
 
-      const wsLocalities = XLSX.utils.json_to_sheet(localities);
-      wsLocalities['!cols'] = [{ wch: 35 }, { wch: 10 }, { wch: 25 }, { wch: 35 }];
-      XLSX.utils.book_append_sheet(wb, wsLocalities, 'Localities');
+        const wsLocalities = XLSX.utils.json_to_sheet(localities);
+        wsLocalities['!cols'] = [{ wch: 35 }, { wch: 10 }, { wch: 25 }, { wch: 35 }];
+        XLSX.utils.book_append_sheet(wb, wsLocalities, 'Localities');
 
-      const wbOut = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
-      downloadBlob(new Blob([wbOut], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), `admin-dashboard-data-${dateStr}.xlsx`);
+        const wbOut = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+        downloadBlob(new Blob([wbOut], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), `admin-dashboard-data-${dateStr}.xlsx`);
+        toast.success('Data exported as XLSX');
+      });
+      return;
     } else if (format === 'json') {
       const jsonData = {
         staticPages: staticPages.map(p => ({ page: p.Page, title: p.Title, titleLength: p['Title Length'], description: p.Description, descLength: p['Desc Length'], keywords: p.Keywords, keywordCount: p['Keyword Count'] })),
