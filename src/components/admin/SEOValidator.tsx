@@ -82,6 +82,7 @@ const STUFFING_KEYWORDS = [
 ];
 
 // Check for keyword stuffing in text
+// Uses count-based thresholds (not density) since title+description is short text
 const analyzeKeywordDensity = (text: string, keywords: string[]): KeywordDensityResult[] => {
   const wordCount = text.split(/\s+/).length;
   return keywords.map(keyword => {
@@ -89,8 +90,11 @@ const analyzeKeywordDensity = (text: string, keywords: string[]): KeywordDensity
     const matches = text.match(regex);
     const count = matches ? matches.length : 0;
     const density = (count / wordCount) * 100;
-    // Flag as stuffed if keyword appears more than 3% of total words
-    const isStuffed = density > 3 || count > 5;
+    // For short text (<40 words), use count threshold only: 3+ is stuffed
+    // For longer text, use density: >2.5% with 3+ occurrences is stuffed
+    const isStuffed = wordCount < 40
+      ? count >= 3
+      : (density > 2.5 && count >= 3) || count > 5;
     return { keyword, count, density, isStuffed };
   }).filter(r => r.count > 0);
 };
@@ -168,11 +172,11 @@ const SEOValidator = () => {
 
     // Route pages
     allRoutes.forEach(route => {
-      const title = `Chennai to ${route.to} Cab | ₹${route.sedanFare.min} | ${route.distanceDisplay} | City Cabs`;
+      const title = `Chennai to ${route.to} Cab ₹${route.sedanFare.min} | ${route.distanceDisplay}`;
       pages.push({
         path: `/routes/${route.id}`,
         title,
-        description: `Book Chennai to ${route.to} cab for ₹${route.sedanFare.min}. ${route.distanceDisplay} journey in ${route.duration}.`,
+        description: `${route.to} from ₹${route.sedanFare.min}. ${route.distanceDisplay}, ${route.duration}. One-way & round trip. 24/7 booking +91 84282 97982.`,
         keywords: [`Chennai to ${route.to} cab`, `${route.to} taxi from Chennai`],
         type: 'route',
         pageKey: route.id
@@ -181,11 +185,11 @@ const SEOValidator = () => {
 
     // Chennai localities
     chennaiLocalities.forEach(locality => {
-      const title = `Cab Service in ${locality.name}, Chennai | Airport & Outstation Taxi`;
+      const title = `Cab in ${locality.name} | Airport & Outstation | City Cabs`;
       pages.push({
         path: `/locations/${locality.slug}`,
         title,
-        description: `Book reliable cab service in ${locality.name}, Chennai. Airport transfers, outstation trips.`,
+        description: `Reliable rides from ${locality.name}. Airport transfers, outstation to Tirupati, Pondicherry, Bangalore. Doorstep pickup, 24/7.`,
         keywords: [`${locality.name} cab service`, `taxi ${locality.name} Chennai`],
         type: 'locality',
         pageKey: locality.slug

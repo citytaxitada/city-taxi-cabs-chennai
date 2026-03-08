@@ -253,11 +253,11 @@ const TNLocationPage = () => {
     `${locationName} outstation taxi`
   ].join(", ");
 
-  // Unique SEO meta per location - dynamically generated to prevent duplicates
+  // Unique SEO meta per location - ≤60 chars title, no keyword stuffing
   const pageTitle = location.meta_title || 
-    `Chennai to ${locationName} Cab | Outstation Taxi Service | City Cabs`;
+    `Chennai to ${locationName} | Outstation Taxi | City Cabs`;
   const pageDescription = location.meta_description ||
-    `Book cab from Chennai to ${locationName}. One-way drop, round trip, airport transfers. Sedan ₹14/km, SUV ₹20/km. 24/7 service. Call +91 8428297982.`;
+    `${locationName} transfers from ₹14/km. One-way drop, round trip, airport rides. Sedan, SUV, Maxi. 24/7 service. Call +91 8428297982.`;
 
   const canonicalUrl = `https://cabschennai.in/tamil-nadu/${canonicalSlug || location.slug}`;
 

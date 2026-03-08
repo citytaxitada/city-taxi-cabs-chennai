@@ -127,9 +127,9 @@ const LocalityPage = () => {
     navigate(`/?pickup=${encodeURIComponent(locality.name + ', Chennai')}#booking`);
   };
 
-  // Unique SEO for each locality page - prevents cannibalization
-  const pageTitle = `Cab Service in ${locality.name}, Chennai | Airport & Outstation Taxi | City Cabs`;
-  const pageDescription = `Book reliable cab from ${locality.name}, Chennai. Airport transfers, outstation to Tirupati, Pondicherry, Bangalore. Doorstep pickup, 24/7 service. Call +91 8428297982.`;
+  // Unique SEO for each locality page - prevents cannibalization, ≤60 chars title
+  const pageTitle = `Cab in ${locality.name} | Airport & Outstation | City Cabs`;
+  const pageDescription = `Reliable rides from ${locality.name}. Airport transfers, outstation to Tirupati, Pondicherry, Bangalore. Doorstep pickup, 24/7. Call +91 8428297982.`;
   const pageKeywords = `${locality.name} cab service, taxi in ${locality.name}, ${locality.name} airport cab, outstation cab from ${locality.name}, ${locality.name} to Tirupati taxi`;
   const canonicalUrl = `https://cabschennai.in/chennai/${locality.slug}`;
 
