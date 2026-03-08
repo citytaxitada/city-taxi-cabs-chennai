@@ -329,9 +329,6 @@ export default function RedirectManager() {
                 </DialogFooter>
               </DialogContent>
             </Dialog>
-            <Button variant="outline" size="sm" onClick={fetchRedirects}>
-              <RefreshCw className="h-4 w-4" />
-            </Button>
           </div>
         </div>
       </CardHeader>

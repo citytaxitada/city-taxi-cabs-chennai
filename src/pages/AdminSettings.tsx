@@ -217,73 +217,82 @@ export default function AdminSettings() {
 
   // Master download all data as CSV/JSON
   const handleDownloadAll = useCallback((format: 'csv' | 'json') => {
-    const allData = {
-      seoStats,
-      webVitals: metrics,
-      overallScore,
-      staticPages: Object.entries(pageSEO).map(([key, data]) => ({
-        page: key,
-        title: data.title,
-        titleLength: data.title.length,
-        description: data.description,
-        descLength: data.description.length,
-        keywords: data.keywords.join('; '),
-        keywordCount: data.keywords.length
-      })),
-      routes: allRoutes.map(r => ({
-        route: `Chennai to ${r.to}`,
-        distance: r.distanceDisplay,
-        duration: r.duration,
-        sedanFare: r.sedanFare.min,
-        suvFare: r.suvFare.min,
-        type: r.destinationType
-      })),
-      localities: chennaiLocalities.map(l => ({
-        name: l.name,
-        zone: l.zone,
-        slug: l.slug,
-        pinCodes: l.pinCodes.join(', ')
-      }))
-    };
+    const escapeCsv = (val: string) => `"${val.replace(/"/g, '""')}"`;
+    const dateStr = new Date().toISOString().split('T')[0];
+
+    const staticPages = Object.entries(pageSEO).map(([key, data]) => ({
+      page: key,
+      title: data.title,
+      titleLength: data.title.length,
+      description: data.description,
+      descLength: data.description.length,
+      keywords: data.keywords.join('; '),
+      keywordCount: data.keywords.length
+    }));
+
+    const routes = allRoutes.map(r => ({
+      route: `Chennai to ${r.to}`,
+      distance: r.distanceDisplay,
+      duration: r.duration,
+      sedanFare: r.sedanFare.min,
+      suvFare: r.suvFare.min,
+      type: r.destinationType
+    }));
+
+    const localities = chennaiLocalities.map(l => ({
+      name: l.name,
+      zone: l.zone,
+      slug: l.slug,
+      pinCodes: l.pinCodes.join(', ')
+    }));
 
     if (format === 'json') {
-      const blob = new Blob([JSON.stringify(allData, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ staticPages, routes, localities }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `admin-dashboard-data-${new Date().toISOString().split('T')[0]}.json`;
+      a.download = `admin-dashboard-data-${dateStr}.json`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
     } else {
-      // CSV: flatten static pages
-      const headers = ['Page', 'Title', 'Title Length', 'Description', 'Desc Length', 'Keywords', 'Keyword Count'];
-      const rows = allData.staticPages.map(p => [
-        p.page, `"${p.title}"`, p.titleLength, `"${p.description}"`, p.descLength, `"${p.keywords}"`, p.keywordCount
-      ]);
-      // Add routes
-      rows.push([], ['--- Routes ---']);
-      rows.push(['Route', 'Distance', 'Duration', 'Sedan Fare', 'SUV Fare', 'Type']);
-      allData.routes.forEach(r => rows.push([r.route, r.distance, r.duration, r.sedanFare, r.suvFare, r.type]));
-      // Add localities
-      rows.push([], ['--- Localities ---']);
-      rows.push(['Name', 'Zone', 'Slug', 'Pin Codes']);
-      allData.localities.forEach(l => rows.push([l.name, l.zone, l.slug, `"${l.pinCodes}"`]));
+      const lines: string[] = [];
+      
+      // Section 1: Static Pages
+      lines.push('Page,Title,Title Length,Description,Desc Length,Keywords,Keyword Count');
+      staticPages.forEach(p => {
+        lines.push([p.page, escapeCsv(p.title), p.titleLength, escapeCsv(p.description), p.descLength, escapeCsv(p.keywords), p.keywordCount].join(','));
+      });
 
-      const csv = [headers.join(','), ...rows.map(r => (r as any[]).join(','))].join('\n');
-      const blob = new Blob([csv], { type: 'text/csv' });
+      // Separator
+      lines.push('');
+      lines.push('--- Routes ---');
+      lines.push('Route,Distance,Duration,Sedan Fare,SUV Fare,Type');
+      routes.forEach(r => {
+        lines.push([escapeCsv(r.route), r.distance, r.duration, r.sedanFare, r.suvFare, r.type].join(','));
+      });
+
+      // Separator
+      lines.push('');
+      lines.push('--- Localities ---');
+      lines.push('Name,Zone,Slug,Pin Codes');
+      localities.forEach(l => {
+        lines.push([escapeCsv(l.name), l.zone, l.slug, escapeCsv(l.pinCodes)].join(','));
+      });
+
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `admin-dashboard-data-${new Date().toISOString().split('T')[0]}.csv`;
+      a.download = `admin-dashboard-data-${dateStr}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
     }
     toast.success(`Data exported as ${format.toUpperCase()}`);
-  }, [seoStats, metrics, overallScore]);
+  }, []);
 
   return (
     <div className="min-h-screen bg-background">

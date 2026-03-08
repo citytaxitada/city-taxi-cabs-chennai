@@ -339,10 +339,6 @@ export default function URLAuditDashboard() {
               )}
               {scanning ? 'Scanning...' : 'Full Scan'}
             </Button>
-            <Button variant="outline" size="sm" onClick={fetchAuditData}>
-              <RefreshCw className="h-4 w-4 mr-2" />
-              Refresh
-            </Button>
           </div>
         </div>
       </CardHeader>

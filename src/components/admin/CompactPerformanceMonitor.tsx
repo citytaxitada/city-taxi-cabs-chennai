@@ -169,16 +169,11 @@ const CompactPerformanceMonitor = () => {
               <CardDescription className="text-xs">PageSpeed standards • Real-time metrics</CardDescription>
             </div>
           </div>
-          <div className="flex gap-1">
-            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => window.location.reload()}>
-              <RefreshCw className="h-3.5 w-3.5" />
+          {history.length > 0 && (
+            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={clearHistory}>
+              <Trash2 className="h-3.5 w-3.5" />
             </Button>
-            {history.length > 0 && (
-              <Button variant="ghost" size="icon" className="h-8 w-8" onClick={clearHistory}>
-                <Trash2 className="h-3.5 w-3.5" />
-              </Button>
-            )}
-          </div>
+          )}
         </div>
       </CardHeader>
 
