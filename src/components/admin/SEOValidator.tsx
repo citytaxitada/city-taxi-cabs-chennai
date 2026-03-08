@@ -176,8 +176,8 @@ const SEOValidator = () => {
       pages.push({
         path: `/routes/${route.id}`,
         title,
-        description: `${route.to} from ₹${route.sedanFare.min}. ${route.distanceDisplay}, ${route.duration}. One-way & round trip. 24/7 booking +91 84282 97982.`,
-        keywords: [`Chennai to ${route.to} cab`, `${route.to} taxi from Chennai`],
+        description: `Chennai to ${route.to} cab from ₹${route.sedanFare.min}. ${route.distanceDisplay} journey, ${route.duration} drive. One-way drop & round trip available. Sedan, SUV, Maxi Cab. Toll included. 24/7 booking +91 84282 97982.`,
+        keywords: [`Chennai to ${route.to} cab`, `${route.to} taxi from Chennai`, `${route.to} one way cab`, `${route.to} drop taxi`, `${route.to} fare`],
         type: 'route',
         pageKey: route.id
       });
@@ -189,8 +189,8 @@ const SEOValidator = () => {
       pages.push({
         path: `/locations/${locality.slug}`,
         title,
-        description: `Reliable rides from ${locality.name}. Airport transfers, outstation to Tirupati, Pondicherry, Bangalore. Doorstep pickup, 24/7.`,
-        keywords: [`${locality.name} cab service`, `taxi ${locality.name} Chennai`],
+        description: `Reliable rides from ${locality.name}. Airport transfers, outstation to Tirupati, Pondicherry, Bangalore. Doorstep pickup, 24/7. Call +91 8428297982.`,
+        keywords: [`${locality.name} cab service`, `taxi ${locality.name} Chennai`, `${locality.name} airport cab`, `outstation from ${locality.name}`, `${locality.name} drop taxi`],
         type: 'locality',
         pageKey: locality.slug
       });

@@ -64,9 +64,9 @@ const RoutePageTemplate = ({
   const pageUrl = `https://cabschennai.in/${slug}`;
   // SEO-optimized title under 60 chars
   const pageTitle = `Chennai to ${to} Cab ₹${sedanFare} | ${distance}`;
-  // Meta description under 160 chars - avoids repeating keywords from title
-  const pageDescription = `${to} from ₹${sedanFare}. ${distance}, ${duration}. One-way & round trip. Sedan, SUV, Maxi. 24/7 booking +91 84282 97982.`;
-  // Unique keywords per route - focus on destination-specific terms
+  // Meta description 150-160 chars - rich with unique route details
+  const pageDescription = `Chennai to ${to} cab from ₹${sedanFare}. ${distance} journey, ${duration} drive. One-way drop & round trip available. Sedan, SUV, Maxi Cab. Toll included. 24/7 booking +91 84282 97982.`;
+  // 5 unique keywords per route - prevents cannibalization
   const pageKeywords = [
     `Chennai to ${to} cab`,
     `${to} taxi from Chennai`,
