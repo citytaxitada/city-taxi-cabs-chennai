@@ -160,15 +160,15 @@ const SEODashboard = () => {
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="issues" className="mt-0 space-y-4" key={`issues-${refreshKey}`}>
+          <TabsContent value="issues" className="mt-0 space-y-4">
             <SEOValidator />
           </TabsContent>
 
-          <TabsContent value="urls" className="mt-0 space-y-4" key={`urls-${refreshKey}`}>
+          <TabsContent value="urls" className="mt-0 space-y-4">
             <URLIssuesTable />
           </TabsContent>
 
-          <TabsContent value="keywords" className="mt-0 space-y-4" key={`keywords-${refreshKey}`}>
+          <TabsContent value="keywords" className="mt-0 space-y-4">
             <KeywordsAnalyzer />
           </TabsContent>
         </Tabs>
