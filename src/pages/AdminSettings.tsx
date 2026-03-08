@@ -443,19 +443,19 @@ export default function AdminSettings() {
             </Card>
 
             {/* Core Web Vitals */}
-            <CompactPerformanceMonitor />
+            <CompactPerformanceMonitor key={`perf-${refreshKey}`} />
 
             {/* Unified SEO Dashboard */}
-            <SEODashboard />
+            <SEODashboard key={`seo-${refreshKey}`} />
 
             {/* URL Audit Dashboard */}
-            <URLAuditDashboard />
+            <URLAuditDashboard key={`url-${refreshKey}`} />
 
             {/* Redirect Manager */}
-            <RedirectManager />
+            <RedirectManager key={`redirect-${refreshKey}`} />
 
             {/* Content Uniqueness Scanner */}
-            <ContentUniquenessScanner />
+            <ContentUniquenessScanner key={`content-${refreshKey}`} />
 
             {/* Sitemap & Indexing */}
             <Card>
