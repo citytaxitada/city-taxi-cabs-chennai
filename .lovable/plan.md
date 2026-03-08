@@ -1,75 +1,130 @@
 
 
-# Fix Soft 404s, Canonical Conflicts, and Improve Indexing for 40+ Pages
+# Performance Optimization Plan: Mobile Score 64 to 93+
 
-## Problem Summary
+## Current Scores (from PageSpeed report Feb 10, 2026)
+- Performance: **64** (target: 93+)
+- Accessibility: **93** (target: 95+ -- fix touch targets)
+- Best Practices: **100** (maintain)
+- SEO: **100** (maintain)
 
-| Issue | Count | Root Cause |
-|-------|-------|------------|
-| Soft 404s | 3 URLs | Non-existent URL variants hitting the SPA catch-all (returns 200 + thin content) |
-| Canonical conflicts | 6 URLs | Query-param variants and `/shop` ghost URL getting crawled |
-| Discovered - not indexed | 40 pages | SPA renders empty `<div id="root">` to Googlebot; no server-side HTML |
+---
 
-## Plan
+## Root Causes Identified
 
-### 1. Fix Soft 404s with 301 Redirects in App.tsx
-Add `<Navigate>` routes for the 3 incorrect URLs that Google crawled:
-- `/reliable-cab-booking-service-in-chennai` → `/reliable-cab-booking-service`
-- `/reliable-cab-booking-in-chennai` → `/reliable-cab-booking-service`
-- `/book-reliable-cabs-in-chennai` → `/book-reliable-cab-in-chennai`
+### 1. Render-Blocking: Google Fonts loaded via `<link>` in index.html
+The font stylesheet preload/print-swap trick at line 21-23 of `index.html` still causes a render-blocking request. The inline critical CSS already defines the `Inter` font-family with system-ui fallback, so we can defer font loading further.
 
-Also add `/shop` → `/` redirect (ghost URL from screenshot).
+### 2. Framer Motion loaded on homepage (Services.tsx)
+`framer-motion` is imported in `Services.tsx` which is lazy-loaded but still pulls in ~45KB+ of animation JS. The Services component is below-the-fold and uses simple fade-in animations that can be replaced with CSS `@keyframes` + Intersection Observer or just CSS-only animations.
 
-### 2. Fix Canonical Conflicts
-- `/routes?search={search_term_string}` and `/?s={search_term}` — These are query-param variants. Add a small component in `App.tsx` that strips unknown query params on mount, and the existing `SEOHead.tsx` canonical tags (which don't include query params) already handle the canonical signal. No code change needed for canonical — it's already self-referencing without query params.
-- The remaining 4 conflict URLs (`/airport-transfers`, `/travel-guide`, `/chennai/besant-nagar`) are likely Google choosing the homepage as canonical because Googlebot sees identical empty HTML for all routes. This is the SPA rendering problem.
+### 3. Large inline critical CSS in index.html
+74 lines of inline CSS in `<head>` increases HTML document size and time-to-first-byte. Some of it duplicates Tailwind output. Can be trimmed to only truly critical above-the-fold styles.
 
-### 3. Fix the Core SPA Rendering Problem (40 "Not Indexed" Pages)
-This is the critical fix. Googlebot fetches the page, gets `index.html` with an empty `<div id="root">`, and the noscript fallback only has generic content with no page-specific information. 
+### 4. Call button has `animate-pulse` running continuously
+The call button in `FloatingButtons.tsx` (line 279) has `animate-pulse` which causes constant GPU compositing, hurting performance on mobile. This is also flagged for touch targets.
 
-**Solution: Create a prerender edge function** that serves full HTML to search engine bots.
+### 5. Touch target sizing issues (Accessibility 93 to 95+)
+From the screenshots, three elements fail touch target requirements:
+- Cookie consent close button -- already `min-h-[48px] min-w-[48px]`, but the rendered class may not apply correctly due to Radix button size override
+- WhatsApp button -- `w-12 h-12` (48px) but the inner gradient wrapper may reduce clickable area
+- Call button -- same issue
 
-Create `supabase/functions/prerender/index.ts`:
-- Detects bot User-Agents (Googlebot, Bingbot, etc.)
-- For each known route, returns a complete HTML page with:
-  - Proper `<title>`, `<meta description>`, `<link rel="canonical">`
-  - JSON-LD structured data
-  - Visible text content (H1, paragraphs, internal links)
-  - For TN location pages: fetches content from database
-- For non-bot requests: returns a redirect to the SPA
+### 6. GA4 inline script is parser-blocking
+The inline `<script>` block at lines 153-158 of `index.html` (gtag config) executes synchronously even though the external script uses `defer`. This blocks parsing.
 
-**However**, since the site is hosted on Lovable/static hosting, we cannot intercept requests at the server level to route bots to the edge function.
+### 7. Excessive JSON-LD schema on homepage
+The Index.tsx schema graph is ~300 lines of JSON-LD injected as a single script tag. This adds to DOM parsing time on mobile.
 
-**Alternative approach — Massively expand `index.html` noscript content:**
+---
 
-Expand the `<noscript>` block in `index.html` to include:
-- Links to ALL 40+ key pages (routes, services, TN districts, Chennai localities)
-- This gives Googlebot a full link graph to discover and associate content with URLs
+## Implementation Plan
 
-**Plus — Add a `_prerender` edge function** that the admin can use to generate static HTML snapshots and submit to Google via the Indexing API.
+### File 1: `src/components/Services.tsx`
+**Replace framer-motion with CSS-only animations**
+- Remove `import { motion } from "framer-motion"` (line 7)
+- Replace `<motion.article>` with plain `<article>` elements
+- Add a CSS class `animate-fade-in-up` using Intersection Observer via a simple `useEffect` or just CSS `@keyframes` with `animation-timeline: view()` fallback
+- This removes the entire `framer-motion` chunk (~45KB gzip) from the critical path
 
-### 4. Enhance NotFound.tsx for Proper 404 Signaling
-Update `NotFound.tsx` to:
-- Set `<meta name="robots" content="noindex">` via Helmet
-- Add a `<meta name="prerender-status-code" content="404">` tag
-- This tells Google this is a real 404, not a soft 404
+### File 2: `src/components/FloatingButtons.tsx`
+**Fix touch targets and remove animate-pulse**
+- Remove `animate-pulse` from the Call button (line 279) -- continuous animation wastes GPU
+- Increase outer touch target wrappers to ensure 48x48px minimum clickable area with proper spacing
+- Add `min-h-[48px] min-w-[48px]` to WhatsApp button and Call anchor wrappers
+- Ensure 8px minimum spacing between stacked floating buttons
 
-### 5. Expand Internal Linking in noscript Fallback
-Update `index.html` noscript section to include links to all 38 TN districts, all Chennai localities, all route pages, and all service pages. This is the single most impactful change for crawler discovery.
+### File 3: `src/components/CookieConsent.tsx`
+**Fix close button touch target**
+- The close button already has `h-12 w-12 min-h-[48px] min-w-[48px]` but needs `shrink-0` to prevent flex compression
+- Add `flex-shrink-0` to ensure the button maintains its 48px size even in tight flex layouts
 
-### 6. Resubmit All URLs via IndexNow
-After deploying, trigger IndexNow submission for all 442 URLs to prompt re-crawling.
+### File 4: `index.html`
+**Optimize render-blocking resources and GA script**
+- Move the Google Font `<link rel="preload">` and `<link rel="stylesheet">` to use `requestIdleCallback` JS loading instead of `<link>` tags, or remove them entirely and rely on the system font stack already defined in critical CSS (strongest approach)
+- Wrap the inline GA4 config script in a `setTimeout` or move it to `defer` execution
+- Trim critical CSS: remove duplicated grid/flex utility definitions that Tailwind already provides
+- Update stale `meta name="date"` from `2026-01-11` to dynamic (or remove -- SEOHead handles it)
 
-## Files to Change
+### File 5: `src/index.css`
+**Add CSS-only scroll-triggered animations** (replacement for framer-motion)
+- Add `@keyframes fade-in-up` animation
+- Add `.animate-on-scroll` class using `animation-timeline: view()` for modern browsers with a fallback using `.is-visible` class toggled by a tiny Intersection Observer
 
-| File | Change |
-|------|--------|
-| `src/App.tsx` | Add 4 redirect routes for soft 404 URLs |
-| `src/pages/NotFound.tsx` | Add noindex meta + 404 status meta + useful links |
-| `index.html` | Expand noscript with links to all 442 pages |
-| `public/robots.txt` | Remove `Crawl-delay` for Googlebot (slows crawl budget) |
+### File 6: `vite.config.ts`
+**Remove framer-motion from manual chunks** (since it will no longer be imported)
+- Remove `'motion': ['framer-motion']` from `manualChunks` (line 162)
 
-## Technical Detail
+---
 
-The "Discovered - not indexed" status with "Last crawled: N/A" means Google discovered these URLs (via sitemap) but **never actually rendered them**. This is a crawl budget issue compounded by the SPA problem. The expanded noscript content and removal of Googlebot crawl-delay will help Google justify spending render budget on these pages.
+## Summary of Performance Impact
+
+| Change | Estimated Impact |
+|--------|-----------------|
+| Remove framer-motion from homepage | -45KB JS, faster TTI |
+| Remove animate-pulse from Call button | Reduces continuous GPU compositing |
+| Defer/remove Google Fonts link | Eliminates render-blocking request |
+| Defer GA4 inline script | Reduces parser-blocking time |
+| Trim inline critical CSS | Smaller HTML document, faster TTFB |
+| Fix touch targets | Accessibility 93 to 95+ |
+
+## Technical Details
+
+### CSS Animation Replacement (for framer-motion)
+```css
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-on-scroll {
+  opacity: 0;
+  animation: fade-in-up 0.5s ease-out forwards;
+  animation-play-state: paused;
+}
+.animate-on-scroll.is-visible {
+  animation-play-state: running;
+}
+```
+
+### Intersection Observer (lightweight, ~10 lines)
+```typescript
+useEffect(() => {
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('is-visible');
+    }),
+    { threshold: 0.1, rootMargin: '-100px' }
+  );
+  document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+  return () => observer.disconnect();
+}, []);
+```
+
+### Files Modified (6 total)
+1. `src/components/Services.tsx` -- Remove framer-motion, use CSS animations
+2. `src/components/FloatingButtons.tsx` -- Fix touch targets, remove animate-pulse
+3. `src/components/CookieConsent.tsx` -- Fix close button flex-shrink
+4. `index.html` -- Defer fonts/GA, trim critical CSS
+5. `src/index.css` -- Add scroll animation CSS
+6. `vite.config.ts` -- Clean up manual chunks
 
