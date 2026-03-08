@@ -53,83 +53,6 @@ const Footer = () => {
     navigate('/#booking');
   };
 
-  // LocalBusiness Schema for Footer
-  const localBusinessSchema = useMemo(() => ({
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "@id": "https://cabschennai.in/#localbusiness",
-    "name": "City Cabs Chennai",
-    "alternateName": "City Cabs Outstation",
-    "description": "Chennai's trusted outstation cab service. Airport transfers, one-way drops, round trips across Tamil Nadu.",
-    "url": "https://cabschennai.in",
-    "telephone": "+91-8428297982",
-    "email": "booking@cabschennai.in",
-    "image": "https://cabschennai.in/city-cabs-logo-512.png",
-    "logo": "https://cabschennai.in/city-cabs-logo-512.png",
-    "priceRange": "₹₹",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
-      "addressLocality": "Chennai",
-      "addressRegion": "Tamil Nadu",
-      "postalCode": "600101",
-      "addressCountry": "IN"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 13.0827,
-      "longitude": 80.2707
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      "opens": "00:00",
-      "closes": "23:59"
-    },
-    "aggregateRating": {
-      "@id": "https://cabschennai.in/#aggregaterating"
-    },
-    "areaServed": [{
-      "@type": "City",
-      "name": "Chennai"
-    }, {
-      "@type": "State",
-      "name": "Tamil Nadu"
-    }, {
-      "@type": "Country",
-      "name": "India"
-    }],
-    "sameAs": ["https://www.facebook.com/www.citytaxi.co.in/", "https://x.com/AirportTaxi_Cab", "https://www.instagram.com/city_taxi_chennai/", "https://www.linkedin.com/in/city-taxi-461053227/", "https://www.youtube.com/@taxitrends"],
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Cab Services",
-      "itemListElement": [{
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Outstation Taxi"
-        }
-      }, {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Airport Transfer"
-        }
-      }, {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "One Way Cab"
-        }
-      }, {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Round Trip Taxi"
-        }
-      }]
-    }
-  }), []);
   return <footer className="bg-card border-t" role="contentinfo">
       {/* Book Now CTA */}
       <div className="container px-4 py-6 text-center border-b">
@@ -323,11 +246,6 @@ const Footer = () => {
           <p className="mt-1">Trusted by 10,000+ customers across Tamil Nadu</p>
         </div>
       </div>
-
-      {/* LocalBusiness Schema */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{
-      __html: JSON.stringify(localBusinessSchema)
-    }} />
     </footer>;
 };
 export default Footer;
