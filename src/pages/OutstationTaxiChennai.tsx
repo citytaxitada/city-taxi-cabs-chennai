@@ -55,11 +55,36 @@ const OutstationTaxiChennai = () => {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "LocalBusiness",
+        "@id": `${pageUrl}#localbusiness`,
+        "name": "City Cabs Chennai",
+        "image": "https://cabschennai.in/city-cabs-logo-new.webp",
+        "telephone": "+918428297982",
+        "url": "https://cabschennai.in",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
+          "addressLocality": "Chennai",
+          "addressRegion": "Tamil Nadu",
+          "postalCode": "600101",
+          "addressCountry": "IN"
+        },
+        "priceRange": "₹₹",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "bestRating": "5",
+          "worstRating": "1",
+          "ratingCount": "2450",
+          "reviewCount": "1850"
+        }
+      },
+      {
         "@type": "Service",
         "@id": `${pageUrl}#service`,
         "name": "Outstation Taxi Service Chennai",
         "serviceType": "Outstation Cab Service",
-        "provider": { "@id": "https://cabschennai.in/#organization" },
+        "provider": { "@id": `${pageUrl}#localbusiness` },
         "areaServed": { "@type": "State", "name": "Tamil Nadu" },
         "description": "Premium outstation taxi service from Chennai to all major cities. One-way drops, round trips, drop taxi, corporate travel.",
         "offers": {
@@ -68,14 +93,6 @@ const OutstationTaxiChennai = () => {
           "highPrice": "25",
           "priceCurrency": "INR",
           "unitText": "per kilometer"
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.8",
-          "bestRating": "5",
-          "worstRating": "1",
-          "ratingCount": "2450",
-          "reviewCount": "1850"
         }
       },
       {

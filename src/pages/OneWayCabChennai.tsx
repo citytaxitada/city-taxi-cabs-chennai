@@ -63,18 +63,21 @@ const OneWayCabChennai = () => {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Service",
-        "@id": `${pageUrl}#service`,
-        "name": "One Way Cab Service Chennai",
-        "serviceType": "One Way Drop Service",
-        "provider": { "@id": "https://cabschennai.in/#organization" },
-        "description": "Pay only for one-way travel from Chennai. No return charges.",
-        "offers": {
-          "@type": "AggregateOffer",
-          "lowPrice": "2220",
-          "highPrice": "7600",
-          "priceCurrency": "INR"
+        "@type": "LocalBusiness",
+        "@id": `${pageUrl}#localbusiness`,
+        "name": "City Cabs Chennai",
+        "image": "https://cabschennai.in/city-cabs-logo-new.webp",
+        "telephone": "+918428297982",
+        "url": "https://cabschennai.in",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
+          "addressLocality": "Chennai",
+          "addressRegion": "Tamil Nadu",
+          "postalCode": "600101",
+          "addressCountry": "IN"
         },
+        "priceRange": "₹₹",
         "aggregateRating": {
           "@type": "AggregateRating",
           "ratingValue": "4.8",
@@ -82,6 +85,20 @@ const OneWayCabChennai = () => {
           "worstRating": "1",
           "ratingCount": "2450",
           "reviewCount": "1850"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": `${pageUrl}#service`,
+        "name": "One Way Cab Service Chennai",
+        "serviceType": "One Way Drop Service",
+        "provider": { "@id": `${pageUrl}#localbusiness` },
+        "description": "Pay only for one-way travel from Chennai. No return charges.",
+        "offers": {
+          "@type": "AggregateOffer",
+          "lowPrice": "2220",
+          "highPrice": "7600",
+          "priceCurrency": "INR"
         }
       },
       {

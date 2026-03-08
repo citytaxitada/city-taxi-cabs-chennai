@@ -99,16 +99,21 @@ const RoutePageTemplate = ({
         ]
       },
       {
-        "@type": "TaxiService",
-        "@id": `${pageUrl}#taxiservice`,
-        "name": `${from} to ${to} Taxi Service`,
-        "description": `Reliable cab service from ${from} to ${to}. ${distance}, ${duration}. Sedan, SUV, and Maxi Cab options available.`,
-        "provider": { "@id": "https://cabschennai.in/#organization" },
-        "areaServed": [
-          { "@type": "City", "name": from },
-          { "@type": "City", "name": to }
-        ],
-        "serviceType": ["One Way Cab", "Round Trip", "Airport Transfer"],
+        "@type": "LocalBusiness",
+        "@id": `${pageUrl}#localbusiness`,
+        "name": "City Cabs Chennai",
+        "image": "https://cabschennai.in/city-cabs-logo-new.webp",
+        "telephone": "+918428297982",
+        "url": "https://cabschennai.in",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
+          "addressLocality": "Chennai",
+          "addressRegion": "Tamil Nadu",
+          "postalCode": "600101",
+          "addressCountry": "IN"
+        },
+        "priceRange": "₹₹",
         "aggregateRating": {
           "@type": "AggregateRating",
           "ratingValue": "4.8",
@@ -116,7 +121,19 @@ const RoutePageTemplate = ({
           "worstRating": "1",
           "ratingCount": "2450",
           "reviewCount": "1850"
-        },
+        }
+      },
+      {
+        "@type": "TaxiService",
+        "@id": `${pageUrl}#taxiservice`,
+        "name": `${from} to ${to} Taxi Service`,
+        "description": `Reliable cab service from ${from} to ${to}. ${distance}, ${duration}. Sedan, SUV, and Maxi Cab options available.`,
+        "provider": { "@id": `${pageUrl}#localbusiness` },
+        "areaServed": [
+          { "@type": "City", "name": from },
+          { "@type": "City", "name": to }
+        ],
+        "serviceType": ["One Way Cab", "Round Trip", "Airport Transfer"],
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": `${from} to ${to} Cab Fares`,
@@ -137,27 +154,6 @@ const RoutePageTemplate = ({
               "priceSpecification": { "@type": "PriceSpecification", "price": maxiCabFare.replace(/[^0-9]/g, ''), "priceCurrency": "INR" }
             }
           ]
-        }
-      },
-      {
-        "@type": "Product",
-        "name": `${from} to ${to} Cab Booking`,
-        "description": pageDescription,
-        "brand": { "@id": "https://cabschennai.in/#organization" },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.8",
-          "bestRating": "5",
-          "worstRating": "1",
-          "ratingCount": "2450",
-          "reviewCount": "1850"
-        },
-        "offers": {
-          "@type": "AggregateOffer",
-          "lowPrice": sedanFare.replace(/[^0-9]/g, ''),
-          "highPrice": maxiCabFare.replace(/[^0-9]/g, ''),
-          "priceCurrency": "INR",
-          "availability": "https://schema.org/InStock"
         }
       },
       {

@@ -300,7 +300,7 @@ const Index = () => {
           "offerCount": "6",
           "availability": "https://schema.org/InStock"
         },
-        "aggregateRating": { "@id": "https://cabschennai.in/#aggregaterating" }
+        "review": { "@id": "https://cabschennai.in/#review1" }
       },
       // GeoShape for service area
       {
