@@ -163,6 +163,11 @@ const App = () => (
           {/* Redirect common booking URLs to homepage */}
           <Route path="/book" element={<Navigate to="/#home" replace />} />
           <Route path="/booking" element={<Navigate to="/#home" replace />} />
+          {/* Fix Soft 404s - redirect ghost URLs to correct pages */}
+          <Route path="/reliable-cab-booking-service-in-chennai" element={<Navigate to="/reliable-cab-booking-service" replace />} />
+          <Route path="/reliable-cab-booking-in-chennai" element={<Navigate to="/reliable-cab-booking-service" replace />} />
+          <Route path="/book-reliable-cabs-in-chennai" element={<Navigate to="/book-reliable-cab-in-chennai" replace />} />
+          <Route path="/shop" element={<Navigate to="/" replace />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<Suspense fallback={<PageLoader />}><NotFound /></Suspense>} />
         </Routes>

@@ -1,5 +1,6 @@
 import { useLocation, Link } from "react-router-dom";
 import { useEffect } from "react";
+import { Helmet } from "react-helmet";
 
 const NotFound = () => {
   const location = useLocation();
@@ -9,15 +10,33 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">Oops! Page not found</p>
-        <Link to="/" className="text-primary underline hover:text-primary/90">
-          Return to Home
-        </Link>
+    <>
+      <Helmet>
+        <meta name="robots" content="noindex, nofollow" />
+        <meta name="prerender-status-code" content="404" />
+        <title>Page Not Found | City Cabs Chennai</title>
+      </Helmet>
+      <div className="flex min-h-screen items-center justify-center bg-muted">
+        <div className="text-center max-w-md px-4">
+          <h1 className="mb-4 text-4xl font-bold">404</h1>
+          <p className="mb-6 text-xl text-muted-foreground">Oops! Page not found</p>
+          <p className="mb-6 text-sm text-muted-foreground">
+            The page <code className="bg-background px-1 rounded">{location.pathname}</code> does not exist.
+          </p>
+          <div className="flex flex-col gap-3 items-center">
+            <Link to="/" className="text-primary underline hover:text-primary/90 font-medium">
+              Return to Home
+            </Link>
+            <div className="flex gap-4 text-sm">
+              <Link to="/services" className="text-primary underline hover:text-primary/90">Services</Link>
+              <Link to="/routes" className="text-primary underline hover:text-primary/90">Routes</Link>
+              <Link to="/locations" className="text-primary underline hover:text-primary/90">Locations</Link>
+              <Link to="/contact" className="text-primary underline hover:text-primary/90">Contact</Link>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </>
   );
 };
 
