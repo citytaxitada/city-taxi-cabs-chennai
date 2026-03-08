@@ -1,120 +1,130 @@
 
 
-# Performance Fix Plan: Score 65 to 90+
+# Performance Optimization Plan: Mobile Score 64 to 93+
 
-## Current Metrics (from PageSpeed report)
-- **FCP: 4.4s** (target: <1.8s)
-- **LCP: 5.9s** (target: <2.5s) -- LCP element is the hero `<p>` description text, with 2,340ms render delay
-- **TBT: 60ms** (good)
-- **CLS: 0** (good)
-- **SI: 6.0s** (target: <3.4s)
-- Performance: **65** | Accessibility: **93** | Best Practices: **100** | SEO: **100**
-
-## Root Causes from PageSpeed Report
-
-### 1. Reduce unused JavaScript -- 266 KiB savings
-Biggest offenders on the homepage critical path:
-- `charts-DUYOiG86.js` -- **108 KiB** (recharts, never used on homepage)
-- `motion-Borxdfw9.js` -- **37 KiB** (framer-motion chunk still bundled even though no imports exist)
-- `supabase-BHf4YMC9.js` -- **42 KiB** (loaded eagerly for Supabase client init)
-- `index-DDr_rH09.js` -- **78 KiB** (main bundle, 31.6 KiB unused)
-
-### 2. Reduce unused CSS -- 16 KiB savings
-- `index-BQF0tCG2.css` -- 18.4 KiB transferred, 15.7 KiB unused on initial load
-
-### 3. LCP element render delay -- 2,340ms
-- The LCP is the hero `<p>` text. TTFB is 0ms, but element render delay is 2,340ms. This means JS is blocking the render. The critical chain: `index.html` (149ms) -> `index.css` (1,253ms) -> `index.js` (1,195ms) -> `workbox SW` (1,733ms).
-
-### 4. Cache TTL: None on all first-party assets -- 509 KiB
-- All JS/CSS chunks have `Cache-TTL: None`. This is a hosting/CDN config issue, not code.
-
-### 5. 3rd party impact
-- Google Tag Manager: **168 KiB, 182ms** main thread
-- Google Fonts: **134 KiB** (font files cached, 0ms thread time)
-- 3 long main-thread tasks: GTM (123ms + 92ms), react-vendor (140ms)
-
-### 6. Non-composited animation
-- `.running-border` uses `background-position-x` animation -- not GPU-composited, causes jank
-
-### 7. Render-blocking CSS
-- `index-BQF0tCG2.css` -- 19.2 KiB, 470ms blocking
-
-### 8. Forced reflow
-- `index-DDr_rH09.js:152:36665` -- 50ms reflow
-- `motion-Borxdfw9.js:1:90569` -- 0ms (still loaded!)
+## Current Scores (from PageSpeed report Feb 10, 2026)
+- Performance: **64** (target: 93+)
+- Accessibility: **93** (target: 95+ -- fix touch targets)
+- Best Practices: **100** (maintain)
+- SEO: **100** (maintain)
 
 ---
 
-## Implementation Plan (8 changes, ordered by impact)
+## Root Causes Identified
 
-### Change 1: Remove framer-motion from build entirely
-**File: `vite.config.ts`**
-- Remove `'motion': ['framer-motion']` from `manualChunks` -- this chunk is still being generated even though no code imports it, because Vite's manual chunks config forces the chunk creation
-- This eliminates the 37 KiB `motion-Borxdfw9.js` chunk
+### 1. Render-Blocking: Google Fonts loaded via `<link>` in index.html
+The font stylesheet preload/print-swap trick at line 21-23 of `index.html` still causes a render-blocking request. The inline critical CSS already defines the `Inter` font-family with system-ui fallback, so we can defer font loading further.
 
-### Change 2: Lazy-load recharts to eliminate 108 KiB from homepage
-**File: `vite.config.ts`**
-- Remove `'charts': ['recharts']` from `manualChunks` so recharts is only loaded by the pages that import it (Reports, PerformanceMonitor) -- none of which are the homepage
-- The chart UI component `src/components/ui/chart.tsx` imports `recharts` at top level. Since it's only used by admin pages (already lazy-loaded), this should naturally tree-shake. But the manual chunk config forces it into a named chunk that gets preloaded.
+### 2. Framer Motion loaded on homepage (Services.tsx)
+`framer-motion` is imported in `Services.tsx` which is lazy-loaded but still pulls in ~45KB+ of animation JS. The Services component is below-the-fold and uses simple fade-in animations that can be replaced with CSS `@keyframes` + Intersection Observer or just CSS-only animations.
 
-### Change 3: Replace running-border CSS animation with GPU-composited alternative
-**File: `src/index.css`**
-- The `running-border` class uses `background-position` animation which PageSpeed flagged as non-composited
-- Replace with a pseudo-element approach using `transform: translateX()` or remove the animation entirely and use a static gradient border
-- Simplest fix: replace with a static gradient border (removes continuous animation overhead)
+### 3. Large inline critical CSS in index.html
+74 lines of inline CSS in `<head>` increases HTML document size and time-to-first-byte. Some of it duplicates Tailwind output. Can be trimmed to only truly critical above-the-fold styles.
 
-### Change 4: Defer Google Tag Manager loading
-**File: `index.html`**
-- GTM is the biggest 3rd party offender: 168 KiB, 182ms main thread, creating 2 of 3 long tasks
-- Move GTM loading to after `load` event with a 3-second delay, or use `requestIdleCallback`
-- Change from `defer` to loading via JS after page is interactive
+### 4. Call button has `animate-pulse` running continuously
+The call button in `FloatingButtons.tsx` (line 279) has `animate-pulse` which causes constant GPU compositing, hurting performance on mobile. This is also flagged for touch targets.
 
-### Change 5: Self-host Inter font to eliminate Google Fonts 134 KiB 3rd party
-**File: `index.html` + font files**
-- Google Fonts downloads 2 woff2 files (84 KiB + 48 KiB = 132 KiB)
-- Option A: Remove Google Fonts entirely and use system font stack (already defined in critical CSS as fallback) -- saves 134 KiB and eliminates a 3rd party entirely
-- Option B: Self-host the woff2 files with proper cache headers
-- Recommend Option A (system fonts) for maximum performance gain
+### 5. Touch target sizing issues (Accessibility 93 to 95+)
+From the screenshots, three elements fail touch target requirements:
+- Cookie consent close button -- already `min-h-[48px] min-w-[48px]`, but the rendered class may not apply correctly due to Radix button size override
+- WhatsApp button -- `w-12 h-12` (48px) but the inner gradient wrapper may reduce clickable area
+- Call button -- same issue
 
-### Change 6: Reduce main bundle size by code-splitting heavy homepage imports
-**File: `src/components/Hero.tsx`**
-- `date-fns/format` is imported eagerly -- this pulls in date-fns into the main bundle
-- The `Calendar` component from `@/components/ui/calendar` uses `react-day-picker` which depends on `date-fns` -- these are needed for the booking form but could be loaded after initial paint
-- Wrap Calendar/date-fns behind dynamic import or accept current size (lower priority)
+### 6. GA4 inline script is parser-blocking
+The inline `<script>` block at lines 153-158 of `index.html` (gtag config) executes synchronously even though the external script uses `defer`. This blocks parsing.
 
-### Change 7: Reduce CSS bundle size (15.7 KiB unused)
-**File: `src/index.css`**
-- Remove unused utility classes: `.animate-flicker`, `.card-gradient-border`, `.seo-content-block`, `.aeo-answer`, and other classes not used on the homepage
-- Move admin-only CSS classes to a separate file imported only by admin pages
-- This reduces the render-blocking CSS from 19.2 KiB
-
-### Change 8: Fix Accessibility issues (93 to 95+)
-**File: `src/components/FloatingButtons.tsx` + `src/components/Hero.tsx`**
-- "Links do not have a discernible name" -- add `aria-label` to any icon-only links
-- "Touch targets do not have sufficient size or spacing" -- ensure 48x48px minimum with 8px spacing
-- "Uses ARIA roles only on compatible elements" -- audit and fix incorrect ARIA usage
+### 7. Excessive JSON-LD schema on homepage
+The Index.tsx schema graph is ~300 lines of JSON-LD injected as a single script tag. This adds to DOM parsing time on mobile.
 
 ---
 
-## Expected Impact
+## Implementation Plan
 
-| Change | Metric Impact | Size Savings |
-|--------|--------------|--------------|
-| Remove framer-motion chunk | FCP/LCP -200ms | -37 KiB JS |
-| Remove recharts from homepage | FCP/LCP -400ms | -108 KiB JS |
-| Fix running-border animation | CLS stability | GPU savings |
-| Defer GTM | FCP -180ms, TBT -215ms | Deferred 168 KiB |
-| Remove Google Fonts | FCP -300ms | -134 KiB |
-| Reduce CSS | FCP -100ms | -16 KiB CSS |
-| Fix accessibility | A11y 93 to 95+ | -- |
+### File 1: `src/components/Services.tsx`
+**Replace framer-motion with CSS-only animations**
+- Remove `import { motion } from "framer-motion"` (line 7)
+- Replace `<motion.article>` with plain `<article>` elements
+- Add a CSS class `animate-fade-in-up` using Intersection Observer via a simple `useEffect` or just CSS `@keyframes` with `animation-timeline: view()` fallback
+- This removes the entire `framer-motion` chunk (~45KB gzip) from the critical path
 
-**Total estimated JS/CSS savings: ~463 KiB deferred/removed from critical path**
-**Estimated new score: 88-95 (from 65)**
+### File 2: `src/components/FloatingButtons.tsx`
+**Fix touch targets and remove animate-pulse**
+- Remove `animate-pulse` from the Call button (line 279) -- continuous animation wastes GPU
+- Increase outer touch target wrappers to ensure 48x48px minimum clickable area with proper spacing
+- Add `min-h-[48px] min-w-[48px]` to WhatsApp button and Call anchor wrappers
+- Ensure 8px minimum spacing between stacked floating buttons
 
-## Files Modified (5 files)
-1. `vite.config.ts` -- Remove motion + charts manual chunks
-2. `src/index.css` -- Replace running-border animation, remove unused CSS
-3. `index.html` -- Defer GTM, remove Google Fonts
-4. `src/components/FloatingButtons.tsx` -- Fix touch targets + accessibility
-5. `src/components/Hero.tsx` -- Fix ARIA issues
+### File 3: `src/components/CookieConsent.tsx`
+**Fix close button touch target**
+- The close button already has `h-12 w-12 min-h-[48px] min-w-[48px]` but needs `shrink-0` to prevent flex compression
+- Add `flex-shrink-0` to ensure the button maintains its 48px size even in tight flex layouts
+
+### File 4: `index.html`
+**Optimize render-blocking resources and GA script**
+- Move the Google Font `<link rel="preload">` and `<link rel="stylesheet">` to use `requestIdleCallback` JS loading instead of `<link>` tags, or remove them entirely and rely on the system font stack already defined in critical CSS (strongest approach)
+- Wrap the inline GA4 config script in a `setTimeout` or move it to `defer` execution
+- Trim critical CSS: remove duplicated grid/flex utility definitions that Tailwind already provides
+- Update stale `meta name="date"` from `2026-01-11` to dynamic (or remove -- SEOHead handles it)
+
+### File 5: `src/index.css`
+**Add CSS-only scroll-triggered animations** (replacement for framer-motion)
+- Add `@keyframes fade-in-up` animation
+- Add `.animate-on-scroll` class using `animation-timeline: view()` for modern browsers with a fallback using `.is-visible` class toggled by a tiny Intersection Observer
+
+### File 6: `vite.config.ts`
+**Remove framer-motion from manual chunks** (since it will no longer be imported)
+- Remove `'motion': ['framer-motion']` from `manualChunks` (line 162)
+
+---
+
+## Summary of Performance Impact
+
+| Change | Estimated Impact |
+|--------|-----------------|
+| Remove framer-motion from homepage | -45KB JS, faster TTI |
+| Remove animate-pulse from Call button | Reduces continuous GPU compositing |
+| Defer/remove Google Fonts link | Eliminates render-blocking request |
+| Defer GA4 inline script | Reduces parser-blocking time |
+| Trim inline critical CSS | Smaller HTML document, faster TTFB |
+| Fix touch targets | Accessibility 93 to 95+ |
+
+## Technical Details
+
+### CSS Animation Replacement (for framer-motion)
+```css
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-on-scroll {
+  opacity: 0;
+  animation: fade-in-up 0.5s ease-out forwards;
+  animation-play-state: paused;
+}
+.animate-on-scroll.is-visible {
+  animation-play-state: running;
+}
+```
+
+### Intersection Observer (lightweight, ~10 lines)
+```typescript
+useEffect(() => {
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('is-visible');
+    }),
+    { threshold: 0.1, rootMargin: '-100px' }
+  );
+  document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+  return () => observer.disconnect();
+}, []);
+```
+
+### Files Modified (6 total)
+1. `src/components/Services.tsx` -- Remove framer-motion, use CSS animations
+2. `src/components/FloatingButtons.tsx` -- Fix touch targets, remove animate-pulse
+3. `src/components/CookieConsent.tsx` -- Fix close button flex-shrink
+4. `index.html` -- Defer fonts/GA, trim critical CSS
+5. `src/index.css` -- Add scroll animation CSS
+6. `vite.config.ts` -- Clean up manual chunks
 

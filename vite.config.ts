@@ -156,10 +156,6 @@ export default defineConfig(({ mode }) => ({
           'forms': ['react-hook-form', '@hookform/resolvers', 'zod'],
           // Data fetching
           'query': ['@tanstack/react-query'],
-          // Visualization - loaded on demand
-          'charts': ['recharts'],
-          // Animation - loaded on demand by pages that use it
-          'motion': ['framer-motion'],
           // Backend - loaded when needed
           'supabase': ['@supabase/supabase-js'],
         },
