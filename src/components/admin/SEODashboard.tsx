@@ -28,9 +28,6 @@ const SEODashboard = () => {
   const [lastIndexNowResult, setLastIndexNowResult] = useState<{ success: boolean; count: number } | null>(null);
   const [sitemapStats, setSitemapStats] = useState<{ totalUrls: number } | null>(null);
 
-  const handleRefresh = () => {
-    setRefreshKey(prev => prev + 1);
-  };
 
   const handleIndexNowSubmit = async () => {
     setIndexNowLoading(true);
