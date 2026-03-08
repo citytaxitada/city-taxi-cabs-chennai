@@ -1,7 +1,8 @@
 import { useState, useMemo, useEffect, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowLeft, Settings, FileText, Download, Send, Loader2, CheckCircle2, AlertCircle, RefreshCw } from 'lucide-react';
+import { ArrowLeft, Settings, FileText, Download, Send, Loader2, CheckCircle2, AlertCircle, RefreshCw, FileSpreadsheet } from 'lucide-react';
+import * as XLSX from 'xlsx';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -216,80 +217,89 @@ export default function AdminSettings() {
   }, []);
 
   // Master download all data as CSV/JSON
-  const handleDownloadAll = useCallback((format: 'csv' | 'json') => {
+  const handleDownloadAll = useCallback((format: 'csv' | 'json' | 'xlsx') => {
     const escapeCsv = (val: string) => `"${val.replace(/"/g, '""')}"`;
     const dateStr = new Date().toISOString().split('T')[0];
 
     const staticPages = Object.entries(pageSEO).map(([key, data]) => ({
-      page: key,
-      title: data.title,
-      titleLength: data.title.length,
-      description: data.description,
-      descLength: data.description.length,
-      keywords: data.keywords.join('; '),
-      keywordCount: data.keywords.length
+      Page: key,
+      Title: data.title,
+      'Title Length': data.title.length,
+      Description: data.description,
+      'Desc Length': data.description.length,
+      Keywords: data.keywords.join('; '),
+      'Keyword Count': data.keywords.length
     }));
 
     const routes = allRoutes.map(r => ({
-      route: `Chennai to ${r.to}`,
-      distance: r.distanceDisplay,
-      duration: r.duration,
-      sedanFare: r.sedanFare.min,
-      suvFare: r.suvFare.min,
-      type: r.destinationType
+      Route: `Chennai to ${r.to}`,
+      Distance: r.distanceDisplay,
+      Duration: r.duration,
+      'Sedan Fare': r.sedanFare.min,
+      'SUV Fare': r.suvFare.min,
+      Type: r.destinationType
     }));
 
     const localities = chennaiLocalities.map(l => ({
-      name: l.name,
-      zone: l.zone,
-      slug: l.slug,
-      pinCodes: l.pinCodes.join(', ')
+      Name: l.name,
+      Zone: l.zone,
+      Slug: l.slug,
+      'Pin Codes': l.pinCodes.join(', ')
     }));
 
-    if (format === 'json') {
-      const blob = new Blob([JSON.stringify({ staticPages, routes, localities }, null, 2)], { type: 'application/json' });
+    const downloadBlob = (blob: Blob, filename: string) => {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `admin-dashboard-data-${dateStr}.json`;
+      a.download = filename;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
+    };
+
+    if (format === 'xlsx') {
+      const wb = XLSX.utils.book_new();
+      const wsPages = XLSX.utils.json_to_sheet(staticPages);
+      wsPages['!cols'] = [{ wch: 20 }, { wch: 55 }, { wch: 12 }, { wch: 60 }, { wch: 12 }, { wch: 50 }, { wch: 14 }];
+      XLSX.utils.book_append_sheet(wb, wsPages, 'Static Pages');
+
+      const wsRoutes = XLSX.utils.json_to_sheet(routes);
+      wsRoutes['!cols'] = [{ wch: 30 }, { wch: 12 }, { wch: 12 }, { wch: 12 }, { wch: 12 }, { wch: 15 }];
+      XLSX.utils.book_append_sheet(wb, wsRoutes, 'Routes');
+
+      const wsLocalities = XLSX.utils.json_to_sheet(localities);
+      wsLocalities['!cols'] = [{ wch: 35 }, { wch: 10 }, { wch: 25 }, { wch: 35 }];
+      XLSX.utils.book_append_sheet(wb, wsLocalities, 'Localities');
+
+      const wbOut = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+      downloadBlob(new Blob([wbOut], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), `admin-dashboard-data-${dateStr}.xlsx`);
+    } else if (format === 'json') {
+      const jsonData = {
+        staticPages: staticPages.map(p => ({ page: p.Page, title: p.Title, titleLength: p['Title Length'], description: p.Description, descLength: p['Desc Length'], keywords: p.Keywords, keywordCount: p['Keyword Count'] })),
+        routes: routes.map(r => ({ route: r.Route, distance: r.Distance, duration: r.Duration, sedanFare: r['Sedan Fare'], suvFare: r['SUV Fare'], type: r.Type })),
+        localities: localities.map(l => ({ name: l.Name, zone: l.Zone, slug: l.Slug, pinCodes: l['Pin Codes'] }))
+      };
+      downloadBlob(new Blob([JSON.stringify(jsonData, null, 2)], { type: 'application/json' }), `admin-dashboard-data-${dateStr}.json`);
     } else {
       const lines: string[] = [];
-      
-      // Section 1: Static Pages
       lines.push('Page,Title,Title Length,Description,Desc Length,Keywords,Keyword Count');
       staticPages.forEach(p => {
-        lines.push([p.page, escapeCsv(p.title), p.titleLength, escapeCsv(p.description), p.descLength, escapeCsv(p.keywords), p.keywordCount].join(','));
+        lines.push([p.Page, escapeCsv(p.Title), p['Title Length'], escapeCsv(p.Description), p['Desc Length'], escapeCsv(p.Keywords), p['Keyword Count']].join(','));
       });
-
-      // Separator
       lines.push('');
       lines.push('--- Routes ---');
       lines.push('Route,Distance,Duration,Sedan Fare,SUV Fare,Type');
       routes.forEach(r => {
-        lines.push([escapeCsv(r.route), r.distance, r.duration, r.sedanFare, r.suvFare, r.type].join(','));
+        lines.push([escapeCsv(r.Route), r.Distance, r.Duration, r['Sedan Fare'], r['SUV Fare'], r.Type].join(','));
       });
-
-      // Separator
       lines.push('');
       lines.push('--- Localities ---');
       lines.push('Name,Zone,Slug,Pin Codes');
       localities.forEach(l => {
-        lines.push([escapeCsv(l.name), l.zone, l.slug, escapeCsv(l.pinCodes)].join(','));
+        lines.push([escapeCsv(l.Name), l.Zone, l.Slug, escapeCsv(l['Pin Codes'])].join(','));
       });
-
-      const blob = new Blob([lines.join('\n')], { type: 'text/csv' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `admin-dashboard-data-${dateStr}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+      downloadBlob(new Blob([lines.join('\n')], { type: 'text/csv' }), `admin-dashboard-data-${dateStr}.csv`);
     }
     toast.success(`Data exported as ${format.toUpperCase()}`);
   }, []);
@@ -329,6 +339,10 @@ export default function AdminSettings() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent>
+                <DropdownMenuItem onClick={() => handleDownloadAll('xlsx')}>
+                  <FileSpreadsheet className="h-4 w-4 mr-2" />
+                  Download as Excel
+                </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => handleDownloadAll('csv')}>
                   Download as CSV
                 </DropdownMenuItem>
