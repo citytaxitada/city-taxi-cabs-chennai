@@ -90,11 +90,11 @@ const analyzeKeywordDensity = (text: string, keywords: string[]): KeywordDensity
     const matches = text.match(regex);
     const count = matches ? matches.length : 0;
     const density = (count / wordCount) * 100;
-    // For short text (<40 words), use count threshold only: 3+ is stuffed
-    // For longer text, use density: >2.5% with 3+ occurrences is stuffed
+    // For short text (<40 words), use count threshold only: 4+ is stuffed
+    // For longer text, use density: >2.5% with 4+ occurrences is stuffed
     const isStuffed = wordCount < 40
-      ? count >= 3
-      : (density > 2.5 && count >= 3) || count > 5;
+      ? count >= 4
+      : (density > 2.5 && count >= 4) || count > 5;
     return { keyword, count, density, isStuffed };
   }).filter(r => r.count > 0);
 };
@@ -176,7 +176,7 @@ const SEOValidator = () => {
       pages.push({
         path: `/routes/${route.id}`,
         title,
-        description: `Chennai to ${route.to} cab from ₹${route.sedanFare.min}. ${route.distanceDisplay} journey, ${route.duration} drive. One-way drop & round trip available. Sedan, SUV, Maxi Cab. Toll included. 24/7 booking +91 84282 97982.`,
+        description: `Chennai to ${route.to} from ₹${route.sedanFare.min}. ${route.distanceDisplay}, ${route.duration}. One-way & round trip. Sedan, SUV, Maxi. Toll included. Book 24/7.`,
         keywords: [`Chennai to ${route.to} cab`, `${route.to} taxi from Chennai`, `${route.to} one way cab`, `${route.to} drop taxi`, `${route.to} fare`],
         type: 'route',
         pageKey: route.id

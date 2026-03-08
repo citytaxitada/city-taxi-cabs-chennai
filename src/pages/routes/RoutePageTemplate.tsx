@@ -65,7 +65,7 @@ const RoutePageTemplate = ({
   // SEO-optimized title under 60 chars
   const pageTitle = `Chennai to ${to} Cab ₹${sedanFare} | ${distance}`;
   // Meta description 150-160 chars - rich with unique route details
-  const pageDescription = `Chennai to ${to} cab from ₹${sedanFare}. ${distance} journey, ${duration} drive. One-way drop & round trip available. Sedan, SUV, Maxi Cab. Toll included. 24/7 booking +91 84282 97982.`;
+  const pageDescription = `Chennai to ${to} from ₹${sedanFare}. ${distance}, ${duration}. One-way & round trip. Sedan, SUV, Maxi. Toll included. Book 24/7.`;
   // 5 unique keywords per route - prevents cannibalization
   const pageKeywords = [
     `Chennai to ${to} cab`,
