@@ -292,10 +292,10 @@ serve(async (req) => {
       locationType = 'town' // New parameter for location type
     } = await req.json();
 
-    if (!GEMINI_API_KEY) {
+    if (!LOVABLE_API_KEY) {
       return new Response(JSON.stringify({ 
         success: false, 
-        error: 'GEMINI_API_KEY is not configured' 
+        error: 'LOVABLE_API_KEY is not configured' 
       }), {
         status: 500,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -503,68 +503,58 @@ Return ONLY the JSON object, no markdown code blocks, no other text.`;
 
     console.log(`Generating ${generateType} for ${locationName} (ID: ${locationId}, Type: ${locationType})`);
 
-    // Use Google Gemini Free Tier API directly
-    const combinedPrompt = `${systemPrompt}\n\n${userPrompt}`;
-    
+    // Use Lovable AI Gateway (OpenAI-compatible)
     const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`,
+      'https://ai.gateway.lovable.dev/v1/chat/completions',
       {
         method: 'POST',
         headers: {
+          'Authorization': `Bearer ${LOVABLE_API_KEY}`,
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          contents: [
-            { role: 'user', parts: [{ text: combinedPrompt }] }
+          model: 'google/gemini-3-flash-preview',
+          messages: [
+            { role: 'system', content: systemPrompt },
+            { role: 'user', content: userPrompt }
           ],
-          generationConfig: {
-            temperature: 0.7,
-            maxOutputTokens: 8192
-          }
+          temperature: 0.7,
+          max_tokens: 8192,
         }),
       }
     );
 
     if (!response.ok) {
       const errorText = await response.text();
-      console.error('Gemini API error:', response.status, errorText);
+      console.error('AI Gateway error:', response.status, errorText);
 
-      // Try to extract retry delay from Gemini error payload
+      let errorType: 'rate_limit' | 'quota_exhausted' | 'payment_required' | 'unknown' = 'unknown';
       let retryAfter = 60;
-      let errorType: 'rate_limit' | 'quota_exhausted' | 'unknown' = 'unknown';
 
-      try {
-        const parsed = JSON.parse(errorText);
-        const details = parsed?.error?.details;
-        const retryDelayRaw: string | undefined = details?.find((d: any) => d?.['@type']?.includes('RetryInfo'))?.retryDelay;
-        if (typeof retryDelayRaw === 'string') {
-          const m = retryDelayRaw.match(/(\d+)/);
-          if (m) retryAfter = Math.max(1, Number(m[1]));
-        }
-
-        const quotaFailure = details?.find((d: any) => d?.['@type']?.includes('QuotaFailure'));
-        const violations = quotaFailure?.violations ?? [];
-        const quotaIdJoined = violations.map((v: any) => String(v?.quotaId ?? '')).join(' ');
-        if (quotaIdJoined.includes('PerDay')) {
-          errorType = 'quota_exhausted';
-        } else if (response.status === 429 || parsed?.error?.status === 'RESOURCE_EXHAUSTED') {
-          errorType = 'rate_limit';
-        }
-      } catch {
-        // ignore JSON parse issues
-      }
-
-      // Important: return 200 so supabase.functions.invoke doesn't throw (prevents blank screen)
       if (response.status === 429) {
+        errorType = 'rate_limit';
+        retryAfter = 30;
         return new Response(
           JSON.stringify({
             success: false,
-            error:
-              errorType === 'quota_exhausted'
-                ? 'Gemini daily quota exhausted. Please try again tomorrow.'
-                : 'Rate limit exceeded. Please try again in a few moments.',
+            error: 'Rate limit exceeded. Please try again in a few moments.',
             errorType,
             retryAfter,
+          }),
+          {
+            status: 200,
+            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          }
+        );
+      }
+
+      if (response.status === 402) {
+        errorType = 'payment_required';
+        return new Response(
+          JSON.stringify({
+            success: false,
+            error: 'Payment required. Please add credits to your Lovable workspace.',
+            errorType,
           }),
           {
             status: 200,
@@ -576,7 +566,7 @@ Return ONLY the JSON object, no markdown code blocks, no other text.`;
       return new Response(
         JSON.stringify({
           success: false,
-          error: `Gemini API error: ${response.status}`,
+          error: `AI Gateway error: ${response.status}`,
           errorType,
         }),
         {
@@ -587,14 +577,14 @@ Return ONLY the JSON object, no markdown code blocks, no other text.`;
     }
 
     const aiResponse = await response.json();
-    const generatedText = aiResponse.candidates?.[0]?.content?.parts?.[0]?.text;
+    const generatedText = aiResponse.choices?.[0]?.message?.content;
 
     if (!generatedText) {
-      console.error('No content in Gemini response:', JSON.stringify(aiResponse));
+      console.error('No content in AI response:', JSON.stringify(aiResponse));
       return new Response(JSON.stringify({ 
         success: false, 
         error: 'No content generated from AI',
-        details: aiResponse.candidates?.[0]?.finishReason || 'Unknown'
+        details: aiResponse.choices?.[0]?.finish_reason || 'Unknown'
       }), {
         status: 500,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
