@@ -50,8 +50,8 @@ export const companyNAP = {
 // Each page has UNIQUE title, description, and keywords to prevent cannibalization
 export const pageSEO = {
   home: {
-    title: "Cabs in Chennai | Outstation & Airport Taxi | 24/7",
-    description: "Outstation and airport transfers from ₹13/km. One way drop, round trip, local rental. Verified drivers, transparent pricing. Call +91 8428297982.",
+    title: "Cabs in Chennai | Outstation Taxi | Book Now",
+    description: "Book cabs in Chennai for outstation trips, airport transfers & local rides. From ₹13/km. Sedan, SUV, Tempo Traveller. Professional drivers. Book now!",
     keywords: ["cabs in chennai", "taxi in chennai", "car rental in chennai", "car travels in chennai", "drop taxi", "one way cab Chennai", "online cab booking"],
     h1: "Cabs in Chennai - Outstation & Airport Taxi Service"
   },
