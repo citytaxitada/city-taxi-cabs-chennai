@@ -874,6 +874,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      calculate_word_count: { Args: { str: string }; Returns: number }
       generate_booking_reference: { Args: never; Returns: string }
       get_visitor_count: { Args: never; Returns: number }
       has_role: {
