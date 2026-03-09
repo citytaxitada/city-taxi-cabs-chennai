@@ -83,6 +83,23 @@ const TermsConditions = () => {
         }
       },
       {
+        "@type": "Organization",
+        "@id": "https://cabschennai.in/#organization",
+        "name": "City Cabs Chennai",
+        "url": "https://cabschennai.in",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://cabschennai.in/city-cabs-logo.webp"
+        },
+        "sameAs": [
+          "https://www.facebook.com/citycabschennai",
+          "https://www.instagram.com/citycabschennai",
+          "https://x.com/citycabschennai",
+          "https://www.linkedin.com/company/citycabschennai",
+          "https://www.youtube.com/@citycabschennai"
+        ]
+      },
+      {
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -129,7 +146,7 @@ const TermsConditions = () => {
         <title>Terms & Conditions - City Cabs Chennai</title>
         <meta name="description" content="Terms and Conditions for using City Cabs Chennai services. Read our terms before booking." />
         <meta name="keywords" content="terms and conditions, terms of service, City Cabs Chennai, booking terms, legal terms" />
-        <link rel="canonical" href="https://cabschennai.in/terms-conditions" />
+        
         
         {/* Open Graph */}
         <meta property="og:type" content="website" />

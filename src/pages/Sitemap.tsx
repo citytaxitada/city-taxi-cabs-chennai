@@ -60,6 +60,40 @@ const Sitemap = () => {
         ]
       },
       {
+        "@type": "Organization",
+        "@id": "https://cabschennai.in/#organization",
+        "name": "City Cabs Chennai",
+        "url": "https://cabschennai.in",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://cabschennai.in/city-cabs-logo.webp"
+        },
+        "sameAs": [
+          "https://www.facebook.com/citycabschennai",
+          "https://www.instagram.com/citycabschennai",
+          "https://x.com/citycabschennai",
+          "https://www.linkedin.com/company/citycabschennai",
+          "https://www.youtube.com/@citycabschennai"
+        ]
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://cabschennai.in/sitemap#localbusiness",
+        "name": "City Cabs Chennai",
+        "image": "https://cabschennai.in/city-cabs-logo-new.webp",
+        "telephone": "+918428297982",
+        "url": "https://cabschennai.in",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
+          "addressLocality": "Chennai",
+          "addressRegion": "Tamil Nadu",
+          "postalCode": "600101",
+          "addressCountry": "IN"
+        },
+        "priceRange": "₹₹"
+      },
+      {
         "@type": "ItemList",
         "@id": "https://cabschennai.in/sitemap#itemlist",
         "name": "Website Sections",
@@ -81,7 +115,7 @@ const Sitemap = () => {
         <title>Site Map - City Cabs Chennai | Complete Website Navigation</title>
         <meta name="description" content="Navigate City Cabs Chennai website easily. Find all pages including services, locations, routes, tariff, and booking information in one place." />
         <meta name="keywords" content="sitemap, city cabs chennai, website navigation, chennai taxi, outstation cab" />
-        <link rel="canonical" href="https://cabschennai.in/sitemap" />
+        
         <meta property="og:title" content="Site Map - City Cabs Chennai" />
         <meta property="og:description" content="Complete website navigation for City Cabs Chennai outstation taxi service." />
         <meta property="og:url" content="https://cabschennai.in/sitemap" />

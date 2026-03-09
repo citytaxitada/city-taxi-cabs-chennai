@@ -162,7 +162,7 @@ const Blog = () => {
         <title>Blog - Travel Tips & Guides | City Cabs Chennai</title>
         <meta name="description" content="Read our latest blog posts about travel destinations, tips for outstation trips, airport transfers, and more from City Cabs Chennai." />
         <meta name="keywords" content="chennai travel blog, outstation travel tips, chennai tourist destinations, airport transfer guide" />
-        <link rel="canonical" href="https://cabschennai.in/blog" />
+        
         <script type="application/ld+json">
           {JSON.stringify(schemaGraph)}
         </script>

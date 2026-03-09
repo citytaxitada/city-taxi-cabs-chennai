@@ -58,6 +58,48 @@ const DeliveryPolicy = () => {
         }
       },
       {
+        "@type": "LocalBusiness",
+        "@id": "https://cabschennai.in/delivery-policy#localbusiness",
+        "name": "City Cabs Chennai",
+        "image": "https://cabschennai.in/city-cabs-logo-new.webp",
+        "telephone": "+918428297982",
+        "url": "https://cabschennai.in",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
+          "addressLocality": "Chennai",
+          "addressRegion": "Tamil Nadu",
+          "postalCode": "600101",
+          "addressCountry": "IN"
+        },
+        "priceRange": "₹₹",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "bestRating": "5",
+          "worstRating": "1",
+          "ratingCount": "2450",
+          "reviewCount": "1850"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://cabschennai.in/#organization",
+        "name": "City Cabs Chennai",
+        "url": "https://cabschennai.in",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://cabschennai.in/city-cabs-logo.webp"
+        },
+        "sameAs": [
+          "https://www.facebook.com/citycabschennai",
+          "https://www.instagram.com/citycabschennai",
+          "https://x.com/citycabschennai",
+          "https://www.linkedin.com/company/citycabschennai",
+          "https://www.youtube.com/@citycabschennai"
+        ]
+      },
+      {
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -104,7 +146,7 @@ const DeliveryPolicy = () => {
         <title>Service Delivery Policy - City Cabs Chennai</title>
         <meta name="description" content="Service Delivery Policy for City Cabs Chennai. Learn about our commitment to timely and quality service." />
         <meta name="keywords" content="delivery policy, service standards, City Cabs Chennai, pickup time, service quality" />
-        <link rel="canonical" href="https://cabschennai.in/delivery-policy" />
+        
         
         {/* Open Graph */}
         <meta property="og:type" content="website" />

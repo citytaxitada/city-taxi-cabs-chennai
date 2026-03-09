@@ -151,7 +151,7 @@ const BestPractices = () => {
         <title>Best Practices - Cab Booking | City Cabs Chennai</title>
         <meta name="description" content="Best practices for booking and using cab services with City Cabs Chennai. Tips for a smooth and safe journey." />
         <meta name="keywords" content="cab booking tips, best practices, safety tips, City Cabs Chennai, travel guide, booking guide" />
-        <link rel="canonical" href="https://cabschennai.in/best-practices" />
+        
         
         {/* Open Graph */}
         <meta property="og:type" content="article" />

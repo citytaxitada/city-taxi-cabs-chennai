@@ -189,7 +189,7 @@ export default function ReliableCabService() {
         <meta name="description" content="Experience Chennai's most reliable cab service with City Cabs. Verified drivers, well-maintained vehicles, GPS tracking, 24/7 availability. Trusted by 10,000+ customers. Call +91 8428297982 for instant booking." />
         <meta name="keywords" content="reliable cab service Chennai, trusted taxi Chennai, verified drivers Chennai, clean cab Chennai, professional taxi service, Chennai reliable transport, safe cab booking Chennai, best taxi service Chennai" />
         <meta name="author" content="City Cabs Chennai" />
-        <link rel="canonical" href="https://cabschennai.in/reliable-cab-booking-service" />
+        
         <meta property="og:title" content="Reliable Cab Booking Service in Chennai - City Cabs" />
         <meta property="og:description" content="Chennai's most reliable taxi service with verified drivers and well-maintained vehicles. Book now for safe and comfortable travel." />
         <meta property="og:type" content="website" />
