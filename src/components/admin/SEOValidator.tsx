@@ -176,7 +176,7 @@ const SEOValidator = () => {
       pages.push({
         path: `/routes/${route.id}`,
         title,
-        description: `Chennai to ${route.to} from ₹${route.sedanFare.min}. ${route.distanceDisplay}, ${route.duration}. One-way & round trip. Sedan, SUV, Maxi. Toll included. Book 24/7.`,
+        description: `Chennai to ${route.to} cab from ₹${route.sedanFare.min}. ${route.distanceDisplay}, ${route.duration} drive. One-way drop & round trip. Sedan, SUV, Tempo Traveller. Toll extra. Safe drivers. Book now!`,
         keywords: [`Chennai to ${route.to} cab`, `${route.to} taxi from Chennai`, `${route.to} one way cab`, `${route.to} drop taxi`, `${route.to} fare`],
         type: 'route',
         pageKey: route.id
