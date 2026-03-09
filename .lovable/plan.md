@@ -1,130 +1,97 @@
+# SEObility Audit Remediation Plan — March 9, 2026
 
+## Audit Summary
 
-# Performance Optimization Plan: Mobile Score 64 to 93+
+| Segment | Current | Target | Action |
+|---------|---------|--------|--------|
+| Meta Information | 94% | 100% | Fix title + description |
+| Page Quality | 52% | 52% | SPA gap — no action (Google renders JS) |
+| Page Structure | 58% | 58% | SPA gap — no action |
+| Link Structure | 0% | 0% | SPA gap — no action |
+| Server | 100% | 100% | ✅ No change |
+| External Factors | 3% | — | User action (backlinks) |
 
-## Current Scores (from PageSpeed report Feb 10, 2026)
-- Performance: **64** (target: 93+)
-- Accessibility: **93** (target: 95+ -- fix touch targets)
-- Best Practices: **100** (maintain)
-- SEO: **100** (maintain)
+## Why Page Quality / Structure / Links show 0-58%
 
----
+SEObility is a **static HTML crawler** — it doesn't execute JavaScript or read `<noscript>` content. Since this is a React SPA, SEObility sees an empty `<div id="root"></div>`. However:
 
-## Root Causes Identified
-
-### 1. Render-Blocking: Google Fonts loaded via `<link>` in index.html
-The font stylesheet preload/print-swap trick at line 21-23 of `index.html` still causes a render-blocking request. The inline critical CSS already defines the `Inter` font-family with system-ui fallback, so we can defer font loading further.
-
-### 2. Framer Motion loaded on homepage (Services.tsx)
-`framer-motion` is imported in `Services.tsx` which is lazy-loaded but still pulls in ~45KB+ of animation JS. The Services component is below-the-fold and uses simple fade-in animations that can be replaced with CSS `@keyframes` + Intersection Observer or just CSS-only animations.
-
-### 3. Large inline critical CSS in index.html
-74 lines of inline CSS in `<head>` increases HTML document size and time-to-first-byte. Some of it duplicates Tailwind output. Can be trimmed to only truly critical above-the-fold styles.
-
-### 4. Call button has `animate-pulse` running continuously
-The call button in `FloatingButtons.tsx` (line 279) has `animate-pulse` which causes constant GPU compositing, hurting performance on mobile. This is also flagged for touch targets.
-
-### 5. Touch target sizing issues (Accessibility 93 to 95+)
-From the screenshots, three elements fail touch target requirements:
-- Cookie consent close button -- already `min-h-[48px] min-w-[48px]`, but the rendered class may not apply correctly due to Radix button size override
-- WhatsApp button -- `w-12 h-12` (48px) but the inner gradient wrapper may reduce clickable area
-- Call button -- same issue
-
-### 6. GA4 inline script is parser-blocking
-The inline `<script>` block at lines 153-158 of `index.html` (gtag config) executes synchronously even though the external script uses `defer`. This blocks parsing.
-
-### 7. Excessive JSON-LD schema on homepage
-The Index.tsx schema graph is ~300 lines of JSON-LD injected as a single script tag. This adds to DOM parsing time on mobile.
+- **Google** renders JavaScript and sees all content, headings, and links
+- The existing `<noscript>` fallback already has H1, 7 headings, 60+ internal links, and 250+ words
+- Adding hidden content outside `<noscript>` would risk Google cloaking penalties
+- **No action needed** — these scores reflect a tool limitation, not a real SEO problem
 
 ---
 
-## Implementation Plan
+## Fixes to Implement (4 items)
 
-### File 1: `src/components/Services.tsx`
-**Replace framer-motion with CSS-only animations**
-- Remove `import { motion } from "framer-motion"` (line 7)
-- Replace `<motion.article>` with plain `<article>` elements
-- Add a CSS class `animate-fade-in-up` using Intersection Observer via a simple `useEffect` or just CSS `@keyframes` with `animation-timeline: view()` fallback
-- This removes the entire `framer-motion` chunk (~45KB gzip) from the critical path
+### Fix 1: Deduplicate Page Title
+**File**: `index.html` (lines 47-48) + `src/config/seoConfig.ts` (home entry)
 
-### File 2: `src/components/FloatingButtons.tsx`
-**Fix touch targets and remove animate-pulse**
-- Remove `animate-pulse` from the Call button (line 279) -- continuous animation wastes GPU
-- Increase outer touch target wrappers to ensure 48x48px minimum clickable area with proper spacing
-- Add `min-h-[48px] min-w-[48px]` to WhatsApp button and Call anchor wrappers
-- Ensure 8px minimum spacing between stacked floating buttons
-
-### File 3: `src/components/CookieConsent.tsx`
-**Fix close button touch target**
-- The close button already has `h-12 w-12 min-h-[48px] min-w-[48px]` but needs `shrink-0` to prevent flex compression
-- Add `flex-shrink-0` to ensure the button maintains its 48px size even in tight flex layouts
-
-### File 4: `index.html`
-**Optimize render-blocking resources and GA script**
-- Move the Google Font `<link rel="preload">` and `<link rel="stylesheet">` to use `requestIdleCallback` JS loading instead of `<link>` tags, or remove them entirely and rely on the system font stack already defined in critical CSS (strongest approach)
-- Wrap the inline GA4 config script in a `setTimeout` or move it to `defer` execution
-- Trim critical CSS: remove duplicated grid/flex utility definitions that Tailwind already provides
-- Update stale `meta name="date"` from `2026-01-11` to dynamic (or remove -- SEOHead handles it)
-
-### File 5: `src/index.css`
-**Add CSS-only scroll-triggered animations** (replacement for framer-motion)
-- Add `@keyframes fade-in-up` animation
-- Add `.animate-on-scroll` class using `animation-timeline: view()` for modern browsers with a fallback using `.is-visible` class toggled by a tiny Intersection Observer
-
-### File 6: `vite.config.ts`
-**Remove framer-motion from manual chunks** (since it will no longer be imported)
-- Remove `'motion': ['framer-motion']` from `manualChunks` (line 162)
-
----
-
-## Summary of Performance Impact
-
-| Change | Estimated Impact |
-|--------|-----------------|
-| Remove framer-motion from homepage | -45KB JS, faster TTI |
-| Remove animate-pulse from Call button | Reduces continuous GPU compositing |
-| Defer/remove Google Fonts link | Eliminates render-blocking request |
-| Defer GA4 inline script | Reduces parser-blocking time |
-| Trim inline critical CSS | Smaller HTML document, faster TTFB |
-| Fix touch targets | Accessibility 93 to 95+ |
-
-## Technical Details
-
-### CSS Animation Replacement (for framer-motion)
-```css
-@keyframes fade-in-up {
-  from { opacity: 0; transform: translateY(40px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.animate-on-scroll {
-  opacity: 0;
-  animation: fade-in-up 0.5s ease-out forwards;
-  animation-play-state: paused;
-}
-.animate-on-scroll.is-visible {
-  animation-play-state: running;
-}
+**Current** (has "Chennai" repeated 2x):
+```
+Cabs in Chennai | Taxi in Chennai | 24/7 Service
 ```
 
-### Intersection Observer (lightweight, ~10 lines)
-```typescript
-useEffect(() => {
-  const observer = new IntersectionObserver(
-    (entries) => entries.forEach(e => {
-      if (e.isIntersecting) e.target.classList.add('is-visible');
-    }),
-    { threshold: 0.1, rootMargin: '-100px' }
-  );
-  document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
-  return () => observer.disconnect();
-}, []);
+**New** (unique keywords, adds "Outstation" differentiator + CTA):
+```
+Cabs in Chennai | Outstation Taxi | Book Now
 ```
 
-### Files Modified (6 total)
-1. `src/components/Services.tsx` -- Remove framer-motion, use CSS animations
-2. `src/components/FloatingButtons.tsx` -- Fix touch targets, remove animate-pulse
-3. `src/components/CookieConsent.tsx` -- Fix close button flex-shrink
-4. `index.html` -- Defer fonts/GA, trim critical CSS
-5. `src/index.css` -- Add scroll animation CSS
-6. `vite.config.ts` -- Clean up manual chunks
+- Length: ~350px (well under 580px max)
+- No word repetition
+- Adds "Outstation" keyword (high-intent differentiator)
+- "Book Now" CTA improves CTR
 
+Also update: `<meta name="title">`, OG title, Twitter title to stay consistent.
+
+### Fix 2: Shorten Meta Description to <1000px
+**File**: `index.html` (line 49)
+
+**Current** (1013px — 13px over limit):
+```
+Book cabs in Chennai for outstation trips, airport transfers & local rides. Taxi in Chennai from ₹13/km. Car rental in Chennai with professional drivers. Get quote now!
+```
+
+**New** (~960px, removes redundant "in Chennai"):
+```
+Book cabs in Chennai for outstation trips, airport transfers & local rides. From ₹13/km. Sedan, SUV, Tempo Traveller. Professional drivers. Book now!
+```
+
+Also sync OG/Twitter descriptions to the shorter version.
+
+### Fix 3: Add Static Hreflang Tags in `<head>`
+**File**: `index.html` (after line 7)
+
+Per the memory note, SEOHead.tsx is the single source of truth for dynamic pages. But for `index.html` specifically (the only page SEObility/static crawlers see), we need static hreflang for the homepage:
+
+```html
+<link rel="alternate" hreflang="en" href="https://cabschennai.in/" />
+<link rel="alternate" hreflang="en-IN" href="https://cabschennai.in/" />
+<link rel="alternate" hreflang="x-default" href="https://cabschennai.in/" />
+```
+
+Only 3 essential variants (en, en-IN, x-default) — not the full 21 from SEOHead.tsx, since this is only for the homepage static HTML.
+
+### Fix 4: Update Freshness Dates
+**File**: `index.html` (lines 11-12, 61)
+
+Update `date`, `last-modified`, and `og:updated_time` from `2026-03-08` to `2026-03-09`.
+
+---
+
+## Files Modified
+
+| File | Changes |
+|------|---------|
+| `index.html` | Title, meta description, hreflang, OG/Twitter sync, dates |
+| `src/config/seoConfig.ts` | Update `home` entry title + description to match |
+
+## What This Does NOT Fix (User Action Required)
+
+**External Factors (3%)** — Only 1 backlink from 1 referring domain. To improve:
+1. Register on Google My Business with cabschennai.in URL
+2. Submit to local business directories (JustDial, Sulekha, IndiaMART)
+3. Get listed on Tamil Nadu tourism partner sites
+4. Create shareable content that earns natural backlinks
+
+These are off-page SEO actions that cannot be implemented via code changes.
