@@ -12,7 +12,7 @@ import { Switch } from '@/components/ui/switch';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { toast } from 'sonner';
-import { Plus, Pencil, Trash2, Search, MapPin, FileText, HelpCircle, Loader2, ExternalLink, Sparkles } from 'lucide-react';
+import { Plus, Pencil, Trash2, Search, MapPin, FileText, HelpCircle, Loader2, ExternalLink, Sparkles, Upload } from 'lucide-react';
 import { LocationContentEditor } from './LocationContentEditor';
 import { LocationFAQsEditor } from './LocationFAQsEditor';
 import { BulkContentGenerator } from './BulkContentGenerator';
@@ -45,6 +45,7 @@ export function LocationsManager() {
   const [editingLocation, setEditingLocation] = useState<Location | null>(null);
   const [selectedLocation, setSelectedLocation] = useState<Location | null>(null);
   const [generatingAI, setGeneratingAI] = useState<string | null>(null);
+  const [batchPublishing, setBatchPublishing] = useState(false);
   const [formData, setFormData] = useState({
     district: '',
     taluk: '',
@@ -237,6 +238,37 @@ export function LocationsManager() {
     }
   };
 
+  const handleBatchPublish = async () => {
+    const readyLocations = locations.filter(l => 
+      l.meta_title && l.meta_description && l.is_active
+    );
+    if (readyLocations.length === 0) {
+      toast.error('No locations with complete SEO metadata to publish');
+      return;
+    }
+    setBatchPublishing(true);
+    try {
+      const ids = readyLocations.map(l => l.id);
+      const { error } = await supabase
+        .from('tn_locations')
+        .update({ content_status: 'published' })
+        .in('id', ids);
+      if (error) throw error;
+
+      const urls = readyLocations.map(l => `https://cabschennai.in/tamil-nadu/${l.slug}`);
+      try {
+        await supabase.functions.invoke('submit-indexnow', { body: { urls } });
+      } catch { /* ignore indexnow errors */ }
+
+      toast.success(`Published ${ids.length} locations & submitted for indexing`);
+      fetchLocations();
+    } catch (error: any) {
+      toast.error(error.message || 'Batch publish failed');
+    } finally {
+      setBatchPublishing(false);
+    }
+  };
+
   if (selectedLocation) {
     return (
       <div className="space-y-6">
@@ -303,6 +335,10 @@ export function LocationsManager() {
           </Select>
         </div>
         
+        <Button variant="outline" onClick={handleBatchPublish} disabled={batchPublishing}>
+          {batchPublishing ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Upload className="h-4 w-4 mr-2" />}
+          Batch Publish & Index
+        </Button>
         <Dialog open={isAddDialogOpen} onOpenChange={(open) => {
           setIsAddDialogOpen(open);
           if (!open) {

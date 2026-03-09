@@ -71,6 +71,57 @@ const CONTENT_TYPE_ALIASES: Record<string, string> = {
   'judiciary': 'court',
 };
 
+// District-specific content context for unique, entity-based writing
+const DISTRICT_CONTENT_CONTEXT: Record<string, {
+  focus: string;
+  landmarks: string[];
+  industries: string[];
+  culturalNotes: string;
+}> = {
+  'Kanchipuram': {
+    focus: 'Temple city, UNESCO-worthy heritage, silk weaving capital of India',
+    landmarks: ['Ekambareswarar Temple', 'Varadharaja Perumal Temple', 'Kailasanathar Temple', 'Kamakshi Amman Temple', 'Kanchi Kudil heritage house', 'Vedanthangal Bird Sanctuary'],
+    industries: ['Silk weaving & handloom', 'Temple tourism', 'Rice mills'],
+    culturalNotes: 'Known as the City of Thousand Temples. Kanchipuram silk sarees are GI-tagged. One of seven Moksha-puris in Hinduism. Pallava dynasty capital with UNESCO-level Dravidian architecture.'
+  },
+  'Chengalpattu': {
+    focus: 'Chennai suburb, IT corridor, industrial hub near Mahindra World City',
+    landmarks: ['Mahindra World City SEZ', 'Chengalpattu Medical College', 'Kolavai Lake', 'Thiruporur Murugan Temple', 'Vedanthangal Bird Sanctuary'],
+    industries: ['IT/ITES (Mahindra World City)', 'Automobile manufacturing', 'Electronics assembly'],
+    culturalNotes: 'Rapidly developing Chennai suburb. Gateway to ECR beaches. Major medical education hub. Proximity to Mamallapuram UNESCO World Heritage Site.'
+  },
+  'Thiruvallur': {
+    focus: 'Industrial powerhouse, SIPCOT zones, port connectivity via Ennore',
+    landmarks: ['Ennore Port (Kamarajar Port)', 'SIPCOT Gummidipoondi', 'Thiruvallur Veeraraghava Perumal Temple', 'Pulicat Lake Bird Sanctuary', 'Tada Falls (nearby)'],
+    industries: ['SIPCOT industrial estates', 'Ennore Thermal Power Station', 'Petrochemical refinery', 'Automobile ancillary units', 'Samsung/Foxconn manufacturing'],
+    culturalNotes: 'Major industrial district north of Chennai. Pulicat Lake is India\'s second-largest lagoon. Gateway to Andhra Pradesh border towns. Sriperumbudur (birthplace of Ramanuja) is a key IT hub.'
+  },
+  'Vellore': {
+    focus: 'Medical tourism capital (CMC Hospital), military heritage, Golden Temple',
+    landmarks: ['Vellore Fort (16th century)', 'Christian Medical College (CMC)', 'Sripuram Golden Temple', 'Jalakandeswarar Temple', 'Government Museum Vellore', 'Amirthi Zoological Park'],
+    industries: ['Medical tourism (CMC Vellore)', 'Leather tanning & export', 'Engineering colleges (VIT University)'],
+    culturalNotes: 'CMC Vellore is Asia\'s top medical institution attracting international patients. Vellore Fort is one of the best-preserved forts in South India. VIT University draws 100,000+ students. The Golden Temple at Sripuram is covered in 1,500 kg of gold.'
+  },
+  'Tirupathur': {
+    focus: 'Leather industry hub, hill station proximity, emerging district',
+    landmarks: ['Yelagiri Hills', 'Javadhu Hills', 'Tirupathur Brahmapureeswarar Temple', 'Amirthi Forest Reserve', 'Natrampalli Fort ruins'],
+    industries: ['Leather tanning & footwear', 'Beedi manufacturing', 'Agriculture (groundnut, paddy)'],
+    culturalNotes: 'Newest district carved from Vellore in 2019. Yelagiri is a popular weekend hill station from Chennai. Javadhu Hills tribal area with unique culture. Major leather goods export center.'
+  },
+  'Ranipet': {
+    focus: 'Leather capital of India, heavy engineering, temple town',
+    landmarks: ['Arcot Nawab Palace ruins', 'Ranipet BHEL factory', 'Walajapet Ranganathaswamy Temple', 'Arcot Fort'],
+    industries: ['Leather tanning (India\'s largest cluster)', 'BHEL (Bharat Heavy Electricals)', 'Chemical manufacturing'],
+    culturalNotes: 'Arcot was the seat of the Nawabs of the Carnatic. BHEL Ranipet is one of India\'s largest heavy electrical equipment plants. Leather industry employs 100,000+ workers.'
+  },
+  'Krishnagiri': {
+    focus: 'Mango capital, granite industry, IT growth corridor',
+    landmarks: ['Krishnagiri Fort', 'Krishnagiri Dam', 'KRP Dam', 'Rayakottai Fort', 'Shoolagiri granite quarries'],
+    industries: ['Mango cultivation & export', 'Granite quarrying & polishing', 'Emerging IT parks'],
+    culturalNotes: 'Known as the Mango City. Hosts the annual International Mango Festival. Major granite exporter. Strategic location on NH44 (Bangalore-Chennai corridor).'
+  },
+};
+
 // Location type specific FAQ focus areas
 const LOCATION_TYPE_FAQ_FOCUS: Record<string, { 
   focus: string; 
@@ -256,6 +307,18 @@ serve(async (req) => {
     const locationName = cityTown || taluk || district;
     const fullLocation = [cityTown, taluk, district].filter(Boolean).join(', ');
     
+    // Get district-specific context for unique content
+    const districtContext = DISTRICT_CONTENT_CONTEXT[district] || null;
+    const districtContextPrompt = districtContext ? `
+DISTRICT CONTEXT FOR ${district.toUpperCase()}:
+- Focus: ${districtContext.focus}
+- Key Landmarks: ${districtContext.landmarks.join(', ')}
+- Major Industries: ${districtContext.industries.join(', ')}
+- Cultural Notes: ${districtContext.culturalNotes}
+
+IMPORTANT: Use the above district-specific details to create UNIQUE content that cannot be confused with any other district. Reference actual landmarks and local entities.
+` : '';
+    
     if (customPrompt) {
       console.log(`Using custom prompt (${promptMode} mode) for ${locationName}:`, customPrompt.substring(0, 100));
     }
@@ -319,6 +382,7 @@ KEYWORD INTEGRATION EXAMPLES:
 - "Drop taxi available for ${locationName} from Chennai"
 
 DO NOT include any cab fare estimates or pricing information.
+${districtContextPrompt}
 Return ONLY the JSON array, no markdown code blocks, no other text.`;
 
     } else if (generateType === 'faqs') {
@@ -373,6 +437,8 @@ KEYWORD INTEGRATION IN ANSWERS:
 - Mention "24/7 taxi service Chennai"
 - Reference "book cab online"
 
+
+${districtContextPrompt}
 Return ONLY the JSON array, no markdown code blocks, no other text.`;
 
     } else if (generateType === 'seo') {
