@@ -425,7 +425,6 @@ export function BulkContentGenerator() {
     ready: locations.filter(l => l.has_content && l.has_faqs && l.has_seo && (l as any).word_count >= 700).length,
   };
 
-  const [publishingBatch, setPublishingBatch] = useState(false);
 
   const getWordCountBadge = (wc: number) => {
     if (wc >= 700) return <Badge className="bg-green-500/10 text-green-600 text-xs">✓ {wc}w</Badge>;
