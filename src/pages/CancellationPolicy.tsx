@@ -108,7 +108,7 @@ const CancellationPolicy = () => {
           content="Cancellation Policy for City Cabs Chennai bookings. Learn about our cancellation terms and charges."
         />
         <meta name="keywords" content="cancellation policy, refund, City Cabs Chennai, booking cancellation" />
-        <link rel="canonical" href="https://cabschennai.in/cancellation-policy" />
+        
 
         {/* Open Graph */}
         <meta property="og:type" content="website" />

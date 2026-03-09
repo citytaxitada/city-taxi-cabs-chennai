@@ -129,7 +129,7 @@ const RefundPolicy = () => {
         <title>Refund Policy - City Cabs Chennai</title>
         <meta name="description" content="Refund Policy for City Cabs Chennai. Learn about our refund process and timelines." />
         <meta name="keywords" content="refund policy, refund timeline, City Cabs Chennai, payment refund" />
-        <link rel="canonical" href="https://cabschennai.in/refund-policy" />
+        
         
         {/* Open Graph */}
         <meta property="og:type" content="website" />

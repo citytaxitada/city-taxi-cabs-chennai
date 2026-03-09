@@ -190,7 +190,7 @@ export default function BookReliableCab() {
         <meta name="description" content="Book reliable cabs in Chennai for airport transfers, outstation trips & local rentals. Professional drivers, clean vehicles, transparent pricing. Call +91 8428297982 for instant booking. Available 24/7." />
         <meta name="keywords" content="book cab Chennai, reliable taxi Chennai, Chennai airport cab booking, outstation cab Chennai, Chennai to Bangalore cab, Chennai taxi service, cab booking near me, airport transfer Chennai, one way cab Chennai" />
         <meta name="author" content="City Cabs Chennai" />
-        <link rel="canonical" href="https://cabschennai.in/book-reliable-cab-in-chennai" />
+        
         <meta property="og:title" content="Book Reliable Cab in Chennai - City Cabs" />
         <meta property="og:description" content="Professional cab booking service in Chennai. Airport transfers, outstation trips, and local rentals with verified drivers." />
         <meta property="og:type" content="website" />

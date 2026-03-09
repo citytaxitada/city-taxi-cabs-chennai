@@ -124,7 +124,7 @@ const DataDeletion = () => {
         <title>{pageTitle}</title>
         <meta name="description" content="Request deletion of your personal data from City Cabs Chennai. Clear procedures for data removal, privacy protection, and GDPR compliance." />
         <meta name="keywords" content="data deletion, privacy, personal data removal, GDPR, data protection, City Cabs Chennai" />
-        <link rel="canonical" href={pageUrl} />
+        
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content="Learn how to request deletion of your personal data from City Cabs Chennai." />
         <meta property="og:url" content={pageUrl} />

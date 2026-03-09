@@ -221,7 +221,7 @@ const SriCity = () => {
         <title>Chennai to Sri City Cab Service | Krea University Taxi | Tada Drop Taxi</title>
         <meta name="description" content="Affordable Chennai to Sri City cab service. Direct taxi from Chennai Airport to Sri City, Krea University, Tada. One-way from ₹3000, Round trip ₹4500. Book 24/7." />
         <meta name="keywords" content="Chennai to Sri City cab, Chennai Airport to Sri City taxi, Krea University cab service, Tada taxi Chennai, Sri City drop taxi, Chennai to Andhra Pradesh cab" />
-        <link rel="canonical" href="https://cabschennai.in/sri-city" />
+        
         <script type="application/ld+json">
           {JSON.stringify(schemaGraph)}
         </script>
