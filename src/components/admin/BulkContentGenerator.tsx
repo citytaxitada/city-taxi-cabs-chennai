@@ -16,7 +16,8 @@ import { ContentPreviewModal } from './ContentPreviewModal';
 import { 
   Play, Pause, RotateCcw, CheckCircle2, XCircle, Clock, 
   Sparkles, FileText, HelpCircle, Search as SearchIcon, Loader2,
-  AlertCircle, RefreshCw, ChevronDown, Settings2, Eye, Zap
+  AlertCircle, RefreshCw, ChevronDown, Settings2, Eye, Zap,
+  Upload, Globe
 } from 'lucide-react';
 
 interface Location {
@@ -420,6 +421,64 @@ export function BulkContentGenerator() {
     withSeo: locations.filter(l => l.has_seo).length,
     complete: locations.filter(l => l.has_content && l.has_faqs && l.has_seo).length,
     lowWordCount: locations.filter(l => (l as any).word_count > 0 && (l as any).word_count < 700).length,
+    ready: locations.filter(l => l.has_content && l.has_faqs && l.has_seo && (l as any).word_count >= 700).length,
+  };
+
+  const [publishingBatch, setPublishingBatch] = useState(false);
+
+  const getWordCountBadge = (wc: number) => {
+    if (wc >= 700) return <Badge className="bg-green-500/10 text-green-600 text-xs">✓ {wc}w</Badge>;
+    if (wc >= 400) return <Badge className="bg-yellow-500/10 text-yellow-600 text-xs">⚠ {wc}w</Badge>;
+    if (wc > 0) return <Badge className="bg-red-500/10 text-red-600 text-xs">✗ {wc}w</Badge>;
+    return <Badge variant="outline" className="text-xs">0w</Badge>;
+  };
+
+  const getFaqCountBadge = (loc: Location) => {
+    // We don't have exact FAQ count in this view, just has_faqs boolean
+    if (loc.has_faqs) return <Badge className="bg-green-500/10 text-green-600 text-xs">✓ FAQs</Badge>;
+    return <Badge className="bg-red-500/10 text-red-600 text-xs">✗ No FAQs</Badge>;
+  };
+
+  const publishValidatedLocations = async () => {
+    const validatedIds = locations
+      .filter(l => l.has_content && l.has_faqs && l.has_seo && (l as any).word_count >= 700)
+      .map(l => l.id);
+
+    if (validatedIds.length === 0) {
+      toast.error('No locations meet all validation criteria (content + FAQs + SEO + 700+ words)');
+      return;
+    }
+
+    setPublishingBatch(true);
+    try {
+      // Update content_status to published
+      const { error } = await supabase
+        .from('tn_locations')
+        .update({ content_status: 'published' })
+        .in('id', validatedIds);
+
+      if (error) throw error;
+
+      // Build URLs for IndexNow
+      const publishedLocs = locations.filter(l => validatedIds.includes(l.id));
+      const urls = publishedLocs.map(l => `https://cabschennai.in/tamil-nadu/${l.slug}`);
+
+      // Submit to IndexNow
+      try {
+        await supabase.functions.invoke('submit-indexnow', {
+          body: { urls }
+        });
+        toast.success(`Published ${validatedIds.length} locations & submitted to IndexNow`);
+      } catch {
+        toast.success(`Published ${validatedIds.length} locations (IndexNow submission failed)`);
+      }
+
+      await fetchLocationsWithStatus();
+    } catch (error: any) {
+      toast.error(error.message || 'Failed to publish locations');
+    } finally {
+      setPublishingBatch(false);
+    }
   };
 
   if (loading) {
@@ -432,29 +491,49 @@ export function BulkContentGenerator() {
 
   return (
     <div className="space-y-6">
-      {/* Stats Cards */}
-      <div className="grid grid-cols-5 gap-4">
+      {/* Stats Cards + Validation Dashboard */}
+      <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
         <Card><CardContent className="pt-4 text-center">
           <div className="text-2xl font-bold">{stats.total}</div>
-          <div className="text-xs text-muted-foreground">Total Locations</div>
+          <div className="text-xs text-muted-foreground">Total</div>
         </CardContent></Card>
         <Card><CardContent className="pt-4 text-center">
           <div className="text-2xl font-bold text-blue-500">{stats.withContent}</div>
-          <div className="text-xs text-muted-foreground">With Content</div>
+          <div className="text-xs text-muted-foreground">Content</div>
         </CardContent></Card>
         <Card><CardContent className="pt-4 text-center">
           <div className="text-2xl font-bold text-purple-500">{stats.withFaqs}</div>
-          <div className="text-xs text-muted-foreground">With FAQs</div>
+          <div className="text-xs text-muted-foreground">FAQs</div>
         </CardContent></Card>
         <Card><CardContent className="pt-4 text-center">
           <div className="text-2xl font-bold text-orange-500">{stats.withSeo}</div>
-          <div className="text-xs text-muted-foreground">With SEO</div>
+          <div className="text-xs text-muted-foreground">SEO</div>
         </CardContent></Card>
         <Card><CardContent className="pt-4 text-center">
-          <div className="text-2xl font-bold text-green-500">{stats.complete}</div>
-          <div className="text-xs text-muted-foreground">Complete</div>
+          <div className="text-2xl font-bold text-green-500">{stats.ready}</div>
+          <div className="text-xs text-muted-foreground">Ready (700w+)</div>
+        </CardContent></Card>
+        <Card><CardContent className="pt-4 text-center">
+          <div className="text-2xl font-bold text-amber-500">{stats.lowWordCount}</div>
+          <div className="text-xs text-muted-foreground">Low Words</div>
         </CardContent></Card>
       </div>
+
+      {/* Publish Validated Button */}
+      {stats.ready > 0 && (
+        <Card className="border-green-500/30 bg-green-500/5">
+          <CardContent className="pt-4 flex items-center justify-between">
+            <div>
+              <p className="font-medium text-sm">{stats.ready} locations ready to publish</p>
+              <p className="text-xs text-muted-foreground">All have 700+ words, FAQs, and SEO metadata</p>
+            </div>
+            <Button onClick={publishValidatedLocations} disabled={publishingBatch} className="bg-green-600 hover:bg-green-700">
+              {publishingBatch ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Upload className="h-4 w-4 mr-2" />}
+              Publish & Index ({stats.ready})
+            </Button>
+          </CardContent>
+        </Card>
+      )}
 
       <Card>
         <CardHeader>
@@ -583,8 +662,8 @@ export function BulkContentGenerator() {
                     </div>
                   </div>
                   <div className="flex gap-1">
-                    <Badge variant={loc.has_content ? 'default' : 'outline'} className="text-xs">Content</Badge>
-                    <Badge variant={loc.has_faqs ? 'default' : 'outline'} className="text-xs">FAQs</Badge>
+                    {getWordCountBadge((loc as any).word_count || 0)}
+                    {getFaqCountBadge(loc)}
                     <Badge variant={loc.has_seo ? 'default' : 'outline'} className="text-xs">SEO</Badge>
                   </div>
                 </div>
