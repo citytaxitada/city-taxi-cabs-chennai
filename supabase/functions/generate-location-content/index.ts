@@ -6,9 +6,13 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
+const GEMINI_API_KEY = Deno.env.get('GEMINI_API_KEY');
 const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+
+// Prefer Gemini free tier, fallback to Lovable AI Gateway
+const USE_GEMINI_DIRECT = !!GEMINI_API_KEY;
 
 // Top SEMRUSH-validated keywords for outstation cab industry
 const TOP_INDUSTRY_KEYWORDS = [
@@ -292,10 +296,10 @@ serve(async (req) => {
       locationType = 'town' // New parameter for location type
     } = await req.json();
 
-    if (!LOVABLE_API_KEY) {
+    if (!GEMINI_API_KEY && !LOVABLE_API_KEY) {
       return new Response(JSON.stringify({ 
         success: false, 
-        error: 'LOVABLE_API_KEY is not configured' 
+        error: 'Neither GEMINI_API_KEY nor LOVABLE_API_KEY is configured' 
       }), {
         status: 500,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -344,9 +348,18 @@ Generate content optimized for:
 - SEO (Search Engine Optimization) - keyword-rich, structured, internal linking opportunities
 - AEO (Answer Engine Optimization) - direct answers for voice search & AI assistants like Siri, Alexa, Google Assistant
 - GEO (Generative Engine Optimization) - conversational, entity-rich for AI summaries in ChatGPT, Perplexity, Gemini
+- International SEO - content suitable for hreflang x-default (English), targeting NRI travelers from USA, UK, UAE, Singapore, Australia
+- Schema.org markup ready - entity names, geo coordinates, and structured data compatible descriptions
 
-Your content targets international travelers arriving at Chennai MAA International Airport.
+Your content targets international travelers arriving at Chennai MAA International Airport (IATA: MAA).
 Focus on outstation cab booking to and from Chennai & Chennai Airport.
+
+INTERNATIONAL KEYWORD INTEGRATION (target NRI & global travelers):
+- "airport transfer Chennai" (US/UK search pattern)
+- "private car hire Chennai to [destination]" (UK search pattern)  
+- "Chennai airport pickup service" (global)
+- "pre-book taxi India" (international intent)
+- "safe cab service Tamil Nadu" (trust signal for international travelers)
 
 TOP INDUSTRY KEYWORDS TO INCLUDE NATURALLY (not stuffed, max 2-3% density):
 ${TOP_INDUSTRY_KEYWORDS.map(k => `- ${k}`).join('\n')}
@@ -503,88 +516,114 @@ Return ONLY the JSON object, no markdown code blocks, no other text.`;
 
     console.log(`Generating ${generateType} for ${locationName} (ID: ${locationId}, Type: ${locationType})`);
 
-    // Use Lovable AI Gateway (OpenAI-compatible)
-    const response = await fetch(
-      'https://ai.gateway.lovable.dev/v1/chat/completions',
-      {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${LOVABLE_API_KEY}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          model: 'google/gemini-3-flash-preview',
-          messages: [
-            { role: 'system', content: systemPrompt },
-            { role: 'user', content: userPrompt }
-          ],
-          temperature: 0.7,
-          max_tokens: 8192,
-        }),
-      }
-    );
+    let response: Response;
+    let generatedText: string;
 
-    if (!response.ok) {
-      const errorText = await response.text();
-      console.error('AI Gateway error:', response.status, errorText);
-
-      let errorType: 'rate_limit' | 'quota_exhausted' | 'payment_required' | 'unknown' = 'unknown';
-      let retryAfter = 60;
-
-      if (response.status === 429) {
-        errorType = 'rate_limit';
-        retryAfter = 30;
-        return new Response(
-          JSON.stringify({
-            success: false,
-            error: 'Rate limit exceeded. Please try again in a few moments.',
-            errorType,
-            retryAfter,
-          }),
-          {
-            status: 200,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          }
-        );
-      }
-
-      if (response.status === 402) {
-        errorType = 'payment_required';
-        return new Response(
-          JSON.stringify({
-            success: false,
-            error: 'Payment required. Please add credits to your Lovable workspace.',
-            errorType,
-          }),
-          {
-            status: 200,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          }
-        );
-      }
-
-      return new Response(
-        JSON.stringify({
-          success: false,
-          error: `AI Gateway error: ${response.status}`,
-          errorType,
-        }),
+    if (USE_GEMINI_DIRECT) {
+      // Direct Gemini API (free tier: 15 RPM, 1500 RPD)
+      console.log(`Using Gemini Direct API for ${locationName}`);
+      response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${GEMINI_API_KEY}`,
         {
-          status: 500,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              parts: [{ text: `${systemPrompt}\n\n${userPrompt}` }]
+            }],
+            generationConfig: {
+              temperature: 0.7,
+              maxOutputTokens: 8192,
+              responseMimeType: 'application/json',
+            },
+          }),
         }
       );
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error('Gemini API error:', response.status, errorText);
+
+        if (response.status === 429) {
+          // Check if daily quota or per-minute rate limit
+          const isDaily = errorText.includes('RESOURCE_EXHAUSTED') && errorText.includes('per day');
+          return new Response(
+            JSON.stringify({
+              success: false,
+              error: isDaily 
+                ? 'Gemini daily quota exhausted (1,500/day). Resume tomorrow or switch to Lovable AI Gateway.'
+                : 'Gemini rate limit hit (15/min). Retrying in 30s.',
+              errorType: isDaily ? 'quota_exhausted' : 'rate_limit',
+              retryAfter: isDaily ? 86400 : 30,
+            }),
+            { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+          );
+        }
+
+        return new Response(
+          JSON.stringify({ success: false, error: `Gemini error: ${response.status}`, errorType: 'unknown' }),
+          { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
+
+      const geminiData = await response.json();
+      generatedText = geminiData.candidates?.[0]?.content?.parts?.[0]?.text;
+
+    } else {
+      // Lovable AI Gateway fallback
+      console.log(`Using Lovable AI Gateway for ${locationName}`);
+      response = await fetch(
+        'https://ai.gateway.lovable.dev/v1/chat/completions',
+        {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${LOVABLE_API_KEY}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            model: 'google/gemini-3-flash-preview',
+            messages: [
+              { role: 'system', content: systemPrompt },
+              { role: 'user', content: userPrompt }
+            ],
+            temperature: 0.7,
+            max_tokens: 8192,
+          }),
+        }
+      );
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error('AI Gateway error:', response.status, errorText);
+
+        if (response.status === 429) {
+          return new Response(
+            JSON.stringify({ success: false, error: 'Rate limit exceeded.', errorType: 'rate_limit', retryAfter: 30 }),
+            { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+          );
+        }
+        if (response.status === 402) {
+          return new Response(
+            JSON.stringify({ success: false, error: 'Payment required. Add credits to Lovable workspace.', errorType: 'payment_required' }),
+            { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+          );
+        }
+
+        return new Response(
+          JSON.stringify({ success: false, error: `AI Gateway error: ${response.status}`, errorType: 'unknown' }),
+          { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
+
+      const aiResponse = await response.json();
+      generatedText = aiResponse.choices?.[0]?.message?.content;
     }
 
-    const aiResponse = await response.json();
-    const generatedText = aiResponse.choices?.[0]?.message?.content;
-
     if (!generatedText) {
-      console.error('No content in AI response:', JSON.stringify(aiResponse));
+      console.error('No content generated from AI');
       return new Response(JSON.stringify({ 
         success: false, 
-        error: 'No content generated from AI',
-        details: aiResponse.choices?.[0]?.finish_reason || 'Unknown'
+        error: 'No content generated from AI'
       }), {
         status: 500,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
