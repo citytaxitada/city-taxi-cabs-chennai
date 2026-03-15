@@ -348,9 +348,18 @@ Generate content optimized for:
 - SEO (Search Engine Optimization) - keyword-rich, structured, internal linking opportunities
 - AEO (Answer Engine Optimization) - direct answers for voice search & AI assistants like Siri, Alexa, Google Assistant
 - GEO (Generative Engine Optimization) - conversational, entity-rich for AI summaries in ChatGPT, Perplexity, Gemini
+- International SEO - content suitable for hreflang x-default (English), targeting NRI travelers from USA, UK, UAE, Singapore, Australia
+- Schema.org markup ready - entity names, geo coordinates, and structured data compatible descriptions
 
-Your content targets international travelers arriving at Chennai MAA International Airport.
+Your content targets international travelers arriving at Chennai MAA International Airport (IATA: MAA).
 Focus on outstation cab booking to and from Chennai & Chennai Airport.
+
+INTERNATIONAL KEYWORD INTEGRATION (target NRI & global travelers):
+- "airport transfer Chennai" (US/UK search pattern)
+- "private car hire Chennai to [destination]" (UK search pattern)  
+- "Chennai airport pickup service" (global)
+- "pre-book taxi India" (international intent)
+- "safe cab service Tamil Nadu" (trust signal for international travelers)
 
 TOP INDUSTRY KEYWORDS TO INCLUDE NATURALLY (not stuffed, max 2-3% density):
 ${TOP_INDUSTRY_KEYWORDS.map(k => `- ${k}`).join('\n')}
