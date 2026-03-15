@@ -42,8 +42,8 @@ export const ReCaptcha = forwardRef<ReCaptchaHandle, ReCaptchaProps>(
 
     useEffect(() => {
       let isMounted = true;
-      let loadTimeout: NodeJS.Timeout;
-      let readyTimeout: NodeJS.Timeout;
+      let loadTimeout: ReturnType<typeof setTimeout>;
+      let readyTimeout: ReturnType<typeof setTimeout>;
 
       // Cache dev domain check at the start
       const isDev = isDevDomain();
