@@ -47,7 +47,7 @@ const ScrollToTop = () => {
 
       // Retry with increasing delays for lazy-loaded sections
       const delays = [100, 300, 600, 1000];
-      const timeouts: NodeJS.Timeout[] = [];
+      const timeouts: ReturnType<typeof setTimeout>[] = [];
 
       delays.forEach((delay) => {
         const timeout = setTimeout(() => {
