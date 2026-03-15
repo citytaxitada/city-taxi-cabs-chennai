@@ -296,10 +296,10 @@ serve(async (req) => {
       locationType = 'town' // New parameter for location type
     } = await req.json();
 
-    if (!LOVABLE_API_KEY) {
+    if (!GEMINI_API_KEY && !LOVABLE_API_KEY) {
       return new Response(JSON.stringify({ 
         success: false, 
-        error: 'LOVABLE_API_KEY is not configured' 
+        error: 'Neither GEMINI_API_KEY nor LOVABLE_API_KEY is configured' 
       }), {
         status: 500,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
