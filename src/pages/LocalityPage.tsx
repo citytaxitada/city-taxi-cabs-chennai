@@ -128,7 +128,8 @@ const LocalityPage = () => {
   };
 
   // Unique SEO for each locality page - prevents cannibalization, ≤60 chars title
-  const pageTitle = `Cab in ${locality.name} | Airport & Outstation | City Cabs`;
+  const shortName = locality.name.includes('(') ? locality.name.split('(')[0].trim() : locality.name;
+  const pageTitle = `Cab in ${shortName} | Airport & Outstation | City Cabs`;
   const pageDescription = `Reliable rides from ${locality.name}. Airport transfers, outstation to Tirupati, Pondicherry, Bangalore. Doorstep pickup, 24/7. Call +91 8428297982.`;
   const pageKeywords = `${locality.name} cab service, taxi in ${locality.name}, ${locality.name} airport cab, outstation cab from ${locality.name}, ${locality.name} to Tirupati taxi`;
   const canonicalUrl = `https://cabschennai.in/chennai/${locality.slug}`;
