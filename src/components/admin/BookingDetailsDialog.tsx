@@ -135,6 +135,7 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
           payment_status: formData.payment_status,
           driver_name: formData.driver_name,
           driver_phone: formData.driver_phone,
+          cab_number: formData.cab_number || null,
           pickup_date: formData.pickup_date,
           pickup_time: formData.pickup_time,
           service_type: formData.service_type,
@@ -143,7 +144,7 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
           kids: formData.kids,
           bags_23kg: formData.bags_23kg,
           bags_15kg: formData.bags_15kg,
-        })
+        } as any)
         .eq('id', booking.id);
 
       if (error) throw error;
