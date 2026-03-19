@@ -250,45 +250,7 @@ const Index = () => {
           }
         ]
       },
-      // AggregateRating
-      {
-        "@type": "AggregateRating",
-        "@id": "https://cabschennai.in/#aggregaterating",
-        "itemReviewed": { "@id": "https://cabschennai.in/#localbusiness" },
-        "ratingValue": "4.8",
-        "bestRating": "5",
-        "worstRating": "1",
-        "ratingCount": "2450",
-        "reviewCount": "1850"
-      },
-      // Multiple Reviews for rich snippets
-      {
-        "@type": "Review",
-        "@id": "https://cabschennai.in/#review1",
-        "itemReviewed": { "@id": "https://cabschennai.in/#localbusiness" },
-        "author": { "@type": "Person", "name": "Rajesh Kumar" },
-        "datePublished": "2024-11-15",
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "reviewBody": "Excellent service! Booked a cab to Tirupati, driver was punctual and professional. Transparent pricing with no hidden charges. Highly recommend City Cabs for outstation travel."
-      },
-      {
-        "@type": "Review",
-        "@id": "https://cabschennai.in/#review2",
-        "itemReviewed": { "@id": "https://cabschennai.in/#localbusiness" },
-        "author": { "@type": "Person", "name": "Priya Sharma" },
-        "datePublished": "2024-10-28",
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "reviewBody": "Used City Cabs for airport pickup. The driver tracked my flight and was waiting when I arrived. Clean vehicle and smooth ride. Best taxi service in Chennai!"
-      },
-      {
-        "@type": "Review",
-        "@id": "https://cabschennai.in/#review3",
-        "itemReviewed": { "@id": "https://cabschennai.in/#localbusiness" },
-        "author": { "@type": "Person", "name": "Mohammed Irfan" },
-        "datePublished": "2024-09-20",
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "reviewBody": "Family trip to Pondicherry was comfortable. SUV was spacious and well-maintained. Driver knew the best routes and stopped at good restaurants. Will book again."
-      },
+      // Note: AggregateRating and Reviews are nested inside LocalBusiness above
       // WebPage schema with dynamic dateModified
       {
         "@type": "WebPage",

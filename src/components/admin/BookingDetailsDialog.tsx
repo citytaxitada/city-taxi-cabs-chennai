@@ -352,6 +352,7 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
                     <SelectContent>
                       <SelectItem value="airport_transfer">Airport Transfer</SelectItem>
                       <SelectItem value="outstation_oneway">Outstation One Way</SelectItem>
+                      <SelectItem value="outstation_roundtrip">Outstation Round Trip</SelectItem>
                       <SelectItem value="fullday">Full Day</SelectItem>
                       <SelectItem value="halfday">Half Day</SelectItem>
                     </SelectContent>
