@@ -81,7 +81,7 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
         payment_status: booking.payment_status || 'pending',
         driver_name: booking.driver_name || '',
         driver_phone: booking.driver_phone || '',
-        cab_number: booking.vehicles?.name || '',
+        cab_number: (booking as any).cab_number || '',
         pickup_date: booking.pickup_date || '',
         pickup_time: booking.pickup_time || '',
         service_type: booking.service_type || 'airport_transfer',
