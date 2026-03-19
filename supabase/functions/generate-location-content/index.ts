@@ -544,30 +544,55 @@ Return ONLY the JSON object, no markdown code blocks, no other text.`;
         const errorText = await response.text();
         console.error('Gemini API error:', response.status, errorText);
 
-        if (response.status === 429) {
-          // Check if daily quota or per-minute rate limit
-          const isDaily = errorText.includes('RESOURCE_EXHAUSTED') && errorText.includes('per day');
+        if (response.status === 429 && LOVABLE_API_KEY) {
+          // Auto-fallback to Lovable AI Gateway on Gemini rate limit
+          console.log(`Gemini rate limited, falling back to Lovable AI Gateway for ${locationName}`);
+          response = await fetch(
+            'https://ai.gateway.lovable.dev/v1/chat/completions',
+            {
+              method: 'POST',
+              headers: {
+                'Authorization': `Bearer ${LOVABLE_API_KEY}`,
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                model: 'google/gemini-3-flash-preview',
+                messages: [
+                  { role: 'system', content: systemPrompt },
+                  { role: 'user', content: userPrompt }
+                ],
+                temperature: 0.7,
+                max_tokens: 8192,
+              }),
+            }
+          );
+
+          if (!response.ok) {
+            const fallbackError = await response.text();
+            console.error('Lovable AI fallback error:', response.status, fallbackError);
+            return new Response(
+              JSON.stringify({ success: false, error: `Fallback AI error: ${response.status}`, errorType: 'unknown' }),
+              { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+            );
+          }
+
+          const aiResponse = await response.json();
+          generatedText = aiResponse.choices?.[0]?.message?.content;
+        } else if (response.status === 429) {
           return new Response(
-            JSON.stringify({
-              success: false,
-              error: isDaily 
-                ? 'Gemini daily quota exhausted (1,500/day). Resume tomorrow or switch to Lovable AI Gateway.'
-                : 'Gemini rate limit hit (15/min). Retrying in 30s.',
-              errorType: isDaily ? 'quota_exhausted' : 'rate_limit',
-              retryAfter: isDaily ? 86400 : 30,
-            }),
+            JSON.stringify({ success: false, error: 'Gemini quota exhausted. No fallback available.', errorType: 'quota_exhausted', retryAfter: 86400 }),
             { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
           );
+        } else {
+          return new Response(
+            JSON.stringify({ success: false, error: `Gemini error: ${response.status}`, errorType: 'unknown' }),
+            { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+          );
         }
-
-        return new Response(
-          JSON.stringify({ success: false, error: `Gemini error: ${response.status}`, errorType: 'unknown' }),
-          { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-        );
+      } else {
+        const geminiData = await response.json();
+        generatedText = geminiData.candidates?.[0]?.content?.parts?.[0]?.text;
       }
-
-      const geminiData = await response.json();
-      generatedText = geminiData.candidates?.[0]?.content?.parts?.[0]?.text;
 
     } else {
       // Lovable AI Gateway fallback
