@@ -77,7 +77,7 @@ export default function ReliableCabService() {
         "@type": "LocalBusiness",
         "@id": "https://cabschennai.in/reliable-cab-booking-service#localbusiness",
         "name": "City Cabs Chennai",
-        "image": "https://cabschennai.in/logo.png",
+        "image": "https://cabschennai.in/city-cabs-logo-new.webp",
         "url": "https://cabschennai.in",
         "telephone": "+918428297982",
         "email": "booking@cabschennai.in",
@@ -97,35 +97,21 @@ export default function ReliableCabService() {
           "closes": "23:59"
         },
         "priceRange": "₹₹",
-        "aggregateRating": { "@id": "https://cabschennai.in/reliable-cab-booking-service#rating" }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://cabschennai.in/reliable-cab-booking-service#breadcrumb",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cabschennai.in/" },
-          { "@type": "ListItem", "position": 2, "name": "Reliable Cab Service", "item": "https://cabschennai.in/reliable-cab-booking-service" }
-        ]
-      },
-      {
-        "@type": "Review",
-        "@id": "https://cabschennai.in/reliable-cab-booking-service#review",
-        "itemReviewed": { "@id": "https://cabschennai.in/reliable-cab-booking-service#localbusiness" },
-        "author": { "@type": "Person", "name": "Satisfied Customer" },
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "reviewBody": "Most reliable cab service in Chennai. Driver arrived on time, vehicle was clean and well-maintained. Professional service throughout the journey. Will definitely use again.",
-        "datePublished": "2024-11-18",
-        "publisher": { "@id": "https://cabschennai.in/reliable-cab-booking-service#organization" }
-      },
-      {
-        "@type": "AggregateRating",
-        "@id": "https://cabschennai.in/reliable-cab-booking-service#rating",
-        "itemReviewed": { "@id": "https://cabschennai.in/reliable-cab-booking-service#localbusiness" },
-        "ratingValue": "4.8",
-        "bestRating": "5",
-        "worstRating": "1",
-        "ratingCount": "2450",
-        "reviewCount": "1850"
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "bestRating": "5",
+          "worstRating": "1",
+          "ratingCount": "2450",
+          "reviewCount": "1850"
+        },
+        "review": {
+          "@type": "Review",
+          "author": { "@type": "Person", "name": "Satisfied Customer" },
+          "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+          "reviewBody": "Most reliable cab service in Chennai. Driver arrived on time, vehicle was clean and well-maintained. Professional service throughout the journey. Will definitely use again.",
+          "datePublished": "2024-11-18"
+        }
       },
       {
         "@type": "WebPage",

@@ -167,6 +167,7 @@ export function BookingsTable({ statusFilter: parentStatusFilter = 'all', onStat
   const getServiceTypeLabel = (type: string) => {
     const labels: Record<string, string> = {
       outstation_oneway: 'Outstation (One Way)',
+      outstation_roundtrip: 'Outstation (Round Trip)',
       airport_transfer: 'Airport Transfer',
       fullday: 'Full Day',
       halfday: 'Half Day',

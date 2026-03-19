@@ -170,7 +170,7 @@ export const BookingForm = ({
       // Create booking record with proper type mapping
       const serviceTypeMap: Record<string, string> = {
         "outstation-oneway": "outstation_oneway",
-        "outstation-roundtrip": "outstation_oneway", // Round trip uses same DB enum
+        "outstation-roundtrip": "outstation_roundtrip",
         "airport-transfer": "airport_transfer",
         "local-cab": "fullday", // Half/full day maps to fullday
         "luxury-rental": "fullday", // Luxury rental maps to fullday

@@ -93,6 +93,7 @@ export type Database = {
           bags_23kg: number
           base_fare: number
           booking_reference: string
+          cab_number: string | null
           cancellation_remarks: string | null
           cancelled_by: string | null
           child_seat_charge: number | null
@@ -138,6 +139,7 @@ export type Database = {
           bags_23kg?: number
           base_fare: number
           booking_reference: string
+          cab_number?: string | null
           cancellation_remarks?: string | null
           cancelled_by?: string | null
           child_seat_charge?: number | null
@@ -183,6 +185,7 @@ export type Database = {
           bags_23kg?: number
           base_fare?: number
           booking_reference?: string
+          cab_number?: string | null
           cancellation_remarks?: string | null
           cancelled_by?: string | null
           child_seat_charge?: number | null
@@ -908,6 +911,7 @@ export type Database = {
         | "airport_transfer"
         | "fullday"
         | "halfday"
+        | "outstation_roundtrip"
       vehicle_type: "sedan" | "suv" | "maxi_cab"
     }
     CompositeTypes: {
@@ -1058,6 +1062,7 @@ export const Constants = {
         "airport_transfer",
         "fullday",
         "halfday",
+        "outstation_roundtrip",
       ],
       vehicle_type: ["sedan", "suv", "maxi_cab"],
     },

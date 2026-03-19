@@ -62,7 +62,7 @@ export const ConfirmationModal = ({
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="max-w-md p-0 overflow-hidden">
+      <DialogContent className="max-w-md p-0 overflow-hidden [&>button]:hidden">
         {/* Close Button - High Visibility */}
         <Button
           variant="ghost"

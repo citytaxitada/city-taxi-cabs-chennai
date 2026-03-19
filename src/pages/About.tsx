@@ -49,20 +49,18 @@ export default function About() {
           "ratingCount": "2450",
           "reviewCount": "1850"
         },
+        "review": {
+          "@type": "Review",
+          "author": { "@type": "Person", "name": "Verified Customer" },
+          "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+          "reviewBody": "Excellent service with professional drivers and well-maintained vehicles. Highly recommended for outstation trips."
+        },
         "openingHoursSpecification": {
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
           "opens": "00:00",
           "closes": "23:59"
         }
-      },
-      {
-        "@type": "Review",
-        "@id": "https://cabschennai.in/about#review",
-        "itemReviewed": { "@id": "https://cabschennai.in/#localbusiness" },
-        "author": { "@type": "Person", "name": "Verified Customer" },
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "reviewBody": "Excellent service with professional drivers and well-maintained vehicles. Highly recommended for outstation trips."
       },
       {
         "@type": "BreadcrumbList",

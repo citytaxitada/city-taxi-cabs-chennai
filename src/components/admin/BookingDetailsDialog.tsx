@@ -81,7 +81,7 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
         payment_status: booking.payment_status || 'pending',
         driver_name: booking.driver_name || '',
         driver_phone: booking.driver_phone || '',
-        cab_number: booking.vehicles?.name || '',
+        cab_number: (booking as any).cab_number || '',
         pickup_date: booking.pickup_date || '',
         pickup_time: booking.pickup_time || '',
         service_type: booking.service_type || 'airport_transfer',
@@ -135,6 +135,7 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
           payment_status: formData.payment_status,
           driver_name: formData.driver_name,
           driver_phone: formData.driver_phone,
+          cab_number: formData.cab_number || null,
           pickup_date: formData.pickup_date,
           pickup_time: formData.pickup_time,
           service_type: formData.service_type,
@@ -143,7 +144,7 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
           kids: formData.kids,
           bags_23kg: formData.bags_23kg,
           bags_15kg: formData.bags_15kg,
-        })
+        } as any)
         .eq('id', booking.id);
 
       if (error) throw error;
@@ -351,6 +352,7 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
                     <SelectContent>
                       <SelectItem value="airport_transfer">Airport Transfer</SelectItem>
                       <SelectItem value="outstation_oneway">Outstation One Way</SelectItem>
+                      <SelectItem value="outstation_roundtrip">Outstation Round Trip</SelectItem>
                       <SelectItem value="fullday">Full Day</SelectItem>
                       <SelectItem value="halfday">Half Day</SelectItem>
                     </SelectContent>
