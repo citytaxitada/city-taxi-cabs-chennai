@@ -197,7 +197,7 @@ const FloatingButtons = () => {
             style={{ background: 'linear-gradient(135deg, #4285F4, #EA4335)', padding: '2px' }}
           >
             <div className="w-full h-full rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center">
-              <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0014.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04z" fill="#4285F4"/>
                 <path d="M18.5 10h-2l-4.5 12h2l1.12-3h4.75l1.13 3h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z" fill="#EA4335"/>
               </svg>
