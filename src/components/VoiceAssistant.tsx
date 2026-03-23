@@ -519,7 +519,7 @@ const VoiceAssistant = () => {
       {activeAssistant === "none" && (
         <button
           onClick={handleOpen}
-          className="fixed bottom-56 right-4 md:right-6 z-50 w-14 h-14 min-w-[48px] min-h-[48px] rounded-full shadow-lg transition-all hover:scale-110"
+          className="fixed bottom-56 right-4 md:right-6 z-50 w-12 h-12 min-w-[48px] min-h-[48px] rounded-full shadow-lg transition-all hover:scale-110"
           style={{ background: 'linear-gradient(135deg, #4285F4, #EA4335)', padding: '2px' }}
           aria-label="Open City Cabs voice assistant"
         >
