@@ -349,14 +349,13 @@ const Chatbot = () => {
     <>
       {/* Chat Toggle Button */}
       {activeAssistant === "none" && (
-        <Button
+        <button
           onClick={openChatbot}
-          className="fixed bottom-6 right-4 md:right-6 z-50 w-12 h-12 rounded-full shadow-lg bg-gradient-to-r from-primary to-secondary hover:opacity-90 transition-all hover:scale-110"
-          size="icon"
+          className="fixed bottom-6 right-4 md:right-6 z-50 w-12 h-12 min-w-[48px] min-h-[48px] rounded-full shadow-lg bg-gradient-to-r from-primary to-secondary hover:opacity-90 transition-all hover:scale-110 flex items-center justify-center text-primary-foreground"
           aria-label="Open chat assistant"
         >
           <MessageCircle className="h-5 w-5" />
-        </Button>
+        </button>
       )}
 
       {/* Chat Window */}
