@@ -8,7 +8,6 @@ const corsHeaders = {
 };
 
 const handler = async (req: Request): Promise<Response> => {
-  // Handle CORS preflight requests
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
@@ -22,56 +21,39 @@ const handler = async (req: Request): Promise<Response> => {
     const { action } = await req.json();
 
     if (action === "increment") {
-      // Increment visitor count
-      const { data, error } = await supabase.rpc("increment_visitor_count");
-      
-      if (error) {
-        console.error("Error incrementing visitor count:", error);
-        throw error;
-      }
+      // Increment both total and daily counts
+      const [totalResult, dailyResult] = await Promise.all([
+        supabase.rpc("increment_visitor_count"),
+        supabase.rpc("increment_daily_visitor_count"),
+      ]);
 
-      console.log("Visitor count incremented:", data);
+      if (totalResult.error) throw totalResult.error;
+      if (dailyResult.error) throw dailyResult.error;
 
       return new Response(
-        JSON.stringify({ count: data }),
-        {
-          status: 200,
-          headers: {
-            "Content-Type": "application/json",
-            ...corsHeaders,
-          },
-        }
+        JSON.stringify({ count: totalResult.data, todayCount: dailyResult.data }),
+        { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } }
       );
     } else {
-      // Get current visitor count
-      const { data, error } = await supabase.rpc("get_visitor_count");
-      
-      if (error) {
-        console.error("Error getting visitor count:", error);
-        throw error;
-      }
+      // Get both counts
+      const [totalResult, dailyResult] = await Promise.all([
+        supabase.rpc("get_visitor_count"),
+        supabase.rpc("get_daily_visitor_count"),
+      ]);
 
-      console.log("Current visitor count:", data);
+      if (totalResult.error) throw totalResult.error;
+      if (dailyResult.error) throw dailyResult.error;
 
       return new Response(
-        JSON.stringify({ count: data }),
-        {
-          status: 200,
-          headers: {
-            "Content-Type": "application/json",
-            ...corsHeaders,
-          },
-        }
+        JSON.stringify({ count: totalResult.data, todayCount: dailyResult.data }),
+        { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } }
       );
     }
   } catch (error: any) {
     console.error("Error in track-visitor function:", error);
     return new Response(
       JSON.stringify({ error: error.message }),
-      {
-        status: 500,
-        headers: { "Content-Type": "application/json", ...corsHeaders },
-      }
+      { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
     );
   }
 };

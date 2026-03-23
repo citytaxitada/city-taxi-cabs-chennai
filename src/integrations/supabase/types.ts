@@ -235,6 +235,24 @@ export type Database = {
           },
         ]
       }
+      daily_visitors: {
+        Row: {
+          id: string
+          visit_count: number
+          visit_date: string
+        }
+        Insert: {
+          id?: string
+          visit_count?: number
+          visit_date?: string
+        }
+        Update: {
+          id?: string
+          visit_count?: number
+          visit_date?: string
+        }
+        Relationships: []
+      }
       local_rental_packages: {
         Row: {
           created_at: string
@@ -879,6 +897,7 @@ export type Database = {
     Functions: {
       calculate_word_count: { Args: { str: string }; Returns: number }
       generate_booking_reference: { Args: never; Returns: string }
+      get_daily_visitor_count: { Args: never; Returns: number }
       get_visitor_count: { Args: never; Returns: number }
       has_role: {
         Args: {
@@ -887,6 +906,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      increment_daily_visitor_count: { Args: never; Returns: number }
       increment_visitor_count: { Args: never; Returns: number }
     }
     Enums: {
