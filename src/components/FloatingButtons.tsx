@@ -294,7 +294,7 @@ const FloatingButtons = () => {
           variant="ghost"
           aria-label="Scroll back to top of page"
         >
-          <ArrowUp className="h-6 w-6 text-secondary" aria-hidden="true" />
+          <ArrowUp className="h-5 w-5 text-secondary" aria-hidden="true" />
         </Button>
       )}
     </>
