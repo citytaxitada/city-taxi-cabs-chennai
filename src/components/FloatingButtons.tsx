@@ -290,7 +290,7 @@ const FloatingButtons = () => {
       {showBackToTop && (
         <Button
           onClick={scrollToTop}
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-14 h-14 rounded-full bg-transparent border-2 border-secondary shadow-lg hover:scale-110 hover:bg-secondary/10 transition-all animate-fade-in p-0"
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-12 h-12 min-w-[48px] min-h-[48px] rounded-full bg-transparent border-2 border-secondary shadow-lg hover:scale-110 hover:bg-secondary/10 transition-all animate-fade-in p-0"
           variant="ghost"
           aria-label="Scroll back to top of page"
         >
