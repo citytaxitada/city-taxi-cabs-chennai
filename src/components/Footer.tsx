@@ -14,6 +14,7 @@ const Footer = () => {
   }, []);
   const {
     visitorCount,
+    todayCount,
     loading,
     formatCount
   } = useVisitorCounter(shouldLoadCounter);
@@ -229,13 +230,25 @@ const Footer = () => {
 
         {/* Visitor Counter */}
         <div className="py-4 flex items-center justify-center">
-          <div className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-primary/10 to-secondary/10 rounded-lg border border-primary/20">
-            <Eye className="h-4 w-4 text-primary animate-pulse" aria-hidden="true" />
-            <div className="text-left">
-              <p className="text-[10px] text-muted-foreground">Total Visitors</p>
-              <p className="text-xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent" aria-label={`${loading ? "Loading" : formatCount(visitorCount)} total visitors`}>
-                {loading ? "..." : formatCount(visitorCount)}
-              </p>
+          <div className="flex items-center gap-4 px-5 py-2.5 bg-gradient-to-r from-primary/10 to-secondary/10 rounded-lg border border-primary/20">
+            <div className="flex items-center gap-2">
+              <Eye className="h-4 w-4 text-primary animate-pulse" aria-hidden="true" />
+              <div className="text-left">
+                <p className="text-[10px] text-muted-foreground">Total Visitors</p>
+                <p className="text-xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent" aria-label={`${loading ? "Loading" : formatCount(visitorCount)} total visitors`}>
+                  {loading ? "..." : formatCount(visitorCount)}
+                </p>
+              </div>
+            </div>
+            <div className="w-px h-8 bg-primary/20" />
+            <div className="flex items-center gap-2">
+              <Clock className="h-4 w-4 text-secondary" aria-hidden="true" />
+              <div className="text-left">
+                <p className="text-[10px] text-muted-foreground">Today</p>
+                <p className="text-xl font-bold bg-gradient-to-r from-secondary to-primary bg-clip-text text-transparent" aria-label={`${loading ? "Loading" : formatCount(todayCount)} visitors today`}>
+                  {loading ? "..." : formatCount(todayCount)}
+                </p>
+              </div>
             </div>
           </div>
         </div>
