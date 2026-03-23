@@ -259,7 +259,7 @@ const FloatingButtons = () => {
         aria-label="Contact us on WhatsApp"
       >
         <div 
-          className="w-14 h-14 min-w-[48px] min-h-[48px] rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-all"
+          className="w-12 h-12 min-w-[48px] min-h-[48px] rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-all"
           style={{ background: 'linear-gradient(135deg, #4285F4, #EA4335)', padding: '2px' }}
         >
           <div className="w-full h-full rounded-full bg-[#25D366] flex items-center justify-center">
