@@ -1,88 +1,41 @@
 
+Goal: make every floating action icon match the Chatbot launcher size (48px) without changing behavior.
 
-# Add Today's Visitor Count to Footer
+What I validated in code:
+- `Chatbot` launcher is already `w-12 h-12` (48px).
+- Larger buttons still exist:
+  - `VoiceAssistant` launcher: `w-14 h-14`
+  - `FloatingButtons` Translate / WhatsApp / Call / Back-to-top: `w-14 h-14`
+- `FloatingBackButton` is already `w-12 h-12`.
 
-## Current State
-- Single `visitors` table with one row tracking cumulative `visit_count`
-- `track-visitor` edge function increments/reads via `increment_visitor_count` and `get_visitor_count` RPCs
-- Footer shows total visitors in a gradient box with Eye icon
+Implementation plan (safe, UI-only, no logic changes):
+1. Normalize floating button container size to Chatbot size (48px)
+- Update these to `w-12 h-12 min-w-[48px] min-h-[48px]`:
+  - `src/components/VoiceAssistant.tsx` (launcher button)
+  - `src/components/FloatingButtons.tsx` (Translate, WhatsApp, Call, Back-to-top)
+- Keep existing gradients, shadows, hover, z-index, positions, handlers, and ARIA labels unchanged.
 
-## Plan
+2. Normalize icon glyph scale for visual parity
+- Ensure internal icon SVGs match Chatbot visual weight (`h-5 w-5`) where needed:
+  - Translate icon (`h-6 w-6` → `h-5 w-5`)
+  - Back-to-top arrow (`h-6 w-6` → `h-5 w-5`)
+- Keep WhatsApp/Phone/Mic as-is if already `h-5 w-5`.
 
-### Step 1: Database — Add daily visitor tracking table
+3. Protect existing interactions
+- Do not touch any click handlers, modals, assistant state logic, translation logic, or routing.
+- Do not modify spacing anchors (`bottom-*`, `right-*`) unless overlap appears after resize.
 
-```sql
-CREATE TABLE public.daily_visitors (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  visit_date date NOT NULL DEFAULT CURRENT_DATE,
-  visit_count bigint NOT NULL DEFAULT 0,
-  UNIQUE(visit_date)
-);
+4. Validation checklist (desktop + mobile)
+- Desktop: confirm all floating icons have same outer diameter as Chatbot.
+- Mobile: confirm same sizing and no overlap/cutoff.
+- Functional regression:
+  - Chatbot opens/closes
+  - Voice assistant opens/closes
+  - Translate dropdown opens and language select works
+  - WhatsApp and Call actions still trigger
+  - Back-to-top and back button still work
 
-ALTER TABLE public.daily_visitors ENABLE ROW LEVEL SECURITY;
-
-CREATE POLICY "Anyone can view daily visitors" ON public.daily_visitors
-  FOR SELECT TO public USING (true);
-
-CREATE POLICY "No public writes on daily visitors" ON public.daily_visitors
-  FOR ALL TO public USING (false);
-```
-
-### Step 2: Database — Add/update RPCs
-
-Create `increment_daily_visitor_count` function that upserts today's row and returns the count. Update `increment_visitor_count` to also call the daily increment.
-
-```sql
-CREATE OR REPLACE FUNCTION public.increment_daily_visitor_count()
-RETURNS bigint LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
-DECLARE new_count BIGINT;
-BEGIN
-  INSERT INTO public.daily_visitors (visit_date, visit_count)
-  VALUES (CURRENT_DATE, 1)
-  ON CONFLICT (visit_date) DO UPDATE SET visit_count = daily_visitors.visit_count + 1
-  RETURNING visit_count INTO new_count;
-  RETURN new_count;
-END;
-$$;
-
-CREATE OR REPLACE FUNCTION public.get_daily_visitor_count()
-RETURNS bigint LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
-DECLARE current_count BIGINT;
-BEGIN
-  SELECT visit_count INTO current_count FROM public.daily_visitors WHERE visit_date = CURRENT_DATE;
-  RETURN COALESCE(current_count, 0);
-END;
-$$;
-```
-
-### Step 3: Update edge function `track-visitor`
-
-On `increment` action: also call `increment_daily_visitor_count()` and return both `count` (total) and `todayCount` (daily).
-On `get` action: also call `get_daily_visitor_count()` and return both.
-
-### Step 4: Update `useVisitorCounter` hook
-
-Add `todayCount` state. Parse both `count` and `todayCount` from the edge function response.
-
-### Step 5: Update Footer — single combined box
-
-Replace the current visitor box with one box showing both values side by side:
-
-```text
-┌──────────────────────────────────────┐
-│  👁 Total Visitors    📅 Today       │
-│     12,345              47           │
-└──────────────────────────────────────┘
-```
-
-Same gradient style, same position. Uses Eye icon for total, Clock icon for today.
-
-### Files Modified
-
-| File | Change |
-|------|--------|
-| DB Migration | Create `daily_visitors` table + 2 RPCs |
-| `supabase/functions/track-visitor/index.ts` | Return `todayCount` alongside `count` |
-| `src/hooks/useVisitorCounter.tsx` | Add `todayCount` state |
-| `src/components/Footer.tsx` | Combined box with total + today counts |
-
+Files to update:
+- `src/components/FloatingButtons.tsx`
+- `src/components/VoiceAssistant.tsx`
+(Optionally tiny consistency touch in `src/components/Chatbot.tsx` to add `min-w/min-h` only, no visual change expected.)
