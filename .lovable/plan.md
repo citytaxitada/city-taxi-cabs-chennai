@@ -1,62 +1,88 @@
 
 
-# Fix SEO Title Warnings + Generate 10 Location Content
+# Add Today's Visitor Count to Footer
 
-## Issues from Screenshots
+## Current State
+- Single `visitors` table with one row tracking cumulative `visit_count`
+- `track-visitor` edge function increments/reads via `increment_visitor_count` and `get_visitor_count` RPCs
+- Footer shows total visitors in a gradient box with Eye icon
 
-1. **Title too long**: `/locations/omr` (70 chars) and `/locations/ecr` (63 chars) exceed the 60-char max. The template `Cab in ${locality.name} | Airport & Outstation | City Cabs` is too long when locality names include parenthetical expansions like "OMR (Old Mahabalipuram Road)".
+## Plan
 
-2. **329 of 352 locations below 700 words** — content generation needs to resume. Last completed: Erode district (Sathyamangalam pending). Next 10: Sathyamangalam, 4× Kallakurichi taluks, 5× Kanniyakumari taluks.
+### Step 1: Database — Add daily visitor tracking table
 
----
+```sql
+CREATE TABLE public.daily_visitors (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  visit_date date NOT NULL DEFAULT CURRENT_DATE,
+  visit_count bigint NOT NULL DEFAULT 0,
+  UNIQUE(visit_date)
+);
 
-## Step 1: Fix Title Length in LocalityPage.tsx
+ALTER TABLE public.daily_visitors ENABLE ROW LEVEL SECURITY;
 
-**File**: `src/pages/LocalityPage.tsx` (line 131)
+CREATE POLICY "Anyone can view daily visitors" ON public.daily_visitors
+  FOR SELECT TO public USING (true);
 
-Current template generates titles >60 chars for long locality names. Fix by using the short acronym form when available:
-
-```typescript
-// Smart title: use short name for acronym localities
-const shortName = locality.name.includes('(') 
-  ? locality.name.split('(')[0].trim() 
-  : locality.name;
-const pageTitle = `Cab in ${shortName} | Airport & Outstation | City Cabs`;
+CREATE POLICY "No public writes on daily visitors" ON public.daily_visitors
+  FOR ALL TO public USING (false);
 ```
 
-This produces:
-- OMR: `Cab in OMR | Airport & Outstation | City Cabs` (46 chars) ✓
-- ECR: `Cab in ECR | Airport & Outstation | City Cabs` (46 chars) ✓
-- Other localities remain unchanged (already under 60 chars)
+### Step 2: Database — Add/update RPCs
 
-The full name still appears in the `pageDescription` and schema markup for SEO value.
+Create `increment_daily_visitor_count` function that upserts today's row and returns the count. Update `increment_visitor_count` to also call the daily increment.
 
-## Step 2: Generate Content for 10 Locations
+```sql
+CREATE OR REPLACE FUNCTION public.increment_daily_visitor_count()
+RETURNS bigint LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE new_count BIGINT;
+BEGIN
+  INSERT INTO public.daily_visitors (visit_date, visit_count)
+  VALUES (CURRENT_DATE, 1)
+  ON CONFLICT (visit_date) DO UPDATE SET visit_count = daily_visitors.visit_count + 1
+  RETURNING visit_count INTO new_count;
+  RETURN new_count;
+END;
+$$;
 
-Use the direct Gemini API (already configured in the edge function from the previous session) to generate content for the next 10 locations without content:
+CREATE OR REPLACE FUNCTION public.get_daily_visitor_count()
+RETURNS bigint LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE current_count BIGINT;
+BEGIN
+  SELECT visit_count INTO current_count FROM public.daily_visitors WHERE visit_date = CURRENT_DATE;
+  RETURN COALESCE(current_count, 0);
+END;
+$$;
+```
 
-1. Sathyamangalam (Erode)
-2. Chinnasalem (Kallakurichi)
-3. Sankarapuram (Kallakurichi)
-4. Tirukoilur (Kallakurichi)
-5. Ulundurpet (Kallakurichi)
-6. Agasteeswaram (Kanniyakumari)
-7. Kalkulam (Kanniyakumari)
-8. Killiyur (Kanniyakumari)
-9. Thiruvattar (Kanniyakumari)
-10. Thovalai (Kanniyakumari)
+### Step 3: Update edge function `track-visitor`
 
-Each call generates content items (targeting 700+ words), FAQs, and SEO metadata via `supabase.functions.invoke('generate-location-content')` with 5-second delays between calls to respect the 15 RPM Gemini free tier limit.
+On `increment` action: also call `increment_daily_visitor_count()` and return both `count` (total) and `todayCount` (daily).
+On `get` action: also call `get_daily_visitor_count()` and return both.
 
----
+### Step 4: Update `useVisitorCounter` hook
 
-### Technical Details
+Add `todayCount` state. Parse both `count` and `todayCount` from the edge function response.
 
-| Item | Detail |
+### Step 5: Update Footer — single combined box
+
+Replace the current visitor box with one box showing both values side by side:
+
+```text
+┌──────────────────────────────────────┐
+│  👁 Total Visitors    📅 Today       │
+│     12,345              47           │
+└──────────────────────────────────────┘
+```
+
+Same gradient style, same position. Uses Eye icon for total, Clock icon for today.
+
+### Files Modified
+
+| File | Change |
 |------|--------|
-| Title fix file | `src/pages/LocalityPage.tsx` line 131 |
-| Content generation | 10 locations × 3 types = 30 API calls |
-| API | Direct Gemini `gemini-2.5-flash-lite` |
-| Rate limit | 5s delay between calls |
-| Edge function | `generate-location-content` (already configured for direct Gemini) |
+| DB Migration | Create `daily_visitors` table + 2 RPCs |
+| `supabase/functions/track-visitor/index.ts` | Return `todayCount` alongside `count` |
+| `src/hooks/useVisitorCounter.tsx` | Add `todayCount` state |
+| `src/components/Footer.tsx` | Combined box with total + today counts |
 
