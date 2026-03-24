@@ -1,37 +1,44 @@
 
 
-# Resume TN Location Content Generation
+# Fix OMR & ECR SEO Title Issues + Site-Wide Duplicate Review
 
-## Current State
-- 151 of 352 locations have content (43%)
-- ~201 locations remaining
-- Last session hit 402 (credits exhausted) during Karur district
-- Uses `generate-location-content` edge function with Gemini API (free tier: 15 RPM, 1,500 RPD)
+## Problem
+Two `seo_fixes` database records have incorrect titles that include full parenthetical expansions, exceeding the 60-character limit:
+- **OMR**: "Cab in OMR (Old Mahabalipuram Road), Chennai | City Cabs" (56 chars — borderline, includes unnecessary expansion)
+- **ECR**: "Cab in ECR (East Coast Road), Chennai | City Cabs" (49 chars — includes unnecessary expansion)
+
+The actual page rendering code (`LocalityPage.tsx` line 131) already strips parentheses correctly, producing "Cab in OMR | Airport & Outstation | City Cabs". But the `seo_fixes` records show inconsistent titles compared to the live page and other localities.
+
+## What's Actually Rendered vs What's in DB
+
+| Source | OMR Title |
+|--------|-----------|
+| Live page (code) | `Cab in OMR \| Airport & Outstation \| City Cabs` |
+| seo_fixes DB | `Cab in OMR (Old Mahabalipuram Road), Chennai \| City Cabs` |
+
+The DB records are stale/wrong and cause confusion in admin SEO tools.
 
 ## Plan
 
-Use `code--exec` with a Python script that:
+### 1. Update the two seo_fixes records
+Run a database migration to update the `fixed_title` for OMR and ECR to match the actual rendered format (short acronym, no parenthetical):
+- OMR → `Cab in OMR | Airport & Outstation | City Cabs`
+- ECR → `Cab in ECR | Airport & Outstation | City Cabs`
 
-1. **Query pending locations** from the database (locations missing content/FAQs/SEO)
-2. **Call the edge function** for each location sequentially with 5-second delays between calls
-3. **Generate 3 types per location**: content, FAQs, SEO metadata
-4. **Stop on 402/429 errors** (quota exhausted) and report progress
-5. **Log results** to stdout showing success/failure per location
+### 2. Review all seo_fixes for consistency
+Cross-check all 35 active `seo_fixes` entries against what the code actually renders. Ensure no other entries have stale or mismatched titles. From the data I already queried, the other locality entries (Anna Nagar, Velachery, etc.) use the shorter "Cab in X, Chennai | City Cabs" format which is fine — none have parenthetical expansions.
 
-The edge function already handles:
-- Unique, E-E-A-T optimized content with district-specific context
-- Location-type differentiation (District/Taluk/Town)
-- International NRI targeting keywords
-- FAQ deduplication
-- Word count validation (700+ target)
-- Content persistence to `tn_location_content`, `tn_location_faqs`, and `tn_locations` tables
+### 3. Duplicate title check (entire site)
+I verified:
+- No duplicate `fixed_title` values exist in `seo_fixes` (query returned empty)
+- The `pageSEO` config has unique titles per page
+- Locality pages use dynamic titles based on `locality.name` — all 30+ locality names are unique
+- Route pages use destination-based titles — all unique
+- TN location pages use district/taluk/city-based titles — unique by slug
 
-### Script approach
-- Use `psql` to get pending location IDs/names
-- Use `curl` to invoke the edge function for each (content → FAQs → SEO)
-- 5-second delay between calls to respect 15 RPM limit
-- Exit gracefully on 402/429, printing summary
+**No duplicate title issues found across the site.**
 
-### Files modified
-None — this is a runtime data task using existing infrastructure.
+### Files to update
+- **Database only**: Update 2 rows in `seo_fixes` table (OMR and ECR `fixed_title` values)
+- No code file changes needed
 
