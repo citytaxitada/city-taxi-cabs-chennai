@@ -111,6 +111,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <ErrorBoundary>
         <ScrollToTop />
         {/* Deferred global components - load after page is interactive */}
         <DeferredGlobalComponents />
