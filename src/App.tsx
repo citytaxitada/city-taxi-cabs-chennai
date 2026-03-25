@@ -10,6 +10,7 @@ import { AssistantStateProvider } from "@/hooks/useAssistantState";
 // Eagerly loaded - critical for initial render
 import Index from "./pages/Index";
 import ScrollToTop from "./components/ScrollToTop";
+import ErrorBoundary from "./components/ErrorBoundary";
 
 // Lazy loaded - non-critical pages
 const Auth = lazy(() => import("./pages/Auth"));
