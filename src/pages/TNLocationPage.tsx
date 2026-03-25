@@ -536,8 +536,12 @@ const TNLocationPage = () => {
         <meta name="keywords" content={pageKeywords} />
         <link rel="canonical" href={canonicalUrl} />
         
-        {/* Google Discovery/Card compatible */}
-        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+        {/* Noindex thin content pages to avoid Helpful Content penalties */}
+        {content.length === 0 && faqs.length === 0 ? (
+          <meta name="robots" content="noindex, follow" />
+        ) : (
+          <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+        )}
         
         {/* Open Graph */}
         <meta property="og:title" content={pageTitle} />
