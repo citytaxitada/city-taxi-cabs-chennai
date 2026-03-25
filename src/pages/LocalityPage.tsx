@@ -1,8 +1,9 @@
+import { lazy, Suspense } from "react";
 import { Helmet } from "react-helmet";
 import { useParams, Link, Navigate, useNavigate } from "react-router-dom";
 import { MapPin, Phone, Clock, Car, ChevronRight, Navigation } from "lucide-react";
 import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+
 import SEOHead from "@/components/SEOHead";
 import PageStickyNav from "@/components/PageStickyNav";
 import { Button } from "@/components/ui/button";
@@ -15,6 +16,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { getLocalityBySlug, zoneLabels } from "@/data/chennaiLocalities";
+const Footer = lazy(() => import("@/components/Footer"));
 
 const LocalityPage = () => {
   const navigate = useNavigate();
@@ -379,7 +381,7 @@ const LocalityPage = () => {
           </section>
         </main>
 
-        <Footer />
+        <Suspense fallback={<div className="h-64 bg-card"></div>}><Footer /></Suspense>
       </div>
     </>
   );

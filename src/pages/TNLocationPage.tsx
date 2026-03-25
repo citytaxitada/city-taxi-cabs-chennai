@@ -1,9 +1,10 @@
+import { lazy, Suspense } from "react";
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet";
 import { useParams, Link, Navigate, useNavigate } from "react-router-dom";
 import { MapPin, Phone, Clock, Car, ChevronRight, Navigation, Train, Bus, Building2, Landmark, GraduationCap, Factory, Utensils, Mountain, Info, Hospital, Hotel, Waves, TreePine, Plane, Scale, Building, School, ExternalLink } from "lucide-react";
 import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+
 import SEOHead from "@/components/SEOHead";
 import PageStickyNav from "@/components/PageStickyNav";
 import { Button } from "@/components/ui/button";
@@ -19,6 +20,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import { getNearbyDistrictLinks, getRoutesForDistrict } from "@/data/internalLinksMap";
+const Footer = lazy(() => import("@/components/Footer"));
 
 interface TNLocation {
   id: string;
@@ -229,7 +231,7 @@ const TNLocationPage = () => {
             <Skeleton className="h-64 w-full" />
           </div>
         </main>
-        <Footer />
+        <Suspense fallback={<div className="h-64 bg-card"></div>}><Footer /></Suspense>
       </div>
     );
   }
@@ -534,8 +536,12 @@ const TNLocationPage = () => {
         <meta name="keywords" content={pageKeywords} />
         <link rel="canonical" href={canonicalUrl} />
         
-        {/* Google Discovery/Card compatible */}
-        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+        {/* Noindex thin content pages to avoid Helpful Content penalties */}
+        {content.length === 0 && faqs.length === 0 ? (
+          <meta name="robots" content="noindex, follow" />
+        ) : (
+          <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+        )}
         
         {/* Open Graph */}
         <meta property="og:title" content={pageTitle} />
@@ -872,7 +878,7 @@ const TNLocationPage = () => {
           </section>
         </main>
 
-        <Footer />
+        <Suspense fallback={<div className="h-64 bg-card"></div>}><Footer /></Suspense>
       </div>
     </>
   );

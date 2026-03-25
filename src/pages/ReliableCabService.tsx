@@ -1,11 +1,13 @@
+import { lazy, Suspense } from "react";
 import { Helmet } from 'react-helmet';
 import Header from '@/components/Header';
-import Footer from '@/components/Footer';
+
 import SEOHead from '@/components/SEOHead';
 import PageStickyNav from '@/components/PageStickyNav';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Car, Clock, Shield, CheckCircle, Users, Star, Phone, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+const Footer = lazy(() => import("@/components/Footer"));
 
 export default function ReliableCabService() {
   const schemaGraph = {
@@ -510,7 +512,7 @@ export default function ReliableCabService() {
           </section>
         </main>
 
-        <Footer />
+        <Suspense fallback={<div className="h-64 bg-card"></div>}><Footer /></Suspense>
       </div>
     </>
   );

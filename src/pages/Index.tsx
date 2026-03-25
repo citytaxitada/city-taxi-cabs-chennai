@@ -276,24 +276,6 @@ const Index = () => {
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cabschennai.in/" }
         ]
       },
-      // Product schema for booking
-      {
-        "@type": "Product",
-        "@id": "https://cabschennai.in/#product",
-        "name": "Chennai Outstation Cab Booking",
-        "description": "Book comfortable one-way and round-trip cab service from Chennai. Sedan, SUV, and Maxi Cab options available.",
-        "brand": { "@type": "Brand", "name": "City Cabs Chennai" },
-        "offers": {
-          "@type": "AggregateOffer",
-          "url": "https://cabschennai.in",
-          "priceCurrency": "INR",
-          "lowPrice": "13",
-          "highPrice": "28",
-          "offerCount": "6",
-          "availability": "https://schema.org/InStock"
-        },
-        "review": { "@id": "https://cabschennai.in/#review1" }
-      },
       // GeoShape for service area
       {
         "@type": "GeoShape",

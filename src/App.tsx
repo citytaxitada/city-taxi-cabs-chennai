@@ -10,6 +10,7 @@ import { AssistantStateProvider } from "@/hooks/useAssistantState";
 // Eagerly loaded - critical for initial render
 import Index from "./pages/Index";
 import ScrollToTop from "./components/ScrollToTop";
+import ErrorBoundary from "./components/ErrorBoundary";
 
 // Lazy loaded - non-critical pages
 const Auth = lazy(() => import("./pages/Auth"));
@@ -110,6 +111,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <ErrorBoundary>
         <ScrollToTop />
         {/* Deferred global components - load after page is interactive */}
         <DeferredGlobalComponents />
@@ -171,6 +173,7 @@ const App = () => (
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<Suspense fallback={<PageLoader />}><NotFound /></Suspense>} />
         </Routes>
+        </ErrorBoundary>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

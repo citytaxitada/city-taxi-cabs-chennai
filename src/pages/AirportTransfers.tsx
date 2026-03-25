@@ -1,9 +1,10 @@
+import { lazy, Suspense } from "react";
 import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import { Plane, MapPin, Clock, Shield, Phone, Car, ArrowRight, Star, Users, Briefcase } from "lucide-react";
 import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+
 import SEOHead from "@/components/SEOHead";
 import PageStickyNav from "@/components/PageStickyNav";
 import { Button } from "@/components/ui/button";
@@ -11,6 +12,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { supabase } from "@/integrations/supabase/client";
+const Footer = lazy(() => import("@/components/Footer"));
 
 interface District {
   district: string;
@@ -495,7 +497,7 @@ const AirportTransfers = () => {
         </section>
       </main>
 
-      <Footer />
+      <Suspense fallback={<div className="h-64 bg-card"></div>}><Footer /></Suspense>
     </>
   );
 };
