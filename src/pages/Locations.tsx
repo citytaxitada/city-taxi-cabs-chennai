@@ -1,9 +1,10 @@
+import { lazy, Suspense } from "react";
 import { Helmet } from "react-helmet";
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { Search, MapPin, Filter, ChevronRight } from "lucide-react";
 import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+
 import PageStickyNav from "@/components/PageStickyNav";
 import SEOHead from "@/components/SEOHead";
 import { Input } from "@/components/ui/input";
@@ -11,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { chennaiLocalities, zoneLabels } from "@/data/chennaiLocalities";
+const Footer = lazy(() => import("@/components/Footer"));
 
 type ZoneFilter = 'all' | 'north' | 'south' | 'central' | 'west';
 
@@ -329,7 +331,7 @@ const Locations = () => {
           </section>
         </main>
 
-        <Footer />
+        <Suspense fallback={<div className="h-64 bg-card"></div>}><Footer /></Suspense>
       </div>
     </>
   );

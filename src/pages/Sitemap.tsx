@@ -1,14 +1,16 @@
+import { lazy, Suspense } from "react";
 import { useState, useMemo } from "react";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+
 import SEOHead from "@/components/SEOHead";
 import PageStickyNav from "@/components/PageStickyNav";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Home, MapPin, Route, Building2, FileText, Phone, ChevronDown, ChevronRight, Plane, Car, Clock, Info, BookOpen, HelpCircle, Hotel, Globe } from "lucide-react";
 import { chennaiLocalities } from "@/data/chennaiLocalities";
+const Footer = lazy(() => import("@/components/Footer"));
 
 const Sitemap = () => {
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
@@ -395,7 +397,7 @@ const Sitemap = () => {
         </section>
       </main>
 
-      <Footer />
+      <Suspense fallback={<div className="h-64 bg-card"></div>}><Footer /></Suspense>
     </>
   );
 };

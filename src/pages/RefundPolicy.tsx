@@ -1,8 +1,10 @@
+import { lazy, Suspense } from "react";
 import { Helmet } from "react-helmet";
 import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+
 import SEOHead from "@/components/SEOHead";
 import PageStickyNav from "@/components/PageStickyNav";
+const Footer = lazy(() => import("@/components/Footer"));
 
 const RefundPolicy = () => {
   const structuredData = {
@@ -216,7 +218,7 @@ const RefundPolicy = () => {
             </article>
           </div>
         </main>
-        <Footer />
+        <Suspense fallback={<div className="h-64 bg-card"></div>}><Footer /></Suspense>
       </div>
     </>
   );
