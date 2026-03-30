@@ -1,30 +1,39 @@
 
 
-# Resume TN Location Content Generation — Batch 3
+# A-Z Alphabetical Navigation for Tamil Nadu Locations
 
-## Current State Check
-First, query the database to determine exactly how many locations still need content, FAQs, and SEO metadata.
+## What Changes
 
-## Approach
-Use `code--exec` with a Python script that:
+Enhance the `/tamil-nadu` locations index page with:
 
-1. **Queries pending locations** — cross-reference `tn_locations` with `tn_location_content`, `tn_location_faqs`, and missing `meta_title` to find gaps
-2. **Calls Gemini 2.5 Flash Lite directly** at `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent` using the `GEMINI_API_KEY` secret
-3. **Generates 3 types per location**: content items (airports, attractions, connectivity, landmarks — 700+ words), FAQs (8-10 unique), SEO metadata (title, description, hero)
-4. **Inserts into database** via `psql` for `tn_location_content` and `tn_location_faqs`; uses Supabase insert tool for `tn_locations` meta updates
-5. **Rate limit**: 5-second delay between API calls (15 RPM free tier)
-6. **Auto-stop on 429/quota errors** — exit gracefully, report progress
-7. **Batch of 5 locations** per execution to stay within timeouts
-8. **Content type mapping** — map AI output types to valid DB values (temple, industrial, attraction, etc.)
+1. **Alphabetical sorting** — Sort all locations by display name (city_town || taluk || district) instead of grouping by district
+2. **A-Z sticky sidebar/scrollbar** — A vertical strip of clickable letter buttons (A–Z) fixed on the right edge of the screen that smooth-scrolls to the corresponding letter section
+3. **Letter section headers** — Group locations under bold letter headings (A, B, C...) with anchor IDs for scroll targeting
+4. **View mode toggle** — Add "By District" (current) and "A-Z Index" view modes so users can switch between both
+5. **Active letter highlighting** — Use IntersectionObserver to highlight the current visible letter in the sidebar as user scrolls
+6. **Location count per letter** — Show count badge next to each letter in the A-Z bar
+7. **Mobile optimization** — On mobile, the A-Z bar becomes a horizontal scrollable strip at the top of the results section
 
-## Content Quality (Enforced in Prompts)
-- District-specific context (temple towns, industrial zones, hill stations, coastal areas)
-- Location-type differentiation (District/Taluk/Town/Corporation)
-- International NRI keyword targeting (airport transfer, pre-book taxi India)
-- 700+ word count target per location
-- FAQ deduplication against existing answers
-- No template patterns or duplicate content
+## Technical Details
 
-## Files Modified
-None — runtime data task using direct Gemini API and psql/insert tools.
+### File: `src/pages/TNLocationsIndex.tsx`
+
+- Add `viewMode` state: `'district' | 'az'` (default `'az'`)
+- Add `useMemo` to compute `locationsByLetter` — group filtered locations by first letter of display name, sorted alphabetically
+- Add `useRef` + `useEffect` with `IntersectionObserver` to track which letter section is in viewport
+- Add `activeLetter` state updated by the observer
+- Render A-Z sidebar as a `fixed right-4 top-1/2 -translate-y-1/2` column of small buttons, each calling `document.getElementById('letter-X').scrollIntoView({ behavior: 'smooth' })`
+- Each letter section gets `id={`letter-${letter}`}` for scroll targeting
+- Letters with no locations are shown grayed out / disabled
+- View toggle buttons ("By District" / "A-Z") added next to region filter row
+
+### Mobile A-Z Bar
+- On `md:` breakpoint and below, the A-Z sidebar switches to a `sticky top-[var(--header-h)]` horizontal scroll strip using `overflow-x-auto flex gap-1`
+- Letters are compact `w-7 h-7` rounded buttons
+
+### Existing Features Preserved
+- Search still works (filters locations before grouping)
+- Region filter still works
+- District view remains available via toggle
+- All SEO markup unchanged
 
