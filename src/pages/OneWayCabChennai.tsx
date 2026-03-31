@@ -102,6 +102,24 @@ const OneWayCabChennai = () => {
         }
       },
       {
+        "@type": "Service",
+        "@id": `${pageUrl}#droptaxi`,
+        "name": "Drop Taxi Service Chennai",
+        "serviceType": "Drop Cab Service",
+        "provider": { "@id": `${pageUrl}#localbusiness` },
+        "description": "Drop taxi service from Chennai airport and city to all destinations in Tamil Nadu. One way cab booking with no return charges for NRI and international travelers.",
+        "areaServed": {
+          "@type": "State",
+          "name": "Tamil Nadu"
+        },
+        "offers": {
+          "@type": "AggregateOffer",
+          "lowPrice": "600",
+          "highPrice": "8500",
+          "priceCurrency": "INR"
+        }
+      },
+      {
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cabschennai.in/" },
