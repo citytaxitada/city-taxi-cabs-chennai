@@ -203,8 +203,8 @@ const TNLocationsIndex = () => {
 
         <main className="flex-1">
           {/* Hero */}
-          <section className="bg-gradient-to-br from-primary/5 via-background to-secondary/5 py-6 md:py-12">
-            <div className="container-compact px-2 sm:px-4">
+          <section className="bg-gradient-to-br from-primary/5 via-background to-secondary/5 py-6 md:py-10">
+            <div className="container px-4">
               <div className="text-center">
                 <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3">
                   Outstation Cab Service to{" "}
