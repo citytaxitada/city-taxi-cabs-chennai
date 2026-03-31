@@ -51,6 +51,7 @@ const ChennaiToBangaloreTaxi = lazy(() => import("./pages/ChennaiToBangaloreTaxi
 const OutstationTaxiChennai = lazy(() => import("./pages/OutstationTaxiChennai"));
 const OneWayCabChennai = lazy(() => import("./pages/OneWayCabChennai"));
 const RoundTripTaxiChennai = lazy(() => import("./pages/RoundTripTaxiChennai"));
+const LuxuryCarRental = lazy(() => import("./pages/LuxuryCarRental"));
 
 const NotFound = lazy(() => import("./pages/NotFound"));
 
