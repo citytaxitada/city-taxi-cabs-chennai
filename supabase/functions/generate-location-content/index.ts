@@ -621,27 +621,58 @@ Return ONLY the JSON object, no markdown code blocks, no other text.`;
         const errorText = await response.text();
         console.error('AI Gateway error:', response.status, errorText);
 
-        if (response.status === 429) {
+        // Fallback to Gemini Direct if Lovable AI fails with 402/429
+        if ((response.status === 402 || response.status === 429) && GEMINI_API_KEY) {
+          console.log(`Lovable AI ${response.status}, falling back to Gemini Direct for ${locationName}`);
+          const geminiResp = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${GEMINI_API_KEY}`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: `${systemPrompt}\n\n${userPrompt}` }] }],
+                generationConfig: { temperature: 0.7, maxOutputTokens: 8192, responseMimeType: 'application/json' },
+              }),
+            }
+          );
+
+          if (!geminiResp.ok) {
+            const geminiErr = await geminiResp.text();
+            console.error('Gemini fallback error:', geminiResp.status, geminiErr);
+            if (geminiResp.status === 429) {
+              return new Response(
+                JSON.stringify({ success: false, error: 'Both AI providers rate limited.', errorType: 'quota_exhausted', retryAfter: 86400 }),
+                { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+              );
+            }
+            return new Response(
+              JSON.stringify({ success: false, error: `All AI providers failed. Lovable: ${response.status}, Gemini: ${geminiResp.status}`, errorType: 'unknown' }),
+              { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+            );
+          }
+
+          const geminiData = await geminiResp.json();
+          generatedText = geminiData.candidates?.[0]?.content?.parts?.[0]?.text;
+        } else if (response.status === 429) {
           return new Response(
             JSON.stringify({ success: false, error: 'Rate limit exceeded.', errorType: 'rate_limit', retryAfter: 30 }),
             { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
           );
-        }
-        if (response.status === 402) {
+        } else if (response.status === 402) {
           return new Response(
             JSON.stringify({ success: false, error: 'Payment required. Add credits to Lovable workspace.', errorType: 'payment_required' }),
             { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
           );
+        } else {
+          return new Response(
+            JSON.stringify({ success: false, error: `AI Gateway error: ${response.status}`, errorType: 'unknown' }),
+            { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+          );
         }
-
-        return new Response(
-          JSON.stringify({ success: false, error: `AI Gateway error: ${response.status}`, errorType: 'unknown' }),
-          { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-        );
+      } else {
+        const aiResponse = await response.json();
+        generatedText = aiResponse.choices?.[0]?.message?.content;
       }
-
-      const aiResponse = await response.json();
-      generatedText = aiResponse.choices?.[0]?.message?.content;
     }
 
     if (!generatedText) {
