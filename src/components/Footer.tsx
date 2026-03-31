@@ -49,6 +49,9 @@ const Footer = () => {
   }, {
     name: "Airport Transfers",
     path: "/airport-transfers"
+  }, {
+    name: "Luxury Car Rental",
+    path: "/luxury-car-rental-chennai"
   }];
   const scrollToBooking = () => {
     navigate('/#booking');

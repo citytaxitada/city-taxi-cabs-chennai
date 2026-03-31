@@ -57,6 +57,9 @@ const SEOHead = ({ path, dateModified }: SEOHeadProps) => {
       
       {/* Default fallback for unmatched languages */}
       <link rel="alternate" hrefLang="x-default" href={fullUrl} />
+      
+      {/* Open Graph locale */}
+      <meta property="og:locale" content="en_IN" />
     </Helmet>
   );
 };

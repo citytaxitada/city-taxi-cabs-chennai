@@ -210,6 +210,12 @@ export const pageSEO = {
     description: "Complete sitemap with all pages — services, routes, locations, policies, and guides. Navigate our website easily and find what you need.",
     keywords: ["sitemap", "all pages", "website navigation"],
     h1: "Sitemap"
+  },
+  luxuryCarRental: {
+    title: "Luxury Car Rental Chennai | Innova Crysta, Fortuner, Mercedes",
+    description: "Book luxury car rental in Chennai — Innova Crysta, Hycross, Fortuner, Mercedes C/E Class, Vellfire & Tempo Traveller. Chauffeur-driven, airport transfer & outstation.",
+    keywords: ["luxury car rental Chennai", "Innova Crysta hire Chennai", "Toyota Fortuner rental", "Mercedes rental Chennai", "premium cab booking Chennai", "drop taxi service"],
+    h1: "Luxury Car Rental in Chennai"
   }
 };
 
