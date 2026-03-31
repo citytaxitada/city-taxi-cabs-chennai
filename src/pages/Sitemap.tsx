@@ -122,6 +122,12 @@ const Sitemap = () => {
         <meta property="og:description" content="Complete website navigation for City Cabs Chennai outstation taxi service." />
         <meta property="og:url" content="https://cabschennai.in/sitemap" />
         <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
+        <meta property="og:site_name" content="City Cabs Chennai" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Site Map - City Cabs Chennai" />
+        <meta name="twitter:description" content="Complete website navigation for City Cabs Chennai." />
+        <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(schemaMarkup)}</script>
       </Helmet>
 

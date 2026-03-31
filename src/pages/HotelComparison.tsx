@@ -811,6 +811,17 @@ export default function HotelComparison() {
         <meta name="description" content="Compare top 5-star hotels in Chennai - ITC Grand Chola, Leela Palace, Taj Coromandel, Hyatt Regency. Distances to Central/Egmore Railway Stations, Phoenix Mall, Express Avenue. Book airport taxi with City Cabs." />
         <meta name="keywords" content="Best Hotels Chennai, Chennai Hotel Comparison, Hotels near Chennai Airport, Hotels near Chennai Central MGR Railway Station, Hotels near Phoenix Mall Chennai, Chennai Business Hotels, 5 Star Hotels Chennai, Airport Transfer Chennai, Chennai Outstation Taxi" />
         
+        <meta property="og:title" content="Compare Best Hotels in Chennai | City Cabs" />
+        <meta property="og:description" content="Compare top 5-star hotels in Chennai with distances to railway stations, malls, and book airport taxi transfers." />
+        <meta property="og:url" content="https://cabschennai.in/hotel-comparison" />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
+        <meta property="og:site_name" content="City Cabs Chennai" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Compare Best Hotels in Chennai" />
+        <meta name="twitter:description" content="Compare top 5-star hotels in Chennai with amenities, distances, and airport transfer options." />
+        <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
+        
         <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
       </Helmet>
 

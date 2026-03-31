@@ -160,12 +160,14 @@ const BestPractices = () => {
         <meta property="og:title" content="Best Practices - Cab Booking | City Cabs Chennai" />
         <meta property="og:description" content="Best practices for booking and using cab services with City Cabs Chennai. Tips for a smooth and safe journey." />
         <meta property="og:url" content="https://cabschennai.in/best-practices" />
+        <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
         <meta property="og:site_name" content="City Cabs Chennai" />
         
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Best Practices - Cab Booking | City Cabs Chennai" />
         <meta name="twitter:description" content="Best practices for booking and using cab services with City Cabs Chennai. Tips for a smooth and safe journey." />
+        <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
         
         {/* Structured Data */}
         <script type="application/ld+json">
