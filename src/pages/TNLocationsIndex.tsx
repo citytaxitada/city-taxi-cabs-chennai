@@ -273,63 +273,38 @@ const TNLocationsIndex = () => {
             </div>
           </section>
 
-          {/* Mobile A-Z horizontal strip (shown only in az mode on mobile) */}
+          {/* A-Z Letter Bar (inline, below hero) */}
           {viewMode === "az" && !loading && (
-            <div className="md:hidden sticky top-[calc(var(--header-h,64px)+40px)] z-30 bg-background/95 backdrop-blur-sm border-b py-1.5 px-1">
-              <div className="flex gap-0.5 overflow-x-auto scrollbar-hide justify-center">
-                {ALPHABET.map((letter) => {
-                  const hasLocations = availableLetters.has(letter);
-                  return (
-                    <button
-                      key={letter}
-                      disabled={!hasLocations}
-                      onClick={() => hasLocations && scrollToLetter(letter)}
-                      className={`flex-shrink-0 w-7 h-7 rounded-full text-xs font-semibold transition-colors ${
-                        activeLetter === letter && hasLocations
-                          ? "bg-primary text-primary-foreground"
-                          : hasLocations
-                          ? "bg-muted text-foreground hover:bg-primary/20"
-                          : "text-muted-foreground/30 cursor-default"
-                      }`}
-                    >
-                      {letter}
-                    </button>
-                  );
-                })}
+            <div className="sticky top-[calc(var(--header-h,64px)+40px)] z-30 bg-background/95 backdrop-blur-sm border-b py-2">
+              <div className="container px-4">
+                <div className="flex flex-wrap justify-center gap-1">
+                  {ALPHABET.map((letter) => {
+                    const hasLocations = availableLetters.has(letter);
+                    return (
+                      <button
+                        key={letter}
+                        disabled={!hasLocations}
+                        onClick={() => hasLocations && scrollToLetter(letter)}
+                        className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full text-xs sm:text-sm font-semibold transition-colors ${
+                          activeLetter === letter && hasLocations
+                            ? "bg-primary text-primary-foreground shadow-md"
+                            : hasLocations
+                            ? "bg-muted text-foreground hover:bg-primary/20"
+                            : "text-muted-foreground/30 cursor-default"
+                        }`}
+                      >
+                        {letter}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           )}
 
           {/* Locations Grid */}
-          <section className="py-6 md:py-12 relative">
-            {/* Desktop A-Z sidebar (shown only in az mode) */}
-            {viewMode === "az" && !loading && (
-              <div className="hidden md:flex fixed right-3 top-1/2 -translate-y-1/2 z-40 flex-col gap-0.5 bg-card/90 backdrop-blur-sm rounded-full py-2 px-1 shadow-lg border">
-                {ALPHABET.map((letter) => {
-                  const hasLocations = availableLetters.has(letter);
-                  const count = locationsByLetter[letter]?.length || 0;
-                  return (
-                    <button
-                      key={letter}
-                      disabled={!hasLocations}
-                      onClick={() => hasLocations && scrollToLetter(letter)}
-                      title={hasLocations ? `${letter} (${count})` : letter}
-                      className={`w-7 h-7 rounded-full text-xs font-bold transition-all ${
-                        activeLetter === letter && hasLocations
-                          ? "bg-primary text-primary-foreground scale-125 shadow-md"
-                          : hasLocations
-                          ? "text-foreground hover:bg-primary/20 hover:scale-110"
-                          : "text-muted-foreground/25 cursor-default"
-                      }`}
-                    >
-                      {letter}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-
-            <div className="container-compact px-2 sm:px-4 md:pr-14">
+          <section className="py-6 md:py-10 relative">
+            <div className="container px-4">
               {loading ? (
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-4">
                   {[1, 2, 3, 4, 5, 6].map((i) => (
