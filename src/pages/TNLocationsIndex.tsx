@@ -189,6 +189,13 @@ const TNLocationsIndex = () => {
         <meta property="og:title" content="Tamil Nadu Cab Service | All Districts | City Cabs Chennai" />
         <meta property="og:description" content="Book outstation cab service from Chennai to all districts in Tamil Nadu." />
         <meta property="og:url" content="https://cabschennai.in/tamil-nadu" />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
+        <meta property="og:site_name" content="City Cabs Chennai" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Tamil Nadu Cab Service | All Districts" />
+        <meta name="twitter:description" content="Book outstation cab service from Chennai to all districts in Tamil Nadu." />
+        <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(schemaMarkup)}</script>
       </Helmet>
 

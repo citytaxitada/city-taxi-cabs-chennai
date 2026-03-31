@@ -183,13 +183,11 @@ export default function ReliableCabService() {
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://cabschennai.in/reliable-cab-booking-service" />
         <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
+        <meta property="og:site_name" content="City Cabs Chennai" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Reliable Cab Service Chennai" />
         <meta name="twitter:description" content="Verified drivers, clean vehicles, 24/7 service. Chennai's most trusted cab booking platform." />
-        <meta name="geo.region" content="IN-TN" />
-        <meta name="geo.placename" content="Chennai" />
-        <meta name="geo.position" content="13.0827;80.2707" />
-        <meta name="ICBM" content="13.0827, 80.2707" />
+        <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
         <script type="application/ld+json">
           {JSON.stringify(schemaGraph)}
         </script>

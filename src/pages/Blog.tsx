@@ -163,6 +163,17 @@ const Blog = () => {
         <meta name="description" content="Read our latest blog posts about travel destinations, tips for outstation trips, airport transfers, and more from City Cabs Chennai." />
         <meta name="keywords" content="chennai travel blog, outstation travel tips, chennai tourist destinations, airport transfer guide" />
         
+        <meta property="og:title" content="Travel Blog - City Cabs Chennai" />
+        <meta property="og:description" content="Travel tips, destination guides, and expert advice for journeys across Tamil Nadu and South India." />
+        <meta property="og:url" content="https://cabschennai.in/blog" />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
+        <meta property="og:site_name" content="City Cabs Chennai" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Travel Blog - City Cabs Chennai" />
+        <meta name="twitter:description" content="Travel tips, destination guides, and expert advice for journeys across Tamil Nadu." />
+        <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
+        
         <script type="application/ld+json">
           {JSON.stringify(schemaGraph)}
         </script>
