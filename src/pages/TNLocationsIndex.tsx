@@ -386,7 +386,7 @@ const TNLocationsIndex = () => {
 
           {/* SEO Content */}
           <section className="py-6 md:py-10 bg-muted/30">
-            <div className="container-compact px-2 sm:px-4 max-w-4xl mx-auto">
+            <div className="container px-4 max-w-4xl mx-auto">
               <h2 className="text-xl md:text-2xl font-bold mb-4">Outstation Cab Service Across Tamil Nadu</h2>
               <div className="prose prose-sm dark:prose-invert max-w-none text-sm md:text-base">
                 <p className="mb-3">
