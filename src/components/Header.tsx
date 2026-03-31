@@ -87,6 +87,7 @@ const Header = () => {
     { name: "One Way Cab", href: "/one-way-cab-chennai" },
     { name: "Round Trip Taxi", href: "/round-trip-taxi-chennai" },
     { name: "Airport Transfers", href: "/airport-transfers" },
+    { name: "Luxury Car Rental", href: "/luxury-car-rental-chennai" },
   ];
 
   return (

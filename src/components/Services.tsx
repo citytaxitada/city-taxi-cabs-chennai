@@ -1,6 +1,6 @@
 import { useMemo, useEffect, useRef } from "react";
 import { Helmet } from "react-helmet";
-import { Car, Plane, ArrowRight, Clock, MapPin, Package, CheckCircle2 } from "lucide-react";
+import { Car, Plane, ArrowRight, Clock, MapPin, Package, CheckCircle2, Crown } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -52,6 +52,14 @@ const services = [{
   fullDescription: "Discover the beauty of South India with our meticulously crafted multi-day tour packages starting from Chennai. City Cabs offers customized tour cab packages to popular destinations including the hill stations of Ooty, Kodaikanal, Munnar, and Coorg, spiritual centers like Tirupati, Rameshwaram, and Madurai, beach destinations such as Pondicherry and Kanyakumari, and wildlife sanctuaries like Mudumalai and Bandipur. Our tour packages are fully customizable based on your interests, budget, and duration preferences, ranging from 2-day weekend getaways to extensive 7-10 day exploration trips. Each package includes a dedicated vehicle for your entire journey, experienced drivers familiar with tourist routes and local attractions, comfortable accommodation suggestions (booking assistance available), and detailed itinerary planning that covers major attractions, optimal travel times, and recommended dining spots. Our tour cab service allows you to travel at your own pace without the constraints of group tours or public transportation schedules. The driver acts as your guide, sharing local knowledge about historical significance, best photo spots, and hidden gems not found in guidebooks. We offer various vehicle options depending on group size, ensuring everyone travels comfortably with adequate luggage space.",
   features: ["Fully Customizable Itineraries", "2-10 Day Package Options", "Experienced Tourist Route Drivers", "Accommodation Assistance", "Hill Station & Pilgrimage Tours", "All-Inclusive Transparent Pricing"],
   keywords: "Chennai tour packages, Ooty tour from Chennai, Kodaikanal cab package, multi-day taxi tour"
+}, {
+  icon: Crown,
+  title: "Luxury Car Rental Chennai",
+  slug: "luxury-car-rental",
+  shortDescription: "Premium chauffeur-driven luxury vehicles including Toyota Innova Crysta, Hycross, Fortuner, Mercedes-Benz C-Class and E-Class, Vellfire, and Luxury Tempo Traveller for discerning travelers.",
+  fullDescription: "Elevate your travel experience with City Cabs Chennai's premium luxury car rental service. Our handpicked fleet features the Toyota Innova Crysta and Innova Hycross for spacious family comfort, the commanding Toyota Fortuner for VIP travel and hill station tours, the elegant Mercedes-Benz C-Class and E-Class for corporate executives and wedding car hire, the ultra-premium Toyota Vellfire with Ottoman executive seats, and the Luxury Tempo Traveller for group pilgrimages, weddings, and corporate outings. Every vehicle is chauffeur-driven by professionally trained, background-verified drivers who ensure executive-level service throughout your journey. Whether you need a luxury drop taxi service from Chennai airport, a one way cab booking to Bangalore or Tirupati in a premium vehicle, or a multi-day outstation tour across Tamil Nadu in style, our fleet is ready 24/7. International travelers and NRIs can pre-book via WhatsApp with flight tracking, meet-and-greet service, and multilingual driver support. Corporate clients benefit from GST invoicing, monthly billing, and dedicated account management.",
+  features: ["Innova Crysta & Hycross", "Toyota Fortuner & Vellfire", "Mercedes C-Class & E-Class", "Luxury Tempo Traveller", "Chauffeur-Driven Service", "Corporate & Wedding Bookings"],
+  keywords: "luxury car rental Chennai, Innova Crysta hire, premium cab booking, Mercedes rental Chennai, Toyota Vellfire booking"
 }];
 const Services = () => {
   const servicesRef = useRef<HTMLDivElement>(null);

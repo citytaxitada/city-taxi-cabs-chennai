@@ -1,5 +1,5 @@
 import { useState, lazy, Suspense, useMemo, useCallback, memo } from "react";
-import { Calendar as CalendarIcon, Search, Plus, Users, Baby, Luggage, Plane, ArrowRight, MapPin, Car, RotateCcw, IndianRupee } from "lucide-react";
+import { Calendar as CalendarIcon, Search, Plus, Users, Baby, Luggage, Plane, ArrowRight, MapPin, Car, RotateCcw, IndianRupee, Crown } from "lucide-react";
 import { Link } from "react-router-dom";
 import { format } from "date-fns";
 import { Button } from "@/components/ui/button";
@@ -231,8 +231,8 @@ const Hero = () => {
     if (normalizedType === "airport_transfer" || normalizedType === "airport-transfer") {
       // Airport Transfer - Sedan pricing slabs
       if (distanceKm <= 10) fare = 600;else if (distanceKm <= 15) fare = 700;else if (distanceKm <= 20) fare = 800;else if (distanceKm <= 25) fare = 950;else if (distanceKm <= 30) fare = 1200;else if (distanceKm <= 40) fare = 1400;else if (distanceKm <= 50) fare = 1600;else fare = 1800;
-    } else if (normalizedType === "outstation_oneway" || normalizedType === "outstation-oneway") {
-      // Outstation One-Way - Sedan: base 2220 for 130km, then ₹14/km
+    } else if (normalizedType === "outstation_oneway" || normalizedType === "outstation-oneway" || normalizedType === "luxury") {
+      // Outstation One-Way / Luxury - Sedan: base 2220 for 130km, then ₹14/km
       fare = distanceKm <= 130 ? 2220 : 2220 + (distanceKm - 130) * 14;
     } else if (normalizedType === "outstation_roundtrip" || normalizedType === "outstation-roundtrip") {
       // Outstation Round Trip - Sedan: base 3700 for 250km, then ₹13/km
@@ -335,6 +335,10 @@ const Hero = () => {
             label: "Popular Routes",
             icon: MapPin
           }, {
+            to: "/luxury-car-rental-chennai",
+            label: "Luxury Cars",
+            icon: Crown
+          }, {
             to: "/tariff",
             label: "View Tariff",
             icon: IndianRupee
@@ -369,6 +373,10 @@ const Hero = () => {
               value: "local-cab",
               label: "Local Rental",
               icon: Car
+            }, {
+              value: "luxury",
+              label: "Luxury",
+              icon: Crown
             }].map(option => <button key={option.value} type="button" onClick={() => setServiceType(option.value)} className={cn("flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-full border-2 text-[11px] sm:text-xs font-medium", "transition-all duration-200 ease-out", serviceType === option.value ? "bg-gradient-to-r from-primary to-secondary text-white border-transparent shadow-lg scale-105" : "bg-background border-border hover:border-primary/50 hover:bg-primary/5")}>
                   <option.icon className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                   {option.label}
