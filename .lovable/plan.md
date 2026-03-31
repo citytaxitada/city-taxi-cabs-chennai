@@ -1,38 +1,37 @@
 
 
-# Resume Bulk Content Generation + Run Uniqueness Scanner
+# Use Lovable AI Gateway for Bulk Content Generation
 
-## Step 1: Check Current Progress
-Query the database to determine:
-- How many locations now have 700+ words (after previous batch of ~19)
-- How many still need content and FAQs
-- Load progress from previous runs to avoid re-processing
+## What's Happening Now
+The edge function (`generate-location-content`) currently **prefers Gemini Direct API** (free tier: 15 RPM, 1,500 RPD) and only falls back to Lovable AI when Gemini is rate-limited. This is why generation keeps hitting daily limits after ~50 locations.
 
-## Step 2: Run Bulk Generation Script
-Write and execute `/tmp/bulk_gen_resume.py` that:
-- Queries `tn_locations` where `content_word_count < 700`, ordered by word count DESC (closest to threshold first)
-- Skips locations already processed (checks if content items exist via `tn_location_content`)
-- Calls `generate-location-content` edge function for each location:
-  1. `generateType: 'content'` (if < 10 content items)
-  2. `generateType: 'faqs'` (if < 5 FAQs)
-- 5-second delay between requests (12 RPM, under Gemini 15 RPM limit)
-- Auto-stops on 429 rate limit or after ~1,400 total requests
-- Prints progress summary after each location
+## The Fix
+**Swap the priority**: Make Lovable AI Gateway the **primary** method, with Gemini as fallback. Lovable AI has higher rate limits and uses your workspace credits.
 
-## Step 3: Run Content Uniqueness Scanner
-After generation completes (or hits rate limit), run a SQL-based duplicate scan:
-- Query `tn_location_faqs` for duplicate answers (same answer text across different locations)
-- Query for duplicate questions (same question pattern across locations)
-- Check word counts across all locations
-- Output a summary report with:
-  - Total unique vs duplicate FAQs
-  - Locations with low word counts
-  - Content uniqueness score
-  - List of specific duplicates to review
+### Step 1: Update Edge Function
+Modify `supabase/functions/generate-location-content/index.ts`:
+- Change `USE_GEMINI_DIRECT` logic to prefer Lovable AI when `LOVABLE_API_KEY` is available
+- Keep Gemini as fallback if Lovable AI fails
+- No other changes needed — all prompts, DB persistence, and validation stay the same
 
-## Technical Details
-- Uses `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` env vars for edge function calls
-- Edge function already handles Gemini API with district-specific prompts and `replaceExisting: false`
-- Duplicate detection uses normalized text comparison (lowercase, trimmed)
-- Results saved to `/mnt/documents/uniqueness_report.csv`
+### Step 2: Run Bulk Generation Script
+Execute a Python script (`/tmp/bulk_gen_lovable.py`) that:
+- Queries all locations with `content_word_count < 700` or `< 5` FAQs (~320 locations)
+- Calls the updated edge function for each location (content + FAQs)
+- 3-second delay between requests (20 RPM, respecting Lovable AI limits)
+- Auto-stops on 429 (rate limit) or 402 (credits exhausted)
+- Tracks progress for resuming
+
+### Expected Results
+- Much higher throughput than Gemini free tier
+- ~100-150 locations per batch (depending on workspace credits)
+- Same content quality — same prompts, same district-specific context
+
+### Technical Detail
+Single line change in edge function:
+```typescript
+// Before: const USE_GEMINI_DIRECT = !!GEMINI_API_KEY;
+// After:  const USE_GEMINI_DIRECT = !LOVABLE_API_KEY && !!GEMINI_API_KEY;
+```
+This makes Lovable AI primary when available, Gemini fallback only.
 
