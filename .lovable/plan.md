@@ -1,39 +1,37 @@
 
 
-# A-Z Alphabetical Navigation for Tamil Nadu Locations
+# Fix Tamil Nadu Locations Page — Layout, A-Z Navigation, Card Styling
 
-## What Changes
+## Issues Identified
 
-Enhance the `/tamil-nadu` locations index page with:
+1. **Page width mismatch**: TNLocationsIndex uses `container-compact` (only padding, no max-width) while all other pages use `container` (max-width: 1400px). This makes the page wider than the rest of the site.
 
-1. **Alphabetical sorting** — Sort all locations by display name (city_town || taluk || district) instead of grouping by district
-2. **A-Z sticky sidebar/scrollbar** — A vertical strip of clickable letter buttons (A–Z) fixed on the right edge of the screen that smooth-scrolls to the corresponding letter section
-3. **Letter section headers** — Group locations under bold letter headings (A, B, C...) with anchor IDs for scroll targeting
-4. **View mode toggle** — Add "By District" (current) and "A-Z Index" view modes so users can switch between both
-5. **Active letter highlighting** — Use IntersectionObserver to highlight the current visible letter in the sidebar as user scrolls
-6. **Location count per letter** — Show count badge next to each letter in the A-Z bar
-7. **Mobile optimization** — On mobile, the A-Z bar becomes a horizontal scrollable strip at the top of the results section
+2. **A-Z navigation on right sidebar**: Currently a fixed vertical strip on the right edge of the screen (desktop) and a separate horizontal strip (mobile). User wants it moved to the header area, below the page title.
 
-## Technical Details
+3. **Red-tinted location cards**: The global `Card` component (card.tsx line 10) has `ring-1 ring-secondary/10` where `--secondary` is red (0 72% 51%). This gives ALL cards a subtle red ring/highlight. The `location-card` CSS class in index.css is fine (neutral border), but the base Card applies the red ring.
 
-### File: `src/pages/TNLocationsIndex.tsx`
+4. **Mobile UX**: The `container-compact` with `px-2` works, but needs `container` for width consistency.
 
-- Add `viewMode` state: `'district' | 'az'` (default `'az'`)
-- Add `useMemo` to compute `locationsByLetter` — group filtered locations by first letter of display name, sorted alphabetically
-- Add `useRef` + `useEffect` with `IntersectionObserver` to track which letter section is in viewport
-- Add `activeLetter` state updated by the observer
-- Render A-Z sidebar as a `fixed right-4 top-1/2 -translate-y-1/2` column of small buttons, each calling `document.getElementById('letter-X').scrollIntoView({ behavior: 'smooth' })`
-- Each letter section gets `id={`letter-${letter}`}` for scroll targeting
-- Letters with no locations are shown grayed out / disabled
-- View toggle buttons ("By District" / "A-Z") added next to region filter row
+## Changes
 
-### Mobile A-Z Bar
-- On `md:` breakpoint and below, the A-Z sidebar switches to a `sticky top-[var(--header-h)]` horizontal scroll strip using `overflow-x-auto flex gap-1`
-- Letters are compact `w-7 h-7` rounded buttons
+### 1. `src/components/ui/card.tsx`
+- Remove `ring-1 ring-secondary/10` from the base Card component to eliminate the red tint on all cards
+- Keep the hover effects but use neutral/primary colors only
 
-### Existing Features Preserved
-- Search still works (filters locations before grouping)
-- Region filter still works
-- District view remains available via toggle
-- All SEO markup unchanged
+### 2. `src/pages/TNLocationsIndex.tsx`
+- Replace all `container-compact` with `container` for consistent page width
+- Remove the fixed right-side A-Z sidebar (desktop) and separate mobile horizontal strip
+- Add A-Z letter bar inline, directly below the hero section heading — a single horizontal row of letter buttons that works on both mobile (scrollable) and desktop (centered wrap)
+- Make it sticky below the header on scroll
+- Keep IntersectionObserver for active letter highlighting
+- Keep view mode toggle (A-Z / District)
+- Ensure mobile-first responsive design matches site-wide spacing standards
+
+### 3. `src/index.css` (location-card)
+- No changes needed — the `.location-card` CSS is clean; the issue comes from the Card component
+
+## Technical Notes
+- The A-Z bar will be a single `<div>` with `flex flex-wrap justify-center gap-1` on desktop and `overflow-x-auto` on mobile
+- Sticky positioning: `sticky top-[calc(var(--header-h,64px)+40px)]` to sit below header + PageStickyNav
+- Card red ring fix is global — improves all pages, not just TN locations
 
