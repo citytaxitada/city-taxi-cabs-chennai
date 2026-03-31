@@ -138,7 +138,7 @@ const OneWayCabChennai = () => {
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
-        <meta name="keywords" content="one way cab Chennai, one side taxi Chennai, drop taxi Chennai, one way drop Chennai, Chennai to Bangalore one way, Chennai to Pondicherry one way" />
+        <meta name="keywords" content="one way cab Chennai, one side taxi Chennai, drop taxi Chennai, one way drop Chennai, Chennai to Bangalore one way, Chennai to Pondicherry one way, drop taxi service Chennai, one way cab booking online, drop cab service from Chennai airport, pre-book taxi India, private car hire Chennai" />
         
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDescription} />
