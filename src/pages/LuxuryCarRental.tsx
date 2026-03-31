@@ -157,10 +157,9 @@ export default function LuxuryCarRental() {
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Luxury Fleet",
-          itemListElement: fleet.map((v, i) => ({
+          itemListElement: fleet.map((v) => ({
             "@type": "Offer",
             itemOffered: { "@type": "Service", name: v.name, description: v.tagline },
-            position: i + 1,
           })),
         },
       },
