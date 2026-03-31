@@ -335,6 +335,10 @@ const Hero = () => {
             label: "Popular Routes",
             icon: MapPin
           }, {
+            to: "/luxury-car-rental-chennai",
+            label: "Luxury Cars",
+            icon: Crown
+          }, {
             to: "/tariff",
             label: "View Tariff",
             icon: IndianRupee
