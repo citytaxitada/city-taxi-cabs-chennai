@@ -167,6 +167,7 @@ const BestPractices = () => {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Best Practices - Cab Booking | City Cabs Chennai" />
         <meta name="twitter:description" content="Best practices for booking and using cab services with City Cabs Chennai. Tips for a smooth and safe journey." />
+        <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
         
         {/* Structured Data */}
         <script type="application/ld+json">
