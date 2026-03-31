@@ -451,6 +451,27 @@ const AirportTransfers = () => {
           </div>
         </section>
 
+        {/* International Travelers Content Section */}
+        <section className="py-12 bg-background">
+          <div className="container mx-auto px-4 max-w-4xl">
+            <h2 className="text-2xl md:text-3xl font-bold mb-6">Drop Cab Service from Chennai Airport for International Travelers</h2>
+            <div className="prose prose-sm dark:prose-invert max-w-none space-y-4">
+              <p className="text-muted-foreground leading-relaxed">
+                Arriving at Chennai International Airport (MAA) and need a reliable <strong>drop cab service from Chennai airport</strong> to your destination? City Cabs Chennai specialises in seamless airport transfers for international passengers, NRIs returning home, and business travelers visiting Tamil Nadu. Unlike ride-hailing apps with unpredictable surge pricing, our <strong>airport transfer Chennai</strong> service offers fixed, transparent fares that you can <strong>pre-book from anywhere in the world</strong> before your flight lands.
+              </p>
+              <p className="text-muted-foreground leading-relaxed">
+                Our <strong>private car hire Chennai</strong> airport service includes complimentary flight tracking — if your arrival is delayed, we automatically adjust pickup time at no extra cost. Every vehicle is thoroughly sanitized, air-conditioned, and driven by a verified, English-speaking chauffeur who meets you at the arrivals terminal with a personalised name board. Whether you need a sedan for a solo business trip or an SUV for a family holiday, our fleet covers every requirement with professional service that matches international standards.
+              </p>
+              <p className="text-muted-foreground leading-relaxed">
+                Planning onward travel? Our <strong>drop taxi service</strong> extends beyond city limits to all 38 districts of Tamil Nadu and neighbouring states. Book a <strong>one way cab booking</strong> from Chennai Airport to Pondicherry, Tirupati, Bangalore, Coimbatore, or Madurai — pay only for the distance traveled with no return fare. For NRI visitors touring multiple cities, we offer multi-day round trip packages with dedicated drivers who double as local guides. Every booking includes 24/7 customer support reachable via WhatsApp, making it easy to coordinate from any time zone.
+              </p>
+              <p className="text-muted-foreground leading-relaxed">
+                We accept all major international payment methods including Visa, Mastercard, and UPI apps. Corporate travelers benefit from consolidated invoicing and priority dispatch. With over 2,400 verified reviews and a 4.8-star rating, City Cabs is the trusted choice to <strong>pre-book taxi India</strong> airport transfers — ensuring your journey from landing to destination is comfortable, safe, and competitively priced.
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* FAQ Section */}
         <section className="py-12 bg-muted/30">
           <div className="container mx-auto px-4 max-w-4xl">

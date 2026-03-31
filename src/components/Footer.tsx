@@ -222,7 +222,7 @@ const Footer = () => {
             </div>
             <div className="flex items-center gap-1.5">
               <Clock className="h-3 w-3 text-primary" aria-hidden="true" />
-              <span className="text-muted-foreground">Operating Hours: 24 Hours, 7 Days a Week | Response Time: Within 5 minutes<strong>Operating Hours:</strong> 24 Hours, 7 Days a Week | <strong>Response Time:</strong> Within 5 minutes
+              <span className="text-muted-foreground"><strong>Operating Hours:</strong> 24 Hours, 7 Days a Week | <strong>Response Time:</strong> Within 5 minutes
               </span>
             </div>
           </address>
