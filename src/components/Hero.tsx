@@ -373,6 +373,10 @@ const Hero = () => {
               value: "local-cab",
               label: "Local Rental",
               icon: Car
+            }, {
+              value: "luxury",
+              label: "Luxury",
+              icon: Crown
             }].map(option => <button key={option.value} type="button" onClick={() => setServiceType(option.value)} className={cn("flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-full border-2 text-[11px] sm:text-xs font-medium", "transition-all duration-200 ease-out", serviceType === option.value ? "bg-gradient-to-r from-primary to-secondary text-white border-transparent shadow-lg scale-105" : "bg-background border-border hover:border-primary/50 hover:bg-primary/5")}>
                   <option.icon className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                   {option.label}
