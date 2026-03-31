@@ -1,37 +1,51 @@
 
 
-# Use Lovable AI Gateway for Bulk Content Generation
+# Fix Footer Duplicate + Add SEO Content to Landing Pages
 
-## What's Happening Now
-The edge function (`generate-location-content`) currently **prefers Gemini Direct API** (free tier: 15 RPM, 1,500 RPD) and only falls back to Lovable AI when Gemini is rate-limited. This is why generation keeps hitting daily limits after ~50 locations.
+## Issue 1: Footer Duplicate Operating Hours
+**Location**: `src/components/Footer.tsx`, line 225
 
-## The Fix
-**Swap the priority**: Make Lovable AI Gateway the **primary** method, with Gemini as fallback. Lovable AI has higher rate limits and uses your workspace credits.
-
-### Step 1: Update Edge Function
-Modify `supabase/functions/generate-location-content/index.ts`:
-- Change `USE_GEMINI_DIRECT` logic to prefer Lovable AI when `LOVABLE_API_KEY` is available
-- Keep Gemini as fallback if Lovable AI fails
-- No other changes needed — all prompts, DB persistence, and validation stay the same
-
-### Step 2: Run Bulk Generation Script
-Execute a Python script (`/tmp/bulk_gen_lovable.py`) that:
-- Queries all locations with `content_word_count < 700` or `< 5` FAQs (~320 locations)
-- Calls the updated edge function for each location (content + FAQs)
-- 3-second delay between requests (20 RPM, respecting Lovable AI limits)
-- Auto-stops on 429 (rate limit) or 402 (credits exhausted)
-- Tracks progress for resuming
-
-### Expected Results
-- Much higher throughput than Gemini free tier
-- ~100-150 locations per batch (depending on workspace credits)
-- Same content quality — same prompts, same district-specific context
-
-### Technical Detail
-Single line change in edge function:
-```typescript
-// Before: const USE_GEMINI_DIRECT = !!GEMINI_API_KEY;
-// After:  const USE_GEMINI_DIRECT = !LOVABLE_API_KEY && !!GEMINI_API_KEY;
+The operating hours text is duplicated on the same line:
 ```
-This makes Lovable AI primary when available, Gemini fallback only.
+Operating Hours: 24 Hours, 7 Days a Week | Response Time: Within 5 minutes<strong>Operating Hours:</strong> 24 Hours, 7 Days a Week | <strong>Response Time:</strong> Within 5 minutes
+```
+
+**Fix**: Replace with a single clean instance.
+
+---
+
+## Issue 2: Add SEO Content to 4 Landing Pages
+
+Target keywords to naturally integrate:
+- "drop taxi service", "one way cab booking", "drop cab service from Chennai airport"
+- "pre-book taxi India", "private car hire Chennai", "airport transfer Chennai"
+- International/NRI intent phrases
+
+### 2a. Airport Transfers (`src/pages/AirportTransfers.tsx`)
+- Add a **new content section** (~300 words) after the pricing cards, before FAQs
+- Focus on international travelers: "pre-book airport transfer", "Chennai airport private car hire", "drop cab service from Chennai airport"
+- Add `Service` schema entry for "Drop Cab Service from Chennai Airport"
+- Add "drop taxi" and "one way cab booking" to meta keywords
+
+### 2b. One Way Cab (`src/pages/OneWayCabChennai.tsx`)
+- Expand existing content section (~200 more words) with international NRI angle
+- Add keywords: "drop taxi service Chennai", "one way cab booking online", "drop cab service from Chennai airport"
+- Add `Service` schema for "Drop Taxi Service" to JSON-LD
+- Update meta keywords with international terms
+
+### 2c. Popular Routes (`src/components/PopularRoutes.tsx`)
+- Add a short SEO paragraph (~150 words) below the heading, before the route grid
+- Naturally insert "drop taxi service", "one way cab booking", "outstation cab Chennai"
+
+### 2d. Tariff Page (`src/pages/Tariff.tsx`)
+- Add a content section (~200 words) after the hero/quick pricing, before the tables
+- Focus on "drop taxi service rates", "one way cab booking fare", "Chennai airport drop cab pricing"
+- Add "drop taxi service" and "drop cab" to meta keywords
+
+### Files Changed
+1. `src/components/Footer.tsx` — fix duplicate operating hours (line 225)
+2. `src/pages/AirportTransfers.tsx` — add content section + update keywords/schema
+3. `src/pages/OneWayCabChennai.tsx` — expand content + update keywords/schema
+4. `src/components/PopularRoutes.tsx` — add SEO paragraph
+5. `src/pages/Tariff.tsx` — add content section + update keywords
 
