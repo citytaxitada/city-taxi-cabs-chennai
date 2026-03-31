@@ -160,6 +160,7 @@ const App = () => (
           <Route path="/outstation-taxi-chennai" element={<Suspense fallback={<PageLoader />}><OutstationTaxiChennai /></Suspense>} />
           <Route path="/one-way-cab-chennai" element={<Suspense fallback={<PageLoader />}><OneWayCabChennai /></Suspense>} />
           <Route path="/round-trip-taxi-chennai" element={<Suspense fallback={<PageLoader />}><RoundTripTaxiChennai /></Suspense>} />
+          <Route path="/luxury-car-rental-chennai" element={<Suspense fallback={<PageLoader />}><LuxuryCarRental /></Suspense>} />
           
           {/* IndexNow key verification */}
           <Route path="/dd6a039fe78d4a1e9ac833c53719014a.txt" element={<Suspense fallback={null}><IndexNowKey /></Suspense>} />

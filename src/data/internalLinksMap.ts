@@ -26,6 +26,7 @@ export const internalLinksMap = {
     outstation: '/outstation-taxi-chennai',
     roundtrip: '/round-trip-taxi-chennai',
     oneWay: '/one-way-cab-chennai',
+    luxury: '/luxury-car-rental-chennai',
     localRental: '/tariff', // Links to tariff which shows local packages
   },
   pages: {
