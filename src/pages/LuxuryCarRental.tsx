@@ -129,8 +129,6 @@ export default function LuxuryCarRental() {
         name: "City Cabs Chennai – Luxury Car Rental",
         description: pageDescription,
         url: pageUrl,
-        telephone: siteConfig.phone,
-        email: siteConfig.email,
         areaServed: { "@type": "City", name: "Chennai", "@id": "https://en.wikipedia.org/wiki/Chennai" },
         provider: {
           "@type": "LocalBusiness",
@@ -159,10 +157,9 @@ export default function LuxuryCarRental() {
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Luxury Fleet",
-          itemListElement: fleet.map((v, i) => ({
+          itemListElement: fleet.map((v) => ({
             "@type": "Offer",
             itemOffered: { "@type": "Service", name: v.name, description: v.tagline },
-            position: i + 1,
           })),
         },
       },
