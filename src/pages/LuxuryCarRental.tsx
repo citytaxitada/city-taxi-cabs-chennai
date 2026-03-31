@@ -129,8 +129,6 @@ export default function LuxuryCarRental() {
         name: "City Cabs Chennai – Luxury Car Rental",
         description: pageDescription,
         url: pageUrl,
-        telephone: siteConfig.phone,
-        email: siteConfig.email,
         areaServed: { "@type": "City", name: "Chennai", "@id": "https://en.wikipedia.org/wiki/Chennai" },
         provider: {
           "@type": "LocalBusiness",
