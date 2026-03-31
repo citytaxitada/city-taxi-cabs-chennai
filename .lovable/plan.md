@@ -1,51 +1,87 @@
 
 
-# Fix Footer Duplicate + Add SEO Content to Landing Pages
+# Luxury Car Rental Landing Page + Booking Integration
 
-## Issue 1: Footer Duplicate Operating Hours
-**Location**: `src/components/Footer.tsx`, line 225
-
-The operating hours text is duplicated on the same line:
-```
-Operating Hours: 24 Hours, 7 Days a Week | Response Time: Within 5 minutes<strong>Operating Hours:</strong> 24 Hours, 7 Days a Week | <strong>Response Time:</strong> Within 5 minutes
-```
-
-**Fix**: Replace with a single clean instance.
+## Overview
+Three changes: (1) New luxury car rental landing page at `/luxury-car-rental-chennai`, (2) Add "Luxury" service type pill in the booking form, (3) Add luxury service entry to the Services component.
 
 ---
 
-## Issue 2: Add SEO Content to 4 Landing Pages
+## 1. New Landing Page: `src/pages/LuxuryCarRental.tsx`
 
-Target keywords to naturally integrate:
-- "drop taxi service", "one way cab booking", "drop cab service from Chennai airport"
-- "pre-book taxi India", "private car hire Chennai", "airport transfer Chennai"
-- International/NRI intent phrases
+**Route**: `/luxury-car-rental-chennai`
 
-### 2a. Airport Transfers (`src/pages/AirportTransfers.tsx`)
-- Add a **new content section** (~300 words) after the pricing cards, before FAQs
-- Focus on international travelers: "pre-book airport transfer", "Chennai airport private car hire", "drop cab service from Chennai airport"
-- Add `Service` schema entry for "Drop Cab Service from Chennai Airport"
-- Add "drop taxi" and "one way cab booking" to meta keywords
+**Structure** (follows existing page patterns like `BookReliableCab.tsx`):
+- `SEOHead` + `Helmet` with meta title (~58 chars), description (~155 chars), keywords targeting: *luxury car rental Chennai*, *Innova Crysta hire*, *Toyota Fortuner rental*, *Mercedes rental Chennai*, *drop taxi service*, *one way cab booking*, *drop cab service from Chennai airport*, *private car hire India*, *premium cab booking Chennai*
+- JSON-LD schema: `TaxiService`, `Service` (Luxury Car Rental), `LocalBusiness` with nested `AggregateRating`, `BreadcrumbList`, `FAQPage`, `Vehicle` offers
+- `Header` + `PageStickyNav` with breadcrumbs
+- **Hero section**: "Luxury Car Rental in Chennai" with WhatsApp CTA button
+- **Fleet section**: 6 cards — Innova Crysta, Innova Hycross, Toyota Fortuner, Mercedes C-Class, Mercedes E-Class, Luxury Tempo Traveller, Toyota Vellfire — each with specs, capacity, and WhatsApp "Book Now" CTA
+- **International traveler section** (~300 words): naturally integrates keywords (*drop taxi service*, *one way cab booking*, *drop cab service from Chennai airport*, *pre-book luxury taxi India*, *NRI airport transfer*)
+- **Why Choose Our Luxury Fleet** section: comfort features, corporate billing, multilingual drivers
+- **FAQ section**: 5-6 unique questions targeting luxury + international intent
+- **Tariff placeholder**: "View Luxury Tariff" button linking to `/tariff` (provision for future dedicated luxury tariff section)
+- Lazy-loaded `Footer`
 
-### 2b. One Way Cab (`src/pages/OneWayCabChennai.tsx`)
-- Expand existing content section (~200 more words) with international NRI angle
-- Add keywords: "drop taxi service Chennai", "one way cab booking online", "drop cab service from Chennai airport"
-- Add `Service` schema for "Drop Taxi Service" to JSON-LD
-- Update meta keywords with international terms
+**SEO standards applied**:
+- Hreflang via `SEOHead` component (21 regional variants)
+- Self-referencing canonical
+- Geo tags
+- Freshness signals (dateModified)
+- All CTAs → WhatsApp link (`https://wa.me/918428297982?text=...`)
 
-### 2c. Popular Routes (`src/components/PopularRoutes.tsx`)
-- Add a short SEO paragraph (~150 words) below the heading, before the route grid
-- Naturally insert "drop taxi service", "one way cab booking", "outstation cab Chennai"
+## 2. Add "Luxury" Service Type to Booking Form
 
-### 2d. Tariff Page (`src/pages/Tariff.tsx`)
-- Add a content section (~200 words) after the hero/quick pricing, before the tables
-- Focus on "drop taxi service rates", "one way cab booking fare", "Chennai airport drop cab pricing"
-- Add "drop taxi service" and "drop cab" to meta keywords
+**File**: `src/components/Hero.tsx` (lines 356-376)
 
-### Files Changed
-1. `src/components/Footer.tsx` — fix duplicate operating hours (line 225)
-2. `src/pages/AirportTransfers.tsx` — add content section + update keywords/schema
-3. `src/pages/OneWayCabChennai.tsx` — expand content + update keywords/schema
-4. `src/components/PopularRoutes.tsx` — add SEO paragraph
-5. `src/pages/Tariff.tsx` — add content section + update keywords
+Add a 5th pill to the service type selector:
+```
+{ value: "luxury", label: "Luxury", icon: Crown }
+```
+
+Import `Crown` from lucide-react. When "Luxury" is selected, the booking form behaves like outstation-oneway (pickup/drop locations, date/time). The `QuotationModal` will receive `serviceType="luxury"` — for now it can fall back to outstation pricing until a dedicated luxury pricing tier is added.
+
+## 3. Add Luxury Service to Services Component
+
+**File**: `src/components/Services.tsx`
+
+Add a 7th service entry to the `services` array:
+```
+{
+  icon: Crown,
+  title: "Luxury Car Rental Chennai",
+  slug: "luxury-car-rental",
+  shortDescription: "Premium luxury vehicles including Innova Crysta, Fortuner, Mercedes, and Vellfire...",
+  fullDescription: "~200 words covering luxury fleet, international travelers, corporate events...",
+  features: ["Innova Crysta & Hycross", "Toyota Fortuner & Vellfire", "Mercedes C-Class & E-Class", "Luxury Tempo Traveller", "Chauffeur-Driven Service", "Corporate & Wedding Bookings"],
+  keywords: "luxury car rental Chennai, Innova Crysta hire, premium cab booking, Mercedes rental Chennai"
+}
+```
+
+## 4. Route Registration
+
+**File**: `src/App.tsx`
+
+Add lazy import and route:
+```
+const LuxuryCarRental = lazy(() => import("./pages/LuxuryCarRental"));
+// Route:
+<Route path="/luxury-car-rental-chennai" element={...} />
+```
+
+## 5. Navigation Links
+
+- Add link in `Header.tsx` service pages dropdown
+- Add quick link pill in `Hero.tsx` nav section (alongside Airport Transfers, One Way Cab, etc.)
+- Add internal link in `src/data/internalLinksMap.ts`
+
+---
+
+## Files Changed
+1. `src/pages/LuxuryCarRental.tsx` — **new** landing page (~500 lines)
+2. `src/components/Hero.tsx` — add "Luxury" service pill
+3. `src/components/Services.tsx` — add luxury service entry
+4. `src/App.tsx` — add route + lazy import
+5. `src/components/Header.tsx` — add to service pages nav
+6. `src/data/internalLinksMap.ts` — add internal link entry
 
