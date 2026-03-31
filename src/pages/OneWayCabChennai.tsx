@@ -102,6 +102,24 @@ const OneWayCabChennai = () => {
         }
       },
       {
+        "@type": "Service",
+        "@id": `${pageUrl}#droptaxi`,
+        "name": "Drop Taxi Service Chennai",
+        "serviceType": "Drop Cab Service",
+        "provider": { "@id": `${pageUrl}#localbusiness` },
+        "description": "Drop taxi service from Chennai airport and city to all destinations in Tamil Nadu. One way cab booking with no return charges for NRI and international travelers.",
+        "areaServed": {
+          "@type": "State",
+          "name": "Tamil Nadu"
+        },
+        "offers": {
+          "@type": "AggregateOffer",
+          "lowPrice": "600",
+          "highPrice": "8500",
+          "priceCurrency": "INR"
+        }
+      },
+      {
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cabschennai.in/" },
@@ -138,7 +156,7 @@ const OneWayCabChennai = () => {
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
-        <meta name="keywords" content="one way cab Chennai, one side taxi Chennai, drop taxi Chennai, one way drop Chennai, Chennai to Bangalore one way, Chennai to Pondicherry one way" />
+        <meta name="keywords" content="one way cab Chennai, one side taxi Chennai, drop taxi Chennai, one way drop Chennai, Chennai to Bangalore one way, Chennai to Pondicherry one way, drop taxi service Chennai, one way cab booking online, drop cab service from Chennai airport, pre-book taxi India, private car hire Chennai" />
         
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDescription} />
@@ -282,11 +300,17 @@ const OneWayCabChennai = () => {
                 <div className="prose prose-sm dark:prose-invert max-w-none">
                   <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-4">
                     Traditional taxi services charge you for the entire journey — including the vehicle's return trip that you don't even take. 
-                    Our drop service eliminates this wasteful expense by charging only for your actual travel distance.
+                    Our <strong>drop taxi service</strong> eliminates this wasteful expense by charging only for your actual travel distance. This is why thousands of NRI visitors and international travelers choose our <strong>one way cab booking</strong> platform when arriving at Chennai Airport.
                   </p>
-                  <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-6">
+                  <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-4">
                     This model works perfectly for airport transfers where you have a flight to catch, corporate relocations when employees move cities, 
                     hospital visits where the patient stays overnight, or university admissions where students are dropped off for the semester.
+                  </p>
+                  <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-4">
+                    Our <strong>drop cab service from Chennai airport</strong> is designed with international travelers in mind. You can <strong>pre-book your taxi from overseas</strong> — simply share your flight details, and our driver tracks your arrival in real-time. No confusion at the terminal, no language barriers with our English-speaking chauffeurs, and no surge pricing regardless of when your flight lands. We accept Visa, Mastercard, UPI, and cash — making payment seamless for visitors from the USA, UK, UAE, Singapore, and beyond.
+                  </p>
+                  <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-6">
+                    Whether you need a <strong>private car hire in Chennai</strong> for a business meeting in Bangalore or a comfortable ride to Pondicherry's French Quarter, our one-way pricing ensures you never pay for kilometres you don't travel. With GPS-tracked vehicles, 24/7 WhatsApp support accessible from any time zone, and a fleet of sanitized sedans and SUVs, City Cabs delivers airport-grade transfer quality at competitive local rates.
                   </p>
                 </div>
 
