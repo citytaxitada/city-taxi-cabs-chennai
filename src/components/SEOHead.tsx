@@ -52,18 +52,14 @@ const SEOHead = ({ path, dateModified }: SEOHeadProps) => {
       <link rel="alternate" hrefLang="en-FR" href={fullUrl} />
       <link rel="alternate" hrefLang="en-NL" href={fullUrl} />
       
-      {/* Tamil language for native speakers */}
-      <link rel="alternate" hrefLang="ta" href={fullUrl} />
-      <link rel="alternate" hrefLang="ta-IN" href={fullUrl} />
-      <link rel="alternate" hrefLang="ta-SG" href={fullUrl} />
-      <link rel="alternate" hrefLang="ta-MY" href={fullUrl} />
-      <link rel="alternate" hrefLang="ta-LK" href={fullUrl} />
-      
       {/* Generic English fallback */}
       <link rel="alternate" hrefLang="en" href={fullUrl} />
       
       {/* Default fallback for unmatched languages */}
       <link rel="alternate" hrefLang="x-default" href={fullUrl} />
+      
+      {/* Open Graph locale */}
+      <meta property="og:locale" content="en_IN" />
     </Helmet>
   );
 };
