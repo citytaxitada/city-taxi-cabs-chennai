@@ -52,13 +52,6 @@ const SEOHead = ({ path, dateModified }: SEOHeadProps) => {
       <link rel="alternate" hrefLang="en-FR" href={fullUrl} />
       <link rel="alternate" hrefLang="en-NL" href={fullUrl} />
       
-      {/* Tamil language for native speakers */}
-      <link rel="alternate" hrefLang="ta" href={fullUrl} />
-      <link rel="alternate" hrefLang="ta-IN" href={fullUrl} />
-      <link rel="alternate" hrefLang="ta-SG" href={fullUrl} />
-      <link rel="alternate" hrefLang="ta-MY" href={fullUrl} />
-      <link rel="alternate" hrefLang="ta-LK" href={fullUrl} />
-      
       {/* Generic English fallback */}
       <link rel="alternate" hrefLang="en" href={fullUrl} />
       
