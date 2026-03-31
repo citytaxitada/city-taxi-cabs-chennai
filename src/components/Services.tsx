@@ -1,6 +1,6 @@
 import { useMemo, useEffect, useRef } from "react";
 import { Helmet } from "react-helmet";
-import { Car, Plane, ArrowRight, Clock, MapPin, Package, CheckCircle2 } from "lucide-react";
+import { Car, Plane, ArrowRight, Clock, MapPin, Package, CheckCircle2, Crown } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
