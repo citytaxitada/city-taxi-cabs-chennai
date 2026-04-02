@@ -37,7 +37,7 @@ declare global {
 interface Topic {
   label: string;
   query: string;
-  category: 'faq' | 'tariff' | 'routes' | 'services' | 'general';
+  category: 'faq' | 'tariff' | 'routes' | 'services' | 'general' | 'luxury' | 'travel';
 }
 
 // FAQ Topics synced from main FAQ component
@@ -62,6 +62,8 @@ const FAQ_TOPICS: Topic[] = [
   { label: "Child Seats", query: "Do you provide child seats or infant carriers in cabs?", category: 'faq' },
   { label: "Flight Delay", query: "What if my flight is delayed for airport pickup?", category: 'faq' },
   { label: "Modify Booking", query: "Can I change my booking date or destination after confirmation?", category: 'faq' },
+  { label: "Refund Policy", query: "What is your refund policy for cancelled bookings?", category: 'faq' },
+  { label: "Privacy Policy", query: "How do you handle my personal data and privacy?", category: 'faq' },
 ];
 
 // Tariff Topics synced from Tariff page
@@ -101,6 +103,15 @@ const ROUTE_TOPICS: Topic[] = [
   { label: "Nellore", query: "Chennai to Nellore cab service. Distance is 180 kilometers taking approximately 3.5 hours.", category: 'routes' },
   { label: "Salem", query: "Chennai to Salem cab service. Distance is 340 kilometers taking approximately 6 hours.", category: 'routes' },
   { label: "Yercaud", query: "Chennai to Yercaud hill station cab. Distance is 360 kilometers taking approximately 6.5 hours.", category: 'routes' },
+  { label: "Thanjavur", query: "Chennai to Thanjavur cab. Distance is 340 kilometers taking approximately 6 hours.", category: 'routes' },
+  { label: "Kanyakumari", query: "Chennai to Kanyakumari cab. Distance is 700 kilometers taking approximately 11 hours.", category: 'routes' },
+  { label: "Mysore", query: "Chennai to Mysore cab. Distance is 490 kilometers taking approximately 8 hours.", category: 'routes' },
+  { label: "Hyderabad", query: "Chennai to Hyderabad one-way cab. Distance is 630 kilometers taking approximately 10 hours.", category: 'routes' },
+  { label: "Vijayawada", query: "Chennai to Vijayawada cab. Distance is 380 kilometers taking approximately 6 hours.", category: 'routes' },
+  { label: "Yelagiri", query: "Chennai to Yelagiri hill station cab. Distance is 180 kilometers taking approximately 3.5 hours.", category: 'routes' },
+  { label: "Hosur", query: "Chennai to Hosur cab service. Distance is 310 kilometers taking approximately 5 hours.", category: 'routes' },
+  { label: "Auroville", query: "Chennai to Auroville cab. Distance is 160 kilometers taking approximately 3 hours.", category: 'routes' },
+  { label: "Munnar", query: "Chennai to Munnar cab. Distance is 580 kilometers taking approximately 10 hours.", category: 'routes' },
 ];
 
 // Service Topics
@@ -110,6 +121,8 @@ const SERVICE_TOPICS: Topic[] = [
   { label: "Round Trip", query: "Tell me about round trip cab service. Book for multi-day tours with flexible itinerary. Sedan at 13 rupees per kilometer. SUV at 17 rupees per kilometer. Minimum 250 kilometers per day.", category: 'services' },
   { label: "Local Packages", query: "Tell me about local Chennai cab packages. Half Day package is 6 hours and 60 kilometers at 1800 rupees. Full Day is 12 hours and 120 kilometers at 3300 rupees.", category: 'services' },
   { label: "Tempo Traveller", query: "Tell me about Tempo Traveller and Maxi Cab services. 12 to 14 seater vehicles for group travel, weddings, and corporate events. Rate is 20 rupees per kilometer.", category: 'services' },
+  { label: "Luxury Car Rental", query: "Tell me about luxury car rental in Chennai. Premium fleet includes Innova Crysta, Hycross, Fortuner, Mercedes C-Class, Mercedes E-Class, Vellfire, and Luxury Tempo Traveller. Starting from 18 rupees per kilometer.", category: 'luxury' },
+  { label: "Hotel Comparison", query: "Tell me about the hotel comparison tool. Compare top Chennai hotels side by side for ratings, distances, amenities, and wedding venues at cabschennai.in/hotel-comparison.", category: 'travel' },
 ];
 
 // General Topics
@@ -118,6 +131,7 @@ const GENERAL_TOPICS: Topic[] = [
   { label: "Contact", query: "What is your contact number? Call us at plus 91 8 4 2 8 2 9 7 9 8 2 or message on WhatsApp at the same number. We are available 24 hours 7 days a week.", category: 'general' },
   { label: "WhatsApp Booking", query: "How can I book via WhatsApp? Send your travel details to plus 91 8 4 2 8 2 9 7 9 8 2 on WhatsApp. Include pickup location, drop location, date, time, and vehicle preference.", category: 'general' },
   { label: "24/7 Service", query: "Do you operate 24 hours? Yes, City Cabs operates 24 hours a day, 7 days a week, 365 days a year including holidays.", category: 'general' },
+  { label: "Travel Guide", query: "Tell me about the travel guide for Mahabalipuram and Kanchipuram from Chennai Airport. Visit cabschennai.in/travel-guide for details.", category: 'travel' },
 ];
 
 // All topics combined
@@ -131,7 +145,7 @@ const ALL_TOPICS: Topic[] = [
 ];
 
 // Priority topics that always appear first (shuffled among themselves)
-const PRIORITY_LABELS = ['Quick Pricing', 'Airport Cabs', 'Outstation Per KM Rate', 'Book Now', 'Pondicherry', 'Tirupati'];
+const PRIORITY_LABELS = ['Quick Pricing', 'Airport Cabs', 'Outstation Per KM Rate', 'Book Now', 'Pondicherry', 'Tirupati', 'Luxury Car Rental'];
 
 // Local storage key for user preferences
 const USER_TOPICS_KEY = 'citycabs_voice_topics';
@@ -508,6 +522,10 @@ const VoiceAssistant = () => {
         return 'from-amber-500/15 to-orange-500/15 border-amber-500/20 hover:from-amber-500/25 hover:to-orange-500/25';
       case 'faq':
         return 'from-purple-500/15 to-pink-500/15 border-purple-500/20 hover:from-purple-500/25 hover:to-pink-500/25';
+      case 'luxury':
+        return 'from-yellow-500/15 to-amber-500/15 border-yellow-500/20 hover:from-yellow-500/25 hover:to-amber-500/25';
+      case 'travel':
+        return 'from-cyan-500/15 to-sky-500/15 border-cyan-500/20 hover:from-cyan-500/25 hover:to-sky-500/25';
       default:
         return 'from-[#4285F4]/15 to-[#EA4335]/15 border-primary/20 hover:from-[#4285F4]/25 hover:to-[#EA4335]/25';
     }
