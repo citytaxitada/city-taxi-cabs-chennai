@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { MessageCircle, X, Send, Loader2, Volume2, VolumeX, Mic, MicOff, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -44,27 +44,78 @@ declare global {
 interface Topic {
   label: string;
   query: string;
-  category: 'faq' | 'tariff' | 'routes' | 'services' | 'general';
+  category: 'faq' | 'tariff' | 'routes' | 'services' | 'general' | 'luxury' | 'travel';
 }
 
-// Popular Topics for quick access
-const POPULAR_TOPICS: Topic[] = [
+// All topics organized by category
+const ALL_TOPICS: Topic[] = [
+  // Services
   { label: "Airport Cabs", query: "Tell me about airport transfer services", category: 'services' },
+  { label: "One Way Drop", query: "Tell me about one-way cab service from Chennai", category: 'services' },
+  { label: "Round Trip", query: "Tell me about round trip cab service from Chennai", category: 'services' },
+  { label: "Tempo Traveller", query: "Do you provide Tempo Traveller or Maxi Cab for groups?", category: 'services' },
+  { label: "Local Package", query: "What is included in the Local Chennai package?", category: 'tariff' },
+
+  // Tariff
   { label: "Outstation Per KM Rate", query: "What is the per kilometer rate for outstation one-way drop from Chennai?", category: 'tariff' },
+  { label: "Driver Allowance", query: "What is the driver bata allowance for outstation trips?", category: 'tariff' },
+  { label: "Toll Charges", query: "Are toll charges included in the cab fare?", category: 'tariff' },
+  { label: "Night Surcharge", query: "Is night surcharge applicable and how much?", category: 'tariff' },
+  { label: "Minimum Fare", query: "What is the minimum fare for an outstation one-way trip?", category: 'tariff' },
+
+  // Popular Routes
   { label: "Chennai to Pondicherry", query: "How much does a cab from Chennai to Pondicherry cost?", category: 'routes' },
   { label: "Tirupati", query: "Do you provide cabs for Tirupati darshan from Chennai?", category: 'routes' },
   { label: "Bangalore", query: "What is the one-way cab fare from Chennai to Bangalore?", category: 'routes' },
+  { label: "Ooty", query: "How much for a cab from Chennai to Ooty?", category: 'routes' },
+  { label: "Madurai", query: "Chennai to Madurai cab fare and duration?", category: 'routes' },
+  { label: "Vellore", query: "Cab from Chennai to Vellore cost?", category: 'routes' },
+  { label: "Sri City", query: "Cab from Chennai Airport to Sri City cost?", category: 'routes' },
+  { label: "Kanyakumari", query: "How much for a cab from Chennai to Kanyakumari?", category: 'routes' },
+  { label: "Mysore", query: "Chennai to Mysore cab fare and travel time?", category: 'routes' },
+  { label: "Thanjavur", query: "Chennai to Thanjavur cab fare?", category: 'routes' },
+  { label: "Hyderabad", query: "Chennai to Hyderabad one-way cab cost?", category: 'routes' },
+  { label: "Kodaikanal", query: "Chennai to Kodaikanal cab fare?", category: 'routes' },
+  { label: "Coimbatore", query: "Chennai to Coimbatore one-way cab cost?", category: 'routes' },
+  { label: "Trichy", query: "Chennai to Trichy cab service and fare?", category: 'routes' },
+  { label: "Rameswaram", query: "Chennai to Rameswaram pilgrimage cab cost?", category: 'routes' },
+  { label: "Yelagiri", query: "Chennai to Yelagiri hill station cab fare?", category: 'routes' },
+  { label: "Hosur", query: "Chennai to Hosur cab service?", category: 'routes' },
+  { label: "Auroville", query: "Chennai to Auroville cab fare?", category: 'routes' },
+  { label: "Munnar", query: "Chennai to Munnar cab fare and travel time?", category: 'routes' },
+
+  // Luxury
+  { label: "Luxury Cars", query: "Tell me about luxury car rental options in Chennai", category: 'luxury' },
+  { label: "Wedding Cars", query: "Do you provide cars for weddings and special occasions?", category: 'luxury' },
+  { label: "Corporate Travel", query: "Do you offer cab service for corporate travel with GST billing?", category: 'luxury' },
+  { label: "Mercedes", query: "Do you have Mercedes cars available for hire?", category: 'luxury' },
+  { label: "Innova Crysta", query: "What is the rate for Innova Crysta?", category: 'luxury' },
+
+  // Travel
+  { label: "Travel Guide", query: "Tell me about the travel guide for Mahabalipuram and Kanchipuram from Chennai Airport", category: 'travel' },
+  { label: "Hotel Comparison", query: "How can I compare hotels near Chennai Airport?", category: 'travel' },
+  { label: "Mahabalipuram", query: "Chennai to Mahabalipuram day trip details?", category: 'travel' },
+  { label: "Kanchipuram", query: "Chennai to Kanchipuram temple tour details?", category: 'travel' },
+
+  // FAQ
   { label: "Vehicle Types", query: "What types of vehicles are available for booking?", category: 'faq' },
-  { label: "Driver Allowance", query: "What is the driver bata allowance for outstation trips?", category: 'tariff' },
-  { label: "Book Now", query: "How do I book a cab with City Cabs?", category: 'general' },
-  { label: "Toll Charges", query: "Are toll charges included in the cab fare?", category: 'tariff' },
   { label: "Cancellation Policy", query: "What is your cancellation policy for cab bookings?", category: 'faq' },
-  { label: "Night Surcharge", query: "Is night surcharge applicable and how much?", category: 'tariff' },
-  { label: "Tempo Traveller", query: "Do you provide Tempo Traveller or Maxi Cab for groups?", category: 'services' },
-  { label: "Local Package", query: "What is included in the Local Chennai package?", category: 'tariff' },
   { label: "Payment Methods", query: "What payment methods do you accept for cab bookings?", category: 'faq' },
+  { label: "Refund Policy", query: "What is your refund policy?", category: 'faq' },
+  { label: "Child Seats", query: "Do you provide child seats or infant carriers?", category: 'faq' },
+  { label: "Flight Delay", query: "What if my flight is delayed for airport pickup?", category: 'faq' },
+
+  // General
+  { label: "Book Now", query: "How do I book a cab with City Cabs?", category: 'general' },
   { label: "24/7 Service", query: "Do you operate 24 hours?", category: 'general' },
+  { label: "Contact", query: "What is your contact number and WhatsApp?", category: 'general' },
 ];
+
+// Priority topics shown first (shuffled among themselves)
+const PRIORITY_LABELS = ['Airport Cabs', 'Outstation Per KM Rate', 'Book Now', 'Luxury Cars', 'Tirupati', 'Pondicherry'];
+
+// localStorage key
+const CHATBOT_TOPICS_KEY = 'citycabs_chatbot_topics';
 
 // Quick Pricing Summary
 const PRICING_SUMMARY = {
@@ -91,6 +142,65 @@ const Chatbot = () => {
   const recognitionRef = useRef<SpeechRecognition | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
+  // User topic preferences
+  const [userSelectedTopics, setUserSelectedTopics] = useState<string[]>([]);
+  const [displayTopics, setDisplayTopics] = useState<Topic[]>([]);
+
+  // Load preferences from localStorage
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(CHATBOT_TOPICS_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          setUserSelectedTopics(parsed.slice(0, 3));
+        }
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  // Smart topic selection with shuffle
+  const getSmartTopics = useCallback(() => {
+    const preferredTopics: Topic[] = [];
+    userSelectedTopics.forEach(label => {
+      const topic = ALL_TOPICS.find(t => t.label === label);
+      if (topic) preferredTopics.push(topic);
+    });
+
+    const priorityTopics = ALL_TOPICS.filter(t =>
+      PRIORITY_LABELS.includes(t.label) && !userSelectedTopics.includes(t.label)
+    );
+
+    const remainingTopics = ALL_TOPICS.filter(t =>
+      !PRIORITY_LABELS.includes(t.label) && !userSelectedTopics.includes(t.label)
+    );
+
+    const shuffledPriority = [...priorityTopics].sort(() => Math.random() - 0.5);
+    const shuffledRemaining = [...remainingTopics].sort(() => Math.random() - 0.5);
+
+    return [...preferredTopics, ...shuffledPriority, ...shuffledRemaining];
+  }, [userSelectedTopics]);
+
+  // Refresh topics when chat opens
+  useEffect(() => {
+    if (isOpen) {
+      setDisplayTopics(getSmartTopics());
+    }
+  }, [isOpen, getSmartTopics]);
+
+  // Track topic selection
+  const trackTopicSelection = (label: string) => {
+    const newSelections = [label, ...userSelectedTopics.filter(t => t !== label)].slice(0, 3);
+    setUserSelectedTopics(newSelections);
+    try {
+      localStorage.setItem(CHATBOT_TOPICS_KEY, JSON.stringify(newSelections));
+    } catch {
+      // ignore
+    }
+  };
+
   // Get category style for topic buttons
   const getCategoryStyle = (category: Topic['category']) => {
     switch (category) {
@@ -98,6 +208,8 @@ const Chatbot = () => {
       case 'routes': return 'bg-blue-100 text-blue-800 hover:bg-blue-200';
       case 'services': return 'bg-purple-100 text-purple-800 hover:bg-purple-200';
       case 'faq': return 'bg-orange-100 text-orange-800 hover:bg-orange-200';
+      case 'luxury': return 'bg-amber-100 text-amber-800 hover:bg-amber-200';
+      case 'travel': return 'bg-cyan-100 text-cyan-800 hover:bg-cyan-200';
       case 'general': return 'bg-gray-100 text-gray-800 hover:bg-gray-200';
       default: return 'bg-muted text-muted-foreground hover:bg-muted/80';
     }
@@ -201,64 +313,50 @@ const Chatbot = () => {
     }
   };
 
-  // Get soft female voice - prioritize gentle, natural voices
+  // Get soft female voice
   const getSoftFemaleVoice = () => {
     const voices = window.speechSynthesis.getVoices();
-    // Priority list of soft, natural female voices
     const preferredVoices = ['Samantha', 'Victoria', 'Karen', 'Moira', 'Fiona', 'Google UK English Female', 'Microsoft Zira'];
     for (const name of preferredVoices) {
       const voice = voices.find(v => v.name.includes(name));
       if (voice) return voice;
     }
-    // Fallback to any English female voice
     const englishFemale = voices.find(v => 
       v.lang.startsWith('en') && 
       (v.name.toLowerCase().includes('female') || v.name.toLowerCase().includes('woman'))
     );
     if (englishFemale) return englishFemale;
-    // Final fallback to any English voice
     return voices.find(v => v.lang.startsWith('en')) || voices[0];
   };
 
-  // Format text for speech - digit-by-digit phone numbers
+  // Format text for speech
   const formatForSpeech = (text: string): string => {
     let formatted = text;
-    
-    // Replace rupee symbols with "Rupees"
     formatted = formatted.replace(/₹\s*/g, 'Rupees ');
     formatted = formatted.replace(/Rs\.?\s*/gi, 'Rupees ');
-    
-    // Format phone numbers for digit-by-digit reading in groups
-    // +91 84282 97982 → "plus nine one, eight four two eight two, nine seven nine eight two"
     formatted = formatted.replace(/\+91\s*84282\s*97982/g, 'plus nine one, eight four two eight two, nine seven nine eight two');
     formatted = formatted.replace(/\+91\s*(\d)(\d)(\d)(\d)(\d)\s*(\d)(\d)(\d)(\d)(\d)/g, 
       (_, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10) => 
         `plus nine one, ${d1} ${d2} ${d3} ${d4} ${d5}, ${d6} ${d7} ${d8} ${d9} ${d10}`
     );
-    
     return formatted;
   };
 
-  // Text-to-speech function with soft, medium speed
+  // Text-to-speech
   const speakText = (text: string) => {
     if (!voiceEnabled || !('speechSynthesis' in window)) return;
-    
     window.speechSynthesis.cancel();
-    
     const formattedText = formatForSpeech(text);
     const utterance = new SpeechSynthesisUtterance(formattedText);
-    utterance.lang = 'en-US'; // US English for better soft voice support
-    utterance.rate = 0.85; // Medium speed - easy to understand
-    utterance.pitch = 1.05; // Slightly higher for softer tone
+    utterance.lang = 'en-US';
+    utterance.rate = 0.85;
+    utterance.pitch = 1.05;
     utterance.volume = 0.9;
-    
     const voice = getSoftFemaleVoice();
     if (voice) utterance.voice = voice;
-    
     utterance.onstart = () => setIsSpeaking(true);
     utterance.onend = () => setIsSpeaking(false);
     utterance.onerror = () => setIsSpeaking(false);
-    
     window.speechSynthesis.speak(utterance);
   };
 
@@ -274,8 +372,9 @@ const Chatbot = () => {
     setVoiceEnabled(!voiceEnabled);
   };
 
-  const handleTopicClick = (query: string) => {
-    setMessage(query);
+  const handleTopicClick = (topic: Topic) => {
+    setMessage(topic.query);
+    trackTopicSelection(topic.label);
   };
 
   const handleSend = async () => {
@@ -284,7 +383,6 @@ const Chatbot = () => {
     const userMessage = message.trim();
     setMessage("");
     
-    // Add user message immediately
     setMessages(prev => [...prev, { role: "user", content: userMessage }]);
     setIsLoading(true);
 
@@ -304,7 +402,6 @@ const Chatbot = () => {
       let botResponse = data?.response || 
         "I apologize for the inconvenience. Please call/WhatsApp +91 84282 97982 for immediate assistance.";
       
-      // Remove asterisks and add line breaks between sentences
       botResponse = botResponse
         .replace(/\*+/g, '')
         .replace(/\. /g, '.\n\n')
@@ -313,7 +410,6 @@ const Chatbot = () => {
       
       setMessages(prev => [...prev, { role: "bot", content: botResponse }]);
       
-      // Speak the response if voice is enabled
       if (voiceEnabled) {
         speakText(botResponse);
       }
@@ -375,7 +471,6 @@ const Chatbot = () => {
                 <CardTitle className="text-lg">City Cabs Assistant</CardTitle>
               </div>
               <div className="flex items-center gap-1">
-                {/* Voice Toggle */}
                 <Button
                   variant="ghost"
                   size="icon"
@@ -410,7 +505,7 @@ const Chatbot = () => {
             </div>
           </CardHeader>
           <CardContent className="p-4">
-            {/* Messages Container - scrolls to bottom */}
+            {/* Messages Container */}
             <div 
               ref={messagesContainerRef}
               className="h-[220px] overflow-y-auto mb-3 space-y-3 scrollbar-thin"
@@ -439,7 +534,6 @@ const Chatbot = () => {
                   </div>
                 </div>
               )}
-              {/* Scroll anchor */}
               <div ref={messagesEndRef} />
             </div>
 
@@ -454,7 +548,6 @@ const Chatbot = () => {
                 disabled={isLoading || isListening}
                 aria-label="Type your message"
               />
-              {/* Mic Button */}
               <Button
                 onClick={toggleListening}
                 size="icon"
@@ -483,7 +576,7 @@ const Chatbot = () => {
               </Button>
             </div>
             
-            {/* Popular Topics with Scroll */}
+            {/* Popular Topics with Scroll — shuffled & personalized */}
             <div className="mt-3">
               <p className="text-xs text-muted-foreground mb-2 font-medium">Popular Topics</p>
               <div className="flex items-center gap-1">
@@ -501,10 +594,10 @@ const Chatbot = () => {
                   className="flex gap-2 overflow-x-auto scrollbar-hide scroll-smooth flex-1"
                   style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
                 >
-                  {POPULAR_TOPICS.map((topic, index) => (
+                  {displayTopics.map((topic, index) => (
                     <button
-                      key={index}
-                      onClick={() => handleTopicClick(topic.query)}
+                      key={`${topic.label}-${index}`}
+                      onClick={() => handleTopicClick(topic)}
                       className={`text-xs px-3 py-1.5 rounded-full whitespace-nowrap transition-colors shrink-0 ${getCategoryStyle(topic.category)}`}
                       aria-label={`Ask about ${topic.label}`}
                     >

@@ -37,7 +37,7 @@ declare global {
 interface Topic {
   label: string;
   query: string;
-  category: 'faq' | 'tariff' | 'routes' | 'services' | 'general';
+  category: 'faq' | 'tariff' | 'routes' | 'services' | 'general' | 'luxury' | 'travel';
 }
 
 // FAQ Topics synced from main FAQ component
