@@ -62,6 +62,8 @@ const FAQ_TOPICS: Topic[] = [
   { label: "Child Seats", query: "Do you provide child seats or infant carriers in cabs?", category: 'faq' },
   { label: "Flight Delay", query: "What if my flight is delayed for airport pickup?", category: 'faq' },
   { label: "Modify Booking", query: "Can I change my booking date or destination after confirmation?", category: 'faq' },
+  { label: "Refund Policy", query: "What is your refund policy for cancelled bookings?", category: 'faq' },
+  { label: "Privacy Policy", query: "How do you handle my personal data and privacy?", category: 'faq' },
 ];
 
 // Tariff Topics synced from Tariff page
