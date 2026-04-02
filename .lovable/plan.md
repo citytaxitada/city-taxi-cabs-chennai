@@ -1,92 +1,65 @@
 
 
-# Full SEO Audit Report — Remaining Issues
+# Update Knowledge Base & Topic Shuffle for Chatbot + Voice Assistant
 
-## Summary
+## What's Changing
 
-After reviewing all 30+ page files, `SEOHead.tsx`, `seoConfig.ts`, and `index.html`, here are the remaining issues organized by severity.
+The chatbot edge function and both client-side assistants need to reflect the full current website content (as of April 2, 2026) — including new pages, all 30+ routes, luxury fleet, hotel comparison tool, travel guides, and policies. Topic suggestions will be shuffled based on user interaction history.
 
----
+## Current Gaps Identified
 
-## Issues Found
+**Knowledge Base (Edge Function)** is missing:
+- Luxury Car Rental service (Crysta, Hycross, Fortuner, Mercedes, Vellfire)
+- Hotel Comparison tool
+- Travel Guide (Mahabalipuram, Kanchipuram)
+- 20+ newer routes (Thanjavur, Mysore, Kanyakumari, Hyderabad, Yelagiri, etc.)
+- Tamil Nadu 350+ location pages
+- Policy pages (Privacy, Refund, Cancellation, Delivery, Terms, Best Practices)
+- Blog page reference
+- Updated date (still says 2025 implicitly)
 
-### HIGH: Missing `og:image` and `twitter:image` (6 pages)
+**Chatbot.tsx** topics are static with no shuffle/personalization (unlike VoiceAssistant which already has `getSmartTopics` + localStorage tracking).
 
-These pages have NO `og:image` or `twitter:image`, meaning social shares will show no preview image:
-
-| Page | Missing Tags |
-|------|-------------|
-| `Blog.tsx` | `og:image`, `og:title`, `og:description`, `og:url`, `og:type`, `og:site_name`, `twitter:card`, `twitter:image` |
-| `SriCity.tsx` | `og:image`, `og:title`, `og:description`, `og:url`, `og:type`, `og:site_name`, `twitter:card`, `twitter:image` |
-| `HotelComparison.tsx` | `og:image`, `og:title`, `og:url`, `og:type`, `og:site_name`, `twitter:card`, `twitter:image` |
-| `Sitemap.tsx` | `og:image`, `og:type` (has `og:title`), `og:site_name`, `twitter:card`, `twitter:image` |
-| `TNLocationsIndex.tsx` | `og:image`, `og:type` (has `og:title`), `og:site_name`, `twitter:card`, `twitter:image` |
-| `TravelGuide.tsx` | `og:image`, `og:site_name`, `twitter:image` |
-
-### MEDIUM: Missing `og:site_name` (4 pages)
-
-| Page | Notes |
-|------|-------|
-| `BookReliableCab.tsx` | Has `og:image` but no `og:site_name` |
-| `ReliableCabService.tsx` | Has `og:image` but no `og:site_name` |
-| `DataDeletion.tsx` | Has `og:image` but no `og:site_name` |
-| `BestPractices.tsx` | Has `og:site_name` but missing `og:image` and `twitter:image` |
-
-### MEDIUM: Duplicate Geo Tags (4 pages)
-
-`SEOHead.tsx` already injects `geo.region`, `geo.placename`, `geo.position`, `ICBM` globally. These pages duplicate them:
-
-| Page | Notes |
-|------|-------|
-| `BookReliableCab.tsx` | Duplicate — same values as SEOHead |
-| `ReliableCabService.tsx` | Duplicate — same values as SEOHead |
-| `LocalityPage.tsx` | Override with locality-specific coords — **KEEP** (intentional) |
-| `TNLocationPage.tsx` | Override with location-specific coords — **KEEP** (intentional) |
-
-### LOW: Missing `twitter:image` only (1 page)
-
-| Page | Notes |
-|------|-------|
-| `DataDeletion.tsx` | Has `twitter:card` and `twitter:title` but no `twitter:image` |
+**VoiceAssistant.tsx** topics are missing luxury, hotel comparison, and travel guide topics.
 
 ---
 
 ## Implementation Plan
 
-### Step 1: Add missing OG/Twitter tags to 6 pages
-Add `og:image`, `og:site_name`, `twitter:card`, `twitter:image` (and other missing OG tags) to:
-- `Blog.tsx`
-- `SriCity.tsx`
-- `HotelComparison.tsx`
-- `Sitemap.tsx`
-- `TNLocationsIndex.tsx`
-- `TravelGuide.tsx`
+### 1. Update Edge Function Knowledge Base (`supabase/functions/chatbot/index.ts`)
 
-### Step 2: Add missing `og:site_name` and `twitter:image` to 3 pages
-- `BookReliableCab.tsx` — add `og:site_name`
-- `ReliableCabService.tsx` — add `og:site_name`
-- `DataDeletion.tsx` — add `og:site_name`, `twitter:image`
+Expand `KNOWLEDGE_BASE` with:
+- **Luxury Car Rental** section: fleet (Crysta, Hycross, Fortuner, Mercedes C/E-Class, Vellfire, Luxury Tempo Traveller), pricing (from 18/km), corporate billing, wedding cars
+- **All 30+ Routes** with current fare ranges from `allRoutes.ts` data (replace the 7 hardcoded examples with the full set)
+- **Hotel Comparison Tool** reference (cabschennai.in/hotel-comparison)
+- **Travel Guide** reference (Mahabalipuram, Kanchipuram from airport)
+- **Policy Pages** summary (cancellation, refund, privacy, terms — key points)
+- **Tamil Nadu Locations** service coverage (350+ locations across 30+ districts)
+- **Updated website pages** list with URLs
+- Update date to April 2, 2026
 
-### Step 3: Add missing `og:image`/`twitter:image` to BestPractices
-- `BestPractices.tsx` — add `og:image`, `twitter:image`
+### 2. Add Topic Shuffle + Personalization to Chatbot (`src/components/Chatbot.tsx`)
 
-### Step 4: Remove duplicate geo tags from 2 pages
-- `BookReliableCab.tsx` — remove 4 duplicate geo meta tags
-- `ReliableCabService.tsx` — remove 4 duplicate geo meta tags
+- Add new topic categories: `'luxury'` and `'travel'`
+- Add new topics: Luxury Cars, Hotel Comparison, Travel Guide, Kanyakumari, Mysore, Thanjavur, Hyderabad, Corporate Travel, Wedding Cars, Refund Policy, Privacy Policy
+- Implement `getSmartTopics()` with localStorage-based personalization (same pattern as VoiceAssistant)
+- `trackTopicSelection()` to save user preferences
+- Shuffle topics on each open, with user-preferred topics first, then priority topics, then remaining shuffled
 
-(Keep locality/TN page overrides as they use location-specific coordinates)
+### 3. Add Missing Topics to Voice Assistant (`src/components/VoiceAssistant.tsx`)
+
+Add to existing topic arrays:
+- **SERVICE_TOPICS**: Luxury Car Rental, Hotel Comparison Tool
+- **ROUTE_TOPICS**: Thanjavur, Kanyakumari, Mysore, Hyderabad, Vijayawada, Yelagiri, Hosur, Auroville
+- **FAQ_TOPICS**: Refund Policy, Privacy Policy, Wedding Car Booking, Corporate Billing
+- **GENERAL_TOPICS**: Travel Guide
+- Update `PRIORITY_LABELS` to include "Luxury Cars"
 
 ---
 
 ## Files Changed
-1. `src/pages/Blog.tsx` — add full OG + Twitter tags
-2. `src/pages/SriCity.tsx` — add full OG + Twitter tags
-3. `src/pages/HotelComparison.tsx` — add full OG + Twitter tags
-4. `src/pages/Sitemap.tsx` — add `og:image`, `og:site_name`, `twitter:*`
-5. `src/pages/TNLocationsIndex.tsx` — add `og:image`, `og:site_name`, `twitter:*`
-6. `src/pages/TravelGuide.tsx` — add `og:image`, `og:site_name`, `twitter:image`
-7. `src/pages/BookReliableCab.tsx` — add `og:site_name`, remove duplicate geo tags
-8. `src/pages/ReliableCabService.tsx` — add `og:site_name`, remove duplicate geo tags
-9. `src/pages/DataDeletion.tsx` — add `og:site_name`, `twitter:image`
-10. `src/pages/BestPractices.tsx` — add `og:image`, `twitter:image`
+
+1. **`supabase/functions/chatbot/index.ts`** — Expand knowledge base with luxury fleet, all routes, hotel tool, travel guide, policies, TN locations, updated date
+2. **`src/components/Chatbot.tsx`** — Add new topics, implement `getSmartTopics()` shuffle + localStorage personalization (mirror VoiceAssistant pattern), add `'luxury'` and `'travel'` category styles
+3. **`src/components/VoiceAssistant.tsx`** — Add luxury, hotel, travel guide, and new route/FAQ topics to existing arrays
 
