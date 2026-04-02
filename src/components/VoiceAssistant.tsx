@@ -522,6 +522,10 @@ const VoiceAssistant = () => {
         return 'from-amber-500/15 to-orange-500/15 border-amber-500/20 hover:from-amber-500/25 hover:to-orange-500/25';
       case 'faq':
         return 'from-purple-500/15 to-pink-500/15 border-purple-500/20 hover:from-purple-500/25 hover:to-pink-500/25';
+      case 'luxury':
+        return 'from-yellow-500/15 to-amber-500/15 border-yellow-500/20 hover:from-yellow-500/25 hover:to-amber-500/25';
+      case 'travel':
+        return 'from-cyan-500/15 to-sky-500/15 border-cyan-500/20 hover:from-cyan-500/25 hover:to-sky-500/25';
       default:
         return 'from-[#4285F4]/15 to-[#EA4335]/15 border-primary/20 hover:from-[#4285F4]/25 hover:to-[#EA4335]/25';
     }
