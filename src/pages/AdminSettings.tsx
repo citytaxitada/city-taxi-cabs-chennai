@@ -10,6 +10,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '@/hooks/useAuth';
 import PricingRulesManager from '@/components/admin/pricing/PricingRulesManager';
 import SeasonalPricingManager from '@/components/admin/pricing/SeasonalPricingManager';
 import SurchargesManager from '@/components/admin/pricing/SurchargesManager';
@@ -34,6 +35,7 @@ import { chennaiLocalities } from '@/data/chennaiLocalities';
 
 export default function AdminSettings() {
   const navigate = useNavigate();
+  const { user, loading } = useAuth();
   const [generatingSitemap, setGeneratingSitemap] = useState(false);
   const [submittingIndexNow, setSubmittingIndexNow] = useState(false);
   const [submittingGoogle, setSubmittingGoogle] = useState(false);
@@ -44,6 +46,11 @@ export default function AdminSettings() {
   const [isRefreshing, setIsRefreshing] = useState(false);
   
   const { metrics } = useWebVitals();
+
+  // Auth guard
+  useEffect(() => {
+    if (!loading && !user) navigate('/auth');
+  }, [user, loading, navigate]);
 
   // Fetch TN locations count
   useEffect(() => {
@@ -307,6 +314,10 @@ export default function AdminSettings() {
     }
     toast.success(`Data exported as ${format.toUpperCase()}`);
   }, []);
+
+
+  if (loading) return <div className="flex items-center justify-center min-h-screen"><Loader2 className="animate-spin h-8 w-8" /></div>;
+  if (!user) return null;
 
   return (
     <div className="min-h-screen bg-background">
