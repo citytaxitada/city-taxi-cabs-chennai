@@ -315,6 +315,10 @@ export default function AdminSettings() {
     toast.success(`Data exported as ${format.toUpperCase()}`);
   }, []);
 
+
+  if (loading) return <div className="flex items-center justify-center min-h-screen"><Loader2 className="animate-spin h-8 w-8" /></div>;
+  if (!user) return null;
+
   return (
     <div className="min-h-screen bg-background">
       <header className="border-b bg-card sticky top-0 z-10">
