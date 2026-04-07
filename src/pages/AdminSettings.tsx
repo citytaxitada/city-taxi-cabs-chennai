@@ -130,6 +130,9 @@ export default function AdminSettings() {
     return Math.round(totalScore);
   }, [metrics, seoStats]);
 
+  if (loading) return <div className="flex items-center justify-center min-h-screen"><Loader2 className="animate-spin h-8 w-8" /></div>;
+  if (!user) return null;
+
   const handleGenerateSitemap = async () => {
     setGeneratingSitemap(true);
     try {
