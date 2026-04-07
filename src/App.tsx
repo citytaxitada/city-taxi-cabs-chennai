@@ -53,6 +53,12 @@ const OneWayCabChennai = lazy(() => import("./pages/OneWayCabChennai"));
 const RoundTripTaxiChennai = lazy(() => import("./pages/RoundTripTaxiChennai"));
 const LuxuryCarRental = lazy(() => import("./pages/LuxuryCarRental"));
 
+// New keyword cluster landing pages
+const TempoTravellerChennai = lazy(() => import("./pages/TempoTravellerChennai"));
+const CorporateCabChennai = lazy(() => import("./pages/CorporateCabChennai"));
+const NightTaxiChennai = lazy(() => import("./pages/NightTaxiChennai"));
+const WeddingCarHireChennai = lazy(() => import("./pages/WeddingCarHireChennai"));
+
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 // Lazy loaded global components - loaded after initial render
@@ -161,6 +167,12 @@ const App = () => (
           <Route path="/one-way-cab-chennai" element={<Suspense fallback={<PageLoader />}><OneWayCabChennai /></Suspense>} />
           <Route path="/round-trip-taxi-chennai" element={<Suspense fallback={<PageLoader />}><RoundTripTaxiChennai /></Suspense>} />
           <Route path="/luxury-car-rental-chennai" element={<Suspense fallback={<PageLoader />}><LuxuryCarRental /></Suspense>} />
+          
+          {/* New Keyword Cluster Landing Pages */}
+          <Route path="/tempo-traveller-chennai" element={<Suspense fallback={<PageLoader />}><TempoTravellerChennai /></Suspense>} />
+          <Route path="/corporate-cab-chennai" element={<Suspense fallback={<PageLoader />}><CorporateCabChennai /></Suspense>} />
+          <Route path="/night-taxi-chennai" element={<Suspense fallback={<PageLoader />}><NightTaxiChennai /></Suspense>} />
+          <Route path="/wedding-car-hire-chennai" element={<Suspense fallback={<PageLoader />}><WeddingCarHireChennai /></Suspense>} />
           
           {/* IndexNow key verification */}
           <Route path="/dd6a039fe78d4a1e9ac833c53719014a.txt" element={<Suspense fallback={null}><IndexNowKey /></Suspense>} />

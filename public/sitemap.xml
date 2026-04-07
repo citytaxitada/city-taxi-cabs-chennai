@@ -148,7 +148,33 @@
   <!-- Luxury Car Rental -->
   <url>
     <loc>https://cabschennai.in/luxury-car-rental-chennai</loc>
-    <lastmod>2026-03-31</lastmod>
+    <lastmod>2026-04-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  
+  <!-- New Keyword Cluster Landing Pages -->
+  <url>
+    <loc>https://cabschennai.in/tempo-traveller-chennai</loc>
+    <lastmod>2026-04-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://cabschennai.in/corporate-cab-chennai</loc>
+    <lastmod>2026-04-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://cabschennai.in/night-taxi-chennai</loc>
+    <lastmod>2026-04-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://cabschennai.in/wedding-car-hire-chennai</loc>
+    <lastmod>2026-04-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>

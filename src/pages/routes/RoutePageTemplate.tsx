@@ -74,7 +74,15 @@ const RoutePageTemplate = ({
     `${to} drop taxi`,
     `drop cab Chennai to ${to}`,
     `${to} cab fare from Chennai`,
-    `drop taxi ${to}`
+    `drop taxi ${to}`,
+    `cheapest cab Chennai to ${to}`,
+    `night taxi Chennai to ${to}`,
+    `one way drop Chennai to ${to}`,
+    `${to} to Chennai cab`,
+    `${to} to Chennai taxi`,
+    `book cab Chennai to ${to} online`,
+    `${to} outstation cab`,
+    `cab near me to ${to}`
   ].join(", ");
 
   const schemaMarkup = useMemo(() => ({

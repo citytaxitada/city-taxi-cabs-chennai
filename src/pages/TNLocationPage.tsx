@@ -254,7 +254,14 @@ const TNLocationPage = () => {
     `one way cab Chennai to ${locationName}`,
     `${locationName} outstation taxi`,
     `drop taxi Chennai to ${locationName}`,
-    `drop cab to ${locationName}`
+    `drop cab to ${locationName}`,
+    `${locationName} to Chennai cab`,
+    `${locationName} to Chennai taxi`,
+    `cheapest taxi to ${locationName}`,
+    `one way cab ${locationName}`,
+    `cab from Chennai to ${locationName}`,
+    `night taxi ${locationName}`,
+    `cab near me ${locationName}`
   ].join(", ");
 
   // Unique SEO meta per location - ≤60 chars title, no keyword stuffing
