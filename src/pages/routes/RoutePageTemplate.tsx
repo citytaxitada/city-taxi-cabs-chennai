@@ -72,7 +72,9 @@ const RoutePageTemplate = ({
     `${to} taxi from Chennai`,
     `${from} to ${to} one way cab`,
     `${to} drop taxi`,
-    `${to} cab fare from Chennai`
+    `drop cab Chennai to ${to}`,
+    `${to} cab fare from Chennai`,
+    `drop taxi ${to}`
   ].join(", ");
 
   const schemaMarkup = useMemo(() => ({
@@ -379,8 +381,28 @@ const RoutePageTemplate = ({
             </section>
           )}
 
-          {/* FAQs */}
+          {/* Why Book This Drop Taxi - SEO Content Section */}
           <section className="py-12 bg-background">
+            <div className="container mx-auto px-4">
+              <div className="max-w-4xl mx-auto">
+                <h2 className="text-2xl md:text-3xl font-bold mb-6">Why Book a Drop Taxi from {from} to {to}?</h2>
+                <div className="space-y-4 text-muted-foreground text-base leading-relaxed">
+                  <p>
+                    A drop taxi from {from} to {to} is the most convenient way to travel the {distance} distance. Unlike round-trip cabs, our drop cab service charges you only for the one-way journey — no return fare, no hidden costs. Whether you're traveling for business, a family trip, or a temple visit, our {from} to {to} drop taxi ensures a comfortable and affordable ride with professional drivers who know the route well.
+                  </p>
+                  <p>
+                    Booking your {from} to {to} cab is quick and easy. Choose from sedan (Swift Dzire, Hyundai Aura), SUV (Innova Crysta, Ertiga), or Tempo Traveller based on your group size and luggage needs. Sedan fares start at ₹{sedanFare}, SUV at ₹{suvFare}, and Maxi Cab at ₹{maxiCabFare}. All fares include driver bata and are exclusive of toll charges ({tollCharges}). You get instant confirmation with driver details, GPS tracking, and 24/7 support throughout your journey.
+                  </p>
+                  <p>
+                    City Cabs Chennai has been a trusted outstation taxi provider since 2015, completing over 10,000 trips on this route. Our {from} to {to} taxi service is available 24/7, including early morning airport pickups and late-night drops. NRI and international travelers can pre-book their drop cab online and pay via UPI, credit card, or cash. Experience safe, reliable, and transparent cab service on every ride.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* FAQs */}
+          <section className="py-12 bg-muted/30">
             <div className="container mx-auto px-4">
               <div className="max-w-4xl mx-auto">
                 <h2 className="text-2xl md:text-3xl font-bold mb-6">

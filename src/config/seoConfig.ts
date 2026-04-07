@@ -52,13 +52,13 @@ export const pageSEO = {
   home: {
     title: "Cabs in Chennai | Outstation Taxi | Book Now",
     description: "Book cabs in Chennai for outstation trips, airport transfers & local rides. From ₹13/km. Sedan, SUV, Tempo Traveller. Professional drivers. Book now!",
-    keywords: ["cabs in chennai", "taxi in chennai", "car rental in chennai", "car travels in chennai", "drop taxi", "one way cab Chennai", "online cab booking"],
+    keywords: ["cabs in chennai", "taxi in chennai", "car rental in chennai", "car travels in chennai", "drop taxi", "drop cab Chennai", "one way cab Chennai", "online cab booking"],
     h1: "Cabs in Chennai - Outstation & Airport Taxi Service"
   },
   services: {
     title: "Taxi Services in Chennai | Airport & Outstation",
     description: "Professional transfers, outstation trips, and local rentals. 24/7 availability, transparent pricing, verified drivers. Sedan, SUV & Maxi options.",
-    keywords: ["cab services Chennai", "taxi in chennai", "car rental in chennai", "local taxi rental Chennai"],
+    keywords: ["cab services Chennai", "taxi in chennai", "car rental in chennai", "local taxi rental Chennai", "drop taxi Chennai", "drop cab service"],
     h1: "Cab Services in Chennai"
   },
   about: {
@@ -82,13 +82,13 @@ export const pageSEO = {
   airportTransfers: {
     title: "Chennai Airport Transfers | MAA Pickup & Drop",
     description: "Airport pickup from ₹600. Flight tracking, meet & greet at Terminal 1 and International. Professional drivers, fixed rates, 24/7 availability.",
-    keywords: ["Chennai airport taxi", "MAA airport cab", "airport transfer Chennai"],
+    keywords: ["Chennai airport taxi", "MAA airport cab", "airport transfer Chennai", "drop cab airport Chennai"],
     h1: "Chennai Airport Taxi Service"
   },
   routes: {
     title: "30+ Outstation Routes from Chennai | City Cabs",
     description: "Explore popular outstation routes. One-way drops to Bangalore, Pondicherry, Tirupati, Madurai. Compare fares across sedan, SUV, and Maxi options.",
-    keywords: ["Chennai cab routes", "outstation destinations Chennai", "popular taxi routes"],
+    keywords: ["Chennai cab routes", "outstation destinations Chennai", "popular taxi routes", "drop taxi routes"],
     h1: "Popular Cab Routes from Chennai"
   },
   hotelComparison: {
@@ -106,7 +106,7 @@ export const pageSEO = {
   oneWayCab: {
     title: "One Way Cab Chennai | Drop Taxi from ₹14/km",
     description: "Pay only for one side of the journey. No return fare charged. Sedan, SUV, and Maxi options. Instant confirmation with 24/7 availability.",
-    keywords: ["one way cab Chennai", "drop taxi", "cabs in chennai", "online cab booking", "single side taxi"],
+    keywords: ["one way cab Chennai", "drop taxi", "drop cab Chennai", "cabs in chennai", "online cab booking", "single side taxi"],
     h1: "One Way Cab Chennai"
   },
   roundTrip: {
@@ -118,7 +118,7 @@ export const pageSEO = {
   outstationTaxi: {
     title: "Outstation Taxi Chennai | 50+ Destinations",
     description: "Intercity travel to Bangalore, Pondicherry, Tirupati, Madurai and 50+ destinations. One-way and round trip options. Instant online confirmation.",
-    keywords: ["outstation taxi Chennai", "intercity cab Chennai", "long distance taxi"],
+    keywords: ["outstation taxi Chennai", "intercity cab Chennai", "long distance taxi", "drop taxi outstation", "drop cab intercity"],
     h1: "Outstation Taxi from Chennai"
   },
   sriCity: {

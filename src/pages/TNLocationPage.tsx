@@ -252,7 +252,9 @@ const TNLocationPage = () => {
     `${locationName} taxi from Chennai`,
     `${locationName} airport transfer`,
     `one way cab Chennai to ${locationName}`,
-    `${locationName} outstation taxi`
+    `${locationName} outstation taxi`,
+    `drop taxi Chennai to ${locationName}`,
+    `drop cab to ${locationName}`
   ].join(", ");
 
   // Unique SEO meta per location - ≤60 chars title, no keyword stuffing
@@ -639,6 +641,33 @@ const TNLocationPage = () => {
                     </Button>
                   </a>
                 </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Intro Content Section - SEO */}
+          <section className="py-6 md:py-10 bg-background">
+            <div className="container-compact px-2 sm:px-4 max-w-4xl mx-auto">
+              <div className="space-y-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
+                {hasLocalService(location) ? (
+                  <>
+                    <p>
+                      City Cabs Chennai offers reliable cab service in {locationName}, {location.district} district. Book a drop taxi from {locationName} to any outstation destination across Tamil Nadu, or use our local taxi packages for travel within {locationName} and nearby areas. Our drop cab service provides one-way pricing with no return fare — ideal for airport transfers, intercity travel, and corporate commutes.
+                    </p>
+                    <p>
+                      Whether you need a cab in {locationName} for a local ride, an outstation taxi to Pondicherry, Tirupati, or Bangalore, or an airport transfer to Chennai MAA, we offer sedan, SUV, and tempo traveller options starting at ₹14/km. All bookings include GPS tracking, professional drivers, and 24/7 roadside assistance. Book your cab in {locationName} online or call +91 8428297982.
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p>
+                      Planning to travel from Chennai to {locationName}? Book a drop taxi from Chennai to {locationName} with City Cabs for a comfortable one-way cab ride at transparent fares. Our Chennai to {locationName} drop cab service is available 24/7 with sedan, SUV, and tempo traveller options. No return fare charged — you pay only for the one-way distance from Chennai to {locationName}.
+                    </p>
+                    <p>
+                      Our outstation taxi from Chennai to {locationName} includes professional drivers familiar with the route, GPS-tracked vehicles, and door-to-door service from any Chennai locality. NRI and international travelers arriving at Chennai Airport can pre-book their drop taxi to {locationName} online. Fares start at ₹14/km for sedans. Call +91 8428297982 for instant booking confirmation.
+                    </p>
+                  </>
+                )}
               </div>
             </div>
           </section>
