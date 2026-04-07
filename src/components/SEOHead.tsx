@@ -52,8 +52,7 @@ const SEOHead = ({ path, dateModified }: SEOHeadProps) => {
       <link rel="alternate" hrefLang="en-FR" href={fullUrl} />
       <link rel="alternate" hrefLang="en-NL" href={fullUrl} />
       
-      {/* Generic English fallback */}
-      <link rel="alternate" hrefLang="en" href={fullUrl} />
+      {/* x-default below serves as the generic English fallback */}
       
       {/* Default fallback for unmatched languages */}
       <link rel="alternate" hrefLang="x-default" href={fullUrl} />
