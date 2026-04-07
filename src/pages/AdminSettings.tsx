@@ -35,6 +35,7 @@ import { chennaiLocalities } from '@/data/chennaiLocalities';
 
 export default function AdminSettings() {
   const navigate = useNavigate();
+  const { user, loading } = useAuth();
   const [generatingSitemap, setGeneratingSitemap] = useState(false);
   const [submittingIndexNow, setSubmittingIndexNow] = useState(false);
   const [submittingGoogle, setSubmittingGoogle] = useState(false);
@@ -45,6 +46,14 @@ export default function AdminSettings() {
   const [isRefreshing, setIsRefreshing] = useState(false);
   
   const { metrics } = useWebVitals();
+
+  // Auth guard
+  useEffect(() => {
+    if (!loading && !user) navigate('/auth');
+  }, [user, loading, navigate]);
+
+  if (loading) return <div className="flex items-center justify-center min-h-screen"><Loader2 className="animate-spin h-8 w-8" /></div>;
+  if (!user) return null;
 
   // Fetch TN locations count
   useEffect(() => {
