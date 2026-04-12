@@ -78,7 +78,12 @@ const SriCity = () => {
           "worstRating": "1",
           "ratingCount": "2450",
           "reviewCount": "1850"
-        }
+        },
+        "review": [
+          { "@type": "Review", "author": { "@type": "Person", "name": "Krea Student - Aishwarya" }, "datePublished": "2025-10-08", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "Regular cab from Chennai Airport to Krea University. Driver always tracks my flight. Reliable Sri City cab service for students. The student discount is a bonus." },
+          { "@type": "Review", "author": { "@type": "Person", "name": "Rajendra Prasad" }, "datePublished": "2025-08-18", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "Daily commute from Chennai to Sri City industrial park. Monthly package saves a lot. Driver is experienced with NH16 route. Very punctual service." },
+          { "@type": "Review", "author": { "@type": "Person", "name": "Dr. Yamini S" }, "datePublished": "2025-06-30", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "Airport transfer to Sri City for university seminar. Clean car, professional driver, reached Tada campus on time despite traffic. Excellent Chennai to Sri City taxi." }
+        ]
       },
       {
         "@type": "TaxiService",

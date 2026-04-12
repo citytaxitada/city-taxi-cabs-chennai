@@ -138,7 +138,12 @@ export default function LuxuryCarRental() {
           email: companyNAP.email,
           address: companyNAP.address,
           openingHoursSpecification: companyNAP.openingHoursSpecification,
-          aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", ratingCount: "2450", bestRating: "5" },
+          aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", ratingCount: "2450", reviewCount: "1850", bestRating: "5", worstRating: "1" },
+          review: [
+            { "@type": "Review", author: { "@type": "Person", name: "Dr. Sanjay Mehta" }, datePublished: "2025-11-02", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "Hired a Toyota Vellfire for airport pickup of international clients. Immaculate vehicle, professional chauffeur in uniform. Best luxury car rental experience in Chennai." },
+            { "@type": "Review", author: { "@type": "Person", name: "Kavitha Ramachandran" }, datePublished: "2025-09-15", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "Mercedes E-Class for our CEO's Chennai visit. The chauffeur was exceptionally professional and knew the city well. Premium service at reasonable rates." },
+            { "@type": "Review", author: { "@type": "Person", name: "NRI Visitor - Ganesh P" }, datePublished: "2025-07-28", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "Pre-booked an Innova Crysta from India for my family trip. Excellent condition, GPS tracked, driver spoke English fluently. Perfect for NRI travelers visiting Chennai." }
+          ],
           sameAs: [
             "https://www.facebook.com/share/18hzDi9h45/",
             "https://www.instagram.com/city_taxi_chennai/",

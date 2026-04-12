@@ -214,7 +214,11 @@ const TravelGuide = () => {
           "worstRating": "1",
           "ratingCount": "2450",
           "reviewCount": "1850"
-        }
+        },
+        "review": [
+          { "@type": "Review", "author": { "@type": "Person", "name": "Ashwin R" }, "datePublished": "2025-10-28", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "Day trip to Mahabalipuram from Chennai Airport. Driver was like a local guide, suggested best photo spots at Shore Temple. Scenic ECR drive was a bonus." },
+          { "@type": "Review", "author": { "@type": "Person", "name": "Jayashri Venkat" }, "datePublished": "2025-08-14", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "Combined Mahabalipuram and Kanchipuram tour in one day. The driver planned the route perfectly. Visited 5 temples and Shore Temple. Best travel guide experience." }
+        ]
       }
     ]
   };

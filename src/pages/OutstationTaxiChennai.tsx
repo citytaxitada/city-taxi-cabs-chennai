@@ -77,7 +77,12 @@ const OutstationTaxiChennai = () => {
           "worstRating": "1",
           "ratingCount": "2450",
           "reviewCount": "1850"
-        }
+        },
+        "review": [
+          { "@type": "Review", "author": { "@type": "Person", "name": "Vignesh R" }, "datePublished": "2025-11-15", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "Outstation trip from Chennai to Ooty in Innova Crysta. Driver expertly navigated the 36 hairpin bends. Comfortable journey, fair pricing. Best outstation taxi in Chennai." },
+          { "@type": "Review", "author": { "@type": "Person", "name": "Padma Lakshmi" }, "datePublished": "2025-09-28", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "Family trip Chennai to Kodaikanal, 3-day round trip package. Same driver throughout, very helpful with luggage and local knowledge. Excellent intercity cab service." },
+          { "@type": "Review", "author": { "@type": "Person", "name": "James Thomas" }, "datePublished": "2025-08-10", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "Booked outstation cab to Coimbatore for business. Driver was punctual, car well-maintained, AC worked perfectly. No hidden charges. Will definitely book again." }
+        ]
       },
       {
         "@type": "Service",

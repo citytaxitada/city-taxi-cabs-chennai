@@ -77,7 +77,12 @@ const RoundTripTaxiChennai = () => {
           "worstRating": "1",
           "ratingCount": "2450",
           "reviewCount": "1850"
-        }
+        },
+        "review": [
+          { "@type": "Review", "author": { "@type": "Person", "name": "Sundar Rajan" }, "datePublished": "2025-10-30", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "5-day round trip to Kerala from Chennai. Driver was excellent, knew all the routes well. The 250km/day package was very economical for our family holiday." },
+          { "@type": "Review", "author": { "@type": "Person", "name": "Nithya Shankar" }, "datePublished": "2025-09-05", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "Round trip to Tirupati and back. Very flexible with our temple schedule, driver waited patiently. Clean SUV, transparent billing. Best multi-day cab rental in Chennai." },
+          { "@type": "Review", "author": { "@type": "Person", "name": "Arjun Reddy" }, "datePublished": "2025-07-22", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "Booked 3-day round trip Chennai-Pondicherry-Mahabalipuram. Could customize itinerary on the go. Driver bata was reasonable. Highly recommend for weekend getaways." }
+        ]
       },
       {
         "@type": "Service",

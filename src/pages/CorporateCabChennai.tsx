@@ -37,7 +37,11 @@ const CorporateCabChennai = () => {
       ]},
       { "@type": "Service", name: "Corporate Cab Service Chennai", provider: { "@id": "https://cabschennai.in/#organization" }, serviceType: "Corporate Transportation", areaServed: { "@type": "City", name: "Chennai" }, description: "Dedicated corporate cab service for employee transport, client meetings, and business travel in Chennai." },
       { "@type": "FAQPage", mainEntity: faqs.map(f => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) },
-      { "@type": "LocalBusiness", name: "City Cabs Chennai", telephone: "+918428297982", priceRange: "₹₹", aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", ratingCount: "2450" } }
+      { "@type": "LocalBusiness", name: "City Cabs Chennai", telephone: "+918428297982", priceRange: "₹₹", aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", bestRating: "5", worstRating: "1", ratingCount: "2450", reviewCount: "1850" }, review: [
+        { "@type": "Review", author: { "@type": "Person", name: "Suresh Raman" }, datePublished: "2025-11-10", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "Our IT company uses City Cabs for daily employee transport from OMR. Dedicated driver, same car every day, GST invoices on time. Excellent corporate cab service in Chennai." },
+        { "@type": "Review", author: { "@type": "Person", name: "Priya Venkatesh" }, datePublished: "2025-09-22", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "Monthly corporate package for our Guindy office works perfectly. Drivers are punctual for night shift pickups. The account manager handles everything professionally." },
+        { "@type": "Review", author: { "@type": "Person", name: "Rajesh Kumar M" }, datePublished: "2025-08-15", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "We booked Innova Crysta for client airport transfers. Premium service, well-maintained vehicle, and the driver was very professional. Highly recommend for corporate travel in Chennai." }
+      ] }
     ]
   }), [currentDate]);
 

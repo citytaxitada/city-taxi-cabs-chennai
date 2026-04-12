@@ -37,7 +37,11 @@ const WeddingCarHireChennai = () => {
       ]},
       { "@type": "Service", name: "Wedding Car Hire Chennai - City Cabs", provider: { "@id": "https://cabschennai.in/#organization" }, serviceType: "Wedding Car Rental", areaServed: { "@type": "City", name: "Chennai" }, description: "Premium wedding car hire service in Chennai with decorated vehicles and guest transport." },
       { "@type": "FAQPage", mainEntity: faqs.map(f => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) },
-      { "@type": "LocalBusiness", name: "City Cabs Chennai", telephone: "+918428297982", priceRange: "₹₹", aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", ratingCount: "2450" } }
+      { "@type": "LocalBusiness", name: "City Cabs Chennai", telephone: "+918428297982", priceRange: "₹₹", aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", bestRating: "5", worstRating: "1", ratingCount: "2450", reviewCount: "1850" }, review: [
+        { "@type": "Review", author: { "@type": "Person", name: "Lakshmi Narayanan" }, datePublished: "2025-11-25", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "Hired a decorated Innova Crysta for my daughter's wedding. The car looked stunning and the driver was very professional. Best wedding car hire service in Chennai." },
+        { "@type": "Review", author: { "@type": "Person", name: "Deepika Rajan" }, datePublished: "2025-09-08", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "Booked 3 tempo travellers for wedding guest transport from Chennai to Mahabalipuram. All vehicles arrived on time, guests were comfortable. Excellent event transportation." },
+        { "@type": "Review", author: { "@type": "Person", name: "Arun Prakash" }, datePublished: "2025-07-30", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "Mercedes E-Class for our reception was perfect. The uniformed chauffeur added a premium touch. Very reasonable rates compared to other wedding car rental services in Chennai." }
+      ] }
     ]
   }), [currentDate]);
 

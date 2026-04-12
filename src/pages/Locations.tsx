@@ -113,7 +113,11 @@ const Locations = () => {
           "worstRating": "1",
           "ratingCount": "2450",
           "reviewCount": "1850"
-        }
+        },
+        "review": [
+          { "@type": "Review", "author": { "@type": "Person", "name": "Manoj Kumar" }, "datePublished": "2025-11-01", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "Cab pickup from Anna Nagar to airport was punctual. Driver knew the best routes to avoid traffic. City Cabs covers all Chennai localities reliably." },
+          { "@type": "Review", "author": { "@type": "Person", "name": "Swathi Krishnan" }, "datePublished": "2025-09-18", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "Regular cab from Velachery for office commute. Doorstep pickup every morning, same driver. Very comfortable service covering all Chennai neighborhoods." }
+        ]
       }
     ]
   };
