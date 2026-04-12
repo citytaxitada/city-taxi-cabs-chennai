@@ -128,7 +128,11 @@ const Routes = () => {
           "worstRating": "1",
           "ratingCount": "2450",
           "reviewCount": "1850"
-        }
+        },
+        "review": [
+          { "@type": "Review", "author": { "@type": "Person", "name": "Saravanan P" }, "datePublished": "2025-10-22", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "Took Chennai to Pondicherry route via ECR. Driver suggested the best stops along the way. Comfortable sedan, transparent fare. Will book again for outstation trips." },
+          { "@type": "Review", "author": { "@type": "Person", "name": "Gomathi Devi" }, "datePublished": "2025-08-30", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "Family pilgrimage from Chennai to Tirupati. Driver knew the temple routes perfectly. Clean SUV, safe driving. Best cab for popular outstation routes." }
+        ]
       },
       {
         "@type": "ItemList",

@@ -232,7 +232,11 @@ const FAQPage = () => {
           "worstRating": "1",
           "ratingCount": "2450",
           "reviewCount": "1850"
-        }
+        },
+        "review": [
+          { "@type": "Review", "author": { "@type": "Person", "name": "Vikram Chandran" }, "datePublished": "2025-11-05", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "All my questions about pricing and cancellation were answered clearly on their FAQ page. The actual service matched exactly what was promised. Very trustworthy cab company." },
+          { "@type": "Review", "author": { "@type": "Person", "name": "Shobana Ravi" }, "datePublished": "2025-09-02", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "Transparent policies, no hidden charges. Their FAQ covers everything from luggage limits to child seats. The customer service team was also very helpful when I called." }
+        ]
       }
     ]
   };

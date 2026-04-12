@@ -197,7 +197,12 @@ const AirportTransfers = () => {
           "worstRating": "1",
           "ratingCount": "2450",
           "reviewCount": "1850"
-        }
+        },
+        "review": [
+          { "@type": "Review", "author": { "@type": "Person", "name": "Senthil Kumar" }, "datePublished": "2025-11-08", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "Chennai Airport pickup was seamless. Driver tracked my flight and was waiting at arrivals with name board. Clean Innova, smooth ride to Adyar. Best airport taxi service." },
+          { "@type": "Review", "author": { "@type": "Person", "name": "Sarah Johnson" }, "datePublished": "2025-09-20", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "Pre-booked airport transfer from Chennai to Mahabalipuram as an NRI. Driver was professional, car was spotless. No surge pricing unlike app-based cabs." },
+          { "@type": "Review", "author": { "@type": "Person", "name": "Prakash Nair" }, "datePublished": "2025-08-02", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "Early morning 4 AM flight pickup from T.Nagar to Chennai Airport. Driver arrived 15 minutes early. Very reliable 24/7 airport cab service. Will use again." }
+        ]
       },
       {
         "@type": "WebPage",

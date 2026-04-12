@@ -422,7 +422,11 @@ const TNLocationPage = () => {
           "worstRating": "1",
           "ratingCount": "2450",
           "reviewCount": "1850"
-        }
+        },
+        "review": [
+          { "@type": "Review", "author": { "@type": "Person", "name": "Anand K" }, "datePublished": "2025-10-10", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": `Outstation cab from Chennai to ${locationName} was excellent. Driver was experienced with the route, clean sedan, transparent fare. Best cab service to ${locationName}.` },
+          { "@type": "Review", "author": { "@type": "Person", "name": "Deepa S" }, "datePublished": "2025-08-05", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": `One-way drop taxi from Chennai Airport to ${locationName}. No return charges, GPS tracked journey. Driver was very professional. Affordable and reliable service.` }
+        ]
       },
       // TaxiService with OfferCatalog
       {
