@@ -124,6 +124,186 @@ const DISTRICT_CONTENT_CONTEXT: Record<string, {
     industries: ['Mango cultivation & export', 'Granite quarrying & polishing', 'Emerging IT parks'],
     culturalNotes: 'Known as the Mango City. Hosts the annual International Mango Festival. Major granite exporter. Strategic location on NH44 (Bangalore-Chennai corridor).'
   },
+  'Chennai': {
+    focus: 'State capital, IT hub, automobile capital of India, cultural gateway',
+    landmarks: ['Marina Beach', 'Kapaleeshwarar Temple', 'Fort St. George', 'Santhome Cathedral', 'Government Museum Egmore', 'Valluvar Kottam', 'Guindy National Park', 'Chennai Airport (MAA)'],
+    industries: ['IT/ITES (Tidel Park, ELCOT SEZ)', 'Automobile (Hyundai, Renault-Nissan, Ford)', 'Film industry (Kollywood)', 'Banking & Finance', 'Healthcare (Apollo, MIOT, Fortis)'],
+    culturalNotes: 'Gateway city for all Tamil Nadu travel. Chennai Central & Egmore are major railway hubs. Home to IIT Madras, Anna University, Loyola College. Famous for filter coffee, Chettinad cuisine, Marina Beach (India\'s longest urban beach). Students travel safely via pre-booked cabs.'
+  },
+  'Coimbatore': {
+    focus: 'Manchester of South India, industrial powerhouse, textile capital',
+    landmarks: ['Marudamalai Temple', 'Dhyanalinga (Isha Foundation)', 'VOC Park', 'Gass Forest Museum', 'Kovai Kondattam', 'Brookefields Mall', 'Coimbatore Airport (CJB)'],
+    industries: ['Textile & spinning mills', 'Pump manufacturing (60% of India)', 'IT/ITES (Tidel Park CBE)', 'Engineering goods', 'Jewellery manufacturing'],
+    culturalNotes: 'Second-largest city in Tamil Nadu. Gateway to Ooty, Valparai, and Western Ghats. PSG Tech, Amrita University are premier institutions. Annapoorna and Sree Annapoorna are iconic restaurants. Students and professionals prefer safe cab services for hill station trips.'
+  },
+  'Madurai': {
+    focus: 'Temple city, cultural capital, oldest continuously inhabited city in India',
+    landmarks: ['Meenakshi Amman Temple', 'Thirumalai Nayakkar Mahal', 'Gandhi Memorial Museum', 'Vaigai Dam', 'Alagar Kovil', 'Pazhamudhir Solai', 'Madurai Airport (IXM)'],
+    industries: ['Temple tourism & pilgrimage', 'Textile (Sungudi sarees)', 'Rubber manufacturing', 'Jasmine cultivation & export'],
+    culturalNotes: 'Known as Athens of the East. 2,500+ year history. Meenakshi Temple attracts 15,000+ visitors daily. Famous for Jigarthanda drink, Kari Dosa. Madurai Kamaraj University is a major institution. Safe student travel and pilgrimage cab services are essential.'
+  },
+  'Tiruchirappalli': {
+    focus: 'Rock Fort city, educational hub, BHEL industrial center',
+    landmarks: ['Rockfort Ucchi Pillayar Temple', 'Srirangam Ranganathaswamy Temple', 'Jambukeswarar Temple', 'BHEL Trichy', 'Trichy Airport (TRZ)', 'Kallanai Dam (Grand Anicut)'],
+    industries: ['BHEL (heavy engineering)', 'HAPP (Heavy Alloy Penetrator Project)', 'Ordnance Factory', 'Education (NIT Trichy, IIM Trichy, BIT Sathy)'],
+    culturalNotes: 'Central Tamil Nadu hub. Srirangam Temple is the largest functioning Hindu temple complex. Grand Anicut (Kallanai) built 2,000 years ago. NIT Trichy and IIM Trichy draw students nationally. Known for Trichy malai paal and parotta.'
+  },
+  'Salem': {
+    focus: 'Steel city, mango capital, major commercial center',
+    landmarks: ['Yercaud Hill Station', 'Mettur Dam', 'Salem Steel Plant', 'Kottai Mariamman Temple', 'Sugavaneswarar Temple', 'Salem Junction Railway'],
+    industries: ['Salem Steel Plant (SAIL)', 'Textile powerloom', 'Sago manufacturing', 'Mango processing & export'],
+    culturalNotes: 'Fourth-largest city in Tamil Nadu. Gateway to Yercaud (poor man\'s Ooty). Mettur Dam controls Cauvery water. Periyar University, Salem Sowdeswari College. Famous for Salem mango (Senthuram variety). Students prefer safe cab travel to Yercaud and Mettur.'
+  },
+  'Erode': {
+    focus: 'Turmeric city, textile hub, Cauvery river town',
+    landmarks: ['Bhavani Sangameshwarar Temple', 'Bannari Amman Temple', 'Kodiveri Dam', 'Thengumarahada (tribal village)', 'Erode Junction Railway'],
+    industries: ['Turmeric market (Asia\'s largest)', 'Textile powerloom & handloom', 'Coconut oil extraction', 'Transport & logistics'],
+    culturalNotes: 'Known as Turmeric City. Bhavani Sangamam (confluence of Cauvery, Bhavani, Amudha rivers) is a sacred site. Periyar\'s birthplace. Kongu Nadu cultural region. Institute of Road and Transport Technology (IRTT). Famous Kongu cuisine.'
+  },
+  'Tirunelveli': {
+    focus: 'Halwa city, Nellai culture, Southern Tamil Nadu gateway',
+    landmarks: ['Nellaiappar Temple', 'Courtallam Falls', 'Krishnapuram Palace', 'Mundanthurai Tiger Reserve', 'Kalakkad Mundanthurai Tiger Reserve', 'Tirunelveli Junction Railway'],
+    industries: ['Matchbox manufacturing', 'Firecracker industry (Sivakasi nearby)', 'Agriculture (paddy, banana)', 'Wind energy farms'],
+    culturalNotes: 'Famous worldwide for Tirunelveli Halwa (wheat halwa). Courtallam is the "Spa of South India" with medicinal waterfalls. Gateway to Kanyakumari. Manonmaniam Sundaranar University. Students visit Courtallam safely via pre-booked cabs.'
+  },
+  'Thoothukudi': {
+    focus: 'Pearl city, port town, industrial coast',
+    landmarks: ['Our Lady of Snows Basilica', 'Hare Island', 'Thoothukudi Port', 'Kalugumalai Jain Beds', 'Tiruchendur Murugan Temple'],
+    industries: ['Thoothukudi Port (major seaport)', 'Salt manufacturing', 'Thermal power (TTPS)', 'Pearl diving heritage', 'Sterlite copper smelting'],
+    culturalNotes: 'Known as Pearl City. Ancient pearl diving tradition. Tiruchendur (one of six Murugan abodes) is nearby. V.O.C. (Kappalottiya Tamizhan) hails from here. Seafood capital of Tamil Nadu. Kamaraj College. Safe coastal travel services.'
+  },
+  'Dindigul': {
+    focus: 'Lock city, biryani capital, hill station gateway',
+    landmarks: ['Dindigul Fort', 'Kodaikanal (Princess of Hill Stations)', 'Palani Murugan Temple', 'Sirumalai Hills', 'Dindigul Railway Junction'],
+    industries: ['Lock manufacturing (90% of India)', 'Tanning & leather', 'Cotton spinning', 'Cigar making'],
+    culturalNotes: 'Famous for Dindigul Thalapakatti Biryani (now a global chain). Gateway to Kodaikanal and Palani. Dindigul locks are world-renowned. Gandhigram Rural Institute nearby. Students travel safely to Kodaikanal via pre-booked cabs.'
+  },
+  'Thanjavur': {
+    focus: 'Rice bowl of Tamil Nadu, Chola heritage, UNESCO temple',
+    landmarks: ['Brihadeeswarar Temple (UNESCO)', 'Thanjavur Palace', 'Saraswathi Mahal Library', 'Schwartz Church', 'Thanjavur Art Gallery'],
+    industries: ['Agriculture (rice, paddy - Cauvery delta)', 'Thanjavur painting (GI-tagged)', 'Thanjavur Thattu Vadai', 'Bronze casting'],
+    culturalNotes: 'Brihadeeswarar Temple is a UNESCO World Heritage Site built by Raja Raja Chola I. Saraswathi Mahal Library has rare palm-leaf manuscripts. Thanjavur painting and Tanjore dolls are GI-tagged art forms. SASTRA University, Thanjavur Medical College. Cultural tourism hub.'
+  },
+  'Cuddalore': {
+    focus: 'Port town, SIPCOT industrial, French heritage (nearby Pondicherry)',
+    landmarks: ['Silver Beach', 'Pichavaram Mangrove Forest', 'Pataleeswarar Temple', 'SIPCOT Industrial Complex', 'Neyveli Lignite Corporation'],
+    industries: ['SIPCOT industries', 'Neyveli Lignite Corporation (NLC)', 'Chemical & fertilizer plants', 'Prawn farming & aquaculture'],
+    culturalNotes: 'Pichavaram has the world\'s second-largest mangrove forest - popular boat rides. Gateway to Chidambaram Nataraja Temple. French colonial influence from nearby Pondicherry. Annamalai University in Chidambaram. Safe coastal and industrial travel services.'
+  },
+  'Villupuram': {
+    focus: 'Railway junction hub, agricultural heartland, Gingee Fort heritage',
+    landmarks: ['Gingee Fort (Troy of the East)', 'Villupuram Railway Junction', 'Mailam Murugan Temple', 'Ulundurpettai Jain Temple', 'Marakkanam Salt Pans'],
+    industries: ['Agriculture (paddy, sugarcane)', 'Salt production (Marakkanam)', 'Small-scale textiles'],
+    culturalNotes: 'Gingee Fort rivals European castles in grandeur - called "Troy of the East" by the British. Major railway junction connecting Chennai to South TN. Thirukovilur Vedapureeswarar Temple. Agricultural university research. Students travel for heritage tourism.'
+  },
+  'Nagapattinam': {
+    focus: 'Port town, Nagore Dargah, tsunami memorial, Buddhist heritage',
+    landmarks: ['Nagore Dargah', 'Velankanni Basilica (nearby)', 'Nagapattinam Port', 'Kayarohanaswami Temple', 'Tsunami Memorial'],
+    industries: ['Fishing & marine', 'Salt production', 'Agriculture (paddy)', 'Religious tourism'],
+    culturalNotes: 'Nagore Dargah attracts millions from all faiths. Velankanni Church (Lourdes of the East) is nearby. Ancient Buddhist trading port. 2004 Tsunami heavily impacted the coast. Interfaith harmony is a hallmark. Safe pilgrimage travel services.'
+  },
+  'Sivaganga': {
+    focus: 'Veerapandiya Kattabomman heritage, Chettinad cuisine, palace town',
+    landmarks: ['Sivaganga Palace', 'Kanadukathan Chettinad Mansion', 'Piranmalai Temple', 'Devakottai Chettinad Houses', 'Sivaganga Fort'],
+    industries: ['Chettinad cuisine & hospitality', 'Handloom weaving', 'Agriculture (cotton, millets)'],
+    culturalNotes: 'Heart of Chettinad - famous for Chettinad cuisine (one of India\'s finest). Palatial Chettinad mansions in Kanadukathan & Devakottai. Veerapandiya Kattabomman fought British rule from here. Alagappa University. Heritage tourism with safe cab services.'
+  },
+  'Ramanathapuram': {
+    focus: 'Rameswaram gateway, Adam\'s Bridge, coastal heritage',
+    landmarks: ['Ramanathapuram Palace', 'Erwadi Dargah', 'Rameswaram (nearby)', 'Dhanushkodi Ghost Town', 'Pamban Bridge', 'Gulf of Mannar Marine Park'],
+    industries: ['Fishing & seafood processing', 'Salt production', 'Seaweed cultivation'],
+    culturalNotes: 'Gateway to Rameswaram - one of Char Dham pilgrimage sites. Pamban Bridge is India\'s first sea bridge. Dhanushkodi is the land\'s end where Bay of Bengal meets Indian Ocean. Erwadi Dargah draws interfaith visitors. Safe pilgrimage & coastal travel.'
+  },
+  'Virudhunagar': {
+    focus: 'Firecracker capital (Sivakasi), printing hub, match industry',
+    landmarks: ['Sivakasi (firecracker capital)', 'Aruppukkottai Temples', 'Srivilliputhur Andal Temple', 'Rajapalayam (dog breed origin)'],
+    industries: ['Firecracker manufacturing (Sivakasi - 90% of India)', 'Printing & offset industry (Sivakasi)', 'Matchbox manufacturing', 'Rajapalayam textile mills'],
+    culturalNotes: 'Sivakasi produces 90% of India\'s firecrackers and 80% of matchboxes. Major printing hub. Srivilliputhur Andal Temple\'s gopuram is the official symbol of Tamil Nadu government. Rajapalayam dog breed originates here. Student-safe industrial tourism.'
+  },
+  'Theni': {
+    focus: 'Western Ghats gateway, Meghamalai, cardamom hills',
+    landmarks: ['Meghamalai (cloud mountains)', 'Suruli Falls', 'Vaigai Dam', 'Gudalur (Theni)', 'Kambam Valley', 'Bodi Mettu'],
+    industries: ['Cardamom & spice cultivation', 'Grape & guava farming', 'Tea plantations (Meghamalai)'],
+    culturalNotes: 'Meghamalai is an emerging hill station with cloud forests and tea estates. Kambam Valley is Tamil Nadu\'s grape capital. Gateway to Thekkady (Kerala border). Rich biodiversity in Western Ghats. Students enjoy safe adventure tourism via pre-booked cabs.'
+  },
+  'Namakkal': {
+    focus: 'Lorry capital, poultry hub, Anjaneyar Temple',
+    landmarks: ['Namakkal Anjaneyar Temple', 'Namakkal Fort', 'Kolli Hills', 'Tiruchengode Arthanareeswarar Temple'],
+    industries: ['Transport & lorry body building (India\'s largest)', 'Poultry farming (egg city - 3 crore eggs/day)', 'Pump manufacturing'],
+    culturalNotes: 'Known as Lorry Capital of India and Egg City. Kolli Hills is an offbeat hill station with 70 hairpin bends. Tiruchengode temple is one of few Arthanareeswarar (half-male, half-female deity) temples. Safe student travel to Kolli Hills.'
+  },
+  'Dharmapuri': {
+    focus: 'Mango belt, granite quarries, historical fort town',
+    landmarks: ['Hogenakkal Falls (Niagara of India)', 'Dharmapuri Fort', 'Theerthamalai Temple', 'Pennagaram'],
+    industries: ['Mango cultivation', 'Granite quarrying', 'Tapioca processing', 'Sericulture (silk worm rearing)'],
+    culturalNotes: 'Hogenakkal Falls on the Cauvery River is called "Niagara of India" - coracle rides are famous. Mango orchards cover vast areas. Rich in archaeological sites. Government Arts College. Students and families enjoy safe weekend trips to Hogenakkal.'
+  },
+  'Karur': {
+    focus: 'Textile export hub, ancient Chera capital, temple town',
+    landmarks: ['Pasupatheeswrar Temple', 'Karur Vysya Bank HQ', 'Thanthonimalai Temple', 'Ayyarmalai Jain Temple'],
+    industries: ['Home textile export (towels, bed linen - global supplier)', 'Karur Vysya Bank HQ', 'Bus body building'],
+    culturalNotes: 'Karur supplies home textiles to global brands (IKEA, Walmart). Ancient Vanji - capital of Chera dynasty. Karur Vysya Bank was founded here. Major textile engineering colleges. Known for Karur Dosai. Safe business travel services.'
+  },
+  'Ariyalur': {
+    focus: 'Cement capital, fossil heritage, smallest district',
+    landmarks: ['Gangaikonda Cholapuram (UNESCO)', 'Ariyalur Fossil Park', 'Jayankondam Temple', 'Udayarpalayam Palace ruins'],
+    industries: ['Cement manufacturing (India Cements, Dalmia, Chettinad)', 'Limestone quarrying', 'Agriculture (paddy)'],
+    culturalNotes: 'One of TN\'s smallest districts. Gangaikonda Cholapuram temple (UNESCO) was built by Rajendra Chola I. Rich in Cretaceous-era marine fossils. Major cement production zone. Ariyalur Government Arts College. Safe heritage travel services.'
+  },
+  'Perambalur': {
+    focus: 'Educational hub, granite district, peaceful town',
+    landmarks: ['Perambalur Government Museum', 'Labbaikudikadu Mosque', 'Arulmigu Renugambal Temple', 'Kunnam Fort ruins'],
+    industries: ['Granite quarrying', 'Agriculture (paddy, groundnut)', 'Small-scale manufacturing'],
+    culturalNotes: 'One of Tamil Nadu\'s quietest districts. Growing educational hub with multiple engineering colleges. Known for quality granite. Close to Trichy for healthcare and transport. Ideal for students seeking affordable education. Safe student commute services.'
+  },
+  'Pudukkottai': {
+    focus: 'Last princely state, archaeological treasure, temple clusters',
+    landmarks: ['Pudukkottai Palace', 'Sittannavasal Jain Cave Paintings', 'Thirumayam Fort', 'Kodumbalur Temple ruins', 'Avudaiyarkoil Temple'],
+    industries: ['Granite quarrying', 'Agriculture (paddy, cotton)', 'Handloom weaving'],
+    culturalNotes: 'Last princely state to merge with Indian Union (1948). Sittannavasal Jain paintings are 2,000 years old. Kodumbalur Moovar Koil is an architectural marvel. Alagappa University nearby in Karaikudi. Rich heritage and archaeological tourism.'
+  },
+  'Kallakurichi': {
+    focus: 'Agricultural district, Ulundurpettai, emerging development',
+    landmarks: ['Gomukhi Dam', 'Kallakurichi Government Hospital', 'Thirukovilur Vedapureeswarar Temple', 'Sankarapuram Fort'],
+    industries: ['Agriculture (sugarcane, paddy, tapioca)', 'Jaggery production', 'Dairy farming'],
+    culturalNotes: 'Newest district carved from Villupuram in 2019. Major sugarcane and jaggery producing region. Thirukovilur has ancient temples. Developing educational infrastructure. Known for traditional farming culture. Safe rural travel services.'
+  },
+  'Tiruvannamalai': {
+    focus: 'Arunachaleswarar Temple, Girivalam spiritual capital, Ramana Maharshi ashram',
+    landmarks: ['Arunachaleswarar Temple', 'Ramana Maharshi Ashram', 'Girivalam Path', 'Sathanur Dam', 'Jawadhu Hills', 'Tiruvannamalai Railway Station'],
+    industries: ['Spiritual tourism & ashrams', 'Agriculture (paddy, groundnut)', 'Handloom weaving'],
+    culturalNotes: 'One of Pancha Bhootha Sthalams (Fire element). Millions do Girivalam (circumambulation of Arunachala Hill) on full moon nights. Sri Ramana Maharshi\'s ashram attracts global spiritual seekers. Major pilgrimage destination. Safe spiritual travel services for international visitors.'
+  },
+  'Mayiladuthurai': {
+    focus: 'Temple town, Cauvery delta, Mayuranathar Temple heritage',
+    landmarks: ['Mayuranathaswami Temple', 'Dharasuram Airavatesvara Temple (UNESCO)', 'Poompuhar (ancient Chola port)', 'Sirkali Brahmapureeswarar Temple'],
+    industries: ['Agriculture (rice - Cauvery delta)', 'Handloom silk weaving', 'Temple tourism'],
+    culturalNotes: 'Dharasuram Airavatesvara Temple is a UNESCO World Heritage Site (Great Living Chola Temples). Poompuhar was an ancient Chola port mentioned in Silapathikaram. Sirkali is birthplace of Thirugnana Sambandar. Rich Cauvery delta culture.'
+  },
+  'Tenkasi': {
+    focus: 'Courtallam gateway, spa of South India, Western Ghats foothill town',
+    landmarks: ['Courtallam Falls (5 falls)', 'Kasi Viswanathar Temple', 'Tenkasi Railway Station', 'Manimuthar Dam', 'Papanasam Falls'],
+    industries: ['Tourism (Courtallam waterfalls)', 'Agriculture (paddy, banana, cashew)', 'Handloom weaving'],
+    culturalNotes: 'Known as Southern Kasi (Dakshin Kasi). Courtallam waterfalls have medicinal properties from herbs in the forest. Five main falls attract millions during monsoon season. Gateway to Western Ghats biodiversity. Safe family and student travel for waterfall trips.'
+  },
+  'Kanniyakumari': {
+    focus: 'Land\'s end, Vivekananda Rock, three-sea confluence, sunrise/sunset point',
+    landmarks: ['Vivekananda Rock Memorial', 'Thiruvalluvar Statue', 'Kanyakumari Temple', 'Padmanabhapuram Palace', 'Thovalai Flower Market', 'Marunthuvazhmalai (medicinal hill)'],
+    industries: ['Tourism (India\'s Land End)', 'Wind energy farms', 'Fishing & seafood', 'Rubber plantations'],
+    culturalNotes: 'Where Bay of Bengal, Indian Ocean, and Arabian Sea meet. Sunrise and sunset visible from same point. Swami Vivekananda meditated on the rock in 1892. Thiruvalluvar Statue is 133 feet (one foot per Thirukkural chapter). Major international tourist destination. Safe travel from Chennai Airport.'
+  },
+  'Nilgiris': {
+    focus: 'Queen of Hill Stations (Ooty), tea gardens, Nilgiri Mountain Railway (UNESCO)',
+    landmarks: ['Ooty Botanical Gardens', 'Nilgiri Mountain Railway (UNESCO)', 'Doddabetta Peak', 'Ooty Lake', 'Coonoor (second-largest town)', 'Mudumalai Tiger Reserve', 'Pykara Falls'],
+    industries: ['Tea plantations & processing', 'Tourism & hospitality', 'Eucalyptus oil extraction', 'Spice cultivation'],
+    culturalNotes: 'Nilgiri Mountain Railway (toy train) is a UNESCO World Heritage Site. Ooty was the summer capital of Madras Presidency. Home to Toda tribal community. Doddabetta is the highest peak in Nilgiris (2,637m). Defence Services Staff College (DSSC) in Wellington. Ideal honeymoon and student picnic destination. Safe hill station travel from Chennai.'
+  },
+  'Tiruppur': {
+    focus: 'Knitwear capital of India, textile export hub, dollar city',
+    landmarks: ['Tiruppur Kumaran Memorial', 'Amaravathi Dam', 'Kongu Nadu Heritage Museum', 'Tiruppur Railway Junction'],
+    industries: ['Knitwear & garment export (₹30,000+ crore/year)', 'Textile dyeing & bleaching', 'Cotton spinning'],
+    culturalNotes: 'Known as Dollar City and Knitwear Capital of India. Exports garments to 100+ countries. Tiruppur Kumaran was a freedom fighter. Gateway to Amaravathi and Anaimalai Hills. Multiple textile engineering colleges. Safe business and corporate travel services.'
+  },
 };
 
 // Location type specific FAQ focus areas
