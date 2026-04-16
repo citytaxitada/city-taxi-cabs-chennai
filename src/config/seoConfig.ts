@@ -250,8 +250,8 @@ export const pageSEO = {
     h1: "Sitemap"
   },
   luxuryCarRental: {
-    title: "Luxury Car Rental Chennai | Innova Crysta, Fortuner, Mercedes",
-    description: "Book luxury car rental in Chennai — Innova Crysta, Hycross, Fortuner, Mercedes C/E Class, Vellfire & Tempo Traveller. Chauffeur-driven, airport transfer & outstation.",
+    title: "Luxury Car Rental Chennai | Innova, Fortuner, Mercedes",
+    description: "Book luxury car rental in Chennai — Innova Crysta, Fortuner, Mercedes, Vellfire & Tempo Traveller. Chauffeur-driven, airport & outstation.",
     keywords: [
       "luxury car rental Chennai", "Innova Crysta hire Chennai", "Toyota Fortuner rental",
       "Mercedes rental Chennai", "premium cab booking Chennai", "drop taxi service",
