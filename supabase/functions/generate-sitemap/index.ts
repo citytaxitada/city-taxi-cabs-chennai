@@ -43,6 +43,11 @@ const staticPages = [
   // Additional landing pages
   { path: '/book-reliable-cab-in-chennai', priority: '0.8', changefreq: 'weekly' },
   { path: '/reliable-cab-booking-service', priority: '0.7', changefreq: 'weekly' },
+  { path: '/luxury-car-rental-chennai', priority: '0.85', changefreq: 'weekly' },
+  { path: '/tempo-traveller-chennai', priority: '0.85', changefreq: 'weekly' },
+  { path: '/corporate-cab-chennai', priority: '0.85', changefreq: 'weekly' },
+  { path: '/night-taxi-chennai', priority: '0.85', changefreq: 'weekly' },
+  { path: '/wedding-car-hire-chennai', priority: '0.85', changefreq: 'weekly' },
 ];
 
 // Chennai localities

@@ -443,6 +443,7 @@ const TNLocationPage = () => {
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": `Cab Options to ${locationName}`,
+          "numberOfItems": 3,
           "itemListElement": [
             {
               "@type": "Offer",

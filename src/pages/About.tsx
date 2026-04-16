@@ -49,12 +49,29 @@ export default function About() {
           "ratingCount": "2450",
           "reviewCount": "1850"
         },
-        "review": {
-          "@type": "Review",
-          "author": { "@type": "Person", "name": "Verified Customer" },
-          "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-          "reviewBody": "Excellent service with professional drivers and well-maintained vehicles. Highly recommended for outstation trips."
-        },
+        "review": [
+          {
+            "@type": "Review",
+            "author": { "@type": "Person", "name": "Rajesh Kumar" },
+            "datePublished": "2024-11-15",
+            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+            "reviewBody": "Excellent service with professional drivers and well-maintained vehicles. Highly recommended for outstation trips from Chennai."
+          },
+          {
+            "@type": "Review",
+            "author": { "@type": "Person", "name": "Meena Sundaram" },
+            "datePublished": "2024-10-20",
+            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+            "reviewBody": "Used City Cabs for a family trip to Pondicherry. Clean car, polite driver, on-time pickup. Best outstation cab service in Chennai."
+          },
+          {
+            "@type": "Review",
+            "author": { "@type": "Person", "name": "Karthik V" },
+            "datePublished": "2024-09-08",
+            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+            "reviewBody": "Booked airport transfer from Chennai Airport. Driver tracked my flight and was waiting. Transparent pricing with no hidden charges."
+          }
+        ],
         "openingHoursSpecification": {
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],

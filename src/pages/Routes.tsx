@@ -211,6 +211,7 @@ const Routes = () => {
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": "Outstation Routes",
+          "numberOfItems": 4,
           "itemListElement": [
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pilgrimage Routes" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Beach Destinations" } },

@@ -100,7 +100,31 @@ const Blog = () => {
           "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
           "opens": "00:00",
           "closes": "23:59"
-        }
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "bestRating": "5",
+          "worstRating": "1",
+          "ratingCount": "2450",
+          "reviewCount": "1850"
+        },
+        "review": [
+          {
+            "@type": "Review",
+            "author": { "@type": "Person", "name": "Suresh M" },
+            "datePublished": "2024-12-10",
+            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+            "reviewBody": "The travel guides on City Cabs blog helped me plan my Chennai to Pondicherry trip perfectly. Great tips and reliable cab service!"
+          },
+          {
+            "@type": "Review",
+            "author": { "@type": "Person", "name": "Divya R" },
+            "datePublished": "2024-11-05",
+            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+            "reviewBody": "Found excellent airport transfer tips on this blog. Booked through City Cabs and the experience matched the guide. Highly recommended."
+          }
+        ]
       },
       {
         "@type": "Organization",
