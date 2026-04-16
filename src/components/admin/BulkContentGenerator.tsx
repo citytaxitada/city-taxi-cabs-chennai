@@ -17,7 +17,7 @@ import {
   Play, Pause, RotateCcw, CheckCircle2, XCircle, Clock, 
   Sparkles, FileText, HelpCircle, Search as SearchIcon, Loader2,
   AlertCircle, RefreshCw, ChevronDown, Settings2, Eye, Zap,
-  Upload, Globe
+  Upload, Globe, Server
 } from 'lucide-react';
 
 interface Location {
