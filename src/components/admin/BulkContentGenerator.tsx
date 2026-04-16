@@ -439,35 +439,80 @@ export function BulkContentGenerator() {
     return <Badge className="bg-red-500/10 text-red-600 text-xs">✗ No FAQs</Badge>;
   };
 
-  const publishValidatedLocations = async () => {
-    const validatedIds = locations
-      .filter(l => l.has_content && l.has_faqs && l.has_seo && (l as any).word_count >= 700)
-      .map(l => l.id);
-
-    if (validatedIds.length === 0) {
-      toast.error('No locations meet all validation criteria (content + FAQs + SEO + 700+ words)');
-      return;
-    }
-
+  const publishValidatedLocations = async (publishAll = false) => {
     setPublishingBatch(true);
     try {
-      // Update content_status to published
-      const { error } = await supabase
-        .from('tn_locations')
-        .update({ content_status: 'published' })
-        .in('id', validatedIds);
+      let validatedIds: string[];
+      let slugsForIndexNow: string[];
 
-      if (error) throw error;
+      if (publishAll) {
+        // Query DB directly for ALL qualifying drafts across entire dataset
+        const { data: allReady, error: queryError } = await supabase
+          .from('tn_locations')
+          .select('id, slug')
+          .eq('is_active', true)
+          .eq('content_status', 'draft')
+          .gte('content_word_count', 700)
+          .not('meta_title', 'is', null);
+
+        if (queryError) throw queryError;
+        if (!allReady || allReady.length === 0) {
+          toast.error('No draft locations meet all criteria (700+ words + SEO). Generate content first.');
+          setPublishingBatch(false);
+          return;
+        }
+
+        // Further filter: must have 5+ FAQs
+        const { data: faqCounts, error: faqErr } = await supabase
+          .from('tn_location_faqs')
+          .select('location_id');
+        if (faqErr) throw faqErr;
+
+        const faqCountMap: Record<string, number> = {};
+        (faqCounts || []).forEach(f => {
+          faqCountMap[f.location_id!] = (faqCountMap[f.location_id!] || 0) + 1;
+        });
+
+        const qualifying = allReady.filter(l => (faqCountMap[l.id] || 0) >= 5);
+        if (qualifying.length === 0) {
+          toast.error('No draft locations have 700+ words AND 5+ FAQs. Generate FAQs first.');
+          setPublishingBatch(false);
+          return;
+        }
+
+        validatedIds = qualifying.map(l => l.id);
+        slugsForIndexNow = qualifying.map(l => l.slug);
+      } else {
+        // Original behavior: only from loaded/filtered list
+        validatedIds = locations
+          .filter(l => l.has_content && l.has_faqs && l.has_seo && (l as any).word_count >= 700)
+          .map(l => l.id);
+        slugsForIndexNow = locations
+          .filter(l => validatedIds.includes(l.id))
+          .map(l => l.slug);
+      }
+
+      if (validatedIds.length === 0) {
+        toast.error('No locations meet all validation criteria (content + FAQs + SEO + 700+ words)');
+        setPublishingBatch(false);
+        return;
+      }
+
+      // Batch update in chunks of 50
+      for (let i = 0; i < validatedIds.length; i += 50) {
+        const chunk = validatedIds.slice(i, i + 50);
+        const { error } = await supabase
+          .from('tn_locations')
+          .update({ content_status: 'published' })
+          .in('id', chunk);
+        if (error) throw error;
+      }
 
       // Build URLs for IndexNow
-      const publishedLocs = locations.filter(l => validatedIds.includes(l.id));
-      const urls = publishedLocs.map(l => `https://cabschennai.in/tamil-nadu/${l.slug}`);
+      const urls = slugsForIndexNow.map(s => `https://cabschennai.in/tamil-nadu/${s}`);
 
-      // Submit to IndexNow
       try {
-        await supabase.functions.invoke('submit-indexnow', {
-          body: { urls }
-        });
+        await supabase.functions.invoke('submit-indexnow', { body: { urls } });
         toast.success(`Published ${validatedIds.length} locations & submitted to IndexNow`);
       } catch {
         toast.success(`Published ${validatedIds.length} locations (IndexNow submission failed)`);
