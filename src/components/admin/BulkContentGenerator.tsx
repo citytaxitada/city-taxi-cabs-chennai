@@ -89,6 +89,9 @@ export function BulkContentGenerator() {
   const [previewLocation, setPreviewLocation] = useState<Location | null>(null);
   const [previewData, setPreviewData] = useState<GeneratedData>({});
   const [publishingBatch, setPublishingBatch] = useState(false);
+  const [serverBatchRunning, setServerBatchRunning] = useState(false);
+  const [serverBatchOffset, setServerBatchOffset] = useState(0);
+  const [serverBatchLog, setServerBatchLog] = useState<string[]>([]);
   
   const pauseRef = useRef(false);
   const abortRef = useRef(false);
