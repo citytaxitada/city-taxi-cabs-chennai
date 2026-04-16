@@ -201,8 +201,9 @@ const URLIssuesTable = () => {
     chennaiLocalities.forEach(locality => {
       const url = `/locations/${locality.slug}`;
       const existingFix = appliedFixes.get(url);
-      const defaultTitle = `Cab Service in ${locality.name}, Chennai | Airport & Outstation Taxi`;
-      const defaultDesc = `Book reliable cab service in ${locality.name}, Chennai. Airport transfers, outstation trips.`;
+      const shortName = locality.name.includes('(') ? locality.name.split('(')[0].trim() : locality.name;
+      const defaultTitle = `Cab in ${shortName}, Chennai | Airport & Outstation`;
+      const defaultDesc = `Book reliable cab service in ${shortName}, Chennai. Airport transfers, outstation trips.`;
       
       const effectiveTitle = existingFix?.fixed_title || defaultTitle;
       const effectiveDesc = existingFix?.fixed_description || defaultDesc;

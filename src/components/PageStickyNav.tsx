@@ -114,6 +114,7 @@ const PageStickyNav = ({
             <Link 
               to="/" 
               className="flex items-center gap-1 text-muted-foreground hover:text-primary transition-colors shrink-0"
+              aria-label="Home"
             >
               <Home className="h-4 w-4" />
               <span className="hidden sm:inline">Home</span>
