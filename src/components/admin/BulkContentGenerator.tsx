@@ -17,7 +17,7 @@ import {
   Play, Pause, RotateCcw, CheckCircle2, XCircle, Clock, 
   Sparkles, FileText, HelpCircle, Search as SearchIcon, Loader2,
   AlertCircle, RefreshCw, ChevronDown, Settings2, Eye, Zap,
-  Upload, Globe
+  Upload, Globe, Server
 } from 'lucide-react';
 
 interface Location {
@@ -89,6 +89,9 @@ export function BulkContentGenerator() {
   const [previewLocation, setPreviewLocation] = useState<Location | null>(null);
   const [previewData, setPreviewData] = useState<GeneratedData>({});
   const [publishingBatch, setPublishingBatch] = useState(false);
+  const [serverBatchRunning, setServerBatchRunning] = useState(false);
+  const [serverBatchOffset, setServerBatchOffset] = useState(0);
+  const [serverBatchLog, setServerBatchLog] = useState<string[]>([]);
   
   const pauseRef = useRef(false);
   const abortRef = useRef(false);
@@ -439,6 +442,69 @@ export function BulkContentGenerator() {
     return <Badge className="bg-red-500/10 text-red-600 text-xs">✗ No FAQs</Badge>;
   };
 
+  const runServerBatch = async () => {
+    setServerBatchRunning(true);
+    setServerBatchLog([]);
+    let offset = serverBatchOffset;
+    let totalProcessed = 0;
+    let totalPublished = 0;
+    let batchNum = 0;
+
+    try {
+      while (true) {
+        batchNum++;
+        setServerBatchLog(prev => [...prev, `⏳ Batch #${batchNum} starting (offset ${offset})...`]);
+        
+        const { data, error } = await supabase.functions.invoke('batch-generate-content', {
+          body: {
+            batchSize: 20,
+            generateTypes: Array.from(generateTypes),
+            replaceExisting,
+            startFrom: offset,
+            districtFilter: districtFilter !== 'all' ? districtFilter : null,
+          }
+        });
+
+        if (error) {
+          setServerBatchLog(prev => [...prev, `❌ Batch #${batchNum} error: ${error.message}`]);
+          break;
+        }
+
+        totalProcessed += data.processed || 0;
+        totalPublished += data.published || 0;
+        
+        setServerBatchLog(prev => [...prev, 
+          `✅ Batch #${batchNum}: ${data.processed} generated, ${data.skipped} skipped, ${data.errors} errors, ${data.published || 0} published`
+        ]);
+
+        if (data.completed || data.rateLimited) {
+          if (data.rateLimited) {
+            setServerBatchLog(prev => [...prev, `⚠️ Rate limited. Resume from offset ${data.nextOffset}. Wait 60s and try again.`]);
+            setServerBatchOffset(data.nextOffset);
+          } else {
+            setServerBatchLog(prev => [...prev, `🎉 All batches complete! Total: ${totalProcessed} generated, ${totalPublished} published`]);
+            setServerBatchOffset(0);
+          }
+          break;
+        }
+
+        offset = data.nextOffset;
+        setServerBatchOffset(offset);
+
+        // Small delay between batches
+        await new Promise(r => setTimeout(r, 2000));
+      }
+
+      await fetchLocationsWithStatus();
+      toast.success(`Server batch done: ${totalProcessed} generated, ${totalPublished} auto-published`);
+    } catch (err: any) {
+      toast.error(err.message || 'Server batch failed');
+      setServerBatchLog(prev => [...prev, `❌ Fatal error: ${err.message}`]);
+    } finally {
+      setServerBatchRunning(false);
+    }
+  };
+
   const publishValidatedLocations = async (publishAll = false) => {
     setPublishingBatch(true);
     try {
@@ -581,6 +647,48 @@ export function BulkContentGenerator() {
               Publish ALL Ready (DB-wide)
             </Button>
           </div>
+        </CardContent>
+      </Card>
+
+      {/* Server-Side Batch Generation */}
+      <Card className="border-blue-500/30 bg-blue-500/5">
+        <CardContent className="pt-4 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="font-medium text-sm flex items-center gap-2">
+                <Server className="h-4 w-4" />
+                Server-Side Batch Generator
+              </p>
+              <p className="text-xs text-muted-foreground">
+                Runs on server — no browser timeout. Processes 20 locations/batch with 4s delay (Gemini free tier safe). Auto-publishes qualifying pages.
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              {serverBatchOffset > 0 && (
+                <Badge variant="outline" className="text-xs">Resume from #{serverBatchOffset}</Badge>
+              )}
+              <Button 
+                onClick={runServerBatch} 
+                disabled={serverBatchRunning || isGenerating}
+                className="bg-blue-600 hover:bg-blue-700"
+              >
+                {serverBatchRunning ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Server className="h-4 w-4 mr-2" />}
+                {serverBatchRunning ? 'Running...' : serverBatchOffset > 0 ? 'Resume Batch' : 'Run Server Batch'}
+              </Button>
+              {serverBatchOffset > 0 && (
+                <Button variant="ghost" size="sm" onClick={() => setServerBatchOffset(0)}>Reset</Button>
+              )}
+            </div>
+          </div>
+          {serverBatchLog.length > 0 && (
+            <ScrollArea className="h-[150px] border rounded-md p-3 bg-background">
+              <div className="space-y-1 text-xs font-mono">
+                {serverBatchLog.map((line, i) => (
+                  <div key={i}>{line}</div>
+                ))}
+              </div>
+            </ScrollArea>
+          )}
         </CardContent>
       </Card>
 
