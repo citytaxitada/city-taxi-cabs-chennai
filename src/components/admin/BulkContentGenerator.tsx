@@ -564,21 +564,25 @@ export function BulkContentGenerator() {
         </CardContent></Card>
       </div>
 
-      {/* Publish Validated Button */}
-      {stats.ready > 0 && (
-        <Card className="border-green-500/30 bg-green-500/5">
-          <CardContent className="pt-4 flex items-center justify-between">
-            <div>
-              <p className="font-medium text-sm">{stats.ready} locations ready to publish</p>
-              <p className="text-xs text-muted-foreground">All have 700+ words, FAQs, and SEO metadata</p>
-            </div>
-            <Button onClick={publishValidatedLocations} disabled={publishingBatch} className="bg-green-600 hover:bg-green-700">
+      {/* Publish Validated Buttons */}
+      <Card className="border-green-500/30 bg-green-500/5">
+        <CardContent className="pt-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="font-medium text-sm">{stats.ready} filtered locations ready to publish</p>
+            <p className="text-xs text-muted-foreground">All have 700+ words, FAQs, and SEO metadata</p>
+          </div>
+          <div className="flex gap-2">
+            <Button onClick={() => publishValidatedLocations(false)} disabled={publishingBatch || stats.ready === 0} className="bg-green-600 hover:bg-green-700">
               {publishingBatch ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Upload className="h-4 w-4 mr-2" />}
-              Publish & Index ({stats.ready})
+              Publish Filtered ({stats.ready})
             </Button>
-          </CardContent>
-        </Card>
-      )}
+            <Button onClick={() => publishValidatedLocations(true)} disabled={publishingBatch} variant="outline" className="border-green-600 text-green-600 hover:bg-green-50">
+              <Upload className="h-4 w-4 mr-2" />
+              Publish ALL Ready (DB-wide)
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
 
       <Card>
         <CardHeader>
