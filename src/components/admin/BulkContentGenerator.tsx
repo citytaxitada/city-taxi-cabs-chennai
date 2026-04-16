@@ -442,6 +442,69 @@ export function BulkContentGenerator() {
     return <Badge className="bg-red-500/10 text-red-600 text-xs">✗ No FAQs</Badge>;
   };
 
+  const runServerBatch = async () => {
+    setServerBatchRunning(true);
+    setServerBatchLog([]);
+    let offset = serverBatchOffset;
+    let totalProcessed = 0;
+    let totalPublished = 0;
+    let batchNum = 0;
+
+    try {
+      while (true) {
+        batchNum++;
+        setServerBatchLog(prev => [...prev, `⏳ Batch #${batchNum} starting (offset ${offset})...`]);
+        
+        const { data, error } = await supabase.functions.invoke('batch-generate-content', {
+          body: {
+            batchSize: 20,
+            generateTypes: Array.from(generateTypes),
+            replaceExisting,
+            startFrom: offset,
+            districtFilter: districtFilter !== 'all' ? districtFilter : null,
+          }
+        });
+
+        if (error) {
+          setServerBatchLog(prev => [...prev, `❌ Batch #${batchNum} error: ${error.message}`]);
+          break;
+        }
+
+        totalProcessed += data.processed || 0;
+        totalPublished += data.published || 0;
+        
+        setServerBatchLog(prev => [...prev, 
+          `✅ Batch #${batchNum}: ${data.processed} generated, ${data.skipped} skipped, ${data.errors} errors, ${data.published || 0} published`
+        ]);
+
+        if (data.completed || data.rateLimited) {
+          if (data.rateLimited) {
+            setServerBatchLog(prev => [...prev, `⚠️ Rate limited. Resume from offset ${data.nextOffset}. Wait 60s and try again.`]);
+            setServerBatchOffset(data.nextOffset);
+          } else {
+            setServerBatchLog(prev => [...prev, `🎉 All batches complete! Total: ${totalProcessed} generated, ${totalPublished} published`]);
+            setServerBatchOffset(0);
+          }
+          break;
+        }
+
+        offset = data.nextOffset;
+        setServerBatchOffset(offset);
+
+        // Small delay between batches
+        await new Promise(r => setTimeout(r, 2000));
+      }
+
+      await fetchLocationsWithStatus();
+      toast.success(`Server batch done: ${totalProcessed} generated, ${totalPublished} auto-published`);
+    } catch (err: any) {
+      toast.error(err.message || 'Server batch failed');
+      setServerBatchLog(prev => [...prev, `❌ Fatal error: ${err.message}`]);
+    } finally {
+      setServerBatchRunning(false);
+    }
+  };
+
   const publishValidatedLocations = async (publishAll = false) => {
     setPublishingBatch(true);
     try {
