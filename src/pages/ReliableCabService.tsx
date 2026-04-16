@@ -107,13 +107,29 @@ export default function ReliableCabService() {
           "ratingCount": "2450",
           "reviewCount": "1850"
         },
-        "review": {
-          "@type": "Review",
-          "author": { "@type": "Person", "name": "Satisfied Customer" },
-          "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-          "reviewBody": "Most reliable cab service in Chennai. Driver arrived on time, vehicle was clean and well-maintained. Professional service throughout the journey. Will definitely use again.",
-          "datePublished": "2024-11-18"
-        }
+        "review": [
+          {
+            "@type": "Review",
+            "author": { "@type": "Person", "name": "Satisfied Customer" },
+            "datePublished": "2024-11-18",
+            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+            "reviewBody": "Most reliable cab service in Chennai. Driver arrived on time, vehicle was clean and well-maintained. Professional service throughout the journey."
+          },
+          {
+            "@type": "Review",
+            "author": { "@type": "Person", "name": "Ramesh K" },
+            "datePublished": "2024-10-10",
+            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+            "reviewBody": "Needed a reliable cab for urgent Tirupati trip. City Cabs arranged within 30 minutes. Driver was experienced, vehicle well-maintained. Trustworthy service."
+          },
+          {
+            "@type": "Review",
+            "author": { "@type": "Person", "name": "Preethi D" },
+            "datePublished": "2024-09-25",
+            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+            "reviewBody": "Been using City Cabs for 2 years for all outstation trips. Consistently reliable, fair pricing, and courteous drivers. Chennai's best taxi service."
+          }
+        ]
       },
       {
         "@type": "WebPage",

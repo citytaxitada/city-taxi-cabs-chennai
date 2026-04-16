@@ -197,6 +197,7 @@ const Index = () => {
         "@type": "OfferCatalog",
         "@id": "https://cabschennai.in/#offercatalog",
         "name": "Cab Service Packages",
+        "numberOfItems": 4,
         "itemListElement": [
           {
             "@type": "Offer",

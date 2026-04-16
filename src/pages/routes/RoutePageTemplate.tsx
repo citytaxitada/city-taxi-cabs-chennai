@@ -152,6 +152,7 @@ const RoutePageTemplate = ({
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": `${from} to ${to} Cab Fares`,
+          "numberOfItems": 3,
           "itemListElement": [
             {
               "@type": "Offer",

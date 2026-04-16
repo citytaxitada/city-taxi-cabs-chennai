@@ -58,6 +58,7 @@ const TempoTravellerChennai = () => {
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Tempo Traveller Packages",
+          numberOfItems: 3,
           itemListElement: [
             { "@type": "Offer", itemOffered: { "@type": "Service", name: "12 Seater Tempo Traveller" }, priceSpecification: { "@type": "PriceSpecification", price: "25", priceCurrency: "INR", unitText: "per km" } },
             { "@type": "Offer", itemOffered: { "@type": "Service", name: "17 Seater Tempo Traveller" }, priceSpecification: { "@type": "PriceSpecification", price: "30", priceCurrency: "INR", unitText: "per km" } },
