@@ -650,6 +650,48 @@ export function BulkContentGenerator() {
         </CardContent>
       </Card>
 
+      {/* Server-Side Batch Generation */}
+      <Card className="border-blue-500/30 bg-blue-500/5">
+        <CardContent className="pt-4 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="font-medium text-sm flex items-center gap-2">
+                <Server className="h-4 w-4" />
+                Server-Side Batch Generator
+              </p>
+              <p className="text-xs text-muted-foreground">
+                Runs on server — no browser timeout. Processes 20 locations/batch with 4s delay (Gemini free tier safe). Auto-publishes qualifying pages.
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              {serverBatchOffset > 0 && (
+                <Badge variant="outline" className="text-xs">Resume from #{serverBatchOffset}</Badge>
+              )}
+              <Button 
+                onClick={runServerBatch} 
+                disabled={serverBatchRunning || isGenerating}
+                className="bg-blue-600 hover:bg-blue-700"
+              >
+                {serverBatchRunning ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Server className="h-4 w-4 mr-2" />}
+                {serverBatchRunning ? 'Running...' : serverBatchOffset > 0 ? 'Resume Batch' : 'Run Server Batch'}
+              </Button>
+              {serverBatchOffset > 0 && (
+                <Button variant="ghost" size="sm" onClick={() => setServerBatchOffset(0)}>Reset</Button>
+              )}
+            </div>
+          </div>
+          {serverBatchLog.length > 0 && (
+            <ScrollArea className="h-[150px] border rounded-md p-3 bg-background">
+              <div className="space-y-1 text-xs font-mono">
+                {serverBatchLog.map((line, i) => (
+                  <div key={i}>{line}</div>
+                ))}
+              </div>
+            </ScrollArea>
+          )}
+        </CardContent>
+      </Card>
+
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
