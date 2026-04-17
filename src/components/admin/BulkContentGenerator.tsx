@@ -30,6 +30,9 @@ interface Location {
   has_content?: boolean;
   has_faqs?: boolean;
   has_seo?: boolean;
+  content_word_count?: number;
+  faq_count?: number;
+  content_status?: string;
 }
 
 interface GenerationLog {
@@ -92,6 +95,8 @@ export function BulkContentGenerator() {
   const [serverBatchRunning, setServerBatchRunning] = useState(false);
   const [serverBatchOffset, setServerBatchOffset] = useState(0);
   const [serverBatchLog, setServerBatchLog] = useState<string[]>([]);
+  const [auditingThin, setAuditingThin] = useState(false);
+  const [liveCounters, setLiveCounters] = useState({ generated: 0, errors: 0, skipped: 0 });
   
   const pauseRef = useRef(false);
   const abortRef = useRef(false);
@@ -131,39 +136,40 @@ export function BulkContentGenerator() {
     try {
       setLoading(true);
       await refreshSession();
-      
+
       const { data: locData, error: locError } = await supabase
         .from('tn_locations')
-        .select('id, district, taluk, city_town, slug, location_type, content_word_count')
+        .select('id, district, taluk, city_town, slug, location_type, content_word_count, meta_title, content_status')
         .eq('is_active', true)
         .order('district')
         .order('taluk');
 
       if (locError) throw locError;
 
-      const { data: contentData } = await supabase
-        .from('tn_location_content')
-        .select('location_id');
+      const [contentRes, faqRes] = await Promise.all([
+        supabase.from('tn_location_content').select('location_id'),
+        supabase.from('tn_location_faqs').select('location_id'),
+      ]);
 
-      const { data: faqData } = await supabase
-        .from('tn_location_faqs')
-        .select('location_id');
+      const contentSet = new Set((contentRes.data || []).map(c => c.location_id));
+      const faqCountMap: Record<string, number> = {};
+      (faqRes.data || []).forEach(f => {
+        if (f.location_id) faqCountMap[f.location_id] = (faqCountMap[f.location_id] || 0) + 1;
+      });
 
-      const { data: seoData } = await supabase
-        .from('tn_locations')
-        .select('id, meta_title')
-        .not('meta_title', 'is', null);
-
-      const contentSet = new Set(contentData?.map(c => c.location_id));
-      const faqSet = new Set(faqData?.map(f => f.location_id));
-      const seoSet = new Set(seoData?.map(s => s.id));
-
-      const enrichedLocations = (locData || []).map(loc => ({
-        ...loc,
+      const enrichedLocations: Location[] = (locData || []).map((loc: any) => ({
+        id: loc.id,
+        district: loc.district,
+        taluk: loc.taluk,
+        city_town: loc.city_town,
+        slug: loc.slug,
+        location_type: loc.location_type,
+        content_word_count: loc.content_word_count || 0,
+        faq_count: faqCountMap[loc.id] || 0,
+        content_status: loc.content_status || 'draft',
         has_content: contentSet.has(loc.id),
-        has_faqs: faqSet.has(loc.id),
-        has_seo: seoSet.has(loc.id),
-        word_count: (loc as any).content_word_count || 0,
+        has_faqs: (faqCountMap[loc.id] || 0) > 0,
+        has_seo: !!loc.meta_title,
       }));
 
       setLocations(enrichedLocations);
@@ -177,15 +183,31 @@ export function BulkContentGenerator() {
 
   const districts = [...new Set(locations.map(l => l.district))].sort();
 
+  const isThin = (l: Location) => (l.content_word_count ?? 0) > 0 && (l.content_word_count ?? 0) < 700;
+  const isLowFaq = (l: Location) => (l.faq_count ?? 0) < 5;
+  const isTrulyReady = (l: Location) =>
+    (l.content_word_count ?? 0) >= 700 && (l.faq_count ?? 0) >= 5 && !!l.has_seo && !!l.has_content;
+  const failsQuality = (l: Location) =>
+    (l.content_word_count ?? 0) < 700 || (l.faq_count ?? 0) < 5 || !l.has_seo;
+
   const filteredLocations = locations.filter(loc => {
     const matchesDistrict = districtFilter === 'all' || loc.district === districtFilter;
-    if (statusFilter === 'all') return matchesDistrict;
-    if (statusFilter === 'missing_content') return matchesDistrict && !loc.has_content;
-    if (statusFilter === 'missing_faqs') return matchesDistrict && !loc.has_faqs;
-    if (statusFilter === 'missing_seo') return matchesDistrict && !loc.has_seo;
-    if (statusFilter === 'missing_any') return matchesDistrict && (!loc.has_content || !loc.has_faqs || !loc.has_seo);
-    if (statusFilter === 'complete') return matchesDistrict && loc.has_content && loc.has_faqs && loc.has_seo;
-    return matchesDistrict;
+    if (!matchesDistrict) return false;
+    switch (statusFilter) {
+      case 'all': return true;
+      case 'missing_content': return !loc.has_content;
+      case 'missing_faqs': return !loc.has_faqs;
+      case 'missing_seo': return !loc.has_seo;
+      case 'thin_content': return isThin(loc);
+      case 'low_faqs': return isLowFaq(loc);
+      case 'published_thin': return loc.content_status === 'published' && failsQuality(loc);
+      case 'truly_ready': return isTrulyReady(loc);
+      case 'missing_any':
+        return !loc.has_content || !loc.has_faqs || !loc.has_seo || isThin(loc) || isLowFaq(loc);
+      case 'complete':
+        return loc.has_content && loc.has_faqs && loc.has_seo;
+      default: return true;
+    }
   });
 
   const toggleSelect = (id: string) => {
@@ -278,19 +300,39 @@ export function BulkContentGenerator() {
         throw new Error(data.error);
       }
 
-      setLogs(prev => prev.map(log => 
+      setLogs(prev => prev.map(log =>
         log.locationId === location.id && log.type === type && log.status === 'processing'
           ? { ...log, status: 'success', message: 'Generated & saved' }
           : log
       ));
 
+      // Optimistic local update so the missing list shrinks live
+      const savedWords: number | undefined = data?.savedWordCount ?? data?.wordCount ?? data?.data?.wordCount;
+      setLocations(prev => prev.map(l => {
+        if (l.id !== location.id) return l;
+        const next = { ...l };
+        if (type === 'content') {
+          next.has_content = true;
+          if (typeof savedWords === 'number') next.content_word_count = savedWords;
+        }
+        if (type === 'faqs') {
+          next.has_faqs = true;
+          // assume +5 if unknown — replaced on next refetch
+          next.faq_count = Math.max(next.faq_count ?? 0, 5);
+        }
+        if (type === 'seo') next.has_seo = true;
+        return next;
+      }));
+      setLiveCounters(c => ({ ...c, generated: c.generated + 1 }));
+
       return { success: true, data: data?.data };
     } catch (error: any) {
-      setLogs(prev => prev.map(log => 
+      setLogs(prev => prev.map(log =>
         log.locationId === location.id && log.type === type && log.status === 'processing'
           ? { ...log, status: 'error', message: error.message }
           : log
       ));
+      setLiveCounters(c => ({ ...c, errors: c.errors + 1 }));
 
       if (error.message?.toLowerCase().includes('credit')) {
         abortRef.current = true;
@@ -323,6 +365,7 @@ export function BulkContentGenerator() {
     abortRef.current = false;
     setLogs([]);
     setProgress(0);
+    setLiveCounters({ generated: 0, errors: 0, skipped: 0 });
 
     const selectedLocations = locations.filter(l => selectedIds.has(l.id));
     const totalTasks = selectedLocations.length * generateTypes.size;
@@ -358,6 +401,7 @@ export function BulkContentGenerator() {
               message: 'Already exists',
               timestamp: new Date(),
             }]);
+            setLiveCounters(c => ({ ...c, skipped: c.skipped + 1 }));
             completedTasks++;
             setProgress((completedTasks / totalTasks) * 100);
             continue;
@@ -420,14 +464,18 @@ export function BulkContentGenerator() {
 
   const stats = {
     total: locations.length,
-    withContent: locations.filter(l => l.has_content).length,
-    withFaqs: locations.filter(l => l.has_faqs).length,
-    withSeo: locations.filter(l => l.has_seo).length,
-    complete: locations.filter(l => l.has_content && l.has_faqs && l.has_seo).length,
-    lowWordCount: locations.filter(l => (l as any).word_count > 0 && (l as any).word_count < 700).length,
-    ready: locations.filter(l => l.has_content && l.has_faqs && l.has_seo && (l as any).word_count >= 700).length,
+    published: locations.filter(l => l.content_status === 'published').length,
+    drafts: locations.filter(l => l.content_status !== 'published').length,
+    trulyReady: locations.filter(isTrulyReady).length,
+    thinContent: locations.filter(isThin).length,
+    noFaqs: locations.filter(l => (l.faq_count ?? 0) === 0).length,
+    noContent: locations.filter(l => (l.content_word_count ?? 0) === 0).length,
+    publishedThin: locations.filter(l => l.content_status === 'published' && failsQuality(l)).length,
+    // legacy keys still referenced by buttons
+    ready: locations.filter(isTrulyReady).length,
   };
 
+  const filteredQualifyingCount = filteredLocations.filter(isTrulyReady).length;
 
   const getWordCountBadge = (wc: number) => {
     if (wc >= 700) return <Badge className="bg-green-500/10 text-green-600 text-xs">✓ {wc}w</Badge>;
@@ -437,24 +485,47 @@ export function BulkContentGenerator() {
   };
 
   const getFaqCountBadge = (loc: Location) => {
-    // We don't have exact FAQ count in this view, just has_faqs boolean
-    if (loc.has_faqs) return <Badge className="bg-green-500/10 text-green-600 text-xs">✓ FAQs</Badge>;
-    return <Badge className="bg-red-500/10 text-red-600 text-xs">✗ No FAQs</Badge>;
+    const c = loc.faq_count ?? 0;
+    if (c >= 5) return <Badge className="bg-green-500/10 text-green-600 text-xs">✓ {c} FAQs</Badge>;
+    if (c > 0) return <Badge className="bg-yellow-500/10 text-yellow-600 text-xs">⚠ {c} FAQs</Badge>;
+    return <Badge className="bg-red-500/10 text-red-600 text-xs">✗ 0 FAQs</Badge>;
+  };
+
+  const testServerBatch = async () => {
+    setServerBatchLog([`🔌 Testing connection to batch-generate-content...`]);
+    try {
+      const { data, error } = await supabase.functions.invoke('batch-generate-content', {
+        body: { batchSize: 1, dryRun: true, generateTypes: ['content'] },
+      });
+      if (error) {
+        const ctxBody = (error as any)?.context?.body ? ` | body: ${(error as any).context.body}` : '';
+        setServerBatchLog(prev => [...prev, `❌ ${error.message}${ctxBody}`]);
+        toast.error(`Edge function error: ${error.message}`);
+        return;
+      }
+      setServerBatchLog(prev => [...prev, `✅ Connected. ${data?.message ?? 'OK'}`]);
+      toast.success('Edge function reachable');
+    } catch (e: any) {
+      setServerBatchLog(prev => [...prev, `❌ ${e?.message ?? 'Unknown error'}`]);
+      toast.error(e?.message ?? 'Test failed');
+    }
   };
 
   const runServerBatch = async () => {
     setServerBatchRunning(true);
     setServerBatchLog([]);
+    setLiveCounters({ generated: 0, errors: 0, skipped: 0 });
     let offset = serverBatchOffset;
     let totalProcessed = 0;
     let totalPublished = 0;
     let batchNum = 0;
+    let consecutiveZero = 0;
 
     try {
       while (true) {
         batchNum++;
         setServerBatchLog(prev => [...prev, `⏳ Batch #${batchNum} starting (offset ${offset})...`]);
-        
+
         const { data, error } = await supabase.functions.invoke('batch-generate-content', {
           body: {
             batchSize: 20,
@@ -462,25 +533,46 @@ export function BulkContentGenerator() {
             replaceExisting,
             startFrom: offset,
             districtFilter: districtFilter !== 'all' ? districtFilter : null,
-          }
+          },
         });
 
         if (error) {
-          setServerBatchLog(prev => [...prev, `❌ Batch #${batchNum} error: ${error.message}`]);
+          const ctxBody = (error as any)?.context?.body ? ` | ${(error as any).context.body}` : '';
+          const hint = error.message?.includes('404') ? ' (function may not be deployed)' : '';
+          setServerBatchLog(prev => [...prev, `❌ Batch #${batchNum} error: ${error.message}${ctxBody}${hint}`]);
+          toast.error(`Batch failed: ${error.message}`);
           break;
         }
 
-        totalProcessed += data.processed || 0;
-        totalPublished += data.published || 0;
-        
-        setServerBatchLog(prev => [...prev, 
-          `✅ Batch #${batchNum}: ${data.processed} generated, ${data.skipped} skipped, ${data.errors} errors, ${data.published || 0} published`
+        if (!data) {
+          setServerBatchLog(prev => [...prev, `❌ Batch #${batchNum}: empty response`]);
+          break;
+        }
+
+        const processed = data.processed ?? 0;
+        const skipped = data.skipped ?? 0;
+        const errors = data.errors ?? 0;
+        const published = data.published ?? 0;
+
+        totalProcessed += processed;
+        totalPublished += published;
+        setLiveCounters(c => ({
+          generated: c.generated + processed,
+          errors: c.errors + errors,
+          skipped: c.skipped + skipped,
+        }));
+
+        setServerBatchLog(prev => [...prev,
+          `✅ Batch #${batchNum}: ${processed} generated, ${skipped} skipped, ${errors} errors, ${published} published`,
         ]);
+
+        // Refresh local state every batch so missing list updates live
+        fetchLocationsWithStatus().catch(() => {});
 
         if (data.completed || data.rateLimited) {
           if (data.rateLimited) {
-            setServerBatchLog(prev => [...prev, `⚠️ Rate limited. Resume from offset ${data.nextOffset}. Wait 60s and try again.`]);
-            setServerBatchOffset(data.nextOffset);
+            setServerBatchLog(prev => [...prev, `⚠️ Rate limited. Resume from offset ${data.nextOffset}.`]);
+            setServerBatchOffset(data.nextOffset ?? offset);
           } else {
             setServerBatchLog(prev => [...prev, `🎉 All batches complete! Total: ${totalProcessed} generated, ${totalPublished} published`]);
             setServerBatchOffset(0);
@@ -488,20 +580,61 @@ export function BulkContentGenerator() {
           break;
         }
 
-        offset = data.nextOffset;
-        setServerBatchOffset(offset);
+        // Detect all-skipped infinite loop guard
+        if (processed === 0 && errors === 0) {
+          consecutiveZero++;
+          if (consecutiveZero >= 3) {
+            setServerBatchLog(prev => [...prev, `⚠️ 3 consecutive empty batches — stopping. Resume offset ${data.nextOffset}.`]);
+            setServerBatchOffset(data.nextOffset ?? offset);
+            break;
+          }
+        } else {
+          consecutiveZero = 0;
+        }
 
-        // Small delay between batches
+        offset = data.nextOffset ?? (offset + 20);
+        setServerBatchOffset(offset);
         await new Promise(r => setTimeout(r, 2000));
       }
 
       await fetchLocationsWithStatus();
       toast.success(`Server batch done: ${totalProcessed} generated, ${totalPublished} auto-published`);
     } catch (err: any) {
-      toast.error(err.message || 'Server batch failed');
-      setServerBatchLog(prev => [...prev, `❌ Fatal error: ${err.message}`]);
+      toast.error(err?.message || 'Server batch failed');
+      setServerBatchLog(prev => [...prev, `❌ Fatal: ${err?.message ?? err}`]);
     } finally {
       setServerBatchRunning(false);
+    }
+  };
+
+  const auditAndDemoteThin = async () => {
+    if (!confirm(`Demote ${stats.publishedThin} published-but-thin pages back to draft so they can be regenerated?`)) return;
+    setAuditingThin(true);
+    try {
+      const thinPublishedIds = locations
+        .filter(l => l.content_status === 'published' && failsQuality(l))
+        .map(l => l.id);
+
+      if (thinPublishedIds.length === 0) {
+        toast.info('Nothing to demote');
+        return;
+      }
+
+      for (let i = 0; i < thinPublishedIds.length; i += 100) {
+        const chunk = thinPublishedIds.slice(i, i + 100);
+        const { error } = await supabase
+          .from('tn_locations')
+          .update({ content_status: 'draft' })
+          .in('id', chunk);
+        if (error) throw error;
+      }
+
+      toast.success(`Demoted ${thinPublishedIds.length} thin pages to draft`);
+      await fetchLocationsWithStatus();
+    } catch (e: any) {
+      toast.error(e?.message ?? 'Audit failed');
+    } finally {
+      setAuditingThin(false);
     }
   };
 
@@ -512,54 +645,50 @@ export function BulkContentGenerator() {
       let slugsForIndexNow: string[];
 
       if (publishAll) {
-        // Query DB directly for ALL qualifying drafts across entire dataset
+        // DB-wide: ALL truly-qualifying locations not yet published (drafts only)
         const { data: allReady, error: queryError } = await supabase
           .from('tn_locations')
-          .select('id, slug')
+          .select('id, slug, content_status')
           .eq('is_active', true)
-          .eq('content_status', 'draft')
+          .neq('content_status', 'published')
           .gte('content_word_count', 700)
           .not('meta_title', 'is', null);
-
         if (queryError) throw queryError;
-        if (!allReady || allReady.length === 0) {
-          toast.error('No draft locations meet all criteria (700+ words + SEO). Generate content first.');
+
+        const candidateIds = (allReady || []).map(l => l.id);
+        if (candidateIds.length === 0) {
+          toast.error('No unpublished locations meet 700+ words + SEO. Run "Audit & Demote Thin" first if 0 truly-qualifying.');
           setPublishingBatch(false);
           return;
         }
 
-        // Further filter: must have 5+ FAQs
-        const { data: faqCounts, error: faqErr } = await supabase
+        const { data: faqCounts } = await supabase
           .from('tn_location_faqs')
-          .select('location_id');
-        if (faqErr) throw faqErr;
+          .select('location_id')
+          .in('location_id', candidateIds);
 
         const faqCountMap: Record<string, number> = {};
         (faqCounts || []).forEach(f => {
-          faqCountMap[f.location_id!] = (faqCountMap[f.location_id!] || 0) + 1;
+          if (f.location_id) faqCountMap[f.location_id] = (faqCountMap[f.location_id] || 0) + 1;
         });
 
-        const qualifying = allReady.filter(l => (faqCountMap[l.id] || 0) >= 5);
+        const qualifying = (allReady || []).filter(l => (faqCountMap[l.id] || 0) >= 5);
         if (qualifying.length === 0) {
-          toast.error('No draft locations have 700+ words AND 5+ FAQs. Generate FAQs first.');
+          toast.error('No locations have 700+ words AND 5+ FAQs. Generate FAQs first.');
           setPublishingBatch(false);
           return;
         }
-
         validatedIds = qualifying.map(l => l.id);
         slugsForIndexNow = qualifying.map(l => l.slug);
       } else {
-        // Original behavior: only from loaded/filtered list
-        validatedIds = locations
-          .filter(l => l.has_content && l.has_faqs && l.has_seo && (l as any).word_count >= 700)
-          .map(l => l.id);
-        slugsForIndexNow = locations
-          .filter(l => validatedIds.includes(l.id))
-          .map(l => l.slug);
+        // Filtered: use real word & FAQ counts from local enriched state
+        const qualifying = filteredLocations.filter(isTrulyReady).filter(l => l.content_status !== 'published');
+        validatedIds = qualifying.map(l => l.id);
+        slugsForIndexNow = qualifying.map(l => l.slug);
       }
 
       if (validatedIds.length === 0) {
-        toast.error('No locations meet all validation criteria (content + FAQs + SEO + 700+ words)');
+        toast.error('No locations qualify (700+ words + 5+ FAQs + SEO + not already published)');
         setPublishingBatch(false);
         return;
       }
@@ -602,49 +731,84 @@ export function BulkContentGenerator() {
 
   return (
     <div className="space-y-6">
-      {/* Stats Cards + Validation Dashboard */}
+      {/* Stats Cards — accurate, DB-aligned */}
       <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
         <Card><CardContent className="pt-4 text-center">
           <div className="text-2xl font-bold">{stats.total}</div>
           <div className="text-xs text-muted-foreground">Total</div>
         </CardContent></Card>
         <Card><CardContent className="pt-4 text-center">
-          <div className="text-2xl font-bold text-blue-500">{stats.withContent}</div>
-          <div className="text-xs text-muted-foreground">Content</div>
+          <div className="text-2xl font-bold text-green-600">{stats.trulyReady}</div>
+          <div className="text-xs text-muted-foreground">Truly Ready</div>
         </CardContent></Card>
         <Card><CardContent className="pt-4 text-center">
-          <div className="text-2xl font-bold text-purple-500">{stats.withFaqs}</div>
-          <div className="text-xs text-muted-foreground">FAQs</div>
+          <div className="text-2xl font-bold text-blue-500">{stats.published}</div>
+          <div className="text-xs text-muted-foreground">Published</div>
         </CardContent></Card>
         <Card><CardContent className="pt-4 text-center">
-          <div className="text-2xl font-bold text-orange-500">{stats.withSeo}</div>
-          <div className="text-xs text-muted-foreground">SEO</div>
+          <div className="text-2xl font-bold text-amber-500">{stats.thinContent}</div>
+          <div className="text-xs text-muted-foreground">Thin (&lt;700w)</div>
         </CardContent></Card>
         <Card><CardContent className="pt-4 text-center">
-          <div className="text-2xl font-bold text-green-500">{stats.ready}</div>
-          <div className="text-xs text-muted-foreground">Ready (700w+)</div>
+          <div className="text-2xl font-bold text-red-500">{stats.noFaqs}</div>
+          <div className="text-xs text-muted-foreground">No FAQs</div>
         </CardContent></Card>
         <Card><CardContent className="pt-4 text-center">
-          <div className="text-2xl font-bold text-amber-500">{stats.lowWordCount}</div>
-          <div className="text-xs text-muted-foreground">Low Words</div>
+          <div className="text-2xl font-bold text-orange-500">{stats.publishedThin}</div>
+          <div className="text-xs text-muted-foreground">Pub-but-Thin</div>
         </CardContent></Card>
       </div>
+
+      {/* Live counters during generation */}
+      {(isGenerating || serverBatchRunning) && (
+        <Card className="border-primary/30 bg-primary/5">
+          <CardContent className="pt-4 flex flex-wrap gap-6 text-sm">
+            <span>✅ Generated: <strong>{liveCounters.generated}</strong></span>
+            <span>❌ Errors: <strong>{liveCounters.errors}</strong></span>
+            <span>⏭ Skipped: <strong>{liveCounters.skipped}</strong></span>
+            <span>🎯 Truly Ready Now: <strong>{stats.trulyReady}</strong></span>
+            <span>📦 Published: <strong>{stats.published}</strong></span>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Publish Validated Buttons */}
       <Card className="border-green-500/30 bg-green-500/5">
         <CardContent className="pt-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="font-medium text-sm">{stats.ready} filtered locations ready to publish</p>
-            <p className="text-xs text-muted-foreground">All have 700+ words, FAQs, and SEO metadata</p>
+            <p className="font-medium text-sm">
+              {stats.trulyReady} truly qualifying · {stats.publishedThin} published-but-thin · {stats.drafts} drafts
+            </p>
+            <p className="text-xs text-muted-foreground">Quality = 700+ words + 5+ FAQs + meta_title</p>
           </div>
-          <div className="flex gap-2">
-            <Button onClick={() => publishValidatedLocations(false)} disabled={publishingBatch || stats.ready === 0} className="bg-green-600 hover:bg-green-700">
+          <div className="flex flex-wrap gap-2">
+            <Button
+              onClick={() => publishValidatedLocations(false)}
+              disabled={publishingBatch || filteredQualifyingCount === 0}
+              className="bg-green-600 hover:bg-green-700"
+              title={filteredQualifyingCount === 0 ? '0 locations in current filter pass quality' : ''}
+            >
               {publishingBatch ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Upload className="h-4 w-4 mr-2" />}
-              Publish Filtered ({stats.ready})
+              Publish Filtered ({filteredQualifyingCount})
             </Button>
-            <Button onClick={() => publishValidatedLocations(true)} disabled={publishingBatch} variant="outline" className="border-green-600 text-green-600 hover:bg-green-50">
+            <Button
+              onClick={() => publishValidatedLocations(true)}
+              disabled={publishingBatch || stats.trulyReady === 0}
+              variant="outline"
+              className="border-green-600 text-green-600 hover:bg-green-50"
+            >
               <Upload className="h-4 w-4 mr-2" />
-              Publish ALL Ready (DB-wide)
+              Publish ALL Ready ({stats.trulyReady})
+            </Button>
+            <Button
+              onClick={auditAndDemoteThin}
+              disabled={auditingThin || stats.publishedThin === 0}
+              variant="outline"
+              className="border-amber-600 text-amber-700 hover:bg-amber-50"
+              title="Demote published pages that fail quality back to draft so they can be regenerated"
+            >
+              {auditingThin ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <AlertCircle className="h-4 w-4 mr-2" />}
+              Audit & Demote Thin ({stats.publishedThin})
             </Button>
           </div>
         </CardContent>
@@ -719,11 +883,15 @@ export function BulkContentGenerator() {
               <SelectTrigger className="w-[200px]"><SelectValue placeholder="Filter by status" /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Locations</SelectItem>
-                <SelectItem value="missing_any">Missing Any Content</SelectItem>
+                <SelectItem value="missing_any">Missing or Failing Quality</SelectItem>
                 <SelectItem value="missing_content">Missing Content</SelectItem>
                 <SelectItem value="missing_faqs">Missing FAQs</SelectItem>
                 <SelectItem value="missing_seo">Missing SEO</SelectItem>
-                <SelectItem value="complete">Complete</SelectItem>
+                <SelectItem value="thin_content">Thin Content (&lt;700w)</SelectItem>
+                <SelectItem value="low_faqs">Low FAQs (&lt;5)</SelectItem>
+                <SelectItem value="published_thin">Published-but-Thin</SelectItem>
+                <SelectItem value="truly_ready">Truly Ready</SelectItem>
+                <SelectItem value="complete">Complete (any quality)</SelectItem>
               </SelectContent>
             </Select>
 
@@ -819,7 +987,7 @@ export function BulkContentGenerator() {
                     </div>
                   </div>
                   <div className="flex gap-1">
-                    {getWordCountBadge((loc as any).word_count || 0)}
+                    {getWordCountBadge(loc.content_word_count ?? 0)}
                     {getFaqCountBadge(loc)}
                     <Badge variant={loc.has_seo ? 'default' : 'outline'} className="text-xs">SEO</Badge>
                   </div>

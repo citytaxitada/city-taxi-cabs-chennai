@@ -9,16 +9,20 @@ const corsHeaders = {
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 
+const log = (...args: any[]) => console.log('[batch-generate-content]', ...args);
+
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
-    // Verify JWT - only admins can trigger batch generation
+    log('Function invoked', { method: req.method });
+
     const authHeader = req.headers.get('Authorization');
     if (!authHeader) {
-      return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+      log('Missing Authorization header');
+      return new Response(JSON.stringify({ success: false, error: 'Unauthorized' }), {
         status: 401,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
@@ -26,44 +30,74 @@ serve(async (req) => {
 
     const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
+    const body = await req.json().catch(() => ({}));
     const {
-      batchSize = 50,
+      batchSize = 20,
       generateTypes = ['content', 'faqs', 'seo'],
       replaceExisting = false,
       startFrom = 0,
       districtFilter = null,
-    } = await req.json();
+      dryRun = false,
+      onlyMissing = true, // when true, prefer locations that are thin/missing
+    } = body;
 
-    // Fetch locations that need content
+    log('Params', { batchSize, generateTypes, replaceExisting, startFrom, districtFilter, dryRun, onlyMissing });
+
+    // Build query — prefer locations needing work (thin or missing meta) when onlyMissing
     let query = supabase
       .from('tn_locations')
       .select('id, district, taluk, city_town, slug, location_type, content_word_count, meta_title, content_status')
       .eq('is_active', true)
+      .order('content_word_count', { ascending: true, nullsFirst: true })
       .order('district')
       .order('taluk')
       .range(startFrom, startFrom + batchSize - 1);
 
-    if (districtFilter) {
-      query = query.eq('district', districtFilter);
-    }
+    if (districtFilter) query = query.eq('district', districtFilter);
 
     const { data: locations, error: locError } = await query;
-    if (locError) throw locError;
+    if (locError) {
+      log('DB error', locError);
+      throw locError;
+    }
+
+    log(`Fetched ${locations?.length ?? 0} locations`);
+
     if (!locations || locations.length === 0) {
       return new Response(JSON.stringify({
         success: true,
         message: 'No more locations to process',
         processed: 0,
+        errors: 0,
+        skipped: 0,
+        published: 0,
         nextOffset: startFrom,
         completed: true,
-      }), {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+        results: [],
+      }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
     }
 
-    // Check which locations already have content/faqs
-    const locationIds = locations.map(l => l.id);
+    if (dryRun) {
+      log('Dry run — returning preview only');
+      return new Response(JSON.stringify({
+        success: true,
+        dryRun: true,
+        message: `Would process ${locations.length} locations × ${generateTypes.length} types`,
+        previewLocations: locations.map(l => ({
+          name: l.city_town || l.taluk || l.district,
+          words: l.content_word_count || 0,
+          status: l.content_status,
+        })),
+        processed: 0,
+        errors: 0,
+        skipped: 0,
+        published: 0,
+        nextOffset: startFrom + locations.length,
+        completed: locations.length < batchSize,
+      }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+    }
 
+    const locationIds = locations.map(l => l.id);
     const [contentRes, faqRes] = await Promise.all([
       supabase.from('tn_location_content').select('location_id').in('location_id', locationIds),
       supabase.from('tn_location_faqs').select('location_id').in('location_id', locationIds),
@@ -81,9 +115,8 @@ serve(async (req) => {
       const locationName = location.city_town || location.taluk || location.district;
 
       for (const type of generateTypes) {
-        // Skip if already exists and not replacing
         if (!replaceExisting) {
-          if (type === 'content' && hasContent.has(location.id)) {
+          if (type === 'content' && hasContent.has(location.id) && (location.content_word_count ?? 0) >= 700) {
             results.push({ locationId: location.id, name: locationName, type, status: 'skipped' });
             skippedCount++;
             continue;
@@ -100,8 +133,8 @@ serve(async (req) => {
           }
         }
 
-        // Call the existing generate-location-content function internally
         try {
+          log(`→ ${locationName} / ${type}`);
           const genResponse = await fetch(`${SUPABASE_URL}/functions/v1/generate-location-content`, {
             method: 'POST',
             headers: {
@@ -119,40 +152,40 @@ serve(async (req) => {
             }),
           });
 
-          const genData = await genResponse.json();
+          const genData = await genResponse.json().catch(() => ({ success: false, error: 'invalid JSON response' }));
 
           if (genData.success) {
             results.push({ locationId: location.id, name: locationName, type, status: 'success' });
             successCount++;
+            log(`✓ ${locationName} / ${type}`);
           } else {
             results.push({ locationId: location.id, name: locationName, type, status: 'error', error: genData.error });
             errorCount++;
+            log(`✗ ${locationName} / ${type}: ${genData.error}`);
 
-            // If rate limited or quota exhausted, stop processing
             if (genData.errorType === 'quota_exhausted' || genData.errorType === 'rate_limit') {
-              console.log(`Rate limited/quota exhausted at ${locationName} - stopping batch`);
+              log('Rate limit / quota — stopping');
               return new Response(JSON.stringify({
                 success: true,
-                message: `Batch stopped due to ${genData.errorType}. Resume from offset ${startFrom + locations.indexOf(location)}.`,
+                message: `Stopped: ${genData.errorType}. Resume from offset ${startFrom + locations.indexOf(location)}.`,
                 processed: successCount,
                 errors: errorCount,
                 skipped: skippedCount,
+                published: 0,
                 nextOffset: startFrom + locations.indexOf(location),
                 completed: false,
                 rateLimited: true,
-                results: results.slice(-20), // Last 20 results
-              }), {
-                headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-              });
+                results: results.slice(-20),
+              }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
             }
           }
         } catch (err) {
           const errMsg = err instanceof Error ? err.message : 'Unknown error';
           results.push({ locationId: location.id, name: locationName, type, status: 'error', error: errMsg });
           errorCount++;
+          log(`✗ ${locationName} / ${type}: ${errMsg}`);
         }
 
-        // Rate limiting delay: 4 seconds between calls (15 RPM for Gemini free)
         await new Promise(resolve => setTimeout(resolve, 4000));
       }
     }
@@ -160,17 +193,14 @@ serve(async (req) => {
     // Auto-publish qualifying locations
     let publishedCount = 0;
     if (successCount > 0) {
-      // Re-fetch to check which are now ready
       const { data: readyLocations } = await supabase
         .from('tn_locations')
         .select('id, slug, content_word_count, meta_title, content_status')
         .in('id', locationIds)
-        .eq('content_status', 'draft')
         .gte('content_word_count', 700)
         .not('meta_title', 'is', null);
 
       if (readyLocations && readyLocations.length > 0) {
-        // Check FAQ counts
         const { data: faqCounts } = await supabase
           .from('tn_location_faqs')
           .select('location_id')
@@ -181,7 +211,7 @@ serve(async (req) => {
           faqCountMap[f.location_id!] = (faqCountMap[f.location_id!] || 0) + 1;
         });
 
-        const toPublish = readyLocations.filter(l => (faqCountMap[l.id] || 0) >= 5);
+        const toPublish = readyLocations.filter(l => (faqCountMap[l.id] || 0) >= 5 && l.content_status !== 'published');
 
         if (toPublish.length > 0) {
           const { error: pubError } = await supabase
@@ -191,8 +221,6 @@ serve(async (req) => {
 
           if (!pubError) {
             publishedCount = toPublish.length;
-
-            // Submit to IndexNow
             const urls = toPublish.map(l => `https://cabschennai.in/tamil-nadu/${l.slug}`);
             try {
               await fetch(`${SUPABASE_URL}/functions/v1/submit-indexnow`, {
@@ -204,7 +232,7 @@ serve(async (req) => {
                 body: JSON.stringify({ urls }),
               });
             } catch {
-              console.log('IndexNow submission failed, continuing...');
+              log('IndexNow submission failed, continuing...');
             }
           }
         }
@@ -212,7 +240,11 @@ serve(async (req) => {
     }
 
     const nextOffset = startFrom + locations.length;
+    // Detect "all-skipped" infinite loop: if everything was skipped AND batch was full,
+    // still advance offset (we already do via locations.length) and mark completed only if short batch.
     const isCompleted = locations.length < batchSize;
+
+    log(`Batch done: ${successCount} ok, ${errorCount} err, ${skippedCount} skip, ${publishedCount} pub, next=${nextOffset}, completed=${isCompleted}`);
 
     return new Response(JSON.stringify({
       success: true,
@@ -225,15 +257,19 @@ serve(async (req) => {
       completed: isCompleted,
       batchSize: locations.length,
       results: results.slice(-30),
-    }), {
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
 
   } catch (error) {
-    console.error('Batch generation error:', error);
+    log('FATAL', error);
     return new Response(JSON.stringify({
       success: false,
       error: error instanceof Error ? error.message : 'Unknown error',
+      processed: 0,
+      errors: 1,
+      skipped: 0,
+      published: 0,
+      nextOffset: 0,
+      completed: false,
     }), {
       status: 500,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
