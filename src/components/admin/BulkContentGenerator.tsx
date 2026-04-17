@@ -883,11 +883,15 @@ export function BulkContentGenerator() {
               <SelectTrigger className="w-[200px]"><SelectValue placeholder="Filter by status" /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Locations</SelectItem>
-                <SelectItem value="missing_any">Missing Any Content</SelectItem>
+                <SelectItem value="missing_any">Missing or Failing Quality</SelectItem>
                 <SelectItem value="missing_content">Missing Content</SelectItem>
                 <SelectItem value="missing_faqs">Missing FAQs</SelectItem>
                 <SelectItem value="missing_seo">Missing SEO</SelectItem>
-                <SelectItem value="complete">Complete</SelectItem>
+                <SelectItem value="thin_content">Thin Content (&lt;700w)</SelectItem>
+                <SelectItem value="low_faqs">Low FAQs (&lt;5)</SelectItem>
+                <SelectItem value="published_thin">Published-but-Thin</SelectItem>
+                <SelectItem value="truly_ready">Truly Ready</SelectItem>
+                <SelectItem value="complete">Complete (any quality)</SelectItem>
               </SelectContent>
             </Select>
 
@@ -983,7 +987,7 @@ export function BulkContentGenerator() {
                     </div>
                   </div>
                   <div className="flex gap-1">
-                    {getWordCountBadge((loc as any).word_count || 0)}
+                    {getWordCountBadge(loc.content_word_count ?? 0)}
                     {getFaqCountBadge(loc)}
                     <Badge variant={loc.has_seo ? 'default' : 'outline'} className="text-xs">SEO</Badge>
                   </div>
