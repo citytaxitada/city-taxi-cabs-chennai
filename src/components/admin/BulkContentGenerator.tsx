@@ -831,6 +831,16 @@ export function BulkContentGenerator() {
               {serverBatchOffset > 0 && (
                 <Badge variant="outline" className="text-xs">Resume from #{serverBatchOffset}</Badge>
               )}
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={testServerBatch}
+                disabled={serverBatchRunning}
+                title="Ping the edge function to verify it's deployed and reachable"
+              >
+                <Zap className="h-4 w-4 mr-1" />
+                Test Connection
+              </Button>
               <Button 
                 onClick={runServerBatch} 
                 disabled={serverBatchRunning || isGenerating}
