@@ -491,19 +491,41 @@ export function BulkContentGenerator() {
     return <Badge className="bg-red-500/10 text-red-600 text-xs">✗ 0 FAQs</Badge>;
   };
 
+  const testServerBatch = async () => {
+    setServerBatchLog([`🔌 Testing connection to batch-generate-content...`]);
+    try {
+      const { data, error } = await supabase.functions.invoke('batch-generate-content', {
+        body: { batchSize: 1, dryRun: true, generateTypes: ['content'] },
+      });
+      if (error) {
+        const ctxBody = (error as any)?.context?.body ? ` | body: ${(error as any).context.body}` : '';
+        setServerBatchLog(prev => [...prev, `❌ ${error.message}${ctxBody}`]);
+        toast.error(`Edge function error: ${error.message}`);
+        return;
+      }
+      setServerBatchLog(prev => [...prev, `✅ Connected. ${data?.message ?? 'OK'}`]);
+      toast.success('Edge function reachable');
+    } catch (e: any) {
+      setServerBatchLog(prev => [...prev, `❌ ${e?.message ?? 'Unknown error'}`]);
+      toast.error(e?.message ?? 'Test failed');
+    }
+  };
+
   const runServerBatch = async () => {
     setServerBatchRunning(true);
     setServerBatchLog([]);
+    setLiveCounters({ generated: 0, errors: 0, skipped: 0 });
     let offset = serverBatchOffset;
     let totalProcessed = 0;
     let totalPublished = 0;
     let batchNum = 0;
+    let consecutiveZero = 0;
 
     try {
       while (true) {
         batchNum++;
         setServerBatchLog(prev => [...prev, `⏳ Batch #${batchNum} starting (offset ${offset})...`]);
-        
+
         const { data, error } = await supabase.functions.invoke('batch-generate-content', {
           body: {
             batchSize: 20,
@@ -511,25 +533,46 @@ export function BulkContentGenerator() {
             replaceExisting,
             startFrom: offset,
             districtFilter: districtFilter !== 'all' ? districtFilter : null,
-          }
+          },
         });
 
         if (error) {
-          setServerBatchLog(prev => [...prev, `❌ Batch #${batchNum} error: ${error.message}`]);
+          const ctxBody = (error as any)?.context?.body ? ` | ${(error as any).context.body}` : '';
+          const hint = error.message?.includes('404') ? ' (function may not be deployed)' : '';
+          setServerBatchLog(prev => [...prev, `❌ Batch #${batchNum} error: ${error.message}${ctxBody}${hint}`]);
+          toast.error(`Batch failed: ${error.message}`);
           break;
         }
 
-        totalProcessed += data.processed || 0;
-        totalPublished += data.published || 0;
-        
-        setServerBatchLog(prev => [...prev, 
-          `✅ Batch #${batchNum}: ${data.processed} generated, ${data.skipped} skipped, ${data.errors} errors, ${data.published || 0} published`
+        if (!data) {
+          setServerBatchLog(prev => [...prev, `❌ Batch #${batchNum}: empty response`]);
+          break;
+        }
+
+        const processed = data.processed ?? 0;
+        const skipped = data.skipped ?? 0;
+        const errors = data.errors ?? 0;
+        const published = data.published ?? 0;
+
+        totalProcessed += processed;
+        totalPublished += published;
+        setLiveCounters(c => ({
+          generated: c.generated + processed,
+          errors: c.errors + errors,
+          skipped: c.skipped + skipped,
+        }));
+
+        setServerBatchLog(prev => [...prev,
+          `✅ Batch #${batchNum}: ${processed} generated, ${skipped} skipped, ${errors} errors, ${published} published`,
         ]);
+
+        // Refresh local state every batch so missing list updates live
+        fetchLocationsWithStatus().catch(() => {});
 
         if (data.completed || data.rateLimited) {
           if (data.rateLimited) {
-            setServerBatchLog(prev => [...prev, `⚠️ Rate limited. Resume from offset ${data.nextOffset}. Wait 60s and try again.`]);
-            setServerBatchOffset(data.nextOffset);
+            setServerBatchLog(prev => [...prev, `⚠️ Rate limited. Resume from offset ${data.nextOffset}.`]);
+            setServerBatchOffset(data.nextOffset ?? offset);
           } else {
             setServerBatchLog(prev => [...prev, `🎉 All batches complete! Total: ${totalProcessed} generated, ${totalPublished} published`]);
             setServerBatchOffset(0);
@@ -537,20 +580,61 @@ export function BulkContentGenerator() {
           break;
         }
 
-        offset = data.nextOffset;
-        setServerBatchOffset(offset);
+        // Detect all-skipped infinite loop guard
+        if (processed === 0 && errors === 0) {
+          consecutiveZero++;
+          if (consecutiveZero >= 3) {
+            setServerBatchLog(prev => [...prev, `⚠️ 3 consecutive empty batches — stopping. Resume offset ${data.nextOffset}.`]);
+            setServerBatchOffset(data.nextOffset ?? offset);
+            break;
+          }
+        } else {
+          consecutiveZero = 0;
+        }
 
-        // Small delay between batches
+        offset = data.nextOffset ?? (offset + 20);
+        setServerBatchOffset(offset);
         await new Promise(r => setTimeout(r, 2000));
       }
 
       await fetchLocationsWithStatus();
       toast.success(`Server batch done: ${totalProcessed} generated, ${totalPublished} auto-published`);
     } catch (err: any) {
-      toast.error(err.message || 'Server batch failed');
-      setServerBatchLog(prev => [...prev, `❌ Fatal error: ${err.message}`]);
+      toast.error(err?.message || 'Server batch failed');
+      setServerBatchLog(prev => [...prev, `❌ Fatal: ${err?.message ?? err}`]);
     } finally {
       setServerBatchRunning(false);
+    }
+  };
+
+  const auditAndDemoteThin = async () => {
+    if (!confirm(`Demote ${stats.publishedThin} published-but-thin pages back to draft so they can be regenerated?`)) return;
+    setAuditingThin(true);
+    try {
+      const thinPublishedIds = locations
+        .filter(l => l.content_status === 'published' && failsQuality(l))
+        .map(l => l.id);
+
+      if (thinPublishedIds.length === 0) {
+        toast.info('Nothing to demote');
+        return;
+      }
+
+      for (let i = 0; i < thinPublishedIds.length; i += 100) {
+        const chunk = thinPublishedIds.slice(i, i + 100);
+        const { error } = await supabase
+          .from('tn_locations')
+          .update({ content_status: 'draft' })
+          .in('id', chunk);
+        if (error) throw error;
+      }
+
+      toast.success(`Demoted ${thinPublishedIds.length} thin pages to draft`);
+      await fetchLocationsWithStatus();
+    } catch (e: any) {
+      toast.error(e?.message ?? 'Audit failed');
+    } finally {
+      setAuditingThin(false);
     }
   };
 
