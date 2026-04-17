@@ -365,6 +365,7 @@ export function BulkContentGenerator() {
     abortRef.current = false;
     setLogs([]);
     setProgress(0);
+    setLiveCounters({ generated: 0, errors: 0, skipped: 0 });
 
     const selectedLocations = locations.filter(l => selectedIds.has(l.id));
     const totalTasks = selectedLocations.length * generateTypes.size;
