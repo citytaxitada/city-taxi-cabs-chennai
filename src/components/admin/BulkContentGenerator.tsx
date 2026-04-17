@@ -300,11 +300,30 @@ export function BulkContentGenerator() {
         throw new Error(data.error);
       }
 
-      setLogs(prev => prev.map(log => 
+      setLogs(prev => prev.map(log =>
         log.locationId === location.id && log.type === type && log.status === 'processing'
           ? { ...log, status: 'success', message: 'Generated & saved' }
           : log
       ));
+
+      // Optimistic local update so the missing list shrinks live
+      const savedWords: number | undefined = data?.savedWordCount ?? data?.wordCount ?? data?.data?.wordCount;
+      setLocations(prev => prev.map(l => {
+        if (l.id !== location.id) return l;
+        const next = { ...l };
+        if (type === 'content') {
+          next.has_content = true;
+          if (typeof savedWords === 'number') next.content_word_count = savedWords;
+        }
+        if (type === 'faqs') {
+          next.has_faqs = true;
+          // assume +5 if unknown — replaced on next refetch
+          next.faq_count = Math.max(next.faq_count ?? 0, 5);
+        }
+        if (type === 'seo') next.has_seo = true;
+        return next;
+      }));
+      setLiveCounters(c => ({ ...c, generated: c.generated + 1 }));
 
       return { success: true, data: data?.data };
     } catch (error: any) {
