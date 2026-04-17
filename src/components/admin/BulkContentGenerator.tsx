@@ -136,39 +136,40 @@ export function BulkContentGenerator() {
     try {
       setLoading(true);
       await refreshSession();
-      
+
       const { data: locData, error: locError } = await supabase
         .from('tn_locations')
-        .select('id, district, taluk, city_town, slug, location_type, content_word_count')
+        .select('id, district, taluk, city_town, slug, location_type, content_word_count, meta_title, content_status')
         .eq('is_active', true)
         .order('district')
         .order('taluk');
 
       if (locError) throw locError;
 
-      const { data: contentData } = await supabase
-        .from('tn_location_content')
-        .select('location_id');
+      const [contentRes, faqRes] = await Promise.all([
+        supabase.from('tn_location_content').select('location_id'),
+        supabase.from('tn_location_faqs').select('location_id'),
+      ]);
 
-      const { data: faqData } = await supabase
-        .from('tn_location_faqs')
-        .select('location_id');
+      const contentSet = new Set((contentRes.data || []).map(c => c.location_id));
+      const faqCountMap: Record<string, number> = {};
+      (faqRes.data || []).forEach(f => {
+        if (f.location_id) faqCountMap[f.location_id] = (faqCountMap[f.location_id] || 0) + 1;
+      });
 
-      const { data: seoData } = await supabase
-        .from('tn_locations')
-        .select('id, meta_title')
-        .not('meta_title', 'is', null);
-
-      const contentSet = new Set(contentData?.map(c => c.location_id));
-      const faqSet = new Set(faqData?.map(f => f.location_id));
-      const seoSet = new Set(seoData?.map(s => s.id));
-
-      const enrichedLocations = (locData || []).map(loc => ({
-        ...loc,
+      const enrichedLocations: Location[] = (locData || []).map((loc: any) => ({
+        id: loc.id,
+        district: loc.district,
+        taluk: loc.taluk,
+        city_town: loc.city_town,
+        slug: loc.slug,
+        location_type: loc.location_type,
+        content_word_count: loc.content_word_count || 0,
+        faq_count: faqCountMap[loc.id] || 0,
+        content_status: loc.content_status || 'draft',
         has_content: contentSet.has(loc.id),
-        has_faqs: faqSet.has(loc.id),
-        has_seo: seoSet.has(loc.id),
-        word_count: (loc as any).content_word_count || 0,
+        has_faqs: (faqCountMap[loc.id] || 0) > 0,
+        has_seo: !!loc.meta_title,
       }));
 
       setLocations(enrichedLocations);
