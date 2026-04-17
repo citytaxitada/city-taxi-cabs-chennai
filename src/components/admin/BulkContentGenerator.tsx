@@ -651,49 +651,84 @@ export function BulkContentGenerator() {
 
   return (
     <div className="space-y-6">
-      {/* Stats Cards + Validation Dashboard */}
+      {/* Stats Cards — accurate, DB-aligned */}
       <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
         <Card><CardContent className="pt-4 text-center">
           <div className="text-2xl font-bold">{stats.total}</div>
           <div className="text-xs text-muted-foreground">Total</div>
         </CardContent></Card>
         <Card><CardContent className="pt-4 text-center">
-          <div className="text-2xl font-bold text-blue-500">{stats.withContent}</div>
-          <div className="text-xs text-muted-foreground">Content</div>
+          <div className="text-2xl font-bold text-green-600">{stats.trulyReady}</div>
+          <div className="text-xs text-muted-foreground">Truly Ready</div>
         </CardContent></Card>
         <Card><CardContent className="pt-4 text-center">
-          <div className="text-2xl font-bold text-purple-500">{stats.withFaqs}</div>
-          <div className="text-xs text-muted-foreground">FAQs</div>
+          <div className="text-2xl font-bold text-blue-500">{stats.published}</div>
+          <div className="text-xs text-muted-foreground">Published</div>
         </CardContent></Card>
         <Card><CardContent className="pt-4 text-center">
-          <div className="text-2xl font-bold text-orange-500">{stats.withSeo}</div>
-          <div className="text-xs text-muted-foreground">SEO</div>
+          <div className="text-2xl font-bold text-amber-500">{stats.thinContent}</div>
+          <div className="text-xs text-muted-foreground">Thin (&lt;700w)</div>
         </CardContent></Card>
         <Card><CardContent className="pt-4 text-center">
-          <div className="text-2xl font-bold text-green-500">{stats.ready}</div>
-          <div className="text-xs text-muted-foreground">Ready (700w+)</div>
+          <div className="text-2xl font-bold text-red-500">{stats.noFaqs}</div>
+          <div className="text-xs text-muted-foreground">No FAQs</div>
         </CardContent></Card>
         <Card><CardContent className="pt-4 text-center">
-          <div className="text-2xl font-bold text-amber-500">{stats.lowWordCount}</div>
-          <div className="text-xs text-muted-foreground">Low Words</div>
+          <div className="text-2xl font-bold text-orange-500">{stats.publishedThin}</div>
+          <div className="text-xs text-muted-foreground">Pub-but-Thin</div>
         </CardContent></Card>
       </div>
+
+      {/* Live counters during generation */}
+      {(isGenerating || serverBatchRunning) && (
+        <Card className="border-primary/30 bg-primary/5">
+          <CardContent className="pt-4 flex flex-wrap gap-6 text-sm">
+            <span>✅ Generated: <strong>{liveCounters.generated}</strong></span>
+            <span>❌ Errors: <strong>{liveCounters.errors}</strong></span>
+            <span>⏭ Skipped: <strong>{liveCounters.skipped}</strong></span>
+            <span>🎯 Truly Ready Now: <strong>{stats.trulyReady}</strong></span>
+            <span>📦 Published: <strong>{stats.published}</strong></span>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Publish Validated Buttons */}
       <Card className="border-green-500/30 bg-green-500/5">
         <CardContent className="pt-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="font-medium text-sm">{stats.ready} filtered locations ready to publish</p>
-            <p className="text-xs text-muted-foreground">All have 700+ words, FAQs, and SEO metadata</p>
+            <p className="font-medium text-sm">
+              {stats.trulyReady} truly qualifying · {stats.publishedThin} published-but-thin · {stats.drafts} drafts
+            </p>
+            <p className="text-xs text-muted-foreground">Quality = 700+ words + 5+ FAQs + meta_title</p>
           </div>
-          <div className="flex gap-2">
-            <Button onClick={() => publishValidatedLocations(false)} disabled={publishingBatch || stats.ready === 0} className="bg-green-600 hover:bg-green-700">
+          <div className="flex flex-wrap gap-2">
+            <Button
+              onClick={() => publishValidatedLocations(false)}
+              disabled={publishingBatch || filteredQualifyingCount === 0}
+              className="bg-green-600 hover:bg-green-700"
+              title={filteredQualifyingCount === 0 ? '0 locations in current filter pass quality' : ''}
+            >
               {publishingBatch ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Upload className="h-4 w-4 mr-2" />}
-              Publish Filtered ({stats.ready})
+              Publish Filtered ({filteredQualifyingCount})
             </Button>
-            <Button onClick={() => publishValidatedLocations(true)} disabled={publishingBatch} variant="outline" className="border-green-600 text-green-600 hover:bg-green-50">
+            <Button
+              onClick={() => publishValidatedLocations(true)}
+              disabled={publishingBatch || stats.trulyReady === 0}
+              variant="outline"
+              className="border-green-600 text-green-600 hover:bg-green-50"
+            >
               <Upload className="h-4 w-4 mr-2" />
-              Publish ALL Ready (DB-wide)
+              Publish ALL Ready ({stats.trulyReady})
+            </Button>
+            <Button
+              onClick={auditAndDemoteThin}
+              disabled={auditingThin || stats.publishedThin === 0}
+              variant="outline"
+              className="border-amber-600 text-amber-700 hover:bg-amber-50"
+              title="Demote published pages that fail quality back to draft so they can be regenerated"
+            >
+              {auditingThin ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <AlertCircle className="h-4 w-4 mr-2" />}
+              Audit & Demote Thin ({stats.publishedThin})
             </Button>
           </div>
         </CardContent>
