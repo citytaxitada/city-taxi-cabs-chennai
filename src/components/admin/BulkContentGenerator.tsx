@@ -95,6 +95,8 @@ export function BulkContentGenerator() {
   const [serverBatchRunning, setServerBatchRunning] = useState(false);
   const [serverBatchOffset, setServerBatchOffset] = useState(0);
   const [serverBatchLog, setServerBatchLog] = useState<string[]>([]);
+  const [auditingThin, setAuditingThin] = useState(false);
+  const [liveCounters, setLiveCounters] = useState({ generated: 0, errors: 0, skipped: 0 });
   
   const pauseRef = useRef(false);
   const abortRef = useRef(false);
