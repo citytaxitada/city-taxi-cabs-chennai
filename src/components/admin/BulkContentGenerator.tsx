@@ -327,11 +327,12 @@ export function BulkContentGenerator() {
 
       return { success: true, data: data?.data };
     } catch (error: any) {
-      setLogs(prev => prev.map(log => 
+      setLogs(prev => prev.map(log =>
         log.locationId === location.id && log.type === type && log.status === 'processing'
           ? { ...log, status: 'error', message: error.message }
           : log
       ));
+      setLiveCounters(c => ({ ...c, errors: c.errors + 1 }));
 
       if (error.message?.toLowerCase().includes('credit')) {
         abortRef.current = true;
