@@ -401,6 +401,7 @@ export function BulkContentGenerator() {
               message: 'Already exists',
               timestamp: new Date(),
             }]);
+            setLiveCounters(c => ({ ...c, skipped: c.skipped + 1 }));
             completedTasks++;
             setProgress((completedTasks / totalTasks) * 100);
             continue;
