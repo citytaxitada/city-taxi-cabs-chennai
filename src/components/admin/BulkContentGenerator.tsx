@@ -30,6 +30,9 @@ interface Location {
   has_content?: boolean;
   has_faqs?: boolean;
   has_seo?: boolean;
+  content_word_count?: number;
+  faq_count?: number;
+  content_status?: string;
 }
 
 interface GenerationLog {
