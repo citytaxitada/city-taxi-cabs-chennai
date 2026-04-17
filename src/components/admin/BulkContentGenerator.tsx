@@ -183,15 +183,31 @@ export function BulkContentGenerator() {
 
   const districts = [...new Set(locations.map(l => l.district))].sort();
 
+  const isThin = (l: Location) => (l.content_word_count ?? 0) > 0 && (l.content_word_count ?? 0) < 700;
+  const isLowFaq = (l: Location) => (l.faq_count ?? 0) < 5;
+  const isTrulyReady = (l: Location) =>
+    (l.content_word_count ?? 0) >= 700 && (l.faq_count ?? 0) >= 5 && !!l.has_seo && !!l.has_content;
+  const failsQuality = (l: Location) =>
+    (l.content_word_count ?? 0) < 700 || (l.faq_count ?? 0) < 5 || !l.has_seo;
+
   const filteredLocations = locations.filter(loc => {
     const matchesDistrict = districtFilter === 'all' || loc.district === districtFilter;
-    if (statusFilter === 'all') return matchesDistrict;
-    if (statusFilter === 'missing_content') return matchesDistrict && !loc.has_content;
-    if (statusFilter === 'missing_faqs') return matchesDistrict && !loc.has_faqs;
-    if (statusFilter === 'missing_seo') return matchesDistrict && !loc.has_seo;
-    if (statusFilter === 'missing_any') return matchesDistrict && (!loc.has_content || !loc.has_faqs || !loc.has_seo);
-    if (statusFilter === 'complete') return matchesDistrict && loc.has_content && loc.has_faqs && loc.has_seo;
-    return matchesDistrict;
+    if (!matchesDistrict) return false;
+    switch (statusFilter) {
+      case 'all': return true;
+      case 'missing_content': return !loc.has_content;
+      case 'missing_faqs': return !loc.has_faqs;
+      case 'missing_seo': return !loc.has_seo;
+      case 'thin_content': return isThin(loc);
+      case 'low_faqs': return isLowFaq(loc);
+      case 'published_thin': return loc.content_status === 'published' && failsQuality(loc);
+      case 'truly_ready': return isTrulyReady(loc);
+      case 'missing_any':
+        return !loc.has_content || !loc.has_faqs || !loc.has_seo || isThin(loc) || isLowFaq(loc);
+      case 'complete':
+        return loc.has_content && loc.has_faqs && loc.has_seo;
+      default: return true;
+    }
   });
 
   const toggleSelect = (id: string) => {
