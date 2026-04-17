@@ -464,14 +464,18 @@ export function BulkContentGenerator() {
 
   const stats = {
     total: locations.length,
-    withContent: locations.filter(l => l.has_content).length,
-    withFaqs: locations.filter(l => l.has_faqs).length,
-    withSeo: locations.filter(l => l.has_seo).length,
-    complete: locations.filter(l => l.has_content && l.has_faqs && l.has_seo).length,
-    lowWordCount: locations.filter(l => (l as any).word_count > 0 && (l as any).word_count < 700).length,
-    ready: locations.filter(l => l.has_content && l.has_faqs && l.has_seo && (l as any).word_count >= 700).length,
+    published: locations.filter(l => l.content_status === 'published').length,
+    drafts: locations.filter(l => l.content_status !== 'published').length,
+    trulyReady: locations.filter(isTrulyReady).length,
+    thinContent: locations.filter(isThin).length,
+    noFaqs: locations.filter(l => (l.faq_count ?? 0) === 0).length,
+    noContent: locations.filter(l => (l.content_word_count ?? 0) === 0).length,
+    publishedThin: locations.filter(l => l.content_status === 'published' && failsQuality(l)).length,
+    // legacy keys still referenced by buttons
+    ready: locations.filter(isTrulyReady).length,
   };
 
+  const filteredQualifyingCount = filteredLocations.filter(isTrulyReady).length;
 
   const getWordCountBadge = (wc: number) => {
     if (wc >= 700) return <Badge className="bg-green-500/10 text-green-600 text-xs">✓ {wc}w</Badge>;
@@ -481,9 +485,10 @@ export function BulkContentGenerator() {
   };
 
   const getFaqCountBadge = (loc: Location) => {
-    // We don't have exact FAQ count in this view, just has_faqs boolean
-    if (loc.has_faqs) return <Badge className="bg-green-500/10 text-green-600 text-xs">✓ FAQs</Badge>;
-    return <Badge className="bg-red-500/10 text-red-600 text-xs">✗ No FAQs</Badge>;
+    const c = loc.faq_count ?? 0;
+    if (c >= 5) return <Badge className="bg-green-500/10 text-green-600 text-xs">✓ {c} FAQs</Badge>;
+    if (c > 0) return <Badge className="bg-yellow-500/10 text-yellow-600 text-xs">⚠ {c} FAQs</Badge>;
+    return <Badge className="bg-red-500/10 text-red-600 text-xs">✗ 0 FAQs</Badge>;
   };
 
   const runServerBatch = async () => {
