@@ -645,54 +645,50 @@ export function BulkContentGenerator() {
       let slugsForIndexNow: string[];
 
       if (publishAll) {
-        // Query DB directly for ALL qualifying drafts across entire dataset
+        // DB-wide: ALL truly-qualifying locations not yet published (drafts only)
         const { data: allReady, error: queryError } = await supabase
           .from('tn_locations')
-          .select('id, slug')
+          .select('id, slug, content_status')
           .eq('is_active', true)
-          .eq('content_status', 'draft')
+          .neq('content_status', 'published')
           .gte('content_word_count', 700)
           .not('meta_title', 'is', null);
-
         if (queryError) throw queryError;
-        if (!allReady || allReady.length === 0) {
-          toast.error('No draft locations meet all criteria (700+ words + SEO). Generate content first.');
+
+        const candidateIds = (allReady || []).map(l => l.id);
+        if (candidateIds.length === 0) {
+          toast.error('No unpublished locations meet 700+ words + SEO. Run "Audit & Demote Thin" first if 0 truly-qualifying.');
           setPublishingBatch(false);
           return;
         }
 
-        // Further filter: must have 5+ FAQs
-        const { data: faqCounts, error: faqErr } = await supabase
+        const { data: faqCounts } = await supabase
           .from('tn_location_faqs')
-          .select('location_id');
-        if (faqErr) throw faqErr;
+          .select('location_id')
+          .in('location_id', candidateIds);
 
         const faqCountMap: Record<string, number> = {};
         (faqCounts || []).forEach(f => {
-          faqCountMap[f.location_id!] = (faqCountMap[f.location_id!] || 0) + 1;
+          if (f.location_id) faqCountMap[f.location_id] = (faqCountMap[f.location_id] || 0) + 1;
         });
 
-        const qualifying = allReady.filter(l => (faqCountMap[l.id] || 0) >= 5);
+        const qualifying = (allReady || []).filter(l => (faqCountMap[l.id] || 0) >= 5);
         if (qualifying.length === 0) {
-          toast.error('No draft locations have 700+ words AND 5+ FAQs. Generate FAQs first.');
+          toast.error('No locations have 700+ words AND 5+ FAQs. Generate FAQs first.');
           setPublishingBatch(false);
           return;
         }
-
         validatedIds = qualifying.map(l => l.id);
         slugsForIndexNow = qualifying.map(l => l.slug);
       } else {
-        // Original behavior: only from loaded/filtered list
-        validatedIds = locations
-          .filter(l => l.has_content && l.has_faqs && l.has_seo && (l as any).word_count >= 700)
-          .map(l => l.id);
-        slugsForIndexNow = locations
-          .filter(l => validatedIds.includes(l.id))
-          .map(l => l.slug);
+        // Filtered: use real word & FAQ counts from local enriched state
+        const qualifying = filteredLocations.filter(isTrulyReady).filter(l => l.content_status !== 'published');
+        validatedIds = qualifying.map(l => l.id);
+        slugsForIndexNow = qualifying.map(l => l.slug);
       }
 
       if (validatedIds.length === 0) {
-        toast.error('No locations meet all validation criteria (content + FAQs + SEO + 700+ words)');
+        toast.error('No locations qualify (700+ words + 5+ FAQs + SEO + not already published)');
         setPublishingBatch(false);
         return;
       }
