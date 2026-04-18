@@ -210,7 +210,7 @@ serve(async (req) => {
           log(`✗ ${locationName} / ${type}: ${errMsg}`);
         }
 
-        await new Promise(resolve => setTimeout(resolve, 4000));
+        await new Promise(resolve => setTimeout(resolve, 1500));
       }
     }
 
