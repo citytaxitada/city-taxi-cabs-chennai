@@ -111,8 +111,32 @@ serve(async (req) => {
     let errorCount = 0;
     let skippedCount = 0;
 
-    for (const location of locations) {
+    // Wall-clock budget: exit cleanly before Supabase's 150s idle timeout
+    const startTime = Date.now();
+    const TIME_BUDGET_MS = 120_000; // 120s — leaves 30s headroom for publish step + response
+
+    let timeExceeded = false;
+
+    for (let locIdx = 0; locIdx < locations.length; locIdx++) {
+      const location = locations[locIdx];
       const locationName = location.city_town || location.taluk || location.district;
+
+      if (Date.now() - startTime > TIME_BUDGET_MS) {
+        log(`Time budget reached at location ${locIdx}/${locations.length} — exiting cleanly`);
+        timeExceeded = true;
+        return new Response(JSON.stringify({
+          success: true,
+          message: `Time budget reached. Resume from offset ${startFrom + locIdx}.`,
+          processed: successCount,
+          errors: errorCount,
+          skipped: skippedCount,
+          published: 0,
+          nextOffset: startFrom + locIdx,
+          completed: false,
+          timeExceeded: true,
+          results: results.slice(-30),
+        }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+      }
 
       for (const type of generateTypes) {
         if (!replaceExisting) {
