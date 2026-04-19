@@ -695,6 +695,11 @@ Return ONLY the JSON object, no markdown code blocks, no other text.`;
       }
     }
 
+    // Inject extra context (e.g. one-way-drop angle) into system prompt
+    if (extraContext && extraContext.trim()) {
+      systemPrompt = `${systemPrompt}\n\nADDITIONAL CONTEXT (CRITICAL - emphasize throughout):\n${extraContext.trim()}`;
+    }
+
     console.log(`Generating ${generateType} for ${locationName} (ID: ${locationId}, Type: ${locationType})`);
 
     let response: Response;
