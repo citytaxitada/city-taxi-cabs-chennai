@@ -473,7 +473,8 @@ serve(async (req) => {
       replaceExisting, 
       customPrompt, 
       promptMode,
-      locationType = 'town' // New parameter for location type
+      locationType = 'town', // New parameter for location type
+      extraContext = '' // Optional extra system context (e.g. one-way drop angle)
     } = await req.json();
 
     if (!GEMINI_API_KEY && !LOVABLE_API_KEY) {
@@ -692,6 +693,11 @@ Return ONLY the JSON object, no markdown code blocks, no other text.`;
       } else {
         userPrompt = `${userPrompt}\n\nAdditional instructions: ${customPrompt}`;
       }
+    }
+
+    // Inject extra context (e.g. one-way-drop angle) into system prompt
+    if (extraContext && extraContext.trim()) {
+      systemPrompt = `${systemPrompt}\n\nADDITIONAL CONTEXT (CRITICAL - emphasize throughout):\n${extraContext.trim()}`;
     }
 
     console.log(`Generating ${generateType} for ${locationName} (ID: ${locationId}, Type: ${locationType})`);
