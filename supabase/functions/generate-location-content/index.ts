@@ -473,7 +473,8 @@ serve(async (req) => {
       replaceExisting, 
       customPrompt, 
       promptMode,
-      locationType = 'town' // New parameter for location type
+      locationType = 'town', // New parameter for location type
+      extraContext = '' // Optional extra system context (e.g. one-way drop angle)
     } = await req.json();
 
     if (!GEMINI_API_KEY && !LOVABLE_API_KEY) {
