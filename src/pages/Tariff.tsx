@@ -526,7 +526,7 @@ const Tariff = () => {
 
             {/* Quick Pricing Summary - GEO Optimized */}
             <div className="price-summary bg-background rounded-xl p-6 max-w-4xl mx-auto shadow-lg border">
-              <h2 className="text-xl font-semibold text-center mb-4 text-primary">Quick Pricing Summary</h2>
+              <h2 className="text-xl font-semibold text-center mb-4 text-primary">Quick Pricing Summary (Sedan)</h2>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
                 <div className="p-3 bg-primary/5 rounded-lg">
                   <p className="text-2xl font-bold text-primary">₹600</p>
