@@ -160,7 +160,14 @@ export default function Contact() {
           "closes": "23:59"
         },
         "priceRange": "₹₹",
-        "areaServed": { "@type": "City", "name": "Chennai" },
+        "areaServed": [
+          { "@type": "City", "name": "Chennai" },
+          { "@type": "City", "name": "Gummidipoondi" },
+          { "@type": "City", "name": "Ponneri" },
+          { "@type": "City", "name": "Sullurupeta" },
+          { "@type": "City", "name": "Sri City" },
+          { "@type": "Place", "name": "Chennai International Airport (MAA)" }
+        ],
         "aggregateRating": {
           "@type": "AggregateRating",
           "ratingValue": "4.8",
