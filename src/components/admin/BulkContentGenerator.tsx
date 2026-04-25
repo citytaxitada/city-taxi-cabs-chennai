@@ -1068,7 +1068,9 @@ export function BulkContentGenerator() {
             {!isGenerating ? (
               <Button onClick={startGeneration} disabled={selectedIds.size === 0}>
                 <Play className="h-4 w-4 mr-2" />
-                Generate ({selectedIds.size} locations × {generateTypes.size} types)
+                Generate ({selectedIds.size === 0
+                  ? '0 selected'
+                  : `${selectedIds.size} ${selectedIds.size === 1 ? 'location' : 'locations'} × ${generateTypes.size} ${generateTypes.size === 1 ? 'type' : 'types'}`})
               </Button>
             ) : (
               <>
