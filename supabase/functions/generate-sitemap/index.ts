@@ -193,9 +193,11 @@ ${tnUrls}
       urlCount: totalUrls,
       breakdown: {
         static: staticPages.length,
+        dedicatedRoutePages: dedicatedRoutePages.length,
+        routeHubAnchors: routeHubAnchors.length,
         chennaiLocalities: chennaiLocalities.length,
         tnLocations: filteredTnLocations.length,
-        duplicatesFiltered: (tnLocations?.length || 0) - filteredTnLocations.length
+        tnLocationsExcluded: (tnLocations?.length || 0) - filteredTnLocations.length
       }
     }), {
       headers: {
