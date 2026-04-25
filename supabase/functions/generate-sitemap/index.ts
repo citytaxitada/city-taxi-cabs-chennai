@@ -22,12 +22,7 @@ const staticPages = [
   { path: '/locations', priority: '0.8', changefreq: 'weekly' },
   { path: '/sri-city', priority: '0.7', changefreq: 'weekly' },
   { path: '/hotel-comparison', priority: '0.6', changefreq: 'monthly' },
-  { path: '/airport-transfers', priority: '0.8', changefreq: 'weekly' },
-  // Route Pages
-  { path: '/chennai-to-pondicherry-taxi', priority: '0.9', changefreq: 'weekly' },
-  { path: '/chennai-to-tirupati-cab', priority: '0.9', changefreq: 'weekly' },
-  { path: '/chennai-to-bangalore-taxi', priority: '0.9', changefreq: 'weekly' },
-  // Service Landing Pages
+  { path: '/airport-transfers', priority: '0.9', changefreq: 'weekly' },
   { path: '/outstation-taxi-chennai', priority: '0.9', changefreq: 'weekly' },
   { path: '/one-way-cab-chennai', priority: '0.9', changefreq: 'weekly' },
   { path: '/round-trip-taxi-chennai', priority: '0.9', changefreq: 'weekly' },
@@ -39,8 +34,8 @@ const staticPages = [
   { path: '/delivery-policy', priority: '0.3', changefreq: 'yearly' },
   { path: '/best-practices', priority: '0.3', changefreq: 'yearly' },
   { path: '/data-deletion', priority: '0.3', changefreq: 'yearly' },
-  { path: '/tamil-nadu', priority: '0.8', changefreq: 'weekly' },
-  // Additional landing pages
+  { path: '/tamil-nadu', priority: '0.9', changefreq: 'weekly' },
+  // Landing pages
   { path: '/book-reliable-cab-in-chennai', priority: '0.8', changefreq: 'weekly' },
   { path: '/reliable-cab-booking-service', priority: '0.7', changefreq: 'weekly' },
   { path: '/luxury-car-rental-chennai', priority: '0.85', changefreq: 'weekly' },
@@ -48,6 +43,29 @@ const staticPages = [
   { path: '/corporate-cab-chennai', priority: '0.85', changefreq: 'weekly' },
   { path: '/night-taxi-chennai', priority: '0.85', changefreq: 'weekly' },
   { path: '/wedding-car-hire-chennai', priority: '0.85', changefreq: 'weekly' },
+];
+
+// All outstation route landing pages — each gets a /chennai-to-{slug}-taxi or -cab page
+// Mirrors src/data/allRoutes.ts. Use 'taxi' suffix for all to match published patterns
+// where dedicated landing pages exist; routes without a dedicated page are still
+// linked from /routes (the canonical hub) so Google can discover them.
+const dedicatedRoutePages = [
+  { path: '/chennai-to-pondicherry-taxi', priority: '0.9' },
+  { path: '/chennai-to-tirupati-cab', priority: '0.9' },
+  { path: '/chennai-to-bangalore-taxi', priority: '0.9' },
+];
+
+// All other routes still get an entry under the /routes hub (canonical),
+// no individual landing page yet — listed here as deep anchors so they appear in sitemap.
+const routeHubAnchors = [
+  'chennai-nellore', 'chennai-gummidipoondi', 'chennai-sullurupeta', 'chennai-sricity',
+  'chennai-kanchipuram', 'chennai-vellore', 'chennai-mahabalipuram', 'chennai-madurai',
+  'chennai-coimbatore', 'chennai-thanjavur', 'chennai-rameswaram', 'chennai-kodaikanal',
+  'chennai-ooty', 'chennai-kumbakonam', 'chennai-trichy', 'chennai-mysore',
+  'chennai-yelagiri', 'chennai-yercaud', 'chennai-chidambaram', 'chennai-thiruvannamalai',
+  'chennai-cuddalore', 'chennai-salem', 'chennai-hosur', 'chennai-nagapattinam',
+  'chennai-kanyakumari', 'chennai-hyderabad', 'chennai-vijayawada', 'chennai-auroville',
+  'chennai-sriperumbudur', 'chennai-tiruttani',
 ];
 
 // Chennai localities
