@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet";
 import { siteConfig } from "@/config/seoConfig";
+import { HREFLANG_LOCALES, buildHreflangUrl } from "@/config/hreflangLocales";
 
 interface SEOHeadProps {
   path: string; // e.g., "/" or "/about" or "/services"
@@ -8,8 +9,7 @@ interface SEOHeadProps {
 }
 
 const SEOHead = ({ path, dateModified, noIndex = false }: SEOHeadProps) => {
-  const baseUrl = siteConfig.siteUrl;
-  const fullUrl = `${baseUrl}${path === "/" ? "" : path}`;
+  const fullUrl = buildHreflangUrl(siteConfig.siteUrl, path);
   const currentDate = dateModified || new Date().toISOString().split('T')[0];
 
   return (
@@ -31,35 +31,15 @@ const SEOHead = ({ path, dateModified, noIndex = false }: SEOHeadProps) => {
       <meta name="geo.position" content={siteConfig.geo.position} />
       <meta name="ICBM" content={siteConfig.geo.ICBM} />
       
-      {/* Comprehensive hreflang tags for global airport travelers */}
-      {/* Primary India audience */}
-      <link rel="alternate" hrefLang="en-IN" href={fullUrl} />
-      
-      {/* Major English-speaking countries with significant NRI population */}
-      <link rel="alternate" hrefLang="en-US" href={fullUrl} />
-      <link rel="alternate" hrefLang="en-GB" href={fullUrl} />
-      <link rel="alternate" hrefLang="en-AU" href={fullUrl} />
-      <link rel="alternate" hrefLang="en-CA" href={fullUrl} />
-      
-      {/* Gulf countries - major NRI destinations */}
-      <link rel="alternate" hrefLang="en-AE" href={fullUrl} />
-      <link rel="alternate" hrefLang="en-SG" href={fullUrl} />
-      <link rel="alternate" hrefLang="en-MY" href={fullUrl} />
-      <link rel="alternate" hrefLang="en-QA" href={fullUrl} />
-      <link rel="alternate" hrefLang="en-KW" href={fullUrl} />
-      <link rel="alternate" hrefLang="en-BH" href={fullUrl} />
-      <link rel="alternate" hrefLang="en-OM" href={fullUrl} />
-      <link rel="alternate" hrefLang="en-SA" href={fullUrl} />
-      
-      {/* European countries with NRI travelers */}
-      <link rel="alternate" hrefLang="en-DE" href={fullUrl} />
-      <link rel="alternate" hrefLang="en-FR" href={fullUrl} />
-      <link rel="alternate" hrefLang="en-NL" href={fullUrl} />
-      
-      {/* x-default below serves as the generic English fallback */}
-      
-      {/* Default fallback for unmatched languages */}
-      <link rel="alternate" hrefLang="x-default" href={fullUrl} />
+      {/* Comprehensive hreflang tags — sourced from shared registry */}
+      {HREFLANG_LOCALES.map((locale) => (
+        <link
+          key={locale.hrefLang}
+          rel="alternate"
+          hrefLang={locale.hrefLang}
+          href={fullUrl}
+        />
+      ))}
       
       {/* Open Graph locale */}
       <meta property="og:locale" content="en_IN" />
