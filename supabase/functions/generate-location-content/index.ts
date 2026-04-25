@@ -719,7 +719,7 @@ Return ONLY the JSON object, no markdown code blocks, no other text.`;
             }],
             generationConfig: {
               temperature: 0.7,
-              maxOutputTokens: 8192,
+              maxOutputTokens: 16384,
               responseMimeType: 'application/json',
             },
           }),
@@ -748,7 +748,7 @@ Return ONLY the JSON object, no markdown code blocks, no other text.`;
                   { role: 'user', content: userPrompt }
                 ],
                 temperature: 0.7,
-                max_tokens: 8192,
+                max_tokens: 16384,
               }),
             }
           );
@@ -798,7 +798,7 @@ Return ONLY the JSON object, no markdown code blocks, no other text.`;
               { role: 'user', content: userPrompt }
             ],
             temperature: 0.7,
-            max_tokens: 8192,
+            max_tokens: 16384,
           }),
         }
       );
@@ -817,7 +817,7 @@ Return ONLY the JSON object, no markdown code blocks, no other text.`;
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
                 contents: [{ parts: [{ text: `${systemPrompt}\n\n${userPrompt}` }] }],
-                generationConfig: { temperature: 0.7, maxOutputTokens: 8192, responseMimeType: 'application/json' },
+                generationConfig: { temperature: 0.7, maxOutputTokens: 16384, responseMimeType: 'application/json' },
               }),
             }
           );
