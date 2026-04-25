@@ -423,6 +423,7 @@ const ChennaiToPondicherryTaxi = () => {
         <meta name="description" content={pageDescription} />
         <meta name="keywords" content={pageKeywords} />
         <link rel="canonical" href={pageUrl} />
+        <link rel="alternate" href="https://cabschennai.in/round-trip-taxi-chennai?from=Chennai&to=Pondicherry" />
 
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDescription} />
@@ -487,18 +488,35 @@ const ChennaiToPondicherryTaxi = () => {
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <Button size="lg" onClick={scrollToBooking}>
+                  <Button
+                    size="lg"
+                    onClick={scrollToBooking}
+                    className="sm:min-w-[180px] shadow-md hover:shadow-lg transition-all"
+                  >
                     <Car className="w-5 h-5 mr-2" />
                     Book Now
                   </Button>
-                  <Button size="lg" variant="outline" asChild>
-                    <a href="tel:+918428297982">
+                  <Button
+                    size="lg"
+                    asChild
+                    className="sm:min-w-[180px] bg-secondary text-secondary-foreground hover:bg-secondary/90 border-0 shadow-md hover:shadow-lg transition-all"
+                  >
+                    <a href="tel:+918428297982" aria-label="Call City Cabs Chennai">
                       <Phone className="w-5 h-5 mr-2" />
                       Call: 84282 97982
                     </a>
                   </Button>
-                  <Button size="lg" variant="outline" asChild>
-                    <a href="https://wa.me/918428297982" target="_blank" rel="noopener noreferrer">
+                  <Button
+                    size="lg"
+                    asChild
+                    className="sm:min-w-[180px] bg-whatsapp text-whatsapp-foreground hover:bg-whatsapp/90 border-0 shadow-md hover:shadow-lg transition-all"
+                  >
+                    <a
+                      href="https://wa.me/918428297982"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Chat with City Cabs Chennai on WhatsApp"
+                    >
                       <MessageCircle className="w-5 h-5 mr-2" />
                       WhatsApp
                     </a>
@@ -515,13 +533,13 @@ const ChennaiToPondicherryTaxi = () => {
                 <h2 className="text-2xl md:text-3xl font-bold mb-6">Chennai to Pondicherry Drop Taxi — Complete Travel Guide</h2>
                 <div className="space-y-4 text-muted-foreground text-lg leading-relaxed">
                   <p className="text-justify">
-                    Travel from Chennai to Pondicherry (officially Puducherry) in comfort with City Cabs Chennai — the most trusted drop-taxi operator on the East Coast Road since 2010. The 150 km journey takes 3 to 3.5 hours along the scenic ECR (SH-49), past the Bay of Bengal, casuarina groves, fishing hamlets, salt pans of Marakkanam and the UNESCO heritage town of Mahabalipuram. Pondicherry — the former French colony — offers an unparalleled blend of French colonial architecture, Tamil temple traditions, Auroville's universal township, pristine beaches, French-Tamil fusion cuisine, duty-free shopping and a uniquely European vibe found nowhere else in India.
+                    Travel from Chennai to Pondicherry (officially Puducherry) in comfort with City Cabs Chennai — the most trusted drop-taxi operator on the East Coast Road since 2010. The 150 km journey takes 3 to 3.5 hours along the scenic ECR (SH-49), past the Bay of Bengal, casuarina groves, fishing hamlets, salt pans of Marakkanam and the UNESCO heritage town of Mahabalipuram. Pondicherry — the former French colony — offers an unparalleled blend of French colonial architecture, Tamil temple traditions, Auroville's universal township, pristine beaches, French-Tamil fusion cuisine, duty-free shopping and a uniquely European vibe found nowhere else in India. For official destination information visit the <a href="https://tourism.py.gov.in/" target="_blank" rel="noopener nofollow" className="text-primary underline">Government of Puducherry Tourism portal</a>.
                   </p>
                   <p className="text-justify">
-                    Two route options exist: the picturesque <strong>East Coast Road (ECR / SH-49)</strong> hugging the coastline — recommended for first-time visitors and leisure travelers — and the faster but less scenic <strong>NH-32 (GST Road via Tindivanam)</strong>, useful during ECR roadwork or monsoon. Our drivers are trained on both routes and select the best one based on live traffic, weather and your preference.
+                    Two route options exist: the picturesque <strong>East Coast Road (ECR / SH-49)</strong> hugging the coastline — recommended for first-time visitors and leisure travelers — and the faster but less scenic <strong>NH-32 (GST Road via Tindivanam)</strong>, useful during ECR roadwork or monsoon. Our drivers are trained on both routes and select the best one based on live traffic, weather and your preference. Prefer a return journey? See our <Link to="/round-trip-taxi-chennai" className="text-primary underline">round-trip taxi options</Link> or browse the full <Link to="/outstation-taxi-chennai" className="text-primary underline">outstation taxi service</Link>.
                   </p>
                   <p className="text-justify">
-                    Whether you're an Indian family planning a long weekend, a corporate traveler heading to a Pondicherry conference, an NRI returning home, or an international tourist arriving at Chennai International Airport (MAA), this page covers everything you need — fares, route options, top sights, day trips to Pichavaram and Chidambaram, hotel recommendations, restaurants, bars, shopping, family and kid-friendly attractions, and international payment information.
+                    Whether you're an Indian family planning a long weekend, a corporate traveler heading to a Pondicherry conference, an NRI returning home, or an international tourist arriving at <Link to="/airport-transfers" className="text-primary underline">Chennai International Airport (MAA)</Link>, this page covers everything you need — fares, route options, top sights, day trips to Pichavaram and Chidambaram, hotel recommendations, restaurants, bars, shopping, family and kid-friendly attractions, and international payment information. Larger groups can opt for our <Link to="/tempo-traveller-chennai" className="text-primary underline">tempo traveller</Link> or <Link to="/luxury-car-rental-chennai" className="text-primary underline">luxury car rental</Link>. For complete pricing breakdown see <Link to="/tariff" className="text-primary underline">tariff details</Link>.
                   </p>
                 </div>
 
@@ -1047,23 +1065,45 @@ const ChennaiToPondicherryTaxi = () => {
                   Instant confirmation. Transparent fares. International cards accepted. 24/7 support in English & Tamil. Trusted by 10,000+ Indian and international travelers since 2010.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <Button size="lg" onClick={scrollToBooking}>
+                  <Button
+                    size="lg"
+                    onClick={scrollToBooking}
+                    className="sm:min-w-[180px] shadow-md hover:shadow-lg transition-all"
+                  >
                     <Car className="w-5 h-5 mr-2" />
                     Book Online
                   </Button>
-                  <Button size="lg" variant="outline" asChild>
-                    <a href="tel:+918428297982">
+                  <Button
+                    size="lg"
+                    asChild
+                    className="sm:min-w-[180px] bg-secondary text-secondary-foreground hover:bg-secondary/90 border-0 shadow-md hover:shadow-lg transition-all"
+                  >
+                    <a href="tel:+918428297982" aria-label="Call City Cabs Chennai">
                       <Phone className="w-5 h-5 mr-2" />
                       +91 84282 97982
                     </a>
                   </Button>
-                  <Button size="lg" variant="outline" asChild>
-                    <a href="https://wa.me/918428297982" target="_blank" rel="noopener noreferrer">
+                  <Button
+                    size="lg"
+                    asChild
+                    className="sm:min-w-[180px] bg-whatsapp text-whatsapp-foreground hover:bg-whatsapp/90 border-0 shadow-md hover:shadow-lg transition-all"
+                  >
+                    <a
+                      href="https://wa.me/918428297982"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Chat with City Cabs Chennai on WhatsApp"
+                    >
                       <MessageCircle className="w-5 h-5 mr-2" />
                       WhatsApp
                     </a>
                   </Button>
                 </div>
+                <p className="text-xs text-muted-foreground mt-6">
+                  Explore <Link to="/routes" className="text-primary underline">all popular routes</Link> · check our{" "}
+                  <Link to="/locations" className="text-primary underline">service area</Link> · view{" "}
+                  <Link to="/tariff" className="text-primary underline">full tariff</Link>.
+                </p>
               </div>
             </div>
           </section>
