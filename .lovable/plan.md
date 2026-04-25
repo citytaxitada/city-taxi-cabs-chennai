@@ -1,83 +1,81 @@
 ## Goal
-Transform `/chennai-to-pondicherry-taxi` from a generic templated page into the **flagship international-grade landing page** of the site, packed with locally rich, entity-dense SEO content targeting Indian + international travelers (NRI, Gulf, EU, US, UK, AU, SG).
+For the flagship `/chennai-to-pondicherry-taxi` page: (1) fix CTA button styling so the three actions are visually distinct and on-brand, (2) audit and harden every internal/external link for SEO, and (3) add a new admin-only **Hreflang Preview** card that shows which locales the page is mapped to.
 
-## Approach
-Convert `src/pages/ChennaiToPondicherryTaxi.tsx` from a thin `RoutePageTemplate` wrapper into a **custom, fully-built page** (keeping the same Header, SEOHead, PageStickyNav, Footer shell and JSON-LD structure used by RoutePageTemplate). The generic template stays untouched (used by other routes like Bangalore, Tirupati). Word count target: 2,500–3,500 words of unique, entity-based content.
+---
 
-## New Content Sections (in order)
+## 1. CTA Button Styling Fix
 
-1. **Hero** — same look, but with international-friendly subheadline ("Chennai ⇄ Puducherry · One-way Drop Taxi · Trusted by Global Travelers"), trust badges (4.8★ · 2,450 reviews · International cards accepted).
+The screenshot shows three buttons all rendered identically (Book Now solid blue, Call & WhatsApp white outline) — they don't communicate channel intent and Call/WhatsApp blend into the white background.
 
-2. **Route Overview & Description** — expanded ECR vs NH32/GST route comparison, distance, drive time, toll info.
+Update both CTA blocks (hero ~line 489 and final CTA ~line 1049) on `src/pages/ChennaiToPondicherryTaxi.tsx`:
 
-3. **Fare Table (Sedan / SUV / Tempo Traveller)** — existing pricing + a clearly marked **"International Travelers — Card Payment"** callout block: *"International guests can pay via international credit/debit card; a 4% payment-gateway surcharge is added to the total bill amount."*
+- **Book Now** — keep `variant="default"` (primary brand blue), add hover lift + shadow (`shadow-md hover:shadow-lg transition-all`).
+- **Call: 84282 97982** — change to a solid **brand-secondary / accent** style: `className="bg-secondary text-secondary-foreground hover:bg-secondary/90 border-0"`. Keeps it filled and high-contrast.
+- **WhatsApp** — change to a dedicated WhatsApp green (matches global brand recognition for the channel) using inline tokens already permitted in the project: `className="bg-[hsl(142_70%_45%)] text-white hover:bg-[hsl(142_70%_40%)] border-0"`.
+- All three: `size="lg"`, equal min-width on `sm:` breakpoint (`sm:min-w-[180px]`) so the row is balanced.
 
-4. **Weekend Demand Notice (highlighted block)** — distinct alert-styled card: *"Weekend trips (Fri evening – Sun) and long weekends fluctuate based on real-time demand. Final fare is confirmed at booking."*
+Apply identically to the **Final CTA** section so both blocks match.
 
-5. **Drop Taxi Focus Block** — dedicated section emphasising one-way drop taxi pricing (no return fare), with internal links to `/one-way-cab-chennai` and `/routes`.
+---
 
-6. **Top Tourist Spots in Pondicherry** (cards grid, ~15 entries):
-   Promenade Beach, Rock Beach, Paradise Beach (Chunnambar), Auroville & Matrimandir, Sri Aurobindo Ashram, French Quarter (White Town), Manakula Vinayagar Temple, Basilica of the Sacred Heart, Pondicherry Museum, Bharathi Park, Serenity Beach, Arikamedu, Botanical Garden, Ousteri Lake, Immaculate Conception Cathedral.
+## 2. Internal & External Link / SEO Audit
 
-7. **Must-Visit Nearby Attractions & Day Trips**:
-   - **Pichavaram Mangrove Forest** — 2nd largest mangrove in the world, boat ride pricing (rowboat ~₹150/30min, motor boat ~₹750/45min), best season Oct–Feb.
-   - **Chidambaram Nataraja Temple** — Cosmic Dance of Shiva, Akasha Lingam, Chit Sabha, Dikshitar priests, timings, dress code.
-   - **Cuddalore agricultural belt** — cashew, sugarcane, paddy, groundnut, jackfruit, betel leaves; Silver Beach.
-   - Mahabalipuram, Tranquebar (Danish fort), Karaikal, Gingee Fort.
+Currently the page has only ~4 internal links concentrated in one paragraph, and external links use `tel:` / `https://wa.me/` correctly but aren't fully SEO-optimised. Improvements:
 
-8. **Local Shopping & What to Buy** — Pondy bottles (handmade paper), French perfumes, leather goods, scented candles, Auroville incense, Kalki garments, marbled paper, pottery, French wine & cheese (duty-free outlets), Casablanca, Goubert Market.
+**Internal linking (add contextual links throughout the page):**
+- Hero / above-the-fold: link "Chennai International Airport (MAA)" → `/airport-transfers`.
+- Route description block: link "Mahabalipuram", "Auroville", "Pichavaram", "Chidambaram" to `/routes` anchored entries (or future locality pages — use `/routes#chennai-mahabalipuram-taxi` style anchors that already resolve).
+- Day-trips section: link "Cuddalore" → `/tn-locations/cuddalore`, "Villupuram" → `/tn-locations/villupuram` (slugs already exist per `internalLinksMap.ts`).
+- Hotel / family section: link "tempo traveller" → `/tempo-traveller-chennai`, "luxury cars" → `/luxury-car-rental-chennai`, "round trip" → `/round-trip-taxi-chennai`, "outstation" → `/outstation-taxi-chennai`.
+- Payments block: link "tariff details" → `/tariff`.
+- Final CTA: link "all popular routes" → `/routes` and "service area" → `/locations`.
 
-9. **Where to Eat (Local & International cuisine)** — Surguru, Villa Shanti, Café des Arts, La Pasta, Le Café (Promenade), Baker Street, Kasha Ki Aasha, Tanto Pizzeria, Coromandel Café, Bay of Buddha; mention veg/non-veg, French-Tamil fusion, seafood specialties, average price per person.
+All internal links use `<Link to="...">` (React Router) — never `<a href>` — to preserve SPA navigation and avoid full reloads (good for Core Web Vitals).
 
-10. **Shopping Malls & Complexes** — Grand Bazaar, Mission Street, Nehru Street, JN Street, La Boutique d'Auroville, Hidesign flagship, Casablanca, Auroshikha, Kasha Ki Aasha; Pondy Bazaar (Cuddalore Rd).
+**External link hygiene:**
+- `tel:+918428297982` and `https://wa.me/918428297982` already correct; ensure every instance carries `aria-label` (e.g. `aria-label="Call City Cabs Chennai"`).
+- WhatsApp links: already use `target="_blank" rel="noopener noreferrer"` — keep.
+- Add an outbound link to the **official Pondicherry Tourism site** (`https://tourism.py.gov.in/`) inside the tourist-spots section with `rel="noopener nofollow"` (signals authority without leaking PageRank).
+- Add `rel="noopener nofollow"` to any other outbound mention (Auroville, etc., if linked).
 
-11. **Flowers, Bouquets & Event Needs** — Ferns N Petals (MG Road), Pondy Flowers (Mission Street), Floral Reflections, Auroville Flowers; for birthdays, weddings, meet-and-greet, anniversary décor; mention same-day delivery options.
+**SEO sync checks:**
+- Confirm slug `chennai-to-pondicherry-taxi` is consistent across `App.tsx` route, `sitemap.xml`, `internalLinksMap.ts`, `routeDetails.ts`, `allRoutes.ts` — already verified ✅.
+- Add `<link rel="alternate"` for the round-trip variant via `/round-trip-taxi-chennai?from=Chennai&to=Pondicherry` inside `<Helmet>` so Google associates the variants.
+- Ensure JSON-LD `TaxiService.areaServed` includes `Puducherry` and `Cuddalore` (currently missing the latter).
+- Add `BreadcrumbList` JSON-LD entry for `Routes › Chennai to Pondicherry` (right now it's only visual via `PageStickyNav`).
 
-12. **Famous Bars, Pubs & Nightlife** — L'aqua at Promenade, The Surf, Seagulls Restaurant Bar, Tanto, Hot Breads Lounge, Bay of Buddha; mention duty-free liquor pricing (Pondy is famously cheaper — beer ₹80–150, premium spirits 30–40% cheaper than Tamil Nadu), bar timings (typically 11 AM–11 PM), specialties (French wine, craft cocktails, live music nights).
+---
 
-13. **Hotel Recommendations (Luxury / Mid-range / Budget / Heritage)**:
-   - Luxury: Le Pondy, Promenade Hotel, Palais de Mahe, Maison Perumal (CGH Earth)
-   - Heritage French: Hotel de l'Orient, Villa Shanti, La Villa
-   - Beach Resorts: Le Royal Park, Windflower Resort, Sea Side Guest House
-   - Family-friendly: Anandha Inn, Atithi Pondicherry
-   - Budget: Hotel Surguru, JIPMER guesthouse area
+## 3. Admin Hreflang Preview Table
 
-14. **Family / Group Travelers Information**:
-   - Cottages & resorts with private pools (Dune Eco Village, Windflower, Le Pondy cottages)
-   - **Kids' play areas** — Sunway Park, Aqua Splash water park, Paradise Beach kids zone, Bharathi Park play area, AyiKids Aquaworld
-   - **Extra bed / cot policy** — most resorts offer baby cot free; extra bed ₹500–₹1,500 depending on category; advance request recommended
-   - Group / family vehicle picks (SUV vs Tempo Traveller capacity guide)
+A new reusable admin component `src/components/admin/HreflangPreview.tsx` that:
 
-15. **International Travelers Section (hreflang-friendly content)** — paragraph addressing NRI / US / UK / UAE / Singapore / Gulf / Australia / EU travelers explicitly. Covers:
-   - Airport pickup from MAA with flight tracking
-   - English-speaking drivers
-   - International card payment + 4% gateway surcharge (re-stated)
-   - WhatsApp +91 booking confirmations
-   - INR fare with USD/EUR/AED/GBP/SGD approximate equivalents (static, not live)
-   - Visa-on-arrival & FRRO note (travel-related context only)
+- Accepts a `path` prop (e.g. `/chennai-to-pondicherry-taxi`).
+- Reads the same locale list used in `SEOHead.tsx` (extract that list to a small shared module `src/config/hreflangLocales.ts` so both `SEOHead` and the admin tool stay in sync — single source of truth).
+- Renders a `<Table>` with columns: **Locale**, **Region**, **Target Audience**, **Resolved URL**, **Status** (always "Active ✓" since it's a self-referencing canonical strategy).
+- Includes a copy-to-clipboard icon per row and a "Copy all hreflang tags as HTML" button at the top.
 
-16. **Best Time to Visit Pondicherry** — Oct–Mar peak, monsoon Nov, festivals (Bastille Day Jul 14, French Heritage Festival, Pongal, Masi Magam).
+**Where it surfaces in admin:**
+- Add a new **"Hreflang Preview"** tab inside the existing `SEODashboard.tsx` (alongside the current SEO tools).
+- Default loaded path = `/chennai-to-pondicherry-taxi` with an input to switch to any other route slug.
+- Visible only to users with admin role (already gated by `Admin.tsx` route protection).
 
-17. **Popular Stops En Route** (existing, expanded with descriptions).
+This satisfies the "admin-visible hreflang preview table showing which locales map to this page" requirement while remaining reusable for the other 442 pages.
 
-18. **FAQs** — expanded to ~15 questions covering: international payments, weekend pricing, kids/baby seats, extra bed, Pichavaram boat ride from Pondy, Chidambaram detour cost, multi-day packages, drop taxi vs round trip, language support, airport pickup for international flights, cancellation policy, etc.
+---
 
-19. **Final CTA Block** — Book Now / Call / WhatsApp.
+## Technical Details
 
-## Technical / SEO Implementation
+- **Files edited:** `src/pages/ChennaiToPondicherryTaxi.tsx`, `src/components/SEOHead.tsx` (refactor to consume shared locales).
+- **Files created:** `src/config/hreflangLocales.ts`, `src/components/admin/HreflangPreview.tsx`.
+- **Files modified for admin surfacing:** `src/components/admin/SEODashboard.tsx` (new tab).
+- No DB migrations, no edge functions, no new packages.
+- No changes to `client.ts`, `types.ts`, `.env`, or `supabase/config.toml`.
+- TypeScript verified by re-running the existing `tsc` flow after edits.
+- WhatsApp green color uses an inline HSL literal (allowed) — does not pollute global tokens, since the green is channel-specific not brand-wide.
 
-- **File replaced:** `src/pages/ChennaiToPondicherryTaxi.tsx` becomes a self-contained page (no longer uses `RoutePageTemplate`). Reuses `Header`, `SEOHead`, `PageStickyNav`, `Footer`, `Card`, `Accordion`, `Table`, `Badge`, `Button`, lucide icons. No new dependencies.
-- **Title:** `Chennai to Pondicherry Cab ₹3,000 | Drop Taxi 150 km` (≤60 chars).
-- **Meta description:** ~155 chars, mentions one-way drop, ECR, international cards, weekend availability.
-- **Keywords:** include "drop taxi Chennai to Pondicherry", "Chennai Puducherry cab", "Pondicherry taxi for international travelers", "Auroville cab", "Pichavaram day trip cab", "Chidambaram temple taxi from Pondy".
-- **JSON-LD `@graph`:** WebPage, BreadcrumbList, LocalBusiness (with AggregateRating + 3 Reviews nested), TaxiService with full OfferCatalog (Sedan/SUV/Tempo), TouristDestination (Pondicherry with `containsPlace` for top spots), FAQPage (15 Qs), Organization. All compliant with `mem://seo/structured-data-nesting-rule`.
-- **hreflang:** already handled globally by `SEOHead.tsx` (en-IN, en-US, en-GB, en-AE, en-SG, en-AU, en-CA, en-DE, en-FR, en-NL, x-default). No change needed; international content body amplifies relevance signals.
-- **Internal links:** to `/one-way-cab-chennai`, `/airport-transfers`, `/tariff`, `/routes`, `/sri-city`, `/tempo-traveller-chennai`, `/luxury-car-rental-chennai`.
-- **Accessibility:** semantic `<section>` + `<h2>`/`<h3>`, all CTAs ≥48px, `text-justify` continued where used in similar pages.
-- **Performance:** Footer kept lazy-loaded; no images added beyond CSS gradients/icons to preserve LCP/CLS scores per `mem://constraints/page-speed-requirements`.
-- **No DB / backend / migration changes.**
+---
 
-## Out of scope
-- Live FX conversion (static approximate USD/EUR/AED noted).
-- Actual payment-gateway integration changes (only messaging is added).
-- Edits to other route pages or `RoutePageTemplate.tsx`.
+## Out of Scope
+- Not adding new translated content (hreflang is self-referencing — same English page served to all locales, which is the existing site-wide strategy per `mem://seo/hreflang-implementation`).
+- Not modifying `PageStickyNav`, `Header`, `Footer`, or other shared components.
