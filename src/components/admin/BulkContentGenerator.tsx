@@ -146,14 +146,36 @@ export function BulkContentGenerator() {
 
       if (locError) throw locError;
 
-      const [contentRes, faqRes] = await Promise.all([
-        supabase.from('tn_location_content').select('location_id'),
-        supabase.from('tn_location_faqs').select('location_id'),
+      // Supabase caps every .select() at 1000 rows. Both tables exceed that
+      // (content ~2.9k rows, faqs ~1.6k+), so we MUST page through with range()
+      // or many locations falsely appear as "missing content / 0 FAQs".
+      const fetchAllPaged = async (table: 'tn_location_content' | 'tn_location_faqs') => {
+        const PAGE = 1000;
+        let from = 0;
+        const all: { location_id: string | null }[] = [];
+        // hard upper bound to prevent runaway loops
+        for (let i = 0; i < 100; i++) {
+          const { data, error } = await supabase
+            .from(table)
+            .select('location_id')
+            .range(from, from + PAGE - 1);
+          if (error) throw error;
+          if (!data || data.length === 0) break;
+          all.push(...data);
+          if (data.length < PAGE) break;
+          from += PAGE;
+        }
+        return all;
+      };
+
+      const [contentRows, faqRows] = await Promise.all([
+        fetchAllPaged('tn_location_content'),
+        fetchAllPaged('tn_location_faqs'),
       ]);
 
-      const contentSet = new Set((contentRes.data || []).map(c => c.location_id));
+      const contentSet = new Set(contentRows.map(c => c.location_id).filter(Boolean) as string[]);
       const faqCountMap: Record<string, number> = {};
-      (faqRes.data || []).forEach(f => {
+      faqRows.forEach(f => {
         if (f.location_id) faqCountMap[f.location_id] = (faqCountMap[f.location_id] || 0) + 1;
       });
 
@@ -209,6 +231,22 @@ export function BulkContentGenerator() {
       default: return true;
     }
   });
+
+  // Drop any selectedIds that are no longer in the visible/filtered list,
+  // so the Generate button always reflects what the user can actually see.
+  useEffect(() => {
+    const visibleIds = new Set(filteredLocations.map(l => l.id));
+    setSelectedIds(prev => {
+      let changed = false;
+      const next = new Set<string>();
+      prev.forEach(id => {
+        if (visibleIds.has(id)) next.add(id);
+        else changed = true;
+      });
+      return changed ? next : prev;
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [districtFilter, statusFilter, locations.length]);
 
   const toggleSelect = (id: string) => {
     const newSet = new Set(selectedIds);
@@ -1030,7 +1068,9 @@ export function BulkContentGenerator() {
             {!isGenerating ? (
               <Button onClick={startGeneration} disabled={selectedIds.size === 0}>
                 <Play className="h-4 w-4 mr-2" />
-                Generate ({selectedIds.size} locations × {generateTypes.size} types)
+                Generate ({selectedIds.size === 0
+                  ? '0 selected'
+                  : `${selectedIds.size} ${selectedIds.size === 1 ? 'location' : 'locations'} × ${generateTypes.size} ${generateTypes.size === 1 ? 'type' : 'types'}`})
               </Button>
             ) : (
               <>
