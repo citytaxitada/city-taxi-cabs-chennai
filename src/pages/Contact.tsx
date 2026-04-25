@@ -380,6 +380,36 @@ export default function Contact() {
             },
             "geoRadius": "20 km",
             "name": "Sri City Area"
+          },
+          {
+            "@type": "GeoCircle",
+            "geoMidpoint": {
+              "@type": "GeoCoordinates",
+              "latitude": "13.7009",
+              "longitude": "80.0209"
+            },
+            "geoRadius": "25 km",
+            "name": "Sullurupeta Area"
+          },
+          {
+            "@type": "GeoCircle",
+            "geoMidpoint": {
+              "@type": "GeoCoordinates",
+              "latitude": "13.3340",
+              "longitude": "80.1944"
+            },
+            "geoRadius": "20 km",
+            "name": "Ponneri Area"
+          },
+          {
+            "@type": "GeoCircle",
+            "geoMidpoint": {
+              "@type": "GeoCoordinates",
+              "latitude": "12.9817",
+              "longitude": "80.1667"
+            },
+            "geoRadius": "40 km",
+            "name": "MAA Chennai Airport Service Zone"
           }
         ],
         "availableChannel": {
@@ -395,9 +425,47 @@ export default function Contact() {
         "alternateName": "MAA",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": "12.9941",
-          "longitude": "80.1709"
+          "latitude": "12.9817",
+          "longitude": "80.1667"
         }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://cabschennai.in/contact#service-airport-transfer",
+        "name": "MAA Chennai Airport Transfer Service",
+        "serviceType": "Airport Transfer",
+        "description": "24/7 reliable, safe and affordable airport transfers to and from Chennai International Airport (MAA) — fixed fares, flight tracking, meet & greet, and intercity drops to Tirupati, Sullurupeta, Sri City, Ponneri, Pondicherry and Bangalore.",
+        "provider": { "@id": "https://cabschennai.in/#organization" },
+        "areaServed": [
+          { "@type": "City", "name": "Chennai" },
+          { "@type": "City", "name": "Tirupati" },
+          { "@type": "City", "name": "Sullurupeta" },
+          { "@type": "City", "name": "Sri City" },
+          { "@type": "City", "name": "Ponneri" },
+          { "@type": "City", "name": "Gummidipoondi" }
+        ],
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "INR",
+          "lowPrice": "700",
+          "highPrice": "5500",
+          "offerCount": "20",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://cabschennai.in/contact#branch-list",
+        "name": "City Cabs Chennai Branch Network",
+        "numberOfItems": 6,
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Anna Nagar Head Office", "url": "https://cabschennai.in/contact#localbusiness-hq" },
+          { "@type": "ListItem", "position": 2, "name": "Gummidipoondi Branch", "url": "https://cabschennai.in/contact#localbusiness-gummidipoondi" },
+          { "@type": "ListItem", "position": 3, "name": "Sri City Branch", "url": "https://cabschennai.in/contact#localbusiness-sricity" },
+          { "@type": "ListItem", "position": 4, "name": "Sullurupeta Branch", "url": "https://cabschennai.in/contact#localbusiness-sullurupeta" },
+          { "@type": "ListItem", "position": 5, "name": "Ponneri Branch", "url": "https://cabschennai.in/contact#localbusiness-ponneri" },
+          { "@type": "ListItem", "position": 6, "name": "MAA Airport Counter", "url": "https://cabschennai.in/contact#localbusiness-maa-airport" }
+        ]
       }
     ]
   };
