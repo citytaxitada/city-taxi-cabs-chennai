@@ -472,8 +472,8 @@ export default function Contact() {
 
   const seo = {
     title: "Contact City Cabs Chennai | 24/7 Taxi Booking | +91 8428297982",
-    description: "Contact City Cabs Chennai for reliable taxi services across Chennai, Gummidipoondi, and Sri City. Call +91 8428297982 for 24/7 airport transfers, outstation cabs, and one-way drops.",
-    keywords: "Chennai taxi contact, cabs near me Chennai, cab near Gummidipoondi, taxi in Sri City, airport cab Chennai, City Cabs booking, drop taxi Chennai"
+    description: "Contact City Cabs Chennai for reliable, safe & affordable cab service across Chennai, Gummidipoondi, Ponneri, Sullurupeta, Sri City and MAA Airport counter. Call +91 8428297982 for 24/7 airport transfers, outstation cabs and one-way drops.",
+    keywords: "Chennai taxi contact, cabs near me Chennai, cab near Gummidipoondi, taxi in Sri City, airport cab Chennai, MAA airport cab counter, Sullurupeta cab, Ponneri taxi, Chennai airport drop taxi, City Cabs booking, drop taxi Chennai"
   };
 
   return (
