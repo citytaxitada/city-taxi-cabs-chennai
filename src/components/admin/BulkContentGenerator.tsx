@@ -232,6 +232,22 @@ export function BulkContentGenerator() {
     }
   });
 
+  // Drop any selectedIds that are no longer in the visible/filtered list,
+  // so the Generate button always reflects what the user can actually see.
+  useEffect(() => {
+    const visibleIds = new Set(filteredLocations.map(l => l.id));
+    setSelectedIds(prev => {
+      let changed = false;
+      const next = new Set<string>();
+      prev.forEach(id => {
+        if (visibleIds.has(id)) next.add(id);
+        else changed = true;
+      });
+      return changed ? next : prev;
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [districtFilter, statusFilter, locations.length]);
+
   const toggleSelect = (id: string) => {
     const newSet = new Set(selectedIds);
     if (newSet.has(id)) newSet.delete(id);
