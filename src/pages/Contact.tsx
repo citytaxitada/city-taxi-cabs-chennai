@@ -739,6 +739,74 @@ export default function Contact() {
             </div>
           </section>
 
+          {/* SEO/AEO Service Coverage & Trust Block */}
+          <section className="py-16 bg-background" aria-labelledby="coverage-heading">
+            <div className="container mx-auto px-4">
+              <h2 id="coverage-heading" className="text-3xl font-bold text-center mb-4 text-primary">
+                Reliable, Safe & Affordable Cab Service Across Chennai, Tamil Nadu & Andhra Pradesh
+              </h2>
+              <p className="text-center text-muted-foreground mb-10 max-w-3xl mx-auto text-justify">
+                City Cabs Chennai operates a 6-branch network covering Anna Nagar (HQ), Gummidipoondi, Ponneri, Sullurupeta, Sri City and a dedicated counter at Chennai International Airport (MAA). Whether you need a quick local ride, a cross-state outstation trip, or a 24/7 airport transfer, our verified drivers, GPS-tracked fleet and transparent fixed fares deliver a consistently safe, secure and affordable experience for families, corporates, NRIs and international travellers.
+              </p>
+
+              <Card className="brand-border-card rounded-lg mb-8 max-w-5xl mx-auto bg-gradient-to-br from-primary/5 to-secondary/5">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-xl text-primary">
+                    <MapPin className="h-6 w-6 flex-shrink-0" />
+                    MAA Airport Transfers — Our Most-Booked Service
+                  </CardTitle>
+                  <CardDescription className="text-base">
+                    Chennai International Airport (MAA) transfers are the #1 service chosen by our customers for intercity travel — both arrivals and departures, including red-eye and early-morning flights.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <ul className="grid md:grid-cols-2 gap-3 text-sm text-foreground/90">
+                    <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Real-time flight tracking with free wait time on delays</li>
+                    <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Meet & greet at T1 (Domestic) and T3 (International) with name board</li>
+                    <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Fixed transparent fares — no surge, no hidden charges</li>
+                    <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Sanitised AC sedans, SUVs and Tempo Travellers (4–17 seats)</li>
+                    <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Direct intercity drops: MAA → Tirupati, Sullurupeta, Sri City, Ponneri, Pondicherry, Bangalore, Vellore, Mahabalipuram</li>
+                    <li className="flex gap-2"><span className="text-primary font-bold">✓</span> 24/7 helpline, GPS-tracked rides, multilingual drivers (English, Tamil, Hindi)</li>
+                  </ul>
+                </CardContent>
+              </Card>
+
+              <div className="grid gap-6 md:grid-cols-3 max-w-5xl mx-auto mb-10">
+                <Card className="brand-border-card rounded-lg">
+                  <CardHeader>
+                    <CardTitle className="text-base text-primary">Safety First</CardTitle>
+                  </CardHeader>
+                  <CardContent className="text-sm text-muted-foreground">
+                    Police-verified, background-checked drivers. Every vehicle GPS-tracked in real time. 24/7 emergency helpline and SOS support for women and solo travellers.
+                  </CardContent>
+                </Card>
+                <Card className="brand-border-card rounded-lg">
+                  <CardHeader>
+                    <CardTitle className="text-base text-primary">Transparent Pricing</CardTitle>
+                  </CardHeader>
+                  <CardContent className="text-sm text-muted-foreground">
+                    Fixed airport fares from ₹700, sedans from ₹12/km, SUVs from ₹18/km. Instant WhatsApp quotes, no surge pricing, no hidden tolls — what you see is what you pay.
+                  </CardContent>
+                </Card>
+                <Card className="brand-border-card rounded-lg">
+                  <CardHeader>
+                    <CardTitle className="text-base text-primary">Wide Coverage</CardTitle>
+                  </CardHeader>
+                  <CardContent className="text-sm text-muted-foreground">
+                    6 physical branches plus 350+ Tamil Nadu locations served. Outstation reach across Tamil Nadu, Andhra Pradesh, Karnataka and Kerala — round-trip or one-way.
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="max-w-5xl mx-auto">
+                <h3 className="text-xl font-semibold text-primary mb-3 text-center">Cab Service Available Across</h3>
+                <p className="text-sm text-muted-foreground text-center leading-relaxed">
+                  Chennai · Anna Nagar · T Nagar · Velachery · OMR · Adyar · Guindy · Tambaram · Meenambakkam · MAA Chennai International Airport (T1 & T3) · Gummidipoondi · Ponneri · Tiruvallur · Sullurupeta · Sri City · Tada · Naidupet · Tirupati · Pondicherry · Mahabalipuram · Vellore · Kanchipuram · Bangalore · Coimbatore · Madurai · Trichy · Salem · Tanjore · Rameshwaram · Kanyakumari
+                </p>
+              </div>
+            </div>
+          </section>
+
           {/* FAQ Section with Accordion */}
           <section className="py-16 bg-secondary/5">
             <div className="container mx-auto px-4">
