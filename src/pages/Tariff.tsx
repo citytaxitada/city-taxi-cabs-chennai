@@ -35,7 +35,7 @@ const airportTransferSlabs = [
   { distance: "0-45 km", sedan: "₹1,600", suv: "₹2,200", maxiCab: "₹4,500" },
   { distance: "0-50 km", sedan: "₹1,600", suv: "₹2,400", maxiCab: "₹5,000" },
   { distance: "0-60 km", sedan: "₹1,800", suv: "₹2,700", maxiCab: "₹5,500" },
-  { distance: "0-75-120 km", sedan: "₹2,220", suv: "₹4,850", maxiCab: "₹7,700" },
+  { distance: "0-75-120 km", sedan: "₹2,220", suv: "₹4,250", maxiCab: "₹7,700" },
 ];
 
 const outstationOnewayPricing = [
@@ -60,7 +60,7 @@ const outstationOnewayPricing = [
   {
     vehicle: "Maxi Cab (Tempo Traveller, Urbania)",
     baseKm: "250 km",
-    basePrice: "₹7,000",
+    basePrice: "₹6,000",
     extraKm: "₹24/km",
     driverBata: "₹1,000/day",
     pax: "12",
@@ -72,7 +72,7 @@ const outstationRoundtripPricing = [
   {
     vehicle: "Sedan (Swift Dzire, Aura, Verna)",
     baseKmDay: "250 km/day",
-    basePrice: "₹3,650",
+    basePrice: "₹3,350",
     extraKm: "₹13/km",
     driverBata: "₹400/day",
     pax: "4",
@@ -81,7 +81,7 @@ const outstationRoundtripPricing = [
   {
     vehicle: "SUV (Innova, Crysta, Hycross)",
     baseKmDay: "250 km/day",
-    basePrice: "₹4,850",
+    basePrice: "₹4,250",
     extraKm: "₹17/km",
     driverBata: "₹600/day",
     pax: "6/7",
@@ -90,7 +90,7 @@ const outstationRoundtripPricing = [
   {
     vehicle: "Maxi Cab (Tempo Traveller, Urbania)",
     baseKmDay: "250 km/day",
-    basePrice: "₹7,000",
+    basePrice: "₹6,000",
     extraKm: "₹24/km",
     driverBata: "₹1,000/day",
     pax: "12",
@@ -107,7 +107,7 @@ const localPackagePricing = [
   { package: "9 Hours 90KM", sedan: "₹2,550", suv: "₹3,800", maxiCab: "₹5,500" },
   { package: "10 Hours 100KM", sedan: "₹2,800", suv: "₹3,800", maxiCab: "₹6,000" },
   { package: "11 Hours 110KM", sedan: "₹3,050", suv: "₹4,150", maxiCab: "₹6,500" },
-  { package: "12 Hours 120KM", sedan: "₹3,300", suv: "₹4,700", maxiCab: "₹7,000" },
+  { package: "12 Hours 120KM", sedan: "₹3,300", suv: "₹4,700", maxiCab: "₹6,000" },
 ];
 
 const popularRoutesPricing = [
@@ -191,7 +191,7 @@ const Tariff = () => {
     {
       question: "What vehicles are available for outstation trips?",
       answer:
-        "Sedan: Swift Dzire, Hyundai Aura (4 pax, 3 bags). SUV: Innova, Crysta (5 pax, 4 bags). Maxi Cab: Tempo Traveller (12-14 pax, 12 bags). All are AC, well-maintained vehicles.",
+        "Sedan: Maruti Ciaz, Swift Dzire, Hyundai Aura, Xcent, Toyota Etios (4 pax, 3 bags). SUV: Toyota Innova, Crysta, Rumion,  Mahindra Xylo, Maruti Ertiga (5 pax, 4 bags). Maxi Cab: Tempo Traveller (12-14 pax, 12 bags). All are AC, well-maintained vehicles.",
     },
     {
       question: "Is night surcharge applicable and how much?",
@@ -288,7 +288,7 @@ const Tariff = () => {
       {
         "@type": "Product",
         name: "Sedan Outstation Cab - Chennai",
-        description: "Comfortable sedan cab (Swift Dzire, Hyundai Aura) for 4 passengers with 3 bags capacity",
+        description: "Comfortable sedan cab (Maruti Ciaz,  Swift Dzire, Hyundai Aura, Xcent, Toyota Etios) for 4 passengers with 3 bags capacity",
         brand: { "@id": "https://cabschennai.in#organization" },
         offers: {
           "@type": "AggregateOffer",
@@ -303,7 +303,7 @@ const Tariff = () => {
       {
         "@type": "Product",
         name: "SUV Outstation Cab - Chennai",
-        description: "Spacious SUV cab (Toyota Innova, Crysta) for 5 passengers with 4 bags capacity",
+        description: "Spacious SUV cab (Toyota Innova, Crysta, Rumion,  Mahindra Xylo, Maruti Ertiga) for 5 passengers with 4 bags capacity",
         brand: { "@id": "https://cabschennai.in#organization" },
         offers: {
           "@type": "AggregateOffer",
@@ -557,7 +557,7 @@ const Tariff = () => {
         <section className="container px-4 py-8">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-2xl font-bold mb-4">Drop Taxi Service Rates & One Way Cab Booking Fares</h2>
-            <div className="prose prose-sm dark:prose-invert max-w-none space-y-4">
+            <div className="prose prose-sm dark:prose-invert max-w-none space-y-4 text-justify">
               <p className="text-muted-foreground leading-relaxed">
                 Looking for transparent <strong>drop taxi service rates</strong> from Chennai? Our tariff is designed for clarity — what you see is what you pay. Whether you need a <strong>one way cab booking</strong> from Chennai Airport to Pondicherry or a round-trip package to Tirupati, every fare component is listed above with no hidden surcharges. International travelers and NRIs arriving at MAA can <strong>pre-book their taxi from overseas</strong> at these exact rates, locked in at the time of reservation.
               </p>
@@ -831,7 +831,7 @@ const Tariff = () => {
 
               <div className="mt-4 p-4 bg-muted/50 rounded-lg">
                 <p className="text-sm">
-                  <strong>Extra charges:</strong> Extra hour ₹150/hr | Extra km ₹14-20/km depending on vehicle
+                  <strong>Extra charges:</strong> Extra hour ₹250/hr | Extra km ₹25 Sedan - Extra hour ₹350/hr | Extra km ₹35 SUV. Either extra hour/extra km any one will be consider for billing (whichever is higher)
                 </p>
               </div>
             </CardContent>
@@ -914,7 +914,7 @@ const Tariff = () => {
                 <div className="border rounded-lg p-5 bg-card text-center">
                   <Car className="h-12 w-12 mx-auto mb-3 text-primary" />
                   <h3 className="font-semibold text-lg mb-2">Sedan</h3>
-                  <p className="text-sm text-muted-foreground mb-3">Swift Dzire, Hyundai Aura</p>
+                  <p className="text-sm text-muted-foreground mb-3">Maruti Ciaz,  Swift Dzire, Hyundai Aura, Xcent, Toyota Etios</p>
                   <ul className="text-sm space-y-1 text-left">
                     <li>✓ 4 passengers</li>
                     <li>✓ 3 large bags</li>
@@ -930,7 +930,7 @@ const Tariff = () => {
                   </span>
                   <Car className="h-12 w-12 mx-auto mb-3 text-primary" />
                   <h3 className="font-semibold text-lg mb-2">SUV</h3>
-                  <p className="text-sm text-muted-foreground mb-3">Toyota Innova, Crysta</p>
+                  <p className="text-sm text-muted-foreground mb-3">Toyota Innova, Crysta, Rumion,  Mahindra Xylo, Maruti Ertiga</p>
                   <ul className="text-sm space-y-1 text-left">
                     <li>✓ 5 passengers</li>
                     <li>✓ 4 large bags</li>
