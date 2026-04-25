@@ -1,0 +1,15 @@
+# Defensive redirects for non-Apache hosts (Netlify / Cloudflare Pages syntax).
+# Apache hosts use .htaccess; SPA fallback on Lovable hosting is automatic.
+
+# Force www -> non-www, HTTPS
+http://www.cabschennai.in/*    https://cabschennai.in/:splat   301!
+https://www.cabschennai.in/*   https://cabschennai.in/:splat   301!
+http://cabschennai.in/*        https://cabschennai.in/:splat   301!
+
+# Legacy redirects
+/book                                              /#home                              301
+/booking                                           /#home                              301
+/reliable-cab-booking-service-in-chennai           /reliable-cab-booking-service       301
+/reliable-cab-booking-in-chennai                   /reliable-cab-booking-service       301
+/book-reliable-cabs-in-chennai                     /book-reliable-cab-in-chennai       301
+/shop                                              /                                   301
