@@ -872,30 +872,86 @@ Return ONLY the JSON object, no markdown code blocks, no other text.`;
       });
     }
 
-    // Parse the JSON from the response
-    let parsedContent;
-    try {
-      let cleanedText = generatedText
+    // Parse the JSON from the response (robust: handles truncation)
+    const parseAIJson = (raw: string, expectArray: boolean): unknown => {
+      let cleaned = raw
         .replace(/```json\s*/gi, '')
         .replace(/```\s*/gi, '')
         .trim();
-      
-      const arrayMatch = cleanedText.match(/\[[\s\S]*\]/);
-      const objectMatch = cleanedText.match(/\{[\s\S]*\}/);
-      
-      if (generateType === 'seo' && objectMatch) {
-        cleanedText = objectMatch[0];
-      } else if ((generateType === 'content' || generateType === 'faqs') && arrayMatch) {
-        cleanedText = arrayMatch[0];
+
+      const startChar = expectArray ? '[' : '{';
+      const endChar = expectArray ? ']' : '}';
+      const startIdx = cleaned.indexOf(startChar);
+      if (startIdx === -1) throw new Error('No JSON start found');
+      cleaned = cleaned.substring(startIdx);
+
+      // Try direct parse first
+      const tryParse = (s: string) => {
+        try { return JSON.parse(s); } catch { return undefined; }
+      };
+
+      let parsed = tryParse(cleaned);
+      if (parsed !== undefined) return parsed;
+
+      // Strip control chars and trailing commas
+      let repaired = cleaned
+        .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '')
+        .replace(/,\s*([}\]])/g, '$1');
+      parsed = tryParse(repaired);
+      if (parsed !== undefined) return parsed;
+
+      // Truncation repair: cut at last complete object/value, then close brackets
+      if (expectArray) {
+        // Find last "}," or "}" that closes a top-level object inside the array
+        let depth = 0;
+        let inStr = false;
+        let esc = false;
+        let lastGoodEnd = -1;
+        for (let i = 0; i < repaired.length; i++) {
+          const ch = repaired[i];
+          if (esc) { esc = false; continue; }
+          if (ch === '\\') { esc = true; continue; }
+          if (ch === '"') { inStr = !inStr; continue; }
+          if (inStr) continue;
+          if (ch === '{' || ch === '[') depth++;
+          else if (ch === '}' || ch === ']') {
+            depth--;
+            if (depth === 1 && ch === '}') lastGoodEnd = i; // inside array (depth 1 after close)
+          }
+        }
+        if (lastGoodEnd !== -1) {
+          const truncated = repaired.substring(0, lastGoodEnd + 1) + ']';
+          parsed = tryParse(truncated);
+          if (parsed !== undefined) {
+            console.warn('AI JSON was truncated; recovered partial array.');
+            return parsed;
+          }
+        }
+      } else {
+        // For object, attempt to close braces
+        const openBraces = (repaired.match(/\{/g) || []).length;
+        const closeBraces = (repaired.match(/\}/g) || []).length;
+        const missing = openBraces - closeBraces;
+        if (missing > 0) {
+          const closed = repaired.replace(/,\s*$/, '') + '}'.repeat(missing);
+          parsed = tryParse(closed);
+          if (parsed !== undefined) return parsed;
+        }
       }
-      
-      parsedContent = JSON.parse(cleanedText);
+
+      throw new Error('Unrecoverable JSON');
+    };
+
+    let parsedContent;
+    try {
+      const expectArray = generateType === 'content' || generateType === 'faqs';
+      parsedContent = parseAIJson(generatedText, expectArray);
     } catch (parseError) {
       console.error('Failed to parse AI response:', generatedText);
       return new Response(JSON.stringify({ 
         success: false, 
         error: 'Failed to parse AI response as JSON. Raw output logged.',
-        rawOutput: generatedText.substring(0, 500)
+        rawOutput: generatedText.substring(0, 800)
       }), {
         status: 500,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
