@@ -519,7 +519,7 @@ const Tariff = () => {
             <h1 className="text-4xl md:text-5xl font-bold text-center mb-4">
               Chennai Cab <span className="text-primary">Tariff 2026</span>
             </h1>
-            <p className="text-center text-lg text-muted-foreground max-w-3xl mx-auto mb-6">
+            <p className="text-lg text-muted-foreground mb-6 text-justify">
               Transparent, competitive pricing for outstation cabs, airport transfers, local packages, and group travel.
               No hidden charges.
             </p>
@@ -558,13 +558,13 @@ const Tariff = () => {
           <div className="max-w-4xl mx-auto">
             <h2 className="text-2xl font-bold mb-4">Drop Taxi Service Rates & One Way Cab Booking Fares</h2>
             <div className="prose prose-sm dark:prose-invert max-w-none space-y-4 text-justify">
-              <p className="text-muted-foreground leading-relaxed">
+              <p className="text-muted-foreground leading-relaxed text-justify">
                 Looking for transparent <strong>drop taxi service rates</strong> from Chennai? Our tariff is designed for clarity — what you see is what you pay. Whether you need a <strong>one way cab booking</strong> from Chennai Airport to Pondicherry or a round-trip package to Tirupati, every fare component is listed above with no hidden surcharges. International travelers and NRIs arriving at MAA can <strong>pre-book their taxi from overseas</strong> at these exact rates, locked in at the time of reservation.
               </p>
-              <p className="text-muted-foreground leading-relaxed">
+              <p className="text-muted-foreground leading-relaxed text-justify">
                 Our <strong>Chennai airport drop cab pricing</strong> starts from just ₹600 for destinations within 10 km — covering key areas like Meenambakkam, Pallavaram, and Chrompet. For outstation destinations, the one-way <strong>drop taxi service</strong> charges ₹14/km (sedan) with a 130 km minimum, which translates to significant savings compared to round-trip fares. Toll charges and a ₹400 daily driver allowance are the only additions, clearly disclosed before you confirm.
               </p>
-              <p className="text-muted-foreground leading-relaxed">
+              <p className="text-muted-foreground leading-relaxed text-justify">
                 We accept Visa, Mastercard, UPI, Google Pay, and cash — ensuring seamless payment for visitors from the USA, UK, UAE, Australia, and Singapore. Corporate clients benefit from consolidated monthly invoicing. Every fare includes a clean, air-conditioned vehicle with a verified, English-speaking driver and complimentary flight tracking for airport pickups.
               </p>
             </div>
