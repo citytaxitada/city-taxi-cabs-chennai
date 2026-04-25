@@ -423,6 +423,7 @@ const ChennaiToPondicherryTaxi = () => {
         <meta name="description" content={pageDescription} />
         <meta name="keywords" content={pageKeywords} />
         <link rel="canonical" href={pageUrl} />
+        <link rel="alternate" href="https://cabschennai.in/round-trip-taxi-chennai?from=Chennai&to=Pondicherry" />
 
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDescription} />
@@ -487,18 +488,35 @@ const ChennaiToPondicherryTaxi = () => {
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <Button size="lg" onClick={scrollToBooking}>
+                  <Button
+                    size="lg"
+                    onClick={scrollToBooking}
+                    className="sm:min-w-[180px] shadow-md hover:shadow-lg transition-all"
+                  >
                     <Car className="w-5 h-5 mr-2" />
                     Book Now
                   </Button>
-                  <Button size="lg" variant="outline" asChild>
-                    <a href="tel:+918428297982">
+                  <Button
+                    size="lg"
+                    asChild
+                    className="sm:min-w-[180px] bg-secondary text-secondary-foreground hover:bg-secondary/90 border-0 shadow-md hover:shadow-lg transition-all"
+                  >
+                    <a href="tel:+918428297982" aria-label="Call City Cabs Chennai">
                       <Phone className="w-5 h-5 mr-2" />
                       Call: 84282 97982
                     </a>
                   </Button>
-                  <Button size="lg" variant="outline" asChild>
-                    <a href="https://wa.me/918428297982" target="_blank" rel="noopener noreferrer">
+                  <Button
+                    size="lg"
+                    asChild
+                    className="sm:min-w-[180px] bg-whatsapp text-whatsapp-foreground hover:bg-whatsapp/90 border-0 shadow-md hover:shadow-lg transition-all"
+                  >
+                    <a
+                      href="https://wa.me/918428297982"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Chat with City Cabs Chennai on WhatsApp"
+                    >
                       <MessageCircle className="w-5 h-5 mr-2" />
                       WhatsApp
                     </a>
@@ -1047,23 +1065,45 @@ const ChennaiToPondicherryTaxi = () => {
                   Instant confirmation. Transparent fares. International cards accepted. 24/7 support in English & Tamil. Trusted by 10,000+ Indian and international travelers since 2010.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <Button size="lg" onClick={scrollToBooking}>
+                  <Button
+                    size="lg"
+                    onClick={scrollToBooking}
+                    className="sm:min-w-[180px] shadow-md hover:shadow-lg transition-all"
+                  >
                     <Car className="w-5 h-5 mr-2" />
                     Book Online
                   </Button>
-                  <Button size="lg" variant="outline" asChild>
-                    <a href="tel:+918428297982">
+                  <Button
+                    size="lg"
+                    asChild
+                    className="sm:min-w-[180px] bg-secondary text-secondary-foreground hover:bg-secondary/90 border-0 shadow-md hover:shadow-lg transition-all"
+                  >
+                    <a href="tel:+918428297982" aria-label="Call City Cabs Chennai">
                       <Phone className="w-5 h-5 mr-2" />
                       +91 84282 97982
                     </a>
                   </Button>
-                  <Button size="lg" variant="outline" asChild>
-                    <a href="https://wa.me/918428297982" target="_blank" rel="noopener noreferrer">
+                  <Button
+                    size="lg"
+                    asChild
+                    className="sm:min-w-[180px] bg-whatsapp text-whatsapp-foreground hover:bg-whatsapp/90 border-0 shadow-md hover:shadow-lg transition-all"
+                  >
+                    <a
+                      href="https://wa.me/918428297982"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Chat with City Cabs Chennai on WhatsApp"
+                    >
                       <MessageCircle className="w-5 h-5 mr-2" />
                       WhatsApp
                     </a>
                   </Button>
                 </div>
+                <p className="text-xs text-muted-foreground mt-6">
+                  Explore <Link to="/routes" className="text-primary underline">all popular routes</Link> · check our{" "}
+                  <Link to="/locations" className="text-primary underline">service area</Link> · view{" "}
+                  <Link to="/tariff" className="text-primary underline">full tariff</Link>.
+                </p>
               </div>
             </div>
           </section>
