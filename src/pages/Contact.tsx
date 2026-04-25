@@ -776,7 +776,7 @@ export default function Contact() {
                   <CardHeader>
                     <CardTitle className="text-base text-primary">Safety First</CardTitle>
                   </CardHeader>
-                  <CardContent className="text-sm text-muted-foreground">
+                  <CardContent className="p-6 pt-0 text-sm text-muted-foreground text-justify">
                     Police-verified, background-checked drivers. Every vehicle GPS-tracked in real time. 24/7 emergency helpline and SOS support for women and solo travellers.
                   </CardContent>
                 </Card>
@@ -784,7 +784,7 @@ export default function Contact() {
                   <CardHeader>
                     <CardTitle className="text-base text-primary">Transparent Pricing</CardTitle>
                   </CardHeader>
-                  <CardContent className="text-sm text-muted-foreground">
+                  <CardContent className="p-6 pt-0 text-sm text-muted-foreground text-justify">
                     Fixed airport fares from ₹700, sedans from ₹12/km, SUVs from ₹18/km. Instant WhatsApp quotes, no surge pricing, no hidden tolls — what you see is what you pay.
                   </CardContent>
                 </Card>
@@ -792,7 +792,7 @@ export default function Contact() {
                   <CardHeader>
                     <CardTitle className="text-base text-primary">Wide Coverage</CardTitle>
                   </CardHeader>
-                  <CardContent className="text-sm text-muted-foreground">
+                  <CardContent className="p-6 pt-0 text-sm text-muted-foreground text-justify">
                     6 physical branches plus 350+ Tamil Nadu locations served. Outstation reach across Tamil Nadu, Andhra Pradesh, Karnataka and Kerala — round-trip or one-way.
                   </CardContent>
                 </Card>
