@@ -460,7 +460,7 @@ const AirportTransfers = () => {
         <section className="py-12 bg-background">
           <div className="container mx-auto px-4 max-w-4xl">
             <h2 className="text-2xl md:text-3xl font-bold mb-6">Drop Cab Service from Chennai Airport for International Travelers</h2>
-            <div className="prose prose-sm dark:prose-invert max-w-none space-y-4">
+            <div className="prose prose-sm dark:prose-invert max-w-none space-y-4 text-justify">
               <p className="text-muted-foreground leading-relaxed">
                 Arriving at Chennai International Airport (MAA) and need a reliable <strong>drop cab service from Chennai airport</strong> to your destination? City Cabs Chennai specialises in seamless airport transfers for international passengers, NRIs returning home, and business travelers visiting Tamil Nadu. Unlike ride-hailing apps with unpredictable surge pricing, our <strong>airport transfer Chennai</strong> service offers fixed, transparent fares that you can <strong>pre-book from anywhere in the world</strong> before your flight lands.
               </p>
