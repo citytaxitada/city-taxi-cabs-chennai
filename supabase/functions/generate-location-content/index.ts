@@ -942,7 +942,7 @@ Return ONLY the JSON object, no markdown code blocks, no other text.`;
       throw new Error('Unrecoverable JSON');
     };
 
-    let parsedContent;
+    let parsedContent: any;
     try {
       const expectArray = generateType === 'content' || generateType === 'faqs';
       parsedContent = parseAIJson(generatedText, expectArray);
