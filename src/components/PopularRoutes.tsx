@@ -41,10 +41,10 @@ const PopularRoutes = () => {
             Book outstation cabs for these frequently traveled routes from Chennai
           </p>
           <div className="max-w-3xl mx-auto text-left">
-            <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+            <p className="text-sm text-muted-foreground leading-relaxed mb-3 text-justify">
               City Cabs Chennai offers reliable <strong>drop taxi service</strong> and <strong>one way cab booking</strong> across South India's most popular intercity corridors. Whether you're an international traveler landing at Chennai Airport or a local resident heading outstation, our transparent per-kilometre pricing means you pay only for the distance traveled — no return fare, no hidden charges.
             </p>
-            <p className="text-sm text-muted-foreground leading-relaxed">
+            <p className="text-sm text-muted-foreground leading-relaxed text-justify">
               Each route below is served by our fleet of sanitized sedans (from ₹14/km), spacious SUVs (from ₹20/km), and group-friendly Tempo Travellers. NRI visitors can <strong>pre-book their outstation cab from Chennai</strong> before arriving in India, with flight tracking and meet-and-greet service at the airport. All vehicles are GPS-tracked with 24/7 WhatsApp support — accessible from any time zone worldwide.
             </p>
           </div>
