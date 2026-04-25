@@ -156,12 +156,12 @@ const RoutePageTemplate = ({
           "itemListElement": [
             {
               "@type": "Offer",
-              "itemOffered": { "@type": "Service", "name": "Sedan (Swift Dzire, Hyundai Aura)" },
+              "itemOffered": { "@type": "Service", "name": "Sedan (Maruti Ciaz,  Swift Dzire, Hyundai Aura, Xcent, Toyota Etios)" },
               "priceSpecification": { "@type": "PriceSpecification", "price": sedanFare.replace(/[^0-9]/g, ''), "priceCurrency": "INR" }
             },
             {
               "@type": "Offer",
-              "itemOffered": { "@type": "Service", "name": "SUV (Toyota Innova, Crysta)" },
+              "itemOffered": { "@type": "Service", "name": "SUV (Toyota Innova, Crysta, Rumion,  Mahindra Xylo, Maruti Ertiga)" },
               "priceSpecification": { "@type": "PriceSpecification", "price": suvFare.replace(/[^0-9]/g, ''), "priceCurrency": "INR" }
             },
             {
@@ -330,7 +330,7 @@ const RoutePageTemplate = ({
                       </TableHeader>
                       <TableBody>
                         <TableRow>
-                          <TableCell className="font-medium">Sedan (Swift Dzire, Hyundai Aura)</TableCell>
+                          <TableCell className="font-medium">Sedan (Maruti Ciaz,  Swift Dzire, Hyundai Aura, Xcent, Toyota Etios)</TableCell>
                           <TableCell>4 Passengers</TableCell>
                           <TableCell className="font-bold text-primary">₹{sedanFare}+</TableCell>
                         </TableRow>

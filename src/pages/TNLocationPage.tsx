@@ -451,7 +451,7 @@ const TNLocationPage = () => {
               "@type": "Offer",
               "itemOffered": {
                 "@type": "Service",
-                "name": "Sedan (Swift Dzire, Hyundai Aura)",
+                "name": "Sedan (Maruti Ciaz,  Swift Dzire, Hyundai Aura, Xcent, Toyota Etios)",
                 "description": "Comfortable sedan for up to 4 passengers"
               },
               "priceSpecification": {
