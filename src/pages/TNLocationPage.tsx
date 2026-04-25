@@ -37,6 +37,8 @@ interface TNLocation {
   meta_title: string | null;
   meta_description: string | null;
   hero_description: string | null;
+  content_status?: string | null;
+  content_word_count?: number | null;
 }
 
 interface LocationContent {
