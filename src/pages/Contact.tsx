@@ -50,7 +50,7 @@ const contactFaqs = [
   },
   {
     question: "What is the one-way fare from Chennai Airport to popular destinations?",
-    answer: "One-way drop fares from Chennai Airport (MAA): To T Nagar/Anna Nagar: ₹800-1000 (Sedan), To OMR/Velachery: ₹700-900, To Pondicherry: ₹2400-2800, To Tirupati: ₹2200-2600, To Bangalore: ₹4500-5500. Fares include fuel and driver charges. Toll, parking, and night surcharges are extra. SUVs cost approximately 40% more. Get exact quotes by sharing your pickup and drop locations."
+    answer: "One-way drop fares from Chennai Airport (MAA): To T Nagar/Anna Nagar: ₹800-1000 (Sedan), To OMR/Velachery: ₹700-900, To Pondicherry: ₹3000-3300, To Tirupati: ₹3500-4200, To Bangalore: ₹6300-7000. Fares include fuel and driver charges. Toll, permit, parking, and night surcharges are extra. SUVs cost approximately 40% more. Get exact quotes by sharing your pickup and drop locations."
   },
   {
     question: "Do you provide airport transfers for both domestic and international terminals?",
@@ -81,12 +81,12 @@ const branchOffices = [
   },
   {
     name: "City Cabs Ponneri Branch",
-    address: "GNT Road, Near Railway Station, Ponneri, Thiruvallur District, Tamil Nadu 601204",
+    address: "GNT Road, Near Railway Station, NGO Nagar, Near LNG College, Ponneri, Thiruvallur District, Tamil Nadu 601204",
     mapEmbed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3886.5!2d80.1944!3d13.3340!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sPonneri%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1701590000004!5m2!1sen!2sin"
   },
   {
-    name: "City Cabs MAA Airport Counter",
-    address: "Chennai International Airport (MAA), Terminals T1 & T3, Meenambakkam, Chennai, Tamil Nadu 600027",
+    name: "City Cabs MAA Chennai Airport Branch",
+    address: "Chennai International Airport (MAA), Terminals T1 , T2, T3 & T4 Meenambakkam, Chennai, Tamil Nadu 600027",
     mapEmbed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3889.5!2d80.1667!3d12.9817!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sChennai%20International%20Airport!5e0!3m2!1sen!2sin!4v1701590000005!5m2!1sen!2sin"
   }
 ];
@@ -264,12 +264,12 @@ export default function Contact() {
       {
         "@type": "LocalBusiness",
         "@id": "https://cabschennai.in/#localbusiness-maa-airport",
-        "name": "City Cabs Chennai - MAA Airport Counter",
+        "name": "City Cabs Chennai - MAA Chennai Airport Branch",
         "telephone": "+918428297982",
         "email": "booking@cabschennai.in",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Chennai International Airport (MAA), Terminals T1 & T3, Meenambakkam",
+          "streetAddress": "Chennai International Airport (MAA), Terminals T1 , T2, T3 & T4 Meenambakkam",
           "addressLocality": "Chennai",
           "addressRegion": "Tamil Nadu",
           "postalCode": "600027",
@@ -464,7 +464,7 @@ export default function Contact() {
           { "@type": "ListItem", "position": 3, "name": "Sri City Branch", "url": "https://cabschennai.in/contact#localbusiness-sricity" },
           { "@type": "ListItem", "position": 4, "name": "Sullurupeta Branch", "url": "https://cabschennai.in/contact#localbusiness-sullurupeta" },
           { "@type": "ListItem", "position": 5, "name": "Ponneri Branch", "url": "https://cabschennai.in/contact#localbusiness-ponneri" },
-          { "@type": "ListItem", "position": 6, "name": "MAA Airport Counter", "url": "https://cabschennai.in/contact#localbusiness-maa-airport" }
+          { "@type": "ListItem", "position": 6, "name": "MAA Chennai Airport Branch", "url": "https://cabschennai.in/contact#localbusiness-maa-airport" }
         ]
       }
     ]
@@ -746,7 +746,7 @@ export default function Contact() {
                 Reliable, Safe & Affordable Cab Service Across Chennai, Tamil Nadu & Andhra Pradesh
               </h2>
               <p className="text-center text-muted-foreground mb-10 max-w-3xl mx-auto text-justify">
-                City Cabs Chennai operates a 6-branch network covering Anna Nagar (HQ), Gummidipoondi, Ponneri, Sullurupeta, Sri City and a dedicated counter at Chennai International Airport (MAA). Whether you need a quick local ride, a cross-state outstation trip, or a 24/7 airport transfer, our verified drivers, GPS-tracked fleet and transparent fixed fares deliver a consistently safe, secure and affordable experience for families, corporates, NRIs and international travellers.
+                City Cabs Chennai operates a 6-branch network covering Anna Nagar (HQ), Gummidipoondi, Ponneri, Sullurupeta, Sri City and a dedicated branch is very near Chennai International Airport (MAA). Whether you need a quick local ride, a cross-state outstation trip, or a 24/7 airport transfer, our verified drivers, GPS-tracked fleet and transparent fixed fares deliver a consistently safe, secure and affordable experience for families, corporates, NRIs and international travellers.
               </p>
 
               <Card className="brand-border-card rounded-lg mb-8 max-w-5xl mx-auto bg-gradient-to-br from-primary/5 to-secondary/5">
@@ -800,7 +800,7 @@ export default function Contact() {
 
               <div className="max-w-5xl mx-auto">
                 <h3 className="text-xl font-semibold text-primary mb-3 text-center">Cab Service Available Across</h3>
-                <p className="text-sm text-muted-foreground text-center leading-relaxed">
+                <p className="text-sm text-muted-foreground leading-relaxed text-justify">
                   Chennai · Anna Nagar · T Nagar · Velachery · OMR · Adyar · Guindy · Tambaram · Meenambakkam · MAA Chennai International Airport (T1 & T3) · Gummidipoondi · Ponneri · Tiruvallur · Sullurupeta · Sri City · Tada · Naidupet · Tirupati · Pondicherry · Mahabalipuram · Vellore · Kanchipuram · Bangalore · Coimbatore · Madurai · Trichy · Salem · Tanjore · Rameshwaram · Kanyakumari
                 </p>
               </div>
