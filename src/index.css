@@ -39,6 +39,10 @@ All colors MUST be HSL.
     --input: 214.3 31.8% 91.4%;
     --ring: 221 83% 53%;
 
+    /* Channel-specific brand colors */
+    --whatsapp: 142 70% 45%;
+    --whatsapp-foreground: 0 0% 100%;
+
     --radius: 0.5rem;
 
     --sidebar-background: 0 0% 98%;
@@ -77,6 +81,10 @@ All colors MUST be HSL.
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
+
+    /* Channel-specific brand colors (Dark Mode) */
+    --whatsapp: 142 70% 45%;
+    --whatsapp-foreground: 0 0% 100%;
 
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
