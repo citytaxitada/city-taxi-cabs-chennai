@@ -591,7 +591,7 @@ const Tariff = () => {
               </CardTitle>
             </CardHeader>
             <CardContent className="p-6">
-              <p className="text-muted-foreground mb-4">
+              <p className="text-muted-foreground mb-4 text-justify">
                 Fixed fare slabs for Chennai Airport (MAA), Chennai Central, Egmore, and Tambaram railway stations. No
                 hidden charges.
               </p>
@@ -655,7 +655,7 @@ const Tariff = () => {
               </CardTitle>
             </CardHeader>
             <CardContent className="p-6">
-              <p className="text-muted-foreground mb-4">
+              <p className="text-muted-foreground mb-4 text-justify">
                 Pay only for the distance you travel. Ideal for one-way relocations, airport drops to other cities, and
                 intercity travel.
               </p>
@@ -734,7 +734,7 @@ const Tariff = () => {
               </CardTitle>
             </CardHeader>
             <CardContent className="p-6">
-              <p className="text-muted-foreground mb-4">
+              <p className="text-muted-foreground mb-4 text-justify">
                 Best value for return journeys. Same driver stays with you. Perfect for weekend trips, multi-day tours,
                 and family vacations.
               </p>
@@ -794,7 +794,7 @@ const Tariff = () => {
               </CardTitle>
             </CardHeader>
             <CardContent className="p-6">
-              <p className="text-muted-foreground mb-4">
+              <p className="text-muted-foreground mb-4 text-justify">
                 Flexible packages for city travel, shopping, business meetings, and Chennai sightseeing.
               </p>
 
@@ -846,7 +846,7 @@ const Tariff = () => {
               </CardTitle>
             </CardHeader>
             <CardContent className="p-6">
-              <p className="text-muted-foreground mb-4">
+              <p className="text-muted-foreground mb-4 text-justify">
                 One-way drop fares for popular destinations. Prices include base fare + minimum km charges. Toll,
                 parking, permit extra.
               </p>
@@ -914,7 +914,7 @@ const Tariff = () => {
                 <div className="border rounded-lg p-5 bg-card text-center">
                   <Car className="h-12 w-12 mx-auto mb-3 text-primary" />
                   <h3 className="font-semibold text-lg mb-2">Sedan</h3>
-                  <p className="text-sm text-muted-foreground mb-3">Maruti Ciaz,  Swift Dzire, Hyundai Aura, Xcent, Toyota Etios</p>
+                  <p className="text-sm text-muted-foreground mb-3 text-justify">Maruti Ciaz,  Swift Dzire, Hyundai Aura, Xcent, Toyota Etios</p>
                   <ul className="text-sm space-y-1 text-left">
                     <li>✓ 4 passengers</li>
                     <li>✓ 3 large bags</li>
@@ -930,7 +930,7 @@ const Tariff = () => {
                   </span>
                   <Car className="h-12 w-12 mx-auto mb-3 text-primary" />
                   <h3 className="font-semibold text-lg mb-2">SUV</h3>
-                  <p className="text-sm text-muted-foreground mb-3">Toyota Innova, Crysta, Rumion,  Mahindra Xylo, Maruti Ertiga</p>
+                  <p className="text-sm text-muted-foreground mb-3 text-justify">Toyota Innova, Crysta, Rumion,  Mahindra Xylo, Maruti Ertiga</p>
                   <ul className="text-sm space-y-1 text-left">
                     <li>✓ 5 passengers</li>
                     <li>✓ 4 large bags</li>
@@ -943,7 +943,7 @@ const Tariff = () => {
                 <div className="border rounded-lg p-5 bg-card text-center">
                   <Briefcase className="h-12 w-12 mx-auto mb-3 text-primary" />
                   <h3 className="font-semibold text-lg mb-2">Maxi Cab</h3>
-                  <p className="text-sm text-muted-foreground mb-3">Tempo Traveller</p>
+                  <p className="text-sm text-muted-foreground mb-3 text-justify">Tempo Traveller</p>
                   <ul className="text-sm space-y-1 text-left">
                     <li>✓ 12-14 passengers</li>
                     <li>✓ 12+ bags</li>
@@ -1014,7 +1014,7 @@ const Tariff = () => {
           {/* CTA Section */}
           <div className="text-center space-y-6 py-8 bg-gradient-to-r from-primary/5 to-secondary/5 rounded-xl p-8">
             <h2 className="text-2xl md:text-3xl font-bold">Ready to Book Your Cab?</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-muted-foreground max-w-2xl mx-auto text-justify">
               Get instant quotes and booking confirmation. Available 24/7 for all your transportation needs.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
