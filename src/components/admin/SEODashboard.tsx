@@ -11,13 +11,15 @@ import {
   Send,
   FileText,
   Loader2,
-  CheckCircle2
+  CheckCircle2,
+  Globe
 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import SEOValidator from './SEOValidator';
 import URLIssuesTable from './URLIssuesTable';
 import KeywordsAnalyzer from './KeywordsAnalyzer';
+import HreflangPreview from './HreflangPreview';
 
 const SEODashboard = () => {
   const [activeTab, setActiveTab] = useState('issues');
@@ -141,7 +143,7 @@ const SEODashboard = () => {
       </CardHeader>
       <CardContent className="pt-0">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-3 mb-4">
+          <TabsList className="grid w-full grid-cols-4 mb-4">
             <TabsTrigger value="issues" className="gap-2">
               <AlertTriangle className="h-4 w-4" />
               SEO Issues
@@ -153,6 +155,10 @@ const SEODashboard = () => {
             <TabsTrigger value="keywords" className="gap-2">
               <Key className="h-4 w-4" />
               Keywords
+            </TabsTrigger>
+            <TabsTrigger value="hreflang" className="gap-2">
+              <Globe className="h-4 w-4" />
+              Hreflang
             </TabsTrigger>
           </TabsList>
 
@@ -166,6 +172,10 @@ const SEODashboard = () => {
 
           <TabsContent value="keywords" className="mt-0 space-y-4">
             <KeywordsAnalyzer />
+          </TabsContent>
+
+          <TabsContent value="hreflang" className="mt-0 space-y-4">
+            <HreflangPreview defaultPath="/chennai-to-pondicherry-taxi" />
           </TabsContent>
         </Tabs>
       </CardContent>
