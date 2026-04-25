@@ -1,0 +1,46 @@
+# City Cabs Chennai - Apache rewrite rules
+# Forces canonical hostname (https://cabschennai.in) for SEO
+# Eliminates www / non-www and HTTP / HTTPS duplication in Google's index.
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1) Force HTTPS
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^(.*)$ https://cabschennai.in/$1 [R=301,L,NE]
+
+  # 2) Force non-www (www.cabschennai.in -> cabschennai.in)
+  RewriteCond %{HTTP_HOST} ^www\.cabschennai\.in$ [NC]
+  RewriteRule ^(.*)$ https://cabschennai.in/$1 [R=301,L,NE]
+
+  # 3) Strip trailing slash on non-directory URLs (canonical cleanup)
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_URI} ^(.+)/$
+  RewriteRule ^(.+)/$ https://cabschennai.in/$1 [R=301,L,NE]
+
+  # 4) SPA fallback - send all unknown paths to index.html so React Router handles them
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# Cache static assets aggressively
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType text/html "access plus 1 hour"
+</IfModule>
+
+# Security headers
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" env=HTTPS
+</IfModule>

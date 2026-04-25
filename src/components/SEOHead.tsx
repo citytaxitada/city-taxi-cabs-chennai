@@ -4,9 +4,10 @@ import { siteConfig } from "@/config/seoConfig";
 interface SEOHeadProps {
   path: string; // e.g., "/" or "/about" or "/services"
   dateModified?: string; // ISO date string for freshness signals
+  noIndex?: boolean; // when true, emit robots noindex,follow (for thin/draft pages)
 }
 
-const SEOHead = ({ path, dateModified }: SEOHeadProps) => {
+const SEOHead = ({ path, dateModified, noIndex = false }: SEOHeadProps) => {
   const baseUrl = siteConfig.siteUrl;
   const fullUrl = `${baseUrl}${path === "/" ? "" : path}`;
   const currentDate = dateModified || new Date().toISOString().split('T')[0];
@@ -15,6 +16,9 @@ const SEOHead = ({ path, dateModified }: SEOHeadProps) => {
     <Helmet>
       {/* Self-referencing canonical URL for SEO */}
       <link rel="canonical" href={fullUrl} />
+
+      {/* Robots directive - noindex thin/draft pages so they don't dilute crawl budget */}
+      {noIndex && <meta name="robots" content="noindex,follow" />}
       
       {/* Freshness signals for search engines */}
       <meta name="date" content={currentDate} />

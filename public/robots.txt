@@ -1,11 +1,19 @@
-# City Cabs Chennai - Robots.txt
-# Last updated: 2026-03-08
+# City Cabs Chennai - robots.txt
+# Preferred host: https://cabschennai.in (non-www, HTTPS only)
 
 User-agent: Googlebot
 Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /auth
+Disallow: /reports
 
 User-agent: Bingbot
 Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /auth
+Disallow: /reports
 Crawl-delay: 2
 
 User-agent: Twitterbot
@@ -22,32 +30,14 @@ Allow: /
 
 User-agent: *
 Allow: /
-Crawl-delay: 5
-
-# Important pages for indexing
-Allow: /airport-transfers
-Allow: /services
-Allow: /tariff
-Allow: /faq
-Allow: /routes
-Allow: /locations
-Allow: /chennai/
-Allow: /tamil-nadu/
-Allow: /blog
-
-# Sitemap locations
-Sitemap: https://cabschennai.in/sitemap.xml
-
-# Allow all static resources
-Allow: /assets/
-Allow: /images/
-Allow: /*.css$
-Allow: /*.js$
-Allow: /*.webp$
-Allow: /*.png$
-Allow: /*.jpg$
-
-# Block admin and auth pages from indexing
 Disallow: /admin
+Disallow: /admin/
 Disallow: /auth
 Disallow: /reports
+Crawl-delay: 5
+
+# Preferred hostname (Yandex / Bing signal)
+Host: cabschennai.in
+
+# Sitemap
+Sitemap: https://cabschennai.in/sitemap.xml
