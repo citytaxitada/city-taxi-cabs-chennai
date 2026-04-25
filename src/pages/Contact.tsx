@@ -73,6 +73,21 @@ const branchOffices = [
     name: "City Cabs Sri City Branch",
     address: "Near KREA University, Central Expressway, Appaiahpalem, Chengambakkam, Sri City, Andhra Pradesh 517646",
     mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15524.5!2d79.9895!3d13.5567!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a4d3d7f8c9e1b2d%3A0x5e4a9f8c7b6d5e4a!2sSri%20City%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1701590000002!5m2!1sen!2sin"
+  },
+  {
+    name: "City Cabs Sullurupeta Branch",
+    address: "NH-16 Chennai-Kolkata Highway, Near Bus Stand, Sullurupeta, Tirupati District, Andhra Pradesh 524121",
+    mapEmbed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3884.5!2d80.0209!3d13.7009!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sSullurupeta%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1701590000003!5m2!1sen!2sin"
+  },
+  {
+    name: "City Cabs Ponneri Branch",
+    address: "GNT Road, Near Railway Station, Ponneri, Thiruvallur District, Tamil Nadu 601204",
+    mapEmbed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3886.5!2d80.1944!3d13.3340!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sPonneri%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1701590000004!5m2!1sen!2sin"
+  },
+  {
+    name: "City Cabs MAA Airport Counter",
+    address: "Chennai International Airport (MAA), Terminals T1 & T3, Meenambakkam, Chennai, Tamil Nadu 600027",
+    mapEmbed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3889.5!2d80.1667!3d12.9817!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sChennai%20International%20Airport!5e0!3m2!1sen!2sin!4v1701590000005!5m2!1sen!2sin"
   }
 ];
 
@@ -145,7 +160,14 @@ export default function Contact() {
           "closes": "23:59"
         },
         "priceRange": "₹₹",
-        "areaServed": { "@type": "City", "name": "Chennai" },
+        "areaServed": [
+          { "@type": "City", "name": "Chennai" },
+          { "@type": "City", "name": "Gummidipoondi" },
+          { "@type": "City", "name": "Ponneri" },
+          { "@type": "City", "name": "Sullurupeta" },
+          { "@type": "City", "name": "Sri City" },
+          { "@type": "Place", "name": "Chennai International Airport (MAA)" }
+        ],
         "aggregateRating": {
           "@type": "AggregateRating",
           "ratingValue": "4.8",
@@ -197,6 +219,66 @@ export default function Contact() {
           "@type": "GeoCoordinates",
           "latitude": "13.5567",
           "longitude": "79.9895"
+        }
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://cabschennai.in/#localbusiness-sullurupeta",
+        "name": "City Cabs Chennai - Sullurupeta Branch",
+        "telephone": "+918428297982",
+        "email": "booking@cabschennai.in",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "NH-16 Chennai-Kolkata Highway, Near Bus Stand",
+          "addressLocality": "Sullurupeta",
+          "addressRegion": "Andhra Pradesh",
+          "postalCode": "524121",
+          "addressCountry": "IN"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "13.7009",
+          "longitude": "80.0209"
+        }
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://cabschennai.in/#localbusiness-ponneri",
+        "name": "City Cabs Chennai - Ponneri Branch",
+        "telephone": "+918428297982",
+        "email": "booking@cabschennai.in",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "GNT Road, Near Railway Station",
+          "addressLocality": "Ponneri",
+          "addressRegion": "Tamil Nadu",
+          "postalCode": "601204",
+          "addressCountry": "IN"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "13.3340",
+          "longitude": "80.1944"
+        }
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://cabschennai.in/#localbusiness-maa-airport",
+        "name": "City Cabs Chennai - MAA Airport Counter",
+        "telephone": "+918428297982",
+        "email": "booking@cabschennai.in",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Chennai International Airport (MAA), Terminals T1 & T3, Meenambakkam",
+          "addressLocality": "Chennai",
+          "addressRegion": "Tamil Nadu",
+          "postalCode": "600027",
+          "addressCountry": "IN"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "12.9817",
+          "longitude": "80.1667"
         }
       },
       {
@@ -298,6 +380,36 @@ export default function Contact() {
             },
             "geoRadius": "20 km",
             "name": "Sri City Area"
+          },
+          {
+            "@type": "GeoCircle",
+            "geoMidpoint": {
+              "@type": "GeoCoordinates",
+              "latitude": "13.7009",
+              "longitude": "80.0209"
+            },
+            "geoRadius": "25 km",
+            "name": "Sullurupeta Area"
+          },
+          {
+            "@type": "GeoCircle",
+            "geoMidpoint": {
+              "@type": "GeoCoordinates",
+              "latitude": "13.3340",
+              "longitude": "80.1944"
+            },
+            "geoRadius": "20 km",
+            "name": "Ponneri Area"
+          },
+          {
+            "@type": "GeoCircle",
+            "geoMidpoint": {
+              "@type": "GeoCoordinates",
+              "latitude": "12.9817",
+              "longitude": "80.1667"
+            },
+            "geoRadius": "40 km",
+            "name": "MAA Chennai Airport Service Zone"
           }
         ],
         "availableChannel": {
@@ -313,17 +425,55 @@ export default function Contact() {
         "alternateName": "MAA",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": "12.9941",
-          "longitude": "80.1709"
+          "latitude": "12.9817",
+          "longitude": "80.1667"
         }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://cabschennai.in/contact#service-airport-transfer",
+        "name": "MAA Chennai Airport Transfer Service",
+        "serviceType": "Airport Transfer",
+        "description": "24/7 reliable, safe and affordable airport transfers to and from Chennai International Airport (MAA) — fixed fares, flight tracking, meet & greet, and intercity drops to Tirupati, Sullurupeta, Sri City, Ponneri, Pondicherry and Bangalore.",
+        "provider": { "@id": "https://cabschennai.in/#organization" },
+        "areaServed": [
+          { "@type": "City", "name": "Chennai" },
+          { "@type": "City", "name": "Tirupati" },
+          { "@type": "City", "name": "Sullurupeta" },
+          { "@type": "City", "name": "Sri City" },
+          { "@type": "City", "name": "Ponneri" },
+          { "@type": "City", "name": "Gummidipoondi" }
+        ],
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "INR",
+          "lowPrice": "700",
+          "highPrice": "5500",
+          "offerCount": "20",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://cabschennai.in/contact#branch-list",
+        "name": "City Cabs Chennai Branch Network",
+        "numberOfItems": 6,
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Anna Nagar Head Office", "url": "https://cabschennai.in/contact#localbusiness-hq" },
+          { "@type": "ListItem", "position": 2, "name": "Gummidipoondi Branch", "url": "https://cabschennai.in/contact#localbusiness-gummidipoondi" },
+          { "@type": "ListItem", "position": 3, "name": "Sri City Branch", "url": "https://cabschennai.in/contact#localbusiness-sricity" },
+          { "@type": "ListItem", "position": 4, "name": "Sullurupeta Branch", "url": "https://cabschennai.in/contact#localbusiness-sullurupeta" },
+          { "@type": "ListItem", "position": 5, "name": "Ponneri Branch", "url": "https://cabschennai.in/contact#localbusiness-ponneri" },
+          { "@type": "ListItem", "position": 6, "name": "MAA Airport Counter", "url": "https://cabschennai.in/contact#localbusiness-maa-airport" }
+        ]
       }
     ]
   };
 
   const seo = {
     title: "Contact City Cabs Chennai | 24/7 Taxi Booking | +91 8428297982",
-    description: "Contact City Cabs Chennai for reliable taxi services across Chennai, Gummidipoondi, and Sri City. Call +91 8428297982 for 24/7 airport transfers, outstation cabs, and one-way drops.",
-    keywords: "Chennai taxi contact, cabs near me Chennai, cab near Gummidipoondi, taxi in Sri City, airport cab Chennai, City Cabs booking, drop taxi Chennai"
+    description: "Contact City Cabs Chennai for reliable, safe & affordable cab service across Chennai, Gummidipoondi, Ponneri, Sullurupeta, Sri City and MAA Airport counter. Call +91 8428297982 for 24/7 airport transfers, outstation cabs and one-way drops.",
+    keywords: "Chennai taxi contact, cabs near me Chennai, cab near Gummidipoondi, taxi in Sri City, airport cab Chennai, MAA airport cab counter, Sullurupeta cab, Ponneri taxi, Chennai airport drop taxi, City Cabs booking, drop taxi Chennai"
   };
 
   return (
@@ -585,6 +735,74 @@ export default function Contact() {
                     </CardContent>
                   </Card>
                 ))}
+              </div>
+            </div>
+          </section>
+
+          {/* SEO/AEO Service Coverage & Trust Block */}
+          <section className="py-16 bg-background" aria-labelledby="coverage-heading">
+            <div className="container mx-auto px-4">
+              <h2 id="coverage-heading" className="text-3xl font-bold text-center mb-4 text-primary">
+                Reliable, Safe & Affordable Cab Service Across Chennai, Tamil Nadu & Andhra Pradesh
+              </h2>
+              <p className="text-center text-muted-foreground mb-10 max-w-3xl mx-auto text-justify">
+                City Cabs Chennai operates a 6-branch network covering Anna Nagar (HQ), Gummidipoondi, Ponneri, Sullurupeta, Sri City and a dedicated counter at Chennai International Airport (MAA). Whether you need a quick local ride, a cross-state outstation trip, or a 24/7 airport transfer, our verified drivers, GPS-tracked fleet and transparent fixed fares deliver a consistently safe, secure and affordable experience for families, corporates, NRIs and international travellers.
+              </p>
+
+              <Card className="brand-border-card rounded-lg mb-8 max-w-5xl mx-auto bg-gradient-to-br from-primary/5 to-secondary/5">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-xl text-primary">
+                    <MapPin className="h-6 w-6 flex-shrink-0" />
+                    MAA Airport Transfers — Our Most-Booked Service
+                  </CardTitle>
+                  <CardDescription className="text-base">
+                    Chennai International Airport (MAA) transfers are the #1 service chosen by our customers for intercity travel — both arrivals and departures, including red-eye and early-morning flights.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <ul className="grid md:grid-cols-2 gap-3 text-sm text-foreground/90">
+                    <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Real-time flight tracking with free wait time on delays</li>
+                    <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Meet & greet at T1 (Domestic) and T3 (International) with name board</li>
+                    <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Fixed transparent fares — no surge, no hidden charges</li>
+                    <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Sanitised AC sedans, SUVs and Tempo Travellers (4–17 seats)</li>
+                    <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Direct intercity drops: MAA → Tirupati, Sullurupeta, Sri City, Ponneri, Pondicherry, Bangalore, Vellore, Mahabalipuram</li>
+                    <li className="flex gap-2"><span className="text-primary font-bold">✓</span> 24/7 helpline, GPS-tracked rides, multilingual drivers (English, Tamil, Hindi)</li>
+                  </ul>
+                </CardContent>
+              </Card>
+
+              <div className="grid gap-6 md:grid-cols-3 max-w-5xl mx-auto mb-10">
+                <Card className="brand-border-card rounded-lg">
+                  <CardHeader>
+                    <CardTitle className="text-base text-primary">Safety First</CardTitle>
+                  </CardHeader>
+                  <CardContent className="text-sm text-muted-foreground">
+                    Police-verified, background-checked drivers. Every vehicle GPS-tracked in real time. 24/7 emergency helpline and SOS support for women and solo travellers.
+                  </CardContent>
+                </Card>
+                <Card className="brand-border-card rounded-lg">
+                  <CardHeader>
+                    <CardTitle className="text-base text-primary">Transparent Pricing</CardTitle>
+                  </CardHeader>
+                  <CardContent className="text-sm text-muted-foreground">
+                    Fixed airport fares from ₹700, sedans from ₹12/km, SUVs from ₹18/km. Instant WhatsApp quotes, no surge pricing, no hidden tolls — what you see is what you pay.
+                  </CardContent>
+                </Card>
+                <Card className="brand-border-card rounded-lg">
+                  <CardHeader>
+                    <CardTitle className="text-base text-primary">Wide Coverage</CardTitle>
+                  </CardHeader>
+                  <CardContent className="text-sm text-muted-foreground">
+                    6 physical branches plus 350+ Tamil Nadu locations served. Outstation reach across Tamil Nadu, Andhra Pradesh, Karnataka and Kerala — round-trip or one-way.
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="max-w-5xl mx-auto">
+                <h3 className="text-xl font-semibold text-primary mb-3 text-center">Cab Service Available Across</h3>
+                <p className="text-sm text-muted-foreground text-center leading-relaxed">
+                  Chennai · Anna Nagar · T Nagar · Velachery · OMR · Adyar · Guindy · Tambaram · Meenambakkam · MAA Chennai International Airport (T1 & T3) · Gummidipoondi · Ponneri · Tiruvallur · Sullurupeta · Sri City · Tada · Naidupet · Tirupati · Pondicherry · Mahabalipuram · Vellore · Kanchipuram · Bangalore · Coimbatore · Madurai · Trichy · Salem · Tanjore · Rameshwaram · Kanyakumari
+                </p>
               </div>
             </div>
           </section>
