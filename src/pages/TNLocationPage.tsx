@@ -544,8 +544,11 @@ const TNLocationPage = () => {
 
   return (
     <>
-      {/* SEOHead for hreflang tags (Phase 6) */}
-      <SEOHead path={`/tamil-nadu/${canonicalSlug || location.slug}`} />
+      {/* SEOHead for hreflang tags + noindex on thin/draft pages so they don't dilute crawl budget */}
+      <SEOHead
+        path={`/tamil-nadu/${canonicalSlug || location.slug}`}
+        noIndex={location.content_status !== 'published' || (location.content_word_count ?? 0) < 400}
+      />
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
