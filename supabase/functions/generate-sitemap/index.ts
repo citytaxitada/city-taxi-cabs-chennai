@@ -94,7 +94,7 @@ serve(async (req) => {
     // Fetch all active Tamil Nadu locations
     const { data: tnLocations, error } = await supabase
       .from('tn_locations')
-      .select('slug, updated_at, district, taluk')
+      .select('slug, updated_at, district, taluk, content_status, content_word_count')
       .eq('is_active', true)
       .order('slug');
 
@@ -103,61 +103,69 @@ serve(async (req) => {
       throw error;
     }
 
-    // Filter out duplicate URLs where taluk equals district (e.g., kanchipuram/kanchipuram)
+    // Filter:
+    //  1. Drop duplicate URLs where taluk equals district (e.g., kanchipuram/kanchipuram)
+    //  2. Drop thin / draft pages (word_count < 400 or status != 'published') so they
+    //     don't dilute crawl budget. Those pages also emit <meta robots="noindex">.
     const filteredTnLocations = (tnLocations || []).filter(loc => {
-      if (!loc.slug.includes('/')) return true; // Single-level slugs are fine
+      // Quality gate
+      const wc = (loc as any).content_word_count ?? 0;
+      const status = (loc as any).content_status ?? 'draft';
+      if (status !== 'published' || wc < 400) {
+        return false;
+      }
+      // Duplicate gate
+      if (!loc.slug.includes('/')) return true;
       const parts = loc.slug.split('/');
       if (parts.length === 2) {
-        // Check if district/taluk pattern where both are same
         const districtSlug = loc.district?.toLowerCase().replace(/\s+/g, '-');
         const talukSlug = loc.taluk?.toLowerCase().replace(/\s+/g, '-');
         if (districtSlug === talukSlug) {
-          console.log(`Filtering duplicate URL: /tamil-nadu/${loc.slug}`);
           return false;
         }
       }
       return true;
     });
 
-    console.log(`Found ${tnLocations?.length || 0} active TN locations, ${filteredTnLocations.length} after filtering duplicates`);
+    console.log(`Found ${tnLocations?.length || 0} active TN locations, ${filteredTnLocations.length} after quality+dedupe filtering`);
 
     const today = new Date().toISOString().split('T')[0];
 
-    // Generate URL entries for static pages
-    const staticUrls = staticPages.map(page => `
+    const buildUrl = (path: string, priority: string, changefreq: string, lastmod: string = today) => `
   <url>
-    <loc>${HOST}${page.path}</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>${page.changefreq}</changefreq>
-    <priority>${page.priority}</priority>
-  </url>`).join('');
+    <loc>${HOST}${path}</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>${changefreq}</changefreq>
+    <priority>${priority}</priority>
+  </url>`;
 
-    // Generate URL entries for Chennai localities
-    const chennaiUrls = chennaiLocalities.map(locality => `
-  <url>
-    <loc>${HOST}/chennai/${locality}</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>`).join('');
+    // Static pages
+    const staticUrls = staticPages.map(p => buildUrl(p.path, p.priority, p.changefreq)).join('');
 
-    // Generate URL entries for Tamil Nadu locations (using filtered list)
+    // Dedicated route landing pages
+    const dedicatedRouteUrls = dedicatedRoutePages.map(r => buildUrl(r.path, r.priority, 'weekly')).join('');
+
+    // Other route hub anchors (deep links into /routes#chennai-coimbatore)
+    const routeAnchorUrls = routeHubAnchors.map(slug => buildUrl(`/routes#${slug}`, '0.6', 'weekly')).join('');
+
+    // Chennai localities
+    const chennaiUrls = chennaiLocalities.map(loc => buildUrl(`/chennai/${loc}`, '0.7', 'weekly')).join('');
+
+    // Tamil Nadu locations (quality-filtered)
     const tnUrls = filteredTnLocations.map(loc => {
-      const lastmod = loc.updated_at 
+      const lastmod = loc.updated_at
         ? new Date(loc.updated_at).toISOString().split('T')[0]
         : today;
-      return `
-  <url>
-    <loc>${HOST}/tamil-nadu/${loc.slug}</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>`;
+      return buildUrl(`/tamil-nadu/${loc.slug}`, '0.7', 'weekly', lastmod);
     }).join('');
 
-    const totalUrls = staticPages.length + chennaiLocalities.length + filteredTnLocations.length;
+    const totalUrls =
+      staticPages.length +
+      dedicatedRoutePages.length +
+      routeHubAnchors.length +
+      chennaiLocalities.length +
+      filteredTnLocations.length;
 
-    // Combine all URLs into sitemap XML
     const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -165,10 +173,14 @@ serve(async (req) => {
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
   <!-- Generated on ${today} -->
   <!-- Static Pages: ${staticPages.length} -->
+  <!-- Dedicated Route Pages: ${dedicatedRoutePages.length} -->
+  <!-- Route Hub Anchors: ${routeHubAnchors.length} -->
   <!-- Chennai Localities: ${chennaiLocalities.length} -->
-  <!-- Tamil Nadu Locations: ${filteredTnLocations.length} (filtered from ${tnLocations?.length || 0}) -->
+  <!-- Tamil Nadu Locations (published, >=400 words): ${filteredTnLocations.length} of ${tnLocations?.length || 0} -->
   <!-- Total URLs: ${totalUrls} -->
 ${staticUrls}
+${dedicatedRouteUrls}
+${routeAnchorUrls}
 ${chennaiUrls}
 ${tnUrls}
 </urlset>`;
