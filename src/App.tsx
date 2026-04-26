@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Skeleton } from "@/components/ui/skeleton";
+import { allRoutes } from "@/data/allRoutes";
 import { AssistantStateProvider } from "@/hooks/useAssistantState";
 
 // Eagerly loaded - critical for initial render
@@ -165,9 +166,21 @@ const App = () => (
           <Route path="/chennai-to-tirupati-taxi" element={<Suspense fallback={<PageLoader />}><ChennaiToTirupatiCab /></Suspense>} />
           <Route path="/chennai-to-tirupati-cab" element={<Navigate to="/chennai-to-tirupati-taxi" replace />} />
           <Route path="/chennai-to-bangalore-taxi" element={<Suspense fallback={<PageLoader />}><ChennaiToBangaloreTaxi /></Suspense>} />
-          {/* Dynamic catch-all for the remaining 47 /chennai-to-{dest}-taxi pages.
-              Content sourced from src/data/routeContent.ts; unknown destinations 301 to /routes. */}
-          <Route path="/chennai-to-:dest-taxi" element={<Suspense fallback={<PageLoader />}><DynamicRoutePage /></Suspense>} />
+          {/* Explicit routes for the remaining 45 /chennai-to-{dest}-taxi pages.
+              React Router v6 cannot match partial-segment params (e.g. /chennai-to-:dest-taxi),
+              so we register one Route per destination from allRoutes. Bespoke pages above take precedence. */}
+          {allRoutes
+            .filter((r) => !["chennai-pondicherry", "chennai-tirupati", "chennai-bangalore"].includes(r.id))
+            .map((r) => {
+              const dest = r.id.replace(/^chennai-/, "");
+              return (
+                <Route
+                  key={r.id}
+                  path={`/chennai-to-${dest}-taxi`}
+                  element={<Suspense fallback={<PageLoader />}><DynamicRoutePage /></Suspense>}
+                />
+              );
+            })}
           
           {/* Service Landing Pages */}
           <Route path="/outstation-taxi-chennai" element={<Suspense fallback={<PageLoader />}><OutstationTaxiChennai /></Suspense>} />
