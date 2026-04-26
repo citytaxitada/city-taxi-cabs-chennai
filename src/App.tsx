@@ -43,6 +43,7 @@ const TNLocationPage = lazy(() => import("./pages/TNLocationPage"));
 const Sitemap = lazy(() => import("./pages/Sitemap"));
 const AirportTransfers = lazy(() => import("./pages/AirportTransfers"));
 const IndexNowKey = lazy(() => import("./pages/IndexNowKey"));
+const Review = lazy(() => import("./pages/Review"));
 
 // New Route & Service Pages
 const ChennaiToPondicherryTaxi = lazy(() => import("./pages/ChennaiToPondicherryTaxi"));
@@ -196,6 +197,8 @@ const App = () => (
           
           {/* IndexNow key verification */}
           <Route path="/dd6a039fe78d4a1e9ac833c53719014a.txt" element={<Suspense fallback={null}><IndexNowKey /></Suspense>} />
+          {/* Google review redirect (QR card / post-trip WhatsApp) — noindex */}
+          <Route path="/review" element={<Suspense fallback={null}><Review /></Suspense>} />
           {/* Redirect common booking URLs to homepage */}
           <Route path="/book" element={<Navigate to="/#home" replace />} />
           <Route path="/booking" element={<Navigate to="/#home" replace />} />

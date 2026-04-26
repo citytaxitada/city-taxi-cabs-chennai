@@ -15,7 +15,7 @@ const Footer = lazy(() => import("@/components/Footer"));
 const NightTaxiChennai = () => {
   const currentDate = new Date().toISOString().split("T")[0];
   const pageUrl = "https://cabschennai.in/night-taxi-chennai";
-  const pageTitle = "24 Hour Taxi Chennai | Late Night & Early Morning Cab";
+  const pageTitle = "24-Hour Taxi Chennai | Night Cab from ₹399 · 4.8★";
   const pageDescription = "Round-the-clock cab service in Chennai. Late-night pickups, early-morning airport runs, red-eye flight transfers. Safe, GPS-tracked, verified drivers.";
 
   const faqs = [

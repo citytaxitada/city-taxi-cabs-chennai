@@ -15,7 +15,7 @@ const Footer = lazy(() => import("@/components/Footer"));
 const CorporateCabChennai = () => {
   const currentDate = new Date().toISOString().split("T")[0];
   const pageUrl = "https://cabschennai.in/corporate-cab-chennai";
-  const pageTitle = "Corporate Cab Chennai | Employee Transport | Monthly";
+  const pageTitle = "Corporate Cab Chennai | Monthly Pass · GST · 4.8★";
   const pageDescription = "Corporate cab service in Chennai for employee transport, client meetings & business travel. Monthly packages, dedicated drivers. GST invoice. Book now!";
 
   const faqs = [
