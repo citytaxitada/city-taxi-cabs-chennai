@@ -88,6 +88,9 @@ const VALID_ROUTES = new Set([
   '/delivery-policy', '/data-deletion', '/best-practices', '/sitemap',
   '/tamil-nadu', '/admin', '/auth', '/reports', '/admin/settings',
   '/chennai-to-bangalore-taxi', '/chennai-to-pondicherry-taxi', '/chennai-to-tirupati-cab',
+  // Service landing pages (added 2026-04-26 — were missing, causing false-positive broken-link errors)
+  '/luxury-car-rental-chennai', '/tempo-traveller-chennai', '/corporate-cab-chennai',
+  '/night-taxi-chennai', '/wedding-car-hire-chennai',
 ]);
 
 // Add dynamic routes
