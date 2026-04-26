@@ -55,6 +55,9 @@ const captureHead = (): MetaSnapshot => {
     ogUrl: content('meta[property="og:url"]'),
     twitterTitle: content('meta[name="twitter:title"]'),
     twitterDescription: content('meta[name="twitter:description"]'),
+    ogImage: content('meta[property="og:image"]'),
+    twitterImage: content('meta[name="twitter:image"]'),
+    twitterCard: content('meta[name="twitter:card"]'),
   };
 };
 
