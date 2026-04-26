@@ -44,25 +44,30 @@ const QuickEnquiryForm = ({ from, to }: QuickEnquiryFormProps) => {
     try {
       const today = new Date();
       const tomorrow = new Date(today.getTime() + 86400000);
+      // booking_reference is auto-assigned by the set_booking_reference trigger
+      // (CCYYMMDD… format). The TS row type requires it, so we cast.
+      const payload = {
+        service_type: "outstation_oneway" as const,
+        pickup_locations: [{ address: from }] as unknown as never,
+        dropoff_locations: [{ address: to }] as unknown as never,
+        pickup_date: tomorrow.toISOString().split("T")[0],
+        pickup_time: "09:00",
+        customer_name: parsed.data.customer_name,
+        customer_phone: parsed.data.customer_phone,
+        customer_email: "enquiry@cabschennai.in",
+        adults: 1,
+        kids: 0,
+        bags_23kg: 0,
+        bags_15kg: 0,
+        base_fare: 0,
+        total_fare: 0,
+        special_notes: `Quick enquiry from ${from} → ${to} drop taxi page`,
+      };
+
       const { data, error } = await supabase
         .from("bookings")
-        .insert([{
-          service_type: "outstation_oneway",
-          pickup_locations: [{ address: from }] as unknown as never,
-          dropoff_locations: [{ address: to }] as unknown as never,
-          pickup_date: tomorrow.toISOString().split("T")[0],
-          pickup_time: "09:00",
-          customer_name: parsed.data.customer_name,
-          customer_phone: parsed.data.customer_phone,
-          customer_email: "enquiry@cabschennai.in",
-          adults: 1,
-          kids: 0,
-          bags_23kg: 0,
-          bags_15kg: 0,
-          base_fare: 0,
-          total_fare: 0,
-          special_notes: `Quick enquiry from ${from} → ${to} drop taxi page`,
-        }])
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        .insert([payload as any])
         .select("booking_reference")
         .single();
 
