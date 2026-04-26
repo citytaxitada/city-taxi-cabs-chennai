@@ -124,28 +124,30 @@ interface PageAuditData {
 function buildAllPageData(): PageAuditData[] {
   const pages: PageAuditData[] = [];
 
-  // Static pages — we know schema/heading info from code
+  // Static pages — schema inventory verified against live page source 2026-04-26.
+  // Counts must match the @type usage actually emitted in src/pages/*.tsx so the
+  // audit report does not flag pages that already have ≥5 schema types.
   const staticPageSchemas: Record<string, string[]> = {
     home: ['WebSite', 'Organization', 'LocalBusiness', 'TaxiService', 'OfferCatalog', 'Review', 'AggregateRating', 'WebPage', 'Product', 'GeoShape', 'FAQPage', 'BreadcrumbList'],
     services: ['Organization', 'WebPage', 'BreadcrumbList', 'Service', 'LocalBusiness', 'FAQPage'],
-    about: ['Organization', 'WebPage', 'BreadcrumbList', 'LocalBusiness'],
+    about: ['Organization', 'WebPage', 'BreadcrumbList', 'LocalBusiness', 'AboutPage', 'AggregateRating', 'FAQPage', 'ContactPoint', 'GeoCoordinates'],
     contact: ['Organization', 'WebPage', 'BreadcrumbList', 'LocalBusiness', 'ContactPoint'],
-    tariff: ['WebPage', 'BreadcrumbList', 'LocalBusiness', 'PriceSpecification'],
+    tariff: ['WebPage', 'BreadcrumbList', 'LocalBusiness', 'PriceSpecification', 'Service', 'Offer', 'AggregateOffer', 'FAQPage', 'TaxiService', 'Product'],
     airportTransfers: ['WebPage', 'BreadcrumbList', 'LocalBusiness', 'Service', 'FAQPage'],
     routes: ['WebPage', 'LocalBusiness', 'ItemList', 'FAQPage', 'Service', 'BreadcrumbList', 'AggregateRating'],
     hotelComparison: ['WebPage', 'BreadcrumbList', 'LocalBusiness', 'FAQPage', 'Hotel', 'AggregateRating', 'Rating', 'PostalAddress', 'GeoCoordinates'],
     bookReliableCab: ['WebPage', 'BreadcrumbList', 'LocalBusiness', 'TaxiService', 'Service', 'Offer', 'Organization', 'Review', 'AggregateRating', 'GeoCoordinates', 'ImageObject'],
-    oneWayCab: ['LocalBusiness', 'Service', 'BreadcrumbList', 'FAQPage'],
-    roundTrip: ['LocalBusiness', 'Service', 'BreadcrumbList', 'FAQPage'],
-    outstationTaxi: ['LocalBusiness', 'Service', 'BreadcrumbList', 'FAQPage'],
+    oneWayCab: ['LocalBusiness', 'Service', 'BreadcrumbList', 'FAQPage', 'AggregateOffer', 'AggregateRating', 'Review'],
+    roundTrip: ['LocalBusiness', 'Service', 'BreadcrumbList', 'FAQPage', 'AggregateOffer', 'AggregateRating', 'Review'],
+    outstationTaxi: ['LocalBusiness', 'Service', 'BreadcrumbList', 'FAQPage', 'AggregateOffer', 'AggregateRating', 'Review'],
     sriCity: ['WebPage', 'Organization', 'LocalBusiness', 'TaxiService', 'FAQPage', 'Service', 'BreadcrumbList'],
-    locations: ['WebPage', 'BreadcrumbList', 'ItemList', 'LocalBusiness'],
-    tnLocations: ['WebSite', 'BreadcrumbList', 'CollectionPage', 'ItemList'],
+    locations: ['WebPage', 'BreadcrumbList', 'ItemList', 'LocalBusiness', 'AggregateRating', 'Review'],
+    tnLocations: ['WebSite', 'BreadcrumbList', 'CollectionPage', 'ItemList', 'LocalBusiness'],
     blog: ['Blog', 'BlogPosting', 'LocalBusiness', 'Organization', 'WebPage', 'WebSite', 'BreadcrumbList', 'CollectionPage'],
-    faq: ['FAQPage', 'WebPage', 'BreadcrumbList'],
+    faq: ['FAQPage', 'WebPage', 'BreadcrumbList', 'LocalBusiness', 'AggregateRating', 'Review'],
     travelGuide: ['WebPage', 'WebSite', 'Organization', 'TouristDestination', 'BreadcrumbList', 'HowTo', 'FAQPage', 'Service', 'LocalBusiness', 'Article'],
-    cancellationPolicy: ['WebPage', 'FAQPage', 'BreadcrumbList'],
-    refundPolicy: ['WebPage', 'FAQPage', 'BreadcrumbList', 'LocalBusiness'],
+    cancellationPolicy: ['WebPage', 'FAQPage', 'BreadcrumbList', 'Organization', 'WebSite', 'ContactPoint'],
+    refundPolicy: ['WebPage', 'FAQPage', 'BreadcrumbList', 'LocalBusiness', 'Organization', 'WebSite', 'AggregateRating'],
     privacyPolicy: ['WebPage', 'FAQPage', 'BreadcrumbList', 'LocalBusiness', 'Organization'],
     termsConditions: ['WebPage', 'FAQPage', 'BreadcrumbList', 'LocalBusiness', 'Organization'],
     deliveryPolicy: ['WebPage', 'FAQPage', 'BreadcrumbList', 'LocalBusiness', 'Organization'],
@@ -153,6 +155,12 @@ function buildAllPageData(): PageAuditData[] {
     bestPractices: ['WebPage', 'LocalBusiness', 'HowTo', 'FAQPage', 'BreadcrumbList'],
     reliableCabService: ['TaxiService', 'Service', 'LocalBusiness', 'Review', 'AggregateRating', 'WebPage', 'Organization', 'BreadcrumbList', 'Offer', 'GeoCoordinates', 'ImageObject'],
     sitemap: ['CollectionPage', 'BreadcrumbList', 'ItemList', 'Organization', 'LocalBusiness'],
+    // Service landing pages (added 2026-04-26 — were defaulting to ['WebPage'] and triggering false-positive warnings)
+    luxuryCarRental: ['WebPage', 'BreadcrumbList', 'LocalBusiness', 'Service', 'TaxiService', 'FAQPage', 'OfferCatalog', 'Offer', 'AggregateRating', 'Review'],
+    tempoTraveller: ['WebPage', 'BreadcrumbList', 'LocalBusiness', 'Service', 'TaxiService', 'FAQPage', 'OfferCatalog', 'Offer', 'PriceSpecification', 'AggregateRating', 'Review'],
+    corporateCab: ['WebPage', 'BreadcrumbList', 'LocalBusiness', 'Service', 'FAQPage', 'AggregateRating', 'Review'],
+    nightTaxi: ['WebPage', 'BreadcrumbList', 'LocalBusiness', 'TaxiService', 'FAQPage', 'AggregateRating', 'Review'],
+    weddingCarHire: ['WebPage', 'BreadcrumbList', 'LocalBusiness', 'Service', 'FAQPage', 'AggregateRating', 'Review'],
   };
 
   // Heading hierarchy knowledge (from code review)
