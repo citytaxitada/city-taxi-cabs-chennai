@@ -556,6 +556,48 @@ export type Database = {
         }
         Relationships: []
       }
+      seo_keyword_tracker: {
+        Row: {
+          checked_at: string
+          created_at: string
+          current_position: number | null
+          difficulty: string | null
+          id: string
+          keyword: string
+          notes: string | null
+          previous_position: number | null
+          search_volume: number | null
+          target_url: string
+          updated_at: string
+        }
+        Insert: {
+          checked_at?: string
+          created_at?: string
+          current_position?: number | null
+          difficulty?: string | null
+          id?: string
+          keyword: string
+          notes?: string | null
+          previous_position?: number | null
+          search_volume?: number | null
+          target_url: string
+          updated_at?: string
+        }
+        Update: {
+          checked_at?: string
+          created_at?: string
+          current_position?: number | null
+          difficulty?: string | null
+          id?: string
+          keyword?: string
+          notes?: string | null
+          previous_position?: number | null
+          search_volume?: number | null
+          target_url?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       seo_tool_logs: {
         Row: {
           action: string
