@@ -1,41 +1,52 @@
-# Add SEOHead full-meta snapshot tests for sample dynamic routes
+## Goal
 
-Extend the existing Vitest suite with a dedicated snapshot test that locks the SEO head shape (title, description, canonical, robots, OG, Twitter) for a representative sample of `/chennai-to-{dest}-taxi` pages, plus targeted `noIndex` behaviour checks.
+Add Vitest coverage for two gaps in the dynamic route page tests:
 
-## What gets created
+1. The `RouteNotFound` fallback inside `DynamicRoutePage` — verify it renders the missing `routeId`, the failure reason, and emits a `noindex,follow` robots meta via `SEOHead`.
+2. Extend the existing SEOHead snapshot tests to also lock the `og:image` and `twitter:image` tags (plus `twitter:card`) for the same sample of dynamic destinations.
 
-**New file** `src/pages/routes/__tests__/SEOHead.snapshot.test.tsx`
+No production code changes. Tests only.
 
-Two `describe` blocks:
+## Changes
 
-### 1. Full-meta snapshot for 5 sample destinations
-- Sample list: `vellore`, `mahabalipuram`, `ooty`, `bangalore`, `kanyakumari` — chosen to cover short / medium / long distance, bespoke (`bangalore`) vs dynamic, and verylong (`kanyakumari`).
-- Renders `<DynamicRoutePage destOverride={dest} />` inside `MemoryRouter` with the matching `initialEntries`.
-- A `captureHead()` helper reads the live `document.head` after react-helmet commits and returns a `MetaSnapshot` object: `title`, `description`, `keywords`, `canonical[]`, `robots`, `og:title/description/url`, `twitter:title/description`.
-- Strong assertions (not just snapshot):
-  - `title` exactly equals `Chennai to ${to} Taxi ₹${sedan} | One Way 40% Off`
-  - `description` starts with `Chennai to ${to} drop taxi from ₹${sedan}.` and ends with `Book now — call 84282 97982!`
-  - `keywords` contains `Chennai to ${to} cab` and `${to} drop taxi`
-  - `canonical` array contains `https://cabschennai.in/chennai-to-${dest}-taxi`
-  - `robots` is `null` (public pages must be indexable)
-  - OG and Twitter title/description match the page's title/description
-- Plus a small inline `toMatchSnapshot()` of the **structural** subset (title, canonical, robots, hasOg, hasTwitter, first 40 chars of description) — locks layout without churning on copy tweaks.
+### 1. New file: `src/pages/routes/__tests__/RouteNotFound.test.tsx`
 
-### 2. `noIndex` behaviour
-- `SEOHead path="/x" noIndex` → `<meta name="robots" content="noindex,follow">` is present.
-- `SEOHead path="/about"` (default) → no `robots` meta at all.
-- `DynamicRoutePage destOverride="nonexistent-zzz"` → fallback path renders robots `noindex,follow` (validates the safety net we added earlier).
+Renders `<DynamicRoutePage destOverride="nonexistent-zzz" />` inside `MemoryRouter` and asserts:
 
-## Test hygiene
-- `beforeEach` cleans `document.title` and removes any react-helmet-injected `meta` / `canonical` from previous tests so snapshots stay deterministic.
-- Mocks `@/integrations/supabase/client` to a no-op so QuickEnquiryForm doesn't trip the test.
+- Heading `Route not found` is in the document.
+- The displayed `routeId` text contains `chennai-nonexistent-zzz`.
+- The reason line shows `missing from both allRoutes and routeContentMap`.
+- A "Browse all routes" link is present pointing to `/routes`.
+- After `waitFor`, `meta[name="robots"]` is `noindex,follow`.
+- A second case with `destOverride={undefined}` (passed by rendering with no override and an empty route param) confirms the `(none)` routeId branch — covered by mounting `<DynamicRoutePage />` under a `MemoryRouter` route that doesn't supply `:dest`.
 
-## Files
+Supabase client is mocked the same way as the existing tests.
 
-Created
-- `src/pages/routes/__tests__/SEOHead.snapshot.test.tsx`
+### 2. Update `src/pages/routes/__tests__/SEOHead.snapshot.test.tsx`
 
-No production code, schema, or config changes — purely additive tests. Total runtime expected ~4 s for 8 cases.
+Inside the existing `it.each(SAMPLE_DESTS)` block:
 
-## Verification step
-After write, run `bunx vitest run src/pages/routes/__tests__/SEOHead.snapshot.test.tsx` and report the result (and the generated `__snapshots__` file).
+- Extend `MetaSnapshot` with `ogImage`, `twitterImage`, `twitterCard`.
+- Capture them in `captureHead()` via `meta[property="og:image"]`, `meta[name="twitter:image"]`, `meta[name="twitter:card"]`.
+- Add hard assertions:
+  - `snap.ogImage === "https://cabschennai.in/og-image.jpg"`
+  - `snap.twitterImage === snap.ogImage` (parity)
+  - `snap.twitterCard === "summary_large_image"`
+- Add the three fields to the `toMatchSnapshot()` payload (`ogImage`, `twitterImage`, `twitterCard`) so drift in social-card images is caught.
+- Update `resetHead()` selector list — already covers `meta[property^="og:"]` and `meta[name^="twitter:"]`, no change needed.
+
+Existing snapshot file (`__snapshots__/SEOHead.snapshot.test.tsx.snap`) will be regenerated on first run; expected diff is the addition of the three new keys per route. Acceptable since snapshots haven't shipped externally.
+
+## Verification
+
+Run `bun run test`. Expect:
+
+- All previously passing tests still pass.
+- 1 new test file (`RouteNotFound.test.tsx`) with 2 cases passing.
+- Updated snapshot test: 5 routes × extended assertions; snapshots auto-update on first run, then stable.
+
+## Out of scope
+
+- No changes to `SEOHead.tsx`, `DynamicRoutePage.tsx`, or `RoutePageTemplate.tsx`.
+- No new sample destinations.
+- No changes to migrations or runtime behaviour.
