@@ -7,9 +7,55 @@ const corsHeaders = {
 };
 
 const HOST = 'https://cabschennai.in';
+const BUILD_DATE = '2026-04-26';
 
-// Static pages with their priorities and change frequencies
-const staticPages = [
+// ============================================================
+// PAGE_LASTMOD — keep in sync with src/config/pageLastmod.ts
+// Real edit dates per route. Avoids stamping every URL with today.
+// ============================================================
+const PAGE_LASTMOD: Record<string, string> = {
+  '/': '2026-04-26',
+  '/services': '2026-04-20',
+  '/tariff': '2026-04-15',
+  '/about': '2026-03-10',
+  '/contact': '2026-04-25',
+  '/faq': '2026-04-10',
+  '/blog': '2026-04-22',
+  '/travel-guide': '2026-04-05',
+  '/routes': '2026-04-25',
+  '/locations': '2026-04-18',
+  '/sri-city': '2026-03-28',
+  '/hotel-comparison': '2026-03-15',
+  '/airport-transfers': '2026-04-12',
+  '/outstation-taxi-chennai': '2026-04-12',
+  '/one-way-cab-chennai': '2026-04-12',
+  '/round-trip-taxi-chennai': '2026-04-12',
+  '/cab-booking-chennai': '2026-04-26',
+  '/luxury-car-rental-chennai': '2026-04-08',
+  '/tempo-traveller-chennai': '2026-04-08',
+  '/corporate-cab-chennai': '2026-04-08',
+  '/night-taxi-chennai': '2026-04-25',
+  '/wedding-car-hire-chennai': '2026-04-08',
+  '/chennai-to-pondicherry-taxi': '2026-04-25',
+  '/chennai-to-tirupati-cab': '2026-04-15',
+  '/chennai-to-bangalore-taxi': '2026-04-15',
+  '/tamil-nadu': '2026-04-22',
+  '/sitemap': '2026-04-26',
+  '/privacy-policy': '2025-12-01',
+  '/terms-conditions': '2025-12-01',
+  '/cancellation-policy': '2025-12-01',
+  '/refund-policy': '2025-12-01',
+  '/delivery-policy': '2025-12-01',
+  '/best-practices': '2025-12-01',
+  '/data-deletion': '2025-12-01',
+};
+
+const lm = (path: string) => PAGE_LASTMOD[path] ?? BUILD_DATE;
+
+// ============================================================
+// SPLIT 1: PAGES — core, service, landing, policy
+// ============================================================
+const corePages = [
   { path: '/', priority: '1.0', changefreq: 'daily' },
   { path: '/services', priority: '0.9', changefreq: 'weekly' },
   { path: '/tariff', priority: '0.8', changefreq: 'weekly' },
@@ -26,6 +72,14 @@ const staticPages = [
   { path: '/outstation-taxi-chennai', priority: '0.9', changefreq: 'weekly' },
   { path: '/one-way-cab-chennai', priority: '0.9', changefreq: 'weekly' },
   { path: '/round-trip-taxi-chennai', priority: '0.9', changefreq: 'weekly' },
+  // Consolidated cab-booking landing (replaces the two duplicate URLs)
+  { path: '/cab-booking-chennai', priority: '0.85', changefreq: 'weekly' },
+  { path: '/luxury-car-rental-chennai', priority: '0.85', changefreq: 'weekly' },
+  { path: '/tempo-traveller-chennai', priority: '0.85', changefreq: 'weekly' },
+  { path: '/corporate-cab-chennai', priority: '0.85', changefreq: 'weekly' },
+  { path: '/night-taxi-chennai', priority: '0.85', changefreq: 'weekly' },
+  { path: '/wedding-car-hire-chennai', priority: '0.85', changefreq: 'weekly' },
+  { path: '/tamil-nadu', priority: '0.8', changefreq: 'weekly' },
   { path: '/sitemap', priority: '0.5', changefreq: 'monthly' },
   { path: '/privacy-policy', priority: '0.3', changefreq: 'yearly' },
   { path: '/terms-conditions', priority: '0.3', changefreq: 'yearly' },
@@ -34,52 +88,58 @@ const staticPages = [
   { path: '/delivery-policy', priority: '0.3', changefreq: 'yearly' },
   { path: '/best-practices', priority: '0.3', changefreq: 'yearly' },
   { path: '/data-deletion', priority: '0.3', changefreq: 'yearly' },
-  { path: '/tamil-nadu', priority: '0.9', changefreq: 'weekly' },
-  // Landing pages
-  { path: '/book-reliable-cab-in-chennai', priority: '0.8', changefreq: 'weekly' },
-  { path: '/reliable-cab-booking-service', priority: '0.7', changefreq: 'weekly' },
-  { path: '/luxury-car-rental-chennai', priority: '0.85', changefreq: 'weekly' },
-  { path: '/tempo-traveller-chennai', priority: '0.85', changefreq: 'weekly' },
-  { path: '/corporate-cab-chennai', priority: '0.85', changefreq: 'weekly' },
-  { path: '/night-taxi-chennai', priority: '0.85', changefreq: 'weekly' },
-  { path: '/wedding-car-hire-chennai', priority: '0.85', changefreq: 'weekly' },
 ];
 
-// All outstation route landing pages — each gets a /chennai-to-{slug}-taxi or -cab page
-// Mirrors src/data/allRoutes.ts. Use 'taxi' suffix for all to match published patterns
-// where dedicated landing pages exist; routes without a dedicated page are still
-// linked from /routes (the canonical hub) so Google can discover them.
+// ============================================================
+// SPLIT 2: ROUTES — dedicated /chennai-to-* landing pages only.
+// Fragment URLs (e.g. /routes#chennai-coimbatore) are NEVER emitted —
+// they are not separately indexable per Google guidelines.
+// ============================================================
 const dedicatedRoutePages = [
-  { path: '/chennai-to-pondicherry-taxi', priority: '0.9' },
-  { path: '/chennai-to-tirupati-cab', priority: '0.9' },
-  { path: '/chennai-to-bangalore-taxi', priority: '0.9' },
+  { path: '/chennai-to-pondicherry-taxi', priority: '0.9', changefreq: 'weekly' },
+  { path: '/chennai-to-tirupati-cab',     priority: '0.9', changefreq: 'weekly' },
+  { path: '/chennai-to-bangalore-taxi',   priority: '0.9', changefreq: 'weekly' },
 ];
 
-// All other routes still get an entry under the /routes hub (canonical),
-// no individual landing page yet — listed here as deep anchors so they appear in sitemap.
-const routeHubAnchors = [
-  'chennai-nellore', 'chennai-gummidipoondi', 'chennai-sullurupeta', 'chennai-sricity',
-  'chennai-kanchipuram', 'chennai-vellore', 'chennai-mahabalipuram', 'chennai-madurai',
-  'chennai-coimbatore', 'chennai-thanjavur', 'chennai-rameswaram', 'chennai-kodaikanal',
-  'chennai-ooty', 'chennai-kumbakonam', 'chennai-trichy', 'chennai-mysore',
-  'chennai-yelagiri', 'chennai-yercaud', 'chennai-chidambaram', 'chennai-thiruvannamalai',
-  'chennai-cuddalore', 'chennai-salem', 'chennai-hosur', 'chennai-nagapattinam',
-  'chennai-kanyakumari', 'chennai-hyderabad', 'chennai-vijayawada', 'chennai-auroville',
-  'chennai-sriperumbudur', 'chennai-tiruttani',
-];
-
-// Chennai localities
+// ============================================================
+// SPLIT 3: LOCATIONS — Chennai localities (flat) + qualifying TN pages
+// Quality gate: published AND >=600 words. Below that, page emits
+// noindex,follow and is excluded from the sitemap.
+// 3-segment URLs (/tamil-nadu/d/t/city) are always excluded.
+// ============================================================
 const chennaiLocalities = [
   'adyar', 'anna-nagar', 'besant-nagar', 'chrompet', 'ecr', 'egmore',
   'guindy', 'kelambakkam', 'kodambakkam', 'kolathur', 'koyambedu',
   'madipakkam', 'medavakkam', 'mogappair', 'mylapore', 'nungambakkam',
   'omr', 'pallavaram', 'perambur', 'perungudi', 'porur', 'sholinganallur',
   't-nagar', 'tambaram', 'thiruvanmiyur', 'vadapalani', 'velachery',
-  'villivakkam', 'virugambakkam', 'west-mambalam'
+  'villivakkam', 'virugambakkam', 'west-mambalam',
 ];
 
+const buildUrl = (
+  loc: string,
+  lastmod: string,
+  changefreq: string,
+  priority: string,
+) => `
+  <url>
+    <loc>${loc}</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>${changefreq}</changefreq>
+    <priority>${priority}</priority>
+  </url>`;
+
+const wrapUrlset = (body: string) => `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${body}
+</urlset>`;
+
+const wrapIndex = (entries: string) => `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries}
+</sitemapindex>`;
+
 serve(async (req) => {
-  // Handle CORS preflight requests
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
   }
@@ -89,132 +149,134 @@ serve(async (req) => {
     const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
     const supabase = createClient(supabaseUrl, supabaseKey);
 
-    console.log('Generating dynamic sitemap...');
+    const url = new URL(req.url);
+    const which = url.searchParams.get('file'); // pages | routes | locations | index | combined
 
-    // Fetch all active Tamil Nadu locations
+    // Build pages sitemap
+    const pagesXml = wrapUrlset(
+      corePages
+        .map((p) => buildUrl(`${HOST}${p.path}`, lm(p.path), p.changefreq, p.priority))
+        .join(''),
+    );
+
+    // Build routes sitemap
+    const routesXml = wrapUrlset(
+      dedicatedRoutePages
+        .map((p) => buildUrl(`${HOST}${p.path}`, lm(p.path), p.changefreq, p.priority))
+        .join(''),
+    );
+
+    // Build locations sitemap (Chennai + qualifying TN)
     const { data: tnLocations, error } = await supabase
       .from('tn_locations')
       .select('slug, updated_at, district, taluk, content_status, content_word_count')
       .eq('is_active', true)
       .order('slug');
+    if (error) throw error;
 
-    if (error) {
-      console.error('Error fetching TN locations:', error);
-      throw error;
-    }
-
-    // Filter:
-    //  1. Drop duplicate URLs where taluk equals district (e.g., kanchipuram/kanchipuram)
-    //  2. Drop thin / draft pages (word_count < 400 or status != 'published') so they
-    //     don't dilute crawl budget. Those pages also emit <meta robots="noindex">.
-    const filteredTnLocations = (tnLocations || []).filter(loc => {
-      // Quality gate
-      const wc = (loc as any).content_word_count ?? 0;
-      const status = (loc as any).content_status ?? 'draft';
-      if (status !== 'published' || wc < 400) {
-        return false;
-      }
-      // Duplicate gate
-      if (!loc.slug.includes('/')) return true;
-      const parts = loc.slug.split('/');
-      if (parts.length === 2) {
-        const districtSlug = loc.district?.toLowerCase().replace(/\s+/g, '-');
-        const talukSlug = loc.taluk?.toLowerCase().replace(/\s+/g, '-');
-        if (districtSlug === talukSlug) {
-          return false;
-        }
+    const filteredTn = (tnLocations || []).filter((loc: any) => {
+      const wc = loc.content_word_count ?? 0;
+      const status = loc.content_status ?? 'draft';
+      // Tightened gate: 600 words minimum (programmatic-SEO standard)
+      if (status !== 'published' || wc < 600) return false;
+      // Drop 3-segment slugs entirely (district/taluk/city)
+      if ((loc.slug.match(/\//g) || []).length >= 2) return false;
+      // Drop slugs where taluk == district
+      if (loc.slug.includes('/')) {
+        const [d, t] = loc.slug.split('/');
+        if (d === t) return false;
       }
       return true;
     });
 
-    console.log(`Found ${tnLocations?.length || 0} active TN locations, ${filteredTnLocations.length} after quality+dedupe filtering`);
+    const locationsBody =
+      chennaiLocalities
+        .map((slug) => buildUrl(`${HOST}/chennai/${slug}`, BUILD_DATE, 'weekly', '0.7'))
+        .join('') +
+      filteredTn
+        .map((loc: any) => {
+          const lastmod = loc.updated_at
+            ? new Date(loc.updated_at).toISOString().split('T')[0]
+            : BUILD_DATE;
+          return buildUrl(`${HOST}/tamil-nadu/${loc.slug}`, lastmod, 'weekly', '0.7');
+        })
+        .join('');
+    const locationsXml = wrapUrlset(locationsBody);
 
-    const today = new Date().toISOString().split('T')[0];
+    // Build sitemap index
+    const indexXml = wrapIndex(
+      [
+        { loc: `${HOST}/sitemap-pages.xml`,     lastmod: BUILD_DATE },
+        { loc: `${HOST}/sitemap-routes.xml`,    lastmod: BUILD_DATE },
+        { loc: `${HOST}/sitemap-locations.xml`, lastmod: BUILD_DATE },
+      ]
+        .map((s) => `  <sitemap>\n    <loc>${s.loc}</loc>\n    <lastmod>${s.lastmod}</lastmod>\n  </sitemap>`)
+        .join('\n'),
+    );
 
-    const buildUrl = (path: string, priority: string, changefreq: string, lastmod: string = today) => `
-  <url>
-    <loc>${HOST}${path}</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>${changefreq}</changefreq>
-    <priority>${priority}</priority>
-  </url>`;
+    // Single-file mode
+    if (which === 'pages') {
+      return new Response(pagesXml, {
+        headers: { ...corsHeaders, 'Content-Type': 'application/xml' },
+      });
+    }
+    if (which === 'routes') {
+      return new Response(routesXml, {
+        headers: { ...corsHeaders, 'Content-Type': 'application/xml' },
+      });
+    }
+    if (which === 'locations') {
+      return new Response(locationsXml, {
+        headers: { ...corsHeaders, 'Content-Type': 'application/xml' },
+      });
+    }
+    if (which === 'index') {
+      return new Response(indexXml, {
+        headers: { ...corsHeaders, 'Content-Type': 'application/xml' },
+      });
+    }
 
-    // Static pages
-    const staticUrls = staticPages.map(p => buildUrl(p.path, p.priority, p.changefreq)).join('');
-
-    // Dedicated route landing pages
-    const dedicatedRouteUrls = dedicatedRoutePages.map(r => buildUrl(r.path, r.priority, 'weekly')).join('');
-
-    // Other route hub anchors (deep links into /routes#chennai-coimbatore)
-    const routeAnchorUrls = routeHubAnchors.map(slug => buildUrl(`/routes#${slug}`, '0.6', 'weekly')).join('');
-
-    // Chennai localities
-    const chennaiUrls = chennaiLocalities.map(loc => buildUrl(`/chennai/${loc}`, '0.7', 'weekly')).join('');
-
-    // Tamil Nadu locations (quality-filtered)
-    const tnUrls = filteredTnLocations.map(loc => {
-      const lastmod = loc.updated_at
-        ? new Date(loc.updated_at).toISOString().split('T')[0]
-        : today;
-      return buildUrl(`/tamil-nadu/${loc.slug}`, '0.7', 'weekly', lastmod);
-    }).join('');
-
+    // Default: JSON bundle (used by snapshot script + admin UI)
     const totalUrls =
-      staticPages.length +
-      dedicatedRoutePages.length +
-      routeHubAnchors.length +
-      chennaiLocalities.length +
-      filteredTnLocations.length;
+      corePages.length + dedicatedRoutePages.length + chennaiLocalities.length + filteredTn.length;
 
-    const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-  <!-- Generated on ${today} -->
-  <!-- Static Pages: ${staticPages.length} -->
-  <!-- Dedicated Route Pages: ${dedicatedRoutePages.length} -->
-  <!-- Route Hub Anchors: ${routeHubAnchors.length} -->
-  <!-- Chennai Localities: ${chennaiLocalities.length} -->
-  <!-- Tamil Nadu Locations (published, >=400 words): ${filteredTnLocations.length} of ${tnLocations?.length || 0} -->
-  <!-- Total URLs: ${totalUrls} -->
-${staticUrls}
-${dedicatedRouteUrls}
-${routeAnchorUrls}
-${chennaiUrls}
-${tnUrls}
-</urlset>`;
+    // Backwards-compat: combined sitemap (no fragment URLs anymore)
+    const combinedXml = wrapUrlset(
+      corePages
+        .map((p) => buildUrl(`${HOST}${p.path}`, lm(p.path), p.changefreq, p.priority))
+        .join('') +
+        dedicatedRoutePages
+          .map((p) => buildUrl(`${HOST}${p.path}`, lm(p.path), p.changefreq, p.priority))
+          .join('') +
+        locationsBody,
+    );
 
-    console.log(`Sitemap generated with ${totalUrls} URLs (filtered ${(tnLocations?.length || 0) - filteredTnLocations.length} duplicates)`);
-
-    // Return JSON response with sitemap XML for admin UI
-    return new Response(JSON.stringify({
-      sitemap: sitemapXml,
-      urlCount: totalUrls,
-      breakdown: {
-        static: staticPages.length,
-        dedicatedRoutePages: dedicatedRoutePages.length,
-        routeHubAnchors: routeHubAnchors.length,
-        chennaiLocalities: chennaiLocalities.length,
-        tnLocations: filteredTnLocations.length,
-        tnLocationsExcluded: (tnLocations?.length || 0) - filteredTnLocations.length
-      }
-    }), {
-      headers: {
-        ...corsHeaders,
-        'Content-Type': 'application/json',
-      },
-    });
-
+    return new Response(
+      JSON.stringify({
+        sitemap: combinedXml,
+        urlCount: totalUrls,
+        breakdown: {
+          pages: corePages.length,
+          routes: dedicatedRoutePages.length,
+          chennaiLocalities: chennaiLocalities.length,
+          tnLocations: filteredTn.length,
+          tnLocationsExcluded: (tnLocations?.length || 0) - filteredTn.length,
+        },
+        files: {
+          'sitemap-index.xml': indexXml,
+          'sitemap-pages.xml': pagesXml,
+          'sitemap-routes.xml': routesXml,
+          'sitemap-locations.xml': locationsXml,
+        },
+      }),
+      { headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
+    );
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     console.error('Error generating sitemap:', errorMessage);
-    return new Response(
-      JSON.stringify({ error: errorMessage }),
-      {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      }
-    );
+    return new Response(JSON.stringify({ error: errorMessage }), {
+      status: 500,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    });
   }
 });

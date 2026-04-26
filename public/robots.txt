@@ -39,5 +39,8 @@ Crawl-delay: 5
 # Preferred hostname (Yandex / Bing signal)
 Host: cabschennai.in
 
-# Sitemap
-Sitemap: https://cabschennai.in/sitemap.xml
+# Sitemaps (split + index)
+Sitemap: https://cabschennai.in/sitemap-index.xml
+Sitemap: https://cabschennai.in/sitemap-pages.xml
+Sitemap: https://cabschennai.in/sitemap-routes.xml
+Sitemap: https://cabschennai.in/sitemap-locations.xml
