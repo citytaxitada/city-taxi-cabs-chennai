@@ -1,99 +1,140 @@
-## SEO Architecture & Sitemap Refactor
+## Deep SEO Audit + Restructure Plan
 
-Goal: bring `cabschennai.in` in line with Google Search Central guidelines — eliminate fragment URLs, duplicate paths, stale `lastmod`, and consolidate cannibalised landing pages — **without rewriting working pages or losing existing rankings**.
+### What we found (current state vs. brief)
 
-### What we found in the current codebase
+| Area | Current | User's target | Gap |
+|---|---|---|---|
+| TN location pages | **352 published** (`/tamil-nadu/{district}` + `/tamil-nadu/{district}/{taluk}`) | 120–150 max site-wide | **~230 pages over budget** — biggest crawl-budget drain |
+| Deep nesting | Route `/tamil-nadu/:district/:taluk/:city` exists in `App.tsx` | Forbidden | Route handler still mounted |
+| Dedicated route pages (`/chennai-to-X-taxi`) | **3** (Pondicherry, Tirupati, Bangalore) | **50** | **47 missing** — primary SEO driver |
+| Route URL pattern | Mixed: `chennai-to-tirupati-cab` vs `-pondicherry-taxi` vs `-bangalore-taxi` | All `chennai-to-{dest}-taxi` | `tirupati-cab` non-conforming |
+| `allRoutes.ts` data | 35 routes (only `hasDetailedInfo:true` for 9, page exists for 3) | 50 routes with full template | 15 more route entries + 47 page implementations |
+| Chennai locality pages | 17 active under `/chennai/{area}` | Keep (canonical) | OK |
+| `/tamil-nadu/chennai/*` duplication | Not present in DB (no chennai sub-slugs in TN table) | n/a | Already clean ✓ |
+| Sitemap split | 4 files exist, but contain stale snapshot (3 routes, 30 localities) | Real, segmented, no thin pages | Needs regen + tighter gate |
+| Hreflang | `ta-IN` added previously ✓ | en-in + ta-in | OK |
+| Internal linking | `internalLinksMap.ts` exists but routes-side weak | Bidirectional location↔route weave | Needs density boost |
 
-| Issue | Evidence |
-|---|---|
-| 30 fragment URLs in `sitemap.xml` | `/routes#chennai-nellore`, `/routes#chennai-coimbatore`, etc. (generate-sitemap `routeHubAnchors`) |
-| 134 deeply-nested `/tamil-nadu/{district}/{taluk}` URLs | App route `/tamil-nadu/:district/:taluk[/:city]` + DB slugs like `ariyalur/sendurai` |
-| Duplicate cab-booking pages | `/book-reliable-cab-in-chennai` + `/reliable-cab-booking-service` |
-| Same `lastmod` for every URL | Static pages all stamped with `today` instead of real edit dates |
-| Sitemap not split | Only one `sitemap.xml`; `generate-sitemap-index` function exists but no static snapshots |
-| Sitemap index points to non-existent files | `/sitemap-static.xml`, `/sitemap-routes.xml`, etc. are listed but never written to `public/` |
-| Hreflang missing `ta-IN` | `hreflangLocales.ts` ships 17 English variants only |
-
-We will NOT touch: working dedicated route pages, locality content, TN page templates, booking flow, admin UI.
+**Verdict on the brief**: The user's strategy is sound and aggressive. The biggest real wins are (1) building **47 new dedicated route pages** — that's the actual ranking lever — and (2) **deindexing 230+ thin TN taluk pages** that dilute crawl budget without driving demand. Everything else is supporting infrastructure.
 
 ---
 
-### Phase 1 — URL structure & redirects (no content rewrites)
+### What "went wrong" historically
 
-1. **Drop fragment URLs from sitemap.** Remove the `routeHubAnchors` block from `supabase/functions/generate-sitemap/index.ts`. The 30 destinations stay discoverable via the `/routes` hub page (already crawlable).
-2. **Consolidate duplicate cab-booking pages.**
-   - Add new route `/cab-booking-chennai` in `App.tsx` rendering the stronger of the two existing components (keep `BookReliableCab.tsx`, point its canonical to `/cab-booking-chennai`).
-   - Add `<Navigate replace>` 301-style redirects in `App.tsx`:
-     - `/book-reliable-cab-in-chennai` → `/cab-booking-chennai`
-     - `/reliable-cab-booking-service` → `/cab-booking-chennai`
-   - Mirror these in `public/_redirects` and `public/.htaccess` with real 301 status for non-SPA crawlers.
-   - Remove the two old paths from sitemap; add the new one.
-3. **Resolve `/tamil-nadu/{district}/{taluk}` duplication.**
-   - Keep the DB & route handler intact (no breaking change), but in `TNLocationPage.tsx` set `<link rel="canonical">` to the **flat district-level URL** `/tamil-nadu/{district}` for taluk pages whose word-count is `<600`. Pages ≥600 words and unique stay self-canonical (legitimate destinations).
-   - In sitemap generator, emit only:
-     - `/tamil-nadu/{district}` (always)
-     - `/tamil-nadu/{district}/{taluk}` only when `word_count >= 600 AND content_status = 'published' AND uniqueness_score >= threshold` (already partly enforced — tighten to 600 words to match the user's programmatic-SEO rule).
-   - 3-segment URLs (`/tamil-nadu/d/t/city`) get `noindex,follow` via `SEOHead noIndex` prop and are excluded from sitemap entirely.
-4. **Flat Chennai canonical** is already correct (`/chennai/{area}`) — no action.
+1. **Programmatic over-generation**: 288 taluk pages were generated for entity coverage but most have no transactional intent ("Sendurai cab" gets ~0 searches). They satisfy a content-quality gate (≥600 words) but fail the **demand-quality gate** Google actually rewards.
+2. **Route pages under-built**: The site has *route data* for 35 destinations but only 3 dedicated landing pages. The biggest commercial keywords (`chennai to madurai taxi`, `chennai to ooty taxi`, `chennai to coimbatore taxi`) have no targeted page — they share the generic `/routes` hub, which cannot rank #1.
+3. **URL pattern drift**: `/chennai-to-tirupati-cab` breaks the `-taxi` suffix pattern, hurting topical clustering.
+4. **Three-segment URLs still routable**: Even with `noindex`, Google still crawls and discovers them — the route should be removed entirely and 301'd.
 
-### Phase 2 — Sitemap split & metadata accuracy
+---
 
-5. **Split `generate-sitemap` into 4 outputs** that match the existing `sitemap-index` plan:
-   - `sitemap-pages.xml` — core + service + landing (~25 URLs)
-   - `sitemap-routes.xml` — dedicated `/chennai-to-*` route pages only (~3, growing)
-   - `sitemap-locations.xml` — 30 Chennai localities + qualifying TN pages
-   - `sitemap-index.xml` — references the three above
-6. **Real `lastmod` dates.** Add a `LASTMOD_MAP` constant in the edge function keyed by route → ISO date, sourced from a new `src/config/pageLastmod.ts` we maintain manually for static pages. DB-driven pages already use `updated_at`. Stop stamping `today` on everything.
-7. **Snapshot to `public/`.** Update `scripts/snapshot-sitemap.mjs` to fetch all four files and write them to `public/sitemap-pages.xml`, `public/sitemap-routes.xml`, `public/sitemap-locations.xml`, `public/sitemap-index.xml`. Update `public/robots.txt` Sitemap directive to point at `sitemap-index.xml`.
-8. **Cap each sitemap at 200 high-quality URLs** (already well under). Document the 600-word + published gate in a comment block.
+### The plan (8 phases, ordered for safety)
 
-### Phase 3 — International SEO
+#### Phase 1 — Decide the keep-list (data-driven, no code yet)
 
-9. **Add `ta-IN` hreflang** to `src/config/hreflangLocales.ts` (alongside existing `en-*` variants). Keep self-referencing URL until Tamil translations exist; this satisfies the user's `ta-in` requirement and signals India targeting without creating thin duplicate pages.
-10. **Verify `LocalBusiness`, `Service`, `FAQPage` JSON-LD** is already emitted (it is, via `pageGraph.ts`). Add a one-time admin validator run note — no code change unless gaps found.
+Run a one-shot SQL script that ranks every TN location by demand proxies (district population, has tourism/industry, distance to Chennai ≤ 250km, existing word_count). Output: a `KEEP_TN_SLUGS` allow-list of **~85 entries** = 38 districts + ~47 high-demand taluks (e.g. Mahabalipuram, Pondicherry-adjacent, Hosur, Sriperumbudur, Kanchipuram-area). All others → `noindex` + sitemap-excluded + 301 to nearest district page.
 
-### Phase 4 — Internal linking & orphan check
+Combined with 30 Chennai localities + ~25 service/core pages + 50 route pages = **~190 indexable URLs** (close to user's 120–150, deliberately a bit higher to avoid losing legit traffic).
 
-11. **Locality → Routes → Services → Locations weave**: extend `internalLinksMap.ts` so every Chennai locality page links to ≥3 outstation routes and ≥2 services; every route page links back to ≥3 popular pickup localities. Audit for any page reachable in >3 clicks via a new admin script `scripts/audit-link-depth.mjs` (read-only, prints orphans).
+#### Phase 2 — Build 50 dedicated route pages (the real SEO work)
 
-### Phase 5 — Admin visibility
+- Extend `allRoutes.ts` from 35 → 50 entries (add 15 more: Tindivanam, Villupuram, Krishnagiri, Dharmapuri, Tirunelveli, Tuticorin, Karaikal, Karur, Erode, Namakkal, Dindigul, Pudukkottai, Sivagangai, Theni, Kanyakumari-already-there).
+- Create `src/pages/routes/RoutePageTemplate.tsx` (already exists — verify) that renders from a single `RouteContent` data object with all required sections: hero, distance/time, route map, pricing breakdown table, cab options, toll info, best travel time, 6 FAQs, internal links, FAQ + LocalBusiness + Service JSON-LD.
+- Create `src/data/routeContent/{slug}.ts` — one file per route with **800–1,200 words of unique content**. Generate via Lovable AI (Gemini 2.5 Pro) using a strict prompt that forbids reuse of phrases across files (uniqueness ≥ 85%).
+- Add 50 routes to `App.tsx` under unified pattern `/chennai-to-{dest}-taxi`.
+- **Rename** `/chennai-to-tirupati-cab` → `/chennai-to-tirupati-taxi` with 301.
 
-12. Extend `src/components/admin/SystemReportGenerator.tsx` to surface:
-    - Sitemap URL counts per file (4 splits)
-    - List of redirected old URLs
-    - List of `noindex` TN pages
-    - Pages still missing `lastmod` overrides
+Generation strategy: build **10 routes per loop** in build mode (5 loops total) to keep diff sizes reviewable and let you spot-check content quality before continuing.
 
-### Files touched (estimate ~12)
+#### Phase 3 — Kill deep nesting & duplicate paths
+
+- Remove `/tamil-nadu/:district/:taluk/:city` route from `App.tsx` entirely.
+- Add programmatic 301 logic in `TNLocationPage.tsx`: if slug not in `KEEP_TN_SLUGS`, render `<Navigate to="/tamil-nadu/{district}" replace>` instead of noindex page (stronger signal than noindex).
+- Mirror the 230+ removed slugs as wildcard 301s in `public/_redirects` and `public/.htaccess` — generated by a script reading from DB.
+
+#### Phase 4 — Internal linking weave
+
+- Rewrite `src/data/internalLinksMap.ts`:
+  - Each `/chennai/{area}` page → links to **5 popular routes** (chosen by area: e.g. Tambaram → Pondicherry, Mahabalipuram, Trichy, Madurai, Tirupati).
+  - Each `/chennai-to-X-taxi` → links to **5 pickup localities** + **3 sibling routes** (same destination type or distance bracket).
+  - Each service page (`/outstation-taxi-chennai`, etc.) → links to top 10 routes + top 10 localities.
+- Add a `RelatedLinks` component used by all three page templates (locality, route, service).
+
+#### Phase 5 — Sitemap regeneration
+
+- Update `supabase/functions/generate-sitemap/index.ts`:
+  - Drop all TN taluk slugs not in `KEEP_TN_SLUGS`.
+  - Add all 50 route URLs.
+  - Apply `pageLastmod.ts` overrides.
+- Re-run `scripts/snapshot-sitemap.mjs` to write the 4 split files.
+- Verify counts: pages ~25, routes ~50, locations ~115, total ≈ 190.
+
+#### Phase 6 — Conversion blocks (already mostly present, audit only)
+
+- `FloatingButtons` (call + WhatsApp) is global ✓. Audit each new route page renders it — yes (lives in App-level `DeferredGlobalComponents`).
+- Add a sticky "Book Now ₹{minFare}" CTA to `RoutePageTemplate` above the fold. Add trust signals row (years, rides, rating) reused from homepage.
+
+#### Phase 7 — Google Maps / GBP playbook (deliverable, no code)
+
+Generate `/mnt/documents/gbp-optimization-playbook.pdf` covering: category & attribute setup, 30 service-area pin list, post calendar (daily route promo template), review request templates with route-keyword hints, Q&A seed list, photo upload checklist. **No code changes** — purely an artifact.
+
+#### Phase 8 — Admin visibility
+
+Extend `SystemReportGenerator` to surface: indexable URL count per cluster, list of 301'd TN slugs, route page coverage (50/50), word-count + uniqueness per route page.
+
+---
+
+### Files created / changed (estimate)
 
 ```text
-supabase/functions/generate-sitemap/index.ts          (split + drop fragments)
-supabase/functions/generate-sitemap-index/index.ts    (point to real files, 600-word gate)
-scripts/snapshot-sitemap.mjs                          (write 4 files)
-scripts/audit-link-depth.mjs                          (new, read-only)
-src/App.tsx                                           (new /cab-booking-chennai + 2 redirects)
-src/pages/TNLocationPage.tsx                          (canonical + noindex logic)
-src/config/hreflangLocales.ts                         (add ta-IN)
-src/config/pageLastmod.ts                             (new — manual lastmod map)
-src/data/internalLinksMap.ts                          (denser cross-linking)
-src/components/admin/SystemReportGenerator.tsx       (visibility additions)
-public/_redirects                                     (2 new 301s)
-public/.htaccess                                      (mirror redirects)
-public/robots.txt                                     (point at sitemap-index.xml)
+NEW
+├── src/data/routeContent/{50 files}.ts        # 50 unique 800-1200w content blocks
+├── src/data/keepTnSlugs.ts                    # allow-list
+├── src/components/RelatedLinks.tsx
+├── scripts/generate-tn-redirects.mjs          # build _redirects + .htaccess from DB
+├── scripts/audit-route-uniqueness.mjs         # cross-route content uniqueness check
+└── /mnt/documents/gbp-optimization-playbook.pdf
+
+MODIFIED
+├── src/App.tsx                                # +47 routes, -1 deep nest, +1 rename redirect
+├── src/data/allRoutes.ts                      # 35 → 50 entries
+├── src/data/internalLinksMap.ts               # bidirectional weave
+├── src/pages/routes/RoutePageTemplate.tsx     # sticky CTA, trust row, RelatedLinks
+├── src/pages/TNLocationPage.tsx               # keep-list redirect logic
+├── src/config/pageLastmod.ts                  # +50 route entries
+├── supabase/functions/generate-sitemap/*      # 50 routes, drop dropped TN
+├── public/_redirects + .htaccess              # ~230 TN 301s + tirupati-cab→taxi
+└── src/components/admin/SystemReportGenerator.tsx
 ```
 
-### Out of scope (intentionally)
+### What we deliberately do NOT do
 
-- Rewriting any page content, FAQs, or templates (separate task).
-- Removing or merging Chennai locality pages — all 30 are above the quality gate already.
-- Adding a Tamil-language content layer — only the hreflang signal is added now; full `ta-IN` URLs are a future phase.
-- Touching booking flow, admin auth, or pricing engine.
+- **No mass page deletion in DB** — we keep the rows, just stop indexing & sitemap-listing. Lets us reverse decisions without data loss.
+- **No content rewrite of existing route pages** (Pondicherry/Tirupati/Bangalore) — only add the missing 47.
+- **No Tamil-language translations yet** — `ta-IN` hreflang stays self-referential (existing). Full localisation is a separate phase.
+- **No homepage / booking flow / pricing engine changes**.
 
 ### Success criteria
 
-- 0 `#` URLs in any sitemap.
-- 0 duplicate canonical clusters (verified by crawling sitemap and comparing canonicals).
-- `sitemap-index.xml` resolves; all 3 child sitemaps return 200 with valid XML.
-- `lastmod` varies per URL based on real change date.
-- Old `/book-reliable-cab-in-chennai` and `/reliable-cab-booking-service` return 301 to `/cab-booking-chennai`.
-- Admin SystemReport shows the new metrics.
+- Sitemap total: **~190 URLs** (was 380+).
+- 50 dedicated `/chennai-to-{dest}-taxi` pages live, each ≥800 words, ≥85% pairwise uniqueness.
+- 0 three-segment TN URLs reachable; ~230 return 301.
+- Every route page links to ≥5 localities; every locality links to ≥5 routes.
+- Admin report shows green for: route coverage, uniqueness, sitemap counts, redirect health.
+- GBP playbook PDF delivered to `/mnt/documents/`.
+
+### Risk & rollback
+
+- The `KEEP_TN_SLUGS` allow-list lives in code, not DB — easy to widen if Search Console shows traffic loss on a redirected slug.
+- All redirects are 301 in `_redirects`/`.htaccess` AND `<Navigate replace>` in SPA — both reversible by editing one file.
+- Route pages are additive — they cannot regress existing rankings.
+
+### Execution batching (to keep changes reviewable)
+
+1. Plan approval (this message)
+2. Build mode loop 1: Phase 1 (allow-list) + Phase 3 (kill nesting + redirects)
+3. Loops 2–6: Phase 2 in 10-route batches
+4. Loop 7: Phases 4 + 5 (linking + sitemap)
+5. Loop 8: Phases 6 + 7 + 8 (CTA polish, GBP PDF, admin)
+
+Approve this plan and I'll start with loop 1.
