@@ -297,6 +297,8 @@ const RoutePageTemplate = ({
             </div>
           </section>
 
+          <TrustStrip />
+
           {/* Route Description */}
           <section className="py-12 bg-background">
             <div className="container mx-auto px-4">
