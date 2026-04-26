@@ -12,6 +12,7 @@ export type HreflangLocale = {
 
 export const HREFLANG_LOCALES: HreflangLocale[] = [
   { hrefLang: "en-IN", region: "India",          audience: "Primary domestic audience" },
+  { hrefLang: "ta-IN", region: "India (Tamil)",  audience: "Tamil-speaking domestic audience" },
   { hrefLang: "en-US", region: "United States",  audience: "NRI / international travelers" },
   { hrefLang: "en-GB", region: "United Kingdom", audience: "NRI / international travelers" },
   { hrefLang: "en-AU", region: "Australia",      audience: "NRI / international travelers" },

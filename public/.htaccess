@@ -19,7 +19,14 @@
   RewriteCond %{REQUEST_URI} ^(.+)/$
   RewriteRule ^(.+)/$ https://cabschennai.in/$1 [R=301,L,NE]
 
-  # 4) SPA fallback - send all unknown paths to index.html so React Router handles them
+  # 4) Cab-booking consolidation -> /cab-booking-chennai (301)
+  RewriteRule ^book-reliable-cab-in-chennai/?$    /cab-booking-chennai [R=301,L,NE]
+  RewriteRule ^reliable-cab-booking-service/?$    /cab-booking-chennai [R=301,L,NE]
+  RewriteRule ^reliable-cab-booking-service-in-chennai/?$ /cab-booking-chennai [R=301,L,NE]
+  RewriteRule ^reliable-cab-booking-in-chennai/?$ /cab-booking-chennai [R=301,L,NE]
+  RewriteRule ^book-reliable-cabs-in-chennai/?$   /cab-booking-chennai [R=301,L,NE]
+
+  # 5) SPA fallback - send all unknown paths to index.html so React Router handles them
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^ index.html [L]

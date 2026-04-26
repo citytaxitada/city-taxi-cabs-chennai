@@ -136,8 +136,10 @@ const App = () => (
           <Route path="/faq" element={<Suspense fallback={<PageLoader />}><FAQPage /></Suspense>} />
           <Route path="/sri-city" element={<Suspense fallback={<PageLoader />}><SriCity /></Suspense>} />
           <Route path="/travel-guide" element={<Suspense fallback={<PageLoader />}><TravelGuide /></Suspense>} />
-          <Route path="/book-reliable-cab-in-chennai" element={<Suspense fallback={<PageLoader />}><BookReliableCab /></Suspense>} />
-          <Route path="/reliable-cab-booking-service" element={<Suspense fallback={<PageLoader />}><ReliableCabService /></Suspense>} />
+          {/* Consolidated cab-booking landing (canonical). Old paths 301 below. */}
+          <Route path="/cab-booking-chennai" element={<Suspense fallback={<PageLoader />}><BookReliableCab /></Suspense>} />
+          <Route path="/book-reliable-cab-in-chennai" element={<Navigate to="/cab-booking-chennai" replace />} />
+          <Route path="/reliable-cab-booking-service" element={<Navigate to="/cab-booking-chennai" replace />} />
           <Route path="/privacy-policy" element={<Suspense fallback={<PageLoader />}><PrivacyPolicy /></Suspense>} />
           <Route path="/cancellation-policy" element={<Suspense fallback={<PageLoader />}><CancellationPolicy /></Suspense>} />
           <Route path="/refund-policy" element={<Suspense fallback={<PageLoader />}><RefundPolicy /></Suspense>} />
