@@ -37,7 +37,7 @@ const PAGE_LASTMOD: Record<string, string> = {
   '/night-taxi-chennai': '2026-04-25',
   '/wedding-car-hire-chennai': '2026-04-08',
   '/chennai-to-pondicherry-taxi': '2026-04-25',
-  '/chennai-to-tirupati-cab': '2026-04-15',
+  '/chennai-to-tirupati-taxi': '2026-04-15',
   '/chennai-to-bangalore-taxi': '2026-04-15',
   '/tamil-nadu': '2026-04-22',
   '/sitemap': '2026-04-26',
@@ -97,7 +97,7 @@ const corePages = [
 // ============================================================
 const dedicatedRoutePages = [
   { path: '/chennai-to-pondicherry-taxi', priority: '0.9', changefreq: 'weekly' },
-  { path: '/chennai-to-tirupati-cab',     priority: '0.9', changefreq: 'weekly' },
+  { path: '/chennai-to-tirupati-taxi',    priority: '0.9', changefreq: 'weekly' },
   { path: '/chennai-to-bangalore-taxi',   priority: '0.9', changefreq: 'weekly' },
 ];
 
