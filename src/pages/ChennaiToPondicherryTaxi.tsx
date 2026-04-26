@@ -43,6 +43,10 @@ import {
   Waves,
   MessageCircle,
 } from "lucide-react";
+import RelatedRoutes from "@/components/routes/RelatedRoutes";
+import TrustStrip from "@/components/routes/TrustStrip";
+import MobileStickyCTA from "@/components/routes/MobileStickyCTA";
+import QuickEnquiryForm from "@/components/routes/QuickEnquiryForm";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -59,8 +63,8 @@ const slug = "chennai-to-pondicherry-taxi";
 const ChennaiToPondicherryTaxi = () => {
   const navigate = useNavigate();
   const pageUrl = `https://cabschennai.in/${slug}`;
-  const pageTitle = `Chennai to Pondicherry Cab ₹3,000 | Drop Taxi 150 km`;
-  const pageDescription = `Chennai to Pondicherry (Puducherry) drop taxi from ₹3,000. 150 km via ECR. Sedan, SUV, Tempo Traveller. International cards accepted (4% gateway). Book 24/7.`;
+  const pageTitle = `Chennai to Pondicherry Taxi ₹3,000 | One Way 40% Off`;
+  const pageDescription = `Chennai to Pondicherry drop taxi from ₹3,000. 150 km via ECR, ~3.5 hr. 10K+ trips, 4.8★. Sedan, SUV, Tempo. Book now — call 84282 97982!`;
   const pageKeywords = [
     "Chennai to Pondicherry cab",
     "Chennai to Puducherry taxi",
@@ -525,6 +529,8 @@ const ChennaiToPondicherryTaxi = () => {
               </div>
             </div>
           </section>
+
+          <TrustStrip />
 
           {/* Route Description */}
           <section className="py-12 bg-background">
@@ -1039,6 +1045,17 @@ const ChennaiToPondicherryTaxi = () => {
             </div>
           </section>
 
+          {/* Quick Enquiry Lead Capture */}
+          <section className="py-10 bg-muted/20">
+            <div className="container mx-auto px-4">
+              <div className="max-w-3xl mx-auto">
+                <QuickEnquiryForm from="Chennai" to="Pondicherry" />
+              </div>
+            </div>
+          </section>
+
+          <RelatedRoutes currentTo="Pondicherry" currentDistanceKm={150} />
+
           {/* FAQs */}
           <section className="py-12 bg-background">
             <div className="container mx-auto px-4">
@@ -1108,6 +1125,11 @@ const ChennaiToPondicherryTaxi = () => {
             </div>
           </section>
         </main>
+
+        <MobileStickyCTA
+          onBook={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          whatsappMessage="Hi, I want to book a Chennai → Pondicherry drop taxi. Please share fare."
+        />
 
         <Suspense fallback={<div className="h-32" />}>
           <Footer />
