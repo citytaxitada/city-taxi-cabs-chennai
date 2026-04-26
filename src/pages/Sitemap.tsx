@@ -112,7 +112,7 @@ const Sitemap = () => {
 
   return (
     <>
-      <SEOHead path="/sitemap" />
+      <SEOHead path="/sitemap" noIndex />
       <Helmet>
         <title>Site Map - City Cabs Chennai | Complete Website Navigation</title>
         <meta name="description" content="Navigate City Cabs Chennai website easily. Find all pages including services, locations, routes, tariff, and booking information in one place." />
