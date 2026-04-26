@@ -485,7 +485,23 @@ export const allRoutes: RouteInfo[] = [
     suvFare: { min: 3000, max: 3500 },
     maxiCabFare: { min: 7500, max: 8500 },
     hasDetailedInfo: false
-  }
+  },
+  // Phase 2 expansion — 15 additional destinations to hit 50-route target
+  { id: 'chennai-tindivanam', from: 'Chennai', to: 'Tindivanam', distance: 130, distanceDisplay: '130 km', duration: '2.5 hours', destinationType: 'city', sedanFare: { min: 2400, max: 2800 }, suvFare: { min: 3500, max: 4200 }, maxiCabFare: { min: 8500, max: 10000 }, hasDetailedInfo: false },
+  { id: 'chennai-villupuram', from: 'Chennai', to: 'Villupuram', distance: 160, distanceDisplay: '160 km', duration: '3 hours', destinationType: 'city', sedanFare: { min: 2900, max: 3400 }, suvFare: { min: 4200, max: 4900 }, maxiCabFare: { min: 10000, max: 11500 }, hasDetailedInfo: false },
+  { id: 'chennai-tirunelveli', from: 'Chennai', to: 'Tirunelveli', distance: 620, distanceDisplay: '620 km', duration: '10 hours', destinationType: 'city', sedanFare: { min: 11500, max: 13000 }, suvFare: { min: 16500, max: 18500 }, maxiCabFare: { min: 38000, max: 43000 }, hasDetailedInfo: false },
+  { id: 'chennai-tuticorin', from: 'Chennai', to: 'Tuticorin', distance: 600, distanceDisplay: '600 km', duration: '9.5 hours', destinationType: 'city', sedanFare: { min: 11000, max: 12500 }, suvFare: { min: 16000, max: 18000 }, maxiCabFare: { min: 37000, max: 42000 }, hasDetailedInfo: false },
+  { id: 'chennai-karaikal', from: 'Chennai', to: 'Karaikal', distance: 290, distanceDisplay: '290 km', duration: '5 hours', destinationType: 'pilgrimage', sedanFare: { min: 5200, max: 5800 }, suvFare: { min: 7500, max: 8500 }, maxiCabFare: { min: 17500, max: 20000 }, hasDetailedInfo: false },
+  { id: 'chennai-karur', from: 'Chennai', to: 'Karur', distance: 380, distanceDisplay: '380 km', duration: '6.5 hours', destinationType: 'city', sedanFare: { min: 6800, max: 7600 }, suvFare: { min: 9700, max: 10800 }, maxiCabFare: { min: 22500, max: 25500 }, hasDetailedInfo: false },
+  { id: 'chennai-erode', from: 'Chennai', to: 'Erode', distance: 405, distanceDisplay: '405 km', duration: '6.5 hours', destinationType: 'city', sedanFare: { min: 7300, max: 8100 }, suvFare: { min: 10300, max: 11500 }, maxiCabFare: { min: 24000, max: 27000 }, hasDetailedInfo: false },
+  { id: 'chennai-namakkal', from: 'Chennai', to: 'Namakkal', distance: 380, distanceDisplay: '380 km', duration: '6 hours', destinationType: 'city', sedanFare: { min: 6800, max: 7600 }, suvFare: { min: 9700, max: 10800 }, maxiCabFare: { min: 22500, max: 25500 }, hasDetailedInfo: false },
+  { id: 'chennai-dindigul', from: 'Chennai', to: 'Dindigul', distance: 395, distanceDisplay: '395 km', duration: '6.5 hours', destinationType: 'city', sedanFare: { min: 7100, max: 7900 }, suvFare: { min: 10100, max: 11200 }, maxiCabFare: { min: 23500, max: 26500 }, hasDetailedInfo: false },
+  { id: 'chennai-pudukkottai', from: 'Chennai', to: 'Pudukkottai', distance: 365, distanceDisplay: '365 km', duration: '6 hours', destinationType: 'city', sedanFare: { min: 6500, max: 7300 }, suvFare: { min: 9300, max: 10400 }, maxiCabFare: { min: 21500, max: 24500 }, hasDetailedInfo: false },
+  { id: 'chennai-sivagangai', from: 'Chennai', to: 'Sivagangai', distance: 430, distanceDisplay: '430 km', duration: '7 hours', destinationType: 'city', sedanFare: { min: 7800, max: 8700 }, suvFare: { min: 11200, max: 12500 }, maxiCabFare: { min: 26000, max: 29500 }, hasDetailedInfo: false },
+  { id: 'chennai-theni', from: 'Chennai', to: 'Theni', distance: 510, distanceDisplay: '510 km', duration: '8 hours', destinationType: 'hillstation', sedanFare: { min: 9200, max: 10300 }, suvFare: { min: 13200, max: 14700 }, maxiCabFare: { min: 30500, max: 34500 }, hasDetailedInfo: false },
+  { id: 'chennai-krishnagiri', from: 'Chennai', to: 'Krishnagiri', distance: 270, distanceDisplay: '270 km', duration: '4.5 hours', destinationType: 'city', sedanFare: { min: 4900, max: 5500 }, suvFare: { min: 7000, max: 7900 }, maxiCabFare: { min: 16500, max: 19000 }, hasDetailedInfo: false },
+  { id: 'chennai-dharmapuri', from: 'Chennai', to: 'Dharmapuri', distance: 300, distanceDisplay: '300 km', duration: '5 hours', destinationType: 'city', sedanFare: { min: 5400, max: 6100 }, suvFare: { min: 7800, max: 8700 }, maxiCabFare: { min: 18000, max: 20500 }, hasDetailedInfo: false },
+  { id: 'chennai-arakkonam', from: 'Chennai', to: 'Arakkonam', distance: 70, distanceDisplay: '70 km', duration: '1.5 hours', destinationType: 'city', sedanFare: { min: 1800, max: 2200 }, suvFare: { min: 2700, max: 3200 }, maxiCabFare: { min: 7000, max: 8000 }, hasDetailedInfo: false }
 ];
 
 // Filter functions
