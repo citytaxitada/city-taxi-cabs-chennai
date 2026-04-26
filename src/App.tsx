@@ -47,6 +47,7 @@ const IndexNowKey = lazy(() => import("./pages/IndexNowKey"));
 const ChennaiToPondicherryTaxi = lazy(() => import("./pages/ChennaiToPondicherryTaxi"));
 const ChennaiToTirupatiCab = lazy(() => import("./pages/ChennaiToTirupatiCab"));
 const ChennaiToBangaloreTaxi = lazy(() => import("./pages/ChennaiToBangaloreTaxi"));
+const DynamicRoutePage = lazy(() => import("./pages/routes/DynamicRoutePage"));
 const OutstationTaxiChennai = lazy(() => import("./pages/OutstationTaxiChennai"));
 const OneWayCabChennai = lazy(() => import("./pages/OneWayCabChennai"));
 const RoundTripTaxiChennai = lazy(() => import("./pages/RoundTripTaxiChennai"));
@@ -164,6 +165,9 @@ const App = () => (
           <Route path="/chennai-to-tirupati-taxi" element={<Suspense fallback={<PageLoader />}><ChennaiToTirupatiCab /></Suspense>} />
           <Route path="/chennai-to-tirupati-cab" element={<Navigate to="/chennai-to-tirupati-taxi" replace />} />
           <Route path="/chennai-to-bangalore-taxi" element={<Suspense fallback={<PageLoader />}><ChennaiToBangaloreTaxi /></Suspense>} />
+          {/* Dynamic catch-all for the remaining 47 /chennai-to-{dest}-taxi pages.
+              Content sourced from src/data/routeContent.ts; unknown destinations 301 to /routes. */}
+          <Route path="/chennai-to-:dest-taxi" element={<Suspense fallback={<PageLoader />}><DynamicRoutePage /></Suspense>} />
           
           {/* Service Landing Pages */}
           <Route path="/outstation-taxi-chennai" element={<Suspense fallback={<PageLoader />}><OutstationTaxiChennai /></Suspense>} />
