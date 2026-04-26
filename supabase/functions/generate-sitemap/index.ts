@@ -99,6 +99,16 @@ const dedicatedRoutePages = [
   { path: '/chennai-to-pondicherry-taxi', priority: '0.9', changefreq: 'weekly' },
   { path: '/chennai-to-tirupati-taxi',    priority: '0.9', changefreq: 'weekly' },
   { path: '/chennai-to-bangalore-taxi',   priority: '0.9', changefreq: 'weekly' },
+  // Dynamic /chennai-to-:dest-taxi pages (Phase 2 expansion → 50 total)
+  ...[
+    'mahabalipuram','madurai','coimbatore','thanjavur','rameswaram','kodaikanal','ooty',
+    'kumbakonam','trichy','mysore','yelagiri','yercaud','chidambaram','thiruvannamalai',
+    'cuddalore','salem','hosur','nagapattinam','kanyakumari','hyderabad','vijayawada',
+    'auroville','sriperumbudur','tiruttani','tindivanam','villupuram','tirunelveli',
+    'tuticorin','karaikal','karur','erode','namakkal','dindigul','pudukkottai',
+    'sivagangai','theni','krishnagiri','dharmapuri','arakkonam','nellore','gummidipoondi',
+    'sullurupeta','sricity','kanchipuram','vellore'
+  ].map(d => ({ path: `/chennai-to-${d}-taxi`, priority: '0.85', changefreq: 'weekly' })),
 ];
 
 // ============================================================
