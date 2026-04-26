@@ -174,18 +174,39 @@ serve(async (req) => {
       .order('slug');
     if (error) throw error;
 
+    // Phase 1 keep-list: only allow districts + high-priority taluks (priority>=80, excl. Chennai).
+    // Mirrors src/data/keepTnSlugs.ts. 256 dropped slugs are 301'd at runtime + via .htaccess.
+    const KEEP_TN_SLUGS = new Set<string>([
+      "ariyalur","ariyalur/ariyalur-town","chengalpattu","chengalpattu/chengalpattu-taluk",
+      "chengalpattu/pallavaram","chengalpattu/tambaram","chengalpattu/vandalur","chennai",
+      "coimbatore","coimbatore/coimbatore-north","coimbatore/coimbatore-south","coimbatore/pollachi",
+      "cuddalore","cuddalore/cuddalore-taluk","dharmapuri","dharmapuri/dharmapuri-town",
+      "dindigul","dindigul/kodaikanal","erode","kallakurichi","kallakurichi/kallakurichi-town",
+      "kanchipuram","kanchipuram/kanchipuram-town","kanchipuram/sriperumbudur","kanniyakumari",
+      "karur","karur/karur-town","krishnagiri","krishnagiri/hosur","krishnagiri/krishnagiri-taluk",
+      "madurai","madurai/madurai-east","madurai/madurai-north","madurai/madurai-south","madurai/madurai-west",
+      "mayiladuthurai","nagapattinam","namakkal","nilgiris","nilgiris/coonoor","nilgiris/udhagamandalam",
+      "perambalur","pudukkottai","ramanathapuram","ramanathapuram/rameswaram","ranipet",
+      "salem","salem/yercaud","sivaganga","tenkasi","thanjavur","thanjavur/kumbakonam",
+      "theni","thiruvallur","thiruvallur/ambattur","thiruvallur/avadi","thiruvallur/gummidipoondi",
+      "thiruvallur/pallipattu","thiruvallur/ponneri","thiruvallur/poonamallee","thiruvallur/tiruttani",
+      "thiruvallur/tiruvallur","thiruvallur/uthukottai","thoothukudi","tiruchirappalli",
+      "tiruchirappalli/srirangam","tiruchirappalli/tiruchirappalli-west","tirunelveli",
+      "tirunelveli/palayamkottai","tirupathur","tiruppur","tirupur","tirupur/tirupur-north",
+      "tirupur/tirupur-south","tiruvannamalai","tiruvarur","vellore","viluppuram","virudhunagar",
+    ]);
+
     const filteredTn = (tnLocations || []).filter((loc: any) => {
       const wc = loc.content_word_count ?? 0;
       const status = loc.content_status ?? 'draft';
-      // Tightened gate: 600 words minimum (programmatic-SEO standard)
       if (status !== 'published' || wc < 600) return false;
-      // Drop 3-segment slugs entirely (district/taluk/city)
       if ((loc.slug.match(/\//g) || []).length >= 2) return false;
-      // Drop slugs where taluk == district
       if (loc.slug.includes('/')) {
         const [d, t] = loc.slug.split('/');
         if (d === t) return false;
       }
+      // Phase 1 gate: must be on keep-list
+      if (!KEEP_TN_SLUGS.has(loc.slug)) return false;
       return true;
     });
 
