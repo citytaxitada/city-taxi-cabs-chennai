@@ -177,7 +177,7 @@ const App = () => (
                 <Route
                   key={r.id}
                   path={`/chennai-to-${dest}-taxi`}
-                  element={<Suspense fallback={<PageLoader />}><DynamicRoutePage /></Suspense>}
+                  element={<Suspense fallback={<PageLoader />}><DynamicRoutePage destOverride={dest} /></Suspense>}
                 />
               );
             })}
