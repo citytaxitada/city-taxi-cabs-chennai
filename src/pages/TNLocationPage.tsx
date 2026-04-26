@@ -21,6 +21,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import { getNearbyDistrictLinks, getRoutesForDistrict } from "@/data/internalLinksMap";
 import { isDroppedTnSlug, getDropRedirectTarget } from "@/data/keepTnSlugs";
+import { isIndexableTnDistrict } from "@/data/tnIndexableDistricts";
 const Footer = lazy(() => import("@/components/Footer"));
 
 interface TNLocation {
@@ -565,6 +566,8 @@ const TNLocationPage = () => {
         path={`/tamil-nadu/${canonicalSlug || location.slug}`}
         noIndex={
           !!city ||
+          !!taluk ||
+          !isIndexableTnDistrict(district) ||
           location.content_status !== 'published' ||
           (location.content_word_count ?? 0) < 600
         }
