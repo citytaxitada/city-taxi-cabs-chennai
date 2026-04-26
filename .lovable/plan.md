@@ -1,52 +1,105 @@
-## Goal
+# SEO Consolidation: Cut Noise, Dominate Chennai Routes
 
-Add Vitest coverage for two gaps in the dynamic route page tests:
+## Honest review of the audit
 
-1. The `RouteNotFound` fallback inside `DynamicRoutePage` — verify it renders the missing `routeId`, the failure reason, and emits a `noindex,follow` robots meta via `SEOHead`.
-2. Extend the existing SEOHead snapshot tests to also lock the `og:image` and `twitter:image` tags (plus `twitter:card`) for the same sample of dynamic destinations.
+The audit is **mostly right, partially overstated**:
 
-No production code changes. Tests only.
+- Current sitemap totals **~205 indexable URLs** (not 300+): 31 pages + 48 routes + 30 Chennai localities + 96 Tamil Nadu URLs.
+- The real problem is correct: **TN pages (96) outnumber routes (48) 2:1**, diluting topical authority around the actual money keyword: *Chennai outstation taxi*.
+- Priority spread (0.7–0.9) is indeed mostly noise to Google — but harmless. Not a top fix.
+- `/hotel-comparison`, `/best-practices`, `/data-deletion` are genuine SEO noise.
 
-## Changes
+We will **not** blindly execute every phase of the user's mega-prompt (Phases 6–8 are off-platform: GBP posts, Justdial citations, backlinks — those aren't code). We focus on the **code-side wins** that actually move rankings.
 
-### 1. New file: `src/pages/routes/__tests__/RouteNotFound.test.tsx`
+## What we will do
 
-Renders `<DynamicRoutePage destOverride="nonexistent-zzz" />` inside `MemoryRouter` and asserts:
+### Phase 1 — Cut TN bloat (biggest lever)
 
-- Heading `Route not found` is in the document.
-- The displayed `routeId` text contains `chennai-nonexistent-zzz`.
-- The reason line shows `missing from both allRoutes and routeContentMap`.
-- A "Browse all routes" link is present pointing to `/routes`.
-- After `waitFor`, `meta[name="robots"]` is `noindex,follow`.
-- A second case with `destOverride={undefined}` (passed by rendering with no override and an empty route param) confirms the `(none)` routeId branch — covered by mounting `<DynamicRoutePage />` under a `MemoryRouter` route that doesn't supply `:dest`.
+1. **Keep indexable** in `/tamil-nadu/*`:
+  - `/tamil-nadu` (hub)
+  - Top 15 high-demand districts only: Coimbatore, Madurai, Trichy, Salem, Vellore, Tirunelveli, Erode, Tiruppur, Thanjavur, Kanchipuram, Tiruvallur, Cuddalore, Dindigul, Nagercoil, Hosur.
+2. **Noindex everything else** under `/tamil-nadu/*`:
+  - All taluk/town pages → `TNLocationPage.tsx` reads a whitelist; if slug not in top-15, render with `<SEOHead noIndex />`.
+  - Remove these URLs from `sitemap-locations.xml`.
+3. **Do NOT delete the routes/components** — keep them live for direct visitors and internal navigation, just non-indexable. Safer than 404s and preserves any existing link equity through 301-style canonicalization (canonical → `/tamil-nadu`).
 
-Supabase client is mocked the same way as the existing tests.
+### Phase 2 — Noindex thin utility pages
 
-### 2. Update `src/pages/routes/__tests__/SEOHead.snapshot.test.tsx`
+Add `noIndex` to:
 
-Inside the existing `it.each(SAMPLE_DESTS)` block:
+- `/hotel-comparison`
+- `/best-practices`
+- `/data-deletion`
+- `/sitemap` (HTML sitemap — keep for users, drop from index)
+- `/sri-city` (review: if thin, noindex; if 700+ words unique, keep)
 
-- Extend `MetaSnapshot` with `ogImage`, `twitterImage`, `twitterCard`.
-- Capture them in `captureHead()` via `meta[property="og:image"]`, `meta[name="twitter:image"]`, `meta[name="twitter:card"]`.
-- Add hard assertions:
-  - `snap.ogImage === "https://cabschennai.in/og-image.jpg"`
-  - `snap.twitterImage === snap.ogImage` (parity)
-  - `snap.twitterCard === "summary_large_image"`
-- Add the three fields to the `toMatchSnapshot()` payload (`ogImage`, `twitterImage`, `twitterCard`) so drift in social-card images is caught.
-- Update `resetHead()` selector list — already covers `meta[property^="og:"]` and `meta[name^="twitter:"]`, no change needed.
+Remove these from `sitemap-pages.xml`.
 
-Existing snapshot file (`__snapshots__/SEOHead.snapshot.test.tsx.snap`) will be regenerated on first run; expected diff is the addition of the three new keys per route. Acceptable since snapshots haven't shipped externally.
+### Phase 3 — Rebuild lean sitemaps (target ≤150 URLs)
 
-## Verification
+New target composition:
 
-Run `bun run test`. Expect:
+```text
+sitemap-pages.xml      ~22 URLs  (drop 9 thin/legal pages from index sitemap; legal stays noindex but accessible)
+sitemap-routes.xml     ~48 URLs  (unchanged — this is the backbone)
+sitemap-locations.xml  ~45 URLs  (30 Chennai + 15 TN districts)
+TOTAL                  ~115 URLs ✓
+```
 
-- All previously passing tests still pass.
-- 1 new test file (`RouteNotFound.test.tsx`) with 2 cases passing.
-- Updated snapshot test: 5 routes × extended assertions; snapshots auto-update on first run, then stable.
+Priority cleanup: collapse to 3 tiers only — `1.0` (home), `0.9` (services + routes + Chennai localities), `0.6` (everything else). Drop `changefreq` noise to `weekly` / `monthly` only.
 
-## Out of scope
+### Phase 4 — Internal linking tightening
 
-- No changes to `SEOHead.tsx`, `DynamicRoutePage.tsx`, or `RoutePageTemplate.tsx`.
-- No new sample destinations.
-- No changes to migrations or runtime behaviour.
+- **Each route page** already has `RelatedRoutes` — verify it surfaces 5 related routes + add a "Pickup from your area" strip linking to 3 Chennai localities.
+- **Each Chennai locality page** — add a "Popular routes from {locality}" block linking top 5 routes.
+- **TN top-15 district pages** — link to the 3 most relevant Chennai→district route pages.
+
+### Phase 5 — Title/CTR polish (already partially done)
+
+Route titles already follow `Chennai to {To} Taxi ₹{Price} | One Way 40% Off` (locked by snapshot tests). Extend the same price-anchored pattern to the 4 highest-value service pages:
+
+- `/airport-transfers`
+- `/one-way-cab-chennai`
+- `/outstation-taxi-chennai`
+- `/round-trip-taxi-chennai`
+
+### Phase 6 — Verification
+
+- Update `scripts/audit-route-content.mjs` (or add `scripts/audit-sitemap.mjs`) to fail CI if sitemap exceeds 150 URLs or includes a known-noindex path.
+- Add a Vitest case asserting `TNLocationPage` for a non-whitelisted slug emits `noindex,follow`.
+- Re-run `bunx vitest run` — all 57 existing tests must still pass.
+
+## What we will NOT do (and why)
+
+- **No mass route expansion to 100 pages.** The audit contradicts itself — it complains about bloat then asks for 100 new pages. We have 48 strong routes; adding 52 thin ones recreates the exact problem we're fixing. If/when we expand, each new route needs the full 700+ word template — that's a separate project.
+- **No GBP posts / Justdial / backlink work.** Off-platform; can't be done in code.
+- **No hard delete of TN pages.** Noindex + remove-from-sitemap is safer than 404s and preserves UX for direct/referral traffic.
+
+## Files that will change
+
+```text
+src/pages/TNLocationPage.tsx          # whitelist + noIndex fallback
+src/pages/HotelComparison.tsx         # noIndex
+src/pages/BestPractices.tsx           # noIndex
+src/pages/DataDeletion.tsx            # noIndex
+src/pages/Sitemap.tsx                 # noIndex
+src/pages/SriCity.tsx                 # noIndex (pending word-count check) (this page is must to be index make this page to meet the index requirements)
+src/pages/AirportTransfers.tsx        # title polish
+src/pages/OneWayCabChennai.tsx        # title polish
+src/pages/OutstationTaxiChennai.tsx   # title polish
+src/pages/RoundTripTaxiChennai.tsx    # title polish
+src/components/routes/RelatedRoutes.tsx           # add locality strip
+src/pages/LocalityPage.tsx                        # add "Popular routes" block
+public/sitemap-pages.xml              # rebuild lean
+public/sitemap-locations.xml          # rebuild: 30 Chennai + 15 TN
+public/sitemap-index.xml              # update lastmod
+scripts/audit-sitemap.mjs             # NEW — guards <150 URLs
+src/pages/__tests__/TNNoindex.test.tsx  # NEW — asserts noindex on non-whitelist
+```
+
+## Expected outcome
+
+- Sitemap: **205 → ~115 URLs** (-44%).
+- Indexable surface focused on the 3 ranking pillars: **routes, Chennai localities, services**.
+- Crawl budget concentrated on revenue pages.
+- Existing test suite (57 tests) stays green; new sitemap + noindex guards prevent regression.
