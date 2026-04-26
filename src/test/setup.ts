@@ -27,10 +27,9 @@ class RO {
   unobserve() {}
   disconnect() {}
 }
-// @ts-expect-error polyfill
-window.IntersectionObserver = IO;
-// @ts-expect-error polyfill
-window.ResizeObserver = RO;
+// Assign on globalThis so bare `ResizeObserver` references in components work
+(globalThis as any).IntersectionObserver = IO;
+(globalThis as any).ResizeObserver = RO;
 
 // Stub scrollTo
 window.scrollTo = () => {};
