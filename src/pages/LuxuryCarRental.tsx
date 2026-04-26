@@ -117,7 +117,7 @@ const whyChoose = [
 
 export default function LuxuryCarRental() {
   const pageUrl = `${siteConfig.siteUrl}/luxury-car-rental-chennai`;
-  const pageTitle = "Luxury Car Rental Chennai | Innova, Fortuner, Mercedes";
+  const pageTitle = "Luxury Car Rental Chennai ₹3,500 | BMW · Audi · 4.8★";
   const pageDescription = "Book luxury car rental in Chennai — Innova Crysta, Fortuner, Mercedes, Vellfire & Tempo Traveller. Chauffeur-driven, airport & outstation.";
 
   const schemaData = useMemo(() => ({

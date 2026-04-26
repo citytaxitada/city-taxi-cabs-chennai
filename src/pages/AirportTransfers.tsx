@@ -240,8 +240,8 @@ const AirportTransfers = () => {
   };
 
   const seo = {
-    title: "Chennai Airport Taxi Service | MAA Airport Pickup & Drop | City Cabs",
-    description: "Chennai Airport taxi from ₹600. 24/7 pickup, flight tracking, meet & greet. Pickup from Terminal 1 & International. Book online or call +91 84282 97982.",
+    title: "Chennai Airport Taxi ₹600 | 24/7 MAA Pickup · 4.8★",
+    description: "Chennai Airport drop taxi from ₹600. 24/7 pickup, flight tracking, meet & greet. Sedan/SUV. 10K+ trips, 4.8★ rated. Book now — call +91 84282 97982!",
     keywords: "Chennai airport taxi, MAA airport cab, airport transfer Chennai, Chennai airport pickup, drop taxi Chennai airport, drop cab service from Chennai airport, one way cab booking, pre-book taxi India, private car hire Chennai, NRI airport transfer"
   };
 

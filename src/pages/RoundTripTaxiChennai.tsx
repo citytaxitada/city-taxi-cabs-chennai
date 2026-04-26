@@ -20,7 +20,7 @@ const Footer = lazy(() => import("@/components/Footer"));
 const RoundTripTaxiChennai = () => {
   const navigate = useNavigate();
   const pageUrl = "https://cabschennai.in/round-trip-taxi-chennai";
-  const pageTitle = "Round Trip Taxi Chennai | Multi-Day Cab Rental | City Cabs";
+  const pageTitle = "Round Trip Taxi Chennai ₹12/km | 2-7 Day Rental · 4.8★";
   const pageDescription = "Book round trip taxi from Chennai. Sedan ₹13/km, SUV ₹17/km. 250 km/day minimum. Multi-day packages for tours. 24/7 service. Call +91 84282 97982.";
 
   // UNIQUE FAQs - completely different from one-way and outstation pages

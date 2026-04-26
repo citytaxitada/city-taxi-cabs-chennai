@@ -28,7 +28,7 @@ const Footer = lazy(() => import("@/components/Footer"));
 const OneWayCabChennai = () => {
   const navigate = useNavigate();
   const pageUrl = "https://cabschennai.in/one-way-cab-chennai";
-  const pageTitle = "One Way Cab Chennai | Pay Only One Side Fare | City Cabs";
+  const pageTitle = "One Way Cab Chennai ₹14/km | No Return Fare · 4.8★";
   const pageDescription = "Book one-way cab from Chennai - pay only for distance traveled. No return charges! Sedan ₹14/km, SUV ₹20/km. 24/7 service. Call +91 84282 97982.";
 
   // UNIQUE FAQs - completely different from other service pages

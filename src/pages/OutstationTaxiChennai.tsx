@@ -20,7 +20,7 @@ const Footer = lazy(() => import("@/components/Footer"));
 const OutstationTaxiChennai = () => {
   const navigate = useNavigate();
   const pageUrl = "https://cabschennai.in/outstation-taxi-chennai";
-  const pageTitle = "Outstation Taxi Chennai | Book Intercity Cab Service | City Cabs";
+  const pageTitle = "Outstation Taxi Chennai ₹14/km | 40% Off · 4.8★";
   const pageDescription = "Book outstation taxi from Chennai starting ₹14/km. One-way drops, round trips to Bangalore, Pondicherry, Tirupati, Coimbatore. 24/7 service. Call +91 84282 97982.";
 
   // UNIQUE FAQs - completely different from one-way and round-trip pages
