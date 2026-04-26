@@ -1,33 +1,51 @@
-# Audit Fix — Bring Pondicherry page in line with Phase 9–14
+# Fix critical routing regression — 45/48 route pages currently 404
 
-## Why
+## Problem
 
-`src/pages/ChennaiToPondicherryTaxi.tsx` is a bespoke 1,120-line page (rich, hand-crafted SEO content). It bypasses `RoutePageTemplate`, so it missed every Phase 9–14 upgrade. Pondicherry is one of the highest-traffic routes, so this gap costs CTR and conversions.
+`src/App.tsx` line 170:
+```tsx
+<Route path="/chennai-to-:dest-taxi" element={<DynamicRoutePage />} />
+```
 
-**Don't** convert it to use `RoutePageTemplate` — that would destroy the unique long-form content (which is the very thing that ranks it). Instead, surgically inject the 4 new components and update the meta.
+React Router v6 does not match partial-segment dynamic params. `:dest` must be a complete URL segment. Result: **every URL of the form `/chennai-to-{anything}-taxi` (except the 3 explicitly registered ones) returns 404 in the live app.**
 
-## Changes
+Confirmed via browser smoke test — `/chennai-to-vellore-taxi` shows the 404 page in the running SPA.
 
-### `src/pages/ChennaiToPondicherryTaxi.tsx`
+This affects 45 of your 48 outstation route pages — currently invisible to users despite being in the sitemap.
 
-1. **Imports (line 45–47)** — add `RelatedRoutes`, `TrustStrip`, `MobileStickyCTA`, `QuickEnquiryForm`.
-2. **Meta title + description (lines 62–63)** — switch to CTR-optimised:
-   - Title: `Chennai to Pondicherry Taxi ₹3,000 | One Way 40% Off`
-   - Description: `Chennai to Pondicherry drop taxi from ₹3,000. 150 km via ECR, ~3.5 hr. 10K+ trips, 4.8★. Sedan, SUV, Tempo. Book now — call 84282 97982!`
-3. **Insert `<TrustStrip />`** immediately after the hero `</section>` (line 528).
-4. **Insert `<QuickEnquiryForm from="Chennai" to="Pondicherry" />`** + `<RelatedRoutes currentTo="Pondicherry" currentDistanceKm={150} />` just above the FAQ section (line 1042).
-5. **Insert `<MobileStickyCTA onBook={scrollToBooking} whatsappMessage="Hi, I want to book a Chennai → Pondicherry drop taxi. Please share fare." />`** just before `</main>` close (line 1110).
+## Fix
 
-Optional 40% OFF badge in hero — skip if it clutters the rich custom hero design.
+In `src/App.tsx`:
 
-## Optional follow-up (separate, lower priority)
+1. Add `import { allRoutes } from "@/data/allRoutes";` near the other imports.
 
-- Re-attach `set_booking_reference` and `sanitize_booking_insert` as `BEFORE INSERT` triggers on the `bookings` table if the original behaviour is still wanted. (Not blocking — Quick Enquiry works without them.)
+2. Replace the broken catch-all (line 168–170) with explicit `<Route>` registrations generated from `allRoutes`, skipping the 3 bespoke destinations:
+
+```tsx
+{allRoutes
+  .filter((r) => !["chennai-pondicherry", "chennai-tirupati", "chennai-bangalore"].includes(r.id))
+  .map((r) => {
+    const dest = r.id.replace(/^chennai-/, "");
+    return (
+      <Route
+        key={r.id}
+        path={`/chennai-to-${dest}-taxi`}
+        element={<Suspense fallback={<PageLoader />}><DynamicRoutePage /></Suspense>}
+      />
+    );
+  })}
+```
+
+This produces 45 explicit routes at runtime, each delegating to `DynamicRoutePage`, which already correctly looks up content by `chennai-${dest}`.
 
 ## Verification
 
-- `tsc --noEmit` clean
-- View `/chennai-to-pondicherry-taxi` — sticky bar appears on mobile, trust strip under hero, Quick Enquiry above FAQ, Related Routes section present
-- View page source — meta title contains "40% Off"
+After patching:
+- `npx tsc --noEmit` clean
+- Browser smoke test: navigate to `/chennai-to-vellore-taxi`, `/chennai-to-madurai-taxi`, `/chennai-to-mysore-taxi` — confirm full RoutePageTemplate renders (hero, trust strip, quick enquiry, related routes, mobile sticky CTA) with 0 console errors
+- Re-run the 48-URL fetch script (still passes — it only proves the shell loads)
+- Spot-check `/chennai-to-doesnotexist-taxi` correctly 301s to `/routes` (existing behaviour in DynamicRoutePage)
 
-One small loop. No DB changes, no new components.
+## Scope
+
+One file changed. No DB, no new components, no new dependencies. ~15-line patch.
