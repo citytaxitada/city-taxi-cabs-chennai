@@ -21,7 +21,11 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { MapPin, Clock, Car, Phone, IndianRupee, Navigation, CheckCircle } from "lucide-react";
+import { MapPin, Clock, Car, Phone, IndianRupee, Navigation, CheckCircle, Tag } from "lucide-react";
+import RelatedRoutes from "@/components/routes/RelatedRoutes";
+import TrustStrip from "@/components/routes/TrustStrip";
+import MobileStickyCTA from "@/components/routes/MobileStickyCTA";
+import QuickEnquiryForm from "@/components/routes/QuickEnquiryForm";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -62,10 +66,10 @@ const RoutePageTemplate = ({
 }: RoutePageProps) => {
   const navigate = useNavigate();
   const pageUrl = `https://cabschennai.in/${slug}`;
-  // SEO-optimized title under 60 chars
-  const pageTitle = `Chennai to ${to} Cab ₹${sedanFare} | ${distance}`;
-  // Meta description 150-160 chars - rich with unique route details
-  const pageDescription = `Chennai to ${to} cab from ₹${sedanFare}. ${distance}, ${duration} drive. One-way drop & round trip. Sedan, SUV, Tempo Traveller. Toll extra. Safe drivers. Book now!`;
+  // CTR-optimized title (≤60 chars): price hook + offer
+  const pageTitle = `Chennai to ${to} Taxi ₹${sedanFare} | One Way 40% Off`;
+  // Meta description with price hook + trust factor + CTA
+  const pageDescription = `Chennai to ${to} drop taxi from ₹${sedanFare}. ${distance}, ${duration}. 10K+ trips, 4.8★ rated. Sedan, SUV, Tempo. Toll extra. Book now — call 84282 97982!`;
   // 5 unique keywords per route - prevents cannibalization
   const pageKeywords = [
     `Chennai to ${to} cab`,
