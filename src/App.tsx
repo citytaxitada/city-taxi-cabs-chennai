@@ -154,13 +154,15 @@ const App = () => (
           <Route path="/tamil-nadu" element={<Suspense fallback={<PageLoader />}><TNLocationsIndex /></Suspense>} />
           <Route path="/tamil-nadu/:district" element={<Suspense fallback={<PageLoader />}><TNLocationPage /></Suspense>} />
           <Route path="/tamil-nadu/:district/:taluk" element={<Suspense fallback={<PageLoader />}><TNLocationPage /></Suspense>} />
-          <Route path="/tamil-nadu/:district/:taluk/:city" element={<Suspense fallback={<PageLoader />}><TNLocationPage /></Suspense>} />
+          {/* Deep nesting (/tamil-nadu/d/t/city) removed — 3-segment URLs forbidden per SEO plan.
+              Direct hits are 301'd inside TNLocationPage; SPA catch-all handles unknowns. */}
           <Route path="/sitemap" element={<Suspense fallback={<PageLoader />}><Sitemap /></Suspense>} />
           <Route path="/airport-transfers" element={<Suspense fallback={<PageLoader />}><AirportTransfers /></Suspense>} />
           
-          {/* Outstation Route Pages */}
+          {/* Outstation Route Pages — unified pattern: /chennai-to-{dest}-taxi */}
           <Route path="/chennai-to-pondicherry-taxi" element={<Suspense fallback={<PageLoader />}><ChennaiToPondicherryTaxi /></Suspense>} />
-          <Route path="/chennai-to-tirupati-cab" element={<Suspense fallback={<PageLoader />}><ChennaiToTirupatiCab /></Suspense>} />
+          <Route path="/chennai-to-tirupati-taxi" element={<Suspense fallback={<PageLoader />}><ChennaiToTirupatiCab /></Suspense>} />
+          <Route path="/chennai-to-tirupati-cab" element={<Navigate to="/chennai-to-tirupati-taxi" replace />} />
           <Route path="/chennai-to-bangalore-taxi" element={<Suspense fallback={<PageLoader />}><ChennaiToBangaloreTaxi /></Suspense>} />
           
           {/* Service Landing Pages */}

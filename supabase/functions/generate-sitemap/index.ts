@@ -37,7 +37,7 @@ const PAGE_LASTMOD: Record<string, string> = {
   '/night-taxi-chennai': '2026-04-25',
   '/wedding-car-hire-chennai': '2026-04-08',
   '/chennai-to-pondicherry-taxi': '2026-04-25',
-  '/chennai-to-tirupati-cab': '2026-04-15',
+  '/chennai-to-tirupati-taxi': '2026-04-15',
   '/chennai-to-bangalore-taxi': '2026-04-15',
   '/tamil-nadu': '2026-04-22',
   '/sitemap': '2026-04-26',
@@ -97,7 +97,7 @@ const corePages = [
 // ============================================================
 const dedicatedRoutePages = [
   { path: '/chennai-to-pondicherry-taxi', priority: '0.9', changefreq: 'weekly' },
-  { path: '/chennai-to-tirupati-cab',     priority: '0.9', changefreq: 'weekly' },
+  { path: '/chennai-to-tirupati-taxi',    priority: '0.9', changefreq: 'weekly' },
   { path: '/chennai-to-bangalore-taxi',   priority: '0.9', changefreq: 'weekly' },
 ];
 
@@ -174,18 +174,50 @@ serve(async (req) => {
       .order('slug');
     if (error) throw error;
 
+    // Phase 1 keep-list: only allow districts + high-priority taluks (priority>=80, excl. Chennai).
+    // Mirrors src/data/keepTnSlugs.ts. 256 dropped slugs are 301'd at runtime + via .htaccess.
+    const KEEP_TN_SLUGS = new Set<string>([
+      "ariyalur","ariyalur/ariyalur-town","chengalpattu","chengalpattu/chengalpattu-taluk",
+      "chengalpattu/pallavaram","chengalpattu/tambaram","chengalpattu/vandalur","chennai",
+      "coimbatore","coimbatore/coimbatore-north","coimbatore/coimbatore-south","coimbatore/pollachi",
+      "cuddalore","cuddalore/cuddalore-taluk","dharmapuri","dharmapuri/dharmapuri-town",
+      "dindigul","dindigul/kodaikanal","erode","kallakurichi","kallakurichi/kallakurichi-town",
+      "kanchipuram","kanchipuram/kanchipuram-town","kanchipuram/sriperumbudur","kanniyakumari",
+      "karur","karur/karur-town","krishnagiri","krishnagiri/hosur",
+      "krishnagiri/krishnagiri-taluk","krishnagiri/krishnagiri-town",
+      "madurai","madurai/madurai-east","madurai/madurai-north","madurai/madurai-south","madurai/madurai-west",
+      "mayiladuthurai","mayiladuthurai/mayiladuthurai-town","nagapattinam",
+      "namakkal","namakkal/namakkal-town","nilgiris","nilgiris/coonoor","nilgiris/udhagamandalam",
+      "perambalur","perambalur/perambalur-town","pudukkottai","pudukkottai/pudukkottai-taluk",
+      "ramanathapuram","ramanathapuram/ramanathapuram-taluk","ramanathapuram/rameswaram","ranipet",
+      "salem","salem/yercaud","sivaganga","sivaganga/sivaganga-taluk",
+      "tenkasi","tenkasi/tenkasi-town","thanjavur","thanjavur/kumbakonam","thanjavur/thanjavur-taluk",
+      "theni","theni/theni-town",
+      "thiruvallur","thiruvallur/ambattur","thiruvallur/avadi","thiruvallur/gummidipoondi",
+      "thiruvallur/pallipattu","thiruvallur/ponneri","thiruvallur/poonamallee","thiruvallur/tiruttani",
+      "thiruvallur/tiruvallur","thiruvallur/uthukottai",
+      "thiruvannamalai","thiruvannamalai/thiruvannamalai-town",
+      "thiruvarur","thiruvarur/thiruvarur-taluk","thiruvarur/thiruvarur-town",
+      "thoothukudi","thoothukudi/thoothukudi-taluk",
+      "tiruchirappalli","tiruchirappalli/srirangam","tiruchirappalli/tiruchirappalli-west",
+      "tirunelveli","tirunelveli/palayamkottai","tirunelveli/tirunelveli-taluk",
+      "tirupathur","tirupathur/tirupathur-town",
+      "tirupur","tirupur/tirupur-north","tirupur/tirupur-south",
+      "vellore","vellore/vellore-town",
+      "villupuram","villupuram/villupuram-town","virudhunagar",
+    ]);
+
     const filteredTn = (tnLocations || []).filter((loc: any) => {
       const wc = loc.content_word_count ?? 0;
       const status = loc.content_status ?? 'draft';
-      // Tightened gate: 600 words minimum (programmatic-SEO standard)
       if (status !== 'published' || wc < 600) return false;
-      // Drop 3-segment slugs entirely (district/taluk/city)
       if ((loc.slug.match(/\//g) || []).length >= 2) return false;
-      // Drop slugs where taluk == district
       if (loc.slug.includes('/')) {
         const [d, t] = loc.slug.split('/');
         if (d === t) return false;
       }
+      // Phase 1 gate: must be on keep-list
+      if (!KEEP_TN_SLUGS.has(loc.slug)) return false;
       return true;
     });
 

@@ -30,6 +30,7 @@ export const PAGE_LASTMOD: Record<string, string> = {
   "/night-taxi-chennai": "2026-04-25",
   "/wedding-car-hire-chennai": "2026-04-08",
   "/chennai-to-pondicherry-taxi": "2026-04-25",
+  "/chennai-to-tirupati-taxi": "2026-04-15",
   "/chennai-to-tirupati-cab": "2026-04-15",
   "/chennai-to-bangalore-taxi": "2026-04-15",
   "/tamil-nadu": "2026-04-22",
