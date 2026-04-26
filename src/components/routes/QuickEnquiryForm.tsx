@@ -30,6 +30,7 @@ const QuickEnquiryForm = ({ from, to }: QuickEnquiryFormProps) => {
   const [phone, setPhone] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
+  const [reference, setReference] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -43,29 +44,37 @@ const QuickEnquiryForm = ({ from, to }: QuickEnquiryFormProps) => {
     try {
       const today = new Date();
       const tomorrow = new Date(today.getTime() + 86400000);
-      const { error } = await supabase.from("bookings").insert([{
-        service_type: "outstation_oneway",
-        pickup_locations: [{ address: from }] as unknown as never,
-        dropoff_locations: [{ address: to }] as unknown as never,
-        pickup_date: tomorrow.toISOString().split("T")[0],
-        pickup_time: "09:00",
-        customer_name: parsed.data.customer_name,
-        customer_phone: parsed.data.customer_phone,
-        customer_email: "enquiry@cabschennai.in",
-        adults: 1,
-        kids: 0,
-        bags_23kg: 0,
-        bags_15kg: 0,
-        base_fare: 0,
-        total_fare: 0,
-        special_notes: `Quick enquiry from ${from} → ${to} drop taxi page`,
-        booking_reference: `ENQ-${Date.now()}`,
-      }]);
+      const { data, error } = await supabase
+        .from("bookings")
+        .insert([{
+          service_type: "outstation_oneway",
+          pickup_locations: [{ address: from }] as unknown as never,
+          dropoff_locations: [{ address: to }] as unknown as never,
+          pickup_date: tomorrow.toISOString().split("T")[0],
+          pickup_time: "09:00",
+          customer_name: parsed.data.customer_name,
+          customer_phone: parsed.data.customer_phone,
+          customer_email: "enquiry@cabschennai.in",
+          adults: 1,
+          kids: 0,
+          bags_23kg: 0,
+          bags_15kg: 0,
+          base_fare: 0,
+          total_fare: 0,
+          special_notes: `Quick enquiry from ${from} → ${to} drop taxi page`,
+        }])
+        .select("booking_reference")
+        .single();
 
       if (error) throw error;
 
+      setReference(data?.booking_reference ?? null);
       setDone(true);
-      toast.success("Thank you! We'll call you within 5 minutes.");
+      toast.success(
+        data?.booking_reference
+          ? `Enquiry received — Ref ${data.booking_reference}`
+          : "Thank you! We'll call you within 5 minutes."
+      );
     } catch (err) {
       console.error("Enquiry submission failed", err);
       toast.error("Could not submit. Please call +91 84282 97982.");
@@ -79,6 +88,11 @@ const QuickEnquiryForm = ({ from, to }: QuickEnquiryFormProps) => {
       <Card className="border-primary/40 bg-primary/5">
         <CardContent className="pt-6 text-center">
           <h3 className="font-semibold text-lg mb-1">Enquiry received ✓</h3>
+          {reference && (
+            <p className="text-sm font-medium mb-1">
+              Reference: <span className="font-mono text-primary">{reference}</span>
+            </p>
+          )}
           <p className="text-sm text-muted-foreground">
             Our team will call you in 5 minutes with the best fare for{" "}
             {from} → {to}.
