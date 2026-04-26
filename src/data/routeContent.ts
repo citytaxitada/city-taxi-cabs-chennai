@@ -470,4 +470,73 @@ export const routeContentMap: Record<string, RouteContent> = {
       { question: 'Do you offer naval personnel transfers?', answer: 'Yes. We provide regular Chennai-Arakkonam INS Rajali transfers with secure background-verified drivers. Monthly contracts available for naval families with discounted rates.' },
     ]),
   },
+  'chennai-vellore': {
+    tollCharges: '₹180-240',
+    bestTimeToTravel: 'Year-round. Early morning departures recommended for CMC Hospital appointments and Golden Temple darshan before 11 AM crowds.',
+    routeDescription: 'Travel from Chennai to Vellore — 140 km west on NH48, roughly 2.5–3 hours via the Chennai-Bangalore expressway. Vellore is a major medical, educational and pilgrimage hub: home to CMC Hospital (one of India\'s top healthcare institutions), VIT University, the 16th-century Vellore Fort with Jalakandeswarar Temple, and the dazzling Sripuram Golden Temple (Sri Lakshmi Narayani) at Thirumalaikodi. Our service is heavily used by patients, attendants and devotees, with comfortable Innova/Etios fleets ideal for elderly travellers.',
+    highlights: ['CMC Hospital patient & attendant transfers', 'Sripuram Golden Temple darshan trips', 'Vellore Fort & Jalakandeswarar Temple', 'VIT University parent visits', 'Medical-grade clean vehicles for senior citizens', 'Round-trip & multi-day waiting packages'],
+    popularStops: ['Sriperumbudur', 'Kanchipuram (detour)', 'Walajapet toll plaza', 'Ranipet SIPCOT', 'Sripuram Golden Temple', 'Vellore Fort'],
+    faqs: baseFaqs('Vellore', '140 km', '2.5-3 hours', '2,800', '4,200', '₹180-240', [
+      { question: 'Do you offer CMC Hospital pickup and drop?', answer: 'Yes. Chennai-CMC Vellore is our most-booked medical route. We offer one-way drop (₹2,800 sedan), same-day round-trip with 4-hour waiting (₹4,500), and multi-day patient packages with daily pickup-drop. Drivers know hospital entry gates and parking.' },
+      { question: 'Can we visit Sripuram Golden Temple and return same day?', answer: 'Absolutely. The Golden Temple opens 8 AM–8 PM. Leave Chennai by 6 AM, reach by 9 AM, complete darshan by noon, lunch in Vellore, return by 6 PM. Day-trip package from ₹4,500 (sedan, 12 hours).' },
+    ]),
+  },
+  'chennai-kanchipuram': {
+    tollCharges: '₹80-130',
+    bestTimeToTravel: 'October to March for comfortable temple-hopping. Tamil month of Aadi (Jul–Aug) is peak festival season at Kamakshi Amman Temple.',
+    routeDescription: 'Book a Chennai to Kanchipuram cab — just 75 km via NH48 and the Chennai-Bangalore Highway, approximately 1.5–2 hours. Kanchipuram, the "City of a Thousand Temples", is one of the seven sacred Hindu pilgrimage cities (Sapta Puri) and a UNESCO-recognised heritage town. Visit Ekambareswarar (Shiva), Kamakshi Amman (Shakti), Varadaraja Perumal (Vishnu), and Kailasanathar Temples. The town is equally famous for handwoven Kanchipuram silk sarees — a perfect day-trip combining devotion and shopping.',
+    highlights: ['Sapta Puri pilgrimage day trips', 'Ekambareswarar, Kamakshi & Varadaraja darshan', 'Authentic silk saree shopping at weaver co-ops', 'Kailasanathar 8th-century Pallava monuments', 'Combined Tirupati-Kanchipuram packages', 'Wedding-shopping logistics with luggage space'],
+    popularStops: ['Sriperumbudur (Rajiv Gandhi Memorial)', 'Pillaipakkam', 'Kanchipuram silk weaver street', 'Ekambareswarar Temple', 'Kamakshi Amman Temple', 'Varadaraja Perumal Temple'],
+    faqs: baseFaqs('Kanchipuram', '75 km', '1.5-2 hours', '1,800', '2,800', '₹80-130', [
+      { question: 'Can we cover all main temples in one day?', answer: 'Yes. Our 10-hour Kanchipuram darshan package covers Ekambareswarar, Kamakshi Amman, Varadaraja Perumal, Kailasanathar and Kumarakottam. Leave Chennai 6 AM, finish all temples + silk shopping by 5 PM. From ₹3,200 (sedan).' },
+      { question: 'Where do we buy genuine Kanchipuram silk?', answer: 'Our drivers take you to GST-registered weaver co-operatives like Sri Kumaran Silks, Nalli, and Kanchipuram Co-Op Silk Society — never to commission shops. SUV/Innova recommended for saree shopping with ample boot space.' },
+    ]),
+  },
+  'chennai-gummidipoondi': {
+    tollCharges: '₹60-100',
+    bestTimeToTravel: 'Year-round. Weekday early-morning shifts (5–6 AM) and night-shift drops (10 PM–midnight) are most in demand for factory workers.',
+    routeDescription: 'Chennai to Gummidipoondi cab — 50 km north on NH16 (Chennai-Kolkata Highway), about 1–1.25 hours. Gummidipoondi hosts the SIPCOT Industrial Complex with 200+ factories including auto-component, chemical, textile and engineering units. We provide reliable corporate pickup-drop, employee shift transfers, vendor visits and SIPCOT plant transfers. Also a gateway to Pulicat Lake bird sanctuary and Sricity SEZ further north.',
+    highlights: ['SIPCOT industrial estate transfers', 'Corporate employee shift cabs (3-shift coverage)', 'Vendor & client factory visits', 'Combined Pulicat Lake + Sricity day trips', 'Monthly contract pricing for HR teams', 'Background-verified drivers for plant entry'],
+    popularStops: ['Madhavaram', 'Redhills', 'Tada toll plaza', 'Gummidipoondi SIPCOT', 'Pulicat Lake (20 km detour)', 'Sricity (30 km north)'],
+    faqs: baseFaqs('Gummidipoondi', '50 km', '1-1.25 hours', '1,500', '2,300', '₹60-100', [
+      { question: 'Do you offer monthly employee transport contracts?', answer: 'Yes. We run monthly Chennai-Gummidipoondi SIPCOT shift contracts for IT, manufacturing and chemical companies. Pickup from designated points across Chennai (Velachery, Tambaram, Anna Nagar) with GPS-tracked Innova/Tempo Traveller. Custom quotes for HR teams.' },
+      { question: 'Can the cab wait for a 4-hour factory meeting?', answer: 'Yes. Half-day (4 hr) and full-day (8 hr) plant-visit packages include waiting time. Sedan from ₹2,200 (4 hr) / ₹3,200 (8 hr). Driver waits at SIPCOT visitor parking with hourly extension available.' },
+    ]),
+  },
+  'chennai-sricity': {
+    tollCharges: '₹150-200',
+    bestTimeToTravel: 'Year-round. Most corporate transfers happen Monday-Friday; weekends are quieter and faster.',
+    routeDescription: 'Travel from Chennai to Sri City — 80 km north on NH16, just across the Tamil Nadu-Andhra Pradesh border in Tirupati district. Approximately 1.75–2.25 hours. Sri City is a 7,500-acre integrated business city housing 200+ multinational companies including Foxconn, Isuzu, Kellogg\'s, Pepsi, Cadbury and Colgate-Palmolive. Our service handles executive airport transfers, factory visits, expat housing pickups, and corporate event transport with English-speaking drivers and premium Innova Crysta fleet.',
+    highlights: ['Foxconn, Isuzu & MNC factory transfers', 'Expat & executive premium transport', 'Chennai airport ↔ Sri City direct transfers', 'Combined Sricity-Sullurupeta-Sriharikota trips', 'English-speaking drivers for foreign visitors', 'Corporate monthly contracts with billing'],
+    popularStops: ['Madhavaram', 'Tada (TN-AP border)', 'Sri City Gate-1', 'Sri City SEZ', 'Sullurupeta (15 km)', 'Pulicat Lake'],
+    faqs: baseFaqs('Sri City', '80 km', '1.75-2.25 hours', '2,400', '3,500', '₹150-200', [
+      { question: 'Do you handle Chennai Airport to Sri City direct transfers?', answer: 'Yes. Direct Chennai Airport (MAA) to Sri City corporate transfers with flight-tracking, Innova Crysta and English-speaking drivers. Fixed price ₹3,200 (sedan) / ₹4,500 (Innova Crysta). 2-hour journey via NH16. Perfect for visiting executives.' },
+      { question: 'Can you provide AP state-permit vehicles?', answer: 'All our outstation vehicles carry valid Andhra Pradesh inter-state permits — no extra paperwork at Tada border. Permit charges are included in our quoted fare; no surprise tolls.' },
+    ]),
+    permitCharges: 'Included (AP inter-state permit)',
+  },
+  'chennai-sullurupeta': {
+    tollCharges: '₹160-220',
+    bestTimeToTravel: 'Plan around ISRO launch dates (announced 2-3 weeks ahead) for SHAR launch viewing. Otherwise year-round.',
+    routeDescription: 'Book a Chennai to Sullurupeta cab — 90 km north on NH16, about 2 hours, just inside Andhra Pradesh. Sullurupeta is the gateway town to Satish Dhawan Space Centre (SHAR) at Sriharikota — India\'s primary satellite launch facility. Also famous for the 14th-century Sri Chengalamma Parameswari Temple (a popular Friday-vow destination), Pulicat Lake bird sanctuary (flamingos Nov–Feb), and as the closest hub to ISRO launch viewing galleries. Heavy demand on launch days.',
+    highlights: ['ISRO Sriharikota launch-viewing transfers', 'Sri Chengalamma Temple Friday darshan', 'Pulicat Lake flamingo bird-watching', 'Combined Sricity + Sullurupeta packages', 'AP state-permit vehicles included', 'Launch-day waiting + return packages'],
+    popularStops: ['Tada border', 'Sri City', 'Sullurupeta town', 'Sri Chengalamma Temple', 'Pulicat Lake', 'SHAR Launch Viewing Gallery (registration required)'],
+    faqs: baseFaqs('Sullurupeta', '90 km', '2 hours', '2,500', '3,800', '₹160-220', [
+      { question: 'Can you arrange ISRO SHAR launch viewing trips?', answer: 'Yes — but launch gallery entry requires advance ISRO registration (free, via isro.gov.in). We handle the transport: Chennai pickup at 4 AM, reach Sullurupeta by 6 AM, drop at gallery, wait through launch, return by evening. Special launch-day package ₹5,500 (sedan, 14 hr).' },
+      { question: 'Is Sri Chengalamma Temple worth a Friday trip?', answer: 'Yes — it is among Andhra\'s most powerful Amman temples, especially for Friday vow-fulfilment. Combined Chennai-Sullurupeta-Chengalamma-Pulicat day trips from ₹4,200 (sedan, 12 hr). Avoid Pournami days due to heavy crowds.' },
+    ]),
+    permitCharges: 'Included (AP inter-state permit)',
+  },
+  'chennai-nellore': {
+    tollCharges: '₹280-380',
+    bestTimeToTravel: 'October to March for comfortable coastal travel. Avoid May–June heat. Penchalakona temple is best Nov–Feb.',
+    routeDescription: 'Travel from Chennai to Nellore — 175 km north on NH16, approximately 3–3.5 hours. Nellore is a major coastal Andhra district headquarters known for paddy cultivation, aquaculture, the Pulicat Lake (south end), Mypadu Beach, Sri Ranganatha Swamy Temple at Nellore, and the famous Penchalakona Narasimha Swamy Temple (90 km west). Heavily booked for business travel, family functions, and as a transit hub for onward journeys to Tirupati, Vijayawada and Kadapa.',
+    highlights: ['Coastal Andhra business transfers', 'Penchalakona Narasimha Swamy darshan', 'Mypadu Beach & Pulicat Lake day trips', 'Onward connections to Tirupati & Vijayawada', 'Family function & wedding transport', 'AP-permit Innova Crysta for long comfort'],
+    popularStops: ['Sricity', 'Sullurupeta', 'Naidupeta', 'Gudur Junction', 'Nellore city', 'Mypadu Beach (20 km)'],
+    faqs: baseFaqs('Nellore', '175 km', '3-3.5 hours', '3,800', '5,500', '₹280-380', [
+      { question: 'Can we combine Nellore with Tirupati darshan?', answer: 'Yes — Tirupati is 130 km west of Nellore. Popular 2-day Chennai-Nellore-Tirupati-Chennai circuit covers business meetings + Balaji darshan. From ₹9,500 (sedan, 2 days incl. driver bata). Innova Crysta ₹13,500 for family groups.' },
+      { question: 'Is Penchalakona temple a good day trip from Nellore?', answer: 'Yes. Penchalakona Lakshmi Narasimha Swamy is 90 km west of Nellore in the Eastern Ghats. Combined Chennai-Nellore-Penchalakona day trip needs 14 hours (leave 5 AM, return 9 PM). From ₹6,500 (sedan).' },
+    ]),
+    permitCharges: 'Included (AP inter-state permit)',
+  },
 };
