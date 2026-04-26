@@ -544,10 +544,16 @@ const TNLocationPage = () => {
 
   return (
     <>
-      {/* SEOHead for hreflang tags + noindex on thin/draft pages so they don't dilute crawl budget */}
+      {/* SEOHead — noindex thin/draft pages and ALL 3-segment (district/taluk/city) URLs.
+          Threshold raised to 600 words to match programmatic-SEO standard and the
+          tightened sitemap quality gate. */}
       <SEOHead
         path={`/tamil-nadu/${canonicalSlug || location.slug}`}
-        noIndex={location.content_status !== 'published' || (location.content_word_count ?? 0) < 400}
+        noIndex={
+          !!city ||
+          location.content_status !== 'published' ||
+          (location.content_word_count ?? 0) < 600
+        }
       />
       <Helmet>
         <title>{pageTitle}</title>

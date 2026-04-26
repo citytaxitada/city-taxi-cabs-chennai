@@ -15,11 +15,11 @@ export default function BookReliableCab() {
     "@graph": [
       {
         "@type": "TaxiService",
-        "@id": "https://cabschennai.in/book-reliable-cab-in-chennai#taxiservice",
+        "@id": "https://cabschennai.in/cab-booking-chennai#taxiservice",
         "name": "City Cabs Chennai - Reliable Cab Booking Service",
         "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rentals. Professional drivers, clean vehicles, transparent pricing.",
         "provider": {
-          "@id": "https://cabschennai.in/book-reliable-cab-in-chennai#localbusiness"
+          "@id": "https://cabschennai.in/cab-booking-chennai#localbusiness"
         },
         "areaServed": [
           { "@type": "City", "name": "Chennai" },
@@ -37,35 +37,35 @@ export default function BookReliableCab() {
       },
       {
         "@type": "Service",
-        "@id": "https://cabschennai.in/book-reliable-cab-in-chennai#service-airport",
+        "@id": "https://cabschennai.in/cab-booking-chennai#service-airport",
         "name": "Chennai Airport Transfer Service",
         "description": "Reliable 24/7 airport pickup and drop service from Chennai International Airport",
         "serviceType": "Airport Transfer",
-        "provider": { "@id": "https://cabschennai.in/book-reliable-cab-in-chennai#localbusiness" },
+        "provider": { "@id": "https://cabschennai.in/cab-booking-chennai#localbusiness" },
         "areaServed": { "@type": "City", "name": "Chennai" }
       },
       {
         "@type": "Service",
-        "@id": "https://cabschennai.in/book-reliable-cab-in-chennai#service-outstation",
+        "@id": "https://cabschennai.in/cab-booking-chennai#service-outstation",
         "name": "Outstation Cab Service Chennai",
         "description": "One-way and round-trip outstation cab service from Chennai to all major cities",
         "serviceType": "Outstation Travel",
-        "provider": { "@id": "https://cabschennai.in/book-reliable-cab-in-chennai#localbusiness" }
+        "provider": { "@id": "https://cabschennai.in/cab-booking-chennai#localbusiness" }
       },
       {
         "@type": "Service",
-        "@id": "https://cabschennai.in/book-reliable-cab-in-chennai#service-fullday",
+        "@id": "https://cabschennai.in/cab-booking-chennai#service-fullday",
         "name": "Full Day Cab Rental Chennai",
         "description": "12 hours/120 km full day cab rental service for local Chennai trips",
         "serviceType": "Full Day Rental",
-        "provider": { "@id": "https://cabschennai.in/book-reliable-cab-in-chennai#localbusiness" }
+        "provider": { "@id": "https://cabschennai.in/cab-booking-chennai#localbusiness" }
       },
       {
         "@type": "Offer",
-        "@id": "https://cabschennai.in/book-reliable-cab-in-chennai#offer",
+        "@id": "https://cabschennai.in/cab-booking-chennai#offer",
         "name": "Chennai Cab Booking Offers",
         "description": "Competitive pricing for all cab services in Chennai",
-        "itemOffered": { "@id": "https://cabschennai.in/book-reliable-cab-in-chennai#taxiservice" },
+        "itemOffered": { "@id": "https://cabschennai.in/cab-booking-chennai#taxiservice" },
         "price": "14",
         "priceCurrency": "INR",
         "priceSpecification": {
@@ -78,7 +78,7 @@ export default function BookReliableCab() {
       },
       {
         "@type": "LocalBusiness",
-        "@id": "https://cabschennai.in/book-reliable-cab-in-chennai#localbusiness",
+        "@id": "https://cabschennai.in/cab-booking-chennai#localbusiness",
         "name": "City Cabs Chennai",
         "image": "https://cabschennai.in/city-cabs-logo-new.webp",
         "url": "https://cabschennai.in",
@@ -92,7 +92,7 @@ export default function BookReliableCab() {
           "postalCode": "600101",
           "addressCountry": "IN"
         },
-        "geo": { "@id": "https://cabschennai.in/book-reliable-cab-in-chennai#geo" },
+        "geo": { "@id": "https://cabschennai.in/cab-booking-chennai#geo" },
         "openingHoursSpecification": {
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
@@ -134,26 +134,26 @@ export default function BookReliableCab() {
       },
       {
         "@type": "WebPage",
-        "@id": "https://cabschennai.in/book-reliable-cab-in-chennai#webpage",
-        "url": "https://cabschennai.in/book-reliable-cab-in-chennai",
+        "@id": "https://cabschennai.in/cab-booking-chennai#webpage",
+        "url": "https://cabschennai.in/cab-booking-chennai",
         "name": "Book Reliable Cab in Chennai - City Cabs",
         "description": "Book reliable cabs in Chennai for all your travel needs. Airport transfers, outstation trips, and local rentals with professional drivers.",
         "isPartOf": { "@id": "https://cabschennai.in/#website" },
-        "about": { "@id": "https://cabschennai.in/book-reliable-cab-in-chennai#taxiservice" }
+        "about": { "@id": "https://cabschennai.in/cab-booking-chennai#taxiservice" }
       },
       {
         "@type": "WebSite",
         "@id": "https://cabschennai.in/#website",
         "url": "https://cabschennai.in",
         "name": "City Cabs Chennai",
-        "publisher": { "@id": "https://cabschennai.in/book-reliable-cab-in-chennai#organization" }
+        "publisher": { "@id": "https://cabschennai.in/cab-booking-chennai#organization" }
       },
       {
         "@type": "Organization",
-        "@id": "https://cabschennai.in/book-reliable-cab-in-chennai#organization",
+        "@id": "https://cabschennai.in/cab-booking-chennai#organization",
         "name": "City Cabs Chennai",
         "url": "https://cabschennai.in",
-        "logo": { "@id": "https://cabschennai.in/book-reliable-cab-in-chennai#logo" },
+        "logo": { "@id": "https://cabschennai.in/cab-booking-chennai#logo" },
         "contactPoint": {
           "@type": "ContactPoint",
           "telephone": "+918428297982",
@@ -172,13 +172,13 @@ export default function BookReliableCab() {
       },
       {
         "@type": "GeoCoordinates",
-        "@id": "https://cabschennai.in/book-reliable-cab-in-chennai#geo",
+        "@id": "https://cabschennai.in/cab-booking-chennai#geo",
         "latitude": "13.0827",
         "longitude": "80.2707"
       },
       {
         "@type": "ImageObject",
-        "@id": "https://cabschennai.in/book-reliable-cab-in-chennai#logo",
+        "@id": "https://cabschennai.in/cab-booking-chennai#logo",
         "url": "https://cabschennai.in/logo.png",
         "width": "250",
         "height": "60"
@@ -188,7 +188,7 @@ export default function BookReliableCab() {
 
   return (
     <>
-      <SEOHead path="/book-reliable-cab-in-chennai" />
+      <SEOHead path="/cab-booking-chennai" />
       <Helmet>
         <title>Book Reliable Cab in Chennai | 24/7 Airport & Outstation Taxi Service</title>
         <meta name="description" content="Book reliable cabs in Chennai for airport transfers, outstation trips & local rentals. Professional drivers, clean vehicles, transparent pricing. Call +91 8428297982 for instant booking. Available 24/7." />
@@ -198,7 +198,7 @@ export default function BookReliableCab() {
         <meta property="og:title" content="Book Reliable Cab in Chennai - City Cabs" />
         <meta property="og:description" content="Professional cab booking service in Chennai. Airport transfers, outstation trips, and local rentals with verified drivers." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://cabschennai.in/book-reliable-cab-in-chennai" />
+        <meta property="og:url" content="https://cabschennai.in/cab-booking-chennai" />
         <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
         <meta property="og:site_name" content="City Cabs Chennai" />
         <meta name="twitter:card" content="summary_large_image" />
@@ -214,7 +214,7 @@ export default function BookReliableCab() {
         <Header />
         <PageStickyNav 
           breadcrumbs={[{ label: "Book Reliable Cab" }]}
-          shareUrl="https://cabschennai.in/book-reliable-cab-in-chennai"
+          shareUrl="https://cabschennai.in/cab-booking-chennai"
           shareTitle="Book Reliable Cab in Chennai - City Cabs"
           shareDescription="Professional cab booking service in Chennai."
         />

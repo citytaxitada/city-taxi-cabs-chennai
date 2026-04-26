@@ -9,7 +9,10 @@ http://cabschennai.in/*        https://cabschennai.in/:splat   301!
 # Legacy redirects
 /book                                              /#home                              301
 /booking                                           /#home                              301
-/reliable-cab-booking-service-in-chennai           /reliable-cab-booking-service       301
-/reliable-cab-booking-in-chennai                   /reliable-cab-booking-service       301
-/book-reliable-cabs-in-chennai                     /book-reliable-cab-in-chennai       301
+# Cab-booking consolidation -> /cab-booking-chennai
+/book-reliable-cab-in-chennai                      /cab-booking-chennai                301!
+/reliable-cab-booking-service                      /cab-booking-chennai                301!
+/reliable-cab-booking-service-in-chennai           /cab-booking-chennai                301!
+/reliable-cab-booking-in-chennai                   /cab-booking-chennai                301!
+/book-reliable-cabs-in-chennai                     /cab-booking-chennai                301!
 /shop                                              /                                   301
