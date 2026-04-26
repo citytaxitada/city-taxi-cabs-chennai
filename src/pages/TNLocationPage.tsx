@@ -21,6 +21,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import { getNearbyDistrictLinks, getRoutesForDistrict } from "@/data/internalLinksMap";
 import { isDroppedTnSlug, getDropRedirectTarget } from "@/data/keepTnSlugs";
+import { isIndexableTnDistrict } from "@/data/tnIndexableDistricts";
 const Footer = lazy(() => import("@/components/Footer"));
 
 interface TNLocation {
@@ -565,6 +566,8 @@ const TNLocationPage = () => {
         path={`/tamil-nadu/${canonicalSlug || location.slug}`}
         noIndex={
           !!city ||
+          !!taluk ||
+          !isIndexableTnDistrict(district) ||
           location.content_status !== 'published' ||
           (location.content_word_count ?? 0) < 600
         }
@@ -575,8 +578,8 @@ const TNLocationPage = () => {
         <meta name="keywords" content={pageKeywords} />
         <link rel="canonical" href={canonicalUrl} />
         
-        {/* Noindex thin content pages to avoid Helpful Content penalties */}
-        {content.length === 0 && faqs.length === 0 ? (
+        {/* Noindex thin content, taluk/city pages, AND non-whitelisted districts (crawl-budget focus). */}
+        {(content.length === 0 && faqs.length === 0) || !!city || !!taluk || !isIndexableTnDistrict(district) ? (
           <meta name="robots" content="noindex, follow" />
         ) : (
           <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />

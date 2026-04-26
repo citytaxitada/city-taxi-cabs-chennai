@@ -121,7 +121,7 @@ const DataDeletion = () => {
 
   return (
     <>
-      <SEOHead path="/data-deletion" />
+      <SEOHead path="/data-deletion" noIndex />
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content="Request deletion of your personal data from City Cabs Chennai. Clear procedures for data removal, privacy protection, and GDPR compliance." />

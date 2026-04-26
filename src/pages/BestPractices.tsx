@@ -148,7 +148,7 @@ const BestPractices = () => {
 
   return (
     <>
-      <SEOHead path="/best-practices" />
+      <SEOHead path="/best-practices" noIndex />
       <Helmet>
         <title>Best Practices - Cab Booking | City Cabs Chennai</title>
         <meta name="description" content="Best practices for booking and using cab services with City Cabs Chennai. Tips for a smooth and safe journey." />
