@@ -32,6 +32,9 @@ interface MetaSnapshot {
   ogUrl: string;
   twitterTitle: string;
   twitterDescription: string;
+  ogImage: string;
+  twitterImage: string;
+  twitterCard: string;
 }
 
 const captureHead = (): MetaSnapshot => {
