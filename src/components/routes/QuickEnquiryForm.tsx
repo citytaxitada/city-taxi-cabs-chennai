@@ -43,10 +43,10 @@ const QuickEnquiryForm = ({ from, to }: QuickEnquiryFormProps) => {
     try {
       const today = new Date();
       const tomorrow = new Date(today.getTime() + 86400000);
-      const { error } = await supabase.from("bookings").insert({
-        service_type: "outstation" as const,
-        pickup_locations: [{ address: from }],
-        dropoff_locations: [{ address: to }],
+      const { error } = await supabase.from("bookings").insert([{
+        service_type: "outstation_oneway",
+        pickup_locations: [{ address: from }] as unknown as never,
+        dropoff_locations: [{ address: to }] as unknown as never,
         pickup_date: tomorrow.toISOString().split("T")[0],
         pickup_time: "09:00",
         customer_name: parsed.data.customer_name,
