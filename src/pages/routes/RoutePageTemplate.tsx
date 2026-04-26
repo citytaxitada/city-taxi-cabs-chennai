@@ -21,7 +21,11 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { MapPin, Clock, Car, Phone, IndianRupee, Navigation, CheckCircle } from "lucide-react";
+import { MapPin, Clock, Car, Phone, IndianRupee, Navigation, CheckCircle, Tag } from "lucide-react";
+import RelatedRoutes from "@/components/routes/RelatedRoutes";
+import TrustStrip from "@/components/routes/TrustStrip";
+import MobileStickyCTA from "@/components/routes/MobileStickyCTA";
+import QuickEnquiryForm from "@/components/routes/QuickEnquiryForm";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -62,10 +66,10 @@ const RoutePageTemplate = ({
 }: RoutePageProps) => {
   const navigate = useNavigate();
   const pageUrl = `https://cabschennai.in/${slug}`;
-  // SEO-optimized title under 60 chars
-  const pageTitle = `Chennai to ${to} Cab ₹${sedanFare} | ${distance}`;
-  // Meta description 150-160 chars - rich with unique route details
-  const pageDescription = `Chennai to ${to} cab from ₹${sedanFare}. ${distance}, ${duration} drive. One-way drop & round trip. Sedan, SUV, Tempo Traveller. Toll extra. Safe drivers. Book now!`;
+  // CTR-optimized title (≤60 chars): price hook + offer
+  const pageTitle = `Chennai to ${to} Taxi ₹${sedanFare} | One Way 40% Off`;
+  // Meta description with price hook + trust factor + CTA
+  const pageDescription = `Chennai to ${to} drop taxi from ₹${sedanFare}. ${distance}, ${duration}. 10K+ trips, 4.8★ rated. Sedan, SUV, Tempo. Toll extra. Book now — call 84282 97982!`;
   // 5 unique keywords per route - prevents cannibalization
   const pageKeywords = [
     `Chennai to ${to} cab`,
@@ -248,13 +252,17 @@ const RoutePageTemplate = ({
               <div className="max-w-4xl mx-auto text-center">
                 <Badge variant="secondary" className="mb-4">
                   <Car className="w-4 h-4 mr-1" />
-                  Outstation Cab Service
+                  Outstation Drop Taxi Service
+                </Badge>
+                <Badge className="mb-4 ml-2 bg-primary text-primary-foreground">
+                  <Tag className="w-3.5 h-3.5 mr-1" />
+                  40% OFF One Way
                 </Badge>
                 <h1 className="text-3xl md:text-5xl font-bold mb-4">
                   {from} to {to} Taxi
                 </h1>
                 <p className="text-lg md:text-xl text-muted-foreground mb-6">
-                  One Way & Round Trip Cab Booking | {distance} | {duration}
+                  One Way Drop Taxi & Round Trip Cab | {distance} | {duration}
                 </p>
                 
                 {/* Quick Stats */}
@@ -288,6 +296,8 @@ const RoutePageTemplate = ({
               </div>
             </div>
           </section>
+
+          <TrustStrip />
 
           {/* Route Description */}
           <section className="py-12 bg-background">
@@ -415,6 +425,21 @@ const RoutePageTemplate = ({
             </div>
           </section>
 
+          {/* Quick Enquiry — friction-reduced lead capture */}
+          <section className="py-12 bg-background">
+            <div className="container mx-auto px-4">
+              <div className="max-w-4xl mx-auto">
+                <QuickEnquiryForm from={from} to={to} />
+              </div>
+            </div>
+          </section>
+
+          {/* Internal link booster — related routes + pickup areas */}
+          <RelatedRoutes
+            currentTo={to}
+            currentDistanceKm={parseInt(distance.replace(/[^0-9]/g, ""), 10) || 0}
+          />
+
           {/* FAQs */}
           <section className="py-12 bg-muted/30">
             <div className="container mx-auto px-4">
@@ -464,6 +489,11 @@ const RoutePageTemplate = ({
         <Suspense fallback={<div className="h-64 bg-card" />}>
           <Footer />
         </Suspense>
+
+        <MobileStickyCTA
+          onBook={scrollToBooking}
+          whatsappMessage={`Hi, I want to book a drop taxi from ${from} to ${to}. Please share fare.`}
+        />
       </div>
     </>
   );
