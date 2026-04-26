@@ -276,44 +276,74 @@ const LocalityPage = () => {
             </div>
           </section>
 
-          {/* Popular Routes */}
+          {/* Popular Routes — reciprocal SEO links: drives crawl from locality back to route hubs */}
           <section className="py-8 bg-muted/30">
             <div className="container px-4 max-w-4xl mx-auto">
-              <h2 className="text-2xl font-bold mb-6">
-                Outstation Routes from {locality.name}
+              <h2 className="text-2xl font-bold mb-2">
+                Popular Drop Taxi Routes from {locality.name}
               </h2>
+              <p className="text-sm text-muted-foreground mb-6">
+                One-way drop taxi service from {locality.name} to top outstation destinations. No return fare charged.
+              </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {locality.popularRoutes.map((route, idx) => (
-                  <Card key={idx} className="hover:border-primary/50 transition-colors">
-                    <CardContent className="p-4">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <h3 className="font-semibold">
-                            {locality.name} → {route.destination}
-                          </h3>
-                          <p className="text-sm text-muted-foreground">
-                            Distance: {route.distance}
-                          </p>
+                {locality.popularRoutes.map((route, idx) => {
+                  const destSlug = route.destination
+                    .toLowerCase()
+                    .replace(/\s+/g, "-")
+                    .replace(/[^a-z0-9-]/g, "");
+                  return (
+                    <Card key={idx} className="hover:border-primary/50 transition-colors">
+                      <CardContent className="p-4">
+                        <div className="flex items-center justify-between mb-3">
+                          <div>
+                            <h3 className="font-semibold">
+                              <Link
+                                to={`/chennai-to-${destSlug}-taxi`}
+                                className="hover:text-primary transition-colors"
+                              >
+                                Drop taxi from {locality.name} to {route.destination}
+                              </Link>
+                            </h3>
+                            <p className="text-sm text-muted-foreground">
+                              Distance: {route.distance}
+                            </p>
+                          </div>
+                          <div className="text-right">
+                            <p className="text-lg font-bold text-primary">{route.fare}</p>
+                            <p className="text-xs text-muted-foreground">Sedan</p>
+                          </div>
                         </div>
-                        <div className="text-right">
-                          <p className="text-lg font-bold text-primary">{route.fare}</p>
-                          <p className="text-xs text-muted-foreground">Sedan</p>
+                        <div className="flex gap-2">
+                          <Button
+                            asChild
+                            variant="outline"
+                            size="sm"
+                            className="flex-1"
+                          >
+                            <Link to={`/chennai-to-${destSlug}-taxi`}>
+                              View Route Details
+                              <ChevronRight className="w-4 h-4 ml-1" />
+                            </Link>
+                          </Button>
+                          <Button
+                            size="sm"
+                            className="flex-1"
+                            onClick={() => {
+                              navigate(`/?pickup=${encodeURIComponent(locality.name + ', Chennai')}&drop=${encodeURIComponent(route.destination)}#booking`);
+                            }}
+                          >
+                            Book Now
+                          </Button>
                         </div>
-                      </div>
-                      <Button 
-                        variant="outline" 
-                        size="sm" 
-                        className="w-full mt-3"
-                        onClick={() => {
-                          navigate(`/?pickup=${encodeURIComponent(locality.name + ', Chennai')}&drop=${encodeURIComponent(route.destination)}#booking`);
-                        }}
-                      >
-                        Book This Route
-                        <ChevronRight className="w-4 h-4 ml-1" />
-                      </Button>
-                    </CardContent>
-                  </Card>
-                ))}
+                      </CardContent>
+                    </Card>
+                  );
+                })}
+              </div>
+              <div className="mt-6 text-center">
+                <Button asChild variant="link">
+                  <Link to="/routes">View all 45+ outstation routes from Chennai →</Link>
+                </Button>
               </div>
             </div>
           </section>
