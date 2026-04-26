@@ -15,15 +15,22 @@ Object.defineProperty(window, "matchMedia", {
   }),
 });
 
-// jsdom doesn't implement IntersectionObserver
+// jsdom doesn't implement IntersectionObserver / ResizeObserver
 class IO {
   observe() {}
   unobserve() {}
   disconnect() {}
   takeRecords() { return []; }
 }
+class RO {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
 // @ts-expect-error polyfill
 window.IntersectionObserver = IO;
+// @ts-expect-error polyfill
+window.ResizeObserver = RO;
 
 // Stub scrollTo
 window.scrollTo = () => {};
