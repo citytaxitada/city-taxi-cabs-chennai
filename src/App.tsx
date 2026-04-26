@@ -24,7 +24,6 @@ const Tariff = lazy(() => import("./pages/Tariff"));
 const SriCity = lazy(() => import("./pages/SriCity"));
 const TravelGuide = lazy(() => import("./pages/TravelGuide"));
 const BookReliableCab = lazy(() => import("./pages/BookReliableCab"));
-const ReliableCabService = lazy(() => import("./pages/ReliableCabService"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const CancellationPolicy = lazy(() => import("./pages/CancellationPolicy"));
 const RefundPolicy = lazy(() => import("./pages/RefundPolicy"));
@@ -182,9 +181,9 @@ const App = () => (
           <Route path="/book" element={<Navigate to="/#home" replace />} />
           <Route path="/booking" element={<Navigate to="/#home" replace />} />
           {/* Fix Soft 404s - redirect ghost URLs to correct pages */}
-          <Route path="/reliable-cab-booking-service-in-chennai" element={<Navigate to="/reliable-cab-booking-service" replace />} />
-          <Route path="/reliable-cab-booking-in-chennai" element={<Navigate to="/reliable-cab-booking-service" replace />} />
-          <Route path="/book-reliable-cabs-in-chennai" element={<Navigate to="/book-reliable-cab-in-chennai" replace />} />
+          <Route path="/reliable-cab-booking-service-in-chennai" element={<Navigate to="/cab-booking-chennai" replace />} />
+          <Route path="/reliable-cab-booking-in-chennai" element={<Navigate to="/cab-booking-chennai" replace />} />
+          <Route path="/book-reliable-cabs-in-chennai" element={<Navigate to="/cab-booking-chennai" replace />} />
           <Route path="/shop" element={<Navigate to="/" replace />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<Suspense fallback={<PageLoader />}><NotFound /></Suspense>} />
