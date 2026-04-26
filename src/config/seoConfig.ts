@@ -281,14 +281,15 @@ export const pageSEO = {
     h1: "Corporate Cab Service in Chennai"
   },
   nightTaxi: {
-    title: "Night Taxi Chennai | 24 Hour Cab | Late Night Service",
-    description: "24/7 night taxi service in Chennai. Late night cab, early morning airport pickup, red-eye flight transfers. Safe, GPS-tracked. Book night cab now!",
+    title: "24 Hour Taxi Chennai | Late Night & Early Morning Cab",
+    description: "Round-the-clock cab service in Chennai. Late-night pickups, early-morning airport runs, red-eye flight transfers. Safe, GPS-tracked, verified drivers.",
     keywords: [
       "night taxi Chennai", "24 hour cab Chennai", "late night taxi Chennai",
-      "early morning cab Chennai", "night cab booking", "midnight taxi service",
-      "women safe taxi Chennai", "24x7 taxi service Chennai", "red eye flight cab"
+      "early morning cab Chennai", "midnight taxi service",
+      "women safe taxi Chennai", "24x7 taxi service Chennai", "red eye flight cab",
+      "after hours cab Chennai"
     ],
-    h1: "Night Taxi Service in Chennai"
+    h1: "24 Hour Taxi Service in Chennai"
   },
   weddingCarHire: {
     title: "Wedding Car Hire Chennai | Marriage Car | From ₹5,000",
