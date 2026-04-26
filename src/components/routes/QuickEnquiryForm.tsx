@@ -60,7 +60,7 @@ const QuickEnquiryForm = ({ from, to }: QuickEnquiryFormProps) => {
         total_fare: 0,
         special_notes: `Quick enquiry from ${from} → ${to} drop taxi page`,
         booking_reference: `ENQ-${Date.now()}`,
-      });
+      }]);
 
       if (error) throw error;
 
