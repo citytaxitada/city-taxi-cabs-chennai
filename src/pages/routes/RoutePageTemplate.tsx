@@ -425,6 +425,21 @@ const RoutePageTemplate = ({
             </div>
           </section>
 
+          {/* Quick Enquiry — friction-reduced lead capture */}
+          <section className="py-12 bg-background">
+            <div className="container mx-auto px-4">
+              <div className="max-w-4xl mx-auto">
+                <QuickEnquiryForm from={from} to={to} />
+              </div>
+            </div>
+          </section>
+
+          {/* Internal link booster — related routes + pickup areas */}
+          <RelatedRoutes
+            currentTo={to}
+            currentDistanceKm={parseInt(distance.replace(/[^0-9]/g, ""), 10) || 0}
+          />
+
           {/* FAQs */}
           <section className="py-12 bg-muted/30">
             <div className="container mx-auto px-4">
@@ -474,6 +489,11 @@ const RoutePageTemplate = ({
         <Suspense fallback={<div className="h-64 bg-card" />}>
           <Footer />
         </Suspense>
+
+        <MobileStickyCTA
+          onBook={scrollToBooking}
+          whatsappMessage={`Hi, I want to book a drop taxi from ${from} to ${to}. Please share fare.`}
+        />
       </div>
     </>
   );
