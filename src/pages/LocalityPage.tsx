@@ -135,7 +135,8 @@ const LocalityPage = () => {
 
   // Unique SEO for each locality page - prevents cannibalization, ≤60 chars title
   const shortName = locality.name.includes('(') ? locality.name.split('(')[0].trim() : locality.name;
-  const pageTitle = `Cab in ${shortName} | Airport & Outstation | City Cabs`;
+  // Title template kept ≤55 chars even for longest locality names (Sholinganallur, Thiruvanmiyur).
+  const pageTitle = `Cab in ${shortName} Chennai | City Cabs`;
   const pageDescription = `Reliable rides from ${locality.name}. Airport transfers, outstation to Tirupati, Pondicherry, Bangalore. Doorstep pickup, 24/7. Call +91 8428297982.`;
   const pageKeywords = `${locality.name} cab service, taxi in ${locality.name}, ${locality.name} airport cab, outstation cab from ${locality.name}, drop taxi from ${locality.name}, drop cab ${locality.name}, ${locality.name} to Tirupati taxi, cab near ${locality.name}, taxi near ${locality.name} Chennai, cab service ${locality.name}, airport cab from ${locality.name}, cab near me ${locality.name}, cheapest cab ${locality.name}`;
   const canonicalUrl = `https://cabschennai.in/chennai/${locality.slug}`;
