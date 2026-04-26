@@ -578,8 +578,8 @@ const TNLocationPage = () => {
         <meta name="keywords" content={pageKeywords} />
         <link rel="canonical" href={canonicalUrl} />
         
-        {/* Noindex thin content pages to avoid Helpful Content penalties */}
-        {content.length === 0 && faqs.length === 0 ? (
+        {/* Noindex thin content, taluk/city pages, AND non-whitelisted districts (crawl-budget focus). */}
+        {(content.length === 0 && faqs.length === 0) || !!city || !!taluk || !isIndexableTnDistrict(district) ? (
           <meta name="robots" content="noindex, follow" />
         ) : (
           <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
