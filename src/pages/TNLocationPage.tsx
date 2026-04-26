@@ -20,6 +20,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import { getNearbyDistrictLinks, getRoutesForDistrict } from "@/data/internalLinksMap";
+import { isDroppedTnSlug, getDropRedirectTarget } from "@/data/keepTnSlugs";
 const Footer = lazy(() => import("@/components/Footer"));
 
 interface TNLocation {
@@ -214,6 +215,19 @@ const TNLocationPage = () => {
 
   // Redirect duplicate URLs to canonical district URL
   if (isDuplicateUrl) {
+    return <Navigate to={`/tamil-nadu/${district}`} replace />;
+  }
+
+  // Phase 3: 301 dropped low-demand taluks to their district landing
+  // (allow-list lives in src/data/keepTnSlugs.ts)
+  if (isDroppedTnSlug(slug)) {
+    const target = getDropRedirectTarget(slug);
+    if (target) return <Navigate to={target} replace />;
+  }
+
+  // Phase 3: 3-segment URLs (/tamil-nadu/d/t/city) are no longer indexable.
+  // Even though we removed the route below, defend against direct hits.
+  if (city) {
     return <Navigate to={`/tamil-nadu/${district}`} replace />;
   }
 
