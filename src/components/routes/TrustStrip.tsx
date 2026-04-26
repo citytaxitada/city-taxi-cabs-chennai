@@ -1,15 +1,16 @@
-import { Star, Users, ShieldCheck, Clock } from "lucide-react";
+import { Star, Users, ShieldCheck, BadgeCheck } from "lucide-react";
 
 /**
  * Compact trust signal strip displayed under route hero.
- * Numbers match the LocalBusiness JSON-LD schema for consistency.
+ * E-E-A-T signals: tenure + verified rides + Google rating + GST/TN permit
+ * proof. Numbers match the LocalBusiness JSON-LD schema for consistency.
  */
 const TrustStrip = () => {
   const items = [
-    { icon: Users, label: "10,000+ Trips" },
-    { icon: Star, label: "4.8 ★ (2,450 reviews)" },
-    { icon: ShieldCheck, label: "Since 2015" },
-    { icon: Clock, label: "24/7 GPS Tracked" },
+    { icon: Users, label: "10,000+ Verified Trips" },
+    { icon: Star, label: "4.8 ★ on Google (2,450 reviews)" },
+    { icon: ShieldCheck, label: "TN Tourist Permit · Since 2015" },
+    { icon: BadgeCheck, label: "GST-Registered · GPS Tracked" },
   ];
 
   return (
