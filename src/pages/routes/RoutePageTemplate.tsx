@@ -252,13 +252,17 @@ const RoutePageTemplate = ({
               <div className="max-w-4xl mx-auto text-center">
                 <Badge variant="secondary" className="mb-4">
                   <Car className="w-4 h-4 mr-1" />
-                  Outstation Cab Service
+                  Outstation Drop Taxi Service
+                </Badge>
+                <Badge className="mb-4 ml-2 bg-primary text-primary-foreground">
+                  <Tag className="w-3.5 h-3.5 mr-1" />
+                  40% OFF One Way
                 </Badge>
                 <h1 className="text-3xl md:text-5xl font-bold mb-4">
                   {from} to {to} Taxi
                 </h1>
                 <p className="text-lg md:text-xl text-muted-foreground mb-6">
-                  One Way & Round Trip Cab Booking | {distance} | {duration}
+                  One Way Drop Taxi & Round Trip Cab | {distance} | {duration}
                 </p>
                 
                 {/* Quick Stats */}
