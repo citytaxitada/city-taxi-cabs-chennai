@@ -268,8 +268,11 @@ function buildAllPageData(): PageAuditData[] {
   });
 
   // Locality pages
+  // Locality pages — must mirror the title template used in src/pages/LocalityPage.tsx
+  // (`Cab in {shortName} Chennai | City Cabs`) so audit lengths reflect reality.
   chennaiLocalities.forEach(locality => {
-    const title = `Cab Service in ${locality.name}, Chennai | Airport & Outstation Taxi`;
+    const shortName = locality.name.includes('(') ? locality.name.split('(')[0].trim() : locality.name;
+    const title = `Cab in ${shortName} Chennai | City Cabs`;
     const desc = locality.description.substring(0, 160);
     const h1 = `Cab Service in ${locality.name}, Chennai`;
     pages.push({
