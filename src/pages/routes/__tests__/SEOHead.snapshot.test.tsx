@@ -32,6 +32,9 @@ interface MetaSnapshot {
   ogUrl: string;
   twitterTitle: string;
   twitterDescription: string;
+  ogImage: string;
+  twitterImage: string;
+  twitterCard: string;
 }
 
 const captureHead = (): MetaSnapshot => {
@@ -52,6 +55,9 @@ const captureHead = (): MetaSnapshot => {
     ogUrl: content('meta[property="og:url"]'),
     twitterTitle: content('meta[name="twitter:title"]'),
     twitterDescription: content('meta[name="twitter:description"]'),
+    ogImage: content('meta[property="og:image"]'),
+    twitterImage: content('meta[name="twitter:image"]'),
+    twitterCard: content('meta[name="twitter:card"]'),
   };
 };
 
@@ -102,6 +108,11 @@ describe("SEOHead — full meta snapshots for sample dynamic routes", () => {
     expect(snap.twitterTitle).toBe(expectedTitle);
     expect(snap.twitterDescription).toBe(snap.description);
 
+    // Social card images — must be present and parity'd between OG and Twitter
+    expect(snap.ogImage).toBe("https://cabschennai.in/og-image.jpg");
+    expect(snap.twitterImage).toBe(snap.ogImage);
+    expect(snap.twitterCard).toBe("summary_large_image");
+
     // Structural snapshot — locks the head shape without churning on copy edits
     expect({
       title: snap.title,
@@ -110,6 +121,9 @@ describe("SEOHead — full meta snapshots for sample dynamic routes", () => {
       robots: snap.robots,
       hasOg: !!snap.ogTitle && !!snap.ogDescription && !!snap.ogUrl,
       hasTwitter: !!snap.twitterTitle && !!snap.twitterDescription,
+      ogImage: snap.ogImage,
+      twitterImage: snap.twitterImage,
+      twitterCard: snap.twitterCard,
       descriptionStartsWith: snap.description.slice(0, 40),
     }).toMatchSnapshot();
   });

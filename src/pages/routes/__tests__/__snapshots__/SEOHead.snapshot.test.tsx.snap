@@ -7,8 +7,11 @@ exports[`SEOHead — full meta snapshots for sample dynamic routes > snapshot fo
   "descriptionStartsWith": "Chennai to Hosur drop taxi from ₹1,500. ",
   "hasOg": true,
   "hasTwitter": true,
+  "ogImage": "https://cabschennai.in/og-image.jpg",
   "robots": null,
   "title": "Chennai to Hosur Taxi ₹1,500 | One Way 40% Off",
+  "twitterCard": "summary_large_image",
+  "twitterImage": "https://cabschennai.in/og-image.jpg",
 }
 `;
 
@@ -19,8 +22,11 @@ exports[`SEOHead — full meta snapshots for sample dynamic routes > snapshot fo
   "descriptionStartsWith": "Chennai to Kanyakumari drop taxi from ₹1",
   "hasOg": true,
   "hasTwitter": true,
+  "ogImage": "https://cabschennai.in/og-image.jpg",
   "robots": null,
   "title": "Chennai to Kanyakumari Taxi ₹12,500 | One Way 40% Off",
+  "twitterCard": "summary_large_image",
+  "twitterImage": "https://cabschennai.in/og-image.jpg",
 }
 `;
 
@@ -31,8 +37,11 @@ exports[`SEOHead — full meta snapshots for sample dynamic routes > snapshot fo
   "descriptionStartsWith": "Chennai to Mahabalipuram drop taxi from ",
   "hasOg": true,
   "hasTwitter": true,
+  "ogImage": "https://cabschennai.in/og-image.jpg",
   "robots": null,
   "title": "Chennai to Mahabalipuram Taxi ₹1,800 | One Way 40% Off",
+  "twitterCard": "summary_large_image",
+  "twitterImage": "https://cabschennai.in/og-image.jpg",
 }
 `;
 
@@ -43,8 +52,11 @@ exports[`SEOHead — full meta snapshots for sample dynamic routes > snapshot fo
   "descriptionStartsWith": "Chennai to Ooty drop taxi from ₹10,000. ",
   "hasOg": true,
   "hasTwitter": true,
+  "ogImage": "https://cabschennai.in/og-image.jpg",
   "robots": null,
   "title": "Chennai to Ooty Taxi ₹10,000 | One Way 40% Off",
+  "twitterCard": "summary_large_image",
+  "twitterImage": "https://cabschennai.in/og-image.jpg",
 }
 `;
 
@@ -55,7 +67,10 @@ exports[`SEOHead — full meta snapshots for sample dynamic routes > snapshot fo
   "descriptionStartsWith": "Chennai to Vellore drop taxi from ₹2,500",
   "hasOg": true,
   "hasTwitter": true,
+  "ogImage": "https://cabschennai.in/og-image.jpg",
   "robots": null,
   "title": "Chennai to Vellore Taxi ₹2,500 | One Way 40% Off",
+  "twitterCard": "summary_large_image",
+  "twitterImage": "https://cabschennai.in/og-image.jpg",
 }
 `;
