@@ -290,34 +290,6 @@ const Index = () => {
 
   const seo = pageSEO.home;
 
-  // Defer the large home JSON-LD schema to post-mount (idle) to reduce TBT and Speed Index.
-  // Googlebot waits for JS so this remains fully indexable.
-  useEffect(() => {
-    const inject = () => {
-      if (document.getElementById('home-jsonld-graph')) return;
-      const script = document.createElement('script');
-      script.type = 'application/ld+json';
-      script.id = 'home-jsonld-graph';
-      script.text = JSON.stringify(schemaGraph);
-      document.head.appendChild(script);
-    };
-    const w = window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
-    let id: number | undefined;
-    if (typeof w.requestIdleCallback === 'function') {
-      id = w.requestIdleCallback(inject, { timeout: 2500 });
-    } else {
-      id = window.setTimeout(inject, 1200) as unknown as number;
-    }
-    return () => {
-      if (id !== undefined) {
-        if (typeof w.cancelIdleCallback === 'function') w.cancelIdleCallback(id);
-        else clearTimeout(id);
-      }
-      const existing = document.getElementById('home-jsonld-graph');
-      if (existing) existing.remove();
-    };
-  }, [schemaGraph]);
-
   return (
     <>
       <SEOHead path="/" />
@@ -341,7 +313,10 @@ const Index = () => {
         <meta name="twitter:title" content={seo.title} />
         <meta name="twitter:description" content={seo.description} />
         <meta name="twitter:image" content={`${siteConfig.siteUrl}${siteConfig.defaultImage}`} />
-        {/* JSON-LD schema graph injected via useEffect (deferred) for better Core Web Vitals */}
+        {/* JSON-LD schema graph emitted synchronously so Googlebot sees it on first parse.
+            (Previously deferred via requestIdleCallback for TBT — reverted because Google
+            was missing structured data on low-priority crawls, hurting rich-results validation.) */}
+        <script type="application/ld+json">{JSON.stringify(schemaGraph)}</script>
       </Helmet>
 
       <div className="min-h-screen flex flex-col">
