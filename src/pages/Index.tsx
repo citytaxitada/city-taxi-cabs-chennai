@@ -1,12 +1,12 @@
 import { Helmet } from "react-helmet";
-import { lazy, Suspense, useMemo } from "react";
+import { lazy, Suspense, useEffect, useMemo } from "react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import PageStickyNav from "@/components/PageStickyNav";
 import SEOHead from "@/components/SEOHead";
 import { siteConfig, pageSEO } from "@/config/seoConfig";
 
-// Lazy load below-fold components for better performance
+// Lazy load below-fold + non-critical components for better Speed Index / TBT
+const PageStickyNav = lazy(() => import("@/components/PageStickyNav"));
 const Services = lazy(() => import("@/components/Services"));
 const ServiceCoverage = lazy(() => import("@/components/ServiceCoverage"));
 const PopularRoutes = lazy(() => import("@/components/PopularRoutes"));
@@ -22,11 +22,12 @@ const SectionLoader = () => (
 );
 
 
+
 const Index = () => {
-  // Get current date for freshness signals
-  const currentDate = new Date().toISOString().split('T')[0];
-  
-  // Memoize schema to prevent re-computation on each render
+  // Memoize current date so useMemo below stays stable across renders
+  const currentDate = useMemo(() => new Date().toISOString().split('T')[0], []);
+
+
   const schemaGraph = useMemo(() => ({
     "@context": "https://schema.org",
     "@graph": [
@@ -288,7 +289,35 @@ const Index = () => {
   }), [currentDate]);
 
   const seo = pageSEO.home;
-  
+
+  // Defer the large home JSON-LD schema to post-mount (idle) to reduce TBT and Speed Index.
+  // Googlebot waits for JS so this remains fully indexable.
+  useEffect(() => {
+    const inject = () => {
+      if (document.getElementById('home-jsonld-graph')) return;
+      const script = document.createElement('script');
+      script.type = 'application/ld+json';
+      script.id = 'home-jsonld-graph';
+      script.text = JSON.stringify(schemaGraph);
+      document.head.appendChild(script);
+    };
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+    let id: number | undefined;
+    if (typeof w.requestIdleCallback === 'function') {
+      id = w.requestIdleCallback(inject, { timeout: 2500 });
+    } else {
+      id = window.setTimeout(inject, 1200) as unknown as number;
+    }
+    return () => {
+      if (id !== undefined) {
+        if (typeof w.cancelIdleCallback === 'function') w.cancelIdleCallback(id);
+        else clearTimeout(id);
+      }
+      const existing = document.getElementById('home-jsonld-graph');
+      if (existing) existing.remove();
+    };
+  }, [schemaGraph]);
+
   return (
     <>
       <SEOHead path="/" />
@@ -298,8 +327,7 @@ const Index = () => {
         <meta name="keywords" content={seo.keywords.join(", ")} />
         <meta name="revised" content={currentDate} />
         <meta name="author" content="City Cabs Chennai" />
-        
-        
+
         {/* Open Graph - matches unique title/description */}
         <meta property="og:title" content={seo.title} />
         <meta property="og:description" content={seo.description} />
@@ -307,29 +335,28 @@ const Index = () => {
         <meta property="og:url" content={`${siteConfig.siteUrl}/`} />
         <meta property="og:image" content={`${siteConfig.siteUrl}${siteConfig.defaultImage}`} />
         <meta property="og:site_name" content={siteConfig.siteName} />
-        
+
         {/* Twitter - matches unique title/description */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={seo.title} />
         <meta name="twitter:description" content={seo.description} />
         <meta name="twitter:image" content={`${siteConfig.siteUrl}${siteConfig.defaultImage}`} />
-        
-        <script type="application/ld+json">
-          {JSON.stringify(schemaGraph)}
-        </script>
+        {/* JSON-LD schema graph injected via useEffect (deferred) for better Core Web Vitals */}
       </Helmet>
 
       <div className="min-h-screen flex flex-col">
         <Header />
-        
-        {/* Sticky Navigation Bar */}
-        <PageStickyNav 
-          breadcrumbs={[]}
-          shareUrl={`${siteConfig.siteUrl}/`}
-          shareTitle={seo.title}
-          shareDescription={seo.description}
-        />
-        
+
+        {/* Sticky Navigation Bar — lazy-loaded (below LCP) */}
+        <Suspense fallback={null}>
+          <PageStickyNav
+            breadcrumbs={[]}
+            shareUrl={`${siteConfig.siteUrl}/`}
+            shareTitle={seo.title}
+            shareDescription={seo.description}
+          />
+        </Suspense>
+
         <main className="flex-1">
           <Hero />
           <Suspense fallback={<SectionLoader />}>

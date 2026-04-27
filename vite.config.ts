@@ -158,6 +158,8 @@ export default defineConfig(({ mode }) => ({
           'query': ['@tanstack/react-query'],
           // Backend - loaded when needed
           'supabase': ['@supabase/supabase-js'],
+          // Helmet (SEO meta) — split out so home page bundle stays lean
+          'helmet': ['react-helmet'],
         },
       },
     },
