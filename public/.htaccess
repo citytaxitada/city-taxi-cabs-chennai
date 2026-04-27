@@ -26,10 +26,21 @@
   RewriteRule ^reliable-cab-booking-in-chennai/?$ /cab-booking-chennai [R=301,L,NE]
   RewriteRule ^book-reliable-cabs-in-chennai/?$   /cab-booking-chennai [R=301,L,NE]
 
-  # 5) SPA fallback - send all unknown paths to index.html so React Router handles them
+  # 5) Never SPA-fallback critical static SEO files — serve them as-is with correct MIME
+  RewriteRule ^robots\.txt$       - [L]
+  RewriteRule ^sitemap.*\.xml$    - [L]
+  RewriteRule ^llms\.txt$         - [L]
+
+  # 6) SPA fallback - send all unknown paths to index.html so React Router handles them
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^ index.html [L]
+</IfModule>
+
+# Force correct Content-Type for robots.txt and sitemap files
+<IfModule mod_mime.c>
+  AddType text/plain .txt
+  AddType application/xml .xml
 </IfModule>
 
 # Cache static assets aggressively
@@ -42,7 +53,10 @@
   ExpiresByType text/css "access plus 1 month"
   ExpiresByType application/javascript "access plus 1 month"
   ExpiresByType text/html "access plus 1 hour"
+  ExpiresByType text/plain "access plus 1 day"
+  ExpiresByType application/xml "access plus 1 day"
 </IfModule>
+
 
 # Security headers
 <IfModule mod_headers.c>
