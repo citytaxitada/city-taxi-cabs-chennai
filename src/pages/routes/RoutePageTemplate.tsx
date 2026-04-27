@@ -66,8 +66,17 @@ const RoutePageTemplate = ({
 }: RoutePageProps) => {
   const navigate = useNavigate();
   const pageUrl = `https://cabschennai.in/${slug}`;
-  // CTR-optimized title (≤60 chars): price hook + offer
-  const pageTitle = `Chennai to ${to} Taxi ₹${sedanFare} | One Way 40% Off`;
+  // CTR-optimized title rotation — Google was rewriting the previous single
+  // "₹X | One Way 40% Off" template because it appeared on 100+ URLs.
+  // Deterministic pick by slug hash: each route is unique but stable.
+  const titleTemplates = [
+    `Chennai to ${to} Taxi from ₹${sedanFare} | Drop Cab`,
+    `Chennai ${to} Cab — ${distance} | Book Now`,
+    `Best ${to} Taxi from Chennai | Sedan ₹${sedanFare}+`,
+    `One Way ${to} Drop Taxi from Chennai | 24/7`,
+  ];
+  const slugHash = slug.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+  const pageTitle = titleTemplates[slugHash % titleTemplates.length].slice(0, 60);
   // Meta description with price hook + trust factor + CTA
   const pageDescription = `Chennai to ${to} drop taxi from ₹${sedanFare}. ${distance}, ${duration}. 10K+ trips, 4.8★ rated. Sedan, SUV, Tempo. Toll extra. Book now — call 84282 97982!`;
   // 5 unique keywords per route - prevents cannibalization
