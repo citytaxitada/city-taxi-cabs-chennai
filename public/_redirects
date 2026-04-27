@@ -1,6 +1,16 @@
 # Defensive redirects for non-Apache hosts (Netlify / Cloudflare Pages syntax).
 # Apache hosts use .htaccess; SPA fallback on Lovable hosting is automatic.
 
+# Static SEO files — short-circuit any catch-all (200 = serve as-is)
+/robots.txt                /robots.txt                200
+/sitemap.xml               /sitemap.xml               200
+/sitemap-index.xml         /sitemap-index.xml         200
+/sitemap-pages.xml         /sitemap-pages.xml         200
+/sitemap-routes.xml        /sitemap-routes.xml        200
+/sitemap-locations.xml     /sitemap-locations.xml     200
+/llms.txt                  /llms.txt                  200
+
+
 # Force www -> non-www, HTTPS
 http://www.cabschennai.in/*    https://cabschennai.in/:splat   301!
 https://www.cabschennai.in/*   https://cabschennai.in/:splat   301!
