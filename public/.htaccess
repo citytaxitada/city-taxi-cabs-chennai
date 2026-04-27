@@ -19,6 +19,14 @@
   RewriteCond %{REQUEST_URI} ^(.+)/$
   RewriteRule ^(.+)/$ https://cabschennai.in/$1 [R=301,L,NE]
 
+  # 3b) Force lowercase paths (Google treats /About and /about as duplicates)
+  RewriteCond %{REQUEST_URI} [A-Z]
+  RewriteRule ^(.*)$ ${lc:$1} [R=301,L]
+  RewriteMap lc int:tolower
+
+  # 3c) /index.html → / (some bots hit it directly, creating a duplicate of homepage)
+  RewriteRule ^index\.html$ / [R=301,L,NE]
+
   # 4) Cab-booking consolidation -> /cab-booking-chennai (301)
   RewriteRule ^book-reliable-cab-in-chennai/?$    /cab-booking-chennai [R=301,L,NE]
   RewriteRule ^reliable-cab-booking-service/?$    /cab-booking-chennai [R=301,L,NE]
