@@ -149,7 +149,8 @@ const LocalityPage = () => {
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
         <meta name="keywords" content={pageKeywords} />
-        <link rel="canonical" href={canonicalUrl} />
+        {/* Canonical is emitted by <SEOHead /> above — do NOT add a second one here
+            (two canonicals = "Duplicate without user-selected canonical" in GSC). */}
         
         {/* Geo-targeting for locality */}
         <meta name="geo.region" content="IN-TN" />

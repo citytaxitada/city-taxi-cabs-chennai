@@ -7,10 +7,8 @@
     <!-- Hreflang managed dynamically by SEOHead.tsx via react-helmet -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
-    <!-- Freshness Signal - Auto-updated -->
-    <meta name="date" content="2026-04-07" />
-    <meta name="last-modified" content="2026-04-07" />
-    
+    <!-- Freshness signals (date / last-modified) injected per-route by SEOHead.tsx — keep index.html route-agnostic to avoid duplicate-canonical signals. -->
+
     <!-- Preconnect for performance -->
     <link rel="dns-prefetch" href="https://maps.googleapis.com" />
     <link rel="dns-prefetch" href="https://ihgybpoknhzdaqcbaytl.supabase.co" />
@@ -43,27 +41,18 @@
       .text-muted-foreground{color:hsl(0 0% 45.1%)}
     </style>
 
-    <!-- Primary Meta Tags -->
-    <title>Cabs in Chennai | Outstation Taxi | Book Now</title>
-    <meta name="title" content="Cabs in Chennai | Outstation Taxi | Book Now" />
-    <meta name="description" content="Book cabs in Chennai for outstation trips, airport transfers & local rides. From ₹13/km. Sedan, SUV, Tempo Traveller. Professional drivers. Book now!">
-    <meta name="keywords" content="cabs in chennai, taxi in chennai, car rental in chennai, car travels in chennai, drop taxi, one way cab, online cab booking, book taxi, Chennai airport taxi, outstation cab Chennai">
+    <!-- ROUTE-AGNOSTIC FALLBACK META.
+         Every per-route page overrides title/description/og/twitter/canonical via react-helmet.
+         We intentionally do NOT hard-code homepage-specific tags here, because doing so caused
+         Google Search Console to flag "Duplicate without user-selected canonical" — every URL's
+         raw HTML looked identical to the homepage before JS hydrated. -->
+    <title>City Cabs Chennai</title>
     <meta name="author" content="City Cabs Chennai" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-    <!-- Canonical managed dynamically by SEOHead.tsx via react-helmet -->
-
-    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://cabschennai.in/" />
-    <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:site_name" content="City Cabs Chennai" />
-    <meta property="og:updated_time" content="2026-04-07T00:00:00+05:30" />
-
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://cabschennai.in/" />
-    <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -85,54 +74,25 @@
 
   <body>
     <noscript>
+      <!-- Generic, route-agnostic noscript. Per-page noscript content (route lists, etc.)
+           is rendered by individual page components so each URL's raw HTML differs. -->
       <div style="padding:32px;font-family:system-ui,sans-serif;max-width:800px;margin:0 auto">
-        <h1>City Cabs Chennai — Outstation Taxi &amp; Airport Transfer Service</h1>
-        <p>Book reliable cabs in Chennai for outstation trips, airport transfers, and local rides. Sedan, SUV, and Tempo Traveller from ₹13/km. 24/7 service.</p>
-        <h2>Top Services</h2>
-        <ul>
-          <li><a href="/airport-transfers">Chennai Airport Taxi</a></li>
-          <li><a href="/one-way-cab-chennai">One-Way Drop Cab</a></li>
-          <li><a href="/round-trip-taxi-chennai">Round Trip Taxi</a></li>
-          <li><a href="/outstation-taxi-chennai">Outstation Taxi</a></li>
-          <li><a href="/services">All Services</a></li>
-          <li><a href="/tariff">Tariff &amp; Pricing</a></li>
-        </ul>
-        <h2>Popular Outstation Routes</h2>
-        <ul>
-          <li><a href="/chennai-to-pondicherry-taxi">Chennai to Pondicherry</a></li>
-          <li><a href="/chennai-to-tirupati-taxi">Chennai to Tirupati</a></li>
-          <li><a href="/chennai-to-bangalore-taxi">Chennai to Bangalore</a></li>
-          <li><a href="/routes">View All 30+ Routes</a></li>
-        </ul>
-        <h2>Chennai Pickup Areas</h2>
-        <ul>
-          <li><a href="/locations">All Localities</a></li>
-          <li><a href="/chennai/anna-nagar">Anna Nagar</a></li>
-          <li><a href="/chennai/t-nagar">T. Nagar</a></li>
-          <li><a href="/chennai/adyar">Adyar</a></li>
-          <li><a href="/chennai/omr">OMR</a></li>
-          <li><a href="/tamil-nadu">All Tamil Nadu Locations</a></li>
-        </ul>
-        <h2>Contact</h2>
-        <p>Phone/WhatsApp: <a href="tel:+918428297982">+91 84282 97982</a> · Email: <a href="mailto:booking@cabschennai.in">booking@cabschennai.in</a></p>
-        <p>#W 303, 20th St, C-Sector, Anna Nagar West Extension, Chennai 600101</p>
-        <nav>
-          <a href="/">Home</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/faq">FAQ</a> · <a href="/sitemap">Sitemap</a> · <a href="/privacy-policy">Privacy</a> · <a href="/terms-conditions">Terms</a>
-        </nav>
+        <h1>City Cabs Chennai</h1>
+        <p>This site requires JavaScript. Call <a href="tel:+918428297982">+91 84282 97982</a> or email <a href="mailto:booking@cabschennai.in">booking@cabschennai.in</a> to book a cab.</p>
+        <p><a href="/sitemap-index.xml">View sitemap</a></p>
       </div>
     </noscript>
     <div id="root">
-      <!-- Lean pre-render: matches React's first paint dimensions to avoid layout thrash -->
+      <!-- Neutral, route-agnostic pre-render skeleton. No headings, no service copy —
+           prevents Google from seeing the same homepage HTML on every URL before
+           react-helmet rewrites the head. -->
       <div style="max-width:1280px;margin:0 auto;padding:1.5rem 1rem;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
-        <header style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid #e5e7eb">
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid #e5e7eb">
           <img src="/city-cabs-logo-64.webp" alt="City Cabs Chennai" width="48" height="48" loading="eager" decoding="async" />
           <span style="font-size:1.125rem;font-weight:700;color:#1e3a5f">City Cabs Chennai</span>
-        </header>
-        <h1 style="font-size:clamp(1.75rem,5vw,2.75rem);font-weight:700;line-height:1.15;margin:0 0 0.75rem;color:#1a1a1a">Cabs in Chennai — Outstation Taxi &amp; Airport Transfers</h1>
-        <p style="font-size:1.05rem;color:#4b5563;line-height:1.6;margin:0 0 1.25rem">Book reliable outstation cabs, airport transfers, and local rides. From ₹13/km. Sedan, SUV &amp; Tempo Traveller. 24/7 service.</p>
-        <div style="background:#fff;border:2px solid rgba(37,99,235,0.2);border-radius:0.75rem;padding:1.25rem;box-shadow:0 10px 20px -10px rgba(0,0,0,0.1);min-height:280px">
-          <h2 style="font-size:1.125rem;font-weight:700;margin:0 0 0.75rem">Book Your Cab Now</h2>
-          <p style="color:#6b7280;font-size:0.9rem">Loading booking form…</p>
+        </div>
+        <div style="background:#fff;border:1px solid #e5e7eb;border-radius:0.75rem;padding:1.25rem;min-height:280px;display:flex;align-items:center;justify-content:center">
+          <p style="color:#6b7280;font-size:0.9rem;margin:0">Loading…</p>
         </div>
       </div>
     </div>
