@@ -31,6 +31,11 @@
   RewriteRule ^reliable-cab-booking-in-chennai/?$ /cab-booking-chennai [R=301,L,NE]
   RewriteRule ^book-reliable-cabs-in-chennai/?$   /cab-booking-chennai [R=301,L,NE]
 
+  # 4b) Generic booking shortcuts -> homepage (real 301, not React Navigate)
+  RewriteRule ^book/?$     /#home [R=301,L,NE]
+  RewriteRule ^booking/?$  /#home [R=301,L,NE]
+  RewriteRule ^shop/?$     / [R=301,L,NE]
+
   # 5) Never SPA-fallback critical static SEO files — serve them as-is with correct MIME
   RewriteRule ^robots\.txt$       - [L]
   RewriteRule ^sitemap.*\.xml$    - [L]
