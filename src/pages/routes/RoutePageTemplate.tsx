@@ -66,8 +66,17 @@ const RoutePageTemplate = ({
 }: RoutePageProps) => {
   const navigate = useNavigate();
   const pageUrl = `https://cabschennai.in/${slug}`;
-  // CTR-optimized title (≤60 chars): price hook + offer
-  const pageTitle = `Chennai to ${to} Taxi ₹${sedanFare} | One Way 40% Off`;
+  // CTR-optimized title rotation — Google was rewriting the previous single
+  // "₹X | One Way 40% Off" template because it appeared on 100+ URLs.
+  // Deterministic pick by slug hash: each route is unique but stable.
+  const titleTemplates = [
+    `Chennai to ${to} Taxi from ₹${sedanFare} | Drop Cab`,
+    `Chennai ${to} Cab — ${distance} | Book Now`,
+    `Best ${to} Taxi from Chennai | Sedan ₹${sedanFare}+`,
+    `One Way ${to} Drop Taxi from Chennai | 24/7`,
+  ];
+  const slugHash = slug.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+  const pageTitle = titleTemplates[slugHash % titleTemplates.length].slice(0, 60);
   // Meta description with price hook + trust factor + CTA
   const pageDescription = `Chennai to ${to} drop taxi from ₹${sedanFare}. ${distance}, ${duration}. 10K+ trips, 4.8★ rated. Sedan, SUV, Tempo. Toll extra. Book now — call 84282 97982!`;
   // 5 unique keywords per route - prevents cannibalization
@@ -135,12 +144,11 @@ const RoutePageTemplate = ({
           "worstRating": "1",
           "ratingCount": "2450",
           "reviewCount": "1850"
-        },
-        "review": [
-          { "@type": "Review", "author": { "@type": "Person", "name": "Aravind S" }, "datePublished": "2025-10-15", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": `Booked a sedan from ${from} to ${to}. Clean car, experienced driver who knew the ${to} route well. Reached safely in ${duration}. Best cab service for this route.` },
-          { "@type": "Review", "author": { "@type": "Person", "name": "Lakshmi P" }, "datePublished": "2025-08-22", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": `One-way drop from ${from} to ${to} at just ₹${sedanFare}. No return charges, no hidden fees. The driver was punctual and professional throughout the ${distance} journey.` },
-          { "@type": "Review", "author": { "@type": "Person", "name": "Kumar R" }, "datePublished": "2025-07-10", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": `Family trip ${from} to ${to}, booked Innova Crysta. Spacious, comfortable AC, driver helped with luggage. Fair pricing for ${distance}. Highly recommend City Cabs.` }
-        ]
+        }
+        // Per-route Review[] removed — duplicated templated reviews across 100+
+        // route URLs triggered "multiple aggregate ratings" + "missing author"
+        // + "invalid parent_node" in GSC. Canonical reviews live only on the
+        // homepage LocalBusiness graph.
       },
       {
         "@type": "TaxiService",
