@@ -150,10 +150,10 @@ export default defineConfig(({ mode }) => ({
           'react-vendor': ['react', 'react-dom', 'react-router-dom'],
           // UI components split by usage pattern
           'ui-core': ['@radix-ui/react-slot', '@radix-ui/react-tooltip', '@radix-ui/react-dialog', '@radix-ui/react-label'],
-          'ui-forms': ['@radix-ui/react-select', '@radix-ui/react-popover', '@radix-ui/react-checkbox', '@radix-ui/react-radio-group'],
+          'ui-forms': ['@radix-ui/react-select', '@radix-ui/react-popover', '@radix-ui/react-checkbox'],
           'ui-display': ['@radix-ui/react-accordion', '@radix-ui/react-tabs', '@radix-ui/react-progress', '@radix-ui/react-scroll-area'],
-          // Form handling
-          'forms': ['react-hook-form', '@hookform/resolvers', 'zod'],
+          // Form validation
+          'forms': ['zod'],
           // Data fetching
           'query': ['@tanstack/react-query'],
           // Backend - loaded when needed
