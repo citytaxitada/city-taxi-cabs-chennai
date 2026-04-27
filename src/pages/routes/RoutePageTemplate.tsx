@@ -214,7 +214,7 @@ const RoutePageTemplate = ({
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
         <meta name="keywords" content={pageKeywords} />
-        <link rel="canonical" href={pageUrl} />
+        {/* Canonical is emitted by <SEOHead path={`/${slug}`} /> — keep only ONE per page. */}
         
         {/* Open Graph - must match title/description exactly */}
         <meta property="og:title" content={pageTitle} />

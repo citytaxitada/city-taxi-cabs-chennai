@@ -576,7 +576,7 @@ const TNLocationPage = () => {
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
         <meta name="keywords" content={pageKeywords} />
-        <link rel="canonical" href={canonicalUrl} />
+        {/* Canonical is emitted by <SEOHead /> — keep only ONE per page. */}
         
         {/* Noindex thin content, taluk/city pages, AND non-whitelisted districts (crawl-budget focus). */}
         {(content.length === 0 && faqs.length === 0) || !!city || !!taluk || !isIndexableTnDistrict(district) ? (

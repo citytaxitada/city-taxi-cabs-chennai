@@ -19,6 +19,11 @@
   RewriteCond %{REQUEST_URI} ^(.+)/$
   RewriteRule ^(.+)/$ https://cabschennai.in/$1 [R=301,L,NE]
 
+  # 3b) /index.html → / (some bots hit it directly, creating a duplicate of homepage)
+  RewriteRule ^index\.html$ / [R=301,L,NE]
+  # NOTE: lowercase-URL enforcement requires RewriteMap (server-config only) — handled
+  # at app layer instead (React Router paths are all-lowercase by design).
+
   # 4) Cab-booking consolidation -> /cab-booking-chennai (301)
   RewriteRule ^book-reliable-cab-in-chennai/?$    /cab-booking-chennai [R=301,L,NE]
   RewriteRule ^reliable-cab-booking-service/?$    /cab-booking-chennai [R=301,L,NE]
