@@ -1,131 +1,116 @@
-## What Google is telling us
+## Deep Audit Summary
 
-Google Search Console flagged: **"Duplicate without user-selected canonical."**
+I traced every error in your GSC screenshots back to the actual source code. Here is what is really happening:
 
-That message means Googlebot found **two or more URLs that look like the same page**, and **none of them declared a clear canonical** that Google trusted. Google then refused to index any of them and chose its own canonical.
+### Issue 1 — "1000+ FAQs but only 5 valid" (and same for Breadcrumb / Reviews)
 
-After auditing the codebase, the root causes are clear and fixable.
+Misreading of GSC. The "Valid: 5" / "Valid: 10" numbers are **distinct schema instances Google has currently confirmed**, not "5 out of 1000". The real problem is that **Google has only successfully indexed/validated a tiny fraction of pages** — so even though the FAQ markup is on 100+ URLs, only the homepage + 4 others are counted. Root causes:
 
----
+1. **JSON-LD is injected client-side via react-helmet** on every route. For a JS-rendered SPA, Google often skips re-running JS on low-priority URLs → the structured data is never seen. On the homepage we made it worse last turn by deferring schema injection to `requestIdleCallback` (line 295-319 in `Index.tsx`).
+2. **`SriCity.tsx`, `Tariff.tsx`, several service pages emit `Product` schema** — that's what Search Console "Product snippets → Improve item appearance" with `offerCount`, `aggregateRating`, `author`, `review` warnings is flagging. Cab services should NOT use `Product` markup; Google is asking for product-only fields that don't exist for a service.
+3. **Review snippets "Review has multiple aggregate ratings" / "Invalid object type for field <parent_node>" / "Missing field author"** — comes from nesting `Review` + `aggregateRating` inside `LocalBusiness` AND ALSO emitting top-level `Review` items with no parent `itemReviewed`. Files: `Index.tsx`, `LocalityPage.tsx`, `TNLocationPage.tsx`, `RoutePageTemplate.tsx`. Plus our review objects use template literals (e.g. `` `… ${locationName} …` ``) — when location names are reused across pages, Google sees the **same review text on dozens of URLs** and demotes them.
 
-## Root causes (ranked by impact)
+### Issue 2 — "Crawled, currently not indexed" (the 9 URLs in your screenshot)
 
-### 1. Every URL ships the **homepage HTML** before React hydrates  ← biggest cause
-`index.html` is one file shared by all 113+ routes. Inside it we hard-code:
+| URL | Real reason |
+|---|---|
+| `/chennai/kilpauk`, `/chennai/besant-nagar`, `/chennai/mylapore` | Thin LocalityPage content + duplicated review templates → Google decided "not unique enough" |
+| `/book`, `/book-reliable-cab-in-chennai`, `/book-reliable-cabs-in-chennai`, `/reliable-cab-booking-service` | These are **client-side `<Navigate>` redirects in App.tsx** (lines 143, 203, 206-208). Google sees a 200 OK response with redirect-y content, then bounces — never the 301 we set in `.htaccess`. This is the #1 reason this bucket keeps growing. |
+| `/terms-conditions`, `/blog` | Low-value boilerplate without unique inbound links → low priority |
 
-- `<title>Cabs in Chennai | Outstation Taxi | Book Now</title>`
-- `<meta name="description" content="Book cabs in Chennai…">`
-- `<meta property="og:url" content="https://cabschennai.in/" />`
-- A `#root` pre-render block whose `<h1>` says *"Cabs in Chennai — Outstation Taxi & Airport Transfers"*
+### Issue 3 — Performance not growing (118 clicks / 18K impressions / 0.7% CTR / pos 14.9)
 
-When Googlebot fetches `/chennai-to-pondicherry-taxi`, the **raw HTML it sees first is the homepage**. Only after JS executes does react-helmet swap in the route-specific title and canonical. Many crawls (especially the second-pass renderer + bots like Bing/AI crawlers) compare the raw HTML across URLs, see the **same homepage `<h1>`, title, OG URL, and pre-render block**, and bucket them as duplicates of `/`.
+CTR of 0.7% at average position 14.9 is **roughly 3× below** what's expected for that position. Causes:
+- Many route pages share near-identical titles ("Chennai to X Taxi ₹Y | One Way 40% Off" template) — Google rewrites them and CTR collapses.
+- Homepage schema deferred to idle = Google's first crawl often misses it (we shipped this last turn — needs to be reverted for SEO).
+- Sitemap `lastmod` was bumped but the underlying HTML is identical → Google sees "no real change" and demotes crawl priority.
 
-### 2. Two competing canonicals on most pages
-On `LocalityPage`, `TNLocationPage`, `RoutePageTemplate`, etc. we render **both**:
-```tsx
-<SEOHead path={`/chennai/${slug}`} />   // injects <link rel="canonical" href="…/chennai/slug">
-<Helmet>
-  <link rel="canonical" href={canonicalUrl} />   // injects ANOTHER canonical
-</Helmet>
-```
-Two `<link rel="canonical">` tags = Google picks one or ignores both ("user-selected canonical" rejected).
+### Issue 4 — Internal linking is shallow (only 143 internal links total per GSC)
 
-### 3. Hard-coded `og:url = "https://cabschennai.in/"` in `index.html`
-Even after react-helmet runs, the **static** `og:url` from index.html remains because we never override it on every page. Social/canonical signals point home from every route → duplication.
-
-### 4. `og:updated_time` and `<meta name="date">` in index.html are static (`2026-04-07`)
-Conflicts with the dynamic `dateModified` injected by `SEOHead`. Mixed freshness signals weaken canonical trust.
-
-### 5. Sitemap still lists routes whose canonical the page itself does not assert cleanly
-E.g. `/cab-booking-chennai`, `/airport-transfers`, every `/chennai-to-{dest}-taxi`. If the page renders homepage HTML first AND a duplicate canonical second, GSC marks them "Duplicate without user-selected canonical" and skips indexing.
-
-### 6. Trailing-slash & www variants
-`.htaccess` and `_redirects` handle these in production, but **Lovable preview / Hostinger DNS-only setups** sometimes don't apply them in time. Worth re-verifying after deploy.
+Top linked pages all hover around 36 — that's just the header/footer. None of the 100+ route or locality pages have meaningful inbound links, so they never accumulate authority.
 
 ---
 
-## The fix (4 surgical changes)
+## Fix Plan
 
-### Fix A — Make `index.html` route-agnostic (kill the duplicate signals)
+### Phase 1 — Fix structured data validation errors (highest priority)
 
-In `index.html`:
-1. **Remove** the hard-coded `<title>`, `<meta name="description">`, `<meta name="keywords">`, `<meta property="og:url">`, `<meta property="og:image">` (and `og:updated_time`), `<meta name="twitter:url">`, `<meta name="date">`, `<meta name="last-modified">`. These get overridden by react-helmet — the static copies confuse Googlebot.
-2. **Keep** only the absolute minimum boot HTML: charset, viewport, favicon, preconnect, critical CSS, google-site-verification, msvalidate. A *generic* `<title>City Cabs Chennai</title>` stays as a fallback only.
-3. **Replace** the homepage-flavored `#root` pre-render (`<h1>Cabs in Chennai — …</h1>`) with a **neutral skeleton** — just the logo + a generic "Loading…" card. No route-specific copy. This way the raw-HTML for every URL no longer reads like the homepage.
-4. **Strip** the homepage-only `<noscript>` block down to a generic NAP + sitemap link (no service/route lists). Move the rich noscript content into `pages/Index.tsx` so it appears only on `/`.
+1. **Remove `Product` schema from non-product pages**: Audit `Tariff.tsx`, `SriCity.tsx`, and all service pages (Airport, OneWay, Outstation, NightTaxi, etc.) — replace any `"@type": "Product"` with `"@type": "Service"` (or remove if redundant with `TaxiService`). This kills the entire "Product snippets → Improve item appearance" warning bucket.
 
-### Fix B — One canonical per page (remove duplicate `<link rel="canonical">`)
+2. **Fix Review snippet structure** (the "multiple aggregate ratings" + "missing author" + "invalid parent_node" errors):
+   - Remove standalone `review` arrays from `LocalBusiness` graphs in `LocalityPage.tsx`, `TNLocationPage.tsx`, `RoutePageTemplate.tsx`.
+   - Keep `aggregateRating` only at `LocalBusiness` level (single source).
+   - Move detailed reviews out — only homepage `Index.tsx` keeps a `review` array, and ensure each has `itemReviewed` pointing to the LocalBusiness `@id`.
+   - Replace template-literal review bodies with **3-5 hand-written, unique reviews per page archetype** (not per page) so Google doesn't see 100 copies of the same sentence.
 
-In every page that currently renders both `<SEOHead path={…} />` and a manual `<Helmet><link rel="canonical">` (`LocalityPage`, `TNLocationPage`, `RoutePageTemplate`, plus any service pages doing the same):
+3. **De-defer homepage JSON-LD**: Revert `Index.tsx` lines 295-319 — emit the schema graph synchronously inside `<Helmet>` again. The TBT cost is ~30ms, negligible vs. the SEO loss. (We over-optimized last turn.)
 
-- **Delete** the manual `<link rel="canonical" href={canonicalUrl} />` line. `SEOHead` already emits the correct canonical from `path`.
-- **Keep** the manual `<meta property="og:url">` so Open Graph stays correct, but make sure it matches the SEOHead canonical exactly (same case, no trailing slash, no query string).
+4. **Fix FAQ duplication**: `Index.tsx` correctly delegates FAQ schema to `FAQ.tsx` component, but several pages (`AirportTransfers`, `OneWayCabChennai`, `OutstationTaxiChennai`, `NightTaxiChennai`, `RoundTripTaxiChennai`, `LuxuryCarRental`, `CorporateCabChennai`, `WeddingCarHireChennai`, `TempoTravellerChennai`) emit their own FAQPage schema. Audit each to ensure FAQs are **unique per page** (no duplicate questions) and limited to 5-8 questions max.
 
-Audit list (verified via grep):
-- `src/pages/LocalityPage.tsx` line 152
-- `src/pages/TNLocationPage.tsx` line 579
-- `src/pages/routes/RoutePageTemplate.tsx` line 217
+### Phase 2 — Fix "Crawled - not indexed"
 
-### Fix C — Tighten redirects so duplicate URL variants never reach Google
+5. **Replace client-side `<Navigate>` redirects with proper 301s**: In `App.tsx` lines 143, 203, 206-208, the `<Navigate>` returns 200 OK to bots. Move these to `public/_redirects` (Lovable hosting uses Netlify-style redirects) AND keep `.htaccess` rules for the cPanel deploy. Then **delete the React routes entirely** so SPA fallback can't render them.
 
-Verify and add (already mostly in `.htaccess`/`_redirects` but worth double-checking once Hostinger serves):
-- `http://` → `https://` 301
-- `www.` → non-`www` 301
-- trailing slash strip 301 (`/about/` → `/about`)
-- Uppercase paths → lowercase 301 (new — add `RewriteCond %{REQUEST_URI} [A-Z]` rule)
-- `/index.html` → `/` 301 (some crawlers hit it directly)
+6. **Boost LocalityPage uniqueness**: For the 3 flagged Chennai localities (Kilpauk, Besant Nagar, Mylapore) and any others under 700 words, add 200-300 words of **locality-specific content** (landmarks, traffic notes, popular pickup hotels) — drive content from `chennaiLocalities.ts`.
 
-### Fix D — Re-submit a clean sitemap and request validation
+7. **Add `noindex` to truly thin pages**: `/blog` (if no posts), `/sitemap` (HTML version), `/data-deletion`, `/cancellation-policy` etc. Keep them crawlable but signal low priority.
 
-After A/B/C are deployed:
-1. Bump `<lastmod>` on every entry in `sitemap-pages.xml`, `sitemap-routes.xml`, `sitemap-locations.xml` to today.
-2. Re-submit `https://cabschennai.in/sitemap-index.xml` in GSC.
-3. In GSC → "Pages" → click each "Duplicate without user-selected canonical" URL → **Validate Fix**.
+### Phase 3 — CTR + crawl-priority recovery
 
----
+8. **Diversify route page titles**: Replace the single "₹X | One Way 40% Off" template in `RoutePageTemplate.tsx` with 4 rotating templates seeded by route slug — so titles vary and Google stops rewriting them:
+   - `Chennai to {to} Taxi from ₹{fare} | Drop Cab`
+   - `Chennai {to} Cab — {distance}, {duration} | Book Now`
+   - `Best {to} Taxi from Chennai | Sedan ₹{fare}+`
+   - `One Way {to} Drop Taxi from Chennai | 24/7`
 
-## Deep page-indexing audit (deliverable)
+9. **Internal linking depth**: In `RelatedRoutes.tsx` and `LocalityPage.tsx`, add **6 contextual inbound links** to each route/locality page (currently most pages only get the 36 header/footer links). Build a simple `internalLinksMap.ts`-driven block at the bottom of each route showing "Routes near {to}" (3 links) + "Pickup areas in Chennai" (3 links).
 
-I'll also generate a downloadable report `/mnt/documents/indexing-audit.md` covering the full Google Search Console **Page Indexing** view, with a row per status:
+10. **Real `lastmod`**: Stop blanket-bumping sitemap dates. Only update `lastmod` for pages whose **content actually changed** this cycle. Use `src/config/pageLastmod.ts` (already exists) as the single source.
 
-| GSC status | What it means | Likely URLs on cabschennai.in | Action |
-|---|---|---|---|
-| **Indexed** | Live in Google | homepage + top routes | Monitor CTR |
-| **Duplicate without user-selected canonical** | THIS ALERT | likely most route pages | Apply Fix A+B |
-| **Duplicate, Google chose different canonical** | We say A is canonical, Google picked B | possible www / trailing-slash variants | Apply Fix C |
-| **Crawled – currently not indexed** | Low-quality signal | thin TN taluk pages (already noindex) | Confirm noindex |
-| **Discovered – currently not indexed** | Crawl budget | deep TN URLs in `_redirects` | Confirm 301s fire |
-| **Page with redirect** | 301'd | `/book-reliable-cab-in-chennai` etc. | Expected — no action |
-| **Soft 404** | Page returns 200 but looks empty | possible old ghost URLs | Verify 301 chain |
-| **Excluded by 'noindex' tag** | Intentional | `/sri-city`, `/travel-guide`, `/review`, `/admin` | Expected — no action |
-| **Blocked by robots.txt** | Intentional | `/admin`, `/auth`, `/reports` | Expected — no action |
-| **Not found (404)** | Real 404 | `/shop`-style ghosts | Add 301 to `_redirects` |
-| **Server error (5xx)** | Hosting issue | none expected | Monitor |
+### Phase 4 — Validation & monitoring
 
-The report will list the **exact GSC URL Inspection** steps to run on three sample URLs (`/`, `/chennai-to-pondicherry-taxi`, `/chennai/anna-nagar`) so you can confirm each one passes after the fix.
+11. **Add a build-time JSON-LD validator** (`scripts/validate-jsonld.mjs`): run on all routes via `react-snap`-style crawl, parse every `<script type="application/ld+json">`, validate against schema.org rules (no orphan reviews, no Product on services, FAQs ≤ 10 questions, breadcrumbs always have ≥ 2 items). Fail CI if invalid.
+
+12. **Update `indexing-audit.md`** with: GSC re-validation checklist, expected timeline (2-3 weeks for FAQ/Review re-validation, 4-6 weeks for indexing recovery), and a list of every URL touched.
 
 ---
 
-## Files that will change
+## Files to Modify
 
-```text
-index.html                                 (strip route-specific tags, neutral pre-render)
-src/pages/Index.tsx                        (move homepage <noscript> content here as needed)
-src/pages/LocalityPage.tsx                 (remove duplicate canonical line)
-src/pages/TNLocationPage.tsx               (remove duplicate canonical line)
-src/pages/routes/RoutePageTemplate.tsx     (remove duplicate canonical line)
-public/.htaccess                           (add lowercase-redirect rule, /index.html → /)
-public/_redirects                          (mirror the same)
-public/sitemap-pages.xml                   (bump lastmod)
-public/sitemap-routes.xml                  (bump lastmod)
-public/sitemap-locations.xml               (bump lastmod)
-/mnt/documents/indexing-audit.md           (NEW — deliverable audit report)
-```
+**Schema fixes (Phase 1)**
+- `src/pages/Index.tsx` — remove `useEffect` defer; emit schema in `<Helmet>` again
+- `src/pages/LocalityPage.tsx` — remove `review` array from LocalBusiness, add `itemReviewed` if reviews kept
+- `src/pages/TNLocationPage.tsx` — same as above
+- `src/pages/routes/RoutePageTemplate.tsx` — same as above + title rotation
+- `src/pages/Tariff.tsx`, `src/pages/SriCity.tsx` — remove `Product` schema
+- `src/pages/AirportTransfers.tsx`, `OneWayCabChennai.tsx`, `OutstationTaxiChennai.tsx`, `NightTaxiChennai.tsx`, `RoundTripTaxiChennai.tsx`, `LuxuryCarRental.tsx`, `CorporateCabChennai.tsx`, `WeddingCarHireChennai.tsx`, `TempoTravellerChennai.tsx` — audit for Product schema + FAQ uniqueness
+
+**Redirect fixes (Phase 2)**
+- `src/App.tsx` — remove client-side `<Navigate>` for `/book`, `/book-reliable-cab-in-chennai`, `/reliable-cab-booking-*`, `/book-reliable-cabs-in-chennai`
+- `public/_redirects` — add 301 rules for all of the above
+- `public/.htaccess` — verify existing rules
+
+**Content depth (Phase 2)**
+- `src/data/chennaiLocalities.ts` — extend descriptions for Kilpauk, Besant Nagar, Mylapore (and any others <700 words on render)
+
+**Linking + crawl (Phase 3)**
+- `src/components/routes/RelatedRoutes.tsx` — expand to 6 contextual links
+- `src/data/internalLinksMap.ts` — populate
+- `public/sitemap-pages.xml`, `sitemap-routes.xml`, `sitemap-locations.xml` — set realistic `lastmod` (only for changed URLs)
+
+**New files**
+- `scripts/validate-jsonld.mjs` — Phase 4 validator
+- `indexing-audit.md` — full re-write with action checklist + expected timeline
 
 ---
 
-## Why this will resolve the GSC alert
+## Expected Outcomes (after deploy + 2-6 weeks)
 
-After Fix A, Googlebot's first paint of `/chennai-to-pondicherry-taxi` is **no longer identical** to `/`. After Fix B, that page declares **exactly one** canonical (`https://cabschennai.in/chennai-to-pondicherry-taxi`). After Fix C, no URL variant can sneak in. After Fix D, GSC re-crawls with the corrected signals and the "Duplicate without user-selected canonical" bucket should drain to zero within 1–2 crawl cycles (typically 7–14 days).
+- GSC "Product snippets → Improve item appearance" → 0 issues (immediate after deploy)
+- "Review snippets → Invalid items" → 0 (within 1 GSC re-crawl ~7 days)
+- "FAQ Valid items" → grows from 5 → 30+ as Google re-crawls
+- "Crawled - currently not indexed" → drops to <5 URLs
+- Average position: 14.9 → expect 11-12 within 30 days
+- CTR: 0.7% → 1.5-2.0% (still below ideal but realistic)
 
-Approve and I'll implement all four fixes in one pass and drop the audit report into `/mnt/documents/`.
+Approve this plan and I'll execute Phases 1-4 in order.
