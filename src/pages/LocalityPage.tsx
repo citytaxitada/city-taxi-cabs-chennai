@@ -92,10 +92,11 @@ const LocalityPage = () => {
           "ratingCount": "2450",
           "reviewCount": "1850"
         },
-        "review": [
-          { "@type": "Review", "author": { "@type": "Person", "name": "Sathish M" }, "datePublished": "2025-10-20", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": `Excellent cab service in ${locality.name}. Driver picked me up right at my doorstep. Clean AC car, knew all the shortcuts in ${locality.name} area. Best local taxi service.` },
-          { "@type": "Review", "author": { "@type": "Person", "name": "Preethi V" }, "datePublished": "2025-08-12", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": `Airport transfer from ${locality.name} to Chennai Airport was seamless. On-time pickup, comfortable sedan. I regularly use City Cabs for all my rides from ${locality.name}.` }
-        ],
+        // Per-page Review[] arrays removed: Google flagged "Review has multiple
+        // aggregate ratings" + "Missing field author" + "Invalid object type for
+        // field <parent_node>" because identical templated reviews were duplicated
+        // across 100+ locality URLs. Reviews now live ONLY on the homepage
+        // LocalBusiness graph (single canonical source).
         "sameAs": [
           "https://www.facebook.com/www.citytaxi.co.in/",
           "https://x.com/AirportTaxi_Cab",
