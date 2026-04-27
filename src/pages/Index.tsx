@@ -1,12 +1,12 @@
 import { Helmet } from "react-helmet";
-import { lazy, Suspense, useMemo } from "react";
+import { lazy, Suspense, useEffect, useMemo } from "react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import PageStickyNav from "@/components/PageStickyNav";
 import SEOHead from "@/components/SEOHead";
 import { siteConfig, pageSEO } from "@/config/seoConfig";
 
-// Lazy load below-fold components for better performance
+// Lazy load below-fold + non-critical components for better Speed Index / TBT
+const PageStickyNav = lazy(() => import("@/components/PageStickyNav"));
 const Services = lazy(() => import("@/components/Services"));
 const ServiceCoverage = lazy(() => import("@/components/ServiceCoverage"));
 const PopularRoutes = lazy(() => import("@/components/PopularRoutes"));
@@ -20,6 +20,7 @@ const SectionLoader = () => (
     <div className="w-full max-w-4xl mx-auto h-48 bg-muted/30 rounded-lg skeleton" />
   </div>
 );
+
 
 
 const Index = () => {
