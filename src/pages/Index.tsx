@@ -24,10 +24,10 @@ const SectionLoader = () => (
 
 
 const Index = () => {
-  // Get current date for freshness signals
-  const currentDate = new Date().toISOString().split('T')[0];
-  
-  // Memoize schema to prevent re-computation on each render
+  // Memoize current date so useMemo below stays stable across renders
+  const currentDate = useMemo(() => new Date().toISOString().split('T')[0], []);
+
+
   const schemaGraph = useMemo(() => ({
     "@context": "https://schema.org",
     "@graph": [
