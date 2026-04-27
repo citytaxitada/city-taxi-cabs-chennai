@@ -138,10 +138,12 @@ const App = () => (
           <Route path="/faq" element={<Suspense fallback={<PageLoader />}><FAQPage /></Suspense>} />
           <Route path="/sri-city" element={<Suspense fallback={<PageLoader />}><SriCity /></Suspense>} />
           <Route path="/travel-guide" element={<Suspense fallback={<PageLoader />}><TravelGuide /></Suspense>} />
-          {/* Consolidated cab-booking landing (canonical). Old paths 301 below. */}
+          {/* Consolidated cab-booking landing (canonical). Old paths are 301'd
+              by .htaccess on Hostinger BEFORE SPA fallback runs (see public/.htaccess
+              rules 28-32) — so we deliberately do NOT register React routes for them.
+              Previously these were client-side <Navigate> which returned 200 OK to
+              Googlebot, putting them in "Crawled - currently not indexed" forever. */}
           <Route path="/cab-booking-chennai" element={<Suspense fallback={<PageLoader />}><BookReliableCab /></Suspense>} />
-          <Route path="/book-reliable-cab-in-chennai" element={<Navigate to="/cab-booking-chennai" replace />} />
-          <Route path="/reliable-cab-booking-service" element={<Navigate to="/cab-booking-chennai" replace />} />
           <Route path="/privacy-policy" element={<Suspense fallback={<PageLoader />}><PrivacyPolicy /></Suspense>} />
           <Route path="/cancellation-policy" element={<Suspense fallback={<PageLoader />}><CancellationPolicy /></Suspense>} />
           <Route path="/refund-policy" element={<Suspense fallback={<PageLoader />}><RefundPolicy /></Suspense>} />
@@ -200,12 +202,15 @@ const App = () => (
           {/* Google review redirect (QR card / post-trip WhatsApp) — noindex */}
           <Route path="/review" element={<Suspense fallback={null}><Review /></Suspense>} />
           {/* Redirect common booking URLs to homepage */}
+          {/* Redirect bare /book and /booking → homepage booking section.
+              These have no .htaccess rule (intentional — they're harmless), so we
+              keep the React-level Navigate as a UX fallback. */}
           <Route path="/book" element={<Navigate to="/#home" replace />} />
           <Route path="/booking" element={<Navigate to="/#home" replace />} />
-          {/* Fix Soft 404s - redirect ghost URLs to correct pages */}
-          <Route path="/reliable-cab-booking-service-in-chennai" element={<Navigate to="/cab-booking-chennai" replace />} />
-          <Route path="/reliable-cab-booking-in-chennai" element={<Navigate to="/cab-booking-chennai" replace />} />
-          <Route path="/book-reliable-cabs-in-chennai" element={<Navigate to="/cab-booking-chennai" replace />} />
+          {/* /reliable-cab-booking-*, /book-reliable-cabs-in-chennai removed —
+              .htaccess returns proper 301 on Hostinger. Registering React routes
+              for them caused Googlebot to see 200 OK and bucket them as
+              "Crawled - currently not indexed" duplicates of the homepage. */}
           <Route path="/shop" element={<Navigate to="/" replace />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<Suspense fallback={<PageLoader />}><NotFound /></Suspense>} />
