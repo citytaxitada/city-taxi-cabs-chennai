@@ -223,7 +223,7 @@ const SriCity = () => {
 
   return (
     <>
-      <SEOHead path="/sri-city" noIndex />
+      <SEOHead path="/sri-city" />
       <Helmet>
         <title>Chennai to Sri City Cab Service | Krea University Taxi | Tada Drop Taxi</title>
         <meta name="description" content="Affordable Chennai to Sri City cab service. Direct taxi from Chennai Airport to Sri City, Krea University, Tada. One-way from ₹3000, Round trip ₹4500. Book 24/7." />

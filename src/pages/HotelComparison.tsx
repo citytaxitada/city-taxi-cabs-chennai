@@ -805,7 +805,7 @@ export default function HotelComparison() {
 
   return (
     <>
-      <SEOHead path="/hotel-comparison" noIndex />
+      <SEOHead path="/hotel-comparison" />
       <Helmet>
         <title>Compare Best Hotels in Chennai | Railway Station & Mall Distances | City Cabs</title>
         <meta name="description" content="Compare top 5-star hotels in Chennai - ITC Grand Chola, Leela Palace, Taj Coromandel, Hyatt Regency. Distances to Central/Egmore Railway Stations, Phoenix Mall, Express Avenue. Book airport taxi with City Cabs." />
