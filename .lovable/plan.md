@@ -74,7 +74,7 @@ Indexed will only ever approach the sitemap size (113) plus naturally-discovered
 2. `public/sitemap-pages.xml` — re-add `/blog`, `/travel-guide`, `/hotel-comparison`, `/sri-city`, plus verify all money pages present
 3. `src/pages/Blog.tsx`, `TravelGuide.tsx`, `HotelComparison.tsx`, `SriCity.tsx` — remove `noIndex` prop on `<SEOHead>` if currently set
 4. `src/pages/LocalityPage.tsx` + `chennaiLocalities.ts` — flesh out Kilpauk, Besant Nagar, Mylapore content to 700+ words each (per content-uniqueness memory)
-5. `vite.config.ts` — add Vite plugin (`vite-plugin-prerender` or custom) to pre-render the 113 sitemap URLs into `dist/<path>.html` at build time. Each pre-rendered file contains: `<title>`, meta description, H1, first 700 words of route/locality content, JSON-LD blocks. SPA fallback in `.htaccess` keeps interactive React behaviour for users.
+5. ✅ `vite.config.ts` + `scripts/vite-plugin-prerender.mjs` — Vite plugin pre-renders all 116 sitemap URLs into `dist/<path>/index.html` at build time. Each file contains route-specific `<title>`, meta description, canonical, OG tags, JSON-LD (LocalBusiness + FAQPage), H1 and an intro/highlights/FAQ fallback inside `#root`. Apache rule 6 serves these before SPA fallback; React hydrates over them for interactive behaviour. (Done Apr 30 2026.)
 6. `public/sitemap-locations.xml` + `sitemap-routes.xml` — change `changefreq` from `weekly` to `monthly`; freeze `lastmod` (don't auto-bump)
 7. Trigger `submit-indexnow` and `submit-google-indexing` edge functions after deploy
 
