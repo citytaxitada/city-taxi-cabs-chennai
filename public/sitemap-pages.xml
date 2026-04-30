@@ -7,9 +7,9 @@
     Tier-2  priority 0.8  → secondary services + hub pages
     Tier-3  priority 0.6  → tariff, FAQ, locations index
     Tier-4  priority 0.4  → about, contact, blog, TN index (low commercial intent)
-  Removed (now noindex,follow): /sri-city, /travel-guide, /hotel-comparison,
-  /best-practices, /data-deletion, /sitemap. They dilute topical authority
-  toward "drop taxi Chennai" and waste crawl budget.
+  Apr 30 2026 update: re-included /sri-city, /travel-guide, /hotel-comparison
+  (real content + earned impressions). Still excluded: /best-practices,
+  /data-deletion, /sitemap (low-value boilerplate).
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
@@ -140,6 +140,26 @@
     <loc>https://cabschennai.in/blog</loc>
     <lastmod>2026-04-27</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+  </url>
+
+  <!-- Tier-4: long-tail informational + niche destinations (re-included Apr 30) -->
+  <url>
+    <loc>https://cabschennai.in/travel-guide</loc>
+    <lastmod>2026-04-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://cabschennai.in/hotel-comparison</loc>
+    <lastmod>2026-04-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://cabschennai.in/sri-city</loc>
+    <lastmod>2026-04-30</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
 

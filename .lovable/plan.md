@@ -1,125 +1,86 @@
-# Security Hardening Plan
+## Why "Indexed" keeps falling since Apr 26
 
-Fix 4 security findings flagged on the `bookings`, `user_roles`, and SECURITY DEFINER functions.
+GSC shows: Indexed = 29 (was ~30s, slowly declining), Not Indexed = 191 (rising). This is **not random** — it lines up exactly with the Apr 26-27 SEO refactor (`indexing-audit.md`, sitemap "lean v2" cleanup, `Phase 1-3 fixes`). Three concrete causes:
 
----
+### Cause 1 — We told Google to forget ~90 URLs at once
+On Apr 26, the old `sitemap.xml` had **205 URLs**. We replaced it with a "lean tier" split:
+- `sitemap-pages.xml` — 20 URLs
+- `sitemap-routes.xml` — 48 URLs
+- `sitemap-locations.xml` — 45 URLs
+- **Total now indexable via sitemaps: 113** (matches GSC's "sitemap-index = 113 discovered")
 
-## Finding 1 (ERROR): `bookings` INSERT allows arbitrary sensitive fields
+Pages we removed from sitemaps were also flipped to `noindex,follow` (TN taluks, `/sri-city`, `/travel-guide`, `/hotel-comparison`, `/best-practices`, `/data-deletion`, `/sitemap`, `/blog`, low-tier locality pages).
 
-**Root cause:** The `sanitize_booking_insert()` function exists and correctly nulls out sensitive fields (driver, payment_status, edit_history, status, etc.), but the schema shows **no triggers are actually attached**. So the function never runs — anon users can submit any column value.
+Google is **doing exactly what we asked**: dropping ~90 previously-indexed URLs out of the index → "Indexed" keeps falling, "Not indexed (with reason: noindex / excluded by sitemap)" keeps rising. This is the dominant signal in the screenshot.
 
-**Fix:** Recreate the BEFORE INSERT trigger and tighten the RLS WITH CHECK clause.
+### Cause 2 — Duplicate sitemap conflict in GSC
+GSC shows **both** submitted:
+- `sitemap.xml` → 205 pages (the old monolith)
+- `sitemap-index.xml` → 113 pages (the new lean one)
 
-```sql
--- 1. Attach the sanitization trigger (it was missing)
-DROP TRIGGER IF EXISTS sanitize_booking_insert_trigger ON public.bookings;
-CREATE TRIGGER sanitize_booking_insert_trigger
-  BEFORE INSERT ON public.bookings
-  FOR EACH ROW EXECUTE FUNCTION public.sanitize_booking_insert();
+`public/sitemap.xml` is now a sitemap-index pointer to the 3 lean files (good), **but Google is still showing 205** because it cached the old version and is replaying URLs from it. Result: ~90 URLs are being told "indexed-then-orphaned-then-noindexed" simultaneously by two competing sitemaps. This causes ping-pong recrawls and accelerates de-indexing.
 
--- 2. Attach booking reference trigger (also missing per schema)
-DROP TRIGGER IF EXISTS set_booking_reference_trigger ON public.bookings;
-CREATE TRIGGER set_booking_reference_trigger
-  BEFORE INSERT ON public.bookings
-  FOR EACH ROW EXECUTE FUNCTION public.set_booking_reference();
-
--- 3. Attach updated_at trigger
-DROP TRIGGER IF EXISTS bookings_updated_at ON public.bookings;
-CREATE TRIGGER bookings_updated_at
-  BEFORE UPDATE ON public.bookings
-  FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
-
--- 4. Tighten the public INSERT RLS policy
-DROP POLICY IF EXISTS "Anyone can create bookings" ON public.bookings;
-CREATE POLICY "Anyone can create bookings"
-  ON public.bookings FOR INSERT
-  TO anon, authenticated
-  WITH CHECK (
-    -- Customer-controlled fields only; staff fields must be empty/default
-    driver_name IS NULL
-    AND driver_phone IS NULL
-    AND cab_number IS NULL
-    AND edited_by IS NULL
-    AND cancelled_by IS NULL
-    AND deleted_at IS NULL
-    AND invoice_sent = false
-    AND reminder_sent = false
-    AND payment_status IN ('pending')
-    AND status IN ('pending')
-  );
-```
-
-The trigger acts as defense-in-depth: even if RLS is bypassed, sensitive fields are wiped server-side.
+### Cause 3 — JS-rendered pages with thin server HTML
+`index.html` ships an almost-empty `<div id="root">`. Every route's content (title, H1s, body, JSON-LD) is injected client-side via React + Helmet. Google can render JS but **deprioritises rendering for low-PageRank URLs** — exactly what `indexing-audit.md` already noted for FAQ/Breadcrumb. After the Apr 26 changes removed many internal links (sitemap pruning + noindex), even more URLs slipped below Google's render threshold and quietly fell out of the index.
 
 ---
 
-## Finding 2 (WARN): `user_roles` privilege escalation risk
+## The plan — stop the bleeding, then recover
 
-**Fix:** Add explicit WITH CHECK and split the ALL policy so non-admins can never INSERT/UPDATE roles.
+### Step 1 — Resolve the duplicate-sitemap conflict (highest impact)
+- **Delete** the legacy `public/sitemap.xml` (or replace its body with a single `<urlset>` containing only the homepage so Google sees an empty diff). Then in GSC → Sitemaps, the user removes the old `sitemap.xml` entry. Only `sitemap-index.xml` should remain.
+- This stops the 205-URL phantom resubmission. Within ~2 weeks, Google will reconcile to the 113-URL truth and the "Not indexed" count stabilises instead of growing daily.
 
-```sql
-DROP POLICY IF EXISTS "Admins can manage all roles" ON public.user_roles;
+### Step 2 — Re-include 25-30 high-value URLs that we over-pruned
+The lean cleanup was too aggressive for a site with low domain authority. Add back to `sitemap-pages.xml` (and remove their `noindex` if present):
+- `/blog` (boilerplate but still a useful crawl entry)
+- `/travel-guide`, `/hotel-comparison`, `/sri-city` — these have real content and were earning impressions
+- 6 Chennai locality pages currently missing/thin (Kilpauk, Besant Nagar, Mylapore listed in the audit as "needs depth") — add 700-word content per `mem://seo/content-uniqueness-standard`, then re-include in sitemap
+- `/cab-booking-chennai`, `/luxury-car-rental`, `/wedding-car-hire-chennai`, `/tempo-traveller-chennai`, `/night-taxi-chennai`, `/corporate-cab-chennai` — verify all are present in `sitemap-pages.xml`
 
-CREATE POLICY "Admins can select all roles"
-  ON public.user_roles FOR SELECT TO authenticated
-  USING (has_role(auth.uid(), 'admin'::app_role));
+### Step 3 — Server-render critical SEO content (kills cause #3)
+Inject **static fallback HTML** into `index.html` for every indexable route at build time:
+- For each URL in the 3 sitemaps, generate a snippet containing the H1, meta title, meta description, primary 700+ word block, and JSON-LD (LocalBusiness + Breadcrumb + FAQ)
+- Use a small Vite plugin or post-build script that reads route data (`allRoutes.ts`, `chennaiLocalities.ts`, `routeContent.ts`) and writes per-URL static `.html` files into `dist/` (one per route), each containing the fallback markup. `.htaccess` already serves them before SPA fallback (rule 6).
+- This guarantees Googlebot sees full HTML on first byte → indexing decisions are no longer dependent on JS rendering credit.
 
-CREATE POLICY "Admins can insert roles"
-  ON public.user_roles FOR INSERT TO authenticated
-  WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
+This aligns with `mem://seo/spa-indexing-strategy` which already mandates pre-rendered content.
 
-CREATE POLICY "Admins can update roles"
-  ON public.user_roles FOR UPDATE TO authenticated
-  USING (has_role(auth.uid(), 'admin'::app_role))
-  WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
+### Step 4 — Stabilise sitemap signals
+- Stop bumping `<lastmod>` daily on URLs that didn't change (called out as pending in `indexing-audit.md`). Google reads constant lastmod churn as low-quality. Only update lastmod when route content, pricing, or schema actually changes.
+- Set `<changefreq>monthly</changefreq>` on locality + TN district pages (currently `weekly` everywhere — looks templated).
 
-CREATE POLICY "Admins can delete roles"
-  ON public.user_roles FOR DELETE TO authenticated
-  USING (has_role(auth.uid(), 'admin'::app_role));
-```
+### Step 5 — Submit and monitor
+After deploy:
+- Resubmit `sitemap-index.xml` in GSC → Sitemaps
+- Use Lovable Cloud edge function `submit-indexnow` to ping Bing for the 113 canonical URLs
+- Use `submit-google-indexing` for the 30 most important pages (homepage, top 10 routes, top 10 localities, services hub)
+- Daily for 7 days: check GSC "Pages → Why pages aren't indexed" → click each reason and confirm it's the *expected* reason (`noindex`, `Excluded by sitemap`, `Duplicate without canonical`) and not new errors
 
-The existing "Users can view their own roles" policy stays.
+### Expected recovery curve
+| Day | Indexed | Not indexed |
+|-----|---------|-------------|
+| Today | 29 | 191 |
+| +7d | 35-45 | falling, ~150 |
+| +21d | 80-100 | ~110-120 |
+| +45d | 110-130 (ceiling = sitemap size + a few discovered) | stable |
 
----
-
-## Findings 3 & 4 (WARN): SECURITY DEFINER functions executable by anon/authenticated
-
-Several SECURITY DEFINER functions are exposed to the PostgREST API. Lock down EXECUTE grants — only keep what the app actually calls from the client.
-
-**Functions client/anon needs to call** (keep EXECUTE):
-- `has_role(uuid, app_role)` — used by RLS policies; authenticated only
-- `get_visitor_count()`, `get_daily_visitor_count()`, `increment_visitor_count()`, `increment_daily_visitor_count()` — called by `useVisitorCounter`
-
-**Functions only triggers/internal use** (revoke EXECUTE from anon + authenticated):
-- `update_updated_at()`, `update_updated_at_column()`
-- `sanitize_booking_insert()`
-- `set_booking_reference()`
-- `generate_booking_reference()`
-- `handle_new_user()`
-- `calculate_word_count(text)`
-
-```sql
-REVOKE EXECUTE ON FUNCTION public.update_updated_at() FROM anon, authenticated;
-REVOKE EXECUTE ON FUNCTION public.update_updated_at_column() FROM anon, authenticated;
-REVOKE EXECUTE ON FUNCTION public.sanitize_booking_insert() FROM anon, authenticated;
-REVOKE EXECUTE ON FUNCTION public.set_booking_reference() FROM anon, authenticated;
-REVOKE EXECUTE ON FUNCTION public.generate_booking_reference() FROM anon, authenticated;
-REVOKE EXECUTE ON FUNCTION public.handle_new_user() FROM anon, authenticated;
-REVOKE EXECUTE ON FUNCTION public.calculate_word_count(text) FROM anon, authenticated;
-
--- Restrict has_role to authenticated only (not anon)
-REVOKE EXECUTE ON FUNCTION public.has_role(uuid, app_role) FROM anon;
-```
-
-Triggers and internal SQL still run these functions because they execute as SECURITY DEFINER (table owner), independent of caller EXECUTE grants.
+Indexed will only ever approach the sitemap size (113) plus naturally-discovered pages; full "207 indexed" is no longer the goal because we deliberately removed low-quality URLs.
 
 ---
 
-## Code impact
+## Technical changes (implementation list)
+1. `public/sitemap.xml` — delete or reduce to homepage-only stub
+2. `public/sitemap-pages.xml` — re-add `/blog`, `/travel-guide`, `/hotel-comparison`, `/sri-city`, plus verify all money pages present
+3. `src/pages/Blog.tsx`, `TravelGuide.tsx`, `HotelComparison.tsx`, `SriCity.tsx` — remove `noIndex` prop on `<SEOHead>` if currently set
+4. `src/pages/LocalityPage.tsx` + `chennaiLocalities.ts` — flesh out Kilpauk, Besant Nagar, Mylapore content to 700+ words each (per content-uniqueness memory)
+5. `vite.config.ts` — add Vite plugin (`vite-plugin-prerender` or custom) to pre-render the 113 sitemap URLs into `dist/<path>.html` at build time. Each pre-rendered file contains: `<title>`, meta description, H1, first 700 words of route/locality content, JSON-LD blocks. SPA fallback in `.htaccess` keeps interactive React behaviour for users.
+6. `public/sitemap-locations.xml` + `sitemap-routes.xml` — change `changefreq` from `weekly` to `monthly`; freeze `lastmod` (don't auto-bump)
+7. Trigger `submit-indexnow` and `submit-google-indexing` edge functions after deploy
 
-**No frontend code changes required.** The booking form (`BookingForm.tsx`, `QuickEnquiryForm.tsx`) already only submits customer fields — the new RLS WITH CHECK matches what they already send. The sanitization trigger silently nulls anything extra.
+No database / RLS changes needed.
 
-## Deliverables
-
-- 1 Supabase migration covering all DDL above
-- No `.tsx` / `.ts` edits needed
+## Out of scope
+- Adding genuinely new content (blog posts, new routes) — separate exercise
+- Backlink building — long-term roadmap item
+- Pagespeed work — already at target per memory
