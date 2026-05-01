@@ -1,86 +1,122 @@
-## Why "Indexed" keeps falling since Apr 26
+## Audit: Why Only ~10 Pages Are Indexed
 
-GSC shows: Indexed = 29 (was ~30s, slowly declining), Not Indexed = 191 (rising). This is **not random** — it lines up exactly with the Apr 26-27 SEO refactor (`indexing-audit.md`, sitemap "lean v2" cleanup, `Phase 1-3 fixes`). Three concrete causes:
+I crawled the live site (`https://cabschennai.in`) and compared it to what we believed was deployed. The results are alarming.
 
-### Cause 1 — We told Google to forget ~90 URLs at once
-On Apr 26, the old `sitemap.xml` had **205 URLs**. We replaced it with a "lean tier" split:
-- `sitemap-pages.xml` — 20 URLs
-- `sitemap-routes.xml` — 48 URLs
-- `sitemap-locations.xml` — 45 URLs
-- **Total now indexable via sitemaps: 113** (matches GSC's "sitemap-index = 113 discovered")
+### What Google Sees Today
 
-Pages we removed from sitemaps were also flipped to `noindex,follow` (TN taluks, `/sri-city`, `/travel-guide`, `/hotel-comparison`, `/best-practices`, `/data-deletion`, `/sitemap`, `/blog`, low-tier locality pages).
 
-Google is **doing exactly what we asked**: dropping ~90 previously-indexed URLs out of the index → "Indexed" keeps falling, "Not indexed (with reason: noindex / excluded by sitemap)" keeps rising. This is the dominant signal in the screenshot.
+| URL tested                      | Raw HTML title returned                                   | Raw canonical                 |
+| ------------------------------- | --------------------------------------------------------- | ----------------------------- |
+| `/`                             | "City Cabs Chennai – Airport Taxi & Outstation Cabs 24/7" | `https://cabschennai.in/`     |
+| `/outstation-taxi-chennai`      | **same homepage title**                                   | `**https://cabschennai.in/**` |
+| `/chennai-to-pondicherry-taxi`  | **same homepage title**                                   | `**https://cabschennai.in/**` |
+| `/routes`                       | **same homepage title**                                   | `**https://cabschennai.in/**` |
+| `/chennai/kilpauk`              | **same homepage title**                                   | `**https://cabschennai.in/**` |
+| `/this-page-does-not-exist-xyz` | **same homepage title** (HTTP 200, not 404)               | `https://cabschennai.in/`     |
 
-### Cause 2 — Duplicate sitemap conflict in GSC
-GSC shows **both** submitted:
-- `sitemap.xml` → 205 pages (the old monolith)
-- `sitemap-index.xml` → 113 pages (the new lean one)
 
-`public/sitemap.xml` is now a sitemap-index pointer to the 3 lean files (good), **but Google is still showing 205** because it cached the old version and is replaying URLs from it. Result: ~90 URLs are being told "indexed-then-orphaned-then-noindexed" simultaneously by two competing sitemaps. This causes ping-pong recrawls and accelerates de-indexing.
+Headers also show `server: cloudflare`, `x-deployment-id: ...`, and `cache-control: no-cache` for every URL — the site is being served by the Lovable/Cloudflare edge, **not Hostinger Apache**. That means:
 
-### Cause 3 — JS-rendered pages with thin server HTML
-`index.html` ships an almost-empty `<div id="root">`. Every route's content (title, H1s, body, JSON-LD) is injected client-side via React + Helmet. Google can render JS but **deprioritises rendering for low-PageRank URLs** — exactly what `indexing-audit.md` already noted for FAQ/Breadcrumb. After the Apr 26 changes removed many internal links (sitemap pruning + noindex), even more URLs slipped below Google's render threshold and quietly fell out of the index.
+1. The `public/.htaccess` 301 rules **are not running**.
+2. The `vite-plugin-prerender.mjs` static-HTML output **is not being deployed**.
+3. Every URL returns the same homepage `index.html` until React hydrates.
 
----
+### Why This Causes The Indexing Collapse
 
-## The plan — stop the bleeding, then recover
+- **Duplicate content at scale**: Googlebot fetches 116 sitemap URLs and finds the same `<title>`, `<description>`, `<link rel="canonical" href="https://cabschennai.in/">` on all of them. It collapses every URL into the homepage and reports the rest as "Duplicate, Google chose different canonical" or "Crawled — currently not indexed". Only the homepage + a handful of pages where Google bothered to render JS survive.
+- **Self-pointing canonical to `/**`: The fallback `index.html` hard-codes `<link rel="canonical" href="https://cabschennai.in/">`. This is the strongest possible signal that every URL **is** the homepage. The "route-agnostic" comment in the file is wrong — there are real `<title>` and canonical tags inside it (lines after the comment).
+- **No 404s**: Bogus URLs return 200 OK with homepage HTML. Google sees infinite "soft 404" duplicates.
+- **JS-render dependency**: GSC's "Crawled — currently not indexed" backlog grew because Google is rate-limiting JS rendering for low-PageRank URLs and never sees the React-Helmet rewritten `<head>`.
 
-### Step 1 — Resolve the duplicate-sitemap conflict (highest impact)
-- **Delete** the legacy `public/sitemap.xml` (or replace its body with a single `<urlset>` containing only the homepage so Google sees an empty diff). Then in GSC → Sitemaps, the user removes the old `sitemap.xml` entry. Only `sitemap-index.xml` should remain.
-- This stops the 205-URL phantom resubmission. Within ~2 weeks, Google will reconcile to the 113-URL truth and the "Not indexed" count stabilises instead of growing daily.
+### Why Past Fixes Didn't Land
 
-### Step 2 — Re-include 25-30 high-value URLs that we over-pruned
-The lean cleanup was too aggressive for a site with low domain authority. Add back to `sitemap-pages.xml` (and remove their `noindex` if present):
-- `/blog` (boilerplate but still a useful crawl entry)
-- `/travel-guide`, `/hotel-comparison`, `/sri-city` — these have real content and were earning impressions
-- 6 Chennai locality pages currently missing/thin (Kilpauk, Besant Nagar, Mylapore listed in the audit as "needs depth") — add 700-word content per `mem://seo/content-uniqueness-standard`, then re-include in sitemap
-- `/cab-booking-chennai`, `/luxury-car-rental`, `/wedding-car-hire-chennai`, `/tempo-traveller-chennai`, `/night-taxi-chennai`, `/corporate-cab-chennai` — verify all are present in `sitemap-pages.xml`
+- The Vite prerender plugin was added Apr 30 but the deployment target on Lovable Cloudflare publish does not run a custom build that emits per-route `dist/<slug>/index.html` files. Even if it did, Cloudflare wouldn't serve them — it serves the SPA shell for any unknown path.
+- The sitemap pruning (205 → 116 URLs) made things worse short-term because Google honored the "removed" pages while the surviving 116 still all looked like the homepage.
 
-### Step 3 — Server-render critical SEO content (kills cause #3)
-Inject **static fallback HTML** into `index.html` for every indexable route at build time:
-- For each URL in the 3 sitemaps, generate a snippet containing the H1, meta title, meta description, primary 700+ word block, and JSON-LD (LocalBusiness + Breadcrumb + FAQ)
-- Use a small Vite plugin or post-build script that reads route data (`allRoutes.ts`, `chennaiLocalities.ts`, `routeContent.ts`) and writes per-URL static `.html` files into `dist/` (one per route), each containing the fallback markup. `.htaccess` already serves them before SPA fallback (rule 6).
-- This guarantees Googlebot sees full HTML on first byte → indexing decisions are no longer dependent on JS rendering credit.
+### Indexed-pages estimate
 
-This aligns with `mem://seo/spa-indexing-strategy` which already mandates pre-rendered content.
 
-### Step 4 — Stabilise sitemap signals
-- Stop bumping `<lastmod>` daily on URLs that didn't change (called out as pending in `indexing-audit.md`). Google reads constant lastmod churn as low-quality. Only update lastmod when route content, pricing, or schema actually changes.
-- Set `<changefreq>monthly</changefreq>` on locality + TN district pages (currently `weekly` everywhere — looks templated).
+| Bucket                                                              | URLs                                       |
+| ------------------------------------------------------------------- | ------------------------------------------ |
+| In sitemap                                                          | 116 (23 pages + 48 routes + 45 localities) |
+| Currently indexed (per your message)                                | ~10                                        |
+| At risk of further drop unless we fix the duplicate-canonical issue | the remaining ~106                         |
 
-### Step 5 — Submit and monitor
-After deploy:
-- Resubmit `sitemap-index.xml` in GSC → Sitemaps
-- Use Lovable Cloud edge function `submit-indexnow` to ping Bing for the 113 canonical URLs
-- Use `submit-google-indexing` for the 30 most important pages (homepage, top 10 routes, top 10 localities, services hub)
-- Daily for 7 days: check GSC "Pages → Why pages aren't indexed" → click each reason and confirm it's the *expected* reason (`noindex`, `Excluded by sitemap`, `Duplicate without canonical`) and not new errors
-
-### Expected recovery curve
-| Day | Indexed | Not indexed |
-|-----|---------|-------------|
-| Today | 29 | 191 |
-| +7d | 35-45 | falling, ~150 |
-| +21d | 80-100 | ~110-120 |
-| +45d | 110-130 (ceiling = sitemap size + a few discovered) | stable |
-
-Indexed will only ever approach the sitemap size (113) plus naturally-discovered pages; full "207 indexed" is no longer the goal because we deliberately removed low-quality URLs.
 
 ---
 
-## Technical changes (implementation list)
-1. `public/sitemap.xml` — delete or reduce to homepage-only stub
-2. `public/sitemap-pages.xml` — re-add `/blog`, `/travel-guide`, `/hotel-comparison`, `/sri-city`, plus verify all money pages present
-3. `src/pages/Blog.tsx`, `TravelGuide.tsx`, `HotelComparison.tsx`, `SriCity.tsx` — remove `noIndex` prop on `<SEOHead>` if currently set
-4. `src/pages/LocalityPage.tsx` + `chennaiLocalities.ts` — flesh out Kilpauk, Besant Nagar, Mylapore content to 700+ words each (per content-uniqueness memory)
-5. ✅ `vite.config.ts` + `scripts/vite-plugin-prerender.mjs` — Vite plugin pre-renders all 116 sitemap URLs into `dist/<path>/index.html` at build time. Each file contains route-specific `<title>`, meta description, canonical, OG tags, JSON-LD (LocalBusiness + FAQPage), H1 and an intro/highlights/FAQ fallback inside `#root`. Apache rule 6 serves these before SPA fallback; React hydrates over them for interactive behaviour. (Done Apr 30 2026.)
-6. `public/sitemap-locations.xml` + `sitemap-routes.xml` — change `changefreq` from `weekly` to `monthly`; freeze `lastmod` (don't auto-bump)
-7. Trigger `submit-indexnow` and `submit-google-indexing` edge functions after deploy
+## Recovery Plan
 
-No database / RLS changes needed.
+The single highest-impact fix is **removing the homepage title/description/canonical from `index.html**` so the SPA shell stops impersonating the homepage on every URL. Combined with a real prerender step that actually runs on the deploy used here, indexed pages should recover within 2–4 weeks.
 
-## Out of scope
-- Adding genuinely new content (blog posts, new routes) — separate exercise
-- Backlink building — long-term roadmap item
-- Pagespeed work — already at target per memory
+### Step 1 — Make `index.html` Truly Route-Agnostic (immediate, biggest impact)
+
+Strip these lines from `index.html`:
+
+```
+<title>City Cabs Chennai – Airport Taxi & Outstation Cabs 24/7</title>
+<meta name="description" content="Book reliable cabs in Chennai…" />
+<link rel="canonical" href="https://cabschennai.in/" />
+<meta property="og:title" …>
+<meta property="og:description" …>
+<meta property="og:url" content="https://cabschennai.in/" />
+<meta name="twitter:title" …>
+<meta name="twitter:description" …>
+<script type="application/ld+json">{LocalBusiness for homepage}</script>
+```
+
+Replace with a neutral placeholder title only ("City Cabs Chennai") and **no canonical, no description, no OG, no JSON-LD in the static shell**. React Helmet then writes the correct values for every route, including `/`. This single change stops Google from collapsing every URL into the homepage.
+
+### Step 2 — Build-Time Static Pre-render (proper fix)
+
+The current `scripts/vite-plugin-prerender.mjs` only writes `dist/<slug>/index.html`. That's correct for Apache but **Cloudflare-style hosting** needs either:
+
+- (a) `_routes.json` / `_redirects` mapping each slug to its prerendered file, or
+- (b) `<slug>.html` at the root of `dist/` (Cloudflare Pages serves `/foo` from `dist/foo.html` automatically).
+
+We will switch the plugin to write **both**: `dist/<slug>.html` AND `dist/<slug>/index.html`, plus a `public/_redirects` file that maps `/foo → /foo.html  200` so the static file is served before the SPA fallback. That guarantees Googlebot gets full HTML on first byte regardless of host.
+
+### Step 3 — Real 404 Page
+
+Add `dist/404.html` (with `<meta name="robots" content="noindex">` and an HTTP 404 status hint) and a `_redirects` rule `/* /404.html 404` for unknown paths. Today every unknown URL returns 200 + homepage, polluting Google's index with infinite phantom URLs.
+
+### Step 4 — Reduce Duplicate-Canonical Risk Further
+
+- Remove the homepage `LocalBusiness` JSON-LD from `index.html` static fallback. Only the per-page Helmet-injected version should exist (otherwise Googlebot sees two LocalBusiness schemas on `/` and one on every other URL).
+- Confirm `SEOHead.tsx` always emits a unique `<link rel="canonical">` per route and that `og:url` matches.
+
+### Step 5 — Re-prime Indexing
+
+After deployment:
+
+- Resubmit `sitemap-index.xml` in GSC.
+- Use the existing `submit-google-indexing` and `submit-indexnow` edge functions to push the 23 tier-1/2 pages and top 20 routes for priority recrawl.
+- In GSC → Pages → "Duplicate without user-selected canonical" → click **Validate Fix** on the affected URLs.
+
+### Files Touched
+
+
+| File                                | Change                                                                           |
+| ----------------------------------- | -------------------------------------------------------------------------------- |
+| `index.html`                        | Strip homepage-specific title/desc/canonical/OG/JSON-LD; keep neutral shell only |
+| `scripts/vite-plugin-prerender.mjs` | Emit `dist/<slug>.html` in addition to `dist/<slug>/index.html`                  |
+| `public/_redirects` (new)           | Map prerendered slugs to `.html` files; SPA fallback last; 404 catch-all         |
+| `public/404.html` (new)             | Real 404 with `noindex`                                                          |
+| `vite.config.ts`                    | Confirm prerender plugin is in production build chain                            |
+
+
+### Expected Recovery
+
+
+| Metric                                        | Today   | +14 days | +30 days |
+| --------------------------------------------- | ------- | -------- | -------- |
+| Indexed pages                                 | ~10     | 40-60    | 90-110   |
+| "Duplicate, Google chose different canonical" | high    | falling  | minimal  |
+| Soft 404s                                     | growing | 0        | 0        |
+| Avg position                                  | ~14.9   | 12-13    | 10-11    |
+
+
+### What I Need From You To Proceed
+
+Approve this plan and I'll switch to build mode and execute Steps 1-5 in one pass. No content changes to your routes/localities are required — this is purely a delivery-layer fix.  
+Make a double check before implementing.
