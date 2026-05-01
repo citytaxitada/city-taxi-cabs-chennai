@@ -194,14 +194,32 @@ export function prerenderPlugin() {
 
         if (!meta) { skipped++; continue; }
         const html = renderHtml(template, url, meta);
-        const outPath = pathname === '/'
-          ? templatePath
-          : path.join(distDir, pathname.replace(/^\//, ''), 'index.html');
+
+        // CRITICAL: Never overwrite dist/index.html with the homepage's full meta.
+        // On Lovable / Cloudflare hosting, dist/index.html is served as the SPA
+        // fallback for EVERY unknown route. If it contains the homepage title +
+        // canonical "https://cabschennai.in/", Googlebot sees identical raw HTML
+        // on /outstation-taxi-chennai, /chennai-to-pondicherry-taxi, etc., and
+        // collapses every URL into the homepage ("Duplicate, Google chose
+        // different canonical"). The root index.html MUST stay route-agnostic.
+        //
+        // Per-route static files (dist/<slug>/index.html) are still emitted
+        // for Apache/Hostinger-style hosts that serve them before the SPA fallback.
+        if (pathname === '/') {
+          // Write homepage to a side file so the LocalBusiness/FAQ schema and
+          // h1 are still available for explicit prerender consumers, but do NOT
+          // touch the SPA fallback shell.
+          fs.writeFileSync(path.join(distDir, 'home.prerendered.html'), html, 'utf8');
+          written++;
+          continue;
+        }
+
+        const outPath = path.join(distDir, pathname.replace(/^\//, ''), 'index.html');
         fs.mkdirSync(path.dirname(outPath), { recursive: true });
         fs.writeFileSync(outPath, html, 'utf8');
         written++;
       }
-      console.log(`[prerender] wrote ${written} static HTML files (skipped ${skipped} of ${urls.length})`);
+      console.log(`[prerender] wrote ${written} static HTML files (skipped ${skipped} of ${urls.length}). Root dist/index.html left neutral for SPA fallback.`);
     },
   };
 }
