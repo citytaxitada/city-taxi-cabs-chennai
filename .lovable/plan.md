@@ -1,122 +1,114 @@
-## Audit: Why Only ~10 Pages Are Indexed
+## Goal
 
-I crawled the live site (`https://cabschennai.in`) and compared it to what we believed was deployed. The results are alarming.
-
-### What Google Sees Today
-
-
-| URL tested                      | Raw HTML title returned                                   | Raw canonical                 |
-| ------------------------------- | --------------------------------------------------------- | ----------------------------- |
-| `/`                             | "City Cabs Chennai – Airport Taxi & Outstation Cabs 24/7" | `https://cabschennai.in/`     |
-| `/outstation-taxi-chennai`      | **same homepage title**                                   | `**https://cabschennai.in/**` |
-| `/chennai-to-pondicherry-taxi`  | **same homepage title**                                   | `**https://cabschennai.in/**` |
-| `/routes`                       | **same homepage title**                                   | `**https://cabschennai.in/**` |
-| `/chennai/kilpauk`              | **same homepage title**                                   | `**https://cabschennai.in/**` |
-| `/this-page-does-not-exist-xyz` | **same homepage title** (HTTP 200, not 404)               | `https://cabschennai.in/`     |
-
-
-Headers also show `server: cloudflare`, `x-deployment-id: ...`, and `cache-control: no-cache` for every URL — the site is being served by the Lovable/Cloudflare edge, **not Hostinger Apache**. That means:
-
-1. The `public/.htaccess` 301 rules **are not running**.
-2. The `vite-plugin-prerender.mjs` static-HTML output **is not being deployed**.
-3. Every URL returns the same homepage `index.html` until React hydrates.
-
-### Why This Causes The Indexing Collapse
-
-- **Duplicate content at scale**: Googlebot fetches 116 sitemap URLs and finds the same `<title>`, `<description>`, `<link rel="canonical" href="https://cabschennai.in/">` on all of them. It collapses every URL into the homepage and reports the rest as "Duplicate, Google chose different canonical" or "Crawled — currently not indexed". Only the homepage + a handful of pages where Google bothered to render JS survive.
-- **Self-pointing canonical to `/**`: The fallback `index.html` hard-codes `<link rel="canonical" href="https://cabschennai.in/">`. This is the strongest possible signal that every URL **is** the homepage. The "route-agnostic" comment in the file is wrong — there are real `<title>` and canonical tags inside it (lines after the comment).
-- **No 404s**: Bogus URLs return 200 OK with homepage HTML. Google sees infinite "soft 404" duplicates.
-- **JS-render dependency**: GSC's "Crawled — currently not indexed" backlog grew because Google is rate-limiting JS rendering for low-PageRank URLs and never sees the React-Helmet rewritten `<head>`.
-
-### Why Past Fixes Didn't Land
-
-- The Vite prerender plugin was added Apr 30 but the deployment target on Lovable Cloudflare publish does not run a custom build that emits per-route `dist/<slug>/index.html` files. Even if it did, Cloudflare wouldn't serve them — it serves the SPA shell for any unknown path.
-- The sitemap pruning (205 → 116 URLs) made things worse short-term because Google honored the "removed" pages while the surviving 116 still all looked like the homepage.
-
-### Indexed-pages estimate
-
-
-| Bucket                                                              | URLs                                       |
-| ------------------------------------------------------------------- | ------------------------------------------ |
-| In sitemap                                                          | 116 (23 pages + 48 routes + 45 localities) |
-| Currently indexed (per your message)                                | ~10                                        |
-| At risk of further drop unless we fix the duplicate-canonical issue | the remaining ~106                         |
-
+Three independent SEO verification tools to detect and prevent the duplicate-canonical regression that just collapsed 116 URLs into the homepage.
 
 ---
 
-## Recovery Plan
+## 1. Crawl audit script — `scripts/audit-seo-uniqueness.mjs`
 
-The single highest-impact fix is **removing the homepage title/description/canonical from `index.html**` so the SPA shell stops impersonating the homepage on every URL. Combined with a real prerender step that actually runs on the deploy used here, indexed pages should recover within 2–4 weeks.
+A Node script that fetches the **raw HTML** (no JS execution) of every URL in the three sitemaps and verifies uniqueness of SEO-critical tags.
 
-### Step 1 — Make `index.html` Truly Route-Agnostic (immediate, biggest impact)
+For each URL it extracts from raw HTML:
+- `<title>`
+- `<link rel="canonical" href="...">`
+- `<meta name="description" content="...">`
+- `<meta property="og:title">`, `og:url`
+- `<h1>` (first occurrence)
 
-Strip these lines from `index.html`:
+Then checks:
+- **Canonical matches the URL fetched** (catches the "all canonicals point to `/`" bug).
+- **Title, description, canonical are unique** across the crawl (flags duplicates with a count).
+- **HTTP 200** returned (flags 3xx/4xx/5xx).
+- **JSON-LD blocks present** when expected.
 
+Outputs:
+- Console summary table (PASS/FAIL counts, top duplicate groups).
+- `seo-audit-report.json` written to repo root with per-URL details.
+- Markdown report `seo-audit-report.md` with a failures-first section ready to paste into GSC notes.
+- Non-zero exit code on any failure (so it can later be wired into CI).
+
+CLI:
 ```
-<title>City Cabs Chennai – Airport Taxi & Outstation Cabs 24/7</title>
-<meta name="description" content="Book reliable cabs in Chennai…" />
-<link rel="canonical" href="https://cabschennai.in/" />
-<meta property="og:title" …>
-<meta property="og:description" …>
-<meta property="og:url" content="https://cabschennai.in/" />
-<meta name="twitter:title" …>
-<meta name="twitter:description" …>
-<script type="application/ld+json">{LocalBusiness for homepage}</script>
+node scripts/audit-seo-uniqueness.mjs               # crawls https://cabschennai.in
+node scripts/audit-seo-uniqueness.mjs --base=https://id-preview--...lovable.app
+node scripts/audit-seo-uniqueness.mjs --concurrency=8 --limit=20
 ```
 
-Replace with a neutral placeholder title only ("City Cabs Chennai") and **no canonical, no description, no OG, no JSON-LD in the static shell**. React Helmet then writes the correct values for every route, including `/`. This single change stops Google from collapsing every URL into the homepage.
+Uses native `fetch` with `User-Agent: Googlebot-compatible audit`, a small concurrency pool (default 5), and a 15s timeout per URL.
 
-### Step 2 — Build-Time Static Pre-render (proper fix)
+---
 
-The current `scripts/vite-plugin-prerender.mjs` only writes `dist/<slug>/index.html`. That's correct for Apache but **Cloudflare-style hosting** needs either:
+## 2. Sitemap resubmission automation — edge function `resubmit-sitemap`
 
-- (a) `_routes.json` / `_redirects` mapping each slug to its prerendered file, or
-- (b) `<slug>.html` at the root of `dist/` (Cloudflare Pages serves `/foo` from `dist/foo.html` automatically).
+New Supabase edge function `supabase/functions/resubmit-sitemap/index.ts` that:
 
-We will switch the plugin to write **both**: `dist/<slug>.html` AND `dist/<slug>/index.html`, plus a `public/_redirects` file that maps `/foo → /foo.html  200` so the static file is served before the SPA fallback. That guarantees Googlebot gets full HTML on first byte regardless of host.
+1. **Pings sitemap-index.xml** to Google and Bing:
+   - `GET https://www.google.com/ping?sitemap=https://cabschennai.in/sitemap-index.xml`
+   - `GET https://www.bing.com/ping?sitemap=https://cabschennai.in/sitemap-index.xml`
+2. **Submits sitemap via Search Console API** using the existing `GOOGLE_SERVICE_ACCOUNT_JSON` secret (scope `https://www.googleapis.com/auth/webmasters`):
+   - `PUT https://www.googleapis.com/webmasters/v3/sites/{siteUrl}/sitemaps/{feedpath}`
+3. **Captures index-coverage status** via Search Console URL Inspection API for a sample of URLs (homepage + 5 routes + 5 localities), recording per-URL:
+   - `coverageState`, `indexingState`, `userCanonical`, `googleCanonical`, `lastCrawlTime`, `pageFetchState`.
+   - Specifically flags any URL where `googleCanonical !== userCanonical` (the duplicate-canonical signal we are watching for).
+4. **Persists results** to a new table `sitemap_resubmission_log` (migration included):
+   - `id`, `submitted_at`, `sitemap_url`, `google_ping_status`, `bing_ping_status`, `gsc_api_status`, `inspected_urls jsonb`, `duplicate_canonical_count`, `notes`.
+   - RLS: only admins (via `has_role(auth.uid(),'admin')`) can read/insert; service role used by the function.
 
-### Step 3 — Real 404 Page
+Trigger surfaces:
+- **Manual button** in `src/pages/AdminSettings.tsx` → "Resubmit Sitemap & Check Indexing" calling `supabase.functions.invoke('resubmit-sitemap')`.
+- **Post-deploy hook** documented in README: a curl one-liner the user can run from their deploy pipeline.
+- **Optional pg_cron** weekly run (commented SQL in migration; user can enable later) — left disabled by default to avoid unexpected API quota usage.
 
-Add `dist/404.html` (with `<meta name="robots" content="noindex">` and an HTTP 404 status hint) and a `_redirects` rule `/* /404.html 404` for unknown paths. Today every unknown URL returns 200 + homepage, polluting Google's index with infinite phantom URLs.
+A small admin UI card shows the latest run, the duplicate-canonical count, and a table of the 11 inspected URLs with their GSC verdicts.
 
-### Step 4 — Reduce Duplicate-Canonical Risk Further
+---
 
-- Remove the homepage `LocalBusiness` JSON-LD from `index.html` static fallback. Only the per-page Helmet-injected version should exist (otherwise Googlebot sees two LocalBusiness schemas on `/` and one on every other URL).
-- Confirm `SEOHead.tsx` always emits a unique `<link rel="canonical">` per route and that `og:url` matches.
+## 3. Runtime canonical mismatch detector
 
-### Step 5 — Re-prime Indexing
+In production the prerendered HTML and Helmet's runtime-injected canonical must match. Add a tiny client-side check that runs once per route after Helmet hydrates.
 
-After deployment:
+New file `src/lib/canonicalGuard.ts` that:
+- On each route change (subscribed via a `useEffect` in `App.tsx`):
+  1. Reads the canonical that arrived in the initial HTML (captured once at boot from `document.querySelector('link[rel="canonical"]')` before React hydrates, stored on `window.__INITIAL_CANONICAL__`).
+  2. After a `requestIdleCallback`, reads the current canonical (Helmet-managed).
+  3. If they differ — or if the current canonical does not equal `window.location.origin + window.location.pathname` — logs a `console.error` with both values, AND POSTs a structured event to a new lightweight edge function `log-seo-mismatch` that inserts into `seo_canonical_mismatches` (url, expected, actual, user_agent, occurred_at).
+- Throttles per-session (one log per route per session) using `sessionStorage`.
+- Disabled on `localhost` and Lovable preview hosts.
 
-- Resubmit `sitemap-index.xml` in GSC.
-- Use the existing `submit-google-indexing` and `submit-indexnow` edge functions to push the 23 tier-1/2 pages and top 20 routes for priority recrawl.
-- In GSC → Pages → "Duplicate without user-selected canonical" → click **Validate Fix** on the affected URLs.
+Admin surface:
+- New section in `AdminSettings.tsx` → "Canonical Mismatches (last 7 days)" reading from `seo_canonical_mismatches` (RLS admin-only) so the user can spot regressions without leaving the app.
 
-### Files Touched
+---
 
+## Technical details
 
-| File                                | Change                                                                           |
-| ----------------------------------- | -------------------------------------------------------------------------------- |
-| `index.html`                        | Strip homepage-specific title/desc/canonical/OG/JSON-LD; keep neutral shell only |
-| `scripts/vite-plugin-prerender.mjs` | Emit `dist/<slug>.html` in addition to `dist/<slug>/index.html`                  |
-| `public/_redirects` (new)           | Map prerendered slugs to `.html` files; SPA fallback last; 404 catch-all         |
-| `public/404.html` (new)             | Real 404 with `noindex`                                                          |
-| `vite.config.ts`                    | Confirm prerender plugin is in production build chain                            |
+### Files created
+- `scripts/audit-seo-uniqueness.mjs`
+- `supabase/functions/resubmit-sitemap/index.ts`
+- `supabase/functions/log-seo-mismatch/index.ts`
+- `src/lib/canonicalGuard.ts`
+- `src/components/admin/SitemapResubmissionCard.tsx`
+- `src/components/admin/CanonicalMismatchCard.tsx`
+- Migration: tables `sitemap_resubmission_log`, `seo_canonical_mismatches` (admin-only RLS).
 
+### Files edited
+- `src/App.tsx` — wire `canonicalGuard` route subscriber.
+- `index.html` — small inline `<script>` at top of `<head>` to snapshot the prerendered canonical into `window.__INITIAL_CANONICAL__` before Helmet runs.
+- `src/pages/AdminSettings.tsx` — mount the two new admin cards.
+- `README.md` — short "Post-deploy SEO checks" section with the script and curl commands.
 
-### Expected Recovery
+### Secrets
+- Reuses existing `GOOGLE_SERVICE_ACCOUNT_JSON`. The Search Console API requires the service account email to be added as an Owner of `https://cabschennai.in` in Search Console — README will note this as a one-time manual step.
 
+### Out of scope
+- No changes to existing sitemap files, prerender plugin, or routes.
+- No automatic deployment trigger — user still clicks Publish; the resubmission function is invoked after.
 
-| Metric                                        | Today   | +14 days | +30 days |
-| --------------------------------------------- | ------- | -------- | -------- |
-| Indexed pages                                 | ~10     | 40-60    | 90-110   |
-| "Duplicate, Google chose different canonical" | high    | falling  | minimal  |
-| Soft 404s                                     | growing | 0        | 0        |
-| Avg position                                  | ~14.9   | 12-13    | 10-11    |
+---
 
+## After approval, expected verification flow
 
-### What I Need From You To Proceed
-
-Approve this plan and I'll switch to build mode and execute Steps 1-5 in one pass. No content changes to your routes/localities are required — this is purely a delivery-layer fix.  
-Make a double check before implementing.
+1. Publish.
+2. Run `node scripts/audit-seo-uniqueness.mjs` — expect 116/116 unique canonicals matching their URL.
+3. Click "Resubmit Sitemap" in Admin Settings — captures GSC verdicts; duplicate-canonical count should trend to 0 over 1–2 weeks.
+4. Browse the live site; the canonical guard silently logs to the new table if any route ever drifts.

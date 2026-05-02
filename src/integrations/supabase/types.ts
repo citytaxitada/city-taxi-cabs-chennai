@@ -502,6 +502,39 @@ export type Database = {
         }
         Relationships: []
       }
+      seo_canonical_mismatches: {
+        Row: {
+          actual_canonical: string | null
+          created_at: string
+          expected_canonical: string | null
+          id: string
+          initial_canonical: string | null
+          occurred_at: string
+          url: string
+          user_agent: string | null
+        }
+        Insert: {
+          actual_canonical?: string | null
+          created_at?: string
+          expected_canonical?: string | null
+          id?: string
+          initial_canonical?: string | null
+          occurred_at?: string
+          url: string
+          user_agent?: string | null
+        }
+        Update: {
+          actual_canonical?: string | null
+          created_at?: string
+          expected_canonical?: string | null
+          id?: string
+          initial_canonical?: string | null
+          occurred_at?: string
+          url?: string
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
       seo_fixes: {
         Row: {
           added_keywords: string[] | null
@@ -628,6 +661,45 @@ export type Database = {
           status?: string
           tool_name?: string
           urls_count?: number | null
+        }
+        Relationships: []
+      }
+      sitemap_resubmission_log: {
+        Row: {
+          bing_ping_status: number | null
+          created_at: string
+          duplicate_canonical_count: number
+          google_ping_status: number | null
+          gsc_api_status: string | null
+          id: string
+          inspected_urls: Json
+          notes: string | null
+          sitemap_url: string
+          submitted_at: string
+        }
+        Insert: {
+          bing_ping_status?: number | null
+          created_at?: string
+          duplicate_canonical_count?: number
+          google_ping_status?: number | null
+          gsc_api_status?: string | null
+          id?: string
+          inspected_urls?: Json
+          notes?: string | null
+          sitemap_url: string
+          submitted_at?: string
+        }
+        Update: {
+          bing_ping_status?: number | null
+          created_at?: string
+          duplicate_canonical_count?: number
+          google_ping_status?: number | null
+          gsc_api_status?: string | null
+          id?: string
+          inspected_urls?: Json
+          notes?: string | null
+          sitemap_url?: string
+          submitted_at?: string
         }
         Relationships: []
       }
