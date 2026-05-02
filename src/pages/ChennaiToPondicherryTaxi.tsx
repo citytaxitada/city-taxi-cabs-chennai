@@ -1057,6 +1057,8 @@ const ChennaiToPondicherryTaxi = () => {
 
           <RelatedRoutes currentTo="Pondicherry" currentDistanceKm={150} />
 
+          <ServiceAreaDistricts routeKey="pondicherry" destination="Pondicherry" />
+
           {/* FAQs */}
           <section className="py-12 bg-background">
             <div className="container mx-auto px-4">
