@@ -71,3 +71,26 @@ Yes, you can!
 To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
 
 Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+
+## Post-Deploy SEO Checks
+
+After publishing, run these to confirm the duplicate-canonical regression has not returned:
+
+```bash
+# 1. Crawl every URL in the sitemaps and verify unique title/canonical/description in raw HTML.
+node scripts/audit-seo-uniqueness.mjs
+# Audit a preview build instead:
+node scripts/audit-seo-uniqueness.mjs --base=https://id-preview--<id>.lovable.app
+
+# 2. Resubmit sitemap-index.xml + capture GSC indexing status.
+#    (Or click "Resubmit Now" in Admin Settings → System.)
+curl -X POST "https://ihgybpoknhzdaqcbaytl.supabase.co/functions/v1/resubmit-sitemap" \
+  -H "apikey: $SUPABASE_ANON_KEY" -H "Content-Type: application/json"
+```
+
+The `resubmit-sitemap` edge function requires `GOOGLE_SERVICE_ACCOUNT_JSON` to
+be set as a secret AND the service account's email must be added as an Owner
+of the `https://cabschennai.in/` Search Console property (one-time setup).
+
+Live visitors automatically report any canonical drift; review the
+**Canonical Mismatches (last 7 days)** card in Admin Settings.

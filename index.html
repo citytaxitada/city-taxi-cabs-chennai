@@ -70,6 +70,12 @@
     <!-- LLM/AI Crawler hints -->
     <link rel="author" href="https://cabschennai.in/about" />
     <meta name="rating" content="General" />
+
+    <!-- Snapshot the prerendered canonical BEFORE Helmet rewrites the head, so
+         src/lib/canonicalGuard.ts can detect drift between prerender and runtime. -->
+    <script>
+      (function(){try{var l=document.querySelector('link[rel="canonical"]');window.__INITIAL_CANONICAL__=l?l.href:null;}catch(e){window.__INITIAL_CANONICAL__=null;}})();
+    </script>
 </head>
 
   <body>

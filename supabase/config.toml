@@ -1,43 +1,7 @@
 project_id = "ihgybpoknhzdaqcbaytl"
 
-[functions.send-booking-notification]
+[functions.log-seo-mismatch]
 verify_jwt = false
 
-[functions.send-contact-email]
+[functions.resubmit-sitemap]
 verify_jwt = false
-
-[functions.track-visitor]
-verify_jwt = false
-
-[functions.whatsapp-webhook]
-verify_jwt = false
-
-[functions.send-whatsapp-message]
-verify_jwt = true
-
-[functions.chatbot]
-verify_jwt = false
-
-[functions.submit-indexnow]
-verify_jwt = false
-
-[functions.verify-recaptcha]
-verify_jwt = false
-
-[functions.generate-location-content]
-verify_jwt = true
-
-[functions.generate-sitemap]
-verify_jwt = false
-
-[functions.send-invoice]
-verify_jwt = true
-
-[functions.send-scheduled-report]
-verify_jwt = false
-
-[functions.send-booking-reminder]
-verify_jwt = false
-
-[functions.batch-generate-content]
-verify_jwt = true

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useLocation, useNavigationType } from "react-router-dom";
+import { checkCanonical } from "@/lib/canonicalGuard";
 
 // Store scroll positions for each route
 const scrollPositions = new Map<string, number>();
@@ -28,6 +29,9 @@ const ScrollToTop = () => {
       scrollPositions.set(prevPathRef.current, window.scrollY);
     }
     prevPathRef.current = pathname;
+
+    // SEO guard: verify Helmet canonical agrees with prerendered HTML.
+    checkCanonical();
 
     // If there's a hash, scroll to that element
     if (hash) {

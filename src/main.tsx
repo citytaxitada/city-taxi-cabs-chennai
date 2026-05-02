@@ -2,6 +2,10 @@ import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
 import { registerSW } from 'virtual:pwa-register';
+import { snapshotInitialCanonical } from "./lib/canonicalGuard";
+
+// Snapshot prerendered canonical immediately, before React/Helmet hydrate.
+snapshotInitialCanonical();
 
 // Register service worker for offline support and caching
 const updateSW = registerSW({
