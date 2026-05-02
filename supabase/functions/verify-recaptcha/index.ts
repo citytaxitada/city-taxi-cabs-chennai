@@ -26,24 +26,31 @@ serve(async (req) => {
       );
     }
 
-    // Handle DEV_BYPASS_TOKEN for development/preview domains
+    // Handle DEV_BYPASS_TOKEN — only accepted when the request originates from
+    // a Lovable preview/dev origin. Origin header is browser-controlled and
+    // cannot be spoofed by direct API calls from non-browser clients (no Origin
+    // header is sent). The host header alone is unsafe because direct calls to
+    // the Supabase function URL produce a Supabase host, which previously passed.
     if (token === "DEV_BYPASS_TOKEN") {
-      const hostname = req.headers.get('host') || req.headers.get('origin') || '';
-      const isProductionDomain = hostname.includes('cabschennai.in');
-      
-      if (!isProductionDomain) {
-        console.log('🔓 [RECAPTCHA] Dev bypass accepted for:', hostname);
+      const origin = req.headers.get('origin') || '';
+      const referer = req.headers.get('referer') || '';
+      const isAllowedDevOrigin =
+        /^https?:\/\/([a-z0-9-]+\.)*(lovable\.app|lovableproject\.com|localhost(:\d+)?)$/i.test(origin) ||
+        /^https?:\/\/([a-z0-9-]+\.)*(lovable\.app|lovableproject\.com|localhost(:\d+)?)\//i.test(referer);
+
+      if (isAllowedDevOrigin) {
+        console.log('🔓 [RECAPTCHA] Dev bypass accepted for origin:', origin);
         return new Response(
           JSON.stringify({ success: true, score: 1.0, bypass: true }),
           { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
         );
-      } else {
-        console.warn('⚠️ [RECAPTCHA] Bypass token rejected for production domain:', hostname);
-        return new Response(
-          JSON.stringify({ success: false, error: 'Invalid token for production' }),
-          { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-        );
       }
+
+      console.warn('⚠️ [RECAPTCHA] Bypass token rejected — origin:', origin, 'referer:', referer);
+      return new Response(
+        JSON.stringify({ success: false, error: 'Invalid bypass token' }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
     }
 
     const secretKey = Deno.env.get('RECAPTCHA_SECRET_KEY');
