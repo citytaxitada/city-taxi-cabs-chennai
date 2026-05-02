@@ -44,6 +44,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import RelatedRoutes from "@/components/routes/RelatedRoutes";
+import ServiceAreaDistricts from "@/components/routes/ServiceAreaDistricts";
 import TrustStrip from "@/components/routes/TrustStrip";
 import MobileStickyCTA from "@/components/routes/MobileStickyCTA";
 import QuickEnquiryForm from "@/components/routes/QuickEnquiryForm";
@@ -1055,6 +1056,8 @@ const ChennaiToPondicherryTaxi = () => {
           </section>
 
           <RelatedRoutes currentTo="Pondicherry" currentDistanceKm={150} />
+
+          <ServiceAreaDistricts routeKey="pondicherry" destination="Pondicherry" />
 
           {/* FAQs */}
           <section className="py-12 bg-background">

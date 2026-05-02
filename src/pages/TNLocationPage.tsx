@@ -711,7 +711,77 @@ const TNLocationPage = () => {
             </div>
           </section>
 
-          {/* Key Info Cards - Compact */}
+          {/* Commercial intent block — only on indexable district hubs to surface
+              pricing + service variants for Google's commercial signals. */}
+          {isIndexableTnDistrict(district) && !taluk && !city && (
+            <section className="py-6 bg-muted/20 border-b" aria-labelledby="commercial-intent-heading">
+              <div className="container-compact px-2 sm:px-4 max-w-4xl mx-auto">
+                <h2 id="commercial-intent-heading" className="text-base sm:text-lg font-bold mb-3">
+                  Chennai to {locationName} Cab Fares & Services
+                </h2>
+
+                {/* Pricing hint */}
+                <Card className="mb-3">
+                  <CardContent className="p-4">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
+                      <div>
+                        <p className="text-xs text-muted-foreground">Sedan</p>
+                        <p className="font-bold text-primary">from ₹14/km</p>
+                      </div>
+                      <div>
+                        <p className="text-xs text-muted-foreground">SUV</p>
+                        <p className="font-bold text-primary">from ₹18/km</p>
+                      </div>
+                      <div>
+                        <p className="text-xs text-muted-foreground">Tempo Traveller</p>
+                        <p className="font-bold text-primary">from ₹22/km</p>
+                      </div>
+                      <div className="flex items-center">
+                        <Link
+                          to={`/?service=outstation&drop=${encodeURIComponent(locationName)}#booking`}
+                          className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+                          aria-label={`Calculate Chennai to ${locationName} cab fare`}
+                        >
+                          Calculate fare <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                        </Link>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Service intent chips */}
+                <div className="flex flex-wrap gap-2">
+                  <Link
+                    to="/one-way-cab-chennai"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-background border text-xs font-medium hover:border-primary hover:text-primary transition-colors"
+                    aria-label={`One-way drop taxi from Chennai to ${locationName}`}
+                  >
+                    One-way drop to {locationName}
+                  </Link>
+                  <Link
+                    to="/round-trip-taxi-chennai"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-background border text-xs font-medium hover:border-primary hover:text-primary transition-colors"
+                    aria-label={`Round-trip taxi to ${locationName}`}
+                  >
+                    Round trip to {locationName}
+                  </Link>
+                  <Link
+                    to="/airport-transfers"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-background border text-xs font-medium hover:border-primary hover:text-primary transition-colors"
+                    aria-label={`Airport transfer from ${locationName}`}
+                  >
+                    Airport transfer · {locationName}
+                  </Link>
+                  <Link
+                    to="/tariff"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-background border text-xs font-medium hover:border-primary hover:text-primary transition-colors"
+                  >
+                    Full tariff
+                  </Link>
+                </div>
+              </div>
+            </section>
+          )}
           <section className="py-4 md:py-8 border-b">
             <div className="container-compact px-2 sm:px-4">
               <div className="grid grid-cols-3 gap-2 sm:gap-4 max-w-4xl mx-auto">

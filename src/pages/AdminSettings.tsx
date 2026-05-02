@@ -30,6 +30,7 @@ import URLAuditDashboard from '@/components/admin/URLAuditDashboard';
 import RedirectManager from '@/components/admin/RedirectManager';
 import SitemapResubmissionCard from '@/components/admin/SitemapResubmissionCard';
 import CanonicalMismatchCard from '@/components/admin/CanonicalMismatchCard';
+import TNIndexingHealthCard from '@/components/admin/TNIndexingHealthCard';
 import { useWebVitals, getMetricStatus } from '@/hooks/useWebVitals';
 import { pageSEO } from '@/config/seoConfig';
 import { allRoutes } from '@/data/allRoutes';
@@ -496,6 +497,9 @@ export default function AdminSettings() {
 
             {/* Runtime canonical mismatch reports */}
             <CanonicalMismatchCard key={`canon-${refreshKey}`} />
+
+            {/* TN district hub link-graph health (15 indexable hubs) */}
+            <TNIndexingHealthCard key={`tn-health-${refreshKey}`} />
 
             {/* Redirect Manager */}
             <RedirectManager key={`redirect-${refreshKey}`} />

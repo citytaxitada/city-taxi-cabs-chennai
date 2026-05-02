@@ -10,6 +10,7 @@ const PageStickyNav = lazy(() => import("@/components/PageStickyNav"));
 const Services = lazy(() => import("@/components/Services"));
 const ServiceCoverage = lazy(() => import("@/components/ServiceCoverage"));
 const PopularRoutes = lazy(() => import("@/components/PopularRoutes"));
+const TamilNaduDistrictHubs = lazy(() => import("@/components/TamilNaduDistrictHubs"));
 const AboutSection = lazy(() => import("@/components/AboutSection"));
 const FAQ = lazy(() => import("@/components/FAQ"));
 const Footer = lazy(() => import("@/components/Footer"));
@@ -345,6 +346,9 @@ const Index = () => {
           </Suspense>
           <Suspense fallback={<SectionLoader />}>
             <PopularRoutes />
+          </Suspense>
+          <Suspense fallback={<SectionLoader />}>
+            <TamilNaduDistrictHubs />
           </Suspense>
           <Suspense fallback={<SectionLoader />}>
             <FAQ />
