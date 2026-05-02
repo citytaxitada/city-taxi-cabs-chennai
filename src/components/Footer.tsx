@@ -23,7 +23,7 @@ const Footer = () => {
     path: "/chennai-to-pondicherry-taxi"
   }, {
     name: "Chennai to Tirupati",
-    path: "/chennai-to-tirupati-cab"
+    path: "/chennai-to-tirupati-taxi"
   }, {
     name: "Chennai to Bangalore",
     path: "/chennai-to-bangalore-taxi"

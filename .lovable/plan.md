@@ -1,114 +1,74 @@
-## Goal
+## Sitemap verification result
 
-Three independent SEO verification tools to detect and prevent the duplicate-canonical regression that just collapsed 116 URLs into the homepage.
+All 3 priority routes are already correctly listed in `public/sitemap-routes.xml`:
 
----
-
-## 1. Crawl audit script — `scripts/audit-seo-uniqueness.mjs`
-
-A Node script that fetches the **raw HTML** (no JS execution) of every URL in the three sitemaps and verifies uniqueness of SEO-critical tags.
-
-For each URL it extracts from raw HTML:
-- `<title>`
-- `<link rel="canonical" href="...">`
-- `<meta name="description" content="...">`
-- `<meta property="og:title">`, `og:url`
-- `<h1>` (first occurrence)
-
-Then checks:
-- **Canonical matches the URL fetched** (catches the "all canonicals point to `/`" bug).
-- **Title, description, canonical are unique** across the crawl (flags duplicates with a count).
-- **HTTP 200** returned (flags 3xx/4xx/5xx).
-- **JSON-LD blocks present** when expected.
-
-Outputs:
-- Console summary table (PASS/FAIL counts, top duplicate groups).
-- `seo-audit-report.json` written to repo root with per-URL details.
-- Markdown report `seo-audit-report.md` with a failures-first section ready to paste into GSC notes.
-- Non-zero exit code on any failure (so it can later be wired into CI).
-
-CLI:
-```
-node scripts/audit-seo-uniqueness.mjs               # crawls https://cabschennai.in
-node scripts/audit-seo-uniqueness.mjs --base=https://id-preview--...lovable.app
-node scripts/audit-seo-uniqueness.mjs --concurrency=8 --limit=20
+```text
+Line 11: https://cabschennai.in/chennai-to-pondicherry-taxi
+Line 17: https://cabschennai.in/chennai-to-tirupati-taxi
+Line 23: https://cabschennai.in/chennai-to-bangalore-taxi
 ```
 
-Uses native `fetch` with `User-Agent: Googlebot-compatible audit`, a small concurrency pool (default 5), and a 15s timeout per URL.
+No sitemap change needed.
 
----
+## The real problem with the current homepage Top Routes block
 
-## 2. Sitemap resubmission automation — edge function `resubmit-sitemap`
+`src/components/PopularRoutes.tsx` renders each route as a `<Card>` with an `onClick` that opens a React modal. There is **no `<a href>` to the destination page**, so Googlebot crawling the homepage sees zero internal links pointing to `/chennai-to-tirupati-taxi`, `/chennai-to-pondicherry-taxi`, or `/chennai-to-bangalore-taxi`. This is why Step 3 of the SEO plan (strengthen internal linking) matters — the cards look interactive but pass no link equity.
 
-New Supabase edge function `supabase/functions/resubmit-sitemap/index.ts` that:
+## Plan: rebuild the Top Routes block
 
-1. **Pings sitemap-index.xml** to Google and Bing:
-   - `GET https://www.google.com/ping?sitemap=https://cabschennai.in/sitemap-index.xml`
-   - `GET https://www.bing.com/ping?sitemap=https://cabschennai.in/sitemap-index.xml`
-2. **Submits sitemap via Search Console API** using the existing `GOOGLE_SERVICE_ACCOUNT_JSON` secret (scope `https://www.googleapis.com/auth/webmasters`):
-   - `PUT https://www.googleapis.com/webmasters/v3/sites/{siteUrl}/sitemaps/{feedpath}`
-3. **Captures index-coverage status** via Search Console URL Inspection API for a sample of URLs (homepage + 5 routes + 5 localities), recording per-URL:
-   - `coverageState`, `indexingState`, `userCanonical`, `googleCanonical`, `lastCrawlTime`, `pageFetchState`.
-   - Specifically flags any URL where `googleCanonical !== userCanonical` (the duplicate-canonical signal we are watching for).
-4. **Persists results** to a new table `sitemap_resubmission_log` (migration included):
-   - `id`, `submitted_at`, `sitemap_url`, `google_ping_status`, `bing_ping_status`, `gsc_api_status`, `inspected_urls jsonb`, `duplicate_canonical_count`, `notes`.
-   - RLS: only admins (via `has_role(auth.uid(),'admin')`) can read/insert; service role used by the function.
+### 1. Add a "Priority Routes" hero strip at the top of `PopularRoutes.tsx`
 
-Trigger surfaces:
-- **Manual button** in `src/pages/AdminSettings.tsx` → "Resubmit Sitemap & Check Indexing" calling `supabase.functions.invoke('resubmit-sitemap')`.
-- **Post-deploy hook** documented in README: a curl one-liner the user can run from their deploy pipeline.
-- **Optional pg_cron** weekly run (commented SQL in migration; user can enable later) — left disabled by default to avoid unexpected API quota usage.
+A 3-column card row above the existing 9-card grid, dedicated to the priority pages, each as a real `<Link to="/...">` anchor (crawlable by Google):
 
-A small admin UI card shows the latest run, the duplicate-canonical count, and a table of the 11 inspected URLs with their GSC verdicts.
+```text
++--------------------+--------------------+--------------------+
+| Chennai → Tirupati | Chennai → Pondi    | Chennai → Bangalore|
+| 135 km · 2.5 hr    | 150 km · 3 hr      | 350 km · 6 hr      |
+| From ₹3,500        | From ₹3,000        | From ₹6,500        |
+| [Book Now] →       | [Book Now] →       | [Book Now] →       |
++--------------------+--------------------+--------------------+
+```
 
----
+- Each card is wrapped in `<Link to="/chennai-to-tirupati-taxi">` (etc.) so Google sees direct anchor links with descriptive anchor text ("Chennai to Tirupati Taxi").
+- Visually distinguished with the brand primary border + subtle gradient to mark them as priority destinations.
+- Includes "Most Booked" / "Popular" / "Premium Route" badges for trust.
 
-## 3. Runtime canonical mismatch detector
+### 2. Convert the existing 9 popular-route cards from modal-only to dual-action
 
-In production the prerendered HTML and Helmet's runtime-injected canonical must match. Add a tiny client-side check that runs once per route after Helmet hydrates.
+Keep the modal preview (good UX) but **add a real `<Link>` overlay** so Google sees an anchor for every route. Pattern:
 
-New file `src/lib/canonicalGuard.ts` that:
-- On each route change (subscribed via a `useEffect` in `App.tsx`):
-  1. Reads the canonical that arrived in the initial HTML (captured once at boot from `document.querySelector('link[rel="canonical"]')` before React hydrates, stored on `window.__INITIAL_CANONICAL__`).
-  2. After a `requestIdleCallback`, reads the current canonical (Helmet-managed).
-  3. If they differ — or if the current canonical does not equal `window.location.origin + window.location.pathname` — logs a `console.error` with both values, AND POSTs a structured event to a new lightweight edge function `log-seo-mismatch` that inserts into `seo_canonical_mismatches` (url, expected, actual, user_agent, occurred_at).
-- Throttles per-session (one log per route per session) using `sessionStorage`.
-- Disabled on `localhost` and Lovable preview hosts.
+- Card body becomes `<Link to={routeDetail.slug}>` for SEO.
+- A small "Quick Preview" button inside still opens the modal for users who want details before navigating.
+- Anchor text is the destination name, not "View Details" — gives Google semantic context.
 
-Admin surface:
-- New section in `AdminSettings.tsx` → "Canonical Mismatches (last 7 days)" reading from `seo_canonical_mismatches` (RLS admin-only) so the user can spot regressions without leaving the app.
+### 3. Add a contextual text paragraph above the priority strip
 
----
+One concise paragraph (~60 words) that names the 3 priority routes inline as anchor links inside flowing prose. Example:
 
-## Technical details
+> "Our most-booked outstation services are [Chennai to Tirupati taxi](/chennai-to-tirupati-taxi), [Chennai to Pondicherry taxi](/chennai-to-pondicherry-taxi), and [Chennai to Bangalore taxi](/chennai-to-bangalore-taxi) — together accounting for over 60% of our daily bookings."
 
-### Files created
-- `scripts/audit-seo-uniqueness.mjs`
-- `supabase/functions/resubmit-sitemap/index.ts`
-- `supabase/functions/log-seo-mismatch/index.ts`
-- `src/lib/canonicalGuard.ts`
-- `src/components/admin/SitemapResubmissionCard.tsx`
-- `src/components/admin/CanonicalMismatchCard.tsx`
-- Migration: tables `sitemap_resubmission_log`, `seo_canonical_mismatches` (admin-only RLS).
+This gives Google a second contextual anchor to each priority page (anchors inside body text carry strong relevance signals).
 
-### Files edited
-- `src/App.tsx` — wire `canonicalGuard` route subscriber.
-- `index.html` — small inline `<script>` at top of `<head>` to snapshot the prerendered canonical into `window.__INITIAL_CANONICAL__` before Helmet runs.
-- `src/pages/AdminSettings.tsx` — mount the two new admin cards.
-- `README.md` — short "Post-deploy SEO checks" section with the script and curl commands.
+### 4. Footer top-routes block (small addition)
 
-### Secrets
-- Reuses existing `GOOGLE_SERVICE_ACCOUNT_JSON`. The Search Console API requires the service account email to be added as an Owner of `https://cabschennai.in` in Search Console — README will note this as a one-time manual step.
+Add a tiny "Top Outstation Routes" mini-list in the Footer (3 links) so every page on the site — not just the homepage — passes link equity to the priority routes.
 
-### Out of scope
-- No changes to existing sitemap files, prerender plugin, or routes.
-- No automatic deployment trigger — user still clicks Publish; the resubmission function is invoked after.
+## Files to change
 
----
+- `src/components/PopularRoutes.tsx` — add priority strip, contextual paragraph, convert cards to anchored links.
+- `src/components/Footer.tsx` — add 3-link "Top Routes" mini block.
+- `src/data/routeDetails.ts` — verify slugs for the 3 priority routes (read-only check; edit only if a slug is missing).
 
-## After approval, expected verification flow
+## What this delivers
 
-1. Publish.
-2. Run `node scripts/audit-seo-uniqueness.mjs` — expect 116/116 unique canonicals matching their URL.
-3. Click "Resubmit Sitemap" in Admin Settings — captures GSC verdicts; duplicate-canonical count should trend to 0 over 1–2 weeks.
-4. Browse the live site; the canonical guard silently logs to the new table if any route ever drifts.
+- 3 crawlable anchor links to each priority route from the homepage (priority strip + contextual paragraph + existing converted card = ~3 internal links per priority page from `/`).
+- 3 site-wide anchor links via the footer (every page links to the priority routes).
+- Modal UX preserved for users who want a quick preview without navigating.
+- No sitemap change needed (already correct).
+- No design system violations — uses existing tokens, no new colors.
+
+## Out of scope
+
+- Generating new copy for the priority route pages themselves (that's a separate content task).
+- Changing the modal contents or `RouteDetailModal` component.
+- Submitting URLs to Google Search Console (manual user action per the SEO plan Step 2).

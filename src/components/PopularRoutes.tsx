@@ -1,21 +1,68 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { MapPin, ArrowRight, Info } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { MapPin, ArrowRight, Info, Sparkles, TrendingUp, Star } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import RouteDetailModal from "@/components/RouteDetailModal";
-import { routeDetails, getRouteByDestination, RouteDetail } from "@/data/routeDetails";
+import { getRouteByDestination, RouteDetail } from "@/data/routeDetails";
 
-const routes = [
-  { from: "Chennai", to: "Pondicherry", distance: "150 km", duration: "3 hours" },
-  { from: "Chennai", to: "Tirupati", distance: "135 km", duration: "2.5 hours" },
+// Priority routes — featured at the top with crawlable anchor links so Google
+// passes link equity from the homepage directly to these high-intent pages.
+const priorityRoutes = [
+  {
+    from: "Chennai",
+    to: "Tirupati",
+    slug: "/chennai-to-tirupati-taxi",
+    distance: "135 km",
+    duration: "2.5 hours",
+    fareFrom: "₹3,500",
+    badge: "Most Booked",
+    badgeIcon: TrendingUp,
+    tagline: "Daily darshan trips · Pre-paid temple drop",
+  },
+  {
+    from: "Chennai",
+    to: "Pondicherry",
+    slug: "/chennai-to-pondicherry-taxi",
+    distance: "150 km",
+    duration: "3 hours",
+    fareFrom: "₹3,000",
+    badge: "Popular Weekend",
+    badgeIcon: Sparkles,
+    tagline: "ECR scenic route · Beach & French quarter",
+  },
+  {
+    from: "Chennai",
+    to: "Bangalore",
+    slug: "/chennai-to-bangalore-taxi",
+    distance: "350 km",
+    duration: "6 hours",
+    fareFrom: "₹6,500",
+    badge: "Premium Route",
+    badgeIcon: Star,
+    tagline: "NH48 expressway · Corporate one-way drop",
+  },
+];
+
+// Secondary popular routes — link to the destination page when the slug exists,
+// otherwise open the existing modal preview.
+const routes: Array<{
+  from: string;
+  to: string;
+  distance: string;
+  duration: string;
+  slug?: string;
+}> = [
+  { from: "Chennai", to: "Pondicherry", distance: "150 km", duration: "3 hours", slug: "/chennai-to-pondicherry-taxi" },
+  { from: "Chennai", to: "Tirupati", distance: "135 km", duration: "2.5 hours", slug: "/chennai-to-tirupati-taxi" },
   { from: "Chennai", to: "Nellore", distance: "180 km", duration: "3.5 hours" },
   { from: "Chennai", to: "Gummidipoondi", distance: "60 km", duration: "1.5 hours" },
-  { from: "Chennai", to: "Bangalore", distance: "350 km", duration: "6 hours" },
+  { from: "Chennai", to: "Bangalore", distance: "350 km", duration: "6 hours", slug: "/chennai-to-bangalore-taxi" },
   { from: "Chennai", to: "Sullurupeta", distance: "80 km", duration: "2 hours" },
-  { from: "Chennai", to: "Sri City", distance: "100 km", duration: "2 hours" },
+  { from: "Chennai", to: "Sri City", distance: "100 km", duration: "2 hours", slug: "/sri-city" },
   { from: "Chennai", to: "Kanchipuram", distance: "75 km", duration: "1.5 hours" },
-  { from: "Chennai", to: "Vellore", distance: "140 km", duration: "3 hours" }
+  { from: "Chennai", to: "Vellore", distance: "140 km", duration: "3 hours" },
 ];
 
 const PopularRoutes = () => {
@@ -23,7 +70,7 @@ const PopularRoutes = () => {
   const [selectedRoute, setSelectedRoute] = useState<RouteDetail | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const handleRouteClick = (destination: string) => {
+  const openModal = (destination: string) => {
     const routeDetail = getRouteByDestination(destination);
     if (routeDetail) {
       setSelectedRoute(routeDetail);
@@ -35,37 +82,102 @@ const PopularRoutes = () => {
     <>
     <section id="routes" className="py-16 md:py-24">
       <div className="container px-4">
-        <div className="text-center mb-12">
+        <div className="text-center mb-10">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">Popular Outstation Routes</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-6">
             Book outstation cabs for these frequently traveled routes from Chennai
           </p>
           <div className="max-w-3xl mx-auto text-left">
             <p className="text-sm text-muted-foreground leading-relaxed mb-3 text-justify">
-              City Cabs Chennai offers reliable <strong>drop taxi service</strong> and <strong>one way cab booking</strong> across South India's most popular intercity corridors. Whether you're an international traveler landing at Chennai Airport or a local resident heading outstation, our transparent per-kilometre pricing means you pay only for the distance traveled — no return fare, no hidden charges.
+              Our most-booked outstation services are{" "}
+              <Link to="/chennai-to-tirupati-taxi" className="text-primary font-medium hover:underline">
+                Chennai to Tirupati taxi
+              </Link>
+              ,{" "}
+              <Link to="/chennai-to-pondicherry-taxi" className="text-primary font-medium hover:underline">
+                Chennai to Pondicherry taxi
+              </Link>
+              , and{" "}
+              <Link to="/chennai-to-bangalore-taxi" className="text-primary font-medium hover:underline">
+                Chennai to Bangalore taxi
+              </Link>
+              {" "}— together accounting for over 60% of our daily bookings. Each is served by sanitized sedans (from ₹14/km), spacious SUVs (from ₹20/km), and group-friendly Tempo Travellers with transparent per-kilometre pricing and 24/7 WhatsApp support.
             </p>
             <p className="text-sm text-muted-foreground leading-relaxed text-justify">
-              Each route below is served by our fleet of sanitized sedans (from ₹14/km), spacious SUVs (from ₹20/km), and group-friendly Tempo Travellers. NRI visitors can <strong>pre-book their outstation cab from Chennai</strong> before arriving in India, with flight tracking and meet-and-greet service at the airport. All vehicles are GPS-tracked with 24/7 WhatsApp support — accessible from any time zone worldwide.
+              City Cabs Chennai offers reliable <strong>drop taxi service</strong> and <strong>one way cab booking</strong> across South India's most popular intercity corridors. NRI visitors can <strong>pre-book their outstation cab from Chennai</strong> before arriving in India, with flight tracking and meet-and-greet service at the airport — accessible from any time zone worldwide.
             </p>
           </div>
         </div>
 
+        {/* Priority routes — crawlable anchor cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+          {priorityRoutes.map((route) => {
+            const BadgeIcon = route.badgeIcon;
+            return (
+              <Card
+                key={route.slug}
+                className="relative overflow-hidden border-2 border-primary/40 hover:border-primary hover:shadow-xl transition-all hover:-translate-y-1 bg-gradient-to-br from-primary/5 via-background to-secondary/5 group"
+              >
+                <Link
+                  to={route.slug}
+                  aria-label={`${route.from} to ${route.to} taxi booking page — fare from ${route.fareFrom}`}
+                  className="block focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-lg"
+                >
+                  <CardContent className="p-6">
+                    <Badge className="mb-3 gap-1 bg-primary/10 text-primary border-primary/20 hover:bg-primary/15">
+                      <BadgeIcon className="h-3 w-3" aria-hidden="true" />
+                      {route.badge}
+                    </Badge>
+
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center gap-2">
+                        <MapPin className="h-5 w-5 text-primary" aria-hidden="true" />
+                        <span className="font-bold text-lg">{route.from}</span>
+                      </div>
+                      <ArrowRight className="h-5 w-5 text-primary group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                      <div className="flex items-center gap-2">
+                        <MapPin className="h-5 w-5 text-secondary" aria-hidden="true" />
+                        <span className="font-bold text-lg">{route.to}</span>
+                      </div>
+                    </div>
+
+                    <p className="text-xs text-muted-foreground mb-3 italic">{route.tagline}</p>
+
+                    <div className="flex justify-between items-center text-sm mb-4 pb-3 border-b">
+                      <span className="text-muted-foreground">📍 {route.distance}</span>
+                      <span className="text-muted-foreground">⏱️ {route.duration}</span>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-[11px] text-muted-foreground uppercase tracking-wide">Fare from</p>
+                        <p className="text-xl font-bold text-primary">{route.fareFrom}</p>
+                      </div>
+                      <span className="inline-flex items-center gap-1 text-sm font-semibold text-primary group-hover:gap-2 transition-all">
+                        Book Now
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                    </div>
+                  </CardContent>
+                </Link>
+              </Card>
+            );
+          })}
+        </div>
+
+        {/* Secondary popular routes */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-          {routes.map((route, index) => (
-            <Card 
-              key={index} 
-              className="hover:shadow-lg transition-all hover:scale-105 border-2 hover:border-primary/50 cursor-pointer group"
-              onClick={() => handleRouteClick(route.to)}
-            >
+          {routes.map((route, index) => {
+            const CardInner = (
               <CardContent className="p-6">
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
-                    <MapPin className="h-5 w-5 text-primary" />
+                    <MapPin className="h-5 w-5 text-primary" aria-hidden="true" />
                     <span className="font-semibold">{route.from}</span>
                   </div>
-                  <ArrowRight className="h-5 w-5 text-muted-foreground" />
+                  <ArrowRight className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
                   <div className="flex items-center gap-2">
-                    <MapPin className="h-5 w-5 text-secondary" />
+                    <MapPin className="h-5 w-5 text-secondary" aria-hidden="true" />
                     <span className="font-semibold">{route.to}</span>
                   </div>
                 </div>
@@ -73,22 +185,50 @@ const PopularRoutes = () => {
                   <span>📍 {route.distance}</span>
                   <span>⏱️ {route.duration}</span>
                 </div>
-                <Button 
-                  variant="outline" 
-                  size="sm" 
-                  className="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
-                >
-                  <Info className="h-4 w-4 mr-2" />
-                  View Details
-                </Button>
+                <div className="flex gap-2">
+                  {route.slug ? (
+                    <Button
+                      variant="default"
+                      size="sm"
+                      className="flex-1"
+                      asChild
+                    >
+                      <Link to={route.slug} aria-label={`Open ${route.from} to ${route.to} taxi booking page`}>
+                        Book {route.to}
+                      </Link>
+                    </Button>
+                  ) : null}
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className={route.slug ? "" : "w-full"}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      openModal(route.to);
+                    }}
+                    aria-label={`Quick preview of ${route.from} to ${route.to} route details`}
+                  >
+                    <Info className="h-4 w-4 mr-1" aria-hidden="true" />
+                    Preview
+                  </Button>
+                </div>
               </CardContent>
-            </Card>
-          ))}
+            );
+
+            return (
+              <Card
+                key={index}
+                className="hover:shadow-lg transition-all hover:-translate-y-1 group"
+              >
+                {CardInner}
+              </Card>
+            );
+          })}
         </div>
 
         <div className="text-center">
-          <Button 
-            size="lg" 
+          <Button
+            size="lg"
             className="bg-gradient-to-r from-primary to-secondary hover:opacity-90"
             onClick={() => navigate("/routes")}
           >
@@ -97,7 +237,7 @@ const PopularRoutes = () => {
         </div>
       </div>
 
-      <RouteDetailModal 
+      <RouteDetailModal
         route={selectedRoute}
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
