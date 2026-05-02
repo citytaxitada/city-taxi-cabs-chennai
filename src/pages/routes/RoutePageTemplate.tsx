@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/table";
 import { MapPin, Clock, Car, Phone, IndianRupee, Navigation, CheckCircle, Tag } from "lucide-react";
 import RelatedRoutes from "@/components/routes/RelatedRoutes";
+import ServiceAreaDistricts from "@/components/routes/ServiceAreaDistricts";
 import TrustStrip from "@/components/routes/TrustStrip";
 import MobileStickyCTA from "@/components/routes/MobileStickyCTA";
 import QuickEnquiryForm from "@/components/routes/QuickEnquiryForm";
@@ -447,6 +448,9 @@ const RoutePageTemplate = ({
             currentTo={to}
             currentDistanceKm={parseInt(distance.replace(/[^0-9]/g, ""), 10) || 0}
           />
+
+          {/* Reverse-link strip — TN district hubs this route serves */}
+          <ServiceAreaDistricts routeKey={to.toLowerCase()} destination={to} />
 
           {/* FAQs */}
           <section className="py-12 bg-muted/30">
