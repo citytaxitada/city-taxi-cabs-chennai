@@ -26,13 +26,12 @@ const results = INDEXABLE.map((slug) => {
   let files = [];
   try {
     const out = execSync(
-      `rg -l --type ts --type tsx --type js --type jsx '${pattern}' src/ 2>/dev/null || true`,
+      `rg -l -g '*.{ts,tsx,js,jsx}' '${pattern}' src/ 2>/dev/null || true`,
       { encoding: "utf8" }
     );
     files = out.trim().split("\n").filter(Boolean);
-    // Count actual references (not just files)
     const refOut = execSync(
-      `rg --type ts --type tsx '${pattern}' src/ -c 2>/dev/null || true`,
+      `rg -g '*.{ts,tsx,js,jsx}' '${pattern}' src/ -c 2>/dev/null || true`,
       { encoding: "utf8" }
     );
     count = refOut.trim().split("\n").filter(Boolean)
