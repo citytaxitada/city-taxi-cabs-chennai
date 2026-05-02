@@ -40,7 +40,7 @@ export default function SitemapResubmissionCard() {
       .order("submitted_at", { ascending: false })
       .limit(1)
       .maybeSingle();
-    setLatest((data as LogRow | null) ?? null);
+    setLatest((data as unknown as LogRow | null) ?? null);
     setLoading(false);
   };
 
