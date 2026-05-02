@@ -28,6 +28,8 @@ import ContentUniquenessScanner from '@/components/admin/ContentUniquenessScanne
 import SEODashboard from '@/components/admin/SEODashboard';
 import URLAuditDashboard from '@/components/admin/URLAuditDashboard';
 import RedirectManager from '@/components/admin/RedirectManager';
+import SitemapResubmissionCard from '@/components/admin/SitemapResubmissionCard';
+import CanonicalMismatchCard from '@/components/admin/CanonicalMismatchCard';
 import { useWebVitals, getMetricStatus } from '@/hooks/useWebVitals';
 import { pageSEO } from '@/config/seoConfig';
 import { allRoutes } from '@/data/allRoutes';
@@ -488,6 +490,12 @@ export default function AdminSettings() {
 
             {/* URL Audit Dashboard */}
             <URLAuditDashboard key={`url-${refreshKey}`} />
+
+            {/* Sitemap resubmission + indexing status capture */}
+            <SitemapResubmissionCard key={`resubmit-${refreshKey}`} />
+
+            {/* Runtime canonical mismatch reports */}
+            <CanonicalMismatchCard key={`canon-${refreshKey}`} />
 
             {/* Redirect Manager */}
             <RedirectManager key={`redirect-${refreshKey}`} />
