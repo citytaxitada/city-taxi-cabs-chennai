@@ -138,11 +138,18 @@ const Footer = () => {
             <Link to="/tamil-nadu/thiruvallur" className="text-muted-foreground hover:text-primary transition-colors py-1">Thiruvallur</Link>
             <Link to="/tamil-nadu/kanchipuram" className="text-muted-foreground hover:text-primary transition-colors py-1">Kanchipuram</Link>
             <Link to="/tamil-nadu/vellore" className="text-muted-foreground hover:text-primary transition-colors py-1">Vellore</Link>
+            <Link to="/tamil-nadu/krishnagiri" className="text-muted-foreground hover:text-primary transition-colors py-1">Krishnagiri</Link>
+            <Link to="/tamil-nadu/cuddalore" className="text-muted-foreground hover:text-primary transition-colors py-1">Cuddalore</Link>
             <Link to="/tamil-nadu/madurai" className="text-muted-foreground hover:text-primary transition-colors py-1">Madurai</Link>
             <Link to="/tamil-nadu/coimbatore" className="text-muted-foreground hover:text-primary transition-colors py-1">Coimbatore</Link>
-            <Link to="/tamil-nadu/tiruchirappalli" className="text-muted-foreground hover:text-primary transition-colors py-1">Tiruchirappalli</Link>
+            <Link to="/tamil-nadu/tiruchirappalli" className="text-muted-foreground hover:text-primary transition-colors py-1">Trichy</Link>
             <Link to="/tamil-nadu/salem" className="text-muted-foreground hover:text-primary transition-colors py-1">Salem</Link>
+            <Link to="/tamil-nadu/erode" className="text-muted-foreground hover:text-primary transition-colors py-1">Erode</Link>
+            <Link to="/tamil-nadu/tirupur" className="text-muted-foreground hover:text-primary transition-colors py-1">Tirupur</Link>
+            <Link to="/tamil-nadu/dindigul" className="text-muted-foreground hover:text-primary transition-colors py-1">Dindigul</Link>
             <Link to="/tamil-nadu/thanjavur" className="text-muted-foreground hover:text-primary transition-colors py-1">Thanjavur</Link>
+            <Link to="/tamil-nadu/tirunelveli" className="text-muted-foreground hover:text-primary transition-colors py-1">Tirunelveli</Link>
+            <Link to="/tamil-nadu/kanniyakumari" className="text-muted-foreground hover:text-primary transition-colors py-1">Kanyakumari</Link>
             <Link to="/tamil-nadu" className="text-primary hover:text-secondary font-medium transition-colors py-1">
               View All Districts →
             </Link>
