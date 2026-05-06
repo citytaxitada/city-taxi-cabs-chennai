@@ -3,8 +3,10 @@ import { Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { CheckCircle2, AlertTriangle, RefreshCw, MapPin } from "lucide-react";
+import { CheckCircle2, AlertTriangle, RefreshCw, MapPin, Send } from "lucide-react";
 import { TN_INDEXABLE_DISTRICTS } from "@/data/tnIndexableDistricts";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
 interface HubStatus {
   slug: string;
@@ -32,6 +34,7 @@ const PAGES_TO_SCAN = [
 
 const TNIndexingHealthCard = () => {
   const [loading, setLoading] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [scannedAt, setScannedAt] = useState<Date | null>(null);
   const [results, setResults] = useState<HubStatus[]>([]);
 
@@ -78,6 +81,25 @@ const TNIndexingHealthCard = () => {
   const weakCount = results.filter((r) => r.status === "weak").length;
   const okCount = results.filter((r) => r.status === "ok").length;
 
+  const submitWeakHubs = async () => {
+    const weak = results.filter((r) => r.status === "weak").map((r) => `/tamil-nadu/${r.slug}`);
+    if (!weak.length) return;
+    setSubmitting(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("submit-google-indexing", {
+        body: { urls: weak, type: "URL_UPDATED" },
+      });
+      if (error) throw error;
+      toast.success(
+        `Submitted ${data?.successCount ?? weak.length}/${weak.length} weak hubs to Google Indexing API`,
+      );
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Submission failed");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
     <Card>
       <CardHeader className="pb-3">
@@ -103,10 +125,22 @@ const TNIndexingHealthCard = () => {
               threshold: {MIN_INBOUND}+ inbound
             </span>
           </div>
-          <Button size="sm" variant="outline" onClick={runScan} disabled={loading}>
-            <RefreshCw className={`h-3.5 w-3.5 mr-1 ${loading ? "animate-spin" : ""}`} />
-            Re-scan
-          </Button>
+          <div className="flex gap-2">
+            <Button
+              size="sm"
+              variant="default"
+              onClick={submitWeakHubs}
+              disabled={submitting || weakCount === 0}
+              title="Submit weak hubs to Google Indexing API"
+            >
+              <Send className={`h-3.5 w-3.5 mr-1 ${submitting ? "animate-pulse" : ""}`} />
+              Submit weak ({weakCount})
+            </Button>
+            <Button size="sm" variant="outline" onClick={runScan} disabled={loading}>
+              <RefreshCw className={`h-3.5 w-3.5 mr-1 ${loading ? "animate-spin" : ""}`} />
+              Re-scan
+            </Button>
+          </div>
         </div>
 
         <p className="text-xs text-muted-foreground">
