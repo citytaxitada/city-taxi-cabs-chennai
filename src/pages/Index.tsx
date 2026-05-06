@@ -4,13 +4,17 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import SEOHead from "@/components/SEOHead";
 import { siteConfig, pageSEO } from "@/config/seoConfig";
+// Eagerly imported so the 15 TN district hub links exist in the homepage
+// HTML on first byte (Googlebot link-graph signal). Was lazy before; that
+// hid every hub from the in-admin link-graph scanner and Googlebot's first
+// pass alike. ~2KB gzip, no perf impact.
+import TamilNaduDistrictHubs from "@/components/TamilNaduDistrictHubs";
 
 // Lazy load below-fold + non-critical components for better Speed Index / TBT
 const PageStickyNav = lazy(() => import("@/components/PageStickyNav"));
 const Services = lazy(() => import("@/components/Services"));
 const ServiceCoverage = lazy(() => import("@/components/ServiceCoverage"));
 const PopularRoutes = lazy(() => import("@/components/PopularRoutes"));
-const TamilNaduDistrictHubs = lazy(() => import("@/components/TamilNaduDistrictHubs"));
 const AboutSection = lazy(() => import("@/components/AboutSection"));
 const FAQ = lazy(() => import("@/components/FAQ"));
 const Footer = lazy(() => import("@/components/Footer"));
@@ -347,9 +351,7 @@ const Index = () => {
           <Suspense fallback={<SectionLoader />}>
             <PopularRoutes />
           </Suspense>
-          <Suspense fallback={<SectionLoader />}>
-            <TamilNaduDistrictHubs />
-          </Suspense>
+          <TamilNaduDistrictHubs />
           <Suspense fallback={<SectionLoader />}>
             <FAQ />
           </Suspense>
