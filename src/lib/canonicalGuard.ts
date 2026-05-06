@@ -69,21 +69,33 @@ export function checkCanonical() {
   if (scheduled) return;
   scheduled = true;
 
-  const run = () => {
-    scheduled = false;
+  const run = (attemptsLeft = 6) => {
     try {
       const path = window.location.pathname;
       const sk = sessionKey(path);
-      if (sessionStorage.getItem(sk)) return; // already reported this route this session
+      if (sessionStorage.getItem(sk)) return;
+
+      // Skip noindex pages — they intentionally have no canonical, so a
+      // null reading is correct, not a mismatch (e.g. /tamil-nadu/karur).
+      const robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+      if (robots && /noindex/i.test(robots.content)) return;
 
       const initial = window.__INITIAL_CANONICAL__ ?? null;
       const actual = readActiveCanonical();
       const expected = expectedCanonical();
 
+      // Helmet may not have written the canonical yet — retry a few times
+      // before reporting a false positive.
+      if (!actual && attemptsLeft > 0) {
+        setTimeout(() => run(attemptsLeft - 1), 250);
+        return;
+      }
+
+      const norm = (s: string | null) => (s ?? "").replace(/\/$/, "");
       const mismatch =
         !actual ||
-        actual.replace(/\/$/, "") !== expected.replace(/\/$/, "") ||
-        (initial && initial.replace(/\/$/, "") !== expected.replace(/\/$/, ""));
+        norm(actual) !== norm(expected) ||
+        (initial && norm(initial) !== norm(expected));
 
       if (mismatch) {
         // eslint-disable-next-line no-console
@@ -98,6 +110,8 @@ export function checkCanonical() {
       }
     } catch {
       // swallow
+    } finally {
+      scheduled = false;
     }
   };
 
@@ -105,9 +119,9 @@ export function checkCanonical() {
   if ("requestIdleCallback" in window) {
     (window as unknown as {
       requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => number;
-    }).requestIdleCallback(run, { timeout: 2500 });
+    }).requestIdleCallback(() => run(), { timeout: 2500 });
   } else {
-    setTimeout(run, 1500);
+    setTimeout(() => run(), 1500);
   }
 }
 
