@@ -281,24 +281,17 @@ const TNLocationPage = () => {
     `cab near me ${locationName}`
   ].join(", ");
 
-  // Unique SEO meta per TN location. If admin hasn't set custom meta,
-  // fall back to a slug-hash rotation across 4 templates so we don't ship
-  // an identical title/description across 350+ locations.
-  const tnHash = (location.slug || locationName).split('').reduce((a, c) => a + c.charCodeAt(0), 0);
-  const tnTitleTemplates = [
-    `Chennai to ${locationName} | Outstation Taxi | City Cabs`,
-    `${locationName} Cab from Chennai | Sedan, SUV, Tempo`,
-    `Book ${locationName} Taxi from Chennai | 24/7 Drop`,
-    `${locationName} Drop Taxi | Verified Chennai Drivers`,
-  ];
-  const tnDescTemplates = [
-    `${locationName} transfers from ₹14/km. One-way drop, round trip, airport rides. Sedan, SUV, Maxi. 24/7 service. Call +91 8428297982.`,
-    `Book a Chennai to ${locationName} cab — verified drivers, GPS-tracked fleet, fares from ₹14/km. Sedan, SUV, Tempo. Instant booking 24/7.`,
-    `Reliable ${locationName} drop taxi from Chennai. Transparent pricing, GST invoice, doorstep pickup. 4.8★ from 10K+ outstation trips.`,
-    `Hire a ${locationName} cab from Chennai today. AC Sedan, SUV & Maxi. Toll/parking on actuals. Live tracking. Call 84282 97982 to book.`,
-  ];
-  const pageTitle = location.meta_title || tnTitleTemplates[tnHash % tnTitleTemplates.length].slice(0, 60);
-  const pageDescription = location.meta_description || tnDescTemplates[tnHash % tnDescTemplates.length].slice(0, 160);
+  // Per-slug UNIQUE title & description (Bing/GSC duplicate-meta fix).
+  // Admin-set meta wins; otherwise generate from district + taluk + city signals.
+  const districtTag = location.district ? ` (${location.district})` : '';
+  const taglineSeed = location.taluk || location.city_town || location.district || '';
+  const rawTnTitle = `Chennai to ${locationName}${districtTag} Taxi | City Cabs`;
+  const fallbackTnTitle = (rawTnTitle.length > 60
+    ? `Chennai to ${locationName} Taxi | City Cabs`
+    : rawTnTitle).slice(0, 60);
+  const fallbackTnDesc = `Book a Chennai to ${locationName}${taglineSeed && taglineSeed !== locationName ? ` (${taglineSeed})` : ''} drop taxi. Sedan, SUV & Tempo from ₹14/km. 24/7 dispatch, verified drivers, GST invoice. Call 84282 97982.`.slice(0, 160);
+  const pageTitle = location.meta_title || fallbackTnTitle;
+  const pageDescription = location.meta_description || fallbackTnDesc;
 
   const canonicalUrl = `https://cabschennai.in/tamil-nadu/${canonicalSlug || location.slug}`;
 

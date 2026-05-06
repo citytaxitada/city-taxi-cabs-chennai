@@ -80,6 +80,8 @@
   Header set X-Frame-Options "SAMEORIGIN"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
   Header set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" env=HTTPS
+  Header set Permissions-Policy "geolocation=(self), microphone=(self), camera=(), payment=(), usb=()"
+  Header set X-Permitted-Cross-Domain-Policies "none"
 </IfModule>
 
 # --- TN low-demand taluks → district (auto-generated) ---

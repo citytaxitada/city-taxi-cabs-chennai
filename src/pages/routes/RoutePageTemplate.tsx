@@ -67,32 +67,13 @@ const RoutePageTemplate = ({
 }: RoutePageProps) => {
   const navigate = useNavigate();
   const pageUrl = `https://cabschennai.in/${slug}`;
-  // CTR-optimized title + description rotation. 8 templates each, picked by
-  // slug hash so each route is unique but stable across builds. Prevents
-  // Bing/Google "duplicate titles & descriptions" warnings across 100+ pages.
-  const titleTemplates = [
-    `Chennai to ${to} Taxi from ₹${sedanFare} | Drop Cab`,
-    `Chennai ${to} Cab — ${distance} | Book Now`,
-    `Best ${to} Taxi from Chennai | Sedan ₹${sedanFare}+`,
-    `One Way ${to} Drop Taxi from Chennai | 24/7`,
-    `${to} Cab from Chennai | ${duration} Trip | ₹${sedanFare}+`,
-    `Hire Chennai to ${to} Taxi | Sedan, SUV, Tempo`,
-    `Chennai → ${to} Drop Taxi | Verified Drivers`,
-    `Affordable ${to} Cab from Chennai | Live Tracking`,
-  ];
-  const slugHash = slug.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
-  const pageTitle = titleTemplates[slugHash % titleTemplates.length].slice(0, 60);
-  const descriptionTemplates = [
-    `Book Chennai to ${to} drop taxi from ₹${sedanFare}. Covers ${distance} in ${duration}. Sedan, SUV, Tempo. 4.8★ from 10K+ riders. Call 84282 97982.`,
-    `Reliable ${to} cab from Chennai — ${distance}, ${duration}. Verified chauffeurs, GPS tracked, transparent fares from ₹${sedanFare}. Instant booking 24/7.`,
-    `One-way Chennai to ${to} taxi at ₹${sedanFare}. No return charge, GST invoice, doorstep pickup. ${duration} comfortable ride. Toll & parking extra.`,
-    `Hire a ${to} drop cab from Chennai today. ${distance} of expressway in ${duration}. Sedan ₹${sedanFare}, SUV ₹${suvFare}. Book online or by phone.`,
-    `Chennai to ${to} outstation taxi — clean Sedan, SUV, Tempo Traveller. Fares from ₹${sedanFare}. ${duration} trip. 4.8★ rated. Free cancellation till 6 hrs.`,
-    `Affordable ${to} drop taxi from Chennai starting ₹${sedanFare}. Verified driver, fuel & driver bata included. ${distance}, ${duration}. Pay after ride.`,
-    `Drop cab Chennai to ${to} from ₹${sedanFare}. ${distance} in ${duration}. AC Sedan/SUV/Maxi. 24/7 dispatch. Real-time tracking. Call 84282 97982.`,
-    `Get a Chennai to ${to} taxi quote in 30s. ${distance} • ${duration} • from ₹${sedanFare}. 10K+ trips rated 4.8★. Toll/parking on actuals. Book now.`,
-  ];
-  const pageDescription = descriptionTemplates[slugHash % descriptionTemplates.length].slice(0, 160);
+  // Per-slug UNIQUE title & description — formula guarantees no two routes
+  // produce identical strings (Bing/GSC "duplicate titles" warning fix).
+  const rawTitle = `Chennai to ${to} Taxi · ${distance} from ₹${sedanFare}`;
+  const pageTitle = (rawTitle.length > 60
+    ? `Chennai to ${to} Taxi from ₹${sedanFare}`
+    : rawTitle).slice(0, 60);
+  const pageDescription = `Chennai to ${to} drop taxi covers ${distance} in ${duration}. Sedan ₹${sedanFare}, SUV ₹${suvFare}, Tempo ₹${maxiCabFare}. 24/7 booking, verified drivers. Call 84282 97982.`.slice(0, 160);
   // 5 unique keywords per route - prevents cannibalization
   const pageKeywords = [
     `Chennai to ${to} cab`,
