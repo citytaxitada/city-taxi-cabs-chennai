@@ -1,5 +1,8 @@
 # City Cabs Chennai - robots.txt
 # Canonical host: https://cabschennai.in (non-www, HTTPS only)
+# Single sitemap source of truth = sitemap-index.xml (May 2026 cleanup).
+# Do NOT list child sitemaps separately — Google re-discovers them via the
+# index, and listing them twice was triggering duplicate crawl scheduling.
 
 User-agent: Googlebot
 Allow: /
@@ -35,6 +38,3 @@ Disallow: /auth
 Disallow: /reports
 
 Sitemap: https://cabschennai.in/sitemap-index.xml
-Sitemap: https://cabschennai.in/sitemap-pages.xml
-Sitemap: https://cabschennai.in/sitemap-routes.xml
-Sitemap: https://cabschennai.in/sitemap-locations.xml
