@@ -351,9 +351,7 @@ const Index = () => {
           <Suspense fallback={<SectionLoader />}>
             <PopularRoutes />
           </Suspense>
-          <Suspense fallback={<SectionLoader />}>
-            <TamilNaduDistrictHubs />
-          </Suspense>
+          <TamilNaduDistrictHubs />
           <Suspense fallback={<SectionLoader />}>
             <FAQ />
           </Suspense>
