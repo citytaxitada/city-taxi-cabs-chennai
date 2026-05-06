@@ -77,6 +77,28 @@ function buildJsonLd(meta) {
   return blocks.map(b => `<script type="application/ld+json">${JSON.stringify(b)}</script>`).join('\n');
 }
 
+// 15 indexable TN district hubs — injected as a <noscript> link block into
+// every prerendered page so Googlebot / Bingbot pick up the internal link
+// graph even when JS is disabled (or partially executed). This is what flips
+// "weak hub: 0 inbound" → healthy.
+const TN_HUB_LINKS = [
+  ['coimbatore', 'Coimbatore'], ['madurai', 'Madurai'], ['tiruchirappalli', 'Trichy'],
+  ['salem', 'Salem'], ['vellore', 'Vellore'], ['tirunelveli', 'Tirunelveli'],
+  ['erode', 'Erode'], ['tirupur', 'Tirupur'], ['thanjavur', 'Thanjavur'],
+  ['kanchipuram', 'Kanchipuram'], ['thiruvallur', 'Thiruvallur'], ['cuddalore', 'Cuddalore'],
+  ['dindigul', 'Dindigul'], ['kanniyakumari', 'Kanyakumari'], ['krishnagiri', 'Krishnagiri'],
+];
+const TOP_ROUTE_LINKS = [
+  ['pondicherry','Pondicherry'],['tirupati','Tirupati'],['bangalore','Bangalore'],
+  ['vellore','Vellore'],['madurai','Madurai'],['coimbatore','Coimbatore'],
+  ['ooty','Ooty'],['kodaikanal','Kodaikanal'],['nellore','Nellore'],['mahabalipuram','Mahabalipuram'],
+];
+const NOSCRIPT_HUB_BLOCK = `<noscript><nav aria-label="Tamil Nadu district cabs"><h2>Cab service across Tamil Nadu</h2><ul>${
+  TN_HUB_LINKS.map(([s, n]) => `<li><a href="/tamil-nadu/${s}">Cabs in ${n}</a></li>`).join('')
+}</ul></nav><nav aria-label="Popular Chennai routes"><h2>Popular routes from Chennai</h2><ul>${
+  TOP_ROUTE_LINKS.map(([s, n]) => `<li><a href="/chennai-to-${s}-taxi">Chennai to ${n} taxi</a></li>`).join('')
+}</ul></nav></noscript>`;
+
 function renderHtml(template, url, meta) {
   const headInject = `
     <title>${escHtml(meta.title)}</title>
@@ -104,6 +126,7 @@ function renderHtml(template, url, meta) {
         ${highlightsList ? `<ul style="color:#374151;line-height:1.8;padding-left:1.25rem;margin:0 0 1.5rem">${highlightsList}</ul>` : ''}
         <p style="color:#374151;margin:0 0 1.5rem">Call <a href="tel:+918428297982" style="color:#4285F4;font-weight:600">+91 84282 97982</a> or email <a href="mailto:booking@cabschennai.in" style="color:#4285F4">booking@cabschennai.in</a> to book.</p>
         ${faqsList ? `<section><h2 style="font-size:1.5rem;font-weight:700;color:#1e3a5f;margin:1.5rem 0 1rem">Frequently Asked Questions</h2>${faqsList}</section>` : ''}
+        ${NOSCRIPT_HUB_BLOCK}
       </div>`;
 
   let html = template;
