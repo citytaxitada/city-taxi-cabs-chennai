@@ -106,10 +106,22 @@ const TNIndexingHealthCard = () => {
               threshold: {MIN_INBOUND}+ inbound
             </span>
           </div>
-          <Button size="sm" variant="outline" onClick={runScan} disabled={loading}>
-            <RefreshCw className={`h-3.5 w-3.5 mr-1 ${loading ? "animate-spin" : ""}`} />
-            Re-scan
-          </Button>
+          <div className="flex gap-2">
+            <Button
+              size="sm"
+              variant="default"
+              onClick={submitWeakHubs}
+              disabled={submitting || weakCount === 0}
+              title="Submit weak hubs to Google Indexing API"
+            >
+              <Send className={`h-3.5 w-3.5 mr-1 ${submitting ? "animate-pulse" : ""}`} />
+              Submit weak ({weakCount})
+            </Button>
+            <Button size="sm" variant="outline" onClick={runScan} disabled={loading}>
+              <RefreshCw className={`h-3.5 w-3.5 mr-1 ${loading ? "animate-spin" : ""}`} />
+              Re-scan
+            </Button>
+          </div>
         </div>
 
         <p className="text-xs text-muted-foreground">
