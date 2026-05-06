@@ -34,6 +34,7 @@ const PAGES_TO_SCAN = [
 
 const TNIndexingHealthCard = () => {
   const [loading, setLoading] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [scannedAt, setScannedAt] = useState<Date | null>(null);
   const [results, setResults] = useState<HubStatus[]>([]);
 
