@@ -134,25 +134,13 @@ const LocalityPage = () => {
     navigate(`/?pickup=${encodeURIComponent(locality.name + ', Chennai')}#booking`);
   };
 
-  // Unique SEO per locality. Title + description rotate by slug hash to
-  // prevent Bing/Google "duplicate titles & descriptions" warnings across
-  // 30+ locality URLs that previously shared one template.
+  // Per-slug UNIQUE title & description (Bing/GSC duplicate-meta fix).
   const shortName = locality.name.includes('(') ? locality.name.split('(')[0].trim() : locality.name;
-  const localityHash = locality.slug.split('').reduce((a, c) => a + c.charCodeAt(0), 0);
-  const titleTemplates = [
-    `Cab in ${shortName} Chennai | City Cabs`,
-    `${shortName} Taxi Service | Airport & Outstation`,
-    `Book Cab from ${shortName}, Chennai | 24/7`,
-    `${shortName} Drop Taxi | Sedan, SUV, Tempo`,
-  ];
-  const descTemplates = [
-    `Reliable rides from ${locality.name}. Airport transfers, outstation to Tirupati, Pondicherry, Bangalore. Doorstep pickup, 24/7. Call +91 8428297982.`,
-    `Book a cab in ${locality.name} for airport drops, local rentals & outstation trips. Sedan, SUV, Tempo. Verified drivers, fixed fares. Instant confirmation.`,
-    `${locality.name} taxi service — 24/7 doorstep pickup to Chennai airport, Tirupati, Pondicherry, Bangalore. Transparent fares from ₹14/km. 4.8★ rated.`,
-    `Hire a drop taxi from ${locality.name}, Chennai. AC Sedan/SUV/Maxi. Live GPS, GST invoice, 10K+ trips completed. Book online or call 84282 97982.`,
-  ];
-  const pageTitle = titleTemplates[localityHash % titleTemplates.length].slice(0, 60);
-  const pageDescription = descTemplates[localityHash % descTemplates.length].slice(0, 160);
+  const zoneTag = locality.zone ? ` ${locality.zone}` : '';
+  const rawTitle = `${shortName} Cab Service${zoneTag} | City Cabs Chennai`;
+  const pageTitle = (rawTitle.length > 60 ? `${shortName} Cab Service | City Cabs Chennai` : rawTitle).slice(0, 60);
+  const landmarkHint = locality.pickupPoints?.[0] ? ` Pickup near ${locality.pickupPoints[0]}.` : '';
+  const pageDescription = `Book a cab from ${locality.name}, Chennai for airport drops, outstation trips & local rentals.${landmarkHint} Sedan, SUV & Tempo. 24/7 doorstep pickup. Call 84282 97982.`.slice(0, 160);
   const pageKeywords = `${locality.name} cab service, taxi in ${locality.name}, ${locality.name} airport cab, outstation cab from ${locality.name}, drop taxi from ${locality.name}, drop cab ${locality.name}, ${locality.name} to Tirupati taxi, cab near ${locality.name}, taxi near ${locality.name} Chennai, cab service ${locality.name}, airport cab from ${locality.name}, cab near me ${locality.name}, cheapest cab ${locality.name}`;
   const canonicalUrl = `https://cabschennai.in/chennai/${locality.slug}`;
 
