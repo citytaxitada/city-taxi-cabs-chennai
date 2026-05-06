@@ -38,8 +38,14 @@
 
   # 5) Never SPA-fallback critical static SEO files — serve them as-is with correct MIME
   RewriteRule ^robots\.txt$       - [L]
-  RewriteRule ^sitemap.*\.xml$    - [L]
   RewriteRule ^llms\.txt$         - [L]
+
+  # 5a) Legacy /sitemap.xml → /sitemap-index.xml (May 2026 consolidation).
+  # Must come BEFORE the generic sitemap pass-through so the redirect wins.
+  RewriteRule ^sitemap\.xml$ /sitemap-index.xml [R=301,L,NE]
+
+  # 5b) Serve all remaining sitemap*.xml files as-is.
+  RewriteRule ^sitemap.*\.xml$    - [L]
 
   # 6) SPA fallback - send all unknown paths to index.html so React Router handles them
   RewriteCond %{REQUEST_FILENAME} !-f
