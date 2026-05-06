@@ -180,6 +180,8 @@ export function prerenderPlugin() {
       }
 
       let written = 0, skipped = 0;
+      const seenTitles = new Map();
+      const seenDescs = new Map();
       for (const url of urls) {
         const pathname = url.replace(SITE, '') || '/';
         let meta = null;
