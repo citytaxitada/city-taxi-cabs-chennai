@@ -801,7 +801,7 @@ export default function Contact() {
               <div className="max-w-5xl mx-auto">
                 <h3 className="text-xl font-semibold text-primary mb-3 text-center">Cab Service Available Across</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed text-justify">
-                  Chennai · Anna Nagar · T Nagar · Velachery · OMR · Adyar · Guindy · Tambaram · Meenambakkam · MAA Chennai International Airport (T1 & T3) · Gummidipoondi · Ponneri · Tiruvallur · Sullurupeta · Sri City · Tada · Naidupet · Tirupati · Pondicherry · Mahabalipuram · Vellore · Kanchipuram · Bangalore · Coimbatore · Madurai · Trichy · Salem · Tanjore · Rameshwaram · Kanyakumari
+                  Chennai · Anna Nagar · T Nagar · Velachery · OMR · Adyar · Guindy · Tambaram · Meenambakkam · MAA Chennai International Airport (T1 & T3) · Gummidipoondi · Ponneri · Tiruvallur · Tada · Sri City · Naidupet · Tirupati · Pondicherry · Mahabalipuram · Vellore · Kanchipuram · Bangalore · Coimbatore · Madurai · Trichy · Salem · Tanjore · Rameshwaram · Kanyakumari
                 </p>
               </div>
             </div>
