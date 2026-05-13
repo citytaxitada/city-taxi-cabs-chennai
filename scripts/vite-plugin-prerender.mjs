@@ -255,8 +255,15 @@ export function prerenderPlugin() {
         const html = renderHtml(template, url, meta);
 
         if (pathname === '/') {
+          // Root URL is served from dist/index.html. Overwrite the neutral shell
+          // with the prerendered homepage so Googlebot sees the real homepage HTML
+          // on first byte. (The Apache SPA fallback only kicks in for unknown paths.)
+          fs.writeFileSync(path.join(distDir, 'index.html'), html, 'utf8');
           fs.writeFileSync(path.join(distDir, 'home.prerendered.html'), html, 'utf8');
           written++;
+          // Track for uniqueness audit (homepage too)
+          seenTitles.set(meta.title, (seenTitles.get(meta.title) || []).concat(pathname));
+          seenDescs.set(meta.description, (seenDescs.get(meta.description) || []).concat(pathname));
           continue;
         }
 
