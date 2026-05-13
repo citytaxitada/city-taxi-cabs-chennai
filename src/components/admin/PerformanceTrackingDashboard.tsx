@@ -109,7 +109,8 @@ const PerformanceTrackingDashboard = () => {
   const routeRows = useMemo(
     () =>
       allRoutes.map((r) => {
-        const slug = `chennai-to-${r.id}-taxi`;
+        const dest = r.id.replace(/^chennai-/, "");
+        const slug = `chennai-to-${dest}-taxi`;
         const hasContent = !!routeContentMap[r.id] || ["pondicherry", "tirupati", "bangalore"].includes(r.id);
         return {
           id: r.id,

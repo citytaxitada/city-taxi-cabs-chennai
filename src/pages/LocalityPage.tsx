@@ -291,10 +291,17 @@ const LocalityPage = () => {
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {locality.popularRoutes.map((route, idx) => {
-                  const destSlug = route.destination
+                  const rawSlug = route.destination
                     .toLowerCase()
                     .replace(/\s+/g, "-")
                     .replace(/[^a-z0-9-]/g, "");
+                  // "Chennai Airport" / "Chennai Central" are intra-city, not outstation.
+                  // Send them to the airport landing page rather than build a broken
+                  // /chennai-to-chennai-airport-taxi URL.
+                  const isLocalChennai = rawSlug.startsWith("chennai-") || rawSlug === "chennai";
+                  const routeHref = isLocalChennai
+                    ? "/airport-transfers"
+                    : `/chennai-to-${rawSlug}-taxi`;
                   return (
                     <Card key={idx} className="hover:border-primary/50 transition-colors">
                       <CardContent className="p-4">
@@ -302,7 +309,7 @@ const LocalityPage = () => {
                           <div>
                             <h3 className="font-semibold">
                               <Link
-                                to={`/chennai-to-${destSlug}-taxi`}
+                                to={routeHref}
                                 className="hover:text-primary transition-colors"
                               >
                                 Drop taxi from {locality.name} to {route.destination}
@@ -324,7 +331,7 @@ const LocalityPage = () => {
                             size="sm"
                             className="flex-1"
                           >
-                            <Link to={`/chennai-to-${destSlug}-taxi`}>
+                            <Link to={routeHref}>
                               View Route Details
                               <ChevronRight className="w-4 h-4 ml-1" />
                             </Link>

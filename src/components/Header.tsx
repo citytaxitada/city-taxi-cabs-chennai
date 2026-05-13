@@ -77,7 +77,7 @@ const Header = () => {
 
   const outstationRoutes = [
     { name: "Chennai to Pondicherry", href: "/chennai-to-pondicherry-taxi" },
-    { name: "Chennai to Tirupati", href: "/chennai-to-tirupati-cab" },
+    { name: "Chennai to Tirupati", href: "/chennai-to-tirupati-taxi" },
     { name: "Chennai to Bangalore", href: "/chennai-to-bangalore-taxi" },
     { name: "All Routes", href: "/routes" },
   ];

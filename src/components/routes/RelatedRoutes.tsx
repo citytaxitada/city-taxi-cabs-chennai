@@ -32,10 +32,15 @@ const RelatedRoutes = ({ currentTo, currentDistanceKm }: RelatedRoutesProps) => 
               Other Popular Drop Taxi Routes
             </h2>
             <ul className="space-y-2">
-              {related.map((r) => (
+              {related.map((r) => {
+                // Route IDs already start with "chennai-" (e.g. "chennai-yercaud"),
+                // so strip that prefix before building the URL — otherwise we
+                // produce broken /chennai-to-chennai-yercaud-taxi links.
+                const dest = r.id.replace(/^chennai-/, "");
+                return (
                 <li key={r.id}>
                   <Link
-                    to={`/chennai-to-${r.id}-taxi`}
+                    to={`/chennai-to-${dest}-taxi`}
                     className="flex items-center justify-between p-3 rounded-lg border hover:border-primary hover:bg-muted/30 transition-colors group"
                   >
                     <span className="font-medium group-hover:text-primary">
@@ -46,7 +51,8 @@ const RelatedRoutes = ({ currentTo, currentDistanceKm }: RelatedRoutesProps) => 
                     </Badge>
                   </Link>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           </div>
 

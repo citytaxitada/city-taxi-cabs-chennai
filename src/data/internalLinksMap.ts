@@ -5,7 +5,7 @@ export const internalLinksMap = {
   routes: {
     // Existing static route pages
     bangalore: '/chennai-to-bangalore-taxi',
-    tirupati: '/chennai-to-tirupati-cab',
+    tirupati: '/chennai-to-tirupati-taxi',
     pondicherry: '/chennai-to-pondicherry-taxi',
     // Other destinations point to the canonical /routes hub (no fragment URLs —
     // those are not separately indexable per Google guidelines).
