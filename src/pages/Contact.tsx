@@ -716,7 +716,7 @@ export default function Contact() {
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="flex-1 flex flex-col">
-                      <p className="text-muted-foreground text-sm mb-4 flex-1">
+                      <p className="text-muted-foreground text-sm mb-4 flex-1 whitespace-pre-line">
                         {office.address}
                       </p>
                       <div className="w-full h-[200px] rounded-lg overflow-hidden border-2 border-primary/20">
