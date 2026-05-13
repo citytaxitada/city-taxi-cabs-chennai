@@ -1,38 +1,25 @@
-## Goal
+## Plan
 
-Replace the Sullurupeta branch entry on the Contact page with the new **Tada Branch**, using the details from the attached Google Business Profile screenshot.
+### 1. Connect Google Search Console
+- Call `standard_connectors--connect` with `connector_id: "google_search_console"` to surface the connection picker. You authorize the OAuth flow.
+- Once linked, verify ownership of `https://cabschennai.in/` via the Site Verification API (META method): request a token, add the `<meta name="google-site-verification">` tag to `index.html`, then call verify. (Skip if you already have a verification meta tag — I'll check `index.html` first and reuse it.)
+- Add the verified site to GSC and submit `https://cabschennai.in/sitemap-index.xml`.
 
-## Source of truth (from GBP screenshot)
+### 2. Re-run SEO review and report remaining failures
+- Call `seo_chat--list_findings` again after the GSC connection lands and surface any failing items with one-line fixes.
 
-- Name: **Car Travels - Airport Cabs in Tada**
-- Category: Transportation service in Tada, Andhra Pradesh
-- Address: **H2QJ+VVQ, Tirupati Rd, Tada, Andhra Pradesh 524401**
+### 3. Verify sitemap files return 200
+- Curl `https://cabschennai.in/sitemap-index.xml`, `/sitemap-pages.xml`, `/sitemap-routes.xml`, `/sitemap-locations.xml`, and `/sitemap.xml` and report status codes.
+- Confirm `sitemap-index.xml` references all three child sitemaps and that `robots.txt` references the index.
 
-## Changes in `src/pages/Contact.tsx`
+### 4. Update robots.txt
+Current `public/robots.txt` already blocks `/admin`, `/admin/`, `/auth`, `/reports` and references `sitemap-index.xml`. I'll:
+- Keep the existing per-bot blocks (Googlebot, Bingbot, social crawlers).
+- Confirm with you which additional paths (if any) you want excluded — current blocked set is `/admin`, `/auth`, `/reports`. If that's complete, no edits needed beyond confirming.
 
-1. **Branch card (lines 77–81)** — replace the Sullurupeta object with:
-  - `name: "`Car Travels - Airport Cabs in Tada
-  - `address: "H2QJ+VVQ, Tirupati Rd, Tada, Andhra Pradesh 524401"`
-  - `mapEmbed`: new Google Maps embed centered on Tada, AP (lat ~13.755, lng ~80.001)
-2. **Structured data updates**
-  - Line 167: `{ "@type": "City", "name": "Sullurupeta" }` → `"Tada"`
-  - Lines 226–233: LocalBusiness entry — change `@id` to `#localbusiness-tada`, name to "City Cabs Chennai - Tada Branch", `addressLocality` to "Tada", postal code `524401`, and update geo coordinates.
-  - Line 392: serviceArea name "Sullurupeta Area" → "Tada Area"
-  - Line 437: description string — replace "Sullurupeta" with "Tada"
-  - Line 442: City entry "Sullurupeta" → "Tada"
-  - Line 465: Branch ListItem — name "Sullurupeta Branch" → "Tada Branch", URL anchor `#localbusiness-tada`
-3. **SEO meta + body copy**
-  - Line 475 description: swap "Sullurupeta" → "Tada"
-  - Line 476 keywords: replace `Sullurupeta cab` → `Tada cab`
-  - Line 749 paragraph: "Anna Nagar (HQ), Gummidipoondi, Ponneri, **Sullurupeta**, Sri City…" → "**Tada**"
-  - Line 768 list item: intercity drops list — "Sullurupeta" → "Tada"
-  - Line 804 service-area string: keep "Tada" (already present), remove the duplicate "Sullurupeta" token
+### Question for you before I implement
+Are there any additional routes you want blocked from indexing beyond `/admin`, `/auth`, `/reports`? (e.g. `/review`, `/indexnow-key`, internal preview pages.) If not, robots.txt is already correct and I'll only need to verify, not edit.
 
-## Out of scope
-
-- No changes to other pages, sitemaps, routes data, or schema files. (Sullurupeta route pages, if any, remain — only the Contact branch is being rebranded as Tada per the request.)
-
-## Verification
-
-- Re-read the modified sections to confirm all 11 occurrences of "Sullurupeta" in `Contact.tsx` are replaced.
-- Visually check the Contact page → Branches section shows Tada with the new map.
+### Out of scope
+- No changes to sitemap generation logic or canonical configuration.
+- No edits to existing page meta/SEO components.
