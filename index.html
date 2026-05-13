@@ -9,7 +9,9 @@
     
     <!-- Freshness signals (date / last-modified) injected per-route by SEOHead.tsx — keep index.html route-agnostic to avoid duplicate-canonical signals. -->
 
-    <!-- Preconnect for performance -->
+    <!-- Preconnect / DNS-prefetch for performance -->
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
     <link rel="dns-prefetch" href="https://maps.googleapis.com" />
     <link rel="dns-prefetch" href="https://ihgybpoknhzdaqcbaytl.supabase.co" />
     
@@ -70,6 +72,86 @@
     <!-- LLM/AI Crawler hints -->
     <link rel="author" href="https://cabschennai.in/about" />
     <meta name="rating" content="General" />
+
+    <!-- Sitewide identity JSON-LD (Organization + LocalBusiness/TaxiService).
+         Identity is the same on every URL, so it is safe to inline here for
+         non-JS crawlers and AI bots. Per-page schemas (Service, FAQ, Article,
+         BreadcrumbList) are still injected by SEOHead/react-helmet. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://cabschennai.in/#organization",
+          "name": "City Cabs Chennai",
+          "url": "https://cabschennai.in",
+          "logo": "https://cabschennai.in/city-cabs-logo-512.png",
+          "email": "booking@cabschennai.in",
+          "telephone": "+918428297982",
+          "sameAs": [
+            "https://www.facebook.com/citycabschennai",
+            "https://x.com/citycabschennai",
+            "https://www.instagram.com/citycabschennai",
+            "https://www.linkedin.com/company/citycabschennai",
+            "https://www.youtube.com/@citycabschennai"
+          ],
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+918428297982",
+            "email": "booking@cabschennai.in",
+            "contactType": "customer service",
+            "areaServed": "IN",
+            "availableLanguage": ["en", "ta", "hi"]
+          }
+        },
+        {
+          "@type": ["LocalBusiness", "TaxiService"],
+          "@id": "https://cabschennai.in/#localbusiness",
+          "name": "City Cabs Chennai",
+          "url": "https://cabschennai.in",
+          "image": "https://cabschennai.in/city-cabs-logo-512.png",
+          "telephone": "+918428297982",
+          "email": "booking@cabschennai.in",
+          "priceRange": "₹₹",
+          "currenciesAccepted": "INR",
+          "paymentAccepted": "Cash, UPI, Credit Card, Debit Card, Net Banking",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
+            "addressLocality": "Chennai",
+            "addressRegion": "Tamil Nadu",
+            "postalCode": "600101",
+            "addressCountry": "IN"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 13.0827,
+            "longitude": 80.2707
+          },
+          "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+            "opens": "00:00",
+            "closes": "23:59"
+          },
+          "areaServed": [
+            {"@type": "City", "name": "Chennai"},
+            {"@type": "AdministrativeArea", "name": "Tamil Nadu"},
+            {"@type": "AdministrativeArea", "name": "South India"}
+          ],
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.8",
+            "reviewCount": "1850",
+            "bestRating": "5",
+            "worstRating": "1"
+          },
+          "parentOrganization": {"@id": "https://cabschennai.in/#organization"}
+        }
+      ]
+    }
+    </script>
 
     <!-- Snapshot the prerendered canonical BEFORE Helmet rewrites the head, so
          src/lib/canonicalGuard.ts can detect drift between prerender and runtime. -->

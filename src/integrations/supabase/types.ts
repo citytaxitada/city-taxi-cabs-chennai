@@ -589,6 +589,33 @@ export type Database = {
         }
         Relationships: []
       }
+      seo_health_logs: {
+        Row: {
+          checks: Json
+          created_at: string
+          failed_count: number
+          gsc_summary: Json | null
+          id: string
+          status: string
+        }
+        Insert: {
+          checks?: Json
+          created_at?: string
+          failed_count?: number
+          gsc_summary?: Json | null
+          id?: string
+          status: string
+        }
+        Update: {
+          checks?: Json
+          created_at?: string
+          failed_count?: number
+          gsc_summary?: Json | null
+          id?: string
+          status?: string
+        }
+        Relationships: []
+      }
       seo_keyword_tracker: {
         Row: {
           checked_at: string
