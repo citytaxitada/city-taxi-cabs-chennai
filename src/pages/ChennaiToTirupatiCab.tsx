@@ -56,7 +56,7 @@ const ChennaiToTirupatiCab = () => {
       ]}
       bestTimeToTravel="For Tirumala darshan, start early morning (4-5 AM) from Chennai to reach by 7-8 AM. Weekdays are less crowded. Avoid public holidays and festival seasons for shorter queue times."
       routeDescription="Book your Chennai to Tirupati cab for a spiritual journey to the world-famous Tirumala Tirupati temple, one of the richest and most visited Hindu temples in the world. The 135 km journey takes approximately 2.5-3 hours via well-maintained highways. Our experienced drivers are familiar with temple timings, parking areas, and can guide you through the darshan process. We offer special packages for elderly pilgrims with wheelchair assistance and comfortable vehicles. Whether you need a one-way drop or round-trip with waiting time for darshan, City Cabs Chennai ensures a hassle-free pilgrimage experience."
-      slug="chennai-to-tirupati-cab"
+      slug="chennai-to-tirupati-taxi"
     />
   );
 };
