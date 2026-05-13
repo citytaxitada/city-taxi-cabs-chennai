@@ -36,8 +36,8 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           server-dir: ${{ secrets.FTP_SERVER_DIR || '/public_html/' }}
           local-dir: ./dist/
-          protocol: ftps
-          security: loose
+          port: 21
+          protocol: ftp
           dangerous-clean-slate: false
           exclude: |
             **/.git*
