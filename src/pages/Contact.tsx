@@ -462,7 +462,7 @@ export default function Contact() {
           { "@type": "ListItem", "position": 1, "name": "Anna Nagar Head Office", "url": "https://cabschennai.in/contact#localbusiness-hq" },
           { "@type": "ListItem", "position": 2, "name": "Gummidipoondi Branch", "url": "https://cabschennai.in/contact#localbusiness-gummidipoondi" },
           { "@type": "ListItem", "position": 3, "name": "Sri City Branch", "url": "https://cabschennai.in/contact#localbusiness-sricity" },
-          { "@type": "ListItem", "position": 4, "name": "Sullurupeta Branch", "url": "https://cabschennai.in/contact#localbusiness-sullurupeta" },
+          { "@type": "ListItem", "position": 4, "name": "Tada Branch", "url": "https://cabschennai.in/contact#localbusiness-tada" },
           { "@type": "ListItem", "position": 5, "name": "Ponneri Branch", "url": "https://cabschennai.in/contact#localbusiness-ponneri" },
           { "@type": "ListItem", "position": 6, "name": "MAA Chennai Airport Branch", "url": "https://cabschennai.in/contact#localbusiness-maa-airport" }
         ]
