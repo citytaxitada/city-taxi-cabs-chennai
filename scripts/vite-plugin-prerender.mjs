@@ -220,6 +220,28 @@ export function prerenderPlugin() {
               faqs: loc.faqs,
             };
           }
+        } else if (pathname.startsWith('/tamil-nadu/') && pathname.split('/').length === 3) {
+          // TN district hub pages, e.g. /tamil-nadu/coimbatore
+          const slug = pathname.replace('/tamil-nadu/', '');
+          const name = slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+          // Find a matching outstation route to pull distance/fare from (e.g. chennai-coimbatore)
+          const route = routes.find(r => r.id === `chennai-${slug}` || r.id === `chennai-${slug.replace('tiruchirappalli','trichy')}`);
+          const distPart = route ? ` · ${route.distanceDisplay} from ₹${route.sedanFare.min.toLocaleString('en-IN')}` : '';
+          meta = {
+            title: `Chennai to ${name} Taxi${distPart}`.slice(0, 60),
+            description: `Book a Chennai to ${name} cab with City Cabs. ${route ? `${route.distanceDisplay} drive in ${route.duration}. Sedan from ₹${route.sedanFare.min.toLocaleString('en-IN')}, SUV from ₹${route.suvFare.min.toLocaleString('en-IN')}.` : 'Sedan, SUV and Tempo Traveller available.'} One-way drop, round trip, 24/7 booking, verified drivers, GPS tracked.`.slice(0, 160),
+            h1: `Chennai to ${name} Taxi & Cab Service`,
+            intro: `City Cabs operates a daily cab service between Chennai and ${name} district in Tamil Nadu. ${route ? `The ${route.distanceDisplay} journey takes approximately ${route.duration} via the highway.` : ''} Choose from sedans (Swift Dzire, Etios), SUVs (Innova Crysta, Ertiga) or 12-seat Tempo Travellers, all driven by verified chauffeurs. We offer one-way drops (pay only outbound), round trips with 250 km/day minimum, and multi-day packages for ${name} sightseeing, temple tours, business travel, and family vacations. All fares are transparent — toll, parking and driver bata included where stated. Booking is 24/7 by phone (+91 84282 97982) or via the website with instant confirmation.`,
+            highlights: route
+              ? [`${route.distanceDisplay} from Chennai`, `~${route.duration} drive`, `Sedan from ₹${route.sedanFare.min.toLocaleString('en-IN')}`, `SUV from ₹${route.suvFare.min.toLocaleString('en-IN')}`, 'Verified chauffeurs', '24/7 booking']
+              : [`Cab service to ${name} district`, 'Sedan, SUV & Tempo Traveller', 'One-way & round-trip', 'Verified chauffeurs', 'GPS tracked', '24/7 booking'],
+            faqs: [
+              { question: `How long does it take to drive from Chennai to ${name}?`, answer: route ? `Approximately ${route.duration} for the ${route.distanceDisplay} journey, depending on traffic and route.` : `Drive time from Chennai to ${name} district varies by exact destination — typically between 3 and 8 hours.` },
+              { question: `What is the cab fare from Chennai to ${name}?`, answer: route ? `Sedan starts at ₹${route.sedanFare.min.toLocaleString('en-IN')}, SUV at ₹${route.suvFare.min.toLocaleString('en-IN')} for one-way. Round trip is calculated at ₹13/km (sedan) with a 250 km/day minimum.` : `Sedan one-way is ₹13/km, SUV ₹18/km, plus driver bata of ₹400/day on round trips.` },
+              { question: `Is the driver bata and toll included?`, answer: `One-way fares include toll and driver bata. Round-trip fares include driver bata; tolls are paid as per actual.` },
+              { question: `Can I book a one-way drop from Chennai to ${name}?`, answer: `Yes — one-way drops are available 24/7. You only pay for the outbound leg, not the empty return.` },
+            ],
+          };
         }
 
         if (!meta) { skipped++; continue; }
