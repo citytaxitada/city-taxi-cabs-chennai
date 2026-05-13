@@ -765,7 +765,7 @@ export default function Contact() {
                     <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Meet & greet at T1 (Domestic) and T3 (International) with name board</li>
                     <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Fixed transparent fares — no surge, no hidden charges</li>
                     <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Sanitised AC sedans, SUVs and Tempo Travellers (4–17 seats)</li>
-                    <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Direct intercity drops: MAA → Tirupati, Sullurupeta, Sri City, Ponneri, Pondicherry, Bangalore, Vellore, Mahabalipuram</li>
+                    <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Direct intercity drops: MAA → Tirupati, Tada, Sri City, Ponneri, Pondicherry, Bangalore, Vellore, Mahabalipuram</li>
                     <li className="flex gap-2"><span className="text-primary font-bold">✓</span> 24/7 helpline, GPS-tracked rides, multilingual drivers (English, Tamil, Hindi)</li>
                   </ul>
                 </CardContent>
