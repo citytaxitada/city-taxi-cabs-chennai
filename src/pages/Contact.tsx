@@ -439,7 +439,7 @@ export default function Contact() {
         "areaServed": [
           { "@type": "City", "name": "Chennai" },
           { "@type": "City", "name": "Tirupati" },
-          { "@type": "City", "name": "Sullurupeta" },
+          { "@type": "City", "name": "Tada" },
           { "@type": "City", "name": "Sri City" },
           { "@type": "City", "name": "Ponneri" },
           { "@type": "City", "name": "Gummidipoondi" }
