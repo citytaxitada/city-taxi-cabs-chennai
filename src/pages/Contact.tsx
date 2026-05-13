@@ -385,11 +385,11 @@ export default function Contact() {
             "@type": "GeoCircle",
             "geoMidpoint": {
               "@type": "GeoCoordinates",
-              "latitude": "13.7009",
-              "longitude": "80.0209"
+              "latitude": "13.7550",
+              "longitude": "80.0010"
             },
             "geoRadius": "25 km",
-            "name": "Sullurupeta Area"
+            "name": "Tada Area"
           },
           {
             "@type": "GeoCircle",
