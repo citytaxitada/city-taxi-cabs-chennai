@@ -14,6 +14,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: 'npm'
+
+      - name: Verify FTP secrets configured
+        run: |
+          missing=()
+          [ -z "${{ secrets.FTP_SERVER }}" ]   && missing+=("FTP_SERVER")
+          [ -z "${{ secrets.FTP_USERNAME }}" ] && missing+=("FTP_USERNAME")
+          [ -z "${{ secrets.FTP_PASSWORD }}" ] && missing+=("FTP_PASSWORD")
+          if [ ${#missing[@]} -gt 0 ]; then
+            echo "::error::Missing required FTP secrets: ${missing[*]}. Add them in GitHub → Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+          if [ -z "${{ secrets.FTP_SERVER_DIR }}" ]; then
+            echo "::warning::FTP_SERVER_DIR not set — defaulting to /public_html/"
+          fi
 
       - name: Install dependencies
         run: npm ci
@@ -21,12 +36,13 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Verify FTP secrets configured
+      - name: Verify build output
         run: |
-          if [ -z "${{ secrets.FTP_SERVER }}" ] || [ -z "${{ secrets.FTP_USERNAME }}" ] || [ -z "${{ secrets.FTP_PASSWORD }}" ]; then
-            echo "::error::Missing FTP secrets. Add FTP_SERVER, FTP_USERNAME, FTP_PASSWORD (and optional FTP_SERVER_DIR) in GitHub → Settings → Secrets → Actions."
+          if [ ! -f dist/index.html ]; then
+            echo "::error::Build did not produce dist/index.html"
             exit 1
           fi
+          echo "dist/ file count: $(find dist -type f | wc -l)"
 
       - name: Deploy dist/ to Hostinger via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
