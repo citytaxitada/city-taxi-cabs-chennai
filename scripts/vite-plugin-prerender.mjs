@@ -131,7 +131,14 @@ function renderHtml(template, url, meta) {
 
   let html = template;
   html = html.replace(/<title>[^<]*<\/title>/, headInject);
-  html = html.replace(/<div id="root">[\s\S]*?<\/div>(\s*<script type="module")/, `<div id="root">${fallback}</div>$1`);
+  // Replace neutral skeleton (delimited by <!--PRERENDER_START--> / <!--PRERENDER_END-->)
+  // with the per-route fallback so Googlebot sees unique H1, intro and FAQs per URL.
+  if (html.includes('<!--PRERENDER_START-->')) {
+    html = html.replace(/<!--PRERENDER_START-->[\s\S]*?<!--PRERENDER_END-->/, fallback);
+  } else {
+    // Legacy fallback for older templates.
+    html = html.replace(/<div id="root">[\s\S]*?<\/div>(\s*<script type="module")/, `<div id="root">${fallback}</div>$1`);
+  }
   return html;
 }
 
