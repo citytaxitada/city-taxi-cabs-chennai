@@ -76,7 +76,7 @@ const branchOffices = [
   },
   {
     name: "City Cabs Tada Branch",
-    address: "H2QJ+VVQ, Tirupati Rd, Tada, Andhra Pradesh 524401",
+    address: "Car Travels - Airport Cabs in Tada\nH2QJ+VVQ, Tirupati Rd, Tada, Andhra Pradesh 524401",
     mapEmbed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3886.5!2d80.0010!3d13.7550!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sTada%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1701590000003!5m2!1sen!2sin"
   },
   {
@@ -716,7 +716,7 @@ export default function Contact() {
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="flex-1 flex flex-col">
-                      <p className="text-muted-foreground text-sm mb-4 flex-1">
+                      <p className="text-muted-foreground text-sm mb-4 flex-1 whitespace-pre-line">
                         {office.address}
                       </p>
                       <div className="w-full h-[200px] rounded-lg overflow-hidden border-2 border-primary/20">
