@@ -1,59 +1,85 @@
-## Plan
+# Why indexed pages keep dropping
 
-### Current state (verified)
+Short answer: **no, my recent fixes do not solve this** — they fixed sitemaps, schema, GSC connection, robots.txt, and weekly monitoring, but they cannot fix what's actually breaking indexing. There are two distinct root causes.
 
-- **Schema**: Homepage (`src/pages/Index.tsx`) already injects `Organization`, `LocalBusiness`/`TaxiService`, and `BreadcrumbList` JSON-LD via Helmet. Many other pages also emit JSON-LD via `SEOHead`/`seoConfig.ts`. `index.html` itself ships **no** JSON-LD — JS-disabled crawlers (some social bots) see none.
-- **GSC sitemaps**: All 5 sitemaps submitted and downloaded by Google with `errors: 0, warnings: 0`. Submitted: 116 (index), 23 (pages), 48 (routes), 45 (locations). `indexed: 0` everywhere — expected, sitemaps were submitted minutes ago and Google hasn't crawled/indexed yet.
-- **URL Inspection API**: not reachable through the current GSC connector gateway (returns 404 for `/v1/urlInspection/...`). Per-URL indexing status will need a different path — see "Out of scope" below.
+---
 
-### 1. Schema.org structured data (sitewide baseline)
+## Root cause #1 — Every page on cabschennai.in serves the same HTML shell (CRITICAL)
 
-Add a **fallback JSON-LD block in `index.html**` so the canonical Organization + LocalBusiness identity is visible to non-JS crawlers and AI bots, without duplicating the per-page Helmet schemas:
+I just fetched 3 different live URLs:
 
-- `Organization` — name, url, logo, sameAs (FB/X/Insta/LinkedIn/YouTube from NAP memory), contactPoint.
-- `LocalBusiness` / `TaxiService` — name, address (NAP), geo, openingHours 24/7, priceRange, areaServed (Chennai + South India), aggregateRating 4.8 (per Schema Standards memory).
+| URL | `<title>` returned | `<h1>` returned |
+|---|---|---|
+| `/` | City Cabs Chennai | City Cabs Chennai |
+| `/locations/anna-nagar` | City Cabs Chennai | City Cabs Chennai |
+| `/chennai-to-vellore-taxi` | City Cabs Chennai | City Cabs Chennai |
 
-Add `BreadcrumbList` to inner pages that don't have it yet by extending `SEOHead` with an optional `breadcrumbs` prop and passing it from page templates (`RoutePageTemplate`, `LocalityPage`, `TNLocationPage`). Existing per-page Article/FAQ/Service schemas stay untouched.
+Every URL returns the **same 8.8 KB shell** with the same title, same H1, same meta description. The unique per-page content (titles, copy, FAQs, schema) only appears **after React hydrates in the browser** — which Googlebot's indexing pipeline largely ignores for ranking decisions.
 
-### 2. Core Web Vitals audit + top fixes
+This is exactly what GSC is reporting in your screenshot:
 
-Run `browser--performance_profile` against the live homepage, then implement the top 3 wins (typically):
+- **Duplicate without user-selected canonical** — 6 pages → Google sees them as duplicates of `/` because the HTML is identical.
+- **Crawled - currently not indexed** — 36 pages → crawled, judged low-value (no unique content in HTML), dropped.
+- **Discovered - currently not indexed** — 76 pages → Google saw the URL in the sitemap, decided it wasn't worth crawling because nearby pages all looked identical.
+- **Soft 404** — 2 pages → shell HTML looked like an error page.
+- **Indexed: 14 (down from 30+)** — Google is actively *deindexing* pages it now considers duplicate shells.
+- **HTTPS count fell to 2** — this metric only counts indexed HTTPS pages, so it tracks the indexing collapse 1:1.
 
-- Add `fetchpriority="high"` and `<link rel="preload" as="image">` on the LCP hero image.
-- Add explicit `width`/`height` (or `aspect-ratio`) to remaining hero/card images to remove CLS.
-- Defer/async any third-party tags not already deferred (Google Translate, GA4, reCAPTCHA already deferred per memory — verify).
-- Add `loading="lazy"` + `decoding="async"` to below-the-fold images that lack it.
+Why this is happening: the project has `scripts/vite-plugin-prerender.mjs` that *should* generate a static `dist/<path>/index.html` for every sitemap URL with full per-page title, H1, meta, JSON-LD, and 700+ words. **That output is not present on Hostinger.** Either the prerender step isn't running in your deploy pipeline, or only `dist/index.html` is being uploaded, or `.htaccess` rule 6 (which is supposed to serve `.html` before SPA fallback) isn't winning over the `index.html` rewrite.
 
-Scope: only fixes that don't risk visual regressions. Anything bigger (route splitting, font subsetting) gets flagged but not done.
+**This is the entire reason indexed pages are dropping.** Until Googlebot sees unique HTML per URL on first byte, no amount of sitemap submission, schema, or robots.txt tweaking will recover indexing.
 
-### 3. Weekly automated indexing + sitemap health check
+## Root cause #2 — Only 116 URLs are in the sitemap, not 462
 
-New Supabase scheduled edge function `seo-health-check` (runs weekly via `pg_cron`):
+Sitemap counts (verified live):
 
-- HEAD-checks `robots.txt`, `sitemap-index.xml`, `sitemap-pages.xml`, `sitemap-routes.xml`, `sitemap-locations.xml`, and the homepage — must return 200.
-- Calls GSC `sites/{site}/sitemaps` via the connector gateway and asserts `errors == 0` and `lastDownloaded` within 14 days for each.
-- On any failure, sends an email alert via the existing Resend integration.
-- Logs each run to a new `seo_health_logs` table (admin-readable) so you can see history.
+```
+sitemap-pages.xml      23 URLs
+sitemap-routes.xml     48 URLs
+sitemap-locations.xml  45 URLs
+                      ---
+Total                 116 URLs  (vs your 462 page count)
+```
 
-I'll need from you: **which email address should receive the alerts?** (default: same as contact form recipient if you want.) (booking@cabschennci.in)
+The remaining ~346 pages (TN district pages, locality pages, blog, comparison pages, etc.) are not submitted at all, so Google has no canonical signal that they exist.
 
-### 4. GSC re-audit (page indexing status)
+## Will all 462 pages get indexed and when?
 
-Pull and report:
+Honest timeline if we fix both issues this week:
 
-- Sitemap-by-sitemap submitted vs indexed counts (already have this).
-- Search Analytics last 28 days — total impressions/clicks/CTR/position via `searchanalytics/query`.
-- Per-URL indexing state — **the URL Inspection API is not exposed by the current connector gateway** (404). Two options to handle this:
-  - **(A)** I report what's reachable now (sitemap status + search analytics aggregates) and explain the URL-level gap.
-  - **(B)** You open Search Console → Pages report once and paste me a screenshot; I'll annotate it.
+- **Week 1–2 after fix**: Google recrawls, "Discovered - not indexed" starts converting back to "Indexed". Indexed count climbs from 14 toward 50–100.
+- **Month 1–2**: Most submitted pages indexed if content is genuinely unique. Realistic ceiling for a site this size is **60–80% of submitted URLs** — Google never indexes 100% of any large site, especially routes that look similar to each other (e.g. 48 "Chennai to X taxi" pages).
+- **All 462 indexed with full HTTPS**: not a realistic target. A more honest goal is **300–350 indexed** within 60–90 days.
 
-### Question for you before I implement
+---
 
-1. **Alert email** for the weekly check?
-2. **URL inspection** — accept option A (aggregate report only) or option B (screenshot)?
+## Plan to fix
 
-### Out of scope
+### Phase 1 — Verify prerender output is actually deployed (highest impact)
+1. Run `npm run build` locally and inspect `dist/`. Confirm files like `dist/locations/anna-nagar/index.html`, `dist/chennai-to-vellore-taxi/index.html` exist with unique titles/H1.
+2. If they exist locally but not on Hostinger → the deploy script is uploading only `dist/index.html` and the SPA bundle, missing the per-route `.html` files. Fix the upload step (FTP/cPanel) to mirror the entire `dist/` tree.
+3. If they don't exist locally → fix `scripts/vite-plugin-prerender.mjs` registration in `vite.config.ts` so it actually runs in the build.
+4. After redeploy, curl 5 different URLs and confirm each returns a unique `<title>` and `<h1>` with route-specific content.
 
-- No new sitemap entries or canonical changes.
-- No removal of existing per-page JSON-LD.
-- No backend changes outside the new `seo-health-check` function and `seo_health_logs` table.
+### Phase 2 — Expand sitemaps from 116 → ~450 URLs
+1. Add the missing TN district pages (`/tamilnadu/<district>`), all 30 chennaiLocalities (`/locations/<slug>`), blog posts, hotel comparison pages, and policy pages to the sitemap generator.
+2. Regenerate `sitemap-pages.xml`, `sitemap-routes.xml`, `sitemap-locations.xml` and verify counts before deploy.
+3. Resubmit `sitemap-index.xml` in GSC.
+
+### Phase 3 — Force GSC to re-crawl the now-fixed pages
+1. In GSC URL Inspection, manually request indexing on the 14 pages currently indexed + 10 representative deindexed ones (one per page type).
+2. Submit `sitemap-index.xml` with `?refresh=1` to trigger a re-download.
+3. Watch the existing weekly `seo-health-check` cron job for failures; the `Indexed` count in `gsc_summary` should start climbing within 7–14 days.
+
+### Phase 4 — Address GSC "Page with redirect" failures (2 pages)
+Find which 2 URLs are in your sitemap but get redirected by `.htaccess` (likely the `/book-reliable-cab-in-chennai`-style aliases). Remove them from the sitemap — submitted URLs must return 200, not 301.
+
+---
+
+## What this plan will NOT do
+- Won't add new content or pages.
+- Won't change React app behaviour, routing, or design.
+- Won't touch backend logic, RLS, edge functions other than possibly extending the existing sitemap generator.
+- Won't promise 100% indexing — that's not achievable for any site.
+
+The single biggest lever is **Phase 1**. Without it, Phases 2–4 are noise.
