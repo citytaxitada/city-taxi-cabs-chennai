@@ -5,9 +5,14 @@ on:
     branches: [main]
   workflow_dispatch:
 
+concurrency:
+  group: hostinger-deploy
+  cancel-in-progress: true
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -54,6 +59,9 @@ jobs:
           local-dir: ./dist/
           port: 21
           protocol: ftp
+          timeout: 180000
+          log-level: standard
+          state-name: .ftp-deploy-sync-state.json
           dangerous-clean-slate: false
           exclude: |
             **/.git*
@@ -61,3 +69,4 @@ jobs:
             **/cgi-bin/**
             **/.well-known/**
             **/mail/**
+            **/*.map
