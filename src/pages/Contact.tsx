@@ -75,9 +75,9 @@ const branchOffices = [
     mapEmbed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3886.5!2d79.9895!3d13.5560!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sSri%20City%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1701590000002!5m2!1sen!2sin"
   },
   {
-    name: "City Cabs Sullurupeta Branch",
-    address: "NH-16 Chennai-Kolkata Highway, Near Bus Stand, Sullurupeta, Tirupati District, Andhra Pradesh 524121",
-    mapEmbed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3886.5!2d80.0250!3d13.6800!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sSullurupeta%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1701590000003!5m2!1sen!2sin"
+    name: "City Cabs Tada Branch",
+    address: "H2QJ+VVQ, Tirupati Rd, Tada, Andhra Pradesh 524401",
+    mapEmbed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3886.5!2d80.0010!3d13.7550!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sTada%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1701590000003!5m2!1sen!2sin"
   },
   {
     name: "City Cabs Ponneri Branch",
@@ -164,7 +164,7 @@ export default function Contact() {
           { "@type": "City", "name": "Chennai" },
           { "@type": "City", "name": "Gummidipoondi" },
           { "@type": "City", "name": "Ponneri" },
-          { "@type": "City", "name": "Sullurupeta" },
+          { "@type": "City", "name": "Tada" },
           { "@type": "City", "name": "Sri City" },
           { "@type": "Place", "name": "Chennai International Airport (MAA)" }
         ],
@@ -223,22 +223,22 @@ export default function Contact() {
       },
       {
         "@type": "LocalBusiness",
-        "@id": "https://cabschennai.in/#localbusiness-sullurupeta",
-        "name": "City Cabs Chennai - Sullurupeta Branch",
+        "@id": "https://cabschennai.in/#localbusiness-tada",
+        "name": "City Cabs Chennai - Tada Branch",
         "telephone": "+918428297982",
         "email": "booking@cabschennai.in",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "NH-16 Chennai-Kolkata Highway, Near Bus Stand",
-          "addressLocality": "Sullurupeta",
+          "streetAddress": "H2QJ+VVQ, Tirupati Road",
+          "addressLocality": "Tada",
           "addressRegion": "Andhra Pradesh",
-          "postalCode": "524121",
+          "postalCode": "524401",
           "addressCountry": "IN"
         },
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": "13.7009",
-          "longitude": "80.0209"
+          "latitude": "13.7550",
+          "longitude": "80.0010"
         }
       },
       {
@@ -385,11 +385,11 @@ export default function Contact() {
             "@type": "GeoCircle",
             "geoMidpoint": {
               "@type": "GeoCoordinates",
-              "latitude": "13.7009",
-              "longitude": "80.0209"
+              "latitude": "13.7550",
+              "longitude": "80.0010"
             },
             "geoRadius": "25 km",
-            "name": "Sullurupeta Area"
+            "name": "Tada Area"
           },
           {
             "@type": "GeoCircle",
@@ -434,12 +434,12 @@ export default function Contact() {
         "@id": "https://cabschennai.in/contact#service-airport-transfer",
         "name": "MAA Chennai Airport Transfer Service",
         "serviceType": "Airport Transfer",
-        "description": "24/7 reliable, safe and affordable airport transfers to and from Chennai International Airport (MAA) — fixed fares, flight tracking, meet & greet, and intercity drops to Tirupati, Sullurupeta, Sri City, Ponneri, Pondicherry and Bangalore.",
+        "description": "24/7 reliable, safe and affordable airport transfers to and from Chennai International Airport (MAA) — fixed fares, flight tracking, meet & greet, and intercity drops to Tirupati, Tada, Sri City, Ponneri, Pondicherry and Bangalore.",
         "provider": { "@id": "https://cabschennai.in/#organization" },
         "areaServed": [
           { "@type": "City", "name": "Chennai" },
           { "@type": "City", "name": "Tirupati" },
-          { "@type": "City", "name": "Sullurupeta" },
+          { "@type": "City", "name": "Tada" },
           { "@type": "City", "name": "Sri City" },
           { "@type": "City", "name": "Ponneri" },
           { "@type": "City", "name": "Gummidipoondi" }
@@ -462,7 +462,7 @@ export default function Contact() {
           { "@type": "ListItem", "position": 1, "name": "Anna Nagar Head Office", "url": "https://cabschennai.in/contact#localbusiness-hq" },
           { "@type": "ListItem", "position": 2, "name": "Gummidipoondi Branch", "url": "https://cabschennai.in/contact#localbusiness-gummidipoondi" },
           { "@type": "ListItem", "position": 3, "name": "Sri City Branch", "url": "https://cabschennai.in/contact#localbusiness-sricity" },
-          { "@type": "ListItem", "position": 4, "name": "Sullurupeta Branch", "url": "https://cabschennai.in/contact#localbusiness-sullurupeta" },
+          { "@type": "ListItem", "position": 4, "name": "Tada Branch", "url": "https://cabschennai.in/contact#localbusiness-tada" },
           { "@type": "ListItem", "position": 5, "name": "Ponneri Branch", "url": "https://cabschennai.in/contact#localbusiness-ponneri" },
           { "@type": "ListItem", "position": 6, "name": "MAA Chennai Airport Branch", "url": "https://cabschennai.in/contact#localbusiness-maa-airport" }
         ]
@@ -472,8 +472,8 @@ export default function Contact() {
 
   const seo = {
     title: "Contact City Cabs Chennai | 24/7 Taxi Booking | +91 8428297982",
-    description: "Contact City Cabs Chennai for reliable, safe & affordable cab service across Chennai, Gummidipoondi, Ponneri, Sullurupeta, Sri City and MAA Airport counter. Call +91 8428297982 for 24/7 airport transfers, outstation cabs and one-way drops.",
-    keywords: "Chennai taxi contact, cabs near me Chennai, cab near Gummidipoondi, taxi in Sri City, airport cab Chennai, MAA airport cab counter, Sullurupeta cab, Ponneri taxi, Chennai airport drop taxi, City Cabs booking, drop taxi Chennai"
+    description: "Contact City Cabs Chennai for reliable, safe & affordable cab service across Chennai, Gummidipoondi, Ponneri, Tada, Sri City and MAA Airport counter. Call +91 8428297982 for 24/7 airport transfers, outstation cabs and one-way drops.",
+    keywords: "Chennai taxi contact, cabs near me Chennai, cab near Gummidipoondi, taxi in Sri City, airport cab Chennai, MAA airport cab counter, Tada cab, Ponneri taxi, Chennai airport drop taxi, City Cabs booking, drop taxi Chennai"
   };
 
   return (
@@ -746,7 +746,7 @@ export default function Contact() {
                 Reliable, Safe & Affordable Cab Service Across Chennai, Tamil Nadu & Andhra Pradesh
               </h2>
               <p className="text-center text-muted-foreground mb-10 max-w-3xl mx-auto text-justify">
-                City Cabs Chennai operates a 6-branch network covering Anna Nagar (HQ), Gummidipoondi, Ponneri, Sullurupeta, Sri City and a dedicated branch is very near Chennai International Airport (MAA). Whether you need a quick local ride, a cross-state outstation trip, or a 24/7 airport transfer, our verified drivers, GPS-tracked fleet and transparent fixed fares deliver a consistently safe, secure and affordable experience for families, corporates, NRIs and international travellers.
+                City Cabs Chennai operates a 6-branch network covering Anna Nagar (HQ), Gummidipoondi, Ponneri, Tada, Sri City and a dedicated branch is very near Chennai International Airport (MAA). Whether you need a quick local ride, a cross-state outstation trip, or a 24/7 airport transfer, our verified drivers, GPS-tracked fleet and transparent fixed fares deliver a consistently safe, secure and affordable experience for families, corporates, NRIs and international travellers.
               </p>
 
               <Card className="brand-border-card rounded-lg mb-8 max-w-5xl mx-auto bg-gradient-to-br from-primary/5 to-secondary/5">
@@ -765,7 +765,7 @@ export default function Contact() {
                     <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Meet & greet at T1 (Domestic) and T3 (International) with name board</li>
                     <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Fixed transparent fares — no surge, no hidden charges</li>
                     <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Sanitised AC sedans, SUVs and Tempo Travellers (4–17 seats)</li>
-                    <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Direct intercity drops: MAA → Tirupati, Sullurupeta, Sri City, Ponneri, Pondicherry, Bangalore, Vellore, Mahabalipuram</li>
+                    <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Direct intercity drops: MAA → Tirupati, Tada, Sri City, Ponneri, Pondicherry, Bangalore, Vellore, Mahabalipuram</li>
                     <li className="flex gap-2"><span className="text-primary font-bold">✓</span> 24/7 helpline, GPS-tracked rides, multilingual drivers (English, Tamil, Hindi)</li>
                   </ul>
                 </CardContent>
@@ -801,7 +801,7 @@ export default function Contact() {
               <div className="max-w-5xl mx-auto">
                 <h3 className="text-xl font-semibold text-primary mb-3 text-center">Cab Service Available Across</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed text-justify">
-                  Chennai · Anna Nagar · T Nagar · Velachery · OMR · Adyar · Guindy · Tambaram · Meenambakkam · MAA Chennai International Airport (T1 & T3) · Gummidipoondi · Ponneri · Tiruvallur · Sullurupeta · Sri City · Tada · Naidupet · Tirupati · Pondicherry · Mahabalipuram · Vellore · Kanchipuram · Bangalore · Coimbatore · Madurai · Trichy · Salem · Tanjore · Rameshwaram · Kanyakumari
+                  Chennai · Anna Nagar · T Nagar · Velachery · OMR · Adyar · Guindy · Tambaram · Meenambakkam · MAA Chennai International Airport (T1 & T3) · Gummidipoondi · Ponneri · Tiruvallur · Tada · Sri City · Naidupet · Tirupati · Pondicherry · Mahabalipuram · Vellore · Kanchipuram · Bangalore · Coimbatore · Madurai · Trichy · Salem · Tanjore · Rameshwaram · Kanyakumari
                 </p>
               </div>
             </div>
