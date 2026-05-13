@@ -434,7 +434,7 @@ export default function Contact() {
         "@id": "https://cabschennai.in/contact#service-airport-transfer",
         "name": "MAA Chennai Airport Transfer Service",
         "serviceType": "Airport Transfer",
-        "description": "24/7 reliable, safe and affordable airport transfers to and from Chennai International Airport (MAA) — fixed fares, flight tracking, meet & greet, and intercity drops to Tirupati, Sullurupeta, Sri City, Ponneri, Pondicherry and Bangalore.",
+        "description": "24/7 reliable, safe and affordable airport transfers to and from Chennai International Airport (MAA) — fixed fares, flight tracking, meet & greet, and intercity drops to Tirupati, Tada, Sri City, Ponneri, Pondicherry and Bangalore.",
         "provider": { "@id": "https://cabschennai.in/#organization" },
         "areaServed": [
           { "@type": "City", "name": "Chennai" },
