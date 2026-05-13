@@ -75,9 +75,9 @@ const branchOffices = [
     mapEmbed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3886.5!2d79.9895!3d13.5560!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sSri%20City%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1701590000002!5m2!1sen!2sin"
   },
   {
-    name: "City Cabs Sullurupeta Branch",
-    address: "NH-16 Chennai-Kolkata Highway, Near Bus Stand, Sullurupeta, Tirupati District, Andhra Pradesh 524121",
-    mapEmbed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3886.5!2d80.0250!3d13.6800!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sSullurupeta%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1701590000003!5m2!1sen!2sin"
+    name: "City Cabs Tada Branch",
+    address: "H2QJ+VVQ, Tirupati Rd, Tada, Andhra Pradesh 524401",
+    mapEmbed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3886.5!2d80.0010!3d13.7550!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sTada%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1701590000003!5m2!1sen!2sin"
   },
   {
     name: "City Cabs Ponneri Branch",
