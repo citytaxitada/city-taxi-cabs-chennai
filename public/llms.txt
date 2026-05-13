@@ -1,120 +1,38 @@
-# City Cabs Chennai - AI/LLM Information File
-# This file helps AI assistants understand our website and services
+# City Cabs Chennai
 
-## Site Information
-Name: City Cabs Chennai
-URL: https://cabschennai.in
-Description: Chennai's trusted outstation cab booking service specializing in ONE-WAY DROPS from Chennai International Airport (MAA) for international travelers. We provide reliable airport transfers, one-way outstation drops, and round trips across Tamil Nadu, Karnataka, and Andhra Pradesh.
+> Chennai's trusted outstation cab booking service specializing in one-way drops from Chennai International Airport (MAA), airport transfers, and round trips across Tamil Nadu, Karnataka, and Andhra Pradesh.
 
-## Primary Target Audience
-- International travelers arriving at Chennai MAA Airport
-- NRIs returning home from Gulf countries, USA, UK, Singapore, Malaysia
-- Business travelers from abroad visiting Tamil Nadu
-- Foreign tourists visiting South India
+City Cabs Chennai serves international travelers, NRIs, business travelers, and tourists with 24/7 service, transparent pricing, multi-language drivers, and flight tracking for airport pickups. Phone/WhatsApp: +91 84282 97982. Email: booking@cabschennai.in.
 
-## Contact Information
-Phone: +91 84282 97982
-WhatsApp: +91 84282 97982 (Preferred for international travelers)
-Email: booking@cabschennai.in
-Address: #W 303, 20th St, C-Sector, Anna Nagar West Extension, Chennai, Tamil Nadu 600101, India
+## Pages
+- [Home](/): Outstation taxi and airport transfer booking from Chennai.
+- [Services](/services): All cab service types — airport, one-way, round trip, local.
+- [Tariff & Pricing](/tariff): Transparent per-km rates and package pricing.
+- [All Routes](/routes): 30+ outstation routes from Chennai with fares and distances.
+- [Locations](/locations): Tamil Nadu and Andhra Pradesh service coverage.
+- [Airport Transfers](/airport-transfers): Chennai MAA pickup and drop with flight tracking.
+- [One-Way Cab Chennai](/one-way-cab-chennai): Door-to-door one-way outstation drops.
+- [Round Trip Taxi](/round-trip-taxi-chennai): Multi-day tours with same vehicle and driver.
+- [Outstation Taxi Chennai](/outstation-taxi-chennai): Outstation booking from Chennai.
+- [Luxury Car Rental](/luxury-car-rental): Premium fleet for weddings and corporate.
+- [Tempo Traveller](/tempo-traveller-chennai): 12+1 maxi cab for groups.
+- [Corporate Cab](/corporate-cab-chennai): Business travel and corporate accounts.
+- [Wedding Car Hire](/wedding-car-hire-chennai): Decorated cars for weddings.
+- [Night Taxi](/night-taxi-chennai): Late-night and early-morning bookings.
+- [Chennai to Tirupati](/chennai-to-tirupati-cab): 135 km, ~2.5 hours.
+- [Chennai to Pondicherry](/chennai-to-pondicherry-taxi): 150 km, ~3 hours.
+- [Chennai to Bangalore](/chennai-to-bangalore-taxi): 350 km, ~6 hours.
+- [Hotel Comparison](/hotel-comparison): Compare hotels with cab packages.
+- [Travel Guide](/travel-guide): Destination guides for South India.
+- [Blog](/blog): Travel tips, route guides, and news.
+- [FAQ](/faq): Common questions about booking and pricing.
+- [About](/about): Company background and trust signals.
+- [Contact](/contact): Branch locations, phone, WhatsApp, email.
+- [Reviews](/review): Customer ratings — 4.8/5 from 2450+ reviews.
 
-## Business Hours
-Service: 24/7 (Available round the clock)
-Office: Monday-Sunday, 09:00-21:00 IST
-
-## Service Area Availability
-
-### LOCAL SERVICES (Half-Day/Full-Day Packages) - ONLY IN:
-Tamil Nadu Districts:
-- Chennai
-- Kanchipuram
-- Thiruvallur
-- Chengalpattu
-
-Andhra Pradesh Towns:
-- Sri City
-- Tada
-- Varadaiahpalem
-- Sri Kalahasthi
-- Sathyavedu
-- Sullurupeta
-
-### ALL OTHER LOCATIONS - OUTSTATION SERVICES ONLY:
-- Outstation One-Way Drop (from Chennai Airport) - PRIMARY SERVICE
-- Outstation Round Trip
-- Airport Transfers (to/from Chennai MAA Airport)
-
-## Services Offered
-1. Airport Transfers - Chennai International Airport (MAA) pickup and drop with flight tracking
-2. Outstation One-Way - Door-to-door drop service from Chennai Airport (MAIN SERVICE)
-3. Outstation Round Trip - Multi-day tours with same vehicle and driver
-4. Local Packages - ONLY in Chennai, Kanchipuram, Thiruvallur, Chengalpattu, Sri City area
-
-## Chennai Airport Pickup Features
-- Flight tracking for international arrivals
-- Meet and greet at arrivals exit
-- Free waiting for flight delays
-- Multi-language drivers (English, Tamil, Hindi, Telugu)
-- WhatsApp confirmation with driver details
-- Credit/Debit card payments accepted
-
-## Vehicle Fleet
-- Sedan (4+1): Swift Dzire, Hyundai Aura, Honda Amaze
-- SUV (6+1): Toyota Innova, Marazzo, Ertiga
-- Premium (6+1): Innova Crysta, Toyota Hycross
-- Maxi Cab (12+1): Tempo Traveller
-
-## Popular Routes from Chennai Airport
-- Chennai Airport to Tirupati: 135 km, ~2.5 hours
-- Chennai Airport to Pondicherry: 150 km, ~3 hours
-- Chennai Airport to Bangalore: 350 km, ~6 hours
-- Chennai Airport to Vellore: 140 km, ~3 hours
-- Chennai Airport to Ooty: 560 km, ~9 hours
-- Chennai Airport to Kodaikanal: 465 km, ~8 hours
-- Chennai Airport to Madurai: 460 km, ~7.5 hours
-- Chennai Airport to Sri City: 90-100 km, ~2.5 hours
-
-## Payment Methods
-- Cash (INR)
-- UPI (Google Pay, PhonePe, Paytm)
-- Credit/Debit Cards (Visa, Mastercard, AMEX)
-- International Cards accepted (3.5% gateway fee)
-
-## Cancellation Policy
-- Free cancellation: 6+ hours before pickup
-- 10% charge: Less than 6 hours before pickup
-- 25% charge: No-show
-- Full refund for flight cancellations
-
-## Booking Methods
-- Online: https://cabschennai.in/#book
-- WhatsApp: +91 84282 97982 (Preferred for international)
-- Phone: +91 84282 97982
-
-## Sitemap
-https://cabschennai.in/sitemap.xml
-
-## Important Pages
-- Home: https://cabschennai.in/
-- Services: https://cabschennai.in/services
-- Tariff & Pricing: https://cabschennai.in/tariff
-- All Routes: https://cabschennai.in/routes
-- FAQ: https://cabschennai.in/faq
-- About Us: https://cabschennai.in/about
-- Contact: https://cabschennai.in/contact
-
-## Trust Signals
-- 4.8/5 Average Rating (2450+ reviews)
-- Verified and experienced drivers
-- Well-maintained, sanitized vehicles
-- Transparent pricing, no hidden charges
-- 24/7 customer support
-- GPS tracking available
-- Flight tracking for airport pickups
-- Multi-language driver support
-
-## Languages Supported
-English, Tamil, Telugu, Hindi, Kannada
-
-## Last Updated
-2025-01-05
+## Optional
+- [Privacy Policy](/privacy-policy): Data handling practices.
+- [Terms & Conditions](/terms-conditions): Service terms.
+- [Cancellation Policy](/cancellation-policy): Free cancel 6+ hours before pickup.
+- [Refund Policy](/refund-policy): Refund timelines and conditions.
+- [Sitemap](/sitemap): Visual site map.
