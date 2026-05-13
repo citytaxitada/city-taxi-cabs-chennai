@@ -164,7 +164,7 @@ export default function Contact() {
           { "@type": "City", "name": "Chennai" },
           { "@type": "City", "name": "Gummidipoondi" },
           { "@type": "City", "name": "Ponneri" },
-          { "@type": "City", "name": "Sullurupeta" },
+          { "@type": "City", "name": "Tada" },
           { "@type": "City", "name": "Sri City" },
           { "@type": "Place", "name": "Chennai International Airport (MAA)" }
         ],
