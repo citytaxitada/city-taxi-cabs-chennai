@@ -223,22 +223,22 @@ export default function Contact() {
       },
       {
         "@type": "LocalBusiness",
-        "@id": "https://cabschennai.in/#localbusiness-sullurupeta",
-        "name": "City Cabs Chennai - Sullurupeta Branch",
+        "@id": "https://cabschennai.in/#localbusiness-tada",
+        "name": "City Cabs Chennai - Tada Branch",
         "telephone": "+918428297982",
         "email": "booking@cabschennai.in",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "NH-16 Chennai-Kolkata Highway, Near Bus Stand",
-          "addressLocality": "Sullurupeta",
+          "streetAddress": "H2QJ+VVQ, Tirupati Road",
+          "addressLocality": "Tada",
           "addressRegion": "Andhra Pradesh",
-          "postalCode": "524121",
+          "postalCode": "524401",
           "addressCountry": "IN"
         },
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": "13.7009",
-          "longitude": "80.0209"
+          "latitude": "13.7550",
+          "longitude": "80.0010"
         }
       },
       {
