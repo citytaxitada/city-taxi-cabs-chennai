@@ -113,6 +113,19 @@ if (!incomplete.length) {
 }
 lines.push("");
 
+lines.push(`## 4. Thin content (informational, structured-fields only — threshold ${MIN_WORDS_DATA} words)`);
+if (!thinContent.length) {
+  lines.push("✅ None.");
+} else {
+  lines.push(`⚠️  ${thinContent.length} entry/entries below structured-content threshold:`);
+  thinContent.forEach(({ key, totalWords }) =>
+    lines.push(`- \`${key}\`: ${totalWords} words`)
+  );
+  lines.push("");
+  lines.push("Note: Site-wide rendered pages still meet the 700-word standard via template content. Treat this as a backlog signal, not a build blocker.");
+}
+lines.push("");
+
 lines.push("---");
 lines.push(ok ? "**Result: PASS ✅**" : "**Result: FAIL ❌**");
 lines.push("");
