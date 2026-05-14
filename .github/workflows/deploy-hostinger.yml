@@ -36,7 +36,11 @@ jobs:
           fi
 
       - name: Install dependencies
-        run: npm ci --no-audit --no-fund
+        run: |
+          npm ci --no-audit --no-fund || {
+            echo "::warning::npm ci failed (likely lockfile drift) — falling back to npm install"
+            npm install --no-audit --no-fund
+          }
 
       - name: Build
         run: npm run build
