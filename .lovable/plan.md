@@ -1,79 +1,71 @@
-# Implement Critical + High Priority Audit Fixes
+## Deploy latest build to Hostinger — step-by-step
 
-Scope: sections 1–5 from the audit. Touch only frontend/SEO surface — no backend schema changes.
+The deployment is **fully automated**. Your repo already has `.github/workflows/deploy-hostinger.yml` which:
+1. Checks out `main`
+2. Runs `npm ci` + `npm run build` (this triggers prebuild → sitemap refresh, sitemap validate, route-content audit, then per-route prerender → 108 static `dist/<route>/index.html` files + the new `.htaccess`)
+3. Verifies `dist/index.html` exists
+4. Uploads `dist/` to Hostinger over FTP using the secrets `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_SERVER_DIR` (defaults to `/public_html/`)
 
-## 1. Critical — `.htaccess` per-route HTML fix
-**Status: already drafted in `public/.htaccess`** (rule 5c added). No further code change. After you publish + the GH Action deploys to Hostinger, run:
-```bash
-node scripts/audit-seo-uniqueness.mjs
-```
-Expect: 0 canonical mismatches (currently 108).
-
-## 2. High — Schema / Rich Results
-
-**2a.** Add `BreadcrumbList` JSON-LD via Helmet to these 9 landing pages that currently lack it:
-- `src/pages/AirportTransfers.tsx`
-- `src/pages/OneWayCabChennai.tsx`
-- `src/pages/RoundTripTaxiChennai.tsx`
-- `src/pages/TempoTravellerChennai.tsx`
-- `src/pages/LuxuryCarRental.tsx`
-- `src/pages/CorporateCabChennai.tsx`
-- `src/pages/NightTaxiChennai.tsx`
-- `src/pages/WeddingCarHireChennai.tsx`
-- `src/pages/Tariff.tsx`
-
-**2b.** Create reusable `src/components/schema/TaxiServiceSchema.tsx` emitting `TaxiService` + `Offer` + `aggregateRating` + `areaServed`. Mount on Index, route template, and the 8 service landing pages.
-
-**2c.** Replace any remaining `HowTo` JSON-LD with `FAQPage` Q&A (Google deprecated HowTo for non-DIY content). Locate via grep and migrate inline.
-
-**2d.** Add `LocalBusiness` graph node with `aggregateRating` (4.8, ratingCount 2,500+) to `LocalityPage.tsx`, `TNLocationPage.tsx`, `RoutePageTemplate.tsx` if not already nested. Verify via Rich Results Test on 3 sample URLs after deploy.
-
-## 3. High — Content quality follow-ups
-
-**3a.** Extend `scripts/audit-route-content.mjs` to fail when any route's combined `routeDescription + popularStops + faqs` body falls below 700 words (matches the project's min-words rule).
-
-**3b.** Add a CI step in `.github/workflows/build.yml` to run both audit scripts (`audit-route-content.mjs` + `validate-sitemap.mjs`) so future regressions block the deploy.
-
-**3c.** Note (not coded this round): Kilpauk / Besant Nagar / Mylapore copy expansion stays a Phase 4 task — flag in `indexing-audit.md`.
-
-## 4. Medium — Indexing hygiene (bundled in this batch)
-
-**4a.** Make `sitemap-index.xml` `<lastmod>` dynamic — add a `prebuild` script `scripts/refresh-sitemap-index.mjs` that reads each child sitemap's max `<lastmod>` and rewrites the index. Wire into `package.json` prebuild.
-
-**4b.** Add belt-and-suspenders `noIndex` to:
-- `src/pages/Admin.tsx`
-- `src/pages/AdminSettings.tsx`
-- `src/pages/Auth.tsx`
-- `src/pages/Reports.tsx`
-
-(robots.txt already disallows; this is the meta fallback.)
-
-## 5. Medium — Internal & external links
-
-**5a.** Add `rel="me"` to the 5 social `<a>` tags in `src/components/Footer.tsx` (helps Knowledge Panel entity resolution). Keep existing `rel="noopener noreferrer"`.
-
-**5b.** Flag (do not change) — Footer social handles still point at `citytaxi.co.in`-branded profiles. I'll surface this in `indexing-audit.md` so you can decide whether to re-brand or keep, since switching URLs is a brand decision, not a code one.
-
-## Out of scope (deferred per your request)
-
-- Hreflang trim (18 → 4 locales) — keeping current setup
-- Voice assistant transcript logging
-- TaxiReservation/ReserveAction potentialAction
-- Lighthouse CI workflow
-
-## Verification after deploy
-
-```bash
-# 1. Per-route HTML
-curl -sL https://cabschennai.in/contact | grep -E '<title>|canonical'
-# 2. Full uniqueness sweep
-node scripts/audit-seo-uniqueness.mjs
-# 3. Rich Results
-# Visit https://search.google.com/test/rich-results for: /, /tariff, /airport-transfers, /chennai-to-vellore-taxi
-```
-
-Then in GSC click **Validate fix** on Soft 404 + Duplicate-without-canonical. Leave the citytaxi.co.in entries alone.
+You only need to **trigger** it. There are two paths.
 
 ---
 
-Approve to proceed and I'll batch all the code changes in one pass.
+### Path A — Push the latest commit (preferred, fully automatic)
+
+This runs as soon as a commit lands on `main`.
+
+| # | Where | What to do |
+|---|-------|-----------|
+| 1 | Lovable editor | Click **Publish** (top-right on desktop, or `…` → Publish on mobile) → **Update**. Lovable pushes your latest changes to the connected GitHub repo's `main` branch. |
+| 2 | GitHub | Open your repo → **Actions** tab. You should see two workflow runs starting: **Build dist** and **Deploy to Hostinger**. |
+| 3 | GitHub → Actions | Wait for **Deploy to Hostinger** to finish (≈3–5 min). Green checkmark = uploaded. |
+| 4 | Hostinger File Manager | Optional sanity check: open `public_html/` and confirm new folders exist for routes such as `airport-transfers/`, `tariff/`, `chennai/velachery/`, etc., each containing `index.html`. Confirm `.htaccess` was updated (size/date changed). |
+| 5 | Browser | Hard-refresh `https://cabschennai.in/tariff` and view source (`Ctrl+U`). The `<title>` should read **"Tariff & Pricing | Chennai Cabs…"** (not the homepage title) and `<link rel="canonical">` should match `/tariff`. |
+| 6 | Sandbox terminal | Re-run `node scripts/audit-seo-uniqueness.mjs`. Expected: **0 canonical mismatches** (down from 108). |
+| 7 | Google Search Console | Open the **Soft 404** and **Duplicate without user-selected canonical** issues → click **Validate fix** on each. |
+
+---
+
+### Path B — Manually trigger the deploy workflow (use if Path A's commit already pushed but the deploy didn't run)
+
+| # | Where | What to do |
+|---|-------|-----------|
+| 1 | GitHub | Repo → **Actions** tab |
+| 2 | Sidebar | Click the **Deploy to Hostinger** workflow |
+| 3 | Right side | Click **Run workflow** dropdown → branch `main` → **Run workflow** |
+| 4 | Same page | Wait for the run to finish, then continue at step 4 of Path A above |
+
+---
+
+### One-time prerequisites (verify only — likely already done)
+
+Before either path works, these GitHub repo secrets must exist (**Repo → Settings → Secrets and variables → Actions**):
+
+- `FTP_SERVER` — Hostinger FTP host (e.g. `ftp.cabschennai.in` or the IP from hPanel → Files → FTP Accounts)
+- `FTP_USERNAME` — FTP username from hPanel
+- `FTP_PASSWORD` — FTP password
+- `FTP_SERVER_DIR` *(optional)* — defaults to `/public_html/`. Set this only if your domain points to a different folder (e.g. `/public_html/cabschennai/`)
+
+If any of those are missing, the workflow fails immediately at the **Verify FTP secrets configured** step with a clear `::error::` message naming the missing one.
+
+---
+
+### Troubleshooting cheatsheet
+
+| Symptom | Likely cause | Fix |
+|---------|-------------|------|
+| Workflow fails at "Verify FTP secrets" | Secret missing/empty | Add it in GitHub → Settings → Secrets → Actions |
+| Workflow fails at "Build" | TypeScript error or audit script failed (e.g. orphan route content) | Click the failed step in GitHub Actions, read the log, fix in Lovable, push again |
+| Workflow green but site unchanged | Browser/CDN cache | Hard refresh (`Ctrl+Shift+R`). Wait 2–3 min for Hostinger LiteSpeed cache. Optional: hPanel → Advanced → Cache Manager → Purge All |
+| Per-route HTML missing 404 | `.htaccess` rule 5c not deployed (old file kept) | In Hostinger File Manager open `public_html/.htaccess`, confirm it contains the per-route HTML rule. If not, re-trigger Path B with `dangerous-clean-slate` left off (default) |
+| Audit still shows 108 mismatches after deploy | DNS or wrong folder | Confirm `FTP_SERVER_DIR` points at the folder that serves `cabschennai.in` |
+
+---
+
+### What I cannot do for you
+
+Pushing the commit (Path A step 1) and triggering/monitoring the GitHub Action (both paths) must happen in your browser — the Lovable agent has no Publish button, no GitHub Actions trigger, and no FTP credentials. Once you click Publish in Lovable (or Run workflow in GitHub Actions), everything else is automated.
+
+---
+
+Approve this plan and I'll switch back to build mode to (a) re-run the local SEO uniqueness audit and report the live status after you confirm the deploy completed, and (b) help diagnose any workflow failure logs you share.
