@@ -82,41 +82,19 @@ const TravelGuide = () => {
         ]
       },
       {
-        "@type": "HowTo",
-        "@id": "https://cabschennai.in/travel-guide#howto-mahabalipuram",
-        "name": "How to Reach Mahabalipuram from Chennai Airport",
-        "description": "Step-by-step guide to travel from Chennai Airport to Mahabalipuram",
-        "totalTime": "PT1H30M",
-        "step": [
+        "@type": "FAQPage",
+        "@id": "https://cabschennai.in/travel-guide#howto-mahabalipuram-faq",
+        "mainEntity": [
           {
-            "@type": "HowToStep",
-            "position": 1,
-            "name": "Exit Chennai Airport",
-            "text": "Exit Chennai International Airport and head towards the taxi pickup area"
-          },
-          {
-            "@type": "HowToStep",
-            "position": 2,
-            "name": "Take OMR/ECR Route",
-            "text": "Connect to Old Mahabalipuram Road (OMR) which merges into East Coast Road (ECR)"
-          },
-          {
-            "@type": "HowToStep",
-            "position": 3,
-            "name": "Follow ECR Coastal Highway",
-            "text": "Drive along the scenic East Coast Road passing Sholinganallur, Kelambakkam, and Kovalam"
-          },
-          {
-            "@type": "HowToStep",
-            "position": 4,
-            "name": "Arrive at Mahabalipuram",
-            "text": "Reach Mahabalipuram in approximately 1-1.5 hours covering 55-60 km"
+            "@type": "Question",
+            "name": "How do I reach Mahabalipuram from Chennai Airport?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Exit Chennai International Airport, head to the taxi pickup area, take Old Mahabalipuram Road (OMR) which merges into East Coast Road (ECR), drive past Sholinganallur, Kelambakkam and Kovalam, and arrive at Mahabalipuram in roughly 1 to 1.5 hours covering 55-60 km."
+            }
           }
         ]
       },
-      {
-        "@type": "FAQPage",
-        "@id": "https://cabschennai.in/travel-guide#faq",
         "mainEntity": [
           {
             "@type": "Question",

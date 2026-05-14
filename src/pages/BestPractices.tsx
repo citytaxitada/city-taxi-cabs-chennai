@@ -85,24 +85,32 @@ const BestPractices = () => {
         }
       },
       {
-        "@type": "HowTo",
-        "name": "How to Book a Cab Safely with City Cabs Chennai",
-        "description": "Step-by-step guide to booking and using cab services safely",
-        "step": [
+        "@type": "FAQPage",
+        "@id": "https://cabschennai.in/best-practices#booking-faq",
+        "mainEntity": [
           {
-            "@type": "HowToStep",
-            "name": "Plan Ahead",
-            "text": "Book at least 24 hours in advance for outstation trips and provide accurate pickup/drop-off locations"
+            "@type": "Question",
+            "name": "How should I plan ahead when booking a cab?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Book at least 24 hours in advance for outstation trips and provide accurate pickup and drop-off locations to ensure availability and a smoother experience."
+            }
           },
           {
-            "@type": "HowToStep",
-            "name": "Verify Driver",
-            "text": "Check driver name and vehicle number before boarding"
+            "@type": "Question",
+            "name": "How do I verify my cab driver before boarding?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Check the driver name and vehicle number against the booking confirmation before boarding. Decline the ride if either does not match."
+            }
           },
           {
-            "@type": "HowToStep",
-            "name": "Safety First",
-            "text": "Share trip details with family, wear seat belts, and report any issues immediately"
+            "@type": "Question",
+            "name": "What safety steps should I follow during the ride?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Share trip details with family, wear seat belts at all times, and report any issues to City Cabs Chennai support immediately on +91 84282 97982."
+            }
           }
         ]
       },

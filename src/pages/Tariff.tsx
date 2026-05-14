@@ -433,19 +433,20 @@ const Tariff = () => {
           },
         })),
       },
-      // HowTo schema for booking
+      // Booking-steps Q&A (replaces deprecated HowTo schema)
       {
-        "@type": "HowTo",
-        name: "How to Book Chennai Outstation Cab",
-        description: "Simple steps to book a cab from Chennai for outstation, airport transfer, or local trips",
-        step: [
-          { "@type": "HowToStep", position: 1, text: "Visit cabschennai.in or call +91 84282 97982" },
-          { "@type": "HowToStep", position: 2, text: "Enter pickup location, drop location, and travel date" },
-          { "@type": "HowToStep", position: 3, text: "Select vehicle type: Sedan, SUV, or Maxi Cab" },
-          { "@type": "HowToStep", position: 4, text: "Review fare estimate and confirm booking" },
-          { "@type": "HowToStep", position: 5, text: "Receive confirmation via WhatsApp with driver details" },
+        "@type": "FAQPage",
+        "@id": "https://cabschennai.in/tariff#booking-faq",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "How do I book a Chennai outstation cab?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Visit cabschennai.in or call +91 84282 97982, enter pickup, drop and travel date, choose Sedan, SUV or Maxi Cab, review the fare and confirm — you receive a WhatsApp confirmation with driver details within minutes.",
+            },
+          },
         ],
-        totalTime: "PT5M",
       },
       // LocalBusiness
       {
