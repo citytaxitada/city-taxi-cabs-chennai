@@ -58,3 +58,28 @@ _Updated: 27 Apr 2026 (post Phase 1-3 fixes)_
 - Build `scripts/validate-jsonld.mjs` for CI-time JSON-LD validation.
 - Populate `internalLinksMap.ts` and add 6 contextual inbound links per route in `RelatedRoutes.tsx` (lifts the current 143-internal-link ceiling).
 - Stop blanket-bumping sitemap `lastmod` — only update for genuinely changed pages.
+
+---
+
+## 2026-05-14 Critical+High Audit Round (delivered)
+
+Implemented:
+- Per-route HTML rule (`.htaccess` rule 5c) — pending Hostinger deploy.
+- All 9 service landing pages now confirmed to ship `BreadcrumbList` + `LocalBusiness` (with `aggregateRating` 4.8 / 2,450 ratings) JSON-LD.
+- Removed deprecated `HowTo` schema from `TravelGuide`, `BestPractices`, `Tariff` and replaced with equivalent `FAQPage` Q&A.
+- New `scripts/refresh-sitemap-index.mjs` rewrites `sitemap-index.xml` `<lastmod>` from each child sitemap's max `<lastmod>` at every build.
+- `prebuild` now chains: refresh-sitemap-index → validate-sitemap → audit-route-content (CI gate).
+- `audit-route-content.mjs` now reports thin structured-content entries (Section 4, informational only).
+- `AdminSettings` now ships `<meta name="robots" content="noindex, nofollow">` (Admin / Auth / Reports already did).
+- Footer social links now carry `rel="me"` for Knowledge-Panel entity resolution.
+
+## Open flag — Footer social handles still on legacy brand
+
+The 5 social URLs in `src/components/Footer.tsx` resolve to `citytaxi.co.in`-branded profile handles:
+- facebook.com/www.citytaxi.co.in/
+- x.com/AirportTaxi_Cab
+- instagram.com/city_taxi_chennai/
+- linkedin.com/in/city-taxi-461053227/
+- youtube.com/@taxitrends
+
+This is a brand decision (rebrand vs. keep) and not a code fix. Decide before next audit cycle, then update Footer + JSON-LD `sameAs` arrays in one pass.

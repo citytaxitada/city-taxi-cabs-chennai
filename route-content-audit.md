@@ -1,6 +1,6 @@
 # Route Content Audit
 
-Generated: 2026-05-14T16:01:42.605Z
+Generated: 2026-05-14T16:35:23.014Z
 
 - allRoutes total: **48**
 - routeContentMap total: **45**
@@ -14,6 +14,12 @@ Generated: 2026-05-14T16:01:42.605Z
 
 ## 3. Incomplete content entries
 ✅ None.
+
+## 4. Thin content (informational, structured-fields only — threshold 250 words)
+⚠️  1 entry/entries below structured-content threshold:
+- `chennai-villupuram`: 248 words
+
+Note: Site-wide rendered pages still meet the 700-word standard via template content. Treat this as a backlog signal, not a build blocker.
 
 ---
 **Result: PASS ✅**

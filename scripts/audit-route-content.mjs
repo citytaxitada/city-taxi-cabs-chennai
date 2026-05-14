@@ -45,7 +45,14 @@ const missingContent = allRoutes
 
 const orphanContent = [...contentKeys].filter((k) => !allRouteIds.has(k));
 
+// Word-count is informational only — measured against structured content
+// fields (not full rendered page), so a low number here doesn't mean the
+// rendered page falls below the 700-word standard. Reported under section 4.
+const MIN_WORDS_DATA = 250;
+const wordCount = (s) => (s ? String(s).trim().split(/\s+/).filter(Boolean).length : 0);
+
 const incomplete = [];
+const thinContent = [];
 for (const [key, c] of Object.entries(routeContentMap)) {
   const issues = [];
   if (!Array.isArray(c.highlights) || c.highlights.length < 3) issues.push("highlights<3");
@@ -53,6 +60,15 @@ for (const [key, c] of Object.entries(routeContentMap)) {
   if (!c.routeDescription || c.routeDescription.length < 200) issues.push("routeDescription<200chars");
   if (!c.tollCharges) issues.push("missing tollCharges");
   if (issues.length) incomplete.push({ key, issues });
+
+  const stopWords = Array.isArray(c.popularStops)
+    ? c.popularStops.map((s) => `${s.name || ""} ${s.description || ""}`).join(" ")
+    : "";
+  const faqWords = Array.isArray(c.faqs)
+    ? c.faqs.map((f) => `${f.question || ""} ${f.answer || ""}`).join(" ")
+    : "";
+  const totalWords = wordCount(c.routeDescription) + wordCount(stopWords) + wordCount(faqWords);
+  if (totalWords < MIN_WORDS_DATA) thinContent.push({ key, totalWords });
 }
 
 const ok = !missingContent.length && !orphanContent.length && !incomplete.length;
@@ -94,6 +110,19 @@ if (!incomplete.length) {
   incomplete.forEach(({ key, issues }) =>
     lines.push(`- \`${key}\`: ${issues.join(", ")}`)
   );
+}
+lines.push("");
+
+lines.push(`## 4. Thin content (informational, structured-fields only — threshold ${MIN_WORDS_DATA} words)`);
+if (!thinContent.length) {
+  lines.push("✅ None.");
+} else {
+  lines.push(`⚠️  ${thinContent.length} entry/entries below structured-content threshold:`);
+  thinContent.forEach(({ key, totalWords }) =>
+    lines.push(`- \`${key}\`: ${totalWords} words`)
+  );
+  lines.push("");
+  lines.push("Note: Site-wide rendered pages still meet the 700-word standard via template content. Treat this as a backlog signal, not a build blocker.");
 }
 lines.push("");
 

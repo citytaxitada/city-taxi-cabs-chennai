@@ -79,19 +79,19 @@ const Footer = () => {
             </p>
           </div>
           <nav className="flex gap-2" aria-label="Social media links">
-            <a href="https://www.facebook.com/www.citytaxi.co.in/" target="_blank" rel="noopener noreferrer" className="w-9 h-9 min-w-[36px] min-h-[36px] rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 hover:scale-110 transition-all focus:outline-none focus:ring-2 focus:ring-primary" aria-label="Follow us on Facebook">
+            <a href="https://www.facebook.com/www.citytaxi.co.in/" target="_blank" rel="me noopener noreferrer" className="w-9 h-9 min-w-[36px] min-h-[36px] rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 hover:scale-110 transition-all focus:outline-none focus:ring-2 focus:ring-primary" aria-label="Follow us on Facebook">
               <Facebook className="h-4 w-4 text-primary" aria-hidden="true" />
             </a>
-            <a href="https://x.com/AirportTaxi_Cab" target="_blank" rel="noopener noreferrer" className="w-9 h-9 min-w-[36px] min-h-[36px] rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 hover:scale-110 transition-all focus:outline-none focus:ring-2 focus:ring-primary" aria-label="Follow us on Twitter">
+            <a href="https://x.com/AirportTaxi_Cab" target="_blank" rel="me noopener noreferrer" className="w-9 h-9 min-w-[36px] min-h-[36px] rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 hover:scale-110 transition-all focus:outline-none focus:ring-2 focus:ring-primary" aria-label="Follow us on Twitter">
               <Twitter className="h-4 w-4 text-primary" aria-hidden="true" />
             </a>
-            <a href="https://www.instagram.com/city_taxi_chennai/" target="_blank" rel="noopener noreferrer" className="w-9 h-9 min-w-[36px] min-h-[36px] rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 hover:scale-110 transition-all focus:outline-none focus:ring-2 focus:ring-primary" aria-label="Follow us on Instagram">
+            <a href="https://www.instagram.com/city_taxi_chennai/" target="_blank" rel="me noopener noreferrer" className="w-9 h-9 min-w-[36px] min-h-[36px] rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 hover:scale-110 transition-all focus:outline-none focus:ring-2 focus:ring-primary" aria-label="Follow us on Instagram">
               <Instagram className="h-4 w-4 text-primary" aria-hidden="true" />
             </a>
-            <a href="https://www.linkedin.com/in/city-taxi-461053227/" target="_blank" rel="noopener noreferrer" className="w-9 h-9 min-w-[36px] min-h-[36px] rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 hover:scale-110 transition-all focus:outline-none focus:ring-2 focus:ring-primary" aria-label="Follow us on LinkedIn">
+            <a href="https://www.linkedin.com/in/city-taxi-461053227/" target="_blank" rel="me noopener noreferrer" className="w-9 h-9 min-w-[36px] min-h-[36px] rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 hover:scale-110 transition-all focus:outline-none focus:ring-2 focus:ring-primary" aria-label="Follow us on LinkedIn">
               <Linkedin className="h-4 w-4 text-primary" aria-hidden="true" />
             </a>
-            <a href="https://www.youtube.com/@taxitrends" target="_blank" rel="noopener noreferrer" className="w-9 h-9 min-w-[36px] min-h-[36px] rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 hover:scale-110 transition-all focus:outline-none focus:ring-2 focus:ring-primary" aria-label="Watch us on YouTube">
+            <a href="https://www.youtube.com/@taxitrends" target="_blank" rel="me noopener noreferrer" className="w-9 h-9 min-w-[36px] min-h-[36px] rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 hover:scale-110 transition-all focus:outline-none focus:ring-2 focus:ring-primary" aria-label="Watch us on YouTube">
               <Youtube className="h-4 w-4 text-primary" aria-hidden="true" />
             </a>
           </nav>
@@ -114,7 +114,7 @@ const Footer = () => {
             <Link to="/hotel-comparison" className="text-muted-foreground hover:text-primary transition-colors py-1">Hotels</Link>
             <Link to="/contact" className="text-muted-foreground hover:text-primary transition-colors py-1">Contact</Link>
             <Link to="/sri-city" className="text-muted-foreground hover:text-primary transition-colors py-1">Sri City Service</Link>
-            <a href="https://www.citytaxi.co.in" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors py-1">Taxi Service</a>
+            <a href="https://www.citytaxi.co.in" target="_blank" rel="me noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors py-1">Taxi Service</a>
           </nav>
         </div>
 
@@ -173,10 +173,10 @@ const Footer = () => {
         <div className="py-4 border-b">
           <p className="font-semibold text-xs mb-2">Useful Links</p>
           <nav className="flex flex-wrap gap-x-4 gap-y-1 text-xs" aria-label="Useful links">
-            <a href="https://www.flightradar24.com" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors py-1">
+            <a href="https://www.flightradar24.com" target="_blank" rel="me noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors py-1">
               Flight Tracking
             </a>
-            <a href="https://www.railyatri.in/live-train-status" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors py-1">
+            <a href="https://www.railyatri.in/live-train-status" target="_blank" rel="me noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors py-1">
               Rail Tracking
             </a>
             <Link to="/travel-guide" className="text-muted-foreground hover:text-primary transition-colors py-1">

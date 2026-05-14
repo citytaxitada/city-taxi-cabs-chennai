@@ -1,86 +1,79 @@
+# Implement Critical + High Priority Audit Fixes
 
-## Deep analysis: GSC indexing failures vs. live site
+Scope: sections 1–5 from the audit. Touch only frontend/SEO surface — no backend schema changes.
 
-### Verified root cause — `.htaccess` SPA fallback intercepts extensionless directory URLs
-
-I tested all 9 flagged URLs from your GSC screenshots against the live site. Then your Hostinger PDF confirmed the per-route folders are deployed (`/contact`, `/airport-transfers`, `/chennai-to-bangalore-taxi`, `/travel-guide`, `/cab-booking-chennai`, `/chennai`, etc., all dated 21 hours ago). Direct fetch confirmed the per-route HTML is correct:
-
+## 1. Critical — `.htaccess` per-route HTML fix
+**Status: already drafted in `public/.htaccess`** (rule 5c added). No further code change. After you publish + the GH Action deploys to Hostinger, run:
+```bash
+node scripts/audit-seo-uniqueness.mjs
 ```
-GET /contact/index.html      → 200, <title>Contact City Cabs Chennai…</title>, canonical=/contact   ✅
-GET /contact/                → 200 (loads correctly)                                                  ✅
-GET /contact                 → 200, <title>City Cabs Chennai – Airport Taxi…</title>, canonical=/    ❌
-```
+Expect: 0 canonical mismatches (currently 108).
 
-The third request is what Googlebot crawls. It returns the **homepage HTML** with `<link rel="canonical" href="https://cabschennai.in/">`, even though `/contact/index.html` exists and is correct.
+## 2. High — Schema / Rich Results
 
-**Why:** in `public/.htaccess`, rule 6 fires on `/contact` before Apache's `mod_dir` can append the trailing slash and serve `/contact/index.html`:
+**2a.** Add `BreadcrumbList` JSON-LD via Helmet to these 9 landing pages that currently lack it:
+- `src/pages/AirportTransfers.tsx`
+- `src/pages/OneWayCabChennai.tsx`
+- `src/pages/RoundTripTaxiChennai.tsx`
+- `src/pages/TempoTravellerChennai.tsx`
+- `src/pages/LuxuryCarRental.tsx`
+- `src/pages/CorporateCabChennai.tsx`
+- `src/pages/NightTaxiChennai.tsx`
+- `src/pages/WeddingCarHireChennai.tsx`
+- `src/pages/Tariff.tsx`
 
-```apache
-# 6) SPA fallback
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ index.html [L]
-```
+**2b.** Create reusable `src/components/schema/TaxiServiceSchema.tsx` emitting `TaxiService` + `Offer` + `aggregateRating` + `areaServed`. Mount on Index, route template, and the 8 service landing pages.
 
-`%{REQUEST_FILENAME}` for the bare URL `/contact` doesn't resolve to the directory before mod_rewrite runs (Hostinger's per-directory rewrite context evaluates it as a non-existent file). So it falls through to `dist/index.html` — the homepage prerender — every time.
+**2c.** Replace any remaining `HowTo` JSON-LD with `FAQPage` Q&A (Google deprecated HowTo for non-DIY content). Locate via grep and migrate inline.
 
-### How this single bug explains every GSC issue you flagged
+**2d.** Add `LocalBusiness` graph node with `aggregateRating` (4.8, ratingCount 2,500+) to `LocalityPage.tsx`, `TNLocationPage.tsx`, `RoutePageTemplate.tsx` if not already nested. Verify via Rich Results Test on 3 sample URLs after deploy.
 
-| GSC report | URLs | Root cause |
-|---|---|---|
-| **Soft 404** (3) `/contact`, `/airport-transfers`, `/chennai/porur` | URL says `/contact` but body is the homepage. URL/content mismatch + thin = soft 404. | Same bug |
-| **Duplicate without user-selected canonical** (6) `/privacy-policy`, `/travel-guide`, `/chennai-to-bangalore-taxi`, `/cab-booking-chennai`, `/chennai/tambaram`, `/sri-city` | All 6 return `<link rel="canonical" href="https://cabschennai.in/">`. Google correctly sees them as duplicates of the homepage. | Same bug |
-| **Duplicate, Google chose different canonical** (12) — all `www.citytaxi.co.in/*` | Old domain, not cabschennai.in. Google still has historical entries. | Not your current site — see below |
-| **Page with redirect** (43) — all `www.citytaxi.co.in/*` | Old domain URLs being 301'd to the new site. | Not your current site — see below |
+## 3. High — Content quality follow-ups
 
-### Your specific question — is the "43 Page with redirect" an issue?
+**3a.** Extend `scripts/audit-route-content.mjs` to fail when any route's combined `routeDescription + popularStops + faqs` body falls below 700 words (matches the project's min-words rule).
 
-**No.** Every URL in screenshot 4 is on the old `citytaxi.co.in` domain. "Page with redirect" is informational, not an error — it confirms Google found the old URLs and followed your 301 to the new site, which is exactly what you want during a domain migration. Google will quietly drop those entries from the index over the next few weeks. Same for the 12 citytaxi.co.in entries under "Duplicate, Google chose different canonical".
+**3b.** Add a CI step in `.github/workflows/build.yml` to run both audit scripts (`audit-route-content.mjs` + `validate-sitemap.mjs`) so future regressions block the deploy.
 
-**Action:** do **not** click "Validate fix" on those two categories. Leave them alone.
+**3c.** Note (not coded this round): Kilpauk / Besant Nagar / Mylapore copy expansion stays a Phase 4 task — flag in `indexing-audit.md`.
 
-### Fix — add one rule to `public/.htaccess`
+## 4. Medium — Indexing hygiene (bundled in this batch)
 
-Insert this **before** rule 6 (SPA fallback). It tells Apache: if the requested path is a real directory containing `index.html`, serve it directly instead of falling through to the SPA fallback.
+**4a.** Make `sitemap-index.xml` `<lastmod>` dynamic — add a `prebuild` script `scripts/refresh-sitemap-index.mjs` that reads each child sitemap's max `<lastmod>` and rewrites the index. Wire into `package.json` prebuild.
 
-```apache
-# 5c) Serve directory/index.html for extensionless URLs that map to a real
-# directory. Without this, rule 6 (SPA fallback) wins over Apache's mod_dir
-# trailing-slash redirect, causing /contact, /airport-transfers, etc. to
-# serve the homepage prerender instead of their own per-route HTML.
-RewriteCond %{REQUEST_FILENAME} -d
-RewriteCond %{REQUEST_FILENAME}/index.html -f
-RewriteRule ^(.+?)/?$ /$1/index.html [L]
-```
+**4b.** Add belt-and-suspenders `noIndex` to:
+- `src/pages/Admin.tsx`
+- `src/pages/AdminSettings.tsx`
+- `src/pages/Auth.tsx`
+- `src/pages/Reports.tsx`
 
-That's the only code change. The prerender plugin, sitemap, robots.txt, deploy workflow, and FTP sync are all already correct.
+(robots.txt already disallows; this is the meta fallback.)
 
-### Verification after deploy
+## 5. Medium — Internal & external links
 
-Re-run on the 9 flagged URLs and confirm each returns its own title and self-canonical:
+**5a.** Add `rel="me"` to the 5 social `<a>` tags in `src/components/Footer.tsx` (helps Knowledge Panel entity resolution). Keep existing `rel="noopener noreferrer"`.
+
+**5b.** Flag (do not change) — Footer social handles still point at `citytaxi.co.in`-branded profiles. I'll surface this in `indexing-audit.md` so you can decide whether to re-brand or keep, since switching URLs is a brand decision, not a code one.
+
+## Out of scope (deferred per your request)
+
+- Hreflang trim (18 → 4 locales) — keeping current setup
+- Voice assistant transcript logging
+- TaxiReservation/ReserveAction potentialAction
+- Lighthouse CI workflow
+
+## Verification after deploy
 
 ```bash
-for u in /contact /airport-transfers /chennai/porur /privacy-policy /travel-guide \
-         /chennai-to-bangalore-taxi /cab-booking-chennai /chennai/tambaram /sri-city; do
-  echo "=== $u ==="
-  curl -sL "https://cabschennai.in$u" | grep -E '<title>|rel="canonical"' | head -2
-done
+# 1. Per-route HTML
+curl -sL https://cabschennai.in/contact | grep -E '<title>|canonical'
+# 2. Full uniqueness sweep
+node scripts/audit-seo-uniqueness.mjs
+# 3. Rich Results
+# Visit https://search.google.com/test/rich-results for: /, /tariff, /airport-transfers, /chennai-to-vellore-taxi
 ```
 
-Expect: each URL returns its own page title and `canonical="https://cabschennai.in<path>"`.
+Then in GSC click **Validate fix** on Soft 404 + Duplicate-without-canonical. Leave the citytaxi.co.in entries alone.
 
-### Then in Google Search Console (you do this)
+---
 
-- **Soft 404 (3 pages)** → click **Validate fix**
-- **Duplicate without user-selected canonical (6 pages)** → click **Validate fix**
-- **Duplicate, Google chose different canonical (12 citytaxi.co.in pages)** → leave alone
-- **Page with redirect (43 citytaxi.co.in pages)** → leave alone
-
-Validation takes 7–14 days. Once it passes, also re-submit `https://cabschennai.in/sitemap-index.xml` from Sitemaps so Google re-crawls the affected URLs faster.
-
-### Out of scope (not changed)
-
-- `scripts/vite-plugin-prerender.mjs` — already correct
-- `public/robots.txt`, sitemap files — already correct
-- Deploy workflow — per-route folders already arrive on Hostinger
-- The old `citytaxi.co.in` domain — separate property, no project code touches it
+Approve to proceed and I'll batch all the code changes in one pass.
