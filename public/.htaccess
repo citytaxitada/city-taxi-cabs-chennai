@@ -47,6 +47,15 @@
   # 5b) Serve all remaining sitemap*.xml files as-is.
   RewriteRule ^sitemap.*\.xml$    - [L]
 
+  # 5c) Serve directory/index.html for extensionless URLs that map to a real
+  # directory. Without this, rule 6 (SPA fallback) wins over Apache's mod_dir
+  # trailing-slash redirect, causing /contact, /airport-transfers, etc. to
+  # serve the homepage prerender instead of their own per-route HTML —
+  # which Google flags as Soft 404 / Duplicate-without-canonical.
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.+?)/?$ /$1/index.html [L]
+
   # 6) SPA fallback - send all unknown paths to index.html so React Router handles them
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
