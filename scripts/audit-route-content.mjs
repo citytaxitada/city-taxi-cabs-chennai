@@ -45,6 +45,9 @@ const missingContent = allRoutes
 
 const orphanContent = [...contentKeys].filter((k) => !allRouteIds.has(k));
 
+const MIN_WORDS = 700;
+const wordCount = (s) => (s ? String(s).trim().split(/\s+/).filter(Boolean).length : 0);
+
 const incomplete = [];
 for (const [key, c] of Object.entries(routeContentMap)) {
   const issues = [];
@@ -52,6 +55,17 @@ for (const [key, c] of Object.entries(routeContentMap)) {
   if (!Array.isArray(c.faqs) || c.faqs.length < 3) issues.push("faqs<3");
   if (!c.routeDescription || c.routeDescription.length < 200) issues.push("routeDescription<200chars");
   if (!c.tollCharges) issues.push("missing tollCharges");
+
+  // Combined word-count gate (routeDescription + popularStops + faqs Q&A bodies)
+  const stopWords = Array.isArray(c.popularStops)
+    ? c.popularStops.map((s) => `${s.name || ""} ${s.description || ""}`).join(" ")
+    : "";
+  const faqWords = Array.isArray(c.faqs)
+    ? c.faqs.map((f) => `${f.question || ""} ${f.answer || ""}`).join(" ")
+    : "";
+  const totalWords = wordCount(c.routeDescription) + wordCount(stopWords) + wordCount(faqWords);
+  if (totalWords < MIN_WORDS) issues.push(`totalWords=${totalWords}<${MIN_WORDS}`);
+
   if (issues.length) incomplete.push({ key, issues });
 }
 
