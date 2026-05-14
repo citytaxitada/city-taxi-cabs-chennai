@@ -95,6 +95,9 @@ const TravelGuide = () => {
           }
         ]
       },
+      {
+        "@type": "FAQPage",
+        "@id": "https://cabschennai.in/travel-guide#faq",
         "mainEntity": [
           {
             "@type": "Question",
