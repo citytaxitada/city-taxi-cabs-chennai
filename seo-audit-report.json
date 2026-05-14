@@ -1,0 +1,1860 @@
+{
+  "base": "https://cabschennai.in",
+  "runAt": "2026-05-14T16:01:47.816Z",
+  "counts": {
+    "total": 108,
+    "passed": 0,
+    "failed": 108,
+    "duplicateCanonicalGroups": 1,
+    "duplicateTitleGroups": 1
+  },
+  "duplicateCanonicals": [
+    {
+      "url": "https://cabschennai.in",
+      "count": 108
+    }
+  ],
+  "duplicateTitles": [
+    {
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "count": 108
+    }
+  ],
+  "rows": [
+    {
+      "url": "https://cabschennai.in/",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/outstation-taxi-chennai",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/outstation-taxi-chennai got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/one-way-cab-chennai",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/one-way-cab-chennai got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/airport-transfers",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/airport-transfers got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/cab-booking-chennai",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/cab-booking-chennai got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/round-trip-taxi-chennai",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/round-trip-taxi-chennai got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/services",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/services got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/routes",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/routes got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/locations",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/locations got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/luxury-car-rental-chennai",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/luxury-car-rental-chennai got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/tempo-traveller-chennai",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/tempo-traveller-chennai got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/corporate-cab-chennai",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/corporate-cab-chennai got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/night-taxi-chennai",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/night-taxi-chennai got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/wedding-car-hire-chennai",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/wedding-car-hire-chennai got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/tariff",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/tariff got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/faq",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/faq got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/tamil-nadu",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/tamil-nadu got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/about",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/about got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/contact",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/contact got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/blog",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/blog got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/travel-guide",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/travel-guide got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/hotel-comparison",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/hotel-comparison got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/sri-city",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/sri-city got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-pondicherry-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-pondicherry-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-tirupati-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-tirupati-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-bangalore-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-bangalore-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-mahabalipuram-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-mahabalipuram-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-madurai-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-madurai-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-coimbatore-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-coimbatore-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-thanjavur-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-thanjavur-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-rameswaram-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-rameswaram-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-kodaikanal-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-kodaikanal-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-ooty-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-ooty-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-kumbakonam-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-kumbakonam-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-trichy-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-trichy-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-mysore-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-mysore-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-yelagiri-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-yelagiri-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-yercaud-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-yercaud-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-chidambaram-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-chidambaram-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-thiruvannamalai-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-thiruvannamalai-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-cuddalore-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-cuddalore-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-salem-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-salem-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-hosur-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-hosur-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-nagapattinam-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-nagapattinam-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-kanyakumari-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-kanyakumari-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-hyderabad-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-hyderabad-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-vijayawada-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-vijayawada-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-auroville-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-auroville-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-sriperumbudur-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-sriperumbudur-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-tiruttani-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-tiruttani-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-tindivanam-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-tindivanam-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-villupuram-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-villupuram-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-tirunelveli-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-tirunelveli-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-tuticorin-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-tuticorin-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-karaikal-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-karaikal-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-karur-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-karur-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-erode-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-erode-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-namakkal-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-namakkal-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-dindigul-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-dindigul-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-pudukkottai-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-pudukkottai-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-sivagangai-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-sivagangai-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-theni-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-theni-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-krishnagiri-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-krishnagiri-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-dharmapuri-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-dharmapuri-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-arakkonam-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-arakkonam-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-nellore-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-nellore-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-gummidipoondi-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-gummidipoondi-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-sullurupeta-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-sullurupeta-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-sricity-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-sricity-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-kanchipuram-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-kanchipuram-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai-to-vellore-taxi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai-to-vellore-taxi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai/adyar",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai/adyar got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai/anna-nagar",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai/anna-nagar got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai/besant-nagar",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai/besant-nagar got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai/ecr",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai/ecr got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai/egmore",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai/egmore got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai/guindy",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai/guindy got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai/kodambakkam",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai/kodambakkam got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai/kolathur",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai/kolathur got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai/medavakkam",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai/medavakkam got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai/mogappair",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai/mogappair got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai/mylapore",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai/mylapore got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai/nungambakkam",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai/nungambakkam got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai/omr",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai/omr got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai/perambur",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai/perambur got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai/perungudi",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai/perungudi got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai/porur",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai/porur got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai/sholinganallur",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai/sholinganallur got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai/t-nagar",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai/t-nagar got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai/tambaram",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai/tambaram got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai/thiruvanmiyur",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai/thiruvanmiyur got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai/vadapalani",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai/vadapalani got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/chennai/velachery",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/chennai/velachery got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/tamil-nadu/coimbatore",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/tamil-nadu/coimbatore got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/tamil-nadu/madurai",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/tamil-nadu/madurai got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/tamil-nadu/tiruchirappalli",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/tamil-nadu/tiruchirappalli got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/tamil-nadu/salem",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/tamil-nadu/salem got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/tamil-nadu/vellore",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/tamil-nadu/vellore got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/tamil-nadu/tirunelveli",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/tamil-nadu/tirunelveli got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/tamil-nadu/erode",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/tamil-nadu/erode got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/tamil-nadu/tirupur",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/tamil-nadu/tirupur got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/tamil-nadu/thanjavur",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/tamil-nadu/thanjavur got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/tamil-nadu/kanchipuram",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/tamil-nadu/kanchipuram got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/tamil-nadu/thiruvallur",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/tamil-nadu/thiruvallur got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/tamil-nadu/cuddalore",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/tamil-nadu/cuddalore got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/tamil-nadu/dindigul",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/tamil-nadu/dindigul got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/tamil-nadu/kanniyakumari",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/tamil-nadu/kanniyakumari got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    },
+    {
+      "url": "https://cabschennai.in/tamil-nadu/krishnagiri",
+      "status": 200,
+      "title": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "canonical": "https://cabschennai.in/",
+      "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rides. Transparent fares, verified drivers, instant confirmation. Call +91 84282 97982.",
+      "ogTitle": "City Cabs Chennai – Airport Taxi &amp; Outstation Cabs 24/7",
+      "ogUrl": "https://cabschennai.in/",
+      "h1": "City Cabs Chennai",
+      "jsonLdCount": 2,
+      "failures": [
+        "canonical mismatch (want=https://cabschennai.in/tamil-nadu/krishnagiri got=https://cabschennai.in)",
+        "duplicate canonical (108x)",
+        "duplicate title (108x)",
+        "duplicate description (108x)"
+      ]
+    }
+  ]
+}
