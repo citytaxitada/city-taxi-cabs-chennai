@@ -93,48 +93,6 @@ const Routes = () => {
         ]
       },
       {
-        "@type": "LocalBusiness",
-        "@id": "https://cabschennai.in/#localbusiness",
-        "name": "City Cabs Chennai",
-        "image": "https://cabschennai.in/city-cabs-logo-new.webp",
-        "telephone": "+91-8428297982",
-        "email": "booking@cabschennai.in",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
-          "addressLocality": "Chennai",
-          "addressRegion": "Tamil Nadu",
-          "postalCode": "600101",
-          "addressCountry": "IN"
-        },
-        "priceRange": "₹₹",
-        "openingHoursSpecification": {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-          "opens": "00:00",
-          "closes": "23:59"
-        },
-        "sameAs": [
-          "https://www.facebook.com/www.citytaxi.co.in/",
-          "https://x.com/AirportTaxi_Cab",
-          "https://www.instagram.com/city_taxi_chennai/",
-          "https://www.linkedin.com/in/city-taxi-461053227/",
-          "https://www.youtube.com/@taxitrends"
-        ],
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.8",
-          "bestRating": "5",
-          "worstRating": "1",
-          "ratingCount": "2450",
-          "reviewCount": "1850"
-        },
-        "review": [
-          { "@type": "Review", "author": { "@type": "Person", "name": "Saravanan P" }, "datePublished": "2025-10-22", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "Took Chennai to Pondicherry route via ECR. Driver suggested the best stops along the way. Comfortable sedan, transparent fare. Will book again for outstation trips." },
-          { "@type": "Review", "author": { "@type": "Person", "name": "Gomathi Devi" }, "datePublished": "2025-08-30", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "Family pilgrimage from Chennai to Tirupati. Driver knew the temple routes perfectly. Clean SUV, safe driving. Best cab for popular outstation routes." }
-        ]
-      },
-      {
         "@type": "ItemList",
         "name": "Popular Outstation Routes from Chennai",
         "numberOfItems": allRoutes.length,
