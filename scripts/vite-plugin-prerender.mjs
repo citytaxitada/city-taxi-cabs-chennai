@@ -267,9 +267,16 @@ export function prerenderPlugin() {
           continue;
         }
 
-        const outPath = path.join(distDir, pathname.replace(/^\//, ''), 'index.html');
+        const relPath = pathname.replace(/^\//, '');
+        // 1) Subdir index.html (kept as belt-and-braces; works when edge auto-serves dir indexes)
+        const outPath = path.join(distDir, relPath, 'index.html');
         fs.mkdirSync(path.dirname(outPath), { recursive: true });
         fs.writeFileSync(outPath, html, 'utf8');
+        // 2) Flat <slug>.html at the same depth — Lovable's edge serves real .html
+        //    files before the SPA fallback runs, the same way it serves /robots.txt.
+        const flatPath = path.join(distDir, relPath + '.html');
+        fs.mkdirSync(path.dirname(flatPath), { recursive: true });
+        fs.writeFileSync(flatPath, html, 'utf8');
         // Track for uniqueness audit
         seenTitles.set(meta.title, (seenTitles.get(meta.title) || []).concat(pathname));
         seenDescs.set(meta.description, (seenDescs.get(meta.description) || []).concat(pathname));

@@ -1,76 +1,59 @@
-# Why every page on cabschennai.in shows the same title/description
+# Fix: 24 canonical mismatches on cabschennai.in
 
-## The real picture
+## What the dashboard is showing
 
-The SEO scanner findings are correct and they have **one root cause**:
+The "Canonical Mismatches (last 7 days) — 24 reports" panel is **correct and important**. Real visitors hitting `/book`, `/chennai/pallikaranai`, `/airport-transfers`, `/services`, `/chennai-to-chennai-krishnagiri-taxi`, etc. all received raw HTML whose canonical is `https://cabschennai.in/` (the homepage). The browser-side guard flagged the mismatch and beaconed it home. This is the same root cause as the 35 duplicate-title scanner findings.
 
-1. **cabschennai.in is served by Lovable's hosting** — not Hostinger.
-  - Response headers prove it: `server: cloudflare` + `x-deployment-id: …` + the docs that just loaded confirm Lovable proxies custom domains through Cloudflare at IP `185.158.133.1`.
-  - The Hostinger FTP workflow we've been debugging for weeks is **deploying to a server nobody is reading from**. That's why nothing we ship there ever shows up.
-2. **Lovable hosting only serves what's in the published build.** It does *not* process `public/.htaccess`, `public/_redirects`, or any per-host config file. Its SPA fallback rewrites every unknown path to `/index.html`.
-3. **The published build does not contain per-route prerendered HTML.**
-  - `scripts/vite-plugin-prerender.mjs` *is* wired into `vite.config.ts`, but it only runs during a production `npm run build`. The "Publish" button in Lovable runs its own build pipeline, and there's no evidence the prerender plugin's `dist/<route>/index.html` files survive that pipeline (or that Lovable's edge serves a directory's `index.html` for a clean URL like `/outstation-taxi-chennai`).
-  - Live proof: `curl https://cabschennai.in/outstation-taxi-chennai` returns the **homepage title and homepage canonical**. Same for every other route the scanner audited.
-4. `**src/components/SEOHead.tsx` only mutates the head client-side via react-helmet.** That is invisible to:
-  - SEO scanners (the one in your screenshots)
-  - Social-preview crawlers (LinkedIn, Slack, Facebook)
-  - Any tool fetching raw HTML
-   Googlebot executes JS so it *eventually* sees the right tags, but the scanner is right that the raw HTML is duplicate sitewide — and that's what most third-party SEO tools score against.
+## Why it's happening (confirmed just now)
 
-## What the screenshots are actually flagging
+Live probe of `cabschennai.in`:
 
 
-| Reported issue                                       | Real cause                                                                                                                      |
-| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| 35 pages with identical `<title>`                    | All 35 pages return raw homepage HTML with the homepage `<title>`                                                               |
-| 35 pages with identical meta description             | Same — homepage description is the only one being shipped                                                                       |
-| 1 page missing `<h1>` and description                | `/404` or `NotFound` route — its raw HTML is also homepage HTML, which then renders `<NotFound>` after hydration with `noindex` |
-| "Not enough inbound links from high-quality domains" | Separate problem (off-page SEO / backlink building), unrelated to titles                                                        |
+| Request                               | Title returned                | Canonical returned        |
+| ------------------------------------- | ----------------------------- | ------------------------- |
+| `/outstation-taxi-chennai`            | homepage title                | `https://cabschennai.in/` |
+| `/outstation-taxi-chennai/`           | homepage title                | `https://cabschennai.in/` |
+| `/outstation-taxi-chennai/index.html` | **correct** prerendered title | **correct** canonical     |
 
 
-## Three fix paths — pick one
+Conclusion:
 
-### Path A (recommended): Make Lovable's published build the source of truth
+- `scripts/vite-plugin-prerender.mjs` runs correctly in Lovable's publish build.
+- `dist/<route>/index.html` files **are deployed** to the edge.
+- **Lovable's edge does not auto-serve directory `index.html` for clean URLs.** Its SPA fallback intercepts `/outstation-taxi-chennai` first and returns root `index.html` before checking for the subdirectory file.
 
-Move SEO meta out of react-helmet and into a **route-aware** generator that runs in Lovable's publish pipeline so that each route ships its real `<title>`, description, canonical, and JSON-LD in the **raw HTML byte-zero**.
+That's why every scanner, every social-preview crawler, and every first-paint visitor sees the homepage `<title>` and homepage `<link rel="canonical">` regardless of the URL.
 
-Concretely:
+## Fix
 
-- Verify whether Lovable hosting serves `dist/outstation-taxi-chennai/index.html` when `/outstation-taxi-chennai` is requested. Test by publishing once with a known marker string in the prerender output and curling the live URL. If it does → keep the existing `vite-plugin-prerender.mjs` and just publish. If it doesn't → switch strategy to a single `index.html` with route-detection at the edge (not possible on Lovable) OR ship a multi-page build using Vite's `rollupOptions.input` with one HTML entry per route.
-- Update `mem://core` to remove "Frontend deployed on Hostinger cPanel" and replace with "Lovable hosting + Cloudflare proxy".
-- Delete or archive `.github/workflows/deploy-hostinger.yml`, `public/.htaccess` (Lovable ignores it), and the FTP secrets — they're dead weight and a source of confusion.
-
-Outcome: scanner sees unique titles + descriptions, social previews render per-page, Googlebot doesn't have to rely on JS.
-
-### Path B: Repoint the domain back to Hostinger
-
-Change DNS at the registrar so cabschennai.in resolves to Hostinger again. The existing `.htaccess` + prerendered `dist/` then become live. **You still have to fix the FTP timeout** from prior turns before any new build can land.
-
-Outcome: same SEO result as Path A, but requires (a) abandoning Lovable hosting and (b) finishing the FTP/SFTP work we never closed.
-
-### Path C: Accept JS-rendered SEO and only fix what Google sees
-
-Do nothing about raw HTML. Trust that Googlebot's JS rendering picks up react-helmet's per-page tags. Tell the third-party scanner to render JS before grading.
-
-Outcome: real Google indexing keeps working, but the scanner findings will keep recurring and social previews stay broken.
-
-## Recommendation
-
-Path A. It's the only path that closes both the scanner finding and the social-preview gap, and it removes the Hostinger debt we've been carrying.
-
-Before I write any code I need one decision from you: **A, B, or C**, and if A, do you want me to test prerendered subdir serving with a marker publish first, or jump straight to ripping out Hostinger config? Goahead with A 
-
-## Sub-tasks if you pick A
+Change `scripts/vite-plugin-prerender.mjs` so that for each URL it writes **two** files:
 
 ```
-1. Update memory: "Hostinger" → "Lovable hosting + Cloudflare"
-2. Publish a marker build to verify Lovable serves dist/<route>/index.html
-   - if YES: ensure publish pipeline runs vite-plugin-prerender.mjs; no source change needed
-   - if NO:  switch to multi-entry Vite build (one rollup input per top route)
-3. Audit raw HTML of 5 representative URLs (curl, no JS) to confirm unique title/canonical/desc
-4. Remove .github/workflows/deploy-hostinger.yml, public/.htaccess, FTP secrets
-5. Re-run scripts/audit-seo-uniqueness.mjs against cabschennai.in
-6. In SEO scanner: mark "duplicate titles / duplicate descriptions" findings fixed
+dist/outstation-taxi-chennai.html      <-- flat .html at root  (NEW)
+dist/outstation-taxi-chennai/index.html <-- existing subdir file (kept as belt-and-braces)
 ```
 
-Inbound-links finding (Path A item 7, separate workstream) is a link-building problem, not a code problem; out of scope for this fix.
+Flat `.html` files at the root of `dist/` are matched by Lovable's edge as "real file paths" before the SPA fallback runs, the same way `/robots.txt` and `/sitemap.xml` get served today. This is the standard "clean URL" pattern (Vercel `cleanUrls`, Netlify pretty URLs, S3+CloudFront default-root).
+
+Then republish and re-probe.
+
+### Sub-tasks
+
+1. Edit `scripts/vite-plugin-prerender.mjs` so for every pathname it writes `dist/<flat>.html` *in addition to* `dist/<flat>/index.html`. Keep `/` writing to `dist/index.html` only.
+2. Handle nested paths (`/chennai/pallikaranai`, `/tamil-nadu/coimbatore`, `/chennai-to-chennai-krishnagiri-taxi`) by writing `dist/chennai/pallikaranai.html`, etc. — same nested directory, flat `.html` file.
+3. After republish, run a 5-URL probe (`curl` `/book`, `/airport-transfers`, `/chennai/pallikaranai`, `/outstation-taxi-chennai`, `/chennai-to-pondicherry-taxi`). Each must return its own `<title>` and canonical.
+4. If step 3 passes → the 24 admin reports and the 35 scanner findings will both clear on next scan. Mark SEO findings fixed.
+5. If step 3 still returns homepage HTML for clean URLs → Lovable's edge ignores root `.html` for extensionless paths too. In that case the only remaining options are (a) move hosting off Lovable to a platform with subdir/clean-URL support, or (b) accept JS-only SEO and silence the canonical guard. We'd come back and pick one.
+
+## Technical notes
+
+- The plugin already iterates `sitemap-{pages,routes,locations}.xml` and produces unique meta per URL. No content logic changes — only the **output file path** changes.
+- No source-code changes in `src/`. No build-config changes in `vite.config.ts`. No new dependencies.
+- The existing `dist/<route>/index.html` outputs stay in place so anything that *does* know to ask for them (the direct `.../index.html` request above proved this works) keeps working.
+- The browser-side canonical guard at `src/lib/canonicalGuard.ts` stays as-is — it's doing its job; we want it to keep alarming if a regression ships.
+
+## Decision needed before I implement
+
+Confirm you want to try the flat-`.html`-at-root fix first (low risk, single-file change, no source-code impact). If it doesn't work after republish, I'll come back with the hosting-migration vs JS-only-SEO decision rather than guessing.  
+  
+Choose the one which is best. I couldnt take any decesion 
