@@ -1,71 +1,61 @@
-## Deploy latest build to Hostinger — step-by-step
+## Root cause — "Review has multiple aggregate ratings" on /routes
 
-The deployment is **fully automated**. Your repo already has `.github/workflows/deploy-hostinger.yml` which:
-1. Checks out `main`
-2. Runs `npm ci` + `npm run build` (this triggers prebuild → sitemap refresh, sitemap validate, route-content audit, then per-route prerender → 108 static `dist/<route>/index.html` files + the new `.htaccess`)
-3. Verifies `dist/index.html` exists
-4. Uploads `dist/` to Hostinger over FTP using the secrets `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_SERVER_DIR` (defaults to `/public_html/`)
+Google's Rich Results test on `/routes` reports **5 review items, all flagged "Review has multiple aggregate ratings"**. The two `AggregateRating` blocks Google sees come from two different schemas that both describe the same `#localbusiness` entity:
 
-You only need to **trigger** it. There are two paths.
+| Source | Shape Google sees | Screenshot |
+|---|---|---|
+| `index.html` lines 108-151 (sitewide `<script type="application/ld+json">` LocalBusiness) | `ratingValue 4.8`, `reviewCount 1850`, `bestRating 5`, `worstRating 1` | image-193 |
+| `src/pages/Routes.tsx` lines 95-136 (route-page LocalBusiness re-declared in Helmet) | `ratingValue 4.8`, `ratingCount 2450`, `reviewCount 1850`, `bestRating 5`, `worstRating 1` + 2 nested `Review[]` | image-194 / 195 / 196 |
 
----
+Both blocks share `@id = https://cabschennai.in/#localbusiness`. When Google merges them by `@id`, it ends up with **two `AggregateRating` children on one entity** → each nested `Review` is reported as "has multiple aggregate ratings", and rich results are denied.
 
-### Path A — Push the latest commit (preferred, fully automatic)
+`src/pages/Index.tsx` has the exact same duplication (lines 106-146) — homepage will fail the same way next time it's re-tested.
 
-This runs as soon as a commit lands on `main`.
+## The fix
 
-| # | Where | What to do |
-|---|-------|-----------|
-| 1 | Lovable editor | Click **Publish** (top-right on desktop, or `…` → Publish on mobile) → **Update**. Lovable pushes your latest changes to the connected GitHub repo's `main` branch. |
-| 2 | GitHub | Open your repo → **Actions** tab. You should see two workflow runs starting: **Build dist** and **Deploy to Hostinger**. |
-| 3 | GitHub → Actions | Wait for **Deploy to Hostinger** to finish (≈3–5 min). Green checkmark = uploaded. |
-| 4 | Hostinger File Manager | Optional sanity check: open `public_html/` and confirm new folders exist for routes such as `airport-transfers/`, `tariff/`, `chennai/velachery/`, etc., each containing `index.html`. Confirm `.htaccess` was updated (size/date changed). |
-| 5 | Browser | Hard-refresh `https://cabschennai.in/tariff` and view source (`Ctrl+U`). The `<title>` should read **"Tariff & Pricing | Chennai Cabs…"** (not the homepage title) and `<link rel="canonical">` should match `/tariff`. |
-| 6 | Sandbox terminal | Re-run `node scripts/audit-seo-uniqueness.mjs`. Expected: **0 canonical mismatches** (down from 108). |
-| 7 | Google Search Console | Open the **Soft 404** and **Duplicate without user-selected canonical** issues → click **Validate fix** on each. |
+Single source of truth for the `LocalBusiness` entity = `index.html`. Per-page schemas reference it by `@id` instead of redeclaring it.
 
----
+### 1. `src/pages/Routes.tsx`
+- **Remove** the entire `LocalBusiness/TaxiService` graph node (lines ~95-136) including its `aggregateRating` and `review[]`.
+- Keep the page-specific nodes: `ItemList`, `FAQPage`, `BreadcrumbList`, `WebPage`.
+- Where any of those reference the business as provider, use `{ "@id": "https://cabschennai.in/#localbusiness" }` (already done for `TaxiService.provider` on line 148).
 
-### Path B — Manually trigger the deploy workflow (use if Path A's commit already pushed but the deploy didn't run)
+### 2. `src/pages/Index.tsx`
+- Same treatment: remove the duplicate `LocalBusiness` node + its `aggregateRating` + nested reviews block (lines ~106-260 area, only the LocalBusiness part — keep WebSite, Organization extras, FAQPage, etc.).
+- Replace with `@id` reference wherever needed.
 
-| # | Where | What to do |
-|---|-------|-----------|
-| 1 | GitHub | Repo → **Actions** tab |
-| 2 | Sidebar | Click the **Deploy to Hostinger** workflow |
-| 3 | Right side | Click **Run workflow** dropdown → branch `main` → **Run workflow** |
-| 4 | Same page | Wait for the run to finish, then continue at step 4 of Path A above |
+### 3. Reconcile the rating numbers in `index.html`
+The sitewide block has only `reviewCount 1850`. The richer numbers (`ratingCount 2450`) currently only live in the per-page duplicates. Move them into `index.html` so the single canonical AggregateRating carries both:
+```json
+"aggregateRating": {
+  "@type": "AggregateRating",
+  "ratingValue": "4.8",
+  "ratingCount": "2450",
+  "reviewCount": "1850",
+  "bestRating": "5",
+  "worstRating": "1"
+}
+```
 
----
+### 4. Reviews
+Per existing memory ([Schema Standards](mem://seo/centralized-template-architecture) and `indexing-audit.md`), detailed `Review[]` arrays must live **only on the homepage canonical graph**, not duplicated per route. Since we're removing the LocalBusiness node from `Routes.tsx`, the 2 nested reviews there disappear — correct. The homepage reviews stay, but moved out of the duplicated LocalBusiness node and attached to the sitewide `#localbusiness` via a separate top-level `Review` node each (`itemReviewed: { "@id": "https://cabschennai.in/#localbusiness" }`) — OR simply inlined into `index.html` once. Recommended: **inline 2-3 canonical reviews into `index.html`** alongside the AggregateRating so they ship to all crawlers (including non-JS) and only exist in one place.
 
-### One-time prerequisites (verify only — likely already done)
+### 5. Audit other pages
+After the two fixes above, grep for other places that redeclare LocalBusiness with `aggregateRating`:
+```
+rg -n "\"@id\".*#localbusiness" src/
+rg -n "aggregateRating" src/pages src/components
+```
+Anything else found gets the same `@id`-reference-only treatment. (`SystemReportGenerator.tsx` is an admin tool, not page schema — ignore.)
 
-Before either path works, these GitHub repo secrets must exist (**Repo → Settings → Secrets and variables → Actions**):
+## Validation
 
-- `FTP_SERVER` — Hostinger FTP host (e.g. `ftp.cabschennai.in` or the IP from hPanel → Files → FTP Accounts)
-- `FTP_USERNAME` — FTP username from hPanel
-- `FTP_PASSWORD` — FTP password
-- `FTP_SERVER_DIR` *(optional)* — defaults to `/public_html/`. Set this only if your domain points to a different folder (e.g. `/public_html/cabschennai/`)
+1. After edits, run Rich Results Test on:
+   - `https://cabschennai.in/routes` — expect 0 review warnings, 1 AggregateRating, FAQ + Breadcrumb still valid.
+   - `https://cabschennai.in/` — same.
+   - One sample route, e.g. `https://cabschennai.in/chennai-to-pondicherry-taxi` — should be unaffected (already cleaned per indexing-audit.md).
+2. In GSC: Enhancements → Review snippets → **Validate fix** on the failing items.
 
-If any of those are missing, the workflow fails immediately at the **Verify FTP secrets configured** step with a clear `::error::` message naming the missing one.
+## Out of scope
 
----
-
-### Troubleshooting cheatsheet
-
-| Symptom | Likely cause | Fix |
-|---------|-------------|------|
-| Workflow fails at "Verify FTP secrets" | Secret missing/empty | Add it in GitHub → Settings → Secrets → Actions |
-| Workflow fails at "Build" | TypeScript error or audit script failed (e.g. orphan route content) | Click the failed step in GitHub Actions, read the log, fix in Lovable, push again |
-| Workflow green but site unchanged | Browser/CDN cache | Hard refresh (`Ctrl+Shift+R`). Wait 2–3 min for Hostinger LiteSpeed cache. Optional: hPanel → Advanced → Cache Manager → Purge All |
-| Per-route HTML missing 404 | `.htaccess` rule 5c not deployed (old file kept) | In Hostinger File Manager open `public_html/.htaccess`, confirm it contains the per-route HTML rule. If not, re-trigger Path B with `dangerous-clean-slate` left off (default) |
-| Audit still shows 108 mismatches after deploy | DNS or wrong folder | Confirm `FTP_SERVER_DIR` points at the folder that serves `cabschennai.in` |
-
----
-
-### What I cannot do for you
-
-Pushing the commit (Path A step 1) and triggering/monitoring the GitHub Action (both paths) must happen in your browser — the Lovable agent has no Publish button, no GitHub Actions trigger, and no FTP credentials. Once you click Publish in Lovable (or Run workflow in GitHub Actions), everything else is automated.
-
----
-
-Approve this plan and I'll switch back to build mode to (a) re-run the local SEO uniqueness audit and report the live status after you confirm the deploy completed, and (b) help diagnose any workflow failure logs you share.
+- The FTP/Hostinger deploy workflow issue from earlier turns is unrelated to this schema fix and is still blocked on you confirming the Hostinger FTP/SFTP protocol. Schema changes will deploy whenever the next sync runs.
