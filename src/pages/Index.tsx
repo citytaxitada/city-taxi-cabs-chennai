@@ -103,78 +103,9 @@ const Index = () => {
         "foundingDate": "2015",
         "slogan": "Chennai's Most Trusted Outstation Cab Service"
       },
-      // LocalBusiness schema
-      {
-        "@type": ["LocalBusiness", "TaxiService"],
-        "@id": "https://cabschennai.in/#localbusiness",
-        "name": "City Cabs Chennai",
-        "image": "https://cabschennai.in/city-cabs-logo-new.webp",
-        "url": "https://cabschennai.in",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
-          "addressLocality": "Chennai",
-          "addressRegion": "Tamil Nadu",
-          "postalCode": "600101",
-          "addressCountry": "IN"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": "13.0950",
-          "longitude": "80.1995"
-        },
-        "telephone": "+91-8428297982",
-        "email": "booking@cabschennai.in",
-        "openingHoursSpecification": {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-          "opens": "00:00",
-          "closes": "23:59"
-        },
-        "priceRange": "₹₹",
-        "currenciesAccepted": "INR",
-        "paymentAccepted": "Cash, Credit Card, Debit Card, UPI",
-        "areaServed": {
-          "@type": "GeoCircle",
-          "geoMidpoint": {
-            "@type": "GeoCoordinates",
-            "latitude": "13.0827",
-            "longitude": "80.2707"
-          },
-          "geoRadius": "500000"
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.8",
-          "bestRating": "5",
-          "worstRating": "1",
-          "ratingCount": "2450",
-          "reviewCount": "1850"
-        },
-        "review": [
-          {
-            "@type": "Review",
-            "author": { "@type": "Person", "name": "Rajesh Kumar" },
-            "datePublished": "2024-11-15",
-            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-            "reviewBody": "Excellent service! Booked a cab to Tirupati, driver was punctual and professional. Transparent pricing with no hidden charges. Highly recommend City Cabs for outstation travel."
-          },
-          {
-            "@type": "Review",
-            "author": { "@type": "Person", "name": "Priya Sharma" },
-            "datePublished": "2024-10-28",
-            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-            "reviewBody": "Used City Cabs for airport pickup. The driver tracked my flight and was waiting when I arrived. Clean vehicle and smooth ride. Best taxi service in Chennai!"
-          },
-          {
-            "@type": "Review",
-            "author": { "@type": "Person", "name": "Mohammed Irfan" },
-            "datePublished": "2024-09-20",
-            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-            "reviewBody": "Family trip to Pondicherry was comfortable. SUV was spacious and well-maintained. Driver knew the best routes and stopped at good restaurants. Will book again."
-          }
-        ]
-      },
+      // LocalBusiness identity (with aggregateRating + reviews) lives in index.html
+      // as a single sitewide source of truth. Page-level schemas reference it via
+      // @id="https://cabschennai.in/#localbusiness".
       // TaxiService schema
       {
         "@type": "TaxiService",
