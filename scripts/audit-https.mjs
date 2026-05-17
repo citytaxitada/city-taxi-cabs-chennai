@@ -70,6 +70,14 @@ async function collectAllUrls() {
     ];
   }
 
+  // Optional: --extra=<file> appends URLs (one per line) — used to cover
+  // DB-driven URLs (TN locations) not yet present in static sitemaps.
+  if (args.extra && fs.existsSync(args.extra)) {
+    const extra = fs.readFileSync(args.extra, 'utf8')
+      .split('\n').map((l) => l.trim()).filter(Boolean);
+    urls.push(...extra);
+  }
+
   return Array.from(new Set(urls));
 }
 
