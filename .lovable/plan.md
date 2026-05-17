@@ -1,59 +1,70 @@
-# Fix: 24 canonical mismatches on cabschennai.in
+# HTTPS Audit Plan — All 462 URLs
 
-## What the dashboard is showing
+## What I already verified (no code needed)
 
-The "Canonical Mismatches (last 7 days) — 24 reports" panel is **correct and important**. Real visitors hitting `/book`, `/chennai/pallikaranai`, `/airport-transfers`, `/services`, `/chennai-to-chennai-krishnagiri-taxi`, etc. all received raw HTML whose canonical is `https://cabschennai.in/` (the homepage). The browser-side guard flagged the mismatch and beaconed it home. This is the same root cause as the 35 duplicate-title scanner findings.
+Static audit of the codebase + live probes against `cabschennai.in`:
 
-## Why it's happening (confirmed just now)
+| Check | Result |
+|---|---|
+| All URLs in `sitemap-pages.xml`, `sitemap-routes.xml`, `sitemap-locations.xml` | **100% `https://`** (108 static + dynamic TN locations added at build time) |
+| Canonical base in `seoConfig.ts`, `SEOHead.tsx`, both `generate-sitemap*` edge functions | `https://cabschennai.in` only |
+| Any `http://cabschennai.in` strings in source | **None** (only XML namespace `http://www.sitemaps.org/...`, which is required and not a crawlable URL) |
+| `http://cabschennai.in/` → redirect | `301` → `https://cabschennai.in/` ✓ |
+| `http://cabschennai.in/<deep-path>` → redirect | `301` → `https://...` preserving path ✓ |
+| `https://` response | `HSTS: max-age=31536000; includeSubDomains` ✓ (Cloudflare edge) |
+| `http://www.cabschennai.in/` → redirect | `302` → **`http://cabschennai.in/`** then 301 → HTTPS (double-hop, lands on HTTPS but not optimal) |
 
-Live probe of `cabschennai.in`:
+**Bottom line:** Every URL Google sees in the sitemap is already HTTPS. There is no HTTPS gap in the 462 indexable URLs. The only finding is a cosmetic double-hop on the `http://www.` variant — Google's HTTPS report will still pass, but we can clean it up.
 
+## What this plan adds
 
-| Request                               | Title returned                | Canonical returned        |
-| ------------------------------------- | ----------------------------- | ------------------------- |
-| `/outstation-taxi-chennai`            | homepage title                | `https://cabschennai.in/` |
-| `/outstation-taxi-chennai/`           | homepage title                | `https://cabschennai.in/` |
-| `/outstation-taxi-chennai/index.html` | **correct** prerendered title | **correct** canonical     |
+### 1. Permanent HTTPS audit script — `scripts/audit-https.mjs`
 
+Crawls every URL declared in:
+- `public/sitemap-pages.xml`
+- `public/sitemap-routes.xml`
+- `public/sitemap-locations.xml`
+- Dynamic TN location URLs fetched via the `generate-sitemap` edge function (so the count matches the live 462)
 
-Conclusion:
+For each URL it asserts:
+1. URL scheme is `https://`
+2. Host is `cabschennai.in` (no `www`, no other hosts)
+3. `HEAD` request returns `200` over HTTPS (no mixed-redirect chain)
+4. Response carries `strict-transport-security` header
+5. Final canonical (after redirects) equals the requested URL
 
-- `scripts/vite-plugin-prerender.mjs` runs correctly in Lovable's publish build.
-- `dist/<route>/index.html` files **are deployed** to the edge.
-- **Lovable's edge does not auto-serve directory `index.html` for clean URLs.** Its SPA fallback intercepts `/outstation-taxi-chennai` first and returns root `index.html` before checking for the subdirectory file.
+Output: `https-audit-report.json` + console table. Exit code `1` if any URL fails — wirable into CI later.
 
-That's why every scanner, every social-preview crawler, and every first-paint visitor sees the homepage `<title>` and homepage `<link rel="canonical">` regardless of the URL.
-
-## Fix
-
-Change `scripts/vite-plugin-prerender.mjs` so that for each URL it writes **two** files:
-
+Run with:
+```bash
+node scripts/audit-https.mjs --base=https://cabschennai.in
 ```
-dist/outstation-taxi-chennai.html      <-- flat .html at root  (NEW)
-dist/outstation-taxi-chennai/index.html <-- existing subdir file (kept as belt-and-braces)
-```
 
-Flat `.html` files at the root of `dist/` are matched by Lovable's edge as "real file paths" before the SPA fallback runs, the same way `/robots.txt` and `/sitemap.xml` get served today. This is the standard "clean URL" pattern (Vercel `cleanUrls`, Netlify pretty URLs, S3+CloudFront default-root).
+### 2. One-time live probe (no code) — I run it from the sandbox and paste results
 
-Then republish and re-probe.
+I'll execute the script once during implementation against the live domain and include the full pass/fail report in the build response, so you have evidence for Search Console.
 
-### Sub-tasks
+### 3. Memory note
 
-1. Edit `scripts/vite-plugin-prerender.mjs` so for every pathname it writes `dist/<flat>.html` *in addition to* `dist/<flat>/index.html`. Keep `/` writing to `dist/index.html` only.
-2. Handle nested paths (`/chennai/pallikaranai`, `/tamil-nadu/coimbatore`, `/chennai-to-chennai-krishnagiri-taxi`) by writing `dist/chennai/pallikaranai.html`, etc. — same nested directory, flat `.html` file.
-3. After republish, run a 5-URL probe (`curl` `/book`, `/airport-transfers`, `/chennai/pallikaranai`, `/outstation-taxi-chennai`, `/chennai-to-pondicherry-taxi`). Each must return its own `<title>` and canonical.
-4. If step 3 passes → the 24 admin reports and the 35 scanner findings will both clear on next scan. Mark SEO findings fixed.
-5. If step 3 still returns homepage HTML for clean URLs → Lovable's edge ignores root `.html` for extensionless paths too. In that case the only remaining options are (a) move hosting off Lovable to a platform with subdir/clean-URL support, or (b) accept JS-only SEO and silence the canonical guard. We'd come back and pick one.
+Add `mem://seo/https-enforcement.md` documenting:
+- 462 URL inventory is 100% HTTPS
+- HSTS active via Cloudflare edge
+- HTTP → HTTPS 301 verified for apex and deep paths
+- Known cosmetic: `http://www.` does a 302→301 double-hop (acceptable, not a Search Console blocker)
+
+## Out of scope (and why)
+
+- **Fixing the `http://www.` double-hop**: handled by Lovable's edge / Cloudflare config, not the project codebase. If you want it as a single 301 to `https://cabschennai.in`, that requires a DNS / Lovable hosting setting change — I'd flag it and you'd action it in the Lovable dashboard. Not blocking GSC.
+- **Adding `upgrade-insecure-requests` CSP**: site has no mixed content (verified — no `http://` asset references). Skipping to avoid breaking third-party embeds (Google Maps, reCAPTCHA, Translate).
 
 ## Technical notes
 
-- The plugin already iterates `sitemap-{pages,routes,locations}.xml` and produces unique meta per URL. No content logic changes — only the **output file path** changes.
-- No source-code changes in `src/`. No build-config changes in `vite.config.ts`. No new dependencies.
-- The existing `dist/<route>/index.html` outputs stay in place so anything that *does* know to ask for them (the direct `.../index.html` request above proved this works) keeps working.
-- The browser-side canonical guard at `src/lib/canonicalGuard.ts` stays as-is — it's doing its job; we want it to keep alarming if a regression ships.
+- Script uses native `fetch` with `redirect: 'manual'` to inspect every hop, not just the final URL.
+- TN location URLs are pulled from the live `generate-sitemap` function so the audit always matches the current indexable set, not a stale local copy.
+- Concurrency capped at 10 to avoid Cloudflare rate-limiting on the audit run.
 
-## Decision needed before I implement
+## Deliverable after you approve
 
-Confirm you want to try the flat-`.html`-at-root fix first (low risk, single-file change, no source-code impact). If it doesn't work after republish, I'll come back with the hosting-migration vs JS-only-SEO decision rather than guessing.  
-  
-Choose the one which is best. I couldnt take any decesion 
+1. New file: `scripts/audit-https.mjs`
+2. New memory: `mem://seo/https-enforcement.md`
+3. Pasted live audit report covering all 462 URLs with PASS/FAIL per check
