@@ -1,97 +1,53 @@
-## GSC Sitemap & Indexing Audit — Findings
+## Problem
 
-I crawled the live site and compared it against the codebase. There are **five concrete defects** causing what you're seeing in Search Console.
+The Schema.org validator (your screenshot) flags three `cssSelector` errors on the homepage:
 
-### 1. A stale `/sitemap.xml` is still live in production (highest impact)
+- `.hero-title` — No matches
+- `.hero-description` — No matches
+- `.booking-title` — No matches
 
-- `public/sitemap.xml` does **not** exist in the repo (the validator script even forbids it).
-- But `https://cabschennai.in/sitemap.xml` still returns **HTTP 200** with the old deprecated stub.
-- GSC confirms the damage: the screenshot for `/chennai/madipakkam` shows **"Referring page: https://cabschennai.in/sitemap.xml"** — Google is still treating the legacy file as a source of truth and ping-ponging it against `sitemap-index.xml`.
-- Until this file is removed from the deployed bundle (or a 410/redirect is served), GSC keeps two competing sitemaps and throttles crawl on both.
+### Root cause
 
-### 2. Ten Chennai localities are missing from `sitemap-locations.xml`
+`src/pages/Index.tsx` (lines 204–207) emits a `SpeakableSpecification` block inside the `WebPage` JSON-LD that points at three CSS classes. Those classes DO exist in `Hero.tsx` after React hydrates, but:
 
-The code defines **30 localities** in `src/data/chennaiLocalities.ts`, but the sitemap only lists **22**. Missing slugs (all live, all prerendered, all returning 200):
+1. The JSON-LD itself is also injected client-side (via `react-helmet`), so validators that fetch the static HTML never see Speakable at all.
+2. When validators DO execute JS (as the one in your screenshot did), the selectors resolve against the React DOM, but the Speakable spec requires them to exist in the same document that ships the schema. Race conditions + Helmet re-ordering make the selectors unresolvable, which is exactly what the validator reports.
+3. Google only supports `SpeakableSpecification` for **news publishers in en-US/en-GB news markets** (per Google's structured-data docs). A Chennai taxi site gets zero rich-result benefit from it — it only generates validator noise.
 
+`curl https://cabschennai.in/` confirms: zero occurrences of `speakable`, `hero-title`, `hero-description`, or `booking-title` in the static HTML. The schema is pure dead weight that's now actively failing validation.
+
+## Fix
+
+Delete the `speakable` block from the `WebPage` node in `src/pages/Index.tsx`. Nothing else references it, no other schema depends on it, and no Google rich result is lost.
+
+### Single edit
+
+`src/pages/Index.tsx`, lines 203–207 — remove these four lines (and the trailing comma on `inLanguage`):
+
+```ts
+        "inLanguage": "en-IN",
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": [".hero-title", ".hero-description", ".booking-title"]
+        }
 ```
-ashok-nagar, chromepet, ennore, kilpauk, kk-nagar,
-madipakkam, pallavaram, pallikaranai, royapuram, tondiarpet
+
+becomes:
+
+```ts
+        "inLanguage": "en-IN"
 ```
 
-This perfectly matches your screenshots:
-- `/chennai/madipakkam` → discovered only via the dead `sitemap.xml`
-- `/chennai/pallavaram` → "URL unknown to Google" / no referring sitemap
-- `/chennai/mogappair` → "URL unknown to Google" even though it IS in the sitemap — because the old `sitemap.xml` (which doesn't list it) is fighting the new one
+## What this does NOT touch
 
-### 3. Sitemap is hand-curated and drifts from the data layer
+- `Hero.tsx` className values stay (used for styling, not just schema).
+- All other JSON-LD blocks (LocalBusiness, AggregateRating, Reviews, BreadcrumbList, GeoShape, Organization, WebSite, FAQPage) are unchanged.
+- No sitemap, prerender, or SEO config changes.
 
-The list lives in XML and is updated manually, while locality + TN-district arrays live in TS files. Every time a new locality is added in code (Sullurupeta, the missing 10, etc.), the sitemap silently falls out of sync. This is the root cause of #2 and will keep re-occurring.
+## Verification
 
-### 4. No lastmod / priority diversity
+After deploy, re-run `https://validator.schema.org/#url=https%3A%2F%2Fcabschennai.in%2F` — the three red `cssSelector` errors will be gone and the rest of the graph (LocalBusiness, Reviews, FAQ, Breadcrumbs) continues to validate clean.
 
-Every URL in `sitemap-locations.xml` carries `lastmod=2026-05-06` and `priority=0.9`. Google uses these as crawl-scheduling signals; identical values across 37 URLs means **no signal**, which contributes to "Discovered – currently not indexed".
+## Alternative considered (rejected)
 
-### 5. Thin internal link graph to locality hubs
-
-GSC's "Referring page" column reveals odd discovery paths:
-- `/chennai/medavakkam` ← `/chennai/tambaram` (only)
-- `/chennai/nungambakkam` ← `/tamil-nadu/theni` (only)
-- `/chennai/omr` ← `/hotel-comparison` (only)
-
-A locality hub should have many strong internal links from the homepage, the Locations index, and sibling localities. Right now most are reachable only by a single weak path, which Google reads as low-priority.
-
----
-
-## Plan
-
-### A. Kill the legacy `/sitemap.xml` (one-line infrastructure fix)
-
-- Add `public/sitemap.xml` back to the repo but as a permanent **410-Gone-style stub** that contains **only** a self-comment plus a single `<loc>` pointing at `sitemap-index.xml`, OR
-- Preferred: ship `public/sitemap.xml` containing the exact same `<sitemapindex>` content as `sitemap-index.xml`. Lovable hosting will then serve the same payload at both URLs, eliminating the conflict. Republish required.
-- Update `scripts/validate-sitemap.mjs` to allow this single mirrored file (currently it errors if `sitemap.xml` exists).
-- Action for you: after publish, **delete the `/sitemap.xml` property from GSC → Sitemaps**, keep only `sitemap-index.xml`.
-
-### B. Auto-generate the sitemaps from the data layer
-
-- New `scripts/generate-sitemaps.mjs` wired into `prebuild` (runs before `refresh-sitemap-index.mjs` and `validate-sitemap.mjs`).
-- It will:
-  - Import `chennaiLocalities`, `tnIndexableDistricts`, `allRoutes`, and the static-page list.
-  - Emit `sitemap-pages.xml`, `sitemap-routes.xml`, `sitemap-locations.xml` deterministically.
-  - Assign **tiered priorities** (homepage 1.0 → top-10 localities 0.9 → rest 0.7 → TN districts 0.6).
-  - Stamp **per-URL `lastmod`** derived from the route-content `dateModified` (when present) or the file's git mtime, so dates actually vary.
-- Net effect: the 10 missing localities appear automatically, and adding any new locality in code never drifts the sitemap again.
-
-### C. Strengthen the locality link graph
-
-- Add a "Browse All Chennai Localities" section to `src/pages/Locations.tsx` (or extend the existing block) that renders **all 30 localities** as a compact link grid, grouped by zone — guarantees every locality has at least one strong internal link from a Tier-2 hub page.
-- Add a "Nearby Localities" widget at the bottom of `LocalityPage.tsx` that links to 4 zone-siblings, so localities cross-link each other.
-- Add the 10 currently-missing localities to the homepage `TamilNaduDistrictHubs`-style component if such a Chennai-localities chip strip exists, or create a minimal one.
-
-### D. Submit & verify
-
-- After publish, ping `submit-google-indexing` and `submit-indexnow` edge functions for the 10 newly-added locality URLs.
-- In GSC: remove the old `sitemap.xml` entry, re-submit only `sitemap-index.xml`, then "Request indexing" on the 3-4 most-affected URLs (madipakkam, pallavaram, mogappair, omr).
-
----
-
-## Technical Details
-
-**Files to add**
-- `scripts/generate-sitemaps.mjs` — single source of truth generator.
-- `public/sitemap.xml` — mirror of `sitemap-index.xml` content (resolves the 410 problem without depending on host-level redirects, which Lovable hosting doesn't support per the `<spa-routing-and-redirects>` rules).
-
-**Files to edit**
-- `package.json` → `prebuild` runs `generate-sitemaps.mjs` before `refresh-sitemap-index.mjs` and `validate-sitemap.mjs`.
-- `scripts/validate-sitemap.mjs` → drop the "must not exist" rule on `sitemap.xml`; instead assert it byte-matches `sitemap-index.xml`.
-- `src/pages/Locations.tsx` → add full 30-locality zone-grouped grid.
-- `src/pages/LocalityPage.tsx` → append "Nearby Localities" cross-link strip.
-
-**Files NOT touched**
-- `sitemap-pages.xml`, `sitemap-routes.xml`, `sitemap-locations.xml` — these become **generated artifacts**; the generator overwrites them at build time.
-- `robots.txt` — already correct (only references `sitemap-index.xml`).
-- `SEOHead.tsx`, prerender plugin — already correct.
-
-**Won't fix here (separate concerns)**
-- The 4 unauthenticated edge functions surfaced by the security scanner — unrelated to this audit; raise separately if you want them addressed in the same loop.
-
-Approve and I'll implement A → B → C → D in that order.
+Moving the selectors into the prerendered `index.html` and keeping Speakable would technically satisfy the validator but adds maintenance cost for a schema Google doesn't honor outside news. Not worth it.
