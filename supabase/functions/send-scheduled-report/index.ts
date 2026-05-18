@@ -24,6 +24,35 @@ serve(async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
+  // Require WEBHOOK_SECRET (cron) OR admin JWT
+  const webhookSecret = Deno.env.get('WEBHOOK_SECRET');
+  const signature = req.headers.get('x-webhook-signature');
+  const isCronCall = webhookSecret && signature === webhookSecret;
+  if (!isCronCall) {
+    const authHeader = req.headers.get('Authorization');
+    if (!authHeader?.startsWith('Bearer ')) {
+      return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+        status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+    const jwt = authHeader.replace('Bearer ', '');
+    const SB_URL = Deno.env.get('SUPABASE_URL')!;
+    const authClient = createClient(SB_URL, Deno.env.get('SUPABASE_ANON_KEY') ?? '');
+    const { data: { user } } = await authClient.auth.getUser(jwt);
+    if (!user) {
+      return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+        status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+    const roleClient = createClient(SB_URL, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '');
+    const { data: roleRow } = await roleClient.from('user_roles').select('role').eq('user_id', user.id).maybeSingle();
+    if (!roleRow || !['admin','manager'].includes(roleRow.role)) {
+      return new Response(JSON.stringify({ error: 'Forbidden' }), {
+        status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+  }
+
   try {
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL') ?? '',
