@@ -39,9 +39,23 @@ function extractLocs(xml) {
   return out;
 }
 
-// 0) Legacy stub must be gone.
-if (fs.existsSync(path.join(PUBLIC_DIR, 'sitemap.xml'))) {
-  errors.push('public/sitemap.xml exists — must be removed (legacy stub).');
+// 0) Legacy /sitemap.xml is REQUIRED and must be a byte-identical mirror of
+// sitemap-index.xml. Background: Google had the old monolithic /sitemap.xml
+// indexed and kept it as a "Referring page" for several localities in GSC
+// even after we removed it. Serving the same <sitemapindex> at both URLs
+// makes the legacy URL safe instead of conflicting.
+{
+  const legacyPath = path.join(PUBLIC_DIR, 'sitemap.xml');
+  const indexPath = path.join(PUBLIC_DIR, 'sitemap-index.xml');
+  if (!fs.existsSync(legacyPath)) {
+    errors.push('public/sitemap.xml is missing — must mirror sitemap-index.xml (regenerate via scripts/generate-sitemaps.mjs).');
+  } else if (fs.existsSync(indexPath)) {
+    const a = fs.readFileSync(legacyPath, 'utf8');
+    const b = fs.readFileSync(indexPath, 'utf8');
+    if (a !== b) {
+      errors.push('public/sitemap.xml is out of sync with sitemap-index.xml — re-run scripts/generate-sitemaps.mjs.');
+    }
+  }
 }
 
 // 1) Sitemap index must exist and reference real files.
