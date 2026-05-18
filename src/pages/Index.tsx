@@ -200,11 +200,7 @@ const Index = () => {
         "description": "Book Chennai outstation cabs with transparent pricing. Airport transfers from ₹600, one-way drops ₹14/km. 24/7 service, professional drivers.",
         "datePublished": "2023-01-01",
         "dateModified": currentDate,
-        "inLanguage": "en-IN",
-        "speakable": {
-          "@type": "SpeakableSpecification",
-          "cssSelector": [".hero-title", ".hero-description", ".booking-title"]
-        }
+        "inLanguage": "en-IN"
       },
       // BreadcrumbList
       {
