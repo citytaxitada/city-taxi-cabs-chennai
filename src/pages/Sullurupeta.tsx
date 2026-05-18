@@ -340,7 +340,7 @@ const Sullurupeta = () => {
                 Sullurupeta Cab Service – <span className="text-primary">Chennai Airport</span>, Sri City & Outstation Taxi
               </h1>
               <p className="text-center text-base md:text-lg text-muted-foreground max-w-3xl mx-auto" style={{ textAlign: "justify" }}>
-                City Cabs Chennai is the most reliable taxi service for Sullurupeta (524121), the gateway town to the Satish Dhawan Space Centre SHAR and Pulicat Lake. We operate 24×7 drop taxis, airport transfers, outstation cabs, full-day rentals and "near me" local pickups across Sullurpet, Sri City, Tada, Naidupet, Gummidipoondi and Tirupati — with transparent fares, GPS-tracked sedans and SUVs, and police-verified chauffeurs.
+                City Cabs Chennai is the most reliable taxi service for Sullurupeta (524121), the gateway town to the Satish Dhawan Space Centre SHAR and Pulicat Lake. We operate 24×7 drop taxis, airport transfers, outstation cabs, full-day rentals and "near me" local pickups across Sullurpet, Sri City, Tada, Naidupet, Gummidipoondi and Tirupati — with transparent fares, GPS-tracked sedans and SUVs, and police-verified chauffeurs. Booking a one-way Chennai → Sullurpet drop? See our dedicated <Link to="/chennai-to-sullurupeta-taxi" className="text-primary underline">Chennai to Sullurupeta taxi route page</Link> for fixed fares and the ISRO launch-day package.
               </p>
               <div className="flex flex-wrap gap-3 justify-center mt-5">
                 <Button asChild size="lg" className="min-h-12 min-w-12">
@@ -606,6 +606,7 @@ const Sullurupeta = () => {
               </CardHeader>
               <CardContent className="flex flex-wrap gap-2 text-sm">
                 {[
+                  ["/chennai-to-sullurupeta-taxi", "Chennai → Sullurupeta Taxi (Fares)"],
                   ["/sri-city", "Sri City Cab"],
                   ["/airport-transfers", "Chennai Airport Taxi"],
                   ["/chennai-to-tirupati-cab", "Chennai to Tirupati"],
