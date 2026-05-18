@@ -606,6 +606,7 @@ const Sullurupeta = () => {
               </CardHeader>
               <CardContent className="flex flex-wrap gap-2 text-sm">
                 {[
+                  ["/chennai-to-sullurupeta-taxi", "Chennai → Sullurupeta Taxi (Fares)"],
                   ["/sri-city", "Sri City Cab"],
                   ["/airport-transfers", "Chennai Airport Taxi"],
                   ["/chennai-to-tirupati-cab", "Chennai to Tirupati"],
