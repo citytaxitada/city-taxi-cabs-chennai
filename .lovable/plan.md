@@ -1,80 +1,83 @@
-## What the 23 reports actually mean
+## Goal
+Ship a flagship, #1-ranking informative landing page for **Sullurupeta** at `/sullurupeta`, mirroring the depth and SEO rigor of `/sri-city` but tailored to Sullurpet (AP, Nellore district, 524121).
 
-The `Canonical Mismatches (last 7 days)` card reads from `public.seo_canonical_mismatches` — a log table populated by `src/lib/canonicalGuard.ts` when a real visitor loads a page and the canonical tag disagrees with the URL. **The card does NOT re-test URLs.** Old rows linger for 7 days even after the underlying bug is fixed.
+## Page route & file
+- **Route:** `/sullurupeta` (also register alias `/sullurpet` → same component for spelling variants; canonical = `/sullurupeta`)
+- **New file:** `src/pages/Sullurupeta.tsx` (lazy-loaded in `src/App.tsx`, following the exact pattern used for `SriCity`)
+- Register slug in sitemap generator (`scripts/refresh-sitemap-index.mjs` / `public/sitemap-pages.xml`) and add to `keepTnSlugs` if applicable.
 
-So "23 reports" answers a historical question ("did this fail in the last week?"), not a live one ("is it broken right now?").
+## SEO foundation (GSC-compliant)
+- `SEOHead path="/sullurupeta"` → self-canonical `https://cabschennai.in/sullurupeta`, hreflang, geo meta (region IN-AP, geo.position `13.6969;80.0186`, ICBM, placename Sullurpet).
+- `<Helmet>` title ≤ 60 chars: *"Sullurupeta Taxi & Chennai Airport Cab | City Cabs"*
+- Meta description ≤ 160 chars covering Sullurpet ↔ Chennai Airport, Sri City, Tirupati drop taxi.
+- Single H1: *"Sullurupeta Cab Service – Chennai Airport, Sri City & Outstation Taxi"*
+- Min **1,500 words** unique content (exceeds 700-word floor).
+- Pre-render slot via existing `scripts/vite-plugin-prerender.mjs` so the route ships static HTML for crawlers.
+- HTTPS-only absolute URLs everywhere (canonical, og:url, JSON-LD `@id`, internal links).
 
-## Reading the screenshot
+## Structured data (JSON-LD @graph, nested in LocalBusiness per project standard)
+1. **WebPage** + **WebSite** + **Organization**
+2. **LocalBusiness / TaxiService** with `areaServed: Sullurpet`, geo coords, AggregateRating 4.8
+3. **BreadcrumbList**: Home › Locations › Andhra Pradesh › Sullurupeta
+4. **Place** (Sullurpet town: lat/lng, postal 524121, containedInPlace = Nellore District, AP)
+5. **FAQPage** (12+ Q&As — distance, fare, airport pickup, ISRO SHAR visit, flamingo season, night cabs, etc.)
+6. **Service** entries: Drop Taxi, Airport Taxi, Outstation Cabs, Full-Day Rental, Round Trip
+7. **Review** snippets (2–3 sample verified reviews) for rich-result eligibility
 
-Two distinct issues are mixed together:
+## Page sections (sticky nav via `PageStickyNav`)
 
-**A. Prerender fallthrough (the one we already worked on)** — rows where `Actual = correct URL` but `Initial (prerender) = https://cabschennai.in/`. Examples: `/chennai/omr`, `/airport-transfers`, `/contact`, `/services`, `/chennai/pallikaranai`, `/chennai/medavakkam`, `/chennai/nungambakkam`, `/chennai-to-coimbatore-taxi`, `/book`. These match the symptom the `dist/<slug>.html` flat-file change in `scripts/vite-plugin-prerender.mjs` was designed to fix.
-
-**B. Bad/malformed URLs** — rows with `Actual: —` and URLs like `/chennai-to-chennai-krishnagiri-taxi`, `/chennai-to-chennai-nagapattinam-taxi`, etc. These are double-`chennai` paths that shouldn't be valid routes; plus `/tamil-nadu/chennai` (which is intentionally noindex, but the guard reported it anyway from before the noindex-skip was added to `canonicalGuard.ts`).
-
-## What to do
-
-### Step 1 — Confirm the prerender fix is actually deployed live
-
-Run live `curl` probes against the affected paths and check the raw HTML for `<link rel="canonical">`:
-
-```bash
-for p in /chennai/omr /airport-transfers /contact /services /chennai-to-coimbatore-taxi /book; do
-  echo "=== $p ==="
-  curl -s "https://cabschennai.in$p" | grep -oE '<link rel="canonical"[^>]*>' | head -1
-done
+```
+Hero  →  About Sullurpet  →  Distance & Travel Time  →  Chennai Airport Transfer (deep dive)
+     →  Cab Fleet & Fares  →  ISRO SHAR / Attractions  →  Pilgrim & Worship Places
+     →  Education  →  Hospitals & Essentials  →  Hotels & Restaurants  →  Connectivity
+     →  Surrounding Villages  →  Why City Cabs  →  FAQs  →  CTA
 ```
 
-Pass criterion: each canonical equals `https://cabschennai.in<path>`, NOT `https://cabschennai.in/`. If any still return the homepage canonical, the deploy didn't pick up the prerender change and we need to republish.
+### Content coverage (matches user brief)
+- **Hero**: H1, sub-headline, primary CTAs (Call `+91 84282 97982`, WhatsApp, Book Now → auto-fills Sullurupeta into homepage booking form per project memory).
+- **About**: Town profile — Nellore district, pop. ~28k, languages Telugu/Tamil/English, mandal HQ, pincode 524121, coordinates 13.6969°N 80.0186°E. Cite Wikipedia + AP Govt + TripAdvisor as external authority links (`rel="noopener external"`).
+- **Distance & Time table**: Sullurpet → Chennai Airport (85 km / 1h 45m), Chennai Central (95 km), Sri City (18 km), Naidupet (24 km), Gummidipoondi (32 km), Tada (12 km), Tirupati (75 km), Sri Kalahasti (60 km), Gudur (50 km), Nellore (95 km).
+- **Chennai Airport Transfer deep dive** (the user's headline ask):
+  - Two route options: NH-16 via OMR/ECR vs Inner/Outer Ring Road; toll plazas listed (Surutapalli, Nallur, Tada, Vanagaram), approximate toll cost
+  - Travel-time matrix by daypart
+  - Sedan options (Swift Dzire, Etios, Aura, Xcent, Ciaz, Zest — 4 pax) and SUV (Innova, Xylo, Marazzo, Crysta, Hycross — 6–7 pax) with per-km guidance pulled from existing pricing memory
+  - "Urgent return cab from MAA airport" assurance block
+- **Attractions**: Pulicat Lake Bird Sanctuary, Flamingo Festival (Jan), Satish Dhawan Space Centre SHAR (ISRO) — visitor info, Nelapattu Bird Sanctuary, beach access.
+- **Pilgrim/worship**: Sri Ranganatha Temple, local mandirs, route to Tirumala/Sri Kalahasti.
+- **Education**: Govt Polytechnic Sullurpet, ZP High Schools, Krea University (Sri City, 18 km), IIIT Sri City.
+- **Healthcare & essentials**: Area hospital, pharmacies, supermarkets, sea-food market, courts, mandal office.
+- **Hotels**: budget lodges in town + 3★/4★/5★ at Sri City (Aloft, Holiday Inn Express) — link to existing `/hotel-comparison`.
+- **Connectivity**: Sullurpet railway station (timings — Chennai-Vijayawada line, Sapthagiri Exp, Charminar Exp, Vande Bharat halt), APSRTC + TNSTC intercity bus halts on NH-16, sea connectivity via Krishnapatnam Port (60 km).
+- **Surrounding villages & agri**: Tada, Doravarisatram, Pellakuru — paddy, sugarcane, aquaculture (shrimp farming), salt pans, lagoon ecology.
+- **Family-safety paragraph** verbatim spirit of the user's request (safe, secure, comfortable for wife/parents/children).
+- **Internal links** (≥ 12): `/sri-city`, `/airport-transfers`, `/chennai-to-tirupati-cab`, `/chennai-to-nellore-taxi` (if exists), `/outstation-taxi-chennai`, `/one-way-cab-chennai`, `/luxury-car-rental`, `/tariff`, `/contact`, `/locations`, `/routes`, `/hotel-comparison`.
+- **External authority links**: spsnellore.ap.gov.in, en.wikipedia.org/wiki/Sullurpet_mandal, tripadvisor.in (`target="_blank" rel="noopener noreferrer external"`).
 
-### Step 2 — Check whether NEW reports are still arriving
+## Keyword strategy (naturally woven, no stuffing)
+Primary: *Sullurupeta cabs*, *Sullurpet to Chennai airport taxi*, *Sullurpet drop taxi*, *Sullurupeta cab near me*, *Sri City to Chennai airport cab*, *outstation cabs from Sullurpet*, *full day cab Sullurpet*, *airport taxi Sullurpet*, *Sullurpet to Tirupati taxi*, *Pulicat flamingo cab tour*.
 
-Query the log table for entries newer than the deploy time (need to confirm exact publish time, but anything in the last hour is the signal):
+## Performance & GSC requirements
+- Lazy-load Footer; defer non-critical images; reuse existing CSS-only animation patterns (per project page-speed memory).
+- All images `loading="lazy"` + explicit width/height (CLS).
+- 48×48 px CTAs (a11y memory).
+- Cookie consent + scroll-to-top already global — no changes.
+- Verify HTTPS via existing `scripts/audit-https.mjs` after build (no new URLs should fail).
 
-```sql
-SELECT url, expected_canonical, actual_canonical, initial_canonical, occurred_at
-FROM seo_canonical_mismatches
-WHERE occurred_at > now() - interval '2 hours'
-ORDER BY occurred_at DESC;
-```
+## Files to touch
+1. **Create** `src/pages/Sullurupeta.tsx` (~600 lines, content-rich)
+2. **Edit** `src/App.tsx` — add lazy import + `<Route path="/sullurupeta">` + `<Route path="/sullurpet">` (redirect/alias)
+3. **Edit** `public/sitemap-pages.xml` (or sitemap generator) — append `/sullurupeta`
+4. **Edit** `scripts/vite-plugin-prerender.mjs` `ROUTES` list — append `/sullurupeta` so a flat `dist/sullurupeta.html` ships
+5. Optional: add Sullurpet entry to `src/data/internalLinksMap.ts` so other location pages back-link to it
 
-- Zero rows in the last 2 hours = fix is holding, the 23 old rows are stale history.
-- New rows still arriving = fix didn't land or there's a second cause.
+## Out of scope (will confirm if you want them)
+- New DB row in `tn_locations` table (this is an AP town, not a TN locality — keeps AP standalone like `/sri-city`)
+- Live ISRO SHAR booking integration
+- Multi-language (Telugu) UI — page stays English with hreflang already set
 
-### Step 3 — Handle the "Actual: —" rows (malformed routes)
-
-The `/chennai-to-chennai-<district>-taxi` paths look like a content-generation or internal-link bug producing impossible slugs. Need to:
-- Search the codebase for the source of these slugs (`rg "chennai-to-chennai-" src/`).
-- Either fix the generator so they're never produced, or add server-side 410/404 handling so they don't get logged as canonical mismatches.
-
-### Step 4 — Clear the historical noise
-
-Once Step 1 confirms the fix is live, prune stale rows so the card reflects current health. Two options:
-
-**Option A — Auto-expire (recommended).** Add a daily cleanup that deletes rows older than 7 days (since the card only queries 7 days anyway, this just keeps the table small):
-
-```sql
-DELETE FROM seo_canonical_mismatches WHERE occurred_at < now() - interval '7 days';
-```
-
-**Option B — One-time clear.** Delete the 23 historical rows now to give a clean baseline:
-
-```sql
-DELETE FROM seo_canonical_mismatches WHERE occurred_at < now();
-```
-
-Option B is faster but loses the audit trail. Option A is safer.
-
-### Step 5 — Add a "fix deployed at" marker to the card (optional)
-
-To prevent this confusion in future, add a small note to `CanonicalMismatchCard.tsx` explaining "rows are kept for 7 days; only rows newer than your last deploy indicate active issues" and show a count split by `occurred_at > $LAST_DEPLOY`.
-
-## Direct answer to your question
-
-**Pending, not completed.** The prerender code change is in the repo, but until Step 1 verifies the live HTML serves the correct canonical AND Step 2 confirms no new reports are arriving, we can't call it done. The 23 visible rows are old data, not proof of an ongoing failure.
-
-## What I need from you to proceed
-
-1. Confirm you've published the project since the `scripts/vite-plugin-prerender.mjs` flat-file change was made (so the fix is actually live).
-2. Approve which cleanup option you want (A: auto-expire, B: one-time clear, or skip cleanup).
-3. Approve whether to investigate the `chennai-to-chennai-*` malformed slugs now or defer.
+## Acceptance checklist
+- [ ] Lighthouse SEO 100, Best Practices 100, Performance ≥ 90 mobile
+- [ ] Rich Results Test passes for FAQPage, Breadcrumb, LocalBusiness, Review
+- [ ] Single canonical = `https://cabschennai.in/sullurupeta`, no canonical mismatch row appears post-deploy
+- [ ] All outbound links HTTPS; `audit-https.mjs` shows 0 new failures
+- [ ] Page word count ≥ 1,500, unique vs other location pages (passes `audit-seo-uniqueness.mjs`)
