@@ -23,6 +23,7 @@ const Contact = lazy(() => import("./pages/Contact"));
 const Blog = lazy(() => import("./pages/Blog"));
 const Tariff = lazy(() => import("./pages/Tariff"));
 const SriCity = lazy(() => import("./pages/SriCity"));
+const Sullurupeta = lazy(() => import("./pages/Sullurupeta"));
 const TravelGuide = lazy(() => import("./pages/TravelGuide"));
 const BookReliableCab = lazy(() => import("./pages/BookReliableCab"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
@@ -137,6 +138,8 @@ const App = () => (
           <Route path="/services" element={<Suspense fallback={<PageLoader />}><ServicesPage /></Suspense>} />
           <Route path="/faq" element={<Suspense fallback={<PageLoader />}><FAQPage /></Suspense>} />
           <Route path="/sri-city" element={<Suspense fallback={<PageLoader />}><SriCity /></Suspense>} />
+          <Route path="/sullurupeta" element={<Suspense fallback={<PageLoader />}><Sullurupeta /></Suspense>} />
+          <Route path="/sullurpet" element={<Suspense fallback={<PageLoader />}><Sullurupeta /></Suspense>} />
           <Route path="/travel-guide" element={<Suspense fallback={<PageLoader />}><TravelGuide /></Suspense>} />
           {/* Consolidated cab-booking landing (canonical). Old paths are 301'd
               by .htaccess on Hostinger BEFORE SPA fallback runs (see public/.htaccess
