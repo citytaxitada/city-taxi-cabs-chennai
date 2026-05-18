@@ -325,13 +325,13 @@ const SriCity = () => {
     ],
   };
 
-  const faqs = schemaGraph["@graph"]
-    .find((n: { "@type": string }) => n["@type"] === "FAQPage")!
-    // @ts-expect-error narrowing
-    .mainEntity.map((q: { name: string; acceptedAnswer: { text: string } }) => ({
-      question: q.name,
-      answer: q.acceptedAnswer.text,
-    }));
+  const faqNode = schemaGraph["@graph"].find(
+    (n: Record<string, unknown>) => n["@type"] === "FAQPage",
+  ) as { mainEntity: Array<{ name: string; acceptedAnswer: { text: string } }> };
+  const faqs = faqNode.mainEntity.map((q) => ({
+    question: q.name,
+    answer: q.acceptedAnswer.text,
+  }));
 
   const stations = [
     { name: "MGR Chennai Central", distance: "70 km", time: "2 hr 15 min", note: "Meet & greet at Platform 1" },
