@@ -15,7 +15,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { getLocalityBySlug, zoneLabels } from "@/data/chennaiLocalities";
+import { getLocalityBySlug, zoneLabels, chennaiLocalities } from "@/data/chennaiLocalities";
 const Footer = lazy(() => import("@/components/Footer"));
 
 const LocalityPage = () => {
@@ -413,6 +413,40 @@ const LocalityPage = () => {
                   referrerPolicy="no-referrer-when-downgrade"
                   title={`City Cabs Chennai Service Locations - ${locality.name}`}
                 />
+              </div>
+            </div>
+          </section>
+
+          {/* Nearby Localities — strengthens the locality link graph so every
+              hub has multiple internal referrers (fix for GSC "URL unknown"
+              and "Discovered – currently not indexed" on locality pages). */}
+          <section className="py-8">
+            <div className="container px-4 max-w-4xl mx-auto">
+              <h2 className="text-2xl font-bold mb-2">
+                Nearby Localities in {zoneLabels[locality.zone]}
+              </h2>
+              <p className="text-sm text-muted-foreground mb-6">
+                Book a cab from these neighbouring Chennai areas with the same doorstep pickup & transparent pricing.
+              </p>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                {chennaiLocalities
+                  .filter((l) => l.slug !== locality.slug && l.zone === locality.zone)
+                  .slice(0, 8)
+                  .map((l) => (
+                    <Link
+                      key={l.slug}
+                      to={`/chennai/${l.slug}`}
+                      className="flex items-center gap-2 p-3 rounded-md border bg-card hover:border-primary hover:text-primary transition-colors text-sm"
+                    >
+                      <MapPin className="w-4 h-4 text-primary flex-shrink-0" />
+                      <span className="truncate">Cabs in {l.name}</span>
+                    </Link>
+                  ))}
+              </div>
+              <div className="mt-6 text-center">
+                <Button asChild variant="link">
+                  <Link to="/locations">Browse all 30 Chennai localities →</Link>
+                </Button>
               </div>
             </div>
           </section>
