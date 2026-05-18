@@ -41,4 +41,10 @@ xml = xml.replace(sitemapBlockRe, (block) => {
 });
 
 fs.writeFileSync(INDEX_PATH, xml);
-console.log(`[sitemap-index] rewrote with current lastmod values (today=${today})`);
+
+// Keep the legacy /sitemap.xml byte-identical with sitemap-index.xml so the
+// URL Google still has in its cache (and that GSC keeps surfacing as a
+// "Referring page") never serves stale content.
+fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), xml);
+
+console.log(`[sitemap-index] rewrote with current lastmod values + mirrored to /sitemap.xml (today=${today})`);
