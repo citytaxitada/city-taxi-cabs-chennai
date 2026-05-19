@@ -67,13 +67,20 @@ const RoutePageTemplate = ({
 }: RoutePageProps) => {
   const navigate = useNavigate();
   const pageUrl = `https://cabschennai.in/${slug}`;
-  // Per-slug UNIQUE title & description — formula guarantees no two routes
-  // produce identical strings (Bing/GSC "duplicate titles" warning fix).
-  const rawTitle = `Chennai to ${to} Taxi · ${distance} from ₹${sedanFare}`;
-  const pageTitle = (rawTitle.length > 60
-    ? `Chennai to ${to} Taxi from ₹${sedanFare}`
-    : rawTitle).slice(0, 60);
-  const pageDescription = `Chennai to ${to} drop taxi covers ${distance} in ${duration}. Sedan ₹${sedanFare}, SUV ₹${suvFare}, Tempo ₹${maxiCabFare}. 24/7 booking, verified drivers. Call 84282 97982.`.slice(0, 160);
+  // Per-slug UNIQUE title — standardised CTR formula with progressive
+  // fallback to stay <=60 chars. Order: full → drop "24/7" → drop " One Way"
+  // → drop "Cab" → hard slice. Each route still resolves to a unique string
+  // because the ${to} token is unique per slug.
+  const titleCandidates = [
+    `Chennai to ${to} Taxi ₹${sedanFare} | 24/7 One Way Cab`,
+    `Chennai to ${to} Taxi ₹${sedanFare} | One Way Cab`,
+    `Chennai to ${to} Taxi ₹${sedanFare} | One Way`,
+    `Chennai to ${to} Taxi from ₹${sedanFare}`,
+  ];
+  const pageTitle = (titleCandidates.find((t) => t.length <= 60)
+    ?? titleCandidates[titleCandidates.length - 1]).slice(0, 60);
+  // Price hook + distance/time + trust + CTA. <=160 chars.
+  const pageDescription = `Book Chennai to ${to} cab from ₹${sedanFare}. ${distance}, ${duration}. 24/7 booking, transparent fare, verified drivers, no hidden charges. Call now.`.slice(0, 160);
   // 5 unique keywords per route - prevents cannibalization
   const pageKeywords = [
     `Chennai to ${to} cab`,
