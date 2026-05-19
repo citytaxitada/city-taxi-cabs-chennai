@@ -119,8 +119,8 @@ const RoutePageTemplate = ({
         "@id": `${pageUrl}#breadcrumb`,
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cabschennai.in/" },
-          { "@type": "ListItem", "position": 2, "name": "Routes", "item": "https://cabschennai.in/routes" },
-          { "@type": "ListItem", "position": 3, "name": `${from} to ${to}`, "item": pageUrl }
+          { "@type": "ListItem", "position": 2, "name": "Chennai Routes", "item": "https://cabschennai.in/routes" },
+          { "@type": "ListItem", "position": 3, "name": `Chennai to ${to} Taxi`, "item": pageUrl }
         ]
       },
       {
