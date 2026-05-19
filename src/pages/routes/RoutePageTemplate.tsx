@@ -247,8 +247,8 @@ const RoutePageTemplate = ({
         <Header />
         <PageStickyNav 
           breadcrumbs={[
-            { label: "Routes", href: "/routes" },
-            { label: `${from} to ${to}` }
+            { label: "Chennai Routes", href: "/routes" },
+            { label: `Chennai to ${to} Taxi` }
           ]}
           shareUrl={pageUrl}
           shareTitle={pageTitle}
