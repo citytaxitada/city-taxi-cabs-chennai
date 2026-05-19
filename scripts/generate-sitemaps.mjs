@@ -94,6 +94,7 @@ const pages = [
   { path: '/travel-guide', priority: '0.4', changefreq: 'monthly' },
   { path: '/hotel-comparison', priority: '0.4', changefreq: 'monthly' },
   { path: '/sri-city', priority: '0.6', changefreq: 'monthly' },
+  { path: '/sri-city-corporate-cab', priority: '0.8', changefreq: 'monthly' },
   { path: '/sullurupeta', priority: '0.7', changefreq: 'monthly' },
 ];
 
