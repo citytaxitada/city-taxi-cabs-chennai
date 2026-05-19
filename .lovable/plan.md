@@ -1,107 +1,76 @@
-## Diagnosis
+## Diagnosis (live probe just run from the sandbox)
 
-The Site Audit PDF (`SystemReportGenerator.tsx`, ~1200 lines) is the single source of every mismatch you listed. It does **not** read from any of the live dashboards or backend tables — instead it builds the entire report from hardcoded constants:
-
-- `staticWordCounts` (line 201) — fixed numbers per page → that's why pages like `/locations` (500), `/blog` (400), `/tamil-nadu` (300), `/sitemap` (200) show "low word count" in the PDF even though the Word Count Analysis dashboard reads real DOM and reports 100%.
-- `staticPageHeadings` (line 170) — hardcoded `H1 → H2 ✓` strings, never re-checked against the live components → H1/H2/H3 mismatch.
-- `routePages` and `localityPages` blocks (line 255, 280) — every route hardcoded to `wordCount: 850`, every locality computed from `description + faqs*60`, ignoring template body content → false thin-content flags conflict with the Content Uniqueness Scanner.
-- No queries to `seo_canonical_mismatches`, `seo_redirects`, TN indexing health snapshot, `url_audit_*`, IndexNow / GSC submission logs, or Semrush.
-- HSTS / Cloudflare section is a static note, not a live check against response headers.
-
-Everything else (the dashboards themselves) is fine — only the PDF generator is stale.
-
-## Goal
-
-Make the PDF a faithful snapshot of what the admin dashboards already show, plus the data sources we already pay for (Supabase, Semrush, GSC). No new dashboards. No design changes. Backend-only data wiring inside the report generator + a couple of small data hooks.
-
-## Scope (single pass, additive only)
-
-### A. Replace hardcoded page audit with live extraction
-Build a new `useLivePageAudit()` hook that, on "Generate Report":
-1. Fetches each indexable URL from `siteConfig.siteUrl` using `fetch()` against the prerendered HTML (same source the prerender plugin writes to `dist/`).
-2. Parses with `DOMParser` to extract real `<title>`, meta description, canonical, H1/H2/H3 counts + hierarchy, JSON-LD `@type` list, visible word count (strip `<script>/<style>/<nav>/<footer>`), and internal-link targets.
-3. Returns one `PageAuditData` per URL with **measured** values.
-4. Falls back to current hardcoded values only if a fetch fails (clearly labelled "estimated" in the PDF).
-
-This single change fixes:
-- Word count mismatch with Word Count Analysis dashboard.
-- H1/H2/H3 hierarchy mismatch.
-- Thin-content false positives that contradict the Content Uniqueness Scanner.
-- Schema-type drift (no more maintaining a hand-rolled map per page).
-
-### B. Wire dashboard tables into the PDF
-Add new PDF sections that query Supabase directly (read-only) at generation time:
-
-| New PDF section | Source table / hook |
+| Check | Result |
 |---|---|
-| Canonical Mismatches (7d) — live vs historical | `seo_canonical_mismatches` (same query as `CanonicalMismatchCard`) |
-| Redirect Manager Status — total / active / last-hit / broken | `seo_redirects` (same query as `RedirectManager`) |
-| Tamil Nadu Hub Indexing Health | same hook as `TNIndexingHealthCard` |
-| URL Audit Summary — by status / by issue type | same query as `URLAuditDashboard` |
-| Content Uniqueness — per-page uniqueness % | same query as `ContentUniquenessScanner` |
-| Sitemap / IndexNow Submission Log — last submitted, response, next scheduled | `seo_indexing_submissions` (used by `SitemapResubmissionCard`) |
+| DNS `cabschennai.in` A | `185.158.133.1` (correct — Lovable edge) |
+| DNS `www.cabschennai.in` A | `185.158.133.1` (correct) |
+| `HEAD https://cabschennai.in/` | **HTTP/2 200**, served by `cloudflare`, `cf-ray: …-AMS` |
+| `www → root` | `302` to `https://cabschennai.in/` ✓ |
+| `http → https` | `301` to HTTPS ✓ |
+| HSTS | `max-age=31536000; includeSubDomains` ✓ |
+| `__cf_bm` cookie | Set on every response (Cloudflare Bot Management active) |
 
-Each section renders the same numbers the admin already sees on screen — guaranteeing the PDF and dashboards agree.
+**Conclusion:** the **origin is healthy**. So both symptoms (PageSpeed "Unable to resolve" and you not being able to load it) are caused at the **Cloudflare edge or on the client**, not by the code I've been editing the last few days.
 
-### C. Live HTTPS / HSTS / Cloudflare check
-Run a single `HEAD` request against `https://cabschennai.in/` at report time and read:
-- `strict-transport-security` → present + `max-age` value + `includeSubDomains` + `preload`.
-- `server` / `cf-ray` → Cloudflare presence.
-- `content-security-policy`, `x-content-type-options`, `x-frame-options`, `referrer-policy`.
+### Most likely causes, ranked
 
-Replace the static "Requires Cloudflare dashboard config" note with the measured header values + pass/fail.
+1. **Cloudflare Bot Management is challenging PageSpeed's Lighthouse fetcher.** When CF returns a 403/JS-challenge instead of HTML, pagespeed.web.dev shows exactly the "Unable to resolve … Try checking the URL for validity" message you screenshotted. This is the #1 cause.
+2. **Stale DNS / NXDOMAIN cached on your ISP or device.** A recent republish or DNS edit can leave `8.8.8.8`/router caches serving NXDOMAIN for ~hours while everyone else sees the site fine (matches "sandbox sees 200, I don't").
+3. **Cloudflare regional POP issue (AMS today)** — transient; usually resolves within minutes.
+4. **Browser-level**: cached service worker (`offline.html` exists in `public/`), HSTS pinned to a bad cert, or DNS-over-HTTPS pointing at a stale resolver.
 
-### D. Semrush + GSC sections (uses existing connectors)
-Add two new PDF sections using tools already wired into the project:
-- **Keyword Tracking & Position** — call `semrush--domain_analysis` + `semrush--top_pages` (database `in`) at generation time and render: tracked keywords, position, monthly volume, top 10 traffic pages with rank.
-- **Google Search Console** — call the GSC connector (`/webmasters/v3/sites/{encoded}/searchAnalytics/query`) for last 28 days: total clicks, impressions, CTR, average position, indexed-page count, top queries, top pages.
+None of these are caused by the recent SEO/audit edits.
 
-Both calls are gated by a "Include external data (Semrush + GSC)" toggle on the report generator so offline PDF generation still works.
+---
 
-### E. Sitemap freshness + auto-submit schedule
-- Read `last_submitted_at`, `response_code`, and `frequency_days` from `seo_indexing_submissions` for `sitemap-index.xml`, `sitemap-pages.xml`, `sitemap-routes.xml`, `sitemap-locations.xml`.
-- Compute "needs resubmission" = `lastmod` in any child sitemap is newer than `last_submitted_at`, OR `now - last_submitted_at > frequency_days`.
-- Render a clear "Action required" row with the recommended cadence (weekly for routes/locations, monthly for pages, on-change for index) per Google Search Central best practice.
+## Plan (one pass, scoped, no side-effects on other work)
 
-This also unblocks the auto-update cadence question: surface a small "Auto-submit cadence" config row in `SitemapResubmissionCard` (read from the same table) so admins can set it once and the PDF reports it.
+### Phase 1 — Confirm the cause (read-only, ~2 min)
 
-### F. Redirect Manager — last-redirected + repair hints
-Small additive UI change to `RedirectManager.tsx`:
-- Add `last_hit_at` and `hit_count_7d` columns (already in `seo_redirects` from the click-tracking trigger).
-- Add a "Repair" button per row that runs against a redirect-checker edge function (HEAD request, follows ≤5 hops, reports final status). Inline result: ✓ 200 / ✗ 404 / ↪ chain.
+1. Re-run multi-region HEAD against the apex + a route page from the sandbox (Lighthouse-style UA + plain UA) to confirm whether CF is gating by user-agent.
+2. `curl` the live HTML and grep for the CF challenge marker (`__cf_chl_`, `Just a moment...`). If present → Bot Management is the cause.
+3. Fetch `/robots.txt`, `/sitemap-index.xml`, `/` and verify each returns 200 with HTML (not a challenge).
+4. Inspect `seo_canonical_mismatches`, `sitemap_resubmission_log` tables for any new errors logged in the last 24h.
 
-## Technical Notes
+### Phase 2 — Safe in-repo fixes (only if the probes flag something)
 
-- **No schema changes** are strictly required for A, C, D. Sections B / E / F use tables that already exist (`seo_canonical_mismatches`, `seo_redirects`, `seo_indexing_submissions`, `url_audit_*`); verify columns during implementation, add only missing ones via migration.
-- **No design changes** — PDF layout/branding stays as-is; sections are inserted in the existing flow.
-- **Performance:** live page-audit fetch is sequential with a small concurrency pool (4) and a 5s per-URL timeout; for ~117 URLs total time is ~30s. Show a progress bar in `SystemReportGenerator`.
-- **Caching:** cache the live audit result in `sessionStorage` keyed by build hash so repeat downloads in the same session are instant.
-- **Failure mode:** any data source that fails renders an explicit "⚠ Data source unavailable — falling back to last known snapshot" row, never silently hardcoded.
+Strictly scoped — will not touch routing, SEO formulas, audit report, or the SriCity work.
 
-## Files Touched
+- **Service-worker safety:** Verify `public/offline.html` + any registered SW are not intercepting `/` with a stale cached shell. If a SW is registered, add a one-shot `unregister + caches.delete('*')` guard in `src/main.tsx` gated by a version bump so returning visitors stuck on a bad cache self-heal. (No-op if no SW is active.)
+- **Robots.txt sanity:** Confirm `public/robots.txt` does not block PageSpeed or Lighthouse user-agents (current file looks clean; only spot-check).
+- **Canonical guard noise:** Make sure `src/lib/canonicalGuard.ts` is not redirecting clients in a loop when CF strips the host header.
+- **No build/prerender changes.** No sitemap changes. No edge function changes.
 
-- `src/components/admin/SystemReportGenerator.tsx` (major refactor — replace hardcoded blocks with live data, add new sections)
-- `src/hooks/useLivePageAudit.ts` (NEW — fetch + parse pipeline)
-- `src/hooks/useReportDataSources.ts` (NEW — wraps the 6 Supabase queries from section B)
-- `src/components/admin/RedirectManager.tsx` (add last-hit columns + Repair button)
-- `src/components/admin/SitemapResubmissionCard.tsx` (surface auto-submit cadence row)
-- `supabase/functions/check-redirect/index.ts` (NEW — small edge function for the Repair button; JWT + admin-role gated per existing security memory)
-- `supabase/migrations/*` (only if `seo_indexing_submissions.frequency_days` or `seo_redirects.last_hit_at` are missing — verify first)
+### Phase 3 — Cloudflare / Lovable remediation checklist (you action this; I document it)
 
-## Out of Scope
+Because `cabschennai.in` is fronted by Lovable's Cloudflare zone (not your own CF account), you cannot directly edit WAF/Bot Fight rules. Your remediation path:
 
-- Visual redesign of the PDF.
-- New admin pages or dashboards.
-- Changes to sitemap structure, prerender plugin, RLS, schema, hreflang, canonical guard, edge functions other than the new `check-redirect`.
-- Any frontend route or marketing copy changes.
+1. **Lovable → Project Settings → Domains:** confirm `cabschennai.in` status is **Active** (not Verifying/Offline/Failed). If anything else, click **Retry**.
+2. **Force a fresh publish** (Publish → Update). This re-issues the edge cache + cert binding and clears any stale config from the past 72h of rapid updates.
+3. **Test from another network** (mobile data, not your Wi-Fi) and a different DNS (1.1.1.1). If it loads there but not on your Wi-Fi, it's a local DNS cache — `ipconfig /flushdns` (Windows) or restart router.
+4. **Re-submit PageSpeed** after step 2; if still "Unable to resolve", open a Lovable support ticket with: domain name, screenshot, and the `cf-ray` from `curl -I https://cabschennai.in/`. They can whitelist the Lighthouse UA at the edge.
+5. **GSC URL Inspection** on `https://cabschennai.in/` — if Googlebot also shows "Page fetch: Failed" with the same symptom, escalate to Lovable as a priority (indexing risk).
 
-## Expected Outcome
+### Phase 4 — Lightweight monitoring (optional, only if you want it)
 
-After this pass:
-- PDF word counts, H1/H2/H3, schema types match the live dashboards (and the actual DOM).
-- Canonical mismatches, redirect status, TN indexing, URL audit, content uniqueness, sitemap/IndexNow submissions all appear in the PDF with the same numbers as their dashboards.
-- HSTS / Cloudflare / security headers show measured values, not a static note.
-- Semrush keyword tracking + GSC clicks/impressions/position appear as live sections.
-- Redirect Manager shows last-redirected timestamp + repair tool.
+- Add a tiny "edge reachability" probe to `SystemReportGenerator`'s security section that pings `/` with a Lighthouse-style UA and flags non-200 / challenge responses, so this gets caught in the audit PDF next time. (Re-uses existing `useReportDataSources` security probe — additive only.)
 
-**Approve to proceed?** I can also split this: A+B (parity with dashboards) first, then C+D+E+F as a second pass — say the word.
+---
+
+## Out of scope (will NOT touch)
+
+- Route SEO templates, title/desc formulas, SriCity page, sitemaps, prerender plugin
+- Audit-report data sources (`useLivePageAudit`, `useReportDataSources`) refactored last turn
+- RLS, schema, edge functions, hreflang, redirects
+- Cloudflare dashboard config (you don't own the zone — Lovable does)
+
+---
+
+## Deliverables
+
+1. A short diagnosis report (which of causes #1–#4 it actually is).
+2. Any minimal in-repo guard from Phase 2 (only if needed).
+3. A printable Cloudflare/Lovable checklist (Phase 3) you can action immediately.
+4. Optional Phase 4 probe — only if you say yes.
+
+Approve and I'll execute Phases 1–3 in a single pass.
