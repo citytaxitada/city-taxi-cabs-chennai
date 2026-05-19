@@ -127,7 +127,7 @@ interface PageAuditData {
   wordCount: number; // estimated
 }
 
-function buildAllPageData(): PageAuditData[] {
+function buildAllPageData(liveByPath?: Map<string, LivePageData>): PageAuditData[] {
   const pages: PageAuditData[] = [];
 
   // Static pages — schema inventory verified against live page source 2026-04-26.
