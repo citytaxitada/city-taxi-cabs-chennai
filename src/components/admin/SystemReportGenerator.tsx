@@ -226,15 +226,37 @@ function buildAllPageData(liveByPath?: Map<string, LivePageData>): PageAuditData
     sitemap: '/sitemap',
   };
 
+  const mergeLive = (
+    fallback: PageAuditData,
+  ): PageAuditData => {
+    const live = liveByPath?.get(fallback.path);
+    if (!live || !live.fetched) return fallback;
+    const schemaTypes = live.schemaTypes.length ? live.schemaTypes : fallback.schemaTypes;
+    return {
+      ...fallback,
+      title: live.title || fallback.title,
+      description: live.description || fallback.description,
+      h1: live.h1 || fallback.h1,
+      hasSchema: schemaTypes.length > 0,
+      schemaTypes,
+      headingHierarchy: live.headingHierarchy,
+      wordCount: live.wordCount > 0 ? live.wordCount : fallback.wordCount,
+      titleInContent: (() => {
+        const t = (live.title || fallback.title).split('|')[0].trim().toLowerCase();
+        const h = (live.h1 || fallback.h1).toLowerCase();
+        return t.length > 0 && h.includes(t.split(' ').slice(0, 3).join(' '));
+      })(),
+    };
+  };
+
   Object.entries(pageSEO).forEach(([key, data]) => {
     const schemas = staticPageSchemas[key] || ['WebPage'];
     const h1 = data.h1 || '';
-    // Check if title text appears in H1 (title keyword alignment)
     const titleKeyword = data.title.split('|')[0].trim().toLowerCase();
     const h1Lower = h1.toLowerCase();
     const titleInContent = h1Lower.includes(titleKeyword.split(' ').slice(0, 3).join(' '));
 
-    pages.push({
+    pages.push(mergeLive({
       path: pathMap[key] || `/${key}`,
       title: data.title,
       description: data.description,
@@ -245,10 +267,10 @@ function buildAllPageData(liveByPath?: Map<string, LivePageData>): PageAuditData
       schemaTypes: schemas,
       headingHierarchy: staticPageHeadings[key] || 'H1 → H2 ✓',
       titleInContent,
-      napConsistent: true, // static pages use companyNAP from seoConfig
+      napConsistent: true,
       internalLinksValid: true,
       wordCount: staticWordCounts[key] || 500,
-    });
+    }));
   });
 
   // Route pages
@@ -256,7 +278,7 @@ function buildAllPageData(liveByPath?: Map<string, LivePageData>): PageAuditData
     const title = `Chennai to ${route.to} Cab | ₹${route.sedanFare.min} | ${route.distanceDisplay} | City Cabs`;
     const desc = `Chennai to ${route.to} from ₹${route.sedanFare.min}. ${route.distanceDisplay}, ${route.duration}. One-way & round trip. Sedan, SUV, Maxi. Toll included. Book 24/7.`;
     const h1 = `Chennai to ${route.to} Cab Service`;
-    pages.push({
+    pages.push(mergeLive({
       path: `/routes/${route.id}`,
       title,
       description: desc,
@@ -270,18 +292,16 @@ function buildAllPageData(liveByPath?: Map<string, LivePageData>): PageAuditData
       napConsistent: true,
       internalLinksValid: true,
       wordCount: 850,
-    });
+    }));
   });
 
   // Locality pages
-  // Locality pages — must mirror the title template used in src/pages/LocalityPage.tsx
-  // (`Cab in {shortName} Chennai | City Cabs`) so audit lengths reflect reality.
   chennaiLocalities.forEach(locality => {
     const shortName = locality.name.includes('(') ? locality.name.split('(')[0].trim() : locality.name;
     const title = `Cab in ${shortName} Chennai | City Cabs`;
     const desc = locality.description.substring(0, 160);
     const h1 = `Cab Service in ${locality.name}, Chennai`;
-    pages.push({
+    pages.push(mergeLive({
       path: `/chennai/${locality.slug}`,
       title,
       description: desc,
@@ -295,7 +315,7 @@ function buildAllPageData(liveByPath?: Map<string, LivePageData>): PageAuditData
       napConsistent: true,
       internalLinksValid: true,
       wordCount: locality.description.split(/\s+/).length + (locality.faqs.length * 60),
-    });
+    }));
   });
 
   return pages;
