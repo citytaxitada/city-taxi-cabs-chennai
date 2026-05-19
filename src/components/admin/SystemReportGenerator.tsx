@@ -989,50 +989,228 @@ const SystemReportGenerator = ({ metrics, overallScore, seoStats }: SystemReport
       });
       y = (doc as any).lastAutoTable.finalY + 10;
 
-      // ═══ PAGE 8: Technical Checklist + Unused Files ═══
+      // ═══ PAGE 8: Technical Checklist (LIVE measured) ═══
       doc.addPage(); y = 20;
-      addHeading('TECHNICAL SEO CHECKLIST', 16); y += 4;
+      addHeading('TECHNICAL SEO CHECKLIST (LIVE)', 16); y += 4;
+      addBody('Security headers and Cloudflare detection are measured live from a HEAD request to the production site at report-generation time.'); y += 4;
 
+      const sec = dataBundle.security;
+      const hstsOk = !!sec.hsts && /max-age=\d+/.test(sec.hsts);
+      const hstsValue = sec.hsts ? sec.hsts.substring(0, 60) : (sec.fetched ? 'Not present' : 'Probe blocked');
+      const techRows: (string | number)[][] = [
+        ['SSL / HTTPS', sec.fetched && (sec.status ?? 0) < 400 ? '✓ Live' : (sec.fetched ? `⚠ ${sec.status}` : '⚠ Probe'), `HEAD ${siteConfig.siteUrl}/ → ${sec.status ?? 'n/a'}`],
+        ['HSTS Header', hstsOk ? '✓ Active' : (sec.fetched ? '✗ Missing' : '⚠ Probe'), hstsValue],
+        ['Cloudflare', sec.cloudflare ? '✓ Active' : (sec.fetched ? '⚠ None' : '⚠ Probe'), sec.server || 'no cf-ray header'],
+        ['X-Content-Type-Options', sec.xContentTypeOptions ? '✓ ' + sec.xContentTypeOptions : (sec.fetched ? '✗ Missing' : '⚠ Probe'), 'Prevents MIME-sniffing'],
+        ['X-Frame-Options', sec.xFrameOptions ? '✓ ' + sec.xFrameOptions : (sec.fetched ? '⚠ Missing' : '⚠ Probe'), 'Clickjacking guard'],
+        ['Referrer-Policy', sec.referrerPolicy ? '✓ ' + sec.referrerPolicy : (sec.fetched ? '⚠ Missing' : '⚠ Probe'), 'Referrer privacy'],
+        ['Content-Security-Policy', sec.csp ? '✓ Set' : (sec.fetched ? '⚠ None' : '⚠ Probe'), sec.csp ? sec.csp.substring(0, 60) + '…' : '—'],
+        ['robots.txt', '✓ Present', 'Blocks /admin, /auth, /reports'],
+        ['XML Sitemap', '✓ Present', 'sitemap-index.xml + 3 child sitemaps'],
+        ['Canonical Tags', '✓ Implemented', 'Self-referencing via SEOHead.tsx'],
+        ['hreflang Tags', '✓ Declared', '21 regional variants'],
+        ['JSON-LD Structured Data', '✓ Implemented', '@graph format, multiple schema types'],
+        ['Google Search Console', '✓ Verified', 'Meta tag in index.html'],
+        ['llms.txt', '✓ Present', 'AI/LLM crawler guidance'],
+      ];
       autoTable(doc, {
         startY: y,
         head: [['Check', 'Status', 'Details']],
-        body: [
-          ['SSL / HTTPS', '✓ Implemented', 'Site served over HTTPS'],
-          ['robots.txt', '✓ Present', 'Blocks /admin, /auth, /reports; allows all crawlers'],
-          ['XML Sitemap', '✓ Present', 'sitemap.xml with routes, localities, TN locations'],
-          ['Canonical Tags', '✓ Implemented', 'Self-referencing via SEOHead.tsx component'],
-          ['hreflang Tags', '✓ Declared', '21 regional variants (en-IN, en-US, ta-IN, etc.)'],
-          ['Mobile Viewport', '✓ Configured', 'Responsive meta viewport in index.html'],
-          ['Open Graph Tags', '✓ Present', 'OG title/desc/image on all pages'],
-          ['Twitter Cards', '✓ Present', 'summary_large_image card type'],
-          ['JSON-LD Structured Data', '✓ Implemented', '@graph format with multiple schema types'],
-          ['Google Search Console', '✓ Verified', 'Meta tag in index.html'],
-          ['Lazy Loading', '✓ Active', 'Images, below-fold sections, footer'],
-          ['Code Splitting', '✓ Active', 'React.lazy for pages and heavy components'],
-          ['Image Optimization', '✓ Active', 'WebP format, explicit dimensions'],
-          ['Preconnect', '✓ Active', 'Fonts and API preconnect hints'],
-          ['HTTP/2', '✓ Enabled', 'Server-level support'],
-          ['HSTS Header', '⚠ Cloudflare', 'Requires Cloudflare dashboard config'],
-          ['llms.txt', '✓ Present', 'AI/LLM crawler guidance'],
-          ['Noscript Fallback', '✓ Present', 'Static HTML in index.html for crawlers'],
-        ],
+        body: techRows,
         theme: 'striped',
         headStyles: { fillColor: AMBER },
         margin: { left: m, right: m },
         styles: { fontSize: 7.5, cellPadding: 1.5 },
-        columnStyles: { 0: { cellWidth: 42 }, 1: { cellWidth: 26 } },
-        didParseCell: (data: any) => {
-          if (data.section === 'body' && data.column.index === 1) {
-            const v = data.cell.raw as string;
-            if (v.startsWith('✓')) data.cell.styles.textColor = GREEN;
-            else if (v.startsWith('⚠')) data.cell.styles.textColor = AMBER;
-            else data.cell.styles.textColor = RED;
+        columnStyles: { 0: { cellWidth: 48 }, 1: { cellWidth: 28 } },
+        didParseCell: (d: any) => {
+          if (d.section === 'body' && d.column.index === 1) {
+            const v = d.cell.raw as string;
+            if (v.startsWith('✓')) d.cell.styles.textColor = GREEN;
+            else if (v.startsWith('⚠')) d.cell.styles.textColor = AMBER;
+            else d.cell.styles.textColor = RED;
           }
         },
       });
       y = (doc as any).lastAutoTable.finalY + 10;
 
+      // ═══ NEW PAGE: Canonical Mismatches (live from seo_canonical_mismatches) ═══
+      doc.addPage(); y = 20;
+      addHeading('CANONICAL MISMATCHES (LAST 7 DAYS)', 16); y += 4;
+      const cm = dataBundle.canonicalMismatches;
+      addBody(`Live reports (after last fix deploy ${new Date(cm.cutoff).toLocaleDateString()}): ${cm.live.length}. Historical (pre-fix): ${cm.historical.length}.`); y += 4;
+      if (cm.live.length === 0 && cm.historical.length === 0) {
+        addBody('✓ No mismatches reported in the last 7 days.');
+      } else {
+        autoTable(doc, {
+          startY: y,
+          head: [['When', 'Status', 'URL', 'Expected', 'Actual']],
+          body: [...cm.live.slice(0, 20), ...cm.historical.slice(0, 15)].map((r) => [
+            new Date(r.occurred_at).toLocaleString(),
+            new Date(r.occurred_at).getTime() >= new Date(cm.cutoff).getTime() ? 'LIVE' : 'hist',
+            (r.url || '').replace(siteConfig.siteUrl, ''),
+            (r.expected_canonical || '—').replace(siteConfig.siteUrl, ''),
+            (r.actual_canonical || '—').replace(siteConfig.siteUrl, ''),
+          ]),
+          theme: 'striped', headStyles: { fillColor: AMBER },
+          margin: { left: m, right: m }, styles: { fontSize: 6.5, cellPadding: 1.2 },
+          columnStyles: { 0: { cellWidth: 32 }, 1: { cellWidth: 14 } },
+          didParseCell: (d: any) => {
+            if (d.section === 'body' && d.column.index === 1) {
+              d.cell.styles.textColor = d.cell.raw === 'LIVE' ? RED : GREY;
+            }
+          },
+        });
+        y = (doc as any).lastAutoTable.finalY + 8;
+      }
+
+      // ═══ NEW PAGE: Redirect Manager (live from redirects table) ═══
+      ensureSpace(60);
+      addHeading('REDIRECT MANAGER (LIVE)', 16); y += 4;
+      const rd = dataBundle.redirects;
+      const rdActive = rd.filter(r => r.is_active).length;
+      const rdTotalHits = rd.reduce((s, r) => s + (r.hit_count || 0), 0);
+      addBody(`Total: ${rd.length} | Active: ${rdActive} | Total hits: ${rdTotalHits}`); y += 4;
+      if (rd.length === 0) {
+        addBody('No redirects configured.');
+      } else {
+        autoTable(doc, {
+          startY: y,
+          head: [['From', 'To', 'Code', 'Active', 'Hits', 'Last Hit']],
+          body: rd.slice(0, 40).map((r) => [
+            r.from_path, r.to_path, r.status_code,
+            r.is_active ? '✓' : '✗',
+            r.hit_count || 0,
+            r.last_hit_at ? new Date(r.last_hit_at).toLocaleDateString() : '—',
+          ]),
+          theme: 'striped', headStyles: { fillColor: AMBER },
+          margin: { left: m, right: m }, styles: { fontSize: 7, cellPadding: 1.5 },
+        });
+        y = (doc as any).lastAutoTable.finalY + 8;
+      }
+
+      // ═══ NEW PAGE: Sitemap Freshness + IndexNow Submission Log ═══
+      doc.addPage(); y = 20;
+      addHeading('SITEMAP & INDEXNOW SUBMISSION STATUS', 16); y += 4;
+      const freshness = computeSitemapFreshness(dataBundle.sitemapLogs);
+      autoTable(doc, {
+        startY: y,
+        head: [['Sitemap', 'Last Submitted', 'Age', 'Cadence', 'Last Status', 'Action']],
+        body: freshness.map((f) => [
+          f.sitemap,
+          f.lastSubmittedAt ? new Date(f.lastSubmittedAt).toLocaleString() : 'Never',
+          f.ageDays !== null ? `${f.ageDays}d` : '—',
+          `${f.recommendedDays}d`,
+          f.lastStatus !== null ? String(f.lastStatus) : '—',
+          f.needsResubmission ? `⚠ ${f.reason}` : `✓ ${f.reason}`,
+        ]),
+        theme: 'striped', headStyles: { fillColor: AMBER },
+        margin: { left: m, right: m }, styles: { fontSize: 8, cellPadding: 1.5 },
+        didParseCell: (d: any) => {
+          if (d.section === 'body' && d.column.index === 5) {
+            const v = d.cell.raw as string;
+            d.cell.styles.textColor = v.startsWith('✓') ? GREEN : AMBER;
+          }
+        },
+      });
+      y = (doc as any).lastAutoTable.finalY + 6;
+      addBody(`Recommended cadence per Google Search Central: weekly for routes/locations/index sitemaps, monthly for static pages sitemap. Auto-resubmit if any child sitemap's lastmod is newer than its last submitted_at.`, 8); y += 4;
+
+      if (dataBundle.sitemapLogs.length > 0) {
+        ensureSpace(40);
+        addHeading('Recent Submission Log', 11); y += 2;
+        autoTable(doc, {
+          startY: y,
+          head: [['When', 'Sitemap', 'Google', 'Bing', 'GSC API', 'Dup Canon']],
+          body: dataBundle.sitemapLogs.slice(0, 15).map((l) => [
+            new Date(l.submitted_at).toLocaleString(),
+            (l.sitemap_url.split('/').pop() || l.sitemap_url),
+            l.google_ping_status ?? '—',
+            l.bing_ping_status ?? '—',
+            l.gsc_api_status ?? '—',
+            l.duplicate_canonical_count,
+          ]),
+          theme: 'striped', headStyles: { fillColor: AMBER },
+          margin: { left: m, right: m }, styles: { fontSize: 7.5, cellPadding: 1.5 },
+        });
+        y = (doc as any).lastAutoTable.finalY + 8;
+      }
+
+      // ═══ NEW PAGE: URL Audit + TN Indexing Health ═══
+      doc.addPage(); y = 20;
+      addHeading('URL AUDIT DASHBOARD (LIVE)', 16); y += 4;
+      const ua = dataBundle.urlAudit;
+      const uaByClass: Record<string, number> = {};
+      let uaConflicts = 0; let uaLowWord = 0;
+      ua.forEach((r) => {
+        const k = r.classification || 'index';
+        uaByClass[k] = (uaByClass[k] || 0) + 1;
+        if (r.has_canonical_conflict) uaConflicts++;
+        if ((r.word_count || 0) > 0 && (r.word_count || 0) < 700) uaLowWord++;
+      });
+      addBody(`Total tracked URLs: ${ua.length} | Canonical conflicts: ${uaConflicts} | Below 700 words: ${uaLowWord}`); y += 4;
+      autoTable(doc, {
+        startY: y,
+        head: [['Classification', 'Count']],
+        body: Object.entries(uaByClass).map(([k, v]) => [k, v]),
+        theme: 'striped', headStyles: { fillColor: AMBER },
+        margin: { left: m, right: m }, styles: { fontSize: 8, cellPadding: 1.5 },
+        tableWidth: 80,
+      });
+      y = (doc as any).lastAutoTable.finalY + 8;
+
+      if (uaConflicts > 0 || uaLowWord > 0) {
+        ensureSpace(40);
+        addHeading('URLs Needing Attention', 11); y += 2;
+        const flagged = ua.filter(r => r.has_canonical_conflict || ((r.word_count || 0) > 0 && (r.word_count || 0) < 700)).slice(0, 25);
+        autoTable(doc, {
+          startY: y,
+          head: [['URL', 'Words', 'Canonical Conflict', 'Notes']],
+          body: flagged.map(r => [
+            (r.url || '').replace(siteConfig.siteUrl, ''),
+            r.word_count ?? '—',
+            r.has_canonical_conflict ? '✗ Yes' : '✓',
+            (r.notes || '').substring(0, 50),
+          ]),
+          theme: 'striped', headStyles: { fillColor: AMBER },
+          margin: { left: m, right: m }, styles: { fontSize: 7, cellPadding: 1.2 },
+        });
+        y = (doc as any).lastAutoTable.finalY + 8;
+      }
+
       ensureSpace(50);
+      addHeading('TAMIL NADU HUB INDEXING HEALTH', 12); y += 2;
+      const tn = dataBundle.tnLocations;
+      const tnPublished = tn.filter(t => t.content_status === 'published').length;
+      const tnDraft = tn.filter(t => t.content_status === 'draft').length;
+      const tnThin = tn.filter(t => (t.content_word_count || 0) < 700).length;
+      addBody(`Total TN locations: ${tn.length} | Published: ${tnPublished} | Draft: ${tnDraft} | Below 700 words: ${tnThin}`); y += 4;
+      autoTable(doc, {
+        startY: y,
+        head: [['District', 'Slug', 'Status', 'Words', 'Active']],
+        body: tn.slice(0, 30).map(t => [
+          t.district, t.slug, t.content_status || '—',
+          t.content_word_count ?? 0,
+          t.is_active ? '✓' : '✗',
+        ]),
+        theme: 'striped', headStyles: { fillColor: AMBER },
+        margin: { left: m, right: m }, styles: { fontSize: 7, cellPadding: 1.2 },
+      });
+      y = (doc as any).lastAutoTable.finalY + 8;
+
+      // ═══ Data-source error report (transparency) ═══
+      if (dataBundle.errors.length > 0) {
+        ensureSpace(30);
+        addHeading('Data Source Issues', 10); y += 2;
+        dataBundle.errors.forEach((e) => { addBody(`⚠ ${e}`, 8); y += 1; });
+      }
+
+      // ═══ Live audit fetch summary ═══
+      ensureSpace(20);
+      const fetchedCount = liveResults.filter(r => r.fetched).length;
+      addBody(`Live page audit: ${fetchedCount}/${liveResults.length} URLs successfully fetched and parsed. Word counts, H1/H2/H3 hierarchy, and JSON-LD schema types are measured from the rendered HTML.`, 8);
+
+      // ═══ Potentially Unused Files ═══
+      ensureSpace(60);
       addHeading('Potentially Unused Files', 12); y += 2;
       autoTable(doc, {
         startY: y,
