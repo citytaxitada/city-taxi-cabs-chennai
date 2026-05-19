@@ -1427,12 +1427,24 @@ const SystemReportGenerator = ({ metrics, overallScore, seoStats }: SystemReport
           </DropdownMenu>
         </div>
       </CardHeader>
-      {lastGenerated && (
-        <CardContent className="pt-0">
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-            Last generated at {lastGenerated}
-          </div>
+      {(generating || lastGenerated) && (
+        <CardContent className="pt-0 space-y-2">
+          {generating && (
+            <div className="space-y-1">
+              <div className="text-xs text-muted-foreground">
+                {phase}{liveProgress ? `: ${liveProgress.done}/${liveProgress.total} — ${liveProgress.currentPath}` : ''}
+              </div>
+              {liveProgress && liveProgress.total > 0 && (
+                <Progress value={(liveProgress.done / liveProgress.total) * 100} className="h-1.5" />
+              )}
+            </div>
+          )}
+          {!generating && lastGenerated && (
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+              Last generated at {lastGenerated}
+            </div>
+          )}
         </CardContent>
       )}
     </Card>
