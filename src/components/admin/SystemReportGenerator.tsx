@@ -522,10 +522,50 @@ function generateRecommendations(issues: AuditIssue[], metrics: WebVitalsData): 
 const SystemReportGenerator = ({ metrics, overallScore, seoStats }: SystemReportGeneratorProps) => {
   const [generating, setGenerating] = useState(false);
   const [lastGenerated, setLastGenerated] = useState<string | null>(null);
+  const [phase, setPhase] = useState<string>('');
+  const { run: runLiveAudit, progress: liveProgress } = useLivePageAudit();
+  const { fetchAll: fetchReportData } = useReportDataSources();
+
+  // Collect every URL we want to live-fetch. Static + first 25 routes + first 25 localities
+  // keeps the audit under 90s while covering the highest-traffic pages.
+  const collectAuditablePaths = (): string[] => {
+    const paths = new Set<string>(['/']);
+    Object.keys(pageSEO).forEach((key) => {
+      const map: Record<string, string> = {
+        home: '/', services: '/services', about: '/about', contact: '/contact',
+        tariff: '/tariff', airportTransfers: '/airport-transfers', routes: '/routes',
+        hotelComparison: '/hotel-comparison', bookReliableCab: '/book-reliable-cab-in-chennai',
+        oneWayCab: '/one-way-cab-chennai', roundTrip: '/round-trip-taxi-chennai',
+        outstationTaxi: '/outstation-taxi-chennai', sriCity: '/sri-city',
+        locations: '/locations', tnLocations: '/tamil-nadu', blog: '/blog',
+        faq: '/faq', travelGuide: '/travel-guide',
+        cancellationPolicy: '/cancellation-policy', refundPolicy: '/refund-policy',
+        privacyPolicy: '/privacy-policy', termsConditions: '/terms-conditions',
+        deliveryPolicy: '/delivery-policy', dataDeletion: '/data-deletion',
+        bestPractices: '/best-practices', reliableCabService: '/reliable-cab-booking-service',
+        sitemap: '/sitemap',
+      };
+      if (map[key]) paths.add(map[key]);
+    });
+    allRoutes.slice(0, 25).forEach((r) => paths.add(`/routes/${r.id}`));
+    chennaiLocalities.slice(0, 25).forEach((l) => paths.add(`/chennai/${l.slug}`));
+    return [...paths];
+  };
 
   const generatePDFReport = async () => {
     setGenerating(true);
+    setPhase('Fetching live page data');
     try {
+      const livePaths = collectAuditablePaths();
+      const liveResults = await runLiveAudit(livePaths);
+      const liveByPath = new Map<string, LivePageData>();
+      liveResults.forEach((r) => liveByPath.set(r.path, r));
+
+      setPhase('Loading dashboard data');
+      const dataBundle = await fetchReportData();
+
+      setPhase('Building PDF');
+
       const doc = new jsPDF();
       const pw = doc.internal.pageSize.getWidth();
       const ph = doc.internal.pageSize.getHeight();
@@ -551,7 +591,7 @@ const SystemReportGenerator = ({ metrics, overallScore, seoStats }: SystemReport
         if (y + needed > ph - 20) { doc.addPage(); y = 20; }
       };
 
-      const allPages = buildAllPageData();
+      const allPages = buildAllPageData(liveByPath);
       const issues = scanAllIssues(allPages);
       const recommendations = generateRecommendations(issues, metrics);
       const criticals = issues.filter(i => i.severity === 'critical');
