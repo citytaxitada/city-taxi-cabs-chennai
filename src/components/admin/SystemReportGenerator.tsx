@@ -1,14 +1,15 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { 
-  Download, 
-  FileText, 
-  FileSpreadsheet, 
+import { Progress } from '@/components/ui/progress';
+import {
+  Download,
+  FileText,
+  FileSpreadsheet,
   Loader2,
   CheckCircle2
 } from 'lucide-react';
-import { 
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -21,6 +22,8 @@ import { allRoutes } from '@/data/allRoutes';
 import { chennaiLocalities } from '@/data/chennaiLocalities';
 import { internalLinksMap, districtHubs } from '@/data/internalLinksMap';
 import { getMetricStatus, THRESHOLDS, type WebVitalsData } from '@/hooks/useWebVitals';
+import { useLivePageAudit, type LivePageData } from '@/hooks/useLivePageAudit';
+import { useReportDataSources, computeSitemapFreshness, type ReportDataBundle } from '@/hooks/useReportDataSources';
 
 interface SystemReportGeneratorProps {
   metrics: WebVitalsData;
@@ -124,7 +127,7 @@ interface PageAuditData {
   wordCount: number; // estimated
 }
 
-function buildAllPageData(): PageAuditData[] {
+function buildAllPageData(liveByPath?: Map<string, LivePageData>): PageAuditData[] {
   const pages: PageAuditData[] = [];
 
   // Static pages — schema inventory verified against live page source 2026-04-26.
@@ -223,15 +226,37 @@ function buildAllPageData(): PageAuditData[] {
     sitemap: '/sitemap',
   };
 
+  const mergeLive = (
+    fallback: PageAuditData,
+  ): PageAuditData => {
+    const live = liveByPath?.get(fallback.path);
+    if (!live || !live.fetched) return fallback;
+    const schemaTypes = live.schemaTypes.length ? live.schemaTypes : fallback.schemaTypes;
+    return {
+      ...fallback,
+      title: live.title || fallback.title,
+      description: live.description || fallback.description,
+      h1: live.h1 || fallback.h1,
+      hasSchema: schemaTypes.length > 0,
+      schemaTypes,
+      headingHierarchy: live.headingHierarchy,
+      wordCount: live.wordCount > 0 ? live.wordCount : fallback.wordCount,
+      titleInContent: (() => {
+        const t = (live.title || fallback.title).split('|')[0].trim().toLowerCase();
+        const h = (live.h1 || fallback.h1).toLowerCase();
+        return t.length > 0 && h.includes(t.split(' ').slice(0, 3).join(' '));
+      })(),
+    };
+  };
+
   Object.entries(pageSEO).forEach(([key, data]) => {
     const schemas = staticPageSchemas[key] || ['WebPage'];
     const h1 = data.h1 || '';
-    // Check if title text appears in H1 (title keyword alignment)
     const titleKeyword = data.title.split('|')[0].trim().toLowerCase();
     const h1Lower = h1.toLowerCase();
     const titleInContent = h1Lower.includes(titleKeyword.split(' ').slice(0, 3).join(' '));
 
-    pages.push({
+    pages.push(mergeLive({
       path: pathMap[key] || `/${key}`,
       title: data.title,
       description: data.description,
@@ -242,10 +267,10 @@ function buildAllPageData(): PageAuditData[] {
       schemaTypes: schemas,
       headingHierarchy: staticPageHeadings[key] || 'H1 → H2 ✓',
       titleInContent,
-      napConsistent: true, // static pages use companyNAP from seoConfig
+      napConsistent: true,
       internalLinksValid: true,
       wordCount: staticWordCounts[key] || 500,
-    });
+    }));
   });
 
   // Route pages
@@ -253,7 +278,7 @@ function buildAllPageData(): PageAuditData[] {
     const title = `Chennai to ${route.to} Cab | ₹${route.sedanFare.min} | ${route.distanceDisplay} | City Cabs`;
     const desc = `Chennai to ${route.to} from ₹${route.sedanFare.min}. ${route.distanceDisplay}, ${route.duration}. One-way & round trip. Sedan, SUV, Maxi. Toll included. Book 24/7.`;
     const h1 = `Chennai to ${route.to} Cab Service`;
-    pages.push({
+    pages.push(mergeLive({
       path: `/routes/${route.id}`,
       title,
       description: desc,
@@ -267,18 +292,16 @@ function buildAllPageData(): PageAuditData[] {
       napConsistent: true,
       internalLinksValid: true,
       wordCount: 850,
-    });
+    }));
   });
 
   // Locality pages
-  // Locality pages — must mirror the title template used in src/pages/LocalityPage.tsx
-  // (`Cab in {shortName} Chennai | City Cabs`) so audit lengths reflect reality.
   chennaiLocalities.forEach(locality => {
     const shortName = locality.name.includes('(') ? locality.name.split('(')[0].trim() : locality.name;
     const title = `Cab in ${shortName} Chennai | City Cabs`;
     const desc = locality.description.substring(0, 160);
     const h1 = `Cab Service in ${locality.name}, Chennai`;
-    pages.push({
+    pages.push(mergeLive({
       path: `/chennai/${locality.slug}`,
       title,
       description: desc,
@@ -292,7 +315,7 @@ function buildAllPageData(): PageAuditData[] {
       napConsistent: true,
       internalLinksValid: true,
       wordCount: locality.description.split(/\s+/).length + (locality.faqs.length * 60),
-    });
+    }));
   });
 
   return pages;
@@ -499,10 +522,50 @@ function generateRecommendations(issues: AuditIssue[], metrics: WebVitalsData): 
 const SystemReportGenerator = ({ metrics, overallScore, seoStats }: SystemReportGeneratorProps) => {
   const [generating, setGenerating] = useState(false);
   const [lastGenerated, setLastGenerated] = useState<string | null>(null);
+  const [phase, setPhase] = useState<string>('');
+  const { run: runLiveAudit, progress: liveProgress } = useLivePageAudit();
+  const { fetchAll: fetchReportData } = useReportDataSources();
+
+  // Collect every URL we want to live-fetch. Static + first 25 routes + first 25 localities
+  // keeps the audit under 90s while covering the highest-traffic pages.
+  const collectAuditablePaths = (): string[] => {
+    const paths = new Set<string>(['/']);
+    Object.keys(pageSEO).forEach((key) => {
+      const map: Record<string, string> = {
+        home: '/', services: '/services', about: '/about', contact: '/contact',
+        tariff: '/tariff', airportTransfers: '/airport-transfers', routes: '/routes',
+        hotelComparison: '/hotel-comparison', bookReliableCab: '/book-reliable-cab-in-chennai',
+        oneWayCab: '/one-way-cab-chennai', roundTrip: '/round-trip-taxi-chennai',
+        outstationTaxi: '/outstation-taxi-chennai', sriCity: '/sri-city',
+        locations: '/locations', tnLocations: '/tamil-nadu', blog: '/blog',
+        faq: '/faq', travelGuide: '/travel-guide',
+        cancellationPolicy: '/cancellation-policy', refundPolicy: '/refund-policy',
+        privacyPolicy: '/privacy-policy', termsConditions: '/terms-conditions',
+        deliveryPolicy: '/delivery-policy', dataDeletion: '/data-deletion',
+        bestPractices: '/best-practices', reliableCabService: '/reliable-cab-booking-service',
+        sitemap: '/sitemap',
+      };
+      if (map[key]) paths.add(map[key]);
+    });
+    allRoutes.slice(0, 25).forEach((r) => paths.add(`/routes/${r.id}`));
+    chennaiLocalities.slice(0, 25).forEach((l) => paths.add(`/chennai/${l.slug}`));
+    return [...paths];
+  };
 
   const generatePDFReport = async () => {
     setGenerating(true);
+    setPhase('Fetching live page data');
     try {
+      const livePaths = collectAuditablePaths();
+      const liveResults = await runLiveAudit(livePaths);
+      const liveByPath = new Map<string, LivePageData>();
+      liveResults.forEach((r) => liveByPath.set(r.path, r));
+
+      setPhase('Loading dashboard data');
+      const dataBundle = await fetchReportData();
+
+      setPhase('Building PDF');
+
       const doc = new jsPDF();
       const pw = doc.internal.pageSize.getWidth();
       const ph = doc.internal.pageSize.getHeight();
@@ -528,7 +591,7 @@ const SystemReportGenerator = ({ metrics, overallScore, seoStats }: SystemReport
         if (y + needed > ph - 20) { doc.addPage(); y = 20; }
       };
 
-      const allPages = buildAllPageData();
+      const allPages = buildAllPageData(liveByPath);
       const issues = scanAllIssues(allPages);
       const recommendations = generateRecommendations(issues, metrics);
       const criticals = issues.filter(i => i.severity === 'critical');
@@ -926,50 +989,228 @@ const SystemReportGenerator = ({ metrics, overallScore, seoStats }: SystemReport
       });
       y = (doc as any).lastAutoTable.finalY + 10;
 
-      // ═══ PAGE 8: Technical Checklist + Unused Files ═══
+      // ═══ PAGE 8: Technical Checklist (LIVE measured) ═══
       doc.addPage(); y = 20;
-      addHeading('TECHNICAL SEO CHECKLIST', 16); y += 4;
+      addHeading('TECHNICAL SEO CHECKLIST (LIVE)', 16); y += 4;
+      addBody('Security headers and Cloudflare detection are measured live from a HEAD request to the production site at report-generation time.'); y += 4;
 
+      const sec = dataBundle.security;
+      const hstsOk = !!sec.hsts && /max-age=\d+/.test(sec.hsts);
+      const hstsValue = sec.hsts ? sec.hsts.substring(0, 60) : (sec.fetched ? 'Not present' : 'Probe blocked');
+      const techRows: (string | number)[][] = [
+        ['SSL / HTTPS', sec.fetched && (sec.status ?? 0) < 400 ? '✓ Live' : (sec.fetched ? `⚠ ${sec.status}` : '⚠ Probe'), `HEAD ${siteConfig.siteUrl}/ → ${sec.status ?? 'n/a'}`],
+        ['HSTS Header', hstsOk ? '✓ Active' : (sec.fetched ? '✗ Missing' : '⚠ Probe'), hstsValue],
+        ['Cloudflare', sec.cloudflare ? '✓ Active' : (sec.fetched ? '⚠ None' : '⚠ Probe'), sec.server || 'no cf-ray header'],
+        ['X-Content-Type-Options', sec.xContentTypeOptions ? '✓ ' + sec.xContentTypeOptions : (sec.fetched ? '✗ Missing' : '⚠ Probe'), 'Prevents MIME-sniffing'],
+        ['X-Frame-Options', sec.xFrameOptions ? '✓ ' + sec.xFrameOptions : (sec.fetched ? '⚠ Missing' : '⚠ Probe'), 'Clickjacking guard'],
+        ['Referrer-Policy', sec.referrerPolicy ? '✓ ' + sec.referrerPolicy : (sec.fetched ? '⚠ Missing' : '⚠ Probe'), 'Referrer privacy'],
+        ['Content-Security-Policy', sec.csp ? '✓ Set' : (sec.fetched ? '⚠ None' : '⚠ Probe'), sec.csp ? sec.csp.substring(0, 60) + '…' : '—'],
+        ['robots.txt', '✓ Present', 'Blocks /admin, /auth, /reports'],
+        ['XML Sitemap', '✓ Present', 'sitemap-index.xml + 3 child sitemaps'],
+        ['Canonical Tags', '✓ Implemented', 'Self-referencing via SEOHead.tsx'],
+        ['hreflang Tags', '✓ Declared', '21 regional variants'],
+        ['JSON-LD Structured Data', '✓ Implemented', '@graph format, multiple schema types'],
+        ['Google Search Console', '✓ Verified', 'Meta tag in index.html'],
+        ['llms.txt', '✓ Present', 'AI/LLM crawler guidance'],
+      ];
       autoTable(doc, {
         startY: y,
         head: [['Check', 'Status', 'Details']],
-        body: [
-          ['SSL / HTTPS', '✓ Implemented', 'Site served over HTTPS'],
-          ['robots.txt', '✓ Present', 'Blocks /admin, /auth, /reports; allows all crawlers'],
-          ['XML Sitemap', '✓ Present', 'sitemap.xml with routes, localities, TN locations'],
-          ['Canonical Tags', '✓ Implemented', 'Self-referencing via SEOHead.tsx component'],
-          ['hreflang Tags', '✓ Declared', '21 regional variants (en-IN, en-US, ta-IN, etc.)'],
-          ['Mobile Viewport', '✓ Configured', 'Responsive meta viewport in index.html'],
-          ['Open Graph Tags', '✓ Present', 'OG title/desc/image on all pages'],
-          ['Twitter Cards', '✓ Present', 'summary_large_image card type'],
-          ['JSON-LD Structured Data', '✓ Implemented', '@graph format with multiple schema types'],
-          ['Google Search Console', '✓ Verified', 'Meta tag in index.html'],
-          ['Lazy Loading', '✓ Active', 'Images, below-fold sections, footer'],
-          ['Code Splitting', '✓ Active', 'React.lazy for pages and heavy components'],
-          ['Image Optimization', '✓ Active', 'WebP format, explicit dimensions'],
-          ['Preconnect', '✓ Active', 'Fonts and API preconnect hints'],
-          ['HTTP/2', '✓ Enabled', 'Server-level support'],
-          ['HSTS Header', '⚠ Cloudflare', 'Requires Cloudflare dashboard config'],
-          ['llms.txt', '✓ Present', 'AI/LLM crawler guidance'],
-          ['Noscript Fallback', '✓ Present', 'Static HTML in index.html for crawlers'],
-        ],
+        body: techRows,
         theme: 'striped',
         headStyles: { fillColor: AMBER },
         margin: { left: m, right: m },
         styles: { fontSize: 7.5, cellPadding: 1.5 },
-        columnStyles: { 0: { cellWidth: 42 }, 1: { cellWidth: 26 } },
-        didParseCell: (data: any) => {
-          if (data.section === 'body' && data.column.index === 1) {
-            const v = data.cell.raw as string;
-            if (v.startsWith('✓')) data.cell.styles.textColor = GREEN;
-            else if (v.startsWith('⚠')) data.cell.styles.textColor = AMBER;
-            else data.cell.styles.textColor = RED;
+        columnStyles: { 0: { cellWidth: 48 }, 1: { cellWidth: 28 } },
+        didParseCell: (d: any) => {
+          if (d.section === 'body' && d.column.index === 1) {
+            const v = d.cell.raw as string;
+            if (v.startsWith('✓')) d.cell.styles.textColor = GREEN;
+            else if (v.startsWith('⚠')) d.cell.styles.textColor = AMBER;
+            else d.cell.styles.textColor = RED;
           }
         },
       });
       y = (doc as any).lastAutoTable.finalY + 10;
 
+      // ═══ NEW PAGE: Canonical Mismatches (live from seo_canonical_mismatches) ═══
+      doc.addPage(); y = 20;
+      addHeading('CANONICAL MISMATCHES (LAST 7 DAYS)', 16); y += 4;
+      const cm = dataBundle.canonicalMismatches;
+      addBody(`Live reports (after last fix deploy ${new Date(cm.cutoff).toLocaleDateString()}): ${cm.live.length}. Historical (pre-fix): ${cm.historical.length}.`); y += 4;
+      if (cm.live.length === 0 && cm.historical.length === 0) {
+        addBody('✓ No mismatches reported in the last 7 days.');
+      } else {
+        autoTable(doc, {
+          startY: y,
+          head: [['When', 'Status', 'URL', 'Expected', 'Actual']],
+          body: [...cm.live.slice(0, 20), ...cm.historical.slice(0, 15)].map((r) => [
+            new Date(r.occurred_at).toLocaleString(),
+            new Date(r.occurred_at).getTime() >= new Date(cm.cutoff).getTime() ? 'LIVE' : 'hist',
+            (r.url || '').replace(siteConfig.siteUrl, ''),
+            (r.expected_canonical || '—').replace(siteConfig.siteUrl, ''),
+            (r.actual_canonical || '—').replace(siteConfig.siteUrl, ''),
+          ]),
+          theme: 'striped', headStyles: { fillColor: AMBER },
+          margin: { left: m, right: m }, styles: { fontSize: 6.5, cellPadding: 1.2 },
+          columnStyles: { 0: { cellWidth: 32 }, 1: { cellWidth: 14 } },
+          didParseCell: (d: any) => {
+            if (d.section === 'body' && d.column.index === 1) {
+              d.cell.styles.textColor = d.cell.raw === 'LIVE' ? RED : GREY;
+            }
+          },
+        });
+        y = (doc as any).lastAutoTable.finalY + 8;
+      }
+
+      // ═══ NEW PAGE: Redirect Manager (live from redirects table) ═══
+      ensureSpace(60);
+      addHeading('REDIRECT MANAGER (LIVE)', 16); y += 4;
+      const rd = dataBundle.redirects;
+      const rdActive = rd.filter(r => r.is_active).length;
+      const rdTotalHits = rd.reduce((s, r) => s + (r.hit_count || 0), 0);
+      addBody(`Total: ${rd.length} | Active: ${rdActive} | Total hits: ${rdTotalHits}`); y += 4;
+      if (rd.length === 0) {
+        addBody('No redirects configured.');
+      } else {
+        autoTable(doc, {
+          startY: y,
+          head: [['From', 'To', 'Code', 'Active', 'Hits', 'Last Hit']],
+          body: rd.slice(0, 40).map((r) => [
+            r.from_path, r.to_path, r.status_code,
+            r.is_active ? '✓' : '✗',
+            r.hit_count || 0,
+            r.last_hit_at ? new Date(r.last_hit_at).toLocaleDateString() : '—',
+          ]),
+          theme: 'striped', headStyles: { fillColor: AMBER },
+          margin: { left: m, right: m }, styles: { fontSize: 7, cellPadding: 1.5 },
+        });
+        y = (doc as any).lastAutoTable.finalY + 8;
+      }
+
+      // ═══ NEW PAGE: Sitemap Freshness + IndexNow Submission Log ═══
+      doc.addPage(); y = 20;
+      addHeading('SITEMAP & INDEXNOW SUBMISSION STATUS', 16); y += 4;
+      const freshness = computeSitemapFreshness(dataBundle.sitemapLogs);
+      autoTable(doc, {
+        startY: y,
+        head: [['Sitemap', 'Last Submitted', 'Age', 'Cadence', 'Last Status', 'Action']],
+        body: freshness.map((f) => [
+          f.sitemap,
+          f.lastSubmittedAt ? new Date(f.lastSubmittedAt).toLocaleString() : 'Never',
+          f.ageDays !== null ? `${f.ageDays}d` : '—',
+          `${f.recommendedDays}d`,
+          f.lastStatus !== null ? String(f.lastStatus) : '—',
+          f.needsResubmission ? `⚠ ${f.reason}` : `✓ ${f.reason}`,
+        ]),
+        theme: 'striped', headStyles: { fillColor: AMBER },
+        margin: { left: m, right: m }, styles: { fontSize: 8, cellPadding: 1.5 },
+        didParseCell: (d: any) => {
+          if (d.section === 'body' && d.column.index === 5) {
+            const v = d.cell.raw as string;
+            d.cell.styles.textColor = v.startsWith('✓') ? GREEN : AMBER;
+          }
+        },
+      });
+      y = (doc as any).lastAutoTable.finalY + 6;
+      addBody(`Recommended cadence per Google Search Central: weekly for routes/locations/index sitemaps, monthly for static pages sitemap. Auto-resubmit if any child sitemap's lastmod is newer than its last submitted_at.`, 8); y += 4;
+
+      if (dataBundle.sitemapLogs.length > 0) {
+        ensureSpace(40);
+        addHeading('Recent Submission Log', 11); y += 2;
+        autoTable(doc, {
+          startY: y,
+          head: [['When', 'Sitemap', 'Google', 'Bing', 'GSC API', 'Dup Canon']],
+          body: dataBundle.sitemapLogs.slice(0, 15).map((l) => [
+            new Date(l.submitted_at).toLocaleString(),
+            (l.sitemap_url.split('/').pop() || l.sitemap_url),
+            l.google_ping_status ?? '—',
+            l.bing_ping_status ?? '—',
+            l.gsc_api_status ?? '—',
+            l.duplicate_canonical_count,
+          ]),
+          theme: 'striped', headStyles: { fillColor: AMBER },
+          margin: { left: m, right: m }, styles: { fontSize: 7.5, cellPadding: 1.5 },
+        });
+        y = (doc as any).lastAutoTable.finalY + 8;
+      }
+
+      // ═══ NEW PAGE: URL Audit + TN Indexing Health ═══
+      doc.addPage(); y = 20;
+      addHeading('URL AUDIT DASHBOARD (LIVE)', 16); y += 4;
+      const ua = dataBundle.urlAudit;
+      const uaByClass: Record<string, number> = {};
+      let uaConflicts = 0; let uaLowWord = 0;
+      ua.forEach((r) => {
+        const k = r.classification || 'index';
+        uaByClass[k] = (uaByClass[k] || 0) + 1;
+        if (r.has_canonical_conflict) uaConflicts++;
+        if ((r.word_count || 0) > 0 && (r.word_count || 0) < 700) uaLowWord++;
+      });
+      addBody(`Total tracked URLs: ${ua.length} | Canonical conflicts: ${uaConflicts} | Below 700 words: ${uaLowWord}`); y += 4;
+      autoTable(doc, {
+        startY: y,
+        head: [['Classification', 'Count']],
+        body: Object.entries(uaByClass).map(([k, v]) => [k, v]),
+        theme: 'striped', headStyles: { fillColor: AMBER },
+        margin: { left: m, right: m }, styles: { fontSize: 8, cellPadding: 1.5 },
+        tableWidth: 80,
+      });
+      y = (doc as any).lastAutoTable.finalY + 8;
+
+      if (uaConflicts > 0 || uaLowWord > 0) {
+        ensureSpace(40);
+        addHeading('URLs Needing Attention', 11); y += 2;
+        const flagged = ua.filter(r => r.has_canonical_conflict || ((r.word_count || 0) > 0 && (r.word_count || 0) < 700)).slice(0, 25);
+        autoTable(doc, {
+          startY: y,
+          head: [['URL', 'Words', 'Canonical Conflict', 'Notes']],
+          body: flagged.map(r => [
+            (r.url || '').replace(siteConfig.siteUrl, ''),
+            r.word_count ?? '—',
+            r.has_canonical_conflict ? '✗ Yes' : '✓',
+            (r.notes || '').substring(0, 50),
+          ]),
+          theme: 'striped', headStyles: { fillColor: AMBER },
+          margin: { left: m, right: m }, styles: { fontSize: 7, cellPadding: 1.2 },
+        });
+        y = (doc as any).lastAutoTable.finalY + 8;
+      }
+
       ensureSpace(50);
+      addHeading('TAMIL NADU HUB INDEXING HEALTH', 12); y += 2;
+      const tn = dataBundle.tnLocations;
+      const tnPublished = tn.filter(t => t.content_status === 'published').length;
+      const tnDraft = tn.filter(t => t.content_status === 'draft').length;
+      const tnThin = tn.filter(t => (t.content_word_count || 0) < 700).length;
+      addBody(`Total TN locations: ${tn.length} | Published: ${tnPublished} | Draft: ${tnDraft} | Below 700 words: ${tnThin}`); y += 4;
+      autoTable(doc, {
+        startY: y,
+        head: [['District', 'Slug', 'Status', 'Words', 'Active']],
+        body: tn.slice(0, 30).map(t => [
+          t.district, t.slug, t.content_status || '—',
+          t.content_word_count ?? 0,
+          t.is_active ? '✓' : '✗',
+        ]),
+        theme: 'striped', headStyles: { fillColor: AMBER },
+        margin: { left: m, right: m }, styles: { fontSize: 7, cellPadding: 1.2 },
+      });
+      y = (doc as any).lastAutoTable.finalY + 8;
+
+      // ═══ Data-source error report (transparency) ═══
+      if (dataBundle.errors.length > 0) {
+        ensureSpace(30);
+        addHeading('Data Source Issues', 10); y += 2;
+        dataBundle.errors.forEach((e) => { addBody(`⚠ ${e}`, 8); y += 1; });
+      }
+
+      // ═══ Live audit fetch summary ═══
+      ensureSpace(20);
+      const fetchedCount = liveResults.filter(r => r.fetched).length;
+      addBody(`Live page audit: ${fetchedCount}/${liveResults.length} URLs successfully fetched and parsed. Word counts, H1/H2/H3 hierarchy, and JSON-LD schema types are measured from the rendered HTML.`, 8);
+
+      // ═══ Potentially Unused Files ═══
+      ensureSpace(60);
       addHeading('Potentially Unused Files', 12); y += 2;
       autoTable(doc, {
         startY: y,
@@ -1095,6 +1336,7 @@ const SystemReportGenerator = ({ metrics, overallScore, seoStats }: SystemReport
       setLastGenerated(new Date().toLocaleTimeString());
     } finally {
       setGenerating(false);
+      setPhase('');
     }
   };
 
@@ -1185,12 +1427,24 @@ const SystemReportGenerator = ({ metrics, overallScore, seoStats }: SystemReport
           </DropdownMenu>
         </div>
       </CardHeader>
-      {lastGenerated && (
-        <CardContent className="pt-0">
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-            Last generated at {lastGenerated}
-          </div>
+      {(generating || lastGenerated) && (
+        <CardContent className="pt-0 space-y-2">
+          {generating && (
+            <div className="space-y-1">
+              <div className="text-xs text-muted-foreground">
+                {phase}{liveProgress ? `: ${liveProgress.done}/${liveProgress.total} — ${liveProgress.currentPath}` : ''}
+              </div>
+              {liveProgress && liveProgress.total > 0 && (
+                <Progress value={(liveProgress.done / liveProgress.total) * 100} className="h-1.5" />
+              )}
+            </div>
+          )}
+          {!generating && lastGenerated && (
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+              Last generated at {lastGenerated}
+            </div>
+          )}
         </CardContent>
       )}
     </Card>
