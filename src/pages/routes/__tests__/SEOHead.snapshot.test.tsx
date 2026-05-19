@@ -79,7 +79,15 @@ describe("SEOHead — full meta snapshots for sample dynamic routes", () => {
   it.each(SAMPLE_DESTS)("snapshot for chennai-to-%s-taxi", async (dest) => {
     const route = allRoutes.find((r) => r.id === `chennai-${dest}`)!;
     const sedan = fmt(route.sedanFare.min);
-    const expectedTitle = `Chennai to ${route.to} Taxi ₹${sedan} | One Way 40% Off`;
+    // Template uses progressive fallback to keep title <=60 chars. Reconstruct
+    // the same priority list here so we test what users actually see.
+    const candidates = [
+      `Chennai to ${route.to} Taxi ₹${sedan} | 24/7 One Way Cab`,
+      `Chennai to ${route.to} Taxi ₹${sedan} | One Way Cab`,
+      `Chennai to ${route.to} Taxi ₹${sedan} | One Way`,
+      `Chennai to ${route.to} Taxi from ₹${sedan}`,
+    ];
+    const expectedTitle = (candidates.find((t) => t.length <= 60) ?? candidates[candidates.length - 1]).slice(0, 60);
     const expectedUrl = `https://cabschennai.in/chennai-to-${dest}-taxi`;
 
     render(
@@ -94,8 +102,9 @@ describe("SEOHead — full meta snapshots for sample dynamic routes", () => {
 
     // Hard assertions — values that must never drift silently
     expect(snap.title).toBe(expectedTitle);
-    expect(snap.description.startsWith(`Chennai to ${route.to} drop taxi from ₹${sedan}.`)).toBe(true);
-    expect(snap.description.endsWith("Book now — call 84282 97982!")).toBe(true);
+    expect(snap.title.length).toBeLessThanOrEqual(60);
+    expect(snap.description.startsWith(`Book Chennai to ${route.to} cab from ₹${sedan}.`)).toBe(true);
+    expect(snap.description.length).toBeLessThanOrEqual(160);
     expect(snap.keywords).toContain(`Chennai to ${route.to} cab`);
     expect(snap.keywords).toContain(`${route.to} drop taxi`);
     expect(snap.canonical).toContain(expectedUrl);

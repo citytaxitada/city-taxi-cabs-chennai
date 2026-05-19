@@ -43,6 +43,17 @@ const priorityRoutes = [
     badgeIcon: Star,
     tagline: "NH48 expressway · Corporate one-way drop",
   },
+  {
+    from: "Chennai",
+    to: "Sri City",
+    slug: "/sri-city-corporate-cab",
+    distance: "100 km",
+    duration: "2 hours",
+    fareFrom: "₹2,800",
+    badge: "Corporate Hub",
+    badgeIcon: Sparkles,
+    tagline: "SEZ employee transport · Foxconn · KREA · 24/7",
+  },
 ];
 
 // Secondary popular routes — link to the destination page when the slug exists,
@@ -110,7 +121,7 @@ const PopularRoutes = () => {
         </div>
 
         {/* Priority routes — crawlable anchor cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
           {priorityRoutes.map((route) => {
             const BadgeIcon = route.badgeIcon;
             return (
