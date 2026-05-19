@@ -1336,6 +1336,7 @@ const SystemReportGenerator = ({ metrics, overallScore, seoStats }: SystemReport
       setLastGenerated(new Date().toLocaleTimeString());
     } finally {
       setGenerating(false);
+      setPhase('');
     }
   };
 
