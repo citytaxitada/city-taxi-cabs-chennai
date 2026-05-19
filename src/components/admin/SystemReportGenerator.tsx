@@ -1,14 +1,15 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { 
-  Download, 
-  FileText, 
-  FileSpreadsheet, 
+import { Progress } from '@/components/ui/progress';
+import {
+  Download,
+  FileText,
+  FileSpreadsheet,
   Loader2,
   CheckCircle2
 } from 'lucide-react';
-import { 
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -21,6 +22,8 @@ import { allRoutes } from '@/data/allRoutes';
 import { chennaiLocalities } from '@/data/chennaiLocalities';
 import { internalLinksMap, districtHubs } from '@/data/internalLinksMap';
 import { getMetricStatus, THRESHOLDS, type WebVitalsData } from '@/hooks/useWebVitals';
+import { useLivePageAudit, type LivePageData } from '@/hooks/useLivePageAudit';
+import { useReportDataSources, computeSitemapFreshness, type ReportDataBundle } from '@/hooks/useReportDataSources';
 
 interface SystemReportGeneratorProps {
   metrics: WebVitalsData;
