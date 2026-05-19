@@ -397,18 +397,28 @@ const Tariff = () => {
           { "@type": "ListItem", position: 2, name: "Tariff", item: "https://cabschennai.in/tariff" },
         ],
       },
-      // FAQPage schema
+      // FAQPage schema — merged into a single node (Google requires one FAQPage per URL)
       {
         "@type": "FAQPage",
         "@id": "https://cabschennai.in/tariff#faq",
-        mainEntity: faqs.map((faq) => ({
-          "@type": "Question",
-          name: faq.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: faq.answer,
+        mainEntity: [
+          ...faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: faq.answer,
+            },
+          })),
+          {
+            "@type": "Question",
+            name: "How do I book a Chennai outstation cab?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Visit cabschennai.in or call +91 84282 97982, enter pickup, drop and travel date, choose Sedan, SUV or Maxi Cab, review the fare and confirm — you receive a WhatsApp confirmation with driver details within minutes.",
+            },
           },
-        })),
+        ],
       },
       // ItemList for routes
       {
@@ -432,21 +442,6 @@ const Tariff = () => {
             },
           },
         })),
-      },
-      // Booking-steps Q&A (replaces deprecated HowTo schema)
-      {
-        "@type": "FAQPage",
-        "@id": "https://cabschennai.in/tariff#booking-faq",
-        mainEntity: [
-          {
-            "@type": "Question",
-            name: "How do I book a Chennai outstation cab?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Visit cabschennai.in or call +91 84282 97982, enter pickup, drop and travel date, choose Sedan, SUV or Maxi Cab, review the fare and confirm — you receive a WhatsApp confirmation with driver details within minutes.",
-            },
-          },
-        ],
       },
       // LocalBusiness
       {
