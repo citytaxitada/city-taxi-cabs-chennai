@@ -68,10 +68,24 @@ const QuickEnquiryForm = ({ from, to }: QuickEnquiryFormProps) => {
         .from("bookings")
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         .insert([payload as any])
-        .select("booking_reference")
+        .select("id, booking_reference")
         .single();
 
       if (error) throw error;
+
+      // Fire WhatsApp + email notification to operator. Non-blocking — the
+      // lead is already saved, so we never fail the UI on a notification error.
+      if (data?.id) {
+        supabase.functions
+          .invoke("send-booking-notification", {
+            body: { bookingId: data.id, source: "quick_enquiry" },
+          })
+          .then(({ error: notifError }) => {
+            if (notifError) {
+              console.warn("[QuickEnquiry] WhatsApp notification failed", notifError);
+            }
+          });
+      }
 
       setReference(data?.booking_reference ?? null);
       setDone(true);
