@@ -490,17 +490,20 @@ const VoiceAssistant = () => {
     setResponse("");
   };
 
-  // Scroll handlers
+  // Scroll handlers — also reshuffle topics so the carousel exposes fresh
+  // suggestions every time the user paginates.
   const scrollLeft = () => {
     if (scrollContainerRef.current) {
       scrollContainerRef.current.scrollBy({ left: -150, behavior: 'smooth' });
     }
+    setDisplayTopics(getSmartTopics());
   };
 
   const scrollRight = () => {
     if (scrollContainerRef.current) {
       scrollContainerRef.current.scrollBy({ left: 150, behavior: 'smooth' });
     }
+    setDisplayTopics(getSmartTopics());
   };
 
   // Category colors for visual variety
