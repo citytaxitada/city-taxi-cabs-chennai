@@ -202,6 +202,10 @@ const VoiceAssistant = () => {
   useEffect(() => {
     if (isOpen) {
       setDisplayTopics(getSmartTopics());
+      // Reshuffle every 30 seconds while the panel is open so suggestions
+      // stay fresh and surface a wider slice of the catalog.
+      const interval = setInterval(() => setDisplayTopics(getSmartTopics()), 30000);
+      return () => clearInterval(interval);
     }
   }, [isOpen, getSmartTopics]);
 
