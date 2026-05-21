@@ -1,6 +1,33 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 
+// Only these hostnames count as real production traffic.
+const PROD_HOSTS = new Set(['cabschennai.in', 'www.cabschennai.in']);
+
+const BOT_UA_RE =
+  /(bot|crawler|spider|crawling|preview|lighthouse|headless|gtmetrix|pingdom|pagespeed|googleother|chrome-lighthouse|facebookexternalhit|slurp|duckduckbot|baiduspider|yandex|sogou|bytespider|petalbot|ahrefs|semrush|mj12|dataforseo|screaming|applebot)/i;
+
+function shouldCountVisit(): boolean {
+  if (typeof window === 'undefined') return false;
+
+  // 1. Production hostname only
+  if (!PROD_HOSTS.has(window.location.hostname)) return false;
+
+  // 2. Not an admin/internal page
+  if (window.location.pathname.startsWith('/admin')) return false;
+
+  // 3. Honour Do Not Track
+  if (navigator.doNotTrack === '1' || (window as any).doNotTrack === '1') return false;
+
+  // 4. Skip automation / headless
+  if ((navigator as any).webdriver) return false;
+
+  // 5. Skip bots / crawlers / synthetic monitors
+  if (BOT_UA_RE.test(navigator.userAgent || '')) return false;
+
+  return true;
+}
+
 export const useVisitorCounter = (enabled: boolean = true) => {
   const [visitorCount, setVisitorCount] = useState<number>(0);
   const [todayCount, setTodayCount] = useState<number>(0);
@@ -14,10 +41,22 @@ export const useVisitorCounter = (enabled: boolean = true) => {
       if (data?.todayCount !== undefined) setTodayCount(data.todayCount);
     };
 
+    const fetchCount = async () => {
+      try {
+        const { data, error } = await supabase.functions.invoke('track-visitor', {
+          body: { action: 'get' },
+        });
+        if (error) throw error;
+        handleResponse(data);
+      } catch (error) {
+        console.error('Error fetching visitor count:', error);
+      }
+    };
+
     const trackVisit = async () => {
       try {
         const { data, error } = await supabase.functions.invoke('track-visitor', {
-          body: { action: 'increment' }
+          body: { action: 'increment' },
         });
         if (error) throw error;
         handleResponse(data);
@@ -29,31 +68,19 @@ export const useVisitorCounter = (enabled: boolean = true) => {
       }
     };
 
-    const fetchCount = async () => {
-      try {
-        const { data, error } = await supabase.functions.invoke('track-visitor', {
-          body: { action: 'get' }
-        });
-        if (error) throw error;
-        handleResponse(data);
-      } catch (error) {
-        console.error('Error fetching visitor count:', error);
-      }
-    };
-
+    const countable = shouldCountVisit();
     const hasTracked = sessionStorage.getItem('visitor_tracked');
-    if (!hasTracked) {
+
+    if (countable && !hasTracked) {
       trackVisit();
       sessionStorage.setItem('visitor_tracked', 'true');
     } else {
-      fetchCount();
-      setLoading(false);
+      // Display-only: never increment from preview/admin/bot/DNT sessions.
+      fetchCount().finally(() => setLoading(false));
     }
   }, [enabled]);
 
-  const formatCount = (count: number): string => {
-    return count.toLocaleString();
-  };
+  const formatCount = (count: number): string => count.toLocaleString();
 
   return { visitorCount, todayCount, loading, formatCount };
 };

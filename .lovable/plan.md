@@ -1,83 +1,42 @@
-## Root causes found
+## Problem
 
-### 1. Tamil Nadu page shows "No locations found" (and this IS hurting indexing)
+Yes — right now the visitor counter counts **every** session that loads the Footer, including:
 
-Network shows every `tn_locations` request from the public site is returning **HTTP 401**:
+- Lovable preview (`id-preview--*.lovable.app`)
+- Published Lovable sandbox (`chat-web-build.lovable.app`)
+- `localhost` dev
+- You browsing as admin
+- Bots/crawlers (Googlebot, etc.)
 
-```
-{"code":"42501","message":"permission denied for function has_role"}
-```
+`useVisitorCounter` fires `track-visitor` once per `sessionStorage` session with no host or bot filter, so build/QA visits inflate both **total** and **today** counts. That explains the jump you're seeing.
 
-Why: the table has two RLS policies. The public read policy is fine, but the admin policy `Admins can manage locations` is declared `FOR ALL` (covers SELECT too) and its `USING` expression calls `has_role(auth.uid(), 'admin')`. The `anon` role does not have `EXECUTE` on `public.has_role(uuid, app_role)`, so Postgres aborts the whole SELECT before the public policy is even reached. Result: 352 rows in the DB, 0 rendered, page looks empty.
+## Fix (frontend-only, no schema change)
 
-This also explains why Google parks `/tamil-nadu`, `/tamil-nadu/madurai`, `/chennai/adyar`, etc. in "Crawled – not indexed" — Googlebot loads the SPA, JS fails to populate locations, prerendered HTML is the only thing present, and the page reads as a thin "No locations found" shell with no internal links.
+Update `src/hooks/useVisitorCounter.tsx` so it only calls `increment` when **all** are true:
 
-The same 401 is hitting `/tamil-nadu/krishnagiri` (visible in the network log) and will affect every Locality/TN detail page that reads `tn_locations` on the client → likely the main reason Bucket C never recovered after the last content push.
+1. `window.location.hostname` is exactly `cabschennai.in` or `www.cabschennai.in` (skip `*.lovable.app`, `localhost`, `127.0.0.1`, IP previews).
+2. `navigator.webdriver` is false (skips headless/Lighthouse/Puppeteer).
+3. UA does not match `/(bot|crawler|spider|crawling|preview|lighthouse|headless|gtmetrix|pingdom|pagespeed)/i`.
+4. User is not signed in as admin — check `supabase.auth.getSession()` + `has_role` (cheap: skip increment if any session exists with admin role; simpler heuristic: skip if pathname starts with `/admin`).
 
-### 2. "Get Instant Quote — 2 Fields" form is not connected to WhatsApp
+If any check fails, still call the `get` action so the Footer can **display** the count, but never `increment`.
 
-`src/components/routes/QuickEnquiryForm.tsx` only inserts a row into `bookings`. It never calls `send-whatsapp-message` or `send-booking-notification`, so no WhatsApp ping fires for the operator or the customer. The other booking surfaces (`BookingForm.tsx`, `BookingDetailsDialog.tsx`) already invoke `send-booking-notification` — Quick Enquiry needs the same hook.
+Also add a `respectDoNotTrack` short-circuit (`navigator.doNotTrack === '1'` → display only).
 
----
+## Optional: reset to a clean baseline
 
-## Plan
+Since the current totals are polluted by ~weeks of preview/build traffic, offer two options at implementation time:
 
-### A. Restore public read on `tn_locations` (migration)
+- **A. Keep current numbers** — just stop the bleed going forward.
+- **B. Reset baseline** — one migration that sets `visitors.visit_count` to a realistic number (e.g. from GA4 Users for the same period) and truncates `daily_visitors`. I'll ask you for the GA4 number before running it.
 
-Pick the least-risky fix: scope the admin policy so it does not run on SELECT, and grant `EXECUTE` on `has_role` to `anon`/`authenticated` so any other table with the same pattern stops 401-ing.
+## Files touched
 
-```sql
--- 1. Replace the FOR ALL admin policy with one scoped to write commands
-DROP POLICY "Admins can manage locations" ON public.tn_locations;
+- `src/hooks/useVisitorCounter.tsx` — add host/bot/admin/DNT gate around the `increment` call; `get` still runs so the Footer shows live numbers.
 
-CREATE POLICY "Admins can insert locations" ON public.tn_locations
-  FOR INSERT TO authenticated
-  WITH CHECK (public.has_role(auth.uid(), 'admin'));
-
-CREATE POLICY "Admins can update locations" ON public.tn_locations
-  FOR UPDATE TO authenticated
-  USING (public.has_role(auth.uid(), 'admin'))
-  WITH CHECK (public.has_role(auth.uid(), 'admin'));
-
-CREATE POLICY "Admins can delete locations" ON public.tn_locations
-  FOR DELETE TO authenticated
-  USING (public.has_role(auth.uid(), 'admin'));
-
--- 2. Ensure anon can call has_role (safe — function is SECURITY DEFINER,
---    only returns boolean, no row leakage)
-GRANT EXECUTE ON FUNCTION public.has_role(uuid, public.app_role)
-  TO anon, authenticated;
-```
-
-I'll also audit other tables for the same `FOR ALL … has_role(…)` pattern in the same migration if found.
-
-### B. Connect Quick Enquiry form to WhatsApp
-
-Edit `src/components/routes/QuickEnquiryForm.tsx`:
-
-After the successful `bookings` insert, fire-and-await `supabase.functions.invoke('send-booking-notification', { body: { bookingId, type: 'quick_enquiry' } })` so the existing edge function sends:
-- WhatsApp message to the operator number (+91 84282 97982) with name, phone, route
-- Optional customer WhatsApp confirmation with booking reference
-
-Failure of the notification call must not block the success toast (lead is already saved). Errors logged to console only.
-
-If `send-booking-notification` doesn't already branch on `quick_enquiry`, I'll extend that edge function to format a shorter WhatsApp body for enquiries (no fare, no times) — will confirm by reading it before editing.
-
-### C. Verify
-
-1. Open `/tamil-nadu` in the preview — expect 352 locations rendered, no 401 in network.
-2. Open `/tamil-nadu/madurai` and `/chennai/adyar` — expect content to hydrate.
-3. Submit Quick Enquiry on a route page — expect operator WhatsApp message within seconds + booking row created.
-4. In GSC, request re-indexing on `/tamil-nadu` and the 6 TN hubs after deploy — Google will now see a fully populated link hub instead of "No locations found".
-
-## Files to touch
-
-- New migration via `supabase--migration` (RLS fix on `tn_locations` + GRANT)
-- `src/components/routes/QuickEnquiryForm.tsx` (WhatsApp invoke after insert)
-- Possibly `supabase/functions/send-booking-notification/index.ts` (add `quick_enquiry` branch — read first, decide)
+No edge function, schema, or RLS changes needed for the core fix.
 
 ## Out of scope
 
-- Bulk content generation for Bucket C (the RLS fix alone should unstick most of them; reassess after 7-day recrawl).
-- Any change to `client.ts`, `types.ts`, `.env`, `supabase/config.toml`, or brand identity.
-- Re-adding retired `/reliable-cab-booking-*` slugs.
+- Switching to GA4 as the live source (would require a server-side GA Data API integration and a new secret).
+- Counting unique visitors via IP hash (privacy + needs edge function changes).
