@@ -36,7 +36,8 @@ const Index = () => {
   const schemaGraph = useMemo(() => ({
     "@context": "https://schema.org",
     "@graph": [
-      // WebSite schema with SearchAction for sitelinks searchbox
+      // WebSite schema — SearchAction removed; /routes has no ?search endpoint
+      // and Google was generating junk /routes?search={search_term_string} crawl URLs
       {
         "@type": "WebSite",
         "@id": "https://cabschennai.in/#website",
@@ -44,14 +45,6 @@ const Index = () => {
         "name": "City Cabs Chennai",
         "description": "Chennai's most trusted outstation taxi and cab booking service",
         "publisher": { "@id": "https://cabschennai.in/#organization" },
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://cabschennai.in/routes?search={search_term_string}"
-          },
-          "query-input": "required name=search_term_string"
-        },
         "inLanguage": "en-IN",
         "dateModified": currentDate
       },
