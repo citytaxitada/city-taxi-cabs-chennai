@@ -206,10 +206,12 @@ const App = () => (
           <Route path="/dd6a039fe78d4a1e9ac833c53719014a.txt" element={<Suspense fallback={null}><IndexNowKey /></Suspense>} />
           {/* Google review redirect (QR card / post-trip WhatsApp) — noindex */}
           <Route path="/review" element={<Suspense fallback={null}><Review /></Suspense>} />
-          {/* /book, /booking, /shop, /reliable-cab-booking-*, /book-reliable-cabs-in-chennai
-              are all handled by .htaccess as real 301 redirects on Hostinger.
-              Do NOT register them as React routes — that returns 200 OK to Googlebot
-              and creates "Crawled - currently not indexed" duplicates. */}
+          {/* Legacy slugs /book, /booking, /shop, /reliable-cab-booking-*,
+              /book-reliable-cabs-in-chennai are intentionally NOT registered.
+              Lovable hosting has no .htaccess/_redirects support, so these
+              requests fall through to NotFound which emits noindex + 404 hint
+              + canonical→home. This consolidates signal toward / and lets
+              Google drop them as "Crawled - currently not indexed" cleanly. */}
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<Suspense fallback={<PageLoader />}><NotFound /></Suspense>} />
         </Routes>
