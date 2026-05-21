@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/components/ui/use-toast";
 import { useAssistantState } from "@/hooks/useAssistantState";
+import { allRoutes } from "@/data/allRoutes";
 import cityCabsLogo from "@/assets/city-cabs-logo-64.webp";
 
 interface SpeechRecognitionEvent extends Event {
@@ -85,53 +86,40 @@ const PRICING_SUMMARY: Topic = {
   category: 'tariff'
 };
 
-// Route & Destination Topics
-const ROUTE_TOPICS: Topic[] = [
-  { label: "Pondicherry", query: "Book one-way cab from Chennai to Pondicherry. Distance is 150 kilometers taking approximately 3 hours.", category: 'routes' },
-  { label: "Tirupati", query: "Book cab from Chennai Airport to Tirupati. Distance is 135 kilometers taking approximately 2.5 hours.", category: 'routes' },
-  { label: "Bangalore", query: "One-way cab from Chennai to Bangalore. Distance is 350 kilometers taking approximately 6 hours.", category: 'routes' },
-  { label: "Ooty", query: "How to book cab from Chennai Airport to Ooty? Distance is 560 kilometers taking approximately 10 hours.", category: 'routes' },
-  { label: "Madurai", query: "Chennai Airport to Madurai one-way cab. Distance is 460 kilometers taking approximately 8 hours.", category: 'routes' },
-  { label: "Vellore", query: "Cab from Chennai Airport to Vellore. Distance is 140 kilometers taking approximately 3 hours.", category: 'routes' },
-  { label: "Kodaikanal", query: "Book cab from Chennai Airport to Kodaikanal. Distance is 470 kilometers taking approximately 9 hours.", category: 'routes' },
-  { label: "Sri City", query: "Cab from Chennai Airport to Sri City. Distance is 90 to 100 kilometers taking approximately 2 hours.", category: 'routes' },
-  { label: "Coimbatore", query: "Chennai to Coimbatore cab. Distance is 510 kilometers taking approximately 9 hours.", category: 'routes' },
-  { label: "Trichy", query: "Chennai to Trichy cab service. Distance is 330 kilometers taking approximately 6 hours.", category: 'routes' },
-  { label: "Rameswaram", query: "Chennai to Rameswaram pilgrimage cab. Distance is 580 kilometers taking approximately 10 hours.", category: 'routes' },
-  { label: "Mahabalipuram", query: "Chennai to Mahabalipuram day trip. Distance is 60 kilometers taking approximately 1.5 hours.", category: 'routes' },
-  { label: "Kanchipuram", query: "Chennai to Kanchipuram temple tour. Distance is 75 kilometers taking approximately 2 hours.", category: 'routes' },
-  { label: "Nellore", query: "Chennai to Nellore cab service. Distance is 180 kilometers taking approximately 3.5 hours.", category: 'routes' },
-  { label: "Salem", query: "Chennai to Salem cab service. Distance is 340 kilometers taking approximately 6 hours.", category: 'routes' },
-  { label: "Yercaud", query: "Chennai to Yercaud hill station cab. Distance is 360 kilometers taking approximately 6.5 hours.", category: 'routes' },
-  { label: "Thanjavur", query: "Chennai to Thanjavur cab. Distance is 340 kilometers taking approximately 6 hours.", category: 'routes' },
-  { label: "Kanyakumari", query: "Chennai to Kanyakumari cab. Distance is 700 kilometers taking approximately 11 hours.", category: 'routes' },
-  { label: "Mysore", query: "Chennai to Mysore cab. Distance is 490 kilometers taking approximately 8 hours.", category: 'routes' },
-  { label: "Hyderabad", query: "Chennai to Hyderabad one-way cab. Distance is 630 kilometers taking approximately 10 hours.", category: 'routes' },
-  { label: "Vijayawada", query: "Chennai to Vijayawada cab. Distance is 380 kilometers taking approximately 6 hours.", category: 'routes' },
-  { label: "Yelagiri", query: "Chennai to Yelagiri hill station cab. Distance is 180 kilometers taking approximately 3.5 hours.", category: 'routes' },
-  { label: "Hosur", query: "Chennai to Hosur cab service. Distance is 310 kilometers taking approximately 5 hours.", category: 'routes' },
-  { label: "Auroville", query: "Chennai to Auroville cab. Distance is 160 kilometers taking approximately 3 hours.", category: 'routes' },
-  { label: "Munnar", query: "Chennai to Munnar cab. Distance is 580 kilometers taking approximately 10 hours.", category: 'routes' },
-];
+// Route & Destination Topics — derived from allRoutes.ts so the voice assistant
+// always stays in sync with the canonical 48 indexable outstation routes.
+const ROUTE_TOPICS: Topic[] = allRoutes.map((r) => ({
+  label: r.to,
+  query: `Tell me about Chennai to ${r.to} cab. Distance is approximately ${r.distance} kilometers. Visit cabschennai.in/chennai-to-${r.id.replace(/^chennai-/, '')}-taxi for fare and booking.`,
+  category: 'routes' as const,
+}));
 
-// Service Topics
+// Service Topics — every dedicated service landing page
 const SERVICE_TOPICS: Topic[] = [
-  { label: "Airport Cabs", query: "Tell me about airport transfer services. We provide 24/7 Chennai Airport pickup and drop. Drivers track your flight in real-time. Meet and greet at terminal. Prices start from 600 rupees.", category: 'services' },
-  { label: "One Way Drop", query: "Tell me about one-way cab service from Chennai. Pay only for one-way travel with no return charges. Sedan at 14 rupees per kilometer. SUV at 20 rupees per kilometer.", category: 'services' },
-  { label: "Round Trip", query: "Tell me about round trip cab service. Book for multi-day tours with flexible itinerary. Sedan at 13 rupees per kilometer. SUV at 17 rupees per kilometer. Minimum 250 kilometers per day.", category: 'services' },
+  { label: "Airport Cabs", query: "Tell me about airport transfer services. We provide 24/7 Chennai Airport pickup and drop. Drivers track your flight in real-time. Meet and greet at terminal. Prices start from 600 rupees. Visit cabschennai.in/airport-transfers.", category: 'services' },
+  { label: "One Way Drop", query: "Tell me about one-way cab service from Chennai. Pay only for one-way travel with no return charges. Sedan at 14 rupees per kilometer. SUV at 20 rupees per kilometer. Visit cabschennai.in/one-way-cab-chennai.", category: 'services' },
+  { label: "Outstation Taxi", query: "Tell me about outstation taxi from Chennai. We cover 48 destinations across South India with sedan, SUV and tempo traveller options. Visit cabschennai.in/outstation-taxi-chennai.", category: 'services' },
+  { label: "Round Trip", query: "Tell me about round trip cab service. Book for multi-day tours with flexible itinerary. Sedan at 13 rupees per kilometer. SUV at 17 rupees per kilometer. Minimum 250 kilometers per day. Visit cabschennai.in/round-trip-taxi-chennai.", category: 'services' },
   { label: "Local Packages", query: "Tell me about local Chennai cab packages. Half Day package is 6 hours and 60 kilometers at 1800 rupees. Full Day is 12 hours and 120 kilometers at 3300 rupees.", category: 'services' },
-  { label: "Tempo Traveller", query: "Tell me about Tempo Traveller and Maxi Cab services. 12 to 14 seater vehicles for group travel, weddings, and corporate events. Rate is 20 rupees per kilometer.", category: 'services' },
-  { label: "Luxury Car Rental", query: "Tell me about luxury car rental in Chennai. Premium fleet includes Innova Crysta, Hycross, Fortuner, Mercedes C-Class, Mercedes E-Class, Vellfire, and Luxury Tempo Traveller. Starting from 18 rupees per kilometer.", category: 'luxury' },
+  { label: "Tempo Traveller", query: "Tell me about Tempo Traveller services. 12 to 14 seater vehicles for group travel, weddings, and corporate events. Rate is 20 rupees per kilometer. Visit cabschennai.in/tempo-traveller-chennai.", category: 'services' },
+  { label: "Corporate Cab", query: "Tell me about corporate cab service in Chennai. Monthly billing, GST invoice, dedicated account manager and verified drivers. Visit cabschennai.in/corporate-cab-chennai.", category: 'services' },
+  { label: "Night Taxi", query: "Tell me about night taxi in Chennai. Safe 24/7 service with verified drivers for late-night airport, station and outstation pickups. Night surcharge 10 percent between 10 PM and 6 AM. Visit cabschennai.in/night-taxi-chennai.", category: 'services' },
+  { label: "Wedding Cars", query: "Tell me about wedding car hire in Chennai. Decorated luxury vehicles including Mercedes, Innova Crysta and Fortuner for wedding processions. Visit cabschennai.in/wedding-car-hire-chennai.", category: 'services' },
+  { label: "Luxury Car Rental", query: "Tell me about luxury car rental in Chennai. Premium fleet includes Innova Crysta, Hycross, Fortuner, Mercedes C-Class, Mercedes E-Class, Vellfire, and Luxury Tempo Traveller. Starting from 18 rupees per kilometer. Visit cabschennai.in/luxury-car-rental-chennai.", category: 'luxury' },
   { label: "Hotel Comparison", query: "Tell me about the hotel comparison tool. Compare top Chennai hotels side by side for ratings, distances, amenities, and wedding venues at cabschennai.in/hotel-comparison.", category: 'travel' },
 ];
 
 // General Topics
 const GENERAL_TOPICS: Topic[] = [
-  { label: "Book Now", query: "How do I book a cab with City Cabs? You can book by calling plus 91 8 4 2 8 2 9 7 9 8 2, or via WhatsApp, or through our website booking form.", category: 'general' },
+  { label: "Book Now", query: "How do I book a cab with City Cabs? You can book by calling plus 91 8 4 2 8 2 9 7 9 8 2, or via WhatsApp, or through our website booking form at cabschennai.in/cab-booking-chennai.", category: 'general' },
   { label: "Contact", query: "What is your contact number? Call us at plus 91 8 4 2 8 2 9 7 9 8 2 or message on WhatsApp at the same number. We are available 24 hours 7 days a week.", category: 'general' },
   { label: "WhatsApp Booking", query: "How can I book via WhatsApp? Send your travel details to plus 91 8 4 2 8 2 9 7 9 8 2 on WhatsApp. Include pickup location, drop location, date, time, and vehicle preference.", category: 'general' },
   { label: "24/7 Service", query: "Do you operate 24 hours? Yes, City Cabs operates 24 hours a day, 7 days a week, 365 days a year including holidays.", category: 'general' },
   { label: "Travel Guide", query: "Tell me about the travel guide for Mahabalipuram and Kanchipuram from Chennai Airport. Visit cabschennai.in/travel-guide for details.", category: 'travel' },
+  { label: "Sitemap", query: "Where can I find all pages on your website? Visit cabschennai.in/sitemap for the full visual sitemap with every service, route and locality we cover.", category: 'general' },
+  { label: "Refund Policy", query: "What is your refund policy? Refunds are processed within 3 to 5 business days for card payments and instant for UPI. Full details at cabschennai.in/refund-policy.", category: 'general' },
+  { label: "Cancellation", query: "What is your cancellation policy? Free cancellation more than 6 hours before pickup, 10 percent of fare within 6 hours, 25 percent for no-shows. Full details at cabschennai.in/cancellation-policy.", category: 'general' },
+  { label: "Privacy", query: "How do you protect my data? We collect only essential booking details and never share with third parties. Full privacy policy at cabschennai.in/privacy-policy.", category: 'general' },
 ];
 
 // All topics combined
@@ -145,7 +133,7 @@ const ALL_TOPICS: Topic[] = [
 ];
 
 // Priority topics that always appear first (shuffled among themselves)
-const PRIORITY_LABELS = ['Quick Pricing', 'Airport Cabs', 'Outstation Per KM Rate', 'Book Now', 'Pondicherry', 'Tirupati', 'Luxury Car Rental'];
+const PRIORITY_LABELS = ['Quick Pricing', 'Airport Cabs', 'One Way Drop', 'Outstation Per KM Rate', 'Book Now', 'Pondicherry', 'Tirupati', 'Bangalore', 'Luxury Car Rental', 'Tempo Traveller'];
 
 // Local storage key for user preferences
 const USER_TOPICS_KEY = 'citycabs_voice_topics';
@@ -214,6 +202,10 @@ const VoiceAssistant = () => {
   useEffect(() => {
     if (isOpen) {
       setDisplayTopics(getSmartTopics());
+      // Reshuffle every 30 seconds while the panel is open so suggestions
+      // stay fresh and surface a wider slice of the catalog.
+      const interval = setInterval(() => setDisplayTopics(getSmartTopics()), 30000);
+      return () => clearInterval(interval);
     }
   }, [isOpen, getSmartTopics]);
 
@@ -498,17 +490,20 @@ const VoiceAssistant = () => {
     setResponse("");
   };
 
-  // Scroll handlers
+  // Scroll handlers — also reshuffle topics so the carousel exposes fresh
+  // suggestions every time the user paginates.
   const scrollLeft = () => {
     if (scrollContainerRef.current) {
       scrollContainerRef.current.scrollBy({ left: -150, behavior: 'smooth' });
     }
+    setDisplayTopics(getSmartTopics());
   };
 
   const scrollRight = () => {
     if (scrollContainerRef.current) {
       scrollContainerRef.current.scrollBy({ left: 150, behavior: 'smooth' });
     }
+    setDisplayTopics(getSmartTopics());
   };
 
   // Category colors for visual variety

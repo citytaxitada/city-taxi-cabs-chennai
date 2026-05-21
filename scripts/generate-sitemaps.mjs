@@ -87,6 +87,7 @@ const pages = [
   { path: '/tariff', priority: '0.6', changefreq: 'monthly' },
   { path: '/faq', priority: '0.6', changefreq: 'monthly' },
   { path: '/tamil-nadu', priority: '0.6', changefreq: 'monthly' },
+  { path: '/sitemap', priority: '0.4', changefreq: 'monthly' },
   // Tier-4 trust/freshness
   { path: '/about', priority: '0.4', changefreq: 'monthly' },
   { path: '/contact', priority: '0.4', changefreq: 'monthly' },
@@ -96,6 +97,14 @@ const pages = [
   { path: '/sri-city', priority: '0.6', changefreq: 'monthly' },
   { path: '/sri-city-corporate-cab', priority: '0.8', changefreq: 'monthly' },
   { path: '/sullurupeta', priority: '0.7', changefreq: 'monthly' },
+  // Tier-5 legal/trust (required for indexing, low priority)
+  { path: '/privacy-policy', priority: '0.3', changefreq: 'yearly' },
+  { path: '/terms-conditions', priority: '0.3', changefreq: 'yearly' },
+  { path: '/cancellation-policy', priority: '0.3', changefreq: 'yearly' },
+  { path: '/refund-policy', priority: '0.3', changefreq: 'yearly' },
+  { path: '/delivery-policy', priority: '0.3', changefreq: 'yearly' },
+  { path: '/best-practices', priority: '0.3', changefreq: 'yearly' },
+  { path: '/data-deletion', priority: '0.3', changefreq: 'yearly' },
 ];
 
 fs.writeFileSync(

@@ -5,9 +5,9 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
-// Complete website knowledge base — updated April 2, 2026
+// Complete website knowledge base — updated May 21, 2026
 const KNOWLEDGE_BASE = `
-=== CITY CABS OUTSTATION - COMPLETE KNOWLEDGE BASE (Updated April 2, 2026) ===
+=== CITY CABS OUTSTATION - COMPLETE KNOWLEDGE BASE (Updated May 21, 2026) ===
 
 COMPANY INFORMATION:
 - Name: City Cabs Outstation
@@ -18,26 +18,59 @@ COMPANY INFORMATION:
 - Website: https://cabschennai.in
 
 === WEBSITE PAGES & TOOLS ===
+Core hubs:
 - Home: https://cabschennai.in
-- Tariff: https://cabschennai.in/tariff
-- Routes (30+ destinations): https://cabschennai.in/routes
-- Luxury Car Rental: https://cabschennai.in/luxury-car-rental-chennai
-- Hotel Comparison Tool: https://cabschennai.in/hotel-comparison
-- Travel Guide (Mahabalipuram & Kanchipuram): https://cabschennai.in/travel-guide
-- Airport Transfers: https://cabschennai.in/airport-transfers
-- Blog: https://cabschennai.in/blog
-- Contact: https://cabschennai.in/contact
-- FAQ: https://cabschennai.in/faq
 - Services: https://cabschennai.in/services
-- Locations Hub: https://cabschennai.in/locations
-- Tamil Nadu Locations (350+): https://cabschennai.in/tamil-nadu
+- Routes (48 destinations): https://cabschennai.in/routes
+- Locations Hub (Chennai + TN): https://cabschennai.in/locations
+- Tamil Nadu Districts (15 indexed): https://cabschennai.in/tamil-nadu
+- Tariff: https://cabschennai.in/tariff
+- FAQ: https://cabschennai.in/faq
+- Sitemap: https://cabschennai.in/sitemap
+- About: https://cabschennai.in/about
+- Contact: https://cabschennai.in/contact
+- Blog: https://cabschennai.in/blog
+- Travel Guide (Mahabalipuram & Kanchipuram): https://cabschennai.in/travel-guide
+- Hotel Comparison Tool: https://cabschennai.in/hotel-comparison
+
+Dedicated service pages (use these URLs when recommending a service):
+- Cab Booking Chennai: https://cabschennai.in/cab-booking-chennai
+- Outstation Taxi Chennai: https://cabschennai.in/outstation-taxi-chennai
+- One Way Cab Chennai: https://cabschennai.in/one-way-cab-chennai
+- Round Trip Taxi Chennai: https://cabschennai.in/round-trip-taxi-chennai
+- Airport Transfers: https://cabschennai.in/airport-transfers
+- Luxury Car Rental: https://cabschennai.in/luxury-car-rental-chennai
+- Tempo Traveller Chennai: https://cabschennai.in/tempo-traveller-chennai
+- Corporate Cab Chennai: https://cabschennai.in/corporate-cab-chennai
+- Night Taxi Chennai: https://cabschennai.in/night-taxi-chennai
+- Wedding Car Hire Chennai: https://cabschennai.in/wedding-car-hire-chennai
+
+High-intent location pages:
+- Sri City: https://cabschennai.in/sri-city
+- Sri City Corporate Cab: https://cabschennai.in/sri-city-corporate-cab
+- Sullurupeta: https://cabschennai.in/sullurupeta
 - Chennai Localities (30+): https://cabschennai.in/chennai/[locality]
+  Examples: /chennai/anna-nagar, /chennai/t-nagar, /chennai/adyar, /chennai/velachery,
+  /chennai/omr, /chennai/ecr, /chennai/tambaram, /chennai/porur, /chennai/mylapore, /chennai/guindy
+
+Top outstation routes (full list at /routes):
+- /chennai-to-pondicherry-taxi, /chennai-to-tirupati-taxi, /chennai-to-bangalore-taxi,
+  /chennai-to-mahabalipuram-taxi, /chennai-to-kanchipuram-taxi, /chennai-to-vellore-taxi,
+  /chennai-to-coimbatore-taxi, /chennai-to-trichy-taxi, /chennai-to-madurai-taxi,
+  /chennai-to-ooty-taxi, /chennai-to-kodaikanal-taxi, /chennai-to-rameswaram-taxi,
+  /chennai-to-kanyakumari-taxi, /chennai-to-hyderabad-taxi, /chennai-to-mysore-taxi,
+  /chennai-to-thanjavur-taxi, /chennai-to-hosur-taxi, /chennai-to-nellore-taxi,
+  /chennai-to-sricity-taxi, /chennai-to-tirunelveli-taxi
+
+Policy / legal:
 - Privacy Policy: https://cabschennai.in/privacy-policy
 - Refund Policy: https://cabschennai.in/refund-policy
 - Cancellation Policy: https://cabschennai.in/cancellation-policy
 - Terms & Conditions: https://cabschennai.in/terms-conditions
 - Delivery Policy: https://cabschennai.in/delivery-policy
 - Best Practices: https://cabschennai.in/best-practices
+- Data Deletion: https://cabschennai.in/data-deletion
+
 
 === DETAILED PRICING ===
 
