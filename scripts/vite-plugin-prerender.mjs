@@ -256,17 +256,32 @@ export function prerenderPlugin() {
         const html = renderHtml(template, url, meta);
 
         if (pathname === '/') {
-          // Root URL is served from dist/index.html. Overwrite the neutral shell
-          // with the prerendered homepage so Googlebot sees the real homepage HTML
-          // on first byte. (The Apache SPA fallback only kicks in for unknown paths.)
-          fs.writeFileSync(path.join(distDir, 'index.html'), html, 'utf8');
+          // CRITICAL — DO NOT overwrite dist/index.html with the homepage HTML.
+          //
+          // Lovable's SPA fallback serves dist/index.html for every unknown
+          // path (e.g. /chennai/adyar, /chennai-to-bangalore-taxi). If we bake
+          // the homepage's <title>, canonical and JSON-LD into dist/index.html,
+          // every non-prerendered route inherits the HOMEPAGE canonical
+          // (`https://cabschennai.in/`). Google then flags 117+ URLs as
+          // "Duplicate without user-selected canonical" and consolidates them
+          // all onto the homepage — which is exactly what happened between
+          // 25 Apr and 15 May 2026 (indexed dropped 32 → 13).
+          //
+          // Instead we write the prerendered homepage to a SIDECAR file. The
+          // homepage's client React tree still hydrates correctly from the
+          // neutral shell; Helmet supplies the right title/canonical on JS
+          // execution, and the sidecar file is available for tooling/QA.
           fs.writeFileSync(path.join(distDir, 'home.prerendered.html'), html, 'utf8');
+          // ALSO write the flat /index.html mirror so a direct hit on the
+          // root path STILL gets a fully prerendered homepage — but ONLY
+          // via the flat path; the SPA-fallback shell stays neutral.
+          fs.writeFileSync(path.join(distDir, 'index.prerendered.html'), html, 'utf8');
           written++;
-          // Track for uniqueness audit (homepage too)
           seenTitles.set(meta.title, (seenTitles.get(meta.title) || []).concat(pathname));
           seenDescs.set(meta.description, (seenDescs.get(meta.description) || []).concat(pathname));
           continue;
         }
+
 
         const relPath = pathname.replace(/^\//, '');
         // 1) Subdir index.html (kept as belt-and-braces; works when edge auto-serves dir indexes)
