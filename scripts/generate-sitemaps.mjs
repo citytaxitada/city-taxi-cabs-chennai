@@ -214,16 +214,69 @@ fs.writeFileSync(
   ),
 );
 
-// ---------- LEGACY /sitemap.xml MIRROR ----------
-// Mirror sitemap-index.xml contents to /sitemap.xml so the legacy URL that
-// Google still has indexed (and that GSC keeps showing as "Referring page"
-// for some localities) stops returning stale data. Both URLs now serve the
-// exact same <sitemapindex>, eliminating the ping-pong recrawl problem.
-const indexPath = path.join(PUBLIC_DIR, 'sitemap-index.xml');
-if (fs.existsSync(indexPath)) {
-  fs.copyFileSync(indexPath, path.join(PUBLIC_DIR, 'sitemap.xml'));
-}
+// ---------- TIERED SITEMAPS (priority vs long-tail) ----------
+// May-2026 indexing-recovery: Google parked 65 URLs in "Discovered –
+// currently not indexed" after the sitemap tripled in April. We split every
+// URL above into two sitemaps so Google crawls the priority list first.
+//
+// PRIORITY_PATHS = URLs Google already has indexed (per GSC 2026-05-21
+// "Last crawled" export) plus the highest-intent commercial pages we want
+// indexed next. Kept tight (≤ 35) on purpose.
+const PRIORITY_PATHS = new Set([
+  '/', '/about', '/tariff', '/airport-transfers', '/outstation-taxi-chennai',
+  '/one-way-cab-chennai', '/cab-booking-chennai', '/hotel-comparison',
+  '/reliable-cab-booking-service', '/book-reliable-cab-in-chennai',
+  '/terms-conditions', '/cancellation-policy',
+  '/chennai-to-bangalore-taxi', '/chennai-to-pondicherry-taxi',
+  '/chennai-to-tirupati-taxi', '/chennai-to-trichy-taxi',
+  '/chennai-to-coimbatore-taxi',
+  '/chennai/kilpauk', '/chennai/velachery', '/chennai/ecr',
+  '/chennai/t-nagar', '/chennai/mylapore',
+  '/tamil-nadu/coimbatore',
+  '/services', '/routes', '/locations', '/round-trip-taxi-chennai',
+  '/luxury-car-rental-chennai', '/tempo-traveller-chennai',
+  '/corporate-cab-chennai', '/night-taxi-chennai',
+  '/wedding-car-hire-chennai', '/sri-city-corporate-cab', '/contact',
+]);
+
+const allEntries = [
+  ...pages.map((p) => ({ loc: `${SITE}${p.path}`, path: p.path, lastmod: pagesLastmod, changefreq: p.changefreq, priority: p.priority })),
+  ...routeIds.sort().map((id) => {
+    const dest = id.replace(/^chennai-/, '');
+    const p = `/chennai-to-${dest}-taxi`;
+    return { loc: `${SITE}${p}`, path: p, lastmod: routesLastmod, changefreq: 'weekly', priority: routePriority(id) };
+  }),
+  ...locationUrls.map((u) => ({ ...u, path: u.loc.replace(SITE, '') })),
+];
+
+const seen = new Set();
+const dedupe = (arr) => arr.filter((e) => (seen.has(e.path) ? false : (seen.add(e.path), true)));
+const priorityEntries = dedupe(allEntries.filter((e) => PRIORITY_PATHS.has(e.path)));
+const longTailEntries = dedupe(allEntries.filter((e) => !PRIORITY_PATHS.has(e.path)));
+
+fs.writeFileSync(
+  path.join(PUBLIC_DIR, 'sitemap-priority.xml'),
+  wrap(`Priority sitemap — ${priorityEntries.length} indexed + high-intent URLs (crawl first)`, priorityEntries),
+);
+fs.writeFileSync(
+  path.join(PUBLIC_DIR, 'sitemap-long-tail.xml'),
+  wrap(`Long-tail sitemap — ${longTailEntries.length} remaining URLs (crawl second)`, longTailEntries),
+);
+
+// ---------- SITEMAP-INDEX + LEGACY /sitemap.xml MIRROR ----------
+// Priority sitemaps listed FIRST so Google fetches them before the long tail.
+// Per-type sitemaps kept for back-compat with external links.
+const indexXml = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...['sitemap-priority.xml', 'sitemap-long-tail.xml', 'sitemap-pages.xml', 'sitemap-routes.xml', 'sitemap-locations.xml']
+    .map((f) => `  <sitemap>\n    <loc>${SITE}/${f}</loc>\n    <lastmod>${today}</lastmod>\n  </sitemap>`),
+  '</sitemapindex>',
+  '',
+].join('\n');
+fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap-index.xml'), indexXml);
+fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), indexXml);
 
 console.log(
-  `[generate-sitemaps] wrote pages(${pages.length}) routes(${routeIds.length}) locations(${locationUrls.length}) + sitemap.xml mirror`,
+  `[generate-sitemaps] wrote pages(${pages.length}) routes(${routeIds.length}) locations(${locationUrls.length}) priority(${priorityEntries.length}) long-tail(${longTailEntries.length}) + sitemap-index.xml + /sitemap.xml mirror`,
 );
