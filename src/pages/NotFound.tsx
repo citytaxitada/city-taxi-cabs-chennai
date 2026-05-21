@@ -14,6 +14,7 @@ const NotFound = () => {
       <Helmet>
         <meta name="robots" content="noindex, nofollow" />
         <meta name="prerender-status-code" content="404" />
+        <link rel="canonical" href="https://cabschennai.in/" />
         <title>Page Not Found | City Cabs Chennai</title>
       </Helmet>
       <div className="flex min-h-screen items-center justify-center bg-muted">
