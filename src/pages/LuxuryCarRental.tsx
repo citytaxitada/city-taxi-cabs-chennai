@@ -146,7 +146,7 @@ export default function LuxuryCarRental() {
           ],
           sameAs: [
             "https://www.facebook.com/share/18hzDi9h45/",
-            "https://www.instagram.com/city_taxi_chennai/",
+            "https://www.instagram.com/citycabsoutstation/",
             "https://www.youtube.com/@taxitrends",
             "https://x.com/city_cab_chn"
           ],

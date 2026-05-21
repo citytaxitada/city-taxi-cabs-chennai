@@ -303,7 +303,7 @@ export default function Contact() {
         "sameAs": [
           "https://www.facebook.com/www.citytaxi.co.in/",
           "https://x.com/AirportTaxi_Cab",
-          "https://www.instagram.com/city_taxi_chennai/",
+          "https://www.instagram.com/citycabsoutstation/",
           "https://www.linkedin.com/in/city-taxi-461053227/",
           "https://www.youtube.com/@taxitrends"
         ]
