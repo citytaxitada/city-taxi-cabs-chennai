@@ -132,7 +132,7 @@ const Sullurupeta = () => {
         "sameAs": [
           "https://www.facebook.com/citycabschennai",
           "https://twitter.com/citycabschennai",
-          "https://www.instagram.com/citycabschennai",
+          "https://www.instagram.com/citycabsoutstation/",
           "https://www.linkedin.com/company/city-cabs-chennai",
           "https://www.youtube.com/@citycabschennai",
         ],

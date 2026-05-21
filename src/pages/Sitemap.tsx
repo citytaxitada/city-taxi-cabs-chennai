@@ -72,7 +72,7 @@ const Sitemap = () => {
         },
         "sameAs": [
           "https://www.facebook.com/citycabschennai",
-          "https://www.instagram.com/citycabschennai",
+          "https://www.instagram.com/citycabsoutstation/",
           "https://x.com/citycabschennai",
           "https://www.linkedin.com/company/citycabschennai",
           "https://www.youtube.com/@citycabschennai"
