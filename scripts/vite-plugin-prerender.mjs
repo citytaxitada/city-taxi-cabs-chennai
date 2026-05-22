@@ -1,13 +1,20 @@
 // Build-time pre-renderer for SEO.
-// Vite plugin that runs after `build` completes. For every URL listed in
-// public/sitemap-{pages,routes,locations}.xml it generates a static HTML
-// file (dist/<path>/index.html) containing the route's title, meta tags,
-// canonical, OG, JSON-LD, H1, and a 700+-word intro/FAQ block — so Googlebot
-// sees full content on first byte without needing to execute JavaScript.
-// React then hydrates and the SPA behaves normally for human users.
 //
-// Apache `.htaccess` rule 6 already serves static .html files before
-// applying the SPA fallback, so no rewrite changes are needed.
+// Two outputs per known URL:
+//   1. dist/<path>/index.html AND dist/<path>.html — full-content prerender
+//      (only the flat .html variant is reliably served by Lovable's edge
+//      for explicit `.html` requests; kept for IndexNow / QA fetches)
+//   2. A per-route metadata MANIFEST baked into the root dist/index.html as
+//      an inline <script>. Lovable's SPA fallback serves dist/index.html
+//      for EVERY extension-less URL (verified May 2026 — nested
+//      dist/<path>/index.html is NOT auto-served on extension-less or
+//      trailing-slash requests). The manifest + synchronous head-injector
+//      is the only way to give each indexable path a unique <title>,
+//      <link rel="canonical">, <meta description>, and og:* tags on the
+//      first paint that Googlebot sees. Without this, 143 URLs returned
+//      the identical neutral shell → "Duplicate without user-selected
+//      canonical" / "Crawled - currently not indexed".
+
 
 import fs from 'node:fs';
 import path from 'node:path';
