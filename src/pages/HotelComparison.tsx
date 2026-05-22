@@ -791,7 +791,9 @@ export default function HotelComparison() {
         },
         "starRating": {
           "@type": "Rating",
-          "ratingValue": hotel.starRating
+          "ratingValue": String(hotel.starRating),
+          "bestRating": "5",
+          "worstRating": "1"
         },
         "aggregateRating": {
           "@type": "AggregateRating",
