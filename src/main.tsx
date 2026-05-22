@@ -62,3 +62,17 @@ selfHealServiceWorker().finally(() => {
 });
 
 createRoot(document.getElementById("root")!).render(<App />);
+
+// Prerender bootstrap cleanup ------------------------------------------
+// dist/index.html ships with an inline manifest + injector that sets
+// per-route <title>/canonical/description BEFORE React mounts (needed
+// because Lovable's SPA fallback returns the same physical file for
+// every extension-less URL — see scripts/vite-plugin-prerender.mjs).
+// Once Helmet has committed its own head tags, remove our bootstrap
+// duplicates so there's only ONE canonical / description / og:* per page.
+requestAnimationFrame(() => {
+  try {
+    document.querySelectorAll('[data-prerender="1"]').forEach((el) => el.remove());
+  } catch { /* noop */ }
+});
+

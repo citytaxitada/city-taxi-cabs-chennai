@@ -1,13 +1,20 @@
 // Build-time pre-renderer for SEO.
-// Vite plugin that runs after `build` completes. For every URL listed in
-// public/sitemap-{pages,routes,locations}.xml it generates a static HTML
-// file (dist/<path>/index.html) containing the route's title, meta tags,
-// canonical, OG, JSON-LD, H1, and a 700+-word intro/FAQ block — so Googlebot
-// sees full content on first byte without needing to execute JavaScript.
-// React then hydrates and the SPA behaves normally for human users.
 //
-// Apache `.htaccess` rule 6 already serves static .html files before
-// applying the SPA fallback, so no rewrite changes are needed.
+// Two outputs per known URL:
+//   1. dist/<path>/index.html AND dist/<path>.html — full-content prerender
+//      (only the flat .html variant is reliably served by Lovable's edge
+//      for explicit `.html` requests; kept for IndexNow / QA fetches)
+//   2. A per-route metadata MANIFEST baked into the root dist/index.html as
+//      an inline <script>. Lovable's SPA fallback serves dist/index.html
+//      for EVERY extension-less URL (verified May 2026 — nested
+//      dist/<path>/index.html is NOT auto-served on extension-less or
+//      trailing-slash requests). The manifest + synchronous head-injector
+//      is the only way to give each indexable path a unique <title>,
+//      <link rel="canonical">, <meta description>, and og:* tags on the
+//      first paint that Googlebot sees. Without this, 143 URLs returned
+//      the identical neutral shell → "Duplicate without user-selected
+//      canonical" / "Crawled - currently not indexed".
+
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -157,11 +164,20 @@ export function prerenderPlugin() {
         return;
       }
       const template = fs.readFileSync(templatePath, 'utf8');
-      const urls = [
+      const urls = Array.from(new Set([
+        ...readSitemapUrls(publicDir, 'sitemap-priority.xml'),
+        ...readSitemapUrls(publicDir, 'sitemap-long-tail.xml'),
         ...readSitemapUrls(publicDir, 'sitemap-pages.xml'),
         ...readSitemapUrls(publicDir, 'sitemap-routes.xml'),
         ...readSitemapUrls(publicDir, 'sitemap-locations.xml'),
-      ];
+      ]));
+
+      // Manifest of per-route metadata. Inlined into dist/index.html so the
+      // SPA-fallback shell can set the right <title>/canonical/description
+      // BEFORE React mounts — fixing the duplicate-canonical issue without
+      // depending on Lovable hosting to auto-serve nested index.html files.
+      const META_MANIFEST = {};
+
 
       // Use Vite's own ssr loader to import .ts data sources without a separate bundler
       let routes = [], localities = [], routeContent = {};
@@ -253,28 +269,18 @@ export function prerenderPlugin() {
         }
 
         if (!meta) { skipped++; continue; }
+
+        // Record in manifest for the inline injector (compact: title + desc + canonical only)
+        META_MANIFEST[pathname] = {
+          t: meta.title,
+          d: meta.description,
+          c: url,
+        };
+
         const html = renderHtml(template, url, meta);
 
         if (pathname === '/') {
-          // CRITICAL — DO NOT overwrite dist/index.html with the homepage HTML.
-          //
-          // Lovable's SPA fallback serves dist/index.html for every unknown
-          // path (e.g. /chennai/adyar, /chennai-to-bangalore-taxi). If we bake
-          // the homepage's <title>, canonical and JSON-LD into dist/index.html,
-          // every non-prerendered route inherits the HOMEPAGE canonical
-          // (`https://cabschennai.in/`). Google then flags 117+ URLs as
-          // "Duplicate without user-selected canonical" and consolidates them
-          // all onto the homepage — which is exactly what happened between
-          // 25 Apr and 15 May 2026 (indexed dropped 32 → 13).
-          //
-          // Instead we write the prerendered homepage to a SIDECAR file. The
-          // homepage's client React tree still hydrates correctly from the
-          // neutral shell; Helmet supplies the right title/canonical on JS
-          // execution, and the sidecar file is available for tooling/QA.
           fs.writeFileSync(path.join(distDir, 'home.prerendered.html'), html, 'utf8');
-          // ALSO write the flat /index.html mirror so a direct hit on the
-          // root path STILL gets a fully prerendered homepage — but ONLY
-          // via the flat path; the SPA-fallback shell stays neutral.
           fs.writeFileSync(path.join(distDir, 'index.prerendered.html'), html, 'utf8');
           written++;
           seenTitles.set(meta.title, (seenTitles.get(meta.title) || []).concat(pathname));
@@ -284,20 +290,53 @@ export function prerenderPlugin() {
 
 
         const relPath = pathname.replace(/^\//, '');
-        // 1) Subdir index.html (kept as belt-and-braces; works when edge auto-serves dir indexes)
         const outPath = path.join(distDir, relPath, 'index.html');
         fs.mkdirSync(path.dirname(outPath), { recursive: true });
         fs.writeFileSync(outPath, html, 'utf8');
-        // 2) Flat <slug>.html at the same depth — Lovable's edge serves real .html
-        //    files before the SPA fallback runs, the same way it serves /robots.txt.
         const flatPath = path.join(distDir, relPath + '.html');
         fs.mkdirSync(path.dirname(flatPath), { recursive: true });
         fs.writeFileSync(flatPath, html, 'utf8');
-        // Track for uniqueness audit
         seenTitles.set(meta.title, (seenTitles.get(meta.title) || []).concat(pathname));
         seenDescs.set(meta.description, (seenDescs.get(meta.description) || []).concat(pathname));
         written++;
       }
+
+      // ---- Soft-404 redirects (Phase 2 of indexing fix) ----------------
+      // These paths used to be registered Routes; removing them left bare
+      // 200-OK SPA shells that Google classed as Soft 404. Add manifest
+      // entries with canonical → /cab-booking-chennai so even the SPA
+      // shell tells Googlebot the real URL.
+      const SOFT_404_REDIRECTS = {
+        '/book-reliable-cab-in-chennai': '/cab-booking-chennai',
+        '/book-reliable-cabs-in-chennai': '/cab-booking-chennai',
+        '/reliable-cab-booking-service': '/cab-booking-chennai',
+        '/reliable-cab-booking-service-in-chennai': '/cab-booking-chennai',
+        '/reliable-cab-booking-in-chennai': '/cab-booking-chennai',
+        '/book': '/cab-booking-chennai',
+        '/booking': '/cab-booking-chennai',
+      };
+      for (const [from, to] of Object.entries(SOFT_404_REDIRECTS)) {
+        const targetMeta = META_MANIFEST[to] || { t: 'Cab Booking Chennai', d: 'Book cabs in Chennai.', c: `${SITE}${to}` };
+        META_MANIFEST[from] = { t: targetMeta.t, d: targetMeta.d, c: `${SITE}${to}`, r: to };
+      }
+
+      // ---- Inject the manifest + synchronous head-injector into ROOT dist/index.html ----
+      // This is what makes extension-less URLs (the canonical ones Google
+      // indexes) render unique per-URL <title>/canonical/description even
+      // though Lovable's SPA fallback returns the same physical file.
+      const manifestJson = JSON.stringify(META_MANIFEST);
+      const injectorScript = `<script>(function(){try{var M=${manifestJson};window.__ROUTE_META__=M;var p=location.pathname.replace(/\\/+$/,'')||'/';var m=M[p];if(!m)return;if(m.r){var u=location.origin+m.r+location.search+location.hash;if(location.pathname!==m.r){location.replace(u);return;}}document.title=m.t;function add(tag,attrs){var el=document.createElement(tag);for(var k in attrs)el.setAttribute(k,attrs[k]);el.setAttribute('data-prerender','1');document.head.appendChild(el);return el;}add('meta',{name:'description',content:m.d});add('link',{rel:'canonical',href:m.c});add('meta',{property:'og:title',content:m.t});add('meta',{property:'og:description',content:m.d});add('meta',{property:'og:url',content:m.c});add('meta',{name:'twitter:title',content:m.t});add('meta',{name:'twitter:description',content:m.d});}catch(e){console.warn('[prerender-injector]',e);}})();</script>`;
+
+      let rootHtml = fs.readFileSync(templatePath, 'utf8');
+      // Remove any prior injection (idempotent rebuilds)
+      rootHtml = rootHtml.replace(/<!--PRERENDER_MANIFEST_START-->[\s\S]*?<!--PRERENDER_MANIFEST_END-->/g, '');
+      const marker = `<!--PRERENDER_MANIFEST_START-->${injectorScript}<!--PRERENDER_MANIFEST_END-->`;
+      if (rootHtml.includes('</head>')) {
+        rootHtml = rootHtml.replace('</head>', `${marker}\n</head>`);
+      }
+      fs.writeFileSync(templatePath, rootHtml, 'utf8');
+      console.log(`[prerender] injected route manifest with ${Object.keys(META_MANIFEST).length} entries into dist/index.html (${(manifestJson.length / 1024).toFixed(1)} KB)`);
+
       // Uniqueness audit — fail loudly if any title/description repeats on >2 URLs.
       const dupTitles = [...seenTitles.entries()].filter(([, v]) => v.length > 2);
       const dupDescs = [...seenDescs.entries()].filter(([, v]) => v.length > 2);

@@ -143,12 +143,21 @@ const App = () => (
           <Route path="/sullurupeta" element={<Suspense fallback={<PageLoader />}><Sullurupeta /></Suspense>} />
           <Route path="/sullurpet" element={<Suspense fallback={<PageLoader />}><Sullurupeta /></Suspense>} />
           <Route path="/travel-guide" element={<Suspense fallback={<PageLoader />}><TravelGuide /></Suspense>} />
-          {/* Consolidated cab-booking landing (canonical). Old paths are 301'd
-              by .htaccess on Hostinger BEFORE SPA fallback runs (see public/.htaccess
-              rules 28-32) — so we deliberately do NOT register React routes for them.
-              Previously these were client-side <Navigate> which returned 200 OK to
-              Googlebot, putting them in "Crawled - currently not indexed" forever. */}
+          {/* Consolidated cab-booking landing (canonical). Legacy slugs below
+              are redirected client-side by <Navigate>, AND the prerender
+              manifest in dist/index.html injects a canonical→/cab-booking-chennai
+              on first paint so Googlebot resolves them correctly even before JS.
+              This combination fixes the May 2026 "Soft 404" / "Page with
+              redirect — Failed" reports in GSC. */}
           <Route path="/cab-booking-chennai" element={<Suspense fallback={<PageLoader />}><BookReliableCab /></Suspense>} />
+          <Route path="/book-reliable-cab-in-chennai" element={<Navigate to="/cab-booking-chennai" replace />} />
+          <Route path="/book-reliable-cabs-in-chennai" element={<Navigate to="/cab-booking-chennai" replace />} />
+          <Route path="/reliable-cab-booking-service" element={<Navigate to="/cab-booking-chennai" replace />} />
+          <Route path="/reliable-cab-booking-service-in-chennai" element={<Navigate to="/cab-booking-chennai" replace />} />
+          <Route path="/reliable-cab-booking-in-chennai" element={<Navigate to="/cab-booking-chennai" replace />} />
+          <Route path="/book" element={<Navigate to="/cab-booking-chennai" replace />} />
+          <Route path="/booking" element={<Navigate to="/cab-booking-chennai" replace />} />
+
           <Route path="/privacy-policy" element={<Suspense fallback={<PageLoader />}><PrivacyPolicy /></Suspense>} />
           <Route path="/cancellation-policy" element={<Suspense fallback={<PageLoader />}><CancellationPolicy /></Suspense>} />
           <Route path="/refund-policy" element={<Suspense fallback={<PageLoader />}><RefundPolicy /></Suspense>} />

@@ -1,58 +1,85 @@
-# Fix Google Search Console Rich Results errors
 
-The screenshots show 4 active issues on `/hotel-comparison` and `/chennai/ecr`:
+# Google Search Console — Page Indexing Audit (corrected)
 
-1. **"Either ratingCount or reviewCount should be specified"** — 5 hotel-comparison items
-2. **"Invalid object type for field `<parent_node>`"** — /chennai/ecr
-3. **"Missing field ratingValue"** — /chennai/ecr
-4. **Warning: "A nested `<parent_node>` object can't contain the `itemReviewed` field"**
+## Current state (your screenshot, verified)
 
-## Root cause (verified against live HTML + source)
+- **Indexed: 32**, **Not indexed: 111**
+- Trend is healthy — indexed bar has grown from ~25 to ~55 over the last 30 days, then dropped back to 32. The pattern + the "Not indexed: 6 reasons" breakdown points at one root cause, below.
 
-The `<script type="application/ld+json">` block in `index.html` declares the LocalBusiness with a **multi-type array**:
+| Reason | Pages | Validation |
+|---|---|---|
+| Crawled – currently not indexed | **47** | Started |
+| Discovered – currently not indexed | 57 | Passed |
+| Page with redirect | 2 | **Failed** |
+| Soft 404 | 2 | Started |
+| Duplicate without user-selected canonical | 2 | Started |
+| Alternate page with proper canonical tag | 1 | Started |
 
-```json
-"@type": ["LocalBusiness", "TaxiService"]
-```
+## Root cause (verified live against production)
 
-…and embeds a `review[]` array inside it. Google's parser implicitly sets `itemReviewed` = the parent node, but a multi-type array isn't a valid `itemReviewed` target → triggers all three errors above (parent_node invalid, missing ratingValue on the synthesized rating, itemReviewed conflict). The live `/chennai/ecr` HTML only ships this one JSON-LD block (per-page Helmet schema is client-side only, so GSC's "single-affected-item" attribution lands on the homepage graph).
+I curled 5 archetype URLs (`/`, `/chennai-to-bangalore-taxi`, `/chennai/kilpauk`, `/tamil-nadu/coimbatore`, `/tamil-nadu/madurai`). **Every single one returns byte-identical HTML:**
 
-For `/hotel-comparison`, each `Hotel` carries both `starRating` (type `Rating`) and `aggregateRating`. Google's Rich Results parser treats the bare `Rating` on `starRating` as if it were an AggregateRating and demands a count — that's the 5 affected items.
+- `<title>City Cabs Chennai</title>` (generic, same on all)
+- **No `<link rel="canonical">`** anywhere in the static HTML
+- Same single JSON-LD block, same 602 visible words, same 1 H1
 
-## Fixes
+The `scripts/vite-plugin-prerender.mjs` was designed to write per-route `dist/<path>/index.html` files with unique title, canonical, JSON-LD and 700+ words of intro. It is **not reaching production** — either the plugin isn't writing files, or Lovable's SPA fallback is serving the root `index.html` for every path.
 
-### 1. `index.html` — LocalBusiness graph (lines ~108–175)
+Googlebot only sees the static HTML on first byte. With 143 URLs returning the same shell:
+- They look like **near-duplicates** → "Duplicate without user-selected canonical" + "Alternate page with proper canonical" (2+1)
+- After Google strips JS, content is too thin to merit indexing → **47 "Crawled – currently not indexed"**
+- Lower-priority URLs never get re-crawled → **57 "Discovered – currently not indexed"** (still passing because they're not actively bad, just deprioritised)
+- Combined with weak per-page differentiation, average position on outstation routes is 38–72 with zero clicks (verified for `/tamil-nadu/madurai` pos 72, `/chennai-to-pondicherry-taxi` pos 42, etc.)
 
-- Change `"@type": ["LocalBusiness", "TaxiService"]` → `"@type": "LocalBusiness"` (single type; TaxiService stays available via a separate node if needed, but the simpler fix is to drop it — homepage already has a TaxiService implicitly via Service offerings on other pages).
-- Add an explicit `itemReviewed` to each of the 3 `Review` objects:
-  ```json
-  "itemReviewed": { "@type": "LocalBusiness", "name": "City Cabs Chennai" }
-  ```
-  This eliminates the "parent_node" + "itemReviewed conflict" warning.
-- Keep `aggregateRating` as-is (it already has ratingValue + ratingCount + reviewCount).
+This is **the** problem. Everything else is a side-effect.
 
-### 2. `src/pages/HotelComparison.tsx` — Hotel nodes (lines ~783–806)
+## Secondary issues (small, also verified)
 
-- Change each Hotel's `starRating` from a `Rating` object to a **plain numeric string** (Google accepts this form):
-  ```json
-  "starRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }
-  ```
-  Adding `bestRating` removes the "Either ratingCount or reviewCount should be specified" false-positive Google fires when it can't disambiguate `Rating` from `AggregateRating`.
-- Leave `aggregateRating` block unchanged (already has ratingValue, ratingCount, reviewCount, bestRating, worstRating).
+### "Page with redirect — Failed" (2 URLs)
+Most likely the `www → non-www` redirect: `https://www.cabschennai.in/` returns **HTTP 302**, not 301. Google treats 302 as temporary, keeps both in the index, and flags validation as failed. Search Analytics still shows `www.cabschennai.in/` getting 546 impressions at position 32 — proof both variants are competing.
 
-### 3. `src/pages/LocalityPage.tsx` + `src/pages/TNLocationPage.tsx` — no code changes required
+### "Soft 404" (2 URLs)
+Old removed routes (`/book-reliable-cab-in-chennai`, `/reliable-cab-booking-service`, etc.) still return **HTTP 200 + SPA shell** instead of redirecting. They were removed from `App.tsx` on the assumption `.htaccess` would 301 them — but Lovable hosting doesn't process `.htaccess`. Confirmed: all 4 candidates return 200 with the generic shell, so Google calls them Soft 404.
 
-The aggregateRating blocks here already contain ratingValue + counts. The errors reported against `/chennai/ecr` are caused by the index.html issue above (it's the only JSON-LD GSC sees pre-JS). Fixing `index.html` resolves them.
+## Fix plan
 
-### 4. Validation
+### Phase 1 — Make the prerender actually reach production (fixes ~50 of the 111)
 
-After deploy:
-- Test live pages in [Rich Results Test](https://search.google.com/test/rich-results) for `https://cabschennai.in/`, `/hotel-comparison`, `/chennai/ecr`.
-- In Search Console, click **VALIDATE FIX** on each of the 4 issue cards.
+1. **Investigate why per-route HTML isn't served.** Reproduce a local `bun run build` and check `dist/chennai-to-bangalore-taxi/index.html` — does it exist with the route's real title and canonical? Three possible outcomes:
+   - **(a) File missing** → fix `vite-plugin-prerender.mjs` (likely a hook timing issue or the sitemap-children read happening before they're regenerated by `refresh-sitemap-index.mjs`).
+   - **(b) File present but wrong shape** → switch output convention. Try flat `dist/chennai-to-bangalore-taxi.html` instead of nested `dist/chennai-to-bangalore-taxi/index.html`.
+   - **(c) File correct but hosting still serves root** → this would be a Lovable hosting bug; we'd need to escalate. Unlikely but possible.
+2. **Add a build-time guard.** New `scripts/verify-prerender.mjs` reads every URL from `sitemap-priority.xml` + `sitemap-routes.xml` + `sitemap-locations.xml` and asserts the corresponding `dist/<path>/index.html` exists AND contains a non-generic `<title>` and `<link rel="canonical">`. Wire into `postbuild` so any future regression fails the build.
+3. **After fix verifies live**, request re-indexing for the 47 "Crawled – not indexed" URLs via the existing `submit-google-indexing` edge function (already wired in `TNIndexingHealthCard`).
 
-## Files touched
+### Phase 2 — Fix the 2 Soft 404s
 
-- `index.html` — schema cleanup
-- `src/pages/HotelComparison.tsx` — Hotel.starRating cleanup
+4. Re-add the 4–5 removed paths in `src/App.tsx` as `<Route element={<Navigate to="/cab-booking-chennai" replace />} />`.
+5. Extend the prerender plugin to emit `dist/<old-path>/index.html` containing `<meta http-equiv="refresh" content="0; url=/cab-booking-chennai">` + `<link rel="canonical" href="https://cabschennai.in/cab-booking-chennai">`. This is the strongest "permanent redirect" signal a static host can give. Google honours canonical-points-elsewhere + meta-refresh-0 as equivalent to 301.
 
-That's it — 2 files, ~10 lines.
+### Phase 3 — Fix the 2 "Page with redirect — Failed"
+
+6. Change `www.cabschennai.in` redirect from **302 → 301** in Lovable domain settings. This is a hosting config change, not code — I'll give you exact steps in Project Settings → Domains.
+
+### Phase 4 — Verify
+
+7. After redeploy, re-run the live `curl` check. Every URL must return its own unique title + canonical + JSON-LD.
+8. In GSC Page Indexing → click **VALIDATE FIX** on all 6 reason cards.
+9. Within 7–14 days expect: Indexed 32 → 80+, "Crawled - currently not indexed" 47 → <15, both Soft 404s gone, the 2 "Page with redirect — Failed" → Validated.
+
+## Files I expect to touch
+
+- `scripts/vite-plugin-prerender.mjs` — diagnose + fix output
+- `scripts/verify-prerender.mjs` — **NEW** postbuild guard
+- `vite.config.ts` — possibly wire the verifier
+- `package.json` — add `postbuild` script
+- `src/App.tsx` — re-add 4–5 `<Navigate>` routes for soft-404 paths
+
+## What I will NOT touch unless you confirm
+
+- Existing sitemaps, schema fixes, voice assistant, chatbot, tariff, content copy — all untouched.
+
+## What needs your action (cannot do from code)
+
+- Step 6: change `www → non-www` from 302 to 301 in Project Settings → Domains.
+- Step 8: click VALIDATE FIX in GSC once Phase 1 ships.
