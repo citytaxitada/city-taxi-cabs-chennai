@@ -164,11 +164,20 @@ export function prerenderPlugin() {
         return;
       }
       const template = fs.readFileSync(templatePath, 'utf8');
-      const urls = [
+      const urls = Array.from(new Set([
+        ...readSitemapUrls(publicDir, 'sitemap-priority.xml'),
+        ...readSitemapUrls(publicDir, 'sitemap-long-tail.xml'),
         ...readSitemapUrls(publicDir, 'sitemap-pages.xml'),
         ...readSitemapUrls(publicDir, 'sitemap-routes.xml'),
         ...readSitemapUrls(publicDir, 'sitemap-locations.xml'),
-      ];
+      ]));
+
+      // Manifest of per-route metadata. Inlined into dist/index.html so the
+      // SPA-fallback shell can set the right <title>/canonical/description
+      // BEFORE React mounts — fixing the duplicate-canonical issue without
+      // depending on Lovable hosting to auto-serve nested index.html files.
+      const META_MANIFEST = {};
+
 
       // Use Vite's own ssr loader to import .ts data sources without a separate bundler
       let routes = [], localities = [], routeContent = {};
