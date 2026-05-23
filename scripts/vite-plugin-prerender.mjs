@@ -318,6 +318,16 @@ export function prerenderPlugin() {
       for (const [from, to] of Object.entries(SOFT_404_REDIRECTS)) {
         const targetMeta = META_MANIFEST[to] || { t: 'Cab Booking Chennai', d: 'Book cabs in Chennai.', c: `${SITE}${to}` };
         META_MANIFEST[from] = { t: targetMeta.t, d: targetMeta.d, c: `${SITE}${to}`, r: to };
+        // Also emit a hard-redirect HTML file at dist/<from>/index.html and
+        // dist/<from>.html so any direct fetch (Googlebot's first pass on the
+        // legacy URL) sees a real meta-refresh + canonical → target URL, even
+        // if Lovable's SPA fallback bypasses the nested file. Cheap, idempotent.
+        const redirectHtml = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${escHtml(targetMeta.t)}</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="${SITE}${to}"><meta http-equiv="refresh" content="0; url=${SITE}${to}"><meta name="description" content="${escHtml(targetMeta.d)}"></head><body><p>Redirecting to <a href="${SITE}${to}">${SITE}${to}</a>…</p><script>location.replace(${JSON.stringify(SITE + to)});</script></body></html>`;
+        const rel = from.replace(/^\//, '');
+        const nested = path.join(distDir, rel, 'index.html');
+        fs.mkdirSync(path.dirname(nested), { recursive: true });
+        fs.writeFileSync(nested, redirectHtml, 'utf8');
+        fs.writeFileSync(path.join(distDir, rel + '.html'), redirectHtml, 'utf8');
       }
 
       // ---- Inject the manifest + synchronous head-injector into ROOT dist/index.html ----
