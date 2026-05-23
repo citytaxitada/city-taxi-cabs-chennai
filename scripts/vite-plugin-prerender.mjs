@@ -318,20 +318,39 @@ export function prerenderPlugin() {
       for (const [from, to] of Object.entries(SOFT_404_REDIRECTS)) {
         const targetMeta = META_MANIFEST[to] || { t: 'Cab Booking Chennai', d: 'Book cabs in Chennai.', c: `${SITE}${to}` };
         META_MANIFEST[from] = { t: targetMeta.t, d: targetMeta.d, c: `${SITE}${to}`, r: to };
+        // Also emit a hard-redirect HTML file at dist/<from>/index.html and
+        // dist/<from>.html so any direct fetch (Googlebot's first pass on the
+        // legacy URL) sees a real meta-refresh + canonical → target URL, even
+        // if Lovable's SPA fallback bypasses the nested file. Cheap, idempotent.
+        const redirectHtml = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${escHtml(targetMeta.t)}</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="${SITE}${to}"><meta http-equiv="refresh" content="0; url=${SITE}${to}"><meta name="description" content="${escHtml(targetMeta.d)}"></head><body><p>Redirecting to <a href="${SITE}${to}">${SITE}${to}</a>…</p><script>location.replace(${JSON.stringify(SITE + to)});</script></body></html>`;
+        const rel = from.replace(/^\//, '');
+        const nested = path.join(distDir, rel, 'index.html');
+        fs.mkdirSync(path.dirname(nested), { recursive: true });
+        fs.writeFileSync(nested, redirectHtml, 'utf8');
+        fs.writeFileSync(path.join(distDir, rel + '.html'), redirectHtml, 'utf8');
       }
 
       // ---- Inject the manifest + synchronous head-injector into ROOT dist/index.html ----
-      // This is what makes extension-less URLs (the canonical ones Google
-      // indexes) render unique per-URL <title>/canonical/description even
-      // though Lovable's SPA fallback returns the same physical file.
+      // CRITICAL: this runs at the TOP of <head>, BEFORE any other <title>/<meta>,
+      // and uses document.write so per-route title/canonical/description become part
+      // of the initial HTML parse stream that Googlebot's first-pass (non-rendered)
+      // indexer snapshots. Without document.write, Google was reading the static
+      // <title>City Cabs Chennai</title> on every URL → "duplicate" / "crawled
+      // not indexed" plateau at 32 indexed of 143.
       const manifestJson = JSON.stringify(META_MANIFEST);
-      const injectorScript = `<script>(function(){try{var M=${manifestJson};window.__ROUTE_META__=M;var p=location.pathname.replace(/\\/+$/,'')||'/';var m=M[p];if(!m)return;if(m.r){var u=location.origin+m.r+location.search+location.hash;if(location.pathname!==m.r){location.replace(u);return;}}document.title=m.t;function add(tag,attrs){var el=document.createElement(tag);for(var k in attrs)el.setAttribute(k,attrs[k]);el.setAttribute('data-prerender','1');document.head.appendChild(el);return el;}add('meta',{name:'description',content:m.d});add('link',{rel:'canonical',href:m.c});add('meta',{property:'og:title',content:m.t});add('meta',{property:'og:description',content:m.d});add('meta',{property:'og:url',content:m.c});add('meta',{name:'twitter:title',content:m.t});add('meta',{name:'twitter:description',content:m.d});}catch(e){console.warn('[prerender-injector]',e);}})();</script>`;
+      const injectorScript = `<script>(function(){try{var M=${manifestJson};window.__ROUTE_META__=M;var p=location.pathname.replace(/\\/+$/,'')||'/';var m=M[p];if(!m)return;if(m.r){var u=location.origin+m.r+location.search+location.hash;if(location.pathname!==m.r){location.replace(u);return;}}function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}document.write('<title>'+esc(m.t)+'<\\/title>');document.write('<meta name="description" content="'+esc(m.d)+'" data-prerender="1">');document.write('<link rel="canonical" href="'+esc(m.c)+'" data-prerender="1">');document.write('<meta property="og:title" content="'+esc(m.t)+'" data-prerender="1">');document.write('<meta property="og:description" content="'+esc(m.d)+'" data-prerender="1">');document.write('<meta property="og:url" content="'+esc(m.c)+'" data-prerender="1">');document.write('<meta name="twitter:title" content="'+esc(m.t)+'" data-prerender="1">');document.write('<meta name="twitter:description" content="'+esc(m.d)+'" data-prerender="1">');document.title=m.t;}catch(e){}})();</script>`;
 
       let rootHtml = fs.readFileSync(templatePath, 'utf8');
-      // Remove any prior injection (idempotent rebuilds)
+      // Remove any prior injection (idempotent rebuilds).
       rootHtml = rootHtml.replace(/<!--PRERENDER_MANIFEST_START-->[\s\S]*?<!--PRERENDER_MANIFEST_END-->/g, '');
+      // Strip the static <title>City Cabs Chennai</title> so the injector's
+      // document.write becomes the FIRST <title> the HTML parser sees.
+      rootHtml = rootHtml.replace(/<title>[^<]*<\/title>/i, '<!--PRERENDER_TITLE_SLOT-->');
       const marker = `<!--PRERENDER_MANIFEST_START-->${injectorScript}<!--PRERENDER_MANIFEST_END-->`;
-      if (rootHtml.includes('</head>')) {
+      if (rootHtml.includes('<!--PRERENDER_TITLE_SLOT-->')) {
+        // Inject at the title slot (top of <head>, before any other meta).
+        rootHtml = rootHtml.replace('<!--PRERENDER_TITLE_SLOT-->', marker);
+      } else if (rootHtml.includes('</head>')) {
         rootHtml = rootHtml.replace('</head>', `${marker}\n</head>`);
       }
       fs.writeFileSync(templatePath, rootHtml, 'utf8');

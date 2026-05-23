@@ -444,9 +444,20 @@ const VoiceAssistant = () => {
         body: { message: query, conversationHistory: [], tamilMode: false }
       });
 
-      if (error) throw error;
+      console.info('[voice-assistant] response', { hasData: !!data, hasError: !!error, status: (error as any)?.status, data });
 
-      let botResponse = data?.response || 
+      let serverResponse: string | undefined = data?.response;
+      if (!serverResponse && error && typeof (error as any).context?.json === 'function') {
+        try {
+          const body = await (error as any).context.json();
+          if (body?.response) serverResponse = body.response;
+          console.info('[voice-assistant] error body', body);
+        } catch {}
+      }
+
+      if (!serverResponse && error) throw error;
+
+      let botResponse = serverResponse ||
         "Sorry, I am having trouble. Please call plus 91, 8 4 2 8 2, 9 7 9 8 2.";
       
       // Clean response - remove asterisks and formatting

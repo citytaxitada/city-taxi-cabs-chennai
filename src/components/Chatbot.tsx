@@ -394,12 +394,25 @@ const Chatbot = () => {
         }
       });
 
-      if (error) {
+      // Diagnostics so the next failure self-reports.
+      console.info('[chatbot] response', { hasData: !!data, hasError: !!error, status: (error as any)?.status, data });
+
+      // FunctionsHttpError still carries a body (e.g. 429 rate-limit text). Surface it.
+      let serverResponse: string | undefined = data?.response;
+      if (!serverResponse && error && typeof (error as any).context?.json === 'function') {
+        try {
+          const body = await (error as any).context.json();
+          if (body?.response) serverResponse = body.response;
+          console.info('[chatbot] error body', body);
+        } catch {}
+      }
+
+      if (!serverResponse && error) {
         console.error('Chatbot error:', error);
         throw error;
       }
 
-      let botResponse = data?.response || 
+      let botResponse = serverResponse ||
         "I apologize for the inconvenience. Please call/WhatsApp +91 84282 97982 for immediate assistance.";
       
       botResponse = botResponse
