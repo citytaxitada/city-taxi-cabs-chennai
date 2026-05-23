@@ -1,36 +1,37 @@
-## Plan: Live SEO uniqueness audit for key routes
+## Problem
 
-The repo already has `scripts/audit-seo-uniqueness.mjs` which does exactly this — fetches each URL from the sitemaps with no JS execution, parses raw HTML, and reports per-URL + duplicate `<title>`, `<link rel="canonical">`, and `<meta name="description">`. No new code is required; we just need to run it against the live site and review the output.
+Google Rich Results test on `/faq` reports two AggregateRating errors:
 
-### Steps
+1. **"Invalid object type for field <parent_node>"** — Google is parsing an `aggregateRating` block whose parent is a `City` node.
+2. **"Missing field ratingValue"** + "Either ratingCount or reviewCount should be specified" — Google is reading `aggregateRating: { "@id": "https://cabschennai.in/#aggregaterating" }` (an unresolved cross-reference rather than an inline object).
 
-1. **Run the audit against production**
-   ```bash
-   node scripts/audit-seo-uniqueness.mjs --base=https://cabschennai.in --concurrency=6
-   ```
-   This crawls every URL listed in `sitemap-pages.xml`, `sitemap-routes.xml`, and `sitemap-locations.xml` (~126 URLs).
+## Root cause
 
-2. **Also run the lighter audit** (titles only, faster sanity check):
-   ```bash
-   node scripts/audit-live-titles.mjs
-   ```
+Both error patterns come from a previously deployed schema variant. Current source (`index.html`, `FAQPage.tsx`, `OneWayCabChennai.tsx`, etc.) defines `aggregateRating` correctly inline — no `@id`-only reference and `areaServed` is a sibling of `aggregateRating`, not parent. The Rich Results test is reading Google's **last crawled HTML**, which still has the old structure.
 
-3. **Review the generated reports**
-   - `seo-audit-report.md` — human-readable failures table
-   - `seo-audit-report.json` — machine-readable, includes duplicate canonical/title/description groups
-   - `live-title-audit.md` — title-only summary
+There are however **two real, fixable issues** that will keep producing warnings even after re-crawl:
 
-4. **Triage findings into three buckets**
-   - **Generic title leak** (`City Cabs Chennai` returned for a route URL) → prerender plugin not injecting that path; add to `META_MANIFEST` in `scripts/vite-plugin-prerender.mjs`.
-   - **Canonical mismatch / duplicate** → fix in `SEOHead.tsx` per-route or in the prerender manifest.
-   - **Duplicate description** → update `routeContent.ts` / page-level Helmet to make the meta unique.
+- `scripts/vite-plugin-prerender.mjs` (used for `dist/<route>.html`) emits an incomplete `AggregateRating` with only `ratingValue` and `reviewCount` (no `bestRating`, `worstRating`, or `ratingCount`). This is what Googlebot sees first on `.html` URLs.
+- Several page schemas duplicate `AggregateRating` across multiple `@graph` nodes (Organization, LocalBusiness, Service) without `@id` linkage — Rich Results sometimes resolves the wrong one and reports it under the wrong parent.
 
-5. **Re-run the audit** after any fixes to confirm 0 failures, then commit the updated reports.
+## Fix
 
-### Optional add-on (only if requested)
-Wire `node scripts/audit-seo-uniqueness.mjs` into `.github/workflows/build.yml` so every deploy fails fast on duplicate/missing SEO tags.
+1. **`scripts/vite-plugin-prerender.mjs` (line 70-75)** — replace the minimal `LocalBusiness` schema with the same canonical shape used in `index.html`:
+   - `aggregateRating`: include `ratingValue`, `bestRating`, `worstRating`, `ratingCount`, `reviewCount`
+   - Match `address`, `image`, `priceRange`, `@id` to the canonical LocalBusiness so the two schemas reconcile to one entity.
 
-### Notes
-- No source code changes needed for the audit itself — both scripts already exist and target the exact three fields (title, canonical, meta description) you asked about.
-- Script exits non-zero on any failure, so it's CI-ready as-is.
-- Step 1 will hit the live site with 6 concurrent requests for ~20–30 seconds; no risk to production.
+2. **Add a guard in `FAQPage.tsx`** so its `LocalBusiness` block uses `@id` referencing (`{"@id": "https://cabschennai.in/#localbusiness"}`) instead of redefining the entity. The aggregateRating then lives on a single canonical node, eliminating the "duplicate parent" interpretation.
+
+3. **Re-trigger Google crawl** after deploy so the stale HTML disappears from validator:
+   - Submit `/faq` via URL Inspection → Request Indexing
+   - Re-run Rich Results test (it fetches live, not cached)
+
+## Verification
+
+- After deploy, run `curl -s https://cabschennai.in/faq.html` and confirm the first `AggregateRating` has all 5 fields.
+- Re-test `/faq` and `/one-way-cab-chennai` in [Rich Results Test](https://search.google.com/test/rich-results) — both should show 0 errors, 1 valid LocalBusiness + 1 FAQPage.
+
+## Files changed
+
+- `scripts/vite-plugin-prerender.mjs` — complete the AggregateRating fields, align `@id` to `#localbusiness`
+- `src/pages/FAQPage.tsx` — replace standalone LocalBusiness with `@id` reference

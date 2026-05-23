@@ -68,10 +68,13 @@ const STATIC_PAGE_META = {
 function buildJsonLd(meta) {
   const blocks = [{
     '@context': 'https://schema.org', '@type': 'LocalBusiness',
+    '@id': `${SITE}/#localbusiness`,
     name: 'City Cabs Chennai', url: SITE,
-    telephone: '+91-84282-97982', email: 'booking@cabschennai.in',
-    address: { '@type': 'PostalAddress', streetAddress: 'Chennai', addressLocality: 'Chennai', addressRegion: 'Tamil Nadu', postalCode: '600001', addressCountry: 'IN' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', reviewCount: '1247' },
+    image: `${SITE}/city-cabs-logo-512.png`,
+    telephone: '+918428297982', email: 'booking@cabschennai.in',
+    priceRange: '₹₹',
+    address: { '@type': 'PostalAddress', streetAddress: '#W 303, 20th St, C-Sector, Anna Nagar West Extension', addressLocality: 'Chennai', addressRegion: 'Tamil Nadu', postalCode: '600101', addressCountry: 'IN' },
+    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', bestRating: '5', worstRating: '1', ratingCount: '2450', reviewCount: '1850' },
   }];
   if (meta.faqs && meta.faqs.length > 0) {
     blocks.push({
