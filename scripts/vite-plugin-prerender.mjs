@@ -234,6 +234,14 @@ export function prerenderPlugin() {
         console.warn('[prerender] data load failed, route/locality pages will use fallback:', e?.message);
       }
 
+      // Build the comprehensive crawl-graph block ONCE from the loaded data.
+      // Every prerendered page embeds it, so each of the 100+ URLs links to
+      // every other indexable URL — drastically lifts internal-PageRank
+      // distribution and is the strongest lever against the
+      // "Discovered – currently not indexed" plateau.
+      const hubBlock = buildComprehensiveHubBlock(routes, localities);
+      const today = new Date().toISOString().split('T')[0];
+
       let written = 0, skipped = 0;
       const seenTitles = new Map();
       const seenDescs = new Map();
