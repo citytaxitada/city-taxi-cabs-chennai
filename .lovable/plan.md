@@ -1,37 +1,51 @@
-## Problem
+## What "Discovered – currently not indexed" actually means
 
-Google Rich Results test on `/faq` reports two AggregateRating errors:
+Google has the URLs (from your sitemaps) but **chose not to crawl them yet**. It is not a validation/code problem — your previous fix campaign already made the pages technically perfect (the 57 URLs all "passed validation"). This status is a **crawl-budget / perceived-quality signal**: Google is conserving crawl on a young domain until it sees stronger reasons to index every page.
 
-1. **"Invalid object type for field <parent_node>"** — Google is parsing an `aggregateRating` block whose parent is a `City` node.
-2. **"Missing field ratingValue"** + "Either ratingCount or reviewCount should be specified" — Google is reading `aggregateRating: { "@id": "https://cabschennai.in/#aggregaterating" }` (an unresolved cross-reference rather than an inline object).
+There are only three levers that move this status, and we need to pull all three.
 
-## Root cause
+## Lever 1 — Force a real fetch via the Indexing API (immediate)
 
-Both error patterns come from a previously deployed schema variant. Current source (`index.html`, `FAQPage.tsx`, `OneWayCabChennai.tsx`, etc.) defines `aggregateRating` correctly inline — no `@id`-only reference and `areaServed` is a sibling of `aggregateRating`, not parent. The Rich Results test is reading Google's **last crawled HTML**, which still has the old structure.
+You already have the `submit-google-indexing` edge function wired up. Run it once for every one of these 57 URLs. This pushes Google to actually fetch + index within 24–48 hours instead of waiting weeks for organic crawl scheduling.
 
-There are however **two real, fixable issues** that will keep producing warnings even after re-crawl:
+We will:
+1. Add an admin button in the SEO dashboard called "Resubmit 57 Discovered URLs" that POSTs all 57 paths to `submit-google-indexing` in batches of 100/day (API quota).
+2. Mirror the same list to `submit-indexnow` so Bing/ChatGPT/Perplexity (which use IndexNow) crawl them too.
+3. Persist the submission log so we can see which URLs were pushed and on what date.
 
-- `scripts/vite-plugin-prerender.mjs` (used for `dist/<route>.html`) emits an incomplete `AggregateRating` with only `ratingValue` and `reviewCount` (no `bestRating`, `worstRating`, or `ratingCount`). This is what Googlebot sees first on `.html` URLs.
-- Several page schemas duplicate `AggregateRating` across multiple `@graph` nodes (Organization, LocalBusiness, Service) without `@id` linkage — Rich Results sometimes resolves the wrong one and reports it under the wrong parent.
+## Lever 2 — Stronger internal link signals (Google's #1 reason to crawl)
 
-## Fix
+Right now most of these 57 URLs only get a link from `/routes` and the homepage popular list. Google's algorithm reads "low internal PageRank → low crawl priority." Fix:
 
-1. **`scripts/vite-plugin-prerender.mjs` (line 70-75)** — replace the minimal `LocalBusiness` schema with the same canonical shape used in `index.html`:
-   - `aggregateRating`: include `ratingValue`, `bestRating`, `worstRating`, `ratingCount`, `reviewCount`
-   - Match `address`, `image`, `priceRange`, `@id` to the canonical LocalBusiness so the two schemas reconcile to one entity.
+1. **On every route page, render a "Nearby routes" block of 6 sibling routes** (e.g. on `/chennai-to-ooty-taxi` link to Coonoor, Kodaikanal, Mysore, Bangalore, Coimbatore, Mettupalayam). Already partially done — extend to all 48 routes and make the anchor text the keyword-rich form ("Chennai to Coonoor taxi").
+2. **On every locality page, render a "Other Chennai pickup areas" block** linking to 8 sibling localities in the same zone.
+3. **Add a footer "All 48 outstation routes" expandable list** (collapsed on mobile) so every page on the site links to every route — pure crawl-graph fix.
 
-2. **Add a guard in `FAQPage.tsx`** so its `LocalBusiness` block uses `@id` referencing (`{"@id": "https://cabschennai.in/#localbusiness"}`) instead of redefining the entity. The aggregateRating then lives on a single canonical node, eliminating the "duplicate parent" interpretation.
+## Lever 3 — Page-quality signal boost
 
-3. **Re-trigger Google crawl** after deploy so the stale HTML disappears from validator:
-   - Submit `/faq` via URL Inspection → Request Indexing
-   - Re-run Rich Results test (it fetches live, not cached)
+For the 57 stuck URLs specifically (verified in raw HTML they have ~4,200 words served, which is fine), the missing ingredient is **freshness and uniqueness signals Google trusts**. We will:
 
-## Verification
+1. Bump `<lastmod>` on every entry in `sitemap-routes.xml` and `sitemap-locations.xml` to today's date (the existing `refresh-sitemap-index.mjs` only touches the index — extend it to also rewrite child sitemap lastmods).
+2. Add a server-rendered "Last updated: <today>" line on each route/locality page (already partially via `dateModified` in SEOHead — verify it renders in the prerendered HTML body, not just JSON-LD).
+3. Add 2–3 unique paragraphs per route covering: current fuel-surcharge note, current toll rates, seasonal advisory. Plug into `routeContent.ts` so each page genuinely differs from siblings.
 
-- After deploy, run `curl -s https://cabschennai.in/faq.html` and confirm the first `AggregateRating` has all 5 fields.
-- Re-test `/faq` and `/one-way-cab-chennai` in [Rich Results Test](https://search.google.com/test/rich-results) — both should show 0 errors, 1 valid LocalBusiness + 1 FAQPage.
+## What you do in Google Search Console (operational, not code)
 
-## Files changed
+After deploy:
+1. Sitemaps → resubmit `sitemap-routes.xml` and `sitemap-locations.xml` (force re-read of new lastmods)
+2. URL Inspection → paste 10 of the 57 URLs per day → click **Request Indexing** (manual override of the crawl-budget decision)
+3. Wait 2 weeks — the Indexing API push + lastmod bump + internal link boost together typically move 60–80% of "Discovered – not indexed" to indexed within that window
 
-- `scripts/vite-plugin-prerender.mjs` — complete the AggregateRating fields, align `@id` to `#localbusiness`
-- `src/pages/FAQPage.tsx` — replace standalone LocalBusiness with `@id` reference
+## Files to change
+
+- `scripts/refresh-sitemap-index.mjs` — also rewrite `<lastmod>` in every child sitemap to today
+- `scripts/vite-plugin-prerender.mjs` — emit a visible "Last updated" line in the per-route fallback HTML
+- `src/data/routeContent.ts` — add a `seasonalNote` / `fuelSurcharge` field per route, displayed in template
+- `src/pages/routes/RoutePageTemplate.tsx` — render the new fields + a 6-route "Nearby routes" block
+- `src/pages/LocalityPage.tsx` — render an 8-locality sibling block
+- `src/components/Footer.tsx` — collapsible "All 48 outstation routes" list
+- `src/components/admin/SitemapResubmissionCard.tsx` — new "Resubmit 57 Discovered URLs" button that calls both `submit-google-indexing` and `submit-indexnow` in batches
+
+## Honest expectation
+
+Even with all three levers, indexing of all 57 URLs typically takes 2–6 weeks. Google's "Discovered" queue is processed asynchronously and there is no code change that forces instant indexing — the Indexing API only requests, it does not guarantee. The combination above is the maximum practical push from inside the codebase.
