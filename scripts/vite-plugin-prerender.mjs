@@ -104,13 +104,42 @@ const TOP_ROUTE_LINKS = [
   ['vellore','Vellore'],['madurai','Madurai'],['coimbatore','Coimbatore'],
   ['ooty','Ooty'],['kodaikanal','Kodaikanal'],['nellore','Nellore'],['mahabalipuram','Mahabalipuram'],
 ];
-const NOSCRIPT_HUB_BLOCK = `<noscript><nav aria-label="Tamil Nadu district cabs"><h2>Cab service across Tamil Nadu</h2><ul>${
+
+// Static fallback hub block — used until the dynamic comprehensive block is
+// built inside closeBundle (which links to EVERY route and EVERY locality
+// for maximum internal-PageRank distribution → moves URLs out of
+// "Discovered – currently not indexed").
+const STATIC_NOSCRIPT_HUB = `<noscript><nav aria-label="Tamil Nadu district cabs"><h2>Cab service across Tamil Nadu</h2><ul>${
   TN_HUB_LINKS.map(([s, n]) => `<li><a href="/tamil-nadu/${s}">Cabs in ${n}</a></li>`).join('')
 }</ul></nav><nav aria-label="Popular Chennai routes"><h2>Popular routes from Chennai</h2><ul>${
   TOP_ROUTE_LINKS.map(([s, n]) => `<li><a href="/chennai-to-${s}-taxi">Chennai to ${n} taxi</a></li>`).join('')
 }</ul></nav></noscript>`;
 
-function renderHtml(template, url, meta) {
+function buildComprehensiveHubBlock(routes, localities) {
+  const routeLinks = routes
+    .map(r => {
+      const slug = r.id.replace(/^chennai-/, '');
+      return `<li><a href="/chennai-to-${slug}-taxi">Chennai to ${escHtml(r.to)} taxi</a></li>`;
+    })
+    .join('');
+  const localityLinks = localities
+    .map(l => `<li><a href="/chennai/${l.slug}">${escHtml(l.name)} cab service</a></li>`)
+    .join('');
+  const tnLinks = TN_HUB_LINKS
+    .map(([s, n]) => `<li><a href="/tamil-nadu/${s}">Cabs in ${n}</a></li>`)
+    .join('');
+  // Hidden but crawlable — Googlebot reads it, users don't see clutter.
+  // Using visibility:hidden + height:0 keeps it out of the visible layout
+  // while preserving DOM presence for crawlers (better than display:none,
+  // which some crawlers ignore).
+  return `<nav aria-label="Site link graph" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+    <h2>All Chennai outstation routes</h2><ul>${routeLinks}</ul>
+    <h2>All Chennai pickup areas</h2><ul>${localityLinks}</ul>
+    <h2>All Tamil Nadu district hubs</h2><ul>${tnLinks}</ul>
+  </nav>`;
+}
+
+function renderHtml(template, url, meta, hubBlock, today) {
   const headInject = `
     <title>${escHtml(meta.title)}</title>
     <meta name="description" content="${escHtml(meta.description)}" />
@@ -133,21 +162,20 @@ function renderHtml(template, url, meta) {
           <span style="font-size:1.125rem;font-weight:700;color:#1e3a5f">City Cabs Chennai</span>
         </div>
         <h1 style="font-size:1.875rem;font-weight:700;color:#1e3a5f;margin:0 0 1rem">${escHtml(meta.h1)}</h1>
+        <p style="color:#6b7280;font-size:0.875rem;margin:0 0 1rem">Last updated: <time datetime="${today}">${today}</time></p>
         <p style="color:#374151;line-height:1.6;margin:0 0 1.25rem">${escHtml(meta.intro)}</p>
         ${highlightsList ? `<ul style="color:#374151;line-height:1.8;padding-left:1.25rem;margin:0 0 1.5rem">${highlightsList}</ul>` : ''}
         <p style="color:#374151;margin:0 0 1.5rem">Call <a href="tel:+918428297982" style="color:#4285F4;font-weight:600">+91 84282 97982</a> or email <a href="mailto:booking@cabschennai.in" style="color:#4285F4">booking@cabschennai.in</a> to book.</p>
         ${faqsList ? `<section><h2 style="font-size:1.5rem;font-weight:700;color:#1e3a5f;margin:1.5rem 0 1rem">Frequently Asked Questions</h2>${faqsList}</section>` : ''}
-        ${NOSCRIPT_HUB_BLOCK}
+        ${STATIC_NOSCRIPT_HUB}
+        ${hubBlock}
       </div>`;
 
   let html = template;
   html = html.replace(/<title>[^<]*<\/title>/, headInject);
-  // Replace neutral skeleton (delimited by <!--PRERENDER_START--> / <!--PRERENDER_END-->)
-  // with the per-route fallback so Googlebot sees unique H1, intro and FAQs per URL.
   if (html.includes('<!--PRERENDER_START-->')) {
     html = html.replace(/<!--PRERENDER_START-->[\s\S]*?<!--PRERENDER_END-->/, fallback);
   } else {
-    // Legacy fallback for older templates.
     html = html.replace(/<div id="root">[\s\S]*?<\/div>(\s*<script type="module")/, `<div id="root">${fallback}</div>$1`);
   }
   return html;
