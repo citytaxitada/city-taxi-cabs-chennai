@@ -210,33 +210,11 @@ const FAQPage = () => {
         }))
       },
       {
+        // Reference the canonical LocalBusiness from index.html to avoid
+        // duplicate AggregateRating entities, which the Rich Results
+        // validator flags as ambiguous parent / missing fields.
         "@type": "LocalBusiness",
-        "@id": "https://cabschennai.in/faq#localbusiness",
-        "name": "City Cabs Chennai",
-        "image": "https://cabschennai.in/city-cabs-logo-new.webp",
-        "telephone": "+918428297982",
-        "url": "https://cabschennai.in",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
-          "addressLocality": "Chennai",
-          "addressRegion": "Tamil Nadu",
-          "postalCode": "600101",
-          "addressCountry": "IN"
-        },
-        "priceRange": "₹₹",
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.8",
-          "bestRating": "5",
-          "worstRating": "1",
-          "ratingCount": "2450",
-          "reviewCount": "1850"
-        },
-        "review": [
-          { "@type": "Review", "author": { "@type": "Person", "name": "Vikram Chandran" }, "datePublished": "2025-11-05", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "All my questions about pricing and cancellation were answered clearly on their FAQ page. The actual service matched exactly what was promised. Very trustworthy cab company." },
-          { "@type": "Review", "author": { "@type": "Person", "name": "Shobana Ravi" }, "datePublished": "2025-09-02", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "Transparent policies, no hidden charges. Their FAQ covers everything from luggage limits to child seats. The customer service team was also very helpful when I called." }
-        ]
+        "@id": "https://cabschennai.in/#localbusiness"
       }
     ]
   };
