@@ -316,7 +316,7 @@ export function prerenderPlugin() {
           c: url,
         };
 
-        const html = renderHtml(template, url, meta);
+        const html = renderHtml(template, url, meta, hubBlock, today);
 
         if (pathname === '/') {
           fs.writeFileSync(path.join(distDir, 'home.prerendered.html'), html, 'utf8');
