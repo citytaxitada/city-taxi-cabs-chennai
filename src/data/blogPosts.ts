@@ -3,7 +3,7 @@
 // via BlogArticle.tsx. Word count target: 1,500–2,000 words per post.
 
 export interface BlogFAQ { question: string; answer: string }
-export interface BlogSection { heading: string; id: string; body: string[]; list?: string[] }
+export interface BlogSection { heading: string; id: string; body?: string[]; list?: string[] }
 export interface BlogPost {
   slug: string;
   title: string;            // <60 chars (page <title>)
