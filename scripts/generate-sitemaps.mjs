@@ -97,6 +97,13 @@ const pages = [
   { path: '/sri-city', priority: '0.6', changefreq: 'monthly' },
   { path: '/sri-city-corporate-cab', priority: '0.8', changefreq: 'monthly' },
   { path: '/sullurupeta', priority: '0.7', changefreq: 'monthly' },
+  // Long-form blog articles (SEO/AEO/GEO/AI-search optimised)
+  { path: '/blog/top-10-tourist-destinations-near-chennai', priority: '0.7', changefreq: 'monthly' },
+  { path: '/blog/essential-tips-outstation-travel-from-chennai', priority: '0.7', changefreq: 'monthly' },
+  { path: '/blog/chennai-airport-transfer-guide', priority: '0.7', changefreq: 'monthly' },
+  { path: '/blog/chennai-to-tirupati-one-day-trip-guide-2026', priority: '0.7', changefreq: 'monthly' },
+  { path: '/blog/best-time-to-visit-pondicherry-from-chennai', priority: '0.7', changefreq: 'monthly' },
+  { path: '/blog/chennai-airport-to-omr-cab-fare-guide', priority: '0.7', changefreq: 'monthly' },
   // Tier-5 legal/trust (required for indexing, low priority)
   { path: '/privacy-policy', priority: '0.3', changefreq: 'yearly' },
   { path: '/terms-conditions', priority: '0.3', changefreq: 'yearly' },
@@ -234,7 +241,6 @@ fs.writeFileSync(
 const PRIORITY_PATHS = new Set([
   '/', '/about', '/tariff', '/airport-transfers', '/outstation-taxi-chennai',
   '/one-way-cab-chennai', '/cab-booking-chennai', '/hotel-comparison',
-  '/reliable-cab-booking-service', '/book-reliable-cab-in-chennai',
   '/terms-conditions', '/cancellation-policy',
   '/chennai-to-bangalore-taxi', '/chennai-to-pondicherry-taxi',
   '/chennai-to-tirupati-taxi', '/chennai-to-trichy-taxi',
@@ -246,6 +252,14 @@ const PRIORITY_PATHS = new Set([
   '/luxury-car-rental-chennai', '/tempo-traveller-chennai',
   '/corporate-cab-chennai', '/night-taxi-chennai',
   '/wedding-car-hire-chennai', '/sri-city-corporate-cab', '/contact',
+  '/blog',
+  // 6 long-form SEO/AEO/GEO blog articles
+  '/blog/top-10-tourist-destinations-near-chennai',
+  '/blog/essential-tips-outstation-travel-from-chennai',
+  '/blog/chennai-airport-transfer-guide',
+  '/blog/chennai-to-tirupati-one-day-trip-guide-2026',
+  '/blog/best-time-to-visit-pondicherry-from-chennai',
+  '/blog/chennai-airport-to-omr-cab-fare-guide',
 ]);
 
 const allEntries = [
