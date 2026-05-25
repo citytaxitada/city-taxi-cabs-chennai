@@ -97,6 +97,13 @@ const pages = [
   { path: '/sri-city', priority: '0.6', changefreq: 'monthly' },
   { path: '/sri-city-corporate-cab', priority: '0.8', changefreq: 'monthly' },
   { path: '/sullurupeta', priority: '0.7', changefreq: 'monthly' },
+  // Long-form blog articles (SEO/AEO/GEO/AI-search optimised)
+  { path: '/blog/top-10-tourist-destinations-near-chennai', priority: '0.7', changefreq: 'monthly' },
+  { path: '/blog/essential-tips-outstation-travel-from-chennai', priority: '0.7', changefreq: 'monthly' },
+  { path: '/blog/chennai-airport-transfer-guide', priority: '0.7', changefreq: 'monthly' },
+  { path: '/blog/chennai-to-tirupati-one-day-trip-guide-2026', priority: '0.7', changefreq: 'monthly' },
+  { path: '/blog/best-time-to-visit-pondicherry-from-chennai', priority: '0.7', changefreq: 'monthly' },
+  { path: '/blog/chennai-airport-to-omr-cab-fare-guide', priority: '0.7', changefreq: 'monthly' },
   // Tier-5 legal/trust (required for indexing, low priority)
   { path: '/privacy-policy', priority: '0.3', changefreq: 'yearly' },
   { path: '/terms-conditions', priority: '0.3', changefreq: 'yearly' },
