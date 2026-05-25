@@ -234,7 +234,6 @@ fs.writeFileSync(
 const PRIORITY_PATHS = new Set([
   '/', '/about', '/tariff', '/airport-transfers', '/outstation-taxi-chennai',
   '/one-way-cab-chennai', '/cab-booking-chennai', '/hotel-comparison',
-  '/reliable-cab-booking-service', '/book-reliable-cab-in-chennai',
   '/terms-conditions', '/cancellation-policy',
   '/chennai-to-bangalore-taxi', '/chennai-to-pondicherry-taxi',
   '/chennai-to-tirupati-taxi', '/chennai-to-trichy-taxi',
@@ -246,6 +245,14 @@ const PRIORITY_PATHS = new Set([
   '/luxury-car-rental-chennai', '/tempo-traveller-chennai',
   '/corporate-cab-chennai', '/night-taxi-chennai',
   '/wedding-car-hire-chennai', '/sri-city-corporate-cab', '/contact',
+  '/blog',
+  // 6 long-form SEO/AEO/GEO blog articles
+  '/blog/top-10-tourist-destinations-near-chennai',
+  '/blog/essential-tips-outstation-travel-from-chennai',
+  '/blog/chennai-airport-transfer-guide',
+  '/blog/chennai-to-tirupati-one-day-trip-guide-2026',
+  '/blog/best-time-to-visit-pondicherry-from-chennai',
+  '/blog/chennai-airport-to-omr-cab-fare-guide',
 ]);
 
 const allEntries = [

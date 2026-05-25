@@ -330,11 +330,8 @@ const Sitemap = () => {
                     <Link to="/travel-guide" className="block text-sm text-muted-foreground hover:text-primary transition-colors py-1">
                       Travel Guide
                     </Link>
-                    <Link to="/book-reliable-cab-in-chennai" className="block text-sm text-muted-foreground hover:text-primary transition-colors py-1">
-                      Book Reliable Cab
-                    </Link>
-                    <Link to="/reliable-cab-booking-service" className="block text-sm text-muted-foreground hover:text-primary transition-colors py-1">
-                      Reliable Cab Service
+                    <Link to="/cab-booking-chennai" className="block text-sm text-muted-foreground hover:text-primary transition-colors py-1">
+                      Book a Reliable Cab
                     </Link>
                   </nav>
                 </CardContent>
