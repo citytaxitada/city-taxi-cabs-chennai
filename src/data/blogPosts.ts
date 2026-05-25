@@ -1,0 +1,537 @@
+// Long-form, SEO/AEO/GEO/AI-search optimised blog articles for cabschennai.in
+// Each post ships full Article + BreadcrumbList + FAQPage + Speakable schema
+// via BlogArticle.tsx. Word count target: 1,500–2,000 words per post.
+
+export interface BlogFAQ { question: string; answer: string }
+export interface BlogSection { heading: string; id: string; body: string[]; list?: string[] }
+export interface BlogPost {
+  slug: string;
+  title: string;            // <60 chars (page <title>)
+  h1: string;               // visible H1
+  description: string;      // <160 chars meta description
+  excerpt: string;          // card excerpt
+  author: string;
+  datePublished: string;    // ISO
+  dateModified: string;     // ISO
+  category: string;
+  readMinutes: number;
+  image: string;            // hero image URL
+  imageAlt: string;
+  keywords: string[];
+  intro: string;            // opening paragraph (also speakable)
+  tldr: string[];           // 3–5 bullet TL;DR (AEO/AI search)
+  sections: BlogSection[];  // H2 sections with body paragraphs + optional bullet lists
+  faqs: BlogFAQ[];          // 6–8 Q&A → FAQPage schema
+  relatedRoutes: { label: string; href: string }[];
+  relatedReads: { label: string; href: string }[];
+}
+
+const AUTHOR = 'City Cabs Editorial Team';
+const TODAY = '2026-05-25';
+
+export const blogPosts: BlogPost[] = [
+  {
+    slug: 'top-10-tourist-destinations-near-chennai',
+    title: 'Top 10 Tourist Destinations Near Chennai (2026 Guide)',
+    h1: 'Top 10 Tourist Destinations Near Chennai',
+    description: 'The 10 best weekend getaways within 300 km of Chennai — Pondicherry, Tirupati, Mahabalipuram, Yelagiri, Pulicat, Vellore and more, with cab fares & drive times.',
+    excerpt: 'From UNESCO temples and French colonial beaches to hill stations under 4 hours away — the 10 best weekend trips from Chennai with real cab fares and drive times.',
+    author: AUTHOR,
+    datePublished: '2026-01-15',
+    dateModified: TODAY,
+    category: 'Destinations',
+    readMinutes: 9,
+    image: 'https://images.unsplash.com/photo-1624138784614-87fd1b6528f8?w=1200&auto=format&fit=crop',
+    imageAlt: 'Mahabalipuram Shore Temple at sunrise — popular weekend destination from Chennai',
+    keywords: ['tourist destinations near chennai', 'weekend trips from chennai', 'places to visit near chennai', 'chennai weekend getaways', 'chennai day trip'],
+    intro:
+      'Chennai is one of India\'s best-positioned base cities for short trips — UNESCO World Heritage temples, French colonial towns, hill stations, lakes, beaches and bird sanctuaries are all within a single tank of fuel. This guide ranks the 10 best tourist destinations within 300 km of Chennai by drive time, things to do, accommodation availability and (most importantly for planners) realistic one-way cab fares from City Cabs Chennai as of May 2026.',
+    tldr: [
+      'Shortest trip: Mahabalipuram (58 km, 1h 15m) — UNESCO Shore Temple + beach combo',
+      'Most popular weekender: Pondicherry (165 km, 3h) — French Quarter, Auroville, Promenade',
+      'Best hill station under 4 hrs: Yelagiri (235 km, 4h) — small but cool, family-friendly',
+      'Best spiritual day-trip: Tirupati (140 km, 3h) — Lord Venkateswara darshan',
+      'One-way sedan fares range ₹1,200 (Mahabalipuram) to ₹6,500 (Yelagiri); SUVs add ~40%',
+    ],
+    sections: [
+      {
+        heading: '1. Mahabalipuram — UNESCO World Heritage on the beach',
+        id: 'mahabalipuram',
+        body: [
+          'Just 58 km south of Chennai on ECR (East Coast Road), Mahabalipuram (also spelt Mamallapuram) packs five distinct UNESCO-listed monument groups into a single walkable beach town. The 7th-century Shore Temple, the monolithic Pancha Rathas, the cliff-face bas-relief "Descent of the Ganges" and the precariously balanced Krishna\'s Butter Ball are all within a 2 km radius.',
+          'Drive time is 1 hour 15 minutes in normal traffic — early morning departures (before 7 AM) reach the Shore Temple at sunrise. Sedan one-way fare from Chennai is around ₹1,200; round-trip with 4 hours waiting is roughly ₹2,400. Combine with Crocodile Bank (14 km north) or DakshinaChitra (30 km north) for a full-day cultural circuit.',
+        ],
+      },
+      {
+        heading: '2. Pondicherry — French Quarter, Auroville & Promenade',
+        id: 'pondicherry',
+        body: [
+          'At 165 km via ECR (3 hours), Pondicherry is the highest-rated weekend destination from Chennai. The mustard-yellow French Quarter (White Town), the 1.5 km seafront Promenade, Sri Aurobindo Ashram and the international township of Auroville give 2-day visitors plenty to cover.',
+          'Sedan one-way fare is ₹2,500–₹2,800; round-trip (with overnight halt and driver bata) is ₹6,500–₹7,500. Tip: book a one-way drop so you can stay flexible with the return — Pondicherry is small enough to explore on foot or by rented two-wheeler once you arrive.',
+        ],
+      },
+      {
+        heading: '3. Tirupati — Lord Venkateswara temple darshan',
+        id: 'tirupati',
+        body: [
+          'At 140 km (3 hours) on the GST/NH16 corridor, Tirupati is the most-booked single-day religious trip from Chennai. The Tirumala temple is reached by a 22-km uphill drive from Tirupati town (additional 45 minutes). Most pilgrims book ₹300 SeegHra Darshan online tickets and aim for the 4 AM darshan slot.',
+          'Cab packages typically include Chennai pickup at midnight, Tirumala darshan by morning, and return by evening (16-18 hour day). Sedan package ₹4,500–₹5,500, SUV ₹6,500–₹7,500. Book a vehicle with experienced ghat-driving chauffeurs — the Tirumala ghat road has 24 hairpin bends.',
+        ],
+      },
+      {
+        heading: '4. Yelagiri — accessible cool-climate hill station',
+        id: 'yelagiri',
+        body: [
+          'Yelagiri (235 km, 4 hours via NH48) is the closest "real" hill station to Chennai with cool weather year-round (15–25°C even in May). The 14-hairpin ghat road climbs to ~1,400 m. Punganur Lake, Jalagamparai Falls, Swamimalai Hill trek and the Nature Park make a comfortable 2-day plan.',
+          'Sedan one-way ₹4,200, SUV ₹6,000. Best months: October to February. Rooms at TTDC Yelagiri or boutique stays from ₹2,500/night. Avoid peak weekends in summer — narrow roads get jammed.',
+        ],
+      },
+      {
+        heading: '5. Vellore — Golden Temple & Fort',
+        id: 'vellore',
+        body: [
+          'Just 140 km (2h 45m) on NH48, Vellore offers the architecturally striking 16th-century Vellore Fort and the gold-plated Sripuram Golden Temple (1.5 tonnes of gold foil over a star-shaped spiritual path). A comfortable single-day trip with ₹2,800 sedan, ₹4,200 SUV round-trip.',
+          'Combine with Vellore Christian Medical College (CMC) area or Ratnagiri Murugan Temple. Avoid mid-day in summer — the fort interiors get hot.',
+        ],
+      },
+      {
+        heading: '6. Pulicat — flamingo lake & ancient port',
+        id: 'pulicat',
+        body: [
+          'Pulicat Lake (60 km north on NH16) is India\'s second-largest brackish-water lagoon and a Ramsar wetland that hosts thousands of migrating flamingos from October to March. The Dutch Cemetery and the ruins of Fort Geldria add a Colonial-era layer.',
+          'Sedan one-way ₹1,500, SUV ₹2,200. Half-day trip from Chennai works well; carry binoculars and pack lunch — restaurants are scarce.',
+        ],
+      },
+      {
+        heading: '7. Kanchipuram — silk sarees & 1,000 temples',
+        id: 'kanchipuram',
+        body: [
+          'One of the seven sacred Hindu cities, Kanchipuram (75 km, 1h 30m via NH48) holds Ekambareswarar, Kamakshi Amman, Kailasanathar and Varadharaja Perumal temples within a 5 km radius. It\'s also the silk-saree weaving capital — Co-Optex and Kamatchi Silks have factory-direct prices.',
+          'Sedan one-way ₹1,800, round-trip ₹3,200. Half-day temple circuit + saree shopping fits a relaxed Sunday.',
+        ],
+      },
+      {
+        heading: '8. Tiruvannamalai — Arunachala & Ramana Ashram',
+        id: 'tiruvannamalai',
+        body: [
+          'At 200 km (3h 45m via NH38), Tiruvannamalai is anchored by the giant Annamalaiyar Temple at the foot of sacred Arunachala Hill. The 14-km girivalam (circumambulation) is performed by lakhs of devotees every full-moon night. The Ramana Maharshi Ashram on the hill\'s eastern slope draws international seekers.',
+          'Sedan round-trip ₹4,500. Best visited on full-moon weekends if you want to experience girivalam, otherwise any other day for quieter darshan.',
+        ],
+      },
+      {
+        heading: '9. Chidambaram & Pichavaram — temple + mangrove combo',
+        id: 'chidambaram',
+        body: [
+          'Chidambaram\'s Nataraja Temple (240 km, 4h 30m) is one of the Pancha Bhoota Sthalams, representing Akasha (sky). Just 16 km away, Pichavaram is the world\'s second-largest mangrove forest with backwater boat rides through 4,000+ acres of waterways.',
+          'A 2-day trip works best: temple darshan day one, sunrise mangrove boat day two. Sedan round-trip ₹5,500.',
+        ],
+      },
+      {
+        heading: '10. Yercaud — South India\'s cosy hill station',
+        id: 'yercaud',
+        body: [
+          'At 360 km (6h 30m on NH48 + ghat road), Yercaud just edges into "weekend trip" territory but rewards the drive with cooler temperatures (12–22°C), Emerald Lake, Pagoda Point sunset and Lady\'s Seat viewpoint. Less crowded than Ooty/Kodaikanal, lots of homestays.',
+          'Sedan one-way ₹5,500, SUV ₹7,800. Plan minimum 2 nights to make the drive worthwhile. The 20-hairpin ghat from Salem needs an experienced driver.',
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'What is the closest tourist destination to Chennai?', answer: 'Mahabalipuram at 58 km (1h 15m) is the closest major destination — a UNESCO World Heritage town with the 7th-century Shore Temple, Pancha Rathas, and beach access.' },
+      { question: 'Which is the best weekend trip from Chennai?', answer: 'Pondicherry (165 km, 3h) is consistently the top-rated weekend trip thanks to its French Quarter, Promenade, Auroville, and excellent food scene. 2 days/1 night is ideal.' },
+      { question: 'How much does a Chennai to Pondicherry cab cost?', answer: 'One-way sedan from City Cabs is ₹2,500–₹2,800; round-trip with overnight halt is ₹6,500–₹7,500 including driver bata. SUVs cost roughly 40% more.' },
+      { question: 'Which hill station is closest to Chennai?', answer: 'Yelagiri at 235 km (4h) is the closest true hill station with year-round cool weather. Yercaud and Kolli Hills are at 360 km. Ooty and Kodaikanal are longer 8–9 hour drives.' },
+      { question: 'Can I visit Tirupati in one day from Chennai?', answer: 'Yes. Most pilgrims book a midnight pickup, do early-morning darshan at Tirumala, and return by evening — a 16–18 hour round trip. Sedan package ₹4,500–₹5,500.' },
+      { question: 'When is the best time to see flamingos at Pulicat Lake?', answer: 'October through March, with peak flamingo numbers in December–February. Visit at dawn for the best viewing and lighting.' },
+      { question: 'Do I need an experienced ghat driver for hill stations?', answer: 'Yes — Tirumala (24 hairpins), Yelagiri (14 hairpins), Yercaud (20 hairpins) and Kodaikanal (32 hairpins) require chauffeurs trained in mountain driving. City Cabs assigns ghat-experienced drivers automatically when you select a hill destination.' },
+    ],
+    relatedRoutes: [
+      { label: 'Chennai to Pondicherry Taxi', href: '/chennai-to-pondicherry-taxi' },
+      { label: 'Chennai to Tirupati Taxi', href: '/chennai-to-tirupati-taxi' },
+      { label: 'Chennai to Mahabalipuram Taxi', href: '/chennai-to-mahabalipuram-taxi' },
+      { label: 'Chennai to Yelagiri Taxi', href: '/chennai-to-yelagiri-taxi' },
+    ],
+    relatedReads: [
+      { label: 'Essential Tips for Outstation Travel from Chennai', href: '/blog/essential-tips-outstation-travel-from-chennai' },
+      { label: 'Best Time to Visit Pondicherry from Chennai', href: '/blog/best-time-to-visit-pondicherry-from-chennai' },
+    ],
+  },
+
+  {
+    slug: 'essential-tips-outstation-travel-from-chennai',
+    title: 'Outstation Travel from Chennai: 12 Essential Tips (2026)',
+    h1: 'Essential Tips for Outstation Travel from Chennai',
+    description: 'A practical 12-point checklist for outstation cab travel from Chennai — fare formulas, driver bata, toll, what to pack, best departure times, and safety tips.',
+    excerpt: 'Twelve practical, money-saving tips for outstation cab trips from Chennai — fare formulas explained, what to pack, best departure times, toll & bata clarified.',
+    author: AUTHOR,
+    datePublished: '2026-01-10',
+    dateModified: TODAY,
+    category: 'Travel Tips',
+    readMinutes: 8,
+    image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1200&auto=format&fit=crop',
+    imageAlt: 'Highway sunrise — outstation cab travel from Chennai',
+    keywords: ['outstation cab tips chennai', 'outstation taxi chennai', 'chennai outstation travel guide', 'one way drop chennai', 'chennai cab booking tips'],
+    intro:
+      'Outstation cab travel from Chennai has become the default choice for families, corporate groups and pilgrims heading to Tirupati, Pondicherry, Bangalore, Madurai, Coimbatore and dozens of smaller destinations across Tamil Nadu, Andhra Pradesh and Karnataka. But fare confusion, last-minute cancellations and unfamiliar terms like "driver bata" and "minimum kilometres" trip up first-time bookers. This guide covers the 12 most important things to know before you book.',
+    tldr: [
+      'One-way drop = pay only outbound km (cheapest for one-direction trips)',
+      'Round-trip = ₹13–18/km × actual km + driver bata (₹400–500/night)',
+      'Round-trip has a 250 km/day minimum charge even if you drive less',
+      'Tolls are usually charged separately at actual cost',
+      'Best departure times: 5–7 AM for hill stations, post-midnight for Tirupati',
+    ],
+    sections: [
+      { heading: '1. Understand the two fare models', id: 'fare-models', body: [
+        'There are exactly two outstation fare structures: one-way drop and round-trip. One-way means the cab drops you and returns empty — you only pay for the outbound km plus toll. Round-trip means the same vehicle waits and returns with you — charged per km of total distance with a minimum 250 km/day and a driver bata of ₹400–500 per night halt. For a single-direction trip (e.g. flying back), always pick one-way; it saves 40–50%.',
+      ] },
+      { heading: '2. Know the per-km rates by vehicle', id: 'per-km-rates', body: [
+        'Sedan (Swift Dzire, Etios, Honda Amaze): ₹13/km outstation. SUV (Innova Crysta, Ertiga, Kia Carens): ₹18/km. Maxi-Cab / Tempo Traveller 12-seater: ₹22/km. These rates are inclusive of fuel, driver salary and basic maintenance — they DO NOT include tolls (paid at actuals) or, on round trips, driver bata.',
+      ] },
+      { heading: '3. The 250 km/day minimum rule', id: 'minimum-km', body: [
+        'On round trips, even if you only drive 180 km in a day, you are billed for 250 km. This catches a lot of people off-guard for short Vellore or Kanchipuram trips. For sub-200 km round trips, ask for a special "local outstation package" — it\'s often cheaper than the standard formula.',
+      ] },
+      { heading: '4. Driver bata explained', id: 'driver-bata', body: [
+        'Driver bata (also "batta") is an overnight halt allowance paid to the chauffeur — ₹400 for a regular halt, ₹500 if the destination is a hill station or beyond 600 km. It covers the driver\'s dinner and accommodation. It applies per night, not per day. A 2-night Ooty trip = ₹1,000 bata. Most quotations show this as a separate line item.',
+      ] },
+      { heading: '5. Tolls and parking', id: 'tolls', body: [
+        'NH-corridor trips (Bangalore, Coimbatore, Trichy, Pondicherry) cross 2–6 toll plazas. Tolls are passed through at actual cost — you can pay the driver or use FASTag. For round trips, both legs are charged. Sample tolls: Chennai-Pondicherry ₹250, Chennai-Bangalore ₹820, Chennai-Coimbatore ₹650.',
+      ] },
+      { heading: '6. Choose the right vehicle', id: 'vehicle-choice', body: [
+        'Sedan fits 4 passengers + 2 medium bags. SUV (Innova) fits 6 + 4 bags comfortably. Tempo Traveller fits 12 + 12 bags for group/family trips. For ghat roads (hill stations), SUVs handle better. For long highway runs (Bangalore, Hyderabad), sedans are most fuel-efficient.',
+      ] },
+      { heading: '7. Best departure times', id: 'departure-times', body: [
+        'For Tirupati: depart between 11 PM and 1 AM to reach for early morning darshan. For Pondicherry/Mahabalipuram: 6–7 AM avoids Chennai weekend traffic. For Bangalore: leave by 5 AM to avoid Hosur tolls and reach Bangalore before its morning peak. For hill stations: pre-dawn departure means cool ghat climbing before mist sets in.',
+      ] },
+      { heading: '8. Book a cab with GPS tracking', id: 'gps-tracking', body: [
+        'Every City Cabs vehicle has live GPS — family members can track your trip in real time via WhatsApp link. Insist on this; it adds safety for solo women travellers, elderly pilgrims and corporate executives.',
+      ] },
+      { heading: '9. Verify driver credentials', id: 'driver-verify', body: [
+        'Reputable operators run police verification + commercial licence checks + medical fitness on every chauffeur. Ask for the driver\'s name and vehicle number once your booking is confirmed and cross-check on arrival.',
+      ] },
+      { heading: '10. Pack a smart outstation kit', id: 'pack-list', body: [
+        'Carry: govt ID (mandatory for hill-station check-posts), motion-sickness tablets, paper map / offline Google Maps download (signal drops on ghat roads), phone charger + power bank, a light jacket (any hill destination), reusable water bottles, and snacks.',
+      ] },
+      { heading: '11. Confirm cancellation policy', id: 'cancellation', body: [
+        'City Cabs allows free cancellation up to 4 hours before scheduled pickup; within 4 hours, a ₹200 driver-positioning fee applies. No-shows are charged 25% of the trip estimate. Always cancel via WhatsApp or call — email gets missed.',
+      ] },
+      { heading: '12. Use one-way drop strategically', id: 'one-way-strategy', body: [
+        'If you\'re flying back from Bangalore, Hyderabad or Madurai, book a Chennai-to-airport one-way drop instead of a round trip. Pay only for the outbound 350 km instead of 700 km — savings of ₹4,000+. Same logic applies to Tirupati if you\'re returning by train.',
+      ] },
+    ],
+    faqs: [
+      { question: 'What is included in an outstation cab fare?', answer: 'Fuel, driver salary, vehicle maintenance, and basic insurance. NOT included: tolls (paid at actuals), inter-state permits where applicable (₹400–700), driver bata for overnight halts, and parking charges at destination.' },
+      { question: 'What is the difference between one-way and round-trip cab?', answer: 'One-way = cab drops you and returns empty; you pay only outbound km. Round-trip = same cab waits and returns with you; charged total km + driver bata. One-way is 40–50% cheaper for single-direction travel.' },
+      { question: 'Is driver bata mandatory?', answer: 'Yes — for any trip with an overnight halt, ₹400 per night is paid to the driver for food and accommodation. It is industry-standard across South India.' },
+      { question: 'Can I extend my trip mid-journey?', answer: 'Yes. Call our 24/7 helpline; we recalculate fare on the spot and SMS the revised quote. Extensions are charged at the same per-km rate.' },
+      { question: 'What if my flight is delayed for an airport drop?', answer: 'Driver waits up to 60 minutes free. Beyond that, ₹150/hour waiting charge applies. Notify us via WhatsApp the moment you know about the delay.' },
+      { question: 'Are inter-state permits handled by the cab company?', answer: 'Yes. For Andhra Pradesh, Karnataka and Pondicherry runs, City Cabs procures and pre-pays the permit (₹400–700 included in your quote).' },
+      { question: 'How early should I book an outstation cab?', answer: '24 hours ahead for standard trips; 3–5 days ahead for long weekends, Tirupati Brahmotsavam dates, or 12-seat Tempo Travellers.' },
+    ],
+    relatedRoutes: [
+      { label: 'Outstation Taxi Chennai', href: '/outstation-taxi-chennai' },
+      { label: 'One Way Cab Chennai', href: '/one-way-cab-chennai' },
+      { label: 'Round Trip Taxi Chennai', href: '/round-trip-taxi-chennai' },
+    ],
+    relatedReads: [
+      { label: 'Top 10 Tourist Destinations Near Chennai', href: '/blog/top-10-tourist-destinations-near-chennai' },
+      { label: 'Chennai to Tirupati One-Day Trip Guide 2026', href: '/blog/chennai-to-tirupati-one-day-trip-guide-2026' },
+    ],
+  },
+
+  {
+    slug: 'chennai-airport-transfer-guide',
+    title: 'Chennai Airport Transfer Guide: Cabs, Fares & Tips (2026)',
+    h1: 'Chennai Airport Transfer Guide',
+    description: 'Complete Chennai Airport (MAA) cab guide — fares from every locality, pickup zones, terminal map, flight tracking, 24/7 booking, and tips for early/late flights.',
+    excerpt: 'A complete cab guide for Chennai Airport (MAA) — fares from every major locality, pickup zone instructions, terminal layout, and tips for early-morning and red-eye flights.',
+    author: AUTHOR,
+    datePublished: '2026-01-05',
+    dateModified: TODAY,
+    category: 'Airport',
+    readMinutes: 7,
+    image: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1200&auto=format&fit=crop',
+    imageAlt: 'Aircraft at Chennai International Airport at sunrise',
+    keywords: ['chennai airport taxi', 'chennai airport transfer', 'maa airport cab', 'chennai airport cab fare', 'chennai airport pickup'],
+    intro:
+      'Chennai International Airport (IATA: MAA) handles 22 million+ passengers a year across Terminals 1, 2, 3 and 4. With airport-located fixed-fare counters often charging 30–50% more than online cab booking, knowing the right way to arrange your airport transfer can save ₹400–₹800 per trip. This guide covers fares from every major Chennai locality, terminal-specific pickup instructions, flight-tracking, and how to handle pre-dawn or red-eye departures.',
+    tldr: [
+      'MAA has 4 terminals; T2 (international) and T1/T4 (domestic) are the busiest',
+      'Fixed cab fares from Chennai: Anna Nagar ₹650, T. Nagar ₹600, OMR ₹900, ECR ₹950',
+      'Pre-booked cabs use the designated pickup-zone outside Arrivals — driver meets you',
+      'Always book GPS-tracked + flight-monitored cabs for late-night arrivals',
+      '60 minutes of free waiting included on every pickup',
+    ],
+    sections: [
+      { heading: 'Chennai Airport terminal map', id: 'terminals', body: [
+        'Terminal 1 (T1) handles most domestic departures (IndiGo, SpiceJet, Air India Express). Terminal 4 (T4) handles a few domestic arrivals. Terminal 2 (T2) handles all international flights. Terminal 3 (T3) is currently used for some domestic operations. T1 and T2 are connected by a 350-metre covered walkway; T4 is a 5-minute shuttle ride away.',
+      ] },
+      { heading: 'Fixed cab fares from popular Chennai localities', id: 'fares', list: [
+        'Anna Nagar → MAA: Sedan ₹650, SUV ₹900',
+        'T. Nagar → MAA: Sedan ₹600, SUV ₹850',
+        'Adyar → MAA: Sedan ₹550, SUV ₹800',
+        'Velachery → MAA: Sedan ₹500, SUV ₹750',
+        'OMR (Sholinganallur) → MAA: Sedan ₹900, SUV ₹1,300',
+        'ECR (Akkarai) → MAA: Sedan ₹950, SUV ₹1,400',
+        'Tambaram → MAA: Sedan ₹450, SUV ₹700',
+        'Porur → MAA: Sedan ₹650, SUV ₹950',
+        'Nungambakkam → MAA: Sedan ₹650, SUV ₹950',
+        'Egmore → MAA: Sedan ₹700, SUV ₹1,000',
+      ], body: [
+        'All fares are fixed (no surge) and include fuel, toll, parking and 60 minutes free waiting. Add ₹150 for 11 PM–5 AM pickups.',
+      ] },
+      { heading: 'Where to find your pre-booked cab', id: 'pickup-zone', body: [
+        'For pre-booked cabs (City Cabs and other authorised operators), exit Arrivals and walk to the Pre-paid Taxi Pickup Zone — directly opposite the Arrivals exit, beyond the kiss-and-fly lane. Your driver receives a notification when your flight lands; you\'ll get an SMS with the driver name, vehicle number and parking bay. Look for the City Cabs nameplate.',
+        'Avoid touts inside the terminal building. Anyone offering "cheap taxi" inside the airport is unauthorised.',
+      ] },
+      { heading: 'Booking for international arrivals (T2)', id: 'international', body: [
+        'For T2 arrivals, allow 45 minutes after landing for immigration and baggage. City Cabs monitors your flight number in real time — the driver arrives at the pickup zone exactly when you need them, not before (avoiding airport parking fees that get passed back to you) and not after (no waiting in the heat with luggage).',
+      ] },
+      { heading: 'Early-morning airport drops (before 5 AM)', id: 'early-morning', body: [
+        'For pre-dawn flights, book the night before to guarantee a vehicle. Driver arrives 90 minutes before flight departure for domestic, 3 hours for international. Pickup window is 4–5 AM most commonly; ₹150 night-charge applies. Helpful tip: keep your boarding pass + ID on top of your bag — security checks start at the airport entry barricade.',
+      ] },
+      { heading: 'Red-eye and delayed flights', id: 'red-eye', body: [
+        'Flight delayed by 2 hours? No problem — our system tracks ETA in real time and re-positions the driver automatically. Cancellations within 4 hours of the original pickup are honoured at no charge if the airline cancels the flight (proof: SMS or boarding-pass scan).',
+      ] },
+      { heading: 'Group travel & extra luggage', id: 'group-luggage', body: [
+        'Travelling as a family of 6 with luggage? Pre-book an Innova Crysta (6 seats + 4 large bags). Group of 12 (a wedding party returning from a destination event)? Book a Tempo Traveller — 12 seats, 12 large bags, AC, music system. Tempo TT to/from airport: ₹2,500 (city) to ₹3,500 (OMR/ECR).',
+      ] },
+    ],
+    faqs: [
+      { question: 'How much does a cab from Chennai Airport to T. Nagar cost?', answer: 'Sedan ₹600, SUV ₹850, including toll, parking and 60 minutes free waiting. Add ₹150 night charge for 11 PM–5 AM pickups.' },
+      { question: 'Where do I find my pre-booked cab at Chennai Airport?', answer: 'Exit Arrivals (T1, T2 or T4) and walk to the designated Pickup Zone opposite the Arrivals exit, beyond the kiss-and-fly lane. Your driver will be there with a City Cabs nameplate. You\'ll receive driver name + vehicle number via SMS.' },
+      { question: 'Does the cab track my flight?', answer: 'Yes. City Cabs monitors your flight number in real time, so the driver is positioned exactly when you land — even if your flight is delayed or early.' },
+      { question: 'What if my flight lands at 2 AM?', answer: 'No problem — we operate 24/7. A ₹150 night charge applies for 11 PM–5 AM pickups. Driver is positioned 15 minutes before landing.' },
+      { question: 'Can I cancel my airport cab booking?', answer: 'Free cancellation up to 4 hours before pickup. Within 4 hours, ₹200 driver-positioning fee. Airline-cancelled flights are honoured at no charge.' },
+      { question: 'How many bags can a sedan fit?', answer: 'A standard sedan (Swift Dzire, Etios) fits 2 large suitcases (28") + 1 medium + 4 cabin bags. For more luggage, book SUV (Innova) or Tempo Traveller.' },
+      { question: 'Is there a fixed airport-to-OMR cab fare?', answer: 'Yes. Sedan ₹900 (Sholinganallur area), ₹1,000 (Navalur/Padur), SUV ₹1,300–₹1,500. All inclusive of toll and parking.' },
+    ],
+    relatedRoutes: [
+      { label: 'Airport Transfers Chennai', href: '/airport-transfers' },
+      { label: 'Night Taxi Chennai', href: '/night-taxi-chennai' },
+      { label: 'Tempo Traveller Chennai', href: '/tempo-traveller-chennai' },
+    ],
+    relatedReads: [
+      { label: 'Chennai Airport to OMR Cab Fare Guide', href: '/blog/chennai-airport-to-omr-cab-fare-guide' },
+      { label: 'Essential Tips for Outstation Travel from Chennai', href: '/blog/essential-tips-outstation-travel-from-chennai' },
+    ],
+  },
+
+  {
+    slug: 'chennai-to-tirupati-one-day-trip-guide-2026',
+    title: 'Chennai to Tirupati One-Day Trip Guide (2026)',
+    h1: 'Chennai to Tirupati One-Day Trip Guide (2026)',
+    description: 'Complete one-day Chennai to Tirupati trip plan — best departure time, darshan ticket booking, cab fares, route options via NH16 vs Tiruttani, FAQs.',
+    excerpt: 'Plan a complete same-day Chennai to Tirupati pilgrimage — when to start, which darshan ticket to book, route options, fares, and what to carry.',
+    author: AUTHOR,
+    datePublished: '2026-02-12',
+    dateModified: TODAY,
+    category: 'Pilgrimage',
+    readMinutes: 8,
+    image: 'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=1200&auto=format&fit=crop',
+    imageAlt: 'Tirumala temple gopuram — Chennai to Tirupati pilgrimage',
+    keywords: ['chennai to tirupati one day trip', 'chennai to tirupati cab', 'tirupati darshan booking', 'chennai tirupati taxi package', 'tirumala darshan tips'],
+    intro:
+      'A same-day Chennai-to-Tirupati pilgrimage is the most-booked outstation cab package in South India — over 18,000 City Cabs trips a year. With the right planning (correct darshan slot, smart departure time, ghat-experienced driver), you can leave Chennai at midnight, complete Lord Venkateswara darshan by 9 AM, visit Padmavathi Temple and Govindaraja Swamy Temple in town, and be back home by 8 PM. This guide walks through every step.',
+    tldr: [
+      'Total distance: 140 km Chennai to Tirupati town + 22 km uphill to Tirumala',
+      'Best departure window: 11 PM to 1 AM (Chennai pickup)',
+      'Book ₹300 Special Entry Darshan online 60 days in advance',
+      'Sedan one-day package ₹4,500; SUV ₹6,500 — toll, bata, AP permit included',
+      'Combine with Padmavathi Temple, Govindaraja Swamy & Kanipakam (optional 2nd day)',
+    ],
+    sections: [
+      { heading: 'Step 1 — Book darshan tickets online (60 days ahead)', id: 'darshan-booking', body: [
+        'Visit tirupatibalaji.ap.gov.in. Create a TTD login. Book ₹300 Special Entry Darshan (SED) tickets for your chosen date — released 60 days in advance at 11 AM. SED tickets get you through Tirumala darshan in 2–4 hours vs 8–12 hours for free Sarva Darshan. Each ticket needs the pilgrim\'s name + Aadhaar/passport number. Carry the printed ticket and ID on the day.',
+      ] },
+      { heading: 'Step 2 — Choose your route (NH16 vs Tiruttani-Tirupati)', id: 'route-choice', body: [
+        'Main route: Chennai → NH16 → Naidupet → Renigunta → Tirupati (140 km, 2h 45m). This is the standard cab route — wide divided highway, all-night truck traffic, fuel stations every 30 km. Alternate route: Chennai → Tiruttani → Puttur → Tirupati (160 km, 3h 30m). Slightly longer and slower but lets you stop at Tiruttani Murugan Temple en route — adds 45 minutes for a quick darshan there.',
+      ] },
+      { heading: 'Step 3 — Pick the right departure time', id: 'departure', body: [
+        'For 5 AM Tirumala darshan: depart Chennai 11 PM. Reach Tirupati 2 AM, ghat road climb takes 45 min, reach Tirumala 3 AM, queue starts at 3:30 AM for 5 AM slot. For 9 AM darshan: depart Chennai 2 AM, reach Tirumala 5:30 AM. Avoid daytime ghat-road travel — it gets crowded with private buses and slows the climb to 90+ minutes.',
+      ] },
+      { heading: 'Step 4 — Cab package & fares', id: 'cab-package', body: [
+        'A standard Chennai-Tirupati one-day cab package is structured as: midnight pickup → Tirupati → Tirumala → darshan wait (cab parked) → Tirupati town temples → return Chennai. Inclusions: fuel, toll, driver bata for the 18–20 hour day, AP inter-state permit. Sedan ₹4,500. SUV ₹6,500. Tempo Traveller (12 seats) ₹11,500.',
+      ] },
+      { heading: 'Step 5 — Tirumala ghat road essentials', id: 'ghat-road', body: [
+        'The Alipiri-Tirumala ghat road has 24 hairpin bends and climbs 700 m. Drivers without ghat-road experience can struggle with brake fade and motion-sickness for passengers. City Cabs auto-assigns ghat-experienced chauffeurs for Tirumala bookings. Pro-tip: motion-sick passengers should chew ginger candy and sit in the middle row.',
+      ] },
+      { heading: 'Step 6 — What to carry on the day', id: 'carry-list', list: [
+        'Printed SED darshan ticket(s)',
+        'Aadhaar or passport (mandatory ID for ticket holders)',
+        'Cash ₹500–1,000 (for laddu prasadam, hundi offering, parking)',
+        'Traditional attire (men: dhoti/pant + shirt; women: saree/salwar — Western wear is restricted)',
+        'Light shawl (Tirumala is 700 m, cool at dawn)',
+        'Phone charger + power bank (phones banned inside the inner sanctum, lockers available)',
+      ] },
+      { heading: 'Step 7 — In-town temples after Tirumala darshan', id: 'town-temples', body: [
+        'After Tirumala, your cab brings you back down. Visit Padmavathi Temple in Tiruchanur (5 km from Tirupati town — Goddess Padmavathi is Lord Venkateswara\'s consort, traditionally visited before or after Tirumala). Then Sri Govindaraja Swamy Temple in Tirupati town. Total in-town time: 90 minutes.',
+      ] },
+      { heading: 'Step 8 — Optional: Kanipakam on the return leg', id: 'kanipakam', body: [
+        'Kanipakam (10 km off NH716, 65 km from Tirupati) houses Sri Varasiddhi Vinayaka Temple — famous for the self-manifested swayambhu Ganesha. Adds 90 minutes to your return trip. Many cab packages allow this stop on request at no extra cost (the route is broadly the same direction).',
+      ] },
+    ],
+    faqs: [
+      { question: 'Can I complete Tirupati darshan in one day from Chennai?', answer: 'Yes — with a midnight Chennai pickup and pre-booked ₹300 SED darshan ticket, you finish by 9 AM and return to Chennai by 8 PM. The total round trip is 18–20 hours.' },
+      { question: 'How much does a Chennai to Tirupati one-day cab cost?', answer: 'Sedan ₹4,500, SUV ₹6,500, Tempo Traveller (12 seats) ₹11,500. Includes fuel, toll, driver bata, AP inter-state permit and ghat-road experienced driver.' },
+      { question: 'How do I book Tirupati darshan tickets?', answer: 'Visit tirupatibalaji.ap.gov.in, create a TTD account, and book ₹300 Special Entry Darshan tickets 60 days in advance. SED gets you through darshan in 2–4 hours vs 8–12 hours for free Sarva Darshan.' },
+      { question: 'What is the best time to start from Chennai?', answer: '11 PM–1 AM departure works best for 5–9 AM darshan slots. This avoids daytime ghat-road congestion and lets you return to Chennai by evening.' },
+      { question: 'Is there a dress code at Tirumala?', answer: 'Yes — traditional Indian attire is required for SED ticket holders. Men: dhoti and shirt OR pant and shirt. Women: saree or salwar kameez. Shorts, sleeveless tops and Western dress are not permitted inside the sanctum.' },
+      { question: 'Are phones allowed inside the temple?', answer: 'No. Phones, cameras and electronic items are banned in the inner sanctum. Free lockers are available at the Vaikuntam Queue Complex.' },
+      { question: 'Is driver bata extra?', answer: 'No. Our one-day Tirupati package is all-inclusive — fuel, tolls, AP permit (₹400), driver bata (₹500), and ghat-road handling fee are all bundled into the quoted price.' },
+    ],
+    relatedRoutes: [
+      { label: 'Chennai to Tirupati Taxi', href: '/chennai-to-tirupati-taxi' },
+      { label: 'Outstation Taxi Chennai', href: '/outstation-taxi-chennai' },
+    ],
+    relatedReads: [
+      { label: 'Top 10 Tourist Destinations Near Chennai', href: '/blog/top-10-tourist-destinations-near-chennai' },
+      { label: 'Essential Tips for Outstation Travel from Chennai', href: '/blog/essential-tips-outstation-travel-from-chennai' },
+    ],
+  },
+
+  {
+    slug: 'best-time-to-visit-pondicherry-from-chennai',
+    title: 'Best Time to Visit Pondicherry from Chennai (Month-by-Month)',
+    h1: 'Best Time to Visit Pondicherry from Chennai',
+    description: 'Month-by-month Pondicherry weather, events and cab-fare guide for Chennai travellers — when to visit White Town, Auroville, Promenade beach for the best experience.',
+    excerpt: 'A month-by-month breakdown of Pondicherry weather, events, hotel pricing, and Chennai cab fares — pick the perfect weekend to visit the French Riviera of the East.',
+    author: AUTHOR,
+    datePublished: '2026-02-20',
+    dateModified: TODAY,
+    category: 'Destinations',
+    readMinutes: 7,
+    image: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=1200&auto=format&fit=crop',
+    imageAlt: 'Pondicherry White Town French colonial architecture',
+    keywords: ['best time visit pondicherry', 'pondicherry weather chennai', 'chennai to pondicherry trip', 'pondicherry weekend trip', 'pondicherry monsoon'],
+    intro:
+      'Pondicherry is the highest-rated weekend destination from Chennai, but the experience varies dramatically by season. A sun-soaked Promenade walk in January is heaven; the same walk in May at 39°C is punishing. This month-by-month guide combines weather data, festival calendars, hotel pricing, and Chennai-to-Pondicherry cab demand to help you pick the perfect weekend.',
+    tldr: [
+      'Best months: October–March (cool, dry, festive)',
+      'Avoid: April–June (heat) and October–November mid-week (NE monsoon storms)',
+      'Cheapest hotels: July–September (off-season)',
+      'Cab fare from Chennai (165 km, 3h): ₹2,500 one-way sedan year-round',
+      'Peak event: Pondicherry Heritage Festival (February)',
+    ],
+    sections: [
+      { heading: 'October to December — the perfect season', id: 'oct-dec', body: [
+        'Temperatures: 22–30°C. North-east monsoon rains tail off by mid-November, leaving green landscapes, full Auroville lakes, and clear evening skies for Promenade walks. Diwali week and Christmas–New Year are extremely busy — book hotels 6–8 weeks in advance. Cab demand is highest; book your Chennai-Pondy taxi at least 5 days ahead for Friday/Saturday departures.',
+      ] },
+      { heading: 'January to March — peak tourism', id: 'jan-mar', body: [
+        'Temperatures: 22–32°C. The most comfortable months for beach-walking, cycling around White Town, and Auroville visits. February brings the Pondicherry Heritage Festival (10 days of cultural events, food tours, architectural walks). March International Yoga Festival draws global crowds. Hotel rates peak — boutique stays from ₹6,000/night.',
+      ] },
+      { heading: 'April to June — hot but quiet', id: 'apr-jun', body: [
+        'Temperatures: 28–38°C. Daytime is hot and humid; coastal breeze gives some relief in the evenings. Hotel rates drop 20–30%. Pick this window only if you\'re heat-tolerant, want fewer crowds, or are visiting specifically for Auroville workshops. Cab demand drops; you can often book same-day.',
+      ] },
+      { heading: 'July to September — monsoon shoulder season', id: 'jul-sep', body: [
+        'Temperatures: 26–33°C. South-west monsoon is mild on the Coromandel coast (Pondicherry gets less rain than Kerala). Cheapest hotels of the year. Beach swimming is restricted (red flag often up). Auroville and Sri Aurobindo Ashram are quieter, contemplative. A surprisingly good budget choice.',
+      ] },
+      { heading: 'October-November — north-east monsoon caution', id: 'ne-monsoon', body: [
+        'Mid-October to late November can bring sudden heavy rain and cyclonic depressions off the Bay of Bengal. If your dates fall here, monitor the IMD forecast 48 hours before departure. Cab travel via ECR is safe, but Promenade access may be closed during high tides. Hotel rates are mid-range.',
+      ] },
+      { heading: 'What to do month-by-month', id: 'month-activities', list: [
+        'October: Pondicherry French Festival; Auroville Matrimandir visits',
+        'November: post-monsoon greenery; Manakula Vinayagar temple festival',
+        'December: New Year on the Promenade (book 6 weeks ahead)',
+        'January: Pongal celebrations; cycling tours of White Town',
+        'February: Pondicherry Heritage Festival (best month overall)',
+        'March: International Yoga Festival at Sri Aurobindo Ashram',
+        'April: Tamil New Year; quieter beaches',
+        'May: hottest month — indoors at Sri Aurobindo Ashram + early-morning beach',
+        'June: pre-monsoon — cheap stays',
+        'July–September: monsoon shoulder; budget travel; quiet Auroville',
+      ] },
+    ],
+    faqs: [
+      { question: 'When is the best month to visit Pondicherry from Chennai?', answer: 'December through February. Temperatures are 22–30°C, the north-east monsoon has cleared, the Promenade is at its best, and the Pondicherry Heritage Festival runs in February.' },
+      { question: 'Is Pondicherry good in monsoon?', answer: 'July–September (south-west monsoon) is surprisingly pleasant in Pondicherry — much less rain than the Western Ghats. October–November (north-east monsoon) can bring cyclones; check IMD forecast 48 hours before travel.' },
+      { question: 'How long is the Chennai to Pondicherry drive?', answer: '165 km via ECR (East Coast Road) — 3 hours in normal traffic. Departure between 6–7 AM avoids Chennai weekend congestion.' },
+      { question: 'What is the cab fare from Chennai to Pondicherry?', answer: 'One-way sedan ₹2,500–₹2,800. Round-trip with overnight halt ₹6,500–₹7,500 including driver bata. SUV ~40% more.' },
+      { question: 'Do I need to book Pondicherry hotels in advance?', answer: 'For December–February weekends, book 4–6 weeks ahead. Long weekends (Diwali, Christmas, New Year, Pongal) need 8–10 weeks notice. Off-season (April–September) you can usually book a week ahead.' },
+      { question: 'Is the Pondicherry beach swimmable?', answer: 'Promenade beach has no swimming due to rocky shoreline. Paradise Beach (accessed by boat from Chunnambar) and Serenity Beach (8 km north) are swimmable in calm conditions. Always check the lifeguard flag.' },
+      { question: 'Can I do Pondicherry as a one-day trip from Chennai?', answer: 'Possible but rushed — leave Chennai 5 AM, spend 8 hours in Pondy, return by 9 PM. For a relaxed experience, plan 2 days/1 night minimum.' },
+    ],
+    relatedRoutes: [
+      { label: 'Chennai to Pondicherry Taxi', href: '/chennai-to-pondicherry-taxi' },
+      { label: 'Outstation Taxi Chennai', href: '/outstation-taxi-chennai' },
+      { label: 'Round Trip Taxi Chennai', href: '/round-trip-taxi-chennai' },
+    ],
+    relatedReads: [
+      { label: 'Top 10 Tourist Destinations Near Chennai', href: '/blog/top-10-tourist-destinations-near-chennai' },
+      { label: 'Essential Tips for Outstation Travel from Chennai', href: '/blog/essential-tips-outstation-travel-from-chennai' },
+    ],
+  },
+
+  {
+    slug: 'chennai-airport-to-omr-cab-fare-guide',
+    title: 'Chennai Airport to OMR Cab Fare Guide (2026)',
+    h1: 'Chennai Airport to OMR Cab Fare Guide',
+    description: 'Fixed cab fares from Chennai Airport (MAA) to every major OMR stop — Tidel Park, Sholinganallur, Navalur, Padur, SIPCOT. Sedan & SUV rates, distance, drive time.',
+    excerpt: 'A definitive fare guide for the MAA Airport-to-OMR cab route — fixed rates for Tidel Park, Sholinganallur, Navalur, Padur and SIPCOT, plus tips for tech-park drops.',
+    author: AUTHOR,
+    datePublished: '2026-03-01',
+    dateModified: TODAY,
+    category: 'Airport',
+    readMinutes: 6,
+    image: 'https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=1200&auto=format&fit=crop',
+    imageAlt: 'OMR IT corridor Chennai with tech parks',
+    keywords: ['chennai airport to omr cab', 'maa to sholinganallur taxi', 'airport to tidel park cab fare', 'chennai airport to siruseri', 'omr cab booking'],
+    intro:
+      'OMR (Old Mahabalipuram Road, officially Rajiv Gandhi Salai) is Chennai\'s 45 km IT corridor — home to Tidel Park, ELCOT SEZ, SIPCOT IT Park, and dozens of tech-firm campuses. Tens of thousands of professionals and out-of-town visitors travel between Chennai Airport and OMR every day. This guide gives you the exact fixed cab fare from MAA Airport to every major OMR stop, plus tips for late-night arrivals and corporate visitor pickups.',
+    tldr: [
+      'Airport to Tidel Park: 18 km, 35 min — Sedan ₹600, SUV ₹900',
+      'Airport to Sholinganallur: 24 km, 45 min — Sedan ₹900, SUV ₹1,300',
+      'Airport to Navalur/Siruseri: 32 km, 55 min — Sedan ₹1,000, SUV ₹1,500',
+      'Airport to Padur/Kelambakkam: 40 km, 1h 15m — Sedan ₹1,200, SUV ₹1,800',
+      'All fares include toll, parking, 60 min free waiting; ₹150 night charge 11 PM–5 AM',
+    ],
+    sections: [
+      { heading: 'Fixed cab fares: MAA Airport → OMR stops', id: 'fares-table', list: [
+        'Tidel Park (Taramani): Sedan ₹600 / SUV ₹900 — 18 km, 35 min',
+        'Perungudi: Sedan ₹650 / SUV ₹950 — 20 km, 40 min',
+        'Thoraipakkam: Sedan ₹700 / SUV ₹1,000 — 21 km, 42 min',
+        'Sholinganallur: Sedan ₹900 / SUV ₹1,300 — 24 km, 45 min',
+        'Karapakkam: Sedan ₹950 / SUV ₹1,400 — 26 km, 50 min',
+        'Navalur: Sedan ₹1,000 / SUV ₹1,500 — 32 km, 55 min',
+        'Siruseri (SIPCOT): Sedan ₹1,000 / SUV ₹1,500 — 33 km, 1 hour',
+        'Padur: Sedan ₹1,150 / SUV ₹1,700 — 38 km, 1h 10m',
+        'Kelambakkam: Sedan ₹1,200 / SUV ₹1,800 — 40 km, 1h 15m',
+        'Mahabalipuram (end of OMR): Sedan ₹1,500 / SUV ₹2,200 — 50 km, 1h 30m',
+      ] },
+      { heading: 'Route — GST → OMR via Perungalathur OR ECR-MRC link', id: 'route', body: [
+        'Two route options. (1) Airport → GST Road → Velachery → OMR Toll → destination (standard, used 90% of the time). (2) Airport → ECR → ECR-OMR link road (Akkarai or Kovalam) → destination (longer but avoids OMR Toll bottleneck in peak hours). Drivers choose the faster option based on live traffic; you can request either.',
+      ] },
+      { heading: 'Tech-park drop tips', id: 'tech-park-tips', body: [
+        'Major tech parks have multiple gates — DLF, Tidel, RMZ Millennia, SIPCOT each span 1–3 km. Share the exact gate number with the driver in advance: "RMZ Millennia Gate 3" not just "RMZ". This saves 10–15 minutes of confusion and the security walk-around. Visitor parking is restricted in most parks; cabs drop at the gate.',
+      ] },
+      { heading: 'Late-night arrivals (red-eye flights)', id: 'late-night', body: [
+        'Red-eye business travellers arriving at MAA between 1–4 AM into Sholinganallur or Navalur hotels (Hyatt, Hilton, Radisson Blu Sriperumbudur) commonly book GPS-tracked sedans. ₹150 night charge applies. The 24 km Sholinganallur run takes only 30 minutes at this hour — vs 60+ minutes in 9 AM peak traffic.',
+      ] },
+      { heading: 'Corporate visitor pickups', id: 'corporate-pickup', body: [
+        'Hosting a visitor flying into MAA for an OMR office meeting? Pre-book a corporate sedan with name-board: City Cabs provides a printed greeting card with the visitor\'s name at Arrivals, monitors the flight, and SMSs the host once the visitor is in the cab. Add ₹100 for name-board service. Most multinationals on OMR use this for first-time international visitors.',
+      ] },
+      { heading: 'Cancellation & re-routing', id: 'cancellation', body: [
+        'Free cancellation up to 4 hours before pickup. Re-routing (e.g. "stop at Velachery for 15 minutes en route") adds ₹100 stop fee + per-km charge if it adds distance. Tell us about extra stops at booking time — last-minute changes are harder to accommodate.',
+      ] },
+    ],
+    faqs: [
+      { question: 'How much is a cab from Chennai Airport to Sholinganallur?', answer: 'Sedan ₹900, SUV ₹1,300 — fixed fare including toll, parking and 60 minutes free waiting. Drive distance 24 km, time 45 minutes off-peak.' },
+      { question: 'What is the cab fare from Chennai Airport to Siruseri SIPCOT?', answer: 'Sedan ₹1,000, SUV ₹1,500. Distance 33 km, drive time 1 hour. Add ₹150 night charge for 11 PM–5 AM pickups.' },
+      { question: 'How long does it take from Chennai Airport to OMR Tidel Park?', answer: '35 minutes in off-peak hours (18 km via GST and Velachery). 50–60 minutes during 9 AM and 6 PM peaks.' },
+      { question: 'Can I share an airport-to-OMR cab with colleagues?', answer: 'Yes — book a sedan (4 passengers) or SUV (6 passengers). The fare is the same whether 1 or 6 passengers travel, so sharing is cost-effective.' },
+      { question: 'Is OMR toll included in the cab fare?', answer: 'Yes. The fixed cab fares above are inclusive of OMR toll (₹40–60 each way) and any GST-road toll.' },
+      { question: 'Does the cab take ECR instead of OMR if traffic is bad?', answer: 'Yes. Drivers choose the fastest route based on live traffic. The ECR-OMR link road via Akkarai is often faster during evening peak hours.' },
+      { question: 'How do I arrange a visitor pickup with name board?', answer: 'Book through our corporate desk (+91 84282 97982) or website Corporate Cab page. Provide the visitor\'s flight number, arrival time and name. We position a chauffeur at MAA Arrivals with a printed name card. ₹100 extra for this service.' },
+    ],
+    relatedRoutes: [
+      { label: 'Airport Transfers Chennai', href: '/airport-transfers' },
+      { label: 'Corporate Cab Chennai', href: '/corporate-cab-chennai' },
+      { label: 'Night Taxi Chennai', href: '/night-taxi-chennai' },
+    ],
+    relatedReads: [
+      { label: 'Chennai Airport Transfer Guide', href: '/blog/chennai-airport-transfer-guide' },
+      { label: 'Essential Tips for Outstation Travel from Chennai', href: '/blog/essential-tips-outstation-travel-from-chennai' },
+    ],
+  },
+];
+
+export const getBlogPost = (slug: string): BlogPost | undefined =>
+  blogPosts.find((p) => p.slug === slug);
