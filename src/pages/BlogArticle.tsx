@@ -225,7 +225,7 @@ const BlogArticle = () => {
               {post.sections.map((s) => (
                 <section key={s.id} id={s.id} className="mb-6 scroll-mt-24">
                   <h2 className="text-2xl font-bold text-foreground mb-3">{s.heading}</h2>
-                  {s.body.map((p, i) => (
+                  {(s.body ?? []).map((p, i) => (
                     <p key={i} className="text-foreground/90 leading-relaxed mb-3">{p}</p>
                   ))}
                   {s.list && (
