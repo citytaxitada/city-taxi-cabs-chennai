@@ -15,7 +15,7 @@ const buildSchemaGraph = (post: BlogPost) => {
   const url = `${SITE}/blog/${post.slug}`;
   const wordCount =
     post.intro.split(/\s+/).length +
-    post.sections.reduce((acc, s) => acc + s.body.join(" ").split(/\s+/).length + (s.list?.length ?? 0) * 8, 0) +
+    post.sections.reduce((acc, s) => acc + (s.body ?? []).join(" ").split(/\s+/).length + (s.list?.length ?? 0) * 8, 0) +
     post.faqs.reduce((acc, f) => acc + f.question.split(/\s+/).length + f.answer.split(/\s+/).length, 0);
 
   return {
