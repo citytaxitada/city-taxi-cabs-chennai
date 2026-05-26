@@ -391,18 +391,36 @@ export function prerenderPlugin() {
       const manifestJson = JSON.stringify(META_MANIFEST);
       const injectorScript = `<script>(function(){try{var M=${manifestJson};window.__ROUTE_META__=M;var p=location.pathname.replace(/\\/+$/,'')||'/';var m=M[p];if(!m)return;if(m.r){var u=location.origin+m.r+location.search+location.hash;if(location.pathname!==m.r){location.replace(u);return;}}function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}document.write('<title>'+esc(m.t)+'<\\/title>');document.write('<meta name="description" content="'+esc(m.d)+'" data-prerender="1">');document.write('<link rel="canonical" href="'+esc(m.c)+'" data-prerender="1">');document.write('<meta property="og:title" content="'+esc(m.t)+'" data-prerender="1">');document.write('<meta property="og:description" content="'+esc(m.d)+'" data-prerender="1">');document.write('<meta property="og:url" content="'+esc(m.c)+'" data-prerender="1">');document.write('<meta name="twitter:title" content="'+esc(m.t)+'" data-prerender="1">');document.write('<meta name="twitter:description" content="'+esc(m.d)+'" data-prerender="1">');document.title=m.t;}catch(e){}})();</script>`;
 
+      // Body-content injector — writes a visible <h1> + intro paragraph into
+      // the SPA shell BEFORE React mounts, then React replaces #root and the
+      // prerender block (which sits OUTSIDE #root, marked data-prerender) is
+      // cleaned up by src/main.tsx after hydration. This guarantees that the
+      // raw HTML Lovable serves for any URL (including SPA-fallback URLs)
+      // contains a unique, route-specific H1 and lede, eliminating the
+      // "Soft 404" / homepage-H1-on-every-route pattern.
+      const bodyInjectorScript = `<script>(function(){try{var M=window.__ROUTE_META__;if(!M)return;var p=location.pathname.replace(/\\/+$/,'')||'/';var m=M[p];if(!m||!m.h)return;function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}var d=document.createElement('div');d.id='prerender-content';d.setAttribute('data-prerender','1');d.style.cssText='position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden';d.innerHTML='<h1>'+esc(m.h)+'</h1><p>'+esc(m.i||m.d)+'</p>';var root=document.getElementById('root');if(root&&root.parentNode){root.parentNode.insertBefore(d,root);}else{document.body.appendChild(d);}}catch(e){}})();</script>`;
+
       let rootHtml = fs.readFileSync(templatePath, 'utf8');
       // Remove any prior injection (idempotent rebuilds).
       rootHtml = rootHtml.replace(/<!--PRERENDER_MANIFEST_START-->[\s\S]*?<!--PRERENDER_MANIFEST_END-->/g, '');
+      rootHtml = rootHtml.replace(/<!--PRERENDER_BODY_START-->[\s\S]*?<!--PRERENDER_BODY_END-->/g, '');
       // Strip the static <title>City Cabs Chennai</title> so the injector's
       // document.write becomes the FIRST <title> the HTML parser sees.
       rootHtml = rootHtml.replace(/<title>[^<]*<\/title>/i, '<!--PRERENDER_TITLE_SLOT-->');
       const marker = `<!--PRERENDER_MANIFEST_START-->${injectorScript}<!--PRERENDER_MANIFEST_END-->`;
       if (rootHtml.includes('<!--PRERENDER_TITLE_SLOT-->')) {
-        // Inject at the title slot (top of <head>, before any other meta).
         rootHtml = rootHtml.replace('<!--PRERENDER_TITLE_SLOT-->', marker);
       } else if (rootHtml.includes('</head>')) {
         rootHtml = rootHtml.replace('</head>', `${marker}\n</head>`);
+      }
+      // Body injector — placed inside body BEFORE the React module script so
+      // it runs before main.tsx hydration; the cleanup hook in main.tsx will
+      // remove the data-prerender block once Helmet/React have committed.
+      const bodyMarker = `<!--PRERENDER_BODY_START-->${bodyInjectorScript}<!--PRERENDER_BODY_END-->`;
+      if (rootHtml.includes('<script type="module"')) {
+        rootHtml = rootHtml.replace('<script type="module"', `${bodyMarker}\n<script type="module"`);
+      } else if (rootHtml.includes('</body>')) {
+        rootHtml = rootHtml.replace('</body>', `${bodyMarker}\n</body>`);
       }
       fs.writeFileSync(templatePath, rootHtml, 'utf8');
       console.log(`[prerender] injected route manifest with ${Object.keys(META_MANIFEST).length} entries into dist/index.html (${(manifestJson.length / 1024).toFixed(1)} KB)`);
