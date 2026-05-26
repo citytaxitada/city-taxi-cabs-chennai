@@ -15,7 +15,7 @@ const buildSchemaGraph = (post: BlogPost) => {
   const url = `${SITE}/blog/${post.slug}`;
   const wordCount =
     post.intro.split(/\s+/).length +
-    post.sections.reduce((acc, s) => acc + s.body.join(" ").split(/\s+/).length + (s.list?.length ?? 0) * 8, 0) +
+    post.sections.reduce((acc, s) => acc + (s.body ?? []).join(" ").split(/\s+/).length + (s.list?.length ?? 0) * 8, 0) +
     post.faqs.reduce((acc, f) => acc + f.question.split(/\s+/).length + f.answer.split(/\s+/).length, 0);
 
   return {
@@ -159,7 +159,7 @@ const BlogArticle = () => {
         <Header />
 
         <PageStickyNav
-          breadcrumbs={[{ label: "Blog", to: "/blog" }, { label: post.h1 }]}
+          breadcrumbs={[{ label: "Blog", href: "/blog" }, { label: post.h1 }]}
           shareUrl={url}
           shareTitle={post.title}
           shareDescription={post.description}
@@ -225,7 +225,7 @@ const BlogArticle = () => {
               {post.sections.map((s) => (
                 <section key={s.id} id={s.id} className="mb-6 scroll-mt-24">
                   <h2 className="text-2xl font-bold text-foreground mb-3">{s.heading}</h2>
-                  {s.body.map((p, i) => (
+                  {(s.body ?? []).map((p, i) => (
                     <p key={i} className="text-foreground/90 leading-relaxed mb-3">{p}</p>
                   ))}
                   {s.list && (

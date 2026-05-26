@@ -63,6 +63,12 @@ const STATIC_PAGE_META = {
   '/hotel-comparison': { title: 'Hotel Comparison South India – Best Stays', description: 'Compare hotels across South India destinations: Pondicherry, Tirupati, Madurai, Ooty, Kodaikanal. Pricing, amenities, location.', h1: 'Hotel Comparison Guide' },
   '/sri-city': { title: 'Chennai to Sri City Taxi – Industrial Hub', description: 'Cab service from Chennai to Sri City SEZ (55 km). Daily corporate transport, employee shuttles, airport transfers. Sedan & SUV.', h1: 'Chennai to Sri City Taxi' },
   '/sullurupeta': { title: 'Sullurupeta Taxi & Chennai Airport Cab | City Cabs', description: 'Sullurupeta cab service: Chennai Airport drop taxi from ₹2,400, Sri City, Tirupati, Pulicat & ISRO SHAR. 24/7 sedan & SUV. Book +91 84282 97982.', h1: 'Sullurupeta Cab Service – Chennai Airport, Sri City & Outstation Taxi', intro: 'City Cabs Chennai is the most reliable taxi service for Sullurupeta (524121), the Andhra Pradesh gateway town to the Satish Dhawan Space Centre SHAR and Pulicat Lake. We operate 24x7 drop taxis, Chennai Airport transfers (85 km / 1h 45m), outstation cabs to Tirupati, Nellore and Bangalore, full-day local rentals and "near me" pickups across Sullurpet, Sri City, Tada, Naidupet and Gummidipoondi — with transparent fares, GPS-tracked sedans (Swift Dzire, Etios, Aura) and SUVs (Innova, Crysta, Hycross), and police-verified chauffeurs.' },
+  '/blog/top-10-tourist-destinations-near-chennai': { title: 'Top 10 Tourist Destinations Near Chennai (2026)', description: 'The 10 best weekend getaways within 300 km of Chennai — Pondicherry, Tirupati, Mahabalipuram, Yelagiri, Vellore and more, with cab fares & drive times.', h1: 'Top 10 Tourist Destinations Near Chennai', intro: 'Chennai is one of India\'s best-positioned base cities for short trips — UNESCO temples, French colonial towns, hill stations, lakes, beaches and bird sanctuaries are all within a single tank of fuel. This guide ranks the 10 best tourist destinations within 300 km of Chennai by drive time, things to do, and realistic one-way cab fares as of 2026.' },
+  '/blog/essential-tips-outstation-travel-from-chennai': { title: 'Essential Tips for Outstation Travel from Chennai', description: 'Outstation travel from Chennai — packing, route planning, driver bata, toll, night driving, fuel and safety tips for sedans, SUVs and Tempo Travellers.', h1: 'Essential Tips for Outstation Travel from Chennai', intro: 'Planning an outstation cab trip from Chennai? This in-depth guide covers packing essentials, route planning, fuel and toll math, driver bata rules, night-driving safety, vehicle choice (sedan vs SUV vs Tempo Traveller) and the small habits that turn a 6-hour drive into a comfortable journey.' },
+  '/blog/chennai-airport-transfer-guide': { title: 'Chennai Airport Transfer Guide – Fares, Pickup & Tips', description: 'Complete Chennai Airport (MAA) transfer guide: terminal-wise pickup zones, sedan/SUV fares, flight-tracking, night surcharge, OMR/ECR/Anna Nagar drop times.', h1: 'Chennai Airport Transfer Guide', intro: 'Chennai International Airport (MAA) handles 22+ million passengers a year. This guide explains terminal-wise pickup zones, fixed cab fares to every major Chennai locality, night and early-morning surcharges, flight-tracking pickups, and how to avoid the most common airport-transfer mistakes.' },
+  '/blog/chennai-to-tirupati-one-day-trip-guide-2026': { title: 'Chennai to Tirupati One Day Trip Guide 2026', description: 'Chennai to Tirupati one-day darshan trip: cab packages from ₹4,500, departure timing, SeegHra Darshan booking, ghat road driving and return schedule.', h1: 'Chennai to Tirupati One-Day Trip Guide (2026)', intro: 'Tirupati is the most popular single-day religious trip from Chennai — 140 km on NH16, 3 hours by road, with darshan packages that leave at midnight and return by evening. This 2026 guide covers cab packages, darshan ticket booking, ghat-road driving tips, what to wear, and a hour-by-hour itinerary.' },
+  '/blog/best-time-to-visit-pondicherry-from-chennai': { title: 'Best Time to Visit Pondicherry from Chennai (2026)', description: 'Best months and weekends to visit Pondicherry from Chennai — weather, festivals, beach conditions, French Quarter walking weather and cab fare seasonality.', h1: 'Best Time to Visit Pondicherry from Chennai', intro: 'Pondicherry is the highest-rated weekend trip from Chennai (165 km, 3 hours via ECR). But the experience changes drastically with the season — this guide breaks down the best months, weekend conditions, festival weeks, beach safety, and the cab-fare seasonality that affects round-trip budgets.' },
+  '/blog/chennai-airport-to-omr-cab-fare-guide': { title: 'Chennai Airport to OMR Cab Fare Guide', description: 'Chennai Airport to OMR cab fares: Sholinganallur, Navalur, Siruseri, Kelambakkam. Sedan ₹650–₹1,400, SUV ₹950–₹1,800. Night surcharge, toll, distance table.', h1: 'Chennai Airport to OMR Cab Fare Guide', intro: 'Old Mahabalipuram Road (OMR) is Chennai\'s IT corridor — Sholinganallur, Navalur, Siruseri and Kelambakkam house dozens of tech parks. This fare guide breaks down Chennai Airport (MAA) to OMR cab fares by exact stop, vehicle type, time of day and toll inclusions, so you know the right price before you book.' },
 };
 
 function buildJsonLd(meta) {
@@ -309,11 +315,17 @@ export function prerenderPlugin() {
 
         if (!meta) { skipped++; continue; }
 
-        // Record in manifest for the inline injector (compact: title + desc + canonical only)
+        // Record in manifest for the inline injector. Includes h1 + intro so
+        // the SPA shell (which Lovable serves for every extension-less URL)
+        // can inject visible per-route content into <body> BEFORE React
+        // hydrates — fixes the May 2026 "Soft 404" pattern where Googlebot's
+        // first/second pass saw only the homepage H1 on every route.
         META_MANIFEST[pathname] = {
           t: meta.title,
           d: meta.description,
           c: url,
+          h: meta.h1 || meta.title,
+          i: (meta.intro || meta.description || '').slice(0, 600),
         };
 
         const html = renderHtml(template, url, meta, hubBlock, today);
@@ -379,18 +391,36 @@ export function prerenderPlugin() {
       const manifestJson = JSON.stringify(META_MANIFEST);
       const injectorScript = `<script>(function(){try{var M=${manifestJson};window.__ROUTE_META__=M;var p=location.pathname.replace(/\\/+$/,'')||'/';var m=M[p];if(!m)return;if(m.r){var u=location.origin+m.r+location.search+location.hash;if(location.pathname!==m.r){location.replace(u);return;}}function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}document.write('<title>'+esc(m.t)+'<\\/title>');document.write('<meta name="description" content="'+esc(m.d)+'" data-prerender="1">');document.write('<link rel="canonical" href="'+esc(m.c)+'" data-prerender="1">');document.write('<meta property="og:title" content="'+esc(m.t)+'" data-prerender="1">');document.write('<meta property="og:description" content="'+esc(m.d)+'" data-prerender="1">');document.write('<meta property="og:url" content="'+esc(m.c)+'" data-prerender="1">');document.write('<meta name="twitter:title" content="'+esc(m.t)+'" data-prerender="1">');document.write('<meta name="twitter:description" content="'+esc(m.d)+'" data-prerender="1">');document.title=m.t;}catch(e){}})();</script>`;
 
+      // Body-content injector — writes a visible <h1> + intro paragraph into
+      // the SPA shell BEFORE React mounts, then React replaces #root and the
+      // prerender block (which sits OUTSIDE #root, marked data-prerender) is
+      // cleaned up by src/main.tsx after hydration. This guarantees that the
+      // raw HTML Lovable serves for any URL (including SPA-fallback URLs)
+      // contains a unique, route-specific H1 and lede, eliminating the
+      // "Soft 404" / homepage-H1-on-every-route pattern.
+      const bodyInjectorScript = `<script>(function(){try{var M=window.__ROUTE_META__;if(!M)return;var p=location.pathname.replace(/\\/+$/,'')||'/';var m=M[p];if(!m||!m.h)return;function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}var d=document.createElement('div');d.id='prerender-content';d.setAttribute('data-prerender','1');d.style.cssText='position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden';d.innerHTML='<h1>'+esc(m.h)+'</h1><p>'+esc(m.i||m.d)+'</p>';var root=document.getElementById('root');if(root&&root.parentNode){root.parentNode.insertBefore(d,root);}else{document.body.appendChild(d);}}catch(e){}})();</script>`;
+
       let rootHtml = fs.readFileSync(templatePath, 'utf8');
       // Remove any prior injection (idempotent rebuilds).
       rootHtml = rootHtml.replace(/<!--PRERENDER_MANIFEST_START-->[\s\S]*?<!--PRERENDER_MANIFEST_END-->/g, '');
+      rootHtml = rootHtml.replace(/<!--PRERENDER_BODY_START-->[\s\S]*?<!--PRERENDER_BODY_END-->/g, '');
       // Strip the static <title>City Cabs Chennai</title> so the injector's
       // document.write becomes the FIRST <title> the HTML parser sees.
       rootHtml = rootHtml.replace(/<title>[^<]*<\/title>/i, '<!--PRERENDER_TITLE_SLOT-->');
       const marker = `<!--PRERENDER_MANIFEST_START-->${injectorScript}<!--PRERENDER_MANIFEST_END-->`;
       if (rootHtml.includes('<!--PRERENDER_TITLE_SLOT-->')) {
-        // Inject at the title slot (top of <head>, before any other meta).
         rootHtml = rootHtml.replace('<!--PRERENDER_TITLE_SLOT-->', marker);
       } else if (rootHtml.includes('</head>')) {
         rootHtml = rootHtml.replace('</head>', `${marker}\n</head>`);
+      }
+      // Body injector — placed inside body BEFORE the React module script so
+      // it runs before main.tsx hydration; the cleanup hook in main.tsx will
+      // remove the data-prerender block once Helmet/React have committed.
+      const bodyMarker = `<!--PRERENDER_BODY_START-->${bodyInjectorScript}<!--PRERENDER_BODY_END-->`;
+      if (rootHtml.includes('<script type="module"')) {
+        rootHtml = rootHtml.replace('<script type="module"', `${bodyMarker}\n<script type="module"`);
+      } else if (rootHtml.includes('</body>')) {
+        rootHtml = rootHtml.replace('</body>', `${bodyMarker}\n</body>`);
       }
       fs.writeFileSync(templatePath, rootHtml, 'utf8');
       console.log(`[prerender] injected route manifest with ${Object.keys(META_MANIFEST).length} entries into dist/index.html (${(manifestJson.length / 1024).toFixed(1)} KB)`);
