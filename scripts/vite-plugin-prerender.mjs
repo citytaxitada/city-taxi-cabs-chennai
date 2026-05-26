@@ -315,11 +315,17 @@ export function prerenderPlugin() {
 
         if (!meta) { skipped++; continue; }
 
-        // Record in manifest for the inline injector (compact: title + desc + canonical only)
+        // Record in manifest for the inline injector. Includes h1 + intro so
+        // the SPA shell (which Lovable serves for every extension-less URL)
+        // can inject visible per-route content into <body> BEFORE React
+        // hydrates — fixes the May 2026 "Soft 404" pattern where Googlebot's
+        // first/second pass saw only the homepage H1 on every route.
         META_MANIFEST[pathname] = {
           t: meta.title,
           d: meta.description,
           c: url,
+          h: meta.h1 || meta.title,
+          i: (meta.intro || meta.description || '').slice(0, 600),
         };
 
         const html = renderHtml(template, url, meta, hubBlock, today);
