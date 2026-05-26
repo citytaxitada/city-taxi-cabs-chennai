@@ -159,7 +159,7 @@ const BlogArticle = () => {
         <Header />
 
         <PageStickyNav
-          breadcrumbs={[{ label: "Blog", to: "/blog" }, { label: post.h1 }]}
+          breadcrumbs={[{ label: "Blog", href: "/blog" }, { label: post.h1 }]}
           shareUrl={url}
           shareTitle={post.title}
           shareDescription={post.description}
