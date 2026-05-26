@@ -21,6 +21,7 @@ const Reports = lazy(() => import("./pages/Reports"));
 const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
 const Blog = lazy(() => import("./pages/Blog"));
+const BlogArticle = lazy(() => import("./pages/BlogArticle"));
 const Tariff = lazy(() => import("./pages/Tariff"));
 const SriCity = lazy(() => import("./pages/SriCity"));
 const SriCityCorporateCab = lazy(() => import("./pages/SriCityCorporateCab"));
