@@ -43,6 +43,32 @@ const SEOHead = ({ path, dateModified, noIndex = false }: SEOHeadProps) => {
       
       {/* Open Graph locale */}
       <meta property="og:locale" content="en_IN" />
+
+      {/* Per-route booking-intent schema (ReserveAction → TaxiReservation).
+          Additive — does not conflict with the sitewide LocalBusiness graph in
+          index.html or page-level graphs. Signals to Google + AI search that
+          every URL is a bookable surface. */}
+      <script type="application/ld+json">{JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "ReserveAction",
+        "name": "Book a Cab",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": `${fullUrl}#booking`,
+          "actionPlatform": [
+            "https://schema.org/DesktopWebPlatform",
+            "https://schema.org/MobileWebPlatform",
+            "https://schema.org/IOSPlatform",
+            "https://schema.org/AndroidPlatform"
+          ],
+          "inLanguage": "en-IN"
+        },
+        "result": {
+          "@type": "TaxiReservation",
+          "reservationStatus": "https://schema.org/ReservationPending",
+          "provider": { "@id": "https://cabschennai.in/#localbusiness" }
+        }
+      })}</script>
     </Helmet>
   );
 };
