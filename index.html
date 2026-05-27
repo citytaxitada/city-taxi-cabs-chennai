@@ -174,11 +174,68 @@
               "itemReviewed": {"@type": "LocalBusiness", "name": "City Cabs Chennai"}
             }
           ],
-          "parentOrganization": {"@id": "https://cabschennai.in/#organization"}
+          "parentOrganization": {"@id": "https://cabschennai.in/#organization"},
+          "potentialAction": {
+            "@type": "ReserveAction",
+            "@id": "https://cabschennai.in/#reserveaction",
+            "name": "Book a Cab",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://cabschennai.in/#booking",
+              "actionPlatform": [
+                "https://schema.org/DesktopWebPlatform",
+                "https://schema.org/MobileWebPlatform",
+                "https://schema.org/IOSPlatform",
+                "https://schema.org/AndroidPlatform"
+              ],
+              "inLanguage": "en-IN"
+            },
+            "result": {
+              "@type": "TaxiReservation",
+              "reservationStatus": "https://schema.org/ReservationPending",
+              "provider": {"@id": "https://cabschennai.in/#localbusiness"},
+              "reservationFor": {
+                "@type": "TaxiTrip",
+                "departureLocation": {
+                  "@type": "Place",
+                  "name": "Chennai",
+                  "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "Chennai",
+                    "addressRegion": "Tamil Nadu",
+                    "addressCountry": "IN"
+                  }
+                },
+                "provider": {"@id": "https://cabschennai.in/#localbusiness"}
+              }
+            }
+          }
+        },
+        {
+          "@type": "TaxiReservation",
+          "@id": "https://cabschennai.in/#taxireservation",
+          "reservationStatus": "https://schema.org/ReservationPending",
+          "provider": {"@id": "https://cabschennai.in/#localbusiness"},
+          "potentialAction": {"@id": "https://cabschennai.in/#reserveaction"},
+          "reservationFor": {
+            "@type": "TaxiTrip",
+            "departureLocation": {
+              "@type": "Place",
+              "name": "Chennai, Tamil Nadu, India",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Chennai",
+                "addressRegion": "Tamil Nadu",
+                "addressCountry": "IN"
+              }
+            },
+            "provider": {"@id": "https://cabschennai.in/#localbusiness"}
+          }
         }
       ]
     }
     </script>
+
 
     <!-- Snapshot the prerendered canonical BEFORE Helmet rewrites the head, so
          src/lib/canonicalGuard.ts can detect drift between prerender and runtime. -->
