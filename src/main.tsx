@@ -37,31 +37,51 @@ async function selfHealServiceWorker() {
   }
 }
 
-// Run self-heal first, then register the fresh SW.
-selfHealServiceWorker().finally(() => {
-  registerSW({
-    onNeedRefresh() {
-      console.log('[SW] New content available, refresh to update');
-    },
-    onOfflineReady() {
-      console.log('[SW] App ready to work offline');
-    },
-    onRegisteredSW(swUrl, r) {
-      console.log('[SW] Service Worker registered:', swUrl);
-      // Check for updates every hour
-      if (r) {
-        setInterval(() => {
-          r.update();
-        }, 60 * 60 * 1000);
-      }
-    },
-    onRegisterError(error) {
-      console.error('[SW] Service Worker registration error:', error);
-    },
-  });
-});
-
+// Render the app FIRST so LCP/TBT are not blocked by SW boot.
 createRoot(document.getElementById("root")!).render(<App />);
+
+// Defer service-worker self-heal + registration until the browser is idle,
+// AFTER first paint / hydration. This removes workbox-window from the
+// critical request chain (Lighthouse flagged it as +1.5s LCP delay).
+const bootServiceWorker = () => {
+  selfHealServiceWorker().finally(() => {
+    registerSW({
+      onNeedRefresh() {
+        console.log('[SW] New content available, refresh to update');
+      },
+      onOfflineReady() {
+        console.log('[SW] App ready to work offline');
+      },
+      onRegisteredSW(swUrl, r) {
+        console.log('[SW] Service Worker registered:', swUrl);
+        if (r) {
+          setInterval(() => {
+            r.update();
+          }, 60 * 60 * 1000);
+        }
+      },
+      onRegisterError(error) {
+        console.error('[SW] Service Worker registration error:', error);
+      },
+    });
+  });
+};
+
+if (typeof window !== 'undefined') {
+  const schedule = () => {
+    if ('requestIdleCallback' in window) {
+      (window as any).requestIdleCallback(bootServiceWorker, { timeout: 4000 });
+    } else {
+      setTimeout(bootServiceWorker, 2500);
+    }
+  };
+  if (document.readyState === 'complete') {
+    schedule();
+  } else {
+    window.addEventListener('load', schedule, { once: true });
+  }
+}
+
 
 // Prerender bootstrap cleanup ------------------------------------------
 // dist/index.html ships with an inline manifest + injector that sets
