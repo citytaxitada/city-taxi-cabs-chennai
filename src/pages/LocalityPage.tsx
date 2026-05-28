@@ -68,15 +68,28 @@ const LocalityPage = () => {
           "latitude": locality.latitude,
           "longitude": locality.longitude
         },
-        "areaServed": {
-          "@type": "Place",
-          "name": `${locality.name}, Chennai`,
-          "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": locality.latitude,
-            "longitude": locality.longitude
-          }
-        },
+        "areaServed": [
+          {
+            "@type": "Place",
+            "name": `${locality.name}, Chennai`,
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": locality.latitude,
+              "longitude": locality.longitude
+            }
+          },
+          ...locality.pinCodes.map((pin) => ({
+            "@type": "AdministrativeArea",
+            "name": `${locality.name} ${pin}`,
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": locality.name,
+              "addressRegion": "Tamil Nadu",
+              "postalCode": pin,
+              "addressCountry": "IN"
+            }
+          }))
+        ],
         "openingHoursSpecification": {
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
