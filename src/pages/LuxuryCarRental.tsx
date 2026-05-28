@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Header from "@/components/Header";
 import PageStickyNav from "@/components/PageStickyNav";
+import { buildFleetItemList } from "@/data/fleetSchemas";
 import SEOHead from "@/components/SEOHead";
 import { siteConfig, companyNAP } from "@/config/seoConfig";
 
@@ -213,6 +214,7 @@ export default function LuxuryCarRental() {
         <meta name="twitter:description" content={pageDescription} />
         <meta name="twitter:image" content={`${siteConfig.siteUrl}${siteConfig.defaultImage}`} />
         <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
+        <script type="application/ld+json">{JSON.stringify(buildFleetItemList(["suv"], "City Cabs Chennai — Luxury SUV Fleet"))}</script>
       </Helmet>
 
       <Header />
