@@ -305,4 +305,12 @@ html {
   .animate-on-scroll.is-visible {
     animation-play-state: running;
   }
+
+  /* Skip layout/paint of below-fold sections until scrolled into view.
+     Lifts PageSpeed (FCP/LCP/TBT) without changing markup or behavior. */
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 600px;
+  }
 }
+

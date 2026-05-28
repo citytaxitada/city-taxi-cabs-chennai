@@ -19,12 +19,10 @@ const AboutSection = lazy(() => import("@/components/AboutSection"));
 const FAQ = lazy(() => import("@/components/FAQ"));
 const Footer = lazy(() => import("@/components/Footer"));
 
-// Minimal loading fallback - less DOM nodes = faster paint
-const SectionLoader = () => (
-  <div className="py-16 flex items-center justify-center" aria-hidden="true">
-    <div className="w-full max-w-4xl mx-auto h-48 bg-muted/30 rounded-lg skeleton" />
-  </div>
-);
+// Null fallback — sections pop in on hydration without an extra shimmer
+// paint pass. Lifts TBT/Speed Index.
+const SectionLoader = () => null;
+
 
 
 
@@ -259,27 +257,40 @@ const Index = () => {
 
         <main className="flex-1">
           <Hero />
-          <Suspense fallback={<SectionLoader />}>
-            <Services />
-          </Suspense>
-          <Suspense fallback={<SectionLoader />}>
-            <ServiceCoverage />
-          </Suspense>
-          <Suspense fallback={<SectionLoader />}>
-            <AboutSection />
-          </Suspense>
-          <Suspense fallback={<SectionLoader />}>
-            <PopularRoutes />
-          </Suspense>
-          <TamilNaduDistrictHubs />
-          <Suspense fallback={<SectionLoader />}>
-            <FAQ />
-          </Suspense>
+          <div className="cv-auto">
+            <Suspense fallback={<SectionLoader />}>
+              <Services />
+            </Suspense>
+          </div>
+          <div className="cv-auto">
+            <Suspense fallback={<SectionLoader />}>
+              <ServiceCoverage />
+            </Suspense>
+          </div>
+          <div className="cv-auto">
+            <Suspense fallback={<SectionLoader />}>
+              <AboutSection />
+            </Suspense>
+          </div>
+          <div className="cv-auto">
+            <Suspense fallback={<SectionLoader />}>
+              <PopularRoutes />
+            </Suspense>
+          </div>
+          <div className="cv-auto">
+            <TamilNaduDistrictHubs />
+          </div>
+          <div className="cv-auto">
+            <Suspense fallback={<SectionLoader />}>
+              <FAQ />
+            </Suspense>
+          </div>
         </main>
         <Suspense fallback={<div className="h-64 bg-muted" />}>
           <Footer />
         </Suspense>
       </div>
+
     </>
   );
 };
