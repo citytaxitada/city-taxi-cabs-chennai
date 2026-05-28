@@ -453,6 +453,34 @@ const RoutePageTemplate = ({
           {/* Reverse-link strip — TN district hubs this route serves */}
           <ServiceAreaDistricts routeKey={to.toLowerCase()} destination={to} />
 
+          {/* Return Trip — reverse-direction internal link for crawl loop */}
+          <section className="py-8 bg-background">
+            <div className="container mx-auto px-4">
+              <div className="max-w-4xl mx-auto">
+                <Card className="bg-gradient-to-r from-primary/5 to-secondary/5">
+                  <CardContent className="p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div className="flex items-start gap-3">
+                      <Navigation className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                      <div>
+                        <h3 className="font-semibold text-base mb-1">
+                          Planning the return trip? {to} to {from} cab
+                        </h3>
+                        <p className="text-sm text-muted-foreground">
+                          Book a one-way drop from {to} back to {from} at the same transparent per-km rate. No empty-return charges.
+                        </p>
+                      </div>
+                    </div>
+                    <Button asChild size="sm" className="flex-shrink-0">
+                      <Link to={`/?pickup=${encodeURIComponent(to)}&drop=${encodeURIComponent(from)}#booking`}>
+                        Book {to} → {from}
+                      </Link>
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          </section>
+
           {/* FAQs */}
           <section className="py-12 bg-muted/30">
             <div className="container mx-auto px-4">
