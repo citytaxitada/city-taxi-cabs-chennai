@@ -292,12 +292,68 @@
             "@type": "OfferCatalog",
             "name": "Online Cab Booking Services",
             "itemListElement": [
-              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Outstation One-Way Drop Taxi"}},
-              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Outstation Round Trip Cab"}},
-              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Chennai Airport Transfers"}},
-              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Local Hourly Rental Package"}},
-              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Tempo Traveller Hire"}},
-              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Luxury Car Rental with Chauffeur"}}
+              {
+                "@type": "Offer",
+                "itemOffered": {"@type": "Service", "name": "Outstation One-Way Drop Taxi"},
+                "priceCurrency": "INR",
+                "priceSpecification": {
+                  "@type": "UnitPriceSpecification",
+                  "price": "15",
+                  "priceCurrency": "INR",
+                  "unitText": "per kilometer",
+                  "referenceQuantity": {"@type": "QuantitativeValue", "value": "1", "unitCode": "KMT"}
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {"@type": "Service", "name": "Outstation Round Trip Cab"},
+                "priceCurrency": "INR",
+                "priceSpecification": {
+                  "@type": "UnitPriceSpecification",
+                  "price": "14",
+                  "priceCurrency": "INR",
+                  "unitText": "per kilometer",
+                  "referenceQuantity": {"@type": "QuantitativeValue", "value": "1", "unitCode": "KMT"}
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {"@type": "Service", "name": "Chennai Airport Transfers"},
+                "price": "700",
+                "priceCurrency": "INR",
+                "availability": "https://schema.org/InStock"
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {"@type": "Service", "name": "Local Hourly Rental Package (8hr/80km)"},
+                "price": "2200",
+                "priceCurrency": "INR",
+                "availability": "https://schema.org/InStock"
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {"@type": "Service", "name": "Tempo Traveller Hire"},
+                "priceCurrency": "INR",
+                "priceSpecification": {
+                  "@type": "UnitPriceSpecification",
+                  "price": "26",
+                  "priceCurrency": "INR",
+                  "unitText": "per kilometer",
+                  "referenceQuantity": {"@type": "QuantitativeValue", "value": "1", "unitCode": "KMT"}
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {"@type": "Service", "name": "Luxury Car Rental with Chauffeur"},
+                "priceCurrency": "INR",
+                "priceSpecification": {
+                  "@type": "UnitPriceSpecification",
+                  "price": "23",
+                  "priceCurrency": "INR",
+                  "unitText": "per kilometer",
+                  "referenceQuantity": {"@type": "QuantitativeValue", "value": "1", "unitCode": "KMT"}
+                }
+              }
             ]
           },
           "potentialAction": {"@id": "https://cabschennai.in/#reserveaction"}
