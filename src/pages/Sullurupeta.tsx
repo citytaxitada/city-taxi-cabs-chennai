@@ -171,8 +171,8 @@ const Sullurupeta = () => {
           "ratingValue": "4.8",
           "bestRating": "5",
           "worstRating": "1",
-          "ratingCount": "2480",
-          "reviewCount": "1875",
+          "ratingCount": "2450",
+          "reviewCount": "1850",
         },
         "review": [
           {
