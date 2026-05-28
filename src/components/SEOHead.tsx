@@ -17,19 +17,35 @@ const SEOHead = ({ path, dateModified, noIndex = false, originCity, destination 
   const currentDate = dateModified || new Date().toISOString().split('T')[0];
 
   // Per-route booking-intent schema (ReserveAction → TaxiReservation).
-  // When destination is supplied (Route / TN Location pages), the Trip
-  // gets a unique arrivalLocation so every URL emits a distinct booking
-  // payload for Google / AI search reservation surfaces.
-  const tripBlock: Record<string, unknown> = {
-    "@type": "Trip",
-    "departureLocation": {
+  // Schema.org-valid shape: TaxiReservation uses pickupLocation /
+  // dropoffLocation directly. `Trip.departureLocation` is NOT a valid
+  // property and triggers validator errors — do not reintroduce it.
+  const taxiReservation: Record<string, unknown> = {
+    "@type": "TaxiReservation",
+    "reservationStatus": "https://schema.org/ReservationPending",
+    "provider": { "@id": "https://cabschennai.in/#localbusiness" },
+    "reservationFor": { "@id": "https://cabschennai.in/#taxiservice" },
+    "pickupLocation": {
       "@type": "Place",
       "name": originCity || "Chennai",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": originCity || "Chennai",
+        "addressRegion": "Tamil Nadu",
+        "addressCountry": "IN",
+      },
     },
   };
   if (destination) {
-    tripBlock.arrivalLocation = { "@type": "Place", "name": destination };
-    tripBlock.name = `${originCity || "Chennai"} to ${destination} Taxi Trip`;
+    taxiReservation.dropoffLocation = {
+      "@type": "Place",
+      "name": destination,
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": destination,
+        "addressCountry": "IN",
+      },
+    };
   }
 
   const reserveAction = {
@@ -47,13 +63,9 @@ const SEOHead = ({ path, dateModified, noIndex = false, originCity, destination 
       ],
       "inLanguage": "en-IN",
     },
-    "result": {
-      "@type": "TaxiReservation",
-      "reservationStatus": "https://schema.org/ReservationPending",
-      "provider": { "@id": "https://cabschennai.in/#localbusiness" },
-      "reservationFor": tripBlock,
-    },
+    "result": taxiReservation,
   };
+
 
   return (
     <Helmet>

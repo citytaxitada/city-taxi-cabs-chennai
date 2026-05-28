@@ -212,51 +212,82 @@
               "@type": "TaxiReservation",
               "reservationStatus": "https://schema.org/ReservationPending",
               "provider": {"@id": "https://cabschennai.in/#localbusiness"},
-              "reservationFor": {
-                "@type": "Trip",
-                "name": "Chennai Outstation Taxi Trip",
-                "departureLocation": {
-                  "@type": "Place",
-                  "name": "Chennai",
-                  "address": {
-                    "@type": "PostalAddress",
-                    "addressLocality": "Chennai",
-                    "addressRegion": "Tamil Nadu",
-                    "addressCountry": "IN"
-                  }
-                },
-                "provider": {"@id": "https://cabschennai.in/#localbusiness"}
+              "reservationFor": {"@id": "https://cabschennai.in/#taxiservice"},
+              "pickupLocation": {
+                "@type": "Place",
+                "name": "Chennai",
+                "address": {
+                  "@type": "PostalAddress",
+                  "addressLocality": "Chennai",
+                  "addressRegion": "Tamil Nadu",
+                  "addressCountry": "IN"
+                }
               }
             }
-
           }
         },
         {
-          "@type": "TaxiReservation",
-          "@id": "https://cabschennai.in/#taxireservation",
-          "reservationStatus": "https://schema.org/ReservationPending",
-          "provider": {"@id": "https://cabschennai.in/#localbusiness"},
-          "potentialAction": {"@id": "https://cabschennai.in/#reserveaction"},
-          "reservationFor": {
-            "@type": "Trip",
-            "name": "Chennai Outstation Taxi Trip",
-            "departureLocation": {
-              "@type": "Place",
-              "name": "Chennai, Tamil Nadu, India",
-              "address": {
-                "@type": "PostalAddress",
-                "addressLocality": "Chennai",
-                "addressRegion": "Tamil Nadu",
-                "addressCountry": "IN"
-              }
-            },
-            "provider": {"@id": "https://cabschennai.in/#localbusiness"}
-          }
-
+          "@type": "OnlineBusiness",
+          "@id": "https://cabschennai.in/#onlinebusiness",
+          "name": "City Cabs Chennai",
+          "alternateName": "City Cabs Outstation",
+          "url": "https://cabschennai.in",
+          "logo": "https://cabschennai.in/city-cabs-logo-512.png",
+          "image": "https://cabschennai.in/city-cabs-logo-512.png",
+          "description": "City Cabs Chennai is an online cab booking service providing outstation one-way drops, round trips, airport transfers, hourly local rentals, tempo traveller hire and luxury car rentals across Chennai, Tamil Nadu and South India with transparent pricing and 24/7 availability.",
+          "foundingDate": "2015",
+          "founder": {"@type": "Person", "name": "Reddyvaari Suresh Ganapathy Reddy"},
+          "email": "booking@cabschennai.in",
+          "telephone": "+918428297982",
+          "currenciesAccepted": "INR",
+          "paymentAccepted": "Cash, UPI, Credit Card, Debit Card, Net Banking",
+          "areaServed": [
+            {"@type": "City", "name": "Chennai"},
+            {"@type": "AdministrativeArea", "name": "Tamil Nadu"},
+            {"@type": "AdministrativeArea", "name": "South India"},
+            {"@type": "Country", "name": "India"}
+          ],
+          "sameAs": [
+            "https://www.facebook.com/citycabschennai",
+            "https://x.com/citycabschennai",
+            "https://www.instagram.com/citycabsoutstation/",
+            "https://www.linkedin.com/company/citycabschennai",
+            "https://www.youtube.com/@citycabschennai"
+          ],
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+918428297982",
+            "email": "booking@cabschennai.in",
+            "contactType": "reservations",
+            "areaServed": "IN",
+            "availableLanguage": ["en", "ta", "hi", "te"]
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.8",
+            "bestRating": "5",
+            "worstRating": "1",
+            "ratingCount": "2450",
+            "reviewCount": "1850"
+          },
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Online Cab Booking Services",
+            "itemListElement": [
+              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Outstation One-Way Drop Taxi"}},
+              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Outstation Round Trip Cab"}},
+              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Chennai Airport Transfer"}},
+              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Local Hourly Rental Package"}},
+              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Tempo Traveller Hire"}},
+              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Luxury Car Rental with Chauffeur"}}
+            ]
+          },
+          "potentialAction": {"@id": "https://cabschennai.in/#reserveaction"}
         }
       ]
     }
     </script>
+
 
 
     <!-- Snapshot the prerendered canonical BEFORE Helmet rewrites the head, so
