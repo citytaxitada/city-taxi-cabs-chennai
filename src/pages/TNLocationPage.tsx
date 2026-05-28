@@ -591,6 +591,8 @@ const TNLocationPage = () => {
           tightened sitemap quality gate. */}
       <SEOHead
         path={`/tamil-nadu/${canonicalSlug || location.slug}`}
+        originCity="Chennai"
+        destination={locationName}
         noIndex={
           !!city ||
           !!taluk ||
