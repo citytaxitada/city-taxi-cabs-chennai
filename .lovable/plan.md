@@ -1,52 +1,62 @@
-## Goal
+## Issue analysis
 
-Clear the 2 Schema.org validator warnings on the `OnlineBusiness` node and expand its coverage per request. Single file edit: `index.html` (lines 230–286). No code, no UI, no routing changes.
+The current schema has a real mismatch worth fixing — and it's hurting, not helping:
 
-## Why the warnings exist
+**Current state**
+- `LocalBusiness.areaServed` (index.html) + `OnlineBusiness.areaServed`: **13 entries** (Chennai, Meenambakkam, Redhills, Ponneri, Thatchoor, Kavaraipettai, Gummidipoondi, Tada, Sullurupeta, Sri City, Gudur, Nellore + Tamil Nadu/South India/India).
+- `GeoShape #servicearea` (src/pages/Index.tsx line 204-209): **6 random points** — Chennai, Vellore, Mysore, Hyderabad, Tirupati, Coimbatore.
 
-`currenciesAccepted` and `paymentAccepted` are defined by Schema.org **only on `LocalBusiness**`, not on `OnlineBusiness`/`Organization`. They are already present on our `LocalBusiness` node (`index.html:135-136`), so removing them from the `OnlineBusiness` node loses nothing — the data still ships sitewide on the valid type.
+**Problems**
 
-## Changes to `index.html` (OnlineBusiness node only)
+1. **Polygon is invalid.** Schema.org/Google require a closed polygon (first coord = last coord). Ours isn't closed → silently ignored by Google as a geo signal.
+2. **Polygon is orphaned.** `#servicearea` isn't referenced by any `LocalBusiness.areaServed` / `serviceArea` property, so Google can't connect it to the business. It's dead JSON.
+3. **Polygon doesn't match the business reality.** It draws a huge South-India quadrilateral (Hyderabad–Mysore–Coimbatore) but the actual `areaServed` cities are the **Chennai → Nellore corridor** (Redhills, Ponneri, Gummidipoondi, Tada, Sri City, Sullurupeta, Gudur, Nellore). Mixed signals confuse local-pack ranking.
+4. **No SEO benefit from the mismatch.** Google uses `areaServed` for "near me" / local intent. A contradictory polygon either gets ignored or dilutes the named-city signal. There's no upside.
 
-1. **Remove invalid properties** (lines 242–243):
-  - Delete `"currenciesAccepted": "INR"`
-  - Delete `"paymentAccepted": "Cash, UPI, Credit Card, Debit Card, Net Banking"`
-  - These remain intact on the `LocalBusiness` node — no data loss.
-2. **Rename offer to plural** (line 279):
-  - `"Chennai Airport Transfer"` → `"Chennai Airport Transfers"` (matches user wording and our `/airport-transfers` route).
-3. **Expand `areaServed**` (lines 244–249) — add 8 hyper-local City entries above the existing State/Country entries:
-  ```
-   {"@type": "City", "name": "Sri City"},
-   {"@type": "City", "name": "Sullurupeta"},
-   {"@type": "City", "name": "Tada"},
-   {"@type": "City", "name": "Gummidipoondi"},
-   {"@type": "City", "name": "Kavaraipettai"},
-   {"@type": "City", "name": "Ponneri"},
-   {"@type": "City", "name": "Thatchoor"},
-   {"@type": "City", "name": "Redhills"}
-   {"@type": "City", "name": "Meenambakkam"}
-   {"@type": "City", "name": "Gudur"}
-   {"@type": "City", "name": "Nellore"}
-  ```
-   (Kept existing: Chennai, Tamil Nadu, South India, India.)
+**Is having both OK?** Yes — `areaServed` (named places) + a matching `GeoShape` (boundary) is a recommended pattern. But they must agree, the polygon must close, and the GeoShape must be linked from `serviceArea`.
 
-## Out of scope (do NOT touch)
+## Plan
 
-- `LocalBusiness` node (lines 109–227) — keeps `currenciesAccepted`/`paymentAccepted` as valid.
-- `TaxiService`, `TaxiReservation`, `ReserveAction`, `Car`, `Airport`, `AggregateRating`, `Review`, FAQ, Breadcrumb — unchanged.
-- `SEOHead.tsx`, `fleetSchemas.ts`, `ratingConfig.ts` — unchanged.
-- No routing, pricing, UI, or backend changes.
+### 1. Rewrite the GeoShape polygon (src/pages/Index.tsx)
+Replace the 6 random South-India points with a closed polygon that tightly bounds the actual Chennai → Nellore corridor service area:
 
-## Verification (before publish)
+```
+"polygon": "12.85,80.30 12.85,79.80 13.65,79.90 14.50,80.20 14.50,80.30 12.85,80.30"
+```
+- Southwest corner: south of Chennai (12.85, 80.30)
+- Inland edge covering Redhills/Ponneri/Gummidipoondi (~79.80–79.90)
+- North to Nellore/Gudur (14.50)
+- East along coast back to start (closes the polygon)
 
-1. `rg "currenciesAccepted|paymentAccepted" index.html` → expect 1 hit each (LocalBusiness only).
-2. `rg "Chennai Airport Transfers" index.html` → expect 1 hit in OnlineBusiness offer catalog.
-3. `rg "Sri City|Sullurupeta|Tada|Gummidipoondi|Kavaraipettai|Ponneri|Thatchoor|Redhills" index.html` → 8 hits inside OnlineBusiness `areaServed`.
-4. Paste full JSON-LD block into Google Rich Results Test / Schema.org validator → expect **0 errors, 0 warnings** on `OnlineBusiness`.
-5. `LocalBusiness`, `TaxiService`, and all other types remain valid (regression check).
+Also add a human label:
+```json
+{
+  "@type": "GeoShape",
+  "@id": "https://cabschennai.in/#servicearea",
+  "name": "City Cabs Chennai service corridor",
+  "polygon": "<closed polygon above>"
+}
+```
 
-## Files touched
+### 2. Wire the GeoShape into LocalBusiness (index.html)
+Inside `LocalBusiness.areaServed`, add a `Place` entry that references `#servicearea` so Google connects polygon ↔ business:
+```json
+{ "@type": "Place", "name": "Chennai to Nellore corridor", "geo": { "@id": "https://cabschennai.in/#servicearea" } }
+```
+Keep all 13 named City/AdministrativeArea/Country entries as-is — named entities are what trigger "near me" and locality-page rankings.
 
-- `index.html` — surgical edit to one JSON-LD object (lines 242–284).
+### 3. Mirror into OnlineBusiness.areaServed (index.html)
+Add the same `Place + geo @id` reference so both nodes agree.
 
-Approve to apply.
+### 4. Validate
+- Re-run Google Rich Results Test on `/` → expect 0 errors / 0 warnings on GeoShape, LocalBusiness, OnlineBusiness.
+- Confirm polygon coords visibly enclose all 13 named cities (Chennai 13.08, Redhills 13.19, Ponneri 13.34, Gummidipoondi 13.40, Tada 13.50, Sri City 13.55, Sullurupeta 13.68, Gudur 14.15, Nellore 14.44).
+
+## Out of scope
+No changes to: reviews, aggregateRating, FAQ schema, Offer catalog, TaxiService, TaxiReservation, ReserveAction, pricing, routes, UI, sitemaps, or backend.
+
+## Why this helps SEO
+- Closes the polygon → Google actually reads it.
+- Links polygon to business via `@id` → counted as a service-area signal.
+- Polygon matches `areaServed` cities → consistent, reinforcing signal instead of contradictory noise.
+- Aligns with how players like Savaari structure city-corridor schemas.
