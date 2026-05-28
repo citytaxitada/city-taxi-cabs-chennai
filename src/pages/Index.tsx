@@ -201,11 +201,14 @@ const Index = () => {
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cabschennai.in/" }
         ]
       },
-      // GeoShape for service area
+      // GeoShape for service area — closed polygon (first coord = last coord)
+      // bounding the Chennai → Nellore corridor that matches LocalBusiness.areaServed.
       {
         "@type": "GeoShape",
         "@id": "https://cabschennai.in/#servicearea",
-        "polygon": "13.0827,80.2707 12.9716,79.1588 12.2958,76.6394 17.3850,78.4867 13.6288,79.4192 11.0168,76.9558"
+        "name": "City Cabs Chennai service corridor",
+        "description": "Chennai to Nellore service corridor covering Redhills, Ponneri, Gummidipoondi, Tada, Sri City, Sullurupeta and Gudur.",
+        "polygon": "12.85,80.30 12.85,79.80 13.65,79.90 14.50,80.20 14.50,80.30 12.85,80.30"
       },
       // Note: FAQPage schema is defined in the FAQ component to avoid duplication
     ]
