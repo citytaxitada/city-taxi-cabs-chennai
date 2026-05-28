@@ -147,7 +147,7 @@ const LocalityPage = () => {
   return (
     <>
       {/* SEOHead for hreflang tags (Phase 6) */}
-      <SEOHead path={`/chennai/${locality.slug}`} />
+      <SEOHead path={`/chennai/${locality.slug}`} originCity={`${locality.name}, Chennai`} />
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />

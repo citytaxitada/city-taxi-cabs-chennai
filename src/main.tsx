@@ -84,15 +84,42 @@ if (typeof window !== 'undefined') {
 
 
 // Prerender bootstrap cleanup ------------------------------------------
-// dist/index.html ships with an inline manifest + injector that sets
-// per-route <title>/canonical/description BEFORE React mounts (needed
-// because Lovable's SPA fallback returns the same physical file for
-// every extension-less URL — see scripts/vite-plugin-prerender.mjs).
-// Once Helmet has committed its own head tags, remove our bootstrap
-// duplicates so there's only ONE canonical / description / og:* per page.
-requestAnimationFrame(() => {
+// Both the root dist/index.html injector AND every nested prerendered
+// dist/<path>/index.html stamp SEO tags with data-prerender="1". After
+// react-helmet commits per-route tags, we strip the prerender duplicates
+// so there's exactly ONE <title>/canonical/description/og:*/twitter:*
+// per page (fixes Bing "multiple meta descriptions" + Google duplicate-
+// canonical errors). Cleanup runs (1) after first paint, and (2) after
+// every SPA navigation so nested-prerender tags don't survive route
+// changes.
+function cleanupPrerenderTags() {
   try {
     document.querySelectorAll('[data-prerender="1"]').forEach((el) => el.remove());
   } catch { /* noop */ }
-});
+}
+
+function scheduleCleanup() {
+  // Defer one frame so Helmet's commit lands first.
+  requestAnimationFrame(() => {
+    cleanupPrerenderTags();
+    // Safety pass — some Helmet renders flush across multiple frames.
+    setTimeout(cleanupPrerenderTags, 400);
+  });
+}
+
+scheduleCleanup();
+
+if (typeof window !== 'undefined' && typeof history !== 'undefined') {
+  const wrap = (key: 'pushState' | 'replaceState') => {
+    const orig = history[key];
+    history[key] = function (...args: Parameters<typeof orig>) {
+      const ret = orig.apply(this, args as never);
+      scheduleCleanup();
+      return ret;
+    } as typeof orig;
+  };
+  wrap('pushState');
+  wrap('replaceState');
+  window.addEventListener('popstate', scheduleCleanup);
+}
 

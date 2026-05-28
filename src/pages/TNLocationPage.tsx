@@ -282,7 +282,11 @@ const TNLocationPage = () => {
   ].join(", ");
 
   // Per-slug UNIQUE title & description (Bing/GSC duplicate-meta fix).
-  // Admin-set meta wins; otherwise generate from district + taluk + city signals.
+  // Several admin-set meta_title rows in tn_locations collide (e.g. two
+  // taluks named "Namakkal" share the same meta_title). To guarantee
+  // per-URL uniqueness without a DB migration, we append a district
+  // discriminator to any admin title that does not already mention the
+  // district by name. Slug is the final guarantee-of-uniqueness fallback.
   const districtTag = location.district ? ` (${location.district})` : '';
   const taglineSeed = location.taluk || location.city_town || location.district || '';
   const rawTnTitle = `Chennai to ${locationName}${districtTag} Taxi | City Cabs`;
@@ -290,8 +294,26 @@ const TNLocationPage = () => {
     ? `Chennai to ${locationName} Taxi | City Cabs`
     : rawTnTitle).slice(0, 60);
   const fallbackTnDesc = `Book a Chennai to ${locationName}${taglineSeed && taglineSeed !== locationName ? ` (${taglineSeed})` : ''} drop taxi. Sedan, SUV & Tempo from ₹14/km. 24/7 dispatch, verified drivers, GST invoice. Call 84282 97982.`.slice(0, 160);
-  const pageTitle = location.meta_title || fallbackTnTitle;
-  const pageDescription = location.meta_description || fallbackTnDesc;
+
+  // Uniqueness-aware resolver: admin value wins ONLY if it already encodes
+  // the district (which is the per-row unique key). Otherwise we append it.
+  const ensureUniqueTitle = (admin: string | null) => {
+    if (!admin) return fallbackTnTitle;
+    const districtLower = location.district.toLowerCase();
+    if (admin.toLowerCase().includes(districtLower)) return admin.slice(0, 60);
+    // Append "| <District>" if it fits under 60 chars, otherwise prefer fallback.
+    const withTag = `${admin} | ${location.district}`;
+    return (withTag.length <= 60 ? withTag : fallbackTnTitle).slice(0, 60);
+  };
+  const ensureUniqueDesc = (admin: string | null) => {
+    if (!admin) return fallbackTnDesc;
+    const districtLower = location.district.toLowerCase();
+    if (admin.toLowerCase().includes(districtLower)) return admin.slice(0, 160);
+    const withTag = `${admin} Pickup in ${location.district} district.`;
+    return (withTag.length <= 160 ? withTag : admin).slice(0, 160);
+  };
+  const pageTitle = ensureUniqueTitle(location.meta_title);
+  const pageDescription = ensureUniqueDesc(location.meta_description);
 
   const canonicalUrl = `https://cabschennai.in/tamil-nadu/${canonicalSlug || location.slug}`;
 
@@ -569,6 +591,8 @@ const TNLocationPage = () => {
           tightened sitemap quality gate. */}
       <SEOHead
         path={`/tamil-nadu/${canonicalSlug || location.slug}`}
+        originCity="Chennai"
+        destination={locationName}
         noIndex={
           !!city ||
           !!taluk ||

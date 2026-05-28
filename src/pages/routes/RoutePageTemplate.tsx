@@ -219,7 +219,7 @@ const RoutePageTemplate = ({
 
   return (
     <>
-      <SEOHead path={`/${slug}`} />
+      <SEOHead path={`/${slug}`} originCity={from} destination={to} />
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />

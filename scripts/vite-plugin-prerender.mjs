@@ -146,15 +146,20 @@ function buildComprehensiveHubBlock(routes, localities) {
 }
 
 function renderHtml(template, url, meta, hubBlock, today) {
+  // Every emitted SEO tag is marked data-prerender="1" so the cleanup hook
+  // in src/main.tsx can remove them after react-helmet commits its own
+  // tags — prevents the "multiple meta descriptions" duplicate that Bing
+  // and Google flag when a static prerendered meta survives alongside
+  // Helmet's per-route meta on JS-executing crawlers.
   const headInject = `
-    <title>${escHtml(meta.title)}</title>
-    <meta name="description" content="${escHtml(meta.description)}" />
-    <link rel="canonical" href="${url}" />
-    <meta property="og:title" content="${escHtml(meta.title)}" />
-    <meta property="og:description" content="${escHtml(meta.description)}" />
-    <meta property="og:url" content="${url}" />
-    <meta name="twitter:title" content="${escHtml(meta.title)}" />
-    <meta name="twitter:description" content="${escHtml(meta.description)}" />
+    <title data-prerender="1">${escHtml(meta.title)}</title>
+    <meta name="description" content="${escHtml(meta.description)}" data-prerender="1" />
+    <link rel="canonical" href="${url}" data-prerender="1" />
+    <meta property="og:title" content="${escHtml(meta.title)}" data-prerender="1" />
+    <meta property="og:description" content="${escHtml(meta.description)}" data-prerender="1" />
+    <meta property="og:url" content="${url}" data-prerender="1" />
+    <meta name="twitter:title" content="${escHtml(meta.title)}" data-prerender="1" />
+    <meta name="twitter:description" content="${escHtml(meta.description)}" data-prerender="1" />
     ${buildJsonLd(meta)}`;
 
   const highlightsList = (meta.highlights || []).map(h => `<li>${escHtml(h)}</li>`).join('');
