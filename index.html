@@ -106,14 +106,32 @@
           }
         },
         {
-          "@type": "LocalBusiness",
+          "@type": ["LocalBusiness", "OnlineBusiness"],
           "@id": "https://cabschennai.in/#localbusiness",
           "name": "City Cabs Chennai",
+          "alternateName": "City Cabs Outstation",
           "url": "https://cabschennai.in",
           "image": "https://cabschennai.in/city-cabs-logo-512.png",
+          "logo": "https://cabschennai.in/city-cabs-logo-512.png",
           "telephone": "+918428297982",
           "email": "booking@cabschennai.in",
+          "description": "City Cabs Chennai is a trusted online cab booking service offering outstation one-way & round-trip taxis, airport transfers, local rentals, tempo travellers and luxury cars across Chennai, Tamil Nadu and South India with transparent pricing and 24/7 availability.",
+          "slogan": "Chennai's Most Trusted Outstation Cab Service",
+          "foundingDate": "2015",
+          "founder": {
+            "@type": "Person",
+            "name": "Reddyvaari Suresh Ganapathy Reddy"
+          },
+          "knowsAbout": [
+            "Outstation Cabs",
+            "Airport Transfers",
+            "Local Rentals",
+            "Tempo Traveller Hire",
+            "Luxury Car Rental",
+            "Corporate Cab Service"
+          ],
           "priceRange": "₹₹",
+
           "currenciesAccepted": "INR",
           "paymentAccepted": "Cash, UPI, Credit Card, Debit Card, Net Banking",
           "address": {
@@ -195,7 +213,8 @@
               "reservationStatus": "https://schema.org/ReservationPending",
               "provider": {"@id": "https://cabschennai.in/#localbusiness"},
               "reservationFor": {
-                "@type": "TaxiTrip",
+                "@type": "Trip",
+                "name": "Chennai Outstation Taxi Trip",
                 "departureLocation": {
                   "@type": "Place",
                   "name": "Chennai",
@@ -209,6 +228,7 @@
                 "provider": {"@id": "https://cabschennai.in/#localbusiness"}
               }
             }
+
           }
         },
         {
@@ -218,7 +238,8 @@
           "provider": {"@id": "https://cabschennai.in/#localbusiness"},
           "potentialAction": {"@id": "https://cabschennai.in/#reserveaction"},
           "reservationFor": {
-            "@type": "TaxiTrip",
+            "@type": "Trip",
+            "name": "Chennai Outstation Taxi Trip",
             "departureLocation": {
               "@type": "Place",
               "name": "Chennai, Tamil Nadu, India",
@@ -231,6 +252,7 @@
             },
             "provider": {"@id": "https://cabschennai.in/#localbusiness"}
           }
+
         }
       ]
     }

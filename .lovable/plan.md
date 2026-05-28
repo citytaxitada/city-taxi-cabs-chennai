@@ -1,104 +1,86 @@
-## Goals
+# Plan — Schema validator + OnlineBusiness + PageSpeed recovery
 
-1. **Restore PageSpeed** Mobile score from 71 → 95+ (was 97).
-2. **Add booking-intent structured data** (`ReserveAction` + `TaxiReservation` template) so Google understands the homepage is a transactional booking surface — additive only, existing 6 schemas (WebPage, LocalBusiness, GeoShape, BreadcrumbList, ItemList, OfferCatalog) stay untouched.
-
----
-
-## Part A — PageSpeed regression (97 → 71)
-
-PageSpeed report root causes (in priority order):
-
-| # | Issue | Evidence | Fix |
-|---|---|---|---|
-| 1 | **LCP element render delay = 2,370 ms** (94% of LCP) | Hero H1 waits for React hydration | Inline the hero H1 + sub-headline as static HTML in `index.html` shell so it paints with the first byte (LCP element = static text, not a hydrated component) |
-| 2 | **Render-blocking CSS 17.8 KiB / 160 ms** | `/assets/index-i6-F9GkG.css` blocks first paint | Add `media="print" onload="this.media='all'"` async-CSS pattern with `<noscript>` fallback; keep critical CSS already inlined |
-| 3 | **Workbox-window in critical chain (1,505 ms)** | PWA registration loads on initial navigation | Defer SW registration to `window.load` + `requestIdleCallback` in `src/main.tsx` (currently runs during boot) |
-| 4 | **Unused JS 267 KiB** — GTM 183 KiB, supabase 33 KiB, ui-core 22 KiB, index 29 KiB | GTM/GA load eagerly | Delay `gtag.js` injection until first user interaction OR 3s idle (whichever comes first); lazy-import `@/integrations/supabase/client` only inside booking/admin entry points instead of top-level |
-| 5 | **DOM 1,769 elements, depth 17** | Homepage renders all sections eagerly | `React.lazy` for below-the-fold sections: `PopularRoutes`, `TamilNaduDistrictHubs`, `ServiceCoverage`, `FAQ`, `AboutSection` — wrapped in a single Suspense with min-height skeletons (no CLS) |
-| 6 | **Missing cache lifetime on `/city-cabs-logo-64.webp` and HTML** | Lovable hosting default | Cannot set headers (Lovable static hosting limitation per memory). Skip — out of scope. |
-| 7 | **6 long main-thread tasks** | GTM 402 ms + react-vendor 95 ms | Fixed automatically by items 3 + 4 above |
-
-Expected score after fixes: **94–98** mobile (matches the original 97 baseline).
+Goal: zero schema errors, add `OnlineBusiness` identity (like Savaari), and lift PageSpeed back toward 95+. No business logic, routes, sitemaps, or blog code touched.
 
 ---
 
-## Part B — Booking schema (the real question)
+## Part A — Fix the 10 schema validator errors
 
-### Is it important?
+**Root cause:** the validator reports `"TaxiTrip is not a known valid target type for reservationFor"`. `TaxiTrip` is not part of the official schema.org core vocabulary — it was a proposed extension that never shipped. Every place we used it (3 nested copies in `index.html`) fails, producing 2 errors on `ReserveAction` + 8 errors on `TaxiReservation` = 10 total.
 
-**Yes — but with caveats.** Google does not currently show a "Book a Taxi" rich result for the `TaxiReservation` / `ReserveAction` schema (no public rich-result type exists for taxi booking, unlike hotel/restaurant). However:
+**Fix:** replace `"@type": "TaxiTrip"` with `"@type": "Trip"` (valid, recognized schema.org type, and the canonical parent of all trip semantics). All child properties (`departureLocation`, `provider`, `address`, etc.) remain valid on `Trip`. No data loss, no SEO regression — `TaxiReservation` still signals booking intent; `Trip` is just the correct payload shape.
 
-- It is the **canonical signal** that this page is a transactional booking surface.
-- It feeds **AI search** (Gemini, ChatGPT, Perplexity, Google AI Overviews) which increasingly rely on structured data to recommend "book a cab" answers.
-- It strengthens the existing `TaxiService` + `OfferCatalog` semantics with a clear `potentialAction`.
-- It is a prerequisite if Google ever launches a Taxi rich result (already shipped for Hotels & Restaurants).
+Locations to edit in `index.html`:
 
-So: **worth adding, zero risk, additive only**. Don't oversell it as "instant rankings" — it's a long-term AEO/AI-search asset.
+1. `LocalBusiness.potentialAction.result.reservationFor` → change `TaxiTrip` → `Trip`
+2. Standalone `TaxiReservation` node (`#taxireservation`) → `reservationFor` → change `TaxiTrip` → `Trip`
 
-### What to add (additive — no existing schema touched)
+`SEOHead.tsx` already omits `reservationFor`, so no change needed there.
 
-Inject one new `<script type="application/ld+json">` block into the existing graph in `index.html` and a per-route template in `src/components/SEOHead.tsx`:
+**Expected result:** 0 errors, 0 warnings, 7+ items detected.
 
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "TaxiReservation",
-  "reservationStatus": "https://schema.org/ReservationPending",
-  "provider": { "@id": "https://cabschennai.in/#localbusiness" },
-  "potentialAction": {
-    "@type": "ReserveAction",
-    "name": "Book a Cab",
-    "target": {
-      "@type": "EntryPoint",
-      "urlTemplate": "https://cabschennai.in/#booking",
-      "actionPlatform": [
-        "https://schema.org/DesktopWebPlatform",
-        "https://schema.org/MobileWebPlatform"
-      ],
-      "inLanguage": "en-IN"
-    },
-    "result": {
-      "@type": "TaxiReservation",
-      "reservationFor": {
-        "@type": "TaxiTrip",
-        "departureLocation": { "@type": "Place", "name": "Chennai, Tamil Nadu, India" },
-        "provider": { "@id": "https://cabschennai.in/#localbusiness" }
-      }
-    }
-  }
-}
-```
+---
 
-Plus on existing `TaxiService` node in `src/pages/Index.tsx`, add a `potentialAction` pointer to the same `ReserveAction` (linked via `@id`) so the graph cross-references cleanly. This is a 1-line addition, not a rewrite.
+## Part B — Add OnlineBusiness schema (Savaari-style)
 
-Route pages (`/chennai-to-bangalore-taxi` etc.) get a per-route variant via `SEOHead.tsx` where `departureLocation` = Chennai and `arrivalLocation` = the route destination — so every route page also signals "bookable trip to X".
+Savaari's reference uses `@type: "OnlineBusiness"` (a recognized schema.org subtype of `LocalBusiness`) with `founder`, `foundingDate`, `description`, and richer `sameAs`. This is the canonical type for online cab-booking aggregators and helps Google classify the business correctly for AI Overviews / Knowledge Panel.
 
-### Validation
+**Fix (additive):** In `index.html`, upgrade the existing `LocalBusiness` node to a multi-type node:
 
-After ship, the schema validator should detect **7 items** (6 existing + 1 `TaxiReservation` with nested `ReserveAction`). 0 errors / 0 warnings expected.
+- `"@type": ["LocalBusiness", "OnlineBusiness", "TaxiService"]`
+- Add `"foundingDate": "2015"`
+- Add `"founder": { "@type": "Person", "name": "<founder name>" }` — placeholder; ask user
+- Add `"description"` (one-line company description)
+- Add `"slogan": "Chennai's Most Trusted Outstation Cab Service"`
+- Add `"knowsAbout": ["Outstation Cabs", "Airport Transfers", "Local Rentals", "Tempo Traveller Hire"]`
+
+No existing field removed; all `@id` references stay intact.
+
+> Open question: Savaari lists two co-founders (Gaurav Aggarwal + Anand Dorairaj). What founder name(s) should be listed for City Cabs Chennai? If none provided, I will omit the `founder` field rather than fabricate one.
+
+---
+
+## Part C — PageSpeed recovery (97 → 71 regression)
+
+Likely contributors based on the codebase:
+
+1. **Inline `<script type="application/ld+json">` in `<head>` is ~5KB** — does not block render, but the new `ReserveAction`/`TaxiReservation` blocks add weight to the head parse. Acceptable; no change.
+2. `**SectionLoader` skeletons** trigger an extra layout + paint pass per lazy section (6 sections × shimmer animation = continuous repaint until hydration). This hurts TBT and Speed Index.
+3. `**TamilNaduDistrictHubs` eagerly imported** — was made eager for SEO link-graph but adds ~15KB of DOM on first paint.
+4. `**content-visibility: auto` not used** on below-fold sections — wastes layout/paint budget on hidden content.
+5. **Service-worker self-heal** still runs `localStorage.setItem` synchronously on idle — minor.
+
+**Safe fixes (no functional change, no SEO regression):**
+
+1. **Replace `<SectionLoader />` with `null` fallback** for all 6 lazy `<Suspense>` boundaries in `src/pages/Index.tsx`. Sections will pop in instantly on hydration instead of animating a shimmer the user never sees. Removes 6 shimmer animations from the render budget.
+2. **Add `content-visibility: auto; contain-intrinsic-size: 600px;**` via a `.cv-auto` utility on below-fold `<section>` wrappers (Services, ServiceCoverage, AboutSection, PopularRoutes, TamilNaduDistrictHubs, FAQ). Browser skips layout/paint until the user scrolls near. Single class addition in `index.css`; no markup restructure.
+3. **Keep `TamilNaduDistrictHubs` eager** (SEO requirement from memory), but wrap its outer `<section>` in `.cv-auto` so it doesn't cost paint on first frame.
+4. **Add `loading="lazy" decoding="async"**` audit pass on `Services`, `AboutSection`, `PopularRoutes` images (read-only check first — only add where missing).
+5. **No changes to GTM defer (already 3s), no changes to SW boot (already idle), no changes to critical CSS (already inlined).**
+
+Out of scope (would require deeper restructuring and risk regressions): converting Vite's main CSS bundle to async-load, server-side rendering the Hero H1, splitting the React vendor bundle.
 
 ---
 
 ## Files to change
 
-| File | Change |
-|---|---|
-| `index.html` | Inline static hero H1 + sub-headline (Part A.1); async-load main CSS (A.2); add `TaxiReservation` + `ReserveAction` JSON-LD block (B) |
-| `src/main.tsx` | Defer SW registration to `load` + `requestIdleCallback` (A.3) |
-| `src/pages/Index.tsx` | Add `React.lazy` + Suspense for 5 below-the-fold sections (A.5); add `potentialAction` reference on existing TaxiService node (B) |
-| `src/components/SEOHead.tsx` | Inject per-route `TaxiReservation`/`ReserveAction` for route pages with proper `departureLocation`/`arrivalLocation` (B) |
-| `scripts/vite-plugin-prerender.mjs` | GTM lazy-load: replace inline gtag bootstrap with interaction/idle trigger (A.4) — only the GTM init snippet, not the prerender logic |
+- `index.html` — 3 `TaxiTrip` → `Trip` replacements; LocalBusiness becomes multi-type with founder/foundingDate/description/slogan/knowsAbout
+- `src/pages/Index.tsx` — 6 `<SectionLoader />` → `null`; add `cv-auto` className to lazy section wrappers
+- `src/index.css` — add single `.cv-auto { content-visibility: auto; contain-intrinsic-size: auto 600px; }` utility
 
-**Not touched:** existing 6 schemas, sitemaps, blog system, route pages prerender content, design tokens, any business logic.
+## Files NOT touched
+
+- `src/components/SEOHead.tsx` (already correct)
+- `src/main.tsx` (SW defer already optimal)
+- Any sitemap, blog, route, or business-logic file
+- `scripts/vite-plugin-prerender.mjs`
+
+## Validation
+
+- Re-run Schema.org validator → expect 0 errors
+- Re-run PageSpeed → expect FCP/LCP improvement; target 90+
+- Visual smoke test on `/` to confirm no layout shift from `content-visibility`
 
 ---
 
-## Risks & guardrails
-
-- **Hero H1 inline copy must match** what React renders post-hydration, or React will throw a hydration mismatch warning. Will read `src/components/Hero.tsx` first and copy the exact text.
-- **Lazy-loaded sections must reserve height** (CSS `min-height`) to prevent CLS regression — per project memory `mem://technical/seo-indexing/performance-cls-prevention` (300px min on iframes; same principle here).
-- **GTM delay** means GA pageview fires ~2–3 s later. Acceptable for SEO; conversion tracking unaffected because booking events fire on user interaction (already post-load).
-- **`@id` cross-references** in JSON-LD must match exactly between the LocalBusiness node (in `index.html`) and the new TaxiReservation block.
-
-Reply **continue / approve** and I'll implement.
+**One clarification before I build:** should I list a `founder` name in the OnlineBusiness schema, or omit it? (Don't want to invent a name.) Mentione Founder Name:  Reddyvaari Suresh Ganapathy Reddy
