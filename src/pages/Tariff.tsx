@@ -6,6 +6,7 @@ const Footer = lazy(() => import("@/components/Footer"));
 import PageStickyNav from "@/components/PageStickyNav";
 import SocialShare from "@/components/SocialShare";
 import SEOHead from "@/components/SEOHead";
+import { buildFleetItemList } from "@/data/fleetSchemas";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -518,6 +519,7 @@ const Tariff = () => {
         <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
 
         <script type="application/ld+json">{JSON.stringify(schemaGraph)}</script>
+        <script type="application/ld+json">{JSON.stringify(buildFleetItemList(undefined, "City Cabs Chennai — Full Fleet & Tariff"))}</script>
       </Helmet>
 
       <SEOHead path="/tariff" />
