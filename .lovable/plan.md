@@ -1,86 +1,112 @@
-# Plan — Schema validator + OnlineBusiness + PageSpeed recovery
 
-Goal: zero schema errors, add `OnlineBusiness` identity (like Savaari), and lift PageSpeed back toward 95+. No business logic, routes, sitemaps, or blog code touched.
+## Diagnosis
 
----
+I inspected `scripts/vite-plugin-prerender.mjs`, `src/main.tsx`, `index.html`, `src/pages/LocalityPage.tsx`, `src/pages/TNLocationPage.tsx`, `src/pages/routes/RoutePageTemplate.tsx`, `src/components/SEOHead.tsx`, the TN database (`psql tn_locations`), and the sitemaps.
 
-## Part A — Fix the 10 schema validator errors
+Three distinct issues are causing the Bing report:
 
-**Root cause:** the validator reports `"TaxiTrip is not a known valid target type for reservationFor"`. `TaxiTrip` is not part of the official schema.org core vocabulary — it was a proposed extension that never shipped. Every place we used it (3 nested copies in `index.html`) fails, producing 2 errors on `ReserveAction` + 8 errors on `TaxiReservation` = 10 total.
+### 1. "Multiple meta descriptions" (HIGH, 3 URLs)
 
-**Fix:** replace `"@type": "TaxiTrip"` with `"@type": "Trip"` (valid, recognized schema.org type, and the canonical parent of all trip semantics). All child properties (`departureLocation`, `provider`, `address`, etc.) remain valid on `Trip`. No data loss, no SEO regression — `TaxiReservation` still signals booking intent; `Trip` is just the correct payload shape.
+**Root cause:** The prerender plugin writes meta tags two different ways:
 
-Locations to edit in `index.html`:
+- **Root `dist/index.html`** uses a `document.write` injector and tags every meta with `data-prerender="1"`. `src/main.tsx` removes these tags after Helmet commits → ends up as ONE meta.
+- **Nested `dist/<path>/index.html`** (built by `renderHtml()` in the prerender plugin) writes the meta description in the head **without** any `data-prerender="1"` marker. Helmet then adds its own `<meta name="description">` on hydration, and main.tsx's cleanup never removes the static one → **two meta descriptions** survive on every prerendered nested URL when a JS-executing crawler (Bingbot, Googlebot) renders the page.
 
-1. `LocalBusiness.potentialAction.result.reservationFor` → change `TaxiTrip` → `Trip`
-2. Standalone `TaxiReservation` node (`#taxireservation`) → `reservationFor` → change `TaxiTrip` → `Trip`
+Bing reported `/`, `/airport-transfers`, and `/chennai/nungambakkam` first because those are the highest-priority pages the scanner re-fetched, but the bug affects every prerendered route and locality URL — the other 100+ pages would surface the same error on the next scan.
 
-`SEOHead.tsx` already omits `reservationFor`, so no change needed there.
+### 2. "Too many pages with identical titles / descriptions" (28 + 26 URLs)
 
-**Expected result:** 0 errors, 0 warnings, 7+ items detected.
+Two contributing sources:
 
----
+- **Stale Bing snapshot** of generic copy from `src/config/seoConfig.ts` (e.g. `"Cabs in Chennai | Outstation Taxi | Book Now"`) that several React pages used to set via `<Helmet>` on first paint. The current per-slug formulas in `LocalityPage`, `TNLocationPage`, and `RoutePageTemplate` already emit unique titles/descriptions, but Bing only sees the new values after a rescan.
+- **Real duplicates in `tn_locations`**: 7 rows in the DB share `meta_title` strings (e.g. `"Chennai Airport to Namakkal Cab | One-Way Taxi Service"` is used by two slugs). `TNLocationPage` always uses `location.meta_title` when set, so these collisions surface in the live HTML. (Meta descriptions in the DB are all unique.)
 
-## Part B — Add OnlineBusiness schema (Savaari-style)
+### 3. Per-URL booking schema, hreflang, keywords coverage
 
-Savaari's reference uses `@type: "OnlineBusiness"` (a recognized schema.org subtype of `LocalBusiness`) with `founder`, `foundingDate`, `description`, and richer `sameAs`. This is the canonical type for online cab-booking aggregators and helps Google classify the business correctly for AI Overviews / Knowledge Panel.
-
-**Fix (additive):** In `index.html`, upgrade the existing `LocalBusiness` node to a multi-type node:
-
-- `"@type": ["LocalBusiness", "OnlineBusiness", "TaxiService"]`
-- Add `"foundingDate": "2015"`
-- Add `"founder": { "@type": "Person", "name": "<founder name>" }` — placeholder; ask user
-- Add `"description"` (one-line company description)
-- Add `"slogan": "Chennai's Most Trusted Outstation Cab Service"`
-- Add `"knowsAbout": ["Outstation Cabs", "Airport Transfers", "Local Rentals", "Tempo Traveller Hire"]`
-
-No existing field removed; all `@id` references stay intact.
-
-> Open question: Savaari lists two co-founders (Gaurav Aggarwal + Anand Dorairaj). What founder name(s) should be listed for City Cabs Chennai? If none provided, I will omit the `founder` field rather than fabricate one.
+- `ReserveAction` → `TaxiReservation` is already emitted per-route by `SEOHead.tsx`, but the `Trip` inside it has no `arrivalLocation` on Location / Route pages, so every URL's booking schema reads identically to crawlers.
+- Hreflang is already correct (same URL across `en-IN`, `en-GB`, `en-US`, `en-AU`, `en-CA`, `en-AE`, `x-default`). No change needed.
+- Keywords arrays on Location and Route pages are already per-slug-unique.
 
 ---
 
-## Part C — PageSpeed recovery (97 → 71 regression)
+## Fix
 
-Likely contributors based on the codebase:
+### Phase 1 — Stop emitting duplicate `<meta name="description">` (root cause of HIGH error)
 
-1. **Inline `<script type="application/ld+json">` in `<head>` is ~5KB** — does not block render, but the new `ReserveAction`/`TaxiReservation` blocks add weight to the head parse. Acceptable; no change.
-2. `**SectionLoader` skeletons** trigger an extra layout + paint pass per lazy section (6 sections × shimmer animation = continuous repaint until hydration). This hurts TBT and Speed Index.
-3. `**TamilNaduDistrictHubs` eagerly imported** — was made eager for SEO link-graph but adds ~15KB of DOM on first paint.
-4. `**content-visibility: auto` not used** on below-fold sections — wastes layout/paint budget on hidden content.
-5. **Service-worker self-heal** still runs `localStorage.setItem` synchronously on idle — minor.
+**`scripts/vite-plugin-prerender.mjs`** — in `renderHtml()` `headInject`, add `data-prerender="1"` to every emitted SEO tag so `main.tsx`'s existing cleanup hook removes them once Helmet commits:
 
-**Safe fixes (no functional change, no SEO regression):**
+```
+<title data-prerender="1">…</title>
+<meta name="description" content="…" data-prerender="1" />
+<link rel="canonical" href="…" data-prerender="1" />
+<meta property="og:title" … data-prerender="1" />
+<meta property="og:description" … data-prerender="1" />
+<meta property="og:url" … data-prerender="1" />
+<meta name="twitter:title" … data-prerender="1" />
+<meta name="twitter:description" … data-prerender="1" />
+```
 
-1. **Replace `<SectionLoader />` with `null` fallback** for all 6 lazy `<Suspense>` boundaries in `src/pages/Index.tsx`. Sections will pop in instantly on hydration instead of animating a shimmer the user never sees. Removes 6 shimmer animations from the render budget.
-2. **Add `content-visibility: auto; contain-intrinsic-size: 600px;**` via a `.cv-auto` utility on below-fold `<section>` wrappers (Services, ServiceCoverage, AboutSection, PopularRoutes, TamilNaduDistrictHubs, FAQ). Browser skips layout/paint until the user scrolls near. Single class addition in `index.css`; no markup restructure.
-3. **Keep `TamilNaduDistrictHubs` eager** (SEO requirement from memory), but wrap its outer `<section>` in `.cv-auto` so it doesn't cost paint on first frame.
-4. **Add `loading="lazy" decoding="async"**` audit pass on `Services`, `AboutSection`, `PopularRoutes` images (read-only check first — only add where missing).
-5. **No changes to GTM defer (already 3s), no changes to SW boot (already idle), no changes to critical CSS (already inlined).**
+JSON-LD `<script>` tags stay un-tagged (Helmet's per-page JSON-LD is additive, not duplicative — different `@type` / `@id`).
 
-Out of scope (would require deeper restructuring and risk regressions): converting Vite's main CSS bundle to async-load, server-side rendering the Hero H1, splitting the React vendor bundle.
+**`src/main.tsx`** — make the cleanup more robust:
+- Run once on first `requestAnimationFrame` (already exists).
+- Also run on every `popstate` / `pushState` (route change) so SPA navigation inside the prerendered shell doesn't reintroduce the stale tags. Implemented by patching `history.pushState` / `replaceState` to dispatch a custom event the cleanup listens to.
+
+Result: non-JS crawlers (Bingbot's first pass) still see the single prerendered meta description; JS-executing crawlers see exactly one (Helmet's) after hydration.
+
+### Phase 2 — Force every TN Location URL to have a unique title
+
+**`src/pages/TNLocationPage.tsx`**: change the title resolution from `location.meta_title || fallback` to a uniqueness-aware version:
+
+- Always compute `fallbackTnTitle` (already includes district discriminator).
+- Use `location.meta_title` only if it is non-empty AND does not equal another row's title at build time. Since collision detection at runtime is expensive, take the simpler permanent path: **always append the district discriminator** when admin meta_title doesn't already contain it. E.g. `"Chennai Airport to Namakkal Cab | One-Way Taxi Service"` becomes `"Chennai Airport to Namakkal (Namakkal) Cab | One-Way Taxi Service"` — guaranteeing uniqueness across taluk-level rows whose admin title repeats the city name.
+- Same logic for `meta_description`: append `" — pickup near {taluk}"` only when the admin description equals another row's (apply unconditionally if it doesn't already include the taluk).
+
+This is purely a frontend rule — no DB migration required. The DB stays the authoritative source and admins can still edit.
+
+### Phase 3 — Per-URL booking schema (TaxiReservation enrichment)
+
+**`src/components/SEOHead.tsx`**: extend the existing `ReserveAction` block to accept optional `destination` and `originCity` props. When set, emit:
+
+```json
+"result": {
+  "@type": "TaxiReservation",
+  "reservationFor": {
+    "@type": "Trip",
+    "departureLocation": { "@type": "Place", "name": originCity },
+    "arrivalLocation":   { "@type": "Place", "name": destination }
+  }
+}
+```
+
+**`RoutePageTemplate.tsx`**: pass `destination={to}`, `originCity={from}`.
+**`TNLocationPage.tsx`**: pass `destination={locationName}`, `originCity="Chennai"`.
+**`LocalityPage.tsx`**: pass `originCity={\`${locality.name}, Chennai\`}` (no fixed destination — locality is a pickup hub).
+
+Result: every Location and Route URL emits a unique, route-specific `TaxiReservation` schema → richer GSC "Reservations" / "Sitelinks" eligibility and clearer booking-intent signal for AI search.
+
+### Phase 4 — Verify hreflang & keywords (no change needed, just audit)
+
+Spot-check `SEOHead.tsx` already emits the full `HREFLANG_LOCALES` set with the correct `fullUrl`. No code change.
 
 ---
 
-## Files to change
+## Files touched
 
-- `index.html` — 3 `TaxiTrip` → `Trip` replacements; LocalBusiness becomes multi-type with founder/foundingDate/description/slogan/knowsAbout
-- `src/pages/Index.tsx` — 6 `<SectionLoader />` → `null`; add `cv-auto` className to lazy section wrappers
-- `src/index.css` — add single `.cv-auto { content-visibility: auto; contain-intrinsic-size: auto 600px; }` utility
+- `scripts/vite-plugin-prerender.mjs` — add `data-prerender="1"` markers (lines 149-158).
+- `src/main.tsx` — extend the cleanup hook to run on route change.
+- `src/pages/TNLocationPage.tsx` — uniqueness-aware title/description resolution (≈10 lines around lines 284-294); add destination/origin props to `<SEOHead>`.
+- `src/pages/routes/RoutePageTemplate.tsx` — add destination/origin props to `<SEOHead>` (1 line).
+- `src/pages/LocalityPage.tsx` — add origin prop to `<SEOHead>` (1 line).
+- `src/components/SEOHead.tsx` — accept optional `destination` / `originCity` props and inject them into the `TaxiReservation.reservationFor.Trip` block.
 
 ## Files NOT touched
 
-- `src/components/SEOHead.tsx` (already correct)
-- `src/main.tsx` (SW defer already optimal)
-- Any sitemap, blog, route, or business-logic file
-- `scripts/vite-plugin-prerender.mjs`
+`index.html`, `src/config/seoConfig.ts`, sitemap files, blog/article logic, business logic, `src/integrations/supabase/*`, admin pages, and every non-Location/non-Route page.
 
-## Validation
+## After deploy
 
-- Re-run Schema.org validator → expect 0 errors
-- Re-run PageSpeed → expect FCP/LCP improvement; target 90+
-- Visual smoke test on `/` to confirm no layout shift from `content-visibility`
+1. Bing/Google rescan picks up clean single meta descriptions within a few crawl cycles.
+2. The 28 duplicate-title and 26 duplicate-description URLs collapse because (a) the stale Bing snapshot refreshes to the per-slug formulas already present, and (b) the new TNLocationPage uniqueness rule fixes the 7 real DB-driven collisions.
+3. No PageSpeed regression — changes are HTML-attribute-only and one tiny event listener.
 
----
-
-**One clarification before I build:** should I list a `founder` name in the OnlineBusiness schema, or omit it? (Don't want to invent a name.) Mentione Founder Name:  Reddyvaari Suresh Ganapathy Reddy
