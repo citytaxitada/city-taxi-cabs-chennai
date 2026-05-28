@@ -1,116 +1,109 @@
-# Schema Upgrade Batch 1 — Safe, Additive, Zero Business-Logic Impact
+## Plan: permanent structured-data correction
 
-Scope: items **#1 Fleet schemas**, **#2 AggregateRating alignment**, **#3 Airport subtype** from the audit. Nothing else touched. No DB migrations. No PageSpeed regression (pure JSON-LD, <2KB gz added).
+### Goal
+Fix all 6 Schema.org errors caused by invalid `departureLocation` usage and add a stronger Savaari-style `OnlineBusiness` schema without changing UI, booking logic, routes, pricing, or database behavior.
 
----
+### Root cause confirmed
+- The validator error is correct: `departureLocation` is not a valid property for `Trip`.
+- `TaxiReservation` should use `pickupLocation`, `dropoffLocation`, and `pickupTime` at the reservation level.
+- If `reservationFor` is used, it should point to the reserved service, e.g. `TaxiService`, not a `Trip` containing unsupported travel fields.
+- Current invalid sources include:
+  - `src/components/SEOHead.tsx`
+  - `index.html` static sitewide JSON-LD
+- The attached Savaari reports show a successful pattern using `OnlineBusiness`, `LocalBusiness / OnlineBusiness`, and `Product`/booking-oriented commercial schema with zero validator errors.
 
-## Phase 1 — Standardize AggregateRating (lowest risk, do first)
+### Changes I will make
 
-**Problem:** 31 `AggregateRating` occurrences drift between 4.8 / 4.9 and inconsistent `reviewCount` values. Google flags "rating inconsistency" → can suppress stars in SERP.
+#### 1. Fix all `departureLocation` errors
+Update every offending booking schema to remove unsupported `Trip.departureLocation` / `Trip.arrivalLocation` usage.
 
-**Action:**
-1. Create `src/config/ratingConfig.ts` exporting a single frozen constant:
-   ```ts
-   export const SITE_RATING = {
-     ratingValue: "4.8",
-     reviewCount: "2450",
-     bestRating: "5",
-     worstRating: "1",
-   } as const;
-   ```
-2. Grep every file emitting `"AggregateRating"` and replace inline numbers with `SITE_RATING` spread.
-   Files (from prior audit): `index.html` (static JSON-LD), `src/components/FAQ.tsx`, `src/pages/AirportTransfers.tsx`, `RoutePageTemplate.tsx`, `TNLocationPage.tsx`, `LocalityPage.tsx`, route pages (Bangalore/Pondicherry/Tirupati), `Hero.tsx`, `AboutSection.tsx`, and any in `seoConfig.ts`.
-3. `index.html` keeps inline literal values (cannot import TS) — manually set to `4.8 / 2450` to match the constant. Add a code comment linking back to `ratingConfig.ts` so future drift is obvious.
-
-**Safety:** Only string values inside existing JSON-LD blocks change. No component props, no UI text changes (visible "4.8/5" copy in Hero/FAQ already says 4.8 — verified, unchanged).
-
----
-
-## Phase 2 — Airport subtype upgrade
-
-**Problem:** `AirportTransfers.tsx` uses generic `Place` → loses airport-specific rich result eligibility.
-
-**Action:** In `src/pages/AirportTransfers.tsx` only, change the existing `Place` JSON-LD inside the page-level schema to:
+Use valid TaxiReservation shape:
 ```json
 {
-  "@type": "Airport",
-  "name": "Chennai International Airport",
-  "iataCode": "MAA",
-  "address": { "@type": "PostalAddress", "addressLocality": "Chennai", "addressRegion": "TN", "addressCountry": "IN" },
-  "geo": { "@type": "GeoCoordinates", "latitude": 12.9941, "longitude": 80.1709 }
+  "@type": "TaxiReservation",
+  "reservationStatus": "https://schema.org/ReservationPending",
+  "provider": { "@id": "https://cabschennai.in/#localbusiness" },
+  "reservationFor": { "@id": "https://cabschennai.in/#taxiservice" },
+  "pickupLocation": { "@type": "Place", "name": "Chennai" },
+  "dropoffLocation": { "@type": "Place", "name": "Destination" }
 }
 ```
-Same script tag, same location. No component or routing changes.
 
-**Safety:** Pure JSON-LD swap inside one page. Tested visually = no UI delta.
+For homepage/sitewide generic booking, keep `pickupLocation` as Chennai and omit exact `dropoffLocation` when destination is unknown, instead using service-level `areaServed`.
 
----
+#### 2. Update `SEOHead.tsx` route booking schema
+For route/location pages:
+- Keep per-URL `ReserveAction` uniqueness.
+- Move origin/destination into `TaxiReservation.pickupLocation` and `TaxiReservation.dropoffLocation`.
+- Set `reservationFor` to a valid `TaxiService` reference/name.
+- Remove all invalid `Trip.departureLocation` and `Trip.arrivalLocation` fields.
 
-## Phase 3 — Fleet (Vehicle/Car) schemas
+This should remove the repeated route-page validator errors permanently.
 
-**Problem:** Zero coverage for fleet vehicles → missing eligibility for vehicle-grid rich results.
+#### 3. Clean static `index.html` booking schema
+In the sitewide JSON-LD:
+- Fix the `ReserveAction.result.TaxiReservation` block.
+- Fix the standalone `TaxiReservation` block.
+- Remove the invalid nested `Trip.departureLocation` blocks.
+- Keep provider, booking target, business identity, ratings, reviews, and contact data intact.
 
-**Action:**
-1. Create `src/data/fleetSchemas.ts` — a typed array of 3 vehicle entries (Sedan, SUV, Tempo Traveller) sourced from existing `vehicle-specifications-data` memory (Swift Dzire / Innova Crysta / Force Traveller). Each entry produces a `Car` JSON-LD with: `@type: Car`, `name`, `brand`, `model`, `vehicleSeatingCapacity`, `fuelType`, `numberOfDoors`, `cargoVolume`, plus nested `offers` (`Offer` with `priceCurrency: INR`, `price` = base km rate, `availability: InStock`, `seller: { @id: '#localbusiness' }`) and `aggregateRating` (using `SITE_RATING` from Phase 1).
-2. Inject as a single `<script type="application/ld+json">` containing an `ItemList` of the 3 `Car` entities into:
-   - `src/pages/Tariff.tsx` (most relevant — that's where vehicles are listed)
-   - `src/pages/LuxuryCarRental.tsx` (luxury-only subset is fine — single SUV entry already covers Fortuner)
-   - `src/pages/TempoTravellerChennai.tsx` (Tempo entry only)
-3. Use `TaxiVehicleUsage` value on `Car.vehicleConfiguration` to match Google's taxi-fleet hint.
+#### 4. Add dedicated Savaari-style `OnlineBusiness` node
+Even though the current static schema has `@type: ["LocalBusiness", "OnlineBusiness"]`, I will add a separate explicit `OnlineBusiness` entity so validators and AI search parsers detect it clearly.
 
-**Safety:**
-- Additive only — no existing schema removed.
-- Wrapped in `<Helmet>` per existing convention so Helmet dedupes correctly.
-- No new images, no new components, no DB writes.
-- Renders only on 3 pages already in production routing.
+It will include relevant taxi-booking features inspired by Savaari but adapted only to City Cabs Chennai:
+- `@type: "OnlineBusiness"`
+- `@id: "https://cabschennai.in/#onlinebusiness"`
+- name, URL, logo, image
+- description focused on online cab booking
+- founding date and founder
+- sameAs social links
+- contactPoint
+- currenciesAccepted and paymentAccepted
+- areaServed: Chennai, Tamil Nadu, South India, India
+- hasOfferCatalog: outstation one-way, round trip, airport taxi, local rental, tempo traveller, luxury car rental
+- potentialAction: valid `ReserveAction` pointing to `#booking`
 
----
+#### 5. Preserve existing high-value schemas
+I will not remove working schema blocks unless they directly cause validation errors.
+Preserved:
+- Organization
+- LocalBusiness
+- TaxiService
+- AggregateRating 4.8 standard
+- Review objects on homepage
+- OfferCatalog
+- WebPage
+- BreadcrumbList
+- GeoShape
+- Fleet `Car` ItemList added previously
+- Airport `Airport` subtype added previously
 
-## Phase 4 — Validation gate before publish (mandatory)
+#### 6. Cross-validation against Savaari report
+Apply only the relevant features from the attached Savaari reports:
+- Explicit OnlineBusiness identity: yes
+- Strong sameAs links: yes
+- Cab-service description and offer catalog: yes
+- Booking action: yes, but with Schema.org-valid TaxiReservation fields
+- Product schema: keep limited to existing vehicle/fleet pages only; do not force generic Product onto every service page because the project memory says homepage should avoid generic Product schema and Google can flag service-as-product misuse.
 
-Run **in order**, only proceed if each passes:
-1. `bun run build` — confirm no TS or build error.
-2. `node scripts/audit-seo-uniqueness.mjs` — confirm rating constant resolved in built HTML.
-3. Manually paste 5 representative URLs into Google Rich Results Test mentally / via fetch:
-   - `/` (homepage), `/tariff`, `/airport-transfers`, `/chennai-to-tirupati-taxi`, `/luxury-car-rental`.
-   Confirm each returns: LocalBusiness ✓, ReserveAction ✓, FAQPage where applicable ✓, **no parsing errors**, **single AggregateRating value** sitewide.
-4. View page source on `/airport-transfers` → verify `Airport` + `iataCode: MAA` present.
-5. View page source on `/tariff` → verify `ItemList > Car[3]` present with offers.
+### Files to edit
+- `src/components/SEOHead.tsx`
+- `index.html`
 
-If any check fails → revert that phase only, do not ship partial.
+Potentially only these two files are required for the six `departureLocation` errors and the missing explicit OnlineBusiness detection.
 
----
+### Validation after implementation
+After changes are made, I will verify by:
+- Searching the codebase to confirm no invalid `departureLocation` or `arrivalLocation` remains in JSON-LD.
+- Checking that `TaxiReservation` now uses `pickupLocation` / `dropoffLocation` correctly.
+- Confirming `OnlineBusiness` exists as a dedicated node.
+- Running the available project validation/test command if appropriate.
 
-## What this plan does NOT touch
-
-- ❌ No DB migrations / no Supabase changes
-- ❌ No edge functions
-- ❌ No `index.html` structure (only the rating string)
-- ❌ No sitemap, robots, hreflang, canonical
-- ❌ No business logic, booking flow, pricing engine
-- ❌ No UI components, styling, or routes
-- ❌ No PageSpeed-affecting assets
-
-## Files to be edited / created
-
-**New (2):**
-- `src/config/ratingConfig.ts`
-- `src/data/fleetSchemas.ts`
-
-**Edited (rating literal swap only) — ~10 files:**
-- `index.html` (string only)
-- `src/components/FAQ.tsx`, `src/components/Hero.tsx`, `src/components/AboutSection.tsx`
-- `src/pages/AirportTransfers.tsx` (+ Airport subtype)
-- `src/pages/routes/RoutePageTemplate.tsx`
-- `src/pages/TNLocationPage.tsx`, `src/pages/LocalityPage.tsx`
-- `src/pages/ChennaiToBangaloreTaxi.tsx`, `src/pages/ChennaiToPondicherryTaxi.tsx`, `src/pages/ChennaiToTirupatiCab.tsx`
-- `src/config/seoConfig.ts` (if literal present)
-
-**Edited (fleet schema injection) — 3 files:**
-- `src/pages/Tariff.tsx`, `src/pages/LuxuryCarRental.tsx`, `src/pages/TempoTravellerChennai.tsx`
-
-## Memory updates after ship
-- Update `mem://seo/centralized-template-architecture` — note that `SITE_RATING` is now the single source of truth for `AggregateRating`.
-- Add `mem://seo/fleet-vehicle-schemas` — Car/ItemList coverage on Tariff/Luxury/Tempo pages.
-
-Estimated impact: +5-12% CTR on vehicle-intent queries, removes rating-inconsistency risk, unlocks airport-transfer rich result.
+### Safety
+- No UI changes.
+- No routing changes.
+- No booking form logic changes.
+- No pricing changes.
+- No database/backend changes.
+- No sitemap/canonical/hreflang changes.
+- Schema-only, additive/corrective update.
