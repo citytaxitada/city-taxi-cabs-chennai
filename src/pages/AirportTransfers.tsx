@@ -235,6 +235,26 @@ const AirportTransfers = () => {
             "text": faq.answer
           }
         }))
+      },
+      {
+        "@type": "Airport",
+        "@id": "https://cabschennai.in/airport-transfers#airport",
+        "name": "Chennai International Airport",
+        "iataCode": "MAA",
+        "url": "https://www.aai.aero/en/airports/chennai",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "GST Road, Meenambakkam",
+          "addressLocality": "Chennai",
+          "addressRegion": "Tamil Nadu",
+          "postalCode": "600027",
+          "addressCountry": "IN"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 12.9941,
+          "longitude": 80.1709
+        }
       }
     ]
   };
