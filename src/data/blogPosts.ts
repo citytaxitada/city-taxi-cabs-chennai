@@ -4,6 +4,8 @@
 
 export interface BlogFAQ { question: string; answer: string }
 export interface BlogSection { heading: string; id: string; body?: string[]; list?: string[] }
+export interface BlogPlace { name: string; lat: number; lng: number; type?: 'TouristAttraction' | 'TrainStation' | 'Airport' | 'CollegeOrUniversity' | 'Place' }
+export interface BlogHowToStep { name: string; text: string }
 export interface BlogPost {
   slug: string;
   title: string;            // <60 chars (page <title>)
@@ -24,10 +26,16 @@ export interface BlogPost {
   faqs: BlogFAQ[];          // 6–8 Q&A → FAQPage schema
   relatedRoutes: { label: string; href: string }[];
   relatedReads: { label: string; href: string }[];
+  // AEO/GEO/AI-search enrichments (all optional)
+  places?: BlogPlace[];                          // primary Place entities → Article.about + WebPage.contentLocation
+  mentions?: BlogPlace[];                        // secondary Place entities → Article.mentions
+  audienceType?: string;                         // → Article.audience (e.g. "Students", "Families", "Travelers")
+  travelGuide?: boolean;                         // when true, Article @type becomes ["Article","TravelGuide"]
+  howTo?: { name: string; description: string; steps: BlogHowToStep[] };  // → HowTo schema node
 }
 
 const AUTHOR = 'City Cabs Editorial Team';
-const TODAY = '2026-05-25';
+const TODAY = '2026-05-29';
 
 export const blogPosts: BlogPost[] = [
   {
