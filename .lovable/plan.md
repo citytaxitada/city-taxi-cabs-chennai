@@ -1,85 +1,54 @@
-## Audit: Gemini's 5-point checklist vs current project state
+## Findings (verified, not assumed)
 
-I cross-checked every Gemini recommendation against the live code. Here is the honest verdict before any changes:
+### 1) Soft 404 — 11 URLs (real bug)
+All 11 URLs return HTTP 200 with rich route data in `routeContent.ts` (400–530 chars each) and valid metadata in the prerender manifest. **Root cause** is in `scripts/vite-plugin-prerender.mjs`:
 
+- The body injector renders the per-route `<h1>` + intro into a div styled `position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden` (line 406). Google's Soft 404 classifier treats hidden/off-screen content as low value — so the **first-pass HTML snapshot** Googlebot sees is effectively an empty SPA shell identical to every other URL.
+- This explains why only some URLs are flagged: pages with heavier React-hydrated content (homepage, services, tariff) pass; pages relying on the prerender block alone (deep route + locality pages) trip the heuristic.
 
-| #   | Gemini suggestion                                    | Current state                                                                                                                                                                                                 | Verdict                                                                                                                                                                             |
-| --- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Switch `@type` from `OnlineBusiness` → `TaxiService` | `TaxiService` schema **already exists** as a separate node in `src/pages/Index.tsx` (#taxiservice), alongside `LocalBusiness` + `OnlineBusiness` in `index.html`. All three coexist and are linked via `@id`. | **Already done — do NOT replace.** Replacing `OnlineBusiness` would lose the booking/payment signals Google reads for online businesses. Keeping all three is stronger, not weaker. |
-| 2   | Add `priceSpecification` to OfferCatalog             | Index.tsx OfferCatalog **already has** `priceSpecification` with INR currency on 4 offers. The `index.html` OnlineBusiness OfferCatalog has 6 offers **without prices**.                                      | **Partial gap — safe to enrich** the index.html catalog with prices. (available in the website or as per the tariff)                                                                |
-| 3   | Fix `href="tel:..."` (remove space)                  | Footer.tsx line 211 and index.html line 324 already use `tel:+918428297982` (no space). Gemini's screenshot showed an old `+91 84282 97982` text label, not the href.                                         | **Already correct.** Gemini misread the visible label as the href.                                                                                                                  |
-| 4   | `sameAs` → Google Business Profile URL               | Current `sameAs` lists FB, X, Instagram, LinkedIn, YouTube. **GBP URL is missing.**                                                                                                                           | **Genuine gap.** Needs your GBP short URL. ([https://maps.google.com/?cid=15051048667743216335](https://maps.google.com/?cid=15051048667743216335))                                 |
-| 5   | FAQPage schema on route landing pages                | `FAQ.tsx` component already emits FAQPage JSON-LD and is used across route pages, locality pages, policy pages.                                                                                               | **Already done.**                                                                                                                                                                   |
+### 2) Alternate page with proper canonical — 2 URLs
+- `https://cabschennai.in/?pickup=Chennai+Airport&vehicle=sedan` — **NOT a bug.** The booking form generates query-string variants; Google correctly consolidates them to `/`. Validation "failed" only because Google retries — it will pass once it stops re-crawling the variant. No code change needed; we can disallow `?pickup=` in robots.txt to stop the noise.
+- `https://cabschennai.in/best-practices` — **real bug.** Page sets `<SEOHead noIndex />` (line 159), but the URL **is listed in `sitemap-pages.xml`**. Contradictory signals (sitemap says index / page says noindex) → "Alternate page". Fix: remove `/best-practices` from `sitemap-pages.xml` (the page is staff/reference content, correctly noindexed).
 
-
-Plus from the screenshots:
-
-- `BreadcrumbList` on hub-spoke pages → **already done** (used on 25+ pages).
-- `areaServed` with `postalCode` for localities → **partial gap**, could be added on locality pages.
-- Reverse "Return Route" internal link → **partial gap**.
-- `defer`/`async` on heavy scripts → **already done** (GA4 deferred 3s after load).
+### 3) Product snippets (screenshot 3)
+0 Invalid / 0 Valid. The historical Product schema was intentionally removed (replaced with `Car` + `TaxiService` per `Tariff.tsx` comment). The "Missing field aggregateRating/author/review" rows show **0 items each** — informational only. **No action.**
 
 ---
 
-## Plan — only the genuine gaps, production-safe
+## Plan (safe, additive)
 
-### Phase 1 — Schema enrichment (zero risk, additive only)
+### Phase A — Fix Soft 404 (prerender visibility)
+Edit only `scripts/vite-plugin-prerender.mjs` line ~406 (`bodyInjectorScript`):
 
-**1.1 Add prices to `index.html` OnlineBusiness OfferCatalog** (lines 291–302)
-Add `price` + `priceCurrency: INR` + `priceSpecification` to each of the 6 offers, matching the values already used in `Index.tsx` and the Tariff page so there is no contradiction:
+1. Change the prerender content `div` from off-screen-hidden to **visible above #root** with minimal styling (matches the styled-fallback used in `renderHtml` for `.html` variants — already proven SEO-safe).
+2. Render visible `<h1>`, `<p>` (intro), a NAP block (phone/email), and a `<ul>` of the route highlights — copy the same structure the `.html` variant uses, just truncated.
+3. Keep the `data-prerender="1"` attribute so the existing cleanup hook in `src/main.tsx` removes it after React hydrates (no visual flash for real users — runs in <100 ms).
+4. Add `<meta name="robots" content="index,follow">` inside the injector for safety (overrides any cached noindex from earlier deploys).
 
-- Outstation One-Way Drop → ₹15/km (UnitPriceSpecification)
-- Outstation Round Trip → ₹14/km
-- Chennai Airport Transfers → ₹700 flat
-- Local Hourly Rental → ₹2200 (8hr/80km)
-- Tempo Traveller → ₹26/km
-- Luxury Car Rental → ₹23/km  
-Keeps existing offer names + IDs untouched.
+Result: Googlebot's pre-render snapshot of every deep URL contains unique, visible H1 + intro + highlights — Soft 404 heuristic clears.
 
-**1.2 Add Google Business Profile URL to `sameAs**`
-Append the GBP link to `sameAs` arrays in: ([https://maps.google.com/?cid=15051048667743216335)](https://maps.google.com/?cid=15051048667743216335)
+### Phase B — Fix Alternate-page warnings
+1. Edit `public/sitemap-pages.xml`: remove the `<url><loc>https://cabschennai.in/best-practices</loc>…</url>` block.
+2. Edit `public/robots.txt`: add `Disallow: /?pickup=` and `Disallow: /*?vehicle=` to stop Google from re-crawling form-state URLs. Keep `/` allowed.
+3. Re-run `node scripts/refresh-sitemap-index.mjs` so the legacy `/sitemap.xml` mirror stays in sync.
 
-- `index.html` Organization, LocalBusiness, OnlineBusiness nodes
-- `src/pages/Index.tsx` Organization node
-⚠ I need the GBP URL from you — see question below.
+### Phase C — Validation (no deploy needed, ~2 min)
+1. `node -e` smoke test on `scripts/vite-plugin-prerender.mjs` (parse + invoke `renderHtml` on one route to confirm no regression).
+2. `node scripts/validate-sitemap.mjs` — sitemap quality gate must still pass.
+3. After deploy: `curl -s https://cabschennai.in/chennai-to-arakkonam-taxi | grep -oE '<h1[^>]*>[^<]+'` — should show route-specific H1, not the generic shell.
+4. In GSC: hit "Validate fix" on both **Soft 404** and **Alternate page** reports.
 
-### Phase 2 — Locality precision (low risk, additive)
+### Files touched
+- `scripts/vite-plugin-prerender.mjs` (single function body — `bodyInjectorScript`)
+- `public/sitemap-pages.xml` (remove 1 entry)
+- `public/sitemap.xml` (auto-regenerated by refresh script)
+- `public/robots.txt` (add 2 Disallow lines)
 
-**2.1 Add `postalCode` array inside `areaServed` on `LocalityPage.tsx**`
-For each locality page, emit an `AdministrativeArea` entry with the locality's pincode. Pincode data already exists in `src/data/chennaiLocalities.ts`. No layout change — schema only.  
-If needed add the locality pincode  for all 11 areas served in the schma)
+### Files NOT touched (deliberate)
+- `index.html` schemas — Product snippets is informational, no change
+- Any React component — issue is in prerender, not in app code
+- `src/pages/BestPractices.tsx` — keep the page noindex; only remove from sitemap
 
-### Phase 3 — Internal link graph (low risk)
-
-**3.1 "Return Route" reverse link on route pages**
-On `RoutePageTemplate.tsx`, add a small "Return Trip" card linking to the reverse route (e.g. Chennai→Kanchipuram page links to Kanchipuram→Chennai). Uses existing `allRoutes.ts` data. One new component slot, no new dependency.
-
-### What I will NOT do (and why)
-
-- ❌ Replace `OnlineBusiness` with `TaxiService` as root type — Gemini's advice is wrong for this site. `TaxiService` already exists as a child node. Replacing the root would drop already-validated rich results.
-- ❌ Touch `<a href="tel:...">` — already correct.
-- ❌ Add FAQPage to route pages — already present via FAQ component.
-- ❌ Defer/async script changes — already implemented.
-
-### Files changed
-
-- `index.html` (Phase 1.1, 1.2)
-- `src/pages/Index.tsx` (Phase 1.2)
-- `src/pages/LocalityPage.tsx` (Phase 2.1)
-- `src/pages/routes/RoutePageTemplate.tsx` (Phase 3.1)
-
-### Validation after build
-
-- `node -e` JSON-LD parse for index.html
-- Rich Results Test on `/`, one locality page, one route page
-- Confirm schema count stays ≥ 6 (target 7–8 on `/`)
-
----
-
-### One question before I proceed
-
-What is your **Google Business Profile short URL**? It looks like `https://g.page/CityCabsChennai` or `https://maps.app.goo.gl/XXXX` or `https://www.google.com/maps/place/?cid=NNNN`. Without it, Phase 1.2 cannot complete (the whole point is GBP coordinate matching for local SEO).  
-  
-[https://maps.google.com/?cid=15051048667743216335](https://maps.google.com/?cid=15051048667743216335)
-
-If you don't have a GBP yet, I'll skip 1.2 and proceed with the rest.
+### Risk
+- **Low.** Phase A only changes pre-React HTML that React replaces on mount (no user-visible change). Phase B drops a noindexed page from sitemap (Google preferred behavior). Phase C is read-only validation.
+- Rollback: revert the single edit in `vite-plugin-prerender.mjs`; rerun build.
