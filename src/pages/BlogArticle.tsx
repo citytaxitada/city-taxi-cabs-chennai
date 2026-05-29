@@ -18,95 +18,133 @@ const buildSchemaGraph = (post: BlogPost) => {
     post.sections.reduce((acc, s) => acc + (s.body ?? []).join(" ").split(/\s+/).length + (s.list?.length ?? 0) * 8, 0) +
     post.faqs.reduce((acc, f) => acc + f.question.split(/\s+/).length + f.answer.split(/\s+/).length, 0);
 
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "@id": `${url}#article`,
-        headline: post.title,
-        alternativeHeadline: post.h1,
-        description: post.description,
-        image: { "@type": "ImageObject", url: post.image, width: 1200, height: 630 },
-        datePublished: `${post.datePublished}T00:00:00+05:30`,
-        dateModified: `${post.dateModified}T00:00:00+05:30`,
-        author: { "@type": "Organization", name: post.author, url: SITE },
-        publisher: { "@id": `${url}#organization` },
-        mainEntityOfPage: { "@id": `${url}#webpage` },
-        articleSection: post.category,
-        keywords: post.keywords.join(", "),
-        wordCount,
-        inLanguage: "en-IN",
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${url}#breadcrumb`,
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
-          { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}/blog` },
-          { "@type": "ListItem", position: 3, name: post.h1, item: url },
-        ],
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${url}#faq`,
-        mainEntity: post.faqs.map((f) => ({
-          "@type": "Question",
-          name: f.question,
-          acceptedAnswer: { "@type": "Answer", text: f.answer },
-        })),
-      },
-      {
-        "@type": "WebPage",
-        "@id": `${url}#webpage`,
-        url,
-        name: post.title,
-        description: post.description,
-        isPartOf: { "@id": `${SITE}/blog#website` },
-        primaryImageOfPage: { "@type": "ImageObject", url: post.image },
-        datePublished: `${post.datePublished}T00:00:00+05:30`,
-        dateModified: `${post.dateModified}T00:00:00+05:30`,
-        breadcrumb: { "@id": `${url}#breadcrumb` },
-        speakable: {
-          "@type": "SpeakableSpecification",
-          cssSelector: ["#article-intro", "#article-tldr", ".faq-question"],
-        },
-      },
-      {
-        "@type": "Organization",
-        "@id": `${url}#organization`,
-        name: "City Cabs Chennai",
-        url: SITE,
-        logo: { "@type": "ImageObject", url: `${SITE}/logo.png`, width: 250, height: 60 },
-        sameAs: [
-          "https://www.facebook.com/cabschennai",
-          "https://www.instagram.com/cabschennai",
-          "https://www.linkedin.com/company/cabschennai",
-        ],
-        contactPoint: { "@type": "ContactPoint", telephone: "+91-8428297982", contactType: "Customer Service" },
-      },
-      {
-        "@type": "LocalBusiness",
-        "@id": `${url}#localbusiness`,
-        name: "City Cabs Chennai",
-        image: `${SITE}/og-image.jpg`,
-        telephone: "+91-8428297982",
-        url: SITE,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
-          addressLocality: "Chennai",
-          addressRegion: "Tamil Nadu",
-          postalCode: "600101",
-          addressCountry: "IN",
-        },
-        geo: { "@type": "GeoCoordinates", latitude: 13.0827, longitude: 80.2707 },
-        areaServed: { "@type": "State", name: "Tamil Nadu" },
-        aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", reviewCount: "1850", ratingCount: "2450", bestRating: "5", worstRating: "1" },
-        priceRange: "₹₹",
-      },
-    ],
+  // Map BlogPlace → schema.org Place node with geo
+  const toPlaceNode = (p: { name: string; lat: number; lng: number; type?: string }) => ({
+    "@type": p.type || "Place",
+    name: p.name,
+    geo: { "@type": "GeoCoordinates", latitude: p.lat, longitude: p.lng },
+  });
+
+  const aboutNodes = (post.places ?? []).map(toPlaceNode);
+  const mentionsNodes = (post.mentions ?? []).map(toPlaceNode);
+
+  const articleNode: Record<string, unknown> = {
+    "@type": post.travelGuide ? ["Article", "TravelGuide"] : "Article",
+    "@id": `${url}#article`,
+    headline: post.title,
+    alternativeHeadline: post.h1,
+    description: post.description,
+    image: { "@type": "ImageObject", url: post.image, width: 1200, height: 630 },
+    datePublished: `${post.datePublished}T00:00:00+05:30`,
+    dateModified: `${post.dateModified}T00:00:00+05:30`,
+    author: { "@type": "Organization", name: post.author, url: SITE },
+    publisher: { "@id": `${url}#organization` },
+    mainEntityOfPage: { "@id": `${url}#webpage` },
+    articleSection: post.category,
+    keywords: post.keywords.join(", "),
+    wordCount,
+    inLanguage: "en-IN",
   };
+  if (aboutNodes.length) articleNode.about = aboutNodes;
+  if (mentionsNodes.length) articleNode.mentions = mentionsNodes;
+  if (post.audienceType) {
+    articleNode.audience = { "@type": "Audience", audienceType: post.audienceType };
+  }
+
+  const webPageNode: Record<string, unknown> = {
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: post.title,
+    description: post.description,
+    isPartOf: { "@id": `${SITE}/blog#website` },
+    primaryImageOfPage: { "@type": "ImageObject", url: post.image },
+    datePublished: `${post.datePublished}T00:00:00+05:30`,
+    dateModified: `${post.dateModified}T00:00:00+05:30`,
+    breadcrumb: { "@id": `${url}#breadcrumb` },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["#article-intro", "#article-tldr", ".faq-question"],
+    },
+  };
+  if (aboutNodes.length) {
+    webPageNode.contentLocation = aboutNodes[0];
+    webPageNode.spatialCoverage = aboutNodes;
+  }
+
+  const graph: Record<string, unknown>[] = [
+    articleNode,
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${url}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+        { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}/blog` },
+        { "@type": "ListItem", position: 3, name: post.h1, item: url },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      mainEntity: post.faqs.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: { "@type": "Answer", text: f.answer },
+      })),
+    },
+    webPageNode,
+    {
+      "@type": "Organization",
+      "@id": `${url}#organization`,
+      name: "City Cabs Chennai",
+      url: SITE,
+      logo: { "@type": "ImageObject", url: `${SITE}/logo.png`, width: 250, height: 60 },
+      sameAs: [
+        "https://www.facebook.com/cabschennai",
+        "https://www.instagram.com/cabschennai",
+        "https://www.linkedin.com/company/cabschennai",
+      ],
+      contactPoint: { "@type": "ContactPoint", telephone: "+91-8428297982", contactType: "Customer Service" },
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": `${url}#localbusiness`,
+      name: "City Cabs Chennai",
+      image: `${SITE}/og-image.jpg`,
+      telephone: "+91-8428297982",
+      url: SITE,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
+        addressLocality: "Chennai",
+        addressRegion: "Tamil Nadu",
+        postalCode: "600101",
+        addressCountry: "IN",
+      },
+      geo: { "@type": "GeoCoordinates", latitude: 13.0827, longitude: 80.2707 },
+      areaServed: { "@type": "State", name: "Tamil Nadu" },
+      aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", reviewCount: "1850", ratingCount: "2450", bestRating: "5", worstRating: "1" },
+      priceRange: "₹₹",
+    },
+  ];
+
+  if (post.howTo) {
+    graph.push({
+      "@type": "HowTo",
+      "@id": `${url}#howto`,
+      name: post.howTo.name,
+      description: post.howTo.description,
+      inLanguage: "en-IN",
+      step: post.howTo.steps.map((s, i) => ({
+        "@type": "HowToStep",
+        position: i + 1,
+        name: s.name,
+        text: s.text,
+      })),
+    });
+  }
+
+  return { "@context": "https://schema.org", "@graph": graph };
 };
 
 const BlogArticle = () => {

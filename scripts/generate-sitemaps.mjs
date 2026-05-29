@@ -104,6 +104,7 @@ const pages = [
   { path: '/blog/chennai-to-tirupati-one-day-trip-guide-2026', priority: '0.7', changefreq: 'monthly' },
   { path: '/blog/best-time-to-visit-pondicherry-from-chennai', priority: '0.7', changefreq: 'monthly' },
   { path: '/blog/chennai-airport-to-omr-cab-fare-guide', priority: '0.7', changefreq: 'monthly' },
+  { path: '/blog/chennai-to-sri-city-cab-guide-krea-university', priority: '0.8', changefreq: 'monthly' },
   // Tier-5 legal/trust (required for indexing, low priority)
   { path: '/privacy-policy', priority: '0.3', changefreq: 'yearly' },
   { path: '/terms-conditions', priority: '0.3', changefreq: 'yearly' },
@@ -260,6 +261,7 @@ const PRIORITY_PATHS = new Set([
   '/blog/chennai-to-tirupati-one-day-trip-guide-2026',
   '/blog/best-time-to-visit-pondicherry-from-chennai',
   '/blog/chennai-airport-to-omr-cab-fare-guide',
+  '/blog/chennai-to-sri-city-cab-guide-krea-university',
 ]);
 
 const allEntries = [
