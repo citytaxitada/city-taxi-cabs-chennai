@@ -56,7 +56,7 @@ export const blogPosts: BlogPost[] = [
       'Chennai is one of India\'s best-positioned base cities for short trips — UNESCO World Heritage temples, French colonial towns, hill stations, lakes, beaches and bird sanctuaries are all within a single tank of fuel. This guide ranks the 10 best tourist destinations within 300 km of Chennai by drive time, things to do, accommodation availability and (most importantly for planners) realistic one-way cab fares from City Cabs Chennai as of May 2026.',
     tldr: [
       'Shortest trip: Mahabalipuram (58 km, 1h 15m) — UNESCO Shore Temple + beach combo',
-      'Most popular weekender: Pondicherry (165 km, 3h) — French Quarter, Auroville, Promenade',
+      'Most popular weekender: Pondicherry (150 km via ECR, 3.5h) — French Quarter, Auroville, Promenade',
       'Best hill station under 4 hrs: Yelagiri (235 km, 4h) — small but cool, family-friendly',
       'Best spiritual day-trip: Tirupati (140 km, 3h) — Lord Venkateswara darshan',
       'One-way sedan fares range ₹1,200 (Mahabalipuram) to ₹6,500 (Yelagiri); SUVs add ~40%',
@@ -74,8 +74,8 @@ export const blogPosts: BlogPost[] = [
         heading: '2. Pondicherry — French Quarter, Auroville & Promenade',
         id: 'pondicherry',
         body: [
-          'At 165 km via ECR (3 hours), Pondicherry is the highest-rated weekend destination from Chennai. The mustard-yellow French Quarter (White Town), the 1.5 km seafront Promenade, Sri Aurobindo Ashram and the international township of Auroville give 2-day visitors plenty to cover.',
-          'Sedan one-way fare is ₹2,500–₹2,800; round-trip (with overnight halt and driver bata) is ₹6,500–₹7,500. Tip: book a one-way drop so you can stay flexible with the return — Pondicherry is small enough to explore on foot or by rented two-wheeler once you arrive.',
+          'At 150 km via ECR (about 3.5 hours), Pondicherry is the highest-rated weekend destination from Chennai. The mustard-yellow French Quarter (White Town), the 1.5 km seafront Promenade, Sri Aurobindo Ashram and the international township of Auroville give 2-day visitors plenty to cover.',
+          'Sedan one-way fare from City Cabs Chennai starts at ₹3,000; SUV (Innova/Crysta/Ertiga) ₹4,500; 12-seater Tempo Traveller ₹11,600. Round-trip (with overnight halt and driver bata) is ₹6,500–₹7,500 for a sedan. Tip: book a one-way drop so you can stay flexible on the return — and let City Cabs handle the safe, on-time pickup while you focus on the memories.',
         ],
       },
       {
@@ -145,8 +145,8 @@ export const blogPosts: BlogPost[] = [
     ],
     faqs: [
       { question: 'What is the closest tourist destination to Chennai?', answer: 'Mahabalipuram at 58 km (1h 15m) is the closest major destination — a UNESCO World Heritage town with the 7th-century Shore Temple, Pancha Rathas, and beach access.' },
-      { question: 'Which is the best weekend trip from Chennai?', answer: 'Pondicherry (165 km, 3h) is consistently the top-rated weekend trip thanks to its French Quarter, Promenade, Auroville, and excellent food scene. 2 days/1 night is ideal.' },
-      { question: 'How much does a Chennai to Pondicherry cab cost?', answer: 'One-way sedan from City Cabs is ₹2,500–₹2,800; round-trip with overnight halt is ₹6,500–₹7,500 including driver bata. SUVs cost roughly 40% more.' },
+      { question: 'Which is the best weekend trip from Chennai?', answer: 'Pondicherry (150 km via ECR, ~3.5h) is consistently the top-rated weekend trip thanks to its French Quarter, Promenade, Auroville, and excellent food scene. 2 days/1 night is ideal.' },
+      { question: 'How much does a Chennai to Pondicherry cab cost?', answer: 'One-way drop fare from City Cabs Chennai starts at ₹3,000 for a sedan, ₹4,500 for an SUV and ₹11,600 for a 12-seater Tempo Traveller. Round-trip with overnight halt is ₹6,500–₹7,500 including driver bata.' },
       { question: 'Which hill station is closest to Chennai?', answer: 'Yelagiri at 235 km (4h) is the closest true hill station with year-round cool weather. Yercaud and Kolli Hills are at 360 km. Ooty and Kodaikanal are longer 8–9 hour drives.' },
       { question: 'Can I visit Tirupati in one day from Chennai?', answer: 'Yes. Most pilgrims book a midnight pickup, do early-morning darshan at Tirumala, and return by evening — a 16–18 hour round trip. Sedan package ₹4,500–₹5,500.' },
       { question: 'When is the best time to see flamingos at Pulicat Lake?', answer: 'October through March, with peak flamingo numbers in December–February. Visit at dawn for the best viewing and lighting.' },
