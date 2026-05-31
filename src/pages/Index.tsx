@@ -180,6 +180,90 @@ const Index = () => {
           }
         ]
       },
+      // Standalone Service nodes (AEO/GEO surface area for AI search engines —
+      // Perplexity, ChatGPT Search, Gemini, Claude) — each marquee service gets
+      // its own @id so it can be cited individually. Mirrors OfferCatalog above
+      // but exposes Service.@type at the top level of the graph.
+      {
+        "@type": "Service",
+        "@id": "https://cabschennai.in/#service-oneway",
+        "name": "Chennai Outstation One-Way Drop Taxi",
+        "serviceType": "Drop Taxi",
+        "provider": { "@id": "https://cabschennai.in/#organization" },
+        "areaServed": [
+          { "@type": "City", "name": "Chennai" },
+          { "@type": "City", "name": "Pondicherry" },
+          { "@type": "City", "name": "Bangalore" },
+          { "@type": "City", "name": "Tirupati" },
+          { "@type": "City", "name": "Vellore" },
+          { "@type": "City", "name": "Madurai" }
+        ],
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "INR",
+          "price": "14",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "14",
+            "priceCurrency": "INR",
+            "unitText": "per kilometer"
+          },
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://cabschennai.in/#service-roundtrip",
+        "name": "Chennai Round Trip Outstation Cab",
+        "serviceType": "Round Trip Taxi",
+        "provider": { "@id": "https://cabschennai.in/#organization" },
+        "areaServed": [
+          { "@type": "State", "name": "Tamil Nadu" },
+          { "@type": "State", "name": "Karnataka" },
+          { "@type": "State", "name": "Andhra Pradesh" },
+          { "@type": "State", "name": "Kerala" }
+        ],
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "INR",
+          "price": "13",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "13",
+            "priceCurrency": "INR",
+            "unitText": "per kilometer"
+          },
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://cabschennai.in/#service-airport",
+        "name": "Chennai International Airport Transfer",
+        "serviceType": "Airport Transfer",
+        "provider": { "@id": "https://cabschennai.in/#organization" },
+        "areaServed": { "@type": "City", "name": "Chennai" },
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "INR",
+          "price": "600",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://cabschennai.in/#service-local",
+        "name": "Chennai Local 8hr/80km Rental Package",
+        "serviceType": "Local Hourly Rental",
+        "provider": { "@id": "https://cabschennai.in/#organization" },
+        "areaServed": { "@type": "City", "name": "Chennai" },
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "INR",
+          "price": "2200",
+          "availability": "https://schema.org/InStock"
+        }
+      },
       // Note: AggregateRating and Reviews are nested inside LocalBusiness above
       // WebPage schema with dynamic dateModified
       {

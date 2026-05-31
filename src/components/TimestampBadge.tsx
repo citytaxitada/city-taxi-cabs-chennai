@@ -25,7 +25,8 @@ const TimestampBadge = ({ className = "" }: TimestampBadgeProps) => {
     <div className={`inline-flex items-center gap-2 px-3 py-1.5 bg-card border border-border/50 rounded-full shadow-sm ${className}`}>
       <img 
         src={logo} 
-        alt="" 
+        alt=""
+        aria-hidden="true"
         className="w-5 h-5 object-contain"
         width="20"
         height="20"
