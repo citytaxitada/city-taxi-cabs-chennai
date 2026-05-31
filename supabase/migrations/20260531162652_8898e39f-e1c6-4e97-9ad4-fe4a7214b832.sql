@@ -1,0 +1,1 @@
+DELETE FROM public.bookings WHERE customer_name IN ('DIAG TEST','DIAG TEST2','POST-FIX VERIFY');
