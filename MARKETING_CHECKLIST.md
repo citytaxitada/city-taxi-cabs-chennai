@@ -82,3 +82,44 @@ Schedule via `pg_cron` once GBP Place ID is set.
 **Bottom line:** the website now does its job. From here, ranking #1 is a
 function of **reviews + citations + backlinks** — three off-page workstreams
 the user/marketing team owns.
+
+---
+
+## Domain Authority Lift Playbook (added 2026-05-31)
+
+Current baseline: Moz DA **5**, Semrush AS **9**, 5 dofollow backlinks from 1 referring domain (`mambazham.in`). Target: DA 15 in 60 days, DA 25 in 6 months.
+On-page SEO does not move DA — backlinks do. Run this playbook weekly.
+
+### Week 1 — Free high-DA business listings (target +10 referring domains)
+- [ ] JustDial business profile (DA 80) — claim "City Cabs Chennai" listing, add website link
+- [ ] Sulekha vendor profile (DA 73)
+- [ ] IndiaMART seller account (DA 74)
+- [ ] Yellow Pages India (DA 60)
+- [ ] AskLaila listing (DA 50)
+- [ ] TradeIndia profile (DA 65)
+- [ ] Google Business Profile — verify and add website (DA 100)
+- [ ] Bing Places (DA 95)
+- [ ] Apple Business Connect (DA 100)
+- [ ] TripAdvisor cab operator listing (DA 93)
+
+### Week 2–4 — Niche & authority (target +15 referring domains)
+- [ ] MakeMyTrip cab vendor application
+- [ ] Yatra / ixigo cab vendor onboarding
+- [ ] Wikidata entity "City Cabs Chennai" linking cabschennai.in
+- [ ] TTDC (Tamil Nadu Tourism) partner vendor application
+- [ ] Krea University / IFMR vendor directory — leverage 11-year relationship since 2015
+- [ ] Sri City corporate-park supplier directory
+- [ ] Hindustan / Madras Chamber of Commerce member listing
+- [ ] Chennai Airport ground-transport partner link
+- [ ] Pondicherry / Yelagiri hotel concierge link-swap (5 hotels)
+
+### Ongoing — Content-led link earning (monthly +5 referring domains)
+- [ ] 1 guest post / month on TN travel blog → link to matching route page
+  - Suggested topics: Pondicherry weekend itinerary, Tirupati VIP darshan, Mahabalipuram day trip, Yelagiri summer escape
+- [ ] Ship v1 embeddable fare-widget (see `mem://seo/backlink-strategy-fare-widget`) → distribute to 10 partner hotels
+- [ ] HARO / Qwoted: respond to "Chennai mobility / EV / cab industry" queries weekly
+
+### Tracking (weekly)
+- [ ] Pull Semrush `backlinks_overview` for cabschennai.in via connector → log delta
+- [ ] Confirm DA / AS movement in admin Reports page
+- [ ] Disavow any spammy auto-generated backlinks
