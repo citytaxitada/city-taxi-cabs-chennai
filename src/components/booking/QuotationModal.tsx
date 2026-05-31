@@ -378,7 +378,7 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, durat
                   {/* Compact Vehicle Image */}
                   <img
                     src={getVehicleImage(vehicle.vehicle_type)}
-                    alt={getVehicleDisplayName(vehicle.vehicle_type)}
+                    alt={`${getVehicleDisplayName(vehicle.vehicle_type)} taxi for Chennai outstation trip — City Cabs Chennai`}
                     className="w-full h-20 sm:h-24 object-cover rounded-lg mb-2"
                     loading="lazy"
                     decoding="async"

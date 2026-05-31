@@ -343,7 +343,7 @@ export default function Admin() {
 
           {/* Driver Activity & Revenue Section Toggle */}
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold">Activity Overview</h3>
+            <h2 className="text-lg font-semibold">Activity Overview</h2>
             <div className="flex items-center gap-2">
               <Label htmlFor="activity-toggle" className="text-sm text-muted-foreground">
                 Show Cards

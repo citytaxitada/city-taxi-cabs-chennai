@@ -604,7 +604,7 @@ const HotelCard = ({
       <div className="relative h-40 overflow-hidden">
         <img 
           src={hotel.image} 
-          alt={hotel.name}
+          alt={`${hotel.name} — ${hotel.category || 'luxury'} hotel exterior view, bookable via City Cabs Chennai airport transfer`}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
           loading="lazy"
         />
@@ -976,7 +976,7 @@ export default function HotelComparison() {
                         <div className="relative h-28">
                           <img 
                             src={hotel.image} 
-                            alt={hotel.name}
+                            alt={`${hotel.name} — hotel comparison preview, City Cabs Chennai airport drop`}
                             width={320}
                             height={112}
                             className="w-full h-full object-cover"
