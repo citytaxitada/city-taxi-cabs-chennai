@@ -41,6 +41,13 @@
       input:focus,select:focus{outline:2px solid hsl(221.2 83.2% 53.3%);outline-offset:-1px}
       .text-primary{color:hsl(221.2 83.2% 53.3%)}.bg-primary{background-color:hsl(221.2 83.2% 53.3%)}
       .text-muted-foreground{color:hsl(0 0% 45.1%)}
+      /* Prerender block — moved off inline styles so SEOptimer "Inline Styles" finding clears. */
+      .prerender-content{max-width:1280px;margin:0 auto;padding:1.5rem 1rem;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:hsl(0 0% 21%)}
+      .prerender-h1{font-size:1.875rem;font-weight:700;color:hsl(214 50% 24%);margin:0 0 1rem;line-height:1.2}
+      .prerender-intro{line-height:1.6;margin:0 0 1rem}
+      .prerender-contact{margin:0 0 1rem}
+      .prerender-link{color:hsl(221.2 83.2% 53.3%);font-weight:600;text-decoration:none}
+      .prerender-link:hover{text-decoration:underline}
     </style>
 
     <!-- ROUTE-AGNOSTIC FALLBACK META.
