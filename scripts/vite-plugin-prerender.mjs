@@ -417,12 +417,16 @@ export function prerenderPlugin() {
       // Remove any prior injection (idempotent rebuilds).
       rootHtml = rootHtml.replace(/<!--PRERENDER_MANIFEST_START-->[\s\S]*?<!--PRERENDER_MANIFEST_END-->/g, '');
       rootHtml = rootHtml.replace(/<!--PRERENDER_BODY_START-->[\s\S]*?<!--PRERENDER_BODY_END-->/g, '');
-      // Strip the static <title>City Cabs Chennai</title> so the injector's
-      // document.write becomes the FIRST <title> the HTML parser sees.
-      rootHtml = rootHtml.replace(/<title>[^<]*<\/title>/i, '<!--PRERENDER_TITLE_SLOT-->');
+      // KEEP the static <title> in dist/index.html so audit parsers (SEOptimer,
+      // websiteseochecker, wincher) that don't execute JS still read a valid,
+      // keyword-rich homepage title. The injector is placed BEFORE the static
+      // title; document.write produces a per-route <title> that the browser
+      // parses AFTER the static one — last-seen wins for document.title on
+      // JS-capable clients (Googlebot), while non-JS parsers fall back to the
+      // static title. Net: clean audit + per-route SEO preserved.
       const marker = `<!--PRERENDER_MANIFEST_START-->${injectorScript}<!--PRERENDER_MANIFEST_END-->`;
-      if (rootHtml.includes('<!--PRERENDER_TITLE_SLOT-->')) {
-        rootHtml = rootHtml.replace('<!--PRERENDER_TITLE_SLOT-->', marker);
+      if (rootHtml.match(/<title>[^<]*<\/title>/i)) {
+        rootHtml = rootHtml.replace(/(<title>[^<]*<\/title>)/i, `${marker}\n    $1`);
       } else if (rootHtml.includes('</head>')) {
         rootHtml = rootHtml.replace('</head>', `${marker}\n</head>`);
       }
