@@ -26,7 +26,7 @@ const CookieConsent = () => {
   if (!showConsent) return null;
 
   return (
-    <aside 
+    <div
       className="fixed bottom-4 left-4 max-w-sm z-40 p-4 shadow-2xl border-2 animate-slide-up bg-background rounded-lg"
       style={{ maxWidth: '340px' }}
       role="dialog"
@@ -71,7 +71,7 @@ const CookieConsent = () => {
           </div>
         </div>
       </div>
-    </aside>
+    </div>
   );
 };
 

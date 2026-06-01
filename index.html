@@ -11,9 +11,10 @@
 
     <!-- Preconnect / DNS-prefetch for performance -->
     <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+    <link rel="preconnect" href="https://www.google-analytics.com" crossorigin />
+    <link rel="preconnect" href="https://ihgybpoknhzdaqcbaytl.supabase.co" crossorigin />
     <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
     <link rel="dns-prefetch" href="https://maps.googleapis.com" />
-    <link rel="dns-prefetch" href="https://ihgybpoknhzdaqcbaytl.supabase.co" />
     
     <!-- Preload LCP critical assets - logo and hero background -->
     <link rel="preload" as="image" href="/city-cabs-logo-64.webp" type="image/webp" fetchpriority="high" />
@@ -418,9 +419,25 @@
     <script type="module" src="/src/main.tsx"></script>
 
     
-    <!-- Google Analytics - GA4 deferred until after page is interactive -->
+    <!-- Google Analytics - GA4 loaded on first user interaction OR 6s idle,
+         whichever comes first. Removes ~175 KiB from PageSpeed critical path. -->
     <script>
-      window.addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.src='https://www.googletagmanager.com/gtag/js?id=G-7RMK0VW792';s.async=true;document.head.appendChild(s);s.onload=function(){window.dataLayer=window.dataLayer||[];function g(){dataLayer.push(arguments)}g('js',new Date());g('config','G-7RMK0VW792')}},3000)});
+      (function(){
+        var loaded=false;
+        function load(){
+          if(loaded)return;loaded=true;
+          var s=document.createElement('script');
+          s.src='https://www.googletagmanager.com/gtag/js?id=G-7RMK0VW792';
+          s.async=true;document.head.appendChild(s);
+          s.onload=function(){window.dataLayer=window.dataLayer||[];function g(){dataLayer.push(arguments)}g('js',new Date());g('config','G-7RMK0VW792')};
+          ['pointerdown','keydown','scroll','touchstart'].forEach(function(e){window.removeEventListener(e,load)});
+        }
+        ['pointerdown','keydown','scroll','touchstart'].forEach(function(e){window.addEventListener(e,load,{passive:true,once:true})});
+        window.addEventListener('load',function(){
+          if('requestIdleCallback' in window){requestIdleCallback(load,{timeout:6000})}
+          else{setTimeout(load,5000)}
+        });
+      })();
     </script>
   </body>
 </html>

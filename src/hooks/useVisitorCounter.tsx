@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { supabase } from '@/integrations/supabase/client';
+// NOTE: supabase client is dynamically imported inside the effect to keep
+// the ~41 KiB supabase chunk off the homepage critical bundle (PSI win).
 
 // Only these hostnames count as real production traffic.
 const PROD_HOSTS = new Set(['cabschennai.in', 'www.cabschennai.in']);
@@ -41,42 +42,54 @@ export const useVisitorCounter = (enabled: boolean = true) => {
       if (data?.todayCount !== undefined) setTodayCount(data.todayCount);
     };
 
-    const fetchCount = async () => {
-      try {
-        const { data, error } = await supabase.functions.invoke('track-visitor', {
-          body: { action: 'get' },
-        });
-        if (error) throw error;
-        handleResponse(data);
-      } catch (error) {
-        console.error('Error fetching visitor count:', error);
-      }
-    };
+    const run = async () => {
+      const { supabase } = await import('@/integrations/supabase/client');
 
-    const trackVisit = async () => {
-      try {
-        const { data, error } = await supabase.functions.invoke('track-visitor', {
-          body: { action: 'increment' },
-        });
-        if (error) throw error;
-        handleResponse(data);
-      } catch (error) {
-        console.error('Error tracking visitor:', error);
-        fetchCount();
-      } finally {
+      const fetchCount = async () => {
+        try {
+          const { data, error } = await supabase.functions.invoke('track-visitor', {
+            body: { action: 'get' },
+          });
+          if (error) throw error;
+          handleResponse(data);
+        } catch (error) {
+          console.error('Error fetching visitor count:', error);
+        }
+      };
+
+      const trackVisit = async () => {
+        try {
+          const { data, error } = await supabase.functions.invoke('track-visitor', {
+            body: { action: 'increment' },
+          });
+          if (error) throw error;
+          handleResponse(data);
+        } catch (error) {
+          console.error('Error tracking visitor:', error);
+          fetchCount();
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      const countable = shouldCountVisit();
+      const hasTracked = sessionStorage.getItem('visitor_tracked');
+
+      if (countable && !hasTracked) {
+        await trackVisit();
+        sessionStorage.setItem('visitor_tracked', 'true');
+      } else {
+        await fetchCount();
         setLoading(false);
       }
     };
 
-    const countable = shouldCountVisit();
-    const hasTracked = sessionStorage.getItem('visitor_tracked');
-
-    if (countable && !hasTracked) {
-      trackVisit();
-      sessionStorage.setItem('visitor_tracked', 'true');
+    // Defer supabase import until browser is idle so it doesn't compete
+    // with hero render on PageSpeed Insights cold loads.
+    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      (window as any).requestIdleCallback(() => run(), { timeout: 3000 });
     } else {
-      // Display-only: never increment from preview/admin/bot/DNT sessions.
-      fetchCount().finally(() => setLoading(false));
+      setTimeout(run, 1500);
     }
   }, [enabled]);
 
