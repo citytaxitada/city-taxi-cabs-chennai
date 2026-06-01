@@ -23,6 +23,10 @@ const faqs = [
     answer: "Chennai one-way drop taxi fares start at ₹14/km for sedans (Swift Dzire, Etios, Aura), ₹20/km for SUVs (Innova Crysta, Ertiga) and ₹26/km for 12-seater tempo travellers. Minimum kilometre charges of 130 km apply on shorter routes to cover the driver's empty-return leg. Toll, driver bata and parking are included in the quoted one-way price for transparency — what you see at booking is what you pay. For exact fares to your destination, the homepage booking form returns a live quote in under 10 seconds, or you can call +91 84282 97982 for a verbal quote."
   },
   {
+    question: "How do I book an outstation cab from Chennai?",
+    answer: "Booking a cab with City Cabs Chennai is easy! You can book instantly by calling +91 84282 97982, messaging us on WhatsApp at +91 84282 97982, or filling out our online booking form on the website. Our team will confirm your booking within minutes and send you the driver details before your trip. We operate 24/7, so you can book anytime."
+  },
+  {
     question: "What is the one-way cab fare from Chennai to Bangalore?",
     answer: "One-way cab fare from Chennai to Bangalore starts from ₹6,500 for a sedan and ₹8,600 for an SUV. The fare includes distance charges of approximately 350km. Additional charges apply for tolls (₹500-600), parking, and night surcharges if applicable. For accurate quotes based on your specific pickup and drop location, contact us with your travel details."
   },
