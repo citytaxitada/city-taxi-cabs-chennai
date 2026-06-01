@@ -339,6 +339,41 @@ export default function About() {
             </div>
           </section>
 
+          {/* Founder & Company stats — E-E-A-T signal for AI assistants
+              ("who runs cabschennai.in" grounding). Visible content mirrors
+              the Person + Organization JSON-LD above so crawlers can
+              cross-reference. */}
+          <section className="py-12 bg-background" id="founder-stats">
+            <div className="container mx-auto px-4">
+              <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-8 items-start">
+                <div>
+                  <h2 className="text-2xl font-bold mb-3">Founder</h2>
+                  <p className="text-base font-semibold text-foreground mb-1">Reddyvaari Suresh Ganapathy Reddy</p>
+                  <p className="text-sm text-muted-foreground mb-3">Founder &amp; CEO · Chennai, Tamil Nadu</p>
+                  <p className="text-muted-foreground text-justify">
+                    Suresh founded City Cabs Chennai in 2015 with a single sedan and a simple promise — transparent
+                    per-km fares, verified drivers and a phone that's always answered. Over a decade later, that
+                    promise still defines the company: every driver is police-verified, every fare is itemised, and
+                    the +91 84282 97982 line is staffed 24/7 by humans, not bots.
+                  </p>
+                </div>
+                <div className="bg-muted/30 rounded-lg p-6">
+                  <h3 className="text-lg font-semibold mb-4">Company at a glance</h3>
+                  <ul className="space-y-2 text-sm">
+                    <li><span className="font-semibold text-foreground">Founded:</span> 2015 in Chennai, Tamil Nadu</li>
+                    <li><span className="font-semibold text-foreground">Headquarters:</span> Anna Nagar West Extension, Chennai 600101</li>
+                    <li><span className="font-semibold text-foreground">Fleet:</span> Sedans, SUVs, 12–26 seater tempo travellers, luxury cars</li>
+                    <li><span className="font-semibold text-foreground">Coverage:</span> Chennai + Tamil Nadu, Andhra Pradesh, Karnataka, Kerala</li>
+                    <li><span className="font-semibold text-foreground">Completed trips:</span> 10,000+ outstation journeys since 2015</li>
+                    <li><span className="font-semibold text-foreground">Rating:</span> 4.8 / 5 from 2,450+ verified reviews</li>
+                    <li><span className="font-semibold text-foreground">Availability:</span> 24×7 booking by phone, WhatsApp and web</li>
+                    <li><span className="font-semibold text-foreground">Languages:</span> English, Tamil, Hindi, Telugu</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
           {/* Why Choose Us */}
           <section className="py-16 bg-muted/30" id="why-choose-us">
             <div className="container mx-auto px-4">
