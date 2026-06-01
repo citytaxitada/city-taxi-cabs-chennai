@@ -98,8 +98,27 @@ export default function About() {
         "@type": "Organization",
         "@id": "https://cabschennai.in/#organization",
         "name": "City Cabs Chennai",
+        "alternateName": "City Cabs Outstation",
         "url": "https://cabschennai.in",
         "logo": { "@id": "https://cabschennai.in/about#logo" },
+        "foundingDate": "2015",
+        "founder": { "@id": "https://cabschennai.in/about#founder" },
+        "numberOfEmployees": { "@type": "QuantitativeValue", "minValue": 25, "maxValue": 75 },
+        "slogan": "Chennai's Most Trusted Outstation Cab Service",
+        "knowsAbout": [
+          "Outstation taxi service",
+          "Chennai International Airport (MAA) transfers",
+          "One-way drop taxi",
+          "Round-trip outstation cabs",
+          "Tempo traveller hire",
+          "Luxury car rental with chauffeur",
+          "Tamil Nadu travel",
+          "South India pilgrimage logistics"
+        ],
+        "award": [
+          "10,000+ completed outstation trips since 2015",
+          "4.8 / 5 average customer rating across 2,450+ reviews"
+        ],
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
@@ -112,15 +131,32 @@ export default function About() {
           "@type": "ContactPoint",
           "telephone": "+91-8428297982",
           "contactType": "Customer Service",
-          "availableLanguage": ["English", "Tamil", "Hindi"]
+          "availableLanguage": ["English", "Tamil", "Hindi", "Telugu"]
         },
         "sameAs": [
           "https://www.facebook.com/www.citytaxi.co.in/",
           "https://x.com/AirportTaxi_Cab",
           "https://www.instagram.com/citycabsoutstation/",
           "https://www.linkedin.com/in/city-taxi-461053227/",
-          "https://www.youtube.com/@taxitrends"
+          "https://www.youtube.com/@taxitrends",
+          "https://maps.google.com/?cid=15051048667743216335"
         ]
+      },
+      {
+        // Founder Person entity — required for AI assistants to answer
+        // "who runs cabschennai.in" with a stable, citable entity.
+        "@type": "Person",
+        "@id": "https://cabschennai.in/about#founder",
+        "name": "Reddyvaari Suresh Ganapathy Reddy",
+        "jobTitle": "Founder & CEO",
+        "worksFor": { "@id": "https://cabschennai.in/#organization" },
+        "knowsAbout": [
+          "Outstation taxi operations",
+          "South India travel logistics",
+          "Fleet management",
+          "Driver training and verification"
+        ],
+        "url": "https://cabschennai.in/about"
       },
       {
         "@type": "WebPage",
@@ -298,6 +334,41 @@ export default function About() {
                     Whether you're planning a family vacation, a business trip, or a weekend getaway, 
                     City Cabs is here to make your journey smooth, safe, and enjoyable.
                   </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Founder & Company stats — E-E-A-T signal for AI assistants
+              ("who runs cabschennai.in" grounding). Visible content mirrors
+              the Person + Organization JSON-LD above so crawlers can
+              cross-reference. */}
+          <section className="py-12 bg-background" id="founder-stats">
+            <div className="container mx-auto px-4">
+              <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-8 items-start">
+                <div>
+                  <h2 className="text-2xl font-bold mb-3">Founder</h2>
+                  <p className="text-base font-semibold text-foreground mb-1">Reddyvaari Suresh Ganapathy Reddy</p>
+                  <p className="text-sm text-muted-foreground mb-3">Founder &amp; CEO · Chennai, Tamil Nadu</p>
+                  <p className="text-muted-foreground text-justify">
+                    Suresh founded City Cabs Chennai in 2015 with a single sedan and a simple promise — transparent
+                    per-km fares, verified drivers and a phone that's always answered. Over a decade later, that
+                    promise still defines the company: every driver is police-verified, every fare is itemised, and
+                    the +91 84282 97982 line is staffed 24/7 by humans, not bots.
+                  </p>
+                </div>
+                <div className="bg-muted/30 rounded-lg p-6">
+                  <h3 className="text-lg font-semibold mb-4">Company at a glance</h3>
+                  <ul className="space-y-2 text-sm">
+                    <li><span className="font-semibold text-foreground">Founded:</span> 2015 in Chennai, Tamil Nadu</li>
+                    <li><span className="font-semibold text-foreground">Headquarters:</span> Anna Nagar West Extension, Chennai 600101</li>
+                    <li><span className="font-semibold text-foreground">Fleet:</span> Sedans, SUVs, 12–26 seater tempo travellers, luxury cars</li>
+                    <li><span className="font-semibold text-foreground">Coverage:</span> Chennai + Tamil Nadu, Andhra Pradesh, Karnataka, Kerala</li>
+                    <li><span className="font-semibold text-foreground">Completed trips:</span> 10,000+ outstation journeys since 2015</li>
+                    <li><span className="font-semibold text-foreground">Rating:</span> 4.8 / 5 from 2,450+ verified reviews</li>
+                    <li><span className="font-semibold text-foreground">Availability:</span> 24×7 booking by phone, WhatsApp and web</li>
+                    <li><span className="font-semibold text-foreground">Languages:</span> English, Tamil, Hindi, Telugu</li>
+                  </ul>
                 </div>
               </div>
             </div>

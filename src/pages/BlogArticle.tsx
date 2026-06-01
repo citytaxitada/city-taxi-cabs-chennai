@@ -8,6 +8,7 @@ import PageStickyNav from "@/components/PageStickyNav";
 import { Card, CardContent } from "@/components/ui/card";
 import { Calendar, Clock, User, ArrowRight, Phone } from "lucide-react";
 import { getBlogPost, type BlogPost } from "@/data/blogPosts";
+import { siteConfig } from "@/config/seoConfig";
 
 const SITE = "https://cabschennai.in";
 
@@ -29,7 +30,7 @@ const buildSchemaGraph = (post: BlogPost) => {
   const mentionsNodes = (post.mentions ?? []).map(toPlaceNode);
 
   const articleNode: Record<string, unknown> = {
-    "@type": post.travelGuide ? ["Article", "TravelGuide"] : "Article",
+    "@type": post.travelGuide ? ["BlogPosting", "TravelGuide"] : "BlogPosting",
     "@id": `${url}#article`,
     headline: post.title,
     alternativeHeadline: post.h1,
@@ -37,15 +38,28 @@ const buildSchemaGraph = (post: BlogPost) => {
     image: { "@type": "ImageObject", url: post.image, width: 1200, height: 630 },
     datePublished: `${post.datePublished}T00:00:00+05:30`,
     dateModified: `${post.dateModified}T00:00:00+05:30`,
-    author: { "@type": "Organization", name: post.author, url: SITE },
-    publisher: { "@id": `${url}#organization` },
+    // Stable Person @id from siteConfig — E-E-A-T signal for AI crawlers
+    // (GPTBot, PerplexityBot, ClaudeBot, Google-Extended) so every article
+    // maps to the same author entity instead of a fresh string per post.
+    author: siteConfig.author,
+    publisher: { "@id": `${SITE}/#organization` },
     mainEntityOfPage: { "@id": `${url}#webpage` },
     articleSection: post.category,
     keywords: post.keywords.join(", "),
     wordCount,
     inLanguage: "en-IN",
+    // Anchor the article to the sitewide TaxiService entity so AI
+    // assistants can connect blog content → service offering when
+    // grounding answers about cabschennai.in.
+    isPartOf: { "@id": `${SITE}/#taxiservice` },
   };
-  if (aboutNodes.length) articleNode.about = aboutNodes;
+  // Article.about uses any Place entities supplied by the post AND the
+  // sitewide TaxiService — Perplexity uses this to map articles → entities.
+  const aboutCombined: Record<string, unknown>[] = [
+    ...aboutNodes,
+    { "@id": `${SITE}/#taxiservice` },
+  ];
+  articleNode.about = aboutCombined;
   if (mentionsNodes.length) articleNode.mentions = mentionsNodes;
   if (post.audienceType) {
     articleNode.audience = { "@type": "Audience", audienceType: post.audienceType };
@@ -94,17 +108,17 @@ const buildSchemaGraph = (post: BlogPost) => {
     },
     webPageNode,
     {
+      // Re-declare with sitewide @id so publisher reference resolves and
+      // the article participates in the same entity graph that the home
+      // page emits (Organization, LocalBusiness, TaxiService all share
+      // @ids across the site).
       "@type": "Organization",
-      "@id": `${url}#organization`,
+      "@id": `${SITE}/#organization`,
       name: "City Cabs Chennai",
       url: SITE,
-      logo: { "@type": "ImageObject", url: `${SITE}/logo.png`, width: 250, height: 60 },
-      sameAs: [
-        "https://www.facebook.com/cabschennai",
-        "https://www.instagram.com/cabschennai",
-        "https://www.linkedin.com/company/cabschennai",
-      ],
-      contactPoint: { "@type": "ContactPoint", telephone: "+91-8428297982", contactType: "Customer Service" },
+      logo: { "@type": "ImageObject", url: `${SITE}/city-cabs-logo-512.png`, width: 250, height: 250 },
+      sameAs: siteConfig.sameAs,
+      contactPoint: { "@type": "ContactPoint", telephone: "+918428297982", contactType: "customer service", areaServed: "IN", availableLanguage: ["en", "ta", "hi"] },
     },
     {
       "@type": "LocalBusiness",

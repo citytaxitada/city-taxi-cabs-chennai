@@ -1,118 +1,119 @@
-# SEO audit fix + Domain Authority lift
+# AI Visibility + Audit Hardening — 7 Code-Side Fixes
 
-## What the audits actually caught
+Goal: close the gap between strong on-page SEO and 0% AI citation share. All items are deterministic code/content changes — no manual outreach.
 
-Both audit tools tripped on the **same real bug** — they aren't seeing a properly built page, they're seeing the runtime injector script as if it were content:
-
-- **websiteseochecker**: `Title length: 0`, `Content: 23 words`, "Exact Keyword does NOT exist in Title / Description / H1". Their parser couldn't find a usable title at all.
-- **SEOptimer**: Title Tag rendered as literal `'+esc(m.t)+'<\/title>');document.write(...` and flagged **"more than one H1"**.
-- **SEOptimer GEO score**: "Reduce Rendered Content" — same root cause.
-
-I verified on production (`curl https://cabschennai.in/`) — the raw HTML contains, **outside any executed script context the parsers honor**:
-
-```html
-<title>'+esc(m.t)+'        ← from injector string literal
-<h1 ...>'+esc(m.h)+'       ← from injector string literal
-<h1>City Cabs Chennai      ← real React H1 (after hydration)
-```
-
-That's the `scripts/vite-plugin-prerender.mjs` runtime `document.write` injector. Googlebot (which executes JS) is fine, but **every audit tool, AI crawler, social-preview bot, and Bingbot's text parser sees the broken string first**. That's why on-page audits score 23% and Domain Authority signals look weak even though we have ~450 indexed pages.
-
-The SEOptimer audit also flagged: extra H1 on home, inline styles, plain-text email addresses. All originate from the same prerender block.
-
-The Moz/Semrush Domain Authority score of 5 is a **separate problem** (only ~5 dofollow backlinks, all from `mambazham.in`) — see Section 2.
+Reality check: AI citation share lags 4–8 weeks behind code changes. These fixes give crawlers (GPTBot, PerplexityBot, Google-Extended, ClaudeBot) the structured signals they need to cite cabschennai.in instead of competitors.
 
 ---
 
-## Section 1 — Code fixes (this build)
+## 1. Author / Person schema on blog articles
 
-### 1.1 Replace runtime `document.write` injector with build-time static HTML
+**File:** `src/pages/BlogArticle.tsx`
 
-Rewrite `scripts/vite-plugin-prerender.mjs` so that during `vite build` it **writes real per-route `dist/<route>/index.html` files** with the final `<title>`, `<meta name=description>`, canonical, OG/Twitter tags, and a single visible `<h1>` + intro paragraph baked into the HTML. No `document.write`, no `'+esc(m.t)+'` strings shipped to the browser.
+Add `author` (Person with `@id`, `name`, `url`, `jobTitle`, `sameAs`) and `publisher` (reference Organization `@id`) to the existing `BlogPosting` JSON-LD. Centralize the Person node in `src/config/seoConfig.ts` as `siteConfig.author` so every article uses the same entity (E-E-A-T requires a stable author identity, not a string).
 
-Specifically:
-
-- Remove the `injectorScript` and `bodyInjectorScript` blocks entirely.
-- For every route in the manifest (homepage + all routes/locations/long-tail), emit a real HTML file with:
-  - One `<title>` (real tag, real string)
-  - One canonical, one og:url, one og:title, one og:description, one twitter:title, one twitter:description (no `data-prerender="1"` clutter)
-  - One `<h1>` in a `<noscript>`-style content block that React's hero replaces on hydration via `document.getElementById('prerender-content')?.remove()` in `src/main.tsx` (run before `createRoot`).
-- The visible React hero keeps its single `<h1>`. After removal of the prerender block on hydrate, total H1 = 1 for users; for crawlers without JS execution it's also 1 (just the prerendered one).
-- Move the inline `style="…"` attributes on the prerender block into a single `.prerender-content { … }` class in `index.html`'s critical CSS — kills the "Inline Styles" finding.
-
-### 1.2 Strengthen homepage `<title>` in `index.html`
-
-Replace bare `<title>City Cabs Chennai</title>` with the homepage-metadata-standard title (≤60 chars, primary keywords up front):
-
-```html
-<title>City Cabs Chennai — Outstation, Airport & One-Way Drop Taxi</title>
-```
-
-This satisfies "Exact Keyword in Title" for `cabs`, `taxi`, `chennai`, `airport`, `outstation`, `one way drop taxi` — the exact cluster the audit tested.
-
-### 1.3 Obfuscate plain-text emails
-
-SEOptimer "Email Privacy" finding. In `index.html` head meta + the prerender block, replace `booking@cabschennai.in` strings with HTML-entity-encoded form (`&#98;&#111;&#111;...`) or a JS-assembled `mailto:` so scrapers can't harvest. Keep the visible "Email us" UI in components unchanged (React renders fine).
-
-### 1.4 Validation step
-
-Add a one-line check to `scripts/validate-sitemap.mjs` (or a new tiny `scripts/validate-prerender.mjs`) run in `prebuild`/`postbuild`:
-
-- For every emitted `dist/**/index.html`, assert: exactly one `<title>`, exactly one `<h1>`, no occurrence of the string `esc(m.t)` or `document.write('<title`. Fail the build on regression.
-
-### 1.5 Re-run the two audits after deploy
-
-Both audits should immediately swing — title length 0 → ~55, H1 duplicate cleared, GEO "Reduce Rendered Content" cleared, websiteseochecker keyword-in-title/description/content/H1 all green.
+Also add `Article.about` and `Article.mentions` arrays pointing to relevant City/Service `@id` nodes from the homepage graph — this is what Perplexity uses to map articles → entities.
 
 ---
 
-## Section 2 — Domain Authority lift plan (deliverable, not code)
+## 2. Organization `sameAs` audit on `index.html`
 
-Moz DA 5 + Semrush AS 9 reflects **only 5 dofollow backlinks from 1 referring domain** (`mambazham.in`). On-page SEO doesn't move DA — backlinks do. This is a 60–90 day workstream, not a build step. I'll write the playbook to `MARKETING_CHECKLIST.md` as a tracked checklist:
+**File:** `index.html`
 
-**Quick wins (week 1, ~+10 referring domains)**
+The homepage Organization in `src/pages/Index.tsx` already has `sameAs` (FB, X, Insta, LinkedIn, YouTube, Google Maps CID). The static `index.html` Organization/LocalBusiness block (what non-JS crawlers like GPTBot see first) needs the same `sameAs` array. Verify and sync — GPTBot does not execute React.
 
-- JustDial, Sulekha, IndiaMART, Yellow Pages India, AskLaila, TradeIndia — free business listings with dofollow profile link.
-- Google Business Profile, Bing Places, Apple Business Connect — verified NAP + website link.
-- TripAdvisor, MakeMyTrip vendor profile, Yatra cab vendor, ixigo cabs.
-- Wikidata entity for "City Cabs Chennai" linking to cabschennai.in.
-
-**Niche / authority (week 2–4, ~+15 referring domains)**
-
-- Tamil Nadu Tourism partner listing (TTDC vendor application).
-- Krea University / IFMR / Sri City corporate-park supplier directories (you already serve them — ask for a vendor-page link). Memory note: 11-year relationship since 2015.
-- Chennai Airport ground-transport partner / Yelagiri & Pondicherry hotel concierge link-swaps.
-- Chamber of commerce (Hindustan Chamber, Madras Chamber) member listing.
-
-**Content-led link earning (ongoing, monthly target +5 referring domains)**
-
-- 1 guest post / month on TN travel blogs (Pondicherry weekend itinerary, Tirupati VIP darshan guide, Mahabalipuram day-trip) linking back to the matching route page.
-- The embeddable fare-widget already on the roadmap (`mem://seo/backlink-strategy-fare-widget`) — ship v1 so partner hotels can embed it (dofollow back).
-- HARO / Qwoted: respond to "Chennai mobility / EV / cab industry" media queries — 1 successful pitch = DA 60+ news link.
-
-**Tracking**
-
-- Use the Semrush connector (already configured) to pull `backlinks_overview` weekly into the admin dashboard. Surface DA + referring-domain delta on the existing Reports page. (Small code task — can ship in a follow-up build.)
-
-Realistic trajectory: DA 5 → 15 in 60 days, → 25 in 6 months, given consistent execution. DA is logarithmic — getting to 15 is fast, 30+ takes sustained work.
+Also add `foundingDate`, `numberOfEmployees`, and `slogan` to the static block to match.
 
 ---
 
-## Files touched this build
+## 3. Homepage FAQPage schema
 
-- `scripts/vite-plugin-prerender.mjs` — rewrite: emit per-route static HTML, drop runtime `document.write`.
-- `src/main.tsx` — remove `#prerender-content` before `createRoot` to prevent double H1 on hydration.
-- `index.html` — strengthen homepage `<title>`, move prerender inline styles into a `.prerender-content` CSS class, entity-encode the visible booking email in head/meta.
-- `scripts/validate-prerender.mjs` (new) — postbuild assertion: 1 title, 1 H1, no `esc(m.t)` string.
-- `package.json` — wire the validator into `postbuild`.
-- `MARKETING_CHECKLIST.md` — append the DA lift playbook with weekly checkboxes.
+**File:** `src/pages/Index.tsx` (or extend `src/components/FAQ.tsx` to emit on `/`)
 
-## Risk
+Currently FAQPage JSON-LD is per-route. Homepage `/` has no FAQPage block — the highest-authority URL is missing the schema AI assistants quote most. Add 6–8 high-intent Q&As targeting the prompts Visiblo measured:
+- "Best taxi service in Chennai for long-distance"
+- "Cheapest Chennai to Bangalore cab"
+- "24/7 outstation taxi Chennai"
+- "One-way drop taxi fare Chennai"
+- Airport transfer cost, round-trip pricing, vehicle types, booking process
 
-Low for the code changes — prerender plugin is isolated, validator catches regressions, React hydration path unchanged. Zero risk for the backlink plan (it's a doc). The only behavior change end-users will notice is a brief flash of the prerendered H1 before React hydrates, identical to today.
+Emit synchronously inside `<Helmet>` (not deferred) so it lands on first parse.
 
-## What I'm NOT doing in this build (and why)
+---
 
-- Facebook Pixel install — needs your call on whether to add ad tracking.
-- YouTube subscriber growth — out of scope for a code change.
-- Mobile PageSpeed — current score is already in the 90s per our own audit; SEOptimer flagged it "low priority". Skipping unless you see a real drop.
+## 4. `public/llms.txt` audit + expansion
+
+**File:** `public/llms.txt`
+
+Review current file against the `/llms.txt` spec (H1 + blockquote + H2 sections with link lists). Ensure:
+- Top section lists the 10 highest-intent landing pages (homepage, one-way, round-trip, airport, tariff, top 5 routes)
+- `## Routes` section with 20–30 representative city-pair routes
+- `## Locations` section with TN district hubs
+- `## Optional` section (de-prioritized) for blog, policy, about
+- Exclude `/admin`, `/auth`, `/reports`, all gated routes
+- Add one-line descriptions per link (LLMs index these descriptions)
+
+---
+
+## 5. Blog freshness loop (auto-bump `dateModified`)
+
+**Files:** `src/pages/BlogArticle.tsx`, `src/data/blogPosts.ts`
+
+Currently `dateModified` is static per post. Add a `lastReviewed` field to each blog post entry and a build-time script (`scripts/refresh-blog-freshness.mjs`) that bumps `dateModified` to today's date for any post older than 90 days, then writes back to `blogPosts.ts`. Wire into the `prebuild` script chain.
+
+This signals freshness to both Google and LLM crawlers without manual edits. Also emit `dateModified` in the `BlogPosting` JSON-LD (currently only `datePublished` is reliable).
+
+---
+
+## 6. `/about` press / founder page enrichment
+
+**File:** `src/pages/About.tsx`
+
+Add structured E-E-A-T content that AI assistants quote when asked "who runs cabschennai.in":
+- Founder bio section (name, photo, years in industry, role)
+- Company stats: year founded (2015), fleet size, drivers, cities covered, completed trips
+- Press mentions / certifications block (placeholder if none yet — user fills later)
+- Embedded Person + Organization JSON-LD with `foundingDate`, `numberOfEmployees`, `award`, `knowsAbout` (taxi service, outstation travel, TN tourism)
+- NAP block matching the sitewide LocalBusiness entity
+
+This single page is what ChatGPT cites when grounding "who is City Cabs Chennai" — currently thin.
+
+---
+
+## 7. `/compare` AI-prompt landing pages
+
+**New files:** `src/pages/compare/BestTaxiChennaiLongDistance.tsx`, `src/pages/compare/CheapestChennaiBangaloreCab.tsx`, `src/pages/compare/Best247OutstationChennai.tsx`, route registrations in `src/App.tsx`, sitemap entry in `scripts/generate-sitemaps.mjs`
+
+Pages titled verbatim as the prompts Visiblo measured. Each page contains:
+- H1 = exact prompt phrasing
+- 1,200+ words of entity-rich comparison content (vehicle types, price bands, route table, vs. competitors framing without naming them)
+- FAQPage schema with the prompt variants
+- ItemList schema enumerating service offers
+- Internal links to relevant routes/services
+- `SEOHead` with self-canonical, hreflang, BreadcrumbList
+
+These are the highest-leverage items — they directly target the SERP/AI prompts that competitors are winning.
+
+---
+
+## Validation (post-build, before claiming done)
+
+1. Run `scripts/validate-prerender.mjs` — confirms schema lands in pre-rendered HTML
+2. Run `scripts/audit-route-content.mjs` — confirms /compare pages meet 700-word minimum
+3. Run `scripts/validate-sitemap.mjs` — confirms new URLs are in sitemap
+4. Manual check via `curl -A "GPTBot" https://cabschennai.in/` — confirm Organization `sameAs`, FAQPage, LocalBusiness all present in raw HTML
+5. Google Rich Results Test on `/`, `/about`, one `/compare/*`, one `/blog/*`
+6. Trigger `seo_chat--trigger_scan` and resolve any new findings
+
+---
+
+## Out of scope (intentional)
+
+- Backlinks, directory submissions, guest posts — these stay in `MARKETING_CHECKLIST.md` (manual)
+- og:image generation — only if user requests
+- New blog posts — content strategy, not code
+- Changes to existing route pages' schemas — already audited and passing
+
+## Order of execution
+
+Items 2, 3, 4 first (sitewide signals, ~30 min). Then 1, 5 (blog system, ~45 min). Then 6 (`/about`, ~30 min). Then 7 (`/compare` pages, ~90 min — largest content payload). Total: ~3.5 hours of build work.

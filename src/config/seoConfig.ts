@@ -13,6 +13,36 @@ export const siteConfig = {
     placename: "Chennai, Tamil Nadu",
     position: "13.0827;80.2707",
     ICBM: "13.0827, 80.2707"
+  },
+  // Sitewide social identity — synced with index.html Organization.sameAs
+  // and used wherever we emit Organization / Person schema for E-E-A-T.
+  sameAs: [
+    "https://www.facebook.com/www.citytaxi.co.in/",
+    "https://x.com/AirportTaxi_Cab",
+    "https://www.instagram.com/citycabsoutstation/",
+    "https://www.linkedin.com/in/city-taxi-461053227/",
+    "https://www.youtube.com/@taxitrends",
+    "https://maps.google.com/?cid=15051048667743216335"
+  ],
+  // Stable Author identity for BlogPosting schema (E-E-A-T signal).
+  // Always emit the same @id across articles so AI crawlers (GPTBot,
+  // PerplexityBot, ClaudeBot, Google-Extended) map articles to the same
+  // entity instead of treating each post's author as a fresh string.
+  author: {
+    "@type": "Person" as const,
+    "@id": "https://cabschennai.in/about#editorial-team",
+    name: "City Cabs Editorial Team",
+    url: "https://cabschennai.in/about",
+    jobTitle: "Travel & Mobility Editors",
+    worksFor: { "@id": "https://cabschennai.in/#organization" },
+    knowsAbout: [
+      "Outstation taxi service",
+      "Chennai airport transfers",
+      "Tamil Nadu travel",
+      "South India tourism",
+      "Cab fare pricing",
+      "Pilgrim travel logistics"
+    ]
   }
 };
 
