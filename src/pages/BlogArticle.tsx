@@ -8,6 +8,7 @@ import PageStickyNav from "@/components/PageStickyNav";
 import { Card, CardContent } from "@/components/ui/card";
 import { Calendar, Clock, User, ArrowRight, Phone } from "lucide-react";
 import { getBlogPost, type BlogPost } from "@/data/blogPosts";
+import { siteConfig } from "@/config/seoConfig";
 
 const SITE = "https://cabschennai.in";
 
