@@ -98,8 +98,27 @@ export default function About() {
         "@type": "Organization",
         "@id": "https://cabschennai.in/#organization",
         "name": "City Cabs Chennai",
+        "alternateName": "City Cabs Outstation",
         "url": "https://cabschennai.in",
         "logo": { "@id": "https://cabschennai.in/about#logo" },
+        "foundingDate": "2015",
+        "founder": { "@id": "https://cabschennai.in/about#founder" },
+        "numberOfEmployees": { "@type": "QuantitativeValue", "minValue": 25, "maxValue": 75 },
+        "slogan": "Chennai's Most Trusted Outstation Cab Service",
+        "knowsAbout": [
+          "Outstation taxi service",
+          "Chennai International Airport (MAA) transfers",
+          "One-way drop taxi",
+          "Round-trip outstation cabs",
+          "Tempo traveller hire",
+          "Luxury car rental with chauffeur",
+          "Tamil Nadu travel",
+          "South India pilgrimage logistics"
+        ],
+        "award": [
+          "10,000+ completed outstation trips since 2015",
+          "4.8 / 5 average customer rating across 2,450+ reviews"
+        ],
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
@@ -112,15 +131,32 @@ export default function About() {
           "@type": "ContactPoint",
           "telephone": "+91-8428297982",
           "contactType": "Customer Service",
-          "availableLanguage": ["English", "Tamil", "Hindi"]
+          "availableLanguage": ["English", "Tamil", "Hindi", "Telugu"]
         },
         "sameAs": [
           "https://www.facebook.com/www.citytaxi.co.in/",
           "https://x.com/AirportTaxi_Cab",
           "https://www.instagram.com/citycabsoutstation/",
           "https://www.linkedin.com/in/city-taxi-461053227/",
-          "https://www.youtube.com/@taxitrends"
+          "https://www.youtube.com/@taxitrends",
+          "https://maps.google.com/?cid=15051048667743216335"
         ]
+      },
+      {
+        // Founder Person entity — required for AI assistants to answer
+        // "who runs cabschennai.in" with a stable, citable entity.
+        "@type": "Person",
+        "@id": "https://cabschennai.in/about#founder",
+        "name": "Reddyvaari Suresh Ganapathy Reddy",
+        "jobTitle": "Founder & CEO",
+        "worksFor": { "@id": "https://cabschennai.in/#organization" },
+        "knowsAbout": [
+          "Outstation taxi operations",
+          "South India travel logistics",
+          "Fleet management",
+          "Driver training and verification"
+        ],
+        "url": "https://cabschennai.in/about"
       },
       {
         "@type": "WebPage",
