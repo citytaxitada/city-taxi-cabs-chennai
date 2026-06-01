@@ -132,7 +132,7 @@ const PopularRoutes = () => {
                 <Link
                   to={route.slug}
                   aria-label={`${route.from} to ${route.to} taxi booking page — fare from ${route.fareFrom}`}
-                  className="block focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-lg"
+                  className="block min-h-12 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-lg"
                 >
                   <CardContent className="p-6">
                     <Badge className="mb-3 gap-1 bg-primary/10 text-primary border-primary/20 hover:bg-primary/15">

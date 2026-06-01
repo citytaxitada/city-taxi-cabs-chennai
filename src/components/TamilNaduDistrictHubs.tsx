@@ -38,14 +38,14 @@ const TamilNaduDistrictHubs = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
           {districts.map((slug) => {
             const meta = DISTRICT_META[slug] || { name: slug, tagline: "" };
             return (
               <Link
                 key={slug}
                 to={`/tamil-nadu/${slug}`}
-                className="group flex flex-col p-3 rounded-lg bg-background border hover:border-primary hover:shadow-md transition-all"
+                className="group flex flex-col p-4 min-h-12 rounded-lg bg-background border hover:border-primary hover:shadow-md transition-all"
                 aria-label={`Cabs in ${meta.name} — Tamil Nadu district hub`}
               >
                 <div className="flex items-center justify-between mb-1">

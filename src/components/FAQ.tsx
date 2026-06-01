@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 // Expanded FAQs for AEO/Voice Search Optimization (25+ questions).
@@ -104,7 +105,35 @@ const faqs = [
   }
 ];
 
+const INITIAL_VISIBLE = 8;
+
 const FAQ = () => {
+  const [showAll, setShowAll] = useState(false);
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
+
+  // Lazy-mount the remaining FAQ items once the section nears the viewport.
+  // Cuts initial homepage DOM by ~400 nodes (PSI "Avoid an excessive DOM size").
+  // FAQPage JSON-LD below still uses the full list, so SEO/AEO coverage is
+  // unchanged — bots see all 25 Q&As in the schema graph.
+  useEffect(() => {
+    if (showAll) return;
+    const el = sentinelRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      const t = setTimeout(() => setShowAll(true), 2500);
+      return () => clearTimeout(t);
+    }
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        setShowAll(true);
+        io.disconnect();
+      }
+    }, { rootMargin: '400px 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [showAll]);
+
+  const visibleFaqs = showAll ? faqs : faqs.slice(0, INITIAL_VISIBLE);
+
   return (
     <section id="faq" className="py-16 md:py-24 bg-muted/30">
       <div className="container px-4">
@@ -117,7 +146,7 @@ const FAQ = () => {
 
         <div className="max-w-3xl mx-auto">
           <Accordion type="single" collapsible className="space-y-4">
-            {faqs.map((faq, index) => (
+            {visibleFaqs.map((faq, index) => (
               <AccordionItem key={index} value={`item-${index}`} className="border rounded-lg px-6 bg-background">
                 <AccordionTrigger className="text-left hover:no-underline">
                   <span className="font-semibold">{faq.question}</span>
@@ -128,6 +157,7 @@ const FAQ = () => {
               </AccordionItem>
             ))}
           </Accordion>
+          <div ref={sentinelRef} aria-hidden="true" />
         </div>
       </div>
 
