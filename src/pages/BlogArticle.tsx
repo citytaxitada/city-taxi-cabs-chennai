@@ -108,17 +108,17 @@ const buildSchemaGraph = (post: BlogPost) => {
     },
     webPageNode,
     {
+      // Re-declare with sitewide @id so publisher reference resolves and
+      // the article participates in the same entity graph that the home
+      // page emits (Organization, LocalBusiness, TaxiService all share
+      // @ids across the site).
       "@type": "Organization",
-      "@id": `${url}#organization`,
+      "@id": `${SITE}/#organization`,
       name: "City Cabs Chennai",
       url: SITE,
-      logo: { "@type": "ImageObject", url: `${SITE}/logo.png`, width: 250, height: 60 },
-      sameAs: [
-        "https://www.facebook.com/cabschennai",
-        "https://www.instagram.com/cabschennai",
-        "https://www.linkedin.com/company/cabschennai",
-      ],
-      contactPoint: { "@type": "ContactPoint", telephone: "+91-8428297982", contactType: "Customer Service" },
+      logo: { "@type": "ImageObject", url: `${SITE}/city-cabs-logo-512.png`, width: 250, height: 250 },
+      sameAs: siteConfig.sameAs,
+      contactPoint: { "@type": "ContactPoint", telephone: "+918428297982", contactType: "customer service", areaServed: "IN", availableLanguage: ["en", "ta", "hi"] },
     },
     {
       "@type": "LocalBusiness",
