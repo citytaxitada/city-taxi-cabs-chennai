@@ -161,7 +161,9 @@ const FAQ = () => {
         </div>
       </div>
 
-      {/* JSON-LD Schema for FAQPage - Single source of truth for homepage FAQ schema */}
+      {/* JSON-LD Schema for FAQPage - Single source of truth for homepage FAQ schema.
+          Per-question dateModified gives generative engines a freshness signal so
+          AI Overviews / Perplexity prefer our answers over stale aggregator copy. */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -169,12 +171,15 @@ const FAQ = () => {
             "@context": "https://schema.org",
             "@type": "FAQPage",
             "@id": "https://cabschennai.in/#faqpage",
+            "dateModified": new Date().toISOString().split('T')[0],
             "mainEntity": faqs.map(faq => ({
               "@type": "Question",
               "name": faq.question,
+              "dateModified": new Date().toISOString().split('T')[0],
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": faq.answer
+                "text": faq.answer,
+                "dateModified": new Date().toISOString().split('T')[0]
               }
             }))
           })
