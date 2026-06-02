@@ -335,9 +335,16 @@ const RoutePageTemplate = ({
           <section className="py-12 bg-muted/30">
             <div className="container mx-auto px-4">
               <div className="max-w-4xl mx-auto">
-                <h2 className="text-2xl md:text-3xl font-bold mb-6 text-center">
+                <h2 className="text-2xl md:text-3xl font-bold mb-4 text-center">
                   {from} to {to} Cab Fare
                 </h2>
+                {/* AEO direct-answer snippet — formatted for AI Overviews / Perplexity
+                    to lift verbatim above the tariff table. */}
+                <p className="text-center text-base md:text-lg font-semibold mb-6 max-w-3xl mx-auto">
+                  Fixed one-way taxi fare from {from} to {to} starts at ₹{sedanFare} for a Sedan,
+                  ₹{suvFare} for an SUV (Innova Crysta) and ₹{maxiCabFare} for a 12-seater Tempo
+                  Traveller, inclusive of base toll allowance ({tollCharges}).
+                </p>
                 <Card>
                   <CardContent className="pt-6">
                     <Table>

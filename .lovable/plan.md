@@ -1,77 +1,95 @@
-# PageSpeed Lift Plan — Performance + Accessibility
+## Evaluation vs Gemini's audit
 
-Current scores on `/`: **Performance 72, Accessibility 96, Best Practices 100, SEO 100**.
-Targets: **Performance ≥ 90, Accessibility 100**. Best Practices / SEO must stay at 100. No visual or functional changes.
+Most of Gemini's "missing" items are **already shipped**. Verified against `index.html` and `src/components/FAQ.tsx`:
 
-## What's hurting Performance (mobile, Slow 4G)
 
-| Signal | Value | Root cause |
-|---|---|---|
-| FCP | 4.4 s | Render-blocking CSS + critical request chain |
-| LCP | 4.5 s (render delay 2,330 ms) | LCP element is hero `<p>` rendered only after React hydrates |
-| Critical chain | 2,360 ms | `index.html → index.css → index.js → workbox-window.js` |
-| Unused JS | 267 KiB | GTM 348 KiB, supabase client 41 KiB loaded on home |
-| DOM size | 1,803 nodes (FAQ 24 children) | Whole homepage rendered upfront incl. all FAQs |
-| Cache TTL | `/city-cabs-logo-64.webp` None | Lovable hosting default; out of scope |
+| Gemini claim                           | Reality                                                                                                                         |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Missing TaxiService schema             | Present (`#taxiservice` node, ReserveAction, OfferCatalog with `priceSpecification`)                                            |
+| Missing PostalAddress / GeoCoordinates | Present on LocalBusiness (lines 154-166)                                                                                        |
+| Missing GBP / CID link                 | Present via `sameAs: maps.google.com/?cid=15051048667743216335`                                                                 |
+| Missing FAQPage schema                 | Present in `FAQ.tsx` (full list, JSON-LD)                                                                                       |
+| JS-dependency / CSR risk               | Mitigated — per-route prerender via `scripts/vite-plugin-prerender.mjs` injects title/H1/meta/JSON-LD into raw HTML             |
+| Static aggregateRating placeholder     | Centralized in `src/config/ratingConfig.ts`, used everywhere                                                                    |
+| Semantic tables                        | Route tariffs already use `<table>` (verified in `SriCity.tsx`, `Sullurupeta.tsx`); other routes render via `RoutePageTemplate` |
 
-## What's hurting Accessibility
 
-1. `CookieConsent.tsx` uses `<aside role="dialog">` — `aside` is not compatible with `role="dialog"`.
-2. Touch-target spacing on dense link grids: `TamilNaduDistrictHubs` district cards (`p-3`) and `PopularRoutes` Chennai→Bangalore card sit < 24 px apart on mobile.
+## Real gaps worth fixing
 
-## Changes
+These are the genuine, non-duplicative items Gemini's analysis surfaces, plus two extras from a careful re-read:
 
-### Performance
+1. **areaServed entities lack Wikidata/Wikipedia `sameAs` URIs** — current `areaServed` uses plain `{"@type":"City","name":"Sri City"}`. AI engines disambiguate via Wikidata QIDs.
+2. `**hasMap` missing on LocalBusiness** — we link the CID via `sameAs` but Google's docs explicitly call out `hasMap` for stronger map-pack binding.
+3. **No `geo`/`sameAs` on LocalBusiness `areaServed[].Place**` — the "Chennai to Nellore service corridor" item is the only enriched one; cities should each carry coordinates.
+4. **No conversational answer-snippet sentences** above route tariff tables — AI Overviews prefer a single bolded line like "Our fixed Sedan tariff from Chennai Airport (MAA) to Sri City Tada starts at ₹3,000, inclusive of base toll charges." Currently the data lives only in the table.
+5. **No `serviceOutput` / safety USP attributes** on TaxiService — aggregator differentiators (verified drivers, zero surge, flight tracking, GST invoice) are in copy but not in schema.
+6. `**knowsAbout` is shallow** — only 6 generic services. Adding the 30+ destination corridors + 11 locality hubs as `knowsAbout` strings strengthens entity-topic association for AEO.
+7. **No `Question`/`Answer` `dateModified` on FAQPage items** — generative engines favour recent answers; current schema has no temporal signal per Q.
 
-1. **Defer Google Tag Manager (biggest win, ~175 KiB off critical path).**
-   `index.html` currently loads `gtag.js` early. Move the GTM/GA snippet behind a `requestIdleCallback` (fallback `setTimeout(…, 2500)`) or first user interaction (`scroll`, `pointerdown`, `keydown`). Existing config IDs and `dataLayer` queue preserved — events fired before load are flushed once GTM attaches. Verifies via existing `analytics/search-console-and-ga4-integration` memory.
+## Plan (scope: schema + on-page snippets only — zero behavioural / UI logic change)
 
-2. **Break the workbox critical chain.**
-   PWA registration runs inside main bundle entry, putting `workbox-window.prod.es5.js` on the 2,360 ms critical path. Wrap the `registerSW()` call in `main.tsx` with `if ('requestIdleCallback' in window) requestIdleCallback(register); else window.addEventListener('load', () => setTimeout(register, 1500));`. PWA still installs after first paint.
+### A. Entity-grounded `areaServed` (index.html, RoutePageTemplate)
 
-3. **Make hero LCP text static in `index.html`.**
-   The LCP element is the hero subtitle paragraph rendered by React (render delay 2,330 ms). Add the exact same paragraph text to the prerender block already used by `scripts/vite-plugin-prerender.mjs` for `/`, so it ships in the initial HTML. React then hydrates over it — zero visual change, LCP collapses to TTFB + CSS time.
+Create a small TS map `src/data/areaEntities.ts` of city → `{ wikipedia, wikidata, lat, lng }` for the top entities (Chennai, Sri City, Sullurupeta, Tada, Gummidipoondi, Kavaraipettai, Ponneri, Redhills, Meenambakkam, Gudur, Nellore, Tirupati, Pondicherry, Bangalore, Vellore, Kanchipuram, Mahabalipuram).
 
-4. **Lazy-load Supabase client on home.**
-   `supabase-CsQBTQUY.js` (41 KiB, 33 ms main thread) is in the home bundle because `useVisitorCounter` imports `@/integrations/supabase/client` at module top. Convert that single call site to dynamic `import('@/integrations/supabase/client')` inside the effect — visitor counter still fires, but supabase no longer blocks initial render. Booking form and admin keep static imports.
+Then:
 
-5. **Reduce DOM nodes on home (1,803 → ~1,400).**
-   `FAQ.tsx` renders all Q&As mounted. Render only the first 8 by default; mount the rest lazily when the section enters viewport via `IntersectionObserver`. Accordion behavior unchanged, no visual regression — items appear collapsed identically.
+- **index.html** — replace flat `areaServed` strings in LocalBusiness + OnlineBusiness + TaxiService with enriched `AdministrativeArea` objects carrying `sameAs: [wikipedia, wikidata]` and inline `geo`.
+- **index.html LocalBusiness** — add `"hasMap": "https://maps.google.com/?cid=15051048667743216335"`.
 
-6. **Add preconnect hints.**
-   Add `<link rel="preconnect" href="https://www.google-analytics.com" crossorigin>` and `<link rel="preconnect" href="https://ihgybpoknhzdaqcbaytl.supabase.co" crossorigin>` to `index.html` (≤ 4 origins total, within PSI guidance).
+### B. Aggregator-beating USPs on TaxiService (index.html)
 
-7. **Inline critical CSS for above-the-fold.**
-   `vite-plugin-prerender.mjs` already injects markup; extend it to also inline a tiny critical CSS block (hero, header, container, brand colors) and add `media="print" onload="this.media='all'"` swap to the main stylesheet. Falls back via existing `<noscript>` block. Saves the 160 ms render-blocking CSS step.
+Inside `#taxiservice` node add:
 
-**Out of scope (cannot fix in code):** the missing `Cache-Control` TTL on `/city-cabs-logo-64.webp` and `/~flock.js` is set by Lovable hosting / Cloudflare; documented in memory as a hosting constraint.
+```json
+"serviceOutput": [
+  { "@type": "Thing", "name": "Verified local drivers with 5+ years of highway experience" },
+  { "@type": "Thing", "name": "Zero surge pricing — fixed slab tariffs published on every route page" },
+  { "@type": "Thing", "name": "Flight-tracked airport pickups with 60-min free waiting" },
+  { "@type": "Thing", "name": "GST tax invoice issued automatically after every completed trip" }
+],
+"termsOfService": "https://cabschennai.in/terms"
+```
 
-### Accessibility
+Also expand `knowsAbout` from 6 entries to ~25 (top corridors + locality hubs) — pulled from existing `src/data/allRoutes.ts` and `src/data/chennaiLocalities.ts`.
 
-8. **`CookieConsent.tsx`** — change root `<aside role="dialog" …>` to `<div role="dialog" …>`. Same styling classes, same a11y attributes. Resolves "Uses ARIA roles only on compatible elements".
+### C. AEO answer-snippet line on route pages (RoutePageTemplate.tsx)
 
-9. **Touch-target spacing.**
-   - `TamilNaduDistrictHubs.tsx`: bump card from `p-3` to `p-4` and grid `gap` from current (likely `gap-2`) to `gap-3` on mobile — yields ≥ 24 px target gap and ≥ 48 px tap height. Keeps responsive grid columns unchanged.
-   - `PopularRoutes.tsx` Chennai→Bangalore card: ensure the inner `<a class="block …">` has `min-h-12` and the parent has `gap-3` so adjacent cards are not flagged.
+Add a single `<p className="font-semibold ...">` directly above the tariff table on each route page, formatted as a one-sentence direct answer using existing `from / to / sedanFare / tollCharges` props:
 
-   Both edits are class-only; layout/visual rhythm preserved (already memory rule: 48 × 48 px minimum touch target).
+> **Fixed one-way taxi fare from {from} to {to} starts at ₹{sedanFare} for a Sedan, inclusive of base toll allowance ({tollCharges}).**
 
-## Validation (no new audit infra)
+Pure presentation; no data changes. Same idea for `TNLocationPage`, `Sullurupeta.tsx`, `SriCity.tsx` using their existing slab data.
 
-- Build runs `scripts/validate-prerender.mjs` (already guards prerender injector).
-- Run existing `audit-route-content.mjs` + `validate-sitemap.mjs` postbuild (already wired).
-- Manual: PSI re-run on `https://cabschennai.in/`, expect Performance ≥ 90, Accessibility 100.
-- Smoke: visitor counter still increments, FAQ accordion expands all items after scroll, GTM `dataLayer` debug shows events fire after idle, PWA install prompt still works on second visit.
+### D. Per-question freshness on FAQ schema (FAQ.tsx, BlogArticle.tsx FAQ blocks)
 
-## Files touched
+In the FAQPage JSON-LD `mainEntity` loop, add `"dateModified": currentDateISO` to each `Question`. `currentDateISO` already auto-refreshes via existing `refresh-blog-freshness.mjs` pattern — reuse the daily-bumped build-time constant from `seoConfig`.
 
-- `index.html` — defer GTM, add preconnects, inline critical CSS hooks, hero LCP text in prerender stub
-- `src/main.tsx` — defer `registerSW`
-- `src/hooks/useVisitorCounter.tsx` — dynamic supabase import
-- `src/components/FAQ.tsx` — render first 8, lazy-mount rest via IntersectionObserver
-- `src/components/CookieConsent.tsx` — `aside` → `div`
-- `src/components/TamilNaduDistrictHubs.tsx` — card padding + grid gap
-- `src/components/PopularRoutes.tsx` — touch-target min-height + gap
-- `scripts/vite-plugin-prerender.mjs` — emit hero subtitle into `/` prerender
+### E. Validation
 
-No files deleted, no schemas changed, no routes added, no copy changes.
+- Re-run `node scripts/validate-prerender.mjs` (already in postbuild) — must remain green.
+- Manually paste resulting JSON-LD into Google Rich Results Test mentally (no new types introduced, only properties on already-validated types — safe).
+- No new routes, no sitemap changes, no DB.
+
+### Files touched
+
+- `index.html` (schema enrichment only)
+- `src/data/areaEntities.ts` (new)
+- `src/pages/routes/RoutePageTemplate.tsx` (one-line answer snippet)
+- `src/pages/SriCity.tsx`, `src/pages/Sullurupeta.tsx`, `src/pages/TNLocationPage.tsx` (one-line answer snippet)
+- `src/components/FAQ.tsx` (per-question dateModified)
+
+### Explicitly NOT in scope
+
+- Live GBP rating sync (requires Google My Business API + edge function — separate large task)
+- New `/compare` pages (deferred earlier, still deferred)
+- Any change to bookings, pricing engine, auth, routing or visual design tokens
+
+### Expected impact
+
+- Stronger entity disambiguation for AI Overviews / Perplexity / ChatGPT citations (sameAs Wikidata)
+- Eligibility for `hasMap`-driven map pack signal
+- Direct-answer text anchors increase zero-click snippet quoting probability
+- Schema-level USPs let AI engines cite differentiators aggregators can't claim
+
+Double check before production and go ahead 
