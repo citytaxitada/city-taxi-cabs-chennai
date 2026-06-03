@@ -315,41 +315,7 @@ const Hero = () => {
     flightNumber,
     rentalPackage
   }), [serviceType, pickupLocations, dropoffLocations, pickupDate, pickupTime, adults, kids, bags23kg, bags15kg, distance, duration, flightNumber, rentalPackage]);
-  return <section id="home" className="relative bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-6 md:py-12 lg:py-20">
-      <div className="container px-2 sm:px-4">
-        <div className="max-w-4xl mx-auto text-center mb-6 md:mb-10">
-          <h1 className="hero-title text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 md:mb-5 bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary text-center px-2">Cabs in Chennai - Outstation & Airport  Drop Taxi Service</h1>
-          <p className="text-sm sm:text-base md:text-lg text-muted-foreground mb-4 md:mb-6 text-center px-2 hero-description">Book round trip taxi in Chennai from ₹13/km. One way cab, drop taxi, airport transfers. 24/7 service across Chennai, Gummidipoondi, Tamil Nadu, Puducherry, Sri City, Tada, Sullurupeta, Nadiupeta, Nellore, Tirupati, Sri Kalahasthi & Andhra Pradesh</p>
-          
-          {/* Internal Links for SEO - Uniform Styling */}
-          <nav aria-label="Quick links" className="flex flex-wrap justify-center gap-2 mb-4">
-            {[{
-            to: "/airport-transfers",
-            label: "Airport Transfers",
-            icon: Plane
-          }, {
-            to: "/one-way-cab-chennai",
-            label: "One Way Cab",
-            icon: ArrowRight
-          }, {
-            to: "/routes",
-            label: "Popular Routes",
-            icon: MapPin
-          }, {
-            to: "/luxury-car-rental-chennai",
-            label: "Luxury Cars",
-            icon: Crown
-          }, {
-            to: "/tariff",
-            label: "View Tariff",
-            icon: IndianRupee
-          }].map(link => <Link key={link.to} to={link.to} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary/10 hover:bg-primary/20 text-primary rounded-full text-xs sm:text-sm font-medium transition-all hover:scale-105 border border-primary/20">
-                <link.icon className="h-3.5 w-3.5" aria-hidden="true" />
-                {link.label}
-              </Link>)}
-          </nav>
-        </div>
-
+  return <>
         {/* Booking Form - Compact Layout */}
         <Card id="booking" className="max-w-4xl mx-auto p-2 sm:p-3 md:p-4 lg:p-6 border-2 border-primary/20 shadow-xl scroll-mt-24 bg-gradient-to-br from-background via-background to-primary/5">
           <h2 className="booking-title text-lg sm:text-xl font-bold mb-3 md:mb-4 text-center">Book Your Cab Now</h2>
