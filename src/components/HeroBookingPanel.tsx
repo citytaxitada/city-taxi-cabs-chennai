@@ -132,7 +132,7 @@ interface Location {
     lng: number;
   };
 }
-const Hero = () => {
+const HeroBookingPanel = () => {
   const [pickupDate, setPickupDate] = useState("");
   const [pickupTime, setPickupTime] = useState("");
   const [endDate, setEndDate] = useState("");
