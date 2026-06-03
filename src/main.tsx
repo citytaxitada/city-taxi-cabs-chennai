@@ -46,26 +46,31 @@ createRoot(document.getElementById("root")!).render(<App />);
 // AFTER first paint / hydration. This removes workbox-window from the
 // critical request chain (Lighthouse flagged it as +1.5s LCP delay).
 const bootServiceWorker = () => {
-  selfHealServiceWorker().finally(() => {
-    registerSW({
-      onNeedRefresh() {
-        console.log('[SW] New content available, refresh to update');
-      },
-      onOfflineReady() {
-        console.log('[SW] App ready to work offline');
-      },
-      onRegisteredSW(swUrl, r) {
-        console.log('[SW] Service Worker registered:', swUrl);
-        if (r) {
-          setInterval(() => {
-            r.update();
-          }, 60 * 60 * 1000);
-        }
-      },
-      onRegisterError(error) {
-        console.error('[SW] Service Worker registration error:', error);
-      },
-    });
+  selfHealServiceWorker().finally(async () => {
+    try {
+      const { registerSW } = await import('virtual:pwa-register');
+      registerSW({
+        onNeedRefresh() {
+          console.log('[SW] New content available, refresh to update');
+        },
+        onOfflineReady() {
+          console.log('[SW] App ready to work offline');
+        },
+        onRegisteredSW(swUrl, r) {
+          console.log('[SW] Service Worker registered:', swUrl);
+          if (r) {
+            setInterval(() => {
+              r.update();
+            }, 60 * 60 * 1000);
+          }
+        },
+        onRegisterError(error) {
+          console.error('[SW] Service Worker registration error:', error);
+        },
+      });
+    } catch (e) {
+      console.warn('[SW] Dynamic registerSW import failed:', e);
+    }
   });
 };
 
