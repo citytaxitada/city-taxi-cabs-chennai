@@ -68,7 +68,7 @@ const TamilNaduDistrictHubs = () => {
         <div className="text-center mt-6">
           <Link
             to="/tamil-nadu"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline min-h-12 px-4 py-3"
           >
             View all Tamil Nadu locations
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
