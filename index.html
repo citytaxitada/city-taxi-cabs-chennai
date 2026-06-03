@@ -141,5 +141,347 @@
         });
       })();
     </script>
+    <!-- Sitewide identity JSON-LD moved to end of body to keep <head> small and
+         off the critical render path (PSI: Network dependency tree, Render-blocking).
+         Position does not affect crawlers — JSON-LD is parsed wherever it appears. -->
+    <!-- Sitewide identity JSON-LD (Organization + LocalBusiness/TaxiService).
+         Identity is the same on every URL, so it is safe to inline here for
+         non-JS crawlers and AI bots. Per-page schemas (Service, FAQ, Article,
+         BreadcrumbList) are still injected by SEOHead/react-helmet. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://cabschennai.in/#organization",
+          "name": "City Cabs Chennai",
+          "url": "https://cabschennai.in",
+          "logo": "https://cabschennai.in/city-cabs-logo-512.png",
+          "email": "booking@cabschennai.in",
+          "telephone": "+918428297982",
+          "sameAs": [
+            "https://www.facebook.com/www.citytaxi.co.in/",
+            "https://x.com/AirportTaxi_Cab",
+            "https://www.instagram.com/citycabsoutstation/",
+            "https://www.linkedin.com/in/city-taxi-461053227/",
+            "https://www.youtube.com/@taxitrends",
+            "https://maps.google.com/?cid=15051048667743216335"
+          ],
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+918428297982",
+            "email": "booking@cabschennai.in",
+            "contactType": "customer service",
+            "areaServed": "IN",
+            "availableLanguage": ["en", "ta", "hi"]
+          }
+        },
+        {
+          "@type": "GeoShape",
+          "@id": "https://cabschennai.in/#servicearea",
+          "name": "City Cabs Chennai service corridor",
+          "description": "Service polygon covering Chennai metro northward through Ponneri, Gummidipoondi, Tada, Sri City, Sullurupeta, Gudur to Nellore.",
+          "polygon": "12.80,79.70 12.80,80.40 14.55,80.40 14.55,79.70 12.80,79.70"
+        },
+        {
+          "@type": ["LocalBusiness", "TaxiService"],
+          "@id": "https://cabschennai.in/#localbusiness",
+          "name": "City Cabs Chennai",
+          "alternateName": "City Cabs Outstation",
+          "url": "https://cabschennai.in",
+          "image": "https://cabschennai.in/city-cabs-logo-512.png",
+          "logo": "https://cabschennai.in/city-cabs-logo-512.png",
+          "telephone": "+918428297982",
+          "email": "booking@cabschennai.in",
+          "hasMap": "https://maps.google.com/?cid=15051048667743216335",
+          "description": "City Cabs Chennai is a trusted online cab booking service offering outstation one-way & round-trip taxis, airport transfers, local rentals, tempo travellers and luxury cars across Chennai, Tamil Nadu and South India with transparent pricing and 24/7 availability.",
+          "slogan": "Chennai's Most Trusted Outstation Cab Service",
+          "foundingDate": "2015",
+          "founder": {
+            "@type": "Person",
+            "name": "Reddyvaari Suresh Ganapathy Reddy"
+          },
+          "knowsAbout": [
+            "Outstation Cabs",
+            "Airport Transfers",
+            "Local Rentals",
+            "Tempo Traveller Hire",
+            "Luxury Car Rental",
+            "Corporate Cab Service",
+            "Chennai to Bangalore Taxi",
+            "Chennai to Tirupati Taxi",
+            "Chennai to Pondicherry Taxi",
+            "Chennai to Vellore Taxi",
+            "Chennai to Madurai Taxi",
+            "Chennai to Coimbatore Taxi",
+            "Chennai to Trichy Taxi",
+            "Chennai to Salem Taxi",
+            "Chennai to Ooty Taxi",
+            "Chennai to Kodaikanal Taxi",
+            "Chennai to Sri City Taxi",
+            "Chennai to Sullurupeta Taxi",
+            "Chennai to Gummidipoondi Taxi",
+            "Chennai to Nellore Taxi",
+            "Chennai Airport (MAA) Transfer",
+            "Sri City Corporate Cab",
+            "Anna Nagar Outstation Cab",
+            "T Nagar Drop Taxi",
+            "Velachery Outstation Cab",
+            "OMR Drop Taxi",
+            "ECR One Way Cab"
+          ],
+          "priceRange": "₹₹",
+
+          "currenciesAccepted": "INR",
+          "paymentAccepted": "Cash, UPI, Credit Card, Debit Card, Net Banking",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
+            "addressLocality": "Chennai",
+            "addressRegion": "Tamil Nadu",
+            "postalCode": "600101",
+            "addressCountry": "IN"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 13.0827,
+            "longitude": 80.2707
+          },
+          "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+            "opens": "00:00",
+            "closes": "23:59"
+          },
+          "areaServed": [
+            {"@type": "City", "name": "Chennai", "sameAs": ["https://en.wikipedia.org/wiki/Chennai", "https://www.wikidata.org/wiki/Q1352"], "geo": {"@type": "GeoCoordinates", "latitude": 13.0827, "longitude": 80.2707}},
+            {"@type": "City", "name": "Sri City", "sameAs": ["https://en.wikipedia.org/wiki/Sri_City", "https://www.wikidata.org/wiki/Q7585107"], "geo": {"@type": "GeoCoordinates", "latitude": 13.5527, "longitude": 80.0254}},
+            {"@type": "City", "name": "Sullurupeta", "sameAs": ["https://en.wikipedia.org/wiki/Sullurpeta", "https://www.wikidata.org/wiki/Q3528006"], "geo": {"@type": "GeoCoordinates", "latitude": 13.7270, "longitude": 80.0240}},
+            {"@type": "City", "name": "Gummidipoondi", "sameAs": ["https://en.wikipedia.org/wiki/Gummidipoondi", "https://www.wikidata.org/wiki/Q3528013"], "geo": {"@type": "GeoCoordinates", "latitude": 13.4080, "longitude": 80.1080}},
+            {"@type": "City", "name": "Tirupati", "sameAs": ["https://en.wikipedia.org/wiki/Tirupati", "https://www.wikidata.org/wiki/Q200016"], "geo": {"@type": "GeoCoordinates", "latitude": 13.6288, "longitude": 79.4192}},
+            {"@type": "City", "name": "Nellore", "sameAs": ["https://en.wikipedia.org/wiki/Nellore", "https://www.wikidata.org/wiki/Q15186"], "geo": {"@type": "GeoCoordinates", "latitude": 14.4426, "longitude": 79.9865}},
+            {"@type": "AdministrativeArea", "name": "Tamil Nadu", "sameAs": ["https://en.wikipedia.org/wiki/Tamil_Nadu", "https://www.wikidata.org/wiki/Q1445"]},
+            {"@type": "AdministrativeArea", "name": "Andhra Pradesh", "sameAs": ["https://en.wikipedia.org/wiki/Andhra_Pradesh", "https://www.wikidata.org/wiki/Q1159"]},
+            {"@type": "AdministrativeArea", "name": "South India", "sameAs": ["https://en.wikipedia.org/wiki/South_India", "https://www.wikidata.org/wiki/Q200095"]},
+            {"@type": "Place", "name": "Chennai to Nellore service corridor", "geo": {"@id": "https://cabschennai.in/#servicearea"}}
+          ],
+          "serviceOutput": [
+            {"@type": "Thing", "name": "Verified, police-checked local drivers with 5+ years of highway experience"},
+            {"@type": "Thing", "name": "Zero surge pricing — fixed slab tariffs published on every route page"},
+            {"@type": "Thing", "name": "Flight-tracked airport pickups with 60-minute free waiting time"},
+            {"@type": "Thing", "name": "GST tax invoice issued automatically after every completed trip"},
+            {"@type": "Thing", "name": "24x7 dispatch on phone, WhatsApp and web — no off-hours"}
+          ],
+          "termsOfService": "https://cabschennai.in/terms",
+          "sameAs": [
+            "https://www.facebook.com/www.citytaxi.co.in/",
+            "https://x.com/AirportTaxi_Cab",
+            "https://www.instagram.com/citycabsoutstation/",
+            "https://www.linkedin.com/in/city-taxi-461053227/",
+            "https://www.youtube.com/@taxitrends",
+            "https://maps.google.com/?cid=15051048667743216335"
+          ],
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.8",
+            "ratingCount": "2450",
+            "reviewCount": "1850",
+            "bestRating": "5",
+            "worstRating": "1"
+          },
+          "review": [
+            {
+              "@type": "Review",
+              "author": {"@type": "Person", "name": "Rajesh Kumar"},
+              "datePublished": "2024-11-15",
+              "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"},
+              "reviewBody": "Excellent service! Booked a cab to Tirupati, driver was punctual and professional. Transparent pricing with no hidden charges. Highly recommend City Cabs for outstation travel.",
+              "itemReviewed": {"@type": "LocalBusiness", "name": "City Cabs Chennai"}
+            },
+            {
+              "@type": "Review",
+              "author": {"@type": "Person", "name": "Priya Sharma"},
+              "datePublished": "2024-10-28",
+              "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"},
+              "reviewBody": "Used City Cabs for airport pickup. The driver tracked my flight and was waiting when I arrived. Clean vehicle and smooth ride. Best taxi service in Chennai!",
+              "itemReviewed": {"@type": "LocalBusiness", "name": "City Cabs Chennai"}
+            },
+            {
+              "@type": "Review",
+              "author": {"@type": "Person", "name": "Mohammed Irfan"},
+              "datePublished": "2024-09-20",
+              "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"},
+              "reviewBody": "Family trip to Pondicherry was comfortable. SUV was spacious and well-maintained. Driver knew the best routes and stopped at good restaurants. Will book again.",
+              "itemReviewed": {"@type": "LocalBusiness", "name": "City Cabs Chennai"}
+            }
+          ],
+          "parentOrganization": {"@id": "https://cabschennai.in/#organization"},
+          "potentialAction": {
+            "@type": "ReserveAction",
+            "@id": "https://cabschennai.in/#reserveaction",
+            "name": "Book a Cab",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://cabschennai.in/#booking",
+              "actionPlatform": [
+                "https://schema.org/DesktopWebPlatform",
+                "https://schema.org/MobileWebPlatform",
+                "https://schema.org/IOSPlatform",
+                "https://schema.org/AndroidPlatform"
+              ],
+              "inLanguage": "en-IN"
+            },
+            "result": {
+              "@type": "TaxiReservation",
+              "reservationStatus": "https://schema.org/ReservationPending",
+              "provider": {"@id": "https://cabschennai.in/#localbusiness"},
+              "reservationFor": {"@id": "https://cabschennai.in/#localbusiness"},
+              "pickupLocation": {
+                "@type": "Place",
+                "name": "Chennai",
+                "address": {
+                  "@type": "PostalAddress",
+                  "addressLocality": "Chennai",
+                  "addressRegion": "Tamil Nadu",
+                  "addressCountry": "IN"
+                }
+              }
+            }
+          }
+        },
+        {
+          "@type": "OnlineBusiness",
+          "@id": "https://cabschennai.in/#onlinebusiness",
+          "name": "City Cabs Chennai",
+          "alternateName": "City Cabs Outstation",
+          "url": "https://cabschennai.in",
+          "logo": "https://cabschennai.in/city-cabs-logo-512.png",
+          "image": "https://cabschennai.in/city-cabs-logo-512.png",
+          "description": "City Cabs Chennai is an online cab booking service providing outstation one-way drops, round trips, airport transfers, hourly local rentals, tempo traveller hire and luxury car rentals across Chennai, Tamil Nadu and South India with transparent pricing and 24/7 availability.",
+          "foundingDate": "2015",
+          "founder": {"@type": "Person", "name": "Reddyvaari Suresh Ganapathy Reddy"},
+          "email": "booking@cabschennai.in",
+          "telephone": "+918428297982",
+          "areaServed": [
+            {"@type": "City", "name": "Chennai", "sameAs": ["https://en.wikipedia.org/wiki/Chennai", "https://www.wikidata.org/wiki/Q1352"]},
+            {"@type": "City", "name": "Sri City", "sameAs": ["https://en.wikipedia.org/wiki/Sri_City", "https://www.wikidata.org/wiki/Q7585107"]},
+            {"@type": "City", "name": "Sullurupeta", "sameAs": ["https://en.wikipedia.org/wiki/Sullurpeta", "https://www.wikidata.org/wiki/Q3528006"]},
+            {"@type": "City", "name": "Tada", "sameAs": ["https://en.wikipedia.org/wiki/Tada,_Andhra_Pradesh", "https://www.wikidata.org/wiki/Q3982577"]},
+            {"@type": "City", "name": "Gummidipoondi", "sameAs": ["https://en.wikipedia.org/wiki/Gummidipoondi", "https://www.wikidata.org/wiki/Q3528013"]},
+            {"@type": "City", "name": "Kavaraipettai", "sameAs": ["https://en.wikipedia.org/wiki/Kavaraipettai", "https://www.wikidata.org/wiki/Q6379929"]},
+            {"@type": "City", "name": "Ponneri", "sameAs": ["https://en.wikipedia.org/wiki/Ponneri", "https://www.wikidata.org/wiki/Q1473015"]},
+            {"@type": "City", "name": "Redhills", "sameAs": ["https://en.wikipedia.org/wiki/Red_Hills,_Chennai", "https://www.wikidata.org/wiki/Q7305229"]},
+            {"@type": "City", "name": "Meenambakkam", "sameAs": ["https://en.wikipedia.org/wiki/Meenambakkam", "https://www.wikidata.org/wiki/Q6810085"]},
+            {"@type": "City", "name": "Gudur", "sameAs": ["https://en.wikipedia.org/wiki/Gudur,_Tirupati_district", "https://www.wikidata.org/wiki/Q2729764"]},
+            {"@type": "City", "name": "Nellore", "sameAs": ["https://en.wikipedia.org/wiki/Nellore", "https://www.wikidata.org/wiki/Q15186"]},
+            {"@type": "City", "name": "Tirupati", "sameAs": ["https://en.wikipedia.org/wiki/Tirupati", "https://www.wikidata.org/wiki/Q200016"]},
+            {"@type": "City", "name": "Pondicherry", "sameAs": ["https://en.wikipedia.org/wiki/Puducherry", "https://www.wikidata.org/wiki/Q66743"]},
+            {"@type": "City", "name": "Bangalore", "sameAs": ["https://en.wikipedia.org/wiki/Bangalore", "https://www.wikidata.org/wiki/Q1355"]},
+            {"@type": "City", "name": "Vellore", "sameAs": ["https://en.wikipedia.org/wiki/Vellore", "https://www.wikidata.org/wiki/Q207244"]},
+            {"@type": "AdministrativeArea", "name": "Tamil Nadu", "sameAs": ["https://en.wikipedia.org/wiki/Tamil_Nadu", "https://www.wikidata.org/wiki/Q1445"]},
+            {"@type": "AdministrativeArea", "name": "Andhra Pradesh", "sameAs": ["https://en.wikipedia.org/wiki/Andhra_Pradesh", "https://www.wikidata.org/wiki/Q1159"]},
+            {"@type": "AdministrativeArea", "name": "South India", "sameAs": ["https://en.wikipedia.org/wiki/South_India", "https://www.wikidata.org/wiki/Q200095"]},
+            {"@type": "Country", "name": "India", "sameAs": ["https://en.wikipedia.org/wiki/India", "https://www.wikidata.org/wiki/Q668"]},
+            {"@type": "Place", "name": "Chennai to Nellore service corridor", "geo": {"@id": "https://cabschennai.in/#servicearea"}}
+          ],
+          "sameAs": [
+            "https://www.facebook.com/www.citytaxi.co.in/",
+            "https://x.com/AirportTaxi_Cab",
+            "https://www.instagram.com/citycabsoutstation/",
+            "https://www.linkedin.com/in/city-taxi-461053227/",
+            "https://www.youtube.com/@taxitrends",
+            "https://maps.google.com/?cid=15051048667743216335"
+          ],
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+918428297982",
+            "email": "booking@cabschennai.in",
+            "contactType": "reservations",
+            "areaServed": "IN",
+            "availableLanguage": ["en", "ta", "hi", "te"]
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.8",
+            "bestRating": "5",
+            "worstRating": "1",
+            "ratingCount": "2450",
+            "reviewCount": "1850"
+          },
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Online Cab Booking Services",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "itemOffered": {"@type": "Service", "name": "Outstation One-Way Drop Taxi"},
+                "priceCurrency": "INR",
+                "priceSpecification": {
+                  "@type": "UnitPriceSpecification",
+                  "price": "15",
+                  "priceCurrency": "INR",
+                  "unitText": "per kilometer",
+                  "referenceQuantity": {"@type": "QuantitativeValue", "value": "1", "unitCode": "KMT"}
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {"@type": "Service", "name": "Outstation Round Trip Cab"},
+                "priceCurrency": "INR",
+                "priceSpecification": {
+                  "@type": "UnitPriceSpecification",
+                  "price": "14",
+                  "priceCurrency": "INR",
+                  "unitText": "per kilometer",
+                  "referenceQuantity": {"@type": "QuantitativeValue", "value": "1", "unitCode": "KMT"}
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {"@type": "Service", "name": "Chennai Airport Transfers"},
+                "price": "700",
+                "priceCurrency": "INR",
+                "availability": "https://schema.org/InStock"
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {"@type": "Service", "name": "Local Hourly Rental Package (8hr/80km)"},
+                "price": "2200",
+                "priceCurrency": "INR",
+                "availability": "https://schema.org/InStock"
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {"@type": "Service", "name": "Tempo Traveller Hire"},
+                "priceCurrency": "INR",
+                "priceSpecification": {
+                  "@type": "UnitPriceSpecification",
+                  "price": "26",
+                  "priceCurrency": "INR",
+                  "unitText": "per kilometer",
+                  "referenceQuantity": {"@type": "QuantitativeValue", "value": "1", "unitCode": "KMT"}
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {"@type": "Service", "name": "Luxury Car Rental with Chauffeur"},
+                "priceCurrency": "INR",
+                "priceSpecification": {
+                  "@type": "UnitPriceSpecification",
+                  "price": "23",
+                  "priceCurrency": "INR",
+                  "unitText": "per kilometer",
+                  "referenceQuantity": {"@type": "QuantitativeValue", "value": "1", "unitCode": "KMT"}
+                }
+              }
+            ]
+          },
+          "potentialAction": {"@id": "https://cabschennai.in/#reserveaction"}
+        }
+      ]
+    }
+    </script>
+
   </body>
 </html>
