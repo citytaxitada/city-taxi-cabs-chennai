@@ -54,7 +54,7 @@ const Header = () => {
       if (headerRef.current) observer.observe(headerRef.current);
     };
 
-    const idleId =
+    const idleId: number =
       'requestIdleCallback' in window
         ? (window as any).requestIdleCallback(schedule, { timeout: 1500 })
         : (window.setTimeout(schedule, 600) as unknown as number);
