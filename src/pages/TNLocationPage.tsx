@@ -769,7 +769,7 @@ const TNLocationPage = () => {
                       <div className="flex items-center">
                         <Link
                           to={`/?service=outstation&drop=${encodeURIComponent(locationName)}#booking`}
-                          className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+                          className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline min-h-12 px-3 py-3"
                           aria-label={`Calculate Chennai to ${locationName} cab fare`}
                         >
                           Calculate fare <ChevronRight className="h-4 w-4" aria-hidden="true" />
