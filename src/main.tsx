@@ -1,7 +1,9 @@
 import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
-import { registerSW } from 'virtual:pwa-register';
+// NOTE: `virtual:pwa-register` is dynamically imported inside bootServiceWorker
+// to remove workbox-window from the critical request chain (PSI flagged a
+// 2,639 ms LCP penalty from the static import).
 import { snapshotInitialCanonical } from "./lib/canonicalGuard";
 
 // Snapshot prerendered canonical immediately, before React/Helmet hydrate.
