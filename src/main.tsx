@@ -106,12 +106,16 @@ function cleanupPrerenderTags() {
 }
 
 function scheduleCleanup() {
-  // Defer one frame so Helmet's commit lands first.
-  requestAnimationFrame(() => {
-    cleanupPrerenderTags();
-    // Safety pass — some Helmet renders flush across multiple frames.
-    setTimeout(cleanupPrerenderTags, 400);
-  });
+  // Defer to idle so the DOM removal does not contend with hydration
+  // (PSI flagged forced-reflow / long-task work during boot). Helmet's
+  // commit lands within the first frame, and a single idle pass after
+  // ~250ms reliably catches it without a follow-up setTimeout.
+  const run = () => requestAnimationFrame(cleanupPrerenderTags);
+  if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+    (window as any).requestIdleCallback(run, { timeout: 800 });
+  } else {
+    setTimeout(run, 250);
+  }
 }
 
 scheduleCleanup();
