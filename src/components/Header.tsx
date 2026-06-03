@@ -61,8 +61,8 @@ const Header = () => {
 
     return () => {
       cancelAnimationFrame(rafId);
-      if ('cancelIdleCallback' in window) {
-        (window as any).cancelIdleCallback(idleId);
+      if (typeof w.cancelIdleCallback === 'function') {
+        w.cancelIdleCallback(idleId);
       } else {
         clearTimeout(idleId);
       }
