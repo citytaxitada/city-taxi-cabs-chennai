@@ -559,4 +559,4 @@ const HeroBookingPanel = () => {
     </>;
 
 };
-export default Hero;
+export default HeroBookingPanel;
