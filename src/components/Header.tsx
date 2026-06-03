@@ -27,23 +27,47 @@ const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Measure header height and set CSS variable for scroll-padding
+  // Measure header height and set CSS variable for scroll-padding.
+  // Deferred to requestIdleCallback so the synchronous offsetHeight read
+  // doesn't trigger a forced reflow during the critical render path
+  // (PSI "Forced reflow" insight). All consumers have a px fallback in
+  // var(--header-h, 64px|80px), so the initial paint never depends on JS.
   useEffect(() => {
-    const updateHeaderHeight = () => {
-      if (headerRef.current) {
+    let rafId = 0;
+    let observer: ResizeObserver | null = null;
+
+    const measure = () => {
+      if (!headerRef.current) return;
+      // Batch read into rAF so the write happens in the same frame as
+      // the browser's own layout pass — avoids style/layout thrash.
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        if (!headerRef.current) return;
         const height = headerRef.current.offsetHeight;
         document.documentElement.style.setProperty('--header-h', `${height}px`);
-      }
+      });
     };
 
-    updateHeaderHeight();
+    const schedule = () => {
+      measure();
+      observer = new ResizeObserver(measure);
+      if (headerRef.current) observer.observe(headerRef.current);
+    };
 
-    const resizeObserver = new ResizeObserver(updateHeaderHeight);
-    if (headerRef.current) {
-      resizeObserver.observe(headerRef.current);
-    }
+    const idleId =
+      'requestIdleCallback' in window
+        ? (window as any).requestIdleCallback(schedule, { timeout: 1500 })
+        : (window.setTimeout(schedule, 600) as unknown as number);
 
-    return () => resizeObserver.disconnect();
+    return () => {
+      cancelAnimationFrame(rafId);
+      if ('cancelIdleCallback' in window) {
+        (window as any).cancelIdleCallback(idleId);
+      } else {
+        clearTimeout(idleId);
+      }
+      observer?.disconnect();
+    };
   }, []);
 
   const scrollToSection = (sectionId: string) => {
