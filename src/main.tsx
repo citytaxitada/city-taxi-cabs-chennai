@@ -106,10 +106,11 @@ function cleanupPrerenderTags() {
 }
 
 function scheduleCleanup() {
-  // Defer to idle so the DOM removal does not contend with hydration
-  // (PSI flagged forced-reflow / long-task work during boot). Helmet's
-  // commit lands within the first frame, and a single idle pass after
-  // ~250ms reliably catches it without a follow-up setTimeout.
+  // Skip entirely when there's nothing to clean — avoids a forced reflow
+  // on every SPA navigation (PSI "Forced reflow" insight).
+  if (typeof document === 'undefined') return;
+  if (!document.querySelector('[data-prerender="1"]')) return;
+  // Defer to idle so the DOM removal does not contend with hydration.
   const run = () => requestAnimationFrame(cleanupPrerenderTags);
   if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
     (window as any).requestIdleCallback(run, { timeout: 800 });
@@ -117,6 +118,7 @@ function scheduleCleanup() {
     setTimeout(run, 250);
   }
 }
+
 
 scheduleCleanup();
 
