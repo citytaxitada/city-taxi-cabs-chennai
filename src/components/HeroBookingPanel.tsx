@@ -556,7 +556,7 @@ const Hero = () => {
           setRentalPackage("");
         }} bookingReference={bookingReference} bookingDate={bookingDate} bookingTime={bookingTime} quotedPrice={quotedPrice} vehicleType={selectedVehicle?.name} />
           </Suspense>}
-      </div>
     </>;
+
 };
 export default Hero;
