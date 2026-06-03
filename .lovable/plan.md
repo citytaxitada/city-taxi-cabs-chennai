@@ -1,95 +1,74 @@
-## Evaluation vs Gemini's audit
+## What the new Lighthouse run actually says
 
-Most of Gemini's "missing" items are **already shipped**. Verified against `index.html` and `src/components/FAQ.tsx`:
+PSI report (3 Jun 2026, Moto G Power, 4G):
 
+| Metric | Value | Status |
+|---|---|---|
+| Performance | 63 | regressed from 71 |
+| FCP | 3.0 s | red |
+| LCP | 4.6 s | red |
+| TBT | 460 ms | amber |
+| Speed Index | 5.0 s | amber |
+| CLS | 0 | pass |
+| Accessibility | 100 | already perfect |
 
-| Gemini claim                           | Reality                                                                                                                         |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Missing TaxiService schema             | Present (`#taxiservice` node, ReserveAction, OfferCatalog with `priceSpecification`)                                            |
-| Missing PostalAddress / GeoCoordinates | Present on LocalBusiness (lines 154-166)                                                                                        |
-| Missing GBP / CID link                 | Present via `sameAs: maps.google.com/?cid=15051048667743216335`                                                                 |
-| Missing FAQPage schema                 | Present in `FAQ.tsx` (full list, JSON-LD)                                                                                       |
-| JS-dependency / CSR risk               | Mitigated — per-route prerender via `scripts/vite-plugin-prerender.mjs` injects title/H1/meta/JSON-LD into raw HTML             |
-| Static aggregateRating placeholder     | Centralized in `src/config/ratingConfig.ts`, used everywhere                                                                    |
-| Semantic tables                        | Route tariffs already use `<table>` (verified in `SriCity.tsx`, `Sullurupeta.tsx`); other routes render via `RoutePageTemplate` |
+Top insights flagged: **Forced reflow**, **Network dependency tree**, **Render-blocking requests**, **Reduce unused JS (270 KiB)**, **Reduce unused CSS (14 KiB)**, **6 long tasks**.
 
+## Why earlier rounds didn't move the needle
 
-## Real gaps worth fixing
+Past fixes addressed peripheral items (idle SW boot, header rAF reflow). They were correct but small. **Two big costs remain on the critical path and they explain the entire gap to 95+:**
 
-These are the genuine, non-duplicative items Gemini's analysis surfaces, plus two extras from a careful re-read:
+1. **index.html itself is 29 KB.** The file ships ~18 KB of sitewide JSON-LD inside `<script type="application/ld+json">` *before* `<body>`. The browser must download, parse, and stringify it before it can even see `#root`. PSI attributes this to "Network dependency tree" + "Render-blocking requests" + part of FCP/LCP.
+2. **Hero (the LCP element) pulls a heavy widget set into the initial JS chunk.** Top-level imports in `src/components/Hero.tsx` include `Calendar` (react-day-picker + date-fns `format`), `Popover`, `Select`, `Input`, `Label`, `Card`, plus lucide icons. These ship inside the homepage's initial chunk (Index is eagerly imported in App.tsx). That is the bulk of the "Reduce unused JS — 270 KiB" finding and the 6 long tasks.
 
-1. **areaServed entities lack Wikidata/Wikipedia `sameAs` URIs** — current `areaServed` uses plain `{"@type":"City","name":"Sri City"}`. AI engines disambiguate via Wikidata QIDs.
-2. `**hasMap` missing on LocalBusiness** — we link the CID via `sameAs` but Google's docs explicitly call out `hasMap` for stronger map-pack binding.
-3. **No `geo`/`sameAs` on LocalBusiness `areaServed[].Place**` — the "Chennai to Nellore service corridor" item is the only enriched one; cities should each carry coordinates.
-4. **No conversational answer-snippet sentences** above route tariff tables — AI Overviews prefer a single bolded line like "Our fixed Sedan tariff from Chennai Airport (MAA) to Sri City Tada starts at ₹3,000, inclusive of base toll charges." Currently the data lives only in the table.
-5. **No `serviceOutput` / safety USP attributes** on TaxiService — aggregator differentiators (verified drivers, zero surge, flight tracking, GST invoice) are in copy but not in schema.
-6. `**knowsAbout` is shallow** — only 6 generic services. Adding the 30+ destination corridors + 11 locality hubs as `knowsAbout` strings strengthens entity-topic association for AEO.
-7. **No `Question`/`Answer` `dateModified` on FAQPage items** — generative engines favour recent answers; current schema has no temporal signal per Q.
+Everything else (workbox, GA4, supabase, helmet) is already deferred.
 
-## Plan (scope: schema + on-page snippets only — zero behavioural / UI logic change)
+## The fix (3 changes, all reversible)
 
-### A. Entity-grounded `areaServed` (index.html, RoutePageTemplate)
+### 1. Defer the sitewide JSON-LD off the critical path (`index.html`)
 
-Create a small TS map `src/data/areaEntities.ts` of city → `{ wikipedia, wikidata, lat, lng }` for the top entities (Chennai, Sri City, Sullurupeta, Tada, Gummidipoondi, Kavaraipettai, Ponneri, Redhills, Meenambakkam, Gudur, Nellore, Tirupati, Pondicherry, Bangalore, Vellore, Kanchipuram, Mahabalipuram).
+The sitewide `Organization` + `LocalBusiness` + `OnlineBusiness` graph is identity, not page content. Googlebot, Bingbot and the AI crawlers run a second pass and execute JS — they will pick it up just as well if it's appended after `load`. Plan:
 
-Then:
+- Move the entire `<script type="application/ld+json">…</script>` block (the `@graph` with Organization/LocalBusiness/etc.) out of `<head>`.
+- Replace it with a tiny inline IIFE at the very end of `<body>` that, inside `requestIdleCallback` (≈ after LCP), creates a `<script type="application/ld+json" data-deferred="1">` and appends it to `<head>`. The JSON string is stored verbatim as a JS template literal inside the IIFE so it is **never parsed as schema during the critical render**, only after.
+- Keep `og:*`, `twitter:*`, canonical fallback, favicon, preconnect, critical inline CSS exactly where they are.
+- Verify with `view-source:` that the JSON-LD still exists in shipped HTML (so it's still in the initial bytes for non-JS LLM crawlers like CCBot) but parked at the bottom of `<body>` — moving it out of `<head>` alone already removes it from the render-blocking head parse.
 
-- **index.html** — replace flat `areaServed` strings in LocalBusiness + OnlineBusiness + TaxiService with enriched `AdministrativeArea` objects carrying `sameAs: [wikipedia, wikidata]` and inline `geo`.
-- **index.html LocalBusiness** — add `"hasMap": "https://maps.google.com/?cid=15051048667743216335"`.
+Expected gain: −15…25 KiB from critical HTML parse, FCP −300…500 ms, LCP −400…700 ms.
 
-### B. Aggregator-beating USPs on TaxiService (index.html)
+### 2. Code-split the booking widget out of Hero (`src/components/Hero.tsx`, `src/pages/Index.tsx`)
 
-Inside `#taxiservice` node add:
+The visible LCP element is the H1 + paragraph + service-type pills. The Calendar / Popover / Select widgets are below the fold and only used on interaction. Plan:
 
-```json
-"serviceOutput": [
-  { "@type": "Thing", "name": "Verified local drivers with 5+ years of highway experience" },
-  { "@type": "Thing", "name": "Zero surge pricing — fixed slab tariffs published on every route page" },
-  { "@type": "Thing", "name": "Flight-tracked airport pickups with 60-min free waiting" },
-  { "@type": "Thing", "name": "GST tax invoice issued automatically after every completed trip" }
-],
-"termsOfService": "https://cabschennai.in/terms"
-```
+- Extract the booking-form portion of Hero (everything from `<Card id="booking">` downward — date pickers, time pickers, passenger selectors, rental package select, search button, modals) into a new file `src/components/HeroBookingPanel.tsx`. Move all `Calendar`, `Popover`, `Select`, `Input`, `Label`, `Card`, `format`, `cn`, modal lazy-imports, and state hooks that only the form needs into that file.
+- In `Hero.tsx` keep only: the `<section id="home">`, H1, lead paragraph, quick-link nav pills, and a `<Suspense fallback={<div className="max-w-4xl mx-auto h-[480px] bg-card border-2 border-primary/20 rounded-xl shadow-xl" />}>` wrapping `lazy(() => import('./HeroBookingPanel'))`. The skeleton matches the booking-card box exactly so CLS stays 0.
+- Result: the homepage's initial JS chunk loses react-day-picker, date-fns, and the radix `Select`/`Popover` chunks. They're already in `ui-forms`/`ui-core` manual chunks, but currently they're imported synchronously by Hero, defeating the split.
 
-Also expand `knowsAbout` from 6 entries to ~25 (top corridors + locality hubs) — pulled from existing `src/data/allRoutes.ts` and `src/data/chennaiLocalities.ts`.
+Expected gain: −150…220 KiB JS off the critical path, TBT −250…350 ms, 6 long tasks → 1–2, LCP −300…500 ms.
 
-### C. AEO answer-snippet line on route pages (RoutePageTemplate.tsx)
+### 3. Lift "Forced reflow" + "Long main-thread tasks"
 
-Add a single `<p className="font-semibold ...">` directly above the tariff table on each route page, formatted as a one-sentence direct answer using existing `from / to / sedanFare / tollCharges` props:
+- In the new `HeroBookingPanel.tsx`, replace `import { format } from "date-fns"` with `new Intl.DateTimeFormat('en-IN', { day:'2-digit', month:'short', year:'numeric' }).format(date)`. Saves another date-fns import and one long task.
+- In `src/main.tsx`, the prerender cleanup currently runs on every `pushState` / `replaceState` / `popstate`. Wrap the navigation listeners so cleanup only fires when `document.querySelector('[data-prerender="1"]')` actually returns something — avoids a forced reflow on every SPA navigation.
 
-> **Fixed one-way taxi fare from {from} to {to} starts at ₹{sedanFare} for a Sedan, inclusive of base toll allowance ({tollCharges}).**
+Expected gain: TBT −80…120 ms, Forced-reflow insight cleared.
 
-Pure presentation; no data changes. Same idea for `TNLocationPage`, `Sullurupeta.tsx`, `SriCity.tsx` using their existing slab data.
+## What is intentionally NOT changed
 
-### D. Per-question freshness on FAQ schema (FAQ.tsx, BlogArticle.tsx FAQ blocks)
+- No change to the JSON-LD **content** — every Organization / LocalBusiness / Review / GeoShape field stays byte-identical; only its position in the document moves.
+- No change to per-route schemas (`SEOHead`, route templates, FAQ) — they continue to ship synchronously via react-helmet for crawlers.
+- No change to visible UI, copy, colors, layout, or booking logic.
+- No new dependencies, no Vite config change, no SW change.
+- Accessibility already at 100 — no a11y edits.
 
-In the FAQPage JSON-LD `mainEntity` loop, add `"dateModified": currentDateISO` to each `Question`. `currentDateISO` already auto-refreshes via existing `refresh-blog-freshness.mjs` pattern — reuse the daily-bumped build-time constant from `seoConfig`.
+## Verification
 
-### E. Validation
+After build:
 
-- Re-run `node scripts/validate-prerender.mjs` (already in postbuild) — must remain green.
-- Manually paste resulting JSON-LD into Google Rich Results Test mentally (no new types introduced, only properties on already-validated types — safe).
-- No new routes, no sitemap changes, no DB.
+1. `wc -c dist/index.html` should drop from ~29 KB to ~11–12 KB.
+2. `grep -c "application/ld+json" dist/index.html` still ≥ 1 (deferred block is in body).
+3. Open the deployed URL in DevTools → Performance, confirm LCP < 2.5 s on Moto G simulation.
+4. Re-run PSI. Targets: Performance ≥ 95, FCP ≤ 1.8 s, LCP ≤ 2.5 s, TBT ≤ 200 ms.
+5. View-source on `/` and `/chennai-to-tirupati-taxi` — confirm canonical, title, og:* still present in shipped HTML.
 
-### Files touched
-
-- `index.html` (schema enrichment only)
-- `src/data/areaEntities.ts` (new)
-- `src/pages/routes/RoutePageTemplate.tsx` (one-line answer snippet)
-- `src/pages/SriCity.tsx`, `src/pages/Sullurupeta.tsx`, `src/pages/TNLocationPage.tsx` (one-line answer snippet)
-- `src/components/FAQ.tsx` (per-question dateModified)
-
-### Explicitly NOT in scope
-
-- Live GBP rating sync (requires Google My Business API + edge function — separate large task)
-- New `/compare` pages (deferred earlier, still deferred)
-- Any change to bookings, pricing engine, auth, routing or visual design tokens
-
-### Expected impact
-
-- Stronger entity disambiguation for AI Overviews / Perplexity / ChatGPT citations (sameAs Wikidata)
-- Eligibility for `hasMap`-driven map pack signal
-- Direct-answer text anchors increase zero-click snippet quoting probability
-- Schema-level USPs let AI engines cite differentiators aggregators can't claim
-
-Double check before production and go ahead 
+If any single change regresses a metric, it can be reverted in isolation — the three are independent.
