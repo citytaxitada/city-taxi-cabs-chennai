@@ -277,18 +277,26 @@ fs.writeFileSync(
 );
 
 // ---------- SITEMAP-INDEX + LEGACY /sitemap.xml MIRROR ----------
-// Priority sitemaps listed FIRST so Google fetches them before the long tail.
-// Per-type sitemaps kept for back-compat with external links.
+// Priority sitemap listed FIRST so Google fetches it before the long tail.
+// ONLY priority + long-tail are referenced — per-type sitemaps are no
+// longer indexed (they duplicated every URL → Soft 404).
 const indexXml = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...['sitemap-priority.xml', 'sitemap-long-tail.xml', 'sitemap-pages.xml', 'sitemap-routes.xml', 'sitemap-locations.xml']
+  ...['sitemap-priority.xml', 'sitemap-long-tail.xml']
     .map((f) => `  <sitemap>\n    <loc>${SITE}/${f}</loc>\n    <lastmod>${today}</lastmod>\n  </sitemap>`),
   '</sitemapindex>',
   '',
 ].join('\n');
 fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap-index.xml'), indexXml);
 fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), indexXml);
+
+// Remove stale per-type files so they can't be re-served from the build.
+for (const stale of ['sitemap-pages.xml', 'sitemap-routes.xml', 'sitemap-locations.xml']) {
+  const p = path.join(PUBLIC_DIR, stale);
+  if (fs.existsSync(p)) fs.unlinkSync(p);
+}
+
 
 console.log(
   `[generate-sitemaps] wrote pages(${pages.length}) routes(${routeIds.length}) locations(${locationUrls.length}) priority(${priorityEntries.length}) long-tail(${longTailEntries.length}) + sitemap-index.xml + /sitemap.xml mirror`,
