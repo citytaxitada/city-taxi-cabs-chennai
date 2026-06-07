@@ -64,14 +64,15 @@ const QuickEnquiryForm = ({ from, to }: QuickEnquiryFormProps) => {
         special_notes: `Quick enquiry from ${from} → ${to} drop taxi page`,
       };
 
-      const { data, error } = await supabase
-        .from("bookings")
+      // SECURITY: use SECURITY DEFINER RPC so the just-created booking's
+      // id/reference comes back without a permissive anon SELECT policy on
+      // bookings (avoids the 30s window PII leak).
+      const { data: rpcRows, error } = await supabase
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        .insert([payload as any])
-        .select("id, booking_reference")
-        .single();
+        .rpc("create_public_booking" as any, { payload: payload as any });
 
       if (error) throw error;
+      const data = Array.isArray(rpcRows) ? rpcRows[0] : rpcRows;
 
       // Fire WhatsApp + email notification to operator. Non-blocking — the
       // lead is already saved, so we never fail the UI on a notification error.

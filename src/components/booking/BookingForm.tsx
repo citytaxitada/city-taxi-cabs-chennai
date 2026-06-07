@@ -204,27 +204,28 @@ export const BookingForm = ({
 
       console.log('📝 [BOOKING] Creating booking for service type:', serviceTypeMap[tripDetails.serviceType] || tripDetails.serviceType);
 
-      const { data: booking, error: bookingError } = await supabase
-        .from('bookings')
-        .insert(bookingPayload as any)
-        .select('id, booking_reference')
-        .single();
+      // SECURITY: route through SECURITY DEFINER RPC so we can return the
+      // just-created id/reference WITHOUT a broad anonymous SELECT policy on
+      // the bookings table (which would otherwise let any visitor scrape PII
+      // from every booking created in the last N seconds).
+      const { data: rpcRows, error: bookingError } = await supabase
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        .rpc('create_public_booking' as any, { payload: bookingPayload as any });
 
       if (bookingError) {
         console.error('❌ [BOOKING] Database error:', bookingError.code);
-        
-        if (bookingError.code === 'PGRST116') {
-          toast.error('Booking failed: Unable to retrieve booking details. Please contact support.');
-        } else if (bookingError.message.includes('violates')) {
+
+        if (bookingError.message?.includes('Invalid') || bookingError.message?.includes('too long')) {
           toast.error('Booking failed: Invalid data provided. Please check your details.');
         } else {
           toast.error('Booking failed. Please try again or contact support.');
         }
-        
+
         throw bookingError;
       }
 
-      if (!booking) {
+      const booking = Array.isArray(rpcRows) ? rpcRows[0] : rpcRows;
+      if (!booking?.id || !booking?.booking_reference) {
         console.error('❌ [BOOKING] No booking data returned');
         toast.error('Booking failed: No data returned. Please try again.');
         throw new Error('No booking data returned');
