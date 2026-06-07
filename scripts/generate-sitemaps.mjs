@@ -170,21 +170,8 @@ const T2_ROUTES = new Set([
 const routePriority = (id) =>
   T1_ROUTES.has(id) ? '0.9' : T2_ROUTES.has(id) ? '0.8' : '0.7';
 
-fs.writeFileSync(
-  path.join(PUBLIC_DIR, 'sitemap-routes.xml'),
-  wrap(
-    `Routes sitemap — ${routeIds.length} Chennai outstation routes`,
-    routeIds.sort().map((id) => {
-      const dest = id.replace(/^chennai-/, '');
-      return {
-        loc: `${SITE}/chennai-to-${dest}-taxi`,
-        lastmod: routesLastmod,
-        changefreq: 'weekly',
-        priority: routePriority(id),
-      };
-    }),
-  ),
-);
+// (sitemap-routes.xml no longer emitted — routes flow into priority/long-tail below.)
+
 
 // ---------- LOCATIONS ----------
 const localitySlugs = extractSlugs(
