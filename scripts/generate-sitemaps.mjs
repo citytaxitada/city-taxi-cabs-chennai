@@ -6,15 +6,22 @@
  * sitemaps can never drift from the app. Wired into `prebuild` so every
  * deploy ships a fresh, complete set.
  *
- * Outputs:
- *   public/sitemap-pages.xml      — static landing pages (tiered)
- *   public/sitemap-routes.xml     — every Chennai-to-X route in allRoutes.ts
- *   public/sitemap-locations.xml  — every locality in chennaiLocalities.ts
- *                                   plus every TN district in TN_INDEXABLE_DISTRICTS
+ * Outputs (June 2026 indexing-recovery refactor):
+ *   public/sitemap-priority.xml   — top-intent + already-indexed URLs (crawl first)
+ *   public/sitemap-long-tail.xml  — every other indexable URL (crawl second)
+ *   public/sitemap-index.xml      — references the TWO files above ONLY
+ *   public/sitemap.xml            — byte-identical mirror of sitemap-index.xml
+ *
+ * The legacy per-type files (sitemap-pages / -routes / -locations) were
+ * REMOVED because listing them in the index alongside priority/long-tail
+ * caused Google to receive every URL twice → "Duplicate without
+ * user-selected canonical" → Soft-404 → index drop from 107 → 97 in GSC
+ * (June 2026). One URL must appear in exactly one child sitemap.
  *
  * lastmod = mtime of the source TS file (varies across groups so GSC sees
  * real freshness signals instead of identical dates).
  */
+
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
