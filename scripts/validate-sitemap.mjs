@@ -75,7 +75,7 @@ if (!indexXml) {
 }
 
 // 2) Validate each child sitemap.
-const childSitemaps = ['sitemap-pages.xml', 'sitemap-routes.xml', 'sitemap-locations.xml'];
+const childSitemaps = ['sitemap-priority.xml', 'sitemap-long-tail.xml'];
 const seen = new Map(); // url -> sitemap-name (for duplicate detection across files)
 
 for (const file of childSitemaps) {

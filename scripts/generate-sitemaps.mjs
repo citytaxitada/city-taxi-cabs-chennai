@@ -6,15 +6,22 @@
  * sitemaps can never drift from the app. Wired into `prebuild` so every
  * deploy ships a fresh, complete set.
  *
- * Outputs:
- *   public/sitemap-pages.xml      — static landing pages (tiered)
- *   public/sitemap-routes.xml     — every Chennai-to-X route in allRoutes.ts
- *   public/sitemap-locations.xml  — every locality in chennaiLocalities.ts
- *                                   plus every TN district in TN_INDEXABLE_DISTRICTS
+ * Outputs (June 2026 indexing-recovery refactor):
+ *   public/sitemap-priority.xml   — top-intent + already-indexed URLs (crawl first)
+ *   public/sitemap-long-tail.xml  — every other indexable URL (crawl second)
+ *   public/sitemap-index.xml      — references the TWO files above ONLY
+ *   public/sitemap.xml            — byte-identical mirror of sitemap-index.xml
+ *
+ * The legacy per-type files (sitemap-pages / -routes / -locations) were
+ * REMOVED because listing them in the index alongside priority/long-tail
+ * caused Google to receive every URL twice → "Duplicate without
+ * user-selected canonical" → Soft-404 → index drop from 107 → 97 in GSC
+ * (June 2026). One URL must appear in exactly one child sitemap.
  *
  * lastmod = mtime of the source TS file (varies across groups so GSC sees
  * real freshness signals instead of identical dates).
  */
+
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -87,7 +94,10 @@ const pages = [
   { path: '/tariff', priority: '0.6', changefreq: 'monthly' },
   { path: '/faq', priority: '0.6', changefreq: 'monthly' },
   { path: '/tamil-nadu', priority: '0.6', changefreq: 'monthly' },
-  { path: '/sitemap', priority: '0.4', changefreq: 'monthly' },
+  // /sitemap removed from sitemap (utility HTML page — no SEO value, was
+  // triggering "Duplicate, Google chose different canonical" against
+  // /sitemap.xml in GSC).
+
   // Tier-4 trust/freshness
   { path: '/about', priority: '0.4', changefreq: 'monthly' },
   { path: '/contact', priority: '0.4', changefreq: 'monthly' },
@@ -115,18 +125,13 @@ const pages = [
   { path: '/data-deletion', priority: '0.3', changefreq: 'yearly' },
 ];
 
-fs.writeFileSync(
-  path.join(PUBLIC_DIR, 'sitemap-pages.xml'),
-  wrap(
-    'Static pages sitemap — tiered crawl-budget allocation',
-    pages.map((p) => ({
-      loc: `${SITE}${p.path}`,
-      lastmod: pagesLastmod,
-      changefreq: p.changefreq,
-      priority: p.priority,
-    })),
-  ),
-);
+// NOTE: per-type sitemap files (sitemap-pages.xml / -routes.xml /
+// -locations.xml) are no longer emitted as INDEXED sitemaps because
+// listing them alongside priority + long-tail double-counted every URL.
+// We still need the route & locality data below to build the unified
+// priority/long-tail split, so the extraction code is kept.
+
+
 
 // ---------- ROUTES ----------
 const routeIds = extractSlugs(
@@ -165,21 +170,8 @@ const T2_ROUTES = new Set([
 const routePriority = (id) =>
   T1_ROUTES.has(id) ? '0.9' : T2_ROUTES.has(id) ? '0.8' : '0.7';
 
-fs.writeFileSync(
-  path.join(PUBLIC_DIR, 'sitemap-routes.xml'),
-  wrap(
-    `Routes sitemap — ${routeIds.length} Chennai outstation routes`,
-    routeIds.sort().map((id) => {
-      const dest = id.replace(/^chennai-/, '');
-      return {
-        loc: `${SITE}/chennai-to-${dest}-taxi`,
-        lastmod: routesLastmod,
-        changefreq: 'weekly',
-        priority: routePriority(id),
-      };
-    }),
-  ),
-);
+// (sitemap-routes.xml no longer emitted — routes flow into priority/long-tail below.)
+
 
 // ---------- LOCATIONS ----------
 const localitySlugs = extractSlugs(
@@ -223,13 +215,9 @@ const locationUrls = [
   })),
 ];
 
-fs.writeFileSync(
-  path.join(PUBLIC_DIR, 'sitemap-locations.xml'),
-  wrap(
-    `Locations sitemap — ${localitySlugs.length} Chennai localities + ${tnDistricts.length} TN districts`,
-    locationUrls,
-  ),
-);
+// (sitemap-locations.xml no longer emitted — locality + TN-district URLs
+// flow into priority/long-tail below.)
+
 
 // ---------- TIERED SITEMAPS (priority vs long-tail) ----------
 // May-2026 indexing-recovery: Google parked 65 URLs in "Discovered –
@@ -289,18 +277,26 @@ fs.writeFileSync(
 );
 
 // ---------- SITEMAP-INDEX + LEGACY /sitemap.xml MIRROR ----------
-// Priority sitemaps listed FIRST so Google fetches them before the long tail.
-// Per-type sitemaps kept for back-compat with external links.
+// Priority sitemap listed FIRST so Google fetches it before the long tail.
+// ONLY priority + long-tail are referenced — per-type sitemaps are no
+// longer indexed (they duplicated every URL → Soft 404).
 const indexXml = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...['sitemap-priority.xml', 'sitemap-long-tail.xml', 'sitemap-pages.xml', 'sitemap-routes.xml', 'sitemap-locations.xml']
+  ...['sitemap-priority.xml', 'sitemap-long-tail.xml']
     .map((f) => `  <sitemap>\n    <loc>${SITE}/${f}</loc>\n    <lastmod>${today}</lastmod>\n  </sitemap>`),
   '</sitemapindex>',
   '',
 ].join('\n');
 fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap-index.xml'), indexXml);
 fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), indexXml);
+
+// Remove stale per-type files so they can't be re-served from the build.
+for (const stale of ['sitemap-pages.xml', 'sitemap-routes.xml', 'sitemap-locations.xml']) {
+  const p = path.join(PUBLIC_DIR, stale);
+  if (fs.existsSync(p)) fs.unlinkSync(p);
+}
+
 
 console.log(
   `[generate-sitemaps] wrote pages(${pages.length}) routes(${routeIds.length}) locations(${locationUrls.length}) priority(${priorityEntries.length}) long-tail(${longTailEntries.length}) + sitemap-index.xml + /sitemap.xml mirror`,

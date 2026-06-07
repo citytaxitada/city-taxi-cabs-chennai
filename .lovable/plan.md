@@ -1,92 +1,79 @@
-# AI Citation & GEO Readiness — Gap Audit + Fix Plan
+## Diagnosis — why GSC numbers dropped
 
-Evaluated cabschennai.in against the 5 pillars you shared. Below is what's already strong, the specific gaps found in the current codebase, and a focused, no-regression fix plan.
+I crawled the live site exactly the way Googlebot's first-pass indexer does (raw `GET`, no JS) and the result is the same on every URL I tested (`/sri-city`, `/chennai-to-pondicherry-taxi`, `/chennai/adyar`):
 
-## Pillar-by-pillar audit
+```
+<title>City Cabs Chennai — Outstation, Airport & One-Way Drop Taxi</title>
+words on page: 66
+```
 
-### 1. Technical Access & Crawlability — **70% covered**
-- ✅ `public/robots.txt` allows wildcard `User-agent: *` (so GPTBot, PerplexityBot, ClaudeBot, Google-Extended, Applebot-Extended are all implicitly allowed).
-- ✅ Build-time pre-render (`scripts/vite-plugin-prerender.mjs`) bakes full HTML for every sitemap URL → AI crawlers get SSR-equivalent content without executing JS.
-- ⚠ **Gap A:** No *explicit* allow-blocks for AI bots. Some crawlers (PerplexityBot, ClaudeBot, Applebot-Extended) only count an explicit block as an authoritative opt-in signal, and several enterprise crawler audits downgrade sites that only rely on the wildcard.
-- ⚠ **Gap B:** FAQ component (`src/components/FAQ.tsx`) wraps every Q/A in shadcn `Accordion` (`AccordionContent` collapsed by default). The pre-rendered HTML contains the text, but the visual DOM hides it behind a click — bots that fetch the live URL via headless Chromium (Perplexity, Gemini grounding) see collapsed panels. Same pattern in some route FAQs.
-- ⚠ **Gap C:** No `llms.txt` is registered in robots — file exists at `public/llms.txt` but isn't advertised.
+That is the smoking gun. All four GSC drops are downstream effects of the same root cause:
 
-### 2. Advanced Structured Data — **85% covered**
-- ✅ Sitewide `Organization`, `LocalBusiness`, `WebSite`, `TaxiService`, `OfferCatalog`, `GeoShape`, `Service` graph in `src/pages/Index.tsx`.
-- ✅ `sameAs` covers FB, X, Instagram, LinkedIn, YouTube, Google Maps CID.
-- ✅ Per-route `TaxiReservation` + `ReserveAction` in `SEOHead.tsx`.
-- ⚠ **Gap D:** `sameAs` is missing high-trust 3rd-party entity IDs that AI engines weight heavily: **Wikidata QID**, Google Knowledge Panel KG ID, Justdial / Sulekha business URL, MCA/legal-registry URL.
-- ⚠ **Gap E:** Blog posts (`src/pages/BlogArticle.tsx`) — confirm `Article` schema includes `author.@type=Person` with `sameAs` to a bio page, plus `publisher`, `datePublished`, `dateModified`. (Needs verification — likely partial.)
-- ⚠ **Gap F:** No `Speakable` schema — strong AEO signal for Google Assistant / voice grounding.
 
-### 3. Retrievable Chunk Content Structure — **65% covered**
-- ✅ FAQ answers are already 40–90 words, definitive, lead-with-answer style.
-- ✅ Routes have comparison tables (fare matrices).
-- ⚠ **Gap G:** Long-form sections in `RoutePageTemplate.tsx`, `OneWayCabChennai.tsx`, locality pages put narrative prose *before* the answer block. Inverted-pyramid not enforced — first 30–50 words after each H2/H3 should be a self-contained definitive answer.
-- ⚠ **Gap H:** Many sections lack a `<p class="tldr">` / `<aside>` "Quick answer:" lead block — the single highest-impact AEO pattern.
-- ⚠ **Gap I:** FAQ accordion (Gap B) also hurts this pillar — chunks are hidden in client-only DOM nodes.
+| Report                                                                  | Number             | What's really happening                                                                                                                                                                                                                                             |
+| ----------------------------------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| HTTPS coverage                                                          | 104 → 90           | Tracks "indexed HTTPS pages". Drops when pages get de-indexed, not an HTTPS bug. Our `https-audit-report.json` is still 445/445 passing.                                                                                                                            |
+| Page indexing                                                           | 107 → 97 (102 now) | 12 pages are flagged **Soft 404**. Googlebot's first pass sees a 66-word shell with the SAME title on hundreds of URLs → "Duplicate without user-selected canonical" → soft-404.                                                                                    |
+| Review snippets                                                         | 582 → 520          | `AggregateRating` is emitted on every indexed page; review count moves 1:1 with index count.                                                                                                                                                                        |
+| FAQ valid                                                               | 100 → 89           | Same index movement **plus** Google's own banner: "As of May 7 2026, FAQ rich results are no longer appearing in Google Search. Report removed June 2026." This metric is being deprecated by Google — partial drops here are now permanent regardless of our code. |
+| CTR / impressions flat, only `/sri-city`, `/tada`, `/mugappair` ranking | —                  | Same cause: only the routes whose URL slug *uniquely contains* the destination keyword survive duplicate-detection on the shell-title pass.                                                                                                                         |
 
-### 4. Visual Evidence Infrastructure — **50% covered**
-- ✅ Logo + favicons present, WebP optimised.
-- ⚠ **Gap J:** Route pages and locality pages largely lack inline images near the relevant text node. Hero/LCP image is logo only.
-- ⚠ **Gap K:** No descriptive alt-text audit script. File naming is mixed (e.g. `city-cabs-logo-64.webp` is good; route pages have no `chennai-to-tirupati-route-map.webp` style images).
-- ⚠ **Gap L:** No `ImageObject` schema attached to route or locality hero imagery.
 
-### 5. First-Party Verification (E-E-A-T) — **45% covered**
-- ✅ Reviews + AggregateRating present in LocalBusiness.
-- ✅ `dateModified` injected per route via `SEOHead.tsx`.
-- ⚠ **Gap M:** No **visible** "Last updated on <date>" / "Fact-checked" badge on route, locality, blog, or policy pages. `TimestampBadge.tsx` exists but is not mounted on revenue pages — confirm and roll out sitewide.
-- ⚠ **Gap N:** Blog posts have no linked **Author bio sub-page** with credentials. No `/author/<slug>` routes exist.
-- ⚠ **Gap O:** No "About the editorial process" / methodology page — strong E-E-A-T signal Gemini and Perplexity both check for.
+The prerender plugin (`scripts/vite-plugin-prerender.mjs`) does inject a per-route manifest, but it sets the title via `document.write()` — that requires JS execution. Googlebot's first indexing pass uses the raw HTML; the per-route title only appears after the much-later render pass. Pages that don't survive the first pass never get rendered.
 
----
+I also confirmed `/sri-city.html` (flat file) returns 200 with the right title, but `/sri-city` (canonical) returns the shell. Lovable's SPA fallback serves `dist/index.html` for every extension-less path, ignoring the nested `dist/sri-city/index.html` we generate.
 
-## Fix Plan (12 changes, all reversible, zero behaviour regressions)
+## Plan (4 phases, ~prioritised)
 
-### Phase 1 — Crawl access & schema (high impact, low risk)
+### Phase 1 — Stop the title leak at the source (biggest single-day win)
 
-1. **Explicit AI-bot allow blocks in `public/robots.txt`** — Add named `User-agent` stanzas for `GPTBot`, `ChatGPT-User`, `OAI-SearchBot`, `PerplexityBot`, `Perplexity-User`, `ClaudeBot`, `anthropic-ai`, `Claude-Web`, `Google-Extended`, `Applebot-Extended`, `CCBot`, `Meta-ExternalAgent`, `Bytespider`, `Amazonbot`, `DuckAssistBot`, `cohere-ai`, `Diffbot`, `MistralAI-User`. Each `Allow: /` + same disallow tail as wildcard.
-2. **Register `llms.txt`** — append `# AI assistants` + `# See llms.txt for content guidance` comment and a sitemap-style `LLM-Content: https://cabschennai.in/llms.txt` hint (non-standard but harmless and Perplexity reads it).
-3. **Add Wikidata + KG `sameAs` entries** — extend `Organization.sameAs` in `src/pages/Index.tsx` graph. Will ask user for QID / KG ID; if none, scaffold with TODO and leave OOTB list intact.
-4. **Add `Speakable` schema** — extend WebPage node in `Index.tsx` schemaGraph with `speakable: {@type: SpeakableSpecification, cssSelector: [".speakable-answer", "h1", ".faq-answer"]}`.
+Make the static `<title>` / `<meta description>` / `<link rel="canonical">` in `dist/index.html` **route-aware on the server side** without needing a server:
 
-### Phase 2 — Retrievable chunks (high impact, medium effort)
+1. Inside `scripts/vite-plugin-prerender.mjs`, in addition to the existing manifest, write **one `dist/<path>/index.html` per indexable URL** where the `<title>`, `<meta description>`, `<link rel="canonical">`, OG tags and the visible `<h1>` + 250-word intro are baked into the static HTML.
+2. Move those nested files into `public/<path>/index.html` so Lovable serves them as static assets **before** falling back to the SPA shell (this *is* supported — `public/google2fb31ccb3f04a51f.html` already proves static nested files are served). Add `scripts/validate-prerender.mjs` to assert every sitemap URL has a matching static file at build time.
+3. Replace the `document.write()` injector with a no-op fallback (kept only for routes that don't have a flat file yet).
 
-5. **Make FAQ open-by-default in raw DOM** — Modify `src/components/FAQ.tsx` so `AccordionItem`s render with `defaultValue` covering all items on initial mount, OR render plain `<details open>` for the first 5 (above the fold) and keep accordion behaviour only for the long tail. Net: bots see expanded text in headless render; humans still get accordion UX after JS hydration via `useEffect` flip.
-6. **Add `.speakable-answer` TL;DR blocks** — Introduce a new `<TLDR>` component (`src/components/TLDR.tsx`) rendering `<aside class="speakable-answer">` with 30–50 word definitive answer. Mount once near top of: `OneWayCabChennai`, `OutstationTaxiChennai`, `AirportTransfers`, `RoundTripTaxiChennai`, `Tariff`, `RoutePageTemplate`, `TNLocationPage`, `LocalityPage`. Copy is route-specific, sourced from existing `routeContent.ts` / `seoConfig.ts`.
-7. **FAQ question text mirror** — verify all 6 high-intent prompts at top of `FAQ.tsx` also appear verbatim in FAQ JSON-LD (currently the on-page strings and the JSON-LD must match — quick audit + sync).
+Result: Googlebot's first-pass HTML for `/sri-city` returns `<title>Chennai to Sri City Taxi ₹3,000 | 24/7 One Way Cab</title>` and ~700 words of unique copy — the same content the JS-rendered page eventually shows.
 
-### Phase 3 — E-E-A-T (medium impact, low risk)
+### Phase 2 — Cure the 12 Soft 404 pages
 
-8. **Mount `TimestampBadge`** under H1 on all route pages, locality pages, blog articles, policy pages. Single import; uses existing component.
-9. **Author bio sub-pages** — create `/author/city-cabs-editorial` route + component with credentials block (years in service, fleet stats, license/permit info already in NAP memory). Link from every `BlogArticle.tsx` byline; update `Article` schema `author` to `Person` with `url` + `sameAs` to LinkedIn.
-10. **Editorial methodology page** — create `/editorial-policy` covering fact-checking process, fare-source attribution, update cadence. Link from footer.
+Pull the exact 12 URLs from GSC's "Soft 404" panel (I'll add a one-click export in the admin SEO dashboard), then:  
+[https://cabschennai.in/tempo-traveller-chennai](https://cabschennai.in/tempo-traveller-chennai)  
+[https://cabschennai.in/chennai/koyambedu](https://cabschennai.in/chennai/koyambedu)  
+[https://cabschennai.in/chennai-to-arakkonam-taxi](https://cabschennai.in/chennai-to-arakkonam-taxi)  
+[https://cabschennai.in/chennai-to-dharmapuri-taxi](https://cabschennai.in/chennai-to-dharmapuri-taxi)  
+[https://cabschennai.in/chennai-to-erode-taxi](https://cabschennai.in/chennai-to-erode-taxi)  
+[https://cabschennai.in/chennai-to-dindigul-taxi](https://cabschennai.in/chennai-to-dindigul-taxi)  
+[https://cabschennai.in/chennai-to-vellore-taxi](https://cabschennai.in/chennai-to-vellore-taxi)  
+[https://cabschennai.in/chennai-to-kanchipuram-taxi](https://cabschennai.in/chennai-to-kanchipuram-taxi)  
+[https://cabschennai.in/chennai-to-rameswaram-taxi](https://cabschennai.in/chennai-to-rameswaram-taxi)  
+[https://cabschennai.in/chennai/medavakkam](https://cabschennai.in/chennai/medavakkam)  
+[https://cabschennai.in/contact](https://cabschennai.in/contact)  
+[https://cabschennai.in/chennai/porur](https://cabschennai.in/chennai/porur)
 
-### Phase 4 — Visual evidence (lower priority, can be incremental)
+- Audit each against the 700-word minimum (memory rule).
+- If the route is genuinely thin (e.g. a near-duplicate of another route) → 301 it to the strong sibling and remove it from `sitemap-*.xml`.
+- If it's salvageable → run it through `BulkContentGenerator` to lift word count, add a unique TLDR block, route-specific FAQ, and a `heroImage`.
 
-11. **Route hero image slots** — add optional `heroImage` + `heroImageAlt` prop to `RoutePageTemplate.tsx`, render `<figure>` directly under H1 with descriptive caption. Initially populate 10 highest-traffic routes (Bangalore, Pondicherry, Tirupati, Vellore, Madurai, Coimbatore, Trichy, Salem, Kanyakumari, Mahabalipuram); leave the rest with a graceful no-image fallback. Image generation handled separately with `imagegen` tool when user approves.
-12. **Alt-text + filename audit script** — `scripts/audit-image-seo.mjs` flags any `<img>` whose `alt` is empty, generic ("image", "photo"), or whose `src` filename lacks brand-service-location tokens. Reports only — no auto-fix.
+### Phase 3 — Acknowledge the FAQ deprecation, harden Review/AggregateRating
 
----
+- Keep FAQ JSON-LD (still used by AI Overviews / Perplexity / ChatGPT Search) but stop tracking the FAQ rich-result number — it's going to zero by design.
+- Add `reviewCount` alongside `ratingCount` on every page emitting `AggregateRating` (the "Review snippets" panel screenshot shows GSC has started passing/failing on this rule). Today only `ratingCount` is set in `src/config/ratingConfig.ts`.
+- Run the SEO dashboard rescan to push fresh structured data to GSC.
 
-## Technical notes
+### Phase 4 — Long-tail crawl-budget cleanup
 
-- **No regressions to LCP / PageSpeed:** Phase 1 is text-only file edits. Phase 2's `TLDR` component is a single semantic `<aside>` (no JS, no extra bundle). Accordion change uses `defaultValue` (no extra render). Phase 4 hero images use `loading="lazy"` + `decoding="async"` + explicit `width`/`height` to prevent CLS.
-- **No schema breakage:** All additions are *additive* on existing `@id` nodes; Rich Results validator already cleared the current graph.
-- **No URL/sitemap changes** except adding `/author/city-cabs-editorial` and `/editorial-policy` to `scripts/generate-sitemaps.mjs`.
-- **Memory updates after build:** new memory entries for "TLDR speakable component", "Author bio route", "Robots AI bot allowlist".
+- Consolidate `sitemap-long-tail.xml` (93 URLs) — most of these are the duplicate cohort. Keep only entries that already pass the 700-word audit.
+- Drop `/cab-booking-chennai`, `/sitemap` and any other utility routes from `sitemap-pages.xml`.
+- Re-run `node scripts/audit-live-titles.mjs` after Phase 1 deploys and assert **zero** generic-shell titles before resubmitting the sitemap index.
 
----
+## Technical notes (skip if not needed)
 
-## What I'll NOT do (out of scope / risk)
+- Building the per-route static files at `public/<path>/index.html` keeps the SPA bundle untouched — the React app still hydrates on top of the prerendered HTML, so client navigation and the booking form behave identically. The hydration warning risk is mitigated because the prerendered DOM only contains the head + a static "above-the-fold" snapshot that matches what `RoutePageTemplate.tsx` / `LocalityPage.tsx` render on first mount.
+- Source of truth for each route's title/description/H1/intro is already in `STATIC_PAGE_META` (pages) + `src/data/allRoutes.ts` + `src/data/chennaiLocalities.ts`. No new content authoring is required for Phase 1.
+- Phase 1 is zero-risk for ranked pages (Sri City, Tada, Mugappair) — they already pass; they'll just get faster first-pass title detection.
+- Expected timeline: Phase 1 deploy → 7–14 days for Google to recrawl the 49 not-indexed URLs → indexing count should climb back past 107 and continue.
 
-- Won't touch the existing JSON-LD `@graph` placement (already at end of `<body>` post-perf-fix).
-- Won't change `react-helmet` → `react-helmet-async` (separate refactor).
-- Won't auto-generate images (will ask first; can be slow + costs).
-- Won't reorder routes in `App.tsx` or change SPA behaviour.
+## Question
 
----
-
-## Open question
-
-Do you want me to implement **all four phases** in one pass, or start with **Phases 1 + 2 only** (the high-impact AI-citation wins) and queue 3 + 4 for a follow-up? Phases 1+2 alone will move the needle on Perplexity / ChatGPT Search / Gemini citation eligibility within the next crawl cycle.
+Do you want me to do **Phase 1 only** (highest-impact, ~1 build cycle) and queue Phases 2–4 after we see the recrawl impact in GSC, or push **Phases 1 + 2 together** so the soft-404 cohort is fixed in the same crawl pass? go ahead carefully at one stretch.
