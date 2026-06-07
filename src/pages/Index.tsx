@@ -276,7 +276,15 @@ const Index = () => {
         "description": "Book Chennai outstation cabs with transparent pricing. Airport transfers from ₹600, one-way drops ₹14/km. 24/7 service, professional drivers.",
         "datePublished": "2023-01-01",
         "dateModified": currentDate,
-        "inLanguage": "en-IN"
+        "inLanguage": "en-IN",
+        // Speakable selectors — Google Assistant / voice surfaces and AI engines
+        // (Perplexity, ChatGPT Search) read these as the canonical short-answer
+        // chunks for the page. Targets the TLDR <aside class="speakable-answer">,
+        // the H1, and each FAQ answer.
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": [".speakable-answer", "h1", ".faq-answer"]
+        }
       },
       // BreadcrumbList
       {

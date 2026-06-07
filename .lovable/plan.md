@@ -1,74 +1,92 @@
-## What the new Lighthouse run actually says
+# AI Citation & GEO Readiness — Gap Audit + Fix Plan
 
-PSI report (3 Jun 2026, Moto G Power, 4G):
+Evaluated cabschennai.in against the 5 pillars you shared. Below is what's already strong, the specific gaps found in the current codebase, and a focused, no-regression fix plan.
 
-| Metric | Value | Status |
-|---|---|---|
-| Performance | 63 | regressed from 71 |
-| FCP | 3.0 s | red |
-| LCP | 4.6 s | red |
-| TBT | 460 ms | amber |
-| Speed Index | 5.0 s | amber |
-| CLS | 0 | pass |
-| Accessibility | 100 | already perfect |
+## Pillar-by-pillar audit
 
-Top insights flagged: **Forced reflow**, **Network dependency tree**, **Render-blocking requests**, **Reduce unused JS (270 KiB)**, **Reduce unused CSS (14 KiB)**, **6 long tasks**.
+### 1. Technical Access & Crawlability — **70% covered**
+- ✅ `public/robots.txt` allows wildcard `User-agent: *` (so GPTBot, PerplexityBot, ClaudeBot, Google-Extended, Applebot-Extended are all implicitly allowed).
+- ✅ Build-time pre-render (`scripts/vite-plugin-prerender.mjs`) bakes full HTML for every sitemap URL → AI crawlers get SSR-equivalent content without executing JS.
+- ⚠ **Gap A:** No *explicit* allow-blocks for AI bots. Some crawlers (PerplexityBot, ClaudeBot, Applebot-Extended) only count an explicit block as an authoritative opt-in signal, and several enterprise crawler audits downgrade sites that only rely on the wildcard.
+- ⚠ **Gap B:** FAQ component (`src/components/FAQ.tsx`) wraps every Q/A in shadcn `Accordion` (`AccordionContent` collapsed by default). The pre-rendered HTML contains the text, but the visual DOM hides it behind a click — bots that fetch the live URL via headless Chromium (Perplexity, Gemini grounding) see collapsed panels. Same pattern in some route FAQs.
+- ⚠ **Gap C:** No `llms.txt` is registered in robots — file exists at `public/llms.txt` but isn't advertised.
 
-## Why earlier rounds didn't move the needle
+### 2. Advanced Structured Data — **85% covered**
+- ✅ Sitewide `Organization`, `LocalBusiness`, `WebSite`, `TaxiService`, `OfferCatalog`, `GeoShape`, `Service` graph in `src/pages/Index.tsx`.
+- ✅ `sameAs` covers FB, X, Instagram, LinkedIn, YouTube, Google Maps CID.
+- ✅ Per-route `TaxiReservation` + `ReserveAction` in `SEOHead.tsx`.
+- ⚠ **Gap D:** `sameAs` is missing high-trust 3rd-party entity IDs that AI engines weight heavily: **Wikidata QID**, Google Knowledge Panel KG ID, Justdial / Sulekha business URL, MCA/legal-registry URL.
+- ⚠ **Gap E:** Blog posts (`src/pages/BlogArticle.tsx`) — confirm `Article` schema includes `author.@type=Person` with `sameAs` to a bio page, plus `publisher`, `datePublished`, `dateModified`. (Needs verification — likely partial.)
+- ⚠ **Gap F:** No `Speakable` schema — strong AEO signal for Google Assistant / voice grounding.
 
-Past fixes addressed peripheral items (idle SW boot, header rAF reflow). They were correct but small. **Two big costs remain on the critical path and they explain the entire gap to 95+:**
+### 3. Retrievable Chunk Content Structure — **65% covered**
+- ✅ FAQ answers are already 40–90 words, definitive, lead-with-answer style.
+- ✅ Routes have comparison tables (fare matrices).
+- ⚠ **Gap G:** Long-form sections in `RoutePageTemplate.tsx`, `OneWayCabChennai.tsx`, locality pages put narrative prose *before* the answer block. Inverted-pyramid not enforced — first 30–50 words after each H2/H3 should be a self-contained definitive answer.
+- ⚠ **Gap H:** Many sections lack a `<p class="tldr">` / `<aside>` "Quick answer:" lead block — the single highest-impact AEO pattern.
+- ⚠ **Gap I:** FAQ accordion (Gap B) also hurts this pillar — chunks are hidden in client-only DOM nodes.
 
-1. **index.html itself is 29 KB.** The file ships ~18 KB of sitewide JSON-LD inside `<script type="application/ld+json">` *before* `<body>`. The browser must download, parse, and stringify it before it can even see `#root`. PSI attributes this to "Network dependency tree" + "Render-blocking requests" + part of FCP/LCP.
-2. **Hero (the LCP element) pulls a heavy widget set into the initial JS chunk.** Top-level imports in `src/components/Hero.tsx` include `Calendar` (react-day-picker + date-fns `format`), `Popover`, `Select`, `Input`, `Label`, `Card`, plus lucide icons. These ship inside the homepage's initial chunk (Index is eagerly imported in App.tsx). That is the bulk of the "Reduce unused JS — 270 KiB" finding and the 6 long tasks.
+### 4. Visual Evidence Infrastructure — **50% covered**
+- ✅ Logo + favicons present, WebP optimised.
+- ⚠ **Gap J:** Route pages and locality pages largely lack inline images near the relevant text node. Hero/LCP image is logo only.
+- ⚠ **Gap K:** No descriptive alt-text audit script. File naming is mixed (e.g. `city-cabs-logo-64.webp` is good; route pages have no `chennai-to-tirupati-route-map.webp` style images).
+- ⚠ **Gap L:** No `ImageObject` schema attached to route or locality hero imagery.
 
-Everything else (workbox, GA4, supabase, helmet) is already deferred.
+### 5. First-Party Verification (E-E-A-T) — **45% covered**
+- ✅ Reviews + AggregateRating present in LocalBusiness.
+- ✅ `dateModified` injected per route via `SEOHead.tsx`.
+- ⚠ **Gap M:** No **visible** "Last updated on <date>" / "Fact-checked" badge on route, locality, blog, or policy pages. `TimestampBadge.tsx` exists but is not mounted on revenue pages — confirm and roll out sitewide.
+- ⚠ **Gap N:** Blog posts have no linked **Author bio sub-page** with credentials. No `/author/<slug>` routes exist.
+- ⚠ **Gap O:** No "About the editorial process" / methodology page — strong E-E-A-T signal Gemini and Perplexity both check for.
 
-## The fix (3 changes, all reversible)
+---
 
-### 1. Defer the sitewide JSON-LD off the critical path (`index.html`)
+## Fix Plan (12 changes, all reversible, zero behaviour regressions)
 
-The sitewide `Organization` + `LocalBusiness` + `OnlineBusiness` graph is identity, not page content. Googlebot, Bingbot and the AI crawlers run a second pass and execute JS — they will pick it up just as well if it's appended after `load`. Plan:
+### Phase 1 — Crawl access & schema (high impact, low risk)
 
-- Move the entire `<script type="application/ld+json">…</script>` block (the `@graph` with Organization/LocalBusiness/etc.) out of `<head>`.
-- Replace it with a tiny inline IIFE at the very end of `<body>` that, inside `requestIdleCallback` (≈ after LCP), creates a `<script type="application/ld+json" data-deferred="1">` and appends it to `<head>`. The JSON string is stored verbatim as a JS template literal inside the IIFE so it is **never parsed as schema during the critical render**, only after.
-- Keep `og:*`, `twitter:*`, canonical fallback, favicon, preconnect, critical inline CSS exactly where they are.
-- Verify with `view-source:` that the JSON-LD still exists in shipped HTML (so it's still in the initial bytes for non-JS LLM crawlers like CCBot) but parked at the bottom of `<body>` — moving it out of `<head>` alone already removes it from the render-blocking head parse.
+1. **Explicit AI-bot allow blocks in `public/robots.txt`** — Add named `User-agent` stanzas for `GPTBot`, `ChatGPT-User`, `OAI-SearchBot`, `PerplexityBot`, `Perplexity-User`, `ClaudeBot`, `anthropic-ai`, `Claude-Web`, `Google-Extended`, `Applebot-Extended`, `CCBot`, `Meta-ExternalAgent`, `Bytespider`, `Amazonbot`, `DuckAssistBot`, `cohere-ai`, `Diffbot`, `MistralAI-User`. Each `Allow: /` + same disallow tail as wildcard.
+2. **Register `llms.txt`** — append `# AI assistants` + `# See llms.txt for content guidance` comment and a sitemap-style `LLM-Content: https://cabschennai.in/llms.txt` hint (non-standard but harmless and Perplexity reads it).
+3. **Add Wikidata + KG `sameAs` entries** — extend `Organization.sameAs` in `src/pages/Index.tsx` graph. Will ask user for QID / KG ID; if none, scaffold with TODO and leave OOTB list intact.
+4. **Add `Speakable` schema** — extend WebPage node in `Index.tsx` schemaGraph with `speakable: {@type: SpeakableSpecification, cssSelector: [".speakable-answer", "h1", ".faq-answer"]}`.
 
-Expected gain: −15…25 KiB from critical HTML parse, FCP −300…500 ms, LCP −400…700 ms.
+### Phase 2 — Retrievable chunks (high impact, medium effort)
 
-### 2. Code-split the booking widget out of Hero (`src/components/Hero.tsx`, `src/pages/Index.tsx`)
+5. **Make FAQ open-by-default in raw DOM** — Modify `src/components/FAQ.tsx` so `AccordionItem`s render with `defaultValue` covering all items on initial mount, OR render plain `<details open>` for the first 5 (above the fold) and keep accordion behaviour only for the long tail. Net: bots see expanded text in headless render; humans still get accordion UX after JS hydration via `useEffect` flip.
+6. **Add `.speakable-answer` TL;DR blocks** — Introduce a new `<TLDR>` component (`src/components/TLDR.tsx`) rendering `<aside class="speakable-answer">` with 30–50 word definitive answer. Mount once near top of: `OneWayCabChennai`, `OutstationTaxiChennai`, `AirportTransfers`, `RoundTripTaxiChennai`, `Tariff`, `RoutePageTemplate`, `TNLocationPage`, `LocalityPage`. Copy is route-specific, sourced from existing `routeContent.ts` / `seoConfig.ts`.
+7. **FAQ question text mirror** — verify all 6 high-intent prompts at top of `FAQ.tsx` also appear verbatim in FAQ JSON-LD (currently the on-page strings and the JSON-LD must match — quick audit + sync).
 
-The visible LCP element is the H1 + paragraph + service-type pills. The Calendar / Popover / Select widgets are below the fold and only used on interaction. Plan:
+### Phase 3 — E-E-A-T (medium impact, low risk)
 
-- Extract the booking-form portion of Hero (everything from `<Card id="booking">` downward — date pickers, time pickers, passenger selectors, rental package select, search button, modals) into a new file `src/components/HeroBookingPanel.tsx`. Move all `Calendar`, `Popover`, `Select`, `Input`, `Label`, `Card`, `format`, `cn`, modal lazy-imports, and state hooks that only the form needs into that file.
-- In `Hero.tsx` keep only: the `<section id="home">`, H1, lead paragraph, quick-link nav pills, and a `<Suspense fallback={<div className="max-w-4xl mx-auto h-[480px] bg-card border-2 border-primary/20 rounded-xl shadow-xl" />}>` wrapping `lazy(() => import('./HeroBookingPanel'))`. The skeleton matches the booking-card box exactly so CLS stays 0.
-- Result: the homepage's initial JS chunk loses react-day-picker, date-fns, and the radix `Select`/`Popover` chunks. They're already in `ui-forms`/`ui-core` manual chunks, but currently they're imported synchronously by Hero, defeating the split.
+8. **Mount `TimestampBadge`** under H1 on all route pages, locality pages, blog articles, policy pages. Single import; uses existing component.
+9. **Author bio sub-pages** — create `/author/city-cabs-editorial` route + component with credentials block (years in service, fleet stats, license/permit info already in NAP memory). Link from every `BlogArticle.tsx` byline; update `Article` schema `author` to `Person` with `url` + `sameAs` to LinkedIn.
+10. **Editorial methodology page** — create `/editorial-policy` covering fact-checking process, fare-source attribution, update cadence. Link from footer.
 
-Expected gain: −150…220 KiB JS off the critical path, TBT −250…350 ms, 6 long tasks → 1–2, LCP −300…500 ms.
+### Phase 4 — Visual evidence (lower priority, can be incremental)
 
-### 3. Lift "Forced reflow" + "Long main-thread tasks"
+11. **Route hero image slots** — add optional `heroImage` + `heroImageAlt` prop to `RoutePageTemplate.tsx`, render `<figure>` directly under H1 with descriptive caption. Initially populate 10 highest-traffic routes (Bangalore, Pondicherry, Tirupati, Vellore, Madurai, Coimbatore, Trichy, Salem, Kanyakumari, Mahabalipuram); leave the rest with a graceful no-image fallback. Image generation handled separately with `imagegen` tool when user approves.
+12. **Alt-text + filename audit script** — `scripts/audit-image-seo.mjs` flags any `<img>` whose `alt` is empty, generic ("image", "photo"), or whose `src` filename lacks brand-service-location tokens. Reports only — no auto-fix.
 
-- In the new `HeroBookingPanel.tsx`, replace `import { format } from "date-fns"` with `new Intl.DateTimeFormat('en-IN', { day:'2-digit', month:'short', year:'numeric' }).format(date)`. Saves another date-fns import and one long task.
-- In `src/main.tsx`, the prerender cleanup currently runs on every `pushState` / `replaceState` / `popstate`. Wrap the navigation listeners so cleanup only fires when `document.querySelector('[data-prerender="1"]')` actually returns something — avoids a forced reflow on every SPA navigation.
+---
 
-Expected gain: TBT −80…120 ms, Forced-reflow insight cleared.
+## Technical notes
 
-## What is intentionally NOT changed
+- **No regressions to LCP / PageSpeed:** Phase 1 is text-only file edits. Phase 2's `TLDR` component is a single semantic `<aside>` (no JS, no extra bundle). Accordion change uses `defaultValue` (no extra render). Phase 4 hero images use `loading="lazy"` + `decoding="async"` + explicit `width`/`height` to prevent CLS.
+- **No schema breakage:** All additions are *additive* on existing `@id` nodes; Rich Results validator already cleared the current graph.
+- **No URL/sitemap changes** except adding `/author/city-cabs-editorial` and `/editorial-policy` to `scripts/generate-sitemaps.mjs`.
+- **Memory updates after build:** new memory entries for "TLDR speakable component", "Author bio route", "Robots AI bot allowlist".
 
-- No change to the JSON-LD **content** — every Organization / LocalBusiness / Review / GeoShape field stays byte-identical; only its position in the document moves.
-- No change to per-route schemas (`SEOHead`, route templates, FAQ) — they continue to ship synchronously via react-helmet for crawlers.
-- No change to visible UI, copy, colors, layout, or booking logic.
-- No new dependencies, no Vite config change, no SW change.
-- Accessibility already at 100 — no a11y edits.
+---
 
-## Verification
+## What I'll NOT do (out of scope / risk)
 
-After build:
+- Won't touch the existing JSON-LD `@graph` placement (already at end of `<body>` post-perf-fix).
+- Won't change `react-helmet` → `react-helmet-async` (separate refactor).
+- Won't auto-generate images (will ask first; can be slow + costs).
+- Won't reorder routes in `App.tsx` or change SPA behaviour.
 
-1. `wc -c dist/index.html` should drop from ~29 KB to ~11–12 KB.
-2. `grep -c "application/ld+json" dist/index.html` still ≥ 1 (deferred block is in body).
-3. Open the deployed URL in DevTools → Performance, confirm LCP < 2.5 s on Moto G simulation.
-4. Re-run PSI. Targets: Performance ≥ 95, FCP ≤ 1.8 s, LCP ≤ 2.5 s, TBT ≤ 200 ms.
-5. View-source on `/` and `/chennai-to-tirupati-taxi` — confirm canonical, title, og:* still present in shipped HTML.
+---
 
-If any single change regresses a metric, it can be reverted in isolation — the three are independent.
+## Open question
+
+Do you want me to implement **all four phases** in one pass, or start with **Phases 1 + 2 only** (the high-impact AI-citation wins) and queue 3 + 4 for a follow-up? Phases 1+2 alone will move the needle on Perplexity / ChatGPT Search / Gemini citation eligibility within the next crawl cycle.

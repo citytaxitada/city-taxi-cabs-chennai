@@ -27,6 +27,8 @@ import ServiceAreaDistricts from "@/components/routes/ServiceAreaDistricts";
 import TrustStrip from "@/components/routes/TrustStrip";
 import MobileStickyCTA from "@/components/routes/MobileStickyCTA";
 import QuickEnquiryForm from "@/components/routes/QuickEnquiryForm";
+import TLDR from "@/components/TLDR";
+import TimestampBadge from "@/components/TimestampBadge";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -271,9 +273,28 @@ const RoutePageTemplate = ({
                 <h1 className="text-3xl md:text-5xl font-bold mb-4">
                   {from} to {to} Taxi
                 </h1>
-                <p className="text-lg md:text-xl text-muted-foreground mb-6">
+                <p className="text-lg md:text-xl text-muted-foreground mb-4">
                   One Way Drop Taxi & Round Trip Cab | {distance} | {duration}
                 </p>
+
+                {/* AEO TL;DR — speakable direct-answer chunk for AI Overviews,
+                    Perplexity and ChatGPT Search to lift verbatim. */}
+                <div className="max-w-3xl mx-auto text-left mb-4">
+                  <TLDR>
+                    {from} to {to} one-way taxi fare starts at ₹{sedanFare} for a sedan,
+                    ₹{suvFare} for an SUV and ₹{maxiCabFare} for a 12-seater tempo
+                    traveller. The {distance} trip takes about {duration} with toll {tollCharges}
+                    {permitCharges ? ` and permit ${permitCharges}` : ""}.
+                    Booking is 24/7 on +91 84282 97982 with verified drivers and GPS-tracked vehicles.
+                  </TLDR>
+                </div>
+
+                {/* Visible freshness signal (E-E-A-T) for AI engines and users */}
+                <div className="mb-6 flex justify-center">
+                  <TimestampBadge />
+                </div>
+
+                
                 
                 {/* Quick Stats */}
                 <div className="flex flex-wrap justify-center gap-4 mb-8">

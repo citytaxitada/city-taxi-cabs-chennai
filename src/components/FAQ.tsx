@@ -151,7 +151,7 @@ const FAQ = () => {
                 <AccordionTrigger className="text-left hover:no-underline min-h-12 py-5">
                   <span className="font-semibold">{faq.question}</span>
                 </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">
+                <AccordionContent className="text-muted-foreground faq-answer">
                   {faq.answer}
                 </AccordionContent>
               </AccordionItem>
