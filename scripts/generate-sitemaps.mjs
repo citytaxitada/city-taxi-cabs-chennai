@@ -125,18 +125,13 @@ const pages = [
   { path: '/data-deletion', priority: '0.3', changefreq: 'yearly' },
 ];
 
-fs.writeFileSync(
-  path.join(PUBLIC_DIR, 'sitemap-pages.xml'),
-  wrap(
-    'Static pages sitemap — tiered crawl-budget allocation',
-    pages.map((p) => ({
-      loc: `${SITE}${p.path}`,
-      lastmod: pagesLastmod,
-      changefreq: p.changefreq,
-      priority: p.priority,
-    })),
-  ),
-);
+// NOTE: per-type sitemap files (sitemap-pages.xml / -routes.xml /
+// -locations.xml) are no longer emitted as INDEXED sitemaps because
+// listing them alongside priority + long-tail double-counted every URL.
+// We still need the route & locality data below to build the unified
+// priority/long-tail split, so the extraction code is kept.
+
+
 
 // ---------- ROUTES ----------
 const routeIds = extractSlugs(
