@@ -1037,6 +1037,13 @@ export type Database = {
     }
     Functions: {
       calculate_word_count: { Args: { str: string }; Returns: number }
+      create_public_booking: {
+        Args: { payload: Json }
+        Returns: {
+          booking_reference: string
+          id: string
+        }[]
+      }
       generate_booking_reference: { Args: never; Returns: string }
       get_daily_visitor_count: { Args: never; Returns: number }
       get_visitor_count: { Args: never; Returns: number }
