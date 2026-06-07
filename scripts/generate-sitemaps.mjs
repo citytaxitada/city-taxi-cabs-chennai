@@ -215,13 +215,9 @@ const locationUrls = [
   })),
 ];
 
-fs.writeFileSync(
-  path.join(PUBLIC_DIR, 'sitemap-locations.xml'),
-  wrap(
-    `Locations sitemap — ${localitySlugs.length} Chennai localities + ${tnDistricts.length} TN districts`,
-    locationUrls,
-  ),
-);
+// (sitemap-locations.xml no longer emitted — locality + TN-district URLs
+// flow into priority/long-tail below.)
+
 
 // ---------- TIERED SITEMAPS (priority vs long-tail) ----------
 // May-2026 indexing-recovery: Google parked 65 URLs in "Discovered –
