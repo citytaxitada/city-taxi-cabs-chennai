@@ -94,7 +94,10 @@ const pages = [
   { path: '/tariff', priority: '0.6', changefreq: 'monthly' },
   { path: '/faq', priority: '0.6', changefreq: 'monthly' },
   { path: '/tamil-nadu', priority: '0.6', changefreq: 'monthly' },
-  { path: '/sitemap', priority: '0.4', changefreq: 'monthly' },
+  // /sitemap removed from sitemap (utility HTML page — no SEO value, was
+  // triggering "Duplicate, Google chose different canonical" against
+  // /sitemap.xml in GSC).
+
   // Tier-4 trust/freshness
   { path: '/about', priority: '0.4', changefreq: 'monthly' },
   { path: '/contact', priority: '0.4', changefreq: 'monthly' },
