@@ -105,19 +105,27 @@
       </div>
     </noscript>
     <div id="root"><!--PRERENDER_START-->
-      <!-- Neutral, route-agnostic pre-render skeleton. No headings, no service copy —
-           prevents Google from seeing the same homepage HTML on every URL before
-           react-helmet rewrites the head. -->
-      <div style="max-width:1280px;margin:0 auto;padding:1.5rem 1rem;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
-        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid #e5e7eb">
-          <img src="/city-cabs-logo-64.webp" alt="City Cabs Chennai" width="48" height="48" loading="eager" decoding="async" />
+      <!-- Homepage-only static hero. Renders real LCP content on `/` (the URL PageSpeed
+           Insights measures) so FCP/LCP fire on the HTML response instead of after
+           React mounts. The inline script below removes this block on every non-`/`
+           route BEFORE first paint, so other URLs keep their route-agnostic shell and
+           the prerender plugin's per-route bodyInjector still controls their content. -->
+      <div id="static-home-hero" class="prerender-content" data-prerender="1">
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid #e5e7eb">
+          <img src="/city-cabs-logo-64.webp" alt="City Cabs Chennai" width="48" height="48" fetchpriority="high" decoding="async" />
           <span style="font-size:1.125rem;font-weight:700;color:#1e3a5f">City Cabs Chennai</span>
         </div>
-        <div style="background:#fff;border:1px solid #e5e7eb;border-radius:0.75rem;padding:1.25rem;min-height:280px;display:flex;align-items:center;justify-content:center">
-          <p style="color:#6b7280;font-size:0.9rem;margin:0">Loading…</p>
-        </div>
+        <h1 class="prerender-h1">Cabs in Chennai — Outstation &amp; Airport Drop Taxi Service</h1>
+        <p class="prerender-intro">Book round trip in Chennai from ₹13/km. One way cab, drop taxi, airport transfers, 24/7 service across Chennai, Tirupati, Sri City, Tada, Puducherry, Sullurupeta, Nellore, Vellore, Bengaluru and Andhra Pradesh.</p>
+        <p class="prerender-contact">Call <a class="prerender-link" href="tel:+918428297982">+91 84282 97982</a> to book or use the form below.</p>
       </div>
     <!--PRERENDER_END--></div>
+    <script>
+      // Strip the homepage static hero on non-`/` routes BEFORE first paint so it
+      // can't briefly flash before SPA navigation, and so per-route prerender
+      // content from vite-plugin-prerender.mjs stays unique.
+      (function(){try{var p=location.pathname.replace(/\/+$/,'')||'/';if(p!=='/'){var el=document.getElementById('static-home-hero');if(el&&el.parentNode){el.parentNode.removeChild(el);}}}catch(e){}})();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
 
     
