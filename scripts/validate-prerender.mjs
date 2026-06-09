@@ -41,10 +41,11 @@ for (const body of scriptBodies) {
 const titleMatches = html.match(/<title[^>]*>[^<]*<\/title>/gi) || [];
 if (titleMatches.length === 0) errors.push('no <title> in dist/index.html');
 
-// Sanity: only one <h1> in static markup (noscript). Body-injector h1 is
-// created via createElement at runtime so it must NOT appear in source.
+// Sanity: up to 2 <h1> allowed in source — one in the static homepage
+// hero block (for LCP) and one in the <noscript> fallback. The runtime
+// body-injector h1 is created via createElement so it must NOT appear.
 const h1Matches = (html.match(/<h1\b/gi) || []).length;
-if (h1Matches > 1) errors.push(`expected ≤1 <h1> in source, found ${h1Matches}`);
+if (h1Matches > 2) errors.push(`expected ≤2 <h1> in source, found ${h1Matches}`);
 
 if (errors.length) {
   console.error('[validate-prerender] FAIL:');
