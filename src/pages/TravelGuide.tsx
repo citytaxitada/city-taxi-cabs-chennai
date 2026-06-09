@@ -83,7 +83,7 @@ const TravelGuide = () => {
       },
       {
         "@type": "FAQPage",
-        "@id": "https://cabschennai.in/travel-guide#howto-mahabalipuram-faq",
+        "@id": "https://cabschennai.in/travel-guide#faq",
         "mainEntity": [
           {
             "@type": "Question",
@@ -92,13 +92,7 @@ const TravelGuide = () => {
               "@type": "Answer",
               "text": "Exit Chennai International Airport, head to the taxi pickup area, take Old Mahabalipuram Road (OMR) which merges into East Coast Road (ECR), drive past Sholinganallur, Kelambakkam and Kovalam, and arrive at Mahabalipuram in roughly 1 to 1.5 hours covering 55-60 km."
             }
-          }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://cabschennai.in/travel-guide#faq",
-        "mainEntity": [
+          },
           {
             "@type": "Question",
             "name": "What is the distance from Chennai Airport to Mahabalipuram?",
@@ -141,6 +135,7 @@ const TravelGuide = () => {
           }
         ]
       },
+
       {
         "@type": "Service",
         "@id": "https://cabschennai.in/travel-guide#tour-service",
