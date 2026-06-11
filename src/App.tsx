@@ -50,6 +50,11 @@ const Review = lazy(() => import("./pages/Review"));
 
 // New Route & Service Pages
 const ChennaiToPondicherryTaxi = lazy(() => import("./pages/ChennaiToPondicherryTaxi"));
+const ChennaiToPondicherryOneWay = lazy(() => import("./pages/ChennaiToPondicherryOneWay"));
+const ChennaiToPondicherryRoundTrip = lazy(() => import("./pages/ChennaiToPondicherryRoundTrip"));
+const ChennaiToPondicherryTourPackage = lazy(() => import("./pages/ChennaiToPondicherryTourPackage"));
+const PondicherryToChennaiTaxi = lazy(() => import("./pages/PondicherryToChennaiTaxi"));
+const ChennaiAirportToPondicherryTaxi = lazy(() => import("./pages/ChennaiAirportToPondicherryTaxi"));
 const ChennaiToTirupatiCab = lazy(() => import("./pages/ChennaiToTirupatiCab"));
 const ChennaiToBangaloreTaxi = lazy(() => import("./pages/ChennaiToBangaloreTaxi"));
 const DynamicRoutePage = lazy(() => import("./pages/routes/DynamicRoutePage"));
@@ -182,6 +187,11 @@ const App = () => (
           
           {/* Outstation Route Pages — unified pattern: /chennai-to-{dest}-taxi */}
           <Route path="/chennai-to-pondicherry-taxi" element={<Suspense fallback={<PageLoader />}><ChennaiToPondicherryTaxi /></Suspense>} />
+          <Route path="/chennai-to-pondicherry-one-way-taxi" element={<Suspense fallback={<PageLoader />}><ChennaiToPondicherryOneWay /></Suspense>} />
+          <Route path="/chennai-to-pondicherry-round-trip-taxi" element={<Suspense fallback={<PageLoader />}><ChennaiToPondicherryRoundTrip /></Suspense>} />
+          <Route path="/chennai-to-pondicherry-tour-package" element={<Suspense fallback={<PageLoader />}><ChennaiToPondicherryTourPackage /></Suspense>} />
+          <Route path="/pondicherry-to-chennai-taxi" element={<Suspense fallback={<PageLoader />}><PondicherryToChennaiTaxi /></Suspense>} />
+          <Route path="/chennai-airport-to-pondicherry-taxi" element={<Suspense fallback={<PageLoader />}><ChennaiAirportToPondicherryTaxi /></Suspense>} />
           <Route path="/chennai-to-tirupati-taxi" element={<Suspense fallback={<PageLoader />}><ChennaiToTirupatiCab /></Suspense>} />
           <Route path="/chennai-to-tirupati-cab" element={<Navigate to="/chennai-to-tirupati-taxi" replace />} />
           <Route path="/chennai-to-bangalore-taxi" element={<Suspense fallback={<PageLoader />}><ChennaiToBangaloreTaxi /></Suspense>} />
