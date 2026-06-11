@@ -55,17 +55,17 @@ const from = "Chennai";
 const to = "Pondicherry";
 const distance = "150 km";
 const duration = "3 - 3.5 hours";
-const sedanFare = "3,000";
+const sedanFare = "3,200";
 const suvFare = "4,500";
 const maxiCabFare = "11,600";
-const tollCharges = "₹100 - 150";
+const tollCharges = "Included (all-in)";
 const slug = "chennai-to-pondicherry-taxi";
 
 const ChennaiToPondicherryTaxi = () => {
   const navigate = useNavigate();
   const pageUrl = `https://cabschennai.in/${slug}`;
-  const pageTitle = `Chennai to Pondicherry Taxi ₹3,000 | One Way 40% Off`;
-  const pageDescription = `Chennai to Pondicherry drop taxi from ₹3,000. 150 km via ECR, ~3.5 hr. 10K+ trips, 4.8★. Sedan, SUV, Tempo. Book now — call 84282 97982!`;
+  const pageTitle = `Chennai to Pondicherry Taxi ₹3,200 | One Way Drop Cab`;
+  const pageDescription = `Chennai to Pondicherry drop taxi from ₹3,200 (Sedan) / ₹4,500 (SUV), all-inclusive. 150 km ECR, ~3.5 hr. 10K+ trips, 4.8★. Book 24/7 — 84282 97982.`;
   const pageKeywords = [
     "Chennai to Pondicherry cab",
     "Chennai to Puducherry taxi",
@@ -184,7 +184,7 @@ const ChennaiToPondicherryTaxi = () => {
     {
       question: "What is the cab fare from Chennai to Pondicherry?",
       answer:
-        "Chennai to Pondicherry one-way drop taxi fare starts from ₹3,000 for Sedan (Maruti Ciaz, Swift Dzire, Hyundai Aura, Xcent, Toyota Etios), ₹4,500 for SUV (Toyota Innova, Crysta, Rumion, Mahindra Xylo, Maruti Ertiga) and ₹11,600 for Tempo Traveller (12–14 seater). Toll charges (₹100–150) and driver bata (₹400/day) are extra. Weekend and festival pricing may vary based on real-time demand.",
+        "Chennai to Pondicherry one-way drop taxi fare is ₹3,200 for Sedan (Maruti Ciaz, Swift Dzire, Hyundai Aura, Xcent, Toyota Etios) and ₹4,500 for SUV (Toyota Innova, Crysta, Rumion, Mahindra Xylo, Maruti Ertiga) — both fully inclusive of toll, GST and driver bata. Tempo Traveller (12–14 seater) is ₹11,600. Round-trip options: Sedan 1D ₹5,680 / 2D ₹8,900 / 3D ₹12,400 / 4D ₹16,200; SUV 1D ₹8,060 / 2D ₹11,900 / 3D ₹17,300 / 4D ₹22,600.",
     },
     {
       question: "Can international travelers pay by credit or debit card?",
@@ -331,7 +331,7 @@ const ChennaiToPondicherryTaxi = () => {
               datePublished: "2025-08-22",
               reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
               reviewBody:
-                "One-way drop Chennai to Pondicherry at just ₹3,000. No return charges. Did a Pichavaram side trip the next day with the same operator. Great service.",
+                "One-way drop Chennai to Pondicherry at just ₹3,200, fully inclusive. No surprise toll or driver bata. Did a Pichavaram side trip the next day with the same operator. Great service.",
             },
           ],
         },
@@ -359,7 +359,7 @@ const ChennaiToPondicherryTaxi = () => {
               {
                 "@type": "Offer",
                 itemOffered: { "@type": "Service", "name": "Sedan (Maruti Ciaz, Swift Dzire, Hyundai Aura, Xcent, Toyota Etios)" },
-                priceSpecification: { "@type": "PriceSpecification", price: "3000", priceCurrency: "INR" },
+                priceSpecification: { "@type": "PriceSpecification", price: "3200", priceCurrency: "INR" },
               },
               {
                 "@type": "Offer",
@@ -611,7 +611,7 @@ const ChennaiToPondicherryTaxi = () => {
                       </TableBody>
                     </Table>
                     <p className="text-sm text-muted-foreground mt-4 text-justify">
-                      * Toll charges: {tollCharges} | Driver bata: ₹400/day extra | International card payments: +4% gateway charge | USD equivalents are indicative; final billing in INR.
+                      * One-way drop fares are <strong>fully inclusive</strong> of toll, GST and driver bata. International card payments add 4% gateway charge. USD equivalents are indicative; final billing in INR. Round-trip and multi-day pricing on the dedicated pages linked below.
                     </p>
                   </CardContent>
                 </Card>
