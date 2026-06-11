@@ -255,7 +255,7 @@ const ChennaiToPondicherryOneWay = () => {
         </main>
 
         <Suspense fallback={null}><Footer /></Suspense>
-        <MobileStickyCTA pageUrl={pageUrl} />
+        <MobileStickyCTA onBook={scrollToBooking} whatsappMessage={`Hi, I'd like a Chennai to Pondicherry one-way drop taxi quote.`} />
       </div>
     </>
   );
