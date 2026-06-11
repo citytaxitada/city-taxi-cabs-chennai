@@ -90,6 +90,12 @@ const pages = [
   { path: '/corporate-cab-chennai', priority: '0.8', changefreq: 'weekly' },
   { path: '/night-taxi-chennai', priority: '0.8', changefreq: 'weekly' },
   { path: '/wedding-car-hire-chennai', priority: '0.8', changefreq: 'weekly' },
+  // Pondicherry topical-hub cluster (5 spoke pages around /chennai-to-pondicherry-taxi)
+  { path: '/chennai-to-pondicherry-one-way-taxi', priority: '0.9', changefreq: 'weekly' },
+  { path: '/chennai-to-pondicherry-round-trip-taxi', priority: '0.9', changefreq: 'weekly' },
+  { path: '/chennai-to-pondicherry-tour-package', priority: '0.85', changefreq: 'weekly' },
+  { path: '/chennai-airport-to-pondicherry-taxi', priority: '0.9', changefreq: 'weekly' },
+  { path: '/pondicherry-to-chennai-taxi', priority: '0.85', changefreq: 'weekly' },
   // Tier-3 supporting
   { path: '/tariff', priority: '0.6', changefreq: 'monthly' },
   { path: '/faq', priority: '0.6', changefreq: 'monthly' },
@@ -232,6 +238,9 @@ const PRIORITY_PATHS = new Set([
   '/one-way-cab-chennai', '/cab-booking-chennai', '/hotel-comparison',
   '/terms-conditions', '/cancellation-policy',
   '/chennai-to-bangalore-taxi', '/chennai-to-pondicherry-taxi',
+  '/chennai-to-pondicherry-one-way-taxi', '/chennai-to-pondicherry-round-trip-taxi',
+  '/chennai-to-pondicherry-tour-package', '/chennai-airport-to-pondicherry-taxi',
+  '/pondicherry-to-chennai-taxi',
   '/chennai-to-tirupati-taxi', '/chennai-to-trichy-taxi',
   '/chennai-to-coimbatore-taxi',
   '/chennai/kilpauk', '/chennai/velachery', '/chennai/ecr',

@@ -26,7 +26,12 @@ Founded 2015. 24/7 booking. 4.8/5 average rating from 2,450+ verified customers.
 - [Tamil Nadu Coverage](/tamil-nadu): District-level cab service across Tamil Nadu.
 
 ## Routes
-- [Chennai to Pondicherry](/chennai-to-pondicherry-taxi): 150 km via ECR, ~3 hours, sedan from ₹3,000.
+- [Chennai to Pondicherry](/chennai-to-pondicherry-taxi): Hub page. 150 km via ECR, ~3 hours, sedan from ₹3,200.
+- [Chennai to Pondicherry One-Way Drop Taxi](/chennai-to-pondicherry-one-way-taxi): One-way drop, Sedan ₹3,200 / SUV ₹4,500 all-inclusive.
+- [Chennai to Pondicherry Round Trip](/chennai-to-pondicherry-round-trip-taxi): 1D/2D/3D/4D round-trip matrix, same vehicle and driver.
+- [Chennai to Pondicherry Tour Package](/chennai-to-pondicherry-tour-package): Auroville, Paradise Beach, Pichavaram itineraries.
+- [Chennai Airport (MAA) to Pondicherry Taxi](/chennai-airport-to-pondicherry-taxi): Airport pickup with flight tracking, meet and greet.
+- [Pondicherry to Chennai Taxi](/pondicherry-to-chennai-taxi): Return-leg drop taxi from Pondicherry pickup zones.
 - [Chennai to Tirupati](/chennai-to-tirupati-taxi): 140 km, ~3 hours, darshan package from ₹4,500.
 - [Chennai to Bangalore](/chennai-to-bangalore-taxi): 350 km, ~6 hours, sedan from ₹6,500.
 - [Chennai to Mahabalipuram](/chennai-to-mahabalipuram-taxi): 58 km on ECR, ~1h 15m.

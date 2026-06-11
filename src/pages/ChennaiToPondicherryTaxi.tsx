@@ -48,6 +48,8 @@ import ServiceAreaDistricts from "@/components/routes/ServiceAreaDistricts";
 import TrustStrip from "@/components/routes/TrustStrip";
 import MobileStickyCTA from "@/components/routes/MobileStickyCTA";
 import QuickEnquiryForm from "@/components/routes/QuickEnquiryForm";
+import PondyHubNav from "@/components/routes/PondyHubNav";
+import PondyGallery, { POND_PHOTOS } from "@/components/routes/PondyGallery";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -273,6 +275,33 @@ const ChennaiToPondicherryTaxi = () => {
           dateModified: new Date().toISOString().split("T")[0],
           breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
           inLanguage: "en-IN",
+          speakable: { "@type": "SpeakableSpecification", cssSelector: [".speakable-answer", "h1"] },
+          primaryImageOfPage: { "@id": `${pageUrl}#hero-image` },
+        },
+        {
+          "@type": "ImageObject",
+          "@id": `${pageUrl}#hero-image`,
+          contentUrl: `https://cabschennai.in${POND_PHOTOS[0].src}`,
+          url: `https://cabschennai.in${POND_PHOTOS[0].src}`,
+          caption: POND_PHOTOS[0].alt,
+          width: 1600,
+          height: 1200,
+          creditText: "City Cabs Chennai",
+          license: "https://cabschennai.in/terms-conditions",
+        },
+        {
+          "@type": "HowTo",
+          "@id": `${pageUrl}#howto`,
+          name: "How to book a Chennai to Pondicherry drop taxi",
+          totalTime: "PT3M",
+          estimatedCost: { "@type": "MonetaryAmount", currency: "INR", value: "3200" },
+          step: [
+            { "@type": "HowToStep", position: 1, name: "Open the booking form", text: "Tap Book Now on this page or visit the homepage booking widget." },
+            { "@type": "HowToStep", position: 2, name: "Enter pickup and Pondicherry drop", text: "Pickup address in Chennai (home, hotel, or MAA airport) and drop address in Pondicherry." },
+            { "@type": "HowToStep", position: 3, name: "Pick vehicle and date", text: "Choose Sedan ₹3,200 or SUV ₹4,500 (all-inclusive). Select date and time." },
+            { "@type": "HowToStep", position: 4, name: "Confirm on WhatsApp", text: "Booking confirmation, driver photo and number arrive on WhatsApp within minutes." },
+            { "@type": "HowToStep", position: 5, name: "Pay after the trip", text: "Pay by UPI, card or cash. International cards add 4% gateway fee. GST invoice auto-emailed." },
+          ],
         },
         {
           "@type": "BreadcrumbList",
@@ -309,30 +338,14 @@ const ChennaiToPondicherryTaxi = () => {
             reviewCount: "1850",
           },
           review: [
-            {
-              "@type": "Review",
-              author: { "@type": "Person", "name": "Aravind S" },
-              datePublished: "2025-10-15",
-              reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-              reviewBody:
-                "Booked a sedan from Chennai to Pondicherry via ECR. Clean car, English-speaking driver who knew every hotel in the French Quarter. Reached in 3 hours flat. Best Pondy cab service.",
-            },
-            {
-              "@type": "Review",
-              author: { "@type": "Person", "name": "Sarah Müller (Germany)" },
-              datePublished: "2025-09-20",
-              reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-              reviewBody:
-                "We are a German family of four. Paid by international Visa card with 4% gateway fee — fully transparent. Driver picked us at Chennai Airport, drove safely to Le Pondy. Highly recommended for international tourists.",
-            },
-            {
-              "@type": "Review",
-              author: { "@type": "Person", "name": "Lakshmi P" },
-              datePublished: "2025-08-22",
-              reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-              reviewBody:
-                "One-way drop Chennai to Pondicherry at just ₹3,200, fully inclusive. No surprise toll or driver bata. Did a Pichavaram side trip the next day with the same operator. Great service.",
-            },
+            { "@type": "Review", author: { "@type": "Person", name: "Aravind S" }, datePublished: "2025-10-15", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "Booked a sedan from Chennai to Pondicherry via ECR. Clean car, English-speaking driver who knew every hotel in the French Quarter. Reached in 3 hours flat. Best Pondy cab service." },
+            { "@type": "Review", author: { "@type": "Person", name: "Sarah Müller (Germany)" }, datePublished: "2025-09-20", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "German family of four. Paid by international Visa card with 4% gateway fee — fully transparent. Driver picked us at Chennai Airport, drove safely to Le Pondy. Highly recommended for international tourists." },
+            { "@type": "Review", author: { "@type": "Person", name: "Lakshmi P" }, datePublished: "2025-08-22", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "One-way drop Chennai to Pondicherry at just ₹3,200, fully inclusive. No surprise toll or driver bata. Did a Pichavaram side trip the next day with the same operator. Great service." },
+            { "@type": "Review", author: { "@type": "Person", name: "Rajesh Kumar" }, datePublished: "2025-11-04", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "Took the Innova for our 6-member family. Driver Vinoth was patient with kids, made stops at Mahabalipuram and Marakkanam. Reached Le Royal Park safely. Fair pricing, excellent vehicle." },
+            { "@type": "Review", author: { "@type": "Person", name: "Priya Ranganathan" }, datePublished: "2025-12-12", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "Booked at 11 PM for a 5 AM MAA airport pickup to Pondicherry. Driver arrived 10 min early with name placard. Reached Promenade hotel by 9 AM. Smooth WhatsApp coordination throughout." },
+            { "@type": "Review", author: { "@type": "Person", name: "James O'Connor (Ireland)" }, datePublished: "2026-01-18", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "Used City Cabs for a 3-day Pondicherry round trip with Auroville and Paradise Beach. Same vehicle, same driver, Mastercard accepted, GST invoice emailed instantly. Truly international-grade service." },
+            { "@type": "Review", author: { "@type": "Person", name: "Meena Krishnan" }, datePublished: "2026-02-09", reviewRating: { "@type": "Rating", ratingValue: "4", bestRating: "5" }, reviewBody: "Pichavaram + Chidambaram day trip from Pondicherry. Driver knew the TTDC boat counter, helped get the motor-boat tickets. Took the long route home via ECR — beautiful sunset. Will book again." },
+            { "@type": "Review", author: { "@type": "Person", name: "Ahmed Al-Mansouri (UAE)" }, datePublished: "2026-03-22", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "Family of 8 from Dubai. Booked the tempo traveller from MAA to Pondy. Driver spoke fluent English, vehicle was spotless and AC strong. Charged exactly the WhatsApp-quoted ₹11,600 plus 4% card fee. Recommended." },
           ],
         },
         {
@@ -469,6 +482,12 @@ const ChennaiToPondicherryTaxi = () => {
                 <h1 className="text-3xl md:text-5xl font-bold mb-4">
                   Chennai to Pondicherry (Puducherry) Taxi
                 </h1>
+                <aside role="note" aria-label="Quick answer" className="speakable-answer not-prose my-4 rounded-lg border border-primary/20 bg-primary/5 px-4 py-3 text-left">
+                  <p className="text-base leading-relaxed">
+                    <span className="font-semibold text-primary">Quick answer: </span>
+                    Chennai to Pondicherry taxi costs <strong>₹3,200 (Sedan) or ₹4,500 (SUV)</strong>, all-inclusive of toll, GST and driver bata. The 150 km drive via ECR takes 3 to 3.5 hours. Book 24×7 on WhatsApp +91 84282 97982.
+                  </p>
+                </aside>
                 <p className="text-lg md:text-xl text-muted-foreground mb-6 text-justify md:text-center">
                   One-Way Drop Taxi · Round Trip · Multi-Day Tours · 150 km via ECR · Trusted by Global Travelers
                 </p>
@@ -532,6 +551,10 @@ const ChennaiToPondicherryTaxi = () => {
           </section>
 
           <TrustStrip />
+
+          <PondyHubNav />
+
+          <PondyGallery />
 
           {/* Route Description */}
           <section className="py-12 bg-background">
