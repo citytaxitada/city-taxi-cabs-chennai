@@ -482,6 +482,12 @@ const ChennaiToPondicherryTaxi = () => {
                 <h1 className="text-3xl md:text-5xl font-bold mb-4">
                   Chennai to Pondicherry (Puducherry) Taxi
                 </h1>
+                <aside role="note" aria-label="Quick answer" className="speakable-answer not-prose my-4 rounded-lg border border-primary/20 bg-primary/5 px-4 py-3 text-left">
+                  <p className="text-base leading-relaxed">
+                    <span className="font-semibold text-primary">Quick answer: </span>
+                    Chennai to Pondicherry taxi costs <strong>₹3,200 (Sedan) or ₹4,500 (SUV)</strong>, all-inclusive of toll, GST and driver bata. The 150 km drive via ECR takes 3 to 3.5 hours. Book 24×7 on WhatsApp +91 84282 97982.
+                  </p>
+                </aside>
                 <p className="text-lg md:text-xl text-muted-foreground mb-6 text-justify md:text-center">
                   One-Way Drop Taxi · Round Trip · Multi-Day Tours · 150 km via ECR · Trusted by Global Travelers
                 </p>
@@ -545,6 +551,10 @@ const ChennaiToPondicherryTaxi = () => {
           </section>
 
           <TrustStrip />
+
+          <PondyHubNav />
+
+          <PondyGallery />
 
           {/* Route Description */}
           <section className="py-12 bg-background">
