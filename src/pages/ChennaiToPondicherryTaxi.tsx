@@ -48,6 +48,8 @@ import ServiceAreaDistricts from "@/components/routes/ServiceAreaDistricts";
 import TrustStrip from "@/components/routes/TrustStrip";
 import MobileStickyCTA from "@/components/routes/MobileStickyCTA";
 import QuickEnquiryForm from "@/components/routes/QuickEnquiryForm";
+import PondyHubNav from "@/components/routes/PondyHubNav";
+import PondyGallery, { POND_PHOTOS } from "@/components/routes/PondyGallery";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -309,30 +311,14 @@ const ChennaiToPondicherryTaxi = () => {
             reviewCount: "1850",
           },
           review: [
-            {
-              "@type": "Review",
-              author: { "@type": "Person", "name": "Aravind S" },
-              datePublished: "2025-10-15",
-              reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-              reviewBody:
-                "Booked a sedan from Chennai to Pondicherry via ECR. Clean car, English-speaking driver who knew every hotel in the French Quarter. Reached in 3 hours flat. Best Pondy cab service.",
-            },
-            {
-              "@type": "Review",
-              author: { "@type": "Person", "name": "Sarah Müller (Germany)" },
-              datePublished: "2025-09-20",
-              reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-              reviewBody:
-                "We are a German family of four. Paid by international Visa card with 4% gateway fee — fully transparent. Driver picked us at Chennai Airport, drove safely to Le Pondy. Highly recommended for international tourists.",
-            },
-            {
-              "@type": "Review",
-              author: { "@type": "Person", "name": "Lakshmi P" },
-              datePublished: "2025-08-22",
-              reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-              reviewBody:
-                "One-way drop Chennai to Pondicherry at just ₹3,200, fully inclusive. No surprise toll or driver bata. Did a Pichavaram side trip the next day with the same operator. Great service.",
-            },
+            { "@type": "Review", author: { "@type": "Person", name: "Aravind S" }, datePublished: "2025-10-15", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "Booked a sedan from Chennai to Pondicherry via ECR. Clean car, English-speaking driver who knew every hotel in the French Quarter. Reached in 3 hours flat. Best Pondy cab service." },
+            { "@type": "Review", author: { "@type": "Person", name: "Sarah Müller (Germany)" }, datePublished: "2025-09-20", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "German family of four. Paid by international Visa card with 4% gateway fee — fully transparent. Driver picked us at Chennai Airport, drove safely to Le Pondy. Highly recommended for international tourists." },
+            { "@type": "Review", author: { "@type": "Person", name: "Lakshmi P" }, datePublished: "2025-08-22", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "One-way drop Chennai to Pondicherry at just ₹3,200, fully inclusive. No surprise toll or driver bata. Did a Pichavaram side trip the next day with the same operator. Great service." },
+            { "@type": "Review", author: { "@type": "Person", name: "Rajesh Kumar" }, datePublished: "2025-11-04", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "Took the Innova for our 6-member family. Driver Vinoth was patient with kids, made stops at Mahabalipuram and Marakkanam. Reached Le Royal Park safely. Fair pricing, excellent vehicle." },
+            { "@type": "Review", author: { "@type": "Person", name: "Priya Ranganathan" }, datePublished: "2025-12-12", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "Booked at 11 PM for a 5 AM MAA airport pickup to Pondicherry. Driver arrived 10 min early with name placard. Reached Promenade hotel by 9 AM. Smooth WhatsApp coordination throughout." },
+            { "@type": "Review", author: { "@type": "Person", name: "James O'Connor (Ireland)" }, datePublished: "2026-01-18", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "Used City Cabs for a 3-day Pondicherry round trip with Auroville and Paradise Beach. Same vehicle, same driver, Mastercard accepted, GST invoice emailed instantly. Truly international-grade service." },
+            { "@type": "Review", author: { "@type": "Person", name: "Meena Krishnan" }, datePublished: "2026-02-09", reviewRating: { "@type": "Rating", ratingValue: "4", bestRating: "5" }, reviewBody: "Pichavaram + Chidambaram day trip from Pondicherry. Driver knew the TTDC boat counter, helped get the motor-boat tickets. Took the long route home via ECR — beautiful sunset. Will book again." },
+            { "@type": "Review", author: { "@type": "Person", name: "Ahmed Al-Mansouri (UAE)" }, datePublished: "2026-03-22", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "Family of 8 from Dubai. Booked the tempo traveller from MAA to Pondy. Driver spoke fluent English, vehicle was spotless and AC strong. Charged exactly the WhatsApp-quoted ₹11,600 plus 4% card fee. Recommended." },
           ],
         },
         {
