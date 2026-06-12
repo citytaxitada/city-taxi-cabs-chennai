@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Plane, Phone, MessageCircle, Clock, IndianRupee, CheckCircle, Globe } from "lucide-react";
+import { buildReviewArray, buildBrand, SITE_IMAGE } from "@/data/pondySchemaHelpers";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -46,8 +47,9 @@ const ChennaiAirportToPondicherryTaxi = () => {
           { "@type": "ListItem", position: 2, name: "Airport Transfers", item: "https://cabschennai.in/airport-transfers" },
           { "@type": "ListItem", position: 3, name: "MAA to Pondicherry", item: pageUrl },
         ] },
-      { "@type": "Service", "@id": `${pageUrl}#service`, serviceType: "TaxiService",
+      { "@type": ["Service", "TaxiService"], "@id": `${pageUrl}#service`, serviceType: "Airport Drop Taxi Service",
         name: "Chennai Airport (MAA) to Pondicherry Drop Taxi",
+        description: pageDescription, image: SITE_IMAGE, brand: buildBrand(),
         provider: { "@id": "https://cabschennai.in/#localbusiness" },
         areaServed: [
           { "@type": "Airport", name: "Chennai International Airport", iataCode: "MAA" },
@@ -57,7 +59,8 @@ const ChennaiAirportToPondicherryTaxi = () => {
           { "@type": "Offer", name: "Sedan MAA→Pondicherry", price: "3200", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "SUV MAA→Pondicherry", price: "4500", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
         ],
-        aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", ratingCount: "2450", bestRating: "5" },
+        aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", ratingCount: "2450", reviewCount: "1850", bestRating: "5" },
+        review: buildReviewArray("Chennai Airport to Pondicherry drop taxi"),
       },
       { "@type": "FAQPage", "@id": `${pageUrl}#faq`,
         mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
@@ -116,6 +119,14 @@ const ChennaiAirportToPondicherryTaxi = () => {
           </section>
 
           <TrustStrip />
+
+          <section className="py-8 bg-background border-b">
+            <div className="container mx-auto px-4">
+              <div className="max-w-4xl mx-auto text-sm md:text-base text-muted-foreground text-justify">
+                Landing at MAA and need a <strong>Chennai Airport to Pondicherry drop taxi service</strong>? Driver waits at the arrivals exit of Terminal 1 (Domestic) or Terminal 4 (International) with a printed name placard, complimentary flight tracking and 60-minute free waiting. Many international guests search "<strong>cab near me</strong>" right after immigration — pre-book on WhatsApp and you skip the queue, the airport tout markup, and the surge pricing. Mahabalipuram lunch stop is on the house.
+              </div>
+            </div>
+          </section>
 
           <section className="py-12 bg-background">
             <div className="container mx-auto px-4">

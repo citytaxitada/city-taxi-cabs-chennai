@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { ArrowLeftRight, Phone, MessageCircle, MapPin, Clock, IndianRupee, CheckCircle } from "lucide-react";
+import { buildReviewArray, buildBrand, SITE_IMAGE } from "@/data/pondySchemaHelpers";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -56,15 +57,17 @@ const PondicherryToChennaiTaxi = () => {
           { "@type": "ListItem", position: 2, name: "Routes", item: "https://cabschennai.in/routes" },
           { "@type": "ListItem", position: 3, name: "Pondicherry to Chennai", item: pageUrl },
         ] },
-      { "@type": "Service", "@id": `${pageUrl}#service`, serviceType: "Taxi",
+      { "@type": ["Service", "TaxiService"], "@id": `${pageUrl}#service`, serviceType: "Drop Taxi Service",
         name: "Pondicherry to Chennai One Way Drop Taxi",
+        description: pageDescription, image: SITE_IMAGE, brand: buildBrand(),
         provider: { "@id": "https://cabschennai.in/#localbusiness" },
         areaServed: [{ "@type": "City", name: "Pondicherry" }, { "@type": "City", name: "Chennai" }],
         offers: [
           { "@type": "Offer", name: "Sedan drop", price: "3200", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "SUV drop", price: "4500", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
         ],
-        aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", ratingCount: "2450", bestRating: "5" },
+        aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", ratingCount: "2450", reviewCount: "1850", bestRating: "5" },
+        review: buildReviewArray("Pondicherry to Chennai drop taxi"),
       },
       { "@type": "FAQPage", "@id": `${pageUrl}#faq`,
         mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
@@ -126,6 +129,14 @@ const PondicherryToChennaiTaxi = () => {
           </section>
 
           <TrustStrip />
+
+          <section className="py-8 bg-background border-b">
+            <div className="container mx-auto px-4">
+              <div className="max-w-4xl mx-auto text-sm md:text-base text-muted-foreground text-justify">
+                Heading back from Puducherry? Our <strong>Pondicherry to Chennai drop taxi service</strong> is available 24×7 with door-to-door pickup from Auroville, French Quarter, JIPMER, Chunnambar and Serenity Beach. If you've searched "<strong>cab near me Pondicherry to Chennai</strong>", you'll find the same all-inclusive ₹3,200 sedan / ₹4,500 SUV fare in either direction — no return-leg loading, MAA airport drop included, GPS-tracked vehicles and verified drivers.
+              </div>
+            </div>
+          </section>
 
           <section className="py-12 bg-background">
             <div className="container mx-auto px-4">

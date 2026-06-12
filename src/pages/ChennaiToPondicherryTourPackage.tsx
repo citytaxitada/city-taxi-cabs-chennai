@@ -12,6 +12,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { MapPinned, Phone, MessageCircle, Sun, Moon, Waves, Landmark, TreePine } from "lucide-react";
+import { buildReviewArray, buildBrand, SITE_IMAGE } from "@/data/pondySchemaHelpers";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -94,6 +95,8 @@ const ChennaiToPondicherryTourPackage = () => {
       { "@type": "TouristTrip", "@id": `${pageUrl}#trip`,
         name: "Chennai to Pondicherry Tour Package with Cab",
         description: "Multi-day Pondicherry tour packages from Chennai covering French Quarter, Auroville, Promenade, Paradise Beach, Pichavaram and Chidambaram.",
+        image: SITE_IMAGE,
+        brand: buildBrand(),
         touristType: ["Families", "Couples", "Heritage Enthusiasts", "International Tourists"],
         partOfTrip: { "@type": "Trip", name: "South India Coast Tour" },
         provider: { "@id": "https://cabschennai.in/#localbusiness" },
@@ -103,7 +106,9 @@ const ChennaiToPondicherryTourPackage = () => {
           { "@type": "Offer", name: "3 Day Pondicherry tour (Sedan)", price: "12400", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "4 Day Pondicherry tour (Sedan)", price: "16200", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
         ],
-        itinerary: itineraries.map((it, idx) => ({
+        aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", ratingCount: "2450", reviewCount: "1850", bestRating: "5" },
+        review: buildReviewArray("Chennai to Pondicherry tour package cab"),
+        itinerary: itineraries.map((it) => ({
           "@type": "ItemList",
           name: it.title,
           itemListOrder: "https://schema.org/ItemListOrderAscending",
@@ -166,6 +171,14 @@ const ChennaiToPondicherryTourPackage = () => {
           </section>
 
           <TrustStrip />
+
+          <section className="py-8 bg-background border-b">
+            <div className="container mx-auto px-4">
+              <div className="max-w-4xl mx-auto text-sm md:text-base text-muted-foreground text-justify">
+                Every <strong>Chennai to Pondicherry tour package</strong> below is built around a private chauffeur-driven cab — the same vehicle and driver stay with your group from pickup to drop. If you've been looking up a "<strong>cab near me</strong>" or a dependable <strong>drop taxi service</strong> that can flex into a multi-day Pondicherry itinerary, swap any stop in the plan (Auroville, Mahabalipuram, Pichavaram, Chidambaram, Tranquebar) and we'll redraw it on WhatsApp in 15 minutes — no rebooking, no fare reset.
+              </div>
+            </div>
+          </section>
 
           <section className="py-12 bg-background">
             <div className="container mx-auto px-4">

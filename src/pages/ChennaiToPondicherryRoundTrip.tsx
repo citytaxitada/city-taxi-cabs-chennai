@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { RotateCw, Phone, MessageCircle, Clock, IndianRupee, CheckCircle, Users, Calendar } from "lucide-react";
+import { buildReviewArray, buildBrand, SITE_IMAGE } from "@/data/pondySchemaHelpers";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -53,7 +54,8 @@ const ChennaiToPondicherryRoundTrip = () => {
           { "@type": "ListItem", position: 2, name: "Chennai to Pondicherry", item: "https://cabschennai.in/chennai-to-pondicherry-taxi" },
           { "@type": "ListItem", position: 3, name: "Round Trip Taxi", item: pageUrl },
         ] },
-      { "@type": "Service", "@id": `${pageUrl}#service`, serviceType: "Taxi", name: "Chennai to Pondicherry Round Trip Cab",
+      { "@type": ["Service", "TaxiService"], "@id": `${pageUrl}#service`, serviceType: "Round Trip Taxi Service", name: "Chennai to Pondicherry Round Trip Cab",
+        description: pageDescription, image: SITE_IMAGE, brand: buildBrand(),
         provider: { "@id": "https://cabschennai.in/#localbusiness" },
         areaServed: [{ "@type": "City", name: "Chennai" }, { "@type": "City", name: "Pondicherry" }],
         offers: [
@@ -66,7 +68,8 @@ const ChennaiToPondicherryRoundTrip = () => {
           { "@type": "Offer", name: "SUV 3 Days Round Trip", price: "17300", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "SUV 4 Days Round Trip", price: "22600", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
         ],
-        aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", ratingCount: "2450", bestRating: "5" },
+        aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", ratingCount: "2450", reviewCount: "1850", bestRating: "5" },
+        review: buildReviewArray("Chennai to Pondicherry round trip cab"),
       },
       { "@type": "FAQPage", "@id": `${pageUrl}#faq`,
         mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
@@ -128,6 +131,14 @@ const ChennaiToPondicherryRoundTrip = () => {
           </section>
 
           <TrustStrip />
+
+          <section className="py-8 bg-background border-b">
+            <div className="container mx-auto px-4">
+              <div className="max-w-4xl mx-auto text-sm md:text-base text-muted-foreground text-justify">
+                A <strong>Chennai to Pondicherry round trip cab</strong> keeps the same driver and same vehicle assigned to you for 1–4 days, with 250 km/day usage included and all toll, GST and driver bata baked in. Ideal when you need a <strong>drop taxi service</strong> that doubles as a local sightseeing cab — Auroville, Paradise Beach, French Quarter, Promenade and Pichavaram mangroves are all reachable within the daily kilometre cap. Searching for a "<strong>cab near me</strong>" with same-day return? Sedan round trip is just ₹5,680.
+              </div>
+            </div>
+          </section>
 
           <section className="py-12 bg-background">
             <div className="container mx-auto px-4">
