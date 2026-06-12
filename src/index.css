@@ -310,7 +310,15 @@ html {
      Lifts PageSpeed (FCP/LCP/TBT) without changing markup or behavior. */
   .cv-auto {
     content-visibility: auto;
-    contain-intrinsic-size: auto 600px;
+    contain-intrinsic-size: auto 900px;
+  }
+  .cv-auto-sm {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 500px;
+  }
+  .cv-auto-lg {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1400px;
   }
 }
 
