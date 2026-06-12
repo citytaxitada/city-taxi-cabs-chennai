@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Car, Phone, MessageCircle, MapPin, Clock, IndianRupee, CheckCircle, Route, Navigation } from "lucide-react";
+import { buildReviewArray, buildBrand, buildTripSchema, SITE_IMAGE } from "@/data/pondySchemaHelpers";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
