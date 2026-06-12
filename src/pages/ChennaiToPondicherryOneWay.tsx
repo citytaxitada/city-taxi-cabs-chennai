@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Car, Phone, MessageCircle, MapPin, Clock, IndianRupee, CheckCircle, Route, Navigation } from "lucide-react";
+import { buildReviewArray, buildBrand, buildTripSchema, SITE_IMAGE } from "@/data/pondySchemaHelpers";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -58,10 +59,13 @@ const ChennaiToPondicherryOneWay = () => {
         ],
       },
       {
-        "@type": "Service",
+        "@type": ["Service", "TaxiService"],
         "@id": `${pageUrl}#service`,
-        serviceType: "Taxi",
+        serviceType: "Drop Taxi Service",
         name: "Chennai to Pondicherry One Way Drop Taxi",
+        description: pageDescription,
+        image: SITE_IMAGE,
+        brand: buildBrand(),
         provider: { "@id": "https://cabschennai.in/#localbusiness" },
         areaServed: [
           { "@type": "City", name: "Chennai" },
@@ -71,8 +75,10 @@ const ChennaiToPondicherryOneWay = () => {
           { "@type": "Offer", name: "Sedan one-way drop (all-inclusive)", price: "3200", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "SUV one-way drop (all-inclusive)", price: "4500", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
         ],
-        aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", ratingCount: "2450", bestRating: "5" },
+        aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", ratingCount: "2450", reviewCount: "1850", bestRating: "5" },
+        review: buildReviewArray("Chennai to Pondicherry one-way drop taxi"),
       },
+      buildTripSchema(pageUrl, { from: "Chennai", to: "Pondicherry", distance: "150 km", price: "3200", subjectOf: `${pageUrl}#service` }),
       {
         "@type": "HowTo",
         "@id": `${pageUrl}#howto`,
@@ -150,6 +156,14 @@ const ChennaiToPondicherryOneWay = () => {
           </section>
 
           <TrustStrip />
+
+          <section className="py-8 bg-background border-b">
+            <div className="container mx-auto px-4">
+              <div className="max-w-4xl mx-auto text-sm md:text-base text-muted-foreground text-justify">
+                Searching for a reliable <strong>drop taxi service from Chennai to Pondicherry</strong> or "<strong>cab near me</strong>" for an early-morning ECR run? City Cabs Chennai operates a 24×7 one-way drop fleet of GPS-tracked sedans, SUVs and Innova Crystas with verified drivers, transparent all-inclusive pricing and zero return-fare loading. Most bookings are confirmed on WhatsApp in under 2 minutes — pay after the trip via UPI, cash, or international card. Popular pickups: T. Nagar, Anna Nagar, OMR, ECR, Velachery, Tambaram, Adyar, Porur, Sholinganallur and Chennai International Airport (MAA).
+              </div>
+            </div>
+          </section>
 
           <section className="py-12 bg-background">
             <div className="container mx-auto px-4">
