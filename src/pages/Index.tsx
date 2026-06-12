@@ -368,21 +368,21 @@ const Index = () => {
               <AboutSection />
             </Suspense>
           </div>
-          <div className="cv-auto">
+          <div className="cv-auto-lg">
             <Suspense fallback={<SectionLoader />}>
               <PopularRoutes />
             </Suspense>
           </div>
-          <div className="cv-auto">
+          <div className="cv-auto-lg">
             <TamilNaduDistrictHubs />
           </div>
-          <div className="cv-auto">
+          <div className="cv-auto-lg">
             <Suspense fallback={<SectionLoader />}>
               <FAQ />
             </Suspense>
           </div>
         </main>
-        <Suspense fallback={<div className="h-64 bg-muted" />}>
+        <Suspense fallback={<div className="min-h-[600px] bg-muted" />}>
           <Footer />
         </Suspense>
       </div>
