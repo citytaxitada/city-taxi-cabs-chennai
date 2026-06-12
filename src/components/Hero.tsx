@@ -11,8 +11,7 @@ const HeroBookingPanel = lazy(() => import("@/components/HeroBookingPanel"));
 // while the panel hydrates.
 const BookingPanelSkeleton = () => (
   <div
-    className="max-w-4xl mx-auto rounded-xl border-2 border-primary/20 shadow-xl bg-gradient-to-br from-background via-background to-primary/5"
-    style={{ minHeight: 480 }}
+    className="max-w-4xl mx-auto rounded-xl border-2 border-primary/20 shadow-xl bg-gradient-to-br from-background via-background to-primary/5 min-h-[720px] md:min-h-[480px]"
     aria-hidden="true"
   />
 );
