@@ -300,10 +300,21 @@ const indexXml = [
 fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap-index.xml'), indexXml);
 fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), indexXml);
 
-// Remove stale per-type files so they can't be re-served from the build.
-for (const stale of ['sitemap-pages.xml', 'sitemap-routes.xml', 'sitemap-locations.xml']) {
-  const p = path.join(PUBLIC_DIR, stale);
-  if (fs.existsSync(p)) fs.unlinkSync(p);
+// Legacy per-type sitemap files were registered in GSC and crawled by Google
+// for months. Deleting them caused duplicate-canonical demotions (June 2026).
+// Overwrite them with a thin sitemap-index stub pointing at the canonical
+// pair so any straggling crawl request resolves to current URLs only.
+const legacyStub = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  `<!-- Deprecated — superseded by sitemap-index.xml. Stub keeps Google off the legacy URL lists. -->`,
+  '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...['sitemap-priority.xml', 'sitemap-long-tail.xml']
+    .map((f) => `  <sitemap>\n    <loc>${SITE}/${f}</loc>\n    <lastmod>${today}</lastmod>\n  </sitemap>`),
+  '</sitemapindex>',
+  '',
+].join('\n');
+for (const legacy of ['sitemap-pages.xml', 'sitemap-routes.xml', 'sitemap-locations.xml']) {
+  fs.writeFileSync(path.join(PUBLIC_DIR, legacy), legacyStub);
 }
 
 
