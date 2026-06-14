@@ -83,43 +83,6 @@ const RefundPolicy = () => {
           "ratingCount": "2450",
           "reviewCount": "1850"
         }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How long does it take to receive my refund?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Online payments (Card/UPI) are refunded in 5-7 business days, cash advances via bank transfer in 7-10 business days, and wallet credits are instant."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Will I get a full refund if I cancel?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Refund amounts depend on our cancellation policy terms and when the cancellation is made relative to the scheduled pickup time."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Are there any non-refundable charges?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, payment gateway processing fees of 3.5% for card/UPI payments are non-refundable and will be deducted from the refund amount."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How are refunds processed?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Refunds are processed through the same payment method used for the original booking. For cash payments, refunds are made via bank transfer to provided account details."
-            }
-          }
-        ]
       }
     ]
   };

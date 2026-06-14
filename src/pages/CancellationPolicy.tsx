@@ -59,43 +59,6 @@ const CancellationPolicy = () => {
             availableLanguage: ["en", "ta"],
           },
         },
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Can I cancel my booking for free?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, bookings can be cancelled free of charge up to 24 hours before the scheduled pickup time. No charges apply for cancellations made 6-24 hours before pickup."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What are the cancellation charges?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Cancellation charges are: 0% for 6-24 hours before pickup, 10% for less than 6 hours before pickup, and 25% for no-show."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I cancel my booking?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "To cancel your booking, contact us immediately at +91 8428297982 or email booking@cabschennai.in with your booking reference number."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What happens if the driver cancels?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "If we cancel your booking due to unavailability or any reason from our side, you will receive a full refund within 5-7 business days."
-            }
-          }
-        ]
       }
     ],
   };

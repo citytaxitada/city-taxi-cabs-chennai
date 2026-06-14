@@ -100,43 +100,6 @@ const DeliveryPolicy = () => {
           "https://www.linkedin.com/company/citycabschennai",
           "https://www.youtube.com/@citycabschennai"
         ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "When will I receive driver details?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "You will receive driver details (name, phone, vehicle details) 24 hours before pickup and a reminder notification 3 hours before pickup time."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How early will the driver arrive?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "For airport transfers, the driver arrives 15 minutes before scheduled time. For outstation trips, at exact scheduled time. For local packages, within 10-15 minutes of scheduled time."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Are your vehicles well-maintained?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, all our vehicles are well-maintained, regularly serviced, clean and sanitized before each trip, equipped with air conditioning, and insured with compliance to transport regulations."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What if there are delays?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "If there are any delays or changes from our side, we will notify you immediately via phone or SMS. In case of significant delays, you may cancel without penalty."
-            }
-          }
-        ]
       }
     ]
   };

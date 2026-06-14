@@ -100,43 +100,6 @@ const PrivacyPolicy = () => {
           "https://www.linkedin.com/company/citycabschennai",
           "https://www.youtube.com/@citycabschennai"
         ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What information do you collect?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "We collect information you provide directly when booking a cab, including your name, email address, phone number, pickup and drop-off locations, and payment information."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do you use my information?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "We use your information to process bookings, communicate about trips, send confirmations and reminders, improve our services, and comply with legal obligations."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do you share my information with third parties?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "We do not sell your personal information. We may share your information with drivers assigned to your booking and third-party service providers who assist us in operating our business."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How can I access or delete my personal information?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "You have the right to access, correct, or delete your personal information. Contact us at booking@cabschennai.in for any privacy-related requests."
-            }
-          }
-        ]
       }
     ]
   };

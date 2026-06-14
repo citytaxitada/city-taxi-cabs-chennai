@@ -70,51 +70,6 @@ const DataDeletion = () => {
           "ratingCount": "2450",
           "reviewCount": "1850"
         }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How do I request deletion of my personal data?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "You can request data deletion by emailing booking@cabschennai.in with the subject 'Data Deletion Request'. Include your registered phone number or email for verification."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What data will be deleted?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Upon request, we will delete your personal information including name, contact details, booking history, and any stored preferences. Some data may be retained for legal compliance."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How long does data deletion take?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "We process data deletion requests within 30 days. You will receive a confirmation email once the deletion is complete."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I recover my data after deletion?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No, once your data is deleted, it cannot be recovered. Please ensure you have any necessary information before requesting deletion."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What data is retained after deletion?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "For legal and accounting purposes, we may retain anonymized transaction records and invoices as required by Indian tax laws for up to 7 years."
-            }
-          }
-        ]
       }
     ]
   };

@@ -100,43 +100,6 @@ const TermsConditions = () => {
           "https://www.linkedin.com/company/citycabschennai",
           "https://www.youtube.com/@citycabschennai"
         ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What payment methods do you accept?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "We accept cash, card, and UPI payments. Card/UPI payments include a 3.5% gateway fee. Advance payment may be required for long-distance trips."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What are my responsibilities as a customer?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Customers must provide accurate pickup details, be punctual, treat drivers respectfully, follow safety regulations, and report issues immediately. No smoking or alcohol consumption in vehicles."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is your baggage policy?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Standard baggage allowance is included in the fare. Excess baggage may incur additional charges. We are not responsible for damage unless proven to be due to our negligence."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Which law governs these terms?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "These terms are governed by the laws of India. Any disputes will be subject to the exclusive jurisdiction of courts in Chennai, Tamil Nadu."
-            }
-          }
-        ]
       }
     ]
   };
