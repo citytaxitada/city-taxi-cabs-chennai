@@ -162,8 +162,10 @@ const FAQ = () => {
       </div>
 
       {/* JSON-LD Schema for FAQPage - Single source of truth for homepage FAQ schema.
-          Per-question dateModified gives generative engines a freshness signal so
-          AI Overviews / Perplexity prefer our answers over stale aggregator copy. */}
+          dateModified is a STATIC content-update date. Previously we set it via
+          new Date() on every render — that made Googlebot see a fresh timestamp
+          on every crawl, training the schema as low-stability and reducing AI/
+          rich-result eligibility. Update FAQ_CONTENT_UPDATED when answers change. */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -171,15 +173,13 @@ const FAQ = () => {
             "@context": "https://schema.org",
             "@type": "FAQPage",
             "@id": "https://cabschennai.in/#faqpage",
-            "dateModified": new Date().toISOString().split('T')[0],
+            "dateModified": "2026-06-14",
             "mainEntity": faqs.map(faq => ({
               "@type": "Question",
               "name": faq.question,
-              "dateModified": new Date().toISOString().split('T')[0],
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": faq.answer,
-                "dateModified": new Date().toISOString().split('T')[0]
+                "text": faq.answer
               }
             }))
           })

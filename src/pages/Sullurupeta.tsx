@@ -105,7 +105,7 @@ const Sullurupeta = () => {
         "description":
           "Sullurupeta cab service: Chennai Airport drop taxi ₹2,400, Sri City, Tirupati, Pulicat & ISRO SHAR. 24/7 sedan & SUV. Call +91 84282 97982.",
         "isPartOf": { "@id": `${PAGE_URL}#website` },
-        "datePublished": "2026-05-18",
+        "datePublished": "2025-05-18",
         "dateModified": today,
         "inLanguage": "en-IN",
         "primaryImageOfPage": { "@id": `${PAGE_URL}#logo` },
@@ -178,7 +178,7 @@ const Sullurupeta = () => {
           {
             "@type": "Review",
             "author": { "@type": "Person", "name": "Ramesh Kumar – ISRO SHAR" },
-            "datePublished": "2026-04-12",
+            "datePublished": "2025-04-12",
             "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
             "reviewBody":
               "Regular Sullurpet to Chennai Airport drops for our visiting scientists. City Cabs sedan arrives 15 minutes early every time. Driver knows the SHAR gate entry and NH-16 toll lanes perfectly.",
@@ -186,7 +186,7 @@ const Sullurupeta = () => {
           {
             "@type": "Review",
             "author": { "@type": "Person", "name": "Lakshmi Devi – Family Trip" },
-            "datePublished": "2026-03-02",
+            "datePublished": "2025-03-02",
             "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
             "reviewBody":
               "Booked an Innova for Sullurupeta to Tirupati darshan with elderly parents. Safe driver, clean AC SUV, child seat provided on request. Best cab service in Nellore district.",
@@ -194,7 +194,7 @@ const Sullurupeta = () => {
           {
             "@type": "Review",
             "author": { "@type": "Person", "name": "Karthik – Sri City Corporate" },
-            "datePublished": "2026-02-20",
+            "datePublished": "2025-02-20",
             "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
             "reviewBody":
               "Daily commute from Sullurpet to Sri City industrial park. Punctual, transparent fare, GST invoice for company reimbursement. Highly recommend City Cabs.",

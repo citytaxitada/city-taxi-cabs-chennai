@@ -206,12 +206,12 @@ export function prerenderPlugin() {
         return;
       }
       const template = fs.readFileSync(templatePath, 'utf8');
+      // Only the two canonical child sitemaps feed prerender. The legacy
+      // sitemap-pages/-routes/-locations files are decommissioned empty
+      // stubs (see scripts/generate-sitemaps.mjs) and must not be read.
       const urls = Array.from(new Set([
         ...readSitemapUrls(publicDir, 'sitemap-priority.xml'),
         ...readSitemapUrls(publicDir, 'sitemap-long-tail.xml'),
-        ...readSitemapUrls(publicDir, 'sitemap-pages.xml'),
-        ...readSitemapUrls(publicDir, 'sitemap-routes.xml'),
-        ...readSitemapUrls(publicDir, 'sitemap-locations.xml'),
       ]));
 
       // Manifest of per-route metadata. Inlined into dist/index.html so the

@@ -33,8 +33,17 @@ function readActiveCanonical(): string | null {
   return links[links.length - 1].href || null;
 }
 
+// Known URL aliases that resolve to a different canonical path on purpose.
+// Example: /sullurpet is a misspelling alias served by /sullurupeta — the
+// canonical is correctly /sullurupeta and we don't want false-positive
+// mismatch beacons from the alias URL.
+const CANONICAL_ALIASES: Record<string, string> = {
+  "/sullurpet": "/sullurupeta",
+};
+
 function expectedCanonical(): string {
-  const path = window.location.pathname.replace(/\/+$/, "") || "/";
+  const raw = window.location.pathname.replace(/\/+$/, "") || "/";
+  const path = CANONICAL_ALIASES[raw] ?? raw;
   return SITE + path;
 }
 

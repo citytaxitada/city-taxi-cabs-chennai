@@ -127,7 +127,8 @@ const pages = [
   { path: '/cancellation-policy', priority: '0.3', changefreq: 'yearly' },
   { path: '/refund-policy', priority: '0.3', changefreq: 'yearly' },
   { path: '/delivery-policy', priority: '0.3', changefreq: 'yearly' },
-  { path: '/best-practices', priority: '0.3', changefreq: 'yearly' },
+  // /best-practices intentionally excluded — page is noindex and blocked in robots.txt;
+  // submitting it as indexable caused "submitted but noindex" demotions in GSC.
   { path: '/data-deletion', priority: '0.3', changefreq: 'yearly' },
 ];
 
@@ -301,15 +302,15 @@ fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap-index.xml'), indexXml);
 fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), indexXml);
 
 // Legacy per-type sitemap files were registered in GSC and crawled by Google
-// for months. Deleting them caused duplicate-canonical demotions (June 2026).
-// Overwrite them with a thin sitemap-index stub pointing at the canonical
-// pair so any straggling crawl request resolves to current URLs only.
+// for months. June 2026: pointing them at the canonical pair caused Google to
+// see priority + long-tail submitted via FOUR parent sitemaps (sitemap-index
+// + 3 stubs), re-introducing the duplicate-submission problem we fixed.
+// Now we emit them as EMPTY sitemapindex stubs with zero child references so
+// any straggling GSC fetch finds nothing indexable and gradually drops them.
 const legacyStub = [
   '<?xml version="1.0" encoding="UTF-8"?>',
-  `<!-- Deprecated — superseded by sitemap-index.xml. Stub keeps Google off the legacy URL lists. -->`,
+  `<!-- Decommissioned — this sitemap has been retired. Canonical sitemap: ${SITE}/sitemap-index.xml -->`,
   '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...['sitemap-priority.xml', 'sitemap-long-tail.xml']
-    .map((f) => `  <sitemap>\n    <loc>${SITE}/${f}</loc>\n    <lastmod>${today}</lastmod>\n  </sitemap>`),
   '</sitemapindex>',
   '',
 ].join('\n');
