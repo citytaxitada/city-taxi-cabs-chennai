@@ -2,11 +2,13 @@
 /**
  * Sitemap quality gate — runs in `prebuild` so bad entries never reach prod.
  *
- * Enforces (May 2026):
+ * Enforces (June 2026 single-source policy):
  *   1. Every <loc> uses scheme=https and host=cabschennai.in (no www, no http).
  *   2. No URL appears in more than one child sitemap.
  *   3. Every child sitemap referenced in sitemap-index.xml exists on disk.
- *   4. The legacy /sitemap.xml stub MUST NOT exist (it conflicted with index).
+ *   4. /sitemap.xml MUST exist as a byte-identical mirror of /sitemap-index.xml
+ *      (Google had the legacy URL cached for months — serving the same
+ *      sitemapindex at both URLs is what keeps the cohort consistent).
  *
  * Network reachability checks (HTTP 200, no redirects) are intentionally NOT
  * performed here so offline / CI builds stay fast. Use

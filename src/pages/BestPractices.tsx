@@ -85,8 +85,11 @@ const BestPractices = () => {
         }
       },
       {
+        // Single FAQPage — previously this page emitted two FAQPage nodes
+        // in the same @graph, which made the whole FAQ schema invalid and
+        // triggered GSC "duplicate FAQ" warnings. Questions merged here.
         "@type": "FAQPage",
-        "@id": "https://cabschennai.in/best-practices#booking-faq",
+        "@id": "https://cabschennai.in/best-practices#faq",
         "mainEntity": [
           {
             "@type": "Question",
@@ -110,27 +113,6 @@ const BestPractices = () => {
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Share trip details with family, wear seat belts at all times, and report any issues to City Cabs Chennai support immediately on +91 84282 97982."
-            }
-          }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How far in advance should I book a cab?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Book at least 24 hours in advance for outstation trips to ensure availability and better planning."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What safety measures should I take?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Always verify driver identity, wear seat belts, share trip details with family, sit in the back seat, and report any suspicious behavior immediately."
             }
           },
           {
