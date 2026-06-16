@@ -47,7 +47,7 @@ const ChennaiAirportToPondicherryTaxi = () => {
           { "@type": "ListItem", position: 2, name: "Airport Transfers", item: "https://cabschennai.in/airport-transfers" },
           { "@type": "ListItem", position: 3, name: "MAA to Pondicherry", item: pageUrl },
         ] },
-      { "@type": ["Service", "TaxiService"], "@id": `${pageUrl}#service`, serviceType: "Airport Drop Taxi Service",
+      { "@type": ["Product", "Service"], "@id": `${pageUrl}#service`, category: "Airport Drop Taxi Service",
         name: "Chennai Airport (MAA) to Pondicherry Drop Taxi",
         description: pageDescription, image: SITE_IMAGE, brand: buildBrand(),
         provider: { "@id": "https://cabschennai.in/#localbusiness" },

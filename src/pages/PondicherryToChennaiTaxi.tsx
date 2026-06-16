@@ -57,7 +57,7 @@ const PondicherryToChennaiTaxi = () => {
           { "@type": "ListItem", position: 2, name: "Routes", item: "https://cabschennai.in/routes" },
           { "@type": "ListItem", position: 3, name: "Pondicherry to Chennai", item: pageUrl },
         ] },
-      { "@type": ["Service", "TaxiService"], "@id": `${pageUrl}#service`, serviceType: "Drop Taxi Service",
+      { "@type": ["Product", "Service"], "@id": `${pageUrl}#service`, category: "Drop Taxi Service",
         name: "Pondicherry to Chennai One Way Drop Taxi",
         description: pageDescription, image: SITE_IMAGE, brand: buildBrand(),
         provider: { "@id": "https://cabschennai.in/#localbusiness" },

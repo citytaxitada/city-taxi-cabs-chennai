@@ -59,7 +59,7 @@ const ChennaiToPondicherryOneWay = () => {
         ],
       },
       {
-        "@type": ["Service", "TaxiService"],
+        "@type": ["Product", "Service"],
         "@id": `${pageUrl}#service`,
         serviceType: "Drop Taxi Service",
         name: "Chennai to Pondicherry One Way Drop Taxi",

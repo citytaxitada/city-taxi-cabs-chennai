@@ -54,7 +54,7 @@ const ChennaiToPondicherryRoundTrip = () => {
           { "@type": "ListItem", position: 2, name: "Chennai to Pondicherry", item: "https://cabschennai.in/chennai-to-pondicherry-taxi" },
           { "@type": "ListItem", position: 3, name: "Round Trip Taxi", item: pageUrl },
         ] },
-      { "@type": ["Service", "TaxiService"], "@id": `${pageUrl}#service`, serviceType: "Round Trip Taxi Service", name: "Chennai to Pondicherry Round Trip Cab",
+      { "@type": ["Product", "Service"], "@id": `${pageUrl}#service`, category: "Round Trip Taxi Service", name: "Chennai to Pondicherry Round Trip Cab",
         description: pageDescription, image: SITE_IMAGE, brand: buildBrand(),
         provider: { "@id": "https://cabschennai.in/#localbusiness" },
         areaServed: [{ "@type": "City", name: "Chennai" }, { "@type": "City", name: "Pondicherry" }],
