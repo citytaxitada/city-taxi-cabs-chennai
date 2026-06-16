@@ -92,7 +92,7 @@ const ChennaiToPondicherryTourPackage = () => {
           { "@type": "ListItem", position: 2, name: "Chennai to Pondicherry", item: "https://cabschennai.in/chennai-to-pondicherry-taxi" },
           { "@type": "ListItem", position: 3, name: "Tour Package", item: pageUrl },
         ] },
-      { "@type": "TouristTrip", "@id": `${pageUrl}#trip`,
+      { "@type": ["Product", "TouristTrip"], "@id": `${pageUrl}#trip`,
         name: "Chennai to Pondicherry Tour Package with Cab",
         description: "Multi-day Pondicherry tour packages from Chennai covering French Quarter, Auroville, Promenade, Paradise Beach, Pichavaram and Chidambaram.",
         image: SITE_IMAGE,
