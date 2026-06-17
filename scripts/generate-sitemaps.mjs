@@ -260,7 +260,26 @@ const PRIORITY_PATHS = new Set([
   '/blog/best-time-to-visit-pondicherry-from-chennai',
   '/blog/chennai-airport-to-omr-cab-fare-guide',
   '/blog/chennai-to-sri-city-cab-guide-krea-university',
+  // June-2026 Phase 2 reverse-direction satellite-city routes
+  '/sricity-to-chennai-taxi',
+  '/gummidipoondi-to-chennai-taxi',
+  '/sullurupeta-to-chennai-taxi',
+  '/nellore-to-chennai-taxi',
+  '/tada-to-chennai-taxi',
+  '/chennai-to-tada-taxi',
 ]);
+
+// Reverse-direction routes (June-2026 Phase 2). Appended to allEntries so
+// they flow into the priority sitemap with weekly crawl and 0.85 priority.
+const REVERSE_ROUTES = [
+  'sricity-to-chennai-taxi',
+  'gummidipoondi-to-chennai-taxi',
+  'sullurupeta-to-chennai-taxi',
+  'nellore-to-chennai-taxi',
+  'tada-to-chennai-taxi',
+];
+const reverseLastmod = mtime('src/data/reverseRouteContent.ts');
+
 
 const allEntries = [
   ...pages.map((p) => ({ loc: `${SITE}${p.path}`, path: p.path, lastmod: pagesLastmod, changefreq: p.changefreq, priority: p.priority })),
@@ -270,7 +289,9 @@ const allEntries = [
     return { loc: `${SITE}${p}`, path: p, lastmod: routesLastmod, changefreq: 'weekly', priority: routePriority(id) };
   }),
   ...locationUrls.map((u) => ({ ...u, path: u.loc.replace(SITE, '') })),
+  ...REVERSE_ROUTES.map((s) => ({ loc: `${SITE}/${s}`, path: `/${s}`, lastmod: reverseLastmod, changefreq: 'weekly', priority: '0.85' })),
 ];
+
 
 const seen = new Set();
 const dedupe = (arr) => arr.filter((e) => (seen.has(e.path) ? false : (seen.add(e.path), true)));

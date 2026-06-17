@@ -1,0 +1,291 @@
+// Generic reverse-direction route page (origin city → Chennai).
+// Routed from App.tsx via /{slug} where slug looks up reverseRouteMap.
+// Mirrors RoutePageTemplate's SEO/schema rigor but with reversed "from / to" semantics.
+
+import { lazy, Suspense, useMemo } from "react";
+import { Helmet } from "react-helmet";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import Header from "@/components/Header";
+import SEOHead from "@/components/SEOHead";
+import PageStickyNav from "@/components/PageStickyNav";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { ArrowLeftRight, Phone, MapPin, Clock, IndianRupee, CheckCircle, Tag } from "lucide-react";
+import { reverseRouteMap, type ReverseRouteContent } from "@/data/reverseRouteContent";
+
+const Footer = lazy(() => import("@/components/Footer"));
+
+interface ReverseRoutePageProps {
+  slugOverride?: string;
+}
+
+const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
+  const params = useParams<{ slug: string }>();
+  const slug = slugOverride ?? params.slug ?? "";
+  const data: ReverseRouteContent | undefined = reverseRouteMap[slug];
+  const navigate = useNavigate();
+
+  if (!data) {
+    return (
+      <>
+        <SEOHead path="/routes" noIndex />
+        <Header />
+        <main className="min-h-[60vh] flex items-center justify-center px-4">
+          <Card className="max-w-lg w-full">
+            <CardContent className="text-center py-10 space-y-4">
+              <h1 className="text-xl font-semibold">Route not found</h1>
+              <Button asChild><Link to="/routes">Browse all routes</Link></Button>
+            </CardContent>
+          </Card>
+        </main>
+      </>
+    );
+  }
+
+  const pageUrl = `https://cabschennai.in/${data.slug}`;
+  const forwardUrl = `https://cabschennai.in/${data.forwardSlug}`;
+  const pageTitle = `${data.from} to Chennai Taxi ₹${data.sedanFare} | One Way Drop`.slice(0, 60);
+  const pageDescription =
+    `Book ${data.from} to Chennai cab from ₹${data.sedanFare}. ${data.distance}, ${data.duration}. 24/7 drop taxi, MAA airport drop, transparent fare, GST invoice.`.slice(0, 160);
+
+  const schema = useMemo(() => ({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: pageTitle,
+        description: pageDescription,
+        inLanguage: "en-IN",
+        breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+        speakable: { "@type": "SpeakableSpecification", cssSelector: [".speakable-intro", "h1"] },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://cabschennai.in/" },
+          { "@type": "ListItem", position: 2, name: "Routes", item: "https://cabschennai.in/routes" },
+          { "@type": "ListItem", position: 3, name: `${data.from} to Chennai`, item: pageUrl },
+        ],
+      },
+      {
+        "@type": ["TaxiService", "Service"],
+        "@id": `${pageUrl}#taxiservice`,
+        category: "Drop Taxi Service",
+        name: `${data.from} to Chennai One Way Drop Taxi`,
+        description: pageDescription,
+        provider: { "@id": "https://cabschennai.in/#localbusiness" },
+        areaServed: [
+          { "@type": "City", name: data.from },
+          { "@type": "City", name: "Chennai" },
+        ],
+        serviceType: ["One Way Drop", "Airport Transfer", "Corporate Transfer"],
+        offers: [
+          { "@type": "Offer", name: "Sedan drop", price: data.sedanFare.replace(/[^0-9]/g, ""), priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
+          { "@type": "Offer", name: "SUV drop", price: data.suvFare.replace(/[^0-9]/g, ""), priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
+          { "@type": "Offer", name: "Tempo Traveller", price: data.maxiCabFare.replace(/[^0-9]/g, ""), priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${pageUrl}#faq`,
+        mainEntity: data.faqs.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: { "@type": "Answer", text: f.answer },
+        })),
+      },
+    ],
+  }), [data, pageUrl, pageTitle, pageDescription]);
+
+  const scrollToBooking = () =>
+    navigate(`/?pickup=${encodeURIComponent(data.from)}&drop=Chennai#booking`);
+
+  return (
+    <>
+      <SEOHead path={`/${data.slug}`} originCity={data.from} destination="Chennai" />
+      <Helmet>
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDescription} />
+        <meta name="keywords" content={`${data.from} to Chennai taxi, ${data.from} to Chennai cab, ${data.from} airport taxi, Chennai drop from ${data.from}, ${data.from} to MAA airport, ${data.from} Chennai outstation`} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={pageDescription} />
+        <meta property="og:url" content={pageUrl} />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
+        <meta property="og:site_name" content="City Cabs Chennai" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={pageDescription} />
+        <script type="application/ld+json">{JSON.stringify(schema)}</script>
+      </Helmet>
+
+      <div className="min-h-screen flex flex-col">
+        <Header />
+        <PageStickyNav
+          breadcrumbs={[
+            { label: "Routes", href: "/routes" },
+            { label: `${data.from} to Chennai` },
+          ]}
+          shareUrl={pageUrl}
+          shareTitle={pageTitle}
+          shareDescription={pageDescription}
+        />
+
+        <main className="flex-1">
+          {/* Hero */}
+          <section className="bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-12 md:py-16">
+            <div className="container mx-auto px-4">
+              <div className="max-w-4xl mx-auto text-center">
+                <Badge variant="secondary" className="mb-4">
+                  <ArrowLeftRight className="w-4 h-4 mr-1" />
+                  Reverse Drop Taxi
+                </Badge>
+                <Badge className="mb-4 ml-2 bg-primary text-primary-foreground">
+                  <Tag className="w-3.5 h-3.5 mr-1" />
+                  Flat One-Way Fare
+                </Badge>
+                <h1 className="text-3xl md:text-5xl font-bold mb-4">
+                  {data.from} to Chennai Taxi
+                </h1>
+                <p className="speakable-intro text-lg md:text-xl text-muted-foreground mb-4">
+                  One Way Drop Taxi from {data.from} to Chennai &amp; MAA Airport | {data.distance} | {data.duration}
+                </p>
+                <div className="flex flex-wrap justify-center gap-3 text-sm mb-6">
+                  <Badge variant="outline"><IndianRupee className="w-3 h-3 mr-1" />Sedan from ₹{data.sedanFare}</Badge>
+                  <Badge variant="outline"><IndianRupee className="w-3 h-3 mr-1" />SUV from ₹{data.suvFare}</Badge>
+                  <Badge variant="outline"><MapPin className="w-3 h-3 mr-1" />{data.distance}</Badge>
+                  <Badge variant="outline"><Clock className="w-3 h-3 mr-1" />{data.duration}</Badge>
+                </div>
+                <div className="flex flex-wrap justify-center gap-3">
+                  <Button size="lg" onClick={scrollToBooking}>Book {data.from} to Chennai</Button>
+                  <Button size="lg" variant="outline" asChild>
+                    <a href="tel:+918428297982"><Phone className="w-4 h-4 mr-2" />Call 8428297982</a>
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Overview */}
+          <section className="py-10">
+            <div className="container mx-auto px-4 max-w-4xl space-y-6">
+              <Card>
+                <CardContent className="pt-6 space-y-4">
+                  <h2 className="text-2xl font-semibold">About this route</h2>
+                  <p className="text-muted-foreground leading-relaxed">{data.routeDescription}</p>
+                  <p className="text-sm text-muted-foreground">
+                    <strong>Best time to travel:</strong> {data.bestTimeToTravel}
+                  </p>
+                </CardContent>
+              </Card>
+
+              {/* Fare table */}
+              <Card>
+                <CardContent className="pt-6">
+                  <h2 className="text-2xl font-semibold mb-4">{data.from} to Chennai Fare</h2>
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Vehicle</TableHead>
+                        <TableHead>Capacity</TableHead>
+                        <TableHead className="text-right">One-Way Fare</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      <TableRow><TableCell>Sedan (Dzire / Etios / Ciaz)</TableCell><TableCell>4 + 1</TableCell><TableCell className="text-right">₹{data.sedanFare}</TableCell></TableRow>
+                      <TableRow><TableCell>SUV (Innova / Crysta / Ertiga)</TableCell><TableCell>6 + 1</TableCell><TableCell className="text-right">₹{data.suvFare}</TableCell></TableRow>
+                      <TableRow><TableCell>Tempo Traveller</TableCell><TableCell>12 + 1</TableCell><TableCell className="text-right">₹{data.maxiCabFare}</TableCell></TableRow>
+                    </TableBody>
+                  </Table>
+                  <p className="text-xs text-muted-foreground mt-3">All-inclusive of toll, GST and driver bata. Toll range: {data.tollCharges}.</p>
+                </CardContent>
+              </Card>
+
+              {/* Pickup zones */}
+              <Card>
+                <CardContent className="pt-6">
+                  <h2 className="text-2xl font-semibold mb-4">Pickup zones in {data.from}</h2>
+                  <ul className="grid sm:grid-cols-2 gap-2">
+                    {data.pickupZones.map((z) => (
+                      <li key={z} className="flex items-start gap-2 text-sm">
+                        <MapPin className="w-4 h-4 mt-0.5 text-primary shrink-0" />
+                        <span>{z}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+
+              {/* Highlights */}
+              <Card>
+                <CardContent className="pt-6">
+                  <h2 className="text-2xl font-semibold mb-4">Why book with City Cabs Chennai</h2>
+                  <ul className="space-y-2">
+                    {data.highlights.map((h) => (
+                      <li key={h} className="flex items-start gap-2 text-sm">
+                        <CheckCircle className="w-4 h-4 mt-0.5 text-primary shrink-0" />
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+
+              {/* Popular stops */}
+              {data.popularStops?.length ? (
+                <Card>
+                  <CardContent className="pt-6">
+                    <h2 className="text-2xl font-semibold mb-4">Popular stops en route</h2>
+                    <div className="flex flex-wrap gap-2">
+                      {data.popularStops.map((s) => (
+                        <Badge key={s} variant="outline">{s}</Badge>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              ) : null}
+
+              {/* FAQs */}
+              <Card>
+                <CardContent className="pt-6">
+                  <h2 className="text-2xl font-semibold mb-4">Frequently asked questions</h2>
+                  <Accordion type="single" collapsible className="w-full">
+                    {data.faqs.map((f, i) => (
+                      <AccordionItem key={i} value={`item-${i}`}>
+                        <AccordionTrigger className="text-left">{f.question}</AccordionTrigger>
+                        <AccordionContent>{f.answer}</AccordionContent>
+                      </AccordionItem>
+                    ))}
+                  </Accordion>
+                </CardContent>
+              </Card>
+
+              {/* Reverse cross-link */}
+              <Card>
+                <CardContent className="pt-6 text-center">
+                  <p className="text-sm text-muted-foreground mb-3">Travelling the other way?</p>
+                  <Button asChild variant="outline">
+                    <Link to={`/${data.forwardSlug}`}>
+                      <ArrowLeftRight className="w-4 h-4 mr-2" />
+                      Chennai to {data.from} Taxi
+                    </Link>
+                  </Button>
+                </CardContent>
+              </Card>
+            </div>
+          </section>
+        </main>
+
+        <Suspense fallback={null}><Footer /></Suspense>
+      </div>
+    </>
+  );
+};
+
+export default ReverseRoutePage;
