@@ -58,6 +58,7 @@ const ChennaiAirportToPondicherryTaxi = lazy(() => import("./pages/ChennaiAirpor
 const ChennaiToTirupatiCab = lazy(() => import("./pages/ChennaiToTirupatiCab"));
 const ChennaiToBangaloreTaxi = lazy(() => import("./pages/ChennaiToBangaloreTaxi"));
 const DynamicRoutePage = lazy(() => import("./pages/routes/DynamicRoutePage"));
+const ReverseRoutePage = lazy(() => import("./pages/routes/ReverseRoutePage"));
 const OutstationTaxiChennai = lazy(() => import("./pages/OutstationTaxiChennai"));
 const OneWayCabChennai = lazy(() => import("./pages/OneWayCabChennai"));
 const RoundTripTaxiChennai = lazy(() => import("./pages/RoundTripTaxiChennai"));
@@ -222,6 +223,14 @@ const App = () => (
           <Route path="/corporate-cab-chennai" element={<Suspense fallback={<PageLoader />}><CorporateCabChennai /></Suspense>} />
           <Route path="/night-taxi-chennai" element={<Suspense fallback={<PageLoader />}><NightTaxiChennai /></Suspense>} />
           <Route path="/wedding-car-hire-chennai" element={<Suspense fallback={<PageLoader />}><WeddingCarHireChennai /></Suspense>} />
+
+          {/* Reverse-direction routes (origin city → Chennai). Phase 2 of June-2026
+              SEO recovery plan — restores symmetric SEO for satellite-city pickups. */}
+          <Route path="/sricity-to-chennai-taxi" element={<Suspense fallback={<PageLoader />}><ReverseRoutePage slugOverride="sricity-to-chennai-taxi" /></Suspense>} />
+          <Route path="/gummidipoondi-to-chennai-taxi" element={<Suspense fallback={<PageLoader />}><ReverseRoutePage slugOverride="gummidipoondi-to-chennai-taxi" /></Suspense>} />
+          <Route path="/sullurupeta-to-chennai-taxi" element={<Suspense fallback={<PageLoader />}><ReverseRoutePage slugOverride="sullurupeta-to-chennai-taxi" /></Suspense>} />
+          <Route path="/nellore-to-chennai-taxi" element={<Suspense fallback={<PageLoader />}><ReverseRoutePage slugOverride="nellore-to-chennai-taxi" /></Suspense>} />
+          <Route path="/tada-to-chennai-taxi" element={<Suspense fallback={<PageLoader />}><ReverseRoutePage slugOverride="tada-to-chennai-taxi" /></Suspense>} />
           
           {/* IndexNow key verification */}
           <Route path="/dd6a039fe78d4a1e9ac833c53719014a.txt" element={<Suspense fallback={null}><IndexNowKey /></Suspense>} />

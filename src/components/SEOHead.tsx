@@ -96,8 +96,15 @@ const SEOHead = ({ path, dateModified, noIndex = false, originCity, destination 
         />
       ))}
       
-      {/* Open Graph locale */}
+      {/* Open Graph locale — primary + alternates for international audiences */}
       <meta property="og:locale" content="en_IN" />
+      {HREFLANG_LOCALES
+        .filter((l) => l.hrefLang !== "x-default" && l.ogLocale !== "en_IN")
+        .map((l) => (
+          <meta key={l.ogLocale} property="og:locale:alternate" content={l.ogLocale} />
+        ))}
+
+
 
       {/* Per-route booking-intent schema. Unique per URL when destination is set. */}
       <script type="application/ld+json">{JSON.stringify(reserveAction)}</script>

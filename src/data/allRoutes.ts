@@ -486,6 +486,20 @@ export const allRoutes: RouteInfo[] = [
     maxiCabFare: { min: 7500, max: 8500 },
     hasDetailedInfo: false
   },
+  // June-2026 Phase 2 — Tada forward route (matches new reverse /tada-to-chennai-taxi)
+  {
+    id: 'chennai-tada',
+    from: 'Chennai',
+    to: 'Tada',
+    distance: 85,
+    distanceDisplay: '85 km',
+    duration: '2 hours',
+    destinationType: 'industrial',
+    sedanFare: { min: 3000, max: 3500 },
+    suvFare: { min: 5200, max: 6000 },
+    maxiCabFare: { min: 11500, max: 13500 },
+    hasDetailedInfo: true
+  },
   // Phase 2 expansion — 15 additional destinations to hit 50-route target
   { id: 'chennai-tindivanam', from: 'Chennai', to: 'Tindivanam', distance: 130, distanceDisplay: '130 km', duration: '2.5 hours', destinationType: 'city', sedanFare: { min: 2400, max: 2800 }, suvFare: { min: 3500, max: 4200 }, maxiCabFare: { min: 8500, max: 10000 }, hasDetailedInfo: false },
   { id: 'chennai-villupuram', from: 'Chennai', to: 'Villupuram', distance: 160, distanceDisplay: '160 km', duration: '3 hours', destinationType: 'city', sedanFare: { min: 2900, max: 3400 }, suvFare: { min: 4200, max: 4900 }, maxiCabFare: { min: 10000, max: 11500 }, hasDetailedInfo: false },
