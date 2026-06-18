@@ -41,6 +41,9 @@ const Footer = () => {
     name: "Outstation Taxi",
     path: "/outstation-taxi-chennai"
   }, {
+    name: "Drop Taxi",
+    path: "/drop-taxi-chennai"
+  }, {
     name: "One Way Cab",
     path: "/one-way-cab-chennai"
   }, {
@@ -49,6 +52,9 @@ const Footer = () => {
   }, {
     name: "Airport Transfers",
     path: "/airport-transfers"
+  }, {
+    name: "Airport Drop Taxi",
+    path: "/chennai-airport-drop-taxi"
   }, {
     name: "Luxury Car Rental",
     path: "/luxury-car-rental-chennai"
