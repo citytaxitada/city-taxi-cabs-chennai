@@ -69,6 +69,8 @@ const TempoTravellerChennai = lazy(() => import("./pages/TempoTravellerChennai")
 const CorporateCabChennai = lazy(() => import("./pages/CorporateCabChennai"));
 const NightTaxiChennai = lazy(() => import("./pages/NightTaxiChennai"));
 const WeddingCarHireChennai = lazy(() => import("./pages/WeddingCarHireChennai"));
+const DropTaxiChennai = lazy(() => import("./pages/DropTaxiChennai"));
+const ChennaiAirportDropTaxi = lazy(() => import("./pages/ChennaiAirportDropTaxi"));
 
 const NotFound = lazy(() => import("./pages/NotFound"));
 
@@ -223,6 +225,8 @@ const App = () => (
           <Route path="/corporate-cab-chennai" element={<Suspense fallback={<PageLoader />}><CorporateCabChennai /></Suspense>} />
           <Route path="/night-taxi-chennai" element={<Suspense fallback={<PageLoader />}><NightTaxiChennai /></Suspense>} />
           <Route path="/wedding-car-hire-chennai" element={<Suspense fallback={<PageLoader />}><WeddingCarHireChennai /></Suspense>} />
+          <Route path="/drop-taxi-chennai" element={<Suspense fallback={<PageLoader />}><DropTaxiChennai /></Suspense>} />
+          <Route path="/chennai-airport-drop-taxi" element={<Suspense fallback={<PageLoader />}><ChennaiAirportDropTaxi /></Suspense>} />
 
           {/* Reverse-direction routes (origin city → Chennai). Phase 2 of June-2026
               SEO recovery plan — restores symmetric SEO for satellite-city pickups. */}

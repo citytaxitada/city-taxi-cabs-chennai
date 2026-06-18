@@ -90,6 +90,9 @@ const pages = [
   { path: '/corporate-cab-chennai', priority: '0.8', changefreq: 'weekly' },
   { path: '/night-taxi-chennai', priority: '0.8', changefreq: 'weekly' },
   { path: '/wedding-car-hire-chennai', priority: '0.8', changefreq: 'weekly' },
+  // Phase 1 (June 2026) — top-keyword landing pages
+  { path: '/drop-taxi-chennai', priority: '0.9', changefreq: 'weekly' },
+  { path: '/chennai-airport-drop-taxi', priority: '0.9', changefreq: 'weekly' },
   // Pondicherry topical-hub cluster (5 spoke pages around /chennai-to-pondicherry-taxi)
   { path: '/chennai-to-pondicherry-one-way-taxi', priority: '0.9', changefreq: 'weekly' },
   { path: '/chennai-to-pondicherry-round-trip-taxi', priority: '0.9', changefreq: 'weekly' },
