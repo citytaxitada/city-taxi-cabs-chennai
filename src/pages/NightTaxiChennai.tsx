@@ -30,13 +30,13 @@ const NightTaxiChennai = () => {
   const schema = useMemo(() => ({
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "WebPage", "@id": `${pageUrl}#webpage`, url: pageUrl, name: pageTitle, description: pageDescription, dateModified: currentDate, isPartOf: { "@id": "https://cabschennai.in/#website" }, breadcrumb: { "@id": `${pageUrl}#breadcrumb` } },
+      { "@type": "WebPage", "@id": `${pageUrl}#webpage`, url: pageUrl, name: pageTitle, description: pageDescription, dateModified: currentDate, isPartOf: { "@id": "https://cabschennai.in/#website" }, breadcrumb: { "@id": `${pageUrl}#breadcrumb` }, speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", ".speakable-intro"] } },
       { "@type": "BreadcrumbList", "@id": `${pageUrl}#breadcrumb`, itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: "https://cabschennai.in/" },
         { "@type": "ListItem", position: 2, name: "Services", item: "https://cabschennai.in/services" },
         { "@type": "ListItem", position: 3, name: "Night Taxi", item: pageUrl }
       ]},
-      { "@type": "TaxiService", name: "Night Taxi Service Chennai - City Cabs", provider: { "@id": "https://cabschennai.in/#organization" }, serviceType: "Night Taxi Service", hoursAvailable: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], opens: "00:00", closes: "23:59" }, areaServed: { "@type": "City", name: "Chennai" } },
+      { "@type": "TaxiService", name: "Night Taxi Service Chennai - City Cabs", provider: { "@id": "https://cabschennai.in/#organization" }, serviceType: "Night Taxi Service", offers: { "@type": "Offer", priceCurrency: "INR", price: "399", availability: "https://schema.org/InStock", description: "24/7 night cab from ₹399 base fare with 10-15% night surcharge" }, hoursAvailable: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], opens: "00:00", closes: "23:59" }, areaServed: { "@type": "City", name: "Chennai" } },
       { "@type": "FAQPage", mainEntity: faqs.map(f => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) },
       { "@type": "LocalBusiness", name: "City Cabs Chennai", telephone: "+918428297982", priceRange: "₹₹", aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", bestRating: "5", worstRating: "1", ratingCount: "2450", reviewCount: "1850" }, review: [
         { "@type": "Review", author: { "@type": "Person", name: "Karthik Srinivasan" }, datePublished: "2025-10-05", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "Booked a cab at 3 AM for an early morning flight. Driver arrived 10 minutes early, GPS tracking gave my family peace of mind. Best night taxi service in Chennai." },
