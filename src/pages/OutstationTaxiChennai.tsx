@@ -85,20 +85,31 @@ const OutstationTaxiChennai = () => {
         ]
       },
       {
-        "@type": "Service",
+        "@type": ["TaxiService", "Service"],
         "@id": `${pageUrl}#service`,
         "name": "Outstation Taxi Service Chennai",
         "serviceType": "Outstation Cab Service",
         "provider": { "@id": `${pageUrl}#localbusiness` },
-        "areaServed": { "@type": "State", "name": "Tamil Nadu" },
+        "areaServed": [{ "@type": "State", "name": "Tamil Nadu" }, { "@type": "State", "name": "Karnataka" }, { "@type": "State", "name": "Andhra Pradesh" }, { "@type": "State", "name": "Kerala" }],
         "description": "Premium outstation taxi service from Chennai to all major cities. One-way drops, round trips, drop taxi, corporate travel.",
         "offers": {
           "@type": "AggregateOffer",
           "lowPrice": "14",
           "highPrice": "25",
           "priceCurrency": "INR",
-          "unitText": "per kilometer"
+          "offerCount": "6",
+          "availability": "https://schema.org/InStock"
         }
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        "url": pageUrl,
+        "name": pageTitle,
+        "description": pageDescription,
+        "isPartOf": { "@id": "https://cabschennai.in/#website" },
+        "breadcrumb": { "@id": `${pageUrl}#breadcrumb` },
+        "speakable": { "@type": "SpeakableSpecification", "cssSelector": ["h1", ".speakable-intro"] }
       },
       {
         "@type": "BreadcrumbList",
@@ -207,7 +218,7 @@ const OutstationTaxiChennai = () => {
                 <h1 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-4">
                   Intercity Cab Network from Chennai
                 </h1>
-                <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-6">
+                <p className="speakable-intro text-base sm:text-lg md:text-xl text-muted-foreground mb-6">
                   Four states. Hundreds of destinations. One trusted partner for all your intercity journeys.
                 </p>
 
