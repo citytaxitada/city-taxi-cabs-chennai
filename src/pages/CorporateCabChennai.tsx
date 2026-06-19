@@ -29,13 +29,13 @@ const CorporateCabChennai = () => {
   const schema = useMemo(() => ({
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "WebPage", "@id": `${pageUrl}#webpage`, url: pageUrl, name: pageTitle, description: pageDescription, dateModified: currentDate, isPartOf: { "@id": "https://cabschennai.in/#website" }, breadcrumb: { "@id": `${pageUrl}#breadcrumb` } },
+      { "@type": "WebPage", "@id": `${pageUrl}#webpage`, url: pageUrl, name: pageTitle, description: pageDescription, dateModified: currentDate, isPartOf: { "@id": "https://cabschennai.in/#website" }, breadcrumb: { "@id": `${pageUrl}#breadcrumb` }, speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", ".speakable-intro"] } },
       { "@type": "BreadcrumbList", "@id": `${pageUrl}#breadcrumb`, itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: "https://cabschennai.in/" },
         { "@type": "ListItem", position: 2, name: "Services", item: "https://cabschennai.in/services" },
         { "@type": "ListItem", position: 3, name: "Corporate Cab", item: pageUrl }
       ]},
-      { "@type": "Service", name: "Corporate Cab Service Chennai", provider: { "@id": "https://cabschennai.in/#organization" }, serviceType: "Corporate Transportation", areaServed: { "@type": "City", name: "Chennai" }, description: "Dedicated corporate cab service for employee transport, client meetings, and business travel in Chennai." },
+      { "@type": ["TaxiService", "Service"], name: "Corporate Cab Service Chennai", provider: { "@id": "https://cabschennai.in/#organization" }, serviceType: "Corporate Transportation", areaServed: [{ "@type": "City", name: "Chennai" }, { "@type": "State", name: "Tamil Nadu" }], description: "Dedicated corporate cab service for employee transport, client meetings, and business travel in Chennai.", offers: { "@type": "AggregateOffer", lowPrice: "1200", highPrice: "18000", priceCurrency: "INR", offerCount: "4", availability: "https://schema.org/InStock" } },
       { "@type": "FAQPage", mainEntity: faqs.map(f => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) },
       { "@type": "LocalBusiness", name: "City Cabs Chennai", telephone: "+918428297982", priceRange: "₹₹", aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", bestRating: "5", worstRating: "1", ratingCount: "2450", reviewCount: "1850" }, review: [
         { "@type": "Review", author: { "@type": "Person", name: "Suresh Raman" }, datePublished: "2025-11-10", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "Our IT company uses City Cabs for daily employee transport from OMR. Dedicated driver, same car every day, GST invoices on time. Excellent corporate cab service in Chennai." },
@@ -81,7 +81,7 @@ const CorporateCabChennai = () => {
             <div className="container mx-auto px-4 text-center max-w-4xl">
               <Badge variant="secondary" className="mb-4"><Building2 className="w-4 h-4 mr-1" />Enterprise Solutions</Badge>
               <h1 className="text-3xl md:text-5xl font-bold mb-4">Corporate Cab Service in Chennai</h1>
-              <p className="text-lg md:text-xl text-muted-foreground mb-6">Reliable employee transport, client transfers & business travel. Monthly packages with dedicated drivers, GST invoicing, and 24/7 availability.</p>
+              <p className="speakable-intro text-lg md:text-xl text-muted-foreground mb-6">Reliable employee transport, client transfers & business travel. Monthly packages with dedicated drivers, GST invoicing, and 24/7 availability.</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" asChild><Link to="/#booking"><Briefcase className="w-5 h-5 mr-2" />Get Corporate Quote</Link></Button>
                 <Button size="lg" variant="outline" asChild><a href="tel:+918428297982"><Phone className="w-5 h-5 mr-2" />Call: 84282 97982</a></Button>
