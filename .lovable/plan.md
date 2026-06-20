@@ -1,105 +1,159 @@
-## Goal
-Fix the Search Console issue where the requested 13 URLs are blocked by `noindex`, while leaving these 3 excluded URLs unchanged for index requirements:
+# SEO Growth Patch v1 — GSC Data-Driven
 
-- `https://cabschennai.in/delivery-policy`
-- `https://cabschennai.in/auth`
-- `https://cabschennai.in/data-deletion`
+No redesign. No URL breakage. No branding change. All work is metadata, content depth, internal-linking, schema, sitemap and 2 new tightly-scoped page clusters — driven by the attached GSC export.
 
-## Audit findings
+## Data signals used (from your GSC export)
 
-- Search Console sitemap connection is working and the submitted sitemap index is successful: `137` submitted, `0` errors, `0` warnings.
-- The live examples split into two causes:
-  1. **Tamil Nadu district URLs** are affected by the site’s crawl-budget noindex rules, especially the narrow `TN_INDEXABLE_DISTRICTS` allow-list and runtime `noIndex` logic in `TNLocationPage`.
-  2. **Legacy booking URLs** are intentionally forced to `noindex,follow` and canonicalized/redirected to `/cab-booking-chennai` by the prerender soft-redirect manifest.
-  3. `/shop` is not a real indexable route today and can fall into the SPA/404 behavior after JavaScript renders.
+High-impression / weak pages we will directly fix:
 
-## URLs to make indexable
+| URL | Impr | Pos | Click | Action |
+|---|---|---|---|---|
+| `/` | 11,338 | 12.7 | 75 | Title/desc + Hero H1 CTR rewrite |
+| `/tariff` | 8,998 | 6.9 | 130 | Top performer — protect + expand to fare cluster |
+| `/sri-city` | 2,066 | 7.8 | 8 | Title + Sri City authority hub |
+| `/airport-transfers` | 1,484 | 45.0 | 4 | Title + on-page rewrite (pos 45 = thin/cannibalized) |
+| `/chennai-to-pondicherry-taxi` | 1,231 | 35.6 | 1 | Route title/intro rewrite |
+| `/chennai/velachery` | 1,145 | 9.3 | 2 | Add "velachery to airport distance" block (305 impr query) |
+| `/chennai-to-bangalore-taxi` | 855 | 38 | 1 | Title + above-fold fare table |
+| `/chennai/porur` | 713 | 8.5 | 3 | Add "porur to airport distance" (209 impr) |
+| `/sullurupeta` | 353 | 7.6 | 0 | Title CTR fix only |
+| `/tamil-nadu/madurai`, `/vellore` | 361+456 | 44-55 | 0 | Lift via TN hub internal links |
+| `/one-way-cab-chennai` | 260 | 52 | 0 | On-page + internal links from homepage |
 
-### Tamil Nadu district URLs
-- `/tamil-nadu/ramanathapuram`
-- `/tamil-nadu/kallakurichi`
-- `/tamil-nadu/tirupathur`
-- `/tamil-nadu/virudhunagar`
-- `/tamil-nadu/villupuram`
-- `/tamil-nadu/tenkasi`
-- `/tamil-nadu/nagapattinam`
-- `/tamil-nadu/karur`
-- `/tamil-nadu/thoothukudi`
-- `/tamil-nadu/tiruchirappalli`
+High-impression zero-click queries we target: `outstation cabs chennai`, `one way drop taxi`, `velachery/porur to airport distance`, `chennai to sri city distance`, `sri city cab service`, `cab fare`.
 
-### Booking/service URLs
-- `/book-reliable-cabs-in-chennai`
-- `/reliable-cab-booking-service-in-chennai`
-- `/shop`
+## Scope (8 patches)
 
-## Safe implementation plan
+### 1. CTR rewrite — titles & meta descriptions (site-wide pattern)
 
-1. **Create a precise GSC index allow-list**
-   - Add a small constant for only the 13 requested paths/slugs.
-   - Use this allow-list only to override `noindex` for these specific URLs.
-   - This avoids broad changes to all Tamil Nadu pages or other legacy aliases.
+Apply the proven formula across all routes/locality/service templates without changing components:
 
-2. **Fix Tamil Nadu district pages**
-   - Update `TNLocationPage` so the 10 requested district-only URLs emit:
-     - no `noindex` from `SEOHead`
-     - a single `robots` meta of `index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1`
-     - self-referencing canonical URL
-   - Preserve existing `noindex` behavior for taluk/city/thin/unapproved pages not in this requested set.
+```
+{Origin} to {Dest} Taxi ₹{fare}/km | 24/7 One-Way Cab • WhatsApp Book
+```
 
-3. **Fix sitemap inclusion for the requested Tamil Nadu URLs**
-   - Add the 9 currently-missing districts to the sitemap district allow-list or equivalent generator source.
-   - Keep `/tamil-nadu/tiruchirappalli` already included and ensure it remains self-canonical.
-   - Ensure each requested district URL appears in exactly one child sitemap, not duplicated.
+Touch points (data files / SEOHead consumers only):
+- `src/data/routeContent.ts`, `src/data/reverseRouteContent.ts` — title/desc generator
+- `src/pages/TNLocationPage.tsx`, `src/pages/LocalityPage.tsx` — title formula
+- `src/pages/Index.tsx`, `Tariff.tsx`, `AirportTransfers.tsx`, `OneWayCabChennai.tsx`, `OutstationTaxiChennai.tsx`, `ChennaiToPondicherryTaxi.tsx`, `ChennaiToBangaloreTaxi.tsx`, `ChennaiToTirupatiCab.tsx`, `SriCity.tsx`, `Sullurupeta.tsx`
+- `scripts/vite-plugin-prerender.mjs` `STATIC_PAGE_META` mirrors
 
-4. **Make the two legacy booking URLs indexable without duplicate-canonical damage**
-   - Stop treating these two paths as soft-404/noindex redirects:
-     - `/book-reliable-cabs-in-chennai`
-     - `/reliable-cab-booking-service-in-chennai`
-   - Register them as real routes.
-   - Give each URL self-canonical metadata and unique title/description/H1/intro copy so Google does not collapse them as duplicates of `/cab-booking-chennai`.
-   - Keep the remaining old aliases (`/book`, `/booking`, etc.) untouched as noindex redirects.
+All titles ≤60ch, descriptions ≤160ch, ending with a clear CTA verb (Book, Call, WhatsApp).
 
-5. **Create an indexable `/shop` route**
-   - Add a lightweight cab-service booking page for `/shop` with:
-     - self canonical `https://cabschennai.in/shop`
-     - indexable robots meta
-     - unique SEO title/description
-     - clear internal links/CTAs to booking, tariff, airport transfers, and outstation taxi pages
-   - Avoid adding ecommerce/payment behavior; this will be an SEO-safe service selection page only.
+### 2. Fare cluster (new pages, /tariff is your #1 winner — expand the cluster)
 
-6. **Update prerender metadata and fallback HTML**
-   - Add static prerender metadata for the 13 requested URLs so Google’s first HTML fetch sees correct title, description, canonical, and no `noindex`.
-   - Remove only the two requested booking URLs from the prerender `SOFT_404_REDIRECTS` block.
-   - Keep `/auth`, `/data-deletion`, admin/report pages, and remaining soft aliases protected from indexing.
+New indexable routes, each ~1,400 words, with Fare Table, Vehicle Types, Distance, ETA, FAQPage schema, BreadcrumbList, ReserveAction:
 
-7. **Clean sitemap consistency**
-   - Update `scripts/generate-sitemaps.mjs` for the 13 requested URLs.
-   - Regenerate/update public sitemap files if needed so the checked-in sitemap matches the generator output.
-   - Remove any noindex-only URL from submitted sitemap only if it is intentionally non-indexable and currently causing GSC submitted/noindex noise, without changing the 13 requested URLs.
+- `/chennai-airport-taxi-fare`
+- `/sri-city-taxi-fare`
+- `/tada-taxi-fare`
+- `/sullurpeta-taxi-fare`
+- `/tirupati-taxi-fare`
+- `/pondicherry-taxi-fare`
+- `/nellore-taxi-fare`
 
-8. **Verification after implementation**
-   - Check code for all `noindex`/robots meta paths.
-   - Verify the 13 requested URLs resolve as real routes with:
-     - no `noindex`
-     - one self canonical
-     - sitemap inclusion
-     - no soft-redirect manifest entry
-   - Use live HTML checks after publish/deploy, then resubmit the sitemap index in Search Console.
+All link back to `/tariff` (parent hub) and to corresponding route page. Added to `sitemap-priority.xml`.
 
-## Files likely to change
+### 3. Sri City authority hub (biggest under-monetised opportunity)
 
-- `src/pages/TNLocationPage.tsx`
-- `src/data/tnIndexableDistricts.ts` or a small new SEO allow-list data file
-- `src/App.tsx`
-- `src/pages/BookReliableCab.tsx` or a new focused booking landing component
-- new `/shop` page component
-- `scripts/generate-sitemaps.mjs`
-- `scripts/vite-plugin-prerender.mjs`
-- generated `public/sitemap*.xml` files if required
+`/sri-city` has 2,066 impressions at pos 7.8 but only 8 clicks. Build a topical cluster all interlinked to `/sri-city`:
 
-## Safety boundaries
+- `/sri-city-corporate-cab` (already exists — audit + expand)
+- `/chennai-airport-to-sri-city`
+- `/sri-city-airport-transfer`
+- `/sri-city-employee-transport`
+- `/sri-city-vendor-transport`
+- `/sri-city-factory-visit-taxi`
+- `/sri-city-executive-cab`
 
-- No backend/database changes.
-- No changes to booking form behavior, pricing, admin auth, or customer flow.
-- No forced indexing for `/auth`, `/data-deletion`, or admin/report URLs.
-- No broad removal of `noindex`; only the 13 user-requested URLs are fixed.
+Each: distance, drive time, 7-tenant company mentions, fare table, FAQ schema, internal links to `/sri-city`, `/tada`, `/sullurupeta`, `/chennai-to-sricity-taxi`, `/sri-city-taxi-fare`.
+
+### 4. Locality distance micro-blocks (zero-click query rescue)
+
+Query data shows huge demand for "{locality} to airport distance" with our pages already at pos 7-10. Inject a small server-rendered block into `LocalityPage.tsx`:
+
+- "Distance from {Locality} to Chennai Airport (MAA)"
+- KM, drive time, peak time, fare estimate (sedan/SUV)
+- 3-line answer optimized for AI Overviews / Speakable
+- Adds `WebPage.speakable` + `Question` entries to existing FAQ schema
+
+Targets velachery / porur / pallikaranai / besant-nagar / adyar / anna-nagar / mogappair / medavakkam / chromepet / thiruvanmiyur / perungudi / ecr (all in GSC top pages).
+
+### 5. Internal linking + breadcrumb depth
+
+Extend `src/data/internalLinksMap.ts` and `src/components/Footer.tsx` to guarantee every page links to: Airport Transfers, Outstation, Corporate Cab, /tariff, /sri-city hub, related routes, homepage.
+
+- New `RelatedFareLinks` component dropped into route, locality and service templates
+- Route pages → fare-cluster page + reverse route + nearby districts
+- Locality pages → airport + nearest route + Tamil Nadu hub
+- TN hub pages → district pages (fixes /madurai pos 55, /vellore pos 43)
+
+No new layout — uses existing card pattern.
+
+### 6. Indexation cleanup (waste-budget audit)
+
+- Run `scripts/audit-sitemap-canonicals.mjs` + new `scripts/audit-indexation-priority.mjs` to classify every URL in `allRoutes.ts` and DB as **A Must / B Nice / C Low**.
+- C-tier (thin TN talukas without unique content, duplicate alias variants) → flagged `noindex` via the existing `tnIndexableDistricts.ts` pattern. None of the 13 user-requested URLs are touched.
+- A-tier added to `sitemap-priority.xml`; B-tier stays in `sitemap-long-tail.xml`; C-tier removed from sitemaps.
+- New admin card: `IndexationDashboardCard.tsx` showing Indexed/Discovered/Crawled/Last Crawl/Priority pulled from GSC URL Inspection (existing GSC connector) + Supabase cache table `indexation_status`.
+
+### 7. Schema hardening (no schema-error regressions)
+
+Per template, ensure exactly one of each where applicable:
+- LocalBusiness (sitewide, in index.html — unchanged)
+- TaxiService + AggregateOffer (service & route pages — extend existing)
+- FAQPage (only where ≥3 Q&A present)
+- BreadcrumbList (all non-home)
+- SpeakableSpecification (h1 + `.speakable-intro`)
+- ReserveAction / TaxiReservation (already in SEOHead — extend dropoff for fare pages)
+- AggregateRating (sitewide, already 4.8)
+
+Validated by `scripts/validate-prerender.mjs` (extend with schema lint).
+
+### 8. CTR opportunity report (deliverable, no UI redesign)
+
+New admin route `/admin/seo-opportunities` (uses existing AdminSidebar):
+- Pulls last 90 days from GSC connector
+- Lists URLs at pos 8-20 with current title/desc and AI-suggested rewrite
+- Lists URLs with 100+ impressions & 0 clicks
+- Export CSV
+- "Apply suggestion" writes to `route_seo_overrides` table; SEOHead reads override → no redeploy needed
+
+## Technical notes
+
+- All new pages use existing `RoutePageTemplate` / `RoutePageTemplate`-like structure — no new design system.
+- New tables (Supabase, with GRANTs + RLS):
+  - `route_seo_overrides(path pk, title, description, updated_at)` — admin-only write, public read
+  - `indexation_status(path pk, state, last_crawl, priority, source, updated_at)` — admin-only
+- Sitemap generator `scripts/generate-sitemaps.mjs` extended to include the 7 fare pages + 7 Sri City pages + distance anchors.
+- Prerender plugin `STATIC_PAGE_META` extended for the 14 new URLs so first Googlebot fetch has correct title/desc/robots.
+- No edits to `src/integrations/supabase/client.ts`, `.env`, or `supabase/config.toml`.
+
+## Out of scope (explicit)
+
+- No redesign, no Tailwind/theme changes, no header/footer restructure
+- No URL changes or redirects on existing pages
+- No removal of any currently-indexed URL
+- No new third-party scripts (PageSpeed budget preserved)
+
+## Roadmap mapping
+
+| Window | Patch landing | Expected clicks/day |
+|---|---|---|
+| Wk 1 | Patches 1, 5, 7 | 15-25 |
+| Wk 2-3 | Patches 2, 4 | 25-50 |
+| Wk 4-6 | Patch 3 (Sri City hub) | 50-75 |
+| Wk 7-12 | Patch 6, 8 + iteration on GSC report | 100 |
+
+## Deliverables produced on completion
+
+1. Implementation report (`audits/2026-06-seo-patch-v1.md`)
+2. Page creation report (14 new pages, schema validated)
+3. Indexing report (A/B/C classification CSV)
+4. CTR improvement report (before/after title-desc diff)
+5. Internal linking report (link graph CSV)
+6. Sitemap optimization report (priority vs long-tail diff)
+7. Content enhancement report (locality distance blocks)
+8. 90-day GSC growth plan checklist
+
+Approve to switch to build mode and execute Patch 1 + 5 + 7 first (highest ROI, no new pages, ships in one batch).
