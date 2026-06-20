@@ -1,13 +1,57 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-hub-signature-256",
 };
 
+// Convert hex string to Uint8Array for crypto operations
+function hexToBytes(hex: string): Uint8Array {
+  const clean = hex.replace(/^0x/, "");
+  const bytes = new Uint8Array(clean.length / 2);
+  for (let i = 0; i < bytes.length; i++) {
+    bytes[i] = parseInt(clean.substr(i * 2, 2), 16);
+  }
+  return bytes;
+}
+
+function bytesToHex(bytes: ArrayBuffer): string {
+  return Array.from(new Uint8Array(bytes))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+// Constant-time comparison of two byte arrays
+function timingSafeEqual(a: Uint8Array, b: Uint8Array): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+  return diff === 0;
+}
+
+async function verifyMetaSignature(rawBody: string, headerSig: string | null, secret: string): Promise<boolean> {
+  if (!headerSig || !headerSig.startsWith("sha256=")) return false;
+  const provided = headerSig.slice("sha256=".length).trim();
+  if (!/^[0-9a-f]+$/i.test(provided)) return false;
+
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  const sigBuf = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(rawBody));
+  const expected = bytesToHex(sigBuf);
+
+  try {
+    return timingSafeEqual(hexToBytes(provided), hexToBytes(expected));
+  } catch {
+    return false;
+  }
+}
+
 serve(async (req) => {
-  // Handle CORS preflight
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
@@ -19,113 +63,91 @@ serve(async (req) => {
     const mode = url.searchParams.get("hub.mode");
     const token = url.searchParams.get("hub.verify_token");
     const challenge = url.searchParams.get("hub.challenge");
-
     const verifyToken = Deno.env.get("WHATSAPP_VERIFY_TOKEN");
 
-    console.log("Webhook verification request:", { mode, token: token?.substring(0, 10) + "..." });
-
     if (mode === "subscribe" && token === verifyToken) {
-      console.log("Webhook verified successfully");
       return new Response(challenge, {
         status: 200,
         headers: { "Content-Type": "text/plain" },
       });
-    } else {
-      console.error("Webhook verification failed");
-      return new Response("Forbidden", { status: 403 });
     }
+    console.error("Webhook verification failed");
+    return new Response("Forbidden", { status: 403 });
   }
 
-  // Handle incoming messages (POST request from Meta)
-  if (req.method === "POST") {
-    try {
-      const body = await req.json();
-      console.log("Incoming webhook:", JSON.stringify(body, null, 2));
+  if (req.method !== "POST") {
+    return new Response("Method not allowed", { status: 405 });
+  }
 
-      // Extract message data
-      const entry = body.entry?.[0];
-      const changes = entry?.changes?.[0];
-      const value = changes?.value;
+  try {
+    // SECURITY: Verify Meta's X-Hub-Signature-256 against raw body before doing anything else.
+    const appSecret = Deno.env.get("WHATSAPP_APP_SECRET");
+    if (!appSecret) {
+      console.error("WHATSAPP_APP_SECRET is not configured; rejecting webhook delivery");
+      return new Response("Forbidden", { status: 403 });
+    }
 
-      // Handle message status updates
-      if (value?.statuses) {
-        const status = value.statuses[0];
-        console.log("Message status update:", {
-          id: status.id,
-          status: status.status,
-          timestamp: status.timestamp,
-          recipient: status.recipient_id,
-        });
+    const rawBody = await req.text();
+    const headerSig = req.headers.get("x-hub-signature-256");
+    const ok = await verifyMetaSignature(rawBody, headerSig, appSecret);
+    if (!ok) {
+      console.error("WhatsApp webhook signature verification failed");
+      return new Response("Forbidden", { status: 403 });
+    }
 
-        // Could update database with delivery status here
-        return new Response(JSON.stringify({ success: true }), {
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
-      }
+    const body = JSON.parse(rawBody);
 
-      // Handle incoming messages
-      if (value?.messages) {
-        const message = value.messages[0];
-        const contact = value.contacts?.[0];
-        const phoneNumberId = value.metadata?.phone_number_id;
+    const entry = body.entry?.[0];
+    const changes = entry?.changes?.[0];
+    const value = changes?.value;
 
-        console.log("Incoming message:", {
-          from: message.from,
-          type: message.type,
-          text: message.text?.body,
-          name: contact?.profile?.name,
-        });
+    if (value?.statuses) {
+      return new Response(JSON.stringify({ success: true }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
 
-        // Get WhatsApp credentials
-        const accessToken = Deno.env.get("WHATSAPP_ACCESS_TOKEN");
-        const myPhoneNumberId = Deno.env.get("WHATSAPP_PHONE_NUMBER_ID");
+    if (value?.messages) {
+      const message = value.messages[0];
+      const accessToken = Deno.env.get("WHATSAPP_ACCESS_TOKEN");
+      const myPhoneNumberId = Deno.env.get("WHATSAPP_PHONE_NUMBER_ID");
+      const replyText = getAutoReply(message.text?.body || "");
 
-        // Auto-reply to customer
-        const replyText = getAutoReply(message.text?.body || "");
-
-        // Send reply using WhatsApp Cloud API
-        const sendResponse = await fetch(
-          `https://graph.facebook.com/v18.0/${myPhoneNumberId}/messages`,
-          {
-            method: "POST",
-            headers: {
-              "Authorization": `Bearer ${accessToken}`,
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              messaging_product: "whatsapp",
-              recipient_type: "individual",
-              to: message.from,
-              type: "text",
-              text: { body: replyText },
-            }),
-          }
-        );
-
-        const sendResult = await sendResponse.json();
-        console.log("Auto-reply sent:", sendResult);
-
-        return new Response(JSON.stringify({ success: true }), {
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
-      }
+      await fetch(
+        `https://graph.facebook.com/v18.0/${myPhoneNumberId}/messages`,
+        {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${accessToken}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            messaging_product: "whatsapp",
+            recipient_type: "individual",
+            to: message.from,
+            type: "text",
+            text: { body: replyText },
+          }),
+        },
+      );
 
       return new Response(JSON.stringify({ success: true }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
-    } catch (error: any) {
-      console.error("Webhook error:", error);
-      return new Response(JSON.stringify({ error: error.message }), {
-        status: 500,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
     }
-  }
 
-  return new Response("Method not allowed", { status: 405 });
+    return new Response(JSON.stringify({ success: true }), {
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  } catch (error: any) {
+    console.error("Webhook error:", error?.message ?? error);
+    return new Response(JSON.stringify({ error: "Internal server error" }), {
+      status: 500,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
 });
 
-// Auto-reply based on message content
 function getAutoReply(message: string): string {
   const lowerMessage = message.toLowerCase();
 
@@ -218,7 +240,6 @@ Reply with a number or type your query!
 📞 +91 8428297982`;
   }
 
-  // Default response
   return `🚖 *City Cabs Chennai*
 
 Thank you for your message! Our team will respond shortly.
