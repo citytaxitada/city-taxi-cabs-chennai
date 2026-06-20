@@ -362,11 +362,12 @@ export function prerenderPlugin() {
       // 200-OK SPA shells that Google classed as Soft 404. Add manifest
       // entries with canonical → /cab-booking-chennai so even the SPA
       // shell tells Googlebot the real URL.
+      // Kept as soft-404 redirects (still noindex). The two URLs
+      // /book-reliable-cabs-in-chennai and /reliable-cab-booking-service-in-chennai
+      // were REMOVED here in June-2026 — they're now real indexable pages.
       const SOFT_404_REDIRECTS = {
         '/book-reliable-cab-in-chennai': '/cab-booking-chennai',
-        '/book-reliable-cabs-in-chennai': '/cab-booking-chennai',
         '/reliable-cab-booking-service': '/cab-booking-chennai',
-        '/reliable-cab-booking-service-in-chennai': '/cab-booking-chennai',
         '/reliable-cab-booking-in-chennai': '/cab-booking-chennai',
         '/book': '/cab-booking-chennai',
         '/booking': '/cab-booking-chennai',
