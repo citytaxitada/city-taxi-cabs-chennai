@@ -71,6 +71,9 @@ const NightTaxiChennai = lazy(() => import("./pages/NightTaxiChennai"));
 const WeddingCarHireChennai = lazy(() => import("./pages/WeddingCarHireChennai"));
 const DropTaxiChennai = lazy(() => import("./pages/DropTaxiChennai"));
 const ChennaiAirportDropTaxi = lazy(() => import("./pages/ChennaiAirportDropTaxi"));
+const BookReliableCabsAlias = lazy(() => import("./pages/BookReliableCabsAlias"));
+const ReliableCabBookingServiceAlias = lazy(() => import("./pages/ReliableCabBookingServiceAlias"));
+const Shop = lazy(() => import("./pages/Shop"));
 
 const NotFound = lazy(() => import("./pages/NotFound"));
 
