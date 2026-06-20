@@ -155,6 +155,13 @@ const App = () => (
           <Route path="/faq" element={<Suspense fallback={<PageLoader />}><FAQPage /></Suspense>} />
           <Route path="/sri-city" element={<Suspense fallback={<PageLoader />}><SriCity /></Suspense>} />
           <Route path="/sri-city-corporate-cab" element={<Suspense fallback={<PageLoader />}><SriCityCorporateCab /></Suspense>} />
+          {/* Patch 3: Sri City authority hub — 6 spoke pages */}
+          <Route path="/chennai-airport-to-sri-city"   element={<Suspense fallback={<PageLoader />}><SriCityHubPage /></Suspense>} />
+          <Route path="/sri-city-airport-transfer"     element={<Suspense fallback={<PageLoader />}><SriCityHubPage /></Suspense>} />
+          <Route path="/sri-city-employee-transport"   element={<Suspense fallback={<PageLoader />}><SriCityHubPage /></Suspense>} />
+          <Route path="/sri-city-vendor-transport"     element={<Suspense fallback={<PageLoader />}><SriCityHubPage /></Suspense>} />
+          <Route path="/sri-city-factory-visit-taxi"   element={<Suspense fallback={<PageLoader />}><SriCityHubPage /></Suspense>} />
+          <Route path="/sri-city-executive-cab"        element={<Suspense fallback={<PageLoader />}><SriCityHubPage /></Suspense>} />
           <Route path="/sullurupeta" element={<Suspense fallback={<PageLoader />}><Sullurupeta /></Suspense>} />
           <Route path="/sullurpet" element={<Suspense fallback={<PageLoader />}><Sullurupeta /></Suspense>} />
           {/* Patch 2: Fare cluster — 7 indexable per-destination fare pages.
