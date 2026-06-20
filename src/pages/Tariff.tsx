@@ -490,9 +490,9 @@ const Tariff = () => {
   };
 
   const seo = {
-    title: "Chennai Cab Tariff 2026 | Outstation & Airport Taxi Rates | City Cabs",
+    title: "Chennai Cab Tariff 2026 | ₹14/km Sedan, ₹20/km SUV · Fixed",
     description:
-      "Chennai cab tariff: Sedan ₹14/km, SUV ₹20/km. Airport transfer from ₹600. Local package ₹1,800. Transparent pricing, no hidden charges.",
+      "Live Chennai cab fare: outstation sedan ₹14/km, SUV ₹20/km, airport ₹599, local 8hr ₹1,800. No surge, no hidden toll. Instant quote on WhatsApp 84282 97982.",
     keywords: "Chennai cab tariff 2026, outstation taxi rates, Chennai airport taxi price, cab fare Chennai, drop taxi rate Chennai, drop taxi service, one way cab booking fare, drop cab service from Chennai airport, pre-book taxi India",
   };
 

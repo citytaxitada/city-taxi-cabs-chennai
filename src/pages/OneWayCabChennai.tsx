@@ -28,8 +28,8 @@ const Footer = lazy(() => import("@/components/Footer"));
 const OneWayCabChennai = () => {
   const navigate = useNavigate();
   const pageUrl = "https://cabschennai.in/one-way-cab-chennai";
-  const pageTitle = "One Way Cab Chennai ₹14/km | No Return Fare · 4.8★";
-  const pageDescription = "Book one-way cab from Chennai - pay only for distance traveled. No return charges! Sedan ₹14/km, SUV ₹20/km. 24/7 service. Call +91 84282 97982.";
+  const pageTitle = "One Way Cab Chennai ₹14/km | Drop Taxi · No Return Fare";
+  const pageDescription = "One way drop taxi from Chennai ₹14/km sedan, ₹20/km SUV — no return charge. Pondicherry ₹3,000, Bangalore ₹4,900, Tirupati ₹3,500. WhatsApp 84282 97982 · 24/7.";
 
   // UNIQUE FAQs - completely different from other service pages
   const faqs = [

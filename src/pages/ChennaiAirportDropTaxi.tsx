@@ -15,9 +15,9 @@ const Footer = lazy(() => import("@/components/Footer"));
 const ChennaiAirportDropTaxi = () => {
   const currentDate = new Date().toISOString().split("T")[0];
   const pageUrl = "https://cabschennai.in/chennai-airport-drop-taxi";
-  const pageTitle = "Chennai Airport Drop Taxi ₹599 | MAA Drop Cab · 4.8★";
+  const pageTitle = "Chennai Airport Drop Taxi ₹599 | MAA Terminal 1/2/4 · 24/7";
   const pageDescription =
-    "Chennai Airport drop taxi from ₹599. Drop to MAA Terminal 1, 2, 4 from any Chennai locality. Flight-time alerts, meet & greet, fixed pricing. 24/7 booking.";
+    "Chennai Airport drop cab ₹599 from Anna Nagar/T.Nagar, ₹699 from Adyar/Velachery. MAA Terminal 1/2/4. Flight-time alerts, fixed fare. WhatsApp 24/7.";
 
   const faqs = [
     { question: "How much does a Chennai Airport drop taxi cost?", answer: "Airport drop fares depend on pickup zone: ₹599 from Anna Nagar/T.Nagar, ₹699 from Adyar/Velachery, ₹799 from OMR/Sholinganallur, ₹899 from Tambaram, ₹999 from outer Chennai. Fixed pricing — no surge, no surprises." },
