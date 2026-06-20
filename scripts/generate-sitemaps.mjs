@@ -120,6 +120,13 @@ const pages = [
   { path: '/hotel-comparison', priority: '0.4', changefreq: 'monthly' },
   { path: '/sri-city', priority: '0.6', changefreq: 'monthly' },
   { path: '/sri-city-corporate-cab', priority: '0.8', changefreq: 'monthly' },
+  // Patch 3: Sri City authority hub (6 indexable spoke pages)
+  { path: '/chennai-airport-to-sri-city',   priority: '0.85', changefreq: 'monthly' },
+  { path: '/sri-city-airport-transfer',     priority: '0.8',  changefreq: 'monthly' },
+  { path: '/sri-city-employee-transport',   priority: '0.8',  changefreq: 'monthly' },
+  { path: '/sri-city-vendor-transport',     priority: '0.75', changefreq: 'monthly' },
+  { path: '/sri-city-factory-visit-taxi',   priority: '0.75', changefreq: 'monthly' },
+  { path: '/sri-city-executive-cab',        priority: '0.75', changefreq: 'monthly' },
   { path: '/sullurupeta', priority: '0.7', changefreq: 'monthly' },
   // Patch 2: Chennai → destination fare cluster (7 pages)
   { path: '/fare-from-chennai-to-bangalore', priority: '0.85', changefreq: 'weekly' },
