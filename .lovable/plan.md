@@ -1,138 +1,105 @@
-# SEO Recovery & Expansion Plan
+## Goal
+Fix the Search Console issue where the requested 13 URLs are blocked by `noindex`, while leaving these 3 excluded URLs unchanged for index requirements:
 
-Audit confirms 5 distinct gaps. Each phase is additive (new files / metadata only) — no removal of existing routes, schema, sitemap entries, or copy. Existing canonicals, RLS, pricing engine, design tokens stay untouched.
+- `https://cabschennai.in/delivery-policy`
+- `https://cabschennai.in/auth`
+- `https://cabschennai.in/data-deletion`
 
----
+## Audit findings
 
-## Phase 1 — Top Industry Keyword Coverage
+- Search Console sitemap connection is working and the submitted sitemap index is successful: `137` submitted, `0` errors, `0` warnings.
+- The live examples split into two causes:
+  1. **Tamil Nadu district URLs** are affected by the site’s crawl-budget noindex rules, especially the narrow `TN_INDEXABLE_DISTRICTS` allow-list and runtime `noIndex` logic in `TNLocationPage`.
+  2. **Legacy booking URLs** are intentionally forced to `noindex,follow` and canonicalized/redirected to `/cab-booking-chennai` by the prerender soft-redirect manifest.
+  3. `/shop` is not a real indexable route today and can fall into the SPA/404 behavior after JavaScript renders.
 
-**Findings:** "drop taxi chennai", "chennai airport transfer", "night airport transfer", "safe & secure cab", "24/7 taxi chennai", "outstation drop taxi" exist only inside meta-keyword arrays or body copy — never in `<title>`, H1, or as dedicated landing pages.
+## URLs to make indexable
 
-**Actions:**
-1. Create 3 new high-intent landing pages (reuse `RoutePageTemplate`-style layout, ~750 words each, unique entity copy per memory rule):
-   - `/drop-taxi-chennai` → "Drop Taxi Chennai ₹14/km | One Way Outstation Drop · 4.8★"
-   - `/24-hour-taxi-chennai` → "24/7 Taxi Chennai | Safe Night Cab Service · 4.8★"
-   - `/chennai-airport-drop-taxi` → "Chennai Airport Drop Taxi ₹600 | MAA Pickup 24/7"
-2. Retune existing titles/H1s (no URL change, no copy deletion — only metadata):
-   - `OneWayCabChennai.tsx` title → keep ₹/★, prefix "Drop Taxi Chennai"
-   - `AirportTransfers.tsx` title → prefix "Chennai Airport Transfer"
-   - `NightTaxiChennai.tsx` add "Night Airport Transfer Chennai" to H2 + meta desc
-   - `Index.tsx` Hero subtitle add "Safe & Secure" trust phrase
-3. Register new routes in `App.tsx`, `allRoutes.ts` (as priority), `sitemap-priority.xml` via `generate-sitemaps.mjs`, `public/llms.txt`, `Footer.tsx` Services column, and `internalLinksMap.ts`.
+### Tamil Nadu district URLs
+- `/tamil-nadu/ramanathapuram`
+- `/tamil-nadu/kallakurichi`
+- `/tamil-nadu/tirupathur`
+- `/tamil-nadu/virudhunagar`
+- `/tamil-nadu/villupuram`
+- `/tamil-nadu/tenkasi`
+- `/tamil-nadu/nagapattinam`
+- `/tamil-nadu/karur`
+- `/tamil-nadu/thoothukudi`
+- `/tamil-nadu/tiruchirappalli`
 
-**Safety:** Changes are pure additions or title rephrasings keeping canonical URLs intact. Existing schema, fare data, GSC-tracked URLs unaffected.
+### Booking/service URLs
+- `/book-reliable-cabs-in-chennai`
+- `/reliable-cab-booking-service-in-chennai`
+- `/shop`
 
----
+## Safe implementation plan
 
-## Phase 2 — Reverse Route SEO
+1. **Create a precise GSC index allow-list**
+   - Add a small constant for only the 13 requested paths/slugs.
+   - Use this allow-list only to override `noindex` for these specific URLs.
+   - This avoids broad changes to all Tamil Nadu pages or other legacy aliases.
 
-**Findings:** Only Pondicherry↔Chennai has both directions. Sri City, Gummidipoondi, Sullurupeta, Nellore, Tada all missing reverse pages.
+2. **Fix Tamil Nadu district pages**
+   - Update `TNLocationPage` so the 10 requested district-only URLs emit:
+     - no `noindex` from `SEOHead`
+     - a single `robots` meta of `index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1`
+     - self-referencing canonical URL
+   - Preserve existing `noindex` behavior for taluk/city/thin/unapproved pages not in this requested set.
 
-**Actions:**
-1. Add 5 reverse entries to `src/data/allRoutes.ts` + `src/data/routeContent.ts` with `hasDetailedInfo: true` and unique 700+ word content (mirrors forward direction with reversed pickup/drop, separate fare table, locale-specific landmarks at origin city):
-   - `/sricity-to-chennai-taxi`
-   - `/gummidipoondi-to-chennai-taxi`
-   - `/sullurupeta-to-chennai-taxi`
-   - `/nellore-to-chennai-taxi`
-   - `/tada-to-chennai-taxi`  (also add forward `/chennai-to-tada-taxi` since neither direction exists)
-2. Render via existing `DynamicRoutePage` — no template changes needed.
-3. Add to `sitemap-long-tail.xml` generator and cross-link reciprocally inside `RelatedRoutes` for each pair.
-4. Run `audit-route-content.mjs` to confirm uniqueness ≥ 100% per memory standard.
+3. **Fix sitemap inclusion for the requested Tamil Nadu URLs**
+   - Add the 9 currently-missing districts to the sitemap district allow-list or equivalent generator source.
+   - Keep `/tamil-nadu/tiruchirappalli` already included and ensure it remains self-canonical.
+   - Ensure each requested district URL appears in exactly one child sitemap, not duplicated.
 
-**Safety:** Adds new URLs only. Existing forward routes untouched.
+4. **Make the two legacy booking URLs indexable without duplicate-canonical damage**
+   - Stop treating these two paths as soft-404/noindex redirects:
+     - `/book-reliable-cabs-in-chennai`
+     - `/reliable-cab-booking-service-in-chennai`
+   - Register them as real routes.
+   - Give each URL self-canonical metadata and unique title/description/H1/intro copy so Google does not collapse them as duplicates of `/cab-booking-chennai`.
+   - Keep the remaining old aliases (`/book`, `/booking`, etc.) untouched as noindex redirects.
 
----
+5. **Create an indexable `/shop` route**
+   - Add a lightweight cab-service booking page for `/shop` with:
+     - self canonical `https://cabschennai.in/shop`
+     - indexable robots meta
+     - unique SEO title/description
+     - clear internal links/CTAs to booking, tariff, airport transfers, and outstation taxi pages
+   - Avoid adding ecommerce/payment behavior; this will be an SEO-safe service selection page only.
 
-## Phase 3 — Orphans, Thin Pages & Indexing Recovery
+6. **Update prerender metadata and fallback HTML**
+   - Add static prerender metadata for the 13 requested URLs so Google’s first HTML fetch sees correct title, description, canonical, and no `noindex`.
+   - Remove only the two requested booking URLs from the prerender `SOFT_404_REDIRECTS` block.
+   - Keep `/auth`, `/data-deletion`, admin/report pages, and remaining soft aliases protected from indexing.
 
-**Findings:**
-- `/sullurupeta`, `/sullurpet`, `/best-practices` orphaned from internal nav.
-- ~16 routes in `allRoutes.ts` flagged `hasDetailedInfo: false` (mahabalipuram, madurai, coimbatore, thanjavur, rameswaram, kodaikanal, ooty, kumbakonam, trichy, mysore, yelagiri, yercaud, chidambaram, thiruvannamalai, cuddalore, salem…) render `RouteNotFound` if missing from `routeContentMap` — sitemapped but broken.
+7. **Clean sitemap consistency**
+   - Update `scripts/generate-sitemaps.mjs` for the 13 requested URLs.
+   - Regenerate/update public sitemap files if needed so the checked-in sitemap matches the generator output.
+   - Remove any noindex-only URL from submitted sitemap only if it is intentionally non-indexable and currently causing GSC submitted/noindex noise, without changing the 13 requested URLs.
 
-**Actions:**
-1. Cross-script (`scripts/audit-sitemap-canonicals.mjs` extension): emit list of routes in sitemap that resolve to `RouteNotFound`. Remove these from `sitemap-long-tail.xml` until content exists; OR add minimal-but-unique 700-word `routeContent.ts` entries (preferred).
-2. Add `/sullurupeta` to Footer "Pickup Locations" column and `internalLinksMap`. Remove `/sullurpet` alias from any external references; keep redirect via existing `canonicalGuard`.
-3. Add `/best-practices` to Footer "Resources" or set `<meta name="robots" content="noindex">` if intentionally hidden.
-4. Add `RelatedRoutes` link block at bottom of every locality page pointing to 4 nearby route pages → fixes orphan link-graph for low-impression URLs.
+8. **Verification after implementation**
+   - Check code for all `noindex`/robots meta paths.
+   - Verify the 13 requested URLs resolve as real routes with:
+     - no `noindex`
+     - one self canonical
+     - sitemap inclusion
+     - no soft-redirect manifest entry
+   - Use live HTML checks after publish/deploy, then resubmit the sitemap index in Search Console.
 
-**Safety:** Indexing improvement only — no deletes; orphans get incoming links and broken routes get either content or sitemap removal (matches earlier "decommission stub" pattern).
+## Files likely to change
 
----
+- `src/pages/TNLocationPage.tsx`
+- `src/data/tnIndexableDistricts.ts` or a small new SEO allow-list data file
+- `src/App.tsx`
+- `src/pages/BookReliableCab.tsx` or a new focused booking landing component
+- new `/shop` page component
+- `scripts/generate-sitemaps.mjs`
+- `scripts/vite-plugin-prerender.mjs`
+- generated `public/sitemap*.xml` files if required
 
-## Phase 4 — AI-Citation Schema Hardening (Service Pages)
+## Safety boundaries
 
-**Findings:** AI engines cite locality pages because service pages lack `SpeakableSpecification`, use generic `Service` instead of `TaxiService`, and miss `areaServed` / `offers` sub-properties.
-
-**Actions:**
-1. Upgrade JSON-LD on 5 service pages from `Service` → `["TaxiService","Service"]`:
-   - `OneWayCabChennai`, `OutstationTaxiChennai`, `CorporateCabChennai`, `WeddingCarHireChennai`, `RoundTripTaxiChennai`
-2. Add `SpeakableSpecification` block to all 9 service pages (mirrors `Index.tsx:284–286` pattern, selectors: `h1`, `.speakable-intro`). Add `className="speakable-intro"` to each page's opening paragraph.
-3. Add `areaServed` (Chennai + 10 TN/AP districts from `tnIndexableDistricts.ts`), `provider` (centralized `LocalBusiness` `@id`), and `offers` (priceRange + currency) properties to each service schema for stronger entity grounding.
-4. Expand `public/llms.txt` with service-intent Q&A pairs ("How to book drop taxi Chennai?", "Is night taxi safe in Chennai?") that AI crawlers consume directly.
-
-**Safety:** Schema additions only. No changes to existing review/aggregateRating nodes (which were just stabilized last session). Speakable adds no visual change.
-
----
-
-## Phase 5 — International SEO Refinement
-
-**Findings:** Hreflang emits 18 locales all pointing to same URL; `ta-IN` advertised without Tamil content; service pages skip `SEOHead` so they emit zero hreflang; no `og:locale:alternate`; no sitemap hreflang.
-
-**Actions:**
-1. Prune `hreflangLocales.ts` to languages we actually serve: `en-IN`, `en-US`, `en-GB`, `en-AE`, `en-SG`, `en-AU`, `en-CA`, `x-default`. Remove `ta-IN`, `en-DE`, `en-FR`, `en-NL`, `en-QA`, `en-KW`, `en-BH`, `en-OM`, `en-SA`, `en-MY` until localized content/landing exists (matches `mem://seo/international-nri-targeting` focus on USA/UK/UAE).
-2. Add `og:locale:alternate` tags for retained locales in `SEOHead.tsx`.
-3. Refactor bespoke service pages (`AirportTransfers`, `NightTaxiChennai`, `CorporateCabChennai`, `WeddingCarHireChennai`, `OneWayCabChennai`, `OutstationTaxiChennai`, `RoundTripTaxiChennai`, `TempoTravellerChennai`, `LuxuryCarRental`) to additionally render `<SEOHead>` (or extract a shared `<HreflangTags>` component) so they emit hreflang. Keep their existing `<Helmet>` blocks — additive only.
-4. Extend `scripts/generate-sitemaps.mjs` to output `<xhtml:link rel="alternate" hreflang="…">` per URL in `sitemap-priority.xml`.
-5. Add NRI-targeted FAQ entries on Airport Transfer page ("Booking from USA/UK for arrival at MAA?") to satisfy international query intent without per-locale duplicate URLs.
-
-**Safety:** All additive; pruning unused locales removes false hreflang signals (Google penalizes incorrect declarations) but does not affect any indexed URL.
-
----
-
-## Technical Implementation Details
-
-```text
-Files added
-├── src/pages/DropTaxiChennai.tsx
-├── src/pages/TwentyFourHourTaxiChennai.tsx
-├── src/pages/ChennaiAirportDropTaxi.tsx
-├── src/components/SpeakableMarker.tsx           (shared className helper)
-├── src/components/HreflangTags.tsx              (extracted from SEOHead)
-└── 6 reverse route entries in routeContent.ts (no new files)
-
-Files edited (metadata / additions only)
-├── src/App.tsx                         + 3 routes
-├── src/data/allRoutes.ts               + 9 entries (3 service + 6 reverse)
-├── src/data/routeContent.ts            + 6 reverse route content blocks
-├── src/data/internalLinksMap.ts        + new pages
-├── src/components/Footer.tsx           + Services/Pickups columns
-├── src/components/PopularRoutes.tsx    + Sri City reverse etc.
-├── src/config/seoConfig.ts             title/keyword retune
-├── src/config/hreflangLocales.ts       prune locale list
-├── src/components/SEOHead.tsx          og:locale:alternate
-├── 9 service-page .tsx files           Speakable + TaxiService + HreflangTags
-├── scripts/generate-sitemaps.mjs       xhtml:link hreflang
-└── public/llms.txt                     service-intent Q&A
-```
-
-## Validation gate (run before publish)
-
-1. `scripts/validate-sitemap.mjs` — confirm all new URLs reachable, no decommissioned URLs reintroduced.
-2. `scripts/audit-route-content.mjs` — uniqueness ≥ 100% on new reverse pages.
-3. `scripts/audit-https.mjs` — all new URLs HTTPS.
-4. `scripts/audit-sitemap-canonicals.mjs` — no `RouteNotFound` orphans remain in sitemap.
-5. Manual: Rich Results Test on 3 sample pages (homepage, /one-way-cab-chennai, /sricity-to-chennai-taxi) to confirm TaxiService + Speakable + Review snippet all parse.
-
-## Out of scope (explicitly preserved)
-
-- Pondicherry pages (just stabilized last session — untouched).
-- Existing FAQ/Review/AggregateRating schemas — untouched.
-- Pricing engine, RLS policies, booking flow, design tokens, brand colors — untouched.
-- `sitemap-pages.xml`, `sitemap-routes.xml`, `sitemap-locations.xml` decommission stubs — kept.
-
-## Expected GSC impact (7–21 days post-publish)
-
-- Indexed pages: +15 to +20 (new landing + reverse routes).
-- Review-snippet count: stable to +5% (Speakable + TaxiService strengthen rich-result eligibility on service pages).
-- AI citation: service-page citations begin appearing as Speakable + TaxiService entity signals land.
-- International impressions: cleaner hreflang signal improves en-US / en-GB / en-AE click-share for NRI queries.
+- No backend/database changes.
+- No changes to booking form behavior, pricing, admin auth, or customer flow.
+- No forced indexing for `/auth`, `/data-deletion`, or admin/report URLs.
+- No broad removal of `noindex`; only the 13 user-requested URLs are fixed.

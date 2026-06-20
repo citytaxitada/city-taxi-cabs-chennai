@@ -21,7 +21,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import { getNearbyDistrictLinks, getRoutesForDistrict } from "@/data/internalLinksMap";
 import { isDroppedTnSlug, getDropRedirectTarget } from "@/data/keepTnSlugs";
-import { isIndexableTnDistrict } from "@/data/tnIndexableDistricts";
+import { isIndexableTnDistrict, isForceIndexTnDistrict } from "@/data/tnIndexableDistricts";
 const Footer = lazy(() => import("@/components/Footer"));
 
 interface TNLocation {
@@ -584,31 +584,32 @@ const TNLocationPage = () => {
   const nearbyDistricts = getNearbyDistrictLinks(districtKey);
   const relatedRoutes = getRoutesForDistrict(districtKey);
 
+  // Compute noindex once — forced-index districts bypass content thresholds
+  // so GSC-recovery district hubs stay indexable even when the DB content row
+  // is still being authored.
+  const _districtForceIndex = !city && !taluk && isForceIndexTnDistrict(district);
+  const noIndexFlag = _districtForceIndex
+    ? false
+    : (!!city ||
+       !!taluk ||
+       !isIndexableTnDistrict(district) ||
+       location.content_status !== 'published' ||
+       (location.content_word_count ?? 0) < 600);
+
   return (
     <>
-      {/* SEOHead — noindex thin/draft pages and ALL 3-segment (district/taluk/city) URLs.
-          Threshold raised to 600 words to match programmatic-SEO standard and the
-          tightened sitemap quality gate. */}
       <SEOHead
         path={`/tamil-nadu/${canonicalSlug || location.slug}`}
         originCity="Chennai"
         destination={locationName}
-        noIndex={
-          !!city ||
-          !!taluk ||
-          !isIndexableTnDistrict(district) ||
-          location.content_status !== 'published' ||
-          (location.content_word_count ?? 0) < 600
-        }
+        noIndex={noIndexFlag}
       />
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
         <meta name="keywords" content={pageKeywords} />
         {/* Canonical is emitted by <SEOHead /> — keep only ONE per page. */}
-        
-        {/* Noindex thin content, taluk/city pages, AND non-whitelisted districts (crawl-budget focus). */}
-        {(content.length === 0 && faqs.length === 0) || !!city || !!taluk || !isIndexableTnDistrict(district) ? (
+        {noIndexFlag ? (
           <meta name="robots" content="noindex, follow" />
         ) : (
           <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />

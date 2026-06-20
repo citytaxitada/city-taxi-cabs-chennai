@@ -71,6 +71,9 @@ const NightTaxiChennai = lazy(() => import("./pages/NightTaxiChennai"));
 const WeddingCarHireChennai = lazy(() => import("./pages/WeddingCarHireChennai"));
 const DropTaxiChennai = lazy(() => import("./pages/DropTaxiChennai"));
 const ChennaiAirportDropTaxi = lazy(() => import("./pages/ChennaiAirportDropTaxi"));
+const BookReliableCabsAlias = lazy(() => import("./pages/BookReliableCabsAlias"));
+const ReliableCabBookingServiceAlias = lazy(() => import("./pages/ReliableCabBookingServiceAlias"));
+const Shop = lazy(() => import("./pages/Shop"));
 
 const NotFound = lazy(() => import("./pages/NotFound"));
 
@@ -160,11 +163,16 @@ const App = () => (
               This combination fixes the May 2026 "Soft 404" / "Page with
               redirect — Failed" reports in GSC. */}
           <Route path="/cab-booking-chennai" element={<Suspense fallback={<PageLoader />}><BookReliableCab /></Suspense>} />
+          {/* These two long-tail booking URLs are kept as REAL indexable
+              pages (June-2026 GSC recovery). They were previously 301'd to
+              /cab-booking-chennai which made GSC mark them as
+              "Page with redirect". Each has unique copy + self canonical. */}
           <Route path="/book-reliable-cab-in-chennai" element={<Navigate to="/cab-booking-chennai" replace />} />
-          <Route path="/book-reliable-cabs-in-chennai" element={<Navigate to="/cab-booking-chennai" replace />} />
+          <Route path="/book-reliable-cabs-in-chennai" element={<Suspense fallback={<PageLoader />}><BookReliableCabsAlias /></Suspense>} />
           <Route path="/reliable-cab-booking-service" element={<Navigate to="/cab-booking-chennai" replace />} />
-          <Route path="/reliable-cab-booking-service-in-chennai" element={<Navigate to="/cab-booking-chennai" replace />} />
+          <Route path="/reliable-cab-booking-service-in-chennai" element={<Suspense fallback={<PageLoader />}><ReliableCabBookingServiceAlias /></Suspense>} />
           <Route path="/reliable-cab-booking-in-chennai" element={<Navigate to="/cab-booking-chennai" replace />} />
+          <Route path="/shop" element={<Suspense fallback={<PageLoader />}><Shop /></Suspense>} />
           <Route path="/book" element={<Navigate to="/cab-booking-chennai" replace />} />
           <Route path="/booking" element={<Navigate to="/cab-booking-chennai" replace />} />
 
