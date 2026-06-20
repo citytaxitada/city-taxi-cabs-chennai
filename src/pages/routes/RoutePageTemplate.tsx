@@ -24,6 +24,7 @@ import {
 import { MapPin, Clock, Car, Phone, IndianRupee, Navigation, CheckCircle, Tag } from "lucide-react";
 import RelatedRoutes from "@/components/routes/RelatedRoutes";
 import ServiceAreaDistricts from "@/components/routes/ServiceAreaDistricts";
+import RelatedFareLinks from "@/components/routes/RelatedFareLinks";
 import TrustStrip from "@/components/routes/TrustStrip";
 import MobileStickyCTA from "@/components/routes/MobileStickyCTA";
 import QuickEnquiryForm from "@/components/routes/QuickEnquiryForm";
@@ -480,6 +481,12 @@ const RoutePageTemplate = ({
 
           {/* Reverse-link strip — TN district hubs this route serves */}
           <ServiceAreaDistricts routeKey={to.toLowerCase()} destination={to} />
+
+          {/* Patch 5: Related fare & service cluster (tariff, one-way, round-trip, airport, reverse) */}
+          <RelatedFareLinks
+            destination={to}
+            destinationSlug={to.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "")}
+          />
 
           {/* Return Trip — reverse-direction internal link for crawl loop */}
           <section className="py-8 bg-background">
