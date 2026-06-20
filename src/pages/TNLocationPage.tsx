@@ -584,39 +584,36 @@ const TNLocationPage = () => {
   const nearbyDistricts = getNearbyDistrictLinks(districtKey);
   const relatedRoutes = getRoutesForDistrict(districtKey);
 
+  // Compute noindex once — forced-index districts bypass content thresholds
+  // so GSC-recovery district hubs stay indexable even when the DB content row
+  // is still being authored.
+  const _districtForceIndex = !city && !taluk && isForceIndexTnDistrict(district);
+  const noIndexFlag = _districtForceIndex
+    ? false
+    : (!!city ||
+       !!taluk ||
+       !isIndexableTnDistrict(district) ||
+       location.content_status !== 'published' ||
+       (location.content_word_count ?? 0) < 600);
+
   return (
     <>
-      {/* SEOHead — noindex thin/draft pages and ALL 3-segment (district/taluk/city) URLs.
-          Forced-index districts (FORCE_INDEX_TN_DISTRICTS) bypass content thresholds
-          so GSC-recovery district hubs stay indexable even when the DB content row
-          is still being authored. */}
-      {(() => {
-        const districtForceIndex = !city && !taluk && isForceIndexTnDistrict(district);
-        const noIndexFlag = districtForceIndex
-          ? false
-          : (!!city ||
-             !!taluk ||
-             !isIndexableTnDistrict(district) ||
-             location.content_status !== 'published' ||
-             (location.content_word_count ?? 0) < 600);
-        return (
-          <>
-            <SEOHead
-              path={`/tamil-nadu/${canonicalSlug || location.slug}`}
-              originCity="Chennai"
-              destination={locationName}
-              noIndex={noIndexFlag}
-            />
-            <Helmet>
-              <title>{pageTitle}</title>
-              <meta name="description" content={pageDescription} />
-              <meta name="keywords" content={pageKeywords} />
-              {/* Canonical is emitted by <SEOHead /> — keep only ONE per page. */}
-              {noIndexFlag ? (
-                <meta name="robots" content="noindex, follow" />
-              ) : (
-                <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-              )}
+      <SEOHead
+        path={`/tamil-nadu/${canonicalSlug || location.slug}`}
+        originCity="Chennai"
+        destination={locationName}
+        noIndex={noIndexFlag}
+      />
+      <Helmet>
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDescription} />
+        <meta name="keywords" content={pageKeywords} />
+        {/* Canonical is emitted by <SEOHead /> — keep only ONE per page. */}
+        {noIndexFlag ? (
+          <meta name="robots" content="noindex, follow" />
+        ) : (
+          <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+        )}
         
         {/* Open Graph */}
         <meta property="og:title" content={pageTitle} />
