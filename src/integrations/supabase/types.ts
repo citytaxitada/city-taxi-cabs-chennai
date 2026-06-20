@@ -118,6 +118,7 @@ export type Database = {
           invoice_sent_at: string | null
           kids: number
           night_surcharge: number | null
+          notification_token: string | null
           payment_method: string | null
           payment_status: string | null
           pickup_date: string
@@ -164,6 +165,7 @@ export type Database = {
           invoice_sent_at?: string | null
           kids?: number
           night_surcharge?: number | null
+          notification_token?: string | null
           payment_method?: string | null
           payment_status?: string | null
           pickup_date: string
@@ -210,6 +212,7 @@ export type Database = {
           invoice_sent_at?: string | null
           kids?: number
           night_surcharge?: number | null
+          notification_token?: string | null
           payment_method?: string | null
           payment_status?: string | null
           pickup_date?: string
@@ -1037,11 +1040,16 @@ export type Database = {
     }
     Functions: {
       calculate_word_count: { Args: { str: string }; Returns: number }
+      consume_booking_notification_token: {
+        Args: { _booking_id: string; _token: string }
+        Returns: boolean
+      }
       create_public_booking: {
         Args: { payload: Json }
         Returns: {
           booking_reference: string
           id: string
+          notification_token: string
         }[]
       }
       generate_booking_reference: { Args: never; Returns: string }

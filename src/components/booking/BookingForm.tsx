@@ -237,7 +237,7 @@ export const BookingForm = ({
       console.log('📧 [NOTIFICATION] Sending notification');
       
       const { data: notificationData, error: notificationError } = await supabase.functions.invoke('send-booking-notification', {
-        body: { bookingId: booking.id }
+        body: { bookingId: booking.id, notificationToken: (booking as any).notification_token }
       });
 
       if (notificationError) {

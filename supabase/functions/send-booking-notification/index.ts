@@ -141,18 +141,61 @@ serve(async (req) => {
   try {
     const requestBody = await req.json();
     const bookingId = requestBody.booking?.id || requestBody.bookingId;
-    
+    const notificationToken: string | undefined = requestBody.notificationToken;
+
     if (!validateUUID(bookingId)) {
       throw new Error('Invalid booking ID format');
     }
 
-    // Initialize Supabase client with service role key
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-    
     const supabase = createClient(supabaseUrl, supabaseKey);
 
-    // Fetch booking details
+    // SECURITY: Authorize the caller before fetching/sending.
+    // Allowed:
+    //   1) Authenticated admin (verified via JWT + has_role check)
+    //   2) Anonymous booking client with the one-time notification_token
+    //      issued by create_public_booking RPC (consumed atomically)
+    let authorized = false;
+    let isAdminCall = false;
+
+    const authHeader = req.headers.get("Authorization") || req.headers.get("authorization");
+    const bearer = authHeader?.toLowerCase().startsWith("bearer ")
+      ? authHeader.slice(7).trim()
+      : null;
+
+    if (bearer) {
+      const { data: userData } = await supabase.auth.getUser(bearer);
+      if (userData?.user?.id) {
+        const { data: isAdmin } = await supabase.rpc("has_role", {
+          _user_id: userData.user.id,
+          _role: "admin",
+        });
+        if (isAdmin === true) {
+          authorized = true;
+          isAdminCall = true;
+        }
+      }
+    }
+
+    if (!authorized && notificationToken && validateUUID(notificationToken)) {
+      const { data: consumed, error: consumeErr } = await supabase.rpc(
+        "consume_booking_notification_token",
+        { _booking_id: bookingId, _token: notificationToken },
+      );
+      if (!consumeErr && consumed === true) {
+        authorized = true;
+      }
+    }
+
+    if (!authorized) {
+      console.warn("Rejected unauthorized notification request for booking:", bookingId);
+      return new Response(
+        JSON.stringify({ success: false, error: "Unauthorized" }),
+        { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
     const { data: booking, error: bookingError } = await supabase
       .from("bookings")
       .select(`
@@ -163,38 +206,17 @@ serve(async (req) => {
       .single();
 
     if (bookingError || !booking) {
-      throw new Error(`Failed to fetch booking: ${bookingError?.message || 'Not found'}`);
+      throw new Error(`Failed to fetch booking`);
     }
 
     const bookingData = booking as unknown as BookingData;
 
-    // SECURITY: Prevent abuse by checking booking age and notification status
-    const createdAt = new Date(bookingData.created_at);
-    const now = new Date();
-    const bookingAgeMinutes = (now.getTime() - createdAt.getTime()) / (1000 * 60);
-    const maxAgeMinutes = 10; // Only allow notifications for bookings created within 10 minutes
-
-    // Check if notification was already sent
-    if (booking.email_sent_at) {
+    // Idempotency guard for the public booker flow.
+    if (!isAdminCall && booking.email_sent_at) {
       console.log("Notification already sent for booking:", bookingId);
       return new Response(
-        JSON.stringify({ 
-          success: false, 
-          error: "Notification already sent for this booking" 
-        }),
+        JSON.stringify({ success: false, error: "Notification already sent for this booking" }),
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      );
-    }
-
-    // Check booking age to prevent abuse on old bookings
-    if (bookingAgeMinutes > maxAgeMinutes) {
-      console.warn("Rejected notification request for old booking:", bookingId, "Age:", bookingAgeMinutes, "minutes");
-      return new Response(
-        JSON.stringify({ 
-          success: false, 
-          error: "Notification window expired" 
-        }),
-        { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
 
@@ -581,9 +603,9 @@ Contact customer within 1 hour!`;
       }
     );
   } catch (error: any) {
-    console.error('Error in send-booking-notification:', error);
+    console.error('Error in send-booking-notification:', error?.message ?? error);
     return new Response(
-      JSON.stringify({ error: error.message }),
+      JSON.stringify({ error: 'Internal server error' }),
       {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
         status: 500,
