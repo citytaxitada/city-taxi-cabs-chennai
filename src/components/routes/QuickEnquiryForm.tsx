@@ -79,7 +79,11 @@ const QuickEnquiryForm = ({ from, to }: QuickEnquiryFormProps) => {
       if (data?.id) {
         supabase.functions
           .invoke("send-booking-notification", {
-            body: { bookingId: data.id, source: "quick_enquiry" },
+            body: {
+              bookingId: data.id,
+              notificationToken: (data as any).notification_token,
+              source: "quick_enquiry",
+            },
           })
           .then(({ error: notifError }) => {
             if (notifError) {
