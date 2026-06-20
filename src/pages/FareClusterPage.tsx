@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react";
 import { Helmet } from "react-helmet";
-import { Link, useNavigate, Navigate, useParams } from "react-router-dom";
+import { Link, useNavigate, Navigate, useLocation } from "react-router-dom";
 import {
   IndianRupee, Clock, MapPin, Phone, Car, ChevronRight, Navigation, ShieldCheck,
 } from "lucide-react";
@@ -21,8 +21,9 @@ const Footer = lazy(() => import("@/components/Footer"));
 // One component renders all 7 /fare-from-chennai-to-{slug} pages.
 const FareClusterPage = () => {
   const navigate = useNavigate();
-  const { dest } = useParams<{ dest: string }>();
-  const data = dest ? fareDestinations[dest] : null;
+  const { pathname } = useLocation();
+  const slug = pathname.replace(/^\/fare-from-chennai-to-/, "").replace(/\/$/, "");
+  const data = slug ? fareDestinations[slug] : null;
 
   if (!data) {
     return <Navigate to="/tariff" replace />;
