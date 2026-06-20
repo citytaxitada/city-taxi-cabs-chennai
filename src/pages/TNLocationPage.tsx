@@ -21,7 +21,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import { getNearbyDistrictLinks, getRoutesForDistrict } from "@/data/internalLinksMap";
 import { isDroppedTnSlug, getDropRedirectTarget } from "@/data/keepTnSlugs";
-import { isIndexableTnDistrict } from "@/data/tnIndexableDistricts";
+import { isIndexableTnDistrict, isForceIndexTnDistrict } from "@/data/tnIndexableDistricts";
 const Footer = lazy(() => import("@/components/Footer"));
 
 interface TNLocation {
