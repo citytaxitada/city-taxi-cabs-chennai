@@ -121,6 +121,14 @@ const pages = [
   { path: '/sri-city', priority: '0.6', changefreq: 'monthly' },
   { path: '/sri-city-corporate-cab', priority: '0.8', changefreq: 'monthly' },
   { path: '/sullurupeta', priority: '0.7', changefreq: 'monthly' },
+  // Patch 2: Chennai → destination fare cluster (7 pages)
+  { path: '/fare-from-chennai-to-bangalore', priority: '0.85', changefreq: 'weekly' },
+  { path: '/fare-from-chennai-to-pondicherry', priority: '0.85', changefreq: 'weekly' },
+  { path: '/fare-from-chennai-to-tirupati', priority: '0.85', changefreq: 'weekly' },
+  { path: '/fare-from-chennai-to-vellore', priority: '0.8', changefreq: 'weekly' },
+  { path: '/fare-from-chennai-to-coimbatore', priority: '0.8', changefreq: 'weekly' },
+  { path: '/fare-from-chennai-to-madurai', priority: '0.8', changefreq: 'weekly' },
+  { path: '/fare-from-chennai-to-trichy', priority: '0.8', changefreq: 'weekly' },
   // Long-form blog articles (SEO/AEO/GEO/AI-search optimised)
   { path: '/blog/top-10-tourist-destinations-near-chennai', priority: '0.7', changefreq: 'monthly' },
   { path: '/blog/essential-tips-outstation-travel-from-chennai', priority: '0.7', changefreq: 'monthly' },

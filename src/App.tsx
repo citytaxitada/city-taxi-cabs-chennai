@@ -26,6 +26,7 @@ const Tariff = lazy(() => import("./pages/Tariff"));
 const SriCity = lazy(() => import("./pages/SriCity"));
 const SriCityCorporateCab = lazy(() => import("./pages/SriCityCorporateCab"));
 const Sullurupeta = lazy(() => import("./pages/Sullurupeta"));
+const FareClusterPage = lazy(() => import("./pages/FareClusterPage"));
 const TravelGuide = lazy(() => import("./pages/TravelGuide"));
 const BookReliableCab = lazy(() => import("./pages/BookReliableCab"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
@@ -155,6 +156,8 @@ const App = () => (
           <Route path="/sri-city-corporate-cab" element={<Suspense fallback={<PageLoader />}><SriCityCorporateCab /></Suspense>} />
           <Route path="/sullurupeta" element={<Suspense fallback={<PageLoader />}><Sullurupeta /></Suspense>} />
           <Route path="/sullurpet" element={<Suspense fallback={<PageLoader />}><Sullurupeta /></Suspense>} />
+          {/* Patch 2: Fare cluster — 7 indexable per-destination fare pages */}
+          <Route path="/fare-from-chennai-to-:dest" element={<Suspense fallback={<PageLoader />}><FareClusterPage /></Suspense>} />
           <Route path="/travel-guide" element={<Suspense fallback={<PageLoader />}><TravelGuide /></Suspense>} />
           {/* Consolidated cab-booking landing (canonical). Legacy slugs below
               are redirected client-side by <Navigate>, AND the prerender
