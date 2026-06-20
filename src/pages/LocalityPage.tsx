@@ -16,6 +16,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { getLocalityBySlug, zoneLabels, chennaiLocalities } from "@/data/chennaiLocalities";
+import LocalityAirportDistance from "@/components/locality/LocalityAirportDistance";
 const Footer = lazy(() => import("@/components/Footer"));
 
 const LocalityPage = () => {
@@ -272,6 +273,14 @@ const LocalityPage = () => {
               </div>
             </div>
           </section>
+
+          {/* Patch 4: Distance to Chennai Airport block (SSR-friendly, no JS state) */}
+          <LocalityAirportDistance
+            localityName={locality.name}
+            latitude={locality.latitude}
+            longitude={locality.longitude}
+          />
+
 
           {/* Popular Pickup Points */}
           <section className="py-8">
