@@ -295,28 +295,28 @@ const Sullurupeta = () => {
     <>
       <SEOHead path="/sullurupeta" dateModified={today} />
       <Helmet>
-        <title>Sullurupeta Taxi & Chennai Airport Cab | City Cabs</title>
+        <title>Sullurupeta Taxi ₹2,400 | Chennai Airport, Sri City Cab 24/7</title>
         <meta
           name="description"
-          content="Sullurupeta cab service: Chennai Airport drop taxi from ₹2,400, Sri City, Tirupati, Pulicat & ISRO SHAR. 24/7 sedan & SUV. Book +91 84282 97982."
+          content="Sullurupeta cab: Chennai Airport drop ₹2,400, Sri City, Tirupati, Pulicat & ISRO SHAR. 24/7 sedan & SUV. WhatsApp 84282 97982. Fixed fare, verified drivers."
         />
         <meta
           name="keywords"
           content="Sullurupeta cabs, Sullurpet to Chennai airport taxi, Sullurupeta drop taxi, Sullurupeta cab near me, Sri City to Chennai airport cab, outstation cabs from Sullurpet, full day cab Sullurupeta, airport taxi Sullurpet, Sullurpet to Tirupati taxi, Pulicat flamingo cab"
         />
 
-        <meta property="og:title" content="Sullurupeta Taxi & Chennai Airport Cab | City Cabs" />
+        <meta property="og:title" content="Sullurupeta Taxi ₹2,400 | Chennai Airport, Sri City Cab 24/7" />
         <meta
           property="og:description"
-          content="Trusted Sullurupeta cab service for Chennai Airport, Sri City, Tirupati, Pulicat and ISRO SHAR. 24/7 booking."
+          content="Sullurupeta cab to Chennai Airport ₹2,400, Sri City, Tirupati, Pulicat, ISRO SHAR. 24/7 sedan/SUV. WhatsApp instant book."
         />
         <meta property="og:url" content={PAGE_URL} />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
         <meta property="og:site_name" content="City Cabs Chennai" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Sullurupeta Taxi & Chennai Airport Cab" />
-        <meta name="twitter:description" content="24/7 drop taxi from Sullurupeta to Chennai Airport from ₹2,400." />
+        <meta name="twitter:title" content="Sullurupeta Taxi ₹2,400 | Chennai Airport Cab 24/7" />
+        <meta name="twitter:description" content="24/7 drop taxi from Sullurupeta to Chennai Airport ₹2,400. WhatsApp 84282 97982." />
         <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
 
         <script type="application/ld+json">{JSON.stringify(schemaGraph)}</script>

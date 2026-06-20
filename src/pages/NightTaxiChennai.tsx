@@ -15,8 +15,8 @@ const Footer = lazy(() => import("@/components/Footer"));
 const NightTaxiChennai = () => {
   const currentDate = new Date().toISOString().split("T")[0];
   const pageUrl = "https://cabschennai.in/night-taxi-chennai";
-  const pageTitle = "24-Hour Taxi Chennai | Night Cab from ₹399 · 4.8★";
-  const pageDescription = "Round-the-clock cab service in Chennai. Late-night pickups, early-morning airport runs, red-eye flight transfers. Safe, GPS-tracked, verified drivers.";
+  const pageTitle = "24 Hour Taxi Chennai ₹399 | Late-Night & Early-Morning Cab";
+  const pageDescription = "Round-the-clock Chennai cab — late-night pickups, early-morning airport runs, red-eye flights. Women-safe, GPS-tracked, verified drivers. WhatsApp 24/7.";
 
   const faqs = [
     { question: "Is night taxi service available in Chennai?", answer: "Yes! City Cabs Chennai operates 24/7 including late nights and early mornings. Our night taxi service covers all Chennai localities and outstation routes. Book anytime between 10 PM and 6 AM." },

@@ -378,26 +378,26 @@ const SriCity = () => {
     <>
       <SEOHead path="/sri-city" dateModified={today} />
       <Helmet>
-        <title>Sri City Cabs | Tada Taxi | Chennai → Sri City 24×7</title>
+        <title>Chennai to Sri City Taxi ₹13/km | 24/7 Cab · Krea, Tada</title>
         <meta
           name="description"
-          content="Cabs in Sri City & Tada near you — drop taxi, one way taxi, outstation cabs, full day local car rental & safe MGR Central transfers for kids & families. Book 24×7."
+          content="Sri City cab from Chennai ₹3,000 (90km, 2hrs). Daily corporate transfers, Krea University, Tada drop. Sedan/SUV ₹13/km. WhatsApp 84282 97982 · 24/7."
         />
         <meta
           name="keywords"
-          content="cabs in sri city, cabs in tada, taxi service in sri city, cabs from sri city to chennai, cabs near me sri city, local car rental sri city, car travels in sri city, drop taxi sri city, full day cabs tada, outstation cabs sri city, one way taxi sri city, krea university cab, chennai mgr central to sri city taxi"
+          content="chennai to sri city taxi, chennai to sri city cab, sri city corporate cab, sri city to chennai airport taxi, krea university cab, cabs in tada, tada to chennai taxi, sri city cab service, drop taxi sri city, chennai sri city distance"
         />
-        <meta property="og:title" content="Sri City Cabs | Tada Taxi | Chennai → Sri City 24×7" />
+        <meta property="og:title" content="Chennai to Sri City Taxi ₹13/km | 24/7 Cab · Krea, Tada" />
         <meta
           property="og:description"
-          content="Drop taxi, one way & outstation cabs in Sri City & Tada. Safe MGR Central transfers for families. 24×7 booking."
+          content="Chennai → Sri City cab ₹3,000. 90 km / 2 hrs. Daily corporate, Krea University, Tada drop. Sedan/SUV. WhatsApp 24/7."
         />
         <meta property="og:url" content="https://cabschennai.in/sri-city" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
         <meta property="og:site_name" content="City Cabs Chennai" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Sri City Cabs | Tada Taxi | Chennai → Sri City" />
+        <meta name="twitter:title" content="Chennai to Sri City Taxi ₹13/km | 24/7 Cab" />
         <meta
           name="twitter:description"
           content="Drop taxi, local car rental & MGR Central safe-family transfers. From ₹2,800."
