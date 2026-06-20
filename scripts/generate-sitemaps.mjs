@@ -275,6 +275,10 @@ const PRIORITY_PATHS = new Set([
   '/nellore-to-chennai-taxi',
   '/tada-to-chennai-taxi',
   '/chennai-to-tada-taxi',
+  // June-2026 GSC index recovery — promoted into priority sitemap
+  '/book-reliable-cabs-in-chennai',
+  '/reliable-cab-booking-service-in-chennai',
+  '/shop',
 ]);
 
 // Reverse-direction routes (June-2026 Phase 2). Appended to allEntries so
