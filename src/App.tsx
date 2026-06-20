@@ -27,6 +27,7 @@ const SriCity = lazy(() => import("./pages/SriCity"));
 const SriCityCorporateCab = lazy(() => import("./pages/SriCityCorporateCab"));
 const Sullurupeta = lazy(() => import("./pages/Sullurupeta"));
 const FareClusterPage = lazy(() => import("./pages/FareClusterPage"));
+const SriCityHubPage = lazy(() => import("./pages/SriCityHubPage"));
 const TravelGuide = lazy(() => import("./pages/TravelGuide"));
 const BookReliableCab = lazy(() => import("./pages/BookReliableCab"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
