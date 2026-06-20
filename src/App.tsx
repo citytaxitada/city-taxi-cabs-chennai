@@ -26,6 +26,7 @@ const Tariff = lazy(() => import("./pages/Tariff"));
 const SriCity = lazy(() => import("./pages/SriCity"));
 const SriCityCorporateCab = lazy(() => import("./pages/SriCityCorporateCab"));
 const Sullurupeta = lazy(() => import("./pages/Sullurupeta"));
+const FareClusterPage = lazy(() => import("./pages/FareClusterPage"));
 const TravelGuide = lazy(() => import("./pages/TravelGuide"));
 const BookReliableCab = lazy(() => import("./pages/BookReliableCab"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
@@ -155,6 +156,17 @@ const App = () => (
           <Route path="/sri-city-corporate-cab" element={<Suspense fallback={<PageLoader />}><SriCityCorporateCab /></Suspense>} />
           <Route path="/sullurupeta" element={<Suspense fallback={<PageLoader />}><Sullurupeta /></Suspense>} />
           <Route path="/sullurpet" element={<Suspense fallback={<PageLoader />}><Sullurupeta /></Suspense>} />
+          {/* Patch 2: Fare cluster — 7 indexable per-destination fare pages.
+              React Router v6 needs each colon-param to be its own full segment,
+              so we register 7 explicit routes that all render FareClusterPage
+              (which reads the destination from useParams via a wrapper). */}
+          <Route path="/fare-from-chennai-to-bangalore"   element={<Suspense fallback={<PageLoader />}><FareClusterPage /></Suspense>} />
+          <Route path="/fare-from-chennai-to-pondicherry" element={<Suspense fallback={<PageLoader />}><FareClusterPage /></Suspense>} />
+          <Route path="/fare-from-chennai-to-tirupati"    element={<Suspense fallback={<PageLoader />}><FareClusterPage /></Suspense>} />
+          <Route path="/fare-from-chennai-to-vellore"     element={<Suspense fallback={<PageLoader />}><FareClusterPage /></Suspense>} />
+          <Route path="/fare-from-chennai-to-coimbatore"  element={<Suspense fallback={<PageLoader />}><FareClusterPage /></Suspense>} />
+          <Route path="/fare-from-chennai-to-madurai"     element={<Suspense fallback={<PageLoader />}><FareClusterPage /></Suspense>} />
+          <Route path="/fare-from-chennai-to-trichy"      element={<Suspense fallback={<PageLoader />}><FareClusterPage /></Suspense>} />
           <Route path="/travel-guide" element={<Suspense fallback={<PageLoader />}><TravelGuide /></Suspense>} />
           {/* Consolidated cab-booking landing (canonical). Legacy slugs below
               are redirected client-side by <Navigate>, AND the prerender

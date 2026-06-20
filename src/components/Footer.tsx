@@ -138,6 +138,21 @@ const Footer = () => {
           </nav>
         </div>
 
+        {/* Patch 2: Fare cluster — outstation fare pages (deep internal links) */}
+        <div className="py-4 border-b">
+          <p className="font-semibold text-xs mb-2">Chennai Outstation Fares</p>
+          <nav className="flex flex-wrap gap-x-4 gap-y-1 text-xs" aria-label="Chennai outstation fares">
+            <Link to="/fare-from-chennai-to-bangalore" className="text-muted-foreground hover:text-primary transition-colors py-1">Chennai → Bangalore Fare</Link>
+            <Link to="/fare-from-chennai-to-pondicherry" className="text-muted-foreground hover:text-primary transition-colors py-1">Chennai → Pondicherry Fare</Link>
+            <Link to="/fare-from-chennai-to-tirupati" className="text-muted-foreground hover:text-primary transition-colors py-1">Chennai → Tirupati Fare</Link>
+            <Link to="/fare-from-chennai-to-vellore" className="text-muted-foreground hover:text-primary transition-colors py-1">Chennai → Vellore Fare</Link>
+            <Link to="/fare-from-chennai-to-coimbatore" className="text-muted-foreground hover:text-primary transition-colors py-1">Chennai → Coimbatore Fare</Link>
+            <Link to="/fare-from-chennai-to-madurai" className="text-muted-foreground hover:text-primary transition-colors py-1">Chennai → Madurai Fare</Link>
+            <Link to="/fare-from-chennai-to-trichy" className="text-muted-foreground hover:text-primary transition-colors py-1">Chennai → Trichy Fare</Link>
+            <Link to="/tariff" className="text-primary hover:text-secondary font-medium transition-colors py-1">All Fares →</Link>
+          </nav>
+        </div>
+
         {/* Tamil Nadu Districts */}
         <div className="py-4 border-b">
           <p className="font-semibold text-xs mb-2">Cab Service by District</p>
