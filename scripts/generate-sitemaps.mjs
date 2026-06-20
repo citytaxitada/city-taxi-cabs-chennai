@@ -93,6 +93,11 @@ const pages = [
   // Phase 1 (June 2026) — top-keyword landing pages
   { path: '/drop-taxi-chennai', priority: '0.9', changefreq: 'weekly' },
   { path: '/chennai-airport-drop-taxi', priority: '0.9', changefreq: 'weekly' },
+  // June-2026 GSC index recovery — legacy long-tail booking URLs that
+  // historically ranked. Restored as real self-canonical pages.
+  { path: '/book-reliable-cabs-in-chennai', priority: '0.7', changefreq: 'monthly' },
+  { path: '/reliable-cab-booking-service-in-chennai', priority: '0.7', changefreq: 'monthly' },
+  { path: '/shop', priority: '0.6', changefreq: 'monthly' },
   // Pondicherry topical-hub cluster (5 spoke pages around /chennai-to-pondicherry-taxi)
   { path: '/chennai-to-pondicherry-one-way-taxi', priority: '0.9', changefreq: 'weekly' },
   { path: '/chennai-to-pondicherry-round-trip-taxi', priority: '0.9', changefreq: 'weekly' },
