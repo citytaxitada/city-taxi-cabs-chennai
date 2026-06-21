@@ -503,10 +503,11 @@ serve(async (req) => {
       extraContext = '' // Optional extra system context (e.g. one-way drop angle)
     } = await req.json();
 
-    if (!GEMINI_API_KEY && !LOVABLE_API_KEY) {
-      return new Response(JSON.stringify({ 
-        success: false, 
-        error: 'Neither GEMINI_API_KEY nor LOVABLE_API_KEY is configured' 
+    if (!GEMINI_API_KEY && !(LOVABLE_API_KEY && ALLOW_PAID_AI_FALLBACK)) {
+      return new Response(JSON.stringify({
+        success: false,
+        error: 'GEMINI_API_KEY not configured. Add a free Google Gemini key, or set ALLOW_PAID_AI_FALLBACK=true to use paid Lovable Gateway credits.',
+        errorType: 'no_key',
       }), {
         status: 500,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
