@@ -290,26 +290,34 @@ const sanitizeInput = (input: string): string => {
   return sanitized.trim().slice(0, 500);
 };
 
-// Rate limiting
+// Rate limiting (in-memory; resets on cold start, fine for spike protection)
 const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
-const RATE_LIMIT = 15;
-const RATE_WINDOW = 60000;
+const dailyMap = new Map<string, { count: number; resetTime: number }>();
+const RATE_LIMIT = 10;            // per minute
+const RATE_WINDOW = 60_000;
+const DAILY_LIMIT = 20;           // per IP per ~24h
+const DAILY_WINDOW = 24 * 60 * 60 * 1000;
 
-const checkRateLimit = (ip: string): boolean => {
+const checkRateLimit = (ip: string): { ok: boolean; daily?: boolean } => {
   const now = Date.now();
+
+  const d = dailyMap.get(ip);
+  if (!d || now > d.resetTime) {
+    dailyMap.set(ip, { count: 1, resetTime: now + DAILY_WINDOW });
+  } else if (d.count >= DAILY_LIMIT) {
+    return { ok: false, daily: true };
+  } else {
+    d.count++;
+  }
+
   const entry = rateLimitMap.get(ip);
-  
   if (!entry || now > entry.resetTime) {
     rateLimitMap.set(ip, { count: 1, resetTime: now + RATE_WINDOW });
-    return true;
+    return { ok: true };
   }
-  
-  if (entry.count >= RATE_LIMIT) {
-    return false;
-  }
-  
+  if (entry.count >= RATE_LIMIT) return { ok: false };
   entry.count++;
-  return true;
+  return { ok: true };
 };
 
 serve(async (req) => {
