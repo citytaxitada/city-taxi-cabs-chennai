@@ -756,8 +756,8 @@ Return ONLY the JSON object, no markdown code blocks, no other text.`;
         const errorText = await response.text();
         console.error('Gemini API error:', response.status, errorText);
 
-        if (response.status === 429 && LOVABLE_API_KEY) {
-          // Auto-fallback to Lovable AI Gateway on Gemini rate limit
+        if (response.status === 429 && LOVABLE_API_KEY && ALLOW_PAID_AI_FALLBACK) {
+          // Auto-fallback to Lovable AI Gateway on Gemini rate limit (paid, opt-in only)
           console.log(`Gemini rate limited, falling back to Lovable AI Gateway for ${locationName}`);
           response = await fetch(
             'https://ai.gateway.lovable.dev/v1/chat/completions',
@@ -792,7 +792,7 @@ Return ONLY the JSON object, no markdown code blocks, no other text.`;
           generatedText = aiResponse.choices?.[0]?.message?.content;
         } else if (response.status === 429) {
           return new Response(
-            JSON.stringify({ success: false, error: 'Gemini quota exhausted. No fallback available.', errorType: 'quota_exhausted', retryAfter: 86400 }),
+            JSON.stringify({ success: false, error: 'Free Gemini quota exhausted for today. Try again tomorrow, or set ALLOW_PAID_AI_FALLBACK=true to use paid Lovable Gateway credits.', errorType: 'quota_exhausted', retryAfter: 86400 }),
             { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
           );
         } else {
