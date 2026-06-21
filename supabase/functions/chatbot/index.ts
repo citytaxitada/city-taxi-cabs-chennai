@@ -330,11 +330,13 @@ serve(async (req) => {
                      req.headers.get('cf-connecting-ip') || 
                      'unknown';
     
-    if (!checkRateLimit(clientIP)) {
+    const rl = checkRateLimit(clientIP);
+    if (!rl.ok) {
+      const msg = rl.daily
+        ? "You've reached the daily chat limit. For immediate help, please call or WhatsApp +91 84282 97982 — we're available 24/7."
+        : "You're sending too many messages. Please wait a moment and try again, or call +91 84282 97982 for immediate assistance.";
       return new Response(
-        JSON.stringify({ 
-          response: "You're sending too many messages. Please wait a moment and try again, or call +91 84282 97982 for immediate assistance." 
-        }),
+        JSON.stringify({ response: msg }),
         { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
