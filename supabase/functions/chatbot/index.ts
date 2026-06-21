@@ -290,26 +290,34 @@ const sanitizeInput = (input: string): string => {
   return sanitized.trim().slice(0, 500);
 };
 
-// Rate limiting
+// Rate limiting (in-memory; resets on cold start, fine for spike protection)
 const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
-const RATE_LIMIT = 15;
-const RATE_WINDOW = 60000;
+const dailyMap = new Map<string, { count: number; resetTime: number }>();
+const RATE_LIMIT = 10;            // per minute
+const RATE_WINDOW = 60_000;
+const DAILY_LIMIT = 20;           // per IP per ~24h
+const DAILY_WINDOW = 24 * 60 * 60 * 1000;
 
-const checkRateLimit = (ip: string): boolean => {
+const checkRateLimit = (ip: string): { ok: boolean; daily?: boolean } => {
   const now = Date.now();
+
+  const d = dailyMap.get(ip);
+  if (!d || now > d.resetTime) {
+    dailyMap.set(ip, { count: 1, resetTime: now + DAILY_WINDOW });
+  } else if (d.count >= DAILY_LIMIT) {
+    return { ok: false, daily: true };
+  } else {
+    d.count++;
+  }
+
   const entry = rateLimitMap.get(ip);
-  
   if (!entry || now > entry.resetTime) {
     rateLimitMap.set(ip, { count: 1, resetTime: now + RATE_WINDOW });
-    return true;
+    return { ok: true };
   }
-  
-  if (entry.count >= RATE_LIMIT) {
-    return false;
-  }
-  
+  if (entry.count >= RATE_LIMIT) return { ok: false };
   entry.count++;
-  return true;
+  return { ok: true };
 };
 
 serve(async (req) => {
@@ -322,11 +330,13 @@ serve(async (req) => {
                      req.headers.get('cf-connecting-ip') || 
                      'unknown';
     
-    if (!checkRateLimit(clientIP)) {
+    const rl = checkRateLimit(clientIP);
+    if (!rl.ok) {
+      const msg = rl.daily
+        ? "You've reached the daily chat limit. For immediate help, please call or WhatsApp +91 84282 97982 — we're available 24/7."
+        : "You're sending too many messages. Please wait a moment and try again, or call +91 84282 97982 for immediate assistance.";
       return new Response(
-        JSON.stringify({ 
-          response: "You're sending too many messages. Please wait a moment and try again, or call +91 84282 97982 for immediate assistance." 
-        }),
+        JSON.stringify({ response: msg }),
         { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
@@ -420,7 +430,7 @@ ${conversationContext ? `CONVERSATION HISTORY:\n${conversationContext}` : ''}
 CUSTOMER QUERY: ${message}`;
 
     const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${GEMINI_API_KEY}`,
       {
         method: 'POST',
         headers: {
@@ -434,7 +444,7 @@ CUSTOMER QUERY: ${message}`;
             }
           ],
           generationConfig: {
-            maxOutputTokens: 512,
+            maxOutputTokens: 256,
             temperature: 0.7,
           },
         }),

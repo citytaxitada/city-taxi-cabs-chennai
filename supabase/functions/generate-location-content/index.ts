@@ -11,8 +11,11 @@ const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 
-// Prefer Lovable AI Gateway (higher limits), fallback to Gemini Direct
-const USE_GEMINI_DIRECT = !LOVABLE_API_KEY && !!GEMINI_API_KEY;
+// Cost control: by default never spend paid Lovable Gateway credits.
+// Use free Google Gemini quota only. Set ALLOW_PAID_AI_FALLBACK=true to opt in.
+const ALLOW_PAID_AI_FALLBACK = (Deno.env.get('ALLOW_PAID_AI_FALLBACK') || '').toLowerCase() === 'true';
+// Prefer free Gemini Direct whenever the free key is available.
+const USE_GEMINI_DIRECT = !!GEMINI_API_KEY;
 
 // Top SEMRUSH-validated keywords for outstation cab industry
 const TOP_INDUSTRY_KEYWORDS = [
@@ -500,10 +503,11 @@ serve(async (req) => {
       extraContext = '' // Optional extra system context (e.g. one-way drop angle)
     } = await req.json();
 
-    if (!GEMINI_API_KEY && !LOVABLE_API_KEY) {
-      return new Response(JSON.stringify({ 
-        success: false, 
-        error: 'Neither GEMINI_API_KEY nor LOVABLE_API_KEY is configured' 
+    if (!GEMINI_API_KEY && !(LOVABLE_API_KEY && ALLOW_PAID_AI_FALLBACK)) {
+      return new Response(JSON.stringify({
+        success: false,
+        error: 'GEMINI_API_KEY not configured. Add a free Google Gemini key, or set ALLOW_PAID_AI_FALLBACK=true to use paid Lovable Gateway credits.',
+        errorType: 'no_key',
       }), {
         status: 500,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -753,8 +757,8 @@ Return ONLY the JSON object, no markdown code blocks, no other text.`;
         const errorText = await response.text();
         console.error('Gemini API error:', response.status, errorText);
 
-        if (response.status === 429 && LOVABLE_API_KEY) {
-          // Auto-fallback to Lovable AI Gateway on Gemini rate limit
+        if (response.status === 429 && LOVABLE_API_KEY && ALLOW_PAID_AI_FALLBACK) {
+          // Auto-fallback to Lovable AI Gateway on Gemini rate limit (paid, opt-in only)
           console.log(`Gemini rate limited, falling back to Lovable AI Gateway for ${locationName}`);
           response = await fetch(
             'https://ai.gateway.lovable.dev/v1/chat/completions',
@@ -789,7 +793,7 @@ Return ONLY the JSON object, no markdown code blocks, no other text.`;
           generatedText = aiResponse.choices?.[0]?.message?.content;
         } else if (response.status === 429) {
           return new Response(
-            JSON.stringify({ success: false, error: 'Gemini quota exhausted. No fallback available.', errorType: 'quota_exhausted', retryAfter: 86400 }),
+            JSON.stringify({ success: false, error: 'Free Gemini quota exhausted for today. Try again tomorrow, or set ALLOW_PAID_AI_FALLBACK=true to use paid Lovable Gateway credits.', errorType: 'quota_exhausted', retryAfter: 86400 }),
             { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
           );
         } else {
