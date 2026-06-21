@@ -11,8 +11,11 @@ const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 
-// Prefer Lovable AI Gateway (higher limits), fallback to Gemini Direct
-const USE_GEMINI_DIRECT = !LOVABLE_API_KEY && !!GEMINI_API_KEY;
+// Cost control: by default never spend paid Lovable Gateway credits.
+// Use free Google Gemini quota only. Set ALLOW_PAID_AI_FALLBACK=true to opt in.
+const ALLOW_PAID_AI_FALLBACK = (Deno.env.get('ALLOW_PAID_AI_FALLBACK') || '').toLowerCase() === 'true';
+// Prefer free Gemini Direct whenever the free key is available.
+const USE_GEMINI_DIRECT = !!GEMINI_API_KEY;
 
 // Top SEMRUSH-validated keywords for outstation cab industry
 const TOP_INDUSTRY_KEYWORDS = [
