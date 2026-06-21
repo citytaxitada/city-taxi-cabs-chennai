@@ -73,11 +73,16 @@ export const useVisitorCounter = (enabled: boolean = true) => {
       };
 
       const countable = shouldCountVisit();
-      const hasTracked = sessionStorage.getItem('visitor_tracked');
+      // Use a daily localStorage key so returning tabs/visits the same day
+      // don't re-hit the edge function (cuts Cloud function invocations).
+      const todayKey = `visitor_tracked_${new Date().toISOString().slice(0, 10)}`;
+      const hasTracked = (() => {
+        try { return !!localStorage.getItem(todayKey); } catch { return false; }
+      })();
 
       if (countable && !hasTracked) {
         await trackVisit();
-        sessionStorage.setItem('visitor_tracked', 'true');
+        try { localStorage.setItem(todayKey, '1'); } catch { /* ignore */ }
       } else {
         await fetchCount();
         setLoading(false);
