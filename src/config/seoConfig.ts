@@ -74,7 +74,7 @@ export const companyNAP = {
 export const pageSEO = {
   home: {
     title: "Cabs in Chennai ₹14/km | 24/7 Airport & Outstation Taxi",
-    description: "Book Chennai cabs in 30 sec • Airport drop ₹599 • Outstation ₹14/km • Sedan/SUV/Tempo • WhatsApp 84282 97982 • Instant confirmation • 4.8★ (2450 reviews).",
+    description: "Book a Chennai cab in 30 sec • Airport ₹599 • Outstation ₹14/km • Sedan/SUV/Tempo • WhatsApp 84282 97982 • 4.8★ • 24/7 instant confirm.",
     keywords: [
       "cabs in chennai", "taxi in chennai", "car rental in chennai", "car travels in chennai",
       "drop taxi", "drop cab Chennai", "one way cab Chennai", "online cab booking",
