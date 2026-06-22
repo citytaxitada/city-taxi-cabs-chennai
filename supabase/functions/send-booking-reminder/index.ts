@@ -136,11 +136,12 @@ serve(async (req) => {
           success: true,
         });
       } catch (error: any) {
+        console.error("Reminder send error:", error?.message ?? error);
         results.push({
           bookingId: booking.id,
           reference: booking.booking_reference,
           success: false,
-          error: error.message,
+          error: "Failed to send reminder",
         });
       }
     }
