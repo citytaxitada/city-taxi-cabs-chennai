@@ -5,9 +5,9 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
-// Complete website knowledge base — updated May 21, 2026
+// Complete website knowledge base — updated June 23, 2026
 const KNOWLEDGE_BASE = `
-=== CITY CABS OUTSTATION - COMPLETE KNOWLEDGE BASE (Updated May 21, 2026) ===
+=== CITY CABS OUTSTATION - COMPLETE KNOWLEDGE BASE (Updated June 23, 2026) ===
 
 COMPANY INFORMATION:
 - Name: City Cabs Outstation
@@ -48,10 +48,21 @@ Dedicated service pages (use these URLs when recommending a service):
 High-intent location pages:
 - Sri City: https://cabschennai.in/sri-city
 - Sri City Corporate Cab: https://cabschennai.in/sri-city-corporate-cab
+- Sri City Employee Transport: https://cabschennai.in/sri-city-employee-transport
+- Sri City Factory Visit Cab: https://cabschennai.in/sri-city-factory-visit-cab
+- Sri City Executive Cab: https://cabschennai.in/sri-city-executive-cab
 - Sullurupeta: https://cabschennai.in/sullurupeta
+- Chennai → Trichy (Tiruchirappalli) Landing: https://cabschennai.in/tamil-nadu/tiruchirappalli
+  (Money page — ₹4,620 sedan one-way, ₹13,500 Tanjore+Kumbakonam 2-day package)
 - Chennai Localities (30+): https://cabschennai.in/chennai/[locality]
   Examples: /chennai/anna-nagar, /chennai/t-nagar, /chennai/adyar, /chennai/velachery,
   /chennai/omr, /chennai/ecr, /chennai/tambaram, /chennai/porur, /chennai/mylapore, /chennai/guindy
+
+Fare cluster pages (per-route fare guides):
+- /fare-from-chennai-to-bangalore, /fare-from-chennai-to-pondicherry,
+  /fare-from-chennai-to-tirupati, /fare-from-chennai-to-vellore,
+  /fare-from-chennai-to-coimbatore, /fare-from-chennai-to-madurai,
+  /fare-from-chennai-to-trichy
 
 Top outstation routes (full list at /routes):
 - /chennai-to-pondicherry-taxi, /chennai-to-tirupati-taxi, /chennai-to-bangalore-taxi,
