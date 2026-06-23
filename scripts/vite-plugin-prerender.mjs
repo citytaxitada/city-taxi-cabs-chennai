@@ -98,7 +98,9 @@ function buildJsonLd(meta) {
     telephone: '+918428297982', email: 'booking@cabschennai.in',
     priceRange: '₹₹',
     address: { '@type': 'PostalAddress', streetAddress: '#W 303, 20th St, C-Sector, Anna Nagar West Extension', addressLocality: 'Chennai', addressRegion: 'Tamil Nadu', postalCode: '600101', addressCountry: 'IN' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', bestRating: '5', worstRating: '1', ratingCount: '2450', reviewCount: '1850' },
+    // NOTE: AggregateRating intentionally omitted here. The single site-wide
+    // rating lives only on the LocalBusiness node in index.html to prevent
+    // Google flagging "Multiple AggregateRating" → "Crawled - currently not indexed".
   }];
   if (meta.faqs && meta.faqs.length > 0) {
     blocks.push({
