@@ -6,12 +6,14 @@ import { Plane, ArrowRight, MapPin, Crown, IndianRupee } from "lucide-react";
 // Code-split below the LCP element so the homepage's critical JS chunk
 // only contains the H1, paragraph and quick-link nav.
 const HeroBookingPanel = lazy(() => import("@/components/HeroBookingPanel"));
+const HomepageQuickCallback = lazy(() => import("@/components/HomepageQuickCallback"));
 
 // Skeleton matches the booking-card box dimensions exactly so CLS stays 0
-// while the panel hydrates.
+// while the panel hydrates. Mobile height tightened so the booking card is
+// visible above the fold on phones (was 720px → pushed CTA below the fold).
 const BookingPanelSkeleton = () => (
   <div
-    className="max-w-4xl mx-auto rounded-xl border-2 border-primary/20 shadow-xl bg-gradient-to-br from-background via-background to-primary/5 min-h-[720px] md:min-h-[480px]"
+    className="max-w-4xl mx-auto rounded-xl border-2 border-primary/20 shadow-xl bg-gradient-to-br from-background via-background to-primary/5 min-h-[520px] md:min-h-[480px]"
     aria-hidden="true"
   />
 );
@@ -51,6 +53,10 @@ const Hero = () => (
           ))}
         </nav>
       </div>
+
+      <Suspense fallback={null}>
+        <HomepageQuickCallback />
+      </Suspense>
 
       <Suspense fallback={<BookingPanelSkeleton />}>
         <HeroBookingPanel />
