@@ -65,11 +65,13 @@ export const BookingForm = ({
     }
   }, [quotedPrice]);
 
-  // Zod validation schema
+  // Zod validation schema — email is OPTIONAL (high abandonment driver on mobile).
+  // If left blank we'll auto-fill a synthetic address so the RPC's non-empty
+  // email check still passes.
   const bookingSchema = z.object({
     name: z.string().trim().min(1, "Name is required").max(100, "Name must be less than 100 characters"),
     phone: z.string().trim().regex(/^\+?[\d\s-]{10,15}$/, "Please enter a valid phone number (10-15 digits)"),
-    email: z.string().trim().email("Invalid email address").max(255, "Email must be less than 255 characters"),
+    email: z.union([z.literal(""), z.string().trim().email("Invalid email address").max(255)]).optional(),
     address: z.string().max(500, "Address must be less than 500 characters").optional(),
     notes: z.string().max(1000, "Notes must be less than 1000 characters").optional()
   });
@@ -187,7 +189,8 @@ export const BookingForm = ({
         pickup_time: tripDetails.pickupTime,
         customer_name: name.trim(),
         customer_phone: phone.trim(),
-        customer_email: email.trim(),
+        customer_email: email.trim() ||
+          `noemail+${phone.trim().replace(/\D/g, "")}@cabschennai.in`,
         customer_address: address.trim() || undefined,
         adults: tripDetails.adults,
         kids: tripDetails.kids,
@@ -248,25 +251,11 @@ export const BookingForm = ({
         toast.success(`Booking confirmed! Reference: ${booking.booking_reference}`);
       }
       
-      // Send WhatsApp message to customer
-      const customerWhatsAppMessage = encodeURIComponent(
-        `🎉 Thank you for booking with City Cabs Chennai!\n\n` +
-        `📋 Booking Reference: ${booking.booking_reference}\n` +
-        `📅 Pickup Date: ${tripDetails.pickupDate}\n` +
-        `🕐 Pickup Time: ${tripDetails.pickupTime}\n` +
-        `📍 From: ${tripDetails.pickupLocations[0]?.value || 'Chennai'}\n` +
-        `📍 To: ${tripDetails.dropoffLocations[tripDetails.dropoffLocations.length - 1]?.value || 'Destination'}\n` +
-        `🚗 Vehicle: ${selectedVehicle.name}\n` +
-        `💰 Total Fare: ₹${finalPrice}\n\n` +
-        `We'll contact you shortly with driver details. Safe travels!`
-      );
-      
-      // Open customer WhatsApp in new tab (non-blocking)
-      if (phone.trim().startsWith('+')) {
-        const cleanPhone = phone.trim().replace(/[^0-9]/g, '');
-        window.open(`https://wa.me/${cleanPhone}?text=${customerWhatsAppMessage}`, '_blank');
-      }
-      
+      // NOTE: removed auto window.open(wa.me) — mobile browsers block
+      // popups not directly user-initiated, which made the booking feel
+      // broken. The ConfirmationModal already shows a prominent WhatsApp
+      // CTA button the customer can tap themselves.
+
       onSubmitSuccess(booking.booking_reference, tripDetails.pickupDate, tripDetails.pickupTime);
     } catch (error: any) {
       console.error('❌ [BOOKING] Error:', error.message || 'Unknown error');
@@ -370,13 +359,13 @@ export const BookingForm = ({
               {/* Row 2: Email + Flight No */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <Label htmlFor="email">Email Address *</Label>
+                  <Label htmlFor="email">Email Address (Optional)</Label>
                   <Input
                     id="email"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="your@email.com"
+                    placeholder="your@email.com (optional)"
                     maxLength={255}
                   />
                 </div>
