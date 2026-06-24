@@ -1,109 +1,120 @@
+# Booking Conversion — Root Cause Audit & Fix Plan
 
-## What's actually burning credits — ground truth
+## What the data shows
 
-I pulled the real workspace usage for the current billing period (993 credits total). The breakdown matters because most of the cost is NOT what the dashboard tile suggested:
+| Month | Pending | Cancelled | Completed | Total |
+|---|---|---|---|---|
+| Jan 2026 | 0 | 0 | 1 | 1 |
+| Feb 2026 | 1 | 0 | 5 | **6** |
+| Mar 2026 | 6 | 1 | 1 | **8** |
+| Apr 2026 | 1 | 1 | 0 | 2 |
+| May 2026 | 0 | 1 | 0 | 1 |
+| Jun 2026 | 1 | 0 | 0 | 1 |
 
-```text
-Build mode messages           672.50    ← me writing code for you
-Plan mode messages            212.30    ← me planning (1 cr/message)
-                              ───────
-Lovable Agent (chat with me)  884.80   ≈ 89% of all spend
+So bookings did not "stop" — Feb–Mar averaged 6–8/mo and **collapsed** from Apr onward. That timing lines up with the migration to `create_public_booking` RPC + reCAPTCHA + notification-token hardening. Cross-checked against code: no insert breakage today, but the funnel has multiple silent dead-ends users can fall into.
 
-AI Gateway gemini-2.5-flash    65.31    ← the app
-AI Gateway gemini-2.5-flash-lite 1.54   ← the app
-AI Gateway gemini-3-flash      0.01    ← the app
-                              ───────
-App AI total                   66.86   ≈  7% of spend
+## Root causes (ranked)
 
-Cloud compute (Postgres)       29.19
-Cloud usage                    11.41
-Cloud functions/egress/storage  1.36
-                              ───────
-Cloud total                    41.96   ≈  4% of spend
-```
+### 1. Homepage flow is 9 steps before submit — no shortcut
+`Hero → HeroBookingPanel → QuotationModal → BookingForm` requires:
+service pill → pickup (Google autocomplete) → drop (Google autocomplete) → date → time → Search → pick vehicle → name/phone/email/address → reCAPTCHA → submit → WhatsApp popup. The 2-field `QuickEnquiryForm` (name + phone) exists but **only on route pages**, not on the homepage where 80% of paid/SEO traffic lands.
 
-Your app itself only costs **~3.6 credits/day** (≈108/month). The other **~89% comes from messaging me** in plan + build mode. The "Jun 21 = 15.7 credits" tile you saw includes the cost of our conversations that day, not just visitor activity.
+### 2. Hard gates that silently kill the click
+`HeroBookingPanel.handleSearch` blocks unless **all** of these are true:
+- `pickupLocations[0].coordinates` present (requires user to *click* a Google Places suggestion — typing & blurring sets value but not coords)
+- `dropoffLocations[...].coordinates` present (same)
+- `distance > 0` (requires Google Directions API success in `RouteMap`)
 
-## How to make this near-free without breaking the app
+If Google Maps script is slow/blocked/over-quota, or the user types "Velachery" and hits Search without picking a suggestion, they see a toast and bounce. No fallback path.
 
-### A. Reduce what YOU spend on Lovable Agent (biggest lever — 89%)
+### 3. Email is mandatory in BookingForm
+`bookingSchema` requires a valid email. Mobile users routinely abandon when forced to type an email for a cab booking.
 
-This is the only thing that moves the needle to "fully free." Concretely:
+### 4. WhatsApp `window.open` after submit
+Triggered only if phone starts with `+`. On mobile Chrome/Safari it's often blocked or steals focus from the confirmation modal — feels broken.
 
-1. **Stop using plan mode for small asks** — each plan-mode message costs 1 credit even before I implement anything. Switch to build mode and just say "do X" for short tasks.
-2. **Batch requests** — one message with 5 changes costs far less than 5 messages with 1 change each (fewer round-trips of re-reading files).
-3. **Avoid "try to fix" loops** — when a fix doesn't land in 2 tries, paste the actual error/log rather than re-prompting blind.
-4. **Skip cosmetic re-spins** — every "make it look nicer" is a full build pass. Be specific (`button color → #4285F4`) instead of open-ended.
+### 5. Mobile LCP layout pushes the form below the fold
+`BookingPanelSkeleton` reserves `min-h-[720px]` on mobile. H1 + nav pills + 720px skeleton = the booking card is well below the fold on a phone, before the panel even hydrates.
 
-I cannot enforce these in code — they're usage habits. But they're where the 884 credits went.
+### 6. No funnel telemetry
+We cannot see *where* users drop (service pill clicked? location typed but no coords? Search button error toast? Quotation opened but no vehicle selected? BookingForm opened but submit never fired?). Without this we are guessing.
 
-### B. Cut the app's AI cost from ~67 → ~0 credits/month
+### 7. reCAPTCHA on production blocks if Google script fails
+On `cabschennai.in` there is no bypass — if grecaptcha is slow or AdBlock removes it, the "Loading security verification…" sits forever and the submit button stays disabled-feeling.
 
-The 65 credits of `gemini-2.5-flash` on the gateway come from an admin tool falling back to the paid gateway when your free Google Gemini quota is exhausted. I will:
+### 8. Many March bookings sit at `pending` forever
+6 of 8 March bookings = pending. Suggests an ops gap (no admin follow-up → repeat customers don't return). Out of scope for code, but worth flagging.
 
-1. **`supabase/functions/generate-location-content/index.ts`** — remove the silent Lovable Gateway fallback. If the free `GEMINI_API_KEY` quota is hit, return `429 "Free Gemini quota exhausted — try again tomorrow"` instead of switching to paid credits.
-2. **`supabase/functions/batch-generate-content/index.ts`** — same treatment.
-3. Add an env flag `ALLOW_PAID_AI_FALLBACK` (default **false**). The paid path only runs if you explicitly flip it on.
-4. **Chatbot** (`supabase/functions/chatbot/index.ts`) already uses your own `GEMINI_API_KEY` directly (not the gateway) — confirmed, no Lovable cost. I will additionally:
-   - swap model `gemini-2.5-flash` → `gemini-2.5-flash-lite` (cheaper on your own Google quota too)
-   - drop `maxOutputTokens` 512 → 256
-   - add a soft per-IP cap (20 messages/IP/day) using a tiny `chatbot_rate_limit` table — over the cap, the bot falls back to "call/WhatsApp +91 84282 97982".
+---
 
-Result: app-side AI spend ≈ **0 credits/month** in normal use; chatbot still works for real visitors; admin AI generation still works until Google's free daily quota runs out, then stops cleanly.
+## Fix plan (no destructive changes, opt-in shortcuts)
 
-### C. Cloud (~42 credits/month) — what's possible
+### Patch A — Homepage "Quick Call-Back" strip (biggest lever)
+Add a 2-field `QuickEnquiryForm`-style card **above** the full `HeroBookingPanel` on the homepage:
+- Fields: Name + Phone (+ optional From/To free-text).
+- Uses the same `create_public_booking` RPC with `special_notes = "Homepage quick callback"`.
+- Headline: "Call me back in 5 minutes — no email needed."
+- Keeps full booking panel below for users who want instant quote.
 
-Lovable Cloud Postgres bills mostly for **uptime**, not per-query. You cannot get this to 0 without disabling Cloud, which **deletes all bookings, admin data, and chatbot history** and breaks:
-- the booking form
-- admin dashboard
-- visitor counter
-- WhatsApp webhook
-- contact form storage
+### Patch B — Soften the homepage booking gates
+In `HeroBookingPanel.handleSearch`:
+- If pickup/drop text is entered but `coordinates` are missing, **fall back** to a "we'll confirm by call" flow that opens a slimmed `BookingForm` with `distance = 0` and `total_fare = 0` instead of toasting an error.
+- Show inline hint under the input: *"Pick a suggestion from the dropdown for instant fare, or just type and we'll call you."*
 
-I will NOT touch Cloud without your explicit "disable Cloud" instruction.
+### Patch C — Make email optional in `BookingForm`
+- Loosen Zod schema: `email: z.union([z.literal(''), z.string().email()]).optional()`.
+- If empty, send a synthetic `noemail+<phone>@cabschennai.in` to satisfy the RPC's non-empty check (or relax the RPC's email length check to allow empty — separate migration).
+- Label changes to *"Email (optional)"*.
 
-Small efficiency wins I will apply:
-- `useVisitorCounter.tsx` — change `sessionStorage` guard to a daily `localStorage` key so returning visitors don't re-hit `track-visitor` each tab.
-- Confirm `canonicalGuard.ts` throttle is intact (one POST per session max).
+### Patch D — Remove blocking WhatsApp popup, replace with click-to-open button
+- Don't auto-`window.open` WhatsApp inside `handleSubmit`.
+- Show it as a prominent button on the `ConfirmationModal`: *"Send confirmation to my WhatsApp"*. User-initiated → never blocked.
 
-These trim Cloud function/egress, not the always-on compute charge.
+### Patch E — Mobile LCP fix
+- Reduce skeleton `min-h-[720px]` to `min-h-[520px]` on mobile (the actual hydrated panel is shorter than 720px until service type expands), so the booking card is visible on the first screen.
+- Optionally collapse the "Quick Links" nav row on mobile.
 
-### D. The "truly $0" option (only if you ask for it explicitly)
+### Patch F — reCAPTCHA resilience on production
+- Add the same 5-second readiness timeout that already exists for `executeAsync` to the *initial load* path: if `grecaptcha` doesn't appear in 5s, flip to `canBypass = true` and log it server-side via `verify-recaptcha` (still scored, just never blocks the submit).
+- Net effect: no user ever sees "Loading security verification…" stuck forever.
 
-If you want **zero credits/day from the app**, the only path is:
-- Disable Lovable Cloud (Connectors → Lovable Cloud → Disable).
-- Replace the booking form with a `wa.me/918428297982` + `mailto:` flow (no backend).
-- Remove chatbot, voice assistant, admin dashboard, visitor counter.
-- Keep the static SEO site only.
+### Patch G — Funnel telemetry (lightweight, no new deps)
+Add named events fired to the existing `track-visitor` edge function (or a new tiny `track-event` action):
+- `booking_service_selected`
+- `booking_locations_filled`
+- `booking_search_clicked`
+- `booking_search_blocked` (with reason: `no_coords` / `no_distance` / `no_datetime`)
+- `quotation_opened`
+- `vehicle_selected`
+- `booking_form_opened`
+- `booking_submitted_ok` / `booking_submitted_error`
 
-**This is destructive and irreversible — all booking history and admin data is wiped.** I will only do this if you say "yes, disable Cloud and strip dynamic features."
+Report surfaced in `Admin → Reports` as a simple daily funnel.
 
-## Expected outcome after Plan B + C
+### Patch H — Admin nudge for stale pendings
+Add a one-glance card in `Admin` showing pending bookings older than 6 h with a "Mark contacted / cancel / confirm" button. Stops the silent attrition of March-style pendings.
 
-| Bucket | Now (per month) | After |
-|---|---|---|
-| Lovable Agent (you talking to me) | 884 | depends on your usage |
-| App AI Gateway | 67 | ~0 |
-| Cloud (Postgres + functions) | 42 | ~40 |
-| **App-side total** | **~109/month (~3.6/day)** | **~40/month (~1.3/day)** |
+---
 
-The "Jun 21 = 15.7 credits" day will look more like **~1.5 credits/day** for app activity, plus whatever you spend chatting with me.
+## Order I'd ship (lowest risk → highest impact)
 
-## Files I will change in build mode
+1. **Patch A** (Quick Call-Back strip) — fastest win, isolated component.
+2. **Patch C + D + E** (email optional, WhatsApp click-to-open, mobile LCP) — small edits to existing flow, immediate friction drop.
+3. **Patch B** (soften gates) — touches `handleSearch`, validate carefully.
+4. **Patch F** (reCAPTCHA timeout) — small, prod-only effect.
+5. **Patch G** (telemetry) — so we can measure A–F.
+6. **Patch H** (admin pending nudge) — ops hygiene.
 
-- `supabase/functions/generate-location-content/index.ts` — remove gateway fallback, add `ALLOW_PAID_AI_FALLBACK` guard.
-- `supabase/functions/batch-generate-content/index.ts` — same.
-- `supabase/functions/chatbot/index.ts` — model → `gemini-2.5-flash-lite`, tokens 256, per-IP daily cap.
-- New migration — `chatbot_rate_limit` table (date + ip + count) with RLS + grants per project rules.
-- `src/hooks/useVisitorCounter.tsx` — daily-key localStorage guard.
-- `audits/cost-reduction.md` — written record of what changed and why.
+## What I will NOT touch
+- The `create_public_booking` RPC contract, RLS, notification token flow, or any security-fix code already shipped.
+- SEO/sitemap/prerender pipeline.
+- Pricing logic.
+- Admin auth, roles, or activity logs.
 
-No visitor-facing UI changes. Booking form, chatbot, voice assistant, admin tools all keep working.
+## How we'll verify
+- Manually run the homepage flow on mobile viewport with Playwright (screenshot each step).
+- Confirm a quick-callback submission appears in `bookings` with `status=pending` and a `CC…` reference.
+- Confirm Admin still receives the notification (token path unchanged).
+- Watch funnel telemetry for 48 h after deploy to see where the next biggest drop sits.
 
-## I need you to confirm before I implement
-
-1. **Apply Plan B + C** (disable paid AI fallback, swap chatbot model, add rate limit, trim visitor counter) — yes?
-2. **Chatbot daily cap at 20 messages per IP** — OK, or different number?
-3. **Leave Lovable Cloud enabled** (keeps booking/admin working, ~40 credits/month floor) — confirm yes.
-
-Reply "yes, apply" and I'll switch to build mode and ship it. If you also want the destructive "disable Cloud" path, say so separately and I'll plan that as its own change.
+Approve and I'll start with **Patch A** (homepage Quick Call-Back) and bundle **C + D + E** in the same batch.
