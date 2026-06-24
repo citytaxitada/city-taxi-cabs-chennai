@@ -13,7 +13,7 @@ const HomepageQuickCallback = lazy(() => import("@/components/HomepageQuickCallb
 // visible above the fold on phones (was 720px → pushed CTA below the fold).
 const BookingPanelSkeleton = () => (
   <div
-    className="max-w-4xl mx-auto rounded-xl border-2 border-primary/20 shadow-xl bg-gradient-to-br from-background via-background to-primary/5 min-h-[520px] md:min-h-[480px]"
+    className="max-w-4xl mx-auto rounded-xl border-2 border-primary/20 shadow-xl bg-gradient-to-br from-background via-background to-primary/5 min-h-[420px] md:min-h-[460px]"
     aria-hidden="true"
   />
 );
@@ -33,8 +33,16 @@ const Hero = () => (
   >
     <div className="container px-2 sm:px-4">
       <div className="max-w-4xl mx-auto text-center mb-6 md:mb-10">
-        <h1 className="hero-title text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 md:mb-5 bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary text-center px-2">
-          Cabs in Chennai - Outstation &amp; Airport Drop Taxi Service
+{/*
+          LCP-critical H1: must match the prerendered #static-home-hero H1
+          BYTE-FOR-BYTE (same em-dash, same string) so the browser keeps
+          its initial LCP candidate after React mounts. Solid `text-primary`
+          color — DO NOT use `text-transparent bg-clip-text` here, Chrome
+          excludes transparent text from LCP candidates and the score
+          collapses to the lazy booking panel (~2.5s+ on mobile).
+        */}
+        <h1 className="hero-title text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 md:mb-5 text-primary text-center px-2">
+          Cabs in Chennai — Outstation &amp; Airport Drop Taxi Service
         </h1>
         <p className="text-sm sm:text-base md:text-lg text-muted-foreground mb-4 md:mb-6 text-center px-2 hero-description">
           Book round trip taxi in Chennai from ₹13/km. One way cab, drop taxi, airport transfers. 24/7 service across Chennai, Gummidipoondi, Tamil Nadu, Puducherry, Sri City, Tada, Sullurupeta, Nadiupeta, Nellore, Tirupati, Sri Kalahasthi &amp; Andhra Pradesh
