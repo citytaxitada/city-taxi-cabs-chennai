@@ -273,6 +273,29 @@ export function BookingsTable({ statusFilter: parentStatusFilter = 'all', onStat
 
   return (
     <div className="space-y-4">
+      {stalePending.length > 0 && (
+        <Card className="border-2 border-yellow-500/60 bg-yellow-50/60 dark:bg-yellow-950/20">
+          <CardContent className="p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <div className="font-semibold text-yellow-800 dark:text-yellow-200">
+                ⚠️ {stalePending.length} pending booking{stalePending.length === 1 ? '' : 's'} over 2 hours old
+              </div>
+              <div className="text-xs text-yellow-700 dark:text-yellow-300 mt-0.5">
+                Call these customers now — slow follow-up is the #1 cancellation driver.
+              </div>
+            </div>
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => setLocalStatusFilter('pending')}
+              className="border-yellow-600 text-yellow-800 hover:bg-yellow-100"
+            >
+              Review pending
+            </Button>
+          </CardContent>
+        </Card>
+      )}
+
       {/* Filters & Export */}
       <div className="flex flex-col sm:flex-row gap-4">
         <Button 
