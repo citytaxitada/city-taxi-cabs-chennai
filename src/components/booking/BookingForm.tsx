@@ -261,6 +261,7 @@ export const BookingForm = ({
 
       onSubmitSuccess(booking.booking_reference, tripDetails.pickupDate, tripDetails.pickupTime);
     } catch (error: any) {
+      trackFunnel("booking_failed", { reason: error?.code || "unknown" });
       console.error('❌ [BOOKING] Error:', error.message || 'Unknown error');
       
       // Only show error toast if we haven't already shown one (avoid double errors)
