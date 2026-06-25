@@ -163,11 +163,13 @@ export const BookingForm = ({
   };
 
   const handleSubmit = async () => {
+    trackFunnel("booking_submitted", { service: tripDetails?.serviceType });
     // Verify reCAPTCHA first
     const isVerified = await verifyRecaptcha();
     if (!isVerified) return;
 
     setLoading(true);
+    
     
     try {
       // Create booking record with proper type mapping
