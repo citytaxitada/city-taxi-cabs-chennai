@@ -12,6 +12,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Calendar } from "@/components/ui/calendar";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { trackFunnel } from "@/lib/funnelTelemetry";
 
 // Lazy load heavy components for better FCP/LCP
 const RouteMap = lazy(() => import("@/components/RouteMap").then(m => ({
