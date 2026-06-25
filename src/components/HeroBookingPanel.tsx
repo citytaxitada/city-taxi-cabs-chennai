@@ -12,6 +12,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Calendar } from "@/components/ui/calendar";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { trackFunnel } from "@/lib/funnelTelemetry";
 
 // Lazy load heavy components for better FCP/LCP
 const RouteMap = lazy(() => import("@/components/RouteMap").then(m => ({
@@ -250,41 +251,65 @@ const HeroBookingPanel = () => {
 
   // Memoize validity check to prevent re-renders
   const hasValidLocations = useMemo(() => pickupLocations[0]?.coordinates && dropoffLocations[dropoffLocations.length - 1]?.coordinates, [pickupLocations, dropoffLocations]);
+  const scrollToCallback = () => {
+    const el = document.getElementById("quick-callback");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  };
+
   const handleSearch = useCallback(() => {
     // Validation
     if (!serviceType) {
       toast.error("Please select a service type");
+      trackFunnel("search_blocked", { reason: "no_service_type" });
       return;
     }
-    if (!pickupLocations[0]?.coordinates) {
-      toast.error("Please enter a valid pickup location");
+    if (!pickupLocations[0]?.value || !dropoffLocations[dropoffLocations.length - 1]?.value) {
+      toast.error("Please enter pickup and drop-off locations");
+      trackFunnel("search_blocked", { reason: "no_location_text" });
       return;
     }
-    if (!dropoffLocations[dropoffLocations.length - 1]?.coordinates) {
-      toast.error("Please enter a valid drop-off location");
+    // SOFTENED GATES (Patch B): if user typed locations but Google didn't
+    // attach coordinates (offline / API blocked / typed too fast), don't
+    // dead-end — nudge them to the Quick Callback strip instead of silently
+    // refusing to book.
+    if (!pickupLocations[0]?.coordinates || !dropoffLocations[dropoffLocations.length - 1]?.coordinates) {
+      toast.info("We'll call you back to confirm this trip — please share your number below.");
+      trackFunnel("search_blocked", { reason: "no_coords_fallback_callback" });
+      scrollToCallback();
       return;
     }
     if (!pickupDate || !pickupTime) {
       toast.error("Please select pickup date and time");
+      trackFunnel("search_blocked", { reason: "no_datetime" });
       return;
     }
     if (!distance || distance === 0) {
-      toast.error("Please wait for route calculation to complete");
+      // Distance calc still pending — instead of blocking, offer callback.
+      toast.info("Route is still calculating. Share your number for a call-back with a fast quote.");
+      trackFunnel("search_blocked", { reason: "no_distance_fallback_callback" });
+      scrollToCallback();
       return;
     }
     if (serviceType === "local-cab" && !rentalPackage) {
       toast.error("Please select a rental package");
+      trackFunnel("search_blocked", { reason: "no_rental_package" });
       return;
     }
+    trackFunnel("search_clicked", { service_type: serviceType, distance_km: Math.round(distance) });
     setShowQuotationModal(true);
   }, [serviceType, pickupLocations, dropoffLocations, pickupDate, pickupTime, distance, rentalPackage]);
   const handleVehicleSelect = useCallback((vehicle: any, price: number) => {
+    trackFunnel("vehicle_selected", { vehicle: vehicle?.name, price });
     setSelectedVehicle(vehicle);
     setQuotedPrice(price);
     setShowQuotationModal(false);
     setShowBookingForm(true);
+    trackFunnel("booking_form_opened");
   }, []);
   const handleBookingSuccess = useCallback((ref: string, date: string, time: string) => {
+    trackFunnel("booking_succeeded", { ref });
     setBookingReference(ref);
     setBookingDate(date);
     setBookingTime(time);

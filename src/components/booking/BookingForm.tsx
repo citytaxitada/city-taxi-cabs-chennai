@@ -10,6 +10,7 @@ import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { ReCaptcha, ReCaptchaHandle } from "@/components/ReCaptcha";
+import { trackFunnel } from "@/lib/funnelTelemetry";
 
 interface BookingFormProps {
   open: boolean;
@@ -162,11 +163,13 @@ export const BookingForm = ({
   };
 
   const handleSubmit = async () => {
+    trackFunnel("booking_submitted", { service: tripDetails?.serviceType });
     // Verify reCAPTCHA first
     const isVerified = await verifyRecaptcha();
     if (!isVerified) return;
 
     setLoading(true);
+    
     
     try {
       // Create booking record with proper type mapping
@@ -258,6 +261,7 @@ export const BookingForm = ({
 
       onSubmitSuccess(booking.booking_reference, tripDetails.pickupDate, tripDetails.pickupTime);
     } catch (error: any) {
+      trackFunnel("booking_failed", { reason: error?.code || "unknown" });
       console.error('❌ [BOOKING] Error:', error.message || 'Unknown error');
       
       // Only show error toast if we haven't already shown one (avoid double errors)
