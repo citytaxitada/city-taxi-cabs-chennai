@@ -10,6 +10,7 @@ import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { ReCaptcha, ReCaptchaHandle } from "@/components/ReCaptcha";
+import { trackFunnel } from "@/lib/funnelTelemetry";
 
 interface BookingFormProps {
   open: boolean;
