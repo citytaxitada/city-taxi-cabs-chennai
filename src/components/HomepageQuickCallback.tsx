@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/card";
 import { Phone, Loader2, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { trackFunnel } from "@/lib/funnelTelemetry";
 
 /**
  * Homepage Quick Call-Back strip — 2-field lead capture above the full
