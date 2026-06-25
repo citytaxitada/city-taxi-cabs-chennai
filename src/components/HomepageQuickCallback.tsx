@@ -47,8 +47,8 @@ const HomepageQuickCallback = () => {
 
       const payload = {
         service_type: "outstation_oneway" as const,
-        pickup_locations: [{ address: fromTxt }] as unknown as never,
-        dropoff_locations: [{ address: toTxt }] as unknown as never,
+        pickup_locations: [{ id: 1, value: fromTxt }] as unknown as never,
+        dropoff_locations: [{ id: 1, value: toTxt }] as unknown as never,
         pickup_date: tomorrow.toISOString().split("T")[0],
         pickup_time: "09:00",
         customer_name: parsed.data.customer_name,

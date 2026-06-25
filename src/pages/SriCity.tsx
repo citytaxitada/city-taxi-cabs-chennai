@@ -258,7 +258,7 @@ const SriCity = () => {
           {
             "@type": "Question",
             name: "What is the fare for cabs from Sri City to Chennai?",
-            acceptedAnswer: { "@type": "Answer", text: "One-way drop taxi from Sri City to Chennai starts at ₹2,800 (sedan) and ₹4,800 (SUV). Round-trip outstation cabs start at ₹4,500 sedan / ₹6,600 SUV. Tolls extra." },
+            acceptedAnswer: { "@type": "Answer", text: "One-way drop taxi from Sri City to Chennai starts at ₹3,000 (sedan) and ₹4,800 (SUV). Round-trip outstation cabs start at ₹4,500 sedan / ₹6,600 SUV. Tolls extra." },
           },
           {
             "@type": "Question",
