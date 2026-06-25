@@ -86,6 +86,7 @@ const HomepageQuickCallback = () => {
 
       setReference(data?.booking_reference ?? null);
       setDone(true);
+      trackFunnel("quick_callback_submitted", { ref: data?.booking_reference });
       toast.success(
         data?.booking_reference
           ? `We'll call you in 5 minutes — Ref ${data.booking_reference}`
