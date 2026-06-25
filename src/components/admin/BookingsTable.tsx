@@ -212,6 +212,16 @@ export function BookingsTable({ statusFilter: parentStatusFilter = 'all', onStat
     deleted: bookings.filter(b => b.deleted_at).length,
   };
 
+  // Patch H: pending bookings older than 2h that admin hasn't acted on.
+  // Surface a banner so leads aren't lost to slow follow-up (root cause of
+  // the Apr–Jun cancellation spike).
+  const staleThresholdMs = 2 * 60 * 60 * 1000;
+  const stalePending = bookings.filter(b =>
+    b.status === 'pending' &&
+    !b.deleted_at &&
+    (Date.now() - new Date(b.created_at).getTime()) > staleThresholdMs
+  );
+
   // Pagination
   const totalPages = Math.ceil(filteredBookings.length / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;
