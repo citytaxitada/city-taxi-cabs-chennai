@@ -119,7 +119,7 @@ const HomepageQuickCallback = () => {
   }
 
   return (
-    <Card className="max-w-4xl mx-auto p-3 sm:p-4 mb-3 border-2 border-primary/30 bg-gradient-to-r from-primary/5 to-secondary/5">
+    <Card id="quick-callback" className="max-w-4xl mx-auto p-3 sm:p-4 mb-3 border-2 border-primary/30 bg-gradient-to-r from-primary/5 to-secondary/5 scroll-mt-24">
       <div className="flex items-center gap-2 mb-2 justify-center sm:justify-start">
         <Phone className="h-4 w-4 text-primary" />
         <h2 className="text-sm sm:text-base font-bold">
