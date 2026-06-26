@@ -1,120 +1,86 @@
-# Booking Conversion — Root Cause Audit & Fix Plan
+## Goal
 
-## What the data shows
+Make pricing uniform across the site with these canonical rates:
 
-| Month | Pending | Cancelled | Completed | Total |
-|---|---|---|---|---|
-| Jan 2026 | 0 | 0 | 1 | 1 |
-| Feb 2026 | 1 | 0 | 5 | **6** |
-| Mar 2026 | 6 | 1 | 1 | **8** |
-| Apr 2026 | 1 | 1 | 0 | 2 |
-| May 2026 | 0 | 1 | 0 | 1 |
-| Jun 2026 | 1 | 0 | 0 | 1 |
+- **Sedan:** Airport from ₹800 · Outstation One-Way ₹15/km · Round Trip ₹14/km Driver allowance ₹500 for Sedan
+- **SUV (unchanged per-km):** ₹20/km one-way, ₹17/km round trip (only confirming, please flag if you want these changed too) SUV one way ₹22/km round trip ₹18/km Driver allowance ₹700 for SUV
+- **Airport Transfer Slabs (new):** Sedan and SUV tables exactly as supplied below.
 
-So bookings did not "stop" — Feb–Mar averaged 6–8/mo and **collapsed** from Apr onward. That timing lines up with the migration to `create_public_booking` RPC + reCAPTCHA + notification-token hardening. Cross-checked against code: no insert breakage today, but the funnel has multiple silent dead-ends users can fall into.
+### New Airport Slabs
 
-## Root causes (ranked)
 
-### 1. Homepage flow is 9 steps before submit — no shortcut
-`Hero → HeroBookingPanel → QuotationModal → BookingForm` requires:
-service pill → pickup (Google autocomplete) → drop (Google autocomplete) → date → time → Search → pick vehicle → name/phone/email/address → reCAPTCHA → submit → WhatsApp popup. The 2-field `QuickEnquiryForm` (name + phone) exists but **only on route pages**, not on the homepage where 80% of paid/SEO traffic lands.
+| Up-to km | Sedan   | SUV  |
+| -------- | ------- | ---- |
+| 10       | 700     | 1500 |
+| 15       | **800** | 1500 |
+| 20       | 1000    | 1700 |
+| 25       | 1200    | 1700 |
+| 30       | 1300    | 1700 |
+| 35       | 1500    | 1800 |
+| 40       | 1500    | 1900 |
+| 45       | 1600    | 2100 |
+| 50       | 1700    | 2300 |
+| 55       | 1800    | 2500 |
+| 60       | 1900    | 2900 |
+| 120      | 2300    | 5100 |
 
-### 2. Hard gates that silently kill the click
-`HeroBookingPanel.handleSearch` blocks unless **all** of these are true:
-- `pickupLocations[0].coordinates` present (requires user to *click* a Google Places suggestion — typing & blurring sets value but not coords)
-- `dropoffLocations[...].coordinates` present (same)
-- `distance > 0` (requires Google Directions API success in `RouteMap`)
 
-If Google Maps script is slow/blocked/over-quota, or the user types "Velachery" and hits Search without picking a suggestion, they see a toast and bounce. No fallback path.
+## Changes
 
-### 3. Email is mandatory in BookingForm
-`bookingSchema` requires a valid email. Mobile users routinely abandon when forced to type an email for a cab booking.
+### 1. Booking engine (price calc)
 
-### 4. WhatsApp `window.open` after submit
-Triggered only if phone starts with `+`. On mobile Chrome/Safari it's often blocked or steals focus from the confirmation modal — feels broken.
+- `src/components/HeroBookingPanel.tsx` — replace inline airport ladder with new slabs; one-way sedan formula → base ₹2,450 for 130 km then **₹15/km**; round-trip sedan → base ₹4,000 for 250 km then **₹14/km**.
+- `src/components/booking/QuotationModal.tsx` — update `airportSlabs` (sedan + SUV), `outstationPricing.sedan` to `{ baseKm: 130, basePrice: 2250, extraPerKm: 15 }`, round-trip block to ₹14/km.
 
-### 5. Mobile LCP layout pushes the form below the fold
-`BookingPanelSkeleton` reserves `min-h-[720px]` on mobile. H1 + nav pills + 720px skeleton = the booking card is well below the fold on a phone, before the panel even hydrates.
+### 2. Database (admin dashboard pricing — Lovable Cloud)
 
-### 6. No funnel telemetry
-We cannot see *where* users drop (service pill clicked? location typed but no coords? Search button error toast? Quotation opened but no vehicle selected? BookingForm opened but submit never fired?). Without this we are guessing.
+Migration to:
 
-### 7. reCAPTCHA on production blocks if Google script fails
-On `cabschennai.in` there is no bypass — if grecaptcha is slow or AdBlock removes it, the "Loading security verification…" sits forever and the submit button stays disabled-feeling.
+- Truncate & re-seed `airport_transfer_slabs` for sedan + suv with the table above (keep maxi_cab as-is).
+- Update `outstation_pricing`: sedan one-way `base_price=2250, extra_per_km=15`; sedan round-trip `extra_per_km=14`.
+- Update `pricing_rules.sedan_rate` where it currently equals 14 → 15 (one-way base routes).
 
-### 8. Many March bookings sit at `pending` forever
-6 of 8 March bookings = pending. Suggests an ops gap (no admin follow-up → repeat customers don't return). Out of scope for code, but worth flagging.
+Admin UIs (`AirportTransferSlabsManager`, `OutstationPricingManager`, `PricingRulesManager`) read from these tables so they update automatically.
 
----
+### 3. Tariff page (`src/pages/Tariff.tsx`)
 
-## Fix plan (no destructive changes, opt-in shortcuts)
+- Hero "Quick Pricing Summary" cards: Sedan one-way ₹15/km, round trip ₹14/km, airport min ₹800.
+- One-way & round-trip rate tables: sedan extraKm ₹15/₹14.
+- FAQ answers (₹14 → ₹15 one-way, ₹13 → ₹14 RT, airport ₹600 → ₹800).
+- Schema description + meta title/description.
+- All inline `₹14/km` / `₹13/km` / `From ₹14/km` cards.
 
-### Patch A — Homepage "Quick Call-Back" strip (biggest lever)
-Add a 2-field `QuickEnquiryForm`-style card **above** the full `HeroBookingPanel` on the homepage:
-- Fields: Name + Phone (+ optional From/To free-text).
-- Uses the same `create_public_booking` RPC with `special_notes = "Homepage quick callback"`.
-- Headline: "Call me back in 5 minutes — no email needed."
-- Keeps full booking panel below for users who want instant quote.
+### 4. SEO config + per-page metadata
 
-### Patch B — Soften the homepage booking gates
-In `HeroBookingPanel.handleSearch`:
-- If pickup/drop text is entered but `coordinates` are missing, **fall back** to a "we'll confirm by call" flow that opens a slimmed `BookingForm` with `distance = 0` and `total_fare = 0` instead of toasting an error.
-- Show inline hint under the input: *"Pick a suggestion from the dropdown for instant fare, or just type and we'll call you."*
+Update `src/config/seoConfig.ts` and the inline titles/descriptions on:
+`Index.tsx`, `OneWayCabChennai.tsx`, `RoundTripTaxiChennai.tsx`, `OutstationTaxiChennai.tsx`, `DropTaxiChennai.tsx`, `AirportTransfers.tsx`, `ChennaiAirportDropTaxi.tsx`, `BookReliableCab.tsx`, `BookReliableCabsAlias.tsx`, `Locations.tsx`, `Tariff.tsx`, `ChennaiToTrichyLanding.tsx`.
 
-### Patch C — Make email optional in `BookingForm`
-- Loosen Zod schema: `email: z.union([z.literal(''), z.string().email()]).optional()`.
-- If empty, send a synthetic `noemail+<phone>@cabschennai.in` to satisfy the RPC's non-empty check (or relax the RPC's email length check to allow empty — separate migration).
-- Label changes to *"Email (optional)"*.
+- Sedan rate: ₹14 → ₹15 (one-way contexts), ₹13 → ₹14 (RT contexts).
+- Airport "from ₹599/₹600" → "from ₹800" in titles/descriptions where it refers to the sedan min slab. (Note: ₹599 currently anchors a marketing hook; if you want to keep ₹599 as a "from" price for sub-10 km zones, tell me and I'll preserve it — otherwise standardising to ₹800.)
+- `index.html` `<meta description>` and prerender intro: "₹13/km" → "₹14/km".
 
-### Patch D — Remove blocking WhatsApp popup, replace with click-to-open button
-- Don't auto-`window.open` WhatsApp inside `handleSubmit`.
-- Show it as a prominent button on the `ConfirmationModal`: *"Send confirmation to my WhatsApp"*. User-initiated → never blocked.
+### 5. Static SEO + content surfaces
 
-### Patch E — Mobile LCP fix
-- Reduce skeleton `min-h-[720px]` to `min-h-[520px]` on mobile (the actual hydrated panel is shorter than 720px until service type expands), so the booking card is visible on the first screen.
-- Optionally collapse the "Quick Links" nav row on mobile.
+- `public/llms.txt` — sedan ₹14 → ₹15, drop taxi "from ₹14/km" → "from ₹15/km", airport "from ₹599" → "from ₹800".
+- `scripts/vite-plugin-prerender.mjs` — any hard-coded ₹14/₹13 in titles/descriptions.
+- Route content / FAQs that quote per-km: `src/data/routeContent.ts`, `src/data/reverseRouteContent.ts`, `src/data/routeDetails.ts`, `src/data/sriCityHubPages.ts`.
+- Pages with inline copy quoting old rates: `OneWayCabChennai`, `RoundTripTaxiChennai`, `DropTaxiChennai`, `OutstationTaxiChennai`, `AirportTransfers`, `ChennaiAirportDropTaxi`, `ChennaiToBangaloreTaxi`, `ChennaiToTirupatiCab`, `ChennaiToPondicherryOneWay/RoundTrip/TourPackage/Taxi`, `PondicherryToChennaiTaxi`, `ChennaiAirportToPondicherryTaxi`, `TempoTravellerChennai` (sedan refs only), `LuxuryCarRental`, `CorporateCabChennai`, `NightTaxiChennai`, `Blog.tsx`, `FAQPage.tsx`, `About.tsx`, `TravelGuide.tsx`, `Contact.tsx`, `HotelComparison.tsx`, `LocalityPage.tsx`, `TNLocationPage.tsx`, `TNLocationsIndex.tsx`, `Locations.tsx`, `TamilNaduDistrictHubs.tsx`, `internalLinksMap.ts`, `routes/RoutePageTemplate.tsx`, `routes/ReverseRoutePage.tsx`.
 
-### Patch F — reCAPTCHA resilience on production
-- Add the same 5-second readiness timeout that already exists for `executeAsync` to the *initial load* path: if `grecaptcha` doesn't appear in 5s, flip to `canBypass = true` and log it server-side via `verify-recaptcha` (still scored, just never blocks the submit).
-- Net effect: no user ever sees "Loading security verification…" stuck forever.
+### 6. Assistants & support widgets
 
-### Patch G — Funnel telemetry (lightweight, no new deps)
-Add named events fired to the existing `track-visitor` edge function (or a new tiny `track-event` action):
-- `booking_service_selected`
-- `booking_locations_filled`
-- `booking_search_clicked`
-- `booking_search_blocked` (with reason: `no_coords` / `no_distance` / `no_datetime`)
-- `quotation_opened`
-- `vehicle_selected`
-- `booking_form_opened`
-- `booking_submitted_ok` / `booking_submitted_error`
+- `src/components/Chatbot.tsx` — pricing dict: `airport: "₹800 min"`, `oneway: "₹15/km"`, `roundtrip: "₹14/km"`.
+- `supabase/functions/chatbot/index.ts` — knowledge-base block with same numbers + updated knowledge timestamp.
+- `src/components/VoiceAssistant.tsx` — spoken/displayed rates (₹14 → ₹15, ₹13 → ₹14, airport min ₹800).
+- `src/components/FAQ.tsx`, `src/components/HomepageQuickCallback.tsx`, `src/components/HeroBookingPanel.tsx` quote copy.
 
-Report surfaced in `Admin → Reports` as a simple daily funnel.
+### 7. Verification
 
-### Patch H — Admin nudge for stale pendings
-Add a one-glance card in `Admin` showing pending bookings older than 6 h with a "Mark contacted / cancel / confirm" button. Stops the silent attrition of March-style pendings.
+- Build + run `tsgo` and tests.
+- `rg "₹13/km|₹14/km(?!.*SUV)"` to catch leftover sedan refs.
+- Visual check `/tariff`, `/airport-transfers`, `/one-way-cab-chennai`, `/round-trip-taxi-chennai`, `/`.
 
----
+## Open questions (please confirm before I build)
 
-## Order I'd ship (lowest risk → highest impact)
-
-1. **Patch A** (Quick Call-Back strip) — fastest win, isolated component.
-2. **Patch C + D + E** (email optional, WhatsApp click-to-open, mobile LCP) — small edits to existing flow, immediate friction drop.
-3. **Patch B** (soften gates) — touches `handleSearch`, validate carefully.
-4. **Patch F** (reCAPTCHA timeout) — small, prod-only effect.
-5. **Patch G** (telemetry) — so we can measure A–F.
-6. **Patch H** (admin pending nudge) — ops hygiene.
-
-## What I will NOT touch
-- The `create_public_booking` RPC contract, RLS, notification token flow, or any security-fix code already shipped.
-- SEO/sitemap/prerender pipeline.
-- Pricing logic.
-- Admin auth, roles, or activity logs.
-
-## How we'll verify
-- Manually run the homepage flow on mobile viewport with Playwright (screenshot each step).
-- Confirm a quick-callback submission appears in `bookings` with `status=pending` and a `CC…` reference.
-- Confirm Admin still receives the notification (token path unchanged).
-- Watch funnel telemetry for 48 h after deploy to see where the next biggest drop sits.
-
-Approve and I'll start with **Patch A** (homepage Quick Call-Back) and bundle **C + D + E** in the same batch.
+1. **SUV per-km rates** — leave at ₹20 one-way / ₹17 round trip, right? (Only airport slabs change for SUV.) change to **SUV per-km rates** — leave at ₹22 one-way / ₹18 round trip,
+2. **Airport "₹599 from" marketing line** — replace with ₹800 everywhere, or keep ₹599 as the sub-10 km headline? Your new slab has 0–10 km at ₹700, so ₹599 is no longer accurate either way; safest is to retire it. okay
+3. **Maxi cab / Tempo / Luxury** rates — no changes, correct? right
