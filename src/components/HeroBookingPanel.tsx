@@ -231,14 +231,26 @@ const HeroBookingPanel = () => {
     let fare = 0;
     const normalizedType = serviceType.toLowerCase().replace(/-/g, '_');
     if (normalizedType === "airport_transfer" || normalizedType === "airport-transfer") {
-      // Airport Transfer - Sedan pricing slabs
-      if (distanceKm <= 10) fare = 600;else if (distanceKm <= 15) fare = 700;else if (distanceKm <= 20) fare = 800;else if (distanceKm <= 25) fare = 950;else if (distanceKm <= 30) fare = 1200;else if (distanceKm <= 40) fare = 1400;else if (distanceKm <= 50) fare = 1600;else fare = 1800;
+      // Airport Transfer - Sedan pricing slabs (Jun 2026)
+      if (distanceKm <= 10) fare = 700;
+      else if (distanceKm <= 15) fare = 800;
+      else if (distanceKm <= 20) fare = 1000;
+      else if (distanceKm <= 25) fare = 1200;
+      else if (distanceKm <= 30) fare = 1300;
+      else if (distanceKm <= 35) fare = 1500;
+      else if (distanceKm <= 40) fare = 1500;
+      else if (distanceKm <= 45) fare = 1600;
+      else if (distanceKm <= 50) fare = 1700;
+      else if (distanceKm <= 55) fare = 1800;
+      else if (distanceKm <= 60) fare = 1900;
+      else if (distanceKm <= 75) fare = 2100;
+      else fare = 2300;
     } else if (normalizedType === "outstation_oneway" || normalizedType === "outstation-oneway" || normalizedType === "luxury") {
-      // Outstation One-Way / Luxury - Sedan: base 2220 for 130km, then ₹14/km
-      fare = distanceKm <= 130 ? 2220 : 2220 + (distanceKm - 130) * 14;
+      // Outstation One-Way / Luxury - Sedan: base 2450 for 130km, then ₹15/km
+      fare = distanceKm <= 130 ? 2450 : 2450 + (distanceKm - 130) * 15;
     } else if (normalizedType === "outstation_roundtrip" || normalizedType === "outstation-roundtrip") {
-      // Outstation Round Trip - Sedan: base 3700 for 250km, then ₹13/km
-      fare = distanceKm <= 250 ? 3700 : 3700 + (distanceKm - 250) * 13;
+      // Outstation Round Trip - Sedan: base 3500 for 250km, then ₹14/km
+      fare = distanceKm <= 250 ? 3500 : 3500 + (distanceKm - 250) * 14;
     } else if (normalizedType === "local_cab" || normalizedType === "local-cab") {
       // Half Day default
       fare = 1800;

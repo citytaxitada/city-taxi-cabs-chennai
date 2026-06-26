@@ -30,33 +30,37 @@ interface QuotationModalProps {
   rentalPackage?: string;
 }
 
-// Airport Transfer pricing slabs (Updated Jan 2026)
+// Airport Transfer pricing slabs (Updated Jun 2026)
 const AIRPORT_TRANSFER_PRICING = {
   sedan: [
-    { maxKm: 10, price: 600 },
-    { maxKm: 15, price: 700 },
-    { maxKm: 20, price: 800 },
-    { maxKm: 25, price: 950 },
-    { maxKm: 30, price: 1200 },
-    { maxKm: 35, price: 1400 },
-    { maxKm: 40, price: 1400 },
+    { maxKm: 10, price: 700 },
+    { maxKm: 15, price: 800 },
+    { maxKm: 20, price: 1000 },
+    { maxKm: 25, price: 1200 },
+    { maxKm: 30, price: 1300 },
+    { maxKm: 35, price: 1500 },
+    { maxKm: 40, price: 1500 },
     { maxKm: 45, price: 1600 },
-    { maxKm: 50, price: 1600 },
-    { maxKm: 60, price: 1800 },
-    { maxKm: 120, price: 2220 },
+    { maxKm: 50, price: 1700 },
+    { maxKm: 55, price: 1800 },
+    { maxKm: 60, price: 1900 },
+    { maxKm: 75, price: 2100 },
+    { maxKm: 120, price: 2300 },
   ],
   suv: [
-    { maxKm: 10, price: 900 },
-    { maxKm: 15, price: 1000 },
-    { maxKm: 20, price: 1200 },
-    { maxKm: 25, price: 1400 },
+    { maxKm: 10, price: 1500 },
+    { maxKm: 15, price: 1500 },
+    { maxKm: 20, price: 1700 },
+    { maxKm: 25, price: 1700 },
     { maxKm: 30, price: 1700 },
     { maxKm: 35, price: 1800 },
-    { maxKm: 40, price: 2000 },
-    { maxKm: 45, price: 2200 },
-    { maxKm: 50, price: 2400 },
-    { maxKm: 60, price: 2700 },
-    { maxKm: 120, price: 4850 },
+    { maxKm: 40, price: 1900 },
+    { maxKm: 45, price: 2100 },
+    { maxKm: 50, price: 2300 },
+    { maxKm: 55, price: 2500 },
+    { maxKm: 60, price: 2900 },
+    { maxKm: 75, price: 3800 },
+    { maxKm: 120, price: 5100 },
   ],
   maxi_cab: [
     { maxKm: 35, price: 3500 },
@@ -70,15 +74,15 @@ const AIRPORT_TRANSFER_PRICING = {
 
 // Outstation One-Way pricing
 const OUTSTATION_ONEWAY_PRICING = {
-  sedan: { baseKm: 130, basePrice: 2220, extraPerKm: 14 },
-  suv: { baseKm: 130, basePrice: 3100, extraPerKm: 20 },
+  sedan: { baseKm: 130, basePrice: 2450, extraPerKm: 15 },
+  suv: { baseKm: 130, basePrice: 3300, extraPerKm: 22 },
   maxi_cab: { baseKm: 250, basePrice: 7000, extraPerKm: 24 },
 };
 
 // Outstation Round Trip pricing (per day)
 const OUTSTATION_ROUNDTRIP_PRICING = {
-  sedan: { baseKm: 250, basePrice: 3650, extraPerKm: 13 },
-  suv: { baseKm: 250, basePrice: 4850, extraPerKm: 17 },
+  sedan: { baseKm: 250, basePrice: 3500, extraPerKm: 14 },
+  suv: { baseKm: 250, basePrice: 5400, extraPerKm: 18 },
   maxi_cab: { baseKm: 250, basePrice: 7000, extraPerKm: 24 },
 };
 
