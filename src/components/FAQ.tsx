@@ -33,7 +33,7 @@ const faqs = [
   },
   {
     question: "Do you provide airport pickup services in Chennai?",
-    answer: "Yes, we specialize in Chennai Airport (MAA) transfers with reliable pickup and drop services. Our drivers track your flight arrivals in real-time and provide meet & greet services at the terminal. Airport transfer fares range from ₹600-₹2,500 depending on your destination within Chennai and vehicle type chosen. We're available 24/7 for all domestic and international flights."
+    answer: "Yes, we specialize in Chennai Airport (MAA) transfers with reliable pickup and drop services. Our drivers track your flight arrivals in real-time and provide meet & greet services at the terminal. Airport transfer fares range from ₹800-₹2,500 depending on your destination within Chennai and vehicle type chosen. We're available 24/7 for all domestic and international flights."
   },
   {
     question: "Are your drivers experienced and verified for outstation trips?",

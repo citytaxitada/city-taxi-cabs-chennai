@@ -273,7 +273,7 @@ const Index = () => {
         "name": "City Cabs Chennai | Outstation Taxi Service | Transparent Pricing",
         "isPartOf": { "@id": "https://cabschennai.in/#website" },
         "about": { "@id": "https://cabschennai.in/#taxiservice" },
-        "description": "Book Chennai outstation cabs with transparent pricing. Airport transfers from ₹600, one-way drops ₹15/km. 24/7 service, professional drivers.",
+        "description": "Book Chennai outstation cabs with transparent pricing. Airport transfers from ₹800, one-way drops ₹15/km. 24/7 service, professional drivers.",
         "datePublished": "2023-01-01",
         "dateModified": currentDate,
         "inLanguage": "en-IN",

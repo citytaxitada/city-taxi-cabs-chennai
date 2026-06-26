@@ -301,7 +301,7 @@ const AirportTransfers = () => {
         ]}
         shareUrl="https://cabschennai.in/airport-transfers"
         shareTitle="Chennai Airport Taxi Service | City Cabs"
-        shareDescription="Chennai Airport taxi from ₹600. 24/7 pickup, flight tracking, meet & greet."
+        shareDescription="Chennai Airport taxi from ₹800. 24/7 pickup, flight tracking, meet & greet."
       />
 
       <main className="min-h-screen bg-background">
