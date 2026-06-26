@@ -20,8 +20,8 @@ const Footer = lazy(() => import("@/components/Footer"));
 const RoundTripTaxiChennai = () => {
   const navigate = useNavigate();
   const pageUrl = "https://cabschennai.in/round-trip-taxi-chennai";
-  const pageTitle = "Round Trip Taxi Chennai ₹13/km | 250km/day All-Inclusive";
-  const pageDescription = "Round trip cab from Chennai — sedan ₹13/km, SUV ₹17/km, 250km/day included, driver bata covered. Temple tours, weekend trips. WhatsApp 84282 97982 · 24/7.";
+  const pageTitle = "Round Trip Taxi Chennai ₹14/km | 250km/day All-Inclusive";
+  const pageDescription = "Round trip cab from Chennai — sedan ₹14/km, SUV ₹18/km, 250km/day included, driver bata covered. Temple tours, weekend trips. WhatsApp 84282 97982 · 24/7.";
 
   // UNIQUE FAQs - completely different from one-way and outstation pages
   const faqs = [
@@ -313,17 +313,17 @@ const RoundTripTaxiChennai = () => {
                   </CardHeader>
                   <CardContent className="grid sm:grid-cols-3 gap-4">
                     <div className="text-center p-3 bg-background rounded-lg">
-                      <p className="text-2xl font-bold text-primary">₹13/km</p>
+                      <p className="text-2xl font-bold text-primary">₹14/km</p>
                       <p className="text-sm text-muted-foreground">Sedan</p>
                       <p className="text-xs text-muted-foreground">250 km/day included</p>
                     </div>
                     <div className="text-center p-3 bg-background rounded-lg">
-                      <p className="text-2xl font-bold text-primary">₹17/km</p>
+                      <p className="text-2xl font-bold text-primary">₹18/km</p>
                       <p className="text-sm text-muted-foreground">SUV</p>
                       <p className="text-xs text-muted-foreground">250 km/day included</p>
                     </div>
                     <div className="text-center p-3 bg-background rounded-lg">
-                      <p className="text-2xl font-bold text-primary">₹20/km</p>
+                      <p className="text-2xl font-bold text-primary">₹22/km</p>
                       <p className="text-sm text-muted-foreground">Tempo Traveller</p>
                       <p className="text-xs text-muted-foreground">240 km/day included</p>
                     </div>

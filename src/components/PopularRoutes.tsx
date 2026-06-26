@@ -112,7 +112,7 @@ const PopularRoutes = () => {
               <Link to="/chennai-to-bangalore-taxi" className="text-primary font-medium hover:underline">
                 Chennai to Bangalore taxi
               </Link>
-              {" "}— together accounting for over 60% of our daily bookings. Each is served by sanitized sedans (from ₹14/km), spacious SUVs (from ₹20/km), and group-friendly Tempo Travellers with transparent per-kilometre pricing and 24/7 WhatsApp support.
+              {" "}— together accounting for over 60% of our daily bookings. Each is served by sanitized sedans (from ₹15/km), spacious SUVs (from ₹22/km), and group-friendly Tempo Travellers with transparent per-kilometre pricing and 24/7 WhatsApp support.
             </p>
             <p className="text-sm text-muted-foreground leading-relaxed text-justify">
               City Cabs Chennai offers reliable <strong>drop taxi service</strong> and <strong>one way cab booking</strong> across South India's most popular intercity corridors. NRI visitors can <strong>pre-book their outstation cab from Chennai</strong> before arriving in India, with flight tracking and meet-and-greet service at the airport — accessible from any time zone worldwide.

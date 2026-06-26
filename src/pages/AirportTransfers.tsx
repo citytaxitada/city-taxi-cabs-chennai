@@ -209,7 +209,7 @@ const AirportTransfers = () => {
         "@id": "https://cabschennai.in/airport-transfers#webpage",
         "url": "https://cabschennai.in/airport-transfers",
         "name": "Chennai Airport Cab Booking | Airport Taxi to All 38 TN Districts",
-        "description": "Book Chennai Airport cab to any Tamil Nadu district. 24/7 airport pickup & drop, flight tracking, meet & greet. Sedan ₹14/km, SUV ₹18/km.",
+        "description": "Book Chennai Airport cab to any Tamil Nadu district. 24/7 airport pickup & drop, flight tracking, meet & greet. Sedan ₹15/km, SUV ₹18/km.",
         "datePublished": "2024-01-01",
         "dateModified": currentDate,
         "inLanguage": "en-IN",
@@ -260,8 +260,8 @@ const AirportTransfers = () => {
   };
 
   const seo = {
-    title: "Chennai Airport Taxi ₹599 | 24/7 MAA Pickup & Drop · 4.8★",
-    description: "MAA airport cab from ₹599 • Flight tracking & meet-greet at Terminal 1/2/4 • Verified drivers • WhatsApp 84282 97982 • Instant confirmation 24/7.",
+    title: "Chennai Airport Taxi ₹800 | 24/7 MAA Pickup & Drop · 4.8★",
+    description: "MAA airport cab from ₹800 • Flight tracking & meet-greet at Terminal 1/2/4 • Verified drivers • WhatsApp 84282 97982 • Instant confirmation 24/7.",
     keywords: "Chennai airport taxi, MAA airport cab, airport transfer Chennai, Chennai airport pickup, drop taxi Chennai airport, drop cab service from Chennai airport, one way cab booking, pre-book taxi India, private car hire Chennai, NRI airport transfer"
   };
 

@@ -131,7 +131,7 @@ export const fareDestinations: Record<string, FareDestination> = {
     faqs: [
       { q: "What is the one-way taxi fare from Chennai to Coimbatore?", a: "₹7,140 sedan, ₹9,180 SUV, ₹10,200 Innova Crysta for 510 km. Toll ~₹950, driver bata ₹500." },
       { q: "Is Chennai to Coimbatore night travel safe?", a: "Yes — NH44 is fully lit, police-verified driver, GPS tracked. ₹400 night charge applies for 10 PM–6 AM departures." },
-      { q: "Can I add Pollachi / Valparai in the same trip?", a: "Yes — outstation Innova at ₹20/km with 250 km/day minimum. Driver bata ₹500/day." },
+      { q: "Can I add Pollachi / Valparai in the same trip?", a: "Yes — outstation Innova at ₹22/km with 250 km/day minimum. Driver bata ₹500/day." },
     ],
   },
   madurai: {
@@ -151,7 +151,7 @@ export const fareDestinations: Record<string, FareDestination> = {
     stops: ["Tindivanum", "Ulundurpet", "Trichy", "Dindigul", "Madurai bypass"],
     faqs: [
       { q: "What is the Chennai to Madurai taxi fare one way?", a: "₹6,440 sedan, ₹8,280 SUV, ₹9,200 Innova for 460 km via NH38. Toll ~₹820, driver bata ₹500." },
-      { q: "Can I extend the trip to Rameshwaram?", a: "Yes — Madurai → Rameshwaram is 170 km extra. Quote at ₹20/km Innova including driver bata + ₹400 night halt." },
+      { q: "Can I extend the trip to Rameshwaram?", a: "Yes — Madurai → Rameshwaram is 170 km extra. Quote at ₹22/km Innova including driver bata + ₹400 night halt." },
       { q: "Is same-day round-trip practical?", a: "Not recommended (920 km in a day). Overnight Madurai stay or 2-day package is safer and similar cost when fuel + driver time are accounted." },
     ],
   },

@@ -28,14 +28,14 @@ const Footer = lazy(() => import("@/components/Footer"));
 const OneWayCabChennai = () => {
   const navigate = useNavigate();
   const pageUrl = "https://cabschennai.in/one-way-cab-chennai";
-  const pageTitle = "One Way Cab Chennai ₹14/km | Drop Taxi · No Return Fare";
-  const pageDescription = "One way drop taxi from Chennai ₹14/km sedan, ₹20/km SUV — no return charge. Pondicherry ₹3,000, Bangalore ₹4,900, Tirupati ₹3,500. WhatsApp 84282 97982 · 24/7.";
+  const pageTitle = "One Way Cab Chennai ₹15/km | Drop Taxi · No Return Fare";
+  const pageDescription = "One way drop taxi from Chennai ₹15/km sedan, ₹22/km SUV — no return charge. Pondicherry ₹3,000, Bangalore ₹4,900, Tirupati ₹3,500. WhatsApp 84282 97982 · 24/7.";
 
   // UNIQUE FAQs - completely different from other service pages
   const faqs = [
     {
       question: "How does the one-way fare calculation work?",
-      answer: "Your fare is calculated based on actual distance traveled one way. For example, a 150 km journey to Pondicherry costs approximately ₹2,100 (150 km × ₹14/km for Sedan). We add a small base charge to cover the driver's return fuel, making it still 40-50% cheaper than traditional round-trip fares."
+      answer: "Your fare is calculated based on actual distance traveled one way. For example, a 150 km journey to Pondicherry costs approximately ₹2,100 (150 km × ₹15/km for Sedan). We add a small base charge to cover the driver's return fuel, making it still 40-50% cheaper than traditional round-trip fares."
     },
     {
       question: "What makes drop taxi different from regular cab booking?",
@@ -219,14 +219,14 @@ const OneWayCabChennai = () => {
                     <CardContent className="p-3 sm:p-4 text-center">
                       <IndianRupee className="h-6 w-6 text-primary mx-auto mb-2" />
                       <p className="text-xs text-muted-foreground">Sedan Rate</p>
-                      <p className="text-lg font-bold">₹14/km</p>
+                      <p className="text-lg font-bold">₹15/km</p>
                     </CardContent>
                   </Card>
                   <Card className="bg-background/80">
                     <CardContent className="p-3 sm:p-4 text-center">
                       <Car className="h-6 w-6 text-primary mx-auto mb-2" />
                       <p className="text-xs text-muted-foreground">SUV Rate</p>
-                      <p className="text-lg font-bold">₹20/km</p>
+                      <p className="text-lg font-bold">₹22/km</p>
                     </CardContent>
                   </Card>
                   <Card className="bg-background/80">

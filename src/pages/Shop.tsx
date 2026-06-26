@@ -42,7 +42,7 @@ const Shop = () => {
     {
       icon: Car,
       title: "One-Way Drop Taxi",
-      desc: "Pay only for the outbound leg. No return fare. Sedan ₹13/km, SUV ₹18/km, instant confirmation.",
+      desc: "Pay only for the outbound leg. No return fare. Sedan ₹14/km, SUV ₹18/km, instant confirmation.",
       href: "/one-way-cab-chennai",
       cta: "Book One-Way Drop",
     },

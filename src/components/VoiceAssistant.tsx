@@ -735,7 +735,7 @@ const VoiceAssistant = () => {
                   <span className="text-muted-foreground">One-Way</span>
                 </div>
                 <div className="flex items-center gap-1">
-                  <span className="font-bold text-foreground">₹14/km</span>
+                  <span className="font-bold text-foreground">₹15/km</span>
                   <span className="text-muted-foreground">Round Trip</span>
                 </div>
                 <div className="flex items-center gap-1">

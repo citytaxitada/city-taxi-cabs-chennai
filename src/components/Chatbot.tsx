@@ -121,7 +121,7 @@ const CHATBOT_TOPICS_KEY = 'citycabs_chatbot_topics';
 const PRICING_SUMMARY = {
   airport: "₹800 min",
   oneway: "₹15/km",
-  roundtrip: "₹14/km",
+  roundtrip: "₹15/km",
   local: "₹1800"
 };
 

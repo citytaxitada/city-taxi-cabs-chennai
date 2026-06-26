@@ -277,7 +277,7 @@ export default function BookReliableCab() {
                   </CardHeader>
                   <CardContent>
                     <CardDescription className="text-justify">
-                      One-way and round-trip cabs to Bangalore, Pondicherry, Tirupati, Vellore, and more. Sedan from ₹14/km, SUV from ₹20/km. Clean vehicles and experienced drivers.
+                      One-way and round-trip cabs to Bangalore, Pondicherry, Tirupati, Vellore, and more. Sedan from ₹15/km, SUV from ₹22/km. Clean vehicles and experienced drivers.
                     </CardDescription>
                   </CardContent>
                 </Card>

@@ -75,7 +75,7 @@ const outstationRoundtripPricing = [
     vehicle: "Sedan (Swift Dzire, Aura, Verna)",
     baseKmDay: "250 km/day",
     basePrice: "₹3,500",
-    extraKm: "₹14/km",
+    extraKm: "₹15/km",
     driverBata: "₹500/day",
     pax: "4",
     formula: "250×14 + 500",
@@ -188,7 +188,7 @@ const Tariff = () => {
     {
       question: "Can I book a round trip cab for multiple days?",
       answer:
-        "Yes! Multi-day round trips are charged at ₹14/km (Sedan), ₹18/km (SUV), ₹24/km (Maxi Cab) with 250 km/day minimum. Driver bata ₹500-700/day is additional.",
+        "Yes! Multi-day round trips are charged at ₹15/km (Sedan), ₹18/km (SUV), ₹24/km (Maxi Cab) with 250 km/day minimum. Driver bata ₹500-700/day is additional.",
     },
     {
       question: "What vehicles are available for outstation trips?",
@@ -559,7 +559,7 @@ const Tariff = () => {
                   <p className="text-sm text-muted-foreground">Outstation One-Way</p>
                 </div>
                 <div className="p-3 bg-primary/5 rounded-lg">
-                  <p className="text-2xl font-bold text-primary">₹14/km</p>
+                  <p className="text-2xl font-bold text-primary">₹15/km</p>
                   <p className="text-sm text-muted-foreground">Round Trip</p>
                 </div>
                 <div className="p-3 bg-primary/5 rounded-lg">
@@ -973,7 +973,7 @@ const Tariff = () => {
                     <li>✓ Group travel</li>
                     <li>✓ Weddings, events</li>
                   </ul>
-                  <p className="mt-4 text-xl font-bold text-primary">From ₹20/km</p>
+                  <p className="mt-4 text-xl font-bold text-primary">From ₹22/km</p>
                 </div>
               </div>
             </CardContent>

@@ -378,16 +378,16 @@ const SriCity = () => {
     <>
       <SEOHead path="/sri-city" dateModified={today} />
       <Helmet>
-        <title>Chennai to Sri City Taxi ₹13/km | 24/7 Cab · Krea, Tada</title>
+        <title>Chennai to Sri City Taxi ₹14/km | 24/7 Cab · Krea, Tada</title>
         <meta
           name="description"
-          content="Sri City cab from Chennai ₹3,000 (90km, 2hrs). Daily corporate transfers, Krea University, Tada drop. Sedan/SUV ₹13/km. WhatsApp 84282 97982 · 24/7."
+          content="Sri City cab from Chennai ₹3,000 (90km, 2hrs). Daily corporate transfers, Krea University, Tada drop. Sedan/SUV ₹14/km. WhatsApp 84282 97982 · 24/7."
         />
         <meta
           name="keywords"
           content="chennai to sri city taxi, chennai to sri city cab, sri city corporate cab, sri city to chennai airport taxi, krea university cab, cabs in tada, tada to chennai taxi, sri city cab service, drop taxi sri city, chennai sri city distance"
         />
-        <meta property="og:title" content="Chennai to Sri City Taxi ₹13/km | 24/7 Cab · Krea, Tada" />
+        <meta property="og:title" content="Chennai to Sri City Taxi ₹14/km | 24/7 Cab · Krea, Tada" />
         <meta
           property="og:description"
           content="Chennai → Sri City cab ₹3,000. 90 km / 2 hrs. Daily corporate, Krea University, Tada drop. Sedan/SUV. WhatsApp 24/7."
@@ -397,7 +397,7 @@ const SriCity = () => {
         <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
         <meta property="og:site_name" content="City Cabs Chennai" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Chennai to Sri City Taxi ₹13/km | 24/7 Cab" />
+        <meta name="twitter:title" content="Chennai to Sri City Taxi ₹14/km | 24/7 Cab" />
         <meta
           name="twitter:description"
           content="Drop taxi, local car rental & MGR Central safe-family transfers. From ₹2,800."

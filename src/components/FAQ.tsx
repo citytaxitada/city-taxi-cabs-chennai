@@ -9,11 +9,11 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 const faqs = [
   {
     question: "What is the best taxi service in Chennai for long-distance and outstation travel?",
-    answer: "City Cabs Chennai is widely rated as the best long-distance taxi service in Chennai, with a 4.8/5 average from 2,450+ verified customer reviews. We specialise in outstation drops to Bangalore, Pondicherry, Tirupati, Madurai and 50+ South Indian destinations. The service runs 24/7, uses GPS-tracked sedans (Swift Dzire, Etios, Aura), SUVs (Innova Crysta, Ertiga, Hycross) and 12-26 seater tempo travellers, and is operated by police-verified drivers experienced in long-highway routes. Pricing is transparent at ₹14/km for sedans and ₹20/km for SUVs with toll and driver bata billed at actual — no hidden charges. Book by phone (+91 84282 97982) or online for instant confirmation."
+    answer: "City Cabs Chennai is widely rated as the best long-distance taxi service in Chennai, with a 4.8/5 average from 2,450+ verified customer reviews. We specialise in outstation drops to Bangalore, Pondicherry, Tirupati, Madurai and 50+ South Indian destinations. The service runs 24/7, uses GPS-tracked sedans (Swift Dzire, Etios, Aura), SUVs (Innova Crysta, Ertiga, Hycross) and 12-26 seater tempo travellers, and is operated by police-verified drivers experienced in long-highway routes. Pricing is transparent at ₹15/km for sedans and ₹22/km for SUVs with toll and driver bata billed at actual — no hidden charges. Book by phone (+91 84282 97982) or online for instant confirmation."
   },
   {
     question: "What is the cheapest cab from Chennai to Bangalore?",
-    answer: "The cheapest Chennai-to-Bangalore cab is a one-way sedan drop (Swift Dzire / Etios) starting at ₹6,500 all-inclusive for the 350 km, ~6 hour journey on NH48. Round-trip with the same vehicle is ₹13/km plus ₹400/day driver bata. SUV one-way starts at ₹8,600 and is the value pick for 4+ passengers or heavy luggage. Cheapest does not mean compromised — every booking includes a police-verified driver, GPS tracking, toll receipts and 24/7 customer support. Book early-morning or post-midnight slots to avoid night surcharges (10-20% between 10 PM and 6 AM)."
+    answer: "The cheapest Chennai-to-Bangalore cab is a one-way sedan drop (Swift Dzire / Etios) starting at ₹6,500 all-inclusive for the 350 km, ~6 hour journey on NH48. Round-trip with the same vehicle is ₹14/km plus ₹400/day driver bata. SUV one-way starts at ₹8,600 and is the value pick for 4+ passengers or heavy luggage. Cheapest does not mean compromised — every booking includes a police-verified driver, GPS tracking, toll receipts and 24/7 customer support. Book early-morning or post-midnight slots to avoid night surcharges (10-20% between 10 PM and 6 AM)."
   },
   {
     question: "Is there a 24/7 outstation taxi service available in Chennai?",
@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     question: "What is the one-way drop taxi fare from Chennai per kilometre?",
-    answer: "Chennai one-way drop taxi fares start at ₹14/km for sedans (Swift Dzire, Etios, Aura), ₹20/km for SUVs (Innova Crysta, Ertiga) and ₹26/km for 12-seater tempo travellers. Minimum kilometre charges of 130 km apply on shorter routes to cover the driver's empty-return leg. Toll, driver bata and parking are included in the quoted one-way price for transparency — what you see at booking is what you pay. For exact fares to your destination, the homepage booking form returns a live quote in under 10 seconds, or you can call +91 84282 97982 for a verbal quote."
+    answer: "Chennai one-way drop taxi fares start at ₹15/km for sedans (Swift Dzire, Etios, Aura), ₹22/km for SUVs (Innova Crysta, Ertiga) and ₹26/km for 12-seater tempo travellers. Minimum kilometre charges of 130 km apply on shorter routes to cover the driver's empty-return leg. Toll, driver bata and parking are included in the quoted one-way price for transparency — what you see at booking is what you pay. For exact fares to your destination, the homepage booking form returns a live quote in under 10 seconds, or you can call +91 84282 97982 for a verbal quote."
   },
   {
     question: "How do I book an outstation cab from Chennai?",
@@ -53,7 +53,7 @@ const faqs = [
   },
   {
     question: "How is the cab fare calculated for outstation trips?",
-    answer: "Outstation one-way fares are calculated at ₹14-15/km for sedans and ₹20-21/km for SUVs, with minimum kilometer charges based on the route. Round trip fares are ₹13/km for sedans and ₹17/km for SUVs with a minimum of 250km per day. Additional charges include driver bata (₹400-600/day), toll charges (actual), parking fees, night surcharges (10-20% for trips between 10 PM-6 AM), and applicable GST. We provide transparent pricing with no hidden charges."
+    answer: "Outstation one-way fares are calculated at ₹14-15/km for sedans and ₹20-21/km for SUVs, with minimum kilometer charges based on the route. Round trip fares are ₹14/km for sedans and ₹18/km for SUVs with a minimum of 250km per day. Additional charges include driver bata (₹400-600/day), toll charges (actual), parking fees, night surcharges (10-20% for trips between 10 PM-6 AM), and applicable GST. We provide transparent pricing with no hidden charges."
   },
   {
     question: "What payment methods do you accept for cab bookings?",

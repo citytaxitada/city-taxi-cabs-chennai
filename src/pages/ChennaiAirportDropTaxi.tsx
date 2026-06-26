@@ -15,12 +15,12 @@ const Footer = lazy(() => import("@/components/Footer"));
 const ChennaiAirportDropTaxi = () => {
   const currentDate = new Date().toISOString().split("T")[0];
   const pageUrl = "https://cabschennai.in/chennai-airport-drop-taxi";
-  const pageTitle = "Chennai Airport Drop Taxi ₹599 | MAA Terminal 1/2/4 · 24/7";
+  const pageTitle = "Chennai Airport Drop Taxi ₹800 | MAA Terminal 1/2/4 · 24/7";
   const pageDescription =
-    "Chennai Airport drop cab ₹599 from Anna Nagar/T.Nagar, ₹699 from Adyar/Velachery. MAA Terminal 1/2/4. Flight-time alerts, fixed fare. WhatsApp 24/7.";
+    "Chennai Airport drop cab ₹800 from Anna Nagar/T.Nagar, ₹699 from Adyar/Velachery. MAA Terminal 1/2/4. Flight-time alerts, fixed fare. WhatsApp 24/7.";
 
   const faqs = [
-    { question: "How much does a Chennai Airport drop taxi cost?", answer: "Airport drop fares depend on pickup zone: ₹599 from Anna Nagar/T.Nagar, ₹699 from Adyar/Velachery, ₹799 from OMR/Sholinganallur, ₹899 from Tambaram, ₹999 from outer Chennai. Fixed pricing — no surge, no surprises." },
+    { question: "How much does a Chennai Airport drop taxi cost?", answer: "Airport drop fares depend on pickup zone: ₹800 from Anna Nagar/T.Nagar, ₹699 from Adyar/Velachery, ₹799 from OMR/Sholinganallur, ₹899 from Tambaram, ₹999 from outer Chennai. Fixed pricing — no surge, no surprises." },
     { question: "Will the driver track my flight for airport drop?", answer: "For drops, we monitor traffic and ETAs in real time, advise the optimal departure window, and send live driver-tracking links so you always know your ride is on the way before you leave home." },
     { question: "How early should I book the airport drop taxi?", answer: "Book at least 4 hours in advance for guaranteed allocation. Same-day bookings are usually confirmed within 15 minutes during off-peak hours. For 3-7 AM drops, reserve the previous night." },
     { question: "Which Chennai airport terminals do you serve?", answer: "We drop at MAA Terminal 1 (international), Terminal 4 (domestic Indigo/Air India/Vistara) and the new Terminal 2 (domestic). Inform terminal number while booking — drivers know all entry roads." },
@@ -29,8 +29,8 @@ const ChennaiAirportDropTaxi = () => {
   ];
 
   const dropZones = [
-    { area: "Anna Nagar", fare: "₹599", time: "30 min" },
-    { area: "T. Nagar", fare: "₹599", time: "35 min" },
+    { area: "Anna Nagar", fare: "₹800", time: "30 min" },
+    { area: "T. Nagar", fare: "₹800", time: "35 min" },
     { area: "Adyar", fare: "₹699", time: "40 min" },
     { area: "Velachery", fare: "₹699", time: "35 min" },
     { area: "OMR / Sholinganallur", fare: "₹799", time: "45 min" },
@@ -82,9 +82,9 @@ const ChennaiAirportDropTaxi = () => {
         <main className="flex-1">
           <section className="bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-12 md:py-16">
             <div className="container mx-auto px-4 text-center max-w-4xl">
-              <Badge variant="secondary" className="mb-4"><Plane className="w-4 h-4 mr-1" />From ₹599</Badge>
+              <Badge variant="secondary" className="mb-4"><Plane className="w-4 h-4 mr-1" />From ₹800</Badge>
               <h1 className="text-3xl md:text-5xl font-bold mb-4">Chennai Airport Drop Taxi (MAA)</h1>
-              <p className="speakable-intro text-lg md:text-xl text-muted-foreground mb-6">Fixed-price airport drop cab from any Chennai locality to MAA Terminal 1, 2 or 4. Zone-based transparent fares from ₹599, 24/7 dispatch, GPS-tracked rides, verified drivers — perfect for early-morning and red-eye flights.</p>
+              <p className="speakable-intro text-lg md:text-xl text-muted-foreground mb-6">Fixed-price airport drop cab from any Chennai locality to MAA Terminal 1, 2 or 4. Zone-based transparent fares from ₹800, 24/7 dispatch, GPS-tracked rides, verified drivers — perfect for early-morning and red-eye flights.</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" asChild><Link to="/#booking"><Car className="w-5 h-5 mr-2" />Book Airport Drop</Link></Button>
                 <Button size="lg" variant="outline" asChild><a href="tel:+918428297982"><Phone className="w-5 h-5 mr-2" />84282 97982</a></Button>
@@ -130,7 +130,7 @@ const ChennaiAirportDropTaxi = () => {
               <h2 className="text-2xl md:text-3xl font-bold mb-6">Chennai's Most Reliable Airport Drop Cab Service</h2>
               <div className="space-y-4 text-muted-foreground leading-relaxed">
                 <p>Missing a flight because the cab arrived late is every traveller's nightmare. Our Chennai Airport drop taxi service is engineered to eliminate that risk. Each MAA drop booking is confirmed by our 24/7 dispatch team, the driver is allocated 60-90 minutes before pickup, and you receive a live tracking link 30 minutes ahead so you know your ride is en route before stepping out. We coordinate departures with terminal-wise traffic patterns — drops to Terminal 1 (international) leave a buffer for security queues, Terminal 4 (domestic Indigo/AI) accounts for forecourt congestion, and Terminal 2 drops use the newer entrance.</p>
-                <p>Fixed zone-based pricing is the second pillar of our service. Whether you're flying from Anna Nagar (₹599), OMR (₹799), Tambaram (₹899) or Tiruvallur (₹999), you see the exact fare upfront. There is no surge multiplier, no peak-hour gouging, no per-minute waiting clock. Night surcharge of 10% applies between 10 PM and 6 AM — that's it. Corporate clients get monthly billing, GST invoices and dedicated drivers for executive-grade airport drops.</p>
+                <p>Fixed zone-based pricing is the second pillar of our service. Whether you're flying from Anna Nagar (₹800), OMR (₹799), Tambaram (₹899) or Tiruvallur (₹999), you see the exact fare upfront. There is no surge multiplier, no peak-hour gouging, no per-minute waiting clock. Night surcharge of 10% applies between 10 PM and 6 AM — that's it. Corporate clients get monthly billing, GST invoices and dedicated drivers for executive-grade airport drops.</p>
                 <p>Safety is non-negotiable for airport drop trips, especially the 3-6 AM pre-dawn slot when most international flights depart. Every cab is GPS-tracked with live trip sharing to your family, drivers are police-verified with 5+ years experience, vehicles are sanitised daily, and passengers are covered by ₹5 lakh accidental insurance. The cabin has an SOS button connected to our 24/7 control room. For women travellers and senior citizens, we assign senior drivers with verified safety ratings — request preferred driver on every booking.</p>
               </div>
             </div>

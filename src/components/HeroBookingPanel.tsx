@@ -249,7 +249,7 @@ const HeroBookingPanel = () => {
       // Outstation One-Way / Luxury - Sedan: base 2450 for 130km, then ₹15/km
       fare = distanceKm <= 130 ? 2450 : 2450 + (distanceKm - 130) * 15;
     } else if (normalizedType === "outstation_roundtrip" || normalizedType === "outstation-roundtrip") {
-      // Outstation Round Trip - Sedan: base 3500 for 250km, then ₹14/km
+      // Outstation Round Trip - Sedan: base 3500 for 250km, then ₹15/km
       fare = distanceKm <= 250 ? 3500 : 3500 + (distanceKm - 250) * 14;
     } else if (normalizedType === "local_cab" || normalizedType === "local-cab") {
       // Half Day default

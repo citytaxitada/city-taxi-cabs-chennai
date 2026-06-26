@@ -50,7 +50,7 @@ const Sullurupeta = () => {
     },
     {
       q: "What is the cab fare from Sullurupeta to Chennai Airport?",
-      a: "Indicative one-way drop taxi fare from Sullurupeta to Chennai Airport: Sedan (Swift Dzire / Etios / Aura) ₹2,400–₹2,700, SUV (Innova / Crysta / Hycross) ₹3,800–₹4,500, Maxi Cab (Tempo Traveller) on request. Round trip rates start at ₹13/km (sedan) with driver bata. Toll plazas at Tada, Nallur and Vanagaram are billed separately.",
+      a: "Indicative one-way drop taxi fare from Sullurupeta to Chennai Airport: Sedan (Swift Dzire / Etios / Aura) ₹2,400–₹2,700, SUV (Innova / Crysta / Hycross) ₹3,800–₹4,500, Maxi Cab (Tempo Traveller) on request. Round trip rates start at ₹14/km (sedan) with driver bata. Toll plazas at Tada, Nallur and Vanagaram are billed separately.",
     },
     {
       q: "Can City Cabs pick me up immediately from Chennai Airport if I land in Sullurupeta urgently?",
