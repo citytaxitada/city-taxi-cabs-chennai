@@ -119,9 +119,9 @@ const CHATBOT_TOPICS_KEY = 'citycabs_chatbot_topics';
 
 // Quick Pricing Summary
 const PRICING_SUMMARY = {
-  airport: "₹600 min",
-  oneway: "₹14/km",
-  roundtrip: "₹13/km",
+  airport: "₹800 min",
+  oneway: "₹15/km",
+  roundtrip: "₹15/km",
   local: "₹1800"
 };
 

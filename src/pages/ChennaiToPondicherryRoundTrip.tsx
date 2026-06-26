@@ -30,7 +30,7 @@ const sedanPricing = [
 ];
 
 const faqs = [
-  { q: "What does the Chennai to Pondicherry round-trip fare include?", a: "The all-inclusive round-trip fare covers the vehicle, fuel, driver bata for the entire duration, all tolls on ECR/NH-32, GST, and 250 km/day usage limit. You only pay extra if your daily kilometre usage exceeds the cap (₹14/km sedan, ₹17/km SUV)." },
+  { q: "What does the Chennai to Pondicherry round-trip fare include?", a: "The all-inclusive round-trip fare covers the vehicle, fuel, driver bata for the entire duration, all tolls on ECR/NH-32, GST, and 250 km/day usage limit. You only pay extra if your daily kilometre usage exceeds the cap (₹15/km sedan, ₹18/km SUV)." },
   { q: "Sedan or SUV — what should I choose for a 2-day Pondicherry round trip?", a: "Choose Sedan (₹8,900) for 1–3 adults with light luggage. Choose SUV (₹11,900) for 4–6 passengers or when carrying heavy bags — Innova Crysta gives more legroom on the ECR and better suspension for backwater day-trips." },
   { q: "Will the same driver and vehicle stay with us for all days?", a: "Yes. One driver and one vehicle remain assigned to your booking for the entire round-trip duration. The driver stays at a hotel near yours; his accommodation is already built into the package — no separate driver lodging payment." },
   { q: "What is the daily kilometre limit on the round-trip package?", a: "250 km per day inclusive (so 500 km for a 2-day trip, 750 km for 3 days). The Chennai → Pondicherry → Chennai loop is ~300 km, leaving generous buffer for Auroville, Paradise Beach, Pichavaram and other local sightseeing inside the package." },
@@ -167,7 +167,7 @@ const ChennaiToPondicherryRoundTrip = () => {
                       </TableBody>
                     </Table>
                     <p className="text-sm text-muted-foreground mt-4 text-justify">
-                      All fares are <strong>fully inclusive</strong> of vehicle, fuel, driver bata, driver accommodation, toll, GST and a 250 km/day usage cap. Excess kilometres billed transparently at ₹14/km (sedan) / ₹17/km (SUV). Extra day add-on: ₹2,800 sedan / ₹3,500 SUV plus actual toll.
+                      All fares are <strong>fully inclusive</strong> of vehicle, fuel, driver bata, driver accommodation, toll, GST and a 250 km/day usage cap. Excess kilometres billed transparently at ₹15/km (sedan) / ₹18/km (SUV). Extra day add-on: ₹2,800 sedan / ₹3,500 SUV plus actual toll.
                     </p>
                   </CardContent>
                 </Card>

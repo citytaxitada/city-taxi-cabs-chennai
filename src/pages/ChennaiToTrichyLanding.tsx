@@ -41,9 +41,9 @@ const TEL = "tel:+918428297982";
 const CANONICAL = "https://cabschennai.in/tamil-nadu/tiruchirappalli";
 
 const fares = [
-  { type: "Sedan (Etios / Dzire)", seats: "4 + 1", oneway: "₹4,620", round: "₹9,240", perKm: "₹14/km" },
+  { type: "Sedan (Etios / Dzire)", seats: "4 + 1", oneway: "₹4,620", round: "₹9,240", perKm: "₹15/km" },
   { type: "SUV (Ertiga / Xylo)", seats: "6 + 1", oneway: "₹5,940", round: "₹11,880", perKm: "₹18/km" },
-  { type: "Premium SUV (Innova)", seats: "6 + 1", oneway: "₹6,600", round: "₹13,200", perKm: "₹20/km" },
+  { type: "Premium SUV (Innova)", seats: "6 + 1", oneway: "₹6,600", round: "₹13,200", perKm: "₹22/km" },
   { type: "Tempo Traveller", seats: "12 + 1", oneway: "₹7,260", round: "₹14,520", perKm: "₹22/km" },
 ];
 
@@ -68,7 +68,7 @@ const attractions = [
 const faqs = [
   {
     q: "What is the Chennai to Trichy taxi fare?",
-    a: "Sedan one-way starts at ₹4,620 (₹14/km × 330 km). SUV starts at ₹5,940 and Tempo Traveller at ₹7,260. Round trip is roughly 2× one-way plus minimum 250 km/day. Tolls and inter-state permits (if any) are billed on actuals with receipts.",
+    a: "Sedan one-way starts at ₹4,620 (₹15/km × 330 km). SUV starts at ₹5,940 and Tempo Traveller at ₹7,260. Round trip is roughly 2× one-way plus minimum 250 km/day. Tolls and inter-state permits (if any) are billed on actuals with receipts.",
   },
   {
     q: "How long does the Chennai to Tiruchirappalli drive take?",
@@ -100,7 +100,7 @@ const internalLinks = [
 const ChennaiToTrichyLanding = () => {
   const pageTitle = "Chennai to Trichy Taxi ₹4620 | One Way Drop Cab 24/7";
   const pageDescription =
-    "Chennai to Tiruchirappalli (Trichy) drop taxi from ₹14/km · Sedan ₹4,620 · SUV ₹5,940 · Tempo ₹7,260. 24/7 booking, GST invoice, GPS tracked. Call 84282 97982.";
+    "Chennai to Tiruchirappalli (Trichy) drop taxi from ₹15/km · Sedan ₹4,620 · SUV ₹5,940 · Tempo ₹7,260. 24/7 booking, GST invoice, GPS tracked. Call 84282 97982.";
 
   const schemaGraph = {
     "@context": "https://schema.org",
@@ -215,7 +215,7 @@ const ChennaiToTrichyLanding = () => {
                 <div className="mt-6 flex flex-wrap gap-4 text-sm text-muted-foreground">
                   <span className="inline-flex items-center gap-1"><MapPin className="h-4 w-4" /> 331 km via NH-38</span>
                   <span className="inline-flex items-center gap-1"><Clock className="h-4 w-4" /> 5h 30m drive</span>
-                  <span className="inline-flex items-center gap-1"><IndianRupee className="h-4 w-4" /> Fare from ₹14/km</span>
+                  <span className="inline-flex items-center gap-1"><IndianRupee className="h-4 w-4" /> Fare from ₹15/km</span>
                 </div>
               </div>
 

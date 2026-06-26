@@ -36,7 +36,7 @@ const LocalityAirportDistance = ({ localityName, latitude, longitude }: Props) =
   const fmtTime = (m: number) =>
     m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m} min`;
 
-  // Fare: sedan ₹14/km min ₹500; SUV ₹18/km min ₹700
+  // Fare: sedan ₹15/km min ₹500; SUV ₹18/km min ₹700
   const sedanFare = Math.max(500, Math.round((driveKm * 14) / 10) * 10);
   const suvFare = Math.max(700, Math.round((driveKm * 18) / 10) * 10);
 

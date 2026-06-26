@@ -15,9 +15,9 @@ const Footer = lazy(() => import("@/components/Footer"));
 const DropTaxiChennai = () => {
   const currentDate = new Date().toISOString().split("T")[0];
   const pageUrl = "https://cabschennai.in/drop-taxi-chennai";
-  const pageTitle = "Drop Taxi Chennai ₹14/km | One Way Cab · No Return Fare";
+  const pageTitle = "Drop Taxi Chennai ₹15/km | One Way Cab · No Return Fare";
   const pageDescription =
-    "Chennai drop taxi ₹14/km sedan, ₹20/km SUV — one-way to Bangalore ₹4,900, Pondicherry ₹3,000, Tirupati ₹3,500, Vellore ₹2,600. No return charge. WhatsApp 24/7.";
+    "Chennai drop taxi ₹15/km sedan, ₹22/km SUV — one-way to Bangalore ₹4,900, Pondicherry ₹3,000, Tirupati ₹3,500, Vellore ₹2,600. No return charge. WhatsApp 24/7.";
 
   const faqs = [
     { question: "What is drop taxi in Chennai?", answer: "A drop taxi (also called one-way drop cab) charges you only for the outward journey — not the return leg. You pay ₹14–₹16 per km from Chennai to your destination with no return fare, making it 40-50% cheaper than a round-trip outstation taxi." },
@@ -84,9 +84,9 @@ const DropTaxiChennai = () => {
         <main className="flex-1">
           <section className="bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-12 md:py-16">
             <div className="container mx-auto px-4 text-center max-w-4xl">
-              <Badge variant="secondary" className="mb-4"><IndianRupee className="w-4 h-4 mr-1" />From ₹14/km</Badge>
+              <Badge variant="secondary" className="mb-4"><IndianRupee className="w-4 h-4 mr-1" />From ₹15/km</Badge>
               <h1 className="text-3xl md:text-5xl font-bold mb-4">Drop Taxi in Chennai — One-Way Drop Cab Service</h1>
-              <p className="speakable-intro text-lg md:text-xl text-muted-foreground mb-6">Pay only for the outward journey. Chennai drop taxi to Bangalore, Pondicherry, Tirupati, Vellore and every Tamil Nadu district from ₹14/km — no return fare, no hidden charges, GPS-tracked safe rides.</p>
+              <p className="speakable-intro text-lg md:text-xl text-muted-foreground mb-6">Pay only for the outward journey. Chennai drop taxi to Bangalore, Pondicherry, Tirupati, Vellore and every Tamil Nadu district from ₹15/km — no return fare, no hidden charges, GPS-tracked safe rides.</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" asChild><Link to="/#booking"><Car className="w-5 h-5 mr-2" />Book Drop Taxi</Link></Button>
                 <Button size="lg" variant="outline" asChild><a href="tel:+918428297982"><Phone className="w-5 h-5 mr-2" />84282 97982</a></Button>
@@ -130,7 +130,7 @@ const DropTaxiChennai = () => {
             <div className="container mx-auto px-4 max-w-4xl">
               <h2 className="text-2xl md:text-3xl font-bold mb-6">Tamil Nadu's Trusted One-Way Drop Taxi Network</h2>
               <div className="space-y-4 text-muted-foreground leading-relaxed">
-                <p>A drop taxi from Chennai is the smart way to travel one-way. Instead of paying for a round-trip outstation cab where you cover empty-return kilometres, you pay only for the actual distance to your destination. Our Chennai drop taxi service operates on transparent per-km pricing (sedan ₹14/km, SUV ₹19/km, Innova ₹22/km) inclusive of toll, driver bata and one-way fuel — making it 40-50% cheaper than traditional round-trip outstation rentals.</p>
+                <p>A drop taxi from Chennai is the smart way to travel one-way. Instead of paying for a round-trip outstation cab where you cover empty-return kilometres, you pay only for the actual distance to your destination. Our Chennai drop taxi service operates on transparent per-km pricing (sedan ₹15/km, SUV ₹19/km, Innova ₹22/km) inclusive of toll, driver bata and one-way fuel — making it 40-50% cheaper than traditional round-trip outstation rentals.</p>
                 <p>We run drop taxi services on every major corridor radiating from Chennai: the NH48 to Bangalore and Vellore, NH16 to Nellore and Tirupati, ECR to Pondicherry and Cuddalore, NH45 to Trichy and Madurai, and NH48 South to Coimbatore and Salem. Whether you need a Chennai to Bangalore drop taxi for a job interview, a one-way drop cab to Tirupati for early-morning darshan, or an urgent drop to Pondicherry from Chennai Airport, our 24/7 dispatch team confirms your booking in under 5 minutes.</p>
                 <p>Safety and reliability separate City Cabs Chennai from informal drop taxi operators. Every vehicle is GPS-tracked with live location shared on WhatsApp, drivers carry valid All-India Tourist Permits and are background-verified, and every passenger is covered by ₹5 lakh accidental insurance. We also offer drop taxi services from Chennai Airport (MAA) with flight tracking and meet-and-greet at arrivals — ideal for NRI families, business travellers and tourists heading directly outstation after landing.</p>
               </div>

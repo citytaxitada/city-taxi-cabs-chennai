@@ -48,7 +48,7 @@ const CorporateCabChennai = () => {
   const packages = [
     { name: "Daily Commute", price: "₹1,200/day", desc: "8 hrs / 80 km for daily office commute", icon: Clock },
     { name: "Monthly Package", price: "₹18,000/mo", desc: "Dedicated sedan, fixed route, same driver", icon: Briefcase },
-    { name: "Client Transfer", price: "₹14/km", desc: "One-time or recurring, premium vehicles", icon: Users },
+    { name: "Client Transfer", price: "₹15/km", desc: "One-time or recurring, premium vehicles", icon: Users },
     { name: "Airport CXO", price: "₹2,500", desc: "Premium Innova Crysta airport transfer", icon: Shield },
   ];
 

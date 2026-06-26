@@ -387,7 +387,7 @@ const LocalityPage = () => {
               <h2 className="text-2xl font-bold mb-4">About Cab Service in {locality.name}</h2>
               <div className="space-y-4 text-muted-foreground leading-relaxed">
                 <p>
-                  Looking for a reliable drop taxi from {locality.name}? City Cabs Chennai provides doorstep pickup from all major points in {locality.name} for airport transfers, outstation trips, and local rides. Our drop cab service from {locality.name} covers popular destinations like Pondicherry, Tirupati, Bangalore, Vellore, and Mahabalipuram with transparent one-way pricing starting at ₹14/km for sedans. No return fare is charged on drop taxi bookings.
+                  Looking for a reliable drop taxi from {locality.name}? City Cabs Chennai provides doorstep pickup from all major points in {locality.name} for airport transfers, outstation trips, and local rides. Our drop cab service from {locality.name} covers popular destinations like Pondicherry, Tirupati, Bangalore, Vellore, and Mahabalipuram with transparent one-way pricing starting at ₹15/km for sedans. No return fare is charged on drop taxi bookings.
                 </p>
                 <p>
                   Whether you need an airport transfer from {locality.name} to Chennai International Airport (MAA), an outstation taxi for a weekend getaway, or a local cab for errands within Chennai, City Cabs has you covered 24/7. Our fleet of well-maintained sedans, SUVs, and tempo travellers ensures a comfortable ride every time. Book your cab from {locality.name} online or call +91 8428297982 for instant confirmation with driver details.

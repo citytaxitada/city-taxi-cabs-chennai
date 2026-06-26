@@ -147,11 +147,11 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     slug: "sri-city-vendor-transport",
     title: "Sri City Vendor Transport | Supplier Cab · GST Billed",
     description:
-      "Vendor & supplier cab service for Sri City SEZ — Foxconn, Daikin, Kellogg's vendor visits. Sedan ₹14/km, SUV ₹18/km, GST invoice, on-time SLA.",
+      "Vendor & supplier cab service for Sri City SEZ — Foxconn, Daikin, Kellogg's vendor visits. Sedan ₹15/km, SUV ₹18/km, GST invoice, on-time SLA.",
     h1: "Sri City Vendor & Supplier Cab",
     badges: ["Vendor Pickups", "GST Invoice", "On-Time SLA", "Multi-Stop"],
     intro:
-      "Sri City SEZ vendor and supplier visits demand on-time arrival, single-window billing and seamless gate access. City Cabs Chennai handles all three — sedan ₹14/km, SUV ₹18/km, Innova ₹20/km — with pre-paid corporate accounts, COI on file with major tenants, and police-verified chauffeurs trained for SEZ security protocols.",
+      "Sri City SEZ vendor and supplier visits demand on-time arrival, single-window billing and seamless gate access. City Cabs Chennai handles all three — sedan ₹15/km, SUV ₹18/km, Innova ₹22/km — with pre-paid corporate accounts, COI on file with major tenants, and police-verified chauffeurs trained for SEZ security protocols.",
     highlights: [
       { label: "Vehicle Types", value: "Sedan / SUV / Innova / Tempo" },
       { label: "Per KM", value: "₹14 / ₹18 / ₹20" },
@@ -161,7 +161,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     sections: [
       {
         heading: "Vendor visit packages",
-        body: "Half-day (4 hr / 40 km) starts at ₹1,400 sedan. Full-day (8 hr / 80 km) starts at ₹2,800. Outstation supplier audits to Bangalore, Hosur and Hyderabad use per-km Innova at ₹20/km with ₹500/day driver bata.",
+        body: "Half-day (4 hr / 40 km) starts at ₹1,400 sedan. Full-day (8 hr / 80 km) starts at ₹2,800. Outstation supplier audits to Bangalore, Hosur and Hyderabad use per-km Innova at ₹22/km with ₹500/day driver bata.",
       },
       {
         heading: "Multi-stop & multi-day handling",
@@ -175,7 +175,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     fares: [
       { vehicle: "Sedan local (4 hr/40 km)", route: "Vendor visit", price: "₹1,400" },
       { vehicle: "SUV local (8 hr/80 km)", route: "Vendor visit", price: "₹2,800" },
-      { vehicle: "Innova outstation (per km)", route: "Bangalore/Hyderabad audit", price: "₹20/km" },
+      { vehicle: "Innova outstation (per km)", route: "Bangalore/Hyderabad audit", price: "₹22/km" },
       { vehicle: "Tempo Traveller (8 hr/80 km)", route: "Supplier delegation", price: "₹5,200" },
     ],
     faqs: [
@@ -207,7 +207,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
       },
       {
         heading: "Multi-plant procurement tours",
-        body: "Day-long procurement tours commonly route Foxconn → Daikin → Kellogg's → Mondelez. Full 8 hr / 80 km package is enough for 3–4 plant stops with 30-min meeting buffers; extra km at ₹14/km sedan or ₹18/km SUV.",
+        body: "Day-long procurement tours commonly route Foxconn → Daikin → Kellogg's → Mondelez. Full 8 hr / 80 km package is enough for 3–4 plant stops with 30-min meeting buffers; extra km at ₹15/km sedan or ₹18/km SUV.",
       },
       {
         heading: "Student & academic visits (Krea)",
@@ -245,7 +245,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     sections: [
       {
         heading: "Executive trip packages",
-        body: "Innova Crysta half-day local ₹3,500 (4 hr/40 km), full-day ₹6,500 (8 hr/80 km). Outstation Bangalore/Hyderabad executive trips at ₹20/km with ₹500/day bata. Toyota Vellfire and premium SUVs available on 72-hour notice.",
+        body: "Innova Crysta half-day local ₹3,500 (4 hr/40 km), full-day ₹6,500 (8 hr/80 km). Outstation Bangalore/Hyderabad executive trips at ₹22/km with ₹500/day bata. Toyota Vellfire and premium SUVs available on 72-hour notice.",
       },
       {
         heading: "MAA → Sri City executive run",

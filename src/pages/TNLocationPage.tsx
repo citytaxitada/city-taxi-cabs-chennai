@@ -293,7 +293,7 @@ const TNLocationPage = () => {
   const fallbackTnTitle = (rawTnTitle.length > 60
     ? `Chennai to ${locationName} Taxi | City Cabs`
     : rawTnTitle).slice(0, 60);
-  const fallbackTnDesc = `Book a Chennai to ${locationName}${taglineSeed && taglineSeed !== locationName ? ` (${taglineSeed})` : ''} drop taxi. Sedan, SUV & Tempo from ₹14/km. 24/7 dispatch, verified drivers, GST invoice. Call 84282 97982.`.slice(0, 160);
+  const fallbackTnDesc = `Book a Chennai to ${locationName}${taglineSeed && taglineSeed !== locationName ? ` (${taglineSeed})` : ''} drop taxi. Sedan, SUV & Tempo from ₹15/km. 24/7 dispatch, verified drivers, GST invoice. Call 84282 97982.`.slice(0, 160);
 
   // Uniqueness-aware resolver: admin value wins ONLY if it already encodes
   // the district (which is the per-row unique key). Otherwise we append it.
@@ -725,7 +725,7 @@ const TNLocationPage = () => {
                       City Cabs Chennai offers reliable cab service in {locationName}, {location.district} district. Book a drop taxi from {locationName} to any outstation destination across Tamil Nadu, or use our local taxi packages for travel within {locationName} and nearby areas. Our drop cab service provides one-way pricing with no return fare — ideal for airport transfers, intercity travel, and corporate commutes.
                     </p>
                     <p>
-                      Whether you need a cab in {locationName} for a local ride, an outstation taxi to Pondicherry, Tirupati, or Bangalore, or an airport transfer to Chennai MAA, we offer sedan, SUV, and tempo traveller options starting at ₹14/km. All bookings include GPS tracking, professional drivers, and 24/7 roadside assistance. Book your cab in {locationName} online or call +91 8428297982.
+                      Whether you need a cab in {locationName} for a local ride, an outstation taxi to Pondicherry, Tirupati, or Bangalore, or an airport transfer to Chennai MAA, we offer sedan, SUV, and tempo traveller options starting at ₹15/km. All bookings include GPS tracking, professional drivers, and 24/7 roadside assistance. Book your cab in {locationName} online or call +91 8428297982.
                     </p>
                   </>
                 ) : (
@@ -734,7 +734,7 @@ const TNLocationPage = () => {
                       Planning to travel from Chennai to {locationName}? Book a drop taxi from Chennai to {locationName} with City Cabs for a comfortable one-way cab ride at transparent fares. Our Chennai to {locationName} drop cab service is available 24/7 with sedan, SUV, and tempo traveller options. No return fare charged — you pay only for the one-way distance from Chennai to {locationName}.
                     </p>
                     <p>
-                      Our outstation taxi from Chennai to {locationName} includes professional drivers familiar with the route, GPS-tracked vehicles, and door-to-door service from any Chennai locality. NRI and international travelers arriving at Chennai Airport can pre-book their drop taxi to {locationName} online. Fares start at ₹14/km for sedans. Call +91 8428297982 for instant booking confirmation.
+                      Our outstation taxi from Chennai to {locationName} includes professional drivers familiar with the route, GPS-tracked vehicles, and door-to-door service from any Chennai locality. NRI and international travelers arriving at Chennai Airport can pre-book their drop taxi to {locationName} online. Fares start at ₹15/km for sedans. Call +91 8428297982 for instant booking confirmation.
                     </p>
                   </>
                 )}
@@ -757,7 +757,7 @@ const TNLocationPage = () => {
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
                       <div>
                         <p className="text-xs text-muted-foreground">Sedan</p>
-                        <p className="font-bold text-primary">from ₹14/km</p>
+                        <p className="font-bold text-primary">from ₹15/km</p>
                       </div>
                       <div>
                         <p className="text-xs text-muted-foreground">SUV</p>

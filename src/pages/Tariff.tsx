@@ -26,37 +26,38 @@ import {
 
 // Pricing data for tables
 const airportTransferSlabs = [
-  { distance: "0-10 km", sedan: "₹600", suv: "₹900", maxiCab: "₹3,500" },
-  { distance: "0-15 km", sedan: "₹700", suv: "₹1,000", maxiCab: "₹3,500" },
-  { distance: "0-20 km", sedan: "₹800", suv: "₹1,200", maxiCab: "₹3,500" },
-  { distance: "0-25 km", sedan: "₹950", suv: "₹1,400", maxiCab: "₹3,500" },
-  { distance: "0-30 km", sedan: "₹1,200", suv: "₹1,700", maxiCab: "₹3,500" },
-  { distance: "0-35 km", sedan: "₹1,400", suv: "₹1,800", maxiCab: "₹3,500" },
-  { distance: "0-40 km", sedan: "₹1,400", suv: "₹2,000", maxiCab: "₹4,000" },
-  { distance: "0-45 km", sedan: "₹1,600", suv: "₹2,200", maxiCab: "₹4,500" },
-  { distance: "0-50 km", sedan: "₹1,600", suv: "₹2,400", maxiCab: "₹5,000" },
-  { distance: "0-60 km", sedan: "₹1,800", suv: "₹2,700", maxiCab: "₹5,500" },
-  { distance: "0-75-120 km", sedan: "₹2,220", suv: "₹4,250", maxiCab: "₹7,700" },
+  { distance: "0-10 km", sedan: "₹700", suv: "₹1,500", maxiCab: "₹3,500" },
+  { distance: "0-15 km", sedan: "₹800", suv: "₹1,500", maxiCab: "₹3,500" },
+  { distance: "0-20 km", sedan: "₹1,000", suv: "₹1,700", maxiCab: "₹3,500" },
+  { distance: "0-25 km", sedan: "₹1,200", suv: "₹1,700", maxiCab: "₹3,500" },
+  { distance: "0-30 km", sedan: "₹1,300", suv: "₹1,700", maxiCab: "₹3,500" },
+  { distance: "0-35 km", sedan: "₹1,500", suv: "₹1,800", maxiCab: "₹3,500" },
+  { distance: "0-40 km", sedan: "₹1,500", suv: "₹1,900", maxiCab: "₹4,000" },
+  { distance: "0-45 km", sedan: "₹1,600", suv: "₹2,100", maxiCab: "₹4,500" },
+  { distance: "0-50 km", sedan: "₹1,700", suv: "₹2,300", maxiCab: "₹5,000" },
+  { distance: "0-55 km", sedan: "₹1,800", suv: "₹2,500", maxiCab: "₹5,200" },
+  { distance: "0-60 km", sedan: "₹1,900", suv: "₹2,900", maxiCab: "₹5,500" },
+  { distance: "0-75-120 km", sedan: "₹2,300", suv: "₹5,100", maxiCab: "₹7,700" },
 ];
 
 const outstationOnewayPricing = [
   {
     vehicle: "Sedan (Swift Dzire, Aura, Verna)",
     baseKm: "130 km",
-    basePrice: "₹2,220",
-    extraKm: "₹14/km",
-    driverBata: "₹400/day",
+    basePrice: "₹2,450",
+    extraKm: "₹15/km",
+    driverBata: "₹500/day",
     pax: "4",
-    formula: "130×14 + 400",
+    formula: "130×15 + 500",
   },
   {
     vehicle: "SUV (Innova, Crysta, Hycross)",
     baseKm: "130 km",
-    basePrice: "₹3,100",
-    extraKm: "₹20/km",
-    driverBata: "₹500/day",
+    basePrice: "₹3,300",
+    extraKm: "₹22/km",
+    driverBata: "₹700/day",
     pax: "6/7",
-    formula: "130×20 + 500",
+    formula: "130×22 + 700",
   },
   {
     vehicle: "Maxi Cab (Tempo Traveller, Urbania)",
@@ -73,20 +74,20 @@ const outstationRoundtripPricing = [
   {
     vehicle: "Sedan (Swift Dzire, Aura, Verna)",
     baseKmDay: "250 km/day",
-    basePrice: "₹3,350",
-    extraKm: "₹13/km",
-    driverBata: "₹400/day",
+    basePrice: "₹3,500",
+    extraKm: "₹15/km",
+    driverBata: "₹500/day",
     pax: "4",
-    formula: "250×13 + 400",
+    formula: "250×14 + 500",
   },
   {
     vehicle: "SUV (Innova, Crysta, Hycross)",
     baseKmDay: "250 km/day",
-    basePrice: "₹4,250",
-    extraKm: "₹17/km",
-    driverBata: "₹600/day",
+    basePrice: "₹4,500",
+    extraKm: "₹18/km",
+    driverBata: "₹700/day",
     pax: "6/7",
-    formula: "250×17 + 600",
+    formula: "250×18 + 700",
   },
   {
     vehicle: "Maxi Cab (Tempo Traveller, Urbania)",
@@ -142,17 +143,17 @@ const Tariff = () => {
     {
       question: "What is the per km rate for outstation one-way drop from Chennai?",
       answer:
-        "Our outstation one-way drop rates are: Sedan ₹14/km (min 130 km = ₹2,220), SUV ₹20/km (min 130 km = ₹3,220), Maxi Cab ₹20/km (min 130 km = ₹7,600). Driver bata ₹400-500/day is included.",
+        "Our outstation one-way drop rates are: Sedan ₹15/km (min 130 km = ₹2,450), SUV ₹22/km (min 130 km = ₹3,300), Maxi Cab ₹24/km (min 250 km = ₹6,000). Driver bata ₹500/day for Sedan, ₹700/day for SUV is included.",
     },
     {
       question: "How much does a cab from Chennai Airport to city cost?",
       answer:
-        "Chennai Airport to city center costs ₹600-₹1,200 for Sedan (0-40 km range) and ₹900-₹2,000 for SUV. Price depends on distance. Night surcharge (10%) applies between 10 PM - 6 AM.",
+        "Chennai Airport sedan transfer starts at ₹800 (0-15 km) and goes up to ₹1,900 (0-60 km). SUV ranges ₹1,500-₹2,900 for the same distances. Night surcharge (10%) applies between 10 PM - 6 AM.",
     },
     {
       question: "What is included in the Local Chennai 8-hour package?",
       answer:
-        "Half Day: 6 hours / 60 km at ₹1,800 (Sedan/SUV). Full Day: 12 hours / 120 km at ₹3,300. Extra hours ₹150/hr, extra km ₹14-20/km. Toll, parking, and driver bata are included.",
+        "Half Day: 6 hours / 60 km at ₹1,800 (Sedan/SUV). Full Day: 12 hours / 120 km at ₹3,300. Extra hours ₹150/hr, extra km ₹15-22/km. Toll, parking, and driver bata are included.",
     },
     {
       question: "Are toll charges included in the cab fare?",
@@ -162,12 +163,12 @@ const Tariff = () => {
     {
       question: "What is the driver bata (allowance) for outstation trips?",
       answer:
-        "Driver bata is ₹400/day for Sedan/SUV and ₹500/day for Maxi Cab. For single-day trips exceeding 500 km, a flat ₹600 applies. This covers driver's food and night stay.",
+        "Driver bata is ₹500/day for Sedan, ₹700/day for SUV, and ₹1,000/day for Maxi Cab. For single-day trips exceeding 500 km, a flat ₹700 applies. This covers driver's food and night stay.",
     },
     {
       question: "What is the minimum fare for an outstation one-way trip?",
       answer:
-        "Minimum billing: Sedan ₹2,220 (130 km), SUV ₹3,220 (130 km), Maxi Cab ₹7,600 (130 km). This covers return fuel costs for the driver's empty return journey.",
+        "Minimum billing: Sedan ₹2,450 (130 km), SUV ₹3,300 (130 km), Maxi Cab ₹6,000 (250 km). This covers return fuel costs for the driver's empty return journey.",
     },
     {
       question: "What payment methods do you accept?",
@@ -187,12 +188,12 @@ const Tariff = () => {
     {
       question: "Can I book a round trip cab for multiple days?",
       answer:
-        "Yes! Multi-day round trips are charged at ₹13/km (Sedan), ₹17/km (SUV), ₹20/km (Maxi Cab) with 250 km/day minimum. Driver bata ₹400-500/day is additional.",
+        "Yes! Multi-day round trips are charged at ₹15/km (Sedan), ₹18/km (SUV), ₹24/km (Maxi Cab) with 250 km/day minimum. Driver bata ₹500-700/day is additional.",
     },
     {
       question: "What vehicles are available for outstation trips?",
       answer:
-        "Sedan: Maruti Ciaz, Swift Dzire, Hyundai Aura, Xcent, Toyota Etios (4 pax, 3 bags). SUV: Toyota Innova, Crysta, Rumion,  Mahindra Xylo, Maruti Ertiga (5 pax, 4 bags). Maxi Cab: Tempo Traveller (12-14 pax, 12 bags). All are AC, well-maintained vehicles.",
+        "Sedan: Maruti Ciaz, Swift Dzire, Hyundai Aura, Xcent, Toyota Etios (4 pax, 3 bags). SUV: Toyota Innova, Crysta, Rumion, Mahindra Xylo, Maruti Ertiga (5 pax, 4 bags). Maxi Cab: Tempo Traveller (12-14 pax, 12 bags). All are AC, well-maintained vehicles.",
     },
     {
       question: "Is night surcharge applicable and how much?",
@@ -212,7 +213,7 @@ const Tariff = () => {
     {
       question: "Do you provide Tempo Traveller or Maxi Cab for groups?",
       answer:
-        "Yes! 12-seater and 14-seater Tempo Travellers available for groups, weddings, corporate events, and pilgrim tours. Rates: ₹20/km one-way, ₹7,600 base (130 km minimum).",
+        "Yes! 12-seater and 14-seater Tempo Travellers available for groups, weddings, corporate events, and pilgrim tours. Rates: ₹24/km, ₹6,000 base (250 km minimum).",
     },
   ];
 
@@ -226,7 +227,7 @@ const Tariff = () => {
         url: "https://cabschennai.in/tariff",
         name: "Chennai Cab Tariff 2026 | Outstation & Airport Taxi Rates | City Cabs",
         description:
-          "Chennai outstation cab tariff: Sedan ₹14/km, SUV ₹20/km. Airport transfer from ₹600. Local package ₹1,800. Book 24/7 at +91 84282 97982.",
+          "Chennai outstation cab tariff: Sedan ₹15/km, SUV ₹22/km. Airport transfer from ₹800. Local package ₹1,800. Book 24/7 at +91 84282 97982.",
         isPartOf: { "@id": "https://cabschennai.in#website" },
         datePublished: "2024-01-15",
         dateModified: new Date().toISOString().split('T')[0],
@@ -481,7 +482,7 @@ const Tariff = () => {
           reviewCount: "1850",
         },
         review: [
-          { "@type": "Review", author: { "@type": "Person", name: "Murugan K" }, datePublished: "2025-11-20", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "Transparent cab tariff with no hidden charges. Sedan rate of ₹14/km is the best in Chennai. The fare shown during booking was exactly what I paid." },
+          { "@type": "Review", author: { "@type": "Person", name: "Murugan K" }, datePublished: "2025-11-20", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "Transparent cab tariff with no hidden charges. Sedan rate of ₹15/km is the best in Chennai. The fare shown during booking was exactly what I paid." },
           { "@type": "Review", author: { "@type": "Person", name: "Divya Raghavan" }, datePublished: "2025-09-12", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "Airport transfer pricing is very fair. Paid ₹800 for sedan from Chennai Airport to Velachery. No surge pricing even at midnight. Highly recommend." },
           { "@type": "Review", author: { "@type": "Person", name: "Peter Samuel" }, datePublished: "2025-08-08", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "Local package at ₹1,800 for half day was great value. Used it for hospital visits and shopping. Driver was patient and helpful throughout." }
         ],
@@ -490,9 +491,9 @@ const Tariff = () => {
   };
 
   const seo = {
-    title: "Chennai Cab Tariff 2026 | ₹14/km Sedan, ₹20/km SUV · Fixed",
+    title: "Chennai Cab Tariff 2026 | ₹15/km Sedan, ₹22/km SUV · Fixed",
     description:
-      "Live Chennai cab fare: outstation sedan ₹14/km, SUV ₹20/km, airport ₹599, local 8hr ₹1,800. No surge, no hidden toll. Instant quote on WhatsApp 84282 97982.",
+      "Live Chennai cab fare: outstation sedan ₹15/km, SUV ₹22/km, airport from ₹800, local 8hr ₹1,800. No surge, no hidden toll. Instant quote on WhatsApp 84282 97982.",
     keywords: "Chennai cab tariff 2026, outstation taxi rates, Chennai airport taxi price, cab fare Chennai, drop taxi rate Chennai, drop taxi service, one way cab booking fare, drop cab service from Chennai airport, pre-book taxi India",
   };
 
@@ -550,15 +551,15 @@ const Tariff = () => {
               <h2 className="text-xl font-semibold text-center mb-4 text-primary">Quick Pricing Summary (Sedan)</h2>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
                 <div className="p-3 bg-primary/5 rounded-lg">
-                  <p className="text-2xl font-bold text-primary">₹600</p>
+                  <p className="text-2xl font-bold text-primary">₹800</p>
                   <p className="text-sm text-muted-foreground">Airport Transfer (min)</p>
                 </div>
                 <div className="p-3 bg-primary/5 rounded-lg">
-                  <p className="text-2xl font-bold text-primary">₹14/km</p>
+                  <p className="text-2xl font-bold text-primary">₹15/km</p>
                   <p className="text-sm text-muted-foreground">Outstation One-Way</p>
                 </div>
                 <div className="p-3 bg-primary/5 rounded-lg">
-                  <p className="text-2xl font-bold text-primary">₹13/km</p>
+                  <p className="text-2xl font-bold text-primary">₹15/km</p>
                   <p className="text-sm text-muted-foreground">Round Trip</p>
                 </div>
                 <div className="p-3 bg-primary/5 rounded-lg">
@@ -568,11 +569,12 @@ const Tariff = () => {
               </div>
               <p className="text-xs text-center text-muted-foreground mt-4">
                 <Clock className="inline h-3 w-3 mr-1" />
-                Prices last updated: January 2026
+                Prices last updated: June 2026
               </p>
             </div>
           </div>
         </section>
+
 
         {/* Drop Taxi & International Pricing Content */}
         <section className="container px-4 py-8">
@@ -583,7 +585,7 @@ const Tariff = () => {
                 Looking for transparent <strong>drop taxi service rates</strong> from Chennai? Our tariff is designed for clarity — what you see is what you pay. Whether you need a <strong>one way cab booking</strong> from Chennai Airport to Pondicherry or a round-trip package to Tirupati, every fare component is listed above with no hidden surcharges. International travelers and NRIs arriving at MAA can <strong>pre-book their taxi from overseas</strong> at these exact rates, locked in at the time of reservation.
               </p>
               <p className="text-muted-foreground leading-relaxed text-justify">
-                Our <strong>Chennai airport drop cab pricing</strong> starts from just ₹600 for destinations within 10 km — covering key areas like Meenambakkam, Pallavaram, and Chrompet. For outstation destinations, the one-way <strong>drop taxi service</strong> charges ₹14/km (sedan) with a 130 km minimum, which translates to significant savings compared to round-trip fares. Toll charges and a ₹400 daily driver allowance are the only additions, clearly disclosed before you confirm.
+                Our <strong>Chennai airport drop cab pricing</strong> starts from just ₹800 for destinations within 15 km — covering key areas like Meenambakkam, Pallavaram, and Chrompet. For outstation destinations, the one-way <strong>drop taxi service</strong> charges ₹15/km (sedan) with a 130 km minimum, which translates to significant savings compared to round-trip fares. Toll charges and a ₹500 daily driver allowance are the only additions, clearly disclosed before you confirm.
               </p>
               <p className="text-muted-foreground leading-relaxed text-justify">
                 We accept Visa, Mastercard, UPI, Google Pay, and cash — ensuring seamless payment for visitors from the USA, UK, UAE, Australia, and Singapore. Corporate clients benefit from consolidated monthly invoicing. Every fare includes a clean, air-conditioned vehicle with a verified, English-speaking driver and complimentary flight tracking for airport pickups.
@@ -597,7 +599,7 @@ const Tariff = () => {
           <SocialShare
             url="https://cabschennai.in/tariff"
             title="Chennai Cab Tariff 2026 | City Cabs Chennai"
-            description="Sedan ₹14/km, SUV ₹20/km. Airport transfer from ₹600. Transparent pricing."
+            description="Sedan ₹15/km, SUV ₹22/km. Airport transfer from ₹800. Transparent pricing."
           />
         </div>
 
@@ -942,7 +944,7 @@ const Tariff = () => {
                     <li>✓ AC, music system</li>
                     <li>✓ Budget-friendly</li>
                   </ul>
-                  <p className="mt-4 text-xl font-bold text-primary">From ₹14/km</p>
+                  <p className="mt-4 text-xl font-bold text-primary">From ₹15/km</p>
                 </div>
 
                 <div className="border-2 border-primary rounded-lg p-5 bg-primary/5 text-center relative">
@@ -958,7 +960,7 @@ const Tariff = () => {
                     <li>✓ Extra legroom</li>
                     <li>✓ Premium comfort</li>
                   </ul>
-                  <p className="mt-4 text-xl font-bold text-primary">From ₹20/km</p>
+                  <p className="mt-4 text-xl font-bold text-primary">From ₹22/km</p>
                 </div>
 
                 <div className="border rounded-lg p-5 bg-card text-center">
@@ -971,7 +973,7 @@ const Tariff = () => {
                     <li>✓ Group travel</li>
                     <li>✓ Weddings, events</li>
                   </ul>
-                  <p className="mt-4 text-xl font-bold text-primary">From ₹20/km</p>
+                  <p className="mt-4 text-xl font-bold text-primary">From ₹22/km</p>
                 </div>
               </div>
             </CardContent>

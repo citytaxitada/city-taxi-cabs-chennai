@@ -137,7 +137,7 @@ const BookReliableCabsAlias = () => {
                   <Star className="w-8 h-8 text-primary mb-3" />
                   <h2 className="text-xl font-semibold mb-2">Transparent, Slab-Based Fares</h2>
                   <p className="text-muted-foreground">
-                    Sedan ₹13/km, SUV ₹18/km, Tempo Traveller ₹22/km. Toll and driver bata
+                    Sedan ₹14/km, SUV ₹18/km, Tempo Traveller ₹22/km. Toll and driver bata
                     are itemised at booking. Round trips: 250 km/day minimum. Zero surge,
                     even on weekends and festivals.
                   </p>

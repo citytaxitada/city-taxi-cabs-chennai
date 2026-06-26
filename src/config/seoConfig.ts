@@ -73,8 +73,8 @@ export const companyNAP = {
 // Each page has UNIQUE title, description, and keywords to prevent cannibalization
 export const pageSEO = {
   home: {
-    title: "Cabs in Chennai ₹14/km | 24/7 Airport & Outstation Taxi",
-    description: "Book a Chennai cab in 30 sec • Airport ₹599 • Outstation ₹14/km • Sedan/SUV/Tempo • WhatsApp 84282 97982 • 4.8★ • 24/7 instant confirm.",
+    title: "Cabs in Chennai ₹15/km | 24/7 Airport & Outstation Taxi",
+    description: "Book a Chennai cab in 30 sec • Airport ₹800 • Outstation ₹15/km • Sedan/SUV/Tempo • WhatsApp 84282 97982 • 4.8★ • 24/7 instant confirm.",
     keywords: [
       "cabs in chennai", "taxi in chennai", "car rental in chennai", "car travels in chennai",
       "drop taxi", "drop cab Chennai", "one way cab Chennai", "online cab booking",
@@ -85,8 +85,8 @@ export const pageSEO = {
     h1: "Cabs in Chennai - Outstation & Airport Taxi Service"
   },
   services: {
-    title: "Taxi Services in Chennai ₹14/km | Airport, Outstation, Local",
-    description: "All Chennai taxi services in one place — airport ₹599, outstation ₹14/km, local ₹1,800/8hr, tempo, wedding. WhatsApp booking, GST invoice, 24/7 dispatch.",
+    title: "Taxi Services in Chennai ₹15/km | Airport, Outstation, Local",
+    description: "All Chennai taxi services in one place — airport ₹800, outstation ₹15/km, local ₹1,800/8hr, tempo, wedding. WhatsApp booking, GST invoice, 24/7 dispatch.",
     keywords: [
       "cab services Chennai", "taxi in chennai", "car rental in chennai", "local taxi rental Chennai",
       "drop taxi Chennai", "drop cab service", "cab near me Chennai", "taxi near me Chennai",
@@ -109,8 +109,8 @@ export const pageSEO = {
     h1: "Contact City Cabs Chennai"
   },
   tariff: {
-    title: "Chennai Cab Tariff 2026 | ₹14/km Sedan, ₹20/km SUV · Fixed",
-    description: "Live Chennai cab fare: outstation sedan ₹14/km, SUV ₹20/km, airport ₹599, local 8hr ₹1,800. No surge, no hidden toll. Instant quote on WhatsApp.",
+    title: "Chennai Cab Tariff 2026 | ₹15/km Sedan, ₹22/km SUV · Fixed",
+    description: "Live Chennai cab fare: outstation sedan ₹15/km, SUV ₹22/km, airport ₹800, local 8hr ₹1,800. No surge, no hidden toll. Instant quote on WhatsApp.",
     keywords: [
       "Chennai cab tariff", "outstation taxi rates", "Chennai airport taxi price",
       "cab fare Chennai", "taxi rate per km Chennai", "Innova Crysta rate Chennai",
@@ -119,8 +119,8 @@ export const pageSEO = {
     h1: "Chennai Cab Tariff 2026"
   },
   airportTransfers: {
-    title: "Chennai Airport Taxi ₹599 | 24/7 MAA Pickup & Drop · 4.8★",
-    description: "MAA airport cab from ₹599 • Flight tracking & meet-greet • Terminal 1/2/4 • Verified drivers • WhatsApp booking 84282 97982 • Instant confirmation 24/7.",
+    title: "Chennai Airport Taxi ₹800 | 24/7 MAA Pickup & Drop · 4.8★",
+    description: "MAA airport cab from ₹800 • Flight tracking & meet-greet • Terminal 1/2/4 • Verified drivers • WhatsApp booking 84282 97982 • Instant confirmation 24/7.",
     keywords: [
       "Chennai airport taxi", "MAA airport cab", "airport transfer Chennai", "drop cab airport Chennai",
       "Chennai airport pickup", "airport drop taxi", "pre-book taxi India", "private car hire Chennai",
@@ -130,7 +130,7 @@ export const pageSEO = {
     h1: "Chennai Airport Taxi Service"
   },
   routes: {
-    title: "30+ Outstation Cab Routes from Chennai ₹14/km | Fixed Fare",
+    title: "30+ Outstation Cab Routes from Chennai ₹15/km | Fixed Fare",
     description: "Chennai outstation drop fares: Bangalore ₹4,900, Pondicherry ₹3,000, Tirupati ₹3,500, Madurai ₹6,900. Sedan/SUV/Tempo. WhatsApp instant confirm.",
     keywords: [
       "Chennai cab routes", "outstation destinations Chennai", "popular taxi routes", "drop taxi routes",
@@ -148,14 +148,14 @@ export const pageSEO = {
     h1: "Compare Best Hotels in Chennai"
   },
   bookReliableCab: {
-    title: "Book Reliable Cab in Chennai ₹14/km | Verified Drivers 24/7",
-    description: "Reliable Chennai cab in 30 sec — verified drivers, GPS tracking, fixed fare. Airport ₹599, outstation ₹14/km. WhatsApp 84282 97982. 4.8★ rated.",
+    title: "Book Reliable Cab in Chennai ₹15/km | Verified Drivers 24/7",
+    description: "Reliable Chennai cab in 30 sec — verified drivers, GPS tracking, fixed fare. Airport ₹800, outstation ₹15/km. WhatsApp 84282 97982. 4.8★ rated.",
     keywords: ["book cab Chennai", "reliable taxi Chennai", "verified drivers Chennai", "trusted cab booking", "safe cab service Chennai"],
     h1: "Book Reliable Cab in Chennai"
   },
   oneWayCab: {
-    title: "One Way Cab Chennai ₹14/km | Drop Taxi · No Return Fare",
-    description: "One way drop taxi from Chennai ₹14/km sedan, ₹20/km SUV — no return charge. Pondicherry ₹3,000, Bangalore ₹4,900, Tirupati ₹3,500. WhatsApp 24/7.",
+    title: "One Way Cab Chennai ₹15/km | Drop Taxi · No Return Fare",
+    description: "One way drop taxi from Chennai ₹15/km sedan, ₹22/km SUV — no return charge. Pondicherry ₹3,000, Bangalore ₹4,900, Tirupati ₹3,500. WhatsApp 24/7.",
     keywords: [
       "one way cab Chennai", "drop taxi", "drop cab Chennai", "cabs in chennai", "online cab booking",
       "single side taxi", "one way taxi", "one way drop Chennai", "cheapest one way cab",
@@ -164,8 +164,8 @@ export const pageSEO = {
     h1: "One Way Cab Chennai"
   },
   roundTrip: {
-    title: "Round Trip Taxi Chennai ₹13/km | 250km/day · All Inclusive",
-    description: "Round trip cab from Chennai — sedan ₹13/km, SUV ₹17/km, 250km/day included. Temple tours, weekend trips, multi-day rentals. WhatsApp 24/7 booking.",
+    title: "Round Trip Taxi Chennai ₹14/km | 250km/day · All Inclusive",
+    description: "Round trip cab from Chennai — sedan ₹14/km, SUV ₹18/km, 250km/day included. Temple tours, weekend trips, multi-day rentals. WhatsApp 24/7 booking.",
     keywords: [
       "round trip taxi Chennai", "car travels in chennai", "multi-day cab Chennai", "outstation tour packages",
       "weekend trip cab Chennai", "temple tour taxi", "Pongal travel taxi", "holiday cab booking"
@@ -173,8 +173,8 @@ export const pageSEO = {
     h1: "Round Trip Taxi from Chennai"
   },
   outstationTaxi: {
-    title: "Outstation Cabs Chennai ₹14/km | 50+ Destinations 24/7",
-    description: "Outstation taxi from Chennai — Bangalore, Pondicherry, Tirupati, Madurai + 50 cities. Sedan ₹14/km, SUV ₹20/km. One-way/round trip. WhatsApp instant.",
+    title: "Outstation Cabs Chennai ₹15/km | 50+ Destinations 24/7",
+    description: "Outstation taxi from Chennai — Bangalore, Pondicherry, Tirupati, Madurai + 50 cities. Sedan ₹15/km, SUV ₹22/km. One-way/round trip. WhatsApp instant.",
     keywords: [
       "outstation taxi Chennai", "outstation cabs chennai", "intercity cab Chennai", "long distance taxi", "drop taxi outstation",
       "drop cab intercity", "outstation cab booking", "outstation cab near me",
@@ -183,14 +183,14 @@ export const pageSEO = {
     h1: "Outstation Taxi from Chennai"
   },
   sriCity: {
-    title: "Chennai to Sri City Taxi ₹13/km | 24/7 Cab · Krea, Tada",
+    title: "Chennai to Sri City Taxi ₹14/km | 24/7 Cab · Krea, Tada",
     description: "Sri City cab from Chennai ₹3,000 (90km, 2hrs). Daily corporate transfers, Krea University, Tada drop. Sedan/SUV. WhatsApp 84282 97982 · 24/7.",
     keywords: ["Chennai to Sri City cab", "Krea University taxi", "Sri City drop taxi", "Sri City corporate cab", "Tada taxi", "Chennai to Sri City distance"],
     h1: "Chennai to Sri City Cab Service"
   },
   locations: {
     title: "Chennai Cab Pickup Locations | 30+ Areas · Doorstep 24/7",
-    description: "Doorstep cab pickup from Anna Nagar, T.Nagar, OMR, Velachery, Adyar, Porur, ECR + 30 areas. Airport ₹599, outstation ₹14/km. WhatsApp instant book.",
+    description: "Doorstep cab pickup from Anna Nagar, T.Nagar, OMR, Velachery, Adyar, Porur, ECR + 30 areas. Airport ₹800, outstation ₹15/km. WhatsApp instant book.",
     keywords: [
       "Chennai cab locations", "taxi service areas Chennai", "cab pickup Chennai",
       "cab near me Chennai", "taxi near me Chennai", "cab service near me"
@@ -198,8 +198,8 @@ export const pageSEO = {
     h1: "Cab Service Locations in Chennai"
   },
   tnLocations: {
-    title: "Tamil Nadu Cab Service ₹14/km | 350+ Cities · 24/7 Drop",
-    description: "Cab across Tamil Nadu — Coimbatore, Madurai, Trichy, Salem, Vellore + 350 towns. Outstation sedan ₹14/km, SUV ₹20/km. Airport-to-anywhere. WhatsApp book.",
+    title: "Tamil Nadu Cab Service ₹15/km | 350+ Cities · 24/7 Drop",
+    description: "Cab across Tamil Nadu — Coimbatore, Madurai, Trichy, Salem, Vellore + 350 towns. Outstation sedan ₹15/km, SUV ₹22/km. Airport-to-anywhere. WhatsApp book.",
     keywords: ["Tamil Nadu cab service", "TN outstation taxi", "Chennai to TN cab", "Tamil Nadu drop taxi", "intercity cab Tamil Nadu"],
     h1: "Tamil Nadu Cab Service"
   },

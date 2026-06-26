@@ -45,7 +45,7 @@ const Hero = () => (
           Cabs in Chennai — Outstation &amp; Airport Drop Taxi Service
         </h1>
         <p className="text-sm sm:text-base md:text-lg text-muted-foreground mb-4 md:mb-6 text-center px-2 hero-description">
-          Book round trip taxi in Chennai from ₹13/km. One way cab, drop taxi, airport transfers. 24/7 service across Chennai, Gummidipoondi, Tamil Nadu, Puducherry, Sri City, Tada, Sullurupeta, Nadiupeta, Nellore, Tirupati, Sri Kalahasthi &amp; Andhra Pradesh
+          Book round trip taxi in Chennai from ₹14/km. One way cab, drop taxi, airport transfers. 24/7 service across Chennai, Gummidipoondi, Tamil Nadu, Puducherry, Sri City, Tada, Sullurupeta, Nadiupeta, Nellore, Tirupati, Sri Kalahasthi &amp; Andhra Pradesh
         </p>
 
         <nav aria-label="Quick links" className="flex flex-wrap justify-center gap-2 mb-4">
