@@ -5,9 +5,9 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
-// Complete website knowledge base — updated June 23, 2026
+// Complete website knowledge base — updated June 26, 2026
 const KNOWLEDGE_BASE = `
-=== CITY CABS OUTSTATION - COMPLETE KNOWLEDGE BASE (Updated June 23, 2026) ===
+=== CITY CABS OUTSTATION - COMPLETE KNOWLEDGE BASE (Updated June 26, 2026) ===
 
 COMPANY INFORMATION:
 - Name: City Cabs Outstation
@@ -83,50 +83,55 @@ Policy / legal:
 - Data Deletion: https://cabschennai.in/data-deletion
 
 
-=== DETAILED PRICING ===
+=== DETAILED PRICING (Updated June 2026) ===
 
-*** AIRPORT TRANSFER PRICING ***
-Chennai Airport to City (0-40 km):
-- Sedan: 600 to 1200 Rupees
-- SUV: 900 to 2000 Rupees
-- Maxi Cab: 2500 to 4000 Rupees
+*** AIRPORT / RAILWAY STATION TRANSFER PRICING (Fixed Slabs) ***
+Sedan slabs:
+- 0-10 km: 700 | 0-15 km: 800 | 0-20 km: 1000 | 0-25 km: 1200 | 0-30 km: 1300
+- 0-35 km: 1500 | 0-40 km: 1500 | 0-45 km: 1600 | 0-50 km: 1700
+- 0-55 km: 1800 | 0-60 km: 1900 | 0-75-120 km: 2100-2300 Rupees
+SUV slabs:
+- 0-10 km: 1500 | 0-15 km: 1500 | 0-20 km: 1700 | 0-25 km: 1700 | 0-30 km: 1700
+- 0-35 km: 1800 | 0-40 km: 1900 | 0-45 km: 2100 | 0-50 km: 2300
+- 0-55 km: 2500 | 0-60 km: 2900 | 0-75-120 km: 3800-5100 Rupees
+Minimum airport fare: Sedan 800, SUV 1500.
 
-Chennai Airport to Outstation (40+ km):
-- Sedan: 14 Rupees per kilometer (minimum 1400 Rupees)
-- SUV: 20 Rupees per kilometer (minimum 2000 Rupees)
-- Maxi Cab: 28 Rupees per kilometer (minimum 2800 Rupees)
+Chennai Airport to Outstation (40+ km, per-km):
+- Sedan: 15 Rupees per kilometer
+- SUV: 22 Rupees per kilometer
+- Maxi Cab: 28 Rupees per kilometer
 
 Night Surcharge: 10% extra between 10 PM to 6 AM
 
 *** OUTSTATION ONE-WAY DROP PRICING ***
 Sedan (Swift Dzire, Hyundai Aura):
-- Rate: 14 Rupees per kilometer
-- Minimum: 130 km billing = 2220 Rupees (includes return fuel)
-- Driver Allowance: 400 Rupees per day extra
-
-SUV (Innova, Ertiga):
-- Rate: 20 Rupees per kilometer
-- Minimum: 130 km billing = 3220 Rupees (includes return fuel)
-- Driver Allowance: 400 Rupees per day extra
-
-Maxi Cab / Tempo Traveller (12-14 seater):
-- Rate: 20 Rupees per kilometer
-- Minimum: 130 km billing = 7600 Rupees (includes return fuel)
+- Rate: 15 Rupees per kilometer
+- Minimum: 130 km billing = 2450 Rupees (includes return fuel)
 - Driver Allowance: 500 Rupees per day extra
 
+SUV (Innova, Ertiga):
+- Rate: 22 Rupees per kilometer
+- Minimum: 130 km billing = 3300 Rupees (includes return fuel)
+- Driver Allowance: 700 Rupees per day extra
+
+Maxi Cab / Tempo Traveller (12-14 seater):
+- Rate: 24 Rupees per kilometer
+- Minimum: 250 km billing = 6000 Rupees (includes return fuel)
+- Driver Allowance: 1000 Rupees per day extra
+
 *** ROUND TRIP PRICING ***
-Sedan: 13 Rupees/km, minimum 250 km/day, driver allowance 400 Rupees/day
-SUV: 17 Rupees/km, minimum 250 km/day, driver allowance 400 Rupees/day
-Maxi Cab: 24 Rupees/km, minimum 250 km/day, driver allowance 500 Rupees/day
+Sedan: 14 Rupees/km, minimum 250 km/day, driver allowance 500 Rupees/day
+SUV: 18 Rupees/km, minimum 250 km/day, driver allowance 700 Rupees/day
+Maxi Cab: 24 Rupees/km, minimum 250 km/day, driver allowance 1000 Rupees/day
 
 *** LOCAL PACKAGE PRICING ***
 Half Day (6 hours / 60 km):
 - Sedan: 1800 Rupees | SUV: 1800 Rupees
-- Extra hour: 150 Rupees | Extra km: 14-20 Rupees
+- Extra hour: 150 Rupees | Extra km: 15-22 Rupees
 
 Full Day (12 hours / 120 km):
 - Sedan: 3300 Rupees | SUV: 3300 Rupees
-- Extra hour: 150 Rupees | Extra km: 14-20 Rupees
+- Extra hour: 150 Rupees | Extra km: 15-22 Rupees
 
 *** ADDITIONAL CHARGES ***
 - Toll charges: Actual as per highway tolls
