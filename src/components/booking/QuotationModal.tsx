@@ -157,7 +157,7 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, durat
 
   const calculateOutstationOnewayPrice = (vehicleType: string, distanceKm: number): number => {
     const pricing = OUTSTATION_ONEWAY_PRICING[vehicleType as keyof typeof OUTSTATION_ONEWAY_PRICING];
-    if (!pricing) return 2220;
+    if (!pricing) return 2450;
     
     if (distanceKm <= pricing.baseKm) {
       return pricing.basePrice;
