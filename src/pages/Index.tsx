@@ -277,13 +277,12 @@ const Index = () => {
         "datePublished": "2023-01-01",
         "dateModified": currentDate,
         "inLanguage": "en-IN",
-        // Speakable selectors — Google Assistant / voice surfaces and AI engines
-        // (Perplexity, ChatGPT Search) read these as the canonical short-answer
-        // chunks for the page. Targets the TLDR <aside class="speakable-answer">,
-        // the H1, and each FAQ answer.
+        // Speakable selector — only target the H1 which is statically
+        // prerendered. The TLDR/FAQ blocks are lazy-loaded and fail
+        // Google Rich Results' "No matches found" validator on first paint.
         "speakable": {
           "@type": "SpeakableSpecification",
-          "cssSelector": [".speakable-answer", "h1", ".faq-answer"]
+          "cssSelector": ["h1"]
         }
       },
       // BreadcrumbList
