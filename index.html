@@ -9,15 +9,22 @@
     
     <!-- Freshness signals (date / last-modified) injected per-route by SEOHead.tsx — keep index.html route-agnostic to avoid duplicate-canonical signals. -->
 
-    <!-- Preconnect / DNS-prefetch for performance -->
-    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
-    <link rel="preconnect" href="https://www.google-analytics.com" crossorigin />
-    <link rel="preconnect" href="https://ihgybpoknhzdaqcbaytl.supabase.co" crossorigin />
+    <!-- Preconnect / DNS-prefetch
+         Only preconnect to origins required for the LCP frame. GA/GTM is
+         loaded after user interaction or 6s idle, so preconnecting eagerly
+         was stealing bandwidth from the HTML/CSS critical path and hurting
+         FCP on slow networks. Supabase is hit after hydration. Maps API is
+         only used after the user opens the booking form. Moved all three
+         to `dns-prefetch` so the DNS resolution is warm without forcing
+         a TLS handshake on the LCP path. -->
     <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+    <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+    <link rel="dns-prefetch" href="https://ihgybpoknhzdaqcbaytl.supabase.co" />
     <link rel="dns-prefetch" href="https://maps.googleapis.com" />
-    
-    <!-- Preload LCP critical assets - logo and hero background -->
+
+    <!-- Preload LCP critical assets - logo (only image in prerendered hero) -->
     <link rel="preload" as="image" href="/city-cabs-logo-64.webp" type="image/webp" fetchpriority="high" />
+
     
     <!-- Critical CSS - Inline for faster FCP/LCP -->
     <style>
@@ -26,9 +33,13 @@
       html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif,'Apple Color Emoji','Segoe UI Emoji';scroll-behavior:smooth}
       body{margin:0;line-height:inherit;background-color:hsl(0 0% 100%);color:hsl(0 0% 3.9%)}
       #root{min-height:100vh;display:flex;flex-direction:column}
-      /* Reserve above-the-fold height so the React mount swap does not shift layout (CLS). */
-      #static-home-hero{min-height:700px}
-      @media (max-width:768px){#static-home-hero{min-height:980px}}
+      /* Reserve above-the-fold height so the React mount swap does not shift layout (CLS).
+         Tightened mobile reservation from 980px → 640px — old value reserved
+         way more height than the actual hero+booking panel needs and bloated
+         Speed Index because the visible viewport was mostly empty whitespace
+         until React hydrated. */
+      #static-home-hero{min-height:520px}
+      @media (max-width:768px){#static-home-hero{min-height:640px}}
       .container{width:100%;max-width:1280px;margin:0 auto;padding:0 1rem}
       header{position:sticky;top:0;z-index:50;width:100%;border-bottom:1px solid hsl(0 0% 89.8%);background:hsla(0,0%,100%,0.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
       header .container{display:flex;height:4rem;align-items:center;justify-content:space-between}
