@@ -142,14 +142,6 @@ const RoutePageTemplate = ({
           "addressCountry": "IN"
         },
         "priceRange": "₹₹",
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.8",
-          "bestRating": "5",
-          "worstRating": "1",
-          "ratingCount": "2450",
-          "reviewCount": "1850"
-        }
         // Per-route Review[] removed — duplicated templated reviews across 100+
         // route URLs triggered "multiple aggregate ratings" + "missing author"
         // + "invalid parent_node" in GSC. Canonical reviews live only on the

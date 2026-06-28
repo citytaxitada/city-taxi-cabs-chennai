@@ -100,37 +100,6 @@ export default function BookReliableCab() {
           "closes": "23:59"
         },
         "priceRange": "₹₹",
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.8",
-          "bestRating": "5",
-          "worstRating": "1",
-          "ratingCount": "2450",
-          "reviewCount": "1850"
-        },
-        "review": [
-          {
-            "@type": "Review",
-            "author": { "@type": "Person", "name": "Verified Chennai Customer" },
-            "datePublished": "2024-11-15",
-            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-            "reviewBody": "Excellent reliable cab service in Chennai. Professional driver, clean vehicle, punctual pickup. Highly recommend for airport transfers and outstation trips."
-          },
-          {
-            "@type": "Review",
-            "author": { "@type": "Person", "name": "Anitha P" },
-            "datePublished": "2024-10-22",
-            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-            "reviewBody": "Booked a reliable cab for Chennai to Bangalore trip. Driver arrived 15 minutes early, car was spotless. No hidden charges. Will use again."
-          },
-          {
-            "@type": "Review",
-            "author": { "@type": "Person", "name": "Naveen S" },
-            "datePublished": "2024-09-18",
-            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-            "reviewBody": "Most dependable cab booking service in Chennai. Used for airport pickup at 4 AM - driver was already waiting. Safe, clean and affordable."
-          }
-        ]
       },
       {
         "@type": "WebPage",

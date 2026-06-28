@@ -78,19 +78,6 @@ const OneWayCabChennai = () => {
           "addressCountry": "IN"
         },
         "priceRange": "₹₹",
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.8",
-          "bestRating": "5",
-          "worstRating": "1",
-          "ratingCount": "2450",
-          "reviewCount": "1850"
-        },
-        "review": [
-          { "@type": "Review", "author": { "@type": "Person", "name": "Ganesh Subramanian" }, "datePublished": "2025-10-25", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "One-way drop from Chennai to Pondicherry saved me 50% compared to round trip. No hidden charges, fare was exactly as quoted. Best drop taxi service in Chennai." },
-          { "@type": "Review", "author": { "@type": "Person", "name": "Revathi M" }, "datePublished": "2025-09-10", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "Booked one way cab Chennai to Vellore for hospital visit. Driver was very caring, helped with luggage. Affordable one-way fare, no return charges." },
-          { "@type": "Review", "author": { "@type": "Person", "name": "Imran Sheikh" }, "datePublished": "2025-07-18", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "Used drop taxi from Chennai to Bangalore. Clean sedan, experienced highway driver, reached safely in 5 hours. Much cheaper than booking round trip cab." }
-        ]
       },
       {
         "@type": "Service",

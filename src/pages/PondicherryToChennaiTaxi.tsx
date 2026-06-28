@@ -66,7 +66,6 @@ const PondicherryToChennaiTaxi = () => {
           { "@type": "Offer", name: "Sedan drop", price: "3200", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "SUV drop", price: "4500", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
         ],
-        aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", ratingCount: "2450", reviewCount: "1850", bestRating: "5" },
         review: buildReviewArray("Pondicherry to Chennai drop taxi"),
       },
       { "@type": "FAQPage", "@id": `${pageUrl}#faq`,

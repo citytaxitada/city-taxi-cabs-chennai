@@ -68,7 +68,6 @@ const ChennaiToPondicherryRoundTrip = () => {
           { "@type": "Offer", name: "SUV 3 Days Round Trip", price: "17300", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "SUV 4 Days Round Trip", price: "22600", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
         ],
-        aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", ratingCount: "2450", reviewCount: "1850", bestRating: "5" },
         review: buildReviewArray("Chennai to Pondicherry round trip cab"),
       },
       { "@type": "FAQPage", "@id": `${pageUrl}#faq`,

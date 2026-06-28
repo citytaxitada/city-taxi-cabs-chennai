@@ -137,7 +137,6 @@ const buildSchemaGraph = (post: BlogPost) => {
       },
       geo: { "@type": "GeoCoordinates", latitude: 13.0827, longitude: 80.2707 },
       areaServed: { "@type": "State", name: "Tamil Nadu" },
-      aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", reviewCount: "1850", ratingCount: "2450", bestRating: "5", worstRating: "1" },
       priceRange: "₹₹",
     },
   ];

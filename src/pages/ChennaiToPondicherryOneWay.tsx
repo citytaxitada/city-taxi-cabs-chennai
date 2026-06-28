@@ -75,7 +75,6 @@ const ChennaiToPondicherryOneWay = () => {
           { "@type": "Offer", name: "Sedan one-way drop (all-inclusive)", price: "3200", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "SUV one-way drop (all-inclusive)", price: "4500", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
         ],
-        aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", ratingCount: "2450", reviewCount: "1850", bestRating: "5" },
         review: buildReviewArray("Chennai to Pondicherry one-way drop taxi"),
       },
       buildTripSchema(pageUrl, { from: "Chennai", to: "Pondicherry", distance: "150 km", price: "3200", subjectOf: `${pageUrl}#service` }),

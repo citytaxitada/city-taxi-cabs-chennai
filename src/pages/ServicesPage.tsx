@@ -135,19 +135,6 @@ const ServicesPage = () => {
           "addressCountry": "IN"
         },
         "priceRange": "₹₹",
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.8",
-          "bestRating": "5",
-          "worstRating": "1",
-          "ratingCount": "2450",
-          "reviewCount": "1850"
-        },
-        "review": [
-          { "@type": "Review", "author": { "@type": "Person", "name": "Ramesh Babu" }, "datePublished": "2025-10-12", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "Used City Cabs for outstation trip to Pondicherry. Clean sedan, polite driver, transparent pricing. Best cab service in Chennai for intercity travel." },
-          { "@type": "Review", "author": { "@type": "Person", "name": "Meenakshi S" }, "datePublished": "2025-08-28", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "Regular customer for airport transfers. Always on time, flight tracking works perfectly. Highly reliable taxi service in Chennai." },
-          { "@type": "Review", "author": { "@type": "Person", "name": "David Wilson" }, "datePublished": "2025-07-15", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "Booked a full-day cab for Chennai sightseeing. Driver was knowledgeable about local attractions. Great value local cab rental package." }
-        ]
       },
       {
         "@type": "FAQPage",
