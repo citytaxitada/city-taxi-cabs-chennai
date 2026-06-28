@@ -13,7 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { ArrowLeftRight, Phone, MessageCircle, MapPin, Clock, IndianRupee, CheckCircle } from "lucide-react";
-import { buildReviewArray, buildBrand, SITE_IMAGE } from "@/data/pondySchemaHelpers";
+import { buildBrand, SITE_IMAGE } from "@/data/pondySchemaHelpers";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -66,7 +66,6 @@ const PondicherryToChennaiTaxi = () => {
           { "@type": "Offer", name: "Sedan drop", price: "3200", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "SUV drop", price: "4500", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
         ],
-        review: buildReviewArray("Pondicherry to Chennai drop taxi"),
       },
       { "@type": "FAQPage", "@id": `${pageUrl}#faq`,
         mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
