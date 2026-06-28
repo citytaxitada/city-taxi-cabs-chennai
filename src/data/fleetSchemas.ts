@@ -107,10 +107,6 @@ const buildCarNode = (v: FleetEntry) => ({
     seller: { "@id": "https://cabschennai.in/#localbusiness" },
     url: "https://cabschennai.in/tariff",
   },
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ...SITE_RATING,
-  },
 });
 
 /**

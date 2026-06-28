@@ -88,12 +88,6 @@ const TempoTravellerChennai = () => {
         name: "City Cabs Chennai",
         telephone: "+918428297982",
         priceRange: "₹₹",
-        aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", bestRating: "5", worstRating: "1", ratingCount: "2450", reviewCount: "1850" },
-        review: [
-          { "@type": "Review", author: { "@type": "Person", name: "Vijay Krishnan" }, datePublished: "2025-10-18", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "Booked a 17-seater tempo traveller for our family pilgrimage to Tirupati. Spacious, clean AC vehicle with push-back seats. Driver was experienced with ghat roads." },
-          { "@type": "Review", author: { "@type": "Person", name: "Sangeetha Mohan" }, datePublished: "2025-08-05", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "12-seater tempo traveller for office team outing to Pondicherry. Very comfortable journey, music system worked great. Best group travel cab service in Chennai." },
-          { "@type": "Review", author: { "@type": "Person", name: "Balaji Sundaram" }, datePublished: "2025-06-22", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "Used their 26-seater mini bus for a wedding guest pickup from Chennai Airport. Professional service, luggage space was ample. Highly recommend for large group transfers." }
-        ]
       }
     ]
   }), [currentDate]);

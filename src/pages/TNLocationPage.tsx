@@ -460,14 +460,6 @@ const TNLocationPage = () => {
           { "@type": "Place", "name": locationName },
           { "@type": "State", "name": "Tamil Nadu" }
         ],
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.8",
-          "bestRating": "5",
-          "worstRating": "1",
-          "ratingCount": "2450",
-          "reviewCount": "1850"
-        }
         // Per-page Review[] removed — identical templated reviews across 442 TN URLs
         // were causing Google "multiple aggregate ratings" + duplicate-content
         // demotions. Canonical reviews live on the homepage LocalBusiness graph.

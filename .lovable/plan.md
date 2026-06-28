@@ -1,86 +1,53 @@
-## Goal
+## Root Cause
 
-Make pricing uniform across the site with these canonical rates:
+GSC's two review-snippet errors come from per-page JSON-LD nodes carrying their own `aggregateRating` / `review` blocks on top of the sitewide LocalBusiness graph in `index.html`:
 
-- **Sedan:** Airport from ₹800 · Outstation One-Way ₹15/km · Round Trip ₹14/km Driver allowance ₹500 for Sedan
-- **SUV (unchanged per-km):** ₹20/km one-way, ₹17/km round trip (only confirming, please flag if you want these changed too) SUV one way ₹22/km round trip ₹18/km Driver allowance ₹700 for SUV
-- **Airport Transfer Slabs (new):** Sedan and SUV tables exactly as supplied below.
+1. **Multiple aggregate ratings (63 URLs)** — every page already inherits the sitewide LocalBusiness `aggregateRating` from `index.html`. Page components add a second (sometimes third) AggregateRating via their own LocalBusiness/Service/Car nodes:
+   - `src/data/fleetSchemas.ts` — every `Car` node gets `aggregateRating` (3 cars × Tariff / Luxury / Tempo pages).
+   - `src/pages/Tariff.tsx` (LocalBusiness + 3 reviews block, lines 476–488).
+   - `src/pages/SriCity.tsx` (LocalBusiness aggregateRating, line 95).
+   - 30+ other pages list `aggregateRating` directly inside their page graphs (WeddingCarHire, ChennaiAirportDropTaxi, DropTaxi, RoundTrip, NightTaxi, OneWayCab, AirportTransfers, CorporateCab, OutstationTaxi, TempoTraveller, LocalityPage, TNLocationPage, Sullurupeta, BookReliableCab, TravelGuide, HotelComparison, BestPractices, ServicesPage, Locations, About, Contact, policy pages, etc.).
 
-### New Airport Slabs
+2. **Invalid object type for field `<parent_node>` (20 URLs)** — Google's Review-snippet allow-list (Book, Course, Event, HowTo, LocalBusiness, MediaObject, Movie, Product, Recipe, SoftwareApplication) does **not** include `Car`, `Service`, `TaxiService`, `Trip`, `OnlineBusiness`. Two specific offenders:
+   - `Car` nodes carrying `aggregateRating` (fleetSchemas → Tariff/Luxury/Tempo).
+   - `buildReviewArray()` (`src/data/pondySchemaHelpers.ts`) attached to `TaxiService` nodes on 5 Pondicherry pages.
 
+## Fix Strategy — single source of truth
 
-| Up-to km | Sedan   | SUV  |
-| -------- | ------- | ---- |
-| 10       | 700     | 1500 |
-| 15       | **800** | 1500 |
-| 20       | 1000    | 1700 |
-| 25       | 1200    | 1700 |
-| 30       | 1300    | 1700 |
-| 35       | 1500    | 1800 |
-| 40       | 1500    | 1900 |
-| 45       | 1600    | 2100 |
-| 50       | 1700    | 2300 |
-| 55       | 1800    | 2500 |
-| 60       | 1900    | 2900 |
-| 120      | 2300    | 5100 |
+Keep exactly ONE `aggregateRating` + `review[]` block sitewide, on the LocalBusiness node already in `index.html` (lines 296–329). Strip it from every other location.
 
+### Code changes
 
-## Changes
+1. **`src/data/fleetSchemas.ts`** — remove the `aggregateRating` field from `buildCarNode()` (drop SITE_RATING import). Car nodes keep brand/model/offers only.
+2. **`src/pages/Tariff.tsx`** — delete the `aggregateRating` + `review[]` block from the LocalBusiness graph node (lines 476–488). Keep the LocalBusiness node itself (still useful for entity disambiguation).
+3. **`src/pages/routes/RoutePageTemplate.tsx`** — delete the LocalBusiness `aggregateRating` (lines 145–152). Comment already notes Reviews were stripped previously; remove the rating too.
+4. **`src/pages/SriCity.tsx`** — remove the AggregateRating block.
+5. **`src/data/pondySchemaHelpers.ts`** — keep file but turn `buildReviewArray` into a no-op (return `undefined`) and remove the field from the 5 callers (Pondicherry pages). This kills the invalid-parent error without breaking imports.
+6. **Bulk strip across remaining 30+ pages** — script-driven removal of any `aggregateRating: { … AggregateRating … }` block AND any sibling `review: [ … Review … ]` arrays from per-page Helmet JSON-LD in the file list below. After each edit, manually re-view a couple of files to confirm the JSON remains valid.
 
-### 1. Booking engine (price calc)
+   Files to clean (already grepped):
+   `WeddingCarHireChennai`, `ChennaiAirportDropTaxi`, `HotelComparison`, `TravelGuide`, `BookReliableCab`, `RefundPolicy`, `DropTaxiChennai`, `PrivacyPolicy`, `BlogArticle`, `DeliveryPolicy`, `DataDeletion`, `ServicesPage`, `Contact`, `About`, `Locations`, `RoundTripTaxiChennai`, `TermsConditions`, `Index` (verify it only references — no need to delete), `TempoTravellerChennai`, `BestPractices`, `NightTaxiChennai`, `OneWayCabChennai`, `AirportTransfers`, `CorporateCabChennai`, `OutstationTaxiChennai`, `TNLocationPage`, `LocalityPage`, `Sullurupeta`.
 
-- `src/components/HeroBookingPanel.tsx` — replace inline airport ladder with new slabs; one-way sedan formula → base ₹2,450 for 130 km then **₹15/km**; round-trip sedan → base ₹4,000 for 250 km then **₹14/km**.
-- `src/components/booking/QuotationModal.tsx` — update `airportSlabs` (sedan + SUV), `outstationPricing.sedan` to `{ baseKm: 130, basePrice: 2250, extraPerKm: 15 }`, round-trip block to ₹14/km.
+7. **New guard script `scripts/audit-schema-rating-duplication.mjs`** — fails CI if more than one `"@type": "AggregateRating"` appears in any prerendered HTML or any source JSON-LD outside `index.html`. Prevents regressions.
 
-### 2. Database (admin dashboard pricing — Lovable Cloud)
+### HTTPS coverage audit
 
-Migration to:
+8. **Run `scripts/audit-https.mjs`** against all 142 sitemap URLs (currently runs on a default base set producing 0 results — extend it to read every `<loc>` from `public/sitemap-*.xml`).
+9. **New script `scripts/audit-gsc-https-coverage.mjs`** that:
+   - Fetches each sitemap URL.
+   - Records final status, redirect chain, response `Content-Type`, `<link rel="canonical">` value, and any mixed-content `http://` URLs in the HTML body.
+   - Writes `audits/https-coverage-report.csv` + `.md` grouping URLs into **Covered / Redirected / Not Covered / Mixed-Content**.
+10. **Act on findings** — fix any HTTP leaks (mostly expected to be inline `<img src="http://…">` or social/CDN links). If the report comes back clean, document that the GSC "not covered" set is index-side reconciliation (the standing note from the earlier canonical audit) and ship a follow-up `submit-google-indexing` push for the affected URLs only.
 
-- Truncate & re-seed `airport_transfer_slabs` for sedan + suv with the table above (keep maxi_cab as-is).
-- Update `outstation_pricing`: sedan one-way `base_price=2250, extra_per_km=15`; sedan round-trip `extra_per_km=14`.
-- Update `pricing_rules.sedan_rate` where it currently equals 14 → 15 (one-way base routes).
+### Verification
 
-Admin UIs (`AirportTransferSlabsManager`, `OutstationPricingManager`, `PricingRulesManager`) read from these tables so they update automatically.
+- Re-view 3 representative pages (`/tariff`, `/sri-city`, `/chennai-to-tirupati-taxi`) after edits and confirm exactly ONE `AggregateRating` survives (the sitewide one from `index.html`).
+- Run `scripts/audit-schema-rating-duplication.mjs` — should report 0 duplicates.
+- Run the new HTTPS coverage script and attach the CSV to `audits/`.
+- Mark the GSC errors fixed via `seo_chat--update_findings` if they appear in the SEO scan.
+- Advise the user to "Validate fix" inside the GSC Review-snippets report once the deploy is live (re-validation typically clears 24–72h).
 
-### 3. Tariff page (`src/pages/Tariff.tsx`)
+### Out of scope (will mention, not change)
 
-- Hero "Quick Pricing Summary" cards: Sedan one-way ₹15/km, round trip ₹14/km, airport min ₹800.
-- One-way & round-trip rate tables: sedan extraKm ₹15/₹14.
-- FAQ answers (₹14 → ₹15 one-way, ₹13 → ₹14 RT, airport ₹600 → ₹800).
-- Schema description + meta title/description.
-- All inline `₹14/km` / `₹13/km` / `From ₹14/km` cards.
-
-### 4. SEO config + per-page metadata
-
-Update `src/config/seoConfig.ts` and the inline titles/descriptions on:
-`Index.tsx`, `OneWayCabChennai.tsx`, `RoundTripTaxiChennai.tsx`, `OutstationTaxiChennai.tsx`, `DropTaxiChennai.tsx`, `AirportTransfers.tsx`, `ChennaiAirportDropTaxi.tsx`, `BookReliableCab.tsx`, `BookReliableCabsAlias.tsx`, `Locations.tsx`, `Tariff.tsx`, `ChennaiToTrichyLanding.tsx`.
-
-- Sedan rate: ₹14 → ₹15 (one-way contexts), ₹13 → ₹14 (RT contexts).
-- Airport "from ₹599/₹600" → "from ₹800" in titles/descriptions where it refers to the sedan min slab. (Note: ₹599 currently anchors a marketing hook; if you want to keep ₹599 as a "from" price for sub-10 km zones, tell me and I'll preserve it — otherwise standardising to ₹800.)
-- `index.html` `<meta description>` and prerender intro: "₹13/km" → "₹14/km".
-
-### 5. Static SEO + content surfaces
-
-- `public/llms.txt` — sedan ₹14 → ₹15, drop taxi "from ₹14/km" → "from ₹15/km", airport "from ₹599" → "from ₹800".
-- `scripts/vite-plugin-prerender.mjs` — any hard-coded ₹14/₹13 in titles/descriptions.
-- Route content / FAQs that quote per-km: `src/data/routeContent.ts`, `src/data/reverseRouteContent.ts`, `src/data/routeDetails.ts`, `src/data/sriCityHubPages.ts`.
-- Pages with inline copy quoting old rates: `OneWayCabChennai`, `RoundTripTaxiChennai`, `DropTaxiChennai`, `OutstationTaxiChennai`, `AirportTransfers`, `ChennaiAirportDropTaxi`, `ChennaiToBangaloreTaxi`, `ChennaiToTirupatiCab`, `ChennaiToPondicherryOneWay/RoundTrip/TourPackage/Taxi`, `PondicherryToChennaiTaxi`, `ChennaiAirportToPondicherryTaxi`, `TempoTravellerChennai` (sedan refs only), `LuxuryCarRental`, `CorporateCabChennai`, `NightTaxiChennai`, `Blog.tsx`, `FAQPage.tsx`, `About.tsx`, `TravelGuide.tsx`, `Contact.tsx`, `HotelComparison.tsx`, `LocalityPage.tsx`, `TNLocationPage.tsx`, `TNLocationsIndex.tsx`, `Locations.tsx`, `TamilNaduDistrictHubs.tsx`, `internalLinksMap.ts`, `routes/RoutePageTemplate.tsx`, `routes/ReverseRoutePage.tsx`.
-
-### 6. Assistants & support widgets
-
-- `src/components/Chatbot.tsx` — pricing dict: `airport: "₹800 min"`, `oneway: "₹15/km"`, `roundtrip: "₹14/km"`.
-- `supabase/functions/chatbot/index.ts` — knowledge-base block with same numbers + updated knowledge timestamp.
-- `src/components/VoiceAssistant.tsx` — spoken/displayed rates (₹14 → ₹15, ₹13 → ₹14, airport min ₹800).
-- `src/components/FAQ.tsx`, `src/components/HomepageQuickCallback.tsx`, `src/components/HeroBookingPanel.tsx` quote copy.
-
-### 7. Verification
-
-- Build + run `tsgo` and tests.
-- `rg "₹13/km|₹14/km(?!.*SUV)"` to catch leftover sedan refs.
-- Visual check `/tariff`, `/airport-transfers`, `/one-way-cab-chennai`, `/round-trip-taxi-chennai`, `/`.
-
-## Open questions (please confirm before I build)
-
-1. **SUV per-km rates** — leave at ₹20 one-way / ₹17 round trip, right? (Only airport slabs change for SUV.) change to **SUV per-km rates** — leave at ₹22 one-way / ₹18 round trip,
-2. **Airport "₹599 from" marketing line** — replace with ₹800 everywhere, or keep ₹599 as the sub-10 km headline? Your new slab has 0–10 km at ₹700, so ₹599 is no longer accurate either way; safest is to retire it. okay
-3. **Maxi cab / Tempo / Luxury** rates — no changes, correct? right
+- The 3 sitewide reviews on the homepage LocalBusiness remain hardcoded; rotating them or sourcing from Supabase is a separate task.
+- Star-snippet eligibility in SERP is Google's call — removing duplicates is necessary but not sufficient.

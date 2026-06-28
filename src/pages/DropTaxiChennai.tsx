@@ -53,7 +53,7 @@ const DropTaxiChennai = () => {
           { "@type": "State", name: "Tamil Nadu" }, { "@type": "State", name: "Andhra Pradesh" }, { "@type": "State", name: "Karnataka" }, { "@type": "State", name: "Kerala" }
         ], offers: { "@type": "Offer", priceCurrency: "INR", price: "14", priceSpecification: { "@type": "UnitPriceSpecification", priceCurrency: "INR", price: "14", unitText: "per kilometre" }, availability: "https://schema.org/InStock" }, hoursAvailable: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], opens: "00:00", closes: "23:59" } },
         { "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) },
-        { "@type": "LocalBusiness", name: "City Cabs Chennai", telephone: "+918428297982", priceRange: "₹₹", aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", bestRating: "5", worstRating: "1", ratingCount: "2450", reviewCount: "1850" } },
+        { "@type": "LocalBusiness", name: "City Cabs Chennai", telephone: "+918428297982", priceRange: "₹₹",  },
       ],
     }),
     [currentDate]

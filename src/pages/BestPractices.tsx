@@ -75,14 +75,6 @@ const BestPractices = () => {
           "addressCountry": "IN"
         },
         "priceRange": "₹₹",
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.8",
-          "bestRating": "5",
-          "worstRating": "1",
-          "ratingCount": "2450",
-          "reviewCount": "1850"
-        }
       },
       {
         // Single FAQPage — previously this page emitted two FAQPage nodes

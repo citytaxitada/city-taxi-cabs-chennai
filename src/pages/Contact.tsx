@@ -168,18 +168,6 @@ export default function Contact() {
           { "@type": "City", "name": "Sri City" },
           { "@type": "Place", "name": "Chennai International Airport (MAA)" }
         ],
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.8",
-          "bestRating": "5",
-          "worstRating": "1",
-          "ratingCount": "2450",
-          "reviewCount": "1850"
-        },
-        "review": [
-          { "@type": "Review", "author": { "@type": "Person", "name": "Harini Venkat" }, "datePublished": "2025-10-15", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "Called City Cabs at midnight for an emergency hospital trip. They arranged a cab within 15 minutes. Very responsive customer service, available 24/7." },
-          { "@type": "Review", "author": { "@type": "Person", "name": "Naveen Prakash" }, "datePublished": "2025-08-25", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "WhatsApp booking was so convenient. Got instant confirmation with driver details. The Gummidipoondi branch pickup was right on time. Great service." }
-        ]
       },
       {
         "@type": "LocalBusiness",

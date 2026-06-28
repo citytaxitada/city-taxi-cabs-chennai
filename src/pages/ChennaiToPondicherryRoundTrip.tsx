@@ -13,7 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { RotateCw, Phone, MessageCircle, Clock, IndianRupee, CheckCircle, Users, Calendar } from "lucide-react";
-import { buildReviewArray, buildBrand, SITE_IMAGE } from "@/data/pondySchemaHelpers";
+import { buildBrand, SITE_IMAGE } from "@/data/pondySchemaHelpers";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -68,8 +68,6 @@ const ChennaiToPondicherryRoundTrip = () => {
           { "@type": "Offer", name: "SUV 3 Days Round Trip", price: "17300", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "SUV 4 Days Round Trip", price: "22600", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
         ],
-        aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", ratingCount: "2450", reviewCount: "1850", bestRating: "5" },
-        review: buildReviewArray("Chennai to Pondicherry round trip cab"),
       },
       { "@type": "FAQPage", "@id": `${pageUrl}#faq`,
         mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },

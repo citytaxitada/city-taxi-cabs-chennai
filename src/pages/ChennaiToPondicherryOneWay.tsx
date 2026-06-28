@@ -13,7 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Car, Phone, MessageCircle, MapPin, Clock, IndianRupee, CheckCircle, Route, Navigation } from "lucide-react";
-import { buildReviewArray, buildBrand, buildTripSchema, SITE_IMAGE } from "@/data/pondySchemaHelpers";
+import { buildBrand, buildTripSchema, SITE_IMAGE } from "@/data/pondySchemaHelpers";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -75,8 +75,6 @@ const ChennaiToPondicherryOneWay = () => {
           { "@type": "Offer", name: "Sedan one-way drop (all-inclusive)", price: "3200", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "SUV one-way drop (all-inclusive)", price: "4500", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
         ],
-        aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", ratingCount: "2450", reviewCount: "1850", bestRating: "5" },
-        review: buildReviewArray("Chennai to Pondicherry one-way drop taxi"),
       },
       buildTripSchema(pageUrl, { from: "Chennai", to: "Pondicherry", distance: "150 km", price: "3200", subjectOf: `${pageUrl}#service` }),
       {

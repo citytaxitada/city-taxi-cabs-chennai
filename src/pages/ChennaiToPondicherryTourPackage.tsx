@@ -12,7 +12,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { MapPinned, Phone, MessageCircle, Sun, Moon, Waves, Landmark, TreePine } from "lucide-react";
-import { buildReviewArray, buildBrand, SITE_IMAGE } from "@/data/pondySchemaHelpers";
+import { buildBrand, SITE_IMAGE } from "@/data/pondySchemaHelpers";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -106,8 +106,6 @@ const ChennaiToPondicherryTourPackage = () => {
           { "@type": "Offer", name: "3 Day Pondicherry tour (Sedan)", price: "12400", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "4 Day Pondicherry tour (Sedan)", price: "16200", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
         ],
-        aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", ratingCount: "2450", reviewCount: "1850", bestRating: "5" },
-        review: buildReviewArray("Chennai to Pondicherry tour package cab"),
         itinerary: itineraries.map((it) => ({
           "@type": "ItemList",
           name: it.title,

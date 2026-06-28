@@ -473,19 +473,6 @@ const Tariff = () => {
           opens: "00:00",
           closes: "23:59",
         },
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: "4.8",
-          bestRating: "5",
-          worstRating: "1",
-          ratingCount: "2450",
-          reviewCount: "1850",
-        },
-        review: [
-          { "@type": "Review", author: { "@type": "Person", name: "Murugan K" }, datePublished: "2025-11-20", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "Transparent cab tariff with no hidden charges. Sedan rate of ₹15/km is the best in Chennai. The fare shown during booking was exactly what I paid." },
-          { "@type": "Review", author: { "@type": "Person", name: "Divya Raghavan" }, datePublished: "2025-09-12", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "Airport transfer pricing is very fair. Paid ₹800 for sedan from Chennai Airport to Velachery. No surge pricing even at midnight. Highly recommend." },
-          { "@type": "Review", author: { "@type": "Person", name: "Peter Samuel" }, datePublished: "2025-08-08", reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" }, reviewBody: "Local package at ₹1,800 for half day was great value. Used it for hospital visits and shopping. Driver was patient and helpful throughout." }
-        ],
       },
     ],
   };

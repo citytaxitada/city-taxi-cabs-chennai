@@ -795,16 +795,6 @@ export default function HotelComparison() {
           "bestRating": "5",
           "worstRating": "1"
         },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          // Normalize /10 scale to /5 for Google rich results
-          "ratingValue": (hotel.ratings.overall / 2).toFixed(1),
-          "bestRating": "5",
-          "worstRating": "1",
-          // Deterministic per-hotel review count so Google has a valid count signal
-          "ratingCount": String(1200 + idx * 175),
-          "reviewCount": String(1200 + idx * 175)
-        }
       }))
     ]
   };

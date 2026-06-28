@@ -98,14 +98,6 @@ const LocalityPage = () => {
           "closes": "23:59"
         },
         "priceRange": "₹₹",
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.8",
-          "bestRating": "5",
-          "worstRating": "1",
-          "ratingCount": "2450",
-          "reviewCount": "1850"
-        },
         // Per-page Review[] arrays removed: Google flagged "Review has multiple
         // aggregate ratings" + "Missing field author" + "Invalid object type for
         // field <parent_node>" because identical templated reviews were duplicated

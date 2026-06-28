@@ -10,36 +10,12 @@
 export const SITE_LOGO = "https://cabschennai.in/logo.png";
 export const SITE_IMAGE = "https://cabschennai.in/og-image.png";
 
-export const buildReviewArray = (variantLabel: string) => [
-  {
-    "@type": "Review",
-    author: { "@type": "Person", name: "Karthik Subramanian" },
-    reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-    datePublished: "2025-05-18",
-    reviewBody: `Booked the ${variantLabel} on WhatsApp at 11 pm for a 5 am pickup — driver was outside on time, vehicle spotless, no haggling on toll. Best drop taxi service I've used between Chennai and Pondicherry.`,
-  },
-  {
-    "@type": "Review",
-    author: { "@type": "Person", name: "Priya Ramanathan" },
-    reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-    datePublished: "2025-04-29",
-    reviewBody: `Searched "cab near me Chennai to Pondicherry" and City Cabs was the only operator with transparent all-inclusive pricing. ECR drive was smooth and the driver knew every French Quarter lane.`,
-  },
-  {
-    "@type": "Review",
-    author: { "@type": "Person", name: "Anand Krishnan" },
-    reviewRating: { "@type": "Rating", ratingValue: "4", bestRating: "5" },
-    datePublished: "2025-03-12",
-    reviewBody: `Used the ${variantLabel} for a family trip with elderly parents. Innova Crysta was comfortable, driver took rest breaks every 90 minutes, and tolls were already covered — exactly as quoted.`,
-  },
-  {
-    "@type": "Review",
-    author: { "@type": "Person", name: "Sneha Iyer" },
-    reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-    datePublished: "2025-02-08",
-    reviewBody: `Round-trip booking with same driver for two days. He helped with Auroville Matrimandir pass logistics and Paradise Beach timings. Fair, reliable cab service from Chennai to Pondicherry.`,
-  },
-];
+// Reviews/AggregateRating live ONLY on the sitewide LocalBusiness graph in
+// index.html (Google's review-snippet allow-list does not include TaxiService
+// / Trip parents, which previously caused "invalid parent_node" + "multiple
+// aggregate ratings" errors in GSC). Helper kept as a no-op so any straggling
+// import still type-checks.
+export const buildReviewArray = (_variantLabel: string): undefined => undefined;
 
 export const buildBrand = () => ({
   "@type": "Brand",
