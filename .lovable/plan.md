@@ -1,53 +1,96 @@
-## Root Cause
+## Goal
 
-GSC's two review-snippet errors come from per-page JSON-LD nodes carrying their own `aggregateRating` / `review` blocks on top of the sitewide LocalBusiness graph in `index.html`:
+Lift CTR on the 10 clusters you listed from ~0% toward 3-8% (realistic for positions 6-15) by:
 
-1. **Multiple aggregate ratings (63 URLs)** — every page already inherits the sitewide LocalBusiness `aggregateRating` from `index.html`. Page components add a second (sometimes third) AggregateRating via their own LocalBusiness/Service/Car nodes:
-   - `src/data/fleetSchemas.ts` — every `Car` node gets `aggregateRating` (3 cars × Tariff / Luxury / Tempo pages).
-   - `src/pages/Tariff.tsx` (LocalBusiness + 3 reviews block, lines 476–488).
-   - `src/pages/SriCity.tsx` (LocalBusiness aggregateRating, line 95).
-   - 30+ other pages list `aggregateRating` directly inside their page graphs (WeddingCarHire, ChennaiAirportDropTaxi, DropTaxi, RoundTrip, NightTaxi, OneWayCab, AirportTransfers, CorporateCab, OutstationTaxi, TempoTraveller, LocalityPage, TNLocationPage, Sullurupeta, BookReliableCab, TravelGuide, HotelComparison, BestPractices, ServicesPage, Locations, About, Contact, policy pages, etc.).
+1. Rewriting titles/descriptions to match the **exact queries** users type.
+2. Weaving those queries naturally into visible body copy + FAQs so Google ranks the page for them and shows rich snippets.
 
-2. **Invalid object type for field `<parent_node>` (20 URLs)** — Google's Review-snippet allow-list (Book, Course, Event, HowTo, LocalBusiness, MediaObject, Movie, Product, Recipe, SoftwareApplication) does **not** include `Car`, `Service`, `TaxiService`, `Trip`, `OnlineBusiness`. Two specific offenders:
-   - `Car` nodes carrying `aggregateRating` (fleetSchemas → Tariff/Luxury/Tempo).
-   - `buildReviewArray()` (`src/data/pondySchemaHelpers.ts`) attached to `TaxiService` nodes on 5 Pondicherry pages.
+I parsed your GSC export (last 90 days, 1000 queries). Two distinct problems show up:
 
-## Fix Strategy — single source of truth
 
-Keep exactly ONE `aggregateRating` + `review[]` block sitewide, on the LocalBusiness node already in `index.html` (lines 296–329). Strip it from every other location.
+| Pattern                             | Clusters                                                                          | Problem                                                                   | Fix focus                                 |
+| ----------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ----------------------------------------- |
+| **High rank, low CTR** (pos 6-10)   | Sri City, Sullurupeta, Mahabalipuram (distance queries), Airport distance queries | Snippet doesn't match query intent (distance, fare, "to chennai airport") | Title/desc rewrite + distance/fare tables |
+| **Low rank, no clicks** (pos 30-50) | Pondicherry, Tirupati, Kanchipuram, Airport branded                               | Page exists but Google ranks it page 3-5                                  | Body expansion + internal links + FAQ     |
 
-### Code changes
 
-1. **`src/data/fleetSchemas.ts`** — remove the `aggregateRating` field from `buildCarNode()` (drop SITE_RATING import). Car nodes keep brand/model/offers only.
-2. **`src/pages/Tariff.tsx`** — delete the `aggregateRating` + `review[]` block from the LocalBusiness graph node (lines 476–488). Keep the LocalBusiness node itself (still useful for entity disambiguation).
-3. **`src/pages/routes/RoutePageTemplate.tsx`** — delete the LocalBusiness `aggregateRating` (lines 145–152). Comment already notes Reviews were stripped previously; remove the rating too.
-4. **`src/pages/SriCity.tsx`** — remove the AggregateRating block.
-5. **`src/data/pondySchemaHelpers.ts`** — keep file but turn `buildReviewArray` into a no-op (return `undefined`) and remove the field from the 5 callers (Pondicherry pages). This kills the invalid-parent error without breaking imports.
-6. **Bulk strip across remaining 30+ pages** — script-driven removal of any `aggregateRating: { … AggregateRating … }` block AND any sibling `review: [ … Review … ]` arrays from per-page Helmet JSON-LD in the file list below. After each edit, manually re-view a couple of files to confirm the JSON remains valid.
+## Top zero-CTR queries I'll target (by cluster)
 
-   Files to clean (already grepped):
-   `WeddingCarHireChennai`, `ChennaiAirportDropTaxi`, `HotelComparison`, `TravelGuide`, `BookReliableCab`, `RefundPolicy`, `DropTaxiChennai`, `PrivacyPolicy`, `BlogArticle`, `DeliveryPolicy`, `DataDeletion`, `ServicesPage`, `Contact`, `About`, `Locations`, `RoundTripTaxiChennai`, `TermsConditions`, `Index` (verify it only references — no need to delete), `TempoTravellerChennai`, `BestPractices`, `NightTaxiChennai`, `OneWayCabChennai`, `AirportTransfers`, `CorporateCabChennai`, `OutstationTaxiChennai`, `TNLocationPage`, `LocalityPage`, `Sullurupeta`.
+- **Sri City** (681 impr / 1 click): `chennai to sri city distance`, `sri city to chennai`, `sri city cab service`, `krea university nearest airport`, `chennai airport to sri city tada distance`, `tada railway station to sri city`
+- **Pondicherry** (1,259 impr / 0 clicks): `chennai to pondicherry cab/taxi/cab fare/one way drop taxi/taxi price`, `taxi from chennai to puducherry`, `perungudi/thiruvanmiyur to pondicherry distance`
+- **Tirupati** (564 impr / 0 clicks): `chennai to tirupati taxi/cab/cab fare/cab booking`, `cab from chennai to tirupati`, `chennai airport to tirupati taxi fare`
+- **Airport** (1,536 impr / 0 clicks): `velachery/porur/chromepet/pallikaranai/thiruvanmiyur/sholinganallur to chennai airport distance`, `chennai airport taxi fare`, `city airport taxis`
+- **Mahabalipuram** (243 impr): `perungudi/medavakkam/mylapore/besant nagar/adyar to mahabalipuram distance`, `chennai airport to mahabalipuram taxi/distance`
+- **Gummidipoondi** (100 impr): `gummidipoondi ↔ sri city distance`, `anna nagar to gummidipoondi`
+- **Sullurupeta** (29 impr): `sullurupeta to chennai airport distance`, `sricity to sullurupeta distance`
+- **Nellore** (15 impr): `chennai to nellore distance by car`
+- **Kanchipuram** (117 impr): `chennai to kanchipuram cabs/taxi/car rental/car package`, `chennai airport to kanchipuram`, `kanchipuram to sricity distance`
+- **Tada** — folded into Sri City (covered above)
 
-7. **New guard script `scripts/audit-schema-rating-duplication.mjs`** — fails CI if more than one `"@type": "AggregateRating"` appears in any prerendered HTML or any source JSON-LD outside `index.html`. Prevents regressions.
+## What I'll change
 
-### HTTPS coverage audit
+### Patch A — Metadata rewrites (low risk, fast)
 
-8. **Run `scripts/audit-https.mjs`** against all 142 sitemap URLs (currently runs on a default base set producing 0 results — extend it to read every `<loc>` from `public/sitemap-*.xml`).
-9. **New script `scripts/audit-gsc-https-coverage.mjs`** that:
-   - Fetches each sitemap URL.
-   - Records final status, redirect chain, response `Content-Type`, `<link rel="canonical">` value, and any mixed-content `http://` URLs in the HTML body.
-   - Writes `audits/https-coverage-report.csv` + `.md` grouping URLs into **Covered / Redirected / Not Covered / Mixed-Content**.
-10. **Act on findings** — fix any HTTP leaks (mostly expected to be inline `<img src="http://…">` or social/CDN links). If the report comes back clean, document that the GSC "not covered" set is index-side reconciliation (the standing note from the earlier canonical audit) and ship a follow-up `submit-google-indexing` push for the affected URLs only.
+Rewrite `<title>` (≤60c) and `<meta description>` (≤160c) on the 10 cluster URLs in both `src/config/seoConfig.ts` AND `scripts/vite-plugin-prerender.mjs` STATIC_PAGE_META (so the prerendered HTML and Helmet both ship matching tags). Each rewrite leads with the highest-impression query for that page + a fare anchor + WhatsApp/24x7 hook.
 
-### Verification
+Example (Sri City):
 
-- Re-view 3 representative pages (`/tariff`, `/sri-city`, `/chennai-to-tirupati-taxi`) after edits and confirm exactly ONE `AggregateRating` survives (the sitewide one from `index.html`).
-- Run `scripts/audit-schema-rating-duplication.mjs` — should report 0 duplicates.
-- Run the new HTTPS coverage script and attach the CSV to `audits/`.
-- Mark the GSC errors fixed via `seo_chat--update_findings` if they appear in the SEO scan.
-- Advise the user to "Validate fix" inside the GSC Review-snippets report once the deploy is live (re-validation typically clears 24–72h).
+- Before: `Chennai to Sri City Taxi ₹14/km | 24/7 Cab · Krea, Tada`
+- After: `Chennai to Sri City Taxi ₹3,000 | 90 km · Tada, Krea 24/7`
+- Desc: `Chennai to Sri City distance 90 km / 2 hrs. Sedan ₹3,000 one-way · SUV ₹4,500. Tada railway, Krea Univ, airport pickup. WhatsApp 84282 97982.`
 
-### Out of scope (will mention, not change)
+### Patch B — Query-aligned content blocks (the actual ranking lever)
 
-- The 3 sitewide reviews on the homepage LocalBusiness remain hardcoded; rotating them or sourcing from Supabase is a separate task.
-- Star-snippet eligibility in SERP is Google's call — removing duplicates is necessary but not sufficient.
+Per page, add one new visible section (~200-300 words) that answers the exact zero-click queries, plus 4-6 FAQs. Built as a small reusable component so layout stays consistent and we don't touch business logic:
+
+- `src/components/seo/QueryIntentBlock.tsx` — accepts `{ heading, distanceRows[], fareRows[], paragraphs[] }`. Renders a distance table, fare table, and 2-3 short paragraphs naturally containing the target queries.
+- `src/components/seo/QueryFAQBlock.tsx` — renders 4-6 FAQ accordions + emits `FAQPage` JSON-LD (project already uses FAQPage elsewhere; it still feeds AI Overviews even after rich-result deprecation).
+
+Wire these into:
+
+- `src/pages/SriCity.tsx` (distances from Chennai/airport/Tada/Krea; fare matrix)
+- `src/pages/Sullurupeta.tsx` (distances to Chennai airport, Sri City)
+- `src/pages/AirportTransfers.tsx` (distance matrix: Velachery, Porur, Chromepet, Pallikaranai, Thiruvanmiyur, Sholinganallur, OMR, T.Nagar → MAA, with fare + drive time)
+- `src/pages/ChennaiToTirupatiCab.tsx` (fare/distance/booking FAQ)
+- `src/pages/ChennaiToPondicherryTaxi.tsx`, `PondicherryToChennaiTaxi.tsx`, `ChennaiToPondicherryOneWay.tsx`, `ChennaiAirportToPondicherryTaxi.tsx` (one shared block configured per page)
+- `src/pages/LocalityPage.tsx` or new Mahabalipuram landing — distance micro-blocks from Perungudi/Medavakkam/Mylapore/Besant Nagar/Adyar → Mahabalipuram (extend existing `LocalityAirportDistance.tsx` pattern)
+- Kanchipuram: new `src/pages/ChennaiToKanchipuramTaxi.tsx` landing (currently only generic district hub exists; that's why it ranks pos 46+)
+- Gummidipoondi & Nellore: add micro-sections to existing `/tamil-nadu/thiruvallur` and Sri City pages (Gummidipoondi↔Sri City), and a new `/chennai-to-nellore-taxi` mini-landing
+
+### Patch C — Internal links to lift ranking
+
+The Pondicherry/Tirupati/Kanchipuram pages sit at position 30-50 mainly due to weak internal link equity. Extend `src/data/internalLinksMap.ts` so:
+
+- Home, `/routes`, `/tariff`, `/airport-transfers` link to each cluster's primary URL with the **money keyword** as anchor text (e.g. "Chennai to Pondicherry taxi from ₹3,000").
+- Each cluster page cross-links to siblings (Sri City ↔ Sullurupeta ↔ Tada; Pondicherry pages cross-link via existing `RelatedFareLinks.tsx`).
+
+### Patch D — Prerender + sitemap touch
+
+- Run sitemap script to bump `lastmod` to today on the 10 cluster URLs → triggers Google recrawl.
+- For the new Kanchipuram + Nellore landings: register routes in `src/App.tsx`, add to `scripts/generate-sitemaps.mjs`, and `scripts/vite-plugin-prerender.mjs`.
+
+## What stays untouched (per "do not affect the project")
+
+- No URL changes to existing live pages
+- No layout/theme/component restructure
+- No schema removed; only FAQPage added for new FAQ blocks
+- No edits to `src/integrations/supabase/client.ts`, `.env`, `supabase/config.toml`, pricing engine, booking flow
+- No changes to the indexable-districts allowlist (Kanchipuram already allowlisted; new landing is an override route)
+
+## Files touched (summary)
+
+- **Edit**: `src/config/seoConfig.ts`, `scripts/vite-plugin-prerender.mjs`, `src/data/internalLinksMap.ts`, `src/App.tsx`, `scripts/generate-sitemaps.mjs`, 8 existing page files
+- **New**: `src/components/seo/QueryIntentBlock.tsx`, `src/components/seo/QueryFAQBlock.tsx`, `src/data/clusterQueryIntent.ts` (single config file holding all distance/fare/FAQ data per cluster — easy to edit later), `src/pages/ChennaiToKanchipuramTaxi.tsx`, `src/pages/ChennaiToNelloreTaxi.tsx`, `src/pages/MahabalipuramTaxi.tsx`
+
+## Expected impact (28-day window after recrawl)
+
+- Sri City / Sullurupeta / Airport distance queries (pos 6-10): CTR 0% → 4-7% → ~+40-80 clicks/mo
+- Pondicherry / Tirupati / Kanchipuram (pos 30-50): rank lift to pos 12-20 → first impressions of clicks → ~+30-60 clicks/mo
+- Combined: realistic +70-140 clicks/mo on top of current ~3.3/day baseline
+
+## Ship order
+
+1. Patch A (metadata) + Patch C (links) + Patch D (sitemap) — single deploy, immediate recrawl signal
+2. Patch B (content blocks + new landings) — second deploy 24-48h later
+
+Once you approve, I'll execute end-to-end in build mode and hand back the URL list to re-submit in GSC.
