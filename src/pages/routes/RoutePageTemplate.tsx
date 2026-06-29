@@ -515,6 +515,22 @@ const RoutePageTemplate = ({
             </div>
           </section>
 
+          {/* Phase 1 SEO/AEO: destination knowledge pack (only for curated
+              priority destinations — silently no-op otherwise). */}
+          {destinationKnowledge && (
+            <>
+              <DestinationKnowledgeBlock
+                destinationName={to}
+                knowledge={destinationKnowledge}
+              />
+              <DestinationFAQBlock
+                destinationName={to}
+                path={routePath}
+                faqs={destinationKnowledge.faqs}
+              />
+            </>
+          )}
+
           {/* FAQs */}
           <section className="py-12 bg-muted/30">
             <div className="container mx-auto px-4">
