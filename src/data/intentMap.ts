@@ -44,7 +44,7 @@ export const intentMap: IntentEntry[] = [
     h1Hint: "Chennai Airport Taxi — MAA Pickup & Drop",
   },
   {
-    path: "/corporate-cab",
+    path: "/corporate-cab-chennai",
     intent: "Commercial",
     serviceType: "CorporateEmployeeTransport",
     uniqueOpening:
@@ -53,16 +53,16 @@ export const intentMap: IntentEntry[] = [
     h1Hint: "Corporate Cab Service Chennai — Monthly ETS & GST Invoicing",
   },
   {
-    path: "/one-way-taxi",
+    path: "/one-way-cab-chennai",
     intent: "Transactional",
     serviceType: "IntercityOneWayTaxi",
     uniqueOpening:
       "No return-fare one-way drop taxi from Chennai to Tamil Nadu and South India — pay only for the kilometres you travel.",
     primaryQuery: "one way taxi chennai",
-    h1Hint: "One Way Taxi Chennai — No Return Fare Drop Cab",
+    h1Hint: "One Way Cab Service from Chennai — No Return Fare Drop",
   },
   {
-    path: "/luxury-car-rental",
+    path: "/luxury-car-rental-chennai",
     intent: "Transactional",
     serviceType: "PremiumChauffeurService",
     uniqueOpening:
@@ -71,13 +71,13 @@ export const intentMap: IntentEntry[] = [
     h1Hint: "Luxury Car Rental Chennai — Chauffeur-Driven Premium Fleet",
   },
   {
-    path: "/wedding-car-rental",
+    path: "/wedding-car-hire-chennai",
     intent: "Transactional",
     serviceType: "WeddingTransportation",
     uniqueOpening:
       "Decorated wedding cars and bridal SUV/Sedan packages across Chennai with floral garlands, ribbons and uniformed chauffeurs.",
-    primaryQuery: "wedding car rental chennai",
-    h1Hint: "Wedding Car Rental Chennai — Bridal Cars & Baraat SUVs",
+    primaryQuery: "wedding car hire chennai",
+    h1Hint: "Wedding Car Hire Chennai — Bridal Cars & Baraat SUVs",
   },
   {
     path: "/tariff",

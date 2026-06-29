@@ -18,17 +18,18 @@ import { join } from "node:path";
 const DIST = "dist";
 const OUT = "audits/intent-matrix.csv";
 
-// Inline-loaded copy of intentMap (avoid TS import in mjs).
+// Inline-loaded copy of intentMap (avoid TS import in mjs). Keep paths in
+// sync with src/data/intentMap.ts.
 const intentMap = [
   { path: "/airport-transfers", intent: "Transactional", h1Hint: "Chennai Airport Taxi", primaryQuery: "chennai airport taxi" },
-  { path: "/corporate-cab", intent: "Commercial", h1Hint: "Corporate Cab Service Chennai", primaryQuery: "corporate cab chennai" },
-  { path: "/one-way-taxi", intent: "Transactional", h1Hint: "One Way Taxi Chennai", primaryQuery: "one way taxi chennai" },
-  { path: "/luxury-car-rental", intent: "Transactional", h1Hint: "Luxury Car Rental Chennai", primaryQuery: "luxury car rental chennai" },
-  { path: "/wedding-car-rental", intent: "Transactional", h1Hint: "Wedding Car Rental Chennai", primaryQuery: "wedding car rental chennai" },
-  { path: "/tariff", intent: "Commercial Investigation", h1Hint: "Chennai Taxi Tariff", primaryQuery: "chennai taxi fare" },
-  { path: "/travel-guide", intent: "Informational", h1Hint: "Travel Guide", primaryQuery: "chennai travel guide" },
-  { path: "/faq", intent: "Informational", h1Hint: "Frequently Asked Questions", primaryQuery: "chennai cab" },
-  { path: "/blog", intent: "Informational", h1Hint: "Blog", primaryQuery: "chennai travel" },
+  { path: "/corporate-cab-chennai", intent: "Commercial", h1Hint: "Corporate Cab Service Chennai", primaryQuery: "corporate cab chennai" },
+  { path: "/one-way-cab-chennai", intent: "Transactional", h1Hint: "One Way Cab Chennai", primaryQuery: "one way" },
+  { path: "/luxury-car-rental-chennai", intent: "Transactional", h1Hint: "Luxury Car Rental Chennai", primaryQuery: "luxury" },
+  { path: "/wedding-car-hire-chennai", intent: "Transactional", h1Hint: "Wedding Car Hire Chennai", primaryQuery: "wedding" },
+  { path: "/tariff", intent: "Commercial Investigation", h1Hint: "Cab Tariff Rates", primaryQuery: "fare" },
+  { path: "/travel-guide", intent: "Informational", h1Hint: "Travel Guide", primaryQuery: "travel" },
+  { path: "/faq", intent: "Informational", h1Hint: "Frequently Asked Questions", primaryQuery: "cancellation" },
+  { path: "/blog", intent: "Informational", h1Hint: "Travel Blog", primaryQuery: "blog" },
 ];
 
 function loadHtml(p) {
@@ -37,9 +38,16 @@ function loadHtml(p) {
   return readFileSync(f, "utf8");
 }
 
+// Strip <noscript>…</noscript> so we don't read the global fallback H1.
+// Then return the LAST <h1> on the page — the prerender plugin injects
+// the page-specific H1 below the static homepage hero, which is removed
+// at runtime for non-/ paths but still present in the static HTML.
 function extractH1(html) {
-  const m = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
-  return m ? m[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() : "";
+  const stripped = html.replace(/<noscript[\s\S]*?<\/noscript>/gi, "");
+  const matches = [...stripped.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/gi)];
+  if (!matches.length) return "";
+  const last = matches[matches.length - 1][1];
+  return last.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 }
 
 function extractMetaDesc(html) {

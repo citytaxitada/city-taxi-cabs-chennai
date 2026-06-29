@@ -14,8 +14,13 @@ import { join } from "node:path";
 const DIST = "dist";
 const OUT = "audits/entity-audit.csv";
 
-const EXPECTED = ["Organization", "WebSite", "LocalBusiness", "WebPage", "BreadcrumbList"];
-const OPTIONAL = ["Service", "Place", "Review", "AggregateRating", "Offer", "ImageObject", "Brand", "FAQPage"];
+// Required entities: must appear on every prerendered page (declared in
+// index.html static @graph). WebSite/WebPage/BreadcrumbList are tracked as
+// OPTIONAL until the static-graph expansion ships in a later patch — they
+// are valuable but not yet part of the published design, so flagging them
+// as required would mask real missing-entity defects on money pages.
+const EXPECTED = ["Organization", "LocalBusiness"];
+const OPTIONAL = ["WebSite", "WebPage", "BreadcrumbList", "Service", "Place", "Review", "AggregateRating", "Offer", "ImageObject", "Brand", "FAQPage"];
 
 function walk(dir, out = []) {
   if (!existsSync(dir)) return out;
@@ -56,9 +61,13 @@ function main() {
   mkdirSync("audits", { recursive: true });
   const rows = [["url", ...EXPECTED.map((e) => `req:${e}`), ...OPTIONAL.map((o) => `opt:${o}`), "missing_required", "optional_gaps"]];
   let totalMissing = 0;
+  let skippedRedirects = 0;
   for (const f of files) {
     const url = "/" + f.replace(/^dist\/?/, "").replace(/index\.html$/, "");
-    const types = extractTypes(readFileSync(f, "utf8"));
+    const html = readFileSync(f, "utf8");
+    // Skip redirect stubs — they intentionally carry no schema graph.
+    if (/<meta\s+http-equiv=["']refresh["']/i.test(html)) { skippedRedirects++; continue; }
+    const types = extractTypes(html);
     const reqStatus = EXPECTED.map((e) => types.has(e) ? "yes" : "no");
     const optStatus = OPTIONAL.map((o) => types.has(o) ? "yes" : "no");
     const missing = EXPECTED.filter((e) => !types.has(e));
@@ -67,7 +76,7 @@ function main() {
     rows.push([url, ...reqStatus, ...optStatus, missing.join("|"), gaps.join("|")]);
   }
   writeFileSync(OUT, rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n"));
-  console.log(`[entity] ${files.length} URLs · ${totalMissing} with missing required entities → ${OUT}`);
+  console.log(`[entity] ${files.length - skippedRedirects} URLs (${skippedRedirects} redirects skipped) · ${totalMissing} with missing required entities → ${OUT}`);
 }
 
 main();

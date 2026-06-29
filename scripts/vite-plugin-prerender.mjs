@@ -317,28 +317,27 @@ const STATIC_PAGE_META = {
   },
 };
 
-function buildJsonLd(meta) {
-  const blocks = [{
-    '@context': 'https://schema.org', '@type': 'LocalBusiness',
-    '@id': `${SITE}/#localbusiness`,
-    name: 'City Cabs Chennai', url: SITE,
-    image: `${SITE}/city-cabs-logo-512.png`,
-    telephone: '+918428297982', email: 'booking@cabschennai.in',
-    priceRange: '₹₹',
-    address: { '@type': 'PostalAddress', streetAddress: '#W 303, 20th St, C-Sector, Anna Nagar West Extension', addressLocality: 'Chennai', addressRegion: 'Tamil Nadu', postalCode: '600101', addressCountry: 'IN' },
-    // NOTE: AggregateRating intentionally omitted here. The single site-wide
-    // rating lives only on the LocalBusiness node in index.html to prevent
-    // Google flagging "Multiple AggregateRating" → "Crawled - currently not indexed".
-  }];
+function buildJsonLd(meta, pageUrl) {
+  // index.html already ships the full LocalBusiness/Organization/Brand graph
+  // on every prerendered page (the prerender plugin only mutates head/body —
+  // the static head graph is untouched). Re-declaring those nodes here would
+  // create duplicate @id values that schema validators flag as invalid.
+  // We only inject per-page schema that is NOT already in the global graph.
+  const blocks = [];
   if (meta.faqs && meta.faqs.length > 0) {
     blocks.push({
       '@context': 'https://schema.org', '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      // about → reference back to the global LocalBusiness so this FAQ is
+      // bound to the same entity graph without redeclaring it.
+      about: { '@id': `${SITE}/#localbusiness` },
       mainEntity: meta.faqs.slice(0, 6).map(f => ({
         '@type': 'Question', name: f.question,
         acceptedAnswer: { '@type': 'Answer', text: f.answer },
       })),
     });
   }
+  if (!blocks.length) return '';
   return blocks.map(b => `<script type="application/ld+json">${JSON.stringify(b)}</script>`).join('\n');
 }
 
@@ -408,7 +407,7 @@ function renderHtml(template, url, meta, hubBlock, today) {
     <meta property="og:url" content="${url}" data-prerender="1" />
     <meta name="twitter:title" content="${escHtml(meta.title)}" data-prerender="1" />
     <meta name="twitter:description" content="${escHtml(meta.description)}" data-prerender="1" />
-    ${buildJsonLd(meta)}`;
+    ${buildJsonLd(meta, url)}`;
 
   const highlightsList = (meta.highlights || []).map(h => `<li>${escHtml(h)}</li>`).join('');
   const faqsList = (meta.faqs || []).slice(0, 6)
