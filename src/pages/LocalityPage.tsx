@@ -17,6 +17,8 @@ import {
 } from "@/components/ui/accordion";
 import { getLocalityBySlug, zoneLabels, chennaiLocalities } from "@/data/chennaiLocalities";
 import LocalityAirportDistance from "@/components/locality/LocalityAirportDistance";
+import LocalityKnowledgeBlock from "@/components/locality/LocalityKnowledgeBlock";
+import { getLocalityKnowledge } from "@/data/localityKnowledge";
 const Footer = lazy(() => import("@/components/Footer"));
 
 const LocalityPage = () => {
