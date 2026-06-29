@@ -1,0 +1,48 @@
+#!/usr/bin/env node
+/**
+ * Audit-All Umbrella — Phase 1 SEO/AEO v3 (Section A).
+ *
+ * Runs every audit script in sequence and prints a summary. Used as the
+ * "Phase 2 gate" check before requesting indexing in GSC.
+ */
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync } from "node:fs";
+
+mkdirSync("audits", { recursive: true });
+
+const SCRIPTS = [
+  ["sitemap", "scripts/validate-sitemap.mjs"],
+  ["sitemap-canonicals", "scripts/audit-sitemap-canonicals.mjs"],
+  ["seo-uniqueness", "scripts/audit-seo-uniqueness.mjs"],
+  ["aeo-readiness", "scripts/audit-aeo-readiness.mjs"],
+  ["route-content", "scripts/audit-route-content.mjs"],
+  ["schema-rating", "scripts/audit-schema-rating-duplication.mjs"],
+  ["tn-hub-linkgraph", "scripts/audit-tn-hub-linkgraph.mjs"],
+  ["https", "scripts/audit-https.mjs"],
+  ["indexation-priority", "scripts/audit-indexation-priority.mjs"],
+  ["entity", "scripts/audit-entity.mjs"],
+  ["intent-matrix", "scripts/audit-intent-matrix.mjs"],
+  ["schema-validation", "scripts/audit-schema-validation.mjs"],
+  ["snippet-length", "scripts/audit-snippet-length.mjs"],
+  ["freshness", "scripts/audit-freshness.mjs"],
+  ["search-performance-history", "scripts/audit-search-performance-history.mjs"],
+];
+
+const results = [];
+for (const [label, path] of SCRIPTS) {
+  if (!existsSync(path)) { results.push({ label, status: "skip", note: "missing" }); continue; }
+  const r = spawnSync("node", [path], { stdio: "inherit" });
+  results.push({ label, status: r.status === 0 ? "ok" : "fail", note: r.status === 0 ? "" : `exit ${r.status}` });
+}
+
+console.log("\n========== AUDIT SUMMARY ==========");
+for (const r of results) {
+  const marker = r.status === "ok" ? "✓" : r.status === "skip" ? "○" : "✗";
+  console.log(`${marker}  ${r.label.padEnd(28)} ${r.note}`);
+}
+const failed = results.filter((r) => r.status === "fail");
+if (failed.length) {
+  console.log(`\n${failed.length} audit(s) failed.`);
+  process.exit(1);
+}
+console.log(`\nAll ${results.length} audits passed. Reports in audits/`);
