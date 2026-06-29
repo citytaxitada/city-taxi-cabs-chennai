@@ -1,6 +1,6 @@
 # Route Content Audit
 
-Generated: 2026-06-29T17:04:18.108Z
+Generated: 2026-06-29T17:29:54.648Z
 
 - allRoutes total: **49**
 - routeContentMap total: **46**
