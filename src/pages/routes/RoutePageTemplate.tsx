@@ -30,6 +30,9 @@ import MobileStickyCTA from "@/components/routes/MobileStickyCTA";
 import QuickEnquiryForm from "@/components/routes/QuickEnquiryForm";
 import TLDR from "@/components/TLDR";
 import TimestampBadge from "@/components/TimestampBadge";
+import DestinationKnowledgeBlock from "@/components/destination/DestinationKnowledgeBlock";
+import DestinationFAQBlock from "@/components/destination/DestinationFAQBlock";
+import { getDestinationKnowledge } from "@/data/destinationKnowledge";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -70,6 +73,10 @@ const RoutePageTemplate = ({
 }: RoutePageProps) => {
   const navigate = useNavigate();
   const pageUrl = `https://cabschennai.in/${slug}`;
+  // Phase 1 SEO/AEO patch: lookup destination knowledge pack (only renders
+  // additional sections when a curated entry exists; otherwise no-op).
+  const destinationKnowledge = useMemo(() => getDestinationKnowledge(to), [to]);
+  const routePath = `/${slug}`;
   // Per-slug UNIQUE title — standardised CTR formula with progressive
   // fallback to stay <=60 chars. Order: full → drop "24/7" → drop " One Way"
   // → drop "Cab" → hard slice. Each route still resolves to a unique string
@@ -507,6 +514,22 @@ const RoutePageTemplate = ({
               </div>
             </div>
           </section>
+
+          {/* Phase 1 SEO/AEO: destination knowledge pack (only for curated
+              priority destinations — silently no-op otherwise). */}
+          {destinationKnowledge && (
+            <>
+              <DestinationKnowledgeBlock
+                destinationName={to}
+                knowledge={destinationKnowledge}
+              />
+              <DestinationFAQBlock
+                destinationName={to}
+                path={routePath}
+                faqs={destinationKnowledge.faqs}
+              />
+            </>
+          )}
 
           {/* FAQs */}
           <section className="py-12 bg-muted/30">

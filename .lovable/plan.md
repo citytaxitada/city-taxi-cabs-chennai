@@ -1,96 +1,157 @@
-## Goal
+# CabsChennai.in — AI Search & Indexability Enhancement, Phase 1
 
-Lift CTR on the 10 clusters you listed from ~0% toward 3-8% (realistic for positions 6-15) by:
+Phase 1 ships the highest-impact, lowest-regression slice of your 20-section spec. Phase 2 (locality/district/taluk content expansion) is deferred and scoped at the end so we can verify Phase 1 in GSC first.
 
-1. Rewriting titles/descriptions to match the **exact queries** users type.
-2. Weaving those queries naturally into visible body copy + FAQs so Google ranks the page for them and shows rich snippets.
+**Guardrail:** every change is purely additive. No rewrites of `DynamicRoutePage`, `RoutePageTemplate`, `LocalityPage`, `TNLocationPage`, `FareClusterPage`. New components render *alongside* existing ones; new schema is appended; no existing markup, prices, fares, or copy changes.
 
-I parsed your GSC export (last 90 days, 1000 queries). Two distinct problems show up:
+---
+
+## What ships in Phase 1
+
+### 1. Destination Knowledge Pack (Spec §2, §3, §10, §11)
+
+A new hand-curated data file `src/data/destinationKnowledge.ts` covering **18 priority destinations**:
+
+Pondicherry, Tirupati, Bangalore, Sri City, Vellore, Kanchipuram, Mahabalipuram, Madurai, Coimbatore, Trichy, Salem, Chidambaram, Tanjavur, Kumbakonam, Rameswaram, Gummidipoondi, Kavaraipettai, Ponneri.
+
+Per destination, factual fields:
+
+- highway + road condition + weekend/festival traffic pattern
+- fuel stops + EV charging + toll plaza names + food/tea stops
+- temple timings, dress code, entry tickets (where applicable)
+- tourist attractions, suggested trip duration, nearby destinations
+- emergency hospitals, police helpline, railway/airport/bus connectivity
+- family / senior / child travel tips
+- 10 destination-specific FAQs (best season, parking, night driving, alternate routes, etc.)
+
+All factual — no AI generation, no hallucination risk. Pricing untouched (lives in `routeContent.ts`).
+
+### 2. Two new reusable render blocks
+
+- `src/components/destination/DestinationKnowledgeBlock.tsx` — renders the knowledge pack as semantic `<section>`s with H2/H3 hierarchy, comparison tables, quick-fact bullets, and AI-citation-friendly answer paragraphs.
+- `src/components/destination/DestinationFAQBlock.tsx` — renders the 10 unique FAQs with inline `FAQPage` JSON-LD.
+
+Wired into `RoutePageTemplate.tsx` (1 line each, conditionally rendered only when the route slug has a knowledge entry — all other routes unchanged).
+
+### 3. Entity @id Graph (Spec §7, §8)
+
+New `src/lib/entityGraph.ts` exporting canonical `@id` URIs:
+
+```text
+https://cabschennai.in/#organization
+https://cabschennai.in/#localbusiness
+https://cabschennai.in/#website
+https://cabschennai.in/{path}#webpage
+https://cabschennai.in/{path}#breadcrumb
+https://cabschennai.in/{path}#service
+```
+
+Helpers: `orgRef()`, `localBusinessRef()`, `webPageRef(path)`, `serviceRef(path)`, plus a `buildLinkedGraph()` composer that returns `{ "@context": "schema.org", "@graph": [...] }` with proper `isPartOf` / `mainEntity` / `provider` cross-refs.
+
+Adopted in: `index.html` (Organization+LocalBusiness+WebSite become the canonical anchors), and the **3 new** Phase 1 blocks. Existing per-page schema on the 40 other files is left intact — they'll be migrated opportunistically in later patches, no big-bang refactor.
+
+### 4. Contextual Internal Linking (Spec §12)
+
+Extend `src/data/internalLinksMap.ts` and update `RelatedRoutes.tsx` so anchor text is contextual instead of "Book Now":
+
+- "Book Chennai to Tirupati taxi ₹4,500"
+- "Reserve Mahabalipuram day-trip cab"
+- "Corporate cab to Sri City"
+
+No new components — drop-in replacement of the anchor string template.
+
+### 5. Indexability + AEO Audit Script (Spec §16, §20)
+
+New `scripts/audit-aeo-readiness.mjs` — runs against built `dist/`:
+
+- title length, description length, H1 presence, canonical self-reference
+- JSON-LD parse + required types per page-class (WebPage/Service/FAQPage/Breadcrumb)
+- word count, FAQ count, internal-link count, unique-vs-template ratio
+- emits `audits/aeo-readiness.csv` with per-URL 0-100 score
+
+Run via existing `bunx tsx` pattern; no CI wiring (manual).
+
+### 6. Speakable + small schema hardening (Spec §8)
+
+- Add `SpeakableSpecification` to the new WebPage nodes (cssSelector targets `h1` + `.destination-quick-facts`).
+- Add `ImageObject` `@id` references where hero images exist.
+- Verify no duplicate `aggregateRating` regression (we cleaned this in an earlier patch).
+
+---
+
+## What is **explicitly NOT** in Phase 1
+
+Deferred to Phase 2 (separate plan after Phase 1 ships and we see GSC movement):
+
+- Locality page expansion (§4) — 30 Chennai localities
+- TN district enrichment (§5) — 38 districts
+- Taluk uniqueness pass (§6) — ~150 taluks
+- Migrating the remaining 40 page files onto the @id graph
+- VideoObject schema (§8) — no videos exist yet
+- Hreflang expansion (§16) — single-language site today
+
+Also not in scope (already shipped / already good):
+
+- Performance / Core Web Vitals (§19) — handled in the recent LCP/FCP patch
+- Canonical strategy (§14) — already self-canonical on [https://cabschennai.in](https://cabschennai.in)
+- Sitemap auto-gen (§15) — already in place with 142 URLs
+- AggregateRating / Review consolidation (§8) — already fixed
+
+---
+
+## Files touched (Phase 1)
+
+**New (6):**
+
+- `src/data/destinationKnowledge.ts`
+- `src/components/destination/DestinationKnowledgeBlock.tsx`
+- `src/components/destination/DestinationFAQBlock.tsx`
+- `src/lib/entityGraph.ts`
+- `scripts/audit-aeo-readiness.mjs`
+- `audits/aeo-readiness.csv` (generated)
+
+**Modified (4):**
+
+- `src/pages/routes/RoutePageTemplate.tsx` — 2 conditional renders
+- `src/data/internalLinksMap.ts` — contextual anchor template
+- `src/components/routes/RelatedRoutes.tsx` — use new template
+- `index.html` — swap Organization/LocalBusiness/WebSite blocks to `@graph` format with `@id`
+
+**Untouched:** all 60+ page files, all existing schema, all pricing data, all booking flow, all admin, all edge functions.
+
+---
+
+## Verification (Spec §20)
+
+After ship:
+
+1. Run `bunx tsx scripts/audit-aeo-readiness.mjs` → review `audits/aeo-readiness.csv`. Target: priority-15 routes score ≥85.
+2. Lovable SEO scan (`trigger_scan`) → confirm zero new failing findings.
+3. Google Rich Results Test on 3 sample URLs → confirm WebPage + FAQPage + Breadcrumb all parse.
+4. GSC URL Inspection on 5 priority routes → request re-indexing.
+5. Track GSC CTR + Impressions for the 15 priority routes over 14 days.
+
+---
+
+## Risk register
 
 
-| Pattern                             | Clusters                                                                          | Problem                                                                   | Fix focus                                 |
-| ----------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ----------------------------------------- |
-| **High rank, low CTR** (pos 6-10)   | Sri City, Sullurupeta, Mahabalipuram (distance queries), Airport distance queries | Snippet doesn't match query intent (distance, fare, "to chennai airport") | Title/desc rewrite + distance/fare tables |
-| **Low rank, no clicks** (pos 30-50) | Pondicherry, Tirupati, Kanchipuram, Airport branded                               | Page exists but Google ranks it page 3-5                                  | Body expansion + internal links + FAQ     |
+| Risk                                     | Mitigation                                                                                     |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| New JSON-LD breaks existing Rich Results | New schema additive; existing per-page schema untouched. Rich Results Test before publish.     |
+| Knowledge block adds CLS                 | Components have reserved min-heights, render below the fold.                                   |
+| Knowledge pack factual error             | Hand-curated by you-approved sources only; no AI generation. Easy to edit one file to correct. |
+| Bundle size bloat                        | Knowledge pack is ~30KB JSON, tree-shaken per-route via dynamic key lookup; no global import.  |
 
 
-## Top zero-CTR queries I'll target (by cluster)
+---
 
-- **Sri City** (681 impr / 1 click): `chennai to sri city distance`, `sri city to chennai`, `sri city cab service`, `krea university nearest airport`, `chennai airport to sri city tada distance`, `tada railway station to sri city`
-- **Pondicherry** (1,259 impr / 0 clicks): `chennai to pondicherry cab/taxi/cab fare/one way drop taxi/taxi price`, `taxi from chennai to puducherry`, `perungudi/thiruvanmiyur to pondicherry distance`
-- **Tirupati** (564 impr / 0 clicks): `chennai to tirupati taxi/cab/cab fare/cab booking`, `cab from chennai to tirupati`, `chennai airport to tirupati taxi fare`
-- **Airport** (1,536 impr / 0 clicks): `velachery/porur/chromepet/pallikaranai/thiruvanmiyur/sholinganallur to chennai airport distance`, `chennai airport taxi fare`, `city airport taxis`
-- **Mahabalipuram** (243 impr): `perungudi/medavakkam/mylapore/besant nagar/adyar to mahabalipuram distance`, `chennai airport to mahabalipuram taxi/distance`
-- **Gummidipoondi** (100 impr): `gummidipoondi ↔ sri city distance`, `anna nagar to gummidipoondi`
-- **Sullurupeta** (29 impr): `sullurupeta to chennai airport distance`, `sricity to sullurupeta distance`
-- **Nellore** (15 impr): `chennai to nellore distance by car`
-- **Kanchipuram** (117 impr): `chennai to kanchipuram cabs/taxi/car rental/car package`, `chennai airport to kanchipuram`, `kanchipuram to sricity distance`
-- **Tada** — folded into Sri City (covered above)
+## Phase 2 preview (do NOT implement yet)
 
-## What I'll change
+Once Phase 1 shows GSC improvement (CTR uplift on the 15 priority routes, or impressions on AI Overviews), Phase 2 will:
 
-### Patch A — Metadata rewrites (low risk, fast)
+- Expand `destinationKnowledge.ts` to 30 localities + 38 districts
+- Migrate remaining 40 page files onto the `@id` graph
+- Add a content-uniqueness scoring pass with admin review queue
 
-Rewrite `<title>` (≤60c) and `<meta description>` (≤160c) on the 10 cluster URLs in both `src/config/seoConfig.ts` AND `scripts/vite-plugin-prerender.mjs` STATIC_PAGE_META (so the prerendered HTML and Helmet both ship matching tags). Each rewrite leads with the highest-impression query for that page + a fare anchor + WhatsApp/24x7 hook.
-
-Example (Sri City):
-
-- Before: `Chennai to Sri City Taxi ₹14/km | 24/7 Cab · Krea, Tada`
-- After: `Chennai to Sri City Taxi ₹3,000 | 90 km · Tada, Krea 24/7`
-- Desc: `Chennai to Sri City distance 90 km / 2 hrs. Sedan ₹3,000 one-way · SUV ₹4,500. Tada railway, Krea Univ, airport pickup. WhatsApp 84282 97982.`
-
-### Patch B — Query-aligned content blocks (the actual ranking lever)
-
-Per page, add one new visible section (~200-300 words) that answers the exact zero-click queries, plus 4-6 FAQs. Built as a small reusable component so layout stays consistent and we don't touch business logic:
-
-- `src/components/seo/QueryIntentBlock.tsx` — accepts `{ heading, distanceRows[], fareRows[], paragraphs[] }`. Renders a distance table, fare table, and 2-3 short paragraphs naturally containing the target queries.
-- `src/components/seo/QueryFAQBlock.tsx` — renders 4-6 FAQ accordions + emits `FAQPage` JSON-LD (project already uses FAQPage elsewhere; it still feeds AI Overviews even after rich-result deprecation).
-
-Wire these into:
-
-- `src/pages/SriCity.tsx` (distances from Chennai/airport/Tada/Krea; fare matrix)
-- `src/pages/Sullurupeta.tsx` (distances to Chennai airport, Sri City)
-- `src/pages/AirportTransfers.tsx` (distance matrix: Velachery, Porur, Chromepet, Pallikaranai, Thiruvanmiyur, Sholinganallur, OMR, T.Nagar → MAA, with fare + drive time)
-- `src/pages/ChennaiToTirupatiCab.tsx` (fare/distance/booking FAQ)
-- `src/pages/ChennaiToPondicherryTaxi.tsx`, `PondicherryToChennaiTaxi.tsx`, `ChennaiToPondicherryOneWay.tsx`, `ChennaiAirportToPondicherryTaxi.tsx` (one shared block configured per page)
-- `src/pages/LocalityPage.tsx` or new Mahabalipuram landing — distance micro-blocks from Perungudi/Medavakkam/Mylapore/Besant Nagar/Adyar → Mahabalipuram (extend existing `LocalityAirportDistance.tsx` pattern)
-- Kanchipuram: new `src/pages/ChennaiToKanchipuramTaxi.tsx` landing (currently only generic district hub exists; that's why it ranks pos 46+)
-- Gummidipoondi & Nellore: add micro-sections to existing `/tamil-nadu/thiruvallur` and Sri City pages (Gummidipoondi↔Sri City), and a new `/chennai-to-nellore-taxi` mini-landing
-
-### Patch C — Internal links to lift ranking
-
-The Pondicherry/Tirupati/Kanchipuram pages sit at position 30-50 mainly due to weak internal link equity. Extend `src/data/internalLinksMap.ts` so:
-
-- Home, `/routes`, `/tariff`, `/airport-transfers` link to each cluster's primary URL with the **money keyword** as anchor text (e.g. "Chennai to Pondicherry taxi from ₹3,000").
-- Each cluster page cross-links to siblings (Sri City ↔ Sullurupeta ↔ Tada; Pondicherry pages cross-link via existing `RelatedFareLinks.tsx`).
-
-### Patch D — Prerender + sitemap touch
-
-- Run sitemap script to bump `lastmod` to today on the 10 cluster URLs → triggers Google recrawl.
-- For the new Kanchipuram + Nellore landings: register routes in `src/App.tsx`, add to `scripts/generate-sitemaps.mjs`, and `scripts/vite-plugin-prerender.mjs`.
-
-## What stays untouched (per "do not affect the project")
-
-- No URL changes to existing live pages
-- No layout/theme/component restructure
-- No schema removed; only FAQPage added for new FAQ blocks
-- No edits to `src/integrations/supabase/client.ts`, `.env`, `supabase/config.toml`, pricing engine, booking flow
-- No changes to the indexable-districts allowlist (Kanchipuram already allowlisted; new landing is an override route)
-
-## Files touched (summary)
-
-- **Edit**: `src/config/seoConfig.ts`, `scripts/vite-plugin-prerender.mjs`, `src/data/internalLinksMap.ts`, `src/App.tsx`, `scripts/generate-sitemaps.mjs`, 8 existing page files
-- **New**: `src/components/seo/QueryIntentBlock.tsx`, `src/components/seo/QueryFAQBlock.tsx`, `src/data/clusterQueryIntent.ts` (single config file holding all distance/fare/FAQ data per cluster — easy to edit later), `src/pages/ChennaiToKanchipuramTaxi.tsx`, `src/pages/ChennaiToNelloreTaxi.tsx`, `src/pages/MahabalipuramTaxi.tsx`
-
-## Expected impact (28-day window after recrawl)
-
-- Sri City / Sullurupeta / Airport distance queries (pos 6-10): CTR 0% → 4-7% → ~+40-80 clicks/mo
-- Pondicherry / Tirupati / Kanchipuram (pos 30-50): rank lift to pos 12-20 → first impressions of clicks → ~+30-60 clicks/mo
-- Combined: realistic +70-140 clicks/mo on top of current ~3.3/day baseline
-
-## Ship order
-
-1. Patch A (metadata) + Patch C (links) + Patch D (sitemap) — single deploy, immediate recrawl signal
-2. Patch B (content blocks + new landings) — second deploy 24-48h later
-
-Once you approve, I'll execute end-to-end in build mode and hand back the URL list to re-submit in GSC.
+Approve this plan and I'll ship Phase 1 in a single pass.

@@ -83,12 +83,13 @@ const RelatedRoutes = ({ currentTo, currentDistanceKm }: RelatedRoutesProps) => 
                     <Link
                       to={`/chennai-to-${dest}-taxi`}
                       className="flex items-center justify-between p-3 rounded-lg border hover:border-primary hover:bg-muted/30 transition-colors group"
+                      title={`Book Chennai to ${r.to} one-way drop taxi from ₹${r.sedanFare.min}`}
                     >
                       <span className="font-medium group-hover:text-primary">
-                        Chennai to {r.to} Taxi
+                        Book Chennai to {r.to} taxi
                       </span>
                       <Badge variant="outline" className="text-xs">
-                        ₹{r.sedanFare.min}+
+                        from ₹{r.sedanFare.min}
                       </Badge>
                     </Link>
                   </li>
@@ -109,9 +110,10 @@ const RelatedRoutes = ({ currentTo, currentDistanceKm }: RelatedRoutesProps) => 
                   <Link
                     to={`/${area.slug}`}
                     className="flex items-center justify-between p-3 rounded-lg border hover:border-primary hover:bg-muted/30 transition-colors group"
+                    title={`Reserve a one-way drop taxi pickup from ${area.name}, Chennai`}
                   >
                     <span className="font-medium group-hover:text-primary">
-                      Drop Taxi from {area.name}
+                      Reserve drop taxi from {area.name}
                     </span>
                     <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary" />
                   </Link>
