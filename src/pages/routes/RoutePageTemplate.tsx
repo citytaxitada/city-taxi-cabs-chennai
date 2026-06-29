@@ -79,6 +79,7 @@ const RoutePageTemplate = ({
   // Phase 1 SEO/AEO patch: lookup destination knowledge pack (only renders
   // additional sections when a curated entry exists; otherwise no-op).
   const destinationKnowledge = useMemo(() => getDestinationKnowledge(to), [to]);
+  const comparisonSet = useMemo(() => getComparisonForDestination(slug), [slug]);
   const routePath = `/${slug}`;
   // Per-slug UNIQUE title — standardised CTR formula with progressive
   // fallback to stay <=60 chars. Order: full → drop "24/7" → drop " One Way"
