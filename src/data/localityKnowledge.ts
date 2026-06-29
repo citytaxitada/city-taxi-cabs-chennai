@@ -534,6 +534,386 @@ export const localityKnowledge: Record<string, LocalityKnowledge> = {
       "Second-shortest airport pickup distance after Pallavaram — typical Sedan transfer 18 minutes off-peak. Heavy one-way demand to southern Tamil Nadu (Madurai, Trichy, Tirunelveli) from the railway-terminus catchment.",
     lastReviewed: today,
   },
+
+  egmore: {
+    slug: "egmore",
+    name: "Egmore",
+    pincode: "600008",
+    intro:
+      "Egmore is a central Chennai neighbourhood built around the heritage Egmore Railway Station (terminus for trains to southern Tamil Nadu and Kerala) and the Government Museum complex. It blends colonial-era public buildings with mid-rise hotels, hospitals and educational campuses along Pantheon Road and Gandhi-Irwin Road.",
+    residentialProfile:
+      "Older independent houses and mid-rise apartments around Halls Road and Kennet Lane; long-tenure tenants near Chetpet border and Egmore High Road.",
+    commercialProfile:
+      "Pantheon Road hotel cluster (heritage and mid-segment business hotels), Gandhi-Irwin Road retail and travel-agency strip, and a dense doctors-clinic corridor opposite the museum.",
+    itParks: ["Olympia Tech Park, Guindy (~9 km)", "TIDEL Park, Taramani (~12 km)", "DLF IT Park, Manapakkam (~14 km)"],
+    hospitals: ["Egmore Government Hospital for Women & Children", "Institute of Child Health (Egmore)", "Apollo First Med (~1 km, Poonamallee High Road)", "Mehta Multispeciality (~2 km, Chetpet)"],
+    schools: ["Don Bosco Egmore", "Doveton Corrie Higher Secondary", "Bentinck Higher Secondary School for Girls"],
+    malls: ["Spencer Plaza (~2 km, Anna Salai)", "Express Avenue (~3 km, Royapettah)"],
+    metroStation: "Egmore (Blue Line, Phase 1)",
+    railwayStation: "Chennai Egmore (MS) — terminus for SR expresses to Madurai, Trichy, Tirunelveli, Kanyakumari, Kerala",
+    busStand: "Egmore MTC bus stop (Gandhi-Irwin Road)",
+    airportDistanceKm: 17,
+    airportDriveMin: 40,
+    peakHours: "Gandhi-Irwin Road and Pantheon Road choke when express trains arrive/depart (06:00-08:00 AM and 09:00-11:00 PM). Poonamallee High Road jams 9-11 AM and 6-9 PM.",
+    recommendedPickupPoints: [
+      "Egmore Railway Station — south porch (Gandhi-Irwin Road exit)",
+      "Egmore Railway Station — north porch (suburban platform exit)",
+      "Government Museum gate (Pantheon Road)",
+      "Don Bosco Egmore school junction",
+      "Hotel Ambassador Pallava porch (Montieth Road)",
+    ],
+    parking: "Egmore Railway Station paid parking (south and north lots) is the most reliable; on-street parking on Gandhi-Irwin Road is informal and turns over quickly during train arrivals.",
+    popularRoutes: [
+      { to: "MAA Airport", slug: "airport-transfers", demand: "very-high" },
+      { to: "Madurai", slug: "chennai-to-madurai-taxi", demand: "high" },
+      { to: "Trichy", slug: "chennai-to-trichy-taxi", demand: "high" },
+      { to: "Pondicherry", slug: "chennai-to-pondicherry-taxi", demand: "high" },
+      { to: "Tirupati", slug: "chennai-to-tirupati-taxi", demand: "medium" },
+    ],
+    businessTravelNote:
+      "Out-of-town passengers detraining at Egmore from southern Tamil Nadu drive heavy one-way airport-drop and city-hotel transfer demand, especially between 05:30-08:00 AM. Pantheon Road hotel guests routinely book Sedan airport drops the night before to skip morning Anna Salai congestion.",
+    lastReviewed: today,
+  },
+
+  kilpauk: {
+    slug: "kilpauk",
+    name: "Kilpauk",
+    pincode: "600010",
+    intro:
+      "Kilpauk is an established residential and medical neighbourhood in central-north Chennai, anchored by Kilpauk Medical College (KMC) and the Government Royapettah Hospital catchment. It sits along Poonamallee High Road and Ormes Road, linking Egmore to Anna Nagar.",
+    residentialProfile:
+      "Old independent bungalows on Ormes Road, Harleys Road and Lloyds Road; mid-rise apartments along Kilpauk Garden Road and Pulla Avenue; long-resident doctor and professional households.",
+    commercialProfile:
+      "Poonamallee High Road retail and bank corridor, Ega Theatre commercial strip, and a clinic-and-pharmacy cluster around KMC.",
+    itParks: ["Olympia Tech Park, Guindy (~12 km)", "Ambit IT Park, Ambattur (~10 km)", "DLF IT Park, Mount-Poonamallee Road (~13 km)"],
+    hospitals: ["Government Kilpauk Medical College Hospital", "Mehta Multispeciality (Chetpet, adjoining)", "SIMS Hospital Vadapalani (~5 km)"],
+    schools: ["Don Bosco Egmore (~2 km)", "Asan Memorial Senior Secondary (Kilpauk)", "Sacred Heart Higher Secondary (Church Park, ~3 km)"],
+    malls: ["Spencer Plaza (~3 km, Anna Salai)", "VR Mall Anna Nagar (~5 km)"],
+    metroStation: "Kilpauk (Blue Line, Phase 1)",
+    railwayStation: "Chetpet Suburban (~1.5 km)",
+    busStand: "Kilpauk MTC stop (Poonamallee High Road)",
+    airportDistanceKm: 19,
+    airportDriveMin: 45,
+    peakHours: "Poonamallee High Road jams 8:30-10:30 AM and 6:30-9:00 PM; KMC outpatient queue spills onto Pulla Avenue 8-11 AM weekdays.",
+    recommendedPickupPoints: [
+      "Kilpauk Metro Station forecourt (Poonamallee High Road)",
+      "Ega Theatre junction",
+      "KMC main gate (Poonamallee High Road)",
+      "Kilpauk Garden Road / Ormes Road junction",
+    ],
+    parking: "Kilpauk Metro paid parking is the most reliable; on-street parking on Ormes Road is informal and restricted during school dispersal (3-4 PM).",
+    popularRoutes: [
+      { to: "MAA Airport", slug: "airport-transfers", demand: "very-high" },
+      { to: "Tirupati", slug: "chennai-to-tirupati-taxi", demand: "high" },
+      { to: "Pondicherry", slug: "chennai-to-pondicherry-taxi", demand: "high" },
+      { to: "Bangalore", slug: "chennai-to-bangalore-taxi", demand: "medium" },
+      { to: "Vellore", slug: "chennai-to-vellore-taxi", demand: "medium" },
+    ],
+    businessTravelNote:
+      "Doctor-household and senior-professional bookings dominate; Tirupati darshan packages from Kilpauk follow the Anna Nagar pattern (Friday-night Sedan / SUV departures). Airport pickups from Kilpauk reliably take 45 minutes via Poonamallee High Road outside peak.",
+    lastReviewed: today,
+  },
+
+  kodambakkam: {
+    slug: "kodambakkam",
+    name: "Kodambakkam",
+    pincode: "600024",
+    intro:
+      "Kodambakkam is a dense residential and film-industry neighbourhood in west-central Chennai, long associated with Tamil cinema studios (AVM, Vijaya-Vauhini, Prasad). It straddles Arcot Road and the Kodambakkam Railway Station catchment, between T. Nagar and Vadapalani.",
+    residentialProfile:
+      "Mid-rise apartments along Arcot Road, Trustpuram and Power House Road; film-industry technician households around AVM and Vijaya Gardens.",
+    commercialProfile:
+      "Arcot Road retail and electronics corridor, post-production studios and dubbing theatres clustered around Kodambakkam High Road, and traditional film-set suppliers on Liberty Road.",
+    itParks: ["Olympia Tech Park, Guindy (~7 km)", "DLF IT Park, Mount-Poonamallee Road (~9 km)", "TIDEL Park, Taramani (~12 km)"],
+    hospitals: ["SIMS Hospital Vadapalani (~2 km)", "Bharathi Rajaa Hospital (~2 km, T. Nagar)", "Sooriya Hospital"],
+    schools: ["Padma Seshadri Bala Bhavan KK Nagar (~3 km)", "Chennai Public School Anna Nagar (via city)", "MCC Higher Secondary, Chetpet (~5 km)"],
+    malls: ["Forum Vijaya Mall (~2 km, Vadapalani)", "Pondy Bazaar retail strip (~2 km, T. Nagar)"],
+    metroStation: "Vadapalani (~2 km, Green Line)",
+    railwayStation: "Kodambakkam Suburban",
+    busStand: "Kodambakkam Power House MTC stop",
+    airportDistanceKm: 13,
+    airportDriveMin: 30,
+    peakHours: "Arcot Road and Liberty Road jam 9-11 AM and 6:30-9:30 PM. Avoid Kodambakkam Bridge during evening peak; use Arcot Road service lane.",
+    recommendedPickupPoints: [
+      "Kodambakkam Railway Station east entry",
+      "Power House MTC stop (Arcot Road)",
+      "Liberty Cinema junction (Liberty Road)",
+      "Meenakshi College gate (Arcot Road)",
+    ],
+    parking: "Kodambakkam Station paid parking is reliable; Arcot Road on-street parking is enforced 8 AM–8 PM, so prefer station or studio gate pickups.",
+    popularRoutes: [
+      { to: "MAA Airport", slug: "airport-transfers", demand: "very-high" },
+      { to: "Tirupati", slug: "chennai-to-tirupati-taxi", demand: "high" },
+      { to: "Pondicherry", slug: "chennai-to-pondicherry-taxi", demand: "high" },
+      { to: "Bangalore", slug: "chennai-to-bangalore-taxi", demand: "medium" },
+      { to: "Mahabalipuram", slug: "chennai-to-mahabalipuram-taxi", demand: "medium" },
+    ],
+    businessTravelNote:
+      "Studio-shoot logistics drive irregular Maxi/SUV demand for crew transfers; airport drops via GST Road from Kodambakkam reliably take 30 minutes off-peak using the Saidapet flyover.",
+    lastReviewed: today,
+  },
+
+  vadapalani: {
+    slug: "vadapalani",
+    name: "Vadapalani",
+    pincode: "600026",
+    intro:
+      "Vadapalani is a busy commercial and residential hub in west Chennai centred on Forum Vijaya Mall, the Vadapalani Andavar (Murugan) Temple and the Vadapalani metro interchange. It connects Kodambakkam, Ashok Nagar and KK Nagar along Arcot Road and the Inner Ring Road.",
+    residentialProfile:
+      "Mid-rise apartments along 100 Feet Road, Andavar Nagar and SIDCO Industrial Estate edge; long-tenure households in Murugan Nagar and Vadapalani Officers' Colony.",
+    commercialProfile:
+      "Forum Vijaya Mall anchor, AGS Cinemas and PVR multiplex cluster, hospital and diagnostic corridor along 100 Feet Road, and a dense restaurant strip near the temple.",
+    itParks: ["DLF IT Park, Mount-Poonamallee Road (~7 km)", "Olympia Tech Park, Guindy (~7 km)", "Ambit IT Park, Ambattur (~9 km)"],
+    hospitals: ["SIMS Hospital Vadapalani", "Vijaya Hospital Vadapalani", "Dr Kamakshi Memorial Hospital (Pallikaranai branch, via ring road)"],
+    schools: ["DAV Boys Senior Secondary Gopalapuram (~4 km)", "Padma Seshadri Bala Bhavan KK Nagar (~2 km)", "Chinmaya Vidyalaya, Virugambakkam (~3 km)"],
+    malls: ["Forum Vijaya Mall", "Chennai Citi Centre (~6 km, Mylapore)"],
+    metroStation: "Vadapalani (Green Line, Phase 1)",
+    busStand: "Vadapalani MTC bus terminus (100 Feet Road)",
+    airportDistanceKm: 14,
+    airportDriveMin: 32,
+    peakHours: "100 Feet Road and Arcot Road junction (Vadapalani Signal) chokes 9-11 AM and 6:30-9:30 PM. Temple-day evenings (Tuesday, Friday) extend congestion to 10 PM.",
+    recommendedPickupPoints: [
+      "Vadapalani Metro Station forecourt (100 Feet Road)",
+      "Forum Vijaya Mall main entrance (Arcot Road)",
+      "Vadapalani Andavar Temple east gate",
+      "SIMS Hospital porch (Jawaharlal Nehru Salai)",
+    ],
+    parking: "Forum Vijaya Mall multi-level parking is free for 3 hours and the most reliable wait point; metro station paid parking is the secondary option.",
+    popularRoutes: [
+      { to: "MAA Airport", slug: "airport-transfers", demand: "very-high" },
+      { to: "Tirupati", slug: "chennai-to-tirupati-taxi", demand: "high" },
+      { to: "Pondicherry", slug: "chennai-to-pondicherry-taxi", demand: "high" },
+      { to: "Bangalore", slug: "chennai-to-bangalore-taxi", demand: "high" },
+      { to: "Vellore", slug: "chennai-to-vellore-taxi", demand: "medium" },
+    ],
+    businessTravelNote:
+      "Hospital-visitor traffic at SIMS and Vijaya drives steady airport-drop demand; Tirupati packages from Vadapalani concentrate on Tuesday/Friday-night Sedan departures after temple visits.",
+    lastReviewed: today,
+  },
+
+  "ashok-nagar": {
+    slug: "ashok-nagar",
+    name: "Ashok Nagar",
+    pincode: "600083",
+    intro:
+      "Ashok Nagar is a planned residential neighbourhood in west Chennai, organised on a numbered-avenue grid between Ashok Pillar, KK Nagar and Kodambakkam. It is anchored by the Ashok Pillar (a 1968 DMK-era landmark) and sits along the Inner Ring Road and 11th Avenue.",
+    residentialProfile:
+      "Independent houses and mid-rise apartments along 1st-11th Avenues; long-tenure middle- and upper-middle-class households; doctor and government-officer enclaves near 10th Avenue.",
+    commercialProfile:
+      "Ashok Pillar commercial circle, 11th Avenue retail strip, and a small-business cluster around the Jawaharlal Nehru Salai (100 Feet Road) junction.",
+    itParks: ["Olympia Tech Park, Guindy (~5 km)", "DLF IT Park, Mount-Poonamallee Road (~8 km)", "TIDEL Park, Taramani (~10 km)"],
+    hospitals: ["SIMS Hospital Vadapalani (~3 km)", "MIOT International, Manapakkam (~6 km)", "Dr Kamakshi Memorial Hospital, Pallikaranai (~9 km)"],
+    schools: ["Padma Seshadri Bala Bhavan KK Nagar (~1 km)", "St John's English School Mandaveli (~6 km)", "DAV Gopalapuram (~5 km)"],
+    malls: ["Forum Vijaya Mall (~3 km, Vadapalani)", "Phoenix MarketCity (~9 km, Velachery)"],
+    busStand: "Ashok Pillar MTC stop (Jawaharlal Nehru Salai)",
+    airportDistanceKm: 12,
+    airportDriveMin: 28,
+    peakHours: "Inner Ring Road / 100 Feet Road junction (Ashok Pillar) jams 9-11 AM and 6:30-9:30 PM. School dispersal at PSBB KK Nagar congests 11th Avenue 3-4 PM.",
+    recommendedPickupPoints: [
+      "Ashok Pillar circle (north-east corner)",
+      "11th Avenue / Jawaharlal Nehru Salai junction",
+      "Padma Seshadri KK Nagar school gate",
+      "Ashok Nagar 1st Avenue / 10th Avenue junction",
+    ],
+    parking: "On-street parking on residential avenues is informal but generally available off-peak; for waiting pickups use the Ashok Pillar service road or Forum Vijaya Mall (~3 km).",
+    popularRoutes: [
+      { to: "MAA Airport", slug: "airport-transfers", demand: "very-high" },
+      { to: "Tirupati", slug: "chennai-to-tirupati-taxi", demand: "high" },
+      { to: "Pondicherry", slug: "chennai-to-pondicherry-taxi", demand: "high" },
+      { to: "Bangalore", slug: "chennai-to-bangalore-taxi", demand: "high" },
+      { to: "Mahabalipuram", slug: "chennai-to-mahabalipuram-taxi", demand: "medium" },
+    ],
+    businessTravelNote:
+      "Settled professional households drive consistent weekend outstation demand (Tirupati, Pondicherry, Yelagiri); airport drops via the Inner Ring Road reliably take ~28 minutes off-peak.",
+    lastReviewed: today,
+  },
+
+  "kk-nagar": {
+    slug: "kk-nagar",
+    name: "KK Nagar",
+    pincode: "600078",
+    intro:
+      "KK Nagar (Kalaignar Karunanidhi Nagar) is a planned residential neighbourhood in west Chennai laid out in numbered sectors between Ashok Nagar, Vadapalani and Nesapakkam. It is best known for PSBB KK Nagar, the ESI Hospital and the wide tree-lined 100 Feet Road frontage.",
+    residentialProfile:
+      "Independent houses and mid-rise apartments across Sector 1-11; long-tenure professional and government-employee households; growing senior-living share.",
+    commercialProfile:
+      "Munuswamy Salai retail strip, banks and clinics along 100 Feet Road, and a small-business cluster around the bus terminus.",
+    itParks: ["Olympia Tech Park, Guindy (~6 km)", "DLF IT Park, Mount-Poonamallee Road (~6 km)", "TIDEL Park, Taramani (~11 km)"],
+    hospitals: ["ESIC Medical College & Hospital, KK Nagar", "MIOT International, Manapakkam (~5 km)", "SIMS Hospital Vadapalani (~3 km)"],
+    schools: ["Padma Seshadri Bala Bhavan (PSBB) KK Nagar", "Sri Sankara Senior Secondary, Adyar (via city)", "Chinmaya Vidyalaya, Virugambakkam (~3 km)"],
+    malls: ["Forum Vijaya Mall (~3 km, Vadapalani)", "Phoenix MarketCity (~10 km, Velachery)"],
+    busStand: "KK Nagar MTC bus terminus (Munuswamy Salai)",
+    airportDistanceKm: 11,
+    airportDriveMin: 26,
+    peakHours: "100 Feet Road jams 9-11 AM and 6:30-9:30 PM; PSBB KK Nagar dispersal congests Munuswamy Salai 3-4 PM weekdays.",
+    recommendedPickupPoints: [
+      "PSBB KK Nagar school gate (Lakshman Sruthi end)",
+      "KK Nagar Bus Terminus (Munuswamy Salai)",
+      "ESI Hospital main gate",
+      "100 Feet Road / Munuswamy Salai junction",
+    ],
+    parking: "On-street parking on residential sectors is informal off-peak; for longer waits use the Bus Terminus paid lot or Forum Vijaya Mall (~3 km).",
+    popularRoutes: [
+      { to: "MAA Airport", slug: "airport-transfers", demand: "very-high" },
+      { to: "Tirupati", slug: "chennai-to-tirupati-taxi", demand: "high" },
+      { to: "Pondicherry", slug: "chennai-to-pondicherry-taxi", demand: "high" },
+      { to: "Bangalore", slug: "chennai-to-bangalore-taxi", demand: "medium" },
+      { to: "Vellore", slug: "chennai-to-vellore-taxi", demand: "medium" },
+    ],
+    businessTravelNote:
+      "Professional and senior-citizen households drive a steady Tirupati and Pondicherry weekend pattern; ESI Hospital visitors generate consistent intra-city and one-way airport pickup demand.",
+    lastReviewed: today,
+  },
+
+  mogappair: {
+    slug: "mogappair",
+    name: "Mogappair",
+    pincode: "600037",
+    intro:
+      "Mogappair is a planned residential suburb in west Chennai, developed by TNHB around the Ambattur Industrial Estate periphery. It is split into Mogappair East and West, anchored by DAV Mogappair, Velammal Main School and the Padi flyover access to Anna Nagar.",
+    residentialProfile:
+      "Independent houses and mid-rise apartments across Mogappair East and West; growing share of IT-corridor commuters travelling to Ambattur, DLF Manapakkam and OMR.",
+    commercialProfile:
+      "Collector Nagar and Nolambur retail strips, Padi flyover commercial corridor, and a small-business cluster around the Mogappair Eri Scheme.",
+    itParks: ["Ambit IT Park, Ambattur (~5 km)", "DLF IT Park, Mount-Poonamallee Road (~10 km)", "Olympia Tech Park, Guindy (~14 km)"],
+    hospitals: ["Sundaram Medical Foundation (Anna Nagar, ~4 km)", "Frontier Lifeline Hospital, Mogappair", "ACS Medical College Hospital, Velappanchavadi (~7 km)"],
+    schools: ["DAV Boys Senior Secondary, Mogappair", "Velammal Main School, Mogappair", "Chinmaya Vidyalaya, Anna Nagar (~4 km)"],
+    malls: ["VR Mall Anna Nagar (~5 km)", "Ampa Skywalk (~6 km, Aminjikarai)"],
+    busStand: "Mogappair West MTC bus stand",
+    airportDistanceKm: 22,
+    airportDriveMin: 50,
+    peakHours: "Mogappair-Padi junction jams 8:30-10:30 AM (Ambattur-bound) and 6-9 PM; Collector Nagar bottlenecks during school dispersal 3-4 PM.",
+    recommendedPickupPoints: [
+      "DAV Mogappair school gate (Mogappair East)",
+      "Velammal Main School gate (Mogappair West)",
+      "Collector Nagar bus stop",
+      "Padi flyover service road junction",
+    ],
+    parking: "On-street parking on residential streets is informal off-peak; school gates have brief drop-off windows only, so pre-book pickup times around school hours.",
+    popularRoutes: [
+      { to: "MAA Airport", slug: "airport-transfers", demand: "very-high" },
+      { to: "Tirupati", slug: "chennai-to-tirupati-taxi", demand: "high" },
+      { to: "Bangalore", slug: "chennai-to-bangalore-taxi", demand: "high" },
+      { to: "Pondicherry", slug: "chennai-to-pondicherry-taxi", demand: "medium" },
+      { to: "Vellore", slug: "chennai-to-vellore-taxi", demand: "medium" },
+    ],
+    businessTravelNote:
+      "Ambattur-feeder ETS demand drives weekday SUV/Maxi corporate bookings; airport drops from Mogappair need a 90-minute buffer in morning peak due to Padi-Anna Nagar congestion.",
+    lastReviewed: today,
+  },
+
+  thiruvanmiyur: {
+    slug: "thiruvanmiyur",
+    name: "Thiruvanmiyur",
+    pincode: "600041",
+    intro:
+      "Thiruvanmiyur is a coastal residential neighbourhood in south Chennai marking the start of OMR (Rajiv Gandhi Salai). It hosts the historic Marundeeswarar Temple, the Thiruvanmiyur RTO and a long beachfront on the East Coast Road junction.",
+    residentialProfile:
+      "Independent houses on Kamaraj Avenue and L.B. Road; mid- and high-rise apartments along Kalakshetra Road and the OMR feeder lanes; growing expat and IT-professional share.",
+    commercialProfile:
+      "L.B. Road retail and restaurant strip, Tiruvanmiyur bus terminus area, ECR-OMR junction commercial cluster and beach-front cafes.",
+    itParks: ["TIDEL Park, Taramani (~3 km)", "RMZ Millenia, Perungudi (~4 km)", "Ascendas IT Park, Taramani (~3 km)"],
+    hospitals: ["Fortis Malar Hospital, Adyar (~3 km)", "Apollo Cradle, Karapakkam (~6 km)", "Bloom Healthcare, Thiruvanmiyur"],
+    schools: ["Kalakshetra Foundation Besant Theosophical School", "Sishya OMR (~5 km)", "PSBB Millennium OMR (~5 km)"],
+    malls: ["Phoenix MarketCity (~8 km, Velachery)", "Grand Galada Adyar (~3 km)"],
+    metroStation: "Thiruvanmiyur MRTS (chennai suburban)",
+    railwayStation: "Thiruvanmiyur MRTS",
+    busStand: "Thiruvanmiyur MTC bus terminus (L.B. Road)",
+    airportDistanceKm: 18,
+    airportDriveMin: 45,
+    peakHours: "L.B. Road and Tiruvanmiyur signal jam 8:30-10:30 AM (OMR-bound) and 6:30-9:30 PM. ECR feeder congests on Saturday evenings (Pondicherry-bound traffic).",
+    recommendedPickupPoints: [
+      "Thiruvanmiyur MRTS station forecourt",
+      "Marundeeswarar Temple east gate (L.B. Road)",
+      "Tiruvanmiyur RTO junction",
+      "OMR start signal (Madhya Kailash end)",
+    ],
+    parking: "MRTS station paid parking is reliable; beach-side on-street parking near ECR junction is enforced on weekends.",
+    popularRoutes: [
+      { to: "MAA Airport", slug: "airport-transfers", demand: "very-high" },
+      { to: "Pondicherry", slug: "chennai-to-pondicherry-taxi", demand: "very-high" },
+      { to: "Mahabalipuram", slug: "chennai-to-mahabalipuram-taxi", demand: "very-high" },
+      { to: "Tirupati", slug: "chennai-to-tirupati-taxi", demand: "high" },
+      { to: "Bangalore", slug: "chennai-to-bangalore-taxi", demand: "medium" },
+    ],
+    businessTravelNote:
+      "OMR-start residents generate heavy Pondicherry and Mahabalipuram weekend bookings via ECR; IT-corridor weekday ETS demand peaks at 7:00 AM Sedan pickups from L.B. Road.",
+    lastReviewed: today,
+  },
+
+  perungudi: {
+    slug: "perungudi",
+    name: "Perungudi",
+    pincode: "600096",
+    intro:
+      "Perungudi is an OMR-mid-belt neighbourhood in south Chennai, anchored by RMZ Millenia, the Perungudi toll plaza and a dense cluster of MNC tech offices including Cognizant and Wipro campuses. It sits between Thoraipakkam and Taramani along Rajiv Gandhi Salai.",
+    residentialProfile:
+      "High-rise gated communities along Perungudi Main Road and Velachery-Tambaram Road feeder; serviced apartments cater to IT contract and expat workforce.",
+    commercialProfile:
+      "RMZ Millenia anchor campus, OMR restaurant strip, banks and convenience retail on the service road, and a logistics-and-warehousing cluster on the Velachery-Tambaram Road side.",
+    itParks: ["RMZ Millenia (Perungudi)", "TIDEL Park, Taramani (~3 km)", "Ascendas IT Park, Taramani (~4 km)", "Elcot SEZ, Sholinganallur (~7 km)"],
+    hospitals: ["Cloud Nine Hospital, Perungudi", "Apollo Hospitals, Karapakkam (~4 km)", "Fortis Malar, Adyar (~7 km)"],
+    schools: ["PSBB Millennium OMR (~3 km)", "Sishya OMR (~3 km)", "Babaji Vidhyashram, Sholinganallur (~8 km)"],
+    malls: ["Grand Square Velachery (~5 km)", "Phoenix MarketCity (~7 km, Velachery)", "Marina Mall, Egattur (~12 km)"],
+    busStand: "Perungudi MTC stop (OMR service road)",
+    airportDistanceKm: 17,
+    airportDriveMin: 45,
+    peakHours: "OMR northbound jams 9-11 AM and 6:30-10:00 PM at Perungudi toll and Thoraipakkam signal. Allow 90 minutes for airport drops during evening peak.",
+    recommendedPickupPoints: [
+      "RMZ Millenia campus reception (OMR service road)",
+      "Perungudi Toll Plaza service-road wait bay",
+      "Perungudi MTC bus stop",
+      "Velachery-Tambaram Road / OMR junction",
+    ],
+    parking: "Tech-park visitor parking is restricted to registered visitors; use the toll-plaza service-road wait bay or Grand Square Velachery (~5 km) for longer waits.",
+    popularRoutes: [
+      { to: "MAA Airport", slug: "airport-transfers", demand: "very-high" },
+      { to: "Pondicherry", slug: "chennai-to-pondicherry-taxi", demand: "very-high" },
+      { to: "Mahabalipuram", slug: "chennai-to-mahabalipuram-taxi", demand: "very-high" },
+      { to: "Bangalore", slug: "chennai-to-bangalore-taxi", demand: "high" },
+      { to: "Tirupati", slug: "chennai-to-tirupati-taxi", demand: "high" },
+    ],
+    businessTravelNote:
+      "RMZ Millenia and Cognizant campus pickup demand drives weekday ETS Sedan/SUV bookings at 6:45-7:30 AM; corporate monthly packages with GST invoicing available for project-bench teams.",
+    lastReviewed: today,
+  },
+
+  pallikaranai: {
+    slug: "pallikaranai",
+    name: "Pallikaranai",
+    pincode: "600100",
+    intro:
+      "Pallikaranai is a fast-growing residential neighbourhood in south Chennai between Velachery and the OMR IT corridor. It is anchored by the Pallikaranai Marsh (a notified Reserve Forest) and a long retail-and-hospital strip on Velachery-Tambaram Main Road and Medavakkam Main Road.",
+    residentialProfile:
+      "High-rise gated communities along Velachery-Tambaram Road and Kamakoti Nagar; mid-rise apartments around the marsh fringe; growing IT-professional and young-family share.",
+    commercialProfile:
+      "Velachery-Tambaram Road retail and hospital corridor, Medavakkam-Sholinganallur Road convenience strip, and a dense restaurant cluster around the 200 Feet Radial Road junction.",
+    itParks: ["Elcot SEZ, Sholinganallur (~6 km)", "RMZ Millenia, Perungudi (~5 km)", "TIDEL Park, Taramani (~7 km)"],
+    hospitals: ["Dr Kamakshi Memorial Hospital, Pallikaranai", "Global Hospitals, Perumbakkam (~4 km)", "Be Well Hospital, Velachery (~3 km)"],
+    schools: ["Sushil Hari International, Pallikaranai", "Velammal Vidyalaya, Mambakkam (~5 km)", "PSBB Millennium OMR (~6 km)"],
+    malls: ["Phoenix MarketCity (~5 km, Velachery)", "Grand Square Velachery (~5 km)", "Marina Mall, Egattur (~11 km)"],
+    busStand: "Pallikaranai MTC stop (Velachery-Tambaram Road)",
+    airportDistanceKm: 14,
+    airportDriveMin: 35,
+    peakHours: "Velachery-Tambaram Road jams 8:30-10:30 AM (OMR-bound via 200 Feet Road) and 6:30-9:30 PM; Medavakkam Main Road school dispersal 3-4 PM weekdays.",
+    recommendedPickupPoints: [
+      "Dr Kamakshi Memorial Hospital main porch",
+      "200 Feet Radial Road / Velachery-Tambaram Road junction",
+      "Pallikaranai bus stop (near marsh boundary)",
+      "Sushil Hari International school gate",
+    ],
+    parking: "Hospital porch (paid valet) and Phoenix MarketCity (~5 km, free 4 hrs) are the most reliable wait points; on-street parking on Velachery-Tambaram Road is informal and restricted during peak.",
+    popularRoutes: [
+      { to: "MAA Airport", slug: "airport-transfers", demand: "very-high" },
+      { to: "Pondicherry", slug: "chennai-to-pondicherry-taxi", demand: "high" },
+      { to: "Mahabalipuram", slug: "chennai-to-mahabalipuram-taxi", demand: "high" },
+      { to: "Tirupati", slug: "chennai-to-tirupati-taxi", demand: "high" },
+      { to: "Bangalore", slug: "chennai-to-bangalore-taxi", demand: "medium" },
+    ],
+    businessTravelNote:
+      "Velachery-OMR link residents generate strong weekday ETS demand for OMR campuses; airport drops via the 200 Feet Road and Pallikaranai bypass reliably take 35 minutes off-peak.",
+    lastReviewed: today,
+  },
 };
 
 /** Look up locality knowledge by slug; case/space tolerant. */
