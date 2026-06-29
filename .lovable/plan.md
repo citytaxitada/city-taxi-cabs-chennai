@@ -1,83 +1,107 @@
-## Batch B1 — +10 Chennai Localities (Curated Knowledge Expansion)
+## Batch B2 — +10 Chennai Localities (Curated Knowledge Expansion)
 
-Strictly additive. Data-only changes to `src/data/localityKnowledge.ts`. Reuses existing `LocalityKnowledgeBlock`, entity graph, intent map, sitemap generator, and Phase 1 audit suite. No new components, no routing changes, no schema/edge/booking/admin/auth/pricing edits.
+Strictly additive, data-only. Same pattern as Batch B1.
 
 ### Scope
 
-Currently shipped in `localityKnowledge.ts`: `adyar`, `velachery`, `tambaram` (3 entries).
+Append 10 new entries to `src/data/localityKnowledge.ts`. All slugs already have live `/chennai/{slug}` pages via `LocalityPage.tsx` and the `chennaiLocalities` registry, so the `LocalityKnowledgeBlock` hydrates without any routing or component changes.
 
-Batch B1 adds the next 10 highest-priority Chennai localities by GSC impressions + booking demand, all of which already have live `/locality/{slug}` pages via `LocalityPage.tsx` and the `chennaiLocalities.ts` registry:
 
-1. `t-nagar` — retail/commercial core, Pondy Bazaar
-2. `anna-nagar` — premium residential west Chennai
-3. `nungambakkam` — consulates, hotels, business district
-4. `omr` (Old Mahabalipuram Road / Thoraipakkam pickup zone) — IT corridor flagship
-5. `porur` — west Chennai IT (DLF/RMZ Centennial), GST/Mount-Poonamallee junction
-6. `guindy` — industrial estate, Race Course, Olympia Tech Park
-7. `mylapore` — heritage, Kapaleeshwarar, Marina
-8. `besant-nagar` — Elliot's Beach, premium residential
-9. `sholinganallur` — OMR SEZ midpoint, Accenture/TCS campus belt
-10. `chromepet` — GST corridor, MIT campus, southern airport feeder
+| #   | Slug            | Why prioritized                                                            |
+| --- | --------------- | -------------------------------------------------------------------------- |
+| 1   | `egmore`        | Major rail hub (Chennai Egmore), museums, hotels — heavy outstation demand |
+| 2   | `kilpauk`       | Premium central residential, hospitals (KMC), Poonamallee High Road        |
+| 3   | `kodambakkam`   | Kollywood studios, central residential, GST/Arcot Road junction            |
+| 4   | `vadapalani`    | Forum Vijaya Mall, Andhra Bank Colony, metro, multi-specialty hospitals    |
+| 5   | `ashok-nagar`   | South-west residential, KK Nagar adjacent, 100 Feet Road corridor          |
+| 6   | `kk-nagar`      | Premium residential, schools, AIIMS-adjacent corridor                      |
+| 7   | `mogappair`     | West Chennai residential, IT-corridor feeder, Ambattur OT proximity        |
+| 8   | `thiruvanmiyur` | OMR start, beach-side, RTO, Tidel Park feeder                              |
+| 9   | `perungudi`     | OMR mid-belt, IT campuses, residential boom area                           |
+| 10  | `pallikaranai`  | Velachery–OMR link, Camp Road, growing residential demand                  |
 
-Each slug verified against `src/data/chennaiLocalities.ts` so the curated block hydrates on the live page without route changes.
 
-### Per-entry content (binding, per Phase 1 plan Section G)
+Pre-existing curated entries: `adyar`, `velachery`, `tambaram`, plus all 10 B1 entries (total 13 before B2 → 23 after B2). Existing entries remain untouched.
+
+### Per-entry content (per Phase 1 Section G)
 
 For every entry:
 
-- Unique 2-3 sentence `intro` (no boilerplate, no AI-generated prose)
+- Unique 2-3 sentence `intro`
 - Distinct `residentialProfile` + `commercialProfile`
-- `itParks`, `hospitals` (3-4), `schools` (3-4), `malls` (1-3) — real, verified names
-- `metroStation` / `railwayStation` / `busStand` where they exist (omit cleanly otherwise)
-- `airportDistanceKm` + `airportDriveMin` (verified against Google Maps typical drive time, off-peak)
-- `peakHours` specific to the locality's congestion pattern
-- 3-5 `recommendedPickupPoints` with landmarks
+- 3-4 verified `itParks` / `hospitals` / `schools` / `malls` (omit cleanly if not applicable, e.g. no IT parks in Egmore)
+- `metroStation` / `railwayStation` / `busStand` where they actually exist
+- Verified `airportDistanceKm` + `airportDriveMin` (off-peak, Google-Maps-typical)
+- Locality-specific `peakHours`
+- 3-5 `recommendedPickupPoints` with real landmarks
 - `parking` note
-- 4-6 `popularRoutes` with existing route slugs (validated against `allRoutes.ts` / shipped route pages: `airport-transfers`, `chennai-to-pondicherry-taxi`, `chennai-to-tirupati-taxi`, `chennai-to-mahabalipuram-taxi`, `chennai-to-bangalore-taxi`, `chennai-to-trichy-taxi`, `chennai-to-madurai-taxi`, etc.)
-- `businessTravelNote` tailored to the locality's traveller profile
+- 4-6 `popularRoutes` using existing route slugs (validated against shipped route pages: `airport-transfers`, `chennai-to-pondicherry-taxi`, `chennai-to-tirupati-taxi`, `chennai-to-mahabalipuram-taxi`, `chennai-to-bangalore-taxi`, `chennai-to-trichy-taxi`, `chennai-to-madurai-taxi`, etc.)
+- `businessTravelNote` tailored to traveller profile
 - `lastReviewed` = ship date
 
 ### Execution steps
 
-1. **Pre-flight reads** (no edits): `src/data/chennaiLocalities.ts`, `src/data/allRoutes.ts`, `src/pages/LocalityPage.tsx`, current `src/data/localityKnowledge.ts` — confirm slugs, hydration path, and route slug validity.
-2. **Append** 10 new entries to the `localityKnowledge` map. Keep alphabetical-by-shipping-order. No edits to existing 3 entries.
-3. **Build:** `bun run build` (runs prebuild sitemap validator, prerender plugin, postbuild validate-prerender). Sitemap generator auto-picks new `lastReviewed`.
-4. **Audit:** `bun run audit:all` — all 15 audits must remain green at Phase 1 thresholds.
-5. **Triage:** If any audit regresses, fix only within the new entries (trim snippet length, correct route slug, adjust intent wording). No structural changes. Re-run until green.
-6. **Sitemap:** Confirm `public/sitemap-*.xml` includes the 10 locality URLs with refreshed `lastmod`. Run `scripts/refresh-sitemap-index.mjs` if needed.
-7. **GSC indexing list:** Produce a markdown list of the 10 `https://cabschennai.in/locality/{slug}` URLs for the user to submit manually in Search Console. Excludes any entry whose audit failed.
-8. **Regression check:** `tsgo` clean; existing vitest suites untouched (no test changes); spot-check `/locality/adyar` (existing) + `/locality/t-nagar` (new) render unchanged structurally.
+1. Pre-flight reads (no edits): `src/data/localityKnowledge.ts`, `src/data/chennaiLocalities.ts`, `src/data/allRoutes.ts`, `src/pages/LocalityPage.tsx`, `src/components/locality/LocalityKnowledgeBlock.tsx` — confirm hydration path and route-slug validity.
+2. Append the 10 new entries to the `localityKnowledge` map. No edits to the existing 13.
+3. `bun run build` (runs prebuild sitemap validator, prerender plugin, postbuild validate-prerender, refresh-sitemap-index).
+4. `bun run audit:all` — all 15 audits must remain green at Phase 1 thresholds.
+5. Triage: any audit regression is fixed only within the new entries (trim snippet length, correct route slug, tighten intent wording). No structural changes. Re-run until green.
+6. Confirm `public/sitemap-*.xml` reflects the 10 locality URLs with refreshed `lastmod`. Run `scripts/refresh-sitemap-index.mjs` only if `prebuild` didn't already.
+7. Produce `audits/phase2-b2-report.md` with: build status, audit summary, quality-gate results, sitemap confirmation, manual GSC URL list (only successfully validated entries), regression confirmation.
+8. Spot-check: `/chennai/adyar` (existing, must be unchanged) and `/chennai/egmore` (new, must render the curated block).
 
-### Quality gates (must hold before declaring B1 green)
+### Quality gates (must hold)
 
 - `audit-content-uniqueness` avg ≥75%
 - `audit-route-quality` ≥80
-- `audit-snippet-length` all rows in-range
+- `audit-snippet-length` 0 out-of-range
 - `audit-schema-validation` 0 errors, 0 duplicate `@id`
 - `audit-entity` 0 missing required entities on the 10 new pages
 - `audit-intent-matrix` no drift on new pages
 - `audit-https` clean
 - All other Phase 1 audits remain at their gate-pass state
 
-### Out of scope (deferred to later batches per `.lovable/plan.md`)
+### Editorial validation (mandatory)
 
-- B2/B3+ localities, district entries, destination entries, taluk pages
+Every fact (hospital, school, mall, metro, station, distance, drive time) verified against authoritative current sources before commit. If a fact cannot be confidently verified, omit it. No filler, no boilerplate, no AI-generated prose.
+
+### Out of scope
+
+- B3+ localities, district entries, destination entries
 - Any new component, route, schema type, or audit script
-- Image generation, edge functions, booking flow, pricing, admin, auth, payments, Supabase migrations
-- Editing the existing 3 shipped entries (`adyar`, `velachery`, `tambaram`)
+- Edits to existing 13 entries
+- Edge functions, booking, pricing, admin, auth, payments, Supabase migrations, image generation
 
 ### Rollback
 
-Any audit failure that can't be corrected in-place → delete the offending entry from `localityKnowledge.ts`. `LocalityKnowledgeBlock` silently no-ops without data, so the live page reverts to the existing template with zero side effects.
+Any audit failure that can't be corrected in-place → delete the offending entry from `localityKnowledge.ts`. `LocalityKnowledgeBlock` no-ops without data, so the live page reverts to the existing template with zero side effects.
 
-### Deliverables at end of B1
+### Deliverables
 
 - 10 new entries in `src/data/localityKnowledge.ts`
-- Green `bun run audit:all`
-- Regenerated sitemap reflecting new `lastmod`
-- `audits/phase2-b1-report.md` (short pass summary + GSC indexing URL list)
-- Confirmation that Batch B2 is authorized to begin  
+- Green `bun run build` and `bun run audit:all` (15/15 PASS)
+- Refreshed sitemap reflecting new `lastmod`
+- `audits/phase2-b2-report.md` with the GSC indexing URL list
+- Confirmation that Batch B3 is authorized (only if B2 stays green with zero regression)  
   
-Editorial Validation (Mandatory)  
-
-  Before each locality entry is committed, verify all factual information against authoritative and current sources (such as official government websites, Chennai Metro Rail, Airports Authority of India, hospitals, educational institutions, and official business or tourism sources where applicable). If a fact cannot be confidently verified, omit it rather than guessing. Every locality entry should provide genuinely useful, destination-specific information that improves user experience and aligns with Google's Search Essentials and Helpful Content guidance.
+For each locality, verify that the content matches the **actual page URL and geographic scope**. For example:
+  - `/chennai/egmore` → Egmore-specific content only.
+  - `/chennai/perungudi` → Perungudi-specific content only.
+  - `/chennai/thiruvanmiyur` → Thiruvanmiyur-specific content only.
+  Avoid copying nearby locality information simply because it is geographically close. If a landmark or facility is outside the locality, describe it as "near" rather than presenting it as belonging to that locality.
+  This small editorial rule will help maintain factual accuracy and reduce the risk of similar locality pages drifting toward one another.
+  ---
+  ## My Final Approval
+  # Batch B2 Authorization
+  Batch B2 is approved.
+  Proceed exactly as specified using the same additive, audit-gated implementation process established in Batch B1.
+  Requirements:
+  - Data-only additions to `src/data/localityKnowledge.ts`.
+  - Preserve all existing architecture, routing, schema, components, audits, and business logic.
+  - Every locality entry must be independently researched, factually verified, locality-specific, and editorially reviewed.
+  - Verify that all landmarks, hospitals, schools, metro stations, railway stations, drive times, and business references belong to the correct locality or are clearly identified as nearby when appropriate.
+  - Run `bun run build` and `bun run audit:all`.
+  - Resolve any regressions only within the newly added entries.
+  - Regenerate the sitemap and include only successfully validated URLs in the manual Google Search Console indexing list.
+  - Produce `audits/phase2-b2-report.md` documenting build status, audit results, sitemap confirmation, indexing list, and regression summary.
+  Batch B3 may begin only after Batch B2 completes with all audit thresholds remaining green, zero regression, and successful validation of the new locality content.
