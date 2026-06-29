@@ -535,6 +535,13 @@ const RoutePageTemplate = ({
             </>
           )}
 
+          {/* Phase 1 SEO/AEO v3: sibling-route comparison (only renders for
+              hub-cluster destinations defined in routeComparisons.ts). */}
+          {comparisonSet && <RouteComparisonTable set={comparisonSet} />}
+
+          {/* Phase 1 SEO/AEO v3: EEAT trust signals (sitewide, factual). */}
+          <EEATBlock />
+
           {/* FAQs */}
           <section className="py-12 bg-muted/30">
             <div className="container mx-auto px-4">
