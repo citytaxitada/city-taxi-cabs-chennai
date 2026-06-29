@@ -22,6 +22,8 @@ import { cn } from "@/lib/utils";
 import { getNearbyDistrictLinks, getRoutesForDistrict } from "@/data/internalLinksMap";
 import { isDroppedTnSlug, getDropRedirectTarget } from "@/data/keepTnSlugs";
 import { isIndexableTnDistrict, isForceIndexTnDistrict } from "@/data/tnIndexableDistricts";
+import DistrictKnowledgeBlock from "@/components/district/DistrictKnowledgeBlock";
+import { getDistrictKnowledge } from "@/data/districtKnowledge";
 const Footer = lazy(() => import("@/components/Footer"));
 
 interface TNLocation {
