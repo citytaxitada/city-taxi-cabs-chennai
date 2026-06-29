@@ -12,6 +12,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { supabase } from "@/integrations/supabase/client";
+import QueryIntentBlock from "@/components/seo/QueryIntentBlock";
+import { airportIntent } from "@/data/clusterQueryIntent";
 const Footer = lazy(() => import("@/components/Footer"));
 
 interface District {
@@ -528,6 +530,8 @@ const AirportTransfers = () => {
             </div>
           </div>
         </section>
+
+        <QueryIntentBlock cluster={airportIntent} anchorId="airport-distance-fare" />
       </main>
 
       <Suspense fallback={<div className="h-64 bg-card"></div>}><Footer /></Suspense>

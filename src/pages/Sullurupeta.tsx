@@ -33,6 +33,8 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
+import QueryIntentBlock from "@/components/seo/QueryIntentBlock";
+import { sullurupetaIntent } from "@/data/clusterQueryIntent";
 const Footer = lazy(() => import("@/components/Footer"));
 
 const PAGE_URL = "https://cabschennai.in/sullurupeta";
@@ -636,6 +638,8 @@ const Sullurupeta = () => {
               </CardContent>
             </Card>
           </section>
+
+          <QueryIntentBlock cluster={sullurupetaIntent} anchorId="sullurupeta-distance-fare" />
         </main>
 
         <Suspense fallback={null}>

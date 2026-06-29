@@ -30,6 +30,8 @@ import {
   Banknote,
   Baby,
 } from "lucide-react";
+import QueryIntentBlock from "@/components/seo/QueryIntentBlock";
+import { sriCityIntent } from "@/data/clusterQueryIntent";
 const Footer = lazy(() => import("@/components/Footer"));
 
 const today = new Date().toISOString().split("T")[0];
@@ -699,6 +701,8 @@ const SriCity = () => {
               </div>
             </div>
           </section>
+
+          <QueryIntentBlock cluster={sriCityIntent} anchorId="sri-city-distance-fare" />
         </main>
 
         <Suspense fallback={<div className="h-64 bg-card" />}><Footer /></Suspense>
