@@ -30,6 +30,9 @@ import MobileStickyCTA from "@/components/routes/MobileStickyCTA";
 import QuickEnquiryForm from "@/components/routes/QuickEnquiryForm";
 import TLDR from "@/components/TLDR";
 import TimestampBadge from "@/components/TimestampBadge";
+import DestinationKnowledgeBlock from "@/components/destination/DestinationKnowledgeBlock";
+import DestinationFAQBlock from "@/components/destination/DestinationFAQBlock";
+import { getDestinationKnowledge } from "@/data/destinationKnowledge";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
