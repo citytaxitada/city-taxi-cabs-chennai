@@ -15,7 +15,8 @@
     "test:watch": "vitest",
     "audit:routes": "tsx scripts/audit-route-content.mjs",
     "audit:sitemap": "node scripts/validate-sitemap.mjs",
-    "audit:seo": "node scripts/audit-seo-uniqueness.mjs"
+    "audit:seo": "node scripts/audit-seo-uniqueness.mjs",
+    "audit:aeo": "node scripts/audit-aeo-readiness.mjs"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "^1.2.11",
