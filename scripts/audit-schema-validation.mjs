@@ -17,6 +17,10 @@ import { join } from "node:path";
 const DIST = "dist";
 const OUT = "audits/schema-validation.csv";
 
+// Required fields per @type. Only enforced on TOP-LEVEL graph nodes that
+// declare an @id — inline value-object references (e.g. provider:{@type:
+// LocalBusiness,name}) and aggregate-only Offer nodes are skipped to avoid
+// noise from intentional, valid patterns.
 const REQUIRED_FIELDS = {
   Organization: ["name", "url"],
   LocalBusiness: ["name", "url", "address"],
@@ -33,6 +37,19 @@ const REQUIRED_FIELDS = {
   Brand: ["name"],
   Offer: ["price", "priceCurrency"],
 };
+
+// Globally-declared @ids that legitimately appear inside multiple JSON-LD
+// blocks across the page (static head graph + per-page injection). Duplicates
+// of these are NOT a validation error — they're cross-references.
+const GLOBAL_GRAPH_IDS = new Set([
+  "https://cabschennai.in/#localbusiness",
+  "https://cabschennai.in/#organization",
+  "https://cabschennai.in/#brand",
+  "https://cabschennai.in/#servicearea",
+  "https://cabschennai.in/#reserveaction",
+  "https://cabschennai.in/#website",
+  "https://cabschennai.in/#webpage",
+]);
 
 function walk(dir, out = []) {
   if (!existsSync(dir)) return out;
@@ -88,16 +105,26 @@ function auditFile(path) {
     }
   }
   for (const [id, count] of ids) {
-    if (count > 1) issues.push({ kind: "duplicate-id", detail: id });
+    if (count > 1 && !GLOBAL_GRAPH_IDS.has(id)) issues.push({ kind: "duplicate-id", detail: id });
   }
   for (const r of refs) {
-    if (!ids.has(r)) issues.push({ kind: "broken-ref", detail: r });
+    // Cross-block @id refs to the global graph (defined in index.html
+    // static head) are valid even though we don't see the declaration
+    // inside per-page injected blocks.
+    if (!ids.has(r) && !GLOBAL_GRAPH_IDS.has(r)) issues.push({ kind: "broken-ref", detail: r });
   }
   for (const t of types) {
     const req = REQUIRED_FIELDS[t.type];
     if (!req) continue;
+    // Only enforce required fields on top-level nodes with an @id.
+    // Inline value-object refs (provider:{@type:LocalBusiness,name}) are
+    // intentional shortcuts and should not trigger missing-field noise.
+    if (!t.id) continue;
+    // Skip Offer nodes that use AggregateOffer-style lowPrice/highPrice
+    // instead of single price+priceCurrency.
+    if (t.type === "Offer" && ("lowPrice" in t.node || "priceSpecification" in t.node)) continue;
     for (const f of req) {
-      if (!(f in t.node)) issues.push({ kind: "missing-field", detail: `${t.type}.${f} (@id=${t.id || "anon"})` });
+      if (!(f in t.node)) issues.push({ kind: "missing-field", detail: `${t.type}.${f} (@id=${t.id})` });
     }
   }
   return issues;

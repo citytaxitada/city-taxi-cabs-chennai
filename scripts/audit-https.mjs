@@ -54,7 +54,11 @@ async function fetchDynamicSitemap(name) {
 
 async function collectAllUrls() {
   // Prefer live sitemaps (includes dynamic TN locations); fall back to local files.
+  // Canonical sitemaps post-June-2026 consolidation: sitemap-priority.xml +
+  // sitemap-long-tail.xml. Legacy names kept as fallback for older deploys.
   const liveNames = [
+    'sitemap-priority.xml',
+    'sitemap-long-tail.xml',
     'sitemap-pages.xml',
     'sitemap-routes.xml',
     'sitemap-locations.xml',
@@ -64,9 +68,8 @@ async function collectAllUrls() {
 
   if (urls.length === 0) {
     urls = [
-      ...extractLocs(path.join(ROOT, 'public/sitemap-pages.xml')),
-      ...extractLocs(path.join(ROOT, 'public/sitemap-routes.xml')),
-      ...extractLocs(path.join(ROOT, 'public/sitemap-locations.xml')),
+      ...extractLocs(path.join(ROOT, 'public/sitemap-priority.xml')),
+      ...extractLocs(path.join(ROOT, 'public/sitemap-long-tail.xml')),
     ];
   }
 

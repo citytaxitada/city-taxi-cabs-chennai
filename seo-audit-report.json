@@ -1,0 +1,14 @@
+{
+  "base": "https://cabschennai.in",
+  "runAt": "2026-06-29T17:04:17.528Z",
+  "counts": {
+    "total": 0,
+    "passed": 0,
+    "failed": 0,
+    "duplicateCanonicalGroups": 0,
+    "duplicateTitleGroups": 0
+  },
+  "duplicateCanonicals": [],
+  "duplicateTitles": [],
+  "rows": []
+}

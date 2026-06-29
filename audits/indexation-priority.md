@@ -1,29 +1,47 @@
 # Indexation Priority Audit (Patch 6)
 
-Generated: 2026-06-20T17:41:00.870Z
-Total URLs across sitemaps: **142**
+Generated: 2026-06-29T17:04:24.513Z
+Total URLs across sitemaps: **169**
 
 | Tier | Count | Description |
 |------|-------|-------------|
-| A (Must index)   | 28 | Must index — commercial money page or high-CTR landing |
-| B (Nice to have) | 108 | Nice to have — long-tail topical or supporting content |
-| C (Low priority) | 6 | Low priority — legal, alias, or thin URL (consider removal) |
+| A (Must index)   | 43 | Must index — commercial money page or high-CTR landing |
+| B (Nice to have) | 117 | Nice to have — long-tail topical or supporting content |
+| C (Low priority) | 9 | Low priority — legal, alias, or thin URL (consider removal) |
 
 ## Action items
 
-### 🔼 Promote 3 A-tier URLs to sitemap-priority.xml
+### 🔼 Promote 18 A-tier URLs to sitemap-priority.xml
 
+- `/chennai-airport-drop-taxi` (currently in `sitemap-long-tail.xml`)
+- `/chennai-airport-to-sri-city` (currently in `sitemap-long-tail.xml`)
+- `/drop-taxi-chennai` (currently in `sitemap-long-tail.xml`)
+- `/fare-from-chennai-to-bangalore` (currently in `sitemap-long-tail.xml`)
+- `/fare-from-chennai-to-coimbatore` (currently in `sitemap-long-tail.xml`)
+- `/fare-from-chennai-to-madurai` (currently in `sitemap-long-tail.xml`)
+- `/fare-from-chennai-to-pondicherry` (currently in `sitemap-long-tail.xml`)
+- `/fare-from-chennai-to-tirupati` (currently in `sitemap-long-tail.xml`)
+- `/fare-from-chennai-to-trichy` (currently in `sitemap-long-tail.xml`)
+- `/fare-from-chennai-to-vellore` (currently in `sitemap-long-tail.xml`)
 - `/sri-city` (currently in `sitemap-long-tail.xml`)
+- `/sri-city-airport-transfer` (currently in `sitemap-long-tail.xml`)
+- `/sri-city-employee-transport` (currently in `sitemap-long-tail.xml`)
+- `/sri-city-executive-cab` (currently in `sitemap-long-tail.xml`)
+- `/sri-city-factory-visit-taxi` (currently in `sitemap-long-tail.xml`)
+- `/sri-city-vendor-transport` (currently in `sitemap-long-tail.xml`)
 - `/sullurupeta` (currently in `sitemap-long-tail.xml`)
 - `/tamil-nadu` (currently in `sitemap-long-tail.xml`)
 
-### 🔽 Move 6 C-tier URLs to sitemap-pages.xml or remove
+### 🔽 Move 9 C-tier URLs to sitemap-pages.xml or remove
 
+- `/book-reliable-cabs-in-chennai` (currently in `sitemap-priority.xml`)
 - `/cancellation-policy` (currently in `sitemap-priority.xml`)
 - `/data-deletion` (currently in `sitemap-long-tail.xml`)
 - `/delivery-policy` (currently in `sitemap-long-tail.xml`)
 - `/privacy-policy` (currently in `sitemap-long-tail.xml`)
 - `/refund-policy` (currently in `sitemap-long-tail.xml`)
+- `/reliable-cab-booking-service-in-chennai` (currently in `sitemap-priority.xml`)
+- `/shop` (currently in `sitemap-priority.xml`)
 - `/terms-conditions` (currently in `sitemap-priority.xml`)
 
 ## Full breakdown
