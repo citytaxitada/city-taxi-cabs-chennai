@@ -119,15 +119,16 @@ export const pageSEO = {
     h1: "Chennai Cab Tariff 2026"
   },
   airportTransfers: {
-    title: "Chennai Airport Taxi ₹800 | 24/7 MAA Pickup & Drop · 4.8★",
-    description: "MAA airport cab from ₹800 • Flight tracking & meet-greet • Terminal 1/2/4 • Verified drivers • WhatsApp booking 84282 97982 • Instant confirmation 24/7.",
+    title: "Chennai Airport Taxi ₹800 | Velachery, Porur, OMR · 24/7",
+    description: "Chennai Airport (MAA) taxi: Velachery ₹650, Porur ₹750, OMR ₹950, Chromepet ₹550, Pallikaranai ₹700. Sedan ₹800 min · SUV ₹1,500 · flight tracking 24/7.",
     keywords: [
-      "Chennai airport taxi", "MAA airport cab", "airport transfer Chennai", "drop cab airport Chennai",
-      "Chennai airport pickup", "airport drop taxi", "pre-book taxi India", "private car hire Chennai",
-      "NRI airport transfer", "international flight cab Chennai", "airport cab near me",
-      "early morning airport cab", "late night airport taxi"
+      "Chennai airport taxi", "Velachery to airport distance", "Porur to chennai airport distance",
+      "Chromepet to airport distance", "Pallikaranai to airport distance",
+      "Chennai airport taxi fare", "MAA airport cab", "airport transfer Chennai",
+      "Thiruvanmiyur to chennai airport distance", "Sholinganallur to chennai airport",
+      "NRI airport transfer", "international flight cab Chennai", "early morning airport cab"
     ],
-    h1: "Chennai Airport Taxi Service"
+    h1: "Chennai Airport Taxi Service — Fare & Distance from Every Locality"
   },
   routes: {
     title: "30+ Outstation Cab Routes from Chennai ₹15/km | Fixed Fare",
@@ -183,10 +184,10 @@ export const pageSEO = {
     h1: "Outstation Taxi from Chennai"
   },
   sriCity: {
-    title: "Chennai to Sri City Taxi ₹14/km | 24/7 Cab · Krea, Tada",
-    description: "Sri City cab from Chennai ₹3,000 (90km, 2hrs). Daily corporate transfers, Krea University, Tada drop. Sedan/SUV. WhatsApp 84282 97982 · 24/7.",
-    keywords: ["Chennai to Sri City cab", "Krea University taxi", "Sri City drop taxi", "Sri City corporate cab", "Tada taxi", "Chennai to Sri City distance"],
-    h1: "Chennai to Sri City Cab Service"
+    title: "Chennai to Sri City Taxi ₹3,000 | 90 km · Tada Krea 24/7",
+    description: "Chennai to Sri City distance 90 km / 2 hrs. Sedan ₹3,000, SUV ₹4,500. Tada railway, Krea University, MAA airport pickup. WhatsApp 84282 97982 · 24/7.",
+    keywords: ["Chennai to Sri City distance", "Sri City to Chennai", "Sri City cab service", "Sri City to Chennai distance", "Krea University nearest airport", "Chennai airport to Sri City Tada distance", "Tada railway station to Sri City", "Sri City taxi", "Chennai airport to Sri City taxi fare", "Sri City corporate cab"],
+    h1: "Chennai to Sri City Taxi — Distance, Fare & Cab Service"
   },
   locations: {
     title: "Chennai Cab Pickup Locations | 30+ Areas · Doorstep 24/7",
