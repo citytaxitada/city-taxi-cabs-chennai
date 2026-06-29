@@ -32,7 +32,10 @@ import TLDR from "@/components/TLDR";
 import TimestampBadge from "@/components/TimestampBadge";
 import DestinationKnowledgeBlock from "@/components/destination/DestinationKnowledgeBlock";
 import DestinationFAQBlock from "@/components/destination/DestinationFAQBlock";
+import RouteComparisonTable from "@/components/routes/RouteComparisonTable";
+import EEATBlock from "@/components/seo/EEATBlock";
 import { getDestinationKnowledge } from "@/data/destinationKnowledge";
+import { getComparisonForDestination } from "@/data/routeComparisons";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
