@@ -1041,6 +1041,11 @@ const TNLocationPage = () => {
           </section>
         </main>
 
+        {(() => {
+          const dk = getDistrictKnowledge(district);
+          return dk && !taluk && !city ? <DistrictKnowledgeBlock data={dk} /> : null;
+        })()}
+
         <Suspense fallback={<div className="h-64 bg-card"></div>}><Footer /></Suspense>
       </div>
     </>
