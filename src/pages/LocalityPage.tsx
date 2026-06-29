@@ -492,6 +492,11 @@ const LocalityPage = () => {
           </section>
         </main>
 
+        {(() => {
+          const knowledge = getLocalityKnowledge(locality.slug);
+          return knowledge ? <LocalityKnowledgeBlock data={knowledge} /> : null;
+        })()}
+
         <Suspense fallback={<div className="h-64 bg-card"></div>}><Footer /></Suspense>
       </div>
     </>
