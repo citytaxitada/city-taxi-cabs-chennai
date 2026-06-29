@@ -24,19 +24,90 @@ export const ENTITY_IDS = {
   organization: `${SITE_ORIGIN}/#organization`,
   localBusiness: `${SITE_ORIGIN}/#localbusiness`,
   website: `${SITE_ORIGIN}/#website`,
+  brand: `${SITE_ORIGIN}/#brand`,
   serviceArea: `${SITE_ORIGIN}/#servicearea`,
+  onlineBusiness: `${SITE_ORIGIN}/#onlinebusiness`,
+  reserveAction: `${SITE_ORIGIN}/#reserveaction`,
 } as const;
 
 /** Reference an existing node by its @id (does NOT redeclare the node). */
 export const orgRef = () => ({ "@id": ENTITY_IDS.organization });
 export const localBusinessRef = () => ({ "@id": ENTITY_IDS.localBusiness });
 export const websiteRef = () => ({ "@id": ENTITY_IDS.website });
+export const brandRef = () => ({ "@id": ENTITY_IDS.brand });
+export const serviceAreaRef = () => ({ "@id": ENTITY_IDS.serviceArea });
 
 /** Per-page @id factories — stable URIs keyed by route path. */
 export const webPageId = (path: string) => `${SITE_ORIGIN}${normalizePath(path)}#webpage`;
 export const breadcrumbId = (path: string) => `${SITE_ORIGIN}${normalizePath(path)}#breadcrumb`;
 export const serviceId = (path: string) => `${SITE_ORIGIN}${normalizePath(path)}#service`;
 export const faqId = (path: string) => `${SITE_ORIGIN}${normalizePath(path)}#faq`;
+export const placeId = (path: string) => `${SITE_ORIGIN}${normalizePath(path)}#place`;
+export const offerId = (path: string) => `${SITE_ORIGIN}${normalizePath(path)}#offer`;
+export const imageId = (path: string) => `${SITE_ORIGIN}${normalizePath(path)}#hero-image`;
+
+/** Builder: ImageObject node with stable @id. */
+export function imageObjectNode(opts: {
+  path: string;
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  caption?: string;
+}) {
+  return {
+    "@type": "ImageObject",
+    "@id": imageId(opts.path),
+    url: opts.src.startsWith("http") ? opts.src : `${SITE_ORIGIN}${opts.src}`,
+    contentUrl: opts.src.startsWith("http") ? opts.src : `${SITE_ORIGIN}${opts.src}`,
+    width: opts.width,
+    height: opts.height,
+    caption: opts.caption,
+    description: opts.alt,
+  };
+}
+
+/** Builder: Place + GeoCoordinates node. */
+export function placeNode(opts: {
+  path: string;
+  name: string;
+  latitude?: number;
+  longitude?: number;
+  containedInRef?: object;
+}) {
+  const node: Record<string, unknown> = {
+    "@type": "Place",
+    "@id": placeId(opts.path),
+    name: opts.name,
+  };
+  if (opts.latitude != null && opts.longitude != null) {
+    node.geo = {
+      "@type": "GeoCoordinates",
+      latitude: opts.latitude,
+      longitude: opts.longitude,
+    };
+  }
+  if (opts.containedInRef) node.containedInPlace = opts.containedInRef;
+  return node;
+}
+
+/** Builder: Offer node priced from a base fare. */
+export function offerNode(opts: {
+  path: string;
+  priceRupees: number;
+  description: string;
+  availability?: string;
+}) {
+  return {
+    "@type": "Offer",
+    "@id": offerId(opts.path),
+    price: opts.priceRupees,
+    priceCurrency: "INR",
+    description: opts.description,
+    availability: opts.availability || "https://schema.org/InStock",
+    seller: localBusinessRef(),
+  };
+}
 
 function normalizePath(p: string): string {
   if (!p) return "/";

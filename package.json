@@ -16,7 +16,14 @@
     "audit:routes": "tsx scripts/audit-route-content.mjs",
     "audit:sitemap": "node scripts/validate-sitemap.mjs",
     "audit:seo": "node scripts/audit-seo-uniqueness.mjs",
-    "audit:aeo": "node scripts/audit-aeo-readiness.mjs"
+    "audit:aeo": "node scripts/audit-aeo-readiness.mjs",
+    "audit:entity": "node scripts/audit-entity.mjs",
+    "audit:intent": "node scripts/audit-intent-matrix.mjs",
+    "audit:schema": "node scripts/audit-schema-validation.mjs",
+    "audit:snippet": "node scripts/audit-snippet-length.mjs",
+    "audit:freshness": "node scripts/audit-freshness.mjs",
+    "audit:perf-history": "node scripts/audit-search-performance-history.mjs",
+    "audit:all": "node scripts/audit-all.mjs"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "^1.2.11",

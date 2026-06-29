@@ -17,6 +17,8 @@ import {
 } from "@/components/ui/accordion";
 import { getLocalityBySlug, zoneLabels, chennaiLocalities } from "@/data/chennaiLocalities";
 import LocalityAirportDistance from "@/components/locality/LocalityAirportDistance";
+import LocalityKnowledgeBlock from "@/components/locality/LocalityKnowledgeBlock";
+import { getLocalityKnowledge } from "@/data/localityKnowledge";
 const Footer = lazy(() => import("@/components/Footer"));
 
 const LocalityPage = () => {
@@ -489,6 +491,11 @@ const LocalityPage = () => {
             </div>
           </section>
         </main>
+
+        {(() => {
+          const knowledge = getLocalityKnowledge(locality.slug);
+          return knowledge ? <LocalityKnowledgeBlock data={knowledge} /> : null;
+        })()}
 
         <Suspense fallback={<div className="h-64 bg-card"></div>}><Footer /></Suspense>
       </div>

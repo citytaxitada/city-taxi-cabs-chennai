@@ -32,7 +32,10 @@ import TLDR from "@/components/TLDR";
 import TimestampBadge from "@/components/TimestampBadge";
 import DestinationKnowledgeBlock from "@/components/destination/DestinationKnowledgeBlock";
 import DestinationFAQBlock from "@/components/destination/DestinationFAQBlock";
+import RouteComparisonTable from "@/components/routes/RouteComparisonTable";
+import EEATBlock from "@/components/seo/EEATBlock";
 import { getDestinationKnowledge } from "@/data/destinationKnowledge";
+import { getComparisonForDestination } from "@/data/routeComparisons";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -76,6 +79,7 @@ const RoutePageTemplate = ({
   // Phase 1 SEO/AEO patch: lookup destination knowledge pack (only renders
   // additional sections when a curated entry exists; otherwise no-op).
   const destinationKnowledge = useMemo(() => getDestinationKnowledge(to), [to]);
+  const comparisonSet = useMemo(() => getComparisonForDestination(slug), [slug]);
   const routePath = `/${slug}`;
   // Per-slug UNIQUE title — standardised CTR formula with progressive
   // fallback to stay <=60 chars. Order: full → drop "24/7" → drop " One Way"
@@ -530,6 +534,13 @@ const RoutePageTemplate = ({
               />
             </>
           )}
+
+          {/* Phase 1 SEO/AEO v3: sibling-route comparison (only renders for
+              hub-cluster destinations defined in routeComparisons.ts). */}
+          {comparisonSet && <RouteComparisonTable set={comparisonSet} />}
+
+          {/* Phase 1 SEO/AEO v3: EEAT trust signals (sitewide, factual). */}
+          <EEATBlock />
 
           {/* FAQs */}
           <section className="py-12 bg-muted/30">

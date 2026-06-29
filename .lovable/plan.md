@@ -1,157 +1,192 @@
-# CabsChennai.in — AI Search & Indexability Enhancement, Phase 1
 
-Phase 1 ships the highest-impact, lowest-regression slice of your 20-section spec. Phase 2 (locality/district/taluk content expansion) is deferred and scoped at the end so we can verify Phase 1 in GSC first.
+## Phase 1 Extended v3 (FINAL — APPROVED) — CabsChennai.in SEO / AEO / GEO Patch
 
-**Guardrail:** every change is purely additive. No rewrites of `DynamicRoutePage`, `RoutePageTemplate`, `LocalityPage`, `TNLocationPage`, `FareClusterPage`. New components render *alongside* existing ones; new schema is appended; no existing markup, prices, fares, or copy changes.
+Builds on shipped Phase 1 base. All additions **additive**. No rewrites of booking, pricing, admin, edge functions, or working route templates. Pages without curated data silently fall through.
+
+**Editorial mandate (binding):** Every knowledge block, FAQ, comparison table, and schema node must be factually accurate, destination-specific, and derived from curated data. No repetitive boilerplate. No AI generation. After implementation, all audit scripts must pass before deployment; any page flagged for high similarity, weak entity coverage, canonical drift, or high GSC index risk must be corrected before requesting indexing in GSC.
 
 ---
 
-## What ships in Phase 1
+### Section A — Audit reports (Phase 2 gate)
 
-### 1. Destination Knowledge Pack (Spec §2, §3, §10, §11)
+`bun run audit:all` runs after `bun run build`. Each writes a CSV under `audits/`.
 
-A new hand-curated data file `src/data/destinationKnowledge.ts` covering **18 priority destinations**:
+| Script | Output |
+|---|---|
+| `audit-content-uniqueness.mjs` | `content-uniqueness.csv` — word count, unique %, boilerplate %, duplicate-paragraph %, heading/FAQ/title/meta similarity, cluster, index-risk, recommendation |
+| `audit-canonical.mjs` | `canonical-report.csv` — declared canonical, self-canonical, redirect chain, status, drift |
+| `audit-link-depth.mjs` | `internal-link-depth.csv` — BFS depth, parents, orphan flag, ≥3-clicks flag |
+| `audit-ai-readiness.mjs` | `ai-search-readiness.csv` — per-engine scores (ChatGPT, Gemini, Perplexity, Google AI Overview, Claude) + Entity, Citation, Helpful-Content, EEAT |
+| `audit-gsc-index-risk.mjs` | `gsc-index-risk.csv` — predicted index probability, exclusion reason, thin/duplicate/helpful-content risk, P0–P3 |
+| `audit-sitemap-coverage.mjs` | `sitemap-coverage.csv` — missing, orphan, duplicates, wrong priority/lastmod |
+| `audit-entity.mjs` | `entity-audit.csv` — Organization/Service/Place/Person/Review/Image/Offer presence + missing |
+| `audit-route-quality.mjs` | `route-quality.csv` — unique paragraphs, FAQ/landmark/hospital/emergency coverage, composite score |
+| `audit-helpful-content.mjs` | `helpful-content.csv` — questions answered, travel/safety/accessibility/booking advice, comparison, facts, local-knowledge |
+| `audit-intent-matrix.mjs` | `intent-matrix.csv` — drift vs declared intent in `intentMap.ts` |
+| **`audit-schema-validation.mjs`** *(new)* | `schema-validation.csv` — invalid schema, missing required fields, duplicate `@id`, broken `@id` references |
+| **`audit-snippet-length.mjs`** *(new)* | `snippet-length.csv` — Summary 60–80 words, Quick Facts <120 words, Checklist <12 bullets, Key Takeaways 3–5 bullets — flags out-of-range |
+| **`audit-freshness.mjs`** *(new)* | `freshness-report.csv` — `lastReviewed` per page; pages >180 days → "Needs Review" |
+| **`audit-search-performance-history.mjs`** *(new)* | `search-performance-history.csv` — append-only daily snapshot: date, indexed count (from sitemap-coverage), impressions/CTR/avg-position (manual GSC paste field), AI citation count (manual field) |
 
-Pondicherry, Tirupati, Bangalore, Sri City, Vellore, Kanchipuram, Mahabalipuram, Madurai, Coimbatore, Trichy, Salem, Chidambaram, Tanjavur, Kumbakonam, Rameswaram, Gummidipoondi, Kavaraipettai, Ponneri.
+**Phase 2 gate:** avg uniqueness ≥75%; zero P0 GSC-risk; zero canonical drift; ≥95% reachable in 3 clicks; ≥95% sitemap coverage; avg route-quality ≥80; zero intent drift; zero missing-entity on money pages; zero schema-validation errors; zero snippet-length out-of-range on AI Citation Stack.
 
-Per destination, factual fields:
+---
 
-- highway + road condition + weekend/festival traffic pattern
-- fuel stops + EV charging + toll plaza names + food/tea stops
-- temple timings, dress code, entry tickets (where applicable)
-- tourist attractions, suggested trip duration, nearby destinations
-- emergency hospitals, police helpline, railway/airport/bus connectivity
-- family / senior / child travel tips
-- 10 destination-specific FAQs (best season, parking, night driving, alternate routes, etc.)
+### Section B — Entity intent separation
 
-All factual — no AI generation, no hallucination risk. Pricing untouched (lives in `routeContent.ts`).
-
-### 2. Two new reusable render blocks
-
-- `src/components/destination/DestinationKnowledgeBlock.tsx` — renders the knowledge pack as semantic `<section>`s with H2/H3 hierarchy, comparison tables, quick-fact bullets, and AI-citation-friendly answer paragraphs.
-- `src/components/destination/DestinationFAQBlock.tsx` — renders the 10 unique FAQs with inline `FAQPage` JSON-LD.
-
-Wired into `RoutePageTemplate.tsx` (1 line each, conditionally rendered only when the route slug has a knowledge entry — all other routes unchanged).
-
-### 3. Entity @id Graph (Spec §7, §8)
-
-New `src/lib/entityGraph.ts` exporting canonical `@id` URIs:
+New `src/data/intentMap.ts`:
 
 ```text
-https://cabschennai.in/#organization
-https://cabschennai.in/#localbusiness
-https://cabschennai.in/#website
-https://cabschennai.in/{path}#webpage
-https://cabschennai.in/{path}#breadcrumb
-https://cabschennai.in/{path}#service
+/airport-transfers       → Transactional   · AirportTransportationService
+/corporate-cab           → Commercial      · CorporateEmployeeTransport
+/one-way-taxi            → Transactional   · IntercityOneWayTaxi
+/luxury-car-rental       → Transactional   · PremiumChauffeurService
+/wedding-car-rental      → Transactional   · WeddingTransportation
+/tariff                  → Commercial Investigation
+/travel-guide, /blog/*   → Informational
+/faq                     → Informational
+/routes/*                → Transactional + Informational hybrid
+/locality/*, /tn/*       → Local-Informational
 ```
 
-Helpers: `orgRef()`, `localBusinessRef()`, `webPageRef(path)`, `serviceRef(path)`, plus a `buildLinkedGraph()` composer that returns `{ "@context": "schema.org", "@graph": [...] }` with proper `isPartOf` / `mainEntity` / `provider` cross-refs.
-
-Adopted in: `index.html` (Organization+LocalBusiness+WebSite become the canonical anchors), and the **3 new** Phase 1 blocks. Existing per-page schema on the 40 other files is left intact — they'll be migrated opportunistically in later patches, no big-bang refactor.
-
-### 4. Contextual Internal Linking (Spec §12)
-
-Extend `src/data/internalLinksMap.ts` and update `RelatedRoutes.tsx` so anchor text is contextual instead of "Book Now":
-
-- "Book Chennai to Tirupati taxi ₹4,500"
-- "Reserve Mahabalipuram day-trip cab"
-- "Corporate cab to Sri City"
-
-No new components — drop-in replacement of the anchor string template.
-
-### 5. Indexability + AEO Audit Script (Spec §16, §20)
-
-New `scripts/audit-aeo-readiness.mjs` — runs against built `dist/`:
-
-- title length, description length, H1 presence, canonical self-reference
-- JSON-LD parse + required types per page-class (WebPage/Service/FAQPage/Breadcrumb)
-- word count, FAQ count, internal-link count, unique-vs-template ratio
-- emits `audits/aeo-readiness.csv` with per-URL 0-100 score
-
-Run via existing `bunx tsx` pattern; no CI wiring (manual).
-
-### 6. Speakable + small schema hardening (Spec §8)
-
-- Add `SpeakableSpecification` to the new WebPage nodes (cssSelector targets `h1` + `.destination-quick-facts`).
-- Add `ImageObject` `@id` references where hero images exist.
-- Verify no duplicate `aggregateRating` regression (we cleaned this in an earlier patch).
+Per money page: unique H1, unique opening paragraph, unique `schema:description`, unique `Service.serviceType`, distinct FAQ set. Consumed by page components and `vite-plugin-prerender.mjs`. Drift caught by `audit-intent-matrix.mjs`.
 
 ---
 
-## What is **explicitly NOT** in Phase 1
+### Section C — Organization Knowledge Graph (Brand + Authority)
 
-Deferred to Phase 2 (separate plan after Phase 1 ships and we see GSC movement):
+Extend `src/lib/entityGraph.ts` Organization node and `index.html` `@graph`:
 
-- Locality page expansion (§4) — 30 Chennai localities
-- TN district enrichment (§5) — 38 districts
-- Taluk uniqueness pass (§6) — ~150 taluks
-- Migrating the remaining 40 page files onto the @id graph
-- VideoObject schema (§8) — no videos exist yet
-- Hreflang expansion (§16) — single-language site today
+```ts
+Organization → {
+  brand: { @type: "Brand", name, logo, slogan },
+  sameAs: [ GBP, LinkedIn, YouTube, Facebook, Instagram, X, official ],
+  contactPoint[], address, areaServed[], foundingDate, numberOfEmployees,
+  openingHoursSpecification, fleet (numberOfVehicles),
+  award[], memberOf[],            // factual only; empty array if none today
+  aggregateRating, review[]       // single source of truth
+}
+```
 
-Also not in scope (already shipped / already good):
-
-- Performance / Core Web Vitals (§19) — handled in the recent LCP/FCP patch
-- Canonical strategy (§14) — already self-canonical on [https://cabschennai.in](https://cabschennai.in)
-- Sitemap auto-gen (§15) — already in place with 142 URLs
-- AggregateRating / Review consolidation (§8) — already fixed
-
----
-
-## Files touched (Phase 1)
-
-**New (6):**
-
-- `src/data/destinationKnowledge.ts`
-- `src/components/destination/DestinationKnowledgeBlock.tsx`
-- `src/components/destination/DestinationFAQBlock.tsx`
-- `src/lib/entityGraph.ts`
-- `scripts/audit-aeo-readiness.mjs`
-- `audits/aeo-readiness.csv` (generated)
-
-**Modified (4):**
-
-- `src/pages/routes/RoutePageTemplate.tsx` — 2 conditional renders
-- `src/data/internalLinksMap.ts` — contextual anchor template
-- `src/components/routes/RelatedRoutes.tsx` — use new template
-- `index.html` — swap Organization/LocalBusiness/WebSite blocks to `@graph` format with `@id`
-
-**Untouched:** all 60+ page files, all existing schema, all pricing data, all booking flow, all admin, all edge functions.
+`sameAs` sourced from `mem://features/social-media-identity`. Awards/memberships ship as empty arrays until verified — `audit-entity.mjs` reports them as "optional gap" not "missing entity".
 
 ---
 
-## Verification (Spec §20)
+### Section D — Route knowledge expansion + statistics + timeline
 
-After ship:
+Extend `src/data/destinationKnowledge.ts` (15 → 20: add Yelagiri, Yercaud, Hogenakkal, Kolli Hills, Pichavaram) with:
 
-1. Run `bunx tsx scripts/audit-aeo-readiness.mjs` → review `audits/aeo-readiness.csv`. Target: priority-15 routes score ≥85.
-2. Lovable SEO scan (`trigger_scan`) → confirm zero new failing findings.
-3. Google Rich Results Test on 3 sample URLs → confirm WebPage + FAQPage + Breadcrumb all parse.
-4. GSC URL Inspection on 5 priority routes → request re-indexing.
-5. Track GSC CTR + Impressions for the 15 priority routes over 14 days.
+- **Knowledge fields:** seasonality, monsoonAdvice, roadQualityDetail, fuelStationsDetail, evChargingDetail, medicalEmergency, childTravel, elderTravel, womenTravellers, parkingDetail, pickup/dropRestrictions, photographySpots, localCuisine, travelChecklist, returnRouteSuggestions, mobileNetworkCoverage, lastReviewed, lastUpdated, seasonalAdvisory, festivalAdvisory.
+- **`stats`:** totalDistance, typicalDuration, nhUsed, stateBorder, tollCount, approxFuelLitres, bestVehicleType — rendered as compact `<dl>` for AI extraction.
+- **`timeline`:** `{ time, label, type: depart | breakfast | fuel | lunch | tea | arrive }[]` — vertical chronological list.
 
----
-
-## Risk register
-
-
-| Risk                                     | Mitigation                                                                                     |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| New JSON-LD breaks existing Rich Results | New schema additive; existing per-page schema untouched. Rich Results Test before publish.     |
-| Knowledge block adds CLS                 | Components have reserved min-heights, render below the fold.                                   |
-| Knowledge pack factual error             | Hand-curated by you-approved sources only; no AI generation. Easy to edit one file to correct. |
-| Bundle size bloat                        | Knowledge pack is ~30KB JSON, tree-shaken per-route via dynamic key lookup; no global import.  |
-
+`DestinationKnowledgeBlock.tsx` extended with collapsible sub-sections; silently no-op when fields absent.
 
 ---
 
-## Phase 2 preview (do NOT implement yet)
+### Section E — AI Citation Reference Stack
 
-Once Phase 1 shows GSC improvement (CTR uplift on the 15 priority routes, or impressions on AI Overviews), Phase 2 will:
+New `src/components/seo/AICitationStack.tsx` mounted near top of route/locality/district pages. Order:
 
-- Expand `destinationKnowledge.ts` to 30 localities + 38 districts
-- Migrate remaining 40 page files onto the `@id` graph
-- Add a content-uniqueness scoring pass with admin review queue
+1. **Quick Facts** strip (<120 words)
+2. **Key Takeaways** (3–5 bullets)
+3. **Summary** paragraph (60–80 words)
+4. **Travel Checklist** (<12 numbered items)
+5. **Comparison Table** (Section F)
 
-Approve this plan and I'll ship Phase 1 in a single pass.
+Length budgets enforced by `audit-snippet-length.mjs`. `Speakable` schema targets the Key Takeaways block.
+
+---
+
+### Section F — Route Comparison Tables
+
+New `src/data/routeComparisons.ts`:
+
+```text
+Chennai → Tirupati · Vellore · Sri City
+Chennai → Pondicherry · Mahabalipuram
+Chennai → Bangalore · Salem · Coimbatore
+```
+
+New `src/components/routes/RouteComparisonTable.tsx` — side-by-side `<Table>` (distance, duration, NH, toll, fare, ideal-for, best season). Each row deep-links to sibling route.
+
+---
+
+### Section G — Top 10 locality pages
+
+Curated `src/data/localityKnowledge.ts` — Adyar, Anna Nagar, Velachery, Tambaram, Porur, Perungudi, Sholinganallur, T Nagar, Guindy, Pallavaram. Area intro, population, residential/commercial, IT parks, hospitals, schools, malls, metro/railway/bus/airport distances, peak hours, pickup points, parking, popular routes.
+
+New `LocalityKnowledgeBlock.tsx` mounted in `LocalityPage.tsx`. Adds FAQPage + Place + GeoCoordinates schema via entity graph.
+
+---
+
+### Section H — 7 district authority pages
+
+Curated `src/data/districtKnowledge.ts` — Madurai, Coimbatore, Kanchipuram, Vellore, Chengalpattu, Thiruvallur, Salem. Geography, economy, industries, tourism, food, temples, airports, railway, NH, bus, nearby districts, popular Chennai routes.
+
+New `DistrictKnowledgeBlock.tsx` mounted in `TNLocationPage.tsx`. Other 31 districts unaffected.
+
+---
+
+### Section I — Internal linking topic graph
+
+New `src/data/topicGraph.ts` + `<TopicGraphBlock />`. Surfaces: Parent, Children, Siblings, Nearby Routes, Nearby Districts, Nearby Airports, Nearby Attractions, Popular Round Trips, Top Booked Routes, Recent Guides. Contextual anchor text only.
+
+---
+
+### Section J — Schema graph deepening
+
+Extend `entityGraph.ts` with builders for Place, GeoCoordinates, OfferCatalog, Offer, ContactPoint, OpeningHoursSpecification, PostalAddress, ImageObject, Review, AggregateRating, Speakable, Brand. All nodes use `@id`; page-level schema references via `@id` only. Validated by `audit-schema-validation.mjs`.
+
+---
+
+### Section K — Image declarations
+
+Each destination/locality entry declares `hero: { src, alt, caption, width, height, loading }`. Explicit dimensions + `loading="lazy"` (hero eager on LCP routes). Filenames `chennai-to-{slug}-taxi.jpg`. JSON-LD `ImageObject` linked via `@id`. **No new image generation** — missing assets logged by `audit-entity.mjs` (real driver/vehicle/pickup/customer photos tracked for future replacement).
+
+---
+
+### Section L — EEAT block
+
+New `src/components/seo/EEATBlock.tsx` rendered once per money page. From new `src/data/eeatFacts.ts`: years in business, fleet size, driver-experience average, verified business reg, GBP link, real review snippets (from reviews table), safety SOP, airport-pickup SOP, commercial-permits.
+
+---
+
+### Section M — Helpful-content question coverage
+
+Per-route FAQ guarantees What/Why/How/When/Where/Who + Distance/Duration/Price/Vehicle/Luggage/Comparison. Curated FAQs win; missing intents auto-filled from structured template using the route's own factual data (zero AI generation). Measured by `audit-helpful-content.mjs`.
+
+---
+
+### Section N — Sitemap & freshness
+
+`scripts/generate-sitemaps.mjs` updated to include new locality/district URLs, pull `lastmod` from `lastReviewed`, emit canonical (non-www, https) only. Validated by `audit-sitemap-coverage.mjs` and `audit-freshness.mjs`.
+
+---
+
+### Files touched (additive)
+
+**New data (8):** `intentMap.ts`, `localityKnowledge.ts`, `districtKnowledge.ts`, `topicGraph.ts`, `eeatFacts.ts`, `routeComparisons.ts` + extensions to `destinationKnowledge.ts`, `entityGraph.ts`.
+
+**New components (7):** `LocalityKnowledgeBlock.tsx`, `DistrictKnowledgeBlock.tsx`, `TopicGraphBlock.tsx`, `AICitationStack.tsx`, `EEATBlock.tsx`, `RouteComparisonTable.tsx` + extensions to `DestinationKnowledgeBlock.tsx`.
+
+**New audit scripts (14 + umbrella):** content-uniqueness, canonical, link-depth, ai-readiness, gsc-index-risk, sitemap-coverage, entity, route-quality, helpful-content, intent-matrix, **schema-validation**, **snippet-length**, **freshness**, **search-performance-history**, plus `audit-all.mjs`.
+
+**Extended (6):** `RoutePageTemplate.tsx`, `LocalityPage.tsx`, `TNLocationPage.tsx`, `vite-plugin-prerender.mjs` (entity-intent overrides for 5 money pages), `index.html` (Brand + sameAs + authority fields), `package.json` (audit scripts + `audit:all`).
+
+**Untouched:** booking flow, pricing engine, admin, edge functions, Supabase migrations, payments, auth, all 60+ existing page files except the three template mounts.
+
+---
+
+### Phase 2 gate (binding)
+
+After ship, `bun run audit:all`. Phase 2 begins only when every threshold in Section A passes. Any failing URL is corrected before GSC re-indexing requests.
+
+### Out of scope (Phase 2)
+
+Remaining 20 Chennai localities, remaining 31 TN districts, ~150 taluks, AI-generated content (cost guardrail stays), real-media photoshoot replacements, VideoObject/TouristAttraction schema, hreflang multi-language.
+
+### Risk & rollback
+
+Every block renders only when its data file has an entry for the current slug. Revert path: delete the new `src/data/*Knowledge.ts` + `routeComparisons.ts` + `intentMap.ts` — patch silently becomes no-op. Audit scripts are read-only.
+
