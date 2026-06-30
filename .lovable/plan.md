@@ -1,107 +1,72 @@
-## Batch B2 — +10 Chennai Localities (Curated Knowledge Expansion)
+## Batch B3 — +10 Tamil Nadu District Authority Hubs (Travel-focused)
 
-Strictly additive, data-only. Same pattern as Batch B1.
+Strictly additive, audit-gated. Same pattern as B1/B2 but the surface is `src/data/districtKnowledge.ts` (hydrates `/tamil-nadu/{slug}` via `DistrictKnowledgeBlock`). Currently 3 districts are curated (`madurai`, `coimbatore`, `kanchipuram`); B3 brings the curated count to 13 of the 24 indexable districts.
+
+Per your editorial guidance, each new entry is built around travel/transportation intent — not generic tourism prose.
 
 ### Scope
 
-Append 10 new entries to `src/data/localityKnowledge.ts`. All slugs already have live `/chennai/{slug}` pages via `LocalityPage.tsx` and the `chennaiLocalities` registry, so the `LocalityKnowledgeBlock` hydrates without any routing or component changes.
+
+| #   | Slug              | District                                             |
+| --- | ----------------- | ---------------------------------------------------- |
+| 1   | `tiruchirappalli` | Trichy — Force-indexed, landing page already shipped |
+| 2   | `salem`           | Salem — NH44/NH544 pivot, Yercaud gateway            |
+| 3   | `vellore`         | Vellore — CMC medical tourism + Sripuram             |
+| 4   | `tirunelveli`     | Tirunelveli — Nellaiappar + south-TN base            |
+| 5   | `thanjavur`       | Thanjavur — UNESCO Brihadeeswarar + Navagraha        |
+| 6   | `tirupur`         | Tiruppur — Knitwear-export B2B hub                   |
+| 7   | `erode`           | Erode — Turmeric/textiles + Bhavani Sangameswarar    |
+| 8   | `dindigul`        | Dindigul — Kodaikanal gateway + Palani               |
+| 9   | `kanniyakumari`   | Kanyakumari — Land's end + Vivekananda Rock          |
+| 10  | `thiruvallur`     | Thiruvallur — Tiruttani Murugan + Avadi defence      |
 
 
-| #   | Slug            | Why prioritized                                                            |
-| --- | --------------- | -------------------------------------------------------------------------- |
-| 1   | `egmore`        | Major rail hub (Chennai Egmore), museums, hotels — heavy outstation demand |
-| 2   | `kilpauk`       | Premium central residential, hospitals (KMC), Poonamallee High Road        |
-| 3   | `kodambakkam`   | Kollywood studios, central residential, GST/Arcot Road junction            |
-| 4   | `vadapalani`    | Forum Vijaya Mall, Andhra Bank Colony, metro, multi-specialty hospitals    |
-| 5   | `ashok-nagar`   | South-west residential, KK Nagar adjacent, 100 Feet Road corridor          |
-| 6   | `kk-nagar`      | Premium residential, schools, AIIMS-adjacent corridor                      |
-| 7   | `mogappair`     | West Chennai residential, IT-corridor feeder, Ambattur OT proximity        |
-| 8   | `thiruvanmiyur` | OMR start, beach-side, RTO, Tidel Park feeder                              |
-| 9   | `perungudi`     | OMR mid-belt, IT campuses, residential boom area                           |
-| 10  | `pallikaranai`  | Velachery–OMR link, Camp Road, growing residential demand                  |
+Pre-existing 3 entries untouched.
 
+### Implementation
 
-Pre-existing curated entries: `adyar`, `velachery`, `tambaram`, plus all 10 B1 entries (total 13 before B2 → 23 after B2). Existing entries remain untouched.
+1. Extend `DistrictKnowledge` interface with five optional travel-focused fields: `pilgrimageTravel`, `businessTravel`, `medicalTravel`, `recommendedVehicles`, `travelTips[]`. Optional → zero breakage on existing 3 entries.
+2. Extend `src/components/district/DistrictKnowledgeBlock.tsx` to render a new "Travel & Transportation Guide" card stack at the end of the section — renders only when at least one optional field is present. No schema, route, or audit-script changes.
+3. Append 10 new entries to `districtKnowledge` map. Every entry covers: unique 2-3 sentence intro, geography, economy, industries, tourism, food, temples, airports, railway, highways, bus terminals, nearby districts, popular Chennai routes (validated against `allRoutes.ts` — only existing `/chennai-to-{x}-taxi` pages), `outstationNote` (distance/drive time/timing/vehicle), plus the five new travel fields.
+4. All route-slug references validated against the live `allRoutes` registry (e.g. Tiruppur and Thiruvallur use `chennai-to-coimbatore-taxi`/`chennai-to-tiruttani-taxi` because no direct route page exists).
+5. Editorial discipline: every fact district-specific; neighbouring-district landmarks marked "near" / "nearest" (e.g. TRZ as "primary airport" for Trichy/Thanjavur). No copy-pasted phrasing across districts.
 
-### Per-entry content (per Phase 1 Section G)
+### Validation
 
-For every entry:
-
-- Unique 2-3 sentence `intro`
-- Distinct `residentialProfile` + `commercialProfile`
-- 3-4 verified `itParks` / `hospitals` / `schools` / `malls` (omit cleanly if not applicable, e.g. no IT parks in Egmore)
-- `metroStation` / `railwayStation` / `busStand` where they actually exist
-- Verified `airportDistanceKm` + `airportDriveMin` (off-peak, Google-Maps-typical)
-- Locality-specific `peakHours`
-- 3-5 `recommendedPickupPoints` with real landmarks
-- `parking` note
-- 4-6 `popularRoutes` using existing route slugs (validated against shipped route pages: `airport-transfers`, `chennai-to-pondicherry-taxi`, `chennai-to-tirupati-taxi`, `chennai-to-mahabalipuram-taxi`, `chennai-to-bangalore-taxi`, `chennai-to-trichy-taxi`, `chennai-to-madurai-taxi`, etc.)
-- `businessTravelNote` tailored to traveller profile
-- `lastReviewed` = ship date
-
-### Execution steps
-
-1. Pre-flight reads (no edits): `src/data/localityKnowledge.ts`, `src/data/chennaiLocalities.ts`, `src/data/allRoutes.ts`, `src/pages/LocalityPage.tsx`, `src/components/locality/LocalityKnowledgeBlock.tsx` — confirm hydration path and route-slug validity.
-2. Append the 10 new entries to the `localityKnowledge` map. No edits to the existing 13.
-3. `bun run build` (runs prebuild sitemap validator, prerender plugin, postbuild validate-prerender, refresh-sitemap-index).
-4. `bun run audit:all` — all 15 audits must remain green at Phase 1 thresholds.
-5. Triage: any audit regression is fixed only within the new entries (trim snippet length, correct route slug, tighten intent wording). No structural changes. Re-run until green.
-6. Confirm `public/sitemap-*.xml` reflects the 10 locality URLs with refreshed `lastmod`. Run `scripts/refresh-sitemap-index.mjs` only if `prebuild` didn't already.
-7. Produce `audits/phase2-b2-report.md` with: build status, audit summary, quality-gate results, sitemap confirmation, manual GSC URL list (only successfully validated entries), regression confirmation.
-8. Spot-check: `/chennai/adyar` (existing, must be unchanged) and `/chennai/egmore` (new, must render the curated block).
-
-### Quality gates (must hold)
-
-- `audit-content-uniqueness` avg ≥75%
-- `audit-route-quality` ≥80
-- `audit-snippet-length` 0 out-of-range
-- `audit-schema-validation` 0 errors, 0 duplicate `@id`
-- `audit-entity` 0 missing required entities on the 10 new pages
-- `audit-intent-matrix` no drift on new pages
-- `audit-https` clean
-- All other Phase 1 audits remain at their gate-pass state
-
-### Editorial validation (mandatory)
-
-Every fact (hospital, school, mall, metro, station, distance, drive time) verified against authoritative current sources before commit. If a fact cannot be confidently verified, omit it. No filler, no boilerplate, no AI-generated prose.
-
-### Out of scope
-
-- B3+ localities, district entries, destination entries
-- Any new component, route, schema type, or audit script
-- Edits to existing 13 entries
-- Edge functions, booking, pricing, admin, auth, payments, Supabase migrations, image generation
-
-### Rollback
-
-Any audit failure that can't be corrected in-place → delete the offending entry from `localityKnowledge.ts`. `LocalityKnowledgeBlock` no-ops without data, so the live page reverts to the existing template with zero side effects.
+- `bun run build` (prebuild sitemap validator, prerender plugin, postbuild validate-prerender, refresh-sitemap-index).
+- `bun run audit:all` — 15/15 PASS at Phase 1 thresholds.
+- Any audit regression fixed only within the 10 new entries (trim wording, correct route slug). Re-run until green.
+- Spot-check: `/tamil-nadu/madurai` unchanged; `/tamil-nadu/tiruchirappalli` renders the new travel card stack.
 
 ### Deliverables
 
-- 10 new entries in `src/data/localityKnowledge.ts`
-- Green `bun run build` and `bun run audit:all` (15/15 PASS)
-- Refreshed sitemap reflecting new `lastmod`
-- `audits/phase2-b2-report.md` with the GSC indexing URL list
-- Confirmation that Batch B3 is authorized (only if B2 stays green with zero regression)  
+- 10 new entries in `src/data/districtKnowledge.ts` (+ optional interface fields).
+- `DistrictKnowledgeBlock.tsx` extended to render the travel section conditionally.
+- Refreshed sitemap (`lastmod` bump via existing `refresh-sitemap-index.mjs`).
+- `audits/phase2-b3-report.md` documenting build status, 15/15 audit summary, sitemap confirmation, manual GSC URL list (the 10 `/tamil-nadu/{slug}` URLs), regression summary.
+- B4 authorized only if B3 stays green with zero regression.
+
+### Out of scope
+
+B4+ districts, additional localities, destination entries, any new component beyond the conditional travel section, any new route/schema type/audit script, edits to the existing 3 curated district entries or any locality entry, edge functions, booking, pricing, admin, auth, payments, Supabase migrations.
+
+### Rollback
+
+Any audit failure that can't be corrected in-place → delete the offending entry. `DistrictKnowledgeBlock` no-ops without data, so the live page reverts cleanly to `TNLocationPage`.  
   
-For each locality, verify that the content matches the **actual page URL and geographic scope**. For example:
-  - `/chennai/egmore` → Egmore-specific content only.
-  - `/chennai/perungudi` → Perungudi-specific content only.
-  - `/chennai/thiruvanmiyur` → Thiruvanmiyur-specific content only.
-  Avoid copying nearby locality information simply because it is geographically close. If a landmark or facility is outside the locality, describe it as "near" rather than presenting it as belonging to that locality.
-  This small editorial rule will help maintain factual accuracy and reduce the risk of similar locality pages drifting toward one another.
-  ---
-  ## My Final Approval
-  # Batch B2 Authorization
-  Batch B2 is approved.
-  Proceed exactly as specified using the same additive, audit-gated implementation process established in Batch B1.
-  Requirements:
-  - Data-only additions to `src/data/localityKnowledge.ts`.
-  - Preserve all existing architecture, routing, schema, components, audits, and business logic.
-  - Every locality entry must be independently researched, factually verified, locality-specific, and editorially reviewed.
-  - Verify that all landmarks, hospitals, schools, metro stations, railway stations, drive times, and business references belong to the correct locality or are clearly identified as nearby when appropriate.
-  - Run `bun run build` and `bun run audit:all`.
-  - Resolve any regressions only within the newly added entries.
-  - Regenerate the sitemap and include only successfully validated URLs in the manual Google Search Console indexing list.
-  - Produce `audits/phase2-b2-report.md` documenting build status, audit results, sitemap confirmation, indexing list, and regression summary.
-  Batch B3 may begin only after Batch B2 completes with all audit thresholds remaining green, zero regression, and successful validation of the new locality content.
+One Final Editorial Rule
+
+I recommend adopting this rule for **every district page**:
+
+> **Every section must answer the question: "How does this information help someone travelling to, from, or within this district?"**
+
+For example:
+
+- Economy → explain why business travellers visit.
+- Hospitals → explain medical travel demand.
+- Temples → explain pilgrimage travel.
+- Highways → explain taxi routing.
+- Airports → explain transfer options.
+- Railway stations → explain onward connectivity.
+
+This keeps the page focused on the user's travel intent rather than becoming a general encyclopedia article

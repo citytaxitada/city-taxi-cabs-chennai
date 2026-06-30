@@ -93,7 +93,7 @@ export default function DistrictKnowledgeBlock({ data }: { data: DistrictKnowled
         </CardContent>
       </Card>
 
-      <Card>
+      <Card className="mb-4">
         <CardHeader className="pb-2"><CardTitle className="text-base">Popular Chennai Routes &amp; Nearby Districts</CardTitle></CardHeader>
         <CardContent>
           <div className="flex flex-wrap gap-2 mb-3">
@@ -107,6 +107,34 @@ export default function DistrictKnowledgeBlock({ data }: { data: DistrictKnowled
           <p className="text-xs text-muted-foreground mt-2">{data.outstationNote}</p>
         </CardContent>
       </Card>
+
+      {(data.pilgrimageTravel || data.businessTravel || data.medicalTravel || data.recommendedVehicles || (data.travelTips && data.travelTips.length > 0)) && (
+        <Card>
+          <CardHeader className="pb-2"><CardTitle className="text-base">Travel &amp; Transportation Guide</CardTitle></CardHeader>
+          <CardContent className="space-y-3 text-sm">
+            {data.pilgrimageTravel && (
+              <div><div className="text-xs uppercase tracking-wide text-muted-foreground mb-1">Pilgrimage Travel</div><p>{data.pilgrimageTravel}</p></div>
+            )}
+            {data.businessTravel && (
+              <div><div className="text-xs uppercase tracking-wide text-muted-foreground mb-1">Business Travel</div><p>{data.businessTravel}</p></div>
+            )}
+            {data.medicalTravel && (
+              <div><div className="text-xs uppercase tracking-wide text-muted-foreground mb-1">Medical Travel</div><p>{data.medicalTravel}</p></div>
+            )}
+            {data.recommendedVehicles && (
+              <div><div className="text-xs uppercase tracking-wide text-muted-foreground mb-1">Recommended Vehicles</div><p>{data.recommendedVehicles}</p></div>
+            )}
+            {data.travelTips && data.travelTips.length > 0 && (
+              <div>
+                <div className="text-xs uppercase tracking-wide text-muted-foreground mb-1">Travel Tips</div>
+                <ul className="list-disc pl-5 space-y-1">
+                  {data.travelTips.map((t) => <li key={t}>{t}</li>)}
+                </ul>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      )}
     </section>
   );
 }
