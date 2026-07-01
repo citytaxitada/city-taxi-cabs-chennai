@@ -554,9 +554,442 @@ export const districtKnowledge: Record<string, DistrictKnowledge> = {
     ],
     lastReviewed: today,
   },
+
+  // ===== Batch B4 (2026-06-30): demand-ranked travel/transportation authority hubs =====
+
+  krishnagiri: {
+    slug: "krishnagiri",
+    name: "Krishnagiri",
+    introduction:
+      "Krishnagiri sits on the Chennai-Bangalore NH44 corridor at the granite gateway of Tamil Nadu's northwest, anchored by the Krishnagiri fort hill and the Hosur industrial belt that hosts TVS, Ashok Leyland and Titan facilities.",
+    geography:
+      "Rocky plateau country 260 km west of Chennai on the Eastern Ghats fringe; elevations 300-600 m keep temperatures 4-5°C cooler than Chennai in summer. The Thenpennai (Ponnaiyar) river drains the district.",
+    economy:
+      "Automotive and auto-component manufacturing (Hosur), mango cultivation and pulp export, granite quarrying, silk and sericulture around Denkanikottai.",
+    industries: ["Automotive & two-wheelers (Hosur)", "Electronics & EMS", "Mango pulp export", "Granite & building stone", "Sericulture"],
+    tourism: ["Krishnagiri Dam & Reservoir Park", "Rayakottai Fort", "Kelavarapalli Dam", "Thally hills (weekend escape)", "Sri Chamarajasagar backwaters"],
+    famousFood: ["Krishnagiri mango (GI-tagged Salem-Krishnagiri belt)", "Ragi mudde with country chicken", "Hosur-style biryani", "Sugarcane juice on NH44"],
+    famousTemples: ["Chandra Choodeswarar Temple, Hosur", "Kaigal Falls Anjaneya (near border)", "Rayakottai Ranganatha Swamy", "Melumalai Murugan Temple"],
+    airports: ["Kempegowda International Airport, Bengaluru (BLR) — 85 km from Hosur, primary air gateway", "Chennai International Airport (MAA) — 265 km for eastern district"],
+    railwayStations: ["Hosur (HSRA) — on Bangalore-Salem line", "Krishnagiri has no direct rail; nearest is Dharmapuri (DPJ) 45 km"],
+    nationalHighways: ["NH44 (Chennai-Bangalore-Kanyakumari golden quadrilateral)", "NH844 (Krishnagiri-Tiruvannamalai)", "NH77 (Hosur-Denkanikottai)"],
+    busTerminals: ["Krishnagiri New Bus Stand", "Hosur Central Bus Stand (24/7 Bangalore services)"],
+    nearbyDistricts: ["Dharmapuri", "Vellore", "Tiruvannamalai", "Bengaluru Rural (Karnataka)"],
+    popularChennaiRoutes: [
+      { label: "Chennai to Krishnagiri Taxi", slug: "chennai-to-krishnagiri-taxi" },
+      { label: "Chennai to Hosur Taxi", slug: "chennai-to-hosur-taxi" },
+      { label: "Chennai to Bangalore Taxi", slug: "chennai-to-bangalore-taxi" },
+    ],
+    localRentalAvailable: true,
+    outstationNote:
+      "Chennai-Krishnagiri is a 4-4.5 hour drive via NH48/NH44 through Sriperumbudur, Vellore and Vaniyambadi. Hosur onward adds 45 minutes. Bookings peak on Fridays for Bangalore weekend transfers; a Sedan handles a 1-4 pax business trip while Innova/Crysta suits weekend families continuing to Yelagiri or Bangalore.",
+    pilgrimageTravel:
+      "Local pilgrimage is modest — Melumalai Murugan and the Chandra Choodeswarar Sivan temple in Hosur are the main day-trip stops. Most Chennai groups treat Krishnagiri as a halt en route to Male Mahadeshwara (MM Hills) or Ghati Subramanya beyond the Karnataka border.",
+    businessTravel:
+      "Hosur SIPCOT and the surrounding auto/electronics cluster (TVS Motor, Ashok Leyland, Titan, Caterpillar, Delphi-TVS) generate the district's heaviest corporate volume. Fly BLR and use a Sedan/SUV for the 90-minute Hosur transfer, or take a Chennai-Hosur cab for door-to-door plant visits.",
+    medicalTravel:
+      "Government Krishnagiri Medical College Hospital serves the district; specialist referrals typically cross into Vellore CMC (110 km) or Bangalore (Manipal, Narayana). Hosur has Columbia Asia and Cloudnine for maternity care.",
+    recommendedVehicles:
+      "Sedan (Etios/Dzire) for 1-4 pax Hosur plant visits and Bangalore transfers; SUV (Innova/Crysta) for 5-7 pax weekend runs to Yelagiri, Hogenakkal or Bangalore; Tempo Traveller for corporate group offsites at Thally resorts.",
+    travelTips: [
+      "NH44 tolls between Chennai and Krishnagiri total roughly ₹450-500 one-way — factor into fare estimates.",
+      "Hosur bypass is faster than city entry for anyone continuing to Bangalore.",
+      "Peak mango-market season is May-June; Krishnagiri roadside stalls sell direct from orchards.",
+      "Temperatures in Thally-Denkanikottai belt drop to 12-14°C in December — carry a light jacket for early-morning departures.",
+    ],
+    lastReviewed: today,
+  },
+
+  villupuram: {
+    slug: "villupuram",
+    name: "Villupuram",
+    introduction:
+      "Villupuram is the strategic road-rail junction where NH32 (the Chennai-Trichy artery) meets NH332 towards Pondicherry, making it the natural gateway to Auroville, Gingee Fort and the southern temple circuit.",
+    geography:
+      "Coastal plains district 160 km south of Chennai; Then Pennai river drains east. Flat terrain with the Gingee hills (Krishnagiri, Rajagiri, Chandrayandurg forts) as the only significant relief.",
+    economy:
+      "Sugarcane and paddy agriculture, cashew processing, cement (Ariyalur cluster spillover) and small-scale engineering; growing logistics presence due to the NH junction.",
+    industries: ["Sugar mills (E.I.D. Parry Nellikuppam legacy)", "Cashew processing (Panruti belt spillover)", "Cement & building materials", "Handloom (Arni-Vandavasi border)"],
+    tourism: ["Gingee Fort (ASI-protected triple hill fort)", "Sathanur Dam (via Thiruvannamalai)", "Melmalayanur Angalamman Temple", "Kaliyampoondi bird sanctuary"],
+    famousFood: ["Villupuram idli-vada at bus-stand tiffin stalls", "Panruti cashew snacks", "Country-chicken kuzhambu", "Palm jaggery sweets"],
+    famousTemples: ["Melmalayanur Angalaparameswari Temple", "Thiruvakkarai Vakrakaliamman", "Perumukkal Perumal", "Tindivanam Shiva-Vishnu twin temples"],
+    airports: ["Puducherry Airport (PNY) — 40 km, limited flights", "Chennai International Airport (MAA) — 145 km, primary gateway"],
+    railwayStations: ["Villupuram Junction (VM) — divisional HQ of Southern Railway", "Tindivanam (TMV)", "Vikravandi (VVN)"],
+    nationalHighways: ["NH32 (Chennai-Trichy-Madurai)", "NH332 (Villupuram-Pondicherry)", "NH38 (Villupuram-Ulundurpet)"],
+    busTerminals: ["Villupuram New Bus Terminus", "Tindivanam Bus Stand (Auroville/ECR feeder)"],
+    nearbyDistricts: ["Kallakurichi", "Cuddalore", "Puducherry (UT)", "Tiruvannamalai", "Kanchipuram"],
+    popularChennaiRoutes: [
+      { label: "Chennai to Villupuram Taxi", slug: "chennai-to-villupuram-taxi" },
+      { label: "Chennai to Tindivanam Taxi", slug: "chennai-to-tindivanam-taxi" },
+      { label: "Chennai to Auroville Taxi", slug: "chennai-to-auroville-taxi" },
+    ],
+    localRentalAvailable: true,
+    outstationNote:
+      "Chennai-Villupuram is a 2.5-3 hour drive via NH32 through Tambaram, Chengalpattu and Tindivanam. Most Chennai bookings use Villupuram as a halt en route to Pondicherry, Auroville or Gingee — Sedan suits a 4-pax Gingee day trip; SUV suits combined Gingee-Tiruvannamalai overnight itineraries.",
+    pilgrimageTravel:
+      "Melmalayanur Angalamman (Amavasai processions), Thiruvakkarai and Tiruvennainallur are the district's principal darshan stops. Most pilgrim groups combine Villupuram temples with Thiruvannamalai Girivalam or Chidambaram Nataraja on 2-day circuits.",
+    businessTravel:
+      "Government offices at the Villupuram Collectorate, sugar-mill vendor calls and NH32 logistics contractors drive weekday corporate movement. Most business visitors drive down for the day from Chennai in a Sedan.",
+    medicalTravel:
+      "Government Villupuram Medical College Hospital handles district referrals; specialist cases route to Pondicherry JIPMER (45 km) or Chennai's Apollo/MIOT corridor. Mahatma Gandhi Medical College at Pillayarkuppam is the nearest tertiary private hospital.",
+    recommendedVehicles:
+      "Sedan (Etios/Dzire) for Gingee day trips and Villupuram-town transfers; SUV (Innova/Crysta) for Gingee-Tiruvannamalai-Auroville 2-day circuits; Tempo Traveller for pilgrimage groups combining Melmalayanur and Chidambaram.",
+    travelTips: [
+      "Gingee Fort involves 1,200+ granite steps to the Rajagiri citadel — allow 3 hours and start before 8 AM in summer.",
+      "NH32 has heavy long-haul lorry traffic overnight; daytime departures are safer.",
+      "Skip Tindivanam bypass congestion during the 8-10 AM Chennai-bound office wave.",
+      "Melmalayanur Amavasai crowds require pre-dawn arrival — book night-out drivers with prior familiarity.",
+    ],
+    lastReviewed: today,
+  },
+
+  cuddalore: {
+    slug: "cuddalore",
+    name: "Cuddalore",
+    introduction:
+      "Cuddalore stretches along the East Coast Road south of Pondicherry, blending the Chidambaram Nataraja pilgrimage, SIPCOT chemical industries and the Pichavaram mangrove backwaters into a distinctive coastal district.",
+    geography:
+      "Coromandel coastal plain 200 km south of Chennai; Coleroon (Kollidam) forms the southern boundary. Flat, low-lying terrain with major backwaters at Pichavaram — India's second-largest mangrove forest.",
+    economy:
+      "Petrochemicals and specialty chemicals (SIPCOT Cuddalore), cashew processing at Panruti, marine fisheries at Cuddalore Old Town Port, paddy cultivation in the Coleroon delta.",
+    industries: ["Petrochemicals & pharma (SIPCOT)", "Cashew processing (Panruti — India's largest raw cashew mandi)", "Marine fisheries", "Sugar (Nellikuppam)"],
+    tourism: ["Pichavaram Mangrove Forest (boat rides)", "Silver Beach", "Devanampattinam Beach", "Parangipettai (Porto Novo) fort ruins", "Fort St. David remains"],
+    famousFood: ["Panruti cashew halwa", "Nellikuppam palm-jaggery sweets", "Coastal Chettinad seafood at Devanampattinam", "Chidambaram-style ven pongal"],
+    famousTemples: ["Chidambaram Nataraja Temple (Pancha Bhoota Sthalam — Akasha)", "Thillai Kali Amman, Chidambaram", "Vaitheeswaran Koil (Navagraha — Angaraka)", "Pataleeswarar Temple, Tiruvennainallur"],
+    airports: ["Puducherry Airport (PNY) — 25 km from Cuddalore town, limited flights", "Chennai International Airport (MAA) — 195 km, primary gateway"],
+    railwayStations: ["Cuddalore Port Junction (CUPJ)", "Chidambaram (CDM) — on Chennai-Trichy chord", "Vriddhachalam Junction (VRI)"],
+    nationalHighways: ["NH32 (Chennai-Trichy)", "ECR / SH49 (Chennai-Pondicherry-Cuddalore-Nagapattinam coastal)", "NH532 (Cuddalore-Chittoor)"],
+    busTerminals: ["Cuddalore New Bus Stand (Thirupathiripuliyur)", "Chidambaram Bus Stand", "Panruti Bus Stand"],
+    nearbyDistricts: ["Puducherry (UT)", "Villupuram", "Kallakurichi", "Ariyalur", "Mayiladuthurai"],
+    popularChennaiRoutes: [
+      { label: "Chennai to Cuddalore Taxi", slug: "chennai-to-cuddalore-taxi" },
+      { label: "Chennai to Chidambaram Taxi", slug: "chennai-to-chidambaram-taxi" },
+      { label: "Chennai to Pondicherry Taxi", slug: "chennai-to-pondicherry-taxi" },
+    ],
+    localRentalAvailable: true,
+    outstationNote:
+      "Chennai-Cuddalore is a 4-4.5 hour drive: fastest is NH32 to Tindivanam then east via SH; scenic is full ECR via Pondicherry (add 30 minutes). Most bookings pair Chidambaram Nataraja darshan with Pichavaram boating — Sedan works for 1-4 pax pilgrims, Innova for families continuing to Vaitheeswaran Koil or Thanjavur.",
+    pilgrimageTravel:
+      "Chidambaram Nataraja is one of the Pancha Bhoota Sthalams (representing Akasha/space) and a marquee Shaiva pilgrimage — Aarudra Darisanam (Dec-Jan) draws lakhs of devotees. Vaitheeswaran Koil (Angaraka Navagraha parihara) is a standard add-on. Book overnight drivers for Aarudra and Margazhi peak traffic.",
+    businessTravel:
+      "SIPCOT Cuddalore (Tagros, Pioneer Miyagi, Loyal Superfabrics) and Panruti cashew traders drive weekday B2B travel. Chennai auditors, EHS consultants and pharma reps typically use a Sedan for day trips; multi-day plant audits favour SUV comfort.",
+    medicalTravel:
+      "Government Cuddalore Medical College Hospital serves district referrals; tertiary specialist care routes to Pondicherry JIPMER (35 km) or Chennai. IRT Perundurai Medical College (Erode) is the nearest state government tertiary alternative.",
+    recommendedVehicles:
+      "Sedan (Etios/Dzire) for Chidambaram day-trip pilgrimages; SUV (Innova/Crysta) for Chidambaram-Vaitheeswaran-Pichavaram 1-day circuits or 2-day Thanjavur extensions; Tempo Traveller for Navagraha temple-tour groups.",
+    travelTips: [
+      "Chidambaram temple darshan windows are 6-noon and 5-10 PM — plan around the midday closure.",
+      "Pichavaram boat rides run 8 AM-5 PM; morning slots have calmer water and better bird sightings.",
+      "ECR from Pondicherry to Cuddalore has narrow single-carriageway stretches — avoid overnight legs.",
+      "Devanampattinam and Silver Beach have limited paid parking on weekends — arrive before 10 AM.",
+    ],
+    lastReviewed: today,
+  },
+
+  nagapattinam: {
+    slug: "nagapattinam",
+    name: "Nagapattinam",
+    introduction:
+      "Nagapattinam is Tamil Nadu's Cauvery-delta coastal district, home to the Velankanni Basilica (Our Lady of Good Health), the Nagore Dargah and the ancient Kaveripoompattinam port — a multi-faith pilgrimage magnet that draws visitors from across India.",
+    geography:
+      "Flat Cauvery delta coastline 320 km south of Chennai; extensive backwaters, distributary rivers (Vettar, Vennaru) and shrimp-farm belts. Cyclone-prone coast (Nov-Jan) — the 2004 tsunami hit this district hardest.",
+    economy:
+      "Agriculture (delta paddy — the 'rice bowl' belt), marine fisheries, salt pans and pilgrimage-linked hospitality; the ONGC Cauvery basin operations centre is at Karaikal (adjacent UT) with Nagapattinam service base support.",
+    industries: ["Marine fisheries & aquaculture", "Rice milling & paddy trade", "Salt manufacturing", "Pilgrimage-hospitality (Velankanni)"],
+    tourism: ["Velankanni Basilica shrine complex", "Nagore Hazrat Meeran Sahib Dargah", "Poompuhar (Kaveripoompattinam) ancient port museum", "Vedaranyam salt marsh & bird sanctuary", "Kodiakkarai (Point Calimere) wildlife sanctuary"],
+    famousFood: ["Nagore-style malabar biryani", "Chettinad seafood at coastal dhabas", "Velankanni pilgrim-mess veg thalis", "Delta-paddy ponni rice preparations"],
+    famousTemples: ["Kayarohanaswami Temple, Nagapattinam", "Soundararaja Perumal, Nagapattinam", "Sikkal Singaravelar Murugan", "Thirunallar Saniswaran (adjacent Karaikal — Navagraha)"],
+    airports: ["Tiruchirappalli International Airport (TRZ) — 165 km, primary air gateway", "Chennai International Airport (MAA) — 325 km, alternate"],
+    railwayStations: ["Nagapattinam Junction (NGT)", "Velankanni (VNK) — dedicated pilgrim terminus", "Nagore (NCR)"],
+    nationalHighways: ["NH32 (Chennai-Trichy connects via Thanjavur)", "NH332 (Nagapattinam-Thanjavur-Trichy)", "ECR / SH extends south through Vedaranyam"],
+    busTerminals: ["Nagapattinam New Bus Stand", "Velankanni Bus Stand (24x7 pilgrim services)", "Vedaranyam Bus Stand"],
+    nearbyDistricts: ["Tiruvarur", "Mayiladuthurai", "Karaikal (UT of Puducherry)", "Thanjavur"],
+    popularChennaiRoutes: [
+      { label: "Chennai to Nagapattinam Taxi", slug: "chennai-to-nagapattinam-taxi" },
+      { label: "Chennai to Karaikal Taxi", slug: "chennai-to-karaikal-taxi" },
+      { label: "Chennai to Kumbakonam Taxi", slug: "chennai-to-kumbakonam-taxi" },
+    ],
+    localRentalAvailable: true,
+    outstationNote:
+      "Chennai-Nagapattinam is a 7-7.5 hour drive via NH32 through Villupuram, Ulundurpet and Thanjavur (then east). Most Chennai bookings are 2-day Velankanni pilgrimages combined with Thanjavur Brihadeeswarar and Kumbakonam Navagraha stops — an SUV is the practical minimum for the round trip.",
+    pilgrimageTravel:
+      "Velankanni's Feast of Our Lady (Aug 29-Sep 8) draws over 2 million pilgrims annually — book well in advance and expect road diversions. Nagore Dargah Kanduri festival (14-day Rabi-ul-Akhir) and Thirunallar Saniswaran (Sani Peyarchi) are the other major pulls. Multi-faith 3-day Cauvery-delta circuits are the norm.",
+    businessTravel:
+      "Business travel is limited — ONGC Karaikal service contractors, port and fisheries logistics, and cyclone-recovery / NDMA consultants. Most corporate visitors combine day work with a short Velankanni stop.",
+    medicalTravel:
+      "Government Nagapattinam Medical College Hospital and district GH cover routine care; specialty referrals travel to Thanjavur Medical College (85 km) or Trichy Kauvery Hospital. Karaikal has JIPMER Karaikal for tertiary support.",
+    recommendedVehicles:
+      "SUV (Innova/Crysta) is the default for Chennai-Velankanni family pilgrimages; Tempo Traveller (12-17 seat) is standard for church groups and Cauvery-delta parish tours; Sedan only for last-mile after train arrival at NGT.",
+    travelTips: [
+      "During the Sep feast, Velankanni parking closes 2 km from the basilica — pre-brief your driver on shuttle drop-off zones.",
+      "Cauvery delta November-January is cyclone season — track IMD advisories before finalising travel.",
+      "Combine Nagore Dargah and Velankanni in one morning — they are 12 km apart on the coast.",
+      "Sea food is fresh but oil-heavy; ask for reduced-oil requests at pilgrim-mess kitchens.",
+    ],
+    lastReviewed: today,
+  },
+
+  thoothukudi: {
+    slug: "thoothukudi",
+    name: "Thoothukudi",
+    introduction:
+      "Thoothukudi (Tuticorin) is Tamil Nadu's deep-water port city on the Gulf of Mannar, combining V.O. Chidambaranar Port logistics, the Tiruchendur Murugan temple pilgrimage and the salt-pan and pearl-diving heritage of the Pearl Coast.",
+    geography:
+      "Southern Coromandel coast 590 km south-west of Chennai; hot semi-arid climate with extensive salt pans and pearl-oyster beds in the Gulf of Mannar Marine National Park.",
+    economy:
+      "Port logistics (VOC Port — one of India's 13 major ports), thermal power (NTPC-TNEB, Coastal Energen), copper smelting legacy (Sterlite), fisheries and pearl trade, edible-salt manufacturing (over 70% of Tamil Nadu's output).",
+    industries: ["Port & marine logistics (VOC Port)", "Thermal power generation", "Salt manufacturing", "Marine fisheries & seafood export", "Chemical & petrochemical (SIPCOT)"],
+    tourism: ["Tiruchendur Murugan Temple (2nd Arupadai Veedu)", "Manapadu beach & Holy Cross Church", "Kulasekharapatnam Mutharamman Dasara", "Hare Island & Van Tivu (Gulf of Mannar boat tours)", "Ettayapuram Bharathiyar Memorial"],
+    famousFood: ["Tuticorin macaroon (French-heritage sweet)", "Parotta with Tuticorin fish curry", "Tirunelveli-style halwa (short drive)", "Nazareth-style seafood platters"],
+    famousTemples: ["Tiruchendur Subramanya Swamy Temple (coastal Arupadai Veedu)", "Kulasekharapatnam Mutharamman", "Panchalankurichi (Kattabomman memorial)", "Manapadu Holy Cross shrine"],
+    airports: ["Tuticorin Airport (TCR) — 20 km, direct flights to Chennai/Bengaluru", "Madurai Airport (IXM) — 145 km, alternate"],
+    railwayStations: ["Tuticorin (TN)", "Tirunelveli Junction (TEN) — 55 km, major broad-gauge hub", "Kovilpatti (CVP)"],
+    nationalHighways: ["NH38 (Madurai-Tuticorin)", "NH138 (Tuticorin-Palayamkottai)", "NH44 (Kanyakumari-Kashmir spine passes through Kovilpatti)"],
+    busTerminals: ["Tuticorin New Bus Stand", "Kovilpatti Bus Stand", "Tiruchendur Temple Bus Stand"],
+    nearbyDistricts: ["Tirunelveli", "Tenkasi", "Ramanathapuram", "Virudhunagar"],
+    popularChennaiRoutes: [
+      { label: "Chennai to Tuticorin Taxi", slug: "chennai-to-tuticorin-taxi" },
+      { label: "Chennai to Tirunelveli Taxi", slug: "chennai-to-tirunelveli-taxi" },
+      { label: "Chennai to Madurai Taxi", slug: "chennai-to-madurai-taxi" },
+    ],
+    localRentalAvailable: true,
+    outstationNote:
+      "Chennai-Tuticorin is a 10-11 hour drive (590 km) via NH32 and NH38 through Madurai — most Chennai visitors fly TCR or take the Pearl City / Nellai Express and hire local. When driving, budget 2 days with a Madurai overnight; SUV or Tempo Traveller is standard for group pilgrimages.",
+    pilgrimageTravel:
+      "Tiruchendur Subramanya Swamy is the second of Murugan's six Arupadai Veedu and the only coastal one — Skanda Sashti (Oct-Nov) and Vaikasi Visakham draw peak crowds. Standard south-TN Murugan circuits combine Tiruchendur with Palani, Swamimalai and Thiruparankundram.",
+    businessTravel:
+      "VOC Port operations, container-logistics agents, thermal-power contractors and SIPCOT chemical firms drive steady weekday travel. Corporate visitors typically fly TCR and hire a Sedan/SUV for the day; multi-day audits favour Madurai-based drivers with the region.",
+    medicalTravel:
+      "Government Tuticorin Medical College and District Government Hospital handle routine care; specialty referrals go to Tirunelveli Government Medical College (55 km) or Madurai Meenakshi Mission / Apollo. Kovilpatti has a growing private hospital cluster.",
+    recommendedVehicles:
+      "Sedan (Etios/Dzire) for TCR airport transfers and city meetings; SUV (Innova/Crysta) for Tiruchendur pilgrimage day trips and coastal tours; Tempo Traveller for Arupadai Veedu 5-6 day group pilgrimages.",
+    travelTips: [
+      "Tiruchendur temple opens at 5 AM — early darshan avoids the coastal midday heat.",
+      "Coastal wind at Tiruchendur / Manapadu is strong year-round; secure loose items during beach visits.",
+      "TCR flights are limited (mainly IndiGo Chennai/Bengaluru) — book direction-flexibly around Madurai.",
+      "Salt-pan viewing is best late afternoon when the crystallisation ponds glow pink.",
+    ],
+    lastReviewed: today,
+  },
+
+  ramanathapuram: {
+    slug: "ramanathapuram",
+    name: "Ramanathapuram",
+    introduction:
+      "Ramanathapuram is the tail-end coastal district that carries pilgrims to Rameswaram — one of the Char Dham and a Jyotirlinga — across the Pamban rail-road bridge to Dhanushkodi, the abandoned town at India's south-eastern tip.",
+    geography:
+      "Dry coastal plain and Palk Bay coastline 555 km south of Chennai; Pamban island (Rameswaram) connects via the 2.3 km Pamban road bridge and the historic Pamban rail bridge. Semi-arid climate with thorn-scrub inland.",
+    economy:
+      "Pilgrimage-tourism (Rameswaram), marine fisheries and seaweed farming, chank (conch) trade, dry-land agriculture (chillies at Ramnad, coconut) and salt.",
+    industries: ["Pilgrimage-hospitality (Rameswaram)", "Marine fisheries (Mandapam, Rameswaram)", "Chilli trade (Ramnad Mundu chilli — GI-tagged)", "Seaweed & salt"],
+    tourism: ["Ramanathaswamy Temple, Rameswaram (12th Jyotirlinga)", "Dhanushkodi (ghost town + Ram Setu view)", "Pamban Bridge & new Vertical Lift Bridge", "APJ Abdul Kalam Memorial, Rameswaram", "Ramanathapuram Ramalinga Vilasam palace"],
+    famousFood: ["Ramnad Mundu chilli-based fish curry", "Rameswaram fried seafood", "Kilakarai Muslim biryani", "Palm-jaggery neer & panagam"],
+    famousTemples: ["Ramanathaswamy Temple, Rameswaram (Dwadasa Jyotirlinga + Char Dham)", "Devipattinam Navabashanam (Navagraha in the sea)", "Uthirakosamangai Mangalanathaswamy", "Erwadi dargah (Kilakarai)"],
+    airports: ["Madurai Airport (IXM) — 170 km, primary gateway", "Tuticorin Airport (TCR) — 145 km, alternate"],
+    railwayStations: ["Rameswaram (RMM)", "Ramanathapuram (RMD)", "Mandapam (MMM)", "Paramakkudi (PMK)"],
+    nationalHighways: ["NH87 (Rameswaram-Madurai-Kochi)", "NH32 spurs via Manamadurai", "ECR / SH extends coastwise"],
+    busTerminals: ["Rameswaram Bus Terminus", "Ramanathapuram New Bus Stand", "Paramakkudi Bus Stand"],
+    nearbyDistricts: ["Sivaganga", "Pudukkottai", "Thoothukudi", "Virudhunagar"],
+    popularChennaiRoutes: [
+      { label: "Chennai to Rameswaram Taxi", slug: "chennai-to-rameswaram-taxi" },
+      { label: "Chennai to Madurai Taxi", slug: "chennai-to-madurai-taxi" },
+      { label: "Chennai to Sivagangai Taxi", slug: "chennai-to-sivagangai-taxi" },
+    ],
+    localRentalAvailable: true,
+    outstationNote:
+      "Chennai-Rameswaram is a 10-11 hour drive (555 km) via NH32/NH87 through Trichy and Madurai. Most bookings run 3 days: Chennai-Madurai halt-Rameswaram-Dhanushkodi-return. Innova/Crysta is the standard vehicle; Tempo Traveller for family darshan groups of 10+.",
+    pilgrimageTravel:
+      "Ramanathaswamy is simultaneously a Char Dham site and one of the 12 Jyotirlingas — the 22 theerthams (sacred wells) inside the temple are core to the pilgrimage. Devotees traditionally bathe at Agni Theertham (sea) before darshan. Combine with Devipattinam Navagraha in-sea worship on Amavasai days.",
+    businessTravel:
+      "Business travel is thin — fisheries co-operatives, seaweed exporters, chilli-mandi traders at Ramnad and the naval-coastguard establishments at Mandapam. Corporate visits are usually 1-day drives from Madurai.",
+    medicalTravel:
+      "Government Ramanathapuram Medical College Hospital and Rameswaram GH handle routine care; tertiary referrals travel to Madurai (Meenakshi Mission, Apollo Speciality, Vadamalayan) 170 km away.",
+    recommendedVehicles:
+      "SUV (Innova/Crysta) is standard for 5-7 pax Rameswaram family pilgrimages; Tempo Traveller (12-17 seat) for extended family groups; Sedan viable only for train-arrival last-mile from RMM station.",
+    travelTips: [
+      "Ramanathaswamy temple opens 5 AM — the 22-theertham ritual takes 90 minutes and is best done before 8 AM.",
+      "Dhanushkodi road (Pamban to land's end, 18 km) is single-lane through sand — hire vans/jeeps at Rameswaram, don't take sedans past the checkpoint.",
+      "Pamban bridge crosswind advisories close vehicles occasionally during cyclone season; check IMD Nov-Jan.",
+      "Carry cash — Dhanushkodi and Devipattinam have limited card/UPI acceptance.",
+    ],
+    lastReviewed: today,
+  },
+
+  virudhunagar: {
+    slug: "virudhunagar",
+    name: "Virudhunagar",
+    introduction:
+      "Virudhunagar is the industrial-mercantile heart of southern Tamil Nadu, best known for the Sivakasi fireworks, matchbox and offset-printing cluster, and the Srivilliputhur Andal temple that gives the state its official emblem.",
+    geography:
+      "Dry, hot rain-shadow plains 500 km south-west of Chennai; the Western Ghats' Srivilliputhur-Sathuragiri hills rise on the western edge and host the Meghamalai reserve forest.",
+    economy:
+      "Fireworks (~90% of India's output at Sivakasi), safety matches, offset & calendar printing (Sivakasi is India's largest printing cluster), edible-oil trade, cotton spinning.",
+    industries: ["Fireworks manufacturing (Sivakasi)", "Safety matches", "Offset / packaging printing", "Cotton textiles & spinning", "Edible-oil trade (Aruppukottai)"],
+    tourism: ["Srivilliputhur Andal Temple (state emblem gopuram)", "Sathuragiri Sundara Mahalingam (trek)", "Ayyanar Falls (Rajapalayam)", "Grizzled Giant Squirrel Sanctuary, Srivilliputhur", "Kariapatti heritage temples"],
+    famousFood: ["Virudhunagar parotta + salna (regional icon)", "Srivilliputhur Palkova (GI-tagged milk sweet)", "Rajapalayam-style mutton chukka", "Sivakasi filter coffee"],
+    famousTemples: ["Srivilliputhur Andal Temple (Divya Desam)", "Nava Tirupathi (nine Vishnu temples via nearby Tenkasi/Tirunelveli belt)", "Sathuragiri Sundara Mahalingam", "Vaidyanathaswamy, Srivilliputhur"],
+    airports: ["Madurai Airport (IXM) — 75 km, primary gateway", "Tuticorin Airport (TCR) — 120 km, alternate"],
+    railwayStations: ["Virudhunagar Junction (VPT)", "Sivakasi (SVKS)", "Rajapalayam (RJPM)", "Srivilliputhur (SVPR)"],
+    nationalHighways: ["NH44 (Kanyakumari-Kashmir spine)", "NH38 (Madurai-Tuticorin)", "NH785 (Virudhunagar-Sankarankovil)"],
+    busTerminals: ["Virudhunagar Bus Stand", "Sivakasi Bus Stand", "Rajapalayam Bus Stand"],
+    nearbyDistricts: ["Madurai", "Ramanathapuram", "Tenkasi", "Thoothukudi", "Theni"],
+    popularChennaiRoutes: [
+      { label: "Chennai to Madurai Taxi", slug: "chennai-to-madurai-taxi" },
+      { label: "Chennai to Tirunelveli Taxi", slug: "chennai-to-tirunelveli-taxi" },
+      { label: "Chennai to Rameswaram Taxi", slug: "chennai-to-rameswaram-taxi" },
+    ],
+    localRentalAvailable: true,
+    outstationNote:
+      "Chennai-Virudhunagar is a 9-10 hour drive (500 km) via NH32 and NH44 through Madurai; most visitors fly Madurai and pick up a Sedan/SUV for the 75-minute Sivakasi transfer. B2B fireworks and printing buyers typically make 1-2 day trips built around Sivakasi factory audits.",
+    pilgrimageTravel:
+      "Srivilliputhur Andal Temple is a Divya Desam and the birthplace of Aandal — Aadi Pooram and Margazhi Neerattam festivals are the peak dates. Sathuragiri trek (Sundara Mahalingam) draws Shaiva pilgrims on Pournami nights and requires early-morning starts from Watrap.",
+    businessTravel:
+      "Sivakasi fireworks factories (over 1,000 licensed units), offset printers (calendars, textbooks, packaging) and cotton mills at Rajapalayam bring national B2B buyers year-round — peak season is Aug-Oct pre-Diwali. Corporate travellers fly IXM, use a Sedan for city meetings, or Tempo Traveller for buyer delegations.",
+    medicalTravel:
+      "Government Virudhunagar Medical College Hospital and Rajapalayam district facilities anchor local care; tertiary specialist care routes to Madurai Meenakshi Mission, Apollo Speciality and Vadamalayan hospitals (75-90 minutes away).",
+    recommendedVehicles:
+      "Sedan (Etios/Dzire) for 1-4 pax Sivakasi factory visits and IXM transfers; SUV (Innova/Crysta) for buyer delegations and 5-7 pax pilgrim families; Tempo Traveller for Andal-Nava Tirupathi group circuits.",
+    travelTips: [
+      "Sivakasi factory visits require prior appointments and photo-ID — no unannounced walk-ins.",
+      "Diwali stock rush (Aug-Sep) doubles hotel rates in Sivakasi and Virudhunagar — book early.",
+      "Sathuragiri trek is 6 km each way with steep gradients — start by 5 AM and carry water.",
+      "Summer (April-June) surface temperatures exceed 42°C — insist on a well-serviced cab with reliable AC.",
+    ],
+    lastReviewed: today,
+  },
+
+  karur: {
+    slug: "karur",
+    name: "Karur",
+    introduction:
+      "Karur sits on the banks of the Amaravati and Kaveri rivers in the Kongu region, powering Tamil Nadu's home-textiles export economy — bed linens, kitchen textiles and towels from Karur reach retailers across Europe and North America.",
+    geography:
+      "Central Kongu plains 375 km south-west of Chennai on the Kaveri; flat cotton-growing tract with the Kadavur hills to the south. Hot dry summers, mild Nov-Feb.",
+    economy:
+      "Home-textiles export (bed linen, towels, kitchen fabrics — India's largest cluster), bus-body building (Karur is India's largest bus-body building hub), paper mills, transport & logistics.",
+    industries: ["Home textiles & made-ups export", "Bus-body building (Karur = 'body-building capital')", "Paper & pulp", "Cotton spinning", "Handloom (Kaveri belt)"],
+    tourism: ["Kadavur Reserve Forest (slender loris habitat)", "Mayanur Kaveri barrage", "Pasupathi Falls (via Kulithalai)", "Rockfort views along Kaveri", "Vengamedu Amman festivals"],
+    famousFood: ["Karur biryani (Kongu style)", "Kaveri-belt fish curry", "Kongunadu kari virundhu", "Filter coffee at Court Road"],
+    famousTemples: ["Pasupatheeswarar Temple, Karur", "Kaliyugavaradar Perumal, Karur", "Mahalakshmi Temple, Thiruverumbur (near Karur-Trichy border)", "Kulithalai Kadambavaneswarar"],
+    airports: ["Tiruchirappalli International Airport (TRZ) — 80 km, primary gateway", "Coimbatore International Airport (CJB) — 130 km", "Madurai Airport (IXM) — 160 km"],
+    railwayStations: ["Karur Junction (KRR)", "Kulithalai (KLT)", "Pugalur (PGR)"],
+    nationalHighways: ["NH44 (Kanyakumari-Kashmir spine)", "NH38 (Karur-Trichy-Chennai via Tollway)", "NH81 (Karur-Coimbatore)"],
+    busTerminals: ["Karur Central Bus Terminus", "Kulithalai Bus Stand"],
+    nearbyDistricts: ["Tiruchirappalli", "Namakkal", "Erode", "Dindigul"],
+    popularChennaiRoutes: [
+      { label: "Chennai to Karur Taxi", slug: "chennai-to-karur-taxi" },
+      { label: "Chennai to Trichy Taxi", slug: "chennai-to-trichy-taxi" },
+      { label: "Chennai to Coimbatore Taxi", slug: "chennai-to-coimbatore-taxi" },
+    ],
+    localRentalAvailable: true,
+    outstationNote:
+      "Chennai-Karur is a 6-6.5 hour drive (375 km) via NH32/NH38 through Trichy on the six-lane tollway. Home-textile export buyers typically fly TRZ and drive 80 minutes to Karur — Sedan for single-buyer trips, Innova/Crysta for delegation visits combining factory + Trichy overnight.",
+    pilgrimageTravel:
+      "Local pilgrimage is modest — Pasupatheeswarar and Kaliyugavaradar are the town's twin anchor temples. Most Chennai groups treat Karur as a stopover on Kaveri-belt circuits combining Srirangam, Thiruvanaikaval and Namakkal Anjaneyar.",
+    businessTravel:
+      "Karur's home-textile export cluster (over 800 exporters, ~₹20,000 crore annual turnover) drives year-round B2B travel from European and US buyers; bus-body units serve national OEM contracts. Peak activity is Aug-Nov and Jan-Mar ahead of retail-season shipments.",
+    medicalTravel:
+      "Government Karur Medical College Hospital and Vijaya Hospital cover routine care; tertiary specialist referrals route to Trichy Kauvery/Apollo (80 km) or Coimbatore's KMCH/PSG cluster (130 km).",
+    recommendedVehicles:
+      "Sedan (Etios/Dzire) for 1-4 pax buyer visits and airport transfers; SUV (Innova/Crysta) for 5-7 pax buyer delegations and multi-factory tours; Tempo Traveller for large sourcing teams combining Karur-Erode-Tirupur textile circuits.",
+    travelTips: [
+      "Factory audits require prior appointment — Karur exporters cluster around Thennilai, Athur and Vengamedu roads.",
+      "NH38 six-lane tollway from Chennai to Trichy is fastest — budget ~₹700 in tolls one way.",
+      "Combine Karur with Erode (75 km) and Tirupur (150 km) for full home-textile sourcing circuits.",
+      "Summer temperatures reach 40-42°C May-June — ensure the cab AC has been recently serviced.",
+    ],
+    lastReviewed: today,
+  },
+
+  tenkasi: {
+    slug: "tenkasi",
+    name: "Tenkasi",
+    introduction:
+      "Tenkasi — 'Kasi of the South' — sits at the foot of the Western Ghats, gateway to the Courtallam (Kutralam) waterfalls and home to the Kasi Viswanathar temple modelled on Varanasi's Vishwanath shrine.",
+    geography:
+      "Ghat-foothills district 620 km south-west of Chennai; the Chittar river drains east from the Western Ghats. Cool monsoon climate (June-Sep) driven by the western ghats' orographic rainfall — Courtallam's peak tourism season.",
+    economy:
+      "Ghat tourism (Courtallam is South India's premier waterfall destination), agriculture (paddy, banana, coconut), handloom cotton (Sengottai), and Sathankulam-belt small industry.",
+    industries: ["Waterfall & wellness tourism (Courtallam)", "Handloom cotton (Sengottai)", "Banana & coconut trade", "Small-scale paper & jaggery"],
+    tourism: ["Courtallam (Kutralam) waterfalls — Main, Five, Old, Tiger, Honey, Fruit falls", "Kasi Viswanathar Temple, Tenkasi", "Puliyarai / Ayyanar Falls trek", "Papanasam Agasthiyar Falls (border with Tirunelveli)", "Western Ghats trekking (Kadayam)"],
+    famousFood: ["Tirunelveli-Sengottai halwa", "Nendran banana fry", "Kutralam pilgrim-mess sambar-rice", "Palm-jaggery panagam"],
+    famousTemples: ["Kasi Viswanathar Temple, Tenkasi", "Ulaganatha Swamy, Sengottai", "Papanasam Agasthiyar Temple (waterfall shrine)", "Sankarankovil Sankaranarayana (adjacent)"],
+    airports: ["Thoothukudi Airport (TCR) — 90 km, alternate", "Thiruvananthapuram International Airport (TRV, Kerala) — 90 km, often the cheapest inbound", "Madurai Airport (IXM) — 190 km"],
+    railwayStations: ["Tenkasi Junction (TSI)", "Sengottai (SCT)", "Sankarankovil (SKV)"],
+    nationalHighways: ["NH744 (Kollam-Tirumangalam via Sengottai — the Kerala gap)", "NH38 branch via Tirunelveli"],
+    busTerminals: ["Tenkasi New Bus Stand", "Courtallam Bus Stand (monsoon peak)", "Sengottai Bus Stand"],
+    nearbyDistricts: ["Tirunelveli", "Virudhunagar", "Thoothukudi", "Kollam (Kerala)"],
+    popularChennaiRoutes: [
+      { label: "Chennai to Tirunelveli Taxi", slug: "chennai-to-tirunelveli-taxi" },
+      { label: "Chennai to Madurai Taxi", slug: "chennai-to-madurai-taxi" },
+      { label: "Chennai to Kanyakumari Taxi", slug: "chennai-to-kanyakumari-taxi" },
+    ],
+    localRentalAvailable: true,
+    outstationNote:
+      "Chennai-Tenkasi is a 12-13 hour drive (620 km) — most Chennai visitors take the overnight Ananthapuri / Podhigai Express to Tenkasi and hire a local Sedan/Innova. Direct road bookings are rare and usually built as 4-day Kanyakumari-Kutralam circuits.",
+    pilgrimageTravel:
+      "Kasi Viswanathar Temple mirrors Varanasi's Vishwanath — Aadi and Karthigai are peak festival months. Combine with Sankarankovil Sankaranarayana (13 km) and the Nava Tirupathi Vishnu circuit for a full south-TN pilgrimage weekend.",
+    businessTravel:
+      "Business travel is minimal — handloom clusters at Sengottai and small paper/agri-processing units. Most weekday cab bookings are government-line administrative visits.",
+    medicalTravel:
+      "Government Tenkasi Medical College and Sengottai facilities handle routine care; specialty care routes to Tirunelveli Medical College (60 km) or Kerala's Kollam district hospitals (60 km via Aryankavu pass).",
+    recommendedVehicles:
+      "Sedan (Etios/Dzire) for 1-4 pax Courtallam families arriving by train; SUV (Innova/Crysta) for 5-7 pax multi-waterfall + temple circuits; Tempo Traveller for extended-family monsoon-season group trips.",
+    travelTips: [
+      "Courtallam peak season is late-June to mid-September when Western Ghats rainfall is strongest — book stays 3-4 weeks ahead.",
+      "Waterfall bathing timings are 5:30 AM-6 PM at Main Falls; women's separate enclosures at Old Falls.",
+      "Ghat roads via Sengottai to Punalur (Kerala) are narrow — avoid at night and during heavy monsoon.",
+      "Combine Courtallam with Kanyakumari (170 km) for a rewarding Ghats-to-coast weekend.",
+    ],
+    lastReviewed: today,
+  },
+
+  tirupathur: {
+    slug: "tirupathur",
+    name: "Tirupathur",
+    introduction:
+      "Tirupathur is Tamil Nadu's leather-export gateway around the Ambur-Vaniyambadi cluster and the weekend hill-station gateway to Yelagiri — one of the most accessible ghat destinations from both Chennai and Bengaluru.",
+    geography:
+      "Palar-basin district 240 km west of Chennai between the Javadi and Yelagiri hills; NH48 (Chennai-Bengaluru old alignment) and NH44 (new golden quadrilateral) both traverse the district. Yelagiri hill-station sits at 1,410 m.",
+    economy:
+      "Leather goods and finished-leather export (Ambur-Vaniyambadi is India's largest tanning cluster after Kanpur), Ambur-style Muslim biryani hospitality, weekend hill-station tourism (Yelagiri), sericulture.",
+    industries: ["Leather tanning & finished goods (Ambur-Vaniyambadi)", "Footwear export", "Sericulture (Vaniyambadi)", "Hospitality (Yelagiri)"],
+    tourism: ["Yelagiri hill-station (Punganur lake, Nature Park, Swamimalai Hills trek)", "Jalagamparai Falls (Yelagiri)", "Amirthi Zoological Park (border of Vellore)", "Vainu Bappu Observatory (Kavalur — India's largest optical telescope)"],
+    famousFood: ["Ambur Star biryani (heritage seeraga-samba dum biryani)", "Vaniyambadi mutton chukka", "Yelagiri hill-station ragi mudde", "Tirupathur bakery goods"],
+    famousTemples: ["Vengaimman Kovil, Tirupathur", "Yelagiri Murugan Temple", "Ratnagireeswarar, Vaniyambadi", "Sri Adhikesava Perumal (nearby)"],
+    airports: ["Kempegowda International Airport, Bengaluru (BLR) — 165 km, alternate", "Chennai International Airport (MAA) — 245 km, primary gateway"],
+    railwayStations: ["Jolarpettai Junction (JTJ) — a major broad-gauge junction on Chennai-Bengaluru", "Vaniyambadi (VN)", "Ambur (AB)", "Tirupattur (TPT)"],
+    nationalHighways: ["NH44 (Chennai-Bengaluru golden quadrilateral)", "NH48 (Chennai-Krishnagiri old alignment)", "NH77 spurs"],
+    busTerminals: ["Tirupathur Bus Stand", "Vaniyambadi Bus Stand", "Ambur Bus Stand", "Yelagiri (Athanavur) Bus Stand"],
+    nearbyDistricts: ["Vellore", "Krishnagiri", "Ranipet", "Salem"],
+    popularChennaiRoutes: [
+      { label: "Chennai to Yelagiri Taxi", slug: "chennai-to-yelagiri-taxi" },
+      { label: "Chennai to Vellore Taxi", slug: "chennai-to-vellore-taxi" },
+      { label: "Chennai to Bangalore Taxi", slug: "chennai-to-bangalore-taxi" },
+    ],
+    localRentalAvailable: true,
+    outstationNote:
+      "Chennai-Tirupathur is a 4-4.5 hour drive (240 km) via NH48/NH44 through Vellore. Yelagiri hairpin climb (14 bends) adds 45 minutes from the base at Ponneri. Weekend Yelagiri traffic peaks Sat morning and Sun evening — Innova/Crysta is the practical minimum for the ghat ascent with 5-7 pax luggage.",
+    pilgrimageTravel:
+      "Local pilgrimage focus is limited — Yelagiri Murugan and the Vengaimman temple are the main draws. Most Chennai visitors treat Tirupathur/Yelagiri as a weekend leisure trip rather than a darshan circuit.",
+    businessTravel:
+      "Ambur-Vaniyambadi tanneries and footwear exporters (Farida Group, Florind Shoes, KH Group) generate steady European buyer flow. Corporate visitors typically drive down from Chennai in a Sedan/SUV, or combine Bengaluru arrivals with a 2.5-hour drive from BLR.",
+    medicalTravel:
+      "Government Tirupathur Medical College Hospital and district GH handle routine care; tertiary specialist care routes to Vellore CMC (55 km) — one of India's premier multi-specialty hospitals — which is the primary reason patients from the district reach Vellore.",
+    recommendedVehicles:
+      "Sedan (Etios/Dzire) for 1-4 pax leather-buyer trips and Ambur-Vaniyambadi meetings; SUV (Innova/Crysta) for Yelagiri weekend families of 5-7 with luggage; Tempo Traveller for corporate offsites at Yelagiri resorts.",
+    travelTips: [
+      "Yelagiri hairpin bends can trigger motion sickness — take a mid-way stop at Ponneri view-point.",
+      "December-January nights at Yelagiri drop to 10-12°C — carry warm layers.",
+      "Ambur biryani halts on NH44 (Star, Rahmaniya) can add 30-45 minutes on weekends — plan lunch around 12:30 PM.",
+      "Vainu Bappu Observatory visits require advance permission from IIA — plan a week ahead.",
+    ],
+    lastReviewed: today,
+  },
 };
 
 export function getDistrictKnowledge(slug: string | undefined): DistrictKnowledge | undefined {
   if (!slug) return undefined;
   return districtKnowledge[slug.toLowerCase().trim()];
 }
+
