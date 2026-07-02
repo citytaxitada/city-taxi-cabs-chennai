@@ -383,9 +383,7 @@ function CoverageSection({
   icon: Icon,
   data,
 }: {
-  // Accept any lucide-react icon (ForwardRefExoticComponent) — using a
-  // loose component type keeps TSGO happy across React 18 + lucide typings.
-  icon: React.ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" | "false" }>;
+  icon: React.ElementType;
   data: { label: string; intro: string; items: Array<{ name: string; href?: string; note?: string }> };
 }) {
   const id = data.label.toLowerCase().replace(/[^a-z0-9]+/g, "-");
