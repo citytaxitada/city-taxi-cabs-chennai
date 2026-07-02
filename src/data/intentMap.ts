@@ -115,6 +115,15 @@ export const intentMap: IntentEntry[] = [
     primaryQuery: "chennai travel blog",
     h1Hint: "City Cabs Chennai Blog — Travel Tips & Route Advisories",
   },
+  {
+    path: "/service-network",
+    intent: "Informational",
+    serviceType: "TaxiServiceNetworkHub",
+    uniqueOpening:
+      "Enterprise transportation knowledge hub covering 30+ Chennai localities, 23 Tamil Nadu districts, six regional airports, railway junctions and industrial, pilgrimage, medical & corporate corridors.",
+    primaryQuery: "chennai cab service network",
+    h1Hint: "Service Network — Cabs Chennai Transportation Coverage",
+  },
 ];
 
 const transactionalInformationalHybrid: SearchIntent = "Transactional+Informational";

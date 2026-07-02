@@ -114,6 +114,7 @@ const Footer = () => {
             <Link to="/locations" className="text-muted-foreground hover:text-primary transition-colors py-1">Locations</Link>
             <Link to="/routes" className="text-muted-foreground hover:text-primary transition-colors py-1">Routes</Link>
             <Link to="/tamil-nadu" className="text-muted-foreground hover:text-primary transition-colors py-1">Tamil Nadu Routes</Link>
+            <Link to="/service-network" className="text-muted-foreground hover:text-primary transition-colors py-1">Service Network</Link>
             <Link to="/tariff" className="text-muted-foreground hover:text-primary transition-colors py-1">Tariff</Link>
             <Link to="/faq" className="text-muted-foreground hover:text-primary transition-colors py-1">FAQ</Link>
             <Link to="/blog" className="text-muted-foreground hover:text-primary transition-colors py-1">Blog</Link>

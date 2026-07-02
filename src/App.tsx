@@ -50,6 +50,7 @@ const Sitemap = lazy(() => import("./pages/Sitemap"));
 const AirportTransfers = lazy(() => import("./pages/AirportTransfers"));
 const IndexNowKey = lazy(() => import("./pages/IndexNowKey"));
 const Review = lazy(() => import("./pages/Review"));
+const ServiceNetwork = lazy(() => import("./pages/ServiceNetwork"));
 
 // New Route & Service Pages
 const ChennaiToPondicherryTaxi = lazy(() => import("./pages/ChennaiToPondicherryTaxi"));
@@ -218,6 +219,7 @@ const App = () => (
               Direct hits are 301'd inside TNLocationPage; SPA catch-all handles unknowns. */}
           <Route path="/sitemap" element={<Suspense fallback={<PageLoader />}><Sitemap /></Suspense>} />
           <Route path="/airport-transfers" element={<Suspense fallback={<PageLoader />}><AirportTransfers /></Suspense>} />
+          <Route path="/service-network" element={<Suspense fallback={<PageLoader />}><ServiceNetwork /></Suspense>} />
           
           {/* Outstation Route Pages — unified pattern: /chennai-to-{dest}-taxi */}
           <Route path="/chennai-to-pondicherry-taxi" element={<Suspense fallback={<PageLoader />}><ChennaiToPondicherryTaxi /></Suspense>} />
