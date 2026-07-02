@@ -83,6 +83,7 @@ const pages = [
   { path: '/round-trip-taxi-chennai', priority: '0.9', changefreq: 'weekly' },
   // Tier-2 secondary services + hubs
   { path: '/services', priority: '0.8', changefreq: 'weekly' },
+  { path: '/service-network', priority: '0.7', changefreq: 'monthly' },
   { path: '/routes', priority: '0.8', changefreq: 'weekly' },
   { path: '/locations', priority: '0.8', changefreq: 'weekly' },
   { path: '/luxury-car-rental-chennai', priority: '0.8', changefreq: 'weekly' },
@@ -260,6 +261,7 @@ const locationUrls = [
 const PRIORITY_PATHS = new Set([
   '/', '/about', '/tariff', '/airport-transfers', '/outstation-taxi-chennai',
   '/one-way-cab-chennai', '/cab-booking-chennai', '/hotel-comparison',
+  '/service-network',
   '/terms-conditions', '/cancellation-policy',
   '/chennai-to-bangalore-taxi', '/chennai-to-pondicherry-taxi',
   '/chennai-to-pondicherry-one-way-taxi', '/chennai-to-pondicherry-round-trip-taxi',
