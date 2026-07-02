@@ -1,68 +1,150 @@
-## Batch B4 — +10 Tamil Nadu District Authority Hubs (Demand-ranked, Travel-focused)
 
-Strictly additive, audit-gated. Same surface as B3: appends to `src/data/districtKnowledge.ts` and renders via the existing `DistrictKnowledgeBlock` travel card stack. No interface, schema, route, audit, or component changes.
+# Phase 2.5 — Enterprise Service Network Knowledge Hub
 
-After B4 the curated district count moves to **23 of 24 indexable** districts (only Kallakurichi deferred to a later batch as the lowest-demand entry in the indexable set).
+Build **one** new canonical authority page at `/service-network` that consolidates the entire transport network into a single semantic hub. Fully additive — no changes to booking, pricing, routing, existing schema, or existing audits. Reuses every knowledge dataset and component already shipped in Phase 1 + B1–B4.
 
-### Scope — ranked by your demand criteria
+---
 
-Ranking weights: search/taxi demand, pilgrimage pull, tourism pull, industrial/business pull, Chennai connectivity.
+## Scope
 
-| # | Slug | District | Primary demand driver |
-|---|------|----------|----------------------|
-| 1 | `krishnagiri` | Krishnagiri | Hosur industrial corridor (NH44), Chennai-Bangalore axis, mango trade |
-| 2 | `villupuram` | Villupuram | ECR junction, Auroville/Gingee gateway, NH32 pivot |
-| 3 | `cuddalore` | Cuddalore | ECR coast, Chidambaram Nataraja pilgrimage, SIPCOT industrial |
-| 4 | `nagapattinam` | Nagapattinam | Velankanni basilica pilgrimage, Nagore dargah, delta tourism |
-| 5 | `thoothukudi` | Thoothukudi | VOC port, Tiruchendur Murugan pilgrimage, industrial logistics |
-| 6 | `ramanathapuram` | Ramanathapuram | Rameswaram Jyotirlinga pilgrimage, Dhanushkodi tourism |
-| 7 | `virudhunagar` | Virudhunagar | Sivakasi fireworks/printing B2B, Srivilliputhur Andal temple |
-| 8 | `karur` | Karur | Home-textiles export hub, Kongu region pivot, NH44 |
-| 9 | `tenkasi` | Tenkasi | Courtallam falls tourism, Kasi Viswanathar pilgrimage |
-| 10 | `tirupathur` | Tirupathur | Ambur leather export cluster, Yelagiri hill-station gateway |
+- **New page:** `/service-network` (CollectionPage — canonical parent hub for districts, localities, routes, airports, industries, pilgrimage, tourism, medical, corporate).
+- **New route registration:** `src/App.tsx` + lazy import.
+- **New prerender entry:** `scripts/vite-plugin-prerender.mjs` (title/description/canonical/OG + full linked @graph).
+- **New sitemap entry:** `scripts/generate-sitemaps.mjs` → added to `sitemap-priority.xml` with `priority=0.9`.
+- **New audit report:** `audits/phase2-5-service-network-report.md`.
+- **No edits** to: pricing, booking flow, admin, edge functions, existing routes, existing schemas, existing audit scripts (they'll pick this URL up automatically since they walk `dist/`).
 
-Deferred (lowest-demand indexable district, picked up in B5 alongside any Phase-2 widening): `kallakurichi`.
+---
 
-Existing 13 curated entries untouched.
+## Page Architecture
 
-### Implementation
+Single React page (`src/pages/ServiceNetwork.tsx`) composed **entirely of existing components + curated datasets already in the repo**:
 
-1. Append 10 new entries to the `districtKnowledge` map in `src/data/districtKnowledge.ts`. Each entry uses the full B3 travel-focused shape:
-   - Unique 2–3 sentence intro framed around travel intent.
-   - Geography, economy, industries (with explicit "why business travellers come" angle).
-   - Tourism, food, temples (with pilgrimage-travel framing).
-   - Airports (primary + nearest), railway (onward connectivity from Chennai), highways (taxi routing logic), bus terminals, nearby districts.
-   - `popularRoutes` validated against the live `allRoutes` registry — only existing `/chennai-to-{x}-taxi` slugs. Where no direct route page exists, link via the nearest covered hub (e.g. Tirupathur via `chennai-to-vellore-taxi`/`chennai-to-hosur-taxi`; Karur via `chennai-to-trichy-taxi`/`chennai-to-coimbatore-taxi`; Tenkasi via `chennai-to-tirunelveli-taxi`; Ramanathapuram via `chennai-to-rameswaram-taxi` if present else `chennai-to-madurai-taxi`).
-   - `outstationNote` (distance from Chennai, drive time, ideal departure window, recommended vehicle).
-   - Five travel fields: `pilgrimageTravel`, `businessTravel`, `medicalTravel`, `recommendedVehicles`, `travelTips[]`.
+```text
+Hero (network philosophy — factual, no sales copy)
+  ↓
+Coverage Overview (TN → Districts → Localities → Routes → Booking hierarchy)
+  ↓
+Chennai Coverage        → chennaiLocalities.ts + localityKnowledge.ts (zones)
+  ↓
+Tamil Nadu Coverage     → districtKnowledge.ts (all curated districts)
+  ↓
+Airport Network         → MAA / TRZ / IXM / CJB / TCR / PNY
+  ↓
+Railway Network         → Central, Egmore, Tambaram, Katpadi, TPJ, MDU, CBE, SA
+  ↓
+Industrial Network      → Sri City, MWC, SIPCOT, Foxconn, OMR, Guindy, Ambattur, Oragadam, TIDEL
+  ↓
+Pilgrimage Network      → Tirupati, Rameswaram, Velankanni, Palani, Madurai, Kanchipuram…
+  ↓
+Tourism Network         → Mahabalipuram, Pondicherry, Yelagiri, Yercaud, Kodai, Courtallam, Kanyakumari
+  ↓
+Medical Travel          → CMC Vellore, Apollo, MIOT, SRMC, Sankara Nethralaya
+  ↓
+Corporate Travel        → employee / factory / industrial visit / exec transfers
+  ↓
+Route Network           → Most Popular / Longest / Pilgrimage / Weekend / Business / Airport
+  ↓
+Internal Knowledge Graph (visual hierarchy — CSS/SVG, no JS lib)
+  ↓
+Quick Facts · Coverage Stats · Comparison Tables · Checklists · Glossary · Timeline · Operational Workflow
+  ↓
+FAQ (visible → FAQPage schema)
+  ↓
+EEATBlock (reuses eeatFacts.ts)
+  ↓
+AICitationStack + TopicGraphBlock (reused)
+```
 
-2. Editorial discipline (per your final rule — every section must answer "how does this help someone travelling to/from/within this district?"):
-   - No copy-pasted phrasing across districts.
-   - Cross-district landmarks marked as "nearest" / "via" (e.g. Velankanni → "nearest major airport TRZ ~140 km"; Rameswaram → "MDU railhead 165 km, nearest airport IXM"; Sivakasi → "MDU airport ~85 km").
-   - Facts verified against authoritative sources (district admin sites, IRCTC station codes, NHAI corridor numbers, ASI temple listings, official tourism boards). Anything not confidently verifiable is omitted, not approximated.
+Every district/locality/destination link points to an existing page — no orphan links, no new URLs.
 
-3. No changes to: `DistrictKnowledge` interface (B3 already covers all needed fields), `DistrictKnowledgeBlock.tsx`, `TNLocationPage.tsx`, entity graph, audit scripts, sitemap generators, routing, edge functions, booking/pricing/admin/auth/payments.
+---
 
-### Validation
+## Schema Strategy (single linked @graph, zero duplication)
 
-- `bun run build` — must produce 158 prerendered routes with no new warnings.
-- `bun run audit:all` — must hold 15/15 PASS at Phase 1 thresholds.
-- Any audit failure is fixed strictly within the 10 new entries (trim wording, swap to a valid route slug). Re-run until green.
-- Spot-checks: existing `/tamil-nadu/madurai`, `/tamil-nadu/tiruchirappalli`, `/tamil-nadu/salem` render unchanged; the 10 new district URLs render the full travel card stack.
+Injected via `vite-plugin-prerender.mjs` for this route only. All existing global entities (`Organization`, `LocalBusiness`, `WebSite`, `Brand`, `ServiceArea`) referenced by `@id` from `entityGraph.ts` — **never redeclared**.
 
-### Deliverables
+New nodes owned by this page:
 
-- 10 new entries appended to `src/data/districtKnowledge.ts`.
-- Refreshed sitemap via existing `refresh-sitemap-index.mjs` (`lastmod` bump).
-- `audits/phase2-b4-report.md` covering: build status, 15/15 audit summary, sitemap confirmation, the 10 `/tamil-nadu/{slug}` URLs queued for manual GSC indexing, zero-regression confirmation, and the single deferred slug (`kallakurichi`) explicitly noted for B5.
+- `CollectionPage` with `@id = /service-network#collection`, `isPartOf` → website, `about` → LocalBusiness, `mainEntity` → primary ItemList.
+- `BreadcrumbList` (Home → Service Network).
+- `ItemList` × 6 (Districts, Localities, Airports, Industries, Pilgrimage, Tourism) — each item references existing page URLs.
+- `SpeakableSpecification` scoped to `h1` + `.network-summary` (matches static prerender selectors — audit-safe).
+- `FAQPage` **only** because FAQs are visibly rendered.
+- No `AggregateRating` / `Review` on this page (stays on LocalBusiness only — respects the "single AggregateRating" rule fixed earlier).
 
-### Out of scope
+Guard rails:
+- Reuses `webPageId()`, `breadcrumbId()`, `faqId()` helpers → no duplicate `@id`s (Phase 1 gate passes).
+- No `Product`, no per-page `Organization`, no per-page `LocalBusiness` redeclaration.
 
-- Kallakurichi (deferred to B5).
-- Any new localities, destinations, route pages, schema types, audit scripts, or components.
-- Edits to the existing 13 curated district entries or any locality entry.
-- Edge functions, booking, pricing, admin, auth, payments, Supabase migrations.
+---
 
-### Rollback
+## Technical SEO
 
-Any audit failure that cannot be corrected in-place → delete the offending entry. `DistrictKnowledgeBlock` already no-ops when data is missing, so the live page reverts cleanly to the generic `TNLocationPage` render.
+- Title ≤ 60 chars: `Chennai Cab Service Network | Districts, Airports & Routes`
+- Meta description ≤ 160 chars.
+- Self-canonical `https://cabschennai.in/service-network`.
+- OG + Twitter cards mirroring title/desc.
+- Semantic HTML: single `<h1>`, sectioned `<h2>`/`<h3>` hierarchy, `<nav aria-label="Coverage hierarchy">`, `<main>` wrapper.
+- Lazy-loaded images with explicit width/height, WebP, alt text.
+- Internal links only to existing indexed routes; external links avoided (or `rel="noopener"` on any authority citation).
+- hreflang: reuses existing `hreflangLocales.ts` config + `x-default`.
+
+---
+
+## Audits & Validation
+
+Existing audit suite walks `dist/**/index.html` — this new page is picked up automatically. Expected gate after build:
+
+- `audit:all` → **15/15 PASS** (no new script needed).
+- `audit-entity` → Organization + LocalBusiness present via @id refs.
+- `audit-schema-validation` → no duplicate `@id`, valid graph.
+- `audit-schema-rating-duplication` → passes (no rating on this page).
+- `audit-intent-matrix` → new "network-hub" intent row added to `intentMap.ts` (additive).
+- `audit-snippet-length` → title/desc within limits.
+- `audit-sitemap-canonicals` → URL present + self-canonical matches.
+
+New report file: `audits/phase2-5-service-network-report.md` — build status, audit summary, single GSC URL for manual indexing.
+
+---
+
+## Files Touched (additive only)
+
+**New:**
+- `src/pages/ServiceNetwork.tsx`
+- `src/components/network/CoverageHierarchy.tsx` (visual graph, CSS-only)
+- `src/components/network/NetworkSectionGrid.tsx` (reusable list renderer)
+- `src/data/serviceNetworkContent.ts` (factual copy: hero, glossary, timeline, FAQs, workflow — no duplication of existing datasets, just references)
+- `audits/phase2-5-service-network-report.md`
+
+**Edited (minimal, additive):**
+- `src/App.tsx` — add lazy route.
+- `scripts/vite-plugin-prerender.mjs` — add `/service-network` entry with meta + linked @graph.
+- `scripts/generate-sitemaps.mjs` — add URL to priority sitemap; bump `lastmod`.
+- `src/data/intentMap.ts` — add `network-hub` intent (additive row).
+- `src/components/Footer.tsx` — add one link "Service Network" under existing "Explore" column (single link, no restructure).
+
+**Not touched:** booking, pricing, admin, auth, edge functions, existing routes, existing schemas, existing audit scripts, all Phase 1/B1–B4 datasets.
+
+---
+
+## Success Criteria
+
+1. `bun run build` succeeds, prerendered HTML contains full linked @graph.
+2. `bun run audit:all` → 15/15 PASS on first run.
+3. Sitemap refreshed, `/service-network` present with `lastmod` today.
+4. Zero regression on existing routes (entity audit unchanged for prior URLs).
+5. Single GSC URL delivered for manual indexing.
+6. Page functions as parent hub: every existing district, locality, and destination reachable within 1 click.
+
+---
+
+## Out of Scope (explicit)
+
+- No multilingual content (hreflang scaffolding only).
+- No new GBP categories or edits.
+- No pricing/booking/admin changes.
+- No Batch B5 district expansion (deferred).
+- No new audit scripts (existing suite is sufficient).
+
+On approval I'll execute in one pass: create files → build → run `audit:all` → refresh sitemap → write report → hand back the GSC URL.
