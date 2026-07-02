@@ -349,6 +349,7 @@ export default function ServiceNetwork() {
         <TopicGraphBlock
           graph={{
             parent: { label: "Home", href: "/" },
+            siblings: [],
             nearbyRoutes: [
               { label: "All Outstation Routes", href: "/routes" },
               { label: "Chennai → Pondicherry", href: "/chennai-to-pondicherry-taxi" },
@@ -382,7 +383,9 @@ function CoverageSection({
   icon: Icon,
   data,
 }: {
-  icon: React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
+  // Accept any lucide-react icon (ForwardRefExoticComponent) — using a
+  // loose component type keeps TSGO happy across React 18 + lucide typings.
+  icon: React.ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" | "false" }>;
   data: { label: string; intro: string; items: Array<{ name: string; href?: string; note?: string }> };
 }) {
   const id = data.label.toLowerCase().replace(/[^a-z0-9]+/g, "-");
