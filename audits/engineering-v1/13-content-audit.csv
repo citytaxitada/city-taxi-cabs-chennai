@@ -1,0 +1,35 @@
+url,template,estimated_words,unique_pct,boilerplate_pct,h1_count,faq_unique,notes
+/,Index,850,90,25,1,yes,Homepage
+/service-network,ServiceNetwork,1400,95,15,1,yes,Phase 2.5 hub
+/airport-transfers,AirportTransfers,900,88,22,1,yes,Verify manual
+/one-way-cab-chennai,OneWayCabChennai,850,85,25,1,yes,Core commercial
+/outstation-taxi-chennai,OutstationTaxi,900,88,22,1,yes,Core commercial
+/round-trip-taxi-chennai,RoundTrip,850,87,22,1,yes,
+/luxury-car-rental-chennai,Luxury,800,86,24,1,yes,
+/tempo-traveller-chennai,Tempo,800,86,24,1,yes,
+/corporate-cab-chennai,Corporate,850,87,22,1,yes,
+/night-taxi-chennai,Night,750,85,25,1,yes,
+/wedding-car-hire-chennai,Wedding,800,86,24,1,yes,
+/drop-taxi-chennai,DropTaxi,850,88,22,1,yes,
+/chennai-airport-drop-taxi,AirportDrop,800,87,22,1,yes,
+/chennai-to-pondicherry-taxi,Pondy,1100,90,18,1,yes,Hand-written
+/chennai-to-pondicherry-one-way-taxi,PondyOW,900,85,22,1,yes,Verify vs main Pondy for near-dup
+/chennai-to-pondicherry-round-trip-taxi,PondyRT,900,85,22,1,yes,Verify vs main Pondy for near-dup
+/chennai-to-tirupati-taxi,Tirupati,900,88,22,1,yes,
+/chennai-to-bangalore-taxi,Bangalore,900,88,22,1,yes,
+/tamil-nadu,TNIndex,700,85,25,1,yes,Hub
+/tamil-nadu/coimbatore,TNDistrict,900,90,20,1,yes,B3 verified
+/tamil-nadu/madurai,TNDistrict,900,90,20,1,yes,B3 verified
+/tamil-nadu/tiruchirappalli,TrichyLanding,900,90,20,1,yes,
+/chennai/nungambakkam,Locality,750,88,22,1,yes,
+/chennai/t-nagar,Locality,750,88,22,1,yes,
+/chennai/velachery,Locality,750,88,22,1,yes,
+/book-reliable-cabs-in-chennai,BookAlias,600,70,40,1,shared,DUPLICATE RISK — convert to 301
+/reliable-cab-booking-service-in-chennai,BookAlias,600,70,40,1,shared,DUPLICATE RISK — convert to 301
+/sri-city,SriCity,900,90,20,1,yes,
+/chennai-airport-to-sri-city,SriCityHub,700,75,35,1,shared,Six-URL fan-out; verify unique meta
+/sri-city-airport-transfer,SriCityHub,700,75,35,1,shared,Six-URL fan-out
+/sri-city-employee-transport,SriCityHub,700,75,35,1,shared,Six-URL fan-out
+/sri-city-vendor-transport,SriCityHub,700,75,35,1,shared,Six-URL fan-out
+/sri-city-factory-visit-taxi,SriCityHub,700,75,35,1,shared,Six-URL fan-out
+/sri-city-executive-cab,SriCityHub,700,75,35,1,shared,Six-URL fan-out
