@@ -89,7 +89,7 @@ export const BookingForm = ({
       return true;
     } catch (error) {
       if (error instanceof z.ZodError) {
-        toast.error(error.errors[0].message);
+        toast.error(error.issues[0].message);
       }
       return false;
     }

@@ -1,0 +1,48 @@
+import { defineTool } from "@lovable.dev/mcp-js";
+import { z } from "zod";
+import { allRoutes, type DestinationType, type DistanceRange } from "../../../data/allRoutes";
+
+export default defineTool({
+  name: "list_routes",
+  title: "List outstation routes",
+  description: "List Chennai outstation routes with optional filtering by destination type or distance range.",
+  inputSchema: {
+    destinationType: z
+      .enum(["pilgrimage", "beach", "hillstation", "city", "industrial"])
+      .optional()
+      .describe("Filter by destination type."),
+    distanceRange: z
+      .enum(["short", "medium", "long", "verylong"])
+      .optional()
+      .describe("short=0-100km, medium=100-200km, long=200-400km, verylong=400+km."),
+    limit: z.number().int().positive().optional().describe("Max routes to return (default 25)."),
+  },
+  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  handler: ({ destinationType, distanceRange, limit }) => {
+    const inRange = (km: number, r?: DistanceRange) =>
+      !r ||
+      (r === "short" && km <= 100) ||
+      (r === "medium" && km > 100 && km <= 200) ||
+      (r === "long" && km > 200 && km <= 400) ||
+      (r === "verylong" && km > 400);
+
+    const filtered = allRoutes
+      .filter((r) => (!destinationType || r.destinationType === (destinationType as DestinationType)))
+      .filter((r) => inRange(r.distance, distanceRange as DistanceRange | undefined))
+      .slice(0, limit ?? 25)
+      .map((r) => ({
+        route: `Chennai → ${r.to}`,
+        distance: r.distanceDisplay,
+        duration: r.duration,
+        type: r.destinationType,
+        sedanFare: `₹${r.sedanFare.min}–₹${r.sedanFare.max}`,
+        suvFare: `₹${r.suvFare.min}–₹${r.suvFare.max}`,
+        url: `https://cabschennai.in/chennai-to-${r.id}-taxi`,
+      }));
+
+    return {
+      content: [{ type: "text", text: JSON.stringify(filtered, null, 2) }],
+      structuredContent: { count: filtered.length, routes: filtered },
+    };
+  },
+});
