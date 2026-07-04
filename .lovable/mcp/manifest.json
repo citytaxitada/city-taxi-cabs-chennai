@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "sdk_version": "0.20.0",
+  "path": "/mcp",
+  "auth": {
+    "type": "none"
+  },
+  "mcp": {
+    "server": {
+      "name": "cabs-chennai-mcp",
+      "version": "0.1.0",
+      "title": "CabsChennai.in MCP"
+    },
+    "tools": [
+      {
+        "name": "get_business_info",
+        "title": "Get business info",
+        "description": "Return City Cabs Chennai contact details, service hours, address, and website.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_routes",
+        "title": "List outstation routes",
+        "description": "List Chennai outstation routes with optional filtering by destination type or distance range.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "destinationType": {
+              "description": "Filter by destination type.",
+              "type": "string",
+              "enum": [
+                "pilgrimage",
+                "beach",
+                "hillstation",
+                "city",
+                "industrial"
+              ]
+            },
+            "distanceRange": {
+              "description": "short=0-100km, medium=100-200km, long=200-400km, verylong=400+km.",
+              "type": "string",
+              "enum": [
+                "short",
+                "medium",
+                "long",
+                "verylong"
+              ]
+            },
+            "limit": {
+              "description": "Max routes to return (default 25).",
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_route_fare",
+        "title": "Get route fare estimate",
+        "description": "Get fare estimates (sedan, SUV, maxi cab) for a Chennai → destination route by destination name.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "destination": {
+              "type": "string",
+              "minLength": 2,
+              "description": "Destination city/town, e.g. 'Pondicherry', 'Tirupati', 'Bangalore'."
+            }
+          },
+          "required": [
+            "destination"
+          ]
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_tariff",
+        "title": "Get tariff rates",
+        "description": "Return CabsChennai.in tariff rates for one-way, round-trip, local packages, and airport transfers.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "tripType": {
+              "description": "Which tariff section to return. Defaults to 'all'.",
+              "type": "string",
+              "enum": [
+                "one_way",
+                "round_trip",
+                "local",
+                "airport",
+                "all"
+              ]
+            }
+          }
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
