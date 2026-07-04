@@ -1,6 +1,6 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
-import { allRoutes } from "@/data/allRoutes";
+import { allRoutes } from "../../../data/allRoutes";
 
 export default defineTool({
   name: "get_route_fare",

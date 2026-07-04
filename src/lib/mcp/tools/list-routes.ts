@@ -1,6 +1,6 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
-import { allRoutes, type DestinationType, type DistanceRange } from "@/data/allRoutes";
+import { allRoutes, type DestinationType, type DistanceRange } from "../../../data/allRoutes";
 
 export default defineTool({
   name: "list_routes",
