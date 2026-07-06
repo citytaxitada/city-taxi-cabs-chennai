@@ -223,6 +223,18 @@ const Footer = () => {
           </nav>
         </div>
 
+        {/* Phase 3 Authority Engineering — Trust & Authority hub */}
+        <div className="py-4 border-b">
+          <p className="font-semibold text-xs mb-2">Trust &amp; Authority</p>
+          <nav className="flex flex-wrap gap-x-4 gap-y-1 text-xs" aria-label="Trust and authority">
+            <Link to="/about" className="text-muted-foreground hover:text-primary transition-colors py-1">About &amp; Founder</Link>
+            <Link to="/about/official-profiles" className="text-muted-foreground hover:text-primary transition-colors py-1">Official Profiles</Link>
+            <Link to="/resources" className="text-muted-foreground hover:text-primary transition-colors py-1">Travel Resources</Link>
+            <Link to="/service-network" className="text-muted-foreground hover:text-primary transition-colors py-1">Service Network</Link>
+            <Link to="/tariff" className="text-muted-foreground hover:text-primary transition-colors py-1">Transparent Tariff</Link>
+          </nav>
+        </div>
+
         {/* Contact Info - Enhanced NAP */}
         <div className="py-4 border-b">
           <p className="font-semibold text-xs mb-2">Contact Us - Available 24/7</p>

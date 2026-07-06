@@ -19,6 +19,8 @@ const Admin = lazy(() => import("./pages/Admin"));
 const AdminSettings = lazy(() => import("./pages/AdminSettings"));
 const Reports = lazy(() => import("./pages/Reports"));
 const About = lazy(() => import("./pages/About"));
+const AboutOfficialProfiles = lazy(() => import("./pages/AboutOfficialProfiles"));
+const Resources = lazy(() => import("./pages/Resources"));
 const Contact = lazy(() => import("./pages/Contact"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogArticle = lazy(() => import("./pages/BlogArticle"));
@@ -149,6 +151,8 @@ const App = () => (
           <Route path="/admin/settings" element={<Suspense fallback={<PageLoader />}><AdminSettings /></Suspense>} />
           <Route path="/admin/reports" element={<Suspense fallback={<PageLoader />}><Reports /></Suspense>} />
           <Route path="/about" element={<Suspense fallback={<PageLoader />}><About /></Suspense>} />
+          <Route path="/about/official-profiles" element={<Suspense fallback={<PageLoader />}><AboutOfficialProfiles /></Suspense>} />
+          <Route path="/resources" element={<Suspense fallback={<PageLoader />}><Resources /></Suspense>} />
           <Route path="/blog" element={<Suspense fallback={<PageLoader />}><Blog /></Suspense>} />
           <Route path="/blog/:slug" element={<Suspense fallback={<PageLoader />}><BlogArticle /></Suspense>} />
           <Route path="/contact" element={<Suspense fallback={<PageLoader />}><Contact /></Suspense>} />
