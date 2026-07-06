@@ -62,12 +62,14 @@ export default function AboutOfficialProfiles() {
 
   return (
     <>
-      <SEOHead
-        title="Official Profiles | City Cabs Chennai"
-        description="Verified list of every official City Cabs Chennai profile across Google, social media, video and directories. Confirm you are contacting the real operator."
-        canonical={CANONICAL}
-      />
+      <SEOHead path="/about/official-profiles" />
       <Helmet>
+        <title>Official Profiles | City Cabs Chennai</title>
+        <meta
+          name="description"
+          content="Verified list of every official City Cabs Chennai profile across Google, social media, video and directories. Confirm you are contacting the real operator."
+        />
+        <link rel="canonical" href={CANONICAL} />
         <script type="application/ld+json">{JSON.stringify(schemaGraph)}</script>
       </Helmet>
 

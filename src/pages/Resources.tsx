@@ -127,12 +127,14 @@ export default function Resources() {
 
   return (
     <>
-      <SEOHead
-        title="Chennai Cab Travel Resources & Guides"
-        description="Topical index of travel guides, route explainers and planning resources for Chennai cab travellers — airport, outstation, Sri City, corporate and more."
-        canonical={CANONICAL}
-      />
+      <SEOHead path="/resources" />
       <Helmet>
+        <title>Chennai Cab Travel Resources & Guides</title>
+        <meta
+          name="description"
+          content="Topical index of travel guides, route explainers and planning resources for Chennai cab travellers — airport, outstation, Sri City, corporate and more."
+        />
+        <link rel="canonical" href={CANONICAL} />
         <script type="application/ld+json">{JSON.stringify(schemaGraph)}</script>
       </Helmet>
 
