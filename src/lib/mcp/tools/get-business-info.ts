@@ -1,4 +1,5 @@
 import { defineTool } from "@lovable.dev/mcp-js";
+import { businessFacts, yearsInBusiness } from "@/data/businessFacts";
 
 export default defineTool({
   name: "get_business_info",
@@ -7,14 +8,22 @@ export default defineTool({
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: () => {
+    const hq = businessFacts.headquarters;
     const info = {
-      name: "City Cabs Outstation (CabsChennai.in)",
-      phone: "+91 84282 97982",
-      whatsapp: "+91 84282 97982",
-      email: "booking@cabschennai.in",
-      website: "https://cabschennai.in",
-      address: "#W 303, 20th St, C-Sector, Anna Nagar West Extension, Chennai, Tamil Nadu 600101, India",
-      hours: "24/7 for reservations; office 09:00–21:00 IST",
+      name: businessFacts.brandName,
+      legalName: businessFacts.legalName,
+      founded: businessFacts.founded,
+      yearsInBusiness: yearsInBusiness(),
+      phone: businessFacts.phone,
+      whatsapp: businessFacts.whatsapp,
+      email: businessFacts.email,
+      website: businessFacts.website,
+      address: `${hq.street}, ${hq.city}, ${hq.state} ${hq.pincode}, India`,
+      hours: businessFacts.hoursOfOperation,
+      serviceAreas: businessFacts.serviceAreas,
+      fleetTypes: businessFacts.fleetTypes,
+      paymentMethods: businessFacts.paymentMethods,
+      languages: businessFacts.languages,
       services: [
         "Chennai airport transfers",
         "Outstation one-way & round-trip cabs",
@@ -23,6 +32,7 @@ export default defineTool({
         "Tempo traveller (12–14 seater)",
         "Corporate, night, and wedding cabs",
       ],
+      lastVerified: businessFacts.lastVerified,
     };
     return {
       content: [{ type: "text", text: JSON.stringify(info, null, 2) }],

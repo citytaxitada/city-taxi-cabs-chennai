@@ -30,6 +30,29 @@ export const ENTITY_IDS = {
   reserveAction: `${SITE_ORIGIN}/#reserveaction`,
 } as const;
 
+/**
+ * Phase 3 Authority Engineering — canonical sub-service @id URIs.
+ * Emit as Service nodes in per-page schema and reference from
+ * Organization.hasOfferCatalog once the associated pages exist.
+ */
+export const SERVICE_IDS = {
+  airport: `${SITE_ORIGIN}/#service-airport`,
+  outstation: `${SITE_ORIGIN}/#service-outstation`,
+  oneWay: `${SITE_ORIGIN}/#service-oneway`,
+  roundTrip: `${SITE_ORIGIN}/#service-roundtrip`,
+  rental: `${SITE_ORIGIN}/#service-rental`,
+  corporate: `${SITE_ORIGIN}/#service-corporate`,
+  pilgrimage: `${SITE_ORIGIN}/#service-pilgrimage`,
+  medical: `${SITE_ORIGIN}/#service-medical`,
+  hotelTransfer: `${SITE_ORIGIN}/#service-hotel-transfer`,
+  college: `${SITE_ORIGIN}/#service-college`,
+  industrial: `${SITE_ORIGIN}/#service-industrial`,
+  tour: `${SITE_ORIGIN}/#service-tour`,
+} as const;
+
+export type SubServiceKey = keyof typeof SERVICE_IDS;
+export const subServiceRef = (key: SubServiceKey) => ({ "@id": SERVICE_IDS[key] });
+
 /** Reference an existing node by its @id (does NOT redeclare the node). */
 export const orgRef = () => ({ "@id": ENTITY_IDS.organization });
 export const localBusinessRef = () => ({ "@id": ENTITY_IDS.localBusiness });

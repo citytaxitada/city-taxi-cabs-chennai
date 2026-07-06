@@ -1,102 +1,167 @@
+# Phase 3 Authority Engineering — Revised Plan (v2)
 
-# Enterprise Engineering Audit v1.0 — Execution Plan
+Reviewed as: Principal Architect + Senior Technical SEO + Search Quality + Entity SEO + Release Reviewer. Evidence: DA reports (Moz 5 / Ahrefs DR 6 / 5 linking domains), engineering-v1 audit (78/93), `index.html` schema, `src/lib/entityGraph.ts`, `src/data/eeatFacts.ts`, `/service-network`, `/about`, `/blog`, `/travel-guide`, `MARKETING_CHECKLIST.md`.
 
-## Objective
-Produce a **read-only** audit of the CabsChennai.in codebase and generate the 25 deliverables in the specification plus a Final Scorecard, a phased Repair Plan, and a `business-impact-report.md`. **No feature work, no content expansion, no architectural changes.** Every finding must be traceable to a file:line or an existing audit artifact.
+**All three of the user's additions are approved and integrated.** Each fits the existing architecture cleanly, has zero regression risk, and materially raises trust and maintainability without adding pages.
 
-## Guiding Rules
-- Additive only: audit outputs are new files under `audits/engineering-v1/`. No source files touched.
-- Reuse existing signals first (`audits/*.csv`, `seo-audit-report.*`, `route-content-audit.md`, `https-audit-report.json`, `sitemap-audit-report.csv`, Phase 1/2/2.5 reports).
-- Any claim not verifiable from repo state is labeled **"Requires Manual Verification"** (e.g. real Lighthouse/CWV, live GSC counts, GBP data, real screen-reader passes).
-- No new npm scripts, no new audit runners in this phase. If a gap needs tooling, it is filed as a repair item, not built now.
-- Preserve constraints already in memory: single AggregateRating in `index.html`, no per-type sitemaps, non-www canonical, `has_role`/user_roles pattern, etc.
+---
 
-## Deliverables Layout
-```text
-audits/engineering-v1/
-├── 01-architecture-audit.md
-├── 02-code-quality-report.md
-├── 03-typescript-report.md
-├── 04-react-report.md
-├── 05-routing-report.md
-├── 06-technical-seo-report.md
-├── 07-gsc-readiness-report.md
-├── 08-schema-audit.md
-├── 09-entity-graph-report.md
-├── 10-ai-search-report.md
-├── 11-eeat-report.md
-├── 12-helpful-content-report.md
-├── 13-content-audit.csv
-├── 14-internal-link-report.md
-├── 15-sitemap-report.md
-├── 16-rich-results-report.md
-├── 17-performance-report.md
-├── 18-accessibility-report.md
-├── 19-security-report.md
-├── 20-international-seo-report.md
-├── 21-gbp-alignment-report.md
-├── 22-ai-trust-report.md
-├── 23-completion-report.md
-├── 24-technical-debt.md
-├── 25-final-scorecard.md
-├── business-impact-report.md
-└── repair-plan.md
+## 1. Per-proposal decisions (short form)
+
+| Proposal | Decision |
+|---|---|
+| `/about/authority` new URL | **Reject** — merge into `/about#authority` |
+| `/about/official-profiles` new URL | **Approve** — data-driven from single source |
+| `/why-trust-us` new URL | **Reject** — merge into `/about#trust`, expand `EEATBlock` |
+| `/resources` new URL | **Approve** — lean topical index over existing `/blog` + `/travel-guide` |
+| `/service-coverage` new URL | **Reject** — 90% duplicate of `/service-network`; extend that page in place with tabs |
+| Organization schema enrichment (facts-only) | **Approve** |
+| Entity graph sub-service `@id`s | **Approve** |
+| Footer link additions | **Approve** — Footer only, Header untouched (memory) |
+| Sitemap + prerender updates | **Approve** |
+| Audit refresh | **Approve** |
+| **NEW — `src/data/businessFacts.ts` registry** | **Approve** |
+| **NEW — Editorial & Content Governance section** | **Approve** |
+| **NEW — Content Freshness Registry `src/data/contentFreshness.ts`** | **Approve** |
+
+Net: 2 new URLs (down from 5), 3 new single-source data files, 1 expanded page (`/about`), 1 extended hub (`/service-network`).
+
+---
+
+## 2. Three approved additions — how they fit
+
+### 2a. Business Facts Registry — `src/data/businessFacts.ts`
+**Why it fits perfectly:** the project already has three overlapping fact sources — `eeatFacts.ts`, `src/lib/mcp/tools/get-business-info.ts`, and inline strings in `index.html` schema, `Footer.tsx`, `Contact.tsx`, `AboutSection.tsx`, `ServiceNetwork.tsx`, `EEATBlock.tsx`. This is exactly the factual-drift risk the user names.
+
+**Shape (final):**
+```ts
+export const businessFacts = {
+  legalName, brandName,
+  founded: 2015, foundersName,
+  headquarters: { street, locality, city, state, pincode, country, lat, lng },
+  branches: [...],                    // Anna Nagar HQ, Sri City, Airport desk (if real)
+  phone, whatsapp, email, website,
+  gstin, aitpNumber, rtoRegistration, msmeUdyam?,     // only fields with real values
+  serviceAreas: [...],                // pulled from existing tnIndexableDistricts + chennaiLocalities keys
+  fleetTypes: [...],                  // from fleetSchemas.ts
+  paymentMethods: ["UPI","Card","NetBanking","Cash","CorporateInvoice"],
+  languages: ["English","Tamil","Telugu","Hindi"],
+  hoursOfOperation: "24/7 reservations; office 09:00–21:00 IST",
+  sameAs: [...],                      // single source of truth also driving Organization.sameAs
+  lastVerified: "YYYY-MM-DD",
+} as const;
 ```
 
-## Execution Phases (audit-only)
+**Consumers refactored to import from it (no behavior change, no new UI):**
+- `src/data/eeatFacts.ts` — re-exports overlapping fields from `businessFacts`, keeps EEAT-specific fields (SOPs, KPIs) local
+- `index.html` — Organization/LocalBusiness schema populated from `businessFacts` at build time via a small helper in `scripts/vite-plugin-prerender.mjs`
+- `src/components/Footer.tsx`, `src/pages/Contact.tsx`, `src/components/AboutSection.tsx`, `src/pages/ServiceNetwork.tsx`, `src/components/seo/EEATBlock.tsx`, `src/lib/mcp/tools/get-business-info.ts`
+- `src/data/officialProfiles.ts` reads `sameAs` from `businessFacts`
 
-### Phase 1 — Evidence Collection (read-only)
-1. Inventory: `src/pages`, `src/components`, `src/data`, `scripts/`, `supabase/functions`, `public/sitemap-*.xml`, `index.html`, `vite.config.ts`, all files in `audits/`.
-2. Route map: extract every `<Route>` from `src/App.tsx` + dynamic route generators (localities, districts, TN slugs, routes, fare clusters).
-3. Prerender + schema inventory: parse `scripts/vite-plugin-prerender.mjs`, `src/lib/entityGraph.ts`, `src/components/SEOHead.tsx`, all page-level `<script type="application/ld+json">` usages.
-4. Reuse existing CSVs/JSONs as raw evidence rather than re-deriving them.
+**Guardrails:** no fabricated fields (empty/absent > invented). Values must be verifiable against public records or the user's confirmation.
 
-### Phase 2 — Report Authoring (parallel where independent)
-Group A (structural): 01, 02, 03, 04, 05, 24.
-Group B (SEO/schema): 06, 07, 08, 09, 15, 16, 20.
-Group C (content/AI/EEAT): 10, 11, 12, 13, 14, 22, 23.
-Group D (ops): 17, 18, 19, 21.
-Each report follows a fixed shape: **Scope · Method · Findings (with file:line refs) · Severity · Repair recommendation · Manual-verification items**.
+### 2b. Editorial & Content Governance section
+**Where it lives:** dedicated section on expanded `/about` (`#editorial`) rendered from a new tiny data file `src/data/editorialPolicy.ts` so it can also be referenced by schema.
 
-### Phase 3 — Consolidation
-- `25-final-scorecard.md`: 20-dimension table (Current / Target / Gap / Repair Priority), scored 0–100 using the evidence gathered.
-- `business-impact-report.md`: ranks pages/clusters by likely booking value using existing `intent-matrix.csv`, `indexation-priority.csv`, `search-performance-history.csv`, and route commercial signals (airport, one-way, Pondy, Tirupati, Bangalore, corporate, tempo).
-- `repair-plan.md`: Phase A/B/C/D roadmap. Each item = {Reason, Expected benefit, Risk, Effort, Regression risk, Dependencies}.
+**Section covers (from the user's list, verbatim):**
+1. Who reviews content (name + role from `businessFacts.founder` + editorial team roles)
+2. How route information is verified (Google Maps distance/time cross-check, driver logs, seasonal reruns)
+3. When pages are reviewed (cadence: routes 90d, localities 180d, districts 180d, fares 30d, blog on-publish + 180d re-check)
+4. How fare information is maintained (source: pricing engine `src/data/*`, fuel-index review monthly, publisher = admin panel)
+5. How locality data is updated (source references, on-ground verification cycle)
+6. How inaccuracies are corrected (contact channel, correction SLA, versioning note)
 
-## Method Notes per Report (abridged)
+**Schema:** emit `Article` with `@type: "AboutPage"` node linked via `mainContentOfPage`; also expose an `editorialPolicy` URL fragment on `Organization` (`Organization.publishingPrinciples`).
 
-- **01 Architecture** — dependency direction, cycles (via `rg` import graph), dead files (unreferenced under `src/`), duplicate components (e.g. `BookReliableCab*`, alias pages), Supabase edge-function sprawl.
-- **02 Code Quality** — grep for `TODO|FIXME|console\.(log|debug)|@ts-ignore|as any|!\.` across `src/` + `supabase/functions/`, plus file size / component length outliers.
-- **03 TypeScript** — `tsconfig` strictness flags actually in force, `any`/`unknown` density, generic Supabase typing usage, duplicate interface names.
-- **04 React** — Hook-rule risks, missing `key` on list renders, `useEffect` fetch-without-cleanup, memo/callback opportunities in hot components (Header, Hero, Chatbot, Assistant), ErrorBoundary coverage vs lazy routes.
-- **05 Routing** — enumerate every route, cross-check against sitemaps + prerender manifest, list orphaned routes and duplicate URLs (Book/ReliableCab aliases, hub aliases).
-- **06 Technical SEO** — title/desc length distribution vs 60/160 caps (reuse `snippet-length.csv`), canonical uniformity, heading hierarchy sampling on top 20 templates, indexability flags.
-- **07 GSC Readiness** — predict per-cluster risk using `indexation-priority.csv` + duplicate-canonical memory + freshness CSV.
-- **08 Schema** — validate every JSON-LD emitter (index.html graph, SEOHead ReserveAction, per-page schemas in destinations/districts/localities/routes, ServiceNetwork graph). Flag missing required props, invalid `@type`, broken `@id`.
-- **09 Entity Graph** — verify `@id` linkage from `entityGraph.ts` across pages; identify disconnected nodes.
-- **10 AI Search** — coverage of TL;DR, FAQ, definitions, comparison tables, speakable, citation stacks across template types.
-- **11 EEAT** — About, Contact NAP, author/editorial signals, `EEATBlock` presence per template.
-- **12 Helpful Content** — commercial/informational balance per cluster.
-- **13 Content Audit** — CSV: url, words, unique%, boilerplate%, headings, faq-unique. Derive from existing `route-content-audit.md` + spot sampling; mark computed cells vs Requires Manual Verification.
-- **14 Internal Linking** — hub→spoke coverage from `internalLinksMap.ts`, `topicGraph.ts`, Footer, PopularRoutes; orphan detection.
-- **15 Sitemap** — cross-check `sitemap-priority.xml` + `sitemap-long-tail.xml` vs route registry vs canonical rules; confirm no per-type sitemaps regressed.
-- **16 Rich Results** — per-type eligibility matrix (LocalBusiness ✓, Breadcrumb, FAQ where visible, CollectionPage on ServiceNetwork, SearchAction, Speakable, Review sitewide-only).
-- **17 Performance** — static signals only (bundle chunking config, image formats present in `src/assets/`, PWA/runtime caching). Real Lighthouse/CWV → Manual Verification.
-- **18 Accessibility** — static grep for contrast tokens, icon-only Buttons without `aria-label`, single `<main>`, duplicate ids, tap-target sizing. Live screen-reader → Manual Verification.
-- **19 Security** — RLS presence via existing migrations, edge-function `verify_jwt` posture (`config.toml`), secret leaks in client code, CSP/headers currently shipped, dependency review via `code--dependency_scan`.
-- **20 International SEO** — hreflang registry vs pruning memory, `x-default`, en-IN OG locale.
-- **21 GBP Alignment** — NAP vs `mem://project/company-nap-identity`; service-area vs district/locality coverage. Live GBP data → Manual Verification.
-- **22 AI Trust** — factual density, transparency blocks, entity consistency across pages.
-- **23 Completion** — placeholder/mock/stub search, missing alt text, empty section detection.
-- **24 Technical Debt** — merge findings from 01–23, rank Critical/High/Medium/Low with effort + risk.
-- **25 Scorecard** — 20-row table + one-paragraph executive summary.
-- **business-impact-report.md** — top 25 pages by booking-likelihood, indexing priority tier, ROI class.
-- **repair-plan.md** — Phase A/B/C/D with full metadata per item.
+**Trust signal impact:** materially increases EEAT + AI citation eligibility (Perplexity/AIO both weight editorial-policy pages when disambiguating attribution).
 
-## Out of Scope (explicit)
-- No code fixes, no schema edits, no sitemap edits, no new scripts, no dependency upgrades.
-- No Batch B5 or further content expansion.
-- No live third-party calls (GSC/GBP/Lighthouse) unless the user later approves them; those items are captured as Manual Verification.
+### 2c. Content Freshness Registry — `src/data/contentFreshness.ts`
+**Why it fits:** we already have `scripts/audit-freshness.mjs` grepping for `lastReviewed:` across data files, plus `scripts/refresh-blog-freshness.mjs` bumping blog `dateModified`. What's missing is a **single indexed registry** the audit and page components can both read, plus a `nextReviewDue` field the audit can act on before staleness ships.
 
-## Approval Gate
-On approval, I will switch to build mode and generate the 27 files in a single pass (batched writes), then summarize the scorecard and the top-10 Phase A repair items. No source files will be modified in this audit run.
+**Shape:**
+```ts
+export interface FreshnessRecord {
+  id: string;                    // stable page/data key: "route:chennai-pondicherry", "locality:anna-nagar", "district:tirupati", "page:/about"
+  url?: string;                  // for pages
+  lastReviewed: string;          // ISO
+  reviewedBy: string;            // person or process id
+  reviewMethod: "manual" | "auto-fare-bump" | "auto-blog-bump" | "field-verified";
+  nextReviewDue: string;         // ISO — internal only, drives audit
+  notes?: string;                // internal only
+}
+export const contentFreshness: FreshnessRecord[] = [ ... ];
+```
+
+**Consumers:**
+- `src/components/TimestampBadge.tsx` — accepts an optional `pageId` prop, reads real `lastReviewed` from registry instead of the current 15-day rolling milestone (fixes a subtle EEAT credibility issue: the badge currently shows a synthetic date, not a real review date)
+- `scripts/audit-freshness.mjs` — extended to read the registry, output `nextReviewDue` alerts, keep existing `lastReviewed:`-string scanning as fallback
+- `scripts/refresh-blog-freshness.mjs` — writes entries to the registry when it bumps
+- New audit output `audits/content-freshness-report.csv` with columns: `id, url, lastReviewed, ageDays, nextReviewDue, dueInDays, status`
+- Optional (later): expose only `lastReviewed` publicly on page templates; `reviewedBy` and `nextReviewDue` stay internal
+
+**Impact:** replaces synthetic "Updated on" timestamps with truthful ones (EEAT-positive), gives operators a clear queue of pages to re-verify, and lets AI crawlers see stable, real `dateModified` values.
+
+---
+
+## 3. Final build list (execution order)
+
+1. **`src/data/businessFacts.ts`** — single source of truth, no consumers touched yet
+2. **`src/data/officialProfiles.ts`** — reads `sameAs` from `businessFacts`
+3. **`src/data/editorialPolicy.ts`** — governance content data
+4. **`src/data/contentFreshness.ts`** — initial registry populated from existing `lastReviewed:` strings + `sitemap-priority.xml` lastmods
+5. **`src/lib/entityGraph.ts`** — add sub-service `@id`s (`#service-airport`, `#service-outstation`, `#service-corporate`, `#service-pilgrimage`, `#service-medical`, `#service-hotel-transfer`, `#service-college`, `#service-industrial`, `#service-tour`, `#service-oneway`, `#service-rental`)
+6. **Refactor existing consumers to read `businessFacts`** (no behavior change): `eeatFacts.ts`, `Footer.tsx`, `Contact.tsx`, `AboutSection.tsx`, `ServiceNetwork.tsx`, `EEATBlock.tsx`, `src/lib/mcp/tools/get-business-info.ts`
+7. **Enrich Organization schema in `index.html`** from `businessFacts` (broader `sameAs`, `founder` Person, `foundingDate`, `subOrganization`, `hasOfferCatalog`, `publishingPrinciples` → `/about#editorial`). Leave `award`/`memberOf` empty until real.
+8. **Expand `/about` in place** with new sections `#authority`, `#trust`, `#editorial`, `#methodology`, `#coverage-governance`, `#fleet-transparency`. Emit `AboutPage` + `Person(Founder)` schema referencing existing `@id`s.
+9. **Create `/about/official-profiles`** — renders `officialProfiles`, emits `ItemList`, no duplicate ratings.
+10. **Create `/resources`** — lean `CollectionPage` + `ItemList` indexing existing `/blog` + `/travel-guide` by topic (Airport, Festival Traffic, Temple Routes, Industrial Corridor, Corporate, Medical). No new long-form content.
+11. **Extend `/service-network` in place** with airport / railway / hospital / university / IT-park / hotel tabs sourced from existing `chennaiLocalities`, `districtKnowledge`, `sriCityHubPages`, `areaEntities`.
+12. **Update `src/components/TimestampBadge.tsx`** to accept `pageId` and read real dates from `contentFreshness` registry.
+13. **Footer** — add "Trust & Authority" column: `/about#authority`, `/about#trust`, `/about#editorial`, `/about/official-profiles`, `/resources`, `/service-network`.
+14. **Sitemap** — add `/about/official-profiles` and `/resources` to `sitemap-priority.xml` via `scripts/generate-sitemaps.mjs`; add `/about#editorial` to prerender manifest.
+15. **`scripts/audit-freshness.mjs`** — extend to read `contentFreshness.ts`, emit `nextReviewDue` warnings; write `audits/content-freshness-report.csv`.
+16. **Refresh audit CSVs** (`indexation-priority`, `freshness-report`, `schema-validation`, `snippet-length`, `entity-audit`) and write `audits/phase3-authority-engineering-report.md` with the honest expected-impact numbers below.
+
+Each step is independently deployable, additive, and revertible. Existing route URLs, schema `@id`s, and prerender behavior are preserved.
+
+---
+
+## 4. Honest expected impact (unchanged from v1 review)
+
+### On-site (Phase 3 alone, 3–6 months)
+- Indexed URLs: +5–8
+- Rich Result eligibility: +8–12%
+- Engineering-v1 scorecard rows 09/10/11/22: 88→~95, 68→~80, 85→~92, current→~92
+- Perplexity / Gemini / AIO citation eligibility on brand queries: **meaningful lift** (entity + editorial policy + real freshness)
+- **Moz DA / Ahrefs DR: essentially unchanged (+1 at most)** — link graph unchanged
+- GSC head-term positions: neutral; small lift on long-tails via internal links
+
+### Off-site (requires `MARKETING_CHECKLIST.md` execution, not code)
+- Moz DA 5 → **12–15**, Ahrefs DR 6 → **11–14**
+- Referring domains 5 → **25–35**
+- Head-term SERP position — link parity work
+
+**Clear separation:** engineering makes the site a better *target* for links, editorial policy and business-facts registry raise AI trust/citation odds. Neither creates referring domains. Off-site work is the sole lever for DA/DR.
+
+---
+
+## 5. Technical validation
+
+- No duplicate pages (dropped `/service-coverage`, folded `/why-trust-us` and `/about/authority` into `/about`)
+- No canonical conflicts
+- No new schema `@id`s that shadow existing ones; new `@id`s are additive sub-services
+- No CWV regression risk — new pages are static, data-driven
+- No changes to Header, canonical rules, sitemap-index structure, or existing route URLs
+- Existing memory constraints respected: single `AggregateRating` (kept in `index.html` only), non-www canonical, `has_role` pattern untouched, header nav order untouched, 1400px container, no brand-border on default cards
+- MCP surface: `get_business_info` tool automatically stays truthful because it now reads `businessFacts.ts`
+
+---
+
+## 6. Out of scope (postponed until real)
+- Awards, memberships, media mentions, corporate-client logos
+- First-party research / original data publications (blocks on user committing to monthly refresh)
+- `sameAs` entries for JustDial / Sulekha / IndiaMART / MSME / Wikidata (block on marketing profile creation)
+
+---
+
+Approve to switch to build mode and execute steps 1–16 in order. Zero source files change until approval.

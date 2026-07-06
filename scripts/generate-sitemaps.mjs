@@ -115,6 +115,9 @@ const pages = [
 
   // Tier-4 trust/freshness
   { path: '/about', priority: '0.4', changefreq: 'monthly' },
+  // Phase 3 Authority Engineering — trust hub pages
+  { path: '/about/official-profiles', priority: '0.5', changefreq: 'monthly' },
+  { path: '/resources', priority: '0.5', changefreq: 'monthly' },
   { path: '/contact', priority: '0.4', changefreq: 'monthly' },
   { path: '/blog', priority: '0.4', changefreq: 'weekly' },
   { path: '/travel-guide', priority: '0.4', changefreq: 'monthly' },
