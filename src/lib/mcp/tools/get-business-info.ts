@@ -1,5 +1,5 @@
 import { defineTool } from "@lovable.dev/mcp-js";
-import { businessFacts, yearsInBusiness } from "@/data/businessFacts";
+import { businessFacts, yearsInBusiness } from "../../../data/businessFacts";
 
 export default defineTool({
   name: "get_business_info",

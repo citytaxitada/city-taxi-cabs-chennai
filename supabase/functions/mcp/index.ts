@@ -7,7 +7,100 @@ import { defineMcp } from "npm:@lovable.dev/mcp-js@0.20.0";
 
 // src/lib/mcp/tools/get-business-info.ts
 import { defineTool } from "npm:@lovable.dev/mcp-js@0.20.0";
-import { businessFacts, yearsInBusiness } from "npm:@/data/businessFacts";
+
+// src/data/businessFacts.ts
+var FOUNDED = 2015;
+var HQ = {
+  name: "City Cabs Chennai \u2014 Anna Nagar HQ",
+  street: "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
+  locality: "Anna Nagar West",
+  city: "Chennai",
+  state: "Tamil Nadu",
+  pincode: "600101",
+  country: "IN",
+  latitude: 13.085,
+  longitude: 80.2101,
+  role: "hq"
+};
+var businessFacts = {
+  legalName: "City Cabs Chennai",
+  brandName: "City Cabs Chennai",
+  founded: FOUNDED,
+  founderName: "Reddyvaari Suresh Ganapathy Reddy",
+  founderRole: "Founder & CEO",
+  headquarters: HQ,
+  branches: [
+    HQ,
+    {
+      name: "City Cabs \u2014 Sri City operations",
+      street: "Sri City Business Park",
+      locality: "Sri City",
+      city: "Tada",
+      state: "Andhra Pradesh",
+      pincode: "517646",
+      country: "IN",
+      latitude: 13.5527,
+      longitude: 80.0254,
+      role: "branch"
+    }
+  ],
+  phone: "+91 84282 97982",
+  phoneE164: "+918428297982",
+  whatsapp: "+91 84282 97982",
+  whatsappE164: "+918428297982",
+  email: "booking@cabschennai.in",
+  website: "https://cabschennai.in",
+  // gstin / aitpNumber / rtoRegistration / msmeUdyam intentionally omitted
+  // until we can publish a real, verifiable number. eeatFacts.commercialPermits
+  // describes the categories in prose without exposing a partial GSTIN.
+  serviceAreas: [
+    "Chennai (all zones)",
+    "Chennai Airport (MAA)",
+    "Sri City",
+    "Sullurupeta",
+    "Tirupati",
+    "Nellore",
+    "Pondicherry",
+    "Vellore",
+    "Bangalore",
+    "Coimbatore",
+    "Madurai",
+    "Trichy",
+    "Kanyakumari"
+  ],
+  primaryStates: ["Tamil Nadu", "Andhra Pradesh", "Karnataka", "Puducherry", "Kerala"],
+  fleetTypes: [
+    "Sedan (Etios / Dzire / Xcent)",
+    "SUV (Innova / Ertiga / Xylo)",
+    "Innova Crysta (premium)",
+    "Tempo Traveller 12-seater",
+    "Tempo Traveller 14-seater",
+    "Luxury (Camry / Fortuner / BMW / Mercedes on request)"
+  ],
+  paymentMethods: ["UPI", "Card", "Net Banking", "Cash", "Corporate Invoice", "Advance Bank Transfer"],
+  languages: ["English", "Tamil", "Telugu", "Hindi"],
+  hoursOfOperation: "24/7 reservations; office 09:00\u201321:00 IST",
+  openingHoursSpec: [
+    {
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      opens: "00:00",
+      closes: "23:59"
+    }
+  ],
+  sameAs: [
+    "https://www.facebook.com/www.citytaxi.co.in/",
+    "https://x.com/AirportTaxi_Cab",
+    "https://www.instagram.com/citycabsoutstation/",
+    "https://www.linkedin.com/in/city-taxi-461053227/",
+    "https://www.youtube.com/@taxitrends",
+    "https://maps.google.com/?cid=15051048667743216335",
+    "https://www.citytaxi.co.in"
+  ],
+  lastVerified: "2026-07-05"
+};
+var yearsInBusiness = () => (/* @__PURE__ */ new Date()).getFullYear() - businessFacts.founded;
+
+// src/lib/mcp/tools/get-business-info.ts
 var get_business_info_default = defineTool({
   name: "get_business_info",
   title: "Get business info",
