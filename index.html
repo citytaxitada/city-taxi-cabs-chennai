@@ -22,8 +22,10 @@
     <link rel="dns-prefetch" href="https://ihgybpoknhzdaqcbaytl.supabase.co" />
     <link rel="dns-prefetch" href="https://maps.googleapis.com" />
 
-    <!-- Preload LCP critical assets - logo (only image in prerendered hero) -->
-    <link rel="preload" as="image" href="/city-cabs-logo-64.webp" type="image/webp" fetchpriority="high" />
+    <!-- LCP preload removed — 64px logo is not the LCP element (H1 text is).
+         Preloading it stole bandwidth from HTML/CSS on the critical path.
+         The static hero <img> already carries fetchpriority="high". -->
+
 
     
     <!-- Critical CSS - Inline for faster FCP/LCP -->

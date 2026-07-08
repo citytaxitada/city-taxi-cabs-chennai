@@ -1,12 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Skeleton } from "@/components/ui/skeleton";
 import { allRoutes } from "@/data/allRoutes";
-import { AssistantStateProvider } from "@/hooks/useAssistantState";
 
 // Eagerly loaded - critical for initial render
 import Index from "./pages/Index";
@@ -83,13 +78,10 @@ const Shop = lazy(() => import("./pages/Shop"));
 
 const NotFound = lazy(() => import("./pages/NotFound"));
 
-// Lazy loaded global components - loaded after initial render
-const FloatingButtons = lazy(() => import("./components/FloatingButtons"));
-const Chatbot = lazy(() => import("./components/Chatbot"));
-const VoiceAssistant = lazy(() => import("./components/VoiceAssistant"));
-const CookieConsent = lazy(() => import("./components/CookieConsent"));
-
-const queryClient = new QueryClient();
+// Perf Recovery Plan v2 · step 5: deferred providers (Query, Tooltip, Toaster,
+// Sonner) + heavy floating UI live in a single lazy chunk so they never appear
+// in the modulepreload set on `/`.
+const DeferredProviders = lazy(() => import("./components/DeferredProviders"));
 
 // Loading fallback component
 const PageLoader = () => (
@@ -103,47 +95,36 @@ const PageLoader = () => (
   </div>
 );
 
-// Deferred global components - load after page is interactive
-const DeferredGlobalComponents = () => {
+// Idle-triggered gate around the deferred provider tree. We render nothing
+// until requestIdleCallback fires (or 1.5 s timeout), keeping the initial
+// LCP frame free of Radix / React-Query / Sonner / Toaster JS.
+const DeferredGate = () => {
   const [shouldRender, setShouldRender] = useState(false);
-
   useEffect(() => {
-    // Use requestIdleCallback for non-critical components, fallback to setTimeout
     const loadDeferred = () => setShouldRender(true);
-    
     if ('requestIdleCallback' in window) {
-      const id = requestIdleCallback(loadDeferred, { timeout: 2000 });
-      return () => cancelIdleCallback(id);
-    } else {
-      const timer = setTimeout(loadDeferred, 1500);
-      return () => clearTimeout(timer);
+      const id = (window as any).requestIdleCallback(loadDeferred, { timeout: 2000 });
+      return () => (window as any).cancelIdleCallback(id);
     }
+    const timer = setTimeout(loadDeferred, 1500);
+    return () => clearTimeout(timer);
   }, []);
-
   if (!shouldRender) return null;
-
   return (
     <Suspense fallback={null}>
-      <AssistantStateProvider>
-        <FloatingButtons />
-        <Chatbot />
-        <VoiceAssistant />
-      </AssistantStateProvider>
-      <CookieConsent />
+      <DeferredProviders />
     </Suspense>
   );
 };
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <ErrorBoundary>
-        <ScrollToTop />
-        {/* Deferred global components - load after page is interactive */}
-        <DeferredGlobalComponents />
+  <BrowserRouter>
+    <ErrorBoundary>
+    <ScrollToTop />
+    {/* Deferred providers + heavy UI - load after page is interactive */}
+    <DeferredGate />
+
+
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/auth" element={<Suspense fallback={<PageLoader />}><Auth /></Suspense>} />
@@ -288,8 +269,7 @@ const App = () => (
         </Routes>
         </ErrorBoundary>
       </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
 );
+
 
 export default App;

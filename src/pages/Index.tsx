@@ -46,140 +46,16 @@ const Index = () => {
         "inLanguage": "en-IN",
         "dateModified": currentDate
       },
-      // Organization schema
-      {
-        "@type": "Organization",
-        "@id": "https://cabschennai.in/#organization",
-        "name": "City Cabs Chennai",
-        "url": "https://cabschennai.in",
-        "logo": {
-          "@type": "ImageObject",
-          "@id": "https://cabschennai.in/#logo",
-          "url": "https://cabschennai.in/city-cabs-logo-new.webp",
-          "width": "250",
-          "height": "250",
-          "caption": "City Cabs Chennai Logo"
-        },
-        "image": { "@id": "https://cabschennai.in/#logo" },
-        "contactPoint": [
-          {
-            "@type": "ContactPoint",
-            "telephone": "+91-8428297982",
-            "contactType": "customer service",
-            "areaServed": "IN",
-            "availableLanguage": ["en", "ta", "te", "hi"]
-          },
-          {
-            "@type": "ContactPoint",
-            "telephone": "+91-8428297982",
-            "contactType": "reservations",
-            "areaServed": "IN"
-          }
-        ],
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
-          "addressLocality": "Chennai",
-          "addressRegion": "Tamil Nadu",
-          "postalCode": "600101",
-          "addressCountry": "IN"
-        },
-        "sameAs": [
-          "https://www.facebook.com/www.citytaxi.co.in/",
-          "https://x.com/AirportTaxi_Cab",
-          "https://www.instagram.com/citycabsoutstation/",
-          "https://www.linkedin.com/in/city-taxi-461053227/",
-          "https://www.youtube.com/@taxitrends",
-          "https://maps.google.com/?cid=15051048667743216335"
-        ],
-        "foundingDate": "2015",
-        "slogan": "Chennai's Most Trusted Outstation Cab Service"
-      },
-      // LocalBusiness identity (with aggregateRating + reviews) lives in index.html
-      // as a single sitewide source of truth. Page-level schemas reference it via
-      // @id="https://cabschennai.in/#localbusiness".
-      // TaxiService schema
-      {
-        "@type": "TaxiService",
-        "@id": "https://cabschennai.in/#taxiservice",
-        "name": "City Cabs Chennai - Outstation Taxi Service",
-        "provider": { "@id": "https://cabschennai.in/#organization" },
-        "serviceType": "Taxi Service",
-        "areaServed": [
-          { "@type": "City", "name": "Chennai" },
-          { "@type": "City", "name": "Pondicherry" },
-          { "@type": "City", "name": "Bangalore" },
-          { "@type": "City", "name": "Tirupati" },
-          { "@type": "State", "name": "Tamil Nadu" },
-          { "@type": "State", "name": "Karnataka" },
-          { "@type": "State", "name": "Andhra Pradesh" }
-        ],
-        "hoursAvailable": {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-          "opens": "00:00",
-          "closes": "23:59"
-        }
-      },
-      // OfferCatalog with detailed pricing
-      {
-        "@type": "OfferCatalog",
-        "@id": "https://cabschennai.in/#offercatalog",
-        "name": "Cab Service Packages",
-        "numberOfItems": 4,
-        "itemListElement": [
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "One-Way Outstation Cab",
-              "description": "Affordable one-way taxi from Chennai to any destination"
-            },
-            "priceSpecification": {
-              "@type": "UnitPriceSpecification",
-              "price": "14",
-              "priceCurrency": "INR",
-              "unitText": "per kilometer",
-              "referenceQuantity": { "@type": "QuantitativeValue", "value": "1", "unitCode": "KMT" }
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Airport Transfer",
-              "description": "Chennai International Airport pickup and drop service"
-            },
-            "price": "600",
-            "priceCurrency": "INR",
-            "availability": "https://schema.org/InStock"
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Full Day Local Package",
-              "description": "8 hours/80km local Chennai package"
-            },
-            "price": "2200",
-            "priceCurrency": "INR"
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Round Trip Outstation",
-              "description": "Multi-day tours with same vehicle and driver"
-            },
-            "priceSpecification": {
-              "@type": "UnitPriceSpecification",
-              "price": "13",
-              "priceCurrency": "INR",
-              "unitText": "per kilometer"
-            }
-          }
-        ]
-      },
+      // --- JSON-LD de-duplication (Perf Recovery Plan v2, step 2) ---
+      // Organization (#organization), LocalBusiness/TaxiService (#localbusiness),
+      // Brand (#brand), and the nested OfferCatalog all live in the sitewide
+      // JSON-LD block in index.html. Emitting them again here duplicated ~140
+      // lines of JSON in the critical HTML payload of `/` and violated the
+      // entity budget (Organization count must = 1). They are removed from
+      // Index.tsx; the standalone #service-* nodes below still cite
+      // {"@id":"https://cabschennai.in/#organization"} which resolves against
+      // the sitewide graph.
+
       // Standalone Service nodes (AEO/GEO surface area for AI search engines —
       // Perplexity, ChatGPT Search, Gemini, Claude) — each marquee service gets
       // its own @id so it can be cited individually. Mirrors OfferCatalog above
@@ -272,7 +148,7 @@ const Index = () => {
         "url": "https://cabschennai.in/",
         "name": "City Cabs Chennai | Outstation Taxi Service | Transparent Pricing",
         "isPartOf": { "@id": "https://cabschennai.in/#website" },
-        "about": { "@id": "https://cabschennai.in/#taxiservice" },
+        "about": { "@id": "https://cabschennai.in/#localbusiness" },
         "description": "Book Chennai outstation cabs with transparent pricing. Airport transfers from ₹800, one-way drops ₹15/km. 24/7 service, professional drivers.",
         "datePublished": "2023-01-01",
         "dateModified": currentDate,
@@ -293,15 +169,8 @@ const Index = () => {
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cabschennai.in/" }
         ]
       },
-      // GeoShape for service area — closed polygon (first coord = last coord)
-      // bounding the Chennai → Nellore corridor that matches LocalBusiness.areaServed.
-      {
-        "@type": "GeoShape",
-        "@id": "https://cabschennai.in/#servicearea",
-        "name": "City Cabs Chennai service corridor",
-        "description": "Chennai to Nellore service corridor covering Redhills, Ponneri, Gummidipoondi, Tada, Sri City, Sullurupeta and Gudur.",
-        "polygon": "12.85,80.30 12.85,79.80 13.65,79.90 14.50,80.20 14.50,80.30 12.85,80.30"
-      },
+      // GeoShape (#servicearea) removed — declared in index.html sitewide graph.
+
       // Note: FAQPage schema is defined in the FAQ component to avoid duplication
     ]
   }), [currentDate]);
