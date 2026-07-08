@@ -6,6 +6,9 @@ import { VitePWA } from "vite-plugin-pwa";
 // @ts-ignore — JS plugin, no type declarations
 import { prerenderPlugin } from "./scripts/vite-plugin-prerender.mjs";
 import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/supabase/vite";
+// Perf Recovery Plan v2 · step 10 — continuous bundle analysis
+import { visualizer } from "rollup-plugin-visualizer";
+
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -18,8 +21,17 @@ export default defineConfig(({ mode }) => ({
     mcpPlugin(),
     mode === "development" && componentTagger(),
     mode !== "development" && prerenderPlugin(),
+    // Emits dist/stats.html (gzip + brotli) on every production build.
+    // Never referenced from HTML, so it adds nothing to the shipped bundle.
+    mode !== "development" && visualizer({
+      filename: 'dist/stats.html',
+      template: 'treemap',
+      gzipSize: true,
+      brotliSize: true,
+    }),
     VitePWA({
       registerType: 'autoUpdate',
+
       includeAssets: [
         'favicon.ico',
         'apple-touch-icon-180.png',

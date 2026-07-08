@@ -122,7 +122,17 @@ function scheduleCleanup() {
 
 scheduleCleanup();
 
-if (typeof window !== 'undefined' && typeof history !== 'undefined') {
+// Perf Recovery Plan v2 · step 6: only install the pushState/replaceState
+// wrappers if the initial page actually had prerender tags to clean. On the
+// homepage there are none (the prerender injector cleans up its own DOM
+// once React commits), so wrapping history was firing an empty cleanup
+// pass on every SPA navigation — PSI flagged this as a forced reflow.
+if (
+  typeof window !== 'undefined' &&
+  typeof history !== 'undefined' &&
+  typeof document !== 'undefined' &&
+  document.querySelector('[data-prerender="1"]')
+) {
   const wrap = (key: 'pushState' | 'replaceState') => {
     const orig = history[key];
     history[key] = function (...args: Parameters<typeof orig>) {
@@ -135,4 +145,5 @@ if (typeof window !== 'undefined' && typeof history !== 'undefined') {
   wrap('replaceState');
   window.addEventListener('popstate', scheduleCleanup);
 }
+
 

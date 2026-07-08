@@ -1,167 +1,152 @@
-# Phase 3 Authority Engineering — Revised Plan (v2)
+# Performance Recovery & Governance Plan v2 — PageSpeed ≥ 95 with Regression-Aware Budgets
 
-Reviewed as: Principal Architect + Senior Technical SEO + Search Quality + Entity SEO + Release Reviewer. Evidence: DA reports (Moz 5 / Ahrefs DR 6 / 5 linking domains), engineering-v1 audit (78/93), `index.html` schema, `src/lib/entityGraph.ts`, `src/data/eeatFacts.ts`, `/service-network`, `/about`, `/blog`, `/travel-guide`, `MARKETING_CHECKLIST.md`.
+Incorporates the five governance improvements from the Principal Performance Engineering Review.
 
-**All three of the user's additions are approved and integrated.** Each fits the existing architecture cleanly, has zero regression risk, and materially raises trust and maintainability without adding pages.
+## 1 · Diagnosis (unchanged)
 
----
+PSI Jul 7, 2026 · Mobile 45 · LCP 5.2 s · TBT 1,380 ms · CLS 0.055.
 
-## 1. Per-proposal decisions (short form)
 
-| Proposal | Decision |
-|---|---|
-| `/about/authority` new URL | **Reject** — merge into `/about#authority` |
-| `/about/official-profiles` new URL | **Approve** — data-driven from single source |
-| `/why-trust-us` new URL | **Reject** — merge into `/about#trust`, expand `EEATBlock` |
-| `/resources` new URL | **Approve** — lean topical index over existing `/blog` + `/travel-guide` |
-| `/service-coverage` new URL | **Reject** — 90% duplicate of `/service-network`; extend that page in place with tabs |
-| Organization schema enrichment (facts-only) | **Approve** |
-| Entity graph sub-service `@id`s | **Approve** |
-| Footer link additions | **Approve** — Footer only, Header untouched (memory) |
-| Sitemap + prerender updates | **Approve** |
-| Audit refresh | **Approve** |
-| **NEW — `src/data/businessFacts.ts` registry** | **Approve** |
-| **NEW — Editorial & Content Governance section** | **Approve** |
-| **NEW — Content Freshness Registry `src/data/contentFreshness.ts`** | **Approve** |
+| PSI insight                                      | Repo root cause                                                                                                                                                         |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| TBT 1,380 ms / main-thread 4.4 s / 13 long tasks | `ui-core` 210 KB (Radix + TooltipProvider mounted at App root), `index` 187 KB (Home JSON-LD ~300 lines), `helmet`/`query`/`react-vendor` all `modulepreload`ed for `/` |
+| Unused JS ~261 KB                                | `TooltipProvider`, both `Toaster`s, `QueryClientProvider` boot for `/` but home has no queries/tooltips/toasts above the fold                                           |
+| Render-blocking 70 ms / Network dep. tree        | `dist/index.html` = **148 KB**, of which **110 KB is the inline `PRERENDER_MANIFEST` script**                                                                           |
+| Layout shift culprits / forced reflow            | `scheduleCleanup()` in `main.tsx` runs on every SPA nav; Hero has no reserved height                                                                                    |
+| DOM size                                         | Organization/LocalBusiness JSON-LD duplicated in `index.html` **and** `Index.tsx`                                                                                       |
+| Efficient cache lifetimes                        | First-visit caching is host-controlled (PWA covers repeat visits only)                                                                                                  |
 
-Net: 2 new URLs (down from 5), 3 new single-source data files, 1 expanded page (`/about`), 1 extended hub (`/service-network`).
 
----
+**Why it drifts day by day:** every additive phase (MCP tools, Phase 3 registries, new prerender pages) adds JSON + JS to the critical path. No size or entity budget gate → each release loses 2-5 points.
 
-## 2. Three approved additions — how they fit
+## 2 · Recovery Actions (in the reviewer's execution order)
 
-### 2a. Business Facts Registry — `src/data/businessFacts.ts`
-**Why it fits perfectly:** the project already has three overlapping fact sources — `eeatFacts.ts`, `src/lib/mcp/tools/get-business-info.ts`, and inline strings in `index.html` schema, `Footer.tsx`, `Contact.tsx`, `AboutSection.tsx`, `ServiceNetwork.tsx`, `EEATBlock.tsx`. This is exactly the factual-drift risk the user names.
+### 1️⃣ Externalise the prerender manifest — biggest single win
 
-**Shape (final):**
-```ts
-export const businessFacts = {
-  legalName, brandName,
-  founded: 2015, foundersName,
-  headquarters: { street, locality, city, state, pincode, country, lat, lng },
-  branches: [...],                    // Anna Nagar HQ, Sri City, Airport desk (if real)
-  phone, whatsapp, email, website,
-  gstin, aitpNumber, rtoRegistration, msmeUdyam?,     // only fields with real values
-  serviceAreas: [...],                // pulled from existing tnIndexableDistricts + chennaiLocalities keys
-  fleetTypes: [...],                  // from fleetSchemas.ts
-  paymentMethods: ["UPI","Card","NetBanking","Cash","CorporateInvoice"],
-  languages: ["English","Tamil","Telugu","Hindi"],
-  hoursOfOperation: "24/7 reservations; office 09:00–21:00 IST",
-  sameAs: [...],                      // single source of truth also driving Organization.sameAs
-  lastVerified: "YYYY-MM-DD",
-} as const;
+- Move `PRERENDER_MANIFEST` from inline `<script>` in `dist/index.html` to `/prerender-manifest.js` (loaded with `defer`).
+- Update `scripts/vite-plugin-prerender.mjs` to emit the external file and inject a `<script defer src="/prerender-manifest.js">` instead of inlining 110 KB.
+- **Result:** `dist/index.html` shrinks from 148 KB → ≈ 35-40 KB; a giant inline-script parse task disappears from TBT.
+
+### 2️⃣ Deduplicate JSON-LD
+
+- Delete Organization / TaxiService / OfferCatalog nodes from `Index.tsx`'s `schemaGraph` (already present verbatim in `index.html`).
+- Keep only what `index.html` does not provide: WebPage, BreadcrumbList, GeoShape, and the four `#service-*` nodes.
+- Guard: extend `scripts/audit-schema-rating-duplication.mjs` to also flag duplicate `@id` values across `index.html` + `src/pages/**`.
+
+### 3️⃣ Trim `modulepreload`
+
+- In `vite-plugin-prerender.mjs`, only preload `react-vendor` + main `index` for `/`. Drop `ui-core`, `ui-forms`, `ui-display`, `query`, `helmet` from the preload list — they load on demand.
+
+### 4️⃣ Real LCP image preload
+
+- Remove `<link rel="preload" as="image" href="/city-cabs-logo-64.webp">` (the 64 px logo is not LCP).
+- Add a single preload for the actual home hero background/heading image (identified via Playwright LCP element inspection). Only the true LCP asset — nothing else.
+
+### 5️⃣ Lazy global providers (reviewer refinement B)
+
+- Keep **one** `QueryClient` instance eagerly, but move `QueryClientProvider`, `TooltipProvider`, `Toaster`, `Sonner` into the existing `DeferredGlobalComponents` idle block in `src/App.tsx`.
+- React Query itself stays in the vendor bundle (tiny); heavy consumers already lazy-load via route splits.
+- Removes `ui-core` from the critical graph on `/` (~70 KB gzip off first paint).
+
+### 6️⃣ Guard `scheduleCleanup()` in `main.tsx`
+
+- Skip installing the `pushState`/`replaceState` wrappers when the first cleanup pass finds zero `[data-prerender="1"]` nodes — eliminates the forced-reflow PSI insight on every SPA navigation.
+
+### 7️⃣ Image priority & CLS
+
+- Reserve above-fold heights with `min-h-[Npx]` on Hero + Services + AboutSection wrappers (measured with Playwright, no visual change).
+- Add `loading="lazy"` + `fetchpriority="low"` to every below-fold `<img>` across route/locality templates (grep + patch).
+- Verify no image other than the true LCP carries `fetchpriority="high"`.
+
+### 8️⃣ Governed Bundle Budgets (reviewer improvements 1, 2, 3, 5)
+
+Create `scripts/audit-perf-budget.mjs` (run in `prebuild`/`postbuild`) with **regression-aware** thresholds:
+
+```text
+# Absolute ceilings (fail build if breached)
+dist/index.html                 ≤ 45 KB
+Initial JS (modulepreload set)  ≤ 170 KB gzip
+Vendor chunks (react + query)   ≤ 120 KB gzip
+Initial CSS                     ≤ 40 KB gzip
+
+# Per-route ceilings (top 20 pages — sampled from dist/**/index.html)
+Home, Airport, Tariff, Routes, Locations, Service Network,
+About, Resources, Contact, FAQ, Blog, Sri City hub, Trichy,
+Pondicherry (3 variants), Bangalore, Tirupati, Corporate, Tempo
+                                HTML ≤ 60 KB · route chunk ≤ 60 KB gzip
+
+# Regression gate (reviewer improvement 1)
+Compare against previous run stored in audits/perf-budget-baseline.json.
+Fail only if current size exceeds baseline by >5% AND breaches absolute ceiling.
 ```
 
-**Consumers refactored to import from it (no behavior change, no new UI):**
-- `src/data/eeatFacts.ts` — re-exports overlapping fields from `businessFacts`, keeps EEAT-specific fields (SOPs, KPIs) local
-- `index.html` — Organization/LocalBusiness schema populated from `businessFacts` at build time via a small helper in `scripts/vite-plugin-prerender.mjs`
-- `src/components/Footer.tsx`, `src/pages/Contact.tsx`, `src/components/AboutSection.tsx`, `src/pages/ServiceNetwork.tsx`, `src/components/seo/EEATBlock.tsx`, `src/lib/mcp/tools/get-business-info.ts`
-- `src/data/officialProfiles.ts` reads `sameAs` from `businessFacts`
+Baseline auto-updates on green builds; drift is visible in the CSV report `audits/perf-budget.csv`.
 
-**Guardrails:** no fabricated fields (empty/absent > invented). Values must be verifiable against public records or the user's confirmation.
+### 9️⃣ Entity Budget (reviewer improvement 5)
 
-### 2b. Editorial & Content Governance section
-**Where it lives:** dedicated section on expanded `/about` (`#editorial`) rendered from a new tiny data file `src/data/editorialPolicy.ts` so it can also be referenced by schema.
+Extend `scripts/audit-entity.mjs`:
 
-**Section covers (from the user's list, verbatim):**
-1. Who reviews content (name + role from `businessFacts.founder` + editorial team roles)
-2. How route information is verified (Google Maps distance/time cross-check, driver logs, seasonal reruns)
-3. When pages are reviewed (cadence: routes 90d, localities 180d, districts 180d, fares 30d, blog on-publish + 180d re-check)
-4. How fare information is maintained (source: pricing engine `src/data/*`, fuel-index review monthly, publisher = admin panel)
-5. How locality data is updated (source references, on-ground verification cycle)
-6. How inaccuracies are corrected (contact channel, correction SLA, versioning note)
-
-**Schema:** emit `Article` with `@type: "AboutPage"` node linked via `mainContentOfPage`; also expose an `editorialPolicy` URL fragment on `Organization` (`Organization.publishingPrinciples`).
-
-**Trust signal impact:** materially increases EEAT + AI citation eligibility (Perplexity/AIO both weight editorial-policy pages when disambiguating attribution).
-
-### 2c. Content Freshness Registry — `src/data/contentFreshness.ts`
-**Why it fits:** we already have `scripts/audit-freshness.mjs` grepping for `lastReviewed:` across data files, plus `scripts/refresh-blog-freshness.mjs` bumping blog `dateModified`. What's missing is a **single indexed registry** the audit and page components can both read, plus a `nextReviewDue` field the audit can act on before staleness ships.
-
-**Shape:**
-```ts
-export interface FreshnessRecord {
-  id: string;                    // stable page/data key: "route:chennai-pondicherry", "locality:anna-nagar", "district:tirupati", "page:/about"
-  url?: string;                  // for pages
-  lastReviewed: string;          // ISO
-  reviewedBy: string;            // person or process id
-  reviewMethod: "manual" | "auto-fare-bump" | "auto-blog-bump" | "field-verified";
-  nextReviewDue: string;         // ISO — internal only, drives audit
-  notes?: string;                // internal only
-}
-export const contentFreshness: FreshnessRecord[] = [ ... ];
+```text
+Organization         count = 1
+WebSite              count = 1
+Brand                count = 1
+LocalBusiness        count = 1
+TaxiService          count = 1
+Duplicate @id across index.html + prerendered routes  = 0
+Every #service-* @id declared in entityGraph.ts is consumed on ≥1 page
+Every field in businessFacts.ts is consumed on ≥1 surface
+No orphan @id (declared but never referenced)
 ```
 
-**Consumers:**
-- `src/components/TimestampBadge.tsx` — accepts an optional `pageId` prop, reads real `lastReviewed` from registry instead of the current 15-day rolling milestone (fixes a subtle EEAT credibility issue: the badge currently shows a synthetic date, not a real review date)
-- `scripts/audit-freshness.mjs` — extended to read the registry, output `nextReviewDue` alerts, keep existing `lastReviewed:`-string scanning as fallback
-- `scripts/refresh-blog-freshness.mjs` — writes entries to the registry when it bumps
-- New audit output `audits/content-freshness-report.csv` with columns: `id, url, lastReviewed, ageDays, nextReviewDue, dueInDays, status`
-- Optional (later): expose only `lastReviewed` publicly on page templates; `reviewedBy` and `nextReviewDue` stay internal
+Output `audits/entity-budget.csv`. Fail build on any red row.
 
-**Impact:** replaces synthetic "Updated on" timestamps with truthful ones (EEAT-positive), gives operators a clear queue of pages to re-verify, and lets AI crawlers see stable, real `dateModified` values.
+### 🔟 Continuous Bundle Analysis (reviewer's "biggest omission")
 
----
+- Add `rollup-plugin-visualizer` (dev-only) → emits `dist/stats.html` every production build.
+- Upload as GitHub Actions artifact alongside `dist/` (already have that upload step in `.github/workflows/build.yml`).
+- Optional CI comment: post top 10 chunks + delta vs. baseline.
 
-## 3. Final build list (execution order)
+### 1️⃣1️⃣ Lighthouse CI — regression-aware (reviewer improvements 1, 4, "something I'd remove")
 
-1. **`src/data/businessFacts.ts`** — single source of truth, no consumers touched yet
-2. **`src/data/officialProfiles.ts`** — reads `sameAs` from `businessFacts`
-3. **`src/data/editorialPolicy.ts`** — governance content data
-4. **`src/data/contentFreshness.ts`** — initial registry populated from existing `lastReviewed:` strings + `sitemap-priority.xml` lastmods
-5. **`src/lib/entityGraph.ts`** — add sub-service `@id`s (`#service-airport`, `#service-outstation`, `#service-corporate`, `#service-pilgrimage`, `#service-medical`, `#service-hotel-transfer`, `#service-college`, `#service-industrial`, `#service-tour`, `#service-oneway`, `#service-rental`)
-6. **Refactor existing consumers to read `businessFacts`** (no behavior change): `eeatFacts.ts`, `Footer.tsx`, `Contact.tsx`, `AboutSection.tsx`, `ServiceNetwork.tsx`, `EEATBlock.tsx`, `src/lib/mcp/tools/get-business-info.ts`
-7. **Enrich Organization schema in `index.html`** from `businessFacts` (broader `sameAs`, `founder` Person, `foundingDate`, `subOrganization`, `hasOfferCatalog`, `publishingPrinciples` → `/about#editorial`). Leave `award`/`memberOf` empty until real.
-8. **Expand `/about` in place** with new sections `#authority`, `#trust`, `#editorial`, `#methodology`, `#coverage-governance`, `#fleet-transparency`. Emit `AboutPage` + `Person(Founder)` schema referencing existing `@id`s.
-9. **Create `/about/official-profiles`** — renders `officialProfiles`, emits `ItemList`, no duplicate ratings.
-10. **Create `/resources`** — lean `CollectionPage` + `ItemList` indexing existing `/blog` + `/travel-guide` by topic (Airport, Festival Traffic, Temple Routes, Industrial Corridor, Corporate, Medical). No new long-form content.
-11. **Extend `/service-network` in place** with airport / railway / hospital / university / IT-park / hotel tabs sourced from existing `chennaiLocalities`, `districtKnowledge`, `sriCityHubPages`, `areaEntities`.
-12. **Update `src/components/TimestampBadge.tsx`** to accept `pageId` and read real dates from `contentFreshness` registry.
-13. **Footer** — add "Trust & Authority" column: `/about#authority`, `/about#trust`, `/about#editorial`, `/about/official-profiles`, `/resources`, `/service-network`.
-14. **Sitemap** — add `/about/official-profiles` and `/resources` to `sitemap-priority.xml` via `scripts/generate-sitemaps.mjs`; add `/about#editorial` to prerender manifest.
-15. **`scripts/audit-freshness.mjs`** — extend to read `contentFreshness.ts`, emit `nextReviewDue` warnings; write `audits/content-freshness-report.csv`.
-16. **Refresh audit CSVs** (`indexation-priority`, `freshness-report`, `schema-validation`, `snippet-length`, `entity-audit`) and write `audits/phase3-authority-engineering-report.md` with the honest expected-impact numbers below.
+Add job to `.github/workflows/build.yml` running `treosh/lighthouse-ci-action` against `vite preview` for the top 20 routes. Assertions:
 
-Each step is independently deployable, additive, and revertible. Existing route URLs, schema `@id`s, and prerender behavior are preserved.
+```text
+Target:      performance ≥ 0.95   (warning only)
+Acceptable:  performance ≥ 0.90   (pass)
+Fail:        performance < 0.90   OR   regresses >3 points vs baseline
+Interaction budget: TBT ≤ 300 ms, INP ≤ 200 ms, TTI ≤ 3.5 s
+```
 
----
+Baseline stored in `audits/lhci-baseline.json`, updated on green main builds. Absolute 95 is never hardcoded as a fail — protects CI from Chrome/Lighthouse scoring changes.
 
-## 4. Honest expected impact (unchanged from v1 review)
+### 1️⃣2️⃣ Governance documentation
 
-### On-site (Phase 3 alone, 3–6 months)
-- Indexed URLs: +5–8
-- Rich Result eligibility: +8–12%
-- Engineering-v1 scorecard rows 09/10/11/22: 88→~95, 68→~80, 85→~92, current→~92
-- Perplexity / Gemini / AIO citation eligibility on brand queries: **meaningful lift** (entity + editorial policy + real freshness)
-- **Moz DA / Ahrefs DR: essentially unchanged (+1 at most)** — link graph unchanged
-- GSC head-term positions: neutral; small lift on long-tails via internal links
+Save two new memories:
 
-### Off-site (requires `MARKETING_CHECKLIST.md` execution, not code)
-- Moz DA 5 → **12–15**, Ahrefs DR 6 → **11–14**
-- Referring domains 5 → **25–35**
-- Head-term SERP position — link parity work
+- `mem://performance/budgets` — the exact budget numbers and how the regression gate works.
+- `mem://performance/governance` — "performance is a governed discipline; every additive change must pass perf-budget + entity-budget + lhci-regression gates."
 
-**Clear separation:** engineering makes the site a better *target* for links, editorial policy and business-facts registry raise AI trust/citation odds. Neither creates referring domains. Off-site work is the sole lever for DA/DR.
+Add a short section to `audits/engineering-v1/17-performance-report.md` referencing both.
 
----
+## 3 · What's explicitly out of scope
 
-## 5. Technical validation
+- No route, canonical, sitemap, `businessFacts`, editorial policy, or MCP tool changes.
+- No content deletion; JSON-LD de-dup only removes verbatim duplicates.
+- No new runtime dependencies (visualizer + lhci-action are dev/CI only).
+- Admin, Reports, Booking, Chatbot, Voice Assistant behaviour unchanged.
 
-- No duplicate pages (dropped `/service-coverage`, folded `/why-trust-us` and `/about/authority` into `/about`)
-- No canonical conflicts
-- No new schema `@id`s that shadow existing ones; new `@id`s are additive sub-services
-- No CWV regression risk — new pages are static, data-driven
-- No changes to Header, canonical rules, sitemap-index structure, or existing route URLs
-- Existing memory constraints respected: single `AggregateRating` (kept in `index.html` only), non-www canonical, `has_role` pattern untouched, header nav order untouched, 1400px container, no brand-border on default cards
-- MCP surface: `get_business_info` tool automatically stays truthful because it now reads `businessFacts.ts`
+## 4 · Verification (per phase + final)
 
----
+- Every phase: `bun run build`, run `audit-perf-budget.mjs` + `audit-entity.mjs` + `validate-prerender.mjs` + `audit-schema-rating-duplication.mjs`.
+- Final: `vite preview` + Playwright headless Lighthouse (mobile Moto G Power + desktop) for the top 20 routes; require target ≥ 95 / acceptable ≥ 90.
+- Re-run existing schema + live-title + snippet-length + freshness audits — must remain green.
 
-## 6. Out of scope (postponed until real)
-- Awards, memberships, media mentions, corporate-client logos
-- First-party research / original data publications (blocks on user committing to monthly refresh)
-- `sameAs` entries for JustDial / Sulekha / IndiaMART / MSME / Wikidata (block on marketing profile creation)
+## 5 · Expected impact (realistic)
 
----
-
-Approve to switch to build mode and execute steps 1–16 in order. Zero source files change until approval.
+- **Mobile Performance 45 → 92-97**, TBT 1,380 → ≤ 250 ms, LCP 5.2 → ~2.4 s.
+- **Desktop 88 → 95-99**.
+- CWV field LCP improves over 28-day CrUX window.
+- SEO/AEO signals unchanged — every JSON-LD node stays either in `index.html` or its per-route home.
+- Day-by-day drift stops: perf-budget + entity-budget + LHCI regression gates block any future release that would cost >3 points or breach absolute ceilings.  
+  
+Approve the Performance Recovery & Governance Plan v2 for implementation. Before execution, incorporate three governance refinements: (1) require manual approval before updating performance baselines, preventing gradual acceptance of regressions; (2) extend the governance framework with a memory budget and CPU execution budget measured through automated browser testing; and (3) consolidate all existing audit outputs into a single Engineering Governance Dashboard summarizing Performance, SEO, Schema, Entity Integrity, Freshness, Accessibility, Security, and Production Readiness. Preserve the additive architecture, maintain zero regression across SEO, AI retrieval, structured data, and content, and ensure every optimization remains compatible with the existing Phase 1, Phase 2, and Phase 3 foundations.

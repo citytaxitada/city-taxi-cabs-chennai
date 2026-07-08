@@ -7,7 +7,7 @@
     "dev": "vite",
     "prebuild": "node scripts/refresh-blog-freshness.mjs && node scripts/generate-sitemaps.mjs && node scripts/refresh-sitemap-index.mjs && node scripts/validate-sitemap.mjs && node scripts/audit-route-content.mjs",
     "build": "vite build",
-    "postbuild": "node scripts/validate-prerender.mjs",
+    "postbuild": "node scripts/validate-prerender.mjs && node scripts/audit-perf-budget.mjs && node scripts/generate-governance-dashboard.mjs",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
@@ -23,7 +23,10 @@
     "audit:snippet": "node scripts/audit-snippet-length.mjs",
     "audit:freshness": "node scripts/audit-freshness.mjs",
     "audit:perf-history": "node scripts/audit-search-performance-history.mjs",
+    "audit:perf-budget": "node scripts/audit-perf-budget.mjs",
+    "audit:governance": "node scripts/generate-governance-dashboard.mjs",
     "audit:all": "node scripts/audit-all.mjs"
+
   },
   "dependencies": {
     "@lovable.dev/mcp-js": "^0.20.0",
@@ -86,6 +89,7 @@
     "jsdom": "^29.0.2",
     "lovable-tagger": "^1.1.11",
     "postcss": "^8.5.6",
+    "rollup-plugin-visualizer": "^7.0.1",
     "tailwindcss": "^3.4.17",
     "tsx": "^4.21.0",
     "typescript": "^5.8.3",
