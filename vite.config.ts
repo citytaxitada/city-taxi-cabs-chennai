@@ -21,7 +21,15 @@ export default defineConfig(({ mode }) => ({
     mcpPlugin(),
     mode === "development" && componentTagger(),
     mode !== "development" && prerenderPlugin(),
-    VitePWA({
+    // Emits dist/stats.html (gzip + brotli) on every production build.
+    // Never referenced from HTML, so it adds nothing to the shipped bundle.
+    mode !== "development" && visualizer({
+      filename: 'dist/stats.html',
+      template: 'treemap',
+      gzipSize: true,
+      brotliSize: true,
+    }),
+
       registerType: 'autoUpdate',
       includeAssets: [
         'favicon.ico',
