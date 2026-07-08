@@ -23,7 +23,10 @@
     "audit:snippet": "node scripts/audit-snippet-length.mjs",
     "audit:freshness": "node scripts/audit-freshness.mjs",
     "audit:perf-history": "node scripts/audit-search-performance-history.mjs",
+    "audit:perf-budget": "node scripts/audit-perf-budget.mjs",
+    "audit:governance": "node scripts/generate-governance-dashboard.mjs",
     "audit:all": "node scripts/audit-all.mjs"
+
   },
   "dependencies": {
     "@lovable.dev/mcp-js": "^0.20.0",
