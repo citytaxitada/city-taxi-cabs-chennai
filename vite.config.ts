@@ -29,8 +29,9 @@ export default defineConfig(({ mode }) => ({
       gzipSize: true,
       brotliSize: true,
     }),
-
+    VitePWA({
       registerType: 'autoUpdate',
+
       includeAssets: [
         'favicon.ico',
         'apple-touch-icon-180.png',
