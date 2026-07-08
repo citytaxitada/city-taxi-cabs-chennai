@@ -7,7 +7,7 @@
     "dev": "vite",
     "prebuild": "node scripts/refresh-blog-freshness.mjs && node scripts/generate-sitemaps.mjs && node scripts/refresh-sitemap-index.mjs && node scripts/validate-sitemap.mjs && node scripts/audit-route-content.mjs",
     "build": "vite build",
-    "postbuild": "node scripts/validate-prerender.mjs",
+    "postbuild": "node scripts/validate-prerender.mjs && node scripts/audit-perf-budget.mjs && node scripts/generate-governance-dashboard.mjs",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
