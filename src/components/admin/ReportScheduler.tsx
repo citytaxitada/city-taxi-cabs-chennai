@@ -1,5 +1,11 @@
 import { useState } from "react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import {
+  QueryClient,
+  QueryClientProvider,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -11,7 +17,17 @@ import { toast } from "sonner";
 import { Plus, Trash2, Mail } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
-export const ReportScheduler = () => {
+// Self-contained QueryClient so this component works whether or not an
+// ancestor <QueryClientProvider> exists. The app's shared providers live in
+// DeferredProviders (idle-loaded) and do not wrap <Routes>, so without this
+// local client `useQueryClient()` would throw and take down /admin/settings.
+let localClient: QueryClient | null = null;
+const getLocalClient = () => {
+  if (!localClient) localClient = new QueryClient();
+  return localClient;
+};
+
+const ReportSchedulerInner = () => {
   const queryClient = useQueryClient();
   const [isAdding, setIsAdding] = useState(false);
   const [newSchedule, setNewSchedule] = useState({
