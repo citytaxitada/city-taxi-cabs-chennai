@@ -262,3 +262,9 @@ const ReportSchedulerInner = () => {
     </div>
   );
 };
+
+export const ReportScheduler = () => (
+  <QueryClientProvider client={getLocalClient()}>
+    <ReportSchedulerInner />
+  </QueryClientProvider>
+);
