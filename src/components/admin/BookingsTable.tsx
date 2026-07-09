@@ -9,11 +9,14 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Input } from '@/components/ui/input';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious, PaginationEllipsis } from '@/components/ui/pagination';
+import { Checkbox } from '@/components/ui/checkbox';
 import { toast } from 'sonner';
-import { Loader2, Search, Calendar, Phone, Mail, Eye, Pencil, Trash2, MapPin, Download } from 'lucide-react';
+import { Loader2, Search, Calendar, Phone, Mail, Eye, Pencil, Trash2, MapPin, Download, Maximize2 } from 'lucide-react';
 import { format, differenceInDays, parseISO } from 'date-fns';
 import { BookingDetailsDialog } from './BookingDetailsDialog';
 import { BookingDrawer } from './BookingDrawer';
+import { LocationMagnifier } from './LocationMagnifier';
+import { BulkActionsBar } from './BulkActionsBar';
 
 type BookingStatus = Database['public']['Enums']['booking_status'];
 type BookingFilterStatus = 'all' | 'pending' | 'confirmed' | 'completed' | 'cancelled' | 'deleted' | 'edited';
@@ -62,6 +65,8 @@ export function BookingsTable({ statusFilter: parentStatusFilter = 'all', onStat
   const [bookingToDelete, setBookingToDelete] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [magnifierBooking, setMagnifierBooking] = useState<Booking | null>(null);
 
   const statusFilter = parentStatusFilter || localStatusFilter;
 
@@ -337,12 +342,30 @@ export function BookingsTable({ statusFilter: parentStatusFilter = 'all', onStat
         )}
       </div>
 
+      {/* Phase 3 · Bulk actions */}
+      <BulkActionsBar
+        selected={bookings.filter((b) => selectedIds.has(b.id))}
+        onClear={() => setSelectedIds(new Set())}
+        onDone={() => { fetchBookings(); onStatsChange?.(); }}
+      />
+
       {/* Table */}
       <div className="border rounded-lg overflow-hidden">
         <div className="overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
+                <TableHead className="w-[40px]">
+                  <Checkbox
+                    checked={paginatedBookings.length > 0 && paginatedBookings.every((b) => selectedIds.has(b.id))}
+                    onCheckedChange={(v) => {
+                      const next = new Set(selectedIds);
+                      paginatedBookings.forEach((b) => (v ? next.add(b.id) : next.delete(b.id)));
+                      setSelectedIds(next);
+                    }}
+                    aria-label="Select all on page"
+                  />
+                </TableHead>
                 <TableHead className="w-[60px]">Sl. No.</TableHead>
                 <TableHead>Booking ID</TableHead>
                 <TableHead>Customer</TableHead>
@@ -358,13 +381,24 @@ export function BookingsTable({ statusFilter: parentStatusFilter = 'all', onStat
             <TableBody>
               {paginatedBookings.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={10} className="text-center py-8 text-muted-foreground">
+                  <TableCell colSpan={11} className="text-center py-8 text-muted-foreground">
                     No bookings found
                   </TableCell>
                 </TableRow>
               ) : (
                 paginatedBookings.map((booking, index) => (
-                  <TableRow key={booking.id}>
+                  <TableRow key={booking.id} data-state={selectedIds.has(booking.id) ? 'selected' : undefined}>
+                    <TableCell>
+                      <Checkbox
+                        checked={selectedIds.has(booking.id)}
+                        onCheckedChange={(v) => {
+                          const next = new Set(selectedIds);
+                          v ? next.add(booking.id) : next.delete(booking.id);
+                          setSelectedIds(next);
+                        }}
+                        aria-label={`Select ${booking.booking_reference}`}
+                      />
+                    </TableCell>
                     <TableCell className="text-muted-foreground">
                       {startIndex + index + 1}
                     </TableCell>
@@ -395,16 +429,28 @@ export function BookingsTable({ statusFilter: parentStatusFilter = 'all', onStat
                         </div>
                       </div>
                     </TableCell>
-                    <TableCell>
+                    <TableCell className="max-w-[240px]">
                       <div className="space-y-1 text-xs">
                         <div className="flex items-start gap-1">
                           <MapPin className="h-3 w-3 mt-0.5 flex-shrink-0 text-green-600" />
-                          <span className="line-clamp-2">{getLocationName(booking.pickup_locations)}</span>
+                          <span className="line-clamp-2" title={getLocationName(booking.pickup_locations)}>
+                            {getLocationName(booking.pickup_locations)}
+                          </span>
                         </div>
                         <div className="flex items-start gap-1">
                           <MapPin className="h-3 w-3 mt-0.5 flex-shrink-0 text-red-600" />
-                          <span className="line-clamp-2">{getLocationName(booking.dropoff_locations)}</span>
+                          <span className="line-clamp-2" title={getLocationName(booking.dropoff_locations)}>
+                            {getLocationName(booking.dropoff_locations)}
+                          </span>
                         </div>
+                        <button
+                          type="button"
+                          onClick={() => setMagnifierBooking(booking)}
+                          className="inline-flex items-center gap-1 text-[11px] text-primary hover:underline"
+                          title="View full addresses"
+                        >
+                          <Maximize2 className="h-3 w-3" /> Full view
+                        </button>
                       </div>
                     </TableCell>
                     <TableCell>
@@ -536,57 +582,37 @@ export function BookingsTable({ statusFilter: parentStatusFilter = 'all', onStat
         </Pagination>
       )}
 
-      {/* Summary */}
+      {/* Summary — Phase 3: colored tints + pulse on urgent Pending */}
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 mt-6">
-        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => setLocalStatusFilter('all')}>
-          <CardContent className="p-4">
-            <div className="text-xs text-muted-foreground mb-1">Total Bookings</div>
-            <div className="text-2xl font-bold text-primary">{stats.total}</div>
-          </CardContent>
-        </Card>
-
-        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => setLocalStatusFilter('completed')}>
-          <CardContent className="p-4">
-            <div className="text-xs text-muted-foreground mb-1">Completed</div>
-            <div className="text-2xl font-bold text-blue-600">{stats.completed}</div>
-          </CardContent>
-        </Card>
-
-        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => setLocalStatusFilter('pending')}>
-          <CardContent className="p-4">
-            <div className="text-xs text-muted-foreground mb-1">Pending</div>
-            <div className="text-2xl font-bold text-yellow-600">{stats.pending}</div>
-          </CardContent>
-        </Card>
-
-        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => setLocalStatusFilter('confirmed')}>
-          <CardContent className="p-4">
-            <div className="text-xs text-muted-foreground mb-1">Confirmed</div>
-            <div className="text-2xl font-bold text-green-600">{stats.confirmed}</div>
-          </CardContent>
-        </Card>
-
-        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => setLocalStatusFilter('cancelled')}>
-          <CardContent className="p-4">
-            <div className="text-xs text-muted-foreground mb-1">Cancelled</div>
-            <div className="text-2xl font-bold text-red-600">{stats.cancelled}</div>
-          </CardContent>
-        </Card>
-
-        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => setLocalStatusFilter('edited')}>
-          <CardContent className="p-4">
-            <div className="text-xs text-muted-foreground mb-1">Edited</div>
-            <div className="text-2xl font-bold text-purple-600">{stats.edited}</div>
-          </CardContent>
-        </Card>
-
-        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => setLocalStatusFilter('deleted')}>
-          <CardContent className="p-4">
-            <div className="text-xs text-muted-foreground mb-1">Deleted</div>
-            <div className="text-2xl font-bold text-gray-600">{stats.deleted}</div>
-          </CardContent>
-        </Card>
+        {[
+          { key: 'all', label: 'Total Bookings', value: stats.total, tint: 'bg-primary/5 border-primary/20', num: 'text-primary' },
+          { key: 'completed', label: 'Completed', value: stats.completed, tint: 'bg-blue-500/5 border-blue-500/20', num: 'text-blue-600' },
+          { key: 'pending', label: 'Pending', value: stats.pending, tint: 'bg-yellow-500/10 border-yellow-500/30', num: 'text-yellow-700', pulse: stats.pending > 0 },
+          { key: 'confirmed', label: 'Confirmed', value: stats.confirmed, tint: 'bg-green-500/5 border-green-500/20', num: 'text-green-600' },
+          { key: 'cancelled', label: 'Cancelled', value: stats.cancelled, tint: 'bg-red-500/5 border-red-500/20', num: 'text-red-600' },
+          { key: 'edited', label: 'Edited', value: stats.edited, tint: 'bg-purple-500/5 border-purple-500/20', num: 'text-purple-600' },
+          { key: 'deleted', label: 'Deleted', value: stats.deleted, tint: 'bg-muted border-border', num: 'text-muted-foreground' },
+        ].map((s) => (
+          <Card
+            key={s.key}
+            className={`cursor-pointer hover:shadow-md transition-shadow border ${s.tint} ${s.pulse ? 'animate-pulse' : ''}`}
+            onClick={() => setLocalStatusFilter(s.key)}
+          >
+            <CardContent className="p-4">
+              <div className="text-xs text-muted-foreground mb-1">{s.label}</div>
+              <div className={`text-2xl font-bold ${s.num}`}>{s.value}</div>
+            </CardContent>
+          </Card>
+        ))}
       </div>
+
+      {/* Phase 3 · Location magnifier */}
+      <LocationMagnifier
+        booking={magnifierBooking}
+        open={!!magnifierBooking}
+        onOpenChange={(o) => !o && setMagnifierBooking(null)}
+      />
+
 
       {/* Booking Details Dialog */}
       {selectedBooking && (
