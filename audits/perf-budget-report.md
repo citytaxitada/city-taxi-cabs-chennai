@@ -1,14 +1,14 @@
 # Performance Budget Report
 
-_Generated: 2026-07-08T14:22:24.120Z_
+_Generated: 2026-07-09T18:47:44.819Z_
 
 | Artifact | Current | Baseline | Ceiling | Mode | Status |
 |---|---:|---:|---:|:---:|:---:|
-| index.html | 31.0 KB | — | 45.0 KB | raw | **OK** |
-| initial-js | 141.5 KB | — | 170.0 KB | gzip | **OK** |
-| react-vendor | 57.5 KB | — | 120.0 KB | gzip | **OK** |
-| initial-css | 17.8 KB | — | 40.0 KB | gzip | **OK** |
-| route-html-p95 | 40.2 KB | — | 60.0 KB | raw | **OK** |
+| index.html | 31.0 KB | 31.0 KB | 45.0 KB | raw | **OK** |
+| initial-js | 141.5 KB | 141.5 KB | 170.0 KB | gzip | **OK** |
+| react-vendor | 57.5 KB | 57.5 KB | 120.0 KB | gzip | **OK** |
+| initial-css | 17.9 KB | 17.8 KB | 40.0 KB | gzip | **OK** |
+| route-html-p95 | 40.2 KB | 40.2 KB | 60.0 KB | raw | **OK** |
 
 ## Rules
 - **OK** — within ceiling & baseline.
