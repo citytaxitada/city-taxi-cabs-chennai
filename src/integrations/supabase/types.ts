@@ -97,15 +97,22 @@ export type Database = {
           cancellation_remarks: string | null
           cancelled_by: string | null
           child_seat_charge: number | null
+          coupon_code: string | null
           created_at: string | null
           customer_address: string | null
           customer_email: string
           customer_name: string
+          customer_notes: string | null
           customer_phone: string
           deleted_at: string | null
+          discount_amount: number | null
           distance_km: number | null
+          driver_allowance: number | null
+          driver_eta: string | null
           driver_name: string | null
+          driver_notes: string | null
           driver_phone: string | null
+          driver_vehicle_number: string | null
           dropoff_locations: Json
           edit_history: Json | null
           edit_remarks: string | null
@@ -114,25 +121,36 @@ export type Database = {
           email_sent_at: string | null
           extra_baggage_charge: number | null
           id: string
+          internal_notes: string | null
           invoice_sent: boolean | null
           invoice_sent_at: string | null
           kids: number
+          manual_adjustment: number | null
           night_surcharge: number | null
           notification_token: string | null
+          paid_amount: number | null
+          parking_charges: number | null
           payment_method: string | null
+          payment_notes: string | null
           payment_status: string | null
+          payment_transaction_id: string | null
+          pending_alert_stages: Json
           pickup_date: string
           pickup_locations: Json
           pickup_time: string
+          refund_amount: number | null
           reminder_sent: boolean | null
           service_type: Database["public"]["Enums"]["service_type"]
           sms_sent_at: string | null
           special_notes: string | null
           status: Database["public"]["Enums"]["booking_status"] | null
+          tax_amount: number | null
+          toll_charges: number | null
           total_fare: number
           updated_at: string | null
           user_id: string | null
           vehicle_id: string | null
+          waiting_charges: number | null
         }
         Insert: {
           adults?: number
@@ -144,15 +162,22 @@ export type Database = {
           cancellation_remarks?: string | null
           cancelled_by?: string | null
           child_seat_charge?: number | null
+          coupon_code?: string | null
           created_at?: string | null
           customer_address?: string | null
           customer_email: string
           customer_name: string
+          customer_notes?: string | null
           customer_phone: string
           deleted_at?: string | null
+          discount_amount?: number | null
           distance_km?: number | null
+          driver_allowance?: number | null
+          driver_eta?: string | null
           driver_name?: string | null
+          driver_notes?: string | null
           driver_phone?: string | null
+          driver_vehicle_number?: string | null
           dropoff_locations: Json
           edit_history?: Json | null
           edit_remarks?: string | null
@@ -161,25 +186,36 @@ export type Database = {
           email_sent_at?: string | null
           extra_baggage_charge?: number | null
           id?: string
+          internal_notes?: string | null
           invoice_sent?: boolean | null
           invoice_sent_at?: string | null
           kids?: number
+          manual_adjustment?: number | null
           night_surcharge?: number | null
           notification_token?: string | null
+          paid_amount?: number | null
+          parking_charges?: number | null
           payment_method?: string | null
+          payment_notes?: string | null
           payment_status?: string | null
+          payment_transaction_id?: string | null
+          pending_alert_stages?: Json
           pickup_date: string
           pickup_locations: Json
           pickup_time: string
+          refund_amount?: number | null
           reminder_sent?: boolean | null
           service_type: Database["public"]["Enums"]["service_type"]
           sms_sent_at?: string | null
           special_notes?: string | null
           status?: Database["public"]["Enums"]["booking_status"] | null
+          tax_amount?: number | null
+          toll_charges?: number | null
           total_fare: number
           updated_at?: string | null
           user_id?: string | null
           vehicle_id?: string | null
+          waiting_charges?: number | null
         }
         Update: {
           adults?: number
@@ -191,15 +227,22 @@ export type Database = {
           cancellation_remarks?: string | null
           cancelled_by?: string | null
           child_seat_charge?: number | null
+          coupon_code?: string | null
           created_at?: string | null
           customer_address?: string | null
           customer_email?: string
           customer_name?: string
+          customer_notes?: string | null
           customer_phone?: string
           deleted_at?: string | null
+          discount_amount?: number | null
           distance_km?: number | null
+          driver_allowance?: number | null
+          driver_eta?: string | null
           driver_name?: string | null
+          driver_notes?: string | null
           driver_phone?: string | null
+          driver_vehicle_number?: string | null
           dropoff_locations?: Json
           edit_history?: Json | null
           edit_remarks?: string | null
@@ -208,25 +251,36 @@ export type Database = {
           email_sent_at?: string | null
           extra_baggage_charge?: number | null
           id?: string
+          internal_notes?: string | null
           invoice_sent?: boolean | null
           invoice_sent_at?: string | null
           kids?: number
+          manual_adjustment?: number | null
           night_surcharge?: number | null
           notification_token?: string | null
+          paid_amount?: number | null
+          parking_charges?: number | null
           payment_method?: string | null
+          payment_notes?: string | null
           payment_status?: string | null
+          payment_transaction_id?: string | null
+          pending_alert_stages?: Json
           pickup_date?: string
           pickup_locations?: Json
           pickup_time?: string
+          refund_amount?: number | null
           reminder_sent?: boolean | null
           service_type?: Database["public"]["Enums"]["service_type"]
           sms_sent_at?: string | null
           special_notes?: string | null
           status?: Database["public"]["Enums"]["booking_status"] | null
+          tax_amount?: number | null
+          toll_charges?: number | null
           total_fare?: number
           updated_at?: string | null
           user_id?: string | null
           vehicle_id?: string | null
+          waiting_charges?: number | null
         }
         Relationships: [
           {
@@ -253,6 +307,42 @@ export type Database = {
           id?: string
           visit_count?: number
           visit_date?: string
+        }
+        Relationships: []
+      }
+      driver_fleet: {
+        Row: {
+          active: boolean
+          created_at: string
+          id: string
+          last_used_at: string | null
+          name: string
+          notes: string | null
+          phone: string
+          updated_at: string
+          vehicle_number: string | null
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          id?: string
+          last_used_at?: string | null
+          name: string
+          notes?: string | null
+          phone: string
+          updated_at?: string
+          vehicle_number?: string | null
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          id?: string
+          last_used_at?: string | null
+          name?: string
+          notes?: string | null
+          phone?: string
+          updated_at?: string
+          vehicle_number?: string | null
         }
         Relationships: []
       }
@@ -330,6 +420,41 @@ export type Database = {
           vehicle_type?: string
         }
         Relationships: []
+      }
+      pending_alert_log: {
+        Row: {
+          booking_id: string
+          error: string | null
+          id: string
+          sent_at: string
+          stage: string
+          success: boolean
+        }
+        Insert: {
+          booking_id: string
+          error?: string | null
+          id?: string
+          sent_at?: string
+          stage: string
+          success?: boolean
+        }
+        Update: {
+          booking_id?: string
+          error?: string | null
+          id?: string
+          sent_at?: string
+          stage?: string
+          success?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pending_alert_log_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: false
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       pricing_rules: {
         Row: {
@@ -1081,7 +1206,18 @@ export type Database = {
         | "login"
         | "logout"
       app_role: "admin" | "manager" | "operator"
-      booking_status: "pending" | "confirmed" | "cancelled" | "completed"
+      booking_status:
+        | "pending"
+        | "confirmed"
+        | "cancelled"
+        | "completed"
+        | "assigned"
+        | "driver_accepted"
+        | "driver_reached"
+        | "passenger_onboard"
+        | "trip_started"
+        | "refunded"
+        | "no_show"
       service_type:
         | "outstation_oneway"
         | "airport_transfer"
@@ -1232,7 +1368,19 @@ export const Constants = {
         "logout",
       ],
       app_role: ["admin", "manager", "operator"],
-      booking_status: ["pending", "confirmed", "cancelled", "completed"],
+      booking_status: [
+        "pending",
+        "confirmed",
+        "cancelled",
+        "completed",
+        "assigned",
+        "driver_accepted",
+        "driver_reached",
+        "passenger_onboard",
+        "trip_started",
+        "refunded",
+        "no_show",
+      ],
       service_type: [
         "outstation_oneway",
         "airport_transfer",
