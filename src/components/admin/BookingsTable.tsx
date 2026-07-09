@@ -451,9 +451,10 @@ export function BookingsTable({ statusFilter: parentStatusFilter = 'all', onStat
                           variant="ghost"
                           size="sm"
                           onClick={() => {
-                            setSelectedBooking(booking);
-                            setDialogMode('view');
+                            setDrawerBooking(booking);
+                            setDrawerOpen(true);
                           }}
+                          title="View details"
                         >
                           <Eye className="h-4 w-4" />
                         </Button>
