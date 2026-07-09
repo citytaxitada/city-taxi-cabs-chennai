@@ -13,6 +13,7 @@ import { toast } from 'sonner';
 import { Loader2, Search, Calendar, Phone, Mail, Eye, Pencil, Trash2, MapPin, Download } from 'lucide-react';
 import { format, differenceInDays, parseISO } from 'date-fns';
 import { BookingDetailsDialog } from './BookingDetailsDialog';
+import { BookingDrawer } from './BookingDrawer';
 
 type BookingStatus = Database['public']['Enums']['booking_status'];
 type BookingFilterStatus = 'all' | 'pending' | 'confirmed' | 'completed' | 'cancelled' | 'deleted' | 'edited';
@@ -55,6 +56,8 @@ export function BookingsTable({ statusFilter: parentStatusFilter = 'all', onStat
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
   const [dialogMode, setDialogMode] = useState<'view' | 'edit'>('view');
+  const [drawerBooking, setDrawerBooking] = useState<Booking | null>(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [bookingToDelete, setBookingToDelete] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
@@ -448,9 +451,10 @@ export function BookingsTable({ statusFilter: parentStatusFilter = 'all', onStat
                           variant="ghost"
                           size="sm"
                           onClick={() => {
-                            setSelectedBooking(booking);
-                            setDialogMode('view');
+                            setDrawerBooking(booking);
+                            setDrawerOpen(true);
                           }}
+                          title="View details"
                         >
                           <Eye className="h-4 w-4" />
                         </Button>
@@ -595,6 +599,13 @@ export function BookingsTable({ statusFilter: parentStatusFilter = 'all', onStat
           serialNumber={bookings.findIndex(b => b.id === selectedBooking.id) + 1}
         />
       )}
+
+      {/* Phase 2 · Booking Detail Drawer */}
+      <BookingDrawer
+        booking={drawerBooking}
+        open={drawerOpen}
+        onOpenChange={(o) => { setDrawerOpen(o); if (!o) setDrawerBooking(null); }}
+      />
 
       {/* Delete Confirmation Dialog */}
       <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
