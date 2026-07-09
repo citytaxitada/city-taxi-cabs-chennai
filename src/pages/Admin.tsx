@@ -28,7 +28,15 @@ export default function Admin() {
   const { user, role, loading, signOut, hasAdminAccess } = useAuth();
   const [currentTime, setCurrentTime] = useState(new Date());
   const [statusFilter, setStatusFilter] = useState<BookingFilterStatus>('all');
-  const [showActivityCards, setShowActivityCards] = useState(true);
+  const [showActivityCards, setShowActivityCards] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return window.localStorage.getItem('admin.showActivityCards') === '1';
+  });
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem('admin.showActivityCards', showActivityCards ? '1' : '0');
+    }
+  }, [showActivityCards]);
   const [stats, setStats] = useState({
     totalBookings: 0,
     pendingBookings: 0,
