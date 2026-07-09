@@ -179,7 +179,7 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
         supabase.from('driver_fleet' as any).select('id, name, phone, vehicle_number').eq('active', true).order('last_used_at', { ascending: false }),
       ]);
       setVehicles((v as Vehicle[]) || []);
-      setFleet((f as FleetDriver[]) || []);
+      setFleet((f as unknown as FleetDriver[]) || []);
     })();
   }, [open]);
 
