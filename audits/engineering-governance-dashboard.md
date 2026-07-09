@@ -1,6 +1,6 @@
 # Engineering Governance Dashboard
 
-_Generated: 2026-07-08T14:22:17.417Z_
+_Generated: 2026-07-09T18:47:44.913Z_
 
 | Area | Status |
 |---|:---:|
@@ -16,7 +16,7 @@ _Generated: 2026-07-08T14:22:17.417Z_
 
 - Budget report: `audits/perf-budget-report.md` (age: 0h ago)
 - Rows FAIL: 0, WARN: 0, DRIFT: 0
-- Baseline: `audits/perf-budget-baseline.json` (age: —)
+- Baseline: `audits/perf-budget-baseline.json` (age: 0h ago)
 - Baseline updates require `APPROVE_BASELINE=1` (manual governance gate).
 
 ## SEO — 🟢 OK
