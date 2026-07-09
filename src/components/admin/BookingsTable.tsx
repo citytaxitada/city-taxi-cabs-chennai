@@ -342,12 +342,30 @@ export function BookingsTable({ statusFilter: parentStatusFilter = 'all', onStat
         )}
       </div>
 
+      {/* Phase 3 · Bulk actions */}
+      <BulkActionsBar
+        selected={bookings.filter((b) => selectedIds.has(b.id))}
+        onClear={() => setSelectedIds(new Set())}
+        onDone={() => { fetchBookings(); onStatsChange?.(); }}
+      />
+
       {/* Table */}
       <div className="border rounded-lg overflow-hidden">
         <div className="overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
+                <TableHead className="w-[40px]">
+                  <Checkbox
+                    checked={paginatedBookings.length > 0 && paginatedBookings.every((b) => selectedIds.has(b.id))}
+                    onCheckedChange={(v) => {
+                      const next = new Set(selectedIds);
+                      paginatedBookings.forEach((b) => (v ? next.add(b.id) : next.delete(b.id)));
+                      setSelectedIds(next);
+                    }}
+                    aria-label="Select all on page"
+                  />
+                </TableHead>
                 <TableHead className="w-[60px]">Sl. No.</TableHead>
                 <TableHead>Booking ID</TableHead>
                 <TableHead>Customer</TableHead>
