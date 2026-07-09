@@ -13,6 +13,7 @@ import { toast } from 'sonner';
 import { Loader2, Search, Calendar, Phone, Mail, Eye, Pencil, Trash2, MapPin, Download } from 'lucide-react';
 import { format, differenceInDays, parseISO } from 'date-fns';
 import { BookingDetailsDialog } from './BookingDetailsDialog';
+import { BookingDrawer } from './BookingDrawer';
 
 type BookingStatus = Database['public']['Enums']['booking_status'];
 type BookingFilterStatus = 'all' | 'pending' | 'confirmed' | 'completed' | 'cancelled' | 'deleted' | 'edited';
