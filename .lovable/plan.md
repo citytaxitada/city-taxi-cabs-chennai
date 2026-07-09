@@ -1,152 +1,169 @@
-# Performance Recovery & Governance Plan v2 — PageSpeed ≥ 95 with Regression-Aware Budgets
+## Objective
 
-Incorporates the five governance improvements from the Principal Performance Engineering Review.
+Upgrade the Admin CRM booking module to full parity with the customer booking form, plus admin-only capabilities (driver fleet, audit log, alerts, quick actions, drawer UX). Delivered in **4 phases** with no regressions to the public site or performance budgets.
 
-## 1 · Diagnosis (unchanged)
+Non-goals: no redesign of public pages, no changes to fare engine or pricing logic beyond wiring existing calculators into the admin editor.
 
-PSI Jul 7, 2026 · Mobile 45 · LCP 5.2 s · TBT 1,380 ms · CLS 0.055.
+---
 
+## Phase 1 — Editor Parity + Save Notifications + Alerts (Foundation)
 
-| PSI insight                                      | Repo root cause                                                                                                                                                         |
-| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| TBT 1,380 ms / main-thread 4.4 s / 13 long tasks | `ui-core` 210 KB (Radix + TooltipProvider mounted at App root), `index` 187 KB (Home JSON-LD ~300 lines), `helmet`/`query`/`react-vendor` all `modulepreload`ed for `/` |
-| Unused JS ~261 KB                                | `TooltipProvider`, both `Toaster`s, `QueryClientProvider` boot for `/` but home has no queries/tooltips/toasts above the fold                                           |
-| Render-blocking 70 ms / Network dep. tree        | `dist/index.html` = **148 KB**, of which **110 KB is the inline `PRERENDER_MANIFEST` script**                                                                           |
-| Layout shift culprits / forced reflow            | `scheduleCleanup()` in `main.tsx` runs on every SPA nav; Hero has no reserved height                                                                                    |
-| DOM size                                         | Organization/LocalBusiness JSON-LD duplicated in `index.html` **and** `Index.tsx`                                                                                       |
-| Efficient cache lifetimes                        | First-visit caching is host-controlled (PWA covers repeat visits only)                                                                                                  |
+### 1.1 Admin Booking Editor rebuild
 
+Replace the current basic edit dialog with a new `AdminBookingEditor` component that reuses the same building blocks as the public form:
 
-**Why it drifts day by day:** every additive phase (MCP tools, Phase 3 registries, new prerender pages) adds JSON + JS to the critical path. No size or entity budget gate → each release loses 2-5 points.
+- **Service Type** selector (Airport / One Way / Round Trip / Local Rental / Luxury)
+- **Dynamic pickup + drop lists** — reuse `LocationAutocomplete`, support add/remove/reorder, unlimited stops
+- **Date + time picker** — Shadcn Calendar + time input, min = today
+- **Passenger block** — adults, kids, 23kg bags, 15kg bags, special-luggage flags, wheelchair, pets
+- **Vehicle selector** bound to `vehicles` table with auto fare recalculation using existing pricing engine
+- **Driver block** — free-text name / phone / vehicle number / ETA (see 1.2)
+- **Fare breakdown** — base, extra-stop, night, waiting, driver allowance, parking, toll, discount, coupon, manual adjustment, tax, total, paid, balance, refund (fields exposed as editable numeric inputs; total auto-computed with manual override)
+- **Payment** — method, status, transaction id, notes; supports split payment as JSON on `payment_notes`
+- **Status workflow** — extend `booking_status` enum (New, Pending, Confirmed, Assigned, DriverAccepted, DriverReached, PassengerOnboard, TripStarted, Completed, Cancelled, Refunded, NoShow)
+- **Notes tabs** — internal / customer / driver (stored on booking as separate columns)
 
-## 2 · Recovery Actions (in the reviewer's execution order)
+Layout: right-side slide-over `Sheet` on desktop, full-screen on mobile. Reused by both "Edit" and "New booking" actions.
 
-### 1️⃣ Externalise the prerender manifest — biggest single win
+### 1.2 Driver fleet (auto-save from free text)
 
-- Move `PRERENDER_MANIFEST` from inline `<script>` in `dist/index.html` to `/prerender-manifest.js` (loaded with `defer`).
-- Update `scripts/vite-plugin-prerender.mjs` to emit the external file and inject a `<script defer src="/prerender-manifest.js">` instead of inlining 110 KB.
-- **Result:** `dist/index.html` shrinks from 148 KB → ≈ 35-40 KB; a giant inline-script parse task disappears from TBT.
+- New table `driver_fleet` (name, phone, vehicle_number, notes, last_used_at, active)
+- On save, if driver name+phone doesn't exist, upsert into fleet
+- Combobox in editor: type-ahead against fleet, pick to auto-fill; free text still allowed
 
-### 2️⃣ Deduplicate JSON-LD
+### 1.3 Save → Notification dialog
 
-- Delete Organization / TaxiService / OfferCatalog nodes from `Index.tsx`'s `schemaGraph` (already present verbatim in `index.html`).
-- Keep only what `index.html` does not provide: WebPage, BreadcrumbList, GeoShape, and the four `#service-*` nodes.
-- Guard: extend `scripts/audit-schema-rating-duplication.mjs` to also flag duplicate `@id` values across `index.html` + `src/pages/**`.
+After save, open a dialog with checkboxes:
 
-### 3️⃣ Trim `modulepreload`
+- Send Updated Booking Email (Resend, existing `send-booking-notification`)
+- Send Updated Invoice (existing `send-invoice`)
+- Send SMS (stub — wire only if secret present)
+- Send WhatsApp (existing `send-whatsapp-message`)
 
-- In `vite-plugin-prerender.mjs`, only preload `react-vendor` + main `index` for `/`. Drop `ui-core`, `ui-forms`, `ui-display`, `query`, `helmet` from the preload list — they load on demand.
+Only fires the selected channels. Result surfaced via toasts.
 
-### 4️⃣ Real LCP image preload
+### 1.4 Pending-booking alert cron
 
-- Remove `<link rel="preload" as="image" href="/city-cabs-logo-64.webp">` (the 64 px logo is not LCP).
-- Add a single preload for the actual home hero background/heading image (identified via Playwright LCP element inspection). Only the true LCP asset — nothing else.
+- New edge function `check-pending-bookings` — every 15 min via pg_cron
+- Sends staged reminders to `booking@cabschennai.in` (Resend): immediate on create if still pending after 15 min, +2h, T-5h, T-1h before pickup
+- Tracks sent stages in new columns `pending_alert_stages jsonb` on `bookings`
+- Stops when status ∈ {Confirmed, Assigned, Cancelled, Completed}
 
-### 5️⃣ Lazy global providers (reviewer refinement B)
+### 1.5 Small UX/defaults
 
-- Keep **one** `QueryClient` instance eagerly, but move `QueryClientProvider`, `TooltipProvider`, `Toaster`, `Sonner` into the existing `DeferredGlobalComponents` idle block in `src/App.tsx`.
-- React Query itself stays in the vendor bundle (tiny); heavy consumers already lazy-load via route splits.
-- Removes `ui-core` from the critical graph on `/` (~70 KB gzip off first paint).
+- Dashboard "Show Activity Cards" toggle default OFF, persisted in `localStorage`
 
-### 6️⃣ Guard `scheduleCleanup()` in `main.tsx`
+---
 
-- Skip installing the `pushState`/`replaceState` wrappers when the first cleanup pass finds zero `[data-prerender="1"]` nodes — eliminates the forced-reflow PSI insight on every SPA navigation.
+## Phase 2 — Booking Detail Drawer + Audit Timeline
 
-### 7️⃣ Image priority & CLS
+### 2.1 Booking detail slide-over
 
-- Reserve above-fold heights with `min-h-[Npx]` on Hero + Services + AboutSection wrappers (measured with Playwright, no visual change).
-- Add `loading="lazy"` + `fetchpriority="low"` to every below-fold `<img>` across route/locality templates (grep + patch).
-- Verify no image other than the true LCP carries `fetchpriority="high"`.
+Click a row → right drawer with tabs: Customer · Trip · Driver · Vehicle · Fare · Payments · Notes · Timeline · Audit. All heavy sub-panes (map, timeline, audit) **lazy-loaded**.
 
-### 8️⃣ Governed Bundle Budgets (reviewer improvements 1, 2, 3, 5)
+### 2.2 Activity Timeline
 
-Create `scripts/audit-perf-budget.mjs` (run in `prebuild`/`postbuild`) with **regression-aware** thresholds:
+Renders derived events from booking columns (created, edited, cancelled, email_sent_at, invoice_sent_at, sms_sent_at, payment status changes) plus `activity_logs` entries — one vertical timeline with actor + timestamp.
 
-```text
-# Absolute ceilings (fail build if breached)
-dist/index.html                 ≤ 45 KB
-Initial JS (modulepreload set)  ≤ 170 KB gzip
-Vendor chunks (react + query)   ≤ 120 KB gzip
-Initial CSS                     ≤ 40 KB gzip
+### 2.3 Audit log (extend `activity_logs`)
 
-# Per-route ceilings (top 20 pages — sampled from dist/**/index.html)
-Home, Airport, Tariff, Routes, Locations, Service Network,
-About, Resources, Contact, FAQ, Blog, Sri City hub, Trichy,
-Pondicherry (3 variants), Bangalore, Tirupati, Corporate, Tempo
-                                HTML ≤ 60 KB · route chunk ≤ 60 KB gzip
+Migration adds columns: `booking_id uuid`, `before jsonb`, `after jsonb`, `ip inet`, `user_agent text`. RLS: admins can SELECT only — no UPDATE/DELETE for anyone (append-only). DB trigger on `bookings` UPDATE writes a row with `before`/`after` diff, IP + UA passed via edge function `log-booking-change` used by the editor.
 
-# Regression gate (reviewer improvement 1)
-Compare against previous run stored in audits/perf-budget-baseline.json.
-Fail only if current size exceeds baseline by >5% AND breaches absolute ceiling.
-```
+### 2.4 Audit export
 
-Baseline auto-updates on green builds; drift is visible in the CSV report `audits/perf-budget.csv`.
+Admin button → CSV export of `activity_logs` filtered by booking or date range (client-side CSV via `PapaParse` already in bundle, or lightweight custom serializer). "Copy Google Sheets link" = downloads CSV + instructions toast.
 
-### 9️⃣ Entity Budget (reviewer improvement 5)
+### 2.5 Google Maps mini-map
 
-Extend `scripts/audit-entity.mjs`:
+Inside drawer: show pickup→drop polyline (existing `useGoogleMaps` lazy loader). Distance/duration via Routes API through the Google Maps connector gateway (edge function `compute-route` — avoids exposing key beyond current usage). Buttons: Open in Google Maps, Copy coordinates.
 
-```text
-Organization         count = 1
-WebSite              count = 1
-Brand                count = 1
-LocalBusiness        count = 1
-TaxiService          count = 1
-Duplicate @id across index.html + prerendered routes  = 0
-Every #service-* @id declared in entityGraph.ts is consumed on ≥1 page
-Every field in businessFacts.ts is consumed on ≥1 surface
-No orphan @id (declared but never referenced)
-```
+---
 
-Output `audits/entity-budget.csv`. Fail build on any red row.
+## Phase 3 — Table, Filters, Bulk Ops, Magnifier
 
-### 🔟 Continuous Bundle Analysis (reviewer's "biggest omission")
+### 3.1 Enhanced Bookings table
 
-- Add `rollup-plugin-visualizer` (dev-only) → emits `dist/stats.html` every production build.
-- Upload as GitHub Actions artifact alongside `dist/` (already have that upload step in `.github/workflows/build.yml`).
-- Optional CI comment: post top 10 chunks + delta vs. baseline.
+- Wrapped pickup/drop cells (max 3 lines, ellipsis), tooltip on hover
+- Click 🔍 icon opens **Magnifier Modal** with full addresses + inline map + copy buttons
+- Sticky header, resizable columns (persist widths in localStorage), column chooser
+- Saved filter presets (localStorage), global search, status/vehicle/date-range/corporate/driver filters
 
-### 1️⃣1️⃣ Lighthouse CI — regression-aware (reviewer improvements 1, 4, "something I'd remove")
+### 3.2 Bulk operations
 
-Add job to `.github/workflows/build.yml` running `treosh/lighthouse-ci-action` against `vite preview` for the top 20 routes. Assertions:
+Row selection → toolbar: Assign Driver, Send Email, Send Invoice, Cancel, Export CSV, Archive (soft-delete), Delete (admin-only). All actions batched with progress toast.
 
-```text
-Target:      performance ≥ 0.95   (warning only)
-Acceptable:  performance ≥ 0.90   (pass)
-Fail:        performance < 0.90   OR   regresses >3 points vs baseline
-Interaction budget: TBT ≤ 300 ms, INP ≤ 200 ms, TTI ≤ 3.5 s
-```
+### 3.3 Improved dashboard cards
 
-Baseline stored in `audits/lhci-baseline.json`, updated on green main builds. Absolute 95 is never hardcoded as a fail — protects CI from Chrome/Lighthouse scoring changes.
+Color-coded (New blue, Pending amber+pulse, Confirmed green, Active blue, Completed green, Cancelled red, Revenue purple), animated number counters (`react-countup` — already-small dep or hand-rolled).
 
-### 1️⃣2️⃣ Governance documentation
+---
 
-Save two new memories:
+## Phase 4 — Quick Actions, Payments, Polish
 
-- `mem://performance/budgets` — the exact budget numbers and how the regression gate works.
-- `mem://performance/governance` — "performance is a governed discipline; every additive change must pass perf-budget + entity-budget + lhci-regression gates."
+### 4.1 Quick Actions toolbar in drawer
 
-Add a short section to `audits/engineering-v1/17-performance-report.md` referencing both.
+Duplicate Booking · Print · Invoice · Resend Email · Resend WhatsApp · Copy Booking Link · Generate Payment Link (Razorpay/UPI deep link — stub if no secret).
 
-## 3 · What's explicitly out of scope
+### 4.2 Split payment
 
-- No route, canonical, sitemap, `businessFacts`, editorial policy, or MCP tool changes.
-- No content deletion; JSON-LD de-dup only removes verbatim duplicates.
-- No new runtime dependencies (visualizer + lhci-action are dev/CI only).
-- Admin, Reports, Booking, Chatbot, Voice Assistant behaviour unchanged.
+Additional payments captured in `booking_payments` table (booking_id, method, amount, txn_id, received_at). Sum shown vs. total; balance auto-updated.
 
-## 4 · Verification (per phase + final)
+### 4.3 UX polish
 
-- Every phase: `bun run build`, run `audit-perf-budget.mjs` + `audit-entity.mjs` + `validate-prerender.mjs` + `audit-schema-rating-duplication.mjs`.
-- Final: `vite preview` + Playwright headless Lighthouse (mobile Moto G Power + desktop) for the top 20 routes; require target ≥ 95 / acceptable ≥ 90.
-- Re-run existing schema + live-title + snippet-length + freshness audits — must remain green.
+- Auto-grow textareas, large address inputs, rounded modern inputs
+- Keyboard shortcuts: Ctrl/Cmd+S save · Esc close · Tab order
+- Unsaved-changes prompt on close
+- Full-screen editor on tablet/mobile (`Sheet` side="bottom" full height)
 
-## 5 · Expected impact (realistic)
+### 4.4 Performance guardrails
 
-- **Mobile Performance 45 → 92-97**, TBT 1,380 → ≤ 250 ms, LCP 5.2 → ~2.4 s.
-- **Desktop 88 → 95-99**.
-- CWV field LCP improves over 28-day CrUX window.
-- SEO/AEO signals unchanged — every JSON-LD node stays either in `index.html` or its per-route home.
-- Day-by-day drift stops: perf-budget + entity-budget + LHCI regression gates block any future release that would cost >3 points or breach absolute ceilings.  
+- All new admin routes lazy-loaded (`React.lazy`)
+- Google Maps, timeline, audit, invoice preview loaded only on drawer open
+- Verified via `bun run audit:perf-budget` after each phase — build must stay under existing budget in `mem://performance/budgets`
+- No changes to public bundles (admin code path already `/admin/*` — confirm chunk split)
+
+---
+
+## Technical Details
+
+**New/changed files (indicative)**
+
+- `src/pages/Admin.tsx` — wire new editor + drawer, default toggle OFF
+- `src/components/admin/BookingEditor/*` — modular sections (LocationsList, PassengerBlock, FareBreakdown, PaymentBlock, StatusStepper, NotesTabs, DriverCombobox)
+- `src/components/admin/BookingDrawer/*` — Sheet + tab panes (lazy)
+- `src/components/admin/BookingsTable.tsx` — enhanced version
+- `src/components/admin/BulkActionsBar.tsx`
+- `src/components/admin/DriverFleetManager.tsx`
+- `src/hooks/useBookingEditor.ts` — form state, dirty tracking, fare recalc
+- `src/lib/bookingAudit.ts` — diff + log helper
+- `supabase/functions/check-pending-bookings/index.ts`
+- `supabase/functions/log-booking-change/index.ts`
+- `supabase/functions/compute-route/index.ts`
+
+**Migrations (one per phase, each includes GRANTs)**
+
+- P1: extend `booking_status` enum; add columns `pending_alert_stages jsonb`, `internal_notes`, `customer_notes`, `driver_notes`, `driver_eta`, `driver_vehicle_number`, `payment_transaction_id`, `payment_notes` on `bookings`; create `driver_fleet`; pg_cron schedule for `check-pending-bookings`
+- P2: add `booking_id`, `before`, `after`, `ip`, `user_agent` to `activity_logs`; revoke UPDATE/DELETE from authenticated; add `bookings` update trigger
+- P4: create `booking_payments`
+
+**Dependencies (all existing)** — no new heavy libs. Reuse shadcn Sheet/Sheet, existing Google Maps hook, existing edge functions.
+
+**Testing per phase**
+
+- Phase gate = `bun run build` clean, `bun run audit:all` still 15/15, `bun run audit:perf-budget` green, manual smoke on `/admin` (edit → save → notification dialog → alert stage recorded).
+
+**Rollout order**
+Ship P1 → verify in prod for 24–48h → P2 → P3 → P4. Each phase is independently revertible.  
   
-Approve the Performance Recovery & Governance Plan v2 for implementation. Before execution, incorporate three governance refinements: (1) require manual approval before updating performance baselines, preventing gradual acceptance of regressions; (2) extend the governance framework with a memory budget and CPU execution budget measured through automated browser testing; and (3) consolidate all existing audit outputs into a single Engineering Governance Dashboard summarizing Performance, SEO, Schema, Entity Integrity, Freshness, Accessibility, Security, and Production Readiness. Preserve the additive architecture, maintain zero regression across SEO, AI retrieval, structured data, and content, and ensure every optimization remains compatible with the existing Phase 1, Phase 2, and Phase 3 foundations.
+ AI Readiness (Future-Proof)
+
+Design the data model so that future AI features can plug in without schema changes, such as:
+
+- AI fare anomaly detection
+- AI duplicate booking detection
+- AI route optimization
+- AI dispatch suggestions
+- AI customer summaries
+- AI-generated operational reports
+
+Reserve extension points now rather than redesigning later.
