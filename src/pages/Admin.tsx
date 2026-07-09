@@ -37,6 +37,7 @@ export default function Admin() {
       window.localStorage.setItem('admin.showActivityCards', showActivityCards ? '1' : '0');
     }
   }, [showActivityCards]);
+  const [stats, setStats] = useState({
     totalBookings: 0,
     pendingBookings: 0,
     confirmedBookings: 0,
