@@ -582,57 +582,37 @@ export function BookingsTable({ statusFilter: parentStatusFilter = 'all', onStat
         </Pagination>
       )}
 
-      {/* Summary */}
+      {/* Summary — Phase 3: colored tints + pulse on urgent Pending */}
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 mt-6">
-        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => setLocalStatusFilter('all')}>
-          <CardContent className="p-4">
-            <div className="text-xs text-muted-foreground mb-1">Total Bookings</div>
-            <div className="text-2xl font-bold text-primary">{stats.total}</div>
-          </CardContent>
-        </Card>
-
-        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => setLocalStatusFilter('completed')}>
-          <CardContent className="p-4">
-            <div className="text-xs text-muted-foreground mb-1">Completed</div>
-            <div className="text-2xl font-bold text-blue-600">{stats.completed}</div>
-          </CardContent>
-        </Card>
-
-        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => setLocalStatusFilter('pending')}>
-          <CardContent className="p-4">
-            <div className="text-xs text-muted-foreground mb-1">Pending</div>
-            <div className="text-2xl font-bold text-yellow-600">{stats.pending}</div>
-          </CardContent>
-        </Card>
-
-        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => setLocalStatusFilter('confirmed')}>
-          <CardContent className="p-4">
-            <div className="text-xs text-muted-foreground mb-1">Confirmed</div>
-            <div className="text-2xl font-bold text-green-600">{stats.confirmed}</div>
-          </CardContent>
-        </Card>
-
-        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => setLocalStatusFilter('cancelled')}>
-          <CardContent className="p-4">
-            <div className="text-xs text-muted-foreground mb-1">Cancelled</div>
-            <div className="text-2xl font-bold text-red-600">{stats.cancelled}</div>
-          </CardContent>
-        </Card>
-
-        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => setLocalStatusFilter('edited')}>
-          <CardContent className="p-4">
-            <div className="text-xs text-muted-foreground mb-1">Edited</div>
-            <div className="text-2xl font-bold text-purple-600">{stats.edited}</div>
-          </CardContent>
-        </Card>
-
-        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => setLocalStatusFilter('deleted')}>
-          <CardContent className="p-4">
-            <div className="text-xs text-muted-foreground mb-1">Deleted</div>
-            <div className="text-2xl font-bold text-gray-600">{stats.deleted}</div>
-          </CardContent>
-        </Card>
+        {[
+          { key: 'all', label: 'Total Bookings', value: stats.total, tint: 'bg-primary/5 border-primary/20', num: 'text-primary' },
+          { key: 'completed', label: 'Completed', value: stats.completed, tint: 'bg-blue-500/5 border-blue-500/20', num: 'text-blue-600' },
+          { key: 'pending', label: 'Pending', value: stats.pending, tint: 'bg-yellow-500/10 border-yellow-500/30', num: 'text-yellow-700', pulse: stats.pending > 0 },
+          { key: 'confirmed', label: 'Confirmed', value: stats.confirmed, tint: 'bg-green-500/5 border-green-500/20', num: 'text-green-600' },
+          { key: 'cancelled', label: 'Cancelled', value: stats.cancelled, tint: 'bg-red-500/5 border-red-500/20', num: 'text-red-600' },
+          { key: 'edited', label: 'Edited', value: stats.edited, tint: 'bg-purple-500/5 border-purple-500/20', num: 'text-purple-600' },
+          { key: 'deleted', label: 'Deleted', value: stats.deleted, tint: 'bg-muted border-border', num: 'text-muted-foreground' },
+        ].map((s) => (
+          <Card
+            key={s.key}
+            className={`cursor-pointer hover:shadow-md transition-shadow border ${s.tint} ${s.pulse ? 'animate-pulse' : ''}`}
+            onClick={() => setLocalStatusFilter(s.key)}
+          >
+            <CardContent className="p-4">
+              <div className="text-xs text-muted-foreground mb-1">{s.label}</div>
+              <div className={`text-2xl font-bold ${s.num}`}>{s.value}</div>
+            </CardContent>
+          </Card>
+        ))}
       </div>
+
+      {/* Phase 3 · Location magnifier */}
+      <LocationMagnifier
+        booking={magnifierBooking}
+        open={!!magnifierBooking}
+        onOpenChange={(o) => !o && setMagnifierBooking(null)}
+      />
+
 
       {/* Booking Details Dialog */}
       {selectedBooking && (
