@@ -381,13 +381,24 @@ export function BookingsTable({ statusFilter: parentStatusFilter = 'all', onStat
             <TableBody>
               {paginatedBookings.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={10} className="text-center py-8 text-muted-foreground">
+                  <TableCell colSpan={11} className="text-center py-8 text-muted-foreground">
                     No bookings found
                   </TableCell>
                 </TableRow>
               ) : (
                 paginatedBookings.map((booking, index) => (
-                  <TableRow key={booking.id}>
+                  <TableRow key={booking.id} data-state={selectedIds.has(booking.id) ? 'selected' : undefined}>
+                    <TableCell>
+                      <Checkbox
+                        checked={selectedIds.has(booking.id)}
+                        onCheckedChange={(v) => {
+                          const next = new Set(selectedIds);
+                          v ? next.add(booking.id) : next.delete(booking.id);
+                          setSelectedIds(next);
+                        }}
+                        aria-label={`Select ${booking.booking_reference}`}
+                      />
+                    </TableCell>
                     <TableCell className="text-muted-foreground">
                       {startIndex + index + 1}
                     </TableCell>
@@ -418,16 +429,28 @@ export function BookingsTable({ statusFilter: parentStatusFilter = 'all', onStat
                         </div>
                       </div>
                     </TableCell>
-                    <TableCell>
+                    <TableCell className="max-w-[240px]">
                       <div className="space-y-1 text-xs">
                         <div className="flex items-start gap-1">
                           <MapPin className="h-3 w-3 mt-0.5 flex-shrink-0 text-green-600" />
-                          <span className="line-clamp-2">{getLocationName(booking.pickup_locations)}</span>
+                          <span className="line-clamp-2" title={getLocationName(booking.pickup_locations)}>
+                            {getLocationName(booking.pickup_locations)}
+                          </span>
                         </div>
                         <div className="flex items-start gap-1">
                           <MapPin className="h-3 w-3 mt-0.5 flex-shrink-0 text-red-600" />
-                          <span className="line-clamp-2">{getLocationName(booking.dropoff_locations)}</span>
+                          <span className="line-clamp-2" title={getLocationName(booking.dropoff_locations)}>
+                            {getLocationName(booking.dropoff_locations)}
+                          </span>
                         </div>
+                        <button
+                          type="button"
+                          onClick={() => setMagnifierBooking(booking)}
+                          className="inline-flex items-center gap-1 text-[11px] text-primary hover:underline"
+                          title="View full addresses"
+                        >
+                          <Maximize2 className="h-3 w-3" /> Full view
+                        </button>
                       </div>
                     </TableCell>
                     <TableCell>
