@@ -9,11 +9,14 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Input } from '@/components/ui/input';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious, PaginationEllipsis } from '@/components/ui/pagination';
+import { Checkbox } from '@/components/ui/checkbox';
 import { toast } from 'sonner';
-import { Loader2, Search, Calendar, Phone, Mail, Eye, Pencil, Trash2, MapPin, Download } from 'lucide-react';
+import { Loader2, Search, Calendar, Phone, Mail, Eye, Pencil, Trash2, MapPin, Download, Maximize2 } from 'lucide-react';
 import { format, differenceInDays, parseISO } from 'date-fns';
 import { BookingDetailsDialog } from './BookingDetailsDialog';
 import { BookingDrawer } from './BookingDrawer';
+import { LocationMagnifier } from './LocationMagnifier';
+import { BulkActionsBar } from './BulkActionsBar';
 
 type BookingStatus = Database['public']['Enums']['booking_status'];
 type BookingFilterStatus = 'all' | 'pending' | 'confirmed' | 'completed' | 'cancelled' | 'deleted' | 'edited';
@@ -62,6 +65,8 @@ export function BookingsTable({ statusFilter: parentStatusFilter = 'all', onStat
   const [bookingToDelete, setBookingToDelete] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [magnifierBooking, setMagnifierBooking] = useState<Booking | null>(null);
 
   const statusFilter = parentStatusFilter || localStatusFilter;
 
