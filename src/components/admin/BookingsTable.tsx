@@ -600,6 +600,13 @@ export function BookingsTable({ statusFilter: parentStatusFilter = 'all', onStat
         />
       )}
 
+      {/* Phase 2 · Booking Detail Drawer */}
+      <BookingDrawer
+        booking={drawerBooking}
+        open={drawerOpen}
+        onOpenChange={(o) => { setDrawerOpen(o); if (!o) setDrawerBooking(null); }}
+      />
+
       {/* Delete Confirmation Dialog */}
       <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <AlertDialogContent>
