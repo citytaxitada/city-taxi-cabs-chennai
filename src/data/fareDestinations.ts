@@ -1,31 +1,79 @@
 // Patch 2: Chennai → Destination fare cluster data
 // Used by FareClusterPage template to generate 7 indexable fare pages.
+//
+// PRICING SOURCE OF TRUTH: `src/lib/pricing.ts`. This file MUST NOT hardcode
+// per-km rates — it derives every fare from the same rate constants the live
+// booking engine uses. Editing SUV from 22 → 23 requires ONE change in
+// `pricing.ts` and the numbers on every Chennai → X fare page re-derive.
+
+import { ONEWAY_RATES, ROUNDTRIP_RATES, type FareVehicle } from "@/lib/pricing";
+
+export interface VehicleFare { perKm: number; oneWay: number; roundTrip: number; }
 
 export interface FareDestination {
-  slug: string;                  // url slug, e.g. "bangalore"
-  destination: string;           // display name, e.g. "Bangalore"
-  routeSlug: string;             // existing route page slug, e.g. "chennai-to-bangalore-taxi"
-  distanceKm: number;            // typical one-way road distance
-  driveHours: string;            // "5–6 hrs"
+  slug: string;
+  destination: string;
+  routeSlug: string;
+  distanceKm: number;
+  driveHours: string;
   fares: {
-    sedan: { perKm: number; oneWay: number; roundTrip: number };
-    suv:   { perKm: number; oneWay: number; roundTrip: number };
-    innova:{ perKm: number; oneWay: number; roundTrip: number };
-    tempo: { perKm: number; oneWay: number; roundTrip: number };
+    sedan:  VehicleFare;
+    suv:    VehicleFare;
+    crysta: VehicleFare;
+    /** Alias of `crysta` — retained for backward-compat with prerendered consumers. */
+    innova: VehicleFare;
+    tempo:  VehicleFare;
   };
-  driverBata: number;            // per day
-  nightCharge: number;           // after 10 PM / before 6 AM
-  highlights: string[];          // route notes
-  stops: string[];               // popular halts
+  driverBata: number;
+  nightCharge: number;
+  highlights: string[];
+  stops: string[];
   faqs: { q: string; a: string }[];
 }
 
-const mk = (d: number) => ({
-  sedan:  { perKm: 14, oneWay: Math.round(d * 14 / 10) * 10, roundTrip: Math.round(d * 2 * 14 / 10) * 10 },
-  suv:    { perKm: 18, oneWay: Math.round(d * 18 / 10) * 10, roundTrip: Math.round(d * 2 * 18 / 10) * 10 },
-  innova: { perKm: 20, oneWay: Math.round(d * 20 / 10) * 10, roundTrip: Math.round(d * 2 * 20 / 10) * 10 },
-  tempo:  { perKm: 24, oneWay: Math.round(d * 24 / 10) * 10, roundTrip: Math.round(d * 2 * 24 / 10) * 10 },
-});
+/**
+ * Derive per-vehicle one-way + round-trip fare (single-day) using the same
+ * calculator the live QuotationModal uses. Result is rounded to the nearest ₹10
+ * to keep marketing copy tidy.
+ */
+const fareFor = (vehicle: FareVehicle, distanceKm: number): VehicleFare => {
+  const ow = ONEWAY_RATES[vehicle];
+  const rt = ROUNDTRIP_RATES[vehicle];
+
+  // One-way: honour minBillableKm (130 km for sedan/suv/crysta) + garage buffer.
+  // Tempo one-way auto-switches to round-trip pricing (× 2 + garage).
+  const owBillable = ow.forceRoundTrip
+    ? distanceKm * 2 + ow.garageBufferKm
+    : Math.max(distanceKm + ow.garageBufferKm, ow.minBillableKm);
+  const oneWayRaw = owBillable * ow.perKm + ow.driverBata + ow.margin;
+
+  // Round-trip single-day: (distance + garage) × 2 × perKm + driver + margin.
+  const rtBillable = (distanceKm + rt.garageBufferKm) * 2;
+  const rtRaw = rtBillable * rt.perKm + rt.driverBata + rt.margin;
+
+  const round10 = (n: number) => Math.round(n / 10) * 10;
+  return {
+    perKm: ow.perKm,
+    oneWay: round10(oneWayRaw),
+    roundTrip: round10(rtRaw),
+  };
+};
+
+const mk = (d: number) => {
+  const crysta = fareFor("crysta", d);
+  return {
+    sedan:  fareFor("sedan",  d),
+    suv:    fareFor("suv",    d),
+    crysta,
+    innova: crysta, // alias
+    tempo:  fareFor("tempo",  d),
+  };
+};
+
+// Driver bata / night charge for marketing copy (per current rate card).
+const BATA = ONEWAY_RATES.sedan.driverBata; // ₹500
+const BATA_SUV = ONEWAY_RATES.suv.driverBata; // ₹600
+const NIGHT = 300;
 
 export const fareDestinations: Record<string, FareDestination> = {
   bangalore: {
@@ -35,8 +83,8 @@ export const fareDestinations: Record<string, FareDestination> = {
     distanceKm: 350,
     driveHours: "5–6 hrs",
     fares: mk(350),
-    driverBata: 400,
-    nightCharge: 300,
+    driverBata: BATA,
+    nightCharge: NIGHT,
     highlights: [
       "NH48 expressway via Ranipet, Vellore, Krishnagiri, Hosur",
       "Toll plazas: Sriperumbudur, Walajapet, Krishnagiri, Hosur",
@@ -44,10 +92,10 @@ export const fareDestinations: Record<string, FareDestination> = {
     ],
     stops: ["Sriperumbudur", "Kanchipuram bypass", "Vellore (Saravana Bhavan)", "Krishnagiri (A2B)", "Hosur"],
     faqs: [
-      { q: "What is the one-way taxi fare from Chennai to Bangalore?", a: "₹4,900 in a sedan (Swift Dzire/Etios), ₹6,300 in an SUV, ₹7,000 in Innova Crysta. Tolls (~₹650) and ₹400 driver bata extra." },
+      { q: "What is the one-way taxi fare from Chennai to Bangalore?", a: `Sedan ₹${mk(350).sedan.oneWay.toLocaleString("en-IN")}, SUV ₹${mk(350).suv.oneWay.toLocaleString("en-IN")}, Innova Crysta ₹${mk(350).crysta.oneWay.toLocaleString("en-IN")} — includes distance charges, driver allowance and operational charges. Tolls extra (~₹650).` },
       { q: "How long does it take to drive from Chennai to Bangalore?", a: "5 to 6 hours non-stop via NH48 (350 km). Add 30–45 minutes for one breakfast halt and toll queues." },
-      { q: "Is one-way Chennai to Bangalore cab available?", a: "Yes — pay only for 350 km one side, no return fare. Drop at any Bangalore address (BLR Airport, Whitefield, Electronic City, MG Road)." },
-      { q: "Do you charge night driving fees?", a: "₹300 night charge applies for departures between 10 PM and 6 AM. Booked through City Cabs 24/7 with police-verified chauffeurs." },
+      { q: "Is one-way Chennai to Bangalore cab available?", a: "Yes — pay only for one side. Drop at any Bangalore address (BLR Airport, Whitefield, Electronic City, MG Road). Interstate permit charges are additional and confirmed before booking." },
+      { q: "Do you charge night driving fees?", a: `₹${NIGHT} night charge applies for departures between 10 PM and 6 AM. Available 24/7 with police-verified chauffeurs.` },
     ],
   },
   pondicherry: {
@@ -57,8 +105,8 @@ export const fareDestinations: Record<string, FareDestination> = {
     distanceKm: 160,
     driveHours: "3 hrs",
     fares: mk(160),
-    driverBata: 400,
-    nightCharge: 300,
+    driverBata: BATA,
+    nightCharge: NIGHT,
     highlights: [
       "Scenic ECR (East Coast Road) via Mahabalipuram, Pondicherry — beach drive",
       "Alternate GST/NH32 via Tindivanum (faster in monsoon)",
@@ -66,9 +114,9 @@ export const fareDestinations: Record<string, FareDestination> = {
     ],
     stops: ["Mahabalipuram", "Kalpakkam", "Marakkanam", "Auroville approach"],
     faqs: [
-      { q: "What is the cab fare from Chennai to Pondicherry one way?", a: "₹2,240 sedan, ₹2,880 SUV, ₹3,200 Innova Crysta for 160 km via ECR. Tolls ~₹150." },
+      { q: "What is the cab fare from Chennai to Pondicherry one way?", a: `Sedan ₹${mk(160).sedan.oneWay.toLocaleString("en-IN")}, SUV ₹${mk(160).suv.oneWay.toLocaleString("en-IN")}, Innova Crysta ₹${mk(160).crysta.oneWay.toLocaleString("en-IN")} for the 160 km ECR route. Tolls ~₹150.` },
       { q: "Is ECR or GST road better for Chennai to Pondicherry?", a: "ECR is scenic and direct (~3 hrs). GST Road is wider but adds 15 km. Most travellers prefer ECR." },
-      { q: "Can I book a round-trip same-day cab to Pondicherry?", a: "Yes — 8 hrs / 320 km Innova package starts at ₹6,400 including driver bata. Sedan round-trip ₹4,480." },
+      { q: "Can I book a round-trip same-day cab to Pondicherry?", a: `Yes — sedan round-trip from ₹${mk(160).sedan.roundTrip.toLocaleString("en-IN")}, Innova from ₹${mk(160).crysta.roundTrip.toLocaleString("en-IN")}, driver allowance included.` },
     ],
   },
   tirupati: {
@@ -78,8 +126,8 @@ export const fareDestinations: Record<string, FareDestination> = {
     distanceKm: 140,
     driveHours: "2.5–3 hrs",
     fares: mk(140),
-    driverBata: 400,
-    nightCharge: 300,
+    driverBata: BATA,
+    nightCharge: NIGHT,
     highlights: [
       "NH716 via Tiruvallur, Nagari, Puttur — fastest route",
       "Sri City corridor (Sullurupeta) for industrial visitors",
@@ -87,8 +135,8 @@ export const fareDestinations: Record<string, FareDestination> = {
     ],
     stops: ["Tiruvallur", "Nagari", "Puttur", "Tirupati Bypass"],
     faqs: [
-      { q: "How much does Chennai to Tirupati taxi cost one way?", a: "₹1,960 sedan, ₹2,520 SUV, ₹2,800 Innova for 140 km. Toll ~₹100." },
-      { q: "What is the same-day Tirupati darshan cab package from Chennai?", a: "Round-trip Innova with 12 hrs / 350 km coverage at ₹6,500 including driver bata. Pick-up 3 AM, return by 6 PM." },
+      { q: "How much does Chennai to Tirupati taxi cost one way?", a: `Sedan ₹${mk(140).sedan.oneWay.toLocaleString("en-IN")}, SUV ₹${mk(140).suv.oneWay.toLocaleString("en-IN")}, Innova ₹${mk(140).crysta.oneWay.toLocaleString("en-IN")} — 140 km one-way minimum 130 km applied. Toll ~₹100.` },
+      { q: "What is the same-day Tirupati darshan cab package from Chennai?", a: `Round-trip Innova from ₹${mk(140).crysta.roundTrip.toLocaleString("en-IN")} including driver allowance. Pick-up 3 AM, return by 6 PM.` },
       { q: "Is parking & VIP darshan included?", a: "Driver waits at Alipiri parking. VIP darshan, accommodation and prasadam are not part of the taxi fare." },
     ],
   },
@@ -99,8 +147,8 @@ export const fareDestinations: Record<string, FareDestination> = {
     distanceKm: 145,
     driveHours: "2.5 hrs",
     fares: mk(145),
-    driverBata: 400,
-    nightCharge: 300,
+    driverBata: BATA,
+    nightCharge: NIGHT,
     highlights: [
       "NH48 via Sriperumbudur, Kanchipuram bypass, Ranipet",
       "Direct CMC Hospital, Christian Medical College, VIT University drop",
@@ -108,9 +156,9 @@ export const fareDestinations: Record<string, FareDestination> = {
     ],
     stops: ["Sriperumbudur", "Kanchipuram", "Walajapet", "Ranipet"],
     faqs: [
-      { q: "What is the cab fare from Chennai to Vellore CMC Hospital?", a: "₹2,030 sedan one-way (145 km), ₹2,610 SUV. Doorstep pickup, CMC main gate drop." },
+      { q: "What is the cab fare from Chennai to Vellore CMC Hospital?", a: `Sedan ₹${mk(145).sedan.oneWay.toLocaleString("en-IN")}, SUV ₹${mk(145).suv.oneWay.toLocaleString("en-IN")}. Doorstep pickup, CMC main gate drop.` },
       { q: "How long is the Chennai to Vellore drive?", a: "2 hrs 30 min via NH48 (Chennai–Bangalore highway). Add 30 min during peak office hours." },
-      { q: "Is round-trip same-day Vellore cab available?", a: "Yes — 10 hrs / 300 km Innova package ₹6,000. Useful for CMC OP consultation in a single day." },
+      { q: "Is round-trip same-day Vellore cab available?", a: `Yes — Innova round-trip from ₹${mk(145).crysta.roundTrip.toLocaleString("en-IN")}. Useful for CMC OP consultation in a single day.` },
     ],
   },
   coimbatore: {
@@ -120,7 +168,7 @@ export const fareDestinations: Record<string, FareDestination> = {
     distanceKm: 510,
     driveHours: "8–9 hrs",
     fares: mk(510),
-    driverBata: 500,
+    driverBata: BATA_SUV,
     nightCharge: 400,
     highlights: [
       "NH44 via Vellore, Salem, Erode — fully 4-lane",
@@ -129,9 +177,9 @@ export const fareDestinations: Record<string, FareDestination> = {
     ],
     stops: ["Vellore", "Krishnagiri", "Dharmapuri", "Salem (A2B)", "Erode", "Tirupur"],
     faqs: [
-      { q: "What is the one-way taxi fare from Chennai to Coimbatore?", a: "₹7,140 sedan, ₹9,180 SUV, ₹10,200 Innova Crysta for 510 km. Toll ~₹950, driver bata ₹500." },
+      { q: "What is the one-way taxi fare from Chennai to Coimbatore?", a: `Sedan ₹${mk(510).sedan.oneWay.toLocaleString("en-IN")}, SUV ₹${mk(510).suv.oneWay.toLocaleString("en-IN")}, Innova Crysta ₹${mk(510).crysta.oneWay.toLocaleString("en-IN")} for 510 km. Toll ~₹950.` },
       { q: "Is Chennai to Coimbatore night travel safe?", a: "Yes — NH44 is fully lit, police-verified driver, GPS tracked. ₹400 night charge applies for 10 PM–6 AM departures." },
-      { q: "Can I add Pollachi / Valparai in the same trip?", a: "Yes — outstation Innova at ₹22/km with 250 km/day minimum. Driver bata ₹500/day." },
+      { q: "Can I add Pollachi / Valparai in the same trip?", a: `Yes — outstation Innova at ₹${ONEWAY_RATES.crysta.perKm}/km round-trip with 250 km/day minimum.` },
     ],
   },
   madurai: {
@@ -141,7 +189,7 @@ export const fareDestinations: Record<string, FareDestination> = {
     distanceKm: 460,
     driveHours: "7–8 hrs",
     fares: mk(460),
-    driverBata: 500,
+    driverBata: BATA_SUV,
     nightCharge: 400,
     highlights: [
       "NH38 via Villupuram, Trichy, Dindigul — Madurai Meenakshi Temple drop",
@@ -150,8 +198,8 @@ export const fareDestinations: Record<string, FareDestination> = {
     ],
     stops: ["Tindivanum", "Ulundurpet", "Trichy", "Dindigul", "Madurai bypass"],
     faqs: [
-      { q: "What is the Chennai to Madurai taxi fare one way?", a: "₹6,440 sedan, ₹8,280 SUV, ₹9,200 Innova for 460 km via NH38. Toll ~₹820, driver bata ₹500." },
-      { q: "Can I extend the trip to Rameshwaram?", a: "Yes — Madurai → Rameshwaram is 170 km extra. Quote at ₹22/km Innova including driver bata + ₹400 night halt." },
+      { q: "What is the Chennai to Madurai taxi fare one way?", a: `Sedan ₹${mk(460).sedan.oneWay.toLocaleString("en-IN")}, SUV ₹${mk(460).suv.oneWay.toLocaleString("en-IN")}, Innova ₹${mk(460).crysta.oneWay.toLocaleString("en-IN")} for 460 km via NH38. Toll ~₹820.` },
+      { q: "Can I extend the trip to Rameshwaram?", a: `Yes — Madurai → Rameshwaram is 170 km extra. Quote at ₹${ROUNDTRIP_RATES.crysta.perKm}/km Innova round-trip including driver allowance.` },
       { q: "Is same-day round-trip practical?", a: "Not recommended (920 km in a day). Overnight Madurai stay or 2-day package is safer and similar cost when fuel + driver time are accounted." },
     ],
   },
@@ -162,8 +210,8 @@ export const fareDestinations: Record<string, FareDestination> = {
     distanceKm: 330,
     driveHours: "5–6 hrs",
     fares: mk(330),
-    driverBata: 400,
-    nightCharge: 300,
+    driverBata: BATA,
+    nightCharge: NIGHT,
     highlights: [
       "NH38 via Villupuram, Ulundurpet, Perambalur",
       "Trichy Airport, Srirangam temple, BHEL township drops",
@@ -171,9 +219,9 @@ export const fareDestinations: Record<string, FareDestination> = {
     ],
     stops: ["Tindivanam", "Ulundurpet", "Perambalur", "Samayapuram"],
     faqs: [
-      { q: "What is the Chennai to Trichy cab fare?", a: "₹4,620 sedan, ₹5,940 SUV, ₹6,600 Innova for 330 km one way. Toll ~₹620, driver bata ₹400." },
+      { q: "What is the Chennai to Trichy cab fare?", a: `Sedan ₹${mk(330).sedan.oneWay.toLocaleString("en-IN")}, SUV ₹${mk(330).suv.oneWay.toLocaleString("en-IN")}, Innova ₹${mk(330).crysta.oneWay.toLocaleString("en-IN")} for 330 km one way. Toll ~₹620.` },
       { q: "How long is the Chennai to Trichy drive?", a: "5 to 6 hrs via NH38. 3 AM departure clears all city traffic and reaches Trichy by 8:30 AM." },
-      { q: "Can I add Tanjore + Kumbakonam to the trip?", a: "Yes — Trichy + Tanjore + Kumbakonam temple circuit is a popular 2-day package starting ₹13,500 Innova all-inclusive." },
+      { q: "Can I add Tanjore + Kumbakonam to the trip?", a: `Yes — Trichy + Tanjore + Kumbakonam temple circuit is a popular 2-day round-trip package with Innova at ₹${ROUNDTRIP_RATES.crysta.perKm}/km.` },
     ],
   },
 };

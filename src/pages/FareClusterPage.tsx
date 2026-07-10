@@ -14,6 +14,8 @@ import {
   Accordion, AccordionContent, AccordionItem, AccordionTrigger,
 } from "@/components/ui/accordion";
 import { fareDestinations, fareDestinationList } from "@/data/fareDestinations";
+import { InterstateNoticeBanner } from "@/components/InterstateNoticeBanner";
+import { isInterstateTrip } from "@/lib/pricing";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -131,6 +133,12 @@ const FareClusterPage = () => {
         />
 
         <main className="flex-1">
+          {/* Hero */}
+          {isInterstateTrip("Chennai, Tamil Nadu", data.destination) && (
+            <div className="container px-4 max-w-4xl mx-auto pt-4">
+              <InterstateNoticeBanner />
+            </div>
+          )}
           {/* Hero */}
           <section className="bg-gradient-to-br from-primary/5 via-background to-secondary/5 py-8 md:py-12">
             <div className="container px-4 max-w-4xl mx-auto">

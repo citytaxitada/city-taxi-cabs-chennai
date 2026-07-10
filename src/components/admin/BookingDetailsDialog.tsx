@@ -12,6 +12,8 @@ import { toast } from 'sonner';
 import { Loader2, Mail, MessageSquare, FileText, Plus, X, ArrowUp, ArrowDown, MapPin, Phone as PhoneIcon } from 'lucide-react';
 import { Database } from '@/integrations/supabase/types';
 import { LocationAutocomplete } from '@/components/LocationAutocomplete';
+import { InterstateNoticeBanner } from '@/components/InterstateNoticeBanner';
+import { isInterstateTrip } from '@/lib/pricing';
 
 type BookingStatus = Database['public']['Enums']['booking_status'];
 type ServiceType = Database['public']['Enums']['service_type'];
@@ -385,6 +387,9 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
                 ))}
                 {isEditing && <Button size="sm" variant="outline" onClick={() => addStop(drops, setDrops)}><Plus className="h-4 w-4 mr-1" />Add stop</Button>}
               </div>
+              {isInterstateTrip(pickups[0]?.value, drops[drops.length - 1]?.value) && (
+                <InterstateNoticeBanner className="mt-3" />
+              )}
             </section>
 
             {/* Passengers */}

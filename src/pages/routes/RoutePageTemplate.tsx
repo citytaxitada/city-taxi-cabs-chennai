@@ -28,6 +28,8 @@ import RelatedFareLinks from "@/components/routes/RelatedFareLinks";
 import TrustStrip from "@/components/routes/TrustStrip";
 import MobileStickyCTA from "@/components/routes/MobileStickyCTA";
 import QuickEnquiryForm from "@/components/routes/QuickEnquiryForm";
+import { InterstateNoticeBanner } from "@/components/InterstateNoticeBanner";
+import { isInterstateTrip } from "@/lib/pricing";
 import TLDR from "@/components/TLDR";
 import TimestampBadge from "@/components/TimestampBadge";
 import DestinationKnowledgeBlock from "@/components/destination/DestinationKnowledgeBlock";
@@ -262,6 +264,12 @@ const RoutePageTemplate = ({
         />
 
         <main className="flex-1">
+          {/* Hero Section */}
+          {isInterstateTrip(`Chennai, Tamil Nadu`, `${to}`) && (
+            <div className="container mx-auto px-4 pt-4">
+              <InterstateNoticeBanner />
+            </div>
+          )}
           {/* Hero Section */}
           <section className="bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-12 md:py-16">
             <div className="container mx-auto px-4">

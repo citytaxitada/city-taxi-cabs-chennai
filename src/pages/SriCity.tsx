@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 
 import SEOHead from "@/components/SEOHead";
 import PageStickyNav from "@/components/PageStickyNav";
+import { InterstateNoticeBanner } from "@/components/InterstateNoticeBanner";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
@@ -404,6 +405,10 @@ const SriCity = () => {
               </p>
             </div>
           </section>
+
+          <div className="container px-4 pt-4">
+            <InterstateNoticeBanner />
+          </div>
 
           <section className="container px-4 py-10 space-y-8">
             {/* Top services — keyword cluster */}
