@@ -8,7 +8,7 @@ const corsHeaders = {
 };
 
 const ALERT_TO = "booking@cabschennai.in";
-const OPEN_STATUSES = ["pending", "new"];
+const OPEN_STATUSES = ["pending"];
 const STAGES = [
   { id: "immediate", label: "New booking — needs review", minAgeMin: 15, maxAgeMin: null as number | null },
   { id: "plus_2h", label: "Still pending after 2 hours", minAgeMin: 120, maxAgeMin: null },
