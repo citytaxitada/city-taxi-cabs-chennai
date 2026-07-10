@@ -553,10 +553,10 @@ const Tariff = () => {
   };
 
   const seo = {
-    title: "Chennai Cab Tariff 2026 | ₹15/km Sedan, ₹22/km SUV · Fixed",
+    title: `Chennai Cab Tariff 2026 | ${inr(ONEWAY_RATES.sedan.perKm)}/km Sedan, ${inr(ONEWAY_RATES.suv.perKm)}/km SUV · Fixed`,
     description:
-      "Live Chennai cab fare: outstation sedan ₹15/km, SUV ₹22/km, airport from ₹800, local 8hr ₹1,800. No surge, no hidden toll. Instant quote on WhatsApp 84282 97982.",
-    keywords: "Chennai cab tariff 2026, outstation taxi rates, Chennai airport taxi price, cab fare Chennai, drop taxi rate Chennai, drop taxi service, one way cab booking fare, drop cab service from Chennai airport, pre-book taxi India",
+      `Live Chennai cab fare: outstation sedan ${inr(ONEWAY_RATES.sedan.perKm)}/km, SUV ${inr(ONEWAY_RATES.suv.perKm)}/km, Premium SUV ${inr(ONEWAY_RATES.crysta.perKm)}/km, airport from ${airportMin}, local 6hr ${inr(LOCAL_PACKAGES["6hr-60km"].sedan)}. No surge, no hidden toll. WhatsApp 84282 97982.`,
+    keywords: "Chennai cab tariff 2026, outstation taxi rates, Chennai airport taxi price, cab fare Chennai, drop taxi rate Chennai, drop taxi service, one way cab booking fare, drop cab service from Chennai airport, pre-book taxi India, Innova Crysta Chennai",
   };
 
   return (
@@ -605,33 +605,37 @@ const Tariff = () => {
             </h1>
             <p className="text-lg text-muted-foreground mb-6 text-justify">
               Transparent, competitive pricing for outstation cabs, airport transfers, local packages, and group travel.
-              No hidden charges.
+              No hidden charges. Every fare shown here is computed by the same engine that powers our live quotation.
             </p>
 
             {/* Quick Pricing Summary - GEO Optimized */}
-            <div className="price-summary bg-background rounded-xl p-6 max-w-4xl mx-auto shadow-lg border">
-              <h2 className="text-xl font-semibold text-center mb-4 text-primary">Quick Pricing Summary (Sedan)</h2>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+            <div className="price-summary bg-background rounded-xl p-6 max-w-5xl mx-auto shadow-lg border">
+              <h2 className="text-xl font-semibold text-center mb-4 text-primary">Quick Pricing Summary — Per Km (One Way)</h2>
+              <div className="grid grid-cols-2 md:grid-cols-5 gap-4 text-center">
                 <div className="p-3 bg-primary/5 rounded-lg">
-                  <p className="text-2xl font-bold text-primary">₹800</p>
+                  <p className="text-2xl font-bold text-primary">{airportMin}</p>
                   <p className="text-sm text-muted-foreground">Airport Transfer (min)</p>
                 </div>
                 <div className="p-3 bg-primary/5 rounded-lg">
-                  <p className="text-2xl font-bold text-primary">₹15/km</p>
-                  <p className="text-sm text-muted-foreground">Outstation One-Way</p>
+                  <p className="text-2xl font-bold text-primary">{inr(ONEWAY_RATES.sedan.perKm)}/km</p>
+                  <p className="text-sm text-muted-foreground">Sedan</p>
                 </div>
                 <div className="p-3 bg-primary/5 rounded-lg">
-                  <p className="text-2xl font-bold text-primary">₹15/km</p>
-                  <p className="text-sm text-muted-foreground">Round Trip</p>
+                  <p className="text-2xl font-bold text-primary">{inr(ONEWAY_RATES.suv.perKm)}/km</p>
+                  <p className="text-sm text-muted-foreground">SUV</p>
                 </div>
                 <div className="p-3 bg-primary/5 rounded-lg">
-                  <p className="text-2xl font-bold text-primary">₹1,800</p>
-                  <p className="text-sm text-muted-foreground">Local Half Day</p>
+                  <p className="text-2xl font-bold text-primary">{inr(ONEWAY_RATES.crysta.perKm)}/km</p>
+                  <p className="text-sm text-muted-foreground">Premium (Crysta)</p>
+                </div>
+                <div className="p-3 bg-primary/5 rounded-lg">
+                  <p className="text-2xl font-bold text-primary">{inr(ONEWAY_RATES.tempo.perKm)}/km</p>
+                  <p className="text-sm text-muted-foreground">Tempo (Round-Trip)</p>
                 </div>
               </div>
               <p className="text-xs text-center text-muted-foreground mt-4">
                 <Clock className="inline h-3 w-3 mr-1" />
-                Prices last updated: June 2026
+                Rates live-synced with booking engine · {new Date().toLocaleDateString("en-IN", { month: "long", year: "numeric" })}
               </p>
             </div>
           </div>
@@ -647,7 +651,7 @@ const Tariff = () => {
                 Looking for transparent <strong>drop taxi service rates</strong> from Chennai? Our tariff is designed for clarity — what you see is what you pay. Whether you need a <strong>one way cab booking</strong> from Chennai Airport to Pondicherry or a round-trip package to Tirupati, every fare component is listed above with no hidden surcharges. International travelers and NRIs arriving at MAA can <strong>pre-book their taxi from overseas</strong> at these exact rates, locked in at the time of reservation.
               </p>
               <p className="text-muted-foreground leading-relaxed text-justify">
-                Our <strong>Chennai airport drop cab pricing</strong> starts from just ₹800 for destinations within 15 km — covering key areas like Meenambakkam, Pallavaram, and Chrompet. For outstation destinations, the one-way <strong>drop taxi service</strong> charges ₹15/km (sedan) with a 130 km minimum, which translates to significant savings compared to round-trip fares. Toll charges and a ₹500 daily driver allowance are the only additions, clearly disclosed before you confirm.
+                Our <strong>Chennai airport drop cab pricing</strong> starts from just {airportMin} for destinations within {AIRPORT_SLABS.sedan[0].maxKm} km — covering key areas like Meenambakkam, Pallavaram, and Chrompet. For outstation destinations, the one-way <strong>drop taxi service</strong> charges {inr(ONEWAY_RATES.sedan.perKm)}/km (sedan) with a {ONEWAY_RATES.sedan.minBillableKm} km minimum, which translates to significant savings compared to round-trip fares. Toll charges and a {inr(ONEWAY_RATES.sedan.driverBata)} daily driver allowance are the only additions, clearly disclosed before you confirm.
               </p>
               <p className="text-muted-foreground leading-relaxed text-justify">
                 We accept Visa, Mastercard, UPI, Google Pay, and cash — ensuring seamless payment for visitors from the USA, UK, UAE, Australia, and Singapore. Corporate clients benefit from consolidated monthly invoicing. Every fare includes a clean, air-conditioned vehicle with a verified, English-speaking driver and complimentary flight tracking for airport pickups.
@@ -661,9 +665,10 @@ const Tariff = () => {
           <SocialShare
             url="https://cabschennai.in/tariff"
             title="Chennai Cab Tariff 2026 | City Cabs Chennai"
-            description="Sedan ₹15/km, SUV ₹22/km. Airport transfer from ₹800. Transparent pricing."
+            description={`Sedan ${inr(ONEWAY_RATES.sedan.perKm)}/km, SUV ${inr(ONEWAY_RATES.suv.perKm)}/km, Premium SUV ${inr(ONEWAY_RATES.crysta.perKm)}/km. Transparent pricing.`}
           />
         </div>
+
 
         {/* Main Content */}
         <section className="container px-4 py-8">
