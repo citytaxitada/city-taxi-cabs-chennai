@@ -689,14 +689,16 @@ import { z as z3 } from "npm:zod@^4.4.3";
 
 // src/lib/pricing.ts
 var ONEWAY_RATES = {
-  sedan: { perKm: 15, driverBata: 500, toll: 150, deadKm: 0 },
-  suv: { perKm: 22, driverBata: 600, toll: 220, deadKm: 0 },
-  tempo: { perKm: 23, driverBata: 1e3, toll: 400, deadKm: 30 }
+  sedan: { perKm: 15, driverBata: 500, margin: 150, garageBufferKm: 0, minKmPerDay: 0, minBillableKm: 130, forceRoundTrip: false },
+  suv: { perKm: 22, driverBata: 600, margin: 220, garageBufferKm: 0, minKmPerDay: 0, minBillableKm: 130, forceRoundTrip: false },
+  crysta: { perKm: 27, driverBata: 600, margin: 200, garageBufferKm: 10, minKmPerDay: 0, minBillableKm: 130, forceRoundTrip: false },
+  tempo: { perKm: 23, driverBata: 1e3, margin: 400, garageBufferKm: 30, minKmPerDay: 0, minBillableKm: 0, forceRoundTrip: true }
 };
 var ROUNDTRIP_RATES = {
-  sedan: { perKm: 14, driverBata: 500, toll: 200, buffer: 8, minKmPerDay: 250 },
-  suv: { perKm: 18, driverBata: 700, toll: 300, buffer: 10, minKmPerDay: 250 },
-  tempo: { perKm: 23, driverBata: 1e3, toll: 500, buffer: 15, minKmPerDay: 250 }
+  sedan: { perKm: 14, driverBata: 500, margin: 200, garageBufferKm: 8, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
+  suv: { perKm: 18, driverBata: 700, margin: 300, garageBufferKm: 10, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
+  crysta: { perKm: 23, driverBata: 700, margin: 300, garageBufferKm: 20, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
+  tempo: { perKm: 23, driverBata: 1e3, margin: 500, garageBufferKm: 15, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false }
 };
 var AIRPORT_SLABS = {
   sedan: [
@@ -729,6 +731,14 @@ var AIRPORT_SLABS = {
     { maxKm: 75, price: 3800 },
     { maxKm: 120, price: 5100 }
   ],
+  crysta: [
+    { maxKm: 15, price: 1800 },
+    { maxKm: 25, price: 2100 },
+    { maxKm: 35, price: 2400 },
+    { maxKm: 50, price: 2900 },
+    { maxKm: 75, price: 4200 },
+    { maxKm: 120, price: 5800 }
+  ],
   tempo: [
     { maxKm: 35, price: 3500 },
     { maxKm: 40, price: 4e3 },
@@ -739,15 +749,15 @@ var AIRPORT_SLABS = {
   ]
 };
 var LOCAL_PACKAGES = {
-  "4hr-40km": { sedan: 1300, suv: 2e3, tempo: 3500 },
-  "5hr-50km": { sedan: 1550, suv: 2700, tempo: 3500 },
-  "6hr-60km": { sedan: 1800, suv: 2700, tempo: 4e3 },
-  "7hr-70km": { sedan: 2050, suv: 3400, tempo: 4500 },
-  "8hr-80km": { sedan: 2300, suv: 3400, tempo: 5e3 },
-  "9hr-90km": { sedan: 2550, suv: 3800, tempo: 5500 },
-  "10hr-100km": { sedan: 2800, suv: 3800, tempo: 6e3 },
-  "11hr-110km": { sedan: 3050, suv: 4150, tempo: 6500 },
-  "12hr-120km": { sedan: 3300, suv: 4700, tempo: 7e3 }
+  "4hr-40km": { sedan: 1300, suv: 2e3, crysta: 2400, tempo: 3500 },
+  "5hr-50km": { sedan: 1550, suv: 2700, crysta: 3e3, tempo: 3500 },
+  "6hr-60km": { sedan: 1800, suv: 2700, crysta: 3200, tempo: 4e3 },
+  "7hr-70km": { sedan: 2050, suv: 3400, crysta: 3800, tempo: 4500 },
+  "8hr-80km": { sedan: 2300, suv: 3400, crysta: 4e3, tempo: 5e3 },
+  "9hr-90km": { sedan: 2550, suv: 3800, crysta: 4400, tempo: 5500 },
+  "10hr-100km": { sedan: 2800, suv: 3800, crysta: 4500, tempo: 6e3 },
+  "11hr-110km": { sedan: 3050, suv: 4150, crysta: 4900, tempo: 6500 },
+  "12hr-120km": { sedan: 3300, suv: 4700, crysta: 5500, tempo: 7e3 }
 };
 
 // src/lib/mcp/tools/get-tariff.ts
