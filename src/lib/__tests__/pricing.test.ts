@@ -7,7 +7,7 @@ describe("pricing engine — outstation one-way (193 km)", () => {
     expect(r.total).toBe(3545);
     expect(r.baseFare).toBe(2895);
     expect(r.driverBata).toBe(500);
-    expect(r.tollEstimate).toBe(150);
+    expect(r.margin).toBe(150);
   });
 
   it("SUV: 193×22 + 600 + 220 = 5,066", () => {
