@@ -387,6 +387,9 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
                 ))}
                 {isEditing && <Button size="sm" variant="outline" onClick={() => addStop(drops, setDrops)}><Plus className="h-4 w-4 mr-1" />Add stop</Button>}
               </div>
+              {isInterstateTrip(pickups[0]?.value, drops[drops.length - 1]?.value) && (
+                <InterstateNoticeBanner className="mt-3" />
+              )}
             </section>
 
             {/* Passengers */}
