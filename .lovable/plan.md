@@ -1,101 +1,134 @@
-## Objective
+## Phase A — Single Source of Truth Pricing Engine
 
-Replace the site-wide fare calculator with the exact per-km formula the user just defined, apply it consistently to the customer booking flow, the admin CRM booking editor, and every static tariff / route page, and add an interstate permit-tax caution wherever a cross-state booking is being made.
+Goal: every fare quoted anywhere on the site (booking, admin, invoice, WhatsApp, MCP, tariff page, schema.org) is computed by one function that reads one database table. No hardcoded rates anywhere.
 
-## New pricing formulas (single source of truth)
+---
 
-Create `src/lib/pricing.ts` exporting one function `calculateFare({ serviceType, vehicleType, distanceKm, days, packageKey })`. All UI reads from this file — no more inline pricing tables.
+### 1. Database changes (one migration)
 
-### Outstation One-Way (`distance × perKm + driverBata + tollEstimate`)
+**a. Extend `vehicle_type` enum:** add `crysta` alongside `sedan`, `suv`, `maxi_cab`.
 
-
-| Vehicle | perKm | driverBata | buffer margin |
-| ------- | ----- | ---------- | ------------- |
-| Sedan   | ₹15   | ₹500       | ₹150          |
-| SUV     | ₹22   | ₹600       | ₹220          |
-| Tempo   | ₹23   | ₹1000      | ₹400          |
+**b. Rebuild `outstation_pricing` table** to match the new formula shape:
 
 
-Tempo has a **dead-mileage buffer of 30 km** added to the billable distance (`billableKm = distance + 30`), per user brief.
+| column           | type    | purpose                           |
+| ---------------- | ------- | --------------------------------- |
+| vehicle_type     | enum    | sedan / suv / crysta / maxi_cab   |
+| trip_type        | text    | `one_way` / `round_trip`          |
+| per_km           | numeric | ₹/km                              |
+| driver_bata      | numeric | flat ₹ per day                    |
+| margin           | numeric | operational charge ₹              |
+| garage_buffer_km | integer | dead-mileage added to distance    |
+| min_km_per_day   | integer | 0 for one-way, 250 for round-trip |
+| force_round_trip | boolean | true for Tempo one-way row        |
+| is_active        | boolean | admin toggle                      |
 
-### Outstation Round-Trip
 
-Per-vehicle dead-mileage buffer added to one-way distance before doubling on **Day 1**:
+Seed with exact values from your brief:
 
-- Sedan buffer 8 km, perKm ₹14, bata ₹500, toll ₹200
-- SUV buffer 10 km, perKm ₹18, bata ₹700, toll ₹300
-- Tempo buffer 15 km, perKm ₹23, bata ₹1000, toll ₹500
+```
+sedan  one_way    15  500  150   0  0   false
+sedan  round_trip 14  500  200   8  250 false
+suv    one_way    22  600  200   0  0   false
+suv    round_trip 18  700  200  10  250 false
+crysta one_way    27  600  200  10  0   false
+crysta round_trip 23  700  300  20  250 false
+tempo  round_trip 23 1000  500  15  250 false   (used for BOTH searches)
+tempo  one_way    23 1000  500  30  0   true    (force_round_trip flag; kept for lookup)
+```
 
-Formulas:
+**c. Add `vehicle_category_meta` table** (name/slug/seat range/bag copy/image/is_premium) so booking cards show "Sedan — Aura / Swift Dzire / Etios / Similar" instead of a single model name.
 
-- **1 day:** `(distance + buffer) × 2 × perKm + bata + buffer margin (`(minimum 250 km/day enforced)
-- **N ≥ 2 days:** `N × 250 × perKm + bata × N + buffer margin` (minimum 250 km/day enforced)
+**d. Backfill:** existing `vehicles` rows keep their type; new `crysta` rows added for scheduling.
 
-### Airport Transfer & Local Rental Packages
+Existing bookings (CC2607091 etc.) are not touched.
 
-Left unchanged (slab-based) — user's brief only redefined outstation. They will remain sourced from the same `pricing.ts` module for consistency.
+---
 
-### Extras applied on top (unchanged)
+### 2. Central engine — `src/lib/pricing.ts`
 
-Night charge, waiting charges, interstate permit — shown as exclusions, not auto-added.
+Replace the current constants-based engine with a DB-driven one:
 
-## Files to change
+- `loadTariff()` — fetches all `outstation_pricing` rows once per session (React Query, 5 min cache) and exposes a typed map.
+- `calculateFare({ serviceType, vehicleType, distanceKm, days, pickup, drop })` returns:
+  ```
+  { total, lineItems: [ {label, value} ], effectiveTripType, autoRoundTrip: boolean, interstate: boolean, formula }
+  ```
+  - Handles the Tempo one-way → round-trip auto-switch (sets `autoRoundTrip: true`, `effectiveTripType: 'round_trip'`).
+  - Never returns a "Toll Estimate" line (removed per brief).
+  - Builds the human-readable breakdown the customer sees:
+    ```
+    Base Distance      201 km
+    Rate               ₹15/km
+    Distance Charges   ₹3,015
+    Driver Allowance   ₹500
+    Operational Charges ₹150
+    Total              ₹3,665
+    ```
+  - Crysta hides the "Operational Charges" label and shows "Premium Vehicle Charges" instead.
+- `isInterstate(pickup, drop)` retained; returns the standard interstate notice text.
+- Rewrite `src/lib/__tests__/pricing.test.ts` with every worked example from the brief (Sedan/SUV/Crysta/Tempo × one-way + 1/2/3-day round-trip).
 
-### Core engine (new)
+---
 
-- `src/lib/pricing.ts` — the formulas above, plus rate constants and `getInterstateNotice(pickup, drop)` helper.
+### 3. Customer booking flow
 
-### Customer booking flow
+- `src/components/booking/QuotationModal.tsx` — remove any remaining inline math, call `calculateFare()`, render the new line-item breakdown, show:
+  - Category card title = category label ("Premium SUV") + subtitle ("Toyota Innova Crysta / Similar"), never the specific model.
+  - "Round Trip Pricing Applicable" badge on Tempo when the user picked one-way, with a small explanatory line in the breakdown.
+  - Interstate notice banner (already built) auto-mounted when applicable.
+  - Expandable "How this fare is calculated" panel.
+- `src/components/HeroBookingPanel.tsx` — already passes pickup/drop; no change beyond category labels.
+- Vehicle card copy pulled from `vehicle_category_meta`.
 
-- `src/components/booking/QuotationModal.tsx` — delete the four inline pricing tables (`OUTSTATION_ONEWAY_PRICING`, `OUTSTATION_ROUNDTRIP_PRICING`, `LOCAL_PACKAGE_PRICING`, `AIRPORT_TRANSFER_PRICING`) and their four calculator functions. Call `calculateFare(...)` instead. Add a small amber caution banner "Interstate trip — verify permit & border tax charges before confirming" when pickup/drop cross Tamil Nadu boundary (Andhra, Karnataka, Kerala, Puducherry).
+---
 
-### Admin CRM editor
+### 4. Admin dashboard
 
-- `src/components/admin/BookingDetailsDialog.tsx` — replace whatever fare logic (or free-form total) is used today with the same `calculateFare(...)` call so admin edits match customer quotes. Recompute on distance/vehicle/service/days change; keep the manual override field but pre-fill with computed value and flag "manual override" in audit log.
-- `src/components/admin/BookingDrawer.tsx` Fare tab — show the formula breakdown line-by-line (base × km + bata + toll = total) so staff can explain the number.
+- `src/components/admin/pricing/OutstationPricingManager.tsx` — rewrite to match the new schema (per_km / driver_bata / margin / garage_buffer_km / min_km_per_day / force_round_trip / is_active). Live sample-fare preview uses the same `calculateFare()`.
+- `src/components/admin/BookingDetailsDialog.tsx` — on distance/vehicle/service/days change, call `calculateFare()`, prefill `base_fare` / `total_fare`, keep manual override, flag override in audit log.
+- `src/components/admin/BookingDrawer.tsx` Fare tab — render the same line-item breakdown for staff.
 
-### Static / SEO pages that quote fares
+---
 
-Re-derive prices from `pricing.ts` at build time (or convert to compile-time constants importing the engine):
+### 5. Static/SEO surfaces (all read from the engine)
 
-- `src/pages/Tariff.tsx` — rewrite the outstation table with the new numbers and add a "How we calculate" block showing the formula.
-- `src/data/fareDestinations.ts` — replace `mk(d)` (the hardcoded ₹14/₹18/₹20/₹24 table) with per-vehicle formula that matches the new engine, so all 7 FareCluster pages recompute automatically.
-- `src/pages/FareClusterPage.tsx` — render the new breakdown.
-- `src/pages/ChennaiToTrichyLanding.tsx`, `src/pages/ChennaiToPondicherryTaxi.tsx`, `src/pages/ChennaiToPondicherryOneWay.tsx`, `src/pages/ChennaiToPondicherryRoundTrip.tsx`, `src/pages/ChennaiAirportToPondicherryTaxi.tsx` — replace hardcoded fare strings with values pulled through `pricing.ts` helper.
-- `src/data/routeContent.ts`, `src/data/routeDetails.ts`, `src/data/sriCityHubPages.ts`, `src/data/reverseRouteContent.ts` — update any inline sedan/suv/tempo fare numbers via a small script (`scripts/regenerate-route-fares.mjs`) so all route pages, sitemaps, and JSON-LD Offers stay in sync.
-- `src/data/fleetSchemas.ts` — update `pricePerKm` fields (sedan 15, suv 22, tempo 23) so schema.org Offers match.
-- `src/lib/mcp/tools/get-tariff.ts` and `src/lib/mcp/tools/get-route-fare.ts` — return the same numbers; AI assistants must never quote the old values.
+- `src/pages/Tariff.tsx` — rebuild with 4 vehicle columns × 2 trip types, formula explanation block, Tempo round-trip policy, interstate policy, night/waiting/driver-allowance sections. All numbers pulled from the DB tariff at build time.
+- `src/data/fareDestinations.ts` `mk()` — replaced by a synchronous helper that mirrors the engine (so build-time prerender stays fast); values re-derived from the same rate constants exported by `pricing.ts` for build-time use.
+- Route landing pages (`ChennaiToTrichyLanding`, all Pondicherry variants, `FareClusterPage`, `sriCityHubPages`, `routeContent`, `routeDetails`, `reverseRouteContent`) — updated by regeneration script `scripts/regenerate-route-fares.mjs` so every quoted price and JSON-LD `Offer` matches.
+- `src/data/fleetSchemas.ts` — `pricePerKm` set to 15/22/27/23, add a 4th `Car` node for Crysta.
+- `src/lib/mcp/tools/get-tariff.ts` and `get-route-fare.ts` — return values from the DB engine (via a small server-side loader for the edge function).
 
-### Interstate caution
+---
 
-Add a shared `<InterstateNoticeBanner />` component and render it on:
+### 6. Interstate & policy surfaces
 
-- QuotationModal (when route crosses state)
-- Tariff page (static note in Outstation section)
-- All AP/KA/KL/Pondy route pages (Bangalore, Tirupati, Pondicherry, etc.)
-- Admin BookingDetailsDialog when pickup/drop crosses states — as a soft warning above the Save button.
+Mount the existing `<InterstateNoticeBanner />` on: QuotationModal, Tariff page (static section), Bangalore/Tirupati/Pondicherry route pages, and Admin BookingDetailsDialog when pickup/drop cross states.
 
-## Governance & validation
+---
 
-1. `scripts/audit-pricing-consistency.mjs` (new) — parses every price shown in the dist bundle after build and asserts it matches `calculateFare(...)`. Fails CI if any hardcoded number drifts.
-2. Vitest: `src/lib/__tests__/pricing.test.ts` covering all six user-supplied worked examples (193 km × 3 vehicles × 2 service types + multi-day round-trip).
-3. Regenerate sitemaps and re-run `scripts/audit-all.mjs` — must remain 15/15 green.
+### 7. Governance
 
-## Booking data — no back-fill
+- `scripts/audit-pricing-consistency.mjs` — parses every price in `dist/` after build; fails if any number diverges from `calculateFare()`.
+- Extend `scripts/audit-all.mjs` to require the new script green; must stay 15/15.
+- Vitest suite covers every worked example.
 
-Existing bookings keep their stored fare (CC2607091 stays at ₹5,400). Only **new quotes and edits after deploy** use the new engine.
+---
 
-## Out of scope
+### 8. Out of scope for Phase A (queued for Phase B)
 
-- Airport transfer slabs, local package slabs, night charge %, waiting charge — untouched unless the user asks.
-- No database schema changes.
-- No change to seasonal pricing manager logic beyond it reading from the shared engine.
+AI transparency pages, image rebrand + WebP + descriptive filenames, expanded structured data (HowTo/Speakable/ImageObject), "Best Value" badges, trust-signal banners, WhatsApp/Call persistent CTAs, invoice PDF redesign, night-charge admin UI.
 
-## Rollout order
+---
 
-1. Land `src/lib/pricing.ts` + tests.
-2. Switch QuotationModal → verify screenshot scenario now shows Sedan ₹3,545 / SUV ₹5,066 / Tempo ₹10,968 for 193 km one-way.
-3. Switch admin editor.
-4. Update static SEO/tariff pages via regeneration script.
-5. Update MCP tariff tools + fleetSchemas.
+### Rollout order
+
+1. Migration (enum + tariff table rebuild + category meta) — awaits your approval.
+2. Rewrite `pricing.ts` + tests.
+3. Wire QuotationModal + booking cards.
+4. Wire Admin editor + BookingDetailsDialog + Drawer.
+5. Rebuild Tariff page + regenerate route pages + fleetSchemas + MCP.
 6. Run full audit suite; deploy.
+
+Confirm and I'll begin with the migration.  
+One improtant i missed. One way service mandatory of 130km for Sedan SUV Crysta booking pricing calculation.
