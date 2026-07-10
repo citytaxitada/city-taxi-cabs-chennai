@@ -694,13 +694,16 @@ const Tariff = () => {
                         Distance
                       </TableHead>
                       <TableHead scope="col" className="font-semibold">
-                        Sedan (4 Seats)
+                        Sedan (4)
                       </TableHead>
                       <TableHead scope="col" className="font-semibold">
-                        SUV (6/7 Seats)
+                        SUV (6/7)
                       </TableHead>
                       <TableHead scope="col" className="font-semibold">
-                        Maxi Cab (12 Seats)
+                        Premium (Crysta)
+                      </TableHead>
+                      <TableHead scope="col" className="font-semibold">
+                        Tempo (12)
                       </TableHead>
                     </TableRow>
                   </TableHeader>
@@ -710,7 +713,8 @@ const Tariff = () => {
                         <TableCell className="font-medium">{slab.distance}</TableCell>
                         <TableCell className="text-primary font-semibold">{slab.sedan}</TableCell>
                         <TableCell className="text-primary font-semibold">{slab.suv}</TableCell>
-                        <TableCell className="text-primary font-semibold">{slab.maxiCab}</TableCell>
+                        <TableCell className="text-primary font-semibold">{slab.crysta}</TableCell>
+                        <TableCell className="text-primary font-semibold">{slab.tempo}</TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
