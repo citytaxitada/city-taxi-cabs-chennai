@@ -1,16 +1,12 @@
 /**
  * Fleet schema source — Car / Vehicle entities for Google rich results.
  *
- * Each entry produces a schema.org `Car` node that can be embedded in an
- * `ItemList` on relevant pages (Tariff, LuxuryCarRental, TempoTraveller).
- *
- * Specs sourced from internal vehicle-specifications memory. Pricing reflects
- * base per-km outstation rate (INR). Ratings are inherited from SITE_RATING
- * so they remain consistent sitewide.
+ * PRICING SOURCE OF TRUTH: `src/lib/pricing.ts`. Every `pricePerKm` below is
+ * derived from `ONEWAY_RATES` at build time — never hardcode a number here.
  */
-import { SITE_RATING } from "@/config/ratingConfig";
+import { ONEWAY_RATES } from "@/lib/pricing";
 
-export type FleetCategory = "sedan" | "suv" | "tempo";
+export type FleetCategory = "sedan" | "suv" | "crysta" | "tempo";
 
 interface FleetEntry {
   category: FleetCategory;
@@ -26,34 +22,50 @@ interface FleetEntry {
   description: string;
 }
 
+const rate = (cat: FleetCategory) => String(ONEWAY_RATES[cat].perKm);
+
 const FLEET: FleetEntry[] = [
   {
     category: "sedan",
-    name: "Sedan Taxi (Swift Dzire / Honda Amaze)",
+    name: "Sedan Taxi (Swift Dzire / Aura / Etios / Similar)",
     brand: "Maruti Suzuki",
     model: "Swift Dzire",
     seats: 4,
     doors: 4,
     fuelType: "Diesel",
     cargoLitres: 378,
-    pricePerKm: "14",
+    pricePerKm: rate("sedan"),
     image: "https://cabschennai.in/city-cabs-logo-new.webp",
     description:
       "Comfortable AC sedan for 4 passengers with ample boot space — ideal for airport transfers, intercity drops, and small-family outstation trips.",
   },
   {
     category: "suv",
-    name: "SUV Taxi (Innova Crysta)",
+    name: "SUV Taxi (Innova / Ertiga / Rumion / Similar)",
+    brand: "Toyota",
+    model: "Innova",
+    seats: 7,
+    doors: 4,
+    fuelType: "Diesel",
+    cargoLitres: 300,
+    pricePerKm: rate("suv"),
+    image: "https://cabschennai.in/city-cabs-logo-new.webp",
+    description:
+      "Spacious 7-seater SUV — preferred for outstation trips, hill stations and group family travel across Tamil Nadu.",
+  },
+  {
+    category: "crysta",
+    name: "Premium SUV (Toyota Innova Crysta / Similar)",
     brand: "Toyota",
     model: "Innova Crysta",
     seats: 7,
     doors: 4,
     fuelType: "Diesel",
     cargoLitres: 300,
-    pricePerKm: "20",
+    pricePerKm: rate("crysta"),
     image: "https://cabschennai.in/city-cabs-logo-new.webp",
     description:
-      "Premium 7-seater SUV with reclining captain seats — preferred for outstation trips, hill stations, and group family travel across Tamil Nadu.",
+      "Premium 7-seater with reclining captain seats and superior insulation — the flagship pick for corporate travel, long outstation runs and VIP transfers.",
   },
   {
     category: "tempo",
@@ -64,10 +76,10 @@ const FLEET: FleetEntry[] = [
     doors: 2,
     fuelType: "Diesel",
     cargoLitres: 800,
-    pricePerKm: "25",
+    pricePerKm: rate("tempo"),
     image: "https://cabschennai.in/city-cabs-logo-new.webp",
     description:
-      "12-seater AC tempo traveller with push-back seats and roof carrier — built for group tours, pilgrimages and corporate outings.",
+      "12-seater AC tempo traveller with push-back seats and roof carrier — built for group tours, pilgrimages and corporate outings. All Tempo trips are billed at round-trip rates.",
   },
 ];
 
@@ -111,7 +123,7 @@ const buildCarNode = (v: FleetEntry) => ({
 
 /**
  * Build a schema.org ItemList of fleet vehicles.
- * Pass categories to filter (e.g., ['suv'] for luxury page, ['tempo'] for tempo page).
+ * Pass categories to filter (e.g., ['suv','crysta'] for luxury page).
  */
 export const buildFleetItemList = (
   categories?: FleetCategory[],
