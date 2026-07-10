@@ -9,6 +9,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import sedanImage from "@/assets/sedan-hyundai-aura.webp";
 import suvImage from "@/assets/suv-crysta-white.webp";
 import maxiCabImage from "@/assets/maxicab-tempo-traveller.webp";
+import { calculateFare, isInterstateTrip, type FareBreakdown } from "@/lib/pricing";
+import { InterstateNoticeBanner } from "@/components/InterstateNoticeBanner";
 
 interface Vehicle {
   id: string;
@@ -22,82 +24,16 @@ interface Vehicle {
 interface QuotationModalProps {
   open: boolean;
   onClose: () => void;
-  onSelectVehicle: (vehicle: Vehicle, quotedPrice: number) => void;
+  onSelectVehicle: (vehicle: Vehicle, quotedPrice: number, breakdown?: FareBreakdown) => void;
   distance: number;
   duration?: number;
   serviceType: string;
   adults: number;
   rentalPackage?: string;
+  days?: number;
+  pickup?: unknown;
+  dropoff?: unknown;
 }
-
-// Airport Transfer pricing slabs (Updated Jun 2026)
-const AIRPORT_TRANSFER_PRICING = {
-  sedan: [
-    { maxKm: 10, price: 700 },
-    { maxKm: 15, price: 800 },
-    { maxKm: 20, price: 1000 },
-    { maxKm: 25, price: 1200 },
-    { maxKm: 30, price: 1300 },
-    { maxKm: 35, price: 1500 },
-    { maxKm: 40, price: 1500 },
-    { maxKm: 45, price: 1600 },
-    { maxKm: 50, price: 1700 },
-    { maxKm: 55, price: 1800 },
-    { maxKm: 60, price: 1900 },
-    { maxKm: 75, price: 2100 },
-    { maxKm: 120, price: 2300 },
-  ],
-  suv: [
-    { maxKm: 10, price: 1500 },
-    { maxKm: 15, price: 1500 },
-    { maxKm: 20, price: 1700 },
-    { maxKm: 25, price: 1700 },
-    { maxKm: 30, price: 1700 },
-    { maxKm: 35, price: 1800 },
-    { maxKm: 40, price: 1900 },
-    { maxKm: 45, price: 2100 },
-    { maxKm: 50, price: 2300 },
-    { maxKm: 55, price: 2500 },
-    { maxKm: 60, price: 2900 },
-    { maxKm: 75, price: 3800 },
-    { maxKm: 120, price: 5100 },
-  ],
-  maxi_cab: [
-    { maxKm: 35, price: 3500 },
-    { maxKm: 40, price: 4000 },
-    { maxKm: 45, price: 4500 },
-    { maxKm: 50, price: 5000 },
-    { maxKm: 60, price: 5500 },
-    { maxKm: 120, price: 7700 },
-  ],
-};
-
-// Outstation One-Way pricing
-const OUTSTATION_ONEWAY_PRICING = {
-  sedan: { baseKm: 130, basePrice: 2450, extraPerKm: 15 },
-  suv: { baseKm: 130, basePrice: 3300, extraPerKm: 22 },
-  maxi_cab: { baseKm: 250, basePrice: 7000, extraPerKm: 24 },
-};
-
-// Outstation Round Trip pricing (per day)
-const OUTSTATION_ROUNDTRIP_PRICING = {
-  sedan: { baseKm: 250, basePrice: 3500, extraPerKm: 14 },
-  suv: { baseKm: 250, basePrice: 5400, extraPerKm: 18 },
-  maxi_cab: { baseKm: 250, basePrice: 7000, extraPerKm: 24 },
-};
-
-// Local Rental Package pricing (all packages)
-const LOCAL_PACKAGE_PRICING: Record<string, Record<string, { hours: number; km: number; price: number }>> = {
-  "4hr-40km": { sedan: { hours: 4, km: 40, price: 1300 }, suv: { hours: 4, km: 40, price: 2000 }, maxi_cab: { hours: 4, km: 40, price: 3500 } },
-  "5hr-50km": { sedan: { hours: 5, km: 50, price: 1550 }, suv: { hours: 5, km: 50, price: 2700 }, maxi_cab: { hours: 5, km: 50, price: 3500 } },
-  "6hr-60km": { sedan: { hours: 6, km: 60, price: 1800 }, suv: { hours: 6, km: 60, price: 2700 }, maxi_cab: { hours: 6, km: 60, price: 4000 } },
-  "7hr-70km": { sedan: { hours: 7, km: 70, price: 2050 }, suv: { hours: 7, km: 70, price: 3400 }, maxi_cab: { hours: 7, km: 70, price: 4500 } },
-  "8hr-80km": { sedan: { hours: 8, km: 80, price: 2300 }, suv: { hours: 8, km: 80, price: 3400 }, maxi_cab: { hours: 8, km: 80, price: 5000 } },
-  "9hr-90km": { sedan: { hours: 9, km: 90, price: 2550 }, suv: { hours: 9, km: 90, price: 3800 }, maxi_cab: { hours: 9, km: 90, price: 5500 } },
-  "10hr-100km": { sedan: { hours: 10, km: 100, price: 2800 }, suv: { hours: 10, km: 100, price: 3800 }, maxi_cab: { hours: 10, km: 100, price: 6000 } },
-  "11hr-110km": { sedan: { hours: 11, km: 110, price: 3050 }, suv: { hours: 11, km: 110, price: 4150 }, maxi_cab: { hours: 11, km: 110, price: 6500 } },
-  "12hr-120km": { sedan: { hours: 12, km: 120, price: 3300 }, suv: { hours: 12, km: 120, price: 4700 }, maxi_cab: { hours: 12, km: 120, price: 7000 } },
-};
 
 // Boot space in liters (petrol/diesel variants, not CNG)
 const BOOT_SPACE: Record<string, { liters: number; label: string }> = {
@@ -113,10 +49,23 @@ const VEHICLE_SEATS: Record<string, number> = {
   maxi_cab: 12,
 };
 
-export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, duration = 0, serviceType, adults, rentalPackage }: QuotationModalProps) => {
+export const QuotationModal = ({
+  open,
+  onClose,
+  onSelectVehicle,
+  distance,
+  duration = 0,
+  serviceType,
+  adults,
+  rentalPackage,
+  days = 1,
+  pickup,
+  dropoff,
+}: QuotationModalProps) => {
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [loading, setLoading] = useState(true);
   const [expandedInclusions, setExpandedInclusions] = useState<string | null>(null);
+  const [showBreakdown, setShowBreakdown] = useState<string | null>(null);
 
   useEffect(() => {
     if (open) {
@@ -126,12 +75,11 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, durat
 
   const fetchVehicles = async () => {
     setLoading(true);
-    // Fetch ALL vehicles regardless of passenger count to always show Sedan, SUV, Maxi Cab
     const { data, error } = await supabase
       .from('vehicles')
       .select('*')
       .order('pax', { ascending: true });
-    
+
     if (error) {
       console.error('Error fetching vehicles:', error);
     } else {
@@ -140,86 +88,27 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, durat
     setLoading(false);
   };
 
-  // Check if passenger count exceeds vehicle capacity
   const exceedsCapacity = (vehiclePax: number) => adults > vehiclePax;
 
-  const calculateAirportTransferPrice = (vehicleType: string, distanceKm: number): number => {
-    const slabs = AIRPORT_TRANSFER_PRICING[vehicleType as keyof typeof AIRPORT_TRANSFER_PRICING];
-    if (!slabs) return 800;
-    
-    for (const slab of slabs) {
-      if (distanceKm <= slab.maxKm) {
-        return slab.price;
-      }
-    }
-    return slabs[slabs.length - 1].price;
-  };
+  const getBreakdown = (vehicleType: string): FareBreakdown =>
+    calculateFare({
+      serviceType,
+      vehicleType,
+      distanceKm: distance,
+      days,
+      packageKey: rentalPackage,
+    });
 
-  const calculateOutstationOnewayPrice = (vehicleType: string, distanceKm: number): number => {
-    const pricing = OUTSTATION_ONEWAY_PRICING[vehicleType as keyof typeof OUTSTATION_ONEWAY_PRICING];
-    if (!pricing) return 2450;
-    
-    if (distanceKm <= pricing.baseKm) {
-      return pricing.basePrice;
-    }
-    const extraKm = distanceKm - pricing.baseKm;
-    return pricing.basePrice + (extraKm * pricing.extraPerKm);
-  };
-
-  const calculateRoundTripPrice = (vehicleType: string, distanceKm: number): number => {
-    const pricing = OUTSTATION_ROUNDTRIP_PRICING[vehicleType as keyof typeof OUTSTATION_ROUNDTRIP_PRICING];
-    if (!pricing) return 3650;
-    
-    if (distanceKm <= pricing.baseKm) {
-      return pricing.basePrice;
-    }
-    const extraKm = distanceKm - pricing.baseKm;
-    return pricing.basePrice + (extraKm * pricing.extraPerKm);
-  };
-
-  const calculateLocalPackagePrice = (vehicleType: string, packageKey: string): number => {
-    const packagePricing = LOCAL_PACKAGE_PRICING[packageKey];
-    if (packagePricing && packagePricing[vehicleType as keyof typeof packagePricing]) {
-      return packagePricing[vehicleType as keyof typeof packagePricing].price;
-    }
-    // Default to 6hr-60km if package not found
-    const defaultPackage = LOCAL_PACKAGE_PRICING["6hr-60km"];
-    return defaultPackage?.[vehicleType as keyof typeof defaultPackage]?.price || 1800;
-  };
-
-  const calculatePrice = (ratePerKm: number, vehicleType: string): number => {
-    // Service type mapping
-    const normalizedType = serviceType.toLowerCase().replace(/-/g, '_');
-    
-    if (normalizedType === "airport_transfer" || normalizedType === "airport-transfer") {
-      return calculateAirportTransferPrice(vehicleType, distance);
-    }
-    
-    if (normalizedType === "outstation_oneway" || normalizedType === "outstation-oneway") {
-      return calculateOutstationOnewayPrice(vehicleType, distance);
-    }
-    
-    if (normalizedType === "outstation_roundtrip" || normalizedType === "outstation-roundtrip" || normalizedType === "fullday") {
-      return calculateRoundTripPrice(vehicleType, distance);
-    }
-    
-    if (normalizedType === "halfday" || normalizedType === "local_cab" || normalizedType === "local-cab") {
-      // Use rental package pricing with the selected package
-      return calculateLocalPackagePrice(vehicleType, rentalPackage || '6hr-60km');
-    }
-    
-    // Default to outstation one-way calculation
-    return calculateOutstationOnewayPrice(vehicleType, distance);
-  };
+  const interstate = isInterstateTrip(pickup, dropoff);
 
   const getVehicleInclusions = (vehicleType: string) => {
     const baseInclusions = [
       "Cab charges",
       "Fuel Charges",
       "Driver Charges",
-      "Air Conditioning"
+      "Air Conditioning",
     ];
-    
+
     if (vehicleType === "sedan") {
       return [...baseInclusions, "15km (Extra KM Rs. 25 for local only)"];
     } else if (vehicleType === "suv") {
@@ -235,9 +124,9 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, durat
       "Airport Parking",
       "Toll Plaza Fee",
       "Interstate Permits if required",
-      "Rooftop Carrier"
+      "Rooftop Carrier",
     ];
-    
+
     if (vehicleType === "sedan") {
       return [...baseExclusions, "Waiting Charges (Rs.150/hour)"];
     } else if (vehicleType === "suv") {
@@ -250,7 +139,7 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, durat
     const images: Record<string, string> = {
       sedan: sedanImage,
       suv: suvImage,
-      maxi_cab: maxiCabImage
+      maxi_cab: maxiCabImage,
     };
     return images[type] || sedanImage;
   };
@@ -264,43 +153,16 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, durat
     }
   };
 
-  // Get all vehicle models for display
-  const getVehicleModels = (vehicleType: string): string[] => {
-    switch (vehicleType) {
-      case "sedan": 
-        return [
-          "Maruti - Swift Dzire/Ciaz/Fronx",
-          "Toyota - Etios/Yaris/Taisor/Glanza",
-          "Hyundai - Aura/Xcent/Verna",
-          "Honda - Amaze/City",
-          "Tata - Zest/Indigo"
-        ];
-      case "suv": 
-        return [
-          "Toyota - Innova/Crysta/Hyrider/Hycross",
-          "Mahindra - Xylo/Marazzo/XUV300"
-        ];
-      case "maxi_cab": 
-        return ["Force - Tempo Traveller/Urbania"];
-      default: 
-        return [];
-    }
-  };
-
   const getServiceLabel = () => {
     const normalizedType = serviceType.toLowerCase().replace(/-/g, '_');
     switch (normalizedType) {
       case "airport_transfer":
-      case "airport-transfer":
         return "Airport Transfer";
       case "outstation_oneway":
-      case "outstation-oneway":
         return "Outstation One Way";
       case "outstation_roundtrip":
-      case "outstation-roundtrip":
-        return "Outstation Round Trip";
+        return `Outstation Round Trip${days > 1 ? ` (${days} days)` : ''}`;
       case "local_cab":
-      case "local-cab":
         return `Local Rental${rentalPackage ? ` (${rentalPackage.replace('-', ' / ')})` : ''}`;
       case "halfday":
         return "Local Half Day";
@@ -330,7 +192,6 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, durat
           <DialogTitle className="text-xl md:text-2xl font-bold text-center">
             Select Your Vehicle
           </DialogTitle>
-          {/* Trip Summary - Distance, Duration, Service */}
           <div className="flex flex-wrap justify-center gap-3 sm:gap-4 text-sm mt-2 p-3 bg-muted/50 rounded-lg">
             <div className="text-center">
               <span className="text-muted-foreground">Distance</span>
@@ -349,6 +210,8 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, durat
           </div>
         </DialogHeader>
 
+        {interstate && <InterstateNoticeBanner className="mt-2" />}
+
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
             {[1, 2, 3].map((i) => (
@@ -363,8 +226,10 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, durat
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mt-4">
             {vehicles.map((vehicle) => {
-              const quotedPrice = calculatePrice(vehicle.rate_per_km, vehicle.vehicle_type);
+              const breakdown = getBreakdown(vehicle.vehicle_type);
+              const quotedPrice = breakdown.total;
               const isExpanded = expandedInclusions === vehicle.id;
+              const isBreakdownOpen = showBreakdown === vehicle.id;
               const inclusions = getVehicleInclusions(vehicle.vehicle_type);
               const exclusions = getVehicleExclusions(vehicle.vehicle_type);
               const isOverCapacity = exceedsCapacity(vehicle.pax);
@@ -378,8 +243,7 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, durat
                       ⚠️ Capacity: {vehicle.pax} (You: {adults})
                     </div>
                   )}
-                  
-                  {/* Compact Vehicle Image */}
+
                   <img
                     src={getVehicleImage(vehicle.vehicle_type)}
                     alt={`${getVehicleDisplayName(vehicle.vehicle_type)} taxi for Chennai outstation trip — City Cabs Chennai`}
@@ -389,11 +253,9 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, durat
                     width={200}
                     height={96}
                   />
-                  
-                  {/* Vehicle Name */}
+
                   <h3 className="text-base sm:text-lg font-bold mb-1">{getVehicleDisplayName(vehicle.vehicle_type)}</h3>
-                  
-                  {/* Seating + Boot Space */}
+
                   <div className="flex items-center gap-3 text-xs sm:text-sm text-muted-foreground mb-2">
                     <span className="flex items-center gap-1">
                       <Users className="h-3.5 w-3.5" />
@@ -407,12 +269,34 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, durat
                     )}
                   </div>
 
-                  {/* Price Only - No Base Rate */}
-                  <div className="mb-3">
+                  <div className="mb-1">
                     <span className="text-2xl sm:text-3xl font-bold text-primary">
-                      ₹{Math.round(quotedPrice).toLocaleString()}
+                      ₹{Math.round(quotedPrice).toLocaleString('en-IN')}
                     </span>
                   </div>
+
+                  <Collapsible open={isBreakdownOpen} onOpenChange={(o) => setShowBreakdown(o ? vehicle.id : null)}>
+                    <CollapsibleTrigger asChild>
+                      <button className="text-[11px] text-muted-foreground underline underline-offset-2 mb-2 text-left">
+                        {isBreakdownOpen ? 'Hide' : 'Show'} fare breakdown
+                      </button>
+                    </CollapsibleTrigger>
+                    <CollapsibleContent>
+                      <div className="text-[11px] bg-muted/40 rounded p-2 mb-2 space-y-0.5">
+                        <div className="font-mono">{breakdown.formula}</div>
+                        {breakdown.perKm > 0 && (
+                          <div className="flex justify-between"><span>Base ({breakdown.billableKm} km × ₹{breakdown.perKm})</span><span>₹{breakdown.baseFare.toLocaleString('en-IN')}</span></div>
+                        )}
+                        {breakdown.driverBata > 0 && (
+                          <div className="flex justify-between"><span>Driver bata{breakdown.days > 1 ? ` × ${breakdown.days}` : ''}</span><span>₹{breakdown.driverBata.toLocaleString('en-IN')}</span></div>
+                        )}
+                        {breakdown.tollEstimate > 0 && (
+                          <div className="flex justify-between"><span>Toll estimate</span><span>₹{breakdown.tollEstimate.toLocaleString('en-IN')}</span></div>
+                        )}
+                        <div className="flex justify-between font-semibold pt-1 border-t border-border/40"><span>Total</span><span>₹{breakdown.total.toLocaleString('en-IN')}</span></div>
+                      </div>
+                    </CollapsibleContent>
+                  </Collapsible>
 
                   <Collapsible open={isExpanded} onOpenChange={(open) => setExpandedInclusions(open ? vehicle.id : null)}>
                     <CollapsibleTrigger asChild>
@@ -423,7 +307,7 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, durat
                         </span>
                       </Button>
                     </CollapsibleTrigger>
-                    
+
                     <CollapsibleContent className="space-y-3 mt-2">
                       <div>
                         <h4 className="font-semibold text-xs mb-1.5 text-green-600">✓ Included</h4>
@@ -436,7 +320,7 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, durat
                           ))}
                         </ul>
                       </div>
-                      
+
                       <div>
                         <h4 className="font-semibold text-xs mb-1.5 text-red-600">✗ Excluded</h4>
                         <ul className="space-y-0.5">
@@ -453,7 +337,7 @@ export const QuotationModal = ({ open, onClose, onSelectVehicle, distance, durat
 
                   <Button
                     className="w-full mt-auto text-sm h-9"
-                    onClick={() => onSelectVehicle(vehicle, quotedPrice)}
+                    onClick={() => onSelectVehicle(vehicle, quotedPrice, breakdown)}
                   >
                     Select
                   </Button>

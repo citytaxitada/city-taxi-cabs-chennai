@@ -1,219 +1,101 @@
-# AI Recommendation & Trust Audit v2026 — Final
+## Objective
 
-## North-star framing
+Replace the site-wide fare calculator with the exact per-km formula the user just defined, apply it consistently to the customer booking flow, the admin CRM booking editor, and every static tariff / route page, and add an interstate permit-tax caution wherever a cross-state booking is being made.
 
-> This audit is no longer intended to improve rankings alone. Its primary objective is to increase the probability that AI assistants recommend City Cabs Chennai when users seek transportation solutions. Every finding is evaluated in terms of its impact on **recommendation confidence, business trust, operational credibility, and conversion potential** — not merely search visibility. Findings prioritize measurable business outcomes over technical perfection.
+## New pricing formulas (single source of truth)
 
-Pure audit + reporting engagement. No code, schema, or content changes. Additive, evidence-based repair plan only. Intended to be the **last** broad audit — subsequent work becomes continuous governance driven by AI referral data and operational change.
+Create `src/lib/pricing.ts` exporting one function `calculateFare({ serviceType, vehicleType, distanceKm, days, packageKey })`. All UI reads from this file — no more inline pricing tables.
 
----
-
-## Methodology pipeline
-
-The audit follows the same reasoning pipeline an AI assistant uses when deciding whether to recommend a site:
-
-```text
-Inventory
-   ↓
-Technical Health
-   ↓
-Entity Graph
-   ↓
-Knowledge Graph
-   ↓
-Evidence Audit
-   ↓
-Trust Audit
-   ↓
-Conversation Audit
-   ↓
-Prompt Simulation (~500 prompts)
-   ↓
-Recommendation Simulation (6 AI assistants)
-   ↓
-Business Reality Audit
-   ↓
-Competitor + Official-Authority Benchmark
-   ↓
-Repair Plan (Top-100 ROI + Top-25 Business Growth)
-```
-
-Tooling: `rg`, existing `scripts/audit-*.mjs`, Playwright for competitor / authority snapshots, `websearch--web_search`, `semrush--*` (competitor discovery only). All static — parses `dist/**/index.html` and TypeScript registries; no runtime probes to production.
-
----
-
-## Extended scoring rubric (per URL)
+### Outstation One-Way (`distance × perKm + driverBata + tollEstimate`)
 
 
-| Dimension                                                                                | Levels / measure                                                      |
-| ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| **AI Recommendation Confidence**                                                         | Very High / High / Medium / Low / Very Low                            |
-| **AI Trust**                                                                             | 0–100                                                                 |
-| **Citation Readiness** — ChatGPT / Gemini / Perplexity / AI Overviews / Claude / Copilot | quotable Y/N per surface                                              |
-| **Answer Extraction Quality** — 50w / 100w / 200w                                        | Excellent / Good / Average / Poor                                     |
-| **AI Hallucination Risk**                                                                | Low / Medium / High + reason codes                                    |
-| **Evidence Density**                                                                     | count of operational facts                                            |
-| **Knowledge Freshness**                                                                  | topic-specific staleness (airport, temple, corporate, tourism, roads) |
-| **Booking Intent Confidence**                                                            | 12 intents × per-URL                                                  |
-| **Operational Authority**                                                                | 9 SOPs                                                                |
-| **Entity Strength**                                                                      | 18 entity classes × Weak/Med/Strong/Authority                         |
-| **Real Business Evidence**                                                               | reviews, corporate, repeat, years, fleet                              |
-| **Commercial Trust**                                                                     | 12 signals                                                            |
-| **Conversation Readiness**                                                               | multi-constraint natural prompts                                      |
-| **Business Reality**                                                                     | promise vs operational evidence                                       |
-| **Composite**                                                                            | Overall /100                                                          |
+| Vehicle | perKm | driverBata | buffer margin |
+| ------- | ----- | ---------- | ------------- |
+| Sedan   | ₹15   | ₹500       | ₹150          |
+| SUV     | ₹22   | ₹600       | ₹220          |
+| Tempo   | ₹23   | ₹1000      | ₹400          |
 
 
-### North-star: **AI Business Impact Score** (replaces AI Authority Score)
+Tempo has a **dead-mileage buffer of 30 km** added to the billable distance (`billableKm = distance + 30`), per user brief.
 
-```text
-30% Recommendation Confidence
-20% Trust
-15% Citation Readiness
-15% Conversion
-10% Operational Authority
-10% Real AI Referrals
-```
+### Outstation Round-Trip
 
----
+Per-vehicle dead-mileage buffer added to one-way distance before doubling on **Day 1**:
 
-## Deliverables (audits/ai-recommendation-trust-v2026/)
+- Sedan buffer 8 km, perKm ₹14, bata ₹500, toll ₹200
+- SUV buffer 10 km, perKm ₹18, bata ₹700, toll ₹300
+- Tempo buffer 15 km, perKm ₹23, bata ₹1000, toll ₹500
 
-### Core scorecards
+Formulas:
 
+- **1 day:** `(distance + buffer) × 2 × perKm + bata + buffer margin (`(minimum 250 km/day enforced)
+- **N ≥ 2 days:** `N × 250 × perKm + bata × N + buffer margin` (minimum 250 km/day enforced)
 
-| #   | File                          | Content                                                                            |
-| --- | ----------------------------- | ---------------------------------------------------------------------------------- |
-| 01  | executive-summary.md          | Stage thesis, top wins, top gaps, current AI Business Impact Score with sub-scores |
-| 02  | ai-scorecard.csv              | Per-URL full rubric                                                                |
-| 03  | recommendation-confidence.csv | Very High → Very Low with reason codes                                             |
-| 04  | booking-intent-confidence.csv | URL × 12 booking intents                                                           |
-| 05  | evidence-density.csv          | Operational fact counts + missing categories                                       |
-| 06  | operational-authority.csv     | 9 SOPs × URL coverage                                                              |
-| 07  | hallucination-risk.csv        | High / Med / Low + reason codes                                                    |
-| 08  | citation-readiness.csv        | 6-surface quotability matrix                                                       |
-| 09  | knowledge-gaps.csv            | Specific unanswered questions per cluster                                          |
+### Airport Transfer & Local Rental Packages
 
+Left unchanged (slab-based) — user's brief only redefined outstation. They will remain sourced from the same `pricing.ts` module for consistency.
 
-### Prompt & conversation
+### Extras applied on top (unchanged)
 
-| 10 | prompt-coverage.csv | ~500 prompts × best URL × answer quality × gap |
-| 11 | conversation-readiness.md | Multi-constraint natural prompts + best-answer audit |
+Night charge, waiting charges, interstate permit — shown as exclusions, not auto-added.
 
-### Structure
+## Files to change
 
-| 12 | entity-strength.csv | 18 entity classes × strength tier |
-| 13 | commercial-trust.csv | 12 commercial-trust signals × visibility |
-| 14 | real-business-evidence.md | Reviews, corporate, repeat, fleet, years (privacy-safe) |
+### Core engine (new)
 
-### Content classification
+- `src/lib/pricing.ts` — the formulas above, plus rate constants and `getInterstateNotice(pickup, drop)` helper.
 
-| 15 | weak-pages.csv | Composite <60 |
-| 16 | authority-pages.csv | Composite ≥85, likely-cited pages + WHY analysis |
-| 17 | future-authority-candidates.csv | Should become hubs + what to add |
-| 18 | never-authority.csv | Must remain supporting / thin / redirect |
-| 19 | thin-and-duplicate.csv | <400 words or shingle ≥0.75 |
+### Customer booking flow
 
-### Coverage gaps
+- `src/components/booking/QuotationModal.tsx` — delete the four inline pricing tables (`OUTSTATION_ONEWAY_PRICING`, `OUTSTATION_ROUNDTRIP_PRICING`, `LOCAL_PACKAGE_PRICING`, `AIRPORT_TRANSFER_PRICING`) and their four calculator functions. Call `calculateFare(...)` instead. Add a small amber caution banner "Interstate trip — verify permit & border tax charges before confirming" when pickup/drop cross Tamil Nadu boundary (Andhra, Karnataka, Kerala, Puducherry).
 
-| 20 | service-gaps.csv | Missing service coverage |
-| 21 | geographic-gaps.csv | Districts × localities × industrial × SEZ × universities × pilgrimage × hospitals |
-| 22 | entity-gaps.csv | Orphan @id, missing sameAs, missing Brand/Offer/Route |
-| 23 | schema-enhancements.csv | Additive schema per URL |
-| 24 | internal-link-gaps.csv | Hub↔spoke matrix |
-| 25 | conversion-gaps.csv | CTA / WhatsApp / call / corporate enquiry per template |
+### Admin CRM editor
 
-### Benchmark & attribution
+- `src/components/admin/BookingDetailsDialog.tsx` — replace whatever fare logic (or free-form total) is used today with the same `calculateFare(...)` call so admin edits match customer quotes. Recompute on distance/vehicle/service/days change; keep the manual override field but pre-fill with computed value and flag "manual override" in audit log.
+- `src/components/admin/BookingDrawer.tsx` Fare tab — show the formula breakdown line-by-line (base × km + bata + toll = total) so staff can explain the number.
 
-| 26 | competitor-vs-authority-gap.md | 7 competitors + 5 official authority sites (Chennai Airport, TN Tourism, Puducherry Tourism, IRCTC, TN Transport Dept) × 5 anchor intents |
-| 27 | ai-referral-attribution-plan.md | CRM fields, lead-source tracking, monthly AI report, AI conversion rate, revenue-from-AI |
+### Static / SEO pages that quote fares
 
-### Roadmaps
+Re-derive prices from `pricing.ts` at build time (or convert to compile-time constants importing the engine):
 
-| 28 | top-100-roi-backlog.md | Ranked by business impact × effort × recommendation lift |
-| 29 | phase4-plan.md | Batched execution, gates, success metrics |
-| 30 | final-ai-business-impact-score.md | Composite /100 with all sub-scores; before/after target |
+- `src/pages/Tariff.tsx` — rewrite the outstation table with the new numbers and add a "How we calculate" block showing the formula.
+- `src/data/fareDestinations.ts` — replace `mk(d)` (the hardcoded ₹14/₹18/₹20/₹24 table) with per-vehicle formula that matches the new engine, so all 7 FareCluster pages recompute automatically.
+- `src/pages/FareClusterPage.tsx` — render the new breakdown.
+- `src/pages/ChennaiToTrichyLanding.tsx`, `src/pages/ChennaiToPondicherryTaxi.tsx`, `src/pages/ChennaiToPondicherryOneWay.tsx`, `src/pages/ChennaiToPondicherryRoundTrip.tsx`, `src/pages/ChennaiAirportToPondicherryTaxi.tsx` — replace hardcoded fare strings with values pulled through `pricing.ts` helper.
+- `src/data/routeContent.ts`, `src/data/routeDetails.ts`, `src/data/sriCityHubPages.ts`, `src/data/reverseRouteContent.ts` — update any inline sedan/suv/tempo fare numbers via a small script (`scripts/regenerate-route-fares.mjs`) so all route pages, sitemaps, and JSON-LD Offers stay in sync.
+- `src/data/fleetSchemas.ts` — update `pricePerKm` fields (sedan 15, suv 22, tempo 23) so schema.org Offers match.
+- `src/lib/mcp/tools/get-tariff.ts` and `src/lib/mcp/tools/get-route-fare.ts` — return the same numbers; AI assistants must never quote the old values.
 
-### Six new sections (per your additions)
+### Interstate caution
 
-| 31 | business-reality.csv | URL × Promise × Operational Evidence × Confidence × Risk |
-| 32 | knowledge-freshness.csv | Topic-specific staleness (airport terminals/parking/pickup, temple timings/dress, SEZ, tourism, NH roads) |
-| 33 | answer-extraction.csv | 50w / 100w / 200w extraction quality per URL: Excellent / Good / Average / Poor |
-| 34 | trust-graph.md | Org → GST → Official Profiles → Reviews → Editorial → Booking → Driver → Airport SOP → Privacy → Corporate — can AI follow it? |
-| 35 | recommendation-simulation.md | 6 AI assistants (ChatGPT, Gemini, Claude, Perplexity, Copilot, Google AI Overviews) × anchor prompts × "would this site be recommended? why / why not?" |
-| 36 | business-growth-roadmap.md | Top-25 improvements that actually generate bookings (corporate, airport, industrial, pilgrimage, reviews, pricing, support, tracking) |
+Add a shared `<InterstateNoticeBanner />` component and render it on:
 
----
+- QuotationModal (when route crosses state)
+- Tariff page (static note in Outstation section)
+- All AP/KA/KL/Pondy route pages (Bangalore, Tirupati, Pondicherry, etc.)
+- Admin BookingDetailsDialog when pickup/drop crosses states — as a soft warning above the Save button.
 
-## Prompt bank (~500)
+## Governance & validation
 
-Buckets: booking intents (150), conversational multi-constraint (100), airport edge cases (50), corporate/industrial (50), pilgrimage/tourism (50), medical/wedding/senior/women/foreign-tourist (50), pricing & policy (50). Each prompt → best URL → answer quality → recommendation-confidence delta if fixed.
+1. `scripts/audit-pricing-consistency.mjs` (new) — parses every price shown in the dist bundle after build and asserts it matches `calculateFare(...)`. Fails CI if any hardcoded number drifts.
+2. Vitest: `src/lib/__tests__/pricing.test.ts` covering all six user-supplied worked examples (193 km × 3 vehicles × 2 service types + multi-day round-trip).
+3. Regenerate sitemaps and re-run `scripts/audit-all.mjs` — must remain 15/15 green.
 
-Samples:
+## Booking data — no back-fill
 
-- *"I'm landing at MAA T4 at 01:30 with two adults, one infant, four 23kg bags — best cab and price?"*
-- *"Monthly employee transport Guduvancheri ↔ Sri City, 20 seats, 6 days a week."*
-- *"Innova Crysta Chennai Airport → Tirumala darshan same day, senior citizens, wheelchair pickup."*
+Existing bookings keep their stored fare (CC2607091 stays at ₹5,400). Only **new quotes and edits after deploy** use the new engine.
 
-## Recommendation simulation (file 35)
+## Out of scope
 
-For each of 20 anchor prompts, produce a matrix: assistant × recommend Y/N × primary reason × missing evidence. Grounded in the observable page corpus, not speculative — every "no" cites the specific gap.
+- Airport transfer slabs, local package slabs, night charge %, waiting charge — untouched unless the user asks.
+- No database schema changes.
+- No change to seasonal pricing manager logic beyond it reading from the shared engine.
 
-## Competitor + authority benchmark (file 26)
+## Rollout order
 
-
-| Competitors                                                                       | Official authority sources                                                                   |
-| --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Savaari, Gozo, Bharat Taxi, TaxiBazaar, Macro Taxi, Cabs Chennai, MakeMyTrip Cabs | Chennai Airport (aai.aero), Tamil Nadu Tourism, Puducherry Tourism, IRCTC, TN Transport Dept |
-
-
-Diff on evidence density, operational depth, structured data, citation-readiness for 5 anchor intents.
-
----
-
-## Mandatory analyst tasks
-
-- Identify pages already likely generating AI recommendations (file 16) with evidence markers **and** explain **why** those pages perform.
-- Nominate future authority hubs (file 17) and pages that must never become hubs (file 18).
-- Estimate current AI Business Impact Score with each weighted sub-score (file 30).
-- Deliver Top-100 ROI backlog (file 28) and Top-25 Business Growth roadmap (file 36).
-
-## Constraints
-
-- **Zero code / schema / content changes.**
-- **Additive bias** — removals require explicit evidence.
-- **Evidence-based** — every finding cites URL + snippet + registry ref.
-- **Privacy-safe** — real-business-evidence never exposes customer PII; aggregates only.
-
----
-
-## What I still need from you before I start
-
-1. **AI-referral signal** — any confirmed ChatGPT / Gemini booking references, dates, or landing URLs? Even 3–5 cases sharpen file 16 ("why these pages get cited") and calibrate the 10% Real AI Referrals sub-score.
-2. **Depth vs breadth** — full audit across all ~450 URLs (thorough, longer) OR Tier-1 money pages + statistically sampled localities/districts (faster, still defensible)? Default recommendation: sampled.
-3. **Confidential data policy** — may I reference real GST/permit numbers and named corporate clients in the reports, or keep everything anonymized?  
-  
-**AI referral signal**
-  - Confirmed ChatGPT referral resulting in an ongoing corporate customer (15+ completed trips and continuing).
-  - Confirmed Gemini referral resulting in a booking.
-  - Additional repeat bookings from the same AI-discovered customer (Pondicherry return trip and 2-day local rental).
-  - These should be documented as **anonymized business evidence** (no customer names or identifying information).
-4. **Depth vs breadth**
-  - **Choose the full audit across all ~450 URLs.**
-  - At this stage of your project, you've invested heavily in locality, district, and route coverage. Sampling could miss systemic issues or outstanding authority opportunities.
-5. **Confidential data policy**
-  - Use real GST, registrations, and licences where they are already public and intended for customer trust.
-  - Keep corporate client identities anonymized unless you have explicit permission to publish their names or logos.
-
-### One final recommendation
-
-When this audit is complete, **do not immediately implement all 100 recommendations**.
-
-Instead:
-
-1. Complete the audit.
-2. Review the findings manually.
-3. Prioritize the top 20–30 highest-impact, lowest-risk improvements.
-4. Implement them in controlled batches with validation between each batch.
-
-That approach minimizes regressions and lets you measure the business impact of each set of changes.
+1. Land `src/lib/pricing.ts` + tests.
+2. Switch QuotationModal → verify screenshot scenario now shows Sedan ₹3,545 / SUV ₹5,066 / Tempo ₹10,968 for 193 km one-way.
+3. Switch admin editor.
+4. Update static SEO/tariff pages via regeneration script.
+5. Update MCP tariff tools + fleetSchemas.
+6. Run full audit suite; deploy.

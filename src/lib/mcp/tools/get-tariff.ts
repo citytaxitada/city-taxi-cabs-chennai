@@ -1,39 +1,40 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
+import {
+  ONEWAY_RATES,
+  ROUNDTRIP_RATES,
+  AIRPORT_SLABS,
+  LOCAL_PACKAGES,
+} from "../../pricing";
 
 const TARIFF = {
   oneWay: {
-    sedan: { perKm: 15, minKm: 130, minFare: 2450, driverBata: 500 },
-    suv: { perKm: 22, minKm: 130, minFare: 3300, driverBata: 700 },
-    maxiCab: { perKm: 24, minKm: 250, minFare: 6000, driverBata: 1000 },
+    formula: "distance × per-km + driver bata + toll estimate (Tempo adds 30 km dead-mileage)",
+    sedan: { perKm: ONEWAY_RATES.sedan.perKm, driverBata: ONEWAY_RATES.sedan.driverBata, tollEstimate: ONEWAY_RATES.sedan.toll },
+    suv: { perKm: ONEWAY_RATES.suv.perKm, driverBata: ONEWAY_RATES.suv.driverBata, tollEstimate: ONEWAY_RATES.suv.toll },
+    tempo: { perKm: ONEWAY_RATES.tempo.perKm, driverBata: ONEWAY_RATES.tempo.driverBata, tollEstimate: ONEWAY_RATES.tempo.toll, deadMileageKm: 30 },
   },
   roundTrip: {
-    sedan: { perKm: 14, minKmPerDay: 250, driverBata: 500 },
-    suv: { perKm: 18, minKmPerDay: 250, driverBata: 700 },
-    maxiCab: { perKm: 24, minKmPerDay: 250, driverBata: 1000 },
+    formula:
+      "Single day: (distance + buffer) × 2 × per-km + bata + toll. Multi-day: days × 250 km × per-km + bata × days + toll (250 km/day minimum).",
+    sedan: { perKm: ROUNDTRIP_RATES.sedan.perKm, driverBata: ROUNDTRIP_RATES.sedan.driverBata, tollEstimate: ROUNDTRIP_RATES.sedan.toll, oneDayBufferKm: ROUNDTRIP_RATES.sedan.buffer, minKmPerDay: 250 },
+    suv: { perKm: ROUNDTRIP_RATES.suv.perKm, driverBata: ROUNDTRIP_RATES.suv.driverBata, tollEstimate: ROUNDTRIP_RATES.suv.toll, oneDayBufferKm: ROUNDTRIP_RATES.suv.buffer, minKmPerDay: 250 },
+    tempo: { perKm: ROUNDTRIP_RATES.tempo.perKm, driverBata: ROUNDTRIP_RATES.tempo.driverBata, tollEstimate: ROUNDTRIP_RATES.tempo.toll, oneDayBufferKm: ROUNDTRIP_RATES.tempo.buffer, minKmPerDay: 250 },
   },
-  local: {
-    halfDay: { hours: 6, km: 60, sedan: 1800, suv: 1800 },
-    fullDay: { hours: 12, km: 120, sedan: 3300, suv: 3300 },
-    extraHour: 150,
-  },
-  airport: {
-    sedanMin: 800,
-    suvMin: 1500,
-    outstationSedanPerKm: 15,
-    outstationSuvPerKm: 22,
-  },
+  local: LOCAL_PACKAGES,
+  airport: AIRPORT_SLABS,
   surcharges: {
     night: "10% between 10 PM – 6 AM",
-    interstatePermit: "₹500–₹1,500 (if applicable)",
-    tolls: "Actual as per highway tolls",
+    interstatePermit: "Verify state permit & border tax before booking (billed at actuals, not in quoted fare)",
+    tolls: "Actual highway toll receipts collected from customer",
   },
 } as const;
 
 export default defineTool({
   name: "get_tariff",
   title: "Get tariff rates",
-  description: "Return CabsChennai.in tariff rates for one-way, round-trip, local packages, and airport transfers.",
+  description:
+    "Return CabsChennai.in tariff rates for one-way, round-trip, local packages, and airport transfers. All numbers match the on-site fare engine.",
   inputSchema: {
     tripType: z
       .enum(["one_way", "round_trip", "local", "airport", "all"])
