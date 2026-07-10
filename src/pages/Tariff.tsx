@@ -7,8 +7,11 @@ import PageStickyNav from "@/components/PageStickyNav";
 import SocialShare from "@/components/SocialShare";
 import SEOHead from "@/components/SEOHead";
 import { buildFleetItemList } from "@/data/fleetSchemas";
+import InterstateNoticeBanner from "@/components/InterstateNoticeBanner";
+import { ONEWAY_RATES, ROUNDTRIP_RATES, LOCAL_PACKAGES, AIRPORT_SLABS, calculateFare, type FareVehicle } from "@/lib/pricing";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import {
@@ -24,118 +27,159 @@ import {
   CheckCircle,
 } from "lucide-react";
 
-// Pricing data for tables
-const airportTransferSlabs = [
-  { distance: "0-10 km", sedan: "₹700", suv: "₹1,500", maxiCab: "₹3,500" },
-  { distance: "0-15 km", sedan: "₹800", suv: "₹1,500", maxiCab: "₹3,500" },
-  { distance: "0-20 km", sedan: "₹1,000", suv: "₹1,700", maxiCab: "₹3,500" },
-  { distance: "0-25 km", sedan: "₹1,200", suv: "₹1,700", maxiCab: "₹3,500" },
-  { distance: "0-30 km", sedan: "₹1,300", suv: "₹1,700", maxiCab: "₹3,500" },
-  { distance: "0-35 km", sedan: "₹1,500", suv: "₹1,800", maxiCab: "₹3,500" },
-  { distance: "0-40 km", sedan: "₹1,500", suv: "₹1,900", maxiCab: "₹4,000" },
-  { distance: "0-45 km", sedan: "₹1,600", suv: "₹2,100", maxiCab: "₹4,500" },
-  { distance: "0-50 km", sedan: "₹1,700", suv: "₹2,300", maxiCab: "₹5,000" },
-  { distance: "0-55 km", sedan: "₹1,800", suv: "₹2,500", maxiCab: "₹5,200" },
-  { distance: "0-60 km", sedan: "₹1,900", suv: "₹2,900", maxiCab: "₹5,500" },
-  { distance: "0-75-120 km", sedan: "₹2,300", suv: "₹5,100", maxiCab: "₹7,700" },
-];
+// ─── SINGLE SOURCE OF TRUTH — every ₹ derived from `src/lib/pricing.ts` ───
+// Editing SUV from 22 → 23 requires ONE change in pricing.ts; every number
+// on this page re-derives automatically.
 
-const outstationOnewayPricing = [
+const inr = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
+
+// Airport slabs — reformatted from the engine's AIRPORT_SLABS map.
+const airportTransferSlabs = (() => {
+  const distances = Array.from(
+    new Set([...AIRPORT_SLABS.sedan, ...AIRPORT_SLABS.suv, ...AIRPORT_SLABS.crysta, ...AIRPORT_SLABS.tempo].map((s) => s.maxKm))
+  ).sort((a, b) => a - b);
+  const priceFor = (v: FareVehicle, km: number) => {
+    const slab = AIRPORT_SLABS[v].find((s) => km <= s.maxKm) ?? AIRPORT_SLABS[v].slice(-1)[0];
+    return inr(slab.price);
+  };
+  return distances.map((km) => ({
+    distance: `0-${km} km`,
+    sedan: priceFor("sedan", km),
+    suv: priceFor("suv", km),
+    crysta: priceFor("crysta", km),
+    tempo: priceFor("tempo", km),
+  }));
+})();
+
+const owMinFare = (v: FareVehicle) => {
+  const r = ONEWAY_RATES[v];
+  return Math.max(r.minBillableKm, r.garageBufferKm) * r.perKm + r.driverBata + r.margin;
+};
+
+const outstationOnewayPricing: {
+  vehicle: string; baseKm: string; basePrice: string; extraKm: string; driverBata: string; margin: string; pax: string; formula: string;
+}[] = [
   {
-    vehicle: "Sedan (Swift Dzire, Aura, Verna)",
-    baseKm: "130 km",
-    basePrice: "₹2,450",
-    extraKm: "₹15/km",
-    driverBata: "₹500/day",
+    vehicle: "Sedan (Swift Dzire, Aura, Etios)",
+    baseKm: `${ONEWAY_RATES.sedan.minBillableKm} km`,
+    basePrice: inr(owMinFare("sedan")),
+    extraKm: `${inr(ONEWAY_RATES.sedan.perKm)}/km`,
+    driverBata: `${inr(ONEWAY_RATES.sedan.driverBata)}/day`,
+    margin: inr(ONEWAY_RATES.sedan.margin),
     pax: "4",
-    formula: "130×15 + 500",
+    formula: `${ONEWAY_RATES.sedan.minBillableKm} × ${ONEWAY_RATES.sedan.perKm} + ${ONEWAY_RATES.sedan.driverBata} + ${ONEWAY_RATES.sedan.margin}`,
   },
   {
-    vehicle: "SUV (Innova, Crysta, Hycross)",
-    baseKm: "130 km",
-    basePrice: "₹3,300",
-    extraKm: "₹22/km",
-    driverBata: "₹700/day",
+    vehicle: "SUV (Innova, Ertiga, Rumion)",
+    baseKm: `${ONEWAY_RATES.suv.minBillableKm} km`,
+    basePrice: inr(owMinFare("suv")),
+    extraKm: `${inr(ONEWAY_RATES.suv.perKm)}/km`,
+    driverBata: `${inr(ONEWAY_RATES.suv.driverBata)}/day`,
+    margin: inr(ONEWAY_RATES.suv.margin),
     pax: "6/7",
-    formula: "130×22 + 700",
+    formula: `${ONEWAY_RATES.suv.minBillableKm} × ${ONEWAY_RATES.suv.perKm} + ${ONEWAY_RATES.suv.driverBata} + ${ONEWAY_RATES.suv.margin}`,
   },
   {
-    vehicle: "Maxi Cab (Tempo Traveller, Urbania)",
-    baseKm: "250 km",
-    basePrice: "₹6,000",
-    extraKm: "₹24/km",
-    driverBata: "₹1,000/day",
+    vehicle: "Premium SUV (Toyota Innova Crysta)",
+    baseKm: `${ONEWAY_RATES.crysta.minBillableKm} km`,
+    basePrice: inr(owMinFare("crysta")),
+    extraKm: `${inr(ONEWAY_RATES.crysta.perKm)}/km`,
+    driverBata: `${inr(ONEWAY_RATES.crysta.driverBata)}/day`,
+    margin: `${inr(ONEWAY_RATES.crysta.margin)} (Premium)`,
+    pax: "6/7",
+    formula: `${ONEWAY_RATES.crysta.minBillableKm} × ${ONEWAY_RATES.crysta.perKm} + ${ONEWAY_RATES.crysta.driverBata} + ${ONEWAY_RATES.crysta.margin}`,
+  },
+  {
+    vehicle: "Tempo Traveller (12 Seater)",
+    baseKm: "Round-Trip Only",
+    basePrice: "Auto Round-Trip",
+    extraKm: `${inr(ONEWAY_RATES.tempo.perKm)}/km`,
+    driverBata: `${inr(ONEWAY_RATES.tempo.driverBata)}/day`,
+    margin: inr(ONEWAY_RATES.tempo.margin),
     pax: "12",
-    formula: "250×24 + 1000",
+    formula: `(dist × 2 + ${ONEWAY_RATES.tempo.garageBufferKm}) × ${ONEWAY_RATES.tempo.perKm} + ${ONEWAY_RATES.tempo.driverBata} + ${ONEWAY_RATES.tempo.margin}`,
   },
 ];
 
 const outstationRoundtripPricing = [
   {
-    vehicle: "Sedan (Swift Dzire, Aura, Verna)",
-    baseKmDay: "250 km/day",
-    basePrice: "₹3,500",
-    extraKm: "₹15/km",
-    driverBata: "₹500/day",
+    vehicle: "Sedan (Swift Dzire, Aura, Etios)",
+    baseKmDay: `${ROUNDTRIP_RATES.sedan.minKmPerDay} km/day`,
+    perKm: `${inr(ROUNDTRIP_RATES.sedan.perKm)}/km`,
+    driverBata: `${inr(ROUNDTRIP_RATES.sedan.driverBata)}/day`,
+    margin: inr(ROUNDTRIP_RATES.sedan.margin),
+    garage: `${ROUNDTRIP_RATES.sedan.garageBufferKm} km`,
     pax: "4",
-    formula: "250×14 + 500",
   },
   {
-    vehicle: "SUV (Innova, Crysta, Hycross)",
-    baseKmDay: "250 km/day",
-    basePrice: "₹4,500",
-    extraKm: "₹18/km",
-    driverBata: "₹700/day",
+    vehicle: "SUV (Innova, Ertiga, Rumion)",
+    baseKmDay: `${ROUNDTRIP_RATES.suv.minKmPerDay} km/day`,
+    perKm: `${inr(ROUNDTRIP_RATES.suv.perKm)}/km`,
+    driverBata: `${inr(ROUNDTRIP_RATES.suv.driverBata)}/day`,
+    margin: inr(ROUNDTRIP_RATES.suv.margin),
+    garage: `${ROUNDTRIP_RATES.suv.garageBufferKm} km`,
     pax: "6/7",
-    formula: "250×18 + 700",
   },
   {
-    vehicle: "Maxi Cab (Tempo Traveller, Urbania)",
-    baseKmDay: "250 km/day",
-    basePrice: "₹6,000",
-    extraKm: "₹24/km",
-    driverBata: "₹1,000/day",
+    vehicle: "Premium SUV (Innova Crysta)",
+    baseKmDay: `${ROUNDTRIP_RATES.crysta.minKmPerDay} km/day`,
+    perKm: `${inr(ROUNDTRIP_RATES.crysta.perKm)}/km`,
+    driverBata: `${inr(ROUNDTRIP_RATES.crysta.driverBata)}/day`,
+    margin: `${inr(ROUNDTRIP_RATES.crysta.margin)} (Premium)`,
+    garage: `${ROUNDTRIP_RATES.crysta.garageBufferKm} km`,
+    pax: "6/7",
+  },
+  {
+    vehicle: "Tempo Traveller (12 Seater)",
+    baseKmDay: `${ROUNDTRIP_RATES.tempo.minKmPerDay} km/day`,
+    perKm: `${inr(ROUNDTRIP_RATES.tempo.perKm)}/km`,
+    driverBata: `${inr(ROUNDTRIP_RATES.tempo.driverBata)}/day`,
+    margin: inr(ROUNDTRIP_RATES.tempo.margin),
+    garage: `${ROUNDTRIP_RATES.tempo.garageBufferKm} km`,
     pax: "12",
-    formula: "250×24 + 1000",
   },
 ];
 
-const localPackagePricing = [
-  { package: "4 Hours 40KM", sedan: "₹1,300", suv: "₹2,000", maxiCab: "₹3,500" },
-  { package: "5 Hours 50KM", sedan: "₹1,550", suv: "₹2,700", maxiCab: "₹3,500" },
-  { package: "6 Hours 60KM", sedan: "₹1,800", suv: "₹2,700", maxiCab: "₹4,000" },
-  { package: "7 Hours 70KM", sedan: "₹2,050", suv: "₹3,400", maxiCab: "₹4,500" },
-  { package: "8 Hours 80KM", sedan: "₹2,300", suv: "₹3,400", maxiCab: "₹5,000" },
-  { package: "9 Hours 90KM", sedan: "₹2,550", suv: "₹3,800", maxiCab: "₹5,500" },
-  { package: "10 Hours 100KM", sedan: "₹2,800", suv: "₹3,800", maxiCab: "₹6,000" },
-  { package: "11 Hours 110KM", sedan: "₹3,050", suv: "₹4,150", maxiCab: "₹6,500" },
-  { package: "12 Hours 120KM", sedan: "₹3,300", suv: "₹4,700", maxiCab: "₹6,000" },
+const localPackagePricing = Object.entries(LOCAL_PACKAGES).map(([key, p]) => {
+  const [hrs, km] = key.split("-");
+  return {
+    package: `${hrs.replace("hr", " Hours")} ${km.toUpperCase()}`,
+    sedan: inr(p.sedan),
+    suv: inr(p.suv),
+    crysta: inr(p.crysta),
+    tempo: inr(p.tempo),
+  };
+});
+
+// Popular routes — every fare derived via calculateFare().
+const routeDistances: { route: string; slug: string; km: number }[] = [
+  { route: "Chennai to Pondicherry",   slug: "chennai-to-pondicherry-taxi", km: 160 },
+  { route: "Chennai to Tirupati",      slug: "chennai-to-tirupati-taxi",    km: 140 },
+  { route: "Chennai to Bangalore",     slug: "chennai-to-bangalore-taxi",   km: 350 },
+  { route: "Chennai to Vellore",       slug: "chennai-to-vellore-taxi",     km: 145 },
+  { route: "Chennai to Sri City, Krea University", slug: "sri-city", km: 90 },
+  { route: "Chennai to Madurai",       slug: "chennai-to-madurai-taxi",     km: 460 },
+  { route: "Chennai to Coimbatore",    slug: "chennai-to-coimbatore-taxi",  km: 510 },
+  { route: "Chennai to Trichy",        slug: "chennai-to-trichy-taxi",      km: 330 },
+  { route: "Chennai to Nellore",       slug: "routes",                      km: 180 },
+  { route: "Chennai to Kanchipuram",   slug: "routes",                      km: 75 },
+  { route: "Chennai to Mahabalipuram", slug: "routes",                      km: 60 },
+  { route: "Chennai to Salem",         slug: "routes",                      km: 340 },
+  { route: "Chennai to Ooty",          slug: "routes",                      km: 560 },
+  { route: "Chennai to Kodaikanal",    slug: "routes",                      km: 470 },
+  { route: "Chennai to Rameswaram",    slug: "routes",                      km: 580 },
+  { route: "Chennai to Yercaud",       slug: "routes",                      km: 360 },
 ];
 
-const popularRoutesPricing = [
-  { route: "Chennai to Pondicherry", distance: "150 km", sedan: "₹3,000+", suv: "₹4,500+", maxiCab: "₹11,600+" },
-  { route: "Chennai to Tirupati", distance: "135 km", sedan: "₹3,500+", suv: "₹6,700+", maxiCab: "₹15,700+" },
-  { route: "Chennai to Bangalore", distance: "350 km", sedan: "₹6,500+", suv: "₹8,600+", maxiCab: "₹21,500+" },
-  { route: "Chennai to Vellore", distance: "140 km", sedan: "₹2,600+", suv: "₹4,000+", maxiCab: "₹10,500+" },
-  {
-    route: "Chennai to Sri City, Krea University",
-    distance: "90 km",
-    sedan: "₹3,000+",
-    suv: "₹5,500+",
-    maxiCab: "₹12,500+",
-  },
-  { route: "Chennai to Madurai", distance: "460 km", sedan: "₹8,500+", suv: "₹12,000+", maxiCab: "₹28,000+" },
-  { route: "Chennai to Coimbatore", distance: "510 km", sedan: "₹9,000+", suv: "₹13,000+", maxiCab: "₹30,000+" },
-  { route: "Chennai to Trichy", distance: "330 km", sedan: "₹5,600+", suv: "₹8,000+", maxiCab: "₹18,500+" },
-  { route: "Chennai to Nellore", distance: "180 km", sedan: "₹4,000+", suv: "₹6,500+", maxiCab: "₹15,700+" },
-  { route: "Chennai to Kanchipuram", distance: "75 km", sedan: "₹1,800+", suv: "₹2,800+", maxiCab: "₹7,600+" },
-  { route: "Chennai to Mahabalipuram", distance: "60 km", sedan: "₹1,500+", suv: "₹2,400+", maxiCab: "₹6,500+" },
-  { route: "Chennai to Salem", distance: "340 km", sedan: "₹5,800+", suv: "₹8,200+", maxiCab: "₹19,000+" },
-  { route: "Chennai to Ooty", distance: "560 km", sedan: "₹9,500+", suv: "₹13,500+", maxiCab: "₹32,000+" },
-  { route: "Chennai to Kodaikanal", distance: "470 km", sedan: "₹8,200+", suv: "₹11,800+", maxiCab: "₹27,500+" },
-  { route: "Chennai to Rameswaram", distance: "580 km", sedan: "₹10,000+", suv: "₹14,500+", maxiCab: "₹33,000+" },
-  { route: "Chennai to Yercaud", distance: "360 km", sedan: "₹6,200+", suv: "₹9,000+", maxiCab: "₹20,000+" },
-];
+const popularRoutesPricing = routeDistances.map((r) => ({
+  route: r.route,
+  slug: r.slug,
+  distance: `${r.km} km`,
+  sedan:  inr(calculateFare({ serviceType: "outstation_oneway", vehicleType: "sedan",  distanceKm: r.km }).total),
+  suv:    inr(calculateFare({ serviceType: "outstation_oneway", vehicleType: "suv",    distanceKm: r.km }).total),
+  crysta: inr(calculateFare({ serviceType: "outstation_oneway", vehicleType: "crysta", distanceKm: r.km }).total),
+  tempo:  inr(calculateFare({ serviceType: "outstation_oneway", vehicleType: "tempo",  distanceKm: r.km }).total),
+}));
 
 const Tariff = () => {
   // Expanded FAQs for Google Q&A and Voice Search (AEO)
