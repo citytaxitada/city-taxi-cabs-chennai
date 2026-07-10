@@ -686,38 +686,96 @@ var get_route_fare_default = defineTool3({
 // src/lib/mcp/tools/get-tariff.ts
 import { defineTool as defineTool4 } from "npm:@lovable.dev/mcp-js@0.20.0";
 import { z as z3 } from "npm:zod@^4.4.3";
+
+// src/lib/pricing.ts
+var ONEWAY_RATES = {
+  sedan: { perKm: 15, driverBata: 500, toll: 150, deadKm: 0 },
+  suv: { perKm: 22, driverBata: 600, toll: 220, deadKm: 0 },
+  tempo: { perKm: 23, driverBata: 1e3, toll: 400, deadKm: 30 }
+};
+var ROUNDTRIP_RATES = {
+  sedan: { perKm: 14, driverBata: 500, toll: 200, buffer: 8, minKmPerDay: 250 },
+  suv: { perKm: 18, driverBata: 700, toll: 300, buffer: 10, minKmPerDay: 250 },
+  tempo: { perKm: 23, driverBata: 1e3, toll: 500, buffer: 15, minKmPerDay: 250 }
+};
+var AIRPORT_SLABS = {
+  sedan: [
+    { maxKm: 10, price: 700 },
+    { maxKm: 15, price: 800 },
+    { maxKm: 20, price: 1e3 },
+    { maxKm: 25, price: 1200 },
+    { maxKm: 30, price: 1300 },
+    { maxKm: 35, price: 1500 },
+    { maxKm: 40, price: 1500 },
+    { maxKm: 45, price: 1600 },
+    { maxKm: 50, price: 1700 },
+    { maxKm: 55, price: 1800 },
+    { maxKm: 60, price: 1900 },
+    { maxKm: 75, price: 2100 },
+    { maxKm: 120, price: 2300 }
+  ],
+  suv: [
+    { maxKm: 10, price: 1500 },
+    { maxKm: 15, price: 1500 },
+    { maxKm: 20, price: 1700 },
+    { maxKm: 25, price: 1700 },
+    { maxKm: 30, price: 1700 },
+    { maxKm: 35, price: 1800 },
+    { maxKm: 40, price: 1900 },
+    { maxKm: 45, price: 2100 },
+    { maxKm: 50, price: 2300 },
+    { maxKm: 55, price: 2500 },
+    { maxKm: 60, price: 2900 },
+    { maxKm: 75, price: 3800 },
+    { maxKm: 120, price: 5100 }
+  ],
+  tempo: [
+    { maxKm: 35, price: 3500 },
+    { maxKm: 40, price: 4e3 },
+    { maxKm: 45, price: 4500 },
+    { maxKm: 50, price: 5e3 },
+    { maxKm: 60, price: 5500 },
+    { maxKm: 120, price: 7700 }
+  ]
+};
+var LOCAL_PACKAGES = {
+  "4hr-40km": { sedan: 1300, suv: 2e3, tempo: 3500 },
+  "5hr-50km": { sedan: 1550, suv: 2700, tempo: 3500 },
+  "6hr-60km": { sedan: 1800, suv: 2700, tempo: 4e3 },
+  "7hr-70km": { sedan: 2050, suv: 3400, tempo: 4500 },
+  "8hr-80km": { sedan: 2300, suv: 3400, tempo: 5e3 },
+  "9hr-90km": { sedan: 2550, suv: 3800, tempo: 5500 },
+  "10hr-100km": { sedan: 2800, suv: 3800, tempo: 6e3 },
+  "11hr-110km": { sedan: 3050, suv: 4150, tempo: 6500 },
+  "12hr-120km": { sedan: 3300, suv: 4700, tempo: 7e3 }
+};
+
+// src/lib/mcp/tools/get-tariff.ts
 var TARIFF = {
   oneWay: {
-    sedan: { perKm: 15, minKm: 130, minFare: 2450, driverBata: 500 },
-    suv: { perKm: 22, minKm: 130, minFare: 3300, driverBata: 700 },
-    maxiCab: { perKm: 24, minKm: 250, minFare: 6e3, driverBata: 1e3 }
+    formula: "distance \xD7 per-km + driver bata + toll estimate (Tempo adds 30 km dead-mileage)",
+    sedan: { perKm: ONEWAY_RATES.sedan.perKm, driverBata: ONEWAY_RATES.sedan.driverBata, tollEstimate: ONEWAY_RATES.sedan.toll },
+    suv: { perKm: ONEWAY_RATES.suv.perKm, driverBata: ONEWAY_RATES.suv.driverBata, tollEstimate: ONEWAY_RATES.suv.toll },
+    tempo: { perKm: ONEWAY_RATES.tempo.perKm, driverBata: ONEWAY_RATES.tempo.driverBata, tollEstimate: ONEWAY_RATES.tempo.toll, deadMileageKm: 30 }
   },
   roundTrip: {
-    sedan: { perKm: 14, minKmPerDay: 250, driverBata: 500 },
-    suv: { perKm: 18, minKmPerDay: 250, driverBata: 700 },
-    maxiCab: { perKm: 24, minKmPerDay: 250, driverBata: 1e3 }
+    formula: "Single day: (distance + buffer) \xD7 2 \xD7 per-km + bata + toll. Multi-day: days \xD7 250 km \xD7 per-km + bata \xD7 days + toll (250 km/day minimum).",
+    sedan: { perKm: ROUNDTRIP_RATES.sedan.perKm, driverBata: ROUNDTRIP_RATES.sedan.driverBata, tollEstimate: ROUNDTRIP_RATES.sedan.toll, oneDayBufferKm: ROUNDTRIP_RATES.sedan.buffer, minKmPerDay: 250 },
+    suv: { perKm: ROUNDTRIP_RATES.suv.perKm, driverBata: ROUNDTRIP_RATES.suv.driverBata, tollEstimate: ROUNDTRIP_RATES.suv.toll, oneDayBufferKm: ROUNDTRIP_RATES.suv.buffer, minKmPerDay: 250 },
+    tempo: { perKm: ROUNDTRIP_RATES.tempo.perKm, driverBata: ROUNDTRIP_RATES.tempo.driverBata, tollEstimate: ROUNDTRIP_RATES.tempo.toll, oneDayBufferKm: ROUNDTRIP_RATES.tempo.buffer, minKmPerDay: 250 }
   },
-  local: {
-    halfDay: { hours: 6, km: 60, sedan: 1800, suv: 1800 },
-    fullDay: { hours: 12, km: 120, sedan: 3300, suv: 3300 },
-    extraHour: 150
-  },
-  airport: {
-    sedanMin: 800,
-    suvMin: 1500,
-    outstationSedanPerKm: 15,
-    outstationSuvPerKm: 22
-  },
+  local: LOCAL_PACKAGES,
+  airport: AIRPORT_SLABS,
   surcharges: {
     night: "10% between 10 PM \u2013 6 AM",
-    interstatePermit: "\u20B9500\u2013\u20B91,500 (if applicable)",
-    tolls: "Actual as per highway tolls"
+    interstatePermit: "Verify state permit & border tax before booking (billed at actuals, not in quoted fare)",
+    tolls: "Actual highway toll receipts collected from customer"
   }
 };
 var get_tariff_default = defineTool4({
   name: "get_tariff",
   title: "Get tariff rates",
-  description: "Return CabsChennai.in tariff rates for one-way, round-trip, local packages, and airport transfers.",
+  description: "Return CabsChennai.in tariff rates for one-way, round-trip, local packages, and airport transfers. All numbers match the on-site fare engine.",
   inputSchema: {
     tripType: z3.enum(["one_way", "round_trip", "local", "airport", "all"]).optional().describe("Which tariff section to return. Defaults to 'all'.")
   },
