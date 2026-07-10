@@ -14,6 +14,8 @@ import {
   Accordion, AccordionContent, AccordionItem, AccordionTrigger,
 } from "@/components/ui/accordion";
 import { fareDestinations, fareDestinationList } from "@/data/fareDestinations";
+import { InterstateNoticeBanner } from "@/components/InterstateNoticeBanner";
+import { isInterstateTrip } from "@/lib/pricing";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
