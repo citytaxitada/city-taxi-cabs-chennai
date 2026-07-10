@@ -74,7 +74,7 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
   const [pickups, setPickups] = useState<Stop[]>([{ id: Date.now(), value: '' }]);
   const [drops, setDrops] = useState<Stop[]>([{ id: Date.now() + 1, value: '' }]);
   const [notifyOpen, setNotifyOpen] = useState(false);
-  const [notify, setNotify] = useState({ email: true, sms: false, whatsapp: false, invoice: false });
+  const [notify, setNotify] = useState({ email: false, sms: false, whatsapp: false, invoice: false });
 
   const [form, setForm] = useState({
     customer_name: '',
@@ -266,12 +266,12 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
   }, [booking, form, pickups, drops, notify, onOpenChange, onUpdate]);
 
   const openNotifyDialog = () => {
-    // Reasonable defaults: email on for changes, invoice auto when completed+paid
+    // Defaults off: admin must opt-in to notifications each save to avoid accidental customer emails
     setNotify({
-      email: true,
+      email: false,
       sms: false,
       whatsapp: false,
-      invoice: form.status === 'completed' && form.payment_status === 'paid' && !booking?.invoice_sent,
+      invoice: false,
     });
     setNotifyOpen(true);
   };
