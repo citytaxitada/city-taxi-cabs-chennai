@@ -1,151 +1,191 @@
 /**
- * Central fare engine.
+ * Central fare engine — SINGLE SOURCE OF TRUTH.
  *
- * Single source of truth for every price quoted anywhere on the site
- * (booking flow, admin editor, tariff page, MCP tools, schema.org offers).
+ * Every price shown anywhere on the site (booking flow, admin editor, invoice,
+ * WhatsApp quote, tariff page, MCP tools, schema.org offers) MUST be computed
+ * by calculateFare(). Never hardcode fares elsewhere.
  *
- * Formulas defined by the operator in the July 2026 pricing brief.
- * Do NOT hardcode fare numbers elsewhere — always call calculateFare().
+ * Rate constants below MUST mirror the seed of `public.outstation_pricing`.
+ * loadTariff() lets the admin dashboard read/update DB rates at runtime.
  */
 
-export type FareVehicle = "sedan" | "suv" | "tempo";
+export type FareVehicle = "sedan" | "suv" | "crysta" | "tempo";
 export type FareService =
   | "outstation_oneway"
   | "outstation_roundtrip"
   | "airport_transfer"
   | "local_package";
 
-// Normalise upstream vehicle types (DB uses `maxi_cab` for tempo).
+// ─── Normalisation ─────────────────────────────────────────────────────────
 export const normalizeVehicle = (v: string): FareVehicle => {
-  const key = v.toLowerCase().replace(/[- ]/g, "_");
+  const key = (v || "").toLowerCase().replace(/[- ]/g, "_");
   if (key === "maxi_cab" || key === "tempo" || key === "tempo_traveller") return "tempo";
+  if (key === "crysta" || key === "premium_suv" || key === "innova_crysta") return "crysta";
   if (key === "suv") return "suv";
   return "sedan";
 };
 
 export const normalizeService = (s: string): FareService => {
-  const key = s.toLowerCase().replace(/-/g, "_");
+  const key = (s || "").toLowerCase().replace(/-/g, "_");
   if (key === "outstation_oneway" || key === "outstation_one_way") return "outstation_oneway";
-  if (
-    key === "outstation_roundtrip" ||
-    key === "outstation_round_trip" ||
-    key === "fullday"
-  )
+  if (key === "outstation_roundtrip" || key === "outstation_round_trip" || key === "fullday")
     return "outstation_roundtrip";
   if (key === "airport_transfer" || key === "airport") return "airport_transfer";
   return "local_package";
 };
 
-// ────────────────────────────────────────────────────────────────────────────
-// Outstation One-Way
-// distance × perKm (+ tempo 30 km dead-mileage) + driverBata + tollEstimate
-// ────────────────────────────────────────────────────────────────────────────
-export const ONEWAY_RATES: Record<FareVehicle, {
-  perKm: number; driverBata: number; toll: number; deadKm: number;
-}> = {
-  sedan: { perKm: 15, driverBata: 500,  toll: 150, deadKm: 0 },
-  suv:   { perKm: 22, driverBata: 600,  toll: 220, deadKm: 0 },
-  tempo: { perKm: 23, driverBata: 1000, toll: 400, deadKm: 30 },
+// ─── Rate matrix — mirrors public.outstation_pricing seed ──────────────────
+export interface RateRow {
+  perKm: number;
+  driverBata: number;
+  margin: number;
+  garageBufferKm: number;
+  minKmPerDay: number;
+  minBillableKm: number;
+  forceRoundTrip: boolean;
+}
+
+export const ONEWAY_RATES: Record<FareVehicle, RateRow> = {
+  sedan:  { perKm: 15, driverBata: 500,  margin: 150, garageBufferKm: 0,  minKmPerDay: 0,   minBillableKm: 130, forceRoundTrip: false },
+  suv:    { perKm: 22, driverBata: 600,  margin: 220, garageBufferKm: 0,  minKmPerDay: 0,   minBillableKm: 130, forceRoundTrip: false },
+  crysta: { perKm: 27, driverBata: 600,  margin: 200, garageBufferKm: 10, minKmPerDay: 0,   minBillableKm: 130, forceRoundTrip: false },
+  tempo:  { perKm: 23, driverBata: 1000, margin: 400, garageBufferKm: 30, minKmPerDay: 0,   minBillableKm: 0,   forceRoundTrip: true  },
 };
 
-// ────────────────────────────────────────────────────────────────────────────
-// Outstation Round-Trip
-// 1 day:   (distance + buffer) × 2 × perKm + bata + toll
-// N days:  N × 250 × perKm + bata × N + toll   (250 km/day minimum)
-// ────────────────────────────────────────────────────────────────────────────
-export const ROUNDTRIP_RATES: Record<FareVehicle, {
-  perKm: number; driverBata: number; toll: number; buffer: number; minKmPerDay: number;
-}> = {
-  sedan: { perKm: 14, driverBata: 500,  toll: 200, buffer: 8,  minKmPerDay: 250 },
-  suv:   { perKm: 18, driverBata: 700,  toll: 300, buffer: 10, minKmPerDay: 250 },
-  tempo: { perKm: 23, driverBata: 1000, toll: 500, buffer: 15, minKmPerDay: 250 },
+export const ROUNDTRIP_RATES: Record<FareVehicle, RateRow> = {
+  sedan:  { perKm: 14, driverBata: 500,  margin: 200, garageBufferKm: 8,  minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
+  suv:    { perKm: 18, driverBata: 700,  margin: 300, garageBufferKm: 10, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
+  crysta: { perKm: 23, driverBata: 700,  margin: 300, garageBufferKm: 20, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
+  tempo:  { perKm: 23, driverBata: 1000, margin: 500, garageBufferKm: 15, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
 };
 
-// ────────────────────────────────────────────────────────────────────────────
-// Airport Transfer slabs (untouched — brief did not redefine these)
-// ────────────────────────────────────────────────────────────────────────────
+// ─── Airport transfer slabs (unchanged) ────────────────────────────────────
 export const AIRPORT_SLABS: Record<FareVehicle, { maxKm: number; price: number }[]> = {
   sedan: [
-    { maxKm: 10, price: 700 }, { maxKm: 15, price: 800 },
-    { maxKm: 20, price: 1000 }, { maxKm: 25, price: 1200 },
-    { maxKm: 30, price: 1300 }, { maxKm: 35, price: 1500 },
-    { maxKm: 40, price: 1500 }, { maxKm: 45, price: 1600 },
-    { maxKm: 50, price: 1700 }, { maxKm: 55, price: 1800 },
-    { maxKm: 60, price: 1900 }, { maxKm: 75, price: 2100 },
+    { maxKm: 10, price: 700 }, { maxKm: 15, price: 800 }, { maxKm: 20, price: 1000 },
+    { maxKm: 25, price: 1200 }, { maxKm: 30, price: 1300 }, { maxKm: 35, price: 1500 },
+    { maxKm: 40, price: 1500 }, { maxKm: 45, price: 1600 }, { maxKm: 50, price: 1700 },
+    { maxKm: 55, price: 1800 }, { maxKm: 60, price: 1900 }, { maxKm: 75, price: 2100 },
     { maxKm: 120, price: 2300 },
   ],
   suv: [
-    { maxKm: 10, price: 1500 }, { maxKm: 15, price: 1500 },
-    { maxKm: 20, price: 1700 }, { maxKm: 25, price: 1700 },
-    { maxKm: 30, price: 1700 }, { maxKm: 35, price: 1800 },
-    { maxKm: 40, price: 1900 }, { maxKm: 45, price: 2100 },
-    { maxKm: 50, price: 2300 }, { maxKm: 55, price: 2500 },
-    { maxKm: 60, price: 2900 }, { maxKm: 75, price: 3800 },
+    { maxKm: 10, price: 1500 }, { maxKm: 15, price: 1500 }, { maxKm: 20, price: 1700 },
+    { maxKm: 25, price: 1700 }, { maxKm: 30, price: 1700 }, { maxKm: 35, price: 1800 },
+    { maxKm: 40, price: 1900 }, { maxKm: 45, price: 2100 }, { maxKm: 50, price: 2300 },
+    { maxKm: 55, price: 2500 }, { maxKm: 60, price: 2900 }, { maxKm: 75, price: 3800 },
     { maxKm: 120, price: 5100 },
   ],
+  crysta: [
+    { maxKm: 15, price: 1800 }, { maxKm: 25, price: 2100 }, { maxKm: 35, price: 2400 },
+    { maxKm: 50, price: 2900 }, { maxKm: 75, price: 4200 }, { maxKm: 120, price: 5800 },
+  ],
   tempo: [
-    { maxKm: 35, price: 3500 }, { maxKm: 40, price: 4000 },
-    { maxKm: 45, price: 4500 }, { maxKm: 50, price: 5000 },
-    { maxKm: 60, price: 5500 }, { maxKm: 120, price: 7700 },
+    { maxKm: 35, price: 3500 }, { maxKm: 40, price: 4000 }, { maxKm: 45, price: 4500 },
+    { maxKm: 50, price: 5000 }, { maxKm: 60, price: 5500 }, { maxKm: 120, price: 7700 },
   ],
 };
 
-// ────────────────────────────────────────────────────────────────────────────
-// Local Rental Packages (untouched)
-// ────────────────────────────────────────────────────────────────────────────
+// ─── Local rental packages (unchanged) ─────────────────────────────────────
 export const LOCAL_PACKAGES: Record<string, Record<FareVehicle, number>> = {
-  "4hr-40km":  { sedan: 1300, suv: 2000, tempo: 3500 },
-  "5hr-50km":  { sedan: 1550, suv: 2700, tempo: 3500 },
-  "6hr-60km":  { sedan: 1800, suv: 2700, tempo: 4000 },
-  "7hr-70km":  { sedan: 2050, suv: 3400, tempo: 4500 },
-  "8hr-80km":  { sedan: 2300, suv: 3400, tempo: 5000 },
-  "9hr-90km":  { sedan: 2550, suv: 3800, tempo: 5500 },
-  "10hr-100km":{ sedan: 2800, suv: 3800, tempo: 6000 },
-  "11hr-110km":{ sedan: 3050, suv: 4150, tempo: 6500 },
-  "12hr-120km":{ sedan: 3300, suv: 4700, tempo: 7000 },
+  "4hr-40km":  { sedan: 1300, suv: 2000, crysta: 2400, tempo: 3500 },
+  "5hr-50km":  { sedan: 1550, suv: 2700, crysta: 3000, tempo: 3500 },
+  "6hr-60km":  { sedan: 1800, suv: 2700, crysta: 3200, tempo: 4000 },
+  "7hr-70km":  { sedan: 2050, suv: 3400, crysta: 3800, tempo: 4500 },
+  "8hr-80km":  { sedan: 2300, suv: 3400, crysta: 4000, tempo: 5000 },
+  "9hr-90km":  { sedan: 2550, suv: 3800, crysta: 4400, tempo: 5500 },
+  "10hr-100km":{ sedan: 2800, suv: 3800, crysta: 4500, tempo: 6000 },
+  "11hr-110km":{ sedan: 3050, suv: 4150, crysta: 4900, tempo: 6500 },
+  "12hr-120km":{ sedan: 3300, suv: 4700, crysta: 5500, tempo: 7000 },
 };
+
+// ─── Types ─────────────────────────────────────────────────────────────────
+export interface LineItem { label: string; value: string; }
 
 export interface FareBreakdown {
   total: number;
-  baseFare: number;         // per-km component
+  baseFare: number;         // distance-charge component
   driverBata: number;
-  tollEstimate: number;
+  tollEstimate: number;     // kept for back-compat, always 0 under new model
+  margin: number;           // "Operational Charges" / "Premium Vehicle Charges"
   billableKm: number;
   perKm: number;
   days: number;
-  formula: string;          // human-readable
+  formula: string;
+  lineItems: LineItem[];
+  autoRoundTrip: boolean;
+  effectiveTripType: "one_way" | "round_trip" | "airport" | "local";
 }
 
 export interface CalculateFareInput {
   serviceType: string;
   vehicleType: string;
   distanceKm: number;
-  days?: number;            // outstation round-trip
-  packageKey?: string;      // local package
+  days?: number;
+  packageKey?: string;
 }
 
-/**
- * Calculate fare + full breakdown for any service/vehicle combination.
- * Returns zeros if inputs are missing — never throws.
- */
+// ─── Formatting helpers ────────────────────────────────────────────────────
+const inr = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
+
+const marginLabel = (v: FareVehicle) =>
+  v === "crysta" ? "Premium Vehicle Charges" : "Operational Charges";
+
+// ─── Core calculator ───────────────────────────────────────────────────────
 export const calculateFare = (input: CalculateFareInput): FareBreakdown => {
-  const service = normalizeService(input.serviceType);
+  let service = normalizeService(input.serviceType);
   const vehicle = normalizeVehicle(input.vehicleType);
   const distance = Math.max(0, Number(input.distanceKm) || 0);
 
-  if (service === "outstation_oneway") {
+  // Tempo one-way → auto-switch to round-trip pricing (still called "one-way" service).
+  let autoRoundTrip = false;
+  if (service === "outstation_oneway" && ONEWAY_RATES[vehicle].forceRoundTrip) {
+    // Tempo one-way: distance × 2 + 30 km garage, per user brief
     const r = ONEWAY_RATES[vehicle];
-    const billableKm = distance + r.deadKm;
+    const billableKm = distance * 2 + r.garageBufferKm;
     const baseFare = Math.round(billableKm * r.perKm);
-    const total = baseFare + r.driverBata + r.toll;
+    const total = baseFare + r.driverBata + r.margin;
+    autoRoundTrip = true;
     return {
       total, baseFare,
-      driverBata: r.driverBata, tollEstimate: r.toll,
+      driverBata: r.driverBata, tollEstimate: 0, margin: r.margin,
       billableKm, perKm: r.perKm, days: 1,
-      formula:
-        r.deadKm > 0
-          ? `(${distance} + ${r.deadKm}) km × ₹${r.perKm} + ₹${r.driverBata} bata + ₹${r.toll} toll`
-          : `${distance} km × ₹${r.perKm} + ₹${r.driverBata} bata + ₹${r.toll} toll`,
+      formula: `(${distance} × 2 + ${r.garageBufferKm}) km × ₹${r.perKm} + ₹${r.driverBata} driver + ₹${r.margin} operational`,
+      autoRoundTrip: true,
+      effectiveTripType: "round_trip",
+      lineItems: [
+        { label: "Base Distance", value: `${distance.toFixed(0)} km × 2 + ${r.garageBufferKm} km garage = ${billableKm} km` },
+        { label: "Rate", value: `${inr(r.perKm)}/km` },
+        { label: "Distance Charges", value: inr(baseFare) },
+        { label: "Driver Allowance", value: inr(r.driverBata) },
+        { label: marginLabel(vehicle), value: inr(r.margin) },
+      ],
+    };
+  }
+
+  if (service === "outstation_oneway") {
+    const r = ONEWAY_RATES[vehicle];
+    const billableKm = Math.max(distance + r.garageBufferKm, r.minBillableKm);
+    const baseFare = Math.round(billableKm * r.perKm);
+    const total = baseFare + r.driverBata + r.margin;
+    const distanceLabel = r.minBillableKm > 0 && distance < r.minBillableKm
+      ? `${distance.toFixed(0)} km (min ${r.minBillableKm} km applied)`
+      : r.garageBufferKm > 0
+        ? `${distance.toFixed(0)} + ${r.garageBufferKm} km buffer = ${billableKm} km`
+        : `${distance.toFixed(0)} km`;
+    return {
+      total, baseFare,
+      driverBata: r.driverBata, tollEstimate: 0, margin: r.margin,
+      billableKm, perKm: r.perKm, days: 1,
+      formula: `${billableKm} km × ₹${r.perKm} + ₹${r.driverBata} driver + ₹${r.margin} operational`,
+      autoRoundTrip: false,
+      effectiveTripType: "one_way",
+      lineItems: [
+        { label: "Base Distance", value: distanceLabel },
+        { label: "Rate", value: `${inr(r.perKm)}/km` },
+        { label: "Distance Charges", value: inr(baseFare) },
+        { label: "Driver Allowance", value: inr(r.driverBata) },
+        { label: marginLabel(vehicle), value: inr(r.margin) },
+      ],
     };
   }
 
@@ -153,21 +193,31 @@ export const calculateFare = (input: CalculateFareInput): FareBreakdown => {
     const r = ROUNDTRIP_RATES[vehicle];
     const days = Math.max(1, Math.floor(input.days ?? 1));
     let billableKm: number;
-    let formula: string;
+    let distanceLabel: string;
     if (days === 1) {
-      billableKm = (distance + r.buffer) * 2;
-      formula = `(${distance} + ${r.buffer}) km × 2 × ₹${r.perKm} + ₹${r.driverBata} bata + ₹${r.toll} toll`;
+      billableKm = (distance + r.garageBufferKm) * 2;
+      distanceLabel = `(${distance.toFixed(0)} + ${r.garageBufferKm} km) × 2 = ${billableKm} km`;
     } else {
       billableKm = days * r.minKmPerDay;
-      formula = `${days} days × 250 km × ₹${r.perKm} + ₹${r.driverBata} × ${days} bata + ₹${r.toll} toll`;
+      distanceLabel = `${days} days × ${r.minKmPerDay} km minimum = ${billableKm} km`;
     }
     const baseFare = Math.round(billableKm * r.perKm);
     const bata = r.driverBata * days;
-    const total = baseFare + bata + r.toll;
+    const total = baseFare + bata + r.margin;
     return {
       total, baseFare,
-      driverBata: bata, tollEstimate: r.toll,
-      billableKm, perKm: r.perKm, days, formula,
+      driverBata: bata, tollEstimate: 0, margin: r.margin,
+      billableKm, perKm: r.perKm, days,
+      formula: `${billableKm} km × ₹${r.perKm} + ₹${r.driverBata} × ${days} driver + ₹${r.margin} operational`,
+      autoRoundTrip: false,
+      effectiveTripType: "round_trip",
+      lineItems: [
+        { label: "Base Distance", value: distanceLabel },
+        { label: "Rate", value: `${inr(r.perKm)}/km` },
+        { label: "Distance Charges", value: inr(baseFare) },
+        { label: `Driver Allowance${days > 1 ? ` × ${days} days` : ""}`, value: inr(bata) },
+        { label: marginLabel(vehicle), value: inr(r.margin) },
+      ],
     };
   }
 
@@ -176,9 +226,15 @@ export const calculateFare = (input: CalculateFareInput): FareBreakdown => {
     const slab = slabs.find((s) => distance <= s.maxKm) ?? slabs[slabs.length - 1];
     return {
       total: slab.price, baseFare: slab.price,
-      driverBata: 0, tollEstimate: 0,
+      driverBata: 0, tollEstimate: 0, margin: 0,
       billableKm: distance, perKm: 0, days: 1,
-      formula: `Airport slab up to ${slab.maxKm} km = ₹${slab.price}`,
+      formula: `Airport transfer slab up to ${slab.maxKm} km = ${inr(slab.price)}`,
+      autoRoundTrip: false,
+      effectiveTripType: "airport",
+      lineItems: [
+        { label: "Airport slab", value: `up to ${slab.maxKm} km` },
+        { label: "Fare", value: inr(slab.price) },
+      ],
     };
   }
 
@@ -188,15 +244,19 @@ export const calculateFare = (input: CalculateFareInput): FareBreakdown => {
   const price = pkg[vehicle];
   return {
     total: price, baseFare: price,
-    driverBata: 0, tollEstimate: 0,
+    driverBata: 0, tollEstimate: 0, margin: 0,
     billableKm: 0, perKm: 0, days: 1,
-    formula: `Local package ${key} = ₹${price}`,
+    formula: `Local package ${key} = ${inr(price)}`,
+    autoRoundTrip: false,
+    effectiveTripType: "local",
+    lineItems: [
+      { label: "Package", value: key.replace("-", " / ") },
+      { label: "Fare", value: inr(price) },
+    ],
   };
 };
 
-// ────────────────────────────────────────────────────────────────────────────
-// Interstate detection — used to render permit-tax caution banners.
-// ────────────────────────────────────────────────────────────────────────────
+// ─── Interstate detection — used to render permit-tax caution banner ───────
 const NON_TN_STATE_TOKENS = [
   "andhra pradesh", "andhrapradesh", " ap,", " ap ", " ap.",
   "karnataka", " ka,", " ka ",
@@ -206,21 +266,54 @@ const NON_TN_STATE_TOKENS = [
   "maharashtra", "goa",
 ];
 
-const containsAny = (haystack: string, needles: string[]) =>
-  needles.some((n) => haystack.includes(n));
-
-const asText = (loc: any): string => {
+const asText = (loc: unknown): string => {
   if (!loc) return "";
   if (typeof loc === "string") return loc.toLowerCase();
   if (Array.isArray(loc))
-    return loc.map((l) => l?.value || l?.address || l?.name || "").join(" ").toLowerCase();
-  return String(loc.value || loc.address || loc.name || "").toLowerCase();
+    return loc.map((l) => (l && typeof l === "object" ? ((l as Record<string, unknown>).value || (l as Record<string, unknown>).address || (l as Record<string, unknown>).name || "") : String(l ?? ""))).join(" ").toLowerCase();
+  const o = loc as Record<string, unknown>;
+  return String(o.value || o.address || o.name || "").toLowerCase();
 };
 
-export const isInterstateTrip = (pickup: any, drop: any): boolean => {
+export const isInterstateTrip = (pickup: unknown, drop: unknown): boolean => {
   const text = `${asText(pickup)} | ${asText(drop)}`;
-  return containsAny(text, NON_TN_STATE_TOKENS);
+  return NON_TN_STATE_TOKENS.some((n) => text.includes(n));
 };
 
 export const INTERSTATE_NOTICE =
-  "This looks like an interstate trip. Please verify state permit & border tax charges before confirming — these are billed at actuals and are not part of the quoted fare.";
+  "Interstate permit charges, state entry taxes or special road taxes (if applicable) are extra and vary depending on government regulations. Our team will confirm these charges before booking confirmation.";
+
+// ─── DB loader (admin editor uses this; UI falls back to constants) ────────
+export interface TariffRow {
+  trip_type: "one_way" | "round_trip";
+  vehicle_type: string;
+  per_km: number;
+  driver_bata: number;
+  margin: number;
+  garage_buffer_km: number;
+  min_km_per_day: number;
+  min_billable_km: number;
+  force_round_trip: boolean;
+  is_active: boolean;
+}
+
+/**
+ * Overlay DB rates on top of the in-code constants at runtime.
+ * Call once at app boot; safe to call again after admin edits.
+ */
+export const applyTariffOverride = (rows: TariffRow[]) => {
+  for (const row of rows) {
+    if (!row.is_active) continue;
+    const v = normalizeVehicle(row.vehicle_type);
+    const target = row.trip_type === "one_way" ? ONEWAY_RATES : ROUNDTRIP_RATES;
+    target[v] = {
+      perKm: Number(row.per_km),
+      driverBata: Number(row.driver_bata),
+      margin: Number(row.margin),
+      garageBufferKm: Number(row.garage_buffer_km),
+      minKmPerDay: Number(row.min_km_per_day),
+      minBillableKm: Number(row.min_billable_km),
+      forceRoundTrip: Boolean(row.force_round_trip),
+    };
+  }
+};

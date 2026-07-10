@@ -7,7 +7,7 @@ describe("pricing engine — outstation one-way (193 km)", () => {
     expect(r.total).toBe(3545);
     expect(r.baseFare).toBe(2895);
     expect(r.driverBata).toBe(500);
-    expect(r.tollEstimate).toBe(150);
+    expect(r.margin).toBe(150);
   });
 
   it("SUV: 193×22 + 600 + 220 = 5,066", () => {
@@ -15,11 +15,11 @@ describe("pricing engine — outstation one-way (193 km)", () => {
     expect(r.total).toBe(5066);
   });
 
-  it("Tempo: (193+30)×23 + 1000 + 400 = 6,529", () => {
+  it("Tempo one-way is auto-priced as round-trip: (193×2+30)×23 + 1000 + 400 = 10,968", () => {
     const r = calculateFare({ serviceType: "outstation_oneway", vehicleType: "tempo", distanceKm: 193 });
-    // 223 * 23 = 5129 + 1000 + 400 = 6529
-    expect(r.total).toBe(6529);
-    expect(r.billableKm).toBe(223);
+    expect(r.total).toBe(10968);
+    expect(r.autoRoundTrip).toBe(true);
+    expect(r.billableKm).toBe(416);
   });
 });
 

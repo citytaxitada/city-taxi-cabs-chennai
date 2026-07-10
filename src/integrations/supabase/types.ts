@@ -387,36 +387,48 @@ export type Database = {
       }
       outstation_pricing: {
         Row: {
-          base_km: number
-          base_price: number
           created_at: string
           driver_bata: number
-          extra_per_km: number
+          force_round_trip: boolean
+          garage_buffer_km: number
           id: string
           is_active: boolean | null
+          margin: number
+          min_billable_km: number
+          min_km_per_day: number
+          per_km: number
           trip_type: string
+          updated_at: string
           vehicle_type: string
         }
         Insert: {
-          base_km: number
-          base_price: number
           created_at?: string
           driver_bata: number
-          extra_per_km: number
+          force_round_trip?: boolean
+          garage_buffer_km?: number
           id?: string
           is_active?: boolean | null
+          margin?: number
+          min_billable_km?: number
+          min_km_per_day?: number
+          per_km?: number
           trip_type: string
+          updated_at?: string
           vehicle_type: string
         }
         Update: {
-          base_km?: number
-          base_price?: number
           created_at?: string
           driver_bata?: number
-          extra_per_km?: number
+          force_round_trip?: boolean
+          garage_buffer_km?: number
           id?: string
           is_active?: boolean | null
+          margin?: number
+          min_billable_km?: number
+          min_km_per_day?: number
+          per_km?: number
           trip_type?: string
+          updated_at?: string
           vehicle_type?: string
         }
         Relationships: []
@@ -1108,6 +1120,45 @@ export type Database = {
         }
         Relationships: []
       }
+      vehicle_category_meta: {
+        Row: {
+          bag_copy: string
+          category_label: string
+          id: string
+          image_url: string | null
+          is_premium: boolean
+          model_examples: string
+          seat_range: string
+          slug: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          bag_copy: string
+          category_label: string
+          id?: string
+          image_url?: string | null
+          is_premium?: boolean
+          model_examples: string
+          seat_range: string
+          slug: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          bag_copy?: string
+          category_label?: string
+          id?: string
+          image_url?: string | null
+          is_premium?: boolean
+          model_examples?: string
+          seat_range?: string
+          slug?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       vehicles: {
         Row: {
           created_at: string | null
@@ -1224,7 +1275,7 @@ export type Database = {
         | "fullday"
         | "halfday"
         | "outstation_roundtrip"
-      vehicle_type: "sedan" | "suv" | "maxi_cab"
+      vehicle_type: "sedan" | "suv" | "maxi_cab" | "crysta"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -1388,7 +1439,7 @@ export const Constants = {
         "halfday",
         "outstation_roundtrip",
       ],
-      vehicle_type: ["sedan", "suv", "maxi_cab"],
+      vehicle_type: ["sedan", "suv", "maxi_cab", "crysta"],
     },
   },
 } as const

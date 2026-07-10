@@ -689,14 +689,16 @@ import { z as z3 } from "npm:zod@^4.4.3";
 
 // src/lib/pricing.ts
 var ONEWAY_RATES = {
-  sedan: { perKm: 15, driverBata: 500, toll: 150, deadKm: 0 },
-  suv: { perKm: 22, driverBata: 600, toll: 220, deadKm: 0 },
-  tempo: { perKm: 23, driverBata: 1e3, toll: 400, deadKm: 30 }
+  sedan: { perKm: 15, driverBata: 500, margin: 150, garageBufferKm: 0, minKmPerDay: 0, minBillableKm: 130, forceRoundTrip: false },
+  suv: { perKm: 22, driverBata: 600, margin: 220, garageBufferKm: 0, minKmPerDay: 0, minBillableKm: 130, forceRoundTrip: false },
+  crysta: { perKm: 27, driverBata: 600, margin: 200, garageBufferKm: 10, minKmPerDay: 0, minBillableKm: 130, forceRoundTrip: false },
+  tempo: { perKm: 23, driverBata: 1e3, margin: 400, garageBufferKm: 30, minKmPerDay: 0, minBillableKm: 0, forceRoundTrip: true }
 };
 var ROUNDTRIP_RATES = {
-  sedan: { perKm: 14, driverBata: 500, toll: 200, buffer: 8, minKmPerDay: 250 },
-  suv: { perKm: 18, driverBata: 700, toll: 300, buffer: 10, minKmPerDay: 250 },
-  tempo: { perKm: 23, driverBata: 1e3, toll: 500, buffer: 15, minKmPerDay: 250 }
+  sedan: { perKm: 14, driverBata: 500, margin: 200, garageBufferKm: 8, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
+  suv: { perKm: 18, driverBata: 700, margin: 300, garageBufferKm: 10, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
+  crysta: { perKm: 23, driverBata: 700, margin: 300, garageBufferKm: 20, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
+  tempo: { perKm: 23, driverBata: 1e3, margin: 500, garageBufferKm: 15, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false }
 };
 var AIRPORT_SLABS = {
   sedan: [
@@ -729,6 +731,14 @@ var AIRPORT_SLABS = {
     { maxKm: 75, price: 3800 },
     { maxKm: 120, price: 5100 }
   ],
+  crysta: [
+    { maxKm: 15, price: 1800 },
+    { maxKm: 25, price: 2100 },
+    { maxKm: 35, price: 2400 },
+    { maxKm: 50, price: 2900 },
+    { maxKm: 75, price: 4200 },
+    { maxKm: 120, price: 5800 }
+  ],
   tempo: [
     { maxKm: 35, price: 3500 },
     { maxKm: 40, price: 4e3 },
@@ -739,43 +749,53 @@ var AIRPORT_SLABS = {
   ]
 };
 var LOCAL_PACKAGES = {
-  "4hr-40km": { sedan: 1300, suv: 2e3, tempo: 3500 },
-  "5hr-50km": { sedan: 1550, suv: 2700, tempo: 3500 },
-  "6hr-60km": { sedan: 1800, suv: 2700, tempo: 4e3 },
-  "7hr-70km": { sedan: 2050, suv: 3400, tempo: 4500 },
-  "8hr-80km": { sedan: 2300, suv: 3400, tempo: 5e3 },
-  "9hr-90km": { sedan: 2550, suv: 3800, tempo: 5500 },
-  "10hr-100km": { sedan: 2800, suv: 3800, tempo: 6e3 },
-  "11hr-110km": { sedan: 3050, suv: 4150, tempo: 6500 },
-  "12hr-120km": { sedan: 3300, suv: 4700, tempo: 7e3 }
+  "4hr-40km": { sedan: 1300, suv: 2e3, crysta: 2400, tempo: 3500 },
+  "5hr-50km": { sedan: 1550, suv: 2700, crysta: 3e3, tempo: 3500 },
+  "6hr-60km": { sedan: 1800, suv: 2700, crysta: 3200, tempo: 4e3 },
+  "7hr-70km": { sedan: 2050, suv: 3400, crysta: 3800, tempo: 4500 },
+  "8hr-80km": { sedan: 2300, suv: 3400, crysta: 4e3, tempo: 5e3 },
+  "9hr-90km": { sedan: 2550, suv: 3800, crysta: 4400, tempo: 5500 },
+  "10hr-100km": { sedan: 2800, suv: 3800, crysta: 4500, tempo: 6e3 },
+  "11hr-110km": { sedan: 3050, suv: 4150, crysta: 4900, tempo: 6500 },
+  "12hr-120km": { sedan: 3300, suv: 4700, crysta: 5500, tempo: 7e3 }
 };
 
 // src/lib/mcp/tools/get-tariff.ts
+var rateSummary = (r) => ({
+  perKm: r.perKm,
+  driverBata: r.driverBata,
+  operationalCharges: r.margin,
+  garageBufferKm: r.garageBufferKm,
+  minBillableKm: r.minBillableKm,
+  minKmPerDay: r.minKmPerDay
+});
 var TARIFF = {
   oneWay: {
-    formula: "distance \xD7 per-km + driver bata + toll estimate (Tempo adds 30 km dead-mileage)",
-    sedan: { perKm: ONEWAY_RATES.sedan.perKm, driverBata: ONEWAY_RATES.sedan.driverBata, tollEstimate: ONEWAY_RATES.sedan.toll },
-    suv: { perKm: ONEWAY_RATES.suv.perKm, driverBata: ONEWAY_RATES.suv.driverBata, tollEstimate: ONEWAY_RATES.suv.toll },
-    tempo: { perKm: ONEWAY_RATES.tempo.perKm, driverBata: ONEWAY_RATES.tempo.driverBata, tollEstimate: ONEWAY_RATES.tempo.toll, deadMileageKm: 30 }
+    formula: "billableKm \xD7 per-km + driver bata + operational charges. Sedan/SUV/Crysta: minimum 130 km billable. Tempo one-way is priced as round-trip (distance \xD7 2 + 30 km garage).",
+    sedan: rateSummary(ONEWAY_RATES.sedan),
+    suv: rateSummary(ONEWAY_RATES.suv),
+    crysta: rateSummary(ONEWAY_RATES.crysta),
+    tempo: { ...rateSummary(ONEWAY_RATES.tempo), note: "Tempo is always billed as round-trip." }
   },
   roundTrip: {
-    formula: "Single day: (distance + buffer) \xD7 2 \xD7 per-km + bata + toll. Multi-day: days \xD7 250 km \xD7 per-km + bata \xD7 days + toll (250 km/day minimum).",
-    sedan: { perKm: ROUNDTRIP_RATES.sedan.perKm, driverBata: ROUNDTRIP_RATES.sedan.driverBata, tollEstimate: ROUNDTRIP_RATES.sedan.toll, oneDayBufferKm: ROUNDTRIP_RATES.sedan.buffer, minKmPerDay: 250 },
-    suv: { perKm: ROUNDTRIP_RATES.suv.perKm, driverBata: ROUNDTRIP_RATES.suv.driverBata, tollEstimate: ROUNDTRIP_RATES.suv.toll, oneDayBufferKm: ROUNDTRIP_RATES.suv.buffer, minKmPerDay: 250 },
-    tempo: { perKm: ROUNDTRIP_RATES.tempo.perKm, driverBata: ROUNDTRIP_RATES.tempo.driverBata, tollEstimate: ROUNDTRIP_RATES.tempo.toll, oneDayBufferKm: ROUNDTRIP_RATES.tempo.buffer, minKmPerDay: 250 }
+    formula: "1 day: (distance + buffer) \xD7 2 \xD7 per-km + bata + operational. Multi-day: days \xD7 250 km \xD7 per-km + bata \xD7 days + operational (250 km/day minimum).",
+    sedan: rateSummary(ROUNDTRIP_RATES.sedan),
+    suv: rateSummary(ROUNDTRIP_RATES.suv),
+    crysta: rateSummary(ROUNDTRIP_RATES.crysta),
+    tempo: rateSummary(ROUNDTRIP_RATES.tempo)
   },
   local: LOCAL_PACKAGES,
   airport: AIRPORT_SLABS,
   surcharges: {
     night: "10% between 10 PM \u2013 6 AM",
-    interstatePermit: "Verify state permit & border tax before booking (billed at actuals, not in quoted fare)",
+    interstatePermit: "Interstate permit charges, state entry taxes and border taxes are extra and billed at actuals (not included in the quoted fare).",
     tolls: "Actual highway toll receipts collected from customer"
   }
 };
 var get_tariff_default = defineTool4({
   name: "get_tariff",
   title: "Get tariff rates",
-  description: "Return CabsChennai.in tariff rates for one-way, round-trip, local packages, and airport transfers. All numbers match the on-site fare engine.",
+  description: "Return CabsChennai.in tariff rates for one-way, round-trip, local packages, and airport transfers. Numbers match the on-site fare engine.",
   inputSchema: {
     tripType: z3.enum(["one_way", "round_trip", "local", "airport", "all"]).optional().describe("Which tariff section to return. Defaults to 'all'.")
   },
