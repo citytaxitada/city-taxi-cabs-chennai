@@ -966,7 +966,10 @@ const Tariff = () => {
                         SUV
                       </TableHead>
                       <TableHead scope="col" className="font-semibold route-price">
-                        Maxi Cab
+                        Premium (Crysta)
+                      </TableHead>
+                      <TableHead scope="col" className="font-semibold route-price">
+                        Tempo (12)
                       </TableHead>
                     </TableRow>
                   </TableHeader>
@@ -981,7 +984,8 @@ const Tariff = () => {
                         <TableCell>{route.distance}</TableCell>
                         <TableCell className="route-price text-primary">{route.sedan}</TableCell>
                         <TableCell className="route-price">{route.suv}</TableCell>
-                        <TableCell className="route-price">{route.maxiCab}</TableCell>
+                        <TableCell className="route-price">{route.crysta}</TableCell>
+                        <TableCell className="route-price">{route.tempo}</TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
