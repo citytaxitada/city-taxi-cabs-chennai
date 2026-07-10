@@ -2,40 +2,46 @@ import { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Switch } from '@/components/ui/switch';
 import { Loader2, MapPin, Save } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { calculateFare, applyTariffOverride, type TariffRow } from '@/lib/pricing';
 
 interface OutstationPrice {
   id: string;
   trip_type: string;
   vehicle_type: string;
-  base_km: number;
-  base_price: number;
-  extra_per_km: number;
+  per_km: number;
   driver_bata: number;
+  margin: number;
+  garage_buffer_km: number;
+  min_km_per_day: number;
+  min_billable_km: number;
+  force_round_trip: boolean;
   is_active: boolean;
 }
 
 const VEHICLE_LABELS: Record<string, string> = {
-  sedan: 'Sedan (Dzire/Etios)',
-  suv: 'SUV (Innova/Crysta)',
-  maxi_cab: 'Maxi Cab (Tempo)',
+  sedan: 'Sedan — Swift Dzire / Aura',
+  suv: 'SUV — Ertiga / Xylo',
+  crysta: 'Crysta — Innova Crysta (Premium)',
+  tempo: 'Tempo Traveller (Round-trip only)',
 };
+
+const NUMERIC_FIELDS: (keyof OutstationPrice)[] = [
+  'per_km', 'driver_bata', 'margin', 'garage_buffer_km', 'min_km_per_day', 'min_billable_km',
+];
 
 export default function OutstationPricingManager() {
   const [pricing, setPricing] = useState<OutstationPrice[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [editedPricing, setEditedPricing] = useState<Record<string, Partial<OutstationPrice>>>({});
+  const [edited, setEdited] = useState<Record<string, Partial<OutstationPrice>>>({});
 
-  useEffect(() => {
-    fetchPricing();
-  }, []);
+  useEffect(() => { fetchPricing(); }, []);
 
   const fetchPricing = async () => {
     setLoading(true);
@@ -44,181 +50,157 @@ export default function OutstationPricingManager() {
       .select('*')
       .order('trip_type')
       .order('vehicle_type');
-
     if (error) {
       toast.error('Failed to load outstation pricing');
-      console.error(error);
     } else {
-      setPricing(data || []);
+      const rows = (data || []) as unknown as OutstationPrice[];
+      setPricing(rows);
+      applyTariffOverride(rows as unknown as TariffRow[]);
     }
     setLoading(false);
   };
 
   const handleFieldChange = (id: string, field: keyof OutstationPrice, value: string) => {
-    setEditedPricing((prev) => ({
+    setEdited((prev) => ({
       ...prev,
-      [id]: {
-        ...prev[id],
-        [field]: parseFloat(value) || 0,
-      },
+      [id]: { ...prev[id], [field]: parseFloat(value) || 0 },
     }));
   };
 
-  const handleSave = async (price: OutstationPrice) => {
-    const updates = editedPricing[price.id];
+  const handleSave = async (row: OutstationPrice) => {
+    const updates = edited[row.id];
     if (!updates || Object.keys(updates).length === 0) {
       toast.info('No changes to save');
       return;
     }
-
     setSaving(true);
     const { error } = await supabase
       .from('outstation_pricing')
-      .update(updates)
-      .eq('id', price.id);
-
+      .update(updates as never)
+      .eq('id', row.id);
     if (error) {
       toast.error('Failed to save');
     } else {
       toast.success('Pricing updated');
-      setEditedPricing((prev) => {
-        const newState = { ...prev };
-        delete newState[price.id];
-        return newState;
-      });
+      setEdited((prev) => { const n = { ...prev }; delete n[row.id]; return n; });
       fetchPricing();
     }
     setSaving(false);
   };
 
-  const handleToggleActive = async (price: OutstationPrice) => {
+  const handleToggleActive = async (row: OutstationPrice) => {
     const { error } = await supabase
       .from('outstation_pricing')
-      .update({ is_active: !price.is_active })
-      .eq('id', price.id);
-
-    if (error) {
-      toast.error('Failed to update');
-    } else {
-      fetchPricing();
-    }
+      .update({ is_active: !row.is_active } as never)
+      .eq('id', row.id);
+    if (error) toast.error('Failed to update');
+    else fetchPricing();
   };
 
-  const getValue = (price: OutstationPrice, field: keyof OutstationPrice) => {
-    return editedPricing[price.id]?.[field] ?? price[field];
-  };
+  const getValue = (row: OutstationPrice, field: keyof OutstationPrice) =>
+    edited[row.id]?.[field] ?? row[field];
+  const hasChanges = (id: string) =>
+    edited[id] && Object.keys(edited[id]).length > 0;
 
-  const hasChanges = (id: string) => {
-    return editedPricing[id] && Object.keys(editedPricing[id]).length > 0;
-  };
-
-  const calculateSamplePrice = (price: OutstationPrice, distance: number, days: number = 1) => {
-    const baseKm = getValue(price, 'base_km') as number;
-    const basePrice = getValue(price, 'base_price') as number;
-    const extraPerKm = getValue(price, 'extra_per_km') as number;
-    const bata = getValue(price, 'driver_bata') as number;
-
-    if (price.trip_type === 'one_way') {
-      const extraKm = Math.max(0, distance - baseKm);
-      return basePrice + (extraKm * extraPerKm);
-    } else {
-      const totalBaseKm = baseKm * days;
-      const extraKm = Math.max(0, distance - totalBaseKm);
-      return (basePrice * days) + (extraKm * extraPerKm) + (bata * days);
-    }
-  };
-
-  const renderPricingTable = (tripType: string) => {
-    const tripPricing = pricing.filter((p) => p.trip_type === tripType);
-
+  const renderTable = (tripType: string) => {
+    const rows = pricing.filter((p) => p.trip_type === tripType);
     return (
       <div className="space-y-4">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Vehicle</TableHead>
-              <TableHead>Base KM</TableHead>
-              <TableHead>Base Price (₹)</TableHead>
-              <TableHead>Extra/KM (₹)</TableHead>
-              <TableHead>Driver Bata (₹)</TableHead>
-              <TableHead>Active</TableHead>
-              <TableHead>Actions</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {tripPricing.map((price) => (
-              <TableRow key={price.id} className={!price.is_active ? 'opacity-50' : ''}>
-              <TableCell className="font-medium">
-                  {VEHICLE_LABELS[price.vehicle_type] || price.vehicle_type}
-                </TableCell>
-                <TableCell>
-                  <Input
-                    type="number"
-                    className="w-20"
-                    value={getValue(price, 'base_km') as number}
-                    onChange={(e) => handleFieldChange(price.id, 'base_km', e.target.value)}
-                  />
-                </TableCell>
-                <TableCell>
-                  <Input
-                    type="number"
-                    className="w-24"
-                    value={getValue(price, 'base_price') as number}
-                    onChange={(e) => handleFieldChange(price.id, 'base_price', e.target.value)}
-                  />
-                </TableCell>
-                <TableCell>
-                  <Input
-                    type="number"
-                    className="w-20"
-                    value={getValue(price, 'extra_per_km') as number}
-                    onChange={(e) => handleFieldChange(price.id, 'extra_per_km', e.target.value)}
-                  />
-                </TableCell>
-                <TableCell>
-                  <Input
-                    type="number"
-                    className="w-20"
-                    value={getValue(price, 'driver_bata') as number}
-                    onChange={(e) => handleFieldChange(price.id, 'driver_bata', e.target.value)}
-                  />
-                </TableCell>
-                <TableCell>
-                  <Switch
-                    checked={price.is_active}
-                    onCheckedChange={() => handleToggleActive(price)}
-                  />
-                </TableCell>
-                <TableCell>
-                  <Button
-                    size="sm"
-                    variant={hasChanges(price.id) ? 'default' : 'outline'}
-                    onClick={() => handleSave(price)}
-                    disabled={saving || !hasChanges(price.id)}
-                  >
-                    <Save className="h-4 w-4 mr-1" />
-                    Save
-                  </Button>
-                </TableCell>
+        <div className="overflow-x-auto">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Vehicle</TableHead>
+                <TableHead>₹/km</TableHead>
+                <TableHead>Driver Bata</TableHead>
+                <TableHead>Operational / Premium Charges</TableHead>
+                <TableHead>Garage Buffer km</TableHead>
+                {tripType === 'round_trip' && <TableHead>Min km/day</TableHead>}
+                {tripType === 'one_way' && <TableHead>Min billable km</TableHead>}
+                <TableHead>Active</TableHead>
+                <TableHead>Save</TableHead>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHeader>
+            <TableBody>
+              {rows.map((row) => (
+                <TableRow key={row.id} className={!row.is_active ? 'opacity-50' : ''}>
+                  <TableCell className="font-medium whitespace-nowrap">
+                    {VEHICLE_LABELS[row.vehicle_type] || row.vehicle_type}
+                  </TableCell>
+                  {(['per_km', 'driver_bata', 'margin', 'garage_buffer_km'] as const).map((f) => (
+                    <TableCell key={f}>
+                      <Input
+                        type="number"
+                        className="w-24"
+                        value={getValue(row, f) as number}
+                        onChange={(e) => handleFieldChange(row.id, f, e.target.value)}
+                      />
+                    </TableCell>
+                  ))}
+                  {tripType === 'round_trip' && (
+                    <TableCell>
+                      <Input
+                        type="number"
+                        className="w-24"
+                        value={getValue(row, 'min_km_per_day') as number}
+                        onChange={(e) => handleFieldChange(row.id, 'min_km_per_day', e.target.value)}
+                      />
+                    </TableCell>
+                  )}
+                  {tripType === 'one_way' && (
+                    <TableCell>
+                      <Input
+                        type="number"
+                        className="w-24"
+                        value={getValue(row, 'min_billable_km') as number}
+                        onChange={(e) => handleFieldChange(row.id, 'min_billable_km', e.target.value)}
+                      />
+                    </TableCell>
+                  )}
+                  <TableCell>
+                    <Switch
+                      checked={row.is_active}
+                      onCheckedChange={() => handleToggleActive(row)}
+                    />
+                  </TableCell>
+                  <TableCell>
+                    <Button
+                      size="sm"
+                      variant={hasChanges(row.id) ? 'default' : 'outline'}
+                      onClick={() => handleSave(row)}
+                      disabled={saving || !hasChanges(row.id)}
+                    >
+                      <Save className="h-4 w-4 mr-1" /> Save
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
 
-        {/* Sample Price Calculator */}
         <div className="bg-muted/50 rounded-lg p-4">
-          <h4 className="font-medium mb-2">Sample Price Preview</h4>
-          <div className="grid grid-cols-3 gap-4 text-sm">
-            {tripPricing.map((price) => (
-              <div key={price.id} className="space-y-1">
-                <p className="font-medium">{VEHICLE_LABELS[price.vehicle_type]?.split(' ')[0]}</p>
-                <p className="text-muted-foreground">
-                  {tripType === 'one_way' ? '200km' : '300km (1 day)'}: ₹
-                  {calculateSamplePrice(price, tripType === 'one_way' ? 200 : 300, 1).toLocaleString()}
-                </p>
-              </div>
-            ))}
+          <h4 className="font-medium mb-2">Sample Fare Preview (193 km)</h4>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
+            {(['sedan', 'suv', 'crysta', 'tempo'] as const).map((v) => {
+              const b = calculateFare({
+                serviceType: tripType === 'one_way' ? 'outstation_oneway' : 'outstation_roundtrip',
+                vehicleType: v,
+                distanceKm: 193,
+                days: 1,
+              });
+              return (
+                <div key={v} className="p-2 bg-background rounded border">
+                  <p className="font-semibold capitalize">{v}</p>
+                  <p className="text-lg font-bold text-primary">₹{b.total.toLocaleString('en-IN')}</p>
+                  <p className="text-[10px] text-muted-foreground">{b.formula}</p>
+                </div>
+              );
+            })}
           </div>
+          <p className="text-[11px] text-muted-foreground mt-2">
+            Note: sample uses in-memory values from this table. Save changes to persist.
+          </p>
         </div>
       </div>
     );
@@ -238,11 +220,10 @@ export default function OutstationPricingManager() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <MapPin className="h-5 w-5" />
-          Outstation Pricing
+          <MapPin className="h-5 w-5" /> Outstation Pricing
         </CardTitle>
         <CardDescription>
-          Configure one-way and round-trip pricing formulas
+          Central tariff for one-way and round-trip. Every quote, invoice, and AI response uses these values.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -253,19 +234,21 @@ export default function OutstationPricingManager() {
           </TabsList>
           <TabsContent value="one_way" className="mt-4">
             <div className="mb-4 p-3 bg-primary/5 rounded-lg text-sm">
-              <strong>Formula:</strong> Base Price + (Extra KM × Rate per KM)
-              <br />
-              <span className="text-muted-foreground">Driver Bata included in Base Price</span>
+              <strong>Formula:</strong> billableKm × ₹/km + Driver Bata + Operational Charges.<br />
+              <span className="text-muted-foreground">
+                Sedan / SUV / Crysta: minimum 130 km billable. Tempo one-way is auto-billed as round-trip.
+              </span>
             </div>
-            {renderPricingTable('one_way')}
+            {renderTable('one_way')}
           </TabsContent>
           <TabsContent value="round_trip" className="mt-4">
             <div className="mb-4 p-3 bg-primary/5 rounded-lg text-sm">
-              <strong>Formula:</strong> (Base Price × Days) + (Extra KM × Rate) + (Bata × Days)
-              <br />
-              <span className="text-muted-foreground">Base KM is per day minimum</span>
+              <strong>Formula:</strong> 1 day → (distance + buffer) × 2 × ₹/km + bata + operational.<br />
+              <span className="text-muted-foreground">
+                Multi-day: days × Min km/day × ₹/km + (bata × days) + operational.
+              </span>
             </div>
-            {renderPricingTable('round_trip')}
+            {renderTable('round_trip')}
           </TabsContent>
         </Tabs>
       </CardContent>
