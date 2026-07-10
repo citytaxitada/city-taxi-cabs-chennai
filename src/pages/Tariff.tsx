@@ -182,37 +182,43 @@ const popularRoutesPricing = routeDistances.map((r) => ({
 }));
 
 const Tariff = () => {
+  // Live per-vehicle worked-example strings — engine-derived.
+  const sedanMin = inr(owMinFare("sedan"));
+  const suvMin = inr(owMinFare("suv"));
+  const crystaMin = inr(owMinFare("crysta"));
+  const airportMin = inr(AIRPORT_SLABS.sedan[0].price);
+
   // Expanded FAQs for Google Q&A and Voice Search (AEO)
   const faqs = [
     {
       question: "What is the per km rate for outstation one-way drop from Chennai?",
       answer:
-        "Our outstation one-way drop rates are: Sedan ₹15/km (min 130 km = ₹2,450), SUV ₹22/km (min 130 km = ₹3,300), Maxi Cab ₹24/km (min 250 km = ₹6,000). Driver bata ₹500/day for Sedan, ₹700/day for SUV is included.",
+        `Our outstation one-way drop rates are: Sedan ${inr(ONEWAY_RATES.sedan.perKm)}/km (min ${ONEWAY_RATES.sedan.minBillableKm} km = ${sedanMin}), SUV ${inr(ONEWAY_RATES.suv.perKm)}/km (min ${ONEWAY_RATES.suv.minBillableKm} km = ${suvMin}), Premium SUV / Innova Crysta ${inr(ONEWAY_RATES.crysta.perKm)}/km (min ${ONEWAY_RATES.crysta.minBillableKm} km = ${crystaMin}). Driver allowance and operational charges are included in the fare shown.`,
     },
     {
       question: "How much does a cab from Chennai Airport to city cost?",
       answer:
-        "Chennai Airport sedan transfer starts at ₹800 (0-15 km) and goes up to ₹1,900 (0-60 km). SUV ranges ₹1,500-₹2,900 for the same distances. Night surcharge (10%) applies between 10 PM - 6 AM.",
+        `Chennai Airport sedan transfer starts at ${airportMin} (0-${AIRPORT_SLABS.sedan[0].maxKm} km). SUV starts at ${inr(AIRPORT_SLABS.suv[0].price)}, Innova Crysta at ${inr(AIRPORT_SLABS.crysta[0].price)}. Night surcharge (10%) applies between 10 PM - 6 AM.`,
     },
     {
       question: "What is included in the Local Chennai 8-hour package?",
       answer:
-        "Half Day: 6 hours / 60 km at ₹1,800 (Sedan/SUV). Full Day: 12 hours / 120 km at ₹3,300. Extra hours ₹150/hr, extra km ₹15-22/km. Toll, parking, and driver bata are included.",
+        `Half Day: 6 hours / 60 km at ${inr(LOCAL_PACKAGES["6hr-60km"].sedan)} (Sedan). Full Day: 12 hours / 120 km at ${inr(LOCAL_PACKAGES["12hr-120km"].sedan)}. Extra hours ₹150/hr, extra km ${inr(ONEWAY_RATES.sedan.perKm)}-${inr(ONEWAY_RATES.suv.perKm)}/km. Toll, parking, and driver allowance are included.`,
     },
     {
       question: "Are toll charges included in the cab fare?",
       answer:
-        "No, toll charges, parking fees, interstate permit charges (₹500-1,500), and hill station entry fees are additional and charged as per actuals during the journey.",
+        "No, toll charges, parking fees, interstate permit charges, and hill station entry fees are additional and charged as per actuals during the journey.",
     },
     {
       question: "What is the driver bata (allowance) for outstation trips?",
       answer:
-        "Driver bata is ₹500/day for Sedan, ₹700/day for SUV, and ₹1,000/day for Maxi Cab. For single-day trips exceeding 500 km, a flat ₹700 applies. This covers driver's food and night stay.",
+        `Driver allowance is ${inr(ONEWAY_RATES.sedan.driverBata)}/day for Sedan, ${inr(ONEWAY_RATES.suv.driverBata)}/day for SUV, ${inr(ONEWAY_RATES.crysta.driverBata)}/day for Premium SUV, and ${inr(ONEWAY_RATES.tempo.driverBata)}/day for Tempo Traveller. This covers driver's food and night stay.`,
     },
     {
       question: "What is the minimum fare for an outstation one-way trip?",
       answer:
-        "Minimum billing: Sedan ₹2,450 (130 km), SUV ₹3,300 (130 km), Maxi Cab ₹6,000 (250 km). This covers return fuel costs for the driver's empty return journey.",
+        `Minimum billing: Sedan ${sedanMin} (${ONEWAY_RATES.sedan.minBillableKm} km), SUV ${suvMin} (${ONEWAY_RATES.suv.minBillableKm} km), Premium SUV ${crystaMin} (${ONEWAY_RATES.crysta.minBillableKm} km). Tempo is always billed as a round trip.`,
     },
     {
       question: "What payment methods do you accept?",
@@ -232,12 +238,12 @@ const Tariff = () => {
     {
       question: "Can I book a round trip cab for multiple days?",
       answer:
-        "Yes! Multi-day round trips are charged at ₹15/km (Sedan), ₹18/km (SUV), ₹24/km (Maxi Cab) with 250 km/day minimum. Driver bata ₹500-700/day is additional.",
+        `Yes! Multi-day round trips are charged at ${inr(ROUNDTRIP_RATES.sedan.perKm)}/km Sedan, ${inr(ROUNDTRIP_RATES.suv.perKm)}/km SUV, ${inr(ROUNDTRIP_RATES.crysta.perKm)}/km Premium SUV, ${inr(ROUNDTRIP_RATES.tempo.perKm)}/km Tempo — 250 km/day minimum. Driver allowance is additional.`,
     },
     {
       question: "What vehicles are available for outstation trips?",
       answer:
-        "Sedan: Maruti Ciaz, Swift Dzire, Hyundai Aura, Xcent, Toyota Etios (4 pax, 3 bags). SUV: Toyota Innova, Crysta, Rumion, Mahindra Xylo, Maruti Ertiga (5 pax, 4 bags). Maxi Cab: Tempo Traveller (12-14 pax, 12 bags). All are AC, well-maintained vehicles.",
+        "Sedan: Maruti Swift Dzire, Hyundai Aura, Toyota Etios (4 pax, 3 bags). SUV: Toyota Innova, Ertiga, Rumion (6/7 pax, 4 bags). Premium SUV: Toyota Innova Crysta (6/7 pax, captain seats). Tempo Traveller (12-14 pax). All are AC.",
     },
     {
       question: "Is night surcharge applicable and how much?",
@@ -247,17 +253,22 @@ const Tariff = () => {
     {
       question: "Do you provide AC cabs only or non-AC also?",
       answer:
-        "All our cabs are fully air-conditioned. We do not operate non-AC vehicles. Climate-controlled comfort is guaranteed for all journeys, including summer travel.",
+        "All our cabs are fully air-conditioned. We do not operate non-AC vehicles.",
     },
     {
       question: "What is the fare from Chennai to Tirupati?",
       answer:
-        "Chennai to Tirupati (135 km, 2.5 hrs): Sedan ₹3,500+, SUV ₹6,700+, Maxi Cab ₹15,700+. Toll ₹500-700, permit ₹500 extra. Same-day return and VIP darshan packages available.",
+        (() => {
+          const s = calculateFare({ serviceType: "outstation_oneway", vehicleType: "sedan", distanceKm: 140 }).total;
+          const u = calculateFare({ serviceType: "outstation_oneway", vehicleType: "suv", distanceKm: 140 }).total;
+          const c = calculateFare({ serviceType: "outstation_oneway", vehicleType: "crysta", distanceKm: 140 }).total;
+          return `Chennai to Tirupati (140 km, 2.5 hrs): Sedan ${inr(s)}, SUV ${inr(u)}, Premium SUV ${inr(c)}. Toll and permit extra. Same-day return packages available.`;
+        })(),
     },
     {
-      question: "Do you provide Tempo Traveller or Maxi Cab for groups?",
+      question: "Do you provide Tempo Traveller for groups?",
       answer:
-        "Yes! 12-seater and 14-seater Tempo Travellers available for groups, weddings, corporate events, and pilgrim tours. Rates: ₹24/km, ₹6,000 base (250 km minimum).",
+        `Yes — 12-seater Tempo Traveller at ${inr(ONEWAY_RATES.tempo.perKm)}/km. Tempo is always billed as round trip (auto round-trip for one-way searches) with driver allowance ${inr(ONEWAY_RATES.tempo.driverBata)}/day.`,
     },
   ];
 
