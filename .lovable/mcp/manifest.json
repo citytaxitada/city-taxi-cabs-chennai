@@ -100,7 +100,7 @@
       {
         "name": "get_tariff",
         "title": "Get tariff rates",
-        "description": "Return CabsChennai.in tariff rates for one-way, round-trip, local packages, and airport transfers. All numbers match the on-site fare engine.",
+        "description": "Return CabsChennai.in tariff rates for one-way, round-trip, local packages, and airport transfers. Numbers match the on-site fare engine.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
