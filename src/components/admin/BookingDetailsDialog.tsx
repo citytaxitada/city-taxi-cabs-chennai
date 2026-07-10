@@ -74,7 +74,7 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
   const [pickups, setPickups] = useState<Stop[]>([{ id: Date.now(), value: '' }]);
   const [drops, setDrops] = useState<Stop[]>([{ id: Date.now() + 1, value: '' }]);
   const [notifyOpen, setNotifyOpen] = useState(false);
-  const [notify, setNotify] = useState({ email: true, sms: false, whatsapp: false, invoice: false });
+  const [notify, setNotify] = useState({ email: false, sms: false, whatsapp: false, invoice: false });
 
   const [form, setForm] = useState({
     customer_name: '',
