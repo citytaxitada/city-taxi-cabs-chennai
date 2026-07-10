@@ -844,13 +844,13 @@ const Tariff = () => {
                         Base Km/Day
                       </TableHead>
                       <TableHead scope="col" className="font-semibold">
-                        Base Price
-                      </TableHead>
-                      <TableHead scope="col" className="font-semibold">
-                        Extra Per Km
+                        Per Km
                       </TableHead>
                       <TableHead scope="col" className="font-semibold">
                         Driver Bata
+                      </TableHead>
+                      <TableHead scope="col" className="font-semibold">
+                        Garage Buffer
                       </TableHead>
                       <TableHead scope="col" className="font-semibold">
                         Capacity
@@ -862,9 +862,9 @@ const Tariff = () => {
                       <TableRow key={index}>
                         <TableCell className="font-medium">{item.vehicle}</TableCell>
                         <TableCell>{item.baseKmDay}</TableCell>
-                        <TableCell className="text-primary font-semibold">{item.basePrice}</TableCell>
-                        <TableCell>{item.extraKm}</TableCell>
+                        <TableCell className="text-primary font-semibold">{item.perKm}</TableCell>
                         <TableCell>{item.driverBata}</TableCell>
+                        <TableCell>{item.garage}</TableCell>
                         <TableCell>
                           <span className="flex items-center gap-1">
                             <Users className="h-4 w-4" />
