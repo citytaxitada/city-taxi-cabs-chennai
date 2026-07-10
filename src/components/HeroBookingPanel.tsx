@@ -562,7 +562,7 @@ const HeroBookingPanel = () => {
 
         {/* Modals - Only render when needed */}
         {showQuotationModal && <Suspense fallback={null}>
-            <QuotationModal open={showQuotationModal} onClose={() => setShowQuotationModal(false)} onSelectVehicle={handleVehicleSelect} distance={distance} duration={duration} serviceType={serviceType} adults={parseInt(adults)} rentalPackage={rentalPackage} />
+            <QuotationModal open={showQuotationModal} onClose={() => setShowQuotationModal(false)} onSelectVehicle={handleVehicleSelect} distance={distance} duration={duration} serviceType={serviceType} adults={parseInt(adults)} rentalPackage={rentalPackage} pickup={pickupLocations} dropoff={dropoffLocations} />
           </Suspense>}
 
         {showBookingForm && <Suspense fallback={null}>
