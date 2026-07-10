@@ -900,13 +900,16 @@ const Tariff = () => {
                         Package
                       </TableHead>
                       <TableHead scope="col" className="font-semibold">
-                        Sedan (4 Seats)
+                        Sedan (4)
                       </TableHead>
                       <TableHead scope="col" className="font-semibold">
-                        SUV (6/7 Seats)
+                        SUV (6/7)
                       </TableHead>
                       <TableHead scope="col" className="font-semibold">
-                        Maxi Cab (12 Seats)
+                        Premium (Crysta)
+                      </TableHead>
+                      <TableHead scope="col" className="font-semibold">
+                        Tempo (12)
                       </TableHead>
                     </TableRow>
                   </TableHeader>
@@ -916,7 +919,8 @@ const Tariff = () => {
                         <TableCell className="font-medium">{item.package}</TableCell>
                         <TableCell className="text-primary font-semibold">{item.sedan}</TableCell>
                         <TableCell className="text-primary font-semibold">{item.suv}</TableCell>
-                        <TableCell>{item.maxiCab}</TableCell>
+                        <TableCell className="text-primary font-semibold">{item.crysta}</TableCell>
+                        <TableCell className="text-primary font-semibold">{item.tempo}</TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
