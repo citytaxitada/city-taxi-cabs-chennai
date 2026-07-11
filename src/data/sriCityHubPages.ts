@@ -34,11 +34,11 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     sections: [
       {
         heading: "Why choose us for MAA → Sri City transfers",
-        body: "Foxconn, Daikin, Isuzu, Kellogg's, Mondelez and Krea University travellers book through City Cabs because every airport pickup includes real-time flight tracking, a 45-minute free waiting window after landing, name placards at the arrival gate, and police-verified chauffeurs trained for SEZ gate protocols.",
+        body: "Kimberly-Clark, Daikin, Isuzu, Kellogg's, Mondelez and Krea University travellers book through City Cabs because every airport pickup includes real-time flight tracking, a 45-minute free waiting window after landing, name placards at the arrival gate, and police-verified chauffeurs trained for SEZ gate protocols.",
       },
       {
         heading: "Pickup zones at Chennai Airport",
-        body: "We pick up from both Terminal 1 (domestic) and Terminal 4 (international) at the designated taxi bays. Pre-paid corporate accounts receive a meet-and-greet at the arrival gate with KREA / Foxconn / Daikin signage on request.",
+        body: "We pick up from both Terminal 1 (domestic) and Terminal 4 (international) at the designated taxi bays. Pre-paid corporate accounts receive a meet-and-greet at the arrival gate with KREA / Kimberly-Clark / Daikin signage on request.",
       },
       {
         heading: "Drop-off coverage inside Sri City",
@@ -81,7 +81,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
       },
       {
         heading: "Group transfers and luggage",
-        body: "Innova Crysta seats 7 with 5 large suitcases. The 12-seater Tempo Traveller fits 12 passengers + 12 suitcases — ideal for Krea student batches, Foxconn shift batches and corporate offsite returns.",
+        body: "Innova Crysta seats 7 with 5 large suitcases. The 12-seater Tempo Traveller fits 12 passengers + 12 suitcases — ideal for Krea student batches, Kimberly-Clark shift batches and corporate offsite returns.",
       },
       {
         heading: "Female-passenger safety protocol",
@@ -105,11 +105,11 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     slug: "sri-city-employee-transport",
     title: "Sri City Employee Transport | SEZ Shift Cab · Monthly Contract",
     description:
-      "Sri City SEZ employee shift transport — sedans, SUVs, 12-seater Tempo Travellers. Monthly contract, GST billing, female-safe protocol. Foxconn, Daikin, Isuzu, Krea.",
+      "Sri City SEZ employee shift transport — sedans, SUVs, 12-seater Tempo Travellers. Monthly contract, GST billing, female-safe protocol. Kimberly-Clark, Daikin, Isuzu, Krea.",
     h1: "Sri City SEZ Employee Transport",
     badges: ["Monthly Contract", "Shift Logistics", "Female-Safe", "GST Billed"],
     intro:
-      "We operate dedicated employee transport for Sri City SEZ tenants — Foxconn, Daikin, Isuzu, Kellogg's, Mondelez, Colgate-Palmolive and Krea University. Sedans, SUVs and 12-seater Tempo Travellers run general and night shifts across Tada, Naidupet, Sullurupeta and Sri City housing with monthly billing and GST invoicing.",
+      "We operate dedicated employee transport for Sri City SEZ tenants — Kimberly-Clark, Daikin, Isuzu, Kellogg's, Mondelez, Colgate-Palmolive and Krea University. Sedans, SUVs and 12-seater Tempo Travellers run general and night shifts across Tada, Naidupet, Sullurupeta and Sri City housing with monthly billing and GST invoicing.",
     highlights: [
       { label: "Fleet Size", value: "30+ vehicles" },
       { label: "Shift Types", value: "General / 2-shift / 3-shift / Night" },
@@ -138,7 +138,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     ],
     faqs: [
       { q: "What is the minimum monthly commitment?", a: "30 trips per month. Below that, hourly local rental packages are more cost-effective." },
-      { q: "Do you support 3-shift rotating schedules?", a: "Yes — including Foxconn-style 3×8 schedules. Drivers are rotated to comply with statutory rest hours." },
+      { q: "Do you support 3-shift rotating schedules?", a: "Yes — including Kimberly-Clark-style 3×8 schedules. Drivers are rotated to comply with statutory rest hours." },
       { q: "Is GST invoicing included?", a: "Yes. Monthly consolidated GST invoice with trip-level appendix is delivered by the 5th of each month." },
     ],
     ctaLabel: "Request Employee Transport Quote",
@@ -147,7 +147,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     slug: "sri-city-vendor-transport",
     title: "Sri City Vendor Transport | Supplier Cab · GST Billed",
     description:
-      "Vendor & supplier cab service for Sri City SEZ — Foxconn, Daikin, Kellogg's vendor visits. Sedan ₹15/km, SUV ₹18/km, GST invoice, on-time SLA.",
+      "Vendor & supplier cab service for Sri City SEZ — Kimberly-Clark, Daikin, Kellogg's vendor visits. Sedan ₹15/km, SUV ₹18/km, GST invoice, on-time SLA.",
     h1: "Sri City Vendor & Supplier Cab",
     badges: ["Vendor Pickups", "GST Invoice", "On-Time SLA", "Multi-Stop"],
     intro:
@@ -180,7 +180,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     ],
     faqs: [
       { q: "Can you pick up a supplier from Chennai Airport directly to Sri City?", a: "Yes — MAA → Sri City SEZ vendor gate sedan ₹2,800, SUV ₹3,800, with name placard and GST invoice." },
-      { q: "Do you have COI on file for SEZ tenants?", a: "Yes — COI is on file with Foxconn, Daikin, Isuzu and Krea. New tenants can request a COI within 48 hours." },
+      { q: "Do you have COI on file for SEZ tenants?", a: "Yes — COI is on file with Kimberly-Clark, Daikin, Isuzu and Krea. New tenants can request a COI within 48 hours." },
       { q: "Is night-time vendor pickup safe?", a: "Yes — police-verified drivers, GPS tracking, female assistant escort optional. Night charge ₹300 (10 PM–6 AM)." },
     ],
     ctaLabel: "Book Vendor Transport",
@@ -189,11 +189,11 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     slug: "sri-city-factory-visit-taxi",
     title: "Sri City Factory Visit Taxi | Plant Tour Cab · 8 hrs ₹2,800",
     description:
-      "Sri City factory visit taxi — Foxconn, Daikin, Isuzu, Kellogg's plant tours. 8 hr / 80 km sedan ₹2,800, SUV ₹3,800, Tempo ₹5,200. Multi-plant routing.",
+      "Sri City factory visit taxi — Kimberly-Clark, Daikin, Isuzu, Kellogg's plant tours. 8 hr / 80 km sedan ₹2,800, SUV ₹3,800, Tempo ₹5,200. Multi-plant routing.",
     h1: "Sri City Factory & Plant Visit Taxi",
     badges: ["8 hr / 80 km", "Multi-Plant Routing", "Gate Pass Assist", "GST Invoice"],
     intro:
-      "City Cabs runs structured factory visit and plant tour cabs for Sri City SEZ — covering Foxconn, Daikin, Isuzu, Kellogg's, Mondelez, Colgate-Palmolive and Tata Coffee. The standard package is 8 hr / 80 km at ₹2,800 sedan, ₹3,800 SUV or ₹5,200 Tempo Traveller, with multi-plant routing and gate-pass coordination handled by the driver.",
+      "City Cabs runs structured factory visit and plant tour cabs for Sri City SEZ — covering Kimberly-Clark, Daikin, Isuzu, Kellogg's, Mondelez, Colgate-Palmolive and Tata Coffee. The standard package is 8 hr / 80 km at ₹2,800 sedan, ₹3,800 SUV or ₹5,200 Tempo Traveller, with multi-plant routing and gate-pass coordination handled by the driver.",
     highlights: [
       { label: "Standard Package", value: "8 hr / 80 km" },
       { label: "Sedan Fare", value: "₹2,800 all-in" },
@@ -203,15 +203,15 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     sections: [
       {
         heading: "Single-plant audit visits",
-        body: "Half-day (4 hr / 40 km) sedan ₹1,400 for a single Foxconn or Daikin plant audit. Driver coordinates with security for gate-pass, waits at visitor parking, and returns when the audit completes.",
+        body: "Half-day (4 hr / 40 km) sedan ₹1,400 for a single Kimberly-Clark or Daikin plant audit. Driver coordinates with security for gate-pass, waits at visitor parking, and returns when the audit completes.",
       },
       {
         heading: "Multi-plant procurement tours",
-        body: "Day-long procurement tours commonly route Foxconn → Daikin → Kellogg's → Mondelez. Full 8 hr / 80 km package is enough for 3–4 plant stops with 30-min meeting buffers; extra km at ₹15/km sedan or ₹18/km SUV.",
+        body: "Day-long procurement tours commonly route Kimberly-Clark → Daikin → Kellogg's → Mondelez. Full 8 hr / 80 km package is enough for 3–4 plant stops with 30-min meeting buffers; extra km at ₹15/km sedan or ₹18/km SUV.",
       },
       {
         heading: "Student & academic visits (Krea)",
-        body: "Krea University student plant visits to Foxconn, Isuzu and Kellogg's are organised regularly. Tempo Traveller (12 seats) at ₹5,200 covers the full day with safety briefing for student groups.",
+        body: "Krea University student plant visits to Kimberly-Clark, Isuzu and Kellogg's are organised regularly. Tempo Traveller (12 seats) at ₹5,200 covers the full day with safety briefing for student groups.",
       },
     ],
     fares: [
@@ -235,7 +235,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     h1: "Sri City Executive Cab Service",
     badges: ["Innova Crysta", "CEO Transport", "Discreet Drivers", "Premium SUV"],
     intro:
-      "Sri City executive cab service for visiting CEOs, board members and senior leadership of Foxconn, Daikin, Isuzu, Kellogg's, Mondelez and Krea University. Innova Crysta and premium SUVs, discreet uniformed drivers, complimentary bottled water and a strict NDA-style confidentiality protocol on conversations.",
+      "Sri City executive cab service for visiting CEOs, board members and senior leadership of Kimberly-Clark, Daikin, Isuzu, Kellogg's, Mondelez and Krea University. Innova Crysta and premium SUVs, discreet uniformed drivers, complimentary bottled water and a strict NDA-style confidentiality protocol on conversations.",
     highlights: [
       { label: "Primary Vehicle", value: "Innova Crysta" },
       { label: "Per KM", value: "₹20 (outstation)" },

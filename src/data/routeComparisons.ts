@@ -72,7 +72,7 @@ export const routeComparisons: Record<string, RouteComparisonSet> = {
         sedanFareRupees: 3000,
         bestVehicle: "Sedan",
         bestSeason: "Year-round",
-        idealFor: "Foxconn / Kobelco corporate visits, Krea University",
+        idealFor: "Kimberly-Clark / Daikin corporate visits, Krea University",
       },
     ],
     lastReviewed: today,

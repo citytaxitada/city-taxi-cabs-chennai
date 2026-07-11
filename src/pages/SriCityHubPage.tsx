@@ -273,7 +273,7 @@ const SriCityHubPage = () => {
               <div className="p-3 rounded-lg border">
                 <Building2 className="w-5 h-5 mx-auto text-primary mb-1" />
                 <p className="font-medium">Corporate Billing</p>
-                <p className="text-xs text-muted-foreground">Foxconn, Daikin, Isuzu, Krea</p>
+                <p className="text-xs text-muted-foreground">Kimberly-Clark, Daikin, LG, Krea</p>
               </div>
               <div className="p-3 rounded-lg border">
                 <Phone className="w-5 h-5 mx-auto text-primary mb-1" />
