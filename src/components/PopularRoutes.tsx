@@ -52,7 +52,7 @@ const priorityRoutes = [
     fareFrom: "₹2,800",
     badge: "Corporate Hub",
     badgeIcon: Sparkles,
-    tagline: "SEZ employee transport · Foxconn · KREA · 24/7",
+    tagline: "SEZ employee transport · Kimberly-Clark · KREA · 24/7",
   },
 ];
 

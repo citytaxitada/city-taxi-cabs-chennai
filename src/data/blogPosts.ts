@@ -663,10 +663,10 @@ export const blogPosts: BlogPost[] = [
       { name: 'Chennai Egmore Railway Station', lat: 13.0732, lng: 80.2609, type: 'TrainStation' },
       { name: 'Sullurupeta Railway Station', lat: 13.6754, lng: 79.9224, type: 'TrainStation' },
       { name: 'Koyambedu CMBT', lat: 13.0688, lng: 80.1939, type: 'Place' },
-      { name: 'Foxconn India (Sri City)', lat: 13.5500, lng: 79.9833, type: 'Place' },
+      { name: 'Kimberly-Clark (Sri City)', lat: 13.5500, lng: 79.9833, type: 'Place' },
     ],
     intro:
-      'Sri City is a 7,500-acre integrated business and education hub on NH-16, 55 km north of Chennai across the Andhra Pradesh border. It is home to 190+ companies — Foxconn, Daikin, Isuzu, Mondelez, Kellogg\'s, Colgate — and to KREA University (founded as IFMR at Sri City in 2015, renamed KREA in 2018) which now hosts more than 2,000 students from every state in India and 12+ countries. This guide explains every way to reach Sri City from Chennai, why the fixed-fare cab is the easiest option, and how City Cabs Chennai — operating the Chennai ↔ Sri City corridor for 11+ years since IFMR opened — handles airport pickups, MGR Central transfers, parent visits and our female-student safety protocol.',
+      'Sri City is a 7,500-acre integrated business and education hub on NH-16, 55 km north of Chennai across the Andhra Pradesh border. It is home to 190+ companies — Kimberly-Clark, Daikin, LG Electronics, Isuzu, Mondelez, Kellogg\'s, Colgate, PepsiCo, Panasonic, Havells — and to KREA University (founded as IFMR at Sri City in 2015, renamed KREA in 2018) which now hosts more than 2,000 students from every state in India and 12+ countries. This guide explains every way to reach Sri City from Chennai, why the fixed-fare cab is the easiest option, and how City Cabs Chennai — operating the Chennai ↔ Sri City corridor for 11+ years since IFMR opened — handles airport pickups, MGR Central transfers, parent visits and our female-student safety protocol.',
     tldr: [
       'Distance: 55 km north of Chennai on NH-16 · ~1 hour 15 minutes',
       'Options: Train (Sullurupeta + last-mile cab), APSRTC bus, or direct cab — cab wins on door-to-door speed and safety',
@@ -676,7 +676,7 @@ export const blogPosts: BlogPost[] = [
     ],
     sections: [
       { heading: 'Sri City at a glance', id: 'sri-city-overview', body: [
-        'Sri City is a planned multi-product Special Economic Zone (SEZ) and Domestic Tariff Area straddling the Tada mandal of Tirupati district, Andhra Pradesh. It sits 55 km north of Chennai city on the Chennai–Kolkata NH-16 (formerly NH-5) corridor — close enough for daily commute, far enough to feel like a separate township. Inside the gated complex you\'ll find Foxconn (iPhone assembly), Daikin, Isuzu Motors, Mondelez, Kellogg\'s, Colgate-Palmolive, Pepsi, BIC, Mitsubishi Electric — alongside KREA University and the Indian School of Business (ISB) executive education campus.',
+        'Sri City is a planned multi-product Special Economic Zone (SEZ) and Domestic Tariff Area straddling the Tada mandal of Tirupati district, Andhra Pradesh. It sits 55 km north of Chennai city on the Chennai–Kolkata NH-16 (formerly NH-5) corridor — close enough for daily commute, far enough to feel like a separate township. Inside the gated complex you\'ll find Kimberly-Clark, Daikin, Daikin Aluminium, LG Electronics, Isuzu Motors, Mondelez, Kellogg\'s, Colgate-Palmolive, PepsiCo, Panasonic, Havells, Blue Star, Thermax, PG Technoplast, Solum India Hightech, BIC, Mitsubishi Electric — alongside KREA University and the Indian School of Business (ISB) executive education campus.',
         'For travellers from Chennai the practical reference points are the Sri City Main Gate (NH-16 km 79) and the KREA University campus, 2 km inside the gate.',
       ] },
       { heading: 'Distance, drive time & all transport options', id: 'transport-options', body: [
@@ -747,7 +747,7 @@ export const blogPosts: BlogPost[] = [
         'Safe-drop confirmation call placed to the student and to one parent number on completion.',
       ] },
       { heading: 'How City Cabs Chennai takes you there safely', id: 'safe-cab', body: [
-        'The Chennai ↔ Sri City route is short on distance but long on responsibility — first-year students travelling solo, senior parents flying in for convocation, corporate visitors heading to a Foxconn audit. City Cabs Chennai has been operating this exact 55 km corridor for 11+ years since 2015 with a verified driver pool, inter-state permits always pre-paid, GST-compliant invoicing and 24/7 dispatch. Fixed prices, no hidden charges, no surge. So whether it is a KREA first-day arrival from Guwahati, a parent visit from Dubai or an early-morning Foxconn shift, City Cabs takes you there safely, on time and with the care that makes a long journey feel short.',
+        'The Chennai ↔ Sri City route is short on distance but long on responsibility — first-year students travelling solo, senior parents flying in for convocation, corporate visitors heading to a Kimberly-Clark or Daikin audit. City Cabs Chennai has been operating this exact 55 km corridor for 11+ years since 2015 with a verified driver pool, inter-state permits always pre-paid, GST-compliant invoicing and 24/7 dispatch. Fixed prices, no hidden charges, no surge. So whether it is a KREA first-day arrival from Guwahati, a parent visit from Dubai or an early-morning Foxconn shift, City Cabs takes you there safely, on time and with the care that makes a long journey feel short.',
       ] },
     ],
     faqs: [

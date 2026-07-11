@@ -263,7 +263,7 @@ export const destinationKnowledge: Record<string, DestinationKnowledge> = {
       teaStops: ["Ponneri tea stall (km 23)", "Tada highway dhaba (km 60)"],
     },
     overview: {
-      summary: "Sri City is a 7500-acre integrated business city in Tirupati district of Andhra Pradesh, 55 km north of Chennai Airport. Houses Foxconn, Isuzu, Cadbury, Kobelco, Colgate-Palmolive, Kellogg's and 200+ global manufacturers. Daily commuter taxi volume from Chennai is the highest of any corporate corridor.",
+      summary: "Sri City is a 7500-acre integrated business city in Tirupati district of Andhra Pradesh, 55 km north of Chennai Airport. Houses Kimberly-Clark, Isuzu, Cadbury, Kobelco, Colgate-Palmolive, Kellogg's and 200+ global manufacturers. Daily commuter taxi volume from Chennai is the highest of any corporate corridor.",
       weatherGuide: "Coastal tropical — hot April-June (35-40°C), monsoon Oct-Dec (cyclone watch), pleasant Jan-March.",
       roadCondition: "NH16 is excellent 6-lane concrete. Tada exit ramp and service road into Sri City are smooth single-lane (slow during 8-9 AM shift change).",
       weekendTrafficPattern: "Weekdays 7-9 AM outbound from Chennai sees corporate-cab convoys at Ponneri. Sundays are mostly free.",
@@ -293,7 +293,7 @@ export const destinationKnowledge: Record<string, DestinationKnowledge> = {
     faqs: [
       { question: "What is the fixed fare from Chennai to Sri City for a sedan?", answer: "₹3,000 one-way for sedan (Swift Dzire, Etios) from Chennai city limits to any Sri City company gate. Toll ₹110 extra (one-way). SUV ₹4,200, Tempo Traveller ₹6,500. No surge pricing." },
       { question: "Do you have a Sri City entry permit?", answer: "Yes — our drivers have valid Sri City gate passes for all 200+ companies. You only need to share host company name + employee/visitor ID at booking. We pre-authorize the gate-pass." },
-      { question: "Can the cab drop directly at the company building inside Sri City?", answer: "Yes — Sri City is a 7500-acre campus with internal roads. Our driver will drop you at the specific company's main lobby (Foxconn, Isuzu, Cadbury, Kobelco, Kellogg's etc.) — no walking required." },
+      { question: "Can the cab drop directly at the company building inside Sri City?", answer: "Yes — Sri City is a 7500-acre campus with internal roads. Our driver will drop you at the specific company's main lobby (Kimberly-Clark, Isuzu, Cadbury, Kobelco, Kellogg's etc.) — no walking required." },
       { question: "Is there a Sri City to Chennai Airport return service?", answer: "Yes — Sri City to MAA (Chennai Airport) sedan one-way is ₹3,000 + toll ₹110. We pre-stage cabs at Sri City for outbound corporate travellers (book min 4 hrs before flight)." },
       { question: "What is the best route from Chennai Airport (MAA) to Sri City?", answer: "MAA → Outer Ring Road → NH16 (Chennai-Kolkata) → Tada exit → Sri City. Total 55 km, 1 hr 15 min. We avoid Anna Nagar / OMR routes which add 30+ min." },
       { question: "Are night-shift cabs available from Sri City to Chennai?", answer: "Yes — high-volume 9 PM, 11 PM and 1 AM pickup slots from Sri City to Chennai/OMR/Adyar/Anna Nagar. Female safety: GPS-tracked + driver verification + emergency button in cab." },

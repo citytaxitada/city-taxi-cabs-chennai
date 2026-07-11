@@ -545,7 +545,7 @@ const Sullurupeta = () => {
               </CardHeader>
               <CardContent className="space-y-3">
                 <p style={{ textAlign: "justify" }}>
-                  Sullurpet's economy is anchored by the <strong>Sri City SEZ</strong> (Isuzu, Foxconn, Colgate, Pepsi, Kobelco, Alstom, Kellogg's), ISRO SHAR ancillary services, aquaculture, salt pans along the Pulicat lagoon, and the bustling sea-food trade. The town is the trading hub for surrounding villages like Tada, Doravarisatram, Pellakuru, Vakadu, Ojili and Naidupet.
+                  Sullurpet's economy is anchored by the <strong>Sri City SEZ</strong> (Kimberly-Clark, Daikin, LG Electronics, Isuzu, Colgate, PepsiCo, Kobelco, Alstom, Kellogg's, Panasonic, Havells, Thermax), ISRO SHAR ancillary services, aquaculture, salt pans along the Pulicat lagoon, and the bustling sea-food trade. The town is the trading hub for surrounding villages like Tada, Doravarisatram, Pellakuru, Vakadu, Ojili and Naidupet.
                 </p>
                 <p style={{ textAlign: "justify" }}>
                   Major agricultural activities in the mandal include paddy, sugarcane, groundnut and pulses. Coastal villages run extensive <strong>shrimp and prawn aquaculture farms</strong>. The Pulicat lagoon ecosystem supports artisanal fishing communities and the famed Pulicat dry-fish market.

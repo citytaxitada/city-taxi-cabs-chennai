@@ -15,7 +15,7 @@ export interface ClusterIntent {
 export const sriCityIntent: ClusterIntent = {
   heading: "Sri City Distance & Fare from Chennai, Tada, Krea University",
   intro:
-    "Sri City (SEZ) is 90 km north of Chennai on NH-16, just past Tada in Andhra Pradesh. The drive takes 1 hr 45 min – 2 hr 15 min depending on Redhills and Gummidipoondi traffic. Chennai Airport (MAA) to Sri City is 95 km / 2 hr 15 min via ORR + NH-16. Below are exact distances and one-way fares used by City Cabs Chennai for 24/7 verified sedan/SUV transfers — Krea University, Foxconn, Kellogg's, Isuzu, Colgate, Pepsi and Mondelez gates included.",
+    "Sri City (SEZ) is 90 km north of Chennai on NH-16, just past Tada in Andhra Pradesh. The drive takes 1 hr 45 min – 2 hr 15 min depending on Redhills and Gummidipoondi traffic. Chennai Airport (MAA) to Sri City is 95 km / 2 hr 15 min via ORR + NH-16. Below are exact distances and one-way fares used by City Cabs Chennai for 24/7 verified sedan/SUV transfers — Krea University, Kimberly-Clark, Kellogg's, Isuzu, Colgate, Pepsi and Mondelez gates included.",
   distanceRows: [
     { from: "Chennai (T.Nagar)", to: "Sri City Main Gate", distance: "90 km", drive: "2 hr", sedan: "₹3,000", suv: "₹4,500" },
     { from: "Chennai Airport (MAA)", to: "Sri City / Krea", distance: "95 km", drive: "2 hr 15 min", sedan: "₹3,200", suv: "₹4,800" },
@@ -31,7 +31,7 @@ export const sriCityIntent: ClusterIntent = {
     { q: "Which is the nearest airport to Krea University Sri City?", a: "Chennai International Airport (MAA) is the nearest airport to Krea University — 95 km / 2 hr 15 min via NH-16. Tirupati Airport (TIR) is 80 km away but has fewer connections. We run scheduled Krea student & parent transfers from MAA." },
     { q: "How far is Tada railway station from Sri City?", a: "Tada railway station is 12 km / 20 minutes from Sri City main gate. Sedan pickup ₹600, SUV ₹900. Drivers track Howrah Mail, Coromandel Express and Tirupati passenger arrivals for on-time pickups." },
     { q: "What is the Sri City to Chennai cab fare?", a: "Sri City to Chennai one-way drop fare is ₹3,000 (sedan, 4+1) and ₹4,500 (SUV, 6+1) — all-inclusive of toll, AP entry and driver bata. Round trip starts at ₹14/km sedan with 250 km/day cap." },
-    { q: "Does City Cabs serve all Sri City company gates?", a: "Yes. We pick up & drop at all Sri City SEZ gates — Foxconn, Kellogg's, Isuzu, Colgate, Pepsi, Mondelez, Hero MotoCorp, Cadbury, Alstom and the Krea University academic block. Pre-booked badged drivers for vendor and visitor entries." },
+    { q: "Does City Cabs serve all Sri City company gates?", a: "Yes. We pick up & drop at all Sri City SEZ gates — Kimberly-Clark, Kellogg's, Isuzu, Colgate, Pepsi, Mondelez, Hero MotoCorp, Cadbury, Alstom and the Krea University academic block. Pre-booked badged drivers for vendor and visitor entries." },
   ],
 };
 
@@ -49,7 +49,7 @@ export const sullurupetaIntent: ClusterIntent = {
   ],
   faqs: [
     { q: "What is the Sullurupeta to Chennai Airport distance?", a: "Sullurupeta to Chennai Airport (MAA) is 85 km via NH-16 — 1 hr 45 min to 2 hr 15 min by cab depending on Tada toll and Redhills traffic. Sedan one-way ₹2,500, SUV ₹4,000, all toll included." },
-    { q: "What is the Sri City to Sullurupeta distance?", a: "Sri City to Sullurupeta is 20 km / 30 minutes via NH-16 service road. Sedan ₹750, SUV ₹1,100 — used daily by Foxconn, Krea University and Kellogg's commuters." },
+    { q: "What is the Sri City to Sullurupeta distance?", a: "Sri City to Sullurupeta is 20 km / 30 minutes via NH-16 service road. Sedan ₹750, SUV ₹1,100 — used daily by Kimberly-Clark, Krea University and Kellogg's commuters." },
     { q: "Is a cab available from Sullurupeta to Tirupati?", a: "Yes — Sullurupeta to Tirupati is 65 km / 1 hr 20 min via NH-16 Naidupet route. Sedan ₹2,200, SUV ₹3,300. Round-trip darshan packages from ₹3,500 with 6-hour Tirumala wait." },
     { q: "Can I book a cab from Sullurupeta to Sriharikota (SHAR)?", a: "Yes. Sullurupeta to SHAR / Satish Dhawan Space Centre is 18 km / 30 minutes. We arrange escorted entry-gate drops for ISRO visitors and contractors with photo-ID drivers." },
   ],
