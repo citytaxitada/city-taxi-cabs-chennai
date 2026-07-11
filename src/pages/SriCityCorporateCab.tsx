@@ -25,7 +25,7 @@ const SriCityCorporateCab = () => {
   const pageUrl = "https://cabschennai.in/sri-city-corporate-cab";
 
   const corporates = [
-    { name: "Foxconn", note: "Electronics manufacturing — shift transport & visitor drops" },
+    { name: "Kimberly-Clark", note: "Personal-care manufacturing — shift transport & vendor drops" },
     { name: "Daikin India", note: "AC manufacturing — engineer & vendor pickups" },
     { name: "Isuzu Motors India", note: "Automotive plant — corporate guest transfers" },
     { name: "Kellogg's", note: "FMCG plant — audit & client visits" },
@@ -39,7 +39,7 @@ const SriCityCorporateCab = () => {
     {
       question: "Do you offer monthly corporate cab contracts for Sri City companies?",
       answer:
-        "Yes. We onboard Foxconn, Daikin, Isuzu and other SEZ tenants on monthly billing with GST invoicing, fixed per-trip rates and a single point of contact. Minimum commitment is 30 trips/month.",
+        "Yes. We onboard Kimberly-Clark, Daikin, LG Electronics, Isuzu and other SEZ tenants on monthly billing with GST invoicing, fixed per-trip rates and a single point of contact. Minimum commitment is 30 trips/month.",
     },
     {
       question: "What is the fare from Chennai Airport (MAA) to Sri City SEZ?",
@@ -78,7 +78,7 @@ const SriCityCorporateCab = () => {
           url: pageUrl,
           name: "Sri City Corporate Cab",
           description:
-            "Corporate cab service for Sri City SEZ — Foxconn, Daikin, Isuzu, KREA. Monthly contracts, GST invoicing, employee shift transport & airport transfers.",
+            "Corporate cab service for Sri City SEZ — Kimberly-Clark, Daikin, LG, Isuzu, KREA. Monthly contracts, GST invoicing, employee shift transport & airport transfers.",
           isPartOf: { "@id": "https://cabschennai.in/#website" },
           datePublished: "2024-06-01",
           dateModified: today,
@@ -131,12 +131,12 @@ const SriCityCorporateCab = () => {
         <title>Sri City Corporate Cab ₹2,800 | SEZ Employee Transport</title>
         <meta
           name="description"
-          content="Corporate cab service for Sri City SEZ — Foxconn, Daikin, Isuzu, KREA. Monthly contracts, GST invoicing, employee shift transport & airport transfers from ₹2,800."
+          content="Corporate cab service for Sri City SEZ — Kimberly-Clark, Daikin, LG, Isuzu, KREA. Monthly contracts, GST invoicing, employee shift transport & airport transfers from ₹2,800."
         />
         <meta property="og:title" content="Sri City Corporate Cab | SEZ Employee Transport" />
         <meta
           property="og:description"
-          content="Monthly corporate contracts, GST invoicing, SEZ shift transport, airport runs. Trusted by Foxconn, Daikin, Isuzu and KREA."
+          content="Monthly corporate contracts, GST invoicing, SEZ shift transport, airport runs. Trusted by Kimberly-Clark, Daikin, LG Electronics, Isuzu and KREA."
         />
         <meta property="og:url" content={pageUrl} />
         <meta property="og:type" content="website" />
@@ -167,7 +167,7 @@ const SriCityCorporateCab = () => {
               </h1>
               <p className="text-lg text-muted-foreground" style={{ textAlign: "justify" }}>
                 City Cabs Chennai is the preferred corporate cab operator for the Sri City SEZ — running
-                shift transport, airport transfers and executive drops for Foxconn, Daikin, Isuzu, Kellogg's,
+                shift transport, airport transfers and executive drops for Kimberly-Clark, Daikin, LG Electronics, Isuzu, Kellogg's, PepsiCo, Panasonic, Havells, Thermax,
                 Mondelez and KREA University. Monthly contracts with GST invoicing, single point of contact,
                 verified drivers and 24/7 dispatch from Chennai to Sri City, Tada and Sullurupeta.
               </p>
