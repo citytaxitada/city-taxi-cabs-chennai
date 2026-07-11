@@ -667,7 +667,245 @@ const SriCity = () => {
               </CardContent>
             </Card>
 
-            {/* FAQ */}
+            {/* Currently Active Industries — GSC "sri city companies list" cluster */}
+            <Card id="active-industries">
+              <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
+                <CardTitle className="flex items-center gap-2">
+                  <Building2 className="h-6 w-6 text-primary" /> Currently Active Sri City Employers We Serve
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-6 space-y-3">
+                <p className="text-sm text-muted-foreground" style={{ textAlign: "justify" }}>
+                  Sri City hosts 200+ operational manufacturers across electronics, personal-care, FMCG, auto, building materials and pharma. Below are the currently operational employers we handle regular corporate, shift, vendor and visitor transport for. For the authoritative live tenant list, refer to <a href="https://www.sricity.in" target="_blank" rel="noopener noreferrer" className="text-primary underline">sricity.in</a>.
+                </p>
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+                  {[
+                    { c: "Kimberly-Clark", g: "North Gate", pk: "Sri City Business Centre", note: "General & 2-shift · SUV recommended" },
+                    { c: "Daikin", g: "North Gate", pk: "Daikin visitor lobby", note: "Vendor visits · Innova Crysta" },
+                    { c: "Daikin Aluminium", g: "North Gate", pk: "Plant-2 gate", note: "Supplier drops · Sedan" },
+                    { c: "LG Electronics", g: "North Gate", pk: "LG main lobby", note: "Executive visits · Crysta" },
+                    { c: "PepsiCo", g: "South Gate", pk: "PepsiCo bottling visitor bay", note: "Shift transport · Tempo Traveller" },
+                    { c: "Kellogg's", g: "South Gate", pk: "Kellogg's plant lobby", note: "Vendor & audit · Sedan/SUV" },
+                    { c: "Panasonic", g: "North Gate", pk: "Panasonic gate 2", note: "Shift & vendor · SUV" },
+                    { c: "Havells", g: "North Gate", pk: "Havells cable-plant lobby", note: "Vendor visits · Sedan" },
+                    { c: "Blue Star", g: "North Gate", pk: "Blue Star plant", note: "Executive · Crysta" },
+                    { c: "Thermax Limited", g: "North Gate", pk: "Thermax plant lobby", note: "Vendor audits · SUV" },
+                    { c: "PG Technoplast", g: "South Gate", pk: "PG Technoplast lobby", note: "Shift transport · Tempo" },
+                    { c: "Solum India Hightech", g: "South Gate", pk: "Solum plant lobby", note: "Vendor · Sedan" },
+                    { c: "Isuzu Motors", g: "North Gate", pk: "Isuzu main lobby", note: "Expat leadership · Crysta" },
+                    { c: "Colgate-Palmolive", g: "South Gate", pk: "Colgate plant gate", note: "Shift transport · SUV" },
+                    { c: "Mondelez / Cadbury", g: "South Gate", pk: "Mondelez lobby", note: "Vendor & visitor · Sedan" },
+                    { c: "Hero MotoCorp", g: "North Gate", pk: "Hero plant lobby", note: "Executive · Crysta" },
+                    { c: "Alstom", g: "North Gate", pk: "Alstom rolling-stock lobby", note: "Expat & vendor · Crysta" },
+                    { c: "Kobelco", g: "North Gate", pk: "Kobelco plant", note: "Japanese expat leadership · Crysta" },
+                    { c: "Armwest", g: "South Gate", pk: "Armwest plant", note: "Vendor · Sedan" },
+                  ].map((i) => (
+                    <div key={i.c} className="border rounded p-3">
+                      <p className="font-semibold">{i.c}</p>
+                      <p className="text-xs text-muted-foreground">{i.g} · Pickup: {i.pk}</p>
+                      <p className="text-xs text-muted-foreground mt-1">{i.note}</p>
+                    </div>
+                  ))}
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  Sector mix: Electronics &amp; appliances (LG, Panasonic, Havells, Blue Star, Solum), Auto (Isuzu, Hero MotoCorp, Kobelco, Alstom), FMCG &amp; personal care (Kimberly-Clark, Colgate, PepsiCo, Kellogg's, Mondelez, Cadbury), HVAC &amp; industrial (Daikin, Daikin Aluminium, Thermax), Plastics &amp; components (PG Technoplast, Armwest).
+                </p>
+              </CardContent>
+            </Card>
+
+            {/* Educational Institutions — Krea, IIIT, IFMR, Accord, Chinmaya */}
+            <Card id="education">
+              <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
+                <CardTitle className="flex items-center gap-2">
+                  <GraduationCap className="h-6 w-6 text-primary" /> Educational Institutions inside &amp; around Sri City
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-6 space-y-4 text-sm">
+                <div className="grid md:grid-cols-2 gap-4">
+                  <div className="border rounded p-4">
+                    <p className="font-semibold">KREA University, Sri City</p>
+                    <p className="text-muted-foreground text-xs mt-1">
+                      Liberal-arts &amp; interwoven MBA university, Sri City campus (PIN 517646). Chennai admin/head office: <strong>KREA University, Alwarpet, Chennai</strong>. We handle regular Sri City ↔ Alwarpet HO shuttles (96 km · 2 hr 20 min · Sedan ₹3,200), MAA airport transfers for parents &amp; international students, and safe MGR Central pickups for first-year arrivals.
+                    </p>
+                  </div>
+                  <div className="border rounded p-4">
+                    <p className="font-semibold">IIIT Sri City, Chittoor</p>
+                    <p className="text-muted-foreground text-xs mt-1">
+                      Indian Institute of Information Technology Sri City — IIIT-DM institute of national importance. Located inside Sri City near the Business Centre. Weekend Chennai runs (₹3,000 sedan), Tirupati Airport transfers (80 km · ₹2,600) and campus placement fleet on request.
+                    </p>
+                  </div>
+                  <div className="border rounded p-4">
+                    <p className="font-semibold">IFMR (Institute for Financial Management and Research)</p>
+                    <p className="text-muted-foreground text-xs mt-1">
+                      IFMR Graduate School of Business, part of KREA University, on the Sri City campus. Faculty and visiting-industry transfers between Chennai (Nungambakkam / Alwarpet) and Sri City are handled with Crysta or SUV; MAA airport pickup for visiting professors on flight-tracked bookings.
+                    </p>
+                  </div>
+                  <div className="border rounded p-4">
+                    <p className="font-semibold">Chinmaya Vidyalaya, Sri City</p>
+                    <p className="text-muted-foreground text-xs mt-1">
+                      CBSE school serving Sri City families and employees' children. Verified-driver school-run transport on request, plus safe weekend Chennai / Tirupati family cabs. Child seat available.
+                    </p>
+                  </div>
+                  <div className="border rounded p-4">
+                    <p className="font-semibold">Accord School, Sri City</p>
+                    <p className="text-muted-foreground text-xs mt-1">
+                      International-curriculum school inside Sri City. Parent-teacher meeting cabs, school-event Tempo Traveller (12-seat) and after-school Chennai / airport transfers.
+                    </p>
+                  </div>
+                  <div className="border rounded p-4">
+                    <p className="font-semibold">MMA (Madras Management Association) — Sri City chapter</p>
+                    <p className="text-muted-foreground text-xs mt-1">
+                      Executive-education and industry-connect programmes between Chennai and Sri City. Delegate transport in SUV / Tempo for MMA events, corporate speaker pickups from MAA and Chennai Egmore.
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Reverse-Intent Matrix — Sri City → Chennai destinations (GSC 3.8k impr cluster) */}
+            <Card id="sri-city-to-chennai">
+              <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
+                <CardTitle className="flex items-center gap-2">
+                  <MapPin className="h-6 w-6 text-primary" /> Sri City to Chennai — Distance, Drive Time &amp; Recommended Vehicle
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-6 overflow-x-auto">
+                <p className="text-sm text-muted-foreground mb-3" style={{ textAlign: "justify" }}>
+                  The reverse leg — Sri City → Chennai city, metros, bus terminals and airports — is one of our most booked corridors. Distances are from Sri City Main Gate via NH-16; add 10–15 min from KREA University or from Sri City South Gate.
+                </p>
+                <table className="w-full text-sm">
+                  <thead className="bg-muted">
+                    <tr>
+                      <th className="text-left p-2">Sri City → Destination</th>
+                      <th className="text-left p-2">Distance</th>
+                      <th className="text-left p-2">Drive Time</th>
+                      <th className="text-left p-2">Recommended</th>
+                      <th className="text-left p-2">Ideal Pickup</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[
+                      ["MGR Chennai Central", "88 km", "2 hr", "Sedan / SUV", "3 hr before train"],
+                      ["Chennai Egmore", "90 km", "2 hr 10 min", "Sedan", "3 hr before train"],
+                      ["Chennai Airport (MAA)", "95 km", "2 hr 15 min", "Sedan / SUV", "4 hr before flight"],
+                      ["Tirupati (Renigunta) Airport", "80 km", "1 hr 30 min", "Sedan / SUV", "3 hr before flight"],
+                      ["Tambaram", "110 km", "2 hr 45 min", "SUV", "3 hr before train"],
+                      ["Kilambakkam Bus Terminus", "112 km", "2 hr 45 min", "SUV", "2.5 hr before bus"],
+                      ["Koyambedu CMBT", "96 km", "2 hr 20 min", "Sedan", "2.5 hr before bus"],
+                      ["Madhavaram Bus Hub", "70 km", "1 hr 40 min", "Sedan", "2 hr before bus"],
+                      ["Perambur", "82 km", "1 hr 55 min", "Sedan", "As required"],
+                      ["Anna Nagar", "86 km", "2 hr", "Sedan", "As required"],
+                      ["Alandur Metro", "95 km", "2 hr 20 min", "Sedan", "Off-peak"],
+                      ["Wimco Nagar Metro", "75 km", "1 hr 45 min", "Sedan", "Off-peak"],
+                      ["KREA HO — Alwarpet, Chennai", "96 km", "2 hr 20 min", "Sedan / Crysta", "Off-peak"],
+                    ].map((r) => (
+                      <tr key={r[0]} className="border-b">
+                        <td className="p-2 font-medium">{r[0]}</td>
+                        <td className="p-2">{r[1]}</td>
+                        <td className="p-2">{r[2]}</td>
+                        <td className="p-2">{r[3]}</td>
+                        <td className="p-2 text-muted-foreground">{r[4]}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p className="text-xs text-muted-foreground mt-3">
+                  Tip: For 4–8 AM MAA international departures, book the Sri City pickup by 12:00–3:00 AM so you reach Terminal 4 with a 2.5 hr pre-flight buffer.
+                </p>
+              </CardContent>
+            </Card>
+
+            {/* Airport options — MAA vs Tirupati (TIR/Renigunta) */}
+            <Card id="airport-options">
+              <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
+                <CardTitle className="flex items-center gap-2">
+                  <MapPin className="h-6 w-6 text-primary" /> Nearest Airports to Sri City — MAA vs Tirupati (Renigunta)
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-6 grid md:grid-cols-2 gap-4 text-sm">
+                <div className="border rounded p-4">
+                  <p className="font-semibold">Chennai International Airport (MAA)</p>
+                  <p className="text-xs text-muted-foreground mt-1">95 km · 2 hr 15 min via NH-16 + ORR</p>
+                  <p className="text-xs text-muted-foreground mt-2">Widest domestic &amp; international connectivity, best for long-haul, Middle East, South-East Asia and metro flights. Sedan ₹3,200 / SUV ₹4,800 all-inclusive.</p>
+                </div>
+                <div className="border rounded p-4">
+                  <p className="font-semibold">Tirupati International Airport (TIR / Renigunta)</p>
+                  <p className="text-xs text-muted-foreground mt-1">80 km · 1 hr 30 min via the new Naidupeta–Tirupati National Highway</p>
+                  <p className="text-xs text-muted-foreground mt-2">
+                    The Naidupeta–Tirupati NH is a modern, grade-separated corridor with minimal traffic signals and largely uninterrupted driving, which shortens the practical travel time versus the older route. Good option for domestic connections to Hyderabad, Bengaluru, Delhi, Mumbai and select international flights. Sedan ₹2,600 / SUV ₹3,900.
+                  </p>
+                </div>
+                <p className="md:col-span-2 text-xs text-muted-foreground">
+                  When to choose which: pick <strong>MAA</strong> for international, wide-body, red-eye or unusual carrier routing; pick <strong>TIR</strong> for domestic itineraries where the highway drive time and fare advantage outweigh flight-frequency differences.
+                </p>
+              </CardContent>
+            </Card>
+
+            {/* Port & Logistics connectivity */}
+            <Card id="ports">
+              <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
+                <CardTitle className="flex items-center gap-2">
+                  <Building2 className="h-6 w-6 text-primary" /> Sri City → Ports (Kattupalli, Krishnapatnam, Chennai Port)
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-6 overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead className="bg-muted">
+                    <tr>
+                      <th className="text-left p-2">Port</th>
+                      <th className="text-left p-2">Distance</th>
+                      <th className="text-left p-2">Drive Time</th>
+                      <th className="text-left p-2">Typical Use</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr className="border-b"><td className="p-2 font-medium">Kattupalli Port</td><td className="p-2">55 km</td><td className="p-2">1 hr 15 min</td><td className="p-2 text-muted-foreground">Auto &amp; electronics exports, shipping-line supervisor visits</td></tr>
+                    <tr className="border-b"><td className="p-2 font-medium">Krishnapatnam Port</td><td className="p-2">95 km</td><td className="p-2">1 hr 45 min</td><td className="p-2 text-muted-foreground">Bulk cargo, coking coal, granite; vendor / expat surveyor runs</td></tr>
+                    <tr className="border-b"><td className="p-2 font-medium">Chennai Port</td><td className="p-2">85 km</td><td className="p-2">2 hr 10 min</td><td className="p-2 text-muted-foreground">Containerised electronics/FMCG exports, CHA &amp; freight-forwarder visits</td></tr>
+                  </tbody>
+                </table>
+              </CardContent>
+            </Card>
+
+            {/* Regional connectivity — Tada, Sullurupeta, Naidupeta, Gudur, Nellore, Gummidipoondi */}
+            <Card id="regional">
+              <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
+                <CardTitle className="flex items-center gap-2">
+                  <MapPin className="h-6 w-6 text-primary" /> Regional Connectivity — Tada, Sullurupeta, Nellore, Gummidipoondi
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-6 overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead className="bg-muted">
+                    <tr>
+                      <th className="text-left p-2">Route</th>
+                      <th className="text-left p-2">Distance</th>
+                      <th className="text-left p-2">Drive Time</th>
+                      <th className="text-left p-2">Rail / Notes</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[
+                      ["Sri City ↔ Tada", "12 km", "20 min", "Tada station on Chennai–Vijayawada line"],
+                      ["Sri City ↔ Sullurupeta", "20 km", "30 min", "Sullurupeta station; ISRO SHAR gateway"],
+                      ["Sri City ↔ Naidupeta", "25 km", "35 min", "Naidupeta industrial belt"],
+                      ["Sri City ↔ Gudur", "70 km", "1 hr 20 min", "Gudur Junction — major SCR hub"],
+                      ["Sri City ↔ Nellore", "115 km", "2 hr", "Nellore Junction; frequent Chennai/Vijayawada trains"],
+                      ["Sri City ↔ Gummidipoondi", "32 km", "45 min", "Chennai EMU terminus"],
+                    ].map((r) => (
+                      <tr key={r[0]} className="border-b">
+                        <td className="p-2 font-medium">{r[0]}</td>
+                        <td className="p-2">{r[1]}</td>
+                        <td className="p-2">{r[2]}</td>
+                        <td className="p-2 text-muted-foreground">{r[3]}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </CardContent>
+            </Card>
+
+
             <Card id="sri-city-faq">
               <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
                 <CardTitle>Frequently Asked Questions — Sri City Cabs</CardTitle>
