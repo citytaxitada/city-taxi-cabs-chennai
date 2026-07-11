@@ -747,7 +747,7 @@ export const blogPosts: BlogPost[] = [
         'Safe-drop confirmation call placed to the student and to one parent number on completion.',
       ] },
       { heading: 'How City Cabs Chennai takes you there safely', id: 'safe-cab', body: [
-        'The Chennai ↔ Sri City route is short on distance but long on responsibility — first-year students travelling solo, senior parents flying in for convocation, corporate visitors heading to a Kimberly-Clark or Daikin audit. City Cabs Chennai has been operating this exact 55 km corridor for 11+ years since 2015 with a verified driver pool, inter-state permits always pre-paid, GST-compliant invoicing and 24/7 dispatch. Fixed prices, no hidden charges, no surge. So whether it is a KREA first-day arrival from Guwahati, a parent visit from Dubai or an early-morning Foxconn shift, City Cabs takes you there safely, on time and with the care that makes a long journey feel short.',
+        'The Chennai ↔ Sri City route is short on distance but long on responsibility — first-year students travelling solo, senior parents flying in for convocation, corporate visitors heading to a Kimberly-Clark or Daikin audit. City Cabs Chennai has been operating this exact 55 km corridor for 11+ years since 2015 with a verified driver pool, inter-state permits always pre-paid, GST-compliant invoicing and 24/7 dispatch. Fixed prices, no hidden charges, no surge. So whether it is a KREA first-day arrival from Guwahati, a parent visit from Dubai or an early-morning Kimberly-Clark or LG shift, City Cabs takes you there safely, on time and with the care that makes a long journey feel short.',
       ] },
     ],
     faqs: [
