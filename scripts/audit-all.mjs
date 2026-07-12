@@ -27,6 +27,7 @@ const SCRIPTS = [
   ["freshness", "scripts/audit-freshness.mjs"],
   ["search-performance-history", "scripts/audit-search-performance-history.mjs"],
   ["sri-city-content", "scripts/audit-sri-city-content.mjs"],
+  ["homepage-product-trust", "scripts/audit-homepage-product-trust.mjs"],
 ];
 
 const results = [];
