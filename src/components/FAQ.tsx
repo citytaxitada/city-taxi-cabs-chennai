@@ -214,21 +214,53 @@ const FAQ = () => {
           </p>
         </div>
 
-        <div className="max-w-3xl mx-auto">
-          <Accordion type="single" collapsible className="space-y-6">
-            {visibleFaqs.map((faq, index) => (
-              <AccordionItem key={index} value={`item-${index}`} className="border rounded-lg px-6 bg-background">
-                <AccordionTrigger className="text-left hover:no-underline min-h-12 py-5">
-                  <span className="font-semibold">{faq.question}</span>
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground faq-answer">
-                  {faq.answer}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+        <div className="max-w-3xl mx-auto space-y-10">
+          {/* Grouped pre-booking FAQs (reviewer refinement — visible categorisation). */}
+          {HOMEPAGE_PRE_BOOKING_FAQS.map((group) => (
+            <div key={group.category}>
+              <h3 className="text-lg font-bold text-primary uppercase tracking-wide mb-3">
+                {group.category}
+              </h3>
+              <Accordion type="single" collapsible className="space-y-3">
+                {group.items.map((faq, idx) => (
+                  <AccordionItem
+                    key={`${group.category}-${idx}`}
+                    value={`pre-${group.category}-${idx}`}
+                    className="border rounded-lg px-6 bg-background"
+                  >
+                    <AccordionTrigger className="text-left hover:no-underline min-h-12 py-4">
+                      <span className="font-semibold">{faq.question}</span>
+                    </AccordionTrigger>
+                    <AccordionContent className="text-muted-foreground faq-answer">
+                      {faq.answer}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </div>
+          ))}
+
+          {/* Existing long-form FAQs */}
+          <div>
+            <h3 className="text-lg font-bold text-primary uppercase tracking-wide mb-3">
+              More Questions
+            </h3>
+            <Accordion type="single" collapsible className="space-y-3">
+              {visibleFaqs.map((faq, index) => (
+                <AccordionItem key={index} value={`item-${index}`} className="border rounded-lg px-6 bg-background">
+                  <AccordionTrigger className="text-left hover:no-underline min-h-12 py-4">
+                    <span className="font-semibold">{faq.question}</span>
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground faq-answer">
+                    {faq.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
           <div ref={sentinelRef} aria-hidden="true" />
         </div>
+
       </div>
 
       {/* JSON-LD Schema for FAQPage - Single source of truth for homepage FAQ schema.
@@ -244,7 +276,7 @@ const FAQ = () => {
             "@type": "FAQPage",
             "@id": "https://cabschennai.in/#faqpage",
             "dateModified": "2026-06-14",
-            "mainEntity": faqs.map(faq => ({
+            "mainEntity": [...HOMEPAGE_FAQ_FLAT, ...faqs].map(faq => ({
               "@type": "Question",
               "name": faq.question,
               "acceptedAnswer": {
