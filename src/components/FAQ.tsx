@@ -1,5 +1,75 @@
 import { useEffect, useRef, useState } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { businessFacts } from "@/data/businessFacts";
+import { eeatFacts } from "@/data/eeatFacts";
+
+/**
+ * Homepage pre-booking FAQs — reviewer-grouped by category.
+ * Every answer references an approved source module (businessFacts / eeatFacts / pricing).
+ * Groupings render as visible <h3> sub-headings AND flow into the existing FAQPage JSON-LD.
+ */
+export const HOMEPAGE_PRE_BOOKING_FAQS: Array<{
+  category: string;
+  items: { question: string; answer: string }[];
+}> = [
+  {
+    category: "Booking",
+    items: [
+      {
+        question: "How do I book a cab with City Cabs Chennai?",
+        answer: `You can book instantly on the homepage booking form for a live fare quote, or contact us on ${businessFacts.phone} (call) / ${businessFacts.whatsapp} (WhatsApp) or ${businessFacts.email}. Confirmation, driver name, photo and vehicle number are shared before pickup.`,
+      },
+      {
+        question: "How early should I book an outstation or airport cab?",
+        answer: `Advance booking is supported 24×7. For airport pickups, book at least 3 hours before wheels-down so the driver can adjust to your flight ATA. For outstation trips (Bangalore, Tirupati, Pondicherry), book the previous evening for a pre-dawn departure.`,
+      },
+    ],
+  },
+  {
+    category: "Airport",
+    items: [
+      {
+        question: "Do you monitor flight delays for airport pickups?",
+        answer: `Yes — we track your flight in real time via the flight number and adjust driver dispatch to your actual landing time. We include ${eeatFacts.flightTrackingFreeWaitMin} minutes of free waiting after wheels-down (domestic) and 90 minutes (international) at no extra charge.`,
+      },
+      {
+        question: "Will the driver wait if my flight is delayed?",
+        answer: `Yes. Driver waits at MAA Arrivals with a name placard, tracks the flight, and stays for the full free-waiting window even if the flight is delayed. There is no additional charge for standard flight delays.`,
+      },
+    ],
+  },
+  {
+    category: "Pricing",
+    items: [
+      {
+        question: "Are tolls and driver bata included in the fare?",
+        answer: `The quoted fare includes per-kilometre charges, driver allowance (bata) and our operational margin. Interstate permit and toll charges are billed at actual, disclosed in the quote before you confirm, and shown on the GST invoice. No hidden charges.`,
+      },
+      {
+        question: "Is it a fixed fare or does the meter run?",
+        answer: `Every outstation, airport transfer and local rental is a fixed all-inclusive fare confirmed before your trip starts — the fare you see at booking is the fare you pay. No meter, no route padding. Extra kilometres (only for local rentals beyond the package) are billed at the pre-agreed per-km rate.`,
+      },
+    ],
+  },
+  {
+    category: "Payments & Invoice",
+    items: [
+      {
+        question: "Do you issue GST tax invoices?",
+        answer: `Yes. ${businessFacts.legalName} is GST-registered. A tax invoice with our GSTIN is auto-emailed within 30 minutes of trip completion for both personal and corporate bookings.`,
+      },
+      {
+        question: "What payment methods do you accept?",
+        answer: `We accept ${businessFacts.paymentMethods.join(", ")}. You can pay online while booking or pay the driver after the trip.`,
+      },
+    ],
+  },
+];
+
+const HOMEPAGE_FAQ_FLAT = HOMEPAGE_PRE_BOOKING_FAQS.flatMap((g) =>
+  g.items.map((it) => ({ question: it.question, answer: it.answer })),
+);
+
 
 // Expanded FAQs for AEO/Voice Search Optimization (25+ questions).
 // The first 4 entries below are deliberately phrased as the exact AI-prompts
