@@ -19,6 +19,7 @@ const priorityRoutes = [
     fareFrom: "₹3,500",
     badge: "Most Booked",
     badgeIcon: TrendingUp,
+    contextLabel: "Popular",
     tagline: "Daily darshan trips · Pre-paid temple drop",
   },
   {
@@ -30,6 +31,7 @@ const priorityRoutes = [
     fareFrom: "₹3,000",
     badge: "Popular Weekend",
     badgeIcon: Sparkles,
+    contextLabel: "Weekend",
     tagline: "ECR scenic route · Beach & French quarter",
   },
   {
@@ -41,6 +43,7 @@ const priorityRoutes = [
     fareFrom: "₹6,500",
     badge: "Premium Route",
     badgeIcon: Star,
+    contextLabel: "Corporate",
     tagline: "NH48 expressway · Corporate one-way drop",
   },
   {
@@ -52,6 +55,7 @@ const priorityRoutes = [
     fareFrom: "₹2,800",
     badge: "Corporate Hub",
     badgeIcon: Sparkles,
+    contextLabel: "Corporate",
     tagline: "SEZ employee transport · Kimberly-Clark · KREA · 24/7",
   },
 ];
@@ -135,10 +139,16 @@ const PopularRoutes = () => {
                   className="block min-h-12 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-lg"
                 >
                   <CardContent className="p-6">
-                    <Badge className="mb-3 gap-1 bg-primary/10 text-primary border-primary/20 hover:bg-primary/15">
-                      <BadgeIcon className="h-3 w-3" aria-hidden="true" />
-                      {route.badge}
-                    </Badge>
+                    <div className="flex items-center gap-2 mb-3 flex-wrap">
+                      <Badge className="gap-1 bg-primary/10 text-primary border-primary/20 hover:bg-primary/15">
+                        <BadgeIcon className="h-3 w-3" aria-hidden="true" />
+                        {route.badge}
+                      </Badge>
+                      <span className="inline-flex items-center rounded-full border border-secondary/40 bg-secondary/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-secondary-foreground">
+                        {route.contextLabel}
+                      </span>
+                    </div>
+
 
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2">

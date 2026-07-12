@@ -12,6 +12,9 @@ import TamilNaduDistrictHubs from "@/components/TamilNaduDistrictHubs";
 
 // Lazy load below-fold + non-critical components for better Speed Index / TBT
 const PageStickyNav = lazy(() => import("@/components/PageStickyNav"));
+const ProductTrustBar = lazy(() => import("@/components/home/ProductTrustBar"));
+const ServicePromiseBlock = lazy(() => import("@/components/home/ServicePromiseBlock"));
+const BookingFlowStrip = lazy(() => import("@/components/home/BookingFlowStrip"));
 const Services = lazy(() => import("@/components/Services"));
 const ServiceCoverage = lazy(() => import("@/components/ServiceCoverage"));
 const PopularRoutes = lazy(() => import("@/components/PopularRoutes"));
@@ -221,11 +224,25 @@ const Index = () => {
 
         <main className="flex-1">
           <Hero />
+          <Suspense fallback={<SectionLoader />}>
+            <ProductTrustBar />
+          </Suspense>
           <div className="cv-auto">
             <Suspense fallback={<SectionLoader />}>
               <Services />
             </Suspense>
           </div>
+          <div className="cv-auto">
+            <Suspense fallback={<SectionLoader />}>
+              <ServicePromiseBlock />
+            </Suspense>
+          </div>
+          <div className="cv-auto">
+            <Suspense fallback={<SectionLoader />}>
+              <BookingFlowStrip />
+            </Suspense>
+          </div>
+
           <div className="cv-auto">
             <Suspense fallback={<SectionLoader />}>
               <ServiceCoverage />
