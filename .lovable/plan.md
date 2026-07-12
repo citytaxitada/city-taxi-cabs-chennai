@@ -1,84 +1,198 @@
-## Phase 5 — Sri City Authority Enhancement (GSC-Driven, Additive Only)
+## My take on the review
 
-### Guardrails
+The refinements are all sound and cheap to fold in. Every one of them either (a) reorders content by real customer priority, (b) adds a fact we already publish elsewhere, or (c) tightens governance. Nothing conflicts with the LCP/schema/single-source-of-truth guardrails from the previous plan. Accepting all 7 refinements + the Intent Summary. Deferring "Live Operational Status" per the reviewer's own recommendation — we don't have a real live-dispatch feed on the homepage and a fabricated indicator would violate our `businessFacts` no-invention rule.
 
-- No new pages, no new routes, no URL/canonical/schema redesign.
-- All work is **additive edits** to existing Sri City surfaces.
-- Remove Foxconn as an active employer everywhere it currently appears.
-- No keyword stuffing — enrich with operational facts only.
+---
 
-### Existing surfaces to enhance (only these)
+## Plan v2 — Homepage Product-Communication Layer (additive, refinements folded in)
 
-1. `src/pages/SriCity.tsx` — Sri City hub landing
-2. `src/pages/SriCityCorporateCab.tsx` — corporate/employee/vendor
-3. `src/pages/SriCityHubPage.tsx` — dynamic renderer for 6 spoke pages
-4. `src/pages/Sullurupeta.tsx` — regional gateway
-5. `src/data/sriCityHubPages.ts` — 6 spoke entries (airport, transfer, employee, vendor, factory-visit, executive)
-6. `src/data/clusterQueryIntent.ts` — `sriCityIntent`, `sullurupetaIntent`
-7. `src/data/reverseRouteContent.ts` — Sri City → Chennai reverse content
-8. `src/data/routeContent.ts` / `routeComparisons.ts` — Chennai↔Sri City, Chennai↔Tada, Chennai↔Sullurupeta entries
-9. Internal links map in `src/data/internalLinksMap.ts` + `src/data/topicGraph.ts`
+**Non-negotiable guardrails (unchanged from v1)**
 
-### GSC intelligence applied (top demand extracted from upload)
+- H1 string stays byte-identical to the prerendered `#static-home-hero` H1 — LCP is protected.
+- No schema-graph edits in `Index.tsx`, no `pageSEO.home` / canonical / hreflang changes.
+- No fabricated facts. Every visible number/claim resolves to `businessFacts`, `SITE_RATING`, `eeatFacts`, `pricing.ts`, or `clusterQueryIntent`.
+- No new fonts, no new palette — semantic tokens only.
+- Zero changes to other pages, routing, sitemaps, MCP, edge functions, admin.
 
-High-impression clusters that current pages under-serve:
+---
 
-- **Companies / industries list** (`sri city companies list` 3.3k impr, `companies in sri city`, `sri city manufacturing companies list`, `sri city sez companies list`, `sri city new companies list 2025`, `sri city pharma companies list`) — currently thin.
-- **Reverse direction** (`sri city to chennai distance` 3.8k impr, `sri city to chennai`, `sri city to chennai airport distance` 566, `sullurupeta to sri city` 409, `tada to sricity distance`) — pages exist but weak.
-- **Nearest airport / Krea** (`sri city nearest airport`, `krea university nearest airport`, `krea university to chennai`, `krea university pin code`).
-- **Regional** (`gummidipoondi to chennai airport`, `gummidipoondi to sri city`, `nellore sri city companies`, `tada industrial area`, `tada company list`).
-- **Fare/taxi** (`sri city cab service`, `sri city taxi`, `chennai airport to sri city taxi fare`, `hotels in sri city`).
+### 1. Hero enhancement — `src/components/Hero.tsx`
 
-### Enhancement blocks to add per surface
+- H1 unchanged. Quick-link nav unchanged. `HeroBookingPanel` lazy-load unchanged.
+- Reword the sub-paragraph into an **Intent Summary** sentence (reviewer's missing-piece item), sourced from `businessFacts.serviceAreas` + `primaryStates`:
+  > *"Book airport transfers, one-way outstation taxis, round trips, local hourly rentals and corporate travel across Chennai, Tamil Nadu, Andhra Pradesh, Karnataka, Kerala and Puducherry — fixed fare, verified drivers, WhatsApp confirmation."*
+  > Renders as the existing `<p>` slot → no new DOM node, zero CLS.
+- New `HeroValueStrip` component rendered between paragraph and quick-link nav, **reordered by customer priority** per the review:
+Fixed Fare → Verified Drivers → WhatsApp Confirmation → Flight Monitoring → 24×7 Dispatch → Instant Booking.
+Pure CSS pills, no JS, no images.
 
-**A. Currently-Active Industries block** (replaces/removes Foxconn mentions)
-Add to `SriCity.tsx` and `SriCityCorporateCab.tsx` a factual "Sri City Employers We Serve" section listing **only currently operational** anchors: Kimberly-Clark, Daikin, Daikin Aluminium, PG Technoplast, Solum India Hightech, LG Electronics, PepsiCo, Kellogg's, Panasonic, Havells, Blue Star, Thermax, Alstom, Isuzu, Mondelez, Cadbury, Hero MotoCorp, Colgate, KREA University, MMA. For each: nearest gate, nearest pickup landmark, recommended vehicle, typical shift/visitor pattern — 1-2 sentences each, no per-company page.
-Sweep all files and delete/rewrite Foxconn references (`sriCityHubPages.ts` intros, `SriCity.tsx`, `clusterQueryIntent.ts` FAQ answer, `Sullurupeta.tsx`).
+### 2. Product Trust Bar — new `src/components/home/ProductTrustBar.tsx`
 
-**B. Reverse-Intent Matrix** (highest GSC opportunity)
-Extend `reverseRouteContent.ts` + inject a "Sri City → Chennai destinations" table into `SriCity.tsx` covering: MGR Central, Egmore, Tambaram, Kilambakkam BT, Koyambedu, Madhavaram, Perambur, Anna Nagar, Alandur Metro, Wimco Nagar Metro, Chennai Airport. Columns: km, drive time, recommended vehicle, ideal pickup timing, 1-line tip. Also expand `sriCityIntent.distanceRows` in `clusterQueryIntent.ts` with these reverse rows and add 4-5 FAQs answering `sri city to chennai distance`, `sri city nearest airport`, `krea university nearest airport`.
+Mixed metrics + guarantees per the review (not numbers-only), with the extra `GST Invoice Available` badge:
 
-**C. Tirupati / Renigunta Airport option**
-Add a "Second Airport Option — Tirupati (TIR/Renigunta)" subsection to `SriCity.tsx` and the `sri-city-airport-transfer` hub entry: 80 km via new Naidupeta–Tirupati NH (grade-separated, uninterrupted, minimal signals), realistic drive time, domestic connectivity note, when to pick TIR vs MAA. No exaggerated claims.
+- ★ 4.8 (2,450 reviews) — from `SITE_RATING`
+- 10,000+ verified trips — from `TrustStrip` data
+- Verified Drivers — from `eeatFacts.safetySops`
+- Fixed Fare — from `eeatFacts.commercialPermits` / pricing model
+- WhatsApp Confirmation — from `businessFacts.whatsappE164`
+- 24×7 Dispatch — from `businessFacts.hoursOfOperation`
+- GST Invoice Available — from `eeatFacts.gstRegistered`
 
-**D. Port & Logistics block**
-New section in `SriCityCorporateCab.tsx` + logistics FAQ rows: Sri City → Kattupalli Port, Krishnapatnam Port, Chennai Port — distance, drive time, use case (export/import runs, supplier visits, expat vendor).
+### 3. Service Promise Block — new `src/components/home/ServicePromiseBlock.tsx`
 
-**E. Regional Connectivity block**
-Expand `sullurupetaIntent` and add rows in `sriCityIntent`: Tada, Tada Kandriga, Sullurupeta, Naidupeta, Gudur, Nellore, Gummidipoondi — km, time, rail alternative, cab availability note. Update `Sullurupeta.tsx` FAQ with `gummidipoondi to chennai airport distance` and `gummidipoondi to sri city`.
+Split into two labelled groups per the review:
 
-**F. Company / Industries answer block (AEO)**
-Add to `SriCity.tsx` a compact "How many companies operate in Sri City?" AI-citable block: total count band, sector breakdown (electronics, auto, FMCG, pharma, building materials, paper), and a note that the authoritative live list is maintained by Sri City Pvt Ltd — link out. This captures the massive "companies list" impression cluster without duplicating a directory page.
+- **Booking Confidence** — Fixed Fare · No Hidden Charges · Flight Monitoring · Driver Details Before Pickup
+- **Business Support** — GST Invoice · Corporate Billing · Digital Payments · 24×7 Dispatch
 
-**G. Krea University micro-block**
-Extend existing Krea references with: nearest airport (MAA 95 km / TIR 80 km), Chennai distance, PIN 517646, parent/student pickup guidance, weekend Chennai runs.
+Same file also renders the **Entity Card** ("City Cabs Chennai at a glance") as `<dl>`/`<dt>`/`<dd>`, expanded with the 3 commercial facts the reviewer flagged:
 
-**H. Internal linking + CTAs**
+- Established · HQ · Coverage · Airports Served (MAA + TIR) · Fleet Types · Languages · Hours
+- **+ Booking Availability** (24×7, advance booking supported)
+- **+ Payment Methods** (UPI / Cards / Cash / Corporate Invoice — from `businessFacts.paymentMethods`)
+- **+ Cancellation Policy** (available — links to existing policy page, no new copy invented)
 
-- `internalLinksMap.ts` / `topicGraph.ts`: add descriptive-anchor edges between Sri City hub, Sullurupeta, Tada, Nellore, Tirupati, Chennai Airport, Industrial Transport, Corporate Cab, KREA.
-- Diversify anchors (avoid repeated "Book Now"): "Sri City airport transfer", "Krea University pickup from MAA", "Kattupalli port run from Sri City", etc.
-- Contextual CTAs only: Book Corporate Cab, Airport Pickup, Employee Transport, Visitor Pickup, Factory Visit Taxi, Industrial Travel.
+### 4. Booking Flow Strip — new `src/components/home/BookingFlowStrip.tsx`
 
-**I. Foxconn removal sweep**
-Grep-driven pass across `src/data/*` and `src/pages/SriCity*`, `Sullurupeta.tsx`, `clusterQueryIntent.ts`; replace with currently active employers in the same sentence context.
+6 steps per the reviewer's revision:
+Booking → Confirmation → Driver Assigned → Driver Details Shared → **Trip Support** → Invoice Delivered.
+Pure SVG/CSS.
 
-**J. Governance**
+### 5. FAQ enrichment — `src/components/FAQ.tsx`
 
-- Add `scripts/audit-sri-city-content.mjs`: verifies (a) zero "Foxconn" strings in Sri City surfaces, (b) presence of reverse-direction rows, Tirupati block, port block, active-industries list, (c) distances/times match a single fact table.
-- Emit `audits/sri-city-authority-map.csv` (surface, block, GSC query it serves, impressions covered).
-- Wire into `scripts/audit-all.mjs`.
+Append a new `homepagePreBookingFaqs` array, **grouped by category** with visible sub-headings per the review:
 
-### Out of scope (explicit)
+- **Booking** — How do I book? · How early should I book?
+- **Airport** — Do you monitor flight delays? · Will the driver wait?
+- **Pricing** — Are tolls included? · Is it fixed fare?
+- **Payments & Invoice** — Do you issue GST invoices? · Can I pay by UPI?
 
-- No new routes/pages, no schema redesign, no canonical changes.
-- No Foxconn references reintroduced.
-- No per-company landing pages.
-- No pricing engine changes (Phase A remains source of truth for any fare shown).
+Answers pulled from `pricing.ts`, `businessFacts`, `clusterQueryIntent`, `eeatFacts`. Groupings render as visible `<h3>` sections; JSON-LD `FAQPage` continues to be emitted from inside `FAQ.tsx` (schema shape unchanged, just more Q&As).
+
+### 6. Route Intelligence ribbon — `src/components/PopularRoutes.tsx`
+
+Compact 6-tile ribbon above the existing list. Each tile: destination · km · ETA · fare-from · **context label** (Popular / Airport / Corporate / Weekend) per the review · CTA. All values from `fareDestinations` + `pricing.ts`; labels from a small static map (Pondy=Weekend, Tirupati=Popular, Sri City=Corporate, MAA=Airport, etc.). Existing full list stays untouched below.
+
+### 7. Wire-up — `src/pages/Index.tsx`
+
+Insert order under `<Hero />`:
+`ProductTrustBar` → `Services` → `ServicePromiseBlock` (includes entity card) → `BookingFlowStrip` → `ServiceCoverage` → `AboutSection` → `PopularRoutes` → `TamilNaduDistrictHubs` → `FAQ` → footer.
+All new sections wrapped in `Suspense` + lazy import, matching the existing pattern. No Helmet / JSON-LD edits.
+
+### 8. Governance — `scripts/audit-homepage-product-trust.mjs`
+
+Extended per the review to cover:
+
+- Hero value strip pills match `businessFacts` / `eeatFacts` (order + content).
+- Trust bar rating/review counts match `SITE_RATING` exactly.
+- Entity-card rows match `businessFacts` fields (coverage, airports, fleet, hours, payment, languages).
+- Every FAQ answer references an approved data source (grep for hardcoded numbers/claims not present in the source modules).
+- No duplicate commercial claims across the new sections (single-mention rule).
+- No orphaned visible facts (every visible number/claim must resolve to a source module).
+- Foxconn regression check (protects Phase 5 work).
+
+Emits `audits/homepage-product-trust.csv` and registers in `scripts/audit-all.mjs` alongside `sri-city-content`.
+
+### Reserved for a later release (explicitly deferred)
+
+- **Live Operational Status** widget. Skipped now — we don't have a real dispatch-status feed on the homepage, and a static/fake indicator would violate the no-invention rule. When we wire a real signal (edge function that reads a dispatch heartbeat), we'll add it as a follow-up under the same audit script.
 
 ### Deliverables
 
-- Edited: `SriCity.tsx`, `SriCityCorporateCab.tsx`, `SriCityHubPage.tsx` (if needed for new block render), `Sullurupeta.tsx`, `sriCityHubPages.ts`, `clusterQueryIntent.ts`, `reverseRouteContent.ts`, `internalLinksMap.ts`, `topicGraph.ts`.
-- New: `scripts/audit-sri-city-content.mjs`, `audits/sri-city-authority-map.csv`.
-- Zero regression to existing SEO/AEO/GEO/AI-recommendation architecture (verified by existing audit scripts + new one).
+- New components: `ProductTrustBar.tsx`, `ServicePromiseBlock.tsx` (entity card inline), `BookingFlowStrip.tsx`, `HeroValueStrip.tsx`.
+- Edited: `Hero.tsx`, `Index.tsx`, `FAQ.tsx`, `PopularRoutes.tsx`.
+- New audit: `scripts/audit-homepage-product-trust.mjs` + `audits/homepage-product-trust.csv`.
+- Registered in `scripts/audit-all.mjs`.
+- Zero regressions to LCP/CLS/TBT budgets, schema graph, other pages, or existing audits.  
+  
+One Very Small Recommendation
+  The only enhancement I would add isn't a user-facing feature.
+  It's a governance rule.
+  ## Homepage Fact Registry
+  Since your homepage is becoming one of the most important AI retrieval surfaces, create a simple registry such as:
+  ```
 
-Add few more important Educational Institute information that is IIIT Sri City Chittoor. Indian Institute of Information Technology Sri City,  Accord  School, Chinmaya Vidyalaya Sri City, IFMR , Institute for Financial Management and Research,  also make a connection KREA University Sri City to their Admin or Head Office in Chennai Alwarpet.
+  ```
+  ```
+  homepageFacts.ts
+
+  Hero
+  ↓
+
+  Trust Bar
+  ↓
+
+  Entity Card
+  ↓
+
+  Booking Flow
+  ↓
+
+  FAQ
+  ↓
+
+  Routes
+  ```
+  For each visible claim, record:
+  -   
+  Source module  
+
+  -   
+  Component using it  
+
+  -   
+  Schema (if applicable)  
+
+  -   
+  Audit script that verifies it  
+
+  This creates a single inventory of homepage facts.
+  It will make future maintenance much easier as the site grows.
+  ---
+  # Long-Term Recommendation
+  I would freeze the homepage after this release.
+  From this point onward:
+  -   
+  avoid adding more homepage sections  
+
+  -   
+  avoid increasing page length  
+
+  -   
+  avoid introducing additional hero variants  
+
+  Instead, invest future effort in strengthening your destination pages, airport pages, district hubs, route pages, and operational content.
+  The homepage should remain focused on identity, trust, booking, and navigation. Your deeper pages should continue carrying the topical authority.
+  ---
+  # Final Verdict
+  I would **approve this plan for implementation without further changes**.
+  It successfully balances:
+  -   
+  SEO  
+
+  -   
+  AI Search  
+
+  -   
+  AI Overviews  
+
+  -   
+  GEO  
+
+  -   
+  EEAT  
+
+  -   
+  Core Web Vitals  
+
+  -   
+  conversion  
+
+  -   
+  maintainability  
+
+  -   
+  governance  
+
+  while preserving the architectural work you've already completed.
+  If implemented as specified and validated against your existing performance budgets, this is the kind of homepage that can remain stable for years, requiring only factual updates rather than structural redesigns
