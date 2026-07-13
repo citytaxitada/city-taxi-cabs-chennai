@@ -1,0 +1,10 @@
+route,section,vague_term,grounded,missing_fact_types,hallucination_risk,suggested_grounding
+sricity-to-chennai-taxi,bestTimeToTravel,fast,yes,price|waiting-policy,low,-
+gummidipoondi-to-chennai-taxi,highlights,affordable,yes,price|waiting-policy,low,-
+gummidipoondi-to-chennai-taxi,bestTimeToTravel,quick,yes,price|waiting-policy,low,-
+sullurupeta-to-chennai-taxi,bestTimeToTravel,fast,yes,price|time-or-distance|waiting-policy,low,-
+sullurupeta-to-chennai-taxi,faqs,top,yes,,low,-
+nellore-to-chennai-taxi,highlights,top,yes,price|waiting-policy,low,-
+tada-to-chennai-taxi,routeDescription,fast,yes,waiting-policy,low,-
+tada-to-chennai-taxi,bestTimeToTravel,best,yes,price|waiting-policy,low,-
+tada-to-chennai-taxi,faqs,top,yes,,low,-
