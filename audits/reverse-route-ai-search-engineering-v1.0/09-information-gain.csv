@@ -1,0 +1,6 @@
+slug,pricing_number,toll_number,waiting_policy,luggage_matrix,pickup_procedure,terminal_guide,seasonal_guidance,night_travel,rain_impact,festival_traffic,rest_stops,emergency_services,airport_buffer,border_permit,gain_count
+sricity-to-chennai-taxi,1,1,0,1,1,1,0,1,0,0,1,0,1,0,8
+gummidipoondi-to-chennai-taxi,1,1,0,0,1,1,0,1,0,0,1,0,1,0,7
+sullurupeta-to-chennai-taxi,1,1,1,0,1,1,1,1,0,0,1,0,1,0,9
+nellore-to-chennai-taxi,1,1,0,0,1,1,0,1,0,0,1,0,1,1,8
+tada-to-chennai-taxi,1,1,1,0,1,1,1,1,0,0,1,0,1,1,10

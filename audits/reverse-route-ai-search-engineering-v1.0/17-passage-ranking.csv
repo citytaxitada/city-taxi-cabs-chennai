@@ -1,0 +1,42 @@
+route,passage_id,heading,word_count,standalone_score,answer_first,entities_present,has_number_or_fact,retrieval_confidence,boundary_clean,notes
+sricity-to-chennai-taxi,P0,About this route,171,4,yes,yes,yes,89,yes,long-form intro
+sricity-to-chennai-taxi,P1,Best time to travel,58,4,yes,yes,yes,80,yes,high extractability
+sricity-to-chennai-taxi,FAQ1,What is the taxi fare from Sri City to Chennai?,47,5,no,yes,yes,90,yes,
+sricity-to-chennai-taxi,FAQ2,Can I get pickup from Krea University?,43,5,yes,yes,no,80,yes,
+sricity-to-chennai-taxi,FAQ3,Do you drop at Chennai International Airport (MAA)?,45,5,yes,yes,yes,90,yes,
+sricity-to-chennai-taxi,FAQ4,Is the same flat fare available from all Sri City SEZ factor,34,5,yes,yes,yes,90,yes,
+sricity-to-chennai-taxi,FAQ5,Do you offer GST invoice for corporate booking?,34,5,yes,yes,no,80,yes,
+sricity-to-chennai-taxi,FAQ6,How long does Sri City to Chennai drive take?,43,5,no,yes,yes,90,yes,
+sricity-to-chennai-taxi,FAQ7,Can I pay in cash to the driver?,29,5,yes,no,yes,90,yes,
+gummidipoondi-to-chennai-taxi,P0,About this route,117,4,yes,yes,yes,78,yes,long-form intro
+gummidipoondi-to-chennai-taxi,P1,Best time to travel,51,4,yes,yes,yes,80,yes,high extractability
+gummidipoondi-to-chennai-taxi,FAQ1,What is the cab fare from Gummidipoondi to Chennai?,39,5,no,yes,yes,90,yes,
+gummidipoondi-to-chennai-taxi,FAQ2,Can I get pickup from Gummidipoondi SIPCOT factories?,39,5,yes,yes,no,80,yes,
+gummidipoondi-to-chennai-taxi,FAQ3,Do you drop at Chennai International Airport (MAA)?,35,5,yes,yes,yes,90,yes,
+gummidipoondi-to-chennai-taxi,FAQ4,Is there a fixed monthly contract for daily commuters?,29,5,yes,yes,no,80,yes,
+gummidipoondi-to-chennai-taxi,FAQ5,Can I book at short notice for late-night travel?,24,2,no,no,yes,70,yes,
+gummidipoondi-to-chennai-taxi,FAQ6,Do you offer GST invoice for SIPCOT corporate booking?,17,2,yes,yes,no,60,yes,
+sullurupeta-to-chennai-taxi,P0,About this route,23,3,yes,yes,no,59,yes,long-form intro
+sullurupeta-to-chennai-taxi,P1,Best time to travel,46,4,yes,yes,yes,80,yes,high extractability
+sullurupeta-to-chennai-taxi,FAQ1,What is the taxi fare from Sullurupeta to Chennai?,39,5,no,yes,yes,90,yes,
+sullurupeta-to-chennai-taxi,FAQ2,Can I get pickup from the ISRO SHAR base area?,36,5,yes,no,no,80,yes,
+sullurupeta-to-chennai-taxi,FAQ3,Do you drop at Chennai International Airport (MAA)?,33,5,yes,yes,yes,90,yes,
+sullurupeta-to-chennai-taxi,FAQ4,Can the cab stop at Pulicat Lake for birdwatching?,37,5,yes,yes,yes,90,yes,
+sullurupeta-to-chennai-taxi,FAQ5,Is late-night Sullurupeta to Chennai pickup available?,25,5,yes,no,yes,90,yes,
+sullurupeta-to-chennai-taxi,FAQ6,Do you offer GST invoice?,18,2,yes,yes,no,60,yes,
+nellore-to-chennai-taxi,P0,About this route,122,4,yes,yes,yes,79,yes,long-form intro
+nellore-to-chennai-taxi,P1,Best time to travel,42,4,yes,yes,yes,80,yes,high extractability
+nellore-to-chennai-taxi,FAQ1,What is the cab fare from Nellore to Chennai?,43,5,no,yes,yes,90,yes,
+nellore-to-chennai-taxi,FAQ2,Do you handle inter-state AP to TN permit charges?,39,5,yes,no,yes,90,yes,
+nellore-to-chennai-taxi,FAQ3,Can I get pickup from Krishnapatnam Port?,33,5,yes,yes,yes,90,yes,
+nellore-to-chennai-taxi,FAQ4,Do you drop at Chennai International Airport (MAA)?,25,5,yes,yes,yes,90,yes,
+nellore-to-chennai-taxi,FAQ5,Can I pay in cash to the driver?,21,2,yes,no,no,60,yes,
+nellore-to-chennai-taxi,FAQ6,Is late-night Nellore to Chennai service available?,17,2,yes,no,yes,70,yes,
+tada-to-chennai-taxi,P0,About this route,117,4,yes,yes,yes,78,yes,long-form intro
+tada-to-chennai-taxi,P1,Best time to travel,43,4,yes,yes,yes,80,yes,high extractability
+tada-to-chennai-taxi,FAQ1,What is the taxi fare from Tada to Chennai?,40,5,no,yes,yes,90,yes,
+tada-to-chennai-taxi,FAQ2,Can I include a Tada Falls stop before drop to Chennai?,37,5,yes,yes,yes,90,yes,
+tada-to-chennai-taxi,FAQ3,Do you handle the AP-TN inter-state permit?,23,2,yes,no,yes,70,yes,
+tada-to-chennai-taxi,FAQ4,Do you drop at Chennai International Airport (MAA)?,34,5,yes,yes,yes,90,yes,
+tada-to-chennai-taxi,FAQ5,Can I combine pickup from Sri City and Tada?,30,5,yes,yes,yes,90,yes,
+tada-to-chennai-taxi,FAQ6,Is late-night Tada to Chennai service available?,22,2,yes,no,yes,70,yes,

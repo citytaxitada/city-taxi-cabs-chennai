@@ -1,0 +1,76 @@
+route,primary_prompt,prompt_type,covered,evidence_selector,missing,suggested_section,priority
+sricity-to-chennai-taxi,Cab fare from Sri City to Chennai,booking,yes,routeDescription|faqs,,,-
+sricity-to-chennai-taxi,Book taxi Sri City to Chennai airport tonight,booking,yes,routeDescription|faqs,,,-
+sricity-to-chennai-taxi,Sri City to MAA terminal 4 drop,logistics,yes,routeDescription|faqs,,,-
+sricity-to-chennai-taxi,Sedan boot space for 3 large suitcases Sri City,logistics,yes,routeDescription|faqs,,,-
+sricity-to-chennai-taxi,Night pickup after 10pm from Sri City,policy,yes,routeDescription|faqs,,,-
+sricity-to-chennai-taxi,Can driver wait 45 minutes at MAA arrivals?,policy,no,,grounding-fact,FAQ / Policy block,medium
+sricity-to-chennai-taxi,Sri City to Chennai travel time in traffic,logistics,yes,routeDescription|faqs,,,-
+sricity-to-chennai-taxi,Toll charges Sri City to Chennai,logistics,yes,routeDescription|faqs,,,-
+sricity-to-chennai-taxi,GST invoice for corporate booking from Sri City,policy,yes,routeDescription|faqs,,,-
+sricity-to-chennai-taxi,Inter-state permit Sri City Chennai,policy,no,,grounding-fact,FAQ / Policy block,medium
+sricity-to-chennai-taxi,Cheapest sedan Sri City Chennai one way,comparison,yes,routeDescription|faqs,,,-
+sricity-to-chennai-taxi,Innova Crysta Sri City to Chennai fare,booking,no,,grounding-fact,Hero / Fare table,high
+sricity-to-chennai-taxi,Pre-dawn pickup Sri City for early flight,logistics,yes,routeDescription|faqs,,,-
+sricity-to-chennai-taxi,"Payment options Sri City taxi (UPI, card, cash)",policy,yes,routeDescription|faqs,,,-
+sricity-to-chennai-taxi,Multi-stop pickup Sri City + Sri City,follow_up,no,,grounding-fact,Hero / Fare table,medium
+gummidipoondi-to-chennai-taxi,Cab fare from Gummidipoondi to Chennai,booking,yes,routeDescription|faqs,,,-
+gummidipoondi-to-chennai-taxi,Book taxi Gummidipoondi to Chennai airport tonight,booking,yes,routeDescription|faqs,,,-
+gummidipoondi-to-chennai-taxi,Gummidipoondi to MAA terminal 4 drop,logistics,yes,routeDescription|faqs,,,-
+gummidipoondi-to-chennai-taxi,Sedan boot space for 3 large suitcases Gummidipoondi,logistics,no,,grounding-fact,Route Intelligence block,medium
+gummidipoondi-to-chennai-taxi,Night pickup after 10pm from Gummidipoondi,policy,yes,routeDescription|faqs,,,-
+gummidipoondi-to-chennai-taxi,Can driver wait 45 minutes at MAA arrivals?,policy,no,,grounding-fact,FAQ / Policy block,medium
+gummidipoondi-to-chennai-taxi,Gummidipoondi to Chennai travel time in traffic,logistics,yes,routeDescription|faqs,,,-
+gummidipoondi-to-chennai-taxi,Toll charges Gummidipoondi to Chennai,logistics,yes,routeDescription|faqs,,,-
+gummidipoondi-to-chennai-taxi,GST invoice for corporate booking from Gummidipoondi,policy,yes,routeDescription|faqs,,,-
+gummidipoondi-to-chennai-taxi,Inter-state permit Gummidipoondi Chennai,policy,no,,grounding-fact,FAQ / Policy block,medium
+gummidipoondi-to-chennai-taxi,Cheapest sedan Gummidipoondi Chennai one way,comparison,yes,routeDescription|faqs,,,-
+gummidipoondi-to-chennai-taxi,Innova Crysta Gummidipoondi to Chennai fare,booking,no,,grounding-fact,Hero / Fare table,high
+gummidipoondi-to-chennai-taxi,Pre-dawn pickup Gummidipoondi for early flight,logistics,yes,routeDescription|faqs,,,-
+gummidipoondi-to-chennai-taxi,"Payment options Gummidipoondi taxi (UPI, card, cash)",policy,yes,routeDescription|faqs,,,-
+gummidipoondi-to-chennai-taxi,Multi-stop pickup Gummidipoondi + Sri City,follow_up,no,,grounding-fact,Hero / Fare table,medium
+sullurupeta-to-chennai-taxi,Cab fare from Sullurupeta to Chennai,booking,yes,routeDescription|faqs,,,-
+sullurupeta-to-chennai-taxi,Book taxi Sullurupeta to Chennai airport tonight,booking,yes,routeDescription|faqs,,,-
+sullurupeta-to-chennai-taxi,Sullurupeta to MAA terminal 4 drop,logistics,yes,routeDescription|faqs,,,-
+sullurupeta-to-chennai-taxi,Sedan boot space for 3 large suitcases Sullurupeta,logistics,no,,grounding-fact,Route Intelligence block,medium
+sullurupeta-to-chennai-taxi,Night pickup after 10pm from Sullurupeta,policy,yes,routeDescription|faqs,,,-
+sullurupeta-to-chennai-taxi,Can driver wait 45 minutes at MAA arrivals?,policy,yes,routeDescription|faqs,,,-
+sullurupeta-to-chennai-taxi,Sullurupeta to Chennai travel time in traffic,logistics,yes,routeDescription|faqs,,,-
+sullurupeta-to-chennai-taxi,Toll charges Sullurupeta to Chennai,logistics,yes,routeDescription|faqs,,,-
+sullurupeta-to-chennai-taxi,GST invoice for corporate booking from Sullurupeta,policy,yes,routeDescription|faqs,,,-
+sullurupeta-to-chennai-taxi,Inter-state permit Sullurupeta Chennai,policy,no,,grounding-fact,FAQ / Policy block,medium
+sullurupeta-to-chennai-taxi,Cheapest sedan Sullurupeta Chennai one way,comparison,yes,routeDescription|faqs,,,-
+sullurupeta-to-chennai-taxi,Innova Crysta Sullurupeta to Chennai fare,booking,no,,grounding-fact,Hero / Fare table,high
+sullurupeta-to-chennai-taxi,Pre-dawn pickup Sullurupeta for early flight,logistics,yes,routeDescription|faqs,,,-
+sullurupeta-to-chennai-taxi,"Payment options Sullurupeta taxi (UPI, card, cash)",policy,no,,grounding-fact,FAQ / Policy block,medium
+sullurupeta-to-chennai-taxi,Multi-stop pickup Sullurupeta + Sri City,follow_up,no,,grounding-fact,Hero / Fare table,medium
+nellore-to-chennai-taxi,Cab fare from Nellore to Chennai,booking,yes,routeDescription|faqs,,,-
+nellore-to-chennai-taxi,Book taxi Nellore to Chennai airport tonight,booking,yes,routeDescription|faqs,,,-
+nellore-to-chennai-taxi,Nellore to MAA terminal 4 drop,logistics,yes,routeDescription|faqs,,,-
+nellore-to-chennai-taxi,Sedan boot space for 3 large suitcases Nellore,logistics,no,,grounding-fact,Route Intelligence block,medium
+nellore-to-chennai-taxi,Night pickup after 10pm from Nellore,policy,yes,routeDescription|faqs,,,-
+nellore-to-chennai-taxi,Can driver wait 45 minutes at MAA arrivals?,policy,no,,grounding-fact,FAQ / Policy block,medium
+nellore-to-chennai-taxi,Nellore to Chennai travel time in traffic,logistics,yes,routeDescription|faqs,,,-
+nellore-to-chennai-taxi,Toll charges Nellore to Chennai,logistics,yes,routeDescription|faqs,,,-
+nellore-to-chennai-taxi,GST invoice for corporate booking from Nellore,policy,yes,routeDescription|faqs,,,-
+nellore-to-chennai-taxi,Inter-state permit Nellore Chennai,policy,yes,routeDescription|faqs,,,-
+nellore-to-chennai-taxi,Cheapest sedan Nellore Chennai one way,comparison,yes,routeDescription|faqs,,,-
+nellore-to-chennai-taxi,Innova Crysta Nellore to Chennai fare,booking,no,,grounding-fact,Hero / Fare table,high
+nellore-to-chennai-taxi,Pre-dawn pickup Nellore for early flight,logistics,yes,routeDescription|faqs,,,-
+nellore-to-chennai-taxi,"Payment options Nellore taxi (UPI, card, cash)",policy,yes,routeDescription|faqs,,,-
+nellore-to-chennai-taxi,Multi-stop pickup Nellore + Sri City,follow_up,no,,grounding-fact,Hero / Fare table,medium
+tada-to-chennai-taxi,Cab fare from Tada to Chennai,booking,yes,routeDescription|faqs,,,-
+tada-to-chennai-taxi,Book taxi Tada to Chennai airport tonight,booking,yes,routeDescription|faqs,,,-
+tada-to-chennai-taxi,Tada to MAA terminal 4 drop,logistics,yes,routeDescription|faqs,,,-
+tada-to-chennai-taxi,Sedan boot space for 3 large suitcases Tada,logistics,no,,grounding-fact,Route Intelligence block,medium
+tada-to-chennai-taxi,Night pickup after 10pm from Tada,policy,yes,routeDescription|faqs,,,-
+tada-to-chennai-taxi,Can driver wait 45 minutes at MAA arrivals?,policy,yes,routeDescription|faqs,,,-
+tada-to-chennai-taxi,Tada to Chennai travel time in traffic,logistics,yes,routeDescription|faqs,,,-
+tada-to-chennai-taxi,Toll charges Tada to Chennai,logistics,yes,routeDescription|faqs,,,-
+tada-to-chennai-taxi,GST invoice for corporate booking from Tada,policy,no,,grounding-fact,FAQ / Policy block,medium
+tada-to-chennai-taxi,Inter-state permit Tada Chennai,policy,yes,routeDescription|faqs,,,-
+tada-to-chennai-taxi,Cheapest sedan Tada Chennai one way,comparison,yes,routeDescription|faqs,,,-
+tada-to-chennai-taxi,Innova Crysta Tada to Chennai fare,booking,no,,grounding-fact,Hero / Fare table,high
+tada-to-chennai-taxi,Pre-dawn pickup Tada for early flight,logistics,yes,routeDescription|faqs,,,-
+tada-to-chennai-taxi,"Payment options Tada taxi (UPI, card, cash)",policy,no,,grounding-fact,FAQ / Policy block,medium
+tada-to-chennai-taxi,Multi-stop pickup Tada + Sri City,follow_up,yes,routeDescription|faqs,,,-
