@@ -52,7 +52,7 @@ const priorityRoutes = [
     slug: "/sri-city-corporate-cab",
     distance: "100 km",
     duration: "2 hours",
-    fareFrom: "₹2,800",
+    fareFrom: "₹3,000",
     badge: "Corporate Hub",
     badgeIcon: Sparkles,
     contextLabel: "Corporate",
