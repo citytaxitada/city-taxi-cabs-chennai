@@ -627,7 +627,7 @@ export const blogPosts: BlogPost[] = [
 
   {
     slug: 'chennai-to-sri-city-cab-guide-krea-university',
-    title: 'Chennai to Sri City Cab Guide ₹2,800 | KREA Transfers',
+    title: 'Chennai to Sri City Cab Guide ₹3,000 | KREA Transfers',
     h1: 'How to Reach Chennai to Sri City — Cab, Train & KREA University Travel Guide',
     description: 'How to reach Sri City from Chennai — distance, transport options, fixed-fare cab pricing, KREA University student & parent transfers, MGR Central & airport pickups.',
     excerpt: 'A complete guide to getting from Chennai to Sri City — distances, transport options, fixed-fare cab pricing, KREA University student transfers and female-student safety protocols by City Cabs Chennai.',
@@ -670,7 +670,7 @@ export const blogPosts: BlogPost[] = [
     tldr: [
       'Distance: 55 km north of Chennai on NH-16 · ~1 hour 15 minutes',
       'Options: Train (Sullurupeta + last-mile cab), APSRTC bus, or direct cab — cab wins on door-to-door speed and safety',
-      'Fixed cab fare from City Cabs: Chennai Airport (MAA) ↔ Sri City ₹2,800+ · MGR Central ↔ Sri City ₹2,500+ — no surge, no hidden charges',
+      'Fixed cab fare from City Cabs: Chennai Airport (MAA) ↔ Sri City ₹3,000+ · MGR Central ↔ Sri City ₹3,000+ — no surge, no hidden charges',
       'KREA students: 24/7 dispatch, GPS-tracked vehicles, verified drivers, female-passenger safe-drop confirmation call',
       '11 years operating this route since 2015 (IFMR → KREA); GST invoices accepted by parents abroad (USA, UK, UAE, Singapore)',
     ],
@@ -690,7 +690,7 @@ export const blogPosts: BlogPost[] = [
       { heading: 'Fixed-fare cab pricing from City Cabs', id: 'cab-pricing', body: [
         'All fares below are one-way drop, inclusive of inter-state permit, toll (one toll plaza at Tada, ~₹85) and GST. No surge, no late-night premium beyond the standard ₹150 night charge (11 PM–5 AM). Driver bata is not charged on one-way drops.',
       ], list: [
-        'Chennai Airport (MAA, Terminal 1 & 4) ↔ Sri City — Sedan ₹2,800 · SUV ₹4,200 · Tempo Traveller (12-seat) ₹6,500',
+        'Chennai Airport (MAA, Terminal 1 & 4) ↔ Sri City — Sedan ₹3,000 · SUV ₹4,500 · Tempo Traveller (12-seat) ₹6,500',
         'MGR Chennai Central Railway Station ↔ Sri City — Sedan ₹2,500 · SUV ₹3,800 · Tempo ₹6,200',
         'Chennai Egmore ↔ Sri City — Sedan ₹2,600 · SUV ₹3,900',
         'Koyambedu CMBT ↔ Sri City — Sedan ₹2,500 · SUV ₹3,800',
@@ -752,7 +752,7 @@ export const blogPosts: BlogPost[] = [
     ],
     faqs: [
       { question: 'How far is Sri City from Chennai?', answer: 'Sri City is 55 km north of Chennai on NH-16, about 1 hour 15 minutes by car. From Chennai International Airport (MAA) it is 65 km, ~1 hour 30 minutes.' },
-      { question: 'What is the cab fare from Chennai to Sri City?', answer: 'Fixed one-way drop from City Cabs: Sedan ₹2,800 from MAA Airport (₹2,500 from MGR Central), SUV ₹4,200, 12-seater Tempo Traveller ₹6,500. All fares include inter-state permit, toll and GST. No surge.' },
+      { question: 'What is the cab fare from Chennai to Sri City?', answer: 'Fixed one-way drop from City Cabs: Sedan ₹3,000 from MAA Airport or MGR Central, SUV ₹4,500, 12-seater Tempo Traveller ₹6,500. All fares include inter-state permit, toll and GST. No surge.' },
       { question: 'Which is the best transport from Chennai to Sri City — train, bus or cab?', answer: 'For students with luggage, parents and corporate visitors a dedicated cab is the best option — door-to-door, fixed fare, inter-state permit pre-handled, 24/7 dispatch. Train (to Sullurupeta) is cheapest but needs a last-mile auto. Ola/Uber often refuse the inter-state run.' },
       { question: 'Do you offer KREA University student discounts?', answer: 'We run KREA-specific student rates on shared pickups during semester-start week and exam-week (Aug, Jan, Apr, Dec). Book through our WhatsApp +91 84282 97982 mentioning KREA — a coordinator will batch you with other students on the same arrival.' },
       { question: 'Is the cab safe for female KREA students travelling alone?', answer: 'Yes. Our female-passenger protocol: verified police-checked drivers, driver photo + vehicle plate sent before pickup, live GPS share with up to 3 family members, safe-drop confirmation call to student and parent, 60-second emergency hotline. Zero-incident record on this corridor since 2015.' },
