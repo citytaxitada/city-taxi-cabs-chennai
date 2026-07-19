@@ -1,0 +1,175 @@
+priority,path,action,effort_hrs,impact,impressions_touched
+P0,/tariff,rewrite title+meta,0.5,high,16719
+P1,/tariff,add TLDR block (40-80w),0.5,medium,16719
+P1,/tariff,add Speakable JSON-LD,0.25,medium,16719
+P1,/tariff,expand FAQ to ≥4,0.5,medium,16719
+P1,/tariff,add dateModified to schema,0.25,medium,16719
+P2,/tariff,mount AICitationStack,0.75,medium,16719
+P2,/tariff,add 40-80w passages,0.5,low,16719
+P1,/,add TLDR block (40-80w),0.5,medium,13190
+P1,/,add Speakable JSON-LD,0.25,medium,13190
+P1,/,expand FAQ to ≥4,0.5,medium,13190
+P1,/,add dateModified to schema,0.25,medium,13190
+P2,/,mount AICitationStack,0.75,medium,13190
+P2,/,add 40-80w passages,0.5,low,13190
+P0,/sri-city,rewrite title+meta,0.5,high,4873
+P1,/sri-city,add TLDR block (40-80w),0.5,medium,4873
+P1,/sri-city,add Speakable JSON-LD,0.25,medium,4873
+P1,/sri-city,add dateModified to schema,0.25,medium,4873
+P2,/sri-city,mount AICitationStack,0.75,medium,4873
+P2,/sri-city,add 40-80w passages,0.5,low,4873
+P1,/chennai-to-pondicherry-taxi,add TLDR block (40-80w),0.5,medium,3034
+P1,/chennai-to-pondicherry-taxi,add Speakable JSON-LD,0.25,medium,3034
+P1,/chennai-to-pondicherry-taxi,add dateModified to schema,0.25,medium,3034
+P2,/chennai-to-pondicherry-taxi,mount AICitationStack,0.75,medium,3034
+P1,/airport-transfers,add TLDR block (40-80w),0.5,medium,2702
+P1,/airport-transfers,add Speakable JSON-LD,0.25,medium,2702
+P1,/airport-transfers,add dateModified to schema,0.25,medium,2702
+P2,/airport-transfers,mount AICitationStack,0.75,medium,2702
+P2,/airport-transfers,add 40-80w passages,0.5,low,2702
+P1,/chennai-to-bangalore-taxi,add TLDR block (40-80w),0.5,medium,2091
+P1,/chennai-to-bangalore-taxi,add Speakable JSON-LD,0.25,medium,2091
+P1,/chennai-to-bangalore-taxi,expand FAQ to ≥4,0.5,medium,2091
+P1,/chennai-to-bangalore-taxi,add dateModified to schema,0.25,medium,2091
+P2,/chennai-to-bangalore-taxi,mount AICitationStack,0.75,medium,2091
+P2,/chennai-to-bangalore-taxi,add 40-80w passages,0.5,low,2091
+P0,/sullurupeta,rewrite title+meta,0.5,high,1448
+P1,/sullurupeta,add TLDR block (40-80w),0.5,medium,1448
+P1,/sullurupeta,add Speakable JSON-LD,0.25,medium,1448
+P1,/sullurupeta,add dateModified to schema,0.25,medium,1448
+P2,/sullurupeta,mount AICitationStack,0.75,medium,1448
+P0,/chennai/velachery,rewrite title+meta,0.5,high,1368
+P1,/chennai/velachery,add TLDR block (40-80w),0.5,medium,1368
+P1,/chennai/velachery,add Speakable JSON-LD,0.25,medium,1368
+P1,/chennai/velachery,expand FAQ to ≥4,0.5,medium,1368
+P1,/chennai/velachery,add dateModified to schema,0.25,medium,1368
+P2,/chennai/velachery,mount AICitationStack,0.75,medium,1368
+P2,/chennai/velachery,add 40-80w passages,0.5,low,1368
+P1,/contact,add TLDR block (40-80w),0.5,medium,1248
+P1,/contact,add Speakable JSON-LD,0.25,medium,1248
+P1,/contact,expand FAQ to ≥4,0.5,medium,1248
+P1,/contact,add dateModified to schema,0.25,medium,1248
+P2,/contact,mount AICitationStack,0.75,medium,1248
+P2,/contact,add 40-80w passages,0.5,low,1248
+P1,/chennai-to-tirupati-taxi,add TLDR block (40-80w),0.5,medium,1181
+P1,/chennai-to-tirupati-taxi,add Speakable JSON-LD,0.25,medium,1181
+P1,/chennai-to-tirupati-taxi,add dateModified to schema,0.25,medium,1181
+P2,/chennai-to-tirupati-taxi,mount AICitationStack,0.75,medium,1181
+P1,/chennai/thiruvanmiyur,add TLDR block (40-80w),0.5,medium,1153
+P1,/chennai/thiruvanmiyur,add Speakable JSON-LD,0.25,medium,1153
+P1,/chennai/thiruvanmiyur,expand FAQ to ≥4,0.5,medium,1153
+P1,/chennai/thiruvanmiyur,add dateModified to schema,0.25,medium,1153
+P2,/chennai/thiruvanmiyur,mount AICitationStack,0.75,medium,1153
+P2,/chennai/thiruvanmiyur,add 40-80w passages,0.5,low,1153
+P0,/chennai/porur,rewrite title+meta,0.5,high,1114
+P1,/chennai/porur,add TLDR block (40-80w),0.5,medium,1114
+P1,/chennai/porur,add Speakable JSON-LD,0.25,medium,1114
+P1,/chennai/porur,expand FAQ to ≥4,0.5,medium,1114
+P1,/chennai/porur,add dateModified to schema,0.25,medium,1114
+P2,/chennai/porur,mount AICitationStack,0.75,medium,1114
+P2,/chennai/porur,add 40-80w passages,0.5,low,1114
+P0,/chennai/pallikaranai,rewrite title+meta,0.5,high,1065
+P1,/chennai/pallikaranai,add TLDR block (40-80w),0.5,medium,1065
+P1,/chennai/pallikaranai,add Speakable JSON-LD,0.25,medium,1065
+P1,/chennai/pallikaranai,expand FAQ to ≥4,0.5,medium,1065
+P1,/chennai/pallikaranai,add dateModified to schema,0.25,medium,1065
+P2,/chennai/pallikaranai,mount AICitationStack,0.75,medium,1065
+P2,/chennai/pallikaranai,add 40-80w passages,0.5,low,1065
+P1,/chennai-to-vellore-taxi,add TLDR block (40-80w),0.5,medium,1030
+P1,/chennai-to-vellore-taxi,add Speakable JSON-LD,0.25,medium,1030
+P1,/chennai-to-vellore-taxi,add dateModified to schema,0.25,medium,1030
+P2,/chennai-to-vellore-taxi,mount AICitationStack,0.75,medium,1030
+P2,/chennai-to-vellore-taxi,add 40-80w passages,0.5,low,1030
+P1,/travel-guide,add TLDR block (40-80w),0.5,medium,1022
+P1,/travel-guide,add Speakable JSON-LD,0.25,medium,1022
+P1,/travel-guide,expand FAQ to ≥4,0.5,medium,1022
+P1,/travel-guide,add dateModified to schema,0.25,medium,1022
+P2,/travel-guide,mount AICitationStack,0.75,medium,1022
+P2,/travel-guide,add 40-80w passages,0.5,low,1022
+P0,/chennai/ecr,rewrite title+meta,0.5,high,917
+P1,/chennai/ecr,add TLDR block (40-80w),0.5,medium,917
+P1,/chennai/ecr,add Speakable JSON-LD,0.25,medium,917
+P1,/chennai/ecr,expand FAQ to ≥4,0.5,medium,917
+P1,/chennai/ecr,add dateModified to schema,0.25,medium,917
+P2,/chennai/ecr,mount AICitationStack,0.75,medium,917
+P2,/chennai/ecr,add 40-80w passages,0.5,low,917
+P1,/pondicherry-to-chennai-taxi,add TLDR block (40-80w),0.5,medium,837
+P1,/pondicherry-to-chennai-taxi,add Speakable JSON-LD,0.25,medium,837
+P1,/pondicherry-to-chennai-taxi,expand FAQ to ≥4,0.5,medium,837
+P1,/pondicherry-to-chennai-taxi,add dateModified to schema,0.25,medium,837
+P2,/pondicherry-to-chennai-taxi,mount AICitationStack,0.75,medium,837
+P0,/chennai/perungudi,rewrite title+meta,0.5,high,835
+P1,/chennai/perungudi,add TLDR block (40-80w),0.5,medium,835
+P1,/chennai/perungudi,add Speakable JSON-LD,0.25,medium,835
+P1,/chennai/perungudi,expand FAQ to ≥4,0.5,medium,835
+P1,/chennai/perungudi,add dateModified to schema,0.25,medium,835
+P2,/chennai/perungudi,mount AICitationStack,0.75,medium,835
+P2,/chennai/perungudi,add 40-80w passages,0.5,low,835
+P0,/chennai-to-sricity-taxi,rewrite title+meta,0.5,high,831
+P1,/chennai-to-sricity-taxi,add TLDR block (40-80w),0.5,medium,831
+P1,/chennai-to-sricity-taxi,add Speakable JSON-LD,0.25,medium,831
+P1,/chennai-to-sricity-taxi,add dateModified to schema,0.25,medium,831
+P2,/chennai-to-sricity-taxi,mount AICitationStack,0.75,medium,831
+P2,/chennai-to-sricity-taxi,add 40-80w passages,0.5,low,831
+P1,/chennai/tambaram,add TLDR block (40-80w),0.5,medium,795
+P1,/chennai/tambaram,add Speakable JSON-LD,0.25,medium,795
+P1,/chennai/tambaram,expand FAQ to ≥4,0.5,medium,795
+P1,/chennai/tambaram,add dateModified to schema,0.25,medium,795
+P2,/chennai/tambaram,mount AICitationStack,0.75,medium,795
+P2,/chennai/tambaram,add 40-80w passages,0.5,low,795
+P1,/tamil-nadu/madurai,add TLDR block (40-80w),0.5,medium,774
+P1,/tamil-nadu/madurai,add Speakable JSON-LD,0.25,medium,774
+P1,/tamil-nadu/madurai,add dateModified to schema,0.25,medium,774
+P2,/tamil-nadu/madurai,mount AICitationStack,0.75,medium,774
+P2,/tamil-nadu/madurai,add 40-80w passages,0.5,low,774
+P1,/chennai-to-pondicherry-one-way-taxi,add TLDR block (40-80w),0.5,medium,756
+P1,/chennai-to-pondicherry-one-way-taxi,add Speakable JSON-LD,0.25,medium,756
+P1,/chennai-to-pondicherry-one-way-taxi,expand FAQ to ≥4,0.5,medium,756
+P1,/chennai-to-pondicherry-one-way-taxi,add dateModified to schema,0.25,medium,756
+P2,/chennai-to-pondicherry-one-way-taxi,mount AICitationStack,0.75,medium,756
+P2,/chennai-to-pondicherry-one-way-taxi,add 40-80w passages,0.5,low,756
+P0,/chennai/chromepet,rewrite title+meta,0.5,high,717
+P1,/chennai/chromepet,add TLDR block (40-80w),0.5,medium,717
+P1,/chennai/chromepet,add Speakable JSON-LD,0.25,medium,717
+P1,/chennai/chromepet,expand FAQ to ≥4,0.5,medium,717
+P1,/chennai/chromepet,add dateModified to schema,0.25,medium,717
+P2,/chennai/chromepet,mount AICitationStack,0.75,medium,717
+P2,/chennai/chromepet,add 40-80w passages,0.5,low,717
+P1,/chennai-to-kanchipuram-taxi,add TLDR block (40-80w),0.5,medium,694
+P1,/chennai-to-kanchipuram-taxi,add Speakable JSON-LD,0.25,medium,694
+P1,/chennai-to-kanchipuram-taxi,add dateModified to schema,0.25,medium,694
+P2,/chennai-to-kanchipuram-taxi,mount AICitationStack,0.75,medium,694
+P1,/chennai/adyar,add TLDR block (40-80w),0.5,medium,671
+P1,/chennai/adyar,add Speakable JSON-LD,0.25,medium,671
+P1,/chennai/adyar,expand FAQ to ≥4,0.5,medium,671
+P1,/chennai/adyar,add dateModified to schema,0.25,medium,671
+P2,/chennai/adyar,mount AICitationStack,0.75,medium,671
+P2,/chennai/adyar,add 40-80w passages,0.5,low,671
+P1,/chennai-to-yelagiri-taxi,add TLDR block (40-80w),0.5,medium,668
+P1,/chennai-to-yelagiri-taxi,add Speakable JSON-LD,0.25,medium,668
+P1,/chennai-to-yelagiri-taxi,add dateModified to schema,0.25,medium,668
+P2,/chennai-to-yelagiri-taxi,mount AICitationStack,0.75,medium,668
+P2,/chennai-to-yelagiri-taxi,add 40-80w passages,0.5,low,668
+P0,/chennai/besant-nagar,rewrite title+meta,0.5,high,634
+P1,/chennai/besant-nagar,add TLDR block (40-80w),0.5,medium,634
+P1,/chennai/besant-nagar,add Speakable JSON-LD,0.25,medium,634
+P1,/chennai/besant-nagar,expand FAQ to ≥4,0.5,medium,634
+P1,/chennai/besant-nagar,add dateModified to schema,0.25,medium,634
+P2,/chennai/besant-nagar,mount AICitationStack,0.75,medium,634
+P2,/chennai/besant-nagar,add 40-80w passages,0.5,low,634
+P1,/tamil-nadu/vellore,add TLDR block (40-80w),0.5,medium,629
+P1,/tamil-nadu/vellore,add Speakable JSON-LD,0.25,medium,629
+P1,/tamil-nadu/vellore,add dateModified to schema,0.25,medium,629
+P2,/tamil-nadu/vellore,mount AICitationStack,0.75,medium,629
+P2,/tamil-nadu/vellore,add 40-80w passages,0.5,low,629
+P1,/chennai-to-pondicherry-round-trip-taxi,add TLDR block (40-80w),0.5,medium,612
+P1,/chennai-to-pondicherry-round-trip-taxi,add Speakable JSON-LD,0.25,medium,612
+P1,/chennai-to-pondicherry-round-trip-taxi,expand FAQ to ≥4,0.5,medium,612
+P1,/chennai-to-pondicherry-round-trip-taxi,add dateModified to schema,0.25,medium,612
+P2,/chennai-to-pondicherry-round-trip-taxi,mount AICitationStack,0.75,medium,612
+P2,/chennai-to-pondicherry-round-trip-taxi,add 40-80w passages,0.5,low,612
+P1,/chennai-airport-to-pondicherry-taxi,add TLDR block (40-80w),0.5,medium,581
+P1,/chennai-airport-to-pondicherry-taxi,add Speakable JSON-LD,0.25,medium,581
+P1,/chennai-airport-to-pondicherry-taxi,expand FAQ to ≥4,0.5,medium,581
+P1,/chennai-airport-to-pondicherry-taxi,add dateModified to schema,0.25,medium,581
+P2,/chennai-airport-to-pondicherry-taxi,mount AICitationStack,0.75,medium,581
