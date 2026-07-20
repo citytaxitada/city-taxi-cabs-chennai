@@ -53,9 +53,13 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
   const pageDescription =
     `Book ${data.from} to Chennai cab from ₹${data.sedanFare}. ${data.distance}, ${data.duration}. 24/7 drop taxi, MAA airport drop, transparent fare, GST invoice.`.slice(0, 160);
 
-  const schema = useMemo(() => ({
-    "@context": "https://schema.org",
-    "@graph": [
+  const dateModified = data.dateModified || new Date().toISOString().split("T")[0];
+
+  const schema = useMemo(() => {
+    const airportFaqs = data.airportSection?.faqs ?? [];
+    const combinedFaqs = [...data.faqs, ...airportFaqs];
+
+    const graph: Record<string, unknown>[] = [
       {
         "@type": "WebPage",
         "@id": `${pageUrl}#webpage`,
@@ -63,8 +67,12 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
         name: pageTitle,
         description: pageDescription,
         inLanguage: "en-IN",
+        dateModified,
         breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
-        speakable: { "@type": "SpeakableSpecification", cssSelector: [".speakable-intro", "h1"] },
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: [".speakable-intro", ".speakable-answer", "h1", "#ai-key-takeaways"],
+        },
       },
       {
         "@type": "BreadcrumbList",
@@ -85,6 +93,7 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
         areaServed: [
           { "@type": "City", name: data.from },
           { "@type": "City", name: "Chennai" },
+          ...(data.nearbyCoverage?.map((n) => ({ "@type": "City", name: n.name, sameAs: n.wikipedia })) ?? []),
         ],
         serviceType: ["One Way Drop", "Airport Transfer", "Corporate Transfer"],
         offers: [
@@ -96,14 +105,42 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
       {
         "@type": "FAQPage",
         "@id": `${pageUrl}#faq`,
-        mainEntity: data.faqs.map((f) => ({
+        mainEntity: combinedFaqs.map((f) => ({
           "@type": "Question",
           name: f.question,
           acceptedAnswer: { "@type": "Answer", text: f.answer },
         })),
       },
-    ],
-  }), [data, pageUrl, pageTitle, pageDescription]);
+    ];
+
+    if (data.airportSection) {
+      graph.push({
+        "@type": "TaxiReservation",
+        "@id": `${pageUrl}#airport-reservation`,
+        reservationStatus: "https://schema.org/ReservationPending",
+        provider: { "@id": "https://cabschennai.in/#localbusiness" },
+        pickupLocation: {
+          "@type": "Place",
+          name: data.from,
+          address: { "@type": "PostalAddress", addressLocality: data.from, addressRegion: "Tamil Nadu", addressCountry: "IN" },
+        },
+        dropoffLocation: {
+          "@type": "Airport",
+          name: "Chennai International Airport",
+          iataCode: "MAA",
+          address: { "@type": "PostalAddress", streetAddress: "GST Road, Meenambakkam", addressLocality: "Chennai", addressRegion: "Tamil Nadu", postalCode: "600027", addressCountry: "IN" },
+        },
+        priceSpecification: {
+          "@type": "PriceSpecification",
+          price: data.airportSection.sedanFare.replace(/[^0-9]/g, ""),
+          priceCurrency: "INR",
+          description: `Sedan ₹${data.airportSection.sedanFare} / SUV ₹${data.airportSection.suvFare} — inclusive of toll, GST and driver bata`,
+        },
+      });
+    }
+
+    return { "@context": "https://schema.org", "@graph": graph };
+  }, [data, pageUrl, pageTitle, pageDescription, dateModified]);
 
   const scrollToBooking = () =>
     navigate(`/?pickup=${encodeURIComponent(data.from)}&drop=Chennai#booking`);
