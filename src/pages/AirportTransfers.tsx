@@ -481,6 +481,90 @@ const AirportTransfers = () => {
           </div>
         </section>
 
+        {/* Northern Chennai / SIPCOT corridor airport transfers — anchored, no new URLs */}
+        <section id="north-chennai-airport" className="py-12 bg-muted/20">
+          <div className="container mx-auto px-4 max-w-5xl">
+            <h2 className="text-2xl md:text-3xl font-bold mb-3">Northern Chennai (SIPCOT Corridor) Airport Transfers — Gummidipoondi, Kavaraipettai & Ponneri</h2>
+            <p className="speakable-answer text-sm md:text-base leading-relaxed text-muted-foreground mb-6">
+              City Cabs Chennai operates 24×7 flat-fare Chennai International Airport (MAA) transfers for the NH-16 SIPCOT corridor covering <strong>Gummidipoondi</strong>, <strong>Kavaraipettai</strong> and <strong>Ponneri</strong>. All three towns are in Tiruvallur district, share the NH-16 / GNT Road approach and reach MAA via the Chennai Outer Ring Road (ORR) — avoiding inner-city Chennai traffic entirely. Fares below are inclusive of toll, GST, driver bata and terminal parking; live flight tracking and meet-and-greet at Terminal 2 kerbside are standard.
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm border rounded-lg overflow-hidden">
+                <thead className="bg-muted">
+                  <tr>
+                    <th className="text-left p-3">From</th>
+                    <th className="text-left p-3">Distance to MAA</th>
+                    <th className="text-left p-3">Drive time</th>
+                    <th className="text-left p-3">Sedan</th>
+                    <th className="text-left p-3">SUV</th>
+                    <th className="text-left p-3">Route</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-t">
+                    <td className="p-3 font-semibold"><Link to="/gummidipoondi-to-chennai-taxi#airport-transfer" className="hover:underline text-primary">Gummidipoondi</Link></td>
+                    <td className="p-3">62 km</td>
+                    <td className="p-3">1 hr 30 min</td>
+                    <td className="p-3">₹2,100</td>
+                    <td className="p-3">₹3,200</td>
+                    <td className="p-3">NH-16 → ORR → GST Road</td>
+                  </tr>
+                  <tr className="border-t bg-muted/30">
+                    <td className="p-3 font-semibold">Kavaraipettai</td>
+                    <td className="p-3">58 km</td>
+                    <td className="p-3">1 hr 20 min</td>
+                    <td className="p-3">₹2,000</td>
+                    <td className="p-3">₹3,000</td>
+                    <td className="p-3">NH-16 → ORR → GST Road</td>
+                  </tr>
+                  <tr className="border-t">
+                    <td className="p-3 font-semibold">Ponneri</td>
+                    <td className="p-3">52 km</td>
+                    <td className="p-3">1 hr 10 min</td>
+                    <td className="p-3">₹1,800</td>
+                    <td className="p-3">₹2,700</td>
+                    <td className="p-3">GNT Road → NH-16 → ORR</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-4 mt-6">
+              <Card>
+                <CardContent className="pt-5 space-y-2">
+                  <h3 className="font-semibold flex items-center gap-2"><Plane className="w-4 h-4 text-primary" />Gummidipoondi → MAA</h3>
+                  <p className="text-sm text-muted-foreground">SIPCOT industrial estate, Gummidipoondi railway station and town centre. Terminal-aware drop (T1 domestic / T4 international). Leave 3 hours before international, 2.5 hours before domestic departures. GST invoice for Britannia, Saint-Gobain, Yamaha, Hyundai vendor units.</p>
+                  <Link to="/gummidipoondi-to-chennai-taxi#airport-transfer" className="text-sm text-primary hover:underline inline-flex items-center gap-1">Full details <ArrowRight className="w-3 h-3" /></Link>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="pt-5 space-y-2">
+                  <h3 className="font-semibold flex items-center gap-2"><Plane className="w-4 h-4 text-primary" />Kavaraipettai → MAA</h3>
+                  <p className="text-sm text-muted-foreground">NH-16 pickup on the Kavaraipettai stretch (10 km south of Gummidipoondi). Same SIPCOT-corridor flat-fare structure. Ideal for shift-end departures from Elavur / Kavaraipettai vendor plants. 1 hr 20 min door-to-terminal outside peak.</p>
+                  <a href="https://wa.me/918428297982?text=Kavaraipettai%20to%20Chennai%20Airport" className="text-sm text-primary hover:underline inline-flex items-center gap-1">Book via WhatsApp <ArrowRight className="w-3 h-3" /></a>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="pt-5 space-y-2">
+                  <h3 className="font-semibold flex items-center gap-2"><Plane className="w-4 h-4 text-primary" />Ponneri → MAA</h3>
+                  <p className="text-sm text-muted-foreground">GNT Road pickup — Ponneri railway station, LNG College, NGO Nagar and any residential address. Our Ponneri branch dispatches locally. 1 hr 10 min door-to-terminal; sedan ₹1,800 all-inclusive.</p>
+                  <a href="tel:+918428297982" className="text-sm text-primary hover:underline inline-flex items-center gap-1">Call Ponneri branch <ArrowRight className="w-3 h-3" /></a>
+                </CardContent>
+              </Card>
+            </div>
+
+            <div className="mt-6 rounded-lg border p-4 bg-background">
+              <h3 className="font-semibold mb-2">MAA terminal quick reference (shared for all three towns)</h3>
+              <ul className="text-sm space-y-1">
+                <li><strong>Terminal 1 (T1)</strong> — Domestic departures: IndiGo, Air India Express, Akasa Air.</li>
+                <li><strong>Terminal 2 (T2)</strong> — International + domestic arrivals; shared kerbside pickup lane.</li>
+                <li><strong>Terminal 4 (T4)</strong> — International departures: Emirates, Singapore Airlines, Etihad, Air India, Malaysia Airlines.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+
         {/* International Travelers Content Section */}
         <section className="py-12 bg-background">
           <div className="container mx-auto px-4 max-w-4xl">
