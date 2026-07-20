@@ -147,7 +147,7 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
 
   return (
     <>
-      <SEOHead path={`/${data.slug}`} originCity={data.from} destination="Chennai" />
+      <SEOHead path={`/${data.slug}`} dateModified={dateModified} originCity={data.from} destination="Chennai" />
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
