@@ -8,12 +8,14 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import Header from "@/components/Header";
 import SEOHead from "@/components/SEOHead";
 import PageStickyNav from "@/components/PageStickyNav";
+import TLDR from "@/components/TLDR";
+import AICitationStack from "@/components/seo/AICitationStack";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { ArrowLeftRight, Phone, MapPin, Clock, IndianRupee, CheckCircle, Tag } from "lucide-react";
+import { ArrowLeftRight, Phone, MapPin, Clock, IndianRupee, CheckCircle, Tag, Plane } from "lucide-react";
 import { reverseRouteMap, type ReverseRouteContent } from "@/data/reverseRouteContent";
 
 const Footer = lazy(() => import("@/components/Footer"));
