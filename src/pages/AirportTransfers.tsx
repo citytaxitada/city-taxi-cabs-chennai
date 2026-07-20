@@ -107,6 +107,22 @@ const AirportTransfers = () => {
     {
       question: "Do you provide child seats or infant carriers?",
       answer: "Yes, child safety seats and infant carriers are available on request at no extra charge. Please mention your requirement while booking."
+    },
+    {
+      question: "How much is a Gummidipoondi to Chennai Airport (MAA) taxi?",
+      answer: "Gummidipoondi to MAA is 62 km / 1 hr 30 min via NH-16 and the Chennai Outer Ring Road. Flat sedan ₹2,100 and SUV ₹3,200 — inclusive of NH-16 toll, GST, driver bata and terminal parking. Available 24/7 with flight tracking for both Terminal 1 (Domestic) and Terminal 4 (International)."
+    },
+    {
+      question: "What is the Kavaraipettai to Chennai Airport taxi fare and drive time?",
+      answer: "Kavaraipettai to Chennai Airport (MAA) is 58 km / 1 hr 20 min via NH-16 south and the Outer Ring Road. Flat sedan ₹2,000, SUV ₹3,000 — inclusive of toll, GST and driver bata. Same NH-16 SIPCOT-corridor flat fare as Gummidipoondi and Elavur."
+    },
+    {
+      question: "How do I book a Ponneri to Chennai Airport transfer?",
+      answer: "Ponneri to Chennai Airport (MAA) is 52 km / 1 hr 10 min via GNT Road / NH-16 and the Outer Ring Road. Flat sedan ₹1,800 and SUV ₹2,700. Book online, WhatsApp +91 84282 97982 or call our Ponneri branch (GNT Road, near the railway station). Pickup from LNG College, Ponneri railway station or any residential address."
+    },
+    {
+      question: "Which Chennai Airport terminal will my Gummidipoondi / Kavaraipettai / Ponneri cab drop me at?",
+      answer: "Share your PNR at booking. We drop at Terminal 1 for domestic (IndiGo, Air India Express, Akasa), Terminal 4 for international departures (Emirates, Singapore, Etihad, Air India, Malaysia Airlines). Arrivals from both use the Terminal 2 kerbside pickup lane. Drivers hold live AAI flight status for automatic delay adjustment."
     }
   ];
 
