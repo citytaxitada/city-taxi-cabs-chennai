@@ -207,6 +207,11 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
                     <a href="tel:+918428297982"><Phone className="w-4 h-4 mr-2" />Call 8428297982</a>
                   </Button>
                 </div>
+                {data.tldr ? (
+                  <div className="mt-6 max-w-3xl mx-auto text-left">
+                    <TLDR label="Quick answer">{data.tldr}</TLDR>
+                  </div>
+                ) : null}
               </div>
             </div>
           </section>
