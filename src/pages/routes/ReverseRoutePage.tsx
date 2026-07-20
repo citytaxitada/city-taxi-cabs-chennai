@@ -8,12 +8,14 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import Header from "@/components/Header";
 import SEOHead from "@/components/SEOHead";
 import PageStickyNav from "@/components/PageStickyNav";
+import TLDR from "@/components/TLDR";
+import AICitationStack from "@/components/seo/AICitationStack";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { ArrowLeftRight, Phone, MapPin, Clock, IndianRupee, CheckCircle, Tag } from "lucide-react";
+import { ArrowLeftRight, Phone, MapPin, Clock, IndianRupee, CheckCircle, Tag, Plane } from "lucide-react";
 import { reverseRouteMap, type ReverseRouteContent } from "@/data/reverseRouteContent";
 
 const Footer = lazy(() => import("@/components/Footer"));
@@ -51,9 +53,13 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
   const pageDescription =
     `Book ${data.from} to Chennai cab from ₹${data.sedanFare}. ${data.distance}, ${data.duration}. 24/7 drop taxi, MAA airport drop, transparent fare, GST invoice.`.slice(0, 160);
 
-  const schema = useMemo(() => ({
-    "@context": "https://schema.org",
-    "@graph": [
+  const dateModified = data.dateModified || new Date().toISOString().split("T")[0];
+
+  const schema = useMemo(() => {
+    const airportFaqs = data.airportSection?.faqs ?? [];
+    const combinedFaqs = [...data.faqs, ...airportFaqs];
+
+    const graph: Record<string, unknown>[] = [
       {
         "@type": "WebPage",
         "@id": `${pageUrl}#webpage`,
@@ -61,8 +67,12 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
         name: pageTitle,
         description: pageDescription,
         inLanguage: "en-IN",
+        dateModified,
         breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
-        speakable: { "@type": "SpeakableSpecification", cssSelector: [".speakable-intro", "h1"] },
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: [".speakable-intro", ".speakable-answer", "h1", "#ai-key-takeaways"],
+        },
       },
       {
         "@type": "BreadcrumbList",
@@ -83,6 +93,7 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
         areaServed: [
           { "@type": "City", name: data.from },
           { "@type": "City", name: "Chennai" },
+          ...(data.nearbyCoverage?.map((n) => ({ "@type": "City", name: n.name, sameAs: n.wikipedia })) ?? []),
         ],
         serviceType: ["One Way Drop", "Airport Transfer", "Corporate Transfer"],
         offers: [
@@ -94,21 +105,49 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
       {
         "@type": "FAQPage",
         "@id": `${pageUrl}#faq`,
-        mainEntity: data.faqs.map((f) => ({
+        mainEntity: combinedFaqs.map((f) => ({
           "@type": "Question",
           name: f.question,
           acceptedAnswer: { "@type": "Answer", text: f.answer },
         })),
       },
-    ],
-  }), [data, pageUrl, pageTitle, pageDescription]);
+    ];
+
+    if (data.airportSection) {
+      graph.push({
+        "@type": "TaxiReservation",
+        "@id": `${pageUrl}#airport-reservation`,
+        reservationStatus: "https://schema.org/ReservationPending",
+        provider: { "@id": "https://cabschennai.in/#localbusiness" },
+        pickupLocation: {
+          "@type": "Place",
+          name: data.from,
+          address: { "@type": "PostalAddress", addressLocality: data.from, addressRegion: "Tamil Nadu", addressCountry: "IN" },
+        },
+        dropoffLocation: {
+          "@type": "Airport",
+          name: "Chennai International Airport",
+          iataCode: "MAA",
+          address: { "@type": "PostalAddress", streetAddress: "GST Road, Meenambakkam", addressLocality: "Chennai", addressRegion: "Tamil Nadu", postalCode: "600027", addressCountry: "IN" },
+        },
+        priceSpecification: {
+          "@type": "PriceSpecification",
+          price: data.airportSection.sedanFare.replace(/[^0-9]/g, ""),
+          priceCurrency: "INR",
+          description: `Sedan ₹${data.airportSection.sedanFare} / SUV ₹${data.airportSection.suvFare} — inclusive of toll, GST and driver bata`,
+        },
+      });
+    }
+
+    return { "@context": "https://schema.org", "@graph": graph };
+  }, [data, pageUrl, pageTitle, pageDescription, dateModified]);
 
   const scrollToBooking = () =>
     navigate(`/?pickup=${encodeURIComponent(data.from)}&drop=Chennai#booking`);
 
   return (
     <>
-      <SEOHead path={`/${data.slug}`} originCity={data.from} destination="Chennai" />
+      <SEOHead path={`/${data.slug}`} dateModified={dateModified} originCity={data.from} destination="Chennai" />
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
@@ -168,6 +207,11 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
                     <a href="tel:+918428297982"><Phone className="w-4 h-4 mr-2" />Call 8428297982</a>
                   </Button>
                 </div>
+                {data.tldr ? (
+                  <div className="mt-6 max-w-3xl mx-auto text-left">
+                    <TLDR label="Quick answer">{data.tldr}</TLDR>
+                  </div>
+                ) : null}
               </div>
             </div>
           </section>
@@ -249,6 +293,95 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
                     </div>
                   </CardContent>
                 </Card>
+              ) : null}
+
+              {/* Dedicated MAA airport transfer section (anchored, additive) */}
+              {data.airportSection ? (
+                <Card id="airport-transfer">
+                  <CardContent className="pt-6 space-y-4">
+                    <div className="flex items-center gap-2">
+                      <Plane className="w-5 h-5 text-primary" />
+                      <h2 className="text-2xl font-semibold">{data.from} to Chennai Airport (MAA) Transfer</h2>
+                    </div>
+                    <p className="speakable-answer text-sm md:text-base leading-relaxed">
+                      {data.airportSection.passage}
+                    </p>
+                    <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-3 text-sm">
+                      <div><span className="text-xs uppercase text-muted-foreground block">Distance</span><strong>{data.airportSection.distance}</strong></div>
+                      <div><span className="text-xs uppercase text-muted-foreground block">Drive time</span><strong>{data.airportSection.duration}</strong></div>
+                      <div><span className="text-xs uppercase text-muted-foreground block">Sedan flat</span><strong>₹{data.airportSection.sedanFare}</strong></div>
+                      <div><span className="text-xs uppercase text-muted-foreground block">SUV flat</span><strong>₹{data.airportSection.suvFare}</strong></div>
+                    </div>
+                    <div>
+                      <h3 className="font-semibold mb-2">MAA terminal disambiguation</h3>
+                      <ul className="text-sm space-y-1">
+                        {data.airportSection.terminals.map((t) => (
+                          <li key={t.terminal}><strong>{t.terminal}</strong> — {t.use}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="text-sm space-y-1">
+                      <p><strong>International buffer:</strong> {data.airportSection.buffers.international}</p>
+                      <p><strong>Domestic buffer:</strong> {data.airportSection.buffers.domestic}</p>
+                      <p><strong>Airport approach:</strong> {data.airportSection.approachRoute}</p>
+                    </div>
+                    <div>
+                      <h3 className="font-semibold mb-2">Airport-transfer FAQs</h3>
+                      <Accordion type="single" collapsible className="w-full">
+                        {data.airportSection.faqs.map((f, i) => (
+                          <AccordionItem key={i} value={`air-${i}`}>
+                            <AccordionTrigger className="text-left text-sm">{f.question}</AccordionTrigger>
+                            <AccordionContent className="text-sm">{f.answer}</AccordionContent>
+                          </AccordionItem>
+                        ))}
+                      </Accordion>
+                    </div>
+                  </CardContent>
+                </Card>
+              ) : null}
+
+              {/* Nearby town coverage (anchored, no new URLs) */}
+              {data.nearbyCoverage?.length ? (
+                <Card id="nearby-coverage">
+                  <CardContent className="pt-6 space-y-4">
+                    <h2 className="text-2xl font-semibold">Nearby towns we cover on this corridor</h2>
+                    <p className="text-sm text-muted-foreground">
+                      Same NH-16 flat-fare structure — pickup available directly from these anchored zones.
+                    </p>
+                    <div className="grid md:grid-cols-2 gap-4">
+                      {data.nearbyCoverage.map((n) => (
+                        <div key={n.name} id={`nearby-${n.name.toLowerCase()}`} className="rounded-lg border p-4 space-y-2">
+                          <div className="flex items-center justify-between">
+                            <h3 className="font-semibold">
+                              {n.wikipedia ? (
+                                <a href={n.wikipedia} rel="noopener noreferrer" target="_blank" className="hover:underline">{n.name}</a>
+                              ) : n.name}
+                            </h3>
+                            <Badge variant="outline"><MapPin className="w-3 h-3 mr-1" />{n.distanceToChennai}</Badge>
+                          </div>
+                          <p className="text-sm text-muted-foreground leading-relaxed">{n.passage}</p>
+                          <div className="grid grid-cols-2 gap-2 text-xs">
+                            <div><span className="text-muted-foreground block">To Chennai (sedan)</span><strong>₹{n.sedanFareToChennai}</strong></div>
+                            <div><span className="text-muted-foreground block">To MAA (sedan)</span><strong>₹{n.sedanFareToMAA}</strong></div>
+                            <div><span className="text-muted-foreground block">MAA distance</span><strong>{n.distanceToMAA}</strong></div>
+                            <div><span className="text-muted-foreground block">MAA drive</span><strong>{n.driveToMAA}</strong></div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              ) : null}
+
+              {/* AI Citation Reference Stack — additive, non-LCP */}
+              {data.aiStack ? (
+                <AICitationStack
+                  pathId={`/${data.slug}`}
+                  quickFacts={data.aiStack.quickFacts}
+                  keyTakeaways={data.aiStack.keyTakeaways}
+                  summary={data.aiStack.summary}
+                  checklist={data.aiStack.checklist}
+                />
               ) : null}
 
               {/* FAQs */}
