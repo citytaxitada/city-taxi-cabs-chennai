@@ -295,6 +295,95 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
                 </Card>
               ) : null}
 
+              {/* Dedicated MAA airport transfer section (anchored, additive) */}
+              {data.airportSection ? (
+                <Card id="airport-transfer">
+                  <CardContent className="pt-6 space-y-4">
+                    <div className="flex items-center gap-2">
+                      <Plane className="w-5 h-5 text-primary" />
+                      <h2 className="text-2xl font-semibold">{data.from} to Chennai Airport (MAA) Transfer</h2>
+                    </div>
+                    <p className="speakable-answer text-sm md:text-base leading-relaxed">
+                      {data.airportSection.passage}
+                    </p>
+                    <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-3 text-sm">
+                      <div><span className="text-xs uppercase text-muted-foreground block">Distance</span><strong>{data.airportSection.distance}</strong></div>
+                      <div><span className="text-xs uppercase text-muted-foreground block">Drive time</span><strong>{data.airportSection.duration}</strong></div>
+                      <div><span className="text-xs uppercase text-muted-foreground block">Sedan flat</span><strong>₹{data.airportSection.sedanFare}</strong></div>
+                      <div><span className="text-xs uppercase text-muted-foreground block">SUV flat</span><strong>₹{data.airportSection.suvFare}</strong></div>
+                    </div>
+                    <div>
+                      <h3 className="font-semibold mb-2">MAA terminal disambiguation</h3>
+                      <ul className="text-sm space-y-1">
+                        {data.airportSection.terminals.map((t) => (
+                          <li key={t.terminal}><strong>{t.terminal}</strong> — {t.use}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="text-sm space-y-1">
+                      <p><strong>International buffer:</strong> {data.airportSection.buffers.international}</p>
+                      <p><strong>Domestic buffer:</strong> {data.airportSection.buffers.domestic}</p>
+                      <p><strong>Airport approach:</strong> {data.airportSection.approachRoute}</p>
+                    </div>
+                    <div>
+                      <h3 className="font-semibold mb-2">Airport-transfer FAQs</h3>
+                      <Accordion type="single" collapsible className="w-full">
+                        {data.airportSection.faqs.map((f, i) => (
+                          <AccordionItem key={i} value={`air-${i}`}>
+                            <AccordionTrigger className="text-left text-sm">{f.question}</AccordionTrigger>
+                            <AccordionContent className="text-sm">{f.answer}</AccordionContent>
+                          </AccordionItem>
+                        ))}
+                      </Accordion>
+                    </div>
+                  </CardContent>
+                </Card>
+              ) : null}
+
+              {/* Nearby town coverage (anchored, no new URLs) */}
+              {data.nearbyCoverage?.length ? (
+                <Card id="nearby-coverage">
+                  <CardContent className="pt-6 space-y-4">
+                    <h2 className="text-2xl font-semibold">Nearby towns we cover on this corridor</h2>
+                    <p className="text-sm text-muted-foreground">
+                      Same NH-16 flat-fare structure — pickup available directly from these anchored zones.
+                    </p>
+                    <div className="grid md:grid-cols-2 gap-4">
+                      {data.nearbyCoverage.map((n) => (
+                        <div key={n.name} id={`nearby-${n.name.toLowerCase()}`} className="rounded-lg border p-4 space-y-2">
+                          <div className="flex items-center justify-between">
+                            <h3 className="font-semibold">
+                              {n.wikipedia ? (
+                                <a href={n.wikipedia} rel="noopener noreferrer" target="_blank" className="hover:underline">{n.name}</a>
+                              ) : n.name}
+                            </h3>
+                            <Badge variant="outline"><MapPin className="w-3 h-3 mr-1" />{n.distanceToChennai}</Badge>
+                          </div>
+                          <p className="text-sm text-muted-foreground leading-relaxed">{n.passage}</p>
+                          <div className="grid grid-cols-2 gap-2 text-xs">
+                            <div><span className="text-muted-foreground block">To Chennai (sedan)</span><strong>₹{n.sedanFareToChennai}</strong></div>
+                            <div><span className="text-muted-foreground block">To MAA (sedan)</span><strong>₹{n.sedanFareToMAA}</strong></div>
+                            <div><span className="text-muted-foreground block">MAA distance</span><strong>{n.distanceToMAA}</strong></div>
+                            <div><span className="text-muted-foreground block">MAA drive</span><strong>{n.driveToMAA}</strong></div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              ) : null}
+
+              {/* AI Citation Reference Stack — additive, non-LCP */}
+              {data.aiStack ? (
+                <AICitationStack
+                  pathId={`/${data.slug}`}
+                  quickFacts={data.aiStack.quickFacts}
+                  keyTakeaways={data.aiStack.keyTakeaways}
+                  summary={data.aiStack.summary}
+                  checklist={data.aiStack.checklist}
+                />
+              ) : null}
+
               {/* FAQs */}
               <Card>
                 <CardContent className="pt-6">
