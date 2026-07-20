@@ -3,6 +3,39 @@
 // Each entry produces a /{origin}-to-chennai-taxi page with unique 700+ word content,
 // reciprocally cross-linked with the forward /chennai-to-{origin}-taxi page.
 
+export interface ReverseRouteFaq { question: string; answer: string }
+
+export interface ReverseRouteAiStack {
+  quickFacts: Array<{ label: string; value: string }>;
+  keyTakeaways: string[];
+  summary: string;
+  checklist: string[];
+}
+
+export interface ReverseRouteAirportSection {
+  distance: string;
+  duration: string;
+  sedanFare: string;
+  suvFare: string;
+  passage: string;
+  terminals: Array<{ terminal: string; use: string }>;
+  buffers: { international: string; domestic: string };
+  approachRoute: string;
+  faqs: ReverseRouteFaq[];
+}
+
+export interface ReverseRouteNearbyTown {
+  name: string;
+  wikipedia?: string;
+  wikidata?: string;
+  distanceToChennai: string;
+  distanceToMAA: string;
+  driveToMAA: string;
+  sedanFareToChennai: string;
+  sedanFareToMAA: string;
+  passage: string;
+}
+
 export interface ReverseRouteContent {
   slug: string;             // URL path WITHOUT leading slash, e.g. "sricity-to-chennai-taxi"
   from: string;             // Origin city name (display)
@@ -19,7 +52,17 @@ export interface ReverseRouteContent {
   routeDescription: string;
   bestTimeToTravel: string;
   popularStops: string[];
-  faqs: { question: string; answer: string }[];
+  faqs: ReverseRouteFaq[];
+  /** Optional: 30–50 word direct answer rendered under H1 for AI Overviews. */
+  tldr?: string;
+  /** Optional: ISO date (YYYY-MM-DD) piped into WebPage.dateModified. Defaults to build date. */
+  dateModified?: string;
+  /** Optional: AI Citation Reference Stack payload. */
+  aiStack?: ReverseRouteAiStack;
+  /** Optional: dedicated MAA airport-transfer section — additive, anchored (#airport-transfer). */
+  airportSection?: ReverseRouteAirportSection;
+  /** Optional: nearby town coverage (kept as sections, no new URLs). */
+  nearbyCoverage?: ReverseRouteNearbyTown[];
 }
 
 export const reverseRouteMap: Record<string, ReverseRouteContent> = {
