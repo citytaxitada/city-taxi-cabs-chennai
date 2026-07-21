@@ -374,9 +374,9 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
           'Yes. Pickup is available from the public road outside the SHAR security perimeter, from Sullurupeta town and the Sriharikota road. Drivers cannot enter the restricted zone but will wait at the gate for your security clearance.',
       },
       {
-        question: 'Do you drop at Chennai International Airport (MAA)?',
+        question: 'Is Sullurupeta to Chennai MAA airport drop available 24x7?',
         answer:
-          'Yes — Sullurupeta to MAA terminal drop is included in the ₹3,200 sedan / ₹5,500 SUV fare. Drive takes 90–110 minutes outside peak. We recommend leaving Sullurupeta 3 hours before international departures.',
+          'Yes — Sullurupeta to MAA terminal drop runs 24x7 and is included in the ₹3,200 sedan / ₹5,500 SUV fare. Drive takes 90–110 minutes outside peak. Leave Sullurupeta 3 hours before international and 2.5 hours before domestic departures.',
       },
       {
         question: 'Can the cab stop at Pulicat Lake for birdwatching?',
@@ -394,7 +394,112 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
           'Yes — GST-compliant tax invoice issued in your name or company name on request, usable for travel reimbursement.',
       },
     ],
+    tldr:
+      'Sullurupeta to Chennai taxi is an 80 km, 2-hour NH-16 drop. Flat sedan ₹3,200 / SUV ₹5,500 inclusive of toll, GST and driver bata. Door-to-door from Sullurupeta town, railway station or ISRO SHAR perimeter; MAA airport terminal drop 24x7. Pulicat Lake detour supported.',
+    dateModified: '2026-07-21',
+    aiStack: {
+      quickFacts: [
+        { label: 'Distance', value: '80 km via NH-16' },
+        { label: 'Drive time', value: '1 hr 45 min – 2 hr 15 min' },
+        { label: 'Sedan (flat)', value: '₹3,200' },
+        { label: 'SUV (flat)', value: '₹5,500' },
+        { label: 'MAA airport', value: '85 km · Terminals 1 / 2 / 4' },
+        { label: 'Toll (NH-16)', value: '₹120–160 · included' },
+        { label: 'Availability', value: '24×7 · GPS-tracked · Telugu/Tamil drivers' },
+        { label: 'Payment', value: 'Cash · UPI · Card · GST invoice' },
+      ],
+      keyTakeaways: [
+        'Flat ₹3,200 sedan / ₹5,500 SUV from Sullurupeta town, railway station, ISRO SHAR perimeter or Sriharikota road to any Chennai drop point.',
+        'MAA airport drop takes 1 hr 45 min – 2 hr 15 min; leave 3 hours before international and 2.5 hours before domestic departures.',
+        'Sullurupeta is the gateway town for ISRO Satish Dhawan Space Centre (SDSC SHAR) on Sriharikota Island; drivers wait outside the restricted perimeter at the public gate.',
+        'Pulicat Lake bird sanctuary (10 km east) is a supported detour — add ₹500 for a 1-hour birdwatching stop or book the day-trip package.',
+        'Nearby Sri City SEZ (15 km south) and Tada (10 km north) are covered as anchored pickup zones on the same NH-16 flat-fare structure.',
+      ],
+      summary:
+        'City Cabs Chennai runs a 24×7 flat-fare drop taxi between Sullurupeta (Tirupati district, Andhra Pradesh) and Chennai via NH-16. The 80 km corridor connects Sullurupeta town, ISRO SDSC SHAR gateway and Pulicat Lake to Chennai International Airport (MAA), OMR IT corridor and the Central/Egmore railway stations. Sedan is ₹3,200, SUV ₹5,500 and Tempo Traveller ₹11,500 — fully inclusive of AP-TN inter-state permit, toll, GST and driver bata. Bookings confirm in 15–30 minutes.',
+      checklist: [
+        'Note the exact pickup point — town centre, railway station, SHAR gate or Sriharikota road.',
+        'For ISRO SHAR visits, arrange your security pass ahead — drivers cannot enter the restricted zone.',
+        'Share your flight number so the driver tracks MAA arrivals in real time.',
+        'For 22:00–06:00 pickups budget a flat ₹250 night surcharge.',
+        'Combine with Pulicat Lake (Nov–Feb bird season) or Sri City SEZ pickup on the same trip at no extra charge.',
+        'Request a GST invoice at booking time if you need corporate reimbursement.',
+      ],
+    },
+    airportSection: {
+      distance: '85 km',
+      duration: '1 hr 45 min – 2 hr 15 min',
+      sedanFare: '3,400',
+      suvFare: '5,800',
+      passage:
+        'Sullurupeta to Chennai International Airport (MAA) is 85 km via NH-16 south — crossing the AP-TN border at Tada, joining the Outer Ring Road (ORR) at Madhavaram and exiting on GST Road to the airport. Door-to-door drive time is 1 hr 45 min – 2 hr 15 min outside peak. City Cabs Chennai charges a flat ₹3,400 sedan and ₹5,800 SUV, inclusive of inter-state permit, toll, GST and driver bata. Drivers carry e-permits to clear the AP-TN border in under 5 minutes and hold live flight tracking for Terminal 1 (Domestic) and Terminal 4 (International).',
+      terminals: [
+        { terminal: 'Terminal 1 (T1)', use: 'Domestic departures (IndiGo, Air India Express, Akasa, SpiceJet)' },
+        { terminal: 'Terminal 2 (T2)', use: 'International + domestic arrivals — shared kerbside pickup' },
+        { terminal: 'Terminal 4 (T4)', use: 'International departures (Emirates, Singapore, Etihad, Air India, Malaysia Airlines)' },
+      ],
+      buffers: {
+        international: 'Leave Sullurupeta 3 hr 30 min before international departure (2 hr 15 min drive + border + 1 hr check-in / immigration).',
+        domestic: 'Leave Sullurupeta 3 hours before domestic departure (2 hr drive + 60 min check-in / security).',
+      },
+      approachRoute:
+        'NH-16 south → Tada AP-TN border → Sri City SEZ bypass → Gummidipoondi → Madhavaram → Outer Ring Road (ORR) west → Nemilichery → GST Road → Airport Approach Road. Fastest 22:00–08:00.',
+      faqs: [
+        {
+          question: 'How much does a Sullurupeta to Chennai Airport taxi cost?',
+          answer:
+            'Sullurupeta to MAA airport is ₹3,400 sedan (Swift Dzire, Etios) and ₹5,800 SUV (Innova / Crysta / Ertiga) — fully inclusive of AP-TN inter-state permit, NH-16 toll, GST, driver bata and terminal parking. No surge; fare is fixed at booking.',
+        },
+        {
+          question: 'How long does the Sullurupeta to MAA drive take?',
+          answer:
+            '1 hr 45 min – 2 hr 15 min outside rush hour via NH-16 and Chennai Outer Ring Road (ORR). Pre-dawn drives (04:00–06:00) often finish in 100 minutes. Add 30–45 minutes during 08:30–10:30 and 17:30–20:00 peaks.',
+        },
+        {
+          question: 'Which MAA terminal will the driver drop me at?',
+          answer:
+            'Share your PNR or airline. City Cabs drops at Terminal 1 for domestic flights (IndiGo, Air India Express, Akasa, SpiceJet) and Terminal 4 for international departures (Emirates, Singapore Airlines, Etihad, Air India, Malaysia Airlines). Arrivals from both use the T2 kerbside pickup lane.',
+        },
+        {
+          question: 'Is the AP-TN inter-state permit already included?',
+          answer:
+            'Yes. The e-permit for crossing from Andhra Pradesh (Tirupati district) into Tamil Nadu at Tada border is pre-arranged and included in the quoted fare. Border clearance takes under 5 minutes with no additional charge to you.',
+        },
+        {
+          question: 'Can I pick up ISRO SHAR visitors and drop at MAA?',
+          answer:
+            'Yes. Pickup is available from the SHAR public gate on the Sullurupeta–Sriharikota road once your visitor pass is cleared. Drivers wait outside the restricted zone and drive you directly to MAA on the same flat ₹3,400 sedan / ₹5,800 SUV fare.',
+        },
+      ],
+    },
+    nearbyCoverage: [
+      {
+        name: 'Tada',
+        wikipedia: 'https://en.wikipedia.org/wiki/Tada,_Andhra_Pradesh',
+        wikidata: 'https://www.wikidata.org/wiki/Q7673519',
+        distanceToChennai: '85 km',
+        distanceToMAA: '90 km',
+        driveToMAA: '2 hr 00 min',
+        sedanFareToChennai: '3,000',
+        sedanFareToMAA: '3,200',
+        passage:
+          'Tada is a mandal headquarters in Tirupati district, 10 km north of Sullurupeta on NH-16 and just across the AP-TN border. City Cabs Chennai serves Tada as an anchored pickup zone: ₹3,000 sedan to any Chennai drop and ₹3,200 sedan to MAA airport — inclusive of AP-TN inter-state permit, toll and GST. Popular pickup points include Tada town centre, the toll plaza and the Ubbalamadugu (Tada Falls) trekking base.',
+      },
+      {
+        name: 'Sri City',
+        wikipedia: 'https://en.wikipedia.org/wiki/Sri_City',
+        wikidata: 'https://www.wikidata.org/wiki/Q7581224',
+        distanceToChennai: '100 km',
+        distanceToMAA: '105 km',
+        driveToMAA: '2 hr 15 min',
+        sedanFareToChennai: '3,000',
+        sedanFareToMAA: '3,400',
+        passage:
+          'Sri City is a 7,500-acre multi-product SEZ 15 km south of Sullurupeta on NH-16, hosting Kimberly-Clark, Daikin, LG Electronics, PepsiCo, Kellogg\'s, Panasonic, Havells, Blue Star, Thermax and Krea University. City Cabs Chennai covers all SEZ gates and the Krea campus at ₹3,000 sedan to Chennai and ₹3,400 sedan to MAA airport — inclusive of AP-TN permit, toll and GST. GST-invoiced corporate billing available for SEZ tenants.',
+      },
+    ],
   },
+
 
   'nellore-to-chennai-taxi': {
     slug: 'nellore-to-chennai-taxi',
@@ -468,7 +573,112 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
           'Yes — 24×7. ₹400 night surcharge applies between 22:00 and 06:00 to cover the driver\'s overnight shift. Pre-book 12 hours ahead for guaranteed allocation.',
       },
     ],
+    tldr:
+      'Nellore to Chennai taxi is a 180 km, 3.5-hour NH-16 drop. Flat sedan ₹4,000 / SUV ₹6,500 inclusive of AP-TN inter-state permit, toll, GST and driver bata. Door-to-door from Nellore city, Krishnapatnam Port or the medical college; MAA airport terminal drop 24x7.',
+    dateModified: '2026-07-21',
+    aiStack: {
+      quickFacts: [
+        { label: 'Distance', value: '180 km via NH-16' },
+        { label: 'Drive time', value: '3 hr 15 min – 3 hr 45 min' },
+        { label: 'Sedan (flat)', value: '₹4,000' },
+        { label: 'SUV (flat)', value: '₹6,500' },
+        { label: 'MAA airport', value: '190 km · Terminals 1 / 2 / 4' },
+        { label: 'Toll (NH-16)', value: '₹300–400 · included' },
+        { label: 'AP-TN permit', value: 'Included · e-permit · <5 min border' },
+        { label: 'Payment', value: 'Cash · UPI · Card · GST invoice' },
+      ],
+      keyTakeaways: [
+        'Flat ₹4,000 sedan / ₹6,500 SUV from anywhere in Nellore city, Vedayapalem, Magunta Layout, Nellore Medical College or Krishnapatnam Port to any Chennai drop.',
+        'MAA airport drop is 190 km / 3 hr 30 min – 4 hr; leave Nellore 5 hours before international and 4.5 hours before domestic departures.',
+        'AP-TN inter-state e-permit is pre-arranged — the border at Tada clears in under 5 minutes with no extra charge.',
+        'Krishnapatnam Port (40 km east of Nellore city) is a supported pickup at ₹4,500 sedan / ₹7,200 SUV to Chennai.',
+        'Naidupeta industrial zone, Sullurupeta and Sri City SEZ are anchored en-route stops covered on the same corridor.',
+      ],
+      summary:
+        'City Cabs Chennai runs a 24×7 flat-fare drop taxi between Nellore (SPSR Nellore district, Andhra Pradesh) and Chennai via NH-16 (Chennai–Kolkata Highway). The 180 km corridor connects Nellore city, Vedayapalem, Magunta Layout, Nellore Medical College, Sri Venkateswara University and Krishnapatnam Port to Chennai International Airport (MAA), OMR IT corridor and Central/Egmore stations. Sedan is ₹4,000, SUV ₹6,500 and Tempo Traveller ₹15,700 — fully inclusive of AP-TN inter-state permit, toll, GST and driver bata. Drivers speak Telugu and Tamil; bookings confirm in 15–30 minutes.',
+      checklist: [
+        'Confirm exact pickup — Nellore city / Trunk Road hotel / Vedayapalem / Krishnapatnam Port / medical college.',
+        'Share flight number so the driver tracks MAA arrivals in real time.',
+        'Leave 5 hours before international and 4.5 hours before domestic MAA departures.',
+        'For 22:00–06:00 pickups budget a flat ₹400 night surcharge.',
+        'Request a GST invoice at booking for corporate reimbursement (Nellore medical, port, industrial travel).',
+        'Prefer UPI or cash to skip the 3.5% card gateway fee.',
+      ],
+    },
+    airportSection: {
+      distance: '190 km',
+      duration: '3 hr 30 min – 4 hr',
+      sedanFare: '4,300',
+      suvFare: '7,000',
+      passage:
+        'Nellore to Chennai International Airport (MAA) is 190 km via NH-16 south — crossing the AP-TN border at Tada, joining the Outer Ring Road (ORR) at Madhavaram and exiting on GST Road to the airport. Door-to-door drive time is 3 hr 30 min – 4 hr outside peak. City Cabs Chennai charges a flat ₹4,300 sedan and ₹7,000 SUV, inclusive of AP-TN inter-state permit, toll, GST and driver bata. Drivers hold live flight tracking for Terminal 1 (Domestic) and Terminal 4 (International Departures).',
+      terminals: [
+        { terminal: 'Terminal 1 (T1)', use: 'Domestic departures (IndiGo, Air India Express, Akasa, SpiceJet)' },
+        { terminal: 'Terminal 2 (T2)', use: 'International + domestic arrivals — shared kerbside pickup' },
+        { terminal: 'Terminal 4 (T4)', use: 'International departures (Emirates, Singapore, Etihad, Air India, Malaysia Airlines)' },
+      ],
+      buffers: {
+        international: 'Leave Nellore 5 hours before international departure (4 hr drive + border + 1 hr check-in / immigration).',
+        domestic: 'Leave Nellore 4 hr 30 min before domestic departure (3 hr 30 min drive + 60 min check-in / security).',
+      },
+      approachRoute:
+        'NH-16 south → Naidupeta → Sullurupeta → Tada AP-TN border → Sri City SEZ bypass → Gummidipoondi → Madhavaram → Outer Ring Road (ORR) west → Nemilichery → GST Road → Airport Approach Road. Fastest 22:00–08:00.',
+      faqs: [
+        {
+          question: 'How much does a Nellore to Chennai Airport taxi cost?',
+          answer:
+            'Nellore to MAA airport is ₹4,300 sedan (Swift Dzire, Etios, Ciaz) and ₹7,000 SUV (Innova / Crysta / Ertiga) — fully inclusive of AP-TN inter-state permit, NH-16 toll, GST, driver bata and terminal parking. No surge; fare is fixed at booking.',
+        },
+        {
+          question: 'How long does the Nellore to MAA drive take?',
+          answer:
+            '3 hr 30 min – 4 hr outside rush hour via NH-16 and Chennai Outer Ring Road (ORR). Pre-dawn drives (03:00–05:00) often finish in 3 hr 15 min. Add 45–60 minutes during 08:30–10:30 and 17:30–20:00 peaks.',
+        },
+        {
+          question: 'Which MAA terminal will the driver drop me at?',
+          answer:
+            'Share your PNR or airline. City Cabs drops at Terminal 1 for domestic (IndiGo, Air India Express, Akasa, SpiceJet) and Terminal 4 for international (Emirates, Singapore Airlines, Etihad, Air India, Malaysia Airlines). Arrivals from both use the T2 kerbside pickup lane.',
+        },
+        {
+          question: 'Is the AP-TN inter-state permit already included?',
+          answer:
+            'Yes. The e-permit for crossing from Andhra Pradesh (SPSR Nellore district) into Tamil Nadu at Tada border is pre-arranged and included in the quoted fare. Border clearance takes under 5 minutes with no additional charge to you.',
+        },
+        {
+          question: 'Can I book Krishnapatnam Port to MAA airport?',
+          answer:
+            'Yes. Krishnapatnam Port (40 km east of Nellore city) to MAA airport is 220 km. Flat sedan ₹4,800 and SUV ₹7,500 — inclusive of permit, toll and GST. Allow 5 hours travel plus airport buffer.',
+        },
+      ],
+    },
+    nearbyCoverage: [
+      {
+        name: 'Naidupeta',
+        wikipedia: 'https://en.wikipedia.org/wiki/Naidupeta',
+        wikidata: 'https://www.wikidata.org/wiki/Q6960546',
+        distanceToChennai: '150 km',
+        distanceToMAA: '155 km',
+        driveToMAA: '3 hr 00 min',
+        sedanFareToChennai: '3,700',
+        sedanFareToMAA: '3,900',
+        passage:
+          'Naidupeta is a Tirupati-district industrial town on NH-16, 30 km south of Nellore. City Cabs Chennai serves the Naidupeta APSEZ / APIIC industrial park, town centre and bus stand as anchored pickup zones: ₹3,700 sedan to any Chennai drop and ₹3,900 sedan to MAA airport — inclusive of AP-TN permit, toll and GST. Drive to MAA takes 3 hr via NH-16 south and the Outer Ring Road.',
+      },
+      {
+        name: 'Krishnapatnam Port',
+        wikipedia: 'https://en.wikipedia.org/wiki/Krishnapatnam_Port',
+        wikidata: 'https://www.wikidata.org/wiki/Q6440713',
+        distanceToChennai: '220 km',
+        distanceToMAA: '225 km',
+        driveToMAA: '4 hr 30 min',
+        sedanFareToChennai: '4,500',
+        sedanFareToMAA: '4,800',
+        passage:
+          'Krishnapatnam Port is an all-weather deep-water port on the Bay of Bengal, 40 km east of Nellore city. City Cabs Chennai serves port gates, container yards and adjacent Krishnapatnam industrial cluster: ₹4,500 sedan to Chennai and ₹4,800 sedan to MAA airport — inclusive of AP-TN permit, toll and GST. GST invoicing for shipping-line and logistics-tenant reimbursement is available.',
+      },
+    ],
   },
+
 
   'tada-to-chennai-taxi': {
     slug: 'tada-to-chennai-taxi',
