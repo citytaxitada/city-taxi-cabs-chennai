@@ -855,6 +855,110 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
           'Yes — 24×7. ₹250 night surcharge applies between 22:00 and 06:00. Pre-book 8 hours ahead for guaranteed driver allocation.',
       },
     ],
+    tldr:
+      'Tada to Chennai taxi is an 85 km, 2-hour NH-16 flat-fare drop across the AP-TN border. Sedan ₹3,000, SUV ₹5,200, Tempo Traveller ₹11,500 — inclusive of toll, AP-TN inter-state permit, GST and driver bata. Door-to-door from Tada town, toll plaza, Tada Falls trekking base and Sri City SEZ entrance; MAA airport terminal drop included 24×7.',
+    dateModified: '2026-07-22',
+    aiStack: {
+      quickFacts: [
+        { label: 'Distance', value: '85 km via NH-16' },
+        { label: 'Drive time', value: '1 hr 45 min – 2 hr' },
+        { label: 'Sedan (flat)', value: '₹3,000' },
+        { label: 'SUV (flat)', value: '₹5,200' },
+        { label: 'Tempo Traveller', value: '₹11,500' },
+        { label: 'MAA airport', value: 'T1 / T2 / T4 all served' },
+        { label: 'Toll (NH-16)', value: '₹140–180 · included' },
+        { label: 'Availability', value: '24×7 · GPS-tracked · AP-TN permit included' },
+      ],
+      keyTakeaways: [
+        'Flat ₹3,000 sedan / ₹5,200 SUV from Tada town, Tada toll plaza, Tada Falls trekking base or Sri City SEZ entrance to any Chennai drop point.',
+        'Tada Falls (Ubbalamadugu Falls) day-trip add-on available — 25 km detour with 3–6 hr waiting package before Chennai drop.',
+        'AP-TN inter-state e-permit is pre-arranged and included in the fare; typical border-crossing clears in under 5 minutes.',
+        'MAA airport drop is 95 km / 2 hr via NH-16 and the Chennai Outer Ring Road (ORR); leave Tada 3.5 hours before international, 2.5 hours before domestic departures.',
+        'Multi-stop pickup combining Tada + Sri City SEZ + Sullurupeta on the same NH-16 corridor is included at no extra charge.',
+      ],
+      summary:
+        'City Cabs Chennai operates a 24×7 flat-fare drop taxi between Tada (Tirupati district, Andhra Pradesh) and Chennai via NH-16. The 85 km southbound corridor spans the AP-TN border, connects the Tada Falls trekking base and the adjoining Sri City Special Economic Zone to Chennai International Airport (MAA), OMR and Central/Egmore stations. Sedan is ₹3,000, SUV ₹5,200 and Tempo Traveller ₹11,500 — fully inclusive of NH-16 toll, AP-TN inter-state permit, GST and driver bata. Telugu- and Tamil-speaking drivers.',
+      checklist: [
+        'Note Tada pickup landmark (town, toll plaza or falls trekking base) at booking time.',
+        'Share your flight number so the driver tracks MAA arrivals in real time.',
+        'For 22:00–06:00 pickups budget a flat ₹250 night surcharge.',
+        'Leave 3 hr 30 min before international and 2 hr 30 min before domestic MAA departures.',
+        'Request a GST invoice at booking time for corporate reimbursement.',
+        'For Tada Falls day-trip add-on request a 3-hr or 6-hr waiting package upfront.',
+      ],
+    },
+    airportSection: {
+      distance: '95 km',
+      duration: '1 hr 55 min – 2 hr 10 min',
+      sedanFare: '3,200',
+      suvFare: '5,400',
+      passage:
+        'Tada to Chennai International Airport (MAA) is 95 km via NH-16 south to Madhavaram, the Chennai Outer Ring Road (ORR) west to Nemilichery, and the GST Road exit into the airport. Door-to-door drive time is 1 hr 55 min – 2 hr 10 min outside peak. City Cabs Chennai charges a flat ₹3,200 sedan and ₹5,400 SUV, inclusive of NH-16 toll, AP-TN inter-state permit, GST and driver bata. Drivers hold live flight tracking for Terminal 1 (Domestic) and Terminal 4 (International Departures).',
+      terminals: [
+        { terminal: 'Terminal 1 (T1)', use: 'Domestic departures (IndiGo, Air India Express, Akasa)' },
+        { terminal: 'Terminal 2 (T2)', use: 'International + domestic arrivals — shared kerbside' },
+        { terminal: 'Terminal 4 (T4)', use: 'International departures (Emirates, Singapore, Etihad, Air India, Malaysia Airlines)' },
+      ],
+      buffers: {
+        international: 'Leave Tada 3 hr 30 min before international departure (2 hr 10 min drive + 1 hr 20 min check-in / immigration).',
+        domestic: 'Leave Tada 2 hr 30 min before domestic departure (1 hr 55 min drive + 35 min check-in / security).',
+      },
+      approachRoute:
+        'NH-16 south → Sullurupeta → Gummidipoondi → Redhills → Madhavaram → Outer Ring Road (ORR) west → Nemilichery → GST Road → Airport Approach Road. Fastest between 22:00 and 07:00; bypasses inner Chennai entirely.',
+      faqs: [
+        {
+          question: 'How much does a Tada to Chennai Airport taxi cost?',
+          answer:
+            'Tada to MAA airport is ₹3,200 for a sedan (Swift Dzire, Etios) and ₹5,400 for an SUV (Innova Crysta, Ertiga) — inclusive of NH-16 toll, AP-TN inter-state permit, GST, driver bata and terminal parking. No surge pricing; the fare is fixed at booking.',
+        },
+        {
+          question: 'How long does the Tada to MAA drive take?',
+          answer:
+            '1 hr 55 min – 2 hr 10 min outside rush hour via NH-16 and the Chennai Outer Ring Road (ORR). Pre-dawn (04:00–06:00) drives often finish in 1 hr 45 min. Add 30–45 minutes during 08:30–10:30 and 17:30–20:00 peaks.',
+        },
+        {
+          question: 'Which MAA terminal does the driver drop at for international flights from Tada?',
+          answer:
+            'Terminal 4 (T4) is the international departures terminal for Emirates, Singapore Airlines, Etihad, Air India and Malaysia Airlines. Share your PNR at booking and the driver drops directly at the T4 kerbside — no terminal-swap detour.',
+        },
+        {
+          question: 'Is the AP-TN border permit included in the Tada airport fare?',
+          answer:
+            'Yes. AP-TN inter-state e-permit is pre-arranged and included in the quoted ₹3,200 sedan / ₹5,400 SUV airport fare. Typical border crossing at the Tada-Gummidipoondi checkpost clears in under 5 minutes.',
+        },
+        {
+          question: 'Can I combine a Tada Falls stop before airport drop?',
+          answer:
+            'Yes on daytime departures. Add ₹800 for a 3-hour waiting package covering the Tada Falls (Ubbalamadugu Falls) trek before the airport drop. Ensure total buffer allows 3 hr 30 min before an international departure or 2 hr 30 min before a domestic departure.',
+        },
+      ],
+    },
+    nearbyCoverage: [
+      {
+        name: 'Sri City',
+        wikipedia: 'https://en.wikipedia.org/wiki/Sri_City',
+        wikidata: 'https://www.wikidata.org/wiki/Q7585107',
+        distanceToChennai: '100 km',
+        distanceToMAA: '110 km',
+        driveToMAA: '2 hr 10 min',
+        sedanFareToChennai: '3,000',
+        sedanFareToMAA: '3,200',
+        passage:
+          'Sri City is a multi-product Special Economic Zone adjoining Tada, home to Kimberly-Clark, Daikin, LG Electronics, PepsiCo, Kellogg\'s, Panasonic, Havells, Blue Star, Thermax and Krea University. City Cabs Chennai serves Sri City at ₹3,000 sedan to any Chennai drop and ₹3,200 sedan to MAA airport, inclusive of NH-16 toll, AP-TN permit and GST. Every SEZ gate, Krea University, IIIT Sri City and IFMR are covered pickup zones at the same flat rate.',
+      },
+      {
+        name: 'Sullurupeta',
+        wikipedia: 'https://en.wikipedia.org/wiki/Sullurpeta',
+        wikidata: 'https://www.wikidata.org/wiki/Q3528006',
+        distanceToChennai: '80 km',
+        distanceToMAA: '90 km',
+        driveToMAA: '1 hr 55 min',
+        sedanFareToChennai: '2,600',
+        sedanFareToMAA: '2,900',
+        passage:
+          'Sullurupeta lies 5 km south of Tada on NH-16 and is the nearest broad-gauge railway station for Tada and Sri City passengers. City Cabs Chennai serves Sullurupeta at ₹2,600 sedan to any Chennai drop and ₹2,900 sedan to MAA airport, inclusive of NH-16 toll and GST. Sullurupeta railway station, bus stand, Pulicat Lake viewpoint and the ISRO SHAR access road (Sriharikota) are covered pickup zones.',
+      },
+    ],
   },
 };
 
