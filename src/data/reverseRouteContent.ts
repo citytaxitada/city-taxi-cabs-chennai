@@ -143,6 +143,110 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
           'Yes. Cash, UPI (PhonePe, Google Pay, Paytm), Visa/Mastercard and corporate invoicing are all accepted. International cards have a transparent 4% gateway fee; UPI and cash are zero-surcharge.',
       },
     ],
+    tldr:
+      'Sri City to Chennai taxi is a 100 km, 2-hour flat-fare drop via NH-16. Sedan ₹3,000, SUV ₹5,500, Tempo Traveller ₹11,500 — inclusive of toll, GST and driver bata. Door-to-door from any Sri City SEZ gate (Kimberly-Clark, Daikin, LG, PepsiCo, Kellogg\'s, Panasonic, Havells) and Krea University; MAA airport terminal drop included 24×7.',
+    dateModified: '2026-07-22',
+    aiStack: {
+      quickFacts: [
+        { label: 'Distance', value: '100 km via NH-16' },
+        { label: 'Drive time', value: '1 hr 55 min – 2 hr 15 min' },
+        { label: 'Sedan (flat)', value: '₹3,000' },
+        { label: 'SUV (flat)', value: '₹5,500' },
+        { label: 'Tempo Traveller', value: '₹11,500' },
+        { label: 'MAA airport', value: 'T1 / T2 / T4 all served' },
+        { label: 'Toll (NH-16)', value: '₹140–180 · included' },
+        { label: 'Availability', value: '24×7 · GPS-tracked · AP-TN permit included' },
+      ],
+      keyTakeaways: [
+        'Flat ₹3,000 sedan / ₹5,500 SUV from any Sri City SEZ gate — Kimberly-Clark, Daikin, LG Electronics, PepsiCo, Kellogg\'s, Panasonic, Havells, Blue Star, Thermax — or Krea University to any Chennai drop point.',
+        'MAA airport drop takes 2 hr – 2 hr 15 min via NH-16 and the Chennai Outer Ring Road (ORR); leave Sri City 4 hours before international, 3 hours before domestic departures.',
+        'Krea University Sri City campus pickups connect directly with the Krea admin office at Alwarpet, Chennai — same flat fare, no per-address surcharge.',
+        'IIIT Sri City, IFMR, Chinmaya Vidyalaya and Accord School are supported campus pickup zones at the standard flat corridor rate.',
+        'GST-compliant tax invoices for corporate booking accepted by all major Sri City SEZ tenants and Krea University finance office.',
+      ],
+      summary:
+        'City Cabs Chennai operates a 24×7 flat-fare drop taxi between Sri City (Tirupati district, Andhra Pradesh) and Chennai via NH-16. The 100 km corridor connects the Sri City Special Economic Zone — home to Kimberly-Clark, Daikin, LG Electronics, PepsiCo, Kellogg\'s, Panasonic, Havells, Blue Star, Thermax — and Krea University to Chennai International Airport (MAA), OMR, T-Nagar and Central/Egmore stations. Sedan is ₹3,000, SUV ₹5,500 and Tempo Traveller ₹11,500, fully inclusive of NH-16 toll, AP-TN inter-state permit, GST and driver bata.',
+      checklist: [
+        'Note SEZ gate number, company name and pickup landmark (or Krea block) before booking.',
+        'Share your flight number so the driver tracks MAA arrivals in real time.',
+        'For 22:00–06:00 pickups budget a flat ₹250 night surcharge.',
+        'Leave 4 hours before international and 3 hours before domestic MAA departures.',
+        'Request a GST invoice at booking time for corporate reimbursement.',
+        'AP-TN inter-state e-permit is pre-arranged — no border delay.',
+      ],
+    },
+    airportSection: {
+      distance: '110 km',
+      duration: '2 hr – 2 hr 15 min',
+      sedanFare: '3,200',
+      suvFare: '5,800',
+      passage:
+        'Sri City to Chennai International Airport (MAA) is 110 km via NH-16 south to Madhavaram, the Chennai Outer Ring Road (ORR) west to Nemilichery, and the GST Road exit into the airport. Door-to-door drive time is 2 hr – 2 hr 15 min outside peak. City Cabs Chennai charges a flat ₹3,200 sedan and ₹5,800 SUV, inclusive of NH-16 toll, AP-TN inter-state permit, GST and driver bata. Drivers hold live flight tracking for Terminal 1 (Domestic) and Terminal 4 (International Departures).',
+      terminals: [
+        { terminal: 'Terminal 1 (T1)', use: 'Domestic departures (IndiGo, Air India Express, Akasa)' },
+        { terminal: 'Terminal 2 (T2)', use: 'International + domestic arrivals — shared kerbside' },
+        { terminal: 'Terminal 4 (T4)', use: 'International departures (Emirates, Singapore, Etihad, Air India, Malaysia Airlines)' },
+      ],
+      buffers: {
+        international: 'Leave Sri City 4 hours before international departure (2 hr 15 min drive + buffer + 1 hr check-in / immigration).',
+        domestic: 'Leave Sri City 3 hours before domestic departure (2 hr drive + 60 min check-in / security).',
+      },
+      approachRoute:
+        'NH-16 south → Tada → Sullurupeta → Gummidipoondi → Redhills → Madhavaram → Outer Ring Road (ORR) west → Nemilichery → GST Road → Airport Approach Road. Fastest window is 22:00–07:00; bypasses inner Chennai entirely.',
+      faqs: [
+        {
+          question: 'How much does a Sri City to Chennai Airport taxi cost?',
+          answer:
+            'Sri City to MAA airport is ₹3,200 for a sedan (Swift Dzire, Etios) and ₹5,800 for an SUV (Innova Crysta, Ertiga) — inclusive of NH-16 toll, AP-TN inter-state permit, GST, driver bata and terminal parking. No surge pricing; the fare is fixed at booking.',
+        },
+        {
+          question: 'How long does the Sri City to MAA drive take?',
+          answer:
+            '2 hr – 2 hr 15 min outside rush hour via NH-16 and the Chennai Outer Ring Road (ORR). Pre-dawn (04:00–06:00) drives often finish in 1 hr 50 min. Add 30–60 minutes during 08:30–10:30 and 17:30–20:00 peaks.',
+        },
+        {
+          question: 'Which MAA terminal does the driver drop at for international flights from Sri City?',
+          answer:
+            'Terminal 4 (T4) is the international departures terminal for Emirates, Singapore Airlines, Etihad, Air India, Malaysia Airlines and most long-haul carriers. Share your PNR at booking and the driver drops directly at the T4 kerbside — no terminal-swap detour.',
+        },
+        {
+          question: 'Is the airport fare the same from Krea University and every Sri City SEZ gate?',
+          answer:
+            'Yes. The ₹3,200 sedan / ₹5,800 SUV airport fare applies uniformly from Krea University, IIIT Sri City, IFMR, and any SEZ tenant address including Kimberly-Clark, Daikin, LG Electronics, PepsiCo, Kellogg\'s, Panasonic, Havells, Blue Star or Thermax — no per-gate surcharge.',
+        },
+        {
+          question: 'Do you track my incoming flight for Sri City airport pickup?',
+          answer:
+            'Yes. Share your flight number at booking and the driver monitors live AAI status. Pickup time auto-adjusts for delays with no extra waiting charge. Meet-and-greet with name board is included at T2 arrivals kerb.',
+        },
+      ],
+    },
+    nearbyCoverage: [
+      {
+        name: 'Tada',
+        wikipedia: 'https://en.wikipedia.org/wiki/Tada,_Andhra_Pradesh',
+        wikidata: 'https://www.wikidata.org/wiki/Q3982577',
+        distanceToChennai: '85 km',
+        distanceToMAA: '95 km',
+        driveToMAA: '2 hr',
+        sedanFareToChennai: '3,000',
+        sedanFareToMAA: '3,200',
+        passage:
+          'Tada is a mandal headquarters in Tirupati district, Andhra Pradesh, adjoining Sri City on NH-16. City Cabs Chennai serves Tada as an anchored pickup zone at ₹3,000 sedan to any Chennai drop and ₹3,200 sedan to MAA airport, inclusive of toll, AP-TN permit and GST. The Tada Falls (Ubbalamadugu Falls) trekking base and Tada toll plaza are covered pickup zones.',
+      },
+      {
+        name: 'Sullurupeta',
+        wikipedia: 'https://en.wikipedia.org/wiki/Sullurpeta',
+        wikidata: 'https://www.wikidata.org/wiki/Q3528006',
+        distanceToChennai: '80 km',
+        distanceToMAA: '90 km',
+        driveToMAA: '1 hr 55 min',
+        sedanFareToChennai: '2,600',
+        sedanFareToMAA: '2,900',
+        passage:
+          'Sullurupeta is a Tirupati-district town on NH-16, 15 km south of Sri City and the nearest railway station for Sri City SEZ passengers. City Cabs Chennai serves Sullurupeta at ₹2,600 sedan to any Chennai drop and ₹2,900 sedan to MAA airport, inclusive of NH-16 toll, AP-TN permit and GST. Sullurupeta railway station, bus stand and the ISRO SHAR access road (Sriharikota) are covered pickup zones.',
+      },
+    ],
   },
 
   'gummidipoondi-to-chennai-taxi': {
