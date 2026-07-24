@@ -29,6 +29,7 @@ const SCRIPTS = [
   ["sri-city-content", "scripts/audit-sri-city-content.mjs"],
   ["homepage-product-trust", "scripts/audit-homepage-product-trust.mjs"],
   ["reverse-routes-v1.0", "scripts/audit-reverse-routes.mjs"],
+  ["locations-tn-v1.0", "scripts/audit-locations-tn.mjs"],
 ];
 
 const results = [];
