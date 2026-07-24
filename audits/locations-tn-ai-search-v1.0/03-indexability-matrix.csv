@@ -1,0 +1,67 @@
+url,kind,in_allowlist,has_knowledge,in_sitemap_source,canonical_expected,notes
+/locations,chennai-hub,n/a,n/a,yes (pages),https://cabschennai.in/locations,hub page
+/chennai/anna-nagar,chennai-locality,n/a,no,yes (locations),https://cabschennai.in/chennai/anna-nagar,thin — no LocalityKnowledge entry
+/chennai/t-nagar,chennai-locality,n/a,no,yes (locations),https://cabschennai.in/chennai/t-nagar,thin — no LocalityKnowledge entry
+/chennai/adyar,chennai-locality,n/a,yes,yes (locations),https://cabschennai.in/chennai/adyar,
+/chennai/velachery,chennai-locality,n/a,yes,yes (locations),https://cabschennai.in/chennai/velachery,
+/chennai/omr,chennai-locality,n/a,yes,yes (locations),https://cabschennai.in/chennai/omr,
+/chennai/tambaram,chennai-locality,n/a,yes,yes (locations),https://cabschennai.in/chennai/tambaram,
+/chennai/porur,chennai-locality,n/a,yes,yes (locations),https://cabschennai.in/chennai/porur,
+/chennai/ecr,chennai-locality,n/a,no,yes (locations),https://cabschennai.in/chennai/ecr,thin — no LocalityKnowledge entry
+/chennai/guindy,chennai-locality,n/a,yes,yes (locations),https://cabschennai.in/chennai/guindy,
+/chennai/nungambakkam,chennai-locality,n/a,yes,yes (locations),https://cabschennai.in/chennai/nungambakkam,
+/chennai/perambur,chennai-locality,n/a,no,yes (locations),https://cabschennai.in/chennai/perambur,thin — no LocalityKnowledge entry
+/chennai/tondiarpet,chennai-locality,n/a,no,yes (locations),https://cabschennai.in/chennai/tondiarpet,thin — no LocalityKnowledge entry
+/chennai/royapuram,chennai-locality,n/a,no,yes (locations),https://cabschennai.in/chennai/royapuram,thin — no LocalityKnowledge entry
+/chennai/ennore,chennai-locality,n/a,no,yes (locations),https://cabschennai.in/chennai/ennore,thin — no LocalityKnowledge entry
+/chennai/kolathur,chennai-locality,n/a,no,yes (locations),https://cabschennai.in/chennai/kolathur,thin — no LocalityKnowledge entry
+/chennai/thiruvanmiyur,chennai-locality,n/a,yes,yes (locations),https://cabschennai.in/chennai/thiruvanmiyur,
+/chennai/besant-nagar,chennai-locality,n/a,no,yes (locations),https://cabschennai.in/chennai/besant-nagar,thin — no LocalityKnowledge entry
+/chennai/perungudi,chennai-locality,n/a,yes,yes (locations),https://cabschennai.in/chennai/perungudi,
+/chennai/pallikaranai,chennai-locality,n/a,yes,yes (locations),https://cabschennai.in/chennai/pallikaranai,
+/chennai/medavakkam,chennai-locality,n/a,no,yes (locations),https://cabschennai.in/chennai/medavakkam,thin — no LocalityKnowledge entry
+/chennai/sholinganallur,chennai-locality,n/a,yes,yes (locations),https://cabschennai.in/chennai/sholinganallur,
+/chennai/chromepet,chennai-locality,n/a,yes,yes (locations),https://cabschennai.in/chennai/chromepet,
+/chennai/mylapore,chennai-locality,n/a,yes,yes (locations),https://cabschennai.in/chennai/mylapore,
+/chennai/egmore,chennai-locality,n/a,yes,yes (locations),https://cabschennai.in/chennai/egmore,
+/chennai/kilpauk,chennai-locality,n/a,yes,yes (locations),https://cabschennai.in/chennai/kilpauk,
+/chennai/kodambakkam,chennai-locality,n/a,yes,yes (locations),https://cabschennai.in/chennai/kodambakkam,
+/chennai/vadapalani,chennai-locality,n/a,yes,yes (locations),https://cabschennai.in/chennai/vadapalani,
+/chennai/ashok-nagar,chennai-locality,n/a,no,yes (locations),https://cabschennai.in/chennai/ashok-nagar,thin — no LocalityKnowledge entry
+/chennai/kk-nagar,chennai-locality,n/a,no,yes (locations),https://cabschennai.in/chennai/kk-nagar,thin — no LocalityKnowledge entry
+/chennai/mogappair,chennai-locality,n/a,yes,yes (locations),https://cabschennai.in/chennai/mogappair,
+/tamil-nadu,tn-hub,n/a,n/a,yes (pages),https://cabschennai.in/tamil-nadu,hub page
+/tamil-nadu/coimbatore,tn-district,yes,yes,yes (locations),https://cabschennai.in/tamil-nadu/coimbatore,
+/tamil-nadu/madurai,tn-district,yes,yes,yes (locations),https://cabschennai.in/tamil-nadu/madurai,
+/tamil-nadu/tiruchirappalli,tn-district,yes,yes,yes (locations),https://cabschennai.in/tamil-nadu/tiruchirappalli,
+/tamil-nadu/salem,tn-district,yes,yes,yes (locations),https://cabschennai.in/tamil-nadu/salem,
+/tamil-nadu/vellore,tn-district,yes,yes,yes (locations),https://cabschennai.in/tamil-nadu/vellore,
+/tamil-nadu/tirunelveli,tn-district,yes,yes,yes (locations),https://cabschennai.in/tamil-nadu/tirunelveli,
+/tamil-nadu/erode,tn-district,yes,yes,yes (locations),https://cabschennai.in/tamil-nadu/erode,
+/tamil-nadu/tirupur,tn-district,yes,yes,yes (locations),https://cabschennai.in/tamil-nadu/tirupur,
+/tamil-nadu/thanjavur,tn-district,yes,yes,yes (locations),https://cabschennai.in/tamil-nadu/thanjavur,
+/tamil-nadu/kanchipuram,tn-district,yes,yes,yes (locations),https://cabschennai.in/tamil-nadu/kanchipuram,
+/tamil-nadu/thiruvallur,tn-district,yes,yes,yes (locations),https://cabschennai.in/tamil-nadu/thiruvallur,
+/tamil-nadu/cuddalore,tn-district,yes,yes,yes (locations),https://cabschennai.in/tamil-nadu/cuddalore,
+/tamil-nadu/dindigul,tn-district,yes,yes,yes (locations),https://cabschennai.in/tamil-nadu/dindigul,
+/tamil-nadu/kanniyakumari,tn-district,yes,yes,yes (locations),https://cabschennai.in/tamil-nadu/kanniyakumari,
+/tamil-nadu/krishnagiri,tn-district,yes,yes,yes (locations),https://cabschennai.in/tamil-nadu/krishnagiri,
+/tamil-nadu/ramanathapuram,tn-district,yes,yes,yes (locations),https://cabschennai.in/tamil-nadu/ramanathapuram,
+/tamil-nadu/kallakurichi,tn-district,yes,no,yes (locations),https://cabschennai.in/tamil-nadu/kallakurichi,force-index but no districtKnowledge
+/tamil-nadu/tirupathur,tn-district,yes,yes,yes (locations),https://cabschennai.in/tamil-nadu/tirupathur,
+/tamil-nadu/virudhunagar,tn-district,yes,yes,yes (locations),https://cabschennai.in/tamil-nadu/virudhunagar,
+/tamil-nadu/villupuram,tn-district,yes,yes,yes (locations),https://cabschennai.in/tamil-nadu/villupuram,
+/tamil-nadu/tenkasi,tn-district,yes,yes,yes (locations),https://cabschennai.in/tamil-nadu/tenkasi,
+/tamil-nadu/nagapattinam,tn-district,yes,yes,yes (locations),https://cabschennai.in/tamil-nadu/nagapattinam,
+/tamil-nadu/karur,tn-district,yes,yes,yes (locations),https://cabschennai.in/tamil-nadu/karur,
+/tamil-nadu/thoothukudi,tn-district,yes,yes,yes (locations),https://cabschennai.in/tamil-nadu/thoothukudi,
+/tamil-nadu/ramanathapuram,tn-district,yes,yes,yes (locations),https://cabschennai.in/tamil-nadu/ramanathapuram,
+/tamil-nadu/kallakurichi,tn-district,yes,no,yes (locations),https://cabschennai.in/tamil-nadu/kallakurichi,force-index but no districtKnowledge
+/tamil-nadu/tirupathur,tn-district,yes,yes,yes (locations),https://cabschennai.in/tamil-nadu/tirupathur,
+/tamil-nadu/virudhunagar,tn-district,yes,yes,yes (locations),https://cabschennai.in/tamil-nadu/virudhunagar,
+/tamil-nadu/villupuram,tn-district,yes,yes,yes (locations),https://cabschennai.in/tamil-nadu/villupuram,
+/tamil-nadu/tenkasi,tn-district,yes,yes,yes (locations),https://cabschennai.in/tamil-nadu/tenkasi,
+/tamil-nadu/nagapattinam,tn-district,yes,yes,yes (locations),https://cabschennai.in/tamil-nadu/nagapattinam,
+/tamil-nadu/karur,tn-district,yes,yes,yes (locations),https://cabschennai.in/tamil-nadu/karur,
+/tamil-nadu/thoothukudi,tn-district,yes,yes,yes (locations),https://cabschennai.in/tamil-nadu/thoothukudi,
+/tamil-nadu/tiruchirappalli,tn-district,yes,yes,yes (locations),https://cabschennai.in/tamil-nadu/tiruchirappalli,
