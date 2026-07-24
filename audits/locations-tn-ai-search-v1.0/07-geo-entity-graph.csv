@@ -1,0 +1,67 @@
+url,has_coords,has_place_schema,has_wikidata_sameas,admin_parent,notes
+/locations,n/a,yes (LocalBusiness),no,Chennai/Tamil Nadu/IN,hub
+/chennai/anna-nagar,yes,yes,no,Chennai/TN/IN,west
+/chennai/t-nagar,yes,yes,no,Chennai/TN/IN,central
+/chennai/adyar,yes,yes,no,Chennai/TN/IN,south
+/chennai/velachery,yes,yes,no,Chennai/TN/IN,south
+/chennai/omr,yes,yes,no,Chennai/TN/IN,south
+/chennai/tambaram,yes,yes,no,Chennai/TN/IN,south
+/chennai/porur,yes,yes,no,Chennai/TN/IN,west
+/chennai/ecr,yes,yes,no,Chennai/TN/IN,south
+/chennai/guindy,yes,yes,no,Chennai/TN/IN,central
+/chennai/nungambakkam,yes,yes,no,Chennai/TN/IN,central
+/chennai/perambur,yes,yes,no,Chennai/TN/IN,north
+/chennai/tondiarpet,yes,yes,no,Chennai/TN/IN,north
+/chennai/royapuram,yes,yes,no,Chennai/TN/IN,north
+/chennai/ennore,yes,yes,no,Chennai/TN/IN,north
+/chennai/kolathur,yes,yes,no,Chennai/TN/IN,north
+/chennai/thiruvanmiyur,yes,yes,no,Chennai/TN/IN,south
+/chennai/besant-nagar,yes,yes,no,Chennai/TN/IN,south
+/chennai/perungudi,yes,yes,no,Chennai/TN/IN,south
+/chennai/pallikaranai,yes,yes,no,Chennai/TN/IN,south
+/chennai/medavakkam,yes,yes,no,Chennai/TN/IN,south
+/chennai/sholinganallur,yes,yes,no,Chennai/TN/IN,south
+/chennai/chromepet,yes,yes,no,Chennai/TN/IN,south
+/chennai/mylapore,yes,yes,no,Chennai/TN/IN,central
+/chennai/egmore,yes,yes,no,Chennai/TN/IN,central
+/chennai/kilpauk,yes,yes,no,Chennai/TN/IN,central
+/chennai/kodambakkam,yes,yes,no,Chennai/TN/IN,central
+/chennai/vadapalani,yes,yes,no,Chennai/TN/IN,west
+/chennai/ashok-nagar,yes,yes,no,Chennai/TN/IN,west
+/chennai/kk-nagar,yes,yes,no,Chennai/TN/IN,west
+/chennai/mogappair,yes,yes,no,Chennai/TN/IN,west
+/tamil-nadu,n/a,n/a,no,Tamil Nadu/IN,hub
+/tamil-nadu/coimbatore,yes (from DB),yes,no,Tamil Nadu/IN,knowledge
+/tamil-nadu/madurai,yes (from DB),yes,no,Tamil Nadu/IN,knowledge
+/tamil-nadu/tiruchirappalli,yes (from DB),yes,no,Tamil Nadu/IN,knowledge
+/tamil-nadu/salem,yes (from DB),yes,no,Tamil Nadu/IN,knowledge
+/tamil-nadu/vellore,yes (from DB),yes,no,Tamil Nadu/IN,knowledge
+/tamil-nadu/tirunelveli,yes (from DB),yes,no,Tamil Nadu/IN,knowledge
+/tamil-nadu/erode,yes (from DB),yes,no,Tamil Nadu/IN,knowledge
+/tamil-nadu/tirupur,yes (from DB),yes,no,Tamil Nadu/IN,knowledge
+/tamil-nadu/thanjavur,yes (from DB),yes,no,Tamil Nadu/IN,knowledge
+/tamil-nadu/kanchipuram,yes (from DB),yes,no,Tamil Nadu/IN,knowledge
+/tamil-nadu/thiruvallur,yes (from DB),yes,no,Tamil Nadu/IN,knowledge
+/tamil-nadu/cuddalore,yes (from DB),yes,no,Tamil Nadu/IN,knowledge
+/tamil-nadu/dindigul,yes (from DB),yes,no,Tamil Nadu/IN,knowledge
+/tamil-nadu/kanniyakumari,yes (from DB),yes,no,Tamil Nadu/IN,knowledge
+/tamil-nadu/krishnagiri,yes (from DB),yes,no,Tamil Nadu/IN,knowledge
+/tamil-nadu/ramanathapuram,yes (from DB),yes,no,Tamil Nadu/IN,knowledge
+/tamil-nadu/kallakurichi,yes (from DB),yes,no,Tamil Nadu/IN,thin
+/tamil-nadu/tirupathur,yes (from DB),yes,no,Tamil Nadu/IN,knowledge
+/tamil-nadu/virudhunagar,yes (from DB),yes,no,Tamil Nadu/IN,knowledge
+/tamil-nadu/villupuram,yes (from DB),yes,no,Tamil Nadu/IN,knowledge
+/tamil-nadu/tenkasi,yes (from DB),yes,no,Tamil Nadu/IN,knowledge
+/tamil-nadu/nagapattinam,yes (from DB),yes,no,Tamil Nadu/IN,knowledge
+/tamil-nadu/karur,yes (from DB),yes,no,Tamil Nadu/IN,knowledge
+/tamil-nadu/thoothukudi,yes (from DB),yes,no,Tamil Nadu/IN,knowledge
+/tamil-nadu/ramanathapuram,yes (from DB),yes,no,Tamil Nadu/IN,knowledge
+/tamil-nadu/kallakurichi,yes (from DB),yes,no,Tamil Nadu/IN,thin
+/tamil-nadu/tirupathur,yes (from DB),yes,no,Tamil Nadu/IN,knowledge
+/tamil-nadu/virudhunagar,yes (from DB),yes,no,Tamil Nadu/IN,knowledge
+/tamil-nadu/villupuram,yes (from DB),yes,no,Tamil Nadu/IN,knowledge
+/tamil-nadu/tenkasi,yes (from DB),yes,no,Tamil Nadu/IN,knowledge
+/tamil-nadu/nagapattinam,yes (from DB),yes,no,Tamil Nadu/IN,knowledge
+/tamil-nadu/karur,yes (from DB),yes,no,Tamil Nadu/IN,knowledge
+/tamil-nadu/thoothukudi,yes (from DB),yes,no,Tamil Nadu/IN,knowledge
+/tamil-nadu/tiruchirappalli,yes (from DB),yes,no,Tamil Nadu/IN,knowledge

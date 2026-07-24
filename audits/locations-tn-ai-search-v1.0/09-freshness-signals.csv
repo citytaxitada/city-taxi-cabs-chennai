@@ -1,0 +1,67 @@
+url,has_datemodified,signal_type,staleness_risk
+/locations,yes,dynamic (Date.now),high — flips daily
+/chennai/anna-nagar,yes,dynamic (Date.now),high — flips daily
+/chennai/t-nagar,yes,dynamic (Date.now),high — flips daily
+/chennai/adyar,yes,dynamic (Date.now),high — flips daily
+/chennai/velachery,yes,dynamic (Date.now),high — flips daily
+/chennai/omr,yes,dynamic (Date.now),high — flips daily
+/chennai/tambaram,yes,dynamic (Date.now),high — flips daily
+/chennai/porur,yes,dynamic (Date.now),high — flips daily
+/chennai/ecr,yes,dynamic (Date.now),high — flips daily
+/chennai/guindy,yes,dynamic (Date.now),high — flips daily
+/chennai/nungambakkam,yes,dynamic (Date.now),high — flips daily
+/chennai/perambur,yes,dynamic (Date.now),high — flips daily
+/chennai/tondiarpet,yes,dynamic (Date.now),high — flips daily
+/chennai/royapuram,yes,dynamic (Date.now),high — flips daily
+/chennai/ennore,yes,dynamic (Date.now),high — flips daily
+/chennai/kolathur,yes,dynamic (Date.now),high — flips daily
+/chennai/thiruvanmiyur,yes,dynamic (Date.now),high — flips daily
+/chennai/besant-nagar,yes,dynamic (Date.now),high — flips daily
+/chennai/perungudi,yes,dynamic (Date.now),high — flips daily
+/chennai/pallikaranai,yes,dynamic (Date.now),high — flips daily
+/chennai/medavakkam,yes,dynamic (Date.now),high — flips daily
+/chennai/sholinganallur,yes,dynamic (Date.now),high — flips daily
+/chennai/chromepet,yes,dynamic (Date.now),high — flips daily
+/chennai/mylapore,yes,dynamic (Date.now),high — flips daily
+/chennai/egmore,yes,dynamic (Date.now),high — flips daily
+/chennai/kilpauk,yes,dynamic (Date.now),high — flips daily
+/chennai/kodambakkam,yes,dynamic (Date.now),high — flips daily
+/chennai/vadapalani,yes,dynamic (Date.now),high — flips daily
+/chennai/ashok-nagar,yes,dynamic (Date.now),high — flips daily
+/chennai/kk-nagar,yes,dynamic (Date.now),high — flips daily
+/chennai/mogappair,yes,dynamic (Date.now),high — flips daily
+/tamil-nadu,no,none,n/a
+/tamil-nadu/coimbatore,yes,dynamic,medium
+/tamil-nadu/madurai,yes,dynamic,medium
+/tamil-nadu/tiruchirappalli,yes,dynamic,medium
+/tamil-nadu/salem,yes,dynamic,medium
+/tamil-nadu/vellore,yes,dynamic,medium
+/tamil-nadu/tirunelveli,yes,dynamic,medium
+/tamil-nadu/erode,yes,dynamic,medium
+/tamil-nadu/tirupur,yes,dynamic,medium
+/tamil-nadu/thanjavur,yes,dynamic,medium
+/tamil-nadu/kanchipuram,yes,dynamic,medium
+/tamil-nadu/thiruvallur,yes,dynamic,medium
+/tamil-nadu/cuddalore,yes,dynamic,medium
+/tamil-nadu/dindigul,yes,dynamic,medium
+/tamil-nadu/kanniyakumari,yes,dynamic,medium
+/tamil-nadu/krishnagiri,yes,dynamic,medium
+/tamil-nadu/ramanathapuram,yes,dynamic,medium
+/tamil-nadu/kallakurichi,yes,dynamic,medium
+/tamil-nadu/tirupathur,yes,dynamic,medium
+/tamil-nadu/virudhunagar,yes,dynamic,medium
+/tamil-nadu/villupuram,yes,dynamic,medium
+/tamil-nadu/tenkasi,yes,dynamic,medium
+/tamil-nadu/nagapattinam,yes,dynamic,medium
+/tamil-nadu/karur,yes,dynamic,medium
+/tamil-nadu/thoothukudi,yes,dynamic,medium
+/tamil-nadu/ramanathapuram,yes,dynamic,medium
+/tamil-nadu/kallakurichi,yes,dynamic,medium
+/tamil-nadu/tirupathur,yes,dynamic,medium
+/tamil-nadu/virudhunagar,yes,dynamic,medium
+/tamil-nadu/villupuram,yes,dynamic,medium
+/tamil-nadu/tenkasi,yes,dynamic,medium
+/tamil-nadu/nagapattinam,yes,dynamic,medium
+/tamil-nadu/karur,yes,dynamic,medium
+/tamil-nadu/thoothukudi,yes,dynamic,medium
+/tamil-nadu/tiruchirappalli,yes,dynamic,medium
