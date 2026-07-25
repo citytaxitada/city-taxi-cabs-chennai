@@ -261,95 +261,105 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
     tollCharges: '₹80-120',
     forwardSlug: 'chennai-to-gummidipoondi-taxi',
     pickupZones: [
-      'Gummidipoondi SIPCOT industrial estate',
-      'Gummidipoondi railway station',
-      'Gummidipoondi bus stand and town centre',
-      'Gummidipoondi Town Panchayat office area',
-      'BHEL Ranipet factory campuses',
-      'Surrounding industrial blocks (Kavaraipettai, Elavur)',
+      'Gummidipoondi SIPCOT Phase-1 & Phase-2 (Britannia, Saint-Gobain, Yamaha, Ashok Leyland vendor units)',
+      'Gummidipoondi railway station (Chennai Suburban line)',
+      'Gummidipoondi bus stand and town Panchayat area',
+      'GNT Road / NH-16 service road hotels and lodges',
+      'Kavaraipettai SIPCOT extension and BHEL vendor blocks',
+      'Elavur industrial cluster and Ponneri bypass',
+      'Nearby Hyundai supplier park (Sriperumbudur feeder route)',
     ],
     highlights: [
-      'Door-to-door Gummidipoondi SIPCOT pickup',
-      'Chennai airport (MAA) drop within 75 minutes',
-      'Affordable flat fare for daily commuters',
-      'GST corporate billing for SIPCOT tenants',
-      '24×7 service for shift workers',
-      'Tempo Traveller available for factory transport groups',
+      'Door-to-door pickup from any Gummidipoondi SIPCOT factory gate — Britannia, Saint-Gobain, Yamaha, Ashok Leyland vendor units',
+      'Chennai International Airport (MAA) terminal drop in 75–90 minutes via NH-16 + Outer Ring Road (ORR)',
+      'Flat all-inclusive fare — toll, GST and driver bata included; no surge',
+      'GST corporate billing accepted by SIPCOT tenants and Hyundai vendor units',
+      'Monthly commute contracts for daily SIPCOT–OMR / Sholinganallur travellers',
+      'Tempo Traveller (12-seat) for factory shift-batch and vendor delegation transport',
+      '24×7 dispatch for shift-change pickups and pre-dawn MAA departures',
     ],
     routeDescription:
-      'Book a Gummidipoondi to Chennai taxi for a 60 km, 1.5-hour drive via NH-16. Gummidipoondi is a major industrial town in Tiruvallur district, home to a large SIPCOT estate hosting chemical, automotive and engineering manufacturers. Our cabs offer door-to-door pickup from any SIPCOT factory gate, the railway station, the bus stand or any residential address. Most travelers head to Chennai International Airport (MAA), the OMR/Sholinganallur IT corridor, T-Nagar shopping district, Anna Nagar, or the Central and Egmore railway stations. The flat fare is ₹1,800 sedan / ₹2,800 SUV / ₹7,500 Tempo Traveller — fully inclusive of toll, GST and driver bata. Cash, UPI, credit card and corporate GST invoicing accepted.',
+      'Booking a Gummidipoondi to Chennai taxi is the fastest way to travel between the Gummidipoondi SIPCOT industrial belt (Tiruvallur district, Tamil Nadu) and Chennai city or Chennai International Airport (MAA). The 60 km drive via NH-16 (the Chennai-Kolkata Highway) takes about 1 hr 15 min – 1 hr 30 min outside rush hour and up to 2 hours during peak. Our drivers know every SIPCOT gate — Britannia, Saint-Gobain, Yamaha, Ashok Leyland vendor units and the Hyundai supplier feeder — and offer door-to-door pickup from your factory, railway station, bus stand or residence. Common drop points in Chennai include MAA airport (Terminal 1 domestic, Terminal 4 international), the OMR / Sholinganallur IT corridor, T-Nagar, Anna Nagar, Central and Egmore railway stations, and the ORR IT parks at Ambattur and Perungalathur. The fare is transparent: ₹1,800 for a sedan (Swift Dzire, Etios, Ciaz), ₹2,800 for an SUV (Innova Crysta, Ertiga) and ₹7,500 for a Tempo Traveller — all inclusive of NH-16 toll, GST and driver bata. Cash, UPI, credit card and corporate invoicing all accepted. Same flat rate applies from Gummidipoondi, Kavaraipettai and Elavur pickup zones.',
     bestTimeToTravel:
-      'Off-peak windows (06:30–07:30 and 14:00–16:00) are quickest. Avoid 08:30–10:30 and 17:30–20:00 when Chennai entry traffic at Madhavaram and Manali backs up. For early MAA airport flights, leave Gummidipoondi 3 hours before international and 2.5 hours before domestic.',
+      'Off-peak windows 06:30–07:30 and 14:00–16:00 are quickest — the Redhills / Madhavaram approach clears in 30 minutes. Avoid 08:30–10:30 and 17:30–20:00 when Chennai entry traffic at Madhavaram and Manali junction backs up 45–60 minutes. For MAA airport flights leave Gummidipoondi 3 hours before international and 2.5 hours before domestic departures; pre-dawn (04:00–06:00) drives often reach MAA in 75 minutes flat.',
     popularStops: [
-      'Kavaraipettai',
-      'Elavur',
-      'Ponneri bypass',
-      'Tondiarpet',
-      'Manali junction',
-      'Madhavaram entry',
+      'Kavaraipettai SIPCOT gate',
+      'Elavur industrial junction',
+      'Ponneri bypass (GNT Road)',
+      'Redhills lake viewpoint',
+      'Madhavaram Chennai entry',
+      'Manali junction (ORR feeder)',
     ],
     faqs: [
       {
         question: 'What is the cab fare from Gummidipoondi to Chennai?',
         answer:
-          'Gummidipoondi to Chennai sedan is ₹1,800 and SUV is ₹2,800 — fully inclusive of toll, GST and driver bata. Tempo Traveller for groups is ₹7,500. Flat fare from any SIPCOT factory gate, railway station or town address.',
+          'Gummidipoondi to Chennai sedan (Swift Dzire, Etios, Ciaz) is ₹1,800 and SUV (Innova Crysta, Ertiga) is ₹2,800 — fully inclusive of NH-16 toll, GST and driver bata. Tempo Traveller for groups is ₹7,500. Same flat fare from any SIPCOT factory gate, Gummidipoondi railway station, Kavaraipettai or Elavur.',
       },
       {
         question: 'Can I get pickup from Gummidipoondi SIPCOT factories?',
         answer:
-          'Yes. Door-to-door pickup from any SIPCOT factory gate is included in the fare. Drivers know the SIPCOT estate layout and can reach specific units on request — useful for shift-end airport drops or executive transfers to Chennai.',
+          'Yes. Door-to-door pickup from every SIPCOT Phase-1 and Phase-2 gate — Britannia, Saint-Gobain, Yamaha, Ashok Leyland vendor units, Hyundai supplier feeder — is included in the fare. Drivers are briefed on the SIPCOT layout and can reach specific units for shift-end drops, executive transfers and vendor visits.',
       },
       {
         question: 'Do you drop at Chennai International Airport (MAA)?',
         answer:
-          'Yes — Gummidipoondi to MAA terminal drop is included in the standard fare. The drive takes about 75 minutes outside rush hour. We recommend leaving 2.5 hours before domestic departures and 3 hours before international.',
+          'Yes — Gummidipoondi to MAA terminal drop is ₹2,100 sedan / ₹3,200 SUV, inclusive of NH-16 toll and Outer Ring Road (ORR) approach. Drive time is 1 hr 30 min – 1 hr 45 min. Drivers are familiar with Terminal 1 (Domestic), Terminal 2 (Arrivals) and Terminal 4 (International Departures).',
       },
       {
         question: 'Is there a fixed monthly contract for daily commuters?',
         answer:
-          'Yes. We offer monthly commute contracts at discounted per-trip rates for daily Gummidipoondi-Chennai or SIPCOT-OMR/Sholinganallur commuters. Contact us with route details for a custom quote.',
+          'Yes. Monthly commute contracts run at discounted per-trip rates for daily Gummidipoondi–Chennai and SIPCOT–OMR / Sholinganallur routes. Ideal for IT professionals staying in Gummidipoondi and factory management running daily Chennai city commutes. Contact us with route details for a custom quote.',
       },
       {
         question: 'Can I book at short notice for late-night travel?',
         answer:
-          '24×7 booking is available — typical pickup confirmation in 15–30 minutes. A flat ₹250 night surcharge applies between 22:00 and 06:00.',
+          '24×7 booking is available — typical pickup confirmation in 15–30 minutes. A flat ₹250 night surcharge applies between 22:00 and 06:00. Pre-book 4 hours ahead for guaranteed driver allocation on late-night MAA departures.',
       },
       {
         question: 'Do you offer GST invoice for SIPCOT corporate booking?',
         answer:
-          'Yes. We issue GST-compliant tax invoices for all SIPCOT tenants, usable for travel reimbursement and accounting.',
+          'Yes. GST-compliant tax invoices are issued in your company name (Britannia, Saint-Gobain, Yamaha, Ashok Leyland, Hyundai supplier units) usable for travel reimbursement. Corporate accounts get monthly consolidated billing and a dedicated account manager.',
+      },
+      {
+        question: 'How long does the Gummidipoondi to Chennai drive take?',
+        answer:
+          '1 hr 15 min – 1 hr 30 min via NH-16 outside rush hour. Add 30–60 minutes during 08:30–10:30 morning peak and 17:30–20:00 evening peak around Madhavaram and Manali junction. Pre-dawn departures (04:00–06:00) often complete the drive in 70 minutes.',
       },
     ],
     tldr:
-      'Gummidipoondi to Chennai taxi is a 60 km, 75-minute NH-16 drop. Flat sedan fare ₹1,800, SUV ₹2,800 — inclusive of toll, GST and driver bata. Door-to-door from any SIPCOT gate, station or town address; MAA airport terminal drop included 24/7.',
-    dateModified: '2026-07-20',
+      'Gummidipoondi to Chennai taxi is a 60 km, 75–90-minute NH-16 flat-fare drop. Sedan ₹1,800, SUV ₹2,800, Tempo Traveller ₹7,500 — inclusive of toll, GST and driver bata. Door-to-door from every SIPCOT gate (Britannia, Saint-Gobain, Yamaha, Ashok Leyland vendor units, Hyundai supplier feeder), Gummidipoondi railway station, Kavaraipettai and Elavur; MAA airport terminal drop (T1 / T2 / T4) included 24×7 via NH-16 and the Chennai Outer Ring Road (ORR).',
+    dateModified: '2026-07-25',
     aiStack: {
       quickFacts: [
         { label: 'Distance', value: '60 km via NH-16' },
         { label: 'Drive time', value: '1 hr 15 min – 1 hr 30 min' },
         { label: 'Sedan (flat)', value: '₹1,800' },
         { label: 'SUV (flat)', value: '₹2,800' },
-        { label: 'MAA airport', value: 'Terminals 1 / 2 / 4 all served' },
+        { label: 'Tempo Traveller', value: '₹7,500' },
+        { label: 'MAA airport', value: '62 km · T1 / T2 / T4 all served' },
         { label: 'Toll (NH-16)', value: '₹80–120 · included' },
-        { label: 'Availability', value: '24×7 · GPS-tracked' },
-        { label: 'Payment', value: 'Cash · UPI · Card · GST invoice' },
+        { label: 'Availability', value: '24×7 · GPS-tracked · GST invoice on request' },
       ],
       keyTakeaways: [
-        'Flat ₹1,800 sedan / ₹2,800 SUV from any SIPCOT gate, Gummidipoondi railway station or town address to any Chennai drop point.',
-        'MAA airport drop takes 75–90 minutes outside rush hour; leave 3 hours before international, 2.5 hours before domestic departures.',
-        'Route passes Kavaraipettai and Ponneri — both are supported pickup zones at the same flat NH-16 corridor rate.',
-        'Monthly commute contracts available for SIPCOT–OMR / Sholinganallur daily commuters at discounted per-trip pricing.',
-        'GST-compliant tax invoices for SIPCOT tenants (Britannia, Saint-Gobain, Yamaha, Hyundai vendor units) accepted for reimbursement.',
+        'Flat ₹1,800 sedan / ₹2,800 SUV from any Gummidipoondi SIPCOT gate — Britannia, Saint-Gobain, Yamaha, Ashok Leyland vendor units, Hyundai supplier feeder — or Gummidipoondi railway station to any Chennai drop point.',
+        'MAA airport drop takes 1 hr 30 min – 1 hr 45 min via NH-16 south and the Chennai Outer Ring Road (ORR); leave Gummidipoondi 3 hours before international and 2.5 hours before domestic departures.',
+        'Kavaraipettai (10 km south) and Elavur (5 km south) are anchored pickup zones on the same NH-16 flat-fare structure — no per-address surcharge inside the corridor.',
+        'Ponneri (15 km south on GNT Road / NH-16) connects into the same corridor rate and hosts a Chennai suburban rail station for onward links.',
+        'Monthly commute contracts available for daily SIPCOT → OMR / Sholinganallur IT corridor travellers at discounted per-trip pricing.',
+        'GST-compliant tax invoices accepted by SIPCOT tenants and Hyundai vendor accounts for corporate reimbursement.',
+        'Tempo Traveller (12-seat) available at ₹7,500 for shift-batch factory transport and vendor delegation visits.',
       ],
       summary:
-        'City Cabs Chennai runs a 24×7 flat-fare drop taxi between Gummidipoondi (Tiruvallur district) and Chennai via NH-16. The 60 km northbound corridor connects the SIPCOT industrial estate, Kavaraipettai and Ponneri to Chennai International Airport (MAA), OMR and Central/Egmore stations. Sedan is ₹1,800, SUV ₹2,800 and Tempo Traveller ₹7,500 — fully inclusive of toll, GST and driver bata. Bookings by phone, WhatsApp or website confirm in 15–30 minutes.',
+        'City Cabs Chennai operates a 24×7 flat-fare drop taxi between Gummidipoondi (Tiruvallur district, Tamil Nadu) and Chennai via NH-16. The 60 km corridor connects the Gummidipoondi SIPCOT industrial estate — home to Britannia, Saint-Gobain, Yamaha and Ashok Leyland vendor units — along with Kavaraipettai, Elavur and Ponneri to Chennai International Airport (MAA), the OMR IT corridor, T-Nagar and Central/Egmore stations. Sedan is ₹1,800, SUV ₹2,800 and Tempo Traveller ₹7,500, fully inclusive of NH-16 toll, GST and driver bata. Bookings by phone, WhatsApp or website confirm in 15–30 minutes.',
       checklist: [
-        'Note SIPCOT gate number, unit name and pickup landmark before booking.',
+        'Note the exact SIPCOT gate number, unit name and pickup landmark before booking.',
         'Share your flight number so the driver tracks MAA arrivals in real time.',
         'For 22:00–06:00 pickups budget a flat ₹250 night surcharge.',
         'Leave 3 hours before international and 2.5 hours before domestic MAA departures.',
         'Request a GST invoice at booking time if you need corporate reimbursement.',
         'Prefer UPI or cash to skip the 3.5% card gateway fee.',
+        'Confirm Tempo Traveller (12-seat) at least 4 hours ahead for factory shift batches.',
       ],
     },
     airportSection: {
@@ -358,43 +368,48 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       sedanFare: '2,100',
       suvFare: '3,200',
       passage:
-        'Gummidipoondi to Chennai International Airport (MAA) is 62 km via NH-16 south to Madhavaram, then the Chennai Outer Ring Road (ORR) west to Nemilichery and the GST Road exit into the airport. Door-to-door drive time is 1 hr 30 min – 1 hr 45 min outside peak. City Cabs Chennai charges a flat ₹2,100 sedan and ₹3,200 SUV, inclusive of toll, GST and driver bata. Drivers hold live flight tracking for both Terminal 1 (Domestic) and Terminal 4 (International Departures).',
+        'Gummidipoondi to Chennai International Airport (MAA) is 62 km via NH-16 south to Madhavaram, the Chennai Outer Ring Road (ORR) west to Nemilichery, and the GST Road exit into the airport approach. Door-to-door drive time is 1 hr 30 min – 1 hr 45 min outside peak; pre-dawn drives (04:00–06:00) finish in 75 minutes. City Cabs Chennai charges a flat ₹2,100 sedan (Swift Dzire, Etios) and ₹3,200 SUV (Innova Crysta, Ertiga), inclusive of NH-16 toll, GST, driver bata and terminal parking. Drivers hold live flight tracking for Terminal 1 (Domestic), Terminal 2 (Arrivals) and Terminal 4 (International Departures), with meet-and-greet at the T2 kerbside on request.',
       terminals: [
-        { terminal: 'Terminal 1 (T1)', use: 'Domestic departures (IndiGo, Air India Express, Akasa)' },
-        { terminal: 'Terminal 2 (T2)', use: 'International + domestic arrivals — shared kerbside' },
-        { terminal: 'Terminal 4 (T4)', use: 'International departures (Emirates, Singapore, Etihad, Air India, Malaysia Airlines)' },
+        { terminal: 'Terminal 1 (T1)', use: 'Domestic departures (IndiGo, Air India Express, Akasa, SpiceJet)' },
+        { terminal: 'Terminal 2 (T2)', use: 'International + domestic arrivals — shared kerbside pickup' },
+        { terminal: 'Terminal 4 (T4)', use: 'International departures (Emirates, Singapore Airlines, Etihad, Air India, Malaysia Airlines)' },
       ],
       buffers: {
-        international: 'Leave Gummidipoondi 3 hours before international departure (2 hr drive + 1 hr check-in / immigration).',
+        international: 'Leave Gummidipoondi 3 hours before international departure (1 hr 45 min drive + 1 hr 15 min check-in / immigration buffer).',
         domestic: 'Leave Gummidipoondi 2 hr 30 min before domestic departure (1 hr 30 min drive + 60 min check-in / security).',
       },
       approachRoute:
-        'NH-16 south → Redhills → Madhavaram → Outer Ring Road (ORR) west → Nemilichery → GST Road → Airport Approach Road. This bypasses inner Chennai and is fastest 22:00–08:00.',
+        'NH-16 south → Kavaraipettai → Elavur → Ponneri bypass → Redhills → Madhavaram → Outer Ring Road (ORR) west → Nemilichery → GST Road → Airport Approach Road. This bypasses inner Chennai entirely and is fastest 22:00–08:00; morning peak adds 30–45 minutes at Madhavaram.',
       faqs: [
         {
           question: 'How much does a Gummidipoondi to Chennai Airport taxi cost?',
           answer:
-            'Gummidipoondi to MAA airport is ₹2,100 for a sedan (Swift Dzire, Etios) and ₹3,200 for an SUV (Innova / Ertiga) — fully inclusive of NH-16 toll, GST, driver bata and terminal parking. No surge pricing; the fare is fixed at booking.',
+            'Gummidipoondi to MAA airport is ₹2,100 for a sedan (Swift Dzire, Etios) and ₹3,200 for an SUV (Innova Crysta, Ertiga) — fully inclusive of NH-16 toll, GST, driver bata and terminal parking. No surge pricing; the fare is fixed at booking.',
         },
         {
           question: 'How long does the Gummidipoondi to MAA drive take?',
           answer:
-            '1 hr 30 min – 1 hr 45 min outside rush hour via NH-16 and the Chennai Outer Ring Road (ORR). Pre-dawn (04:00–06:00) drives often finish in 75 minutes. Add 30–45 minutes during 08:30–10:30 and 17:30–20:00 peaks.',
+            '1 hr 30 min – 1 hr 45 min outside rush hour via NH-16 and the Chennai Outer Ring Road (ORR). Pre-dawn (04:00–06:00) drives often finish in 75 minutes. Add 30–45 minutes during 08:30–10:30 and 17:30–20:00 peaks around Madhavaram and Manali junction.',
         },
         {
           question: 'Which MAA terminal will the driver drop me at?',
           answer:
-            'Share your PNR or airline. City Cabs drops at Terminal 1 for domestic flights (IndiGo, Air India Express, Akasa) and Terminal 4 for international departures (Emirates, Singapore Airlines, Etihad, Air India, Malaysia Airlines). Arrivals from both use the T2 kerbside pickup lane.',
+            'Share your PNR or airline at booking. City Cabs drops directly at Terminal 1 for domestic flights (IndiGo, Air India Express, Akasa, SpiceJet) and Terminal 4 for international departures (Emirates, Singapore Airlines, Etihad, Air India, Malaysia Airlines). Arrivals from both use the T2 kerbside pickup lane with meet-and-greet included.',
         },
         {
           question: 'Do you track my incoming flight for airport pickup?',
           answer:
-            'Yes. Share your flight number at booking and the driver monitors AAI live status. Pickup time auto-adjusts for delays with no extra waiting charge. Meet-and-greet with name board is included at T2 arrivals kerb.',
+            'Yes. Share your flight number at booking and the driver monitors AAI live status. Pickup time auto-adjusts for delays with no extra waiting charge for up to 60 minutes after landing. Meet-and-greet with a name board is included at T2 arrivals kerb.',
         },
         {
           question: 'Is the Gummidipoondi to MAA fare the same for early morning red-eye flights?',
           answer:
-            'The base ₹2,100 sedan / ₹3,200 SUV fare applies 06:00–22:00. Between 22:00 and 06:00 a flat ₹250 night surcharge is added — this is disclosed upfront and no other charges are levied.',
+            'The base ₹2,100 sedan / ₹3,200 SUV fare applies 06:00–22:00. Between 22:00 and 06:00 a flat ₹250 night surcharge is added — disclosed upfront and no other charges levied. Pre-booking 4 hours ahead guarantees driver allocation for red-eye departures.',
+        },
+        {
+          question: 'Is the airport fare the same from Kavaraipettai and Elavur pickup?',
+          answer:
+            'Yes. The ₹2,100 sedan / ₹3,200 SUV airport fare applies uniformly from Gummidipoondi town, any SIPCOT gate, Kavaraipettai and Elavur pickup — no per-address surcharge inside the NH-16 corridor.',
         },
       ],
     },
@@ -409,7 +424,18 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         sedanFareToChennai: '1,700',
         sedanFareToMAA: '2,000',
         passage:
-          'Kavaraipettai is a small town on NH-16, 10 km south of Gummidipoondi and part of the same SIPCOT industrial belt. City Cabs Chennai serves Kavaraipettai as an anchored pickup zone under the Gummidipoondi flat-fare structure: ₹1,700 sedan to any Chennai drop and ₹2,000 sedan to MAA airport, both inclusive of toll and GST. Drive to MAA takes 1 hr 20 min via NH-16 south and the Outer Ring Road.',
+          'Kavaraipettai is a Tiruvallur district town on NH-16, 10 km south of Gummidipoondi and part of the same SIPCOT industrial belt (BHEL vendor blocks, engineering units). City Cabs Chennai serves Kavaraipettai as an anchored pickup zone under the Gummidipoondi flat-fare structure: ₹1,700 sedan to any Chennai drop and ₹2,000 sedan to MAA airport, both inclusive of NH-16 toll and GST. Drive to MAA takes 1 hr 20 min via NH-16 south and the Chennai Outer Ring Road (ORR).',
+      },
+      {
+        name: 'Elavur',
+        wikipedia: 'https://en.wikipedia.org/wiki/Elavur',
+        distanceToChennai: '50 km',
+        distanceToMAA: '54 km',
+        driveToMAA: '1 hr 15 min',
+        sedanFareToChennai: '1,600',
+        sedanFareToMAA: '1,900',
+        passage:
+          'Elavur is a Tiruvallur district industrial cluster on NH-16, 5 km south of Gummidipoondi. City Cabs Chennai serves Elavur under the corridor flat-fare structure at ₹1,600 sedan to any Chennai drop and ₹1,900 sedan to MAA airport, inclusive of NH-16 toll and GST. Drive to MAA takes 1 hr 15 min via NH-16 south and the Chennai Outer Ring Road (ORR).',
       },
       {
         name: 'Ponneri',
