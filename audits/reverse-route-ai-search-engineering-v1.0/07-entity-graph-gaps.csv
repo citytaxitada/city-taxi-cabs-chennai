@@ -1,5 +1,5 @@
 slug,City,Airport,Terminal,Railway,Industrial Area,Landmark,Hotel,Hospital,Metro,Transport Hub,Fleet,Driver,Company,hit_count,missing
-sricity-to-chennai-taxi,1,1,1,0,1,1,0,0,0,1,1,1,1,9,Railway|Hotel|Hospital|Metro
+sricity-to-chennai-taxi,1,1,1,1,1,1,0,0,0,1,1,1,1,10,Hotel|Hospital|Metro
 gummidipoondi-to-chennai-taxi,1,1,1,1,1,1,1,0,0,1,1,1,0,10,Hospital|Metro|Company
 sullurupeta-to-chennai-taxi,1,1,1,1,1,1,0,0,0,1,1,1,0,9,Hotel|Hospital|Metro|Company
 nellore-to-chennai-taxi,1,1,1,1,1,1,1,1,0,1,1,1,0,11,Metro|Company

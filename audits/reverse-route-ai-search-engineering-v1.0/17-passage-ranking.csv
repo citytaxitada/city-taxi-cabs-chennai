@@ -1,18 +1,18 @@
 route,passage_id,heading,word_count,standalone_score,answer_first,entities_present,has_number_or_fact,retrieval_confidence,boundary_clean,notes
-sricity-to-chennai-taxi,P0,About this route,75,3,yes,yes,no,70,yes,long-form intro
+sricity-to-chennai-taxi,P0,About this route,218,4,yes,yes,yes,95,yes,long-form intro
 sricity-to-chennai-taxi,P1,Best time to travel,58,4,yes,yes,yes,80,yes,high extractability
 sricity-to-chennai-taxi,FAQ1,What is the taxi fare from Sri City to Chennai?,47,5,no,yes,yes,90,yes,
 sricity-to-chennai-taxi,FAQ2,Can I get pickup from Krea University?,43,5,yes,yes,no,80,yes,
 sricity-to-chennai-taxi,FAQ3,Do you drop at Chennai International Airport (MAA)?,45,5,yes,yes,yes,90,yes,
-sricity-to-chennai-taxi,FAQ4,Is the same flat fare available from all Sri City SEZ factor,22,2,yes,no,yes,70,yes,
-sricity-to-chennai-taxi,FAQ5,Do you offer GST invoice for corporate booking?,20,2,yes,yes,no,60,yes,
+sricity-to-chennai-taxi,FAQ4,Is the same flat fare available from all Sri City SEZ factor,48,5,yes,yes,yes,90,yes,
+sricity-to-chennai-taxi,FAQ5,Do you offer GST invoice for corporate booking?,42,5,yes,yes,no,80,yes,
 sricity-to-chennai-taxi,FAQ6,How long does Sri City to Chennai drive take?,45,5,no,yes,yes,90,yes,
 sricity-to-chennai-taxi,FAQ7,Is there a night surcharge for late-night Sri City pickups?,47,5,no,yes,yes,90,yes,
 sricity-to-chennai-taxi,FAQ8,Can I pay in cash to the driver?,29,5,yes,no,yes,90,yes,
 sricity-to-chennai-taxi,FAQ9,How much does a Sri City to Chennai Airport taxi cost?,48,5,no,yes,yes,90,yes,
 sricity-to-chennai-taxi,FAQ10,How long does the Sri City to MAA drive take?,48,5,no,yes,yes,90,yes,
 sricity-to-chennai-taxi,FAQ11,Which MAA terminal does the driver drop at for international,40,5,no,no,yes,90,yes,
-sricity-to-chennai-taxi,FAQ12,Is the airport fare the same from Krea University and every ,32,5,yes,yes,yes,90,yes,
+sricity-to-chennai-taxi,FAQ12,Is the airport fare the same from Krea University and every ,43,5,yes,yes,yes,90,yes,
 sricity-to-chennai-taxi,FAQ13,Do you track my incoming flight for Sri City airport pickup?,37,5,yes,no,yes,90,yes,
 gummidipoondi-to-chennai-taxi,P0,About this route,190,4,yes,yes,yes,93,yes,long-form intro
 gummidipoondi-to-chennai-taxi,P1,Best time to travel,77,4,yes,yes,yes,80,yes,high extractability
