@@ -7,16 +7,16 @@
 
 | Dimension | Score |
 |---|---|
-| Overall AI Search | **73/100** |
-| SEO | 73/100 |
-| GEO | 74/100 |
-| AEO | 77/100 |
-| AI Overview readiness | 80/100 |
-| AI Citation probability | 81/100 |
-| Information Gain | 82/100 |
-| Entity Strength | 60/100 |
+| Overall AI Search | **77/100** |
+| SEO | 74/100 |
+| GEO | 75/100 |
+| AEO | 99/100 |
+| AI Overview readiness | 99/100 |
+| AI Citation probability | 82/100 |
+| Information Gain | 84/100 |
+| Entity Strength | 62/100 |
 | Schema Strength | 72/100 |
-| Reverse-Intent Quality | 76/100 |
+| Reverse-Intent Quality | 79/100 |
 
 ## Top 5 findings
 

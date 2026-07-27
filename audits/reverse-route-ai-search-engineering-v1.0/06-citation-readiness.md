@@ -5,7 +5,7 @@
 | Route | ₹ facts | Time facts | Entity facts | Original operational data | Score /100 |
 |---|---|---|---|---|---|
 | sricity-to-chennai-taxi | 3 | 3 | 10 | 13 | 82 |
-| gummidipoondi-to-chennai-taxi | 3 | 1 | 8 | 12 | 82 |
+| gummidipoondi-to-chennai-taxi | 3 | 2 | 10 | 14 | 88 |
 | sullurupeta-to-chennai-taxi | 0 | 1 | 9 | 13 | 76 |
 | nellore-to-chennai-taxi | 3 | 2 | 11 | 13 | 82 |
 | tada-to-chennai-taxi | 3 | 1 | 9 | 13 | 82 |
