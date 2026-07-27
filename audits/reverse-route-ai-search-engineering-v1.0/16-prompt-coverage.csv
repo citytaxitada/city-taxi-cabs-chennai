@@ -2,7 +2,7 @@ route,primary_prompt,prompt_type,covered,evidence_selector,missing,suggested_sec
 sricity-to-chennai-taxi,Cab fare from Sri City to Chennai,booking,yes,routeDescription|faqs,,,-
 sricity-to-chennai-taxi,Book taxi Sri City to Chennai airport tonight,booking,yes,routeDescription|faqs,,,-
 sricity-to-chennai-taxi,Sri City to MAA terminal 4 drop,logistics,yes,routeDescription|faqs,,,-
-sricity-to-chennai-taxi,Sedan boot space for 3 large suitcases Sri City,logistics,yes,routeDescription|faqs,,,-
+sricity-to-chennai-taxi,Sedan boot space for 3 large suitcases Sri City,logistics,no,,grounding-fact,Route Intelligence block,medium
 sricity-to-chennai-taxi,Night pickup after 10pm from Sri City,policy,yes,routeDescription|faqs,,,-
 sricity-to-chennai-taxi,Can driver wait 45 minutes at MAA arrivals?,policy,yes,routeDescription|faqs,,,-
 sricity-to-chennai-taxi,Sri City to Chennai travel time in traffic,logistics,yes,routeDescription|faqs,,,-
