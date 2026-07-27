@@ -126,17 +126,22 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       {
         question: 'Is the same flat fare available from all Sri City SEZ factory gates?',
         answer:
-          'Yes. The ₹3,000 sedan / ₹5,500 SUV flat fare applies whether pickup is from FoxConn, Mondelez, Pepsico, Isuzu, Cadbury, Kobelco, Krea University or any other Sri City SEZ address — no per-gate surcharge.',
+          'Yes. The ₹3,000 sedan / ₹5,500 SUV flat fare applies whether pickup is from Kimberly-Clark, Daikin, LG Electronics, PepsiCo, Kellogg\'s, Panasonic, Havells, Blue Star, Thermax, Kobelco, Mondelez, Isuzu, Krea University, IIIT Sri City, IFMR or any other Sri City SEZ address — no per-gate surcharge.',
       },
       {
         question: 'Do you offer GST invoice for corporate booking?',
         answer:
-          'Yes. We issue a fully GST-compliant tax invoice in your company name (FoxConn, Mondelez, Pepsico, Isuzu, Krea University, etc.) usable for travel reimbursement. Corporate accounts also get monthly billing and dedicated account manager.',
+          'Yes. We issue a fully GST-compliant tax invoice in your company name (Kimberly-Clark, Daikin, LG Electronics, PepsiCo, Kellogg\'s, Panasonic, Havells, Krea University, etc.) usable for travel reimbursement. Corporate accounts also get monthly consolidated billing and a dedicated account manager.',
       },
       {
         question: 'How long does Sri City to Chennai drive take?',
         answer:
-          '2 hours on NH-16 outside rush hour. Add 30–60 minutes during 08:00–10:30 morning peak and 17:00–20:00 evening peak around Chennai entry. Pre-dawn departures (04:00–06:00) often complete the drive in 90 minutes.',
+          '2 hours on NH-16 outside rush hour. Add 30–60 minutes during 08:00–10:30 morning peak and 17:00–20:00 evening peak around Chennai entry (Madhavaram, Manali). Pre-dawn departures (04:00–06:00) often complete the drive in 90 minutes.',
+      },
+      {
+        question: 'Is there a night surcharge for late-night Sri City pickups?',
+        answer:
+          'A flat ₹250 night surcharge applies between 22:00 and 06:00 — disclosed upfront at booking and inclusive of any other charges. The base sedan ₹3,000 / SUV ₹5,500 fare is unchanged; pre-book 4 hours ahead for guaranteed driver allocation on red-eye MAA departures.',
       },
       {
         question: 'Can I pay in cash to the driver?',
