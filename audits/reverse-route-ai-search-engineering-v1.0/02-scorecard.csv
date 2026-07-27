@@ -1,6 +1,6 @@
 slug,ai_search_/100,seo,geo,aeo,ai_overview_readiness,ai_citation_probability,information_gain,entity_strength,schema_strength,semantic_completeness,reverse_intent_quality,local_authority,trust_signals,priority,risk,estimated_impact
-sricity-to-chennai-taxi,76,76,78,83,83,82,84,70,72,67,73,73,70,P2,duplicate-cluster,high
-gummidipoondi-to-chennai-taxi,74,76,78,78,79,82,84,70,72,62,69,73,70,P2,duplicate-cluster,high
-sullurupeta-to-chennai-taxi,65,64,62,70,79,76,72,30,72,52,73,57,70,P1,duplicate-cluster,medium
-nellore-to-chennai-taxi,74,73,74,78,79,82,84,60,72,62,83,69,70,P2,duplicate-cluster,medium
-tada-to-chennai-taxi,76,76,78,78,79,82,84,70,72,62,83,73,70,P2,duplicate-cluster,medium
+sricity-to-chennai-taxi,84,89,82,100,100,88,96,80,72,72,77,77,70,P2,duplicate-cluster,high
+gummidipoondi-to-chennai-taxi,83,79,82,100,100,88,96,80,72,69,83,77,70,P2,duplicate-cluster,high
+sullurupeta-to-chennai-taxi,69,64,62,95,99,76,72,30,72,52,73,57,70,P1,duplicate-cluster,medium
+nellore-to-chennai-taxi,77,73,74,100,99,82,84,60,72,62,83,69,70,P2,duplicate-cluster,medium
+tada-to-chennai-taxi,79,76,78,100,99,82,84,70,72,62,83,73,70,P2,duplicate-cluster,medium

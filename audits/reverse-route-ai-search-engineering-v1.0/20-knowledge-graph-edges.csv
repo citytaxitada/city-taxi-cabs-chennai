@@ -3,7 +3,7 @@ Sri City,connectsTo,Chennai,yes,yes,sricity-to-chennai-taxi
 Sri City,connectsTo,Chennai International Airport (MAA),yes,no,sricity-to-chennai-taxi
 MAA,hasTerminal,Terminal 1 (Domestic),yes,no,sricity-to-chennai-taxi
 MAA,hasTerminal,Terminal 4 (International),yes,no,sricity-to-chennai-taxi
-Sri City,locatedIn,Andhra Pradesh,no,no,sricity-to-chennai-taxi
+Sri City,locatedIn,Andhra Pradesh,yes,no,sricity-to-chennai-taxi
 Sri City,partOf,NH-16 corridor,yes,no,sricity-to-chennai-taxi
 Sri City,hasIndustrialArea,SEZ/SIPCOT/APIIC,yes,no,sricity-to-chennai-taxi
 Sri City SEZ,employsAt,Kimberly-Clark / Daikin / LG / PepsiCo,yes,no,sricity-to-chennai-taxi
@@ -23,9 +23,9 @@ ISRO SDSC SHAR,locatedNear,Sullurupeta,no,no,gummidipoondi-to-chennai-taxi
 City Cabs Chennai,providesService,Gummidipoondi to Chennai drop taxi,yes,yes,gummidipoondi-to-chennai-taxi
 Sullurupeta,connectsTo,Chennai,yes,yes,sullurupeta-to-chennai-taxi
 Sullurupeta,connectsTo,Chennai International Airport (MAA),yes,no,sullurupeta-to-chennai-taxi
-MAA,hasTerminal,Terminal 1 (Domestic),no,no,sullurupeta-to-chennai-taxi
+MAA,hasTerminal,Terminal 1 (Domestic),yes,no,sullurupeta-to-chennai-taxi
 MAA,hasTerminal,Terminal 4 (International),yes,no,sullurupeta-to-chennai-taxi
-Sullurupeta,locatedIn,Andhra Pradesh,no,no,sullurupeta-to-chennai-taxi
+Sullurupeta,locatedIn,Andhra Pradesh,yes,no,sullurupeta-to-chennai-taxi
 Sullurupeta,partOf,NH-16 corridor,yes,no,sullurupeta-to-chennai-taxi
 Sullurupeta,hasIndustrialArea,SEZ/SIPCOT/APIIC,yes,no,sullurupeta-to-chennai-taxi
 Sri City SEZ,employsAt,Kimberly-Clark / Daikin / LG / PepsiCo,no,no,sullurupeta-to-chennai-taxi
@@ -34,7 +34,7 @@ ISRO SDSC SHAR,locatedNear,Sullurupeta,yes,no,sullurupeta-to-chennai-taxi
 City Cabs Chennai,providesService,Sullurupeta to Chennai drop taxi,yes,yes,sullurupeta-to-chennai-taxi
 Nellore,connectsTo,Chennai,yes,yes,nellore-to-chennai-taxi
 Nellore,connectsTo,Chennai International Airport (MAA),yes,no,nellore-to-chennai-taxi
-MAA,hasTerminal,Terminal 1 (Domestic),no,no,nellore-to-chennai-taxi
+MAA,hasTerminal,Terminal 1 (Domestic),yes,no,nellore-to-chennai-taxi
 MAA,hasTerminal,Terminal 4 (International),yes,no,nellore-to-chennai-taxi
 Nellore,locatedIn,Andhra Pradesh,yes,no,nellore-to-chennai-taxi
 Nellore,partOf,NH-16 corridor,yes,no,nellore-to-chennai-taxi
@@ -45,7 +45,7 @@ ISRO SDSC SHAR,locatedNear,Sullurupeta,no,no,nellore-to-chennai-taxi
 City Cabs Chennai,providesService,Nellore to Chennai drop taxi,yes,yes,nellore-to-chennai-taxi
 Tada,connectsTo,Chennai,yes,yes,tada-to-chennai-taxi
 Tada,connectsTo,Chennai International Airport (MAA),yes,no,tada-to-chennai-taxi
-MAA,hasTerminal,Terminal 1 (Domestic),no,no,tada-to-chennai-taxi
+MAA,hasTerminal,Terminal 1 (Domestic),yes,no,tada-to-chennai-taxi
 MAA,hasTerminal,Terminal 4 (International),yes,no,tada-to-chennai-taxi
 Tada,locatedIn,Andhra Pradesh,yes,no,tada-to-chennai-taxi
 Tada,partOf,NH-16 corridor,yes,no,tada-to-chennai-taxi
