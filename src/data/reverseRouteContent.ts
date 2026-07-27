@@ -453,7 +453,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         sedanFareToChennai: '1,500',
         sedanFareToMAA: '1,800',
         passage:
-          'Ponneri is a Tiruvallur district town on GNT Road / NH-16, 45 km north of Chennai. City Cabs Chennai operates a Ponneri branch (near the railway station on GNT Road) and offers flat sedan drops at ₹1,500 to any Chennai address and ₹1,800 to Chennai International Airport (MAA) — 52 km / 1 hr 10 min via NH-16 and the Outer Ring Road. LNG College, Ponneri railway station and the bus stand are covered pickup zones.',
+          'Ponneri is a Tiruvallur district town and taluk headquarters on GNT Road / NH-16, 45 km north of Chennai and served by the Chennai Suburban railway line. City Cabs Chennai operates a Ponneri branch (near the railway station on GNT Road) offering flat sedan drops at ₹1,500 to any Chennai address and ₹1,800 to Chennai International Airport (MAA) — 52 km / 1 hr 10 min via NH-16 south, Redhills, Madhavaram and the Chennai Outer Ring Road (ORR) west to Nemilichery / GST Road, dropping directly at Terminal 1 (Domestic), Terminal 2 (Arrivals) or Terminal 4 (International Departures). LNG College, Ponneri railway station, Ponneri bus stand, NGO Nagar, Kattupalli Port feeder road and the Ennore Port approach are covered pickup zones. SUV (Innova Crysta, Ertiga) to MAA is ₹2,700, all-inclusive of NH-16 toll, GST, driver bata and terminal parking. A flat ₹250 night surcharge applies for pickups between 22:00 and 06:00.',
       },
     ],
   },
