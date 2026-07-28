@@ -173,7 +173,7 @@ const AirportTransfers = () => {
           "name": "Book Airport Cab",
           "target": {
             "@type": "EntryPoint",
-            "urlTemplate": "https://cabschennai.in/?pickup=Chennai+Airport"
+            "urlTemplate": "https://cabschennai.in/airport-transfers"
           }
         },
         "offers": {

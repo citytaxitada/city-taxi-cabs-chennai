@@ -3,6 +3,13 @@
 # Single sitemap source of truth = sitemap-index.xml (May 2026 cleanup).
 # Do NOT list child sitemaps separately — Google re-discovers them via the
 # index, and listing them twice was triggering duplicate crawl scheduling.
+#
+# 2026-07-28 GSC cleanup: parameter-URL Disallow rules (?pickup=, ?drop=,
+# ?vehicle=, ?service=, ?search=, ?s=) previously only existed on the "*"
+# block. Named bots follow their own block first, so Googlebot / Bingbot
+# kept crawling ReserveAction / form-submit parameter URLs and GSC filed
+# them as "Alternate page with proper canonical". Replicated on every
+# search-engine + AI-crawler block below.
 
 # ---------- Search engines ----------
 User-agent: Googlebot
@@ -11,6 +18,12 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /auth
 Disallow: /reports
+Disallow: /*?pickup=
+Disallow: /*?drop=
+Disallow: /*?vehicle=
+Disallow: /*?service=
+Disallow: /*?search=
+Disallow: /*?s=
 
 User-agent: Bingbot
 Allow: /
@@ -18,6 +31,12 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /auth
 Disallow: /reports
+Disallow: /*?pickup=
+Disallow: /*?drop=
+Disallow: /*?vehicle=
+Disallow: /*?service=
+Disallow: /*?search=
+Disallow: /*?s=
 
 User-agent: DuckDuckBot
 Allow: /
@@ -25,6 +44,12 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /auth
 Disallow: /reports
+Disallow: /*?pickup=
+Disallow: /*?drop=
+Disallow: /*?vehicle=
+Disallow: /*?service=
+Disallow: /*?search=
+Disallow: /*?s=
 
 User-agent: YandexBot
 Allow: /
@@ -32,6 +57,12 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /auth
 Disallow: /reports
+Disallow: /*?pickup=
+Disallow: /*?drop=
+Disallow: /*?vehicle=
+Disallow: /*?service=
+Disallow: /*?search=
+Disallow: /*?s=
 
 # ---------- Social previews ----------
 User-agent: Twitterbot
@@ -55,6 +86,12 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /auth
 Disallow: /reports
+Disallow: /*?pickup=
+Disallow: /*?drop=
+Disallow: /*?vehicle=
+Disallow: /*?service=
+Disallow: /*?search=
+Disallow: /*?s=
 
 User-agent: ChatGPT-User
 Allow: /
@@ -62,6 +99,12 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /auth
 Disallow: /reports
+Disallow: /*?pickup=
+Disallow: /*?drop=
+Disallow: /*?vehicle=
+Disallow: /*?service=
+Disallow: /*?search=
+Disallow: /*?s=
 
 User-agent: OAI-SearchBot
 Allow: /
@@ -69,6 +112,12 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /auth
 Disallow: /reports
+Disallow: /*?pickup=
+Disallow: /*?drop=
+Disallow: /*?vehicle=
+Disallow: /*?service=
+Disallow: /*?search=
+Disallow: /*?s=
 
 User-agent: PerplexityBot
 Allow: /
@@ -76,6 +125,12 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /auth
 Disallow: /reports
+Disallow: /*?pickup=
+Disallow: /*?drop=
+Disallow: /*?vehicle=
+Disallow: /*?service=
+Disallow: /*?search=
+Disallow: /*?s=
 
 User-agent: Perplexity-User
 Allow: /
@@ -83,6 +138,12 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /auth
 Disallow: /reports
+Disallow: /*?pickup=
+Disallow: /*?drop=
+Disallow: /*?vehicle=
+Disallow: /*?service=
+Disallow: /*?search=
+Disallow: /*?s=
 
 User-agent: ClaudeBot
 Allow: /
@@ -90,6 +151,12 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /auth
 Disallow: /reports
+Disallow: /*?pickup=
+Disallow: /*?drop=
+Disallow: /*?vehicle=
+Disallow: /*?service=
+Disallow: /*?search=
+Disallow: /*?s=
 
 User-agent: Claude-Web
 Allow: /
@@ -97,6 +164,12 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /auth
 Disallow: /reports
+Disallow: /*?pickup=
+Disallow: /*?drop=
+Disallow: /*?vehicle=
+Disallow: /*?service=
+Disallow: /*?search=
+Disallow: /*?s=
 
 User-agent: anthropic-ai
 Allow: /
@@ -104,6 +177,12 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /auth
 Disallow: /reports
+Disallow: /*?pickup=
+Disallow: /*?drop=
+Disallow: /*?vehicle=
+Disallow: /*?service=
+Disallow: /*?search=
+Disallow: /*?s=
 
 User-agent: Google-Extended
 Allow: /
@@ -111,6 +190,12 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /auth
 Disallow: /reports
+Disallow: /*?pickup=
+Disallow: /*?drop=
+Disallow: /*?vehicle=
+Disallow: /*?service=
+Disallow: /*?search=
+Disallow: /*?s=
 
 User-agent: Applebot
 Allow: /
@@ -118,6 +203,12 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /auth
 Disallow: /reports
+Disallow: /*?pickup=
+Disallow: /*?drop=
+Disallow: /*?vehicle=
+Disallow: /*?service=
+Disallow: /*?search=
+Disallow: /*?s=
 
 User-agent: Applebot-Extended
 Allow: /
@@ -125,6 +216,12 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /auth
 Disallow: /reports
+Disallow: /*?pickup=
+Disallow: /*?drop=
+Disallow: /*?vehicle=
+Disallow: /*?service=
+Disallow: /*?search=
+Disallow: /*?s=
 
 User-agent: CCBot
 Allow: /
@@ -132,6 +229,12 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /auth
 Disallow: /reports
+Disallow: /*?pickup=
+Disallow: /*?drop=
+Disallow: /*?vehicle=
+Disallow: /*?service=
+Disallow: /*?search=
+Disallow: /*?s=
 
 User-agent: Meta-ExternalAgent
 Allow: /
@@ -139,6 +242,12 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /auth
 Disallow: /reports
+Disallow: /*?pickup=
+Disallow: /*?drop=
+Disallow: /*?vehicle=
+Disallow: /*?service=
+Disallow: /*?search=
+Disallow: /*?s=
 
 User-agent: Meta-ExternalFetcher
 Allow: /
@@ -146,6 +255,12 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /auth
 Disallow: /reports
+Disallow: /*?pickup=
+Disallow: /*?drop=
+Disallow: /*?vehicle=
+Disallow: /*?service=
+Disallow: /*?search=
+Disallow: /*?s=
 
 User-agent: Amazonbot
 Allow: /
@@ -153,6 +268,12 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /auth
 Disallow: /reports
+Disallow: /*?pickup=
+Disallow: /*?drop=
+Disallow: /*?vehicle=
+Disallow: /*?service=
+Disallow: /*?search=
+Disallow: /*?s=
 
 User-agent: DuckAssistBot
 Allow: /
@@ -160,6 +281,12 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /auth
 Disallow: /reports
+Disallow: /*?pickup=
+Disallow: /*?drop=
+Disallow: /*?vehicle=
+Disallow: /*?service=
+Disallow: /*?search=
+Disallow: /*?s=
 
 User-agent: cohere-ai
 Allow: /
@@ -167,6 +294,12 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /auth
 Disallow: /reports
+Disallow: /*?pickup=
+Disallow: /*?drop=
+Disallow: /*?vehicle=
+Disallow: /*?service=
+Disallow: /*?search=
+Disallow: /*?s=
 
 User-agent: Diffbot
 Allow: /
@@ -174,6 +307,12 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /auth
 Disallow: /reports
+Disallow: /*?pickup=
+Disallow: /*?drop=
+Disallow: /*?vehicle=
+Disallow: /*?service=
+Disallow: /*?search=
+Disallow: /*?s=
 
 User-agent: MistralAI-User
 Allow: /
@@ -181,6 +320,12 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /auth
 Disallow: /reports
+Disallow: /*?pickup=
+Disallow: /*?drop=
+Disallow: /*?vehicle=
+Disallow: /*?service=
+Disallow: /*?search=
+Disallow: /*?s=
 
 User-agent: Bytespider
 Allow: /
@@ -188,6 +333,12 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /auth
 Disallow: /reports
+Disallow: /*?pickup=
+Disallow: /*?drop=
+Disallow: /*?vehicle=
+Disallow: /*?service=
+Disallow: /*?search=
+Disallow: /*?s=
 
 # ---------- Default (everyone else) ----------
 User-agent: *
@@ -199,6 +350,9 @@ Disallow: /reports
 Disallow: /*?pickup=
 Disallow: /*?drop=
 Disallow: /*?vehicle=
+Disallow: /*?service=
+Disallow: /*?search=
+Disallow: /*?s=
 Disallow: /best-practices
 
 Sitemap: https://cabschennai.in/sitemap-index.xml
