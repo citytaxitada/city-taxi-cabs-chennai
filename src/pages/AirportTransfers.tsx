@@ -14,6 +14,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { supabase } from "@/integrations/supabase/client";
 import QueryIntentBlock from "@/components/seo/QueryIntentBlock";
 import { airportIntent } from "@/data/clusterQueryIntent";
+import { buildGbpLocalBusiness } from "@/lib/gbpLocalBusiness";
 const Footer = lazy(() => import("@/components/Footer"));
 
 interface District {
