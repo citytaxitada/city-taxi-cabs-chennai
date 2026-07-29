@@ -14,6 +14,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { supabase } from "@/integrations/supabase/client";
 import QueryIntentBlock from "@/components/seo/QueryIntentBlock";
 import { airportIntent } from "@/data/clusterQueryIntent";
+import { buildGbpLocalBusiness } from "@/lib/gbpLocalBusiness";
 const Footer = lazy(() => import("@/components/Footer"));
 
 interface District {
@@ -184,31 +185,10 @@ const AirportTransfers = () => {
           "offerCount": "3"
         }
       },
-      {
-        "@type": "LocalBusiness",
-        "@id": "https://cabschennai.in/airport-transfers#localbusiness",
-        "name": "City Cabs Chennai",
-        "image": "https://cabschennai.in/city-cabs-logo-new.webp",
-        "telephone": "+918428297982",
-        "email": "booking@cabschennai.in",
-        "url": "https://cabschennai.in",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
-          "addressLocality": "Chennai",
-          "addressRegion": "Tamil Nadu",
-          "postalCode": "600101",
-          "addressCountry": "IN"
-        },
-        "priceRange": "₹₹",
-        "sameAs": [
-          "https://www.facebook.com/www.citytaxi.co.in/",
-          "https://x.com/AirportTaxi_Cab",
-          "https://www.instagram.com/citycabsoutstation/",
-          "https://www.linkedin.com/in/city-taxi-461053227/",
-          "https://www.youtube.com/@taxitrends"
-        ],
-      },
+      buildGbpLocalBusiness({
+        id: "https://cabschennai.in/airport-transfers#localbusiness",
+        additionalTypes: [],
+      }),
       {
         "@type": "WebPage",
         "@id": "https://cabschennai.in/airport-transfers#webpage",

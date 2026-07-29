@@ -14,6 +14,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Plane, Phone, MessageCircle, Clock, IndianRupee, CheckCircle, Globe } from "lucide-react";
 import { buildBrand, SITE_IMAGE } from "@/data/pondySchemaHelpers";
+import { buildGbpLocalBusiness } from "@/lib/gbpLocalBusiness";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -60,6 +61,10 @@ const ChennaiAirportToPondicherryTaxi = () => {
           { "@type": "Offer", name: "SUV MAA→Pondicherry", price: "4500", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
         ],
       },
+      buildGbpLocalBusiness({
+        id: "https://cabschennai.in/#localbusiness",
+        areaServed: [{ "@type": "City", name: "Pondicherry" }],
+      }),
       { "@type": "FAQPage", "@id": `${pageUrl}#faq`,
         mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
     ],
