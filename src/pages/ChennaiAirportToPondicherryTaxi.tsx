@@ -61,6 +61,10 @@ const ChennaiAirportToPondicherryTaxi = () => {
           { "@type": "Offer", name: "SUV MAA→Pondicherry", price: "4500", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
         ],
       },
+      buildGbpLocalBusiness({
+        id: "https://cabschennai.in/#localbusiness",
+        areaServed: [{ "@type": "City", name: "Pondicherry" }],
+      }),
       { "@type": "FAQPage", "@id": `${pageUrl}#faq`,
         mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
     ],
