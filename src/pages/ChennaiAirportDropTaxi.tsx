@@ -52,7 +52,7 @@ const ChennaiAirportDropTaxi = () => {
         ] },
         { "@type": "TaxiService", name: "Chennai Airport Drop Taxi (MAA) - City Cabs", provider: { "@id": "https://cabschennai.in/#organization" }, serviceType: "Airport Drop Transfer", areaServed: { "@type": "City", name: "Chennai" }, offers: { "@type": "Offer", priceCurrency: "INR", price: "599", priceSpecification: { "@type": "PriceSpecification", priceCurrency: "INR", price: "599", description: "Starting fare from central Chennai to MAA" }, availability: "https://schema.org/InStock" }, hoursAvailable: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], opens: "00:00", closes: "23:59" } },
         { "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) },
-        { "@type": "LocalBusiness", name: "City Cabs Chennai", telephone: "+918428297982", priceRange: "₹₹",  },
+        buildGbpLocalBusiness({ id: `${pageUrl}#localbusiness` }),
       ],
     }),
     [currentDate]
