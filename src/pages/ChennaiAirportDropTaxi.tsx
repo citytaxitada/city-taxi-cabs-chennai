@@ -9,6 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Plane, Phone, Shield, Clock, MapPin, CheckCircle, Star, Car } from "lucide-react";
+import { buildGbpLocalBusiness } from "@/lib/gbpLocalBusiness";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
