@@ -49,6 +49,9 @@ import TrustStrip from "@/components/routes/TrustStrip";
 import MobileStickyCTA from "@/components/routes/MobileStickyCTA";
 import QuickEnquiryForm from "@/components/routes/QuickEnquiryForm";
 import PondyHubNav from "@/components/routes/PondyHubNav";
+import PondyAirportConnectivity from "@/components/routes/PondyAirportConnectivity";
+import AICitationStack from "@/components/seo/AICitationStack";
+import { PONDY_AI_STACKS } from "@/data/pondyAiStacks";
 import PondyGallery, { POND_PHOTOS } from "@/components/routes/PondyGallery";
 
 const Footer = lazy(() => import("@/components/Footer"));
@@ -533,6 +536,10 @@ const ChennaiToPondicherryTaxi = () => {
           </section>
 
           <TrustStrip />
+
+          <AICitationStack pathId={`/${slug}`} {...PONDY_AI_STACKS[slug]} />
+
+          <PondyAirportConnectivity />
 
           <PondyHubNav />
 
