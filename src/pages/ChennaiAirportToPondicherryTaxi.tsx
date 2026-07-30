@@ -206,6 +206,10 @@ const ChennaiAirportToPondicherryTaxi = () => {
             </div>
           </section>
 
+          <AICitationStack pathId={`/${slug}`} {...PONDY_AI_STACKS[slug]} />
+
+          <PondyAirportConnectivity hideSelfLink />
+
           <PondyHubNav title="Other Pondicherry Services" />
 
           <section className="py-12 bg-background">
