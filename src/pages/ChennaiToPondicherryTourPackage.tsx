@@ -5,6 +5,9 @@ import Header from "@/components/Header";
 import SEOHead from "@/components/SEOHead";
 import PageStickyNav from "@/components/PageStickyNav";
 import PondyHubNav from "@/components/routes/PondyHubNav";
+import PondyAirportConnectivity from "@/components/routes/PondyAirportConnectivity";
+import AICitationStack from "@/components/seo/AICitationStack";
+import { PONDY_AI_STACKS, PONDY_DATE_MODIFIED } from "@/data/pondyAiStacks";
 import TrustStrip from "@/components/routes/TrustStrip";
 import MobileStickyCTA from "@/components/routes/MobileStickyCTA";
 import { Button } from "@/components/ui/button";
@@ -13,6 +16,7 @@ import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { MapPinned, Phone, MessageCircle, Sun, Moon, Waves, Landmark, TreePine } from "lucide-react";
 import { buildBrand, SITE_IMAGE } from "@/data/pondySchemaHelpers";
+import { buildGbpLocalBusiness } from "@/lib/gbpLocalBusiness";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -85,6 +89,9 @@ const ChennaiToPondicherryTourPackage = () => {
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "WebPage", "@id": `${pageUrl}#webpage`, url: pageUrl, name: pageTitle, description: pageDescription, inLanguage: "en-IN",
+        datePublished: "2024-01-15",
+        dateModified: PONDY_DATE_MODIFIED,
+        isPartOf: { "@id": "https://cabschennai.in/#website" },
         breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
         speakable: { "@type": "SpeakableSpecification", cssSelector: [".speakable-answer"] } },
       { "@type": "BreadcrumbList", "@id": `${pageUrl}#breadcrumb`, itemListElement: [
@@ -114,6 +121,10 @@ const ChennaiToPondicherryTourPackage = () => {
           itemListElement: it.plan.map((step, i) => ({ "@type": "ListItem", position: i + 1, name: step })),
         })),
       },
+      buildGbpLocalBusiness({
+        id: "https://cabschennai.in/#localbusiness",
+        areaServed: [{ "@type": "City", name: "Pondicherry" }],
+      }),
       { "@type": "FAQPage", "@id": `${pageUrl}#faq`,
         mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
     ],
@@ -210,6 +221,10 @@ const ChennaiToPondicherryTourPackage = () => {
               </div>
             </div>
           </section>
+
+          <AICitationStack pathId={`/${slug}`} {...PONDY_AI_STACKS[slug]} />
+
+          <PondyAirportConnectivity />
 
           <PondyHubNav />
 

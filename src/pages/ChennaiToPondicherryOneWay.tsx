@@ -5,6 +5,9 @@ import Header from "@/components/Header";
 import SEOHead from "@/components/SEOHead";
 import PageStickyNav from "@/components/PageStickyNav";
 import PondyHubNav from "@/components/routes/PondyHubNav";
+import PondyAirportConnectivity from "@/components/routes/PondyAirportConnectivity";
+import AICitationStack from "@/components/seo/AICitationStack";
+import { PONDY_AI_STACKS, PONDY_DATE_MODIFIED } from "@/data/pondyAiStacks";
 import TrustStrip from "@/components/routes/TrustStrip";
 import MobileStickyCTA from "@/components/routes/MobileStickyCTA";
 import { Button } from "@/components/ui/button";
@@ -14,6 +17,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Car, Phone, MessageCircle, MapPin, Clock, IndianRupee, CheckCircle, Route, Navigation } from "lucide-react";
 import { buildBrand, buildTripSchema, SITE_IMAGE } from "@/data/pondySchemaHelpers";
+import { buildGbpLocalBusiness } from "@/lib/gbpLocalBusiness";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -46,6 +50,9 @@ const ChennaiToPondicherryOneWay = () => {
         name: pageTitle,
         description: pageDescription,
         inLanguage: "en-IN",
+        datePublished: "2024-01-15",
+        dateModified: PONDY_DATE_MODIFIED,
+        isPartOf: { "@id": "https://cabschennai.in/#website" },
         breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
         speakable: { "@type": "SpeakableSpecification", cssSelector: [".speakable-answer"] },
       },
@@ -236,6 +243,10 @@ const ChennaiToPondicherryOneWay = () => {
               </div>
             </div>
           </section>
+
+          <AICitationStack pathId={`/${slug}`} {...PONDY_AI_STACKS[slug]} />
+
+          <PondyAirportConnectivity />
 
           <PondyHubNav />
 
