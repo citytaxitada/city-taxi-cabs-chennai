@@ -44,6 +44,8 @@ const ChennaiAirportToPondicherryTaxi = () => {
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "WebPage", "@id": `${pageUrl}#webpage`, url: pageUrl, name: pageTitle, description: pageDescription, inLanguage: "en-IN",
+        isPartOf: { "@id": "https://cabschennai.in/#website" },
+        datePublished: "2024-01-15", dateModified: PONDY_DATE_MODIFIED,
         breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
         speakable: { "@type": "SpeakableSpecification", cssSelector: [".speakable-answer"] } },
       { "@type": "BreadcrumbList", "@id": `${pageUrl}#breadcrumb`, itemListElement: [
@@ -63,7 +65,13 @@ const ChennaiAirportToPondicherryTaxi = () => {
           { "@type": "Offer", name: "Sedan MAA→Pondicherry", price: "3200", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "SUV MAA→Pondicherry", price: "4500", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
         ],
+        potentialAction: {
+          "@type": "ReserveAction",
+          target: { "@type": "EntryPoint", urlTemplate: pageUrl, actionPlatform: ["https://schema.org/DesktopWebPlatform", "https://schema.org/MobileWebPlatform"] },
+          result: { "@type": "TaxiReservation", name: "Chennai Airport to Pondicherry taxi booking" },
+        },
       },
+
       buildGbpLocalBusiness({
         id: "https://cabschennai.in/#localbusiness",
         areaServed: [{ "@type": "City", name: "Pondicherry" }],
