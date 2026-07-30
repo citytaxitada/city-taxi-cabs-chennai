@@ -15,6 +15,9 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Plane, Phone, MessageCircle, Clock, IndianRupee, CheckCircle, Globe } from "lucide-react";
 import { buildBrand, SITE_IMAGE } from "@/data/pondySchemaHelpers";
 import { buildGbpLocalBusiness } from "@/lib/gbpLocalBusiness";
+import AICitationStack from "@/components/seo/AICitationStack";
+import PondyAirportConnectivity from "@/components/routes/PondyAirportConnectivity";
+import { PONDY_AI_STACKS, PONDY_DATE_MODIFIED } from "@/data/pondyAiStacks";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -41,6 +44,8 @@ const ChennaiAirportToPondicherryTaxi = () => {
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "WebPage", "@id": `${pageUrl}#webpage`, url: pageUrl, name: pageTitle, description: pageDescription, inLanguage: "en-IN",
+        isPartOf: { "@id": "https://cabschennai.in/#website" },
+        datePublished: "2024-01-15", dateModified: PONDY_DATE_MODIFIED,
         breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
         speakable: { "@type": "SpeakableSpecification", cssSelector: [".speakable-answer"] } },
       { "@type": "BreadcrumbList", "@id": `${pageUrl}#breadcrumb`, itemListElement: [
@@ -60,7 +65,13 @@ const ChennaiAirportToPondicherryTaxi = () => {
           { "@type": "Offer", name: "Sedan MAA→Pondicherry", price: "3200", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "SUV MAA→Pondicherry", price: "4500", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
         ],
+        potentialAction: {
+          "@type": "ReserveAction",
+          target: { "@type": "EntryPoint", urlTemplate: pageUrl, actionPlatform: ["https://schema.org/DesktopWebPlatform", "https://schema.org/MobileWebPlatform"] },
+          result: { "@type": "TaxiReservation", name: "Chennai Airport to Pondicherry taxi booking" },
+        },
       },
+
       buildGbpLocalBusiness({
         id: "https://cabschennai.in/#localbusiness",
         areaServed: [{ "@type": "City", name: "Pondicherry" }],
@@ -194,6 +205,10 @@ const ChennaiAirportToPondicherryTaxi = () => {
               </div>
             </div>
           </section>
+
+          <AICitationStack pathId={`/${slug}`} {...PONDY_AI_STACKS[slug]} />
+
+          <PondyAirportConnectivity hideSelfLink />
 
           <PondyHubNav title="Other Pondicherry Services" />
 
