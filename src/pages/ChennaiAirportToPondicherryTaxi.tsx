@@ -15,6 +15,9 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Plane, Phone, MessageCircle, Clock, IndianRupee, CheckCircle, Globe } from "lucide-react";
 import { buildBrand, SITE_IMAGE } from "@/data/pondySchemaHelpers";
 import { buildGbpLocalBusiness } from "@/lib/gbpLocalBusiness";
+import AICitationStack from "@/components/seo/AICitationStack";
+import PondyAirportConnectivity from "@/components/routes/PondyAirportConnectivity";
+import { PONDY_AI_STACKS, PONDY_DATE_MODIFIED } from "@/data/pondyAiStacks";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
