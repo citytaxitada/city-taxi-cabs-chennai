@@ -75,17 +75,27 @@ const ServicePromiseBlock = () => (
         {/* Entity card — semantic dl for AI extraction */}
         <div className="rounded-xl border bg-card p-6 shadow-sm">
           <h3 className="text-lg font-bold mb-4">City Cabs Chennai at a glance</h3>
+          {/*
+            a11y (PSI "definition-list"): <dl> may only directly contain
+            <dt>/<dd> pairs or a SINGLE <div> wrapper per group. Nesting a
+            second <div> between the wrapper and <dt>/<dd> failed the audit,
+            so the icon + text now live in one grid wrapper.
+          */}
           <dl className="space-y-3">
             {entityRows.map(({ icon: Icon, term, value }) => (
-              <div key={term} className="flex items-start gap-3 pb-3 border-b border-border/50 last:border-0 last:pb-0">
-                <Icon className="h-4 w-4 text-primary mt-1 flex-shrink-0" aria-hidden="true" />
-                <div className="flex-1">
-                  <dt className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{term}</dt>
-                  <dd className="text-sm text-foreground">{value}</dd>
-                </div>
+              <div
+                key={term}
+                className="grid grid-cols-[1rem_1fr] items-start gap-x-3 pb-3 border-b border-border/50 last:border-0 last:pb-0"
+              >
+                <dt className="col-start-2 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                  <Icon className="h-4 w-4 text-primary float-left -ml-7 mt-0.5" aria-hidden="true" />
+                  {term}
+                </dt>
+                <dd className="col-start-2 text-sm text-foreground">{value}</dd>
               </div>
             ))}
           </dl>
+
           <p className="mt-4 text-xs text-muted-foreground">
             Full policies: <Link to="/cancellation-policy" className="text-primary hover:underline">Cancellation</Link>
             {" · "}
