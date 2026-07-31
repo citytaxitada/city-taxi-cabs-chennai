@@ -4,7 +4,7 @@ import { Resend } from "https://esm.sh/resend@4.0.0";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-webhook-signature",
 };
 
 const ALERT_TO = "booking@cabschennai.in";
@@ -22,6 +22,42 @@ const escape = (t: any) => String(t ?? "").replace(/[&<>"']/g, (m) => (
 
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+
+  // Auth gate: this endpoint reads live bookings with the service role and
+  // sends admin alert emails, so it must never be publicly invocable.
+  // Accept EITHER the cron webhook secret OR an admin/manager JWT — the same
+  // pattern used by send-scheduled-report and seo-health-check.
+  const webhookSecret = Deno.env.get("WEBHOOK_SECRET");
+  const signature = req.headers.get("x-webhook-signature");
+  const isCronCall = !!webhookSecret && signature === webhookSecret;
+
+  if (!isCronCall) {
+    const authHeader = req.headers.get("Authorization");
+    if (!authHeader?.startsWith("Bearer ")) {
+      return new Response(JSON.stringify({ error: "Unauthorized" }), {
+        status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    const jwt = authHeader.replace("Bearer ", "");
+    const SB_URL = Deno.env.get("SUPABASE_URL")!;
+    const authClient = createClient(SB_URL, Deno.env.get("SUPABASE_ANON_KEY") ?? "");
+    const { data: { user } } = await authClient.auth.getUser(jwt);
+    if (!user) {
+      return new Response(JSON.stringify({ error: "Unauthorized" }), {
+        status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    const roleClient = createClient(SB_URL, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "");
+    const { data: roleRow } = await roleClient
+      .from("user_roles").select("role").eq("user_id", user.id).maybeSingle();
+    if (!roleRow || !["admin", "manager"].includes(roleRow.role)) {
+      return new Response(JSON.stringify({ error: "Forbidden" }), {
+        status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+  }
+
+
 
   try {
     const supabase = createClient(
