@@ -96,15 +96,19 @@ const Hero = () => {
         </nav>
       </div>
 
-      <Suspense fallback={null}>
-        <HomepageQuickCallback />
-      </Suspense>
+      {showQuickCallback && (
+        <Suspense fallback={null}>
+          <HomepageQuickCallback />
+        </Suspense>
+      )}
 
       <Suspense fallback={<BookingPanelSkeleton />}>
         <HeroBookingPanel />
       </Suspense>
     </div>
   </section>
-);
+  );
+};
+
 
 export default Hero;
