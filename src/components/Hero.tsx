@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Plane, ArrowRight, MapPin, Crown, IndianRupee } from "lucide-react";
 import HeroValueStrip from "@/components/home/HeroValueStrip";
@@ -9,6 +9,32 @@ import HeroValueStrip from "@/components/home/HeroValueStrip";
 // only contains the H1, paragraph and quick-link nav.
 const HeroBookingPanel = lazy(() => import("@/components/HeroBookingPanel"));
 const HomepageQuickCallback = lazy(() => import("@/components/HomepageQuickCallback"));
+
+// PSI (31 Jul 2026) flagged `supabase-*.js` (53 KiB, 43.6 KiB unused) on the
+// homepage critical path. Only the quick-callback widget needs it, so we
+// mount it after the browser is idle instead of during hydration.
+const useIdleMount = (timeout = 3000) => {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    let cancelled = false;
+    const run = () => !cancelled && setReady(true);
+    if ("requestIdleCallback" in window) {
+      const id = (window as any).requestIdleCallback(run, { timeout });
+      return () => {
+        cancelled = true;
+        (window as any).cancelIdleCallback?.(id);
+      };
+    }
+    const t = setTimeout(run, timeout);
+    return () => {
+      cancelled = true;
+      clearTimeout(t);
+    };
+  }, [timeout]);
+  return ready;
+};
+
 
 // Skeleton matches the booking-card box dimensions exactly so CLS stays 0
 // while the panel hydrates. Mobile height tightened so the booking card is
