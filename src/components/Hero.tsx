@@ -54,8 +54,12 @@ const QUICK_LINKS = [
   { to: "/tariff", label: "View Tariff", icon: IndianRupee },
 ];
 
-const Hero = () => (
+const Hero = () => {
+  const showQuickCallback = useIdleMount();
+
+  return (
   <section
+
     id="home"
     className="relative bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-6 md:py-12 lg:py-20"
   >
