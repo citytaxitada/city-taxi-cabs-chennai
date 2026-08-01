@@ -45,6 +45,8 @@ Answer-first `knowledgeSections` (each opens with a 25–60 word self-contained,
 
 **v3.1 — proprietary knowledge:** only things City Cabs actually knows — most common pickup requests, most common airport requests, the corporate booking workflow, rain detours drivers actually take, driver recommendations, and the pickup mistakes customers repeatedly make. Nothing fabricated; anything uncertain is omitted.
 
+**v3.1 — AI Citation Evidence Register:** every grounding fact becomes a registered row rather than loose prose. Columns: `fact` · `source` (NHAI, AAI, ISRO, IRCTC, APSRTC, Wikipedia/Wikidata, or `first-party`) · `verified` · `reviewDate` · `usedIn` (section count) · `inSchema` · `inFAQ` · `inQuickAnswer`. Stored in a shared `src/data/knowledgeEvidence.ts` register keyed by fact ID and referenced by slug, so the same verified fact is reused across routes instead of restated. Exported to `12-evidence-register.csv`; any fact without a source or with a stale review date fails the audit. This register is the long-term knowledge database — it grows past 500 facts as routes are added.
+
 ## Module C — Knowledge Graph Engineering
 
 Extend the existing `@graph` in `ReverseRoutePage.tsx` — no second FAQPage, no second LocalBusiness, no on-page AggregateRating.
