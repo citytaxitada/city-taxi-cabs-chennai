@@ -139,8 +139,59 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
       });
     }
 
+    // Knowledge Asset Engineering v3.0 — entity graph + quotable Q&A nodes
+    if (data.entityChain) {
+      const p = data.entityChain.place;
+      graph.push({
+        "@type": "Place",
+        "@id": `${pageUrl}#place`,
+        name: p.name,
+        ...(p.wikipedia || p.wikidata
+          ? { sameAs: [p.wikipedia, p.wikidata].filter(Boolean) }
+          : {}),
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: p.name,
+          addressRegion: p.state,
+          addressCountry: "IN",
+        },
+        geo: { "@type": "GeoCoordinates", latitude: p.latitude, longitude: p.longitude },
+        containedInPlace: {
+          "@type": "AdministrativeArea",
+          name: p.district,
+          containedInPlace: { "@type": "AdministrativeArea", name: p.state },
+        },
+      });
+      graph.push({
+        "@type": "Service",
+        "@id": `${pageUrl}#knowledge`,
+        name: `${data.from} to Chennai transport knowledge base`,
+        provider: { "@id": "https://cabschennai.in/#localbusiness" },
+        areaServed: { "@id": `${pageUrl}#place` },
+        knowsAbout: data.entityChain.knowsAbout.map((k) =>
+          k.sameAs ? { "@type": "Thing", name: k.name, sameAs: k.sameAs } : { "@type": "Thing", name: k.name },
+        ),
+      });
+    }
+
+    if (data.knowledgeSections?.length) {
+      graph.push({
+        "@type": "ItemList",
+        "@id": `${pageUrl}#knowledge-sections`,
+        name: `${data.from} to Chennai travel knowledge`,
+        itemListElement: data.knowledgeSections.map((s, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: s.heading,
+          description: s.answer,
+          url: `${pageUrl}#${s.id}`,
+        })),
+      });
+    }
+
     return { "@context": "https://schema.org", "@graph": graph };
   }, [data, pageUrl, pageTitle, pageDescription, dateModified]);
+
 
   const scrollToBooking = () =>
     navigate(`/?pickup=${encodeURIComponent(data.from)}&drop=Chennai#booking`);
