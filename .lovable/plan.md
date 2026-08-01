@@ -88,21 +88,40 @@ The completion test is not "can we write more" but "what remains unanswered". Af
 
 Seed questions include: can I reach Chennai Airport before 6 AM, can tourists visit Sriharikota, is a taxi available after a launch, can foreign nationals enter SHAR, how much waiting time to expect, what is the nearest hotel.
 
+## Reusable knowledge module framework
+
+Every knowledge module is built once as a generic, data-driven component and reused across every route without rewriting anything: Airport, Industrial, Pilgrim/Temple, Port, Railway, Metro, Corporate, Tourism. A route composes the packs it needs — Ponneri 7, Sri City 8, Nellore 9, Chennai Airport 5 — purely by supplying data. Modules live under `src/components/knowledge/`; routes never carry module-specific JSX.
+
+Sullurpeta is the second consumer of this framework, not a bespoke page: any Gummidipoondi block that is still route-shaped gets generalised while implementing Sullurpeta, and every subsequent destination costs less than the one before.
+
+## Engineering contract
+
+- Build reusable modules, not route-specific implementations; promote every reusable pattern into the shared framework.
+- Prefer first-party operational knowledge over generic travel content.
+- Every new section must improve at least one of: Information Gain, Retrieval Probability, Citation Probability, Decision Support, Knowledge Graph Completeness.
+- Never introduce speculative, unverifiable or AI-generated facts. Every factual statement is attributable to first-party operational knowledge, a publicly verifiable source, or clearly marked observational guidance — and is registered in the Evidence Register.
+- Preserve performance, indexability, schema integrity, URL structure and existing rankings.
+- If a reusable framework enhancement is discovered during implementation, document it in the audit rather than silently introducing route-specific logic.
+
 ## Technical approach
 
-- `src/data/reverseRouteContent.ts` — populate the existing optional v3.0 fields (`knowledgeSections`, `comparisons`, `industrialEcosystem`, `landmarkIntel`, `operationalEvidence`, `operationalMetrics`, `communityTips`, `entityChain`, `advisories`) for Sullurpeta only, plus new optional v3.1 fields: `entityDefinitions`, `decisionTrees`, `misconceptions`, `travelTimeline`, `travelPurposes`, `intentMatrix`, `travellerChain`. Pilgrimage, airport, corporate, route and trust intelligence ride on `knowledgeSections` — the shape Gummidipoondi already uses — so no template redesign.
-- `src/pages/routes/ReverseRoutePage.tsx` — new blocks render conditionally with existing Cards, Tables and Accordions; sticky-nav anchors extended. Gummidipoondi and the other three routes are unaffected because every field is optional.
-- `scripts/audit-knowledge-asset.mjs` — extended with the v3.1 gates (citation-quality checklist, heading-stability snapshot, retrieval test set, gap report, Human vs AI Trust) while staying slug-parameterised, so the same command can later score Sri City, Tada, Nellore, Ponneri, Chennai Airport and Pondicherry.
+- `src/data/reverseRouteContent.ts` — populate the existing optional v3.0 fields (`knowledgeSections`, `comparisons`, `industrialEcosystem`, `landmarkIntel`, `operationalEvidence`, `operationalMetrics`, `communityTips`, `entityChain`, `advisories`) for Sullurpeta only, plus new optional v3.1 fields: `entityDefinitions`, `decisionTrees`, `misconceptions`, `travelTimeline`, `travelPurposes`, `intentMatrix`, `travellerChain`, `knowledgePacks`, `evidenceRefs`.
+- `src/data/knowledgeEvidence.ts` — new shared Evidence Register: fact ID → fact, source, verified flag, review date. Routes reference fact IDs; the register is the single source of truth.
+- `src/components/knowledge/` — generic module components (Airport, Industrial, Pilgrim, Port, Railway, Metro, Corporate, Tourism, DecisionTree, Misconceptions, Timeline, EvidenceTable), each rendering only from data and each usable by any route.
+- `src/pages/routes/ReverseRoutePage.tsx` — composes the modules conditionally with existing Cards, Tables and Accordions; sticky-nav anchors extended. Gummidipoondi and the other three routes are unaffected because every field is optional.
+- `scripts/audit-knowledge-asset.mjs` — extended with the v3.1 gates (citation-quality checklist, heading-stability snapshot, retrieval test set, gap report, Human vs AI Trust, evidence-register completeness, pack-version lag) while staying slug-parameterised, so the same command can later score Sri City, Tada, Nellore, Ponneri, Chennai Airport and Pondicherry.
 - No new packages, no images, no client fetches — text-only data additions below the hero, so LCP and bundle size are untouched.
 
 ## Deliverables — `audits/sullurupeta-knowledge-asset-v3.1/`
 
-`01-executive-report.md`, `02-gap-analysis.md`, `03-before-after.md`, `04-impact-risk.md`, `05-scores.csv`, `06-competitor-gap.csv`, `07-retrieval-citation.csv`, `08-ai-grounding-validation.md`, `09-knowledge-gap-report.csv`, `10-intent-matrix.csv`, `11-citation-quality-checklist.csv`, plus the shared `nobody-covers-library.csv`.
+`01-executive-report.md`, `02-gap-analysis.md`, `03-before-after.md`, `04-impact-risk.md`, `05-scores.csv`, `06-competitor-gap.csv`, `07-retrieval-citation.csv`, `08-ai-grounding-validation.md`, `09-knowledge-gap-report.csv`, `10-intent-matrix.csv`, `11-citation-quality-checklist.csv`, `12-evidence-register.csv`, `13-reusable-module-registry.md` (which modules exist, which routes consume them, what was promoted this pass), plus the shared `nobody-covers-library.csv`.
 
 ## Validation gates
 
 - `scripts/audit-reverse-routes.mjs` before/after — Sullurpeta must rise from 69/100, no other route may regress
 - `scripts/audit-pricing-consistency.mjs` stays clean (fares unchanged)
 - Knowledge-asset score ≥ 85/100; every section passes the six-point citation-quality checklist
+- Every grounding fact resolves to a registered, sourced, verified evidence row
 - Search intent matrix fully covered; every retrieval-test NO logged in the gap report
+- No route-specific JSX added for anything a generic module could render
 - TypeScript passes; in-browser render check; no duplicate schema nodes
