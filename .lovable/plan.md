@@ -67,24 +67,38 @@ Deterministic gap comparison against HJ Cabs, Gozo, Savaari, Goibibo, MakeMyTrip
 
 Stable section IDs and headings, one canonical name per entity, strict H2/H3 hierarchy, Wikipedia-style organisation. `advisories` slots (Airport, Weather, Festival, Road Closure, Traffic, ISRO, Corporate) render only when populated, so nothing shows empty today.
 
+**v3.1 — heading stability contract:** section IDs and H2 text are frozen once shipped ("Airport Transfer Guide" stays "Airport Transfer Guide" forever — never "Airport Guide", "Airport Pickup" or "Airport Intelligence"). The audit script snapshots headings per slug and fails on any rename, so AI memory of the page stays stable.
+
 ## Module F — AI Retrieval Validation
 
-Per-section Retrieval Probability and Citation Probability, plus separate depth scores for Knowledge Completeness, Decision Support, Operational, Airport, Industrial, Pilgrimage, Family-traveller, Corporate, Human Trust and AI Trust.
+Per-section Retrieval Probability and Citation Probability, plus separate depth scores for Knowledge Completeness, Decision Support, Operational, Airport, Industrial, Pilgrimage, Family-traveller and Corporate.
+
+**v3.1 additions:**
+- **Human Trust layer scored separately from AI Trust** — transparency, pricing clarity, safety, policies, driver verification, GST, corporate billing, waiting and cancellation each scored on their own.
+- **AI citation quality checklist** — every section must satisfy all six: answers exactly one question, contains one verifiable fact, names one canonical entity, carries one standalone answer, states one internal relationship, contains no marketing language. Enforced by the audit script, not by eye.
+- **AI retrieval test set** — 100+ real questions (SHAR access, airport before 6 AM, post-midnight taxi, best family vehicle, railway station pickup, temple trip, corporate billing, GST, night surcharge, airport waiting, Pulicat visit…) run against the page content. Every NO is logged as a defect with the exact missing fact.
+
+## Module G — Knowledge Gap Discovery Engine (new in v3.1)
+
+The completion test is not "can we write more" but "what remains unanswered". After the page is built, every question in the test set is scored on four columns — Answered? · Citation ready? · Needs more data? · Owner — and written to `09-knowledge-gap-report.csv`. Open rows are tracked defects, not backlog ideas, and they carry forward to the next iteration of this page and to the sibling routes.
+
+Seed questions include: can I reach Chennai Airport before 6 AM, can tourists visit Sriharikota, is a taxi available after a launch, can foreign nationals enter SHAR, how much waiting time to expect, what is the nearest hotel.
 
 ## Technical approach
 
-- `src/data/reverseRouteContent.ts` — populate the existing optional v3.0 fields (`knowledgeSections`, `comparisons`, `industrialEcosystem`, `landmarkIntel`, `operationalEvidence`, `operationalMetrics`, `communityTips`, `entityChain`, `advisories`) for Sullurpeta only. Pilgrimage, airport, corporate, route and trust intelligence ride on `knowledgeSections` — the same shape Gummidipoondi uses — so no new interface variants and no template redesign.
-- `src/pages/routes/ReverseRoutePage.tsx` — already renders every module conditionally; only the `Place`/`knowsAbout` schema values are parameterised per route if not already generic. Existing Cards, Tables, Accordions and sticky nav reused.
-- `scripts/audit-knowledge-asset.mjs` — already slug-parameterised; run it for `sullurupeta-to-chennai-taxi` and emit deliverables into `audits/sullurupeta-knowledge-asset-v3.0/`.
+- `src/data/reverseRouteContent.ts` — populate the existing optional v3.0 fields (`knowledgeSections`, `comparisons`, `industrialEcosystem`, `landmarkIntel`, `operationalEvidence`, `operationalMetrics`, `communityTips`, `entityChain`, `advisories`) for Sullurpeta only, plus new optional v3.1 fields: `entityDefinitions`, `decisionTrees`, `misconceptions`, `travelTimeline`, `travelPurposes`, `intentMatrix`, `travellerChain`. Pilgrimage, airport, corporate, route and trust intelligence ride on `knowledgeSections` — the shape Gummidipoondi already uses — so no template redesign.
+- `src/pages/routes/ReverseRoutePage.tsx` — new blocks render conditionally with existing Cards, Tables and Accordions; sticky-nav anchors extended. Gummidipoondi and the other three routes are unaffected because every field is optional.
+- `scripts/audit-knowledge-asset.mjs` — extended with the v3.1 gates (citation-quality checklist, heading-stability snapshot, retrieval test set, gap report, Human vs AI Trust) while staying slug-parameterised, so the same command can later score Sri City, Tada, Nellore, Ponneri, Chennai Airport and Pondicherry.
 - No new packages, no images, no client fetches — text-only data additions below the hero, so LCP and bundle size are untouched.
 
-## Deliverables — `audits/sullurupeta-knowledge-asset-v3.0/`
+## Deliverables — `audits/sullurupeta-knowledge-asset-v3.1/`
 
-`01-executive-report.md`, `02-gap-analysis.md`, `03-before-after.md`, `04-impact-risk.md`, `05-scores.csv`, `06-competitor-gap.csv`, `07-retrieval-citation.csv`, `08-ai-grounding-validation.md`.
+`01-executive-report.md`, `02-gap-analysis.md`, `03-before-after.md`, `04-impact-risk.md`, `05-scores.csv`, `06-competitor-gap.csv`, `07-retrieval-citation.csv`, `08-ai-grounding-validation.md`, `09-knowledge-gap-report.csv`, `10-intent-matrix.csv`, `11-citation-quality-checklist.csv`, plus the shared `nobody-covers-library.csv`.
 
 ## Validation gates
 
 - `scripts/audit-reverse-routes.mjs` before/after — Sullurpeta must rise from 69/100, no other route may regress
 - `scripts/audit-pricing-consistency.mjs` stays clean (fares unchanged)
-- Knowledge-asset score ≥ 85/100
+- Knowledge-asset score ≥ 85/100; every section passes the six-point citation-quality checklist
+- Search intent matrix fully covered; every retrieval-test NO logged in the gap report
 - TypeScript passes; in-browser render check; no duplicate schema nodes
