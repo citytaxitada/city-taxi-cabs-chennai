@@ -424,7 +424,257 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
                 </Card>
               ) : null}
 
+              {/* Knowledge Asset v3.0 — Module A: answer-first knowledge sections */}
+              {data.knowledgeSections?.length ? (
+                <Card id="knowledge-base">
+                  <CardContent className="pt-6 space-y-6">
+                    <h2 className="text-2xl font-semibold">{data.from} to Chennai travel knowledge</h2>
+                    {data.knowledgeSections.map((s) => (
+                      <section key={s.id} id={s.id} className="space-y-2">
+                        <h3 className="text-lg font-semibold">{s.heading}</h3>
+                        <p className="speakable-answer text-sm md:text-base leading-relaxed">{s.answer}</p>
+                        {s.facts?.length ? (
+                          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3 text-sm">
+                            {s.facts.map((f) => (
+                              <div key={f.label}>
+                                <span className="text-xs uppercase text-muted-foreground block">{f.label}</span>
+                                <strong>{f.value}</strong>
+                              </div>
+                            ))}
+                          </div>
+                        ) : null}
+                        {s.details?.length ? (
+                          <ul className="space-y-1 text-sm text-muted-foreground">
+                            {s.details.map((d) => (
+                              <li key={d} className="flex items-start gap-2">
+                                <CheckCircle className="w-4 h-4 mt-0.5 text-primary shrink-0" />
+                                <span>{d}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : null}
+                      </section>
+                    ))}
+                  </CardContent>
+                </Card>
+              ) : null}
+
+              {/* Module A — decision-support comparison tables */}
+              {data.comparisons?.length ? (
+                <Card id="decision-support">
+                  <CardContent className="pt-6 space-y-6">
+                    <h2 className="text-2xl font-semibold">Decision support</h2>
+                    {data.comparisons.map((c) => (
+                      <section key={c.id} id={c.id} className="space-y-2">
+                        <h3 className="text-lg font-semibold">{c.heading}</h3>
+                        <div className="overflow-x-auto">
+                          <Table>
+                            <TableHeader>
+                              <TableRow>
+                                {c.columns.map((col) => (
+                                  <TableHead key={col}>{col}</TableHead>
+                                ))}
+                              </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                              {c.rows.map((row, ri) => (
+                                <TableRow key={ri}>
+                                  {row.map((cell, ci) => (
+                                    <TableCell key={ci}>{cell}</TableCell>
+                                  ))}
+                                </TableRow>
+                              ))}
+                            </TableBody>
+                          </Table>
+                        </div>
+                        <p className="speakable-answer text-sm"><strong>Verdict:</strong> {c.verdict}</p>
+                      </section>
+                    ))}
+                  </CardContent>
+                </Card>
+              ) : null}
+
+              {/* Module A — industrial / employment ecosystem */}
+              {data.industrialEcosystem?.length ? (
+                <Card id="industrial-ecosystem">
+                  <CardContent className="pt-6 space-y-4">
+                    <div className="flex items-center gap-2">
+                      <Factory className="w-5 h-5 text-primary" />
+                      <h2 className="text-2xl font-semibold">Industrial &amp; employment ecosystem</h2>
+                    </div>
+                    <div className="grid md:grid-cols-2 gap-4">
+                      {data.industrialEcosystem.map((z) => (
+                        <div key={z.zone} className="rounded-lg border p-4 space-y-1 text-sm">
+                          <h3 className="font-semibold">{z.zone}</h3>
+                          <p><span className="text-muted-foreground">Who is there: </span>{z.occupants}</p>
+                          <p><span className="text-muted-foreground">Why they travel: </span>{z.travelReason}</p>
+                          <p><span className="text-muted-foreground">Best pickup point: </span>{z.bestPickupPoint}</p>
+                          {z.congestion ? (
+                            <p><span className="text-muted-foreground">Congestion note: </span>{z.congestion}</p>
+                          ) : null}
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              ) : null}
+
+              {/* Module A — landmark intelligence */}
+              {data.landmarkIntel?.length ? (
+                <Card id="landmark-intelligence">
+                  <CardContent className="pt-6 space-y-4">
+                    <h2 className="text-2xl font-semibold">Local landmark intelligence</h2>
+                    <div className="space-y-4">
+                      {data.landmarkIntel.map((l) => (
+                        <div key={l.name} className="rounded-lg border p-4 space-y-1 text-sm">
+                          <h3 className="font-semibold">
+                            {l.wikipedia ? (
+                              <a href={l.wikipedia} target="_blank" rel="noopener noreferrer" className="hover:underline">{l.name}</a>
+                            ) : l.name}
+                          </h3>
+                          <p><span className="text-muted-foreground">What it is: </span>{l.whatItIs}</p>
+                          <p><span className="text-muted-foreground">Why people travel here: </span>{l.whyPeopleTravel}</p>
+                          <p><span className="text-muted-foreground">Best pickup point: </span>{l.bestPickupPoint}</p>
+                          {l.nearby ? <p><span className="text-muted-foreground">Nearby: </span>{l.nearby}</p> : null}
+                          {l.facts?.length ? (
+                            <div className="grid sm:grid-cols-2 gap-2 pt-1">
+                              {l.facts.map((f) => (
+                                <div key={f.label} className="text-xs">
+                                  <span className="text-muted-foreground block">{f.label}</span>
+                                  <strong>{f.value}</strong>
+                                </div>
+                              ))}
+                            </div>
+                          ) : null}
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              ) : null}
+
+              {/* Module B — operational evidence & proprietary metrics */}
+              {data.operationalEvidence?.length || data.operationalMetrics?.length ? (
+                <Card id="operational-evidence">
+                  <CardContent className="pt-6 space-y-4">
+                    <h2 className="text-2xl font-semibold">Operational evidence from our own dispatch</h2>
+                    <p className="text-sm text-muted-foreground">
+                      First-party observations from City Cabs Chennai trips on this corridor. Last reviewed {dateModified}.
+                    </p>
+                    {data.operationalEvidence?.length ? (
+                      <ul className="space-y-2 text-sm">
+                        {data.operationalEvidence.map((e) => (
+                          <li key={e.topic} className="flex items-start gap-2">
+                            <CheckCircle className="w-4 h-4 mt-0.5 text-primary shrink-0" />
+                            <span><strong>{e.topic}:</strong> {e.observation}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                    {data.operationalMetrics?.length ? (
+                      <div className="overflow-x-auto">
+                        <Table>
+                          <TableHeader>
+                            <TableRow>
+                              <TableHead>Metric</TableHead>
+                              <TableHead>Value</TableHead>
+                              <TableHead>Basis</TableHead>
+                            </TableRow>
+                          </TableHeader>
+                          <TableBody>
+                            {data.operationalMetrics.map((m) => (
+                              <TableRow key={m.metric}>
+                                <TableCell>{m.metric}</TableCell>
+                                <TableCell><strong>{m.value}</strong></TableCell>
+                                <TableCell className="capitalize">{m.basis}</TableCell>
+                              </TableRow>
+                            ))}
+                          </TableBody>
+                        </Table>
+                      </div>
+                    ) : null}
+                  </CardContent>
+                </Card>
+              ) : null}
+
+              {/* Module C — knowledge graph relationships */}
+              {data.entityChain ? (
+                <Card id="knowledge-graph">
+                  <CardContent className="pt-6 space-y-4">
+                    <div className="flex items-center gap-2">
+                      <Network className="w-5 h-5 text-primary" />
+                      <h2 className="text-2xl font-semibold">How {data.from} connects</h2>
+                    </div>
+                    <ol className="space-y-1 text-sm">
+                      {data.entityChain.chain.map((c) => (
+                        <li key={c.entity}>
+                          <strong>
+                            {c.sameAs ? (
+                              <a href={c.sameAs} target="_blank" rel="noopener noreferrer" className="hover:underline">{c.entity}</a>
+                            ) : c.entity}
+                          </strong>{" "}
+                          <span className="text-muted-foreground">— {c.relation}</span>
+                        </li>
+                      ))}
+                    </ol>
+                    <div>
+                      <h3 className="font-semibold mb-2 text-sm">Topics covered on this corridor</h3>
+                      <div className="flex flex-wrap gap-2">
+                        {data.entityChain.knowsAbout.map((k) => (
+                          <Badge key={k.name} variant="outline">{k.name}</Badge>
+                        ))}
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ) : null}
+
+              {/* Module A — community knowledge layer */}
+              {data.communityTips?.length ? (
+                <Card id="traveller-tips">
+                  <CardContent className="pt-6 space-y-4">
+                    <h2 className="text-2xl font-semibold">Traveller tips by situation</h2>
+                    <div className="grid md:grid-cols-2 gap-4">
+                      {data.communityTips.map((g) => (
+                        <div key={g.audience} className="rounded-lg border p-4 space-y-2">
+                          <h3 className="font-semibold text-sm">{g.audience}</h3>
+                          <ul className="space-y-1 text-sm text-muted-foreground">
+                            {g.tips.map((t) => (
+                              <li key={t} className="flex items-start gap-2">
+                                <CheckCircle className="w-4 h-4 mt-0.5 text-primary shrink-0" />
+                                <span>{t}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              ) : null}
+
+              {/* Module E — advisory slots (future-proofing) */}
+              {data.advisories?.length ? (
+                <Card id="advisories">
+                  <CardContent className="pt-6 space-y-3">
+                    <h2 className="text-2xl font-semibold">Current advisories</h2>
+                    <div className="space-y-2 text-sm">
+                      {data.advisories.map((a) => (
+                        <div key={a.kind} className="rounded-lg border p-3">
+                          <div className="flex items-center gap-2 mb-1">
+                            <Badge variant="outline">{a.kind}</Badge>
+                            <span className="text-xs text-muted-foreground">{a.status}</span>
+                          </div>
+                          <p>{a.note}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              ) : null}
+
               {/* AI Citation Reference Stack — additive, non-LCP */}
+
               {data.aiStack ? (
                 <AICitationStack
                   pathId={`/${data.slug}`}
