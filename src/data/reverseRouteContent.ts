@@ -432,7 +432,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
     ],
     tldr:
       'Gummidipoondi to Chennai taxi is a 60 km, 75–90-minute NH-16 flat-fare drop. Sedan ₹1,800, SUV ₹2,800, Tempo Traveller ₹7,500 — inclusive of toll, GST and driver bata. Door-to-door from every SIPCOT gate (Britannia, Saint-Gobain, Yamaha, Ashok Leyland vendor units, Hyundai supplier feeder), Gummidipoondi railway station, Kavaraipettai and Elavur; MAA airport terminal drop (T1 / T2 / T4) included 24×7 via NH-16 and the Chennai Outer Ring Road (ORR).',
-    dateModified: '2026-07-25',
+    dateModified: '2026-08-01',
     aiStack: {
       quickFacts: [
         { label: 'Distance', value: '60 km via NH-16' },
