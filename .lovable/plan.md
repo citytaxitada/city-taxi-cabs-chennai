@@ -37,10 +37,13 @@ Answer-first `knowledgeSections` (each opens with a 25–60 word self-contained,
 - **Why people travel here** — travel purpose as semantic intent: SHAR contractors, Sri City employees, pilgrims, airport passengers, Pulicat tourism, family visits, government inspections.
 - **Search intent matrix** — coverage checklist across Airport, Pilgrim, Tourist, Corporate, Family, Industrial, Railway, Hotel, Night, Monsoon, Weekend and Emergency intents; any uncovered intent is a defect.
 
+## Module B — Evidence & Operational Knowledge
 
 `operationalEvidence` — first-party observations only: common airport pickup windows, frequent Chennai destinations, ISRO/Sri City corporate pickup patterns, monsoon-season observations, weekend demand shape.
 
 `operationalMetrics` — every row carries a `basis` marker (`observed` / `approximate`): most-used MAA terminal, airport-transfer share, corporate vs family split, night-trip share, industrial-travel share. Anything not vouchable is omitted rather than estimated.
+
+**v3.1 — proprietary knowledge:** only things City Cabs actually knows — most common pickup requests, most common airport requests, the corporate booking workflow, rain detours drivers actually take, driver recommendations, and the pickup mistakes customers repeatedly make. Nothing fabricated; anything uncertain is omitted.
 
 ## Module C — Knowledge Graph Engineering
 
