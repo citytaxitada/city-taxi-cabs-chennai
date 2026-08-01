@@ -1,6 +1,8 @@
-# Sullurpeta Knowledge Asset Engineering v3.0
+# Sullurpeta Knowledge Asset Engineering v3.1
 
-Apply the proven Gummidipoondi Modules A–F framework to `/sullurupeta-to-chennai-taxi`, engineered around its own retrieval profile: Sriharikota/ISRO access, Sri City workforce, Pulicat Lake, Chengalamma pilgrimage, Chennai Airport and AP–TN border logistics.
+**Primary objective:** transform this page from a taxi booking landing page into the most comprehensive transportation knowledge asset for this destination. Every addition must increase information gain, retrieval value, decision-support quality and citation potential while preserving performance, URL structure, pricing integrity and existing SEO signals.
+
+Apply the proven Gummidipoondi Modules A–F framework to `/sullurupeta-to-chennai-taxi`, extended with Module G, engineered around its own retrieval profile: Sriharikota/ISRO access, Sri City workforce, Pulicat Lake, Chengalamma pilgrimage, Chennai Airport and AP–TN border logistics.
 
 Additive only. URL, canonical, hero, fares (₹3,200 sedan / ₹5,500 SUV / ₹11,500 tempo, MAA ₹3,400 / ₹5,800), metadata, existing copy and template stay exactly as they are. Every new block is an optional data field, so the other four reverse routes render unchanged.
 
