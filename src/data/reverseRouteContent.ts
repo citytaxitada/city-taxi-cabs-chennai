@@ -63,7 +63,104 @@ export interface ReverseRouteContent {
   airportSection?: ReverseRouteAirportSection;
   /** Optional: nearby town coverage (kept as sections, no new URLs). */
   nearbyCoverage?: ReverseRouteNearbyTown[];
+
+  // ---- Knowledge Asset Engineering v3.0 (all optional, additive) ----
+  /** Answer-first knowledge sections; each `answer` is self-contained and quotable. */
+  knowledgeSections?: KnowledgeSection[];
+  /** Decision-support comparison tables ending in a verdict. */
+  comparisons?: KnowledgeComparison[];
+  /** Industrial ecosystem explanation (who travels and why). */
+  industrialEcosystem?: KnowledgeEcosystemNode[];
+  /** Landmarks explained, not listed. */
+  landmarkIntel?: KnowledgeLandmark[];
+  /** First-party operational observations. */
+  operationalEvidence?: KnowledgeEvidence[];
+  /** Structured operational metrics with an explicit basis marker. */
+  operationalMetrics?: KnowledgeMetric[];
+  /** Community knowledge layer (traveller / corporate / family tips…). */
+  communityTips?: KnowledgeTipGroup[];
+  /** Knowledge-graph relationship chain, rendered and mirrored in JSON-LD. */
+  entityChain?: KnowledgeEntityChain;
+  /** Optional advisory slots — render only when populated. */
+  advisories?: KnowledgeAdvisory[];
 }
+
+export interface KnowledgeSection {
+  id: string;
+  heading: string;
+  /** 25–60 word self-contained answer, safe to quote without surrounding context. */
+  answer: string;
+  /** Verifiable grounding anchors for this section. */
+  facts?: Array<{ label: string; value: string }>;
+  details?: string[];
+}
+
+export interface KnowledgeComparison {
+  id: string;
+  heading: string;
+  columns: string[];
+  rows: string[][];
+  verdict: string;
+}
+
+export interface KnowledgeEcosystemNode {
+  zone: string;
+  occupants: string;
+  travelReason: string;
+  bestPickupPoint: string;
+  congestion?: string;
+}
+
+export interface KnowledgeLandmark {
+  name: string;
+  wikipedia?: string;
+  whatItIs: string;
+  whyPeopleTravel: string;
+  bestPickupPoint: string;
+  nearby?: string;
+  facts?: Array<{ label: string; value: string }>;
+}
+
+export interface KnowledgeEvidence {
+  topic: string;
+  observation: string;
+}
+
+export interface KnowledgeMetric {
+  metric: string;
+  value: string;
+  /** 'observed' = from dispatch records; 'approximate' = operator estimate. */
+  basis: 'observed' | 'approximate';
+}
+
+export interface KnowledgeTipGroup {
+  audience: string;
+  tips: string[];
+}
+
+export interface KnowledgeEntityChain {
+  /** Ordered relationship chain: Place → Taluk → District → State → Highway → City → Airport → … */
+  chain: Array<{ entity: string; relation: string; sameAs?: string }>;
+  /** Topics the service demonstrably knows about (mirrored into schema `knowsAbout`). */
+  knowsAbout: Array<{ name: string; sameAs?: string }>;
+  place: {
+    name: string;
+    latitude: number;
+    longitude: number;
+    taluk: string;
+    district: string;
+    state: string;
+    wikipedia?: string;
+    wikidata?: string;
+  };
+}
+
+export interface KnowledgeAdvisory {
+  kind: string;
+  status: string;
+  note: string;
+}
+
 
 export const reverseRouteMap: Record<string, ReverseRouteContent> = {
   'sricity-to-chennai-taxi': {
