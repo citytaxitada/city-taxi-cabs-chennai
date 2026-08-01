@@ -27,7 +27,16 @@ Answer-first `knowledgeSections` (each opens with a 25–60 word self-contained,
 
 `comparisons` — decision tables, each ending in a "Choose X if…" verdict row: Taxi vs Train, Taxi vs APSRTC, Taxi vs Self-drive, Sedan vs SUV, One-way vs Round-trip, Airport pickup vs Metro, Business vs Family, Senior-citizen travel.
 
-## Module B — Evidence & Operational Knowledge
+### v3.1 additions to Module A
+
+- **Retrieval snippets** — every section closes with a 40–60 word standalone "Quick answer" block, quotable with zero surrounding context.
+- **Canonical entity definitions** — each entity defined once, in one canonical form, and reused verbatim: Sriharikota, SDSC SHAR, Pulicat Lake, APSRTC, NH-16, MAA, Chengalamma Temple, Sri City, SIPCOT, Tirupati District.
+- **Decision trees** — "If… then choose…" flows for Airport, Family, Corporate, Pilgrim, Foreign visitor, Senior citizen and Factory visitor, replacing paragraph advice.
+- **Common misconceptions** — corrected plainly: Sullurpeta is not Sriharikota, app-cabs are not reliably available for this corridor, general visitors cannot enter SHAR, the railway station is not the launch-viewing point.
+- **Transportation timeline** — hour-of-day and season-of-year load: morning airport peak, factory shift movement, school traffic, temple crowds, weekend peak, publicly announced launch-day traffic, festival season, monsoon.
+- **Why people travel here** — travel purpose as semantic intent: SHAR contractors, Sri City employees, pilgrims, airport passengers, Pulicat tourism, family visits, government inspections.
+- **Search intent matrix** — coverage checklist across Airport, Pilgrim, Tourist, Corporate, Family, Industrial, Railway, Hotel, Night, Monsoon, Weekend and Emergency intents; any uncovered intent is a defect.
+
 
 `operationalEvidence` — first-party observations only: common airport pickup windows, frequent Chennai destinations, ISRO/Sri City corporate pickup patterns, monsoon-season observations, weekend demand shape.
 
