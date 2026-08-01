@@ -52,6 +52,7 @@ Extend the existing `@graph` in `ReverseRoutePage.tsx` — no second FAQPage, no
 - `Place` for Sullurpeta with `geo`, `containedInPlace` → Tirupati District → Andhra Pradesh, `sameAs` Wikipedia + Wikidata
 - `knowsAbout` on the existing `TaxiService`: Sullurpeta Railway Station, APSRTC, Satish Dhawan Space Centre SHAR, Pulicat Lake, NH-16, Chennai International Airport (`iataCode` MAA), Sri City, Tada
 - `entityChain` rendered as a readable hierarchy and mirrored in JSON-LD: Sullurpeta → Tirupati District → Andhra Pradesh → NH-16 → Chennai → MAA → City Cabs Chennai
+- **v3.1 — traveller relationship chain** alongside the place chain: Visitor → Purpose → Destination → Vehicle → Travel time → Route → Nearby entities → Related pages, rendered and mirrored in schema
 - New FAQs merged into the existing `FAQPage`; `speakable` extended to the new answer passages
 
 Internal links point only at existing URLs: Sri City, Tada, Nellore, Gummidipoondi reverse routes, Ponneri anchors, airport transfers, corporate cab, tariff, local rental.
@@ -59,6 +60,8 @@ Internal links point only at existing URLs: Sri City, Tada, Nellore, Gummidipoon
 ## Module D — Competitive Intelligence
 
 Deterministic gap comparison against HJ Cabs, Gozo, Savaari, Goibibo, MakeMyTrip, Bharat Taxi, Chiku Cab, Ola Outstation. Output three buckets per topic — They cover / We cover / Nobody covers — and write only from the third bucket where we can be truthful.
+
+**v3.1 — "Nobody covers this" library:** the third bucket is stored as reusable, slug-tagged data (`audits/knowledge-asset-v3.0/nobody-covers-library.csv`) rather than a one-off report, so the moat accumulates across Gummidipoondi, Sullurpeta, Sri City, Tada, Nellore, Ponneri, Chennai Airport and Pondicherry.
 
 ## Module E — AI Memory Architecture
 
