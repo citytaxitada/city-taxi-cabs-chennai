@@ -1,6 +1,8 @@
-# Sullurpeta Knowledge Asset Engineering v3.0
+# Sullurpeta Knowledge Asset Engineering v3.1
 
-Apply the proven Gummidipoondi Modules A–F framework to `/sullurupeta-to-chennai-taxi`, engineered around its own retrieval profile: Sriharikota/ISRO access, Sri City workforce, Pulicat Lake, Chengalamma pilgrimage, Chennai Airport and AP–TN border logistics.
+**Primary objective:** transform this page from a taxi booking landing page into the most comprehensive transportation knowledge asset for this destination. Every addition must increase information gain, retrieval value, decision-support quality and citation potential while preserving performance, URL structure, pricing integrity and existing SEO signals.
+
+Apply the proven Gummidipoondi Modules A–F framework to `/sullurupeta-to-chennai-taxi`, extended with Module G, engineered around its own retrieval profile: Sriharikota/ISRO access, Sri City workforce, Pulicat Lake, Chengalamma pilgrimage, Chennai Airport and AP–TN border logistics.
 
 Additive only. URL, canonical, hero, fares (₹3,200 sedan / ₹5,500 SUV / ₹11,500 tempo, MAA ₹3,400 / ₹5,800), metadata, existing copy and template stay exactly as they are. Every new block is an optional data field, so the other four reverse routes render unchanged.
 
@@ -25,11 +27,23 @@ Answer-first `knowledgeSections` (each opens with a 25–60 word self-contained,
 
 `comparisons` — decision tables, each ending in a "Choose X if…" verdict row: Taxi vs Train, Taxi vs APSRTC, Taxi vs Self-drive, Sedan vs SUV, One-way vs Round-trip, Airport pickup vs Metro, Business vs Family, Senior-citizen travel.
 
+### v3.1 additions to Module A
+
+- **Retrieval snippets** — every section closes with a 40–60 word standalone "Quick answer" block, quotable with zero surrounding context.
+- **Canonical entity definitions** — each entity defined once, in one canonical form, and reused verbatim: Sriharikota, SDSC SHAR, Pulicat Lake, APSRTC, NH-16, MAA, Chengalamma Temple, Sri City, SIPCOT, Tirupati District.
+- **Decision trees** — "If… then choose…" flows for Airport, Family, Corporate, Pilgrim, Foreign visitor, Senior citizen and Factory visitor, replacing paragraph advice.
+- **Common misconceptions** — corrected plainly: Sullurpeta is not Sriharikota, app-cabs are not reliably available for this corridor, general visitors cannot enter SHAR, the railway station is not the launch-viewing point.
+- **Transportation timeline** — hour-of-day and season-of-year load: morning airport peak, factory shift movement, school traffic, temple crowds, weekend peak, publicly announced launch-day traffic, festival season, monsoon.
+- **Why people travel here** — travel purpose as semantic intent: SHAR contractors, Sri City employees, pilgrims, airport passengers, Pulicat tourism, family visits, government inspections.
+- **Search intent matrix** — coverage checklist across Airport, Pilgrim, Tourist, Corporate, Family, Industrial, Railway, Hotel, Night, Monsoon, Weekend and Emergency intents; any uncovered intent is a defect.
+
 ## Module B — Evidence & Operational Knowledge
 
 `operationalEvidence` — first-party observations only: common airport pickup windows, frequent Chennai destinations, ISRO/Sri City corporate pickup patterns, monsoon-season observations, weekend demand shape.
 
 `operationalMetrics` — every row carries a `basis` marker (`observed` / `approximate`): most-used MAA terminal, airport-transfer share, corporate vs family split, night-trip share, industrial-travel share. Anything not vouchable is omitted rather than estimated.
+
+**v3.1 — proprietary knowledge:** only things City Cabs actually knows — most common pickup requests, most common airport requests, the corporate booking workflow, rain detours drivers actually take, driver recommendations, and the pickup mistakes customers repeatedly make. Nothing fabricated; anything uncertain is omitted.
 
 ## Module C — Knowledge Graph Engineering
 
@@ -38,6 +52,7 @@ Extend the existing `@graph` in `ReverseRoutePage.tsx` — no second FAQPage, no
 - `Place` for Sullurpeta with `geo`, `containedInPlace` → Tirupati District → Andhra Pradesh, `sameAs` Wikipedia + Wikidata
 - `knowsAbout` on the existing `TaxiService`: Sullurpeta Railway Station, APSRTC, Satish Dhawan Space Centre SHAR, Pulicat Lake, NH-16, Chennai International Airport (`iataCode` MAA), Sri City, Tada
 - `entityChain` rendered as a readable hierarchy and mirrored in JSON-LD: Sullurpeta → Tirupati District → Andhra Pradesh → NH-16 → Chennai → MAA → City Cabs Chennai
+- **v3.1 — traveller relationship chain** alongside the place chain: Visitor → Purpose → Destination → Vehicle → Travel time → Route → Nearby entities → Related pages, rendered and mirrored in schema
 - New FAQs merged into the existing `FAQPage`; `speakable` extended to the new answer passages
 
 Internal links point only at existing URLs: Sri City, Tada, Nellore, Gummidipoondi reverse routes, Ponneri anchors, airport transfers, corporate cab, tariff, local rental.
@@ -46,28 +61,44 @@ Internal links point only at existing URLs: Sri City, Tada, Nellore, Gummidipoon
 
 Deterministic gap comparison against HJ Cabs, Gozo, Savaari, Goibibo, MakeMyTrip, Bharat Taxi, Chiku Cab, Ola Outstation. Output three buckets per topic — They cover / We cover / Nobody covers — and write only from the third bucket where we can be truthful.
 
+**v3.1 — "Nobody covers this" library:** the third bucket is stored as reusable, slug-tagged data (`audits/knowledge-asset-v3.0/nobody-covers-library.csv`) rather than a one-off report, so the moat accumulates across Gummidipoondi, Sullurpeta, Sri City, Tada, Nellore, Ponneri, Chennai Airport and Pondicherry.
+
 ## Module E — AI Memory Architecture
 
 Stable section IDs and headings, one canonical name per entity, strict H2/H3 hierarchy, Wikipedia-style organisation. `advisories` slots (Airport, Weather, Festival, Road Closure, Traffic, ISRO, Corporate) render only when populated, so nothing shows empty today.
 
+**v3.1 — heading stability contract:** section IDs and H2 text are frozen once shipped ("Airport Transfer Guide" stays "Airport Transfer Guide" forever — never "Airport Guide", "Airport Pickup" or "Airport Intelligence"). The audit script snapshots headings per slug and fails on any rename, so AI memory of the page stays stable.
+
 ## Module F — AI Retrieval Validation
 
-Per-section Retrieval Probability and Citation Probability, plus separate depth scores for Knowledge Completeness, Decision Support, Operational, Airport, Industrial, Pilgrimage, Family-traveller, Corporate, Human Trust and AI Trust.
+Per-section Retrieval Probability and Citation Probability, plus separate depth scores for Knowledge Completeness, Decision Support, Operational, Airport, Industrial, Pilgrimage, Family-traveller and Corporate.
+
+**v3.1 additions:**
+- **Human Trust layer scored separately from AI Trust** — transparency, pricing clarity, safety, policies, driver verification, GST, corporate billing, waiting and cancellation each scored on their own.
+- **AI citation quality checklist** — every section must satisfy all six: answers exactly one question, contains one verifiable fact, names one canonical entity, carries one standalone answer, states one internal relationship, contains no marketing language. Enforced by the audit script, not by eye.
+- **AI retrieval test set** — 100+ real questions (SHAR access, airport before 6 AM, post-midnight taxi, best family vehicle, railway station pickup, temple trip, corporate billing, GST, night surcharge, airport waiting, Pulicat visit…) run against the page content. Every NO is logged as a defect with the exact missing fact.
+
+## Module G — Knowledge Gap Discovery Engine (new in v3.1)
+
+The completion test is not "can we write more" but "what remains unanswered". After the page is built, every question in the test set is scored on four columns — Answered? · Citation ready? · Needs more data? · Owner — and written to `09-knowledge-gap-report.csv`. Open rows are tracked defects, not backlog ideas, and they carry forward to the next iteration of this page and to the sibling routes.
+
+Seed questions include: can I reach Chennai Airport before 6 AM, can tourists visit Sriharikota, is a taxi available after a launch, can foreign nationals enter SHAR, how much waiting time to expect, what is the nearest hotel.
 
 ## Technical approach
 
-- `src/data/reverseRouteContent.ts` — populate the existing optional v3.0 fields (`knowledgeSections`, `comparisons`, `industrialEcosystem`, `landmarkIntel`, `operationalEvidence`, `operationalMetrics`, `communityTips`, `entityChain`, `advisories`) for Sullurpeta only. Pilgrimage, airport, corporate, route and trust intelligence ride on `knowledgeSections` — the same shape Gummidipoondi uses — so no new interface variants and no template redesign.
-- `src/pages/routes/ReverseRoutePage.tsx` — already renders every module conditionally; only the `Place`/`knowsAbout` schema values are parameterised per route if not already generic. Existing Cards, Tables, Accordions and sticky nav reused.
-- `scripts/audit-knowledge-asset.mjs` — already slug-parameterised; run it for `sullurupeta-to-chennai-taxi` and emit deliverables into `audits/sullurupeta-knowledge-asset-v3.0/`.
+- `src/data/reverseRouteContent.ts` — populate the existing optional v3.0 fields (`knowledgeSections`, `comparisons`, `industrialEcosystem`, `landmarkIntel`, `operationalEvidence`, `operationalMetrics`, `communityTips`, `entityChain`, `advisories`) for Sullurpeta only, plus new optional v3.1 fields: `entityDefinitions`, `decisionTrees`, `misconceptions`, `travelTimeline`, `travelPurposes`, `intentMatrix`, `travellerChain`. Pilgrimage, airport, corporate, route and trust intelligence ride on `knowledgeSections` — the shape Gummidipoondi already uses — so no template redesign.
+- `src/pages/routes/ReverseRoutePage.tsx` — new blocks render conditionally with existing Cards, Tables and Accordions; sticky-nav anchors extended. Gummidipoondi and the other three routes are unaffected because every field is optional.
+- `scripts/audit-knowledge-asset.mjs` — extended with the v3.1 gates (citation-quality checklist, heading-stability snapshot, retrieval test set, gap report, Human vs AI Trust) while staying slug-parameterised, so the same command can later score Sri City, Tada, Nellore, Ponneri, Chennai Airport and Pondicherry.
 - No new packages, no images, no client fetches — text-only data additions below the hero, so LCP and bundle size are untouched.
 
-## Deliverables — `audits/sullurupeta-knowledge-asset-v3.0/`
+## Deliverables — `audits/sullurupeta-knowledge-asset-v3.1/`
 
-`01-executive-report.md`, `02-gap-analysis.md`, `03-before-after.md`, `04-impact-risk.md`, `05-scores.csv`, `06-competitor-gap.csv`, `07-retrieval-citation.csv`, `08-ai-grounding-validation.md`.
+`01-executive-report.md`, `02-gap-analysis.md`, `03-before-after.md`, `04-impact-risk.md`, `05-scores.csv`, `06-competitor-gap.csv`, `07-retrieval-citation.csv`, `08-ai-grounding-validation.md`, `09-knowledge-gap-report.csv`, `10-intent-matrix.csv`, `11-citation-quality-checklist.csv`, plus the shared `nobody-covers-library.csv`.
 
 ## Validation gates
 
 - `scripts/audit-reverse-routes.mjs` before/after — Sullurpeta must rise from 69/100, no other route may regress
 - `scripts/audit-pricing-consistency.mjs` stays clean (fares unchanged)
-- Knowledge-asset score ≥ 85/100
+- Knowledge-asset score ≥ 85/100; every section passes the six-point citation-quality checklist
+- Search intent matrix fully covered; every retrieval-test NO logged in the gap report
 - TypeScript passes; in-browser render check; no duplicate schema nodes
