@@ -71,6 +71,8 @@ Stable section IDs and headings, one canonical name per entity, strict H2/H3 hie
 
 **v3.1 — heading stability contract:** section IDs and H2 text are frozen once shipped ("Airport Transfer Guide" stays "Airport Transfer Guide" forever — never "Airport Guide", "Airport Pickup" or "Airport Intelligence"). The audit script snapshots headings per slug and fails on any rename, so AI memory of the page stays stable.
 
+**v3.1 — knowledge versioning:** the knowledge itself is versioned separately from the framework. Each page records `knowledgeAssetVersion` (3.1), `knowledgePack` (KP-2026-08) and per-domain pack versions — Airport A5, Industrial I2, Pilgrim P3, Port, Railway, Corporate, Temple, Tourism, Metro. Bumping a pack version signals a content refresh without touching the framework version, and the audit reports which pages lag behind the current pack.
+
 ## Module F — AI Retrieval Validation
 
 Per-section Retrieval Probability and Citation Probability, plus separate depth scores for Knowledge Completeness, Decision Support, Operational, Airport, Industrial, Pilgrimage, Family-traveller and Corporate.
