@@ -63,7 +63,104 @@ export interface ReverseRouteContent {
   airportSection?: ReverseRouteAirportSection;
   /** Optional: nearby town coverage (kept as sections, no new URLs). */
   nearbyCoverage?: ReverseRouteNearbyTown[];
+
+  // ---- Knowledge Asset Engineering v3.0 (all optional, additive) ----
+  /** Answer-first knowledge sections; each `answer` is self-contained and quotable. */
+  knowledgeSections?: KnowledgeSection[];
+  /** Decision-support comparison tables ending in a verdict. */
+  comparisons?: KnowledgeComparison[];
+  /** Industrial ecosystem explanation (who travels and why). */
+  industrialEcosystem?: KnowledgeEcosystemNode[];
+  /** Landmarks explained, not listed. */
+  landmarkIntel?: KnowledgeLandmark[];
+  /** First-party operational observations. */
+  operationalEvidence?: KnowledgeEvidence[];
+  /** Structured operational metrics with an explicit basis marker. */
+  operationalMetrics?: KnowledgeMetric[];
+  /** Community knowledge layer (traveller / corporate / family tips…). */
+  communityTips?: KnowledgeTipGroup[];
+  /** Knowledge-graph relationship chain, rendered and mirrored in JSON-LD. */
+  entityChain?: KnowledgeEntityChain;
+  /** Optional advisory slots — render only when populated. */
+  advisories?: KnowledgeAdvisory[];
 }
+
+export interface KnowledgeSection {
+  id: string;
+  heading: string;
+  /** 25–60 word self-contained answer, safe to quote without surrounding context. */
+  answer: string;
+  /** Verifiable grounding anchors for this section. */
+  facts?: Array<{ label: string; value: string }>;
+  details?: string[];
+}
+
+export interface KnowledgeComparison {
+  id: string;
+  heading: string;
+  columns: string[];
+  rows: string[][];
+  verdict: string;
+}
+
+export interface KnowledgeEcosystemNode {
+  zone: string;
+  occupants: string;
+  travelReason: string;
+  bestPickupPoint: string;
+  congestion?: string;
+}
+
+export interface KnowledgeLandmark {
+  name: string;
+  wikipedia?: string;
+  whatItIs: string;
+  whyPeopleTravel: string;
+  bestPickupPoint: string;
+  nearby?: string;
+  facts?: Array<{ label: string; value: string }>;
+}
+
+export interface KnowledgeEvidence {
+  topic: string;
+  observation: string;
+}
+
+export interface KnowledgeMetric {
+  metric: string;
+  value: string;
+  /** 'observed' = from dispatch records; 'approximate' = operator estimate. */
+  basis: 'observed' | 'approximate';
+}
+
+export interface KnowledgeTipGroup {
+  audience: string;
+  tips: string[];
+}
+
+export interface KnowledgeEntityChain {
+  /** Ordered relationship chain: Place → Taluk → District → State → Highway → City → Airport → … */
+  chain: Array<{ entity: string; relation: string; sameAs?: string }>;
+  /** Topics the service demonstrably knows about (mirrored into schema `knowsAbout`). */
+  knowsAbout: Array<{ name: string; sameAs?: string }>;
+  place: {
+    name: string;
+    latitude: number;
+    longitude: number;
+    taluk: string;
+    district: string;
+    state: string;
+    wikipedia?: string;
+    wikidata?: string;
+  };
+}
+
+export interface KnowledgeAdvisory {
+  kind: string;
+  status: string;
+  note: string;
+}
+
 
 export const reverseRouteMap: Record<string, ReverseRouteContent> = {
   'sricity-to-chennai-taxi': {
@@ -335,7 +432,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
     ],
     tldr:
       'Gummidipoondi to Chennai taxi is a 60 km, 75–90-minute NH-16 flat-fare drop. Sedan ₹1,800, SUV ₹2,800, Tempo Traveller ₹7,500 — inclusive of toll, GST and driver bata. Door-to-door from every SIPCOT gate (Britannia, Saint-Gobain, Yamaha, Ashok Leyland vendor units, Hyundai supplier feeder), Gummidipoondi railway station, Kavaraipettai and Elavur; MAA airport terminal drop (T1 / T2 / T4) included 24×7 via NH-16 and the Chennai Outer Ring Road (ORR).',
-    dateModified: '2026-07-25',
+    dateModified: '2026-08-01',
     aiStack: {
       quickFacts: [
         { label: 'Distance', value: '60 km via NH-16' },
@@ -456,7 +553,308 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
           'Ponneri is a Tiruvallur district town and taluk headquarters on GNT Road / NH-16, 45 km north of Chennai and served by the Chennai Suburban railway line. City Cabs Chennai operates a Ponneri branch (near the railway station on GNT Road) offering flat sedan drops at ₹1,500 to any Chennai address and ₹1,800 to Chennai International Airport (MAA) — 52 km / 1 hr 10 min via NH-16 south, Redhills, Madhavaram and the Chennai Outer Ring Road (ORR) west to Nemilichery / GST Road, dropping directly at Terminal 1 (Domestic), Terminal 2 (Arrivals) or Terminal 4 (International Departures). LNG College, Ponneri railway station, Ponneri bus stand, NGO Nagar, Kattupalli Port feeder road and the Ennore Port approach are covered pickup zones. SUV (Innova Crysta, Ertiga) to MAA is ₹2,700, all-inclusive of NH-16 toll, GST, driver bata and terminal parking. A flat ₹250 night surcharge applies for pickups between 22:00 and 06:00.',
       },
     ],
+    knowledgeSections: [
+      {
+        id: 'who-travels',
+        heading: 'Who travels Gummidipoondi to Chennai, and why',
+        answer:
+          'Four groups dominate this corridor: SIPCOT shift staff and plant engineers heading to Chennai city, corporate visitors flying out of MAA, families travelling for hospital appointments in Chennai, and students commuting to colleges along GNT Road and the OMR belt.',
+        facts: [
+          { label: 'Peak booking window', value: '04:00–06:30 (airport) and 17:30–20:00 (shift-end)' },
+          { label: 'Most requested drop', value: 'MAA airport, followed by OMR / Sholinganallur' },
+          { label: 'Typical vehicle', value: 'Sedan for 1–3 pax, SUV for family and luggage runs' },
+        ],
+        details: [
+          'Plant and vendor staff usually book point-to-point from a named SIPCOT gate rather than the town centre.',
+          'Airport bookings skew heavily pre-dawn because international departures from MAA cluster between 01:00 and 05:00.',
+          'Hospital-visit bookings favour SUVs for wheelchair-accessible boot space and a waiting-inclusive return.',
+        ],
+      },
+      {
+        id: 'when-to-leave',
+        heading: 'When should you leave Gummidipoondi for Chennai?',
+        answer:
+          'Leave 3 hours before an international MAA departure and 2 hr 30 min before a domestic one. For a city meeting, depart before 07:00 or after 10:30 — the Madhavaram and Manali approach adds 30–60 minutes during the 08:30–10:30 peak.',
+        facts: [
+          { label: 'Fastest observed window', value: '04:00–06:00 · 75 minutes to MAA' },
+          { label: 'Slowest window', value: '08:30–10:30 · up to 2 hr 15 min to MAA' },
+          { label: 'Night surcharge window', value: '22:00–06:00 · flat ₹250' },
+        ],
+      },
+      {
+        id: 'cost-breakdown',
+        heading: 'What exactly is included in the fare?',
+        answer:
+          'The Gummidipoondi to Chennai fare is flat and all-inclusive: NH-16 toll, GST, driver bata and terminal parking are already inside the quoted ₹1,800 sedan / ₹2,800 SUV / ₹7,500 Tempo Traveller price. Only the 22:00–06:00 night surcharge of ₹250 sits outside it.',
+        facts: [
+          { label: 'Sedan (any Chennai drop)', value: '₹1,800' },
+          { label: 'SUV (any Chennai drop)', value: '₹2,800' },
+          { label: 'Sedan to MAA airport', value: '₹2,100' },
+          { label: 'SUV to MAA airport', value: '₹3,200' },
+          { label: 'Card gateway fee', value: '3.5% (waived on UPI / cash)' },
+        ],
+      },
+      {
+        id: 'luggage-and-groups',
+        heading: 'How much luggage fits, and when do you need an SUV?',
+        answer:
+          'A sedan carries 3 passengers with two medium suitcases and two cabin bags. Choose an SUV above three passengers, above two large suitcases, or for any MAA international departure with checked baggage. Groups above six need the 12-seat Tempo Traveller.',
+        facts: [
+          { label: 'Sedan boot', value: '2 large + 2 cabin bags · 4+1 seats' },
+          { label: 'SUV boot', value: '4 large + 3 cabin bags · 6+1 seats' },
+          { label: 'Tempo Traveller', value: '12+1 seats · shift-batch and delegation transport' },
+        ],
+      },
+      {
+        id: 'corridor-geography',
+        heading: 'What is the actual road route?',
+        answer:
+          'Gummidipoondi sits on NH-16 (Chennai–Kolkata Highway) in Tiruvallur district. The Chennai run goes south through Kavaraipettai, Elavur, the Ponneri bypass, Redhills and Madhavaram; airport trips then join the Chennai Outer Ring Road west to Nemilichery and exit onto GST Road.',
+        facts: [
+          { label: 'Highway', value: 'NH-16 (Chennai–Kolkata Highway)' },
+          { label: 'District / taluk', value: 'Tiruvallur district · Gummidipoondi taluk' },
+          { label: 'Rail link', value: 'Gummidipoondi station, Chennai Suburban (Chennai Beach–Sullurupeta line)' },
+        ],
+      },
+    ],
+    comparisons: [
+      {
+        id: 'compare-modes',
+        heading: 'Taxi vs train vs bus — Gummidipoondi to Chennai',
+        columns: ['Mode', 'Door-to-door time', 'Typical cost', 'Luggage', 'Best for'],
+        rows: [
+          ['Drop taxi (sedan)', '1 hr 15 min – 1 hr 30 min', '₹1,800 flat', 'Two large suitcases', 'Airport runs, families, corporate travel'],
+          ['Suburban train', '1 hr 40 min + last-mile', '₹15–30', 'Hand baggage only', 'Solo commuters near the station'],
+          ['Government / private bus', '2 hr – 2 hr 30 min', '₹60–120', 'Limited', 'Budget travel with no time pressure'],
+          ['Self-drive / own car', '1 hr 15 min + parking', 'Fuel + ₹80–120 toll + MAA parking', 'Full boot', 'Short city trips, not airport departures'],
+        ],
+        verdict:
+          'For an MAA flight or any trip with checked baggage, the drop taxi wins outright — it is the only door-to-door option with a fixed all-inclusive fare. The suburban train is cheaper but only makes sense for solo travellers already close to Gummidipoondi station and with light bags.',
+      },
+      {
+        id: 'compare-vehicle',
+        heading: 'Sedan vs SUV vs Tempo Traveller — which should you book?',
+        columns: ['Vehicle', 'Passengers', 'Luggage', 'To Chennai', 'To MAA airport'],
+        rows: [
+          ['Sedan (Dzire / Etios / Ciaz)', '4 + 1', '2 large + 2 cabin', '₹1,800', '₹2,100'],
+          ['SUV (Innova / Crysta / Ertiga)', '6 + 1', '4 large + 3 cabin', '₹2,800', '₹3,200'],
+          ['Tempo Traveller', '12 + 1', 'Full luggage rack', '₹7,500', 'On request'],
+        ],
+        verdict:
+          'Book a sedan for up to three passengers with normal baggage, an SUV for families or international departures with checked bags, and a Tempo Traveller for factory shift batches and vendor delegations of seven or more.',
+      },
+      {
+        id: 'compare-terminal',
+        heading: 'Which MAA terminal, and how much buffer?',
+        columns: ['Terminal', 'Used for', 'Leave Gummidipoondi'],
+        rows: [
+          ['Terminal 1 (T1)', 'Domestic departures — IndiGo, Air India Express, Akasa, SpiceJet', '2 hr 30 min before departure'],
+          ['Terminal 2 (T2)', 'International + domestic arrivals, shared kerbside pickup', 'Track flight; driver auto-adjusts'],
+          ['Terminal 4 (T4)', 'International departures — Emirates, Singapore Airlines, Etihad, Air India, Malaysia Airlines', '3 hr before departure'],
+        ],
+        verdict:
+          'Share your PNR or airline at booking. The driver drops directly at T1 or T4 by departure type and uses the T2 kerbside lane with a name board for all arrivals.',
+      },
+    ],
+    industrialEcosystem: [
+      {
+        zone: 'SIPCOT Industrial Estate Phase-1',
+        occupants: 'Britannia Industries, Saint-Gobain Glass, engineering and packaging units',
+        travelReason: 'Shift-end city drops, management airport departures, auditor and vendor visits',
+        bestPickupPoint: 'Phase-1 main gate on the SIPCOT approach road off NH-16',
+        congestion: 'Heavy 15:30–16:30 at shift change; allow 10 extra minutes for gate clearance',
+      },
+      {
+        zone: 'SIPCOT Industrial Estate Phase-2',
+        occupants: 'Yamaha and Ashok Leyland vendor units, auto-component and chemical plants',
+        travelReason: 'Vendor delegation transport, plant-to-plant transfers, expat engineer airport runs',
+        bestPickupPoint: 'Phase-2 gate near the internal road junction',
+        congestion: 'Truck movement 09:00–11:00 slows the internal roads',
+      },
+      {
+        zone: 'Kavaraipettai industrial extension',
+        occupants: 'BHEL vendor blocks, fabrication and engineering units',
+        travelReason: 'Daily Chennai commutes and MAA transfers on the same corridor fare',
+        bestPickupPoint: 'Kavaraipettai NH-16 service road, near the railway station side',
+      },
+      {
+        zone: 'Elavur cluster',
+        occupants: 'Chemical, packaging and logistics warehouses',
+        travelReason: 'Warehouse management transfers and port-feeder movement',
+        bestPickupPoint: 'Elavur junction on NH-16',
+      },
+      {
+        zone: 'Gummidipoondi town and GNT Road belt',
+        occupants: 'Residential neighbourhoods, lodges, banks, schools',
+        travelReason: 'Family travel, hospital visits in Chennai, student commutes',
+        bestPickupPoint: 'Gummidipoondi bus stand or the residence door address',
+      },
+    ],
+    landmarkIntel: [
+      {
+        name: 'Gummidipoondi railway station',
+        wikipedia: 'https://en.wikipedia.org/wiki/Gummidipoondi_railway_station',
+        whatItIs: 'Chennai Suburban railway station on the Chennai Beach–Sullurupeta line, the town\u2019s main rail node.',
+        whyPeopleTravel: 'Rail-to-road handoffs: passengers arriving by suburban train book a taxi onward to MAA or the OMR corridor.',
+        bestPickupPoint: 'Station forecourt on the town side — avoid the platform-end approach during peak train arrivals.',
+        nearby: 'Bus stand (1.5 km), SIPCOT Phase-1 gate (4 km)',
+      },
+      {
+        name: 'SIPCOT Industrial Estate, Gummidipoondi',
+        whatItIs: 'A Tamil Nadu SIPCOT industrial estate spread over two phases along NH-16, the largest employer cluster in the taluk.',
+        whyPeopleTravel: 'Shift transport, executive airport drops and vendor visits generate the bulk of corridor demand.',
+        bestPickupPoint: 'Named phase gate — always quote the gate number and unit name at booking.',
+        facts: [
+          { label: 'Phases', value: 'Phase-1 and Phase-2' },
+          { label: 'Distance to NH-16', value: 'Under 3 km from the highway' },
+        ],
+      },
+      {
+        name: 'Pulicat Lake',
+        wikipedia: 'https://en.wikipedia.org/wiki/Pulicat_Lake',
+        whatItIs: 'India\u2019s second-largest brackish-water lagoon, straddling the Tamil Nadu–Andhra Pradesh border north-east of Gummidipoondi.',
+        whyPeopleTravel: 'Weekend birdwatching and day trips from Chennai; taxis run Gummidipoondi–Pulicat as a detour on the corridor.',
+        bestPickupPoint: 'Gummidipoondi town, then the Ponneri–Pulicat road east off NH-16.',
+      },
+      {
+        name: 'Kattupalli Port feeder road',
+        whatItIs: 'The road link serving Kattupalli shipyard and container terminal, reached via Ponneri from the NH-16 corridor.',
+        whyPeopleTravel: 'Shipping-line staff, customs agents and marine crew transfers between the port and MAA airport.',
+        bestPickupPoint: 'Ponneri bypass junction, then east on the Kattupalli approach.',
+      },
+      {
+        name: 'Redhills Lake',
+        wikipedia: 'https://en.wikipedia.org/wiki/Red_Hills_Lake',
+        whatItIs: 'A Chennai drinking-water reservoir on the NH-16 approach, the corridor\u2019s traditional halfway landmark.',
+        whyPeopleTravel: 'It is the practical time-check on the drive — clearing Redhills by 07:15 means an on-time city arrival.',
+        bestPickupPoint: 'Not a pickup point; used as the corridor timing reference.',
+      },
+    ],
+    operationalEvidence: [
+      {
+        topic: 'Pre-dawn airport runs',
+        observation:
+          'Departures between 04:00 and 06:00 consistently reach MAA in about 75 minutes because the Madhavaram and Manali junctions are clear; the same trip after 08:30 routinely takes over two hours.',
+      },
+      {
+        topic: 'SIPCOT gate clearance',
+        observation:
+          'Security clearance at SIPCOT gates adds 5–10 minutes when the unit name is not pre-declared. Bookings that specify gate number and unit name at confirmation avoid this entirely.',
+      },
+      {
+        topic: 'Shift-change congestion',
+        observation:
+          'The 15:30–16:30 shift change fills the SIPCOT internal roads; drivers are instructed to wait at the main gate rather than inside the estate during this window.',
+      },
+      {
+        topic: 'Monsoon behaviour',
+        observation:
+          'During north-east monsoon spells (October–December) the Redhills and Manali stretch holds water; drivers switch to the Ponneri bypass and add roughly 20 minutes to the estimate.',
+      },
+      {
+        topic: 'Terminal drop accuracy',
+        observation:
+          'Bookings that include the airline or PNR are dropped at the correct terminal on the first approach; bookings without it occasionally require a T1↔T4 re-approach costing 10–15 minutes.',
+      },
+      {
+        topic: 'Corridor fare uniformity',
+        observation:
+          'Kavaraipettai, Elavur and Ponneri pickups are dispatched on the same corridor fare table with no per-address surcharge, which is why quotes do not change by pickup address inside the belt.',
+      },
+    ],
+    operationalMetrics: [
+      { metric: 'Typical door-to-door time, Gummidipoondi → Chennai city', value: '1 hr 15 min – 1 hr 30 min', basis: 'observed' },
+      { metric: 'Typical door-to-door time, Gummidipoondi → MAA airport', value: '1 hr 30 min – 1 hr 45 min', basis: 'observed' },
+      { metric: 'Fastest pre-dawn MAA run', value: '75 minutes', basis: 'observed' },
+      { metric: 'Peak-hour delay added at Madhavaram / Manali', value: '30–60 minutes', basis: 'observed' },
+      { metric: 'Booking confirmation time', value: '15–30 minutes', basis: 'observed' },
+      { metric: 'Recommended advance booking for red-eye departures', value: '4 hours', basis: 'approximate' },
+      { metric: 'Monsoon-season time buffer', value: '+20 minutes', basis: 'approximate' },
+      { metric: 'Free airport waiting after landing', value: '60 minutes', basis: 'observed' },
+    ],
+    communityTips: [
+      {
+        audience: 'First-time travellers',
+        tips: [
+          'Quote your SIPCOT gate number or a nearby landmark — the town has several similar-sounding approach roads.',
+          'Confirm the fare inclusions verbally at booking; the quoted figure already contains toll, GST and driver bata.',
+          'Keep UPI ready — it avoids the 3.5% card gateway fee.',
+        ],
+      },
+      {
+        audience: 'Corporate and SIPCOT staff',
+        tips: [
+          'Ask for the GST invoice at booking time, not after the trip, so the company name is captured correctly.',
+          'For recurring travel, a monthly commute contract is cheaper than per-trip booking on the SIPCOT–OMR run.',
+          'Book Tempo Traveller shift batches at least four hours ahead so the vehicle is staged before shift end.',
+        ],
+      },
+      {
+        audience: 'Families and senior citizens',
+        tips: [
+          'Choose an SUV for hospital visits — the higher seat height and boot space matter more than the fare difference.',
+          'Request a mid-route restroom halt at Redhills when travelling with children or elders.',
+          'For return trips the same day, book a waiting-inclusive round trip rather than two one-way drops.',
+        ],
+      },
+      {
+        audience: 'Airport travellers',
+        tips: [
+          'Share the flight number so the driver tracks live AAI status and adjusts pickup for delays.',
+          'Departures before 06:00 attract the flat ₹250 night surcharge — budget it in advance.',
+          'Arrivals are met at the T2 kerbside lane with a name board; do not walk to the multi-level car park.',
+        ],
+      },
+    ],
+    entityChain: {
+      chain: [
+        { entity: 'Gummidipoondi', relation: 'is a town in', sameAs: 'https://en.wikipedia.org/wiki/Gummidipoondi' },
+        { entity: 'Gummidipoondi taluk', relation: 'is a taluk of' },
+        { entity: 'Tiruvallur district', relation: 'is a district of', sameAs: 'https://en.wikipedia.org/wiki/Tiruvallur_district' },
+        { entity: 'Tamil Nadu', relation: 'is a state of India', sameAs: 'https://en.wikipedia.org/wiki/Tamil_Nadu' },
+        { entity: 'NH-16 (Chennai–Kolkata Highway)', relation: 'is the highway connecting Gummidipoondi to', sameAs: 'https://en.wikipedia.org/wiki/National_Highway_16_(India)' },
+        { entity: 'Chennai', relation: 'is the metropolitan destination served, and hosts', sameAs: 'https://en.wikipedia.org/wiki/Chennai' },
+        { entity: 'Chennai International Airport (MAA)', relation: 'is the airport served by this corridor', sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport' },
+      ],
+      knowsAbout: [
+        { name: 'Gummidipoondi SIPCOT Industrial Estate' },
+        { name: 'NH-16 Chennai–Kolkata Highway corridor', sameAs: 'https://en.wikipedia.org/wiki/National_Highway_16_(India)' },
+        { name: 'Chennai Outer Ring Road', sameAs: 'https://en.wikipedia.org/wiki/Chennai_Outer_Ring_Road' },
+        { name: 'Chennai International Airport terminal operations', sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport' },
+        { name: 'Pulicat Lake', sameAs: 'https://en.wikipedia.org/wiki/Pulicat_Lake' },
+        { name: 'Kattupalli Port connectivity' },
+        { name: 'Chennai Suburban Railway', sameAs: 'https://en.wikipedia.org/wiki/Chennai_Suburban_Railway' },
+      ],
+      place: {
+        name: 'Gummidipoondi',
+        latitude: 13.4085,
+        longitude: 80.1094,
+        taluk: 'Gummidipoondi taluk',
+        district: 'Tiruvallur district',
+        state: 'Tamil Nadu',
+        wikipedia: 'https://en.wikipedia.org/wiki/Gummidipoondi',
+        wikidata: 'https://www.wikidata.org/wiki/Q3437452',
+      },
+    },
+    advisories: [
+      {
+        kind: 'Seasonal',
+        status: 'Active October–December',
+        note: 'North-east monsoon waterlogging on the Redhills–Manali stretch; drivers reroute via the Ponneri bypass and add about 20 minutes.',
+      },
+      {
+        kind: 'Fare',
+        status: 'Current',
+        note: 'Corridor fares are flat and reviewed periodically. The figures on this page are the live rates used by dispatch; no surge is applied at any hour.',
+      },
+      {
+        kind: 'Road works',
+        status: 'None reported',
+        note: 'No corridor-wide NH-16 closures affecting Gummidipoondi–Chennai transit at the last review date shown above.',
+      },
+    ],
   },
+
 
   'sullurupeta-to-chennai-taxi': {
     slug: 'sullurupeta-to-chennai-taxi',
