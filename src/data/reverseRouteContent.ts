@@ -3,6 +3,18 @@
 // Each entry produces a /{origin}-to-chennai-taxi page with unique 700+ word content,
 // reciprocally cross-linked with the forward /chennai-to-{origin}-taxi page.
 
+import type {
+  KnowledgeDecisionTree,
+  KnowledgeEntityDefinition,
+  KnowledgeGap,
+  KnowledgeIntentRow,
+  KnowledgeMisconception,
+  KnowledgeTimelineEntry,
+  KnowledgeTravelPurpose,
+  KnowledgeTravellerChain,
+} from './knowledgeModules';
+import type { KnowledgePacks } from './knowledgePacks';
+
 export interface ReverseRouteFaq { question: string; answer: string }
 
 export interface ReverseRouteAiStack {
