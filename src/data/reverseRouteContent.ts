@@ -872,7 +872,238 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         wikidata: 'https://www.wikidata.org/wiki/Q3437452',
       },
     },
+    // ---- Knowledge Asset Engineering v3.1 — Gummidipoondi content pack ----
+    entityDefinitions: [
+      {
+        term: 'Gummidipoondi',
+        alsoKnownAs: ['Gummidipundi', 'Gummudipoondi'],
+        definition:
+          'Gummidipoondi is a town and taluk headquarters in Tiruvallur district, Tamil Nadu, on NH-16 about 60 km north of Chennai. It is the northern-most industrial town of the Chennai metropolitan influence zone and the last major Tamil Nadu town before the Andhra Pradesh border at Tada.',
+        sameAs: 'https://en.wikipedia.org/wiki/Gummidipoondi',
+      },
+      {
+        term: 'SIPCOT Gummidipoondi',
+        alsoKnownAs: ['Gummidipoondi industrial estate', 'SIPCOT Phase-1 & Phase-2'],
+        definition:
+          'SIPCOT Gummidipoondi is the State Industries Promotion Corporation of Tamil Nadu industrial complex spread across Phase-1, Phase-2 and the Kavaraipettai extension, hosting Britannia, Saint-Gobain, Yamaha and Ashok Leyland vendor units alongside chemical, packaging and auto-component plants.',
+        sameAs: 'https://en.wikipedia.org/wiki/SIPCOT',
+      },
+      {
+        term: 'NH-16',
+        alsoKnownAs: ['Chennai–Kolkata Highway', 'GNT Road', 'old NH-5'],
+        definition:
+          'NH-16 is the national highway running north from Chennai through Redhills, Gummidipoondi, Tada and Sullurupeta. It is the sole primary road corridor between Gummidipoondi and Chennai.',
+        sameAs: 'https://en.wikipedia.org/wiki/National_Highway_16_(India)',
+      },
+      {
+        term: 'MAA',
+        alsoKnownAs: ['Chennai International Airport', 'Meenambakkam airport'],
+        definition:
+          'MAA is the IATA code for Chennai International Airport, operated by the Airports Authority of India, with Terminal 1 for domestic departures, Terminal 2 for arrivals and Terminal 4 for international departures.',
+        sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport',
+      },
+      {
+        term: 'Kavaraipettai',
+        definition:
+          'Kavaraipettai is a town on NH-16 between Gummidipoondi and Ponneri in Tiruvallur district, home to engineering colleges and a SIPCOT industrial extension served by the same corridor fleet.',
+        sameAs: 'https://en.wikipedia.org/wiki/Kavaraipettai',
+      },
+      {
+        term: 'Ponneri',
+        definition:
+          'Ponneri is a town and taluk headquarters in Tiruvallur district between Gummidipoondi and Minjur, and the road gateway from NH-16 to Kattupalli Port and Pulicat.',
+        sameAs: 'https://en.wikipedia.org/wiki/Ponneri',
+      },
+      {
+        term: 'Kattupalli Port',
+        definition:
+          'Kattupalli Port is a container terminal and shipyard on the Tiruvallur coast north of Ennore, reached from Gummidipoondi via the Ponneri–Minjur road in about 45 minutes.',
+        sameAs: 'https://en.wikipedia.org/wiki/Kattupalli_Port',
+      },
+      {
+        term: 'Kamarajar Port (Ennore)',
+        alsoKnownAs: ['Ennore Port'],
+        definition:
+          'Kamarajar Port at Ennore is a major port north of Chennai handling coal, automobiles and containers, connected to the Gummidipoondi corridor through Minjur.',
+        sameAs: 'https://en.wikipedia.org/wiki/Kamarajar_Port_Limited',
+      },
+      {
+        term: 'Chennai Outer Ring Road',
+        alsoKnownAs: ['Chennai ORR'],
+        definition:
+          'The Chennai Outer Ring Road links the NH-16 approach at Madhavaram to GST Road, and is the standard airport-bound bypass for Gummidipoondi traffic avoiding the city core.',
+        sameAs: 'https://en.wikipedia.org/wiki/Chennai_Outer_Ring_Road',
+      },
+    ],
+    decisionTrees: [
+      {
+        id: 'tree-airport',
+        persona: 'Catching a flight at MAA',
+        branches: [
+          { condition: 'your flight is international', recommendation: 'leave Gummidipoondi 3 hours before departure and book to Terminal 4.' },
+          { condition: 'your flight is domestic', recommendation: 'leave 2 hr 30 min ahead and book to Terminal 1.' },
+          { condition: 'you depart between 08:00 and 10:00', recommendation: 'add 30 minutes for the Redhills–Madhavaram peak, or start before 06:30.' },
+          { condition: 'you land at MAA and need a return', recommendation: 'share the flight number — 60 minutes of free waiting is tracked from actual landing at Terminal 2.' },
+        ],
+      },
+      {
+        id: 'tree-sipcot',
+        persona: 'SIPCOT employee or vendor',
+        branches: [
+          { condition: 'you travel at 06:00, 14:00 or 22:00 shift change', recommendation: 'pre-book — dispatch stages vehicles 30 minutes before each gate change.' },
+          { condition: 'you need company reimbursement', recommendation: 'request the GST invoice at booking in the company name.' },
+          { condition: 'you commute daily to OMR or Sholinganallur', recommendation: 'take a monthly commute contract instead of per-trip bookings.' },
+          { condition: 'you are moving a vendor delegation or shift batch', recommendation: 'book the 12-seat Tempo Traveller rather than multiple sedans.' },
+        ],
+        fallback: 'For ad-hoc plant visits a sedan is the default; escalate to SUV only for luggage or 5+ passengers.',
+      },
+      {
+        id: 'tree-night',
+        persona: 'Night-shift or late-night traveller',
+        branches: [
+          { condition: 'your pickup is between 22:00 and 06:00', recommendation: 'budget the flat ₹250 night surcharge; the corridor runs fastest in this window.' },
+          { condition: 'you finish a night shift at the SIPCOT gate', recommendation: 'book the return leg at booking time — app cabs rarely accept Gummidipoondi pickups after 22:00.' },
+          { condition: 'you are a lone woman traveller at night', recommendation: 'ask for the driver verification details and live trip sharing before departure.' },
+        ],
+      },
+      {
+        id: 'tree-family',
+        persona: 'Family, relocation or medical travel',
+        branches: [
+          { condition: 'you travel with elderly passengers or heavy luggage', recommendation: 'choose an SUV for boarding comfort and boot space.' },
+          { condition: 'you are heading to a Chennai hospital', recommendation: 'book a sedan with waiting so the same vehicle brings you back the same day.' },
+          { condition: 'you are relocating with household goods', recommendation: 'the Tempo Traveller carries a family plus luggage in one trip.' },
+        ],
+      },
+      {
+        id: 'tree-port',
+        persona: 'Port and logistics visitor',
+        branches: [
+          { condition: 'you are visiting Kattupalli Port', recommendation: 'route via Ponneri and Minjur — about 45 minutes from Gummidipoondi.' },
+          { condition: 'you are visiting Kamarajar Port at Ennore', recommendation: 'route via Minjur; allow extra time for freight traffic on the port road.' },
+          { condition: 'you need a same-day port and Chennai city combination', recommendation: 'book a round trip with waiting rather than two one-way drops.' },
+        ],
+      },
+    ],
+    misconceptions: [
+      {
+        misconception: 'A Gummidipoondi to Chennai taxi charges an inter-state permit.',
+        correction:
+          'Gummidipoondi is in Tiruvallur district, Tamil Nadu, so the trip never crosses a state border. No inter-state permit applies; the flat fare covers NH-16 toll, GST and driver bata.',
+        evidenceRef: 'fp-gummidipoondi-no-permit',
+      },
+      {
+        misconception: 'App-based cabs are always available for Gummidipoondi pickups.',
+        correction:
+          'App cabs serve the corridor unreliably, especially at shift-change and after 22:00. Corridor demand is served by pre-booked outstation operators with confirmed vehicles.',
+        evidenceRef: 'fp-app-cab-gap',
+      },
+      {
+        misconception: 'The suburban train is always faster than a taxi to Chennai.',
+        correction:
+          'The EMU from Gummidipoondi to Chennai Central takes about 90 minutes plus first-mile and last-mile transfers. A door-to-door taxi covers the same corridor in 75–90 minutes with no transfers and no luggage limits.',
+        evidenceRef: 'gummidipoondi-station',
+      },
+      {
+        misconception: 'Night travel costs double on this corridor.',
+        correction:
+          'A flat ₹250 night surcharge applies to pickups between 22:00 and 06:00. There is no multiplier and no surge pricing at any hour.',
+        evidenceRef: 'fp-night-surcharge',
+      },
+      {
+        misconception: 'Gummidipoondi is part of Chennai district.',
+        correction:
+          'Gummidipoondi is a taluk headquarters in Tiruvallur district, about 60 km north of Chennai city, outside the Chennai district boundary though inside the metropolitan influence zone.',
+        evidenceRef: 'gummidipoondi-place',
+      },
+    ],
+    travelTimeline: [
+      { period: '04:00–06:00', scale: 'hour', pattern: 'Empty NH-16 and clear Chennai entry; fastest run of the day.', advice: 'Best window for morning flights and first-shift arrivals.' },
+      { period: '06:00–07:00', scale: 'hour', pattern: 'SIPCOT first-shift gate change; heavy local movement around the estate.', advice: 'Pre-book; allow 10 extra minutes for gate access.' },
+      { period: '08:00–10:00', scale: 'hour', pattern: 'Redhills–Madhavaram congestion at the Chennai entry.', advice: 'Add 30 minutes to every estimate or start earlier.' },
+      { period: '10:30–16:00', scale: 'hour', pattern: 'Steady highway traffic and predictable timing.', advice: 'Good window for hospital visits and business meetings.' },
+      { period: '17:30–20:30', scale: 'hour', pattern: 'Chennai evening peak plus second-shift change at SIPCOT.', advice: 'Avoid for airport departures; leave earlier or after 21:00.' },
+      { period: '22:00–04:00', scale: 'hour', pattern: 'Free-flowing highway; ₹250 night surcharge applies.', advice: 'Ideal for red-eye international departures.' },
+      { period: 'October–December', scale: 'season', pattern: 'North-east monsoon waterlogging on the Redhills–Manali stretch.', advice: 'Add a 20-minute buffer; drivers reroute via the Ponneri bypass.' },
+      { period: 'January (Pongal week)', scale: 'season', pattern: 'Factory shutdowns and heavy outbound family travel.', advice: 'Book 3–5 days ahead in both directions.' },
+      { period: 'April–June', scale: 'season', pattern: 'Summer heat and college admission travel through Kavaraipettai.', advice: 'Prefer early-morning departures for long waits.' },
+    ],
+    travelPurposes: [
+      { purpose: 'Airport connections', who: 'SIPCOT staff, expatriate plant engineers and corridor families', typicalTrip: 'Gummidipoondi → MAA Terminal 1 / 4, sedan, 75–90 minutes' },
+      { purpose: 'Industrial and shift travel', who: 'Britannia, Saint-Gobain, Yamaha and Ashok Leyland vendor employees', typicalTrip: 'Factory gate → Chennai city or OMR, GST-invoiced, shift-timed' },
+      { purpose: 'Corporate and vendor visits', who: 'Auditors, buyers and head-office visitors to SIPCOT tenants', typicalTrip: 'Chennai CBD → SIPCOT Phase-1/2 round trip with waiting' },
+      { purpose: 'Port and logistics travel', who: 'Kattupalli and Kamarajar Port staff, shipping agents and surveyors', typicalTrip: 'Gummidipoondi → Kattupalli via Ponneri–Minjur, about 45 minutes' },
+      { purpose: 'Education travel', who: 'Kavaraipettai engineering-college students, parents and faculty', typicalTrip: 'Campus → Chennai Central or MAA, semester peaks' },
+      { purpose: 'Medical travel', who: 'Corridor families using Chennai tertiary hospitals', typicalTrip: 'Gummidipoondi → Chennai hospital, sedan with waiting' },
+      { purpose: 'Family and relocation travel', who: 'Households moving between the corridor and Chennai', typicalTrip: 'Tempo Traveller with luggage, single-trip relocation' },
+    ],
+    intentMatrix: [
+      { intent: 'Fare', sampleQuery: 'Gummidipoondi to Chennai taxi fare', coveredBy: 'What is included in the fare · Quick facts', covered: true },
+      { intent: 'Travel time', sampleQuery: 'How long from Gummidipoondi to Chennai', coveredBy: 'When should you leave · Transportation timeline', covered: true },
+      { intent: 'Airport', sampleQuery: 'Gummidipoondi to Chennai airport taxi', coveredBy: 'Airport transfer section · Terminal comparison', covered: true },
+      { intent: 'Industrial pickup', sampleQuery: 'SIPCOT Gummidipoondi cab to Chennai', coveredBy: 'Industrial ecosystem · Pickup zones', covered: true },
+      { intent: 'Mode comparison', sampleQuery: 'Gummidipoondi to Chennai train or taxi', coveredBy: 'Taxi vs train vs bus comparison · Misconceptions', covered: true },
+      { intent: 'Night travel', sampleQuery: 'Late night cab Gummidipoondi to Chennai', coveredBy: 'Timeline · Night surcharge in fare breakdown', covered: true },
+      { intent: 'Port access', sampleQuery: 'Gummidipoondi to Kattupalli port taxi', coveredBy: 'Port decision tree · Entity definitions', covered: true },
+      { intent: 'Corporate billing', sampleQuery: 'GST invoice taxi Gummidipoondi to Chennai', coveredBy: 'Corporate decision tree · Trust policies', covered: true },
+      { intent: 'Nearby towns', sampleQuery: 'Kavaraipettai / Ponneri to Chennai cab', coveredBy: 'Nearby coverage', covered: true },
+      { intent: 'Permit rules', sampleQuery: 'Is inter-state permit charged Gummidipoondi Chennai', coveredBy: 'Misconception correction · Fare inclusions', covered: true },
+    ],
+    travellerChain: {
+      visitor: 'SIPCOT employees, vendor delegations, port and logistics staff, Kavaraipettai students, corridor families',
+      purpose: 'Shift travel, airport connection, corporate visits, port access, education and medical travel',
+      destination: 'Chennai city, MAA airport terminals, Central and Egmore stations, OMR IT corridor, Kattupalli and Ennore ports',
+      vehicle: 'Sedan (4 seats) · SUV (6–7 seats) · Tempo Traveller (12 seats)',
+      travelTime: '75–90 minutes for 60 km via NH-16',
+      route: 'Gummidipoondi → Elavur → Kavaraipettai → Ponneri bypass → Redhills → Madhavaram → Chennai / ORR → GST Road → MAA',
+      nearbyEntities: ['Kavaraipettai', 'Ponneri', 'Minjur', 'Elavur', 'Tada', 'Sri City', 'Kattupalli Port', 'Ennore'],
+      relatedPages: [
+        { label: 'Chennai to Gummidipoondi taxi', href: '/chennai-to-gummidipoondi-taxi' },
+        { label: 'Sri City to Chennai taxi', href: '/sricity-to-chennai-taxi' },
+        { label: 'Tada to Chennai taxi', href: '/tada-to-chennai-taxi' },
+        { label: 'Sullurupeta to Chennai taxi', href: '/sullurupeta-to-chennai-taxi' },
+        { label: 'Chennai airport transfers', href: '/chennai-airport-taxi' },
+      ],
+    },
+    evidenceRefs: [
+      'gummidipoondi-place',
+      'sipcot-gummidipoondi',
+      'nh16-corridor',
+      'chennai-orr',
+      'maa-iata',
+      'maa-terminals',
+      'gummidipoondi-station',
+      'chennai-suburban-north',
+      'kavaraipettai-place',
+      'ponneri-place',
+      'minjur-place',
+      'kattupalli-port',
+      'ennore-port',
+      'pulicat-lake',
+      'fp-flat-fare',
+      'fp-gummidipoondi-no-permit',
+      'fp-gummidipoondi-airport-run',
+      'fp-night-surcharge',
+      'fp-airport-waiting',
+      'fp-sipcot-shift-window',
+      'fp-app-cab-gap',
+      'fp-monsoon-buffer',
+      'fp-gst-invoice',
+      'fp-driver-verification',
+    ],
+    knowledgeVersion: {
+      assetVersion: '3.1',
+      knowledgePack: 'KP-2026-08',
+      packs: { airport: 'A5', industrial: 'I2', railway: 'R2', corporate: 'C2', port: 'PT1' },
+    },
+    knowledgeGaps: [
+      { question: 'What is the exact EMU frequency between Gummidipoondi and Chennai Central on weekdays?', answered: false, citationReady: false, needsMoreData: true, owner: 'content — verify with timetable' },
+      { question: 'Are EV charging points available on the Gummidipoondi–Redhills NH-16 stretch?', answered: false, citationReady: false, needsMoreData: true, owner: 'ops — corridor survey' },
+      { question: 'What gate-pass procedure applies to visitor vehicles entering SIPCOT Phase-2?', answered: false, citationReady: false, needsMoreData: true, owner: 'ops — pending SIPCOT confirmation' },
+      { question: 'What is the current Kattupalli Port visitor access process for non-staff?', answered: false, citationReady: false, needsMoreData: true, owner: 'ops — pending port confirmation' },
+    ],
     advisories: [
+
       {
         kind: 'Seasonal',
         status: 'Active October–December',
