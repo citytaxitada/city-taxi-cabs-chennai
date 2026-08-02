@@ -2264,6 +2264,8 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       { intent: 'Mode comparison', sampleQuery: 'Sullurupeta to Chennai train or taxi', coveredBy: 'Taxi vs train vs bus comparison', covered: true },
       { intent: 'Night travel', sampleQuery: 'Late night cab Sullurupeta to Chennai', coveredBy: 'Timeline · Night surcharge in fare breakdown', covered: true },
       { intent: 'Corporate billing', sampleQuery: 'GST invoice taxi Sri City to Chennai', coveredBy: 'Corporate decision tree · Trust policies', covered: true },
+      { intent: 'Nearby towns', sampleQuery: 'Tada / Sri City to Chennai cab', coveredBy: 'Nearby coverage · Traveller chain', covered: true },
+
     ],
     travellerChain: {
       visitor: 'ISRO staff, Sri City SEZ professionals, Chengalamma pilgrims, Pulicat birdwatchers, Krea students',
