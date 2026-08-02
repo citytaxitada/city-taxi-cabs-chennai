@@ -869,6 +869,8 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       { intent: 'Airport', sampleQuery: 'Sri City to Chennai airport taxi', coveredBy: 'Airport transfer section · Terminal comparison', covered: true },
       { intent: 'Gate access', sampleQuery: 'Can a cab enter Sri City SEZ', coveredBy: 'SEZ gate access · Misconception correction', covered: true },
       { intent: 'Corporate billing', sampleQuery: 'GST invoice taxi Sri City to Chennai', coveredBy: 'Vendor decision tree · Trust policies', covered: true },
+      { intent: 'Tourism', sampleQuery: 'Tada Falls or Pulicat Lake trip from Sri City', coveredBy: 'Landmark intelligence · Travel purposes', covered: true },
+
       { intent: 'Campus travel', sampleQuery: 'Krea University to Chennai airport cab', coveredBy: 'Education travel · Campus decision tree', covered: true },
       { intent: 'Alternate airport', sampleQuery: 'Sri City to Tirupati Renigunta airport taxi', coveredBy: 'MAA vs Renigunta comparison', covered: true },
       { intent: 'Mode comparison', sampleQuery: 'Sri City to Chennai train or taxi', coveredBy: 'Taxi vs train vs bus comparison', covered: true },
