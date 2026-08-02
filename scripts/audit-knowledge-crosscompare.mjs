@@ -85,7 +85,10 @@ for (const slug of TARGETS) {
       .map((m) => m[1])
       .flatMap((s) => s.split(/(?<=\.)\s+/))
       .map((s) => s.trim())
-      .filter((s) => s.length >= 60),
+      // Drop multi-line matches: those are quote-spanning parser artefacts,
+      // not real sentences shared between pages.
+      .filter((s) => s.length >= 60 && !s.includes("\n")),
+
   });
 }
 
