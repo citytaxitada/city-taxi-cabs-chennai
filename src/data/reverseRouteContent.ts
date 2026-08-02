@@ -386,7 +386,561 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
           'Sullurupeta is a Tirupati-district town on NH-16, 15 km south of Sri City and the nearest railway station for Sri City SEZ passengers. City Cabs Chennai serves Sullurupeta at ₹2,600 sedan to any Chennai drop and ₹2,900 sedan to MAA airport, inclusive of NH-16 toll, AP-TN permit and GST. Sullurupeta railway station, bus stand and the ISRO SHAR access road (Sriharikota) are covered pickup zones.',
       },
     ],
+    // ---- Knowledge Asset Engineering v3.0/v3.1 — Sri City flagship pack ----
+    knowledgeSections: [
+      {
+        id: 'what-is-sri-city',
+        heading: 'What is Sri City and who travels from it to Chennai?',
+        answer:
+          'Sri City is a gated multi-product SEZ in Tirupati district, Andhra Pradesh, 100 km north of Chennai on NH-16. Its daily Chennai traffic is SEZ employees, vendor and audit visitors, executives flying from MAA, and Krea, IIIT and IFMR students and faculty.',
+        facts: [
+          { label: 'Location', value: 'Tirupati district, Andhra Pradesh' },
+          { label: 'Distance to Chennai', value: '100 km via NH-16' },
+          { label: 'Distance to MAA', value: '110 km via NH-16 + ORR' },
+          { label: 'Corridor fare', value: '₹3,000 sedan · ₹5,500 SUV · flat' },
+        ],
+        details: [
+          'Manufacturing tenants include Kimberly-Clark, Daikin, LG Electronics, PepsiCo, Kellogg’s, Panasonic, Havells, Blue Star and Thermax.',
+          'Education tenants include Krea University, IFMR, IIIT Sri City Chittoor, Chinmaya Vidyalaya and Accord School.',
+          'Sri City is gated: visitor vehicles need a gate pass, arranged in advance from the driver and vehicle details.',
+        ],
+      },
+      {
+        id: 'what-is-included',
+        heading: 'What is included in the Sri City to Chennai fare?',
+        answer:
+          'The flat ₹3,000 sedan and ₹5,500 SUV corridor fare includes NH-16 toll, the AP-TN inter-state permit, GST and driver bata. Nothing is added at the border or at the drop point, and no surge applies at any hour.',
+        facts: [
+          { label: 'Toll (NH-16)', value: '₹140–180 · included' },
+          { label: 'AP-TN permit', value: 'Included as e-permit' },
+          { label: 'Night surcharge', value: '₹250 flat, 22:00–06:00' },
+          { label: 'Gate surcharge', value: 'None — uniform across all SEZ gates' },
+        ],
+      },
+      {
+        id: 'when-to-leave',
+        heading: 'When should you leave Sri City for a Chennai flight?',
+        answer:
+          'Leave 4 hours before an international departure and 3 hours before a domestic one. Pre-dawn runs between 04:00 and 06:00 reach MAA in about 1 hr 50 min; the same trip after 08:30 routinely exceeds 2 hr 45 min at the Madhavaram entry.',
+        facts: [
+          { label: 'Fastest window', value: '04:00–06:00 · ~1 hr 50 min' },
+          { label: 'Slowest window', value: '08:30–10:30 · 2 hr 45 min+' },
+          { label: 'Terminal for international', value: 'T4' },
+          { label: 'Terminal for domestic', value: 'T1' },
+        ],
+      },
+      {
+        id: 'sez-gate-access',
+        heading: 'How does taxi pickup work inside the gated Sri City SEZ?',
+        answer:
+          'Sri City controls vehicle entry at Gate-1, Gate-2 and Gate-3. City Cabs Chennai shares driver name, licence and vehicle number with the host company before arrival so the gate pass is ready; the same flat fare applies from every gate and campus block.',
+        details: [
+          'Gate-1 serves Kimberly-Clark, Daikin, Kobelco, Cadbury and Mondelez.',
+          'Gate-2 serves Krea University, Isuzu, PepsiCo and Kellogg’s.',
+          'Gate-3 serves LG Electronics, Panasonic, Havells, Blue Star and Thermax.',
+          'At 06:00, 14:00 and 22:00 shift change, drivers stage outside the gate and call the passenger in.',
+        ],
+      },
+      {
+        id: 'education-travel',
+        heading: 'How do Krea, IIIT and IFMR travellers use this corridor?',
+        answer:
+          'Krea University, IFMR and IIIT Sri City generate semester-start, convocation and internship travel to MAA, Chennai Central and Egmore. Krea’s administrative office at Alwarpet, Chennai is a regular same-fare drop for campus staff.',
+        facts: [
+          { label: 'Krea HO', value: 'Alwarpet, Chennai' },
+          { label: 'IIIT Sri City', value: 'Institute of National Importance' },
+          { label: 'Schools', value: 'Chinmaya Vidyalaya · Accord School' },
+        ],
+      },
+      {
+        id: 'border-crossing',
+        heading: 'What happens at the AP-TN border on this route?',
+        answer:
+          'The Andhra Pradesh–Tamil Nadu border is crossed at Tada on NH-16. With the pre-arranged e-permit the check clears in under five minutes, and the permit cost is already inside the flat fare — no cash is collected at the checkpost.',
+      },
+      {
+        id: 'port-connectivity',
+        heading: 'Which ports does the Sri City corridor serve?',
+        answer:
+          'Krishnapatnam Port in Nellore district lies about 100 km north of Sri City, and Kattupalli Port near Ennore about 80 km south. Both are served as point-to-point trips with waiting, using the same NH-16 corridor fleet.',
+      },
+      {
+        id: 'alternate-airport',
+        heading: 'Should you use Chennai MAA or Tirupati (Renigunta) airport?',
+        answer:
+          'MAA is the default: it is 110 km away with full international connectivity. Tirupati (Renigunta) is about 120 km north-west and useful only for domestic connections to Hyderabad, Bengaluru or Delhi when the schedule suits.',
+      },
+    ],
+    comparisons: [
+      {
+        id: 'compare-modes',
+        heading: 'Taxi vs train vs bus from Sri City to Chennai',
+        columns: ['Mode', 'Door-to-door time', 'Cost', 'Luggage', 'Best for'],
+        rows: [
+          ['Taxi (sedan)', '2 hr – 2 hr 15 min', '₹3,000 flat', 'Unlimited within boot', 'Airport runs, corporate visits, families'],
+          ['Train via Sullurupeta', '3 hr 30 min+ with transfers', '₹60–350', 'Carry-on only', 'Solo budget travel in daylight'],
+          ['APSRTC / TNSTC bus', '3 hr – 3 hr 45 min', '₹180–400', 'Limited', 'Budget travel between town centres'],
+          ['Own car', '2 hr – 2 hr 15 min', 'Fuel + toll + parking', 'Unlimited', 'Local trips without Chennai parking worries'],
+        ],
+        verdict:
+          'For any airport connection, corporate visit or family trip the taxi wins on total door-to-door time because Sri City has no railway station of its own — the nearest is Sullurupeta, 15 km away.',
+      },
+      {
+        id: 'compare-vehicles',
+        heading: 'Which vehicle should you book?',
+        columns: ['Vehicle', 'Seats', 'Luggage', 'Corridor fare', 'Best for'],
+        rows: [
+          ['Sedan (Dzire, Etios, Ciaz)', '4', '2 large + 2 cabin', '₹3,000', 'Solo executives and couples'],
+          ['SUV (Innova Crysta, Ertiga)', '6–7', '4 large', '₹5,500', 'Families, elderly passengers, heavy luggage'],
+          ['Tempo Traveller', '12', '12 bags', '₹11,500', 'Vendor delegations and shift batches'],
+        ],
+        verdict:
+          'A sedan covers most SEZ business travel. Move to an SUV for 5+ passengers or international luggage, and to the Tempo Traveller for delegations and campus groups.',
+      },
+      {
+        id: 'compare-airports',
+        heading: 'MAA vs Tirupati (Renigunta) from Sri City',
+        columns: ['Airport', 'Distance', 'Drive time', 'Network', 'Verdict'],
+        rows: [
+          ['Chennai MAA', '110 km', '2 hr – 2 hr 15 min', 'Full domestic + international', 'Default for all long-haul travel'],
+          ['Tirupati (Renigunta) TIR', '120 km', '2 hr 15 min – 2 hr 30 min', 'Mostly domestic metros', 'Use only when the schedule clearly suits'],
+        ],
+        verdict:
+          'Choose MAA unless a domestic Renigunta flight saves more than an hour end-to-end.',
+      },
+      {
+        id: 'compare-terminal',
+        heading: 'Which MAA terminal applies to your flight?',
+        columns: ['Terminal', 'Use', 'Leave Sri City'],
+        rows: [
+          ['Terminal 1 (T1)', 'Domestic departures', '3 hours before departure'],
+          ['Terminal 2 (T2)', 'All arrivals — shared kerbside', 'Pickup tracked from actual landing'],
+          ['Terminal 4 (T4)', 'International departures', '4 hours before departure'],
+        ],
+        verdict:
+          'Share the PNR at booking so the driver goes straight to the correct kerbside with no terminal-swap detour.',
+      },
+    ],
+    industrialEcosystem: [
+      {
+        zone: 'Sri City SEZ Gate-1',
+        occupants: 'Kimberly-Clark, Daikin, Kobelco, Cadbury, Mondelez',
+        travelReason: 'Plant management, buyer audits and expatriate engineer airport runs',
+        bestPickupPoint: 'Gate-1 visitor bay, outside the security barrier',
+        congestion: 'Heavy at 06:00 and 14:00 shift change',
+      },
+      {
+        zone: 'Sri City SEZ Gate-2',
+        occupants: 'PepsiCo, Kellogg’s, Isuzu, Krea University access road',
+        travelReason: 'FMCG supply-chain visits, campus travel and semester airport drops',
+        bestPickupPoint: 'Gate-2 reception forecourt',
+        congestion: 'Peaks at semester start and convocation weekends',
+      },
+      {
+        zone: 'Sri City SEZ Gate-3',
+        occupants: 'LG Electronics, Panasonic, Havells, Blue Star, Thermax',
+        travelReason: 'Engineering and service teams commuting to Chennai head offices',
+        bestPickupPoint: 'Gate-3 truck-lane visitor parking',
+        congestion: 'Freight queues on weekday mornings — allow 10 extra minutes',
+      },
+      {
+        zone: 'Krea University and IFMR campus',
+        occupants: 'Students, faculty, visiting scholars, admin staff',
+        travelReason: 'MAA airport drops, Chennai Central rail transfers and Alwarpet head-office travel',
+        bestPickupPoint: 'Academic block porch or hostel gate as specified',
+      },
+      {
+        zone: 'IIIT Sri City Chittoor',
+        occupants: 'Engineering students, faculty and recruiter panels',
+        travelReason: 'Placement season travel, internships and parent visits',
+        bestPickupPoint: 'IIIT main gate',
+      },
+      {
+        zone: 'Tada township and toll plaza',
+        occupants: 'Contract workforce, logistics operators, trekking visitors',
+        travelReason: 'Shift travel and weekend trips to Tada Falls',
+        bestPickupPoint: 'Tada bus stand or toll plaza service road',
+      },
+      {
+        zone: 'Sullurupeta station and bus stand',
+        occupants: 'SEZ staff arriving by rail, ISRO SHAR travellers',
+        travelReason: 'First-mile and last-mile connection to Sri City and Chennai',
+        bestPickupPoint: 'Station forecourt',
+      },
+    ],
+    landmarkIntel: [
+      {
+        name: 'Sri City SEZ',
+        wikipedia: 'https://en.wikipedia.org/wiki/Sri_City',
+        whatItIs: 'A gated multi-product Special Economic Zone in Tirupati district hosting more than 200 manufacturing and services companies.',
+        whyPeopleTravel: 'Daily employee, vendor, auditor and executive movement between the SEZ and Chennai city or MAA airport.',
+        bestPickupPoint: 'The specified SEZ gate visitor bay, with a pre-arranged gate pass.',
+        nearby: 'Tada · Sullurupeta · Naidupeta',
+      },
+      {
+        name: 'Krea University',
+        wikipedia: 'https://en.wikipedia.org/wiki/Krea_University',
+        whatItIs: 'A private liberal-arts and management university inside Sri City, operating alongside IFMR.',
+        whyPeopleTravel: 'Semester travel, convocation, recruiter visits and staff trips to the Krea administrative office at Alwarpet, Chennai.',
+        bestPickupPoint: 'Academic block porch or hostel gate.',
+      },
+      {
+        name: 'IIIT Sri City Chittoor',
+        wikipedia: 'https://en.wikipedia.org/wiki/Indian_Institute_of_Information_Technology,_Sri_City',
+        whatItIs: 'An Institute of National Importance offering computer-science and electronics programmes inside the Sri City campus.',
+        whyPeopleTravel: 'Placement season, internships, conferences and parent visits routed through MAA and Chennai Central.',
+        bestPickupPoint: 'IIIT main gate.',
+      },
+      {
+        name: 'Tada Falls (Ubbalamadugu)',
+        wikipedia: 'https://en.wikipedia.org/wiki/Tada,_Andhra_Pradesh',
+        whatItIs: 'A monsoon-season waterfall and trekking base in the Eastern Ghats foothills west of Tada.',
+        whyPeopleTravel: 'Weekend trekking trips from Chennai, strongest between August and January.',
+        bestPickupPoint: 'Tada bus stand or the Siddulaiah Kona approach road.',
+      },
+      {
+        name: 'Pulicat Lake',
+        wikipedia: 'https://en.wikipedia.org/wiki/Pulicat_Lake',
+        whatItIs: 'India’s second-largest brackish-water lagoon, straddling the AP-TN border east of the corridor.',
+        whyPeopleTravel: 'Birdwatching between November and February, commonly added as a halt on a Chennai drop.',
+        bestPickupPoint: 'Pazhaverkadu or Sullurupeta lake approach road.',
+      },
+    ],
+    operationalEvidence: [
+      { topic: 'Gate access', observation: 'SEZ security clears a pre-notified taxi in 3–5 minutes; an un-notified vehicle is turned back at the barrier, which is why driver details are shared with the host company at booking.' },
+      { topic: 'Shift-change congestion', observation: 'At 06:00, 14:00 and 22:00 the gate approach roads back up for 10–15 minutes; dispatch stages vehicles before the change rather than into it.' },
+      { topic: 'Pre-dawn advantage', observation: 'Departures between 04:00 and 06:00 reach MAA in about 1 hr 50 min; the same run after 08:30 routinely exceeds 2 hr 45 min.' },
+      { topic: 'Border clearance', observation: 'With the e-permit already issued, the Tada AP-TN check clears in under five minutes at any hour.' },
+      { topic: 'Semester peaks', observation: 'Krea and IIIT semester-start and convocation weekends triple corridor demand; vehicles are blocked three to five days ahead.' },
+      { topic: 'Monsoon buffer', observation: 'Between October and December drivers add about 20 minutes for the Redhills–Manali stretch on the Chennai approach.' },
+      { topic: 'Corporate billing', observation: 'Most SEZ tenants reimburse against a GST invoice in the company name, so the invoice is raised at booking rather than after the trip.' },
+    ],
+    operationalMetrics: [
+      { metric: 'Median Sri City → MAA drive time (off-peak)', value: '2 hr 05 min', basis: 'observed' },
+      { metric: 'Median Sri City → MAA drive time (pre-dawn)', value: '1 hr 50 min', basis: 'observed' },
+      { metric: 'Median Tada border clearance with e-permit', value: 'under 5 minutes', basis: 'observed' },
+      { metric: 'Typical SEZ gate clearance when pre-notified', value: '3–5 minutes', basis: 'observed' },
+      { metric: 'Monsoon delay allowance (Oct–Dec)', value: '+20 minutes', basis: 'approximate' },
+      { metric: 'Shift-change gate delay', value: '+10–15 minutes', basis: 'approximate' },
+      { metric: 'Free airport waiting after landing', value: '60 minutes', basis: 'observed' },
+    ],
+    communityTips: [
+      {
+        audience: 'SEZ employees and vendors',
+        tips: [
+          'Give the host company name and gate number at booking so the pass is ready on arrival.',
+          'Avoid arriving into a 06:00, 14:00 or 22:00 shift change; book 30 minutes either side.',
+          'Ask for the GST invoice in the company name at booking, not after the trip.',
+        ],
+      },
+      {
+        audience: 'Airport travellers',
+        tips: [
+          'Share the PNR so the driver goes straight to T1 or T4 with no terminal swap.',
+          'For a red-eye international flight, a 02:00–03:00 departure is the most reliable slot of the day.',
+          'On arrivals, share the flight number — 60 minutes of free waiting is tracked from actual landing.',
+        ],
+      },
+      {
+        audience: 'Krea, IFMR and IIIT travellers',
+        tips: [
+          'Book semester-start and convocation trips three to five days ahead.',
+          'Specify the hostel or academic block; campus roads are long and unmarked at night.',
+          'Group airport drops are cheaper per head in a Tempo Traveller than in three sedans.',
+        ],
+      },
+      {
+        audience: 'Families and first-time visitors',
+        tips: [
+          'Choose an SUV if elderly passengers or four or more suitcases are travelling.',
+          'Add a Pulicat Lake halt between November and February on a daytime Chennai drop.',
+          'Carry a photo ID — SEZ gate security records visitor identity.',
+        ],
+      },
+    ],
+    entityChain: {
+      chain: [
+        { entity: 'Sri City', relation: 'is a multi-product SEZ in', sameAs: 'https://en.wikipedia.org/wiki/Sri_City' },
+        { entity: 'Tirupati district', relation: 'which is a district of' },
+        { entity: 'Andhra Pradesh', relation: 'which is connected to Chennai by', sameAs: 'https://en.wikipedia.org/wiki/Andhra_Pradesh' },
+        { entity: 'NH-16', relation: 'which crosses the AP-TN border at', sameAs: 'https://en.wikipedia.org/wiki/National_Highway_16_(India)' },
+        { entity: 'Tada', relation: 'and continues south through', sameAs: 'https://en.wikipedia.org/wiki/Tada,_Andhra_Pradesh' },
+        { entity: 'Gummidipoondi', relation: 'into', sameAs: 'https://en.wikipedia.org/wiki/Gummidipoondi' },
+        { entity: 'Chennai', relation: 'and via the Outer Ring Road to', sameAs: 'https://en.wikipedia.org/wiki/Chennai' },
+        { entity: 'Chennai International Airport (MAA)', relation: 'the corridor’s primary air gateway', sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport' },
+      ],
+      knowsAbout: [
+        { name: 'Sri City SEZ', sameAs: 'https://en.wikipedia.org/wiki/Sri_City' },
+        { name: 'Krea University', sameAs: 'https://en.wikipedia.org/wiki/Krea_University' },
+        { name: 'IIIT Sri City', sameAs: 'https://en.wikipedia.org/wiki/Indian_Institute_of_Information_Technology,_Sri_City' },
+        { name: 'Chennai International Airport', sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport' },
+        { name: 'Tirupati International Airport', sameAs: 'https://en.wikipedia.org/wiki/Tirupati_International_Airport' },
+        { name: 'Krishnapatnam Port', sameAs: 'https://en.wikipedia.org/wiki/Krishnapatnam_Port' },
+        { name: 'Pulicat Lake', sameAs: 'https://en.wikipedia.org/wiki/Pulicat_Lake' },
+        { name: 'National Highway 16', sameAs: 'https://en.wikipedia.org/wiki/National_Highway_16_(India)' },
+      ],
+      place: {
+        name: 'Sri City',
+        latitude: 13.5533,
+        longitude: 80.0219,
+        taluk: 'Tada mandal',
+        district: 'Tirupati district',
+        state: 'Andhra Pradesh',
+        wikipedia: 'https://en.wikipedia.org/wiki/Sri_City',
+        wikidata: 'https://www.wikidata.org/wiki/Q7586094',
+      },
+    },
+    entityDefinitions: [
+      {
+        term: 'Sri City',
+        alsoKnownAs: ['Sri City SEZ', 'Sricity'],
+        definition:
+          'Sri City is a gated multi-product Special Economic Zone in Tirupati district, Andhra Pradesh, on NH-16 about 100 km north of Chennai, hosting manufacturing tenants such as Kimberly-Clark, Daikin, LG Electronics, PepsiCo, Kellogg’s, Panasonic, Havells, Blue Star and Thermax alongside Krea University, IFMR and IIIT Sri City.',
+        sameAs: 'https://en.wikipedia.org/wiki/Sri_City',
+      },
+      {
+        term: 'Krea University',
+        definition:
+          'Krea University is a private liberal-arts and management university inside Sri City, operating with IFMR, and maintaining its administrative office at Alwarpet in Chennai.',
+        sameAs: 'https://en.wikipedia.org/wiki/Krea_University',
+      },
+      {
+        term: 'IIIT Sri City',
+        alsoKnownAs: ['Indian Institute of Information Technology Sri City', 'IIIT Sri City Chittoor'],
+        definition:
+          'IIIT Sri City Chittoor is an Institute of National Importance located inside the Sri City campus, offering computer-science and electronics engineering programmes.',
+        sameAs: 'https://en.wikipedia.org/wiki/Indian_Institute_of_Information_Technology,_Sri_City',
+      },
+      {
+        term: 'NH-16',
+        alsoKnownAs: ['Chennai–Kolkata Highway', 'old NH-5'],
+        definition:
+          'NH-16 is the national highway running north from Chennai through Gummidipoondi, Tada, Sri City and Sullurupeta. It is the sole primary road corridor between Sri City and Chennai.',
+        sameAs: 'https://en.wikipedia.org/wiki/National_Highway_16_(India)',
+      },
+      {
+        term: 'MAA',
+        alsoKnownAs: ['Chennai International Airport', 'Meenambakkam airport'],
+        definition:
+          'MAA is the IATA code for Chennai International Airport, operated by the Airports Authority of India, with Terminal 1 for domestic departures, Terminal 2 for arrivals and Terminal 4 for international departures.',
+        sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport',
+      },
+      {
+        term: 'Tirupati (Renigunta) International Airport',
+        alsoKnownAs: ['TIR', 'Renigunta airport'],
+        definition:
+          'Tirupati International Airport at Renigunta is the alternate air gateway for the Sri City corridor, about 120 km north-west, serving mainly domestic metro routes.',
+        sameAs: 'https://en.wikipedia.org/wiki/Tirupati_International_Airport',
+      },
+      {
+        term: 'AP-TN inter-state permit',
+        definition:
+          'An inter-state permit is the statutory authorisation a commercial taxi needs to cross between Andhra Pradesh and Tamil Nadu. City Cabs Chennai includes it in the flat fare and carries it as an e-permit, so the Tada border check clears in under five minutes.',
+      },
+      {
+        term: 'Krishnapatnam Port',
+        definition:
+          'Krishnapatnam Port is a deep-water port in Nellore district about 100 km north of Sri City, serving the southern Andhra industrial belt.',
+        sameAs: 'https://en.wikipedia.org/wiki/Krishnapatnam_Port',
+      },
+    ],
+    decisionTrees: [
+      {
+        id: 'tree-airport',
+        persona: 'Catching a flight at MAA',
+        branches: [
+          { condition: 'your flight is international', recommendation: 'leave Sri City 4 hours before departure and book to Terminal 4.' },
+          { condition: 'your flight is domestic', recommendation: 'leave 3 hours ahead and book to Terminal 1.' },
+          { condition: 'you land at MAA and need a return', recommendation: 'share the flight number — 60 minutes of free waiting is tracked from actual landing at Terminal 2.' },
+          { condition: 'your flight is a domestic metro hop', recommendation: 'compare Tirupati (Renigunta) before defaulting to MAA.' },
+        ],
+      },
+      {
+        id: 'tree-sez-employee',
+        persona: 'Sri City SEZ employee',
+        branches: [
+          { condition: 'you travel at 06:00, 14:00 or 22:00 shift change', recommendation: 'book 30 minutes either side of the change to avoid gate queues.' },
+          { condition: 'you commute regularly to Chennai or OMR', recommendation: 'take a monthly commute contract instead of per-trip bookings.' },
+          { condition: 'you travel between 22:00 and 06:00', recommendation: 'budget the flat ₹250 night surcharge; the corridor is fastest in this window.' },
+        ],
+      },
+      {
+        id: 'tree-vendor',
+        persona: 'Vendor, auditor or supplier visiting the SEZ',
+        branches: [
+          { condition: 'you are entering the SEZ', recommendation: 'give the host company name and gate number at booking so the gate pass is ready.' },
+          { condition: 'you have meetings at more than one gate', recommendation: 'book a round trip with waiting rather than separate drops.' },
+          { condition: 'you need reimbursement', recommendation: 'request the GST invoice at booking in the company name.' },
+        ],
+        fallback: 'For a single half-day plant visit, a sedan round trip with waiting is the cheapest reliable option.',
+      },
+      {
+        id: 'tree-executive',
+        persona: 'Executive or expatriate manager',
+        branches: [
+          { condition: 'you arrive at MAA and go straight to the plant', recommendation: 'book meet-and-greet at T2 with the gate pass pre-arranged for the same vehicle.' },
+          { condition: 'you need the vehicle all day', recommendation: 'take a day-hire package rather than multiple point-to-point trips.' },
+          { condition: 'you are travelling with a delegation', recommendation: 'the 12-seat Tempo Traveller keeps the group together through gate security.' },
+        ],
+      },
+      {
+        id: 'tree-campus',
+        persona: 'Krea, IFMR or IIIT student, parent or faculty',
+        branches: [
+          { condition: 'you travel at semester start or convocation', recommendation: 'book three to five days ahead — corridor demand triples.' },
+          { condition: 'you are heading to the Krea Alwarpet office', recommendation: 'the same flat corridor fare applies; no per-address surcharge.' },
+          { condition: 'you are a group of four or more', recommendation: 'a Tempo Traveller is cheaper per head than separate sedans.' },
+        ],
+      },
+      {
+        id: 'tree-logistics',
+        persona: 'Port and logistics visitor',
+        branches: [
+          { condition: 'you are visiting Krishnapatnam Port', recommendation: 'plan a north NH-16 run of about 100 km with waiting built into the booking.' },
+          { condition: 'you are visiting Kattupalli Port', recommendation: 'route south via Gummidipoondi, Ponneri and Minjur.' },
+          { condition: 'you need port plus a Chennai city meeting the same day', recommendation: 'book a full-day hire rather than two one-way drops.' },
+        ],
+      },
+    ],
+    misconceptions: [
+      {
+        misconception: 'Each Sri City SEZ gate or company has a different taxi fare.',
+        correction:
+          'The corridor fare is uniform. ₹3,000 sedan and ₹5,500 SUV apply from any gate, tenant address or campus block, with no per-gate surcharge.',
+        evidenceRef: 'fp-sricity-gate-uniform-fare',
+      },
+      {
+        misconception: 'A taxi can drive straight into the Sri City SEZ without notice.',
+        correction:
+          'Sri City is gated. Visitor vehicles need a pass, so driver and vehicle details are shared with the host company before arrival; a pre-notified taxi clears security in three to five minutes.',
+        evidenceRef: 'fp-sez-gate-pass',
+      },
+      {
+        misconception: 'Inter-state permit charges are collected in cash at the Tada border.',
+        correction:
+          'The AP-TN permit is pre-arranged as an e-permit and already included in the flat fare. Nothing is collected at the checkpost, and clearance takes under five minutes.',
+        evidenceRef: 'fp-border-clearance',
+      },
+      {
+        misconception: 'Sri City has its own railway station.',
+        correction:
+          'It does not. The nearest station is Sullurupeta, 15 km north on the Chennai–Vijayawada trunk line, which is why door-to-door road transfer dominates corridor travel.',
+        evidenceRef: 'sullurupeta-station',
+      },
+      {
+        misconception: 'App-based cabs reliably serve Sri City pickups for Chennai drops.',
+        correction:
+          'They do not. Corridor demand is served by pre-booked outstation operators holding inter-state permits and SEZ gate clearance.',
+        evidenceRef: 'fp-app-cab-gap',
+      },
+      {
+        misconception: 'Tirupati (Renigunta) is always the closer airport for Sri City.',
+        correction:
+          'MAA at 110 km is nearer than Renigunta at about 120 km, and carries the full international network. Renigunta is an alternative only for certain domestic connections.',
+        evidenceRef: 'renigunta-airport',
+      },
+    ],
+    travelTimeline: [
+      { period: '02:00–04:00', scale: 'hour', pattern: 'Empty highway and empty ORR; the most reliable slot of the day.', advice: 'Best for red-eye international departures from T4.' },
+      { period: '04:00–06:00', scale: 'hour', pattern: 'Clear NH-16 run reaching MAA in about 1 hr 50 min.', advice: 'Best window for early morning flights.' },
+      { period: '06:00–07:00', scale: 'hour', pattern: 'SEZ first-shift gate change; approach roads back up 10–15 minutes.', advice: 'Book 30 minutes either side of the change.' },
+      { period: '08:30–10:30', scale: 'hour', pattern: 'Madhavaram, Manali and Tondiarpet congestion at the Chennai entry.', advice: 'Add 30–45 minutes to every estimate.' },
+      { period: '10:30–16:00', scale: 'hour', pattern: 'Steady highway traffic and predictable timing.', advice: 'Good window for plant visits and audits.' },
+      { period: '17:00–20:00', scale: 'hour', pattern: 'Chennai evening peak plus second-shift change at the SEZ.', advice: 'Avoid for airport departures; leave earlier or after 21:00.' },
+      { period: '22:00–02:00', scale: 'hour', pattern: 'Free-flowing highway; flat ₹250 night surcharge applies.', advice: 'Ideal for night-shift travel and red-eye flights.' },
+      { period: 'October–December', scale: 'season', pattern: 'North-east monsoon waterlogging on the Redhills–Manali stretch.', advice: 'Add a 20-minute buffer to every estimate.' },
+      { period: 'August–January', scale: 'season', pattern: 'Tada Falls trekking season; weekend demand towards Siddulaiah Kona.', advice: 'Book weekend round trips two days ahead.' },
+      { period: 'Semester start and convocation', scale: 'season', pattern: 'Krea, IFMR and IIIT travel triples corridor demand.', advice: 'Block vehicles three to five days in advance.' },
+      { period: 'Sankranti / Pongal week', scale: 'season', pattern: 'Heavy AP-bound outbound travel; vehicle availability tightens.', advice: 'Book both legs together.' },
+    ],
+    travelPurposes: [
+      { purpose: 'Airport connections', who: 'SEZ executives, expatriate managers, campus travellers and NRI families', typicalTrip: 'Sri City → MAA Terminal 1 / 4, ₹3,200 sedan, 2 hr – 2 hr 15 min' },
+      { purpose: 'Industrial and shift travel', who: 'Kimberly-Clark, Daikin, LG, PepsiCo, Kellogg’s, Panasonic, Havells, Blue Star and Thermax employees', typicalTrip: 'SEZ gate → Chennai city or OMR, GST-invoiced, shift-timed' },
+      { purpose: 'Vendor and audit visits', who: 'Suppliers, buyers, quality auditors and certification bodies', typicalTrip: 'Chennai → SEZ gate round trip with 3–4 hours waiting' },
+      { purpose: 'Executive and delegation travel', who: 'Head-office leadership and overseas delegations', typicalTrip: 'MAA meet-and-greet → SEZ gate, day-hire vehicle retained' },
+      { purpose: 'Education travel', who: 'Krea, IFMR, IIIT Sri City, Chinmaya Vidyalaya and Accord School communities', typicalTrip: 'Campus → MAA or Chennai Central; Krea campus → Alwarpet head office' },
+      { purpose: 'Port and logistics travel', who: 'Krishnapatnam and Kattupalli port staff, shipping agents and surveyors', typicalTrip: 'Sri City → port with waiting, same-day return' },
+      { purpose: 'Hotel and visitor travel', who: 'Business visitors staying in Chennai or corridor hotels', typicalTrip: 'Chennai hotel → SEZ gate, morning out and evening back' },
+      { purpose: 'Leisure and family travel', who: 'Corridor families, Tada Falls trekkers and Pulicat birdwatchers', typicalTrip: 'SUV round trip with a halt en route' },
+    ],
+    intentMatrix: [
+      { intent: 'Fare', sampleQuery: 'Sri City to Chennai taxi fare', coveredBy: 'What is included in the fare · Quick facts', covered: true },
+      { intent: 'Travel time', sampleQuery: 'How long from Sri City to Chennai', coveredBy: 'When should you leave · Transportation timeline', covered: true },
+      { intent: 'Airport', sampleQuery: 'Sri City to Chennai airport taxi', coveredBy: 'Airport transfer section · Terminal comparison', covered: true },
+      { intent: 'Gate access', sampleQuery: 'Can a cab enter Sri City SEZ', coveredBy: 'SEZ gate access · Misconception correction', covered: true },
+      { intent: 'Corporate billing', sampleQuery: 'GST invoice taxi Sri City to Chennai', coveredBy: 'Vendor decision tree · Trust policies', covered: true },
+      { intent: 'Campus travel', sampleQuery: 'Krea University to Chennai airport cab', coveredBy: 'Education travel · Campus decision tree', covered: true },
+      { intent: 'Alternate airport', sampleQuery: 'Sri City to Tirupati Renigunta airport taxi', coveredBy: 'MAA vs Renigunta comparison', covered: true },
+      { intent: 'Mode comparison', sampleQuery: 'Sri City to Chennai train or taxi', coveredBy: 'Taxi vs train vs bus comparison', covered: true },
+      { intent: 'Night travel', sampleQuery: 'Late night cab Sri City to Chennai', coveredBy: 'Timeline · Night surcharge in fare breakdown', covered: true },
+      { intent: 'Border rules', sampleQuery: 'AP to TN taxi permit charges', coveredBy: 'What happens at the AP-TN border', covered: true },
+      { intent: 'Port access', sampleQuery: 'Sri City to Krishnapatnam port taxi', coveredBy: 'Port connectivity · Logistics decision tree', covered: true },
+      { intent: 'Nearby towns', sampleQuery: 'Tada / Sullurupeta to Chennai cab', coveredBy: 'Nearby coverage', covered: true },
+    ],
+    travellerChain: {
+      visitor: 'SEZ employees, vendors and auditors, executives and delegations, Krea/IFMR/IIIT communities, port and logistics staff, corridor families',
+      purpose: 'Shift travel, airport connection, plant audits, executive visits, education, port access and leisure',
+      destination: 'Chennai city, MAA airport terminals, OMR IT corridor, Central and Egmore stations, Alwarpet (Krea head office), Kattupalli and Krishnapatnam ports',
+      vehicle: 'Sedan (4 seats) · SUV (6–7 seats) · Tempo Traveller (12 seats)',
+      travelTime: '2 hr – 2 hr 15 min for 100 km via NH-16',
+      route: 'Sri City → Tada (AP-TN border) → Sullurupeta bypass → Gummidipoondi → Redhills → Madhavaram → Chennai / ORR → GST Road → MAA',
+      nearbyEntities: ['Tada', 'Sullurupeta', 'Naidupeta', 'Sriharikota', 'Pulicat Lake', 'Gummidipoondi', 'Krishnapatnam Port'],
+      relatedPages: [
+        { label: 'Chennai to Sri City taxi', href: '/chennai-to-sricity-taxi' },
+        { label: 'Tada to Chennai taxi', href: '/tada-to-chennai-taxi' },
+        { label: 'Sullurupeta to Chennai taxi', href: '/sullurupeta-to-chennai-taxi' },
+        { label: 'Gummidipoondi to Chennai taxi', href: '/gummidipoondi-to-chennai-taxi' },
+        { label: 'Nellore to Chennai taxi', href: '/nellore-to-chennai-taxi' },
+        { label: 'Chennai airport transfers', href: '/chennai-airport-taxi' },
+      ],
+    },
+    evidenceRefs: [
+      'sri-city-sez',
+      'krea-university',
+      'krea-chennai-office',
+      'iiit-sri-city',
+      'nh16-corridor',
+      'ap-tn-border-tada',
+      'chennai-orr',
+      'maa-iata',
+      'maa-terminals',
+      'renigunta-airport',
+      'sullurupeta-station',
+      'sullurupeta-place',
+      'krishnapatnam-port',
+      'kattupalli-port',
+      'pulicat-lake',
+      'apsrtc-services',
+      'fp-flat-fare',
+      'fp-sricity-gate-uniform-fare',
+      'fp-sez-gate-pass',
+      'fp-sricity-shift-peak',
+      'fp-night-surcharge',
+      'fp-airport-waiting',
+      'fp-border-clearance',
+      'fp-app-cab-gap',
+      'fp-monsoon-buffer',
+      'fp-gst-invoice',
+      'fp-driver-verification',
+    ],
+    knowledgeVersion: {
+      assetVersion: '3.1',
+      knowledgePack: 'KP-2026-08',
+      packs: { airport: 'A5', industrial: 'I2', corporate: 'C2', railway: 'R2', port: 'PT1', tourism: 'TR1' },
+    },
+    knowledgeGaps: [
+      { question: 'What is the current visitor gate-pass turnaround time at each Sri City gate?', answered: false, citationReady: false, needsMoreData: true, owner: 'ops — pending SEZ confirmation' },
+      { question: 'Are EV charging points available inside Sri City for corridor vehicles?', answered: false, citationReady: false, needsMoreData: true, owner: 'ops — corridor survey' },
+      { question: 'What is the current Krishnapatnam Port visitor access process for non-staff?', answered: false, citationReady: false, needsMoreData: true, owner: 'ops — pending port confirmation' },
+      { question: 'What shuttle services, if any, does Sri City operate to Sullurupeta station?', answered: false, citationReady: false, needsMoreData: true, owner: 'content — verify with SEZ administration' },
+    ],
+    advisories: [
+      { kind: 'Gate access', status: 'Always applicable', note: 'Sri City is a gated SEZ; share the host company name and gate number at booking so the visitor pass is issued before arrival.' },
+      { kind: 'Monsoon', status: 'Seasonal', note: 'October–December rain adds roughly 20 minutes on the Redhills–Manali stretch of the Chennai approach.' },
+      { kind: 'Fare', status: 'Current', note: 'Corridor fares are flat and reviewed periodically. The figures on this page are the live dispatch rates; no surge is applied at any hour.' },
+    ],
   },
+
 
   'gummidipoondi-to-chennai-taxi': {
     slug: 'gummidipoondi-to-chennai-taxi',
