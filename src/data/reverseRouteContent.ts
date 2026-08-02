@@ -1068,6 +1068,474 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
           'Sri City is a 7,500-acre multi-product SEZ 15 km south of Sullurupeta on NH-16, hosting Kimberly-Clark, Daikin, LG Electronics, PepsiCo, Kellogg’s, Panasonic, Havells, Blue Star, Thermax and Krea University. City Cabs Chennai covers all SEZ gates and the Krea campus at ₹3,000 sedan to Chennai and ₹3,400 sedan to MAA airport — inclusive of AP-TN permit, toll and GST. GST-invoiced corporate billing available for SEZ tenants.',
       },
     ],
+
+    // ---- Knowledge Asset Engineering v3.1 — Sullurupeta content pack ----
+    knowledgeSections: [
+      {
+        id: 'shar-access',
+        heading: 'How do you reach ISRO SDSC SHAR from Sullurupeta?',
+        answer:
+          'Satish Dhawan Space Centre SHAR sits on Sriharikota island, about 18 km east of Sullurupeta by road across the Pulicat backwaters. SHAR is a controlled-access ISRO facility: entry needs prior authorisation, so taxis stop on the public road outside the security perimeter and passengers clear the gate on foot.',
+        facts: [
+          { label: 'Sullurupeta → SHAR gate', value: '18 km · 30–35 min' },
+          { label: 'Access', value: 'ISRO authorisation required · no walk-in entry' },
+          { label: 'Driver limit', value: 'Waits outside the perimeter, does not enter' },
+          { label: 'Launch-view gallery', value: 'Pass issued by ISRO for announced launches only' },
+        ],
+        details: [
+          'Launch-day traffic on the Sullurupeta–Sriharikota road is checked at multiple points; add 45 minutes on announced launch dates.',
+          'ISRO staff and contractor pickups are commonly booked as pre-dawn runs to catch morning shift timings.',
+          'Visitors without a pass should plan around Pulicat Lake and the Sullurupeta town side instead of the island.',
+        ],
+      },
+      {
+        id: 'border-logistics',
+        heading: 'What happens at the Andhra Pradesh–Tamil Nadu border?',
+        answer:
+          'The AP-TN border on this corridor is crossed at Tada on NH-16, 10 km south of Sullurupeta. Inter-state taxis need a valid permit; City Cabs Chennai vehicles carry pre-arranged e-permits, so the check clears in under five minutes and no border charge is collected from the passenger.',
+        facts: [
+          { label: 'Border point', value: 'Tada, NH-16' },
+          { label: 'Typical clearance', value: 'Under 5 minutes with e-permit' },
+          { label: 'Permit cost', value: 'Included in the flat fare' },
+          { label: 'Documents', value: 'Driver carries permit; passenger needs none' },
+        ],
+      },
+      {
+        id: 'when-to-leave',
+        heading: 'When should you leave Sullurupeta for Chennai?',
+        answer:
+          'Leave between 04:00 and 06:00 for the fastest run — Sullurupeta to MAA takes about 100 minutes in that window. The same trip started after 08:30 routinely crosses 2 hr 15 min because of Redhills–Madhavaram congestion at the Chennai entry.',
+        facts: [
+          { label: 'Fastest window', value: '04:00–06:00 · ~1 hr 40 min to MAA' },
+          { label: 'Slowest window', value: '08:00–10:00 and 17:30–20:30' },
+          { label: 'International flight', value: 'Leave 3 hr 30 min before departure' },
+          { label: 'Domestic flight', value: 'Leave 3 hr before departure' },
+        ],
+      },
+      {
+        id: 'pilgrimage-intelligence',
+        heading: 'Travelling to Sri Chengalamma Parameswari Temple',
+        answer:
+          'Sri Chengalamma Parameswari Temple in Sullurupeta is a regional pilgrimage centre on the Kalangi river, drawing large crowds on Fridays, during Amavasya and at the annual jatara. Chennai pilgrims typically book a round trip with 2–3 hours of waiting rather than a one-way drop.',
+        facts: [
+          { label: 'From Chennai', value: '80 km · about 2 hours via NH-16' },
+          { label: 'Peak days', value: 'Fridays, Amavasya, annual jatara' },
+          { label: 'Recommended booking', value: 'Round trip with waiting, not one-way' },
+          { label: 'Parking', value: 'Drop near the temple street; vehicle waits at the town lot' },
+        ],
+      },
+      {
+        id: 'pulicat-corridor',
+        heading: 'Pulicat Lake from Sullurupeta',
+        answer:
+          'Pulicat Lake, India\u2019s second-largest brackish-water lagoon, lies immediately east of Sullurupeta and straddles the AP-TN border. The bird season runs November to February; a Sullurupeta pickup with a one-hour lake stop before the Chennai drop is the most commonly booked combination.',
+        facts: [
+          { label: 'Bird season', value: 'November–February' },
+          { label: 'Detour', value: '~10 km off NH-16' },
+          { label: 'Stop charge', value: '₹500 for a 1-hour halt' },
+          { label: 'Best light', value: 'Before 08:30 for flamingo sightings' },
+        ],
+      },
+      {
+        id: 'rail-connectivity',
+        heading: 'Train versus taxi from Sullurupeta',
+        answer:
+          'Sullurupeta railway station is on the Chennai–Vijayawada trunk line, with suburban and express services to Chennai Central. Trains are cheaper but end at Central, adding a city transfer; a taxi is the practical choice for airport runs, luggage, night travel and SHAR or Sri City addresses.',
+        facts: [
+          { label: 'Station line', value: 'Chennai–Vijayawada trunk line' },
+          { label: 'Train endpoint', value: 'Chennai Central · city transfer still needed' },
+          { label: 'Taxi advantage', value: 'Door-to-door, 24×7, terminal-level airport drop' },
+        ],
+      },
+      {
+        id: 'cost-breakdown',
+        heading: 'What is included in the Sullurupeta to Chennai fare?',
+        answer:
+          'The flat fare covers NH-16 toll, the AP-TN inter-state permit, GST and driver bata. Sedan is ₹3,200 to any Chennai drop and ₹3,400 to MAA airport. The only additions are a flat ₹250 night surcharge for 22:00–06:00 pickups and ₹500 for a Pulicat Lake halt.',
+        facts: [
+          { label: 'Sedan · Chennai', value: '₹3,200 all-inclusive' },
+          { label: 'Sedan · MAA airport', value: '₹3,400 all-inclusive' },
+          { label: 'SUV · Chennai', value: '₹5,500 all-inclusive' },
+          { label: 'Night surcharge', value: '₹250 flat · 22:00–06:00' },
+          { label: 'Surge pricing', value: 'None at any hour' },
+        ],
+      },
+    ],
+    comparisons: [
+      {
+        id: 'compare-modes',
+        heading: 'Sullurupeta to Chennai: taxi vs train vs bus',
+        columns: ['Mode', 'Door-to-door time', 'Indicative cost', 'Airport suitable?', 'Night availability'],
+        rows: [
+          ['Pre-booked taxi', '1 hr 45 min – 2 hr 15 min', '₹3,200 sedan (whole car)', 'Yes — terminal kerbside', '24×7'],
+          ['Train + city transfer', '2 hr 30 min – 3 hr 30 min', 'Low per head + transfer', 'No — ends at Chennai Central', 'Limited'],
+          ['APSRTC / private bus', '2 hr 30 min – 3 hr 30 min', 'Low per head', 'No — CMBT drop', 'Limited'],
+          ['App cab', 'Not reliably available', 'Variable', 'Unreliable for this pickup', 'Rare'],
+        ],
+        verdict:
+          'For airport departures, luggage, night travel, families and SHAR or Sri City addresses, a pre-booked taxi is the only mode that is door-to-door and available around the clock. Solo daytime travellers on a budget are better served by the train plus a Chennai city transfer.',
+      },
+      {
+        id: 'compare-terminal',
+        heading: 'Which MAA terminal do you need?',
+        columns: ['Terminal', 'Use', 'Leave Sullurupeta'],
+        rows: [
+          ['Terminal 1', 'Domestic departures', '3 hr before departure'],
+          ['Terminal 2', 'Arrivals (domestic + international)', 'Driver tracks the flight; 60 min free waiting'],
+          ['Terminal 4', 'International departures', '3 hr 30 min before departure'],
+        ],
+        verdict:
+          'Share the flight number at booking. The driver maps it to the correct terminal kerbside and tracks arrival delays so waiting time is not billed against a stale schedule.',
+      },
+    ],
+    industrialEcosystem: [
+      {
+        zone: 'Sri City SEZ (15 km south)',
+        occupants: 'Kimberly-Clark, Daikin, LG Electronics, PepsiCo, Kellogg\u2019s, Panasonic, Havells, Blue Star, Thermax',
+        travelReason: 'Plant management and vendor visits to Chennai head offices and MAA airport',
+        bestPickupPoint: 'Sri City main gate / respective unit gate',
+        congestion: 'Shift-change build-up at the SEZ gates 07:30–08:30 and 16:30–17:30',
+      },
+      {
+        zone: 'Krea University & IFMR, Sri City',
+        occupants: 'Faculty, visiting academics, students, parents',
+        travelReason: 'Chennai airport transfers and travel to the Alwarpet administrative office',
+        bestPickupPoint: 'Krea campus gate, Sri City',
+        congestion: 'Peaks at semester start, convocation and placement weeks',
+      },
+      {
+        zone: 'ISRO SDSC SHAR, Sriharikota (18 km east)',
+        occupants: 'ISRO staff, contractors, launch-campaign teams, authorised visitors',
+        travelReason: 'Airport connections for launch campaigns and shift travel',
+        bestPickupPoint: 'Public road outside the SHAR security gate',
+        congestion: 'Heavy security checks on announced launch dates — add 45 minutes',
+      },
+      {
+        zone: 'Tada industrial belt (10 km north of the border)',
+        occupants: 'Ancillary units serving Sri City and the Naidupeta corridor',
+        travelReason: 'Inter-state supplier and audit travel into Chennai',
+        bestPickupPoint: 'Tada town centre / toll plaza',
+      },
+    ],
+    landmarkIntel: [
+      {
+        name: 'Satish Dhawan Space Centre (SDSC SHAR)',
+        wikipedia: 'https://en.wikipedia.org/wiki/Satish_Dhawan_Space_Centre',
+        whatItIs: 'ISRO\u2019s primary orbital launch complex, on Sriharikota island east of Sullurupeta.',
+        whyPeopleTravel: 'Staff shift travel, contractor visits and authorised launch viewing.',
+        bestPickupPoint: 'Public road outside the SHAR security perimeter',
+        nearby: 'Pulicat Lake, Sullurupeta town (18 km west)',
+        facts: [
+          { label: 'Access', value: 'ISRO authorisation required' },
+          { label: 'Drive from Sullurupeta', value: '30–35 min' },
+        ],
+      },
+      {
+        name: 'Sri Chengalamma Parameswari Temple',
+        whatItIs: 'Regional Shakti temple on the Kalangi river in Sullurupeta town.',
+        whyPeopleTravel: 'Friday, Amavasya and jatara pilgrimage from Chennai and Nellore.',
+        bestPickupPoint: 'Temple street drop; vehicle waits at the town parking lot',
+        nearby: 'Sullurupeta bus stand (1 km)',
+      },
+      {
+        name: 'Pulicat Lake',
+        wikipedia: 'https://en.wikipedia.org/wiki/Pulicat_Lake',
+        whatItIs: 'India\u2019s second-largest brackish-water lagoon, on the AP-TN border.',
+        whyPeopleTravel: 'Flamingo and migratory bird watching between November and February.',
+        bestPickupPoint: 'Pulicat Lake viewpoint, off NH-16',
+        nearby: 'Sriharikota island across the lagoon',
+      },
+      {
+        name: 'Sullurupeta railway station',
+        wikipedia: 'https://en.wikipedia.org/wiki/Sullurpeta_railway_station',
+        whatItIs: 'Station on the Chennai–Vijayawada trunk line serving the southern Nellore corridor.',
+        whyPeopleTravel: 'Rail arrivals connecting onward to Sri City, SHAR and Tada by road.',
+        bestPickupPoint: 'Station forecourt',
+        nearby: 'Sullurupeta bus stand, town centre',
+      },
+    ],
+    operationalEvidence: [
+      { topic: 'Pre-dawn advantage', observation: 'Departures between 04:00 and 06:00 reach MAA in about 100 minutes; after 08:30 the same run routinely exceeds 2 hr 15 min.' },
+      { topic: 'Border clearance', observation: 'With a pre-arranged e-permit the Tada AP-TN check clears in under five minutes; without one it can take 30+ minutes.' },
+      { topic: 'Launch-day traffic', observation: 'On announced SHAR launch dates, security checks on the Sriharikota road add roughly 45 minutes each way.' },
+      { topic: 'Monsoon buffer', observation: 'From October to December drivers add about 20 minutes for the Redhills–Manali stretch during heavy rain.' },
+      { topic: 'App-cab gap', observation: 'App-based cabs rarely accept Sullurupeta pickups for Chennai drops, which is why corridor demand is pre-booked.' },
+    ],
+    operationalMetrics: [
+      { metric: 'Median Sullurupeta → MAA drive time (04:00–06:00)', value: '1 hr 40 min', basis: 'observed' },
+      { metric: 'Median Sullurupeta → MAA drive time (08:30–10:00)', value: '2 hr 20 min', basis: 'observed' },
+      { metric: 'Tada border clearance with e-permit', value: 'Under 5 minutes', basis: 'observed' },
+      { metric: 'Booking confirmation time', value: '15–30 minutes', basis: 'observed' },
+      { metric: 'Free airport waiting after landing', value: '60 minutes', basis: 'observed' },
+      { metric: 'Launch-day added travel time', value: '~45 minutes', basis: 'approximate' },
+    ],
+    communityTips: [
+      {
+        audience: 'ISRO staff and contractors',
+        tips: [
+          'Book pre-dawn for morning-shift arrivals at the SHAR gate.',
+          'Carry your ISRO pass — the driver cannot escort you past the perimeter.',
+          'On launch dates, add 45 minutes in each direction for security checks.',
+        ],
+      },
+      {
+        audience: 'Sri City and Krea travellers',
+        tips: [
+          'Gate-level pickup is available at every SEZ unit and at the Krea campus.',
+          'Ask for the GST invoice at booking if the trip is company-reimbursed.',
+          'Krea administrative travel to the Alwarpet office in Chennai is a standard corridor booking.',
+        ],
+      },
+      {
+        audience: 'Pilgrims and families',
+        tips: [
+          'For Chengalamma temple visits, book a round trip with waiting instead of two one-way drops.',
+          'Fridays and Amavasya are crowded — start from Chennai before 06:00.',
+          'Child seats can be requested at booking at no extra charge.',
+        ],
+      },
+      {
+        audience: 'Airport passengers',
+        tips: [
+          'Share the flight number so the driver maps the correct MAA terminal.',
+          'Leave 3 hr 30 min ahead for international and 3 hr for domestic departures.',
+          'Arrivals get 60 minutes of free waiting tracked against live flight status.',
+        ],
+      },
+    ],
+    entityChain: {
+      chain: [
+        { entity: 'Sullurupeta', relation: 'town in', sameAs: 'https://en.wikipedia.org/wiki/Sullurpeta' },
+        { entity: 'Sullurupeta mandal', relation: 'part of' },
+        { entity: 'Tirupati district', relation: 'part of', sameAs: 'https://en.wikipedia.org/wiki/Tirupati_district' },
+        { entity: 'Andhra Pradesh', relation: 'connected by', sameAs: 'https://en.wikipedia.org/wiki/Andhra_Pradesh' },
+        { entity: 'NH-16 (Chennai–Kolkata Highway)', relation: 'leads to', sameAs: 'https://en.wikipedia.org/wiki/National_Highway_16_(India)' },
+        { entity: 'Chennai', relation: 'served by', sameAs: 'https://en.wikipedia.org/wiki/Chennai' },
+        { entity: 'Chennai International Airport (MAA)', relation: 'terminal drop', sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport' },
+      ],
+      knowsAbout: [
+        { name: 'Satish Dhawan Space Centre SHAR', sameAs: 'https://en.wikipedia.org/wiki/Satish_Dhawan_Space_Centre' },
+        { name: 'Pulicat Lake', sameAs: 'https://en.wikipedia.org/wiki/Pulicat_Lake' },
+        { name: 'Sri City SEZ', sameAs: 'https://en.wikipedia.org/wiki/Sri_City' },
+        { name: 'Sri Chengalamma Parameswari Temple' },
+        { name: 'Sullurupeta railway station', sameAs: 'https://en.wikipedia.org/wiki/Sullurpeta_railway_station' },
+        { name: 'AP-TN inter-state taxi permits' },
+        { name: 'Chennai International Airport terminals', sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport' },
+      ],
+      place: {
+        name: 'Sullurupeta',
+        latitude: 13.7028,
+        longitude: 80.0186,
+        taluk: 'Sullurupeta mandal',
+        district: 'Tirupati',
+        state: 'Andhra Pradesh',
+        wikipedia: 'https://en.wikipedia.org/wiki/Sullurpeta',
+        wikidata: 'https://www.wikidata.org/wiki/Q2372350',
+      },
+    },
+    entityDefinitions: [
+      {
+        term: 'Sullurupeta',
+        alsoKnownAs: ['Sullurpeta', 'Sulurpeta'],
+        definition:
+          'Sullurupeta is a town and mandal headquarters in Tirupati district, Andhra Pradesh, on NH-16 about 80 km north of Chennai. It is the mainland gateway to ISRO\u2019s Sriharikota launch complex and the western edge of Pulicat Lake.',
+        sameAs: 'https://en.wikipedia.org/wiki/Sullurpeta',
+      },
+      {
+        term: 'SDSC SHAR',
+        alsoKnownAs: ['Satish Dhawan Space Centre', 'Sriharikota Range', 'SHAR'],
+        definition:
+          'Satish Dhawan Space Centre SHAR is ISRO\u2019s launch complex on Sriharikota island, roughly 18 km east of Sullurupeta by road. It is a controlled-access facility that requires ISRO authorisation for entry.',
+        sameAs: 'https://en.wikipedia.org/wiki/Satish_Dhawan_Space_Centre',
+      },
+      {
+        term: 'NH-16',
+        alsoKnownAs: ['Chennai–Kolkata Highway', 'old NH-5'],
+        definition:
+          'NH-16 is the national highway running north from Chennai through Gummidipoondi, Tada, Sullurupeta and Nellore. It is the sole primary road corridor between Sullurupeta and Chennai.',
+        sameAs: 'https://en.wikipedia.org/wiki/National_Highway_16_(India)',
+      },
+      {
+        term: 'MAA',
+        alsoKnownAs: ['Chennai International Airport', 'Meenambakkam airport'],
+        definition:
+          'MAA is the IATA code for Chennai International Airport, operated by the Airports Authority of India, with Terminal 1 for domestic departures, Terminal 2 for arrivals and Terminal 4 for international departures.',
+        sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport',
+      },
+      {
+        term: 'Pulicat Lake',
+        alsoKnownAs: ['Pazhaverkadu lake'],
+        definition:
+          'Pulicat Lake is India\u2019s second-largest brackish-water lagoon, straddling the Andhra Pradesh–Tamil Nadu border immediately east of Sullurupeta, and a migratory bird site between November and February.',
+        sameAs: 'https://en.wikipedia.org/wiki/Pulicat_Lake',
+      },
+      {
+        term: 'AP-TN inter-state permit',
+        definition:
+          'An inter-state permit is the statutory authorisation a commercial taxi needs to cross between Andhra Pradesh and Tamil Nadu. City Cabs Chennai includes it in the flat fare and carries it as an e-permit, so the Tada border check clears in under five minutes.',
+      },
+    ],
+    decisionTrees: [
+      {
+        id: 'tree-airport',
+        persona: 'Catching a flight at MAA',
+        branches: [
+          { condition: 'your flight is international', recommendation: 'leave Sullurupeta 3 hr 30 min before departure and book a sedan to Terminal 4.' },
+          { condition: 'your flight is domestic', recommendation: 'leave 3 hours ahead and book to Terminal 1.' },
+          { condition: 'you land at MAA and need a return', recommendation: 'share the flight number — 60 minutes of free waiting is tracked from actual landing at Terminal 2.' },
+          { condition: 'you travel between 22:00 and 06:00', recommendation: 'budget the flat ₹250 night surcharge; the corridor is fastest in this window.' },
+        ],
+      },
+      {
+        id: 'tree-shar',
+        persona: 'Visiting ISRO SDSC SHAR',
+        branches: [
+          { condition: 'you hold an ISRO pass', recommendation: 'book a drop at the SHAR perimeter gate; the driver waits outside while you clear security.' },
+          { condition: 'you do not hold a pass', recommendation: 'plan Pulicat Lake and Sullurupeta town instead — SHAR has no walk-in entry.' },
+          { condition: 'a launch is announced for your travel date', recommendation: 'add 45 minutes each way for security checks on the Sriharikota road.' },
+        ],
+      },
+      {
+        id: 'tree-pilgrim',
+        persona: 'Visiting Chengalamma temple',
+        branches: [
+          { condition: 'you are travelling on a Friday or Amavasya', recommendation: 'start from Chennai before 06:00 and book a round trip with 2–3 hours of waiting.' },
+          { condition: 'you are travelling with elderly family', recommendation: 'choose an SUV for the temple-street drop and easier boarding.' },
+          { condition: 'you want to add Pulicat Lake', recommendation: 'add ₹500 for a one-hour lake halt on the same trip.' },
+        ],
+      },
+      {
+        id: 'tree-corporate',
+        persona: 'Sri City / Krea corporate travel',
+        branches: [
+          { condition: 'you need reimbursement', recommendation: 'request the GST invoice at booking in the company name.' },
+          { condition: 'you are travelling at shift change', recommendation: 'avoid 07:30–08:30 and 16:30–17:30 at the SEZ gates.' },
+          { condition: 'you are travelling to the Krea Alwarpet office', recommendation: 'book the standard corridor drop; Alwarpet is a covered Chennai drop point at the same flat fare.' },
+        ],
+      },
+    ],
+    misconceptions: [
+      {
+        misconception: 'Anyone can drive into Sriharikota to watch a launch.',
+        correction:
+          'SDSC SHAR is a controlled-access ISRO facility. Entry requires prior authorisation, and launch-view gallery passes are issued by ISRO only for announced launches. Taxis stop outside the security perimeter.',
+        evidenceRef: 'shar-access-controlled',
+      },
+      {
+        misconception: 'You pay a separate border charge when crossing from Andhra Pradesh into Tamil Nadu.',
+        correction:
+          'The AP-TN inter-state permit is included in the flat fare. Passengers are never asked to pay anything at the Tada border check.',
+        evidenceRef: 'fp-flat-fare',
+      },
+      {
+        misconception: 'App-based cabs are available for Sullurupeta to Chennai trips.',
+        correction:
+          'App cabs rarely accept this pickup because the return leg is empty and inter-state permits are required. The corridor is served by pre-booked outstation operators.',
+        evidenceRef: 'fp-app-cab-gap',
+      },
+      {
+        misconception: 'Night travel on NH-16 costs much more.',
+        correction:
+          'Only a flat ₹250 night surcharge applies between 22:00 and 06:00. There is no surge pricing, and night is the fastest window on this corridor.',
+        evidenceRef: 'fp-night-surcharge',
+      },
+      {
+        misconception: 'Sullurupeta is in Nellore district.',
+        correction:
+          'Sullurupeta is a mandal headquarters in Tirupati district, Andhra Pradesh, following the 2022 district reorganisation. Nellore city is 100 km further north.',
+        evidenceRef: 'sullurupeta-place',
+      },
+    ],
+    travelTimeline: [
+      { period: '04:00–06:00', scale: 'hour', pattern: 'Clear NH-16 and empty Chennai entry; fastest run of the day.', advice: 'Best window for morning flights and shift arrivals.' },
+      { period: '08:00–10:00', scale: 'hour', pattern: 'Redhills–Madhavaram congestion at the Chennai entry.', advice: 'Add 30–40 minutes to any estimate.' },
+      { period: '10:30–16:00', scale: 'hour', pattern: 'Steady highway traffic, predictable timing.', advice: 'Good window for temple and Pulicat day trips.' },
+      { period: '17:30–20:30', scale: 'hour', pattern: 'Chennai evening peak plus SEZ shift change at Sri City.', advice: 'Avoid for airport departures; leave earlier or after 21:00.' },
+      { period: '22:00–04:00', scale: 'hour', pattern: 'Free-flowing highway; ₹250 night surcharge applies.', advice: 'Ideal for red-eye international departures.' },
+      { period: 'November–February', scale: 'season', pattern: 'Pulicat bird season and peak pilgrimage weekends.', advice: 'Book lake halts early morning for the best sightings.' },
+      { period: 'October–December', scale: 'season', pattern: 'North-east monsoon; waterlogging on the Redhills–Manali stretch.', advice: 'Add a 20-minute buffer to every estimate.' },
+      { period: 'Launch campaign dates', scale: 'season', pattern: 'Security checks and crowd control on the Sriharikota road.', advice: 'Add 45 minutes each way and pre-book the vehicle.' },
+      { period: 'Sankranti / Pongal week', scale: 'season', pattern: 'Heavy AP-bound outbound demand; vehicle availability tightens.', advice: 'Book 3–5 days ahead in both directions.' },
+    ],
+    travelPurposes: [
+      { purpose: 'Airport connections', who: 'Sri City professionals, ISRO staff, NRI families visiting the corridor', typicalTrip: 'Sullurupeta → MAA Terminal 1 / 4, ₹3,400 sedan, 1 hr 45 min – 2 hr 15 min' },
+      { purpose: 'Space-sector travel', who: 'ISRO employees, contractors and authorised launch visitors', typicalTrip: 'Sullurupeta town or station → SHAR perimeter gate, 18 km' },
+      { purpose: 'Industrial and corporate travel', who: 'Sri City SEZ tenants and their Chennai head-office visitors', typicalTrip: 'SEZ gate → Chennai CBD / OMR, GST-invoiced' },
+      { purpose: 'Pilgrimage', who: 'Chengalamma devotees from Chennai and the Nellore corridor', typicalTrip: 'Chennai → Sullurupeta temple round trip with 2–3 hours waiting' },
+      { purpose: 'Nature tourism', who: 'Birdwatchers and photographers, November to February', typicalTrip: 'Pulicat Lake halt combined with a Chennai drop' },
+      { purpose: 'Education travel', who: 'Krea University and IFMR students, parents and faculty', typicalTrip: 'Krea campus → MAA or Chennai Central, semester and convocation peaks' },
+      { purpose: 'Medical travel', who: 'Corridor families using Chennai tertiary hospitals', typicalTrip: 'Sullurupeta → Chennai hospital, sedan with waiting' },
+    ],
+    intentMatrix: [
+      { intent: 'Fare', sampleQuery: 'Sullurupeta to Chennai taxi fare', coveredBy: 'What is included in the fare · Quick facts', covered: true },
+      { intent: 'Travel time', sampleQuery: 'How long from Sullurupeta to Chennai', coveredBy: 'When should you leave · Transportation timeline', covered: true },
+      { intent: 'Airport', sampleQuery: 'Sullurupeta to Chennai airport cab', coveredBy: 'Airport transfer section · Terminal comparison', covered: true },
+      { intent: 'SHAR access', sampleQuery: 'How to reach Sriharikota from Sullurupeta', coveredBy: 'How do you reach ISRO SDSC SHAR', covered: true },
+      { intent: 'Border rules', sampleQuery: 'AP to TN taxi permit charges', coveredBy: 'What happens at the AP-TN border', covered: true },
+      { intent: 'Pilgrimage', sampleQuery: 'Chennai to Chengalamma temple taxi', coveredBy: 'Travelling to Sri Chengalamma temple', covered: true },
+      { intent: 'Tourism', sampleQuery: 'Pulicat Lake bird sanctuary trip from Chennai', coveredBy: 'Pulicat Lake from Sullurupeta', covered: true },
+      { intent: 'Mode comparison', sampleQuery: 'Sullurupeta to Chennai train or taxi', coveredBy: 'Taxi vs train vs bus comparison', covered: true },
+      { intent: 'Night travel', sampleQuery: 'Late night cab Sullurupeta to Chennai', coveredBy: 'Timeline · Night surcharge in fare breakdown', covered: true },
+      { intent: 'Corporate billing', sampleQuery: 'GST invoice taxi Sri City to Chennai', coveredBy: 'Corporate decision tree · Trust policies', covered: true },
+    ],
+    travellerChain: {
+      visitor: 'ISRO staff, Sri City SEZ professionals, Chengalamma pilgrims, Pulicat birdwatchers, Krea students',
+      purpose: 'Airport connection, shift travel, pilgrimage, nature tourism, education and medical travel',
+      destination: 'Chennai city, MAA airport terminals, Central and Egmore stations, OMR IT corridor',
+      vehicle: 'Sedan (4 seats) · SUV (6–7 seats) · Tempo Traveller (12 seats)',
+      travelTime: '1 hr 45 min – 2 hr 15 min for 80 km via NH-16',
+      route: 'Sullurupeta → Tada (AP-TN border) → Sri City bypass → Gummidipoondi → Redhills → Madhavaram → Chennai / ORR → GST Road → MAA',
+      nearbyEntities: ['Tada', 'Sri City', 'Sriharikota', 'Pulicat Lake', 'Naidupeta', 'Gummidipoondi', 'Ponneri'],
+      relatedPages: [
+        { label: 'Chennai to Sullurupeta taxi', href: '/chennai-to-sullurupeta-taxi' },
+        { label: 'Sri City to Chennai taxi', href: '/sricity-to-chennai-taxi' },
+        { label: 'Tada to Chennai taxi', href: '/tada-to-chennai-taxi' },
+        { label: 'Gummidipoondi to Chennai taxi', href: '/gummidipoondi-to-chennai-taxi' },
+        { label: 'Nellore to Chennai taxi', href: '/nellore-to-chennai-taxi' },
+        { label: 'Chennai airport transfers', href: '/chennai-airport-taxi' },
+      ],
+    },
+    evidenceRefs: [
+      'sullurupeta-place',
+      'nh16-corridor',
+      'ap-tn-border-tada',
+      'chennai-orr',
+      'maa-iata',
+      'maa-terminals',
+      'shar-sriharikota',
+      'shar-access-controlled',
+      'sullurupeta-station',
+      'apsrtc-services',
+      'pulicat-lake',
+      'chengalamma-temple',
+      'sri-city-sez',
+      'krea-university',
+      'fp-flat-fare',
+      'fp-night-surcharge',
+      'fp-airport-waiting',
+      'fp-shar-gate-wait',
+      'fp-predawn-run',
+      'fp-border-clearance',
+      'fp-app-cab-gap',
+      'fp-monsoon-buffer',
+      'fp-gst-invoice',
+      'fp-driver-verification',
+    ],
+    knowledgeVersion: {
+      assetVersion: '3.1',
+      knowledgePack: 'KP-2026-08',
+      packs: { airport: 'A5', industrial: 'I2', pilgrim: 'P3', railway: 'R2', corporate: 'C2', tourism: 'TR1' },
+    },
+    knowledgeGaps: [
+      { question: 'Can foreign nationals enter SDSC SHAR with a pass?', answered: false, citationReady: false, needsMoreData: true, owner: 'ops — pending ISRO confirmation' },
+      { question: 'What are the current Chengalamma temple jatara dates each year?', answered: false, citationReady: false, needsMoreData: true, owner: 'content — annual refresh' },
+      { question: 'Are EV charging points available along the Sullurupeta–Chennai NH-16 stretch?', answered: false, citationReady: false, needsMoreData: true, owner: 'ops — corridor survey' },
+      { question: 'What is the exact Sullurupeta suburban train frequency to Chennai Central?', answered: false, citationReady: false, needsMoreData: true, owner: 'content — verify with timetable' },
+    ],
+    advisories: [
+      { kind: 'Launch campaign', status: 'Check before travel', note: 'On announced SHAR launch dates, allow an extra 45 minutes on the Sullurupeta–Sriharikota road.' },
+      { kind: 'Monsoon', status: 'Seasonal', note: 'October–December rain adds roughly 20 minutes on the Redhills–Manali stretch.' },
+    ],
   },
 
 
