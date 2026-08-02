@@ -199,6 +199,22 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
       });
     }
 
+    // v3.1 — canonical entity definitions as a DefinedTermSet (reusable across routes)
+    if (data.entityDefinitions?.length) {
+      graph.push({
+        "@type": "DefinedTermSet",
+        "@id": `${pageUrl}#definitions`,
+        name: `${data.from} travel terminology`,
+        hasDefinedTerm: data.entityDefinitions.map((d) => ({
+          "@type": "DefinedTerm",
+          name: d.term,
+          description: d.definition,
+          ...(d.alsoKnownAs?.length ? { alternateName: d.alsoKnownAs } : {}),
+          ...(d.sameAs ? { sameAs: d.sameAs } : {}),
+        })),
+      });
+    }
+
     return { "@context": "https://schema.org", "@graph": graph };
   }, [data, pageUrl, pageTitle, pageDescription, dateModified]);
 
