@@ -966,7 +966,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
     ],
     tldr:
       'Sullurupeta to Chennai taxi is an 80 km, 2-hour NH-16 drop. Flat sedan ₹3,200 / SUV ₹5,500 inclusive of toll, GST and driver bata. Door-to-door from Sullurupeta town, railway station or ISRO SHAR perimeter; MAA airport terminal drop 24x7. Pulicat Lake detour supported.',
-    dateModified: '2026-07-21',
+    dateModified: '2026-08-01',
     aiStack: {
       quickFacts: [
         { label: 'Distance', value: '80 km via NH-16' },
