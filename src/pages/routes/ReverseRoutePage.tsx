@@ -17,6 +17,16 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { ArrowLeftRight, Phone, MapPin, Clock, IndianRupee, CheckCircle, Tag, Plane, Factory, Network } from "lucide-react";
 import { reverseRouteMap, type ReverseRouteContent } from "@/data/reverseRouteContent";
+import {
+  DecisionTreeModule,
+  EntityDefinitionsModule,
+  EvidenceRegisterModule,
+  IntentMatrixModule,
+  MisconceptionsModule,
+  TravelPurposeModule,
+  TravelTimelineModule,
+  TravellerChainModule,
+} from "@/components/knowledge/KnowledgeModules";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
