@@ -78,6 +78,7 @@ Stable section IDs and headings, one canonical name per entity, strict H2/H3 hie
 Per-section Retrieval Probability and Citation Probability, plus separate depth scores for Knowledge Completeness, Decision Support, Operational, Airport, Industrial, Pilgrimage, Family-traveller and Corporate.
 
 **v3.1 additions:**
+
 - **Human Trust layer scored separately from AI Trust** — transparency, pricing clarity, safety, policies, driver verification, GST, corporate billing, waiting and cancellation each scored on their own.
 - **AI citation quality checklist** — every section must satisfy all six: answers exactly one question, contains one verifiable fact, names one canonical entity, carries one standalone answer, states one internal relationship, contains no marketing language. Enforced by the audit script, not by eye.
 - **AI retrieval test set** — 100+ real questions (SHAR access, airport before 6 AM, post-midnight taxi, best family vehicle, railway station pickup, temple trip, corporate billing, GST, night surcharge, airport waiting, Pulicat visit…) run against the page content. Every NO is logged as a defect with the exact missing fact.
@@ -124,4 +125,20 @@ Sullurpeta is the second consumer of this framework, not a bespoke page: any Gum
 - Every grounding fact resolves to a registered, sourced, verified evidence row
 - Search intent matrix fully covered; every retrieval-test NO logged in the gap report
 - No route-specific JSX added for anything a generic module could render
-- TypeScript passes; in-browser render check; no duplicate schema nodes
+- TypeScript passes; in-browser render check; no duplicate schema nodes  
+  
+1. Avoid hardcoding audit targets
+  You currently specify things like:
+  > Knowledge-asset score ≥ 85/100
+  Instead, I'd phrase it as:
+  > "Knowledge-asset score must improve measurably over the previous audited version, with no regression in any existing production route."
+  Why?
+  Because your scoring rubric may evolve. You don't want implementation blocked by an arbitrary threshold if the rubric changes.
+  ---
+  ## 2. Treat competitor analysis as inspiration, not a specification
+  In Module D, I'd add one sentence:
+  > "Competitor analysis is used only to identify topical gaps. Implementation must be based on independently verified information and first-party knowledge."
+  That keeps the project grounded and avoids accidental imitation.
+  ---
+  # One thing I would **not** change
+  The Evidence Register references sources like Wikipedia, Wikidata, NHAI, AAI, IRCTC, APSRTC, and first-party observations. That's a sensible mix for grounding. Just ensure that when you publish operational guidance, it reflects current, verifiable information rather than assuming those sources never change.

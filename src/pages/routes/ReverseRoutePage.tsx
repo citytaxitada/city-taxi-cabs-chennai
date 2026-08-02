@@ -17,6 +17,16 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { ArrowLeftRight, Phone, MapPin, Clock, IndianRupee, CheckCircle, Tag, Plane, Factory, Network } from "lucide-react";
 import { reverseRouteMap, type ReverseRouteContent } from "@/data/reverseRouteContent";
+import {
+  DecisionTreeModule,
+  EntityDefinitionsModule,
+  EvidenceRegisterModule,
+  IntentMatrixModule,
+  MisconceptionsModule,
+  TravelPurposeModule,
+  TravelTimelineModule,
+  TravellerChainModule,
+} from "@/components/knowledge/KnowledgeModules";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -185,6 +195,22 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
           name: s.heading,
           description: s.answer,
           url: `${pageUrl}#${s.id}`,
+        })),
+      });
+    }
+
+    // v3.1 — canonical entity definitions as a DefinedTermSet (reusable across routes)
+    if (data.entityDefinitions?.length) {
+      graph.push({
+        "@type": "DefinedTermSet",
+        "@id": `${pageUrl}#definitions`,
+        name: `${data.from} travel terminology`,
+        hasDefinedTerm: data.entityDefinitions.map((d) => ({
+          "@type": "DefinedTerm",
+          name: d.term,
+          description: d.definition,
+          ...(d.alsoKnownAs?.length ? { alternateName: d.alsoKnownAs } : {}),
+          ...(d.sameAs ? { sameAs: d.sameAs } : {}),
         })),
       });
     }
@@ -672,6 +698,19 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
                   </CardContent>
                 </Card>
               ) : null}
+
+              {/* ---- Knowledge Asset Engineering v3.1 — reusable modules ----
+                  Each renders only when the route supplies data; no route-specific JSX. */}
+              <EntityDefinitionsModule items={data.entityDefinitions} />
+              <DecisionTreeModule items={data.decisionTrees} />
+              <MisconceptionsModule items={data.misconceptions} />
+              <TravelTimelineModule items={data.travelTimeline} />
+              <TravelPurposeModule items={data.travelPurposes} />
+              <TravellerChainModule chain={data.travellerChain} />
+              <IntentMatrixModule rows={data.intentMatrix} />
+              <EvidenceRegisterModule refs={data.evidenceRefs} reviewDate={dateModified} />
+
+
 
               {/* AI Citation Reference Stack — additive, non-LCP */}
 
