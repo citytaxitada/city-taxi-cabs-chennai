@@ -83,6 +83,30 @@ export interface ReverseRouteContent {
   entityChain?: KnowledgeEntityChain;
   /** Optional advisory slots — render only when populated. */
   advisories?: KnowledgeAdvisory[];
+
+  // ---- Knowledge Asset Engineering v3.1 (reusable framework modules) ----
+  // Every field below is consumed by a generic module in
+  // src/components/knowledge/KnowledgeModules.tsx — no route-specific JSX.
+  /** Canonical definitions of the entities this page talks about. */
+  entityDefinitions?: KnowledgeEntityDefinition[];
+  /** If/then decision support per traveller persona. */
+  decisionTrees?: KnowledgeDecisionTree[];
+  /** Wrong beliefs corrected explicitly. */
+  misconceptions?: KnowledgeMisconception[];
+  /** Hour-of-day and season-of-year travel patterns. */
+  travelTimeline?: KnowledgeTimelineEntry[];
+  /** Why people travel this corridor at all. */
+  travelPurposes?: KnowledgeTravelPurpose[];
+  /** Search-intent coverage checklist (uncovered rows are defects). */
+  intentMatrix?: KnowledgeIntentRow[];
+  /** Traveller-side relationship chain, complementary to entityChain. */
+  travellerChain?: KnowledgeTravellerChain;
+  /** IDs into the shared AI Citation Evidence Register. */
+  evidenceRefs?: string[];
+  /** Knowledge/pack versioning for this page. */
+  knowledgeVersion?: KnowledgePacks;
+  /** Retrieval test-set gaps tracked as defects (never rendered). */
+  knowledgeGaps?: KnowledgeGap[];
 }
 
 export interface KnowledgeSection {
