@@ -1,6 +1,6 @@
 # Knowledge Asset Engineering v3.1 — gummidipoondi-to-chennai-taxi
 
-Knowledge depth score: **94/100** · corpus: **5720 words** of structured data · pack: **KP-2026-08** (current KP-2026-08)
+Knowledge depth score: **93/100** · corpus: **5720 words** of structured data · pack: **KP-2026-08** (current KP-2026-08)
 
 ## Rubric scores
 
@@ -27,7 +27,7 @@ Knowledge depth score: **94/100** · corpus: **5720 words** of structured data �
 | Travel purpose coverage | 92 |
 | Search intent matrix | 93 |
 | Traveller relationship chain | 92 |
-| Evidence register coverage | 97 |
+| Evidence register coverage | 70 |
 | Knowledge versioning | 95 |
 | Module G — gap discovery | 90 |
 
@@ -55,7 +55,7 @@ Knowledge depth score: **94/100** · corpus: **5720 words** of structured data �
 - [x] Every page carries a dated review signal
 - [x] Quick answer is standalone and quotable
 - [x] Entities defined canonically before use
-- [x] All grounding facts registered with a source
+- [ ] All grounding facts registered with a source
 - [x] No unverified facts referenced
 - [x] Pricing stated inclusively and identically everywhere
 - [x] Known unknowns tracked rather than invented
@@ -69,4 +69,4 @@ Knowledge depth score: **94/100** · corpus: **5720 words** of structured data �
 - OPEN — What is the current Kattupalli Port visitor access process for non-staff?
 
 ## Gaps below threshold (80)
-- None.
+- Evidence register coverage (70/100)

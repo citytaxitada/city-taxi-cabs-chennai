@@ -20,7 +20,7 @@ gummidipoondi-to-chennai-taxi,"Transportation timeline",93
 gummidipoondi-to-chennai-taxi,"Travel purpose coverage",92
 gummidipoondi-to-chennai-taxi,"Search intent matrix",93
 gummidipoondi-to-chennai-taxi,"Traveller relationship chain",92
-gummidipoondi-to-chennai-taxi,"Evidence register coverage",97
+gummidipoondi-to-chennai-taxi,"Evidence register coverage",70
 gummidipoondi-to-chennai-taxi,"Knowledge versioning",95
 gummidipoondi-to-chennai-taxi,"Module G — gap discovery",90
 sullurupeta-to-chennai-taxi,"Search intent expansion",100
@@ -47,27 +47,27 @@ sullurupeta-to-chennai-taxi,"Traveller relationship chain",92
 sullurupeta-to-chennai-taxi,"Evidence register coverage",97
 sullurupeta-to-chennai-taxi,"Knowledge versioning",95
 sullurupeta-to-chennai-taxi,"Module G — gap discovery",90
-sricity-to-chennai-taxi,"Search intent expansion",30
-sricity-to-chennai-taxi,"Information gain",40
-sricity-to-chennai-taxi,"Local knowledge graph",35
+sricity-to-chennai-taxi,"Search intent expansion",100
+sricity-to-chennai-taxi,"Information gain",100
+sricity-to-chennai-taxi,"Local knowledge graph",95
 sricity-to-chennai-taxi,"AI citation blocks",90
-sricity-to-chennai-taxi,"Decision support layer",25
-sricity-to-chennai-taxi,"Corporate transportation intelligence",35
+sricity-to-chennai-taxi,"Decision support layer",98
+sricity-to-chennai-taxi,"Corporate transportation intelligence",95
 sricity-to-chennai-taxi,"Airport intelligence",95
 sricity-to-chennai-taxi,"Route intelligence",90
-sricity-to-chennai-taxi,"Trust engineering",40
-sricity-to-chennai-taxi,"AI retrieval optimisation",55
-sricity-to-chennai-taxi,"Structured data depth",60
+sricity-to-chennai-taxi,"Trust engineering",92
+sricity-to-chennai-taxi,"AI retrieval optimisation",92
+sricity-to-chennai-taxi,"Structured data depth",98
 sricity-to-chennai-taxi,"Internal knowledge links",90
-sricity-to-chennai-taxi,"Human experience",40
-sricity-to-chennai-taxi,"Proprietary dataset layer",20
-sricity-to-chennai-taxi,"Future-proofing / AI memory",25
-sricity-to-chennai-taxi,"Canonical entity definitions",20
-sricity-to-chennai-taxi,"Misconception correction",20
-sricity-to-chennai-taxi,"Transportation timeline",20
-sricity-to-chennai-taxi,"Travel purpose coverage",20
-sricity-to-chennai-taxi,"Search intent matrix",20
-sricity-to-chennai-taxi,"Traveller relationship chain",25
-sricity-to-chennai-taxi,"Evidence register coverage",15
-sricity-to-chennai-taxi,"Knowledge versioning",20
-sricity-to-chennai-taxi,"Module G — gap discovery",25
+sricity-to-chennai-taxi,"Human experience",92
+sricity-to-chennai-taxi,"Proprietary dataset layer",94
+sricity-to-chennai-taxi,"Future-proofing / AI memory",90
+sricity-to-chennai-taxi,"Canonical entity definitions",96
+sricity-to-chennai-taxi,"Misconception correction",94
+sricity-to-chennai-taxi,"Transportation timeline",93
+sricity-to-chennai-taxi,"Travel purpose coverage",92
+sricity-to-chennai-taxi,"Search intent matrix",93
+sricity-to-chennai-taxi,"Traveller relationship chain",92
+sricity-to-chennai-taxi,"Evidence register coverage",70
+sricity-to-chennai-taxi,"Knowledge versioning",95
+sricity-to-chennai-taxi,"Module G — gap discovery",90
