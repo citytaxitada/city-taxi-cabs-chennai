@@ -673,6 +673,19 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
                 </Card>
               ) : null}
 
+              {/* ---- Knowledge Asset Engineering v3.1 — reusable modules ----
+                  Each renders only when the route supplies data; no route-specific JSX. */}
+              <EntityDefinitionsModule items={data.entityDefinitions} />
+              <DecisionTreeModule items={data.decisionTrees} />
+              <MisconceptionsModule items={data.misconceptions} />
+              <TravelTimelineModule items={data.travelTimeline} />
+              <TravelPurposeModule items={data.travelPurposes} />
+              <TravellerChainModule chain={data.travellerChain} />
+              <IntentMatrixModule rows={data.intentMatrix} />
+              <EvidenceRegisterModule refs={data.evidenceRefs} reviewDate={dateModified} />
+
+
+
               {/* AI Citation Reference Stack — additive, non-LCP */}
 
               {data.aiStack ? (
