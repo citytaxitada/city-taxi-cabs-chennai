@@ -1,6 +1,6 @@
 # Knowledge Asset Engineering v3.1 — sricity-to-chennai-taxi
 
-Knowledge depth score: **93/100** · corpus: **5880 words** of structured data · pack: **KP-2026-08** (current KP-2026-08)
+Knowledge depth score: **93/100** · corpus: **5899 words** of structured data · pack: **KP-2026-08** (current KP-2026-08)
 
 ## Rubric scores
 

@@ -41,16 +41,16 @@ No adoption gaps — every compared page implements the same module set.
 | Gate access | — | — | yes |
 | Industrial pickup | yes | — | — |
 | Mode comparison | yes | yes | yes |
-| Nearby towns | yes | — | yes |
+| Nearby towns | yes | yes | yes |
 | Night travel | yes | yes | yes |
 | Permit rules | yes | — | — |
 | Pilgrimage | — | yes | — |
 | Port access | yes | — | yes |
 | SHAR access | — | yes | — |
-| Tourism | — | yes | — |
+| Tourism | — | yes | yes |
 | Travel time | yes | yes | yes |
 
-Intents covered on at least one page but not all: Alternate airport, Border rules, Campus travel, Gate access, Industrial pickup, Nearby towns, Permit rules, Pilgrimage, Port access, SHAR access, Tourism. Each is either a genuine geography difference or a coverage defect — decide per page.
+Intents covered on at least one page but not all: Alternate airport, Border rules, Campus travel, Gate access, Industrial pickup, Permit rules, Pilgrimage, Port access, SHAR access, Tourism. Each is either a genuine geography difference or a coverage defect — decide per page.
 
 ## 3. Decision-tree personas — promotion candidates
 
@@ -86,25 +86,11 @@ Intents covered on at least one page but not all: Alternate airport, Border rule
 | A flat ₹250 night surcharge applies between 22:00 and 06:00. | gummidipoondi-to-chennai-taxi, sullurupeta-to-chennai-taxi |
 | MAA is the IATA code for Chennai International Airport, operated by the Airports Authority of India, with Terminal 1 for domestic departures, Terminal 2 for arr… | gummidipoondi-to-chennai-taxi, sullurupeta-to-chennai-taxi, sricity-to-chennai-taxi |
 | share the flight number — 60 minutes of free waiting is tracked from actual landing at Terminal 2. | gummidipoondi-to-chennai-taxi, sullurupeta-to-chennai-taxi, sricity-to-chennai-taxi |
-| },
-        ],
-      },
-    ],
-    misconceptions: [
-      {
-        misconception: | gummidipoondi-to-chennai-taxi, sricity-to-chennai-taxi |
 | International departures (Emirates, Singapore, Etihad, Air India, Malaysia Airlines) | sullurupeta-to-chennai-taxi, sricity-to-chennai-taxi |
-| ,
-        ],
-      },
-    ],
-    entityChain: {
-      chain: [
-        { entity: | sullurupeta-to-chennai-taxi, sricity-to-chennai-taxi |
 | An inter-state permit is the statutory authorisation a commercial taxi needs to cross between Andhra Pradesh and Tamil Nadu. | sullurupeta-to-chennai-taxi, sricity-to-chennai-taxi |
 | City Cabs Chennai includes it in the flat fare and carries it as an e-permit, so the Tada border check clears in under five minutes. | sullurupeta-to-chennai-taxi, sricity-to-chennai-taxi |
 
-8 sentence(s) appear verbatim on more than one page. Policy-level statements (fare inclusions, night surcharge, driver verification) are intentionally identical and must stay so; descriptive prose repeated across destinations is a uniqueness defect and should be rewritten per corridor.
+6 sentence(s) appear verbatim on more than one page. Policy-level statements (fare inclusions, night surcharge, driver verification) are intentionally identical and must stay so; descriptive prose repeated across destinations is a uniqueness defect and should be rewritten per corridor.
 
 ## 6. Framework actions
 

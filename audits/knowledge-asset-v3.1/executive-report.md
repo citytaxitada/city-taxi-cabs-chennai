@@ -76,7 +76,7 @@ Knowledge depth score: **93/100** · corpus: **5720 words** of structured data �
 
 # Knowledge Asset Engineering v3.1 — sullurupeta-to-chennai-taxi
 
-Knowledge depth score: **94/100** · corpus: **4737 words** of structured data · pack: **KP-2026-08** (current KP-2026-08)
+Knowledge depth score: **94/100** · corpus: **4754 words** of structured data · pack: **KP-2026-08** (current KP-2026-08)
 
 ## Rubric scores
 
@@ -152,7 +152,7 @@ Knowledge depth score: **94/100** · corpus: **4737 words** of structured data �
 
 # Knowledge Asset Engineering v3.1 — sricity-to-chennai-taxi
 
-Knowledge depth score: **93/100** · corpus: **5880 words** of structured data · pack: **KP-2026-08** (current KP-2026-08)
+Knowledge depth score: **93/100** · corpus: **5899 words** of structured data · pack: **KP-2026-08** (current KP-2026-08)
 
 ## Rubric scores
 
