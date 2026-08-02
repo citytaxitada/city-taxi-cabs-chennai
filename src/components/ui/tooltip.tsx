@@ -5,7 +5,20 @@ import { cn } from "@/lib/utils";
 
 const TooltipProvider = TooltipPrimitive.Provider;
 
-const Tooltip = TooltipPrimitive.Root;
+// Self-providing root: the app-level TooltipProvider lives inside the lazy
+// DeferredProviders subtree, so tooltips rendered elsewhere (page content,
+// admin panels) would otherwise throw "`Tooltip` must be used within
+// `TooltipProvider`". Radix Providers nest safely, so wrapping here is inert
+// when an outer provider already exists.
+const Tooltip = ({
+  children,
+  ...props
+}: React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Root>) => (
+  <TooltipPrimitive.Provider delayDuration={props.delayDuration ?? 200}>
+    <TooltipPrimitive.Root {...props}>{children}</TooltipPrimitive.Root>
+  </TooltipPrimitive.Provider>
+);
+
 
 const TooltipTrigger = TooltipPrimitive.Trigger;
 
