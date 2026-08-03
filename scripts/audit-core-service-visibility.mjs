@@ -1087,7 +1087,7 @@ w(
 
 ## Tier 0 — Click recovery on the existing funnel (weeks 1–2)
 
-F1, F4, Q1, Q2, Q3. Touches metadata only on pages already ranking inside position 20. **Expected:** most of the ~${Math.round(lost.filter((x) => x.g.position <= 20).reduce((a, x) => a + x.gap, 0)).toLocaleString()} lost clicks attributable to snippet weakness in the last 90 days.
+F0, F1, F4, Q1, Q2, Q3. F0 is build-configuration only; the rest touch metadata on pages already ranking inside position 20. **Expected:** most of the ~${Math.round(lost.filter((x) => x.g.position <= 20).reduce((a, x) => a + x.gap, 0)).toLocaleString()} lost clicks attributable to snippet weakness in the last 90 days, plus correct crawlable metadata on the ${shellPages.length} pre-render-gap URLs.
 
 ## Tier 1 — AI retrieval on the high-traffic templates (weeks 2–4)
 
