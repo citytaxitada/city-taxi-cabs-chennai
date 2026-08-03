@@ -566,7 +566,17 @@ for (const [v, arr] of dupOg) dupRows.push(["sitewide", "duplicate_og_title", v.
 for (const p of missingCanonical) dupRows.push(["sitewide", "missing_canonical", "", p.path, 1, "P0"]);
 for (const p of badCanonical) dupRows.push(["sitewide", "canonical_mismatch", p.canonical, p.path, 1, "P0"]);
 for (const p of noSchema) dupRows.push(["sitewide", "no_jsonld_entities", "", p.path, 1, "P1"]);
+for (const p of shellPages)
+  dupRows.push([
+    targetByPath.has(p.path) ? "top20" : "sitewide",
+    "prerender_missing",
+    "served as SPA shell — inherits index.html default title/description, no per-route canonical",
+    p.path,
+    1,
+    "P0",
+  ]);
 w("06-duplicate-analysis.csv", csv(dupRows));
+
 
 // 08 local entity
 w(
