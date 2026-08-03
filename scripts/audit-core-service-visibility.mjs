@@ -329,7 +329,7 @@ const targetByPath = new Map(targetPages.map((p) => [p.path, p]));
 
 let sitewidePages = targetPages;
 if (SITEWIDE) {
-  const rest = allPaths.filter((p) => !targetByPath.has(p));
+  const rest = allPaths.filter((p) => !targetByPath.has(p) && !p.endsWith(".xml"));
   console.log(`[core-audit] sitewide sweep: ${rest.length} additional URLs`);
   const more = await pool(rest, CONC, async (p) => parsePage(p, await fetchHtml(p)));
   sitewidePages = [...targetPages, ...more];
