@@ -1,0 +1,25 @@
+path,opportunity_score,reason,competitor_weakness,information_gain_available,evidence_backed,risk,priority
+/sri-city,98,Industrial/border corridor knowledge; aggregators carry no operational depth,No aggregator publishes gate/permit/shift data,expandable,partial,Low,P0
+/,85,High-volume commercial page; answer-first depth wins snippet + AIO,Aggregators publish fare tables only,expandable,partial,Low,P0
+/tariff,85,High-volume commercial page; answer-first depth wins snippet + AIO,Aggregators publish fare tables only,expandable,partial,Low,P0
+/tada-to-chennai-taxi,80,Industrial/border corridor knowledge; aggregators carry no operational depth,No aggregator publishes gate/permit/shift data,expandable,partial,Low,P0
+/sullurupeta-to-chennai-taxi,80,Industrial/border corridor knowledge; aggregators carry no operational depth,No aggregator publishes gate/permit/shift data,expandable,partial,Low,P0
+/gummidipoondi-to-chennai-taxi,80,Industrial/border corridor knowledge; aggregators carry no operational depth,No aggregator publishes gate/permit/shift data,expandable,partial,Low,P0
+/nellore-to-chennai-taxi,80,Industrial/border corridor knowledge; aggregators carry no operational depth,No aggregator publishes gate/permit/shift data,expandable,partial,Low,P0
+/ponneri-to-chennai-taxi,80,Industrial/border corridor knowledge; aggregators carry no operational depth,No aggregator publishes gate/permit/shift data,expandable,partial,Low,P0
+/sullurupeta,78,Industrial/border corridor knowledge; aggregators carry no operational depth,No aggregator publishes gate/permit/shift data,expandable,partial,Low,P0
+/chennai-to-nellore-taxi,74,Industrial/border corridor knowledge; aggregators carry no operational depth,No aggregator publishes gate/permit/shift data,expandable,partial,Low,P0
+/chennai-to-bangalore-taxi,65,High-volume commercial page; answer-first depth wins snippet + AIO,Aggregators publish fare tables only,expandable,partial,Low,P1
+/airport-transfers,63,High-volume commercial page; answer-first depth wins snippet + AIO,Aggregators publish fare tables only,expandable,partial,Low,P1
+/chennai-to-pondicherry-taxi,61,High-volume commercial page; answer-first depth wins snippet + AIO,Aggregators publish fare tables only,expandable,partial,Low,P1
+/contact,61,High-volume commercial page; answer-first depth wins snippet + AIO,Aggregators publish fare tables only,expandable,partial,Low,P1
+/one-way-cab-chennai,57,High-volume commercial page; answer-first depth wins snippet + AIO,Aggregators publish fare tables only,expandable,partial,Low,P1
+/corporate-cab-chennai,56,High-volume commercial page; answer-first depth wins snippet + AIO,Aggregators publish fare tables only,expandable,partial,Low,P1
+/chennai/velachery,56,High-volume commercial page; answer-first depth wins snippet + AIO,Aggregators publish fare tables only,expandable,partial,Low,P1
+/outstation-taxi-chennai,55,High-volume commercial page; answer-first depth wins snippet + AIO,Aggregators publish fare tables only,expandable,partial,Low,P1
+/sricity-to-chennai-taxi,55,High-volume commercial page; answer-first depth wins snippet + AIO,Aggregators publish fare tables only,expandable,partial,Low,P1
+/chennai/thiruvanmiyur,55,High-volume commercial page; answer-first depth wins snippet + AIO,Aggregators publish fare tables only,expandable,partial,Low,P1
+/chennai/porur,55,High-volume commercial page; answer-first depth wins snippet + AIO,Aggregators publish fare tables only,expandable,partial,Low,P1
+/chennai-to-vellore-taxi,54,High-volume commercial page; answer-first depth wins snippet + AIO,Aggregators publish fare tables only,expandable,partial,Low,P1
+/chennai/pallikaranai,54,High-volume commercial page; answer-first depth wins snippet + AIO,Aggregators publish fare tables only,expandable,partial,Low,P1
+/chennai-to-tirupati-taxi,52,High-volume commercial page; answer-first depth wins snippet + AIO,Aggregators publish fare tables only,expandable,partial,Low,P1

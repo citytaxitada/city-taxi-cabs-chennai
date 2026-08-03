@@ -1,0 +1,694 @@
+path,query,cluster,serp_type,impressions,clicks,ctr_pct,position
+/,outstation cabs chennai,Outstation,Traditional Search,668,3,0.4,8.4
+/,outstation cabs,Outstation,Traditional Search,310,1,0.3,24.4
+/,one way drop taxi,One way,Traditional Search,271,1,0.4,8.2
+/,cab service in chennai,Generic / brand,Traditional Search,206,0,0,25.7
+/,cab service chennai,Generic / brand,Traditional Search,178,0,0,22.8
+/,taxi service chennai,Generic / brand,Traditional Search,159,3,1.9,17.8
+/,outstation cabs from chennai,Outstation,Traditional Search,154,0,0,13.8
+/,call taxi chennai,Generic / brand,Traditional Search,146,0,0,19.8
+/,chennai cabs,Generic / brand,Traditional Search,137,0,0,21.8
+/,taxi service in chennai,Generic / brand,Traditional Search,134,0,0,23.6
+/,cabs in chennai,Generic / brand,Traditional Search,133,6,4.5,24.9
+/,chennai cab service,Generic / brand,Traditional Search,127,1,0.8,19.3
+/,outstation taxi,Outstation,Traditional Search,126,0,0,32
+/,outstation cab booking,Outstation,Traditional Search,108,0,0,29.6
+/,chennai taxi service,Generic / brand,Traditional Search,107,0,0,16.6
+/,drop taxi,One way,Traditional Search,106,2,1.9,57.4
+/,chennai cab,Generic / brand,Traditional Search,105,0,0,23.4
+/,cab services in chennai,Generic / brand,Traditional Search,103,1,1,24.4
+/,cheapest outstation cabs in chennai,Outstation,Traditional Search,100,0,0,4
+/,book a cab in chennai,Generic / brand,Traditional Search,99,0,0,25.3
+/,outstation car rental chennai,Outstation,Traditional Search,98,1,1,3.4
+/,chennai outstation cabs,Outstation,Traditional Search,94,2,2.1,3.9
+/,cabs to chennai,Generic / brand,Traditional Search,92,0,0,28.2
+/,sri city cab service,Generic / brand,Traditional Search,92,0,0,6.7
+/,city airport taxis,Airport,Traditional Search,84,0,0,3.7
+/,city cabs chennai,Generic / brand,Traditional Search,83,3,3.6,2.9
+/,one way drop taxi chennai,One way,Traditional Search,79,0,0,9.2
+/,cab rentals in anna nagar chennai,Generic / brand,Traditional Search,78,0,0,14.2
+/,chennai taxi,Generic / brand,Traditional Search,76,0,0,28.9
+/,outstation cab booking chennai,Outstation,Traditional Search,72,1,1.4,10.5
+/,oneway drop taxi,One way,Traditional Search,71,0,0,6.6
+/,chennai cabs service,Generic / brand,Traditional Search,70,0,0,22.8
+/,cabs service in chennai,Generic / brand,Traditional Search,65,0,0,24.1
+/,outstation taxi chennai,Outstation,Traditional Search,65,0,0,13
+/,cab in chennai,Generic / brand,Traditional Search,60,0,0,25.6
+/,best cab service in chennai for outstation,Outstation,Traditional Search,58,0,0,19.2
+/,taxi chennai,Generic / brand,Traditional Search,56,0,0,28.4
+/,cab to chennai,Generic / brand,Traditional Search,54,0,0,29.7
+/,intercity cabs,Outstation,Traditional Search,52,0,0,36.1
+/,cabs in chennai for outstation,Outstation,Traditional Search,50,4,8,4.5
+/,cab booking,Generic / brand,Traditional Search,48,0,0,5.9
+/,cab,Generic / brand,Traditional Search,47,0,0,3.9
+/,chennai taxi services,Generic / brand,Traditional Search,47,0,0,23.2
+/,gozo cabs,Generic / brand,Traditional Search,43,0,0,5.2
+/,taxi services in chennai,Generic / brand,Traditional Search,42,2,4.8,22.5
+/,outstation cab chennai,Outstation,Traditional Search,42,0,0,9.2
+/,chennai cabs for outstation,Outstation,Traditional Search,41,0,0,1.2
+/,chennai city taxi,Generic / brand,Traditional Search,41,0,0,14.8
+/,city taxi,Generic / brand,Traditional Search,39,0,0,3.1
+/,gozo cabs chennai,Generic / brand,Traditional Search,37,2,5.4,5.6
+/,chennai cab services,Generic / brand,Traditional Search,35,0,0,13.5
+/,cab booking chennai,Generic / brand,Traditional Search,34,1,2.9,23.1
+/,car service in anna nager,Generic / brand,Traditional Search,34,0,0,61
+/,outstation cab,Outstation,Traditional Search,34,0,0,25.1
+/,cab booking in chennai,Generic / brand,Traditional Search,31,0,0,28.6
+/,chennai cab booking,Generic / brand,Traditional Search,31,0,0,23
+/,outstation cab service,Outstation,Traditional Search,31,0,0,37.8
+/,one way taxi chennai,One way,Traditional Search,30,0,0,18.2
+/,outstation cabs in chennai,Outstation,Traditional Search,29,1,3.4,1.2
+/,cabs near me,Near me,Local Pack,29,0,0,3
+/tariff,cab fre,Generic / brand,Traditional Search,451,3,0.7,6.1
+/tariff,cab,Generic / brand,Traditional Search,214,1,0.5,8.8
+/tariff,cab fare,Price / tariff,Likely AI Overview / Featured Snippet,211,2,0.9,6
+/tariff,cab package in chennai,Generic / brand,Traditional Search,103,1,1,10.9
+/tariff,chennai taxi fare per km,Price / tariff,Likely AI Overview / Featured Snippet,87,6,6.9,5.7
+/tariff,govt approved taxi fare in chennai,Price / tariff,Likely AI Overview / Featured Snippet,71,11,15.5,6.2
+/tariff,outstation cabs tariff in chennai,Outstation,Traditional Search,66,0,0,4.7
+/tariff,chennai airport taxi fare,Airport,Likely AI Overview / Featured Snippet,63,0,0,18.2
+/tariff,chennai cab,Generic / brand,Traditional Search,63,0,0,9.4
+/tariff,taxi charges per km in chennai,Price / tariff,Likely AI Overview / Featured Snippet,50,1,2,5.8
+/tariff,chennai taxi rates,Price / tariff,Likely AI Overview / Featured Snippet,49,0,0,4.8
+/tariff,car per km rate in chennai,Price / tariff,Likely AI Overview / Featured Snippet,45,3,6.7,5.4
+/tariff,maxi cab price,Price / tariff,Likely AI Overview / Featured Snippet,44,0,0,7.4
+/tariff,taxi rate per km in chennai,Price / tariff,Likely AI Overview / Featured Snippet,43,2,4.7,6.9
+/tariff,cab charges per km,Price / tariff,Likely AI Overview / Featured Snippet,43,0,0,6.4
+/tariff,cab price per km,Price / tariff,Likely AI Overview / Featured Snippet,43,0,0,8.4
+/tariff,"""local_taxi"" lr 2026 tariff increase or fare update base per km",Price / tariff,Likely AI Overview / Featured Snippet,41,0,0,8.7
+/tariff,chennai airport taxi fare per km,Airport,Likely AI Overview / Featured Snippet,37,0,0,5.4
+/tariff,cab car price,Price / tariff,Likely AI Overview / Featured Snippet,36,1,2.8,6.9
+/tariff,drop taxi tariff,One way,Traditional Search,36,0,0,7.6
+/tariff,taxi fare per km in tamil nadu,Price / tariff,Likely AI Overview / Featured Snippet,33,0,0,7.7
+/tariff,chennai taxi fare,Price / tariff,Likely AI Overview / Featured Snippet,30,1,3.3,6.4
+/tariff,chennai drop taxi rates,One way,Likely AI Overview / Featured Snippet,30,0,0,9.5
+/tariff,one way taxi tariff,One way,Traditional Search,29,0,0,8.6
+/tariff,taxi car price in chennai,Price / tariff,Likely AI Overview / Featured Snippet,28,0,0,6.9
+/tariff,cab per km rate,Price / tariff,Likely AI Overview / Featured Snippet,27,0,0,5.1
+/tariff,cab rate per km,Price / tariff,Likely AI Overview / Featured Snippet,27,0,0,5.6
+/tariff,taxi fare chennai,Price / tariff,Likely AI Overview / Featured Snippet,25,1,4,5.9
+/tariff,drop taxi chennai price,One way,Likely AI Overview / Featured Snippet,24,1,4.2,9.5
+/tariff,tamil nadu taxi fare per km,Price / tariff,Likely AI Overview / Featured Snippet,24,1,4.2,8.8
+/tariff,cab outstation tariff chennai,Outstation,Traditional Search,24,0,0,5.5
+/tariff,chennai central to airport taxi fare,Airport,Likely AI Overview / Featured Snippet,24,0,0,9.5
+/tariff,taxi charges per km,Price / tariff,Likely AI Overview / Featured Snippet,24,0,0,6.8
+/tariff,airport taxi chennai charges,Airport,Likely AI Overview / Featured Snippet,23,0,0,12.9
+/tariff,chennai taxi,Generic / brand,Traditional Search,23,0,0,11
+/tariff,cab price,Price / tariff,Likely AI Overview / Featured Snippet,22,1,4.5,5.6
+/tariff,car travels rate per km,Price / tariff,Likely AI Overview / Featured Snippet,21,0,0,6
+/tariff,maxi cab,Generic / brand,Traditional Search,21,0,0,7.8
+/tariff,chennai airport taxi charges,Airport,Likely AI Overview / Featured Snippet,20,0,0,18.3
+/tariff,taxi fare,Price / tariff,Likely AI Overview / Featured Snippet,20,0,0,6.6
+/tariff,maxi cab chennai,Generic / brand,Traditional Search,19,0,0,7.3
+/tariff,cab charges,Price / tariff,Likely AI Overview / Featured Snippet,18,0,0,5.4
+/tariff,call taxi rate per km,Price / tariff,Likely AI Overview / Featured Snippet,18,0,0,7.5
+/tariff,taxi rate per km,Price / tariff,Likely AI Overview / Featured Snippet,18,0,0,8.3
+/tariff,cab booking chennai,Generic / brand,Traditional Search,17,1,5.9,9.7
+/tariff,taxi fare in chennai per km,Price / tariff,Likely AI Overview / Featured Snippet,17,1,5.9,4
+/tariff,taxi per km rate,Price / tariff,Likely AI Overview / Featured Snippet,17,1,5.9,8.6
+/tariff,chennai cabs for outstation,Outstation,Traditional Search,17,0,0,9.9
+/tariff,chennai cab booking,Generic / brand,Traditional Search,16,0,0,9.3
+/tariff,chennai cab rates,Price / tariff,Likely AI Overview / Featured Snippet,16,0,0,4.3
+/tariff,outstation taxi chennai,Outstation,Traditional Search,15,0,0,13.8
+/tariff,chennai cab fare,Price / tariff,Likely AI Overview / Featured Snippet,14,1,7.1,6.8
+/tariff,cab rates per km,Price / tariff,Likely AI Overview / Featured Snippet,14,0,0,6.6
+/tariff,chennai cabs,Generic / brand,Traditional Search,14,0,0,11.4
+/tariff,taxi fare from chennai airport to chennai central railway station,Airport,Likely AI Overview / Featured Snippet,14,0,0,8.5
+/tariff,cab charges for outstation,Outstation,Likely AI Overview / Featured Snippet,13,0,0,4.9
+/tariff,cabs to chennai,Generic / brand,Traditional Search,13,0,0,9.8
+/tariff,cab km rate,Price / tariff,Likely AI Overview / Featured Snippet,12,0,0,5.4
+/tariff,call taxi charges per km,Price / tariff,Likely AI Overview / Featured Snippet,12,0,0,7.3
+/tariff,taxi to chennai,Generic / brand,Traditional Search,12,0,0,9
+/airport-transfers,chennai airport taxi,Airport,Traditional Search,176,0,0,46.2
+/airport-transfers,chennai airport cab,Airport,Traditional Search,98,0,0,42.4
+/airport-transfers,chennai airport cab service,Airport,Traditional Search,79,0,0,45.7
+/airport-transfers,airport taxi chennai,Airport,Traditional Search,68,0,0,46
+/airport-transfers,cab in chennai airport,Airport,Traditional Search,68,0,0,44.5
+/airport-transfers,chennai airport taxi fare,Airport,Likely AI Overview / Featured Snippet,65,0,0,64.3
+/airport-transfers,chennai airport taxi service,Airport,Traditional Search,58,0,0,45.2
+/airport-transfers,book airport transfer taxi in chennai,Airport,Local Pack,52,0,0,42
+/airport-transfers,chennai airport transfers,Airport,Traditional Search,44,0,0,55.5
+/airport-transfers,chennai airport call taxi,Airport,Traditional Search,36,0,0,42.9
+/airport-transfers,chromepet to airport distance,Airport,Likely AI Overview / Featured Snippet,35,0,0,8.5
+/airport-transfers,taxi from chennai airport,Airport,Traditional Search,28,0,0,46.1
+/airport-transfers,chennai airport cabs,Airport,Traditional Search,22,0,0,44.9
+/airport-transfers,airport cabs chennai,Airport,Traditional Search,20,0,0,50.1
+/airport-transfers,airport drop taxi chennai,Airport,Traditional Search,20,0,0,47.4
+/airport-transfers,chennai airport pickup taxi,Airport,Traditional Search,20,0,0,46.5
+/airport-transfers,airport transfer chennai,Airport,Traditional Search,19,0,0,49.8
+/airport-transfers,chennai airport pickup service,Airport,Traditional Search,19,0,0,52.8
+/airport-transfers,chennai airport taxi booking,Airport,Traditional Search,19,0,0,48.7
+/airport-transfers,taxi service from chennai airport,Airport,Traditional Search,19,0,0,45.3
+/airport-transfers,airport drop chennai,Airport,Traditional Search,18,0,0,47.2
+/airport-transfers,cabs to chennai airport,Airport,Traditional Search,18,0,0,47.9
+/airport-transfers,chennai airport taxis,Airport,Traditional Search,18,0,0,51.7
+/airport-transfers,airport pickup chennai,Airport,Traditional Search,17,0,0,49.7
+/airport-transfers,airport pickup in chennai,Airport,Traditional Search,17,0,0,53.6
+/airport-transfers,cabs from chennai airport,Airport,Traditional Search,17,0,0,46.2
+/airport-transfers,chennai airport pickup and drop,Airport,Traditional Search,17,0,0,45.4
+/airport-transfers,chennai airport taxi pickup point,Airport,Traditional Search,17,0,0,59.4
+/airport-transfers,chennai airport transfer,Airport,Traditional Search,17,0,0,59.4
+/airport-transfers,taxi to chennai airport,Airport,Traditional Search,17,0,0,51.5
+/airport-transfers,airport taxi in chennai,Airport,Local Pack,16,0,0,53.2
+/airport-transfers,cab booking chennai airport,Airport,Traditional Search,16,0,0,49.8
+/airport-transfers,chennai airport pickup point,Airport,Traditional Search,16,0,0,60.8
+/airport-transfers,chennai airport taxi pickup,Airport,Traditional Search,16,0,0,49.4
+/airport-transfers,taxi chennai airport,Airport,Traditional Search,16,0,0,54.6
+/airport-transfers,airport pickup drop chennai,Airport,Traditional Search,15,0,0,43.4
+/airport-transfers,book cab from chennai airport,Airport,Traditional Search,15,0,0,39.9
+/airport-transfers,cab service in chennai airport,Airport,Traditional Search,15,0,0,49.1
+/airport-transfers,chennai airport pickup,Airport,Traditional Search,15,0,0,47.9
+/airport-transfers,chennai airport prepaid taxi,Airport,Traditional Search,15,0,0,67.3
+/airport-transfers,chennai international airport taxi service,Airport,Traditional Search,15,0,0,43.8
+/airport-transfers,chennai taxi to airport,Airport,Traditional Search,15,0,0,48.5
+/airport-transfers,taxi in chennai airport,Airport,Local Pack,15,0,0,57.7
+/airport-transfers,airport pickup service chennai,Airport,Traditional Search,14,0,0,55.3
+/airport-transfers,airport taxi service chennai,Airport,Traditional Search,14,0,0,50.9
+/airport-transfers,cabs chennai airport,Airport,Traditional Search,14,0,0,39.9
+/airport-transfers,chennai airport drop,Airport,Traditional Search,14,0,0,38.1
+/airport-transfers,chennai airport pickup charges,Airport,Likely AI Overview / Featured Snippet,14,0,0,36.7
+/airport-transfers,airport cab in chennai,Airport,Traditional Search,13,0,0,51.4
+/airport-transfers,airport taxi chennai india,Airport,Traditional Search,13,0,0,48.4
+/airport-transfers,cabs in chennai airport,Airport,Traditional Search,13,0,0,46.6
+/airport-transfers,chennai airport arrival pick up,Airport,Traditional Search,13,0,0,56
+/airport-transfers,chennai airport cab booking,Airport,Traditional Search,13,0,0,44.1
+/airport-transfers,chennai airport to pallikaranai distance,Airport,Likely AI Overview / Featured Snippet,13,0,0,7.1
+/airport-transfers,taxi at chennai airport,Airport,Traditional Search,13,0,0,54.5
+/airport-transfers,taxi service chennai airport,Airport,Traditional Search,13,0,0,47.7
+/airport-transfers,airport pickup and drop chennai,Airport,Traditional Search,12,0,0,43.3
+/airport-transfers,chennai airport drop taxi,Airport,Traditional Search,12,0,0,38.7
+/airport-transfers,chennai airport taxi services,Airport,Traditional Search,12,0,0,52.3
+/airport-transfers,taxis in chennai airport,Airport,Traditional Search,12,0,0,53.4
+/corporate-cab-chennai,corporate cab services in chennai,Corporate,Likely AI Overview / Featured Snippet,56,0,0,22.9
+/corporate-cab-chennai,daily office pickup and drop service in chennai price list,Price / tariff,Likely AI Overview / Featured Snippet,10,0,0,1
+/corporate-cab-chennai,corporate cabs in chennai,Corporate,Likely AI Overview / Featured Snippet,8,0,0,18.4
+/corporate-cab-chennai,employee transportation services in chennai,Industrial,Traditional Search,6,0,0,1
+/corporate-cab-chennai,cab service for corporate employees,Industrial,Likely AI Overview / Featured Snippet,4,0,0,8.3
+/corporate-cab-chennai,corporate cabs,Corporate,Likely AI Overview / Featured Snippet,3,0,0,1.3
+/corporate-cab-chennai,monthly cab service chennai,Generic / brand,Traditional Search,2,0,0,4
+/corporate-cab-chennai,single,Generic / brand,Traditional Search,1,1,100,1
+/corporate-cab-chennai,cab attachment in it company chennai,Corporate,Traditional Search,1,0,0,1
+/corporate-cab-chennai,corporate cab services,Corporate,Likely AI Overview / Featured Snippet,1,0,0,15
+/corporate-cab-chennai,daily basis,Generic / brand,Traditional Search,1,0,0,1
+/corporate-cab-chennai,daily cab service for office,Generic / brand,Traditional Search,1,0,0,1
+/corporate-cab-chennai,daily pickup and drop auto service in chennai,Generic / brand,Traditional Search,1,0,0,1
+/corporate-cab-chennai,monthly,Generic / brand,Traditional Search,1,0,0,7
+/corporate-cab-chennai,monthly cab service for office in chennai,Generic / brand,Traditional Search,1,0,0,2
+/corporate-cab-chennai,office ride,Generic / brand,Traditional Search,1,0,0,1
+/corporate-cab-chennai,yes,Generic / brand,Traditional Search,1,0,0,5
+/one-way-cab-chennai,one way taxi to chennai,One way,Traditional Search,71,0,0,51.6
+/one-way-cab-chennai,one way taxi chennai,One way,Traditional Search,57,0,0,44.2
+/one-way-cab-chennai,chennai one way taxi,One way,Traditional Search,34,0,0,34.9
+/one-way-cab-chennai,chennai oneway taxi,One way,Traditional Search,27,0,0,38.3
+/one-way-cab-chennai,one way cab chennai,One way,Traditional Search,21,0,0,34.8
+/one-way-cab-chennai,chennai one way drop taxi,One way,Traditional Search,18,0,0,33.2
+/one-way-cab-chennai,chennai to velankanni oneway taxi,One way,Traditional Search,18,0,0,71.8
+/one-way-cab-chennai,one way drop taxi chennai,One way,Traditional Search,15,0,0,42.7
+/one-way-cab-chennai,chennai to velankanni one way drop taxi,One way,Traditional Search,13,0,0,63.2
+/one-way-cab-chennai,chennai to kanyakumari oneway drop taxi,One way,Traditional Search,12,0,0,79
+/one-way-cab-chennai,chennai to velankanni oneway drop taxi,One way,Traditional Search,12,0,0,63.9
+/one-way-cab-chennai,chennai oneway cab,One way,Traditional Search,7,0,0,10.4
+/one-way-cab-chennai,chennai to kanyakumari oneway taxi,One way,Traditional Search,7,0,0,87.7
+/one-way-cab-chennai,chennai to viluppuram oneway taxi,One way,Traditional Search,6,0,0,86.7
+/one-way-cab-chennai,chennai oneway drop taxi,One way,Traditional Search,4,0,0,53
+/one-way-cab-chennai,chennai to kanyakumari one way drop taxi,One way,Traditional Search,4,0,0,78.3
+/one-way-cab-chennai,one way taxi in chennai,One way,Local Pack,4,0,0,47
+/one-way-cab-chennai,taxi to chennai,Generic / brand,Traditional Search,3,0,0,76
+/one-way-cab-chennai,cabs to chennai,Generic / brand,Traditional Search,2,0,0,46
+/one-way-cab-chennai,chennai taxi fare,Price / tariff,Likely AI Overview / Featured Snippet,2,0,0,78
+/one-way-cab-chennai,chennai to theni oneway taxi,One way,Traditional Search,2,0,0,84.5
+/one-way-cab-chennai,cab charges,Price / tariff,Likely AI Overview / Featured Snippet,1,0,0,6
+/one-way-cab-chennai,chennai to ooty one way drop taxi,One way,Traditional Search,1,0,0,92
+/one-way-cab-chennai,chennai to rameswaram oneway drop taxi,One way,Traditional Search,1,0,0,85
+/one-way-cab-chennai,chennai to rameswaram oneway taxi,One way,Traditional Search,1,0,0,77
+/one-way-cab-chennai,chennai to theni oneway drop taxi,One way,Traditional Search,1,0,0,80
+/one-way-cab-chennai,chennai to viluppuram oneway drop taxi,One way,Traditional Search,1,0,0,75
+/one-way-cab-chennai,one way cab,One way,Traditional Search,1,0,0,19
+/one-way-cab-chennai,one way drop taxi booking in chennai,One way,Traditional Search,1,0,0,43
+/one-way-cab-chennai,one way drop taxi in chennai,One way,Local Pack,1,0,0,27
+/one-way-cab-chennai,one way taxi,One way,Traditional Search,1,0,0,54
+/one-way-cab-chennai,one way taxi chennai airport,Airport,Traditional Search,1,0,0,75
+/one-way-cab-chennai,one way trip taxi chennai,One way,Traditional Search,1,0,0,50
+/outstation-taxi-chennai,outstation cabs chennai,Outstation,Traditional Search,9,0,0,66.9
+/outstation-taxi-chennai,outstation taxi chennai,Outstation,Traditional Search,5,0,0,86.2
+/outstation-taxi-chennai,outstation cabs from chennai,Outstation,Traditional Search,4,0,0,70.8
+/outstation-taxi-chennai,city cabs,Generic / brand,Traditional Search,1,0,0,1
+/outstation-taxi-chennai,outstation taxi in chennai,Outstation,Local Pack,1,0,0,73
+/sri-city,chennai to sri city distance,Generic / brand,Likely AI Overview / Featured Snippet,202,0,0,8.6
+/sri-city,sri city to chennai distance,Generic / brand,Likely AI Overview / Featured Snippet,189,0,0,10.4
+/sri-city,chennai to sricity distance,Generic / brand,Likely AI Overview / Featured Snippet,154,0,0,8.3
+/sri-city,gummidipoondi to sricity distance,Generic / brand,Likely AI Overview / Featured Snippet,121,0,0,9.1
+/sri-city,sri city to chennai,Generic / brand,Traditional Search,72,0,0,11.3
+/sri-city,chennai airport to krea university,Airport,Traditional Search,61,0,0,8.2
+/sri-city,chennai airport to sri city distance,Airport,Likely AI Overview / Featured Snippet,59,0,0,8.4
+/sri-city,sri city cab service,Generic / brand,Traditional Search,58,0,0,7.9
+/sri-city,chennai central to sri city distance,Generic / brand,Likely AI Overview / Featured Snippet,38,0,0,7.7
+/sri-city,sri city to gummidipoondi distance,Generic / brand,Likely AI Overview / Featured Snippet,37,0,0,8.5
+/sri-city,tada railway station to sri city distance,Generic / brand,Likely AI Overview / Featured Snippet,34,0,0,10.1
+/sri-city,krea university nearest airport,Airport,Traditional Search,29,0,0,9.9
+/sri-city,chennai to krea university distance,Industrial,Likely AI Overview / Featured Snippet,27,1,3.7,5.9
+/sri-city,tada to sricity distance,Generic / brand,Likely AI Overview / Featured Snippet,23,0,0,7.1
+/sri-city,sri city to chennai airport distance,Airport,Likely AI Overview / Featured Snippet,22,0,0,10.1
+/sri-city,gummidipoondi to sri city distance,Generic / brand,Likely AI Overview / Featured Snippet,21,0,0,7.7
+/sri-city,ponneri to sricity distance,Generic / brand,Likely AI Overview / Featured Snippet,21,0,0,6.1
+/sri-city,chennai airport to sri city tada distance,Airport,Likely AI Overview / Featured Snippet,19,0,0,7.1
+/sri-city,sricity to chennai distance,Generic / brand,Likely AI Overview / Featured Snippet,19,0,0,9.9
+/sri-city,chennai to sri city andhra pradesh distance,Generic / brand,Likely AI Overview / Featured Snippet,17,0,0,7.8
+/sri-city,distance between sri city and chennai,Generic / brand,Likely AI Overview / Featured Snippet,17,0,0,8.8
+/sri-city,redhills to sricity distance,Generic / brand,Likely AI Overview / Featured Snippet,17,0,0,5.6
+/sri-city,chennai to sri city distance by road,Generic / brand,Likely AI Overview / Featured Snippet,16,0,0,7.9
+/sri-city,tambaram to sri city distance,Generic / brand,Likely AI Overview / Featured Snippet,16,0,0,6.8
+/sri-city,how to reach sri city from chennai,Generic / brand,Likely AI Overview,15,0,0,10.3
+/sri-city,tada to sri city distance,Generic / brand,Likely AI Overview / Featured Snippet,15,0,0,6.7
+/sri-city,nearest railway station to sri city,Generic / brand,Traditional Search,14,0,0,11.1
+/sri-city,sri city taxi,Generic / brand,Traditional Search,13,0,0,8.5
+/sri-city,sri city distance from chennai,Generic / brand,Likely AI Overview / Featured Snippet,12,0,0,9
+/sri-city,krea university nearest railway station,Industrial,Traditional Search,11,0,0,10.5
+/sri-city,sri city andhra pradesh to chennai distance,Generic / brand,Likely AI Overview / Featured Snippet,11,0,0,9.5
+/sri-city,chennai to krea university,Industrial,Traditional Search,10,0,0,6.7
+/sri-city,sricity to kanchipuram distance,Generic / brand,Likely AI Overview / Featured Snippet,10,0,0,7.3
+/sri-city,chennai to sri city,Generic / brand,Traditional Search,8,0,0,11.4
+/sri-city,distance from chennai to sri city,Generic / brand,Likely AI Overview / Featured Snippet,8,0,0,7.8
+/sri-city,gummidipoondi to sri city,Generic / brand,Traditional Search,8,0,0,10.4
+/sri-city,sri city to chennai railway station distance,Generic / brand,Likely AI Overview / Featured Snippet,8,0,0,6.1
+/sri-city,sricity to gummidipoondi distance,Generic / brand,Likely AI Overview / Featured Snippet,8,0,0,7.3
+/sri-city,sri city,Generic / brand,Traditional Search,7,0,0,7.4
+/sri-city,sricity,Generic / brand,Traditional Search,7,0,0,3.7
+/sri-city,tirupati to krea university distance,Industrial,Likely AI Overview / Featured Snippet,7,0,0,10.6
+/sri-city,sri city to sriharikota distance,Generic / brand,Likely AI Overview / Featured Snippet,6,0,0,9.8
+/sri-city,chennai to sriharikota,Generic / brand,Traditional Search,5,0,0,5.8
+/sri-city,chennai to sriharikota distance,Generic / brand,Likely AI Overview / Featured Snippet,5,0,0,22.4
+/sri-city,sri city andhra pradesh,Generic / brand,Traditional Search,5,0,0,6.2
+/sri-city,krea university to chennai,Industrial,Traditional Search,4,0,0,7
+/sri-city,chennai airport to sricity,Airport,Traditional Search,3,0,0,10.3
+/sri-city,iiit sri city to chennai distance,Industrial,Likely AI Overview / Featured Snippet,3,0,0,8.3
+/sri-city,madhavaram to sricity distance,Generic / brand,Likely AI Overview / Featured Snippet,3,0,0,7.7
+/sri-city,sri city to tada distance,Generic / brand,Likely AI Overview / Featured Snippet,3,0,0,10.3
+/sri-city,sricity to chennai,Generic / brand,Traditional Search,3,0,0,21
+/sri-city,sricity to tada distance,Generic / brand,Likely AI Overview / Featured Snippet,3,0,0,11
+/sri-city,tada to sri city,Generic / brand,Traditional Search,3,0,0,23
+/sri-city,chennai to iiit sri city distance,Industrial,Likely AI Overview / Featured Snippet,2,0,0,6.5
+/sri-city,chennai to sriharikota distance by road,Generic / brand,Likely AI Overview / Featured Snippet,2,0,0,10
+/sri-city,kanchipuram to sricity distance,Generic / brand,Likely AI Overview / Featured Snippet,2,0,0,10.5
+/sri-city,nearest railway station to sri city andhra pradesh,Generic / brand,Traditional Search,2,0,0,13
+/sri-city,sri city distance,Generic / brand,Likely AI Overview / Featured Snippet,2,0,0,7
+/sri-city,sri city distance from my location,Generic / brand,Likely AI Overview / Featured Snippet,2,0,0,7.5
+/sri-city,sri city travels,Generic / brand,Traditional Search,2,0,0,12
+/sullurupeta,sullurupeta to sricity distance,Generic / brand,Likely AI Overview / Featured Snippet,66,0,0,9.7
+/sullurupeta,sricity to sullurupeta distance,Generic / brand,Likely AI Overview / Featured Snippet,31,0,0,10
+/sullurupeta,sullurupeta to chennai airport distance,Airport,Likely AI Overview / Featured Snippet,28,0,0,8.9
+/sullurupeta,sullurpet toll plaza to chennai distance,Generic / brand,Likely AI Overview / Featured Snippet,26,0,0,8.5
+/sullurupeta,sri city cab service,Generic / brand,Traditional Search,22,0,0,10.6
+/sullurupeta,sullurupeta to sri city distance,Generic / brand,Likely AI Overview / Featured Snippet,19,0,0,10.4
+/sullurupeta,sullurupeta railway station to sri city distance,Generic / brand,Likely AI Overview / Featured Snippet,11,0,0,8.9
+/sullurupeta,sri city sullurpet,Generic / brand,Traditional Search,6,0,0,13.3
+/sullurupeta,sri city taxi,Generic / brand,Traditional Search,6,0,0,55.8
+/sullurupeta,sullurupeta,Generic / brand,Traditional Search,6,0,0,3.7
+/sullurupeta,sullurupeta to sri city,Generic / brand,Traditional Search,5,0,0,9.8
+/sullurupeta,sri city to sullurupeta distance,Generic / brand,Likely AI Overview / Featured Snippet,4,0,0,10.3
+/sullurupeta,sullurpeta,Generic / brand,Traditional Search,3,0,0,3.7
+/sullurupeta,cab fee,Generic / brand,Traditional Search,1,0,0,6
+/sullurupeta,chennai,Generic / brand,Traditional Search,1,0,0,3
+/sullurupeta,from kanchipuram,Generic / brand,Traditional Search,1,0,0,8
+/sullurupeta,periyapalayam to tada distance,Generic / brand,Likely AI Overview / Featured Snippet,1,0,0,10
+/sullurupeta,sarasvati-travel-company.lovable.app,Corporate,Traditional Search,1,0,0,87
+/sullurupeta,sullurpet plaza (nh-16),Generic / brand,Traditional Search,1,0,0,11
+/sullurupeta,sullurupeta famous places,Generic / brand,Traditional Search,1,0,0,1
+/sullurupeta,sullurupeta to shar distance,Generic / brand,Likely AI Overview / Featured Snippet,1,0,0,8
+/sullurupeta,sulurpetta,Generic / brand,Traditional Search,1,0,0,8
+/sullurupeta,tollgate near me,Near me,Local Pack,1,0,0,11
+/nellore-to-chennai-taxi,nellore to chennai airport distance,Airport,Likely AI Overview / Featured Snippet,1,0,0,2
+/nellore-to-chennai-taxi,nellore to chennai airport distance by road,Airport,Likely AI Overview / Featured Snippet,1,0,0,35
+/chennai-to-pondicherry-taxi,chennai to pondicherry cab,Generic / brand,Traditional Search,329,0,0,32.6
+/chennai-to-pondicherry-taxi,chennai to pondicherry taxi,Generic / brand,Traditional Search,267,0,0,30.6
+/chennai-to-pondicherry-taxi,taxi from chennai to puducherry,Generic / brand,Traditional Search,146,0,0,33.1
+/chennai-to-pondicherry-taxi,chennai to pondicherry cab service,Generic / brand,Traditional Search,142,0,0,34.1
+/chennai-to-pondicherry-taxi,chennai to pondicherry one way taxi,One way,Traditional Search,126,0,0,34.1
+/chennai-to-pondicherry-taxi,chennai to pondicherry cab fare,Price / tariff,Likely AI Overview / Featured Snippet,107,0,0,27.2
+/chennai-to-pondicherry-taxi,chennai to pondicherry cabs,Generic / brand,Traditional Search,97,0,0,33.6
+/chennai-to-pondicherry-taxi,chennai to pondicherry taxi fare,Price / tariff,Likely AI Overview / Featured Snippet,97,0,0,24.5
+/chennai-to-pondicherry-taxi,cab from chennai to pondicherry,Generic / brand,Traditional Search,91,0,0,27.2
+/chennai-to-pondicherry-taxi,chennai to pondicherry taxi price,Price / tariff,Likely AI Overview / Featured Snippet,81,0,0,25.6
+/chennai-to-pondicherry-taxi,chennai pondicherry taxi,Generic / brand,Traditional Search,80,0,0,26.1
+/chennai-to-pondicherry-taxi,taxi from chennai to pondicherry,Generic / brand,Traditional Search,79,0,0,26.5
+/chennai-to-pondicherry-taxi,chennai pondicherry cab,Generic / brand,Traditional Search,74,0,0,29.1
+/chennai-to-pondicherry-taxi,chennai to pondicherry drop taxi,One way,Traditional Search,50,0,0,27.1
+/chennai-to-pondicherry-taxi,chennai to pondicherry oneway taxi,One way,Traditional Search,50,0,0,37.4
+/chennai-to-pondicherry-taxi,chennai to pondicherry one way drop taxi,One way,Traditional Search,47,0,0,37.2
+/chennai-to-pondicherry-taxi,chennai airport to pondicherry taxi fare,Airport,Likely AI Overview / Featured Snippet,45,0,0,48.1
+/chennai-to-pondicherry-taxi,chennai to pondicherry oneway drop taxi,One way,Traditional Search,27,0,0,32.1
+/chennai-to-pondicherry-taxi,chennai to pondicherry cab prices,Price / tariff,Likely AI Overview / Featured Snippet,23,0,0,39.9
+/chennai-to-pondicherry-taxi,taxi chennai to pondicherry,Generic / brand,Traditional Search,21,0,0,29.2
+/chennai-to-pondicherry-taxi,chennai to pondicherry car fare,Price / tariff,Likely AI Overview / Featured Snippet,19,0,0,6.4
+/chennai-to-pondicherry-taxi,cab service from chennai to pondicherry,Generic / brand,Traditional Search,13,0,0,44.4
+/chennai-to-pondicherry-taxi,chennai to pondicherry via mahabalipuram taxi,Generic / brand,Traditional Search,13,0,0,31.2
+/chennai-to-pondicherry-taxi,chennai airport to pondicherry taxi cost,Airport,Likely AI Overview / Featured Snippet,12,0,0,51.2
+/chennai-to-pondicherry-taxi,chennai to pondicherry one way taxi fare,One way,Likely AI Overview / Featured Snippet,12,0,0,22.1
+/chennai-to-pondicherry-taxi,chennai to pondicherry cab price,Price / tariff,Likely AI Overview / Featured Snippet,11,0,0,5.8
+/chennai-to-pondicherry-taxi,one way taxi fare chennai to pondicherry to velankanni,One way,Likely AI Overview / Featured Snippet,10,0,0,53.6
+/chennai-to-pondicherry-taxi,one way taxi fare from chennai to pondicherry,One way,Likely AI Overview / Featured Snippet,10,0,0,50
+/chennai-to-pondicherry-taxi,one way taxi fare chennai-pondicherry-velankanni,One way,Likely AI Overview / Featured Snippet,9,0,0,69.1
+/chennai-to-pondicherry-taxi,chennai to pondicherry car rental,Generic / brand,Traditional Search,8,0,0,49.4
+/chennai-to-pondicherry-taxi,chennai to pondicherry distance,Generic / brand,Likely AI Overview / Featured Snippet,8,0,0,2
+/chennai-to-pondicherry-taxi,one way taxi chennai mahabalipuram pondicherry,One way,Traditional Search,8,0,0,25.8
+/chennai-to-pondicherry-taxi,one way taxi fares from chennai to pondicherry,One way,Likely AI Overview / Featured Snippet,8,0,0,40.5
+/chennai-to-pondicherry-taxi,chennai airport to pondicherry cab fare,Airport,Likely AI Overview / Featured Snippet,7,0,0,36.9
+/chennai-to-pondicherry-taxi,chennai to pondicherry cab cost,Price / tariff,Likely AI Overview / Featured Snippet,7,0,0,15.6
+/chennai-to-pondicherry-taxi,taxi fare from chennai to pondicherry,Price / tariff,Likely AI Overview / Featured Snippet,7,0,0,1
+/chennai-to-pondicherry-taxi,drop taxi chennai to pondicherry,One way,Traditional Search,6,0,0,9.8
+/chennai-to-pondicherry-taxi,how to reach pondicherry,Generic / brand,Likely AI Overview,6,0,0,2.2
+/chennai-to-pondicherry-taxi,chennai airport to pondicherry distance,Airport,Likely AI Overview / Featured Snippet,5,0,0,2.2
+/chennai-to-pondicherry-taxi,chennai to pondicherry,Generic / brand,Traditional Search,5,0,0,2
+/chennai-to-pondicherry-taxi,best way to reach pondicherry,Generic / brand,Traditional Search,4,0,0,2
+/chennai-to-pondicherry-taxi,chennai airport to pondicherry taxi service,Airport,Traditional Search,4,0,0,30.8
+/chennai-to-pondicherry-taxi,one way drop taxi from chennai to pondicherry,One way,Traditional Search,4,0,0,47
+/chennai-to-pondicherry-taxi,pondicherry distance,Generic / brand,Likely AI Overview / Featured Snippet,4,0,0,2
+/chennai-to-pondicherry-taxi,chennai to pondicherry taxi service,Generic / brand,Traditional Search,3,0,0,20.7
+/chennai-to-pondicherry-taxi,how to go pondicherry,Generic / brand,Likely AI Overview,3,0,0,2
+/chennai-to-pondicherry-taxi,in pondicherry,Generic / brand,Traditional Search,3,0,0,8.7
+/chennai-to-pondicherry-taxi,nearest airport to pondicherry,Airport,Traditional Search,3,0,0,1.7
+/chennai-to-pondicherry-taxi,best way to travel from chennai to pondicherry,Generic / brand,Traditional Search,2,0,0,3
+/chennai-to-pondicherry-taxi,cab chennai to pondicherry,Generic / brand,Traditional Search,2,0,0,22.5
+/chennai-to-pondicherry-taxi,cab fare from chennai to pondicherry,Price / tariff,Likely AI Overview / Featured Snippet,2,0,0,1
+/chennai-to-pondicherry-taxi,cabs from chennai to pondicherry,Generic / brand,Traditional Search,2,0,0,1
+/chennai-to-pondicherry-taxi,chennai to pondicherry bus,Generic / brand,Traditional Search,2,0,0,2
+/chennai-to-pondicherry-taxi,chennai to pondicherry cab fare price,Price / tariff,Likely AI Overview / Featured Snippet,2,0,0,1
+/chennai-to-pondicherry-taxi,chennai to pondicherry train,Generic / brand,Traditional Search,2,0,0,2.5
+/chennai-to-pondicherry-taxi,chennai to puducherry,Generic / brand,Traditional Search,2,0,0,16.5
+/chennai-to-pondicherry-taxi,how to reach pondicherry from chandigarh,Generic / brand,Likely AI Overview,2,0,0,2
+/chennai-to-pondicherry-taxi,my location to pondicherry,Generic / brand,Traditional Search,2,0,0,2
+/chennai-to-pondicherry-taxi,pondicherry,Generic / brand,Traditional Search,2,0,0,7
+/chennai-to-pondicherry-taxi,pondicherry one day trip plan from chennai,Generic / brand,Traditional Search,2,0,0,4
+/chennai-to-vellore-taxi,chennai to vellore cabs,Generic / brand,Traditional Search,118,0,0,35.7
+/chennai-to-vellore-taxi,chennai to vellore taxi,Generic / brand,Traditional Search,103,0,0,28
+/chennai-to-vellore-taxi,cab from chennai to vellore,Generic / brand,Traditional Search,93,0,0,39.6
+/chennai-to-vellore-taxi,chennai to vellore drop taxi,One way,Traditional Search,83,0,0,24.8
+/chennai-to-vellore-taxi,chennai to vellore cab,Generic / brand,Traditional Search,70,0,0,32.7
+/chennai-to-vellore-taxi,chennai airport to vellore taxi fare,Airport,Likely AI Overview / Featured Snippet,60,0,0,39.8
+/chennai-to-vellore-taxi,taxi from chennai to vellore,Generic / brand,Traditional Search,59,0,0,34.2
+/chennai-to-vellore-taxi,chennai to vellore cab service,Generic / brand,Traditional Search,55,0,0,38.8
+/chennai-to-vellore-taxi,chennai vellore taxi,Generic / brand,Traditional Search,50,0,0,33.5
+/chennai-to-vellore-taxi,chennai airport to vellore taxi,Airport,Traditional Search,22,0,0,42.1
+/chennai-to-vellore-taxi,cab from chennai airport to vellore,Airport,Traditional Search,16,0,0,70.9
+/chennai-to-vellore-taxi,chennai to vellore taxi fare,Price / tariff,Likely AI Overview / Featured Snippet,11,0,0,23.4
+/chennai-to-vellore-taxi,chennai to vellore taxi distance,Generic / brand,Likely AI Overview / Featured Snippet,9,0,0,27.6
+/chennai-to-vellore-taxi,chennai to vellore one way taxi,One way,Traditional Search,6,0,0,32.7
+/chennai-to-vellore-taxi,chennai to vellore one way taxi fare,One way,Likely AI Overview / Featured Snippet,6,0,0,32.5
+/chennai-to-vellore-taxi,chennai airport to cmc vellore distance,Airport,Likely AI Overview / Featured Snippet,5,0,0,2.4
+/chennai-to-vellore-taxi,chennai to vellore cab fare,Price / tariff,Likely AI Overview / Featured Snippet,5,0,0,31.6
+/chennai-to-vellore-taxi,chennai airport to vit chennai campus distance,Airport,Likely AI Overview / Featured Snippet,2,0,0,2
+/chennai-to-vellore-taxi,chennai airport to vit vellore distance,Airport,Likely AI Overview / Featured Snippet,2,0,0,2
+/chennai-to-vellore-taxi,chennai to vellore cab price,Price / tariff,Likely AI Overview / Featured Snippet,2,0,0,1
+/chennai-to-vellore-taxi,chennai to vellore distance,Generic / brand,Likely AI Overview / Featured Snippet,2,0,0,2
+/chennai-to-vellore-taxi,chennai to vellore one way drop taxi,One way,Traditional Search,2,0,0,10
+/chennai-to-vellore-taxi,chennai to vellore taxi price,Price / tariff,Likely AI Overview / Featured Snippet,2,0,0,8
+/chennai-to-vellore-taxi,distance from vellore to chennai airport,Airport,Likely AI Overview / Featured Snippet,2,0,0,2
+/chennai-to-vellore-taxi,taxi fare from chennai to vellore,Price / tariff,Likely AI Overview / Featured Snippet,2,0,0,1
+/chennai-to-vellore-taxi,vellore to chennai airport distance,Airport,Likely AI Overview / Featured Snippet,2,0,0,2
+/chennai-to-vellore-taxi,yes,Generic / brand,Traditional Search,2,0,0,3
+/chennai-to-vellore-taxi,rapido cab,Generic / brand,Traditional Search,1,1,100,4
+/chennai-to-vellore-taxi,bangalore to vellore distance,Generic / brand,Likely AI Overview / Featured Snippet,1,0,0,2
+/chennai-to-vellore-taxi,chennai airport to cmc vellore,Airport,Traditional Search,1,0,0,2
+/chennai-to-vellore-taxi,chennai airport to vellore cmc distance,Airport,Likely AI Overview / Featured Snippet,1,0,0,2
+/chennai-to-vellore-taxi,chennai airport to vellore cmc hospital taxi fare,Airport,Likely AI Overview / Featured Snippet,1,0,0,11
+/chennai-to-vellore-taxi,chennai airport to vellore distance,Airport,Likely AI Overview / Featured Snippet,1,0,0,2
+/chennai-to-vellore-taxi,chennai airport to vellore institute of technology,Airport,Traditional Search,1,0,0,2
+/chennai-to-vellore-taxi,chennai airport to vit vellore,Airport,Traditional Search,1,0,0,2
+/chennai-to-vellore-taxi,chennai central to vellore golden temple distance,Pilgrimage,Likely AI Overview / Featured Snippet,1,0,0,2
+/chennai-to-vellore-taxi,chennai to cmc vellore taxi fare,Price / tariff,Likely AI Overview / Featured Snippet,1,0,0,1
+/chennai-to-vellore-taxi,chennai to vellore car booking,Generic / brand,Traditional Search,1,0,0,1
+/chennai-to-vellore-taxi,chennai to vellore distance by road,Generic / brand,Likely AI Overview / Featured Snippet,1,0,0,2
+/chennai-to-vellore-taxi,chennai to vellore taxi service,Generic / brand,Traditional Search,1,0,0,19
+/chennai-to-vellore-taxi,chennai to vit vellore,Generic / brand,Traditional Search,1,0,0,2
+/chennai-to-vellore-taxi,chennai to vit vellore distance,Generic / brand,Likely AI Overview / Featured Snippet,1,0,0,2
+/chennai-to-vellore-taxi,chennai vellore distance,Generic / brand,Likely AI Overview / Featured Snippet,1,0,0,2
+/chennai-to-vellore-taxi,distance from chennai airport to cmc vellore,Airport,Likely AI Overview / Featured Snippet,1,0,0,2
+/chennai-to-vellore-taxi,distance from chennai airport to vellore,Airport,Likely AI Overview / Featured Snippet,1,0,0,2
+/chennai-to-vellore-taxi,drop taxi chennai to vellore,One way,Traditional Search,1,0,0,11
+/chennai-to-vellore-taxi,estimated taxi fare,Price / tariff,Likely AI Overview / Featured Snippet,1,0,0,11
+/chennai-to-vellore-taxi,how to reach cmc vellore from chennai airport,Airport,Likely AI Overview,1,0,0,2
+/chennai-to-vellore-taxi,taxi from chennai airport to vellore,Airport,Traditional Search,1,0,0,6
+/chennai-to-vellore-taxi,toll,Generic / brand,Traditional Search,1,0,0,6
+/chennai-to-bangalore-taxi,chennai to bangalore cab,Generic / brand,Traditional Search,355,0,0,31
+/chennai-to-bangalore-taxi,chennai to bangalore taxi,Generic / brand,Traditional Search,280,0,0,32
+/chennai-to-bangalore-taxi,taxi from chennai to bangalore,Generic / brand,Traditional Search,142,0,0,32.4
+/chennai-to-bangalore-taxi,chennai to bangalore taxi fare,Price / tariff,Likely AI Overview / Featured Snippet,98,0,0,31.6
+/chennai-to-bangalore-taxi,chennai to bangalore cabs,Generic / brand,Traditional Search,92,0,0,33.5
+/chennai-to-bangalore-taxi,chennai bangalore taxi,Generic / brand,Traditional Search,83,0,0,33.2
+/chennai-to-bangalore-taxi,chennai to bangalore taxi service,Generic / brand,Traditional Search,78,0,0,34.5
+/chennai-to-bangalore-taxi,cab from chennai to bangalore,Generic / brand,Traditional Search,72,0,0,34.3
+/chennai-to-bangalore-taxi,chennai to bangalore drop taxi,One way,Traditional Search,71,0,0,31.6
+/chennai-to-bangalore-taxi,drop taxi chennai to bangalore,One way,Traditional Search,70,0,0,17.7
+/chennai-to-bangalore-taxi,chennai to bangalore one way drop taxi,One way,Traditional Search,69,0,0,33
+/chennai-to-bangalore-taxi,chennai to bangalore one way taxi,One way,Traditional Search,65,0,0,36.7
+/chennai-to-bangalore-taxi,chennai to bangalore oneway taxi,One way,Traditional Search,61,0,0,37.6
+/chennai-to-bangalore-taxi,chennai to bangalore oneway drop taxi,One way,Traditional Search,51,0,0,32.4
+/chennai-to-bangalore-taxi,chennai to bangalore distance,Generic / brand,Likely AI Overview / Featured Snippet,26,0,0,2
+/chennai-to-bangalore-taxi,one way drop taxi chennai to bangalore,One way,Traditional Search,16,0,0,9.5
+/chennai-to-bangalore-taxi,one way drop taxi chennai to bangalore price list,One way,Likely AI Overview / Featured Snippet,13,0,0,9.9
+/chennai-to-bangalore-taxi,drop taxi from chennai to bangalore,One way,Traditional Search,12,0,0,10.5
+/chennai-to-bangalore-taxi,chennai to bangalore one way taxi fare price,One way,Likely AI Overview / Featured Snippet,11,0,0,8.6
+/chennai-to-bangalore-taxi,drop taxi chennai to bangalore price,One way,Likely AI Overview / Featured Snippet,9,0,0,11.4
+/chennai-to-bangalore-taxi,one way taxi from chennai to bangalore,One way,Traditional Search,9,0,0,37.4
+/chennai-to-bangalore-taxi,chennai to bangalore drop taxi fare,One way,Likely AI Overview / Featured Snippet,6,0,0,8.5
+/chennai-to-bangalore-taxi,chennai to bangalore taxi distance,Generic / brand,Likely AI Overview / Featured Snippet,6,0,0,11.2
+/chennai-to-bangalore-taxi,chennai to bangalore cab price,Price / tariff,Likely AI Overview / Featured Snippet,5,0,0,14.4
+/chennai-to-bangalore-taxi,by car,Generic / brand,Traditional Search,4,0,0,8.8
+/chennai-to-bangalore-taxi,one way driver chennai to bangalore late evening,Night travel,Traditional Search,4,0,0,5.3
+/chennai-to-bangalore-taxi,chennai to bangalore car,Generic / brand,Traditional Search,3,0,0,60.3
+/chennai-to-bangalore-taxi,chennai to bangalore car rental,Generic / brand,Traditional Search,3,0,0,54.7
+/chennai-to-bangalore-taxi,one way cab from chennai to bangalore,One way,Traditional Search,3,0,0,19
+/chennai-to-bangalore-taxi,bangalore to chennai cab price,Price / tariff,Likely AI Overview / Featured Snippet,2,0,0,57.5
+/chennai-to-bangalore-taxi,best route from chennai to bangalore by car,Generic / brand,Traditional Search,2,0,0,2
+/chennai-to-bangalore-taxi,chennai to bangalore cab fare,Price / tariff,Likely AI Overview / Featured Snippet,2,0,0,40
+/chennai-to-bangalore-taxi,chennai to bangalore cab service,Generic / brand,Traditional Search,2,0,0,42.5
+/chennai-to-bangalore-taxi,one way taxi chennai to bangalore,One way,Traditional Search,2,0,0,1
+/chennai-to-bangalore-taxi,taxi fare from chennai to bangalore,Price / tariff,Likely AI Overview / Featured Snippet,2,0,0,12
+/chennai-to-bangalore-taxi,bangalore to chennai by road,Generic / brand,Traditional Search,1,0,0,7
+/chennai-to-bangalore-taxi,bangalore to chennai cab fare,Price / tariff,Likely AI Overview / Featured Snippet,1,0,0,1
+/chennai-to-bangalore-taxi,cab,Generic / brand,Traditional Search,1,0,0,16
+/chennai-to-bangalore-taxi,chennai,Generic / brand,Traditional Search,1,0,0,3
+/chennai-to-bangalore-taxi,chennai to bangalore distance by car,Generic / brand,Likely AI Overview / Featured Snippet,1,0,0,2
+/chennai-to-bangalore-taxi,chennai to bangalore one way taxi fare,One way,Likely AI Overview / Featured Snippet,1,0,0,42
+/chennai-to-bangalore-taxi,chennai to karnataka distance,Generic / brand,Likely AI Overview / Featured Snippet,1,0,0,5
+/chennai-to-bangalore-taxi,chennai to trichy cab price,Price / tariff,Likely AI Overview / Featured Snippet,1,0,0,1
+/chennai-to-bangalore-taxi,from bangalore,Generic / brand,Traditional Search,1,0,0,17
+/chennai-to-bangalore-taxi,one way drop taxi to bangalore,One way,Traditional Search,1,0,0,10
+/chennai-to-bangalore-taxi,only cab,Generic / brand,Traditional Search,1,0,0,3
+/chennai-to-bangalore-taxi,taxi to bangalore,Generic / brand,Traditional Search,1,0,0,15
+/chennai-to-bangalore-taxi,yes,Generic / brand,Traditional Search,1,0,0,2
+/chennai-to-tirupati-taxi,chennai to tirupati taxi,Pilgrimage,Traditional Search,161,0,0,39.1
+/chennai-to-tirupati-taxi,cab from chennai to tirupati,Pilgrimage,Traditional Search,146,0,0,42.9
+/chennai-to-tirupati-taxi,chennai to tirupati cab,Pilgrimage,Traditional Search,128,0,0,40.1
+/chennai-to-tirupati-taxi,chennai to tirupati taxi fare,Pilgrimage,Likely AI Overview / Featured Snippet,95,0,0,33.6
+/chennai-to-tirupati-taxi,chennai to tirupati cabs,Pilgrimage,Traditional Search,78,0,0,41.1
+/chennai-to-tirupati-taxi,chennai to tirupati cab service,Pilgrimage,Traditional Search,65,0,0,41.2
+/chennai-to-tirupati-taxi,chennai tirupati cab,Pilgrimage,Traditional Search,62,0,0,40.7
+/chennai-to-tirupati-taxi,chennai to tirupati cab booking,Pilgrimage,Traditional Search,32,0,0,43.3
+/chennai-to-tirupati-taxi,taxi from chennai to tirupati,Pilgrimage,Traditional Search,30,0,0,41
+/chennai-to-tirupati-taxi,cab booking from chennai to tirupati,Pilgrimage,Traditional Search,29,0,0,45
+/chennai-to-tirupati-taxi,cab service from chennai to tirupati,Pilgrimage,Traditional Search,16,0,0,47.8
+/chennai-to-tirupati-taxi,t nagar to tirupati distance,Pilgrimage,Likely AI Overview / Featured Snippet,9,0,0,10.1
+/chennai-to-tirupati-taxi,chennai airport to tirupati taxi fare,Airport,Likely AI Overview / Featured Snippet,8,0,0,48.1
+/chennai-to-tirupati-taxi,anna nagar to tirupati distance,Pilgrimage,Likely AI Overview / Featured Snippet,7,0,0,11
+/chennai-to-tirupati-taxi,chennai to tirupati cab fare,Pilgrimage,Likely AI Overview / Featured Snippet,4,0,0,25
+/chennai-to-tirupati-taxi,cabs from chennai to tirupati,Pilgrimage,Traditional Search,2,0,0,38.5
+/chennai-to-tirupati-taxi,chennai to tirupati taxi round trip price,Pilgrimage,Likely AI Overview / Featured Snippet,2,0,0,17
+/chennai-to-tirupati-taxi,chennai airport to tirupati distance,Airport,Likely AI Overview / Featured Snippet,1,0,0,2
+/chennai-to-tirupati-taxi,chennai central to tirupati distance,Pilgrimage,Likely AI Overview / Featured Snippet,1,0,0,2
+/chennai-to-tirupati-taxi,chennai se tirupati ki duri kitni hai,Pilgrimage,Traditional Search,1,0,0,11
+/chennai-to-tirupati-taxi,chennai se tirupati kitne kilometre hai,Pilgrimage,Traditional Search,1,0,0,10
+/chennai-to-tirupati-taxi,chennai to tirupati,Pilgrimage,Traditional Search,1,0,0,2
+/chennai-to-tirupati-taxi,chennai to tirupati balaji temple distance,Pilgrimage,Likely AI Overview / Featured Snippet,1,0,0,2
+/chennai-to-tirupati-taxi,chennai to tirupati distance taxi fare,Pilgrimage,Likely AI Overview / Featured Snippet,1,0,0,31
+/chennai-to-tirupati-taxi,chennai to tirupati permit charges,Pilgrimage,Likely AI Overview / Featured Snippet,1,0,0,7
+/chennai-to-tirupati-taxi,chennai to trichy cab price,Price / tariff,Likely AI Overview / Featured Snippet,1,0,0,1
+/chennai-to-tirupati-taxi,distance chennai to tirupati balaji,Pilgrimage,Likely AI Overview / Featured Snippet,1,0,0,2
+/chennai-to-tirupati-taxi,drop taxi chennai to bangalore,One way,Traditional Search,1,0,0,6
+/chennai-to-tirupati-taxi,on a sunday,Generic / brand,Traditional Search,1,0,0,7
+/chennai-to-tirupati-taxi,permit cost,Price / tariff,Likely AI Overview / Featured Snippet,1,0,0,7
+/chennai-to-tirupati-taxi,taxi fare from chennai to tirupati,Pilgrimage,Likely AI Overview / Featured Snippet,1,0,0,32
+/chennai-to-tirupati-taxi,tirupati tour package from chennai by car,Pilgrimage,Traditional Search,1,0,0,6
+/chennai-to-tirupati-taxi,velachery to tirupati distance,Pilgrimage,Likely AI Overview / Featured Snippet,1,0,0,20
+/chennai-to-tirupati-taxi,yes,Generic / brand,Traditional Search,1,0,0,12
+/chennai-to-nellore-taxi,chennai to nellore distance by car,Generic / brand,Likely AI Overview / Featured Snippet,15,0,0,58.8
+/chennai-to-nellore-taxi,chennai to nellore cabs,Generic / brand,Traditional Search,2,0,0,33
+/chennai-to-nellore-taxi,chennai airport to nellore taxi fare,Airport,Likely AI Overview / Featured Snippet,1,0,0,37
+/contact,city cabs chennai,Generic / brand,Traditional Search,51,4,7.8,2.9
+/contact,chennai cabs contact number,Generic / brand,Traditional Search,34,0,0,8.2
+/contact,city cabs,Generic / brand,Traditional Search,28,0,0,5.5
+/contact,city taxi,Generic / brand,Traditional Search,21,0,0,15.7
+/contact,chennai city taxi,Generic / brand,Traditional Search,18,0,0,57.1
+/contact,city cab,Generic / brand,Traditional Search,15,1,6.7,13.9
+/contact,city taxi chennai,Generic / brand,Traditional Search,14,1,7.1,7.3
+/contact,city taxi cab,Generic / brand,Traditional Search,14,0,0,28.9
+/contact,citycabs,Generic / brand,Traditional Search,13,0,0,17
+/contact,call city cab,Generic / brand,Traditional Search,8,0,0,4.5
+/contact,taxi chennai contact number,Generic / brand,Traditional Search,8,0,0,30.4
+/contact,city call taxi,Generic / brand,Traditional Search,5,0,0,5.2
+/contact,24/7 taxi service,Generic / brand,Traditional Search,4,0,0,36
+/contact,cabs address,Generic / brand,Traditional Search,4,0,0,4.8
+/contact,chennai cab service,Generic / brand,Traditional Search,4,0,0,6.3
+/contact,cit cabs,Generic / brand,Traditional Search,3,0,0,6
+/contact,citi taxi,Generic / brand,Traditional Search,3,0,0,48.7
+/contact,city taxi number,Generic / brand,Traditional Search,3,0,0,11.3
+/contact,cab contact number,Generic / brand,Traditional Search,2,0,0,4
+/contact,cab number,Generic / brand,Traditional Search,2,0,0,7.5
+/contact,cabbazar chennai,Generic / brand,Traditional Search,2,0,0,48.5
+/contact,chennai taxi number,Generic / brand,Traditional Search,2,0,0,42.5
+/contact,99 city cabs,Generic / brand,Traditional Search,1,0,0,3
+/contact,book a cab in chennai,Generic / brand,Traditional Search,1,0,0,76
+/contact,c cabs taxi number,Generic / brand,Traditional Search,1,0,0,5
+/contact,cab address,Generic / brand,Traditional Search,1,0,0,8
+/contact,cab city,Generic / brand,Traditional Search,1,0,0,2
+/contact,cab contact,Generic / brand,Traditional Search,1,0,0,4
+/contact,cab opening times,Generic / brand,Likely AI Overview / Featured Snippet,1,0,0,6
+/contact,cab phone number,Generic / brand,Traditional Search,1,0,0,9
+/contact,cab travels in chennai,Generic / brand,Traditional Search,1,0,0,41
+/contact,cabi taxi,Generic / brand,Traditional Search,1,0,0,1
+/contact,cabs chennai,Generic / brand,Traditional Search,1,0,0,64
+/contact,cabs near me,Near me,Local Pack,1,0,0,1
+/contact,car taxi near me,Near me,Local Pack,1,0,0,13
+/contact,chennai cabs,Generic / brand,Traditional Search,1,0,0,66
+/contact,chennai taxi numbers,Price / tariff,Traditional Search,1,0,0,30
+/contact,citi cab,Generic / brand,Traditional Search,1,0,0,6
+/contact,city cab pondicherry manager contact,Generic / brand,Traditional Search,1,0,0,4
+/contact,city caba,Generic / brand,Traditional Search,1,0,0,10
+/contact,city cabs contact,Generic / brand,Traditional Search,1,0,0,2
+/contact,city cabz,Generic / brand,Traditional Search,1,0,0,5
+/contact,city cans,Generic / brand,Traditional Search,1,0,0,4
+/contact,city express taxi,Generic / brand,Traditional Search,1,0,0,5
+/contact,city ride taxi,Generic / brand,Traditional Search,1,0,0,9
+/contact,city taxi contact number,Generic / brand,Traditional Search,1,0,0,12
+/contact,city taxi service,Generic / brand,Traditional Search,1,0,0,9
+/contact,city taxis,Generic / brand,Traditional Search,1,0,0,7
+/contact,city transport contact number,Generic / brand,Traditional Search,1,0,0,12
+/contact,out city cabs,Generic / brand,Traditional Search,1,0,0,60
+/contact,outstation cabs,Outstation,Traditional Search,1,0,0,21
+/contact,q cabs,Generic / brand,Traditional Search,1,0,0,11
+/contact,quick & convenient city cabs,Generic / brand,Traditional Search,1,0,0,35
+/contact,taxi cab numbers,Price / tariff,Traditional Search,1,0,0,6
+/contact,taxi department,Generic / brand,Traditional Search,1,0,0,6
+/contact,taxi near me,Near me,Local Pack,1,0,0,1
+/contact,taxi service,Generic / brand,Traditional Search,1,0,0,1
+/contact,taxi service balanagar,Generic / brand,Traditional Search,1,0,0,25
+/contact,twin city cabs,Generic / brand,Traditional Search,1,0,0,7
+/chennai/velachery,velachery to airport distance,Airport,Likely AI Overview / Featured Snippet,242,0,0,9.8
+/chennai/velachery,velachery to chennai airport distance,Airport,Likely AI Overview / Featured Snippet,177,0,0,10.1
+/chennai/velachery,chennai airport to velachery distance,Airport,Likely AI Overview / Featured Snippet,66,0,0,9.9
+/chennai/velachery,airport to velachery distance,Airport,Likely AI Overview / Featured Snippet,63,0,0,10
+/chennai/velachery,velachery to chennai airport,Airport,Traditional Search,32,0,0,9.1
+/chennai/velachery,velachery to airport,Airport,Traditional Search,22,0,0,9.7
+/chennai/velachery,airport to velachery,Airport,Traditional Search,17,0,0,9.9
+/chennai/velachery,chennai airport to velachery,Airport,Traditional Search,15,0,0,10.1
+/chennai/velachery,cabs in velachery,Generic / brand,Traditional Search,12,0,0,7.3
+/chennai/velachery,cabs in velachery chennai,Generic / brand,Traditional Search,7,0,0,6.7
+/chennai/velachery,city cabs chennai,Generic / brand,Traditional Search,6,0,0,11.2
+/chennai/velachery,velachery to ecr chennai distance,Generic / brand,Likely AI Overview / Featured Snippet,5,0,0,10.6
+/chennai/velachery,cabs services in velachery,Generic / brand,Traditional Search,3,0,0,6.7
+/chennai/velachery,cab hire in velachery,Generic / brand,Traditional Search,2,0,0,7.5
+/chennai/velachery,ecr to velachery distance,Generic / brand,Likely AI Overview / Featured Snippet,2,0,0,9.5
+/chennai/velachery,velachery to ecr distance,Generic / brand,Likely AI Overview / Featured Snippet,2,0,0,11
+/chennai/velachery,call taxi in velachery,Generic / brand,Local Pack,1,0,0,8
+/chennai/velachery,omr to velachery distance,Generic / brand,Likely AI Overview / Featured Snippet,1,0,0,11
+/chennai/velachery,velachery to adyar distance,Generic / brand,Likely AI Overview / Featured Snippet,1,0,0,10
+/chennai/velachery,velachery to omr distance,Generic / brand,Likely AI Overview / Featured Snippet,1,0,0,11
+/chennai/thiruvanmiyur,thiruvanmiyur to chennai airport distance,Airport,Likely AI Overview / Featured Snippet,86,0,0,7.8
+/chennai/thiruvanmiyur,pondicherry to thiruvanmiyur distance,Generic / brand,Likely AI Overview / Featured Snippet,83,0,0,9.6
+/chennai/thiruvanmiyur,chennai airport to thiruvanmiyur distance,Airport,Likely AI Overview / Featured Snippet,79,0,0,8.1
+/chennai/thiruvanmiyur,thiruvanmiyur to ecr beach distance,Generic / brand,Likely AI Overview / Featured Snippet,25,0,0,9.6
+/chennai/thiruvanmiyur,chennai airport to thiruvanmiyur,Airport,Traditional Search,23,0,0,10
+/chennai/thiruvanmiyur,thiruvanmiyur to ecr distance,Generic / brand,Likely AI Overview / Featured Snippet,17,0,0,9.5
+/chennai/thiruvanmiyur,airport to tiruvanmiyur distance,Airport,Likely AI Overview / Featured Snippet,14,0,0,8.4
+/chennai/thiruvanmiyur,ecr to thiruvanmiyur distance,Generic / brand,Likely AI Overview / Featured Snippet,12,0,0,8.8
+/chennai/thiruvanmiyur,thiruvanmiyur to airport distance,Airport,Likely AI Overview / Featured Snippet,9,0,0,8.3
+/chennai/thiruvanmiyur,airport to thiruvanmiyur distance,Airport,Likely AI Overview / Featured Snippet,8,0,0,9
+/chennai/thiruvanmiyur,thiruvanmiyur call taxi,Generic / brand,Traditional Search,6,1,16.7,5.7
+/chennai/thiruvanmiyur,cab hire in thiruvanmiyur,Generic / brand,Traditional Search,6,0,0,7.2
+/chennai/thiruvanmiyur,cabs in thiruvanmiyur,Generic / brand,Traditional Search,6,0,0,4.5
+/chennai/thiruvanmiyur,thiruvanmiyur to karapakkam distance,Generic / brand,Likely AI Overview / Featured Snippet,5,0,0,10.4
+/chennai/thiruvanmiyur,omr to thiruvanmiyur distance,Generic / brand,Likely AI Overview / Featured Snippet,4,0,0,10.3
+/chennai/thiruvanmiyur,thiruvanmiyur to omr distance,Generic / brand,Likely AI Overview / Featured Snippet,4,0,0,11.8
+/chennai/thiruvanmiyur,thiruvanmiyur to taramani distance,Generic / brand,Likely AI Overview / Featured Snippet,4,0,0,11
+/chennai/thiruvanmiyur,adyar to thiruvanmiyur distance,Generic / brand,Likely AI Overview / Featured Snippet,3,0,0,11.3
+/chennai/thiruvanmiyur,cab services in thiruvanmiyur,Generic / brand,Traditional Search,3,0,0,5.3
+/chennai/thiruvanmiyur,thiruvanmiyur to adyar distance,Generic / brand,Likely AI Overview / Featured Snippet,3,0,0,9.7
+/chennai/thiruvanmiyur,airport to thiruvanmiyur,Airport,Traditional Search,2,0,0,11
+/chennai/thiruvanmiyur,call taxi chennai thiruvanmiyur,Generic / brand,Traditional Search,2,0,0,7.5
+/chennai/thiruvanmiyur,call taxi in thiruvanmiyur,Generic / brand,Local Pack,2,0,0,7
+/chennai/thiruvanmiyur,thiruvanmiyur to pallikaranai distance,Generic / brand,Likely AI Overview / Featured Snippet,2,0,0,10.5
+/chennai/thiruvanmiyur,travels thiruvanmiyur,Generic / brand,Traditional Search,1,1,100,18
+/chennai/thiruvanmiyur,"""thiruvanmiyur bus depot"" ""lb road""",Generic / brand,Traditional Search,1,0,0,6
+/chennai/thiruvanmiyur,taxi charges,Price / tariff,Likely AI Overview / Featured Snippet,1,0,0,4
+/chennai/thiruvanmiyur,thiruvanmiyur,Generic / brand,Traditional Search,1,0,0,14
+/chennai/thiruvanmiyur,thiruvanmiyur bus depot to 97 99 lb road thiruvanmiyur distance,Generic / brand,Likely AI Overview / Featured Snippet,1,0,0,10
+/chennai/thiruvanmiyur,thiruvanmiyur depot to thiruvanmiyur beach,Generic / brand,Traditional Search,1,0,0,13
+/chennai/thiruvanmiyur,thiruvanmiyur distance,Generic / brand,Likely AI Overview / Featured Snippet,1,0,0,8
+/chennai/thiruvanmiyur,thiruvanmiyur railway station to besant nagar beach,Generic / brand,Traditional Search,1,0,0,11
+/chennai/thiruvanmiyur,thiruvanmiyur railway station to besant nagar beach distance,Generic / brand,Likely AI Overview / Featured Snippet,1,0,0,12
+/chennai/thiruvanmiyur,yes,Generic / brand,Traditional Search,1,0,0,3
+/chennai/porur,porur to chennai airport distance,Airport,Likely AI Overview / Featured Snippet,105,0,0,8.8
+/chennai/porur,porur to airport distance,Airport,Likely AI Overview / Featured Snippet,98,0,0,9.3
+/chennai/porur,porur to chennai airport,Airport,Traditional Search,31,0,0,8.9
+/chennai/porur,vellore to porur distance,Generic / brand,Likely AI Overview / Featured Snippet,29,0,0,10.2
+/chennai/porur,porur to vellore distance,Generic / brand,Likely AI Overview / Featured Snippet,11,0,0,10
+/chennai/porur,bangalore to porur distance,Generic / brand,Likely AI Overview / Featured Snippet,6,0,0,10.3
+/chennai/porur,chennai airport to porur distance,Airport,Likely AI Overview / Featured Snippet,5,0,0,9.6
+/chennai/porur,porur call taxi,Generic / brand,Traditional Search,5,0,0,7.8
+/chennai/porur,porur to bangalore distance,Generic / brand,Likely AI Overview / Featured Snippet,4,0,0,9.8
+/chennai/porur,cab,Generic / brand,Traditional Search,3,0,0,9.3
+/chennai/porur,city cabs chennai,Generic / brand,Traditional Search,3,0,0,13.3
+/chennai/porur,airport to porur distance,Airport,Likely AI Overview / Featured Snippet,2,0,0,10
+/chennai/porur,cabs services in porur,Generic / brand,Traditional Search,2,0,0,11
+/chennai/porur,call taxi chennai porur,Generic / brand,Traditional Search,2,0,0,11.5
+/chennai/porur,citycabs,Generic / brand,Traditional Search,2,0,0,10
+/chennai/porur,porur,Generic / brand,Traditional Search,2,0,0,2.5
+/chennai/porur,porur to airport,Airport,Traditional Search,2,0,0,5.5
+/chennai/porur,cab booking,Generic / brand,Traditional Search,1,0,0,8
+/chennai/porur,cab hire in porur,Generic / brand,Traditional Search,1,0,0,14
+/chennai/porur,call taxi near porur,Generic / brand,Traditional Search,1,0,0,6
+/chennai/porur,car rental in porur,Generic / brand,Traditional Search,1,0,0,67
+/chennai/porur,chennai airport to porur,Airport,Traditional Search,1,0,0,9
+/chennai/porur,chennai cabs,Generic / brand,Traditional Search,1,0,0,1
+/chennai/porur,city cab,Generic / brand,Traditional Search,1,0,0,9
+/chennai/porur,how to book a cab,Generic / brand,Likely AI Overview,1,0,0,9
+/chennai/porur,outstation cabs,Outstation,Traditional Search,1,0,0,8
+/chennai/porur,porur to meenambakkam airport distance,Airport,Likely AI Overview / Featured Snippet,1,0,0,2
+/chennai/porur,pourur,Generic / brand,Traditional Search,1,0,0,10
+/chennai/porur,provide both options,Generic / brand,Traditional Search,1,0,0,2
+/chennai/porur,taxi service chennai,Generic / brand,Traditional Search,1,0,0,7
+/chennai/porur,what can i do now,Generic / brand,Likely AI Overview,1,0,0,4
+/chennai/pallikaranai,pallikaranai to airport distance,Airport,Likely AI Overview / Featured Snippet,107,0,0,6.4
+/chennai/pallikaranai,pallikaranai to thoraipakkam distance,Generic / brand,Likely AI Overview / Featured Snippet,102,0,0,9.2
+/chennai/pallikaranai,chennai airport to pallikaranai distance,Airport,Likely AI Overview / Featured Snippet,59,1,1.7,7.1
+/chennai/pallikaranai,pallikaranai to chennai airport distance,Airport,Likely AI Overview / Featured Snippet,52,0,0,6.1
+/chennai/pallikaranai,pallikaranai to chennai airport,Airport,Traditional Search,41,0,0,5.8
+/chennai/pallikaranai,pallikaranai to mahabalipuram,Generic / brand,Traditional Search,21,0,0,5.9
+/chennai/pallikaranai,airport to pallikaranai distance,Airport,Likely AI Overview / Featured Snippet,18,0,0,7.7
+/chennai/pallikaranai,pallikaranai to perumbakkam distance,Generic / brand,Likely AI Overview / Featured Snippet,12,0,0,8.5
+/chennai/pallikaranai,pallikaranai to pondicherry distance,Generic / brand,Likely AI Overview / Featured Snippet,8,0,0,6.8
+/chennai/pallikaranai,pallikaranai to adyar distance,Generic / brand,Likely AI Overview / Featured Snippet,7,0,0,10.7
+/chennai/pallikaranai,pallikaranai to tirupati distance,Pilgrimage,Likely AI Overview / Featured Snippet,7,0,0,5.1
+/chennai/pallikaranai,thoraipakkam to pallikaranai distance,Generic / brand,Likely AI Overview / Featured Snippet,7,0,0,10.3
+/chennai/pallikaranai,besant nagar to pallikaranai distance,Generic / brand,Likely AI Overview / Featured Snippet,6,0,0,10.7
+/chennai/pallikaranai,pallikaranai to mambakkam distance,Generic / brand,Likely AI Overview / Featured Snippet,5,0,0,10.2
+/chennai/pallikaranai,pallikaranai to sholinganallur distance,Generic / brand,Likely AI Overview / Featured Snippet,4,0,0,11
+/chennai/pallikaranai,kilpauk to pallikaranai distance,Generic / brand,Likely AI Overview / Featured Snippet,3,0,0,11
+/chennai/pallikaranai,pallikaranai distance from my location,Generic / brand,Likely AI Overview / Featured Snippet,3,0,0,10
+/chennai/pallikaranai,pallikaranai to omr distance,Generic / brand,Likely AI Overview / Featured Snippet,3,0,0,1
+/chennai/pallikaranai,mambakkam to pallikaranai distance,Generic / brand,Likely AI Overview / Featured Snippet,2,0,0,11
+/chennai/pallikaranai,pallikaranai to ecr distance,Generic / brand,Likely AI Overview / Featured Snippet,2,0,0,8.5
+/chennai/pallikaranai,pallikaranai to kilpauk distance,Generic / brand,Likely AI Overview / Featured Snippet,2,0,0,9
+/chennai/pallikaranai,pallikaranai to medavakkam distance,Generic / brand,Likely AI Overview / Featured Snippet,2,0,0,11
+/chennai/pallikaranai,pallikaranai to pondicherry,Generic / brand,Traditional Search,2,0,0,9.5
+/chennai/pallikaranai,pallikaranai to thiruvanmiyur distance,Generic / brand,Likely AI Overview / Featured Snippet,2,0,0,8
+/chennai/pallikaranai,pallikaranai to thoraipakkam,Generic / brand,Traditional Search,2,0,0,10
+/chennai/pallikaranai,perumbakkam to pallikaranai distance,Generic / brand,Likely AI Overview / Featured Snippet,2,0,0,26
+/chennai/pallikaranai,adyar to pallikaranai distance,Generic / brand,Likely AI Overview / Featured Snippet,1,0,0,12
+/chennai/pallikaranai,airport distance from my location,Airport,Likely AI Overview / Featured Snippet,1,0,0,1
+/chennai/pallikaranai,guindy to pallikaranai distance,Generic / brand,Likely AI Overview / Featured Snippet,1,0,0,2
+/chennai/pallikaranai,pallikaranai to mahabalipuram distance,Generic / brand,Likely AI Overview / Featured Snippet,1,0,0,5
+/chennai/pallikaranai,pallikaranai to okkiyam thoraipakkam,Generic / brand,Traditional Search,1,0,0,8
+/chennai/pallikaranai,siruseri to pallikaranai distance,Generic / brand,Likely AI Overview / Featured Snippet,1,0,0,2
+/chennai/pallikaranai,thiruvanmiyur to pallikaranai distance,Generic / brand,Likely AI Overview / Featured Snippet,1,0,0,11
+/chennai/pallikaranai,valasaravakkam to pallikaranai distance,Generic / brand,Likely AI Overview / Featured Snippet,1,0,0,2

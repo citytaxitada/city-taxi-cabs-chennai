@@ -1,0 +1,4 @@
+forward,reverse,title_overlap_pct,h1_overlap_pct,desc_overlap_pct,fwd_words,rev_words,fwd_faq,rev_faq,duplicate_cluster_risk
+/sri-city,/sricity-to-chennai-taxi,0,100,17,974,122,6,0,LOW
+/sullurupeta,/sullurupeta-to-chennai-taxi,0,100,17,870,122,5,0,LOW
+/chennai-to-nellore-taxi,/nellore-to-chennai-taxi,0,100,18,854,122,5,0,LOW

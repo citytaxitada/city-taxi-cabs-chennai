@@ -1,0 +1,25 @@
+path,LocalBusiness,TaxiService,Place,geo,areaServed,sameAs,knowsAbout,@id_nodes,DefinedTermSet,breadcrumb,entity_score,our_entity_depth,competitor_entity_depth,gap
+/,true,true,true,true,32,74,27,13,false,false,100,72,aggregators: low (2-4 nodes typical),we lead
+/tariff,true,true,true,true,32,74,27,13,false,false,100,72,aggregators: low (2-4 nodes typical),we lead
+/airport-transfers,true,true,true,true,32,74,27,15,false,false,100,74,aggregators: low (2-4 nodes typical),we lead
+/corporate-cab-chennai,true,true,true,true,32,74,27,13,false,false,100,72,aggregators: low (2-4 nodes typical),we lead
+/one-way-cab-chennai,true,true,true,true,32,74,27,13,false,false,100,72,aggregators: low (2-4 nodes typical),we lead
+/outstation-taxi-chennai,true,true,true,true,32,74,27,13,false,false,100,72,aggregators: low (2-4 nodes typical),we lead
+/sri-city,true,true,true,true,32,74,27,15,false,false,100,74,aggregators: low (2-4 nodes typical),we lead
+/sricity-to-chennai-taxi,true,true,true,true,32,74,27,13,false,false,100,72,aggregators: low (2-4 nodes typical),we lead
+/tada-to-chennai-taxi,true,true,true,true,32,74,27,13,false,false,100,72,aggregators: low (2-4 nodes typical),we lead
+/sullurupeta,true,true,true,true,32,74,27,15,false,false,100,74,aggregators: low (2-4 nodes typical),we lead
+/sullurupeta-to-chennai-taxi,true,true,true,true,32,74,27,13,false,false,100,72,aggregators: low (2-4 nodes typical),we lead
+/gummidipoondi-to-chennai-taxi,true,true,true,true,32,74,27,13,false,false,100,72,aggregators: low (2-4 nodes typical),we lead
+/nellore-to-chennai-taxi,true,true,true,true,32,74,27,13,false,false,100,72,aggregators: low (2-4 nodes typical),we lead
+/ponneri-to-chennai-taxi,true,true,true,true,32,74,27,13,false,false,100,72,aggregators: low (2-4 nodes typical),we lead
+/chennai-to-pondicherry-taxi,true,true,true,true,32,74,27,15,false,false,100,74,aggregators: low (2-4 nodes typical),we lead
+/chennai-to-vellore-taxi,true,true,true,true,32,74,27,15,false,false,100,74,aggregators: low (2-4 nodes typical),we lead
+/chennai-to-bangalore-taxi,true,true,true,true,32,74,27,13,false,false,100,72,aggregators: low (2-4 nodes typical),we lead
+/chennai-to-tirupati-taxi,true,true,true,true,32,74,27,15,false,false,100,74,aggregators: low (2-4 nodes typical),we lead
+/chennai-to-nellore-taxi,true,true,true,true,32,74,27,15,false,false,100,74,aggregators: low (2-4 nodes typical),we lead
+/contact,true,true,true,true,32,74,27,13,false,false,100,72,aggregators: low (2-4 nodes typical),we lead
+/chennai/velachery,true,true,true,true,32,74,27,15,false,false,100,74,aggregators: low (2-4 nodes typical),we lead
+/chennai/thiruvanmiyur,true,true,true,true,32,74,27,15,false,false,100,74,aggregators: low (2-4 nodes typical),we lead
+/chennai/porur,true,true,true,true,32,74,27,15,false,false,100,74,aggregators: low (2-4 nodes typical),we lead
+/chennai/pallikaranai,true,true,true,true,32,74,27,15,false,false,100,74,aggregators: low (2-4 nodes typical),we lead

@@ -1,0 +1,25 @@
+path,impressions,position,expected_ctr_pct,actual_ctr_pct,ctr_delta_pct,expected_clicks,actual_clicks,lost_clicks_90d,lost_clicks_annualised,est_lost_enquiries,est_revenue_opportunity_inr,primary_cause,priority
+/tariff,16719,6.4,4.4,1.9,-2.5,736,310,426,1703,136,354129,AI Overview absorption — answer shown without a click,P0
+/sri-city,4873,7.3,3,0.4,-2.6,146,20,126,505,40,104990,AI Overview absorption — answer shown without a click,P0
+/sullurupeta,1448,7.9,2.1,0,-2.1,30,0,30,122,10,25299,Competitor snippet strength (aggregator brand + price),P1
+/chennai/velachery,1368,9,1.9,0.4,-1.5,26,5,21,84,7,17465,Snippet — weak title/description triggers,P1
+/chennai/porur,1114,7.5,2.1,0.5,-1.6,23,6,17,70,6,14472,Snippet — weak title/description triggers,P2
+/chennai/thiruvanmiyur,1153,7.9,2.1,0.6,-1.5,24,7,17,69,6,14321,Snippet — weak title/description triggers,P2
+/chennai/pallikaranai,1065,7.5,2.1,0.6,-1.5,22,6,16,65,5,13616,Snippet — weak title/description triggers,P2
+/contact,1248,8.9,1.9,0.9,-1,24,11,13,51,4,10576,Snippet — weak title/description triggers,P2
+/chennai-to-bangalore-taxi,2091,27.2,0.2,0.1,-0.1,5,2,3,11,1,2337,Position — not on page 1/2; ranking work before CTR work,P2
+/chennai-to-pondicherry-taxi,3034,24.8,0.3,0.2,-0.1,8,5,3,10,1,2151,Position — not on page 1/2; ranking work before CTR work,P2
+/chennai-to-vellore-taxi,1030,27.7,0.2,0.2,0,2,2,0,1,0,221,Position — not on page 1/2; ranking work before CTR work,P2
+/one-way-cab-chennai,458,45,0.1,0,0,0,0,0,1,0,191,Position — not on page 1/2; ranking work before CTR work,P2
+/chennai-to-nellore-taxi,84,39.4,0.1,0,-0.1,0,0,0,0,0,77,Position — not on page 1/2; ranking work before CTR work,P2
+/outstation-taxi-chennai,57,37.9,0.1,0,-0.1,0,0,0,0,0,57,Position — not on page 1/2; ranking work before CTR work,P2
+/nellore-to-chennai-taxi,5,11.2,1,0,-1,0,0,0,0,0,42,AI Overview absorption — answer shown without a click,P2
+/,13190,13.5,0.6,0.6,0,79,85,0,0,0,0,Competitor snippet strength (aggregator brand + price),P2
+/airport-transfers,2702,35.3,0.2,0.6,0.4,4,15,0,0,0,0,Position — not on page 1/2; ranking work before CTR work,P2
+/corporate-cab-chennai,281,10.1,1.6,5,3.4,4,14,0,0,0,0,Snippet — weak title/description triggers,P2
+/sricity-to-chennai-taxi,0,0,0.1,0,0,0,0,0,0,0,0,Competitor snippet strength (aggregator brand + price),P2
+/tada-to-chennai-taxi,0,0,0.1,0,0,0,0,0,0,0,0,Competitor snippet strength (aggregator brand + price),P2
+/sullurupeta-to-chennai-taxi,0,0,0.1,0,0,0,0,0,0,0,0,Competitor snippet strength (aggregator brand + price),P2
+/gummidipoondi-to-chennai-taxi,0,0,0.1,0,0,0,0,0,0,0,0,Competitor snippet strength (aggregator brand + price),P2
+/ponneri-to-chennai-taxi,0,0,0.1,0,0,0,0,0,0,0,0,Competitor snippet strength (aggregator brand + price),P2
+/chennai-to-tirupati-taxi,1181,34.4,0.2,0.3,0.2,2,4,0,0,0,0,Position — not on page 1/2; ranking work before CTR work,P2
