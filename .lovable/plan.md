@@ -12,6 +12,8 @@ Top 20 pages, forward + reverse + service hubs:
 
 Selection is data-driven: rank the sitemap universe by live GSC 90-day impressions, then force-include the corridor pages named above so the audit covers the strategic set even where impressions are still small.
 
+**Site-wide sweep (all indexed URLs).** In addition to the deep top-20 report, every URL in the sitemap universe is scanned for duplicate/near-duplicate titles, descriptions, H1, OG/Twitter titles, canonical mismatches, missing or conflicting schema nodes, and thin entity coverage. Findings land in `06-duplicate-analysis.csv` (site-wide rows flagged `scope=sitewide`) so global issues surface even outside the top 20.
+
 ## Evidence sources
 
 | Source | Used for |
