@@ -1,7 +1,7 @@
 # 01 · Executive Summary — Core Service Area Search Visibility Audit v1.0
 
 **Run date:** 2026-08-03 · **Mode:** audit only, zero source mutations
-**Universe:** 174 sitemap URLs · 175 fetched live · **deep-audited:** 24 pages
+**Universe:** 174 sitemap URLs · 173 fetched live · **deep-audited:** 24 pages
 **GSC window:** last 90 complete days (live data)
 
 ## Headline
@@ -41,7 +41,9 @@
 2. **Snippet triggers are thin where it matters.** 6 pages lack a price, trust or action trigger in the description that aggregator snippets always carry.
 3. **AI Overview absorption on informational queries.** 261 of 693 recorded query rows classify as likely-AIO or featured-snippet — the answer is served without a click, so impressions grow and clicks do not.
 4. **Local Pack queries do not resolve to the website at all.** "Near me" and "taxi in {town}" demand is settled in Maps; see `14-near-me-audit.csv`.
-5. **Duplicate / templated metadata** across 1 title groups and 1 description groups reduces per-page distinctiveness sitewide.
+5. **Pre-render coverage gap — the largest technical finding.** 20 indexable URLs are served as the raw SPA shell: they inherit `index.html`'s default title and description, carry no per-route canonical, and expose no per-route JSON-LD to a non-executing crawler. Affected pages include `/`, `/sricity-to-chennai-taxi`, `/tada-to-chennai-taxi`, `/sullurupeta-to-chennai-taxi`, `/gummidipoondi-to-chennai-taxi`, `/nellore-to-chennai-taxi`, +14 more. Full list in `06-duplicate-analysis.csv` (`prerender_missing`).
+6. **Duplicate / templated metadata** across 0 authored title groups and 0 description groups reduces per-page distinctiveness sitewide.
+
 
 ## Deliverables
 

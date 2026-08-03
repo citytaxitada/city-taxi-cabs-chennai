@@ -1,18 +1,18 @@
 path,title,length,verdict,price_trigger,trust_trigger,local_trigger,duplicate,priority
-/,"City Cabs Chennai — Outstation, Airport & One-Way Drop Taxi",59,OK,no,no,yes,yes,P0
+/,"City Cabs Chennai — Outstation, Airport & One-Way Drop Taxi",59,OK,no,no,yes,no,P2
 /tariff,,0,MISSING,no,no,no,no,P0
 /airport-transfers,,0,MISSING,no,no,no,no,P0
 /corporate-cab-chennai,,0,MISSING,no,no,no,no,P1
 /one-way-cab-chennai,,0,MISSING,no,no,no,no,P1
 /outstation-taxi-chennai,,0,MISSING,no,no,no,no,P1
 /sri-city,,0,MISSING,no,no,no,no,P0
-/sricity-to-chennai-taxi,"City Cabs Chennai — Outstation, Airport & One-Way Drop Taxi",59,OK,no,no,yes,yes,P1
-/tada-to-chennai-taxi,"City Cabs Chennai — Outstation, Airport & One-Way Drop Taxi",59,OK,no,no,yes,yes,P1
+/sricity-to-chennai-taxi,"City Cabs Chennai — Outstation, Airport & One-Way Drop Taxi",59,OK,no,no,yes,no,P2
+/tada-to-chennai-taxi,"City Cabs Chennai — Outstation, Airport & One-Way Drop Taxi",59,OK,no,no,yes,no,P2
 /sullurupeta,,0,MISSING,no,no,no,no,P0
-/sullurupeta-to-chennai-taxi,"City Cabs Chennai — Outstation, Airport & One-Way Drop Taxi",59,OK,no,no,yes,yes,P1
-/gummidipoondi-to-chennai-taxi,"City Cabs Chennai — Outstation, Airport & One-Way Drop Taxi",59,OK,no,no,yes,yes,P1
-/nellore-to-chennai-taxi,"City Cabs Chennai — Outstation, Airport & One-Way Drop Taxi",59,OK,no,no,yes,yes,P1
-/ponneri-to-chennai-taxi,"City Cabs Chennai — Outstation, Airport & One-Way Drop Taxi",59,OK,no,no,yes,yes,P1
+/sullurupeta-to-chennai-taxi,"City Cabs Chennai — Outstation, Airport & One-Way Drop Taxi",59,OK,no,no,yes,no,P2
+/gummidipoondi-to-chennai-taxi,"City Cabs Chennai — Outstation, Airport & One-Way Drop Taxi",59,OK,no,no,yes,no,P2
+/nellore-to-chennai-taxi,"City Cabs Chennai — Outstation, Airport & One-Way Drop Taxi",59,OK,no,no,yes,no,P2
+/ponneri-to-chennai-taxi,"City Cabs Chennai — Outstation, Airport & One-Way Drop Taxi",59,OK,no,no,yes,no,P2
 /chennai-to-pondicherry-taxi,,0,MISSING,no,no,no,no,P0
 /chennai-to-vellore-taxi,,0,MISSING,no,no,no,no,P0
 /chennai-to-bangalore-taxi,,0,MISSING,no,no,no,no,P0
