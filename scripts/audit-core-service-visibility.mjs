@@ -1049,7 +1049,9 @@ w(
 Every item is additive, reversible and evidence-based. Nothing here has been applied.
 
 ${tbl(["#", "Fix", "Current state", "Competitor benchmark", "Expected impact", "Risk", "Priority"], [
+  ["F0", "Extend build-time pre-render coverage to every indexable route", `${shellPages.length} URLs serve the SPA shell with default metadata and no canonical`, "Every Top-10 competitor serves fully rendered HTML", "Correct title/description/canonical/JSON-LD for non-executing crawlers on the affected URLs", "Low — build-config only, no content change", "P0"],
   ["F1", "Rewrite title + description on the top-5 impression pages to lead with a real fare and a trust trigger", `\`/tariff\` at ${r1((perf.get("/tariff")?.ctr || 0) * 100)}% CTR from ${(perf.get("/tariff")?.impressions || 0).toLocaleString()} impressions`, "Aggregators lead with price and 'starting from'", "CTR +0.4–1.0pp on the biggest funnel", "Low", "P0"],
+
   ["F2", "Add an answer-first block to `/tariff`, `/` and `/airport-transfers`", "Absent on all three", "AAI answers the airport query directly", "AI Overview eligibility on high-volume queries", "Low", "P0"],
   ["F3", "Hub → corridor internal links from `/tariff` and `/` into the corridor cluster", "One-directional flow today", "Aggregators interlink route pages densely", "Position gain on 20+ corridor pages", "Low", "P0"],
   ["F4", "Resolve every duplicate title/description group", `${dupTitle.length} title groups, ${dupDesc.length} description groups`, "n/a", "Per-page distinctiveness, fewer cannibalised queries", "Low", "P0"],
