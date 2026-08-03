@@ -1,0 +1,25 @@
+path,description,length,verdict,price_trigger,trust_trigger,cta,duplicate,priority
+/,"Chennai cabs for outstation, airport transfer, one-way drop & local rentals. Sedan, SUV, Tempo. Fares from ₹14/km. 24/7 WhatsApp booking.",137,OK,yes,yes,yes,no,P2
+/tariff,"Live Chennai cab fare: outstation sedan ₹15/km, SUV ₹22/km, airport ₹800, local 8hr ₹1,800. No surge, no hidden toll. Instant quote on WhatsApp.",144,OK,yes,yes,no,no,P2
+/airport-transfers,"Chennai Airport (MAA) taxi: Velachery ₹650, Porur ₹750, OMR ₹950, Chromepet ₹550, Pallikaranai ₹700. Sedan ₹800 min · SUV ₹1,500 · flight tracking 24/7.",152,OK,yes,yes,no,no,P2
+/corporate-cab-chennai,"Corporate cab service in Chennai — monthly billing, GST invoice, dedicated drivers, IT-park pickups. Employee transport & executive travel. 24/7.",145,OK,no,yes,no,no,P2
+/one-way-cab-chennai,"One way drop taxi from Chennai ₹15/km sedan, ₹22/km SUV — no return charge. Pondicherry ₹3,000, Bangalore ₹4,900, Tirupati ₹3,500. WhatsApp 24/7.",145,OK,yes,yes,no,no,P2
+/outstation-taxi-chennai,"Outstation taxi from Chennai — Bangalore ₹4,900, Pondicherry ₹3,000, Tirupati ₹3,500, Madurai ₹6,900. Sedan ₹15/km, SUV ₹22/km. WhatsApp instant book.",150,OK,yes,no,yes,no,P2
+/sri-city,"Chennai to Sri City distance 90 km / 2 hrs. Sedan ₹3,000, SUV ₹4,500. Tada railway, Krea University, MAA airport pickup. WhatsApp 84282 97982 · 24/7.",149,OK,yes,yes,no,no,P2
+/sricity-to-chennai-taxi,"Chennai cabs for outstation, airport transfer, one-way drop & local rentals. Sedan, SUV, Tempo. Fares from ₹14/km. 24/7 WhatsApp booking.",137,OK,yes,yes,yes,no,P2
+/tada-to-chennai-taxi,"Chennai cabs for outstation, airport transfer, one-way drop & local rentals. Sedan, SUV, Tempo. Fares from ₹14/km. 24/7 WhatsApp booking.",137,OK,yes,yes,yes,no,P2
+/sullurupeta,"Sullurupeta cab: Chennai Airport ₹2,400 (85 km), Sri City ₹450 (18 km), Tirupati ₹1,800. ISRO SHAR & Pulicat drops. Sedan/SUV 24/7. WhatsApp 84282 97982.",153,OK,yes,yes,no,no,P2
+/sullurupeta-to-chennai-taxi,"Chennai cabs for outstation, airport transfer, one-way drop & local rentals. Sedan, SUV, Tempo. Fares from ₹14/km. 24/7 WhatsApp booking.",137,OK,yes,yes,yes,no,P2
+/gummidipoondi-to-chennai-taxi,"Chennai cabs for outstation, airport transfer, one-way drop & local rentals. Sedan, SUV, Tempo. Fares from ₹14/km. 24/7 WhatsApp booking.",137,OK,yes,yes,yes,no,P2
+/nellore-to-chennai-taxi,"Chennai cabs for outstation, airport transfer, one-way drop & local rentals. Sedan, SUV, Tempo. Fares from ₹14/km. 24/7 WhatsApp booking.",137,OK,yes,yes,yes,no,P2
+/ponneri-to-chennai-taxi,"Chennai cabs for outstation, airport transfer, one-way drop & local rentals. Sedan, SUV, Tempo. Fares from ₹14/km. 24/7 WhatsApp booking.",137,OK,yes,yes,yes,no,P2
+/chennai-to-pondicherry-taxi,"Chennai to Pondicherry one-way taxi ₹3,000 sedan, ₹4,500 SUV (160 km, 3 hrs via ECR). Drop taxi, no return fare. WhatsApp 84282 97982 · 24/7.",141,OK,yes,yes,no,no,P2
+/chennai-to-vellore-taxi,"Chennai to Vellore cab covers 140 km in 3 hours. Sedan ₹2,500, SUV ₹3,600. One-way drop, round trip & 24/7 booking. Verified drivers, GPS tracked.",146,OK,yes,yes,yes,no,P2
+/chennai-to-bangalore-taxi,"Chennai to Bangalore cab covers 350 km in 6 hours. Sedan ₹6,500, SUV ₹8,600. One-way drop, round trip & 24/7 booking. Verified drivers, GPS tracked.",148,OK,yes,yes,yes,no,P2
+/chennai-to-tirupati-taxi,"Chennai to Tirupati cab ₹3,500 sedan, ₹5,200 SUV (140 km, 2.5 hrs via NH716). Same-day darshan Innova ₹6,500. WhatsApp 84282 97982 · 24/7.",138,OK,yes,yes,no,no,P2
+/chennai-to-nellore-taxi,"Chennai to Nellore cab covers 180 km in 3.5 hours. Sedan ₹4,000, SUV ₹6,500. One-way drop, round trip & 24/7 booking. Verified drivers, GPS tracked.",148,OK,yes,yes,yes,no,P2
+/contact,"Book a Chennai cab in under a minute — call/WhatsApp +91 84282 97982 or email booking@cabschennai.in. 24/7 dispatch for airport, outstation & local.",148,OK,no,yes,yes,no,P2
+/chennai/velachery,"Book cabs from Velachery, Chennai. Airport drops, outstation to Tirupati, Pondicherry, Bangalore. Doorstep pickup, 24/7 service. Sedan, SUV, Tempo.",147,OK,no,yes,yes,no,P2
+/chennai/thiruvanmiyur,"Book cabs from Thiruvanmiyur, Chennai. Airport drops, outstation to Tirupati, Pondicherry, Bangalore. Doorstep pickup, 24/7 service. Sedan, SUV, Tempo.",151,OK,no,yes,yes,no,P2
+/chennai/porur,"Book cabs from Porur, Chennai. Airport drops, outstation to Tirupati, Pondicherry, Bangalore. Doorstep pickup, 24/7 service. Sedan, SUV, Tempo.",143,OK,no,yes,yes,no,P2
+/chennai/pallikaranai,"Book cabs from Pallikaranai, Chennai. Airport drops, outstation to Tirupati, Pondicherry, Bangalore. Doorstep pickup, 24/7 service. Sedan, SUV, Tempo.",150,OK,no,yes,yes,no,P2

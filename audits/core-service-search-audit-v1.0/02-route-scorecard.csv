@@ -1,0 +1,25 @@
+path,kind,impressions,clicks,ctr_pct,position,words,overall_score,ctr_engineering,intent_coverage,local_entity,geo_signals,eeat,ai_readiness,trust,internal_linking,knowledge_asset,near_me,knowledge_version
+/,core hub,13190,85,0.6,13.5,122,59,100,100,100,65,35,0,35,22,20,70,legacy
+/tariff,core hub,16719,310,1.9,6.4,561,64,55,100,100,65,50,0,45,100,20,70,legacy
+/airport-transfers,airport,2702,15,0.6,35.3,898,62,55,36,100,65,60,15,60,100,20,70,legacy
+/corporate-cab-chennai,core service,281,14,5,10.1,556,59,35,48,100,65,60,0,75,100,20,50,legacy
+/one-way-cab-chennai,core service,458,0,0,45,563,59,55,48,100,65,50,0,45,100,20,70,legacy
+/outstation-taxi-chennai,core service,57,0,0,37.9,555,58,65,24,100,65,50,0,45,100,20,70,legacy
+/sri-city,forward corridor,4873,20,0.4,7.3,974,65,55,72,100,85,60,15,60,100,20,50,legacy
+/sricity-to-chennai-taxi,reverse corridor,0,0,0,0,122,48,100,0,100,65,35,0,35,22,20,50,legacy
+/tada-to-chennai-taxi,reverse corridor,0,0,0,0,122,48,100,0,100,65,35,0,35,22,20,50,legacy
+/sullurupeta,forward corridor,1448,0,0,7.9,870,61,55,48,100,65,50,23,45,100,20,70,legacy
+/sullurupeta-to-chennai-taxi,reverse corridor,0,0,0,0,122,48,100,0,100,65,35,0,35,22,20,50,legacy
+/gummidipoondi-to-chennai-taxi,reverse corridor,0,0,0,0,122,48,100,0,100,65,35,0,35,22,20,50,legacy
+/nellore-to-chennai-taxi,reverse corridor,5,0,0,11.2,122,49,100,12,100,65,35,0,35,22,20,50,legacy
+/ponneri-to-chennai-taxi,reverse corridor,0,0,0,0,122,48,100,0,100,65,35,0,35,22,20,50,legacy
+/chennai-to-pondicherry-taxi,forward route,3034,5,0.2,24.8,839,63,55,60,100,65,60,23,60,100,20,50,legacy
+/chennai-to-vellore-taxi,forward route,1030,2,0.2,27.7,865,62,65,60,100,65,50,15,60,100,20,50,legacy
+/chennai-to-bangalore-taxi,forward route,2091,2,0.1,27.2,611,60,65,48,100,65,50,0,60,100,20,50,legacy
+/chennai-to-tirupati-taxi,forward route,1181,4,0.3,34.4,818,63,55,60,100,65,60,23,60,100,20,50,legacy
+/chennai-to-nellore-taxi,forward route,84,0,0,39.4,854,59,65,24,100,65,50,15,60,100,20,50,legacy
+/contact,trust page,1248,11,0.9,8.9,559,58,45,48,100,65,50,0,45,100,20,70,legacy
+/chennai/velachery,high-impression,1368,5,0.4,9,674,58,45,24,100,65,50,15,45,100,20,70,legacy
+/chennai/thiruvanmiyur,high-impression,1153,7,0.6,7.9,656,59,45,36,100,65,50,15,45,100,20,70,legacy
+/chennai/porur,high-impression,1114,6,0.5,7.5,668,57,45,36,100,65,50,15,45,100,20,50,legacy
+/chennai/pallikaranai,high-impression,1065,6,0.6,7.5,648,57,45,36,100,65,50,15,45,100,20,50,legacy

@@ -1,0 +1,14 @@
+query,gsc_impressions,gsc_clicks,avg_position,best_landing_page,local_pack_presence,gbp_dependency,priority
+taxi near me,43,,5.3,/,Requires Manual Verification (Maps pack not in GSC web data),HIGH — GBP proximity dominates,P1
+cab near me,8,,3.3,/,Requires Manual Verification (Maps pack not in GSC web data),HIGH — GBP proximity dominates,P1
+airport taxi near me,0,,,no ranking page recorded,Requires Manual Verification (Maps pack not in GSC web data),HIGH — GBP proximity dominates,P2
+outstation cab near me,0,,,no ranking page recorded,Requires Manual Verification (Maps pack not in GSC web data),HIGH — GBP proximity dominates,P2
+taxi in gummidipoondi,0,,,no ranking page recorded,Requires Manual Verification (Maps pack not in GSC web data),MEDIUM — page + GBP service area,P2
+taxi in sri city,0,,,no ranking page recorded,Requires Manual Verification (Maps pack not in GSC web data),MEDIUM — page + GBP service area,P2
+taxi in tada,0,,,no ranking page recorded,Requires Manual Verification (Maps pack not in GSC web data),MEDIUM — page + GBP service area,P2
+taxi in nellore,0,,,no ranking page recorded,Requires Manual Verification (Maps pack not in GSC web data),MEDIUM — page + GBP service area,P2
+taxi in ponneri,0,,,no ranking page recorded,Requires Manual Verification (Maps pack not in GSC web data),MEDIUM — page + GBP service area,P2
+taxi in sullurpeta,0,,,no ranking page recorded,Requires Manual Verification (Maps pack not in GSC web data),MEDIUM — page + GBP service area,P2
+taxi in chennai airport,104,,44.5,/airport-transfers,Requires Manual Verification (Maps pack not in GSC web data),MEDIUM — page + GBP service area,P0
+taxi in pondicherry,0,,,no ranking page recorded,Requires Manual Verification (Maps pack not in GSC web data),MEDIUM — page + GBP service area,P2
+taxi in vellore,0,,,no ranking page recorded,Requires Manual Verification (Maps pack not in GSC web data),MEDIUM — page + GBP service area,P2

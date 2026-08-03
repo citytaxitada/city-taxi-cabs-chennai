@@ -1,0 +1,25 @@
+path,phone_visible,address_visible,aggregate_rating,reviews_mentioned,gst_corporate,policy_links,dateModified,words,trust_score,competitor_benchmark,risk,priority
+/,true,false,true,false,false,0,none,122,35,aggregators show star ratings + review counts in SERP,Low,P1
+/tariff,true,true,true,false,false,0,none,561,45,aggregators show star ratings + review counts in SERP,Low,P1
+/airport-transfers,true,true,true,false,true,0,none,898,60,aggregators show star ratings + review counts in SERP,Low,P2
+/corporate-cab-chennai,true,true,true,false,true,0,none,556,75,aggregators show star ratings + review counts in SERP,Low,P2
+/one-way-cab-chennai,true,true,true,false,false,0,none,563,45,aggregators show star ratings + review counts in SERP,Low,P1
+/outstation-taxi-chennai,true,true,true,false,false,0,none,555,45,aggregators show star ratings + review counts in SERP,Low,P1
+/sri-city,true,true,true,false,true,0,none,974,60,aggregators show star ratings + review counts in SERP,Low,P2
+/sricity-to-chennai-taxi,true,false,true,false,false,0,none,122,35,aggregators show star ratings + review counts in SERP,Low,P1
+/tada-to-chennai-taxi,true,false,true,false,false,0,none,122,35,aggregators show star ratings + review counts in SERP,Low,P1
+/sullurupeta,true,true,true,false,false,0,none,870,45,aggregators show star ratings + review counts in SERP,Low,P1
+/sullurupeta-to-chennai-taxi,true,false,true,false,false,0,none,122,35,aggregators show star ratings + review counts in SERP,Low,P1
+/gummidipoondi-to-chennai-taxi,true,false,true,false,false,0,none,122,35,aggregators show star ratings + review counts in SERP,Low,P1
+/nellore-to-chennai-taxi,true,false,true,false,false,0,none,122,35,aggregators show star ratings + review counts in SERP,Low,P1
+/ponneri-to-chennai-taxi,true,false,true,false,false,0,none,122,35,aggregators show star ratings + review counts in SERP,Low,P1
+/chennai-to-pondicherry-taxi,true,true,true,false,true,0,none,839,60,aggregators show star ratings + review counts in SERP,Low,P2
+/chennai-to-vellore-taxi,true,true,true,false,false,0,none,865,60,aggregators show star ratings + review counts in SERP,Low,P2
+/chennai-to-bangalore-taxi,true,true,true,false,false,0,none,611,60,aggregators show star ratings + review counts in SERP,Low,P2
+/chennai-to-tirupati-taxi,true,true,true,false,true,0,none,818,60,aggregators show star ratings + review counts in SERP,Low,P2
+/chennai-to-nellore-taxi,true,true,true,false,false,0,none,854,60,aggregators show star ratings + review counts in SERP,Low,P2
+/contact,true,true,true,false,false,0,none,559,45,aggregators show star ratings + review counts in SERP,Low,P1
+/chennai/velachery,true,true,true,false,false,0,none,674,45,aggregators show star ratings + review counts in SERP,Low,P1
+/chennai/thiruvanmiyur,true,true,true,false,false,0,none,656,45,aggregators show star ratings + review counts in SERP,Low,P1
+/chennai/porur,true,true,true,false,false,0,none,668,45,aggregators show star ratings + review counts in SERP,Low,P1
+/chennai/pallikaranai,true,true,true,false,false,0,none,648,45,aggregators show star ratings + review counts in SERP,Low,P1
