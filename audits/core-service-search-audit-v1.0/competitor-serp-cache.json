@@ -1,0 +1,77 @@
+{
+  "source": "Semrush SERP analysis, database=in",
+  "captured": "2026-08-03",
+  "note": "Top-10 organic holders per head query. Used for competitor benchmarking only. No competitor content is copied.",
+  "queries": [
+    {
+      "query": "chennai to pondicherry taxi",
+      "difficulty": 16,
+      "top10": [
+        "www.uber.com",
+        "www.makemytrip.com",
+        "www.onewaydroptaxi.com",
+        "quickride.in",
+        "fasttrackcalltaxi.in",
+        "hurryupcabs.com",
+        "www.savaari.com",
+        "outstation.olacabs.com",
+        "www.goibibo.com",
+        "www.gozocabs.com"
+      ],
+      "maps_to": "/chennai-to-pondicherry-taxi"
+    },
+    {
+      "query": "chennai airport taxi",
+      "difficulty": 19,
+      "top10": [
+        "www.makemytrip.com",
+        "quickride.in",
+        "www.aai.aero",
+        "www.wticabs.com",
+        "fasttrackcalltaxi.in",
+        "airportstaxitransfers.com",
+        "www.justdial.com",
+        "www.reddit.com",
+        "www.redtaxi.co.in",
+        "www.goibibo.com"
+      ],
+      "maps_to": "/airport-transfers"
+    },
+    {
+      "query": "chennai to tirupati taxi",
+      "difficulty": 18,
+      "top10": [
+        "www.uber.com",
+        "www.makemytrip.com",
+        "www.tirupatidarshanpackagefromchennai.com",
+        "oneway.cab",
+        "fasttrackcalltaxi.in",
+        "www.blablacar.in",
+        "www.justdial.com",
+        "www.tirupatispecialentrydarshan.com",
+        "www.easemytrip.com",
+        "www.goibibo.com"
+      ],
+      "maps_to": "/chennai-to-tirupati-taxi"
+    },
+    {
+      "query": "chennai to sri city taxi",
+      "difficulty": null,
+      "top10": [],
+      "maps_to": "/sri-city",
+      "note": "No Semrush SERP record — below tracking volume. Corridor is aggregator-thin; high citation opportunity."
+    }
+  ],
+  "competitor_profile": {
+    "www.makemytrip.com": { "type": "OTA aggregator", "entity_depth": "low", "operational_data": "none", "local_evidence": "none" },
+    "www.goibibo.com": { "type": "OTA aggregator", "entity_depth": "low", "operational_data": "none", "local_evidence": "none" },
+    "www.savaari.com": { "type": "national cab marketplace", "entity_depth": "medium", "operational_data": "fare tables", "local_evidence": "route blogs" },
+    "www.gozocabs.com": { "type": "national cab marketplace", "entity_depth": "medium", "operational_data": "fare tables", "local_evidence": "limited" },
+    "outstation.olacabs.com": { "type": "aggregator", "entity_depth": "low", "operational_data": "dynamic fare only", "local_evidence": "none" },
+    "fasttrackcalltaxi.in": { "type": "Chennai operator", "entity_depth": "medium", "operational_data": "fare + fleet", "local_evidence": "Chennai-specific" },
+    "quickride.in": { "type": "carpool platform", "entity_depth": "low", "operational_data": "none", "local_evidence": "none" },
+    "www.uber.com": { "type": "platform", "entity_depth": "low", "operational_data": "none", "local_evidence": "none" },
+    "www.justdial.com": { "type": "directory", "entity_depth": "low", "operational_data": "none", "local_evidence": "listings" },
+    "www.aai.aero": { "type": "authority/government", "entity_depth": "high (airport)", "operational_data": "official taxi desk", "local_evidence": "official" }
+  }
+}
