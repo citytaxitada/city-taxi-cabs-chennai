@@ -780,7 +780,9 @@ ${tbl(["#", "Path", "Impr", "Clicks", "CTR", "Pos", "Score", "AI"], top.slice(0,
 2. **Snippet triggers are thin where it matters.** ${scored.filter((x) => x.d.ctr_engineering < 55).length} pages lack a price, trust or action trigger in the description that aggregator snippets always carry.
 3. **AI Overview absorption on informational queries.** ${intentRows.slice(1).filter((r) => String(r[3]).includes("AI Overview")).length} of ${intentRows.length - 1} recorded query rows classify as likely-AIO or featured-snippet — the answer is served without a click, so impressions grow and clicks do not.
 4. **Local Pack queries do not resolve to the website at all.** "Near me" and "taxi in {town}" demand is settled in Maps; see \`14-near-me-audit.csv\`.
-5. **Duplicate / templated metadata** across ${dupTitle.length} title groups and ${dupDesc.length} description groups reduces per-page distinctiveness sitewide.
+5. **Pre-render coverage gap — the largest technical finding.** ${shellPages.length} indexable URLs are served as the raw SPA shell: they inherit \`index.html\`'s default title and description, carry no per-route canonical, and expose no per-route JSON-LD to a non-executing crawler. Affected pages include ${shellPages.slice(0, 6).map((p) => `\`${p.path}\``).join(", ")}${shellPages.length > 6 ? `, +${shellPages.length - 6} more` : ""}. Full list in \`06-duplicate-analysis.csv\` (\`prerender_missing\`).
+6. **Duplicate / templated metadata** across ${dupTitle.length} authored title groups and ${dupDesc.length} description groups reduces per-page distinctiveness sitewide.
+
 
 ## Deliverables
 
