@@ -435,11 +435,24 @@ function scorePage(t) {
 }
 const scored = targets.map((t) => ({ t, ...scorePage(t) }));
 
-// duplicate detection (sitewide)
+// Pre-render coverage: pages served as the raw SPA shell carry index.html's
+// default title/description and no per-route canonical. That is a build-time
+// pre-render gap, NOT authored duplicate metadata — classify it separately so
+// the duplicate report stays actionable.
+const SHELL_TITLE = "city cabs chennai — outstation, airport & one-way drop taxi";
+const SHELL_DESC_PREFIX = "chennai cabs for outstation, airport transfer, one-way drop & local rentals";
+const isShell = (p) =>
+  p.fetched &&
+  ((p.title || "").trim().toLowerCase() === SHELL_TITLE ||
+    (p.desc || "").trim().toLowerCase().startsWith(SHELL_DESC_PREFIX));
+const shellPages = sitewidePages.filter(isShell);
+const shellSet = new Set(shellPages.map((p) => p.path));
+const authored = sitewidePages.filter((p) => p.fetched && !shellSet.has(p.path));
+
+// duplicate detection (authored pages only)
 function dupGroups(pages, key) {
   const m = new Map();
   for (const p of pages) {
-    if (!p.fetched) continue;
     const v = (p[key] || "").trim().toLowerCase();
     if (!v) continue;
     if (!m.has(v)) m.set(v, []);
@@ -447,15 +460,16 @@ function dupGroups(pages, key) {
   }
   return [...m.entries()].filter(([, arr]) => arr.length > 1);
 }
-const dupTitle = dupGroups(sitewidePages, "title");
-const dupDesc = dupGroups(sitewidePages, "desc");
-const dupH1 = dupGroups(sitewidePages, "h1");
-const dupOg = dupGroups(sitewidePages, "ogTitle");
-const missingCanonical = sitewidePages.filter((p) => p.fetched && !p.canonical);
-const badCanonical = sitewidePages.filter(
-  (p) => p.fetched && p.canonical && p.canonical.replace(/\/$/, "") !== (SITE + p.path).replace(/\/$/, ""),
+const dupTitle = dupGroups(authored, "title");
+const dupDesc = dupGroups(authored, "desc");
+const dupH1 = dupGroups(authored, "h1");
+const dupOg = dupGroups(authored, "ogTitle");
+const missingCanonical = authored.filter((p) => !p.canonical);
+const badCanonical = authored.filter(
+  (p) => p.canonical && p.canonical.replace(/\/$/, "") !== (SITE + p.path).replace(/\/$/, ""),
 );
-const noSchema = sitewidePages.filter((p) => p.fetched && p.entityIds === 0);
+const noSchema = authored.filter((p) => p.entityIds === 0);
+
 
 // ─────────────────────────────────────────────────────────── 9. Deliverables
 const totals = scored.reduce(
