@@ -60,11 +60,29 @@
       .text-muted-foreground{color:hsl(0 0% 45.1%)}
       /* Prerender block — moved off inline styles so SEOptimer "Inline Styles" finding clears. */
       .prerender-content{max-width:1280px;margin:0 auto;padding:1.5rem 1rem;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:hsl(0 0% 21%)}
+      /* Static homepage hero — geometry mirrors the hydrated React hero so the
+         mount swap produces no layout shift (CLS). Keep in sync with
+         src/components/Hero.tsx (type scale, spacing, booking-panel height). */
+      .ph-header{height:4rem;max-width:1400px;margin:0 auto;padding:0 1rem;display:flex;align-items:center;border-bottom:1px solid hsl(0 0% 89.8%)}
+      .ph-brand{display:flex;align-items:center;gap:0.5rem;font-size:1.125rem;font-weight:700;color:hsl(214 50% 24%)}
+      .ph-hero{max-width:56rem;margin:0 auto;padding:5.125rem 0.5rem 0;text-align:center;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+      .ph-booking{max-width:56rem;margin:25rem auto 0;min-height:680px;border:2px solid hsla(221,83%,53%,0.2);border-radius:0.75rem}
+      @media (min-width:768px){.ph-hero{padding:7rem 1rem 0}.ph-booking{min-height:460px;margin-top:20rem}}
       .prerender-h1{font-size:clamp(1.875rem,5vw,3.75rem);font-weight:700;color:hsl(214 50% 24%);margin:0 0 1rem;line-height:1.1}
       .prerender-intro{line-height:1.6;margin:0 0 1rem}
       .prerender-contact{margin:0 0 1rem}
+      /* Homepage static-hero overrides (scoped) — mirror the React type scale. */
+      #static-home-hero .prerender-h1{font-size:1.5rem;color:hsl(221.2 83.2% 53.3%);margin:0 0 0.75rem;line-height:1.2}
+      @media (min-width:640px){#static-home-hero .prerender-h1{font-size:1.875rem}}
+      @media (min-width:768px){#static-home-hero .prerender-h1{font-size:2.25rem}}
+      @media (min-width:1024px){#static-home-hero .prerender-h1{font-size:3rem}}
+      #static-home-hero .prerender-intro{font-size:0.875rem;color:hsl(0 0% 45.1%)}
+      @media (min-width:768px){#static-home-hero .prerender-intro{font-size:1.125rem}}
+      #static-home-hero .prerender-contact{font-size:0.875rem}
+
       .prerender-link{color:hsl(221.2 83.2% 53.3%);font-weight:600;text-decoration:none}
       .prerender-link:hover{text-decoration:underline}
+
     </style>
 
     <!-- ROUTE-AGNOSTIC FALLBACK META.
@@ -126,15 +144,28 @@
            React mounts. The inline script below removes this block on every non-`/`
            route BEFORE first paint, so other URLs keep their route-agnostic shell and
            the prerender plugin's per-route bodyInjector still controls their content. -->
-      <div id="static-home-hero" class="prerender-content" data-prerender="1">
-        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid #e5e7eb">
-          <img src="/city-cabs-logo-64.webp" alt="City Cabs Chennai" width="48" height="48" fetchpriority="high" decoding="async" />
-          <span style="font-size:1.125rem;font-weight:700;color:#1e3a5f">City Cabs Chennai</span>
+      <div id="static-home-hero" data-prerender="1">
+        <!-- Header placeholder: same 4rem height + border as the real sticky header,
+             so React mounting the app does not push the hero down (CLS). -->
+        <div class="ph-header">
+          <span class="ph-brand">
+            <img src="/city-cabs-logo-64.webp" alt="City Cabs Chennai" width="40" height="40" fetchpriority="high" decoding="async" />
+            <span>City Cabs Chennai</span>
+          </span>
         </div>
-        <h1 class="prerender-h1">Cabs in Chennai — Outstation &amp; Airport Drop Taxi Service</h1>
-        <p class="prerender-intro">Book round trip in Chennai from ₹14/km. One way cab, drop taxi, airport transfers, 24/7 service across Chennai, Tirupati, Sri City, Tada, Puducherry, Sullurupeta, Nellore, Vellore, Bengaluru and Andhra Pradesh.</p>
-        <p class="prerender-contact">Call <a class="prerender-link" href="tel:+918428297982">+91 84282 97982</a> to book or use the form below.</p>
+        <div class="ph-hero">
+          <h1 class="prerender-h1">Cabs in Chennai — Outstation &amp; Airport Drop Taxi Service</h1>
+          <!-- LCP-critical intro paragraph: text MUST stay byte-for-byte identical to the
+               React hero <p> in src/components/Hero.tsx. If it differs, React paints a
+               LARGER new text block after hydration and Chrome moves the LCP candidate
+               there (measured: LCP 9.1s vs 4.1s). Keep both strings in sync. -->
+          <p class="prerender-intro">Book airport transfers, one-way outstation taxis, round trips, local hourly rentals and corporate travel across Chennai, Tamil Nadu, Andhra Pradesh, Karnataka, Kerala and Puducherry — fixed fare from ₹14/km, verified drivers, WhatsApp confirmation, 24×7 dispatch.</p>
+          <p class="prerender-contact">Call <a class="prerender-link" href="tel:+918428297982">+91 84282 97982</a> for round trip in Chennai, one way cab, drop taxi and 24/7 airport service across Chennai, Tirupati, Sri City, Tada, Puducherry, Sullurupeta, Nellore, Vellore and Bengaluru.</p>
+          <!-- Reserves the exact box the lazy booking panel occupies after hydration. -->
+          <div class="ph-booking" aria-hidden="true"></div>
+        </div>
       </div>
+
     <!--PRERENDER_END--></div>
     <script>
       // Strip the homepage static hero on non-`/` routes BEFORE first paint so it

@@ -20,6 +20,26 @@ export default defineConfig(({ mode }) => ({
     react(),
     mcpPlugin(),
     mode === "development" && componentTagger(),
+    // Perf (FCP/LCP): the app stylesheet stays render-blocking (making it
+    // async cost CLS 1.16 — the whole document restyles after paint), but the
+    // React entry module is promoted out of the critical render path. The
+    // homepage ships a fully styled static hero in HTML, so the browser can
+    // paint FCP/LCP from HTML + CSS alone; hydration starts on `load`.
+    // Chunks are still fetched early via the modulepreload hints Vite emits,
+    // so deferring execution costs no extra network round-trip.
+    mode !== "development" && {
+      name: "defer-entry-hydration",
+      enforce: "post" as const,
+      transformIndexHtml(html: string) {
+        return html.replace(
+          /<script type="module"([^>]*?)src="([^"]+)"([^>]*)><\/script>/,
+          (_m, _pre, src) =>
+            `<script>(function(){var b=function(){var s=document.createElement('script');s.type='module';s.crossOrigin='anonymous';s.src=${JSON.stringify(
+              src
+            )};document.body.appendChild(s);};var go=function(){('requestAnimationFrame' in window)?requestAnimationFrame(function(){setTimeout(b,0)}):b();};if(document.readyState==='complete'){go()}else{window.addEventListener('load',go,{once:true})}})();</script>`
+        );
+      },
+    },
     mode !== "development" && prerenderPlugin(),
     // Emits dist/stats.html (gzip + brotli) on every production build.
     // Never referenced from HTML, so it adds nothing to the shipped bundle.

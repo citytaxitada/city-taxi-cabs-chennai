@@ -1,10 +1,10 @@
 # Engineering Governance Dashboard
 
-_Generated: 2026-07-09T18:47:44.913Z_
+_Generated: 2026-08-04T10:16:58.832Z_
 
 | Area | Status |
 |---|:---:|
-| Performance | 🟢 OK |
+| Performance | 🟡 DRIFT |
 | SEO | 🟢 OK |
 | Schema | 🟢 OK |
 | Entity Integrity | 🟢 OK |
@@ -12,10 +12,10 @@ _Generated: 2026-07-09T18:47:44.913Z_
 | Accessibility & Security | ⚪ MANUAL |
 | Production Readiness | 🟢 BUILD OK |
 
-## Performance — 🟢 OK
+## Performance — 🟡 DRIFT
 
 - Budget report: `audits/perf-budget-report.md` (age: 0h ago)
-- Rows FAIL: 0, WARN: 0, DRIFT: 0
+- Rows FAIL: 0, WARN: 0, DRIFT: 1
 - Baseline: `audits/perf-budget-baseline.json` (age: 0h ago)
 - Baseline updates require `APPROVE_BASELINE=1` (manual governance gate).
 
@@ -47,8 +47,8 @@ _Generated: 2026-07-09T18:47:44.913Z_
 
 ## Production Readiness — 🟢 BUILD OK
 
-- Last build artifact: `dist/index.html` (age: 0h ago, size: 31.0 KB)
-- Prerender manifest: `dist/prerender-manifest.js` (age: 0h ago, size: 113.7 KB)
+- Last build artifact: `dist/index.html` (age: 0h ago, size: 33.6 KB)
+- Prerender manifest: `dist/prerender-manifest.js` (age: 0h ago, size: 113.8 KB)
 - Bundle visualizer: `dist/stats.html` (age: 0h ago)
 
 ---
