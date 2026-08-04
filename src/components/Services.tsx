@@ -196,7 +196,7 @@ const Services = () => {
 
                         {/* Features List */}
                         <div>
-                          <h4 className="font-semibold text-lg mb-3 text-foreground">Key Features & Benefits:</h4>
+                          <h4 className="font-semibold text-lg mb-3 text-foreground">{service.title}: Key Features &amp; Benefits</h4>
                           <ul className="grid sm:grid-cols-2 gap-3">
                             {service.features.map((feature, idx) => <li key={idx} className="flex items-start gap-2 text-sm text-foreground/80">
                                 <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
