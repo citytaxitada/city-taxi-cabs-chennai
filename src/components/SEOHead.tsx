@@ -86,15 +86,13 @@ const SEOHead = ({ path, dateModified, noIndex = false, originCity, destination 
       <meta name="geo.position" content={siteConfig.geo.position} />
       <meta name="ICBM" content={siteConfig.geo.ICBM} />
       
-      {/* Comprehensive hreflang tags — sourced from shared registry */}
-      {HREFLANG_LOCALES.map((locale) => (
-        <link
-          key={locale.hrefLang}
-          rel="alternate"
-          hrefLang={locale.hrefLang}
-          href={fullUrl}
-        />
-      ))}
+      {/* Hreflang — the site ships a single English version, so only a
+          self-referencing en-IN plus x-default are emitted. Advertising the
+          same URL under 8 locales makes every alternate a duplicate href
+          (flagged by validators) without adding targeting value. Locale
+          breadth is still expressed via og:locale:alternate below. */}
+      <link rel="alternate" hrefLang="en-IN" href={fullUrl} />
+      <link rel="alternate" hrefLang="x-default" href={fullUrl} />
       
       {/* Open Graph locale — primary + alternates for international audiences */}
       <meta property="og:locale" content="en_IN" />
