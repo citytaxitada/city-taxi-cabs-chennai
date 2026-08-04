@@ -41,7 +41,7 @@ const useIdleMount = (timeout = 3000) => {
 // visible above the fold on phones (was 720px → pushed CTA below the fold).
 const BookingPanelSkeleton = () => (
   <div
-    className="max-w-4xl mx-auto rounded-xl border-2 border-primary/20 shadow-xl bg-gradient-to-br from-background via-background to-primary/5 min-h-[420px] md:min-h-[460px]"
+    className="max-w-4xl mx-auto rounded-xl border-2 border-primary/20 shadow-xl bg-gradient-to-br from-background via-background to-primary/5 min-h-[680px] md:min-h-[460px]"
     aria-hidden="true"
   />
 );

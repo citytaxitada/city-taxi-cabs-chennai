@@ -1,14 +1,14 @@
 # Performance Budget Report
 
-_Generated: 2026-07-09T18:47:44.819Z_
+_Generated: 2026-08-04T10:16:58.708Z_
 
 | Artifact | Current | Baseline | Ceiling | Mode | Status |
 |---|---:|---:|---:|:---:|:---:|
-| index.html | 31.0 KB | 31.0 KB | 45.0 KB | raw | **OK** |
-| initial-js | 141.5 KB | 141.5 KB | 170.0 KB | gzip | **OK** |
+| index.html | 33.6 KB | 31.0 KB | 45.0 KB | raw | **DRIFT** |
+| initial-js | 103.9 KB | 141.5 KB | 170.0 KB | gzip | **OK** |
 | react-vendor | 57.5 KB | 57.5 KB | 120.0 KB | gzip | **OK** |
-| initial-css | 17.9 KB | 17.8 KB | 40.0 KB | gzip | **OK** |
-| route-html-p95 | 40.2 KB | 40.2 KB | 60.0 KB | raw | **OK** |
+| initial-css | 18.0 KB | 17.8 KB | 40.0 KB | gzip | **OK** |
+| route-html-p95 | 42.1 KB | 40.2 KB | 60.0 KB | raw | **OK** |
 
 ## Rules
 - **OK** — within ceiling & baseline.
@@ -23,8 +23,8 @@ APPROVE_BASELINE=1 node scripts/audit-perf-budget.mjs
 ```
 
 Top 5 largest per-route HTML files (of 158):
-- `sri-city/index.html` — 45.1 KB
-- `chennai-to-tada-taxi/index.html` — 45.0 KB
-- `service-network/index.html` — 44.9 KB
-- `airport-transfers/index.html` — 44.7 KB
-- `chennai-to-sullurupeta-taxi/index.html` — 44.6 KB
+- `sri-city/index.html` — 47.0 KB
+- `chennai-to-tada-taxi/index.html` — 46.9 KB
+- `service-network/index.html` — 46.8 KB
+- `airport-transfers/index.html` — 46.6 KB
+- `chennai-to-sullurupeta-taxi/index.html` — 46.5 KB
