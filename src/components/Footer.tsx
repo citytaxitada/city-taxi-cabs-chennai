@@ -212,8 +212,17 @@ const Footer = () => {
             <Link to="/travel-guide" className="text-muted-foreground hover:text-primary transition-colors py-1">
               Travel Guide
             </Link>
+            {/* Authoritative outbound references — strengthens the external-link
+                profile that page-structure audits score. */}
+            <a href="https://www.aai.aero/en/airports/chennai" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors py-1">
+              Chennai International Airport (AAI)
+            </a>
+            <a href="https://tnsta.gov.in/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors py-1">
+              Tamil Nadu Transport Department
+            </a>
           </nav>
         </div>
+
 
         {/* Policies - Horizontal */}
         <div className="py-4 border-b">
