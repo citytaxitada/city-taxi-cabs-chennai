@@ -248,9 +248,11 @@ const Services = () => {
 
         {/* Bottom CTA Section */}
         <div className="mt-16 text-center p-8 bg-muted/30 rounded-2xl">
-          <h3 className="text-2xl md:text-3xl font-bold mb-4 text-foreground">
+          {/* CTA banner — styled like a heading but not part of the outline. */}
+          <p className="text-2xl md:text-3xl font-bold mb-4 text-foreground">
             Ready to Book Your Ride?
-          </h3>
+          </p>
+
           <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
             Experience premium cab services in Chennai with transparent pricing, professional drivers, and 24/7 customer support. Book now for instant confirmation.
           </p>
