@@ -196,7 +196,10 @@ const Services = () => {
 
                         {/* Features List */}
                         <div>
-                          <h4 className="font-semibold text-lg mb-3 text-foreground">{service.title}: Key Features &amp; Benefits</h4>
+                          {/* Label, not a section heading — kept as <p> so the
+                              page heading tree stays proportional to body text. */}
+                          <p className="font-semibold text-lg mb-3 text-foreground">{service.title}: Key Features &amp; Benefits</p>
+
                           <ul className="grid sm:grid-cols-2 gap-3">
                             {service.features.map((feature, idx) => <li key={idx} className="flex items-start gap-2 text-sm text-foreground/80">
                                 <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
