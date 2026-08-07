@@ -133,12 +133,11 @@ const PopularRoutes = () => {
                 key={route.slug}
                 className="relative overflow-hidden border-2 border-primary/40 hover:border-primary hover:shadow-xl transition-all hover:-translate-y-1 bg-gradient-to-br from-primary/5 via-background to-secondary/5 group"
               >
-                <Link
-                  to={route.slug}
-                  aria-label={`${route.from} to ${route.to} taxi booking page — fare from ${route.fareFrom}`}
-                  className="block min-h-12 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-lg"
-                >
-                  <CardContent className="p-6">
+                {/* Stretched-link pattern: the anchor wraps only the route title,
+                    keeping anchor text short ("Chennai to Tirupati taxi") instead of
+                    swallowing every badge, fare and CTA string in the card. The
+                    ::after overlay keeps the full card clickable. */}
+                <CardContent className="p-6">
                     <div className="flex items-center gap-2 mb-3 flex-wrap">
                       <Badge className="gap-1 bg-primary/10 text-primary border-primary/20 hover:bg-primary/15">
                         <BadgeIcon className="h-3 w-3" aria-hidden="true" />
@@ -150,17 +149,23 @@ const PopularRoutes = () => {
                     </div>
 
 
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="flex items-center gap-2">
-                        <MapPin className="h-5 w-5 text-primary" aria-hidden="true" />
-                        <span className="font-bold text-lg">{route.from}</span>
-                      </div>
-                      <ArrowRight className="h-5 w-5 text-primary group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-                      <div className="flex items-center gap-2">
-                        <MapPin className="h-5 w-5 text-secondary" aria-hidden="true" />
-                        <span className="font-bold text-lg">{route.to}</span>
-                      </div>
-                    </div>
+                    <h3 className="flex items-center justify-between mb-3">
+                      <Link
+                        to={route.slug}
+                        className="flex items-center justify-between w-full min-h-12 rounded-lg after:absolute after:inset-0 after:content-[''] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                      >
+                        <span className="flex items-center gap-2">
+                          <MapPin className="h-5 w-5 text-primary" aria-hidden="true" />
+                          <span className="font-bold text-lg">{route.from}</span>
+                        </span>
+                        <ArrowRight className="h-5 w-5 text-primary group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                        <span className="flex items-center gap-2">
+                          <MapPin className="h-5 w-5 text-secondary" aria-hidden="true" />
+                          <span className="font-bold text-lg">{route.to}</span>
+                        </span>
+                        <span className="sr-only">taxi</span>
+                      </Link>
+                    </h3>
 
                     <p className="text-xs text-muted-foreground mb-3 italic">{route.tagline}</p>
 
@@ -180,7 +185,7 @@ const PopularRoutes = () => {
                       </span>
                     </div>
                   </CardContent>
-                </Link>
+
               </Card>
             );
           })}
