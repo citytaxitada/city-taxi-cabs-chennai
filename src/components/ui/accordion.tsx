@@ -14,11 +14,19 @@ const AccordionItem = React.forwardRef<
 ));
 AccordionItem.displayName = "AccordionItem";
 
+/**
+ * `headingLevel` controls the semantic wrapper Radix renders around the
+ * trigger. Radix defaults its Header to <h3>; pages that already use <h3>
+ * for the category label above the accordion pass "h4" so the question
+ * nests correctly under it (Seobility page-structure fix).
+ */
 const AccordionTrigger = React.forwardRef<
   React.ElementRef<typeof AccordionPrimitive.Trigger>,
-  React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Trigger>
->(({ className, children, ...props }, ref) => (
-  <AccordionPrimitive.Header className="flex">
+  React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Trigger> & {
+    headingLevel?: "h2" | "h3" | "h4" | "h5" | "h6";
+  }
+>(({ className, children, headingLevel, ...props }, ref) => {
+  const Trigger = (
     <AccordionPrimitive.Trigger
       ref={ref}
       className={cn(
@@ -30,9 +38,21 @@ const AccordionTrigger = React.forwardRef<
       {children}
       <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200" />
     </AccordionPrimitive.Trigger>
-  </AccordionPrimitive.Header>
-));
+  );
+
+  if (headingLevel) {
+    const Heading = headingLevel;
+    return (
+      <AccordionPrimitive.Header asChild>
+        <Heading className="flex m-0 text-inherit font-inherit">{Trigger}</Heading>
+      </AccordionPrimitive.Header>
+    );
+  }
+
+  return <AccordionPrimitive.Header className="flex">{Trigger}</AccordionPrimitive.Header>;
+});
 AccordionTrigger.displayName = AccordionPrimitive.Trigger.displayName;
+
 
 const AccordionContent = React.forwardRef<
   React.ElementRef<typeof AccordionPrimitive.Content>,

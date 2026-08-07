@@ -228,7 +228,8 @@ const FAQ = () => {
                     value={`pre-${group.category}-${idx}`}
                     className="border rounded-lg px-6 bg-background"
                   >
-                    <AccordionTrigger className="text-left hover:no-underline min-h-12 py-4">
+                    <AccordionTrigger headingLevel="h4" className="text-left hover:no-underline min-h-12 py-4">
+
                       <span className="font-semibold">{faq.question}</span>
                     </AccordionTrigger>
                     <AccordionContent className="text-muted-foreground faq-answer">
@@ -248,7 +249,7 @@ const FAQ = () => {
             <Accordion type="single" collapsible className="space-y-3">
               {visibleFaqs.map((faq, index) => (
                 <AccordionItem key={index} value={`item-${index}`} className="border rounded-lg px-6 bg-background">
-                  <AccordionTrigger className="text-left hover:no-underline min-h-12 py-4">
+                  <AccordionTrigger headingLevel="h4" className="text-left hover:no-underline min-h-12 py-4">
                     <span className="font-semibold">{faq.question}</span>
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground faq-answer">

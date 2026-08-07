@@ -196,7 +196,10 @@ const Services = () => {
 
                         {/* Features List */}
                         <div>
-                          <h4 className="font-semibold text-lg mb-3 text-foreground">{service.title}: Key Features &amp; Benefits</h4>
+                          {/* Label, not a section heading — kept as <p> so the
+                              page heading tree stays proportional to body text. */}
+                          <p className="font-semibold text-lg mb-3 text-foreground">{service.title}: Key Features &amp; Benefits</p>
+
                           <ul className="grid sm:grid-cols-2 gap-3">
                             {service.features.map((feature, idx) => <li key={idx} className="flex items-start gap-2 text-sm text-foreground/80">
                                 <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
@@ -245,9 +248,11 @@ const Services = () => {
 
         {/* Bottom CTA Section */}
         <div className="mt-16 text-center p-8 bg-muted/30 rounded-2xl">
-          <h3 className="text-2xl md:text-3xl font-bold mb-4 text-foreground">
+          {/* CTA banner — styled like a heading but not part of the outline. */}
+          <p className="text-2xl md:text-3xl font-bold mb-4 text-foreground">
             Ready to Book Your Ride?
-          </h3>
+          </p>
+
           <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
             Experience premium cab services in Chennai with transparent pricing, professional drivers, and 24/7 customer support. Book now for instant confirmation.
           </p>
