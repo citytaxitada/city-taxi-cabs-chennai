@@ -119,13 +119,14 @@ const HomepageQuickCallback = () => {
   }
 
   return (
-    <Card id="quick-callback" className="max-w-4xl mx-auto p-3 sm:p-4 mb-3 border-2 border-primary/30 bg-gradient-to-r from-primary/5 to-secondary/5 scroll-mt-24">
+    <Card id="quick-callback" aria-labelledby="quick-callback-title" className="max-w-4xl mx-auto p-3 sm:p-4 mb-3 border-2 border-primary/30 bg-gradient-to-r from-primary/5 to-secondary/5 scroll-mt-24">
       <div className="flex items-center gap-2 mb-2 justify-center sm:justify-start">
         <Phone className="h-4 w-4 text-primary" />
-        <h2 className="text-sm sm:text-base font-bold">
+        <p id="quick-callback-title" className="text-sm sm:text-base font-bold">
           Call me back in 5 minutes — no email needed
-        </h2>
+        </p>
       </div>
+
       <form onSubmit={handleSubmit} className="grid grid-cols-1 sm:grid-cols-5 gap-2">
         <Input
           placeholder="Your name *"
