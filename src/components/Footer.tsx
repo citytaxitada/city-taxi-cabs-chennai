@@ -107,19 +107,23 @@ const Footer = () => {
         <div className="py-4 border-b">
           <p className="font-semibold text-xs mb-2">Quick Links</p>
           <nav className="flex flex-wrap gap-x-4 gap-y-1 text-xs" aria-label="Quick links">
-            <Link to="/" className="text-muted-foreground hover:text-primary transition-colors py-1">Home</Link>
+            {/* Descriptive anchor variants: the header and sticky nav already use the
+                short forms ("Home", "Tariff", "Contact"), so the footer varies the
+                wording to remove duplicate-anchor-text warnings without changing URLs. */}
+            <Link to="/" className="text-muted-foreground hover:text-primary transition-colors py-1">City Cabs Chennai home</Link>
             <Link to="/about" className="text-muted-foreground hover:text-primary transition-colors py-1">About Us</Link>
-            <Link to="/services" className="text-muted-foreground hover:text-primary transition-colors py-1">Services</Link>
-            <Link to="/airport-transfers" className="text-muted-foreground hover:text-primary transition-colors py-1">Airport Transfers</Link>
-            <Link to="/locations" className="text-muted-foreground hover:text-primary transition-colors py-1">Locations</Link>
+            <Link to="/services" className="text-muted-foreground hover:text-primary transition-colors py-1">All cab services</Link>
+            <Link to="/airport-transfers" className="text-muted-foreground hover:text-primary transition-colors py-1">Chennai airport taxi transfers</Link>
+            <Link to="/locations" className="text-muted-foreground hover:text-primary transition-colors py-1">Chennai pickup locations</Link>
             <Link to="/routes" className="text-muted-foreground hover:text-primary transition-colors py-1">Routes</Link>
             <Link to="/tamil-nadu" className="text-muted-foreground hover:text-primary transition-colors py-1">Tamil Nadu Routes</Link>
-            <Link to="/service-network" className="text-muted-foreground hover:text-primary transition-colors py-1">Service Network</Link>
-            <Link to="/tariff" className="text-muted-foreground hover:text-primary transition-colors py-1">Tariff</Link>
+            <Link to="/service-network" className="text-muted-foreground hover:text-primary transition-colors py-1">Chennai service network</Link>
+            <Link to="/tariff" className="text-muted-foreground hover:text-primary transition-colors py-1">Chennai cab tariff</Link>
             <Link to="/faq" className="text-muted-foreground hover:text-primary transition-colors py-1">FAQ</Link>
             <Link to="/blog" className="text-muted-foreground hover:text-primary transition-colors py-1">Blog</Link>
             <Link to="/hotel-comparison" className="text-muted-foreground hover:text-primary transition-colors py-1">Hotels</Link>
-            <Link to="/contact" className="text-muted-foreground hover:text-primary transition-colors py-1">Contact</Link>
+            <Link to="/contact" className="text-muted-foreground hover:text-primary transition-colors py-1">Contact City Cabs Chennai</Link>
+
             <Link to="/sri-city" className="text-muted-foreground hover:text-primary transition-colors py-1">Sri City Service</Link>
             <Link to="/sullurupeta" className="text-muted-foreground hover:text-primary transition-colors py-1">Sullurupeta Service</Link>
             <a href="https://www.citytaxi.co.in" target="_blank" rel="me noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors py-1">Taxi Service</a>
