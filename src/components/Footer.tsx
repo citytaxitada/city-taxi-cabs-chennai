@@ -187,9 +187,12 @@ const Footer = () => {
         <div className="py-4 border-b">
           <p className="font-semibold text-xs mb-2">Cab Services</p>
           <nav className="flex flex-wrap gap-x-4 gap-y-1 text-xs" aria-label="Cab services">
+            {/* Suffixed with the city so these anchors differ from the header's
+                short service labels (anchor-text diversity). */}
             {servicePages.map((page, index) => <Link key={index} to={page.path} className="text-muted-foreground hover:text-primary transition-colors py-1">
-                {page.name}
+                {page.name} Chennai
               </Link>)}
+
             <Link to="/services" className="text-primary hover:text-secondary font-medium transition-colors py-1">
               All Services →
             </Link>
