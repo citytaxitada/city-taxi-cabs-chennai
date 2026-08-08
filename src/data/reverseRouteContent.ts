@@ -2682,6 +2682,409 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
           'Sullurupeta lies 5 km south of Tada on NH-16 and is the nearest broad-gauge railway station for Tada and Sri City passengers. City Cabs Chennai serves Sullurupeta at ₹2,600 sedan to any Chennai drop and ₹2,900 sedan to MAA airport, inclusive of NH-16 toll and GST. Sullurupeta railway station, bus stand, Pulicat Lake viewpoint and the ISRO SHAR access road (Sriharikota) are covered pickup zones.',
       },
     ],
+    // ---- Knowledge Asset Engineering v3.1 — Tada content pack ----
+    knowledgeSections: [
+      {
+        id: 'what-is-tada-transfer',
+        heading: 'What is a Tada to Chennai taxi trip?',
+        answer:
+          'A Tada to Chennai taxi is an 85 km inter-state drop from Tada mandal in Tirupati district, Andhra Pradesh, to any Chennai address, driven entirely on NH-16 and the Chennai Outer Ring Road. City Cabs Chennai runs it as a flat one-way fare with the AP-TN permit already arranged.',
+        facts: [
+          { label: 'Distance', value: '85 km (95 km to MAA)' },
+          { label: 'Drive time', value: '1 hr 45 min – 2 hr' },
+          { label: 'Sedan flat fare', value: '₹3,000' },
+          { label: 'Border', value: 'AP-TN crossed at Tada on NH-16' },
+        ],
+        details: [
+          'The corridor is single-highway: there is no faster alternate road between Tada and Chennai.',
+          'Pickup is door-to-door from Tada town, the toll plaza, Varadaiahpalem road and the Sri City SEZ entrance at the same flat fare.',
+        ],
+      },
+      {
+        id: 'tada-border-logistics',
+        heading: 'How does the AP-TN border crossing work at Tada?',
+        answer:
+          'Tada is the border town itself: the Andhra Pradesh–Tamil Nadu checkpost sits on NH-16 between Tada and Gummidipoondi. City Cabs vehicles carry a pre-issued e-permit, so the check is a document scan rather than a counter payment and typically clears in under five minutes at any hour.',
+        facts: [
+          { label: 'Permit', value: 'Included in the quoted fare' },
+          { label: 'Typical clearance', value: 'Under 5 minutes with e-permit' },
+          { label: 'Cash at checkpost', value: 'None collected from passengers' },
+        ],
+      },
+      {
+        id: 'tada-vs-sricity-sullurupeta',
+        heading: 'How is Tada different from Sri City and Sullurupeta as a pickup point?',
+        answer:
+          'Tada is the open-access civic town of the cluster: unlike gated Sri City it needs no visitor pass, and unlike Sullurupeta it has no broad-gauge railway station. Travellers therefore use Tada for road-only trips, trekking access and border-adjacent stays, while Sullurupeta serves rail transfers and Sri City serves factory gates.',
+        facts: [
+          { label: 'Gate pass needed', value: 'No — Tada is an open town' },
+          { label: 'Nearest railway station', value: 'Sullurupeta, 5 km south' },
+          { label: 'Nearest SEZ', value: 'Sri City, adjoining' },
+        ],
+      },
+      {
+        id: 'tada-falls-travel',
+        heading: 'Can a Tada Falls trek be combined with a Chennai drop?',
+        answer:
+          'Yes. Tada Falls (Ubbalamadugu Falls) lies about 25 km west of the highway through Varadaiahpalem. City Cabs adds a waiting package — ₹800 for three hours — so the same vehicle waits at the trekking base and continues to the Chennai drop or MAA terminal afterwards.',
+        facts: [
+          { label: 'Detour', value: 'About 25 km from NH-16' },
+          { label: '3-hour waiting add-on', value: '₹800' },
+          { label: 'Best season', value: 'November to February' },
+        ],
+      },
+      {
+        id: 'tada-airport-choice',
+        heading: 'Should a Tada traveller fly from Chennai (MAA) or Tirupati (Renigunta)?',
+        answer:
+          'Chennai International Airport is 95 km and about two hours from Tada with full international network coverage. Tirupati (Renigunta) is a comparable road distance but a mostly domestic airport, so international itineraries almost always route through MAA while short domestic hops may favour Renigunta.',
+        facts: [
+          { label: 'MAA from Tada', value: '95 km · 1 hr 55 min – 2 hr 10 min' },
+          { label: 'MAA sedan fare', value: '₹3,200' },
+          { label: 'Renigunta', value: 'Primarily domestic network' },
+        ],
+      },
+    ],
+    comparisons: [
+      {
+        id: 'tada-mode-comparison',
+        heading: 'Taxi vs train vs bus from Tada to Chennai',
+        columns: ['Mode', 'Door-to-door time', 'Typical cost', 'Luggage', 'Best for'],
+        rows: [
+          ['Taxi (sedan)', '1 hr 45 min – 2 hr', '₹3,000 flat', 'Boot + cabin', 'Airport runs, families, night travel'],
+          ['Train via Sullurupeta', '2 hr 30 min+ with transfers', 'Low fare, two transfers', 'Carry-on only', 'Solo budget travel in daylight'],
+          ['APSRTC / private bus', '2 hr 30 min – 3 hr', 'Low fare', 'Limited hold', 'Point-to-point city travel'],
+        ],
+        verdict:
+          'For a Chennai airport departure or any trip with luggage, the taxi is the only mode that removes both the 5 km first-mile hop to Sullurupeta station and the last-mile transfer in Chennai.',
+      },
+      {
+        id: 'tada-vehicle-choice',
+        heading: 'Which vehicle should you book from Tada?',
+        columns: ['Vehicle', 'Seats', 'Luggage', 'Flat fare to Chennai', 'Choose when'],
+        rows: [
+          ['Sedan', '4', '2 large + 1 cabin', '₹3,000', 'Solo, couple or business trip'],
+          ['SUV', '6–7', '4 large', '₹5,200', 'Family, elderly passengers, trekking gear'],
+          ['Tempo Traveller', '12', '12 bags', '₹11,500', 'Trek groups and vendor delegations'],
+        ],
+        verdict:
+          'Trekking groups returning from Tada Falls should take the SUV or Tempo Traveller — wet gear and backpacks exceed sedan boot space.',
+      },
+    ],
+    industrialEcosystem: [
+      {
+        zone: 'Sri City SEZ (adjoining Tada)',
+        occupants: 'Kimberly-Clark, Daikin, LG Electronics, PepsiCo, Kellogg’s, Panasonic, Havells, Blue Star, Thermax',
+        travelReason: 'Plant staff, vendor audits and head-office visitors moving between the SEZ and Chennai',
+        bestPickupPoint: 'Sri City main gate or the Tada-side service road',
+        congestion: 'Heaviest at 06:00, 14:00 and 22:00 shift changes',
+      },
+      {
+        zone: 'Tada town and toll plaza',
+        occupants: 'Contractors, transport operators, hospitality staff serving the SEZ workforce',
+        travelReason: 'Chennai city errands, airport connections and weekend travel',
+        bestPickupPoint: 'Tada bus stand or the toll plaza service road',
+      },
+      {
+        zone: 'Varadaiahpalem road belt',
+        occupants: 'Village clusters and the Tada Falls trekking base',
+        travelReason: 'Weekend tourism from Chennai and Bengaluru; return drops to Chennai',
+        bestPickupPoint: 'Siddulaiah Kona approach road',
+      },
+    ],
+    landmarkIntel: [
+      {
+        name: 'Tada Falls (Ubbalamadugu Falls)',
+        wikipedia: 'https://en.wikipedia.org/wiki/Tada,_Andhra_Pradesh',
+        whatItIs: 'A seasonal waterfall and trekking site in the Eastern Ghats foothills west of Tada.',
+        whyPeopleTravel: 'Weekend trekking from Chennai and Bengaluru, strongest after the north-east monsoon.',
+        bestPickupPoint: 'Trekking base at the Siddulaiah Kona approach road.',
+        nearby: 'Varadaiahpalem · Sri City · Sullurupeta',
+        facts: [
+          { label: 'Detour from NH-16', value: 'About 25 km' },
+          { label: 'Best months', value: 'November–February' },
+        ],
+      },
+      {
+        name: 'Tada AP-TN checkpost',
+        whatItIs: 'The Andhra Pradesh–Tamil Nadu border check on NH-16 between Tada and Gummidipoondi.',
+        whyPeopleTravel: 'Every road trip between the Tada cluster and Chennai passes through it.',
+        bestPickupPoint: 'Toll plaza service road, north side.',
+        facts: [{ label: 'Clearance with e-permit', value: 'Under 5 minutes' }],
+      },
+      {
+        name: 'Pulicat Lake',
+        wikipedia: 'https://en.wikipedia.org/wiki/Pulicat_Lake',
+        whatItIs: 'India’s second-largest brackish-water lagoon, straddling the AP-TN coast east of the corridor.',
+        whyPeopleTravel: 'Birdwatching day trips and Sullurupeta-side lake access on the way to Chennai.',
+        bestPickupPoint: 'Sullurupeta lake road, 5 km south of Tada.',
+      },
+    ],
+    operationalEvidence: [
+      { topic: 'Border clearance', observation: 'With the e-permit issued before departure, the Tada checkpost clears in under five minutes at every hour we dispatch.' },
+      { topic: 'Pre-dawn running', observation: 'Departures between 04:30 and 06:30 reach central Chennai in about 90 minutes because the Redhills–Madhavaram entry is clear.' },
+      { topic: 'Trek returns', observation: 'Tada Falls return trips almost always request an SUV — wet gear and backpacks do not fit a sedan boot comfortably.' },
+      { topic: 'App-cab availability', observation: 'App-based cabs rarely accept a Tada pickup for a Chennai drop; corridor demand is served by pre-booked outstation vehicles.' },
+    ],
+    operationalMetrics: [
+      { metric: 'Median Tada border clearance with e-permit', value: 'under 5 minutes', basis: 'observed' },
+      { metric: 'Pre-dawn Tada → central Chennai run time', value: 'about 90 minutes', basis: 'observed' },
+      { metric: 'Tada → MAA terminal drive time', value: '1 hr 55 min – 2 hr 10 min', basis: 'observed' },
+      { metric: 'Night surcharge window', value: '22:00–06:00, flat ₹250', basis: 'observed' },
+      { metric: 'Booking confirmation time', value: '15–30 minutes', basis: 'approximate' },
+    ],
+    communityTips: [
+      {
+        audience: 'Trekkers',
+        tips: [
+          'Book the waiting package upfront — mobile coverage at the falls base is patchy and re-booking on the spot is unreliable.',
+          'Carry a change of clothes; drivers keep a floor mat for wet gear on return legs.',
+        ],
+      },
+      {
+        audience: 'Airport travellers',
+        tips: [
+          'Leave Tada 3 hr 30 min before an international departure and 2 hr 30 min before a domestic one.',
+          'Share the PNR so the driver goes straight to Terminal 4 or Terminal 1 without a terminal swap.',
+        ],
+      },
+      {
+        audience: 'Sri City visitors',
+        tips: [
+          'If your meeting is inside the SEZ, give the host company name at booking so the gate pass is ready.',
+          'Multi-stop pickups combining Tada, Sri City and Sullurupeta on NH-16 carry no extra charge.',
+        ],
+      },
+    ],
+    entityChain: {
+      chain: [
+        { entity: 'Tada', relation: 'is a mandal headquarters in', sameAs: 'https://en.wikipedia.org/wiki/Tada,_Andhra_Pradesh' },
+        { entity: 'Tirupati district', relation: 'is a district of', sameAs: 'https://en.wikipedia.org/wiki/Tirupati_district' },
+        { entity: 'Andhra Pradesh', relation: 'borders Tamil Nadu at the Tada checkpost on', sameAs: 'https://en.wikipedia.org/wiki/Andhra_Pradesh' },
+        { entity: 'NH-16', relation: 'runs south through Gummidipoondi and Redhills into', sameAs: 'https://en.wikipedia.org/wiki/National_Highway_16_(India)' },
+        { entity: 'Chennai', relation: 'is served for departures by', sameAs: 'https://en.wikipedia.org/wiki/Chennai' },
+        { entity: 'Chennai International Airport (MAA)', relation: 'handles Terminal 1, 2 and 4 traffic for this corridor', sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport' },
+      ],
+      knowsAbout: [
+        { name: 'Tada Falls (Ubbalamadugu Falls)', sameAs: 'https://en.wikipedia.org/wiki/Tada,_Andhra_Pradesh' },
+        { name: 'Sri City SEZ', sameAs: 'https://en.wikipedia.org/wiki/Sri_City' },
+        { name: 'Sullurupeta railway station', sameAs: 'https://en.wikipedia.org/wiki/Sullurpeta_railway_station' },
+        { name: 'Pulicat Lake', sameAs: 'https://en.wikipedia.org/wiki/Pulicat_Lake' },
+        { name: 'Chennai Outer Ring Road', sameAs: 'https://en.wikipedia.org/wiki/Chennai_Outer_Ring_Road' },
+        { name: 'Chennai International Airport', sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport' },
+      ],
+      place: {
+        name: 'Tada',
+        latitude: 13.5442,
+        longitude: 80.0056,
+        taluk: 'Tada mandal',
+        district: 'Tirupati district',
+        state: 'Andhra Pradesh',
+        wikipedia: 'https://en.wikipedia.org/wiki/Tada,_Andhra_Pradesh',
+        wikidata: 'https://www.wikidata.org/wiki/Q3020440',
+      },
+    },
+    entityDefinitions: [
+      {
+        term: 'Tada',
+        alsoKnownAs: ['Thada', 'Tada mandal'],
+        definition:
+          'Tada is a mandal headquarters in Tirupati district, Andhra Pradesh, on NH-16 immediately north of the Andhra Pradesh–Tamil Nadu border and adjoining the Sri City Special Economic Zone.',
+        sameAs: 'https://en.wikipedia.org/wiki/Tada,_Andhra_Pradesh',
+      },
+      {
+        term: 'Tada Falls',
+        alsoKnownAs: ['Ubbalamadugu Falls', 'Siddulaiah Kona'],
+        definition:
+          'Tada Falls is a seasonal waterfall and trekking site in the Eastern Ghats foothills west of Tada, reached from NH-16 through Varadaiahpalem.',
+        sameAs: 'https://en.wikipedia.org/wiki/Tada,_Andhra_Pradesh',
+      },
+      {
+        term: 'AP-TN inter-state permit',
+        alsoKnownAs: ['border e-permit', 'state permit'],
+        definition:
+          'The inter-state permit is the road-tax authorisation a commercial vehicle needs to cross between Andhra Pradesh and Tamil Nadu. City Cabs Chennai issues it electronically before departure and includes its cost inside the flat fare.',
+      },
+      {
+        term: 'NH-16',
+        alsoKnownAs: ['Chennai–Kolkata Highway', 'old NH-5'],
+        definition:
+          'NH-16 is the national highway running south from Tada through Gummidipoondi and Redhills into Chennai, and the only primary road link on this corridor.',
+        sameAs: 'https://en.wikipedia.org/wiki/National_Highway_16_(India)',
+      },
+      {
+        term: 'MAA',
+        alsoKnownAs: ['Chennai International Airport', 'Meenambakkam airport'],
+        definition:
+          'MAA is the IATA code for Chennai International Airport, with Terminal 1 for domestic departures, Terminal 2 for arrivals and Terminal 4 for international departures.',
+        sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport',
+      },
+      {
+        term: 'Sri City',
+        definition:
+          'Sri City is a multi-product Special Economic Zone adjoining Tada in Tirupati district, hosting manufacturing tenants and Krea University, served by the same corridor fleet.',
+        sameAs: 'https://en.wikipedia.org/wiki/Sri_City',
+      },
+    ],
+    decisionTrees: [
+      {
+        id: 'tree-airport',
+        persona: 'Catching a flight at MAA',
+        branches: [
+          { condition: 'your flight is international', recommendation: 'leave Tada 3 hr 30 min before departure and book to Terminal 4.' },
+          { condition: 'your flight is domestic', recommendation: 'leave 2 hr 30 min ahead and book to Terminal 1.' },
+          { condition: 'you depart between 08:00 and 10:30', recommendation: 'add 30–45 minutes for the Redhills–Madhavaram entry, or start before 06:30.' },
+          { condition: 'you land at MAA and need the return leg', recommendation: 'share the flight number — waiting is tracked from actual landing at Terminal 2.' },
+        ],
+      },
+      {
+        id: 'tree-trek',
+        persona: 'Tada Falls trekking group',
+        branches: [
+          { condition: 'you want a half-day trek before the Chennai drop', recommendation: 'add the 3-hour waiting package at ₹800.' },
+          { condition: 'you are a group of six or more', recommendation: 'book the Tempo Traveller rather than two sedans.' },
+          { condition: 'you are travelling in peak monsoon', recommendation: 'start early — the approach road slows after heavy rain.' },
+        ],
+        fallback: 'For a plain town-to-city drop with no detour, the sedan flat fare applies unchanged.',
+      },
+      {
+        id: 'tree-border',
+        persona: 'First-time inter-state traveller',
+        branches: [
+          { condition: 'you are unsure about permit charges', recommendation: 'nothing is payable at the checkpost — the e-permit is inside the quoted fare.' },
+          { condition: 'you are carrying commercial goods samples', recommendation: 'tell dispatch at booking so the paperwork matches the load.' },
+          { condition: 'you need an invoice showing permit and toll separately', recommendation: 'request the itemised GST invoice at booking.' },
+        ],
+      },
+      {
+        id: 'tree-night',
+        persona: 'Night or shift traveller',
+        branches: [
+          { condition: 'your pickup is between 22:00 and 06:00', recommendation: 'budget the flat ₹250 night surcharge; the corridor runs fastest then.' },
+          { condition: 'you finish a Sri City night shift near Tada', recommendation: 'book the return leg upfront — app cabs rarely accept this pickup after 22:00.' },
+          { condition: 'you are a lone traveller at night', recommendation: 'ask for driver verification details and live trip sharing before departure.' },
+        ],
+      },
+    ],
+    misconceptions: [
+      {
+        misconception: 'The driver collects a border fee in cash at Tada.',
+        correction:
+          'No money changes hands at the checkpost. The AP-TN e-permit is arranged before departure and its cost is already inside the flat fare.',
+        evidenceRef: 'fp-border-clearance',
+      },
+      {
+        misconception: 'Tada and Sri City are the same place.',
+        correction:
+          'Tada is an open civic mandal town; Sri City is a gated Special Economic Zone adjoining it. A Sri City pickup needs a host-company gate pass, a Tada pickup does not.',
+        evidenceRef: 'tada-place',
+      },
+      {
+        misconception: 'Tada has its own railway station for Chennai trains.',
+        correction:
+          'The nearest broad-gauge station is Sullurupeta, about 5 km south. Any rail option from Tada begins with a road transfer.',
+        evidenceRef: 'sullurupeta-station',
+      },
+      {
+        misconception: 'Tada Falls can be visited any month of the year.',
+        correction:
+          'The falls are seasonal and are strongest after the north-east monsoon; November to February is the reliable window.',
+        evidenceRef: 'tada-falls',
+      },
+      {
+        misconception: 'Night travel from Tada costs double.',
+        correction:
+          'A flat ₹250 night surcharge applies to pickups between 22:00 and 06:00. There is no multiplier and no surge at any hour.',
+        evidenceRef: 'fp-night-surcharge',
+      },
+    ],
+    travelTimeline: [
+      { period: '04:30–06:30', scale: 'hour', pattern: 'Empty NH-16 and clear Chennai entry.', advice: 'Fastest window; about 90 minutes to central Chennai.' },
+      { period: '06:00–07:00', scale: 'hour', pattern: 'Sri City first-shift movement around the adjoining gates.', advice: 'Allow ten extra minutes if the pickup is SEZ-side.' },
+      { period: '08:00–10:30', scale: 'hour', pattern: 'Redhills–Madhavaram congestion on the Chennai approach.', advice: 'Add 30–45 minutes or depart earlier.' },
+      { period: '11:00–16:00', scale: 'hour', pattern: 'Predictable highway running.', advice: 'Good window for meetings and hospital appointments.' },
+      { period: '17:30–20:30', scale: 'hour', pattern: 'Chennai evening peak plus second-shift change.', advice: 'Avoid for airport departures.' },
+      { period: '22:00–04:00', scale: 'hour', pattern: 'Free-flowing highway; ₹250 night surcharge applies.', advice: 'Best for red-eye international departures.' },
+      { period: 'November–February', scale: 'season', pattern: 'Tada Falls trekking season and weekend tourist load.', advice: 'Book weekend vehicles two days ahead.' },
+      { period: 'October–December', scale: 'season', pattern: 'North-east monsoon slows the Redhills–Manali stretch.', advice: 'Add a 20-minute buffer to airport departures.' },
+    ],
+    travelPurposes: [
+      { purpose: 'Airport connections', who: 'Sri City staff, corridor families and trekkers flying out of Chennai', typicalTrip: 'Tada → MAA Terminal 1 / 4, sedan, about 2 hours' },
+      { purpose: 'Industrial and shift travel', who: 'Sri City SEZ employees and vendor teams living Tada-side', typicalTrip: 'Tada → SEZ gate or Chennai city, shift-timed, GST-invoiced' },
+      { purpose: 'Weekend tourism', who: 'Chennai and Bengaluru trekking groups', typicalTrip: 'Tada Falls with waiting, then Chennai drop' },
+      { purpose: 'Inter-state relocation', who: 'Households moving across the AP-TN border', typicalTrip: 'Tempo Traveller with luggage, single trip' },
+      { purpose: 'Medical travel', who: 'Tada and Varadaiahpalem families using Chennai hospitals', typicalTrip: 'Sedan with same-day waiting and return' },
+    ],
+    intentMatrix: [
+      { intent: 'Fare', sampleQuery: 'Tada to Chennai taxi fare', coveredBy: 'Quick facts · Fare inclusions', covered: true },
+      { intent: 'Travel time', sampleQuery: 'How long from Tada to Chennai by car', coveredBy: 'Transportation timeline · Quick facts', covered: true },
+      { intent: 'Airport', sampleQuery: 'Tada to Chennai airport taxi', coveredBy: 'Airport transfer section · Terminal guidance', covered: true },
+      { intent: 'Border rules', sampleQuery: 'AP TN border permit Tada taxi', coveredBy: 'Border logistics section · Misconceptions', covered: true },
+      { intent: 'Permit rules', sampleQuery: 'Is inter-state permit extra from Tada', coveredBy: 'Fare inclusions · Border decision tree', covered: true },
+      { intent: 'Tourism', sampleQuery: 'Tada Falls cab from Chennai with waiting', coveredBy: 'Landmark intelligence · Trekking decision tree', covered: true },
+      { intent: 'Industrial pickup', sampleQuery: 'Sri City gate pickup from Tada', coveredBy: 'Industrial ecosystem · Nearby coverage', covered: true },
+      { intent: 'Mode comparison', sampleQuery: 'Tada to Chennai train or taxi', coveredBy: 'Mode comparison table · Misconceptions', covered: true },
+      { intent: 'Alternate airport', sampleQuery: 'Tada to Tirupati Renigunta airport taxi', coveredBy: 'Airport choice section', covered: true },
+      { intent: 'Night travel', sampleQuery: 'Late night taxi Tada to Chennai', coveredBy: 'Timeline · Night decision tree', covered: true },
+      { intent: 'Corporate billing', sampleQuery: 'GST invoice taxi Tada Chennai', coveredBy: 'Trust policies · Border decision tree', covered: true },
+    ],
+    travellerChain: {
+      visitor: 'Sri City staff living Tada-side, trekking groups, corridor families, inter-state relocations',
+      purpose: 'Airport connection, shift travel, weekend tourism, medical and relocation travel',
+      destination: 'Chennai city, MAA terminals, Central and Egmore stations, OMR IT corridor',
+      vehicle: 'Sedan (4 seats) · SUV (6–7 seats) · Tempo Traveller (12 seats)',
+      travelTime: '1 hr 45 min – 2 hr for 85 km via NH-16',
+      route: 'Tada → AP-TN checkpost → Gummidipoondi → Redhills → Madhavaram → Chennai / ORR → GST Road → MAA',
+      nearbyEntities: ['Sri City', 'Sullurupeta', 'Varadaiahpalem', 'Gummidipoondi', 'Pulicat Lake', 'Naidupeta'],
+      relatedPages: [
+        { label: 'Chennai to Tada taxi', href: '/chennai-to-tada-taxi' },
+        { label: 'Sri City to Chennai taxi', href: '/sricity-to-chennai-taxi' },
+        { label: 'Sullurupeta to Chennai taxi', href: '/sullurupeta-to-chennai-taxi' },
+        { label: 'Gummidipoondi to Chennai taxi', href: '/gummidipoondi-to-chennai-taxi' },
+        { label: 'Chennai airport transfers', href: '/chennai-airport-taxi' },
+      ],
+    },
+    evidenceRefs: [
+      'tada-place',
+      'tada-falls',
+      'nh16-corridor',
+      'ap-tn-border-tada',
+      'chennai-orr',
+      'maa-iata',
+      'maa-terminals',
+      'renigunta-airport',
+      'sri-city-sez',
+      'sullurupeta-place',
+      'sullurupeta-station',
+      'pulicat-lake',
+      'apsrtc-services',
+      'gummidipoondi-place',
+      'fp-flat-fare',
+      'fp-border-clearance',
+      'fp-night-surcharge',
+      'fp-airport-waiting',
+      'fp-predawn-run',
+      'fp-app-cab-gap',
+      'fp-monsoon-buffer',
+      'fp-gst-invoice',
+      'fp-driver-verification',
+    ],
+    knowledgeVersion: {
+      assetVersion: '3.1',
+      knowledgePack: 'KP-2026-08',
+      packs: { airport: 'A5', industrial: 'I2', tourism: 'TR1', railway: 'R2', corporate: 'C2' },
+    },
+    knowledgeGaps: [
+      { question: 'What is the current published AP-TN commercial permit fee at the Tada checkpost?', answered: false, citationReady: false, needsMoreData: true, owner: 'ops — pending RTO confirmation' },
+      { question: 'Is the Tada Falls approach road open through the full monsoon each year?', answered: false, citationReady: false, needsMoreData: true, owner: 'ops — seasonal survey' },
+      { question: 'Are EV charging points available at or near the Tada toll plaza?', answered: false, citationReady: false, needsMoreData: true, owner: 'ops — corridor survey' },
+      { question: 'What is the current APSRTC bus frequency between Tada and Chennai?', answered: false, citationReady: false, needsMoreData: true, owner: 'content — verify with operator timetable' },
+    ],
+    advisories: [
+      { kind: 'Border', status: 'Always applicable', note: 'The AP-TN e-permit is arranged before departure; no payment is collected from passengers at the Tada checkpost.' },
+      { kind: 'Seasonal', status: 'Active November–February', note: 'Tada Falls trekking weekends increase demand; book vehicles two days ahead for Saturday and Sunday pickups.' },
+      { kind: 'Fare', status: 'Current', note: 'Corridor fares are flat and reviewed periodically. The figures on this page are the live dispatch rates; no surge is applied at any hour.' },
+    ],
   },
 };
 
