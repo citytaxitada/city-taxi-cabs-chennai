@@ -194,9 +194,12 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
         name: `${data.from} to Chennai transport knowledge base`,
         provider: { "@id": "https://cabschennai.in/#localbusiness" },
         areaServed: { "@id": `${pageUrl}#place` },
-        knowsAbout: data.entityChain.knowsAbout.map((k) =>
-          k.sameAs ? { "@type": "Thing", name: k.name, sameAs: k.sameAs } : { "@type": "Thing", name: k.name },
-        ),
+        knowsAbout: [
+          ...data.entityChain.knowsAbout.map((k) =>
+            k.sameAs ? { "@type": "Thing", name: k.name, sameAs: k.sameAs } : { "@type": "Thing", name: k.name },
+          ),
+          ...(data.airportSection ? [{ "@id": "https://cabschennai.in/#maa-airport" }] : []),
+        ],
       });
     }
 
