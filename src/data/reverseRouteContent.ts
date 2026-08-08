@@ -4,6 +4,7 @@
 // reciprocally cross-linked with the forward /chennai-to-{origin}-taxi page.
 
 import type {
+  KnowledgeAccommodation,
   KnowledgeDecisionTree,
   KnowledgeEntityDefinition,
   KnowledgeGap,
@@ -115,6 +116,9 @@ export interface ReverseRouteContent {
   travellerChain?: KnowledgeTravellerChain;
   /** IDs into the shared AI Citation Evidence Register. */
   evidenceRefs?: string[];
+  /** Verified accommodation + industrial-visitor transportation layer. */
+  accommodation?: KnowledgeAccommodation;
+
   /** Knowledge/pack versioning for this page. */
   knowledgeVersion?: KnowledgePacks;
   /** Retrieval test-set gaps tracked as defects (never rendered). */
