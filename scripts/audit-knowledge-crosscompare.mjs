@@ -24,6 +24,8 @@ const TARGETS = process.argv.slice(2).length
       "gummidipoondi-to-chennai-taxi",
       "sullurupeta-to-chennai-taxi",
       "sricity-to-chennai-taxi",
+      "tada-to-chennai-taxi",
+      "nellore-to-chennai-taxi",
     ];
 
 mkdirSync(OUT, { recursive: true });
