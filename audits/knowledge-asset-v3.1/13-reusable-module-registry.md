@@ -17,5 +17,5 @@ typed data. Adding a destination is a data change, never a JSX change.
 
 Exports detected in source: KnowledgeModuleShell, EntityDefinitionsModule, DecisionTreeModule, MisconceptionsModule, TravelTimelineModule, TravelPurposeModule, TravellerChainModule, IntentMatrixModule, EvidenceRegisterModule, KnowledgeVersionBadge
 
-Shared evidence register: 39 facts, 39 verified.
+Shared evidence register: 45 facts, 45 verified.
 Current knowledge pack baseline: KP-2026-08.

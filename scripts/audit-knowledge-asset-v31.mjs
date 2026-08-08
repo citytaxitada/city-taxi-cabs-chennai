@@ -19,7 +19,13 @@ const MODULES_SRC = "src/components/knowledge/KnowledgeModules.tsx";
 const OUT = "audits/knowledge-asset-v3.1";
 const TARGETS = process.argv.slice(2).length
   ? process.argv.slice(2)
-  : ["sullurupeta-to-chennai-taxi"];
+  : [
+      "sricity-to-chennai-taxi",
+      "gummidipoondi-to-chennai-taxi",
+      "sullurupeta-to-chennai-taxi",
+      "tada-to-chennai-taxi",
+      "nellore-to-chennai-taxi",
+    ];
 
 mkdirSync(OUT, { recursive: true });
 const src = readFileSync(SRC, "utf8");

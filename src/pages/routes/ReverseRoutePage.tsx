@@ -124,6 +124,27 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
     ];
 
     if (data.airportSection) {
+      const originRegion = data.entityChain?.place.state ?? "Tamil Nadu";
+      // Shared MAA Airport node with terminal-level Place children (additive, referenced by @id).
+      graph.push({
+        "@type": "Airport",
+        "@id": "https://cabschennai.in/#maa-airport",
+        name: "Chennai International Airport",
+        alternateName: ["MAA", "Meenambakkam Airport"],
+        iataCode: "MAA",
+        icaoCode: "VOMM",
+        sameAs: [
+          "https://en.wikipedia.org/wiki/Chennai_International_Airport",
+          "https://www.wikidata.org/wiki/Q503667",
+        ],
+        address: { "@type": "PostalAddress", streetAddress: "GST Road, Meenambakkam", addressLocality: "Chennai", addressRegion: "Tamil Nadu", postalCode: "600027", addressCountry: "IN" },
+        containsPlace: data.airportSection.terminals.map((t) => ({
+          "@type": "Place",
+          name: t.terminal,
+          description: t.use,
+          containedInPlace: { "@id": "https://cabschennai.in/#maa-airport" },
+        })),
+      });
       graph.push({
         "@type": "TaxiReservation",
         "@id": `${pageUrl}#airport-reservation`,
@@ -132,14 +153,9 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
         pickupLocation: {
           "@type": "Place",
           name: data.from,
-          address: { "@type": "PostalAddress", addressLocality: data.from, addressRegion: "Tamil Nadu", addressCountry: "IN" },
+          address: { "@type": "PostalAddress", addressLocality: data.from, addressRegion: originRegion, addressCountry: "IN" },
         },
-        dropoffLocation: {
-          "@type": "Airport",
-          name: "Chennai International Airport",
-          iataCode: "MAA",
-          address: { "@type": "PostalAddress", streetAddress: "GST Road, Meenambakkam", addressLocality: "Chennai", addressRegion: "Tamil Nadu", postalCode: "600027", addressCountry: "IN" },
-        },
+        dropoffLocation: { "@id": "https://cabschennai.in/#maa-airport" },
         priceSpecification: {
           "@type": "PriceSpecification",
           price: data.airportSection.sedanFare.replace(/[^0-9]/g, ""),
@@ -178,9 +194,12 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
         name: `${data.from} to Chennai transport knowledge base`,
         provider: { "@id": "https://cabschennai.in/#localbusiness" },
         areaServed: { "@id": `${pageUrl}#place` },
-        knowsAbout: data.entityChain.knowsAbout.map((k) =>
-          k.sameAs ? { "@type": "Thing", name: k.name, sameAs: k.sameAs } : { "@type": "Thing", name: k.name },
-        ),
+        knowsAbout: [
+          ...data.entityChain.knowsAbout.map((k) =>
+            k.sameAs ? { "@type": "Thing", name: k.name, sameAs: k.sameAs } : { "@type": "Thing", name: k.name },
+          ),
+          ...(data.airportSection ? [{ "@id": "https://cabschennai.in/#maa-airport" }] : []),
+        ],
       });
     }
 

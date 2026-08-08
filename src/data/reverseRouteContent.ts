@@ -722,7 +722,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         term: 'MAA',
         alsoKnownAs: ['Chennai International Airport', 'Meenambakkam airport'],
         definition:
-          'MAA is the IATA code for Chennai International Airport, operated by the Airports Authority of India, with Terminal 1 for domestic departures, Terminal 2 for arrivals and Terminal 4 for international departures.',
+          'MAA is the IATA code for Chennai International Airport, run by the Airports Authority of India and the primary long-haul gateway for the Sri City cluster: Terminal 1 for domestic departures, Terminal 2 for arrivals, Terminal 4 for international departures.',
         sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport',
       },
       {
@@ -735,7 +735,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       {
         term: 'AP-TN inter-state permit',
         definition:
-          'An inter-state permit is the statutory authorisation a commercial taxi needs to cross between Andhra Pradesh and Tamil Nadu. City Cabs Chennai includes it in the flat fare and carries it as an e-permit, so the Tada border check clears in under five minutes.',
+          'An inter-state permit is the statutory road authorisation required before a commercial taxi may carry passengers from Andhra Pradesh into Tamil Nadu. It is carried electronically and its cost sits inside the Sri City flat fare, so the Tada check is a scan of a few minutes.',
       },
       {
         term: 'Krishnapatnam Port',
@@ -2438,7 +2438,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       sedanFare: '4,300',
       suvFare: '7,000',
       passage:
-        'Nellore to Chennai International Airport (MAA) is 190 km via NH-16 south — crossing the AP-TN border at Tada, joining the Outer Ring Road (ORR) at Madhavaram and exiting on GST Road to the airport. Door-to-door drive time is 3 hr 30 min – 4 hr outside peak. City Cabs Chennai charges a flat ₹4,300 sedan and ₹7,000 SUV, inclusive of AP-TN inter-state permit, toll, GST and driver bata. Drivers hold live flight tracking for Terminal 1 (Domestic) and Terminal 4 (International Departures).',
+        'Nellore to Chennai International Airport (MAA) is 190 km via NH-16 south — crossing the AP-TN border at Tada, joining the Outer Ring Road (ORR) at Madhavaram and exiting on GST Road to the airport. Door-to-door drive time is 3 hr 30 min – 4 hr outside peak. City Cabs Chennai charges a flat ₹4,300 sedan and ₹7,000 SUV, inclusive of AP-TN inter-state permit, toll, GST and driver bata. Because the Nellore leg is long, drivers track the flight throughout the drive and adjust the terminal approach en route.',
       terminals: [
         { terminal: 'Terminal 1 (T1)', use: 'Domestic departures (IndiGo, Air India Express, Akasa, SpiceJet)' },
         { terminal: 'Terminal 2 (T2)', use: 'International + domestic arrivals — shared kerbside pickup' },
@@ -2469,7 +2469,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         {
           question: 'Is the AP-TN inter-state permit already included?',
           answer:
-            'Yes. The e-permit for crossing from Andhra Pradesh (SPSR Nellore district) into Tamil Nadu at Tada border is pre-arranged and included in the quoted fare. Border clearance takes under 5 minutes with no additional charge to you.',
+            'Yes. The e-permit for crossing from Andhra Pradesh (SPSR Nellore district) into Tamil Nadu at Tada border is pre-arranged and included in the quoted fare. The Tada crossing is a document scan of a few minutes and carries no additional charge on your invoice.',
         },
         {
           question: 'Can I book Krishnapatnam Port to MAA airport?',
@@ -2503,6 +2503,392 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         passage:
           'Krishnapatnam Port is an all-weather deep-water port on the Bay of Bengal, 40 km east of Nellore city. City Cabs Chennai serves port gates, container yards and adjacent Krishnapatnam industrial cluster: ₹4,500 sedan to Chennai and ₹4,800 sedan to MAA airport — inclusive of AP-TN permit, toll and GST. GST invoicing for shipping-line and logistics-tenant reimbursement is available.',
       },
+    ],
+    // ---- Knowledge Asset Engineering v3.1 — Nellore content pack ----
+    knowledgeSections: [
+      {
+        id: 'what-is-nellore-transfer',
+        heading: 'What is a Nellore to Chennai taxi trip?',
+        answer:
+          'A Nellore to Chennai taxi is a 180 km inter-state drop from SPSR Nellore district, Andhra Pradesh, to any Chennai address, driven on NH-16 and the Chennai Outer Ring Road. City Cabs Chennai runs it as a flat one-way fare with the AP-TN e-permit issued before departure.',
+        facts: [
+          { label: 'Distance', value: '180 km (190 km to MAA)' },
+          { label: 'Drive time', value: '3 hr 15 min – 3 hr 45 min' },
+          { label: 'Sedan flat fare', value: '₹4,000' },
+          { label: 'Border', value: 'AP-TN crossed at Tada on NH-16' },
+        ],
+        details: [
+          'Pickup covers Nellore city, Vedayapalem, Magunta Layout, Trunk Road hotels, the medical college and Krishnapatnam Port.',
+          'This is the longest leg of the NH-16 corridor served at a flat fare, so the quoted price does not change with traffic or hour.',
+        ],
+      },
+      {
+        id: 'nellore-port-travel',
+        heading: 'How do Krishnapatnam Port visitors travel to Chennai?',
+        answer:
+          'Krishnapatnam Port lies about 40 km east of Nellore city, adding roughly an hour to the corridor run. City Cabs treats it as a distinct pickup with its own flat fare — ₹4,500 sedan to Chennai and ₹4,800 to MAA — so shipping-line and logistics staff can reclaim a single itemised amount.',
+        facts: [
+          { label: 'Port to Nellore city', value: 'About 40 km' },
+          { label: 'Port to Chennai', value: '220 km · ₹4,500 sedan' },
+          { label: 'Port to MAA', value: '225 km · ₹4,800 sedan' },
+        ],
+      },
+      {
+        id: 'nellore-airport-choice',
+        heading: 'Should a Nellore traveller use Chennai (MAA) or Tirupati (Renigunta)?',
+        answer:
+          'Chennai International Airport is 190 km south with the full international network and 24×7 taxi cover. Tirupati (Renigunta) is closer for some Nellore addresses but is primarily a domestic airport, so long-haul itineraries and most connecting flights still route through MAA.',
+        facts: [
+          { label: 'MAA from Nellore', value: '190 km · 3 hr 30 min – 4 hr' },
+          { label: 'MAA sedan fare', value: '₹4,300' },
+          { label: 'Renigunta', value: 'Primarily domestic network' },
+        ],
+      },
+      {
+        id: 'nellore-medical-travel',
+        heading: 'Why do Nellore families travel to Chennai by road for medical care?',
+        answer:
+          'Chennai tertiary hospitals draw referrals from across coastal Andhra Pradesh. Road travel suits patients because a taxi is door-to-door with no station transfer, carries attendants and luggage together, and can wait for a same-day consultation before returning to Nellore.',
+        facts: [
+          { label: 'Typical booking', value: 'Sedan with waiting, same-day return' },
+          { label: 'Door-to-door time', value: '3 hr 15 min – 3 hr 45 min' },
+        ],
+      },
+    ],
+    comparisons: [
+      {
+        id: 'nellore-mode-comparison',
+        heading: 'Taxi vs train vs bus from Nellore to Chennai',
+        columns: ['Mode', 'Door-to-door time', 'Typical cost', 'Luggage', 'Best for'],
+        rows: [
+          ['Taxi (sedan)', '3 hr 15 min – 3 hr 45 min', '₹4,000 flat', 'Boot + cabin', 'Airport runs, medical travel, families'],
+          ['Train (Nellore–Chennai Central)', '3 hr plus both transfers', 'Low fare, fixed timings', 'Carry-on', 'Solo travel matching the timetable'],
+          ['APSRTC / private bus', '4 hr – 4 hr 30 min', 'Low fare', 'Limited hold', 'Budget city-to-city travel'],
+        ],
+        verdict:
+          'Rail is competitive city-centre to city-centre, but only the taxi covers Krishnapatnam Port, the medical college and residential layouts without a first-mile transfer.',
+      },
+      {
+        id: 'nellore-vehicle-choice',
+        heading: 'Which vehicle should you book from Nellore?',
+        columns: ['Vehicle', 'Seats', 'Luggage', 'Flat fare to Chennai', 'Choose when'],
+        rows: [
+          ['Sedan', '4', '2 large + 1 cabin', '₹4,000', 'Solo, couple, business or hospital visit'],
+          ['SUV', '6–7', '4 large', '₹6,500', 'Family groups, elderly passengers, long luggage'],
+          ['Tempo Traveller', '12', '12 bags', '₹15,700', 'Extended family and delegation travel'],
+        ],
+        verdict:
+          'On a 3.5-hour drive, comfort matters more than on short hops — SUVs are the usual choice for elderly passengers and medical attendants.',
+      },
+    ],
+    industrialEcosystem: [
+      {
+        zone: 'Krishnapatnam Port and industrial cluster',
+        occupants: 'Shipping lines, container yards, logistics tenants and surveyors',
+        travelReason: 'Chennai head-office visits, airport connections and crew movements',
+        bestPickupPoint: 'Port administrative gate or the Muthukur approach road',
+      },
+      {
+        zone: 'Nellore city commercial belt',
+        occupants: 'Trunk Road hotels, district administration, trading and aquaculture businesses',
+        travelReason: 'Business travel to Chennai and MAA departures',
+        bestPickupPoint: 'Trunk Road hotel lobby or Nellore bus stand',
+      },
+      {
+        zone: 'Naidupeta industrial park (en route)',
+        occupants: 'APIIC/SEZ manufacturing tenants 30 km south of Nellore',
+        travelReason: 'Vendor visits and staff transfers along the same NH-16 corridor',
+        bestPickupPoint: 'Naidupeta industrial park gate or town bus stand',
+      },
+      {
+        zone: 'Nellore medical and education cluster',
+        occupants: 'Narayana and ACSR medical campuses, Vikrama Simhapuri University students and staff',
+        travelReason: 'Referral travel to Chennai hospitals and semester travel',
+        bestPickupPoint: 'Medical college main gate or campus hostel block',
+      },
+    ],
+    landmarkIntel: [
+      {
+        name: 'Krishnapatnam Port',
+        wikipedia: 'https://en.wikipedia.org/wiki/Krishnapatnam_Port',
+        whatItIs: 'An all-weather deep-water port on the Bay of Bengal, about 40 km east of Nellore city.',
+        whyPeopleTravel: 'Shipping, logistics and inspection staff connecting to Chennai and MAA.',
+        bestPickupPoint: 'Port administrative gate.',
+        nearby: 'Muthukur · Nellore city · Naidupeta',
+        facts: [{ label: 'To Chennai', value: '220 km · ₹4,500 sedan' }],
+      },
+      {
+        name: 'Nellore railway station (NLR)',
+        wikipedia: 'https://en.wikipedia.org/wiki/Nellore_railway_station',
+        whatItIs: 'A South Central Railway station on the Chennai–Vijayawada trunk line.',
+        whyPeopleTravel: 'Rail arrivals continuing by road to Krishnapatnam, Naidupeta or the medical campuses.',
+        bestPickupPoint: 'Station forecourt, taxi bay.',
+      },
+      {
+        name: 'Penna river and Nellore city',
+        wikipedia: 'https://en.wikipedia.org/wiki/Nellore',
+        whatItIs: 'The district headquarters of SPSR Nellore on the Penna river, known for aquaculture and agriculture.',
+        whyPeopleTravel: 'Business, administration, medical referrals and family travel to Chennai.',
+        bestPickupPoint: 'Trunk Road, Vedayapalem or Magunta Layout addresses.',
+      },
+    ],
+    operationalEvidence: [
+      { topic: 'Corridor length', observation: 'Nellore is the longest flat-fare leg we run on NH-16; drivers plan one comfort stop near Sullurupeta on daytime trips.' },
+      { topic: 'Border clearance', observation: 'The AP-TN check at Tada clears in under five minutes with the pre-issued e-permit, even on the longer Nellore run.' },
+      { topic: 'Medical bookings', observation: 'Hospital trips from Nellore are usually booked as same-day round trips with waiting rather than two separate one-way drops.' },
+      { topic: 'Port pickups', observation: 'Krishnapatnam pickups are requested with a named gate; the port road adds roughly an hour over a city-centre pickup.' },
+    ],
+    operationalMetrics: [
+      { metric: 'Nellore → Chennai run time', value: '3 hr 15 min – 3 hr 45 min', basis: 'observed' },
+      { metric: 'Nellore → MAA terminal drive time', value: '3 hr 30 min – 4 hr', basis: 'observed' },
+      { metric: 'Krishnapatnam Port additional time over city pickup', value: 'about 1 hour', basis: 'observed' },
+      { metric: 'Night surcharge window', value: '22:00–06:00, flat ₹400', basis: 'observed' },
+      { metric: 'Booking confirmation time', value: '15–30 minutes', basis: 'approximate' },
+    ],
+    communityTips: [
+      {
+        audience: 'Medical travellers',
+        tips: [
+          'Book a sedan with waiting so the same driver returns you to Nellore after the consultation.',
+          'Mention if a wheelchair or stretcher transfer is needed so dispatch allocates an SUV.',
+        ],
+      },
+      {
+        audience: 'Port and logistics visitors',
+        tips: [
+          'Name the port gate at booking — access roads differ for container yards and the administrative block.',
+          'Ask for the GST invoice in the shipping-line or agency name for reimbursement.',
+        ],
+      },
+      {
+        audience: 'Airport travellers',
+        tips: [
+          'Leave Nellore five hours before an international departure and 4 hr 30 min before a domestic one.',
+          'Share the flight number so arrivals waiting is tracked from actual landing at Terminal 2.',
+        ],
+      },
+    ],
+    entityChain: {
+      chain: [
+        { entity: 'Nellore', relation: 'is the headquarters of', sameAs: 'https://en.wikipedia.org/wiki/Nellore' },
+        { entity: 'SPSR Nellore district', relation: 'is a district of', sameAs: 'https://en.wikipedia.org/wiki/Nellore_district' },
+        { entity: 'Andhra Pradesh', relation: 'borders Tamil Nadu at the Tada checkpost on', sameAs: 'https://en.wikipedia.org/wiki/Andhra_Pradesh' },
+        { entity: 'NH-16', relation: 'runs south through Sullurupeta and Gummidipoondi into', sameAs: 'https://en.wikipedia.org/wiki/National_Highway_16_(India)' },
+        { entity: 'Chennai', relation: 'is served for departures by', sameAs: 'https://en.wikipedia.org/wiki/Chennai' },
+        { entity: 'Chennai International Airport (MAA)', relation: 'handles Terminal 1, 2 and 4 traffic for this corridor', sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport' },
+      ],
+      knowsAbout: [
+        { name: 'Krishnapatnam Port', sameAs: 'https://en.wikipedia.org/wiki/Krishnapatnam_Port' },
+        { name: 'Nellore railway station', sameAs: 'https://en.wikipedia.org/wiki/Nellore_railway_station' },
+        { name: 'Naidupeta', sameAs: 'https://en.wikipedia.org/wiki/Naidupeta' },
+        { name: 'Pulicat Lake', sameAs: 'https://en.wikipedia.org/wiki/Pulicat_Lake' },
+        { name: 'Chennai Outer Ring Road', sameAs: 'https://en.wikipedia.org/wiki/Chennai_Outer_Ring_Road' },
+        { name: 'Chennai International Airport', sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport' },
+      ],
+      place: {
+        name: 'Nellore',
+        latitude: 14.4426,
+        longitude: 79.9865,
+        taluk: 'Nellore mandal',
+        district: 'SPSR Nellore district',
+        state: 'Andhra Pradesh',
+        wikipedia: 'https://en.wikipedia.org/wiki/Nellore',
+        wikidata: 'https://www.wikidata.org/wiki/Q1026779',
+      },
+    },
+    entityDefinitions: [
+      {
+        term: 'Nellore',
+        alsoKnownAs: ['Nellooru', 'SPSR Nellore'],
+        definition:
+          'Nellore is the headquarters of SPSR Nellore district, Andhra Pradesh, on the Penna river and NH-16, about 180 km north of Chennai.',
+        sameAs: 'https://en.wikipedia.org/wiki/Nellore',
+      },
+      {
+        term: 'Krishnapatnam Port',
+        definition:
+          'Krishnapatnam Port is an all-weather deep-water port on the Bay of Bengal about 40 km east of Nellore city, served as a distinct pickup zone on this corridor.',
+        sameAs: 'https://en.wikipedia.org/wiki/Krishnapatnam_Port',
+      },
+      {
+        term: 'Naidupeta',
+        definition:
+          'Naidupeta is an industrial town in Tirupati district on NH-16 between Nellore and Sullurupeta, hosting an APIIC/SEZ industrial park.',
+        sameAs: 'https://en.wikipedia.org/wiki/Naidupeta',
+      },
+      {
+        term: 'AP-TN inter-state permit',
+        alsoKnownAs: ['border e-permit'],
+        definition:
+          'The inter-state permit authorises a commercial vehicle to cross between Andhra Pradesh and Tamil Nadu. On the Nellore corridor the permit is issued electronically ahead of pickup and its cost is built into the flat fare quoted at booking.',
+      },
+      {
+        term: 'MAA',
+        alsoKnownAs: ['Chennai International Airport', 'Meenambakkam airport'],
+        definition:
+          'MAA is the IATA code for Chennai International Airport, the nearest full-service international gateway to Nellore, with domestic departures at Terminal 1, arrivals at Terminal 2 and international departures at Terminal 4.',
+        sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport',
+      },
+    ],
+    decisionTrees: [
+      {
+        id: 'tree-airport',
+        persona: 'Catching a flight at MAA',
+        branches: [
+          { condition: 'your flight is international', recommendation: 'leave Nellore five hours before departure and book to Terminal 4.' },
+          { condition: 'your flight is domestic', recommendation: 'leave 4 hr 30 min ahead and book to Terminal 1.' },
+          { condition: 'you start between 08:00 and 10:30', recommendation: 'add 45–60 minutes for the Chennai entry peak.' },
+          { condition: 'you land at MAA and need the onward leg', recommendation: 'share the flight number — waiting is tracked from actual landing at Terminal 2.' },
+        ],
+      },
+      {
+        id: 'tree-port',
+        persona: 'Krishnapatnam Port visitor',
+        branches: [
+          { condition: 'your pickup is inside the port', recommendation: 'name the gate at booking; the port leg adds about an hour over a city pickup.' },
+          { condition: 'you need the trip billed to a shipping line', recommendation: 'request the GST invoice in the company name at booking.' },
+          { condition: 'you need port plus Nellore city in one day', recommendation: 'book a round trip with waiting rather than two one-way drops.' },
+        ],
+      },
+      {
+        id: 'tree-medical',
+        persona: 'Hospital or medical-referral travel',
+        branches: [
+          { condition: 'you have a same-day Chennai consultation', recommendation: 'book a sedan with waiting so the same vehicle returns you to Nellore.' },
+          { condition: 'you travel with a patient and two attendants', recommendation: 'choose the SUV for boarding comfort and luggage space.' },
+          { condition: 'you need an early-morning appointment slot', recommendation: 'depart Nellore before 04:30 to reach central Chennai by 08:00.' },
+        ],
+        fallback: 'For routine city travel with no waiting, the sedan flat fare applies unchanged.',
+      },
+      {
+        id: 'tree-night',
+        persona: 'Night traveller',
+        branches: [
+          { condition: 'your pickup is between 22:00 and 06:00', recommendation: 'budget the flat ₹400 night surcharge; the corridor runs fastest then.' },
+          { condition: 'you are booking at short notice after 22:00', recommendation: 'pre-book 12 hours ahead where possible for guaranteed allocation.' },
+          { condition: 'you are a lone traveller at night', recommendation: 'ask for driver verification details and live trip sharing before departure.' },
+        ],
+      },
+    ],
+    misconceptions: [
+      {
+        misconception: 'The AP-TN border adds a cash charge on the Nellore run.',
+        correction:
+          'Nothing is collected at the Tada checkpost. The e-permit is issued before departure and its cost sits inside the flat fare.',
+        evidenceRef: 'fp-border-clearance',
+      },
+      {
+        misconception: 'Krishnapatnam Port pickups cost the same as a Nellore city pickup.',
+        correction:
+          'The port is about 40 km east of the city and carries its own flat fare — ₹4,500 sedan to Chennai and ₹4,800 to MAA.',
+        evidenceRef: 'krishnapatnam-port',
+      },
+      {
+        misconception: 'The train is always the faster option from Nellore.',
+        correction:
+          'Station-to-station rail is competitive, but a Nellore taxi is door-to-door: no first-mile hop to NLR, no last-mile transfer in Chennai and no luggage limit.',
+        evidenceRef: 'nellore-station',
+      },
+      {
+        misconception: 'Nellore is in Tirupati district.',
+        correction:
+          'Nellore is the headquarters of SPSR Nellore district. Tirupati district begins further south around Naidupeta, Sullurupeta and Tada.',
+        evidenceRef: 'nellore-place',
+      },
+      {
+        misconception: 'Fares rise on the long Nellore corridor during peak hours.',
+        correction:
+          'The corridor fare is flat and quoted at booking. Traffic and hour affect drive time, not the price; only the fixed night surcharge applies after 22:00.',
+        evidenceRef: 'fp-flat-fare',
+      },
+    ],
+    travelTimeline: [
+      { period: '03:00–05:00', scale: 'hour', pattern: 'Empty highway across the full corridor.', advice: 'Fastest window; typical run about 3 hr 15 min.' },
+      { period: '05:00–08:00', scale: 'hour', pattern: 'Steady highway traffic with clear Chennai entry.', advice: 'Best window for morning appointments.' },
+      { period: '08:30–10:30', scale: 'hour', pattern: 'Chennai entry congestion at Madhavaram and Redhills.', advice: 'Add 45–60 minutes to the estimate.' },
+      { period: '11:00–16:00', scale: 'hour', pattern: 'Predictable running with one comfort stop near Sullurupeta.', advice: 'Good window for business and hospital travel.' },
+      { period: '17:30–20:30', scale: 'hour', pattern: 'Chennai evening peak.', advice: 'Avoid for airport departures; leave earlier or after 21:00.' },
+      { period: '22:00–03:00', scale: 'hour', pattern: 'Free-flowing highway; flat ₹400 night surcharge applies.', advice: 'Suited to red-eye international departures.' },
+      { period: 'October–December', scale: 'season', pattern: 'North-east monsoon slows the Nellore–Sullurupeta and Redhills stretches.', advice: 'Add a 30-minute buffer on airport runs.' },
+      { period: 'Sankranti / Pongal week', scale: 'season', pattern: 'Heavy family travel in both directions across the border.', advice: 'Book three to five days ahead.' },
+    ],
+    travelPurposes: [
+      { purpose: 'Airport connections', who: 'Nellore business travellers, port staff and families flying from Chennai', typicalTrip: 'Nellore → MAA Terminal 1 / 4, sedan, 3 hr 30 min – 4 hr' },
+      { purpose: 'Port and logistics travel', who: 'Krishnapatnam shipping-line, agency and survey staff', typicalTrip: 'Port gate → Chennai city or MAA, GST-invoiced' },
+      { purpose: 'Medical travel', who: 'Coastal Andhra families referred to Chennai tertiary hospitals', typicalTrip: 'Sedan or SUV with same-day waiting and return' },
+      { purpose: 'Education travel', who: 'Students and faculty of Nellore medical and university campuses', typicalTrip: 'Campus → Chennai Central or MAA at semester peaks' },
+      { purpose: 'Industrial travel', who: 'Naidupeta and Sri City corridor staff living Nellore-side', typicalTrip: 'Nellore → industrial gate or Chennai city, shift-timed' },
+      { purpose: 'Family and relocation travel', who: 'Households moving between coastal Andhra and Chennai', typicalTrip: 'Tempo Traveller with luggage, single trip' },
+    ],
+    intentMatrix: [
+      { intent: 'Fare', sampleQuery: 'Nellore to Chennai taxi fare', coveredBy: 'Quick facts · Fare inclusions', covered: true },
+      { intent: 'Travel time', sampleQuery: 'How long from Nellore to Chennai by car', coveredBy: 'Transportation timeline · Quick facts', covered: true },
+      { intent: 'Airport', sampleQuery: 'Nellore to Chennai airport taxi', coveredBy: 'Airport transfer section · Terminal guidance', covered: true },
+      { intent: 'Port access', sampleQuery: 'Krishnapatnam port to Chennai cab', coveredBy: 'Port section · Nearby coverage', covered: true },
+      { intent: 'Border rules', sampleQuery: 'AP TN permit Nellore Chennai taxi', coveredBy: 'Misconceptions · Fare inclusions', covered: true },
+      { intent: 'Permit rules', sampleQuery: 'Is inter-state permit extra from Nellore', coveredBy: 'Fare inclusions · Airport FAQ', covered: true },
+      { intent: 'Mode comparison', sampleQuery: 'Nellore to Chennai train or taxi', coveredBy: 'Mode comparison table', covered: true },
+      { intent: 'Medical travel', sampleQuery: 'Nellore to Chennai hospital cab with waiting', coveredBy: 'Medical section · Medical decision tree', covered: true },
+      { intent: 'Alternate airport', sampleQuery: 'Nellore to Tirupati Renigunta airport taxi', coveredBy: 'Airport choice section', covered: true },
+      { intent: 'Night travel', sampleQuery: 'Late night taxi Nellore to Chennai', coveredBy: 'Timeline · Night decision tree', covered: true },
+      { intent: 'Corporate billing', sampleQuery: 'GST invoice taxi Nellore Chennai', coveredBy: 'Trust policies · Port decision tree', covered: true },
+    ],
+    travellerChain: {
+      visitor: 'Krishnapatnam Port staff, Nellore business travellers, medical referrals, students, corridor families',
+      purpose: 'Airport connection, port and logistics travel, medical, education and relocation travel',
+      destination: 'Chennai city, MAA terminals, Central and Egmore stations, OMR IT corridor, Chennai hospitals',
+      vehicle: 'Sedan (4 seats) · SUV (6–7 seats) · Tempo Traveller (12 seats)',
+      travelTime: '3 hr 15 min – 3 hr 45 min for 180 km via NH-16',
+      route: 'Nellore → Naidupeta → Sullurupeta → Tada border → Gummidipoondi → Redhills → Madhavaram → Chennai / ORR → GST Road → MAA',
+      nearbyEntities: ['Krishnapatnam Port', 'Naidupeta', 'Sullurupeta', 'Sri City', 'Tada', 'Pulicat Lake'],
+      relatedPages: [
+        { label: 'Chennai to Nellore taxi', href: '/chennai-to-nellore-taxi' },
+        { label: 'Sullurupeta to Chennai taxi', href: '/sullurupeta-to-chennai-taxi' },
+        { label: 'Sri City to Chennai taxi', href: '/sricity-to-chennai-taxi' },
+        { label: 'Tada to Chennai taxi', href: '/tada-to-chennai-taxi' },
+        { label: 'Chennai airport transfers', href: '/chennai-airport-taxi' },
+      ],
+    },
+    evidenceRefs: [
+      'nellore-place',
+      'nellore-station',
+      'krishnapatnam-port',
+      'naidupeta-place',
+      'nh16-corridor',
+      'ap-tn-border-tada',
+      'chennai-orr',
+      'maa-iata',
+      'maa-terminals',
+      'renigunta-airport',
+      'sullurupeta-place',
+      'sri-city-sez',
+      'pulicat-lake',
+      'apsrtc-services',
+      'fp-flat-fare',
+      'fp-border-clearance',
+      'fp-night-surcharge',
+      'fp-airport-waiting',
+      'fp-predawn-run',
+      'fp-app-cab-gap',
+      'fp-monsoon-buffer',
+      'fp-gst-invoice',
+      'fp-driver-verification',
+    ],
+    knowledgeVersion: {
+      assetVersion: '3.1',
+      knowledgePack: 'KP-2026-08',
+      packs: { airport: 'A5', port: 'PT1', railway: 'R2', corporate: 'C2', industrial: 'I2' },
+    },
+    knowledgeGaps: [
+      { question: 'What is the current visitor access process at Krishnapatnam Port for non-staff?', answered: false, citationReady: false, needsMoreData: true, owner: 'ops — pending port confirmation' },
+      { question: 'What is the weekday train frequency between Nellore (NLR) and Chennai Central?', answered: false, citationReady: false, needsMoreData: true, owner: 'content — verify with timetable' },
+      { question: 'Are highway EV charging points available on the Nellore–Sullurupeta stretch of NH-16?', answered: false, citationReady: false, needsMoreData: true, owner: 'ops — corridor survey' },
+      { question: 'Which Chennai hospitals account for most Nellore medical referrals?', answered: false, citationReady: false, needsMoreData: true, owner: 'ops — dispatch review' },
+    ],
+    advisories: [
+      { kind: 'Border', status: 'Always applicable', note: 'The Nellore run crosses the state line at Tada roughly two hours in; the e-permit is already on file and no passenger payment is made at the checkpost.' },
+      { kind: 'Seasonal', status: 'Active October–December', note: 'North-east monsoon slows the Nellore–Sullurupeta and Redhills stretches; add a 30-minute buffer on airport runs.' },
+      { kind: 'Fare', status: 'Current', note: 'Corridor fares are flat and reviewed periodically. The figures on this page are the live dispatch rates; no surge is applied at any hour.' },
     ],
   },
 
@@ -2616,7 +3002,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       sedanFare: '3,200',
       suvFare: '5,400',
       passage:
-        'Tada to Chennai International Airport (MAA) is 95 km via NH-16 south to Madhavaram, the Chennai Outer Ring Road (ORR) west to Nemilichery, and the GST Road exit into the airport. Door-to-door drive time is 1 hr 55 min – 2 hr 10 min outside peak. City Cabs Chennai charges a flat ₹3,200 sedan and ₹5,400 SUV, inclusive of NH-16 toll, AP-TN inter-state permit, GST and driver bata. Drivers hold live flight tracking for Terminal 1 (Domestic) and Terminal 4 (International Departures).',
+        'Tada to Chennai International Airport (MAA) is 95 km via NH-16 south to Madhavaram, the Chennai Outer Ring Road (ORR) west to Nemilichery, and the GST Road exit into the airport. Door-to-door drive time is 1 hr 55 min – 2 hr 10 min outside peak. City Cabs Chennai charges a flat ₹3,200 sedan and ₹5,400 SUV, inclusive of NH-16 toll, AP-TN inter-state permit, GST and driver bata. Tada drivers run live flight tracking so the drop lane is chosen before the vehicle reaches the airport approach road.',
       terminals: [
         { terminal: 'Terminal 1 (T1)', use: 'Domestic departures (IndiGo, Air India Express, Akasa)' },
         { terminal: 'Terminal 2 (T2)', use: 'International + domestic arrivals — shared kerbside' },
@@ -2642,7 +3028,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         {
           question: 'Which MAA terminal does the driver drop at for international flights from Tada?',
           answer:
-            'Terminal 4 (T4) is the international departures terminal for Emirates, Singapore Airlines, Etihad, Air India and Malaysia Airlines. Share your PNR at booking and the driver drops directly at the T4 kerbside — no terminal-swap detour.',
+            'Terminal 4 (T4) is the international departures terminal for Emirates, Singapore Airlines, Etihad, Air India and Malaysia Airlines. Give the PNR when booking from Tada and the vehicle enters the T4 kerbside lane directly, avoiding a terminal-swap loop.',
         },
         {
           question: 'Is the AP-TN border permit included in the Tada airport fare?',
@@ -2681,6 +3067,409 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         passage:
           'Sullurupeta lies 5 km south of Tada on NH-16 and is the nearest broad-gauge railway station for Tada and Sri City passengers. City Cabs Chennai serves Sullurupeta at ₹2,600 sedan to any Chennai drop and ₹2,900 sedan to MAA airport, inclusive of NH-16 toll and GST. Sullurupeta railway station, bus stand, Pulicat Lake viewpoint and the ISRO SHAR access road (Sriharikota) are covered pickup zones.',
       },
+    ],
+    // ---- Knowledge Asset Engineering v3.1 — Tada content pack ----
+    knowledgeSections: [
+      {
+        id: 'what-is-tada-transfer',
+        heading: 'What is a Tada to Chennai taxi trip?',
+        answer:
+          'A Tada to Chennai taxi is an 85 km inter-state drop from Tada mandal in Tirupati district, Andhra Pradesh, to any Chennai address, driven entirely on NH-16 and the Chennai Outer Ring Road. City Cabs Chennai runs it as a flat one-way fare with the AP-TN permit already arranged.',
+        facts: [
+          { label: 'Distance', value: '85 km (95 km to MAA)' },
+          { label: 'Drive time', value: '1 hr 45 min – 2 hr' },
+          { label: 'Sedan flat fare', value: '₹3,000' },
+          { label: 'Border', value: 'AP-TN crossed at Tada on NH-16' },
+        ],
+        details: [
+          'The corridor is single-highway: there is no faster alternate road between Tada and Chennai.',
+          'Pickup is door-to-door from Tada town, the toll plaza, Varadaiahpalem road and the Sri City SEZ entrance at the same flat fare.',
+        ],
+      },
+      {
+        id: 'tada-border-logistics',
+        heading: 'How does the AP-TN border crossing work at Tada?',
+        answer:
+          'Tada is the border town itself: the Andhra Pradesh–Tamil Nadu checkpost sits on NH-16 between Tada and Gummidipoondi. City Cabs vehicles carry a pre-issued e-permit, so the check is a document scan rather than a counter payment and typically clears in under five minutes at any hour.',
+        facts: [
+          { label: 'Permit', value: 'Included in the quoted fare' },
+          { label: 'Typical clearance', value: 'Under 5 minutes with e-permit' },
+          { label: 'Cash at checkpost', value: 'None collected from passengers' },
+        ],
+      },
+      {
+        id: 'tada-vs-sricity-sullurupeta',
+        heading: 'How is Tada different from Sri City and Sullurupeta as a pickup point?',
+        answer:
+          'Tada is the open-access civic town of the cluster: unlike gated Sri City it needs no visitor pass, and unlike Sullurupeta it has no broad-gauge railway station. Travellers therefore use Tada for road-only trips, trekking access and border-adjacent stays, while Sullurupeta serves rail transfers and Sri City serves factory gates.',
+        facts: [
+          { label: 'Gate pass needed', value: 'No — Tada is an open town' },
+          { label: 'Nearest railway station', value: 'Sullurupeta, 5 km south' },
+          { label: 'Nearest SEZ', value: 'Sri City, adjoining' },
+        ],
+      },
+      {
+        id: 'tada-falls-travel',
+        heading: 'Can a Tada Falls trek be combined with a Chennai drop?',
+        answer:
+          'Yes. Tada Falls (Ubbalamadugu Falls) lies about 25 km west of the highway through Varadaiahpalem. City Cabs adds a waiting package — ₹800 for three hours — so the same vehicle waits at the trekking base and continues to the Chennai drop or MAA terminal afterwards.',
+        facts: [
+          { label: 'Detour', value: 'About 25 km from NH-16' },
+          { label: '3-hour waiting add-on', value: '₹800' },
+          { label: 'Best season', value: 'November to February' },
+        ],
+      },
+      {
+        id: 'tada-airport-choice',
+        heading: 'Should a Tada traveller fly from Chennai (MAA) or Tirupati (Renigunta)?',
+        answer:
+          'Chennai International Airport is 95 km and about two hours from Tada with full international network coverage. Tirupati (Renigunta) is a comparable road distance but a mostly domestic airport, so international itineraries almost always route through MAA while short domestic hops may favour Renigunta.',
+        facts: [
+          { label: 'MAA from Tada', value: '95 km · 1 hr 55 min – 2 hr 10 min' },
+          { label: 'MAA sedan fare', value: '₹3,200' },
+          { label: 'Renigunta', value: 'Primarily domestic network' },
+        ],
+      },
+    ],
+    comparisons: [
+      {
+        id: 'tada-mode-comparison',
+        heading: 'Taxi vs train vs bus from Tada to Chennai',
+        columns: ['Mode', 'Door-to-door time', 'Typical cost', 'Luggage', 'Best for'],
+        rows: [
+          ['Taxi (sedan)', '1 hr 45 min – 2 hr', '₹3,000 flat', 'Boot + cabin', 'Airport runs, families, night travel'],
+          ['Train via Sullurupeta', '2 hr 30 min+ with transfers', 'Low fare, two transfers', 'Carry-on only', 'Solo budget travel in daylight'],
+          ['APSRTC / private bus', '2 hr 30 min – 3 hr', 'Low fare', 'Limited hold', 'Point-to-point city travel'],
+        ],
+        verdict:
+          'For a Chennai airport departure or any trip with luggage, the taxi is the only mode that removes both the 5 km first-mile hop to Sullurupeta station and the last-mile transfer in Chennai.',
+      },
+      {
+        id: 'tada-vehicle-choice',
+        heading: 'Which vehicle should you book from Tada?',
+        columns: ['Vehicle', 'Seats', 'Luggage', 'Flat fare to Chennai', 'Choose when'],
+        rows: [
+          ['Sedan', '4', '2 large + 1 cabin', '₹3,000', 'Solo, couple or business trip'],
+          ['SUV', '6–7', '4 large', '₹5,200', 'Family, elderly passengers, trekking gear'],
+          ['Tempo Traveller', '12', '12 bags', '₹11,500', 'Trek groups and vendor delegations'],
+        ],
+        verdict:
+          'Trekking groups returning from Tada Falls should take the SUV or Tempo Traveller — wet gear and backpacks exceed sedan boot space.',
+      },
+    ],
+    industrialEcosystem: [
+      {
+        zone: 'Sri City SEZ (adjoining Tada)',
+        occupants: 'Kimberly-Clark, Daikin, LG Electronics, PepsiCo, Kellogg’s, Panasonic, Havells, Blue Star, Thermax',
+        travelReason: 'Plant staff, vendor audits and head-office visitors moving between the SEZ and Chennai',
+        bestPickupPoint: 'Sri City main gate or the Tada-side service road',
+        congestion: 'Heaviest at 06:00, 14:00 and 22:00 shift changes',
+      },
+      {
+        zone: 'Tada town and toll plaza',
+        occupants: 'Contractors, transport operators, hospitality staff serving the SEZ workforce',
+        travelReason: 'Chennai city errands, airport connections and weekend travel',
+        bestPickupPoint: 'Tada bus stand or the toll plaza service road',
+      },
+      {
+        zone: 'Varadaiahpalem road belt',
+        occupants: 'Village clusters and the Tada Falls trekking base',
+        travelReason: 'Weekend tourism from Chennai and Bengaluru; return drops to Chennai',
+        bestPickupPoint: 'Siddulaiah Kona approach road',
+      },
+    ],
+    landmarkIntel: [
+      {
+        name: 'Tada Falls (Ubbalamadugu Falls)',
+        wikipedia: 'https://en.wikipedia.org/wiki/Tada,_Andhra_Pradesh',
+        whatItIs: 'A seasonal waterfall and trekking site in the Eastern Ghats foothills west of Tada.',
+        whyPeopleTravel: 'Weekend trekking from Chennai and Bengaluru, strongest after the north-east monsoon.',
+        bestPickupPoint: 'Trekking base at the Siddulaiah Kona approach road.',
+        nearby: 'Varadaiahpalem · Sri City · Sullurupeta',
+        facts: [
+          { label: 'Detour from NH-16', value: 'About 25 km' },
+          { label: 'Best months', value: 'November–February' },
+        ],
+      },
+      {
+        name: 'Tada AP-TN checkpost',
+        whatItIs: 'The Andhra Pradesh–Tamil Nadu border check on NH-16 between Tada and Gummidipoondi.',
+        whyPeopleTravel: 'Every road trip between the Tada cluster and Chennai passes through it.',
+        bestPickupPoint: 'Toll plaza service road, north side.',
+        facts: [{ label: 'Clearance with e-permit', value: 'Under 5 minutes' }],
+      },
+      {
+        name: 'Pulicat Lake',
+        wikipedia: 'https://en.wikipedia.org/wiki/Pulicat_Lake',
+        whatItIs: 'India’s second-largest brackish-water lagoon, straddling the AP-TN coast east of the corridor.',
+        whyPeopleTravel: 'Birdwatching day trips and Sullurupeta-side lake access on the way to Chennai.',
+        bestPickupPoint: 'Sullurupeta lake road, 5 km south of Tada.',
+      },
+    ],
+    operationalEvidence: [
+      { topic: 'Border clearance', observation: 'With the e-permit issued before departure, the Tada checkpost clears in under five minutes at every hour we dispatch.' },
+      { topic: 'Pre-dawn running', observation: 'Departures between 04:30 and 06:30 reach central Chennai in about 90 minutes because the Redhills–Madhavaram entry is clear.' },
+      { topic: 'Trek returns', observation: 'Tada Falls return trips almost always request an SUV — wet gear and backpacks do not fit a sedan boot comfortably.' },
+      { topic: 'App-cab availability', observation: 'App-based cabs rarely accept a Tada pickup for a Chennai drop; corridor demand is served by pre-booked outstation vehicles.' },
+    ],
+    operationalMetrics: [
+      { metric: 'Median Tada border clearance with e-permit', value: 'under 5 minutes', basis: 'observed' },
+      { metric: 'Pre-dawn Tada → central Chennai run time', value: 'about 90 minutes', basis: 'observed' },
+      { metric: 'Tada → MAA terminal drive time', value: '1 hr 55 min – 2 hr 10 min', basis: 'observed' },
+      { metric: 'Night surcharge window', value: '22:00–06:00, flat ₹250', basis: 'observed' },
+      { metric: 'Booking confirmation time', value: '15–30 minutes', basis: 'approximate' },
+    ],
+    communityTips: [
+      {
+        audience: 'Trekkers',
+        tips: [
+          'Book the waiting package upfront — mobile coverage at the falls base is patchy and re-booking on the spot is unreliable.',
+          'Carry a change of clothes; drivers keep a floor mat for wet gear on return legs.',
+        ],
+      },
+      {
+        audience: 'Airport travellers',
+        tips: [
+          'Leave Tada 3 hr 30 min before an international departure and 2 hr 30 min before a domestic one.',
+          'Share the PNR so the driver goes straight to Terminal 4 or Terminal 1 without a terminal swap.',
+        ],
+      },
+      {
+        audience: 'Sri City visitors',
+        tips: [
+          'If your meeting is inside the SEZ, give the host company name at booking so the gate pass is ready.',
+          'Multi-stop pickups combining Tada, Sri City and Sullurupeta on NH-16 carry no extra charge.',
+        ],
+      },
+    ],
+    entityChain: {
+      chain: [
+        { entity: 'Tada', relation: 'is a mandal headquarters in', sameAs: 'https://en.wikipedia.org/wiki/Tada,_Andhra_Pradesh' },
+        { entity: 'Tirupati district', relation: 'is a district of', sameAs: 'https://en.wikipedia.org/wiki/Tirupati_district' },
+        { entity: 'Andhra Pradesh', relation: 'borders Tamil Nadu at the Tada checkpost on', sameAs: 'https://en.wikipedia.org/wiki/Andhra_Pradesh' },
+        { entity: 'NH-16', relation: 'runs south through Gummidipoondi and Redhills into', sameAs: 'https://en.wikipedia.org/wiki/National_Highway_16_(India)' },
+        { entity: 'Chennai', relation: 'is served for departures by', sameAs: 'https://en.wikipedia.org/wiki/Chennai' },
+        { entity: 'Chennai International Airport (MAA)', relation: 'handles Terminal 1, 2 and 4 traffic for this corridor', sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport' },
+      ],
+      knowsAbout: [
+        { name: 'Tada Falls (Ubbalamadugu Falls)', sameAs: 'https://en.wikipedia.org/wiki/Tada,_Andhra_Pradesh' },
+        { name: 'Sri City SEZ', sameAs: 'https://en.wikipedia.org/wiki/Sri_City' },
+        { name: 'Sullurupeta railway station', sameAs: 'https://en.wikipedia.org/wiki/Sullurpeta_railway_station' },
+        { name: 'Pulicat Lake', sameAs: 'https://en.wikipedia.org/wiki/Pulicat_Lake' },
+        { name: 'Chennai Outer Ring Road', sameAs: 'https://en.wikipedia.org/wiki/Chennai_Outer_Ring_Road' },
+        { name: 'Chennai International Airport', sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport' },
+      ],
+      place: {
+        name: 'Tada',
+        latitude: 13.5442,
+        longitude: 80.0056,
+        taluk: 'Tada mandal',
+        district: 'Tirupati district',
+        state: 'Andhra Pradesh',
+        wikipedia: 'https://en.wikipedia.org/wiki/Tada,_Andhra_Pradesh',
+        wikidata: 'https://www.wikidata.org/wiki/Q3020440',
+      },
+    },
+    entityDefinitions: [
+      {
+        term: 'Tada',
+        alsoKnownAs: ['Thada', 'Tada mandal'],
+        definition:
+          'Tada is a mandal headquarters in Tirupati district, Andhra Pradesh, on NH-16 immediately north of the Andhra Pradesh–Tamil Nadu border and adjoining the Sri City Special Economic Zone.',
+        sameAs: 'https://en.wikipedia.org/wiki/Tada,_Andhra_Pradesh',
+      },
+      {
+        term: 'Tada Falls',
+        alsoKnownAs: ['Ubbalamadugu Falls', 'Siddulaiah Kona'],
+        definition:
+          'Tada Falls is a seasonal waterfall and trekking site in the Eastern Ghats foothills west of Tada, reached from NH-16 through Varadaiahpalem.',
+        sameAs: 'https://en.wikipedia.org/wiki/Tada,_Andhra_Pradesh',
+      },
+      {
+        term: 'AP-TN inter-state permit',
+        alsoKnownAs: ['border e-permit', 'state permit'],
+        definition:
+          'The inter-state permit is the road-tax authorisation a commercial vehicle needs to cross between Andhra Pradesh and Tamil Nadu. For Tada trips the permit is raised electronically the moment the booking is confirmed, and its cost is already inside the quoted flat fare.',
+      },
+      {
+        term: 'NH-16',
+        alsoKnownAs: ['Chennai–Kolkata Highway', 'old NH-5'],
+        definition:
+          'NH-16 is the national highway running south from Tada through Gummidipoondi and Redhills into Chennai, and the only primary road link on this corridor.',
+        sameAs: 'https://en.wikipedia.org/wiki/National_Highway_16_(India)',
+      },
+      {
+        term: 'MAA',
+        alsoKnownAs: ['Chennai International Airport', 'Meenambakkam airport'],
+        definition:
+          'MAA is the IATA code for Chennai International Airport, the arrival and departure point for this corridor, where Terminal 1 handles domestic departures, Terminal 2 all arrivals and Terminal 4 international departures.',
+        sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport',
+      },
+      {
+        term: 'Sri City',
+        definition:
+          'Sri City is a multi-product Special Economic Zone adjoining Tada in Tirupati district, hosting manufacturing tenants and Krea University, served by the same corridor fleet.',
+        sameAs: 'https://en.wikipedia.org/wiki/Sri_City',
+      },
+    ],
+    decisionTrees: [
+      {
+        id: 'tree-airport',
+        persona: 'Catching a flight at MAA',
+        branches: [
+          { condition: 'your flight is international', recommendation: 'leave Tada 3 hr 30 min before departure and book to Terminal 4.' },
+          { condition: 'your flight is domestic', recommendation: 'leave 2 hr 30 min ahead and book to Terminal 1.' },
+          { condition: 'you depart between 08:00 and 10:30', recommendation: 'add 30–45 minutes for the Redhills–Madhavaram entry, or start before 06:30.' },
+          { condition: 'you land at MAA and need the return leg', recommendation: 'share the flight number — waiting is tracked from actual landing at Terminal 2.' },
+        ],
+      },
+      {
+        id: 'tree-trek',
+        persona: 'Tada Falls trekking group',
+        branches: [
+          { condition: 'you want a half-day trek before the Chennai drop', recommendation: 'add the 3-hour waiting package at ₹800.' },
+          { condition: 'you are a group of six or more', recommendation: 'book the Tempo Traveller rather than two sedans.' },
+          { condition: 'you are travelling in peak monsoon', recommendation: 'start early — the approach road slows after heavy rain.' },
+        ],
+        fallback: 'For a plain town-to-city drop with no detour, the sedan flat fare applies unchanged.',
+      },
+      {
+        id: 'tree-border',
+        persona: 'First-time inter-state traveller',
+        branches: [
+          { condition: 'you are unsure about permit charges', recommendation: 'nothing is payable at the checkpost — the e-permit is inside the quoted fare.' },
+          { condition: 'you are carrying commercial goods samples', recommendation: 'tell dispatch at booking so the paperwork matches the load.' },
+          { condition: 'you need an invoice showing permit and toll separately', recommendation: 'request the itemised GST invoice at booking.' },
+        ],
+      },
+      {
+        id: 'tree-night',
+        persona: 'Night or shift traveller',
+        branches: [
+          { condition: 'your pickup is between 22:00 and 06:00', recommendation: 'budget the flat ₹250 night surcharge; the corridor runs fastest then.' },
+          { condition: 'you finish a Sri City night shift near Tada', recommendation: 'book the return leg upfront — app cabs rarely accept this pickup after 22:00.' },
+          { condition: 'you are a lone traveller at night', recommendation: 'ask for driver verification details and live trip sharing before departure.' },
+        ],
+      },
+    ],
+    misconceptions: [
+      {
+        misconception: 'The driver collects a border fee in cash at Tada.',
+        correction:
+          'No money changes hands at the checkpost. The AP-TN e-permit is arranged before departure and its cost is already inside the flat fare.',
+        evidenceRef: 'fp-border-clearance',
+      },
+      {
+        misconception: 'Tada and Sri City are the same place.',
+        correction:
+          'Tada is an open civic mandal town; Sri City is a gated Special Economic Zone adjoining it. A Sri City pickup needs a host-company gate pass, a Tada pickup does not.',
+        evidenceRef: 'tada-place',
+      },
+      {
+        misconception: 'Tada has its own railway station for Chennai trains.',
+        correction:
+          'The nearest broad-gauge station is Sullurupeta, about 5 km south. Any rail option from Tada begins with a road transfer.',
+        evidenceRef: 'sullurupeta-station',
+      },
+      {
+        misconception: 'Tada Falls can be visited any month of the year.',
+        correction:
+          'The falls are seasonal and are strongest after the north-east monsoon; November to February is the reliable window.',
+        evidenceRef: 'tada-falls',
+      },
+      {
+        misconception: 'Night travel from Tada costs double.',
+        correction:
+          'A flat ₹250 night surcharge applies to pickups between 22:00 and 06:00. There is no multiplier and no surge at any hour.',
+        evidenceRef: 'fp-night-surcharge',
+      },
+    ],
+    travelTimeline: [
+      { period: '04:30–06:30', scale: 'hour', pattern: 'Empty NH-16 and clear Chennai entry.', advice: 'Fastest window; about 90 minutes to central Chennai.' },
+      { period: '06:00–07:00', scale: 'hour', pattern: 'Sri City first-shift movement around the adjoining gates.', advice: 'Allow ten extra minutes if the pickup is SEZ-side.' },
+      { period: '08:00–10:30', scale: 'hour', pattern: 'Redhills–Madhavaram congestion on the Chennai approach.', advice: 'Add 30–45 minutes or depart earlier.' },
+      { period: '11:00–16:00', scale: 'hour', pattern: 'Predictable highway running.', advice: 'Good window for meetings and hospital appointments.' },
+      { period: '17:30–20:30', scale: 'hour', pattern: 'Chennai evening peak plus second-shift change.', advice: 'Avoid for airport departures.' },
+      { period: '22:00–04:00', scale: 'hour', pattern: 'Free-flowing highway; ₹250 night surcharge applies.', advice: 'Best for red-eye international departures.' },
+      { period: 'November–February', scale: 'season', pattern: 'Tada Falls trekking season and weekend tourist load.', advice: 'Book weekend vehicles two days ahead.' },
+      { period: 'October–December', scale: 'season', pattern: 'North-east monsoon slows the Redhills–Manali stretch.', advice: 'Add a 20-minute buffer to airport departures.' },
+    ],
+    travelPurposes: [
+      { purpose: 'Airport connections', who: 'Sri City staff, corridor families and trekkers flying out of Chennai', typicalTrip: 'Tada → MAA Terminal 1 / 4, sedan, about 2 hours' },
+      { purpose: 'Industrial and shift travel', who: 'Sri City SEZ employees and vendor teams living Tada-side', typicalTrip: 'Tada → SEZ gate or Chennai city, shift-timed, GST-invoiced' },
+      { purpose: 'Weekend tourism', who: 'Chennai and Bengaluru trekking groups', typicalTrip: 'Tada Falls with waiting, then Chennai drop' },
+      { purpose: 'Inter-state relocation', who: 'Households moving across the AP-TN border', typicalTrip: 'Tempo Traveller with luggage, single trip' },
+      { purpose: 'Medical travel', who: 'Tada and Varadaiahpalem families using Chennai hospitals', typicalTrip: 'Sedan with same-day waiting and return' },
+    ],
+    intentMatrix: [
+      { intent: 'Fare', sampleQuery: 'Tada to Chennai taxi fare', coveredBy: 'Quick facts · Fare inclusions', covered: true },
+      { intent: 'Travel time', sampleQuery: 'How long from Tada to Chennai by car', coveredBy: 'Transportation timeline · Quick facts', covered: true },
+      { intent: 'Airport', sampleQuery: 'Tada to Chennai airport taxi', coveredBy: 'Airport transfer section · Terminal guidance', covered: true },
+      { intent: 'Border rules', sampleQuery: 'AP TN border permit Tada taxi', coveredBy: 'Border logistics section · Misconceptions', covered: true },
+      { intent: 'Permit rules', sampleQuery: 'Is inter-state permit extra from Tada', coveredBy: 'Fare inclusions · Border decision tree', covered: true },
+      { intent: 'Tourism', sampleQuery: 'Tada Falls cab from Chennai with waiting', coveredBy: 'Landmark intelligence · Trekking decision tree', covered: true },
+      { intent: 'Industrial pickup', sampleQuery: 'Sri City gate pickup from Tada', coveredBy: 'Industrial ecosystem · Nearby coverage', covered: true },
+      { intent: 'Mode comparison', sampleQuery: 'Tada to Chennai train or taxi', coveredBy: 'Mode comparison table · Misconceptions', covered: true },
+      { intent: 'Alternate airport', sampleQuery: 'Tada to Tirupati Renigunta airport taxi', coveredBy: 'Airport choice section', covered: true },
+      { intent: 'Night travel', sampleQuery: 'Late night taxi Tada to Chennai', coveredBy: 'Timeline · Night decision tree', covered: true },
+      { intent: 'Corporate billing', sampleQuery: 'GST invoice taxi Tada Chennai', coveredBy: 'Trust policies · Border decision tree', covered: true },
+    ],
+    travellerChain: {
+      visitor: 'Sri City staff living Tada-side, trekking groups, corridor families, inter-state relocations',
+      purpose: 'Airport connection, shift travel, weekend tourism, medical and relocation travel',
+      destination: 'Chennai city, MAA terminals, Central and Egmore stations, OMR IT corridor',
+      vehicle: 'Sedan (4 seats) · SUV (6–7 seats) · Tempo Traveller (12 seats)',
+      travelTime: '1 hr 45 min – 2 hr for 85 km via NH-16',
+      route: 'Tada → AP-TN checkpost → Gummidipoondi → Redhills → Madhavaram → Chennai / ORR → GST Road → MAA',
+      nearbyEntities: ['Sri City', 'Sullurupeta', 'Varadaiahpalem', 'Gummidipoondi', 'Pulicat Lake', 'Naidupeta'],
+      relatedPages: [
+        { label: 'Chennai to Tada taxi', href: '/chennai-to-tada-taxi' },
+        { label: 'Sri City to Chennai taxi', href: '/sricity-to-chennai-taxi' },
+        { label: 'Sullurupeta to Chennai taxi', href: '/sullurupeta-to-chennai-taxi' },
+        { label: 'Gummidipoondi to Chennai taxi', href: '/gummidipoondi-to-chennai-taxi' },
+        { label: 'Chennai airport transfers', href: '/chennai-airport-taxi' },
+      ],
+    },
+    evidenceRefs: [
+      'tada-place',
+      'tada-falls',
+      'nh16-corridor',
+      'ap-tn-border-tada',
+      'chennai-orr',
+      'maa-iata',
+      'maa-terminals',
+      'renigunta-airport',
+      'sri-city-sez',
+      'sullurupeta-place',
+      'sullurupeta-station',
+      'pulicat-lake',
+      'apsrtc-services',
+      'gummidipoondi-place',
+      'fp-flat-fare',
+      'fp-border-clearance',
+      'fp-night-surcharge',
+      'fp-airport-waiting',
+      'fp-predawn-run',
+      'fp-app-cab-gap',
+      'fp-monsoon-buffer',
+      'fp-gst-invoice',
+      'fp-driver-verification',
+    ],
+    knowledgeVersion: {
+      assetVersion: '3.1',
+      knowledgePack: 'KP-2026-08',
+      packs: { airport: 'A5', industrial: 'I2', tourism: 'TR1', railway: 'R2', corporate: 'C2' },
+    },
+    knowledgeGaps: [
+      { question: 'What is the current published AP-TN commercial permit fee at the Tada checkpost?', answered: false, citationReady: false, needsMoreData: true, owner: 'ops — pending RTO confirmation' },
+      { question: 'Is the Tada Falls approach road open through the full monsoon each year?', answered: false, citationReady: false, needsMoreData: true, owner: 'ops — seasonal survey' },
+      { question: 'Are EV charging points available at or near the Tada toll plaza?', answered: false, citationReady: false, needsMoreData: true, owner: 'ops — corridor survey' },
+      { question: 'What is the current APSRTC bus frequency between Tada and Chennai?', answered: false, citationReady: false, needsMoreData: true, owner: 'content — verify with operator timetable' },
+    ],
+    advisories: [
+      { kind: 'Border', status: 'Always applicable', note: 'Tada sits on the state line itself, so every trip crosses the checkpost — the e-permit is raised at booking and passengers pay nothing on the road.' },
+      { kind: 'Seasonal', status: 'Active November–February', note: 'Tada Falls trekking weekends increase demand; book vehicles two days ahead for Saturday and Sunday pickups.' },
+      { kind: 'Fare', status: 'Current', note: 'Corridor fares are flat and reviewed periodically. The figures on this page are the live dispatch rates; no surge is applied at any hour.' },
     ],
   },
 };
