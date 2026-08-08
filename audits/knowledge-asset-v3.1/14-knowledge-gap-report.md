@@ -4,14 +4,6 @@ Unanswered questions are tracked as defects, not backlog ideas.
 
 | Page | Question | Status |
 | --- | --- | --- |
-| tada-to-chennai-taxi | What is the current published AP-TN commercial permit fee at the Tada checkpost? | OPEN |
-| tada-to-chennai-taxi | Is the Tada Falls approach road open through the full monsoon each year? | OPEN |
-| tada-to-chennai-taxi | Are EV charging points available at or near the Tada toll plaza? | OPEN |
-| tada-to-chennai-taxi | What is the current APSRTC bus frequency between Tada and Chennai? | OPEN |
-| nellore-to-chennai-taxi | What is the current visitor access process at Krishnapatnam Port for non-staff? | OPEN |
-| nellore-to-chennai-taxi | What is the weekday train frequency between Nellore (NLR) and Chennai Central? | OPEN |
-| nellore-to-chennai-taxi | Are highway EV charging points available on the Nellore–Sullurupeta stretch of NH-16? | OPEN |
-| nellore-to-chennai-taxi | Which Chennai hospitals account for most Nellore medical referrals? | OPEN |
 | sricity-to-chennai-taxi | What is the current visitor gate-pass turnaround time at each Sri City gate? | OPEN |
 | sricity-to-chennai-taxi | Are EV charging points available inside Sri City for corridor vehicles? | OPEN |
 | sricity-to-chennai-taxi | What is the current Krishnapatnam Port visitor access process for non-staff? | OPEN |
@@ -24,3 +16,11 @@ Unanswered questions are tracked as defects, not backlog ideas.
 | sullurupeta-to-chennai-taxi | What are the current Chengalamma temple jatara dates each year? | OPEN |
 | sullurupeta-to-chennai-taxi | Are EV charging points available along the Sullurupeta–Chennai NH-16 stretch? | OPEN |
 | sullurupeta-to-chennai-taxi | What is the exact Sullurupeta suburban train frequency to Chennai Central? | OPEN |
+| tada-to-chennai-taxi | What is the current published AP-TN commercial permit fee at the Tada checkpost? | OPEN |
+| tada-to-chennai-taxi | Is the Tada Falls approach road open through the full monsoon each year? | OPEN |
+| tada-to-chennai-taxi | Are EV charging points available at or near the Tada toll plaza? | OPEN |
+| tada-to-chennai-taxi | What is the current APSRTC bus frequency between Tada and Chennai? | OPEN |
+| nellore-to-chennai-taxi | What is the current visitor access process at Krishnapatnam Port for non-staff? | OPEN |
+| nellore-to-chennai-taxi | What is the weekday train frequency between Nellore (NLR) and Chennai Central? | OPEN |
+| nellore-to-chennai-taxi | Are highway EV charging points available on the Nellore–Sullurupeta stretch of NH-16? | OPEN |
+| nellore-to-chennai-taxi | Which Chennai hospitals account for most Nellore medical referrals? | OPEN |

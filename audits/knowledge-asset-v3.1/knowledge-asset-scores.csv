@@ -1,52 +1,4 @@
 slug,dimension,score
-tada-to-chennai-taxi,"Search intent expansion",100
-tada-to-chennai-taxi,"Information gain",94
-tada-to-chennai-taxi,"Local knowledge graph",95
-tada-to-chennai-taxi,"AI citation blocks",90
-tada-to-chennai-taxi,"Decision support layer",98
-tada-to-chennai-taxi,"Corporate transportation intelligence",95
-tada-to-chennai-taxi,"Airport intelligence",95
-tada-to-chennai-taxi,"Route intelligence",90
-tada-to-chennai-taxi,"Trust engineering",92
-tada-to-chennai-taxi,"AI retrieval optimisation",92
-tada-to-chennai-taxi,"Structured data depth",98
-tada-to-chennai-taxi,"Internal knowledge links",90
-tada-to-chennai-taxi,"Human experience",92
-tada-to-chennai-taxi,"Proprietary dataset layer",94
-tada-to-chennai-taxi,"Future-proofing / AI memory",90
-tada-to-chennai-taxi,"Canonical entity definitions",96
-tada-to-chennai-taxi,"Misconception correction",94
-tada-to-chennai-taxi,"Transportation timeline",93
-tada-to-chennai-taxi,"Travel purpose coverage",92
-tada-to-chennai-taxi,"Search intent matrix",93
-tada-to-chennai-taxi,"Traveller relationship chain",92
-tada-to-chennai-taxi,"Evidence register coverage",70
-tada-to-chennai-taxi,"Knowledge versioning",95
-tada-to-chennai-taxi,"Module G — gap discovery",90
-nellore-to-chennai-taxi,"Search intent expansion",100
-nellore-to-chennai-taxi,"Information gain",90
-nellore-to-chennai-taxi,"Local knowledge graph",95
-nellore-to-chennai-taxi,"AI citation blocks",90
-nellore-to-chennai-taxi,"Decision support layer",98
-nellore-to-chennai-taxi,"Corporate transportation intelligence",95
-nellore-to-chennai-taxi,"Airport intelligence",95
-nellore-to-chennai-taxi,"Route intelligence",90
-nellore-to-chennai-taxi,"Trust engineering",92
-nellore-to-chennai-taxi,"AI retrieval optimisation",92
-nellore-to-chennai-taxi,"Structured data depth",98
-nellore-to-chennai-taxi,"Internal knowledge links",90
-nellore-to-chennai-taxi,"Human experience",92
-nellore-to-chennai-taxi,"Proprietary dataset layer",94
-nellore-to-chennai-taxi,"Future-proofing / AI memory",90
-nellore-to-chennai-taxi,"Canonical entity definitions",96
-nellore-to-chennai-taxi,"Misconception correction",94
-nellore-to-chennai-taxi,"Transportation timeline",93
-nellore-to-chennai-taxi,"Travel purpose coverage",92
-nellore-to-chennai-taxi,"Search intent matrix",93
-nellore-to-chennai-taxi,"Traveller relationship chain",92
-nellore-to-chennai-taxi,"Evidence register coverage",70
-nellore-to-chennai-taxi,"Knowledge versioning",95
-nellore-to-chennai-taxi,"Module G — gap discovery",90
 sricity-to-chennai-taxi,"Search intent expansion",100
 sricity-to-chennai-taxi,"Information gain",100
 sricity-to-chennai-taxi,"Local knowledge graph",95
@@ -119,3 +71,51 @@ sullurupeta-to-chennai-taxi,"Traveller relationship chain",92
 sullurupeta-to-chennai-taxi,"Evidence register coverage",97
 sullurupeta-to-chennai-taxi,"Knowledge versioning",95
 sullurupeta-to-chennai-taxi,"Module G — gap discovery",90
+tada-to-chennai-taxi,"Search intent expansion",100
+tada-to-chennai-taxi,"Information gain",95
+tada-to-chennai-taxi,"Local knowledge graph",95
+tada-to-chennai-taxi,"AI citation blocks",90
+tada-to-chennai-taxi,"Decision support layer",98
+tada-to-chennai-taxi,"Corporate transportation intelligence",95
+tada-to-chennai-taxi,"Airport intelligence",95
+tada-to-chennai-taxi,"Route intelligence",90
+tada-to-chennai-taxi,"Trust engineering",92
+tada-to-chennai-taxi,"AI retrieval optimisation",92
+tada-to-chennai-taxi,"Structured data depth",98
+tada-to-chennai-taxi,"Internal knowledge links",90
+tada-to-chennai-taxi,"Human experience",92
+tada-to-chennai-taxi,"Proprietary dataset layer",94
+tada-to-chennai-taxi,"Future-proofing / AI memory",90
+tada-to-chennai-taxi,"Canonical entity definitions",96
+tada-to-chennai-taxi,"Misconception correction",94
+tada-to-chennai-taxi,"Transportation timeline",93
+tada-to-chennai-taxi,"Travel purpose coverage",92
+tada-to-chennai-taxi,"Search intent matrix",93
+tada-to-chennai-taxi,"Traveller relationship chain",92
+tada-to-chennai-taxi,"Evidence register coverage",70
+tada-to-chennai-taxi,"Knowledge versioning",95
+tada-to-chennai-taxi,"Module G — gap discovery",90
+nellore-to-chennai-taxi,"Search intent expansion",100
+nellore-to-chennai-taxi,"Information gain",91
+nellore-to-chennai-taxi,"Local knowledge graph",95
+nellore-to-chennai-taxi,"AI citation blocks",90
+nellore-to-chennai-taxi,"Decision support layer",98
+nellore-to-chennai-taxi,"Corporate transportation intelligence",95
+nellore-to-chennai-taxi,"Airport intelligence",95
+nellore-to-chennai-taxi,"Route intelligence",90
+nellore-to-chennai-taxi,"Trust engineering",92
+nellore-to-chennai-taxi,"AI retrieval optimisation",92
+nellore-to-chennai-taxi,"Structured data depth",98
+nellore-to-chennai-taxi,"Internal knowledge links",90
+nellore-to-chennai-taxi,"Human experience",92
+nellore-to-chennai-taxi,"Proprietary dataset layer",94
+nellore-to-chennai-taxi,"Future-proofing / AI memory",90
+nellore-to-chennai-taxi,"Canonical entity definitions",96
+nellore-to-chennai-taxi,"Misconception correction",94
+nellore-to-chennai-taxi,"Transportation timeline",93
+nellore-to-chennai-taxi,"Travel purpose coverage",92
+nellore-to-chennai-taxi,"Search intent matrix",93
+nellore-to-chennai-taxi,"Traveller relationship chain",92
+nellore-to-chennai-taxi,"Evidence register coverage",70
+nellore-to-chennai-taxi,"Knowledge versioning",95
+nellore-to-chennai-taxi,"Module G — gap discovery",90

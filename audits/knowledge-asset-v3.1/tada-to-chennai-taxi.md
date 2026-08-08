@@ -1,13 +1,13 @@
 # Knowledge Asset Engineering v3.1 — tada-to-chennai-taxi
 
-Knowledge depth score: **93/100** · corpus: **4222 words** of structured data · pack: **KP-2026-08** (current KP-2026-08)
+Knowledge depth score: **93/100** · corpus: **4257 words** of structured data · pack: **KP-2026-08** (current KP-2026-08)
 
 ## Rubric scores
 
 | Dimension | Score |
 | --- | ---: |
 | Search intent expansion | 100 |
-| Information gain | 94 |
+| Information gain | 95 |
 | Local knowledge graph | 95 |
 | AI citation blocks | 90 |
 | Decision support layer | 98 |

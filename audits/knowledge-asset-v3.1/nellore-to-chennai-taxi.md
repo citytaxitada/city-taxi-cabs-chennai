@@ -1,13 +1,13 @@
 # Knowledge Asset Engineering v3.1 — nellore-to-chennai-taxi
 
-Knowledge depth score: **92/100** · corpus: **4045 words** of structured data · pack: **KP-2026-08** (current KP-2026-08)
+Knowledge depth score: **92/100** · corpus: **4087 words** of structured data · pack: **KP-2026-08** (current KP-2026-08)
 
 ## Rubric scores
 
 | Dimension | Score |
 | --- | ---: |
 | Search intent expansion | 100 |
-| Information gain | 90 |
+| Information gain | 91 |
 | Local knowledge graph | 95 |
 | AI citation blocks | 90 |
 | Decision support layer | 98 |
