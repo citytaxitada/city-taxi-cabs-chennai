@@ -20,6 +20,7 @@ export type EvidenceSource =
   | 'APSRTC'
   | 'Wikipedia'
   | 'Wikidata'
+  | 'official'
   | 'first-party'
   | 'observational';
 
