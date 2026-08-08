@@ -2504,6 +2504,392 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
           'Krishnapatnam Port is an all-weather deep-water port on the Bay of Bengal, 40 km east of Nellore city. City Cabs Chennai serves port gates, container yards and adjacent Krishnapatnam industrial cluster: ₹4,500 sedan to Chennai and ₹4,800 sedan to MAA airport — inclusive of AP-TN permit, toll and GST. GST invoicing for shipping-line and logistics-tenant reimbursement is available.',
       },
     ],
+    // ---- Knowledge Asset Engineering v3.1 — Nellore content pack ----
+    knowledgeSections: [
+      {
+        id: 'what-is-nellore-transfer',
+        heading: 'What is a Nellore to Chennai taxi trip?',
+        answer:
+          'A Nellore to Chennai taxi is a 180 km inter-state drop from SPSR Nellore district, Andhra Pradesh, to any Chennai address, driven on NH-16 and the Chennai Outer Ring Road. City Cabs Chennai runs it as a flat one-way fare with the AP-TN e-permit issued before departure.',
+        facts: [
+          { label: 'Distance', value: '180 km (190 km to MAA)' },
+          { label: 'Drive time', value: '3 hr 15 min – 3 hr 45 min' },
+          { label: 'Sedan flat fare', value: '₹4,000' },
+          { label: 'Border', value: 'AP-TN crossed at Tada on NH-16' },
+        ],
+        details: [
+          'Pickup covers Nellore city, Vedayapalem, Magunta Layout, Trunk Road hotels, the medical college and Krishnapatnam Port.',
+          'This is the longest leg of the NH-16 corridor served at a flat fare, so the quoted price does not change with traffic or hour.',
+        ],
+      },
+      {
+        id: 'nellore-port-travel',
+        heading: 'How do Krishnapatnam Port visitors travel to Chennai?',
+        answer:
+          'Krishnapatnam Port lies about 40 km east of Nellore city, adding roughly an hour to the corridor run. City Cabs treats it as a distinct pickup with its own flat fare — ₹4,500 sedan to Chennai and ₹4,800 to MAA — so shipping-line and logistics staff can reclaim a single itemised amount.',
+        facts: [
+          { label: 'Port to Nellore city', value: 'About 40 km' },
+          { label: 'Port to Chennai', value: '220 km · ₹4,500 sedan' },
+          { label: 'Port to MAA', value: '225 km · ₹4,800 sedan' },
+        ],
+      },
+      {
+        id: 'nellore-airport-choice',
+        heading: 'Should a Nellore traveller use Chennai (MAA) or Tirupati (Renigunta)?',
+        answer:
+          'Chennai International Airport is 190 km south with the full international network and 24×7 taxi cover. Tirupati (Renigunta) is closer for some Nellore addresses but is primarily a domestic airport, so long-haul itineraries and most connecting flights still route through MAA.',
+        facts: [
+          { label: 'MAA from Nellore', value: '190 km · 3 hr 30 min – 4 hr' },
+          { label: 'MAA sedan fare', value: '₹4,300' },
+          { label: 'Renigunta', value: 'Primarily domestic network' },
+        ],
+      },
+      {
+        id: 'nellore-medical-travel',
+        heading: 'Why do Nellore families travel to Chennai by road for medical care?',
+        answer:
+          'Chennai tertiary hospitals draw referrals from across coastal Andhra Pradesh. Road travel suits patients because a taxi is door-to-door with no station transfer, carries attendants and luggage together, and can wait for a same-day consultation before returning to Nellore.',
+        facts: [
+          { label: 'Typical booking', value: 'Sedan with waiting, same-day return' },
+          { label: 'Door-to-door time', value: '3 hr 15 min – 3 hr 45 min' },
+        ],
+      },
+    ],
+    comparisons: [
+      {
+        id: 'nellore-mode-comparison',
+        heading: 'Taxi vs train vs bus from Nellore to Chennai',
+        columns: ['Mode', 'Door-to-door time', 'Typical cost', 'Luggage', 'Best for'],
+        rows: [
+          ['Taxi (sedan)', '3 hr 15 min – 3 hr 45 min', '₹4,000 flat', 'Boot + cabin', 'Airport runs, medical travel, families'],
+          ['Train (Nellore–Chennai Central)', '3 hr plus both transfers', 'Low fare, fixed timings', 'Carry-on', 'Solo travel matching the timetable'],
+          ['APSRTC / private bus', '4 hr – 4 hr 30 min', 'Low fare', 'Limited hold', 'Budget city-to-city travel'],
+        ],
+        verdict:
+          'Rail is competitive city-centre to city-centre, but only the taxi covers Krishnapatnam Port, the medical college and residential layouts without a first-mile transfer.',
+      },
+      {
+        id: 'nellore-vehicle-choice',
+        heading: 'Which vehicle should you book from Nellore?',
+        columns: ['Vehicle', 'Seats', 'Luggage', 'Flat fare to Chennai', 'Choose when'],
+        rows: [
+          ['Sedan', '4', '2 large + 1 cabin', '₹4,000', 'Solo, couple, business or hospital visit'],
+          ['SUV', '6–7', '4 large', '₹6,500', 'Family groups, elderly passengers, long luggage'],
+          ['Tempo Traveller', '12', '12 bags', '₹15,700', 'Extended family and delegation travel'],
+        ],
+        verdict:
+          'On a 3.5-hour drive, comfort matters more than on short hops — SUVs are the usual choice for elderly passengers and medical attendants.',
+      },
+    ],
+    industrialEcosystem: [
+      {
+        zone: 'Krishnapatnam Port and industrial cluster',
+        occupants: 'Shipping lines, container yards, logistics tenants and surveyors',
+        travelReason: 'Chennai head-office visits, airport connections and crew movements',
+        bestPickupPoint: 'Port administrative gate or the Muthukur approach road',
+      },
+      {
+        zone: 'Nellore city commercial belt',
+        occupants: 'Trunk Road hotels, district administration, trading and aquaculture businesses',
+        travelReason: 'Business travel to Chennai and MAA departures',
+        bestPickupPoint: 'Trunk Road hotel lobby or Nellore bus stand',
+      },
+      {
+        zone: 'Naidupeta industrial park (en route)',
+        occupants: 'APIIC/SEZ manufacturing tenants 30 km south of Nellore',
+        travelReason: 'Vendor visits and staff transfers along the same NH-16 corridor',
+        bestPickupPoint: 'Naidupeta industrial park gate or town bus stand',
+      },
+      {
+        zone: 'Nellore medical and education cluster',
+        occupants: 'Narayana and ACSR medical campuses, Vikrama Simhapuri University students and staff',
+        travelReason: 'Referral travel to Chennai hospitals and semester travel',
+        bestPickupPoint: 'Medical college main gate or campus hostel block',
+      },
+    ],
+    landmarkIntel: [
+      {
+        name: 'Krishnapatnam Port',
+        wikipedia: 'https://en.wikipedia.org/wiki/Krishnapatnam_Port',
+        whatItIs: 'An all-weather deep-water port on the Bay of Bengal, about 40 km east of Nellore city.',
+        whyPeopleTravel: 'Shipping, logistics and inspection staff connecting to Chennai and MAA.',
+        bestPickupPoint: 'Port administrative gate.',
+        nearby: 'Muthukur · Nellore city · Naidupeta',
+        facts: [{ label: 'To Chennai', value: '220 km · ₹4,500 sedan' }],
+      },
+      {
+        name: 'Nellore railway station (NLR)',
+        wikipedia: 'https://en.wikipedia.org/wiki/Nellore_railway_station',
+        whatItIs: 'A South Central Railway station on the Chennai–Vijayawada trunk line.',
+        whyPeopleTravel: 'Rail arrivals continuing by road to Krishnapatnam, Naidupeta or the medical campuses.',
+        bestPickupPoint: 'Station forecourt, taxi bay.',
+      },
+      {
+        name: 'Penna river and Nellore city',
+        wikipedia: 'https://en.wikipedia.org/wiki/Nellore',
+        whatItIs: 'The district headquarters of SPSR Nellore on the Penna river, known for aquaculture and agriculture.',
+        whyPeopleTravel: 'Business, administration, medical referrals and family travel to Chennai.',
+        bestPickupPoint: 'Trunk Road, Vedayapalem or Magunta Layout addresses.',
+      },
+    ],
+    operationalEvidence: [
+      { topic: 'Corridor length', observation: 'Nellore is the longest flat-fare leg we run on NH-16; drivers plan one comfort stop near Sullurupeta on daytime trips.' },
+      { topic: 'Border clearance', observation: 'The AP-TN check at Tada clears in under five minutes with the pre-issued e-permit, even on the longer Nellore run.' },
+      { topic: 'Medical bookings', observation: 'Hospital trips from Nellore are usually booked as same-day round trips with waiting rather than two separate one-way drops.' },
+      { topic: 'Port pickups', observation: 'Krishnapatnam pickups are requested with a named gate; the port road adds roughly an hour over a city-centre pickup.' },
+    ],
+    operationalMetrics: [
+      { metric: 'Nellore → Chennai run time', value: '3 hr 15 min – 3 hr 45 min', basis: 'observed' },
+      { metric: 'Nellore → MAA terminal drive time', value: '3 hr 30 min – 4 hr', basis: 'observed' },
+      { metric: 'Krishnapatnam Port additional time over city pickup', value: 'about 1 hour', basis: 'observed' },
+      { metric: 'Night surcharge window', value: '22:00–06:00, flat ₹400', basis: 'observed' },
+      { metric: 'Booking confirmation time', value: '15–30 minutes', basis: 'approximate' },
+    ],
+    communityTips: [
+      {
+        audience: 'Medical travellers',
+        tips: [
+          'Book a sedan with waiting so the same driver returns you to Nellore after the consultation.',
+          'Mention if a wheelchair or stretcher transfer is needed so dispatch allocates an SUV.',
+        ],
+      },
+      {
+        audience: 'Port and logistics visitors',
+        tips: [
+          'Name the port gate at booking — access roads differ for container yards and the administrative block.',
+          'Ask for the GST invoice in the shipping-line or agency name for reimbursement.',
+        ],
+      },
+      {
+        audience: 'Airport travellers',
+        tips: [
+          'Leave Nellore five hours before an international departure and 4 hr 30 min before a domestic one.',
+          'Share the flight number so arrivals waiting is tracked from actual landing at Terminal 2.',
+        ],
+      },
+    ],
+    entityChain: {
+      chain: [
+        { entity: 'Nellore', relation: 'is the headquarters of', sameAs: 'https://en.wikipedia.org/wiki/Nellore' },
+        { entity: 'SPSR Nellore district', relation: 'is a district of', sameAs: 'https://en.wikipedia.org/wiki/Nellore_district' },
+        { entity: 'Andhra Pradesh', relation: 'borders Tamil Nadu at the Tada checkpost on', sameAs: 'https://en.wikipedia.org/wiki/Andhra_Pradesh' },
+        { entity: 'NH-16', relation: 'runs south through Sullurupeta and Gummidipoondi into', sameAs: 'https://en.wikipedia.org/wiki/National_Highway_16_(India)' },
+        { entity: 'Chennai', relation: 'is served for departures by', sameAs: 'https://en.wikipedia.org/wiki/Chennai' },
+        { entity: 'Chennai International Airport (MAA)', relation: 'handles Terminal 1, 2 and 4 traffic for this corridor', sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport' },
+      ],
+      knowsAbout: [
+        { name: 'Krishnapatnam Port', sameAs: 'https://en.wikipedia.org/wiki/Krishnapatnam_Port' },
+        { name: 'Nellore railway station', sameAs: 'https://en.wikipedia.org/wiki/Nellore_railway_station' },
+        { name: 'Naidupeta', sameAs: 'https://en.wikipedia.org/wiki/Naidupeta' },
+        { name: 'Pulicat Lake', sameAs: 'https://en.wikipedia.org/wiki/Pulicat_Lake' },
+        { name: 'Chennai Outer Ring Road', sameAs: 'https://en.wikipedia.org/wiki/Chennai_Outer_Ring_Road' },
+        { name: 'Chennai International Airport', sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport' },
+      ],
+      place: {
+        name: 'Nellore',
+        latitude: 14.4426,
+        longitude: 79.9865,
+        taluk: 'Nellore mandal',
+        district: 'SPSR Nellore district',
+        state: 'Andhra Pradesh',
+        wikipedia: 'https://en.wikipedia.org/wiki/Nellore',
+        wikidata: 'https://www.wikidata.org/wiki/Q1026779',
+      },
+    },
+    entityDefinitions: [
+      {
+        term: 'Nellore',
+        alsoKnownAs: ['Nellooru', 'SPSR Nellore'],
+        definition:
+          'Nellore is the headquarters of SPSR Nellore district, Andhra Pradesh, on the Penna river and NH-16, about 180 km north of Chennai.',
+        sameAs: 'https://en.wikipedia.org/wiki/Nellore',
+      },
+      {
+        term: 'Krishnapatnam Port',
+        definition:
+          'Krishnapatnam Port is an all-weather deep-water port on the Bay of Bengal about 40 km east of Nellore city, served as a distinct pickup zone on this corridor.',
+        sameAs: 'https://en.wikipedia.org/wiki/Krishnapatnam_Port',
+      },
+      {
+        term: 'Naidupeta',
+        definition:
+          'Naidupeta is an industrial town in Tirupati district on NH-16 between Nellore and Sullurupeta, hosting an APIIC/SEZ industrial park.',
+        sameAs: 'https://en.wikipedia.org/wiki/Naidupeta',
+      },
+      {
+        term: 'AP-TN inter-state permit',
+        alsoKnownAs: ['border e-permit'],
+        definition:
+          'The inter-state permit authorises a commercial vehicle to cross between Andhra Pradesh and Tamil Nadu. City Cabs Chennai issues it electronically before departure and includes its cost inside the flat fare.',
+      },
+      {
+        term: 'MAA',
+        alsoKnownAs: ['Chennai International Airport', 'Meenambakkam airport'],
+        definition:
+          'MAA is the IATA code for Chennai International Airport, with Terminal 1 for domestic departures, Terminal 2 for arrivals and Terminal 4 for international departures.',
+        sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport',
+      },
+    ],
+    decisionTrees: [
+      {
+        id: 'tree-airport',
+        persona: 'Catching a flight at MAA',
+        branches: [
+          { condition: 'your flight is international', recommendation: 'leave Nellore five hours before departure and book to Terminal 4.' },
+          { condition: 'your flight is domestic', recommendation: 'leave 4 hr 30 min ahead and book to Terminal 1.' },
+          { condition: 'you start between 08:00 and 10:30', recommendation: 'add 45–60 minutes for the Chennai entry peak.' },
+          { condition: 'you land at MAA and need the onward leg', recommendation: 'share the flight number — waiting is tracked from actual landing at Terminal 2.' },
+        ],
+      },
+      {
+        id: 'tree-port',
+        persona: 'Krishnapatnam Port visitor',
+        branches: [
+          { condition: 'your pickup is inside the port', recommendation: 'name the gate at booking; the port leg adds about an hour over a city pickup.' },
+          { condition: 'you need the trip billed to a shipping line', recommendation: 'request the GST invoice in the company name at booking.' },
+          { condition: 'you need port plus Nellore city in one day', recommendation: 'book a round trip with waiting rather than two one-way drops.' },
+        ],
+      },
+      {
+        id: 'tree-medical',
+        persona: 'Hospital or medical-referral travel',
+        branches: [
+          { condition: 'you have a same-day Chennai consultation', recommendation: 'book a sedan with waiting so the same vehicle returns you to Nellore.' },
+          { condition: 'you travel with a patient and two attendants', recommendation: 'choose the SUV for boarding comfort and luggage space.' },
+          { condition: 'you need an early-morning appointment slot', recommendation: 'depart Nellore before 04:30 to reach central Chennai by 08:00.' },
+        ],
+        fallback: 'For routine city travel with no waiting, the sedan flat fare applies unchanged.',
+      },
+      {
+        id: 'tree-night',
+        persona: 'Night traveller',
+        branches: [
+          { condition: 'your pickup is between 22:00 and 06:00', recommendation: 'budget the flat ₹400 night surcharge; the corridor runs fastest then.' },
+          { condition: 'you are booking at short notice after 22:00', recommendation: 'pre-book 12 hours ahead where possible for guaranteed allocation.' },
+          { condition: 'you are a lone traveller at night', recommendation: 'ask for driver verification details and live trip sharing before departure.' },
+        ],
+      },
+    ],
+    misconceptions: [
+      {
+        misconception: 'The AP-TN border adds a cash charge on the Nellore run.',
+        correction:
+          'Nothing is collected at the Tada checkpost. The e-permit is issued before departure and its cost sits inside the flat fare.',
+        evidenceRef: 'fp-border-clearance',
+      },
+      {
+        misconception: 'Krishnapatnam Port pickups cost the same as a Nellore city pickup.',
+        correction:
+          'The port is about 40 km east of the city and carries its own flat fare — ₹4,500 sedan to Chennai and ₹4,800 to MAA.',
+        evidenceRef: 'krishnapatnam-port',
+      },
+      {
+        misconception: 'The train is always the faster option from Nellore.',
+        correction:
+          'Station-to-station rail is competitive, but a Nellore taxi is door-to-door: no first-mile hop to NLR, no last-mile transfer in Chennai and no luggage limit.',
+        evidenceRef: 'nellore-station',
+      },
+      {
+        misconception: 'Nellore is in Tirupati district.',
+        correction:
+          'Nellore is the headquarters of SPSR Nellore district. Tirupati district begins further south around Naidupeta, Sullurupeta and Tada.',
+        evidenceRef: 'nellore-place',
+      },
+      {
+        misconception: 'Fares rise on the long Nellore corridor during peak hours.',
+        correction:
+          'The corridor fare is flat and quoted at booking. Traffic and hour affect drive time, not the price; only the fixed night surcharge applies after 22:00.',
+        evidenceRef: 'fp-flat-fare',
+      },
+    ],
+    travelTimeline: [
+      { period: '03:00–05:00', scale: 'hour', pattern: 'Empty highway across the full corridor.', advice: 'Fastest window; typical run about 3 hr 15 min.' },
+      { period: '05:00–08:00', scale: 'hour', pattern: 'Steady highway traffic with clear Chennai entry.', advice: 'Best window for morning appointments.' },
+      { period: '08:30–10:30', scale: 'hour', pattern: 'Chennai entry congestion at Madhavaram and Redhills.', advice: 'Add 45–60 minutes to the estimate.' },
+      { period: '11:00–16:00', scale: 'hour', pattern: 'Predictable running with one comfort stop near Sullurupeta.', advice: 'Good window for business and hospital travel.' },
+      { period: '17:30–20:30', scale: 'hour', pattern: 'Chennai evening peak.', advice: 'Avoid for airport departures; leave earlier or after 21:00.' },
+      { period: '22:00–03:00', scale: 'hour', pattern: 'Free-flowing highway; flat ₹400 night surcharge applies.', advice: 'Suited to red-eye international departures.' },
+      { period: 'October–December', scale: 'season', pattern: 'North-east monsoon slows the Nellore–Sullurupeta and Redhills stretches.', advice: 'Add a 30-minute buffer on airport runs.' },
+      { period: 'Sankranti / Pongal week', scale: 'season', pattern: 'Heavy family travel in both directions across the border.', advice: 'Book three to five days ahead.' },
+    ],
+    travelPurposes: [
+      { purpose: 'Airport connections', who: 'Nellore business travellers, port staff and families flying from Chennai', typicalTrip: 'Nellore → MAA Terminal 1 / 4, sedan, 3 hr 30 min – 4 hr' },
+      { purpose: 'Port and logistics travel', who: 'Krishnapatnam shipping-line, agency and survey staff', typicalTrip: 'Port gate → Chennai city or MAA, GST-invoiced' },
+      { purpose: 'Medical travel', who: 'Coastal Andhra families referred to Chennai tertiary hospitals', typicalTrip: 'Sedan or SUV with same-day waiting and return' },
+      { purpose: 'Education travel', who: 'Students and faculty of Nellore medical and university campuses', typicalTrip: 'Campus → Chennai Central or MAA at semester peaks' },
+      { purpose: 'Industrial travel', who: 'Naidupeta and Sri City corridor staff living Nellore-side', typicalTrip: 'Nellore → industrial gate or Chennai city, shift-timed' },
+      { purpose: 'Family and relocation travel', who: 'Households moving between coastal Andhra and Chennai', typicalTrip: 'Tempo Traveller with luggage, single trip' },
+    ],
+    intentMatrix: [
+      { intent: 'Fare', sampleQuery: 'Nellore to Chennai taxi fare', coveredBy: 'Quick facts · Fare inclusions', covered: true },
+      { intent: 'Travel time', sampleQuery: 'How long from Nellore to Chennai by car', coveredBy: 'Transportation timeline · Quick facts', covered: true },
+      { intent: 'Airport', sampleQuery: 'Nellore to Chennai airport taxi', coveredBy: 'Airport transfer section · Terminal guidance', covered: true },
+      { intent: 'Port access', sampleQuery: 'Krishnapatnam port to Chennai cab', coveredBy: 'Port section · Nearby coverage', covered: true },
+      { intent: 'Border rules', sampleQuery: 'AP TN permit Nellore Chennai taxi', coveredBy: 'Misconceptions · Fare inclusions', covered: true },
+      { intent: 'Permit rules', sampleQuery: 'Is inter-state permit extra from Nellore', coveredBy: 'Fare inclusions · Airport FAQ', covered: true },
+      { intent: 'Mode comparison', sampleQuery: 'Nellore to Chennai train or taxi', coveredBy: 'Mode comparison table', covered: true },
+      { intent: 'Medical travel', sampleQuery: 'Nellore to Chennai hospital cab with waiting', coveredBy: 'Medical section · Medical decision tree', covered: true },
+      { intent: 'Alternate airport', sampleQuery: 'Nellore to Tirupati Renigunta airport taxi', coveredBy: 'Airport choice section', covered: true },
+      { intent: 'Night travel', sampleQuery: 'Late night taxi Nellore to Chennai', coveredBy: 'Timeline · Night decision tree', covered: true },
+      { intent: 'Corporate billing', sampleQuery: 'GST invoice taxi Nellore Chennai', coveredBy: 'Trust policies · Port decision tree', covered: true },
+    ],
+    travellerChain: {
+      visitor: 'Krishnapatnam Port staff, Nellore business travellers, medical referrals, students, corridor families',
+      purpose: 'Airport connection, port and logistics travel, medical, education and relocation travel',
+      destination: 'Chennai city, MAA terminals, Central and Egmore stations, OMR IT corridor, Chennai hospitals',
+      vehicle: 'Sedan (4 seats) · SUV (6–7 seats) · Tempo Traveller (12 seats)',
+      travelTime: '3 hr 15 min – 3 hr 45 min for 180 km via NH-16',
+      route: 'Nellore → Naidupeta → Sullurupeta → Tada border → Gummidipoondi → Redhills → Madhavaram → Chennai / ORR → GST Road → MAA',
+      nearbyEntities: ['Krishnapatnam Port', 'Naidupeta', 'Sullurupeta', 'Sri City', 'Tada', 'Pulicat Lake'],
+      relatedPages: [
+        { label: 'Chennai to Nellore taxi', href: '/chennai-to-nellore-taxi' },
+        { label: 'Sullurupeta to Chennai taxi', href: '/sullurupeta-to-chennai-taxi' },
+        { label: 'Sri City to Chennai taxi', href: '/sricity-to-chennai-taxi' },
+        { label: 'Tada to Chennai taxi', href: '/tada-to-chennai-taxi' },
+        { label: 'Chennai airport transfers', href: '/chennai-airport-taxi' },
+      ],
+    },
+    evidenceRefs: [
+      'nellore-place',
+      'nellore-station',
+      'krishnapatnam-port',
+      'naidupeta-place',
+      'nh16-corridor',
+      'ap-tn-border-tada',
+      'chennai-orr',
+      'maa-iata',
+      'maa-terminals',
+      'renigunta-airport',
+      'sullurupeta-place',
+      'sri-city-sez',
+      'pulicat-lake',
+      'apsrtc-services',
+      'fp-flat-fare',
+      'fp-border-clearance',
+      'fp-night-surcharge',
+      'fp-airport-waiting',
+      'fp-predawn-run',
+      'fp-app-cab-gap',
+      'fp-monsoon-buffer',
+      'fp-gst-invoice',
+      'fp-driver-verification',
+    ],
+    knowledgeVersion: {
+      assetVersion: '3.1',
+      knowledgePack: 'KP-2026-08',
+      packs: { airport: 'A5', port: 'PT1', railway: 'R2', corporate: 'C2', industrial: 'I2' },
+    },
+    knowledgeGaps: [
+      { question: 'What is the current visitor access process at Krishnapatnam Port for non-staff?', answered: false, citationReady: false, needsMoreData: true, owner: 'ops — pending port confirmation' },
+      { question: 'What is the weekday train frequency between Nellore (NLR) and Chennai Central?', answered: false, citationReady: false, needsMoreData: true, owner: 'content — verify with timetable' },
+      { question: 'Are highway EV charging points available on the Nellore–Sullurupeta stretch of NH-16?', answered: false, citationReady: false, needsMoreData: true, owner: 'ops — corridor survey' },
+      { question: 'Which Chennai hospitals account for most Nellore medical referrals?', answered: false, citationReady: false, needsMoreData: true, owner: 'ops — dispatch review' },
+    ],
+    advisories: [
+      { kind: 'Border', status: 'Always applicable', note: 'The AP-TN e-permit is arranged before departure; no payment is collected from passengers at the Tada checkpost.' },
+      { kind: 'Seasonal', status: 'Active October–December', note: 'North-east monsoon slows the Nellore–Sullurupeta and Redhills stretches; add a 30-minute buffer on airport runs.' },
+      { kind: 'Fare', status: 'Current', note: 'Corridor fares are flat and reviewed periodically. The figures on this page are the live dispatch rates; no surge is applied at any hour.' },
+    ],
   },
 
 
