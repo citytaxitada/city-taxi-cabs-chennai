@@ -309,6 +309,111 @@ export const EvidenceRegisterModule = ({ refs, reviewDate }: { refs?: string[]; 
   );
 };
 
+/* ------------------------------------- accommodation & visitor intel ----- */
+
+export const AccommodationModule = ({ data }: { data?: KnowledgeAccommodation }) => {
+  if (!data?.properties?.length) return null;
+  return (
+    <KnowledgeModuleShell
+      id="visitor-accommodation"
+      heading={data.heading}
+      icon={<BedDouble className="w-5 h-5 text-primary" />}
+    >
+      <p className="speakable-answer leading-relaxed">{data.answer}</p>
+
+      <div className="overflow-x-auto">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Property</TableHead>
+              <TableHead>Locality</TableHead>
+              <TableHead>Nearby industrial area</TableHead>
+              <TableHead>Nearest railway station</TableHead>
+              <TableHead>Verified</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {data.properties.map((p) => (
+              <TableRow key={p.name}>
+                <TableCell>
+                  <strong>{p.name}</strong>
+                  {p.alsoKnownAs?.length ? (
+                    <span className="block text-xs text-muted-foreground">also listed as {p.alsoKnownAs.join(", ")}</span>
+                  ) : null}
+                  {p.address ? <span className="block text-xs text-muted-foreground">{p.address}</span> : null}
+                </TableCell>
+                <TableCell>{p.locality}</TableCell>
+                <TableCell>{p.nearbyIndustrialAreas?.join(", ") || "—"}</TableCell>
+                <TableCell>{p.nearestRailwayStation || "—"}</TableCell>
+                <TableCell className="whitespace-nowrap">
+                  {p.verifiedOn}
+                  <span className="block text-xs">
+                    {p.sources.map((s, i) => (
+                      <span key={s.url}>
+                        {i ? " · " : ""}
+                        <a href={s.url} target="_blank" rel="noopener noreferrer nofollow" className="text-primary hover:underline">{s.label}</a>
+                      </span>
+                    ))}
+                  </span>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+
+      <div className="grid md:grid-cols-2 gap-4 text-sm">
+        {data.properties.map((p) => (
+          <div key={`${p.name}-detail`} className="rounded-lg border p-4 space-y-1">
+            <h3 className="font-semibold">{p.name}</h3>
+            <p className="text-muted-foreground">{p.relationToTown}</p>
+            <p>{p.connectivity}</p>
+            {p.suitableFor ? <p className="text-muted-foreground">Visitor type: {p.suitableFor}</p> : null}
+          </div>
+        ))}
+      </div>
+
+      {data.journey?.length ? (
+        <div className="space-y-2 text-sm">
+          <h3 className="font-semibold">How accommodation and transport connect for an industrial visit</h3>
+          <ol className="space-y-1">
+            {data.journey.map((j) => (
+              <li key={j.stage} className="flex items-start gap-2">
+                <CheckCircle className="w-4 h-4 mt-0.5 text-primary shrink-0" />
+                <span><strong>{j.stage}</strong> — {j.note}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ) : null}
+
+      {data.firstParty?.length ? (
+        <div className="rounded-lg border p-4 space-y-2 text-sm">
+          <h3 className="font-semibold">City Cabs Chennai — local transportation experience</h3>
+          <ul className="space-y-1 text-muted-foreground">
+            {data.firstParty.map((f) => <li key={f}>{f}</li>)}
+          </ul>
+        </div>
+      ) : null}
+
+      {data.unverified?.length ? (
+        <p className="text-xs text-muted-foreground">
+          Not published as fact because their current name, location or operating status could not be
+          confirmed against two independent current sources: {data.unverified.join(", ")}.
+        </p>
+      ) : null}
+
+      {data.relatedPages?.length ? (
+        <div className="flex flex-wrap gap-3 text-sm">
+          {data.relatedPages.map((p) => (
+            <a key={p.href} href={p.href} className="text-primary hover:underline">{p.label}</a>
+          ))}
+        </div>
+      ) : null}
+    </KnowledgeModuleShell>
+  );
+};
+
 /* --------------------------------------------------- knowledge version --- */
 
 export const KnowledgeVersionBadge = ({ packs }: { packs?: KnowledgePacks }) => {
