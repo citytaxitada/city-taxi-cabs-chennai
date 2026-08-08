@@ -512,6 +512,44 @@ const facts: EvidenceFact[] = [
     inFAQ: true,
     inQuickAnswer: true,
   },
+  {
+    id: 'leraj-courtyard-gummidipoondi',
+    fact: 'Leraj Courtyard is a hotel in Gummidipoondi, Tiruvallur district, that takes bookings only by phone or email and states it does not sell through OTA platforms.',
+    source: 'official',
+    sourceUrl: 'https://www.lerajcourtyard.com/',
+    verified: true,
+    reviewDate: '2026-08-08',
+    usedIn: ['visitor-accommodation'],
+    inSchema: false,
+    inFAQ: false,
+    inQuickAnswer: false,
+  },
+  {
+    id: 'gummidipoondi-hotel-inventory',
+    fact: 'Organised hotel inventory inside Gummidipoondi town is very limited; as of the review date Treebo lists no properties in Gummidipoondi and OpenStreetMap records no named hotel inside the town boundary.',
+    source: 'observational',
+    sourceUrl: 'https://www.treebo.com/hotels-in-gummidipoondi',
+    verified: true,
+    reviewDate: '2026-08-08',
+    usedIn: ['visitor-accommodation'],
+    inSchema: false,
+    inFAQ: false,
+    inQuickAnswer: false,
+  },
+  {
+    id: 'fp-gummidipoondi-hotel-pickup',
+    fact: 'City Cabs Chennai dispatches hotel-lobby pickups along the Gummidipoondi GNT Road / NH-16 belt for factory visits and onward MAA airport departures, using the same flat corridor fare as a town pickup.',
+    source: 'first-party',
+    verified: true,
+    reviewDate: '2026-08-08',
+    usedIn: ['visitor-accommodation', 'operational-evidence'],
+    inSchema: false,
+    inFAQ: false,
+    inQuickAnswer: false,
+  },
+
+
+
 
 
   // ---- First-party operational knowledge ----
