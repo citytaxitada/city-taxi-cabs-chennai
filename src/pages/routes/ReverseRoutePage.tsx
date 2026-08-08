@@ -18,6 +18,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { ArrowLeftRight, Phone, MapPin, Clock, IndianRupee, CheckCircle, Tag, Plane, Factory, Network } from "lucide-react";
 import { reverseRouteMap, type ReverseRouteContent } from "@/data/reverseRouteContent";
 import {
+  AccommodationModule,
   DecisionTreeModule,
   EntityDefinitionsModule,
   EvidenceRegisterModule,
@@ -727,7 +728,9 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
               <TravelPurposeModule items={data.travelPurposes} />
               <TravellerChainModule chain={data.travellerChain} />
               <IntentMatrixModule rows={data.intentMatrix} />
+              <AccommodationModule data={data.accommodation} />
               <EvidenceRegisterModule refs={data.evidenceRefs} reviewDate={dateModified} />
+
 
 
 

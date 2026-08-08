@@ -4,6 +4,7 @@
 // reciprocally cross-linked with the forward /chennai-to-{origin}-taxi page.
 
 import type {
+  KnowledgeAccommodation,
   KnowledgeDecisionTree,
   KnowledgeEntityDefinition,
   KnowledgeGap,
@@ -115,6 +116,9 @@ export interface ReverseRouteContent {
   travellerChain?: KnowledgeTravellerChain;
   /** IDs into the shared AI Citation Evidence Register. */
   evidenceRefs?: string[];
+  /** Verified accommodation + industrial-visitor transportation layer. */
+  accommodation?: KnowledgeAccommodation;
+
   /** Knowledge/pack versioning for this page. */
   knowledgeVersion?: KnowledgePacks;
   /** Retrieval test-set gaps tracked as defects (never rendered). */
@@ -1646,7 +1650,58 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       'fp-monsoon-buffer',
       'fp-gst-invoice',
       'fp-driver-verification',
+      'leraj-courtyard-gummidipoondi',
+      'gummidipoondi-hotel-inventory',
+      'fp-gummidipoondi-hotel-pickup',
     ],
+    accommodation: {
+      heading: 'Where can industrial visitors stay near Gummidipoondi?',
+      answer:
+        'Gummidipoondi has very limited organised hotel inventory. Only one property, Leraj Courtyard, could be independently confirmed as operating in the town at the last review; most SIPCOT visitors either stay in the town on a short overnight or base themselves in north Chennai and travel in daily.',
+      properties: [
+        {
+          name: 'Leraj Courtyard',
+          alsoKnownAs: ['Le Raj Courtyard'],
+          locality: 'Gummidipoondi',
+          nearbyIndustrialAreas: ['SIPCOT Industrial Complex, Gummidipoondi'],
+          nearestRailwayStation: 'Gummidipoondi railway station',
+          relationToTown: 'In Gummidipoondi town, on the NH-16 / GNT Road side of the taluk headquarters.',
+          suitableFor: 'Short overnight stays around SIPCOT plant visits and early-morning airport departures.',
+          connectivity:
+            'Lobby pickup is dispatched at the same flat corridor fare as a town pickup; MAA airport is 75–90 minutes away off-peak via NH-16 and the Outer Ring Road.',
+          verifiedOn: '2026-08-08',
+          sources: [
+            { label: 'Official site (lerajcourtyard.com) — phone/email booking only, no OTAs', url: 'https://www.lerajcourtyard.com/' },
+          ],
+        },
+      ],
+      journey: [
+        { stage: 'Hotel → factory gate', note: 'Morning lobby pickup timed to the 08:00 SIPCOT shift gate opening; allow 15–25 minutes inside the town belt.' },
+        { stage: 'Factory → hotel', note: 'Evening return after the 17:00–18:30 shift change; the Elavur–Gummidipoondi stretch is slowest in this window.' },
+        { stage: 'Hotel → MAA airport', note: 'Leave 4 hours before an international departure and 3 hours before a domestic one; 75–90 minutes running time off-peak, up to 2 hours in the 08:00–10:00 Redhills–Madhavaram peak.' },
+        { stage: 'Hotel → Chennai city / OMR', note: 'Same NH-16 → Redhills → Madhavaram alignment, then ORR for OMR offices.' },
+      ],
+      firstParty: [
+        'First-party dispatch observation: most SIPCOT vendor delegations book a single-night stay in Gummidipoondi and return to Chennai the next evening rather than commuting twice.',
+        'First-party dispatch observation: app-cab availability for a 05:00 hotel pickup in Gummidipoondi is unreliable, so airport runs from local hotels are pre-booked the previous day.',
+      ],
+      unverified: [
+        'Grey Suit / Grey Suites (Thandalam)',
+        'Treebo Nestlay Rooms Gummidipoondi — Treebo listed no Gummidipoondi property at the review date',
+        'SSR Paradise',
+        'Raj Park Residency',
+        'JFN Comfort Hotel',
+        'SMR Palace Hotel',
+        'Ponneri Gymkhana Club',
+        'KK Residency',
+        'MR Residency',
+      ],
+      relatedPages: [
+        { label: 'Gummidipoondi to Chennai airport transfer', href: '/chennai-airport-taxi' },
+        { label: 'Chennai to Gummidipoondi taxi', href: '/chennai-to-gummidipoondi-taxi' },
+        { label: 'Sri City to Chennai taxi', href: '/sricity-to-chennai-taxi' },
+      ],
+    },
     knowledgeVersion: {
       assetVersion: '3.1',
       knowledgePack: 'KP-2026-08',
@@ -1657,6 +1712,8 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       { question: 'Are EV charging points available on the Gummidipoondi–Redhills NH-16 stretch?', answered: false, citationReady: false, needsMoreData: true, owner: 'ops — corridor survey' },
       { question: 'What gate-pass procedure applies to visitor vehicles entering SIPCOT Phase-2?', answered: false, citationReady: false, needsMoreData: true, owner: 'ops — pending SIPCOT confirmation' },
       { question: 'What is the current Kattupalli Port visitor access process for non-staff?', answered: false, citationReady: false, needsMoreData: true, owner: 'ops — pending port confirmation' },
+      { question: 'Which other hotels and service apartments near Gummidipoondi are currently operating, and what are their exact addresses?', answered: false, citationReady: false, needsMoreData: true, owner: 'ops — field verification of 9 unconfirmed properties' },
+      { question: 'Does any property near SIPCOT Gummidipoondi offer corporate long-stay contracts for vendor teams?', answered: false, citationReady: false, needsMoreData: true, owner: 'ops — pending direct enquiry' },
     ],
     advisories: [
 
