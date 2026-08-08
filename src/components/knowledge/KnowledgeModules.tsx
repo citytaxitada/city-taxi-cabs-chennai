@@ -11,8 +11,9 @@ import type { ReactNode } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { CheckCircle, AlertTriangle, BookOpen, GitBranch, CalendarClock, Users, ShieldCheck, Route as RouteIcon } from "lucide-react";
+import { CheckCircle, AlertTriangle, BookOpen, GitBranch, CalendarClock, Users, ShieldCheck, BedDouble, Route as RouteIcon } from "lucide-react";
 import type {
+  KnowledgeAccommodation,
   KnowledgeDecisionTree,
   KnowledgeEntityDefinition,
   KnowledgeIntentRow,
