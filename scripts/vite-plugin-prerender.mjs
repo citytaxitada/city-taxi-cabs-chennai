@@ -452,7 +452,12 @@ function renderHtml(template, url, meta, hubBlock, today) {
       </div>`;
 
   let html = template;
+  // Drop the route-agnostic fallback description from the static template so
+  // the route-specific one injected below is the ONLY meta description in the
+  // emitted page (Bing/Seobility flag "multiple descriptions" otherwise).
+  html = html.replace(/\n?\s*<meta\s+name="description"[^>]*>/i, '');
   html = html.replace(/<title>[^<]*<\/title>/, headInject);
+
   if (html.includes('<!--PRERENDER_START-->')) {
     html = html.replace(/<!--PRERENDER_START-->[\s\S]*?<!--PRERENDER_END-->/, fallback);
   } else {
