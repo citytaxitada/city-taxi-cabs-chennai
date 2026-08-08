@@ -91,16 +91,14 @@ Intents covered on at least one page but not all: Alternate airport, Border rule
 | Repeated sentence | Pages |
 | --- | --- |
 | A flat ₹250 night surcharge applies between 22:00 and 06:00. | gummidipoondi-to-chennai-taxi, sullurupeta-to-chennai-taxi |
-| MAA is the IATA code for Chennai International Airport, operated by the Airports Authority of India, with Terminal 1 for domestic departures, Terminal 2 for arr… | gummidipoondi-to-chennai-taxi, sullurupeta-to-chennai-taxi, sricity-to-chennai-taxi |
+| MAA is the IATA code for Chennai International Airport, operated by the Airports Authority of India, with Terminal 1 for domestic departures, Terminal 2 for arr… | gummidipoondi-to-chennai-taxi, sullurupeta-to-chennai-taxi |
 | share the flight number — 60 minutes of free waiting is tracked from actual landing at Terminal 2. | gummidipoondi-to-chennai-taxi, sullurupeta-to-chennai-taxi, sricity-to-chennai-taxi |
 | A flat ₹250 night surcharge applies to pickups between 22:00 and 06:00. | gummidipoondi-to-chennai-taxi, tada-to-chennai-taxi |
 | International departures (Emirates, Singapore, Etihad, Air India, Malaysia Airlines) | sullurupeta-to-chennai-taxi, sricity-to-chennai-taxi, tada-to-chennai-taxi, nellore-to-chennai-taxi |
-| An inter-state permit is the statutory authorisation a commercial taxi needs to cross between Andhra Pradesh and Tamil Nadu. | sullurupeta-to-chennai-taxi, sricity-to-chennai-taxi |
-| City Cabs Chennai includes it in the flat fare and carries it as an e-permit, so the Tada border check clears in under five minutes. | sullurupeta-to-chennai-taxi, sricity-to-chennai-taxi |
 | Cash, UPI (PhonePe, Google Pay, Paytm), Visa/Mastercard and corporate invoicing are all accepted. | sricity-to-chennai-taxi, nellore-to-chennai-taxi |
 | The figures on this page are the live dispatch rates; no surge is applied at any hour. | sricity-to-chennai-taxi, tada-to-chennai-taxi, nellore-to-chennai-taxi |
 
-9 sentence(s) appear verbatim on more than one page. Policy-level statements (fare inclusions, night surcharge, driver verification) are intentionally identical and must stay so; descriptive prose repeated across destinations is a uniqueness defect and should be rewritten per corridor.
+7 sentence(s) appear verbatim on more than one page. Policy-level statements (fare inclusions, night surcharge, driver verification) are intentionally identical and must stay so; descriptive prose repeated across destinations is a uniqueness defect and should be rewritten per corridor.
 
 ## 6. Framework actions
 

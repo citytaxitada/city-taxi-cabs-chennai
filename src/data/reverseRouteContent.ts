@@ -722,7 +722,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         term: 'MAA',
         alsoKnownAs: ['Chennai International Airport', 'Meenambakkam airport'],
         definition:
-          'MAA is the IATA code for Chennai International Airport, operated by the Airports Authority of India, with Terminal 1 for domestic departures, Terminal 2 for arrivals and Terminal 4 for international departures.',
+          'MAA is the IATA code for Chennai International Airport, run by the Airports Authority of India and the primary long-haul gateway for the Sri City cluster: Terminal 1 for domestic departures, Terminal 2 for arrivals, Terminal 4 for international departures.',
         sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport',
       },
       {
@@ -735,7 +735,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       {
         term: 'AP-TN inter-state permit',
         definition:
-          'An inter-state permit is the statutory authorisation a commercial taxi needs to cross between Andhra Pradesh and Tamil Nadu. City Cabs Chennai includes it in the flat fare and carries it as an e-permit, so the Tada border check clears in under five minutes.',
+          'An inter-state permit is the statutory road authorisation required before a commercial taxi may carry passengers from Andhra Pradesh into Tamil Nadu. It is carried electronically and its cost sits inside the Sri City flat fare, so the Tada check is a scan of a few minutes.',
       },
       {
         term: 'Krishnapatnam Port',
