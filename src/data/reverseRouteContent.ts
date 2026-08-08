@@ -2438,7 +2438,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       sedanFare: '4,300',
       suvFare: '7,000',
       passage:
-        'Nellore to Chennai International Airport (MAA) is 190 km via NH-16 south — crossing the AP-TN border at Tada, joining the Outer Ring Road (ORR) at Madhavaram and exiting on GST Road to the airport. Door-to-door drive time is 3 hr 30 min – 4 hr outside peak. City Cabs Chennai charges a flat ₹4,300 sedan and ₹7,000 SUV, inclusive of AP-TN inter-state permit, toll, GST and driver bata. Drivers hold live flight tracking for Terminal 1 (Domestic) and Terminal 4 (International Departures).',
+        'Nellore to Chennai International Airport (MAA) is 190 km via NH-16 south — crossing the AP-TN border at Tada, joining the Outer Ring Road (ORR) at Madhavaram and exiting on GST Road to the airport. Door-to-door drive time is 3 hr 30 min – 4 hr outside peak. City Cabs Chennai charges a flat ₹4,300 sedan and ₹7,000 SUV, inclusive of AP-TN inter-state permit, toll, GST and driver bata. Because the Nellore leg is long, drivers track the flight throughout the drive and adjust the terminal approach en route.',
       terminals: [
         { terminal: 'Terminal 1 (T1)', use: 'Domestic departures (IndiGo, Air India Express, Akasa, SpiceJet)' },
         { terminal: 'Terminal 2 (T2)', use: 'International + domestic arrivals — shared kerbside pickup' },
@@ -2469,7 +2469,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         {
           question: 'Is the AP-TN inter-state permit already included?',
           answer:
-            'Yes. The e-permit for crossing from Andhra Pradesh (SPSR Nellore district) into Tamil Nadu at Tada border is pre-arranged and included in the quoted fare. Border clearance takes under 5 minutes with no additional charge to you.',
+            'Yes. The e-permit for crossing from Andhra Pradesh (SPSR Nellore district) into Tamil Nadu at Tada border is pre-arranged and included in the quoted fare. The Tada crossing is a document scan of a few minutes and carries no additional charge on your invoice.',
         },
         {
           question: 'Can I book Krishnapatnam Port to MAA airport?',
@@ -2720,13 +2720,13 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         term: 'AP-TN inter-state permit',
         alsoKnownAs: ['border e-permit'],
         definition:
-          'The inter-state permit authorises a commercial vehicle to cross between Andhra Pradesh and Tamil Nadu. City Cabs Chennai issues it electronically before departure and includes its cost inside the flat fare.',
+          'The inter-state permit authorises a commercial vehicle to cross between Andhra Pradesh and Tamil Nadu. On the Nellore corridor the permit is issued electronically ahead of pickup and its cost is built into the flat fare quoted at booking.',
       },
       {
         term: 'MAA',
         alsoKnownAs: ['Chennai International Airport', 'Meenambakkam airport'],
         definition:
-          'MAA is the IATA code for Chennai International Airport, with Terminal 1 for domestic departures, Terminal 2 for arrivals and Terminal 4 for international departures.',
+          'MAA is the IATA code for Chennai International Airport, the nearest full-service international gateway to Nellore, with domestic departures at Terminal 1, arrivals at Terminal 2 and international departures at Terminal 4.',
         sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport',
       },
     ],
@@ -2886,7 +2886,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       { question: 'Which Chennai hospitals account for most Nellore medical referrals?', answered: false, citationReady: false, needsMoreData: true, owner: 'ops — dispatch review' },
     ],
     advisories: [
-      { kind: 'Border', status: 'Always applicable', note: 'The AP-TN e-permit is arranged before departure; no payment is collected from passengers at the Tada checkpost.' },
+      { kind: 'Border', status: 'Always applicable', note: 'The Nellore run crosses the state line at Tada roughly two hours in; the e-permit is already on file and no passenger payment is made at the checkpost.' },
       { kind: 'Seasonal', status: 'Active October–December', note: 'North-east monsoon slows the Nellore–Sullurupeta and Redhills stretches; add a 30-minute buffer on airport runs.' },
       { kind: 'Fare', status: 'Current', note: 'Corridor fares are flat and reviewed periodically. The figures on this page are the live dispatch rates; no surge is applied at any hour.' },
     ],
@@ -3002,7 +3002,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       sedanFare: '3,200',
       suvFare: '5,400',
       passage:
-        'Tada to Chennai International Airport (MAA) is 95 km via NH-16 south to Madhavaram, the Chennai Outer Ring Road (ORR) west to Nemilichery, and the GST Road exit into the airport. Door-to-door drive time is 1 hr 55 min – 2 hr 10 min outside peak. City Cabs Chennai charges a flat ₹3,200 sedan and ₹5,400 SUV, inclusive of NH-16 toll, AP-TN inter-state permit, GST and driver bata. Drivers hold live flight tracking for Terminal 1 (Domestic) and Terminal 4 (International Departures).',
+        'Tada to Chennai International Airport (MAA) is 95 km via NH-16 south to Madhavaram, the Chennai Outer Ring Road (ORR) west to Nemilichery, and the GST Road exit into the airport. Door-to-door drive time is 1 hr 55 min – 2 hr 10 min outside peak. City Cabs Chennai charges a flat ₹3,200 sedan and ₹5,400 SUV, inclusive of NH-16 toll, AP-TN inter-state permit, GST and driver bata. Tada drivers run live flight tracking so the drop lane is chosen before the vehicle reaches the airport approach road.',
       terminals: [
         { terminal: 'Terminal 1 (T1)', use: 'Domestic departures (IndiGo, Air India Express, Akasa)' },
         { terminal: 'Terminal 2 (T2)', use: 'International + domestic arrivals — shared kerbside' },
@@ -3028,7 +3028,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         {
           question: 'Which MAA terminal does the driver drop at for international flights from Tada?',
           answer:
-            'Terminal 4 (T4) is the international departures terminal for Emirates, Singapore Airlines, Etihad, Air India and Malaysia Airlines. Share your PNR at booking and the driver drops directly at the T4 kerbside — no terminal-swap detour.',
+            'Terminal 4 (T4) is the international departures terminal for Emirates, Singapore Airlines, Etihad, Air India and Malaysia Airlines. Give the PNR when booking from Tada and the vehicle enters the T4 kerbside lane directly, avoiding a terminal-swap loop.',
         },
         {
           question: 'Is the AP-TN border permit included in the Tada airport fare?',
@@ -3289,7 +3289,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         term: 'AP-TN inter-state permit',
         alsoKnownAs: ['border e-permit', 'state permit'],
         definition:
-          'The inter-state permit is the road-tax authorisation a commercial vehicle needs to cross between Andhra Pradesh and Tamil Nadu. City Cabs Chennai issues it electronically before departure and includes its cost inside the flat fare.',
+          'The inter-state permit is the road-tax authorisation a commercial vehicle needs to cross between Andhra Pradesh and Tamil Nadu. For Tada trips the permit is raised electronically the moment the booking is confirmed, and its cost is already inside the quoted flat fare.',
       },
       {
         term: 'NH-16',
@@ -3302,7 +3302,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         term: 'MAA',
         alsoKnownAs: ['Chennai International Airport', 'Meenambakkam airport'],
         definition:
-          'MAA is the IATA code for Chennai International Airport, with Terminal 1 for domestic departures, Terminal 2 for arrivals and Terminal 4 for international departures.',
+          'MAA is the IATA code for Chennai International Airport, the arrival and departure point for this corridor, where Terminal 1 handles domestic departures, Terminal 2 all arrivals and Terminal 4 international departures.',
         sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport',
       },
       {
@@ -3467,7 +3467,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       { question: 'What is the current APSRTC bus frequency between Tada and Chennai?', answered: false, citationReady: false, needsMoreData: true, owner: 'content — verify with operator timetable' },
     ],
     advisories: [
-      { kind: 'Border', status: 'Always applicable', note: 'The AP-TN e-permit is arranged before departure; no payment is collected from passengers at the Tada checkpost.' },
+      { kind: 'Border', status: 'Always applicable', note: 'Tada sits on the state line itself, so every trip crosses the checkpost — the e-permit is raised at booking and passengers pay nothing on the road.' },
       { kind: 'Seasonal', status: 'Active November–February', note: 'Tada Falls trekking weekends increase demand; book vehicles two days ahead for Saturday and Sunday pickups.' },
       { kind: 'Fare', status: 'Current', note: 'Corridor fares are flat and reviewed periodically. The figures on this page are the live dispatch rates; no surge is applied at any hour.' },
     ],
