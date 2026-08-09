@@ -267,8 +267,36 @@ export const BookingForm = ({
       // broken. The ConfirmationModal already shows a prominent WhatsApp
       // CTA button the customer can tap themselves.
 
-      onSubmitSuccess(booking.booking_reference, tripDetails.pickupDate, tripDetails.pickupTime);
+      const finishBooking = () =>
+        onSubmitSuccess(booking.booking_reference, tripDetails.pickupDate, tripDetails.pickupTime);
+
+      if (paymentChoice !== "cash") {
+        try {
+          await startRazorpayPayment({
+            bookingId: booking.id,
+            customerPhone: phone.trim(),
+            mode: paymentChoice as PaymentMode,
+            onSuccess: () => {
+              toast.success("Payment received. Your ride is confirmed!");
+              finishBooking();
+            },
+            onDismiss: () => {
+              toast.info("Payment cancelled — your booking is saved. You can pay the driver.");
+              finishBooking();
+            },
+          });
+          return;
+        } catch (paymentError: any) {
+          console.error("❌ [PAYMENT]", paymentError);
+          toast.warning(
+            `Booking saved (${booking.booking_reference}), but payment could not start. You can pay the driver.`,
+          );
+        }
+      }
+
+      finishBooking();
     } catch (error: any) {
+
       trackFunnel("booking_failed", { reason: error?.code || "unknown" });
       console.error('❌ [BOOKING] Error:', error.message || 'Unknown error');
       
