@@ -211,8 +211,10 @@ export const BookingForm = ({
         extra_baggage_charge: priceBreakdown.extraBaggage,
         child_seat_charge: priceBreakdown.childSeat,
         total_fare: finalPrice,
+        payment_method: paymentChoice === "cash" ? "cash" : "online",
         special_notes: notes.trim() || undefined
       };
+
 
       console.log('📝 [BOOKING] Creating booking for service type:', serviceTypeMap[tripDetails.serviceType] || tripDetails.serviceType);
 
