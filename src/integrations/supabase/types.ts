@@ -433,6 +433,59 @@ export type Database = {
         }
         Relationships: []
       }
+      payment_orders: {
+        Row: {
+          amount: number
+          booking_id: string
+          created_at: string
+          currency: string
+          failure_reason: string | null
+          id: string
+          provider: string
+          provider_order_id: string
+          provider_payment_id: string | null
+          raw_event: Json | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          amount: number
+          booking_id: string
+          created_at?: string
+          currency?: string
+          failure_reason?: string | null
+          id?: string
+          provider?: string
+          provider_order_id: string
+          provider_payment_id?: string | null
+          raw_event?: Json | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          booking_id?: string
+          created_at?: string
+          currency?: string
+          failure_reason?: string | null
+          id?: string
+          provider?: string
+          provider_order_id?: string
+          provider_payment_id?: string | null
+          raw_event?: Json | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payment_orders_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: false
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       pending_alert_log: {
         Row: {
           booking_id: string

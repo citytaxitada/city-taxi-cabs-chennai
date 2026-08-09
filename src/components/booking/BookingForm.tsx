@@ -11,6 +11,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { ReCaptcha, ReCaptchaHandle } from "@/components/ReCaptcha";
 import { trackFunnel } from "@/lib/funnelTelemetry";
+import { startRazorpayPayment, advanceAmount, type PaymentMode } from "@/lib/razorpay";
+
 
 interface BookingFormProps {
   open: boolean;
@@ -45,6 +47,10 @@ export const BookingForm = ({
   const recaptchaRef = useRef<ReCaptchaHandle>(null);
   const [verifyingCaptcha, setVerifyingCaptcha] = useState(false);
   const [recaptchaReady, setRecaptchaReady] = useState(false);
+
+  // How the customer wants to pay
+  const [paymentChoice, setPaymentChoice] = useState<"cash" | "advance" | "full">("cash");
+
   
   // Price adjustments
   const [finalPrice, setFinalPrice] = useState(quotedPrice);
@@ -205,8 +211,10 @@ export const BookingForm = ({
         extra_baggage_charge: priceBreakdown.extraBaggage,
         child_seat_charge: priceBreakdown.childSeat,
         total_fare: finalPrice,
+        payment_method: paymentChoice === "cash" ? "cash" : "online",
         special_notes: notes.trim() || undefined
       };
+
 
       console.log('📝 [BOOKING] Creating booking for service type:', serviceTypeMap[tripDetails.serviceType] || tripDetails.serviceType);
 
@@ -259,8 +267,36 @@ export const BookingForm = ({
       // broken. The ConfirmationModal already shows a prominent WhatsApp
       // CTA button the customer can tap themselves.
 
-      onSubmitSuccess(booking.booking_reference, tripDetails.pickupDate, tripDetails.pickupTime);
+      const finishBooking = () =>
+        onSubmitSuccess(booking.booking_reference, tripDetails.pickupDate, tripDetails.pickupTime);
+
+      if (paymentChoice !== "cash") {
+        try {
+          await startRazorpayPayment({
+            bookingId: booking.id,
+            customerPhone: phone.trim(),
+            mode: paymentChoice as PaymentMode,
+            onSuccess: () => {
+              toast.success("Payment received. Your ride is confirmed!");
+              finishBooking();
+            },
+            onDismiss: () => {
+              toast.info("Payment cancelled — your booking is saved. You can pay the driver.");
+              finishBooking();
+            },
+          });
+          return;
+        } catch (paymentError: any) {
+          console.error("❌ [PAYMENT]", paymentError);
+          toast.warning(
+            `Booking saved (${booking.booking_reference}), but payment could not start. You can pay the driver.`,
+          );
+        }
+      }
+
+      finishBooking();
     } catch (error: any) {
+
       trackFunnel("booking_failed", { reason: error?.code || "unknown" });
       console.error('❌ [BOOKING] Error:', error.message || 'Unknown error');
       
@@ -420,7 +456,49 @@ export const BookingForm = ({
                 />
               </div>
 
+              <div className="space-y-2 pt-2">
+                <Label>Payment</Label>
+                <div className="grid grid-cols-1 gap-2">
+                  {([
+                    {
+                      key: "cash" as const,
+                      title: "Pay the driver",
+                      sub: "Cash or UPI at the end of your trip",
+                    },
+                    {
+                      key: "advance" as const,
+                      title: `Pay ₹${advanceAmount(finalPrice)} advance now`,
+                      sub: `Balance ₹${Math.max(0, finalPrice - advanceAmount(finalPrice))} to the driver`,
+                    },
+                    {
+                      key: "full" as const,
+                      title: `Pay ₹${finalPrice} now`,
+                      sub: "UPI, cards, netbanking & wallets",
+                    },
+                  ]).map((option) => (
+                    <button
+                      key={option.key}
+                      type="button"
+                      onClick={() => setPaymentChoice(option.key)}
+                      aria-pressed={paymentChoice === option.key}
+                      className={`min-h-12 text-left rounded-lg border px-4 py-3 transition-colors ${
+                        paymentChoice === option.key
+                          ? "border-primary bg-primary/5"
+                          : "border-border hover:bg-muted/50"
+                      }`}
+                    >
+                      <span className="block font-medium text-sm">{option.title}</span>
+                      <span className="block text-xs text-muted-foreground">{option.sub}</span>
+                    </button>
+                  ))}
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  Online payments are processed securely by Razorpay.
+                </p>
+              </div>
+
               <div className="pt-4">
+
                 <ReCaptcha 
                   ref={recaptchaRef} 
                   action="booking_submit" 
@@ -443,8 +521,9 @@ export const BookingForm = ({
                 {verifyingCaptcha ? 'Verifying...' : 'Booking...'}
               </>
             ) : (
-              'Confirm Booking'
+              paymentChoice === "cash" ? 'Confirm Booking' : 'Confirm & Pay'
             )}
+
           </Button>
         </div>
       </DialogContent>

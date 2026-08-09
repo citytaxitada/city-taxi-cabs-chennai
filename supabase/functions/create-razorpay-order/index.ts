@@ -1,0 +1,131 @@
+import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
+import { createClient } from 'npm:@supabase/supabase-js@2';
+import { z } from 'npm:zod@3';
+
+const BodySchema = z.object({
+  bookingId: z.string().uuid(),
+  customerPhone: z.string().min(6).max(32),
+  mode: z.enum(['full', 'advance']).default('full'),
+});
+
+const digits = (s: string) => s.replace(/\D/g, '');
+
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
+
+  try {
+    const keyId = Deno.env.get('RAZORPAY_KEY_ID');
+    const keySecret = Deno.env.get('RAZORPAY_KEY_SECRET');
+    if (!keyId || !keySecret) {
+      return new Response(JSON.stringify({ error: 'Payment gateway not configured' }), {
+        status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    const parsed = BodySchema.safeParse(await req.json());
+    if (!parsed.success) {
+      return new Response(JSON.stringify({ error: parsed.error.flatten().fieldErrors }), {
+        status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+    const { bookingId, customerPhone, mode } = parsed.data;
+
+    const supabase = createClient(
+      Deno.env.get('SUPABASE_URL')!,
+      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+    );
+
+    const { data: booking, error } = await supabase
+      .from('bookings')
+      .select('id, booking_reference, customer_phone, customer_name, customer_email, total_fare, payment_status')
+      .eq('id', bookingId)
+      .maybeSingle();
+
+    if (error || !booking) {
+      return new Response(JSON.stringify({ error: 'Booking not found' }), {
+        status: 404, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    // Ownership check: the caller must know the phone number on the booking.
+    if (digits(booking.customer_phone).slice(-10) !== digits(customerPhone).slice(-10)) {
+      return new Response(JSON.stringify({ error: 'Not authorised for this booking' }), {
+        status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    if (booking.payment_status === 'paid') {
+      return new Response(JSON.stringify({ error: 'Booking is already paid' }), {
+        status: 409, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    const total = Number(booking.total_fare) || 0;
+    if (total <= 0) {
+      return new Response(JSON.stringify({ error: 'Booking has no payable amount' }), {
+        status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    // Amount is derived server-side — never trusted from the client.
+    const advance = Math.min(total, Math.max(500, Math.round((total * 0.2) / 10) * 10));
+    const amount = mode === 'advance' ? advance : total;
+    const amountPaise = Math.round(amount * 100);
+
+    const auth = btoa(`${keyId}:${keySecret}`);
+    const rzpRes = await fetch('https://api.razorpay.com/v1/orders', {
+      method: 'POST',
+      headers: { Authorization: `Basic ${auth}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        amount: amountPaise,
+        currency: 'INR',
+        receipt: booking.booking_reference,
+        notes: { booking_id: booking.id, booking_reference: booking.booking_reference, mode },
+      }),
+    });
+
+    if (!rzpRes.ok) {
+      const details = await rzpRes.text();
+      console.error(`Razorpay order failed [${rzpRes.status}]: ${details}`);
+      return new Response(JSON.stringify({ error: 'Could not start payment', details }), {
+        status: rzpRes.status, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    const order = await rzpRes.json();
+
+    await supabase.from('payment_orders').insert({
+      booking_id: booking.id,
+      provider: 'razorpay',
+      provider_order_id: order.id,
+      amount,
+      currency: 'INR',
+      status: 'created',
+    });
+
+    await supabase
+      .from('bookings')
+      .update({ payment_method: 'online', payment_status: 'pending' })
+      .eq('id', booking.id);
+
+    return new Response(
+      JSON.stringify({
+        orderId: order.id,
+        amount: amountPaise,
+        currency: 'INR',
+        keyId,
+        mode,
+        bookingReference: booking.booking_reference,
+        customerName: booking.customer_name,
+        customerEmail: booking.customer_email,
+        customerPhone: booking.customer_phone,
+      }),
+      { headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
+    );
+  } catch (e) {
+    console.error('create-razorpay-order error:', e);
+    return new Response(JSON.stringify({ error: (e as Error).message }), {
+      status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    });
+  }
+});
