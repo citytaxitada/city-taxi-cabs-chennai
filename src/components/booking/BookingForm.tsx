@@ -47,6 +47,10 @@ export const BookingForm = ({
   const recaptchaRef = useRef<ReCaptchaHandle>(null);
   const [verifyingCaptcha, setVerifyingCaptcha] = useState(false);
   const [recaptchaReady, setRecaptchaReady] = useState(false);
+
+  // How the customer wants to pay
+  const [paymentChoice, setPaymentChoice] = useState<"cash" | "advance" | "full">("cash");
+
   
   // Price adjustments
   const [finalPrice, setFinalPrice] = useState(quotedPrice);
