@@ -11,6 +11,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { ReCaptcha, ReCaptchaHandle } from "@/components/ReCaptcha";
 import { trackFunnel } from "@/lib/funnelTelemetry";
+import { startRazorpayPayment, advanceAmount, type PaymentMode } from "@/lib/razorpay";
+
 
 interface BookingFormProps {
   open: boolean;
