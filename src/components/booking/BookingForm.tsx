@@ -456,7 +456,49 @@ export const BookingForm = ({
                 />
               </div>
 
+              <div className="space-y-2 pt-2">
+                <Label>Payment</Label>
+                <div className="grid grid-cols-1 gap-2">
+                  {([
+                    {
+                      key: "cash" as const,
+                      title: "Pay the driver",
+                      sub: "Cash or UPI at the end of your trip",
+                    },
+                    {
+                      key: "advance" as const,
+                      title: `Pay ₹${advanceAmount(finalPrice)} advance now`,
+                      sub: `Balance ₹${Math.max(0, finalPrice - advanceAmount(finalPrice))} to the driver`,
+                    },
+                    {
+                      key: "full" as const,
+                      title: `Pay ₹${finalPrice} now`,
+                      sub: "UPI, cards, netbanking & wallets",
+                    },
+                  ]).map((option) => (
+                    <button
+                      key={option.key}
+                      type="button"
+                      onClick={() => setPaymentChoice(option.key)}
+                      aria-pressed={paymentChoice === option.key}
+                      className={`min-h-12 text-left rounded-lg border px-4 py-3 transition-colors ${
+                        paymentChoice === option.key
+                          ? "border-primary bg-primary/5"
+                          : "border-border hover:bg-muted/50"
+                      }`}
+                    >
+                      <span className="block font-medium text-sm">{option.title}</span>
+                      <span className="block text-xs text-muted-foreground">{option.sub}</span>
+                    </button>
+                  ))}
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  Online payments are processed securely by Razorpay.
+                </p>
+              </div>
+
               <div className="pt-4">
+
                 <ReCaptcha 
                   ref={recaptchaRef} 
                   action="booking_submit" 
