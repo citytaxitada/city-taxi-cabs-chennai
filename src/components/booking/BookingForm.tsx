@@ -521,8 +521,9 @@ export const BookingForm = ({
                 {verifyingCaptcha ? 'Verifying...' : 'Booking...'}
               </>
             ) : (
-              'Confirm Booking'
+              paymentChoice === "cash" ? 'Confirm Booking' : 'Confirm & Pay'
             )}
+
           </Button>
         </div>
       </DialogContent>
