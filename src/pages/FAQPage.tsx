@@ -210,10 +210,10 @@ const FAQPage = () => {
         }))
       },
       {
-        // Reference the canonical LocalBusiness from index.html to avoid
-        // duplicate AggregateRating entities, which the Rich Results
-        // validator flags as ambiguous parent / missing fields.
-        "@type": "LocalBusiness",
+        // Pure @id reference to the canonical LocalBusiness declared in
+        // index.html. Emitting "@type" here would re-declare a typed node
+        // without the required name/address/image fields, which validators
+        // flag as an invalid LocalBusiness item.
         "@id": "https://cabschennai.in/#localbusiness"
       }
     ]
