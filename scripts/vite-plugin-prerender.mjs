@@ -496,7 +496,7 @@ export function prerenderPlugin() {
 
 
       // Use Vite's own ssr loader to import .ts data sources without a separate bundler
-      let routes = [], localities = [], routeContent = {};
+      let routes = [], localities = [], routeContent = {}, reverseRoutes = {};
       try {
         const ssrServer = await createServer({
           server: { middlewareMode: true },
@@ -512,12 +512,15 @@ export function prerenderPlugin() {
           localities = l.chennaiLocalities ?? [];
           const rc = await ssrServer.ssrLoadModule('/src/data/routeContent.ts');
           routeContent = rc.routeContentMap ?? {};
+          const rr = await ssrServer.ssrLoadModule('/src/data/reverseRouteContent.ts');
+          reverseRoutes = rr.reverseRouteContent ?? rr.default ?? {};
         } finally {
           await ssrServer.close();
         }
       } catch (e) {
         console.warn('[prerender] data load failed, route/locality pages will use fallback:', e?.message);
       }
+
 
       // Build the comprehensive crawl-graph block ONCE from the loaded data.
       // Every prerendered page embeds it, so each of the 100+ URLs links to
