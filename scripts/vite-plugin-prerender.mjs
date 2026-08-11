@@ -535,11 +535,33 @@ export function prerenderPlugin() {
       const seenDescs = new Map();
       for (const url of urls) {
         const pathname = url.replace(SITE, '') || '/';
+        // Sitemap files list themselves in the index — never prerender those.
+        if (/\.xml$/i.test(pathname)) { skipped++; continue; }
         let meta = null;
         if (STATIC_PAGE_META[pathname]) {
           const m = STATIC_PAGE_META[pathname];
           meta = { ...m, intro: m.intro || m.description, highlights: m.highlights || [], faqs: m.faqs || [] };
+        } else if (pathname.endsWith('-to-chennai-taxi') && reverseRoutes[pathname.slice(1)]) {
+          // Reverse-route pages (<origin>-to-chennai-taxi). Title/description
+          // reproduce ReverseRoutePage.tsx verbatim so the raw HTML crawlers
+          // read matches what the React page renders.
+          const d = reverseRoutes[pathname.slice(1)];
+          meta = {
+            title: `${d.from} to Chennai Taxi ₹${d.sedanFare} | One Way Drop`.slice(0, 60),
+            description: `Book ${d.from} to Chennai cab from ₹${d.sedanFare}. ${d.distance}, ${d.duration}. 24/7 drop taxi, MAA airport drop, transparent fare, GST invoice.`.slice(0, 160),
+            h1: `${d.from} to Chennai Taxi — One Way Drop`,
+            intro: d.intro || d.summary || d.tldr || `${d.from} to Chennai is ${d.distance} and takes about ${d.duration}. Sedan from ₹${d.sedanFare}, SUV from ₹${d.suvFare}, including toll and driver bata, with 24/7 doorstep pickup and MAA airport drops.`,
+            highlights: [
+              `${d.from} → Chennai: ${d.distance} · ${d.duration}`,
+              `Sedan from ₹${d.sedanFare} · SUV from ₹${d.suvFare}`,
+              'One-way drop — no return fare',
+              'MAA airport drop with flight tracking',
+              'GST invoice · GPS tracked · verified drivers',
+            ],
+            faqs: (d.faqs || []).slice(0, 6),
+          };
         } else if (pathname.startsWith('/chennai-to-') && pathname.endsWith('-taxi')) {
+
           const slug = pathname.replace('/chennai-to-', '').replace('-taxi', '');
           const route = routes.find(r => r.id === `chennai-${slug}`);
           if (route) {
