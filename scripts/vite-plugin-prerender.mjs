@@ -756,17 +756,19 @@ export function prerenderPlugin() {
       console.log(`[prerender] externalised route manifest to /prerender-manifest.js (${Object.keys(META_MANIFEST).length} entries, ${extKb} KB, deferred)`);
 
 
-      // Uniqueness audit — fail loudly if any title/description repeats on >2 URLs.
-      const dupTitles = [...seenTitles.entries()].filter(([, v]) => v.length > 2);
-      const dupDescs = [...seenDescs.entries()].filter(([, v]) => v.length > 2);
+      // Uniqueness audit — ANY repeated title/description across prerendered
+      // pages is a build failure (Semrush/Bing flag them as duplicates).
+      const dupTitles = [...seenTitles.entries()].filter(([, v]) => v.length > 1);
+      const dupDescs = [...seenDescs.entries()].filter(([, v]) => v.length > 1);
       if (dupTitles.length || dupDescs.length) {
-        console.warn(`[prerender] ⚠ ${dupTitles.length} duplicate titles, ${dupDescs.length} duplicate descriptions detected`);
-        for (const [t, paths] of dupTitles.slice(0, 5)) console.warn(`  title repeats on ${paths.length}: "${t}"`);
-        for (const [d, paths] of dupDescs.slice(0, 5)) console.warn(`  desc repeats on ${paths.length}: "${d.slice(0, 60)}…"`);
-      } else {
-        console.log('[prerender] ✓ no duplicate titles/descriptions across prerendered pages');
+        console.error(`[prerender] ✗ ${dupTitles.length} duplicate titles, ${dupDescs.length} duplicate descriptions detected`);
+        for (const [t, paths] of dupTitles) console.error(`  title x${paths.length} "${t}" → ${paths.join(', ')}`);
+        for (const [d, paths] of dupDescs) console.error(`  desc  x${paths.length} "${d.slice(0, 70)}…" → ${paths.join(', ')}`);
+        throw new Error('[prerender] duplicate title/description detected — fix the route metadata source');
       }
+      console.log('[prerender] ✓ no duplicate titles/descriptions across prerendered pages');
       console.log(`[prerender] wrote ${written} static HTML files (skipped ${skipped} of ${urls.length}). Root dist/index.html left neutral for SPA fallback.`);
+
     },
   };
 }
