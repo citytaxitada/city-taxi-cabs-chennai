@@ -513,7 +513,7 @@ export function prerenderPlugin() {
           const rc = await ssrServer.ssrLoadModule('/src/data/routeContent.ts');
           routeContent = rc.routeContentMap ?? {};
           const rr = await ssrServer.ssrLoadModule('/src/data/reverseRouteContent.ts');
-          reverseRoutes = rr.reverseRouteContent ?? rr.default ?? {};
+          reverseRoutes = rr.reverseRouteMap ?? {};
         } finally {
           await ssrServer.close();
         }
