@@ -39,6 +39,25 @@ function escHtml(s) {
 }
 
 const STATIC_PAGE_META = {
+  // --- Pages previously uncovered by the prerenderer. Without an entry here
+  // they fell through to `if (!meta) skip`, so the SPA-fallback shell served
+  // the homepage description on every one of them (Semrush "duplicate meta
+  // description"). Descriptions below are copied verbatim from each page
+  // component's existing <meta name="description">.
+  '/drop-taxi-chennai': { title: 'Drop Taxi Chennai ₹15/km | One Way Cab · No Return Fare', description: 'Chennai drop taxi ₹15/km sedan, ₹22/km SUV — one-way to Bangalore ₹4,900, Pondicherry ₹3,000, Tirupati ₹3,500, Vellore ₹2,600. No return charge. WhatsApp 24/7.', h1: 'Drop Taxi Chennai — One Way Cab' },
+  '/chennai-airport-drop-taxi': { title: 'Chennai Airport Drop Taxi ₹800 | MAA Terminal 1/2/4 · 24/7', description: 'Chennai Airport drop cab ₹800 from Anna Nagar/T.Nagar, ₹699 from Adyar/Velachery. MAA Terminal 1/2/4. Flight-time alerts, fixed fare. WhatsApp 24/7.', h1: 'Chennai Airport Drop Taxi (MAA)' },
+  '/sri-city-corporate-cab': { title: 'Sri City Corporate Cab | SEZ Employee Transport · GST', description: 'Corporate cab service for Sri City SEZ — Kimberly-Clark, Daikin, LG, Isuzu, KREA. Monthly contracts, GST invoicing, employee shift transport & airport transfers.', h1: 'Sri City Corporate Cab Service' },
+  '/chennai-to-pondicherry-tour-package': { title: 'Chennai to Pondicherry Tour Package ₹5,680 | 1–3 Day Cab', description: 'Pondicherry tour package from Chennai with cab — 1D ₹5,680, 2D ₹8,900, 3D ₹12,400. Auroville, Paradise Beach, Promenade, Pichavaram itineraries.', h1: 'Chennai to Pondicherry Tour Package' },
+  '/resources': { title: 'Chennai Cab Travel Resources | Guides & Route Explainers', description: 'Topical index of travel guides, route explainers and planning resources for Chennai cab travellers — airport, outstation, Sri City, corporate and more.', h1: 'Travel Resources & Guides' },
+  '/about/official-profiles': { title: 'Official City Cabs Chennai Profiles | Verified Accounts', description: 'Verified list of every official City Cabs Chennai profile across Google, social media, video and directories. Confirm you are contacting the real operator.', h1: 'Official City Cabs Chennai Profiles' },
+  '/blog/chennai-to-sri-city-cab-guide-krea-university': { title: 'Chennai to Sri City Cab Guide ₹3,000 | KREA Transfers', description: 'How to reach Sri City from Chennai — distance, transport options, fixed-fare cab pricing, KREA University student & parent transfers, MGR Central & airport pickups.', h1: 'How to Reach Chennai to Sri City — Cab, Train & KREA University Travel Guide' },
+  '/privacy-policy': { title: 'Privacy Policy | City Cabs Chennai', description: 'Privacy Policy for City Cabs Chennai. Learn how we collect, use, and protect your personal information.', h1: 'Privacy Policy' },
+  '/terms-conditions': { title: 'Terms & Conditions | City Cabs Chennai', description: 'Terms and Conditions for using City Cabs Chennai services. Read our terms before booking.', h1: 'Terms and Conditions' },
+  '/refund-policy': { title: 'Refund Policy | City Cabs Chennai', description: 'Refund Policy for City Cabs Chennai. Learn about our refund process and timelines.', h1: 'Refund Policy' },
+  '/cancellation-policy': { title: 'Cancellation Policy | City Cabs Chennai', description: 'Cancellation Policy for City Cabs Chennai bookings. Learn about our cancellation terms and charges.', h1: 'Cancellation Policy' },
+  '/delivery-policy': { title: 'Service Delivery Policy | City Cabs Chennai', description: 'Service Delivery Policy for City Cabs Chennai. Learn about our commitment to timely and quality service.', h1: 'Service Delivery Policy' },
+  '/data-deletion': { title: 'Data Deletion Request | City Cabs Chennai', description: 'Request deletion of your personal data from City Cabs Chennai. Clear procedures for data removal, privacy protection, and GDPR compliance.', h1: 'Data Deletion Request' },
+
   '/': { title: 'Cabs in Chennai ₹15/km | 24/7 Airport & Outstation Taxi', description: 'Book Chennai cabs in 30 sec • Airport drop ₹800 • Outstation ₹15/km • Sedan/SUV/Tempo • WhatsApp 84282 97982 • Instant confirmation • 4.8★ (2450 reviews).', h1: 'City Cabs Chennai – Trusted Taxi Service', intro: 'City Cabs Chennai is a trusted taxi service offering airport transfers, outstation cabs, one-way drops, round trips, and local rentals across Chennai and Tamil Nadu. With sedans, SUVs, and Tempo Travellers driven by verified chauffeurs, we operate 24/7 with transparent pricing, zero hidden charges, GPS-tracked vehicles, and instant booking confirmation.' },
   '/outstation-taxi-chennai': { title: 'Outstation Cabs Chennai ₹15/km | 50+ Destinations 24/7', description: 'Outstation taxi from Chennai — Bangalore ₹4,900, Pondicherry ₹3,000, Tirupati ₹3,500, Madurai ₹6,900. Sedan ₹15/km, SUV ₹22/km. WhatsApp instant book.', h1: 'Outstation Taxi from Chennai' },
   '/one-way-cab-chennai': { title: 'One Way Cab Chennai ₹15/km | Drop Taxi · No Return Fare', description: 'One way drop taxi from Chennai ₹15/km sedan, ₹22/km SUV — no return charge. Pondicherry ₹3,000, Bangalore ₹4,900, Tirupati ₹3,500. WhatsApp 24/7.', h1: 'One Way Cab Service from Chennai' },
@@ -496,7 +515,7 @@ export function prerenderPlugin() {
 
 
       // Use Vite's own ssr loader to import .ts data sources without a separate bundler
-      let routes = [], localities = [], routeContent = {};
+      let routes = [], localities = [], routeContent = {}, reverseRoutes = {};
       try {
         const ssrServer = await createServer({
           server: { middlewareMode: true },
@@ -512,12 +531,15 @@ export function prerenderPlugin() {
           localities = l.chennaiLocalities ?? [];
           const rc = await ssrServer.ssrLoadModule('/src/data/routeContent.ts');
           routeContent = rc.routeContentMap ?? {};
+          const rr = await ssrServer.ssrLoadModule('/src/data/reverseRouteContent.ts');
+          reverseRoutes = rr.reverseRouteMap ?? {};
         } finally {
           await ssrServer.close();
         }
       } catch (e) {
         console.warn('[prerender] data load failed, route/locality pages will use fallback:', e?.message);
       }
+
 
       // Build the comprehensive crawl-graph block ONCE from the loaded data.
       // Every prerendered page embeds it, so each of the 100+ URLs links to
@@ -532,11 +554,33 @@ export function prerenderPlugin() {
       const seenDescs = new Map();
       for (const url of urls) {
         const pathname = url.replace(SITE, '') || '/';
+        // Sitemap files list themselves in the index — never prerender those.
+        if (/\.xml$/i.test(pathname)) { skipped++; continue; }
         let meta = null;
         if (STATIC_PAGE_META[pathname]) {
           const m = STATIC_PAGE_META[pathname];
           meta = { ...m, intro: m.intro || m.description, highlights: m.highlights || [], faqs: m.faqs || [] };
+        } else if (pathname.endsWith('-to-chennai-taxi') && reverseRoutes[pathname.slice(1)]) {
+          // Reverse-route pages (<origin>-to-chennai-taxi). Title/description
+          // reproduce ReverseRoutePage.tsx verbatim so the raw HTML crawlers
+          // read matches what the React page renders.
+          const d = reverseRoutes[pathname.slice(1)];
+          meta = {
+            title: `${d.from} to Chennai Taxi ₹${d.sedanFare} | One Way Drop`.slice(0, 60),
+            description: `Book ${d.from} to Chennai cab from ₹${d.sedanFare}. ${d.distance}, ${d.duration}. 24/7 drop taxi, MAA airport drop, transparent fare, GST invoice.`.slice(0, 160),
+            h1: `${d.from} to Chennai Taxi — One Way Drop`,
+            intro: d.intro || d.summary || d.tldr || `${d.from} to Chennai is ${d.distance} and takes about ${d.duration}. Sedan from ₹${d.sedanFare}, SUV from ₹${d.suvFare}, including toll and driver bata, with 24/7 doorstep pickup and MAA airport drops.`,
+            highlights: [
+              `${d.from} → Chennai: ${d.distance} · ${d.duration}`,
+              `Sedan from ₹${d.sedanFare} · SUV from ₹${d.suvFare}`,
+              'One-way drop — no return fare',
+              'MAA airport drop with flight tracking',
+              'GST invoice · GPS tracked · verified drivers',
+            ],
+            faqs: (d.faqs || []).slice(0, 6),
+          };
         } else if (pathname.startsWith('/chennai-to-') && pathname.endsWith('-taxi')) {
+
           const slug = pathname.replace('/chennai-to-', '').replace('-taxi', '');
           const route = routes.find(r => r.id === `chennai-${slug}`);
           if (route) {
@@ -576,7 +620,10 @@ export function prerenderPlugin() {
           const route = routes.find(r => r.id === `chennai-${slug}` || r.id === `chennai-${slug.replace('tiruchirappalli','trichy')}`);
           const distPart = route ? ` · ${route.distanceDisplay} from ₹${route.sedanFare.min.toLocaleString('en-IN')}` : '';
           meta = {
-            title: `Chennai to ${name} Taxi${distPart}`.slice(0, 60),
+            // District hub — must not collide with the /chennai-to-<city>-taxi
+            // route page title, which uses the same name + distance formula.
+            title: `${name} District Cab Service${distPart}`.slice(0, 60),
+
             description: `Book a Chennai to ${name} cab with City Cabs. ${route ? `${route.distanceDisplay} drive in ${route.duration}. Sedan from ₹${route.sedanFare.min.toLocaleString('en-IN')}, SUV from ₹${route.suvFare.min.toLocaleString('en-IN')}.` : 'Sedan, SUV and Tempo Traveller available.'} One-way drop, round trip, 24/7 booking, verified drivers, GPS tracked.`.slice(0, 160),
             h1: `Chennai to ${name} Taxi & Cab Service`,
             intro: `City Cabs operates a daily cab service between Chennai and ${name} district in Tamil Nadu. ${route ? `The ${route.distanceDisplay} journey takes approximately ${route.duration} via the highway.` : ''} Choose from sedans (Swift Dzire, Etios), SUVs (Innova Crysta, Ertiga) or 12-seat Tempo Travellers, all driven by verified chauffeurs. We offer one-way drops (pay only outbound), round trips with 250 km/day minimum, and multi-day packages for ${name} sightseeing, temple tours, business travel, and family vacations. All fares are transparent — toll, parking and driver bata included where stated. Booking is 24/7 by phone (+91 84282 97982) or via the website with instant confirmation.`,
@@ -712,17 +759,19 @@ export function prerenderPlugin() {
       console.log(`[prerender] externalised route manifest to /prerender-manifest.js (${Object.keys(META_MANIFEST).length} entries, ${extKb} KB, deferred)`);
 
 
-      // Uniqueness audit — fail loudly if any title/description repeats on >2 URLs.
-      const dupTitles = [...seenTitles.entries()].filter(([, v]) => v.length > 2);
-      const dupDescs = [...seenDescs.entries()].filter(([, v]) => v.length > 2);
+      // Uniqueness audit — ANY repeated title/description across prerendered
+      // pages is a build failure (Semrush/Bing flag them as duplicates).
+      const dupTitles = [...seenTitles.entries()].filter(([, v]) => v.length > 1);
+      const dupDescs = [...seenDescs.entries()].filter(([, v]) => v.length > 1);
       if (dupTitles.length || dupDescs.length) {
-        console.warn(`[prerender] ⚠ ${dupTitles.length} duplicate titles, ${dupDescs.length} duplicate descriptions detected`);
-        for (const [t, paths] of dupTitles.slice(0, 5)) console.warn(`  title repeats on ${paths.length}: "${t}"`);
-        for (const [d, paths] of dupDescs.slice(0, 5)) console.warn(`  desc repeats on ${paths.length}: "${d.slice(0, 60)}…"`);
-      } else {
-        console.log('[prerender] ✓ no duplicate titles/descriptions across prerendered pages');
+        console.error(`[prerender] ✗ ${dupTitles.length} duplicate titles, ${dupDescs.length} duplicate descriptions detected`);
+        for (const [t, paths] of dupTitles) console.error(`  title x${paths.length} "${t}" → ${paths.join(', ')}`);
+        for (const [d, paths] of dupDescs) console.error(`  desc  x${paths.length} "${d.slice(0, 70)}…" → ${paths.join(', ')}`);
+        throw new Error('[prerender] duplicate title/description detected — fix the route metadata source');
       }
+      console.log('[prerender] ✓ no duplicate titles/descriptions across prerendered pages');
       console.log(`[prerender] wrote ${written} static HTML files (skipped ${skipped} of ${urls.length}). Root dist/index.html left neutral for SPA fallback.`);
+
     },
   };
 }
