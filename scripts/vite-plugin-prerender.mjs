@@ -620,7 +620,10 @@ export function prerenderPlugin() {
           const route = routes.find(r => r.id === `chennai-${slug}` || r.id === `chennai-${slug.replace('tiruchirappalli','trichy')}`);
           const distPart = route ? ` · ${route.distanceDisplay} from ₹${route.sedanFare.min.toLocaleString('en-IN')}` : '';
           meta = {
-            title: `Chennai to ${name} Taxi${distPart}`.slice(0, 60),
+            // District hub — must not collide with the /chennai-to-<city>-taxi
+            // route page title, which uses the same name + distance formula.
+            title: `${name} District Cab Service${distPart}`.slice(0, 60),
+
             description: `Book a Chennai to ${name} cab with City Cabs. ${route ? `${route.distanceDisplay} drive in ${route.duration}. Sedan from ₹${route.sedanFare.min.toLocaleString('en-IN')}, SUV from ₹${route.suvFare.min.toLocaleString('en-IN')}.` : 'Sedan, SUV and Tempo Traveller available.'} One-way drop, round trip, 24/7 booking, verified drivers, GPS tracked.`.slice(0, 160),
             h1: `Chennai to ${name} Taxi & Cab Service`,
             intro: `City Cabs operates a daily cab service between Chennai and ${name} district in Tamil Nadu. ${route ? `The ${route.distanceDisplay} journey takes approximately ${route.duration} via the highway.` : ''} Choose from sedans (Swift Dzire, Etios), SUVs (Innova Crysta, Ertiga) or 12-seat Tempo Travellers, all driven by verified chauffeurs. We offer one-way drops (pay only outbound), round trips with 250 km/day minimum, and multi-day packages for ${name} sightseeing, temple tours, business travel, and family vacations. All fares are transparent — toll, parking and driver bata included where stated. Booking is 24/7 by phone (+91 84282 97982) or via the website with instant confirmation.`,
