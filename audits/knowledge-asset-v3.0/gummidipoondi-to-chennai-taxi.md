@@ -1,13 +1,13 @@
 # Knowledge Asset Engineering v3.0 — gummidipoondi-to-chennai-taxi
 
-Knowledge depth score: **93/100** · corpus size: **3987 words** of structured data
+Knowledge depth score: **94/100** · corpus size: **6120 words** of structured data
 
 ## Rubric scores
 
 | Dimension | Score |
 | --- | ---: |
 | Search intent expansion | 100 |
-| Information gain | 89 |
+| Information gain | 100 |
 | Local knowledge graph | 95 |
 | AI citation blocks | 90 |
 | Decision support layer | 95 |
