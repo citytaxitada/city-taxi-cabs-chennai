@@ -477,6 +477,18 @@ function renderHtml(template, url, meta, hubBlock, today, opts = {}) {
   html = html.replace(/\n?\s*<meta\s+name="description"[^>]*>/i, '');
   html = html.replace(/<title>[^<]*<\/title>/, headInject);
 
+  // Long-tail pages that are deliberately kept out of the sitemap (non-
+  // whitelisted TN districts and taluks) must carry noindex,follow in the
+  // STATIC html — the React page already sets it after hydration, but
+  // crawlers that do not execute JS were reading the template's
+  // index,follow on a homepage-cloned shell.
+  if (opts.noindex) {
+    html = html.replace(
+      /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i,
+      '<meta name="robots" content="noindex, follow" data-prerender="1" />',
+    );
+  }
+
   if (html.includes('<!--PRERENDER_START-->')) {
     html = html.replace(/<!--PRERENDER_START-->[\s\S]*?<!--PRERENDER_END-->/, fallback);
   } else {
