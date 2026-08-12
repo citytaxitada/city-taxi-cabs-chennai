@@ -91,7 +91,7 @@ const STATIC_PAGE_META = {
   '/routes': { title: '30+ Outstation Cab Routes from Chennai ₹15/km | Fixed Fare', description: 'Chennai outstation drop fares: Bangalore ₹4,900, Pondicherry ₹3,000, Tirupati ₹3,500, Madurai ₹6,900. Sedan/SUV/Tempo. WhatsApp instant confirm.', h1: 'Popular Routes from Chennai' },
   '/locations': { title: 'Chennai Cab Pickup Locations | 30+ Areas · Doorstep 24/7', description: 'Doorstep cab pickup from Anna Nagar, T.Nagar, OMR, Velachery, Adyar, Porur, ECR + 30 areas. Airport ₹800, outstation ₹15/km. WhatsApp instant book.', h1: 'Chennai Locality Cab Service' },
   '/service-network': {
-    title: 'Service Network Cabs Chennai | 30+ Localities · 23 Districts · 6 Airports',
+    title: 'Cabs Chennai Service Network | 30+ Areas · 23 Districts',
     description: 'Cabs Chennai service network — 30+ Chennai localities, 23 Tamil Nadu districts, 6 regional airports, railway hubs, industrial corridors, pilgrimage, medical & corporate travel from one dispatch.',
     h1: 'Service Network — Cabs Chennai Transportation Coverage',
     intro: 'Cabs Chennai operates a single, dispatch-managed transportation network that connects Chennai city, 30+ Chennai localities, 23 Tamil Nadu district hubs, six regional airports, major railway junctions, industrial corridors, pilgrimage circuits, medical destinations and corporate travel routes.',
@@ -155,7 +155,7 @@ const STATIC_PAGE_META = {
   // Patch 3: Sri City authority hub (6 spokes)
   '/chennai-airport-to-sri-city':   { title: 'Chennai Airport to Sri City Taxi ₹2,800 | MAA → SEZ 24/7', description: 'Chennai Airport (MAA) to Sri City taxi: sedan ₹2,800, SUV ₹3,800, Tempo ₹5,500 (90 km, 2 hrs). Flight tracking, corporate billing, 24/7 dispatch.', h1: 'Chennai Airport (MAA) to Sri City Taxi', intro: 'City Cabs Chennai is the most trusted operator for Chennai International Airport (MAA) to Sri City SEZ transfers — sedan ₹2,800, SUV ₹3,800, Innova ₹4,200, Tempo Traveller ₹5,500. The 90 km NH-16 run takes 2 hours via Tada and Naidupet with flight tracking, terminal pickup at T1/T4, free 45-minute waiting window, name placards at arrival, and corporate GST invoicing as standard for Foxconn, Daikin, Isuzu and Krea travellers.' },
   '/sri-city-airport-transfer':     { title: 'Sri City Airport Transfer ₹2,800 | Cab to Chennai MAA 24/7', description: 'Sri City to Chennai Airport (MAA) cab: sedan ₹2,800, SUV ₹3,800. 90 km, 2 hrs. Early-morning departures, corporate billing, 24/7 doorstep pickup.', h1: 'Sri City Airport Transfer Service', intro: 'Sri City to Chennai Airport (MAA) airport transfers run 24/7 from every SEZ gate, Krea University, the Sri City Business Centre and Tada town. Sedan ₹2,800, SUV ₹3,800, Innova ₹4,200, Tempo ₹5,500 — toll included. For 4 AM–8 AM international departures, pickup should be scheduled by midnight–3 AM. Female-passenger safety protocol shares driver photo, vehicle number and live GPS link with 3 emergency contacts.' },
-  '/sri-city-employee-transport':   { title: 'Sri City Employee Transport | SEZ Shift Cab · Monthly Contract', description: 'Sri City SEZ employee shift transport — sedans, SUVs, 12-seater Tempo Travellers. Monthly contract, GST billing, female-safe protocol. Foxconn, Daikin, Isuzu, Krea.', h1: 'Sri City SEZ Employee Transport', intro: 'We operate dedicated employee transport for Sri City SEZ tenants — Foxconn, Daikin, Isuzu, Kellogg’s, Mondelez, Colgate-Palmolive and Krea University. Sedans, SUVs and 12-seater Tempo Travellers run general and night shifts across Tada, Naidupet, Sullurupeta and Sri City housing. Monthly billing, GST invoicing, female-employee safety protocol with HR notifications, and dedicated leadership vehicles from ₹65,000/month.' },
+  '/sri-city-employee-transport':   { title: 'Sri City Employee Transport | SEZ Shift Cab Contract', description: 'Sri City SEZ employee shift transport — sedans, SUVs, 12-seater Tempo Travellers. Monthly contract, GST billing, female-safe protocol. Foxconn, Daikin, Isuzu, Krea.', h1: 'Sri City SEZ Employee Transport', intro: 'We operate dedicated employee transport for Sri City SEZ tenants — Foxconn, Daikin, Isuzu, Kellogg’s, Mondelez, Colgate-Palmolive and Krea University. Sedans, SUVs and 12-seater Tempo Travellers run general and night shifts across Tada, Naidupet, Sullurupeta and Sri City housing. Monthly billing, GST invoicing, female-employee safety protocol with HR notifications, and dedicated leadership vehicles from ₹65,000/month.' },
   '/sri-city-vendor-transport':     { title: 'Sri City Vendor Transport | Supplier Cab · GST Billed', description: 'Vendor & supplier cab service for Sri City SEZ — Foxconn, Daikin, Kellogg\'s vendor visits. Sedan ₹15/km, SUV ₹18/km, GST invoice, on-time SLA.', h1: 'Sri City Vendor & Supplier Cab', intro: 'Sri City SEZ vendor and supplier visits demand on-time arrival, single-window billing and seamless gate access. City Cabs Chennai handles all three — sedan ₹15/km, SUV ₹18/km, Innova ₹22/km — with pre-paid corporate accounts, COI on file with Foxconn, Daikin, Isuzu and Krea, and police-verified chauffeurs trained for SEZ security protocols. Multi-stop bookings can chain airport pickup → SEZ vendor → Tada plant → return.' },
   '/sri-city-factory-visit-taxi':   { title: 'Sri City Factory Visit Taxi | Plant Tour Cab · 8 hrs ₹2,800', description: 'Sri City factory visit taxi — Foxconn, Daikin, Isuzu, Kellogg\'s plant tours. 8 hr / 80 km sedan ₹2,800, SUV ₹3,800, Tempo ₹5,200. Multi-plant routing.', h1: 'Sri City Factory & Plant Visit Taxi', intro: 'City Cabs runs structured factory visit and plant tour cabs for Sri City SEZ — covering Foxconn, Daikin, Isuzu, Kellogg’s, Mondelez, Colgate-Palmolive and Tata Coffee. Standard 8 hr / 80 km package at ₹2,800 sedan, ₹3,800 SUV, ₹5,200 Tempo handles multi-plant procurement tours and Krea University student visits with driver-assisted gate-pass coordination.' },
   '/sri-city-executive-cab':        { title: 'Sri City Executive Cab | Crysta · Innova · CEO Transport', description: 'Executive cab service for Sri City — Innova Crysta, premium SUVs, female-safe protocol. CEO transport, board meetings, airport runs. GST billed monthly.', h1: 'Sri City Executive Cab Service', intro: 'Sri City executive cab service for visiting CEOs, board members and senior leadership. Innova Crysta and premium SUVs, discreet uniformed drivers, NDA-style confidentiality protocol on in-cabin conversations, complimentary bottled water and phone-charger cable. Half-day local ₹3,500, full-day ₹6,500, MAA → SEZ Crysta ₹4,200, dedicated monthly Crysta from ₹85,000.' },
@@ -183,13 +183,13 @@ const STATIC_PAGE_META = {
     ],
   },
   // Patch 2: Chennai → destination fare cluster (7 indexable pages)
-  '/fare-from-chennai-to-bangalore':  { title: 'Chennai to Bangalore Taxi Fare ₹15/km | One-Way ₹4,900 · 24/7', description: 'Chennai to Bangalore taxi fare: sedan ₹4,900, SUV ₹6,300, Innova ₹7,000 (350 km, 5–6 hrs via NH48). Toll, driver bata, night charge shown upfront.', h1: 'Chennai to Bangalore Taxi Fare', intro: 'Transparent per-km fares for Chennai to Bangalore one-way and round-trip cabs. 350 km via NH48 (Sriperumbudur, Vellore, Krishnagiri, Hosur). Sedan from ₹4,900, SUV ₹6,300, Innova Crysta ₹7,000, Tempo Traveller ₹8,400. Toll ~₹650, driver bata ₹400/day, night charge ₹300 (10 PM–6 AM). Drop at BLR Airport, Whitefield, Electronic City or any Bangalore address with no return fare. 24/7 booking via WhatsApp 84282 97982.' },
-  '/fare-from-chennai-to-pondicherry': { title: 'Chennai to Pondicherry Taxi Fare ₹15/km | One-Way ₹2,240 · 3 hrs', description: 'Chennai to Pondicherry taxi: sedan ₹2,240, SUV ₹2,880, Innova ₹3,200 (160 km, 3 hrs via ECR). Round-trip Innova ₹6,400. WhatsApp 84282 97982.', h1: 'Chennai to Pondicherry Taxi Fare', intro: 'Chennai to Pondicherry is the most-booked weekend route at City Cabs — 160 km along the East Coast Road (ECR) past Mahabalipuram, Kalpakkam and Marakkanam in just 3 hours. Sedan from ₹2,240, SUV ₹2,880, Innova Crysta ₹3,200 one-way. Round-trip Innova (8 hrs / 320 km package) ₹6,400 including driver bata. ECR is scenic; GST/NH32 via Tindivanum is faster in monsoon. 24/7 doorstep pickup with GPS-tracked vehicles and police-verified chauffeurs.' },
-  '/fare-from-chennai-to-tirupati':    { title: 'Chennai to Tirupati Taxi Fare ₹15/km | One-Way ₹1,960 · Darshan', description: 'Chennai to Tirupati taxi fare: sedan ₹1,960, SUV ₹2,520, Innova ₹2,800 (140 km, 2.5 hrs). Same-day darshan Innova ₹6,500. WhatsApp 84282 97982.', h1: 'Chennai to Tirupati Taxi Fare', intro: 'Chennai to Tirupati cab fares cover the 140 km NH716 corridor via Tiruvallur, Nagari and Puttur in 2.5–3 hours. Sedan ₹1,960, SUV ₹2,520, Innova Crysta ₹2,800 one-way. Most popular booking is the same-day darshan Innova at ₹6,500 (12 hrs / 350 km, 3 AM pickup, Alipiri parking, return by 6 PM). Driver bata ₹400, night charge ₹300, toll ~₹100 extra. Sri City corridor (Sullurupeta) covered for industrial passengers.' },
-  '/fare-from-chennai-to-vellore':     { title: 'Chennai to Vellore Taxi Fare ₹15/km | CMC Hospital Cab ₹2,030', description: 'Chennai to Vellore taxi: sedan ₹2,030, SUV ₹2,610, Innova ₹2,900 (145 km, 2.5 hrs). CMC, VIT direct drop. Same-day round-trip ₹6,000.', h1: 'Chennai to Vellore Taxi Fare', intro: 'Chennai to Vellore cab fares for CMC Hospital, Christian Medical College and VIT University drops. 145 km via NH48 (Sriperumbudur, Kanchipuram bypass, Walajapet, Ranipet) in 2 hrs 30 min. Sedan ₹2,030, SUV ₹2,610, Innova Crysta ₹2,900 one-way. Same-day round-trip Innova ₹6,000 for CMC OP consultation. Toll ~₹150, driver bata ₹400, night charge ₹300 (10 PM–6 AM). Doorstep pickup anywhere in Chennai.' },
-  '/fare-from-chennai-to-coimbatore':  { title: 'Chennai to Coimbatore Taxi Fare ₹15/km | One-Way ₹7,140 · NH44', description: 'Chennai to Coimbatore taxi: sedan ₹7,140, SUV ₹9,180, Innova ₹10,200 (510 km, 8–9 hrs via NH44). Night cabs available. WhatsApp 84282 97982.', h1: 'Chennai to Coimbatore Taxi Fare', intro: 'Chennai to Coimbatore is a 510 km overnight or full-day drive on NH44 through Vellore, Salem and Erode. Sedan ₹7,140, SUV ₹9,180, Innova Crysta ₹10,200, Tempo Traveller ₹12,240 one-way. Toll ~₹950 across 6 plazas, driver bata ₹500/day, ₹400 night charge for 10 PM–6 AM departures. Fully 4-lane highway, well-lit. Add Pollachi or Valparai at ₹22/km Innova with 250 km/day minimum. Doorstep pickup with GPS-tracked vehicles.' },
-  '/fare-from-chennai-to-madurai':     { title: 'Chennai to Madurai Taxi Fare ₹15/km | One-Way ₹6,440 · 460 km', description: 'Chennai to Madurai taxi: sedan ₹6,440, SUV ₹8,280, Innova ₹9,200 (460 km, 7–8 hrs via NH38). Rameshwaram & Kodaikanal add-on available.', h1: 'Chennai to Madurai Taxi Fare', intro: 'Chennai to Madurai cab via NH38 — 460 km through Villupuram, Trichy and Dindigul ending at the Meenakshi Amman Temple in 7–8 hours. Sedan ₹6,440, SUV ₹8,280, Innova Crysta ₹9,200 one-way. Toll ~₹820, driver bata ₹500/day, night charge ₹400. Most travellers extend to Rameshwaram (+170 km) or Kodaikanal (+120 km) — same-day round-trip is not recommended (920 km in a day) so most pick the 2-day Innova package starting ₹13,500 all-inclusive.' },
-  '/fare-from-chennai-to-trichy':      { title: 'Chennai to Trichy Taxi Fare ₹15/km | One-Way ₹4,620 · 330 km', description: 'Chennai to Trichy taxi: sedan ₹4,620, SUV ₹5,940, Innova ₹6,600 (330 km, 5–6 hrs via NH38). Tanjore + Kumbakonam circuit ₹13,500.', h1: 'Chennai to Trichy Taxi Fare', intro: 'Chennai to Trichy cab fares for Trichy Airport, Srirangam temple and BHEL township drops. 330 km via NH38 (Tindivanam, Ulundurpet, Perambalur, Samayapuram) in 5–6 hours. Sedan ₹4,620, SUV ₹5,940, Innova Crysta ₹6,600 one-way. 3 AM departure clears Chennai traffic and reaches Trichy by 8:30 AM. Toll ~₹620, driver bata ₹400, night charge ₹300. Add Tanjore + Kumbakonam temple circuit as a 2-day Innova package from ₹13,500 all-inclusive.' },
+  '/fare-from-chennai-to-bangalore':  { title: 'Chennai to Bangalore Taxi Fare | One-Way ₹4,900 · 24/7', description: 'Chennai to Bangalore taxi fare: sedan ₹4,900, SUV ₹6,300, Innova ₹7,000 (350 km, 5–6 hrs via NH48). Toll, driver bata, night charge shown upfront.', h1: 'Chennai to Bangalore Taxi Fare', intro: 'Transparent per-km fares for Chennai to Bangalore one-way and round-trip cabs. 350 km via NH48 (Sriperumbudur, Vellore, Krishnagiri, Hosur). Sedan from ₹4,900, SUV ₹6,300, Innova Crysta ₹7,000, Tempo Traveller ₹8,400. Toll ~₹650, driver bata ₹400/day, night charge ₹300 (10 PM–6 AM). Drop at BLR Airport, Whitefield, Electronic City or any Bangalore address with no return fare. 24/7 booking via WhatsApp 84282 97982.' },
+  '/fare-from-chennai-to-pondicherry': { title: 'Chennai to Pondicherry Taxi Fare | One-Way ₹2,240 · 3 hrs', description: 'Chennai to Pondicherry taxi: sedan ₹2,240, SUV ₹2,880, Innova ₹3,200 (160 km, 3 hrs via ECR). Round-trip Innova ₹6,400. WhatsApp 84282 97982.', h1: 'Chennai to Pondicherry Taxi Fare', intro: 'Chennai to Pondicherry is the most-booked weekend route at City Cabs — 160 km along the East Coast Road (ECR) past Mahabalipuram, Kalpakkam and Marakkanam in just 3 hours. Sedan from ₹2,240, SUV ₹2,880, Innova Crysta ₹3,200 one-way. Round-trip Innova (8 hrs / 320 km package) ₹6,400 including driver bata. ECR is scenic; GST/NH32 via Tindivanum is faster in monsoon. 24/7 doorstep pickup with GPS-tracked vehicles and police-verified chauffeurs.' },
+  '/fare-from-chennai-to-tirupati':    { title: 'Chennai to Tirupati Taxi Fare | One-Way ₹1,960 · Darshan', description: 'Chennai to Tirupati taxi fare: sedan ₹1,960, SUV ₹2,520, Innova ₹2,800 (140 km, 2.5 hrs). Same-day darshan Innova ₹6,500. WhatsApp 84282 97982.', h1: 'Chennai to Tirupati Taxi Fare', intro: 'Chennai to Tirupati cab fares cover the 140 km NH716 corridor via Tiruvallur, Nagari and Puttur in 2.5–3 hours. Sedan ₹1,960, SUV ₹2,520, Innova Crysta ₹2,800 one-way. Most popular booking is the same-day darshan Innova at ₹6,500 (12 hrs / 350 km, 3 AM pickup, Alipiri parking, return by 6 PM). Driver bata ₹400, night charge ₹300, toll ~₹100 extra. Sri City corridor (Sullurupeta) covered for industrial passengers.' },
+  '/fare-from-chennai-to-vellore':     { title: 'Chennai to Vellore Taxi Fare | CMC Hospital Cab ₹2,030', description: 'Chennai to Vellore taxi: sedan ₹2,030, SUV ₹2,610, Innova ₹2,900 (145 km, 2.5 hrs). CMC, VIT direct drop. Same-day round-trip ₹6,000.', h1: 'Chennai to Vellore Taxi Fare', intro: 'Chennai to Vellore cab fares for CMC Hospital, Christian Medical College and VIT University drops. 145 km via NH48 (Sriperumbudur, Kanchipuram bypass, Walajapet, Ranipet) in 2 hrs 30 min. Sedan ₹2,030, SUV ₹2,610, Innova Crysta ₹2,900 one-way. Same-day round-trip Innova ₹6,000 for CMC OP consultation. Toll ~₹150, driver bata ₹400, night charge ₹300 (10 PM–6 AM). Doorstep pickup anywhere in Chennai.' },
+  '/fare-from-chennai-to-coimbatore':  { title: 'Chennai to Coimbatore Taxi Fare | One-Way ₹7,140 · NH44', description: 'Chennai to Coimbatore taxi: sedan ₹7,140, SUV ₹9,180, Innova ₹10,200 (510 km, 8–9 hrs via NH44). Night cabs available. WhatsApp 84282 97982.', h1: 'Chennai to Coimbatore Taxi Fare', intro: 'Chennai to Coimbatore is a 510 km overnight or full-day drive on NH44 through Vellore, Salem and Erode. Sedan ₹7,140, SUV ₹9,180, Innova Crysta ₹10,200, Tempo Traveller ₹12,240 one-way. Toll ~₹950 across 6 plazas, driver bata ₹500/day, ₹400 night charge for 10 PM–6 AM departures. Fully 4-lane highway, well-lit. Add Pollachi or Valparai at ₹22/km Innova with 250 km/day minimum. Doorstep pickup with GPS-tracked vehicles.' },
+  '/fare-from-chennai-to-madurai':     { title: 'Chennai to Madurai Taxi Fare | One-Way ₹6,440 · 460 km', description: 'Chennai to Madurai taxi: sedan ₹6,440, SUV ₹8,280, Innova ₹9,200 (460 km, 7–8 hrs via NH38). Rameshwaram & Kodaikanal add-on available.', h1: 'Chennai to Madurai Taxi Fare', intro: 'Chennai to Madurai cab via NH38 — 460 km through Villupuram, Trichy and Dindigul ending at the Meenakshi Amman Temple in 7–8 hours. Sedan ₹6,440, SUV ₹8,280, Innova Crysta ₹9,200 one-way. Toll ~₹820, driver bata ₹500/day, night charge ₹400. Most travellers extend to Rameshwaram (+170 km) or Kodaikanal (+120 km) — same-day round-trip is not recommended (920 km in a day) so most pick the 2-day Innova package starting ₹13,500 all-inclusive.' },
+  '/fare-from-chennai-to-trichy':      { title: 'Chennai to Trichy Taxi Fare | One-Way ₹4,620 · 330 km', description: 'Chennai to Trichy taxi: sedan ₹4,620, SUV ₹5,940, Innova ₹6,600 (330 km, 5–6 hrs via NH38). Tanjore + Kumbakonam circuit ₹13,500.', h1: 'Chennai to Trichy Taxi Fare', intro: 'Chennai to Trichy cab fares for Trichy Airport, Srirangam temple and BHEL township drops. 330 km via NH38 (Tindivanam, Ulundurpet, Perambalur, Samayapuram) in 5–6 hours. Sedan ₹4,620, SUV ₹5,940, Innova Crysta ₹6,600 one-way. 3 AM departure clears Chennai traffic and reaches Trichy by 8:30 AM. Toll ~₹620, driver bata ₹400, night charge ₹300. Add Tanjore + Kumbakonam temple circuit as a 2-day Innova package from ₹13,500 all-inclusive.' },
   '/blog/top-10-tourist-destinations-near-chennai': { title: 'Top 10 Tourist Destinations Near Chennai (2026)', description: 'The 10 best weekend getaways within 300 km of Chennai — Pondicherry, Tirupati, Mahabalipuram, Yelagiri, Vellore and more, with cab fares & drive times.', h1: 'Top 10 Tourist Destinations Near Chennai', intro: 'Chennai is one of India\'s best-positioned base cities for short trips — UNESCO temples, French colonial towns, hill stations, lakes, beaches and bird sanctuaries are all within a single tank of fuel. This guide ranks the 10 best tourist destinations within 300 km of Chennai by drive time, things to do, and realistic one-way cab fares as of 2026.' },
   '/blog/essential-tips-outstation-travel-from-chennai': { title: 'Essential Tips for Outstation Travel from Chennai', description: 'Outstation travel from Chennai — packing, route planning, driver bata, toll, night driving, fuel and safety tips for sedans, SUVs and Tempo Travellers.', h1: 'Essential Tips for Outstation Travel from Chennai', intro: 'Planning an outstation cab trip from Chennai? This in-depth guide covers packing essentials, route planning, fuel and toll math, driver bata rules, night-driving safety, vehicle choice (sedan vs SUV vs Tempo Traveller) and the small habits that turn a 6-hour drive into a comfortable journey.' },
   '/blog/chennai-airport-transfer-guide': { title: 'Chennai Airport Transfer Guide – Fares, Pickup & Tips', description: 'Complete Chennai Airport (MAA) transfer guide: terminal-wise pickup zones, sedan/SUV fares, flight-tracking, night surcharge, OMR/ECR/Anna Nagar drop times.', h1: 'Chennai Airport Transfer Guide', intro: 'Chennai International Airport (MAA) handles 22+ million passengers a year. This guide explains terminal-wise pickup zones, fixed cab fares to every major Chennai locality, night and early-morning surcharges, flight-tracking pickups, and how to avoid the most common airport-transfer mistakes.' },
@@ -433,7 +433,7 @@ function buildComprehensiveHubBlock(routes, localities) {
   </nav>`;
 }
 
-function renderHtml(template, url, meta, hubBlock, today) {
+function renderHtml(template, url, meta, hubBlock, today, opts = {}) {
   // Every emitted SEO tag is marked data-prerender="1" so the cleanup hook
   // in src/main.tsx can remove them after react-helmet commits its own
   // tags — prevents the "multiple meta descriptions" duplicate that Bing
@@ -477,6 +477,18 @@ function renderHtml(template, url, meta, hubBlock, today) {
   html = html.replace(/\n?\s*<meta\s+name="description"[^>]*>/i, '');
   html = html.replace(/<title>[^<]*<\/title>/, headInject);
 
+  // Long-tail pages that are deliberately kept out of the sitemap (non-
+  // whitelisted TN districts and taluks) must carry noindex,follow in the
+  // STATIC html — the React page already sets it after hydration, but
+  // crawlers that do not execute JS were reading the template's
+  // index,follow on a homepage-cloned shell.
+  if (opts.noindex) {
+    html = html.replace(
+      /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i,
+      '<meta name="robots" content="noindex, follow" data-prerender="1" />',
+    );
+  }
+
   if (html.includes('<!--PRERENDER_START-->')) {
     html = html.replace(/<!--PRERENDER_START-->[\s\S]*?<!--PRERENDER_END-->/, fallback);
   } else {
@@ -502,10 +514,16 @@ export function prerenderPlugin() {
       // Only the two canonical child sitemaps feed prerender. The legacy
       // sitemap-pages/-routes/-locations files are decommissioned empty
       // stubs (see scripts/generate-sitemaps.mjs) and must not be read.
-      const urls = Array.from(new Set([
+      const sitemapUrls = Array.from(new Set([
         ...readSitemapUrls(publicDir, 'sitemap-priority.xml'),
         ...readSitemapUrls(publicDir, 'sitemap-long-tail.xml'),
       ]));
+      const sitemapPaths = new Set(sitemapUrls.map(u => u.replace(SITE, '') || '/'));
+      // Long-tail routable URLs that are deliberately NOT in the sitemap
+      // (non-whitelisted TN districts + every taluk page). They stay live,
+      // so they must still carry their own title/description/canonical/H1
+      // and an explicit noindex — see noindexPaths below.
+      const noindexPaths = new Set();
 
       // Manifest of per-route metadata. Inlined into dist/index.html so the
       // SPA-fallback shell can set the right <title>/canonical/description
@@ -515,7 +533,7 @@ export function prerenderPlugin() {
 
 
       // Use Vite's own ssr loader to import .ts data sources without a separate bundler
-      let routes = [], localities = [], routeContent = {}, reverseRoutes = {};
+      let routes = [], localities = [], routeContent = {}, reverseRoutes = {}, keepTnSlugs = [];
       try {
         const ssrServer = await createServer({
           server: { middlewareMode: true },
@@ -533,12 +551,38 @@ export function prerenderPlugin() {
           routeContent = rc.routeContentMap ?? {};
           const rr = await ssrServer.ssrLoadModule('/src/data/reverseRouteContent.ts');
           reverseRoutes = rr.reverseRouteMap ?? {};
+          const tn = await ssrServer.ssrLoadModule('/src/data/keepTnSlugs.ts');
+          keepTnSlugs = Array.from(tn.KEEP_TN_SLUGS ?? []);
         } finally {
           await ssrServer.close();
         }
       } catch (e) {
         console.warn('[prerender] data load failed, route/locality pages will use fallback:', e?.message);
       }
+
+      // ---- Long-tail coverage (root-cause fix, Aug 2026) -----------------
+      // Every routable URL that is NOT in the sitemap used to fall through
+      // `if (!meta) skip`, so Lovable's SPA fallback served dist/index.html
+      // verbatim: homepage <title>, homepage description, homepage H1, no
+      // canonical and robots=index,follow. That single gap produced the
+      // Semrush "duplicate content", "duplicate meta description",
+      // "missing title" and "missing H1" clusters at once.
+      // Extend the prerender input set with the live TN district/taluk
+      // inventory (localities are already fully covered by the sitemap).
+      const extraUrls = [];
+      for (const slug of keepTnSlugs) {
+        const p = `/tamil-nadu/${slug}`;
+        if (sitemapPaths.has(p)) continue;
+        noindexPaths.add(p);
+        extraUrls.push(`${SITE}${p}`);
+      }
+      for (const loc of localities) {
+        const p = `/chennai/${loc.slug}`;
+        if (sitemapPaths.has(p)) continue;
+        noindexPaths.add(p);
+        extraUrls.push(`${SITE}${p}`);
+      }
+      const urls = Array.from(new Set([...sitemapUrls, ...extraUrls]));
 
 
       // Build the comprehensive crawl-graph block ONCE from the loaded data.
@@ -603,8 +647,18 @@ export function prerenderPlugin() {
           const loc = localities.find(l => l.slug === slug);
           if (loc) {
             const zone = loc.zone ? ` · ${loc.zone}` : '';
+            // Titles must stay <= 60 chars WITHOUT the old blind .slice(60),
+            // which chopped words mid-way ("… | Airport & Outsta") on the
+            // long locality names. Degrade gracefully instead: drop the zone
+            // segment, then the suffix, until the title fits.
+            const localityTitle = [
+              `${loc.name} Cab Service${zone} | Airport & Outstation`,
+              `${loc.name} Cab Service | Airport & Outstation`,
+              `${loc.name} Cab Service | Chennai Airport Taxi`,
+              `${loc.name} Cab Service Chennai`,
+            ].find(t => t.length <= 60) || `${loc.name} Cab Service`;
             meta = {
-              title: `${loc.name} Cab Service${zone} | Airport & Outstation`.slice(0, 60),
+              title: localityTitle,
               description: `Book cabs from ${loc.name}, Chennai. Airport drops, outstation to ${loc.name === 'Tambaram' ? 'Tirupati & Pondicherry' : 'Tirupati, Pondicherry, Bangalore'}. Doorstep pickup, 24/7 service. Sedan, SUV, Tempo.`.slice(0, 160),
               h1: `Cab Service in ${loc.name}, Chennai`,
               intro: loc.description,
@@ -637,6 +691,40 @@ export function prerenderPlugin() {
               { question: `Can I book a one-way drop from Chennai to ${name}?`, answer: `Yes — one-way drops are available 24/7. You only pay for the outbound leg, not the empty return.` },
             ],
           };
+        } else if (pathname.startsWith('/tamil-nadu/') && pathname.split('/').length === 4) {
+          // TN taluk / town pages, e.g. /tamil-nadu/coimbatore/pollachi.
+          // These are live routes that were never prerendered, so the SPA
+          // fallback served them the HOMEPAGE title/description/H1 — the
+          // single defect behind the Semrush duplicate-content, duplicate
+          // meta-description, missing-title and missing-H1 clusters.
+          const [, , districtSlug, talukSlug] = pathname.split('/');
+          const titleCase = s => s.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+          const talukName = titleCase(talukSlug);
+          const districtName = titleCase(districtSlug);
+          const route = routes.find(r => r.id === `chennai-${districtSlug}`);
+          const farePart = route ? `Sedan from ₹${route.sedanFare.min.toLocaleString('en-IN')}, SUV from ₹${route.suvFare.min.toLocaleString('en-IN')}.` : 'Sedan, SUV and Tempo Traveller available.';
+          meta = {
+            title: [
+              `${talukName} Taxi, ${districtName} District | Chennai Cab`,
+              `${talukName} Taxi | ${districtName} District Cab`,
+              `${talukName} Cab Service, ${districtName}`,
+            ].find(t => t.length <= 60) || `${talukName} Cab Service`,
+            description: `Chennai to ${talukName} cab in ${districtName} district. ${farePart} One-way drop, round trip, airport pickup, 24/7 booking with verified drivers.`.slice(0, 160),
+            h1: `Chennai to ${talukName} Taxi (${districtName} District)`,
+            intro: `City Cabs runs outstation cabs between Chennai and ${talukName} in ${districtName} district, Tamil Nadu. ${route ? `The Chennai–${districtName} corridor is ${route.distanceDisplay} and takes about ${route.duration}; ${talukName} pickups and drops are handled on the same corridor.` : `${talukName} is served through the Chennai–${districtName} corridor.`} Sedans (Swift Dzire, Etios), SUVs (Innova Crysta, Ertiga) and 12-seat Tempo Travellers are available with police-verified chauffeurs, GPS tracking and GST invoices. Choose a one-way drop with no return fare, a round trip at 250 km/day minimum, or a multi-day package for temple, business and family travel around ${talukName}. Chennai airport (MAA) pickups and drops are available 24/7 on +91 84282 97982.`,
+            highlights: [
+              `${talukName} — ${districtName} district, Tamil Nadu`,
+              route ? `Chennai–${districtName}: ${route.distanceDisplay} · ~${route.duration}` : `Served on the Chennai–${districtName} corridor`,
+              'One-way drop · round trip · multi-day packages',
+              'Sedan, SUV & 12-seat Tempo Traveller',
+              'MAA airport pickup & drop, 24/7 booking',
+            ],
+            faqs: [
+              { question: `Do you provide a cab from Chennai to ${talukName}?`, answer: `Yes. City Cabs operates one-way drops and round trips between Chennai and ${talukName} in ${districtName} district, 24/7, with doorstep pickup.` },
+              { question: `What does a Chennai to ${talukName} taxi cost?`, answer: route ? `The Chennai–${districtName} corridor starts at ₹${route.sedanFare.min.toLocaleString('en-IN')} for a sedan and ₹${route.suvFare.min.toLocaleString('en-IN')} for an SUV one-way; ${talukName} is quoted on the same corridor with the actual road distance applied.` : `Sedan one-way is ₹14/km and SUV ₹18/km, with driver bata of ₹400/day on round trips. Call for the exact ${talukName} quote.` },
+              { question: `Can I get a ${talukName} to Chennai airport drop?`, answer: `Yes — MAA airport drops from ${talukName} are available with flight-time tracking and a fixed, toll-inclusive fare confirmed before departure.` },
+            ],
+          };
         }
 
         if (!meta) { skipped++; continue; }
@@ -652,9 +740,10 @@ export function prerenderPlugin() {
           c: url,
           h: meta.h1 || meta.title,
           i: (meta.intro || meta.description || '').slice(0, 600),
+          ...(noindexPaths.has(pathname) ? { x: 1 } : {}),
         };
 
-        const html = renderHtml(template, url, meta, hubBlock, today);
+        const html = renderHtml(template, url, meta, hubBlock, today, { noindex: noindexPaths.has(pathname) });
 
         if (pathname === '/') {
           fs.writeFileSync(path.join(distDir, 'home.prerendered.html'), html, 'utf8');
@@ -741,7 +830,7 @@ export function prerenderPlugin() {
       //   • On `/` itself the static <title> in dist/index.html IS the correct
       //     homepage title, so no rewrite is needed for first-paint SEO.
       //   • react-helmet still owns per-route title/meta after hydration.
-      const externalScript = `(function(){try{var M=${manifestJson};window.__ROUTE_META__=M;var p=location.pathname.replace(/\\/+$/,'')||'/';var m=M[p];if(!m)return;if(m.r){var u=location.origin+m.r+location.search+location.hash;if(location.pathname!==m.r){location.replace(u);return;}}var DP='data-prerender';function up(sel,tag,attrs,text){var el=document.head.querySelector(sel);if(!el){el=document.createElement(tag);document.head.appendChild(el);}for(var k in attrs){el.setAttribute(k,attrs[k]);}el.setAttribute(DP,'1');if(text!=null){el.textContent=text;}return el;}var T=m['t'],D=m['d'],C=m['c'];up('title','title',{},T);document.title=T;up('meta[name="description"]','meta',{name:'description',content:D});up('link[rel="canonical"]','link',{rel:'canonical',href:C});up('meta[property="og:title"]','meta',{property:'og:title',content:T});up('meta[property="og:description"]','meta',{property:'og:description',content:D});up('meta[property="og:url"]','meta',{property:'og:url',content:C});up('meta[name="twitter:title"]','meta',{name:'twitter:title',content:T});up('meta[name="twitter:description"]','meta',{name:'twitter:description',content:D});if(m.h&&!document.getElementById('static-home-hero')){var CE=function(n){return document.createElement(n);};var TN=function(t){return document.createTextNode(t);};var EM=['booking','cabschennai.in'].join(String.fromCharCode(64));var TEL='+918428297982',TEL_D='+91 84282 97982';var d=CE('div');d.id='prerender-content';d.setAttribute(DP,'1');d.className='prerender-content';var h=CE('h1');h.className='prerender-h1';h.textContent=m.h;d.appendChild(h);var p1=CE('p');p1.className='prerender-intro';p1.textContent=m.i||m.d;d.appendChild(p1);var p2=CE('p');p2.className='prerender-contact';p2.appendChild(TN('Call '));var a1=CE('a');a1.href='tel:'+TEL;a1.textContent=TEL_D;a1.className='prerender-link';p2.appendChild(a1);p2.appendChild(TN(' or email '));var a2=CE('a');a2.href=['mai','lto:'].join('')+EM;a2.textContent=EM;a2.className='prerender-link';p2.appendChild(a2);p2.appendChild(TN(' to book.'));d.appendChild(p2);var root=document.getElementById('root');if(root&&root.parentNode){root.parentNode.insertBefore(d,root);}else{document.body.appendChild(d);}}}catch(e){}})();`;
+      const externalScript = `(function(){try{var M=${manifestJson};window.__ROUTE_META__=M;var p=location.pathname.replace(/\\/+$/,'')||'/';var m=M[p];if(!m)return;if(m.r){var u=location.origin+m.r+location.search+location.hash;if(location.pathname!==m.r){location.replace(u);return;}}var DP='data-prerender';function up(sel,tag,attrs,text){var el=document.head.querySelector(sel);if(!el){el=document.createElement(tag);document.head.appendChild(el);}for(var k in attrs){el.setAttribute(k,attrs[k]);}el.setAttribute(DP,'1');if(text!=null){el.textContent=text;}return el;}var T=m['t'],D=m['d'],C=m['c'];if(m.x){up('meta[name="robots"]','meta',{name:'robots',content:'noindex, follow'});}up('title','title',{},T);document.title=T;up('meta[name="description"]','meta',{name:'description',content:D});up('link[rel="canonical"]','link',{rel:'canonical',href:C});up('meta[property="og:title"]','meta',{property:'og:title',content:T});up('meta[property="og:description"]','meta',{property:'og:description',content:D});up('meta[property="og:url"]','meta',{property:'og:url',content:C});up('meta[name="twitter:title"]','meta',{name:'twitter:title',content:T});up('meta[name="twitter:description"]','meta',{name:'twitter:description',content:D});if(m.h&&!document.getElementById('static-home-hero')){var CE=function(n){return document.createElement(n);};var TN=function(t){return document.createTextNode(t);};var EM=['booking','cabschennai.in'].join(String.fromCharCode(64));var TEL='+918428297982',TEL_D='+91 84282 97982';var d=CE('div');d.id='prerender-content';d.setAttribute(DP,'1');d.className='prerender-content';var h=CE('h1');h.className='prerender-h1';h.textContent=m.h;d.appendChild(h);var p1=CE('p');p1.className='prerender-intro';p1.textContent=m.i||m.d;d.appendChild(p1);var p2=CE('p');p2.className='prerender-contact';p2.appendChild(TN('Call '));var a1=CE('a');a1.href='tel:'+TEL;a1.textContent=TEL_D;a1.className='prerender-link';p2.appendChild(a1);p2.appendChild(TN(' or email '));var a2=CE('a');a2.href=['mai','lto:'].join('')+EM;a2.textContent=EM;a2.className='prerender-link';p2.appendChild(a2);p2.appendChild(TN(' to book.'));d.appendChild(p2);var root=document.getElementById('root');if(root&&root.parentNode){root.parentNode.insertBefore(d,root);}else{document.body.appendChild(d);}}}catch(e){}})();`;
       fs.writeFileSync(path.join(distDir, 'prerender-manifest.js'), externalScript, 'utf8');
 
       const injectorTag = `<script defer src="/prerender-manifest.js"></script>`;
@@ -769,7 +858,14 @@ export function prerenderPlugin() {
         for (const [d, paths] of dupDescs) console.error(`  desc  x${paths.length} "${d.slice(0, 70)}…" → ${paths.join(', ')}`);
         throw new Error('[prerender] duplicate title/description detected — fix the route metadata source');
       }
+      const longTitles = [...seenTitles.keys()].filter(t => t.length > 60);
+      if (longTitles.length) {
+        console.error(`[prerender] ✗ ${longTitles.length} titles longer than 60 characters`);
+        for (const t of longTitles) console.error(`  ${t.length} chars → "${t}" (${seenTitles.get(t).join(', ')})`);
+        throw new Error('[prerender] over-length <title> detected — shorten the route metadata source');
+      }
       console.log('[prerender] ✓ no duplicate titles/descriptions across prerendered pages');
+      console.log(`[prerender] ✓ all ${seenTitles.size} titles are 60 characters or fewer`);
       console.log(`[prerender] wrote ${written} static HTML files (skipped ${skipped} of ${urls.length}). Root dist/index.html left neutral for SPA fallback.`);
 
     },
