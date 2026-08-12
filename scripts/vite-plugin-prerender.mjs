@@ -514,10 +514,16 @@ export function prerenderPlugin() {
       // Only the two canonical child sitemaps feed prerender. The legacy
       // sitemap-pages/-routes/-locations files are decommissioned empty
       // stubs (see scripts/generate-sitemaps.mjs) and must not be read.
-      const urls = Array.from(new Set([
+      const sitemapUrls = Array.from(new Set([
         ...readSitemapUrls(publicDir, 'sitemap-priority.xml'),
         ...readSitemapUrls(publicDir, 'sitemap-long-tail.xml'),
       ]));
+      const sitemapPaths = new Set(sitemapUrls.map(u => u.replace(SITE, '') || '/'));
+      // Long-tail routable URLs that are deliberately NOT in the sitemap
+      // (non-whitelisted TN districts + every taluk page). They stay live,
+      // so they must still carry their own title/description/canonical/H1
+      // and an explicit noindex — see noindexPaths below.
+      const noindexPaths = new Set();
 
       // Manifest of per-route metadata. Inlined into dist/index.html so the
       // SPA-fallback shell can set the right <title>/canonical/description
