@@ -91,7 +91,7 @@ const STATIC_PAGE_META = {
   '/routes': { title: '30+ Outstation Cab Routes from Chennai ₹15/km | Fixed Fare', description: 'Chennai outstation drop fares: Bangalore ₹4,900, Pondicherry ₹3,000, Tirupati ₹3,500, Madurai ₹6,900. Sedan/SUV/Tempo. WhatsApp instant confirm.', h1: 'Popular Routes from Chennai' },
   '/locations': { title: 'Chennai Cab Pickup Locations | 30+ Areas · Doorstep 24/7', description: 'Doorstep cab pickup from Anna Nagar, T.Nagar, OMR, Velachery, Adyar, Porur, ECR + 30 areas. Airport ₹800, outstation ₹15/km. WhatsApp instant book.', h1: 'Chennai Locality Cab Service' },
   '/service-network': {
-    title: 'Service Network Cabs Chennai | 30+ Localities · 23 Districts · 6 Airports',
+    title: 'Cabs Chennai Service Network | 30+ Areas · 23 Districts',
     description: 'Cabs Chennai service network — 30+ Chennai localities, 23 Tamil Nadu districts, 6 regional airports, railway hubs, industrial corridors, pilgrimage, medical & corporate travel from one dispatch.',
     h1: 'Service Network — Cabs Chennai Transportation Coverage',
     intro: 'Cabs Chennai operates a single, dispatch-managed transportation network that connects Chennai city, 30+ Chennai localities, 23 Tamil Nadu district hubs, six regional airports, major railway junctions, industrial corridors, pilgrimage circuits, medical destinations and corporate travel routes.',
