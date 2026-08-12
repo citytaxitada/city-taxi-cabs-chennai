@@ -615,8 +615,18 @@ export function prerenderPlugin() {
           const loc = localities.find(l => l.slug === slug);
           if (loc) {
             const zone = loc.zone ? ` · ${loc.zone}` : '';
+            // Titles must stay <= 60 chars WITHOUT the old blind .slice(60),
+            // which chopped words mid-way ("… | Airport & Outsta") on the
+            // long locality names. Degrade gracefully instead: drop the zone
+            // segment, then the suffix, until the title fits.
+            const localityTitle = [
+              `${loc.name} Cab Service${zone} | Airport & Outstation`,
+              `${loc.name} Cab Service | Airport & Outstation`,
+              `${loc.name} Cab Service | Chennai Airport Taxi`,
+              `${loc.name} Cab Service Chennai`,
+            ].find(t => t.length <= 60) || `${loc.name} Cab Service`;
             meta = {
-              title: `${loc.name} Cab Service${zone} | Airport & Outstation`.slice(0, 60),
+              title: localityTitle,
               description: `Book cabs from ${loc.name}, Chennai. Airport drops, outstation to ${loc.name === 'Tambaram' ? 'Tirupati & Pondicherry' : 'Tirupati, Pondicherry, Bangalore'}. Doorstep pickup, 24/7 service. Sedan, SUV, Tempo.`.slice(0, 160),
               h1: `Cab Service in ${loc.name}, Chennai`,
               intro: loc.description,
