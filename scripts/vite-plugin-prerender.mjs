@@ -533,7 +533,7 @@ export function prerenderPlugin() {
 
 
       // Use Vite's own ssr loader to import .ts data sources without a separate bundler
-      let routes = [], localities = [], routeContent = {}, reverseRoutes = {};
+      let routes = [], localities = [], routeContent = {}, reverseRoutes = {}, keepTnSlugs = [];
       try {
         const ssrServer = await createServer({
           server: { middlewareMode: true },
@@ -551,12 +551,38 @@ export function prerenderPlugin() {
           routeContent = rc.routeContentMap ?? {};
           const rr = await ssrServer.ssrLoadModule('/src/data/reverseRouteContent.ts');
           reverseRoutes = rr.reverseRouteMap ?? {};
+          const tn = await ssrServer.ssrLoadModule('/src/data/keepTnSlugs.ts');
+          keepTnSlugs = Array.from(tn.KEEP_TN_SLUGS ?? []);
         } finally {
           await ssrServer.close();
         }
       } catch (e) {
         console.warn('[prerender] data load failed, route/locality pages will use fallback:', e?.message);
       }
+
+      // ---- Long-tail coverage (root-cause fix, Aug 2026) -----------------
+      // Every routable URL that is NOT in the sitemap used to fall through
+      // `if (!meta) skip`, so Lovable's SPA fallback served dist/index.html
+      // verbatim: homepage <title>, homepage description, homepage H1, no
+      // canonical and robots=index,follow. That single gap produced the
+      // Semrush "duplicate content", "duplicate meta description",
+      // "missing title" and "missing H1" clusters at once.
+      // Extend the prerender input set with the live TN district/taluk
+      // inventory (localities are already fully covered by the sitemap).
+      const extraUrls = [];
+      for (const slug of keepTnSlugs) {
+        const p = `/tamil-nadu/${slug}`;
+        if (sitemapPaths.has(p)) continue;
+        noindexPaths.add(p);
+        extraUrls.push(`${SITE}${p}`);
+      }
+      for (const loc of localities) {
+        const p = `/chennai/${loc.slug}`;
+        if (sitemapPaths.has(p)) continue;
+        noindexPaths.add(p);
+        extraUrls.push(`${SITE}${p}`);
+      }
+      const urls = Array.from(new Set([...sitemapUrls, ...extraUrls]));
 
 
       // Build the comprehensive crawl-graph block ONCE from the loaded data.
