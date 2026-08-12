@@ -433,7 +433,7 @@ function buildComprehensiveHubBlock(routes, localities) {
   </nav>`;
 }
 
-function renderHtml(template, url, meta, hubBlock, today) {
+function renderHtml(template, url, meta, hubBlock, today, opts = {}) {
   // Every emitted SEO tag is marked data-prerender="1" so the cleanup hook
   // in src/main.tsx can remove them after react-helmet commits its own
   // tags — prevents the "multiple meta descriptions" duplicate that Bing
