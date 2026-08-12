@@ -659,6 +659,40 @@ export function prerenderPlugin() {
               { question: `Can I book a one-way drop from Chennai to ${name}?`, answer: `Yes — one-way drops are available 24/7. You only pay for the outbound leg, not the empty return.` },
             ],
           };
+        } else if (pathname.startsWith('/tamil-nadu/') && pathname.split('/').length === 4) {
+          // TN taluk / town pages, e.g. /tamil-nadu/coimbatore/pollachi.
+          // These are live routes that were never prerendered, so the SPA
+          // fallback served them the HOMEPAGE title/description/H1 — the
+          // single defect behind the Semrush duplicate-content, duplicate
+          // meta-description, missing-title and missing-H1 clusters.
+          const [, , districtSlug, talukSlug] = pathname.split('/');
+          const titleCase = s => s.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+          const talukName = titleCase(talukSlug);
+          const districtName = titleCase(districtSlug);
+          const route = routes.find(r => r.id === `chennai-${districtSlug}`);
+          const farePart = route ? `Sedan from ₹${route.sedanFare.min.toLocaleString('en-IN')}, SUV from ₹${route.suvFare.min.toLocaleString('en-IN')}.` : 'Sedan, SUV and Tempo Traveller available.';
+          meta = {
+            title: [
+              `${talukName} Taxi, ${districtName} District | Chennai Cab`,
+              `${talukName} Taxi | ${districtName} District Cab`,
+              `${talukName} Cab Service, ${districtName}`,
+            ].find(t => t.length <= 60) || `${talukName} Cab Service`,
+            description: `Chennai to ${talukName} cab in ${districtName} district. ${farePart} One-way drop, round trip, airport pickup, 24/7 booking with verified drivers.`.slice(0, 160),
+            h1: `Chennai to ${talukName} Taxi (${districtName} District)`,
+            intro: `City Cabs runs outstation cabs between Chennai and ${talukName} in ${districtName} district, Tamil Nadu. ${route ? `The Chennai–${districtName} corridor is ${route.distanceDisplay} and takes about ${route.duration}; ${talukName} pickups and drops are handled on the same corridor.` : `${talukName} is served through the Chennai–${districtName} corridor.`} Sedans (Swift Dzire, Etios), SUVs (Innova Crysta, Ertiga) and 12-seat Tempo Travellers are available with police-verified chauffeurs, GPS tracking and GST invoices. Choose a one-way drop with no return fare, a round trip at 250 km/day minimum, or a multi-day package for temple, business and family travel around ${talukName}. Chennai airport (MAA) pickups and drops are available 24/7 on +91 84282 97982.`,
+            highlights: [
+              `${talukName} — ${districtName} district, Tamil Nadu`,
+              route ? `Chennai–${districtName}: ${route.distanceDisplay} · ~${route.duration}` : `Served on the Chennai–${districtName} corridor`,
+              'One-way drop · round trip · multi-day packages',
+              'Sedan, SUV & 12-seat Tempo Traveller',
+              'MAA airport pickup & drop, 24/7 booking',
+            ],
+            faqs: [
+              { question: `Do you provide a cab from Chennai to ${talukName}?`, answer: `Yes. City Cabs operates one-way drops and round trips between Chennai and ${talukName} in ${districtName} district, 24/7, with doorstep pickup.` },
+              { question: `What does a Chennai to ${talukName} taxi cost?`, answer: route ? `The Chennai–${districtName} corridor starts at ₹${route.sedanFare.min.toLocaleString('en-IN')} for a sedan and ₹${route.suvFare.min.toLocaleString('en-IN')} for an SUV one-way; ${talukName} is quoted on the same corridor with the actual road distance applied.` : `Sedan one-way is ₹14/km and SUV ₹18/km, with driver bata of ₹400/day on round trips. Call for the exact ${talukName} quote.` },
+              { question: `Can I get a ${talukName} to Chennai airport drop?`, answer: `Yes — MAA airport drops from ${talukName} are available with flight-time tracking and a fixed, toll-inclusive fare confirmed before departure.` },
+            ],
+          };
         }
 
         if (!meta) { skipped++; continue; }
@@ -674,9 +708,10 @@ export function prerenderPlugin() {
           c: url,
           h: meta.h1 || meta.title,
           i: (meta.intro || meta.description || '').slice(0, 600),
+          ...(noindexPaths.has(pathname) ? { x: 1 } : {}),
         };
 
-        const html = renderHtml(template, url, meta, hubBlock, today);
+        const html = renderHtml(template, url, meta, hubBlock, today, { noindex: noindexPaths.has(pathname) });
 
         if (pathname === '/') {
           fs.writeFileSync(path.join(distDir, 'home.prerendered.html'), html, 'utf8');
