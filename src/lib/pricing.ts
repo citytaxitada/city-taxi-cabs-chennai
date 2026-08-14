@@ -31,6 +31,8 @@ export const normalizeService = (s: string): FareService => {
   if (key === "outstation_roundtrip" || key === "outstation_round_trip" || key === "fullday")
     return "outstation_roundtrip";
   if (key === "airport_transfer" || key === "airport") return "airport_transfer";
+  // Luxury is an outstation one-way product (premium fleet), not a local rental.
+  if (key === "luxury") return "outstation_oneway";
   return "local_package";
 };
 

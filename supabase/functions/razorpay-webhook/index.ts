@@ -73,13 +73,19 @@ Deno.serve(async (req) => {
 
     if (captured) {
       const paid = (Number(payment?.amount) || 0) / 100;
+      const { data: booking } = await supabase
+        .from('bookings')
+        .select('total_fare')
+        .eq('id', order.booking_id)
+        .maybeSingle();
+      const total = Number(booking?.total_fare) || 0;
       await supabase.from('bookings').update({
-        payment_status: paid >= Number(order.amount) ? 'paid' : 'partially_paid',
+        payment_status: total > 0 && paid < total ? 'partially_paid' : 'paid',
         payment_method: 'online',
         payment_transaction_id: payment?.id ?? null,
         paid_amount: paid,
       }).eq('id', order.booking_id);
-      console.log(`Booking ${order.booking_id} marked paid (₹${paid})`);
+      console.log(`Booking ${order.booking_id} payment captured (₹${paid} of ₹${total})`);
     } else if (failed) {
       await supabase.from('bookings')
         .update({ payment_status: 'failed' })
