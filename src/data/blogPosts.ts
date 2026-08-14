@@ -691,9 +691,10 @@ export const blogPosts: BlogPost[] = [
         'All fares below are one-way drop, inclusive of inter-state permit, toll (one toll plaza at Tada, ~₹85) and GST. No surge, no late-night premium beyond the standard ₹150 night charge (11 PM–5 AM). Driver bata is not charged on one-way drops.',
       ], list: [
         'Chennai Airport (MAA, Terminal 1 & 4) ↔ Sri City — Sedan ₹3,000 · SUV ₹4,500 · Tempo Traveller (12-seat) ₹6,500',
-        'MGR Chennai Central Railway Station ↔ Sri City — Sedan ₹2,500 · SUV ₹3,800 · Tempo ₹6,200',
-        'Chennai Egmore ↔ Sri City — Sedan ₹2,600 · SUV ₹3,900',
-        'Koyambedu CMBT ↔ Sri City — Sedan ₹2,500 · SUV ₹3,800',
+        'MGR Chennai Central Railway Station ↔ Sri City — Sedan ₹3,000 · SUV ₹4,500 · Tempo ₹6,500',
+        'Chennai Egmore ↔ Sri City — Sedan ₹3,000 · SUV ₹4,500',
+        'Koyambedu CMBT ↔ Sri City — Sedan ₹3,000 · SUV ₹4,500',
+
         'T Nagar / Nungambakkam ↔ Sri City — Sedan ₹2,700 · SUV ₹4,000',
         'Anna Nagar ↔ Sri City — Sedan ₹2,600 · SUV ₹3,900',
         'OMR (Tidel Park / Sholinganallur) ↔ Sri City — Sedan ₹3,200 · SUV ₹4,600',
