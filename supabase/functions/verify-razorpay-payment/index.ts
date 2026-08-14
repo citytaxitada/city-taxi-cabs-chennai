@@ -61,11 +61,21 @@ Deno.serve(async (req) => {
       .update({ status: 'paid', provider_payment_id: razorpay_payment_id })
       .eq('id', order.id);
 
+    // Advance payments must NOT be stamped as fully paid — compare against the trip total.
+    const { data: booking } = await supabase
+      .from('bookings')
+      .select('total_fare, paid_amount')
+      .eq('id', order.booking_id)
+      .maybeSingle();
+
+    const total = Number(booking?.total_fare) || 0;
+    const paidAmount = (Number(booking?.paid_amount) || 0) + Number(order.amount);
+
     await supabase.from('bookings').update({
-      payment_status: 'paid',
+      payment_status: total > 0 && paidAmount < total ? 'partially_paid' : 'paid',
       payment_method: 'online',
       payment_transaction_id: razorpay_payment_id,
-      paid_amount: Number(order.amount),
+      paid_amount: paidAmount,
     }).eq('id', order.booking_id);
 
     return new Response(JSON.stringify({ verified: true }), {
