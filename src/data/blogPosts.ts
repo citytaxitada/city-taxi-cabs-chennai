@@ -694,7 +694,6 @@ export const blogPosts: BlogPost[] = [
         'MGR Chennai Central Railway Station ↔ Sri City — Sedan ₹3,000 · SUV ₹4,500 · Tempo ₹6,500',
         'Chennai Egmore ↔ Sri City — Sedan ₹3,000 · SUV ₹4,500',
         'Koyambedu CMBT ↔ Sri City — Sedan ₹3,000 · SUV ₹4,500',
-
         'T Nagar / Nungambakkam ↔ Sri City — Sedan ₹2,700 · SUV ₹4,000',
         'Anna Nagar ↔ Sri City — Sedan ₹2,600 · SUV ₹3,900',
         'OMR (Tidel Park / Sholinganallur) ↔ Sri City — Sedan ₹3,200 · SUV ₹4,600',
