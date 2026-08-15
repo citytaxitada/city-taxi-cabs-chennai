@@ -19,6 +19,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createServer } from 'vite';
+import { classifyRoutes, UTILITY_ROUTES, isPrivatePath } from './lib/route-inventory.mjs';
+
 
 const SITE = 'https://cabschennai.in';
 
@@ -843,7 +845,27 @@ export function prerenderPlugin() {
 
 
 
+      // ---- UTILITY / SYSTEM routes --------------------------------------
+      // Routable, publicly reachable, but deliberately NOT part of the SEO
+      // surface (they already pass `noIndex` to <SEOHead />). They still need
+      // their own manifest entry + document so they never inherit the
+      // homepage shell's title/description. Metadata mirrors what the React
+      // page renders — no SEO content is invented, robots.txt is unchanged.
+      let utilityWritten = 0;
+      for (const [p, u] of Object.entries(UTILITY_ROUTES)) {
+        if (META_MANIFEST[p]) continue;
+        META_MANIFEST[p] = { t: u.title, d: u.description, c: `${SITE}${p}`, x: 1 };
+        const doc = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escHtml(u.title)}</title><meta name="robots" content="noindex, follow"><meta name="description" content="${escHtml(u.description)}"><link rel="canonical" href="${SITE}${p}"></head><body><h1>${escHtml(u.h1)}</h1><p>${escHtml(u.description)}</p><p><a href="${SITE}/">City Cabs Chennai home</a></p></body></html>`;
+        const rel = p.replace(/^\//, '');
+        fs.mkdirSync(path.join(distDir, rel), { recursive: true });
+        fs.writeFileSync(path.join(distDir, rel, 'index.html'), doc, 'utf8');
+        fs.writeFileSync(path.join(distDir, rel + '.html'), doc, 'utf8');
+        utilityWritten++;
+      }
+      console.log(`[prerender] utility/system routes covered: ${utilityWritten}`);
+
       // ---- Inject the manifest + synchronous head-injector into ROOT dist/index.html ----
+
       // CRITICAL: this runs at the TOP of <head>, BEFORE any other <title>/<meta>,
       // and uses document.write so per-route title/canonical/description become part
       // of the initial HTML parse stream that Googlebot's first-pass (non-rendered)
