@@ -782,10 +782,12 @@ export function prerenderPlugin() {
         '/book': '/cab-booking-chennai',
         '/booking': '/cab-booking-chennai',
       };
-      for (const [from, to] of Object.entries(SOFT_404_REDIRECTS)) {
+      // Shared emitter — used by BOTH the legacy soft-404 list above and the
+      // data-driven retired-TN-slug family below. One rule, no per-URL patches.
+      const emitRedirectDoc = (from, to) => {
         const targetMeta = META_MANIFEST[to] || { t: 'Cab Booking Chennai', d: 'Book cabs in Chennai.', c: `${SITE}${to}` };
         META_MANIFEST[from] = { t: targetMeta.t, d: targetMeta.d, c: `${SITE}${to}`, r: to };
-        // Also emit a hard-redirect HTML file at dist/<from>/index.html and
+        // Emit a hard-redirect HTML file at dist/<from>/index.html and
         // dist/<from>.html so any direct fetch (Googlebot's first pass on the
         // legacy URL) sees a real meta-refresh + canonical → target URL, even
         // if Lovable's SPA fallback bypasses the nested file. Cheap, idempotent.
@@ -795,7 +797,57 @@ export function prerenderPlugin() {
         fs.mkdirSync(path.dirname(nested), { recursive: true });
         fs.writeFileSync(nested, redirectHtml, 'utf8');
         fs.writeFileSync(path.join(distDir, rel + '.html'), redirectHtml, 'utf8');
+      };
+      for (const [from, to] of Object.entries(SOFT_404_REDIRECTS)) emitRedirectDoc(from, to);
+
+      // ---- Retired Tamil Nadu taluk slugs (Aug 2026 root-cause fix) -------
+      // The 256 slugs in DROP_TN_SLUGS were retired from the index but stayed
+      // routable, so every one of them answered with a bare 200 SPA shell
+      // (Soft 404) until React hydrated and client-redirected. Classification
+      // lives in scripts/lib/tn-retired-slugs.mjs and resolves ONE
+      // semantically relevant destination per slug (Chennai locality page for
+      // verified Chennai-district entities, otherwise the administrative
+      // parent district page). No homepage/generic redirects, no invented
+      // destinations.
+      //
+      // HTTP-status note: Lovable hosting serves dist/ statically with an SPA
+      // fallback and does not process _redirects/_headers/netlify.toml, so the
+      // build CANNOT emit a real 404/410. Class-2 URLs (currently zero) get a
+      // 200 document carrying noindex,follow — which is a 200, not a 410.
+      let tnRedirected = 0, tnGone = 0, tnSkipped = 0;
+      try {
+        const { classifyRetiredTnSlugs } = await import('./lib/tn-retired-slugs.mjs');
+        for (const r of classifyRetiredTnSlugs(projectRoot, SITE)) {
+          if (r.cls === 1 && r.target) {
+            // Guard: never chain (destination must not itself be a redirect),
+            // never loop, never point at the homepage or a generic hub.
+            const destEntry = META_MANIFEST[r.target];
+            if (!destEntry) { tnSkipped++; console.warn(`[prerender] retired slug ${r.from}: destination ${r.target} not prerendered — left untouched`); continue; }
+            if (destEntry.r) { tnSkipped++; console.warn(`[prerender] retired slug ${r.from}: destination ${r.target} is itself a redirect — left untouched`); continue; }
+            if (r.target === r.from || r.target === '/' || r.target === '/tamil-nadu') { tnSkipped++; console.warn(`[prerender] retired slug ${r.from}: refused generic/loop destination ${r.target}`); continue; }
+            emitRedirectDoc(r.from, r.target);
+            tnRedirected++;
+          } else if (r.cls === 2) {
+            // Genuinely gone, no relevant destination. Best available signal on
+            // static hosting: 200 + noindex,follow, canonical omitted, no
+            // invented redirect target.
+            const goneHtml = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Page no longer available | City Cabs Chennai</title><meta name="robots" content="noindex, follow"><meta name="description" content="This Tamil Nadu location page is no longer published. Browse live Tamil Nadu taxi routes on City Cabs Chennai."></head><body><h1>Page no longer available</h1><p>This location page has been retired. See <a href="${SITE}/tamil-nadu">Tamil Nadu taxi coverage</a>.</p></body></html>`;
+            META_MANIFEST[r.from] = { t: 'Page no longer available | City Cabs Chennai', d: 'This Tamil Nadu location page is no longer published.', c: `${SITE}${r.from}`, x: 1 };
+            const rel = r.from.replace(/^\//, '');
+            fs.mkdirSync(path.join(distDir, rel), { recursive: true });
+            fs.writeFileSync(path.join(distDir, rel, 'index.html'), goneHtml, 'utf8');
+            fs.writeFileSync(path.join(distDir, rel + '.html'), goneHtml, 'utf8');
+            tnGone++;
+          } else {
+            tnSkipped++;
+          }
+        }
+        console.log(`[prerender] retired TN slugs: ${tnRedirected} redirected, ${tnGone} gone (200+noindex), ${tnSkipped} untouched`);
+      } catch (e) {
+        console.warn('[prerender] retired TN slug pass skipped:', e?.message);
       }
+
+
 
       // ---- Inject the manifest + synchronous head-injector into ROOT dist/index.html ----
       // CRITICAL: this runs at the TOP of <head>, BEFORE any other <title>/<meta>,
