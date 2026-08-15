@@ -980,7 +980,7 @@ export function prerenderPlugin() {
       // The DOM content-injection branch is additionally guarded on an empty
       // #root so it can never insert markup after React has hydrated (that
       // guard is what keeps CLS at 0 — without it the A/B measured 0.49).
-      const injectorTag = `<script>addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.src='/prerender-manifest.js';document.head.appendChild(s)},200)})</script>`;
+      const injectorTag = `<script>addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.src='/prerender-manifest.js';document.head.append(s)},200)})</script>`;
 
       let rootHtml = fs.readFileSync(templatePath, 'utf8');
       // Remove any prior injection (idempotent rebuilds) — old inline markers.
