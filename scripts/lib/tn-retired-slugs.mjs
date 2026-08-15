@@ -80,7 +80,12 @@ export function classifyRetiredTnSlugs(root, site = 'https://cabschennai.in') {
     nameCount.set(taluk, (nameCount.get(taluk) || 0) + 1);
   }
 
-  const isLiveIndexable = (p) => sitemap.has(p);
+  // A destination is usable when it is a real prerendered page in this build.
+  // Sitemap membership additionally means it is indexable; district pages
+  // outside the indexable whitelist stay live with noindex,follow by policy —
+  // they are still the correct semantic destination for their taluks.
+  const isIndexable = (p) => sitemap.has(p);
+  const isLive = (p) => sitemap.has(p) || keep.has(p.replace('/tamil-nadu/', '')) || localities.has(p.replace('/chennai/', ''));
 
   const out = [];
   for (const slug of drop) {
@@ -89,7 +94,7 @@ export function classifyRetiredTnSlugs(root, site = 'https://cabschennai.in') {
 
     // class 3 — still valid, must not be retired at all
     if (keep.has(slug) || sitemap.has(from)) {
-      out.push({ slug, from, cls: 3, target: '', reason: 'still in keep-list/sitemap — retained, untouched' });
+      out.push({ slug, from, cls: 3, target: '', indexable: true, reason: 'still in keep-list/sitemap — retained, untouched' });
       continue;
     }
 
@@ -98,8 +103,8 @@ export function classifyRetiredTnSlugs(root, site = 'https://cabschennai.in') {
     // same-named taluk elsewhere can never borrow this destination.
     if (district === 'chennai' && taluk && localities.has(taluk)) {
       const target = `/chennai/${taluk}`;
-      if (appPaths.has('/chennai/:locality') && isLiveIndexable(target)) {
-        out.push({ slug, from, cls: 1, target, reason: 'verified entity: Chennai locality page for the same place' });
+      if (appPaths.has('/chennai/:locality') && isLive(target)) {
+        out.push({ slug, from, cls: 1, target, indexable: isIndexable(target), reason: 'verified entity: Chennai locality page for the same place' });
         continue;
       }
     }
@@ -107,8 +112,8 @@ export function classifyRetiredTnSlugs(root, site = 'https://cabschennai.in') {
     // class 1b — dedicated outstation route page for exactly this taluk name
     if (taluk && nameCount.get(taluk) === 1) {
       for (const cand of [`/chennai-to-${taluk}-taxi`, `/${taluk}-to-chennai-taxi`]) {
-        if (appPaths.has(cand) && isLiveIndexable(cand)) {
-          out.push({ slug, from, cls: 1, target: cand, reason: 'dedicated route page for the same destination entity' });
+        if (appPaths.has(cand) && isLive(cand)) {
+          out.push({ slug, from, cls: 1, target: cand, indexable: isIndexable(cand), reason: 'dedicated route page for the same destination entity' });
           break;
         }
       }
@@ -117,13 +122,13 @@ export function classifyRetiredTnSlugs(root, site = 'https://cabschennai.in') {
 
     // class 1c — administrative parent district (retained + indexable)
     const districtPath = `/tamil-nadu/${district}`;
-    if (district && keep.has(district) && isLiveIndexable(districtPath)) {
-      out.push({ slug, from, cls: 1, target: districtPath, reason: 'administrative parent district page (retained, indexable)' });
+    if (district && keep.has(district) && isLive(districtPath)) {
+      out.push({ slug, from, cls: 1, target: districtPath, indexable: isIndexable(districtPath), reason: isIndexable(districtPath) ? 'administrative parent district page (retained, indexable)' : 'administrative parent district page (retained, live, noindex by crawl-budget policy)' });
       continue;
     }
 
     // class 2 — no semantically relevant live destination
-    out.push({ slug, from, cls: 2, target: '', reason: 'no semantically relevant live destination' });
+    out.push({ slug, from, cls: 2, target: '', indexable: false, reason: 'no semantically relevant live destination' });
   }
   return out;
 }
