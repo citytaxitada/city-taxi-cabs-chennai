@@ -49,7 +49,7 @@ export function loadLocalitySlugs(root) {
 
 export function loadAppRoutePaths(root) {
   const src = readIfExists(path.join(root, 'src/App.tsx'));
-  return new Set([...src.matchAll(/path="(\/[^"*:]*)"/g)].map((m) => m[1]));
+  return new Set([...src.matchAll(/path="(\/[^"*]*)"/g)].map((m) => m[1]));
 }
 
 export function loadSitemapPaths(root, site = 'https://cabschennai.in') {

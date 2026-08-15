@@ -22,7 +22,6 @@ no destination is invented for it.
 
 ## Destination distribution (class 1)
 
-- `/tamil-nadu/chennai` — 16 URL(s)
 - `/tamil-nadu/salem` — 13 URL(s)
 - `/tamil-nadu/pudukkottai` — 11 URL(s)
 - `/tamil-nadu/thiruvannamalai` — 11 URL(s)
@@ -35,6 +34,7 @@ no destination is invented for it.
 - `/tamil-nadu/coimbatore` — 8 URL(s)
 - `/tamil-nadu/sivaganga` — 8 URL(s)
 - `/tamil-nadu/villupuram` — 8 URL(s)
+- `/tamil-nadu/chennai` — 7 URL(s)
 - `/tamil-nadu/madurai` — 7 URL(s)
 - `/tamil-nadu/namakkal` — 7 URL(s)
 - `/tamil-nadu/ramanathapuram` — 7 URL(s)
@@ -59,6 +59,15 @@ no destination is invented for it.
 - `/tamil-nadu/mayiladuthurai` — 3 URL(s)
 - `/tamil-nadu/perambalur` — 3 URL(s)
 - `/tamil-nadu/tirupathur` — 3 URL(s)
+- `/chennai/adyar` — 1 URL(s)
+- `/chennai/anna-nagar` — 1 URL(s)
+- `/chennai/egmore` — 1 URL(s)
+- `/chennai/guindy` — 1 URL(s)
+- `/chennai/mylapore` — 1 URL(s)
+- `/chennai/perambur` — 1 URL(s)
+- `/chennai/sholinganallur` — 1 URL(s)
+- `/chennai/t-nagar` — 1 URL(s)
+- `/chennai/velachery` — 1 URL(s)
 
 ## Verification
 
