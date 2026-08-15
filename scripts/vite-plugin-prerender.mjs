@@ -488,13 +488,19 @@ function buildComprehensiveHubBlock(routes, localities, indexablePaths = []) {
 
 
 function renderHtml(template, url, meta, hubBlock, today, opts = {}) {
-  // Every emitted SEO tag is marked data-prerender="1" so the cleanup hook
-  // in src/main.tsx can remove them after react-helmet commits its own
-  // tags — prevents the "multiple meta descriptions" duplicate that Bing
-  // and Google flag when a static prerendered meta survives alongside
+  // Every emitted SEO tag EXCEPT <title> is marked data-prerender="1" so the
+  // cleanup hook in src/main.tsx can remove them after react-helmet commits
+  // its own tags — prevents the "multiple meta descriptions" duplicate that
+  // Bing and Google flag when a static prerendered meta survives alongside
   // Helmet's per-route meta on JS-executing crawlers.
+  // <title> is deliberately NOT marked: react-helmet mutates the existing
+  // title node in place (it does not replace it like meta/link), so the
+  // attribute would survive onto the live Helmet-owned title and the cleanup
+  // pass would delete the page's only title element (PSI Aug 2026:
+  // "Document does not have a title element").
   const headInject = `
-    <title data-prerender="1">${escHtml(meta.title)}</title>
+    <title>${escHtml(meta.title)}</title>
+
     <meta name="description" content="${escHtml(meta.description)}" data-prerender="1" />
     <link rel="canonical" href="${url}" data-prerender="1" />
     <meta property="og:title" content="${escHtml(meta.title)}" data-prerender="1" />
@@ -960,7 +966,7 @@ export function prerenderPlugin() {
       //   • On `/` itself the static <title> in dist/index.html IS the correct
       //     homepage title, so no rewrite is needed for first-paint SEO.
       //   • react-helmet still owns per-route title/meta after hydration.
-      const externalScript = `(function(){try{var M=${manifestJson};window.__ROUTE_META__=M;var p=location.pathname.replace(/\\/+$/,'')||'/';var m=M[p];if(!m)return;if(m.r){var u=location.origin+m.r+location.search+location.hash;if(location.pathname!==m.r){location.replace(u);return;}}var DP='data-prerender';function up(sel,tag,attrs,text){var el=document.head.querySelector(sel);if(!el){el=document.createElement(tag);document.head.appendChild(el);}for(var k in attrs){el.setAttribute(k,attrs[k]);}el.setAttribute(DP,'1');if(text!=null){el.textContent=text;}return el;}var T=m['t'],D=m['d'],C=m['c'];if(m.x){up('meta[name="robots"]','meta',{name:'robots',content:'noindex, follow'});}up('title','title',{},T);document.title=T;up('meta[name="description"]','meta',{name:'description',content:D});up('link[rel="canonical"]','link',{rel:'canonical',href:C});up('meta[property="og:title"]','meta',{property:'og:title',content:T});up('meta[property="og:description"]','meta',{property:'og:description',content:D});up('meta[property="og:url"]','meta',{property:'og:url',content:C});up('meta[name="twitter:title"]','meta',{name:'twitter:title',content:T});up('meta[name="twitter:description"]','meta',{name:'twitter:description',content:D});if(m.h&&!document.getElementById('static-home-hero')){var CE=function(n){return document.createElement(n);};var TN=function(t){return document.createTextNode(t);};var EM=['booking','cabschennai.in'].join(String.fromCharCode(64));var TEL='+918428297982',TEL_D='+91 84282 97982';var d=CE('div');d.id='prerender-content';d.setAttribute(DP,'1');d.className='prerender-content';var h=CE('h1');h.className='prerender-h1';h.textContent=m.h;d.appendChild(h);var p1=CE('p');p1.className='prerender-intro';p1.textContent=m.i||m.d;d.appendChild(p1);var p2=CE('p');p2.className='prerender-contact';p2.appendChild(TN('Call '));var a1=CE('a');a1.href='tel:'+TEL;a1.textContent=TEL_D;a1.className='prerender-link';p2.appendChild(a1);p2.appendChild(TN(' or email '));var a2=CE('a');a2.href=['mai','lto:'].join('')+EM;a2.textContent=EM;a2.className='prerender-link';p2.appendChild(a2);p2.appendChild(TN(' to book.'));d.appendChild(p2);var root=document.getElementById('root');if(root&&root.parentNode){root.parentNode.insertBefore(d,root);}else{document.body.appendChild(d);}}}catch(e){}})();`;
+      const externalScript = `(function(){try{var M=${manifestJson};window.__ROUTE_META__=M;var p=location.pathname.replace(/\\/+$/,'')||'/';var m=M[p];if(!m)return;if(m.r){var u=location.origin+m.r+location.search+location.hash;if(location.pathname!==m.r){location.replace(u);return;}}var DP='data-prerender';function up(sel,tag,attrs,text,nomark){var el=document.head.querySelector(sel);if(!el){el=document.createElement(tag);document.head.appendChild(el);}for(var k in attrs){el.setAttribute(k,attrs[k]);}if(nomark){el.removeAttribute(DP);}else{el.setAttribute(DP,'1');}if(text!=null){el.textContent=text;}return el;}var T=m['t'],D=m['d'],C=m['c'];if(m.x){up('meta[name="robots"]','meta',{name:'robots',content:'noindex, follow'});}up('title','title',{},T,1);document.title=T;up('meta[name="description"]','meta',{name:'description',content:D});up('link[rel="canonical"]','link',{rel:'canonical',href:C});up('meta[property="og:title"]','meta',{property:'og:title',content:T});up('meta[property="og:description"]','meta',{property:'og:description',content:D});up('meta[property="og:url"]','meta',{property:'og:url',content:C});up('meta[name="twitter:title"]','meta',{name:'twitter:title',content:T});up('meta[name="twitter:description"]','meta',{name:'twitter:description',content:D});if(m.h&&!document.getElementById('static-home-hero')){var CE=function(n){return document.createElement(n);};var TN=function(t){return document.createTextNode(t);};var EM=['booking','cabschennai.in'].join(String.fromCharCode(64));var TEL='+918428297982',TEL_D='+91 84282 97982';var d=CE('div');d.id='prerender-content';d.setAttribute(DP,'1');d.className='prerender-content';var h=CE('h1');h.className='prerender-h1';h.textContent=m.h;d.appendChild(h);var p1=CE('p');p1.className='prerender-intro';p1.textContent=m.i||m.d;d.appendChild(p1);var p2=CE('p');p2.className='prerender-contact';p2.appendChild(TN('Call '));var a1=CE('a');a1.href='tel:'+TEL;a1.textContent=TEL_D;a1.className='prerender-link';p2.appendChild(a1);p2.appendChild(TN(' or email '));var a2=CE('a');a2.href=['mai','lto:'].join('')+EM;a2.textContent=EM;a2.className='prerender-link';p2.appendChild(a2);p2.appendChild(TN(' to book.'));d.appendChild(p2);var root=document.getElementById('root');if(root&&root.parentNode){root.parentNode.insertBefore(d,root);}else{document.body.appendChild(d);}}}catch(e){}})();`;
       fs.writeFileSync(path.join(distDir, 'prerender-manifest.js'), externalScript, 'utf8');
 
       const injectorTag = `<script defer src="/prerender-manifest.js"></script>`;
