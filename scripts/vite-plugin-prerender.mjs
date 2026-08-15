@@ -973,6 +973,18 @@ export function prerenderPlugin() {
       if (rootHtml.includes('</head>')) {
         rootHtml = rootHtml.replace('</head>', `    ${marker}\n</head>`);
       }
+      // ---- Homepage static link graph (Aug 2026 P1 fix) -------------------
+      // dist/index.html is the SERVED homepage and used to emit zero internal
+      // page links, so a non-JS crawl starting at `/` was a dead end (static
+      // crawl depth 0, 172/173 indexable URLs unreachable). The same hub block
+      // every other prerendered page already carries is appended here. It is
+      // off-screen, stamped data-prerender="1", and removed by the cleanup in
+      // src/main.tsx once react-helmet/React hydrate — no visual, LCP or head
+      // metadata change to the homepage.
+      rootHtml = rootHtml.replace(/<!--PRERENDER_HUB_START-->[\s\S]*?<!--PRERENDER_HUB_END-->/g, '');
+      if (rootHtml.includes('</body>')) {
+        rootHtml = rootHtml.replace('</body>', `<!--PRERENDER_HUB_START-->${hubBlock}<!--PRERENDER_HUB_END--></body>`);
+      }
       fs.writeFileSync(templatePath, rootHtml, 'utf8');
       const extKb = (externalScript.length / 1024).toFixed(1);
       console.log(`[prerender] externalised route manifest to /prerender-manifest.js (${Object.keys(META_MANIFEST).length} entries, ${extKb} KB, deferred)`);
