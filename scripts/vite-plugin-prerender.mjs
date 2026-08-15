@@ -459,31 +459,31 @@ function labelForPath(p) {
  */
 function buildComprehensiveHubBlock(routes, localities, indexablePaths = []) {
   const seen = new Set(['/']);
-  const li = (href, label) => {
+  // Compact anchor markup (no <ul>/<li> scaffolding) — the homepage carries
+  // this block too and dist/index.html is under a hard KB perf budget.
+  const a = (href, label) => {
     if (seen.has(href)) return '';
     seen.add(href);
-    return `<li><a href="${href}">${escHtml(label)}</a></li>`;
+    return `<a href="${href}">${escHtml(label)}</a>`;
   };
   const routeLinks = routes
-    .map(r => li(`/chennai-to-${r.id.replace(/^chennai-/, '')}-taxi`, `Chennai to ${r.to} taxi`))
+    .map(r => a(`/chennai-to-${r.id.replace(/^chennai-/, '')}-taxi`, `Chennai to ${r.to} taxi`))
     .join('');
   const localityLinks = localities
-    .map(l => li(`/chennai/${l.slug}`, `${l.name} cab service`))
+    .map(l => a(`/chennai/${l.slug}`, `${l.name} cab service`))
     .join('');
   const tnLinks = TN_HUB_LINKS
-    .map(([s, n]) => li(`/tamil-nadu/${s}`, `Cabs in ${n}`))
+    .map(([s, n]) => a(`/tamil-nadu/${s}`, `Cabs in ${n}`))
     .join('');
   // Everything else that is indexable but not part of the three families above.
-  const otherLinks = indexablePaths
-    .map(p => li(p, labelForPath(p)))
-    .join('');
+  const otherLinks = indexablePaths.map(p => a(p, labelForPath(p))).join('');
   // Hidden but crawlable — Googlebot reads it, users don't see clutter.
-  return `<nav aria-label="Site link graph" data-prerender="1" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
-    <h2>All Chennai outstation routes</h2><ul>${routeLinks}</ul>
-    <h2>All Chennai pickup areas</h2><ul>${localityLinks}</ul>
-    <h2>All Tamil Nadu district hubs</h2><ul>${tnLinks}</ul>
-    <h2>Services, fares and guides</h2><ul>${otherLinks}</ul>
-  </nav>`;
+  return `<nav aria-label="Site link graph" data-prerender="1" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">`
+    + `<h2>All Chennai outstation routes</h2>${routeLinks}`
+    + `<h2>All Chennai pickup areas</h2>${localityLinks}`
+    + `<h2>All Tamil Nadu district hubs</h2>${tnLinks}`
+    + `<h2>Services, fares and guides</h2>${otherLinks}`
+    + `</nav>`;
 }
 
 
