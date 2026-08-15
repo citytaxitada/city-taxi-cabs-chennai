@@ -19,6 +19,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createServer } from 'vite';
+import { classifyRoutes, UTILITY_ROUTES, isPrivatePath } from './lib/route-inventory.mjs';
+
 
 const SITE = 'https://cabschennai.in';
 
@@ -767,21 +769,15 @@ export function prerenderPlugin() {
         written++;
       }
 
-      // ---- Soft-404 redirects (Phase 2 of indexing fix) ----------------
-      // These paths used to be registered Routes; removing them left bare
-      // 200-OK SPA shells that Google classed as Soft 404. Add manifest
-      // entries with canonical → /cab-booking-chennai so even the SPA
-      // shell tells Googlebot the real URL.
-      // Kept as soft-404 redirects (still noindex). The two URLs
-      // /book-reliable-cabs-in-chennai and /reliable-cab-booking-service-in-chennai
-      // were REMOVED here in June-2026 — they're now real indexable pages.
-      const SOFT_404_REDIRECTS = {
-        '/book-reliable-cab-in-chennai': '/cab-booking-chennai',
-        '/reliable-cab-booking-service': '/cab-booking-chennai',
-        '/reliable-cab-booking-in-chennai': '/cab-booking-chennai',
-        '/book': '/cab-booking-chennai',
-        '/booking': '/cab-booking-chennai',
-      };
+      // ---- Redirect routes (derived from the React route table) ---------
+      // Every `<Route path="/x" element={<Navigate to="/y" replace />} />` in
+      // src/App.tsx is a REDIRECT-class path. Previously this list was
+      // hand-maintained here, so a Navigate route added in App.tsx silently
+      // fell back to the bare 200-OK SPA shell (Soft 404). It is now derived
+      // from the route table itself — one rule, no per-URL patches.
+      const routeTable = classifyRoutes(projectRoot, sitemapPaths, noindexPaths);
+      const SOFT_404_REDIRECTS = Object.fromEntries(routeTable.redirects);
+
       // Shared emitter — used by BOTH the legacy soft-404 list above and the
       // data-driven retired-TN-slug family below. One rule, no per-URL patches.
       const emitRedirectDoc = (from, to) => {
@@ -849,7 +845,27 @@ export function prerenderPlugin() {
 
 
 
+      // ---- UTILITY / SYSTEM routes --------------------------------------
+      // Routable, publicly reachable, but deliberately NOT part of the SEO
+      // surface (they already pass `noIndex` to <SEOHead />). They still need
+      // their own manifest entry + document so they never inherit the
+      // homepage shell's title/description. Metadata mirrors what the React
+      // page renders — no SEO content is invented, robots.txt is unchanged.
+      let utilityWritten = 0;
+      for (const [p, u] of Object.entries(UTILITY_ROUTES)) {
+        if (META_MANIFEST[p]) continue;
+        META_MANIFEST[p] = { t: u.title, d: u.description, c: `${SITE}${p}`, x: 1 };
+        const doc = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escHtml(u.title)}</title><meta name="robots" content="noindex, follow"><meta name="description" content="${escHtml(u.description)}"><link rel="canonical" href="${SITE}${p}"></head><body><h1>${escHtml(u.h1)}</h1><p>${escHtml(u.description)}</p><p><a href="${SITE}/">City Cabs Chennai home</a></p></body></html>`;
+        const rel = p.replace(/^\//, '');
+        fs.mkdirSync(path.join(distDir, rel), { recursive: true });
+        fs.writeFileSync(path.join(distDir, rel, 'index.html'), doc, 'utf8');
+        fs.writeFileSync(path.join(distDir, rel + '.html'), doc, 'utf8');
+        utilityWritten++;
+      }
+      console.log(`[prerender] utility/system routes covered: ${utilityWritten}`);
+
       // ---- Inject the manifest + synchronous head-injector into ROOT dist/index.html ----
+
       // CRITICAL: this runs at the TOP of <head>, BEFORE any other <title>/<meta>,
       // and uses document.write so per-route title/canonical/description become part
       // of the initial HTML parse stream that Googlebot's first-pass (non-rendered)
@@ -919,6 +935,42 @@ export function prerenderPlugin() {
       console.log('[prerender] ✓ no duplicate titles/descriptions across prerendered pages');
       console.log(`[prerender] ✓ all ${seenTitles.size} titles are 60 characters or fewer`);
       console.log(`[prerender] wrote ${written} static HTML files (skipped ${skipped} of ${urls.length}). Root dist/index.html left neutral for SPA fallback.`);
+
+      // ---- Routable-path coverage invariant (Aug 2026) -------------------
+      // ROUTE EXISTENCE (src/App.tsx) is separated from SEO INDEXABILITY.
+      // Every literal route must resolve to an explicit classification and a
+      // handled output. An unclassified or uncovered route means the SPA
+      // shell would serve homepage metadata on a live URL — the shared root
+      // cause of the duplicate title / description / missing-H1 clusters.
+      const coverageErrors = [];
+      const covLines = [];
+      for (const r of routeTable.routes) {
+        if (r.cls === 'PRIVATE') { covLines.push(`  PRIVATE   ${r.path}`); continue; }
+        if (r.cls === 'UNCLASSIFIED') {
+          coverageErrors.push(`${r.path} has no explicit classification — add it to a sitemap (INDEXABLE), the noindex long-tail set, UTILITY_ROUTES, or declare it as a <Navigate> redirect`);
+          continue;
+        }
+        if (!META_MANIFEST[r.path]) {
+          coverageErrors.push(`${r.path} classified ${r.cls} but produced no prerender/manifest output`);
+          continue;
+        }
+        covLines.push(`  ${r.cls.padEnd(9)} ${r.path}`);
+      }
+      // Sitemap ↔ robots conflict: a URL advertised in the sitemap must never
+      // be emitted with noindex.
+      for (const p of sitemapPaths) {
+        if (/\.xml$/i.test(p)) continue;
+        const e = META_MANIFEST[p];
+        if (e && (e.x || e.r)) coverageErrors.push(`${p} is in the sitemap but emits ${e.r ? 'a redirect' : 'noindex'}`);
+      }
+      if (coverageErrors.length) {
+        console.error(`[prerender] ✗ ${coverageErrors.length} routable-path coverage error(s):`);
+        for (const e of coverageErrors) console.error(`  ✗ ${e}`);
+        throw new Error('[prerender] routable-path coverage invariant failed');
+      }
+      const covCounts = routeTable.routes.reduce((a, r) => (a[r.cls] = (a[r.cls] || 0) + 1, a), {});
+      console.log(`[prerender] ✓ routable-path coverage OK — ${Object.entries(covCounts).map(([k, v]) => `${k}:${v}`).join(' · ')} (dynamic patterns: ${routeTable.dynamic.length})`);
+
 
     },
   };

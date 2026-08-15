@@ -150,7 +150,10 @@ const App = () => (
           <Route path="/sri-city-factory-visit-taxi"   element={<Suspense fallback={<PageLoader />}><SriCityHubPage /></Suspense>} />
           <Route path="/sri-city-executive-cab"        element={<Suspense fallback={<PageLoader />}><SriCityHubPage /></Suspense>} />
           <Route path="/sullurupeta" element={<Suspense fallback={<PageLoader />}><Sullurupeta /></Suspense>} />
-          <Route path="/sullurpet" element={<Suspense fallback={<PageLoader />}><Sullurupeta /></Suspense>} />
+          {/* Spelling alias — the page already canonicalises to /sullurupeta,
+              so serve it as a real redirect instead of a duplicate 200. */}
+          <Route path="/sullurpet" element={<Navigate to="/sullurupeta" replace />} />
+
           {/* Patch 2: Fare cluster — 7 indexable per-destination fare pages.
               React Router v6 needs each colon-param to be its own full segment,
               so we register 7 explicit routes that all render FareClusterPage
