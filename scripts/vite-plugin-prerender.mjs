@@ -411,29 +411,81 @@ const STATIC_NOSCRIPT_HUB = `<noscript><nav aria-label="Tamil Nadu district cabs
   TOP_ROUTE_LINKS.map(([s, n]) => `<li><a href="/chennai-to-${s}-taxi">Chennai to ${n} taxi</a></li>`).join('')
 }</ul></nav></noscript>`;
 
-function buildComprehensiveHubBlock(routes, localities) {
+// Human-readable, destination-accurate anchor for any indexable path.
+// Reuses the anchor patterns already shipping on the site — no generic
+// "click here" anchors, no anchor longer than 60 chars.
+const ANCHOR_OVERRIDES = {
+  '/': 'Chennai cab booking',
+  '/faq': 'Cab booking FAQ',
+  '/tariff': 'Chennai cab tariff',
+  '/routes': 'All outstation routes',
+  '/locations': 'All Chennai pickup areas',
+  '/tamil-nadu': 'Tamil Nadu cab coverage',
+  '/blog': 'Travel guides & blog',
+  '/about': 'About City Cabs Chennai',
+  '/contact': 'Contact City Cabs Chennai',
+  '/sitemap': 'Site map',
+};
+const TITLE_WORDS = {
+  omr: 'OMR', ecr: 'ECR', maa: 'MAA', suv: 'SUV', gst: 'GST', faq: 'FAQ',
+  kk: 'KK', t: 'T.', iit: 'IIT', sez: 'SEZ', ai: 'AI',
+};
+const titleizeSlug = (slug) =>
+  slug.split('-').map(w => TITLE_WORDS[w] || w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+
+function labelForPath(p) {
+  if (ANCHOR_OVERRIDES[p]) return ANCHOR_OVERRIDES[p];
+  const seg = p.replace(/^\//, '');
+  let m;
+  if ((m = seg.match(/^chennai-to-(.+)-taxi$/))) return `Chennai to ${titleizeSlug(m[1])} taxi`;
+  if ((m = seg.match(/^(.+)-to-chennai-taxi$/))) return `${titleizeSlug(m[1])} to Chennai taxi`;
+  if ((m = seg.match(/^fare-from-chennai-to-(.+)$/))) return `Chennai to ${titleizeSlug(m[1])} fare`;
+  if ((m = seg.match(/^chennai\/(.+)$/))) return `${titleizeSlug(m[1])} cab service`;
+  if ((m = seg.match(/^tamil-nadu\/([^/]+)$/))) return `Cabs in ${titleizeSlug(m[1])}`;
+  if ((m = seg.match(/^tamil-nadu\/[^/]+\/(.+)$/))) return `${titleizeSlug(m[1])} taxi service`;
+  if ((m = seg.match(/^blog\/(.+)$/))) return titleizeSlug(m[1]).slice(0, 60);
+  return titleizeSlug(seg.replace(/\//g, '-')).slice(0, 60);
+}
+
+/**
+ * Comprehensive crawl-graph block.
+ *
+ * ROOT-CAUSE FIX (Aug 2026, P1 internal-link graph): the target list used to
+ * be routes + localities + a hardcoded 15-entry TN hub list = 107 targets, so
+ * 79 indexable URLs (services, blog, fares, reverse routes, Sri City hubs,
+ * the remaining kept districts) had ZERO static inbound links. The inventory
+ * is now the authoritative INDEXABLE set, so every indexable URL is reachable
+ * in raw HTML — the surface non-JS crawlers and AI retrieval bots read.
+ */
+function buildComprehensiveHubBlock(routes, localities, indexablePaths = []) {
+  const seen = new Set(['/']);
+  const li = (href, label) => {
+    if (seen.has(href)) return '';
+    seen.add(href);
+    return `<li><a href="${href}">${escHtml(label)}</a></li>`;
+  };
   const routeLinks = routes
-    .map(r => {
-      const slug = r.id.replace(/^chennai-/, '');
-      return `<li><a href="/chennai-to-${slug}-taxi">Chennai to ${escHtml(r.to)} taxi</a></li>`;
-    })
+    .map(r => li(`/chennai-to-${r.id.replace(/^chennai-/, '')}-taxi`, `Chennai to ${r.to} taxi`))
     .join('');
   const localityLinks = localities
-    .map(l => `<li><a href="/chennai/${l.slug}">${escHtml(l.name)} cab service</a></li>`)
+    .map(l => li(`/chennai/${l.slug}`, `${l.name} cab service`))
     .join('');
   const tnLinks = TN_HUB_LINKS
-    .map(([s, n]) => `<li><a href="/tamil-nadu/${s}">Cabs in ${n}</a></li>`)
+    .map(([s, n]) => li(`/tamil-nadu/${s}`, `Cabs in ${n}`))
+    .join('');
+  // Everything else that is indexable but not part of the three families above.
+  const otherLinks = indexablePaths
+    .map(p => li(p, labelForPath(p)))
     .join('');
   // Hidden but crawlable — Googlebot reads it, users don't see clutter.
-  // Using visibility:hidden + height:0 keeps it out of the visible layout
-  // while preserving DOM presence for crawlers (better than display:none,
-  // which some crawlers ignore).
-  return `<nav aria-label="Site link graph" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+  return `<nav aria-label="Site link graph" data-prerender="1" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
     <h2>All Chennai outstation routes</h2><ul>${routeLinks}</ul>
     <h2>All Chennai pickup areas</h2><ul>${localityLinks}</ul>
     <h2>All Tamil Nadu district hubs</h2><ul>${tnLinks}</ul>
+    <h2>Services, fares and guides</h2><ul>${otherLinks}</ul>
   </nav>`;
 }
+
 
 function renderHtml(template, url, meta, hubBlock, today, opts = {}) {
   // Every emitted SEO tag is marked data-prerender="1" so the cleanup hook
