@@ -1,64 +1,46 @@
-# Performance Root-Cause Fix — Mobile + Desktop (minimal change set)
+# Performance Root-Cause Fix — measured, minimal change set
 
-Evidence gathered from the current source before writing this plan: `index.html` (critical CSS, static hero, GA loader), `src/components/Hero.tsx`, `src/components/CookieConsent.tsx`, `src/components/DeferredProviders.tsx`, `src/index.css`, `scripts/vite-plugin-prerender.mjs`, and the publish badge setting.
+Measurement is done. Below are the actual numbers from a headless `PerformanceObserver('layout-shift')` run plus a geometry trace, not assumptions. Approve to implement (I am still in plan mode, so no code has been changed).
 
-## Root cause 1 — GPTeng badge font (131 KiB)
+## Done already (no code): Lovable badge
 
-Verified: `hide_badge` is currently `false` in the project's publish settings. The `CameraPlainVariable.woff2` request and the `#lovable-badge` style block are injected by Lovable at serve time — they exist nowhere in the repo or in `dist/`.
+`hide_badge` was `false`; it is now set to **true** via the supported publish setting. Classification: **C — Lovable hosting/publishing controlled**. The `#lovable-badge` block and the 131 KiB `cdn.gpteng.co/.../CameraPlainVariable.woff2` are injected at serve time, so this removes them from the critical path on the next publish. No CSS hiding, no replacement, no typography change.
 
-Classification: **C — Lovable hosting/publishing controlled**, and it *is* switchable from the supported publish setting.
+## Measured CLS — before
 
-Action: flip the badge visibility setting off. No code, no CSS hiding, no substitute badge. Reversible at any time.
+Mobile 360x800, 4x CPU: **CLS 0.1553** (2 shifts)
+- 0.0990 @2502 ms — `div#booking`
+- 0.0563 @2138 ms — `section#home`
 
-## Root cause 2 — CLS (P0)
+Desktop 1350x940: **CLS 0.0724** (2 shifts)
+- 0.0372 @985 ms — `div#booking`
+- 0.0352 @829 ms — `section#home`
 
-Confirmed facts:
-- `CookieConsent` is `position: fixed` and its `animate-slide-up` keyframes animate only `opacity` + `transform: translateY` (`src/index.css` line 118). Transform/opacity animations on a fixed element cannot produce a layout shift. The Lighthouse attribution to Cookie Consent is therefore almost certainly a *region* attribution for a shift happening in the same frame — not the banner itself.
-- The real geometry risk is the hero swap: `#static-home-hero` inside `#root` is wiped when `createRoot(...).render()` commits. The static block reserves height with hand-tuned constants — `.ph-hero` padding-top `5.125rem` (mobile) / `7rem` (desktop) and `.ph-booking { margin-top: 25rem; min-height: 680px }` (desktop `20rem` / `460px`) — while the hydrated `Hero.tsx` renders header + H1 + intro + `HeroValueStrip` + quick-link nav + `BookingPanelSkeleton`. Those two heights are maintained by hand and can drift.
+CookieConsent produced **zero** shifts in either run — the Lighthouse attribution was regional, as suspected. No change to CookieConsent.
 
-Because the exact shifting node is not yet measured, step 1 is measurement, not editing:
+## Confirmed causes (geometry trace)
 
-1. Run a local headless capture on `/` at both mobile (360x800, 4x CPU throttle) and desktop viewports with a `PerformanceObserver('layout-shift')` that records each shift's value and the `node` of every source. Output the ranked list of actual shifting elements.
-2. Fix only what that list names. Expected fixes, in order of likelihood:
-   - Align the static-hero reserved geometry with the hydrated hero: measure the hydrated hero's real height at both breakpoints and set `.ph-hero` / `.ph-booking` reservations from those numbers (pure CSS constants in the existing inline critical block — no design change).
-   - If the value strip / quick-link nav is the shifting region, add its equivalent reserved box to the static hero markup so pre- and post-hydration DOM occupy the same height.
-   - If the observer genuinely attributes a shift to `CookieConsent`, delay its mount to the same idle window the other deferred UI uses (it already sits behind `DeferredProviders`) — no removal, no design change.
+1. **`section#home` shift** — `PageStickyNav` mounts on hydration directly under the header and pushes the whole hero down. Traced: `section#home` top 65 → 114 px (+49). The static hero reserves the 4 rem header but nothing for this sub-nav. Measured nav height: 49 px mobile, 51 px ≥768 px.
+2. **`div#booking` shift** — `HomepageQuickCallback` idle-mounts in flow *above* the booking panel and pushes it down. Traced: `#booking` top 628 → 970 px at ~2.7 s. Measured widget card height: 331 px mobile, 131 px ≥768 px (plus its own `mb-3`).
+3. Secondary: `BookingPanelSkeleton` reserves 680/460 px while the real panel measures 683 px mobile, 562 px at 768 px, 578 px at 1350 px — the desktop gap contributes to the `#booking` shift.
 
-Success gate: re-run the same observer and require desktop CLS well below 0.1 and a large mobile reduction, verified from the observer numbers rather than the Lighthouse score.
+## The fix (2 files)
 
-## Root cause 3 — GTM / gtag
+**`index.html`** — inside the existing inline critical CSS and static hero only:
+- add a `.ph-stickynav` placeholder (49 px, 51 px ≥768 px, same bottom border) and one `<div class="ph-stickynav" aria-hidden="true">` between the existing header placeholder and `.ph-hero`;
+- correct the existing `.ph-booking` reservation to the measured panel heights (683 / 562 / 578) instead of the stale 680 / 460.
 
-Verified: exactly **one** gtag loader exists in the whole codebase — the inline IIFE at `index.html` line ~186, guarded by a `loaded` flag, attached once via interaction listeners plus a `requestIdleCallback(load, {timeout: 6000})` fallback on `load`. `src/lib/funnelTelemetry.ts` only calls `gtag('event', ...)`; it never injects a script. There is no GTM container, and the measurement ID is configured exactly once.
+**`src/components/Hero.tsx`** — two changes:
+- wrap the idle-mounted `HomepageQuickCallback` in a flex container that reserves its measured height (`min-h-[343px] md:min-h-[143px]`) from first paint, so the idle mount fills reserved space instead of pushing the booking panel down. Flex container prevents margin collapse; the idle mount itself is unchanged, so Supabase stays off the critical path;
+- update `BookingPanelSkeleton` min-heights to the measured 683 / 562 / 578.
 
-Conclusion: **not a genuine duplicate initialization.** The two `/gtag/js?id=...` entries in the Lighthouse trace are the tag script plus Google's own follow-on request from the same origin. No code change; this will be reported, not "fixed".
-
-Only optional tweak, applied *only if* the post-P0 trace still shows GTM on the measured critical path: raise the idle fallback timeout so it lands outside the Lighthouse trace window. The interaction trigger stays untouched, so every booking path still fires analytics.
-
-## Root cause 4 — LCP render delay
-
-The LCP paragraph is already in the HTML response, so the delay is paint-blocking, not DOM construction. The two measured blockers on that chain are (a) the gpteng font origin from root cause 1 and (b) the hydration frame that also produces the shift from root cause 2. Both are addressed above. No bundle surgery, no CSS extraction, no new lazy boundaries in this pass — re-measure after P0 and only then decide.
-
-## Root cause 5 — forced reflow (49 ms)
-
-Read-back after write inside React/ui-display during hydration. It will be re-checked in the post-fix trace. If it is not on the LCP/CLS path it stays as-is — the expected gain does not justify refactoring vendor-adjacent code.
-
-## CSS
-
-No action in this pass. Revisit only if the post-P0 trace proves the 18.7 KiB stylesheet is still materially delaying FCP/LCP.
-
-## Files expected to change
-
-- `index.html` — only the numeric height constants inside the existing inline critical CSS block (and, if the observer requires it, one reserved placeholder div in the static hero).
-- `src/components/CookieConsent.tsx` or `src/components/DeferredProviders.tsx` — only if the observer attributes a real shift to the banner.
-- Publish setting: badge visibility off.
-
-Nothing else. No new dependencies, no new abstractions, no route/SEO/schema/booking/pricing/content changes.
+Nothing else changes: no CookieConsent change, no GTM/gtag change (single loader confirmed — verdict: not duplicated), no CSS extraction, no bundle work, no forced-reflow refactor, no design/SEO/booking/schema/route changes.
 
 ## Validation
 
-- Layout-shift observer before/after on `/` at mobile and desktop.
-- One `bun run build` with the existing 21 audit guards (perf budget, prerender validation, link graph).
-- One headless booking smoke check: booking panel renders, form fields interactive.
-- One focused performance measurement compared against the 15 Aug 2026 baseline — a single pass, not repeated PSI cycles.
+1. Re-run the identical layout-shift observer at both viewports; target desktop < 0.1 and a large mobile reduction.
+2. `bun run build` with the existing audit suite (expect 21/21, perf budget within limits).
+3. Headless booking smoke test — panel renders, fields interactive, quick-callback still mounts.
+4. One focused performance measurement against the 15 Aug 2026 baseline.
 
-Final report will cover: files changed, setting changed, confirmed root cause per issue, mobile/desktop FCP-LCP-CLS-TBT before/after, LCP render delay before/after, whether the 131 KiB font is gone, the GTM duplication verdict, booking test result, audit status, and anything deliberately left alone.
+Final report will cover files changed, badge setting, before/after observer numbers and shifting nodes, mobile/desktop FCP-LCP-CLS-TBT, LCP render delay, whether the 131 KiB font is gone, the GTM verdict, booking test, audits, and what was deliberately left alone.
