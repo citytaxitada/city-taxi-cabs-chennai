@@ -767,21 +767,15 @@ export function prerenderPlugin() {
         written++;
       }
 
-      // ---- Soft-404 redirects (Phase 2 of indexing fix) ----------------
-      // These paths used to be registered Routes; removing them left bare
-      // 200-OK SPA shells that Google classed as Soft 404. Add manifest
-      // entries with canonical → /cab-booking-chennai so even the SPA
-      // shell tells Googlebot the real URL.
-      // Kept as soft-404 redirects (still noindex). The two URLs
-      // /book-reliable-cabs-in-chennai and /reliable-cab-booking-service-in-chennai
-      // were REMOVED here in June-2026 — they're now real indexable pages.
-      const SOFT_404_REDIRECTS = {
-        '/book-reliable-cab-in-chennai': '/cab-booking-chennai',
-        '/reliable-cab-booking-service': '/cab-booking-chennai',
-        '/reliable-cab-booking-in-chennai': '/cab-booking-chennai',
-        '/book': '/cab-booking-chennai',
-        '/booking': '/cab-booking-chennai',
-      };
+      // ---- Redirect routes (derived from the React route table) ---------
+      // Every `<Route path="/x" element={<Navigate to="/y" replace />} />` in
+      // src/App.tsx is a REDIRECT-class path. Previously this list was
+      // hand-maintained here, so a Navigate route added in App.tsx silently
+      // fell back to the bare 200-OK SPA shell (Soft 404). It is now derived
+      // from the route table itself — one rule, no per-URL patches.
+      const routeTable = classifyRoutes(projectRoot, sitemapPaths, noindexPaths);
+      const SOFT_404_REDIRECTS = Object.fromEntries(routeTable.redirects);
+
       // Shared emitter — used by BOTH the legacy soft-404 list above and the
       // data-driven retired-TN-slug family below. One rule, no per-URL patches.
       const emitRedirectDoc = (from, to) => {
