@@ -1,6 +1,6 @@
 # Engineering Governance Dashboard
 
-_Generated: 2026-08-12T16:53:02.307Z_
+_Generated: 2026-08-15T04:08:35.188Z_
 
 | Area | Status |
 |---|:---:|
@@ -32,7 +32,7 @@ _Generated: 2026-08-12T16:53:02.307Z_
 
 ## Entity Integrity — 🟢 OK
 
-- Entity audit: `audits/entity-audit.csv` (age: 0h ago, rows: 154)
+- Entity audit: `audits/entity-audit.csv` (age: 0h ago, rows: 244)
 - Entity budget rules (Organization=1, WebSite=1, no duplicate @id) enforced by audit-entity.mjs.
 
 ## Content Freshness — 🟢 OK
@@ -48,7 +48,7 @@ _Generated: 2026-08-12T16:53:02.307Z_
 ## Production Readiness — 🟢 BUILD OK
 
 - Last build artifact: `dist/index.html` (age: 0h ago, size: 33.8 KB)
-- Prerender manifest: `dist/prerender-manifest.js` (age: 0h ago, size: 191.9 KB)
+- Prerender manifest: `dist/prerender-manifest.js` (age: 0h ago, size: 276.2 KB)
 - Bundle visualizer: `dist/stats.html` (age: 0h ago)
 
 ---
