@@ -212,8 +212,11 @@ const Index = () => {
       <div className="min-h-screen flex flex-col">
         <Header />
 
-        {/* Sticky Navigation Bar — lazy-loaded (below LCP) */}
-        <Suspense fallback={null}>
+        {/* Sticky Navigation Bar — lazy-loaded (below LCP). The fallback reserves
+            its measured height (49px mobile / 51px >=768px); with a null fallback
+            its late mount pushed the whole hero down and was the last remaining
+            measured CLS source on the homepage. */}
+        <Suspense fallback={<div className="h-[49px] md:h-[51px] border-b" aria-hidden="true" />}>
           <PageStickyNav
             breadcrumbs={[]}
             shareUrl={`${siteConfig.siteUrl}/`}
