@@ -411,29 +411,81 @@ const STATIC_NOSCRIPT_HUB = `<noscript><nav aria-label="Tamil Nadu district cabs
   TOP_ROUTE_LINKS.map(([s, n]) => `<li><a href="/chennai-to-${s}-taxi">Chennai to ${n} taxi</a></li>`).join('')
 }</ul></nav></noscript>`;
 
-function buildComprehensiveHubBlock(routes, localities) {
+// Human-readable, destination-accurate anchor for any indexable path.
+// Reuses the anchor patterns already shipping on the site — no generic
+// "click here" anchors, no anchor longer than 60 chars.
+const ANCHOR_OVERRIDES = {
+  '/': 'Chennai cab booking',
+  '/faq': 'Cab booking FAQ',
+  '/tariff': 'Chennai cab tariff',
+  '/routes': 'All outstation routes',
+  '/locations': 'All Chennai pickup areas',
+  '/tamil-nadu': 'Tamil Nadu cab coverage',
+  '/blog': 'Travel guides & blog',
+  '/about': 'About City Cabs Chennai',
+  '/contact': 'Contact City Cabs Chennai',
+  '/sitemap': 'Site map',
+};
+const TITLE_WORDS = {
+  omr: 'OMR', ecr: 'ECR', maa: 'MAA', suv: 'SUV', gst: 'GST', faq: 'FAQ',
+  kk: 'KK', t: 'T.', iit: 'IIT', sez: 'SEZ', ai: 'AI',
+};
+const titleizeSlug = (slug) =>
+  slug.split('-').map(w => TITLE_WORDS[w] || w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+
+function labelForPath(p) {
+  if (ANCHOR_OVERRIDES[p]) return ANCHOR_OVERRIDES[p];
+  const seg = p.replace(/^\//, '');
+  let m;
+  if ((m = seg.match(/^chennai-to-(.+)-taxi$/))) return `Chennai to ${titleizeSlug(m[1])} taxi`;
+  if ((m = seg.match(/^(.+)-to-chennai-taxi$/))) return `${titleizeSlug(m[1])} to Chennai taxi`;
+  if ((m = seg.match(/^fare-from-chennai-to-(.+)$/))) return `Chennai to ${titleizeSlug(m[1])} fare`;
+  if ((m = seg.match(/^chennai\/(.+)$/))) return `${titleizeSlug(m[1])} cab service`;
+  if ((m = seg.match(/^tamil-nadu\/([^/]+)$/))) return `Cabs in ${titleizeSlug(m[1])}`;
+  if ((m = seg.match(/^tamil-nadu\/[^/]+\/(.+)$/))) return `${titleizeSlug(m[1])} taxi service`;
+  if ((m = seg.match(/^blog\/(.+)$/))) return titleizeSlug(m[1]).slice(0, 60);
+  return titleizeSlug(seg.replace(/\//g, '-')).slice(0, 60);
+}
+
+/**
+ * Comprehensive crawl-graph block.
+ *
+ * ROOT-CAUSE FIX (Aug 2026, P1 internal-link graph): the target list used to
+ * be routes + localities + a hardcoded 15-entry TN hub list = 107 targets, so
+ * 79 indexable URLs (services, blog, fares, reverse routes, Sri City hubs,
+ * the remaining kept districts) had ZERO static inbound links. The inventory
+ * is now the authoritative INDEXABLE set, so every indexable URL is reachable
+ * in raw HTML — the surface non-JS crawlers and AI retrieval bots read.
+ */
+function buildComprehensiveHubBlock(routes, localities, indexablePaths = []) {
+  const seen = new Set(['/']);
+  // Compact anchor markup (no <ul>/<li> scaffolding) — the homepage carries
+  // this block too and dist/index.html is under a hard KB perf budget.
+  const a = (href, label) => {
+    if (seen.has(href)) return '';
+    seen.add(href);
+    return `<a href="${href}">${escHtml(label)}</a>`;
+  };
   const routeLinks = routes
-    .map(r => {
-      const slug = r.id.replace(/^chennai-/, '');
-      return `<li><a href="/chennai-to-${slug}-taxi">Chennai to ${escHtml(r.to)} taxi</a></li>`;
-    })
+    .map(r => a(`/chennai-to-${r.id.replace(/^chennai-/, '')}-taxi`, `Chennai to ${r.to} taxi`))
     .join('');
   const localityLinks = localities
-    .map(l => `<li><a href="/chennai/${l.slug}">${escHtml(l.name)} cab service</a></li>`)
+    .map(l => a(`/chennai/${l.slug}`, `${l.name} cab service`))
     .join('');
   const tnLinks = TN_HUB_LINKS
-    .map(([s, n]) => `<li><a href="/tamil-nadu/${s}">Cabs in ${n}</a></li>`)
+    .map(([s, n]) => a(`/tamil-nadu/${s}`, `Cabs in ${n}`))
     .join('');
+  // Everything else that is indexable but not part of the three families above.
+  const otherLinks = indexablePaths.map(p => a(p, labelForPath(p))).join('');
   // Hidden but crawlable — Googlebot reads it, users don't see clutter.
-  // Using visibility:hidden + height:0 keeps it out of the visible layout
-  // while preserving DOM presence for crawlers (better than display:none,
-  // which some crawlers ignore).
-  return `<nav aria-label="Site link graph" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
-    <h2>All Chennai outstation routes</h2><ul>${routeLinks}</ul>
-    <h2>All Chennai pickup areas</h2><ul>${localityLinks}</ul>
-    <h2>All Tamil Nadu district hubs</h2><ul>${tnLinks}</ul>
-  </nav>`;
+  return `<nav aria-label="Site link graph" data-prerender="1" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">`
+    + `<h2>All Chennai outstation routes</h2>${routeLinks}`
+    + `<h2>All Chennai pickup areas</h2>${localityLinks}`
+    + `<h2>All Tamil Nadu district hubs</h2>${tnLinks}`
+    + `<h2>Services, fares and guides</h2>${otherLinks}`
+    + `</nav>`;
 }
+
 
 function renderHtml(template, url, meta, hubBlock, today, opts = {}) {
   // Every emitted SEO tag is marked data-prerender="1" so the cleanup hook
@@ -592,7 +644,17 @@ export function prerenderPlugin() {
       // every other indexable URL — drastically lifts internal-PageRank
       // distribution and is the strongest lever against the
       // "Discovered – currently not indexed" plateau.
-      const hubBlock = buildComprehensiveHubBlock(routes, localities);
+      // Authoritative route classification — computed here (not later) so the
+      // hub block can be built from the INDEXABLE set itself.
+      const routeTable = classifyRoutes(projectRoot, sitemapPaths, noindexPaths);
+      const redirectPaths = new Set(routeTable.redirects.keys());
+      const hubIndexablePaths = Array.from(new Set([
+        ...routeTable.routes.filter(r => r.cls === 'INDEXABLE').map(r => r.path),
+        ...sitemapPaths,
+      ]))
+        .filter(p => p && p !== '/' && !/\.xml$/i.test(p) && !noindexPaths.has(p) && !redirectPaths.has(p) && !isPrivatePath(p) && !UTILITY_ROUTES[p])
+        .sort();
+      const hubBlock = buildComprehensiveHubBlock(routes, localities, hubIndexablePaths);
       const today = new Date().toISOString().split('T')[0];
 
       let written = 0, skipped = 0;
@@ -775,7 +837,7 @@ export function prerenderPlugin() {
       // hand-maintained here, so a Navigate route added in App.tsx silently
       // fell back to the bare 200-OK SPA shell (Soft 404). It is now derived
       // from the route table itself — one rule, no per-URL patches.
-      const routeTable = classifyRoutes(projectRoot, sitemapPaths, noindexPaths);
+      // (routeTable is classified earlier — it also seeds the hub link graph.)
       const SOFT_404_REDIRECTS = Object.fromEntries(routeTable.redirects);
 
       // Shared emitter — used by BOTH the legacy soft-404 list above and the
@@ -910,6 +972,18 @@ export function prerenderPlugin() {
       const marker = `<!--PRERENDER_MANIFEST_START-->${injectorTag}<!--PRERENDER_MANIFEST_END-->`;
       if (rootHtml.includes('</head>')) {
         rootHtml = rootHtml.replace('</head>', `    ${marker}\n</head>`);
+      }
+      // ---- Homepage static link graph (Aug 2026 P1 fix) -------------------
+      // dist/index.html is the SERVED homepage and used to emit zero internal
+      // page links, so a non-JS crawl starting at `/` was a dead end (static
+      // crawl depth 0, 172/173 indexable URLs unreachable). The same hub block
+      // every other prerendered page already carries is appended here. It is
+      // off-screen, stamped data-prerender="1", and removed by the cleanup in
+      // src/main.tsx once react-helmet/React hydrate — no visual, LCP or head
+      // metadata change to the homepage.
+      rootHtml = rootHtml.replace(/<!--PRERENDER_HUB_START-->[\s\S]*?<!--PRERENDER_HUB_END-->/g, '');
+      if (rootHtml.includes('</body>')) {
+        rootHtml = rootHtml.replace('</body>', `<!--PRERENDER_HUB_START-->${hubBlock}<!--PRERENDER_HUB_END--></body>`);
       }
       fs.writeFileSync(templatePath, rootHtml, 'utf8');
       const extKb = (externalScript.length / 1024).toFixed(1);
