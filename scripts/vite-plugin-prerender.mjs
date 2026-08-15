@@ -936,6 +936,42 @@ export function prerenderPlugin() {
       console.log(`[prerender] ✓ all ${seenTitles.size} titles are 60 characters or fewer`);
       console.log(`[prerender] wrote ${written} static HTML files (skipped ${skipped} of ${urls.length}). Root dist/index.html left neutral for SPA fallback.`);
 
+      // ---- Routable-path coverage invariant (Aug 2026) -------------------
+      // ROUTE EXISTENCE (src/App.tsx) is separated from SEO INDEXABILITY.
+      // Every literal route must resolve to an explicit classification and a
+      // handled output. An unclassified or uncovered route means the SPA
+      // shell would serve homepage metadata on a live URL — the shared root
+      // cause of the duplicate title / description / missing-H1 clusters.
+      const coverageErrors = [];
+      const covLines = [];
+      for (const r of routeTable.routes) {
+        if (r.cls === 'PRIVATE') { covLines.push(`  PRIVATE   ${r.path}`); continue; }
+        if (r.cls === 'UNCLASSIFIED') {
+          coverageErrors.push(`${r.path} has no explicit classification — add it to a sitemap (INDEXABLE), the noindex long-tail set, UTILITY_ROUTES, or declare it as a <Navigate> redirect`);
+          continue;
+        }
+        if (!META_MANIFEST[r.path]) {
+          coverageErrors.push(`${r.path} classified ${r.cls} but produced no prerender/manifest output`);
+          continue;
+        }
+        covLines.push(`  ${r.cls.padEnd(9)} ${r.path}`);
+      }
+      // Sitemap ↔ robots conflict: a URL advertised in the sitemap must never
+      // be emitted with noindex.
+      for (const p of sitemapPaths) {
+        if (/\.xml$/i.test(p)) continue;
+        const e = META_MANIFEST[p];
+        if (e && (e.x || e.r)) coverageErrors.push(`${p} is in the sitemap but emits ${e.r ? 'a redirect' : 'noindex'}`);
+      }
+      if (coverageErrors.length) {
+        console.error(`[prerender] ✗ ${coverageErrors.length} routable-path coverage error(s):`);
+        for (const e of coverageErrors) console.error(`  ✗ ${e}`);
+        throw new Error('[prerender] routable-path coverage invariant failed');
+      }
+      const covCounts = routeTable.routes.reduce((a, r) => (a[r.cls] = (a[r.cls] || 0) + 1, a), {});
+      console.log(`[prerender] ✓ routable-path coverage OK — ${Object.entries(covCounts).map(([k, v]) => `${k}:${v}`).join(' · ')} (dynamic patterns: ${routeTable.dynamic.length})`);
+
+
     },
   };
 }
