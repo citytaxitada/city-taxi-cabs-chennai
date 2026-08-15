@@ -60,7 +60,7 @@ Full build, then scan the whole `dist`:
 
 ## Explicitly untouched
 
-Pricing, design, booking flow, knowledge assets, schema/entity graph, canonical strategy, the 96 kept TN slugs, localities and all indexable service-area pages. No React page components change except, if needed, keeping `TNLocationPage`'s client redirect consistent with the generated map.
+Pricing, design, booking flow, schema/entity graph, canonical strategy, the 96 kept TN slugs, localities and all indexable service-area pages. The Gummidipoondi, Sullurpeta, Sri City, Tada and Ponneri knowledge assets are frozen for this phase — no edits of any kind. No React page components change except, if needed, keeping `TNLocationPage`'s client redirect consistent with the generated map.
 
 ## Report delivered afterwards
 
