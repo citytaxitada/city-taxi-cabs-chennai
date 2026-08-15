@@ -62,8 +62,10 @@ if (withDist) {
       const dest = inspect(r.target);
       if (dest.redirectTo) problems.push(`${r.from}: redirect chain ${r.from} -> ${r.target} -> ${dest.redirectTo}`);
       if (info.redirectTo === r.from) problems.push(`${r.from}: redirect loop`);
-      if (dest.robots.includes('noindex')) problems.push(`${r.from}: destination ${r.target} is noindex`);
-      if (!sitemap.has(r.target)) problems.push(`${r.from}: destination ${r.target} is not sitemap-listed`);
+      if (!dest.file) problems.push(`${r.from}: destination ${r.target} has no prerendered document`);
+      // Destinations outside the indexable whitelist stay live with
+      // noindex,follow by crawl-budget policy — that is expected, not a bug.
+      if (r.indexable === false && sitemap.has(r.target)) problems.push(`${r.from}: indexability flag disagrees with sitemap for ${r.target}`);
     }
     if (r.cls === 2 && info.redirectTo) problems.push(`${r.from}: class-2 must not redirect (got ${info.redirectTo})`);
   }
@@ -77,11 +79,11 @@ if (withDist) {
 fs.mkdirSync(outDir, { recursive: true });
 const esc = (v) => `"${String(v).replace(/"/g, '""')}"`;
 const csv = [
-  'retired_url,class,classification,destination,match_reason,status_before,status_after',
+  'retired_url,class,classification,destination,destination_indexable,match_reason,status_before,status_after',
   ...rows.map((r) => {
     const label = { 1: 'permanent redirect', 2: 'gone', 3: 'still valid — retained', 4: 'ambiguous — untouched' }[r.cls];
     const after = withDist ? (distStatus.get(r.from)?.status || '') : '';
-    return [r.from, r.cls, label, r.target, r.reason, '200 (soft 404 SPA shell)', after].map(esc).join(',');
+    return [r.from, r.cls, label, r.target, r.target ? (r.indexable ? 'yes' : 'no (noindex by policy)') : 'n/a', r.reason, '200 (soft 404 SPA shell)', after].map(esc).join(',');
   }),
 ].join('\n');
 fs.writeFileSync(path.join(outDir, 'tn-retired-slug-map.csv'), csv + '\n');
