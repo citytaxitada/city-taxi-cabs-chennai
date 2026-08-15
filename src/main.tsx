@@ -101,9 +101,20 @@ if (typeof window !== 'undefined') {
 // changes.
 function cleanupPrerenderTags() {
   try {
-    document.querySelectorAll('[data-prerender="1"]').forEach((el) => el.remove());
+    document.querySelectorAll('[data-prerender="1"]').forEach((el) => {
+      // NEVER remove <title>. react-helmet mutates the existing title node in
+      // place instead of replacing it (as it does for meta/link), so the
+      // prerender attribute can survive onto the live Helmet-owned title.
+      // Removing it left the document with no <title> at all (PSI Aug 2026).
+      if (el.tagName === 'TITLE') {
+        el.removeAttribute('data-prerender');
+        return;
+      }
+      el.remove();
+    });
   } catch { /* noop */ }
 }
+
 
 function scheduleCleanup() {
   // Skip entirely when there's nothing to clean — avoids a forced reflow

@@ -488,13 +488,19 @@ function buildComprehensiveHubBlock(routes, localities, indexablePaths = []) {
 
 
 function renderHtml(template, url, meta, hubBlock, today, opts = {}) {
-  // Every emitted SEO tag is marked data-prerender="1" so the cleanup hook
-  // in src/main.tsx can remove them after react-helmet commits its own
-  // tags — prevents the "multiple meta descriptions" duplicate that Bing
-  // and Google flag when a static prerendered meta survives alongside
+  // Every emitted SEO tag EXCEPT <title> is marked data-prerender="1" so the
+  // cleanup hook in src/main.tsx can remove them after react-helmet commits
+  // its own tags — prevents the "multiple meta descriptions" duplicate that
+  // Bing and Google flag when a static prerendered meta survives alongside
   // Helmet's per-route meta on JS-executing crawlers.
+  // <title> is deliberately NOT marked: react-helmet mutates the existing
+  // title node in place (it does not replace it like meta/link), so the
+  // attribute would survive onto the live Helmet-owned title and the cleanup
+  // pass would delete the page's only title element (PSI Aug 2026:
+  // "Document does not have a title element").
   const headInject = `
-    <title data-prerender="1">${escHtml(meta.title)}</title>
+    <title>${escHtml(meta.title)}</title>
+
     <meta name="description" content="${escHtml(meta.description)}" data-prerender="1" />
     <link rel="canonical" href="${url}" data-prerender="1" />
     <meta property="og:title" content="${escHtml(meta.title)}" data-prerender="1" />
