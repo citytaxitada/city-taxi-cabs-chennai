@@ -1,6 +1,6 @@
 # Engineering Governance Dashboard
 
-_Generated: 2026-08-15T12:23:20.985Z_
+_Generated: 2026-08-15T12:26:23.326Z_
 
 | Area | Status |
 |---|:---:|
@@ -22,23 +22,23 @@ _Generated: 2026-08-15T12:23:20.985Z_
 ## SEO — 🟢 OK
 
 - Uniqueness: `audits/seo-uniqueness.csv` (age: —, rows: 0)
-- Snippet lengths: `audits/snippet-length.csv` (age: 3h ago)
+- Snippet lengths: `audits/snippet-length.csv` (age: 4h ago)
 - Sitemap canonicals: `audits/sitemap-canonicals.csv` (age: —)
 
 ## Schema — 🟢 OK
 
-- Validation: `audits/schema-validation.csv` (age: 3h ago)
+- Validation: `audits/schema-validation.csv` (age: 4h ago)
 - Rating de-duplication: `audits/schema-rating-duplication.csv` (age: —)
 
 ## Entity Integrity — 🟢 OK
 
-- Entity audit: `audits/entity-audit.csv` (age: 3h ago, rows: 247)
+- Entity audit: `audits/entity-audit.csv` (age: 4h ago, rows: 247)
 - Entity budget rules (Organization=1, WebSite=1, no duplicate @id) enforced by audit-entity.mjs.
 
 ## Content Freshness — 🟢 OK
 
-- Registry report: `audits/content-freshness-report.csv` (age: 3h ago, rows: 17)
-- Legacy freshness: `audits/freshness-report.csv` (age: 3h ago)
+- Registry report: `audits/content-freshness-report.csv` (age: 4h ago, rows: 17)
+- Legacy freshness: `audits/freshness-report.csv` (age: 4h ago)
 
 ## Accessibility & Security — ⚪ MANUAL
 
