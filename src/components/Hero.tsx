@@ -37,11 +37,11 @@ const useIdleMount = (timeout = 3000) => {
 
 
 // Skeleton matches the booking-card box dimensions exactly so CLS stays 0
-// while the panel hydrates. Mobile height tightened so the booking card is
-// visible above the fold on phones (was 720px → pushed CTA below the fold).
+// while the panel hydrates. Heights are MEASURED from the hydrated panel
+// (683px @360, 562px @768, 578px @1350) — do not guess.
 const BookingPanelSkeleton = () => (
   <div
-    className="max-w-4xl mx-auto rounded-xl border-2 border-primary/20 shadow-xl bg-gradient-to-br from-background via-background to-primary/5 min-h-[680px] md:min-h-[460px]"
+    className="max-w-4xl mx-auto rounded-xl border-2 border-primary/20 shadow-xl bg-gradient-to-br from-background via-background to-primary/5 min-h-[683px] md:min-h-[562px] lg:min-h-[578px]"
     aria-hidden="true"
   />
 );
@@ -96,11 +96,19 @@ const Hero = () => {
         </nav>
       </div>
 
-      {showQuickCallback && (
-        <Suspense fallback={null}>
-          <HomepageQuickCallback />
-        </Suspense>
-      )}
+      {/* Reserve the quick-callback widget's measured box (331px @360, 131px
+          >=768, plus its own mb-3) from first paint. It idle-mounts, and
+          without this reservation it pushed #booking down by ~342px — the
+          largest measured CLS source on mobile. `flex` prevents the child's
+          bottom margin collapsing out of the reserved box. */}
+      <div className="flex flex-col min-h-[343px] md:min-h-[143px]">
+        {showQuickCallback && (
+          <Suspense fallback={null}>
+            <HomepageQuickCallback />
+          </Suspense>
+        )}
+      </div>
+
 
       <Suspense fallback={<BookingPanelSkeleton />}>
         <HeroBookingPanel />
