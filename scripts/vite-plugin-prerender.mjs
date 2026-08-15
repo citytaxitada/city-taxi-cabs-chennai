@@ -644,7 +644,17 @@ export function prerenderPlugin() {
       // every other indexable URL — drastically lifts internal-PageRank
       // distribution and is the strongest lever against the
       // "Discovered – currently not indexed" plateau.
-      const hubBlock = buildComprehensiveHubBlock(routes, localities);
+      // Authoritative route classification — computed here (not later) so the
+      // hub block can be built from the INDEXABLE set itself.
+      const routeTable = classifyRoutes(projectRoot, sitemapPaths, noindexPaths);
+      const redirectPaths = new Set(routeTable.redirects.keys());
+      const hubIndexablePaths = Array.from(new Set([
+        ...routeTable.routes.filter(r => r.cls === 'INDEXABLE').map(r => r.path),
+        ...sitemapPaths,
+      ]))
+        .filter(p => p && p !== '/' && !/\.xml$/i.test(p) && !noindexPaths.has(p) && !redirectPaths.has(p) && !isPrivatePath(p) && !UTILITY_ROUTES[p])
+        .sort();
+      const hubBlock = buildComprehensiveHubBlock(routes, localities, hubIndexablePaths);
       const today = new Date().toISOString().split('T')[0];
 
       let written = 0, skipped = 0;
