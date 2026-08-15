@@ -71,6 +71,6 @@ no destination is invented for it.
 
 ## Verification
 
-(run with --dist after a build)
+PASS — every class-1 URL emits a single-hop redirect to a live, indexable, sitemap-listed, non-redirecting destination. No chains, no loops, no homepage/generic redirects, no live URL retired.
 
 Full per-URL mapping: `audits/tn-retired-slug-map.csv`.
