@@ -25,6 +25,7 @@
     "audit:perf-history": "node scripts/audit-search-performance-history.mjs",
     "audit:perf-budget": "node scripts/audit-perf-budget.mjs",
     "audit:governance": "node scripts/generate-governance-dashboard.mjs",
+    "audit:retired-tn": "node scripts/audit-tn-retired-slugs.mjs --dist",
     "audit:all": "node scripts/audit-all.mjs"
 
   },
