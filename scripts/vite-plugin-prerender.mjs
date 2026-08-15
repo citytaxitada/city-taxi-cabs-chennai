@@ -837,7 +837,7 @@ export function prerenderPlugin() {
       // hand-maintained here, so a Navigate route added in App.tsx silently
       // fell back to the bare 200-OK SPA shell (Soft 404). It is now derived
       // from the route table itself — one rule, no per-URL patches.
-      const routeTable = classifyRoutes(projectRoot, sitemapPaths, noindexPaths);
+      // (routeTable is classified earlier — it also seeds the hub link graph.)
       const SOFT_404_REDIRECTS = Object.fromEntries(routeTable.redirects);
 
       // Shared emitter — used by BOTH the legacy soft-404 list above and the
