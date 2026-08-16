@@ -40,6 +40,10 @@ import { getDestinationKnowledge } from "@/data/destinationKnowledge";
 import { getComparisonForDestination } from "@/data/routeComparisons";
 
 const Footer = lazy(() => import("@/components/Footer"));
+const ForwardRouteKnowledgeLayer = lazy(
+  () => import("@/components/knowledge/ForwardRouteKnowledgeLayer"),
+);
+
 
 export interface RoutePageProps {
   from: string;
