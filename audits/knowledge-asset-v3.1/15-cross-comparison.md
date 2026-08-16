@@ -80,11 +80,11 @@ Intents covered on at least one page but not all: Alternate airport, Border rule
 
 ## 4. Evidence register sharing
 
-- Registered facts in the shared register: **49**
+- Registered facts in the shared register: **63**
 - Referenced by 2+ compared pages (truly shared): **24** — gummidipoondi-place, nh16-corridor, chennai-orr, maa-iata, maa-terminals, kattupalli-port, pulicat-lake, fp-flat-fare, fp-night-surcharge, fp-airport-waiting, fp-app-cab-gap, fp-monsoon-buffer, fp-gst-invoice, fp-driver-verification, sullurupeta-place, ap-tn-border-tada, sullurupeta-station, apsrtc-services, sri-city-sez, krea-university, fp-predawn-run, fp-border-clearance, renigunta-airport, krishnapatnam-port
-- Referenced by exactly one page: **24** — sipcot-gummidipoondi, gummidipoondi-station, chennai-suburban-north, kavaraipettai-place, ponneri-place, minjur-place, ennore-port, fp-gummidipoondi-no-permit, fp-gummidipoondi-airport-run, fp-sipcot-shift-window, shar-sriharikota, shar-access-controlled, chengalamma-temple, fp-shar-gate-wait, krea-chennai-office, iiit-sri-city, fp-sricity-gate-uniform-fare, fp-sez-gate-pass, fp-sricity-shift-peak, tada-place, tada-falls, nellore-place, nellore-station, naidupeta-place
+- Referenced by exactly one page: **27** — sipcot-gummidipoondi, gummidipoondi-station, chennai-suburban-north, kavaraipettai-place, ponneri-place, minjur-place, ennore-port, fp-gummidipoondi-no-permit, fp-gummidipoondi-airport-run, fp-sipcot-shift-window, leraj-courtyard-gummidipoondi, gummidipoondi-hotel-inventory, fp-gummidipoondi-hotel-pickup, shar-sriharikota, shar-access-controlled, chengalamma-temple, fp-shar-gate-wait, krea-chennai-office, iiit-sri-city, fp-sricity-gate-uniform-fare, fp-sez-gate-pass, fp-sricity-shift-peak, tada-place, tada-falls, nellore-place, nellore-station, naidupeta-place
 - Referenced but not registered (defect): **0** — none
-- Registered but unused by the compared pages: **1** — ponneri-station
+- Registered but unused by the compared pages: **12** — ponneri-station, gummidipoondi-town-cmr, gummidipoondi-nh16-position, gummidipoondi-bus-stand, sipcot-gummidipoondi-park-official, sipcot-thiruvallur-other-parks, gummidipoondi-station-line, elavur-village, gummidipoondi-name-variants, fp-gummidipoondi-inbound-visit, fp-gummidipoondi-gate-address, fp-gummidipoondi-multi-factory-day
 
 ## 5. Verbatim repetition across pages (uniqueness defects)
 

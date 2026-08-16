@@ -15,7 +15,7 @@ typed data. Adding a destination is a data change, never a JSX change.
 | EvidenceRegisterModule | components/knowledge/KnowledgeModules.tsx | `evidenceRefs` → `data/knowledgeEvidence.ts` | global shared register |
 | KnowledgeVersionBadge | components/knowledge/KnowledgeModules.tsx | `knowledgeVersion` | global |
 
-Exports detected in source: KnowledgeModuleShell, EntityDefinitionsModule, DecisionTreeModule, MisconceptionsModule, TravelTimelineModule, TravelPurposeModule, TravellerChainModule, IntentMatrixModule, EvidenceRegisterModule, KnowledgeVersionBadge
+Exports detected in source: KnowledgeModuleShell, EntityDefinitionsModule, DecisionTreeModule, MisconceptionsModule, TravelTimelineModule, TravelPurposeModule, TravellerChainModule, IntentMatrixModule, EvidenceRegisterModule, AccommodationModule, KnowledgeVersionBadge
 
 Shared evidence register: 45 facts, 45 verified.
 Current knowledge pack baseline: KP-2026-08.
