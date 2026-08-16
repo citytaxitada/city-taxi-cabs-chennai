@@ -543,6 +543,16 @@ const RoutePageTemplate = ({
             </>
           )}
 
+          {/* Additive forward-route knowledge layer — renders only for slugs
+              registered in forwardRouteKnowledgeSlugs.ts; every other route is
+              byte-identical to before. */}
+          {hasForwardRouteKnowledge(slug) && (
+            <Suspense fallback={<div className="h-64" aria-hidden />}>
+              <ForwardRouteKnowledgeLayer slug={slug} />
+            </Suspense>
+          )}
+
+
           {/* Phase 1 SEO/AEO v3: sibling-route comparison (only renders for
               hub-cluster destinations defined in routeComparisons.ts). */}
           {comparisonSet && <RouteComparisonTable set={comparisonSet} />}
