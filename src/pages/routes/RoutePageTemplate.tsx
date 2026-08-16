@@ -1,5 +1,7 @@
 import { lazy, Suspense, useMemo } from "react";
 import { Helmet } from "react-helmet";
+import { hasForwardRouteKnowledge } from "@/data/forwardRouteKnowledgeSlugs";
+
 import { Link, useNavigate } from "react-router-dom";
 import Header from "@/components/Header";
 import SEOHead from "@/components/SEOHead";
