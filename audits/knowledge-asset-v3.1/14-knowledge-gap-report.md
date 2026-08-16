@@ -12,6 +12,8 @@ Unanswered questions are tracked as defects, not backlog ideas.
 | gummidipoondi-to-chennai-taxi | Are EV charging points available on the Gummidipoondi–Redhills NH-16 stretch? | OPEN |
 | gummidipoondi-to-chennai-taxi | What gate-pass procedure applies to visitor vehicles entering SIPCOT Phase-2? | OPEN |
 | gummidipoondi-to-chennai-taxi | What is the current Kattupalli Port visitor access process for non-staff? | OPEN |
+| gummidipoondi-to-chennai-taxi | Which other hotels and service apartments near Gummidipoondi are currently operating, and what are their exact addresses? | OPEN |
+| gummidipoondi-to-chennai-taxi | Does any property near SIPCOT Gummidipoondi offer corporate long-stay contracts for vendor teams? | OPEN |
 | sullurupeta-to-chennai-taxi | Can foreign nationals enter SDSC SHAR with a pass? | OPEN |
 | sullurupeta-to-chennai-taxi | What are the current Chengalamma temple jatara dates each year? | OPEN |
 | sullurupeta-to-chennai-taxi | Are EV charging points available along the Sullurupeta–Chennai NH-16 stretch? | OPEN |

@@ -1,6 +1,6 @@
 # Knowledge Asset Engineering v3.1 — gummidipoondi-to-chennai-taxi
 
-Knowledge depth score: **93/100** · corpus: **5720 words** of structured data · pack: **KP-2026-08** (current KP-2026-08)
+Knowledge depth score: **93/100** · corpus: **6120 words** of structured data · pack: **KP-2026-08** (current KP-2026-08)
 
 ## Rubric scores
 
@@ -61,12 +61,14 @@ Knowledge depth score: **93/100** · corpus: **5720 words** of structured data �
 - [x] Known unknowns tracked rather than invented
 - [x] Knowledge pack version declared
 
-## Module G — knowledge gaps (4 open)
+## Module G — knowledge gaps (6 open)
 
 - OPEN — What is the exact EMU frequency between Gummidipoondi and Chennai Central on weekdays?
 - OPEN — Are EV charging points available on the Gummidipoondi–Redhills NH-16 stretch?
 - OPEN — What gate-pass procedure applies to visitor vehicles entering SIPCOT Phase-2?
 - OPEN — What is the current Kattupalli Port visitor access process for non-staff?
+- OPEN — Which other hotels and service apartments near Gummidipoondi are currently operating, and what are their exact addresses?
+- OPEN — Does any property near SIPCOT Gummidipoondi offer corporate long-stay contracts for vendor teams?
 
 ## Gaps below threshold (80)
 - Evidence register coverage (70/100)

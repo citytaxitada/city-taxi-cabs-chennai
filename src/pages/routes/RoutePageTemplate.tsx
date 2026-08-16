@@ -1,5 +1,7 @@
 import { lazy, Suspense, useMemo } from "react";
 import { Helmet } from "react-helmet";
+import { hasForwardRouteKnowledge } from "@/data/forwardRouteKnowledgeSlugs";
+
 import { Link, useNavigate } from "react-router-dom";
 import Header from "@/components/Header";
 import SEOHead from "@/components/SEOHead";
@@ -40,6 +42,10 @@ import { getDestinationKnowledge } from "@/data/destinationKnowledge";
 import { getComparisonForDestination } from "@/data/routeComparisons";
 
 const Footer = lazy(() => import("@/components/Footer"));
+const ForwardRouteKnowledgeLayer = lazy(
+  () => import("@/components/knowledge/ForwardRouteKnowledgeLayer"),
+);
+
 
 export interface RoutePageProps {
   from: string;
@@ -542,6 +548,16 @@ const RoutePageTemplate = ({
               />
             </>
           )}
+
+          {/* Additive forward-route knowledge layer — renders only for slugs
+              registered in forwardRouteKnowledgeSlugs.ts; every other route is
+              byte-identical to before. */}
+          {hasForwardRouteKnowledge(slug) && (
+            <Suspense fallback={<div className="h-64" aria-hidden />}>
+              <ForwardRouteKnowledgeLayer slug={slug} />
+            </Suspense>
+          )}
+
 
           {/* Phase 1 SEO/AEO v3: sibling-route comparison (only renders for
               hub-cluster destinations defined in routeComparisons.ts). */}
