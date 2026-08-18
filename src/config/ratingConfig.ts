@@ -1,24 +1,33 @@
 /**
- * SITE_RATING — single source of truth for AggregateRating across the site.
+ * GOOGLE_RATING — single source of truth for the *visible* Google Business
+ * Profile rating claim shown on the site.
  *
- * Schema.org guidance: a brand/site should expose ONE consistent
- * AggregateRating to avoid Google flagging "rating inconsistency"
- * and suppressing star snippets in SERP.
+ * Authoritative source: the live Google Business Profile for
+ * "City Cabs Chennai" (https://maps.google.com/?cid=15051048667743216335),
+ * which currently shows 4.8 / 5 across 76 Google reviews.
  *
- * Update once here; do not drift the literal values across pages.
- * If you edit these values, also update the static block in index.html
- * (cannot import TS) and re-run the SEO audit.
+ * IMPORTANT — display only, never structured data:
+ * These reviews are hosted on Google, not collected first-party on
+ * cabschennai.in. They must NOT be emitted as an AggregateRating or Review
+ * node in JSON-LD (self-serving review markup for LocalBusiness is not
+ * eligible for review snippets and misrepresents third-party reviews as
+ * first-party ones). Use these values for human-readable copy only.
+ *
+ * When the GBP count changes, update it here and re-verify against the
+ * profile — do not hardcode the number in components.
  */
-export const SITE_RATING = {
+export const GOOGLE_RATING = {
+  /** Average star rating shown on the Google Business Profile. */
   ratingValue: "4.8",
   bestRating: "5",
-  worstRating: "1",
-  ratingCount: "2450",
-  reviewCount: "1850",
+  /** Number of Google reviews on the profile. */
+  reviewCount: 76,
+  /** ISO date this claim was last verified against the live GBP. */
+  lastVerified: "2026-08-18",
 } as const;
 
-/** Convenience — returns a ready-to-spread AggregateRating object. */
-export const buildAggregateRating = () => ({
-  "@type": "AggregateRating",
-  ...SITE_RATING,
-});
+/** Compact trust-bar label, e.g. "4.8★ on Google · 76 reviews". */
+export const GOOGLE_RATING_LABEL = `${GOOGLE_RATING.ratingValue}★ on Google · ${GOOGLE_RATING.reviewCount} reviews`;
+
+/** Sentence form, e.g. "Rated 4.8★ on Google". */
+export const GOOGLE_RATING_SENTENCE = `Rated ${GOOGLE_RATING.ratingValue}★ on Google`;
