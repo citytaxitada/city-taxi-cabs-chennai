@@ -52,7 +52,7 @@ const staleRe = /2,?450\+?\s*(\+)?\s*(google\s+)?(verified\s+)?(customer\s+)?(re
 const walk = (p) => {
   if (statSync(p).isDirectory()) { for (const e of readdirSync(p)) walk(join(p, e)); return; }
   if (!/\.(ts|tsx|js|mjs|html|txt|md|json)$/.test(p)) return;
-  if (p.includes("tailwind.config.lov.json")) return;
+  if (p.includes("tailwind.config.lov.json") || p.includes("audit-homepage-product-trust")) return;
   const src = read(p);
   src.split("\n").forEach((l, i) => { if (staleRe.test(l)) stale.push(`${p}:${i + 1}`); });
 };
