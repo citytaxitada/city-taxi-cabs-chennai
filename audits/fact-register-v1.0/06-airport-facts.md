@@ -45,7 +45,7 @@ Every statement below concerns Chennai International Airport (MAA). Terminal all
 - **AP-011** — `arrival gate, and police-verified chauffeurs trained for SEZ gate protoc` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/sriCityHubPages.ts:37`
   - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
   - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
-- **AP-012** — `Chennai International Airport` · _Airport_ · VERIFIED (HIGH) · 148 occurrence(s) · first seen `src/components/Footer.tsx:218`
+- **AP-012** — `Chennai International Airport` · _Airport_ · VERIFIED (HIGH) · 147 occurrence(s) · first seen `src/components/Footer.tsx:218`
   - Evidence: Tier 1 — AAI airport identity
   - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
 - **AP-013** — `MAA` · _Airport_ · VERIFIED (HIGH) · 1842 occurrence(s) · first seen `src/components/FAQ.tsx:37`

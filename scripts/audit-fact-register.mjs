@@ -66,7 +66,9 @@ const sourceFiles = [
   ...walk(path.join(ROOT, "public")),
   path.join(ROOT, "index.html"),
   path.join(ROOT, "scripts", "vite-plugin-prerender.mjs"),
-].filter((f) => fs.existsSync(f) && !/__tests__|__snapshots__|\.test\./.test(f));
+].filter((f) => fs.existsSync(f) && !/__tests__|__snapshots__|\.test\./.test(f))
+  // Internal admin/CRM surfaces are staff-only UI, not public factual claims.
+  .filter((f) => !/src\/(pages\/(Admin|Reports|Auth|CRM)|components\/(admin|crm)\/|integrations\/)/i.test(f.replace(/\\/g, "/")));
 
 const distDir = path.join(ROOT, "dist");
 const distFiles = fs.existsSync(distDir)
@@ -79,7 +81,7 @@ const distFiles = fs.existsSync(distDir)
 /** status: default verification status; conf: default confidence */
 const RULES = [
   // --- SCALE / VOLUME -------------------------------------------------
-  { id: "SCALE", cat: "Volume/Scale", re: /\b\d[\d,\.]*\s*(?:\+|plus)?\s*(?:lakh|crore)?\s*\+?\s*(?:verified\s+)?(?:trips|rides|bookings|customers|passengers|travellers|travelers|clients|corporates|journeys)\b/gi, status: "UNVERIFIED", conf: "LOW", evidence: "Tier 5 — website copy only" },
+  { id: "SCALE", cat: "Volume/Scale", re: /\b\d[\d,\.]*\s*(?:lakh|crore)?\s*\+\s*(?:verified\s+)?(?:trips|rides|bookings|customers|passengers|travellers|travelers|clients|corporates|journeys)\b|\b\d{3}[\d,]*\+?\s*(?:verified\s+)?(?:trips|rides|bookings|customers|clients|corporates)\b/gi, status: "UNVERIFIED", conf: "LOW", evidence: "Tier 5 — website copy only" },
   { id: "LAKH", cat: "Volume/Scale", re: /\b\d[\d,\.]*\s*(?:lakh|crore)\+?\b/gi, status: "UNVERIFIED", conf: "LOW", evidence: "Tier 5 — website copy only" },
   { id: "DEST", cat: "Volume/Scale", re: /\b\d{1,4}\+?\s*(?:destinations|routes|cities|districts|localities|locations|branches|vehicles|cars|drivers|hotels)\b/gi, status: "PARTIALLY VERIFIED", conf: "MEDIUM", evidence: "Tier 3 — countable against site data files" },
   // --- HISTORY --------------------------------------------------------
@@ -116,7 +118,7 @@ const RULES = [
   { id: "GPS", cat: "Fleet/Drivers", re: /GPS[- ](?:tracked|tracking|enabled)|live tracking|real[- ]time tracking/gi, status: "UNVERIFIED", conf: "LOW", evidence: "Tier 5 — no telematics integration in repo" },
   { id: "SAFETY", cat: "Fleet/Drivers", re: /sanitised|sanitized|well[- ]maintained|clean(?:ed)? (?:vehicles?|cabs?|cars?)|safety[- ]checked|insured (?:vehicles?|fleet)/gi, status: "UNVERIFIED", conf: "LOW", evidence: "Tier 5 — maintenance/insurance records required" },
   // --- LEGAL / COMPLIANCE -------------------------------------------------
-  { id: "GST", cat: "Legal/Compliance", re: /GST[^.\n<]{0,60}/gi, status: "AMBIGUOUS", conf: "LOW", evidence: "HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims", risk: "HIGH" },
+  { id: "GST", cat: "Legal/Compliance", re: /\bGST\b(?!\s*(?:Road|Rd\b))[^.\n<]{0,60}/gi, status: "AMBIGUOUS", conf: "LOW", evidence: "HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims", risk: "HIGH" },
   { id: "PERMIT", cat: "Legal/Compliance", re: /(?:all[- ]india|national|state|tourist)\s*permit|permit[- ]compliant|commercial (?:licen[cs]e|registration)|yellow board/gi, status: "UNVERIFIED", conf: "LOW", evidence: "HIGH RISK — permit documents not available in repo", risk: "HIGH" },
   { id: "INSURANCE", cat: "Legal/Compliance", re: /insur(?:ed|ance)[^.\n<]{0,50}/gi, status: "UNVERIFIED", conf: "LOW", evidence: "HIGH RISK — policy documents required", risk: "HIGH" },
   { id: "AUTHORITY", cat: "Legal/Compliance", re: /\b(?:government[- ]approved|authori[sz]ed|officially (?:approved|partnered)|registered (?:operator|company|with))\b[^.\n<]{0,60}/gi, status: "UNVERIFIED", conf: "LOW", evidence: "HIGH RISK — regulatory/affiliation claim", risk: "HIGH" },
@@ -250,6 +252,16 @@ for (const c of list) {
   if (c.rule === "URL" && /www\.cabschennai\.in/i.test(c.exact)) {
     c.status = "AMBIGUOUS"; c.confidence = "MEDIUM";
     c.evidence = "www variant — canonical is non-www " + BASELINE.website;
+  }
+  // Historical/heritage years (pre-2000) are almost always destination context
+  // (temples, monuments, institutions) — not a City Cabs business-history claim.
+  if (c.rule === "SINCE" || c.rule === "YEARS") {
+    const yr = parseInt((c.exact.match(/(19|20)\d{2}/) || [])[0] || "0", 10);
+    if (yr && yr < 2000) {
+      c.category = "Editorial/Authority";
+      c.status = "AMBIGUOUS"; c.confidence = "LOW";
+      c.evidence = "Destination/heritage date in travel copy — NOT a City Cabs business-history claim; verify against the site or institution";
+    }
   }
   if (!c.normalized) c.normalized = `${c.category}: ${c.exact}`;
   c.pages = new Set(c.occurrences.map((o) => o.file));

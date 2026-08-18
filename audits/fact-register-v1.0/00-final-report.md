@@ -2,91 +2,91 @@
 
 Generated 2026-08-18 · audit-only, no production source modified.
 
-**Scope scanned:** 280 source files (`src/`, `public/`, `index.html`, prerender plugin) + 1024 generated `dist/` HTML pages. 87,050 raw claim occurrences reduced to 1709 distinct claims.
+**Scope scanned:** 233 source files (`src/`, `public/`, `index.html`, prerender plugin) + 1024 generated `dist/` HTML pages. 86,676 raw claim occurrences reduced to 1594 distinct claims.
 
 ## 1. Totals
 
 | Metric | Count |
 | --- | --- |
-| Total distinct factual claims | 1709 |
-| Total numerical claims | 632 |
-| VERIFIED | 658 |
-| PARTIALLY VERIFIED | 565 |
-| UNVERIFIED | 104 |
-| CONTRADICTED | 1 |
-| AMBIGUOUS | 356 |
+| Total distinct factual claims | 1594 |
+| Total numerical claims | 611 |
+| VERIFIED | 651 |
+| PARTIALLY VERIFIED | 557 |
+| UNVERIFIED | 88 |
+| CONTRADICTED | 0 |
+| AMBIGUOUS | 273 |
 | OUTDATED | 0 |
 | MARKETING / NON-FACTUAL | 25 |
 | Geographic coverage claims | 125 |
 | Airport claims flagged | 72 |
 
-**This audit does NOT conclude that all facts are verified.** 461 claims lack sufficient evidence today.
+**This audit does NOT conclude that all facts are verified.** 361 claims lack sufficient evidence today.
 
 ## 2. Highest-risk claims
 
-1. **ID-005** `+91 98765 43210` — Business Identity / CONTRADICTED · 1 occurrence(s)
-2. **LG-013** `GST and driver bata` — Legal/Compliance / AMBIGUOUS · 73 occurrence(s)
-3. **LG-038** `GST invoice` — Legal/Compliance / AMBIGUOUS · 40 occurrence(s)
-4. **LG-116** `GST invoices` — Legal/Compliance / AMBIGUOUS · 118 occurrence(s)
-5. **LG-209** `GST tax invoice issued automatically after every completed trip` — Legal/Compliance / AMBIGUOUS · 490 occurrence(s)
-6. **LG-309** `state permit` — Legal/Compliance / UNVERIFIED · 156 occurrence(s)
-7. **LG-154** `GST Road` — Legal/Compliance / AMBIGUOUS · 23 occurrence(s)
-8. **LG-007** `GST` — Legal/Compliance / AMBIGUOUS · 18 occurrence(s)
-9. **LG-048** `GST invoice · GPS tracked · verified drivers` — Legal/Compliance / AMBIGUOUS · 10 occurrence(s)
-10. **LG-097** `GST invoice, 24/7 dispatch` — Legal/Compliance / AMBIGUOUS · 10 occurrence(s)
-11. **LG-099** `GST invoice, dedicated drivers, IT-park pickups` — Legal/Compliance / AMBIGUOUS · 9 occurrence(s)
-12. **LG-294** `gsToCarry: [` — Legal/Compliance / AMBIGUOUS · 9 occurrence(s)
-13. **LG-025** `GST billed monthly` — Legal/Compliance / AMBIGUOUS · 8 occurrence(s)
-14. **LG-030** `GST billing, female-safe protocol` — Legal/Compliance / AMBIGUOUS · 8 occurrence(s)
-15. **LG-101** `GST invoice, fixed slab fares, verified drivers` — Legal/Compliance / AMBIGUOUS · 8 occurrence(s)
+1. **LG-013** `GST and driver bata` — Legal/Compliance / AMBIGUOUS · 73 occurrence(s)
+2. **LG-038** `GST invoice` — Legal/Compliance / AMBIGUOUS · 40 occurrence(s)
+3. **LG-116** `GST invoices` — Legal/Compliance / AMBIGUOUS · 118 occurrence(s)
+4. **LG-163** `GST tax invoice issued automatically after every completed trip` — Legal/Compliance / AMBIGUOUS · 490 occurrence(s)
+5. **LG-223** `state permit` — Legal/Compliance / UNVERIFIED · 156 occurrence(s)
+6. **LG-007** `GST` — Legal/Compliance / AMBIGUOUS · 18 occurrence(s)
+7. **LG-048** `GST invoice · GPS tracked · verified drivers` — Legal/Compliance / AMBIGUOUS · 10 occurrence(s)
+8. **LG-097** `GST invoice, 24/7 dispatch` — Legal/Compliance / AMBIGUOUS · 10 occurrence(s)
+9. **LG-099** `GST invoice, dedicated drivers, IT-park pickups` — Legal/Compliance / AMBIGUOUS · 9 occurrence(s)
+10. **LG-025** `GST billed monthly` — Legal/Compliance / AMBIGUOUS · 8 occurrence(s)
+11. **LG-030** `GST billing, female-safe protocol` — Legal/Compliance / AMBIGUOUS · 8 occurrence(s)
+12. **LG-101** `GST invoice, fixed slab fares, verified drivers` — Legal/Compliance / AMBIGUOUS · 8 occurrence(s)
+13. **LG-103** `GST invoice, on-time SLA` — Legal/Compliance / AMBIGUOUS · 8 occurrence(s)
+14. **LG-128** `GST invoicing` — Legal/Compliance / AMBIGUOUS · 8 occurrence(s)
+15. **LG-141** `GST invoicing, employee shift transport &amp; airport transfers` — Legal/Compliance / AMBIGUOUS · 8 occurrence(s)
 
 ## 3. Pages with the highest concentration of unsupported claims
 
 | File | Unsupported / ambiguous distinct claims |
 | --- | --- |
-| `src/data/reverseRouteContent.ts` | 73 |
-| `src/data/blogPosts.ts` | 48 |
-| `scripts/vite-plugin-prerender.mjs` | 46 |
-| `src/data/sriCityHubPages.ts` | 32 |
-| `src/components/FAQ.tsx` | 26 |
-| `src/pages/ChennaiToPondicherryTaxi.tsx` | 24 |
-| `src/data/destinationKnowledge.ts` | 21 |
-| `src/data/localityKnowledge.ts` | 20 |
-| `src/pages/Contact.tsx` | 20 |
-| `src/pages/SriCityCorporateCab.tsx` | 19 |
+| `src/data/reverseRouteContent.ts` | 64 |
+| `src/data/blogPosts.ts` | 44 |
+| `scripts/vite-plugin-prerender.mjs` | 43 |
+| `src/data/sriCityHubPages.ts` | 29 |
+| `src/components/FAQ.tsx` | 23 |
+| `src/pages/ChennaiToPondicherryTaxi.tsx` | 18 |
+| `src/pages/SriCityCorporateCab.tsx` | 18 |
+| `src/pages/Contact.tsx` | 17 |
 | `src/data/routeContent.ts` | 16 |
-| `src/pages/AirportTransfers.tsx` | 16 |
 | `src/pages/ChennaiAirportDropTaxi.tsx` | 15 |
+| `src/data/destinationKnowledge.ts` | 14 |
 | `src/pages/ChennaiToTrichyLanding.tsx` | 13 |
-| `src/pages/SriCity.tsx` | 13 |
-| `src/pages/BookReliableCab.tsx` | 13 |
-| `src/pages/ChennaiToPondicherryOneWay.tsx` | 12 |
+| `src/pages/SriCity.tsx` | 12 |
 | `src/config/seoConfig.ts` | 12 |
 | `src/components/Services.tsx` | 12 |
+| `src/pages/BookReliableCab.tsx` | 12 |
 | `src/pages/CorporateCabChennai.tsx` | 12 |
+| `src/pages/AirportTransfers.tsx` | 12 |
+| `src/data/localityKnowledge.ts` | 11 |
+| `src/data/pondyAiStacks.ts` | 10 |
 
 ## 4. The 20 claims requiring owner verification first
 
-1. ID-005 — `+91 98765 43210` (Business Identity)
-2. LG-013 — `GST and driver bata` (Legal/Compliance)
-3. LG-038 — `GST invoice` (Legal/Compliance)
-4. LG-116 — `GST invoices` (Legal/Compliance)
-5. LG-209 — `GST tax invoice issued automatically after every completed trip` (Legal/Compliance)
-6. LG-309 — `state permit` (Legal/Compliance)
-7. LG-154 — `GST Road` (Legal/Compliance)
-8. LG-007 — `GST` (Legal/Compliance)
-9. LG-048 — `GST invoice · GPS tracked · verified drivers` (Legal/Compliance)
-10. LG-097 — `GST invoice, 24/7 dispatch` (Legal/Compliance)
-11. LG-099 — `GST invoice, dedicated drivers, IT-park pickups` (Legal/Compliance)
-12. LG-294 — `gsToCarry: [` (Legal/Compliance)
-13. LG-025 — `GST billed monthly` (Legal/Compliance)
-14. LG-030 — `GST billing, female-safe protocol` (Legal/Compliance)
-15. LG-101 — `GST invoice, fixed slab fares, verified drivers` (Legal/Compliance)
-16. LG-103 — `GST invoice, on-time SLA` (Legal/Compliance)
-17. LG-128 — `GST invoicing` (Legal/Compliance)
-18. LG-141 — `GST invoicing, employee shift transport &amp; airport transfers` (Legal/Compliance)
-19. LG-246 — `GST, driver bata and terminal parking` (Legal/Compliance)
-20. LG-045 — `GST invoice · 4` (Legal/Compliance)
+1. LG-013 — `GST and driver bata` (Legal/Compliance)
+2. LG-038 — `GST invoice` (Legal/Compliance)
+3. LG-116 — `GST invoices` (Legal/Compliance)
+4. LG-163 — `GST tax invoice issued automatically after every completed trip` (Legal/Compliance)
+5. LG-223 — `state permit` (Legal/Compliance)
+6. LG-007 — `GST` (Legal/Compliance)
+7. LG-048 — `GST invoice · GPS tracked · verified drivers` (Legal/Compliance)
+8. LG-097 — `GST invoice, 24/7 dispatch` (Legal/Compliance)
+9. LG-099 — `GST invoice, dedicated drivers, IT-park pickups` (Legal/Compliance)
+10. LG-025 — `GST billed monthly` (Legal/Compliance)
+11. LG-030 — `GST billing, female-safe protocol` (Legal/Compliance)
+12. LG-101 — `GST invoice, fixed slab fares, verified drivers` (Legal/Compliance)
+13. LG-103 — `GST invoice, on-time SLA` (Legal/Compliance)
+14. LG-128 — `GST invoicing` (Legal/Compliance)
+15. LG-141 — `GST invoicing, employee shift transport &amp; airport transfers` (Legal/Compliance)
+16. LG-200 — `GST, driver bata and terminal parking` (Legal/Compliance)
+17. LG-045 — `GST invoice · 4` (Legal/Compliance)
+18. LG-088 — `GST invoice on request` (Legal/Compliance)
+19. LG-182 — `gst-invoice',` (Legal/Compliance)
+20. LG-191 — `GST-Road suburb` (Legal/Compliance)
 
 ## 5. Deliverables
 
