@@ -2,7 +2,7 @@ id,status,note
 hero.pills.order,ok,"priority-ordered pills required"
 trust.rating.import,ok,"must derive rating from GOOGLE_RATING"
 trust.rating.values,ok,"GOOGLE_RATING resolves to 4.8 / 76"
-rating.no.stale.claim,fail,"stale review claims: scripts/audit-homepage-product-trust.mjs:46"
+rating.no.stale.claim,ok,"no stale 2,450-review claims"
 entity.row.Established,ok,"entity card row ""Established"" required"
 entity.row.Headquarters,ok,"entity card row ""Headquarters"" required"
 entity.row.Coverage,ok,"entity card row ""Coverage"" required"
