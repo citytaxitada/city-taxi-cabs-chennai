@@ -29,7 +29,7 @@ export interface GbpBusinessOptions {
 /**
  * Build a GBP-synced LocalBusiness / TaxiService node.
  * Includes: NAP, geo, openingHoursSpecification, priceRange, image,
- * hasMap (GBP CID), sameAs (with CID), aggregateRating, areaServed.
+ * hasMap (GBP CID), sameAs (with CID), areaServed.
  */
 export function buildGbpLocalBusiness(opts: GbpBusinessOptions = {}) {
   const hq = businessFacts.headquarters;
