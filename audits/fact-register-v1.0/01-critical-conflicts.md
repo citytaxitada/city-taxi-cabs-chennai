@@ -1,0 +1,1248 @@
+# B. Critical Conflict Report
+
+Generated 2026-08-18 · audit-only, no production source modified.
+
+## B1. Contradicted claims (conflict with Tier 1 evidence)
+
+- **ID-005** — `+91 98765 43210` · _Business Identity_ · CONTRADICTED (HIGH) · 1 occurrence(s) · first seen `src/pages/Auth.tsx:321`
+  - Evidence: Tier 1 conflict — GBP phone is +91 84282 97982
+  - Action: FIX LATER — conflicts with Tier 1 evidence; correct in a follow-up phase
+
+## B2. Major numerical claims with no evidence
+
+- **HX-001** — `5+ years experience` · _Business History_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiAirportDropTaxi.tsx:135`
+  - Evidence: Tier 5 — derived from unverified founding year
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **HX-002** — `founded 1968` · _Business History_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiToPondicherryTaxi.tsx:94`
+  - Evidence: Tier 5 — no incorporation record in repo
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **HX-003** — `Founded 2015` · _Business History_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `public/llms.txt:5`
+  - Evidence: Tier 5 — no incorporation record in repo
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **HX-004** — `founded in 1968` · _Business History_ · UNVERIFIED (LOW) · 3 occurrence(s) · first seen `src/data/routeContent.ts:277`
+  - Evidence: Tier 5 — no incorporation record in repo
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **HX-005** — `since 1957` · _Business History_ · UNVERIFIED (LOW) · 5 occurrence(s) · first seen `src/data/routeContent.ts:404`
+  - Evidence: Tier 5 — no incorporation record in repo
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **HX-006** — `since 2010` · _Business History_ · UNVERIFIED (LOW) · 2 occurrence(s) · first seen `src/pages/ChennaiToPondicherryTaxi.tsx:555`
+  - Evidence: Tier 5 — no incorporation record in repo
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **HX-007** — `since 2014` · _Business History_ · UNVERIFIED (LOW) · 2 occurrence(s) · first seen `src/data/blogPosts.ts:526`
+  - Evidence: Tier 5 — no incorporation record in repo
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **HX-008** — `Since 2015` · _Business History_ · UNVERIFIED (LOW) · 21 occurrence(s) · first seen `src/components/routes/TrustStrip.tsx:13`
+  - Evidence: Tier 5 — no incorporation record in repo
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-002** — `0, bookings` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/pages/Reports.tsx:122`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-003** — `1 passengers` · _Volume/Scale_ · UNVERIFIED (LOW) · 3 occurrence(s) · first seen `src/pages/BookReliableCab.tsx:354`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-004** — `1.2 crore` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/data/routeDetails.ts:842`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-005** — `1.8 lakh` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/pages/ReliableCabBookingServiceAlias.tsx:162`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-006** — `1.8 lakh+ rides` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/pages/ReliableCabBookingServiceAlias.tsx:162`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-010** — `10 verified trips` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/data/editorialPolicy.ts:92`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-011** — `10,000 trips` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/pages/routes/RoutePageTemplate.tsx:477`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-012** — `10,000 verified rides` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiToTrichyLanding.tsx:283`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-013** — `10,000+ customers` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/components/Footer.tsx:320`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-014** — `10,000+ trips` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiToTrichyLanding.tsx:287`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-015** — `10,000+ Verified Trips` · _Volume/Scale_ · UNVERIFIED (LOW) · 2 occurrence(s) · first seen `src/components/home/ProductTrustBar.tsx:18`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-016** — `10+ trips` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/data/destinationKnowledge.ts:248`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-017** — `12 passengers` · _Volume/Scale_ · UNVERIFIED (LOW) · 11 occurrence(s) · first seen `src/data/routeDetails.ts:112`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-018** — `14 Passengers` · _Volume/Scale_ · UNVERIFIED (LOW) · 3 occurrence(s) · first seen `src/pages/ChennaiToPondicherryTaxi.tsx:619`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-019** — `15 passengers` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/pages/TempoTravellerChennai.tsx:27`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-020** — `17 passengers` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/pages/Contact.tsx:25`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-024** — `20,000 crore` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/data/districtKnowledge.ts:890`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-029** — `3 passengers` · _Volume/Scale_ · UNVERIFIED (LOW) · 2 occurrence(s) · first seen `src/data/blogPosts.ts:780`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-030** — `30 trips` · _Volume/Scale_ · UNVERIFIED (LOW) · 3 occurrence(s) · first seen `src/data/sriCityHubPages.ts:116`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-036** — `4 passengers` · _Volume/Scale_ · UNVERIFIED (LOW) · 28 occurrence(s) · first seen `src/components/FAQ.tsx:122`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-037** — `4+ passengers` · _Volume/Scale_ · UNVERIFIED (LOW) · 6 occurrence(s) · first seen `src/components/FAQ.tsx:86`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-040** — `5 lakh` · _Volume/Scale_ · UNVERIFIED (LOW) · 3 occurrence(s) · first seen `src/pages/ChennaiAirportDropTaxi.tsx:135`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-042** — `5 passengers` · _Volume/Scale_ · UNVERIFIED (LOW) · 2 occurrence(s) · first seen `src/pages/AirportTransfers.tsx:440`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-044** — `5+ passengers` · _Volume/Scale_ · UNVERIFIED (LOW) · 7 occurrence(s) · first seen `src/data/reverseRouteContent.ts:502`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-048** — `50+ rides` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/data/destinationKnowledge.ts:300`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-049** — `6 passengers` · _Volume/Scale_ · UNVERIFIED (LOW) · 5 occurrence(s) · first seen `src/data/blogPosts.ts:612`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-051** — `7 passengers` · _Volume/Scale_ · UNVERIFIED (LOW) · 17 occurrence(s) · first seen `src/components/FAQ.tsx:122`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-052** — `8+ travelers` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiToPondicherryTaxi.tsx:941`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+
+## B3. High-risk legal / compliance uncertainty
+
+- **LG-001** — `authorised launch viewing` · _Legal/Compliance_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:2069`
+  - Evidence: HIGH RISK — regulatory/affiliation claim
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-002** — `authorised launch visitors', typicalTrip: 'Sullurupeta town or station` · _Legal/Compliance_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:2306`
+  - Evidence: HIGH RISK — regulatory/affiliation claim
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-003** — `authorised operators), exit Arrivals and walk to the Pre-paid Taxi Pic` · _Legal/Compliance_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:290`
+  - Evidence: HIGH RISK — regulatory/affiliation claim
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-004** — `authorised visitors',` · _Legal/Compliance_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:2052`
+  - Evidence: HIGH RISK — regulatory/affiliation claim
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-005** — `commercial licence` · _Legal/Compliance_ · UNVERIFIED (LOW) · 2 occurrence(s) · first seen `src/data/blogPosts.ts:216`
+  - Evidence: HIGH RISK — permit documents not available in repo
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-006** — `commercial registration` · _Legal/Compliance_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/data/eeatFacts.ts:68`
+  - Evidence: HIGH RISK — permit documents not available in repo
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-007** — `GST` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 18 occurrence(s) · first seen `src/components/FAQ.tsx:126`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-008** — `GST · 4` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/CorporateCabChennai.tsx:18`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-009** — `GST · Driver bata` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `src/pages/ChennaiToPondicherryOneWay.tsx:193`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-010** — `GST → OMR via Perungalathur OR ECR-MRC link', id: 'route', body` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:592`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-011** — `GST and a 250 km/day usage cap` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiToPondicherryRoundTrip.tsx:179`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-012** — `GST and driver accommodation` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/pondyAiStacks.ts:62`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-013** — `GST and driver bata` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 73 occurrence(s) · first seen `src/data/knowledgeEvidence.ts:495`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-014** — `GST and driver bata baked in` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiToPondicherryRoundTrip.tsx:147`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-015** — `GST and driver bata included; no surge',` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `src/data/reverseRouteContent.ts:232`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-016** — `GST and driver bata with no airport entry or parking fee` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/pondyAiStacks.ts:128`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-017** — `GST and driver bata, while round-trip packages start at ₹5,680` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/pondyAiStacks.ts:188`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-018** — `GST and driver bata, with no return-leg loading` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/pondyAiStacks.ts:158`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-019** — `GST and driver bata, with no surge pricing at any hour` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/knowledgeEvidence.ts:558`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-020** — `GST and driver bata`,` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/routes/ReverseRoutePage.tsx:164`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-021** — `GST and night charges shown` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/FareClusterPage.tsx:156`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-022** — `GST and Velachery)` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:611`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-023** — `GST applicable as per government regulations` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/Tariff.tsx:1093`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-024** — `GST Billed` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `dist/sri-city-vendor-transport/index.html:99`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-025** — `GST billed monthly` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 8 occurrence(s) · first seen `src/data/sriCityHubPages.ts:234`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-026** — `GST Billed', description: 'Vendor & supplier cab service for Sr` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `scripts/vite-plugin-prerender.mjs:161`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-027** — `GST Billed" data-prerender="1" />` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 4 occurrence(s) · first seen `dist/sri-city-vendor-transport/index.html:103`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-028** — `GST Billed",` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/sriCityHubPages.ts:148`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-029** — `GST Billed"],` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/sriCityHubPages.ts:110`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-030** — `GST billing, female-safe protocol` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 8 occurrence(s) · first seen `src/data/sriCityHubPages.ts:108`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-031** — `GST billing, female-safe protocol, leadership Crysta from ₹85,0` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 5 occurrence(s) · first seen `scripts/vite-plugin-prerender.mjs:154`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-032** — `GST billing?", category: 'luxury' },` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/Chatbot.tsx:90`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-033** — `GST breakdown` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/SriCityCorporateCab.tsx:62`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-034** — `GST breakdown, plus monthly` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/SriCityCorporateCab.tsx:296`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-035** — `GST corporate billing accepted by SIPCOT tenants and Hyundai ve` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:975`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-036** — `GST extra at actuals` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `src/pages/FareClusterPage.tsx:211`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-037** — `GST inclusive` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/intentMap.ts:87`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-038** — `GST invoice` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 40 occurrence(s) · first seen `src/components/FAQ.tsx:46`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-039** — `GST invoice — easier for corporate reimbursement and group cost` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiToPondicherryRoundTrip.tsx:195`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-040** — `GST invoice — the option chosen by 90% of KREA parents, corpora` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:688`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-041** — `GST invoice · 24/7 WhatsApp` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `dist/chennai-to-pondicherry-taxi/index.html:174`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-042** — `GST invoice · 24/7 WhatsApp 84282 97982` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `dist/sri-city/index.html:174`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-043** — `GST invoice · 24/7 WhatsApp 84282 97982',` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `scripts/vite-plugin-prerender.mjs:146`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-044** — `GST invoice · 24/7 WhatsApp',` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `scripts/vite-plugin-prerender.mjs:215`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-045** — `GST invoice · 4` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 6 occurrence(s) · first seen `scripts/vite-plugin-prerender.mjs:79`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-046** — `GST invoice · GPS tracked · police-verified drivers` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `dist/pondicherry-to-chennai-taxi/index.html:174`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-047** — `GST invoice · GPS tracked · police-verified drivers',` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `scripts/vite-plugin-prerender.mjs:236`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-048** — `GST invoice · GPS tracked · verified drivers` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 10 occurrence(s) · first seen `dist/gummidipoondi-to-chennai-taxi/index.html:174`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-049** — `GST invoice · GPS tracked · verified drivers',` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `scripts/vite-plugin-prerender.mjs:692`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-050** — `GST invoice and 24/7 dispatch` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 4 occurrence(s) · first seen `src/pages/Shop.tsx:154`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-051** — `GST invoice are available for Isuzu, Colgate, Pepsi, Cadbury, A` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/SriCity.tsx:265`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-052** — `GST invoice at booking` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:3399`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-053** — `GST invoice at booking for corporate reimbursement (Nellore med` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:2488`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-054** — `GST invoice at booking if the trip is company-reimbursed` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:2129`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-055** — `GST invoice at booking in the company name` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 3 occurrence(s) · first seen `src/data/reverseRouteContent.ts:777`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-056** — `GST invoice at booking time` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/serviceNetworkContent.ts:58`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-057** — `GST invoice at booking time for corporate reimbursement` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `src/data/reverseRouteContent.ts:317`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-058** — `GST invoice at booking time if you need corporate reimbursement` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1059`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-059** — `GST invoice at booking time, not after the trip, so the company` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1383`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-060** — `GST invoice auto-emailed` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiToPondicherryTaxi.tsx:306`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-061** — `GST Invoice Available", sub: eeatFacts` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/home/ProductTrustBar.tsx:23`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-062** — `GST invoice by email" },` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/home/BookingFlowStrip.tsx:15`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-063** — `GST invoice for Britannia, Saint-Gobain, Yamaha, Hyundai vendor` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/AirportTransfers.tsx:516`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-064** — `GST invoice for business travel',` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:2413`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-065** — `GST invoice for corporate / NRI bookings` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `dist/chennai-airport-to-pondicherry-taxi/index.html:174`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-066** — `GST invoice for corporate / NRI bookings',` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `scripts/vite-plugin-prerender.mjs:255`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-067** — `GST invoice for corporate billing` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/destinationKnowledge.ts:1012`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-068** — `GST invoice for corporate booking?` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `dist/sricity-to-chennai-taxi/index.html:176`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-069** — `GST invoice for corporate booking?',` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:269`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-070** — `GST invoice for corporate booking?","acceptedAnswer":{"@type":"` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `dist/sricity-to-chennai-taxi/index.html:108`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-071** — `GST invoice for corporate round-trip bookings?", a: "Yes — a GS` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiToPondicherryRoundTrip.tsx:44`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-072** — `GST invoice for corporate travel` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `dist/chennai-to-madurai-taxi/index.html:174`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-073** — `GST invoice for corporate travel', 'Free flight tracking for Ma` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/routeContent.ts:54`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-074** — `GST invoice for IIT-Trichy corporate trips` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `dist/chennai-to-trichy-taxi/index.html:174`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-075** — `GST invoice for IIT-Trichy corporate trips'],` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/routeContent.ts:131`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-076** — `GST invoice for Kimberly-Clark, PepsiCo, LG, Daikin, Kellogg’s` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:231`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-077** — `GST invoice for SIPCOT corporate booking?` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `dist/gummidipoondi-to-chennai-taxi/index.html:176`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-078** — `GST invoice for SIPCOT corporate booking?',` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1019`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-079** — `GST invoice for SIPCOT corporate booking?","acceptedAnswer":{"@` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `dist/gummidipoondi-to-chennai-taxi/index.html:108`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-080** — `GST invoice for Sri City trips?", answer: "Yes — we offer corpo` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/destinationKnowledge.ts:300`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-081** — `GST invoice for this trip?", a: "Yes, all trips ship an automat` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/sriCityHubPages.ts:58`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-082** — `GST invoice in the company name at booking` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:2806`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-083** — `GST invoice in the company name at booking, not after the trip` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:637`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-084** — `GST invoice in the company name, so the invoice is raised at bo` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:620`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-085** — `GST invoice in the shipping-line or agency name for reimburseme` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:2717`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-086** — `GST invoice is auto-issued after the trip` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/BookReliableCabsAlias.tsx:177`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-087** — `GST invoice on every booking",` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiToTrichyLanding.tsx:53`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-088** — `GST invoice on request` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 6 occurrence(s) · first seen `src/pages/SriCity.tsx:639`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-089** — `GST invoice on request' },` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1041`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-090** — `GST invoice provided for corporate/medical reimbursement bookin` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/destinationKnowledge.ts:357`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-091** — `GST invoice taxi Gummidipoondi to Chennai', coveredBy: 'Corpora` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1608`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-092** — `GST invoice taxi Nellore Chennai', coveredBy: 'Trust policies ·` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:2891`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-093** — `GST invoice taxi Sri City to Chennai', coveredBy: 'Corporate de` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:2323`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-094** — `GST invoice taxi Sri City to Chennai', coveredBy: 'Vendor decis` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:875`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-095** — `GST invoice taxi Tada Chennai', coveredBy: 'Trust policies · Bo` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:3472`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-096** — `GST invoice with trip-level appendix is delivered by the 5th of` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/sriCityHubPages.ts:142`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-097** — `GST invoice, 24/7 dispatch` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 10 occurrence(s) · first seen `src/config/seoConfig.ts:89`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-098** — `GST invoice, dedicated account manager and verified drivers` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/VoiceAssistant.tsx:105`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-099** — `GST invoice, dedicated drivers, IT-park pickups` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 9 occurrence(s) · first seen `scripts/vite-plugin-prerender.mjs:119`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-100** — `GST invoice, fixed slab fares and verified, police-checked chau` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ReliableCabBookingServiceAlias.tsx:95`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-101** — `GST invoice, fixed slab fares, verified drivers` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 8 occurrence(s) · first seen `src/pages/ReliableCabBookingServiceAlias.tsx:24`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-102** — `GST invoice, GPS tracked` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiToTrichyLanding.tsx:103`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-103** — `GST invoice, on-time SLA` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 8 occurrence(s) · first seen `src/data/sriCityHubPages.ts:150`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-104** — `GST invoice, or via our 24×7 dispatch line` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/home/ServicePromiseBlock.tsx:44`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-105** — `GST invoice?` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `dist/sullurupeta-to-chennai-taxi/index.html:176`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-106** — `GST invoice?',` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1806`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-107** — `GST invoice?', answer: 'Yes` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:760`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-108** — `GST invoice?","acceptedAnswer":{"@type":"Answer","text":"Yes —` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `dist/sullurupeta-to-chennai-taxi/index.html:108`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-109** — `GST invoice' },` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1823`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-110** — `GST Invoice', description: 'Corporate cab service in Chennai —` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `scripts/vite-plugin-prerender.mjs:119`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-111** — `GST invoice" },` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/sriCityHubPages.ts:117`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-112** — `GST Invoice" data-prerender="1" />` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 4 occurrence(s) · first seen `dist/corporate-cab-chennai/index.html:103`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-113** — `GST Invoice",` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/home/ServicePromiseBlock.tsx:20`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-114** — `GST Invoice", "On-Time SLA", "Multi-Stop"],` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/sriCityHubPages.ts:152`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-115** — `GST Invoice"],` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `src/data/sriCityHubPages.ts:25`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-116** — `GST invoices` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 118 occurrence(s) · first seen `src/pages/Shop.tsx:80`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-117** — `GST invoices accepted by parents abroad (USA, UK, UAE, Singapor` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:675`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-118** — `GST invoices and dedicated drivers for executive-grade airport` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiAirportDropTaxi.tsx:134`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-119** — `GST invoices are issued for corporate trips` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/SriCity.tsx:275`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-120** — `GST invoices delivered to AP teams by the 3rd of every month` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/SriCityCorporateCab.tsx:281`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-121** — `GST invoices every cycle` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ReliableCabBookingServiceAlias.tsx:129`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-122** — `GST invoices for corporate bookings?", answer: "Yes, all corpor` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/CorporateCabChennai.tsx:24`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-123** — `GST invoices issued for corporate bookings?",` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/SriCityCorporateCab.tsx:60`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-124** — `GST invoices, and priority booking for corporate clients` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/FAQ.tsx:154`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-125** — `GST invoices, dedicated drivers` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `public/llms.txt:20`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-126** — `GST invoices, employee ride logs, and ₹150 discount per ride fo` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/destinationKnowledge.ts:300`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-127** — `GST invoices, monthly billing, dedicated relationship manager a` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/destinationKnowledge.ts:248`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-128** — `GST invoicing` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 8 occurrence(s) · first seen `src/data/intentMap.ts:105`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-129** — `GST invoicing and a dedicated 5-star pickup SOP (porch wait, na` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/localityKnowledge.ts:268`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-130** — `GST invoicing and corporate accounts` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/Resources.tsx:70`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-131** — `GST invoicing and corporate monthly billing supported` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/localityKnowledge.ts:307`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-132** — `GST invoicing as standard` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/sriCityHubPages.ts:27`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-133** — `GST invoicing as standard for Foxconn, Daikin, Isuzu and Krea t` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 3 occurrence(s) · first seen `scripts/vite-plugin-prerender.mjs:158`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-134** — `GST invoicing available for luxury car rentals?",` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/LuxuryCarRental.tsx:107`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-135** — `GST invoicing available for project-bench teams` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/localityKnowledge.ts:877`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-136** — `GST invoicing for shipping-line and logistics-tenant reimbursem` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:2561`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-137** — `GST invoicing included?", a: "Yes` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/sriCityHubPages.ts:142`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-138** — `GST invoicing, and 24/7 availability` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/CorporateCabChennai.tsx:80`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-139** — `GST invoicing, employee shift transport & airport transfers` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `src/pages/SriCityCorporateCab.tsx:81`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-140** — `GST invoicing, employee shift transport & airport transfers fro` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/SriCityCorporateCab.tsx:134`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-141** — `GST invoicing, employee shift transport &amp; airport transfers` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 8 occurrence(s) · first seen `dist/sri-city-corporate-cab/index.html:101`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-142** — `GST invoicing, female-employee safety protocol with HR notifica` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 3 occurrence(s) · first seen `scripts/vite-plugin-prerender.mjs:160`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-143** — `GST invoicing, fixed per-trip rates and a single point of conta` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/SriCityCorporateCab.tsx:42`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-144** — `GST invoicing, monthly billing` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/CorporateCabChennai.tsx:134`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-145** — `GST invoicing, monthly billing cycles, and dedicated account ma` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/LuxuryCarRental.tsx:291`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-146** — `GST invoicing, monthly billing, and dedicated account managemen` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/Services.tsx:60`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-147** — `GST invoicing, SEZ shift transport, airport runs` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `src/pages/SriCityCorporateCab.tsx:139`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-148** — `GST invoicing, single point of contact,` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/SriCityCorporateCab.tsx:171`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-149** — `GST invoicing',` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `scripts/vite-plugin-prerender.mjs:107`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-150** — `GST Invoicing",` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/intentMap.ts:53`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-151** — `GST receipt',` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1763`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-152** — `GST registered` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiToTrichyLanding.tsx:289`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-153** — `GST registration 33AAGFC` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/eeatFacts.ts:69`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-154** — `GST Road` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 23 occurrence(s) · first seen `src/data/chennaiLocalities.ts:71`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-155** — `GST Road — 25–35 minutes by cab` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/clusterQueryIntent.ts:99`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-156** — `GST Road — 25–35 minutes by cab depending on traffic` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 5 occurrence(s) · first seen `scripts/vite-plugin-prerender.mjs:82`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-157** — `GST Road — it bypasses ECR weekend traffic and saves 30-45 minu` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/destinationKnowledge.ts:126`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-158** — `GST Road (Grand Southern Trunk Road, NH 45), which goes through` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/TravelGuide.tsx:399`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-159** — `GST Road (NH 45)` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `src/pages/TravelGuide.tsx:109`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-160** — `GST Road (NH 45) or via Poonamallee High Road` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/TravelGuide.tsx:384`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-161** — `GST Road (NH32) — 4-lane divided` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/destinationKnowledge.ts:365`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-162** — `GST Road (NH32) is 4-lane divided and well-lit` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/destinationKnowledge.ts:421`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-163** — `GST Road → Airport Approach Road` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 5 occurrence(s) · first seen `src/data/reverseRouteContent.ts:338`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-164** — `GST Road → MAA',` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 5 occurrence(s) · first seen `src/data/reverseRouteContent.ts:892`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-165** — `GST Road → Tindivanam → Pondicherry is the all-weather alternat` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/destinationKnowledge.ts:122`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-166** — `GST Road → Velachery → OMR Toll → destination (standard, used 9` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:593`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-167** — `GST Road + ORR" },` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/SriCity.tsx:307`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-168** — `GST Road and Chennai Bypass, Tambaram offers quick access to de` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 3 occurrence(s) · first seen `src/data/chennaiLocalities.ts:170`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-169** — `GST Road and Hasthinapuram; older independent houses around Rad` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/localityKnowledge.ts:507`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-170** — `GST Road and merge onto ECR at Tambaram or take NH-32 directly` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiAirportToPondicherryTaxi.tsx:33`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-171** — `GST road better for Chennai to Pondicherry?", a: "ECR is scenic` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/fareDestinations.ts:118`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-172** — `GST Road business hotels and showrooms` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/localityKnowledge.ts:126`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-173** — `GST Road Chromepet` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `dist/chennai/chromepet/index.html:174`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-174** — `GST Road Chromepet",` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/chennaiLocalities.ts:643`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-175** — `GST Road exit into the airport` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `src/data/reverseRouteContent.ts:327`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-176** — `GST Road exit into the airport approach` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1070`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-177** — `GST Road for airport-bound traffic` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/knowledgeEvidence.ts:72`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-178** — `GST Road from Kodambakkam reliably take 30 minutes off-peak usi` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/localityKnowledge.ts:652`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-179** — `GST Road is excellent` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/destinationKnowledge.ts:379`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-180** — `GST Road is excellent and well-lit` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/destinationKnowledge.ts:406`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-181** — `GST Road is wider but adds 15 km` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/fareDestinations.ts:118`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-182** — `GST Road jams 8-10 AM (Airport-bound) and 6-9 PM` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `src/data/localityKnowledge.ts:135`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-183** — `GST Road Junction` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `dist/chennai/tambaram/index.html:174`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-184** — `GST Road Junction",` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/chennaiLocalities.ts:174`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-185** — `GST Road route is generally preferred as it's more direct and h` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/TravelGuide.tsx:402`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-186** — `GST Road service lane near Hindu Mission",` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/localityKnowledge.ts:140`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-187** — `GST Road service road is the reliable bypass` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/localityKnowledge.ts:367`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-188** — `GST Road service-lane parking is permitted off-peak but enforce` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/localityKnowledge.ts:525`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-189** — `GST Road to the airport` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1849`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-190** — `GST Road via Tindivanam)` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiToPondicherryTaxi.tsx:558`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-191** — `GST Road via Tindivanam) is slightly longer at 165 km but sligh` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiToPondicherryTaxi.tsx:207`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-192** — `GST Road, 30–40 minutes` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 6 occurrence(s) · first seen `src/data/clusterQueryIntent.ts:100`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-193** — `GST Road, and is the standard airport-bound bypass for Gummidip` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1494`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-194** — `GST Road, dropping directly at Terminal 1 (Domestic), Terminal` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1149`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-195** — `GST Road, it is one of the seven Moksha-puris of Hinduism` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/districtKnowledge.ts:108`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-196** — `GST Road, Meenambakkam",` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/AirportTransfers.tsx:232`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-197** — `GST Road, Meenambakkam", addressLocality: "Chennai", addressReg` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/routes/ReverseRoutePage.tsx:141`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-198** — `GST Road",` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 3 occurrence(s) · first seen `src/data/destinationKnowledge.ts:366`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-199** — `GST Road"],` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/districtKnowledge.ts:117`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-200** — `GST service road)",` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/localityKnowledge.ts:523`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-201** — `GST tax invoice` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/sriCityHubPages.ts:58`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-202** — `GST tax invoice auto-emailed within 30 minutes of trip completi` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/eeatFacts.ts:87`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-203** — `GST tax invoice by email — accepted by US, UK, UAE and Singapor` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:760`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-204** — `GST tax invoice by email — accepted for reimbursement by USA/UK` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:745`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-205** — `GST tax invoice emailed after the trip for corporate claims` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiToPondicherryOneWay.tsx:204`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-206** — `GST tax invoice emailed automatically` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:784`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-207** — `GST tax invoice for corporate / international expense claims?",` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiToPondicherryTaxi.tsx:260`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-208** — `GST tax invoice for corporate & international expense claims",` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiToPondicherryTaxi.tsx:573`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-209** — `GST tax invoice issued automatically after every completed trip` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 490 occurrence(s) · first seen `index.html:351`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-210** — `GST tax invoices are emailed instantly for company expense reim` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiToPondicherryTaxi.tsx:641`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-211** — `GST tax invoices are issued automatically post-trip, with compa` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiAirportDropTaxi.tsx:29`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-212** — `GST tax invoices for company expense reimbursement` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiToPondicherryTaxi.tsx:1000`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-213** — `GST tax invoices?",` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/FAQ.tsx:58`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-214** — `GST-compliant billing, dedicated account managers and monthly l` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/serviceNetworkContent.ts:171`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-215** — `GST-compliant invoice and trip receipt issued after completion` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/serviceNetworkContent.ts:246`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-216** — `GST-compliant invoices` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/CorporateCabChennai.tsx:24`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-217** — `GST-compliant invoicing and 24/7 dispatch` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:750`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-218** — `GST-compliant invoicing for your company` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/CorporateCabChennai.tsx:22`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-219** — `GST-compliant invoicing, and a dedicated account manager` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/CorporateCabChennai.tsx:111`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-220** — `GST-compliant invoicing, corporate billing accounts, and monthl` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/LuxuryCarRental.tsx:108`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-221** — `GST-compliant tax invoice in your company name (Kimberly-Clark,` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 5 occurrence(s) · first seen `src/data/reverseRouteContent.ts:271`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-222** — `GST-compliant tax invoice is automatically emailed after trip c` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiToPondicherryTaxi.tsx:262`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-223** — `GST-compliant tax invoice is issued in the passenger or company` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/knowledgeEvidence.ts:646`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-224** — `GST-compliant tax invoice issued in your name or company name o` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 5 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1808`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-225** — `GST-compliant tax invoices accepted by SIPCOT tenants and Hyund` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1049`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-226** — `GST-compliant tax invoices are issued in your company name (Bri` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 5 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1021`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-227** — `GST-compliant tax invoices for corporate booking accepted by al` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:308`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-228** — `gst-invoice',` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 6 occurrence(s) · first seen `src/data/knowledgeEvidence.ts:645`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-229** — `GST-invoiced corporate billing available for SEZ tenants` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1912`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-230** — `GST-invoiced monthly corporate cab service for Chennai employee` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/intentMap.ts:51`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-231** — `GST-invoiced, shift-timed' },` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `src/data/reverseRouteContent.ts:862`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-232** — `GST-invoiced' },` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 3 occurrence(s) · first seen `src/data/reverseRouteContent.ts:2307`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-233** — `GST-Ready Invoicing` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/SriCityCorporateCab.tsx:294`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-234** — `GST-registered` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/FAQ.tsx:59`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-235** — `GST-Registered · GPS Tracked" },` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/routes/TrustStrip.tsx:14`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-236** — `GST-registered weaver co-operatives like Sri Kumaran Silks, Nal` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/routeContent.ts:492`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-237** — `GST-Road suburb` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 6 occurrence(s) · first seen `src/data/clusterQueryIntent.ts:102`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-238** — `GST-Road suburb in south Chennai, anchored by MIT Campus (Anna` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/localityKnowledge.ts:505`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-239** — `GST-road toll` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:613`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-240** — `GST, 12 km)", "Government Chromepet Hospital"],` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/localityKnowledge.ts:511`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-241** — `GST, and 250 km/day usage limit` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiToPondicherryRoundTrip.tsx:37`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-242** — `GST, Central, North, West and South Chennai` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/serviceNetworkContent.ts:67`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-243** — `GST, central, north, west and south corridors` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `dist/service-network/index.html:174`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-244** — `GST, central, north, west and south corridors',` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `scripts/vite-plugin-prerender.mjs:101`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-245** — `GST, driver bata and 250 km per day are included, with the same` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/pondyAiStacks.ts:98`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-246** — `GST, driver bata and terminal parking` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 8 occurrence(s) · first seen `src/data/reverseRouteContent.ts:343`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-247** — `GST, driver bata and terminal parking are already inside the qu` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1184`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-248** — `GST, driver bata and terminal parking; live flight tracking and` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/AirportTransfers.tsx:469`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-249** — `GST, fuel and driver bata plus overnight stay` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/pondyAiStacks.ts:68`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-250** — `GST, no return-fare gimmicks` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiToTrichyLanding.tsx:185`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-251** — `gst: 'GST', faq: 'FAQ',` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `scripts/vite-plugin-prerender.mjs:430`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-252** — `gst: [],` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ServiceNetwork.tsx:35`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-253** — `GST', description: 'Corporate cab service for Sri City SEZ — Ki` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `scripts/vite-plugin-prerender.mjs:51`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-254** — `GST" data-prerender="1" />` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 4 occurrence(s) · first seen `dist/sri-city-corporate-cab/index.html:103`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-255** — `gst", label: "GST Road", note: "Tambaram, Chromepet, Pallavaram` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/serviceNetworkContent.ts:77`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-256** — `GST/NH16 corridor, Tirupati is the most-booked single-day relig` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:85`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-257** — `GST/NH32 via Tindivanum (faster in monsoon)",` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/fareDestinations.ts:112`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-258** — `GST/NH32 via Tindivanum is faster in monsoon` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 3 occurrence(s) · first seen `scripts/vite-plugin-prerender.mjs:189`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-259** — `GST/TN permit` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/routes/TrustStrip.tsx:6`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-260** — `gsTable` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `dist/stats.html:4933`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-261** — `gsTable } from '@/components/admin/BookingsTable';` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/Admin.tsx:12`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-262** — `gsTable statusFilter={statusFilter} onStatsChange={fetchStats}` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/Admin.tsx:399`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-263** — `gsTable({ statusFilter: parentStatusFilter = 'all', onStatsChan` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/admin/BookingsTable.tsx:55`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-264** — `gsTableProps {` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/admin/BookingsTable.tsx:50`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-265** — `gsTableProps) {` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/admin/BookingsTable.tsx:55`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-266** — `gStack = [0],` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `dist/stats.html:506`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-267** — `gStack = [0];` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `dist/stats.html:519`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-268** — `gStack[node` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `dist/stats.html:525`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-269** — `gStatus = async (bookingId: string, newStatus: BookingStatus) =` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/admin/BookingsTable.tsx:109`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-270** — `gStatus = Database['public']['Enums']['booking_status'];` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 3 occurrence(s) · first seen `src/components/admin/BookingDetailsDialog.tsx:18`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-271** — `gStatus,` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/admin/BookingDetailsDialog.tsx:86`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-272** — `gStatus, label: 'Assigned' },` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/admin/BookingDetailsDialog.tsx:43`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-273** — `gStatus, label: 'Driver Accepted' },` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/admin/BookingDetailsDialog.tsx:44`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-274** — `gStatus, label: 'Driver Reached' },` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/admin/BookingDetailsDialog.tsx:45`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-275** — `gStatus, label: 'No Show' },` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/admin/BookingDetailsDialog.tsx:51`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-276** — `gStatus, label: 'Passenger Onboard' },` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/admin/BookingDetailsDialog.tsx:46`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-277** — `gStatus, label: 'Refunded' },` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/admin/BookingDetailsDialog.tsx:50`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-278** — `gStatus, label: 'Trip Started' },` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/admin/BookingDetailsDialog.tsx:47`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-279** — `gStatus, label: string) => {` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/admin/BulkActionsBar.tsx:49`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-280** — `gStatus;` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `src/components/admin/BookingsTable.tsx:33`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-281** — `gStatus; label: string }[] = [` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/admin/BookingDetailsDialog.tsx:40`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-282** — `gStatus) => setForm({` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/admin/BookingDetailsDialog.tsx:305`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-283** — `gStatus) => updateBookingStatus(booking` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/admin/BookingsTable.tsx:469`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-284** — `gStay: true,` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 4 occurrence(s) · first seen `src/pages/HotelComparison.tsx:100`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-285** — `gStay' },` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/HotelComparison.tsx:1128`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-286** — `GSTIN` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/businessFacts.ts:112`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-287** — `gstin / aitpNumber / rtoRegistration / msmeUdyam intentionally` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/businessFacts.ts:110`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-288** — `GSTIN can be added on request` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiToPondicherryTaxi.tsx:262`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-289** — `GSTIN is auto-emailed within 30 minutes of trip completion for` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/FAQ.tsx:59`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-290** — `GSTIN is emailed within 24 hours of trip completion` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiToPondicherryRoundTrip.tsx:44`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-291** — `GSTIN-bearing tax invoice immediately on completion` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/sriCityHubPages.ts:172`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-292** — `gstin?: string;` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/businessFacts.ts:47`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-293** — `gsToCarry` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/RouteDetailModal.tsx:470`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-294** — `gsToCarry: [` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 9 occurrence(s) · first seen `src/data/routeDetails.ts:242`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-295** — `gsToCarry: string[];` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/routeDetails.ts:85`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-296** — `gstRegistered ? "For corporate & personal" : "", source: "eeatF` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/home/ProductTrustBar.tsx:23`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-297** — `gstRegistered: boolean;` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/eeatFacts.ts:34`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-298** — `gstRegistered: true,` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/eeatFacts.ts:65`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-299** — `gstRegistered" },` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/home/ProductTrustBar.tsx:23`
+  - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-300** — `insurance` · _Legal/Compliance_ · UNVERIFIED (LOW) · 5 occurrence(s) · first seen `src/components/AboutSection.tsx:50`
+  - Evidence: HIGH RISK — policy documents required
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-301** — `insurance documentation` · _Legal/Compliance_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/pages/CorporateCabChennai.tsx:111`
+  - Evidence: HIGH RISK — policy documents required
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-302** — `insurance on every trip` · _Legal/Compliance_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/pages/DropTaxiChennai.tsx:28`
+  - Evidence: HIGH RISK — policy documents required
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-303** — `insurance" },` · _Legal/Compliance_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/pages/DropTaxiChennai.tsx:103`
+  - Evidence: HIGH RISK — policy documents required
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-304** — `insurance" className="no-underline hover:underline">Liabili` · _Legal/Compliance_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/pages/TermsConditions.tsx:174`
+  - Evidence: HIGH RISK — policy documents required
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-305** — `insurance" className="text-2xl font-semibold text-foregroun` · _Legal/Compliance_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/pages/TermsConditions.tsx:173`
+  - Evidence: HIGH RISK — policy documents required
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-306** — `Insured and compliant with transport regulations` · _Legal/Compliance_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/pages/DeliveryPolicy.tsx:177`
+  - Evidence: HIGH RISK — policy documents required
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-307** — `insured as per Indian motor vehicle laws` · _Legal/Compliance_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/pages/TermsConditions.tsx:176`
+  - Evidence: HIGH RISK — policy documents required
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-308** — `registered with its source and review date` · _Legal/Compliance_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/components/knowledge/KnowledgeModules.tsx:283`
+  - Evidence: HIGH RISK — regulatory/affiliation claim
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-309** — `state permit` · _Legal/Compliance_ · UNVERIFIED (LOW) · 156 occurrence(s) · first seen `src/components/FAQ.tsx:46`
+  - Evidence: HIGH RISK — permit documents not available in repo
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-310** — `statePermit` · _Legal/Compliance_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/lib/mcp/tools/get-tariff.ts:40`
+  - Evidence: HIGH RISK — permit documents not available in repo
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **LG-311** — `Tourist Permit` · _Legal/Compliance_ · UNVERIFIED (LOW) · 5 occurrence(s) · first seen `src/components/routes/TrustStrip.tsx:13`
+  - Evidence: HIGH RISK — permit documents not available in repo
+  - Action: OWNER VERIFICATION REQUIRED before any reuse
+
+## B4. Airport information that may be outdated
+
+- **AP-001** — `airport entry barricade` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:297`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-002** — `airport entry fee ₹185 (we handle this)` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/destinationKnowledge.ts:245`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-003** — `airport entry or parking fee` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/pondyAiStacks.ts:128`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-004** — `airport entry or parking surcharge` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/routes/PondyAirportConnectivity.tsx:66`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-005** — `airport entry/parking surcharge` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiAirportToPondicherryTaxi.tsx:176`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-006** — `airport parking fees that get passed back to you) and not after (` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:294`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-007** — `Airport Parking",` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/booking/QuotationModal.tsx:124`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-008** — `Airport Parking/Toll Plaza fee if any will be charged extra` · _Airport_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `src/components/HeroBookingPanel.tsx:558`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-009** — `arrival gate with KREA / Kimberly-Clark / Daikin signage on request` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/sriCityHubPages.ts:41`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-010** — `arrival gate with name placard, bottled water and phone-charger cable; c` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/sriCityHubPages.ts:252`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-011** — `arrival gate, and police-verified chauffeurs trained for SEZ gate protoc` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/sriCityHubPages.ts:37`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-015** — `pickup bays at each campus reception` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/localityKnowledge.ts:298`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-016** — `Pickup Point` · _Airport_ · AMBIGUOUS (LOW) · 10 occurrence(s) · first seen `src/components/routes/PondyAirportConnectivity.tsx:76`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-017** — `pickup point — town centre, railway station, SHAR gate or Srih` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1835`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-018** — `pickup point 15 minutes before scheduled time on airport` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/BookReliableCabsAlias.tsx:166`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-019** — `pickup point ahead and have the cab stage nearby` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/localityKnowledge.ts:335`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-020** — `pickup point and Pondicherry drop address, choose date and tim` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiToPondicherryOneWay.tsx:93`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-021** — `pickup point for outstation trips?` · _Airport_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `dist/chennai/porur/index.html:176`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-022** — `pickup point for outstation trips?", answer: "Excellent! Porur` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/chennaiLocalities.ts:216`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-023** — `pickup point for outstation trips?","acceptedAnswer":{"@type":` · _Airport_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `dist/chennai/porur/index.html:108`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-024** — `pickup point, destination (Sri City Main Gate or KREA hostel b` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:781`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-025** — `pickup point; used as the corridor timing reference` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1326`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-026** — `pickup point:` · _Airport_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `src/pages/routes/ReverseRoutePage.tsx:557`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-027** — `pickup point: Thiruvanmiyur ₹3,000, Mahabalipuram ₹2,000` · _Airport_ · AMBIGUOUS (LOW) · 5 occurrence(s) · first seen `src/data/chennaiLocalities.ts:244`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-028** — `pickup point?',` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:3159`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-029** — `pickup point', text: 'Pick one of: MAA Airport (T1/T4), MGR Ch` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:779`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-030** — `Pickup Points` · _Airport_ · AMBIGUOUS (LOW) · 4 occurrence(s) · first seen `src/components/locality/LocalityKnowledgeBlock.tsx:81`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-031** — `Pickup Points */}` · _Airport_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `src/pages/LocalityPage.tsx:279`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-032** — `pickup points at the same fare` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/sriCityHubPages.ts:100`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-033** — `Pickup Points in {locality` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/LocalityPage.tsx:283`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-034** — `Pickup Points in Pondicherry — Door-to-Door` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/PondicherryToChennaiTaxi.tsx:192`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-035** — `pickup points include Tada town centre, the toll plaza and the` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1900`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-036** — `pickup points we cover', id: 'pickup-points', body: [` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:726`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-037** — `pickup points with name boards` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/Contact.tsx:57`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-038** — `pickup points with zone-wise fare info` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `public/llms.txt:12`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-039** — `pickup zone` · _Airport_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `src/data/localityKnowledge.ts:113`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-040** — `Pickup Zone — directly opposite the Arrivals exit, beyond the` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:290`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-041** — `pickup zone at ₹3,000 sedan to any Chennai drop and ₹3,200 se` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:378`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-042** — `pickup zone exactly when you need them, not before (avoiding` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:294`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-043** — `pickup zone instructions, terminal layout, and tips for early` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:253`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-044** — `pickup zone on this corridor` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:2767`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-045** — `Pickup Zone opposite the Arrivals exit, beyond the kiss-and-f` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:308`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-046** — `pickup zone under the Gummidipoondi flat-fare structure: ₹1,7` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1126`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-047** — `pickup zone: ₹3,000 sedan to any Chennai drop and ₹3,200 seda` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1900`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-048** — `pickup zone: ₹800 from Anna Nagar/T` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiAirportDropTaxi.tsx:24`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-049** — `pickup zones` · _Airport_ · AMBIGUOUS (LOW) · 7 occurrence(s) · first seen `src/data/reverseRouteContent.ts:378`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-050** — `Pickup zones */}` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/routes/ReverseRoutePage.tsx:351`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-051** — `Pickup zones at Chennai Airport",` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/sriCityHubPages.ts:40`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-052** — `pickup zones at the same flat rate` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:3113`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-053** — `pickup zones at the standard flat corridor rate` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:307`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-054** — `pickup zones grouped by corridor` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ServiceNetwork.tsx:198`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-055** — `Pickup zones in {data` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/routes/ReverseRoutePage.tsx:354`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-056** — `pickup zones on the same NH-16 flat-fare structure` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1830`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-057** — `pickup zones on the same NH-16 flat-fare structure — no per-a` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1046`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-058** — `pickup zones, and airport protocols` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/Contact.tsx:57`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-059** — `pickup zones, fixed cab fares to every major Chennai locality` · _Airport_ · AMBIGUOUS (LOW) · 3 occurrence(s) · first seen `scripts/vite-plugin-prerender.mjs:197`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-060** — `pickup zones, sedan/SUV fares, flight-tracking, night surchar` · _Airport_ · AMBIGUOUS (LOW) · 7 occurrence(s) · first seen `scripts/vite-plugin-prerender.mjs:197`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-061** — `pickup zones, terminal map, flight tracking, 24/7 booking, an` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:252`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-062** — `pickup zones: ₹3,700 sedan to any Chennai drop and ₹3,900 sed` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:2549`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-063** — `Pickup zones', covered: true },` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1604`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+
+## B5. Entity identity inconsistencies
+
+- **Business name** — expected `City Cabs Chennai`; 1 conflicting value(s):
+  - ID-016 "City Taxi" (src/config/seoConfig.ts)
+- **Phone** — expected `+91 84282 97982`; 1 conflicting value(s):
+  - ID-005 "+91 98765 43210" (src/pages/Auth.tsx)
+- **Website / canonical URL** — expected `https://cabschennai.in`; 1 conflicting value(s):
+  - ID-609 "https://www.citytaxi.co.in" (src/components/Footer.tsx)

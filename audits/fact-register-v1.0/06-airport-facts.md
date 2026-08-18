@@ -1,0 +1,230 @@
+# G. Airport Facts Requiring Verification
+
+Generated 2026-08-18 · audit-only, no production source modified.
+
+Every statement below concerns Chennai International Airport (MAA). Terminal allocation, pickup points, parking and charges change over time and must be verified against a current AAI/MAA source before reuse in AI-facing content.
+
+## G1. Summary
+
+- Airport-related distinct claims: **72**
+- Terminal-specific claims: **8**
+- Procedure / charge / pickup-point claims: **61**
+
+## G2. Claims flagged for authoritative verification
+
+- **AP-001** — `airport entry barricade` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:297`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-002** — `airport entry fee ₹185 (we handle this)` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/destinationKnowledge.ts:245`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-003** — `airport entry or parking fee` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/pondyAiStacks.ts:128`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-004** — `airport entry or parking surcharge` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/routes/PondyAirportConnectivity.tsx:66`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-005** — `airport entry/parking surcharge` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiAirportToPondicherryTaxi.tsx:176`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-006** — `airport parking fees that get passed back to you) and not after (` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:294`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-007** — `Airport Parking",` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/components/booking/QuotationModal.tsx:124`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-008** — `Airport Parking/Toll Plaza fee if any will be charged extra` · _Airport_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `src/components/HeroBookingPanel.tsx:558`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-009** — `arrival gate with KREA / Kimberly-Clark / Daikin signage on request` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/sriCityHubPages.ts:41`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-010** — `arrival gate with name placard, bottled water and phone-charger cable; c` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/sriCityHubPages.ts:252`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-011** — `arrival gate, and police-verified chauffeurs trained for SEZ gate protoc` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/sriCityHubPages.ts:37`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-012** — `Chennai International Airport` · _Airport_ · VERIFIED (HIGH) · 148 occurrence(s) · first seen `src/components/Footer.tsx:218`
+  - Evidence: Tier 1 — AAI airport identity
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-013** — `MAA` · _Airport_ · VERIFIED (HIGH) · 1842 occurrence(s) · first seen `src/components/FAQ.tsx:37`
+  - Evidence: Tier 1 — AAI airport identity
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-014** — `Meenambakkam` · _Airport_ · VERIFIED (HIGH) · 996 occurrence(s) · first seen `src/data/areaEntities.ts:25`
+  - Evidence: Tier 1 — AAI airport identity
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-015** — `pickup bays at each campus reception` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/localityKnowledge.ts:298`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-016** — `Pickup Point` · _Airport_ · AMBIGUOUS (LOW) · 10 occurrence(s) · first seen `src/components/routes/PondyAirportConnectivity.tsx:76`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-017** — `pickup point — town centre, railway station, SHAR gate or Srih` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1835`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-018** — `pickup point 15 minutes before scheduled time on airport` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/BookReliableCabsAlias.tsx:166`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-019** — `pickup point ahead and have the cab stage nearby` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/localityKnowledge.ts:335`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-020** — `pickup point and Pondicherry drop address, choose date and tim` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiToPondicherryOneWay.tsx:93`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-021** — `pickup point for outstation trips?` · _Airport_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `dist/chennai/porur/index.html:176`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-022** — `pickup point for outstation trips?", answer: "Excellent! Porur` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/chennaiLocalities.ts:216`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-023** — `pickup point for outstation trips?","acceptedAnswer":{"@type":` · _Airport_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `dist/chennai/porur/index.html:108`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-024** — `pickup point, destination (Sri City Main Gate or KREA hostel b` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:781`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-025** — `pickup point; used as the corridor timing reference` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1326`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-026** — `pickup point:` · _Airport_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `src/pages/routes/ReverseRoutePage.tsx:557`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-027** — `pickup point: Thiruvanmiyur ₹3,000, Mahabalipuram ₹2,000` · _Airport_ · AMBIGUOUS (LOW) · 5 occurrence(s) · first seen `src/data/chennaiLocalities.ts:244`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-028** — `pickup point?',` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:3159`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-029** — `pickup point', text: 'Pick one of: MAA Airport (T1/T4), MGR Ch` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:779`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-030** — `Pickup Points` · _Airport_ · AMBIGUOUS (LOW) · 4 occurrence(s) · first seen `src/components/locality/LocalityKnowledgeBlock.tsx:81`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-031** — `Pickup Points */}` · _Airport_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `src/pages/LocalityPage.tsx:279`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-032** — `pickup points at the same fare` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/sriCityHubPages.ts:100`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-033** — `Pickup Points in {locality` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/LocalityPage.tsx:283`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-034** — `Pickup Points in Pondicherry — Door-to-Door` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/PondicherryToChennaiTaxi.tsx:192`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-035** — `pickup points include Tada town centre, the toll plaza and the` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1900`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-036** — `pickup points we cover', id: 'pickup-points', body: [` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:726`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-037** — `pickup points with name boards` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/Contact.tsx:57`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-038** — `pickup points with zone-wise fare info` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `public/llms.txt:12`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-039** — `pickup zone` · _Airport_ · AMBIGUOUS (LOW) · 2 occurrence(s) · first seen `src/data/localityKnowledge.ts:113`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-040** — `Pickup Zone — directly opposite the Arrivals exit, beyond the` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:290`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-041** — `pickup zone at ₹3,000 sedan to any Chennai drop and ₹3,200 se` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:378`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-042** — `pickup zone exactly when you need them, not before (avoiding` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:294`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-043** — `pickup zone instructions, terminal layout, and tips for early` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:253`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-044** — `pickup zone on this corridor` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:2767`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-045** — `Pickup Zone opposite the Arrivals exit, beyond the kiss-and-f` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:308`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-046** — `pickup zone under the Gummidipoondi flat-fare structure: ₹1,7` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1126`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-047** — `pickup zone: ₹3,000 sedan to any Chennai drop and ₹3,200 seda` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1900`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-048** — `pickup zone: ₹800 from Anna Nagar/T` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiAirportDropTaxi.tsx:24`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-049** — `pickup zones` · _Airport_ · AMBIGUOUS (LOW) · 7 occurrence(s) · first seen `src/data/reverseRouteContent.ts:378`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-050** — `Pickup zones */}` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/routes/ReverseRoutePage.tsx:351`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-051** — `Pickup zones at Chennai Airport",` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/sriCityHubPages.ts:40`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-052** — `pickup zones at the same flat rate` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:3113`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-053** — `pickup zones at the standard flat corridor rate` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:307`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-054** — `pickup zones grouped by corridor` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/ServiceNetwork.tsx:198`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-055** — `Pickup zones in {data` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/routes/ReverseRoutePage.tsx:354`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-056** — `pickup zones on the same NH-16 flat-fare structure` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1830`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-057** — `pickup zones on the same NH-16 flat-fare structure — no per-a` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1046`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-058** — `pickup zones, and airport protocols` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/pages/Contact.tsx:57`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-059** — `pickup zones, fixed cab fares to every major Chennai locality` · _Airport_ · AMBIGUOUS (LOW) · 3 occurrence(s) · first seen `scripts/vite-plugin-prerender.mjs:197`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-060** — `pickup zones, sedan/SUV fares, flight-tracking, night surchar` · _Airport_ · AMBIGUOUS (LOW) · 7 occurrence(s) · first seen `scripts/vite-plugin-prerender.mjs:197`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-061** — `pickup zones, terminal map, flight tracking, 24/7 booking, an` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:252`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-062** — `pickup zones: ₹3,700 sedan to any Chennai drop and ₹3,900 sed` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:2549`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-063** — `Pickup zones', covered: true },` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1604`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-064** — `pickup zones" },` · _Airport_ · AMBIGUOUS (LOW) · 1 occurrence(s) · first seen `src/data/serviceNetworkContent.ts:34`
+  - Evidence: Tier 1 required — airport procedures change; verify with AAI/MAA
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-065** — `T1` · _Airport_ · PARTIALLY VERIFIED (MEDIUM) · 51 occurrence(s) · first seen `src/components/routes/PondyAirportConnectivity.tsx:12`
+  - Evidence: Tier 1 required — verify against current MAA/AAI terminal allocation
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-066** — `T2` · _Airport_ · PARTIALLY VERIFIED (MEDIUM) · 41 occurrence(s) · first seen `src/components/routes/PondyAirportConnectivity.tsx:12`
+  - Evidence: Tier 1 required — verify against current MAA/AAI terminal allocation
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-067** — `T3` · _Airport_ · PARTIALLY VERIFIED (MEDIUM) · 9 occurrence(s) · first seen `src/data/blogPosts.ts:273`
+  - Evidence: Tier 1 required — verify against current MAA/AAI terminal allocation
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-068** — `T4` · _Airport_ · PARTIALLY VERIFIED (MEDIUM) · 51 occurrence(s) · first seen `src/components/routes/PondyAirportConnectivity.tsx:12`
+  - Evidence: Tier 1 required — verify against current MAA/AAI terminal allocation
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-069** — `Terminal 1` · _Airport_ · PARTIALLY VERIFIED (MEDIUM) · 83 occurrence(s) · first seen `src/data/blogPosts.ts:273`
+  - Evidence: Tier 1 required — verify against current MAA/AAI terminal allocation
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-070** — `Terminal 2` · _Airport_ · PARTIALLY VERIFIED (MEDIUM) · 34 occurrence(s) · first seen `src/data/blogPosts.ts:273`
+  - Evidence: Tier 1 required — verify against current MAA/AAI terminal allocation
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-071** — `Terminal 3` · _Airport_ · PARTIALLY VERIFIED (MEDIUM) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:273`
+  - Evidence: Tier 1 required — verify against current MAA/AAI terminal allocation
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-072** — `Terminal 4` · _Airport_ · PARTIALLY VERIFIED (MEDIUM) · 56 occurrence(s) · first seen `src/data/blogPosts.ts:273`
+  - Evidence: Tier 1 required — verify against current MAA/AAI terminal allocation
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
