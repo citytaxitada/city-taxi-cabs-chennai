@@ -37,11 +37,27 @@ const pillOrder = ["Fixed Fare", "Verified Drivers", "WhatsApp Confirmation", "F
 const idxs = pillOrder.map((p) => hero.indexOf(`"${p}"`));
 check("hero.pills.order", idxs.every((n, i) => n > 0 && (i === 0 || n > idxs[i - 1])), "priority-ordered pills required");
 
-// 2. Trust bar wired to SITE_RATING
-check("trust.rating.import", trust.includes('from "@/config/ratingConfig"') && trust.includes("SITE_RATING.ratingValue"), "must derive rating from SITE_RATING");
+// 2. Trust bar wired to GOOGLE_RATING (Google Business Profile, display only)
+check("trust.rating.import", trust.includes('from "@/config/ratingConfig"') && trust.includes("GOOGLE_RATING"), "must derive rating from GOOGLE_RATING");
 const rv = rating.match(/ratingValue:\s*"([^"]+)"/)?.[1];
-const rc = rating.match(/ratingCount:\s*"([^"]+)"/)?.[1];
-check("trust.rating.values", !!rv && !!rc, `SITE_RATING resolves to ${rv} / ${rc}`);
+const rc = rating.match(/reviewCount:\s*(\d+)/)?.[1];
+check("trust.rating.values", !!rv && !!rc, `GOOGLE_RATING resolves to ${rv} / ${rc}`);
+
+// 2b. Global regression guard — no stale "2,450 reviews" style Google-review claim.
+import { readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
+const scanRoots = ["src", "public", "scripts", "index.html"];
+const stale = [];
+const staleRe = /2,?450\+?\s*(\+)?\s*(google\s+)?(verified\s+)?(customer\s+)?(reviews|customers)|2,?450\s*reviews/i;
+const walk = (p) => {
+  if (statSync(p).isDirectory()) { for (const e of readdirSync(p)) walk(join(p, e)); return; }
+  if (!/\.(ts|tsx|js|mjs|html|txt|md|json)$/.test(p)) return;
+  if (p.includes("tailwind.config.lov.json")) return;
+  const src = read(p);
+  src.split("\n").forEach((l, i) => { if (staleRe.test(l)) stale.push(`${p}:${i + 1}`); });
+};
+scanRoots.forEach((r) => { try { walk(r); } catch { /* missing path */ } });
+check("rating.no.stale.claim", stale.length === 0, stale.length ? `stale review claims: ${stale.join(", ")}` : "no stale 2,450-review claims");
 
 // 3. Entity card rows
 ["Established", "Headquarters", "Coverage", "Airports Served", "Booking Availability", "Payment Methods", "Cancellation"]
