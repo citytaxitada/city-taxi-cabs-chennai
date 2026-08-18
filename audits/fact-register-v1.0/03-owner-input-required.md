@@ -18,54 +18,54 @@ Only City Cabs can supply the evidence for these. Nothing has been changed.
 4. **LG-223** `state permit` — Legal/Compliance · 156 occurrence(s)
    - Needed evidence: HIGH RISK — permit documents not available in repo
    - Question for owner: Which permits are held (all-India tourist permit / state permits), and are copies available?
-5. **LG-214** `insurance` — Legal/Compliance · 5 occurrence(s)
-   - Needed evidence: HIGH RISK — policy documents required
-   - Question for owner: What insurance cover applies to the vehicles and passengers? Policy reference?
-6. **LG-225** `Tourist Permit` — Legal/Compliance · 5 occurrence(s)
-   - Needed evidence: HIGH RISK — permit documents not available in repo
-   - Question for owner: Which permits are held (all-India tourist permit / state permits), and are copies available?
-7. **LG-005** `commercial licence` — Legal/Compliance · 2 occurrence(s)
-   - Needed evidence: HIGH RISK — permit documents not available in repo
-   - Question for owner: Which permits are held (all-India tourist permit / state permits), and are copies available?
-8. **LG-001** `authorised launch viewing` — Legal/Compliance · 1 occurrence(s)
-   - Needed evidence: HIGH RISK — regulatory/affiliation claim
-   - Question for owner: Which body granted the authorisation/approval referenced here?
-9. **LG-002** `authorised launch visitors', typicalTrip: 'Sullurupeta town or station` — Legal/Compliance · 1 occurrence(s)
-   - Needed evidence: HIGH RISK — regulatory/affiliation claim
-   - Question for owner: Which body granted the authorisation/approval referenced here?
-10. **LG-003** `authorised operators), exit Arrivals and walk to the Pre-paid Taxi Pic` — Legal/Compliance · 1 occurrence(s)
-   - Needed evidence: HIGH RISK — regulatory/affiliation claim
-   - Question for owner: Which body granted the authorisation/approval referenced here?
-11. **LG-215** `insurance documentation` — Legal/Compliance · 1 occurrence(s)
-   - Needed evidence: HIGH RISK — policy documents required
-   - Question for owner: What insurance cover applies to the vehicles and passengers? Policy reference?
-12. **LG-216** `insurance on every trip` — Legal/Compliance · 1 occurrence(s)
-   - Needed evidence: HIGH RISK — policy documents required
-   - Question for owner: What insurance cover applies to the vehicles and passengers? Policy reference?
-13. **HX-005** `Since 2015` — Business History · 21 occurrence(s)
+5. **SC-026** `5+ passengers` — Volume/Scale · 7 occurrence(s)
+   - Needed evidence: Tier 5 — website copy only
+   - Question for owner: What is the exact figure, what does it count, over what period, and from which booking/dispatch record?
+6. **SC-022** `4+ passengers` — Volume/Scale · 6 occurrence(s)
+   - Needed evidence: Tier 5 — website copy only
+   - Question for owner: What is the exact figure, what does it count, over what period, and from which booking/dispatch record?
+7. **SC-025** `5 lakh` — Volume/Scale · 3 occurrence(s)
+   - Needed evidence: Tier 5 — website copy only
+   - Question for owner: What is the exact figure, what does it count, over what period, and from which booking/dispatch record?
+8. **SC-010** `10,000+ Verified Trips` — Volume/Scale · 2 occurrence(s)
+   - Needed evidence: Tier 5 — website copy only
+   - Question for owner: What is the exact figure, what does it count, over what period, and from which booking/dispatch record?
+9. **SC-003** `1.2 crore` — Volume/Scale · 1 occurrence(s)
+   - Needed evidence: Tier 5 — website copy only
+   - Question for owner: What is the exact figure, what does it count, over what period, and from which booking/dispatch record?
+10. **SC-004** `1.8 lakh` — Volume/Scale · 1 occurrence(s)
+   - Needed evidence: Tier 5 — website copy only
+   - Question for owner: What is the exact figure, what does it count, over what period, and from which booking/dispatch record?
+11. **HX-005** `Since 2015` — Business History · 21 occurrence(s)
    - Needed evidence: Tier 5 — no incorporation record in repo
    - Question for owner: What is the documented start date of operations (registration/first-invoice evidence)?
-14. **FL-039** `GPS tracked` — Fleet/Drivers · 532 occurrence(s)
-   - Needed evidence: Tier 5 — no telematics integration in repo
-   - Question for owner: Are all vehicles GPS-tracked? Which telematics provider?
-15. **FL-040** `GPS tracking` — Fleet/Drivers · 333 occurrence(s)
-   - Needed evidence: Tier 5 — no telematics integration in repo
-   - Question for owner: Are all vehicles GPS-tracked? Which telematics provider?
-16. **FL-041** `GPS-tracked` — Fleet/Drivers · 75 occurrence(s)
-   - Needed evidence: Tier 5 — no telematics integration in repo
-   - Question for owner: Are all vehicles GPS-tracked? Which telematics provider?
-17. **FL-049** `police-verified` — Fleet/Drivers · 154 occurrence(s)
-   - Needed evidence: Tier 5 — HR/verification records not available in repo
-   - Question for owner: How are drivers verified/trained? Is there a documented verification process?
-18. **FL-059** `Verified drivers` — Fleet/Drivers · 753 occurrence(s)
-   - Needed evidence: Tier 5 — HR/verification records not available in repo
-   - Question for owner: How are drivers verified/trained? Is there a documented verification process?
-19. **SV-017** `Flight Tracking` — Service · 158 occurrence(s)
-   - Needed evidence: Tier 5 — no flight-data integration found in repo
-   - Question for owner: How is flight tracking performed today (manual check vs data feed)?
-20. **SV-020** `instant confirmation` — Service · 107 occurrence(s)
-   - Needed evidence: Tier 5 — SLA claim, no dispatch log evidence
-   - Question for owner: Confirm the underlying record that supports this claim.
+12. **LG-214** `insurance` — Legal/Compliance · 5 occurrence(s)
+   - Needed evidence: HIGH RISK — policy documents required
+   - Question for owner: What insurance cover applies to the vehicles and passengers? Policy reference?
+13. **LG-225** `Tourist Permit` — Legal/Compliance · 5 occurrence(s)
+   - Needed evidence: HIGH RISK — permit documents not available in repo
+   - Question for owner: Which permits are held (all-India tourist permit / state permits), and are copies available?
+14. **LG-005** `commercial licence` — Legal/Compliance · 2 occurrence(s)
+   - Needed evidence: HIGH RISK — permit documents not available in repo
+   - Question for owner: Which permits are held (all-India tourist permit / state permits), and are copies available?
+15. **LG-001** `authorised launch viewing` — Legal/Compliance · 1 occurrence(s)
+   - Needed evidence: HIGH RISK — regulatory/affiliation claim
+   - Question for owner: Which body granted the authorisation/approval referenced here?
+16. **LG-002** `authorised launch visitors', typicalTrip: 'Sullurupeta town or station` — Legal/Compliance · 1 occurrence(s)
+   - Needed evidence: HIGH RISK — regulatory/affiliation claim
+   - Question for owner: Which body granted the authorisation/approval referenced here?
+17. **LG-003** `authorised operators), exit Arrivals and walk to the Pre-paid Taxi Pic` — Legal/Compliance · 1 occurrence(s)
+   - Needed evidence: HIGH RISK — regulatory/affiliation claim
+   - Question for owner: Which body granted the authorisation/approval referenced here?
+18. **LG-215** `insurance documentation` — Legal/Compliance · 1 occurrence(s)
+   - Needed evidence: HIGH RISK — policy documents required
+   - Question for owner: What insurance cover applies to the vehicles and passengers? Policy reference?
+19. **LG-216** `insurance on every trip` — Legal/Compliance · 1 occurrence(s)
+   - Needed evidence: HIGH RISK — policy documents required
+   - Question for owner: What insurance cover applies to the vehicles and passengers? Policy reference?
+20. **HX-003** `since 2010` — Business History · 2 occurrence(s)
+   - Needed evidence: Tier 5 — no incorporation record in repo
+   - Question for owner: What is the documented start date of operations (registration/first-invoice evidence)?
 
 ## D2. Full owner-verification queue (295)
 
@@ -84,9 +84,54 @@ Only City Cabs can supply the evidence for these. Nothing has been changed.
 - **LG-223** — `state permit` · _Legal/Compliance_ · UNVERIFIED (LOW) · 156 occurrence(s) · first seen `src/components/FAQ.tsx:46`
   - Evidence: HIGH RISK — permit documents not available in repo
   - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **SC-026** — `5+ passengers` · _Volume/Scale_ · UNVERIFIED (LOW) · 7 occurrence(s) · first seen `src/data/reverseRouteContent.ts:502`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-022** — `4+ passengers` · _Volume/Scale_ · UNVERIFIED (LOW) · 6 occurrence(s) · first seen `src/components/FAQ.tsx:86`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
 - **LG-007** — `GST` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 18 occurrence(s) · first seen `src/components/FAQ.tsx:126`
   - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
   - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **SC-025** — `5 lakh` · _Volume/Scale_ · UNVERIFIED (LOW) · 3 occurrence(s) · first seen `src/pages/ChennaiAirportDropTaxi.tsx:135`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-010** — `10,000+ Verified Trips` · _Volume/Scale_ · UNVERIFIED (LOW) · 2 occurrence(s) · first seen `src/components/home/ProductTrustBar.tsx:18`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-001** — `000 trips` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/pages/routes/RoutePageTemplate.tsx:477`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-002** — `000 verified rides` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiToTrichyLanding.tsx:283`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-003** — `1.2 crore` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/data/routeDetails.ts:842`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-004** — `1.8 lakh` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/pages/ReliableCabBookingServiceAlias.tsx:162`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-005** — `1.8 lakh+ rides` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/pages/ReliableCabBookingServiceAlias.tsx:162`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-008** — `10,000+ customers` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/components/Footer.tsx:320`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-009** — `10,000+ trips` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiToTrichyLanding.tsx:287`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-011** — `10+ trips` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/data/destinationKnowledge.ts:248`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-014** — `20,000 crore` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/data/districtKnowledge.ts:890`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-030** — `50+ rides` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/data/destinationKnowledge.ts:300`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **SC-032** — `8+ travelers` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiToPondicherryTaxi.tsx:941`
+  - Evidence: Tier 5 — website copy only
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
 - **LG-048** — `GST invoice · GPS tracked · verified drivers` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 10 occurrence(s) · first seen `dist/gummidipoondi-to-chennai-taxi/index.html:174`
   - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
   - Action: OWNER VERIFICATION REQUIRED before any reuse
@@ -117,6 +162,9 @@ Only City Cabs can supply the evidence for these. Nothing has been changed.
 - **LG-200** — `GST, driver bata and terminal parking` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 8 occurrence(s) · first seen `src/data/reverseRouteContent.ts:343`
   - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
   - Action: OWNER VERIFICATION REQUIRED before any reuse
+- **HX-005** — `Since 2015` · _Business History_ · UNVERIFIED (LOW) · 21 occurrence(s) · first seen `src/components/routes/TrustStrip.tsx:13`
+  - Evidence: Tier 5 — no incorporation record in repo
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
 - **LG-045** — `GST invoice · 4` · _Legal/Compliance_ · AMBIGUOUS (LOW) · 6 occurrence(s) · first seen `scripts/vite-plugin-prerender.mjs:79`
   - Evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
   - Action: OWNER VERIFICATION REQUIRED before any reuse
@@ -744,7 +792,16 @@ Only City Cabs can supply the evidence for these. Nothing has been changed.
 - **LG-224** — `statePermit` · _Legal/Compliance_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/lib/mcp/tools/get-tariff.ts:40`
   - Evidence: HIGH RISK — permit documents not available in repo
   - Action: OWNER VERIFICATION REQUIRED before any reuse
-- **HX-005** — `Since 2015` · _Business History_ · UNVERIFIED (LOW) · 21 occurrence(s) · first seen `src/components/routes/TrustStrip.tsx:13`
+- **HX-003** — `since 2010` · _Business History_ · UNVERIFIED (LOW) · 2 occurrence(s) · first seen `src/pages/ChennaiToPondicherryTaxi.tsx:555`
+  - Evidence: Tier 5 — no incorporation record in repo
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **HX-004** — `since 2014` · _Business History_ · UNVERIFIED (LOW) · 2 occurrence(s) · first seen `src/data/blogPosts.ts:526`
+  - Evidence: Tier 5 — no incorporation record in repo
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **HX-001** — `5+ years experience` · _Business History_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiAirportDropTaxi.tsx:135`
+  - Evidence: Tier 5 — derived from unverified founding year
+  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
+- **HX-002** — `Founded 2015` · _Business History_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `public/llms.txt:5`
   - Evidence: Tier 5 — no incorporation record in repo
   - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
 - **FL-039** — `GPS tracked` · _Fleet/Drivers_ · UNVERIFIED (LOW) · 532 occurrence(s) · first seen `src/components/home/ProductTrustBar.tsx:19`
@@ -774,68 +831,11 @@ Only City Cabs can supply the evidence for these. Nothing has been changed.
 - **FL-060** — `well-maintained` · _Fleet/Drivers_ · UNVERIFIED (LOW) · 38 occurrence(s) · first seen `src/components/AboutSection.tsx:19`
   - Evidence: Tier 5 — maintenance/insurance records required
   - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
-- **SC-026** — `5+ passengers` · _Volume/Scale_ · UNVERIFIED (LOW) · 7 occurrence(s) · first seen `src/data/reverseRouteContent.ts:502`
-  - Evidence: Tier 5 — website copy only
-  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
-- **SC-022** — `4+ passengers` · _Volume/Scale_ · UNVERIFIED (LOW) · 6 occurrence(s) · first seen `src/components/FAQ.tsx:86`
-  - Evidence: Tier 5 — website copy only
-  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
 - **SV-008** — `30 sec` · _Service_ · UNVERIFIED (LOW) · 35 occurrence(s) · first seen `src/config/seoConfig.ts:77`
   - Evidence: Tier 5 — SLA claim, no dispatch log evidence
   - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
-- **SC-025** — `5 lakh` · _Volume/Scale_ · UNVERIFIED (LOW) · 3 occurrence(s) · first seen `src/pages/ChennaiAirportDropTaxi.tsx:135`
-  - Evidence: Tier 5 — website copy only
-  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
-- **HX-003** — `since 2010` · _Business History_ · UNVERIFIED (LOW) · 2 occurrence(s) · first seen `src/pages/ChennaiToPondicherryTaxi.tsx:555`
-  - Evidence: Tier 5 — no incorporation record in repo
-  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
-- **HX-004** — `since 2014` · _Business History_ · UNVERIFIED (LOW) · 2 occurrence(s) · first seen `src/data/blogPosts.ts:526`
-  - Evidence: Tier 5 — no incorporation record in repo
-  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
-- **SC-010** — `10,000+ Verified Trips` · _Volume/Scale_ · UNVERIFIED (LOW) · 2 occurrence(s) · first seen `src/components/home/ProductTrustBar.tsx:18`
-  - Evidence: Tier 5 — website copy only
-  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
-- **HX-001** — `5+ years experience` · _Business History_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiAirportDropTaxi.tsx:135`
-  - Evidence: Tier 5 — derived from unverified founding year
-  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
-- **HX-002** — `Founded 2015` · _Business History_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `public/llms.txt:5`
-  - Evidence: Tier 5 — no incorporation record in repo
-  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
 - **FL-058** — `verified driver` · _Fleet/Drivers_ · UNVERIFIED (LOW) · 31 occurrence(s) · first seen `src/data/blogPosts.ts:750`
   - Evidence: Tier 5 — HR/verification records not available in repo
-  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
-- **SC-001** — `000 trips` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/pages/routes/RoutePageTemplate.tsx:477`
-  - Evidence: Tier 5 — website copy only
-  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
-- **SC-002** — `000 verified rides` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiToTrichyLanding.tsx:283`
-  - Evidence: Tier 5 — website copy only
-  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
-- **SC-003** — `1.2 crore` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/data/routeDetails.ts:842`
-  - Evidence: Tier 5 — website copy only
-  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
-- **SC-004** — `1.8 lakh` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/pages/ReliableCabBookingServiceAlias.tsx:162`
-  - Evidence: Tier 5 — website copy only
-  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
-- **SC-005** — `1.8 lakh+ rides` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/pages/ReliableCabBookingServiceAlias.tsx:162`
-  - Evidence: Tier 5 — website copy only
-  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
-- **SC-008** — `10,000+ customers` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/components/Footer.tsx:320`
-  - Evidence: Tier 5 — website copy only
-  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
-- **SC-009** — `10,000+ trips` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiToTrichyLanding.tsx:287`
-  - Evidence: Tier 5 — website copy only
-  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
-- **SC-011** — `10+ trips` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/data/destinationKnowledge.ts:248`
-  - Evidence: Tier 5 — website copy only
-  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
-- **SC-014** — `20,000 crore` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/data/districtKnowledge.ts:890`
-  - Evidence: Tier 5 — website copy only
-  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
-- **SC-030** — `50+ rides` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/data/destinationKnowledge.ts:300`
-  - Evidence: Tier 5 — website copy only
-  - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
-- **SC-032** — `8+ travelers` · _Volume/Scale_ · UNVERIFIED (LOW) · 1 occurrence(s) · first seen `src/pages/ChennaiToPondicherryTaxi.tsx:941`
-  - Evidence: Tier 5 — website copy only
   - Action: OWNER VERIFICATION REQUIRED — supply first-party record or soften later
 - **SV-018** — `flight-tracking` · _Service_ · UNVERIFIED (LOW) · 26 occurrence(s) · first seen `src/components/locality/LocalityAirportDistance.tsx:91`
   - Evidence: Tier 5 — no flight-data integration found in repo

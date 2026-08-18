@@ -456,7 +456,7 @@ write("02-verified-facts.md", `# C. Verified Facts — safe to reuse sitewide\n\
 
 /* D. OWNER INPUT */
 const ownerPool = list.filter((c) => c.status === "UNVERIFIED" || c.risk === "HIGH" || c.status === "CONTRADICTED");
-const riskScore = (c) => (c.status === "CONTRADICTED" ? 100 : 0) + (c.risk === "HIGH" ? 60 : 0) + (c.risk === "AIRPORT" ? 25 : 0) + Math.min(c.occCount, 40) + (["SCALE", "LAKH", "SINCE", "YEARS", "BRANCH"].includes(c.rule) ? 30 : 0);
+const riskScore = (c) => (c.status === "CONTRADICTED" ? 100 : 0) + (c.risk === "HIGH" ? 60 : 0) + (c.risk === "AIRPORT" ? 25 : 0) + Math.min(c.occCount, 40) + (["SCALE", "LAKH"].includes(c.rule) ? 75 : 0) + (["SINCE", "YEARS", "BRANCH", "DEST"].includes(c.rule) ? 45 : 0);
 ownerPool.sort((a, b) => riskScore(b) - riskScore(a));
 // Diversify: cap 3 per claim family so the top-20 spans distinct topics
 const perRule = {};
