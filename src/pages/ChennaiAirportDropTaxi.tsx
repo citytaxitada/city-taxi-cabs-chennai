@@ -101,7 +101,7 @@ const ChennaiAirportDropTaxi = () => {
                   { icon: Plane, title: "Fixed Pricing", desc: "Zone-based fares — no surge, no surprises" },
                   { icon: Shield, title: "GPS Tracked", desc: "Live trip share with family/SOS button" },
                   { icon: Clock, title: "24/7 Dispatch", desc: "Pre-dawn & red-eye flights covered" },
-                  { icon: Star, title: "4.8★ Rated", desc: "2,450+ verified customer reviews" },
+                  { icon: Star, title: "4.8★ on Google", desc: "76 Google reviews" },
                 ].map((f, i) => (
                   <Card key={i} className="text-center border-none shadow-sm">
                     <CardContent className="pt-6"><f.icon className="w-10 h-10 mx-auto text-primary mb-3" /><h3 className="font-semibold text-sm mb-1">{f.title}</h3><p className="text-xs text-muted-foreground">{f.desc}</p></CardContent>

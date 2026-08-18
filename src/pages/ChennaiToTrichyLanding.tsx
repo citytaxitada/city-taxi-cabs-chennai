@@ -280,12 +280,12 @@ const ChennaiToTrichyLanding = () => {
                   <Car className="h-5 w-5 text-primary" /> Why book with City Cabs?
                 </h3>
                 <p className="text-muted-foreground mb-3">
-                  We've run the Chennai ↔ Trichy corridor since 2015 — over 10,000 verified rides, a 4.8★ Google rating across 2,450 reviews, and a TN tourist permit on every vehicle. Fares are quoted once at booking and never inflated mid-trip.
+                  We've run the Chennai ↔ Trichy corridor since 2015 — over 10,000 verified rides, a 4.8★ Google rating across 76 Google reviews, and a TN tourist permit on every vehicle. Fares are quoted once at booking and never inflated mid-trip.
                 </p>
                 <div className="flex flex-wrap gap-2 text-xs">
                   <Badge variant="outline">Since 2015</Badge>
                   <Badge variant="outline">10,000+ trips</Badge>
-                  <Badge variant="outline">4.8★ · 2,450 reviews</Badge>
+                  <Badge variant="outline">4.8★ on Google · 76 reviews</Badge>
                   <Badge variant="outline">GST registered</Badge>
                 </div>
               </CardContent>
