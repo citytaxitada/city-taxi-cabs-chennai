@@ -1,0 +1,1975 @@
+# C. Verified Facts — safe to reuse sitewide
+
+Generated 2026-08-18 · audit-only, no production source modified.
+
+These are supported by Tier 1–Tier 4 evidence. Reuse verbatim; keep the values centralized.
+
+## C1. Authoritative baseline (Tier 1 — Google Business Profile)
+
+| Fact | Value |
+| --- | --- |
+| Business name | City Cabs Chennai |
+| Google rating | 4.8 / 5 (display only — never AggregateRating schema) |
+| Google reviews | 76 |
+| Primary category | Taxi service |
+| Website | https://cabschennai.in |
+| Phone | +91 84282 97982 |
+| Email | booking@cabschennai.in |
+| Head office | #W 303, 20th St, C-Sector, Anna Nagar West Extension, Chennai, Tamil Nadu 600101, India |
+| GBP CID | 15051048667743216335 |
+
+## C2. Verified claims found in the codebase (651)
+
+- **AP-012** — `Chennai International Airport` · _Airport_ · VERIFIED (HIGH) · 147 occurrence(s) · first seen `src/components/Footer.tsx:218`
+  - Evidence: Tier 1 — AAI airport identity
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-013** — `MAA` · _Airport_ · VERIFIED (HIGH) · 1842 occurrence(s) · first seen `src/components/FAQ.tsx:37`
+  - Evidence: Tier 1 — AAI airport identity
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **AP-014** — `Meenambakkam` · _Airport_ · VERIFIED (HIGH) · 996 occurrence(s) · first seen `src/data/areaEntities.ts:25`
+  - Evidence: Tier 1 — AAI airport identity
+  - Action: VERIFY against current MAA/AAI source; move into Airport Fact Register
+- **ID-001** — `#W 303, 20th St, C-Sector,` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Contact.tsx:552`
+  - Evidence: Tier 1 — GBP head office address
+  - Action: SAFE to reuse sitewide
+- **ID-002** — `#W 303, 20th St, C-Sector, Anna Nagar West Extension` · _Business Identity_ · VERIFIED (HIGH) · 521 occurrence(s) · first seen `src/components/Footer.tsx:277`
+  - Evidence: Tier 1 — GBP head office address
+  - Action: SAFE to reuse sitewide
+- **ID-003** — `#W 303, 20th St, C-Sector, Anna Nagar West Extension, Chennai 600101` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Contact.tsx:64`
+  - Evidence: Tier 1 — GBP head office address
+  - Action: SAFE to reuse sitewide
+- **ID-004** — `+91 84282 97982` · _Business Identity_ · VERIFIED (HIGH) · 4906 occurrence(s) · first seen `src/components/AboutSection.tsx:79`
+  - Evidence: Tier 1 — GBP phone
+  - Action: SAFE to reuse sitewide
+- **ID-005** — `600101` · _Business Identity_ · VERIFIED (HIGH) · 523 occurrence(s) · first seen `src/components/Footer.tsx:280`
+  - Evidence: Tier 1 — GBP head office address
+  - Action: SAFE to reuse sitewide
+- **ID-006** — `Anna Nagar West Extension` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/data/chennaiLocalities.ts:898`
+  - Evidence: Tier 1 — GBP head office address
+  - Action: SAFE to reuse sitewide
+- **ID-007** — `Anna Nagar West Extension and Shanthi Colony; doctor-heavy enclav` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/data/localityKnowledge.ts:201`
+  - Evidence: Tier 1 — GBP head office address
+  - Action: SAFE to reuse sitewide
+- **ID-008** — `Anna Nagar West Extension,` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Contact.tsx:553`
+  - Evidence: Tier 1 — GBP head office address
+  - Action: SAFE to reuse sitewide
+- **ID-009** — `Anna Nagar West Extension, Chennai 600101` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/About.tsx:333`
+  - Evidence: Tier 1 — GBP head office address
+  - Action: SAFE to reuse sitewide
+- **ID-010** — `Anna Nagar West Extension, Chennai, we offer competitive rates, w` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Contact.tsx:897`
+  - Evidence: Tier 1 — GBP head office address
+  - Action: SAFE to reuse sitewide
+- **ID-011** — `Anna Nagar West Extension, Chennai, we serve all areas of Chennai` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Contact.tsx:37`
+  - Evidence: Tier 1 — GBP head office address
+  - Action: SAFE to reuse sitewide
+- **ID-012** — `booking@cabschennai.in` · _Business Identity_ · VERIFIED (HIGH) · 3483 occurrence(s) · first seen `src/components/Footer.tsx:269`
+  - Evidence: Tier 3 — first-party domain mailbox
+  - Action: SAFE to reuse sitewide
+- **ID-013** — `City Cabs` · _Business Identity_ · VERIFIED (HIGH) · 2532 occurrence(s) · first seen `src/components/Chatbot.tsx:109`
+  - Evidence: Tier 1 — GBP business name
+  - Action: SAFE to reuse sitewide
+- **ID-014** — `City Cabs Chennai` · _Business Identity_ · VERIFIED (HIGH) · 7509 occurrence(s) · first seen `src/components/AboutSection.tsx:11`
+  - Evidence: Tier 1 — GBP business name
+  - Action: SAFE to reuse sitewide
+- **ID-016** — `corrections@cabschennai.in` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/data/editorialPolicy.ts:96`
+  - Evidence: Tier 3 — first-party domain mailbox
+  - Action: SAFE to reuse sitewide
+- **ID-017** — `enquiry@cabschennai.in` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/components/routes/QuickEnquiryForm.tsx:57`
+  - Evidence: Tier 3 — first-party domain mailbox
+  - Action: SAFE to reuse sitewide
+- **ID-018** — `https://cabschennai.in` · _Business Identity_ · VERIFIED (HIGH) · 1553 occurrence(s) · first seen `src/config/seoConfig.ts:7`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-019** — `https://cabschennai.in.` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/data/blogPosts.ts:781`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-020** — `https://cabschennai.in/` · _Business Identity_ · VERIFIED (HIGH) · 52 occurrence(s) · first seen `src/pages/About.tsx:55`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-021** — `https://cabschennai.in/?service=outstation&drop=${encodeURIComponent(data.destination` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/FareClusterPage.tsx:86`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-022** — `https://cabschennai.in/?service=outstation&drop=Sri%20City#booking` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/SriCityHubPage.tsx:73`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-023** — `https://cabschennai.in/#booking` · _Business Identity_ · VERIFIED (HIGH) · 490 occurrence(s) · first seen `index.html:370`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-024** — `https://cabschennai.in/#brand` · _Business Identity_ · VERIFIED (HIGH) · 980 occurrence(s) · first seen `index.html:223`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-025** — `https://cabschennai.in/#breadcrumb` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Index.tsx:170`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-026** — `https://cabschennai.in/#faqpage` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/components/FAQ.tsx:278`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-027** — `https://cabschennai.in/#localbusiness` · _Business Identity_ · VERIFIED (HIGH) · 1876 occurrence(s) · first seen `src/components/SEOHead.tsx:26`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-028** — `https://cabschennai.in/#localbusiness-gummidipoondi` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Contact.tsx:174`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-029** — `https://cabschennai.in/#localbusiness-hq` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Contact.tsx:137`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-030** — `https://cabschennai.in/#localbusiness-maa-airport` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Contact.tsx:254`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-031** — `https://cabschennai.in/#localbusiness-ponneri` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Contact.tsx:234`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-032** — `https://cabschennai.in/#localbusiness-sricity` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Contact.tsx:194`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-033** — `https://cabschennai.in/#localbusiness-tada` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Contact.tsx:214`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-034** — `https://cabschennai.in/#maa-airport` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `src/pages/routes/ReverseRoutePage.tsx:132`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-035** — `https://cabschennai.in/#onlinebusiness` · _Business Identity_ · VERIFIED (HIGH) · 490 occurrence(s) · first seen `index.html:399`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-036** — `https://cabschennai.in/#organization` · _Business Identity_ · VERIFIED (HIGH) · 1032 occurrence(s) · first seen `src/config/seoConfig.ts:37`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-037** — `https://cabschennai.in/#reserveaction` · _Business Identity_ · VERIFIED (HIGH) · 980 occurrence(s) · first seen `index.html:366`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-038** — `https://cabschennai.in/#service-airport` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Index.tsx:120`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-039** — `https://cabschennai.in/#service-local` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Index.tsx:134`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-040** — `https://cabschennai.in/#service-oneway` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Index.tsx:68`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-041** — `https://cabschennai.in/#service-roundtrip` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Index.tsx:95`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-042** — `https://cabschennai.in/#servicearea` · _Business Identity_ · VERIFIED (HIGH) · 1470 occurrence(s) · first seen `index.html:260`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-043** — `https://cabschennai.in/#taxiservice` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `src/components/SEOHead.tsx:27`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-044** — `https://cabschennai.in/#webpage` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Index.tsx:150`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-045** — `https://cabschennai.in/#website` · _Business Identity_ · VERIFIED (HIGH) · 44 occurrence(s) · first seen `src/pages/About.tsx:26`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-046** — `https://cabschennai.in/${data.forwardSlug}` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/routes/ReverseRoutePage.tsx:62`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-047** — `https://cabschennai.in/${data.slug}` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `src/pages/SriCityHubPage.tsx:29`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-048** — `https://cabschennai.in/${slug}` · _Business Identity_ · VERIFIED (HIGH) · 7 occurrence(s) · first seen `src/pages/ChennaiAirportToPondicherryTaxi.tsx:25`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-049** — `https://cabschennai.in/about` · _Business Identity_ · VERIFIED (HIGH) · 502 occurrence(s) · first seen `src/config/seoConfig.ts:35`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-050** — `https://cabschennai.in/about/official-profiles` · _Business Identity_ · VERIFIED (HIGH) · 5 occurrence(s) · first seen `src/data/contentFreshness.ts:47`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-051** — `https://cabschennai.in/about#aboutpage` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/About.tsx:22`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-052** — `https://cabschennai.in/about#breadcrumb` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/About.tsx:53`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-053** — `https://cabschennai.in/about#editorial-team` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/config/seoConfig.ts:33`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-054** — `https://cabschennai.in/about#faq` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/About.tsx:156`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-055** — `https://cabschennai.in/about#founder` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `src/pages/About.tsx:74`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-056** — `https://cabschennai.in/about#geo` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `src/pages/About.tsx:42`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-057** — `https://cabschennai.in/about#logo` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `src/pages/About.tsx:72`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-058** — `https://cabschennai.in/about#webpage` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/About.tsx:132`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-059** — `https://cabschennai.in/airport-transfers` · _Business Identity_ · VERIFIED (HIGH) · 13 occurrence(s) · first seen `src/data/contentFreshness.ts:56`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-060** — `https://cabschennai.in/airport-transfers#airport` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/AirportTransfers.tsx:226`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-061** — `https://cabschennai.in/airport-transfers#faq` · _Business Identity_ · VERIFIED (HIGH) · 3 occurrence(s) · first seen `src/pages/AirportTransfers.tsx:214`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-062** — `https://cabschennai.in/airport-transfers#localbusiness` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `src/pages/AirportTransfers.tsx:171`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-063** — `https://cabschennai.in/airport-transfers#taxiservice` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/AirportTransfers.tsx:147`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-064** — `https://cabschennai.in/airport-transfers#webpage` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/AirportTransfers.tsx:194`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-065** — `https://cabschennai.in/best-practices` · _Business Identity_ · VERIFIED (HIGH) · 6 occurrence(s) · first seen `src/pages/BestPractices.tsx:15`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-066** — `https://cabschennai.in/best-practices#faq` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/BestPractices.tsx:84`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-067** — `https://cabschennai.in/best-practices#localbusiness` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/BestPractices.tsx:64`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-068** — `https://cabschennai.in/blog` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/blog/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-069** — `https://cabschennai.in/blog/best-time-to-visit-pondicherry-from-chennai` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/blog/best-time-to-visit-pondicherry-from-chennai/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-070** — `https://cabschennai.in/blog/chennai-airport-to-omr-cab-fare-guide` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/blog/chennai-airport-to-omr-cab-fare-guide/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-071** — `https://cabschennai.in/blog/chennai-airport-transfer-guide` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/blog/chennai-airport-transfer-guide/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-072** — `https://cabschennai.in/blog/chennai-to-sri-city-cab-guide-krea-university` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/blog/chennai-to-sri-city-cab-guide-krea-university/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-073** — `https://cabschennai.in/blog/chennai-to-tirupati-one-day-trip-guide-2026` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/blog/chennai-to-tirupati-one-day-trip-guide-2026/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-074** — `https://cabschennai.in/blog/essential-tips-outstation-travel-from-chennai` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/blog/essential-tips-outstation-travel-from-chennai/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-075** — `https://cabschennai.in/blog/top-10-tourist-destinations-near-chennai` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/blog/top-10-tourist-destinations-near-chennai/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-076** — `https://cabschennai.in/book-reliable-cabs-in-chennai` · _Business Identity_ · VERIFIED (HIGH) · 5 occurrence(s) · first seen `src/pages/BookReliableCabsAlias.tsx:23`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-077** — `https://cabschennai.in/cab-booking-chennai` · _Business Identity_ · VERIFIED (HIGH) · 57 occurrence(s) · first seen `src/pages/BookReliableCab.tsx:107`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-078** — `https://cabschennai.in/cab-booking-chennai#geo` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `src/pages/BookReliableCab.tsx:95`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-079** — `https://cabschennai.in/cab-booking-chennai#localbusiness` · _Business Identity_ · VERIFIED (HIGH) · 5 occurrence(s) · first seen `src/pages/BookReliableCab.tsx:22`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-080** — `https://cabschennai.in/cab-booking-chennai#logo` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `src/pages/BookReliableCab.tsx:125`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-081** — `https://cabschennai.in/cab-booking-chennai#offer` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/BookReliableCab.tsx:65`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-082** — `https://cabschennai.in/cab-booking-chennai#organization` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `src/pages/BookReliableCab.tsx:118`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-083** — `https://cabschennai.in/cab-booking-chennai#service-airport` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/BookReliableCab.tsx:40`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-084** — `https://cabschennai.in/cab-booking-chennai#service-fullday` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/BookReliableCab.tsx:57`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-085** — `https://cabschennai.in/cab-booking-chennai#service-outstation` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/BookReliableCab.tsx:49`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-086** — `https://cabschennai.in/cab-booking-chennai#taxiservice` · _Business Identity_ · VERIFIED (HIGH) · 3 occurrence(s) · first seen `src/pages/BookReliableCab.tsx:18`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-087** — `https://cabschennai.in/cab-booking-chennai#webpage` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/BookReliableCab.tsx:106`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-088** — `https://cabschennai.in/cancellation-policy` · _Business Identity_ · VERIFIED (HIGH) · 8 occurrence(s) · first seen `src/pages/CancellationPolicy.tsx:15`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-089** — `https://cabschennai.in/chennai-airport-drop-taxi` · _Business Identity_ · VERIFIED (HIGH) · 5 occurrence(s) · first seen `src/pages/ChennaiAirportDropTaxi.tsx:18`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-090** — `https://cabschennai.in/chennai-airport-to-pondicherry-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-airport-to-pondicherry-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-091** — `https://cabschennai.in/chennai-airport-to-pondicherry-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-airport-to-pondicherry-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-092** — `https://cabschennai.in/chennai-airport-to-sri-city` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-airport-to-sri-city/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-093** — `https://cabschennai.in/chennai-to-${match.id}-taxi` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/lib/mcp/tools/get-route-fare.ts:40`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-094** — `https://cabschennai.in/chennai-to-${r.id}-taxi` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/lib/mcp/tools/list-routes.ts:40`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-095** — `https://cabschennai.in/chennai-to-arakkonam-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-arakkonam-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-096** — `https://cabschennai.in/chennai-to-arakkonam-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-arakkonam-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-097** — `https://cabschennai.in/chennai-to-auroville-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-auroville-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-098** — `https://cabschennai.in/chennai-to-auroville-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-auroville-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-099** — `https://cabschennai.in/chennai-to-bangalore-taxi` · _Business Identity_ · VERIFIED (HIGH) · 5 occurrence(s) · first seen `src/data/contentFreshness.ts:62`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-100** — `https://cabschennai.in/chennai-to-chidambaram-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-chidambaram-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-101** — `https://cabschennai.in/chennai-to-chidambaram-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-chidambaram-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-102** — `https://cabschennai.in/chennai-to-coimbatore-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-coimbatore-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-103** — `https://cabschennai.in/chennai-to-coimbatore-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-coimbatore-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-104** — `https://cabschennai.in/chennai-to-cuddalore-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-cuddalore-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-105** — `https://cabschennai.in/chennai-to-cuddalore-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-cuddalore-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-106** — `https://cabschennai.in/chennai-to-dharmapuri-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-dharmapuri-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-107** — `https://cabschennai.in/chennai-to-dharmapuri-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-dharmapuri-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-108** — `https://cabschennai.in/chennai-to-dindigul-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-dindigul-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-109** — `https://cabschennai.in/chennai-to-dindigul-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-dindigul-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-110** — `https://cabschennai.in/chennai-to-erode-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-erode-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-111** — `https://cabschennai.in/chennai-to-erode-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-erode-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-112** — `https://cabschennai.in/chennai-to-gummidipoondi-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-gummidipoondi-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-113** — `https://cabschennai.in/chennai-to-gummidipoondi-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-gummidipoondi-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-114** — `https://cabschennai.in/chennai-to-hosur-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-hosur-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-115** — `https://cabschennai.in/chennai-to-hosur-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-hosur-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-116** — `https://cabschennai.in/chennai-to-hyderabad-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-hyderabad-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-117** — `https://cabschennai.in/chennai-to-hyderabad-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-hyderabad-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-118** — `https://cabschennai.in/chennai-to-kanchipuram-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-kanchipuram-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-119** — `https://cabschennai.in/chennai-to-kanchipuram-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-kanchipuram-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-120** — `https://cabschennai.in/chennai-to-kanyakumari-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-kanyakumari-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-121** — `https://cabschennai.in/chennai-to-kanyakumari-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-kanyakumari-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-122** — `https://cabschennai.in/chennai-to-karaikal-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-karaikal-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-123** — `https://cabschennai.in/chennai-to-karaikal-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-karaikal-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-124** — `https://cabschennai.in/chennai-to-karur-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-karur-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-125** — `https://cabschennai.in/chennai-to-karur-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-karur-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-126** — `https://cabschennai.in/chennai-to-kodaikanal-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-kodaikanal-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-127** — `https://cabschennai.in/chennai-to-kodaikanal-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-kodaikanal-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-128** — `https://cabschennai.in/chennai-to-krishnagiri-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-krishnagiri-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-129** — `https://cabschennai.in/chennai-to-krishnagiri-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-krishnagiri-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-130** — `https://cabschennai.in/chennai-to-kumbakonam-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-kumbakonam-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-131** — `https://cabschennai.in/chennai-to-kumbakonam-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-kumbakonam-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-132** — `https://cabschennai.in/chennai-to-madurai-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-madurai-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-133** — `https://cabschennai.in/chennai-to-madurai-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-madurai-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-134** — `https://cabschennai.in/chennai-to-mahabalipuram-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-mahabalipuram-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-135** — `https://cabschennai.in/chennai-to-mahabalipuram-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-mahabalipuram-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-136** — `https://cabschennai.in/chennai-to-mysore-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-mysore-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-137** — `https://cabschennai.in/chennai-to-mysore-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-mysore-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-138** — `https://cabschennai.in/chennai-to-nagapattinam-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-nagapattinam-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-139** — `https://cabschennai.in/chennai-to-nagapattinam-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-nagapattinam-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-140** — `https://cabschennai.in/chennai-to-namakkal-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-namakkal-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-141** — `https://cabschennai.in/chennai-to-namakkal-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-namakkal-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-142** — `https://cabschennai.in/chennai-to-nellore-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-nellore-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-143** — `https://cabschennai.in/chennai-to-nellore-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-nellore-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-144** — `https://cabschennai.in/chennai-to-ooty-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-ooty-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-145** — `https://cabschennai.in/chennai-to-ooty-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-ooty-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-146** — `https://cabschennai.in/chennai-to-pondicherry-one-way-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-pondicherry-one-way-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-147** — `https://cabschennai.in/chennai-to-pondicherry-one-way-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-pondicherry-one-way-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-148** — `https://cabschennai.in/chennai-to-pondicherry-round-trip-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-pondicherry-round-trip-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-149** — `https://cabschennai.in/chennai-to-pondicherry-round-trip-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-pondicherry-round-trip-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-150** — `https://cabschennai.in/chennai-to-pondicherry-taxi` · _Business Identity_ · VERIFIED (HIGH) · 8 occurrence(s) · first seen `src/data/contentFreshness.ts:61`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-151** — `https://cabschennai.in/chennai-to-pondicherry-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-pondicherry-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-152** — `https://cabschennai.in/chennai-to-pondicherry-tour-package` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-pondicherry-tour-package/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-153** — `https://cabschennai.in/chennai-to-pudukkottai-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-pudukkottai-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-154** — `https://cabschennai.in/chennai-to-pudukkottai-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-pudukkottai-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-155** — `https://cabschennai.in/chennai-to-rameswaram-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-rameswaram-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-156** — `https://cabschennai.in/chennai-to-rameswaram-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-rameswaram-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-157** — `https://cabschennai.in/chennai-to-salem-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-salem-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-158** — `https://cabschennai.in/chennai-to-salem-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-salem-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-159** — `https://cabschennai.in/chennai-to-sivagangai-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-sivagangai-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-160** — `https://cabschennai.in/chennai-to-sivagangai-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-sivagangai-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-161** — `https://cabschennai.in/chennai-to-sricity-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-sricity-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-162** — `https://cabschennai.in/chennai-to-sricity-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-sricity-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-163** — `https://cabschennai.in/chennai-to-sriperumbudur-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-sriperumbudur-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-164** — `https://cabschennai.in/chennai-to-sriperumbudur-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-sriperumbudur-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-165** — `https://cabschennai.in/chennai-to-sullurupeta-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-sullurupeta-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-166** — `https://cabschennai.in/chennai-to-sullurupeta-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-sullurupeta-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-167** — `https://cabschennai.in/chennai-to-tada-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-tada-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-168** — `https://cabschennai.in/chennai-to-tada-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-tada-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-169** — `https://cabschennai.in/chennai-to-thanjavur-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-thanjavur-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-170** — `https://cabschennai.in/chennai-to-thanjavur-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-thanjavur-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-171** — `https://cabschennai.in/chennai-to-theni-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-theni-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-172** — `https://cabschennai.in/chennai-to-theni-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-theni-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-173** — `https://cabschennai.in/chennai-to-thiruvannamalai-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-thiruvannamalai-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-174** — `https://cabschennai.in/chennai-to-thiruvannamalai-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-thiruvannamalai-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-175** — `https://cabschennai.in/chennai-to-tindivanam-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-tindivanam-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-176** — `https://cabschennai.in/chennai-to-tindivanam-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-tindivanam-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-177** — `https://cabschennai.in/chennai-to-tirunelveli-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-tirunelveli-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-178** — `https://cabschennai.in/chennai-to-tirunelveli-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-tirunelveli-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-179** — `https://cabschennai.in/chennai-to-tirupati-cab` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/data/contentFreshness.ts:60`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-180** — `https://cabschennai.in/chennai-to-tirupati-taxi` · _Business Identity_ · VERIFIED (HIGH) · 14 occurrence(s) · first seen `dist/chennai-to-tirupati-cab/index.html:1`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-181** — `https://cabschennai.in/chennai-to-tirupati-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-tirupati-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-182** — `https://cabschennai.in/chennai-to-tiruttani-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-tiruttani-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-183** — `https://cabschennai.in/chennai-to-tiruttani-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-tiruttani-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-184** — `https://cabschennai.in/chennai-to-trichy-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-trichy-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-185** — `https://cabschennai.in/chennai-to-trichy-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-trichy-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-186** — `https://cabschennai.in/chennai-to-tuticorin-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-tuticorin-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-187** — `https://cabschennai.in/chennai-to-tuticorin-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-tuticorin-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-188** — `https://cabschennai.in/chennai-to-vellore-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-vellore-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-189** — `https://cabschennai.in/chennai-to-vellore-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-vellore-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-190** — `https://cabschennai.in/chennai-to-vijayawada-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-vijayawada-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-191** — `https://cabschennai.in/chennai-to-vijayawada-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-vijayawada-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-192** — `https://cabschennai.in/chennai-to-villupuram-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-villupuram-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-193** — `https://cabschennai.in/chennai-to-villupuram-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-villupuram-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-194** — `https://cabschennai.in/chennai-to-yelagiri-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-yelagiri-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-195** — `https://cabschennai.in/chennai-to-yelagiri-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-yelagiri-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-196** — `https://cabschennai.in/chennai-to-yercaud-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai-to-yercaud-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-197** — `https://cabschennai.in/chennai-to-yercaud-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai-to-yercaud-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-198** — `https://cabschennai.in/chennai/${loc.slug}` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Locations.tsx:75`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-199** — `https://cabschennai.in/chennai/${locality.slug}` · _Business Identity_ · VERIFIED (HIGH) · 3 occurrence(s) · first seen `src/pages/LocalityPage.tsx:39`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-200** — `https://cabschennai.in/chennai/${locality.slug}#breadcrumb` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/LocalityPage.tsx:47`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-201** — `https://cabschennai.in/chennai/${locality.slug}#faq` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/LocalityPage.tsx:118`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-202** — `https://cabschennai.in/chennai/${locality.slug}#localbusiness` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/LocalityPage.tsx:56`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-203** — `https://cabschennai.in/chennai/${locality.slug}#webpage` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/LocalityPage.tsx:38`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-204** — `https://cabschennai.in/chennai/adyar` · _Business Identity_ · VERIFIED (HIGH) · 14 occurrence(s) · first seen `dist/chennai/adyar/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-205** — `https://cabschennai.in/chennai/adyar#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai/adyar/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-206** — `https://cabschennai.in/chennai/anna-nagar` · _Business Identity_ · VERIFIED (HIGH) · 14 occurrence(s) · first seen `dist/chennai/anna-nagar/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-207** — `https://cabschennai.in/chennai/anna-nagar#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai/anna-nagar/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-208** — `https://cabschennai.in/chennai/ashok-nagar` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai/ashok-nagar/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-209** — `https://cabschennai.in/chennai/ashok-nagar#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai/ashok-nagar/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-210** — `https://cabschennai.in/chennai/besant-nagar` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai/besant-nagar/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-211** — `https://cabschennai.in/chennai/besant-nagar#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai/besant-nagar/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-212** — `https://cabschennai.in/chennai/chromepet` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai/chromepet/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-213** — `https://cabschennai.in/chennai/chromepet#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai/chromepet/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-214** — `https://cabschennai.in/chennai/ecr` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai/ecr/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-215** — `https://cabschennai.in/chennai/ecr#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai/ecr/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-216** — `https://cabschennai.in/chennai/egmore` · _Business Identity_ · VERIFIED (HIGH) · 14 occurrence(s) · first seen `dist/chennai/egmore/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-217** — `https://cabschennai.in/chennai/egmore#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai/egmore/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-218** — `https://cabschennai.in/chennai/ennore` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai/ennore/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-219** — `https://cabschennai.in/chennai/ennore#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai/ennore/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-220** — `https://cabschennai.in/chennai/guindy` · _Business Identity_ · VERIFIED (HIGH) · 14 occurrence(s) · first seen `dist/chennai/guindy/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-221** — `https://cabschennai.in/chennai/guindy#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai/guindy/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-222** — `https://cabschennai.in/chennai/kilpauk` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai/kilpauk/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-223** — `https://cabschennai.in/chennai/kilpauk#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai/kilpauk/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-224** — `https://cabschennai.in/chennai/kk-nagar` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai/kk-nagar/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-225** — `https://cabschennai.in/chennai/kk-nagar#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai/kk-nagar/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-226** — `https://cabschennai.in/chennai/kodambakkam` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai/kodambakkam/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-227** — `https://cabschennai.in/chennai/kodambakkam#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai/kodambakkam/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-228** — `https://cabschennai.in/chennai/kolathur` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai/kolathur/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-229** — `https://cabschennai.in/chennai/kolathur#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai/kolathur/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-230** — `https://cabschennai.in/chennai/medavakkam` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai/medavakkam/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-231** — `https://cabschennai.in/chennai/medavakkam#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai/medavakkam/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-232** — `https://cabschennai.in/chennai/mogappair` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai/mogappair/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-233** — `https://cabschennai.in/chennai/mogappair#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai/mogappair/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-234** — `https://cabschennai.in/chennai/mylapore` · _Business Identity_ · VERIFIED (HIGH) · 14 occurrence(s) · first seen `dist/chennai/mylapore/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-235** — `https://cabschennai.in/chennai/mylapore#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai/mylapore/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-236** — `https://cabschennai.in/chennai/nungambakkam` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai/nungambakkam/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-237** — `https://cabschennai.in/chennai/nungambakkam#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai/nungambakkam/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-238** — `https://cabschennai.in/chennai/omr` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai/omr/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-239** — `https://cabschennai.in/chennai/omr#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai/omr/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-240** — `https://cabschennai.in/chennai/pallikaranai` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai/pallikaranai/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-241** — `https://cabschennai.in/chennai/pallikaranai#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai/pallikaranai/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-242** — `https://cabschennai.in/chennai/perambur` · _Business Identity_ · VERIFIED (HIGH) · 14 occurrence(s) · first seen `dist/chennai/perambur/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-243** — `https://cabschennai.in/chennai/perambur#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai/perambur/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-244** — `https://cabschennai.in/chennai/perungudi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai/perungudi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-245** — `https://cabschennai.in/chennai/perungudi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai/perungudi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-246** — `https://cabschennai.in/chennai/porur` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai/porur/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-247** — `https://cabschennai.in/chennai/porur#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai/porur/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-248** — `https://cabschennai.in/chennai/royapuram` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai/royapuram/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-249** — `https://cabschennai.in/chennai/royapuram#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai/royapuram/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-250** — `https://cabschennai.in/chennai/sholinganallur` · _Business Identity_ · VERIFIED (HIGH) · 14 occurrence(s) · first seen `dist/chennai/sholinganallur/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-251** — `https://cabschennai.in/chennai/sholinganallur#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai/sholinganallur/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-252** — `https://cabschennai.in/chennai/t-nagar` · _Business Identity_ · VERIFIED (HIGH) · 14 occurrence(s) · first seen `dist/chennai/t-nagar/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-253** — `https://cabschennai.in/chennai/t-nagar#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai/t-nagar/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-254** — `https://cabschennai.in/chennai/tambaram` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai/tambaram/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-255** — `https://cabschennai.in/chennai/tambaram#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai/tambaram/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-256** — `https://cabschennai.in/chennai/thiruvanmiyur` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai/thiruvanmiyur/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-257** — `https://cabschennai.in/chennai/thiruvanmiyur#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai/thiruvanmiyur/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-258** — `https://cabschennai.in/chennai/tondiarpet` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai/tondiarpet/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-259** — `https://cabschennai.in/chennai/tondiarpet#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai/tondiarpet/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-260** — `https://cabschennai.in/chennai/vadapalani` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/chennai/vadapalani/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-261** — `https://cabschennai.in/chennai/vadapalani#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai/vadapalani/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-262** — `https://cabschennai.in/chennai/velachery` · _Business Identity_ · VERIFIED (HIGH) · 14 occurrence(s) · first seen `dist/chennai/velachery/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-263** — `https://cabschennai.in/chennai/velachery#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/chennai/velachery/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-264** — `https://cabschennai.in/city-cabs-logo-512.png` · _Business Identity_ · VERIFIED (HIGH) · 2944 occurrence(s) · first seen `src/pages/About.tsx:149`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-265** — `https://cabschennai.in/city-cabs-logo-new.webp` · _Business Identity_ · VERIFIED (HIGH) · 26 occurrence(s) · first seen `src/data/fleetSchemas.ts:38`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-266** — `https://cabschennai.in/city-cabs-logo.webp` · _Business Identity_ · VERIFIED (HIGH) · 11 occurrence(s) · first seen `src/pages/BestPractices.tsx:51`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-267** — `https://cabschennai.in/contact` · _Business Identity_ · VERIFIED (HIGH) · 11 occurrence(s) · first seen `src/data/contentFreshness.ts:48`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-268** — `https://cabschennai.in/contact#airport` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Contact.tsx:411`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-269** — `https://cabschennai.in/contact#branch-list` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Contact.tsx:446`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-270** — `https://cabschennai.in/contact#breadcrumb` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Contact.tsx:311`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-271** — `https://cabschennai.in/contact#contactpage` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Contact.tsx:129`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-272** — `https://cabschennai.in/contact#localbusiness-gummidipoondi` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Contact.tsx:451`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-273** — `https://cabschennai.in/contact#localbusiness-hq` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Contact.tsx:450`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-274** — `https://cabschennai.in/contact#localbusiness-maa-airport` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Contact.tsx:455`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-275** — `https://cabschennai.in/contact#localbusiness-ponneri` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Contact.tsx:454`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-276** — `https://cabschennai.in/contact#localbusiness-sricity` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Contact.tsx:452`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-277** — `https://cabschennai.in/contact#localbusiness-tada` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Contact.tsx:453`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-278** — `https://cabschennai.in/contact#service-airport-transfer` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Contact.tsx:422`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-279** — `https://cabschennai.in/contact#webpage` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Contact.tsx:301`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-280** — `https://cabschennai.in/corporate-cab-chennai` · _Business Identity_ · VERIFIED (HIGH) · 5 occurrence(s) · first seen `src/pages/CorporateCabChennai.tsx:17`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-281** — `https://cabschennai.in/data-deletion` · _Business Identity_ · VERIFIED (HIGH) · 5 occurrence(s) · first seen `src/pages/DataDeletion.tsx:11`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-282** — `https://cabschennai.in/delivery-policy` · _Business Identity_ · VERIFIED (HIGH) · 8 occurrence(s) · first seen `src/pages/DeliveryPolicy.tsx:15`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-283** — `https://cabschennai.in/delivery-policy#localbusiness` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/DeliveryPolicy.tsx:64`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-284** — `https://cabschennai.in/drop-taxi-chennai` · _Business Identity_ · VERIFIED (HIGH) · 5 occurrence(s) · first seen `src/pages/DropTaxiChennai.tsx:17`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-285** — `https://cabschennai.in/faq` · _Business Identity_ · VERIFIED (HIGH) · 5 occurrence(s) · first seen `src/pages/FAQPage.tsx:148`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-286** — `https://cabschennai.in/fare-from-chennai-to-bangalore` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/fare-from-chennai-to-bangalore/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-287** — `https://cabschennai.in/fare-from-chennai-to-coimbatore` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/fare-from-chennai-to-coimbatore/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-288** — `https://cabschennai.in/fare-from-chennai-to-madurai` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/fare-from-chennai-to-madurai/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-289** — `https://cabschennai.in/fare-from-chennai-to-pondicherry` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/fare-from-chennai-to-pondicherry/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-290** — `https://cabschennai.in/fare-from-chennai-to-tirupati` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/fare-from-chennai-to-tirupati/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-291** — `https://cabschennai.in/fare-from-chennai-to-trichy` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/fare-from-chennai-to-trichy/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-292** — `https://cabschennai.in/fare-from-chennai-to-vellore` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/fare-from-chennai-to-vellore/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-293** — `https://cabschennai.in/gummidipoondi-to-chennai-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/gummidipoondi-to-chennai-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-294** — `https://cabschennai.in/gummidipoondi-to-chennai-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/gummidipoondi-to-chennai-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-295** — `https://cabschennai.in/hotel-comparison` · _Business Identity_ · VERIFIED (HIGH) · 7 occurrence(s) · first seen `src/pages/HotelComparison.tsx:716`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-296** — `https://cabschennai.in/hotel-comparison#breadcrumb` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/HotelComparison.tsx:725`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-297** — `https://cabschennai.in/hotel-comparison#webpage` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/HotelComparison.tsx:715`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-298** — `https://cabschennai.in/llms.txt` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `public/robots.txt:360`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-299** — `https://cabschennai.in/locations` · _Business Identity_ · VERIFIED (HIGH) · 12 occurrence(s) · first seen `src/pages/LocalityPage.tsx:50`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-300** — `https://cabschennai.in/locations#breadcrumb` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Locations.tsx:60`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-301** — `https://cabschennai.in/locations#itemlist` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Locations.tsx:68`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-302** — `https://cabschennai.in/locations#webpage` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Locations.tsx:51`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-303** — `https://cabschennai.in/logo.png` · _Business Identity_ · VERIFIED (HIGH) · 5 occurrence(s) · first seen `src/data/pondySchemaHelpers.ts:10`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-304** — `https://cabschennai.in/luxury-car-rental-chennai` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/luxury-car-rental-chennai/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-305** — `https://cabschennai.in/nellore-to-chennai-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/nellore-to-chennai-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-306** — `https://cabschennai.in/nellore-to-chennai-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/nellore-to-chennai-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-307** — `https://cabschennai.in/night-taxi-chennai` · _Business Identity_ · VERIFIED (HIGH) · 5 occurrence(s) · first seen `src/pages/NightTaxiChennai.tsx:17`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-308** — `https://cabschennai.in/og-image.jpg` · _Business Identity_ · VERIFIED (HIGH) · 63 occurrence(s) · first seen `src/pages/About.tsx:32`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-309** — `https://cabschennai.in/og-image.png` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/data/pondySchemaHelpers.ts:11`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-310** — `https://cabschennai.in/one-way-cab-chennai` · _Business Identity_ · VERIFIED (HIGH) · 6 occurrence(s) · first seen `src/data/contentFreshness.ts:54`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-311** — `https://cabschennai.in/outstation-taxi-chennai` · _Business Identity_ · VERIFIED (HIGH) · 6 occurrence(s) · first seen `src/data/contentFreshness.ts:53`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-312** — `https://cabschennai.in/pondicherry-to-chennai-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/pondicherry-to-chennai-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-313** — `https://cabschennai.in/pondicherry-to-chennai-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/pondicherry-to-chennai-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-314** — `https://cabschennai.in/privacy-policy` · _Business Identity_ · VERIFIED (HIGH) · 8 occurrence(s) · first seen `src/pages/PrivacyPolicy.tsx:15`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-315** — `https://cabschennai.in/privacy-policy#localbusiness` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/PrivacyPolicy.tsx:64`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-316** — `https://cabschennai.in/refund-policy` · _Business Identity_ · VERIFIED (HIGH) · 8 occurrence(s) · first seen `src/pages/RefundPolicy.tsx:15`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-317** — `https://cabschennai.in/refund-policy#localbusiness` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/RefundPolicy.tsx:64`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-318** — `https://cabschennai.in/reliable-cab-booking-service-in-chennai` · _Business Identity_ · VERIFIED (HIGH) · 5 occurrence(s) · first seen `src/pages/ReliableCabBookingServiceAlias.tsx:21`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-319** — `https://cabschennai.in/resources` · _Business Identity_ · VERIFIED (HIGH) · 5 occurrence(s) · first seen `src/data/contentFreshness.ts:49`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-320** — `https://cabschennai.in/review` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/review/index.html:1`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-321** — `https://cabschennai.in/round-trip-taxi-chennai` · _Business Identity_ · VERIFIED (HIGH) · 6 occurrence(s) · first seen `src/data/contentFreshness.ts:55`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-322** — `https://cabschennai.in/round-trip-taxi-chennai?from=Chennai&to=Pondicherry` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/ChennaiToPondicherryTaxi.tsx:429`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-323** — `https://cabschennai.in/routes` · _Business Identity_ · VERIFIED (HIGH) · 14 occurrence(s) · first seen `src/pages/ChennaiToPondicherryTaxi.tsx:314`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-324** — `https://cabschennai.in/service-network` · _Business Identity_ · VERIFIED (HIGH) · 6 occurrence(s) · first seen `src/data/contentFreshness.ts:57`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-325** — `https://cabschennai.in/service-network#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/service-network/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-326** — `https://cabschennai.in/services` · _Business Identity_ · VERIFIED (HIGH) · 15 occurrence(s) · first seen `src/pages/CorporateCabChennai.tsx:35`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-327** — `https://cabschennai.in/services#${service.slug}` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/components/Services.tsx:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-328** — `https://cabschennai.in/services#localbusiness` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/ServicesPage.tsx:124`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-329** — `https://cabschennai.in/shop` · _Business Identity_ · VERIFIED (HIGH) · 5 occurrence(s) · first seen `src/pages/Shop.tsx:22`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-330** — `https://cabschennai.in/sitemap` · _Business Identity_ · VERIFIED (HIGH) · 6 occurrence(s) · first seen `src/pages/Sitemap.tsx:49`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-331** — `https://cabschennai.in/sitemap-index.xml` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `public/robots.txt:358`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-332** — `https://cabschennai.in/sitemap.xml` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Sitemap.tsx:390`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-333** — `https://cabschennai.in/sitemap#breadcrumb` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Sitemap.tsx:58`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-334** — `https://cabschennai.in/sitemap#itemlist` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Sitemap.tsx:100`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-335** — `https://cabschennai.in/sitemap#localbusiness` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Sitemap.tsx:83`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-336** — `https://cabschennai.in/sitemap#webpage` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Sitemap.tsx:48`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-337** — `https://cabschennai.in/sri-city` · _Business Identity_ · VERIFIED (HIGH) · 10 occurrence(s) · first seen `src/pages/SriCity.tsx:47`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-338** — `https://cabschennai.in/sri-city-airport-transfer` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/sri-city-airport-transfer/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-339** — `https://cabschennai.in/sri-city-corporate-cab` · _Business Identity_ · VERIFIED (HIGH) · 5 occurrence(s) · first seen `src/pages/SriCityCorporateCab.tsx:25`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-340** — `https://cabschennai.in/sri-city-employee-transport` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/sri-city-employee-transport/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-341** — `https://cabschennai.in/sri-city-executive-cab` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/sri-city-executive-cab/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-342** — `https://cabschennai.in/sri-city-factory-visit-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/sri-city-factory-visit-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-343** — `https://cabschennai.in/sri-city-vendor-transport` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/sri-city-vendor-transport/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-344** — `https://cabschennai.in/sri-city#breadcrumb` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/SriCity.tsx:211`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-345** — `https://cabschennai.in/sri-city#faq` · _Business Identity_ · VERIFIED (HIGH) · 3 occurrence(s) · first seen `src/pages/SriCity.tsx:220`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-346** — `https://cabschennai.in/sri-city#kreauniversity` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/SriCity.tsx:165`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-347** — `https://cabschennai.in/sri-city#localbusiness` · _Business Identity_ · VERIFIED (HIGH) · 3 occurrence(s) · first seen `src/pages/SriCity.tsx:83`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-348** — `https://cabschennai.in/sri-city#mgrcentral` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/SriCity.tsx:178`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-349** — `https://cabschennai.in/sri-city#organization` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `src/pages/SriCity.tsx:61`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-350** — `https://cabschennai.in/sri-city#safefamily` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/SriCity.tsx:136`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-351** — `https://cabschennai.in/sri-city#sricityplace` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/SriCity.tsx:150`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-352** — `https://cabschennai.in/sri-city#sullurpetstation` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/SriCity.tsx:185`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-353** — `https://cabschennai.in/sri-city#taxiservice` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/SriCity.tsx:117`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-354** — `https://cabschennai.in/sri-city#webpage` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/SriCity.tsx:46`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-355** — `https://cabschennai.in/sri-city#website` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `src/pages/SriCity.tsx:51`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-356** — `https://cabschennai.in/sricity-to-chennai-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/sricity-to-chennai-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-357** — `https://cabschennai.in/sricity-to-chennai-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/sricity-to-chennai-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-358** — `https://cabschennai.in/sullurupeta` · _Business Identity_ · VERIFIED (HIGH) · 15 occurrence(s) · first seen `src/pages/Sullurupeta.tsx:40`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-359** — `https://cabschennai.in/sullurupeta-to-chennai-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/sullurupeta-to-chennai-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-360** — `https://cabschennai.in/sullurupeta-to-chennai-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/sullurupeta-to-chennai-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-361** — `https://cabschennai.in/sullurupeta#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/sullurupeta/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-362** — `https://cabschennai.in/tada-to-chennai-taxi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tada-to-chennai-taxi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-363** — `https://cabschennai.in/tada-to-chennai-taxi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tada-to-chennai-taxi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-364** — `https://cabschennai.in/tamil-nadu` · _Business Identity_ · VERIFIED (HIGH) · 10 occurrence(s) · first seen `src/pages/ChennaiToTrichyLanding.tsx:124`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-365** — `https://cabschennai.in/tamil-nadu/${canonicalSlug` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/TNLocationPage.tsx:320`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-366** — `https://cabschennai.in/tamil-nadu/${district.toLowerCase(` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/TNLocationsIndex.tsx:174`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-367** — `https://cabschennai.in/tamil-nadu/${districtSlug}` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/TNLocationPage.tsx:341`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-368** — `https://cabschennai.in/tamil-nadu/${districtSlug}/${talukSlug}` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/TNLocationPage.tsx:351`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-369** — `https://cabschennai.in/tamil-nadu/ariyalur` · _Business Identity_ · VERIFIED (HIGH) · 34 occurrence(s) · first seen `dist/tamil-nadu/ariyalur/andimadam/index.html:1`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-370** — `https://cabschennai.in/tamil-nadu/ariyalur/ariyalur-town` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/ariyalur/ariyalur-town/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-371** — `https://cabschennai.in/tamil-nadu/ariyalur/ariyalur-town#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/ariyalur/ariyalur-town/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-372** — `https://cabschennai.in/tamil-nadu/ariyalur#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/ariyalur/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-373** — `https://cabschennai.in/tamil-nadu/chengalpattu` · _Business Identity_ · VERIFIED (HIGH) · 44 occurrence(s) · first seen `dist/tamil-nadu/chengalpattu/cheyyur/index.html:1`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-374** — `https://cabschennai.in/tamil-nadu/chengalpattu/chengalpattu-taluk` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/chengalpattu/chengalpattu-taluk/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-375** — `https://cabschennai.in/tamil-nadu/chengalpattu/chengalpattu-taluk#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/chengalpattu/chengalpattu-taluk/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-376** — `https://cabschennai.in/tamil-nadu/chengalpattu/pallavaram` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/chengalpattu/pallavaram/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-377** — `https://cabschennai.in/tamil-nadu/chengalpattu/pallavaram#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/chengalpattu/pallavaram/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-378** — `https://cabschennai.in/tamil-nadu/chengalpattu/tambaram` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/chengalpattu/tambaram/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-379** — `https://cabschennai.in/tamil-nadu/chengalpattu/tambaram#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/chengalpattu/tambaram/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-380** — `https://cabschennai.in/tamil-nadu/chengalpattu/vandalur` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/chengalpattu/vandalur/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-381** — `https://cabschennai.in/tamil-nadu/chengalpattu/vandalur#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/chengalpattu/vandalur/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-382** — `https://cabschennai.in/tamil-nadu/chengalpattu#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/chengalpattu/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-383** — `https://cabschennai.in/tamil-nadu/chennai` · _Business Identity_ · VERIFIED (HIGH) · 74 occurrence(s) · first seen `dist/tamil-nadu/chennai/alandur/index.html:1`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-384** — `https://cabschennai.in/tamil-nadu/chennai#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/chennai/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-385** — `https://cabschennai.in/tamil-nadu/coimbatore` · _Business Identity_ · VERIFIED (HIGH) · 84 occurrence(s) · first seen `dist/tamil-nadu/coimbatore/anamalai/index.html:1`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-386** — `https://cabschennai.in/tamil-nadu/coimbatore/coimbatore-north` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/coimbatore/coimbatore-north/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-387** — `https://cabschennai.in/tamil-nadu/coimbatore/coimbatore-north#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/coimbatore/coimbatore-north/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-388** — `https://cabschennai.in/tamil-nadu/coimbatore/coimbatore-south` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/coimbatore/coimbatore-south/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-389** — `https://cabschennai.in/tamil-nadu/coimbatore/coimbatore-south#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/coimbatore/coimbatore-south/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-390** — `https://cabschennai.in/tamil-nadu/coimbatore/pollachi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/coimbatore/pollachi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-391** — `https://cabschennai.in/tamil-nadu/coimbatore/pollachi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/coimbatore/pollachi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-392** — `https://cabschennai.in/tamil-nadu/coimbatore#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/coimbatore/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-393** — `https://cabschennai.in/tamil-nadu/cuddalore` · _Business Identity_ · VERIFIED (HIGH) · 94 occurrence(s) · first seen `dist/tamil-nadu/cuddalore/bhuvanagiri/index.html:1`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-394** — `https://cabschennai.in/tamil-nadu/cuddalore/cuddalore-taluk` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/cuddalore/cuddalore-taluk/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-395** — `https://cabschennai.in/tamil-nadu/cuddalore/cuddalore-taluk#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/cuddalore/cuddalore-taluk/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-396** — `https://cabschennai.in/tamil-nadu/cuddalore#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/cuddalore/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-397** — `https://cabschennai.in/tamil-nadu/dharmapuri` · _Business Identity_ · VERIFIED (HIGH) · 64 occurrence(s) · first seen `dist/tamil-nadu/dharmapuri/harur/index.html:1`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-398** — `https://cabschennai.in/tamil-nadu/dharmapuri/dharmapuri-town` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/dharmapuri/dharmapuri-town/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-399** — `https://cabschennai.in/tamil-nadu/dharmapuri/dharmapuri-town#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/dharmapuri/dharmapuri-town/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-400** — `https://cabschennai.in/tamil-nadu/dharmapuri#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/dharmapuri/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-401** — `https://cabschennai.in/tamil-nadu/dindigul` · _Business Identity_ · VERIFIED (HIGH) · 94 occurrence(s) · first seen `dist/tamil-nadu/dindigul/athoor/index.html:1`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-402** — `https://cabschennai.in/tamil-nadu/dindigul/kodaikanal` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/dindigul/kodaikanal/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-403** — `https://cabschennai.in/tamil-nadu/dindigul/kodaikanal#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/dindigul/kodaikanal/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-404** — `https://cabschennai.in/tamil-nadu/dindigul#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/dindigul/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-405** — `https://cabschennai.in/tamil-nadu/erode` · _Business Identity_ · VERIFIED (HIGH) · 104 occurrence(s) · first seen `dist/tamil-nadu/erode/anthiyur/index.html:1`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-406** — `https://cabschennai.in/tamil-nadu/erode#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/erode/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-407** — `https://cabschennai.in/tamil-nadu/kallakurichi` · _Business Identity_ · VERIFIED (HIGH) · 54 occurrence(s) · first seen `dist/tamil-nadu/kallakurichi/chinnasalem/index.html:1`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-408** — `https://cabschennai.in/tamil-nadu/kallakurichi/kallakurichi-town` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/kallakurichi/kallakurichi-town/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-409** — `https://cabschennai.in/tamil-nadu/kallakurichi/kallakurichi-town#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/kallakurichi/kallakurichi-town/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-410** — `https://cabschennai.in/tamil-nadu/kallakurichi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/kallakurichi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-411** — `https://cabschennai.in/tamil-nadu/kanchipuram` · _Business Identity_ · VERIFIED (HIGH) · 44 occurrence(s) · first seen `dist/tamil-nadu/kanchipuram/acharapakkam/index.html:1`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-412** — `https://cabschennai.in/tamil-nadu/kanchipuram/kanchipuram-town` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/kanchipuram/kanchipuram-town/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-413** — `https://cabschennai.in/tamil-nadu/kanchipuram/kanchipuram-town#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/kanchipuram/kanchipuram-town/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-414** — `https://cabschennai.in/tamil-nadu/kanchipuram/sriperumbudur` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/kanchipuram/sriperumbudur/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-415** — `https://cabschennai.in/tamil-nadu/kanchipuram/sriperumbudur#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/kanchipuram/sriperumbudur/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-416** — `https://cabschennai.in/tamil-nadu/kanchipuram#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/kanchipuram/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-417** — `https://cabschennai.in/tamil-nadu/kanniyakumari` · _Business Identity_ · VERIFIED (HIGH) · 64 occurrence(s) · first seen `dist/tamil-nadu/kanniyakumari/agasteeswaram/index.html:1`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-418** — `https://cabschennai.in/tamil-nadu/kanniyakumari#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/kanniyakumari/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-419** — `https://cabschennai.in/tamil-nadu/karur` · _Business Identity_ · VERIFIED (HIGH) · 64 occurrence(s) · first seen `dist/tamil-nadu/karur/aravakurichi/index.html:1`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-420** — `https://cabschennai.in/tamil-nadu/karur/karur-town` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/karur/karur-town/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-421** — `https://cabschennai.in/tamil-nadu/karur/karur-town#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/karur/karur-town/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-422** — `https://cabschennai.in/tamil-nadu/karur#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/karur/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-423** — `https://cabschennai.in/tamil-nadu/krishnagiri` · _Business Identity_ · VERIFIED (HIGH) · 54 occurrence(s) · first seen `dist/tamil-nadu/krishnagiri/bargur/index.html:1`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-424** — `https://cabschennai.in/tamil-nadu/krishnagiri/hosur` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/krishnagiri/hosur/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-425** — `https://cabschennai.in/tamil-nadu/krishnagiri/hosur#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/krishnagiri/hosur/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-426** — `https://cabschennai.in/tamil-nadu/krishnagiri/krishnagiri-taluk` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/krishnagiri/krishnagiri-taluk/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-427** — `https://cabschennai.in/tamil-nadu/krishnagiri/krishnagiri-taluk#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/krishnagiri/krishnagiri-taluk/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-428** — `https://cabschennai.in/tamil-nadu/krishnagiri/krishnagiri-town` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/krishnagiri/krishnagiri-town/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-429** — `https://cabschennai.in/tamil-nadu/krishnagiri/krishnagiri-town#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/krishnagiri/krishnagiri-town/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-430** — `https://cabschennai.in/tamil-nadu/krishnagiri#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/krishnagiri/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-431** — `https://cabschennai.in/tamil-nadu/madurai` · _Business Identity_ · VERIFIED (HIGH) · 74 occurrence(s) · first seen `dist/tamil-nadu/madurai/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-432** — `https://cabschennai.in/tamil-nadu/madurai/madurai-east` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/madurai/madurai-east/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-433** — `https://cabschennai.in/tamil-nadu/madurai/madurai-east#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/madurai/madurai-east/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-434** — `https://cabschennai.in/tamil-nadu/madurai/madurai-north` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/madurai/madurai-north/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-435** — `https://cabschennai.in/tamil-nadu/madurai/madurai-north#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/madurai/madurai-north/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-436** — `https://cabschennai.in/tamil-nadu/madurai/madurai-south` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/madurai/madurai-south/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-437** — `https://cabschennai.in/tamil-nadu/madurai/madurai-south#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/madurai/madurai-south/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-438** — `https://cabschennai.in/tamil-nadu/madurai/madurai-west` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/madurai/madurai-west/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-439** — `https://cabschennai.in/tamil-nadu/madurai/madurai-west#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/madurai/madurai-west/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-440** — `https://cabschennai.in/tamil-nadu/madurai#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/madurai/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-441** — `https://cabschennai.in/tamil-nadu/mayiladuthurai` · _Business Identity_ · VERIFIED (HIGH) · 34 occurrence(s) · first seen `dist/tamil-nadu/mayiladuthurai/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-442** — `https://cabschennai.in/tamil-nadu/mayiladuthurai/mayiladuthurai-town` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/mayiladuthurai/mayiladuthurai-town/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-443** — `https://cabschennai.in/tamil-nadu/mayiladuthurai/mayiladuthurai-town#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/mayiladuthurai/mayiladuthurai-town/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-444** — `https://cabschennai.in/tamil-nadu/mayiladuthurai#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/mayiladuthurai/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-445** — `https://cabschennai.in/tamil-nadu/nagapattinam` · _Business Identity_ · VERIFIED (HIGH) · 44 occurrence(s) · first seen `dist/tamil-nadu/nagapattinam/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-446** — `https://cabschennai.in/tamil-nadu/nagapattinam#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/nagapattinam/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-447** — `https://cabschennai.in/tamil-nadu/namakkal` · _Business Identity_ · VERIFIED (HIGH) · 74 occurrence(s) · first seen `dist/tamil-nadu/namakkal/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-448** — `https://cabschennai.in/tamil-nadu/namakkal/namakkal-town` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/namakkal/namakkal-town/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-449** — `https://cabschennai.in/tamil-nadu/namakkal/namakkal-town#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/namakkal/namakkal-town/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-450** — `https://cabschennai.in/tamil-nadu/namakkal#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/namakkal/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-451** — `https://cabschennai.in/tamil-nadu/nilgiris` · _Business Identity_ · VERIFIED (HIGH) · 44 occurrence(s) · first seen `dist/tamil-nadu/nilgiris/gudalur/index.html:1`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-452** — `https://cabschennai.in/tamil-nadu/nilgiris/coonoor` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/nilgiris/coonoor/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-453** — `https://cabschennai.in/tamil-nadu/nilgiris/coonoor#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/nilgiris/coonoor/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-454** — `https://cabschennai.in/tamil-nadu/nilgiris/udhagamandalam` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/nilgiris/udhagamandalam/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-455** — `https://cabschennai.in/tamil-nadu/nilgiris/udhagamandalam#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/nilgiris/udhagamandalam/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-456** — `https://cabschennai.in/tamil-nadu/nilgiris#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/nilgiris/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-457** — `https://cabschennai.in/tamil-nadu/perambalur` · _Business Identity_ · VERIFIED (HIGH) · 34 occurrence(s) · first seen `dist/tamil-nadu/perambalur/alathur/index.html:1`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-458** — `https://cabschennai.in/tamil-nadu/perambalur/perambalur-town` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/perambalur/perambalur-town/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-459** — `https://cabschennai.in/tamil-nadu/perambalur/perambalur-town#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/perambalur/perambalur-town/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-460** — `https://cabschennai.in/tamil-nadu/perambalur#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/perambalur/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-461** — `https://cabschennai.in/tamil-nadu/pudukkottai` · _Business Identity_ · VERIFIED (HIGH) · 114 occurrence(s) · first seen `dist/tamil-nadu/pudukkottai/alangudi/index.html:1`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-462** — `https://cabschennai.in/tamil-nadu/pudukkottai/pudukkottai-taluk` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/pudukkottai/pudukkottai-taluk/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-463** — `https://cabschennai.in/tamil-nadu/pudukkottai/pudukkottai-taluk#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/pudukkottai/pudukkottai-taluk/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-464** — `https://cabschennai.in/tamil-nadu/pudukkottai#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/pudukkottai/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-465** — `https://cabschennai.in/tamil-nadu/ramanathapuram` · _Business Identity_ · VERIFIED (HIGH) · 74 occurrence(s) · first seen `dist/tamil-nadu/ramanathapuram/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-466** — `https://cabschennai.in/tamil-nadu/ramanathapuram/ramanathapuram-taluk` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/ramanathapuram/ramanathapuram-taluk/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-467** — `https://cabschennai.in/tamil-nadu/ramanathapuram/ramanathapuram-taluk#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/ramanathapuram/ramanathapuram-taluk/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-468** — `https://cabschennai.in/tamil-nadu/ramanathapuram/rameswaram` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/ramanathapuram/rameswaram/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-469** — `https://cabschennai.in/tamil-nadu/ramanathapuram/rameswaram#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/ramanathapuram/rameswaram/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-470** — `https://cabschennai.in/tamil-nadu/ramanathapuram#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/ramanathapuram/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-471** — `https://cabschennai.in/tamil-nadu/ranipet` · _Business Identity_ · VERIFIED (HIGH) · 64 occurrence(s) · first seen `dist/tamil-nadu/ranipet/arakkonam/index.html:1`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-472** — `https://cabschennai.in/tamil-nadu/ranipet#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/ranipet/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-473** — `https://cabschennai.in/tamil-nadu/salem` · _Business Identity_ · VERIFIED (HIGH) · 134 occurrence(s) · first seen `dist/tamil-nadu/salem/attur/index.html:1`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-474** — `https://cabschennai.in/tamil-nadu/salem/yercaud` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/salem/yercaud/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-475** — `https://cabschennai.in/tamil-nadu/salem/yercaud#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/salem/yercaud/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-476** — `https://cabschennai.in/tamil-nadu/salem#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/salem/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-477** — `https://cabschennai.in/tamil-nadu/sivaganga` · _Business Identity_ · VERIFIED (HIGH) · 84 occurrence(s) · first seen `dist/tamil-nadu/sivaganga/devakottai/index.html:1`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-478** — `https://cabschennai.in/tamil-nadu/sivaganga/sivaganga-taluk` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/sivaganga/sivaganga-taluk/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-479** — `https://cabschennai.in/tamil-nadu/sivaganga/sivaganga-taluk#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/sivaganga/sivaganga-taluk/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-480** — `https://cabschennai.in/tamil-nadu/sivaganga#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/sivaganga/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-481** — `https://cabschennai.in/tamil-nadu/tenkasi` · _Business Identity_ · VERIFIED (HIGH) · 74 occurrence(s) · first seen `dist/tamil-nadu/tenkasi/alangulam/index.html:1`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-482** — `https://cabschennai.in/tamil-nadu/tenkasi/tenkasi-town` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/tenkasi/tenkasi-town/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-483** — `https://cabschennai.in/tamil-nadu/tenkasi/tenkasi-town#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/tenkasi/tenkasi-town/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-484** — `https://cabschennai.in/tamil-nadu/tenkasi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/tenkasi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-485** — `https://cabschennai.in/tamil-nadu/thanjavur` · _Business Identity_ · VERIFIED (HIGH) · 74 occurrence(s) · first seen `dist/tamil-nadu/thanjavur/budalur/index.html:1`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-486** — `https://cabschennai.in/tamil-nadu/thanjavur/kumbakonam` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/thanjavur/kumbakonam/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-487** — `https://cabschennai.in/tamil-nadu/thanjavur/kumbakonam#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/thanjavur/kumbakonam/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-488** — `https://cabschennai.in/tamil-nadu/thanjavur/thanjavur-taluk` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/thanjavur/thanjavur-taluk/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-489** — `https://cabschennai.in/tamil-nadu/thanjavur/thanjavur-taluk#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/thanjavur/thanjavur-taluk/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-490** — `https://cabschennai.in/tamil-nadu/thanjavur#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/thanjavur/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-491** — `https://cabschennai.in/tamil-nadu/theni` · _Business Identity_ · VERIFIED (HIGH) · 44 occurrence(s) · first seen `dist/tamil-nadu/theni/andipatti/index.html:1`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-492** — `https://cabschennai.in/tamil-nadu/theni/theni-town` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/theni/theni-town/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-493** — `https://cabschennai.in/tamil-nadu/theni/theni-town#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/theni/theni-town/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-494** — `https://cabschennai.in/tamil-nadu/theni#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/theni/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-495** — `https://cabschennai.in/tamil-nadu/thiruvallur` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/thiruvallur/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-496** — `https://cabschennai.in/tamil-nadu/thiruvallur/ambattur` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/thiruvallur/ambattur/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-497** — `https://cabschennai.in/tamil-nadu/thiruvallur/ambattur#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/thiruvallur/ambattur/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-498** — `https://cabschennai.in/tamil-nadu/thiruvallur/avadi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/thiruvallur/avadi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-499** — `https://cabschennai.in/tamil-nadu/thiruvallur/avadi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/thiruvallur/avadi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-500** — `https://cabschennai.in/tamil-nadu/thiruvallur/gummidipoondi` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/thiruvallur/gummidipoondi/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-501** — `https://cabschennai.in/tamil-nadu/thiruvallur/gummidipoondi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/thiruvallur/gummidipoondi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-502** — `https://cabschennai.in/tamil-nadu/thiruvallur/pallipattu` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/thiruvallur/pallipattu/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-503** — `https://cabschennai.in/tamil-nadu/thiruvallur/pallipattu#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/thiruvallur/pallipattu/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-504** — `https://cabschennai.in/tamil-nadu/thiruvallur/ponneri` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/thiruvallur/ponneri/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-505** — `https://cabschennai.in/tamil-nadu/thiruvallur/ponneri#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/thiruvallur/ponneri/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-506** — `https://cabschennai.in/tamil-nadu/thiruvallur/poonamallee` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/thiruvallur/poonamallee/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-507** — `https://cabschennai.in/tamil-nadu/thiruvallur/poonamallee#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/thiruvallur/poonamallee/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-508** — `https://cabschennai.in/tamil-nadu/thiruvallur/tiruttani` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/thiruvallur/tiruttani/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-509** — `https://cabschennai.in/tamil-nadu/thiruvallur/tiruttani#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/thiruvallur/tiruttani/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-510** — `https://cabschennai.in/tamil-nadu/thiruvallur/tiruvallur` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/thiruvallur/tiruvallur/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-511** — `https://cabschennai.in/tamil-nadu/thiruvallur/tiruvallur#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/thiruvallur/tiruvallur/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-512** — `https://cabschennai.in/tamil-nadu/thiruvallur/uthukottai` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/thiruvallur/uthukottai/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-513** — `https://cabschennai.in/tamil-nadu/thiruvallur/uthukottai#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/thiruvallur/uthukottai/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-514** — `https://cabschennai.in/tamil-nadu/thiruvallur#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/thiruvallur/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-515** — `https://cabschennai.in/tamil-nadu/thiruvannamalai` · _Business Identity_ · VERIFIED (HIGH) · 114 occurrence(s) · first seen `dist/tamil-nadu/thiruvannamalai/arni/index.html:1`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-516** — `https://cabschennai.in/tamil-nadu/thiruvannamalai/thiruvannamalai-town` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/thiruvannamalai/thiruvannamalai-town/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-517** — `https://cabschennai.in/tamil-nadu/thiruvannamalai/thiruvannamalai-town#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/thiruvannamalai/thiruvannamalai-town/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-518** — `https://cabschennai.in/tamil-nadu/thiruvannamalai#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/thiruvannamalai/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-519** — `https://cabschennai.in/tamil-nadu/thiruvarur` · _Business Identity_ · VERIFIED (HIGH) · 74 occurrence(s) · first seen `dist/tamil-nadu/thiruvarur/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-520** — `https://cabschennai.in/tamil-nadu/thiruvarur/thiruvarur-taluk` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/thiruvarur/thiruvarur-taluk/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-521** — `https://cabschennai.in/tamil-nadu/thiruvarur/thiruvarur-taluk#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/thiruvarur/thiruvarur-taluk/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-522** — `https://cabschennai.in/tamil-nadu/thiruvarur/thiruvarur-town` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/thiruvarur/thiruvarur-town/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-523** — `https://cabschennai.in/tamil-nadu/thiruvarur/thiruvarur-town#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/thiruvarur/thiruvarur-town/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-524** — `https://cabschennai.in/tamil-nadu/thiruvarur#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/thiruvarur/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-525** — `https://cabschennai.in/tamil-nadu/thoothukudi` · _Business Identity_ · VERIFIED (HIGH) · 94 occurrence(s) · first seen `dist/tamil-nadu/thoothukudi/eral/index.html:1`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-526** — `https://cabschennai.in/tamil-nadu/thoothukudi/thoothukudi-taluk` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/thoothukudi/thoothukudi-taluk/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-527** — `https://cabschennai.in/tamil-nadu/thoothukudi/thoothukudi-taluk#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/thoothukudi/thoothukudi-taluk/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-528** — `https://cabschennai.in/tamil-nadu/thoothukudi#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/thoothukudi/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-529** — `https://cabschennai.in/tamil-nadu/tiruchirappalli` · _Business Identity_ · VERIFIED (HIGH) · 95 occurrence(s) · first seen `src/pages/ChennaiToTrichyLanding.tsx:41`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-530** — `https://cabschennai.in/tamil-nadu/tiruchirappalli/srirangam` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/tiruchirappalli/srirangam/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-531** — `https://cabschennai.in/tamil-nadu/tiruchirappalli/srirangam#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/tiruchirappalli/srirangam/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-532** — `https://cabschennai.in/tamil-nadu/tiruchirappalli/tiruchirappalli-west` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/tiruchirappalli/tiruchirappalli-west/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-533** — `https://cabschennai.in/tamil-nadu/tiruchirappalli/tiruchirappalli-west#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/tiruchirappalli/tiruchirappalli-west/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-534** — `https://cabschennai.in/tamil-nadu/tiruchirappalli#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/tiruchirappalli/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-535** — `https://cabschennai.in/tamil-nadu/tirunelveli` · _Business Identity_ · VERIFIED (HIGH) · 64 occurrence(s) · first seen `dist/tamil-nadu/tirunelveli/ambasamudram/index.html:1`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-536** — `https://cabschennai.in/tamil-nadu/tirunelveli/palayamkottai` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/tirunelveli/palayamkottai/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-537** — `https://cabschennai.in/tamil-nadu/tirunelveli/palayamkottai#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/tirunelveli/palayamkottai/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-538** — `https://cabschennai.in/tamil-nadu/tirunelveli/tirunelveli-taluk` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/tirunelveli/tirunelveli-taluk/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-539** — `https://cabschennai.in/tamil-nadu/tirunelveli/tirunelveli-taluk#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/tirunelveli/tirunelveli-taluk/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-540** — `https://cabschennai.in/tamil-nadu/tirunelveli#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/tirunelveli/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-541** — `https://cabschennai.in/tamil-nadu/tirupathur` · _Business Identity_ · VERIFIED (HIGH) · 34 occurrence(s) · first seen `dist/tamil-nadu/tirupathur/ambur/index.html:1`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-542** — `https://cabschennai.in/tamil-nadu/tirupathur/tirupathur-town` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/tirupathur/tirupathur-town/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-543** — `https://cabschennai.in/tamil-nadu/tirupathur/tirupathur-town#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/tirupathur/tirupathur-town/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-544** — `https://cabschennai.in/tamil-nadu/tirupathur#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/tirupathur/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-545** — `https://cabschennai.in/tamil-nadu/tirupur` · _Business Identity_ · VERIFIED (HIGH) · 74 occurrence(s) · first seen `dist/tamil-nadu/tirupur/avinashi/index.html:1`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-546** — `https://cabschennai.in/tamil-nadu/tirupur/tirupur-north` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/tirupur/tirupur-north/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-547** — `https://cabschennai.in/tamil-nadu/tirupur/tirupur-north#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/tirupur/tirupur-north/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-548** — `https://cabschennai.in/tamil-nadu/tirupur/tirupur-south` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/tirupur/tirupur-south/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-549** — `https://cabschennai.in/tamil-nadu/tirupur/tirupur-south#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/tirupur/tirupur-south/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-550** — `https://cabschennai.in/tamil-nadu/tirupur#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/tirupur/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-551** — `https://cabschennai.in/tamil-nadu/vellore` · _Business Identity_ · VERIFIED (HIGH) · 54 occurrence(s) · first seen `dist/tamil-nadu/vellore/aanikattu/index.html:1`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-552** — `https://cabschennai.in/tamil-nadu/vellore/vellore-town` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/vellore/vellore-town/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-553** — `https://cabschennai.in/tamil-nadu/vellore/vellore-town#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/vellore/vellore-town/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-554** — `https://cabschennai.in/tamil-nadu/vellore#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/vellore/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-555** — `https://cabschennai.in/tamil-nadu/villupuram` · _Business Identity_ · VERIFIED (HIGH) · 84 occurrence(s) · first seen `dist/tamil-nadu/villupuram/gingee/index.html:1`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-556** — `https://cabschennai.in/tamil-nadu/villupuram/villupuram-town` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `dist/tamil-nadu/villupuram/villupuram-town/index.html:102`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-557** — `https://cabschennai.in/tamil-nadu/villupuram/villupuram-town#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/villupuram/villupuram-town/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-558** — `https://cabschennai.in/tamil-nadu/villupuram#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/villupuram/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-559** — `https://cabschennai.in/tamil-nadu/virudhunagar` · _Business Identity_ · VERIFIED (HIGH) · 94 occurrence(s) · first seen `dist/tamil-nadu/virudhunagar/aruppukottai/index.html:1`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-560** — `https://cabschennai.in/tamil-nadu/virudhunagar#faq` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `dist/tamil-nadu/virudhunagar/index.html:108`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-561** — `https://cabschennai.in/tamil-nadu#breadcrumb` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `src/pages/TNLocationsIndex.tsx:154`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-562** — `https://cabschennai.in/tamil-nadu#webpage` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/TNLocationsIndex.tsx:162`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-563** — `https://cabschennai.in/tariff` · _Business Identity_ · VERIFIED (HIGH) · 12 occurrence(s) · first seen `src/data/contentFreshness.ts:52`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-564** — `https://cabschennai.in/tariff#${v.category}` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/data/fleetSchemas.ts:88`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-565** — `https://cabschennai.in/tariff#airport-transfer` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Tariff.tsx:436`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-566** — `https://cabschennai.in/tariff#breadcrumb` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Tariff.tsx:471`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-567** — `https://cabschennai.in/tariff#crysta` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Tariff.tsx:391`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-568** — `https://cabschennai.in/tariff#faq` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Tariff.tsx:480`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-569** — `https://cabschennai.in/tariff#local-chennai` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Tariff.tsx:453`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-570** — `https://cabschennai.in/tariff#localbusiness` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Tariff.tsx:526`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-571** — `https://cabschennai.in/tariff#sedan` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Tariff.tsx:347`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-572** — `https://cabschennai.in/tariff#suv` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Tariff.tsx:369`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-573** — `https://cabschennai.in/tariff#taxiservice` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Tariff.tsx:328`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-574** — `https://cabschennai.in/tariff#tempo` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Tariff.tsx:413`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-575** — `https://cabschennai.in/tariff#webpage` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Tariff.tsx:281`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-576** — `https://cabschennai.in/tempo-traveller-chennai` · _Business Identity_ · VERIFIED (HIGH) · 5 occurrence(s) · first seen `src/pages/TempoTravellerChennai.tsx:18`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-577** — `https://cabschennai.in/terms` · _Business Identity_ · VERIFIED (HIGH) · 490 occurrence(s) · first seen `index.html:354`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-578** — `https://cabschennai.in/terms-conditions` · _Business Identity_ · VERIFIED (HIGH) · 9 occurrence(s) · first seen `src/pages/ChennaiToPondicherryTaxi.tsx:293`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-579** — `https://cabschennai.in/terms-conditions#localbusiness` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/TermsConditions.tsx:64`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-580** — `https://cabschennai.in/travel-guide` · _Business Identity_ · VERIFIED (HIGH) · 8 occurrence(s) · first seen `src/pages/TravelGuide.tsx:26`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-581** — `https://cabschennai.in/travel-guide#article` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/TravelGuide.tsx:158`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-582** — `https://cabschennai.in/travel-guide#breadcrumb` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/TravelGuide.tsx:78`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-583** — `https://cabschennai.in/travel-guide#faq` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/TravelGuide.tsx:86`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-584** — `https://cabschennai.in/travel-guide#kanchipuram` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/TravelGuide.tsx:66`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-585** — `https://cabschennai.in/travel-guide#localbusiness` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/TravelGuide.tsx:167`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-586** — `https://cabschennai.in/travel-guide#mahabalipuram` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/TravelGuide.tsx:54`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-587** — `https://cabschennai.in/travel-guide#organization` · _Business Identity_ · VERIFIED (HIGH) · 4 occurrence(s) · first seen `src/pages/TravelGuide.tsx:38`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-588** — `https://cabschennai.in/travel-guide#tour-service` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/TravelGuide.tsx:141`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-589** — `https://cabschennai.in/travel-guide#webpage` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/TravelGuide.tsx:25`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-590** — `https://cabschennai.in/travel-guide#website` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `src/pages/TravelGuide.tsx:29`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-591** — `https://cabschennai.in/wedding-car-hire-chennai` · _Business Identity_ · VERIFIED (HIGH) · 5 occurrence(s) · first seen `src/pages/WeddingCarHireChennai.tsx:17`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-592** — `https://cabschennai.in#organization` · _Business Identity_ · VERIFIED (HIGH) · 5 occurrence(s) · first seen `src/pages/Tariff.tsx:299`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-593** — `https://cabschennai.in#website` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `src/pages/Tariff.tsx:286`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-594** — `https://cabschennai.in${a.href}` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/ServiceNetwork.tsx:109`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-595** — `https://cabschennai.in${path}` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/FareClusterPage.tsx:35`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-596** — `https://cabschennai.in${pathId}#aistack` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/components/seo/AICitationStack.tsx:40`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-597** — `https://cabschennai.in${pathId}#area` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/components/district/DistrictKnowledgeBlock.tsx:30`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-598** — `https://cabschennai.in${pathId}#place` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/components/locality/LocalityKnowledgeBlock.tsx:31`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-599** — `https://cabschennai.in${POND_PHOTOS[0].src}` · _Business Identity_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `src/pages/ChennaiToPondicherryTaxi.tsx:287`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **ID-600** — `https://cabschennai.in${s.href}` · _Business Identity_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Shop.tsx:116`
+  - Evidence: Tier 3 — first-party domains
+  - Action: SAFE to reuse sitewide
+- **FL-001** — `12 passengers` · _Fleet/Drivers_ · VERIFIED (HIGH) · 11 occurrence(s) · first seen `src/data/routeDetails.ts:112`
+  - Evidence: Tier 4 — manufacturer specifications
+  - Action: SAFE to reuse sitewide
+- **FL-002** — `12 seater` · _Fleet/Drivers_ · VERIFIED (HIGH) · 10 occurrence(s) · first seen `src/components/VoiceAssistant.tsx:79`
+  - Evidence: Tier 4 — manufacturer specifications
+  - Action: SAFE to reuse sitewide
+- **FL-003** — `12 seats` · _Fleet/Drivers_ · VERIFIED (HIGH) · 11 occurrence(s) · first seen `src/data/blogPosts.ts:303`
+  - Evidence: Tier 4 — manufacturer specifications
+  - Action: SAFE to reuse sitewide
+- **FL-004** — `12+1 passengers` · _Fleet/Drivers_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/BookReliableCab.tsx:386`
+  - Evidence: Tier 4 — manufacturer specifications
+  - Action: SAFE to reuse sitewide
+- **FL-005** — `12+1 seats` · _Fleet/Drivers_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1201`
+  - Evidence: Tier 4 — manufacturer specifications
+  - Action: SAFE to reuse sitewide
+- **FL-006** — `14 Passengers` · _Fleet/Drivers_ · VERIFIED (HIGH) · 3 occurrence(s) · first seen `src/pages/ChennaiToPondicherryTaxi.tsx:619`
+  - Evidence: Tier 4 — manufacturer specifications
+  - Action: SAFE to reuse sitewide
+- **FL-007** — `14 seater` · _Fleet/Drivers_ · VERIFIED (HIGH) · 8 occurrence(s) · first seen `src/components/VoiceAssistant.tsx:79`
+  - Evidence: Tier 4 — manufacturer specifications
+  - Action: SAFE to reuse sitewide
+- **FL-008** — `15 passengers` · _Fleet/Drivers_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/TempoTravellerChennai.tsx:27`
+  - Evidence: Tier 4 — manufacturer specifications
+  - Action: SAFE to reuse sitewide
+- **FL-009** — `16 seater` · _Fleet/Drivers_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/LuxuryCarRental.tsx:104`
+  - Evidence: Tier 4 — manufacturer specifications
+  - Action: SAFE to reuse sitewide
+- **FL-010** — `17 passengers` · _Fleet/Drivers_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Contact.tsx:25`
+  - Evidence: Tier 4 — manufacturer specifications
+  - Action: SAFE to reuse sitewide
+- **FL-011** — `17 seater` · _Fleet/Drivers_ · VERIFIED (HIGH) · 5 occurrence(s) · first seen `src/config/seoConfig.ts:299`
+  - Evidence: Tier 4 — manufacturer specifications
+  - Action: SAFE to reuse sitewide
+- **FL-012** — `17 seats` · _Fleet/Drivers_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Contact.tsx:755`
+  - Evidence: Tier 4 — manufacturer specifications
+  - Action: SAFE to reuse sitewide
+- **FL-013** — `20 Seater` · _Fleet/Drivers_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/TempoTravellerChennai.tsx:99`
+  - Evidence: Tier 4 — manufacturer specifications
+  - Action: SAFE to reuse sitewide
+- **FL-014** — `25 Seater` · _Fleet/Drivers_ · VERIFIED (HIGH) · 7 occurrence(s) · first seen `scripts/vite-plugin-prerender.mjs:118`
+  - Evidence: Tier 4 — manufacturer specifications
+  - Action: SAFE to reuse sitewide
+- **FL-015** — `26 seater` · _Fleet/Drivers_ · VERIFIED (HIGH) · 22 occurrence(s) · first seen `src/components/FAQ.tsx:82`
+  - Evidence: Tier 4 — manufacturer specifications
+  - Action: SAFE to reuse sitewide
+- **FL-016** — `3 passengers` · _Fleet/Drivers_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `src/data/blogPosts.ts:780`
+  - Evidence: Tier 4 — manufacturer specifications
+  - Action: SAFE to reuse sitewide
+- **FL-017** — `4 passengers` · _Fleet/Drivers_ · VERIFIED (HIGH) · 28 occurrence(s) · first seen `src/components/FAQ.tsx:122`
+  - Evidence: Tier 4 — manufacturer specifications
+  - Action: SAFE to reuse sitewide
+- **FL-018** — `4 seats` · _Fleet/Drivers_ · VERIFIED (HIGH) · 6 occurrence(s) · first seen `src/data/forwardRouteKnowledge.ts:184`
+  - Evidence: Tier 4 — manufacturer specifications
+  - Action: SAFE to reuse sitewide
+- **FL-019** — `4+1 passengers` · _Fleet/Drivers_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/BookReliableCab.tsx:354`
+  - Evidence: Tier 4 — manufacturer specifications
+  - Action: SAFE to reuse sitewide
+- **FL-020** — `4+1 seater` · _Fleet/Drivers_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Routes.tsx:147`
+  - Evidence: Tier 4 — manufacturer specifications
+  - Action: SAFE to reuse sitewide
+- **FL-021** — `4+1 seats` · _Fleet/Drivers_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1199`
+  - Evidence: Tier 4 — manufacturer specifications
+  - Action: SAFE to reuse sitewide
+- **FL-022** — `5 passengers` · _Fleet/Drivers_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `src/pages/AirportTransfers.tsx:440`
+  - Evidence: Tier 4 — manufacturer specifications
+  - Action: SAFE to reuse sitewide
+- **FL-023** — `6 passengers` · _Fleet/Drivers_ · VERIFIED (HIGH) · 5 occurrence(s) · first seen `src/data/blogPosts.ts:612`
+  - Evidence: Tier 4 — manufacturer specifications
+  - Action: SAFE to reuse sitewide
+- **FL-024** — `6 seats` · _Fleet/Drivers_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `src/data/blogPosts.ts:303`
+  - Evidence: Tier 4 — manufacturer specifications
+  - Action: SAFE to reuse sitewide
+- **FL-025** — `6+1 passengers` · _Fleet/Drivers_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/BookReliableCab.tsx:370`
+  - Evidence: Tier 4 — manufacturer specifications
+  - Action: SAFE to reuse sitewide
+- **FL-026** — `6+1 seater` · _Fleet/Drivers_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/Routes.tsx:147`
+  - Evidence: Tier 4 — manufacturer specifications
+  - Action: SAFE to reuse sitewide
+- **FL-027** — `6+1 seats` · _Fleet/Drivers_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/data/reverseRouteContent.ts:1200`
+  - Evidence: Tier 4 — manufacturer specifications
+  - Action: SAFE to reuse sitewide
+- **FL-028** — `7 passengers` · _Fleet/Drivers_ · VERIFIED (HIGH) · 17 occurrence(s) · first seen `src/components/FAQ.tsx:122`
+  - Evidence: Tier 4 — manufacturer specifications
+  - Action: SAFE to reuse sitewide
+- **FL-029** — `7 seats` · _Fleet/Drivers_ · VERIFIED (HIGH) · 6 occurrence(s) · first seen `src/data/forwardRouteKnowledge.ts:184`
+  - Evidence: Tier 4 — manufacturer specifications
+  - Action: SAFE to reuse sitewide
+- **PR-034** — `₹12/km` · _Pricing_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `src/pages/Contact.tsx:33`
+  - Evidence: Tier 3 — published tariff + central pricing engine
+  - Action: SAFE to reuse sitewide
+- **PR-042** — `₹14/km` · _Pricing_ · VERIFIED (HIGH) · 313 occurrence(s) · first seen `src/components/FAQ.tsx:86`
+  - Evidence: Tier 3 — published tariff + central pricing engine
+  - Action: SAFE to reuse sitewide
+- **PR-047** — `₹15/km` · _Pricing_ · VERIFIED (HIGH) · 268 occurrence(s) · first seen `src/components/Chatbot.tsx:123`
+  - Evidence: Tier 3 — published tariff + central pricing engine
+  - Action: SAFE to reuse sitewide
+- **PR-050** — `₹16 per km` · _Pricing_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/DropTaxiChennai.tsx:23`
+  - Evidence: Tier 3 — published tariff + central pricing engine
+  - Action: SAFE to reuse sitewide
+- **PR-060** — `₹18/km` · _Pricing_ · VERIFIED (HIGH) · 238 occurrence(s) · first seen `src/components/FAQ.tsx:126`
+  - Evidence: Tier 3 — published tariff + central pricing engine
+  - Action: SAFE to reuse sitewide
+- **PR-064** — `₹19/km` · _Pricing_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/DropTaxiChennai.tsx:133`
+  - Evidence: Tier 3 — published tariff + central pricing engine
+  - Action: SAFE to reuse sitewide
+- **PR-088** — `₹22/km` · _Pricing_ · VERIFIED (HIGH) · 92 occurrence(s) · first seen `src/components/FAQ.tsx:82`
+  - Evidence: Tier 3 — published tariff + central pricing engine
+  - Action: SAFE to reuse sitewide
+- **PR-091** — `₹25/km` · _Pricing_ · VERIFIED (HIGH) · 30 occurrence(s) · first seen `src/config/seoConfig.ts:294`
+  - Evidence: Tier 3 — published tariff + central pricing engine
+  - Action: SAFE to reuse sitewide
+- **PR-094** — `₹26/km` · _Pricing_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/components/FAQ.tsx:94`
+  - Evidence: Tier 3 — published tariff + central pricing engine
+  - Action: SAFE to reuse sitewide
+- **PR-096** — `₹28/km` · _Pricing_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `src/pages/TempoTravellerChennai.tsx:23`
+  - Evidence: Tier 3 — published tariff + central pricing engine
+  - Action: SAFE to reuse sitewide
+- **PR-109** — `₹30/km` · _Pricing_ · VERIFIED (HIGH) · 3 occurrence(s) · first seen `src/pages/TempoTravellerChennai.tsx:23`
+  - Evidence: Tier 3 — published tariff + central pricing engine
+  - Action: SAFE to reuse sitewide
+- **PR-113** — `₹32/km` · _Pricing_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/TempoTravellerChennai.tsx:99`
+  - Evidence: Tier 3 — published tariff + central pricing engine
+  - Action: SAFE to reuse sitewide
+- **PR-114** — `₹35/km` · _Pricing_ · VERIFIED (HIGH) · 2 occurrence(s) · first seen `src/pages/TempoTravellerChennai.tsx:23`
+  - Evidence: Tier 3 — published tariff + central pricing engine
+  - Action: SAFE to reuse sitewide
+- **PR-142** — `₹5/km` · _Pricing_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/ChennaiToTrichyLanding.tsx:87`
+  - Evidence: Tier 3 — published tariff + central pricing engine
+  - Action: SAFE to reuse sitewide
+- **RV-001** — `, ratings` · _Ratings/Reviews_ · VERIFIED (HIGH) · 1 occurrence(s) · first seen `src/pages/HotelComparison.tsx:1316`
+  - Evidence: Tier 1 — live Google Business Profile (76)
+  - Action: SAFE to reuse sitewide
+- **RV-002** — `4.8 / 5` · _Ratings/Reviews_ · VERIFIED (HIGH) · 3 occurrence(s) · first seen `src/config/ratingConfig.ts:7`
+  - Evidence: Tier 1 — live Google Business Profile
+  - Action: SAFE to reuse sitewide
+- **RV-003** — `4.8/5` · _Ratings/Reviews_ · VERIFIED (HIGH) · 5 occurrence(s) · first seen `src/components/FAQ.tsx:82`
+  - Evidence: Tier 1 — live Google Business Profile
+  - Action: SAFE to reuse sitewide
+- **RV-004** — `4.8★` · _Ratings/Reviews_ · VERIFIED (HIGH) · 52 occurrence(s) · first seen `src/config/ratingConfig.ts:29`
+  - Evidence: Tier 1 — live Google Business Profile
+  - Action: SAFE to reuse sitewide
+- **RV-005** — `76 Google reviews` · _Ratings/Reviews_ · VERIFIED (HIGH) · 11 occurrence(s) · first seen `src/components/FAQ.tsx:82`
+  - Evidence: Tier 1 — live Google Business Profile (76)
+  - Action: SAFE to reuse sitewide
+- **RV-006** — `76 reviews` · _Ratings/Reviews_ · VERIFIED (HIGH) · 3 occurrence(s) · first seen `src/config/ratingConfig.ts:29`
+  - Evidence: Tier 1 — live Google Business Profile (76)
+  - Action: SAFE to reuse sitewide
