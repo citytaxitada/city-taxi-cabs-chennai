@@ -162,7 +162,7 @@ const ReliableCabBookingServiceAlias = () => {
                 Operating since 2015, City Cabs Chennai has dispatched 1.8 lakh+ rides for
                 tech parks on OMR, schools across Anna Nagar and Adyar, the Sri City SEZ
                 workforce, NRI travellers landing at MAA and families heading to Tirupati
-                for darshan. A 4.8/5 aggregate rating across 2,450+ Google reviews reflects
+                for darshan. A 4.8/5 rating across 76 Google reviews reflects
                 the service standard.
               </p>
               <h2 className="text-2xl font-bold mt-8 mb-4">Quick links</h2>

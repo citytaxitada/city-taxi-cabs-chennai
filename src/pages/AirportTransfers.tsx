@@ -560,7 +560,7 @@ const AirportTransfers = () => {
                 Planning onward travel? Our <strong>drop taxi service</strong> extends beyond city limits to all 38 districts of Tamil Nadu and neighbouring states. Book a <strong>one way cab booking</strong> from Chennai Airport to Pondicherry, Tirupati, Bangalore, Coimbatore, or Madurai — pay only for the distance traveled with no return fare. For NRI visitors touring multiple cities, we offer multi-day round trip packages with dedicated drivers who double as local guides. Every booking includes 24/7 customer support reachable via WhatsApp, making it easy to coordinate from any time zone.
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                We accept all major international payment methods including Visa, Mastercard, and UPI apps. Corporate travelers benefit from consolidated invoicing and priority dispatch. With over 2,400 verified reviews and a 4.8-star rating, City Cabs is the trusted choice to <strong>pre-book taxi India</strong> airport transfers — ensuring your journey from landing to destination is comfortable, safe, and competitively priced.
+                We accept all major international payment methods including Visa, Mastercard, and UPI apps. Corporate travelers benefit from consolidated invoicing and priority dispatch. Rated 4.8★ on Google across 76 reviews, City Cabs is the trusted choice to <strong>pre-book taxi India</strong> airport transfers — ensuring your journey from landing to destination is comfortable, safe, and competitively priced.
               </p>
             </div>
           </div>

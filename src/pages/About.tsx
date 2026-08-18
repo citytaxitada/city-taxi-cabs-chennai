@@ -86,7 +86,7 @@ export default function About() {
         ],
         "award": [
           "10,000+ completed outstation trips since 2015",
-          "4.8 / 5 average customer rating across 2,450+ reviews"
+          "4.8 / 5 rating on Google across 76 Google reviews"
         ],
         "address": {
           "@type": "PostalAddress",
@@ -334,7 +334,7 @@ export default function About() {
                     <li><span className="font-semibold text-foreground">Fleet:</span> Sedans, SUVs, 12–26 seater tempo travellers, luxury cars</li>
                     <li><span className="font-semibold text-foreground">Coverage:</span> Chennai + Tamil Nadu, Andhra Pradesh, Karnataka, Kerala</li>
                     <li><span className="font-semibold text-foreground">Completed trips:</span> 10,000+ outstation journeys since 2015</li>
-                    <li><span className="font-semibold text-foreground">Rating:</span> 4.8 / 5 from 2,450+ verified reviews</li>
+                    <li><span className="font-semibold text-foreground">Rating:</span> 4.8 / 5 on Google · 76 Google reviews</li>
                     <li><span className="font-semibold text-foreground">Availability:</span> 24×7 booking by phone, WhatsApp and web</li>
                     <li><span className="font-semibold text-foreground">Languages:</span> English, Tamil, Hindi, Telugu</li>
                   </ul>

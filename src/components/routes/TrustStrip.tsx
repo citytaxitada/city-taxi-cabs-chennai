@@ -1,14 +1,15 @@
 import { Star, Users, ShieldCheck, BadgeCheck } from "lucide-react";
+import { GOOGLE_RATING_LABEL } from "@/config/ratingConfig";
 
 /**
  * Compact trust signal strip displayed under route hero.
  * E-E-A-T signals: tenure + verified rides + Google rating + GST/TN permit
- * proof. Numbers match the LocalBusiness JSON-LD schema for consistency.
+ * proof. The Google rating is display-only (see ratingConfig.ts).
  */
 const TrustStrip = () => {
   const items = [
     { icon: Users, label: "10,000+ Verified Trips" },
-    { icon: Star, label: "4.8 ★ on Google (2,450 reviews)" },
+    { icon: Star, label: GOOGLE_RATING_LABEL },
     { icon: ShieldCheck, label: "TN Tourist Permit · Since 2015" },
     { icon: BadgeCheck, label: "GST-Registered · GPS Tracked" },
   ];

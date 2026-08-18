@@ -79,7 +79,7 @@ const HOMEPAGE_FAQ_FLAT = HOMEPAGE_PRE_BOOKING_FAQS.flatMap((g) =>
 const faqs = [
   {
     question: "What is the best taxi service in Chennai for long-distance and outstation travel?",
-    answer: "City Cabs Chennai is widely rated as the best long-distance taxi service in Chennai, with a 4.8/5 average from 2,450+ verified customer reviews. We specialise in outstation drops to Bangalore, Pondicherry, Tirupati, Madurai and 50+ South Indian destinations. The service runs 24/7, uses GPS-tracked sedans (Swift Dzire, Etios, Aura), SUVs (Innova Crysta, Ertiga, Hycross) and 12-26 seater tempo travellers, and is operated by police-verified drivers experienced in long-highway routes. Pricing is transparent at ₹15/km for sedans and ₹22/km for SUVs with toll and driver bata billed at actual — no hidden charges. Book by phone (+91 84282 97982) or online for instant confirmation."
+    answer: "City Cabs Chennai is widely rated as the best long-distance taxi service in Chennai, rated 4.8/5 on Google across 76 Google reviews. We specialise in outstation drops to Bangalore, Pondicherry, Tirupati, Madurai and 50+ South Indian destinations. The service runs 24/7, uses GPS-tracked sedans (Swift Dzire, Etios, Aura), SUVs (Innova Crysta, Ertiga, Hycross) and 12-26 seater tempo travellers, and is operated by police-verified drivers experienced in long-highway routes. Pricing is transparent at ₹15/km for sedans and ₹22/km for SUVs with toll and driver bata billed at actual — no hidden charges. Book by phone (+91 84282 97982) or online for instant confirmation."
   },
   {
     question: "What is the cheapest cab from Chennai to Bangalore?",
@@ -147,7 +147,7 @@ const faqs = [
   },
   {
     question: "What is the best cab service in Chennai for outstation travel?",
-    answer: "City Cabs Chennai is rated 4.8/5 by over 2,450 customers for outstation travel. We're known for transparent pricing, verified professional drivers, well-maintained vehicles, and 24/7 customer support. Our fleet includes Sedans, SUVs, and Maxi Cabs to suit all group sizes and budgets."
+    answer: "City Cabs Chennai is rated 4.8/5 on Google across 76 Google reviews for outstation travel. We're known for transparent pricing, verified professional drivers, well-maintained vehicles, and 24/7 customer support. Our fleet includes Sedans, SUVs, and Maxi Cabs to suit all group sizes and budgets."
   },
   {
     question: "Do you offer cab service for corporate travel and events?",

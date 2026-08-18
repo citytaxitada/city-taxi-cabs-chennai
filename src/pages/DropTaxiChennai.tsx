@@ -102,7 +102,7 @@ const DropTaxiChennai = () => {
                   { icon: Route, title: "One-Way Billing", desc: "No return-leg fare. Pay only outbound." },
                   { icon: Shield, title: "Safe & Secure", desc: "Police-verified drivers, ₹5L insurance" },
                   { icon: Clock, title: "24/7 Dispatch", desc: "Round-the-clock drop taxi booking" },
-                  { icon: Star, title: "4.8★ Rated", desc: "2,450+ verified customer reviews" },
+                  { icon: Star, title: "4.8★ on Google", desc: "76 Google reviews" },
                 ].map((f, i) => (
                   <Card key={i} className="text-center border-none shadow-sm">
                     <CardContent className="pt-6"><f.icon className="w-10 h-10 mx-auto text-primary mb-3" /><h3 className="font-semibold text-sm mb-1">{f.title}</h3><p className="text-xs text-muted-foreground">{f.desc}</p></CardContent>

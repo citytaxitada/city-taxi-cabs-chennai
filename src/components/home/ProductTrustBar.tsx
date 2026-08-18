@@ -1,5 +1,5 @@
 import { Star, ShieldCheck, MessageCircle, IndianRupee, Clock, Receipt, Users } from "lucide-react";
-import { SITE_RATING } from "@/config/ratingConfig";
+import { GOOGLE_RATING, GOOGLE_RATING_LABEL } from "@/config/ratingConfig";
 import { businessFacts } from "@/data/businessFacts";
 import { eeatFacts } from "@/data/eeatFacts";
 
@@ -7,14 +7,14 @@ import { eeatFacts } from "@/data/eeatFacts";
  * Product Trust Bar — mixed metrics + guarantees per reviewer refinement.
  *
  * Every badge resolves to an approved source module. `audit-homepage-product-trust.mjs`
- * enforces that the visible numbers here match SITE_RATING exactly, and that
+ * enforces that the visible numbers here match GOOGLE_RATING exactly, and that
  * every guarantee is backed by businessFacts / eeatFacts.
  */
 
-const RATING_LABEL = `${SITE_RATING.ratingValue}★ (${Number(SITE_RATING.ratingCount).toLocaleString("en-IN")} reviews)`;
+const RATING_LABEL = GOOGLE_RATING_LABEL;
 
 const badges: Array<{ icon: typeof Star; label: string; sub: string; source: string }> = [
-  { icon: Star,          label: RATING_LABEL,          sub: "Google-verified rating", source: "SITE_RATING" },
+  { icon: Star,          label: RATING_LABEL,          sub: `Google Business Profile · ${GOOGLE_RATING.reviewCount} reviews`, source: "GOOGLE_RATING" },
   { icon: Users,         label: "10,000+ Verified Trips", sub: `Since ${businessFacts.founded}`, source: "businessFacts.founded" },
   { icon: ShieldCheck,   label: "Verified Drivers",     sub: "Police-checked · GPS tracked",     source: "eeatFacts.safetySops" },
   { icon: IndianRupee,   label: "Fixed Fare",           sub: "No hidden charges",                source: "pricing.ts" },
