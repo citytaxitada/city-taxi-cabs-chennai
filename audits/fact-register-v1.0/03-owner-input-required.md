@@ -15,57 +15,57 @@ Only City Cabs can supply the evidence for these. Nothing has been changed.
 3. **LG-116** `GST invoices` — Legal/Compliance · 118 occurrence(s)
    - Needed evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
    - Question for owner: Is the business GST-registered? Provide the GSTIN and the exact rate charged on cab services.
-4. **LG-163** `GST tax invoice issued automatically after every completed trip` — Legal/Compliance · 490 occurrence(s)
-   - Needed evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
-   - Question for owner: Is the business GST-registered? Provide the GSTIN and the exact rate charged on cab services.
-5. **LG-223** `state permit` — Legal/Compliance · 156 occurrence(s)
+4. **LG-223** `state permit` — Legal/Compliance · 156 occurrence(s)
    - Needed evidence: HIGH RISK — permit documents not available in repo
    - Question for owner: Which permits are held (all-India tourist permit / state permits), and are copies available?
-6. **LG-007** `GST` — Legal/Compliance · 18 occurrence(s)
-   - Needed evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
-   - Question for owner: Is the business GST-registered? Provide the GSTIN and the exact rate charged on cab services.
-7. **LG-048** `GST invoice · GPS tracked · verified drivers` — Legal/Compliance · 10 occurrence(s)
-   - Needed evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
-   - Question for owner: Is the business GST-registered? Provide the GSTIN and the exact rate charged on cab services.
-8. **LG-097** `GST invoice, 24/7 dispatch` — Legal/Compliance · 10 occurrence(s)
-   - Needed evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
-   - Question for owner: Is the business GST-registered? Provide the GSTIN and the exact rate charged on cab services.
-9. **LG-099** `GST invoice, dedicated drivers, IT-park pickups` — Legal/Compliance · 9 occurrence(s)
-   - Needed evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
-   - Question for owner: Is the business GST-registered? Provide the GSTIN and the exact rate charged on cab services.
-10. **LG-025** `GST billed monthly` — Legal/Compliance · 8 occurrence(s)
-   - Needed evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
-   - Question for owner: Is the business GST-registered? Provide the GSTIN and the exact rate charged on cab services.
-11. **LG-030** `GST billing, female-safe protocol` — Legal/Compliance · 8 occurrence(s)
-   - Needed evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
-   - Question for owner: Is the business GST-registered? Provide the GSTIN and the exact rate charged on cab services.
-12. **LG-101** `GST invoice, fixed slab fares, verified drivers` — Legal/Compliance · 8 occurrence(s)
-   - Needed evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
-   - Question for owner: Is the business GST-registered? Provide the GSTIN and the exact rate charged on cab services.
-13. **LG-103** `GST invoice, on-time SLA` — Legal/Compliance · 8 occurrence(s)
-   - Needed evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
-   - Question for owner: Is the business GST-registered? Provide the GSTIN and the exact rate charged on cab services.
-14. **LG-128** `GST invoicing` — Legal/Compliance · 8 occurrence(s)
-   - Needed evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
-   - Question for owner: Is the business GST-registered? Provide the GSTIN and the exact rate charged on cab services.
-15. **LG-141** `GST invoicing, employee shift transport &amp; airport transfers` — Legal/Compliance · 8 occurrence(s)
-   - Needed evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
-   - Question for owner: Is the business GST-registered? Provide the GSTIN and the exact rate charged on cab services.
-16. **LG-200** `GST, driver bata and terminal parking` — Legal/Compliance · 8 occurrence(s)
-   - Needed evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
-   - Question for owner: Is the business GST-registered? Provide the GSTIN and the exact rate charged on cab services.
-17. **LG-045** `GST invoice · 4` — Legal/Compliance · 6 occurrence(s)
-   - Needed evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
-   - Question for owner: Is the business GST-registered? Provide the GSTIN and the exact rate charged on cab services.
-18. **LG-088** `GST invoice on request` — Legal/Compliance · 6 occurrence(s)
-   - Needed evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
-   - Question for owner: Is the business GST-registered? Provide the GSTIN and the exact rate charged on cab services.
-19. **LG-182** `gst-invoice',` — Legal/Compliance · 6 occurrence(s)
-   - Needed evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
-   - Question for owner: Is the business GST-registered? Provide the GSTIN and the exact rate charged on cab services.
-20. **LG-191** `GST-Road suburb` — Legal/Compliance · 6 occurrence(s)
-   - Needed evidence: HIGH RISK — 'GST applicable' vs 'GST registered' vs 'GST charged' vs rate are distinct claims
-   - Question for owner: Is the business GST-registered? Provide the GSTIN and the exact rate charged on cab services.
+5. **LG-214** `insurance` — Legal/Compliance · 5 occurrence(s)
+   - Needed evidence: HIGH RISK — policy documents required
+   - Question for owner: What insurance cover applies to the vehicles and passengers? Policy reference?
+6. **LG-225** `Tourist Permit` — Legal/Compliance · 5 occurrence(s)
+   - Needed evidence: HIGH RISK — permit documents not available in repo
+   - Question for owner: Which permits are held (all-India tourist permit / state permits), and are copies available?
+7. **LG-005** `commercial licence` — Legal/Compliance · 2 occurrence(s)
+   - Needed evidence: HIGH RISK — permit documents not available in repo
+   - Question for owner: Which permits are held (all-India tourist permit / state permits), and are copies available?
+8. **LG-001** `authorised launch viewing` — Legal/Compliance · 1 occurrence(s)
+   - Needed evidence: HIGH RISK — regulatory/affiliation claim
+   - Question for owner: Which body granted the authorisation/approval referenced here?
+9. **LG-002** `authorised launch visitors', typicalTrip: 'Sullurupeta town or station` — Legal/Compliance · 1 occurrence(s)
+   - Needed evidence: HIGH RISK — regulatory/affiliation claim
+   - Question for owner: Which body granted the authorisation/approval referenced here?
+10. **LG-003** `authorised operators), exit Arrivals and walk to the Pre-paid Taxi Pic` — Legal/Compliance · 1 occurrence(s)
+   - Needed evidence: HIGH RISK — regulatory/affiliation claim
+   - Question for owner: Which body granted the authorisation/approval referenced here?
+11. **LG-215** `insurance documentation` — Legal/Compliance · 1 occurrence(s)
+   - Needed evidence: HIGH RISK — policy documents required
+   - Question for owner: What insurance cover applies to the vehicles and passengers? Policy reference?
+12. **LG-216** `insurance on every trip` — Legal/Compliance · 1 occurrence(s)
+   - Needed evidence: HIGH RISK — policy documents required
+   - Question for owner: What insurance cover applies to the vehicles and passengers? Policy reference?
+13. **HX-005** `Since 2015` — Business History · 21 occurrence(s)
+   - Needed evidence: Tier 5 — no incorporation record in repo
+   - Question for owner: What is the documented start date of operations (registration/first-invoice evidence)?
+14. **FL-039** `GPS tracked` — Fleet/Drivers · 532 occurrence(s)
+   - Needed evidence: Tier 5 — no telematics integration in repo
+   - Question for owner: Are all vehicles GPS-tracked? Which telematics provider?
+15. **FL-040** `GPS tracking` — Fleet/Drivers · 333 occurrence(s)
+   - Needed evidence: Tier 5 — no telematics integration in repo
+   - Question for owner: Are all vehicles GPS-tracked? Which telematics provider?
+16. **FL-041** `GPS-tracked` — Fleet/Drivers · 75 occurrence(s)
+   - Needed evidence: Tier 5 — no telematics integration in repo
+   - Question for owner: Are all vehicles GPS-tracked? Which telematics provider?
+17. **FL-049** `police-verified` — Fleet/Drivers · 154 occurrence(s)
+   - Needed evidence: Tier 5 — HR/verification records not available in repo
+   - Question for owner: How are drivers verified/trained? Is there a documented verification process?
+18. **FL-059** `Verified drivers` — Fleet/Drivers · 753 occurrence(s)
+   - Needed evidence: Tier 5 — HR/verification records not available in repo
+   - Question for owner: How are drivers verified/trained? Is there a documented verification process?
+19. **SV-017** `Flight Tracking` — Service · 158 occurrence(s)
+   - Needed evidence: Tier 5 — no flight-data integration found in repo
+   - Question for owner: How is flight tracking performed today (manual check vs data feed)?
+20. **SV-020** `instant confirmation` — Service · 107 occurrence(s)
+   - Needed evidence: Tier 5 — SLA claim, no dispatch log evidence
+   - Question for owner: Confirm the underlying record that supports this claim.
 
 ## D2. Full owner-verification queue (295)
 

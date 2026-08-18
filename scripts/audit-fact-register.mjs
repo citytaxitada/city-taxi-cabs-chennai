@@ -458,7 +458,15 @@ write("02-verified-facts.md", `# C. Verified Facts — safe to reuse sitewide\n\
 const ownerPool = list.filter((c) => c.status === "UNVERIFIED" || c.risk === "HIGH" || c.status === "CONTRADICTED");
 const riskScore = (c) => (c.status === "CONTRADICTED" ? 100 : 0) + (c.risk === "HIGH" ? 60 : 0) + (c.risk === "AIRPORT" ? 25 : 0) + Math.min(c.occCount, 40) + (["SCALE", "LAKH", "SINCE", "YEARS", "BRANCH"].includes(c.rule) ? 30 : 0);
 ownerPool.sort((a, b) => riskScore(b) - riskScore(a));
-const top20 = ownerPool.slice(0, 20);
+// Diversify: cap 3 per claim family so the top-20 spans distinct topics
+const perRule = {};
+const top20 = [];
+for (const c of ownerPool) {
+  perRule[c.rule] = (perRule[c.rule] || 0) + 1;
+  if (perRule[c.rule] > 3) continue;
+  top20.push(c);
+  if (top20.length === 20) break;
+}
 write("03-owner-input-required.md", `# D. Facts Requiring Owner Input\n\n${stamp}\n\nOnly City Cabs can supply the evidence for these. Nothing has been changed.\n\n## D1. Top 20 claims requiring owner verification first\n\n${top20.map((c, i) => `${i + 1}. **${c.claimId}** \`${c.exact}\` — ${c.category} · ${c.occCount} occurrence(s)\n   - Needed evidence: ${c.evidence}\n   - Question for owner: ${ownerQuestion(c)}`).join("\n")}\n\n## D2. Full owner-verification queue (${ownerPool.length})\n\n${ownerPool.map(md).join("\n")}\n`);
 
 function ownerQuestion(c) {
