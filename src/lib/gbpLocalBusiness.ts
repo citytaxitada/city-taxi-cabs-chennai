@@ -2,17 +2,17 @@
  * GBP-aligned LocalBusiness schema builder.
  *
  * Emits a LocalBusiness (TaxiService) node whose NAP, geo, hours,
- * category, hasMap CID, sameAs, and AggregateRating exactly match
- * the Google Business Profile so Google's Knowledge Graph, AI
- * Overviews and Search Console can reconcile the same entity across
- * every airport-transfer page.
+ * category, hasMap CID and sameAs exactly match the Google Business
+ * Profile so Google's Knowledge Graph, AI Overviews and Search Console
+ * can reconcile the same entity across every airport-transfer page.
  *
- * Source of truth: businessFacts + SITE_RATING (single-source). Do
- * NOT inline literals in pages — always call buildGbpLocalBusiness().
+ * Source of truth: businessFacts. Ratings are intentionally excluded —
+ * see src/config/ratingConfig.ts. Do NOT inline literals in pages —
+ * always call buildGbpLocalBusiness().
  */
 
 import { businessFacts } from "@/data/businessFacts";
-import { buildAggregateRating } from "@/config/ratingConfig";
+
 
 /** GBP CID → maps.google.com deep link used as `hasMap` + `sameAs`. */
 export const GBP_CID_URL = "https://maps.google.com/?cid=15051048667743216335";
@@ -79,6 +79,8 @@ export function buildGbpLocalBusiness(opts: GbpBusinessOptions = {}) {
     paymentAccepted: businessFacts.paymentMethods.join(", "),
     currenciesAccepted: "INR",
     sameAs,
-    aggregateRating: buildAggregateRating(),
+    // No aggregateRating: the 4.8 / 76 rating lives on the Google Business
+    // Profile (third-party), so it is shown as visible copy only and must
+    // not be emitted as self-serving review markup.
   };
 }
