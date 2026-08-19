@@ -51,7 +51,7 @@ const TOTAL_TOKENS = ["total", "sub total", "subtotal", "grand total", "summary"
 
 const norm = (v) => {
   if (v === null || v === undefined) return "";
-  if (v instanceof Date) return v.toISOString().slice(0, 10);
+  if (v instanceof Date) return Number.isNaN(v.getTime()) ? "" : v.toISOString().slice(0, 10);
   if (typeof v === "object") {
     if (v.text) return String(v.text).trim();
     if (v.result !== undefined) return String(v.result).trim();
