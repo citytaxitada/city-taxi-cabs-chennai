@@ -494,7 +494,9 @@ for (const g of unique) {
   };
   emit(g.head, '');
   for (const m of g.members) if (m !== g.head) emit(m, `semantic duplicate of "${g.head.normalized}" (same intent fingerprint)`);
-  for (const rec of [g.head, ...g.members]) {
+  // g.members already contains g.head as its first element — iterating
+  // [g.head, ...g.members] would emit the head's exact duplicates twice.
+  for (const rec of g.members) {
     for (const also of rec.also) {
       covRows.push([
         also.source, also.report, also.original, rec.normalized,
