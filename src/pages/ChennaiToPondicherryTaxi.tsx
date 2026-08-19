@@ -209,7 +209,7 @@ const ChennaiToPondicherryTaxi = () => {
     {
       question: "Is Pondicherry cab service available from Chennai International Airport (MAA)?",
       answer:
-        "Yes. We offer direct airport pickup from Chennai International Airport (MAA) Terminal 1 / Terminal 4 (Domestic) and Terminal 2 (International). Our drivers track your flight, meet you with a name placard at the current airport pickup point for West MLCP and assist with luggage. We recommend booking at least 4 hours in advance for international arrivals. Free 60-minute waiting time included for international flights.",
+        "Yes. We offer direct airport pickup from Chennai International Airport (MAA) Terminal 1 / Terminal 4 (Domestic) and Terminal 2 (International). Flight monitoring is available for applicable pre-booked bookings; our driver meets you with a name placard at the current airport pickup point for West MLCP and assist with luggage. We recommend booking at least 4 hours in advance for international arrivals. Free 60-minute waiting time included for international flights.",
     },
     {
       question: "Do you offer Pichavaram mangrove day-trip packages from Pondicherry?",
@@ -979,7 +979,7 @@ const ChennaiToPondicherryTaxi = () => {
                     <Card>
                       <CardContent className="pt-4">
                         <h3 className="font-semibold mb-2">Chennai Airport (MAA) Pickup</h3>
-                        <p className="text-sm text-muted-foreground text-justify">Driver tracks your flight, waits at international arrivals (Terminal 4) with name placard. 60 minutes free wait. Helps with luggage. Direct ECR drive — Pondicherry hotels in 3 hours.</p>
+                        <p className="text-sm text-muted-foreground text-justify">Flight monitoring is available for applicable pre-booked airport bookings; the driver meets you with a name placard at the current airport pickup point (international flights use Terminal 2). 60 minutes free wait. Helps with luggage. Direct ECR drive — Pondicherry hotels in 3 hours.</p>
                       </CardContent>
                     </Card>
                     <Card>
