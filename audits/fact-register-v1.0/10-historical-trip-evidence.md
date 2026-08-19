@@ -225,6 +225,10 @@ This is genuine first-party evidence that airport transfer is a core, high-volum
 | 3900 | 3 |
 | 3000 | 3 |
 
+### Data-quality note — column misalignment
+
+**103** counted rows carry a numeric value where a text value is expected (a number in `Cab Type`, or a fare-like number in `Trip Type`). These rows are genuine trips whose columns were entered one position out in the original workbook — most are concentrated in `Jan22`, whose header row was itself overwritten by data. They are counted (date + route are intact) and reported here, not corrected. Per-field breakdowns above inherit this noise.
+
 ## 10. Evidence strength
 
 | Dimension | Assessment |
