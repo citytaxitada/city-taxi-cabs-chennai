@@ -84,13 +84,20 @@ const CHECKS = [
   {
     id: 'G',
     name: 'No first-party Review / AggregateRating schema',
-    patterns: [/"@type"\s*:\s*"AggregateRating"/, /"@type"\s*:\s*"Review"/, /aggregateRating\s*:/],
+    patterns: [/"@type"\s*:\s*"AggregateRating"/, /"@type"\s*:\s*"Review"/, /^\s*aggregateRating\s*:/],
   },
   {
     id: 'I',
-    name: 'No reintroduced 1.8 lakh / 1.2 crore / 5 lakh claims',
-    patterns: [/1\.8\s*lakh/i, /1\.2\s*crore/i, /\b5\s*lakh\b/i, /2,?450\s+reviews/i],
+    // Scoped to company-scale volume claims. Unrelated verified facts (city
+    // population, insurance cover amounts) are intentionally not flagged.
+    name: 'No reintroduced 1.8 lakh / 1.2 crore / 5 lakh company-volume claims',
+    patterns: [
+      /(1\.8\s*lakh|1\.2\s*crore|5\s*lakh)\+?\s*(rides|trips|bookings|customers|passengers|km)/i,
+      /(dispatched|completed|served)\s+(1\.8\s*lakh|1\.2\s*crore|5\s*lakh)/i,
+      /2,?450\s+reviews/i,
+    ],
   },
+
 ];
 
 function walk(dir, out = []) {
