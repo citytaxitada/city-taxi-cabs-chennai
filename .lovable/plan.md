@@ -1,27 +1,31 @@
-# Execute the Chennai Airport AI/AIO Retrieval Audit and deliver the three outputs
+# Execute the Chennai Airport AI/AIO Retrieval Audit
 
-The audit script is already written (`scripts/audit-airport-ai-retrieval.mjs`, read-only). What remains is running it and handing over the results. No production source, URL, schema or navigation changes.
+Execution-only. The audit script `scripts/audit-airport-ai-retrieval.mjs` is already written and read-only. Nothing in `src/`, `public/`, `index.html`, schema, metadata, URLs, navigation, internal linking, sitemaps, business facts or SEO/GEO content will be touched. The only outputs are the audit artifacts and their copies under `/mnt/documents`.
 
 ## Steps
 
-1. Run a production build so the script scores against current prerendered `dist/` HTML rather than stale output.
-2. Run `node scripts/audit-airport-ai-retrieval.mjs`.
-3. Verify the run before interpreting anything:
-   - Unmapped / unexplained prompts must be **0**.
-   - Total source prompts = exact duplicates + semantic duplicates + unique prompts.
-   - Unique prompts = core 30 + mapped + ADDITIONAL-AUDIT + COMPETITOR-ONLY.
-   - Every row in the coverage CSV carries a Source, Report, Intent Cluster and Coverage Type.
-   If any check fails, fix the script and re-run before reporting.
-4. Quietly fix the unrelated preview runtime error (`Failed to fetch dynamically imported module: HeroBookingPanel.tsx`) if it turns out to be a real code fault rather than a stale dev-server chunk.
+1. **Build** — `npm run build`, so the audit scores against fresh prerendered `dist/` HTML. If it fails, diagnose whether it is a genuine build blocker; no unrelated production changes to silence a dev-server error.
+2. **Run** — `node scripts/audit-airport-ai-retrieval.mjs`. Generated files are never hand-edited.
+3. **Coverage-proof validation** — all must pass before reporting success:
+   - Unmapped / unexplained prompts = 0
+   - Total source prompts = exact duplicates + semantic duplicates + unique prompts
+   - Unique prompts = core 30 + mapped + ADDITIONAL-AUDIT + COMPETITOR-ONLY
+   - Every coverage-CSV row has Source, Report, Original Prompt, Normalized Prompt, Intent Cluster, Coverage Type
+   - Every unique prompt belongs to exactly one of the 18 clusters
+   - No competitor-origin prompt disappears without a mapping or an explicit COMPETITOR-ONLY / ADDITIONAL-AUDIT classification
+   - Sources harvested: AI recommendation audits, competitive-gap audits, GSC query/page data, existing prompt-coverage data, and any Ubersuggest export actually present in `audits/`. If none exists, record "Ubersuggest export: NOT AVAILABLE in repository" — no invented prompts.
+   If a check fails, fix the script and re-run. Validation is done with a separate throwaway checker in `/tmp`, not by editing the artifacts.
+4. **Output validation** — the three files exist, CSVs are non-empty, row counts agree with the report, core prompt count is exactly 30, no empty intent cluster, no empty Source/Report.
+5. **Factual guardrail** — run `scripts/audit-airport-regression.mjs` read-only and confirm the baseline holds (T1 Domestic, T2 International, T4 Domestic, West MLCP pickup, PRM/senior kerb exception, scoped flight monitoring, scoped 24/7, neutral charge disclosure). Also grep the generated artifacts to confirm they introduce no obsolete terminal claim, unsupported pickup location, ₹185 entry fee, universal live tracking, unrestricted on-demand 24/7 claim, airport-specific review claim, or first-party AggregateRating/Review schema.
+6. **Preview runtime error** — `Failed to fetch dynamically imported module: HeroBookingPanel.tsx` is recorded in the final report under "Unrelated runtime issue", classified as stale dev-server chunk vs genuine fault. `HeroBookingPanel.tsx` is not modified; that would need its own approved task.
+7. **Copy** — byte-identical copies of the three artifacts to `/mnt/documents/` under the exact filenames, canonical copies remaining in `audits/fact-register-v1.0/`.
 
 ## Deliverables
 
-Copies of all three artifacts to `/mnt/documents` so they can be previewed and downloaded directly:
+- `audits/fact-register-v1.0/13-airport-prompt-coverage.csv` (+ `/mnt/documents/13-airport-prompt-coverage.csv`)
+- `audits/fact-register-v1.0/13-airport-ai-retrieval-audit.csv` (+ `/mnt/documents/13-airport-ai-retrieval-audit.csv`)
+- `audits/fact-register-v1.0/13-airport-ai-retrieval-report.md` (+ `/mnt/documents/13-airport-ai-retrieval-report.md`)
 
-- `13-airport-prompt-coverage.csv` — the reconciled prompt universe (Source, Report, Original Prompt, Normalized Prompt, Intent Cluster, Core Prompt ID, Coverage Type, Audited?, Competitor(s), Competitor URL(s), Notes)
-- `13-airport-ai-retrieval-audit.csv` — prompt-level scoring for the core 30
-- `13-airport-ai-retrieval-report.md` — the 12-section report including the coverage-proof table
+## Final response
 
-The canonical copies also stay in `audits/fact-register-v1.0/`.
-
-In the reply I will lead with the coverage-proof numbers so the reconciliation can be verified before any gap interpretation, and state plainly that no Ubersuggest export exists in the repository — that source is recorded as NOT AVAILABLE rather than fabricated.
+Leads with the coverage proof (total source prompts, exact duplicates removed, semantic duplicates removed, unique prompts, core 30, mapped additional, COMPETITOR-ONLY, ADDITIONAL-AUDIT, unmapped), then coverage-equation pass/fail, Ubersuggest status, audit result, regression result, build result, artifact paths, `/mnt/documents` paths and the unrelated runtime issue. No GEO gap interpretation, no content recommendations, no new pages — the task ends once the artifacts are generated, validated and copied.
