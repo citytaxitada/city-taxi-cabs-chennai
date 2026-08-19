@@ -29,8 +29,9 @@ Audit-only. No production source changes, no new pages, no URL/schema/nav edits.
 
 ## Deliverables
 
+- `audits/fact-register-v1.0/13-airport-prompt-coverage.csv` — the reconciled prompt universe, columns: Source, Report, Original Prompt, Normalized Prompt, Intent Cluster, Core Prompt ID, Coverage Type, Audited?, Competitor(s), Competitor URL(s), Notes.
 - `audits/fact-register-v1.0/13-airport-ai-retrieval-audit.csv` — one row per prompt with the requested columns (Prompt, Intent, City Cabs URL, Answerability, Evidence, Competitor, Competitor URL, Gap type, Priority, Recommendation), backed by extended internal columns for supporting URLs, scores and missing element.
-- `audits/fact-register-v1.0/13-airport-ai-retrieval-report.md` — the 12 required sections, ending with an explicit verdict on whether `/airport-transfers` is ready to be the primary airport authority page, and a list of URLs that should NOT be created.
+- `audits/fact-register-v1.0/13-airport-ai-retrieval-report.md` — the 12 required sections plus the prompt-universe reconciliation coverage table, ending with an explicit verdict on whether `/airport-transfers` is ready to be the primary airport authority page, and a list of URLs that should NOT be created.
 
 ## Technical notes
 
