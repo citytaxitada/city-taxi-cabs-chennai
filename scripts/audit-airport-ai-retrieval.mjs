@@ -626,6 +626,19 @@ md.push(`- Score 0 (not answerable from the owning page): ${scored.filter((s) =>
 md.push('');
 md.push(distBuilt ? 'Scoring ran against the current prerendered `dist/` output.' : '**Warning:** `dist/` was not present at run time; answerability scores reflect missing prerender output, not necessarily missing content. Re-run after a production build.');
 md.push('');
+md.push('### What surface was scored — read the scores with this in mind');
+md.push('');
+md.push('This audit scores the **crawler-visible prerendered surface**: the static HTML each URL serves before React hydrates. That is deliberately the surface an AI crawler or a non-JS retrieval pass actually sees, and it is materially smaller than the hydrated page a human sees. Measured prerendered text length of the owning URLs:');
+md.push('');
+md.push('| URL | Prerendered text (chars) | H2/H3 headings |');
+md.push('|---|---|---|');
+for (const u of [...new Set(scored.map((s) => s.url))]) {
+  const p = pageOf(u);
+  md.push(`| \`${u}\` | ${p.exists ? p.text.length : 'NOT PRERENDERED'} | ${p.headings.length} |`);
+}
+md.push('');
+md.push('A score of 0 or 1 therefore means "not answerable from the prerendered surface", **not** "absent from the site". Several of these answers do exist in the hydrated React page. Confirming which is a separate exercise and is deliberately not attempted here.');
+md.push('');
 
 md.push('## 6 · Evidence assessment');
 md.push('');
