@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { Resend } from "https://esm.sh/resend@4.0.0";
+import { getFrom } from "../_shared/email-sender.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -118,7 +119,7 @@ serve(async (req) => {
         let errMsg: string | null = null;
         try {
           await resend.emails.send({
-            from: "CabsChennai Alerts <booking@cabschennai.in>",
+            from: getFrom("CabsChennai Alerts"),
             to: [ALERT_TO],
             subject,
             html,
