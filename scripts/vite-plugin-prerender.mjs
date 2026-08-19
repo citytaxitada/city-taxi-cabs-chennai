@@ -582,6 +582,10 @@ function renderHtml(template, url, meta, hubBlock, today, opts = {}) {
   const highlightsList = (meta.highlights || []).map(h => `<li>${escHtml(h)}</li>`).join('');
   const faqsList = (meta.faqs || []).slice(0, 6)
     .map(f => `<section><h3>${escHtml(f.question)}</h3><p>${escHtml(f.answer)}</p></section>`).join('');
+  // Answer-first passages (heading + direct answer immediately after it).
+  const answersList = (meta.answers || [])
+    .map(a => `<section><h2 style="font-size:1.25rem;font-weight:700;color:#1e3a5f;margin:1.5rem 0 0.5rem">${escHtml(a.heading)}</h2><p style="color:#374151;line-height:1.6;margin:0 0 0.75rem">${escHtml(a.answer)}</p>${(a.points || []).length ? `<ul style="color:#374151;line-height:1.7;padding-left:1.25rem;margin:0">${(a.points || []).map(p => `<li>${escHtml(p)}</li>`).join('')}</ul>` : ''}</section>`)
+    .join('');
 
   const fallback = `
       <div style="max-width:1280px;margin:0 auto;padding:1.5rem 1rem;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
