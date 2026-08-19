@@ -97,17 +97,28 @@ for (const ws of wb.worksheets) {
     if (TRIP_HEADER_TOKENS.every((t) => joined.includes(t))) { headerIdx = i; break; }
   }
   const maxCols = rows.reduce((m, r) => Math.max(m, r.length), 0);
-  const isTrip = headerIdx >= 0;
+  // Only the twelve named monthly sheets are eligible to contribute trips.
+  // An auxiliary sheet that happens to carry a trip-like header is reported,
+  // never counted.
+  const isMonthly = Object.prototype.hasOwnProperty.call(MONTH_OF_SHEET, ws.name);
+  const side = maxCols > 14 ? `; side-block present in columns O–${maxCols} (excluded from trip region)` : "";
+  let note;
+  if (isMonthly) {
+    note = headerIdx >= 0
+      ? `Canonical trip header found at row ${headerIdx + 1}${side}`
+      : `Header row absent or overwritten by data — canonical column positions A–N assumed and every row evaluated${side}`;
+  } else {
+    note = (AUX_CLASSIFICATION[ws.name] || "No trip header row — not counted as trips")
+      + (headerIdx >= 0 ? ` (carries a trip-like header at row ${headerIdx + 1}; reported, NOT counted)` : "");
+  }
   inventory.push({
     sheet: ws.name,
     rows: rows.length,
     cols: maxCols,
-    type: isTrip ? "TRIP SHEET" : "AUXILIARY",
-    note: isTrip
-      ? `Canonical trip header found at row ${headerIdx + 1}${maxCols > 14 ? `; side-block present in columns O–${maxCols} (excluded from trip region)` : ""}`
-      : (AUX_CLASSIFICATION[ws.name] || "No trip header row — not counted as trips"),
+    type: isMonthly ? "TRIP SHEET" : "AUXILIARY",
+    note,
   });
-  if (isTrip) tripSheets.push({ name: ws.name, rows, headerIdx, maxCols });
+  if (isMonthly) tripSheets.push({ name: ws.name, rows, headerIdx, maxCols });
 }
 
 const excluded = [];
