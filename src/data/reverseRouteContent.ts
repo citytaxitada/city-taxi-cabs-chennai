@@ -522,7 +522,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
           ['Terminal 4 (T4)', 'Domestic departures and arrivals', '4 hours before departure'],
         ],
         verdict:
-          'Share the PNR at booking so the driver goes straight to the correct kerbside with no terminal-swap detour.',
+          'Share the PNR at booking so the driver goes to the correct terminal with no terminal-swap detour.',
       },
     ],
     industrialEcosystem: [
@@ -1249,7 +1249,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
           ['Terminal 4 (T4)', 'Domestic departures and arrivals', '3 hr before departure'],
         ],
         verdict:
-          'Share your PNR or airline at booking. The driver drops directly at T1 or T4 by departure type and uses the T2 kerbside lane with a name board for all arrivals.',
+          'Share your PNR or airline at booking. The driver drops at T1 or T4 for domestic flights and at T2 for international flights. For arrivals, follow the current airport pickup instructions provided for West MLCP (terminals are connected to West MLCP and cab service counters are near its ground-floor entrance); PRM and senior-citizen passengers may continue to be picked up at the arrival kerb.',
       },
     ],
     industrialEcosystem: [
@@ -1398,7 +1398,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         tips: [
           'Share the flight number so monitoring can be applied to the booking and pickup revised for known delays.',
           'Departures before 06:00 attract the flat ₹250 night surcharge — budget it in advance.',
-          'Arrivals are met at the T2 kerbside lane with a name board; do not walk to the multi-level car park.',
+          'For arrivals, follow the current airport pickup instructions provided for West MLCP (terminals are connected to West MLCP and cab service counters are near its ground-floor entrance); PRM and senior-citizen passengers may continue to be picked up at the arrival kerb. Our driver carries a name board.',
         ],
       },
     ],
@@ -2011,7 +2011,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         heading: 'Sullurupeta to Chennai: taxi vs train vs bus',
         columns: ['Mode', 'Door-to-door time', 'Indicative cost', 'Airport suitable?', 'Night availability'],
         rows: [
-          ['Pre-booked taxi', '1 hr 45 min – 2 hr 15 min', '₹3,200 sedan (whole car)', 'Yes — terminal kerbside', '24×7'],
+          ['Pre-booked taxi', '1 hr 45 min – 2 hr 15 min', '₹3,200 sedan (whole car)', 'Yes — current airport pickup point', '24×7'],
           ['Train + city transfer', '2 hr 30 min – 3 hr 30 min', 'Low per head + transfer', 'No — ends at Chennai Central', 'Limited'],
           ['APSRTC / private bus', '2 hr 30 min – 3 hr 30 min', 'Low per head', 'No — CMBT drop', 'Limited'],
           ['App cab', 'Not reliably available', 'Variable', 'Unreliable for this pickup', 'Rare'],
@@ -2029,7 +2029,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
           ['Terminal 4', 'Domestic departures and arrivals', '3 hr 30 min before departure'],
         ],
         verdict:
-          'Share the flight number at booking. The driver maps it to the correct terminal kerbside and tracks arrival delays so waiting time is not billed against a stale schedule.',
+          'Share the flight number at booking. Monitoring is applied to applicable pre-booked bookings so waiting time is counted from the confirmed landing time.',
       },
     ],
     industrialEcosystem: [

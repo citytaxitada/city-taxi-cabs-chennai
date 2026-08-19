@@ -86,7 +86,7 @@ const branchOffices = [
   },
   {
     name: "City Cabs MAA Chennai Airport Branch",
-    address: "Chennai International Airport (MAA), Terminals T1 , T2, T3 & T4 Meenambakkam, Chennai, Tamil Nadu 600027",
+    address: "Chennai International Airport (MAA), Terminals T1, T2 & T4, Meenambakkam, Chennai, Tamil Nadu 600027",
     mapEmbed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3889.5!2d80.1667!3d12.9817!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sChennai%20International%20Airport!5e0!3m2!1sen!2sin!4v1701590000005!5m2!1sen!2sin"
   }
 ];
@@ -257,7 +257,7 @@ export default function Contact() {
         "email": "booking@cabschennai.in",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Chennai International Airport (MAA), Terminals T1 , T2, T3 & T4 Meenambakkam",
+          "streetAddress": "Chennai International Airport (MAA), Terminals T1, T2 & T4, Meenambakkam",
           "addressLocality": "Chennai",
           "addressRegion": "Tamil Nadu",
           "postalCode": "600027",
@@ -750,7 +750,7 @@ export default function Contact() {
                 <CardContent>
                   <ul className="grid md:grid-cols-2 gap-3 text-sm text-foreground/90">
                     <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Flight monitoring on applicable pre-booked bookings, with free wait time on confirmed delays</li>
-                    <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Meet & greet at T1 (Domestic) and T3 (International) with name board</li>
+                    <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Name-board meet-and-greet at the current airport pickup point (T1 / T4 domestic, T2 international)</li>
                     <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Fixed transparent fares — no surge, no hidden charges</li>
                     <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Sanitised AC sedans, SUVs and Tempo Travellers (4–17 seats)</li>
                     <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Direct intercity drops: MAA → Tirupati, Tada, Sri City, Ponneri, Pondicherry, Bangalore, Vellore, Mahabalipuram</li>
@@ -789,7 +789,7 @@ export default function Contact() {
               <div className="max-w-5xl mx-auto">
                 <h3 className="text-xl font-semibold text-primary mb-3 text-center">Cab Service Available Across</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed text-justify">
-                  Chennai · Anna Nagar · T Nagar · Velachery · OMR · Adyar · Guindy · Tambaram · Meenambakkam · MAA Chennai International Airport (T1 & T3) · Gummidipoondi · Ponneri · Tiruvallur · Tada · Sri City · Naidupet · Tirupati · Pondicherry · Mahabalipuram · Vellore · Kanchipuram · Bangalore · Coimbatore · Madurai · Trichy · Salem · Tanjore · Rameshwaram · Kanyakumari
+                  Chennai · Anna Nagar · T Nagar · Velachery · OMR · Adyar · Guindy · Tambaram · Meenambakkam · MAA Chennai International Airport (T1 / T4 domestic, T2 international) · Gummidipoondi · Ponneri · Tiruvallur · Tada · Sri City · Naidupet · Tirupati · Pondicherry · Mahabalipuram · Vellore · Kanchipuram · Bangalore · Coimbatore · Madurai · Trichy · Salem · Tanjore · Rameshwaram · Kanyakumari
                 </p>
               </div>
             </div>

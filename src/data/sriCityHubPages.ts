@@ -38,7 +38,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
       },
       {
         heading: "Pickup zones at Chennai Airport",
-        body: "We pick up from both Terminal 1 / Terminal 4 (domestic) and Terminal 2 (international) at the designated taxi bays. Pre-paid corporate accounts receive a name-board meet-and-greet at the current airport pickup point with KREA / Kimberly-Clark / Daikin signage on request.",
+        body: "We pick up from both Terminal 1 / Terminal 4 (domestic) and Terminal 2 (international). For pickup, follow the current airport pickup instructions provided for West MLCP. Pre-paid corporate accounts receive a name-board meet-and-greet at the current airport pickup point with KREA / Kimberly-Clark / Daikin signage on request.",
       },
       {
         heading: "Drop-off coverage inside Sri City",

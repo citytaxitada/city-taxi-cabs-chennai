@@ -34,7 +34,7 @@ export const HOMEPAGE_PRE_BOOKING_FAQS: Array<{
       },
       {
         question: "Will the driver wait if my flight is delayed?",
-        answer: `Yes. Driver waits at MAA Arrivals with a name placard, tracks the flight, and stays for the full free-waiting window even if the flight is delayed. There is no additional charge for standard flight delays.`,
+        answer: `Yes. For pre-booked pickup, follow the current airport pickup instructions for West MLCP; the driver carries a name placard and stays for the full free-waiting window even if the flight is delayed. Flight monitoring is available for applicable pre-booked bookings. There is no additional charge for standard flight delays.`,
       },
     ],
   },

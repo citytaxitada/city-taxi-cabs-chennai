@@ -270,7 +270,7 @@ export const blogPosts: BlogPost[] = [
     ],
     sections: [
       { heading: 'Chennai Airport terminal map', id: 'terminals', body: [
-        'Terminal 1 (T1) handles most domestic departures (IndiGo, SpiceJet, Air India Express). Terminal 4 (T4) handles a few domestic arrivals. Terminal 2 (T2) handles all international flights. Terminal 3 (T3) is currently used for some domestic operations. T1 and T2 are connected by a 350-metre covered walkway; T4 is a 5-minute shuttle ride away.',
+        'Terminal 1 (T1) and Terminal 4 (T4) handle domestic flights. Terminal 2 (T2), the Anna International Terminal, handles international flights. Confirm your terminal with your airline or the current AAI Chennai Airport information before travel, and tell us the terminal at booking so the driver approaches the correct terminal road.',
       ] },
       { heading: 'Fixed cab fares from popular Chennai localities', id: 'fares', list: [
         'Anna Nagar → MAA: Sedan ₹650, SUV ₹900',
@@ -287,7 +287,7 @@ export const blogPosts: BlogPost[] = [
         'All fares are fixed (no surge) and include fuel, toll, parking and 60 minutes free waiting. Add ₹150 for 11 PM–5 AM pickups.',
       ] },
       { heading: 'Where to find your pre-booked cab', id: 'pickup-zone', body: [
-        'For pre-booked cabs (City Cabs and other authorised operators), exit Arrivals and walk to the Pre-paid Taxi Pickup Zone — directly opposite the Arrivals exit, beyond the kiss-and-fly lane. Your driver receives a notification when your flight lands; you\'ll get an SMS with the driver name, vehicle number and parking bay. Look for the City Cabs nameplate.',
+        'For pre-booked cabs, follow the current airport pickup instructions provided for West MLCP — the terminals are connected to West MLCP and cab service counters are near its ground-floor entrance, with buggy assistance available. PRM and senior-citizen passengers may continue to be picked up at the arrival kerb. You\'ll get an SMS with the driver name and vehicle number; look for the City Cabs nameplate.',
         'Avoid touts inside the terminal building. Anyone offering "cheap taxi" inside the airport is unauthorised.',
       ] },
       { heading: 'Booking for international arrivals (T2)', id: 'international', body: [
@@ -305,7 +305,7 @@ export const blogPosts: BlogPost[] = [
     ],
     faqs: [
       { question: 'How much does a cab from Chennai Airport to T. Nagar cost?', answer: 'Sedan ₹600, SUV ₹850, including toll, parking and 60 minutes free waiting. Add ₹150 night charge for 11 PM–5 AM pickups.' },
-      { question: 'Where do I find my pre-booked cab at Chennai Airport?', answer: 'Follow the current airport pickup instructions for West MLCP and walk to the designated Pickup Zone opposite the Arrivals exit, beyond the kiss-and-fly lane. Your driver will be there with a City Cabs nameplate. You\'ll receive driver name + vehicle number via SMS.' },
+      { question: 'Where do I find my pre-booked cab at Chennai Airport?', answer: 'Follow the current airport pickup instructions provided for West MLCP; the terminals are connected to West MLCP and cab service counters are near its ground-floor entrance. Your driver will be there with a City Cabs nameplate, and you\'ll receive the driver name and vehicle number via SMS. PRM and senior-citizen passengers may continue to be picked up at the arrival kerb.' },
       { question: 'Does the cab track my flight?', answer: 'Flight monitoring is available for applicable pre-booked airport bookings using the flight number you provide, so the driver is scheduled against your confirmed landing time.' },
       { question: 'What if my flight lands at 2 AM?', answer: 'No problem — we operate 24/7. A ₹150 night charge applies for 11 PM–5 AM pickups. Driver is positioned 15 minutes before landing.' },
       { question: 'Can I cancel my airport cab booking?', answer: 'Free cancellation up to 4 hours before pickup. Within 4 hours, ₹200 driver-positioning fee. Airline-cancelled flights are honoured at no charge.' },

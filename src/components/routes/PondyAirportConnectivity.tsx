@@ -17,7 +17,7 @@ import { Plane, ArrowRight } from "lucide-react";
 const TERMINALS = [
   {
     terminal: "T1 · Domestic (new integrated)",
-    pickup: "Arrivals exit, Gate 3 — driver with name placard",
+    pickup: "Current airport pickup point (West MLCP) — driver with name placard",
     waiting: "30 min free",
     fare: "₹3,200 Sedan · ₹4,500 SUV",
   },
@@ -29,7 +29,7 @@ const TERMINALS = [
   },
   {
     terminal: "T4 · International",
-    pickup: "Arrivals Gate 5 — meet & greet after customs",
+    pickup: "Current airport pickup point (West MLCP) — meet & greet after customs",
     waiting: "60 min free",
     fare: "₹3,200 Sedan · ₹4,500 SUV",
   },
