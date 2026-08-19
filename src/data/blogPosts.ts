@@ -291,7 +291,7 @@ export const blogPosts: BlogPost[] = [
         'Avoid touts inside the terminal building. Anyone offering "cheap taxi" inside the airport is unauthorised.',
       ] },
       { heading: 'Booking for international arrivals (T2)', id: 'international', body: [
-        'For T2 arrivals, allow 45 minutes after landing for immigration and baggage. Flight monitoring is available for applicable pre-booked airport bookings — the driver is scheduled against the confirmed landing time, not before (avoiding airport parking fees that get passed back to you) and not after (no waiting in the heat with luggage).',
+        'For T2 arrivals, allow 45 minutes after landing for immigration and baggage. Flight monitoring is available for applicable pre-booked airport bookings — the driver is scheduled against the confirmed landing time, so you are not left waiting in the heat with luggage. Any applicable airport parking, entry or other access charge will be disclosed in the quotation where applicable.',
       ] },
       { heading: 'Early-morning airport drops (before 5 AM)', id: 'early-morning', body: [
         'For pre-dawn flights, book the night before to guarantee a vehicle. Driver arrives 90 minutes before flight departure for domestic, 3 hours for international. Pickup window is 4–5 AM most commonly; ₹150 night-charge applies. Helpful tip: keep your boarding pass + ID on top of your bag — security checks start at the airport entry barricade.',

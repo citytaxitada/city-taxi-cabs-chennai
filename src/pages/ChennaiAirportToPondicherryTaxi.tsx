@@ -27,8 +27,8 @@ const pageTitle = "Chennai Airport (MAA) to Pondicherry Taxi ₹3,200";
 const pageDescription = "MAA Chennai Airport to Pondicherry taxi — Sedan ₹3,200, SUV ₹4,500 all-inclusive. Free flight tracking, meet & greet at arrivals, 60-min waiting included.";
 
 const faqs = [
-  { q: "What is the taxi fare from Chennai Airport to Pondicherry?", a: "Sedan from MAA airport to Pondicherry is ₹3,200 and SUV is ₹4,500 — both fully inclusive of toll, GST and driver bata. There is no airport-pickup surcharge, no parking fee added later." },
-  { q: "Will the driver meet me at the arrivals exit?", a: "Yes. Terminal 1 / Terminal 4 handle domestic flights and Terminal 2 handles international flights. For pickup, follow the current airport pickup instructions provided for West MLCP (terminals are connected to West MLCP and cab service counters are near its ground-floor entrance); PRM and senior-citizen passengers may continue to be picked up at the arrival kerb. The driver holds a printed placard with your name. Driver's phone number and live photo are shared on WhatsApp 2 hours before landing." },
+  { q: "What is the taxi fare from Chennai Airport to Pondicherry?", a: "Sedan from MAA airport to Pondicherry is ₹3,200 and SUV is ₹4,500 — both fully inclusive of toll, GST and driver bata. There is no additional airport pickup surcharge in the quoted fare. Any applicable airport parking, entry or other access charge will be disclosed in the quotation where applicable." },
+  { q: "Where will the driver meet me at Chennai Airport?", a: "Yes. Terminal 1 / Terminal 4 handle domestic flights and Terminal 2 handles international flights. For pickup, follow the current airport pickup instructions provided for West MLCP (terminals are connected to West MLCP and cab service counters are near its ground-floor entrance); PRM and senior-citizen passengers may continue to be picked up at the arrival kerb. The driver holds a printed placard with your name. Driver's phone number and live photo are shared on WhatsApp 2 hours before landing." },
   { q: "Do you track international flight delays?", a: "Yes — flight tracking is complimentary. We monitor your flight number via the airline's live feed and dispatch the driver to match the actual landing time, not the scheduled time. No waiting charge for delays up to 90 minutes." },
   { q: "How long is the drive from MAA airport to Pondicherry?", a: "3 to 3.5 hours covering 155 km via ECR (recommended) or 170 km via NH-32. Drivers exit the airport on GST Road and merge onto ECR at Tambaram or take NH-32 directly based on live traffic." },
   { q: "Do you accept international credit cards for airport pickups?", a: "Yes — Visa, Mastercard, American Express, Apple Pay and Google Pay are accepted at a transparent 4% gateway surcharge. UPI and INR cash are zero-surcharge." },
@@ -173,7 +173,7 @@ const ChennaiAirportToPondicherryTaxi = () => {
                       </TableBody>
                     </Table>
                     <p className="text-sm text-muted-foreground mt-4 text-justify">
-                      No airport entry/parking surcharge. Night ride (22:00 – 06:00): +₹250. International cards: +4% gateway fee. Pre-book with flight number for free flight tracking.
+                      No additional airport pickup surcharge in the quoted fare; any applicable airport parking, entry or other access charge will be disclosed in the quotation where applicable. Night ride (22:00 – 06:00): +₹250. International cards: +4% gateway fee. Pre-book with your flight number — flight monitoring is available for applicable pre-booked bookings.
                     </p>
                   </CardContent>
                 </Card>

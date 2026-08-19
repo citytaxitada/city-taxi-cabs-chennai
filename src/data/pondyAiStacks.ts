@@ -118,14 +118,14 @@ export const PONDY_AI_STACKS: Record<string, Stack> = {
       { label: "Flight tracking", value: "Complimentary" },
     ],
     keyTakeaways: [
-      "MAA airport to Pondicherry is ₹3,200 sedan and ₹4,500 SUV with no airport surcharge.",
+      "MAA airport to Pondicherry is ₹3,200 sedan and ₹4,500 SUV with no additional airport pickup surcharge in the quoted fare. Any applicable airport parking, entry or other access charge will be disclosed in the quotation where applicable.",
       "For pre-booked pickup, follow the current airport pickup instructions for West MLCP; the driver meets you with a printed name placard.",
       "Flight tracking is free — dispatch follows actual landing time, not schedule.",
       "Free waiting is 60 minutes for international arrivals and 30 minutes for domestic.",
       "A ₹250 night charge applies for landings between 22:00 and 06:00.",
     ],
     summary:
-      "A Chennai Airport (MAA) to Pondicherry taxi costs ₹3,200 for a sedan and ₹4,500 for an SUV, inclusive of toll, GST and driver bata with no airport entry or parking fee. The 155 km transfer takes 3 to 3.5 hours via ECR. Terminal 1 and Terminal 4 handle domestic flights and Terminal 2 handles international flights; drivers meet arriving passengers under the current West MLCP pickup arrangement with a name placard, track flights free of charge, and allow 60 minutes of free waiting for international arrivals.",
+      "A Chennai Airport (MAA) to Pondicherry taxi costs ₹3,200 for a sedan and ₹4,500 for an SUV, inclusive of toll, GST and driver bata, with no additional airport pickup surcharge in the quoted fare; any applicable airport parking, entry or other access charge will be disclosed in the quotation where applicable. The 155 km transfer takes 3 to 3.5 hours via ECR. Terminal 1 and Terminal 4 handle domestic flights and Terminal 2 handles international flights; drivers meet arriving passengers under the current West MLCP pickup arrangement with a name placard. Flight monitoring is available for applicable pre-booked airport bookings at no extra charge, and 60 minutes of free waiting is allowed for international arrivals.",
     checklist: [
       "Send flight number, terminal and landing time when booking.",
       "Save the driver's WhatsApp number shared two hours before landing.",
@@ -190,7 +190,7 @@ export const PONDY_AI_STACKS: Record<string, Stack> = {
       "Choose one-way drop, round trip or tour package.",
       "Confirm sedan (3 pax) or SUV (6 pax) by luggage volume.",
       "Book the ECR route for coastal views, NH-32 for speed at night.",
-      "Add your MAA flight number for free flight tracking.",
+      "Add your MAA flight number — flight monitoring is available for applicable pre-booked bookings.",
       "Budget ₹250 extra for 22:00 – 06:00 pickups.",
       "Reserve early on weekends and Tamil festival holidays.",
     ],

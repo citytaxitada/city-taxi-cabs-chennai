@@ -555,7 +555,7 @@ const HeroBookingPanel = () => {
           <div className="running-border mt-3">
             <div className="running-border-inner flex items-center gap-2 text-xs sm:text-sm text-muted-foreground">
               <span className="text-primary font-medium">📌 Note:</span>
-              Airport Parking/Toll Plaza fee if any will be charged extra
+              Any applicable airport parking, entry or other access charge will be disclosed in the quotation where applicable.
             </div>
           </div>
         </Card>

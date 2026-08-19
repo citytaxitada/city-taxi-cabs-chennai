@@ -364,7 +364,7 @@ export const BookingForm = ({
                   <span className="text-primary">₹{quotedPrice}</span>
                 </div>
                 <div className="text-xs text-muted-foreground mt-2 pt-2 border-t">
-                  Note: Airport Parking/Toll Plaza fee if any will be charged extra
+                  Note: Any applicable airport parking, entry or other access charge will be disclosed in the quotation where applicable.
                 </div>
               </div>
               
