@@ -597,6 +597,7 @@ function renderHtml(template, url, meta, hubBlock, today, opts = {}) {
         <p style="color:#6b7280;font-size:0.875rem;margin:0 0 1rem">Last updated: <time datetime="${today}">${today}</time></p>
         <p style="color:#374151;line-height:1.6;margin:0 0 1.25rem">${escHtml(meta.intro)}</p>
         ${highlightsList ? `<ul style="color:#374151;line-height:1.8;padding-left:1.25rem;margin:0 0 1.5rem">${highlightsList}</ul>` : ''}
+        ${answersList}
         <p style="color:#374151;margin:0 0 1.5rem">Call <a href="tel:+918428297982" style="color:#4285F4;font-weight:600">+91 84282 97982</a> or email <a href="mailto:booking@cabschennai.in" style="color:#4285F4">booking@cabschennai.in</a> to book.</p>
         ${faqsList ? `<section><h2 style="font-size:1.5rem;font-weight:700;color:#1e3a5f;margin:1.5rem 0 1rem">Frequently Asked Questions</h2>${faqsList}</section>` : ''}
         ${STATIC_NOSCRIPT_HUB}
