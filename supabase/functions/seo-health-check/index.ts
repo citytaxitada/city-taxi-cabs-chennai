@@ -1,6 +1,6 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { getFrom, readSendResult } from "../_shared/email-sender.ts";
+import { getFrom } from "../_shared/email-sender.ts";
 
 const SITE = 'https://cabschennai.in';
 const SITE_ENC = encodeURIComponent(SITE + '/');

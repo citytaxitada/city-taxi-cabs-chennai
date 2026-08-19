@@ -94,14 +94,17 @@ serve(async (req) => {
       // Send email to all recipients
       for (const email of schedule.recipient_emails) {
         try {
-          await resend.emails.send({
+          const sendResult = await resend.emails.send({
             from: getFrom("City Cabs Reports"),
             to: [email],
             subject: `${schedule.name} - ${schedule.frequency.charAt(0).toUpperCase() + schedule.frequency.slice(1)} Report`,
             html: emailHtml,
           });
 
-          console.log(`Report sent to ${email} for schedule ${schedule.id}`);
+          const outcome = readSendResult(`report:${schedule.id}:${email}`, sendResult);
+          if (!outcome.ok) {
+            console.error(`Report rejected for ${email} (schedule ${schedule.id}): ${outcome.error}`);
+          }
         } catch (emailError) {
           console.error(`Failed to send to ${email}:`, emailError);
         }
