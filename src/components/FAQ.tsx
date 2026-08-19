@@ -30,11 +30,11 @@ export const HOMEPAGE_PRE_BOOKING_FAQS: Array<{
     items: [
       {
         question: "Do you monitor flight delays for airport pickups?",
-        answer: `Yes — we track your flight in real time via the flight number and adjust driver dispatch to your actual landing time. We include ${eeatFacts.flightTrackingFreeWaitMin} minutes of free waiting after wheels-down (domestic) and 90 minutes (international) at no extra charge.`,
+        answer: `Yes — flight monitoring is available for applicable pre-booked airport bookings via the flight number you provide, and dispatch is scheduled against your confirmed landing time. We include ${eeatFacts.flightTrackingFreeWaitMin} minutes of free waiting after wheels-down (domestic) and 90 minutes (international) at no extra charge.`,
       },
       {
         question: "Will the driver wait if my flight is delayed?",
-        answer: `Yes. Driver waits at MAA Arrivals with a name placard, tracks the flight, and stays for the full free-waiting window even if the flight is delayed. There is no additional charge for standard flight delays.`,
+        answer: `Yes. For pre-booked pickup, follow the current airport pickup instructions for West MLCP; the driver carries a name placard and stays for the full free-waiting window even if the flight is delayed. Flight monitoring is available for applicable pre-booked bookings. There is no additional charge for standard flight delays.`,
       },
     ],
   },
@@ -103,7 +103,7 @@ const faqs = [
   },
   {
     question: "Do you provide airport pickup services in Chennai?",
-    answer: "Yes, we specialize in Chennai Airport (MAA) transfers with reliable pickup and drop services. Our drivers track your flight arrivals in real-time and provide meet & greet services at the terminal. Airport transfer fares range from ₹800-₹2,500 depending on your destination within Chennai and vehicle type chosen. We're available 24/7 for all domestic and international flights."
+    answer: "Yes, we specialize in Chennai Airport (MAA) transfers with reliable pickup and drop services. Flight monitoring is available for applicable pre-booked airport bookings, with name-board meet-and-greet at the current airport pickup point. Airport transfer fares range from ₹800-₹2,500 depending on your destination within Chennai and vehicle type chosen. We're available 24/7 for all domestic and international flights."
   },
   {
     question: "Are your drivers experienced and verified for outstation trips?",
@@ -167,7 +167,7 @@ const faqs = [
   },
   {
     question: "What if my flight is delayed for airport pickup?",
-    answer: "We track all flights in real-time, so our drivers adjust their arrival time based on your actual flight landing. There's no extra charge for flight delays. For delays beyond 1 hour after landing, minimal waiting charges may apply. Our 24/7 support team coordinates with you throughout."
+    answer: "Flight monitoring is available for applicable pre-booked airport bookings, so the driver is scheduled against your confirmed landing time. There's no extra charge for flight delays. For delays beyond 1 hour after landing, minimal waiting charges may apply. Our 24/7 support team coordinates with you throughout."
   },
   {
     question: "Can I change my booking date or destination after confirmation?",

@@ -80,7 +80,7 @@ const faqs = [
   },
   {
     q: "Do you pick up from Chennai Airport (MAA) for the Trichy drop?",
-    a: "Yes. We track your flight, provide meet-&-greet at MAA Terminal 1 or 4 arrivals, and bill the same per-km fare. UPI, card and cash all accepted on arrival.",
+    a: "Yes. Flight monitoring is available for applicable pre-booked airport bookings, with name-board meet-and-greet at the current MAA pickup point, billed at the same per-km fare. UPI, card and cash all accepted on arrival.",
   },
   {
     q: "Can the cab stop at Srirangam temple or Kallanai dam on the way?",

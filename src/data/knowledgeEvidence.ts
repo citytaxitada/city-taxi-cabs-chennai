@@ -95,7 +95,7 @@ const facts: EvidenceFact[] = [
   },
   {
     id: 'maa-terminals',
-    fact: 'MAA operates Terminal 1 for domestic departures, Terminal 2 for arrivals and Terminal 4 for international departures.',
+    fact: 'MAA operates Terminal 1 and Terminal 4 for domestic flights and Terminal 2 (Anna International Terminal) for international flights.',
     source: 'AAI',
     sourceUrl: 'https://en.wikipedia.org/wiki/Chennai_International_Airport',
     verified: true,
@@ -577,7 +577,7 @@ const facts: EvidenceFact[] = [
   },
   {
     id: 'fp-airport-waiting',
-    fact: 'Airport arrivals get 60 minutes of free waiting after landing, tracked against live flight status.',
+    fact: 'Airport arrivals get 60 minutes of free waiting after landing, counted from the actual landing time confirmed for the booking.',
     source: 'first-party',
     verified: true,
     reviewDate: '2026-08-01',

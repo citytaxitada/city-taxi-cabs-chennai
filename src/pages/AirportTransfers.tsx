@@ -79,7 +79,7 @@ const AirportTransfers = () => {
     },
     {
       question: "What if my flight is delayed?",
-      answer: "We track your flight in real-time. If delayed, we adjust pickup time automatically. No extra waiting charges for flight delays."
+      answer: "Flight monitoring is available for applicable pre-booked airport bookings using the flight details you provide. If a delay is confirmed, we revise the pickup time. No extra waiting charges for flight delays."
     },
     {
       question: "Can I book a round trip or multi-day outstation?",
@@ -91,7 +91,7 @@ const AirportTransfers = () => {
     },
     {
       question: "Do you offer meet & greet service at Chennai Airport?",
-      answer: "Yes! Our driver waits at the arrivals exit with a name board. We also assist with luggage and guide you to the vehicle."
+      answer: "Yes! For pre-booked cab pickup, follow the current airport pickup instructions provided for West MLCP (terminals are connected to West MLCP and cab service counters are near its ground-floor entrance); PRM and senior-citizen passengers may continue to be picked up at the arrival kerb. The driver carries a name board. We also assist with luggage and guide you to the vehicle."
     },
     {
       question: "What payment methods are accepted?",
@@ -111,7 +111,7 @@ const AirportTransfers = () => {
     },
     {
       question: "How much is a Gummidipoondi to Chennai Airport (MAA) taxi?",
-      answer: "Gummidipoondi to MAA is 62 km / 1 hr 30 min via NH-16 and the Chennai Outer Ring Road. Flat sedan ₹2,100 and SUV ₹3,200 — inclusive of NH-16 toll, GST, driver bata and terminal parking. Available 24/7 with flight tracking for both Terminal 1 (Domestic) and Terminal 4 (International)."
+      answer: "Gummidipoondi to MAA is 62 km / 1 hr 30 min via NH-16 and the Chennai Outer Ring Road. Flat sedan ₹2,100 and SUV ₹3,200 — inclusive of NH-16 toll, GST, driver bata and terminal parking. Available 24/7 with flight tracking for both Terminal 1 / Terminal 4 (Domestic) and Terminal 2 (International)."
     },
     {
       question: "What is the Kavaraipettai to Chennai Airport taxi fare and drive time?",
@@ -123,14 +123,14 @@ const AirportTransfers = () => {
     },
     {
       question: "Which Chennai Airport terminal will my Gummidipoondi / Kavaraipettai / Ponneri cab drop me at?",
-      answer: "Share your PNR at booking. We drop at Terminal 1 for domestic (IndiGo, Air India Express, Akasa), Terminal 4 for international departures (Emirates, Singapore, Etihad, Air India, Malaysia Airlines). Arrivals from both use the Terminal 2 kerbside pickup lane. Drivers hold live AAI flight status for automatic delay adjustment."
+      answer: "Share your PNR at booking. We drop at Terminal 1 or Terminal 4 for domestic flights and at Terminal 2 (Anna International Terminal) for international flights. For arrivals, follow the current airport pickup instructions provided for West MLCP (terminals are connected to West MLCP and cab service counters are near its ground-floor entrance); PRM and senior-citizen passengers may continue to be picked up at the arrival kerb. Flight monitoring is available for applicable pre-booked airport bookings using the flight details you provide."
     }
   ];
 
   const features = [
     { icon: Clock, title: "24/7 Airport Pickup", desc: "Round-the-clock service for all flights including red-eye arrivals" },
     { icon: Shield, title: "Flight Tracking", desc: "We monitor your flight and adjust pickup time for delays" },
-    { icon: Users, title: "Meet & Greet", desc: "Driver waits at arrivals with your name board" },
+    { icon: Users, title: "Meet & Greet", desc: "Driver meets you with a name board at the current airport pickup point" },
     { icon: Briefcase, title: "Luggage Assistance", desc: "Free help with bags, extra space for heavy luggage" },
     { icon: Car, title: "Clean AC Vehicles", desc: "Sanitized sedans, SUVs and tempo travellers" },
     { icon: Star, title: "Fixed Pricing", desc: "No surge pricing, no hidden charges, pay what you see" },
@@ -466,7 +466,7 @@ const AirportTransfers = () => {
           <div className="container mx-auto px-4 max-w-5xl">
             <h2 className="text-2xl md:text-3xl font-bold mb-3">Northern Chennai (SIPCOT Corridor) Airport Transfers — Gummidipoondi, Kavaraipettai & Ponneri</h2>
             <p className="speakable-answer text-sm md:text-base leading-relaxed text-muted-foreground mb-6">
-              City Cabs Chennai operates 24×7 flat-fare Chennai International Airport (MAA) transfers for the NH-16 SIPCOT corridor covering <strong>Gummidipoondi</strong>, <strong>Kavaraipettai</strong> and <strong>Ponneri</strong>. All three towns are in Tiruvallur district, share the NH-16 / GNT Road approach and reach MAA via the Chennai Outer Ring Road (ORR) — avoiding inner-city Chennai traffic entirely. Fares below are inclusive of toll, GST, driver bata and terminal parking; live flight tracking and meet-and-greet at Terminal 2 kerbside are standard.
+              City Cabs Chennai operates 24×7 flat-fare Chennai International Airport (MAA) transfers for the NH-16 SIPCOT corridor covering <strong>Gummidipoondi</strong>, <strong>Kavaraipettai</strong> and <strong>Ponneri</strong>. All three towns are in Tiruvallur district, share the NH-16 / GNT Road approach and reach MAA via the Chennai Outer Ring Road (ORR) — avoiding inner-city Chennai traffic entirely. Fares below are inclusive of toll, GST, driver bata and terminal parking; flight monitoring is available for applicable pre-booked airport bookings using the flight details you provide, and name-board meet-and-greet at the current airport pickup point is available on request.
             </p>
             <div className="overflow-x-auto">
               <table className="w-full text-sm border rounded-lg overflow-hidden">
@@ -513,7 +513,7 @@ const AirportTransfers = () => {
               <Card>
                 <CardContent className="pt-5 space-y-2">
                   <h3 className="font-semibold flex items-center gap-2"><Plane className="w-4 h-4 text-primary" />Gummidipoondi → MAA</h3>
-                  <p className="text-sm text-muted-foreground">SIPCOT industrial estate, Gummidipoondi railway station and town centre. Terminal-aware drop (T1 domestic / T4 international). Leave 3 hours before international, 2.5 hours before domestic departures. GST invoice for Britannia, Saint-Gobain, Yamaha, Hyundai vendor units.</p>
+                  <p className="text-sm text-muted-foreground">SIPCOT industrial estate, Gummidipoondi railway station and town centre. Terminal-aware drop (T1 / T4 domestic, T2 international). Leave 3 hours before international, 2.5 hours before domestic departures. GST invoice for Britannia, Saint-Gobain, Yamaha, Hyundai vendor units.</p>
                   <Link to="/gummidipoondi-to-chennai-taxi#airport-transfer" className="text-sm text-primary hover:underline inline-flex items-center gap-1">Full details <ArrowRight className="w-3 h-3" /></Link>
                 </CardContent>
               </Card>
@@ -537,7 +537,7 @@ const AirportTransfers = () => {
               <h3 className="font-semibold mb-2">MAA terminal quick reference (shared for all three towns)</h3>
               <ul className="text-sm space-y-1">
                 <li><strong>Terminal 1 (T1)</strong> — Domestic departures: IndiGo, Air India Express, Akasa Air.</li>
-                <li><strong>Terminal 2 (T2)</strong> — International + domestic arrivals; shared kerbside pickup lane.</li>
+                <li><strong>Terminal 2 (T2)</strong> — Anna International Terminal; international departures and arrivals.</li>
                 <li><strong>Terminal 4 (T4)</strong> — International departures: Emirates, Singapore Airlines, Etihad, Air India, Malaysia Airlines.</li>
               </ul>
             </div>
@@ -554,7 +554,7 @@ const AirportTransfers = () => {
                 Arriving at Chennai International Airport (MAA) and need a reliable <strong>drop cab service from Chennai airport</strong> to your destination? City Cabs Chennai specialises in seamless airport transfers for international passengers, NRIs returning home, and business travelers visiting Tamil Nadu. Unlike ride-hailing apps with unpredictable surge pricing, our <strong>airport transfer Chennai</strong> service offers fixed, transparent fares that you can <strong>pre-book from anywhere in the world</strong> before your flight lands.
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                Our <strong>private car hire Chennai</strong> airport service includes complimentary flight tracking — if your arrival is delayed, we automatically adjust pickup time at no extra cost. Every vehicle is thoroughly sanitized, air-conditioned, and driven by a verified, English-speaking chauffeur who meets you at the arrivals terminal with a personalised name board. Whether you need a sedan for a solo business trip or an SUV for a family holiday, our fleet covers every requirement with professional service that matches international standards.
+                Our <strong>private car hire Chennai</strong> airport service includes flight monitoring on applicable pre-booked bookings — if a delay is confirmed, we revise the pickup time at no extra cost. Every vehicle is thoroughly sanitized, air-conditioned, and driven by a verified, English-speaking chauffeur who meets you with a personalised name board at the current airport pickup point. Whether you need a sedan for a solo business trip or an SUV for a family holiday, our fleet covers every requirement with professional service that matches international standards.
               </p>
               <p className="text-muted-foreground leading-relaxed">
                 Planning onward travel? Our <strong>drop taxi service</strong> extends beyond city limits to all 38 districts of Tamil Nadu and neighbouring states. Book a <strong>one way cab booking</strong> from Chennai Airport to Pondicherry, Tirupati, Bangalore, Coimbatore, or Madurai — pay only for the distance traveled with no return fare. For NRI visitors touring multiple cities, we offer multi-day round trip packages with dedicated drivers who double as local guides. Every booking includes 24/7 customer support reachable via WhatsApp, making it easy to coordinate from any time zone.

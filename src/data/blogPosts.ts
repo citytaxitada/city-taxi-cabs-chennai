@@ -262,7 +262,7 @@ export const blogPosts: BlogPost[] = [
     intro:
       'Chennai International Airport (IATA: MAA) handles 22 million+ passengers a year across Terminals 1, 2, 3 and 4. With airport-located fixed-fare counters often charging 30–50% more than online cab booking, knowing the right way to arrange your airport transfer can save ₹400–₹800 per trip. This guide covers fares from every major Chennai locality, terminal-specific pickup instructions, flight-tracking, and how to handle pre-dawn or red-eye departures.',
     tldr: [
-      'MAA has 4 terminals; T2 (international) and T1/T4 (domestic) are the busiest',
+      'MAA operates T1 and T4 for domestic flights and T2 (Anna International Terminal) for international flights',
       'Fixed cab fares from Chennai: Anna Nagar ₹650, T. Nagar ₹600, OMR ₹900, ECR ₹950',
       'Pre-booked cabs use the designated pickup-zone outside Arrivals — driver meets you',
       'Always book GPS-tracked + flight-monitored cabs for late-night arrivals',
@@ -270,7 +270,7 @@ export const blogPosts: BlogPost[] = [
     ],
     sections: [
       { heading: 'Chennai Airport terminal map', id: 'terminals', body: [
-        'Terminal 1 (T1) handles most domestic departures (IndiGo, SpiceJet, Air India Express). Terminal 4 (T4) handles a few domestic arrivals. Terminal 2 (T2) handles all international flights. Terminal 3 (T3) is currently used for some domestic operations. T1 and T2 are connected by a 350-metre covered walkway; T4 is a 5-minute shuttle ride away.',
+        'Terminal 1 (T1) and Terminal 4 (T4) handle domestic flights. Terminal 2 (T2), the Anna International Terminal, handles international flights. Confirm your terminal with your airline or the current AAI Chennai Airport information before travel, and tell us the terminal at booking so the driver approaches the correct terminal road.',
       ] },
       { heading: 'Fixed cab fares from popular Chennai localities', id: 'fares', list: [
         'Anna Nagar → MAA: Sedan ₹650, SUV ₹900',
@@ -287,17 +287,17 @@ export const blogPosts: BlogPost[] = [
         'All fares are fixed (no surge) and include fuel, toll, parking and 60 minutes free waiting. Add ₹150 for 11 PM–5 AM pickups.',
       ] },
       { heading: 'Where to find your pre-booked cab', id: 'pickup-zone', body: [
-        'For pre-booked cabs (City Cabs and other authorised operators), exit Arrivals and walk to the Pre-paid Taxi Pickup Zone — directly opposite the Arrivals exit, beyond the kiss-and-fly lane. Your driver receives a notification when your flight lands; you\'ll get an SMS with the driver name, vehicle number and parking bay. Look for the City Cabs nameplate.',
+        'For pre-booked cabs, follow the current airport pickup instructions provided for West MLCP — the terminals are connected to West MLCP and cab service counters are near its ground-floor entrance, with buggy assistance available. PRM and senior-citizen passengers may continue to be picked up at the arrival kerb. You\'ll get an SMS with the driver name and vehicle number; look for the City Cabs nameplate.',
         'Avoid touts inside the terminal building. Anyone offering "cheap taxi" inside the airport is unauthorised.',
       ] },
       { heading: 'Booking for international arrivals (T2)', id: 'international', body: [
-        'For T2 arrivals, allow 45 minutes after landing for immigration and baggage. City Cabs monitors your flight number in real time — the driver arrives at the pickup zone exactly when you need them, not before (avoiding airport parking fees that get passed back to you) and not after (no waiting in the heat with luggage).',
+        'For T2 arrivals, allow 45 minutes after landing for immigration and baggage. Flight monitoring is available for applicable pre-booked airport bookings — the driver is scheduled against the confirmed landing time, so you are not left waiting in the heat with luggage. Any applicable airport parking, entry or other access charge will be disclosed in the quotation where applicable.',
       ] },
       { heading: 'Early-morning airport drops (before 5 AM)', id: 'early-morning', body: [
         'For pre-dawn flights, book the night before to guarantee a vehicle. Driver arrives 90 minutes before flight departure for domestic, 3 hours for international. Pickup window is 4–5 AM most commonly; ₹150 night-charge applies. Helpful tip: keep your boarding pass + ID on top of your bag — security checks start at the airport entry barricade.',
       ] },
       { heading: 'Red-eye and delayed flights', id: 'red-eye', body: [
-        'Flight delayed by 2 hours? No problem — our system tracks ETA in real time and re-positions the driver automatically. Cancellations within 4 hours of the original pickup are honoured at no charge if the airline cancels the flight (proof: SMS or boarding-pass scan).',
+        'Flight delayed by 2 hours? Where flight details are provided on a pre-booked trip, monitoring lets us re-schedule the driver against the confirmed landing time. Cancellations within 4 hours of the original pickup are honoured at no charge if the airline cancels the flight (proof: SMS or boarding-pass scan).',
       ] },
       { heading: 'Group travel & extra luggage', id: 'group-luggage', body: [
         'Travelling as a family of 6 with luggage? Pre-book an Innova Crysta (6 seats + 4 large bags). Group of 12 (a wedding party returning from a destination event)? Book a Tempo Traveller — 12 seats, 12 large bags, AC, music system. Tempo TT to/from airport: ₹2,500 (city) to ₹3,500 (OMR/ECR).',
@@ -305,8 +305,8 @@ export const blogPosts: BlogPost[] = [
     ],
     faqs: [
       { question: 'How much does a cab from Chennai Airport to T. Nagar cost?', answer: 'Sedan ₹600, SUV ₹850, including toll, parking and 60 minutes free waiting. Add ₹150 night charge for 11 PM–5 AM pickups.' },
-      { question: 'Where do I find my pre-booked cab at Chennai Airport?', answer: 'Exit Arrivals (T1, T2 or T4) and walk to the designated Pickup Zone opposite the Arrivals exit, beyond the kiss-and-fly lane. Your driver will be there with a City Cabs nameplate. You\'ll receive driver name + vehicle number via SMS.' },
-      { question: 'Does the cab track my flight?', answer: 'Yes. City Cabs monitors your flight number in real time, so the driver is positioned exactly when you land — even if your flight is delayed or early.' },
+      { question: 'Where do I find my pre-booked cab at Chennai Airport?', answer: 'Follow the current airport pickup instructions provided for West MLCP; the terminals are connected to West MLCP and cab service counters are near its ground-floor entrance. Your driver will be there with a City Cabs nameplate, and you\'ll receive the driver name and vehicle number via SMS. PRM and senior-citizen passengers may continue to be picked up at the arrival kerb.' },
+      { question: 'Does the cab track my flight?', answer: 'Flight monitoring is available for applicable pre-booked airport bookings using the flight number you provide, so the driver is scheduled against your confirmed landing time.' },
       { question: 'What if my flight lands at 2 AM?', answer: 'No problem — we operate 24/7. A ₹150 night charge applies for 11 PM–5 AM pickups. Driver is positioned 15 minutes before landing.' },
       { question: 'Can I cancel my airport cab booking?', answer: 'Free cancellation up to 4 hours before pickup. Within 4 hours, ₹200 driver-positioning fee. Airline-cancelled flights are honoured at no charge.' },
       { question: 'How many bags can a sedan fit?', answer: 'A standard sedan (Swift Dzire, Etios) fits 2 large suitcases (28") + 1 medium + 4 cabin bags. For more luggage, book SUV (Innova) or Tempo Traveller.' },
@@ -690,7 +690,7 @@ export const blogPosts: BlogPost[] = [
       { heading: 'Fixed-fare cab pricing from City Cabs', id: 'cab-pricing', body: [
         'All fares below are one-way drop, inclusive of inter-state permit, toll (one toll plaza at Tada, ~₹85) and GST. No surge, no late-night premium beyond the standard ₹150 night charge (11 PM–5 AM). Driver bata is not charged on one-way drops.',
       ], list: [
-        'Chennai Airport (MAA, Terminal 1 & 4) ↔ Sri City — Sedan ₹3,000 · SUV ₹4,500 · Tempo Traveller (12-seat) ₹6,500',
+        'Chennai Airport (MAA — T1 / T4 domestic, T2 international) ↔ Sri City — Sedan ₹3,000 · SUV ₹4,500 · Tempo Traveller (12-seat) ₹6,500',
         'MGR Chennai Central Railway Station ↔ Sri City — Sedan ₹3,000 · SUV ₹4,500 · Tempo ₹6,500',
         'Chennai Egmore ↔ Sri City — Sedan ₹3,000 · SUV ₹4,500',
         'Koyambedu CMBT ↔ Sri City — Sedan ₹3,000 · SUV ₹4,500',
@@ -726,7 +726,7 @@ export const blogPosts: BlogPost[] = [
       { heading: 'Major Chennai pickup points we cover', id: 'pickup-points', body: [
         'Every City Cabs Sri City trip is door-to-door. The list below is what we handle daily, but if your pickup is anywhere inside Chennai city or the suburbs we will quote a transparent fixed fare on call or WhatsApp.',
       ], list: [
-        'Chennai International Airport (MAA) — Terminal 1 (domestic) and Terminal 4 (international); name-board service available',
+        'Chennai International Airport (MAA) — Terminal 1 / Terminal 4 (domestic) and Terminal 2 (international); name-board service available',
         'MGR Chennai Central Railway Station — preferred pickup for KREA students arriving on inter-state expresses',
         'Chennai Egmore Railway Station — for SR South-bound trains',
         'Koyambedu CMBT bus terminus',
@@ -756,7 +756,7 @@ export const blogPosts: BlogPost[] = [
       { question: 'Which is the best transport from Chennai to Sri City — train, bus or cab?', answer: 'For students with luggage, parents and corporate visitors a dedicated cab is the best option — door-to-door, fixed fare, inter-state permit pre-handled, 24/7 dispatch. Train (to Sullurupeta) is cheapest but needs a last-mile auto. Ola/Uber often refuse the inter-state run.' },
       { question: 'Do you offer KREA University student discounts?', answer: 'We run KREA-specific student rates on shared pickups during semester-start week and exam-week (Aug, Jan, Apr, Dec). Book through our WhatsApp +91 84282 97982 mentioning KREA — a coordinator will batch you with other students on the same arrival.' },
       { question: 'Is the cab safe for female KREA students travelling alone?', answer: 'Yes. Our female-passenger protocol: verified police-checked drivers, driver photo + vehicle plate sent before pickup, live GPS share with up to 3 family members, safe-drop confirmation call to student and parent, 60-second emergency hotline. Zero-incident record on this corridor since 2015.' },
-      { question: 'Can I book a late-night Chennai Airport pickup to Sri City?', answer: 'Yes, 24/7. Pre-book at least 90 minutes before flight landing. Night charge ₹150 applies for pickups between 11 PM and 5 AM. Driver tracks the live flight status and waits free for up to 60 minutes after landing.' },
+      { question: 'Can I book a late-night Chennai Airport pickup to Sri City?', answer: 'Yes, 24/7. Pre-book at least 90 minutes before flight landing. Night charge ₹150 applies for pickups between 11 PM and 5 AM. Flight monitoring is available for applicable pre-booked bookings, and the driver waits free for up to 60 minutes after landing.' },
       { question: 'Do parents from abroad (USA, UK, UAE) get a GST invoice?', answer: 'Yes. Every City Cabs trip ships an automatic GST tax invoice by email — accepted by US, UK, UAE and Singapore employers for tuition-related travel reimbursement. International debit/credit card payments are accepted in INR.' },
       { question: 'How long has City Cabs been serving the Sri City / KREA route?', answer: '11+ years. We have run this 55 km corridor since IFMR opened at Sri City in 2015 (renamed KREA in 2018), handling an estimated 30,000+ student trips and corporate transfers.' },
     ],
@@ -776,7 +776,7 @@ export const blogPosts: BlogPost[] = [
       name: 'How to reach Chennai to Sri City (with KREA University transfers)',
       description: 'Step-by-step guide to travelling from Chennai city, MGR Central or Chennai Airport (MAA) to Sri City SEZ and KREA University using a fixed-fare dedicated cab.',
       steps: [
-        { name: 'Choose your Chennai pickup point', text: 'Pick one of: MAA Airport (T1/T4), MGR Chennai Central, Egmore, Koyambedu CMBT, OMR, Anna Nagar, T Nagar, Velachery or doorstep address.' },
+        { name: 'Choose your Chennai pickup point', text: 'Pick one of: MAA Airport (T1 / T4 domestic, T2 international), MGR Chennai Central, Egmore, Koyambedu CMBT, OMR, Anna Nagar, T Nagar, Velachery or doorstep address.' },
         { name: 'Pick the right vehicle', text: 'Sedan for 1–3 passengers with cabin luggage; SUV (Innova/Ertiga) for families with check-in bags; Tempo Traveller 12-seater for group KREA arrivals.' },
         { name: 'Book on WhatsApp or website', text: 'Send pickup point, destination (Sri City Main Gate or KREA hostel block), date/time and PNR to +91 84282 97982 or book at https://cabschennai.in. International numbers welcome.' },
         { name: 'Receive driver confirmation', text: 'You will receive driver name, photo, vehicle plate and contact via SMS/WhatsApp within 5 minutes of booking. Parents abroad can be CC\'d on the same message.' },

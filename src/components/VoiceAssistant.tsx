@@ -96,7 +96,7 @@ const ROUTE_TOPICS: Topic[] = allRoutes.map((r) => ({
 
 // Service Topics — every dedicated service landing page
 const SERVICE_TOPICS: Topic[] = [
-  { label: "Airport Cabs", query: "Tell me about airport transfer services. We provide 24/7 Chennai Airport pickup and drop. Drivers track your flight in real-time. Meet and greet at terminal. Prices start from 600 rupees. Visit cabschennai.in/airport-transfers.", category: 'services' },
+  { label: "Airport Cabs", query: "Tell me about airport transfer services. We provide 24/7 Chennai Airport pickup and drop. Flight monitoring is available for applicable pre-booked airport bookings. Name board meet and greet at the current airport pickup point. Prices start from 600 rupees. Visit cabschennai.in/airport-transfers.", category: 'services' },
   { label: "One Way Drop", query: "Tell me about one-way cab service from Chennai. Pay only for one-way travel with no return charges. Sedan at 14 rupees per kilometer. SUV at 20 rupees per kilometer. Visit cabschennai.in/one-way-cab-chennai.", category: 'services' },
   { label: "Outstation Taxi", query: "Tell me about outstation taxi from Chennai. We cover 48 destinations across South India with sedan, SUV and tempo traveller options. Visit cabschennai.in/outstation-taxi-chennai.", category: 'services' },
   { label: "Round Trip", query: "Tell me about round trip cab service. Book for multi-day tours with flexible itinerary. Sedan at 13 rupees per kilometer. SUV at 17 rupees per kilometer. Minimum 250 kilometers per day. Visit cabschennai.in/round-trip-taxi-chennai.", category: 'services' },
