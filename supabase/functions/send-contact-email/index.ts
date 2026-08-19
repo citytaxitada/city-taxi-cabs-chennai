@@ -79,8 +79,9 @@ const handler = async (req: Request): Promise<Response> => {
 
     // Send email to business
     const businessEmail = await resend.emails.send({
-      from: "City Cabs Contact <onboarding@resend.dev>",
-      to: ["booking@cabschennai.in"],
+      from: getFrom("City Cabs Contact"),
+      to: [getBusinessInbox()],
+      reply_to: email,
       subject: `New Contact Form Submission from ${escapeHtml(name)}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
@@ -97,9 +98,11 @@ const handler = async (req: Request): Promise<Response> => {
       `,
     });
 
-    // Send confirmation email to customer
+    const businessResult = readSendResult("contact:business", businessEmail);
+
+    // Send confirmation email to customer (independent of the business copy)
     const confirmationEmail = await resend.emails.send({
-      from: "City Cabs <onboarding@resend.dev>",
+      from: getFrom("City Cabs Chennai"),
       to: [email],
       subject: "Thank you for contacting City Cabs!",
       html: `
@@ -123,14 +126,32 @@ const handler = async (req: Request): Promise<Response> => {
       `,
     });
 
-    console.log("Emails sent successfully:", { businessEmail, confirmationEmail });
+    const confirmationResult = readSendResult("contact:confirmation", confirmationEmail);
+
+    // The business copy is the enquiry itself — if it is rejected the lead is
+    // lost, so surface a hard failure instead of a silent success.
+    if (!businessResult.ok) {
+      return new Response(
+        JSON.stringify({
+          success: false,
+          error: "Could not deliver your enquiry",
+          details: businessResult.error,
+        }),
+        {
+          status: 502,
+          headers: { "Content-Type": "application/json", ...corsHeaders },
+        }
+      );
+    }
 
     return new Response(
-      JSON.stringify({ 
+      JSON.stringify({
         success: true,
-        businessEmailId: businessEmail.data?.id,
-        confirmationEmailId: confirmationEmail.data?.id
-      }), 
+        businessEmailId: businessResult.id,
+        confirmationEmailId: confirmationResult.id,
+        confirmationDelivered: confirmationResult.ok,
+        confirmationError: confirmationResult.ok ? undefined : confirmationResult.error,
+      }),
       {
         status: 200,
         headers: {
@@ -139,6 +160,7 @@ const handler = async (req: Request): Promise<Response> => {
         },
       }
     );
+
   } catch (error: any) {
     console.error("Error in send-contact-email function:", error?.message ?? error);
     return new Response(
