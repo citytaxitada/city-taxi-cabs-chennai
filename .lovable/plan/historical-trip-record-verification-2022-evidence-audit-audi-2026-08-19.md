@@ -32,13 +32,15 @@ Some monthly sheets also carry side-blocks in far-right columns (for example `No
 
 ## The four claim tests
 
-| Claim | How it is tested |
-| --- | --- |
-| 10,000+ verified trips | 2022 defensible count alone; explicitly NOT multiplied by years |
-| 1.8 lakh+ rides | Whether any 2022 figure can scale to this at all |
-| 1.2 crore | Whether the summed `Total Amount` supports a revenue reading, and whether the claim's unit is even defined |
-| 5 lakh | Same, unit-ambiguity flagged |
-| 15+ corporate clients | Distinct named organisations evidenced in the 2022 workbook |
+
+| Claim                  | How it is tested                                                                                           |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------- |
+| 10,000+ verified trips | 2022 defensible count alone; explicitly NOT multiplied by years                                            |
+| 1.8 lakh+ rides        | Whether any 2022 figure can scale to this at all                                                           |
+| 1.2 crore              | Whether the summed `Total Amount` supports a revenue reading, and whether the claim's unit is even defined |
+| 5 lakh                 | Same, unit-ambiguity flagged                                                                               |
+| 15+ corporate clients  | Distinct named organisations evidenced in the 2022 workbook                                                |
+
 
 Each ends as VERIFIED / OWNER-SUPPORTED / NEEDS COMPLETE RECORDS / NOT SUPPORTED BY THIS WORKBOOK. The 10,000+ claim cannot be marked VERIFIED from a single year and will not be.
 
@@ -59,4 +61,5 @@ The workbook itself is read from the read-only upload mount and is not copied in
 - No change to `src/`, `public/`, `index.html`, `supabase/`, `businessFacts.ts`, `eeatFacts.ts` or any visible copy.
 - No new public statistic created; `TrustStrip.tsx` and every "10,000+ Verified Trips" string stay exactly as they are.
 - No extrapolation, no assumed daily average, no inferring totals from the website.
-- Unusual rows are reported, never silently dropped.
+- Unusual rows are reported, never silently dropped.  
+with the small clarification that `1.2 crore` and `5 lakh` must not be interpreted as revenue unless the source explicitly establishes that meaning
