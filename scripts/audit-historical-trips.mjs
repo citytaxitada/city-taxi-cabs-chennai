@@ -361,6 +361,16 @@ md.push("");
 md.push(`### ${YEAR} defensible trip count: **${fmt(totals.defensible)} trips**`);
 md.push("");
 md.push("Counts are per sheet and are summed only within this single calendar year. No unrelated sheet was merged.");
+{
+  const median = [...perSheet.map((s) => s.defensible)].sort((a, b) => a - b)[Math.floor(perSheet.length / 2)] || 0;
+  const thin = perSheet.filter((s) => s.defensible < median * 0.5);
+  if (thin.length) {
+    md.push("");
+    md.push("### Completeness caveat — visibly thin months");
+    md.push("");
+    md.push(`Median month: ${median} defensible trips. The following sheets fall below half the median and may be incompletely recorded rather than genuinely low-volume: ${thin.map((s) => `\`${s.sheet}\` (${s.defensible})`).join(", ")}. These are reported, not adjusted; no substitute value was estimated.`);
+  }
+}
 const anomalyRows = perSheet.flatMap((s) => s.anomalies.map((a) => `- \`${s.sheet}\` row ${a.excelRow}: date ${a.iso} — ${a.note}`));
 md.push("");
 md.push("### Reported anomalies (not silently dropped)");
