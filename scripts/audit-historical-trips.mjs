@@ -121,6 +121,8 @@ for (const ws of wb.worksheets) {
   if (isMonthly) tripSheets.push({ name: ws.name, rows, headerIdx, maxCols });
 }
 
+tripSheets.sort((a, b) => (MONTH_OF_SHEET[a.name] || 0) - (MONTH_OF_SHEET[b.name] || 0));
+
 const excluded = [];
 const perSheet = [];
 const allTrips = [];
