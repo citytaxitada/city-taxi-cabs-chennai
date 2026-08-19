@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.81.1";
 import { Resend } from "https://esm.sh/resend@2.0.0";
+import { getFrom, readSendResult } from "../_shared/email-sender.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -94,7 +95,7 @@ serve(async (req) => {
       for (const email of schedule.recipient_emails) {
         try {
           await resend.emails.send({
-            from: "City Cabs <onboarding@resend.dev>",
+            from: getFrom("City Cabs Reports"),
             to: [email],
             subject: `${schedule.name} - ${schedule.frequency.charAt(0).toUpperCase() + schedule.frequency.slice(1)} Report`,
             html: emailHtml,
