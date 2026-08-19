@@ -116,6 +116,32 @@ Mean answerability across the core 30: **0.40 / 2**. Mean evidence: **0.80 / 2**
 
 Scoring ran against the current prerendered `dist/` output.
 
+### What surface was scored — read the scores with this in mind
+
+This audit scores the **crawler-visible prerendered surface**: the static HTML each URL serves before React hydrates. That is deliberately the surface an AI crawler or a non-JS retrieval pass actually sees, and it is materially smaller than the hydrated page a human sees. Measured prerendered text length of the owning URLs:
+
+| URL | Prerendered text (chars) | H2/H3 headings |
+|---|---|---|
+| `/airport-transfers` | 7490 | 14 |
+| `/chennai/tambaram` | 6274 | 11 |
+| `/chennai/velachery` | 6282 | 11 |
+| `/chennai-airport-drop-taxi` | 5495 | 7 |
+| `/chennai-airport-to-pondicherry-taxi` | 6490 | 11 |
+| `/chennai/pallikaranai` | 6116 | 11 |
+| `/chennai/porur` | 6191 | 11 |
+| `/chennai/chromepet` | 6115 | 11 |
+| `/travel-guide` | 5479 | 7 |
+| `/chennai/sholinganallur` | 6135 | 11 |
+| `/chennai/thiruvanmiyur` | 6194 | 11 |
+| `/chennai/perungudi` | 6167 | 11 |
+| `/chennai/kk-nagar` | 6165 | 11 |
+| `/chennai/adyar` | 6244 | 11 |
+| `/sri-city` | 7762 | 14 |
+| `/chennai-to-vellore-taxi` | 7435 | 13 |
+| `/chennai/ecr` | 6224 | 11 |
+
+A score of 0 or 1 therefore means "not answerable from the prerendered surface", **not** "absent from the site". Several of these answers do exist in the hydrated React page. Confirming which is a separate exercise and is deliberately not attempted here.
+
 ## 6 · Evidence assessment
 
 Three evidence layers were scored separately, and never blended:
@@ -190,5 +216,11 @@ P0 (not answerable today): 21 · P1 (buried answer): 6 · P2 (answerable, refine
 - No `/chennai-airport-taxi-fare` split from `/airport-transfers` or `/tariff` — the cannibalisation map already shows those two competing.
 - No airport-specific review or testimonial page — there is no airport-specific customer evidence to publish.
 - No locality × airport matrix pages beyond the existing `/chennai/<locality>` set, which already own the distance intent.
+
+## 13 · Unrelated runtime issue
+
+A preview runtime error was reported during this audit window: `Uncaught TypeError: Failed to fetch dynamically imported module: .../src/components/HeroBookingPanel.tsx`.
+
+Classification: **stale dev-server chunk, not a build or code fault.** The production build completed successfully, the prerender coverage guard passed, and `HeroBookingPanel` is emitted as a normal lazy chunk in `dist/`. The error is the Vite dev server serving a module URL that no longer exists after a rebuild, which resolves on reload. `HeroBookingPanel.tsx` was not modified; any change there requires its own approved task.
 
 No production file was modified by this audit.
