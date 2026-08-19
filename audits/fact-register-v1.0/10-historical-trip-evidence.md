@@ -93,6 +93,10 @@ Full row-level log: `10-excluded-rows.csv`.
 
 Counts are per sheet and are summed only within this single calendar year. No unrelated sheet was merged.
 
+### Completeness caveat — visibly thin months
+
+Median month: 193 defensible trips. The following sheets fall below half the median and may be incompletely recorded rather than genuinely low-volume: `June 2022` (23), `December 2022` (68). These are reported, not adjusted; no substitute value was estimated.
+
 ### Reported anomalies (not silently dropped)
 
 - `March` row 405: date 2022-04-01 — date outside sheet month (March)
