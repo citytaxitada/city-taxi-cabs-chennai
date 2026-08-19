@@ -323,6 +323,29 @@ const AirportTransfers = () => {
           </div>
         </section>
 
+        {/* Answer-first airport questions (crawler-visible, no accordion) */}
+        <section id="airport-answers" className="py-10 md:py-12" aria-labelledby="airport-answers-heading">
+          <div className="container mx-auto px-4 max-w-4xl">
+            <h2 id="airport-answers-heading" className="sr-only">
+              Chennai Airport taxi — direct answers
+            </h2>
+            <div className="space-y-8">
+              {AIRPORT_ANSWERS.map((a) => (
+                <article key={a.id}>
+                  <h3 className="text-xl md:text-2xl font-bold mb-2 text-foreground">{a.heading}</h3>
+                  <p className="text-muted-foreground leading-relaxed mb-3">{a.answer}</p>
+                  <ul className="list-disc pl-5 space-y-1 text-sm md:text-base text-muted-foreground">
+                    {a.points.map((p, i) => (
+                      <li key={i}>{p}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+
         {/* Features */}
         <section className="py-12 bg-muted/30">
           <div className="container mx-auto px-4">
