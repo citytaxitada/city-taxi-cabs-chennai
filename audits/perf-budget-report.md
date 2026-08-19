@@ -1,6 +1,6 @@
 # Performance Budget Report
 
-_Generated: 2026-08-19T15:33:49.296Z_
+_Generated: 2026-08-19T15:51:14.200Z_
 
 | Artifact | Current | Baseline | Ceiling | Mode | Status |
 |---|---:|---:|---:|:---:|:---:|

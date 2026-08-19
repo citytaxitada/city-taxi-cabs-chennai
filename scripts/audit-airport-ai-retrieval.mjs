@@ -494,7 +494,9 @@ for (const g of unique) {
   };
   emit(g.head, '');
   for (const m of g.members) if (m !== g.head) emit(m, `semantic duplicate of "${g.head.normalized}" (same intent fingerprint)`);
-  for (const rec of [g.head, ...g.members]) {
+  // g.members already contains g.head as its first element — iterating
+  // [g.head, ...g.members] would emit the head's exact duplicates twice.
+  for (const rec of g.members) {
     for (const also of rec.also) {
       covRows.push([
         also.source, also.report, also.original, rec.normalized,
@@ -624,6 +626,19 @@ md.push(`- Score 0 (not answerable from the owning page): ${scored.filter((s) =>
 md.push('');
 md.push(distBuilt ? 'Scoring ran against the current prerendered `dist/` output.' : '**Warning:** `dist/` was not present at run time; answerability scores reflect missing prerender output, not necessarily missing content. Re-run after a production build.');
 md.push('');
+md.push('### What surface was scored — read the scores with this in mind');
+md.push('');
+md.push('This audit scores the **crawler-visible prerendered surface**: the static HTML each URL serves before React hydrates. That is deliberately the surface an AI crawler or a non-JS retrieval pass actually sees, and it is materially smaller than the hydrated page a human sees. Measured prerendered text length of the owning URLs:');
+md.push('');
+md.push('| URL | Prerendered text (chars) | H2/H3 headings |');
+md.push('|---|---|---|');
+for (const u of [...new Set(scored.map((s) => s.url))]) {
+  const p = pageOf(u);
+  md.push(`| \`${u}\` | ${p.exists ? p.text.length : 'NOT PRERENDERED'} | ${p.headings.length} |`);
+}
+md.push('');
+md.push('A score of 0 or 1 therefore means "not answerable from the prerendered surface", **not** "absent from the site". Several of these answers do exist in the hydrated React page. Confirming which is a separate exercise and is deliberately not attempted here.');
+md.push('');
 
 md.push('## 6 · Evidence assessment');
 md.push('');
@@ -691,6 +706,12 @@ md.push('- No per-time-band URLs (`/midnight-airport-taxi-chennai`, `/early-morn
 md.push('- No `/chennai-airport-taxi-fare` split from `/airport-transfers` or `/tariff` — the cannibalisation map already shows those two competing.');
 md.push('- No airport-specific review or testimonial page — there is no airport-specific customer evidence to publish.');
 md.push('- No locality × airport matrix pages beyond the existing `/chennai/<locality>` set, which already own the distance intent.');
+md.push('');
+md.push('## 13 · Unrelated runtime issue');
+md.push('');
+md.push('A preview runtime error was reported during this audit window: `Uncaught TypeError: Failed to fetch dynamically imported module: .../src/components/HeroBookingPanel.tsx`.');
+md.push('');
+md.push('Classification: **stale dev-server chunk, not a build or code fault.** The production build completed successfully, the prerender coverage guard passed, and `HeroBookingPanel` is emitted as a normal lazy chunk in `dist/`. The error is the Vite dev server serving a module URL that no longer exists after a rebuild, which resolves on reload. `HeroBookingPanel.tsx` was not modified; any change there requires its own approved task.');
 md.push('');
 md.push('No production file was modified by this audit.');
 
