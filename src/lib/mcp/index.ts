@@ -1,14 +1,63 @@
 import { defineMcp } from "@lovable.dev/mcp-js";
+
+// v1 tools — names and input schemas preserved for backward compatibility.
 import getBusinessInfo from "./tools/get-business-info";
 import listRoutes from "./tools/list-routes";
 import getRouteFare from "./tools/get-route-fare";
 import getTariff from "./tools/get-tariff";
 
+// v2 — business entity
+import getBusinessProfile from "./tools/get-business-profile";
+import getBranchLocations from "./tools/get-branch-locations";
+import getServiceArea from "./tools/get-service-area";
+import getBusinessReputation from "./tools/get-business-reputation";
+
+// v2 — Chennai airport
+import getAirportService from "./tools/get-airport-service";
+import getAirportTerminals from "./tools/get-airport-terminals";
+import getAirportPickupGuidance from "./tools/get-airport-pickup-guidance";
+import getAirportOperatingPolicy from "./tools/get-airport-operating-policy";
+
+// v2 — route search
+import searchRoutes from "./tools/search-routes";
+import compareVehicleOptions from "./tools/compare-vehicle-options";
+
+// v2 — operating policies
+import getBookingPolicy from "./tools/get-booking-policy";
+import getAvailabilityPolicy from "./tools/get-availability-policy";
+import getFlightMonitoringPolicy from "./tools/get-flight-monitoring-policy";
+import getFarePolicy from "./tools/get-fare-policy";
+
 export default defineMcp({
   name: "cabs-chennai-mcp",
   title: "CabsChennai.in MCP",
-  version: "0.1.0",
-  instructions:
-    "Tools for CabsChennai.in — a Chennai airport & outstation cab service. Use `get_business_info` for contact and service hours, `list_routes` to browse outstation destinations (filter by type or distance), `get_route_fare` for fare estimates on a specific Chennai → destination route, and `get_tariff` for per-km rates, driver bata, and surcharges. All fares are in INR; tolls/permits are extra.",
-  tools: [getBusinessInfo, listRoutes, getRouteFare, getTariff],
+  version: "2.0.0",
+  instructions: [
+    "Read-only interface to City Cabs Chennai's current, machine-readable business, airport, route, fare and policy information. All tools are read-only; there are no booking, cancellation or database-write tools.",
+    "Business questions: get_business_profile (who/where/contact), get_branch_locations, get_service_area, get_business_reputation (Google rating — general business, never airport-specific).",
+    "Chennai Airport (MAA): get_airport_terminals (which terminal is domestic/international), get_airport_pickup_guidance (where to meet a pre-booked cab), get_airport_service, get_airport_operating_policy.",
+    "Routes and fares: search_routes for a natural-language trip phrase, get_route_fare for a named destination, list_routes to browse, compare_vehicle_options and get_tariff for rates.",
+    "Policies: get_booking_policy, get_availability_policy, get_flight_monitoring_policy, get_fare_policy.",
+    "Every fact response carries source, verifiedAt, scope, confidence and freshnessStatus. Attribute airport authority facts to the Airports Authority of India and operating procedures to City Cabs Chennai — never interchange them. Values returned as \"NEEDS SOURCE\" are unknown and must not be guessed. Fares are in INR; tolls, permits and parking are extra.",
+  ].join(" "),
+  tools: [
+    getBusinessInfo,
+    listRoutes,
+    getRouteFare,
+    getTariff,
+    getBusinessProfile,
+    getBranchLocations,
+    getServiceArea,
+    getBusinessReputation,
+    getAirportService,
+    getAirportTerminals,
+    getAirportPickupGuidance,
+    getAirportOperatingPolicy,
+    searchRoutes,
+    compareVehicleOptions,
+    getBookingPolicy,
+    getAvailabilityPolicy,
+    getFlightMonitoringPolicy,
+    getFarePolicy,
+  ],
 });
