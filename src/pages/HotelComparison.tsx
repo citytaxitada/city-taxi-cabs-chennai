@@ -759,7 +759,7 @@ export default function HotelComparison() {
             "name": "How do I book airport taxi from Chennai Airport to my hotel?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Book your airport taxi with City Cabs Chennai by calling +91 8428297982 or via WhatsApp. We offer meet & greet service at arrival terminals with flight tracking and professional drivers. Sedan, SUV, and Toyota Crysta options available."
+              "text": "Book your airport taxi with City Cabs Chennai by calling +91 8428297982 or via WhatsApp. We offer name-board meet-and-greet at the current airport pickup point with flight tracking and professional drivers. Sedan, SUV, and Toyota Crysta options available."
             }
           },
           {

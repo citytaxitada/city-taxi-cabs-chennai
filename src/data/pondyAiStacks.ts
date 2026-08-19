@@ -125,7 +125,7 @@ export const PONDY_AI_STACKS: Record<string, Stack> = {
       "A ₹250 night charge applies for landings between 22:00 and 06:00.",
     ],
     summary:
-      "A Chennai Airport (MAA) to Pondicherry taxi costs ₹3,200 for a sedan and ₹4,500 for an SUV, inclusive of toll, GST and driver bata with no airport entry or parking fee. The 155 km transfer takes 3 to 3.5 hours via ECR. Drivers meet arriving passengers at Terminal 1, 2 or 4 with a name placard, track flights free of charge, and allow 60 minutes of free waiting for international arrivals.",
+      "A Chennai Airport (MAA) to Pondicherry taxi costs ₹3,200 for a sedan and ₹4,500 for an SUV, inclusive of toll, GST and driver bata with no airport entry or parking fee. The 155 km transfer takes 3 to 3.5 hours via ECR. Terminal 1 and Terminal 4 handle domestic flights and Terminal 2 handles international flights; drivers meet arriving passengers under the current West MLCP pickup arrangement with a name placard, track flights free of charge, and allow 60 minutes of free waiting for international arrivals.",
     checklist: [
       "Send flight number, terminal and landing time when booking.",
       "Save the driver's WhatsApp number shared two hours before landing.",
@@ -159,7 +159,7 @@ export const PONDY_AI_STACKS: Record<string, Stack> = {
     checklist: [
       "Book 12 hours ahead for pre-dawn airport departures.",
       "Share the exact hotel or guest-house pin in the French Quarter lanes.",
-      "State your terminal — T1, T2 or T4 — for airport drops.",
+      "State your terminal — T1 / T4 for domestic, T2 for international — for airport drops.",
       "Allow 3 hours before international departures from MAA.",
       "Expect the ₹250 night surcharge for 22:00 – 06:00 pickups.",
       "Pay by UPI, cash or card at drop.",

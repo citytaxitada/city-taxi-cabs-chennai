@@ -80,7 +80,7 @@ export const eeatFacts: EEATFacts = {
     "Driver duty hours capped at 10 hours with mandatory rest break",
   ],
   airportPickupSops: [
-    "Real-time flight tracking via flight number — driver dispatch auto-adjusts to ATA",
+    "Flight monitoring on applicable pre-booked bookings via the flight number you provide — dispatch is revised to the confirmed landing time",
     "60-minute free waiting after wheels-down (domestic) and 90-minute (international)",
     "Driver waits at MAA Arrivals Pillar 6 (T1) / Pillar 11 (T4) with name placard",
     "WhatsApp share of driver name, photo, vehicle number 90 minutes before pickup",

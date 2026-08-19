@@ -34,11 +34,11 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     sections: [
       {
         heading: "Why choose us for MAA → Sri City transfers",
-        body: "Kimberly-Clark, Daikin, Isuzu, Kellogg's, Mondelez and Krea University travellers book through City Cabs because every airport pickup includes real-time flight tracking, a 45-minute free waiting window after landing, name placards at the arrival gate, and police-verified chauffeurs trained for SEZ gate protocols.",
+        body: "Kimberly-Clark, Daikin, Isuzu, Kellogg's, Mondelez and Krea University travellers book through City Cabs because airport pickups include flight monitoring on applicable pre-booked bookings, a 45-minute free waiting window after landing, name placards at the current airport pickup point, and police-verified chauffeurs trained for SEZ gate protocols.",
       },
       {
         heading: "Pickup zones at Chennai Airport",
-        body: "We pick up from both Terminal 1 (domestic) and Terminal 4 (international) at the designated taxi bays. Pre-paid corporate accounts receive a meet-and-greet at the arrival gate with KREA / Kimberly-Clark / Daikin signage on request.",
+        body: "We pick up from both Terminal 1 / Terminal 4 (domestic) and Terminal 2 (international) at the designated taxi bays. Pre-paid corporate accounts receive a name-board meet-and-greet at the current airport pickup point with KREA / Kimberly-Clark / Daikin signage on request.",
       },
       {
         heading: "Drop-off coverage inside Sri City",
@@ -249,7 +249,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
       },
       {
         heading: "MAA → Sri City executive run",
-        body: "Innova Crysta MAA → Sri City SEZ ₹4,200 all-in (toll included). Driver greets at arrival gate with name placard, bottled water and phone-charger cable; cabin is wiped down before pickup.",
+        body: "Innova Crysta MAA → Sri City SEZ ₹4,200 all-in (toll included). Driver greets you at the current airport pickup point with a name placard, bottled water and phone-charger cable; cabin is wiped down before pickup.",
       },
       {
         heading: "Dedicated executive transport",

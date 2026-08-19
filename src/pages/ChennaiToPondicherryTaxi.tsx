@@ -209,7 +209,7 @@ const ChennaiToPondicherryTaxi = () => {
     {
       question: "Is Pondicherry cab service available from Chennai International Airport (MAA)?",
       answer:
-        "Yes. We offer direct airport pickup from Chennai International Airport (MAA) Terminal 1 (Domestic) and Terminal 4 (International). Our drivers track your flight, wait at the arrivals exit with a name placard, and assist with luggage. We recommend booking at least 4 hours in advance for international arrivals. Free 60-minute waiting time included for international flights.",
+        "Yes. We offer direct airport pickup from Chennai International Airport (MAA) Terminal 1 / Terminal 4 (Domestic) and Terminal 2 (International). Our drivers track your flight, meet you with a name placard at the current airport pickup point for West MLCP and assist with luggage. We recommend booking at least 4 hours in advance for international arrivals. Free 60-minute waiting time included for international flights.",
     },
     {
       question: "Do you offer Pichavaram mangrove day-trip packages from Pondicherry?",

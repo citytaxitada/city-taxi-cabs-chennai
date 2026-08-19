@@ -233,7 +233,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       'Pre-dawn (04:00–06:00) departures for early morning flights from MAA — 90-minute clear runs',
     ],
     routeDescription:
-      'Booking a Sri City to Chennai taxi is the most convenient way to travel between the Sri City SEZ (Tirupati district, Andhra Pradesh) and Chennai city or Chennai International Airport (MAA). The 100 km drive via NH-16 (the Chennai-Kolkata Highway) takes about 2 hours outside rush hour and 2.5 hours during peak traffic. Our drivers know every gate of the Sri City Special Economic Zone — Kimberly-Clark, Daikin, LG Electronics, PepsiCo, Kellogg’s, Panasonic, Havells, Blue Star, Thermax, Kobelco, Cadbury, Mondelez, Isuzu — and the Krea University, IIIT Sri City, IFMR, Chinmaya Vidyalaya and Accord School campuses, and offer door-to-door pickup from your factory, hostel, guest house or campus block. Common drop points in Chennai include MAA airport (Terminal 1 domestic, Terminal 4 international), T-Nagar, OMR / Sholinganallur IT corridor, Anna Nagar, Egmore and Central railway stations, Kilambakkam bus terminal and the Krea admin office at Alwarpet. The fare is fully transparent: ₹3,000 for a sedan (Swift Dzire, Etios, Ciaz), ₹5,500 for an SUV (Innova Crysta, Ertiga) and ₹11,500 for a Tempo Traveller — all inclusive of NH-16 toll, AP-TN inter-state permit, GST and driver bata. Cash, UPI, credit card and corporate invoicing accepted. Same all-inclusive flat rate applies regardless of pickup gate within the Sri City SEZ.',
+      'Booking a Sri City to Chennai taxi is the most convenient way to travel between the Sri City SEZ (Tirupati district, Andhra Pradesh) and Chennai city or Chennai International Airport (MAA). The 100 km drive via NH-16 (the Chennai-Kolkata Highway) takes about 2 hours outside rush hour and 2.5 hours during peak traffic. Our drivers know every gate of the Sri City Special Economic Zone — Kimberly-Clark, Daikin, LG Electronics, PepsiCo, Kellogg’s, Panasonic, Havells, Blue Star, Thermax, Kobelco, Cadbury, Mondelez, Isuzu — and the Krea University, IIIT Sri City, IFMR, Chinmaya Vidyalaya and Accord School campuses, and offer door-to-door pickup from your factory, hostel, guest house or campus block. Common drop points in Chennai include MAA airport (Terminal 1 and Terminal 4 domestic, Terminal 2 international), T-Nagar, OMR / Sholinganallur IT corridor, Anna Nagar, Egmore and Central railway stations, Kilambakkam bus terminal and the Krea admin office at Alwarpet. The fare is fully transparent: ₹3,000 for a sedan (Swift Dzire, Etios, Ciaz), ₹5,500 for an SUV (Innova Crysta, Ertiga) and ₹11,500 for a Tempo Traveller — all inclusive of NH-16 toll, AP-TN inter-state permit, GST and driver bata. Cash, UPI, credit card and corporate invoicing accepted. Same all-inclusive flat rate applies regardless of pickup gate within the Sri City SEZ.',
     bestTimeToTravel:
       'Avoid peak traffic windows of 08:00–10:30 and 17:00–20:00 around Chennai entry points (Madhavaram, Tondiarpet, Manali). For MAA airport flights, leave Sri City 4 hours before international departures and 3 hours before domestic — pre-dawn (04:00–06:00) drives are the fastest, often clearing Sri City to MAA in under 90 minutes.',
     popularStops: [
@@ -258,7 +258,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       {
         question: 'Do you drop at Chennai International Airport (MAA)?',
         answer:
-          'Yes — Sri City to MAA terminal drop is included in the ₹3,000 sedan / ₹5,500 SUV fare. Drivers are familiar with both Terminal 1 (Domestic) and Terminal 4 (International). For international departures we recommend leaving Sri City at least 4 hours before flight time.',
+          'Yes — Sri City to MAA terminal drop is included in the ₹3,000 sedan / ₹5,500 SUV fare. Drivers are familiar with both Terminal 1 / Terminal 4 (Domestic) and Terminal 2 (International). For international departures we recommend leaving Sri City at least 4 hours before flight time.',
       },
       {
         question: 'Is the same flat fare available from all Sri City SEZ factory gates?',
@@ -311,7 +311,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         'City Cabs Chennai operates a 24×7 flat-fare drop taxi between Sri City (Tirupati district, Andhra Pradesh) and Chennai via NH-16. The 100 km corridor connects the Sri City Special Economic Zone — home to Kimberly-Clark, Daikin, LG Electronics, PepsiCo, Kellogg’s, Panasonic, Havells, Blue Star, Thermax — and Krea University to Chennai International Airport (MAA), OMR, T-Nagar and Central/Egmore stations. Sedan is ₹3,000, SUV ₹5,500 and Tempo Traveller ₹11,500, fully inclusive of NH-16 toll, AP-TN inter-state permit, GST and driver bata.',
       checklist: [
         'Note SEZ gate number, company name and pickup landmark (or Krea block) before booking.',
-        'Share your flight number so the driver tracks MAA arrivals in real time.',
+        'Share your flight number — flight monitoring is available for applicable pre-booked airport bookings.',
         'For 22:00–06:00 pickups budget a flat ₹250 night surcharge.',
         'Leave 4 hours before international and 3 hours before domestic MAA departures.',
         'Request a GST invoice at booking time for corporate reimbursement.',
@@ -324,11 +324,11 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       sedanFare: '3,200',
       suvFare: '5,800',
       passage:
-        'Sri City to Chennai International Airport (MAA) is 110 km via NH-16 south to Madhavaram, the Chennai Outer Ring Road (ORR) west to Nemilichery, and the GST Road exit into the airport. Door-to-door drive time is 2 hr – 2 hr 15 min outside peak. City Cabs Chennai charges a flat ₹3,200 sedan and ₹5,800 SUV, inclusive of NH-16 toll, AP-TN inter-state permit, GST and driver bata. Drivers hold live flight tracking for Terminal 1 (Domestic) and Terminal 4 (International Departures).',
+        'Sri City to Chennai International Airport (MAA) is 110 km via NH-16 south to Madhavaram, the Chennai Outer Ring Road (ORR) west to Nemilichery, and the GST Road exit into the airport. Door-to-door drive time is 2 hr – 2 hr 15 min outside peak. City Cabs Chennai charges a flat ₹3,200 sedan and ₹5,800 SUV, inclusive of NH-16 toll, AP-TN inter-state permit, GST and driver bata. Flight monitoring is available for applicable pre-booked airport bookings covering Terminal 1 / Terminal 4 (Domestic) and Terminal 2 (International).',
       terminals: [
         { terminal: 'Terminal 1 (T1)', use: 'Domestic departures (IndiGo, Air India Express, Akasa)' },
-        { terminal: 'Terminal 2 (T2)', use: 'International + domestic arrivals — shared kerbside' },
-        { terminal: 'Terminal 4 (T4)', use: 'International departures (Emirates, Singapore, Etihad, Air India, Malaysia Airlines)' },
+        { terminal: 'Terminal 2 (T2)', use: 'International departures and arrivals (Anna International Terminal)' },
+        { terminal: 'Terminal 4 (T4)', use: 'Domestic departures and arrivals' },
       ],
       buffers: {
         international: 'Leave Sri City 4 hours before international departure (2 hr 15 min drive + buffer + 1 hr check-in / immigration).',
@@ -350,7 +350,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         {
           question: 'Which MAA terminal does the driver drop at for international flights from Sri City?',
           answer:
-            'Terminal 4 (T4) is the international departures terminal for Emirates, Singapore Airlines, Etihad, Air India, Malaysia Airlines and most long-haul carriers. Share your PNR at booking and the driver drops directly at the T4 kerbside — no terminal-swap detour.',
+            'Terminal 2 (T2), the Anna International Terminal, handles international departures and arrivals; Terminal 1 and Terminal 4 handle domestic flights. Share your PNR at booking and the driver drops at the correct terminal with no terminal-swap detour.',
         },
         {
           question: 'Is the airport fare the same from Krea University and every Sri City SEZ gate?',
@@ -360,7 +360,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         {
           question: 'Do you track my incoming flight for Sri City airport pickup?',
           answer:
-            'Yes. Share your flight number at booking and the driver monitors live AAI status. Pickup time auto-adjusts for delays with no extra waiting charge. Meet-and-greet with name board is included at T2 arrivals kerb.',
+            'Yes. Share your flight number at booking and flight monitoring is applied to the booking. Pickup time is revised for known delays with no extra waiting charge. Name-board meet-and-greet is included at the current airport pickup point.',
         },
       ],
     },
@@ -429,8 +429,8 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         facts: [
           { label: 'Fastest window', value: '04:00–06:00 · ~1 hr 50 min' },
           { label: 'Slowest window', value: '08:30–10:30 · 2 hr 45 min+' },
-          { label: 'Terminal for international', value: 'T4' },
-          { label: 'Terminal for domestic', value: 'T1' },
+          { label: 'Terminal for international', value: 'T2' },
+          { label: 'Terminal for domestic', value: 'T1 / T4' },
         ],
       },
       {
@@ -518,8 +518,8 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         columns: ['Terminal', 'Use', 'Leave Sri City'],
         rows: [
           ['Terminal 1 (T1)', 'Domestic departures', '3 hours before departure'],
-          ['Terminal 2 (T2)', 'All arrivals — shared kerbside', 'Pickup tracked from actual landing'],
-          ['Terminal 4 (T4)', 'International departures', '4 hours before departure'],
+          ['Terminal 2 (T2)', 'International departures and arrivals (Anna International Terminal)', 'Share the flight number; monitoring on applicable pre-booked trips'],
+          ['Terminal 4 (T4)', 'Domestic departures and arrivals', '4 hours before departure'],
         ],
         verdict:
           'Share the PNR at booking so the driver goes straight to the correct kerbside with no terminal-swap detour.',
@@ -640,7 +640,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       {
         audience: 'Airport travellers',
         tips: [
-          'Share the PNR so the driver goes straight to T1 or T4 with no terminal swap.',
+          'Share the PNR so the driver goes straight to the correct terminal — T1 / T4 for domestic and T2 for international.',
           'For a red-eye international flight, a 02:00–03:00 departure is the most reliable slot of the day.',
           'On arrivals, share the flight number — 60 minutes of free waiting is tracked from actual landing.',
         ],
@@ -726,7 +726,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         term: 'MAA',
         alsoKnownAs: ['Chennai International Airport', 'Meenambakkam airport'],
         definition:
-          'MAA is the IATA code for Chennai International Airport, run by the Airports Authority of India and the primary long-haul gateway for the Sri City cluster: Terminal 1 for domestic departures, Terminal 2 for arrivals, Terminal 4 for international departures.',
+          'MAA is the IATA code for Chennai International Airport, run by the Airports Authority of India and the primary long-haul gateway for the Sri City cluster: Terminal 1 and Terminal 4 for domestic flights, Terminal 2 (Anna International Terminal) for international flights.',
         sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport',
       },
       {
@@ -753,9 +753,9 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         id: 'tree-airport',
         persona: 'Catching a flight at MAA',
         branches: [
-          { condition: 'your flight is international', recommendation: 'leave Sri City 4 hours before departure and book to Terminal 4.' },
-          { condition: 'your flight is domestic', recommendation: 'leave 3 hours ahead and book to Terminal 1.' },
-          { condition: 'you land at MAA and need a return', recommendation: 'share the flight number — 60 minutes of free waiting is tracked from actual landing at Terminal 2.' },
+          { condition: 'your flight is international', recommendation: 'leave Sri City 4 hours before departure and book to Terminal 2 (International).' },
+          { condition: 'your flight is domestic', recommendation: 'leave 3 hours ahead and book to Terminal 1 or Terminal 4 (Domestic).' },
+          { condition: 'you land at MAA and need a return', recommendation: 'share the flight number — 60 minutes of free waiting is tracked from actual landing at your arrival terminal.' },
           { condition: 'your flight is a domestic metro hop', recommendation: 'compare Tirupati (Renigunta) before defaulting to MAA.' },
         ],
       },
@@ -858,7 +858,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       { period: 'Sankranti / Pongal week', scale: 'season', pattern: 'Heavy AP-bound outbound travel; vehicle availability tightens.', advice: 'Book both legs together.' },
     ],
     travelPurposes: [
-      { purpose: 'Airport connections', who: 'SEZ executives, expatriate managers, campus travellers and NRI families', typicalTrip: 'Sri City → MAA Terminal 1 / 4, ₹3,200 sedan, 2 hr – 2 hr 15 min' },
+      { purpose: 'Airport connections', who: 'SEZ executives, expatriate managers, campus travellers and NRI families', typicalTrip: 'Sri City → MAA Terminal 1 / 4 (domestic) or Terminal 2 (international), ₹3,200 sedan, 2 hr – 2 hr 15 min' },
       { purpose: 'Industrial and shift travel', who: 'Kimberly-Clark, Daikin, LG, PepsiCo, Kellogg’s, Panasonic, Havells, Blue Star and Thermax employees', typicalTrip: 'SEZ gate → Chennai city or OMR, GST-invoiced, shift-timed' },
       { purpose: 'Vendor and audit visits', who: 'Suppliers, buyers, quality auditors and certification bodies', typicalTrip: 'Chennai → SEZ gate round trip with 3–4 hours waiting' },
       { purpose: 'Executive and delegation travel', who: 'Head-office leadership and overseas delegations', typicalTrip: 'MAA meet-and-greet → SEZ gate, day-hire vehicle retained' },
@@ -978,7 +978,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       '24×7 dispatch for shift-change pickups and pre-dawn MAA departures',
     ],
     routeDescription:
-      'Booking a Gummidipoondi to Chennai taxi is the fastest way to travel between the Gummidipoondi SIPCOT industrial belt (Tiruvallur district, Tamil Nadu) and Chennai city or Chennai International Airport (MAA). The 60 km drive via NH-16 (the Chennai-Kolkata Highway) takes about 1 hr 15 min – 1 hr 30 min outside rush hour and up to 2 hours during peak. Our drivers know every SIPCOT gate — Britannia, Saint-Gobain, Yamaha, Ashok Leyland vendor units and the Hyundai supplier feeder — and offer door-to-door pickup from your factory, railway station, bus stand or residence. Common drop points in Chennai include MAA airport (Terminal 1 domestic, Terminal 4 international), the OMR / Sholinganallur IT corridor, T-Nagar, Anna Nagar, Central and Egmore railway stations, and the ORR IT parks at Ambattur and Perungalathur. The fare is transparent: ₹1,800 for a sedan (Swift Dzire, Etios, Ciaz), ₹2,800 for an SUV (Innova Crysta, Ertiga) and ₹7,500 for a Tempo Traveller — all inclusive of NH-16 toll, GST and driver bata. Cash, UPI, credit card and corporate invoicing all accepted. Same flat rate applies from Gummidipoondi, Kavaraipettai and Elavur pickup zones.',
+      'Booking a Gummidipoondi to Chennai taxi is the fastest way to travel between the Gummidipoondi SIPCOT industrial belt (Tiruvallur district, Tamil Nadu) and Chennai city or Chennai International Airport (MAA). The 60 km drive via NH-16 (the Chennai-Kolkata Highway) takes about 1 hr 15 min – 1 hr 30 min outside rush hour and up to 2 hours during peak. Our drivers know every SIPCOT gate — Britannia, Saint-Gobain, Yamaha, Ashok Leyland vendor units and the Hyundai supplier feeder — and offer door-to-door pickup from your factory, railway station, bus stand or residence. Common drop points in Chennai include MAA airport (Terminal 1 and Terminal 4 domestic, Terminal 2 international), the OMR / Sholinganallur IT corridor, T-Nagar, Anna Nagar, Central and Egmore railway stations, and the ORR IT parks at Ambattur and Perungalathur. The fare is transparent: ₹1,800 for a sedan (Swift Dzire, Etios, Ciaz), ₹2,800 for an SUV (Innova Crysta, Ertiga) and ₹7,500 for a Tempo Traveller — all inclusive of NH-16 toll, GST and driver bata. Cash, UPI, credit card and corporate invoicing all accepted. Same flat rate applies from Gummidipoondi, Kavaraipettai and Elavur pickup zones.',
     bestTimeToTravel:
       'Off-peak windows 06:30–07:30 and 14:00–16:00 are quickest — the Redhills / Madhavaram approach clears in 30 minutes. Avoid 08:30–10:30 and 17:30–20:00 when Chennai entry traffic at Madhavaram and Manali junction backs up 45–60 minutes. For MAA airport flights leave Gummidipoondi 3 hours before international and 2.5 hours before domestic departures; pre-dawn (04:00–06:00) drives often reach MAA in 75 minutes flat.',
     popularStops: [
@@ -1003,7 +1003,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       {
         question: 'Do you drop at Chennai International Airport (MAA)?',
         answer:
-          'Yes — Gummidipoondi to MAA terminal drop is ₹2,100 sedan / ₹3,200 SUV, inclusive of NH-16 toll and Outer Ring Road (ORR) approach. Drive time is 1 hr 30 min – 1 hr 45 min. Drivers are familiar with Terminal 1 (Domestic), Terminal 2 (Arrivals) and Terminal 4 (International Departures).',
+          'Yes — Gummidipoondi to MAA terminal drop is ₹2,100 sedan / ₹3,200 SUV, inclusive of NH-16 toll and Outer Ring Road (ORR) approach. Drive time is 1 hr 30 min – 1 hr 45 min. Drivers are familiar with Terminal 1 / Terminal 4 (Domestic) and Terminal 2 (International).',
       },
       {
         question: 'Is there a fixed monthly contract for daily commuters?',
@@ -1053,7 +1053,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         'City Cabs Chennai operates a 24×7 flat-fare drop taxi between Gummidipoondi (Tiruvallur district, Tamil Nadu) and Chennai via NH-16. The 60 km corridor connects the Gummidipoondi SIPCOT industrial estate — home to Britannia, Saint-Gobain, Yamaha and Ashok Leyland vendor units — along with Kavaraipettai, Elavur and Ponneri to Chennai International Airport (MAA), the OMR IT corridor, T-Nagar and Central/Egmore stations. Sedan is ₹1,800, SUV ₹2,800 and Tempo Traveller ₹7,500, fully inclusive of NH-16 toll, GST and driver bata. Bookings by phone, WhatsApp or website confirm in 15–30 minutes.',
       checklist: [
         'Note the exact SIPCOT gate number, unit name and pickup landmark before booking.',
-        'Share your flight number so the driver tracks MAA arrivals in real time.',
+        'Share your flight number — flight monitoring is available for applicable pre-booked airport bookings.',
         'For 22:00–06:00 pickups budget a flat ₹250 night surcharge.',
         'Leave 3 hours before international and 2.5 hours before domestic MAA departures.',
         'Request a GST invoice at booking time if you need corporate reimbursement.',
@@ -1067,11 +1067,11 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       sedanFare: '2,100',
       suvFare: '3,200',
       passage:
-        'Gummidipoondi to Chennai International Airport (MAA) is 62 km via NH-16 south to Madhavaram, the Chennai Outer Ring Road (ORR) west to Nemilichery, and the GST Road exit into the airport approach. Door-to-door drive time is 1 hr 30 min – 1 hr 45 min outside peak; pre-dawn drives (04:00–06:00) finish in 75 minutes. City Cabs Chennai charges a flat ₹2,100 sedan (Swift Dzire, Etios) and ₹3,200 SUV (Innova Crysta, Ertiga), inclusive of NH-16 toll, GST, driver bata and terminal parking. Drivers hold live flight tracking for Terminal 1 (Domestic), Terminal 2 (Arrivals) and Terminal 4 (International Departures), with meet-and-greet at the T2 kerbside on request.',
+        'Gummidipoondi to Chennai International Airport (MAA) is 62 km via NH-16 south to Madhavaram, the Chennai Outer Ring Road (ORR) west to Nemilichery, and the GST Road exit into the airport approach. Door-to-door drive time is 1 hr 30 min – 1 hr 45 min outside peak; pre-dawn drives (04:00–06:00) finish in 75 minutes. City Cabs Chennai charges a flat ₹2,100 sedan (Swift Dzire, Etios) and ₹3,200 SUV (Innova Crysta, Ertiga), inclusive of NH-16 toll, GST, driver bata and terminal parking. Flight monitoring is available for applicable pre-booked airport bookings covering Terminal 1 / Terminal 4 (Domestic) and Terminal 2 (International), with name-board meet-and-greet at the current airport pickup point on request.',
       terminals: [
         { terminal: 'Terminal 1 (T1)', use: 'Domestic departures (IndiGo, Air India Express, Akasa, SpiceJet)' },
-        { terminal: 'Terminal 2 (T2)', use: 'International + domestic arrivals — shared kerbside pickup' },
-        { terminal: 'Terminal 4 (T4)', use: 'International departures (Emirates, Singapore Airlines, Etihad, Air India, Malaysia Airlines)' },
+        { terminal: 'Terminal 2 (T2)', use: 'International departures and arrivals (Anna International Terminal)' },
+        { terminal: 'Terminal 4 (T4)', use: 'Domestic departures and arrivals' },
       ],
       buffers: {
         international: 'Leave Gummidipoondi 3 hours before international departure (1 hr 45 min drive + 1 hr 15 min check-in / immigration buffer).',
@@ -1093,12 +1093,12 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         {
           question: 'Which MAA terminal will the driver drop me at?',
           answer:
-            'Share your PNR or airline at booking. City Cabs drops directly at Terminal 1 for domestic flights (IndiGo, Air India Express, Akasa, SpiceJet) and Terminal 4 for international departures (Emirates, Singapore Airlines, Etihad, Air India, Malaysia Airlines). Arrivals from both use the T2 kerbside pickup lane with meet-and-greet included.',
+            'Share your PNR or airline at booking. City Cabs drops at Terminal 1 or Terminal 4 for domestic flights and at Terminal 2 (Anna International Terminal) for international flights. For arrivals, follow the current airport pickup instructions provided for West MLCP (terminals are connected to West MLCP and cab service counters are near its ground-floor entrance); PRM and senior-citizen passengers may continue to be picked up at the arrival kerb.',
         },
         {
           question: 'Do you track my incoming flight for airport pickup?',
           answer:
-            'Yes. Share your flight number at booking and the driver monitors AAI live status. Pickup time auto-adjusts for delays with no extra waiting charge for up to 60 minutes after landing. Meet-and-greet with a name board is included at T2 arrivals kerb.',
+            'Yes. Share your flight number at booking and flight monitoring is applied to the booking. Pickup time is revised for known delays with no extra waiting charge for up to 60 minutes after landing. Name-board meet-and-greet is included at the current airport pickup point.',
         },
         {
           question: 'Is the Gummidipoondi to MAA fare the same for early morning red-eye flights?',
@@ -1146,7 +1146,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         sedanFareToChennai: '1,500',
         sedanFareToMAA: '1,800',
         passage:
-          'Ponneri is a Tiruvallur district town and taluk headquarters on GNT Road / NH-16, 45 km north of Chennai and served by the Chennai Suburban railway line. City Cabs Chennai operates a Ponneri branch (near the railway station on GNT Road) offering flat sedan drops at ₹1,500 to any Chennai address and ₹1,800 to Chennai International Airport (MAA) — 52 km / 1 hr 10 min via NH-16 south, Redhills, Madhavaram and the Chennai Outer Ring Road (ORR) west to Nemilichery / GST Road, dropping directly at Terminal 1 (Domestic), Terminal 2 (Arrivals) or Terminal 4 (International Departures). LNG College, Ponneri railway station, Ponneri bus stand, NGO Nagar, Kattupalli Port feeder road and the Ennore Port approach are covered pickup zones. SUV (Innova Crysta, Ertiga) to MAA is ₹2,700, all-inclusive of NH-16 toll, GST, driver bata and terminal parking. A flat ₹250 night surcharge applies for pickups between 22:00 and 06:00.',
+          'Ponneri is a Tiruvallur district town and taluk headquarters on GNT Road / NH-16, 45 km north of Chennai and served by the Chennai Suburban railway line. City Cabs Chennai operates a Ponneri branch (near the railway station on GNT Road) offering flat sedan drops at ₹1,500 to any Chennai address and ₹1,800 to Chennai International Airport (MAA) — 52 km / 1 hr 10 min via NH-16 south, Redhills, Madhavaram and the Chennai Outer Ring Road (ORR) west to Nemilichery / GST Road, dropping directly at Terminal 1 or Terminal 4 (domestic) or Terminal 2 (international). LNG College, Ponneri railway station, Ponneri bus stand, NGO Nagar, Kattupalli Port feeder road and the Ennore Port approach are covered pickup zones. SUV (Innova Crysta, Ertiga) to MAA is ₹2,700, all-inclusive of NH-16 toll, GST, driver bata and terminal parking. A flat ₹250 night surcharge applies for pickups between 22:00 and 06:00.',
       },
     ],
     knowledgeSections: [
@@ -1245,8 +1245,8 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         columns: ['Terminal', 'Used for', 'Leave Gummidipoondi'],
         rows: [
           ['Terminal 1 (T1)', 'Domestic departures — IndiGo, Air India Express, Akasa, SpiceJet', '2 hr 30 min before departure'],
-          ['Terminal 2 (T2)', 'International + domestic arrivals, shared kerbside pickup', 'Track flight; driver auto-adjusts'],
-          ['Terminal 4 (T4)', 'International departures — Emirates, Singapore Airlines, Etihad, Air India, Malaysia Airlines', '3 hr before departure'],
+          ['Terminal 2 (T2)', 'International departures and arrivals (Anna International Terminal)', 'Share the flight number; monitoring on applicable pre-booked trips'],
+          ['Terminal 4 (T4)', 'Domestic departures and arrivals', '3 hr before departure'],
         ],
         verdict:
           'Share your PNR or airline at booking. The driver drops directly at T1 or T4 by departure type and uses the T2 kerbside lane with a name board for all arrivals.',
@@ -1396,7 +1396,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       {
         audience: 'Airport travellers',
         tips: [
-          'Share the flight number so the driver tracks live AAI status and adjusts pickup for delays.',
+          'Share the flight number so monitoring can be applied to the booking and pickup revised for known delays.',
           'Departures before 06:00 attract the flat ₹250 night surcharge — budget it in advance.',
           'Arrivals are met at the T2 kerbside lane with a name board; do not walk to the multi-level car park.',
         ],
@@ -1459,7 +1459,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         term: 'MAA',
         alsoKnownAs: ['Chennai International Airport', 'Meenambakkam airport'],
         definition:
-          'MAA is the IATA code for Chennai International Airport, operated by the Airports Authority of India, with Terminal 1 for domestic departures, Terminal 2 for arrivals and Terminal 4 for international departures.',
+          'MAA is the IATA code for Chennai International Airport, operated by the Airports Authority of India, with Terminal 1 and Terminal 4 for domestic flights and Terminal 2 (Anna International Terminal) for international flights.',
         sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport',
       },
       {
@@ -1500,10 +1500,10 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         id: 'tree-airport',
         persona: 'Catching a flight at MAA',
         branches: [
-          { condition: 'your flight is international', recommendation: 'leave Gummidipoondi 3 hours before departure and book to Terminal 4.' },
-          { condition: 'your flight is domestic', recommendation: 'leave 2 hr 30 min ahead and book to Terminal 1.' },
+          { condition: 'your flight is international', recommendation: 'leave Gummidipoondi 3 hours before departure and book to Terminal 2 (International).' },
+          { condition: 'your flight is domestic', recommendation: 'leave 2 hr 30 min ahead and book to Terminal 1 or Terminal 4 (Domestic).' },
           { condition: 'you depart between 08:00 and 10:00', recommendation: 'add 30 minutes for the Redhills–Madhavaram peak, or start before 06:30.' },
-          { condition: 'you land at MAA and need a return', recommendation: 'share the flight number — 60 minutes of free waiting is tracked from actual landing at Terminal 2.' },
+          { condition: 'you land at MAA and need a return', recommendation: 'share the flight number — 60 minutes of free waiting is tracked from actual landing at your arrival terminal.' },
         ],
       },
       {
@@ -1589,7 +1589,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       { period: 'April–June', scale: 'season', pattern: 'Summer heat and college admission travel through Kavaraipettai.', advice: 'Prefer early-morning departures for long waits.' },
     ],
     travelPurposes: [
-      { purpose: 'Airport connections', who: 'SIPCOT staff, expatriate plant engineers and corridor families', typicalTrip: 'Gummidipoondi → MAA Terminal 1 / 4, sedan, 75–90 minutes' },
+      { purpose: 'Airport connections', who: 'SIPCOT staff, expatriate plant engineers and corridor families', typicalTrip: 'Gummidipoondi → MAA Terminal 1 / 4 (domestic) or Terminal 2 (international), sedan, 75–90 minutes' },
       { purpose: 'Industrial and shift travel', who: 'Britannia, Saint-Gobain, Yamaha and Ashok Leyland vendor employees', typicalTrip: 'Factory gate → Chennai city or OMR, GST-invoiced, shift-timed' },
       { purpose: 'Corporate and vendor visits', who: 'Auditors, buyers and head-office visitors to SIPCOT tenants', typicalTrip: 'Chennai CBD → SIPCOT Phase-1/2 round trip with waiting' },
       { purpose: 'Port and logistics travel', who: 'Kattupalli and Kamarajar Port staff, shipping agents and surveyors', typicalTrip: 'Gummidipoondi → Kattupalli via Ponneri–Minjur, about 45 minutes' },
@@ -1834,7 +1834,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       checklist: [
         'Note the exact pickup point — town centre, railway station, SHAR gate or Sriharikota road.',
         'For ISRO SHAR visits, arrange your security pass ahead — drivers cannot enter the restricted zone.',
-        'Share your flight number so the driver tracks MAA arrivals in real time.',
+        'Share your flight number — flight monitoring is available for applicable pre-booked airport bookings.',
         'For 22:00–06:00 pickups budget a flat ₹250 night surcharge.',
         'Combine with Pulicat Lake (Nov–Feb bird season) or Sri City SEZ pickup on the same trip at no extra charge.',
         'Request a GST invoice at booking time if you need corporate reimbursement.',
@@ -1846,11 +1846,11 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       sedanFare: '3,400',
       suvFare: '5,800',
       passage:
-        'Sullurupeta to Chennai International Airport (MAA) is 85 km via NH-16 south — crossing the AP-TN border at Tada, joining the Outer Ring Road (ORR) at Madhavaram and exiting on GST Road to the airport. Door-to-door drive time is 1 hr 45 min – 2 hr 15 min outside peak. City Cabs Chennai charges a flat ₹3,400 sedan and ₹5,800 SUV, inclusive of inter-state permit, toll, GST and driver bata. Drivers carry e-permits to clear the AP-TN border in under 5 minutes and hold live flight tracking for Terminal 1 (Domestic) and Terminal 4 (International).',
+        'Sullurupeta to Chennai International Airport (MAA) is 85 km via NH-16 south — crossing the AP-TN border at Tada, joining the Outer Ring Road (ORR) at Madhavaram and exiting on GST Road to the airport. Door-to-door drive time is 1 hr 45 min – 2 hr 15 min outside peak. City Cabs Chennai charges a flat ₹3,400 sedan and ₹5,800 SUV, inclusive of inter-state permit, toll, GST and driver bata. Drivers carry e-permits to clear the AP-TN border in under 5 minutes and use flight monitoring on applicable pre-booked bookings for Terminal 1 / Terminal 4 (Domestic) and Terminal 2 (International).',
       terminals: [
         { terminal: 'Terminal 1 (T1)', use: 'Domestic departures (IndiGo, Air India Express, Akasa, SpiceJet)' },
-        { terminal: 'Terminal 2 (T2)', use: 'International + domestic arrivals — shared kerbside pickup' },
-        { terminal: 'Terminal 4 (T4)', use: 'International departures (Emirates, Singapore, Etihad, Air India, Malaysia Airlines)' },
+        { terminal: 'Terminal 2 (T2)', use: 'International departures and arrivals (Anna International Terminal)' },
+        { terminal: 'Terminal 4 (T4)', use: 'Domestic departures and arrivals' },
       ],
       buffers: {
         international: 'Leave Sullurupeta 3 hr 30 min before international departure (2 hr 15 min drive + border + 1 hr check-in / immigration).',
@@ -1872,7 +1872,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         {
           question: 'Which MAA terminal will the driver drop me at?',
           answer:
-            'Share your PNR or airline. City Cabs drops at Terminal 1 for domestic flights (IndiGo, Air India Express, Akasa, SpiceJet) and Terminal 4 for international departures (Emirates, Singapore Airlines, Etihad, Air India, Malaysia Airlines). Arrivals from both use the T2 kerbside pickup lane.',
+            'Share your PNR or airline. City Cabs drops at Terminal 1 or Terminal 4 for domestic flights and at Terminal 2 (Anna International Terminal) for international flights. For arrivals, follow the current airport pickup instructions provided for West MLCP (terminals are connected to West MLCP and cab service counters are near its ground-floor entrance); PRM and senior-citizen passengers may continue to be picked up at the arrival kerb.',
         },
         {
           question: 'Is the AP-TN inter-state permit already included?',
@@ -2025,8 +2025,8 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         columns: ['Terminal', 'Use', 'Leave Sullurupeta'],
         rows: [
           ['Terminal 1', 'Domestic departures', '3 hr before departure'],
-          ['Terminal 2', 'Arrivals (domestic + international)', 'Driver tracks the flight; 60 min free waiting'],
-          ['Terminal 4', 'International departures', '3 hr 30 min before departure'],
+          ['Terminal 2', 'International departures and arrivals (Anna International Terminal)', 'Share the flight number; monitoring on applicable pre-booked trips'],
+          ['Terminal 4', 'Domestic departures and arrivals', '3 hr 30 min before departure'],
         ],
         verdict:
           'Share the flight number at booking. The driver maps it to the correct terminal kerbside and tracks arrival delays so waiting time is not billed against a stale schedule.',
@@ -2143,7 +2143,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         tips: [
           'Share the flight number so the driver maps the correct MAA terminal.',
           'Leave 3 hr 30 min ahead for international and 3 hr for domestic departures.',
-          'Arrivals get 60 minutes of free waiting tracked against live flight status.',
+          'Arrivals get 60 minutes of free waiting, counted from the actual landing time confirmed for the booking.',
         ],
       },
     ],
@@ -2203,7 +2203,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         term: 'MAA',
         alsoKnownAs: ['Chennai International Airport', 'Meenambakkam airport'],
         definition:
-          'MAA is the IATA code for Chennai International Airport, operated by the Airports Authority of India, with Terminal 1 for domestic departures, Terminal 2 for arrivals and Terminal 4 for international departures.',
+          'MAA is the IATA code for Chennai International Airport, operated by the Airports Authority of India, with Terminal 1 and Terminal 4 for domestic flights and Terminal 2 (Anna International Terminal) for international flights.',
         sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport',
       },
       {
@@ -2224,9 +2224,9 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         id: 'tree-airport',
         persona: 'Catching a flight at MAA',
         branches: [
-          { condition: 'your flight is international', recommendation: 'leave Sullurupeta 3 hr 30 min before departure and book a sedan to Terminal 4.' },
-          { condition: 'your flight is domestic', recommendation: 'leave 3 hours ahead and book to Terminal 1.' },
-          { condition: 'you land at MAA and need a return', recommendation: 'share the flight number — 60 minutes of free waiting is tracked from actual landing at Terminal 2.' },
+          { condition: 'your flight is international', recommendation: 'leave Sullurupeta 3 hr 30 min before departure and book a sedan to Terminal 2 (International).' },
+          { condition: 'your flight is domestic', recommendation: 'leave 3 hours ahead and book to Terminal 1 or Terminal 4 (Domestic).' },
+          { condition: 'you land at MAA and need a return', recommendation: 'share the flight number — 60 minutes of free waiting is tracked from actual landing at your arrival terminal.' },
           { condition: 'you travel between 22:00 and 06:00', recommendation: 'budget the flat ₹250 night surcharge; the corridor is fastest in this window.' },
         ],
       },
@@ -2302,7 +2302,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       { period: 'Sankranti / Pongal week', scale: 'season', pattern: 'Heavy AP-bound outbound demand; vehicle availability tightens.', advice: 'Book 3–5 days ahead in both directions.' },
     ],
     travelPurposes: [
-      { purpose: 'Airport connections', who: 'Sri City professionals, ISRO staff, NRI families visiting the corridor', typicalTrip: 'Sullurupeta → MAA Terminal 1 / 4, ₹3,400 sedan, 1 hr 45 min – 2 hr 15 min' },
+      { purpose: 'Airport connections', who: 'Sri City professionals, ISRO staff, NRI families visiting the corridor', typicalTrip: 'Sullurupeta → MAA Terminal 1 / 4 (domestic) or Terminal 2 (international), ₹3,400 sedan, 1 hr 45 min – 2 hr 15 min' },
       { purpose: 'Space-sector travel', who: 'ISRO employees, contractors and authorised launch visitors', typicalTrip: 'Sullurupeta town or station → SHAR perimeter gate, 18 km' },
       { purpose: 'Industrial and corporate travel', who: 'Sri City SEZ tenants and their Chennai head-office visitors', typicalTrip: 'SEZ gate → Chennai CBD / OMR, GST-invoiced' },
       { purpose: 'Pilgrimage', who: 'Chengalamma devotees from Chennai and the Nellore corridor', typicalTrip: 'Chennai → Sullurupeta temple round trip with 2–3 hours waiting' },
@@ -2482,7 +2482,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         'City Cabs Chennai runs a 24×7 flat-fare drop taxi between Nellore (SPSR Nellore district, Andhra Pradesh) and Chennai via NH-16 (Chennai–Kolkata Highway). The 180 km corridor connects Nellore city, Vedayapalem, Magunta Layout, Nellore Medical College, Sri Venkateswara University and Krishnapatnam Port to Chennai International Airport (MAA), OMR IT corridor and Central/Egmore stations. Sedan is ₹4,000, SUV ₹6,500 and Tempo Traveller ₹15,700 — fully inclusive of AP-TN inter-state permit, toll, GST and driver bata. Drivers speak Telugu and Tamil; bookings confirm in 15–30 minutes.',
       checklist: [
         'Confirm exact pickup — Nellore city / Trunk Road hotel / Vedayapalem / Krishnapatnam Port / medical college.',
-        'Share flight number so the driver tracks MAA arrivals in real time.',
+        'Share your flight number — flight monitoring is available for applicable pre-booked airport bookings.',
         'Leave 5 hours before international and 4.5 hours before domestic MAA departures.',
         'For 22:00–06:00 pickups budget a flat ₹400 night surcharge.',
         'Request a GST invoice at booking for corporate reimbursement (Nellore medical, port, industrial travel).',
@@ -2498,8 +2498,8 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         'Nellore to Chennai International Airport (MAA) is 190 km via NH-16 south — crossing the AP-TN border at Tada, joining the Outer Ring Road (ORR) at Madhavaram and exiting on GST Road to the airport. Door-to-door drive time is 3 hr 30 min – 4 hr outside peak. City Cabs Chennai charges a flat ₹4,300 sedan and ₹7,000 SUV, inclusive of AP-TN inter-state permit, toll, GST and driver bata. Because the Nellore leg is long, drivers track the flight throughout the drive and adjust the terminal approach en route.',
       terminals: [
         { terminal: 'Terminal 1 (T1)', use: 'Domestic departures (IndiGo, Air India Express, Akasa, SpiceJet)' },
-        { terminal: 'Terminal 2 (T2)', use: 'International + domestic arrivals — shared kerbside pickup' },
-        { terminal: 'Terminal 4 (T4)', use: 'International departures (Emirates, Singapore, Etihad, Air India, Malaysia Airlines)' },
+        { terminal: 'Terminal 2 (T2)', use: 'International departures and arrivals (Anna International Terminal)' },
+        { terminal: 'Terminal 4 (T4)', use: 'Domestic departures and arrivals' },
       ],
       buffers: {
         international: 'Leave Nellore 5 hours before international departure (4 hr drive + border + 1 hr check-in / immigration).',
@@ -2521,7 +2521,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         {
           question: 'Which MAA terminal will the driver drop me at?',
           answer:
-            'Share your PNR or airline. City Cabs drops at Terminal 1 for domestic (IndiGo, Air India Express, Akasa, SpiceJet) and Terminal 4 for international (Emirates, Singapore Airlines, Etihad, Air India, Malaysia Airlines). Arrivals from both use the T2 kerbside pickup lane.',
+            'Share your PNR or airline. City Cabs drops at Terminal 1 or Terminal 4 for domestic flights and at Terminal 2 (Anna International Terminal) for international flights. For arrivals, follow the current airport pickup instructions provided for West MLCP (terminals are connected to West MLCP and cab service counters are near its ground-floor entrance); PRM and senior-citizen passengers may continue to be picked up at the arrival kerb.',
         },
         {
           question: 'Is the AP-TN inter-state permit already included?',
@@ -2721,7 +2721,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         audience: 'Airport travellers',
         tips: [
           'Leave Nellore five hours before an international departure and 4 hr 30 min before a domestic one.',
-          'Share the flight number so arrivals waiting is tracked from actual landing at Terminal 2.',
+          'Share the flight number so arrivals waiting is tracked from actual landing at your arrival terminal.',
         ],
       },
     ],
@@ -2732,7 +2732,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         { entity: 'Andhra Pradesh', relation: 'borders Tamil Nadu at the Tada checkpost on', sameAs: 'https://en.wikipedia.org/wiki/Andhra_Pradesh' },
         { entity: 'NH-16', relation: 'runs south through Sullurupeta and Gummidipoondi into', sameAs: 'https://en.wikipedia.org/wiki/National_Highway_16_(India)' },
         { entity: 'Chennai', relation: 'is served for departures by', sameAs: 'https://en.wikipedia.org/wiki/Chennai' },
-        { entity: 'Chennai International Airport (MAA)', relation: 'handles Terminal 1, 2 and 4 traffic for this corridor', sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport' },
+        { entity: 'Chennai International Airport (MAA)', relation: 'handles domestic traffic at Terminal 1 and Terminal 4 and international traffic at Terminal 2 for this corridor', sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport' },
       ],
       knowsAbout: [
         { name: 'Krishnapatnam Port', sameAs: 'https://en.wikipedia.org/wiki/Krishnapatnam_Port' },
@@ -2783,7 +2783,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         term: 'MAA',
         alsoKnownAs: ['Chennai International Airport', 'Meenambakkam airport'],
         definition:
-          'MAA is the IATA code for Chennai International Airport, the nearest full-service international gateway to Nellore, with domestic departures at Terminal 1, arrivals at Terminal 2 and international departures at Terminal 4.',
+          'MAA is the IATA code for Chennai International Airport, the nearest full-service international gateway to Nellore, with domestic flights at Terminal 1 and Terminal 4 and international flights at Terminal 2 (Anna International Terminal).',
         sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport',
       },
     ],
@@ -2792,10 +2792,10 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         id: 'tree-airport',
         persona: 'Catching a flight at MAA',
         branches: [
-          { condition: 'your flight is international', recommendation: 'leave Nellore five hours before departure and book to Terminal 4.' },
-          { condition: 'your flight is domestic', recommendation: 'leave 4 hr 30 min ahead and book to Terminal 1.' },
+          { condition: 'your flight is international', recommendation: 'leave Nellore five hours before departure and book to Terminal 2 (International).' },
+          { condition: 'your flight is domestic', recommendation: 'leave 4 hr 30 min ahead and book to Terminal 1 or Terminal 4 (Domestic).' },
           { condition: 'you start between 08:00 and 10:30', recommendation: 'add 45–60 minutes for the Chennai entry peak.' },
-          { condition: 'you land at MAA and need the onward leg', recommendation: 'share the flight number — waiting is tracked from actual landing at Terminal 2.' },
+          { condition: 'you land at MAA and need the onward leg', recommendation: 'share the flight number — waiting is tracked from actual landing at your arrival terminal.' },
         ],
       },
       {
@@ -2870,7 +2870,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       { period: 'Sankranti / Pongal week', scale: 'season', pattern: 'Heavy family travel in both directions across the border.', advice: 'Book three to five days ahead.' },
     ],
     travelPurposes: [
-      { purpose: 'Airport connections', who: 'Nellore business travellers, port staff and families flying from Chennai', typicalTrip: 'Nellore → MAA Terminal 1 / 4, sedan, 3 hr 30 min – 4 hr' },
+      { purpose: 'Airport connections', who: 'Nellore business travellers, port staff and families flying from Chennai', typicalTrip: 'Nellore → MAA Terminal 1 / 4 (domestic) or Terminal 2 (international), sedan, 3 hr 30 min – 4 hr' },
       { purpose: 'Port and logistics travel', who: 'Krishnapatnam shipping-line, agency and survey staff', typicalTrip: 'Port gate → Chennai city or MAA, GST-invoiced' },
       { purpose: 'Medical travel', who: 'Coastal Andhra families referred to Chennai tertiary hospitals', typicalTrip: 'Sedan or SUV with same-day waiting and return' },
       { purpose: 'Education travel', who: 'Students and faculty of Nellore medical and university campuses', typicalTrip: 'Campus → Chennai Central or MAA at semester peaks' },
@@ -3046,7 +3046,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         'City Cabs Chennai operates a 24×7 flat-fare drop taxi between Tada (Tirupati district, Andhra Pradesh) and Chennai via NH-16. The 85 km southbound corridor spans the AP-TN border, connects the Tada Falls trekking base and the adjoining Sri City Special Economic Zone to Chennai International Airport (MAA), OMR and Central/Egmore stations. Sedan is ₹3,000, SUV ₹5,200 and Tempo Traveller ₹11,500 — fully inclusive of NH-16 toll, AP-TN inter-state permit, GST and driver bata. Telugu- and Tamil-speaking drivers.',
       checklist: [
         'Note Tada pickup landmark (town, toll plaza or falls trekking base) at booking time.',
-        'Share your flight number so the driver tracks MAA arrivals in real time.',
+        'Share your flight number — flight monitoring is available for applicable pre-booked airport bookings.',
         'For 22:00–06:00 pickups budget a flat ₹250 night surcharge.',
         'Leave 3 hr 30 min before international and 2 hr 30 min before domestic MAA departures.',
         'Request a GST invoice at booking time for corporate reimbursement.',
@@ -3059,11 +3059,11 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       sedanFare: '3,200',
       suvFare: '5,400',
       passage:
-        'Tada to Chennai International Airport (MAA) is 95 km via NH-16 south to Madhavaram, the Chennai Outer Ring Road (ORR) west to Nemilichery, and the GST Road exit into the airport. Door-to-door drive time is 1 hr 55 min – 2 hr 10 min outside peak. City Cabs Chennai charges a flat ₹3,200 sedan and ₹5,400 SUV, inclusive of NH-16 toll, AP-TN inter-state permit, GST and driver bata. Tada drivers run live flight tracking so the drop lane is chosen before the vehicle reaches the airport approach road.',
+        'Tada to Chennai International Airport (MAA) is 95 km via NH-16 south to Madhavaram, the Chennai Outer Ring Road (ORR) west to Nemilichery, and the GST Road exit into the airport. Door-to-door drive time is 1 hr 55 min – 2 hr 10 min outside peak. City Cabs Chennai charges a flat ₹3,200 sedan and ₹5,400 SUV, inclusive of NH-16 toll, AP-TN inter-state permit, GST and driver bata. Flight monitoring is available for applicable pre-booked airport bookings, so the drop lane is chosen before the vehicle reaches the airport approach road.',
       terminals: [
         { terminal: 'Terminal 1 (T1)', use: 'Domestic departures (IndiGo, Air India Express, Akasa)' },
-        { terminal: 'Terminal 2 (T2)', use: 'International + domestic arrivals — shared kerbside' },
-        { terminal: 'Terminal 4 (T4)', use: 'International departures (Emirates, Singapore, Etihad, Air India, Malaysia Airlines)' },
+        { terminal: 'Terminal 2 (T2)', use: 'International departures and arrivals (Anna International Terminal)' },
+        { terminal: 'Terminal 4 (T4)', use: 'Domestic departures and arrivals' },
       ],
       buffers: {
         international: 'Leave Tada 3 hr 30 min before international departure (2 hr 10 min drive + 1 hr 20 min check-in / immigration).',
@@ -3085,7 +3085,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         {
           question: 'Which MAA terminal does the driver drop at for international flights from Tada?',
           answer:
-            'Terminal 4 (T4) is the international departures terminal for Emirates, Singapore Airlines, Etihad, Air India and Malaysia Airlines. Give the PNR when booking from Tada and the vehicle enters the T4 kerbside lane directly, avoiding a terminal-swap loop.',
+            'Terminal 2 (T2), the Anna International Terminal, handles international departures and arrivals; Terminal 1 and Terminal 4 handle domestic flights. Give the PNR when booking from Tada and the vehicle enters the correct terminal lane directly, avoiding a terminal-swap loop.',
         },
         {
           question: 'Is the AP-TN border permit included in the Tada airport fare?',
@@ -3288,7 +3288,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         audience: 'Airport travellers',
         tips: [
           'Leave Tada 3 hr 30 min before an international departure and 2 hr 30 min before a domestic one.',
-          'Share the PNR so the driver goes straight to Terminal 4 or Terminal 1 without a terminal swap.',
+          'Share the PNR so the driver goes straight to the correct terminal — Terminal 1 / Terminal 4 for domestic and Terminal 2 for international.',
         ],
       },
       {
@@ -3306,7 +3306,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         { entity: 'Andhra Pradesh', relation: 'borders Tamil Nadu at the Tada checkpost on', sameAs: 'https://en.wikipedia.org/wiki/Andhra_Pradesh' },
         { entity: 'NH-16', relation: 'runs south through Gummidipoondi and Redhills into', sameAs: 'https://en.wikipedia.org/wiki/National_Highway_16_(India)' },
         { entity: 'Chennai', relation: 'is served for departures by', sameAs: 'https://en.wikipedia.org/wiki/Chennai' },
-        { entity: 'Chennai International Airport (MAA)', relation: 'handles Terminal 1, 2 and 4 traffic for this corridor', sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport' },
+        { entity: 'Chennai International Airport (MAA)', relation: 'handles domestic traffic at Terminal 1 and Terminal 4 and international traffic at Terminal 2 for this corridor', sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport' },
       ],
       knowsAbout: [
         { name: 'Tada Falls (Ubbalamadugu Falls)', sameAs: 'https://en.wikipedia.org/wiki/Tada,_Andhra_Pradesh' },
@@ -3359,7 +3359,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         term: 'MAA',
         alsoKnownAs: ['Chennai International Airport', 'Meenambakkam airport'],
         definition:
-          'MAA is the IATA code for Chennai International Airport, the arrival and departure point for this corridor, where Terminal 1 handles domestic departures, Terminal 2 all arrivals and Terminal 4 international departures.',
+          'MAA is the IATA code for Chennai International Airport, the arrival and departure point for this corridor, where Terminal 1 and Terminal 4 handle domestic flights and Terminal 2 (Anna International Terminal) handles international flights.',
         sameAs: 'https://en.wikipedia.org/wiki/Chennai_International_Airport',
       },
       {
@@ -3374,10 +3374,10 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         id: 'tree-airport',
         persona: 'Catching a flight at MAA',
         branches: [
-          { condition: 'your flight is international', recommendation: 'leave Tada 3 hr 30 min before departure and book to Terminal 4.' },
-          { condition: 'your flight is domestic', recommendation: 'leave 2 hr 30 min ahead and book to Terminal 1.' },
+          { condition: 'your flight is international', recommendation: 'leave Tada 3 hr 30 min before departure and book to Terminal 2 (International).' },
+          { condition: 'your flight is domestic', recommendation: 'leave 2 hr 30 min ahead and book to Terminal 1 or Terminal 4 (Domestic).' },
           { condition: 'you depart between 08:00 and 10:30', recommendation: 'add 30–45 minutes for the Redhills–Madhavaram entry, or start before 06:30.' },
-          { condition: 'you land at MAA and need the return leg', recommendation: 'share the flight number — waiting is tracked from actual landing at Terminal 2.' },
+          { condition: 'you land at MAA and need the return leg', recommendation: 'share the flight number — waiting is tracked from actual landing at your arrival terminal.' },
         ],
       },
       {
@@ -3452,7 +3452,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       { period: 'October–December', scale: 'season', pattern: 'North-east monsoon slows the Redhills–Manali stretch.', advice: 'Add a 20-minute buffer to airport departures.' },
     ],
     travelPurposes: [
-      { purpose: 'Airport connections', who: 'Sri City staff, corridor families and trekkers flying out of Chennai', typicalTrip: 'Tada → MAA Terminal 1 / 4, sedan, about 2 hours' },
+      { purpose: 'Airport connections', who: 'Sri City staff, corridor families and trekkers flying out of Chennai', typicalTrip: 'Tada → MAA Terminal 1 / 4 (domestic) or Terminal 2 (international), sedan, about 2 hours' },
       { purpose: 'Industrial and shift travel', who: 'Sri City SEZ employees and vendor teams living Tada-side', typicalTrip: 'Tada → SEZ gate or Chennai city, shift-timed, GST-invoiced' },
       { purpose: 'Weekend tourism', who: 'Chennai and Bengaluru trekking groups', typicalTrip: 'Tada Falls with waiting, then Chennai drop' },
       { purpose: 'Inter-state relocation', who: 'Households moving across the AP-TN border', typicalTrip: 'Tempo Traveller with luggage, single trip' },

@@ -101,6 +101,6 @@ export const airportIntent: ClusterIntent = {
     { q: "How much is a city airport taxi in Chennai?", a: "City Cabs Chennai airport taxi minimum is ₹800 sedan / ₹1,500 SUV for the first 12 km, then ₹15/km sedan and ₹22/km SUV. Most city-area drops fall in the ₹550–₹1,200 sedan range." },
     { q: "Chromepet to airport distance?", a: "Chromepet to Chennai Airport is just 9 km / 20 minutes — the closest GST-Road suburb. Sedan ₹550, SUV ₹900, with a ₹150 night surcharge between 10 PM and 6 AM." },
     { q: "Sholinganallur and OMR to airport?", a: "Sholinganallur to MAA is 22 km (₹850 sedan); Siruseri/Navalur on OMR 28–32 km (₹1,050–₹1,150 sedan). Pre-book early-morning international departures with flight tracking." },
-    { q: "Can I get a cab from Chennai airport at any hour?", a: "Yes — City Cabs runs a 24×7 standby fleet at MAA Terminals T1, T2, T3 and T4. WhatsApp +91 84282 97982 on landing; a verified sedan or SUV is dispatched in 10–15 minutes." },
+    { q: "Can I get a cab from Chennai airport at any hour?", a: "Pre-booked airport trips are serviced 24/7, subject to booking confirmation. WhatsApp +91 84282 97982 with your flight details and a verified sedan or SUV is assigned once the booking is confirmed." },
   ],
 };

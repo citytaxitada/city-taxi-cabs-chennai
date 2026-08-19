@@ -56,7 +56,7 @@ const Sullurupeta = () => {
     },
     {
       q: "Can City Cabs pick me up immediately from Chennai Airport if I land in Sullurupeta urgently?",
-      a: "Yes. City Cabs Chennai operates a 24×7 standby fleet at Chennai Airport Terminals T1, T2, T3 and T4. If your guest, family member or executive lands at MAA and needs an urgent cab to Sullurupeta, Sri City, Tada or Naidupet, call +91 84282 97982 and a verified sedan or SUV is dispatched within 10–15 minutes.",
+      a: "Yes. City Cabs Chennai operates a 24×7 standby fleet at Chennai Airport Terminals T1 and T4 (domestic) and T2 (international). If your guest, family member or executive lands at MAA and needs an urgent cab to Sullurupeta, Sri City, Tada or Naidupet, call +91 84282 97982 and a verified sedan or SUV is dispatched within 10–15 minutes.",
     },
     {
       q: "Which route is fastest from Sullurupeta to Chennai – via Outer Ring Road or via inner city?",
@@ -427,7 +427,7 @@ const Sullurupeta = () => {
                 <div className="bg-secondary/10 p-4 rounded-lg border-l-4 border-primary">
                   <p className="font-semibold flex items-center gap-2"><ShieldCheck className="h-5 w-5 text-primary" /> Urgent cab from Chennai Airport to Sullurupeta?</p>
                   <p className="mt-2" style={{ textAlign: "justify" }}>
-                    If your guest, family member or executive lands at MAA and needs an immediate cab to Sullurupeta, Sri City or Tada, City Cabs maintains a 24×7 standby fleet at Terminals T1, T2, T3 and T4. Call <a className="text-primary font-semibold" href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a> and a verified sedan or SUV is dispatched within 10–15 minutes — even at 2 AM.
+                    If your guest, family member or executive lands at MAA and needs an immediate cab to Sullurupeta, Sri City or Tada, City Cabs maintains a 24×7 standby fleet at Terminals T1 and T4 (domestic) and T2 (international). Call <a className="text-primary font-semibold" href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a> to confirm the booking and a verified sedan or SUV is assigned.
                   </p>
                 </div>
               </CardContent>

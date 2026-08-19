@@ -28,7 +28,7 @@ const pageDescription = "MAA Chennai Airport to Pondicherry taxi — Sedan ₹3,
 
 const faqs = [
   { q: "What is the taxi fare from Chennai Airport to Pondicherry?", a: "Sedan from MAA airport to Pondicherry is ₹3,200 and SUV is ₹4,500 — both fully inclusive of toll, GST and driver bata. There is no airport-pickup surcharge, no parking fee added later." },
-  { q: "Will the driver meet me at the arrivals exit?", a: "Yes. Driver waits at the arrivals gate of Terminal 1 (Domestic) or Terminal 4 (International) holding a printed placard with your name. Driver's phone number and live photo are shared on WhatsApp 2 hours before landing." },
+  { q: "Will the driver meet me at the arrivals exit?", a: "Yes. Driver waits at the arrivals gate of Terminal 1 / Terminal 4 (Domestic) or Terminal 2 (International) holding a printed placard with your name. Driver's phone number and live photo are shared on WhatsApp 2 hours before landing." },
   { q: "Do you track international flight delays?", a: "Yes — flight tracking is complimentary. We monitor your flight number via the airline's live feed and dispatch the driver to match the actual landing time, not the scheduled time. No waiting charge for delays up to 90 minutes." },
   { q: "How long is the drive from MAA airport to Pondicherry?", a: "3 to 3.5 hours covering 155 km via ECR (recommended) or 170 km via NH-32. Drivers exit the airport on GST Road and merge onto ECR at Tambaram or take NH-32 directly based on live traffic." },
   { q: "Do you accept international credit cards for airport pickups?", a: "Yes — Visa, Mastercard, American Express, Apple Pay and Google Pay are accepted at a transparent 4% gateway surcharge. UPI and INR cash are zero-surcharge." },
@@ -137,7 +137,7 @@ const ChennaiAirportToPondicherryTaxi = () => {
           <section className="py-8 bg-background border-b">
             <div className="container mx-auto px-4">
               <div className="max-w-4xl mx-auto text-sm md:text-base text-muted-foreground text-justify">
-                Landing at MAA and need a <strong>Chennai Airport to Pondicherry drop taxi service</strong>? Driver waits at the arrivals exit of Terminal 1 (Domestic) or Terminal 4 (International) with a printed name placard, complimentary flight tracking and 60-minute free waiting. Many international guests search "<strong>cab near me</strong>" right after immigration — pre-book on WhatsApp and you skip the queue, the airport tout markup, and the surge pricing. Mahabalipuram lunch stop is on the house.
+                Landing at MAA and need a <strong>Chennai Airport to Pondicherry drop taxi service</strong>? Driver waits at the arrivals exit of Terminal 1 / Terminal 4 (Domestic) or Terminal 2 (International) with a printed name placard, complimentary flight tracking and 60-minute free waiting. Many international guests search "<strong>cab near me</strong>" right after immigration — pre-book on WhatsApp and you skip the queue, the airport tout markup, and the surge pricing. Mahabalipuram lunch stop is on the house.
               </div>
             </div>
           </section>
@@ -187,7 +187,7 @@ const ChennaiAirportToPondicherryTaxi = () => {
                 <h2 className="text-2xl md:text-3xl font-bold mb-6 flex items-center gap-2"><Globe className="h-6 w-6 text-primary" /> What International Travellers Get</h2>
                 <div className="grid md:grid-cols-2 gap-3">
                   {[
-                    "Driver placard with your name at arrivals exit",
+                    "Driver placard with your name at the current airport pickup point",
                     "Free flight tracking — driver adjusts for delays",
                     "60-min waiting included (international) · 30-min (domestic)",
                     "English-speaking driver on request, no extra cost",
