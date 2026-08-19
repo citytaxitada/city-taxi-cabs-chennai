@@ -1,0 +1,15 @@
+source_sheet,month,candidate_rows,exact_duplicates,uncertain_duplicates,cancelled,pending,refunded,defensible_trips,defensible_total_amount_inr
+"December 2022",12,69,0,1,1,0,0,68,344120
+"November22",11,185,0,3,2,0,0,183,579072
+"October 22",10,138,7,3,0,0,0,131,428970
+"September 2022",9,223,1,5,0,0,0,222,570592
+"August 2022",8,250,2,7,4,0,0,244,784907
+"Motherson",,0,0,0,0,0,0,0,0
+"July 2022",7,202,13,5,0,0,0,189,428901
+"June 2022",6,23,0,0,0,0,0,23,59450
+"Sathish",,0,0,0,0,0,0,0,0
+"May 2022",5,229,1,2,0,0,0,228,674800
+"April",4,191,1,4,1,0,0,189,569577
+"March",3,336,3,5,2,0,0,331,1085573
+"Feb22",2,272,2,0,0,0,0,270,835396
+"Breakup 2022",,0,0,0,0,0,0,0,0
