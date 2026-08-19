@@ -1,0 +1,69 @@
+# Targeted Chennai Airport Hub GEO/AIO Enhancement — `/airport-transfers` only
+
+One implementation pass on the existing airport hub. No new URLs, no new pages, no fare changes, no schema/rating/review changes, no locality intents added.
+
+## What the audit actually measures (confirmed by reading the script)
+
+`scripts/audit-airport-ai-retrieval.mjs` scores the **prerendered `dist/` HTML** of the owning URL:
+
+- Answerability 2 requires **all** of the cluster's evidence tokens in the page text **and** at least one of them inside an `<h2>`/`<h3>`.
+- Answerability 1 = half the tokens present, no qualifying heading.
+
+Token sets for the eight owned intents:
+
+```text
+AP-01  C01  west mlcp · pickup · driver
+AP-03  C03  terminal 1 · terminal 2 · terminal 4
+AP-04  C04  ₹ · fare · sedan            (already 2/2 — untouched)
+AP-06  C07  24/7 · night
+AP-09  C13  book · whatsapp · call
+AP-10  C14  compare · one way · round trip
+AP-12  C17  prm · senior · kerb
+AP-13  C18  verified driver · driver · safe
+```
+
+Every token above is satisfiable from facts already verified in `src/data/airportFacts.ts` and existing City Cabs operational facts. Nothing needs to be invented.
+
+## Approach
+
+### 1. New answer data module — `src/data/airportAnswers.ts`
+
+Seven answer-first entries (AP-01, AP-03, AP-06, AP-09, AP-10, AP-12, AP-13), each: question-style heading, 1–2 sentence direct answer, then supporting bullets. All airport facts are imported from `airportFacts.ts` (terminal summary, West MLCP guidance, PRM exception, meet procedure, flight monitoring scope, availability scope, charge disclosure) — the constants are not restated inline and not edited. AAI-sourced statements carry natural attribution ("According to the Airports Authority of India (AAI) …"); City Cabs procedure is stated separately as our own process.
+
+Heading wording is chosen so the required token lands in the heading, e.g.:
+
+- "Where do I meet my pre-booked cab at Chennai Airport?" (pickup) — West MLCP, connected terminals, ground-floor counters, PRM kerb exception.
+- "Which Chennai Airport terminal — Terminal 1, Terminal 2 or Terminal 4?" — AAI allocation only, no bay/floor/gate invention.
+- "Are Chennai Airport pickups available at midnight and through the night?" — pre-booked 24/7 subject to confirmation; explicitly not on-demand dispatch.
+- "How to book a Chennai Airport taxi — online, WhatsApp or call" — only the real booking steps.
+- "Prepaid airport taxi compared with a pre-booked private cab (one way or round trip)" — no authorised-operator claim.
+- "Wheelchair, PRM and senior-citizen airport pickup" — kerb exception fact + "mention accessibility needs at booking so the team can coordinate".
+- "Your driver at international arrivals — verified, safe, and how you are contacted" — driver/vehicle details via the booking process, verification and training as City Cabs operational facts, no unlimited-waiting or auto-tracking claim.
+
+### 2. Render it on the page — `src/pages/AirportTransfers.tsx`
+
+Insert one static `<section id="airport-answers">` high on the page (above the existing "Why Choose" block, below the hero/fare summary), mapping the module to real `<h2>`/`<h3>` + paragraph markup. No accordion, dialog or tab — plain always-visible DOM so hydrated HTML matches the prerendered surface. Existing fare content (AP-04) is left exactly as-is.
+
+### 3. Mirror into prerendered HTML — `scripts/vite-plugin-prerender.mjs`
+
+The prerenderer builds crawler HTML from `STATIC_PAGE_META`, so React-only content is invisible to the audit. Add an optional `answers: [{ heading, answer, points[] }]` field, render it as `<h2>` + `<p>` + `<ul>` inside the existing prerendered body block, and populate it for `/airport-transfers` from the same source strings. Only the `/airport-transfers` entry gains the field; title/description/h1/fares are unchanged.
+
+## Verification (in this order)
+
+1. `npm run build`.
+2. Grep `dist/airport-transfers/index.html` and `dist/airport-transfers.html` for every required token and each new heading.
+3. Assert absence of: ₹185, obsolete terminal mappings, flag pole / arrival-gate pickup, "live/real-time flight tracking", "auto-adjusts", standby-fleet / guaranteed-dispatch wording, any airport-specific review or rating claim.
+4. `node scripts/audit-airport-regression.mjs`.
+5. `node scripts/audit-schema-rating-duplication.mjs`, `scripts/audit-pricing-consistency.mjs`, `scripts/audit-sitemap-canonicals.mjs`.
+6. `node scripts/audit-airport-ai-retrieval.mjs` and record before/after for AP-01, 03, 04, 06, 09, 10, 12, 13.
+
+If any of the eight stays below 2, it is reported with the exact missing element and gap class (content / evidence / retrieval) — no second rewrite, and no invented fact to chase the score.
+
+## Files touched
+
+- `src/data/airportAnswers.ts` (new)
+- `src/pages/AirportTransfers.tsx` (one new section)
+- `scripts/vite-plugin-prerender.mjs` (optional `answers` renderer + data for one route)
+- `audits/fact-register-v1.0/13-*` regenerated by the re-run
+
+Not touched: `src/data/airportFacts.ts`, canonicals, navigation, sitemaps, schema architecture, fares, any other page.
