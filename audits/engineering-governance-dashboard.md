@@ -1,6 +1,6 @@
 # Engineering Governance Dashboard
 
-_Generated: 2026-08-19T13:10:09.362Z_
+_Generated: 2026-08-19T15:33:49.353Z_
 
 | Area | Status |
 |---|:---:|
@@ -16,7 +16,7 @@ _Generated: 2026-08-19T13:10:09.362Z_
 
 - Budget report: `audits/perf-budget-report.md` (age: 0h ago)
 - Rows FAIL: 0, WARN: 0, DRIFT: 1
-- Baseline: `audits/perf-budget-baseline.json` (age: 3h ago)
+- Baseline: `audits/perf-budget-baseline.json` (age: 0h ago)
 - Baseline updates require `APPROVE_BASELINE=1` (manual governance gate).
 
 ## SEO — 🟢 OK
@@ -32,13 +32,13 @@ _Generated: 2026-08-19T13:10:09.362Z_
 
 ## Entity Integrity — 🟢 OK
 
-- Entity audit: `audits/entity-audit.csv` (age: 3h ago, rows: 247)
+- Entity audit: `audits/entity-audit.csv` (age: 0h ago, rows: 247)
 - Entity budget rules (Organization=1, WebSite=1, no duplicate @id) enforced by audit-entity.mjs.
 
 ## Content Freshness — 🟢 OK
 
-- Registry report: `audits/content-freshness-report.csv` (age: 3h ago, rows: 17)
-- Legacy freshness: `audits/freshness-report.csv` (age: 3h ago)
+- Registry report: `audits/content-freshness-report.csv` (age: 0h ago, rows: 17)
+- Legacy freshness: `audits/freshness-report.csv` (age: 0h ago)
 
 ## Accessibility & Security — ⚪ MANUAL
 
