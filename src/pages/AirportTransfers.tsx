@@ -15,6 +15,7 @@ import { supabase } from "@/integrations/supabase/client";
 import QueryIntentBlock from "@/components/seo/QueryIntentBlock";
 import { airportIntent } from "@/data/clusterQueryIntent";
 import { buildGbpLocalBusiness } from "@/lib/gbpLocalBusiness";
+import { AIRPORT_ANSWERS } from "@/data/airportAnswers";
 const Footer = lazy(() => import("@/components/Footer"));
 
 interface District {
