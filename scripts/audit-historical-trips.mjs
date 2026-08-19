@@ -416,6 +416,13 @@ md.push("| Trip type | Trips |");
 md.push("| --- | --- |");
 for (const [c, n] of typeSplit) md.push(`| ${c} | ${n} |`);
 md.push("");
+{
+  const misaligned = allTrips.filter((t) => /^\d+(\.\d+)?$/.test(t.cab) || /^\d{3,}$/.test(t.tripType));
+  md.push("### Data-quality note — column misalignment");
+  md.push("");
+  md.push(`**${fmt(misaligned.length)}** counted rows carry a numeric value where a text value is expected (a number in \`Cab Type\`, or a fare-like number in \`Trip Type\`). These rows are genuine trips whose columns were entered one position out in the original workbook — most are concentrated in \`Jan22\`, whose header row was itself overwritten by data. They are counted (date + route are intact) and reported here, not corrected. Per-field breakdowns above inherit this noise.`);
+  md.push("");
+}
 md.push("## 10. Evidence strength");
 md.push("");
 md.push("| Dimension | Assessment |");
