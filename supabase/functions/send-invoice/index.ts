@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { Resend } from "https://esm.sh/resend@4.0.0";
+import { getFrom } from "../_shared/email-sender.ts";
 
 const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
 const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
@@ -82,7 +83,7 @@ serve(async (req) => {
 
     // Send email with invoice
     const { data, error } = await resend.emails.send({
-      from: "City Cabs Chennai <booking@cabschennai.in>",
+      from: getFrom("City Cabs Chennai"),
       to: [booking.customer_email],
       subject: `Tax Invoice - Booking ${booking.booking_reference}`,
       html: invoiceHtml,

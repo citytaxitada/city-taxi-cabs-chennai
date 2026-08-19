@@ -1,5 +1,6 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import { getFrom } from "../_shared/email-sender.ts";
 
 const SITE = 'https://cabschennai.in';
 const SITE_ENC = encodeURIComponent(SITE + '/');
@@ -121,7 +122,7 @@ Deno.serve(async (req) => {
             'X-Connection-Api-Key': RESEND_API_KEY,
           },
           body: JSON.stringify({
-            from: 'City Cabs SEO <onboarding@resend.dev>',
+            from: getFrom("City Cabs SEO"),
             to: [ALERT_TO],
             subject: `[SEO Alert] ${failed.length} sitemap/indexing check(s) failed`,
             html,

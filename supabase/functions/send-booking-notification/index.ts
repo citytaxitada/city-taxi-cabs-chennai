@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { Resend } from "https://esm.sh/resend@4.0.0";
+import { getFrom } from "../_shared/email-sender.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -369,7 +370,7 @@ serve(async (req) => {
 
     // Send to admin
     const { error: adminEmailError } = await resend.emails.send({
-      from: "City Cabs Chennai <booking@cabschennai.in>",
+      from: getFrom("City Cabs Chennai"),
       to: ["booking@cabschennai.in"],
       subject: `🚨 New Booking #${bookingData.booking_reference} - ${bookingData.customer_name} - ${formattedFare}`,
       html: adminEmailHtml,
@@ -509,7 +510,7 @@ serve(async (req) => {
     `;
 
     const { error: customerEmailError } = await resend.emails.send({
-      from: "City Cabs Chennai <booking@cabschennai.in>",
+      from: getFrom("City Cabs Chennai"),
       to: [bookingData.customer_email],
       subject: `✓ Booking Confirmed - ${bookingData.booking_reference} | City Cabs Chennai`,
       html: customerEmailHtml,
