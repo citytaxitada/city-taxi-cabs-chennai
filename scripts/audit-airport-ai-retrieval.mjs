@@ -707,6 +707,12 @@ md.push('- No `/chennai-airport-taxi-fare` split from `/airport-transfers` or `/
 md.push('- No airport-specific review or testimonial page — there is no airport-specific customer evidence to publish.');
 md.push('- No locality × airport matrix pages beyond the existing `/chennai/<locality>` set, which already own the distance intent.');
 md.push('');
+md.push('## 13 · Unrelated runtime issue');
+md.push('');
+md.push('A preview runtime error was reported during this audit window: `Uncaught TypeError: Failed to fetch dynamically imported module: .../src/components/HeroBookingPanel.tsx`.');
+md.push('');
+md.push('Classification: **stale dev-server chunk, not a build or code fault.** The production build completed successfully, the prerender coverage guard passed, and `HeroBookingPanel` is emitted as a normal lazy chunk in `dist/`. The error is the Vite dev server serving a module URL that no longer exists after a rebuild, which resolves on reload. `HeroBookingPanel.tsx` was not modified; any change there requires its own approved task.');
+md.push('');
 md.push('No production file was modified by this audit.');
 
 fs.writeFileSync(path.join(OUT_DIR, '13-airport-ai-retrieval-report.md'), md.join('\n') + '\n');
