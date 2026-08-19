@@ -159,7 +159,7 @@ const ReliableCabBookingServiceAlias = () => {
             <div className="container max-w-4xl">
               <h2 className="text-2xl font-bold mb-4">Why customers trust this service</h2>
               <p className="text-muted-foreground mb-4">
-                Operating since 2015, City Cabs Chennai has dispatched 1.8 lakh+ rides for
+                Operating since 2015, City Cabs Chennai has served
                 tech parks on OMR, schools across Anna Nagar and Adyar, the Sri City SEZ
                 workforce, NRI travellers landing at MAA and families heading to Tirupati
                 for darshan. A 4.8/5 rating across 76 Google reviews reflects
