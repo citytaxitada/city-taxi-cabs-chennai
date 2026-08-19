@@ -86,6 +86,75 @@ const STATIC_PAGE_META = {
       { question: 'Pallikaranai to Airport distance?', answer: 'Pallikaranai to Chennai Airport is 16 km / 30–40 minutes via Velachery–Tambaram Road. Sedan ₹700, SUV ₹1,050.' },
       { question: 'Do you serve Sholinganallur and OMR airport transfers?', answer: 'Yes — Sholinganallur to MAA is 22 km (₹850 sedan); Siruseri/Navalur 28–32 km (₹1,050–₹1,150). Pre-book for early-morning international departures with flight tracking.' },
     ],
+    // Answer-first passages mirrored from src/data/airportAnswers.ts so the
+    // crawler-visible HTML carries the same answers as the React page.
+    // Keep the two in sync; facts originate in src/data/airportFacts.ts.
+    answers: [
+      {
+        heading: 'How do I get an airport taxi in Chennai, and where is the pickup?',
+        answer: 'City Cabs Chennai provides pre-booked Chennai Airport (MAA) taxi pickup and drop, confirmed in advance rather than hailed on arrival. Once a booking is confirmed, your driver contacts you and the pickup follows the current airport instructions for West MLCP.',
+        points: [
+          'For pre-booked cab pickup, follow the current airport pickup instructions provided for West MLCP. The terminals are connected to West MLCP, cab and taxi service counters are near the West MLCP ground-floor entrance, and buggy assistance is available.',
+          'City Cabs shares the driver name and contact number before pickup; the driver contacts you on arrival and follows the current airport pickup instructions.',
+          'Pre-booked airport trips are serviced 24/7, subject to booking confirmation.',
+          'Any applicable airport parking, entry or other access charge will be disclosed in the quotation where applicable.',
+        ],
+      },
+      {
+        heading: 'Which Chennai Airport terminal — Terminal 1, Terminal 2 or Terminal 4?',
+        answer: 'According to the Airports Authority of India (AAI), Chennai Airport (MAA) operates Terminal 1 and Terminal 4 for domestic flights and Terminal 2 (Anna International Terminal) for international flights. Tell us your terminal when booking so the driver plans the correct approach.',
+        points: [
+          'Terminal 1 — Domestic (AAI current allocation).',
+          'Terminal 2 (Anna International Terminal) — International (AAI current allocation).',
+          'Terminal 4 — Domestic (AAI current allocation).',
+          'PRM and senior-citizen passengers may continue to be picked up at the arrival kerb.',
+        ],
+      },
+      {
+        heading: 'Are Chennai Airport pickups available at midnight and through the night?',
+        answer: 'Yes, for pre-booked trips. Pre-booked airport trips are serviced 24/7, subject to booking confirmation. A late-night or early-morning airport pickup should therefore be booked and confirmed in advance — 24/7 here means round-the-clock service on confirmed bookings, not guaranteed on-the-spot dispatch at the terminal.',
+        points: [
+          'Book ahead for night and pre-dawn departures so the vehicle and driver are confirmed before the trip.',
+          'Flight monitoring is available for applicable pre-booked airport bookings using the flight details you provide.',
+          'Any applicable night-time charge is shown in the quotation before you confirm.',
+        ],
+      },
+      {
+        heading: 'How to book a Chennai Airport taxi — online, WhatsApp or call',
+        answer: 'Book online through the booking form on this site, on WhatsApp, or by calling +91 84282 97982. You receive a booking confirmation, and driver and vehicle details are shared before the pickup.',
+        points: [
+          'Enter your pickup and drop addresses.',
+          'Choose the date, time and vehicle type (sedan, SUV or larger).',
+          'Add your flight number where applicable.',
+          'Confirm the booking and receive your confirmation.',
+        ],
+      },
+      {
+        heading: 'Airport prepaid taxi compared with a pre-booked private cab (one way or round trip)',
+        answer: 'City Cabs Chennai is a pre-booked private cab service, not an airport-operated prepaid taxi counter. You reserve the vehicle in advance at a quoted fare, as a one way drop or a round trip, instead of joining a prepaid queue on arrival.',
+        points: [
+          'Prepaid taxi counters at the airport are operated by the airport / licensed counter operators, and their rules and fares are set by them.',
+          'A pre-booked City Cabs trip is confirmed before you land, with the fare quoted up front for one way or round trip travel.',
+        ],
+      },
+      {
+        heading: 'Wheelchair, PRM and senior-citizen pickup at Chennai Airport',
+        answer: 'Under the current airport arrangement, PRM and senior-citizen passengers may continue to be picked up at the arrival kerb. That is an airport rule, and it applies alongside the standard pre-booked pickup arrangement.',
+        points: [
+          'Please mention accessibility requirements when booking so the City Cabs team can coordinate the appropriate pickup procedure.',
+          'Buggy assistance inside the airport is provided by the airport, not by City Cabs.',
+        ],
+      },
+      {
+        heading: 'Your driver at international arrivals — verified driver, safe travel, and how you are contacted',
+        answer: 'Driver and vehicle details are shared through the City Cabs booking process before pickup, and the driver contacts you on arrival. Waiting and coordination are subject to your confirmed booking and the conditions applicable to it.',
+        points: [
+          'Every chauffeur completes a police-verified background check before onboarding.',
+          'Drivers are trained on passenger safety and courtesy; vehicles are commercially permitted and insured.',
+          'Flight monitoring is available for applicable pre-booked airport bookings using the flight details you provide.',
+        ],
+      },
+    ],
   },
   '/cab-booking-chennai': { title: 'Cab Booking Chennai ₹15/km | Verified Drivers · 24/7', description: 'Book Chennai cabs online in 30 sec. Airport ₹800, outstation ₹15/km, local 8hr ₹1,800. GPS tracked, verified drivers, instant WhatsApp confirmation.', h1: 'Cab Booking in Chennai' },
   '/round-trip-taxi-chennai': { title: 'Round Trip Taxi Chennai ₹14/km | 250km/day All-Inclusive', description: 'Round trip cab from Chennai — sedan ₹14/km, SUV ₹18/km, 250km/day included, driver bata covered. Temple tours, weekend trips. WhatsApp book 24/7.', h1: 'Round Trip Taxi from Chennai' },
@@ -513,6 +582,10 @@ function renderHtml(template, url, meta, hubBlock, today, opts = {}) {
   const highlightsList = (meta.highlights || []).map(h => `<li>${escHtml(h)}</li>`).join('');
   const faqsList = (meta.faqs || []).slice(0, 6)
     .map(f => `<section><h3>${escHtml(f.question)}</h3><p>${escHtml(f.answer)}</p></section>`).join('');
+  // Answer-first passages (heading + direct answer immediately after it).
+  const answersList = (meta.answers || [])
+    .map(a => `<section><h2 style="font-size:1.25rem;font-weight:700;color:#1e3a5f;margin:1.5rem 0 0.5rem">${escHtml(a.heading)}</h2><p style="color:#374151;line-height:1.6;margin:0 0 0.75rem">${escHtml(a.answer)}</p>${(a.points || []).length ? `<ul style="color:#374151;line-height:1.7;padding-left:1.25rem;margin:0">${(a.points || []).map(p => `<li>${escHtml(p)}</li>`).join('')}</ul>` : ''}</section>`)
+    .join('');
 
   const fallback = `
       <div style="max-width:1280px;margin:0 auto;padding:1.5rem 1rem;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
@@ -524,6 +597,7 @@ function renderHtml(template, url, meta, hubBlock, today, opts = {}) {
         <p style="color:#6b7280;font-size:0.875rem;margin:0 0 1rem">Last updated: <time datetime="${today}">${today}</time></p>
         <p style="color:#374151;line-height:1.6;margin:0 0 1.25rem">${escHtml(meta.intro)}</p>
         ${highlightsList ? `<ul style="color:#374151;line-height:1.8;padding-left:1.25rem;margin:0 0 1.5rem">${highlightsList}</ul>` : ''}
+        ${answersList}
         <p style="color:#374151;margin:0 0 1.5rem">Call <a href="tel:+918428297982" style="color:#4285F4;font-weight:600">+91 84282 97982</a> or email <a href="mailto:booking@cabschennai.in" style="color:#4285F4">booking@cabschennai.in</a> to book.</p>
         ${faqsList ? `<section><h2 style="font-size:1.5rem;font-weight:700;color:#1e3a5f;margin:1.5rem 0 1rem">Frequently Asked Questions</h2>${faqsList}</section>` : ''}
         ${STATIC_NOSCRIPT_HUB}

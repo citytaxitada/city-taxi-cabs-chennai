@@ -75,19 +75,19 @@ Clusters represented in the core 30: **13 / 18**. Clusters with zero harvested p
 
 | ID | Prompt | Cluster | Owning URL | Ans | Ev | Gap | Priority |
 |---|---|---|---|---|---|---|---|
-| AP-01 | airport taxi chennai | C01 | `/airport-transfers` | 0 | 2 | A — content gap | P0 |
+| AP-01 | airport taxi chennai | C01 | `/airport-transfers` | 2 | 2 | E — no gap | P2 |
 | AP-02 | tambaram railway station to airport | C02 | `/chennai/tambaram` | 0 | 2 | A — content gap | P0 |
-| AP-03 | chennai airport cab pickup point | C03 | `/airport-transfers` | 0 | 0 | A — content gap | P0 |
+| AP-03 | chennai airport cab pickup point | C03 | `/airport-transfers` | 2 | 2 | E — no gap | P2 |
 | AP-04 | airport taxi chennai charges | C04 | `/airport-transfers` | 2 | 2 | E — no gap | P2 |
 | AP-05 | velachery to airport distance | C06 | `/chennai/velachery` | 0 | 0 | A — content gap | P0 |
-| AP-06 | airport pickup midnight chennai | C07 | `/airport-transfers` | 1 | 2 | D — retrieval/extractability gap | P1 |
+| AP-06 | airport pickup midnight chennai | C07 | `/airport-transfers` | 2 | 2 | E — no gap | P2 |
 | AP-07 | sullurpeta to chennai airport cab for a 6 am flight | C08 | `/chennai-airport-drop-taxi` | 0 | 0 | A — content gap | P0 |
 | AP-08 | reliable cab chennai airport to pondicherry, arriving 22:00, 3 pax | C09 | `/chennai-airport-to-pondicherry-taxi` | 1 | 2 | D — retrieval/extractability gap | P1 |
-| AP-09 | book airport transfer taxi in chennai | C13 | `/airport-transfers` | 1 | 2 | D — retrieval/extractability gap | P1 |
-| AP-10 | airport prepaid taxi chennai | C14 | `/airport-transfers` | 1 | 2 | D — retrieval/extractability gap | P1 |
+| AP-09 | book airport transfer taxi in chennai | C13 | `/airport-transfers` | 2 | 2 | E — no gap | P2 |
+| AP-10 | airport prepaid taxi chennai | C14 | `/airport-transfers` | 2 | 2 | E — no gap | P2 |
 | AP-11 | taxi service from chennai airport to pondicherry | C15 | `/chennai-airport-to-pondicherry-taxi` | 2 | 2 | E — no gap | P2 |
-| AP-12 | wheelchair pickup chennai airport | C17 | `/airport-transfers` | 0 | 0 | A — content gap | P0 |
-| AP-13 | airport pickup driver chennai chennai airport international arrivals with waiting | C18 | `/airport-transfers` | 0 | 0 | A — content gap | P0 |
+| AP-12 | wheelchair pickup chennai airport | C17 | `/airport-transfers` | 2 | 2 | E — no gap | P2 |
+| AP-13 | airport pickup driver chennai chennai airport international arrivals with waiting | C18 | `/airport-transfers` | 2 | 2 | E — no gap | P2 |
 | AP-14 | pallikaranai to airport distance | C06 | `/chennai/pallikaranai` | 0 | 0 | A — content gap | P0 |
 | AP-15 | porur to airport distance | C06 | `/chennai/porur` | 1 | 2 | D — retrieval/extractability gap | P1 |
 | AP-16 | chromepet to airport distance | C06 | `/chennai/chromepet` | 0 | 0 | A — content gap | P0 |
@@ -108,11 +108,11 @@ Clusters represented in the core 30: **13 / 18**. Clusters with zero harvested p
 
 ## 5 · Answerability
 
-Mean answerability across the core 30: **0.40 / 2**. Mean evidence: **0.80 / 2**.
+Mean answerability across the core 30: **0.77 / 2**. Mean evidence: **1.00 / 2**.
 
-- Score 2 (answer-first, in a heading, with the required entity/number): 3
-- Score 1 (answer present but buried in prose): 6
-- Score 0 (not answerable from the owning page): 21
+- Score 2 (answer-first, in a heading, with the required entity/number): 10
+- Score 1 (answer present but buried in prose): 3
+- Score 0 (not answerable from the owning page): 17
 
 Scoring ran against the current prerendered `dist/` output.
 
@@ -122,7 +122,7 @@ This audit scores the **crawler-visible prerendered surface**: the static HTML e
 
 | URL | Prerendered text (chars) | H2/H3 headings |
 |---|---|---|
-| `/airport-transfers` | 7490 | 14 |
+| `/airport-transfers` | 11845 | 21 |
 | `/chennai/tambaram` | 6274 | 11 |
 | `/chennai/velachery` | 6282 | 11 |
 | `/chennai-airport-drop-taxi` | 5495 | 7 |
@@ -156,17 +156,17 @@ Three evidence layers were scored separately, and never blended:
 
 ## 8 · Retrieval and extractability
 
-5 of the core 30 fail on extractability alone: the correct answer exists in the page text but is not carried by a heading and does not open the relevant section. For AI retrieval this is functionally identical to not having the answer, and it is the cheapest class of fix in the whole audit because no new facts are needed.
+2 of the core 30 fail on extractability alone: the correct answer exists in the page text but is not carried by a heading and does not open the relevant section. For AI retrieval this is functionally identical to not having the answer, and it is the cheapest class of fix in the whole audit because no new facts are needed.
 
 ## 9 · Gap classification
 
 | Gap type | Core prompts |
 |---|---|
-| A · content gap | 21 |
+| A · content gap | 17 |
 | B · evidence gap | 0 |
 | C · entity/authority gap | 0 |
-| D · retrieval/extractability gap | 5 |
-| E · no gap | 4 |
+| D · retrieval/extractability gap | 2 |
+| E · no gap | 11 |
 
 Gap C is recorded once at corpus level (section 7) rather than per prompt, because it is a property of how the hub attributes airport facts, not of any individual question.
 
@@ -187,15 +187,11 @@ The pattern is consistent: competitors do not have better airport knowledge, the
 
 ## 11 · Priority backlog
 
-P0 (not answerable today): 21 · P1 (buried answer): 6 · P2 (answerable, refine): 3
+P0 (not answerable today): 17 · P1 (buried answer): 3 · P2 (answerable, refine): 10
 
-- **P0 AP-01** — airport taxi chennai → /airport-transfers. A — content gap. Missing: west mlcp, driver.
 - **P0 AP-02** — tambaram railway station to airport → /chennai/tambaram. A — content gap. Missing: departure, terminal.
-- **P0 AP-03** — chennai airport cab pickup point → /airport-transfers. A — content gap. Missing: terminal 1, terminal 2, terminal 4.
 - **P0 AP-05** — velachery to airport distance → /chennai/velachery. A — content gap. Missing: km, minutes.
 - **P0 AP-07** — sullurpeta to chennai airport cab for a 6 am flight → /chennai-airport-drop-taxi. A — content gap. Missing: early morning, advance.
-- **P0 AP-12** — wheelchair pickup chennai airport → /airport-transfers. A — content gap. Missing: prm, senior, kerb.
-- **P0 AP-13** — airport pickup driver chennai chennai airport international arrivals with waiting → /airport-transfers. A — content gap. Missing: verified driver, driver, safe.
 - **P0 AP-14** — pallikaranai to airport distance → /chennai/pallikaranai. A — content gap. Missing: km, minutes.
 - **P0 AP-16** — chromepet to airport distance → /chennai/chromepet. A — content gap. Missing: km, minutes.
 - **P0 AP-17** — chennai airport to pondicherry distance → /travel-guide. A — content gap. Missing: km, minutes.
@@ -204,10 +200,14 @@ P0 (not answerable today): 21 · P1 (buried answer): 6 · P2 (answerable, refine
 - **P0 AP-20** — chennai airport to thiruvanmiyur distance → /chennai/thiruvanmiyur. A — content gap. Missing: km, minutes.
 - **P0 AP-21** — perungudi to airport distance → /chennai/perungudi. A — content gap. Missing: km, minutes.
 - **P0 AP-22** — kk nagar to airport distance → /chennai/kk-nagar. A — content gap. Missing: km, minutes.
+- **P0 AP-23** — chennai airport to velachery distance → /chennai/velachery. A — content gap. Missing: km, minutes.
+- **P0 AP-24** — adyar to airport distance → /chennai/adyar. A — content gap. Missing: km, minutes.
+- **P0 AP-25** — airport to velachery distance → /chennai/velachery. A — content gap. Missing: km, minutes.
+- **P0 AP-26** — chennai airport to perungudi distance → /chennai/perungudi. A — content gap. Missing: km, minutes.
 
 ## 12 · Verdict
 
-`/airport-transfers` **is** the correct primary airport authority page and is factually ready to be one: after the P0/P1 correction sprint its terminal, pickup, charge and monitoring statements are consistent with `airportFacts.ts`. It is **not yet** retrieval-ready, because 27 of the core 30 intents cannot be answered from it in an extractable form. The remedy is presentation and evidence attribution on the existing URL, not new pages.
+`/airport-transfers` **is** the correct primary airport authority page and is factually ready to be one: after the P0/P1 correction sprint its terminal, pickup, charge and monitoring statements are consistent with `airportFacts.ts`. It is **not yet** retrieval-ready, because 20 of the core 30 intents cannot be answered from it in an extractable form. The remedy is presentation and evidence attribution on the existing URL, not new pages.
 
 ### URLs that should NOT be created
 

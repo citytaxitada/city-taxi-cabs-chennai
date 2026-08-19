@@ -1,6 +1,6 @@
 # Performance Budget Report
 
-_Generated: 2026-08-19T15:51:14.200Z_
+_Generated: 2026-08-19T16:54:07.414Z_
 
 | Artifact | Current | Baseline | Ceiling | Mode | Status |
 |---|---:|---:|---:|:---:|:---:|
@@ -23,8 +23,8 @@ APPROVE_BASELINE=1 node scripts/audit-perf-budget.mjs
 ```
 
 Top 5 largest per-route HTML files (of 509):
+- `airport-transfers/index.html` — 55.0 KB
 - `gummidipoondi-to-chennai-taxi/index.html` — 49.9 KB
 - `sricity-to-chennai-taxi/index.html` — 49.6 KB
 - `sri-city/index.html` — 49.3 KB
 - `chennai-to-tada-taxi/index.html` — 49.2 KB
-- `service-network/index.html` — 49.1 KB
