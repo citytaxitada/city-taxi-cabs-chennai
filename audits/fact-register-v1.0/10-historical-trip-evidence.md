@@ -15,25 +15,23 @@ Generated 2026-08-19 · source workbook `2022.xlsx` · audit-only, no production
 | `August 2022` | 1238 × 27 | TRIP SHEET | Canonical trip header found at row 1; side-block present in columns O–27 (excluded from trip region) |
 | `Thermax` | 0 × 0 | AUXILIARY | Empty sheet (named after a corporate account) |
 | `Sheet8` | 870 × 27 | AUXILIARY | Quotation draft (corporate sedan requirement) — not confirmed trips |
-| `Motherson` | 1008 × 27 | TRIP SHEET | Canonical trip header found at row 4; side-block present in columns O–27 (excluded from trip region) |
+| `Motherson` | 1008 × 27 | AUXILIARY | Corporate working sheet — no trip header row (carries a trip-like header at row 4; reported, NOT counted) |
 | `Expenses` | 1014 × 25 | AUXILIARY | Expense ledger — not trips |
 | `July 2022` | 1104 × 21 | TRIP SHEET | Canonical trip header found at row 1; side-block present in columns O–21 (excluded from trip region) |
 | `June 2022` | 995 × 23 | TRIP SHEET | Canonical trip header found at row 1; side-block present in columns O–23 (excluded from trip region) |
 | `2022 Kokilammal Mango Farms` | 1001 × 14 | AUXILIARY | Agricultural record — unrelated to transport |
-| `Sathish` | 882 × 19 | TRIP SHEET | Canonical trip header found at row 4; side-block present in columns O–19 (excluded from trip region) |
+| `Sathish` | 882 × 19 | AUXILIARY | Driver working sheet — no trip header row (carries a trip-like header at row 4; reported, NOT counted) |
 | `May 2022` | 1237 × 24 | TRIP SHEET | Canonical trip header found at row 1; side-block present in columns O–24 (excluded from trip region) |
 | `Nadi` | 1000 × 3 | AUXILIARY | Personal / unrelated record |
 | `April` | 1216 × 23 | TRIP SHEET | Canonical trip header found at row 1; side-block present in columns O–23 (excluded from trip region) |
 | `March` | 1362 × 29 | TRIP SHEET | Canonical trip header found at row 1; side-block present in columns O–29 (excluded from trip region) |
 | `Sheet25` | 0 × 0 | AUXILIARY | Untitled working sheet |
 | `Feb22` | 1247 × 28 | TRIP SHEET | Canonical trip header found at row 1; side-block present in columns O–28 (excluded from trip region) |
-| `Jan22` | 1147 × 26 | AUXILIARY | No trip header row — not counted as trips |
+| `Jan22` | 1147 × 26 | TRIP SHEET | Header row absent or overwritten by data — canonical column positions A–N assumed and every row evaluated; side-block present in columns O–26 (excluded from trip region) |
 | `Quotations` | 16 × 11 | AUXILIARY | Quotation records — not confirmed trips |
-| `Breakup 2022` | 1076 × 28 | TRIP SHEET | Canonical trip header found at row 2; side-block present in columns O–28 (excluded from trip region) |
+| `Breakup 2022` | 1076 × 28 | AUXILIARY | Summary / breakup rows — derived, not trip-level (carries a trip-like header at row 2; reported, NOT counted) |
 
-14 trip sheets, 10 auxiliary sheets. Auxiliary sheets were inventoried and read, but **no auxiliary row was counted as a trip**.
-
-Monthly sheets expected but not found with a trip header: `Jan22`.
+12 trip sheets, 12 auxiliary sheets. Auxiliary sheets were inventoried and read, but **no auxiliary row was counted as a trip**.
 
 ## 2. Counting methodology
 
@@ -48,26 +46,26 @@ Monthly sheets expected but not found with a trip header: `Jan22`.
 
 | Reason | Rows |
 | --- | --- |
-| Blank rows | 12,620 |
-| Repeated header rows | 23 |
+| Blank rows | 11,085 |
+| Repeated header rows | 9 |
 | Total / subtotal / summary rows | 0 |
-| Date present, no pickup/drop/trip-type (calendar placeholder) | 440 |
-| No parseable trip date | 632 |
-| Side-block rows (columns O+ only) | 94 |
+| Date present, no pickup/drop/trip-type (calendar placeholder) | 443 |
+| No parseable trip date | 196 |
+| Side-block rows (columns O+ only) | 69 |
 
 Full row-level log: `10-excluded-rows.csv`.
 
 ## 4. Duplicate handling
 
-- Exact duplicate candidates removed: **30**
-- Uncertain duplicate candidates reported but retained: **35** (same date + customer + pickup + drop, but differing time, cab, driver or amount — a repeat trip for the same customer on the same day is operationally plausible, so these are flagged as ambiguous rather than deleted)
+- Exact duplicate candidates removed: **34**
+- Uncertain duplicate candidates reported but retained: **36** (same date + customer + pickup + drop, but differing time, cab, driver or amount — a repeat trip for the same customer on the same day is operationally plausible, so these are flagged as ambiguous rather than deleted)
 
 ## 5. Trip status distribution
 
 | Status | Rows |
 | --- | --- |
-| Completed / served (no contrary marker) | 2,108 |
-| Cancelled / no-show | 10 |
+| Completed / served (no contrary marker) | 2,305 |
+| Cancelled / no-show | 11 |
 | Pending | 0 |
 | Refunded | 0 |
 
@@ -77,50 +75,29 @@ Full row-level log: `10-excluded-rows.csv`.
 
 | Source sheet | Month | Candidates | Exact dupes | Uncertain dupes | Cancelled | Pending | **Defensible trips** |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `December 2022` | 12 | 69 | 0 | 1 | 1 | 0 | **68** |
-| `November22` | 11 | 185 | 0 | 3 | 2 | 0 | **183** |
-| `October 22` | 10 | 138 | 7 | 3 | 0 | 0 | **131** |
-| `September 2022` | 9 | 223 | 1 | 5 | 0 | 0 | **222** |
-| `August 2022` | 8 | 250 | 2 | 7 | 4 | 0 | **244** |
-| `Motherson` | — | 0 | 0 | 0 | 0 | 0 | **0** |
-| `July 2022` | 7 | 202 | 13 | 5 | 0 | 0 | **189** |
-| `June 2022` | 6 | 23 | 0 | 0 | 0 | 0 | **23** |
-| `Sathish` | — | 0 | 0 | 0 | 0 | 0 | **0** |
-| `May 2022` | 5 | 229 | 1 | 2 | 0 | 0 | **228** |
-| `April` | 4 | 191 | 1 | 4 | 1 | 0 | **189** |
-| `March` | 3 | 336 | 3 | 5 | 2 | 0 | **331** |
+| `Jan22` | 1 | 198 | 4 | 1 | 1 | 0 | **193** |
 | `Feb22` | 2 | 272 | 2 | 0 | 0 | 0 | **270** |
-| `Breakup 2022` | — | 0 | 0 | 0 | 0 | 0 | **0** |
-| **Total 2022** | | **2,118** | **30** | **35** | **10** | **0** | **2,078** |
+| `March` | 3 | 336 | 3 | 5 | 2 | 0 | **331** |
+| `April` | 4 | 191 | 1 | 4 | 1 | 0 | **189** |
+| `May 2022` | 5 | 229 | 1 | 2 | 0 | 0 | **228** |
+| `June 2022` | 6 | 23 | 0 | 0 | 0 | 0 | **23** |
+| `July 2022` | 7 | 202 | 13 | 5 | 0 | 0 | **189** |
+| `August 2022` | 8 | 250 | 2 | 7 | 4 | 0 | **244** |
+| `September 2022` | 9 | 223 | 1 | 5 | 0 | 0 | **222** |
+| `October 22` | 10 | 138 | 7 | 3 | 0 | 0 | **131** |
+| `November22` | 11 | 185 | 0 | 3 | 2 | 0 | **183** |
+| `December 2022` | 12 | 69 | 0 | 1 | 1 | 0 | **68** |
+| **Total 2022** | | **2,316** | **34** | **36** | **11** | **0** | **2,271** |
 
-### 2022 defensible trip count: **2,078 trips**
+### 2022 defensible trip count: **2,271 trips**
 
 Counts are per sheet and are summed only within this single calendar year. No unrelated sheet was merged.
 
 ### Reported anomalies (not silently dropped)
 
-- `December 2022` row 104: date 2023-01-03 — date outside sheet month (December 2022)
-- `December 2022` row 109: date 2023-01-08 — date outside sheet month (December 2022)
-- `December 2022` row 110: date 2023-01-09 — date outside sheet month (December 2022)
-- `December 2022` row 115: date 2023-01-14 — date outside sheet month (December 2022)
-- `August 2022` row 247: date 2022-09-09 — date outside sheet month (August 2022)
-- `August 2022` row 289: date 2022-06-08 — date outside sheet month (August 2022)
-- `August 2022` row 290: date 2022-07-26 — date outside sheet month (August 2022)
-- `August 2022` row 291: date 2022-07-29 — date outside sheet month (August 2022)
-- `August 2022` row 292: date 2022-07-30 — date outside sheet month (August 2022)
-- `August 2022` row 293: date 2022-07-31 — date outside sheet month (August 2022)
-- `August 2022` row 337: date 2022-09-01 — date outside sheet month (August 2022)
-- `August 2022` row 338: date 2022-09-02 — date outside sheet month (August 2022)
-- `August 2022` row 339: date 2022-09-02 — date outside sheet month (August 2022)
-- `August 2022` row 340: date 2022-09-02 — date outside sheet month (August 2022)
-- `August 2022` row 341: date 2022-09-02 — date outside sheet month (August 2022)
-- `August 2022` row 342: date 2022-09-02 — date outside sheet month (August 2022)
-- `August 2022` row 343: date 2022-09-02 — date outside sheet month (August 2022)
-- `August 2022` row 344: date 2022-09-02 — date outside sheet month (August 2022)
-- `August 2022` row 345: date 2022-09-02 — date outside sheet month (August 2022)
-- `August 2022` row 346: date 2022-09-02 — date outside sheet month (August 2022)
-- `August 2022` row 347: date 2022-09-02 — date outside sheet month (August 2022)
-- `August 2022` row 348: date 2022-09-02 — date outside sheet month (August 2022)
+- `March` row 405: date 2022-04-01 — date outside sheet month (March)
+- `June 2022` row 102: date 2022-05-15 — date outside sheet month (June 2022)
+- `June 2022` row 103: date 2022-11-17 — date outside sheet month (June 2022)
 - `July 2022` row 197: date 2022-06-27 — date outside sheet month (July 2022)
 - `July 2022` row 198: date 2022-06-28 — date outside sheet month (July 2022)
 - `July 2022` row 199: date 2022-06-29 — date outside sheet month (July 2022)
@@ -139,6 +116,25 @@ Counts are per sheet and are summed only within this single calendar year. No un
 - `July 2022` row 252: date 2022-06-02 — date outside sheet month (July 2022)
 - `July 2022` row 253: date 2022-06-03 — date outside sheet month (July 2022)
 - `July 2022` row 254: date 2022-06-12 — date outside sheet month (July 2022)
+- `July 2022` row 255: date 2022-06-17 — date outside sheet month (July 2022)
+- `July 2022` row 256: date 2022-06-22 — date outside sheet month (July 2022)
+- `July 2022` row 257: date 2022-06-23 — date outside sheet month (July 2022)
+- `July 2022` row 274: date 2022-04-23 — date outside sheet month (July 2022)
+- `July 2022` row 275: date 2022-06-03 — date outside sheet month (July 2022)
+- `August 2022` row 247: date 2022-09-09 — date outside sheet month (August 2022)
+- `August 2022` row 289: date 2022-06-08 — date outside sheet month (August 2022)
+- `August 2022` row 290: date 2022-07-26 — date outside sheet month (August 2022)
+- `August 2022` row 291: date 2022-07-29 — date outside sheet month (August 2022)
+- `August 2022` row 292: date 2022-07-30 — date outside sheet month (August 2022)
+- `August 2022` row 293: date 2022-07-31 — date outside sheet month (August 2022)
+- `August 2022` row 337: date 2022-09-01 — date outside sheet month (August 2022)
+- `August 2022` row 338: date 2022-09-02 — date outside sheet month (August 2022)
+- `August 2022` row 339: date 2022-09-02 — date outside sheet month (August 2022)
+- `August 2022` row 340: date 2022-09-02 — date outside sheet month (August 2022)
+- `August 2022` row 341: date 2022-09-02 — date outside sheet month (August 2022)
+- `August 2022` row 342: date 2022-09-02 — date outside sheet month (August 2022)
+- `August 2022` row 343: date 2022-09-02 — date outside sheet month (August 2022)
+- `August 2022` row 344: date 2022-09-02 — date outside sheet month (August 2022)
 - …and 8 more (see `10-monthly-trip-counts.csv` context)
 
 ## 7. Corporate booking evidence
@@ -150,22 +146,22 @@ Counts are per sheet and are summed only within this single calendar year. No un
 | --- | --- |
 | shyam siddartha logistics | 4 |
 | kanoria chemicals & industries limited | 3 |
+| shyam siddhartha logistics | 2 |
 | igo india | 2 |
-| prince mary | 1 |
-| think hospitality services | 1 |
-| krea- university customer | 1 |
-| pawan urban company | 1 |
-| prince | 1 |
-| shyam siddhartha logistics | 1 |
-| ashok coldman logistics | 1 |
 | siddhartha logistics | 1 |
 | ishba india | 1 |
+| ashok coldman logistics | 1 |
+| pawan urban company | 1 |
+| prince | 1 |
+| think hospitality services | 1 |
+| krea- university customer | 1 |
+| prince mary | 1 |
 
 The workbook records **individual passenger names**, not billing accounts. Corporate clients cannot be reliably counted from this file; corporate identification requires invoice/GST records or a client master list.
 
 ## 8. Airport trip evidence
 
-- Counted trips with an airport token in pickup or drop: **903** of 2,078 (43.5%).
+- Counted trips with an airport token in pickup or drop: **986** of 2,271 (43.4%).
 
 This is genuine first-party evidence that airport transfer is a core, high-volume service line.
 
@@ -178,29 +174,29 @@ This is genuine first-party evidence that airport transfer is a core, high-volum
 | Tada → Local | 47 |
 | KREA → Airport | 32 |
 | IFMR → Airport | 31 |
-| Airport, Local → Airport | 28 |
-| Airport → IFMR | 24 |
-| Airport → Sri City | 23 |
-| Tada → Airport | 20 |
+| Airport, Local → Airport | 30 |
+| Airport → IFMR | 25 |
+| Airport → Sri City | 25 |
+| Tada → Airport | 23 |
 | Valasaravakkam, Local → Valasaravakkam | 20 |
 | Tada, Kimberly → Tada | 16 |
 | Airport → KREA | 14 |
+| Thermax → Tada | 13 |
+| Sri City → Airport | 13 |
 | Airport, Local → Hotel | 13 |
-| Sri City → Airport | 11 |
-| Alstom → Mango Resort | 10 |
-| Anna Nagar → Airport | 9 |
-| T Nagar → Airport | 9 |
+| Nanganallur, Local → Nanganallur | 12 |
+| T Nagar → Airport | 10 |
 
 **Cab type split**
 
 | Cab type | Trips |
 | --- | --- |
-| Sedan | 1506 |
-| Innova | 132 |
+| Sedan | 1667 |
+| Innova | 150 |
 | SUV | 76 |
 | 1 | 70 |
-| Crysta | 57 |
-| Xylo | 51 |
+| Crysta | 58 |
+| Xylo | 57 |
 | Etios | 39 |
 | 2 | 22 |
 | Dzire | 17 |
@@ -212,17 +208,17 @@ This is genuine first-party evidence that airport transfer is a core, high-volum
 
 | Trip type | Trips |
 | --- | --- |
-| Local | 1184 |
-| Outstation | 754 |
+| Local | 1315 |
+| Outstation | 803 |
 | 2700 | 51 |
-| Outsation | 17 |
+| Outsation | 19 |
+| Oustation | 11 |
 | (blank) | 11 |
 | Sedan | 9 |
 | 3500 | 7 |
-| 4500 | 5 |
 | 750 | 5 |
+| 4500 | 5 |
 | 3900 | 3 |
-| 2800 | 3 |
 | 3000 | 3 |
 
 ## 10. Evidence strength
@@ -240,9 +236,9 @@ This is genuine first-party evidence that airport transfer is a core, high-volum
 
 | Claim | Result | Status |
 | --- | --- | --- |
-| **10,000+ verified trips** | 2022 alone yields 2,078 defensible trips — well short of 10,000 in a single year. No extrapolation was applied. | **NEEDS COMPLETE RECORDS** |
+| **10,000+ verified trips** | 2022 alone yields 2,271 defensible trips — well short of 10,000 in a single year. No extrapolation was applied. | **NEEDS COMPLETE RECORDS** |
 | **1.8 lakh+ rides** | Nothing in this workbook approaches 180,000 in any dimension. | **NOT SUPPORTED BY THIS WORKBOOK** |
-| **1.2 crore** | The claim has no defined unit anywhere in the source. Total `Total Amount` across counted 2022 trips is ₹63,61,358, which does not establish the meaning of "1.2 crore" and must not be read as a revenue confirmation. | **UNIT UNDEFINED — NOT SUPPORTED** |
+| **1.2 crore** | The claim has no defined unit anywhere in the source. Total `Total Amount` across counted 2022 trips is ₹68,15,221, which does not establish the meaning of "1.2 crore" and must not be read as a revenue confirmation. | **UNIT UNDEFINED — NOT SUPPORTED** |
 | **5 lakh** | Same unit ambiguity; no field in the workbook establishes what is being counted. Must not be interpreted as revenue. | **UNIT UNDEFINED — NOT SUPPORTED** |
 | **15+ corporate clients** | 12 organisation-pattern customer strings found; the workbook records passenger names, not billing accounts. | **NOT DETERMINABLE FROM THIS WORKBOOK** |
 
