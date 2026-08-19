@@ -1,6 +1,8 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
 import { allRoutes, type DestinationType, type DistanceRange } from "../../../data/allRoutes";
+import { businessFacts } from "../../../data/businessFacts";
+import { SOURCES, provenance } from "../provenance";
 
 export default defineTool({
   name: "list_routes",
@@ -42,7 +44,16 @@ export default defineTool({
 
     return {
       content: [{ type: "text", text: JSON.stringify(filtered, null, 2) }],
-      structuredContent: { count: filtered.length, routes: filtered },
+      structuredContent: {
+        count: filtered.length,
+        routes: filtered,
+        provenance: provenance({
+          source: SOURCES.cityCabs,
+          verifiedAt: businessFacts.lastVerified,
+          scope: "City Cabs published outstation route dataset",
+          canonicalUrl: `${businessFacts.website}/routes`,
+        }),
+      },
     };
   },
 });

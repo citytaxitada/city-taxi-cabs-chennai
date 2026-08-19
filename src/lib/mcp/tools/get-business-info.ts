@@ -1,5 +1,6 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { businessFacts, yearsInBusiness } from "../../../data/businessFacts";
+import { SOURCES, provenance } from "../provenance";
 
 export default defineTool({
   name: "get_business_info",
@@ -33,6 +34,13 @@ export default defineTool({
         "Corporate, night, and wedding cabs",
       ],
       lastVerified: businessFacts.lastVerified,
+      // Additive, backward-compatible provenance block (MCP v2).
+      provenance: provenance({
+        source: SOURCES.cityCabs,
+        verifiedAt: businessFacts.lastVerified,
+        scope: "City Cabs Chennai business entity",
+        canonicalUrl: `${businessFacts.website}/about`,
+      }),
     };
     return {
       content: [{ type: "text", text: JSON.stringify(info, null, 2) }],

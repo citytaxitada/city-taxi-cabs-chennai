@@ -15,6 +15,17 @@
 
 export type AirportTruthType = 'A' | 'B' | 'C';
 
+/**
+ * ISO date these airport facts were last verified end-to-end against AAI
+ * information and owner-approved operating scope. Bump ONLY when a real
+ * re-verification happens — consumers (site copy, MCP provenance) surface this
+ * date and downgrade freshness to "needs_review" once it ages past 90 days.
+ */
+export const MAA_FACTS_VERIFIED_AT = '2026-08-19';
+
+/** Attribution for the terminal allocation / pickup arrangement facts. */
+export const MAA_SOURCE_NAME = 'Airports Authority of India';
+
 export interface TerminalFact {
   code: 'T1' | 'T2' | 'T4';
   name: string;

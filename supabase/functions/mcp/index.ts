@@ -100,6 +100,60 @@ var businessFacts = {
 };
 var yearsInBusiness = () => (/* @__PURE__ */ new Date()).getFullYear() - businessFacts.founded;
 
+// src/lib/mcp/provenance.ts
+var src = (name, type, url) => ({
+  name,
+  type,
+  url,
+  urlAvailable: Boolean(url)
+});
+var SOURCES = {
+  cityCabs: src("City Cabs Chennai", "first_party", "https://cabschennai.in/"),
+  aai: src("Airports Authority of India", "official_authority", null),
+  googleBusinessProfile: src(
+    "Google Business Profile",
+    "third_party_platform",
+    "https://maps.google.com/?cid=15051048667743216335"
+  ),
+  ownerProvided: src("City Cabs Chennai (owner-provided)", "owner_provided", null)
+};
+var DEFAULT_MAX_AGE_DAYS = 365;
+var VOLATILE_MAX_AGE_DAYS = 90;
+function ageInDays(isoDate) {
+  if (!isoDate) return null;
+  const t = Date.parse(isoDate);
+  if (Number.isNaN(t)) return null;
+  return Math.floor((Date.now() - t) / 864e5);
+}
+function freshnessFor(verifiedAt, maxAgeDays = DEFAULT_MAX_AGE_DAYS) {
+  const age = ageInDays(verifiedAt);
+  if (age === null) return "source_unknown";
+  return age <= maxAgeDays ? "verified" : "needs_review";
+}
+function provenance(meta) {
+  const status = meta.freshnessStatus ?? freshnessFor(meta.verifiedAt, meta.volatile ? VOLATILE_MAX_AGE_DAYS : DEFAULT_MAX_AGE_DAYS);
+  return {
+    source: meta.source,
+    verifiedAt: meta.verifiedAt ?? null,
+    lastUpdated: meta.verifiedAt ?? null,
+    scope: meta.scope,
+    confidence: meta.confidence ?? "high",
+    freshnessStatus: status,
+    canonicalUrl: meta.canonicalUrl ?? meta.source.url,
+    ...meta.note ? { note: meta.note } : {}
+  };
+}
+var NEEDS_SOURCE = "NEEDS SOURCE";
+function withProvenance(answer, data, meta) {
+  return { answer, data, ...provenance(meta) };
+}
+function factResult(envelope) {
+  return {
+    content: [{ type: "text", text: JSON.stringify(envelope, null, 2) }],
+    structuredContent: envelope
+  };
+}
+
 // src/lib/mcp/tools/get-business-info.ts
 var get_business_info_default = defineTool({
   name: "get_business_info",
@@ -108,7 +162,7 @@ var get_business_info_default = defineTool({
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: () => {
-    const hq = businessFacts.headquarters;
+    const hq2 = businessFacts.headquarters;
     const info = {
       name: businessFacts.brandName,
       legalName: businessFacts.legalName,
@@ -118,7 +172,7 @@ var get_business_info_default = defineTool({
       whatsapp: businessFacts.whatsapp,
       email: businessFacts.email,
       website: businessFacts.website,
-      address: `${hq.street}, ${hq.city}, ${hq.state} ${hq.pincode}, India`,
+      address: `${hq2.street}, ${hq2.city}, ${hq2.state} ${hq2.pincode}, India`,
       hours: businessFacts.hoursOfOperation,
       serviceAreas: businessFacts.serviceAreas,
       fleetTypes: businessFacts.fleetTypes,
@@ -132,7 +186,14 @@ var get_business_info_default = defineTool({
         "Tempo traveller (12\u201314 seater)",
         "Corporate, night, and wedding cabs"
       ],
-      lastVerified: businessFacts.lastVerified
+      lastVerified: businessFacts.lastVerified,
+      // Additive, backward-compatible provenance block (MCP v2).
+      provenance: provenance({
+        source: SOURCES.cityCabs,
+        verifiedAt: businessFacts.lastVerified,
+        scope: "City Cabs Chennai business entity",
+        canonicalUrl: `${businessFacts.website}/about`
+      })
     };
     return {
       content: [{ type: "text", text: JSON.stringify(info, null, 2) }],
@@ -634,7 +695,16 @@ var list_routes_default = defineTool2({
     }));
     return {
       content: [{ type: "text", text: JSON.stringify(filtered, null, 2) }],
-      structuredContent: { count: filtered.length, routes: filtered }
+      structuredContent: {
+        count: filtered.length,
+        routes: filtered,
+        provenance: provenance({
+          source: SOURCES.cityCabs,
+          verifiedAt: businessFacts.lastVerified,
+          scope: "City Cabs published outstation route dataset",
+          canonicalUrl: `${businessFacts.website}/routes`
+        })
+      }
     };
   }
 });
@@ -674,7 +744,13 @@ var get_route_fare_default = defineTool3({
       },
       note: "Estimates include base fare + driver bata. Tolls, permits, parking extra.",
       bookingUrl: `https://cabschennai.in/chennai-to-${match.id}-taxi`,
-      whatsapp: "+91 84282 97982"
+      whatsapp: businessFacts.whatsapp,
+      provenance: provenance({
+        source: SOURCES.cityCabs,
+        verifiedAt: businessFacts.lastVerified,
+        scope: `Chennai \u2192 ${match.to} published fare estimate`,
+        canonicalUrl: `https://cabschennai.in/chennai-to-${match.id}-taxi`
+      })
     };
     return {
       content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
@@ -688,6 +764,22 @@ import { defineTool as defineTool4 } from "npm:@lovable.dev/mcp-js@0.20.0";
 import { z as z3 } from "npm:zod@^4.4.3";
 
 // src/lib/pricing.ts
+var normalizeVehicle = (v) => {
+  const key = (v || "").toLowerCase().replace(/[- ]/g, "_");
+  if (key === "maxi_cab" || key === "tempo" || key === "tempo_traveller") return "tempo";
+  if (key === "crysta" || key === "premium_suv" || key === "innova_crysta") return "crysta";
+  if (key === "suv") return "suv";
+  return "sedan";
+};
+var normalizeService = (s) => {
+  const key = (s || "").toLowerCase().replace(/-/g, "_");
+  if (key === "outstation_oneway" || key === "outstation_one_way") return "outstation_oneway";
+  if (key === "outstation_roundtrip" || key === "outstation_round_trip" || key === "fullday")
+    return "outstation_roundtrip";
+  if (key === "airport_transfer" || key === "airport") return "airport_transfer";
+  if (key === "luxury") return "outstation_oneway";
+  return "local_package";
+};
 var ONEWAY_RATES = {
   sedan: { perKm: 15, driverBata: 500, margin: 150, garageBufferKm: 0, minKmPerDay: 0, minBillableKm: 130, forceRoundTrip: false },
   suv: { perKm: 22, driverBata: 600, margin: 220, garageBufferKm: 0, minKmPerDay: 0, minBillableKm: 130, forceRoundTrip: false },
@@ -759,6 +851,146 @@ var LOCAL_PACKAGES = {
   "11hr-110km": { sedan: 3050, suv: 4150, crysta: 4900, tempo: 6500 },
   "12hr-120km": { sedan: 3300, suv: 4700, crysta: 5500, tempo: 7e3 }
 };
+var inr = (n) => `\u20B9${Math.round(n).toLocaleString("en-IN")}`;
+var marginLabel = (v) => v === "crysta" ? "Premium Vehicle Charges" : "Operational Charges";
+var calculateFare = (input) => {
+  let service = normalizeService(input.serviceType);
+  const vehicle = normalizeVehicle(input.vehicleType);
+  const distance = Math.max(0, Number(input.distanceKm) || 0);
+  let autoRoundTrip = false;
+  if (service === "outstation_oneway" && ONEWAY_RATES[vehicle].forceRoundTrip) {
+    const r = ONEWAY_RATES[vehicle];
+    const billableKm = distance * 2 + r.garageBufferKm;
+    const baseFare = Math.round(billableKm * r.perKm);
+    const total = baseFare + r.driverBata + r.margin;
+    autoRoundTrip = true;
+    return {
+      total,
+      baseFare,
+      driverBata: r.driverBata,
+      tollEstimate: 0,
+      margin: r.margin,
+      billableKm,
+      perKm: r.perKm,
+      days: 1,
+      formula: `(${distance} \xD7 2 + ${r.garageBufferKm}) km \xD7 \u20B9${r.perKm} + \u20B9${r.driverBata} driver + \u20B9${r.margin} operational`,
+      autoRoundTrip: true,
+      effectiveTripType: "round_trip",
+      lineItems: [
+        { label: "Base Distance", value: `${distance.toFixed(0)} km \xD7 2 + ${r.garageBufferKm} km garage = ${billableKm} km` },
+        { label: "Rate", value: `${inr(r.perKm)}/km` },
+        { label: "Distance Charges", value: inr(baseFare) },
+        { label: "Driver Allowance", value: inr(r.driverBata) },
+        { label: marginLabel(vehicle), value: inr(r.margin) }
+      ]
+    };
+  }
+  if (service === "outstation_oneway") {
+    const r = ONEWAY_RATES[vehicle];
+    const billableKm = Math.max(distance + r.garageBufferKm, r.minBillableKm);
+    const baseFare = Math.round(billableKm * r.perKm);
+    const total = baseFare + r.driverBata + r.margin;
+    const distanceLabel = r.minBillableKm > 0 && distance < r.minBillableKm ? `${distance.toFixed(0)} km (min ${r.minBillableKm} km applied)` : r.garageBufferKm > 0 ? `${distance.toFixed(0)} + ${r.garageBufferKm} km buffer = ${billableKm} km` : `${distance.toFixed(0)} km`;
+    return {
+      total,
+      baseFare,
+      driverBata: r.driverBata,
+      tollEstimate: 0,
+      margin: r.margin,
+      billableKm,
+      perKm: r.perKm,
+      days: 1,
+      formula: `${billableKm} km \xD7 \u20B9${r.perKm} + \u20B9${r.driverBata} driver + \u20B9${r.margin} operational`,
+      autoRoundTrip: false,
+      effectiveTripType: "one_way",
+      lineItems: [
+        { label: "Base Distance", value: distanceLabel },
+        { label: "Rate", value: `${inr(r.perKm)}/km` },
+        { label: "Distance Charges", value: inr(baseFare) },
+        { label: "Driver Allowance", value: inr(r.driverBata) },
+        { label: marginLabel(vehicle), value: inr(r.margin) }
+      ]
+    };
+  }
+  if (service === "outstation_roundtrip") {
+    const r = ROUNDTRIP_RATES[vehicle];
+    const days = Math.max(1, Math.floor(input.days ?? 1));
+    let billableKm;
+    let distanceLabel;
+    if (days === 1) {
+      billableKm = (distance + r.garageBufferKm) * 2;
+      distanceLabel = `(${distance.toFixed(0)} + ${r.garageBufferKm} km) \xD7 2 = ${billableKm} km`;
+    } else {
+      billableKm = days * r.minKmPerDay;
+      distanceLabel = `${days} days \xD7 ${r.minKmPerDay} km minimum = ${billableKm} km`;
+    }
+    const baseFare = Math.round(billableKm * r.perKm);
+    const bata = r.driverBata * days;
+    const total = baseFare + bata + r.margin;
+    return {
+      total,
+      baseFare,
+      driverBata: bata,
+      tollEstimate: 0,
+      margin: r.margin,
+      billableKm,
+      perKm: r.perKm,
+      days,
+      formula: `${billableKm} km \xD7 \u20B9${r.perKm} + \u20B9${r.driverBata} \xD7 ${days} driver + \u20B9${r.margin} operational`,
+      autoRoundTrip: false,
+      effectiveTripType: "round_trip",
+      lineItems: [
+        { label: "Base Distance", value: distanceLabel },
+        { label: "Rate", value: `${inr(r.perKm)}/km` },
+        { label: "Distance Charges", value: inr(baseFare) },
+        { label: `Driver Allowance${days > 1 ? ` \xD7 ${days} days` : ""}`, value: inr(bata) },
+        { label: marginLabel(vehicle), value: inr(r.margin) }
+      ]
+    };
+  }
+  if (service === "airport_transfer") {
+    const slabs = AIRPORT_SLABS[vehicle];
+    const slab = slabs.find((s) => distance <= s.maxKm) ?? slabs[slabs.length - 1];
+    return {
+      total: slab.price,
+      baseFare: slab.price,
+      driverBata: 0,
+      tollEstimate: 0,
+      margin: 0,
+      billableKm: distance,
+      perKm: 0,
+      days: 1,
+      formula: `Airport transfer slab up to ${slab.maxKm} km = ${inr(slab.price)}`,
+      autoRoundTrip: false,
+      effectiveTripType: "airport",
+      lineItems: [
+        { label: "Airport slab", value: `up to ${slab.maxKm} km` },
+        { label: "Fare", value: inr(slab.price) }
+      ]
+    };
+  }
+  const key = input.packageKey || "6hr-60km";
+  const pkg = LOCAL_PACKAGES[key] || LOCAL_PACKAGES["6hr-60km"];
+  const price = pkg[vehicle];
+  return {
+    total: price,
+    baseFare: price,
+    driverBata: 0,
+    tollEstimate: 0,
+    margin: 0,
+    billableKm: 0,
+    perKm: 0,
+    days: 1,
+    formula: `Local package ${key} = ${inr(price)}`,
+    autoRoundTrip: false,
+    effectiveTripType: "local",
+    lineItems: [
+      { label: "Package", value: key.replace("-", " / ") },
+      { label: "Fare", value: inr(price) }
+    ]
+  };
+};
+var INTERSTATE_NOTICE = "Interstate permit charges, state entry taxes or special road taxes (if applicable) are extra and vary depending on government regulations. Our team will confirm these charges before booking confirmation.";
 
 // src/lib/mcp/tools/get-tariff.ts
 var rateSummary = (r) => ({
@@ -803,10 +1035,824 @@ var get_tariff_default = defineTool4({
   handler: ({ tripType }) => {
     const t = tripType ?? "all";
     const payload = t === "one_way" ? { oneWay: TARIFF.oneWay, surcharges: TARIFF.surcharges } : t === "round_trip" ? { roundTrip: TARIFF.roundTrip, surcharges: TARIFF.surcharges } : t === "local" ? { local: TARIFF.local } : t === "airport" ? { airport: TARIFF.airport, surcharges: TARIFF.surcharges } : TARIFF;
-    return {
-      content: [{ type: "text", text: JSON.stringify(payload, null, 2) }],
-      structuredContent: payload
+    const withMeta = {
+      ...payload,
+      provenance: provenance({
+        source: SOURCES.cityCabs,
+        verifiedAt: businessFacts.lastVerified,
+        scope: "City Cabs Chennai published tariff",
+        canonicalUrl: `${businessFacts.website}/tariff`
+      })
     };
+    return {
+      content: [{ type: "text", text: JSON.stringify(withMeta, null, 2) }],
+      structuredContent: withMeta
+    };
+  }
+});
+
+// src/lib/mcp/tools/get-business-profile.ts
+import { defineTool as defineTool5 } from "npm:@lovable.dev/mcp-js@0.20.0";
+var get_business_profile_default = defineTool5({
+  name: "get_business_profile",
+  title: "Get business profile",
+  description: "Use this tool when the user asks who City Cabs Chennai is, what the company does, where its head office is, or how to contact it (phone, email, website, category, service region, years operating).",
+  inputSchema: {},
+  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  handler: () => {
+    const hq2 = businessFacts.headquarters;
+    const data = {
+      businessName: businessFacts.brandName,
+      legalName: businessFacts.legalName,
+      officialWebsite: businessFacts.website,
+      businessCategory: "Taxi and outstation cab service (TaxiService / LocalBusiness)",
+      headOffice: {
+        name: hq2.name,
+        street: hq2.street,
+        locality: hq2.locality,
+        city: hq2.city,
+        state: hq2.state,
+        pincode: hq2.pincode,
+        country: hq2.country,
+        latitude: hq2.latitude,
+        longitude: hq2.longitude
+      },
+      phone: businessFacts.phone,
+      email: businessFacts.email,
+      serviceRegion: businessFacts.primaryStates,
+      businessHistory: {
+        founded: businessFacts.founded,
+        yearsInBusiness: yearsInBusiness()
+      },
+      publicServiceSummary: [
+        "Pre-booked Chennai airport transfers",
+        "Outstation one-way and round-trip cabs",
+        "Local half-day and full-day packages",
+        "Tempo traveller (12\u201314 seater) and premium fleet on request"
+      ],
+      hoursOfOperation: businessFacts.hoursOfOperation,
+      languages: businessFacts.languages,
+      paymentMethods: businessFacts.paymentMethods
+    };
+    return factResult(
+      withProvenance(
+        `${data.businessName} is a Chennai-based taxi and outstation cab service operating since ${businessFacts.founded}; head office in ${hq2.locality}, ${hq2.city}.`,
+        data,
+        {
+          source: SOURCES.cityCabs,
+          verifiedAt: businessFacts.lastVerified,
+          scope: "City Cabs Chennai business entity",
+          canonicalUrl: `${businessFacts.website}/about`
+        }
+      )
+    );
+  }
+});
+
+// src/lib/mcp/tools/get-branch-locations.ts
+import { defineTool as defineTool6 } from "npm:@lovable.dev/mcp-js@0.20.0";
+
+// src/lib/mcp/serviceLocations.ts
+var hq = businessFacts.headquarters;
+var sriCity = businessFacts.branches.find((b) => b.locality === "Sri City");
+var mcpServiceLocations = [
+  {
+    name: hq.name,
+    locality: hq.locality,
+    city: hq.city,
+    state: hq.state,
+    country: hq.country,
+    pincode: hq.pincode,
+    latitude: hq.latitude,
+    longitude: hq.longitude,
+    scope: "head office",
+    sourceType: "first_party",
+    verifiedAt: businessFacts.lastVerified,
+    freshnessStatus: "verified"
+  },
+  {
+    name: "City Cabs \u2014 Gummidipoondi service location",
+    locality: "Gummidipoondi",
+    city: "Gummidipoondi",
+    state: "Tamil Nadu",
+    country: "IN",
+    scope: "service location",
+    sourceType: "owner_provided",
+    verifiedAt: null,
+    freshnessStatus: "needs_review"
+  },
+  ...sriCity ? [
+    {
+      name: sriCity.name,
+      locality: sriCity.locality,
+      city: sriCity.city,
+      state: sriCity.state,
+      country: sriCity.country,
+      pincode: sriCity.pincode,
+      latitude: sriCity.latitude,
+      longitude: sriCity.longitude,
+      scope: "operations point",
+      sourceType: "first_party",
+      verifiedAt: businessFacts.lastVerified,
+      freshnessStatus: "verified"
+    }
+  ] : [],
+  {
+    name: "City Cabs \u2014 Tada service location",
+    locality: "Tada",
+    city: "Tada",
+    state: "Andhra Pradesh",
+    country: "IN",
+    scope: "service location",
+    sourceType: "owner_provided",
+    verifiedAt: null,
+    freshnessStatus: "needs_review"
+  },
+  {
+    name: "City Cabs \u2014 Ponneri service location",
+    locality: "Ponneri",
+    city: "Ponneri",
+    state: "Tamil Nadu",
+    country: "IN",
+    scope: "service location",
+    sourceType: "owner_provided",
+    verifiedAt: null,
+    freshnessStatus: "needs_review"
+  },
+  {
+    name: "City Cabs \u2014 Chennai International Airport (MAA) service location",
+    locality: "Chennai International Airport (MAA), Meenambakkam",
+    city: "Chennai",
+    state: "Tamil Nadu",
+    country: "IN",
+    scope: "service location",
+    sourceType: "owner_provided",
+    verifiedAt: null,
+    freshnessStatus: "needs_review"
+  }
+];
+
+// src/lib/mcp/tools/get-branch-locations.ts
+var get_branch_locations_default = defineTool6({
+  name: "get_branch_locations",
+  title: "Get branch and service locations",
+  description: "Use this tool when the user asks where City Cabs Chennai has offices, branches or pickup points. Each entry states its own scope \u2014 head office, operations point, or service location \u2014 and is not upgraded to a legal branch without a source.",
+  inputSchema: {},
+  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  handler: () => {
+    const data = {
+      count: mcpServiceLocations.length,
+      locations: mcpServiceLocations,
+      scopeNote: "Entries marked 'service location' are owner-provided operating points, not verified legal branches. No ownership, registration or operating-hours claim is made for them."
+    };
+    return factResult(
+      withProvenance(
+        `City Cabs Chennai lists ${data.count} locations: head office in ${businessFacts.headquarters.locality}, plus operations and service locations at Gummidipoondi, Sri City, Tada, Ponneri and Chennai International Airport (MAA).`,
+        data,
+        {
+          source: SOURCES.cityCabs,
+          verifiedAt: businessFacts.lastVerified,
+          scope: "City Cabs Chennai branch and service locations",
+          confidence: "medium",
+          canonicalUrl: `${businessFacts.website}/contact`,
+          note: "Four of the six entries are owner-provided service locations pending an authoritative record."
+        }
+      )
+    );
+  }
+});
+
+// src/lib/mcp/tools/get-service-area.ts
+import { defineTool as defineTool7 } from "npm:@lovable.dev/mcp-js@0.20.0";
+var get_service_area_default = defineTool7({
+  name: "get_service_area",
+  title: "Get service area coverage",
+  description: "Use this tool when the user asks which cities, districts or states City Cabs Chennai serves, or whether a particular destination is covered.",
+  inputSchema: {},
+  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  handler: () => {
+    const destinations = Array.from(new Set(allRoutes.map((r) => r.to))).sort();
+    const data = {
+      primaryStates: businessFacts.primaryStates,
+      namedServiceAreas: businessFacts.serviceAreas,
+      publishedOutstationDestinations: destinations,
+      publishedDestinationCount: destinations.length,
+      coverageStatement: `${destinations.length} published Chennai outstation destinations across ${businessFacts.primaryStates.join(", ")}.`,
+      note: "Destination count is derived from the published route dataset, not a marketing estimate. Destinations outside this list may still be served on request as a custom quotation."
+    };
+    return factResult(
+      withProvenance(
+        `City Cabs Chennai serves ${businessFacts.primaryStates.join(", ")}, with ${destinations.length} published outstation destinations from Chennai.`,
+        data,
+        {
+          source: SOURCES.cityCabs,
+          verifiedAt: businessFacts.lastVerified,
+          scope: "City Cabs Chennai geographic coverage",
+          canonicalUrl: `${businessFacts.website}/routes`
+        }
+      )
+    );
+  }
+});
+
+// src/lib/mcp/tools/get-business-reputation.ts
+import { defineTool as defineTool8 } from "npm:@lovable.dev/mcp-js@0.20.0";
+
+// src/config/ratingConfig.ts
+var GOOGLE_RATING = {
+  /** Average star rating shown on the Google Business Profile. */
+  ratingValue: "4.8",
+  bestRating: "5",
+  /** Number of Google reviews on the profile. */
+  reviewCount: 76,
+  /** ISO date this claim was last verified against the live GBP. */
+  lastVerified: "2026-08-18"
+};
+var GOOGLE_RATING_LABEL = `${GOOGLE_RATING.ratingValue}\u2605 on Google \xB7 ${GOOGLE_RATING.reviewCount} reviews`;
+var GOOGLE_RATING_SENTENCE = `Rated ${GOOGLE_RATING.ratingValue}\u2605 on Google`;
+
+// src/lib/mcp/tools/get-business-reputation.ts
+var get_business_reputation_default = defineTool8({
+  name: "get_business_reputation",
+  title: "Get public rating and review count",
+  description: "Use this tool when the user asks about City Cabs Chennai's rating or reviews. Returns the Google Business Profile rating and review count only. This is a general-business rating, not an airport-specific or service-specific rating, and no review text is available.",
+  inputSchema: {},
+  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  handler: () => {
+    const data = {
+      ratingValue: Number(GOOGLE_RATING.ratingValue),
+      bestRating: Number(GOOGLE_RATING.bestRating),
+      reviewCount: GOOGLE_RATING.reviewCount,
+      platform: "Google",
+      scope: "general business",
+      airportSpecific: false,
+      reviewTextAvailable: false,
+      note: "Reviews are hosted on the Google Business Profile, not collected first-party. They are not published as first-party Review or AggregateRating structured data, and they must not be presented as airport-specific feedback."
+    };
+    return factResult(
+      withProvenance(
+        `City Cabs Chennai has a ${GOOGLE_RATING.ratingValue} out of ${GOOGLE_RATING.bestRating} rating from ${GOOGLE_RATING.reviewCount} Google reviews (general business, not airport-specific).`,
+        data,
+        {
+          source: SOURCES.googleBusinessProfile,
+          verifiedAt: GOOGLE_RATING.lastVerified,
+          scope: "City Cabs Chennai \u2014 general business reputation on Google"
+        }
+      )
+    );
+  }
+});
+
+// src/lib/mcp/tools/get-airport-service.ts
+import { defineTool as defineTool9 } from "npm:@lovable.dev/mcp-js@0.20.0";
+
+// src/data/airportFacts.ts
+var MAA_FACTS_VERIFIED_AT = "2026-08-19";
+var MAA_TERMINALS = [
+  { code: "T1", name: "Terminal 1", traffic: "Domestic", truthType: "A" },
+  { code: "T2", name: "Terminal 2 (Anna International Terminal)", traffic: "International", truthType: "A" },
+  { code: "T4", name: "Terminal 4", traffic: "Domestic", truthType: "A" }
+];
+var MAA_TERMINAL_SUMMARY = "Chennai Airport (MAA) operates Terminal 1 and Terminal 4 for domestic flights and Terminal 2 (Anna International Terminal) for international flights.";
+var MAA_PICKUP_GUIDANCE = "For pre-booked cab pickup, follow the current airport pickup instructions provided for West MLCP. The terminals are connected to West MLCP, cab and taxi service counters are near the West MLCP ground-floor entrance, and buggy assistance is available. Pickup arrangements can vary for eligible PRM and senior-citizen assistance and current airport instructions.";
+var MAA_PRM_EXCEPTION = "PRM and senior-citizen passengers may continue to be picked up at the arrival kerb.";
+var MAA_MEET_PROCEDURE = "City Cabs shares the driver name and contact number before pickup; the driver contacts you on arrival and follows the current airport pickup instructions. Name-board assistance is available on request.";
+var MAA_FLIGHT_MONITORING = "Flight monitoring is available for applicable pre-booked airport bookings using the flight details you provide.";
+var MAA_AVAILABILITY = "Pre-booked airport trips are serviced 24/7, subject to booking confirmation.";
+var AIRPORT_CHARGE_DISCLOSURE = "Any applicable airport parking, entry or other access charge will be disclosed in the quotation where applicable.";
+
+// src/lib/mcp/tools/get-airport-service.ts
+var get_airport_service_default = defineTool9({
+  name: "get_airport_service",
+  title: "Get Chennai Airport transfer service facts",
+  description: "Use this tool when the user asks whether City Cabs serves Chennai International Airport, what the airport transfer service covers, whether pre-booking is needed, or when airport trips run.",
+  inputSchema: {},
+  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  handler: () => {
+    const data = {
+      airportName: "Chennai International Airport",
+      airportCode: "MAA",
+      serviceType: "Pre-booked airport transfers (pickup and drop)",
+      preBookingRequired: true,
+      serviceAvailability: MAA_AVAILABILITY,
+      flightMonitoring: MAA_FLIGHT_MONITORING,
+      chargePolicy: AIRPORT_CHARGE_DISCLOSURE,
+      pickupGuidance: MAA_PICKUP_GUIDANCE,
+      terminalSummary: MAA_TERMINAL_SUMMARY,
+      scopeLimits: [
+        "No guaranteed immediate dispatch or standby fleet is offered.",
+        "No automatic flight adjustment or universal real-time flight tracking is claimed.",
+        "Waiting time is not unlimited; it is agreed at booking."
+      ]
+    };
+    return factResult(
+      withProvenance(
+        "City Cabs provides pre-booked transfers to and from Chennai International Airport (MAA); pre-booked trips are serviced 24/7, subject to booking confirmation.",
+        data,
+        {
+          source: SOURCES.cityCabs,
+          verifiedAt: MAA_FACTS_VERIFIED_AT,
+          scope: "City Cabs Chennai airport transfer service at MAA",
+          volatile: true,
+          canonicalUrl: "https://cabschennai.in/airport-transfers",
+          note: "Terminal and pickup facts inside this response originate with the Airports Authority of India; the service scope is a City Cabs operating policy."
+        }
+      )
+    );
+  }
+});
+
+// src/lib/mcp/tools/get-airport-terminals.ts
+import { defineTool as defineTool10 } from "npm:@lovable.dev/mcp-js@0.20.0";
+var get_airport_terminals_default = defineTool10({
+  name: "get_airport_terminals",
+  title: "Get Chennai Airport terminal allocation",
+  description: "Use this tool when the user asks which Chennai International Airport (MAA) terminal serves domestic or international travel, or which terminal a flight arrives at or departs from.",
+  inputSchema: {},
+  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  handler: () => {
+    const data = {
+      airportName: "Chennai International Airport",
+      airportCode: "MAA",
+      terminals: MAA_TERMINALS.map((t) => ({
+        code: t.code,
+        name: t.name,
+        traffic: t.traffic
+      })),
+      summary: MAA_TERMINAL_SUMMARY,
+      sourceName: SOURCES.aai.name,
+      sourceType: SOURCES.aai.type,
+      sourceUrl: SOURCES.aai.url,
+      sourceUrlAvailable: SOURCES.aai.urlAvailable
+    };
+    return factResult(
+      withProvenance(MAA_TERMINAL_SUMMARY, data, {
+        source: SOURCES.aai,
+        verifiedAt: MAA_FACTS_VERIFIED_AT,
+        scope: "Chennai International Airport (MAA) terminal allocation",
+        volatile: true,
+        note: "Terminal allocation is an airport authority fact, not a City Cabs policy. Source URL is not stored in the fact register, so no URL is provided."
+      })
+    );
+  }
+});
+
+// src/lib/mcp/tools/get-airport-pickup-guidance.ts
+import { defineTool as defineTool11 } from "npm:@lovable.dev/mcp-js@0.20.0";
+var get_airport_pickup_guidance_default = defineTool11({
+  name: "get_airport_pickup_guidance",
+  title: "Get Chennai Airport pickup guidance",
+  description: "Use this tool when the user asks where to meet a pre-booked City Cabs vehicle at Chennai International Airport, or how airport pickup works for arrivals. Airport authority instructions and City Cabs procedure are returned as separate fields.",
+  inputSchema: {},
+  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  handler: () => {
+    const data = {
+      airportName: "Chennai International Airport",
+      airportCode: "MAA",
+      airportAuthorityRule: {
+        statement: MAA_PICKUP_GUIDANCE,
+        pickupArea: "West MLCP (multi-level car park)",
+        terminalConnection: "The terminals are connected to West MLCP; buggy assistance is available.",
+        counters: "Cab and taxi service counters are near the West MLCP ground-floor entrance.",
+        exception: MAA_PRM_EXCEPTION,
+        sourceName: SOURCES.aai.name,
+        sourceType: SOURCES.aai.type,
+        sourceUrl: SOURCES.aai.url
+      },
+      cityCabsProcedure: {
+        statement: MAA_MEET_PROCEDURE,
+        driverContact: "The driver name and contact number are shared before pickup, and the driver contacts the passenger on arrival.",
+        nameBoard: "Name-board assistance is available on request.",
+        supportPhone: businessFacts.phone,
+        sourceName: SOURCES.cityCabs.name,
+        sourceType: SOURCES.cityCabs.type
+      },
+      notProvided: [
+        "No bay number, gate number, flag-pole location or specific floor is published.",
+        "Arrival-gate / terminal-side taxi-bay pickup instructions are obsolete and are not used."
+      ]
+    };
+    return factResult(
+      withProvenance(
+        "Pre-booked City Cabs vehicles follow the current Chennai Airport pickup instructions at West MLCP; the terminals connect to West MLCP and the driver contacts the passenger on arrival. PRM and senior-citizen passengers may continue to be picked up at the arrival kerb.",
+        data,
+        {
+          source: SOURCES.aai,
+          verifiedAt: MAA_FACTS_VERIFIED_AT,
+          scope: "Chennai International Airport (MAA) pre-booked cab pickup",
+          volatile: true,
+          note: "The airportAuthorityRule block is attributable to AAI; the cityCabsProcedure block is a City Cabs operating procedure and must not be attributed to AAI."
+        }
+      )
+    );
+  }
+});
+
+// src/lib/mcp/tools/get-airport-operating-policy.ts
+import { defineTool as defineTool12 } from "npm:@lovable.dev/mcp-js@0.20.0";
+var get_airport_operating_policy_default = defineTool12({
+  name: "get_airport_operating_policy",
+  title: "Get Chennai Airport operating policy",
+  description: "Use this tool when the user asks how a City Cabs Chennai Airport booking works end to end \u2014 booking, confirmation, driver contact, name board, availability, flight monitoring and how extra charges are disclosed.",
+  inputSchema: {},
+  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  handler: () => {
+    const data = {
+      preBookedService: "Chennai Airport trips are pre-booked; the trip is scheduled in advance rather than hailed on arrival.",
+      availability: MAA_AVAILABILITY,
+      flightMonitoring: MAA_FLIGHT_MONITORING,
+      bookingProcedure: [
+        `Book by phone or WhatsApp on ${businessFacts.phone}, by email at ${businessFacts.email}, or through ${businessFacts.website}.`,
+        "Provide pickup point, drop point, date, time and passenger count.",
+        "For airport pickups, provide flight details so flight monitoring can be applied where applicable.",
+        "The booking is confirmed by City Cabs before the trip is serviced."
+      ],
+      driverContactProcedure: MAA_MEET_PROCEDURE,
+      nameBoardProcedure: "Name-board assistance is available on request.",
+      chargeDisclosurePolicy: AIRPORT_CHARGE_DISCLOSURE,
+      notClaimed: [
+        "guaranteed immediate dispatch",
+        "standby fleet",
+        "automatic flight adjustment",
+        "universal real-time flight tracking",
+        "unlimited airport waiting"
+      ]
+    };
+    return factResult(
+      withProvenance(
+        "Chennai Airport trips are pre-booked and confirmed in advance; pre-booked trips are serviced 24/7 subject to confirmation, flight monitoring applies to applicable pre-booked airport bookings using customer-provided flight details, and any applicable airport charge is disclosed in the quotation.",
+        data,
+        {
+          source: SOURCES.cityCabs,
+          verifiedAt: MAA_FACTS_VERIFIED_AT,
+          scope: "City Cabs Chennai airport operating policy",
+          volatile: true,
+          canonicalUrl: "https://cabschennai.in/airport-transfers"
+        }
+      )
+    );
+  }
+});
+
+// src/lib/mcp/tools/search-routes.ts
+import { defineTool as defineTool13 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { z as z4 } from "npm:zod@^4.4.3";
+function extractDestination(query) {
+  let q = query.toLowerCase().trim();
+  q = q.replace(/[?.!]+$/g, "");
+  q = q.replace(/^(what\s+is\s+the\s+|whats\s+the\s+|how\s+much\s+is\s+(a\s+)?)/, "");
+  q = q.replace(/\b(taxi|cab|fare|price|rate|cost|drop|one\s*way|oneway|round\s*trip)\b/g, " ");
+  const toMatch = q.match(/\bto\s+(.+)$/);
+  if (toMatch) q = toMatch[1];
+  q = q.replace(/\b(chennai\s+airport|maa\s+airport|airport|chennai|from)\b/g, " ");
+  q = q.replace(/\bpuducherry\b/g, "pondicherry");
+  q = q.replace(/\bbengaluru\b/g, "bangalore");
+  return q.replace(/\s+/g, " ").trim();
+}
+var search_routes_default = defineTool13({
+  name: "search_routes",
+  title: "Search outstation routes",
+  description: "Use this tool when the user names a trip in natural language, such as 'Chennai Airport to Sri City' or 'Chennai to Pondicherry', and you need the matching published City Cabs routes with distance, duration and fare range.",
+  inputSchema: {
+    query: z4.string().min(2).describe("Natural-language trip phrase, e.g. 'Chennai Airport to Tada' or 'Pondicherry'."),
+    limit: z4.number().int().positive().max(25).optional().describe("Max results (default 5).")
+  },
+  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  handler: ({ query, limit }) => {
+    const needle = extractDestination(query);
+    const slug = needle.replace(/\s+/g, "-");
+    const scored = allRoutes.map((r) => {
+      const to = r.to.toLowerCase();
+      let score = 0;
+      if (needle && to === needle) score = 100;
+      else if (needle && to.startsWith(needle)) score = 80;
+      else if (needle && to.includes(needle)) score = 60;
+      else if (needle && needle.includes(to)) score = 55;
+      else if (slug && r.id.includes(slug)) score = 50;
+      return { r, score };
+    }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score).slice(0, limit ?? 5).map(({ r }) => ({
+      route: `${r.from} \u2192 ${r.to}`,
+      routeId: r.id,
+      distance: r.distanceDisplay,
+      duration: r.duration,
+      destinationType: r.destinationType,
+      fares: {
+        sedan: `\u20B9${r.sedanFare.min}\u2013\u20B9${r.sedanFare.max}`,
+        suv: `\u20B9${r.suvFare.min}\u2013\u20B9${r.suvFare.max}`,
+        maxiCab: `\u20B9${r.maxiCabFare.min}\u2013\u20B9${r.maxiCabFare.max}`
+      },
+      url: `https://cabschennai.in/chennai-to-${r.id.replace(/^chennai-/, "")}-taxi`
+    }));
+    const data = {
+      query,
+      interpretedDestination: needle || null,
+      count: scored.length,
+      routes: scored,
+      ...scored.length === 0 ? {
+        fallback: `No published route matched. A custom quotation is available on ${businessFacts.phone} or ${businessFacts.email}.`
+      } : {},
+      note: "Airport pickups use the same outstation route pricing; the pickup point differs, not the route."
+    };
+    return factResult(
+      withProvenance(
+        scored.length ? `${scored.length} published City Cabs route(s) match "${query}".` : `No published City Cabs route matches "${query}"; a custom quotation is available.`,
+        data,
+        {
+          source: SOURCES.cityCabs,
+          verifiedAt: businessFacts.lastVerified,
+          scope: "City Cabs published outstation route dataset",
+          canonicalUrl: `${businessFacts.website}/routes`
+        }
+      )
+    );
+  }
+});
+
+// src/lib/mcp/tools/compare-vehicle-options.ts
+import { defineTool as defineTool14 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { z as z5 } from "npm:zod@^4.4.3";
+var VEHICLES = [
+  { key: "sedan", label: "Sedan (Etios / Dzire / Xcent)", seats: "4 passengers" },
+  { key: "suv", label: "SUV (Innova / Ertiga / Xylo)", seats: "6\u20137 passengers" },
+  { key: "crysta", label: "Innova Crysta (premium)", seats: "6\u20137 passengers" },
+  { key: "tempo", label: "Tempo Traveller (12\u201314 seater)", seats: "12\u201314 passengers" }
+];
+var compare_vehicle_options_default = defineTool14({
+  name: "compare_vehicle_options",
+  title: "Compare vehicle options",
+  description: "Use this tool when the user asks which vehicle types City Cabs offers, how many passengers each seats, or wants the fare for the same trip across vehicle types. Supply distanceKm and serviceType to get computed fares for each vehicle.",
+  inputSchema: {
+    distanceKm: z5.number().positive().optional().describe("Trip distance in km. When omitted, only fleet options and rates are returned."),
+    serviceType: z5.enum(["outstation_oneway", "outstation_roundtrip", "airport_transfer", "local_package"]).optional().describe("Service type for the fare comparison. Defaults to outstation_oneway."),
+    days: z5.number().int().positive().optional().describe("Trip days for round-trip pricing.")
+  },
+  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  handler: ({ distanceKm, serviceType, days }) => {
+    const service = serviceType ?? "outstation_oneway";
+    const options = VEHICLES.map((v) => {
+      const base = { vehicle: v.key, name: v.label, capacity: v.seats };
+      if (!distanceKm) return base;
+      const fare = calculateFare({
+        serviceType: service,
+        vehicleType: v.key,
+        distanceKm,
+        days
+      });
+      return {
+        ...base,
+        totalFare: fare.total,
+        totalFareDisplay: `\u20B9${fare.total.toLocaleString("en-IN")}`,
+        billableKm: fare.billableKm,
+        perKm: fare.perKm,
+        driverBata: fare.driverBata,
+        effectiveTripType: fare.effectiveTripType,
+        formula: fare.formula
+      };
+    });
+    const data = {
+      serviceType: service,
+      distanceKm: distanceKm ?? null,
+      days: days ?? null,
+      options,
+      fleetSource: businessFacts.fleetTypes,
+      exclusions: "Tolls, permits, state entry taxes and parking are extra and billed at actuals.",
+      note: "Fares are computed by the same pricing engine used on cabschennai.in."
+    };
+    return factResult(
+      withProvenance(
+        distanceKm ? `Fare comparison across sedan, SUV, Innova Crysta and tempo traveller for a ${distanceKm} km ${service.replace(/_/g, " ")} trip.` : "City Cabs operates sedan, SUV, Innova Crysta and 12\u201314 seater tempo traveller vehicles.",
+        data,
+        {
+          source: SOURCES.cityCabs,
+          verifiedAt: businessFacts.lastVerified,
+          scope: "City Cabs fleet and computed fares",
+          canonicalUrl: `${businessFacts.website}/tariff`
+        }
+      )
+    );
+  }
+});
+
+// src/lib/mcp/tools/get-booking-policy.ts
+import { defineTool as defineTool15 } from "npm:@lovable.dev/mcp-js@0.20.0";
+
+// src/data/editorialPolicy.ts
+var editorialPolicy = {
+  mission: "Publish route, fare and locality information that a real Chennai traveller can act on today \u2014 verified against operator logs, government data and on-ground checks, not scraped from third-party aggregators.",
+  reviewers: [
+    {
+      name: "Reddyvaari Suresh Ganapathy Reddy",
+      role: "Founder & CEO",
+      responsibility: "Approves all pricing changes and any statement about safety, compliance or operational SOPs."
+    },
+    {
+      name: "Operations Desk",
+      role: "24/7 dispatch team",
+      responsibility: "Reports live route conditions (diversions, tolls, night restrictions) that feed route pages."
+    },
+    {
+      name: "Content Editor",
+      role: "Content owner",
+      responsibility: "Runs the review cadence below, files corrections, maintains the freshness registry."
+    }
+  ],
+  routeVerification: [
+    "Distance and drive-time cross-checked against Google Maps for the recommended route (peak and off-peak).",
+    "Toll list confirmed against NHAI FASTag toll plaza list; changes reflected within 30 days.",
+    "Seasonal advisories (monsoon diversions, festival traffic, temple closures) added from operator logs.",
+    "Driver debrief after each new-route trip; deviations from published estimates trigger a page update."
+  ],
+  reviewCadence: [
+    { contentType: "Route pages (Chennai \u2192 destination)", intervalDays: 90, method: "Manual editor review + operator debrief" },
+    { contentType: "Locality pages (Chennai zones)", intervalDays: 180, method: "Manual editor review" },
+    { contentType: "District pages (Tamil Nadu)", intervalDays: 180, method: "Manual editor review" },
+    { contentType: "Fare tables & tariff", intervalDays: 30, method: "Fuel-index + operating-cost review" },
+    { contentType: "Blog articles", intervalDays: 180, method: "Editor re-check; dateModified bumped only if content changes" },
+    { contentType: "Business facts (contact, address, compliance)", intervalDays: 90, method: "Founder sign-off" }
+  ],
+  fareMaintenance: [
+    "Base rates live in typed data files (src/data/outstationPricing, localRentalPackages, airportTransferSlabs, surcharges) \u2014 never inline strings on pages.",
+    "Fuel index reviewed monthly; per-km rate adjustments require a founder sign-off before publish.",
+    "Displayed fares always include driver bata and applicable surcharges; the pricing engine (src/lib/pricing) is the single calculator behind every quote.",
+    "Historical fare snapshots retained in git so any change is traceable."
+  ],
+  localityMaintenance: [
+    "Locality metadata (landmarks, pickup notes, average pickup time) sourced from operator dispatch logs, not scraped listings.",
+    "On-ground pickup checks run twice a year for the top-30 Chennai zones.",
+    "New locality pages are only published after the operations desk confirms we have run at least 10 verified trips in that zone."
+  ],
+  corrections: {
+    channel: "corrections@cabschennai.in or +91 84282 97982",
+    responseSlaHours: 48,
+    process: [
+      "Correction request received via email, WhatsApp or the /contact form.",
+      "Editor verifies against the original source (Google Maps, NHAI, operator log, invoice).",
+      "Page is updated within 48 hours; the freshness registry entry is bumped with reviewer + method = 'correction'.",
+      "For material inaccuracies (fare error > 10%, wrong address, wrong phone), a note is added to the page's changelog section."
+    ]
+  },
+  aiTrainingPolicy: "Public route, tariff and locality content on cabschennai.in may be indexed and cited by AI search systems (Google AI Overviews, Gemini, ChatGPT, Perplexity, Claude) with attribution to the source URL. Booking data, customer PII and driver PII are never exposed in public pages or the MCP surface.",
+  lastReviewed: "2026-07-05"
+};
+
+// src/lib/mcp/tools/get-booking-policy.ts
+var get_booking_policy_default = defineTool15({
+  name: "get_booking_policy",
+  title: "Get booking policy",
+  description: "Use this tool when the user asks how to book a City Cabs Chennai trip, what information is required at booking, or how a booking is confirmed.",
+  inputSchema: {},
+  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  handler: () => {
+    const data = {
+      workflow: [
+        "Trips are pre-booked in advance rather than hailed on the street.",
+        `Book by phone or WhatsApp on ${businessFacts.phone}, by email at ${businessFacts.email}, or through ${businessFacts.website}.`,
+        "City Cabs confirms the booking; service is subject to that confirmation.",
+        "Driver name and contact number are shared before pickup."
+      ],
+      requiredCustomerInformation: [
+        "Passenger name and contact number",
+        "Pickup location and drop location",
+        "Date and pickup time",
+        "Passenger count and vehicle preference"
+      ],
+      flightInformation: `For airport bookings, provide flight number and arrival/departure time. ${MAA_FLIGHT_MONITORING}`,
+      driverContactProcedure: MAA_MEET_PROCEDURE,
+      confirmationProcess: "A booking is treated as active only after City Cabs confirms it; a booking reference is issued on confirmation.",
+      corrections: {
+        channel: editorialPolicy.corrections.channel,
+        responseSlaHours: editorialPolicy.corrections.responseSlaHours
+      },
+      cancellationPolicy: NEEDS_SOURCE,
+      paymentTerms: {
+        acceptedMethods: businessFacts.paymentMethods,
+        conditions: NEEDS_SOURCE
+      },
+      gstTerms: NEEDS_SOURCE
+    };
+    return factResult(
+      withProvenance(
+        "City Cabs trips are pre-booked by phone, WhatsApp, email or the website, confirmed by City Cabs, and the driver's name and number are shared before pickup.",
+        data,
+        {
+          source: SOURCES.cityCabs,
+          verifiedAt: businessFacts.lastVerified,
+          scope: "City Cabs Chennai booking procedure",
+          canonicalUrl: `${businessFacts.website}/contact`,
+          note: "Cancellation, payment-condition and GST terms are not present in an authoritative source and are returned as NEEDS SOURCE rather than invented."
+        }
+      )
+    );
+  }
+});
+
+// src/lib/mcp/tools/get-availability-policy.ts
+import { defineTool as defineTool16 } from "npm:@lovable.dev/mcp-js@0.20.0";
+var get_availability_policy_default = defineTool16({
+  name: "get_availability_policy",
+  title: "Get service availability policy",
+  description: "Use this tool when the user asks whether City Cabs operates at night, early morning or on a specific date, or whether a cab can be booked around the clock.",
+  inputSchema: {},
+  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  handler: () => {
+    const data = {
+      preBookedAirportScope: MAA_AVAILABILITY,
+      reservations: businessFacts.hoursOfOperation,
+      subjectToConfirmation: true,
+      nightTrips: "Late-night and early-morning pre-booked trips are serviced; a night surcharge applies between 10 PM and 6 AM.",
+      notClaimed: [
+        "guaranteed immediate dispatch",
+        "standby fleet held at the airport",
+        "instant on-demand hailing"
+      ]
+    };
+    return factResult(
+      withProvenance(
+        "Pre-booked trips, including Chennai Airport transfers at midnight, are serviced 24/7 subject to booking confirmation. Immediate on-demand dispatch is not offered.",
+        data,
+        {
+          source: SOURCES.cityCabs,
+          verifiedAt: MAA_FACTS_VERIFIED_AT,
+          scope: "City Cabs Chennai service availability",
+          volatile: true,
+          canonicalUrl: `${businessFacts.website}/airport-transfers`
+        }
+      )
+    );
+  }
+});
+
+// src/lib/mcp/tools/get-flight-monitoring-policy.ts
+import { defineTool as defineTool17 } from "npm:@lovable.dev/mcp-js@0.20.0";
+var get_flight_monitoring_policy_default = defineTool17({
+  name: "get_flight_monitoring_policy",
+  title: "Get flight monitoring policy",
+  description: "Use this tool when the user asks whether City Cabs tracks or monitors flights, or what happens to an airport pickup if a flight is delayed.",
+  inputSchema: {},
+  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  handler: () => {
+    const data = {
+      statement: MAA_FLIGHT_MONITORING,
+      appliesTo: "Applicable pre-booked Chennai Airport bookings",
+      inputRequired: "Flight details provided by the customer at booking",
+      guarantee: false,
+      notClaimed: [
+        "universal real-time flight tracking",
+        "automatic fare or schedule adjustment",
+        "unlimited waiting time on delay"
+      ],
+      onDelay: "Where flight monitoring applies, the pickup is coordinated using the flight details provided; the operations desk and the driver stay contactable on the shared number."
+    };
+    return factResult(
+      withProvenance(MAA_FLIGHT_MONITORING, data, {
+        source: SOURCES.cityCabs,
+        verifiedAt: MAA_FACTS_VERIFIED_AT,
+        scope: "City Cabs Chennai flight monitoring for pre-booked airport bookings",
+        volatile: true,
+        canonicalUrl: "https://cabschennai.in/airport-transfers"
+      })
+    );
+  }
+});
+
+// src/lib/mcp/tools/get-fare-policy.ts
+import { defineTool as defineTool18 } from "npm:@lovable.dev/mcp-js@0.20.0";
+var get_fare_policy_default = defineTool18({
+  name: "get_fare_policy",
+  title: "Get fare policy",
+  description: "Use this tool when the user asks how City Cabs fares are calculated, what is included in a quoted fare, what is charged extra, or how to get a quotation for an unlisted route.",
+  inputSchema: {},
+  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  handler: () => {
+    const data = {
+      quotedFares: "Every quoted fare is produced by the same pricing engine used on cabschennai.in; the quotation states the total fare for the selected vehicle type.",
+      standardTariffs: "Published tariffs cover one-way, round-trip, local hourly packages and airport transfer slabs by vehicle type. Call get_tariff for the rate tables.",
+      customQuotations: `Routes outside the published dataset are quoted on request via ${businessFacts.phone} or ${businessFacts.email}.`,
+      inclusions: ["Distance charge", "Driver bata", "Operational charges"],
+      additionalCharges: [
+        "Highway tolls at actuals",
+        "Parking charges at actuals",
+        INTERSTATE_NOTICE,
+        AIRPORT_CHARGE_DISCLOSURE,
+        "Night surcharge of 10% between 10 PM and 6 AM"
+      ],
+      maintenance: editorialPolicy.fareMaintenance,
+      cancellationCharges: NEEDS_SOURCE,
+      gstTreatment: NEEDS_SOURCE
+    };
+    return factResult(
+      withProvenance(
+        "City Cabs quotes a total fare per vehicle type from a single pricing engine; distance charge, driver bata and operational charges are included, while tolls, parking, permits/state taxes, applicable airport charges and the night surcharge are additional.",
+        data,
+        {
+          source: SOURCES.cityCabs,
+          verifiedAt: businessFacts.lastVerified,
+          scope: "City Cabs Chennai fare policy",
+          canonicalUrl: `${businessFacts.website}/tariff`,
+          note: "Cancellation charges and GST treatment are not present in an authoritative source and are returned as NEEDS SOURCE."
+        }
+      )
+    );
   }
 });
 
@@ -814,9 +1860,35 @@ var get_tariff_default = defineTool4({
 var mcp_default = defineMcp({
   name: "cabs-chennai-mcp",
   title: "CabsChennai.in MCP",
-  version: "0.1.0",
-  instructions: "Tools for CabsChennai.in \u2014 a Chennai airport & outstation cab service. Use `get_business_info` for contact and service hours, `list_routes` to browse outstation destinations (filter by type or distance), `get_route_fare` for fare estimates on a specific Chennai \u2192 destination route, and `get_tariff` for per-km rates, driver bata, and surcharges. All fares are in INR; tolls/permits are extra.",
-  tools: [get_business_info_default, list_routes_default, get_route_fare_default, get_tariff_default]
+  version: "2.0.0",
+  instructions: [
+    "Read-only interface to City Cabs Chennai's current, machine-readable business, airport, route, fare and policy information. All tools are read-only; there are no booking, cancellation or database-write tools.",
+    "Business questions: get_business_profile (who/where/contact), get_branch_locations, get_service_area, get_business_reputation (Google rating \u2014 general business, never airport-specific).",
+    "Chennai Airport (MAA): get_airport_terminals (which terminal is domestic/international), get_airport_pickup_guidance (where to meet a pre-booked cab), get_airport_service, get_airport_operating_policy.",
+    "Routes and fares: search_routes for a natural-language trip phrase, get_route_fare for a named destination, list_routes to browse, compare_vehicle_options and get_tariff for rates.",
+    "Policies: get_booking_policy, get_availability_policy, get_flight_monitoring_policy, get_fare_policy.",
+    'Every fact response carries source, verifiedAt, scope, confidence and freshnessStatus. Attribute airport authority facts to the Airports Authority of India and operating procedures to City Cabs Chennai \u2014 never interchange them. Values returned as "NEEDS SOURCE" are unknown and must not be guessed. Fares are in INR; tolls, permits and parking are extra.'
+  ].join(" "),
+  tools: [
+    get_business_info_default,
+    list_routes_default,
+    get_route_fare_default,
+    get_tariff_default,
+    get_business_profile_default,
+    get_branch_locations_default,
+    get_service_area_default,
+    get_business_reputation_default,
+    get_airport_service_default,
+    get_airport_terminals_default,
+    get_airport_pickup_guidance_default,
+    get_airport_operating_policy_default,
+    search_routes_default,
+    compare_vehicle_options_default,
+    get_booking_policy_default,
+    get_availability_policy_default,
+    get_flight_monitoring_policy_default,
+    get_fare_policy_default
+  ]
 });
 
 // lovable-mcp-supabase-entry.ts

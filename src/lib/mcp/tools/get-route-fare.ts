@@ -1,6 +1,8 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
 import { allRoutes } from "../../../data/allRoutes";
+import { businessFacts } from "../../../data/businessFacts";
+import { SOURCES, provenance } from "../provenance";
 
 export default defineTool({
   name: "get_route_fare",
@@ -38,7 +40,13 @@ export default defineTool({
       },
       note: "Estimates include base fare + driver bata. Tolls, permits, parking extra.",
       bookingUrl: `https://cabschennai.in/chennai-to-${match.id}-taxi`,
-      whatsapp: "+91 84282 97982",
+      whatsapp: businessFacts.whatsapp,
+      provenance: provenance({
+        source: SOURCES.cityCabs,
+        verifiedAt: businessFacts.lastVerified,
+        scope: `Chennai → ${match.to} published fare estimate`,
+        canonicalUrl: `https://cabschennai.in/chennai-to-${match.id}-taxi`,
+      }),
     };
 
     return {
