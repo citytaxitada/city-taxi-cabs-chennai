@@ -6,6 +6,8 @@ import {
   AIRPORT_SLABS,
   LOCAL_PACKAGES,
 } from "../../pricing";
+import { businessFacts } from "../../../data/businessFacts";
+import { SOURCES, provenance } from "../provenance";
 
 const rateSummary = (r: typeof ONEWAY_RATES.sedan) => ({
   perKm: r.perKm,
@@ -64,9 +66,19 @@ export default defineTool({
       : t === "airport" ? { airport: TARIFF.airport, surcharges: TARIFF.surcharges }
       : TARIFF;
 
+    const withMeta = {
+      ...payload,
+      provenance: provenance({
+        source: SOURCES.cityCabs,
+        verifiedAt: businessFacts.lastVerified,
+        scope: "City Cabs Chennai published tariff",
+        canonicalUrl: `${businessFacts.website}/tariff`,
+      }),
+    };
+
     return {
-      content: [{ type: "text", text: JSON.stringify(payload, null, 2) }],
-      structuredContent: payload,
+      content: [{ type: "text", text: JSON.stringify(withMeta, null, 2) }],
+      structuredContent: withMeta,
     };
   },
 });

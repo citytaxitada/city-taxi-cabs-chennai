@@ -100,6 +100,60 @@ var businessFacts = {
 };
 var yearsInBusiness = () => (/* @__PURE__ */ new Date()).getFullYear() - businessFacts.founded;
 
+// src/lib/mcp/provenance.ts
+var src = (name, type, url) => ({
+  name,
+  type,
+  url,
+  urlAvailable: Boolean(url)
+});
+var SOURCES = {
+  cityCabs: src("City Cabs Chennai", "first_party", "https://cabschennai.in/"),
+  aai: src("Airports Authority of India", "official_authority", null),
+  googleBusinessProfile: src(
+    "Google Business Profile",
+    "third_party_platform",
+    "https://maps.google.com/?cid=15051048667743216335"
+  ),
+  ownerProvided: src("City Cabs Chennai (owner-provided)", "owner_provided", null)
+};
+var DEFAULT_MAX_AGE_DAYS = 365;
+var VOLATILE_MAX_AGE_DAYS = 90;
+function ageInDays(isoDate) {
+  if (!isoDate) return null;
+  const t = Date.parse(isoDate);
+  if (Number.isNaN(t)) return null;
+  return Math.floor((Date.now() - t) / 864e5);
+}
+function freshnessFor(verifiedAt, maxAgeDays = DEFAULT_MAX_AGE_DAYS) {
+  const age = ageInDays(verifiedAt);
+  if (age === null) return "source_unknown";
+  return age <= maxAgeDays ? "verified" : "needs_review";
+}
+function provenance(meta) {
+  const status = meta.freshnessStatus ?? freshnessFor(meta.verifiedAt, meta.volatile ? VOLATILE_MAX_AGE_DAYS : DEFAULT_MAX_AGE_DAYS);
+  return {
+    source: meta.source,
+    verifiedAt: meta.verifiedAt ?? null,
+    lastUpdated: meta.verifiedAt ?? null,
+    scope: meta.scope,
+    confidence: meta.confidence ?? "high",
+    freshnessStatus: status,
+    canonicalUrl: meta.canonicalUrl ?? meta.source.url,
+    ...meta.note ? { note: meta.note } : {}
+  };
+}
+var NEEDS_SOURCE = "NEEDS SOURCE";
+function withProvenance(answer, data, meta) {
+  return { answer, data, ...provenance(meta) };
+}
+function factResult(envelope) {
+  return {
+    content: [{ type: "text", text: JSON.stringify(envelope, null, 2) }],
+    structuredContent: envelope
+  };
+}
+
 // src/lib/mcp/tools/get-business-info.ts
 var get_business_info_default = defineTool({
   name: "get_business_info",
@@ -132,7 +186,14 @@ var get_business_info_default = defineTool({
         "Tempo traveller (12\u201314 seater)",
         "Corporate, night, and wedding cabs"
       ],
-      lastVerified: businessFacts.lastVerified
+      lastVerified: businessFacts.lastVerified,
+      // Additive, backward-compatible provenance block (MCP v2).
+      provenance: provenance({
+        source: SOURCES.cityCabs,
+        verifiedAt: businessFacts.lastVerified,
+        scope: "City Cabs Chennai business entity",
+        canonicalUrl: `${businessFacts.website}/about`
+      })
     };
     return {
       content: [{ type: "text", text: JSON.stringify(info, null, 2) }],
@@ -634,7 +695,16 @@ var list_routes_default = defineTool2({
     }));
     return {
       content: [{ type: "text", text: JSON.stringify(filtered, null, 2) }],
-      structuredContent: { count: filtered.length, routes: filtered }
+      structuredContent: {
+        count: filtered.length,
+        routes: filtered,
+        provenance: provenance({
+          source: SOURCES.cityCabs,
+          verifiedAt: businessFacts.lastVerified,
+          scope: "City Cabs published outstation route dataset",
+          canonicalUrl: `${businessFacts.website}/routes`
+        })
+      }
     };
   }
 });
@@ -674,7 +744,13 @@ var get_route_fare_default = defineTool3({
       },
       note: "Estimates include base fare + driver bata. Tolls, permits, parking extra.",
       bookingUrl: `https://cabschennai.in/chennai-to-${match.id}-taxi`,
-      whatsapp: "+91 84282 97982"
+      whatsapp: businessFacts.whatsapp,
+      provenance: provenance({
+        source: SOURCES.cityCabs,
+        verifiedAt: businessFacts.lastVerified,
+        scope: `Chennai \u2192 ${match.to} published fare estimate`,
+        canonicalUrl: `https://cabschennai.in/chennai-to-${match.id}-taxi`
+      })
     };
     return {
       content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
@@ -959,71 +1035,24 @@ var get_tariff_default = defineTool4({
   handler: ({ tripType }) => {
     const t = tripType ?? "all";
     const payload = t === "one_way" ? { oneWay: TARIFF.oneWay, surcharges: TARIFF.surcharges } : t === "round_trip" ? { roundTrip: TARIFF.roundTrip, surcharges: TARIFF.surcharges } : t === "local" ? { local: TARIFF.local } : t === "airport" ? { airport: TARIFF.airport, surcharges: TARIFF.surcharges } : TARIFF;
+    const withMeta = {
+      ...payload,
+      provenance: provenance({
+        source: SOURCES.cityCabs,
+        verifiedAt: businessFacts.lastVerified,
+        scope: "City Cabs Chennai published tariff",
+        canonicalUrl: `${businessFacts.website}/tariff`
+      })
+    };
     return {
-      content: [{ type: "text", text: JSON.stringify(payload, null, 2) }],
-      structuredContent: payload
+      content: [{ type: "text", text: JSON.stringify(withMeta, null, 2) }],
+      structuredContent: withMeta
     };
   }
 });
 
 // src/lib/mcp/tools/get-business-profile.ts
 import { defineTool as defineTool5 } from "npm:@lovable.dev/mcp-js@0.20.0";
-
-// src/lib/mcp/provenance.ts
-var src = (name, type, url) => ({
-  name,
-  type,
-  url,
-  urlAvailable: Boolean(url)
-});
-var SOURCES = {
-  cityCabs: src("City Cabs Chennai", "first_party", "https://cabschennai.in/"),
-  aai: src("Airports Authority of India", "official_authority", null),
-  googleBusinessProfile: src(
-    "Google Business Profile",
-    "third_party_platform",
-    "https://maps.google.com/?cid=15051048667743216335"
-  ),
-  ownerProvided: src("City Cabs Chennai (owner-provided)", "owner_provided", null)
-};
-var DEFAULT_MAX_AGE_DAYS = 365;
-var VOLATILE_MAX_AGE_DAYS = 90;
-function ageInDays(isoDate) {
-  if (!isoDate) return null;
-  const t = Date.parse(isoDate);
-  if (Number.isNaN(t)) return null;
-  return Math.floor((Date.now() - t) / 864e5);
-}
-function freshnessFor(verifiedAt, maxAgeDays = DEFAULT_MAX_AGE_DAYS) {
-  const age = ageInDays(verifiedAt);
-  if (age === null) return "source_unknown";
-  return age <= maxAgeDays ? "verified" : "needs_review";
-}
-function provenance(meta) {
-  const status = meta.freshnessStatus ?? freshnessFor(meta.verifiedAt, meta.volatile ? VOLATILE_MAX_AGE_DAYS : DEFAULT_MAX_AGE_DAYS);
-  return {
-    source: meta.source,
-    verifiedAt: meta.verifiedAt ?? null,
-    lastUpdated: meta.verifiedAt ?? null,
-    scope: meta.scope,
-    confidence: meta.confidence ?? "high",
-    freshnessStatus: status,
-    canonicalUrl: meta.canonicalUrl ?? meta.source.url,
-    ...meta.note ? { note: meta.note } : {}
-  };
-}
-var NEEDS_SOURCE = "NEEDS SOURCE";
-function withProvenance(answer, data, meta) {
-  return { answer, data, ...provenance(meta) };
-}
-function factResult(envelope) {
-  return {
-    content: [{ type: "text", text: JSON.stringify(envelope, null, 2) }],
-    structuredContent: envelope
-  };
-}
-
-// src/lib/mcp/tools/get-business-profile.ts
 var get_business_profile_default = defineTool5({
   name: "get_business_profile",
   title: "Get business profile",
