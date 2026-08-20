@@ -1,0 +1,10 @@
+platform,connection_method,auth_required_by_platform,city_cabs_endpoint_works,verified_this_pass,notes
+Gemini CLI,settings.json mcpServers httpUrl,NO,YES,documentation verified; endpoint probed independently,User must add the endpoint manually
+Gemini Agents API (Beta),agent tool/skill configuration,NO,LIKELY,NOT VERIFIED,Beta surface under /v1beta/; exact remote-MCP field names not confirmed
+Gemini API generateContent,client-side bridge to function declarations,NO,PARTIAL,previously exercised in the MCP-vs-web experiment,Model cannot dial a remote MCP URL itself; search grounding and function calling could not be combined
+Claude (remote MCP connector),connector URL,NO,YES,protocol probe compatible,Standard Streamable HTTP
+ChatGPT connectors / Responses API MCP tool,connector URL,NO,LIKELY,NOT VERIFIED,Standard Streamable HTTP anonymous server
+Perplexity,no documented remote MCP client entry point for end users,n/a,NOT APPLICABLE,NOT VERIFIED,Public web remains the only channel
+Lovable workspace,Add to Lovable connector,NO,YES,server registered and probed,Same endpoint
+MCP Inspector / official SDK clients,direct URL,NO,YES,initialize tools/list tools/call all succeeded,Reference behaviour
+Any client,dual Accept header required,n/a,YES,406 observed when missing,Spec-mandated client behaviour not a server defect
