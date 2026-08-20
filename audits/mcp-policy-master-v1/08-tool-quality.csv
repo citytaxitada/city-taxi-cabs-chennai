@@ -1,0 +1,19 @@
+tool,title,input_schema,read_only_hint,output_schema,description_clarity,ai_selection_clarity,duplicate_overlap,status
+get_business_info,Get business info,{},true,none,clear,good,"overlaps get_business_profile (v1 kept for backward compatibility)",PASS
+list_routes,List routes,"destinationType?, distanceRange?, limit?",true,none,clear,good,none,PASS
+get_route_fare,Get route fare,destination (required),true,none,clear,good,"complementary to search_routes",PASS
+get_tariff,Get tariff,tripType?,true,none,clear,good,"overlaps compare_vehicle_options by design (rates vs per-trip comparison)",PASS
+get_business_profile,Get business profile,{},true,none,clear,good,"intentional superset of get_business_info",PASS
+get_branch_locations,Get branch and service locations,{},true,none,clear,good,none,PASS
+get_service_area,Get service area coverage,{},true,none,clear,good,none,PASS
+get_business_reputation,Get business reputation,{},true,none,clear,"explicitly states scope is general business not airport-specific",none,PASS
+get_airport_service,Get airport service,{},true,none,clear,good,none,PASS
+get_airport_terminals,Get MAA terminal allocation,{},true,none,clear,good,none,PASS
+get_airport_pickup_guidance,Get airport pickup guidance,{},true,none,clear,good,none,PASS
+get_airport_operating_policy,Get airport operating policy,{},true,none,clear,good,"partial overlap with get_airport_service (scope vs procedure)",PASS
+search_routes,Search routes,query (required),true,none,clear,good,"complementary to get_route_fare",PASS
+compare_vehicle_options,Compare vehicle options,trip inputs,true,none,clear,good,none,PASS
+get_booking_policy,Get booking policy,{},true,none,clear,good,none,PASS
+get_availability_policy,Get availability policy,{},true,none,clear,good,none,PASS
+get_flight_monitoring_policy,Get flight monitoring policy,{},true,none,clear,good,none,PASS
+get_fare_policy,Get fare policy,{},true,none,clear,good,"complementary to get_tariff (policy vs rates)",PASS
