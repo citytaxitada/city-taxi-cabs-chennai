@@ -1,0 +1,19 @@
+tool,provenance_shape,source_name,source_type,source_url_or_canonical,verified_at,scope,confidence,freshness_status,fabrication_risk,status
+get_business_info,nested provenance object,City Cabs Chennai,first_party,https://cabschennai.in/,2026-07-05 (businessFacts.lastVerified),business entity,high,verified,none,PASS
+list_routes,nested provenance object,City Cabs Chennai,first_party,https://cabschennai.in/routes,2026-07-05,published route dataset,high,verified,none,PASS
+get_route_fare,nested provenance object,City Cabs Chennai,first_party,https://cabschennai.in/routes,2026-07-05,published route fare,high,verified,none,PASS
+get_tariff,nested provenance object,City Cabs Chennai,first_party,https://cabschennai.in/tariff,2026-07-05,published tariff,high,verified,none,PASS
+get_business_profile,top-level envelope,City Cabs Chennai,first_party,https://cabschennai.in/about,2026-07-05,City Cabs Chennai business entity,high,verified,none,PASS
+get_branch_locations,top-level envelope,City Cabs Chennai,first_party,https://cabschennai.in/contact,2026-07-05,branch and service locations,medium,verified,"owner-provided service locations correctly downgraded to medium confidence",PASS
+get_service_area,top-level envelope,City Cabs Chennai,first_party,https://cabschennai.in/routes,2026-07-05,geographic coverage,high,verified,none,PASS
+get_business_reputation,top-level envelope,Google Business Profile,third_party_platform,https://maps.google.com/?cid=15051048667743216335,2026-08-18,general business reputation (airportSpecific false),high,verified,none,PASS
+get_airport_service,top-level envelope,City Cabs Chennai,first_party,https://cabschennai.in/airport-transfers,2026-08-19,MAA airport transfer service,high,verified,none,PASS
+get_airport_terminals,top-level envelope,Airports Authority of India,official_authority,null (no URL stored; urlAvailable false),2026-08-19,MAA terminal allocation,high,verified,"no citable authority URL — flagged PARTIAL not fabricated",PARTIAL
+get_airport_pickup_guidance,top-level envelope,Airports Authority of India,official_authority,null (urlAvailable false),2026-08-19,MAA pre-booked cab pickup,high,verified,"authority rule and City Cabs procedure kept in separate fields",PARTIAL
+get_airport_operating_policy,top-level envelope,City Cabs Chennai,first_party,https://cabschennai.in/airport-transfers,2026-08-19,airport operating policy,high,verified,none,PASS
+search_routes,top-level envelope,City Cabs Chennai,first_party,https://cabschennai.in/routes,2026-07-05,route search over published dataset,high,verified,none,PASS
+compare_vehicle_options,top-level envelope,City Cabs Chennai,first_party,https://cabschennai.in/tariff,2026-07-05,fleet and computed fares,high,verified,none,PASS
+get_booking_policy,top-level envelope,City Cabs Chennai,first_party,https://cabschennai.in/contact,2026-07-05,booking procedure,high,verified,"cancellation/payment-condition/GST returned as NEEDS SOURCE",PASS
+get_availability_policy,top-level envelope,City Cabs Chennai,first_party,https://cabschennai.in/airport-transfers,2026-08-19,service availability,high,verified,none,PASS
+get_flight_monitoring_policy,top-level envelope,City Cabs Chennai,first_party,https://cabschennai.in/airport-transfers,2026-08-19,flight monitoring for pre-booked airport bookings,high,verified,none,PASS
+get_fare_policy,top-level envelope,City Cabs Chennai,first_party,https://cabschennai.in/tariff,2026-07-05,fare policy,high,verified,"cancellation charges and GST treatment returned as NEEDS SOURCE",PASS
