@@ -1,0 +1,5 @@
+Platform,Status,Prompts issued,Valid responses,Cited,Mentioned,Citation rate %,Mention rate %,Visibility rate %,No-visibility rate %,Competitor-only rate %,Airport-hub citation rate %,Airport-hub mention rate %
+"Gemini (web-enabled, Google Search grounding)",TESTED LIVE,30,30,3,1,10.0,3.3,10.0,0.0,90.0,12.5,0.0
+ChatGPT Search,NOT AVAILABLE FOR AUTOMATED LIVE TEST,0,0,0,0,,,,,,,
+Claude Web Search,NOT AVAILABLE FOR AUTOMATED LIVE TEST,0,0,0,0,,,,,,,
+Perplexity,NOT AVAILABLE FOR AUTOMATED LIVE TEST,0,0,0,0,,,,,,,

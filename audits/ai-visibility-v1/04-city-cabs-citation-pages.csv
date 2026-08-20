@@ -1,0 +1,31 @@
+Prompt ID,Prompt,Expected City Cabs URL (per retrieval audit),Cited City Cabs domain,Exact path resolvable,Category,Citation quality
+AP-03,chennai airport cab pickup point,/airport-transfers,cabschennai.in,NO — Vertex grounding redirect returns 403 to non-browser clients,Cited a City Cabs URL; exact page unverifiable,DIRECT_RELEVANT
+AP-07,sullurpeta to chennai airport cab for a 6 am flight,/chennai-airport-drop-taxi,cabschennai.in,NO — same redirect limitation,Cited a City Cabs URL; also named in answer body,DIRECT_BUT_GENERAL
+AP-15,porur to airport distance,/chennai/porur,cabschennai.in,NO — same redirect limitation,Cited a City Cabs URL; exact page unverifiable,DIRECT_RELEVANT
+AP-01,airport taxi chennai,,,,No City Cabs URL cited,NONE
+AP-02,tambaram railway station to airport,,,,No City Cabs URL cited,NONE
+AP-04,airport taxi chennai charges,,,,No City Cabs URL cited,NONE
+AP-05,velachery to airport distance,,,,No City Cabs URL cited,NONE
+AP-06,airport pickup midnight chennai,,,,No City Cabs URL cited,NONE
+AP-08,"reliable cab chennai airport to pondicherry, arriving 22:00, 3 pax",,,,No City Cabs URL cited,NONE
+AP-09,book airport transfer taxi in chennai,,,,No City Cabs URL cited,NONE
+AP-10,airport prepaid taxi chennai,,,,No City Cabs URL cited,NONE
+AP-11,taxi service from chennai airport to pondicherry,,,,No City Cabs URL cited,NONE
+AP-12,wheelchair pickup chennai airport,,,,No City Cabs URL cited,NONE
+AP-13,airport pickup driver chennai chennai airport international arrivals with waiting,,,,No City Cabs URL cited,NONE
+AP-14,pallikaranai to airport distance,,,,No City Cabs URL cited,NONE
+AP-16,chromepet to airport distance,,,,No City Cabs URL cited,NONE
+AP-17,chennai airport to pondicherry distance,,,,No City Cabs URL cited,NONE
+AP-18,sholinganallur to airport,,,,No City Cabs URL cited,NONE
+AP-19,thiruvanmiyur to airport distance,,,,No City Cabs URL cited,NONE
+AP-20,chennai airport to thiruvanmiyur distance,,,,No City Cabs URL cited,NONE
+AP-21,perungudi to airport distance,,,,No City Cabs URL cited,NONE
+AP-22,kk nagar to airport distance,,,,No City Cabs URL cited,NONE
+AP-23,chennai airport to velachery distance,,,,No City Cabs URL cited,NONE
+AP-24,adyar to airport distance,,,,No City Cabs URL cited,NONE
+AP-25,airport to velachery distance,,,,No City Cabs URL cited,NONE
+AP-26,chennai airport to perungudi distance,,,,No City Cabs URL cited,NONE
+AP-27,cab at chennai airport,,,,No City Cabs URL cited,NONE
+AP-28,chennai airport to sri city taxi fare,,,,No City Cabs URL cited,NONE
+AP-29,chennai airport to pallikaranai distance,,,,No City Cabs URL cited,NONE
+AP-30,chennai airport to ecr distance,,,,No City Cabs URL cited,NONE
