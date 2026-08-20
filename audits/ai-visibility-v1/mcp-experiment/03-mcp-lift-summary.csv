@@ -1,0 +1,4 @@
+scope,n,conditionAcitationRate%,conditionBcitationRate%,citationLift_pp,conditionAmentionRate%,conditionBmentionRate%,mentionLift_pp,conditionAvisibilityRate%,conditionBvisibilityRate%,visibilityLift_pp,conditionAcompetitorOnly%,conditionAnoVisibility%,mcpCallRate%,mcpUseInAnswerRate%,mcpAvailableNotCalled%,likeForLike
+paired-core (Condition A ran),7,14.3,0.0,-14.3,14.3,85.7,71.4,14.3,85.7,71.4,85.7,0.0,85.7,85.7,14.3,NO - Condition B has no web search (Gemini API forbids search+tools)
+paired-airport-hub-primary,7,14.3,0.0,-14.3,14.3,85.7,71.4,14.3,85.7,71.4,85.7,0.0,85.7,85.7,14.3,NO - Condition B has no web search (Gemini API forbids search+tools)
+"condition-B-only (all 30, unpaired)",30,NOT_RUN,56.7,n/a,NOT_RUN,96.7,n/a,NOT_RUN,96.7,n/a,n/a,n/a,96.7,96.7,3.3,NO

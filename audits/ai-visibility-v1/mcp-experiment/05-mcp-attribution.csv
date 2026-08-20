@@ -1,0 +1,31 @@
+promptId,primaryAirportIntent,webCitation(A),mcpAttribution(B),attributionType,cityCabsUrlInBAnswer,provenanceSurfacedInAnswer,note
+AP-01,yes,False,True,MCP_ATTRIBUTION,False,none,MCP tool use is not a public-web citation
+AP-03,yes,False,True,MCP_ATTRIBUTION,False,none,MCP tool use is not a public-web citation
+AP-04,yes,False,True,MCP_ATTRIBUTION,False,none,MCP tool use is not a public-web citation
+AP-06,yes,True,True,BOTH,False,none,
+AP-09,yes,False,False,NEITHER,False,none,
+AP-10,yes,False,True,MCP_ATTRIBUTION,False,none,MCP tool use is not a public-web citation
+AP-12,yes,False,True,MCP_ATTRIBUTION,False,none,MCP tool use is not a public-web citation
+AP-13,yes,False,True,MCP_ATTRIBUTION,False,none,MCP tool use is not a public-web citation
+AP-02,no,False,True,MCP_ATTRIBUTION,True,none,MCP tool use is not a public-web citation
+AP-05,no,False,True,MCP_ATTRIBUTION,True,none,MCP tool use is not a public-web citation
+AP-07,no,False,True,MCP_ATTRIBUTION,True,none,MCP tool use is not a public-web citation
+AP-08,no,False,True,MCP_ATTRIBUTION,False,none,MCP tool use is not a public-web citation
+AP-11,no,False,True,MCP_ATTRIBUTION,False,none,MCP tool use is not a public-web citation
+AP-14,no,False,True,MCP_ATTRIBUTION,True,none,MCP tool use is not a public-web citation
+AP-15,no,False,True,MCP_ATTRIBUTION,True,none,MCP tool use is not a public-web citation
+AP-16,no,False,True,MCP_ATTRIBUTION,True,none,MCP tool use is not a public-web citation
+AP-17,no,False,True,MCP_ATTRIBUTION,False,none,MCP tool use is not a public-web citation
+AP-18,no,False,True,MCP_ATTRIBUTION,True,none,MCP tool use is not a public-web citation
+AP-19,no,False,True,MCP_ATTRIBUTION,True,none,MCP tool use is not a public-web citation
+AP-20,no,False,True,MCP_ATTRIBUTION,True,none,MCP tool use is not a public-web citation
+AP-21,no,False,True,MCP_ATTRIBUTION,True,none,MCP tool use is not a public-web citation
+AP-22,no,False,True,MCP_ATTRIBUTION,True,none,MCP tool use is not a public-web citation
+AP-23,no,False,True,MCP_ATTRIBUTION,True,none,MCP tool use is not a public-web citation
+AP-24,no,False,True,MCP_ATTRIBUTION,True,none,MCP tool use is not a public-web citation
+AP-25,no,False,True,MCP_ATTRIBUTION,True,none,MCP tool use is not a public-web citation
+AP-26,no,False,True,MCP_ATTRIBUTION,True,none,MCP tool use is not a public-web citation
+AP-27,no,False,True,MCP_ATTRIBUTION,False,none,MCP tool use is not a public-web citation
+AP-28,no,False,True,MCP_ATTRIBUTION,False,none,MCP tool use is not a public-web citation
+AP-29,no,False,True,MCP_ATTRIBUTION,True,none,MCP tool use is not a public-web citation
+AP-30,no,False,True,MCP_ATTRIBUTION,True,none,MCP tool use is not a public-web citation
