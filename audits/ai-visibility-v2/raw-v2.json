@@ -3,171 +3,35 @@
     "id": "AP-01",
     "prompt": "airport taxi chennai",
     "cluster": "C01 · Airport pickup (arrival) logistics",
-    "timestampUTC": "2026-08-20T18:36:41.963Z",
-    "model": "gemini-2.5-flash",
-    "text": "When arriving at or departing from Chennai International Airport (MAA), travelers have access to a variety of taxi services for convenient transportation. These services can be booked through various online platforms, mobile applications, or by phone.\n\n**Popular Airport Taxi Services in Chennai:**\n\nSeveral companies offer airport taxi services in Chennai, including:\n*   **FastTrack Airport Pickup & Drop** allows booking via their website, mobile app, or by calling their 24/7 service number (044 28889999). They provide upfront details on driver, fare, and timing.\n*   **MakeMyTrip** facilitates online taxi booking through their official website. Users can enter ride details, select a preferred cab from available options, and make payments online. They emphasize deep-cleaned taxis and mandatory masks for drivers, staff, and passengers.\n*   **Savaari** offers airport pickup and drop-off services, allowing pre-booking up to two hours in advance via their website or mobile app. Drivers wait at the arrival gate and assist with luggage.\n*   **Goibibo** provides airport transfer booking through their portal, where users can choose \"Airport Transfers,\" enter details, select a car type, and complete payment.\n*   **Quick Ride** advertises transparent fares with no surge pricing or hidden charges for airport travel. They offer various vehicle types from Hatchback to SUV.\n*   **Uber** offers on-demand and pre-booked rides to and from MAA, providing upfront pricing and in-app safety features. Options include UberX, UberXL, and Uber Premier for luxury vehicles.\n*   **SIXT ride** provides premium vehicles and professional drivers for airport transfers, with fixed prices known in advance, regardless of delays. Drivers meet passengers in the arrivals hall.\n*   **Aviation Express** is another taxi company offering dedicated airport transfers and city travel.\n\n**Booking an Airport Taxi:**\n\nThe booking process is generally straightforward:\n1.  **Online Platforms/Apps:** Visit the official website or download the mobile app of your chosen taxi service (e.g., MakeMyTrip, FastTrack, Savaari, Goibibo, Uber, Quick Ride).\n2.  **Enter Details:** Provide your travel date, time, pick-up location (airport terminal for arrivals, your location for departures), and drop-off location.\n3.  **Select Vehicle:** Choose from a range of car types such as Hatchback, Sedan, SUV, or larger vans, depending on your budget and passenger/luggage requirements.\n4.  **Confirm and Pay:** Review the fare, confirm your booking, and make a payment (either prepaid or postpaid, partial or full payment options may be available).\n5.  **Phone Booking:** Some services like FastTrack and Savaari also offer booking via phone.\n\n**Estimated Fares and Vehicle Options:**\n\n*   The average fare from Chennai Airport to the city center is approximately €6 (INR 530) for up to four passengers, though fixed fares are not universally standard, so it's advisable to confirm the cost with the driver beforehand.\n*   Savaari provides estimated fares such as ₹720 for an AC Hatchback, ₹820 for an AC Sedan, and ₹1581 for an AC SUV Large for airport transfers.\n*   For trips from Chennai Central to Chennai International Airport, fares can range from INR 279 (Auto) to INR 785 (UberXL), with a journey time of around 50 minutes covering approximately 23 km.\n*   For outstation trips, fares vary. For example, a sedan from Chennai to Kanchipuram starts from ₹2,400, to Puducherry from ₹2,999, and to Tiruvannamalai from ₹3,200.\n\nMany services offer air-conditioned vehicles and ensure sanitized cars with drivers adhering to safety protocols. You can book cabs for one-way or round-trip journeys, including outstation travel to nearby cities like Vellore, Pondicherry, or Tirupati directly from the airport.",
-    "chunks": [
-      {
-        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEQxmip5hBywKsagmHdtIIMjyFVfQzUVBcAIxajkYUhbKNTGDbJ6ILjQjPogdj-NQ5lnqHOY3Sw0BwvPRFHsBpw_u1Di1mYoQlHnGNaRg37jcd0j5azz808k8VyZ-qfsBsIXj6rlv1ZdEEABRrQlEQeTi9Z",
-        "domain": "",
-        "title": "fasttrackcalltaxi.in"
-      },
-      {
-        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGYCOW_9ImeQKfUTv4bGEdx1Q_f9cYX5iuPgptdYSBv2TuGmZgE83V2EXjCNuCl6rzwiYCz5cChcdoYI5um2v8u7uMNT-7ptq4ZX22rNBtIb8aHmkLXBcKi-knmcSam9nnkJcwR8NGLgWvECKwORQ2djYR77h2q6pPW4g==",
-        "domain": "",
-        "title": "makemytrip.com"
-      },
-      {
-        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGx091wPcIn3hDsx6GlIawtuNLSSx1PPkPq3atMJ0c1Gl9nP-h-UDHyw1fmunD9HsfK8qz_5I1CU0xInDfi2MgSNrYWO1QQkjrLeJfRfGWCsgjeDAwsQ_ShGYS8WfBbIgIleEm-JZn-",
-        "domain": "",
-        "title": "savaari.com"
-      },
-      {
-        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH0uLgdIl8rsYi-CkpgI2WKZ0Kgiat1Fm0w2IxG2Vuwy4RfryWXySOkTTEGJjb1hNIDVSurqnKAcgNx_3x_gye3ztnJwX4RGlBNXkXWmRrJs-Rl0ykjhL32lO1O5RVyuLnn_EC61WjyXVVFGAcv9jf3SXI=",
-        "domain": "",
-        "title": "goibibo.com"
-      },
-      {
-        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGbR7zeDcsq1O8Wd6IaGvY5vmSC6u2fzrOg42BJChCL8faLVCAtXTCpy8kZhke-wogHUVoZgpdcYGBFc6m_478-Od8wu89RJsMFvZbZD0D1BmR3_wbcxzPKrlpWFMJJg7lpEgDQXxdgcA==",
-        "domain": "",
-        "title": "quickride.in"
-      },
-      {
-        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHq6FNfBsDnBgBuD5U5fA87vsy3j9Ve_4JDyR0cOSblygavW2ctbIfJK5UZJkb8_4TW8yPJH8pOj9KHlPqRJDPUDAuPUi3sm_XliqXvkrztn_CtKFEnAmAgrLMIS9MRiWI42y_zNh-ZqT0SO_scnA==",
-        "domain": "",
-        "title": "uber.com"
-      },
-      {
-        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGCT-4GlKzohVKzO1_U9aUrFLjcvV4BpyUjxzgpLqRCkg3rrPcgWCmvpM72VXsC3-GbzbqUOb0FVeKrUjOSm9J4hhccfEFuj-qhhJabm_qPpeVEf2l7WW74bLXouT3p8GjFQnxUyE2K8v70TvNOjomAY2sZjI0=",
-        "domain": "",
-        "title": "uber.com"
-      },
-      {
-        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHePY3vKZDbongu4imj-EfOESBnhkD4zUT_ifRUmHSiP619nWagfdWlK4Pni8KIR_-yjTL7sujoensi2IJ97wyiANSI9bKo0GE4sNOyfReA_CbKT_7dmIIIDcSKSEXDQJ2yPfwFVl0PiNQR2HmqVw==",
-        "domain": "",
-        "title": "sixt.com"
-      },
-      {
-        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGEg-JMkyKXGBWB5KDMJMOg-LCTmOHzkdgkg5pp30Qrjncx8HenPA07o9f4ehGa-DL3kQXUOhUXtjuTWhfgTh95evDQipS9mD3bt97FvLs4b8O_Hd7FQ0eB-xIG-ztPgHg2",
-        "domain": "",
-        "title": "gobytaxi.com"
-      },
-      {
-        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGG2ylaJVMBw67XC_elDoanV7OE4_pfKfNtS72V3Ju6ElYvQvRGEJBgTHZ9stbn4c7my612GWuTVXDjiNmTvceK_7d0GIMXYslmiobP1u5GgL8Ego8mxJk8Ng0VJkoVgqWYWgpsWE8sgzJPacVghTk=",
-        "domain": "",
-        "title": "welcomepickups.com"
-      },
-      {
-        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF3QTmDMQLmoNtfrFEC6WftVZ8a_f8Y8IPVv9OufNuM8JfnQzw29c0KCidF7Q4AkKoSvWMvtB7fiB1hxhec6soxX2KXl4E6l0YokqwWbu3qN_MBWLdQ9CSJ8NW_f4VX2NvDynkugDsEOX7vQOgHByyU67A0ItIEphgosjuJGjZ7tKBf0d56MivseRJyQr-0ppxdzrzrbcCi6R6-xYIfFQogMd64mKj485fD",
-        "domain": "",
-        "title": "taxiautofare.com"
-      },
-      {
-        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFCw6rDc1R3RTSpKKhcj0hkxldTM3HOtpqvX-awE6U37HWzwLayx90VKT0TEIP_rGJdqxGKhdj-kaKZk36RpvbzpJMrmLzXVgb5pUjevroq6XDPWuHoEOZe54yrILkvF0bY-B8w4j6AuFdyxZitUQxF7Ut4OdMoJ_gTVfGs",
-        "domain": "",
-        "title": "chennaitravels.online"
-      }
-    ],
-    "queries": [
-      "airport taxi Chennai",
-      "Chennai International Airport taxi services",
-      "Chennai airport taxi fare",
-      "how to book taxi Chennai airport"
-    ]
+    "timestampUTC": "2026-08-20T18:46:47.887Z",
+    "error": "429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-a"
   },
   {
     "id": "AP-02",
     "prompt": "tambaram railway station to airport",
     "cluster": "C02 · Airport drop (departure) logistics",
-    "timestampUTC": "2026-08-20T18:36:52.257Z",
-    "model": "gemini-2.5-flash-lite",
-    "text": "You have several options to travel from Tambaram Railway Station to Chennai Airport:\n\n**By Train:**\nThis is generally the fastest and most convenient option.\n*   **Frequency:** Trains run every 15 minutes.\n*   **Duration:** The journey takes approximately 5 to 8 minutes.\n*   **Stations:** You can take a train from Tambaram station or Chromepet station to Trisulam station, which is a short walk from the airport.\n*   **Cost:** Tickets typically range from ₹100 to ₹850.\n\n**By Bus:**\n*   **Frequency:** Buses run a few times a day, with some services operating hourly or 5 times a day depending on the operator.\n*   **Duration:** The bus journey takes about 15 to 20 minutes.\n*   **Cost:** Bus tickets can range from ₹7 to ₹120.\n*   **Operators:** FlixBus India and V2K Travels operate on this route.\n\n**By Taxi/Rideshare:**\n*   **Duration:** The taxi or rideshare journey takes about 11 to 14 minutes.\n*   **Cost:** Taxis can cost between ₹420 to ₹500.\n*   **Availability:** Taxis and rideshare services like Ola and Uber are readily available.\n\n**By Car (Driving):**\n*   **Distance:** The road distance is approximately 9 km.\n*   **Duration:** Driving typically takes around 11 to 14 minutes.",
-    "chunks": [
-      {
-        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHPM1xPFIhctUd-CWU-By9J29-ZEVIRnTadFTpOf2bVn92Jz8PI_VFVBJE1lKyYCYleJFfoYl4M--nizvqZGWHpw_urQxLIikoCUlkL2hV72sChODShp3ZRZ1hfvE-IIZ7hfyvaXn6ioXhHNIN8dpb9IV54nVtoCtFkyoABmG_z_SPczDuV614JpMEIPHwMHyE=",
-        "domain": "",
-        "title": "rome2rio.com"
-      },
-      {
-        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFuUSoxL3qJU8twNesY1K78UVcdCuptFWZdy2_uT2kJQ2RIKLsmDwfUZFACC6-z7B-acnrDEoIh8N4V5JVh1QA-xKtydziqKPkt-8PluC80iXOLgRFT35C3gA9YqA2TSj-KH4P3cnd1uB3jweT-o17641j-kOfj5otM7DQqFRxaq7vuoNrLplGj",
-        "domain": "",
-        "title": "rome2rio.com"
-      },
-      {
-        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGAexjc3LNMEbZOca2uwTaP-3SVr4ljS6iv8zJe5V4bOZ_DNA_7pyPFGh0lPt45uaAiINg6Mwtr3IqAROtQz3kejrJ4SZ29Zb2joM1ZSP7QN6vN3XxpKHEfyPwuT44G-PHH3gfdS3H7NwbX2g-bpHpuAQ==",
-        "domain": "",
-        "title": "rome2rio.com"
-      },
-      {
-        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE1yOp4MLrce7fG8LYAVMdpRoore2oI6OV1WKpsNvcq_KulcqtAJfzGK0gQMKGH02GkEWSL9oUDy5fLx6L-qus81jv77m6YPalAvbKRuRe9nI7XaK4ssXGYuYqv5p0vPoinYIrwceBtHdiz2D_m3hrVXX_Figd6MqBpdTJgET01pS15YtE=",
-        "domain": "",
-        "title": "rome2rio.com"
-      },
-      {
-        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQExK8KwMD1IlHe07O5zkzkkmW7_URksmpsVevf3tk4gSmqAs9qihK_PpUK5rbdNbgXWXm8zS9bk6wh4LdSTGu1tItftRxnYOChiAe2JznqqCSs_1fSKiwqRyO7SyGznxjralAvQqdJxC2UJCv8WkEcQKkTn-9cCf8Wl",
-        "domain": "",
-        "title": "rome2rio.com"
-      },
-      {
-        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGfypjNIxiS0wgdHuAHOnHneH1L5CdfgvJJqUJkHP2lOXq-wWQsVtI-S-LsJ1BEGnvQziqPjHnv0WOHWUVhptt3X6tnLSDItJZBq38rZWXlMCC8Hdmc9OwcGcvFAfd5W6N62yurPbQsgWLWKzu66aM5KCfhnBw2G7TCCLrEgqugoLP3_4Z-Fg==",
-        "domain": "",
-        "title": "rome2rio.com"
-      },
-      {
-        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEDwMtyozCQpjaVdOQMubvuPUDaboV57YmtT3IlzJgcNsv74y7IiW0pVxqibcDAaHu2tv4tLT0yaC11oXTdH67UKqLJdgGHklGfHAYQ3sXCMoNwg5ww6MlvrQd62bwPiekxunb_XZ8l-n3tK4C8rKldhGbrXBlz_XGaVl8WAGoJRFk-BQyprMljGXFWBk3P",
-        "domain": "",
-        "title": "rome2rio.com"
-      },
-      {
-        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHfbWWKzUgNbPudq8ed98Wv2NZ9Vol_FLG3R5SSYWpPofjwVi4J8F1eiXxlD2PdG0dIXZwJi_jNGpTFkaz6r4D7p4htdzl4EDMZIEDTgmvsHPGEaIHqqIGAPpz0sNrr5hXbmTAwgdvIGdu8USMJvTda2E6qwqkvaumzEXz1_G0iguSERxPdBuEuoarREo2O1F3h5ho=",
-        "domain": "",
-        "title": "makemytrip.com"
-      },
-      {
-        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEziNYmWzqNNv0i2UUuPHIn73qQaVLEcfzLNwW56Sgg7MiP5FxT0I99y_8r-8QAW2zMHaMXbtMestVrvo_kK7Rl6-bp2gGTPofL3iTWh6OhzOahqCL33f_5jELS1uXTiiJ1IpGR2GN3DE4=",
-        "domain": "",
-        "title": "sdmcab.com"
-      }
-    ],
-    "queries": [
-      "Tambaram railway station to Chennai airport by train",
-      "Tambaram railway station to Chennai airport by bus",
-      "Tambaram railway station to Chennai airport by taxi"
-    ]
+    "timestampUTC": "2026-08-20T18:48:27.784Z",
+    "error": "429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-a"
   },
   {
     "id": "AP-03",
     "prompt": "chennai airport cab pickup point",
     "cluster": "C03 · Terminal identification & wayfinding",
-    "timestampUTC": "2026-08-20T18:37:46.125Z",
+    "timestampUTC": "2026-08-20T18:50:07.691Z",
     "error": "429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-a"
   },
   {
     "id": "AP-04",
     "prompt": "airport taxi chennai charges",
     "cluster": "C04 · Airport fare / price discovery",
-    "timestampUTC": "2026-08-20T18:39:25.721Z",
+    "timestampUTC": "2026-08-20T18:51:47.626Z",
     "error": "429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-a"
   },
   {
     "id": "AP-05",
     "prompt": "velachery to airport distance",
     "cluster": "C06 · Locality ↔ airport distance & travel time",
-    "timestampUTC": "2026-08-20T18:41:05.637Z",
-    "error": "429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-a"
-  },
-  {
-    "id": "AP-06",
-    "prompt": "airport pickup midnight chennai",
-    "cluster": "C07 · Late-night / midnight airport travel",
-    "timestampUTC": "2026-08-20T18:42:45.576Z",
-    "error": "429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-a"
-  },
-  {
-    "id": "AP-07",
-    "prompt": "sullurpeta to chennai airport cab for a 6 am flight",
-    "cluster": "C08 · Early-morning / pre-dawn airport travel",
-    "timestampUTC": "2026-08-20T18:44:25.439Z",
+    "timestampUTC": "2026-08-20T18:53:27.549Z",
     "error": "429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-a"
   }
 ]
