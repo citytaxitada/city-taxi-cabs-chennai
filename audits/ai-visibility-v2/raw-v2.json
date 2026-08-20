@@ -1,0 +1,37 @@
+[
+  {
+    "id": "AP-01",
+    "prompt": "airport taxi chennai",
+    "cluster": "C01 · Airport pickup (arrival) logistics",
+    "timestampUTC": "2026-08-20T18:46:47.887Z",
+    "error": "429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-a"
+  },
+  {
+    "id": "AP-02",
+    "prompt": "tambaram railway station to airport",
+    "cluster": "C02 · Airport drop (departure) logistics",
+    "timestampUTC": "2026-08-20T18:48:27.784Z",
+    "error": "429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-a"
+  },
+  {
+    "id": "AP-03",
+    "prompt": "chennai airport cab pickup point",
+    "cluster": "C03 · Terminal identification & wayfinding",
+    "timestampUTC": "2026-08-20T18:50:07.691Z",
+    "error": "429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-a"
+  },
+  {
+    "id": "AP-04",
+    "prompt": "airport taxi chennai charges",
+    "cluster": "C04 · Airport fare / price discovery",
+    "timestampUTC": "2026-08-20T18:51:47.626Z",
+    "error": "429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-a"
+  },
+  {
+    "id": "AP-05",
+    "prompt": "velachery to airport distance",
+    "cluster": "C06 · Locality ↔ airport distance & travel time",
+    "timestampUTC": "2026-08-20T18:53:27.549Z",
+    "error": "429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-a"
+  }
+]
