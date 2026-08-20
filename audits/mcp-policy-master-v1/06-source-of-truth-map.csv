@@ -1,0 +1,15 @@
+fact_domain,authoritative_module,consumed_by_website,consumed_by_mcp_tool,duplicate_dataset,consistency_check,status
+Business identity NAP,src/data/businessFacts.ts,YES,get_business_info / get_business_profile,NO,audit-mcp-fact-consistency.mjs,SINGLE SOURCE
+Branch offices,src/data/businessFacts.ts (branches),YES,get_branch_locations,NO,audit-mcp-fact-consistency.mjs,SINGLE SOURCE
+Owner-provided service locations,src/lib/mcp/serviceLocations.ts,NO,get_branch_locations,"documented MCP-side registry reusing businessFacts for HQ and Sri City",flagged owner_provided / medium confidence,DOCUMENTED EXCEPTION
+Google rating and review count,src/config/ratingConfig.ts,YES,get_business_reputation,NO,audit-mcp-fact-consistency.mjs,SINGLE SOURCE
+Official profile URLs / GBP CID,src/data/officialProfiles.ts,YES,get_business_reputation,NO,audit-mcp-fact-consistency.mjs,SINGLE SOURCE
+MAA terminals and pickup,src/data/airportFacts.ts,YES,get_airport_terminals / get_airport_pickup_guidance / get_airport_service / get_airport_operating_policy,NO,audit-airport-regression.mjs + audit-mcp-fact-consistency.mjs,SINGLE SOURCE
+Route inventory and fares,src/data/allRoutes.ts,YES,list_routes / get_route_fare / search_routes / get_service_area,NO,audit-mcp-fact-consistency.mjs,SINGLE SOURCE
+Fare destinations,src/data/fareDestinations.ts,YES,indirect via pricing,NO,audit-pricing-consistency.mjs,SINGLE SOURCE
+Pricing engine rates,src/lib/pricing.ts,YES,get_tariff / compare_vehicle_options / get_fare_policy,NO,audit-pricing-consistency.mjs + audit-mcp-fact-consistency.mjs,SINGLE SOURCE
+Editorial policy statements,src/data/editorialPolicy.ts,YES,get_fare_policy / get_booking_policy,NO,audit-mcp-fact-consistency.mjs,SINGLE SOURCE
+Content freshness dates,src/data/contentFreshness.ts,YES,provenance verifiedAt inputs,NO,audit-freshness.mjs,SINGLE SOURCE
+Cancellation terms,NONE,NO,get_booking_policy / get_fare_policy return NEEDS SOURCE,NO,n/a,GAP - NOT SOURCED
+GST treatment,NONE,NO,get_booking_policy / get_fare_policy return NEEDS SOURCE,NO,n/a,GAP - NOT SOURCED
+AAI citable source URL,NONE,NO,airport tools return url null,NO,n/a,GAP - NOT SOURCED
