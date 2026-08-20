@@ -1,0 +1,15 @@
+control,expected,observed,evidence,status
+Supabase client import in MCP tree,None,None,"no @supabase/supabase-js import or createClient call under src/lib/mcp/",PASS
+Service role key reference,None,"Only a negative assertion inside the test file","src/lib/mcp/__tests__/mcp-v2.test.ts asserts the string is absent",PASS
+Database mutation methods,None,None,"no .insert( .update( .delete( .upsert( .rpc( anywhere under src/lib/mcp/",PASS
+Write / booking / cancellation tools,None,None,18/18 tools readOnlyHint true; no mutation-verb tool names,PASS
+Environment variable reads at module scope,None,None,provenance.ts and tool modules are import-safe; no process.env or Deno.env reads,PASS
+Secrets in responses,None,None,full serialized responses of all 18 tools scanned for key/secret/password tokens,PASS
+Stack traces in errors,None,None,"live -32601 and -32602 responses contain short messages only",PASS
+Prompt-injection surface,None,None,"inputs are zod-validated; no tool fetches URLs, evaluates input, or echoes arbitrary caller text into a privileged context",PASS
+Outbound network calls at request time,None,None,handlers compute over compiled data only,PASS
+TLS,Enforced,Enforced,HTTPS endpoint with strict-transport-security header,PASS
+CORS,Public read-only appropriate,"access-control-allow-origin: *","acceptable for anonymous public read-only scope; would need tightening if auth is added",PASS
+Rate limiting,Platform enforced,Platform enforced,Supabase Edge Functions runtime in front of the handler,PASS
+Anonymous access,Intentional,Intentional,manifest auth.type none; endpoint answers without credentials,PASS BY DESIGN
+Escalation trigger,Documented,Documented,"audits/mcp-v2/05-security-review.md requires the OAuth 2.1 resource-server path before any per-user or RLS-protected tool ships",PASS
