@@ -1,0 +1,27 @@
+requirement,requirement_class,spec_reference,expected,observed_live,status
+Protocol version negotiation,PROTOCOL REQUIRED,MCP 2025-06-18 lifecycle,initialize returns a supported protocolVersion,"protocolVersion ""2025-06-18""",PASS
+initialize handshake,PROTOCOL REQUIRED,lifecycle,Returns capabilities and serverInfo,"capabilities {tools:{listChanged:true}}; serverInfo {name cabs-chennai-mcp, version 2.0.0, title CabsChennai.in MCP}",PASS
+Server instructions,PROTOCOL OPTIONAL,lifecycle,instructions string for the client model,Present and describes tool selection and attribution rules,PASS
+tools/list,PROTOCOL REQUIRED,tools,Returns tool descriptors,18 tools returned anonymously,PASS
+Tool inputSchema,PROTOCOL REQUIRED,tools,Valid JSON Schema per tool,draft-07 object schemas on all 18,PASS
+Tool outputSchema,PROTOCOL OPTIONAL,tools,Optional structured output contract,Absent on all 18,PARTIAL
+Tool annotations,PROTOCOL OPTIONAL,tools,Behaviour hints,readOnlyHint idempotentHint openWorldHint present on all 18,PASS
+tools/call,PROTOCOL REQUIRED,tools,Executes a tool and returns content,get_airport_terminals returned text + structuredContent,PASS
+Tool error reporting,PROTOCOL REQUIRED,tools,Tool failure returned as isError result not a transport error,"Invalid arguments returned an isError result carrying ""MCP error -32602: Input validation error""",PASS
+JSON-RPC unknown method,PROTOCOL REQUIRED,JSON-RPC 2.0,-32601,"{""code"":-32601,""message"":""Method not found""}",PASS
+No internal detail in errors,POLICY,security,No stack traces or paths,None observed in any error body,PASS
+Streamable HTTP POST,PROTOCOL REQUIRED,transports,POST accepting JSON-RPC,200 with text/event-stream framed response,PASS
+Accept header enforcement,PROTOCOL REQUIRED,transports,Client must accept application/json and text/event-stream,406 returned when either is missing,PASS
+GET SSE stream,PROTOCOL OPTIONAL,transports,Server MAY expose a GET stream,GET returns 406 (not offered),NOT APPLICABLE
+Mcp-Session-Id,PROTOCOL OPTIONAL,transports,Session header when stateful,Exposed via access-control-expose-headers; stateless operation observed,PASS
+MCP-Protocol-Version header,PROTOCOL SHOULD,transports,Echoed/expected on subsequent requests,Header name exposed via CORS; calls succeeded without it,PASS
+Origin validation,DEPLOYMENT SECURITY,transports security,Validate Origin for local servers,"Remote HTTPS deployment; access-control-allow-origin: * — acceptable for a public read-only endpoint",NOT APPLICABLE
+HTTPS transport,DEPLOYMENT SECURITY,transports security,TLS enforced,HTTPS with strict-transport-security present,PASS
+Authorization / OAuth 2.1,PROTOCOL CONDITIONAL,authorization,Required only if the server authorizes,No authorization used; /.well-known/oauth-protected-resource returns 404,NOT APPLICABLE
+Resources capability,PROTOCOL OPTIONAL,resources,Optional,Not advertised not implemented,NOT APPLICABLE
+Prompts capability,PROTOCOL OPTIONAL,prompts,Optional,Not advertised not implemented,NOT APPLICABLE
+Pagination,PROTOCOL OPTIONAL,utilities,Cursor pagination on list results,Not implemented; 18 tools fit one page,NOT APPLICABLE
+Cancellation / progress,PROTOCOL OPTIONAL,utilities,Optional notifications,Not implemented; all handlers are sub-second in-memory,NOT APPLICABLE
+Logging capability,PROTOCOL OPTIONAL,utilities,Optional,Not advertised,NOT APPLICABLE
+Rate limiting,DEPLOYMENT SECURITY,operational,Protect a public endpoint,Enforced by the Supabase Edge runtime in front of the handler; MCP layer adds no bypass,PASS
+Timeout safety,DEPLOYMENT SECURITY,operational,Handlers return inside client tool timeouts,No request-time network calls; bounded in-memory computation,PASS
