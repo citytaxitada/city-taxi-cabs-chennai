@@ -1,0 +1,11 @@
+gemini_surface,supports_remote_mcp,city_cabs_endpoint_compatible,evidence,limitation,status
+Gemini CLI,YES,YES,"Gemini CLI documents remote MCP servers configured by httpUrl/url in settings.json (google-gemini.github.io/gemini-cli/docs/tools/mcp-server.html)","No auth needed for this server; user must add the endpoint manually",COMPATIBLE
+Gemini Agents API / managed agents (Beta),YES,LIKELY,"ai.google.dev/api/agents and /gemini-api/docs/custom-agents describe agents that call external tools and MCP-based skills; API is Beta and endpoints are under /v1beta/","Beta surface; exact remote-MCP field names were not verified against a live agent in this audit",NOT VERIFIED
+Gemini API generateContent (direct model call),NO NATIVE REMOTE MCP FETCH,PARTIAL,"Prior in-repo experiment (audits/ai-visibility-v2 and the MCP-vs-web experiment) called MCP tools by bridging them into function declarations","Model does not connect to a remote MCP URL by itself; a client must proxy the tools. Search grounding and function calling could not be combined in the same request during the earlier experiment",PARTIAL
+Google Managed MCP servers (Codelab),NOT APPLICABLE,NOT APPLICABLE,"Google-hosted managed MCP servers are Google's own servers, not a hosting path for third-party endpoints",Does not affect this server,NOT APPLICABLE
+Anthropic Claude (remote MCP connector),YES,YES,"Streamable HTTP with dual Accept negotiated correctly in live probe",Requires the user to add the connector,COMPATIBLE
+OpenAI ChatGPT connectors / Responses API MCP tool,YES,LIKELY,"Standard Streamable HTTP endpoint with anonymous access",Not exercised live in this audit,NOT VERIFIED
+Lovable workspace connector,YES,YES,"Server registered and probed successfully from this workspace",None,COMPATIBLE
+Generic MCP Inspector / SDK clients,YES,YES,"initialize + tools/list + tools/call all succeeded with the reference JSON-RPC shapes",None,COMPATIBLE
+Requirement: dual Accept header,APPLIES TO ALL CLIENTS,YES,"406 returned when application/json and text/event-stream are not both accepted",Client-side requirement of the spec,PASS
+Requirement: authentication,NO,NOT REQUIRED,"No Google or protocol rule mandates auth for a public read-only MCP server",Auth becomes mandatory only if private data is ever exposed,NOT REQUIRED

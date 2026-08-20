@@ -1,6 +1,6 @@
 # MCP v2 — Website ⇄ MCP Fact Consistency
 
-Generated: 2026-08-19
+Generated: 2026-08-20
 Checks: 75 · Passed: 75 · Failed: 0
 
 | Check | Status | Expected | MCP value |

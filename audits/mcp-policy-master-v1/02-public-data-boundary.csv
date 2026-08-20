@@ -1,0 +1,19 @@
+tool,data_returned,classification,private_data_present,matched_sensitive_vocabulary,vocabulary_context,verdict
+get_business_info,"Name, legal name, founding year, phone, email, website, address, hours, service areas, fleet, payment methods, languages, services",PUBLIC,NO,invoice,"""Corporate Invoice"" listed as an accepted payment method",PASS
+list_routes,Published route list with distance/duration/fare,PUBLIC,NO,,,PASS
+get_route_fare,Published fare for one named destination,PUBLIC,NO,,,PASS
+get_tariff,Per-km rates driver bata operational charges surcharges,PUBLIC,NO,"driver, customer","""driver bata"" fare component; ""toll receipts collected from customer"" policy sentence",PASS
+get_business_profile,Business entity profile,PUBLIC,NO,invoice,payment-method list,PASS
+get_branch_locations,Office and service-location list with scope labels,PUBLIC,NO,,,PASS
+get_service_area,States service areas and published destination list,PUBLIC,NO,,,PASS
+get_business_reputation,Google rating 4.8 and review count 76 with GBP CID,PUBLIC,NO,,,PASS
+get_airport_service,MAA service description and coverage,PUBLIC,NO,,,PASS
+get_airport_terminals,AAI terminal allocation T1/T4 domestic T2 international,PUBLIC,NO,,,PASS
+get_airport_pickup_guidance,West MLCP pickup rule plus City Cabs meeting procedure,PUBLIC,NO,driver,"generic procedure ""the driver contacts the passenger on arrival""",PASS
+get_airport_operating_policy,Airport booking contact and charge disclosure,PUBLIC,NO,"driver, customer",generic procedure wording,PASS
+search_routes,Matched published routes for a trip phrase,PUBLIC,NO,,,PASS
+compare_vehicle_options,Vehicle types capacity and computed fares,PUBLIC,NO,,,PASS
+get_booking_policy,Booking workflow required information payment methods,PUBLIC,NO,"driver, customer, invoice, gst","procedure text; ""Corporate Invoice"" method; ""gstTreatment"": ""NEEDS SOURCE""",PASS
+get_availability_policy,Operating hours and 24/7 scope,PUBLIC,NO,,,PASS
+get_flight_monitoring_policy,Flight tracking and delay handling for pre-booked airport trips,PUBLIC,NO,"driver, customer",generic procedure wording,PASS
+get_fare_policy,Inclusions extras and pricing-engine statement,PUBLIC,NO,"driver, gst","""Driver bata"" inclusion; ""gstTreatment"": ""NEEDS SOURCE""",PASS
