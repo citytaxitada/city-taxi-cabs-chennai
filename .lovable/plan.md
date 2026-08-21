@@ -44,7 +44,8 @@ MCP files (`src/lib/mcp/provenance.ts`, `supabase/functions/mcp/index.ts`) stay 
 - `tsgo` typecheck + production build
 - `bunx vitest run` (includes `src/lib/mcp/__tests__/mcp-v2.test.ts`)
 - `node scripts/audit-fact-register.mjs`, `scripts/audit-schema-validation.mjs`, `scripts/audit-schema-rating-duplication.mjs`, `scripts/validate-prerender.mjs`
-- Repo-wide re-scan for `15051048667743216335`, `9201766021430856008`, `1264` excluding `audits/`
+- Repo-wide re-scan (excluding `audits/`) for the two CID strings `15051048667743216335` and `9201766021430856008`
+- Retired-rating scan targets the **review-count claim**, not the bare number: match only rating-context patterns such as `1264 review`, `1,264 review`, `reviewCount"?\s*[:=]\s*"?1,?264`, and `4.9` adjacent to `1,?264` — so unrelated occurrences of 1264 (IDs, prices, coordinates, hashes) are not false positives
 - `git status` diff review to confirm no unrelated files touched
 
 ## Deliverables
