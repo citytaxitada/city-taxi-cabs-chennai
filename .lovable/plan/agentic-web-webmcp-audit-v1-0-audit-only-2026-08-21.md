@@ -42,4 +42,77 @@ Plus a final classification table (Agentic Web / Server MCP / AI Discovery / Com
 
 ## Method
 
-Read-only: file reads and greps, `curl` probes against the live MCP endpoint and published site, existing audit scripts run in read-only mode where they do not rewrite artifacts (any generated artifact restored). No `src/`, `public/`, schema, DB, dependency or MCP change; the only files written are the new report files under `audits/agentic-web-v1.0/`.
+Read-only: file reads and greps, `curl` probes against the live MCP endpoint and published site, existing audit scripts run in read-only mode where they do not rewrite artifacts (any generated artifact restored). No `src/`, `public/`, schema, DB, dependency or MCP change; the only files written are the new report files under `audits/agentic-web-v1.0/`.  
+  
+One particularly important requirement
+
+Keep this sentence:
+
+> **Any proposal that puts a WebMCP dependency into the initial bundle is rejected in the report.**
+
+I strongly agree with that. Your current performance work should **not be sacrificed to chase an emerging agentic-web capability**.
+
+The preferred eventual implementation should be:
+
+```
+Normal visitor
+```
+
+     ↓
+
+Existing application
+
+     ↓
+
+NO additional WebMCP cost
+
+while a capable agent gets:
+
+```
+WebMCP-capable browser
+```
+
+     ↓
+
+feature detection
+
+     ↓
+
+isolated lazy module
+
+     ↓
+
+document.modelContext
+
+     ↓
+
+canonical City Cabs data
+
+### What I want Lovable to return
+
+Don't judge the project from the number of files it creates. The important outputs will be:
+
+1. **Why the existing MCP is actually reachable or not**  
+
+2. **What all 18 tools really expose**  
+
+3. **Exactly why Lighthouse reports WebMCP as N/A**  
+
+4. **Whether the current fact architecture can genuinely serve WebMCP**  
+
+5. **The five-route fare consistency results**  
+
+6. **Any security exposure**  
+
+7. **The current performance baseline**  
+
+8. **The proposed architecture and its performance cost**  
+
+9. **Whether B or C is actually justified**  
+
+
+And especially:
+
+> **Do not allow the audit to "fix" the retired Google CID, fare inconsistencies, llms.txt, MCP, or any other defect.**
+
+Those are findings for the next decision phase.
