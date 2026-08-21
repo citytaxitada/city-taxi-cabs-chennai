@@ -19,7 +19,9 @@ Obsolete CID `15051048667743216335` exists in 15 active-config occurrences acros
 | index.html | 4 (L247, L275, L361, L438) | sameAs x3 + hasMap |
 | src/lib/mcp/provenance.ts, supabase/functions/mcp/index.ts | 3 | MCP identity — FROZEN |
 
-`9201766021430856008` appears only in historical audit files (zero active-config occurrences). No occurrence of `1264` exists in active code. All 14 occurrences above represent the City Cabs Chennai Google entity — none are third-party or unknown identifiers, so all are in-scope replacements.
+Occurrence reconciliation: 1+1+1+1+1+1+1+1+4 = **12 Phase 1 occurrences**; MCP adds **3** (provenance.ts L46, mcp/index.ts L96 and L116) for a repo total of **15**. The post-change scan must show 0 of the 12 remaining and exactly 3 remaining in MCP files.
+
+`9201766021430856008` appears only in historical audit files (zero active-config occurrences). All 12 in-scope occurrences represent the City Cabs Chennai Google entity — none are third-party or unknown identifiers, so all are valid replacements.
 
 ## Scope decision that needs your confirmation
 
