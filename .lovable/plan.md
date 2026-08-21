@@ -4,7 +4,7 @@ Replace the obsolete Google CID `15051048667743216335` in active configuration w
 
 ## Verified current state (scanned before this plan)
 
-Obsolete CID `15051048667743216335` exists in 14 active-config occurrences across 10 files:
+Obsolete CID `15051048667743216335` exists in 15 active-config occurrences across 10 files — 12 in Phase 1 scope, plus 3 in the frozen MCP files:
 
 | File | Occurrences | Field |
 |---|---|---|
@@ -19,7 +19,9 @@ Obsolete CID `15051048667743216335` exists in 14 active-config occurrences acros
 | index.html | 4 (L247, L275, L361, L438) | sameAs x3 + hasMap |
 | src/lib/mcp/provenance.ts, supabase/functions/mcp/index.ts | 3 | MCP identity — FROZEN |
 
-`9201766021430856008` appears only in historical audit files (zero active-config occurrences). No occurrence of `1264` exists in active code. All 14 occurrences above represent the City Cabs Chennai Google entity — none are third-party or unknown identifiers, so all are in-scope replacements.
+Occurrence reconciliation: 1+1+1+1+1+1+1+1+4 = **12 Phase 1 occurrences**; MCP adds **3** (provenance.ts L46, mcp/index.ts L96 and L116) for a repo total of **15**. The post-change scan must show 0 of the 12 remaining and exactly 3 remaining in MCP files.
+
+`9201766021430856008` appears only in historical audit files (zero active-config occurrences). All 12 in-scope occurrences represent the City Cabs Chennai Google entity — none are third-party or unknown identifiers, so all are valid replacements.
 
 ## Scope decision that needs your confirmation
 
@@ -42,7 +44,8 @@ MCP files (`src/lib/mcp/provenance.ts`, `supabase/functions/mcp/index.ts`) stay 
 - `tsgo` typecheck + production build
 - `bunx vitest run` (includes `src/lib/mcp/__tests__/mcp-v2.test.ts`)
 - `node scripts/audit-fact-register.mjs`, `scripts/audit-schema-validation.mjs`, `scripts/audit-schema-rating-duplication.mjs`, `scripts/validate-prerender.mjs`
-- Repo-wide re-scan for `15051048667743216335`, `9201766021430856008`, `1264` excluding `audits/`
+- Repo-wide re-scan (excluding `audits/`) for the two CID strings `15051048667743216335` and `9201766021430856008`
+- Retired-rating scan targets the **review-count claim**, not the bare number: match only rating-context patterns such as `1264 review`, `1,264 review`, `reviewCount"?\s*[:=]\s*"?1,?264`, and `4.9` adjacent to `1,?264` — so unrelated occurrences of 1264 (IDs, prices, coordinates, hashes) are not false positives
 - `git status` diff review to confirm no unrelated files touched
 
 ## Deliverables
