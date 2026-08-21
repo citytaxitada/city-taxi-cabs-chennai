@@ -1,0 +1,21 @@
+field,city_cabs_listing,city_taxi_listing,evidence_class,source,date,confidence
+Business name,City Cabs Chennai,City Taxi,GOOGLE-GBP-MAPS,Rendered Maps place panels,2026-08-21,HIGH
+Website,cabschennai.in,citytaxi.co.in,GOOGLE-GBP-MAPS,Maps Website field,2026-08-21,HIGH
+Phone,NOT AVAILABLE (panel prompts "Add place's phone number"),+91 44 2794 5579,GOOGLE-GBP-MAPS,Maps Phone field,2026-08-21,HIGH
+Address,NOT AVAILABLE (panel prompts "Add missing information"),"First Floor, Thamarai Illam, 12/20, 16th St, near Chennai International airport, Nehru Colony, Pazhavanthangal, Chennai, Tamil Nadu 600061, India",GOOGLE-GBP-MAPS,Maps Address field,2026-08-21,HIGH
+Category,Taxi service,Taxi service,GOOGLE-GBP-MAPS,Maps panel,2026-08-21,HIGH
+Maps URL,https://www.google.com/maps/place/City+Cabs+Chennai/,https://www.google.com/maps/place/City+Taxi/,GOOGLE-GBP-MAPS,Resolved URLs,2026-08-21,HIGH
+Feature id,0x3a526532bf3eeee7:0xd0e01104f9f362cf,0x3a525f526a6c22bd:0x7fb33d7185a54948,GOOGLE-GBP-MAPS,Resolved URL data parameter,2026-08-21,HIGH
+CID,15051048667743216335,9201766021430856008,GOOGLE-GBP-MAPS,Feature id hex converted to decimal,2026-08-21,HIGH
+Place ID (ChIJ form),NOT AVAILABLE,NOT AVAILABLE,NOT ESTABLISHED,Not exposed in the public panel,2026-08-21,HIGH
+Knowledge entity id,/g/11km_r88s8,/g/11xmcz80dv,GOOGLE-GBP-MAPS,Resolved URL 16s segment,2026-08-21,HIGH
+Plus code,NOT AVAILABLE,X5JM+RR Chennai,GOOGLE-GBP-MAPS,Maps panel,2026-08-21,HIGH
+Map pin coordinates,"11.2828643, 78.2897649 (state-level centroid — no precise pin)","12.9821024, 80.1845604",GOOGLE-GBP-MAPS,Resolved URL,2026-08-21,MEDIUM
+Rating,4.8,4.9,GOOGLE-GBP-MAPS,Maps aria-label,2026-08-21,HIGH
+Review count,NOT AVAILABLE,NOT AVAILABLE,GOOGLE-GBP-MAPS,Signed-out limited view,2026-08-21,HIGH
+Owner posts,NOT AVAILABLE,"Present — ""From the owner"" post about Sri City / Tada to Chennai travel",GOOGLE-GBP-MAPS,Maps panel,2026-08-21,HIGH
+Public alternate-name information,NOT AVAILABLE,NOT AVAILABLE,NOT ESTABLISHED,Neither panel displays an alternate name,2026-08-21,HIGH
+Declared relationship between the listings,NOT AVAILABLE,NOT AVAILABLE,NOT ESTABLISHED,No public relationship signal on either panel,2026-08-21,HIGH
+Link between domains via Google,NOT AVAILABLE,NOT AVAILABLE,NOT ESTABLISHED,Each listing points at one domain only,2026-08-21,HIGH
+GBP internal record,NOT AVAILABLE,NOT AVAILABLE,NOT ESTABLISHED,No access claimed to private GBP internals,2026-08-21,HIGH
+VERDICT,-,-,GOOGLE-GBP-MAPS,"TWO DISTINCT GOOGLE PLACE ENTITIES CONFIRMED. Their relationship to each other remains NOT AVAILABLE.",2026-08-21,HIGH

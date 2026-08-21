@@ -1,0 +1,16 @@
+question,answer,evidence_class,evidence,url_or_file,date,confidence
+A. Both datasets from the same GBP entity?,NO — they are displayed on two distinct Maps place entities,GOOGLE-GBP-MAPS,4.8 shown on City Cabs Chennai (CID 15051048667743216335); 4.9 shown on City Taxi (CID 9201766021430856008),Both Maps place panels,2026-08-21,HIGH
+B. Demonstrably different GBP entities?,YES for the rating values — each rating is displayed on a different place entity with a different feature id,GOOGLE-GBP-MAPS,0x...:0xd0e01104f9f362cf vs 0x...:0x7fb33d7185a54948,Both resolved place URLs,2026-08-21,HIGH
+C. Is the relationship unclear?,The entity split is now clear; whether Google relates the two entities remains NOT AVAILABLE,GOOGLE-GBP-MAPS,No alternate-name or relationship shown on either panel,Both panels,2026-08-21,MEDIUM
+D. Stable Maps/CID/Place ID relationship?,City Cabs: YES — CID published on cabschennai.in and it resolves to the City Cabs Chennai listing. City Taxi: NO — the site publishes only a bare https://maps.google.com/ stub,GOOGLE-GBP-MAPS + FIRST-PARTY WEBSITE,CID resolution verified; citytaxi.co.in sameAs stub,-,2026-08-21,HIGH
+E. Is 4.9 / 1264 visible on a live Google source?,Rating 4.9 YES; review count 1264 NOT AVAILABLE,GOOGLE-GBP-MAPS,City Taxi panel shows "4.9 stars"; no review count exposed in the signed-out view,https://www.google.com/maps/place/City+Taxi/,2026-08-21,HIGH
+F. Is 4.8 / 76 visible on a live Google source?,Rating 4.8 YES; review count 76 NOT AVAILABLE,GOOGLE-GBP-MAPS,City Cabs panel shows "4.8 stars"; no review count exposed in the signed-out view,https://www.google.com/maps/place/City+Cabs+Chennai/,2026-08-21,HIGH
+G. Attribution — different entities,SUPPORTED for the rating divergence,GOOGLE-GBP-MAPS,Two distinct listings each carrying one of the two ratings,-,2026-08-21,HIGH
+G. Attribution — historical data,NOT ESTABLISHED,NOT ESTABLISHED,No historical snapshot obtained,-,2026-08-21,LOW
+G. Attribution — different profile,SUPPORTED — the two figures belong to two profiles,GOOGLE-GBP-MAPS,As above,-,2026-08-21,HIGH
+G. Attribution — stale data,CANNOT BE EXCLUDED for the 1264 count,NOT ESTABLISHED,Count not observable today,-,2026-08-21,LOW
+G. Attribution — brand relationship,OWNER-DECLARED only,OWNER-DECLARED,Owner states one business two brands,audits/canonical-two-brand-entity-v1/10-final-decision.md,2026-08-21,MEDIUM
+G. Attribution — unknown component,The 1264 review count remains unattributed,NOT ESTABLISHED,No live or documentary source located,-,2026-08-21,HIGH
+Reconciliation performed,NO — no value judged correct and no merge attempted,-,Per instruction,-,2026-08-21,HIGH
+OUTCOME,PARTIALLY RESOLVED — the rating split is explained by two distinct Google entities; the 1264 review count remains unattributed,GOOGLE-GBP-MAPS,-,-,2026-08-21,HIGH
+RETAINED SIGNAL,CRITICAL — UNRESOLVED ENTITY/REPUTATION SIGNAL,-,Review counts on both listings remain NOT AVAILABLE,-,2026-08-21,HIGH
