@@ -1,0 +1,17 @@
+question,answer,evidence_class,exact_value,source,url_or_file,date,confidence,sufficient_to_remove_blocker
+Blocker wording,"The operating address of record",-,-,Canonical audit,audits/canonical-two-brand-entity-v1/09-implementation-readiness.csv,2026-08-21,HIGH,-
+1. What is unknown,Which of the two published addresses is the operating address and what the other one is,NOT ESTABLISHED,-,-,-,2026-08-21,HIGH,-
+2. Why it blocks,Two addresses ~11 km apart with no branch labelling suppresses local confidence under any model,-,-,-,-,2026-08-21,HIGH,-
+3. Authoritative evidence,An official document or a Google listing address that both brands agree on,OFFICIAL DOCUMENT,-,-,-,2026-08-21,HIGH,-
+4. Where obtainable,Owner records; the two Maps listings; the two websites,-,-,-,-,2026-08-21,HIGH,-
+5. Publicly obtainable,Partially — one listing publishes an address the other publishes none,GOOGLE-GBP-MAPS,-,-,-,2026-08-21,HIGH,-
+6. In repository,Anna Nagar West only,FIRST-PARTY WEBSITE,"#W 303, 20th St, C-Sector, Anna Nagar West Extension, Chennai 600101",Repo business facts surfaced through MCP get_business_profile,https://ihgybpoknhzdaqcbaytl.supabase.co/functions/v1/mcp,2026-08-21,HIGH,NO
+7. From live first-party,Two conflicting values,FIRST-PARTY WEBSITE,"Anna Nagar West 600101 (cabschennai.in) vs Pazhavanthangal 600061 (citytaxi.co.in)",Both sites,-,2026-08-21,HIGH,NO
+8. From Google/Maps visible,Only the City Taxi listing carries an address,GOOGLE-GBP-MAPS,"First Floor, Thamarai Illam, 12/20, 16th St, Nehru Colony, Pazhavanthangal, Chennai 600061",City Taxi Maps panel,https://www.google.com/maps/place/City+Taxi/,2026-08-21,HIGH,NO
+9. Owner-provided only,YES — designation of the operating address of record is owner-only,OWNER-DECLARED,-,-,-,2026-08-21,HIGH,NO
+FINDING — City Cabs listing has no address,Confirmed; the panel prompts "Add missing information",GOOGLE-GBP-MAPS,NOT AVAILABLE,City Cabs Maps panel,https://www.google.com/maps/place/City+Cabs+Chennai/,2026-08-21,HIGH,-
+FINDING — no branch labelling anywhere,Neither site nor listing labels either address as branch head office or registered office in a way the other corroborates,FIRST-PARTY WEBSITE,-,Both sites,-,2026-08-21,MEDIUM,-
+FINDING — no official document located,No GSTIN CIN Udyam or registration document is published on either domain,NOT ESTABLISHED,NOT AVAILABLE,Both sites,-,2026-08-21,HIGH,NO
+10. Resolvable now,NO — cannot be established from public evidence,NOT ESTABLISHED,-,-,-,2026-08-21,HIGH,NO
+11. Evidence still missing,An official registration or tax document naming the operating address and the owner's designation of the other address,OFFICIAL DOCUMENT,-,-,-,2026-08-21,HIGH,NO
+STATUS,UNRESOLVED,-,-,-,-,2026-08-21,HIGH,IMPLEMENTATION BLOCKER: YES
