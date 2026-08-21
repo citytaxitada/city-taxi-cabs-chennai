@@ -1,0 +1,31 @@
+id,claim,evidence_class,source_url_or_path,observed_value,confidence,collected_at
+EV-01,"City Taxi and City Cabs Chennai are two brands of the same business",OWNER-PROVIDED,owner statement in task brief,"declared, not independently verified",N/A,2026-08-21
+EV-02,citytaxi.co.in is live and machine-readable,FIRST-PARTY WEBSITE,https://citytaxi.co.in/,HTTP 200; 8 JSON-LD blocks,HIGH,2026-08-21
+EV-03,Both domains publish the same phone number,FIRST-PARTY WEBSITE,https://citytaxi.co.in/ ; https://cabschennai.in/,+91 84282 97982,HIGH,2026-08-21
+EV-04,City Taxi schema telephone is an unsubstituted placeholder,FIRST-PARTY WEBSITE,https://citytaxi.co.in/ LocalBusiness,!PHONE_NUMBER!,HIGH,2026-08-21
+EV-05,City Taxi publishes a Pazhavanthangal address,FIRST-PARTY WEBSITE,https://citytaxi.co.in/ LocalBusiness.address,"First Floor, Thamarai Illam, 12/20, 16th St, Nehru Colony, Pazhavanthangal, Chennai 600061",HIGH,2026-08-21
+EV-06,City Cabs publishes an Anna Nagar address,FIRST-PARTY WEBSITE + MCP,src/data/businessFacts.ts ; MCP get_business_info,"#W 303, 20th St, C-Sector, Anna Nagar West Extension, Chennai 600101",HIGH,2026-08-21
+EV-07,City Taxi publishes aggregateRating 4.9 with 1264 reviews,FIRST-PARTY WEBSITE,https://citytaxi.co.in/ second LocalBusiness node,"4.9 / 1264",HIGH,2026-08-21
+EV-08,The governed Google review figure is 4.8 with 76 reviews,FIRST-PARTY WEBSITE (repo),src/config/ratingConfig.ts,"4.8 / 76",HIGH,2026-08-21
+EV-09,City Taxi sameAs contains platform-root stubs,FIRST-PARTY WEBSITE,https://citytaxi.co.in/ LocalBusiness.sameAs,"facebook.com/, instagram.com/, maps.google.com/",HIGH,2026-08-21
+EV-10,City Cabs claims a Google Maps CID,FIRST-PARTY WEBSITE,https://cabschennai.in/ LocalBusiness.hasMap,https://maps.google.com/?cid=15051048667743216335,HIGH,2026-08-21
+EV-11,The CID URL could not be read programmatically,GOOGLE MAPS / GBP,https://maps.google.com/?cid=15051048667743216335,HTTP 302 (consent/redirect gate),HIGH,2026-08-21
+EV-12,Both domains share the same Facebook account,FIRST-PARTY WEBSITE,https://www.facebook.com/www.citytaxi.co.in/,identical URL in both sources,HIGH,2026-08-21
+EV-13,Both domains share the same X account,FIRST-PARTY WEBSITE,https://x.com/AirportTaxi_Cab,identical handle,HIGH,2026-08-21
+EV-14,Instagram accounts differ,FIRST-PARTY WEBSITE,both home pages,citycabsoutstation vs city_taxi_chennai,HIGH,2026-08-21
+EV-15,Emails differ,FIRST-PARTY WEBSITE,https://citytaxi.co.in/contact,citytaxiada@gmail.com vs booking@cabschennai.in,HIGH,2026-08-21
+EV-16,City Taxi publishes a second phone number,FIRST-PARTY WEBSITE,https://citytaxi.co.in/contact,+91 82972 82979,HIGH,2026-08-21
+EV-17,No mutual hyperlink exists between the two domains,FIRST-PARTY WEBSITE,both home pages,zero cross-domain anchors found,HIGH,2026-08-21
+EV-18,Repo data labels citytaxi.co.in as a sister brand,FIRST-PARTY WEBSITE (repo),src/data/officialProfiles.ts,"Sister brand — same operator, same fleet, alternate booking channel",HIGH,2026-08-21
+EV-19,Live Organization.sameAs omits citytaxi.co.in,FIRST-PARTY WEBSITE,https://cabschennai.in/ Organization.sameAs,6 URLs; citytaxi.co.in not among them,HIGH,2026-08-21
+EV-20,businessFacts.sameAs includes citytaxi.co.in,FIRST-PARTY WEBSITE (repo),src/data/businessFacts.ts,7 URLs incl. https://www.citytaxi.co.in,HIGH,2026-08-21
+EV-21,City Taxi schema nodes carry no @id,FIRST-PARTY WEBSITE,https://citytaxi.co.in/,8 disconnected blocks; two LocalBusiness nodes,HIGH,2026-08-21
+EV-22,City Taxi claims to be legally licensed and 24/7,FIRST-PARTY WEBSITE,https://citytaxi.co.in/ FAQPage,"Yes, we are legally licensed and operate 24/7",HIGH,2026-08-21
+EV-23,MCP hours are qualified,MCP,MCP get_business_info,"24/7 reservations; office 09:00-21:00 IST",HIGH,2026-08-21
+EV-24,MCP terminal fact is sourced and dated,MCP,MCP get_airport_terminals,"T1/T4 Domestic, T2 International; AAI; verifiedAt 2026-08-19",HIGH,2026-08-21
+EV-25,citytaxi.co.in non-www 301s to the www host,FIRST-PARTY WEBSITE,https://citytaxi.co.in/tariff,301 -> https://www.citytaxi.co.in/tariff,HIGH,2026-08-21
+EV-26,City Taxi publishes an anonymous review node,FIRST-PARTY WEBSITE,https://citytaxi.co.in/ Review,"author: Verified Customer",HIGH,2026-08-21
+EV-27,Gemini cited City Taxi and never cited cabschennai.in across ten observed prompts,AI OBSERVATION,user-supplied results AP-01..AP-28,4 of 10 surfaced City Taxi; 0 of 10 cited City Cabs,MEDIUM,2026-08-21
+EV-28,No GSTIN / CIN / Udyam / Place ID is published on either domain,NOT ESTABLISHED,both domains,none found,HIGH,2026-08-21
+EV-29,A prior audit already flagged the City Taxi name/URL as an entity conflict,FIRST-PARTY WEBSITE (repo),audits/fact-register-v1.0/05-entity-consistency.md,"ID-015 City Taxi; ID-601 https://www.citytaxi.co.in",HIGH,2026-08-21
+EV-30,Service corridors overlap heavily,FIRST-PARTY WEBSITE,both home pages,"Chennai, Sri City, Tada, Sullurupeta, Gummidipoondi, Pondicherry, Tirupati",HIGH,2026-08-21
