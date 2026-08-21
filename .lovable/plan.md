@@ -38,7 +38,7 @@ recommended-architecture.md  implementation-roadmap.md
 test-plan.md
 ```
 
-Plus a final classification table (Agentic Web / Server MCP / AI Discovery / Commercial Data Trust / Performance) and exactly three recommendations — A Do Nothing, B Minimal Safe Enhancement, C Full Agentic Data Layer — with one named as best for City Cabs.
+Plus a final classification table (Agentic Web / Server MCP / AI Discovery / Commercial Data Trust / Performance) and exactly three recommendations — A Do Nothing, B Minimal Safe Enhancement, C Full Agentic Data Layer — with one named as best for City Cabs. The target architecture is documented as one canonical fact layer feeding all three consumers (website, server MCP, WebMCP), never three separate implementations.
 
 ## Method
 
