@@ -1,0 +1,15 @@
+fact,mcp_position,public_web_position,divergence_type,domain_carrying_stronger_claim,evidence_class,note
+Business name,City Cabs Chennai (legalName identical),City Taxi on citytaxi.co.in; City Cabs Chennai on cabschennai.in,IDENTITY DIVERGENCE,citytaxi.co.in,MCP + FIRST-PARTY WEBSITE,MCP describes only one of the two public brands
+Address,"Anna Nagar West Extension 600101, verified 2026-07-05","Pazhavanthangal 600061 on citytaxi.co.in",CONSERVATIVE MCP vs DIFFERENT PUBLIC CLAIM,citytaxi.co.in,MCP + FIRST-PARTY WEBSITE,MCP asserts one address; a second address is live on the public web
+Rating,not exposed as an MCP fact,4.9 / 1264 reviews in citytaxi.co.in schema,MCP SILENT vs STRONGER PUBLIC CLAIM,citytaxi.co.in,MCP + FIRST-PARTY WEBSITE,MCP deliberately avoids a rating assertion
+Hours,"24/7 reservations; office 09:00-21:00 IST",unqualified "operate 24/7",CONSERVATIVE MCP vs STRONGER PUBLIC CLAIM,citytaxi.co.in,MCP + FIRST-PARTY WEBSITE,-
+Licensing,no licensing claim,"""Yes, we are legally licensed""",MCP SILENT vs STRONGER PUBLIC CLAIM,citytaxi.co.in,MCP + FIRST-PARTY WEBSITE,No registration number is published to support the claim
+Airport terminal mapping,"T1/T4 Domestic, T2 International; source Airports Authority of India; verified 2026-08-19",absent on citytaxi.co.in,MCP STRONGER AND SOURCED,cabschennai.in / MCP,MCP,MCP is the only sourced terminal fact in the estate
+Airport pickup point,West MLCP,absent on citytaxi.co.in,MCP STRONGER AND SOURCED,cabschennai.in / MCP,MCP,-
+Flight monitoring,governed conservative wording,generic marketing mentions only,CONSERVATIVE MCP vs VAGUE PUBLIC CLAIM,citytaxi.co.in,MCP + FIRST-PARTY WEBSITE,No standby-fleet or flight-tracking guarantee found on citytaxi.co.in
+Standby fleet,no such claim,no such claim found,MATCH-BY-ABSENCE,-,MCP + FIRST-PARTY WEBSITE,-
+Waiting time,governed wording,not stated,MCP STRONGER,cabschennai.in / MCP,MCP,-
+Airport charges,no entry-fee assertion,no entry-fee assertion,MATCH-BY-ABSENCE,-,MCP + FIRST-PARTY WEBSITE,Retired Rs 185 claim absent from both
+Phone,+91 84282 97982,+91 84282 97982 on both domains,MATCH,-,MCP + FIRST-PARTY WEBSITE,Only fact fully aligned across MCP and both domains
+Provenance metadata,every response carries source/verifiedAt/confidence/freshness,no provenance concept on either website,STRUCTURAL DIVERGENCE,-,MCP,MCP is the only provenance-bearing channel in the estate
+Machine reachability by public AI,MCP was NOT connected during the Gemini observations,public web was the only channel available to Gemini,CHANNEL DIVERGENCE,-,AI OBSERVATION,"Nothing in the ten Gemini observations could have used MCP facts"
