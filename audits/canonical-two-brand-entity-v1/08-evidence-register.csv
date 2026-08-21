@@ -1,0 +1,31 @@
+id,claim,evidence_class,source,confidence
+CE-01,City Taxi and City Cabs Chennai are two brands of the same business,OWNER-DECLARED,Owner statement in task brief,N/A — accepted as owner statement only
+CE-02,Both domains publish +91 84282 97982,FIRST-PARTY WEBSITE,entity-brand-ai-audit-v1/02-shared-signals.csv,HIGH
+CE-03,citytaxi.co.in LocalBusiness.telephone is the literal token !PHONE_NUMBER!,FIRST-PARTY WEBSITE,entity-brand-ai-audit-v1/10-final-findings.md F-03,HIGH
+CE-04,Addresses differ — Pazhavanthangal 600061 vs Anna Nagar West Extension 600101 (~11 km),FIRST-PARTY WEBSITE,entity-brand-ai-audit-v1/10 F-02,HIGH
+CE-05,Emails differ — citytaxiada@gmail.com vs booking@cabschennai.in,FIRST-PARTY WEBSITE,entity-brand-ai-audit-v1/02,HIGH
+CE-06,Instagram accounts differ,FIRST-PARTY WEBSITE,entity-brand-ai-audit-v1/02,HIGH
+CE-07,Facebook and X accounts are shared,FIRST-PARTY WEBSITE,entity-brand-ai-audit-v1/02,HIGH
+CE-08,Only cabschennai.in claims a CID (15051048667743216335),FIRST-PARTY WEBSITE,src/data/officialProfiles.ts; entity-brand-ai-audit-v1/03,HIGH
+CE-09,citytaxi.co.in publishes only a bare maps.google.com stub,FIRST-PARTY WEBSITE,entity-brand-ai-audit-v1/03,HIGH
+CE-10,The CID URL returns 302 to a consent gate and could not be read,GOOGLE / MAPS,entity-brand-ai-audit-v1/03,HIGH
+CE-11,GBP internals were not accessed and remain NOT AVAILABLE,GOOGLE / MAPS,entity-brand-ai-audit-v1/03,HIGH
+CE-12,citytaxi.co.in publishes aggregateRating 4.9 / 1264,FIRST-PARTY WEBSITE,entity-brand-ai-audit-v1/10 F-04,HIGH
+CE-13,Governed City Cabs register is 4.8 / 76 Google reviews,FIRST-PARTY WEBSITE,src/config/ratingConfig.ts,HIGH
+CE-14,Neither domain hyperlinks the other,FIRST-PARTY WEBSITE,entity-brand-ai-audit-v1/02,HIGH
+CE-15,Neither schema publishes parentOrganization brand or a shared identifier,FIRST-PARTY WEBSITE,entity-brand-ai-audit-v1/04-schema-comparison.csv,HIGH
+CE-16,citytaxi.co.in is present in repo sameAs data but absent from the live rendered Organization.sameAs,FIRST-PARTY WEBSITE,entity-brand-ai-audit-v1/10 F-01,HIGH
+CE-17,officialProfiles.ts labels citytaxi.co.in a sister brand — same operator same fleet,FIRST-PARTY WEBSITE (repo),src/data/officialProfiles.ts,HIGH
+CE-18,businessFacts.ts declares legalName City Cabs Chennai with no registration identifier,FIRST-PARTY WEBSITE,src/data/businessFacts.ts,HIGH
+CE-19,No GSTIN CIN Udyam or Place ID is published on either domain,NOT ESTABLISHED,entity-brand-ai-audit-v1/02,HIGH
+CE-20,City Taxi surfaced or was cited in 4 of 10 observed Gemini prompts,AI OBSERVATION,entity-brand-ai-audit-v1/07,MEDIUM
+CE-21,cabschennai.in was cited in 0 of 10 observed Gemini prompts,AI OBSERVATION,entity-brand-ai-audit-v1/07,MEDIUM
+CE-22,Aggregators Savaari and MakeMyTrip were cited in AP-09,THIRD-PARTY,entity-brand-ai-audit-v1/07,MEDIUM
+CE-23,MCP was not connected during any observation,MCP,audits/ai-visibility-v1/07-mcp-vs-public-web.md,HIGH
+CE-24,MCP v2.0.0 exposes 18 read-only provenance-bearing tools with canonical identity City Cabs Chennai,MCP,audits/mcp-policy-master-v1,HIGH
+CE-25,MCP returns qualified hours 24/7 reservations office 09:00-21:00 IST while citytaxi.co.in asserts unqualified 24/7,MCP + FIRST-PARTY WEBSITE,entity-brand-ai-audit-v1/06-mcp-vs-public-web.csv,HIGH
+CE-26,MCP airport terminal facts are AAI-sourced and dated; citytaxi.co.in has no terminal mapping,MCP,entity-brand-ai-audit-v1/06,HIGH
+CE-27,citytaxi.co.in claims to be legally licensed with no registration number published,FIRST-PARTY WEBSITE,entity-brand-ai-audit-v1/06,HIGH
+CE-28,MCP fact consistency audit passes 75/75 against site data,MCP,scripts/audit-mcp-fact-consistency.mjs,HIGH
+CE-29,citytaxi.co.in 301s /airport-taxi /tariff /services to www variants,FIRST-PARTY WEBSITE,entity-brand-ai-audit-v1/01-domain-identity.csv,HIGH
+CE-30,Service corridors overlap on Sri City Tada Sullurupeta Gummidipoondi Pondicherry Tirupati,FIRST-PARTY WEBSITE,entity-brand-ai-audit-v1/02,HIGH

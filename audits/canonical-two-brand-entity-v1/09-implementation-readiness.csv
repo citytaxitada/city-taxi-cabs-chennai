@@ -1,0 +1,10 @@
+missing_fact,why_it_blocks,blocking_severity,how_it_could_be_established,must_not_change_until_resolved
+Name website and address carried on CID 15051048667743216335,Determines whether the claimed listing is titled City Cabs Chennai or City Taxi and therefore which brand Google already holds,BLOCKING,Owner reads the listing directly from the account that controls it,Any CID Place ID sameAs or hasMap reference on either domain
+Whether a second Google listing exists for City Taxi,Determines whether the target is one entity or a duplicate-resolution problem,BLOCKING,Owner enumerates listings under the controlling account,Any GBP action; no merge and no split
+Provenance of 4.9 / 1264,Until known neither value can be treated as the entity reputation and the conflict cannot be classed,BLOCKING,Trace the figure to a platform aggregate a template default or a listing,Both rating datasets; no reconciliation and no removal
+The operating address of record,Two addresses ~11 km apart with no branch labelling suppresses local confidence under any model,BLOCKING,Owner confirms which is the operating address and what the other is,Any address value in schema GBP or businessFacts.ts
+Whether citytaxi.co.in is editable by the owner,Determines whether the alternate brand can ever carry consistent machine-readable identity,BLOCKING,Owner confirms platform access,Nothing on citytaxi.co.in
+Any legal identifier binding both brands,Only a shared identifier upgrades the relationship above OWNER-DECLARED,HIGH,Owner supplies GSTIN CIN or Udyam if one exists,Any legalName or identifier assertion
+Whether the City Taxi citation preference holds across a wider prompt set,Ten observations on one platform at one point in time cannot support a strategy pivot,MEDIUM,Larger multi-platform benchmark run,No content or brand strategy change justified by the 4/10 vs 0/10 figure alone
+Divergence between repo sameAs data and live rendered sameAs,Unknown whether intentional or a rendering gap,MEDIUM,Inspect the rendering path,Any sameAs array on cabschennai.in
+READINESS VERDICT,Five blocking unknowns remain,-,-,DO NOT IMPLEMENT YET

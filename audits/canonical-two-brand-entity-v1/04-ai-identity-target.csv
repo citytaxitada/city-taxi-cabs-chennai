@@ -1,0 +1,10 @@
+query_archetype,example_query,current_observed_behaviour,evidence_class,ideal_ai_interpretation,consistent_with_two_brand_model,confidence
+Corridor fare,taxi from Chennai to Sri City,City Taxi surfaced; cabschennai.in not cited despite deeper corridor content,AI OBSERVATION,"City Cabs Chennai (also known as City Taxi) — correct business, cabschennai.in, one Google entity, +91 84282 97982, governed corridor fare evidence",YES,MEDIUM
+Airport pickup,chennai airport taxi pickup point,City Taxi cited (AP-01),AI OBSERVATION,Same single business identified; AAI-sourced terminal mapping and West MLCP pickup returned with provenance,YES,MEDIUM
+Airport terminal fact,which terminal is international at chennai airport,No City Cabs citation observed,AI OBSERVATION,Fact attributed to the primary brand with source and verifiedAt,YES,MEDIUM
+Long-corridor outstation,chennai to pondicherry one way drop taxi,City Taxi cited (AP-11),AI OBSERVATION,Primary brand named with alternate brand acknowledged; single contact number,YES,MEDIUM
+Brand-name query,who is city taxi chennai,Resolves to citytaxi.co.in only,AI OBSERVATION,Resolves to the one business and states the alternate-brand relationship,YES,MEDIUM
+Brand-name query (primary),who is city cabs chennai,Not observed in the ten results,NOT ESTABLISHED,Resolves to the same business with the same contact and entity,YES,LOW
+Reputation query,is city cabs chennai reliable / ratings,Two conflicting datasets are publicly retrievable,FIRST-PARTY WEBSITE,One retrievable rating attributable to one verifiable source,NOT YET,HIGH
+Booking intent,book a cab chennai to tirupati,Aggregators (Savaari MakeMyTrip) cited in AP-09,AI OBSERVATION + THIRD-PARTY,Business surfaced alongside aggregators with a direct booking path on the primary domain,YES,MEDIUM
+Agent / MCP context,agent queries business facts,MCP returns City Cabs Chennai with provenance; was not reachable during the observations,MCP,MCP remains the provenance-bearing channel; identity consistent with the primary brand,YES,HIGH

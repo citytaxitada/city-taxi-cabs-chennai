@@ -1,0 +1,20 @@
+dimension,city_taxi,city_cabs_chennai,advantage,evidence_class,evidence,confidence
+Google entity evidence,No CID claimed; bare maps.google.com stub in sameAs,CID 15051048667743216335 published in hasMap and sameAs,CITY CABS,FIRST-PARTY WEBSITE,entity-brand-ai-audit-v1/03-google-entity-signals.csv,HIGH
+Maps evidence,Not publicly linked to any listing,Linked to exactly one listing; listing contents not readable (302 consent gate),CITY CABS,GOOGLE / MAPS,entity-brand-ai-audit-v1/03,MEDIUM
+Public Gemini behaviour,Surfaced or cited in 4 of 10 observed prompts,Cited in 0 of 10 observed prompts,CITY TAXI,AI OBSERVATION,entity-brand-ai-audit-v1/07-gemini-attribution-analysis.csv,MEDIUM
+Domain authority / relevance,Older public presence; thin corridor content,Deep corridor and airport content estate; prerendered per-route SEO,CITY CABS,FIRST-PARTY WEBSITE,repo route inventory + audits/reverse-route-ai-search-engineering-v1.0,HIGH
+NAP consistency,Phone correct in visible text but schema field is literal !PHONE_NUMBER!,Phone consistent in text and schema; governed in businessFacts.ts,CITY CABS,FIRST-PARTY WEBSITE,entity-brand-ai-audit-v1/10-final-findings.md F-03,HIGH
+Address consistency,Pazhavanthangal 600061; not labelled as branch,Anna Nagar West Extension 600101; MCP-verified 2026-07-05,CITY CABS,FIRST-PARTY WEBSITE,entity-brand-ai-audit-v1/10 F-02,HIGH
+Email consistency,citytaxiada@gmail.com (free mailbox),booking@cabschennai.in (domain-verified sender),CITY CABS,FIRST-PARTY WEBSITE,supabase/functions/_shared/email-sender.ts,HIGH
+Phone consistency,+91 84282 97982,+91 84282 97982,TIE,FIRST-PARTY WEBSITE,entity-brand-ai-audit-v1/02-shared-signals.csv,HIGH
+Service-area consistency,Overlapping corridor stated in prose only,Same corridor stated in prose and structured service-area data,CITY CABS,FIRST-PARTY WEBSITE,src/lib/mcp/serviceLocations.ts,HIGH
+Historical identity,Older public-facing name; LinkedIn slug city-taxi,Newer name; alternateName City Cabs Outstation,CITY TAXI,FIRST-PARTY WEBSITE,entity-brand-ai-audit-v1/01-domain-identity.csv,MEDIUM
+Current website strength,Template platform; unrendered tokens; limited depth,Governed build; per-route prerender; performance and a11y governance,CITY CABS,FIRST-PARTY WEBSITE,repo build pipeline,HIGH
+Current citation visibility,4 of 10 observed,0 of 10 observed,CITY TAXI,AI OBSERVATION,entity-brand-ai-audit-v1/07,MEDIUM
+Customer recognition signals,Shared Facebook account named after citytaxi.co.in; separate Instagram,Separate Instagram citycabsoutstation; shared X handle,CITY TAXI,FIRST-PARTY WEBSITE,entity-brand-ai-audit-v1/02,MEDIUM
+Reputation consistency,4.9 / 1264 with no stated provenance,4.8 / 76 governed to the Google listing,CITY CABS,FIRST-PARTY WEBSITE,src/config/ratingConfig.ts vs citytaxi.co.in JSON-LD,HIGH
+Booking identity,Phone / WhatsApp only,Full booking system with reference format and transactional email,CITY CABS,FIRST-PARTY WEBSITE,repo booking stack,HIGH
+Airport identity,Generic airport mentions; no terminal mapping,Sourced AAI terminal mapping and West MLCP pickup with verifiedAt,CITY CABS,MCP + FIRST-PARTY WEBSITE,src/data/airportFacts.ts; entity-brand-ai-audit-v1/06,HIGH
+Outstation identity,Outstation drop taxi positioning,Outstation plus knowledge-pack corridor assets (Sri City / Sullurupeta / Gummidipoondi / Tada / Nellore),CITY CABS,FIRST-PARTY WEBSITE,audits/knowledge-asset-v3.1,HIGH
+Long-term business objective,Recall asset; no governance layer,Governed, provenance-bearing, AI-and-MCP-addressable identity,CITY CABS,MCP,audits/mcp-policy-master-v1,HIGH
+PRIMARY BRAND CANDIDATE,ALTERNATE,PRIMARY,CITY CABS CHENNAI,COMPOSITE,14 of 18 dimensions favour City Cabs; City Taxi leads only on recall and current AI surfacing,MEDIUM-HIGH

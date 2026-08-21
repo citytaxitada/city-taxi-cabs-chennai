@@ -1,0 +1,7 @@
+option,description,pros,cons,evidence_class,score_1_to_5,verdict
+A,MCP represents City Cabs Chennai only (current state),Simplest; every fact already provenance-bound and consistency-tested 75/75; zero ambiguity for agents,Agents asking about City Taxi get no resolution; the alternate brand is invisible to MCP consumers,MCP,4,CURRENT — APPROPRIATE FOR NOW
+B,One business with City Taxi recorded as an alternate brand,Preserves a single canonical identity while making the owner-declared relationship answerable; no new fact surface,Requires the relationship to be evidenced to the same provenance standard as every other MCP fact; it is currently OWNER-DECLARED only,MCP + OWNER-DECLARED,5,RECOMMENDED FUTURE TARGET — BLOCKED ON EVIDENCE
+C,Both brands represented as co-equal identities,Symmetric; matches owner framing literally,Would import citytaxi.co.in's unverified address and 4.9/1264 rating into a governed provenance channel; violates the conservative-source principle,MCP,2,REJECTED
+D,Separate MCP per brand,Clean isolation,Duplicates facts; doubles maintenance; creates a second authority surface that can drift,NOT ESTABLISHED,1,REJECTED
+SEPARATION RULE,MCP identity must stay independent of Google ranking Search indexing and public Gemini entity selection,MCP is an agent-facing provenance channel not a ranking asset,-,MCP,-,MANDATORY
+BLOCKING CONDITION,Option B is not adoptable until the relationship carries an evidence class stronger than OWNER-DECLARED,-,-,NOT ESTABLISHED,-,DO NOT CHANGE MCP
