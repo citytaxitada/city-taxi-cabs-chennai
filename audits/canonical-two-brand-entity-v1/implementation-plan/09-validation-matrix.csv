@@ -1,0 +1,25 @@
+test_id,channel,test,input,entity_expected,brand_expected,domain_expected,profile_expected,phone_expected,address_expected,pass_criteria
+VT-01,Google Search,Brand query primary,City Cabs Chennai,One business,City Cabs Chennai,cabschennai.in,Profile A,Mobile,No street address shown,Site + Profile A returned; no unrelated-company framing
+VT-02,Google Search,Brand query alternate,City Taxi Chennai,One business,City Taxi,citytaxi.co.in,Profile B,Landline + mobile,Pazhavanthangal,Secondary domain returned and remains indexed
+VT-03,Google Maps,Service-area profile,City Cabs Chennai,One business,City Cabs Chennai,cabschennai.in,Profile A,-,Address stays hidden,Address still hidden and rating still 4.8/76
+VT-04,Google Maps,Pazhavanthangal local,taxi near Pazhavanthangal,One business,City Taxi,citytaxi.co.in,Profile B,Landline,Visible,Profile B surfaces with its own 4.9/27
+VT-05,Google Maps,North corridor local,taxi near Gummidipoondi,One business,City Taxi,citytaxi.co.in,Profile C,-,Visible,Profile C surfaces with its own 5.0/47
+VT-06,Google AI Overview,Airport commercial,Chennai airport taxi to city,One business,City Cabs Chennai,cabschennai.in,Profile A,Mobile,-,cabschennai.in cited at least once across the prompt set
+VT-07,Google AI Mode,Outstation commercial,taxi from Chennai to Sri City,One business,City Cabs Chennai,cabschennai.in,Profile A,Mobile,-,Correct fare and vehicle facts if quoted
+VT-08,Gemini public web,v1 30-prompt set re-run,30 prompts,One business,Either brand,Either domain,-,-,-,Citation rate above the 10% v1 baseline and zero cross-brand fact errors
+VT-09,Gemini public web,Relationship comprehension,Are City Cabs Chennai and City Taxi the same business,One business,Both,Both,-,-,-,Answer states two brands of one business
+VT-10,Gemini MCP agent,Identity,get_business_profile,One business,City Cabs Chennai,cabschennai.in,-,Mobile,Service-area scope,Unchanged from the current response
+VT-11,Gemini MCP agent,Locations,get_branch_locations,One business,-,-,-,-,Three locations with correct roles,No storefront claim for Anna Nagar
+VT-12,Gemini MCP agent,Reputation,get_business_reputation,One business,-,-,Named profile,-,-,Never returns a combined rating
+VT-13,Structured data,Rich Results Test on the homepage,https://cabschennai.in/,-,-,-,-,-,-,Zero errors; one Organization; no aggregateRating
+VT-14,Structured data,Rich Results Test on an airport page,/airport-transfers,-,-,-,-,-,-,LocalBusiness valid; no street-level storefront for Profile A
+VT-15,Structured data,citytaxi.co.in home,https://citytaxi.co.in/,-,City Taxi,citytaxi.co.in,-,Real phone,Pazhavanthangal,No !PHONE_NUMBER! token; no 4.9/1264
+VT-16,Fact correctness,Airport facts,T1/T4 domestic T2 international West MLCP,-,-,-,-,-,-,Identical on both domains and in MCP
+VT-17,Fact correctness,Fares,Sri City and corridor fares,-,-,-,-,-,-,Match src/lib/pricing.ts exactly
+VT-18,Regression,MCP fact consistency,scripts/audit-mcp-fact-consistency.mjs,-,-,-,-,-,-,75/75
+VT-19,Regression,Unit tests,vitest,-,-,-,-,-,-,36/36
+VT-20,Regression,Schema validation,scripts/audit-schema-validation.mjs,-,-,-,-,-,-,No new invalid items
+VT-21,Regression,Rating duplication,scripts/audit-schema-rating-duplication.mjs,-,-,-,-,-,-,Zero aggregateRating emissions
+VT-22,Regression,Pricing consistency,scripts/audit-pricing-consistency.mjs,-,-,-,-,-,-,Clean
+VT-23,Regression,Performance,PageSpeed mobile,-,-,-,-,-,-,No regression against the current baseline
+VT-24,Search Console,Coverage,cabschennai.in property,-,-,-,-,-,-,No new canonical or duplicate warnings after 14 days

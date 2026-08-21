@@ -1,0 +1,18 @@
+id,conflicting_signal,current_state,desired_state,action_type,files_or_systems,risk,phase
+CF-01,Anna Nagar street address published as a staffed address,src/lib/gbpLocalBusiness.ts emits full streetAddress on every airport page while Google hides it on Profile A,Locality-level service-area presentation with no storefront claim,MODIFY,src/lib/gbpLocalBusiness.ts src/data/businessFacts.ts,MEDIUM - touches every airport page schema,3
+CF-02,No alternate brand declared,Organization has no alternateName or Brand nodes,alternateName City Taxi + two Brand nodes,ADD,index.html src/lib/entityGraph.ts src/data/businessFacts.ts,LOW,3
+CF-03,Two staffed locations missing from the registry,businessFacts.branches holds only Anna Nagar HQ and a Sri City operations entry,Three entries with correct roles,ADD,src/data/businessFacts.ts,LOW,2
+CF-04,Sri City branch entry is an operations marker not a staffed office,Listed as role branch,Reclassified so it is not read as a staffed storefront,MODIFY,src/data/businessFacts.ts,LOW,2
+CF-05,Single hardcoded CID,GBP_CID_URL is one constant used everywhere,Per-location CID map with A as the default,MODIFY,src/lib/gbpLocalBusiness.ts,MEDIUM,3
+CF-06,Profile C CID and street address unknown,NOT CAPTURED,Supplied by the owner,DATA REQUEST,Owner,BLOCKING for the Kannambakkam node,2
+CF-07,Retired rating 4.9 / 1264 live on citytaxi.co.in,Published in home-page JSON-LD,Removed,REMOVE,citytaxi.co.in,MEDIUM - external site,4
+CF-08,Unrendered token !PHONE_NUMBER! in citytaxi.co.in JSON-LD,Live,Real phone value,MODIFY,citytaxi.co.in,LOW,4
+CF-09,citytaxi.co.in sameAs is a bare maps.google.com stub,Live,CID B and CID C deep links + cabschennai.in,MODIFY,citytaxi.co.in,LOW,4
+CF-10,No reciprocal relationship on the secondary domain,One-sided,Reciprocal sameAs and brand statement,ADD,citytaxi.co.in,LOW,5
+CF-11,City Taxi branded social handles on the City Cabs Organization,facebook.com/www.citytaxi.co.in and linkedin.com/in/city-taxi... in sameAs,PRESERVE - explained by the alternate-brand declaration,PRESERVE,src/data/officialProfiles.ts,NONE once CF-02 lands,3
+CF-12,Email divergence between brands,Different addresses per brand,PRESERVE - both must resolve and be monitored,PRESERVE,-,LOW,7
+CF-13,Phone shared across brands,Same mobile on both domains,PRESERVE - corroborates the one-business model,PRESERVE,-,NONE,-
+CF-14,officialProfiles note calls the CID the Anna Nagar HQ NAP source,Live note text,Reworded to service-area profile,MODIFY,src/data/officialProfiles.ts,LOW,2
+CF-15,No legal identifier binding the brands,Not published,Remains unpublished until supplied,DEFER,-,Relationship stays OWNER-DECLARED,-
+CF-16,Old footer/SEO references to a single office,To be enumerated in Phase 0,Aligned with the three-location model,AUDIT then MODIFY,footer contact about pages src/config/seoConfig.ts,LOW,3
+CF-17,Location ratings could be read as company-wide,No location scoping in display copy today,Each figure labelled with its profile,MODIFY,src/config/ratingConfig.ts and display components,MEDIUM - trust claim,2

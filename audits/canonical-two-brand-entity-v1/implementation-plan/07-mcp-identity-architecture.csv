@@ -1,0 +1,26 @@
+item,decision,detail,change_in_this_plan
+MCP identity,UNCHANGED,City Cabs Chennai (cabs-chennai-mcp v2.0.0),NONE
+Endpoint,UNCHANGED,https://ihgybpoknhzdaqcbaytl.supabase.co/functions/v1/mcp,NONE
+Tool count,UNCHANGED,18 read-only tools all carrying readOnlyHint,NONE
+Protocol,UNCHANGED,protocolVersion 2025-06-18 SSE-framed,NONE
+Provenance model,UNCHANGED,source + verifiedAt + scope + confidence on every fact response,NONE
+Source of truth,UNCHANGED,Imports src/data and src/lib/pricing - the same modules the website uses,NONE
+Exposed - business facts,ALLOWED,get_business_profile get_business_info,No change now; a future alternate-brand field would be additive only
+Exposed - locations,ALLOWED,get_branch_locations,Would reflect Phase 2 location data once merged - additive read-only
+Exposed - service areas,ALLOWED,get_service_area,No change
+Exposed - routes and fares,ALLOWED,list_routes search_routes get_route_fare get_tariff get_fare_policy,No change
+Exposed - airport,ALLOWED,get_airport_service get_airport_terminals get_airport_pickup_guidance get_airport_operating_policy get_flight_monitoring_policy,No change
+Exposed - vehicles,ALLOWED,compare_vehicle_options,No change
+Exposed - policy,ALLOWED,get_booking_policy get_availability_policy,No change
+Exposed - reputation,ALLOWED WITH SCOPE,get_business_reputation must stay bound to a named profile and never return a combined figure,No change
+DENIED,customer information,-,Never
+DENIED,booking records,-,Never
+DENIED,driver data,-,Never
+DENIED,payments and invoices,-,Never
+DENIED,CRM and admin surfaces,-,Never
+DENIED,credentials and secrets,-,Never
+Separate MCP for the booking system,PROHIBITED,-,Not created
+Separate MCP per Google profile,PROHIBITED unless a future requirement emerges,-,Not created
+MCP as a ranking asset,REJECTED,MCP is an agent-facing provenance channel; it does not affect Search Maps or AI Overviews,-
+MCP as the website database,REJECTED,Central business facts remain in src/data; MCP reads them,-
+Regression gate,REQUIRED,75/75 fact consistency + 36/36 tests + 18 tools discovered,Phase 8

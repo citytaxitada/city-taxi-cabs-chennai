@@ -1,0 +1,12 @@
+phase,change,files_or_systems,backup_point,risk,severity,rollback_condition,rollback_method,validation_test
+0,Evidence freeze,audits/.../implementation-plan/_freeze/,None needed,None,NONE,-,-,Freeze artifacts exist and are readable
+1,Add entity/brand/location layers to the facts registry,src/data/businessFacts.ts,Git commit tagged pre-phase1,Type breakage across importers,LOW,Typecheck or build fails,Revert the commit,tsgo + build
+2,Normalize locations and per-profile reputations,src/data/businessFacts.ts src/config/ratingConfig.ts src/data/officialProfiles.ts,Git commit tagged pre-phase2,A location rating displayed as company-wide,MEDIUM,Any unlabelled rating appears in copy,Revert the commit,VT-12 VT-21 + manual copy review
+3,City Cabs structured data incl. the Anna Nagar correction,src/lib/gbpLocalBusiness.ts src/lib/entityGraph.ts index.html page templates,Git commit tagged pre-phase3 + saved JSON-LD of 10 representative pages,Invalid LocalBusiness items or lost entity binding,HIGH,Rich Results errors or GSC structured-data warnings rise,Revert the commit and re-validate the saved JSON-LD,VT-13 VT-14 VT-20 VT-21
+4,citytaxi.co.in schema edits,External site,Full HTML + JSON-LD snapshot of every edited page,No verified write path; edit breaks the live page,HIGH,Page renders incorrectly or the write path fails,Restore the snapshot,VT-15 + visual check
+4-gate,Write-path probe,External site,-,Ownership confirmed but deployment mechanism unverified,MEDIUM,Probe fails,Stop Phase 4 and report,Harmless element edited and reverted successfully
+5,Cross-domain reciprocity,Both domains,Commit + snapshot,Reciprocity read as duplicate identity,LOW,Duplicate-content or canonical warnings,Remove the reciprocal blocks,VT-09 VT-24
+6,Google-facing consistency checklist,Owner action only,Screenshots of all three profiles before any owner edit,Owner un-hides the Anna Nagar address or merges profiles,CRITICAL,Any profile merged renamed relocated or address un-hidden,Owner restores the profile; Lovable performs no GBP action,VT-03 VT-04 VT-05
+7,Public AI retrieval re-test,Measurement only,-,Quota exhaustion as in v2,LOW,API 429,Re-run later; never fabricate results,VT-08 VT-09
+8,MCP regression,No MCP change - verification only,-,Unexpected drift from facts-registry edits,MEDIUM,Any check below target,Revert the phase that introduced the drift,VT-10 VT-11 VT-12 VT-18 VT-19
+ALL,-,-,-,Silent data change,CRITICAL,Any value changed without an entry in this table,Revert,-

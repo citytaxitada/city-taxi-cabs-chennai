@@ -1,0 +1,31 @@
+fact_id,fact,master_source,city_cabs_presentation,city_taxi_presentation,google_profile_presentation,mcp_presentation,notes
+BF-01,Underlying business,OWNER-DECLARED (no legal id),"One business operating two brands; stated in prose on /about, no legal claim","Same statement, City Taxi voice",Not expressible in GBP; implied by shared phone and brand naming,get_business_profile returns one business,OI-1 blocks any legalName or identifier assertion
+BF-02,Primary brand name,src/data/businessFacts.ts brandName,City Cabs Chennai,"Referenced as the associated primary brand",Profile A title,Canonical name in every tool,Unchanged
+BF-03,Alternate brand name,businessFacts (to add alternateBrands),"Organization.alternateName = City Taxi",City Taxi is the site's own brand,Profile B and C titles,Declared as alternate brand in get_business_profile,New field proposed in Phase 1
+BF-04,Primary domain,businessFacts.website,https://cabschennai.in canonical everywhere,Linked as the primary brand site,Profile A website field,Returned as website,No redirect either way
+BF-05,Secondary domain,New field secondaryDomain,Listed in sameAs (already present),https://citytaxi.co.in canonical,Profile B and C website field,Listed as alternate brand site,Independently discoverable
+BF-06,Mobile number,businessFacts.phoneE164 +918428297982,Displayed sitewide and in schema,Displayed sitewide,Shown where the profile carries a mobile,Returned by get_business_info,Shared across brands - legitimate
+BF-07,Pazhavanthangal landline,Google Profile B,Shown only on the Pazhavanthangal location block,Primary contact for that location,Profile B phone +91 44 2794 5579,Returned in get_branch_locations for that location,Never presented as the sitewide number
+BF-08,Email,businessFacts.email booking@cabschennai.in,Sitewide,City Taxi may keep its own address for that brand,Not usually published,Returned as booking contact,Different emails per brand are legitimate; both must resolve
+BF-09,Service-area origin (Anna Nagar),businessFacts.headquarters,"Locality-level only; no storefront claim; no visit-us language",Not referenced,Profile A address hidden by design,get_business_profile scope=service-area,CONFLICT CF-01 - street address currently emitted in schema
+BF-10,Pazhavanthangal location,Google Profile B,"Full address published as a City Taxi operating location","Primary location page",Profile B visible address,get_branch_locations entry,New entry in businessFacts.branches
+BF-11,Kannambakkam/Gummidipoondi location,Google Profile C,Full address published as a City Taxi operating location,Second location page,Profile C visible address,get_branch_locations entry,Ties to existing Gummidipoondi corridor content
+BF-12,Sri City coverage,src/data/serviceNetworkContent.ts,Deep corridor content on cabschennai.in,Brief coverage mention only,Service area on all three profiles,get_service_area,Do not duplicate the corridor content on citytaxi.co.in
+BF-13,Gummidipoondi coverage,src/data/forwardRouteKnowledge.ts,Knowledge Pack v3.1 page,Location-led framing from Kannambakkam,Service area,get_service_area + list_routes,Different angle same facts
+BF-14,Pondicherry coverage,src/data/pondyAiStacks.ts,Full cluster,Summary,Service area,list_routes,No duplication
+BF-15,Airport service,src/data/airportFacts.ts,/airport-transfers hub,Airport page referencing the same terminal facts,Category and services,get_airport_service,One fact set
+BF-16,Terminal mapping,src/data/airportFacts.ts,T1/T4 Domestic T2 International,Identical facts,Not applicable,get_airport_terminals,Never diverge
+BF-17,Pickup guidance,src/data/airportFacts.ts,West MLCP since 29 Jul 2024,Identical,Not applicable,get_airport_pickup_guidance,No 185 rupee entry-fee claim anywhere
+BF-18,Flight monitoring,src/data/airportFacts.ts,As governed wording,Identical,Not applicable,get_flight_monitoring_policy,No overclaim
+BF-19,Fare policy,src/lib/pricing.ts,Tariff page + route pages,May state fares; must match the engine,Not applicable,get_fare_policy + get_route_fare,Single pricing engine is master
+BF-20,Vehicle classes,src/data/fleetSchemas.ts,Fleet section,Same classes,Not applicable,compare_vehicle_options,One list
+BF-21,Availability,businessFacts.hoursOfOperation,24/7 reservations; office 09:00-21:00 IST,Same,Profile hours per location,get_availability_policy,Location hours may legitimately differ from 24/7 reservations
+BF-22,Booking procedure,src/data/editorialPolicy.ts,Booking form + phone + WhatsApp,Own booking path allowed,Profile call/booking buttons,get_booking_policy,One underlying operations team
+BF-23,Reputation - Profile A,Google Profile A,4.8 / 76 display copy only,Not shown,Profile A native,get_business_reputation scoped to CID A,Never in AggregateRating JSON-LD
+BF-24,Reputation - Profile B,Google Profile B,Shown only on the Pazhavanthangal block,Location page,Profile B native,Per-location reputation,4.9 / 27
+BF-25,Reputation - Profile C,Google Profile C,Shown only on the Kannambakkam block,Location page,Profile C native,Per-location reputation,5.0 / 47
+BF-26,Retired rating 4.9 / 1264,NONE,Must not appear,Must be removed from citytaxi.co.in JSON-LD,Not applicable,Must not appear,Phase 4 removal item
+BF-27,Social identity,src/data/officialProfiles.ts,sameAs on Organization,Same accounts,Profile social links where supported,Not exposed,Handles are City Taxi branded - explained as alternate brand not an error
+BF-28,Founded,businessFacts.founded 2015,About page,Consistent,Profile opening date,get_business_profile,One value
+BF-29,Languages,businessFacts.languages,About/contact,Consistent,Profile attributes,get_business_profile,One value
+BF-30,Payment methods,businessFacts.paymentMethods,Tariff/booking,Consistent,Profile attributes,get_booking_policy,One value
