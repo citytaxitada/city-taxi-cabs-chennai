@@ -1,0 +1,22 @@
+FILE,CURRENT CID,CORRECT CID,PLANNED PHASE,CHANGE REQUIRED,RISK,VALIDATION
+src/data/businessFacts.ts,15051048667743216335,13392160875195607514,Phase 1 (Canonical identity model),Replace CID URL in sameAs; add entity/brand/location layers per approved plan,MEDIUM,tsgo + build + vitest; scripts/audit-entity.mjs
+src/data/officialProfiles.ts,15051048667743216335,13392160875195607514,Phase 1,Replace map-profile URL; add Profile B and C entries with their own CIDs,MEDIUM,sameAsMatchesBusinessFacts import-time check
+src/data/eeatFacts.ts,15051048667743216335,13392160875195607514,Phase 1,Replace googleBusinessProfile URL,LOW,build
+src/config/seoConfig.ts,15051048667743216335,13392160875195607514,Phase 1,Replace CID in sameAs,LOW,scripts/audit-schema-validation.mjs
+src/config/ratingConfig.ts,15051048667743216335,13392160875195607514,Phase 1/2,Replace CID in docstring; keep 4.8/76; add per-profile reputation structure for B (4.9/27) and C (5.0/47),MEDIUM,scripts/audit-schema-rating-duplication.mjs; retired 4.9/1264 must stay absent
+src/lib/gbpLocalBusiness.ts,15051048667743216335,13392160875195607514,Phase 3 (City Cabs structured data),Replace GBP_CID_URL; apply Anna Nagar service-area correction (do not publish street address as staffed storefront),HIGH,Rich Results test on /airport-transfers; scripts/audit-schema-validation.mjs
+index.html,15051048667743216335 (4 occurrences),13392160875195607514,Phase 3,Replace sameAs + hasMap; add alternateName/brand for City Taxi; add per-profile LocalBusiness nodes with own @id and hasMap,HIGH,scripts/validate-prerender.mjs; JSON-LD parse check
+src/pages/About.tsx,15051048667743216335,13392160875195607514,Phase 1,Replace CID in sameAs,LOW,build
+scripts/audit-fact-register.mjs,15051048667743216335,13392160875195607514,Phase 1,Update validation baseline in the same commit as the data change,MEDIUM,node scripts/audit-fact-register.mjs must pass
+src/lib/mcp/provenance.ts,15051048667743216335,13392160875195607514,Phase 8 (MCP regression),Replace GBP provenance URL,MEDIUM,scripts/audit-mcp-fact-consistency.mjs 75/75; src/lib/mcp/__tests__/mcp-v2.test.ts
+supabase/functions/mcp/index.ts,15051048667743216335,13392160875195607514,Phase 8,Replace CID in sameAs + GBP source; redeploy edge function,MEDIUM,tools/list still returns 18 tools; get_business_reputation returns corrected canonicalUrl
+audits/canonical-two-brand-entity-v1/implementation-plan/00-executive-plan.md,15051048667743216335 / 9201766021430856008,13392160875195607514 / 12627201769963955742,Phase 1 (plan correction pass),Correct the operative plan CIDs before execution; keep prior audit files unedited,LOW,Manual review
+audits/canonical-two-brand-entity-v1/implementation-plan/01-canonical-architecture.md,15051048667743216335,13392160875195607514,Phase 1 (plan correction pass),Same as above,LOW,Manual review
+audits/canonical-two-brand-entity-v1/implementation-plan/03-google-profile-architecture.csv,15051048667743216335 / 9201766021430856008,13392160875195607514 / 12627201769963955742 / 5986832973508693242,Phase 1 (plan correction pass),Add Profile C CID (previously CID pending - now supplied),LOW,Manual review
+audits/canonical-two-brand-entity-v1/implementation-plan/05-schema-architecture.csv,15051048667743216335,13392160875195607514,Phase 1 (plan correction pass),Correct hasMap value in the schema architecture row,LOW,Manual review
+audits/canonical-two-brand-entity-v1/implementation-plan/12-final-implementation-plan.md,15051048667743216335 / 9201766021430856008 / CID pending,All three confirmed CIDs,Phase 1 (plan correction pass),Correct the architecture diagram and close blocking input CF-06/GATE-3 (Profile C CID + address now supplied),LOW,Manual review
+audits/canonical-two-brand-entity-v1/blocker-resolution/**,15051048667743216335 / 9201766021430856008,n/a,None,LEAVE HISTORICAL - mark superseded in commentary only,NONE,No change
+audits/entity-brand-ai-audit-v1/**,15051048667743216335,n/a,None,LEAVE HISTORICAL,NONE,No change
+audits/fact-register-v1.0/**,15051048667743216335,n/a,None,LEAVE HISTORICAL,NONE,No change
+audits/mcp-policy-master-v1/05-provenance-freshness-audit.csv,15051048667743216335,n/a,None,LEAVE HISTORICAL,NONE,Re-run after Phase 8 produces a new dated artifact
+citytaxi.co.in,none published,12627201769963955742 + 5986832973508693242,Phase 4 (BLOCKED),Publish LocalBusiness nodes with correct CIDs; resolve !PHONE_NUMBER! placeholder,HIGH,Blocked - write path NOT VERIFIED (see 08)

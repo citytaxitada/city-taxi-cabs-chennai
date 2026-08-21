@@ -1,0 +1,16 @@
+Asset,Change Surface,Backup / Restore Point,Rollback Mechanism,Rollback Verified,Notes
+src/data/businessFacts.ts,Source file,git HEAD fe17469 (2026-08-21),git revert of the phase commit,PASS,Clean worktree at preflight; single-file revert possible
+src/data/officialProfiles.ts,Source file,git HEAD fe17469,git revert,PASS,
+src/data/eeatFacts.ts,Source file,git HEAD fe17469,git revert,PASS,
+src/config/seoConfig.ts,Source file,git HEAD fe17469,git revert,PASS,
+src/config/ratingConfig.ts,Source file,git HEAD fe17469,git revert,PASS,Values 4.8/76 unchanged; only CID URL in docstring
+src/lib/gbpLocalBusiness.ts,Sitewide JSON-LD emitter,git HEAD fe17469,git revert,PASS,Highest blast radius - applied on every airport page
+src/lib/entityGraph.ts,Schema @id graph,git HEAD fe17469,git revert,PASS,No CID literal today
+src/pages/About.tsx,Page JSON-LD,git HEAD fe17469,git revert,PASS,
+index.html,Sitewide JSON-LD + head,git HEAD fe17469,git revert,PASS,Prerender regenerates from index.html; verify with scripts/validate-prerender.mjs
+scripts/audit-fact-register.mjs,Validation baseline,git HEAD fe17469,git revert,PASS,Must change in the same commit as the CID replacement or the audit fails
+src/lib/mcp/provenance.ts,MCP source,git HEAD fe17469,git revert,PASS,Phase 8 only
+supabase/functions/mcp/index.ts,Deployed edge function,git HEAD fe17469 + currently deployed MCP v2.0.0 (18 tools),git revert + redeploy edge function,PARTIAL,Rollback requires a redeploy step; live snapshot captured in 07-mcp-snapshot.md
+citytaxi.co.in,External site,No snapshot repository available,None established,UNKNOWN,Write path NOT VERIFIED - see 08
+Google Business Profiles A/B/C,GBP,Owner-side screenshots (not held in repo),Owner manual restore,UNKNOWN,No automated GBP action planned in any phase
+Historical audit artifacts,audits/**,Immutable - never edited,N/A,PASS,Phase 0 writes only to the new implementation-execution folder

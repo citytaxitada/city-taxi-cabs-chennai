@@ -1,0 +1,17 @@
+ITEM,RESULT,NOTES
+Three confirmed CIDs recorded?,PASS,13392160875195607514 / 12627201769963955742 / 5986832973508693242 (see 02-04)
+Old CID 15051048667743216335 identified?,YES,59 occurrences across active config + historical audits
+Old CID classified as invalid/superseded?,YES,SUPERSEDED - excluded from owner-confirmed allowlist
+Any other unrelated CIDs found?,YES,Profile B old CID 9201766021430856008 (audit history only, superseded)
+Any unrelated CID in ACTIVE production configuration?,NO,All 15 active-config occurrences are the superseded Profile A CID; no unknown/unrelated CID in active config
+Any unrelated CID in historical audits only?,YES,9201766021430856008 + superseded 15051048667743216335 appear only in audits/ - left historical
+Profile A confirmed?,PASS,City Cabs Chennai service-area, CID 13392160875195607514, address hidden, 4.8/76
+Profile B confirmed?,PASS,City Taxi Pazhavanthangal, CID 12627201769963955742, 4.9/27
+Profile C confirmed?,PASS,City Taxi Kannambakkam/Gummidipoondi, CID 5986832973508693242, 5.0/47
+Ratings separated?,PASS,4.8/76, 4.9/27, 5.0/47 mapped to their profiles
+4.9/1264 retired?,PASS,Recorded as RETIRED/UNSUPPORTED; not present in active governed data (ratingConfig is 4.8/76)
+Anna Nagar service-area treatment?,PASS,Identified as historical/fleet-origin, NOT storefront; schema currently publishes its street address - correction deferred to Phase 3
+City Taxi ownership/control?,PASS,Owner-confirmed; citytaxi.co.in verified live
+City Taxi write path?,NOT VERIFIED,No source/deploy path in this environment (see 08)
+MCP frozen?,PASS,18 tools read-only; no modification; ACTIVE-CONFIG CID CONFLICT flagged (see 07)
+Rollback available?,PARTIAL,git revert PASS for source files; MCP needs redeploy (PARTIAL); GBP owner-side only; citytaxi.co.in UNKNOWN
