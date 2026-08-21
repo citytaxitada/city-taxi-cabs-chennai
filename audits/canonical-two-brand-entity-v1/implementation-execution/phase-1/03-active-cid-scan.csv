@@ -1,0 +1,7 @@
+CID,EXPECTED PROFILE,FOUND IN ACTIVE CONFIG?,CORRECT CONTEXT?,RESULT
+13392160875195607514,City Cabs Chennai (primary / service-area),YES - index.html (4), businessFacts.ts, officialProfiles.ts (2), eeatFacts.ts, seoConfig.ts, ratingConfig.ts, gbpLocalBusiness.ts, About.tsx, audit-fact-register.mjs,YES - only in City Cabs Chennai identity fields,PASS
+12627201769963955742,City Taxi Pazhavanthangal (operating location),YES - src/data/officialProfiles.ts googleProfiles registry only,YES - brand City Taxi; emitInStructuredData=false; never used as City Cabs identity,PASS
+5986832973508693242,City Taxi Kannambakkam/Gummidipoondi (operating location),YES - src/data/officialProfiles.ts googleProfiles registry only,YES - brand City Taxi; emitInStructuredData=false; never used as City Cabs identity,PASS
+15051048667743216335,MUST BE ABSENT FROM ACTIVE CONFIG,PARTIAL - 0 occurrences in Phase 1 scope; 1 remaining in src/lib/mcp/provenance.ts and 1 in the auto-generated supabase/functions/mcp/index.ts,N/A,DEFERRED TO PHASE 8 (MCP frozen by Phase 1 rule)
+9201766021430856008,MUST BE ABSENT FROM ACTIVE CONFIG,NO - historical audit files only,N/A,PASS
+4.9 / 1264 (retired review claim),MUST BE ABSENT FROM GOVERNED DATA,NO - only referenced as a prohibition comment in officialProfiles.ts,N/A,PASS

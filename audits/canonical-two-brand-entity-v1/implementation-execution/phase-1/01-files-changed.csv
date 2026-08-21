@@ -1,0 +1,17 @@
+FILE,TYPE,OCCURRENCES CHANGED,CHANGE,SCOPE
+index.html,Active config (prerender shell JSON-LD),4,CID string swap in sameAs x3 + hasMap,Phase 1 (literal CID swap only)
+src/data/businessFacts.ts,Active config (identity source),1,CID string swap in sameAs,Phase 1
+src/data/officialProfiles.ts,Active config (identity source),1 + registry added,CID string swap in map profile URL; added data-only googleProfiles registry (Profiles A/B/C),Phase 1
+src/data/eeatFacts.ts,Active config,1,CID string swap in googleBusinessProfile,Phase 1
+src/config/seoConfig.ts,Active config,1,CID string swap in sameAs,Phase 1
+src/config/ratingConfig.ts,Active config (docstring),1,CID string swap in provenance docstring,Phase 1
+src/lib/gbpLocalBusiness.ts,Active config,1,CID string swap in GBP_CID_URL,Phase 1 (literal CID swap only)
+src/pages/About.tsx,Active page schema,1,CID string swap in sameAs,Phase 1
+scripts/audit-fact-register.mjs,Validation baseline,1,BASELINE.cid updated to keep validation aligned,Phase 1
+audits/canonical-two-brand-entity-v1/implementation-plan/00-executive-plan.md,Current plan artifact,3,Profile A/B CIDs corrected; Profile C CID recorded,Phase 1 plan correction
+audits/canonical-two-brand-entity-v1/implementation-plan/01-canonical-architecture.md,Current plan artifact,1,Profile A CID corrected,Phase 1 plan correction
+audits/canonical-two-brand-entity-v1/implementation-plan/03-google-profile-architecture.csv,Current plan artifact,3,Profile A/B CIDs corrected; Profile C CID filled in,Phase 1 plan correction
+audits/canonical-two-brand-entity-v1/implementation-plan/05-schema-architecture.csv,Current plan artifact,1,hasMap CID corrected,Phase 1 plan correction
+audits/canonical-two-brand-entity-v1/implementation-plan/12-final-implementation-plan.md,Current plan artifact,3,All three profile CIDs corrected/completed,Phase 1 plan correction
+src/lib/mcp/provenance.ts,MCP identity,0,NOT MODIFIED,DEFERRED TO PHASE 8
+supabase/functions/mcp/index.ts,MCP bundled artifact (auto-generated),0 (manual),Not hand-edited; the platform re-synced the bundled businessFacts copy from src. Not deployed.,DEFERRED TO PHASE 8

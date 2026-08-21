@@ -33,7 +33,7 @@ export const officialProfiles: OfficialProfile[] = [
   {
     category: "map",
     platform: "Google Business Profile",
-    url: "https://maps.google.com/?cid=15051048667743216335",
+    url: "https://maps.google.com/?cid=13392160875195607514",
     verified: true,
     note: "Primary NAP source — Anna Nagar HQ; used by Google Search, Maps and AI Overviews.",
   },
@@ -90,6 +90,92 @@ export const sameAsUrls: string[] = officialProfiles
 export const sameAsMatchesBusinessFacts: boolean =
   businessFacts.sameAs.length === sameAsUrls.length &&
   businessFacts.sameAs.every((u) => sameAsUrls.includes(u));
+
+/* ------------------------------------------------------------------ *
+ * Google profile registry — Phase 1 (CID / identity source correction)
+ *
+ * DATA ONLY. This registry records the three owner-confirmed Google
+ * Business Profiles as distinct entities. It is deliberately NOT wired
+ * into any schema emitter, sameAs array or MCP response: emitting the
+ * City Taxi profiles is Phase 3 work.
+ *
+ * Rules enforced here:
+ * - Business entity, brand, Google profile and location stay separate.
+ * - City Taxi CIDs must never represent City Cabs Chennai identity.
+ * - Reputation is per profile; the retired 4.9 / 1264 figure is not used.
+ * ------------------------------------------------------------------ */
+
+export type GoogleProfileRole = "primary-service-area" | "operating-location";
+
+export interface GoogleBusinessProfileRecord {
+  /** Stable key used by later phases. */
+  id: "profile-a" | "profile-b" | "profile-c";
+  /** Public-facing brand shown on the Google profile. */
+  brand: "City Cabs Chennai" | "City Taxi";
+  /** Google Maps CID (owner-confirmed 2026-08-21). */
+  cid: string;
+  mapUrl: string;
+  role: GoogleProfileRole;
+  /** Human label for the locality this profile represents. */
+  locality: string;
+  rating: number;
+  reviewCount: number;
+  /** True only for the profile that represents the canonical website entity. */
+  isCanonicalWebsiteEntity: boolean;
+  /** Phase 1 keeps City Taxi profiles out of all emitted structured data. */
+  emitInStructuredData: boolean;
+  note: string;
+}
+
+export const googleProfiles: GoogleBusinessProfileRecord[] = [
+  {
+    id: "profile-a",
+    brand: "City Cabs Chennai",
+    cid: "13392160875195607514",
+    mapUrl: "https://maps.google.com/?cid=13392160875195607514",
+    role: "primary-service-area",
+    locality: "Chennai (service area)",
+    rating: 4.8,
+    reviewCount: 76,
+    isCanonicalWebsiteEntity: true,
+    emitInStructuredData: true,
+    note: "Primary business profile for cabschennai.in. Service-area listing — Anna Nagar is historical/fleet-origin context, not a public storefront.",
+  },
+  {
+    id: "profile-b",
+    brand: "City Taxi",
+    cid: "12627201769963955742",
+    mapUrl: "https://maps.google.com/?cid=12627201769963955742",
+    role: "operating-location",
+    locality: "Pazhavanthangal, Chennai",
+    rating: 4.9,
+    reviewCount: 27,
+    isCanonicalWebsiteEntity: false,
+    emitInStructuredData: false,
+    note: "Active operating location under the City Taxi brand. Recorded for Phase 3; not emitted as City Cabs Chennai identity.",
+  },
+  {
+    id: "profile-c",
+    brand: "City Taxi",
+    cid: "5986832973508693242",
+    mapUrl: "https://maps.google.com/?cid=5986832973508693242",
+    role: "operating-location",
+    locality: "Kannambakkam / Gummidipoondi",
+    rating: 5.0,
+    reviewCount: 47,
+    isCanonicalWebsiteEntity: false,
+    emitInStructuredData: false,
+    note: "Active operating location under the City Taxi brand. Recorded for Phase 3; not emitted as City Cabs Chennai identity.",
+  },
+];
+
+/** The single profile that represents the canonical cabschennai.in entity. */
+export const canonicalGoogleProfile: GoogleBusinessProfileRecord =
+  googleProfiles.find((p) => p.isCanonicalWebsiteEntity) ?? googleProfiles[0];
+
+/** Import-time guard: the canonical map URL must match businessFacts.sameAs. */
+export const canonicalCidMatchesBusinessFacts: boolean =
+  businessFacts.sameAs.includes(canonicalGoogleProfile.mapUrl);
 
 export const CATEGORY_LABEL: Record<ProfileCategory, string> = {
   map: "Maps & Local Search",

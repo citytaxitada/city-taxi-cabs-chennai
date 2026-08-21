@@ -108,7 +108,7 @@ export default function About() {
           "https://www.instagram.com/citycabsoutstation/",
           "https://www.linkedin.com/in/city-taxi-461053227/",
           "https://www.youtube.com/@taxitrends",
-          "https://maps.google.com/?cid=15051048667743216335"
+          "https://maps.google.com/?cid=13392160875195607514"
         ]
       },
       {
