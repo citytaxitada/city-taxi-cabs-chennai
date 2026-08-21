@@ -1,0 +1,18 @@
+model_element,expected_signal_under_the_owner_declared_model,observed_signal,consistency,evidence_class,confidence
+One business entity,A single legal/organisational identity declared publicly,No legal entity name or registration identifier published on either domain,NOT ESTABLISHED,FIRST-PARTY WEBSITE,HIGH
+Brand: City Taxi,Declared as a brand of the parent business,Declared only as a standalone LocalBusiness named City Taxi,INCONSISTENT,FIRST-PARTY WEBSITE,HIGH
+Brand: City Cabs Chennai,Declared as a brand of the parent business,Declared as its own Brand + Organization + LocalBusiness with no parent,PARTIALLY CONSISTENT,FIRST-PARTY WEBSITE,HIGH
+citytaxi.co.in maps to City Taxi,Yes,Yes,CONSISTENT,FIRST-PARTY WEBSITE,HIGH
+cabschennai.in maps to City Cabs Chennai,Yes,Yes,CONSISTENT,FIRST-PARTY WEBSITE,HIGH
+Shared contact channel,Same phone/WhatsApp across both brands,Same number +91 84282 97982 on both,CONSISTENT,FIRST-PARTY WEBSITE,HIGH
+Shared social identity,Common accounts across brands,Facebook and X shared; Instagram and YouTube diverge,PARTIALLY CONSISTENT,FIRST-PARTY WEBSITE,HIGH
+Shared address,One operating address or clearly labelled branches,Two different addresses with no branch labelling,INCONSISTENT,FIRST-PARTY WEBSITE,HIGH
+Shared email,Common or clearly branded mailboxes,booking@cabschennai.in vs citytaxiada@gmail.com,PARTIALLY CONSISTENT,FIRST-PARTY WEBSITE,MEDIUM
+Mutual acknowledgement between sites,Each site references the other brand,No mutual link and no mutual mention in visible text,INCONSISTENT,FIRST-PARTY WEBSITE,HIGH
+Machine-readable relationship,parentOrganization / brand / sameAs cross-reference,None present in live schema on either domain,INCONSISTENT,FIRST-PARTY WEBSITE,HIGH
+Repository-level acknowledgement,Internal data reflects the relationship,officialProfiles.ts labels citytaxi.co.in "Sister brand — same operator"; businessFacts.sameAs lists it,CONSISTENT (internal only),FIRST-PARTY WEBSITE (repo),HIGH
+Live rendering of that acknowledgement,citytaxi.co.in present in live Organization.sameAs,Live Organization.sameAs contains 6 URLs and does NOT include citytaxi.co.in,INCONSISTENT,FIRST-PARTY WEBSITE,HIGH
+Single Google entity,One Maps entity serving both brands,One CID claimed by cabschennai.in only; City Taxi claims none,NOT ESTABLISHED,GOOGLE MAPS / GBP,LOW
+Consistent public facts,Same rating/hours/claims across brands,Rating 4.8/76 vs 4.9/1264; qualified vs unqualified 24/7,INCONSISTENT,FIRST-PARTY WEBSITE,HIGH
+AI treats them as one business,AI answers connect the two brands,No observed Gemini answer linked the two brands,NOT ESTABLISHED,AI OBSERVATION,MEDIUM
+OVERALL MODEL VERDICT,-,-,PARTIALLY CONSISTENT,-,MEDIUM
