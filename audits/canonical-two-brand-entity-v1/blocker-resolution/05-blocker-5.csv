@@ -1,0 +1,19 @@
+question,answer,evidence_class,exact_value,source,url_or_file,date,confidence,sufficient_to_remove_blocker
+Blocker wording,"Whether citytaxi.co.in is editable by the owner",-,-,Canonical audit,audits/canonical-two-brand-entity-v1/09-implementation-readiness.csv,2026-08-21,HIGH,-
+1. What is unknown,Whether the owner holds edit/platform access to citytaxi.co.in,NOT ESTABLISHED,-,-,-,2026-08-21,HIGH,-
+2. Why it blocks,Determines whether the alternate brand can ever carry consistent machine-readable identity,-,-,-,-,2026-08-21,HIGH,-
+3. Authoritative evidence,Owner confirmation of platform/CMS/registrar access,OWNER-DECLARED,-,-,-,2026-08-21,HIGH,-
+4. Where obtainable,Owner only; public probing can only characterise the stack,-,-,-,-,2026-08-21,HIGH,-
+5. Publicly obtainable,NO — access rights are not a public property,NOT ESTABLISHED,-,-,-,2026-08-21,HIGH,NO
+6. In repository,NO,NOT ESTABLISHED,-,-,-,2026-08-21,HIGH,NO
+7. From live first-party,Only stack characteristics,FIRST-PARTY WEBSITE,-,https://www.citytaxi.co.in/,2026-08-21,HIGH,NO
+8. From Google/Maps visible,NO,NOT ESTABLISHED,NOT AVAILABLE,-,-,2026-08-21,HIGH,NO
+9. Owner-provided only,YES,OWNER-DECLARED,-,-,-,2026-08-21,HIGH,-
+FINDING — hosting/stack,Cloudflare-fronted PHP application; PHPSESSID and lang cookies set; no CMS generator tag,FIRST-PARTY WEBSITE,"server: cloudflare; set-cookie: PHPSESSID",Response headers,https://www.citytaxi.co.in/,2026-08-21,HIGH,NO
+FINDING — no WordPress/Shopify/Wix fingerprint,No wp-content wp-json Shopify Wix or Squarespace markers found,FIRST-PARTY WEBSITE,none found,Home page HTML scan,https://www.citytaxi.co.in/,2026-08-21,HIGH,NO
+FINDING — unrendered template tokens persist,"!PHONE_NUMBER!" and empty social stubs remain live,FIRST-PARTY WEBSITE,!PHONE_NUMBER!,JSON-LD on the home page,https://www.citytaxi.co.in/,2026-08-21,HIGH,Consistent with limited or unexercised edit control; not proof either way
+FINDING — canonical host,Requests normalise to https://www.citytaxi.co.in/,FIRST-PARTY WEBSITE,https://www.citytaxi.co.in/,Redirect chain,https://citytaxi.co.in/,2026-08-21,HIGH,-
+FINDING — content overlap with City Cabs corridors,The City Taxi Maps listing carries an owner post referencing Sri City and Tada to Chennai travel; the site references Sri City Gummidipoondi Tada and Pondicherry,GOOGLE-GBP-MAPS + FIRST-PARTY WEBSITE,-,City Taxi Maps panel and home page,https://www.google.com/maps/place/City+Taxi/,2026-08-21,MEDIUM,Suggests common authorship; not proof of edit access
+10. Resolvable now,NO — NOT TESTABLE from public evidence,NOT ESTABLISHED,-,-,-,2026-08-21,HIGH,NO
+11. Evidence still missing,Owner confirmation of CMS/hosting/registrar access for citytaxi.co.in,OWNER-DECLARED,-,-,-,2026-08-21,HIGH,NO
+STATUS,UNRESOLVED (NOT TESTABLE publicly),-,-,-,-,2026-08-21,HIGH,IMPLEMENTATION BLOCKER: YES

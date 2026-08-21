@@ -1,0 +1,28 @@
+field,citytaxi.co.in,cabschennai.in,classification,evidence_class,date,confidence
+Name,City Taxi,City Cabs Chennai,MATERIAL DIFFERENCE,FIRST-PARTY WEBSITE,2026-08-21,HIGH
+Alternate name,NOT AVAILABLE,City Cabs Outstation,ONE-SIDED,FIRST-PARTY WEBSITE,2026-08-21,HIGH
+Legal name published,NOT AVAILABLE,City Cabs Chennai (repo/MCP legalName equals trading name; no registration identifier),ONE-SIDED,NOT ESTABLISHED,2026-08-21,MEDIUM
+Phone (visible),+918428297982,+91 84282 97982,MATCH,FIRST-PARTY WEBSITE,2026-08-21,HIGH
+Phone (schema),!PHONE_NUMBER! (unrendered token),+91 84282 97982,MATERIAL DIFFERENCE,FIRST-PARTY WEBSITE,2026-08-21,HIGH
+Phone (on Google listing),+91 44 2794 5579,NOT AVAILABLE,ONE-SIDED,GOOGLE-GBP-MAPS,2026-08-21,HIGH
+WhatsApp,NOT VERIFIED,NOT VERIFIED,NOT VERIFIED,NOT ESTABLISHED,2026-08-21,LOW
+Email,NOT AVAILABLE on the home page,booking@cabschennai.in,ONE-SIDED,FIRST-PARTY WEBSITE,2026-08-21,MEDIUM
+Physical address,"Pazhavanthangal, Chennai 600061","Anna Nagar West Extension, Chennai 600101",MATERIAL DIFFERENCE,FIRST-PARTY WEBSITE,2026-08-21,HIGH
+Service areas,"Chennai, Sri City, Tada, Gummidipoondi, Pondicherry references present","Tamil Nadu, Andhra Pradesh, Karnataka, Puducherry, Kerala with 49 published destinations",MINOR DIFFERENCE,FIRST-PARTY WEBSITE,2026-08-21,MEDIUM
+Airport services,Present (25 airport references),Present (dedicated airport hub with terminal facts),MINOR DIFFERENCE,FIRST-PARTY WEBSITE,2026-08-21,HIGH
+Sri City,Present (10 references),Present (dedicated hub pages),MINOR DIFFERENCE,FIRST-PARTY WEBSITE,2026-08-21,HIGH
+Gummidipoondi,Present (8 references),Present (knowledge-asset route page),MINOR DIFFERENCE,FIRST-PARTY WEBSITE,2026-08-21,HIGH
+Pondicherry,Present (3 references),Present (dedicated cluster),MINOR DIFFERENCE,FIRST-PARTY WEBSITE,2026-08-21,HIGH
+Tada,Present (8 references),Present,MATCH,FIRST-PARTY WEBSITE,2026-08-21,MEDIUM
+Tariff identity,Tariff page present; fare values not cross-verified in this pass,Governed pricing engine with published tariff,NOT VERIFIED,NOT ESTABLISHED,2026-08-21,LOW
+Facebook,https://www.facebook.com/www.citytaxi.co.in/ (plus an empty stub),https://www.facebook.com/www.citytaxi.co.in/,MATCH,FIRST-PARTY WEBSITE,2026-08-21,HIGH
+X / Twitter,https://x.com/AirportTaxi_Cab,https://x.com/AirportTaxi_Cab,MATCH,FIRST-PARTY WEBSITE,2026-08-21,HIGH
+Instagram,https://www.instagram.com/city_taxi_chennai/,https://www.instagram.com/citycabsoutstation/,MATERIAL DIFFERENCE,FIRST-PARTY WEBSITE,2026-08-21,HIGH
+LinkedIn,NOT AVAILABLE,https://www.linkedin.com/in/city-taxi-461053227/ (a City Taxi handle),ONE-SIDED,FIRST-PARTY WEBSITE,2026-08-21,HIGH
+YouTube,https://www.youtube.com/watch?v=ucmRE3bsCxs,https://www.youtube.com/@taxitrends,MINOR DIFFERENCE,FIRST-PARTY WEBSITE,2026-08-21,MEDIUM
+Google Maps link,Bare https://maps.google.com/ stub,https://maps.google.com/?cid=15051048667743216335,MATERIAL DIFFERENCE,FIRST-PARTY WEBSITE,2026-08-21,HIGH
+Business history,NOT AVAILABLE,Founded 2015 / 11 years,ONE-SIDED,FIRST-PARTY WEBSITE,2026-08-21,HIGH
+Rating published,4.9 / 1264 in AggregateRating JSON-LD,No AggregateRating emitted; 4.8 / 76 used as display copy only,MATERIAL DIFFERENCE,FIRST-PARTY WEBSITE,2026-08-21,HIGH
+Contact identity,Shared mobile number; different landline on the Google listing; different Instagram,MATERIAL DIFFERENCE,MATERIAL DIFFERENCE,FIRST-PARTY WEBSITE,2026-08-21,HIGH
+Mutual hyperlink between domains,No link to cabschennai.in found,No link to citytaxi.co.in in the rendered home page (a City Taxi Facebook/LinkedIn handle is referenced),ONE-SIDED,FIRST-PARTY WEBSITE,2026-08-21,MEDIUM
+NOTE,A shared phone or shared social account is treated as a correlation signal only and never as proof of identity,-,-,-,2026-08-21,HIGH

@@ -1,0 +1,24 @@
+question,answer,evidence_class,exact_value,source,url_or_file,date,confidence,sufficient_to_remove_blocker
+Blocker wording,"Whether a second Google listing exists for City Taxi",-,-,Canonical audit,audits/canonical-two-brand-entity-v1/09-implementation-readiness.csv,2026-08-21,HIGH,-
+1. What is unknown,Whether Google holds a separate place entity titled City Taxi,NOT ESTABLISHED,-,-,-,2026-08-21,HIGH,-
+2. Why it blocks,Determines whether the target is one entity or a duplicate-resolution problem,-,-,-,-,2026-08-21,HIGH,-
+3. Authoritative evidence,A distinct Maps place entity with its own feature id and CID,GOOGLE-GBP-MAPS,-,-,-,2026-08-21,HIGH,-
+4. Where obtainable,Public Maps search and place panel,GOOGLE-GBP-MAPS,-,https://www.google.com/maps/search/City+Taxi+Chennai+Pazhavanthangal,2026-08-21,HIGH,-
+5. Publicly obtainable,YES,GOOGLE-GBP-MAPS,-,-,-,2026-08-21,HIGH,-
+6. In repository,NO,NOT ESTABLISHED,-,-,-,2026-08-21,HIGH,-
+7. From live first-party,Partially — citytaxi.co.in links only a bare https://maps.google.com/ stub,FIRST-PARTY WEBSITE,https://maps.google.com/,https://www.citytaxi.co.in/,2026-08-21,HIGH,NO
+8. From Google/Maps visible,YES — a separate listing was rendered and read,GOOGLE-GBP-MAPS,-,https://www.google.com/maps/place/City+Taxi/,2026-08-21,HIGH,YES
+9. Owner-provided only,NO,-,-,-,-,2026-08-21,HIGH,-
+FINDING — second listing exists,YES — a distinct Maps place titled "City Taxi" exists,GOOGLE-GBP-MAPS,City Taxi,Rendered Maps place panel,https://www.google.com/maps/place/City+Taxi/,2026-08-21,HIGH,YES
+FINDING — feature id,0x3a525f526a6c22bd:0x7fb33d7185a54948,GOOGLE-GBP-MAPS,0x3a525f526a6c22bd:0x7fb33d7185a54948,Resolved place URL,https://www.google.com/maps/place/City+Taxi/,2026-08-21,HIGH,YES
+FINDING — derived CID,9201766021430856008 (decimal of 0x7fb33d7185a54948),GOOGLE-GBP-MAPS,9201766021430856008,Hex-to-decimal conversion of the feature id,https://www.google.com/maps/place/City+Taxi/,2026-08-21,HIGH,YES
+FINDING — distinct from City Cabs CID,YES — 9201766021430856008 != 15051048667743216335,GOOGLE-GBP-MAPS,Two distinct place entities,Both resolved place URLs,-,2026-08-21,HIGH,YES
+FINDING — knowledge entity id,/g/11xmcz80dv,GOOGLE-GBP-MAPS,/g/11xmcz80dv,Resolved place URL segment 16s,https://www.google.com/maps/place/City+Taxi/,2026-08-21,HIGH,-
+FINDING — website on that listing,citytaxi.co.in,GOOGLE-GBP-MAPS,citytaxi.co.in,Maps panel Website field,https://www.google.com/maps/place/City+Taxi/,2026-08-21,HIGH,-
+FINDING — phone on that listing,+91 44 2794 5579,GOOGLE-GBP-MAPS,+91 44 2794 5579,Maps panel Phone field,https://www.google.com/maps/place/City+Taxi/,2026-08-21,HIGH,-
+FINDING — address on that listing,"First Floor, Thamarai Illam, 12/20, 16th St, near Chennai International airport, Nehru Colony, Pazhavanthangal, Chennai, Tamil Nadu 600061, India",GOOGLE-GBP-MAPS,As stated,Maps panel Address field,https://www.google.com/maps/place/City+Taxi/,2026-08-21,HIGH,-
+FINDING — plus code,X5JM+RR Chennai,GOOGLE-GBP-MAPS,X5JM+RR,Maps panel,https://www.google.com/maps/place/City+Taxi/,2026-08-21,HIGH,-
+FINDING — no public link between listings,No alternate-name reference or relationship is displayed on either panel,GOOGLE-GBP-MAPS,NOT AVAILABLE,Both panels,-,2026-08-21,MEDIUM,-
+10. Resolvable now,YES,GOOGLE-GBP-MAPS,-,-,-,2026-08-21,HIGH,YES
+11. Evidence still missing,None for the question as posed. Whether Google internally relates the two entities remains NOT AVAILABLE and is not part of this blocker,NOT ESTABLISHED,-,-,-,2026-08-21,HIGH,-
+STATUS,RESOLVED,-,-,-,-,2026-08-21,HIGH,IMPLEMENTATION BLOCKER: NO

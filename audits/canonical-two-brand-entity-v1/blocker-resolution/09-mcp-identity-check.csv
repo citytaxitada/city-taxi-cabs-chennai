@@ -1,0 +1,12 @@
+tool,identity_returned,key_values,internally_consistent,evidence_class,date,confidence
+get_business_profile,City Cabs Chennai,"businessName City Cabs Chennai; legalName City Cabs Chennai; officialWebsite https://cabschennai.in; HQ Anna Nagar West Chennai 600101; phone +91 84282 97982; email booking@cabschennai.in; founded 2015",YES,MCP,2026-08-21,HIGH
+get_branch_locations,City Cabs Chennai,"6 locations — Anna Nagar HQ (first_party, verified 2026-07-05) plus Gummidipoondi, Sri City, Tada, Ponneri and MAA (owner_provided / needs_review)",YES,MCP,2026-08-21,HIGH
+get_business_reputation,City Cabs Chennai,"4.8 / 5 from 76 Google reviews; source Google Business Profile; canonicalUrl https://maps.google.com/?cid=15051048667743216335; verifiedAt 2026-08-18",YES,MCP,2026-08-21,HIGH
+get_service_area,City Cabs Chennai,"Tamil Nadu, Andhra Pradesh, Karnataka, Puducherry, Kerala; 49 published outstation destinations",YES,MCP,2026-08-21,HIGH
+Cross-tool consistency — name,All four tools resolve to a single canonical identity City Cabs Chennai,-,YES,MCP,2026-08-21,HIGH
+Cross-tool consistency — address,Anna Nagar West 600101 in both profile and branch tools,-,YES,MCP,2026-08-21,HIGH
+Cross-tool consistency — reputation binding,The reputation tool binds 4.8/76 to CID 15051048667743216335 which is now confirmed to resolve to the City Cabs Chennai listing,-,YES,MCP + GOOGLE-GBP-MAPS,2026-08-21,HIGH
+City Taxi represented in MCP,NO — the alternate brand is absent from every identity tool,-,Consistent with option A in 05-mcp-identity-target.csv,MCP,2026-08-21,HIGH
+Divergence with public Google evidence,The MCP HQ address is not published on the City Cabs Google listing (that listing carries no address),-,Not an MCP inconsistency; an external gap,MCP + GOOGLE-GBP-MAPS,2026-08-21,HIGH
+VERDICT,MCP identity is internally consistent and unchanged,-,YES,MCP,2026-08-21,HIGH
+NOTE,MCP was read only. No tool schema data or deployment was modified,-,-,-,2026-08-21,HIGH

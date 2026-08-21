@@ -1,0 +1,23 @@
+question,answer,evidence_class,exact_value,source,url_or_file,date,confidence,sufficient_to_remove_blocker
+Blocker wording,"Name website and address carried on CID 15051048667743216335",-,-,Canonical audit,audits/canonical-two-brand-entity-v1/09-implementation-readiness.csv,2026-08-21,HIGH,-
+1. What is unknown,Which business name website and address the claimed Google listing actually carries,NOT ESTABLISHED,-,-,-,2026-08-21,HIGH,-
+2. Why it blocks,Determines which brand Google already holds on the CID referenced by cabschennai.in,-,-,-,-,2026-08-21,HIGH,-
+3. Authoritative evidence,The rendered Google Maps place panel for that CID,GOOGLE-GBP-MAPS,-,-,-,2026-08-21,HIGH,-
+4. Where obtainable,Public Maps place page reached by resolving the CID URL,GOOGLE-GBP-MAPS,-,https://maps.google.com/?cid=15051048667743216335,2026-08-21,HIGH,-
+5. Publicly obtainable,YES for name/website/rating; NO for address and review count in the signed-out limited view,GOOGLE-GBP-MAPS,-,-,-,2026-08-21,HIGH,-
+6. In repository,NO — repo only asserts the CID reference,FIRST-PARTY WEBSITE,https://maps.google.com/?cid=15051048667743216335,src/config/ratingConfig.ts,src/config/ratingConfig.ts,2026-08-21,HIGH,-
+7. From live first-party,Only the claim not the listing contents,FIRST-PARTY WEBSITE,-,https://cabschennai.in/,2026-08-21,HIGH,-
+8. From Google/Maps visible,YES — panel rendered and read,GOOGLE-GBP-MAPS,-,https://www.google.com/maps/place/City+Cabs+Chennai/,2026-08-21,HIGH,-
+9. Owner-provided only,Address and review count remain owner/console-only,NOT ESTABLISHED,-,-,-,2026-08-21,MEDIUM,-
+FINDING — listing name,City Cabs Chennai,GOOGLE-GBP-MAPS,City Cabs Chennai,Rendered Maps place panel,https://www.google.com/maps/place/City+Cabs+Chennai/,2026-08-21,HIGH,YES for the name element
+FINDING — listing website,cabschennai.in,GOOGLE-GBP-MAPS,cabschennai.in,Maps panel Website field,https://www.google.com/maps/place/City+Cabs+Chennai/,2026-08-21,HIGH,YES for the website element
+FINDING — listing category,Taxi service,GOOGLE-GBP-MAPS,Taxi service,Maps panel,https://www.google.com/maps/place/City+Cabs+Chennai/,2026-08-21,HIGH,-
+FINDING — listing rating,4.8,GOOGLE-GBP-MAPS,4.8,Maps panel aria-label "4.8 stars",https://www.google.com/maps/place/City+Cabs+Chennai/,2026-08-21,HIGH,-
+FINDING — listing review count,NOT AVAILABLE,GOOGLE-GBP-MAPS,NOT AVAILABLE,Signed-out limited view does not expose the count,https://www.google.com/maps/place/City+Cabs+Chennai/,2026-08-21,HIGH,NO
+FINDING — listing address,NOT AVAILABLE — no address is displayed; panel offers "Add missing information",GOOGLE-GBP-MAPS,NOT AVAILABLE,Maps panel,https://www.google.com/maps/place/City+Cabs+Chennai/,2026-08-21,HIGH,NO
+FINDING — listing phone,NOT AVAILABLE — panel offers "Add place's phone number",GOOGLE-GBP-MAPS,NOT AVAILABLE,Maps panel,https://www.google.com/maps/place/City+Cabs+Chennai/,2026-08-21,HIGH,NO
+FINDING — feature id,0x3a526532bf3eeee7:0xd0e01104f9f362cf (0xd0e01104f9f362cf = 15051048667743216335),GOOGLE-GBP-MAPS,0x3a526532bf3eeee7:0xd0e01104f9f362cf,Resolved place URL,https://www.google.com/maps/place/City+Cabs+Chennai/,2026-08-21,HIGH,YES — confirms the CID resolves to this listing
+FINDING — knowledge entity id,/g/11km_r88s8,GOOGLE-GBP-MAPS,/g/11km_r88s8,Resolved place URL segment 16s,https://www.google.com/maps/place/City+Cabs+Chennai/,2026-08-21,HIGH,-
+10. Resolvable now,PARTIALLY — name and website established; address not published on the listing,GOOGLE-GBP-MAPS,-,-,-,2026-08-21,HIGH,-
+11. Evidence still missing,The address and phone the listing holds internally and its review count,NOT ESTABLISHED,-,-,-,2026-08-21,HIGH,NO
+STATUS,PARTIALLY RESOLVED,-,-,-,-,2026-08-21,HIGH,IMPLEMENTATION BLOCKER: YES

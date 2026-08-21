@@ -1,0 +1,8 @@
+blocker,wording,status,implementation_blocker,reason
+1,Name website and address carried on CID 15051048667743216335,PARTIALLY RESOLVED,YES,"Name (City Cabs Chennai) and website (cabschennai.in) established from the rendered Maps panel; the listing publishes no address and no phone, and the review count is NOT AVAILABLE"
+2,Whether a second Google listing exists for City Taxi,RESOLVED,NO,"A distinct place entity ""City Taxi"" exists with feature id 0x3a525f526a6c22bd:0x7fb33d7185a54948 (CID 9201766021430856008), website citytaxi.co.in, phone +91 44 2794 5579"
+3,Provenance of 4.9 / 1264,PARTIALLY RESOLVED,YES,"4.9 is displayed on the City Taxi listing; the 1264 review count is not visible on any live Google surface and remains unattributed"
+4,The operating address of record,UNRESOLVED,YES,"Two conflicting published addresses; no official document; designation is owner-only and OWNER-DECLARED cannot resolve it"
+5,Whether citytaxi.co.in is editable by the owner,UNRESOLVED (NOT TESTABLE),YES,"Access rights are not a public property; stack probing establishes only a Cloudflare-fronted PHP site with no CMS fingerprint"
+CONTEXT (not a blocker),Any legal identifier binding both brands,UNRESOLVED,NO,"Rated HIGH not BLOCKING in the canonical audit; no GSTIN CIN or Udyam is published on either domain"
+GATE,-,NOT READY,YES,"Four of five blockers remain unresolved or partial"

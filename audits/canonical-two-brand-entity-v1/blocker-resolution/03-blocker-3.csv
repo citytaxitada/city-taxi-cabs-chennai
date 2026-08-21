@@ -1,0 +1,19 @@
+question,answer,evidence_class,exact_value,source,url_or_file,date,confidence,sufficient_to_remove_blocker
+Blocker wording,"Provenance of 4.9 / 1264",-,-,Canonical audit,audits/canonical-two-brand-entity-v1/09-implementation-readiness.csv,2026-08-21,HIGH,-
+1. What is unknown,Whether 4.9/1264 traces to a real Google listing a platform aggregate or a template default,NOT ESTABLISHED,-,-,-,2026-08-21,HIGH,-
+2. Why it blocks,Until known neither value can be treated as the entity reputation and the conflict cannot be classed,-,-,-,-,2026-08-21,HIGH,-
+3. Authoritative evidence,A live Google source displaying the same rating and the same review count for a named listing,GOOGLE-GBP-MAPS,-,-,-,2026-08-21,HIGH,-
+4. Where obtainable,The City Taxi Maps place panel,GOOGLE-GBP-MAPS,-,https://www.google.com/maps/place/City+Taxi/,2026-08-21,HIGH,-
+5. Publicly obtainable,Rating YES; review count NO in the signed-out limited view,GOOGLE-GBP-MAPS,-,-,-,2026-08-21,HIGH,-
+6. In repository,NO,NOT ESTABLISHED,-,-,-,2026-08-21,HIGH,-
+7. From live first-party,YES — the figure is published in citytaxi.co.in JSON-LD,FIRST-PARTY WEBSITE,"ratingValue 4.9 / reviewCount 1264",citytaxi.co.in AggregateRating node,https://www.citytaxi.co.in/,2026-08-21,HIGH,NO — publication is not provenance
+8. From Google/Maps visible,Rating only,GOOGLE-GBP-MAPS,4.9,City Taxi Maps panel aria-label "4.9 stars",https://www.google.com/maps/place/City+Taxi/,2026-08-21,HIGH,PARTIAL
+9. Owner-provided only,The review count is currently console/owner-visible only,NOT ESTABLISHED,-,-,-,2026-08-21,MEDIUM,-
+FINDING — 4.9 matches a live Google listing,YES — the separate City Taxi listing displays 4.9,GOOGLE-GBP-MAPS,4.9,Maps panel,https://www.google.com/maps/place/City+Taxi/,2026-08-21,HIGH,PARTIAL
+FINDING — 1264 not confirmed,NOT AVAILABLE — no live Google surface read exposed a review count,GOOGLE-GBP-MAPS,NOT AVAILABLE,Both Maps panels,-,2026-08-21,HIGH,NO
+FINDING — template artefact indicators persist,The same JSON-LD block carries an unrendered "!PHONE_NUMBER!" token and empty social stubs,FIRST-PARTY WEBSITE,!PHONE_NUMBER!,citytaxi.co.in LocalBusiness node,https://www.citytaxi.co.in/,2026-08-21,HIGH,-
+FINDING — no CID/Place ID binding on citytaxi.co.in,sameAs contains only https://maps.google.com/,FIRST-PARTY WEBSITE,https://maps.google.com/,citytaxi.co.in sameAs array,https://www.citytaxi.co.in/,2026-08-21,HIGH,NO
+FINDING — the two figures describe different listings,4.9 is displayed on the City Taxi entity; 4.8 is displayed on the City Cabs Chennai entity,GOOGLE-GBP-MAPS,4.9 vs 4.8,Both Maps panels,-,2026-08-21,HIGH,PARTIAL — explains the rating split not the count
+10. Resolvable now,PARTIALLY,-,-,-,-,2026-08-21,HIGH,-
+11. Evidence still missing,A live or owner-console source showing the review count on the City Taxi listing and whether 1264 was ever that count,NOT ESTABLISHED,-,-,-,2026-08-21,HIGH,NO
+STATUS,PARTIALLY RESOLVED,-,-,-,-,2026-08-21,HIGH,IMPLEMENTATION BLOCKER: YES
