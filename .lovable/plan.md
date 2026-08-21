@@ -1,0 +1,45 @@
+# Agentic Web & WebMCP Audit v1.0 — Audit Only
+
+Read-only assessment of how ready the live site is for AI agents (WebMCP in Chrome, the existing server MCP, machine-readable facts). No production code, schema, data, dependency or MCP change. Output is a set of report files only.
+
+## What I already confirmed while scoping
+
+- The server MCP exists and is live: 18 read-only tools under `src/lib/mcp/tools/`, bundled by `mcpPlugin()` in `vite.config.ts` into the deployed `mcp` edge function.
+- There is **no** WebMCP anywhere in the codebase — no `document.modelContext`, no declarative `toolname` attributes. That is why Lighthouse reports the three WebMCP checks as N/A.
+- `public/llms.txt` exists and is rich (pages, routes, fares inline). There is **no** `public/.well-known/` directory and no `ai-catalog.json`.
+- `src/lib/mcp/provenance.ts` still carries the retired Google CID `15051048667743216335` (Phase 1 left the MCP frozen) — an existing fact-consistency defect the audit will record, not fix.
+
+## Audit scope
+
+1. **Baseline** — build config, entry/hydration deferral, prerender plugin, code splitting, deferred providers, current perf budget numbers from `audits/perf-budget.csv`.
+2. **Server MCP** — live probe of the public endpoint: transport, auth, CORS, read-only status, all 18 tools with input schema, source of truth and issues (verifying the four legacy tools rather than assuming).
+3. **WebMCP** — evidence for why the three Lighthouse checks are N/A; check the served HTML/bundle for any `document.modelContext` usage; confirm the current Chrome API surface (`document.modelContext`, not the deprecated `navigator.modelContext`) against Chrome docs.
+4. **Architecture options** — declarative vs imperative WebMCP for this site, plus a recommended read-only tool set (`search_routes`, `get_route_fare`, `compare_vehicle_fares`, `get_vehicle_options`, `get_service_details`, `get_fare_inclusions`, `get_business_information`, `check_service_area`) documented with params, output shape, `readOnlyHint`, source of truth, security and perf cost. No implementation.
+5. **Single source of truth** — whether WebMCP can reuse `src/lib/pricing.ts` / `allRoutes.ts` / `businessFacts.ts` rather than duplicating fare logic.
+6. **Fare & fact consistency** — compare route pages, tariff, `businessFacts`, MCP responses, JSON-LD, FAQ, `llms.txt` and the booking engine for the five named routes (Pondicherry, Gummidipoondi, Airport→Sri City, Tirupati, Nellore), recording fare, vehicle, trip type, toll/GST/permit/parking/bata inclusion, effective and verified dates. Report conflicts only.
+7. **Fact model** — whether the existing register can express `fact_id / value / source / valid_from / last_verified / status / confidence` and distinguish PUBLISHED vs ESTIMATED fare.
+8. **Agent answerability** — the nine listed questions scored for exact answer, conflicts, hallucination risk, provenance, freshness.
+9. **llms.txt review** — correctness/completeness findings, recommendations listed separately. File untouched.
+10. **AI discovery** — inventory each mechanism as implemented / documented / experimental / proposed / not implemented.
+11. **Security** — auth, CORS, CSP, Permissions-Policy, rate limiting, input validation, and confirmation that no customer, booking, driver, payment or admin data is reachable.
+12. **Performance** — protected baseline from the existing budget, plus an explicit list of every proposed future change that could touch the critical path, with expected cost.
+13. **Verification & gates** — Lighthouse Agentic Browsing re-test method and hard BEFORE/AFTER regression gates on LCP, FCP, TBT, INP, CLS, JS transfer, JS execution and request count for mobile and desktop.
+
+## Deliverables
+
+New directory `audits/agentic-web-v1.0/`:
+
+```text
+README.md                    executive-summary.md
+current-mcp.md               webmcp-audit.md
+fact-consistency.md          ai-discovery.md
+security.md                  performance-impact.md
+recommended-architecture.md  implementation-roadmap.md
+test-plan.md
+```
+
+Plus a final classification table (Agentic Web / Server MCP / AI Discovery / Commercial Data Trust / Performance) and exactly three recommendations — A Do Nothing, B Minimal Safe Enhancement, C Full Agentic Data Layer — with one named as best for City Cabs.
+
+## Method
+
+Read-only: file reads and greps, `curl` probes against the live MCP endpoint and published site, existing audit scripts run in read-only mode where they do not rewrite artifacts (any generated artifact restored). No `src/`, `public/`, schema, DB, dependency or MCP change; the only files written are the new report files under `audits/agentic-web-v1.0/`.
