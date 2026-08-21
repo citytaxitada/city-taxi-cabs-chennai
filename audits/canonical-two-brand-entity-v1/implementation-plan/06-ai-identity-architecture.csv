@@ -1,0 +1,14 @@
+query_class,example_query,preferred_entity,preferred_brand,preferred_domain,preferred_google_profile,acceptable_secondary_mention,how_the_evidence_supports_it
+Generic outstation commercial,taxi from Chennai to Sri City,One business,City Cabs Chennai,cabschennai.in,Profile A,City Taxi named as the alternate brand,Deepest corridor knowledge assets live on cabschennai.in and Organization declares the alternate brand
+Generic airport commercial,Chennai airport taxi to city,One business,City Cabs Chennai,cabschennai.in,Profile A,City Taxi Pazhavanthangal for a near-airport pickup,airportFacts-backed hub with the answers section
+Brand query - primary,City Cabs Chennai,One business,City Cabs Chennai,cabschennai.in,Profile A,City Taxi as alternate name,alternateName + reciprocal sameAs
+Brand query - alternate,City Taxi Chennai,One business,City Taxi,citytaxi.co.in,Profile B,City Cabs Chennai as the primary brand of the same business,Reciprocal declaration on both domains
+Local near-airport,taxi near Pazhavanthangal,One business,City Taxi,citytaxi.co.in,Profile B,-,Staffed visible-address location with its own CID
+Local north corridor,taxi near Gummidipoondi or Kannambakkam,One business,City Taxi,citytaxi.co.in,Profile C,City Cabs Gummidipoondi corridor page for route detail,Staffed location + existing forward-route knowledge pack
+Corridor knowledge,Gummidipoondi to Chennai taxi fare,One business,City Cabs Chennai,cabschennai.in,Profile A,City Taxi Kannambakkam as the nearest location,Knowledge Pack v3.1 depth
+Pondicherry cluster,Chennai to Pondicherry cab,One business,City Cabs Chennai,cabschennai.in,Profile A,-,pondyAiStacks cluster
+Reputation query,City Cabs Chennai reviews,One business,City Cabs Chennai,cabschennai.in,Profile A only,Per-location figures if the query is location-specific,Each rating stays bound to its own profile
+Agent/MCP,any fact retrieval via MCP,One business,City Cabs Chennai,cabschennai.in,Not applicable,-,MCP identity unchanged
+Anti-goal,-,Two unrelated companies,-,-,-,-,Reciprocal brand declarations are the countermeasure
+Anti-goal,-,Combined 4.9/1264 style rating,-,-,-,-,Retired figure removed from both domains
+Method constraint,-,-,-,-,-,-,Achieved only through coherent public evidence. No prompt manipulation no cloaking no AI-directed hidden text

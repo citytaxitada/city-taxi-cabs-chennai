@@ -1,0 +1,13 @@
+item,cabschennai.in,citytaxi.co.in,rule,evidence_class,risk_if_violated
+Role,PRIMARY business domain and primary public AI identity,SECONDARY brand domain,Both stay independently indexable,OWNER-DECLARED + FIRST-PARTY,Losing the 4/10 AI surfacing City Taxi already has
+Brand carried,City Cabs Chennai,City Taxi,One brand per domain - do not co-brand either homepage,BEST-PRACTICE,Brand ambiguity for both search and AI
+Canonical,Self-canonical https://cabschennai.in non-www,Self-canonical on its own domain,Never cross-canonical between domains,GOOGLE-SUPPORTED,Deindexing the secondary domain
+Redirect,None,None,NO redirect in either direction. Evidence does not require one,INFERENCE,Destroying an independently surfacing brand
+Content,Deep corridor/route/airport knowledge assets,Location-led and brand-led content,No identical full-page duplication. Same facts different framing is required not optional,GOOGLE-SUPPORTED,Duplicate-content dilution across the two domains
+Relationship expression,Organization.alternateName + Brand nodes + sameAs to citytaxi.co.in,Reciprocal sameAs to cabschennai.in + parentOrganization reference,Reciprocity is what makes the declaration credible,SCHEMA.ORG,One-sided claim reads as an unrelated third party
+Human-readable statement,Short line on /about naming City Taxi as the alternate brand,Short reciprocal line,Plain prose beats markup for AI extraction,BEST-PRACTICE,AI keeps treating them as two companies
+Legal statement,None,None,No ownership/legal wording until OI-1 is resolved,-,Fabricated legal claim
+Sitemaps,Own sitemap index,Own sitemap,Never list one domain's URLs in the other's sitemap,GOOGLE-SUPPORTED,Cross-domain sitemap rejection
+hreflang,Existing config unchanged,Not applicable,No cross-domain hreflang between brands,GOOGLE-SUPPORTED,Invalid cluster
+Phone,Shared mobile is legitimate,Shared mobile + own landline,Shared NAP across brands of one business is allowed and is corroborating evidence,BEST-PRACTICE,-
+Analytics/Search Console,Separate properties,Separate properties,Do not merge properties,GOOGLE-SUPPORTED,Loss of per-brand measurement
