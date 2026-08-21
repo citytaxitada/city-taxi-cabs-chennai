@@ -1,0 +1,17 @@
+signal,observed_value,source_domain,evidence_class,availability,note
+Google Business Profile (internal record),NOT AVAILABLE,-,GOOGLE MAPS / GBP,NOT AVAILABLE,GBP dashboard not accessed; audit is public-signal only
+CID referenced by City Cabs,15051048667743216335,cabschennai.in,FIRST-PARTY WEBSITE,AVAILABLE,Published in LocalBusiness.hasMap and Organization.sameAs
+CID referenced by City Taxi,NOT AVAILABLE,citytaxi.co.in,FIRST-PARTY WEBSITE,NOT AVAILABLE,sameAs contains only the bare stub https://maps.google.com/
+Place ID (either brand),NOT AVAILABLE,-,NOT ESTABLISHED,NOT AVAILABLE,Not publicly exposed on either domain
+Maps URL resolution,HTTP 302 returned for the CID URL,maps.google.com,GOOGLE MAPS / GBP,PARTIAL,Automated fetch is redirected/consent-gated; listing name/category/reviews could not be read programmatically
+Business name on the Google entity,NOT VERIFIED,-,NOT ESTABLISHED,NOT AVAILABLE,Cannot confirm whether the CID listing is titled "City Cabs Chennai" or "City Taxi"
+Alternate names on the Google entity,NOT VERIFIED,-,NOT ESTABLISHED,NOT AVAILABLE,-
+Website field on the Google entity,NOT VERIFIED,-,NOT ESTABLISHED,NOT AVAILABLE,Cannot confirm whether it points to cabschennai.in or citytaxi.co.in
+Phone on the Google entity,NOT VERIFIED,-,NOT ESTABLISHED,NOT AVAILABLE,-
+Address on the Google entity,NOT VERIFIED,-,NOT ESTABLISHED,NOT AVAILABLE,Two conflicting addresses exist across the two sites; which one the listing carries is unknown
+Category,NOT VERIFIED,-,NOT ESTABLISHED,NOT AVAILABLE,-
+Service area,NOT VERIFIED,-,NOT ESTABLISHED,NOT AVAILABLE,-
+Review count / rating on the Google entity,NOT VERIFIED,-,NOT ESTABLISHED,NOT AVAILABLE,Repo register asserts 4.8 / 76 as the authoritative Google figure; citytaxi.co.in schema asserts 4.9 / 1264
+Second Google listing for City Taxi,NOT VERIFIED,-,NOT ESTABLISHED,NOT AVAILABLE,Existence of a separate City Taxi listing can be neither confirmed nor excluded from public signals gathered
+Mutual brand reference in Google surfaces,NOT VERIFIED,-,NOT ESTABLISHED,NOT AVAILABLE,-
+GOOGLE ENTITY VERDICT,UNCLEAR,-,NOT ESTABLISHED,-,"Exactly one CID is publicly claimed, and only by cabschennai.in. Whether Google holds ONE, MULTIPLE or RELATED entities cannot be determined from the evidence obtained."

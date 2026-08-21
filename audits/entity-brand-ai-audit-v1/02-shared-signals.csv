@@ -1,0 +1,18 @@
+signal,source,url,value,present_on_cabschennai_in,present_on_citytaxi_co_in,strength,confidence,note
+Primary phone number,FIRST-PARTY WEBSITE,https://citytaxi.co.in/ | https://cabschennai.in/,+91 84282 97982,YES,YES,STRONG,HIGH,Identical E.164 on both domains. Supporting evidence only — a shared number is not proof of common ownership.
+WhatsApp number,FIRST-PARTY WEBSITE,https://citytaxi.co.in/contact,+91 84282 97982,YES,YES,STRONG,HIGH,Same number used for WhatsApp on both
+Facebook account,FIRST-PARTY WEBSITE,https://www.facebook.com/www.citytaxi.co.in/,shared account,YES,YES,STRONG,HIGH,cabschennai.in lists this account in Organization.sameAs
+X (Twitter) account,FIRST-PARTY WEBSITE,https://x.com/AirportTaxi_Cab,shared account,YES,YES,STRONG,HIGH,Identical handle on both
+LinkedIn profile slug,FIRST-PARTY WEBSITE,https://www.linkedin.com/in/city-taxi-461053227/,slug contains "city-taxi",YES,NO,MODERATE,MEDIUM,City Cabs links a LinkedIn profile named after the City Taxi brand
+Service corridor overlap,FIRST-PARTY WEBSITE,both home pages,"Chennai, Sri City, Tada, Sullurupeta, Gummidipoondi, Pondicherry, Tirupati",YES,YES,STRONG,HIGH,Unusually specific corridor overlap including Sri City and Sullurupeta
+Chennai Airport service,FIRST-PARTY WEBSITE,both home pages,24/7 MAA pickup & drop,YES,YES,MODERATE,HIGH,Common to most Chennai operators — low discriminating power
+Outstation / one-way positioning,FIRST-PARTY WEBSITE,both home pages,outstation drop taxi,YES,YES,WEAK,HIGH,Category-generic
+Repo-declared sister-brand relationship,FIRST-PARTY WEBSITE (repo),src/data/officialProfiles.ts,"citytaxi.co.in — Sister brand — same operator, same fleet, alternate booking channel",YES (source code),N/A,MODERATE,HIGH,Declared in repository data; NOT rendered as a relationship in live schema
+businessFacts.sameAs entry,FIRST-PARTY WEBSITE (repo),src/data/businessFacts.ts,https://www.citytaxi.co.in,YES (source code),N/A,MODERATE,HIGH,Present in repo data but NOT present in the live rendered Organization.sameAs (6 URLs live vs 7 in repo)
+Postal address,FIRST-PARTY WEBSITE,both,Anna Nagar 600101 vs Pazhavanthangal 600061,DIFFERENT,DIFFERENT,CONFLICTING,HIGH,Two distinct addresses ~11 km apart
+Email,FIRST-PARTY WEBSITE,both,booking@cabschennai.in vs citytaxiada@gmail.com,DIFFERENT,DIFFERENT,CONFLICTING,HIGH,No shared mailbox
+Google Maps entity,FIRST-PARTY WEBSITE,https://maps.google.com/?cid=15051048667743216335,CID 15051048667743216335,YES,NO,ONE-SIDED,HIGH,citytaxi.co.in sameAs contains only a bare https://maps.google.com/ stub
+Instagram account,FIRST-PARTY WEBSITE,both,citycabsoutstation vs city_taxi_chennai,DIFFERENT,DIFFERENT,CONFLICTING,HIGH,Two separate audiences
+Mutual hyperlink,FIRST-PARTY WEBSITE,both home pages,none found,NO,NO,ABSENT,HIGH,Neither site links to the other in any crawlable anchor
+Shared organization identifier,NOT ESTABLISHED,-,none published,NO,NO,ABSENT,HIGH,No GSTIN / CIN / Udyam / Place ID published on either domain
+Rating claim,FIRST-PARTY WEBSITE,both,4.8/76 governed vs 4.9/1264 published,CONFLICTING,CONFLICTING,CONFLICTING,HIGH,Material conflict against the approved review register

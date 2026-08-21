@@ -1,0 +1,27 @@
+schema_field,cabschennai.in,citytaxi.co.in,relationship_signal,classification,note
+@context,https://schema.org,https://schema.org,neutral,MATCH,Both valid
+@type,"Brand, Organization, LocalBusiness+TaxiService, OnlineBusiness, GeoShape, WebSite, WebPage, BreadcrumbList","LocalBusiness, Service, BreadcrumbList, WebSite, WebPage, FAQPage, LocalBusiness(2nd), ImageObject",neutral,PARTIAL,City Cabs uses a single linked @graph; City Taxi emits 8 disconnected blocks incl. two separate LocalBusiness nodes
+@id,"stable URIs (/#organization, /#localbusiness, /#brand, /#servicearea)",none on any node,relationship-blocking,ABSENT,Without @id the City Taxi nodes cannot be referenced or linked by any other entity
+name,City Cabs Chennai,City Taxi,divergent,CONTRADICTORY-BY-OMISSION,Neither name declares the other
+alternateName,City Cabs Outstation,absent,does not mention the other brand,ABSENT,No brand carries the other brand as an alternateName
+legalName,absent (Organization.name only),absent,-,ABSENT,No shared legal entity is declared anywhere
+url,https://cabschennai.in,https://citytaxi.co.in,-,MATCH-IN-KIND,Each self-references only
+logo,https://cabschennai.in/city-cabs-logo-512.png,absent (ImageObject hero only),-,PARTIAL,City Taxi publishes no logo node
+image,city-cabs-logo-512.png,assets/cloud/vendor/uploads/home4-hero3.webp,-,PARTIAL,Generic vendor-template hero image
+telephone,+918428297982,!PHONE_NUMBER! (unsubstituted template placeholder),shared number invisible to parsers,CONTRADICTORY,The strongest shared identity signal is broken in City Taxi machine-readable data
+email,booking@cabschennai.in,absent from schema (citytaxiada@gmail.com in page text),-,PARTIAL,-
+address,"Anna Nagar West Extension, 600101","Nehru Colony, Pazhavanthangal, 600061",divergent,CONTRADICTORY,Two different postal addresses in structured data
+geo,13.0850 / 80.2101,12.990722 / 80.186773,divergent,CONTRADICTORY,~11 km apart
+areaServed,"GeoShape polygon + City nodes with Wikipedia/Wikidata sameAs","plain string array; Service.areaServed = ""Chennai and Tamil Nadu""",overlapping,PARTIAL,City Cabs disambiguates places to Wikidata; City Taxi does not
+sameAs,"6 live URLs (FB, X, Instagram, LinkedIn, YouTube, Maps CID)","3 stub URLs (facebook.com/, instagram.com/, maps.google.com/)",relationship-blocking,CONTRADICTORY,City Taxi sameAs points at platform roots not profiles — it identifies nothing
+hasMap,https://maps.google.com/?cid=15051048667743216335,absent,one-sided,ABSENT,Only City Cabs binds itself to a Google Maps entity
+provider,LocalBusiness referenced by @id on Service nodes,inline LocalBusiness duplicated inside Service,-,PARTIAL,Duplication rather than reference
+serviceType,per-page serviceType values,Taxi Booking Service,-,MATCH-IN-KIND,-
+openingHours,00:00-23:59 all days via openingHoursSpecification,Mo-Su 00:00-23:59,-,MATCH,Equivalent
+parentOrganization,absent,absent,relationship-blocking,ABSENT,Neither declares a parent organisation
+subOrganization,absent,absent,relationship-blocking,ABSENT,-
+brand,Brand node /#brand = City Cabs Chennai,absent,relationship-blocking,ABSENT,No brand-of relationship in either direction
+subjectOf,absent,absent,-,ABSENT,-
+identifier,absent,absent,relationship-blocking,ABSENT,No shared identifier links the two entities
+aggregateRating,not emitted on the home graph (governed 4.8 / 76 register),4.9 with reviewCount 1264 plus an anonymous "Verified Customer" review,divergent,CONTRADICTORY,Material conflict with the approved rating register
+RELATIONSHIP VERDICT,-,-,-,ABSENT,"Nothing in either site's structured data communicates that City Taxi and City Cabs Chennai belong to the same business."

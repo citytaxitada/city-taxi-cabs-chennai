@@ -1,0 +1,25 @@
+fact,cabschennai_in_value,citytaxi_co_in_value,google_maps_visible,mcp_value,classification,evidence_class,note
+Business identity,City Cabs Chennai (alternateName City Cabs Outstation),City Taxi,NOT VERIFIED,City Cabs Chennai,ONE-SIDED ONLY,FIRST-PARTY WEBSITE + MCP,Neither public source names the other brand
+Legal name,City Cabs Chennai,NOT AVAILABLE,NOT VERIFIED,City Cabs Chennai,NOT VERIFIED,FIRST-PARTY WEBSITE,No registered legal entity name published on either domain
+Founded,2015,NOT AVAILABLE,NOT VERIFIED,2015 (11 years),ONE-SIDED ONLY,FIRST-PARTY WEBSITE + MCP,-
+Primary phone,+91 84282 97982,+91 84282 97982,NOT VERIFIED,+91 84282 97982,MATCH,FIRST-PARTY WEBSITE + MCP,Strongest agreement across all sources
+Secondary phone,none,+91 82972 82979,NOT VERIFIED,none,ONE-SIDED ONLY,FIRST-PARTY WEBSITE,Only City Taxi publishes a second number
+Email,booking@cabschennai.in,citytaxiada@gmail.com,NOT VERIFIED,booking@cabschennai.in,MATERIAL CONFLICT,FIRST-PARTY WEBSITE + MCP,Free Gmail vs domain mailbox; different contact identities
+Postal address,"Anna Nagar West Extension, Chennai 600101","Pazhavanthangal, Chennai 600061",NOT VERIFIED,"Anna Nagar West Extension, Chennai 600101",MATERIAL CONFLICT,FIRST-PARTY WEBSITE + MCP,Two distinct addresses ~11 km apart
+Service areas,"Chennai, MAA, Sri City, Sullurupeta, Tirupati, Nellore, Pondicherry, Vellore, Bangalore, Coimbatore, Madurai, Trichy, Kanyakumari","Chennai, Sri City, Tada, Sullurupeta, Gummidipoondi, Pondicherry, Tirupati, Sri Kalahasthi",NOT VERIFIED,same as cabschennai.in,MINOR DIFFERENCE,FIRST-PARTY WEBSITE + MCP,City Taxi adds Sri Kalahasthi; City Cabs adds long-haul TN cities
+Chennai Airport service,offered 24/7,offered 24/7,NOT VERIFIED,offered,MATCH,FIRST-PARTY WEBSITE + MCP,-
+Airport terminal mapping,"T1/T4 Domestic, T2 International",not stated,NOT VERIFIED,"T1/T4 Domestic, T2 International (AAI, verified 2026-08-19)",ONE-SIDED ONLY,MCP,City Taxi publishes no terminal guidance
+Airport pickup location,West MLCP,not stated,NOT VERIFIED,West MLCP,ONE-SIDED ONLY,MCP,-
+Midnight availability,stated,implied by 24/7,NOT VERIFIED,24/7 reservations,MINOR DIFFERENCE,FIRST-PARTY WEBSITE + MCP,City Taxi uses blanket 24/7 with no operational detail
+24/7 claim,"24/7 reservations; office 09:00-21:00 IST","""legally licensed and operate 24/7"" (FAQ) and openingHours Mo-Su 00:00-23:59",NOT VERIFIED,"24/7 reservations; office 09:00-21:00 IST",MATERIAL CONFLICT,FIRST-PARTY WEBSITE + MCP,City Taxi asserts unqualified 24/7 operation; the governed fact qualifies office hours
+Flight monitoring,governed wording per airportFacts,not stated (word "flight" appears twice in generic copy),NOT VERIFIED,governed wording,ONE-SIDED ONLY,FIRST-PARTY WEBSITE + MCP,-
+Driver waiting / waiting time,governed wording,not stated,NOT VERIFIED,governed wording,ONE-SIDED ONLY,MCP,-
+Airport parking / entry charges,no Rs 185 entry-fee claim (removed by P0 sprint),not stated,NOT VERIFIED,no such fee asserted,MATCH-BY-ABSENCE,FIRST-PARTY WEBSITE + MCP,Neither public site currently repeats the retired fee claim
+Night surcharge,governed pricing engine,not stated,NOT VERIFIED,pricing tools,ONE-SIDED ONLY,MCP,-
+Sri City fare,Rs 3000 (governed),no fare published on the pages fetched,NOT VERIFIED,pricing tools,ONE-SIDED ONLY,FIRST-PARTY WEBSITE + MCP,City Taxi tariff lives behind /tariff on the www host and was not parsed for fares
+Gummidipoondi fare,governed value,not published,NOT VERIFIED,pricing tools,ONE-SIDED ONLY,FIRST-PARTY WEBSITE,-
+Pondicherry fare,governed value,not published,NOT VERIFIED,pricing tools,ONE-SIDED ONLY,FIRST-PARTY WEBSITE,-
+Vehicle capacities,"Sedan 4, SUV 6-7, Tempo 12-14 published",not published on fetched pages,NOT VERIFIED,fleetTypes list,ONE-SIDED ONLY,FIRST-PARTY WEBSITE + MCP,-
+Booking procedure,web booking form + phone + WhatsApp,phone + WhatsApp + enquiry form,NOT VERIFIED,described,MINOR DIFFERENCE,FIRST-PARTY WEBSITE,-
+Rating / review count,4.8 / 76 (governed register; not emitted as aggregateRating on home),4.9 / 1264 in LocalBusiness aggregateRating,NOT VERIFIED,not exposed as a tool fact,MATERIAL CONFLICT,FIRST-PARTY WEBSITE,"Highest-risk public fact conflict found in this audit"
+Customer reviews,none fabricated,one anonymous "Verified Customer" Review node,NOT VERIFIED,none,MATERIAL CONFLICT,FIRST-PARTY WEBSITE,Unattributed review markup on City Taxi

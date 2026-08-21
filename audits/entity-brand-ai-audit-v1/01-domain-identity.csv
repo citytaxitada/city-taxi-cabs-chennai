@@ -1,0 +1,34 @@
+field,cabschennai.in,citytaxi.co.in,evidence_class,note
+business_name,City Cabs Chennai,City Taxi,FIRST-PARTY WEBSITE,Both rendered in JSON-LD name and visible header
+brand_name,City Cabs Chennai,City Taxi,FIRST-PARTY WEBSITE,Brand node present only on cabschennai.in (@id /#brand)
+alternate_name,City Cabs Outstation,NOT AVAILABLE,FIRST-PARTY WEBSITE,citytaxi.co.in publishes no alternateName
+legal_name,City Cabs Chennai,NOT AVAILABLE,FIRST-PARTY WEBSITE,No legalName displayed on citytaxi.co.in
+founder,Reddyvaari Suresh Ganapathy Reddy,NOT AVAILABLE,FIRST-PARTY WEBSITE,Person node only on cabschennai.in
+founding_date,2015,NOT AVAILABLE,FIRST-PARTY WEBSITE,No founding date on citytaxi.co.in
+primary_phone,+91 84282 97982,+91 84282 97982,FIRST-PARTY WEBSITE,Identical E.164 number on both domains
+secondary_phone,NOT AVAILABLE,+91 82972 82979,FIRST-PARTY WEBSITE,Second number appears only on citytaxi.co.in/contact
+schema_telephone,+918428297982,!PHONE_NUMBER! (unrendered placeholder),FIRST-PARTY WEBSITE,citytaxi.co.in LocalBusiness telephone is an unsubstituted template token
+whatsapp,+91 84282 97982,+91 84282 97982 (WhatsApp icon linked),FIRST-PARTY WEBSITE,Same number
+landline,NOT AVAILABLE,NOT AVAILABLE,NOT ESTABLISHED,Neither domain publishes a landline
+email,booking@cabschennai.in,citytaxiada@gmail.com,FIRST-PARTY WEBSITE,Different mailbox and different provider
+postal_address,"#W 303, 20th St, C-Sector, Anna Nagar West Extension, Chennai 600101","First Floor, Thamarai Illam, 12/20, 16th St, Nehru Colony, Pazhavanthangal, Chennai 600061",FIRST-PARTY WEBSITE,MATERIAL DIFFERENCE — different locality and pincode
+geo,13.0850 / 80.2101 (Anna Nagar),12.990722 / 80.186773 (Pazhavanthangal),FIRST-PARTY WEBSITE,~11 km apart
+branch_locations,"Anna Nagar HQ; Sri City operations branch",NOT AVAILABLE,FIRST-PARTY WEBSITE,citytaxi.co.in lists no branches
+service_areas,"Chennai all zones, MAA, Sri City, Sullurupeta, Tirupati, Nellore, Pondicherry, Vellore, Bangalore, Coimbatore, Madurai, Trichy, Kanyakumari","Chennai, Sri City, Tada, Sullurupeta, Gummidipoondi, Pondicherry, Tirupati, Sri Kalahasthi",FIRST-PARTY WEBSITE,Heavy overlap in the northern corridor
+canonical_host,https://cabschennai.in (non-www),https://www.citytaxi.co.in (non-www redirects 301 to www),FIRST-PARTY WEBSITE,Opposite www conventions
+contact_page,/contact (rendered by SPA + prerender),https://citytaxi.co.in/contact (200),FIRST-PARTY WEBSITE,Both reachable
+about_page,/about,about content inlined on home,FIRST-PARTY WEBSITE,No dedicated About URL confirmed on citytaxi.co.in
+footer_identity,City Cabs Chennai,City Taxi,FIRST-PARTY WEBSITE,No cross-brand statement in either footer
+copyright_ownership_string,NOT DETECTED in fetched HTML,NOT DETECTED in fetched HTML,NOT ESTABLISHED,No parseable copyright/owner line captured on either home page
+facebook,https://www.facebook.com/www.citytaxi.co.in/,https://www.facebook.com/www.citytaxi.co.in/,FIRST-PARTY WEBSITE,SHARED — identical account
+x_twitter,https://x.com/AirportTaxi_Cab,https://x.com/AirportTaxi_Cab,FIRST-PARTY WEBSITE,SHARED — identical account
+instagram,https://www.instagram.com/citycabsoutstation/,https://www.instagram.com/city_taxi_chennai/,FIRST-PARTY WEBSITE,DIFFERENT accounts
+linkedin,https://www.linkedin.com/in/city-taxi-461053227/,NOT AVAILABLE,FIRST-PARTY WEBSITE,cabschennai.in links a LinkedIn profile named "city-taxi"
+youtube,https://www.youtube.com/@taxitrends,https://www.youtube.com/watch?v=ucmRE3bsCxs (single video),FIRST-PARTY WEBSITE,Channel vs single video; channel identity not confirmed identical
+tripadvisor,NOT AVAILABLE,icon present on /contact,FIRST-PARTY WEBSITE,Target URL not captured
+gbp_maps_link,https://maps.google.com/?cid=15051048667743216335,https://maps.google.com/ (stub in sameAs),FIRST-PARTY WEBSITE,Only cabschennai.in exposes a CID
+cid,15051048667743216335,NOT AVAILABLE,FIRST-PARTY WEBSITE,Referenced via hasMap and sameAs on cabschennai.in
+place_id,NOT AVAILABLE,NOT AVAILABLE,NOT ESTABLISHED,Not publicly exposed by either domain
+gstin_or_registration,NOT AVAILABLE,NOT AVAILABLE,NOT ESTABLISHED,No GST/registration identifier published by either domain
+aggregate_rating_published,none on home graph (governed 4.8 / 76 policy),4.9 / 1264 reviewCount,FIRST-PARTY WEBSITE,MATERIAL CONFLICT with the approved 4.8 / 76 register
+link_to_other_domain,none (only a shared Facebook URL containing the string citytaxi),none,FIRST-PARTY WEBSITE,No mutual hyperlink in either direction
