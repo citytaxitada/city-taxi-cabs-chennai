@@ -12,17 +12,17 @@ Read-only assessment of how ready the live site is for AI agents (WebMCP in Chro
 ## Audit scope
 
 1. **Baseline** — build config, entry/hydration deferral, prerender plugin, code splitting, deferred providers, current perf budget numbers from `audits/perf-budget.csv`.
-2. **Server MCP** — live probe of the public endpoint: transport, auth, CORS, read-only status, all 18 tools with input schema, source of truth and issues (verifying the four legacy tools rather than assuming).
+2. **Server MCP reachability matrix** — no assumption that "MCP exists" means "an agent can use it". Each state recorded separately with evidence: endpoint exists · endpoint publicly reachable · MCP handshake succeeds · unauthenticated `tools/list` succeeds · individual `tools/call` succeeds · CORS permits browser access · authentication actually required. Then transport, read-only status, all 18 tools with input schema, source of truth and issues (verifying the four legacy tools rather than assuming). Registry note: the audit may conclude whether listing in the public MCP Registry is technically appropriate, but **no registration, publication or submission to any registry happens in this phase** — that is a separate approved phase.
 3. **WebMCP** — evidence for why the three Lighthouse checks are N/A; check the served HTML/bundle for any `document.modelContext` usage; confirm the current Chrome API surface (`document.modelContext`, not the deprecated `navigator.modelContext`) against Chrome docs.
 4. **Architecture options** — declarative vs imperative WebMCP for this site, plus a recommended read-only tool set (`search_routes`, `get_route_fare`, `compare_vehicle_fares`, `get_vehicle_options`, `get_service_details`, `get_fare_inclusions`, `get_business_information`, `check_service_area`) documented with params, output shape, `readOnlyHint`, source of truth, security and perf cost. No implementation.
-5. **Single source of truth** — whether WebMCP can reuse `src/lib/pricing.ts` / `allRoutes.ts` / `businessFacts.ts` rather than duplicating fare logic.
+5. **Single source of truth (kept exactly, and treated as higher priority than WebMCP itself)** — whether WebMCP can reuse `src/lib/pricing.ts` / `allRoutes.ts` / `businessFacts.ts` rather than duplicating fare logic. The audit names the authoritative fare source and records divergences; it changes no value.
 6. **Fare & fact consistency** — compare route pages, tariff, `businessFacts`, MCP responses, JSON-LD, FAQ, `llms.txt` and the booking engine for the five named routes (Pondicherry, Gummidipoondi, Airport→Sri City, Tirupati, Nellore), recording fare, vehicle, trip type, toll/GST/permit/parking/bata inclusion, effective and verified dates. Report conflicts only.
 7. **Fact model** — whether the existing register can express `fact_id / value / source / valid_from / last_verified / status / confidence` and distinguish PUBLISHED vs ESTIMATED fare.
 8. **Agent answerability** — the nine listed questions scored for exact answer, conflicts, hallucination risk, provenance, freshness.
 9. **llms.txt review** — correctness/completeness findings, recommendations listed separately. File untouched.
-10. **AI discovery** — inventory each mechanism as implemented / documented / experimental / proposed / not implemented.
-11. **Security** — auth, CORS, CSP, Permissions-Policy, rate limiting, input validation, and confirmation that no customer, booking, driver, payment or admin data is reachable.
-12. **Performance** — protected baseline from the existing budget, plus an explicit list of every proposed future change that could touch the critical path, with expected cost.
+10. **AI discovery — three channels kept strictly separate**, with no claim that one delivers another: (1) search discovery (Google/AI Overviews/ChatGPT browsing finding the site organically), (2) server MCP discovery (an MCP client connecting to the endpoint), (3) browser WebMCP discovery (a WebMCP-aware Chrome agent using tools registered on the page). Each mechanism inventoried as implemented / publicly documented / experimental / proposed / not implemented.
+11. **Security** — auth, CORS, CSP, Permissions-Policy, origin isolation, rate limiting, input validation, and confirmation that no customer, booking, driver, payment or admin data is reachable.
+12. **Performance — zero-regression principle** — the protected baseline is the current budget, and no future implementation is acceptable merely because its regression measures small. The preferred architecture adds **nothing** to the critical rendering path: existing critical path unchanged, agentic enhancement behind feature detection in an isolated, lazily-registered module with no new heavy dependency. Any proposal that puts a WebMCP dependency into the initial bundle is rejected in the report. Every proposed change that could touch the critical path is listed with its expected cost, however small.
 13. **Verification & gates** — Lighthouse Agentic Browsing re-test method and hard BEFORE/AFTER regression gates on LCP, FCP, TBT, INP, CLS, JS transfer, JS execution and request count for mobile and desktop.
 
 ## Deliverables
@@ -38,7 +38,7 @@ recommended-architecture.md  implementation-roadmap.md
 test-plan.md
 ```
 
-Plus a final classification table (Agentic Web / Server MCP / AI Discovery / Commercial Data Trust / Performance) and exactly three recommendations — A Do Nothing, B Minimal Safe Enhancement, C Full Agentic Data Layer — with one named as best for City Cabs.
+Plus a final classification table (Agentic Web / Server MCP / AI Discovery / Commercial Data Trust / Performance) and exactly three recommendations — A Do Nothing, B Minimal Safe Enhancement, C Full Agentic Data Layer — with one named as best for City Cabs. The target architecture is documented as one canonical fact layer feeding all three consumers (website, server MCP, WebMCP), never three separate implementations.
 
 ## Method
 
