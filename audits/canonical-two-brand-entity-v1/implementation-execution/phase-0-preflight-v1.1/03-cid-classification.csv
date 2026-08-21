@@ -1,0 +1,6 @@
+CID,CLASSIFICATION,OCCURRENCES,ACTIVE-CONFIG OCCURRENCES,HISTORICAL OCCURRENCES,BASIS,PROPAGATION ALLOWED
+15051048667743216335,SUPERSEDED,58,15,43,Not present in owner-confirmed allowlist of 2026-08-21,NO
+9201766021430856008,SUPERSEDED,10,0,10,Not present in owner-confirmed allowlist of 2026-08-21,NO
+13392160875195607514,VALID-CURRENT,0,0,0,Owner-confirmed 2026-08-21 · Profile A — City Cabs Chennai (service-area) · absent from repository today,YES (from Phase 1 onward)
+12627201769963955742,VALID-CURRENT,0,0,0,Owner-confirmed 2026-08-21 · Profile B — City Taxi Pazhavanthangal · absent from repository today,YES (from Phase 1 onward)
+5986832973508693242,VALID-CURRENT,0,0,0,Owner-confirmed 2026-08-21 · Profile C — City Taxi Kannambakkam/Gummidipoondi · absent from repository today,YES (from Phase 1 onward)
