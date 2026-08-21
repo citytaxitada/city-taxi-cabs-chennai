@@ -1,0 +1,14 @@
+risk_dimension,risk_under_one_entity_two_brands,risk_under_two_entity_model,rationale,evidence_class
+Entity confusion,MEDIUM,HIGH,One declared entity gives parsers a single resolution target; two entities sharing one phone invites duplicate-entity handling,FIRST-PARTY WEBSITE
+Citation fragmentation,MEDIUM,HIGH,Observed 4/10 vs 0/10 split already demonstrates fragmentation under the undeclared two-entity-looking status quo,AI OBSERVATION
+Reputation fragmentation,HIGH,CRITICAL,Two irreconcilable datasets persist under either model until provenance of 4.9/1264 is established,FIRST-PARTY WEBSITE
+Duplicate business detection,MEDIUM,CRITICAL,Shared phone plus overlapping service area plus same category is the classic duplicate-listing pattern,GOOGLE / MAPS
+Local ranking ambiguity,MEDIUM,HIGH,Two conflicting addresses ~11 km apart weaken local confidence under either model,FIRST-PARTY WEBSITE
+AI attribution ambiguity,MEDIUM,HIGH,No declared relationship means AI cannot transfer authority between the brands,AI OBSERVATION
+Inconsistent facts,HIGH,HIGH,Address email Instagram rating and 24/7 licensing wording all diverge today and are model-independent,FIRST-PARTY WEBSITE
+Domain authority splitting,MEDIUM,HIGH,Zero mutual links means no equity flows either way; a declared relationship at least allows association,FIRST-PARTY WEBSITE
+Customer confusion,LOW,MEDIUM,Shared phone means callers reach the same operator regardless,FIRST-PARTY WEBSITE
+Booking confusion,MEDIUM,MEDIUM,Only cabschennai.in has a booking system; citytaxi.co.in is phone-first under either model,FIRST-PARTY WEBSITE
+Brand recognition,LOW,MEDIUM,Alternate-brand role preserves City Taxi recall; a two-entity model risks diluting both names,AI OBSERVATION
+Long-term maintenance,MEDIUM,HIGH,Two governed fact estates would need parallel provenance discipline; only one exists today,MCP
+OVERALL,MEDIUM-HIGH,HIGH-CRITICAL,One entity with a primary and an alternate brand is the lower-risk model on 11 of 12 dimensions,COMPOSITE

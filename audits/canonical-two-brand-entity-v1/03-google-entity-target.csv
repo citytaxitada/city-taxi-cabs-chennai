@@ -1,0 +1,13 @@
+field,current_public_state,evidence_class,desired_conceptual_target,gap_class,blocking_unknown,confidence
+Number of business entities,UNCLEAR — one CID claimed by one domain only,GOOGLE / MAPS,ONE BUSINESS ENTITY,UNVERIFIED,Whether a separate City Taxi listing exists,LOW
+Primary business name,Two names in public use with no declared precedence,FIRST-PARTY WEBSITE,City Cabs Chennai as primary public business name,ABSENT,Name currently carried on CID 15051048667743216335,LOW
+Alternate brand name,Not declared anywhere machine-readable,FIRST-PARTY WEBSITE,City Taxi recognised as an alternate public name of the same entity,ABSENT,None — but declaration method is out of scope here,MEDIUM
+Primary domain association,cabschennai.in claims the CID,FIRST-PARTY WEBSITE,cabschennai.in understood as the primary business domain,PARTIAL,Website field actually stored on the listing,LOW
+Secondary domain association,citytaxi.co.in claims no CID,FIRST-PARTY WEBSITE,citytaxi.co.in understood as a secondary brand domain of the same entity,ABSENT,Whether Google already associates it with any listing,LOW
+Phone,+91 84282 97982 on both domains,FIRST-PARTY WEBSITE,Single shared phone understood as one entity signal,ALIGNED,Phone on the listing itself,MEDIUM
+Address,Two conflicting addresses published,FIRST-PARTY WEBSITE,One operating address of record; any second location explicitly typed,CONTRADICTORY,Which address is the operating address of record,HIGH
+Category,Taxi service on both,FIRST-PARTY WEBSITE,Single consistent primary category,ALIGNED,Category on the listing,MEDIUM
+Service area,Overlapping corridor on both,FIRST-PARTY WEBSITE,One shared service-area definition,PARTIAL,Service area on the listing,MEDIUM
+Business relationship,No parentOrganization / brand / identifier on either domain; no mutual hyperlink,FIRST-PARTY WEBSITE,Relationship discoverable as one entity with two public names,ABSENT,None,HIGH
+Reputation,4.9/1264 vs 4.8/76 published simultaneously,FIRST-PARTY WEBSITE,One reputation dataset attributable to one verifiable source,CONTRADICTORY,Provenance of 4.9/1264,HIGH
+Legal identifier,None published,NOT ESTABLISHED,A single legal identifier available to bind both brands,NOT ESTABLISHED,Whether any registration identifier exists,HIGH

@@ -1,0 +1,11 @@
+aspect,city_taxi_dataset,city_cabs_dataset,assessment,evidence_class,note,confidence
+Published value,4.9 / 1264 reviews,4.8 / 76 Google reviews,DIFFERENT,FIRST-PARTY WEBSITE,Published simultaneously by the same declared owner,HIGH
+Stated source,None declared in the JSON-LD,Google Business Profile listing (CID 15051048667743216335),ASYMMETRIC PROVENANCE,FIRST-PARTY WEBSITE,Only the City Cabs value names a source,HIGH
+Review nodes,Anonymous "Verified Customer" review node present,Governed register with no synthetic review nodes,DIFFERENT,FIRST-PARTY WEBSITE,Anonymous review nodes are a common template artefact,MEDIUM
+Same Google entity?,NOT ESTABLISHED,NOT ESTABLISHED,UNCLEAR,GOOGLE / MAPS,The CID listing could not be read (302 consent gate); the City Taxi figure cannot be traced to any listing,LOW
+Different Google entities?,NOT ESTABLISHED,NOT ESTABLISHED,CANNOT BE EXCLUDED,GOOGLE / MAPS,Existence of a second listing is neither confirmed nor excluded,LOW
+Magnitude of divergence,1264 vs 76 review count — a 16.6x gap,-,MATERIAL,FIRST-PARTY WEBSITE,A gap of this size is not explainable by timing or sampling,HIGH
+Is this an entity signal?,YES,YES,IDENTITY SIGNAL,FIRST-PARTY WEBSITE + AI OBSERVATION,Two irreconcilable reputation datasets under one declared owner are read by parsers as evidence of two distinct entities or of unreliable data,HIGH
+Does it create AI ambiguity?,YES,YES,HIGH AMBIGUITY,AI OBSERVATION,A retrieval system encountering both has no basis to select one and may discount both,MEDIUM
+Reconciliation performed,NO,NO,NOT PERFORMED BY DESIGN,-,Per instruction no value was judged correct and no merge was attempted,HIGH
+Required evidence,Provenance of 4.9 / 1264 — platform aggregate template default or a second listing,-,OPEN,NOT ESTABLISHED,Named as a blocking unknown in 09-implementation-readiness.csv,HIGH
