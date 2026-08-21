@@ -1,0 +1,25 @@
+id,claim,evidence_class,source,url_or_file,date_observed,confidence
+BR-01,The CID 15051048667743216335 resolves to a Maps place titled City Cabs Chennai,GOOGLE-GBP-MAPS,Rendered Maps place panel,https://www.google.com/maps/place/City+Cabs+Chennai/,2026-08-21,HIGH
+BR-02,That listing shows website cabschennai.in,GOOGLE-GBP-MAPS,Maps Website field,https://www.google.com/maps/place/City+Cabs+Chennai/,2026-08-21,HIGH
+BR-03,That listing shows category Taxi service and rating 4.8,GOOGLE-GBP-MAPS,Maps panel,https://www.google.com/maps/place/City+Cabs+Chennai/,2026-08-21,HIGH
+BR-04,That listing publishes no address and no phone,GOOGLE-GBP-MAPS,Maps panel prompts to add missing information,https://www.google.com/maps/place/City+Cabs+Chennai/,2026-08-21,HIGH
+BR-05,Its feature id is 0x3a526532bf3eeee7:0xd0e01104f9f362cf and 0xd0e01104f9f362cf equals 15051048667743216335,GOOGLE-GBP-MAPS,Resolved place URL and hex conversion,https://www.google.com/maps/place/City+Cabs+Chennai/,2026-08-21,HIGH
+BR-06,A separate Maps place titled City Taxi exists,GOOGLE-GBP-MAPS,Rendered Maps place panel,https://www.google.com/maps/place/City+Taxi/,2026-08-21,HIGH
+BR-07,Its feature id is 0x3a525f526a6c22bd:0x7fb33d7185a54948 giving CID 9201766021430856008,GOOGLE-GBP-MAPS,Resolved place URL and hex conversion,https://www.google.com/maps/place/City+Taxi/,2026-08-21,HIGH
+BR-08,The City Taxi listing shows website citytaxi.co.in and phone +91 44 2794 5579,GOOGLE-GBP-MAPS,Maps panel,https://www.google.com/maps/place/City+Taxi/,2026-08-21,HIGH
+BR-09,"The City Taxi listing address is First Floor, Thamarai Illam, 12/20, 16th St, Nehru Colony, Pazhavanthangal, Chennai 600061",GOOGLE-GBP-MAPS,Maps panel,https://www.google.com/maps/place/City+Taxi/,2026-08-21,HIGH
+BR-10,The City Taxi listing shows rating 4.9,GOOGLE-GBP-MAPS,Maps panel aria-label,https://www.google.com/maps/place/City+Taxi/,2026-08-21,HIGH
+BR-11,Review counts are not exposed on either listing in the signed-out view,GOOGLE-GBP-MAPS,Both panels,-,2026-08-21,HIGH
+BR-12,The City Taxi listing carries an owner post referencing Sri City and Tada passengers travelling to Chennai,GOOGLE-GBP-MAPS,Maps panel "From the owner",https://www.google.com/maps/place/City+Taxi/,2026-08-21,MEDIUM
+BR-13,citytaxi.co.in publishes AggregateRating 4.9 with reviewCount 1264,FIRST-PARTY WEBSITE,Home page JSON-LD,https://www.citytaxi.co.in/,2026-08-21,HIGH
+BR-14,citytaxi.co.in JSON-LD still contains the unrendered token !PHONE_NUMBER!,FIRST-PARTY WEBSITE,Home page JSON-LD,https://www.citytaxi.co.in/,2026-08-21,HIGH
+BR-15,citytaxi.co.in sameAs contains only the bare https://maps.google.com/ stub,FIRST-PARTY WEBSITE,Home page JSON-LD,https://www.citytaxi.co.in/,2026-08-21,HIGH
+BR-16,citytaxi.co.in is served through Cloudflare and sets a PHPSESSID cookie with no CMS generator fingerprint,FIRST-PARTY WEBSITE,Response headers and HTML scan,https://www.citytaxi.co.in/,2026-08-21,HIGH
+BR-17,Both sites publish the same mobile number +91 84282 97982,FIRST-PARTY WEBSITE,Both home pages,-,2026-08-21,HIGH
+BR-18,The two sites publish different addresses roughly 11 km apart,FIRST-PARTY WEBSITE,Both home pages,-,2026-08-21,HIGH
+BR-19,MCP get_business_profile returns City Cabs Chennai at Anna Nagar West 600101,MCP,Live MCP endpoint,https://ihgybpoknhzdaqcbaytl.supabase.co/functions/v1/mcp,2026-08-21,HIGH
+BR-20,MCP get_business_reputation returns 4.8 / 76 bound to CID 15051048667743216335,MCP,Live MCP endpoint,https://ihgybpoknhzdaqcbaytl.supabase.co/functions/v1/mcp,2026-08-21,HIGH
+BR-21,MCP get_branch_locations returns 6 locations with Anna Nagar as the only first-party verified entry,MCP,Live MCP endpoint,https://ihgybpoknhzdaqcbaytl.supabase.co/functions/v1/mcp,2026-08-21,HIGH
+BR-22,No public signal on either Maps listing declares a relationship to the other,NOT ESTABLISHED,Both panels,-,2026-08-21,MEDIUM
+BR-23,No legal registration identifier is published on either domain,NOT ESTABLISHED,Both home pages,-,2026-08-21,HIGH
+BR-24,The one-business two-brand relationship remains supported only by the owner statement,OWNER-DECLARED,Prior audit record,audits/canonical-two-brand-entity-v1/10-final-decision.md,2026-08-21,MEDIUM
