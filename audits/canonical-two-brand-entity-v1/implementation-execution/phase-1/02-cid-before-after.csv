@@ -1,0 +1,17 @@
+FILE,LINE (pre-change),FIELD,OLD VALUE,NEW VALUE,PROFILE REPRESENTED,WHY VALID
+index.html,247,Organization.sameAs,https://maps.google.com/?cid=15051048667743216335,https://maps.google.com/?cid=13392160875195607514,City Cabs Chennai (Profile A),sameAs of the cabschennai.in Organization node = primary business Google profile
+index.html,275,LocalBusiness.hasMap,https://maps.google.com/?cid=15051048667743216335,https://maps.google.com/?cid=13392160875195607514,City Cabs Chennai (Profile A),hasMap binds the canonical website entity to Profile A only
+index.html,361,sameAs (secondary node),https://maps.google.com/?cid=15051048667743216335,https://maps.google.com/?cid=13392160875195607514,City Cabs Chennai (Profile A),Same canonical entity reference
+index.html,438,sameAs (secondary node),https://maps.google.com/?cid=15051048667743216335,https://maps.google.com/?cid=13392160875195607514,City Cabs Chennai (Profile A),Same canonical entity reference
+src/data/businessFacts.ts,153,businessFacts.sameAs,https://maps.google.com/?cid=15051048667743216335,https://maps.google.com/?cid=13392160875195607514,City Cabs Chennai (Profile A),Single source of truth for the primary business identity
+src/data/officialProfiles.ts,36,Google Business Profile url,https://maps.google.com/?cid=15051048667743216335,https://maps.google.com/?cid=13392160875195607514,City Cabs Chennai (Profile A),Entry is explicitly the primary NAP map profile
+src/data/eeatFacts.ts,71,googleBusinessProfile,https://maps.google.com/?cid=15051048667743216335,https://maps.google.com/?cid=13392160875195607514,City Cabs Chennai (Profile A),EEAT verification field describes the primary business profile
+src/config/seoConfig.ts,25,sameAs,https://maps.google.com/?cid=15051048667743216335,https://maps.google.com/?cid=13392160875195607514,City Cabs Chennai (Profile A),Sitewide SEO identity config
+src/config/ratingConfig.ts,6,Docstring provenance,https://maps.google.com/?cid=15051048667743216335,https://maps.google.com/?cid=13392160875195607514,City Cabs Chennai (Profile A),Provenance note for the 4.8 / 76 figure which belongs to Profile A
+src/lib/gbpLocalBusiness.ts,18,GBP_CID_URL,https://maps.google.com/?cid=15051048667743216335,https://maps.google.com/?cid=13392160875195607514,City Cabs Chennai (Profile A),Emitter constant for the canonical LocalBusiness node; structure unchanged
+src/pages/About.tsx,111,sameAs,https://maps.google.com/?cid=15051048667743216335,https://maps.google.com/?cid=13392160875195607514,City Cabs Chennai (Profile A),About page schema describes the primary business
+scripts/audit-fact-register.mjs,37,BASELINE.cid,15051048667743216335,13392160875195607514,City Cabs Chennai (Profile A),Validation baseline must track the governed identity value
+src/data/officialProfiles.ts,new,googleProfiles[profile-b].cid,(none),12627201769963955742,City Taxi Pazhavanthangal (Profile B),Recorded as data only; emitInStructuredData=false until Phase 3
+src/data/officialProfiles.ts,new,googleProfiles[profile-c].cid,(none),5986832973508693242,City Taxi Kannambakkam/Gummidipoondi (Profile C),Recorded as data only; emitInStructuredData=false until Phase 3
+src/lib/mcp/provenance.ts,46,SOURCES.googleBusinessProfile.url,https://maps.google.com/?cid=15051048667743216335,UNCHANGED,City Cabs Chennai (Profile A),MCP frozen in Phase 1 - DEFERRED TO PHASE 8
+supabase/functions/mcp/index.ts,116,provenance source URL,https://maps.google.com/?cid=15051048667743216335,UNCHANGED,City Cabs Chennai (Profile A),MCP frozen in Phase 1 - DEFERRED TO PHASE 8

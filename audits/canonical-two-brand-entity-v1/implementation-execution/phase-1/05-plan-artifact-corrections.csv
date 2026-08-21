@@ -1,0 +1,10 @@
+ARTIFACT,OCCURRENCES CORRECTED,OLD,NEW,BASIS,HISTORICAL EVIDENCE TOUCHED
+implementation-plan/00-executive-plan.md,3,15051048667743216335 / 9201766021430856008 / CID NOT CAPTURED,13392160875195607514 / 12627201769963955742 / 5986832973508693242,Owner-confirmed allowlist 2026-08-21; keeps the operative plan internally correct,NO
+implementation-plan/01-canonical-architecture.md,1,15051048667743216335,13392160875195607514,Profile A identifier in the architecture diagram,NO
+implementation-plan/03-google-profile-architecture.csv,3,15051048667743216335 / 9201766021430856008 / NOT CAPTURED,13392160875195607514 / 12627201769963955742 / 5986832973508693242,Profile matrix must carry the current identifiers; Profile C street address remains NOT CAPTURED,NO
+implementation-plan/05-schema-architecture.csv,1,https://maps.google.com/?cid=15051048667743216335,https://maps.google.com/?cid=13392160875195607514,hasMap binding row for Profile A,NO
+implementation-plan/12-final-implementation-plan.md,3,15051048667743216335 / 9201766021430856008 / CID pending,13392160875195607514 / 12627201769963955742 / 5986832973508693242,Closes blocking input CF-06 / GATE-3 for the Profile C identifier,NO
+implementation-plan/08-conflict-resolution-plan.csv,0,n/a,n/a,CF-06 row left as recorded; street address for Profile C still outstanding,NO
+blocker-resolution/**,0,n/a,n/a,LEAVE HISTORICAL,NO
+implementation-execution/phase-0-preflight-v1.1/**,0,n/a,n/a,LEAVE HISTORICAL - not overwritten,NO
+entity-brand-ai-audit-v1/** ; fact-register-v1.0/** ; mcp-policy-master-v1/**,0,n/a,n/a,LEAVE HISTORICAL; regenerated outputs restored to pre-Phase-1 content,NO

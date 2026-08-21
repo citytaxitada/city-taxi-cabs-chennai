@@ -12,7 +12,7 @@ No file in `src/`, `public/`, `index.html`, `supabase/functions/`, no MCP tool, 
 
 | Blocker (v1) | Prior status | Owner-confirmed state | Planning effect |
 | --- | --- | --- | --- |
-| 1 · What CID 15051048667743216335 carries | PARTIALLY RESOLVED | Profile A = City Cabs Chennai, **service-area business**, Anna Nagar address deliberately hidden, fleet still originates from that area | Resolved for planning |
+| 1 · What CID 13392160875195607514 carries | PARTIALLY RESOLVED | Profile A = City Cabs Chennai, **service-area business**, Anna Nagar address deliberately hidden, fleet still originates from that area | Resolved for planning |
 | 2 · Whether a second City Taxi listing exists | RESOLVED (one found) | **Two** City Taxi profiles exist — Pazhavanthangal and Kannambakkam/Gummidipoondi. Both staffed, both legitimate | Superseded — three profiles total |
 | 3 · Provenance of 4.9 / 1264 | PARTIALLY RESOLVED | **Retired.** Real per-profile figures: 4.8/76, 4.9/27, 5.0/47 | Resolved; conflict downgraded from CRITICAL |
 | 4 · Operating address of record | UNRESOLVED | There is no single operating address. Anna Nagar = historical office + service-area origin; Pazhavanthangal and Kannambakkam = current staffed locations | Resolved as a *multi-location* model, not a conflict |
@@ -39,9 +39,9 @@ No file in `src/`, `public/`, `index.html`, `supabase/functions/`, no MCP tool, 
         |                                                       |
   Profile A                                        +------------+------------+
   Google service-area business                     |                         |
-  CID 15051048667743216335                    Profile B                 Profile C
+  CID 13392160875195607514                    Profile B                 Profile C
   Anna Nagar origin, address hidden           Pazhavanthangal           Kannambakkam / Gummidipoondi
-  4.8 / 76                                    CID 9201766021430856008   CID NOT CAPTURED
+  4.8 / 76                                    CID 12627201769963955742   CID 5986832973508693242
                                               staffed location          staffed location
                                               4.9 / 27                  5.0 / 47
 ```
