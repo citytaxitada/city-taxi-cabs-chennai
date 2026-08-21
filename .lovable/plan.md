@@ -20,9 +20,9 @@ Read-only assessment of how ready the live site is for AI agents (WebMCP in Chro
 7. **Fact model** — whether the existing register can express `fact_id / value / source / valid_from / last_verified / status / confidence` and distinguish PUBLISHED vs ESTIMATED fare.
 8. **Agent answerability** — the nine listed questions scored for exact answer, conflicts, hallucination risk, provenance, freshness.
 9. **llms.txt review** — correctness/completeness findings, recommendations listed separately. File untouched.
-10. **AI discovery** — inventory each mechanism as implemented / documented / experimental / proposed / not implemented.
-11. **Security** — auth, CORS, CSP, Permissions-Policy, rate limiting, input validation, and confirmation that no customer, booking, driver, payment or admin data is reachable.
-12. **Performance** — protected baseline from the existing budget, plus an explicit list of every proposed future change that could touch the critical path, with expected cost.
+10. **AI discovery — three channels kept strictly separate**, with no claim that one delivers another: (1) search discovery (Google/AI Overviews/ChatGPT browsing finding the site organically), (2) server MCP discovery (an MCP client connecting to the endpoint), (3) browser WebMCP discovery (a WebMCP-aware Chrome agent using tools registered on the page). Each mechanism inventoried as implemented / publicly documented / experimental / proposed / not implemented.
+11. **Security** — auth, CORS, CSP, Permissions-Policy, origin isolation, rate limiting, input validation, and confirmation that no customer, booking, driver, payment or admin data is reachable.
+12. **Performance — zero-regression principle** — the protected baseline is the current budget, and no future implementation is acceptable merely because its regression measures small. The preferred architecture adds **nothing** to the critical rendering path: existing critical path unchanged, agentic enhancement behind feature detection in an isolated, lazily-registered module with no new heavy dependency. Any proposal that puts a WebMCP dependency into the initial bundle is rejected in the report. Every proposed change that could touch the critical path is listed with its expected cost, however small.
 13. **Verification & gates** — Lighthouse Agentic Browsing re-test method and hard BEFORE/AFTER regression gates on LCP, FCP, TBT, INP, CLS, JS transfer, JS execution and request count for mobile and desktop.
 
 ## Deliverables
