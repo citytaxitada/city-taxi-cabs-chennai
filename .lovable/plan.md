@@ -4,7 +4,7 @@ Replace the obsolete Google CID `15051048667743216335` in active configuration w
 
 ## Verified current state (scanned before this plan)
 
-Obsolete CID `15051048667743216335` exists in 14 active-config occurrences across 10 files:
+Obsolete CID `15051048667743216335` exists in 15 active-config occurrences across 10 files — 12 in Phase 1 scope, plus 3 in the frozen MCP files:
 
 | File | Occurrences | Field |
 |---|---|---|
