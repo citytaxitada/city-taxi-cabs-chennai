@@ -712,56 +712,6 @@ var list_routes_default = defineTool2({
 // src/lib/mcp/tools/get-route-fare.ts
 import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@0.20.0";
 import { z as z2 } from "npm:zod@^4.4.3";
-var get_route_fare_default = defineTool3({
-  name: "get_route_fare",
-  title: "Get route fare estimate",
-  description: "Get fare estimates (sedan, SUV, maxi cab) for a Chennai \u2192 destination route by destination name.",
-  inputSchema: {
-    destination: z2.string().min(2).describe("Destination city/town, e.g. 'Pondicherry', 'Tirupati', 'Bangalore'.")
-  },
-  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-  handler: ({ destination }) => {
-    const q = destination.trim().toLowerCase();
-    const match = allRoutes.find((r) => r.to.toLowerCase() === q) || allRoutes.find((r) => r.to.toLowerCase().includes(q) || r.id.includes(q.replace(/\s+/g, "-")));
-    if (!match) {
-      return {
-        content: [{
-          type: "text",
-          text: `No preset route found for "${destination}". Call +91 84282 97982 or WhatsApp for a custom quote.`
-        }],
-        isError: true
-      };
-    }
-    const result = {
-      route: `Chennai \u2192 ${match.to}`,
-      distance: match.distanceDisplay,
-      duration: match.duration,
-      destinationType: match.destinationType,
-      fares: {
-        sedan: `\u20B9${match.sedanFare.min}\u2013\u20B9${match.sedanFare.max}`,
-        suv: `\u20B9${match.suvFare.min}\u2013\u20B9${match.suvFare.max}`,
-        maxiCab: `\u20B9${match.maxiCabFare.min}\u2013\u20B9${match.maxiCabFare.max}`
-      },
-      note: "Estimates include base fare + driver bata. Tolls, permits, parking extra.",
-      bookingUrl: `https://cabschennai.in/chennai-to-${match.id}-taxi`,
-      whatsapp: businessFacts.whatsapp,
-      provenance: provenance({
-        source: SOURCES.cityCabs,
-        verifiedAt: businessFacts.lastVerified,
-        scope: `Chennai \u2192 ${match.to} published fare estimate`,
-        canonicalUrl: `https://cabschennai.in/chennai-to-${match.id}-taxi`
-      })
-    };
-    return {
-      content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
-      structuredContent: result
-    };
-  }
-});
-
-// src/lib/mcp/tools/get-tariff.ts
-import { defineTool as defineTool4 } from "npm:@lovable.dev/mcp-js@0.20.0";
-import { z as z3 } from "npm:zod@^4.4.3";
 
 // src/lib/pricing.ts
 var normalizeVehicle = (v) => {
@@ -992,7 +942,261 @@ var calculateFare = (input) => {
 };
 var INTERSTATE_NOTICE = "Interstate permit charges, state entry taxes or special road taxes (if applicable) are extra and vary depending on government regulations. Our team will confirm these charges before booking confirmation.";
 
+// src/data/canonicalFacts.ts
+var OUTSTATION_INCLUSIONS = {
+  tollIncluded: false,
+  permitIncluded: false,
+  gstIncluded: false,
+  parkingIncluded: false,
+  driverBataIncluded: true
+};
+var AIRPORT_INCLUSIONS = {
+  tollIncluded: false,
+  permitIncluded: false,
+  gstIncluded: false,
+  parkingIncluded: false,
+  driverBataIncluded: true
+};
+var CANONICAL_SOURCE = "src/lib/pricing.ts (rate engine) + src/data/allRoutes.ts (route identity)";
+var RATE_CARD_VALID_FROM = "2026-01-01";
+var VEHICLES = ["sedan", "suv", "crysta", "tempo"];
+var toRouteId = (slugId) => slugId.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").toUpperCase();
+var CANONICAL_URL_OVERRIDES = {
+  // Bespoke pages that take precedence over the generated route in App.tsx.
+  "chennai-pondicherry": "/chennai-to-pondicherry-taxi",
+  "chennai-tirupati": "/chennai-to-tirupati-taxi",
+  "chennai-bangalore": "/chennai-to-bangalore-taxi"
+};
+function canonicalPathForRouteId(slugId) {
+  const override = CANONICAL_URL_OVERRIDES[slugId];
+  if (override) return override;
+  return `/chennai-to-${slugId.replace(/^chennai-/, "")}-taxi`;
+}
+var absoluteUrl = (path) => `${businessFacts.website}${path}`;
+var PUBLISHED_PINS = {};
+var UNRESOLVED_FACTS = [
+  {
+    code: "UNRESOLVED_COMMERCIAL_FACT",
+    routeId: "CHENNAI_PONDICHERRY",
+    field: "distanceKm",
+    candidates: [
+      { value: "150", source: "src/data/allRoutes.ts + public/llms.txt" },
+      { value: "160", source: "route page title / src/data/fareDestinations.ts" }
+    ],
+    blocking: "Distance drives every derived fare for this route; cannot be chosen without owner confirmation.",
+    status: "BLOCKED_AWAITING_OWNER_CONFIRMATION"
+  },
+  {
+    code: "UNRESOLVED_COMMERCIAL_FACT",
+    routeId: "CHENNAI_PONDICHERRY",
+    field: "publishedSedanOneWay",
+    candidates: [
+      { value: "3000", source: "src/data/allRoutes.ts band minimum, route page title" },
+      { value: "3200", source: "public/llms.txt (hub + one-way entries)" }
+    ],
+    blocking: "Two current published sedan fares for the same route; no authoritative record settles it.",
+    status: "BLOCKED_AWAITING_OWNER_CONFIRMATION"
+  },
+  {
+    code: "UNRESOLVED_COMMERCIAL_FACT",
+    routeId: "CHENNAI_AIRPORT_SRI_CITY",
+    field: "publishedSedanOneWay",
+    candidates: [
+      { value: "2800-3300", source: "src/pages/SriCity.tsx visible 'Sedan One-Way' card" },
+      { value: "3000", source: "src/pages/SriCity.tsx meta description, OG, FAQ JSON-LD, MGR Central block" }
+    ],
+    blocking: "Visible copy contradicts structured data on the same page; owner must confirm the current fare.",
+    status: "BLOCKED_AWAITING_OWNER_CONFIRMATION"
+  }
+];
+var isBlocked = (routeId, field) => UNRESOLVED_FACTS.some((f) => f.routeId === routeId && (!field || f.field === field));
+function deriveFare(routeId, vehicle, serviceType, distanceKm) {
+  const pin = PUBLISHED_PINS[routeId]?.[vehicle];
+  const breakdown = calculateFare({ serviceType, vehicleType: vehicle, distanceKm });
+  return {
+    vehicleType: vehicle,
+    fare: pin ? pin.fare : breakdown.total,
+    currency: "INR",
+    fareStatus: pin ? "PUBLISHED" : "ESTIMATED",
+    perKm: breakdown.perKm,
+    formula: pin ? `Owner-published fare (verified ${pin.verifiedAt})` : breakdown.formula
+  };
+}
+function buildFares(routeId, serviceType, distanceKm) {
+  return VEHICLES.reduce((acc, v) => {
+    acc[v] = deriveFare(routeId, v, serviceType, distanceKm);
+    return acc;
+  }, {});
+}
+var EXTRA_ALIASES = {
+  "chennai-pondicherry": ["puducherry", "pondy", "pondichery"],
+  "chennai-bangalore": ["bengaluru", "blr"],
+  "chennai-sricity": ["sri city", "sricity", "sri-city"],
+  "chennai-sullurupeta": ["sullurpet", "sullurpeta"],
+  "chennai-tirupati": ["tirumala", "tirupathi"],
+  "chennai-mahabalipuram": ["mamallapuram"],
+  "chennai-trichy": ["tiruchirappalli", "tiruchirapalli"],
+  "chennai-thiruvannamalai": ["tiruvannamalai"]
+};
+function routeFact(r) {
+  const routeId = toRouteId(r.id);
+  const path = canonicalPathForRouteId(r.id);
+  return {
+    factId: `FACT_${routeId}_ONEWAY`,
+    routeId,
+    origin: r.from,
+    destination: r.to,
+    aliases: [
+      r.id,
+      r.to.toLowerCase(),
+      ...EXTRA_ALIASES[r.id] ?? []
+    ],
+    serviceType: "outstation_oneway",
+    distanceKm: r.distance,
+    distanceType: "road_km_one_way",
+    duration: r.duration,
+    destinationType: r.destinationType,
+    canonicalUrl: absoluteUrl(path),
+    fares: buildFares(routeId, "outstation_oneway", r.distance),
+    inclusions: OUTSTATION_INCLUSIONS,
+    validFrom: RATE_CARD_VALID_FROM,
+    validUntil: null,
+    lastVerified: businessFacts.lastVerified,
+    status: isBlocked(routeId) ? "PENDING_VERIFICATION" : "ACTIVE",
+    confidence: isBlocked(routeId) ? "low" : "high",
+    source: CANONICAL_SOURCE
+  };
+}
+var AIRPORT_SERVICE_FACTS = [
+  {
+    routeId: "CHENNAI_AIRPORT_SRI_CITY",
+    origin: "Chennai International Airport (MAA)",
+    destination: "Sri City",
+    aliases: ["sri city airport", "maa to sri city", "chennai airport to sri city"],
+    distanceKm: 95,
+    duration: "2 hr 15 min",
+    path: "/chennai-airport-to-sri-city"
+  },
+  {
+    routeId: "CHENNAI_AIRPORT_PONDICHERRY",
+    origin: "Chennai International Airport (MAA)",
+    destination: "Pondicherry",
+    aliases: ["maa to pondicherry", "chennai airport to pondicherry", "airport to puducherry"],
+    distanceKm: 150,
+    duration: "3 hours",
+    path: "/chennai-airport-to-pondicherry-taxi"
+  }
+];
+function airportFact(a) {
+  return {
+    factId: `FACT_${a.routeId}_AIRPORT`,
+    routeId: a.routeId,
+    origin: a.origin,
+    destination: a.destination,
+    aliases: a.aliases,
+    serviceType: "airport_transfer",
+    distanceKm: a.distanceKm,
+    distanceType: "road_km_one_way",
+    duration: a.duration,
+    destinationType: "city",
+    canonicalUrl: absoluteUrl(a.path),
+    fares: buildFares(a.routeId, "airport_transfer", a.distanceKm),
+    inclusions: AIRPORT_INCLUSIONS,
+    validFrom: RATE_CARD_VALID_FROM,
+    validUntil: null,
+    lastVerified: businessFacts.lastVerified,
+    status: isBlocked(a.routeId) ? "PENDING_VERIFICATION" : "ACTIVE",
+    confidence: isBlocked(a.routeId) ? "low" : "high",
+    source: CANONICAL_SOURCE
+  };
+}
+var canonicalRouteFacts = [
+  ...allRoutes.map(routeFact),
+  ...AIRPORT_SERVICE_FACTS.map(airportFact)
+];
+var byRouteId = new Map(canonicalRouteFacts.map((f) => [f.routeId, f]));
+function resolveCanonicalFact(query) {
+  const q = query.trim().toLowerCase();
+  if (!q) return void 0;
+  const slug = q.replace(/\s+/g, "-");
+  return byRouteId.get(toRouteId(q)) || canonicalRouteFacts.find((f) => f.destination.toLowerCase() === q) || canonicalRouteFacts.find((f) => f.aliases.includes(q) || f.aliases.includes(slug)) || canonicalRouteFacts.find((f) => f.destination.toLowerCase().includes(q)) || canonicalRouteFacts.find((f) => f.aliases.some((a) => a.includes(slug)));
+}
+function fareSummary(fact) {
+  const label = (v) => {
+    const f = fact.fares[v];
+    return { amount: f.fare, currency: f.currency, display: `\u20B9${f.fare.toLocaleString("en-IN")}`, fareStatus: f.fareStatus };
+  };
+  return {
+    sedan: label("sedan"),
+    suv: label("suv"),
+    crysta: label("crysta"),
+    tempo: label("tempo")
+  };
+}
+
+// src/lib/mcp/tools/get-route-fare.ts
+var get_route_fare_default = defineTool3({
+  name: "get_route_fare",
+  title: "Get route fare estimate",
+  description: "Get fare estimates (sedan, SUV, Innova Crysta, tempo/maxi cab) for a Chennai \u2192 destination route by destination name.",
+  inputSchema: {
+    destination: z2.string().min(2).describe("Destination city/town, e.g. 'Pondicherry', 'Tirupati', 'Bangalore'.")
+  },
+  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  handler: ({ destination }) => {
+    const fact = resolveCanonicalFact(destination);
+    if (!fact) {
+      return {
+        content: [{
+          type: "text",
+          text: `No preset route found for "${destination}". Call +91 84282 97982 or WhatsApp for a custom quote.`
+        }],
+        isError: true
+      };
+    }
+    const fares = fareSummary(fact);
+    const result = {
+      factId: fact.factId,
+      routeId: fact.routeId,
+      route: `${fact.origin} \u2192 ${fact.destination}`,
+      distance: `${fact.distanceKm} km`,
+      distanceKm: fact.distanceKm,
+      distanceType: fact.distanceType,
+      duration: fact.duration,
+      destinationType: fact.destinationType,
+      serviceType: fact.serviceType,
+      fares: {
+        sedan: fares.sedan.display,
+        suv: fares.suv.display,
+        crysta: fares.crysta.display,
+        maxiCab: fares.tempo.display
+      },
+      fareStatus: fares.sedan.fareStatus,
+      fareDetail: fares,
+      inclusions: fact.inclusions,
+      status: fact.status,
+      note: fares.sedan.fareStatus === "ESTIMATED" ? "Calculated estimate from the live City Cabs rate engine (distance \xD7 per-km + driver allowance + operational charges). Tolls, permits, parking and GST are extra. Not a fixed published fare." : "Owner-published fixed fare. Tolls, permits, parking and GST are extra.",
+      bookingUrl: fact.canonicalUrl,
+      whatsapp: businessFacts.whatsapp,
+      provenance: provenance({
+        source: SOURCES.cityCabs,
+        verifiedAt: fact.lastVerified,
+        scope: `${fact.origin} \u2192 ${fact.destination} ${fares.sedan.fareStatus === "PUBLISHED" ? "published" : "estimated"} fare`,
+        confidence: fact.confidence,
+        canonicalUrl: fact.canonicalUrl,
+        ...fact.status === "PENDING_VERIFICATION" ? { note: "One or more commercial values for this route are awaiting owner re-verification." } : {}
+      })
+    };
+    return {
+      content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
+      structuredContent: result
+    };
+  }
+});
+
 // src/lib/mcp/tools/get-tariff.ts
+import { defineTool as defineTool4 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { z as z3 } from "npm:zod@^4.4.3";
 var rateSummary = (r) => ({
   perKm: r.perKm,
   driverBata: r.driverBata,
@@ -1571,7 +1775,7 @@ var search_routes_default = defineTool13({
 // src/lib/mcp/tools/compare-vehicle-options.ts
 import { defineTool as defineTool14 } from "npm:@lovable.dev/mcp-js@0.20.0";
 import { z as z5 } from "npm:zod@^4.4.3";
-var VEHICLES = [
+var VEHICLES2 = [
   { key: "sedan", label: "Sedan (Etios / Dzire / Xcent)", seats: "4 passengers" },
   { key: "suv", label: "SUV (Innova / Ertiga / Xylo)", seats: "6\u20137 passengers" },
   { key: "crysta", label: "Innova Crysta (premium)", seats: "6\u20137 passengers" },
@@ -1589,7 +1793,7 @@ var compare_vehicle_options_default = defineTool14({
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: ({ distanceKm, serviceType, days }) => {
     const service = serviceType ?? "outstation_oneway";
-    const options = VEHICLES.map((v) => {
+    const options = VEHICLES2.map((v) => {
       const base = { vehicle: v.key, name: v.label, capacity: v.seats };
       if (!distanceKm) return base;
       const fare = calculateFare({
