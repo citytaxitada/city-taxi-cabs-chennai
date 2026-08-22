@@ -2,6 +2,7 @@ import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
 import { allRoutes } from "../../../data/allRoutes";
 import { businessFacts } from "../../../data/businessFacts";
+import { fareSummary, resolveCanonicalFact } from "../../../data/canonicalFacts";
 import { SOURCES, factResult, withProvenance } from "../provenance";
 
 /** Strip origin phrasing so "Chennai Airport to Sri City" resolves to "sri city". */
@@ -49,19 +50,26 @@ export default defineTool({
       .filter((x) => x.score > 0)
       .sort((a, b) => b.score - a.score)
       .slice(0, limit ?? 5)
-      .map(({ r }) => ({
-        route: `${r.from} → ${r.to}`,
-        routeId: r.id,
-        distance: r.distanceDisplay,
-        duration: r.duration,
-        destinationType: r.destinationType,
-        fares: {
-          sedan: `₹${r.sedanFare.min}–₹${r.sedanFare.max}`,
-          suv: `₹${r.suvFare.min}–₹${r.suvFare.max}`,
-          maxiCab: `₹${r.maxiCabFare.min}–₹${r.maxiCabFare.max}`,
-        },
-        url: `https://cabschennai.in/chennai-to-${r.id.replace(/^chennai-/, "")}-taxi`,
-      }));
+      // Canonical commercial fact layer is the authority for fare + URL.
+      .map(({ r }) => {
+        const fact = resolveCanonicalFact(r.id);
+        const fares = fact ? fareSummary(fact) : null;
+        return {
+          route: `${r.from} → ${r.to}`,
+          routeId: fact?.routeId ?? r.id,
+          distance: fact ? `${fact.distanceKm} km` : r.distanceDisplay,
+          duration: r.duration,
+          destinationType: r.destinationType,
+          fares: {
+            sedan: fares?.sedan.display ?? null,
+            suv: fares?.suv.display ?? null,
+            maxiCab: fares?.tempo.display ?? null,
+          },
+          fareStatus: fares?.sedan.fareStatus ?? null,
+          url: fact?.canonicalUrl ?? null,
+        };
+      })
+      .filter((r) => r.url !== null);
 
     const data = {
       query,

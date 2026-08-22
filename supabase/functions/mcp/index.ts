@@ -113,7 +113,7 @@ var SOURCES = {
   googleBusinessProfile: src(
     "Google Business Profile",
     "third_party_platform",
-    "https://maps.google.com/?cid=15051048667743216335"
+    "https://maps.google.com/?cid=13392160875195607514"
   ),
   ownerProvided: src("City Cabs Chennai (owner-provided)", "owner_provided", null)
 };
@@ -671,48 +671,6 @@ var allRoutes = [
   { id: "chennai-arakkonam", from: "Chennai", to: "Arakkonam", distance: 70, distanceDisplay: "70 km", duration: "1.5 hours", destinationType: "city", sedanFare: { min: 1800, max: 2200 }, suvFare: { min: 2700, max: 3200 }, maxiCabFare: { min: 7e3, max: 8e3 }, hasDetailedInfo: false }
 ];
 
-// src/lib/mcp/tools/list-routes.ts
-var list_routes_default = defineTool2({
-  name: "list_routes",
-  title: "List outstation routes",
-  description: "List Chennai outstation routes with optional filtering by destination type or distance range.",
-  inputSchema: {
-    destinationType: z.enum(["pilgrimage", "beach", "hillstation", "city", "industrial"]).optional().describe("Filter by destination type."),
-    distanceRange: z.enum(["short", "medium", "long", "verylong"]).optional().describe("short=0-100km, medium=100-200km, long=200-400km, verylong=400+km."),
-    limit: z.number().int().positive().optional().describe("Max routes to return (default 25).")
-  },
-  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-  handler: ({ destinationType, distanceRange, limit }) => {
-    const inRange = (km, r) => !r || r === "short" && km <= 100 || r === "medium" && km > 100 && km <= 200 || r === "long" && km > 200 && km <= 400 || r === "verylong" && km > 400;
-    const filtered = allRoutes.filter((r) => !destinationType || r.destinationType === destinationType).filter((r) => inRange(r.distance, distanceRange)).slice(0, limit ?? 25).map((r) => ({
-      route: `Chennai \u2192 ${r.to}`,
-      distance: r.distanceDisplay,
-      duration: r.duration,
-      type: r.destinationType,
-      sedanFare: `\u20B9${r.sedanFare.min}\u2013\u20B9${r.sedanFare.max}`,
-      suvFare: `\u20B9${r.suvFare.min}\u2013\u20B9${r.suvFare.max}`,
-      url: `https://cabschennai.in/chennai-to-${r.id}-taxi`
-    }));
-    return {
-      content: [{ type: "text", text: JSON.stringify(filtered, null, 2) }],
-      structuredContent: {
-        count: filtered.length,
-        routes: filtered,
-        provenance: provenance({
-          source: SOURCES.cityCabs,
-          verifiedAt: businessFacts.lastVerified,
-          scope: "City Cabs published outstation route dataset",
-          canonicalUrl: `${businessFacts.website}/routes`
-        })
-      }
-    };
-  }
-});
-
-// src/lib/mcp/tools/get-route-fare.ts
-import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@0.20.0";
-import { z as z2 } from "npm:zod@^4.4.3";
-
 // src/lib/pricing.ts
 var normalizeVehicle = (v) => {
   const key = (v || "").toLowerCase().replace(/[- ]/g, "_");
@@ -1134,7 +1092,53 @@ function fareSummary(fact) {
   };
 }
 
+// src/lib/mcp/tools/list-routes.ts
+var list_routes_default = defineTool2({
+  name: "list_routes",
+  title: "List outstation routes",
+  description: "List Chennai outstation routes with optional filtering by destination type or distance range.",
+  inputSchema: {
+    destinationType: z.enum(["pilgrimage", "beach", "hillstation", "city", "industrial"]).optional().describe("Filter by destination type."),
+    distanceRange: z.enum(["short", "medium", "long", "verylong"]).optional().describe("short=0-100km, medium=100-200km, long=200-400km, verylong=400+km."),
+    limit: z.number().int().positive().optional().describe("Max routes to return (default 25).")
+  },
+  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  handler: ({ destinationType, distanceRange, limit }) => {
+    const inRange = (km, r) => !r || r === "short" && km <= 100 || r === "medium" && km > 100 && km <= 200 || r === "long" && km > 200 && km <= 400 || r === "verylong" && km > 400;
+    const filtered = allRoutes.filter((r) => !destinationType || r.destinationType === destinationType).filter((r) => inRange(r.distance, distanceRange)).slice(0, limit ?? 25).map((r) => {
+      const fact = resolveCanonicalFact(r.id);
+      const fares = fact ? fareSummary(fact) : null;
+      return {
+        routeId: fact?.routeId ?? null,
+        route: `Chennai \u2192 ${r.to}`,
+        distance: fact ? `${fact.distanceKm} km` : r.distanceDisplay,
+        duration: r.duration,
+        type: r.destinationType,
+        sedanFare: fares?.sedan.display ?? null,
+        suvFare: fares?.suv.display ?? null,
+        fareStatus: fares?.sedan.fareStatus ?? null,
+        url: fact?.canonicalUrl ?? null
+      };
+    }).filter((r) => r.url !== null);
+    return {
+      content: [{ type: "text", text: JSON.stringify(filtered, null, 2) }],
+      structuredContent: {
+        count: filtered.length,
+        routes: filtered,
+        provenance: provenance({
+          source: SOURCES.cityCabs,
+          verifiedAt: businessFacts.lastVerified,
+          scope: "City Cabs published outstation route dataset",
+          canonicalUrl: `${businessFacts.website}/routes`
+        })
+      }
+    };
+  }
+});
+
 // src/lib/mcp/tools/get-route-fare.ts
+import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { z as z2 } from "npm:zod@^4.4.3";
 var get_route_fare_default = defineTool3({
   name: "get_route_fare",
   title: "Get route fare estimate",
@@ -1734,19 +1738,24 @@ var search_routes_default = defineTool13({
       else if (needle && needle.includes(to)) score = 55;
       else if (slug && r.id.includes(slug)) score = 50;
       return { r, score };
-    }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score).slice(0, limit ?? 5).map(({ r }) => ({
-      route: `${r.from} \u2192 ${r.to}`,
-      routeId: r.id,
-      distance: r.distanceDisplay,
-      duration: r.duration,
-      destinationType: r.destinationType,
-      fares: {
-        sedan: `\u20B9${r.sedanFare.min}\u2013\u20B9${r.sedanFare.max}`,
-        suv: `\u20B9${r.suvFare.min}\u2013\u20B9${r.suvFare.max}`,
-        maxiCab: `\u20B9${r.maxiCabFare.min}\u2013\u20B9${r.maxiCabFare.max}`
-      },
-      url: `https://cabschennai.in/chennai-to-${r.id.replace(/^chennai-/, "")}-taxi`
-    }));
+    }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score).slice(0, limit ?? 5).map(({ r }) => {
+      const fact = resolveCanonicalFact(r.id);
+      const fares = fact ? fareSummary(fact) : null;
+      return {
+        route: `${r.from} \u2192 ${r.to}`,
+        routeId: fact?.routeId ?? r.id,
+        distance: fact ? `${fact.distanceKm} km` : r.distanceDisplay,
+        duration: r.duration,
+        destinationType: r.destinationType,
+        fares: {
+          sedan: fares?.sedan.display ?? null,
+          suv: fares?.suv.display ?? null,
+          maxiCab: fares?.tempo.display ?? null
+        },
+        fareStatus: fares?.sedan.fareStatus ?? null,
+        url: fact?.canonicalUrl ?? null
+      };
+    }).filter((r) => r.url !== null);
     const data = {
       query,
       interpretedDestination: needle || null,
