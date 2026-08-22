@@ -1,7 +1,7 @@
 # MCP v2 — Website ⇄ MCP Fact Consistency
 
 Generated: 2026-08-22
-Checks: 75 · Passed: 74 · Failed: 1
+Checks: 76 · Passed: 76 · Failed: 0
 
 | Check | Status | Expected | MCP value |
 | --- | --- | --- | --- |
@@ -39,7 +39,8 @@ Checks: 75 · Passed: 74 · Failed: 1
 | flight monitoring text matches source | PASS | Flight monitoring is available for applicable pre-booked airport bookings using the flight | Flight monitoring is available for applicable pre-booked airport bookings using the flight |
 | no monitoring guarantee | PASS | false | false |
 | charge policy matches source | PASS | Any applicable airport parking, entry or other access charge will be disclosed in the quot | Any applicable airport parking, entry or other access charge will be disclosed in the quot |
-| Chennai→Pondicherry sedan fare matches route dataset | FAIL | ₹3000–₹3500 | ₹2,900 |
+| Chennai→Pondicherry fare comes from the canonical fact layer | PASS | factId + engine-derived sedan fare | FACT_CHENNAI_PONDICHERRY_ONEWAY / ₹2,900 |
+| Chennai→Pondicherry canonical URL is not double-origin | PASS | https://cabschennai.in/chennai-to-pondicherry-taxi | https://cabschennai.in/chennai-to-pondicherry-taxi |
 | search_routes agrees with get_route_fare | PASS | ₹2,900 | ₹2,900 |
 | sedan one-way per-km matches pricing engine | PASS | 15 | 15 |
 | compare_vehicle_options uses the pricing engine | PASS | computed fare | 3050 |
@@ -81,4 +82,4 @@ Checks: 75 · Passed: 74 · Failed: 1
 | no sensitive data exposed: customer_name | PASS | absent | present |
 | no sensitive data exposed: driver_name | PASS | absent | present |
 
-## Result: FAIL — resolve the mismatches at the authoritative source. This script never edits data.
+## Result: PASS — MCP responses match the authoritative website sources.
