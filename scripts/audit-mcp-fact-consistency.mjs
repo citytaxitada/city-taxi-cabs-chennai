@@ -133,14 +133,25 @@ async function main() {
   record("charge policy matches source", airportService.data.chargePolicy === siteCharge, siteCharge, airportService.data.chargePolicy);
 
   // ── Route fares ──────────────────────────────────────────────────────────
+  // Fares are no longer read from the hardcoded bands in allRoutes.ts. The
+  // canonical commercial fact layer (src/data/canonicalFacts.ts) is the single
+  // authority; deep fare/URL equality is asserted by
+  // scripts/audit-commercial-facts.mjs. Here we only assert the MCP is wired
+  // to that layer and never string-builds a route URL.
   const fare = (await callTool(mcp, "get_route_fare", { destination: "Pondicherry" })).structured;
-  const pondySedan = routesSrc.match(/id:\s*'chennai-pondicherry'[\s\S]*?sedanFare:\s*\{\s*min:\s*(\d+),\s*max:\s*(\d+)/);
   record(
-    "Chennai→Pondicherry sedan fare matches route dataset",
-    pondySedan ? fare.fares.sedan === `₹${pondySedan[1]}–₹${pondySedan[2]}` : false,
-    pondySedan ? `₹${pondySedan[1]}–₹${pondySedan[2]}` : "not found",
-    fare.fares?.sedan,
+    "Chennai→Pondicherry fare comes from the canonical fact layer",
+    Boolean(fare.factId) && fare.fareDetail?.sedan?.display === fare.fares?.sedan,
+    "factId + engine-derived sedan fare",
+    `${fare.factId} / ${fare.fares?.sedan}`,
   );
+  record(
+    "Chennai→Pondicherry canonical URL is not double-origin",
+    fare.bookingUrl === "https://cabschennai.in/chennai-to-pondicherry-taxi",
+    "https://cabschennai.in/chennai-to-pondicherry-taxi",
+    fare.bookingUrl,
+  );
+
   const search = (await callTool(mcp, "search_routes", { query: "Chennai Airport to Pondicherry" })).structured;
   record(
     "search_routes agrees with get_route_fare",
