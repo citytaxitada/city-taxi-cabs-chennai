@@ -1,0 +1,6 @@
+route,route_id,canonical_url,fare,distance_km,vehicle,trip_type,toll,permit,gst,parking,bata,fare_status,status
+Chennai → Pondicherry,CHENNAI_PONDICHERRY,https://cabschennai.in/chennai-to-pondicherry-taxi,2900,150,sedan,outstation_oneway,extra,extra,extra,extra,included,ESTIMATED,PENDING_VERIFICATION
+Chennai → Gummidipoondi,CHENNAI_GUMMIDIPOONDI,https://cabschennai.in/chennai-to-gummidipoondi-taxi,2600,60,sedan,outstation_oneway,extra,extra,extra,extra,included,ESTIMATED,ACTIVE
+Chennai International Airport (MAA) → Sri City,CHENNAI_AIRPORT_SRI_CITY,https://cabschennai.in/chennai-airport-to-sri-city,2300,95,sedan,airport_transfer,extra,extra,extra,extra,included,ESTIMATED,PENDING_VERIFICATION
+Chennai → Tirupati,CHENNAI_TIRUPATI,https://cabschennai.in/chennai-to-tirupati-taxi,2675,135,sedan,outstation_oneway,extra,extra,extra,extra,included,ESTIMATED,ACTIVE
+Chennai → Nellore,CHENNAI_NELLORE,https://cabschennai.in/chennai-to-nellore-taxi,3350,180,sedan,outstation_oneway,extra,extra,extra,extra,included,ESTIMATED,ACTIVE
