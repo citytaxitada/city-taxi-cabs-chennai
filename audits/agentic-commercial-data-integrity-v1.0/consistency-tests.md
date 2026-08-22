@@ -1,8 +1,8 @@
 # Canonical Commercial Fact Consistency — test run
 
-Generated: 2026-08-22T15:54:40.040Z
+Generated: 2026-08-22T15:54:52.227Z
 
-BLOCKING checks: 38/41 passed
+BLOCKING checks: 41/41 passed
 REPORTED findings (owner decision required, non-blocking unless STRICT=1): 14
 
 ## Blocking checks
@@ -29,9 +29,9 @@ REPORTED findings (owner decision required, non-blocking unless STRICT=1): 14
 | MCP distance matches record (CHENNAI_GUMMIDIPOONDI) | PASS | 60 | 60 |
 | MCP sedan fare matches record (CHENNAI_GUMMIDIPOONDI) | PASS | 2600 | 2600 |
 | MCP labels fare status (CHENNAI_GUMMIDIPOONDI) | PASS | ESTIMATED | ESTIMATED |
-| MCP canonical URL matches record (CHENNAI_AIRPORT_SRI_CITY) | **FAIL** | https://cabschennai.in/chennai-airport-to-sri-city | https://cabschennai.in/chennai-to-sricity-taxi |
-| MCP distance matches record (CHENNAI_AIRPORT_SRI_CITY) | **FAIL** | 95 | 100 |
-| MCP sedan fare matches record (CHENNAI_AIRPORT_SRI_CITY) | **FAIL** | 2300 | 2600 |
+| MCP canonical URL matches record (CHENNAI_AIRPORT_SRI_CITY) | PASS | https://cabschennai.in/chennai-airport-to-sri-city | https://cabschennai.in/chennai-airport-to-sri-city |
+| MCP distance matches record (CHENNAI_AIRPORT_SRI_CITY) | PASS | 95 | 95 |
+| MCP sedan fare matches record (CHENNAI_AIRPORT_SRI_CITY) | PASS | 2300 | 2300 |
 | MCP labels fare status (CHENNAI_AIRPORT_SRI_CITY) | PASS | ESTIMATED | ESTIMATED |
 | MCP canonical URL matches record (CHENNAI_TIRUPATI) | PASS | https://cabschennai.in/chennai-to-tirupati-taxi | https://cabschennai.in/chennai-to-tirupati-taxi |
 | MCP distance matches record (CHENNAI_TIRUPATI) | PASS | 135 | 135 |

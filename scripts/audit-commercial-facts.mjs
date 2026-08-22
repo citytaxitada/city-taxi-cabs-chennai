@@ -44,6 +44,11 @@ const rec = (bucket, name, pass, expected, actual) =>
 
 const RETIRED_CID = "15051048667743216335";
 
+/** Natural-language query an agent would use for each mandatory route. */
+const QUERY_FOR = {
+  CHENNAI_AIRPORT_SRI_CITY: "chennai airport to sri city",
+};
+
 const MANDATORY = [
   "CHENNAI_PONDICHERRY",
   "CHENNAI_GUMMIDIPOONDI",
@@ -136,7 +141,9 @@ async function main() {
   for (const id of MANDATORY) {
     const fact = canonical.getCanonicalFact(id);
     if (!fact) continue;
-    const query = fact.destination;
+    // Query the tool the way an agent would name the trip; the airport leg has
+    // its own record and must not be shadowed by the outstation Sri City route.
+    const query = QUERY_FOR[id] ?? fact.destination;
     const out = (await callTool(mcp, "get_route_fare", { destination: query })).structured;
     rec(blocking, `MCP canonical URL matches record (${id})`, out?.bookingUrl === fact.canonicalUrl, fact.canonicalUrl, out?.bookingUrl);
     rec(blocking, `MCP distance matches record (${id})`, out?.distanceKm === fact.distanceKm, fact.distanceKm, out?.distanceKm);
