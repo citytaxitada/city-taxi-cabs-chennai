@@ -75,7 +75,7 @@
       {
         "name": "get_route_fare",
         "title": "Get route fare estimate",
-        "description": "Get fare estimates (sedan, SUV, maxi cab) for a Chennai → destination route by destination name.",
+        "description": "Get fare estimates (sedan, SUV, Innova Crysta, tempo/maxi cab) for a Chennai → destination route by destination name.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,

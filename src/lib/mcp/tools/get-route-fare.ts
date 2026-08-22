@@ -1,24 +1,23 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
-import { allRoutes } from "../../../data/allRoutes";
 import { businessFacts } from "../../../data/businessFacts";
+import { fareSummary, resolveCanonicalFact } from "../../../data/canonicalFacts";
 import { SOURCES, provenance } from "../provenance";
 
 export default defineTool({
   name: "get_route_fare",
   title: "Get route fare estimate",
-  description: "Get fare estimates (sedan, SUV, maxi cab) for a Chennai → destination route by destination name.",
+  description: "Get fare estimates (sedan, SUV, Innova Crysta, tempo/maxi cab) for a Chennai → destination route by destination name.",
   inputSchema: {
     destination: z.string().min(2).describe("Destination city/town, e.g. 'Pondicherry', 'Tirupati', 'Bangalore'."),
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: ({ destination }) => {
-    const q = destination.trim().toLowerCase();
-    const match =
-      allRoutes.find((r) => r.to.toLowerCase() === q) ||
-      allRoutes.find((r) => r.to.toLowerCase().includes(q) || r.id.includes(q.replace(/\s+/g, "-")));
+    // Canonical commercial fact layer — single authority for identity, URL,
+    // distance, fare and inclusions. Never string-build a route URL here.
+    const fact = resolveCanonicalFact(destination);
 
-    if (!match) {
+    if (!fact) {
       return {
         content: [{
           type: "text",
@@ -28,24 +27,42 @@ export default defineTool({
       };
     }
 
+    const fares = fareSummary(fact);
     const result = {
-      route: `Chennai → ${match.to}`,
-      distance: match.distanceDisplay,
-      duration: match.duration,
-      destinationType: match.destinationType,
+      factId: fact.factId,
+      routeId: fact.routeId,
+      route: `${fact.origin} → ${fact.destination}`,
+      distance: `${fact.distanceKm} km`,
+      distanceKm: fact.distanceKm,
+      distanceType: fact.distanceType,
+      duration: fact.duration,
+      destinationType: fact.destinationType,
+      serviceType: fact.serviceType,
       fares: {
-        sedan: `₹${match.sedanFare.min}–₹${match.sedanFare.max}`,
-        suv: `₹${match.suvFare.min}–₹${match.suvFare.max}`,
-        maxiCab: `₹${match.maxiCabFare.min}–₹${match.maxiCabFare.max}`,
+        sedan: fares.sedan.display,
+        suv: fares.suv.display,
+        crysta: fares.crysta.display,
+        maxiCab: fares.tempo.display,
       },
-      note: "Estimates include base fare + driver bata. Tolls, permits, parking extra.",
-      bookingUrl: `https://cabschennai.in/chennai-to-${match.id}-taxi`,
+      fareStatus: fares.sedan.fareStatus,
+      fareDetail: fares,
+      inclusions: fact.inclusions,
+      status: fact.status,
+      note:
+        fares.sedan.fareStatus === "ESTIMATED"
+          ? "Calculated estimate from the live City Cabs rate engine (distance × per-km + driver allowance + operational charges). Tolls, permits, parking and GST are extra. Not a fixed published fare."
+          : "Owner-published fixed fare. Tolls, permits, parking and GST are extra.",
+      bookingUrl: fact.canonicalUrl,
       whatsapp: businessFacts.whatsapp,
       provenance: provenance({
         source: SOURCES.cityCabs,
-        verifiedAt: businessFacts.lastVerified,
-        scope: `Chennai → ${match.to} published fare estimate`,
-        canonicalUrl: `https://cabschennai.in/chennai-to-${match.id}-taxi`,
+        verifiedAt: fact.lastVerified,
+        scope: `${fact.origin} → ${fact.destination} ${fares.sedan.fareStatus === "PUBLISHED" ? "published" : "estimated"} fare`,
+        confidence: fact.confidence,
+        canonicalUrl: fact.canonicalUrl,
+        ...(fact.status === "PENDING_VERIFICATION"
+          ? { note: "One or more commercial values for this route are awaiting owner re-verification." }
+          : {}),
       }),
     };
 

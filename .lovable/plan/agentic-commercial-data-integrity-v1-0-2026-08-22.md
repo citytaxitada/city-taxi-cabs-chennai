@@ -18,6 +18,7 @@ New build/server-only module `src/data/canonicalFacts.ts` — a registry of cano
 Per record: `factId`, `routeId` (e.g. `CHENNAI_PONDICHERRY`), `origin`, `destination`, `aliases[]`, `serviceType`, `distanceKm`, `distanceType`, `canonicalUrl`, per-vehicle `fare` + `fareStatus` (`PUBLISHED` | `ESTIMATED`), inclusions (`toll/permit/gst/parking/driverBata`), `validFrom`, `lastVerified`, `status`, `confidence`, `source`.
 
 Authority rules:
+
 - Fares are **derived** from `pricing.ts` via the same helper shape `fareDestinations.ts` uses — no fare literals in the registry. Derived fares are labelled `ESTIMATED` unless the record pins an owner-published figure, which is labelled `PUBLISHED`.
 - `canonicalUrl` is taken from an explicit field validated against the route table in `src/App.tsx` (via existing `scripts/lib/route-inventory.mjs`) — never string-built.
 - `allRoutes.ts` stays as the UI filtering/browse dataset but stops being a fare authority for MCP; its records are keyed to canonical `routeId`s.
@@ -61,4 +62,93 @@ WebMCP, new MCP tools, registry publication, `ai-catalog.json`, new schema types
 Two facts cannot be resolved from the repository and will stay blocked until you confirm them:
 
 1. Chennai → Pondicherry: **150 km or 160 km**, and published sedan one-way **₹3,000 or ₹3,200**.
-2. Chennai Airport → Sri City sedan one-way: is the visible **₹2,800–₹3,300** card obsolete against the ₹3,000 used in meta and FAQ JSON-LD?
+2. Chennai Airport → Sri City sedan one-way: is the visible **₹2,800–₹3,300** card obsolete against the ₹3,000 used in meta and FAQ JSON-LD?  
+  
+One thing I would change before execution
+  There is a subtle conflict in the current plan:
+  > `audit-commercial-facts.mjs` is wired into `prebuild`
+  while the two unresolved commercial facts are intentionally allowed to remain `UNRESOLVED_COMMERCIAL_FACT`.
+  If the validator treats unresolved facts as a **build failure**, then the production build will remain blocked until you answer the two questions.
+  That is not necessarily wrong, but it should be explicit.
+  I recommend this rule:
+  ```
+  UNRESOLVED_COMMERCIAL_FACT
+  ```
+          ↓
+  Production build
+          ↓
+  FAIL
+  **unless** the project deliberately supports an audit-only mode.
+  In other words, don't create a situation where Lovable says "implementation complete" while the production build is actually expected to fail.
+  ### The only decisions you need to make
+  #### 1. Chennai → Pondicherry
+  Please confirm the authoritative current values:
+  **Distance:** 150 km OR 160 km
+  **Published sedan one-way fare:** ₹3,000 OR ₹3,200
+  And ideally also confirm whether the published fare is:
+  -   
+  toll included  
+
+  -   
+  permit included  
+
+  -   
+  GST included  
+
+  -   
+  parking included  
+
+  -   
+  driver bata included  
+
+  because the canonical record is intended to carry those attributes too.
+  #### 2. Chennai Airport → Sri City
+  Confirm whether:
+  > **Sedan One-Way ₹2,800–₹3,300**
+  is obsolete and should be replaced by the current **₹3,000** value already appearing in meta/FAQ.
+  I would prefer a definitive answer such as:
+  > Pondicherry: 160 km; sedan one-way ₹3,200; toll/GST/permit/bata included; parking excluded.
+  and:
+  > Chennai Airport → Sri City sedan one-way: ₹3,000; the ₹2,800–₹3,300 card is obsolete.
+  ### One additional safeguard
+  Tell Lovable that **until those confirmations are supplied, it must not edit those values or mark them PUBLISHED**.
+  Everything else in the proposed Phase A can proceed safely:
+  -   
+  canonical layer  
+
+  -   
+  route IDs  
+
+  -   
+  canonical URL mapping  
+
+  -   
+  MCP provenance correction  
+
+  -   
+  retired CID removal  
+
+  -   
+  removal of `allRoutes.ts` as MCP pricing authority  
+
+  -   
+  consistency validator  
+
+  -   
+  tests  
+
+  -   
+  performance verification  
+
+  -   
+  reports  
+
+  But the two unresolved commercial facts should remain blocked exactly as your plan specifies.
+  ### My approval status
+  **Architecture: ✅ Approved**
+  **Implementation scope: ✅ Approved**
+  **Performance constraints: ✅ Approved**
+  **MCP safety: ✅ Approved**
+  **Validator design: ✅ Approved**
+  **Production execution: ⛔ Waiting only for the two commercial confirmations**
+  Once those two values are confirmed, this is essentially ready to hand to Lovable as the Phase A production implementation.

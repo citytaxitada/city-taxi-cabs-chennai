@@ -43,7 +43,7 @@ export const SOURCES = {
   googleBusinessProfile: src(
     "Google Business Profile",
     "third_party_platform",
-    "https://maps.google.com/?cid=15051048667743216335",
+    "https://maps.google.com/?cid=13392160875195607514",
   ),
   ownerProvided: src("City Cabs Chennai (owner-provided)", "owner_provided", null),
 } as const;

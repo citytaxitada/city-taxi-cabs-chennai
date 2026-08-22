@@ -2,6 +2,7 @@ import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
 import { allRoutes, type DestinationType, type DistanceRange } from "../../../data/allRoutes";
 import { businessFacts } from "../../../data/businessFacts";
+import { fareSummary, resolveCanonicalFact } from "../../../data/canonicalFacts";
 import { SOURCES, provenance } from "../provenance";
 
 export default defineTool({
@@ -32,15 +33,24 @@ export default defineTool({
       .filter((r) => (!destinationType || r.destinationType === (destinationType as DestinationType)))
       .filter((r) => inRange(r.distance, distanceRange as DistanceRange | undefined))
       .slice(0, limit ?? 25)
-      .map((r) => ({
-        route: `Chennai → ${r.to}`,
-        distance: r.distanceDisplay,
-        duration: r.duration,
-        type: r.destinationType,
-        sedanFare: `₹${r.sedanFare.min}–₹${r.sedanFare.max}`,
-        suvFare: `₹${r.suvFare.min}–₹${r.suvFare.max}`,
-        url: `https://cabschennai.in/chennai-to-${r.id}-taxi`,
-      }));
+      // Canonical commercial fact layer supplies fare + URL. Never string-build
+      // a route URL from an id (that produced /chennai-to-chennai-*-taxi).
+      .map((r) => {
+        const fact = resolveCanonicalFact(r.id);
+        const fares = fact ? fareSummary(fact) : null;
+        return {
+          routeId: fact?.routeId ?? null,
+          route: `Chennai → ${r.to}`,
+          distance: fact ? `${fact.distanceKm} km` : r.distanceDisplay,
+          duration: r.duration,
+          type: r.destinationType,
+          sedanFare: fares?.sedan.display ?? null,
+          suvFare: fares?.suv.display ?? null,
+          fareStatus: fares?.sedan.fareStatus ?? null,
+          url: fact?.canonicalUrl ?? null,
+        };
+      })
+      .filter((r) => r.url !== null);
 
     return {
       content: [{ type: "text", text: JSON.stringify(filtered, null, 2) }],
