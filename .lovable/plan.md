@@ -156,4 +156,4 @@ Direction stays `canonicalFacts → booking` and `canonicalFacts + authority →
 
 ## 15. Final Recommendation
 
-**REQUIRES DECISION BEFORE BUILD** — three owner decisions gate implementation: Telangana's regional status, whether Pondicherry and Nellore are promoted to CORE_CORRIDOR, and whether the intent layer is exposed through `get_service_area` or kept internal.
+**APPROVED FOR NARROW BUILD.** Scope: remove Telangana, keep the four existing core corridors, keep Pondicherry and Nellore as SUPPORTED_DESTINATION, add internal `regionalIntents.ts` with forward/reverse/local/near-me semantics, extend the validator, regenerate v1.1 reports. No MCP intent exposure, no client, booking or commercial change, no knowledge-pack work.
