@@ -149,6 +149,37 @@ const hasRoute = (id: string) => factById.has(id);
 const factUrl = (id: string): string | null => factById.get(id)?.canonicalUrl ?? null;
 const pathOf = (url: string | null) => (url ? url.replace(businessFacts.website, "") : null);
 
+/**
+ * Verified City Cabs physical operating locations, read from the business
+ * record. Never hand-listed here: if `businessFacts.branches` drops a record,
+ * the flag disappears with it. The head office is excluded — Chennai's CORE
+ * status already carries it.
+ */
+const branchByPlace = new Map(
+  businessFacts.branches
+    .filter((b) => b.role !== "hq")
+    .flatMap((b) => [
+      [b.locality.toLowerCase(), b] as const,
+      [b.city.toLowerCase(), b] as const,
+    ]),
+);
+
+/**
+ * A physical operating location is an OPERATIONAL fact, not a classification.
+ * It never promotes a node (see validator: "physical presence never implies
+ * CORE").
+ */
+function physicalOperatingLocationFor(
+  place: string,
+): Pick<RegionalAuthorityNode, "physicalOperatingLocation" | "physicalOperatingLocationSource"> {
+  const branch = branchByPlace.get(place.toLowerCase());
+  if (!branch) return { physicalOperatingLocation: false };
+  return {
+    physicalOperatingLocation: true,
+    physicalOperatingLocationSource: `src/data/businessFacts.ts#branches ("${branch.name}", ${branch.locality}, ${branch.state})`,
+  };
+}
+
 /** Service types implied by a canonical fact's own serviceType — never by geography. */
 function serviceTypesFor(fact: CanonicalRouteFact): AuthorityServiceType[] {
   switch (fact.serviceType) {
