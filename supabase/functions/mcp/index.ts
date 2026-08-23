@@ -1522,7 +1522,18 @@ var CORRIDOR_SEEDS = [
       "src/data/forwardRouteKnowledge.ts (industrial visitor intelligence layer)",
       "src/data/knowledgeEvidence.ts (Gummidipoondi verified fact block, 2026-08-16)"
     ],
-    extraServiceTypes: ["GROUP_TRANSPORT", "ROUND_TRIP"]
+    extraServiceTypes: ["GROUP_TRANSPORT", "ROUND_TRIP"],
+    directionality: {
+      forwardStatus: "VERIFIED",
+      reverseStatus: "VERIFIED",
+      forwardRouteId: "CHENNAI_GUMMIDIPOONDI",
+      reverseRouteId: null,
+      reversePath: "/gummidipoondi-to-chennai-taxi",
+      evidenceSources: [
+        "canonicalFact:CHENNAI_GUMMIDIPOONDI",
+        "route:/gummidipoondi-to-chennai-taxi (registered in src/App.tsx)"
+      ]
+    }
   },
   {
     id: "corridor:chennai-sricity",
@@ -1540,7 +1551,18 @@ var CORRIDOR_SEEDS = [
       "src/data/sriCityHubPages.ts",
       "src/data/reverseRouteContent.ts#sricity-to-chennai-taxi (v3.1)"
     ],
-    extraServiceTypes: ["AIRPORT_TRANSFER", "GROUP_TRANSPORT", "ROUND_TRIP"]
+    extraServiceTypes: ["AIRPORT_TRANSFER", "GROUP_TRANSPORT", "ROUND_TRIP"],
+    directionality: {
+      forwardStatus: "VERIFIED",
+      reverseStatus: "VERIFIED",
+      forwardRouteId: "CHENNAI_SRICITY",
+      reverseRouteId: null,
+      reversePath: "/sricity-to-chennai-taxi",
+      evidenceSources: [
+        "canonicalFact:CHENNAI_SRICITY",
+        "route:/sricity-to-chennai-taxi (registered in src/App.tsx)"
+      ]
+    }
   },
   {
     id: "corridor:chennai-tada",
@@ -1554,7 +1576,18 @@ var CORRIDOR_SEEDS = [
       "route:/tada-to-chennai-taxi (reverse knowledge asset v3.1)",
       "src/data/reverseRouteContent.ts#tada-to-chennai-taxi"
     ],
-    extraServiceTypes: ["ROUND_TRIP"]
+    extraServiceTypes: ["ROUND_TRIP"],
+    directionality: {
+      forwardStatus: "VERIFIED",
+      reverseStatus: "VERIFIED",
+      forwardRouteId: "CHENNAI_TADA",
+      reverseRouteId: null,
+      reversePath: "/tada-to-chennai-taxi",
+      evidenceSources: [
+        "canonicalFact:CHENNAI_TADA",
+        "route:/tada-to-chennai-taxi (registered in src/App.tsx)"
+      ]
+    }
   },
   {
     id: "corridor:chennai-sullurupeta",
@@ -1569,7 +1602,18 @@ var CORRIDOR_SEEDS = [
       "route:/sullurupeta-to-chennai-taxi (reverse knowledge asset v3.1)",
       "src/data/reverseRouteContent.ts#sullurupeta-to-chennai-taxi"
     ],
-    extraServiceTypes: ["ROUND_TRIP", "GROUP_TRANSPORT"]
+    extraServiceTypes: ["ROUND_TRIP", "GROUP_TRANSPORT"],
+    directionality: {
+      forwardStatus: "VERIFIED",
+      reverseStatus: "VERIFIED",
+      forwardRouteId: "CHENNAI_SULLURUPETA",
+      reverseRouteId: null,
+      reversePath: "/sullurupeta-to-chennai-taxi",
+      evidenceSources: [
+        "canonicalFact:CHENNAI_SULLURUPETA",
+        "route:/sullurupeta-to-chennai-taxi (registered in src/App.tsx)"
+      ]
+    }
   }
 ];
 var coreCorridors = CORRIDOR_SEEDS.map((seed) => {
@@ -1593,7 +1637,8 @@ var coreCorridors = CORRIDOR_SEEDS.map((seed) => {
     lastVerified: AUTHORITY_VERIFIED_AT,
     status: "ACTIVE",
     origin: seed.origin,
-    destination: seed.destination
+    destination: seed.destination,
+    directionality: seed.directionality
   };
 });
 var DESTINATION_STATE = {

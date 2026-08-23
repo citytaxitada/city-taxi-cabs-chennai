@@ -61,6 +61,23 @@ export type AuthorityServiceType =
 
 export type AuthorityStatus = "ACTIVE" | "NOT_CLAIMED";
 
+export type DirectionStatus = "VERIFIED" | "PARTIAL" | "UNVERIFIED";
+
+/**
+ * Directional evidence for a corridor. Reverse evidence is NEVER inferred from
+ * the forward route: it requires its own canonical route id and/or a
+ * registered reverse surface in src/App.tsx.
+ */
+export interface CorridorDirectionality {
+  forwardStatus: DirectionStatus;
+  reverseStatus: DirectionStatus;
+  forwardRouteId: string | null;
+  reverseRouteId: string | null;
+  /** Registered reverse page path (src/App.tsx), when one exists. */
+  reversePath: string | null;
+  evidenceSources: string[];
+}
+
 export interface RegionalAuthorityNode {
   id: string;
   name: string;
@@ -82,6 +99,8 @@ export interface RegionalAuthorityNode {
   destination?: string;
   /** Why the node is not claimed (NOT_CLAIMED only). */
   gapReason?: string;
+  /** Directional evidence — present only for type === "corridor". */
+  directionality?: CorridorDirectionality;
 }
 
 export const AUTHORITY_VERIFIED_AT = "2026-08-23";
@@ -186,6 +205,7 @@ interface CorridorSeed {
   routeIds: string[];
   evidenceSources: string[];
   extraServiceTypes?: AuthorityServiceType[];
+  directionality: CorridorDirectionality;
 }
 
 const CORRIDOR_SEEDS: CorridorSeed[] = [
@@ -204,6 +224,17 @@ const CORRIDOR_SEEDS: CorridorSeed[] = [
       "src/data/knowledgeEvidence.ts (Gummidipoondi verified fact block, 2026-08-16)",
     ],
     extraServiceTypes: ["GROUP_TRANSPORT", "ROUND_TRIP"],
+    directionality: {
+      forwardStatus: "VERIFIED",
+      reverseStatus: "VERIFIED",
+      forwardRouteId: "CHENNAI_GUMMIDIPOONDI",
+      reverseRouteId: null,
+      reversePath: "/gummidipoondi-to-chennai-taxi",
+      evidenceSources: [
+        "canonicalFact:CHENNAI_GUMMIDIPOONDI",
+        "route:/gummidipoondi-to-chennai-taxi (registered in src/App.tsx)",
+      ],
+    },
   },
   {
     id: "corridor:chennai-sricity",
@@ -222,6 +253,17 @@ const CORRIDOR_SEEDS: CorridorSeed[] = [
       "src/data/reverseRouteContent.ts#sricity-to-chennai-taxi (v3.1)",
     ],
     extraServiceTypes: ["AIRPORT_TRANSFER", "GROUP_TRANSPORT", "ROUND_TRIP"],
+    directionality: {
+      forwardStatus: "VERIFIED",
+      reverseStatus: "VERIFIED",
+      forwardRouteId: "CHENNAI_SRICITY",
+      reverseRouteId: null,
+      reversePath: "/sricity-to-chennai-taxi",
+      evidenceSources: [
+        "canonicalFact:CHENNAI_SRICITY",
+        "route:/sricity-to-chennai-taxi (registered in src/App.tsx)",
+      ],
+    },
   },
   {
     id: "corridor:chennai-tada",
@@ -236,6 +278,17 @@ const CORRIDOR_SEEDS: CorridorSeed[] = [
       "src/data/reverseRouteContent.ts#tada-to-chennai-taxi",
     ],
     extraServiceTypes: ["ROUND_TRIP"],
+    directionality: {
+      forwardStatus: "VERIFIED",
+      reverseStatus: "VERIFIED",
+      forwardRouteId: "CHENNAI_TADA",
+      reverseRouteId: null,
+      reversePath: "/tada-to-chennai-taxi",
+      evidenceSources: [
+        "canonicalFact:CHENNAI_TADA",
+        "route:/tada-to-chennai-taxi (registered in src/App.tsx)",
+      ],
+    },
   },
   {
     id: "corridor:chennai-sullurupeta",
@@ -251,6 +304,17 @@ const CORRIDOR_SEEDS: CorridorSeed[] = [
       "src/data/reverseRouteContent.ts#sullurupeta-to-chennai-taxi",
     ],
     extraServiceTypes: ["ROUND_TRIP", "GROUP_TRANSPORT"],
+    directionality: {
+      forwardStatus: "VERIFIED",
+      reverseStatus: "VERIFIED",
+      forwardRouteId: "CHENNAI_SULLURUPETA",
+      reverseRouteId: null,
+      reversePath: "/sullurupeta-to-chennai-taxi",
+      evidenceSources: [
+        "canonicalFact:CHENNAI_SULLURUPETA",
+        "route:/sullurupeta-to-chennai-taxi (registered in src/App.tsx)",
+      ],
+    },
   },
 ];
 
@@ -276,6 +340,7 @@ export const coreCorridors: RegionalAuthorityNode[] = CORRIDOR_SEEDS.map((seed) 
     status: "ACTIVE" as const,
     origin: seed.origin,
     destination: seed.destination,
+    directionality: seed.directionality,
   };
 });
 
