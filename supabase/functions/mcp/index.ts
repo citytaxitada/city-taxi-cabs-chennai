@@ -1760,9 +1760,14 @@ var REGIONAL_STATE_SEEDS = [
   // Telangana intentionally omitted (owner decision, v1.1, 2026-08-23): the
   // single Hyderabad canonical route is claimed as a SUPPORTED_DESTINATION
   // only. No state-level Telangana coverage is asserted.
+  // Kerala intentionally omitted (owner decision, 2026-08-23): drop-off-only
+  // destination scope, never an operating region. See destinationScopes.
 ];
+var NON_OPERATING_STATES = ["Kerala", "Telangana"];
 var REGIONAL_SCOPE_DISCLAIMER = "Regional coverage is destination-scoped: a listed state indicates verified City Cabs Chennai outstation service to the specific destinations enumerated in supportedDestinations, not blanket coverage of every city in that state.";
-var regionalStates = REGIONAL_STATE_SEEDS.map((seed) => {
+var regionalStates = REGIONAL_STATE_SEEDS.filter(
+  (seed) => !NON_OPERATING_STATES.includes(seed.name)
+).map((seed) => {
   const routeIds = canonicalRouteFacts.filter((f) => stateForRoute(f.routeId) === seed.name).map((f) => f.routeId);
   const destinations = supportedDestinations.filter((d) => d.state === seed.name);
   return {

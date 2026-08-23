@@ -549,12 +549,22 @@ const REGIONAL_STATE_SEEDS: { id: string; name: string; type: AuthorityNodeType 
   // Telangana intentionally omitted (owner decision, v1.1, 2026-08-23): the
   // single Hyderabad canonical route is claimed as a SUPPORTED_DESTINATION
   // only. No state-level Telangana coverage is asserted.
+  // Kerala intentionally omitted (owner decision, 2026-08-23): drop-off-only
+  // destination scope, never an operating region. See destinationScopes.
 ];
+
+/**
+ * Hard block. A state listed here can NEVER become REGIONAL, whatever a seed
+ * or a future edit says. Enforced again in scripts/audit-regional-authority.mjs.
+ */
+export const NON_OPERATING_STATES: string[] = ["Kerala", "Telangana"];
 
 export const REGIONAL_SCOPE_DISCLAIMER =
   "Regional coverage is destination-scoped: a listed state indicates verified City Cabs Chennai outstation service to the specific destinations enumerated in supportedDestinations, not blanket coverage of every city in that state.";
 
-export const regionalStates: RegionalAuthorityNode[] = REGIONAL_STATE_SEEDS.map((seed) => {
+export const regionalStates: RegionalAuthorityNode[] = REGIONAL_STATE_SEEDS.filter(
+  (seed) => !NON_OPERATING_STATES.includes(seed.name),
+).map((seed) => {
   const routeIds = canonicalRouteFacts
     .filter((f) => stateForRoute(f.routeId) === seed.name)
     .map((f) => f.routeId);
