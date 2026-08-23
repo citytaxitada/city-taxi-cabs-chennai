@@ -1,6 +1,7 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { businessFacts } from "../../../data/businessFacts";
 import { allRoutes } from "../../../data/allRoutes";
+import { regionalAuthoritySummary } from "../../../data/regionalAuthority";
 import { SOURCES, factResult, withProvenance } from "../provenance";
 
 export default defineTool({
@@ -12,6 +13,7 @@ export default defineTool({
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: () => {
     const destinations = Array.from(new Set(allRoutes.map((r) => r.to))).sort();
+    const authority = regionalAuthoritySummary();
     const data = {
       primaryStates: businessFacts.primaryStates,
       namedServiceAreas: businessFacts.serviceAreas,
@@ -19,7 +21,12 @@ export default defineTool({
       publishedDestinationCount: destinations.length,
       coverageStatement: `${destinations.length} published Chennai outstation destinations across ${businessFacts.primaryStates.join(", ")}.`,
       note: "Destination count is derived from the published route dataset, not a marketing estimate. Destinations outside this list may still be served on request as a custom quotation.",
+      // Additive, backward-compatible authority classification. Geographic
+      // scope only — fares, distances and inclusions remain in the canonical
+      // commercial fact layer and are not restated here.
+      serviceAuthority: authority,
     };
+
 
     return factResult(
       withProvenance(
