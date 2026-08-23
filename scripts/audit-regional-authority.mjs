@@ -353,22 +353,25 @@ async function main() {
       .map((b) => b.locality.toLowerCase()),
   );
   const physical = nodes.filter((n) => n.physicalOperatingLocation);
+  // Corridor nodes are named "Chennai → X"; the place is in `destination`.
+  const placeOf = (n) => (n.destination || n.name || "").toLowerCase();
   rec("Every physicalOperatingLocation is backed by a businessFacts branch",
-    physical.every((n) => branchLocalities.has(n.name.toLowerCase())),
-    physical.map((n) => n.name).join(", "));
+    physical.every((n) => branchLocalities.has(placeOf(n))),
+    physical.map((n) => n.id).join(", "));
 
   rec("Sri City is a physical operating location",
-    physical.some((n) => n.name.toLowerCase() === "sri city"),
-    physical.map((n) => n.name).join(", ") || "none");
+    physical.some((n) => placeOf(n) === "sri city"),
+    physical.map((n) => n.id).join(", ") || "none");
 
   rec("Physical presence never implies CORE",
     physical.every((n) => n.classification !== "CORE"),
     physical.filter((n) => n.classification === "CORE").map((n) => n.id).join(", "));
 
-  const srici = nodes.find((n) => n.name.toLowerCase() === "sri city" && n.status === "ACTIVE");
-  rec("Sri City remains classified CORE_CORRIDOR",
-    !!srici && srici.classification === "CORE_CORRIDOR",
-    srici ? srici.classification : "missing");
+  const sriCityNodes = nodes.filter((n) => placeOf(n) === "sri city" && n.status === "ACTIVE");
+  rec("Sri City corridor remains classified CORE_CORRIDOR and never CORE",
+    sriCityNodes.some((n) => n.classification === "CORE_CORRIDOR") &&
+      sriCityNodes.every((n) => n.classification !== "CORE"),
+    sriCityNodes.map((n) => `${n.id}:${n.classification}`).join(", ") || "missing");
 
 
   // ── Report ────────────────────────────────────────────────────────────────

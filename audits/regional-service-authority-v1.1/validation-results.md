@@ -1,7 +1,7 @@
 # Regional Service Authority + Local Intent Coverage v1.1 — Validation Results
 
 Generated: 2026-08-23
-Checks: 48 · Passed: 46 · Failed: 2
+Checks: 48 · Passed: 48 · Failed: 0
 
 Nodes: 61 total — 2 CORE, 4 CORE_CORRIDOR, 4 REGIONAL, 49 SUPPORTED_DESTINATION, 2 NOT_CLAIMED
 
@@ -51,7 +51,7 @@ Nodes: 61 total — 2 CORE, 4 CORE_CORRIDOR, 4 REGIONAL, 49 SUPPORTED_DESTINATIO
 | 42 | Kerala origin and local service are NOT_SUPPORTED | PASS | NOT_SUPPORTED/NOT_SUPPORTED |
 | 43 | Kerala drop-off origins limited to operating states | PASS | Tamil Nadu, Andhra Pradesh, Karnataka |
 | 44 | Destination scopes carry no commercial data (fare/distance/route/url) | PASS | scope:kerala |
-| 45 | Every physicalOperatingLocation is backed by a businessFacts branch | FAIL | Chennai → Sri City, Sri City |
-| 46 | Sri City is a physical operating location | PASS | Chennai → Sri City, Sri City |
+| 45 | Every physicalOperatingLocation is backed by a businessFacts branch | PASS | corridor:chennai-sricity, destination:chennai_sricity |
+| 46 | Sri City is a physical operating location | PASS | corridor:chennai-sricity, destination:chennai_sricity |
 | 47 | Physical presence never implies CORE | PASS | — |
-| 48 | Sri City remains classified CORE_CORRIDOR | FAIL | SUPPORTED_DESTINATION |
+| 48 | Sri City corridor remains classified CORE_CORRIDOR and never CORE | PASS | corridor:chennai-sricity:CORE_CORRIDOR, destination:chennai_sricity:SUPPORTED_DESTINATION |
