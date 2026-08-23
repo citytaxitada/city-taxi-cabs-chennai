@@ -83,8 +83,8 @@ Rules applied: ORIGIN_BOOKING is only VERIFIED where a reverse page/route exists
 
 ## 5. South India Scope
 
-- Active regional states today: **Tamil Nadu, Andhra Pradesh, Puducherry, Karnataka, Telangana**.
-- **Telangana has NOT been removed** — it remains an active REGIONAL node. Recommendation: remove the seed (owner decision) or keep with explicit owner confirmation of the Hyderabad service.
+- Regional states after v1.1: **Tamil Nadu, Andhra Pradesh, Puducherry, Karnataka**.
+- **Telangana is removed** from `REGIONAL_STATE_SEEDS`; the Hyderabad route remains a SUPPORTED_DESTINATION node only, with no state-level claim.
 - Karnataka is verified only through 2 canonical routes (Bangalore, Mysore) — keep at MEDIUM, destination-scoped.
 - No scope beyond these; "South India" stays a NOT_CLAIMED descriptor. No blanket coverage.
 
