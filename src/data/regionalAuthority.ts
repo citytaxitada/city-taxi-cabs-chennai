@@ -101,6 +101,45 @@ export interface RegionalAuthorityNode {
   gapReason?: string;
   /** Directional evidence — present only for type === "corridor". */
   directionality?: CorridorDirectionality;
+  /**
+   * TRUE only when `src/data/businessFacts.ts#branches` carries a verified
+   * City Cabs operating record for this place. This is a PHYSICAL OPERATING
+   * LOCATION fact — it is NOT a classification signal and never promotes a
+   * node to CORE. It is also a different concept from the intent-layer field
+   * `physicalPresence` in src/data/regionalIntents.ts, which describes
+   * user-intent semantics (no local branch is implied by an intent).
+   */
+  physicalOperatingLocation?: boolean;
+  /** Source record backing `physicalOperatingLocation`. */
+  physicalOperatingLocationSource?: string;
+}
+
+/**
+ * Destination scope — a place City Cabs SERVES INTO without operating there.
+ *
+ * This exists so a legitimate destination relationship is not lost when a
+ * place is (correctly) refused REGIONAL status. It carries no fare, distance,
+ * route or page. It is build-time/server-side only.
+ */
+export type ServiceMode = "DROP_OFF_ONLY";
+export type OriginServiceStatus = "SUPPORTED" | "NOT_SUPPORTED";
+
+export interface DestinationScope {
+  id: string;
+  name: string;
+  state: string;
+  country: "IN";
+  /** How the place is served. DROP_OFF_ONLY = outbound drops, nothing else. */
+  serviceMode: ServiceMode;
+  /** States a drop-off may originate from. Nothing outside this list. */
+  allowedOriginStates: string[];
+  /** Service ORIGINATING in this place. */
+  originServiceStatus: OriginServiceStatus;
+  /** Local/city taxi service inside this place. */
+  localServiceStatus: OriginServiceStatus;
+  evidenceSources: string[];
+  lastVerified: string;
+  note: string;
 }
 
 export const AUTHORITY_VERIFIED_AT = "2026-08-23";
