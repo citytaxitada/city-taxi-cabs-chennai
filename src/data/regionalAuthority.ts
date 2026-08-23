@@ -408,7 +408,9 @@ const REGIONAL_STATE_SEEDS: { id: string; name: string; type: AuthorityNodeType 
   { id: "region:andhra-pradesh", name: "Andhra Pradesh", type: "state" },
   { id: "region:puducherry", name: "Puducherry", type: "union_territory" },
   { id: "region:karnataka", name: "Karnataka", type: "state" },
-  { id: "region:telangana", name: "Telangana", type: "state" },
+  // Telangana intentionally omitted (owner decision, v1.1, 2026-08-23): the
+  // single Hyderabad canonical route is claimed as a SUPPORTED_DESTINATION
+  // only. No state-level Telangana coverage is asserted.
 ];
 
 export const REGIONAL_SCOPE_DISCLAIMER =

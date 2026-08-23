@@ -1691,8 +1691,10 @@ var REGIONAL_STATE_SEEDS = [
   { id: "region:tamil-nadu", name: "Tamil Nadu", type: "state" },
   { id: "region:andhra-pradesh", name: "Andhra Pradesh", type: "state" },
   { id: "region:puducherry", name: "Puducherry", type: "union_territory" },
-  { id: "region:karnataka", name: "Karnataka", type: "state" },
-  { id: "region:telangana", name: "Telangana", type: "state" }
+  { id: "region:karnataka", name: "Karnataka", type: "state" }
+  // Telangana intentionally omitted (owner decision, v1.1, 2026-08-23): the
+  // single Hyderabad canonical route is claimed as a SUPPORTED_DESTINATION
+  // only. No state-level Telangana coverage is asserted.
 ];
 var REGIONAL_SCOPE_DISCLAIMER = "Regional coverage is destination-scoped: a listed state indicates verified City Cabs Chennai outstation service to the specific destinations enumerated in supportedDestinations, not blanket coverage of every city in that state.";
 var regionalStates = REGIONAL_STATE_SEEDS.map((seed) => {
