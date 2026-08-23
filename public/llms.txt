@@ -1,6 +1,6 @@
 # City Cabs Chennai
 
-> Chennai's trusted outstation cab booking service. Specialises in one-way drop taxis, Chennai International Airport (MAA) transfers, round-trip outstation cabs, hourly local rentals, tempo travellers and luxury car rentals across Tamil Nadu, Andhra Pradesh, Karnataka and Kerala.
+> Chennai's trusted outstation cab booking service. Specialises in one-way drop taxis, Chennai International Airport (MAA) transfers, round-trip outstation cabs, hourly local rentals, tempo travellers and luxury car rentals across Tamil Nadu, Andhra Pradesh, Karnataka and Puducherry. Kerala is served as an outbound drop-off destination only (drops into Kerala from Tamil Nadu, Andhra Pradesh or Karnataka); there is no Kerala-origin pickup and no Kerala local service.
 
 Founded 2015. 24/7 booking. Rated 4.8/5 on Google across 76 Google reviews. Verified drivers, GPS-tracked fleet, transparent per-km pricing with no hidden charges. Multi-language support (English, Tamil, Hindi, Telugu). Flight tracking for airport pickups. Operates a Chennai → Nellore service corridor covering Sri City, Sullurupeta, Tada and Gummidipoondi. Phone / WhatsApp: +91 84282 97982. Email: booking@cabschennai.in.
 
