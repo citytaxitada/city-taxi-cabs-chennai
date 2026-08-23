@@ -702,6 +702,12 @@ export function regionalAuthoritySummary() {
     routeIds: n.routeIds,
     serviceTypes: n.serviceTypes,
     ...(n.origin ? { origin: n.origin, destination: n.destination } : {}),
+    ...(n.physicalOperatingLocation
+      ? {
+          physicalOperatingLocation: true,
+          physicalOperatingLocationSource: n.physicalOperatingLocationSource,
+        }
+      : {}),
   });
   return {
     hierarchy: AUTHORITY_HIERARCHY,
@@ -709,7 +715,14 @@ export function regionalAuthoritySummary() {
     coreCorridors: coreCorridors.map(strip),
     regionalStates: regionalStates.map(strip),
     supportedDestinations: supportedDestinations.map(strip),
+    // Places served INTO without being operated FROM. Direction matters.
+    destinationScopes,
+    notClaimed: notClaimed.map((n) => ({ ...strip(n), gapReason: n.gapReason })),
     regionalScopeDisclaimer: REGIONAL_SCOPE_DISCLAIMER,
+    coverageAuthorityNote:
+      "This classification is the authoritative City Cabs Chennai coverage answer. Business-record fields (businessFacts.primaryStates / serviceAreas) are supporting inputs and never widen it.",
+    physicalPresenceNote:
+      "physicalOperatingLocation marks a verified City Cabs operating record. It is an operational fact, not a classification signal, and never promotes a node to CORE.",
     lastVerified: AUTHORITY_VERIFIED_AT,
     note: "Geographic authority classification only. Fares, distances and inclusions live in the canonical commercial fact layer and are not restated here.",
   };

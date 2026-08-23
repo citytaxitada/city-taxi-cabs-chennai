@@ -1825,6 +1825,23 @@ var notClaimed = [
     gapReason: '"South India" is not a service area. It is a secondary regional descriptor of the enumerated REGIONAL states; blanket coverage is never claimed.'
   }
 ];
+var destinationScopes = [
+  {
+    id: "scope:kerala",
+    name: "Kerala",
+    state: "Kerala",
+    country: "IN",
+    serviceMode: "DROP_OFF_ONLY",
+    allowedOriginStates: ["Tamil Nadu", "Andhra Pradesh", "Karnataka"],
+    originServiceStatus: "NOT_SUPPORTED",
+    localServiceStatus: "NOT_SUPPORTED",
+    evidenceSources: [
+      "owner confirmation 2026-08-23: drop-off into Kerala from Tamil Nadu / Andhra Pradesh / Karnataka only"
+    ],
+    lastVerified: AUTHORITY_VERIFIED_AT,
+    note: "Outbound drop-off destination only. Valid: a drop from Tamil Nadu, Andhra Pradesh or Karnataka into Kerala. Not supported: Kerala-origin pickup, Kerala-to-anywhere return legs, Kerala local taxi service, or any Kerala branch/dispatch claim."
+  }
+];
 var regionalAuthorityNodes = [
   ...coreServiceAreas,
   ...coreCorridors,
@@ -1853,7 +1870,11 @@ function regionalAuthoritySummary() {
     canonicalUrl: n.canonicalUrl,
     routeIds: n.routeIds,
     serviceTypes: n.serviceTypes,
-    ...n.origin ? { origin: n.origin, destination: n.destination } : {}
+    ...n.origin ? { origin: n.origin, destination: n.destination } : {},
+    ...n.physicalOperatingLocation ? {
+      physicalOperatingLocation: true,
+      physicalOperatingLocationSource: n.physicalOperatingLocationSource
+    } : {}
   });
   return {
     hierarchy: AUTHORITY_HIERARCHY,
@@ -1861,7 +1882,12 @@ function regionalAuthoritySummary() {
     coreCorridors: coreCorridors.map(strip),
     regionalStates: regionalStates.map(strip),
     supportedDestinations: supportedDestinations.map(strip),
+    // Places served INTO without being operated FROM. Direction matters.
+    destinationScopes,
+    notClaimed: notClaimed.map((n) => ({ ...strip(n), gapReason: n.gapReason })),
     regionalScopeDisclaimer: REGIONAL_SCOPE_DISCLAIMER,
+    coverageAuthorityNote: "This classification is the authoritative City Cabs Chennai coverage answer. Business-record fields (businessFacts.primaryStates / serviceAreas) are supporting inputs and never widen it.",
+    physicalPresenceNote: "physicalOperatingLocation marks a verified City Cabs operating record. It is an operational fact, not a classification signal, and never promotes a node to CORE.",
     lastVerified: AUTHORITY_VERIFIED_AT,
     note: "Geographic authority classification only. Fares, distances and inclusions live in the canonical commercial fact layer and are not restated here."
   };
