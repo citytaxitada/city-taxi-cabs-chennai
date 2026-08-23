@@ -87,13 +87,33 @@ describe("MCP v2 — business tools", () => {
     }
   });
 
-  it("get_service_area returns structured coverage", async () => {
+  it("get_service_area returns structured coverage derived from the authority layer", async () => {
     const { structured } = await call("get_service_area");
-    expect(structured.data.primaryStates).toEqual(businessFacts.primaryStates);
+    // Coverage is authoritative from regionalAuthority, not the business record.
+    expect(structured.data.primaryStates).toEqual(
+      structured.data.serviceAuthority.regionalStates.map((s: { name: string }) => s.name),
+    );
+    expect(structured.data.primaryStates).not.toContain("Kerala");
     expect(structured.data.publishedDestinationCount).toBeGreaterThan(0);
     expect(structured.data.publishedOutstationDestinations.length).toBe(
       structured.data.publishedDestinationCount,
     );
+  });
+
+  it("get_service_area reports Kerala as drop-off only", async () => {
+    const { structured } = await call("get_service_area");
+    const kerala = structured.data.dropOffOnlyDestinations.find(
+      (d: { state: string }) => d.state === "Kerala",
+    );
+    expect(kerala).toBeDefined();
+    expect(kerala.serviceMode).toBe("DROP_OFF_ONLY");
+    expect(kerala.originServiceStatus).toBe("NOT_SUPPORTED");
+    expect(kerala.localServiceStatus).toBe("NOT_SUPPORTED");
+    expect(kerala.allowedOriginStates).toEqual([
+      "Tamil Nadu",
+      "Andhra Pradesh",
+      "Karnataka",
+    ]);
   });
 
   it("get_business_reputation is general-scope and never airport-specific", async () => {
