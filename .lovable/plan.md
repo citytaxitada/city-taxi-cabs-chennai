@@ -43,10 +43,15 @@ Fails with `REGIONAL_AUTHORITY_CONSISTENCY_FAILURE` on: duplicate node IDs or du
 
 `README.md`, `authority-model.md`, `core-service-areas.md`, `core-corridors.md`, `regional-scope.md`, `supported-destinations.md`, `validation-results.md`, `remaining-coverage-gaps.md` — each listing the exact nodes and the evidence backing them, plus locations that could not be confidently classified.
 
+## Booking and commercial protection
+
+The layer is non-authoritative for transactions. It is never imported by booking UI, fare calculation, vehicle selection or serviceability code, so a validation failure or missing node can never block a booking. `pricing.ts` and the commercial values in `canonicalFacts.ts` are untouched.
+
 ## Explicitly not touched
 
 `pricing.ts`, canonical fares/distances/inclusions, booking logic, route registrations, page components, `index.html`, hydration, providers, bundle contents, database, edge-function transport. No WebMCP, no `ai-catalog.json`, no new MCP tools, no new pages.
 
 ## Verification
 
-Run the new validator, re-run `audit-commercial-facts.mjs` and `audit-mcp-fact-consistency.mjs`, and confirm a green production build with the perf budget unchanged (the new module is imported only by build-time scripts and, if step 3 lands, the server-side MCP bundle).
+Record the current perf budget first, then after implementation: run the new validator, `audit-commercial-facts.mjs`, `audit-mcp-fact-consistency.mjs`, the Vitest suite, a production build and the existing performance audit — confirming no bundle growth, no client import, and 18 MCP tools with an unchanged `get_service_area` contract (enrichment is additive-only, or skipped and recorded if compatibility cannot be guaranteed).
+
