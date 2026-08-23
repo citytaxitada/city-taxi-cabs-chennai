@@ -33,7 +33,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     ],
     popularRoutes: [
       { destination: "Tirupati", distance: "140 km", fare: "₹3,500" },
-      { destination: "Pondicherry", distance: "160 km", fare: "₹3,200" },
+      { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" },
       { destination: "Bangalore", distance: "350 km", fare: "₹6,800" },
       { destination: "Vellore", distance: "145 km", fare: "₹2,800" }
     ],
@@ -710,7 +710,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
       { destination: "Chennai Airport", distance: "15 km", fare: "₹550" },
       { destination: "Tirupati", distance: "140 km", fare: "₹3,500" },
       { destination: "Bangalore", distance: "350 km", fare: "₹6,700" },
-      { destination: "Pondicherry", distance: "160 km", fare: "₹3,300" }
+      { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" }
     ],
     faqs: [
       { question: "Are cabs available at Egmore Railway Station?", answer: "Yes, City Cabs provides train arrival pickups 24/7. Pre-book with train number for guaranteed service." },

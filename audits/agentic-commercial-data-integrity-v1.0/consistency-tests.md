@@ -1,9 +1,9 @@
 # Canonical Commercial Fact Consistency — test run
 
-Generated: 2026-08-22T15:59:52.838Z
+Generated: 2026-08-23T14:56:46.454Z
 
 BLOCKING checks: 41/41 passed
-REPORTED findings (owner decision required, non-blocking unless STRICT=1): 14
+REPORTED findings (owner decision required, non-blocking unless STRICT=1): 11
 
 ## Blocking checks
 
@@ -23,16 +23,16 @@ REPORTED findings (owner decision required, non-blocking unless STRICT=1): 14
 | MCP is read-only (no write/mutating tool) | PASS | all readOnlyHint:true | all readOnlyHint:true |
 | MCP canonical URL matches record (CHENNAI_PONDICHERRY) | PASS | https://cabschennai.in/chennai-to-pondicherry-taxi | https://cabschennai.in/chennai-to-pondicherry-taxi |
 | MCP distance matches record (CHENNAI_PONDICHERRY) | PASS | 150 | 150 |
-| MCP sedan fare matches record (CHENNAI_PONDICHERRY) | PASS | 2900 | 2900 |
-| MCP labels fare status (CHENNAI_PONDICHERRY) | PASS | ESTIMATED | ESTIMATED |
+| MCP sedan fare matches record (CHENNAI_PONDICHERRY) | PASS | 3200 | 3200 |
+| MCP labels fare status (CHENNAI_PONDICHERRY) | PASS | PUBLISHED | PUBLISHED |
 | MCP canonical URL matches record (CHENNAI_GUMMIDIPOONDI) | PASS | https://cabschennai.in/chennai-to-gummidipoondi-taxi | https://cabschennai.in/chennai-to-gummidipoondi-taxi |
 | MCP distance matches record (CHENNAI_GUMMIDIPOONDI) | PASS | 60 | 60 |
 | MCP sedan fare matches record (CHENNAI_GUMMIDIPOONDI) | PASS | 2600 | 2600 |
 | MCP labels fare status (CHENNAI_GUMMIDIPOONDI) | PASS | ESTIMATED | ESTIMATED |
 | MCP canonical URL matches record (CHENNAI_AIRPORT_SRI_CITY) | PASS | https://cabschennai.in/chennai-airport-to-sri-city | https://cabschennai.in/chennai-airport-to-sri-city |
-| MCP distance matches record (CHENNAI_AIRPORT_SRI_CITY) | PASS | 95 | 95 |
-| MCP sedan fare matches record (CHENNAI_AIRPORT_SRI_CITY) | PASS | 2300 | 2300 |
-| MCP labels fare status (CHENNAI_AIRPORT_SRI_CITY) | PASS | ESTIMATED | ESTIMATED |
+| MCP distance matches record (CHENNAI_AIRPORT_SRI_CITY) | PASS | 90 | 90 |
+| MCP sedan fare matches record (CHENNAI_AIRPORT_SRI_CITY) | PASS | 3000 | 3000 |
+| MCP labels fare status (CHENNAI_AIRPORT_SRI_CITY) | PASS | PUBLISHED | PUBLISHED |
 | MCP canonical URL matches record (CHENNAI_TIRUPATI) | PASS | https://cabschennai.in/chennai-to-tirupati-taxi | https://cabschennai.in/chennai-to-tirupati-taxi |
 | MCP distance matches record (CHENNAI_TIRUPATI) | PASS | 135 | 135 |
 | MCP sedan fare matches record (CHENNAI_TIRUPATI) | PASS | 2675 | 2675 |
@@ -54,24 +54,6 @@ REPORTED findings (owner decision required, non-blocking unless STRICT=1): 14
 ## Reported findings
 
 ```
-FACT_CONSISTENCY_FAILURE
-  check: UNRESOLVED_COMMERCIAL_FACT CHENNAI_PONDICHERRY.distanceKm
-  expected: single authoritative value
-  found: 150 (src/data/allRoutes.ts + public/llms.txt) vs 160 (route page title / src/data/fareDestinations.ts)
-  status: BLOCKED (not synchronised — awaiting owner confirmation)
-
-FACT_CONSISTENCY_FAILURE
-  check: UNRESOLVED_COMMERCIAL_FACT CHENNAI_PONDICHERRY.publishedSedanOneWay
-  expected: single authoritative value
-  found: 3000 (src/data/allRoutes.ts band minimum, route page title) vs 3200 (public/llms.txt (hub + one-way entries))
-  status: BLOCKED (not synchronised — awaiting owner confirmation)
-
-FACT_CONSISTENCY_FAILURE
-  check: UNRESOLVED_COMMERCIAL_FACT CHENNAI_AIRPORT_SRI_CITY.publishedSedanOneWay
-  expected: single authoritative value
-  found: 2800-3300 (src/pages/SriCity.tsx visible 'Sedan One-Way' card) vs 3000 (src/pages/SriCity.tsx meta description, OG, FAQ JSON-LD, MGR Central block)
-  status: BLOCKED (not synchronised — awaiting owner confirmation)
-
 FACT_CONSISTENCY_FAILURE
   check: llms.txt distance drift CHENNAI_TIRUPATI
   expected: 135 km

@@ -64,8 +64,9 @@ export const allRoutes: RouteInfo[] = [
     distanceDisplay: '150 km',
     duration: '3 hours',
     destinationType: 'beach',
-    sedanFare: { min: 3000, max: 3500 },
-    suvFare: { min: 4500, max: 4800 },
+    // Owner-published fixed fares (23 Aug 2026) — see src/data/canonicalFacts.ts
+    sedanFare: { min: 3200, max: 3200 },
+    suvFare: { min: 4800, max: 4800 },
     maxiCabFare: { min: 11600, max: 12000 },
     hasDetailedInfo: true
   },

@@ -160,9 +160,22 @@ async function main() {
       route: `${fact.origin} → ${fact.destination}`,
       routeId: fact.routeId,
       canonicalUrl: fact.canonicalUrl,
+      origin: fact.origin,
+      destination: fact.destination,
       fare: fact.fares.sedan.fare,
       distance: fact.distanceKm,
+      distanceType: fact.distanceType,
       vehicle: "sedan",
+      sedanFare: fact.fares.sedan.fare,
+      sedanFareStatus: fact.fares.sedan.fareStatus,
+      suvFare: fact.fares.suv.fare,
+      suvFareStatus: fact.fares.suv.fareStatus,
+      crystaFare: fact.fares.crysta.fare,
+      crystaFareStatus: fact.fares.crysta.fareStatus,
+      validFrom: fact.validFrom,
+      lastVerified: fact.lastVerified,
+      confidence: fact.confidence,
+      validationStatus: blocking.filter((c) => c.name.includes(`(${id})`)).every((c) => c.pass) ? "PASS" : "FAIL",
       tripType: fact.serviceType,
       toll: fact.inclusions.tollIncluded ? "included" : "extra",
       permit: fact.inclusions.permitIncluded ? "included" : "extra",
@@ -231,9 +244,12 @@ async function main() {
   // ── Report ───────────────────────────────────────────────────────────────
   await fs.mkdir(outDir, { recursive: true });
   const csv = [
-    "route,route_id,canonical_url,fare,distance_km,vehicle,trip_type,toll,permit,gst,parking,bata,fare_status,status",
+    "route,routeId,canonicalUrl,origin,destination,distanceKm,distanceType,sedanFare,sedanFareStatus,suvFare,suvFareStatus,crystaFare,crystaFareStatus,serviceType,tollIncluded,permitIncluded,gstIncluded,parkingIncluded,driverBataIncluded,validFrom,lastVerified,status,confidence,validationStatus",
     ...matrix.map((m) =>
-      [m.route, m.routeId, m.canonicalUrl, m.fare, m.distance, m.vehicle, m.tripType, m.toll, m.permit, m.gst, m.parking, m.bata, m.fareStatus, m.status].join(","),
+      [m.route, m.routeId, m.canonicalUrl, m.origin, m.destination, m.distance, m.distanceType,
+        m.sedanFare, m.sedanFareStatus, m.suvFare, m.suvFareStatus, m.crystaFare, m.crystaFareStatus,
+        m.tripType, m.toll, m.permit, m.gst, m.parking, m.bata,
+        m.validFrom, m.lastVerified, m.status, m.confidence, m.validationStatus].join(","),
     ),
   ].join("\n");
   await fs.writeFile(path.join(outDir, "route-validation-matrix.csv"), csv);

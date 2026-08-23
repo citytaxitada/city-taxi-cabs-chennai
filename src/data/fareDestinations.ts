@@ -102,9 +102,9 @@ export const fareDestinations: Record<string, FareDestination> = {
     slug: "pondicherry",
     destination: "Pondicherry",
     routeSlug: "chennai-to-pondicherry-taxi",
-    distanceKm: 160,
+    distanceKm: 150,
     driveHours: "3 hrs",
-    fares: mk(160),
+    fares: mk(150),
     driverBata: BATA,
     nightCharge: NIGHT,
     highlights: [
@@ -114,9 +114,9 @@ export const fareDestinations: Record<string, FareDestination> = {
     ],
     stops: ["Mahabalipuram", "Kalpakkam", "Marakkanam", "Auroville approach"],
     faqs: [
-      { q: "What is the cab fare from Chennai to Pondicherry one way?", a: `Sedan ₹${mk(160).sedan.oneWay.toLocaleString("en-IN")}, SUV ₹${mk(160).suv.oneWay.toLocaleString("en-IN")}, Innova Crysta ₹${mk(160).crysta.oneWay.toLocaleString("en-IN")} for the 160 km ECR route. Tolls ~₹150.` },
+      { q: "What is the cab fare from Chennai to Pondicherry one way?", a: "Sedan ₹3,200, SUV ₹4,800, Innova Crysta ₹5,500 for the 150 km ECR route. Fare inclusive of all charges — no hidden charges." },
       { q: "Is ECR or GST road better for Chennai to Pondicherry?", a: "ECR is scenic and direct (~3 hrs). GST Road is wider but adds 15 km. Most travellers prefer ECR." },
-      { q: "Can I book a round-trip same-day cab to Pondicherry?", a: `Yes — sedan round-trip from ₹${mk(160).sedan.roundTrip.toLocaleString("en-IN")}, Innova from ₹${mk(160).crysta.roundTrip.toLocaleString("en-IN")}, driver allowance included.` },
+      { q: "Can I book a round-trip same-day cab to Pondicherry?", a: `Yes — sedan round-trip from ₹${mk(150).sedan.roundTrip.toLocaleString("en-IN")}, Innova from ₹${mk(150).crysta.roundTrip.toLocaleString("en-IN")}, driver allowance included.` },
     ],
   },
   tirupati: {

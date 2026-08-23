@@ -217,8 +217,9 @@ var allRoutes = [
     distanceDisplay: "150 km",
     duration: "3 hours",
     destinationType: "beach",
-    sedanFare: { min: 3e3, max: 3500 },
-    suvFare: { min: 4500, max: 4800 },
+    // Owner-published fixed fares (23 Aug 2026) — see src/data/canonicalFacts.ts
+    sedanFare: { min: 3200, max: 3200 },
+    suvFare: { min: 4800, max: 4800 },
     maxiCabFare: { min: 11600, max: 12e3 },
     hasDetailedInfo: true
   },
@@ -918,6 +919,8 @@ var AIRPORT_INCLUSIONS = {
 var CANONICAL_SOURCE = "src/lib/pricing.ts (rate engine) + src/data/allRoutes.ts (route identity)";
 var RATE_CARD_VALID_FROM = "2026-01-01";
 var VEHICLES = ["sedan", "suv", "crysta", "tempo"];
+var OWNER_CONFIRMED_AT = "2026-08-23";
+var OWNER_EVIDENCE = "Business owner confirmation, 23 Aug 2026: published route card \u2014 fare inclusive of all charges, no hidden charges.";
 var toRouteId = (slugId) => slugId.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").toUpperCase();
 var CANONICAL_URL_OVERRIDES = {
   // Bespoke pages that take precedence over the generated route in App.tsx.
@@ -931,42 +934,36 @@ function canonicalPathForRouteId(slugId) {
   return `/chennai-to-${slugId.replace(/^chennai-/, "")}-taxi`;
 }
 var absoluteUrl = (path) => `${businessFacts.website}${path}`;
-var PUBLISHED_PINS = {};
-var UNRESOLVED_FACTS = [
-  {
-    code: "UNRESOLVED_COMMERCIAL_FACT",
-    routeId: "CHENNAI_PONDICHERRY",
-    field: "distanceKm",
-    candidates: [
-      { value: "150", source: "src/data/allRoutes.ts + public/llms.txt" },
-      { value: "160", source: "route page title / src/data/fareDestinations.ts" }
-    ],
-    blocking: "Distance drives every derived fare for this route; cannot be chosen without owner confirmation.",
-    status: "BLOCKED_AWAITING_OWNER_CONFIRMATION"
+var PUBLISHED_PINS = {
+  // Owner-confirmed 2026-08-23. "Fare inclusive of all charges. No Hidden Charges."
+  CHENNAI_PONDICHERRY: {
+    sedan: { fare: 3200, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE },
+    suv: { fare: 4800, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE },
+    crysta: { fare: 5500, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE }
   },
-  {
-    code: "UNRESOLVED_COMMERCIAL_FACT",
-    routeId: "CHENNAI_PONDICHERRY",
-    field: "publishedSedanOneWay",
-    candidates: [
-      { value: "3000", source: "src/data/allRoutes.ts band minimum, route page title" },
-      { value: "3200", source: "public/llms.txt (hub + one-way entries)" }
-    ],
-    blocking: "Two current published sedan fares for the same route; no authoritative record settles it.",
-    status: "BLOCKED_AWAITING_OWNER_CONFIRMATION"
-  },
-  {
-    code: "UNRESOLVED_COMMERCIAL_FACT",
-    routeId: "CHENNAI_AIRPORT_SRI_CITY",
-    field: "publishedSedanOneWay",
-    candidates: [
-      { value: "2800-3300", source: "src/pages/SriCity.tsx visible 'Sedan One-Way' card" },
-      { value: "3000", source: "src/pages/SriCity.tsx meta description, OG, FAQ JSON-LD, MGR Central block" }
-    ],
-    blocking: "Visible copy contradicts structured data on the same page; owner must confirm the current fare.",
-    status: "BLOCKED_AWAITING_OWNER_CONFIRMATION"
+  CHENNAI_AIRPORT_SRI_CITY: {
+    sedan: { fare: 3e3, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE },
+    suv: { fare: 4500, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE },
+    crysta: { fare: 5500, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE }
   }
-];
+};
+var PUBLISHED_DISTANCES = {
+  CHENNAI_PONDICHERRY: 150,
+  CHENNAI_AIRPORT_SRI_CITY: 90
+};
+var ALL_CHARGES_INCLUDED = {
+  tollIncluded: true,
+  permitIncluded: true,
+  gstIncluded: true,
+  parkingIncluded: true,
+  driverBataIncluded: true
+};
+var ALL_INCLUSIVE_ROUTES = /* @__PURE__ */ new Set([
+  "CHENNAI_PONDICHERRY",
+  "CHENNAI_AIRPORT_SRI_CITY"
+]);
+var isPublishedRoute = (routeId) => Object.keys(PUBLISHED_PINS).includes(routeId);
+var UNRESOLVED_FACTS = [];
 var isBlocked = (routeId, field) => UNRESOLVED_FACTS.some((f) => f.routeId === routeId && (!field || f.field === field));
 function deriveFare(routeId, vehicle, serviceType, distanceKm) {
   const pin = PUBLISHED_PINS[routeId]?.[vehicle];
@@ -999,6 +996,8 @@ var EXTRA_ALIASES = {
 function routeFact(r) {
   const routeId = toRouteId(r.id);
   const path = canonicalPathForRouteId(r.id);
+  const distanceKm = PUBLISHED_DISTANCES[routeId] ?? r.distance;
+  const published = isPublishedRoute(routeId);
   return {
     factId: `FACT_${routeId}_ONEWAY`,
     routeId,
@@ -1010,19 +1009,19 @@ function routeFact(r) {
       ...EXTRA_ALIASES[r.id] ?? []
     ],
     serviceType: "outstation_oneway",
-    distanceKm: r.distance,
-    distanceType: "road_km_one_way",
+    distanceKm,
+    distanceType: PUBLISHED_DISTANCES[routeId] ? "PUBLISHED_ROUTE_DISTANCE" : "road_km_one_way",
     duration: r.duration,
     destinationType: r.destinationType,
     canonicalUrl: absoluteUrl(path),
-    fares: buildFares(routeId, "outstation_oneway", r.distance),
-    inclusions: OUTSTATION_INCLUSIONS,
-    validFrom: RATE_CARD_VALID_FROM,
+    fares: buildFares(routeId, "outstation_oneway", distanceKm),
+    inclusions: ALL_INCLUSIVE_ROUTES.has(routeId) ? ALL_CHARGES_INCLUDED : OUTSTATION_INCLUSIONS,
+    validFrom: published ? OWNER_CONFIRMED_AT : RATE_CARD_VALID_FROM,
     validUntil: null,
-    lastVerified: businessFacts.lastVerified,
+    lastVerified: published ? OWNER_CONFIRMED_AT : businessFacts.lastVerified,
     status: isBlocked(routeId) ? "PENDING_VERIFICATION" : "ACTIVE",
     confidence: isBlocked(routeId) ? "low" : "high",
-    source: CANONICAL_SOURCE
+    source: published ? OWNER_EVIDENCE : CANONICAL_SOURCE
   };
 }
 var AIRPORT_SERVICE_FACTS = [
@@ -1046,6 +1045,8 @@ var AIRPORT_SERVICE_FACTS = [
   }
 ];
 function airportFact(a) {
+  const distanceKm = PUBLISHED_DISTANCES[a.routeId] ?? a.distanceKm;
+  const published = isPublishedRoute(a.routeId);
   return {
     factId: `FACT_${a.routeId}_AIRPORT`,
     routeId: a.routeId,
@@ -1053,19 +1054,19 @@ function airportFact(a) {
     destination: a.destination,
     aliases: a.aliases,
     serviceType: "airport_transfer",
-    distanceKm: a.distanceKm,
-    distanceType: "road_km_one_way",
+    distanceKm,
+    distanceType: PUBLISHED_DISTANCES[a.routeId] ? "PUBLISHED_ROUTE_DISTANCE" : "road_km_one_way",
     duration: a.duration,
     destinationType: "city",
     canonicalUrl: absoluteUrl(a.path),
-    fares: buildFares(a.routeId, "airport_transfer", a.distanceKm),
-    inclusions: AIRPORT_INCLUSIONS,
-    validFrom: RATE_CARD_VALID_FROM,
+    fares: buildFares(a.routeId, "airport_transfer", distanceKm),
+    inclusions: ALL_INCLUSIVE_ROUTES.has(a.routeId) ? ALL_CHARGES_INCLUDED : AIRPORT_INCLUSIONS,
+    validFrom: published ? OWNER_CONFIRMED_AT : RATE_CARD_VALID_FROM,
     validUntil: null,
-    lastVerified: businessFacts.lastVerified,
+    lastVerified: published ? OWNER_CONFIRMED_AT : businessFacts.lastVerified,
     status: isBlocked(a.routeId) ? "PENDING_VERIFICATION" : "ACTIVE",
     confidence: isBlocked(a.routeId) ? "low" : "high",
-    source: CANONICAL_SOURCE
+    source: published ? OWNER_EVIDENCE : CANONICAL_SOURCE
   };
 }
 var canonicalRouteFacts = [
@@ -1179,7 +1180,7 @@ var get_route_fare_default = defineTool3({
       fareDetail: fares,
       inclusions: fact.inclusions,
       status: fact.status,
-      note: fares.sedan.fareStatus === "ESTIMATED" ? "Calculated estimate from the live City Cabs rate engine (distance \xD7 per-km + driver allowance + operational charges). Tolls, permits, parking and GST are extra. Not a fixed published fare." : "Owner-published fixed fare. Tolls, permits, parking and GST are extra.",
+      note: fares.sedan.fareStatus === "ESTIMATED" ? "Calculated estimate from the live City Cabs rate engine (distance \xD7 per-km + driver allowance + operational charges). Tolls, permits, parking and GST are extra. Not a fixed published fare." : fact.inclusions.tollIncluded && fact.inclusions.gstIncluded ? "Owner-published fixed fare, inclusive of all charges. No hidden charges." : "Owner-published fixed fare. Tolls, permits, parking and GST are extra.",
       bookingUrl: fact.canonicalUrl,
       whatsapp: businessFacts.whatsapp,
       provenance: provenance({
