@@ -1,7 +1,7 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { businessFacts } from "../../../data/businessFacts";
 import { allRoutes } from "../../../data/allRoutes";
-import { regionalAuthoritySummary } from "../../../data/regionalAuthority";
+import { regionalAuthoritySummary, destinationScopes } from "../../../data/regionalAuthority";
 import { SOURCES, factResult, withProvenance } from "../provenance";
 
 export default defineTool({
