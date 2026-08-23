@@ -1786,20 +1786,22 @@ var regionalStates = REGIONAL_STATE_SEEDS.map((seed) => {
 }).filter((n) => n.routeIds.length > 0);
 var notClaimed = [
   {
-    id: "gap:kerala",
-    name: "Kerala",
+    id: "gap:kerala-origin-service",
+    name: "Kerala (origin / local service)",
     type: "state",
     classification: "NOT_CLAIMED",
     state: "Kerala",
     country: "IN",
     evidenceLevel: "UNVERIFIED",
-    evidenceSources: ['src/data/businessFacts.ts#primaryStates ("Kerala") \u2014 mention only'],
+    evidenceSources: [
+      "owner decision 2026-08-23: no Kerala-origin pickup, no Kerala local dispatch, no Kerala branch"
+    ],
     canonicalUrl: null,
     routeIds: [],
     serviceTypes: [],
     lastVerified: AUTHORITY_VERIFIED_AT,
     status: "NOT_CLAIMED",
-    gapReason: "Listed in businessFacts.primaryStates but no canonical route fact terminates in Kerala and no Kerala service surface exists. Not exposed as active coverage."
+    gapReason: "Kerala-origin and Kerala-local taxi service are NOT supported: no pickup, no dispatch, no branch, no canonical route originating in Kerala. Kerala is served only as an outbound drop-off destination \u2014 see destinationScopes#scope:kerala (DROP_OFF_ONLY from Tamil Nadu, Andhra Pradesh, Karnataka). Kerala is never a REGIONAL operating state."
   },
   {
     id: "gap:south-india-blanket",
