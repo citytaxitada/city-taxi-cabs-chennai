@@ -112,9 +112,9 @@ Plus a `CorridorDirectionality` record on corridor nodes: `forwardStatus`, `reve
 
 Why a separate file: `regionalAuthority.ts` stays the single geography authority and `canonicalFacts.ts` the single commercial authority; intents are a derived, referencing layer that cannot become a competing source of truth. **No fare, distance, toll, permit, GST, parking or bata value may appear in the intent layer.**
 
-## 7. MCP Compatibility Plan
+## 7. MCP Compatibility Plan — DEFERRED
 
-`get_service_area` can safely carry it: name unchanged, `inputSchema` stays `{}`, all existing fields keep type and meaning, 18 tools preserved, transport/auth/CORS untouched. Add one additive key inside the existing `serviceAuthority` object — `locationIntents` (compact, stripped, VERIFIED/PARTIAL only, with `physicalPresence: false` explicit). UNVERIFIED intents stay internal to the build-time layer. If payload size or contract equivalence cannot be proven, keep the intent layer internal and skip the MCP surface entirely.
+Per owner decision the intent layer is **internal only** in v1.1. `get_service_area` and the MCP bundle are untouched: 18 tools, identical schemas and payloads. A future v1.2 may add a `locationIntents` key (VERIFIED/PARTIAL only) if a need is proven; a validator check blocks any intent data from reaching `src/lib/mcp` in the meantime.
 
 ## 8. Validator Plan
 
