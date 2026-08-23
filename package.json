@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "prebuild": "node scripts/refresh-blog-freshness.mjs && node scripts/generate-sitemaps.mjs && node scripts/refresh-sitemap-index.mjs && node scripts/validate-sitemap.mjs && node scripts/audit-route-content.mjs && node scripts/audit-commercial-facts.mjs",
+    "prebuild": "node scripts/refresh-blog-freshness.mjs && node scripts/generate-sitemaps.mjs && node scripts/refresh-sitemap-index.mjs && node scripts/validate-sitemap.mjs && node scripts/audit-route-content.mjs && node scripts/audit-commercial-facts.mjs && node scripts/audit-regional-authority.mjs",
     "build": "vite build",
     "postbuild": "node scripts/validate-prerender.mjs && node scripts/audit-perf-budget.mjs && node scripts/generate-governance-dashboard.mjs",
     "build:dev": "vite build --mode development",
@@ -27,6 +27,7 @@
     "audit:governance": "node scripts/generate-governance-dashboard.mjs",
     "audit:retired-tn": "node scripts/audit-tn-retired-slugs.mjs --dist",
     "audit:commercial-facts": "node scripts/audit-commercial-facts.mjs",
+    "audit:regional-authority": "node scripts/audit-regional-authority.mjs",
     "audit:all": "node scripts/audit-all.mjs"
 
   },
