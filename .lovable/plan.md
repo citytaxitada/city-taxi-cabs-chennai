@@ -145,14 +145,14 @@ Direction stays `canonicalFacts → booking` and `canonicalFacts + authority →
 
 `node scripts/audit-regional-authority.mjs` (all checks green) · `node scripts/audit-commercial-facts.mjs` (41/41) · `node scripts/audit-mcp-fact-consistency.mjs` · `npx vitest run src/lib/mcp` · `bun run build` with `audit-perf-budget.mjs` compared to baseline · MCP `tools/list` = 18 and one `get_service_area` diff proving additive-only fields · import-graph grep proving zero client reachability.
 
-## 14. Risks / Blockers
+## 14. Risks (post-decision)
 
-1. **Telangana still active (MEDIUM)** — unapproved regional claim; owner decision needed before v1.1 ships.
-2. **Corridor promotion decisions (MEDIUM)** — Pondicherry and Nellore satisfy the corridor evidence bar (canonical fact + reverse surface + dedicated pages); promoting them changes CORE_CORRIDOR from 4 to 6 and needs owner sign-off to avoid diluting "core".
-3. **Eight zero-evidence candidates (HIGH if forced)** — Ponneri, Kavaraipettai, Karanodai, Thiruvallur, Chengalpattu, Sri Kalahasthi, Naidupeta, Guntur have no route, fact or page. Representing them as anything but NOT_CLAIMED would fabricate coverage.
-4. **Knowledge-pack drift (LOW)** — only `chennai-to-gummidipoondi-taxi` is registered in `forwardRouteKnowledgeSlugs.ts` although other v3.1 assets exist, so pack-based evidence is understated.
-5. **NEAR_ME semantics (MEDIUM if mishandled)** — must never imply a local branch, address or fleet base.
-6. **MCP payload growth (LOW)** — additive fields enlarge the `get_service_area` response; cap to VERIFIED/PARTIAL intents.
+1. **Telangana removal (resolved)** — seed removed; validator must confirm no orphan REGIONAL node and that Hyderabad remains a SUPPORTED_DESTINATION.
+2. **Corridor set frozen at 4 (resolved)** — Pondicherry and Nellore stay SUPPORTED_DESTINATION; a validator check pins CORE_CORRIDOR count to 4.
+3. **Eight zero-evidence candidates (HIGH if forced)** — Ponneri, Kavaraipettai, Karanodai, Thiruvallur, Chengalpattu, Sri Kalahasthi, Naidupeta, Guntur stay NOT_CLAIMED. No invented route IDs.
+4. **Knowledge-pack drift (LOW)** — deferred by owner decision; evidence stays understated, no code change.
+5. **NEAR_ME semantics (MEDIUM if mishandled)** — must never imply a local branch, address or fleet base; `physicalPresence: false` enforced by validator.
+6. **MCP payload growth — eliminated**, intents are internal in v1.1.
 
 ## 15. Final Recommendation
 
