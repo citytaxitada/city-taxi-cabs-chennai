@@ -125,7 +125,7 @@ const SriCity = () => {
           priceCurrency: "INR",
           priceSpecification: {
             "@type": "PriceSpecification",
-            minPrice: "2800",
+            minPrice: "3000",
             maxPrice: "6600",
             priceCurrency: "INR",
           },
@@ -369,7 +369,7 @@ const SriCity = () => {
         <meta name="twitter:title" content="Chennai to Sri City Taxi ₹14/km | 24/7 Cab" />
         <meta
           name="twitter:description"
-          content="Drop taxi, local car rental & MGR Central safe-family transfers. From ₹2,800."
+          content="Drop taxi, local car rental & MGR Central safe-family transfers. From ₹3,000."
         />
         <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(schemaGraph)}</script>
@@ -631,12 +631,12 @@ const SriCity = () => {
               </CardHeader>
               <CardContent className="p-6">
                 <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
-                  <div className="border rounded-lg p-4"><h3 className="font-semibold text-primary mb-1">Sedan One-Way</h3><p className="text-2xl font-bold">₹2,800–₹3,300</p><p className="text-xs text-muted-foreground">Dzire, Etios, Aura</p></div>
-                  <div className="border rounded-lg p-4"><h3 className="font-semibold text-primary mb-1">SUV One-Way</h3><p className="text-2xl font-bold">₹4,800–₹5,800</p><p className="text-xs text-muted-foreground">Innova, Ertiga, XUV</p></div>
+                  <div className="border rounded-lg p-4"><h3 className="font-semibold text-primary mb-1">Sedan One-Way</h3><p className="text-2xl font-bold">₹3,000</p><p className="text-xs text-muted-foreground">Dzire, Etios, Aura</p></div>
+                  <div className="border rounded-lg p-4"><h3 className="font-semibold text-primary mb-1">SUV One-Way</h3><p className="text-2xl font-bold">₹4,500</p><p className="text-xs text-muted-foreground">Innova, Ertiga, XUV</p></div>
                   <div className="border rounded-lg p-4"><h3 className="font-semibold text-primary mb-1">Sedan Round Trip</h3><p className="text-2xl font-bold">₹4,500</p><p className="text-xs text-muted-foreground">Same-day return</p></div>
                   <div className="border rounded-lg p-4"><h3 className="font-semibold text-primary mb-1">SUV Round Trip</h3><p className="text-2xl font-bold">₹6,600</p><p className="text-xs text-muted-foreground">Same-day return</p></div>
                 </div>
-                <p className="text-xs text-muted-foreground">Tolls (~₹150) extra. Night surcharge 10–20% between 10 PM–6 AM. GST invoice on request.</p>
+                <p className="text-xs text-muted-foreground">One-way airport/Chennai transfer fares are inclusive of all charges — no hidden charges. Night surcharge 10–20% between 10 PM–6 AM. GST invoice on request.</p>
               </CardContent>
             </Card>
 

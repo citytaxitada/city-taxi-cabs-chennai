@@ -28,8 +28,8 @@ Founded 2015. 24/7 booking. Rated 4.8/5 on Google across 76 Google reviews. Veri
 - [Tamil Nadu Coverage](/tamil-nadu): District-level cab service across Tamil Nadu.
 
 ## Routes
-- [Chennai to Pondicherry](/chennai-to-pondicherry-taxi): Hub page. 150 km via ECR, ~3 hours, sedan from ₹3,200.
-- [Chennai to Pondicherry One-Way Drop Taxi](/chennai-to-pondicherry-one-way-taxi): One-way drop, Sedan ₹3,200 / SUV ₹4,500 all-inclusive.
+- [Chennai to Pondicherry](/chennai-to-pondicherry-taxi): Hub page. 150 km via ECR, ~3 hours, sedan ₹3,200 (all charges included, no hidden charges).
+- [Chennai to Pondicherry One-Way Drop Taxi](/chennai-to-pondicherry-one-way-taxi): One-way drop, Sedan ₹3,200 / SUV ₹4,800 / Innova Crysta ₹5,500 — inclusive of all charges, no hidden charges.
 - [Chennai to Pondicherry Round Trip](/chennai-to-pondicherry-round-trip-taxi): 1D/2D/3D/4D round-trip matrix, same vehicle and driver.
 - [Chennai to Pondicherry Tour Package](/chennai-to-pondicherry-tour-package): Auroville, Paradise Beach, Pichavaram itineraries.
 - [Chennai Airport (MAA) to Pondicherry Taxi](/chennai-airport-to-pondicherry-taxi): Airport pickup with flight tracking, meet and greet.
