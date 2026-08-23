@@ -315,6 +315,65 @@ async function main() {
   rec("Intent layer is not exposed through MCP (v1.1 internal only)",
     mcpOffenders.length === 0, mcpOffenders.join(", "));
 
+  // ── P0 Geographic truth alignment ─────────────────────────────────────────
+  const bf = await loadModule("src/data/businessFacts.ts");
+  const scopes = ra.destinationScopes || [];
+  const regional = nodes.filter((n) => n.classification === "REGIONAL");
+
+  rec("No non-operating state is REGIONAL",
+    regional.every((n) => !ra.NON_OPERATING_STATES.includes(n.name)),
+    regional.map((n) => n.name).join(", "));
+
+  rec("Kerala is absent from businessFacts.primaryStates",
+    !bf.businessFacts.primaryStates.includes("Kerala"),
+    bf.businessFacts.primaryStates.join(", "));
+
+  const kerala = scopes.find((s) => s.state === "Kerala");
+  rec("Kerala exists as a DROP_OFF_ONLY destination scope",
+    !!kerala && kerala.serviceMode === "DROP_OFF_ONLY",
+    kerala ? kerala.serviceMode : "missing");
+
+  rec("Kerala origin and local service are NOT_SUPPORTED",
+    !!kerala && kerala.originServiceStatus === "NOT_SUPPORTED" &&
+      kerala.localServiceStatus === "NOT_SUPPORTED",
+    kerala ? `${kerala.originServiceStatus}/${kerala.localServiceStatus}` : "missing");
+
+  rec("Kerala drop-off origins limited to operating states",
+    !!kerala && kerala.allowedOriginStates.every((s) =>
+      ["Tamil Nadu", "Andhra Pradesh", "Karnataka"].includes(s)),
+    kerala ? kerala.allowedOriginStates.join(", ") : "missing");
+
+  rec("Destination scopes carry no commercial data (fare/distance/route/url)",
+    scopes.every((s) => !("fare" in s) && !("distance" in s) &&
+      !("routeIds" in s) && !("canonicalUrl" in s)),
+    scopes.map((s) => s.id).join(", "));
+
+  const branchLocalities = new Set(
+    bf.businessFacts.branches.filter((b) => b.role !== "hq")
+      .map((b) => b.locality.toLowerCase()),
+  );
+  const physical = nodes.filter((n) => n.physicalOperatingLocation);
+  // Corridor nodes are named "Chennai → X"; the place is in `destination`.
+  const placeOf = (n) => (n.destination || n.name || "").toLowerCase();
+  rec("Every physicalOperatingLocation is backed by a businessFacts branch",
+    physical.every((n) => branchLocalities.has(placeOf(n))),
+    physical.map((n) => n.id).join(", "));
+
+  rec("Sri City is a physical operating location",
+    physical.some((n) => placeOf(n) === "sri city"),
+    physical.map((n) => n.id).join(", ") || "none");
+
+  rec("Physical presence never implies CORE",
+    physical.every((n) => n.classification !== "CORE"),
+    physical.filter((n) => n.classification === "CORE").map((n) => n.id).join(", "));
+
+  const sriCityNodes = nodes.filter((n) => placeOf(n) === "sri city" && n.status === "ACTIVE");
+  rec("Sri City corridor remains classified CORE_CORRIDOR and never CORE",
+    sriCityNodes.some((n) => n.classification === "CORE_CORRIDOR") &&
+      sriCityNodes.every((n) => n.classification !== "CORE"),
+    sriCityNodes.map((n) => `${n.id}:${n.classification}`).join(", ") || "missing");
+
+
   // ── Report ────────────────────────────────────────────────────────────────
   const failed = checks.filter((c) => !c.pass);
   const lines = [

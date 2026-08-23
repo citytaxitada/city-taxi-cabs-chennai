@@ -68,7 +68,12 @@ var businessFacts = {
     "Trichy",
     "Kanyakumari"
   ],
-  primaryStates: ["Tamil Nadu", "Andhra Pradesh", "Karnataka", "Puducherry", "Kerala"],
+  // Operating regions only. Kerala is deliberately absent: City Cabs provides
+  // drop-off service INTO Kerala from Tamil Nadu / Andhra Pradesh / Karnataka,
+  // but no Kerala-origin and no Kerala-local service. That relationship lives in
+  // src/data/regionalAuthority.ts#destinationScopes (DROP_OFF_ONLY), which is the
+  // authoritative coverage layer. Owner decision, 2026-08-23.
+  primaryStates: ["Tamil Nadu", "Andhra Pradesh", "Karnataka", "Puducherry"],
   fleetTypes: [
     "Sedan (Etios / Dzire / Xcent)",
     "SUV (Innova / Ertiga / Xylo)",
@@ -96,7 +101,7 @@ var businessFacts = {
     "https://maps.google.com/?cid=13392160875195607514",
     "https://www.citytaxi.co.in"
   ],
-  lastVerified: "2026-07-05"
+  lastVerified: "2026-08-23"
 };
 var yearsInBusiness = () => (/* @__PURE__ */ new Date()).getFullYear() - businessFacts.founded;
 
@@ -1440,6 +1445,17 @@ var factById = new Map(canonicalRouteFacts.map((f) => [f.routeId, f]));
 var hasRoute = (id) => factById.has(id);
 var factUrl = (id) => factById.get(id)?.canonicalUrl ?? null;
 var pathOf = (url) => url ? url.replace(businessFacts.website, "") : null;
+var branchByPlace = new Map(
+  businessFacts.branches.filter((b) => b.role !== "hq").map((b) => [b.locality.toLowerCase(), b])
+);
+function physicalOperatingLocationFor(place) {
+  const branch = branchByPlace.get(place.toLowerCase());
+  if (!branch) return { physicalOperatingLocation: false };
+  return {
+    physicalOperatingLocation: true,
+    physicalOperatingLocationSource: `src/data/businessFacts.ts#branches ("${branch.name}", ${branch.locality}, ${branch.state})`
+  };
+}
 function serviceTypesFor(fact) {
   switch (fact.serviceType) {
     case "airport_transfer":
@@ -1638,7 +1654,9 @@ var coreCorridors = CORRIDOR_SEEDS.map((seed) => {
     status: "ACTIVE",
     origin: seed.origin,
     destination: seed.destination,
-    directionality: seed.directionality
+    directionality: seed.directionality,
+    // Operational fact only — classification stays CORE_CORRIDOR regardless.
+    ...physicalOperatingLocationFor(seed.destination)
   };
 });
 var DESTINATION_STATE = {
@@ -1709,7 +1727,9 @@ function destinationNode(fact) {
     routeIds: [fact.routeId],
     serviceTypes: serviceTypesFor(fact),
     lastVerified: fact.lastVerified,
-    status: "ACTIVE"
+    status: "ACTIVE",
+    // Operational fact only — never a promotion signal.
+    ...physicalOperatingLocationFor(fact.destination)
   };
 }
 var supportedDestinations = (() => {
@@ -1740,9 +1760,14 @@ var REGIONAL_STATE_SEEDS = [
   // Telangana intentionally omitted (owner decision, v1.1, 2026-08-23): the
   // single Hyderabad canonical route is claimed as a SUPPORTED_DESTINATION
   // only. No state-level Telangana coverage is asserted.
+  // Kerala intentionally omitted (owner decision, 2026-08-23): drop-off-only
+  // destination scope, never an operating region. See destinationScopes.
 ];
+var NON_OPERATING_STATES = ["Kerala", "Telangana"];
 var REGIONAL_SCOPE_DISCLAIMER = "Regional coverage is destination-scoped: a listed state indicates verified City Cabs Chennai outstation service to the specific destinations enumerated in supportedDestinations, not blanket coverage of every city in that state.";
-var regionalStates = REGIONAL_STATE_SEEDS.map((seed) => {
+var regionalStates = REGIONAL_STATE_SEEDS.filter(
+  (seed) => !NON_OPERATING_STATES.includes(seed.name)
+).map((seed) => {
   const routeIds = canonicalRouteFacts.filter((f) => stateForRoute(f.routeId) === seed.name).map((f) => f.routeId);
   const destinations = supportedDestinations.filter((d) => d.state === seed.name);
   return {
@@ -1766,20 +1791,22 @@ var regionalStates = REGIONAL_STATE_SEEDS.map((seed) => {
 }).filter((n) => n.routeIds.length > 0);
 var notClaimed = [
   {
-    id: "gap:kerala",
-    name: "Kerala",
+    id: "gap:kerala-origin-service",
+    name: "Kerala (origin / local service)",
     type: "state",
     classification: "NOT_CLAIMED",
     state: "Kerala",
     country: "IN",
     evidenceLevel: "UNVERIFIED",
-    evidenceSources: ['src/data/businessFacts.ts#primaryStates ("Kerala") \u2014 mention only'],
+    evidenceSources: [
+      "owner decision 2026-08-23: no Kerala-origin pickup, no Kerala local dispatch, no Kerala branch"
+    ],
     canonicalUrl: null,
     routeIds: [],
     serviceTypes: [],
     lastVerified: AUTHORITY_VERIFIED_AT,
     status: "NOT_CLAIMED",
-    gapReason: "Listed in businessFacts.primaryStates but no canonical route fact terminates in Kerala and no Kerala service surface exists. Not exposed as active coverage."
+    gapReason: "Kerala-origin and Kerala-local taxi service are NOT supported: no pickup, no dispatch, no branch, no canonical route originating in Kerala. Kerala is served only as an outbound drop-off destination \u2014 see destinationScopes#scope:kerala (DROP_OFF_ONLY from Tamil Nadu, Andhra Pradesh, Karnataka). Kerala is never a REGIONAL operating state."
   },
   {
     id: "gap:south-india-blanket",
@@ -1796,6 +1823,23 @@ var notClaimed = [
     lastVerified: AUTHORITY_VERIFIED_AT,
     status: "NOT_CLAIMED",
     gapReason: '"South India" is not a service area. It is a secondary regional descriptor of the enumerated REGIONAL states; blanket coverage is never claimed.'
+  }
+];
+var destinationScopes = [
+  {
+    id: "scope:kerala",
+    name: "Kerala",
+    state: "Kerala",
+    country: "IN",
+    serviceMode: "DROP_OFF_ONLY",
+    allowedOriginStates: ["Tamil Nadu", "Andhra Pradesh", "Karnataka"],
+    originServiceStatus: "NOT_SUPPORTED",
+    localServiceStatus: "NOT_SUPPORTED",
+    evidenceSources: [
+      "owner confirmation 2026-08-23: drop-off into Kerala from Tamil Nadu / Andhra Pradesh / Karnataka only"
+    ],
+    lastVerified: AUTHORITY_VERIFIED_AT,
+    note: "Outbound drop-off destination only. Valid: a drop from Tamil Nadu, Andhra Pradesh or Karnataka into Kerala. Not supported: Kerala-origin pickup, Kerala-to-anywhere return legs, Kerala local taxi service, or any Kerala branch/dispatch claim."
   }
 ];
 var regionalAuthorityNodes = [
@@ -1826,7 +1870,11 @@ function regionalAuthoritySummary() {
     canonicalUrl: n.canonicalUrl,
     routeIds: n.routeIds,
     serviceTypes: n.serviceTypes,
-    ...n.origin ? { origin: n.origin, destination: n.destination } : {}
+    ...n.origin ? { origin: n.origin, destination: n.destination } : {},
+    ...n.physicalOperatingLocation ? {
+      physicalOperatingLocation: true,
+      physicalOperatingLocationSource: n.physicalOperatingLocationSource
+    } : {}
   });
   return {
     hierarchy: AUTHORITY_HIERARCHY,
@@ -1834,7 +1882,12 @@ function regionalAuthoritySummary() {
     coreCorridors: coreCorridors.map(strip),
     regionalStates: regionalStates.map(strip),
     supportedDestinations: supportedDestinations.map(strip),
+    // Places served INTO without being operated FROM. Direction matters.
+    destinationScopes,
+    notClaimed: notClaimed.map((n) => ({ ...strip(n), gapReason: n.gapReason })),
     regionalScopeDisclaimer: REGIONAL_SCOPE_DISCLAIMER,
+    coverageAuthorityNote: "This classification is the authoritative City Cabs Chennai coverage answer. Business-record fields (businessFacts.primaryStates / serviceAreas) are supporting inputs and never widen it.",
+    physicalPresenceNote: "physicalOperatingLocation marks a verified City Cabs operating record. It is an operational fact, not a classification signal, and never promotes a node to CORE.",
     lastVerified: AUTHORITY_VERIFIED_AT,
     note: "Geographic authority classification only. Fares, distances and inclusions live in the canonical commercial fact layer and are not restated here."
   };
@@ -1850,12 +1903,23 @@ var get_service_area_default = defineTool7({
   handler: () => {
     const destinations = Array.from(new Set(allRoutes.map((r) => r.to))).sort();
     const authority = regionalAuthoritySummary();
+    const operatingStates = authority.regionalStates.map((s) => s.name);
+    const dropOffOnly = destinationScopes.map((s) => ({
+      state: s.state,
+      serviceMode: s.serviceMode,
+      allowedOriginStates: s.allowedOriginStates,
+      originServiceStatus: s.originServiceStatus,
+      localServiceStatus: s.localServiceStatus,
+      note: s.note
+    }));
     const data = {
-      primaryStates: businessFacts.primaryStates,
+      primaryStates: operatingStates,
       namedServiceAreas: businessFacts.serviceAreas,
+      namedServiceAreasNote: "Supporting business-record input. It never widens the authoritative coverage above.",
+      dropOffOnlyDestinations: dropOffOnly,
       publishedOutstationDestinations: destinations,
       publishedDestinationCount: destinations.length,
-      coverageStatement: `${destinations.length} published Chennai outstation destinations across ${businessFacts.primaryStates.join(", ")}.`,
+      coverageStatement: `${destinations.length} published Chennai outstation destinations across ${operatingStates.join(", ")}.`,
       note: "Destination count is derived from the published route dataset, not a marketing estimate. Destinations outside this list may still be served on request as a custom quotation.",
       // Additive, backward-compatible authority classification. Geographic
       // scope only — fares, distances and inclusions remain in the canonical
@@ -1864,7 +1928,7 @@ var get_service_area_default = defineTool7({
     };
     return factResult(
       withProvenance(
-        `City Cabs Chennai serves ${businessFacts.primaryStates.join(", ")}, with ${destinations.length} published outstation destinations from Chennai.`,
+        `City Cabs Chennai operates in ${operatingStates.join(", ")}, with ${destinations.length} published outstation destinations from Chennai. Kerala is served as an outbound drop-off destination only, from Tamil Nadu, Andhra Pradesh and Karnataka \u2014 there is no Kerala-origin or Kerala-local service.`,
         data,
         {
           source: SOURCES.cityCabs,

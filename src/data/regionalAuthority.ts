@@ -101,6 +101,45 @@ export interface RegionalAuthorityNode {
   gapReason?: string;
   /** Directional evidence — present only for type === "corridor". */
   directionality?: CorridorDirectionality;
+  /**
+   * TRUE only when `src/data/businessFacts.ts#branches` carries a verified
+   * City Cabs operating record for this place. This is a PHYSICAL OPERATING
+   * LOCATION fact — it is NOT a classification signal and never promotes a
+   * node to CORE. It is also a different concept from the intent-layer field
+   * `physicalPresence` in src/data/regionalIntents.ts, which describes
+   * user-intent semantics (no local branch is implied by an intent).
+   */
+  physicalOperatingLocation?: boolean;
+  /** Source record backing `physicalOperatingLocation`. */
+  physicalOperatingLocationSource?: string;
+}
+
+/**
+ * Destination scope — a place City Cabs SERVES INTO without operating there.
+ *
+ * This exists so a legitimate destination relationship is not lost when a
+ * place is (correctly) refused REGIONAL status. It carries no fare, distance,
+ * route or page. It is build-time/server-side only.
+ */
+export type ServiceMode = "DROP_OFF_ONLY";
+export type OriginServiceStatus = "SUPPORTED" | "NOT_SUPPORTED";
+
+export interface DestinationScope {
+  id: string;
+  name: string;
+  state: string;
+  country: "IN";
+  /** How the place is served. DROP_OFF_ONLY = outbound drops, nothing else. */
+  serviceMode: ServiceMode;
+  /** States a drop-off may originate from. Nothing outside this list. */
+  allowedOriginStates: string[];
+  /** Service ORIGINATING in this place. */
+  originServiceStatus: OriginServiceStatus;
+  /** Local/city taxi service inside this place. */
+  localServiceStatus: OriginServiceStatus;
+  evidenceSources: string[];
+  lastVerified: string;
+  note: string;
 }
 
 export const AUTHORITY_VERIFIED_AT = "2026-08-23";
@@ -109,6 +148,36 @@ const factById = new Map(canonicalRouteFacts.map((f) => [f.routeId, f]));
 const hasRoute = (id: string) => factById.has(id);
 const factUrl = (id: string): string | null => factById.get(id)?.canonicalUrl ?? null;
 const pathOf = (url: string | null) => (url ? url.replace(businessFacts.website, "") : null);
+
+/**
+ * Verified City Cabs physical operating locations, read from the business
+ * record. Never hand-listed here: if `businessFacts.branches` drops a record,
+ * the flag disappears with it. The head office is excluded — Chennai's CORE
+ * status already carries it.
+ */
+const branchByPlace = new Map(
+  businessFacts.branches
+    .filter((b) => b.role !== "hq")
+    // Keyed on locality ONLY. The Sri City record sits in the municipality of
+    // Tada; matching on `city` would wrongly flag Tada as an operating base.
+    .map((b) => [b.locality.toLowerCase(), b] as const),
+);
+
+/**
+ * A physical operating location is an OPERATIONAL fact, not a classification.
+ * It never promotes a node (see validator: "physical presence never implies
+ * CORE").
+ */
+function physicalOperatingLocationFor(
+  place: string,
+): Pick<RegionalAuthorityNode, "physicalOperatingLocation" | "physicalOperatingLocationSource"> {
+  const branch = branchByPlace.get(place.toLowerCase());
+  if (!branch) return { physicalOperatingLocation: false };
+  return {
+    physicalOperatingLocation: true,
+    physicalOperatingLocationSource: `src/data/businessFacts.ts#branches ("${branch.name}", ${branch.locality}, ${branch.state})`,
+  };
+}
 
 /** Service types implied by a canonical fact's own serviceType — never by geography. */
 function serviceTypesFor(fact: CanonicalRouteFact): AuthorityServiceType[] {
@@ -341,6 +410,8 @@ export const coreCorridors: RegionalAuthorityNode[] = CORRIDOR_SEEDS.map((seed) 
     origin: seed.origin,
     destination: seed.destination,
     directionality: seed.directionality,
+    // Operational fact only — classification stays CORE_CORRIDOR regardless.
+    ...physicalOperatingLocationFor(seed.destination),
   };
 });
 
@@ -433,6 +504,8 @@ function destinationNode(fact: CanonicalRouteFact): RegionalAuthorityNode {
     serviceTypes: serviceTypesFor(fact),
     lastVerified: fact.lastVerified,
     status: "ACTIVE",
+    // Operational fact only — never a promotion signal.
+    ...physicalOperatingLocationFor(fact.destination),
   };
 }
 
@@ -476,12 +549,22 @@ const REGIONAL_STATE_SEEDS: { id: string; name: string; type: AuthorityNodeType 
   // Telangana intentionally omitted (owner decision, v1.1, 2026-08-23): the
   // single Hyderabad canonical route is claimed as a SUPPORTED_DESTINATION
   // only. No state-level Telangana coverage is asserted.
+  // Kerala intentionally omitted (owner decision, 2026-08-23): drop-off-only
+  // destination scope, never an operating region. See destinationScopes.
 ];
+
+/**
+ * Hard block. A state listed here can NEVER become REGIONAL, whatever a seed
+ * or a future edit says. Enforced again in scripts/audit-regional-authority.mjs.
+ */
+export const NON_OPERATING_STATES: string[] = ["Kerala", "Telangana"];
 
 export const REGIONAL_SCOPE_DISCLAIMER =
   "Regional coverage is destination-scoped: a listed state indicates verified City Cabs Chennai outstation service to the specific destinations enumerated in supportedDestinations, not blanket coverage of every city in that state.";
 
-export const regionalStates: RegionalAuthorityNode[] = REGIONAL_STATE_SEEDS.map((seed) => {
+export const regionalStates: RegionalAuthorityNode[] = REGIONAL_STATE_SEEDS.filter(
+  (seed) => !NON_OPERATING_STATES.includes(seed.name),
+).map((seed) => {
   const routeIds = canonicalRouteFacts
     .filter((f) => stateForRoute(f.routeId) === seed.name)
     .map((f) => f.routeId);
@@ -510,21 +593,23 @@ export const regionalStates: RegionalAuthorityNode[] = REGIONAL_STATE_SEEDS.map(
 
 export const notClaimed: RegionalAuthorityNode[] = [
   {
-    id: "gap:kerala",
-    name: "Kerala",
+    id: "gap:kerala-origin-service",
+    name: "Kerala (origin / local service)",
     type: "state",
     classification: "NOT_CLAIMED",
     state: "Kerala",
     country: "IN",
     evidenceLevel: "UNVERIFIED",
-    evidenceSources: ["src/data/businessFacts.ts#primaryStates (\"Kerala\") — mention only"],
+    evidenceSources: [
+      "owner decision 2026-08-23: no Kerala-origin pickup, no Kerala local dispatch, no Kerala branch",
+    ],
     canonicalUrl: null,
     routeIds: [],
     serviceTypes: [],
     lastVerified: AUTHORITY_VERIFIED_AT,
     status: "NOT_CLAIMED",
     gapReason:
-      "Listed in businessFacts.primaryStates but no canonical route fact terminates in Kerala and no Kerala service surface exists. Not exposed as active coverage.",
+      "Kerala-origin and Kerala-local taxi service are NOT supported: no pickup, no dispatch, no branch, no canonical route originating in Kerala. Kerala is served only as an outbound drop-off destination — see destinationScopes#scope:kerala (DROP_OFF_ONLY from Tamil Nadu, Andhra Pradesh, Karnataka). Kerala is never a REGIONAL operating state.",
   },
   {
     id: "gap:south-india-blanket",
@@ -544,6 +629,35 @@ export const notClaimed: RegionalAuthorityNode[] = [
       "\"South India\" is not a service area. It is a secondary regional descriptor of the enumerated REGIONAL states; blanket coverage is never claimed.",
   },
 ];
+
+// ─── Destination scopes (served INTO, not operated FROM) ────────────────────
+
+/**
+ * Kerala: City Cabs drops passengers INTO Kerala from its operating regions.
+ * It does not pick up in Kerala, does not run local Kerala trips and has no
+ * Kerala base. No fare, distance, route or page is attached to this scope.
+ */
+export const destinationScopes: DestinationScope[] = [
+  {
+    id: "scope:kerala",
+    name: "Kerala",
+    state: "Kerala",
+    country: "IN",
+    serviceMode: "DROP_OFF_ONLY",
+    allowedOriginStates: ["Tamil Nadu", "Andhra Pradesh", "Karnataka"],
+    originServiceStatus: "NOT_SUPPORTED",
+    localServiceStatus: "NOT_SUPPORTED",
+    evidenceSources: [
+      "owner confirmation 2026-08-23: drop-off into Kerala from Tamil Nadu / Andhra Pradesh / Karnataka only",
+    ],
+    lastVerified: AUTHORITY_VERIFIED_AT,
+    note:
+      "Outbound drop-off destination only. Valid: a drop from Tamil Nadu, Andhra Pradesh or Karnataka into Kerala. Not supported: Kerala-origin pickup, Kerala-to-anywhere return legs, Kerala local taxi service, or any Kerala branch/dispatch claim.",
+  },
+];
+
+export const getDestinationScope = (state: string): DestinationScope | undefined =>
+  destinationScopes.find((s) => s.state.toLowerCase() === state.toLowerCase());
 
 // ─── Combined graph + helpers ───────────────────────────────────────────────
 
@@ -588,6 +702,12 @@ export function regionalAuthoritySummary() {
     routeIds: n.routeIds,
     serviceTypes: n.serviceTypes,
     ...(n.origin ? { origin: n.origin, destination: n.destination } : {}),
+    ...(n.physicalOperatingLocation
+      ? {
+          physicalOperatingLocation: true,
+          physicalOperatingLocationSource: n.physicalOperatingLocationSource,
+        }
+      : {}),
   });
   return {
     hierarchy: AUTHORITY_HIERARCHY,
@@ -595,7 +715,14 @@ export function regionalAuthoritySummary() {
     coreCorridors: coreCorridors.map(strip),
     regionalStates: regionalStates.map(strip),
     supportedDestinations: supportedDestinations.map(strip),
+    // Places served INTO without being operated FROM. Direction matters.
+    destinationScopes,
+    notClaimed: notClaimed.map((n) => ({ ...strip(n), gapReason: n.gapReason })),
     regionalScopeDisclaimer: REGIONAL_SCOPE_DISCLAIMER,
+    coverageAuthorityNote:
+      "This classification is the authoritative City Cabs Chennai coverage answer. Business-record fields (businessFacts.primaryStates / serviceAreas) are supporting inputs and never widen it.",
+    physicalPresenceNote:
+      "physicalOperatingLocation marks a verified City Cabs operating record. It is an operational fact, not a classification signal, and never promotes a node to CORE.",
     lastVerified: AUTHORITY_VERIFIED_AT,
     note: "Geographic authority classification only. Fares, distances and inclusions live in the canonical commercial fact layer and are not restated here.",
   };
