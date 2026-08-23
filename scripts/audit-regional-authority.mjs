@@ -2,7 +2,7 @@
 /**
  * scripts/audit-regional-authority.mjs
  *
- * REGIONAL SERVICE AUTHORITY CONSISTENCY GUARD v1.0
+ * REGIONAL SERVICE AUTHORITY + LOCAL INTENT CONSISTENCY GUARD v1.1
  *
  * Blocking invariants for src/data/regionalAuthority.ts:
  *   Identity      — unique node IDs, no duplicate geographic node, no duplicate corridor.
@@ -23,7 +23,7 @@ import { build } from "esbuild";
 import { readRouteTable } from "./lib/route-inventory.mjs";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const outDir = path.join(projectRoot, "audits/regional-service-authority-v1.0");
+const outDir = path.join(projectRoot, "audits/regional-service-authority-v1.1");
 
 async function loadModule(rel) {
   const result = await build({
@@ -167,10 +167,158 @@ async function main() {
     JSON.stringify(ra.AUTHORITY_HIERARCHY) ===
       JSON.stringify(["CORE", "CORE_CORRIDOR", "REGIONAL", "SUPPORTED_DESTINATION"]));
 
+  // ── v1.1: locked decisions ───────────────────────────────────────────────
+  rec("CORE_CORRIDOR count pinned to 4 (owner decision v1.1)", corridors.length === 4,
+    `${corridors.length}: ${corridors.map((c) => c.name).join(", ")}`);
+
+  const regionalNames = nodes
+    .filter((n) => n.classification === "REGIONAL")
+    .map((n) => n.name);
+  rec("Telangana is not claimed as a REGIONAL state",
+    !regionalNames.includes("Telangana"), regionalNames.join(", "));
+
+  for (const name of ["Pondicherry", "Nellore"]) {
+    const asCorridor = corridors.some((c) => (c.destination || "") === name);
+    rec(`${name} stays SUPPORTED_DESTINATION (not promoted to CORE_CORRIDOR)`, !asCorridor);
+  }
+
+  // ── v1.1: corridor directionality ────────────────────────────────────────
+  const literalPaths = new Set(literal);
+  const dirMissing = corridors.filter((c) => !c.directionality);
+  rec("Every corridor declares directionality", dirMissing.length === 0,
+    dirMissing.map((c) => c.id).join(", "));
+
+  const badReverse = corridors.filter(
+    (c) =>
+      c.directionality?.reverseStatus === "VERIFIED" &&
+      !(
+        (c.directionality.reverseRouteId && routeIds.has(c.directionality.reverseRouteId)) ||
+        (c.directionality.reversePath && literalPaths.has(c.directionality.reversePath))
+      ),
+  );
+  rec("VERIFIED reverse direction requires a reverse route ID or a registered reverse page",
+    badReverse.length === 0, badReverse.map((c) => c.id).join(", "));
+
+  const badForward = corridors.filter(
+    (c) =>
+      c.directionality?.forwardStatus === "VERIFIED" &&
+      !(c.directionality.forwardRouteId && routeIds.has(c.directionality.forwardRouteId)),
+  );
+  rec("VERIFIED forward direction requires a canonical route fact",
+    badForward.length === 0, badForward.map((c) => c.id).join(", "));
+
+  const corridorDestMismatch = corridors.filter(
+    (c) => !nodes.some(
+      (n) => n.classification === "SUPPORTED_DESTINATION" &&
+        n.name.toLowerCase() === (c.destination || "").toLowerCase(),
+    ),
+  );
+  rec("Every corridor destination exists as a destination node",
+    corridorDestMismatch.length === 0, corridorDestMismatch.map((c) => c.id).join(", "));
+
+  // ── v1.1: local intent layer ─────────────────────────────────────────────
+  const ri = await loadModule("src/data/regionalIntents.ts");
+  const intents = ri.locationIntents;
+
+  rec("Intent layer is non-empty", intents.length > 0, `${intents.length} intents`);
+
+  const triples = intents.map((i) => `${i.authorityNodeId}|${i.intentType}|${i.direction}`);
+  const dupTriples = triples.filter((t, i) => triples.indexOf(t) !== i);
+  rec("No duplicate (node, intentType, direction) triple", dupTriples.length === 0,
+    dupTriples.join(", "));
+
+  const orphanIntents = intents.filter((i) => !ra.getAuthorityNode(i.authorityNodeId));
+  rec("Every intent resolves to an existing authority node", orphanIntents.length === 0,
+    orphanIntents.map((i) => i.id).join(", "));
+
+  const badIntentRoutes = intents.filter((i) => i.routeId && !routeIds.has(i.routeId));
+  rec("Every intent routeId exists in canonicalFacts", badIntentRoutes.length === 0,
+    badIntentRoutes.map((i) => `${i.id}→${i.routeId}`).join(", "));
+
+  const presenceViolations = intents.filter((i) => i.physicalPresence !== false);
+  rec("No intent claims a physical presence", presenceViolations.length === 0,
+    presenceViolations.map((i) => i.id).join(", "));
+
+  const nearMeClaimed = intents.filter(
+    (i) => (i.intentType === "NEAR_ME" || i.intentType === "LOCAL_SERVICE") &&
+      i.status === "VERIFIED" && i.physicalPresence !== false,
+  );
+  rec("NEAR_ME / LOCAL_SERVICE never imply a local branch", nearMeClaimed.length === 0,
+    nearMeClaimed.map((i) => i.id).join(", "));
+
+  const nearMeVerified = intents.filter(
+    (i) => i.intentType === "NEAR_ME" && i.status === "VERIFIED",
+  );
+  rec("No NEAR_ME intent is VERIFIED (no first-party local base)",
+    nearMeVerified.length === 0, nearMeVerified.map((i) => i.id).join(", "));
+
+  const notClaimedIds = new Set(
+    nodes.filter((n) => n.classification === "NOT_CLAIMED").map((n) => n.id),
+  );
+  const verifiedOnGap = intents.filter(
+    (i) => i.status === "VERIFIED" && notClaimedIds.has(i.authorityNodeId),
+  );
+  rec("No VERIFIED intent on a NOT_CLAIMED node", verifiedOnGap.length === 0,
+    verifiedOnGap.map((i) => i.id).join(", "));
+
+  const perNode = new Set(intents.map((i) => i.authorityNodeId));
+  rec("Intent count matches locations x intent types",
+    intents.length === perNode.size * ri.INTENT_TYPES.length,
+    `${intents.length} intents across ${perNode.size} node(s)`);
+
+  const zeroEvidenceNames = new Set(
+    ri.unclaimedIntentCandidates.map((c) => c.name.toLowerCase()),
+  );
+  const fabricated = intents.filter((i) => {
+    const n = ra.getAuthorityNode(i.authorityNodeId);
+    return n && zeroEvidenceNames.has(n.name.toLowerCase());
+  });
+  rec("Zero-evidence candidates emit no intents", fabricated.length === 0,
+    fabricated.map((i) => i.id).join(", "));
+
+  // ── v1.1: isolation guards (client / booking / MCP) ───────────────────────
+  const guardRoots = ["src/components", "src/pages", "src/hooks", "src/App.tsx", "src/main.tsx"];
+  const offenders = [];
+  const walk = async (rel) => {
+    const abs = path.join(projectRoot, rel);
+    let stat;
+    try { stat = await fs.stat(abs); } catch { return; }
+    if (stat.isDirectory()) {
+      for (const e of await fs.readdir(abs)) await walk(path.join(rel, e));
+      return;
+    }
+    if (!/\.(ts|tsx)$/.test(rel)) return;
+    const src = await fs.readFile(abs, "utf8");
+    if (/from\s+["'][^"']*(regionalAuthority|regionalIntents)["']/.test(src) ||
+        /from\s+["']@\/data\/(regionalAuthority|regionalIntents)["']/.test(src)) {
+      offenders.push(rel);
+    }
+  };
+  for (const r of guardRoots) await walk(r);
+  rec("Zero client/booking imports of the authority or intent layer",
+    offenders.length === 0, offenders.join(", "));
+
+  const mcpDir = path.join(projectRoot, "src/lib/mcp");
+  const mcpOffenders = [];
+  const walkMcp = async (rel) => {
+    const abs = path.join(mcpDir, rel);
+    const stat = await fs.stat(abs);
+    if (stat.isDirectory()) {
+      for (const e of await fs.readdir(abs)) await walkMcp(path.join(rel, e));
+      return;
+    }
+    if (!/\.(ts|tsx)$/.test(rel)) return;
+    const src = await fs.readFile(abs, "utf8");
+    if (/regionalIntents/.test(src)) mcpOffenders.push(rel);
+  };
+  await walkMcp(".");
+  rec("Intent layer is not exposed through MCP (v1.1 internal only)",
+    mcpOffenders.length === 0, mcpOffenders.join(", "));
+
   // ── Report ────────────────────────────────────────────────────────────────
   const failed = checks.filter((c) => !c.pass);
   const lines = [
-    "# Regional Service Authority — Validation Results",
+    "# Regional Service Authority + Local Intent Coverage v1.1 — Validation Results",
     "",
     `Generated: ${new Date().toISOString().slice(0, 10)}`,
     `Checks: ${checks.length} · Passed: ${checks.length - failed.length} · Failed: ${failed.length}`,
