@@ -128,14 +128,14 @@ Build-time/server-side only: no client import, no React, no browser API, no runt
 
 Direction stays `canonicalFacts → booking` and `canonicalFacts + authority → AI/search`. The intent layer must never be imported by booking UI, booking form logic, fare calculation, vehicle selection, serviceability, confirmation, cancellation or lead routing. A validator failure must remain incapable of blocking a booking. Enforced by a grep-based import guard in the validator over `src/components`, `src/pages`, `src/hooks`, `src/App.tsx`, `src/main.tsx`.
 
-## 11. Files Expected to Change (at build time, not now)
+## 11. Files Expected to Change
 
-- `src/data/regionalIntents.ts` (new, data-only)
-- `src/data/regionalAuthority.ts` (corridor directionality fields; Telangana seed decision)
-- `scripts/audit-regional-authority.mjs` (new checks + import guard)
+- `src/data/regionalIntents.ts` (new, data-only, internal)
+- `src/data/regionalAuthority.ts` (remove Telangana seed; add corridor directionality fields)
+- `scripts/audit-regional-authority.mjs` (new intent checks, corridor-count pin, import guard)
 - `scripts/report-regional-authority.mjs` (v1.1 reports)
-- `src/lib/mcp/tools/get-service-area.ts` (one additive key, only if §7 holds)
 - `audits/regional-service-authority-v1.1/` — README, authority-model, core-service-areas, core-corridors, regional-scope, supported-destinations, local-intent-coverage, reverse-route-coverage, validation-results, remaining-coverage-gaps, implementation-decision
+- **Not changed:** `src/lib/mcp/tools/get-service-area.ts` (intent exposure deferred)
 
 ## 12. Files Explicitly Not to Change
 
