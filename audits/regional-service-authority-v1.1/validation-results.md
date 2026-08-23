@@ -1,0 +1,47 @@
+# Regional Service Authority + Local Intent Coverage v1.1 — Validation Results
+
+Generated: 2026-08-23
+Checks: 38 · Passed: 38 · Failed: 0
+
+Nodes: 61 total — 2 CORE, 4 CORE_CORRIDOR, 4 REGIONAL, 49 SUPPORTED_DESTINATION, 2 NOT_CLAIMED
+
+| # | Check | Result | Detail |
+|---|-------|--------|--------|
+| 1 | Unique node IDs | PASS | — |
+| 2 | No duplicate geographic node | PASS | — |
+| 3 | No duplicate corridor relationship | PASS | — |
+| 4 | Exactly one valid classification per node | PASS | — |
+| 5 | No ACTIVE node marked UNVERIFIED | PASS | — |
+| 6 | No NOT_CLAIMED node exposed as active coverage | PASS | — |
+| 7 | CORE remains narrow (<= 3 nodes) | PASS | 2 CORE node(s): Chennai, Chennai International Airport (MAA) |
+| 8 | CORE is not assigned to destinations | PASS | core:chennai, core:maa-airport |
+| 9 | Every ACTIVE node has >= 1 evidence source | PASS | — |
+| 10 | HIGH evidence requires >= 3 first-party sources | PASS | — |
+| 11 | Every CORE_CORRIDOR has a canonical route + a dedicated surface | PASS | — |
+| 12 | All referenced routeIds exist in canonicalFacts | PASS | — |
+| 13 | All canonical URLs resolve through canonicalFacts or the route inventory | PASS | — |
+| 14 | No duplicate destination↔route association | PASS | — |
+| 15 | No blanket state coverage without verified routes | PASS | — |
+| 16 | Every REGIONAL state has >= 1 verified destination node | PASS | — |
+| 17 | Regional scope disclaimer present | PASS | — |
+| 18 | Hierarchy order preserved (CORE → CORE_CORRIDOR → REGIONAL → SUPPORTED_DESTINATION) | PASS | — |
+| 19 | CORE_CORRIDOR count pinned to 4 (owner decision v1.1) | PASS | 4: Chennai → Gummidipoondi, Chennai → Sri City, Chennai → Tada, Chennai → Sullurupeta |
+| 20 | Telangana is not claimed as a REGIONAL state | PASS | Tamil Nadu, Andhra Pradesh, Puducherry, Karnataka |
+| 21 | Pondicherry stays SUPPORTED_DESTINATION (not promoted to CORE_CORRIDOR) | PASS | — |
+| 22 | Nellore stays SUPPORTED_DESTINATION (not promoted to CORE_CORRIDOR) | PASS | — |
+| 23 | Every corridor declares directionality | PASS | — |
+| 24 | VERIFIED reverse direction requires a reverse route ID or a registered reverse page | PASS | — |
+| 25 | VERIFIED forward direction requires a canonical route fact | PASS | — |
+| 26 | Every corridor destination exists as a destination node | PASS | — |
+| 27 | Intent layer is non-empty | PASS | 63 intents |
+| 28 | No duplicate (node, intentType, direction) triple | PASS | — |
+| 29 | Every intent resolves to an existing authority node | PASS | — |
+| 30 | Every intent routeId exists in canonicalFacts | PASS | — |
+| 31 | No intent claims a physical presence | PASS | — |
+| 32 | NEAR_ME / LOCAL_SERVICE never imply a local branch | PASS | — |
+| 33 | No NEAR_ME intent is VERIFIED (no first-party local base) | PASS | — |
+| 34 | No VERIFIED intent on a NOT_CLAIMED node | PASS | — |
+| 35 | Intent count matches locations x intent types | PASS | 63 intents across 7 node(s) |
+| 36 | Zero-evidence candidates emit no intents | PASS | — |
+| 37 | Zero client/booking imports of the authority or intent layer | PASS | — |
+| 38 | Intent layer is not exposed through MCP (v1.1 internal only) | PASS | — |
