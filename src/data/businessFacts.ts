@@ -125,7 +125,12 @@ export const businessFacts: BusinessFacts = {
     "Trichy",
     "Kanyakumari",
   ],
-  primaryStates: ["Tamil Nadu", "Andhra Pradesh", "Karnataka", "Puducherry", "Kerala"],
+  // Operating regions only. Kerala is deliberately absent: City Cabs provides
+  // drop-off service INTO Kerala from Tamil Nadu / Andhra Pradesh / Karnataka,
+  // but no Kerala-origin and no Kerala-local service. That relationship lives in
+  // src/data/regionalAuthority.ts#destinationScopes (DROP_OFF_ONLY), which is the
+  // authoritative coverage layer. Owner decision, 2026-08-23.
+  primaryStates: ["Tamil Nadu", "Andhra Pradesh", "Karnataka", "Puducherry"],
   fleetTypes: [
     "Sedan (Etios / Dzire / Xcent)",
     "SUV (Innova / Ertiga / Xylo)",
