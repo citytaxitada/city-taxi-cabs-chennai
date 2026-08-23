@@ -630,6 +630,35 @@ export const notClaimed: RegionalAuthorityNode[] = [
   },
 ];
 
+// ─── Destination scopes (served INTO, not operated FROM) ────────────────────
+
+/**
+ * Kerala: City Cabs drops passengers INTO Kerala from its operating regions.
+ * It does not pick up in Kerala, does not run local Kerala trips and has no
+ * Kerala base. No fare, distance, route or page is attached to this scope.
+ */
+export const destinationScopes: DestinationScope[] = [
+  {
+    id: "scope:kerala",
+    name: "Kerala",
+    state: "Kerala",
+    country: "IN",
+    serviceMode: "DROP_OFF_ONLY",
+    allowedOriginStates: ["Tamil Nadu", "Andhra Pradesh", "Karnataka"],
+    originServiceStatus: "NOT_SUPPORTED",
+    localServiceStatus: "NOT_SUPPORTED",
+    evidenceSources: [
+      "owner confirmation 2026-08-23: drop-off into Kerala from Tamil Nadu / Andhra Pradesh / Karnataka only",
+    ],
+    lastVerified: AUTHORITY_VERIFIED_AT,
+    note:
+      "Outbound drop-off destination only. Valid: a drop from Tamil Nadu, Andhra Pradesh or Karnataka into Kerala. Not supported: Kerala-origin pickup, Kerala-to-anywhere return legs, Kerala local taxi service, or any Kerala branch/dispatch claim.",
+  },
+];
+
+export const getDestinationScope = (state: string): DestinationScope | undefined =>
+  destinationScopes.find((s) => s.state.toLowerCase() === state.toLowerCase());
+
 // ─── Combined graph + helpers ───────────────────────────────────────────────
 
 export const regionalAuthorityNodes: RegionalAuthorityNode[] = [
