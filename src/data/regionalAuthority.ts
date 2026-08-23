@@ -410,6 +410,8 @@ export const coreCorridors: RegionalAuthorityNode[] = CORRIDOR_SEEDS.map((seed) 
     origin: seed.origin,
     destination: seed.destination,
     directionality: seed.directionality,
+    // Operational fact only — classification stays CORE_CORRIDOR regardless.
+    ...physicalOperatingLocationFor(seed.destination),
   };
 });
 

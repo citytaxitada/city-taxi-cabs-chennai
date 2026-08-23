@@ -1448,6 +1448,14 @@ var pathOf = (url) => url ? url.replace(businessFacts.website, "") : null;
 var branchByPlace = new Map(
   businessFacts.branches.filter((b) => b.role !== "hq").map((b) => [b.locality.toLowerCase(), b])
 );
+function physicalOperatingLocationFor(place) {
+  const branch = branchByPlace.get(place.toLowerCase());
+  if (!branch) return { physicalOperatingLocation: false };
+  return {
+    physicalOperatingLocation: true,
+    physicalOperatingLocationSource: `src/data/businessFacts.ts#branches ("${branch.name}", ${branch.locality}, ${branch.state})`
+  };
+}
 function serviceTypesFor(fact) {
   switch (fact.serviceType) {
     case "airport_transfer":
@@ -1646,7 +1654,9 @@ var coreCorridors = CORRIDOR_SEEDS.map((seed) => {
     status: "ACTIVE",
     origin: seed.origin,
     destination: seed.destination,
-    directionality: seed.directionality
+    directionality: seed.directionality,
+    // Operational fact only — classification stays CORE_CORRIDOR regardless.
+    ...physicalOperatingLocationFor(seed.destination)
   };
 });
 var DESTINATION_STATE = {
