@@ -1,7 +1,7 @@
 # Regional Service Authority + Local Intent Coverage v1.1 — Validation Results
 
 Generated: 2026-08-23
-Checks: 38 · Passed: 38 · Failed: 0
+Checks: 48 · Passed: 46 · Failed: 2
 
 Nodes: 61 total — 2 CORE, 4 CORE_CORRIDOR, 4 REGIONAL, 49 SUPPORTED_DESTINATION, 2 NOT_CLAIMED
 
@@ -45,3 +45,13 @@ Nodes: 61 total — 2 CORE, 4 CORE_CORRIDOR, 4 REGIONAL, 49 SUPPORTED_DESTINATIO
 | 36 | Zero-evidence candidates emit no intents | PASS | — |
 | 37 | Zero client/booking imports of the authority or intent layer | PASS | — |
 | 38 | Intent layer is not exposed through MCP (v1.1 internal only) | PASS | — |
+| 39 | No non-operating state is REGIONAL | PASS | Tamil Nadu, Andhra Pradesh, Puducherry, Karnataka |
+| 40 | Kerala is absent from businessFacts.primaryStates | PASS | Tamil Nadu, Andhra Pradesh, Karnataka, Puducherry |
+| 41 | Kerala exists as a DROP_OFF_ONLY destination scope | PASS | DROP_OFF_ONLY |
+| 42 | Kerala origin and local service are NOT_SUPPORTED | PASS | NOT_SUPPORTED/NOT_SUPPORTED |
+| 43 | Kerala drop-off origins limited to operating states | PASS | Tamil Nadu, Andhra Pradesh, Karnataka |
+| 44 | Destination scopes carry no commercial data (fare/distance/route/url) | PASS | scope:kerala |
+| 45 | Every physicalOperatingLocation is backed by a businessFacts branch | FAIL | Chennai → Sri City, Sri City |
+| 46 | Sri City is a physical operating location | PASS | Chennai → Sri City, Sri City |
+| 47 | Physical presence never implies CORE | PASS | — |
+| 48 | Sri City remains classified CORE_CORRIDOR | FAIL | SUPPORTED_DESTINATION |
