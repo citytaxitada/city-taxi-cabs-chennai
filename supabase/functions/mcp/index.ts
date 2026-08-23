@@ -1433,6 +1433,367 @@ var get_branch_locations_default = defineTool6({
 
 // src/lib/mcp/tools/get-service-area.ts
 import { defineTool as defineTool7 } from "npm:@lovable.dev/mcp-js@0.20.0";
+
+// src/data/regionalAuthority.ts
+var AUTHORITY_VERIFIED_AT = "2026-08-23";
+var factById = new Map(canonicalRouteFacts.map((f) => [f.routeId, f]));
+var hasRoute = (id) => factById.has(id);
+var factUrl = (id) => factById.get(id)?.canonicalUrl ?? null;
+var pathOf = (url) => url ? url.replace(businessFacts.website, "") : null;
+function serviceTypesFor(fact) {
+  switch (fact.serviceType) {
+    case "airport_transfer":
+      return ["AIRPORT_TRANSFER", "ONE_WAY"];
+    case "outstation_oneway":
+      return ["OUTSTATION", "ONE_WAY"];
+    case "outstation_roundtrip":
+      return ["OUTSTATION", "ROUND_TRIP"];
+    case "local_package":
+      return ["LOCAL_RENTAL"];
+    default:
+      return ["OUTSTATION"];
+  }
+}
+var uniq = (xs) => Array.from(new Set(xs));
+var coreServiceAreas = [
+  {
+    id: "core:chennai",
+    name: "Chennai",
+    type: "city",
+    classification: "CORE",
+    state: "Tamil Nadu",
+    country: "IN",
+    evidenceLevel: "HIGH",
+    evidenceSources: [
+      "src/data/businessFacts.ts#headquarters (Anna Nagar West, Chennai 600101)",
+      'src/data/businessFacts.ts#serviceAreas ("Chennai (all zones)")',
+      "src/data/chennaiPickupAreas.ts (first-party pickup-zone register)",
+      "route:/ (homepage booking surface, src/App.tsx)",
+      "route:/tariff (published Chennai local + outstation rate card)"
+    ],
+    canonicalUrl: businessFacts.website,
+    routeIds: [],
+    serviceTypes: [
+      "LOCAL_RENTAL",
+      "AIRPORT_TRANSFER",
+      "ONE_WAY",
+      "ROUND_TRIP",
+      "OUTSTATION",
+      "GROUP_TRANSPORT"
+    ],
+    lastVerified: AUTHORITY_VERIFIED_AT,
+    status: "ACTIVE"
+  },
+  {
+    id: "core:maa-airport",
+    name: "Chennai International Airport (MAA)",
+    type: "airport",
+    classification: "CORE",
+    state: "Tamil Nadu",
+    country: "IN",
+    evidenceLevel: "HIGH",
+    evidenceSources: [
+      "src/data/airportFacts.ts (AAI terminal register: T1/T4 domestic, T2 international)",
+      "src/data/airportAnswers.ts (first-party airport answer layer)",
+      "route:/airport-transfers (dedicated MAA hub page, src/App.tsx)",
+      "route:/chennai-airport-drop-taxi",
+      "canonicalFact:CHENNAI_AIRPORT_SRI_CITY",
+      "canonicalFact:CHENNAI_AIRPORT_PONDICHERRY"
+    ],
+    canonicalUrl: `${businessFacts.website}/airport-transfers`,
+    routeIds: ["CHENNAI_AIRPORT_SRI_CITY", "CHENNAI_AIRPORT_PONDICHERRY"].filter(hasRoute),
+    serviceTypes: ["AIRPORT_TRANSFER", "ONE_WAY", "ROUND_TRIP", "GROUP_TRANSPORT"],
+    lastVerified: AUTHORITY_VERIFIED_AT,
+    status: "ACTIVE"
+  }
+];
+var CORRIDOR_SEEDS = [
+  {
+    id: "corridor:chennai-gummidipoondi",
+    name: "Chennai \u2192 Gummidipoondi",
+    origin: "Chennai",
+    destination: "Gummidipoondi",
+    state: "Tamil Nadu",
+    routeIds: ["CHENNAI_GUMMIDIPOONDI"],
+    evidenceSources: [
+      "canonicalFact:CHENNAI_GUMMIDIPOONDI",
+      "route:/gummidipoondi-to-chennai-taxi (reverse knowledge asset v3.1)",
+      "src/data/reverseRouteContent.ts#gummidipoondi-to-chennai-taxi",
+      "src/data/forwardRouteKnowledge.ts (industrial visitor intelligence layer)",
+      "src/data/knowledgeEvidence.ts (Gummidipoondi verified fact block, 2026-08-16)"
+    ],
+    extraServiceTypes: ["GROUP_TRANSPORT", "ROUND_TRIP"]
+  },
+  {
+    id: "corridor:chennai-sricity",
+    name: "Chennai \u2192 Sri City",
+    origin: "Chennai",
+    destination: "Sri City",
+    state: "Andhra Pradesh",
+    routeIds: ["CHENNAI_SRICITY", "CHENNAI_AIRPORT_SRI_CITY"],
+    evidenceSources: [
+      "canonicalFact:CHENNAI_SRICITY",
+      "canonicalFact:CHENNAI_AIRPORT_SRI_CITY (owner-published fare, 2026-08-23)",
+      "route:/sri-city (dedicated hub page)",
+      "route:/chennai-airport-to-sri-city",
+      "route:/sri-city-employee-transport",
+      "src/data/sriCityHubPages.ts",
+      "src/data/reverseRouteContent.ts#sricity-to-chennai-taxi (v3.1)"
+    ],
+    extraServiceTypes: ["AIRPORT_TRANSFER", "GROUP_TRANSPORT", "ROUND_TRIP"]
+  },
+  {
+    id: "corridor:chennai-tada",
+    name: "Chennai \u2192 Tada",
+    origin: "Chennai",
+    destination: "Tada",
+    state: "Andhra Pradesh",
+    routeIds: ["CHENNAI_TADA"],
+    evidenceSources: [
+      "canonicalFact:CHENNAI_TADA",
+      "route:/tada-to-chennai-taxi (reverse knowledge asset v3.1)",
+      "src/data/reverseRouteContent.ts#tada-to-chennai-taxi"
+    ],
+    extraServiceTypes: ["ROUND_TRIP"]
+  },
+  {
+    id: "corridor:chennai-sullurupeta",
+    name: "Chennai \u2192 Sullurupeta",
+    origin: "Chennai",
+    destination: "Sullurupeta",
+    state: "Andhra Pradesh",
+    routeIds: ["CHENNAI_SULLURUPETA"],
+    evidenceSources: [
+      "canonicalFact:CHENNAI_SULLURUPETA",
+      "route:/sullurupeta (dedicated hub page)",
+      "route:/sullurupeta-to-chennai-taxi (reverse knowledge asset v3.1)",
+      "src/data/reverseRouteContent.ts#sullurupeta-to-chennai-taxi"
+    ],
+    extraServiceTypes: ["ROUND_TRIP", "GROUP_TRANSPORT"]
+  }
+];
+var coreCorridors = CORRIDOR_SEEDS.map((seed) => {
+  const routeIds = seed.routeIds.filter(hasRoute);
+  const facts = routeIds.map((id) => factById.get(id));
+  return {
+    id: seed.id,
+    name: seed.name,
+    type: "corridor",
+    classification: "CORE_CORRIDOR",
+    state: seed.state,
+    country: "IN",
+    evidenceLevel: "HIGH",
+    evidenceSources: seed.evidenceSources,
+    canonicalUrl: factUrl(routeIds[0]),
+    routeIds,
+    serviceTypes: uniq([
+      ...facts.flatMap(serviceTypesFor),
+      ...seed.extraServiceTypes ?? []
+    ]),
+    lastVerified: AUTHORITY_VERIFIED_AT,
+    status: "ACTIVE",
+    origin: seed.origin,
+    destination: seed.destination
+  };
+});
+var DESTINATION_STATE = {
+  CHENNAI_PONDICHERRY: "Puducherry",
+  CHENNAI_AIRPORT_PONDICHERRY: "Puducherry",
+  CHENNAI_KARAIKAL: "Puducherry",
+  CHENNAI_AUROVILLE: "Puducherry",
+  CHENNAI_TIRUPATI: "Andhra Pradesh",
+  CHENNAI_NELLORE: "Andhra Pradesh",
+  CHENNAI_SULLURUPETA: "Andhra Pradesh",
+  CHENNAI_SRICITY: "Andhra Pradesh",
+  CHENNAI_AIRPORT_SRI_CITY: "Andhra Pradesh",
+  CHENNAI_TADA: "Andhra Pradesh",
+  CHENNAI_VIJAYAWADA: "Andhra Pradesh",
+  CHENNAI_BANGALORE: "Karnataka",
+  CHENNAI_MYSORE: "Karnataka",
+  CHENNAI_HYDERABAD: "Telangana"
+};
+var stateForRoute = (routeId) => DESTINATION_STATE[routeId] ?? "Tamil Nadu";
+var DESTINATION_EXTRA_EVIDENCE = {
+  CHENNAI_PONDICHERRY: [
+    "route:/chennai-to-pondicherry-taxi (bespoke destination page)",
+    "route:/pondicherry-to-chennai-taxi (reverse knowledge asset)",
+    "src/data/pondyAiStacks.ts (Pondicherry knowledge cluster)",
+    "owner-published fare pinned in src/data/canonicalFacts.ts (2026-08-23)"
+  ],
+  CHENNAI_TIRUPATI: ["route:/chennai-to-tirupati-taxi (bespoke destination page)"],
+  CHENNAI_BANGALORE: ["route:/chennai-to-bangalore-taxi (bespoke destination page)"],
+  CHENNAI_NELLORE: [
+    "route:/nellore-to-chennai-taxi (reverse knowledge asset v3.1)",
+    "src/data/reverseRouteContent.ts#nellore-to-chennai-taxi"
+  ],
+  CHENNAI_SRICITY: [
+    "route:/sri-city (dedicated hub page)",
+    "src/data/sriCityHubPages.ts"
+  ],
+  CHENNAI_SULLURUPETA: ["route:/sullurupeta (dedicated hub page)"],
+  CHENNAI_GUMMIDIPOONDI: [
+    "route:/gummidipoondi-to-chennai-taxi (reverse knowledge asset v3.1)"
+  ],
+  CHENNAI_TADA: ["route:/tada-to-chennai-taxi (reverse knowledge asset v3.1)"]
+};
+var BUSINESS_FACT_DESTINATIONS = new Set(
+  businessFacts.serviceAreas.map((s) => s.toLowerCase().replace(/\s*\(.*\)$/, "").trim())
+);
+function destinationNode(fact) {
+  const extra = DESTINATION_EXTRA_EVIDENCE[fact.routeId] ?? [];
+  const namedInBusinessFacts = BUSINESS_FACT_DESTINATIONS.has(
+    fact.destination.toLowerCase()
+  );
+  const evidenceSources = [
+    `canonicalFact:${fact.routeId}`,
+    `route:${pathOf(fact.canonicalUrl)}`,
+    ...extra,
+    ...namedInBusinessFacts ? [`src/data/businessFacts.ts#serviceAreas ("${fact.destination}")`] : []
+  ];
+  const evidenceLevel = extra.length > 0 ? "HIGH" : namedInBusinessFacts ? "MEDIUM" : "LOW";
+  return {
+    id: `destination:${fact.routeId.toLowerCase()}`,
+    name: fact.destination,
+    type: fact.serviceType === "airport_transfer" ? "city" : "city",
+    classification: "SUPPORTED_DESTINATION",
+    state: stateForRoute(fact.routeId),
+    country: "IN",
+    evidenceLevel,
+    evidenceSources,
+    canonicalUrl: fact.canonicalUrl,
+    routeIds: [fact.routeId],
+    serviceTypes: serviceTypesFor(fact),
+    lastVerified: fact.lastVerified,
+    status: "ACTIVE"
+  };
+}
+var supportedDestinations = (() => {
+  const byName = /* @__PURE__ */ new Map();
+  for (const fact of canonicalRouteFacts) {
+    const key = fact.destination.toLowerCase();
+    const node = destinationNode(fact);
+    const existing = byName.get(key);
+    if (!existing) {
+      byName.set(key, node);
+      continue;
+    }
+    existing.routeIds = uniq([...existing.routeIds, ...node.routeIds]);
+    existing.serviceTypes = uniq([...existing.serviceTypes, ...node.serviceTypes]);
+    existing.evidenceSources = uniq([...existing.evidenceSources, ...node.evidenceSources]);
+    const rank = ["UNVERIFIED", "LOW", "MEDIUM", "HIGH"];
+    if (rank.indexOf(node.evidenceLevel) > rank.indexOf(existing.evidenceLevel)) {
+      existing.evidenceLevel = node.evidenceLevel;
+    }
+  }
+  return Array.from(byName.values()).sort((a, b) => a.name.localeCompare(b.name));
+})();
+var REGIONAL_STATE_SEEDS = [
+  { id: "region:tamil-nadu", name: "Tamil Nadu", type: "state" },
+  { id: "region:andhra-pradesh", name: "Andhra Pradesh", type: "state" },
+  { id: "region:puducherry", name: "Puducherry", type: "union_territory" },
+  { id: "region:karnataka", name: "Karnataka", type: "state" },
+  { id: "region:telangana", name: "Telangana", type: "state" }
+];
+var REGIONAL_SCOPE_DISCLAIMER = "Regional coverage is destination-scoped: a listed state indicates verified City Cabs Chennai outstation service to the specific destinations enumerated in supportedDestinations, not blanket coverage of every city in that state.";
+var regionalStates = REGIONAL_STATE_SEEDS.map((seed) => {
+  const routeIds = canonicalRouteFacts.filter((f) => stateForRoute(f.routeId) === seed.name).map((f) => f.routeId);
+  const destinations = supportedDestinations.filter((d) => d.state === seed.name);
+  return {
+    id: seed.id,
+    name: seed.name,
+    type: seed.type,
+    classification: "REGIONAL",
+    state: seed.name,
+    country: "IN",
+    evidenceLevel: routeIds.length >= 3 ? "HIGH" : routeIds.length > 0 ? "MEDIUM" : "UNVERIFIED",
+    evidenceSources: [
+      ...routeIds.slice(0, 6).map((id) => `canonicalFact:${id}`),
+      `${destinations.length} verified destination node(s) in src/data/regionalAuthority.ts`
+    ],
+    canonicalUrl: `${businessFacts.website}/routes`,
+    routeIds,
+    serviceTypes: uniq(destinations.flatMap((d) => d.serviceTypes)),
+    lastVerified: AUTHORITY_VERIFIED_AT,
+    status: "ACTIVE"
+  };
+}).filter((n) => n.routeIds.length > 0);
+var notClaimed = [
+  {
+    id: "gap:kerala",
+    name: "Kerala",
+    type: "state",
+    classification: "NOT_CLAIMED",
+    state: "Kerala",
+    country: "IN",
+    evidenceLevel: "UNVERIFIED",
+    evidenceSources: ['src/data/businessFacts.ts#primaryStates ("Kerala") \u2014 mention only'],
+    canonicalUrl: null,
+    routeIds: [],
+    serviceTypes: [],
+    lastVerified: AUTHORITY_VERIFIED_AT,
+    status: "NOT_CLAIMED",
+    gapReason: "Listed in businessFacts.primaryStates but no canonical route fact terminates in Kerala and no Kerala service surface exists. Not exposed as active coverage."
+  },
+  {
+    id: "gap:south-india-blanket",
+    name: "South India (blanket coverage)",
+    type: "state",
+    classification: "NOT_CLAIMED",
+    state: null,
+    country: "IN",
+    evidenceLevel: "UNVERIFIED",
+    evidenceSources: ["marketing phrasing across content surfaces \u2014 no route-level backing"],
+    canonicalUrl: null,
+    routeIds: [],
+    serviceTypes: [],
+    lastVerified: AUTHORITY_VERIFIED_AT,
+    status: "NOT_CLAIMED",
+    gapReason: '"South India" is not a service area. It is a secondary regional descriptor of the enumerated REGIONAL states; blanket coverage is never claimed.'
+  }
+];
+var regionalAuthorityNodes = [
+  ...coreServiceAreas,
+  ...coreCorridors,
+  ...regionalStates,
+  ...supportedDestinations,
+  ...notClaimed
+];
+var activeAuthorityNodes = regionalAuthorityNodes.filter(
+  (n) => n.status === "ACTIVE"
+);
+var nodeById = new Map(regionalAuthorityNodes.map((n) => [n.id, n]));
+var AUTHORITY_HIERARCHY = [
+  "CORE",
+  "CORE_CORRIDOR",
+  "REGIONAL",
+  "SUPPORTED_DESTINATION"
+];
+function regionalAuthoritySummary() {
+  const strip = (n) => ({
+    id: n.id,
+    name: n.name,
+    type: n.type,
+    classification: n.classification,
+    state: n.state,
+    evidenceLevel: n.evidenceLevel,
+    canonicalUrl: n.canonicalUrl,
+    routeIds: n.routeIds,
+    serviceTypes: n.serviceTypes,
+    ...n.origin ? { origin: n.origin, destination: n.destination } : {}
+  });
+  return {
+    hierarchy: AUTHORITY_HIERARCHY,
+    coreServiceAreas: coreServiceAreas.map(strip),
+    coreCorridors: coreCorridors.map(strip),
+    regionalStates: regionalStates.map(strip),
+    supportedDestinations: supportedDestinations.map(strip),
+    regionalScopeDisclaimer: REGIONAL_SCOPE_DISCLAIMER,
+    lastVerified: AUTHORITY_VERIFIED_AT,
+    note: "Geographic authority classification only. Fares, distances and inclusions live in the canonical commercial fact layer and are not restated here."
+  };
+}
+
+// src/lib/mcp/tools/get-service-area.ts
 var get_service_area_default = defineTool7({
   name: "get_service_area",
   title: "Get service area coverage",
@@ -1441,13 +1802,18 @@ var get_service_area_default = defineTool7({
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: () => {
     const destinations = Array.from(new Set(allRoutes.map((r) => r.to))).sort();
+    const authority = regionalAuthoritySummary();
     const data = {
       primaryStates: businessFacts.primaryStates,
       namedServiceAreas: businessFacts.serviceAreas,
       publishedOutstationDestinations: destinations,
       publishedDestinationCount: destinations.length,
       coverageStatement: `${destinations.length} published Chennai outstation destinations across ${businessFacts.primaryStates.join(", ")}.`,
-      note: "Destination count is derived from the published route dataset, not a marketing estimate. Destinations outside this list may still be served on request as a custom quotation."
+      note: "Destination count is derived from the published route dataset, not a marketing estimate. Destinations outside this list may still be served on request as a custom quotation.",
+      // Additive, backward-compatible authority classification. Geographic
+      // scope only — fares, distances and inclusions remain in the canonical
+      // commercial fact layer and are not restated here.
+      serviceAuthority: authority
     };
     return factResult(
       withProvenance(
