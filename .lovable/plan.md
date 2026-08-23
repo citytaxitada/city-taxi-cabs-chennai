@@ -143,7 +143,7 @@ Direction stays `canonicalFacts → booking` and `canonicalFacts + authority →
 
 ## 13. Verification Plan
 
-`node scripts/audit-regional-authority.mjs` (all checks green) · `node scripts/audit-commercial-facts.mjs` (41/41) · `node scripts/audit-mcp-fact-consistency.mjs` · `npx vitest run src/lib/mcp` · `bun run build` with `audit-perf-budget.mjs` compared to baseline · MCP `tools/list` = 18 and one `get_service_area` diff proving additive-only fields · import-graph grep proving zero client reachability.
+`node scripts/audit-regional-authority.mjs` (all checks green, incl. new intent checks) · `node scripts/audit-commercial-facts.mjs` (41/41) · `node scripts/audit-mcp-fact-consistency.mjs` (unchanged output — proves MCP untouched) · `npx vitest run src/lib/mcp` · import-graph grep proving zero client reachability. No production build or perf run needed: nothing reaches the client bundle.
 
 ## 14. Risks (post-decision)
 
