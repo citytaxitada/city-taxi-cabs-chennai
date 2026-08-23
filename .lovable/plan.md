@@ -1,4 +1,16 @@
-# Regional Service Authority + Local Intent Coverage v1.1 — Plan Only
+# Regional Service Authority + Local Intent Coverage v1.1 — Approved Build Scope
+
+## 0. Owner Decisions (locked)
+
+1. **Telangana → REMOVE** from `REGIONAL_STATE_SEEDS`; Hyderabad stays a SUPPORTED_DESTINATION only.
+2. **Pondicherry → SUPPORTED_DESTINATION** (no corridor promotion).
+3. **Nellore → SUPPORTED_DESTINATION** (no corridor promotion).
+4. **CORE_CORRIDOR stays exactly 4**: Gummidipoondi, Sri City, Tada, Sullurupeta.
+5. **Intent layer is INTERNAL ONLY** — no MCP exposure in v1.1 (§7 deferred).
+6. Eight zero-evidence candidates remain **NOT_CLAIMED**.
+7. Knowledge-pack drift (Risk 4) is **deferred** — not in scope.
+
+
 
 ## 1. Current Architecture Assessment
 
@@ -71,8 +83,8 @@ Rules applied: ORIGIN_BOOKING is only VERIFIED where a reverse page/route exists
 
 ## 5. South India Scope
 
-- Active regional states today: **Tamil Nadu, Andhra Pradesh, Puducherry, Karnataka, Telangana**.
-- **Telangana has NOT been removed** — it remains an active REGIONAL node. Recommendation: remove the seed (owner decision) or keep with explicit owner confirmation of the Hyderabad service.
+- Regional states after v1.1: **Tamil Nadu, Andhra Pradesh, Puducherry, Karnataka**.
+- **Telangana is removed** from `REGIONAL_STATE_SEEDS`; the Hyderabad route remains a SUPPORTED_DESTINATION node only, with no state-level claim.
 - Karnataka is verified only through 2 canonical routes (Bangalore, Mysore) — keep at MEDIUM, destination-scoped.
 - No scope beyond these; "South India" stays a NOT_CLAIMED descriptor. No blanket coverage.
 
@@ -100,9 +112,9 @@ Plus a `CorridorDirectionality` record on corridor nodes: `forwardStatus`, `reve
 
 Why a separate file: `regionalAuthority.ts` stays the single geography authority and `canonicalFacts.ts` the single commercial authority; intents are a derived, referencing layer that cannot become a competing source of truth. **No fare, distance, toll, permit, GST, parking or bata value may appear in the intent layer.**
 
-## 7. MCP Compatibility Plan
+## 7. MCP Compatibility Plan — DEFERRED
 
-`get_service_area` can safely carry it: name unchanged, `inputSchema` stays `{}`, all existing fields keep type and meaning, 18 tools preserved, transport/auth/CORS untouched. Add one additive key inside the existing `serviceAuthority` object — `locationIntents` (compact, stripped, VERIFIED/PARTIAL only, with `physicalPresence: false` explicit). UNVERIFIED intents stay internal to the build-time layer. If payload size or contract equivalence cannot be proven, keep the intent layer internal and skip the MCP surface entirely.
+Per owner decision the intent layer is **internal only** in v1.1. `get_service_area` and the MCP bundle are untouched: 18 tools, identical schemas and payloads. A future v1.2 may add a `locationIntents` key (VERIFIED/PARTIAL only) if a need is proven; a validator check blocks any intent data from reaching `src/lib/mcp` in the meantime.
 
 ## 8. Validator Plan
 
@@ -116,14 +128,14 @@ Build-time/server-side only: no client import, no React, no browser API, no runt
 
 Direction stays `canonicalFacts → booking` and `canonicalFacts + authority → AI/search`. The intent layer must never be imported by booking UI, booking form logic, fare calculation, vehicle selection, serviceability, confirmation, cancellation or lead routing. A validator failure must remain incapable of blocking a booking. Enforced by a grep-based import guard in the validator over `src/components`, `src/pages`, `src/hooks`, `src/App.tsx`, `src/main.tsx`.
 
-## 11. Files Expected to Change (at build time, not now)
+## 11. Files Expected to Change
 
-- `src/data/regionalIntents.ts` (new, data-only)
-- `src/data/regionalAuthority.ts` (corridor directionality fields; Telangana seed decision)
-- `scripts/audit-regional-authority.mjs` (new checks + import guard)
+- `src/data/regionalIntents.ts` (new, data-only, internal)
+- `src/data/regionalAuthority.ts` (remove Telangana seed; add corridor directionality fields)
+- `scripts/audit-regional-authority.mjs` (new intent checks, corridor-count pin, import guard)
 - `scripts/report-regional-authority.mjs` (v1.1 reports)
-- `src/lib/mcp/tools/get-service-area.ts` (one additive key, only if §7 holds)
 - `audits/regional-service-authority-v1.1/` — README, authority-model, core-service-areas, core-corridors, regional-scope, supported-destinations, local-intent-coverage, reverse-route-coverage, validation-results, remaining-coverage-gaps, implementation-decision
+- **Not changed:** `src/lib/mcp/tools/get-service-area.ts` (intent exposure deferred)
 
 ## 12. Files Explicitly Not to Change
 
@@ -131,17 +143,17 @@ Direction stays `canonicalFacts → booking` and `canonicalFacts + authority →
 
 ## 13. Verification Plan
 
-`node scripts/audit-regional-authority.mjs` (all checks green) · `node scripts/audit-commercial-facts.mjs` (41/41) · `node scripts/audit-mcp-fact-consistency.mjs` · `npx vitest run src/lib/mcp` · `bun run build` with `audit-perf-budget.mjs` compared to baseline · MCP `tools/list` = 18 and one `get_service_area` diff proving additive-only fields · import-graph grep proving zero client reachability.
+`node scripts/audit-regional-authority.mjs` (all checks green, incl. new intent checks) · `node scripts/audit-commercial-facts.mjs` (41/41) · `node scripts/audit-mcp-fact-consistency.mjs` (unchanged output — proves MCP untouched) · `npx vitest run src/lib/mcp` · import-graph grep proving zero client reachability. No production build or perf run needed: nothing reaches the client bundle.
 
-## 14. Risks / Blockers
+## 14. Risks (post-decision)
 
-1. **Telangana still active (MEDIUM)** — unapproved regional claim; owner decision needed before v1.1 ships.
-2. **Corridor promotion decisions (MEDIUM)** — Pondicherry and Nellore satisfy the corridor evidence bar (canonical fact + reverse surface + dedicated pages); promoting them changes CORE_CORRIDOR from 4 to 6 and needs owner sign-off to avoid diluting "core".
-3. **Eight zero-evidence candidates (HIGH if forced)** — Ponneri, Kavaraipettai, Karanodai, Thiruvallur, Chengalpattu, Sri Kalahasthi, Naidupeta, Guntur have no route, fact or page. Representing them as anything but NOT_CLAIMED would fabricate coverage.
-4. **Knowledge-pack drift (LOW)** — only `chennai-to-gummidipoondi-taxi` is registered in `forwardRouteKnowledgeSlugs.ts` although other v3.1 assets exist, so pack-based evidence is understated.
-5. **NEAR_ME semantics (MEDIUM if mishandled)** — must never imply a local branch, address or fleet base.
-6. **MCP payload growth (LOW)** — additive fields enlarge the `get_service_area` response; cap to VERIFIED/PARTIAL intents.
+1. **Telangana removal (resolved)** — seed removed; validator must confirm no orphan REGIONAL node and that Hyderabad remains a SUPPORTED_DESTINATION.
+2. **Corridor set frozen at 4 (resolved)** — Pondicherry and Nellore stay SUPPORTED_DESTINATION; a validator check pins CORE_CORRIDOR count to 4.
+3. **Eight zero-evidence candidates (HIGH if forced)** — Ponneri, Kavaraipettai, Karanodai, Thiruvallur, Chengalpattu, Sri Kalahasthi, Naidupeta, Guntur stay NOT_CLAIMED. No invented route IDs.
+4. **Knowledge-pack drift (LOW)** — deferred by owner decision; evidence stays understated, no code change.
+5. **NEAR_ME semantics (MEDIUM if mishandled)** — must never imply a local branch, address or fleet base; `physicalPresence: false` enforced by validator.
+6. **MCP payload growth — eliminated**, intents are internal in v1.1.
 
 ## 15. Final Recommendation
 
-**REQUIRES DECISION BEFORE BUILD** — three owner decisions gate implementation: Telangana's regional status, whether Pondicherry and Nellore are promoted to CORE_CORRIDOR, and whether the intent layer is exposed through `get_service_area` or kept internal.
+**APPROVED FOR NARROW BUILD.** Scope: remove Telangana, keep the four existing core corridors, keep Pondicherry and Nellore as SUPPORTED_DESTINATION, add internal `regionalIntents.ts` with forward/reverse/local/near-me semantics, extend the validator, regenerate v1.1 reports. No MCP intent exposure, no client, booking or commercial change, no knowledge-pack work.
