@@ -1,4 +1,16 @@
-# Regional Service Authority + Local Intent Coverage v1.1 — Plan Only
+# Regional Service Authority + Local Intent Coverage v1.1 — Approved Build Scope
+
+## 0. Owner Decisions (locked)
+
+1. **Telangana → REMOVE** from `REGIONAL_STATE_SEEDS`; Hyderabad stays a SUPPORTED_DESTINATION only.
+2. **Pondicherry → SUPPORTED_DESTINATION** (no corridor promotion).
+3. **Nellore → SUPPORTED_DESTINATION** (no corridor promotion).
+4. **CORE_CORRIDOR stays exactly 4**: Gummidipoondi, Sri City, Tada, Sullurupeta.
+5. **Intent layer is INTERNAL ONLY** — no MCP exposure in v1.1 (§7 deferred).
+6. Eight zero-evidence candidates remain **NOT_CLAIMED**.
+7. Knowledge-pack drift (Risk 4) is **deferred** — not in scope.
+
+
 
 ## 1. Current Architecture Assessment
 
