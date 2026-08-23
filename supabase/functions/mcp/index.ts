@@ -1446,10 +1446,7 @@ var hasRoute = (id) => factById.has(id);
 var factUrl = (id) => factById.get(id)?.canonicalUrl ?? null;
 var pathOf = (url) => url ? url.replace(businessFacts.website, "") : null;
 var branchByPlace = new Map(
-  businessFacts.branches.filter((b) => b.role !== "hq").flatMap((b) => [
-    [b.locality.toLowerCase(), b],
-    [b.city.toLowerCase(), b]
-  ])
+  businessFacts.branches.filter((b) => b.role !== "hq").map((b) => [b.locality.toLowerCase(), b])
 );
 function serviceTypesFor(fact) {
   switch (fact.serviceType) {

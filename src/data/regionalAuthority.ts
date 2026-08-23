@@ -158,10 +158,9 @@ const pathOf = (url: string | null) => (url ? url.replace(businessFacts.website,
 const branchByPlace = new Map(
   businessFacts.branches
     .filter((b) => b.role !== "hq")
-    .flatMap((b) => [
-      [b.locality.toLowerCase(), b] as const,
-      [b.city.toLowerCase(), b] as const,
-    ]),
+    // Keyed on locality ONLY. The Sri City record sits in the municipality of
+    // Tada; matching on `city` would wrongly flag Tada as an operating base.
+    .map((b) => [b.locality.toLowerCase(), b] as const),
 );
 
 /**
