@@ -217,8 +217,9 @@ var allRoutes = [
     distanceDisplay: "150 km",
     duration: "3 hours",
     destinationType: "beach",
-    sedanFare: { min: 3e3, max: 3500 },
-    suvFare: { min: 4500, max: 4800 },
+    // Owner-published fixed fares (23 Aug 2026) — see src/data/canonicalFacts.ts
+    sedanFare: { min: 3200, max: 3200 },
+    suvFare: { min: 4800, max: 4800 },
     maxiCabFare: { min: 11600, max: 12e3 },
     hasDetailedInfo: true
   },
@@ -1179,7 +1180,7 @@ var get_route_fare_default = defineTool3({
       fareDetail: fares,
       inclusions: fact.inclusions,
       status: fact.status,
-      note: fares.sedan.fareStatus === "ESTIMATED" ? "Calculated estimate from the live City Cabs rate engine (distance \xD7 per-km + driver allowance + operational charges). Tolls, permits, parking and GST are extra. Not a fixed published fare." : "Owner-published fixed fare. Tolls, permits, parking and GST are extra.",
+      note: fares.sedan.fareStatus === "ESTIMATED" ? "Calculated estimate from the live City Cabs rate engine (distance \xD7 per-km + driver allowance + operational charges). Tolls, permits, parking and GST are extra. Not a fixed published fare." : fact.inclusions.tollIncluded && fact.inclusions.gstIncluded ? "Owner-published fixed fare, inclusive of all charges. No hidden charges." : "Owner-published fixed fare. Tolls, permits, parking and GST are extra.",
       bookingUrl: fact.canonicalUrl,
       whatsapp: businessFacts.whatsapp,
       provenance: provenance({

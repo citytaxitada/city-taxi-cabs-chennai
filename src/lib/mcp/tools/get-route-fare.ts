@@ -51,7 +51,9 @@ export default defineTool({
       note:
         fares.sedan.fareStatus === "ESTIMATED"
           ? "Calculated estimate from the live City Cabs rate engine (distance × per-km + driver allowance + operational charges). Tolls, permits, parking and GST are extra. Not a fixed published fare."
-          : "Owner-published fixed fare. Tolls, permits, parking and GST are extra.",
+          : fact.inclusions.tollIncluded && fact.inclusions.gstIncluded
+            ? "Owner-published fixed fare, inclusive of all charges. No hidden charges."
+            : "Owner-published fixed fare. Tolls, permits, parking and GST are extra.",
       bookingUrl: fact.canonicalUrl,
       whatsapp: businessFacts.whatsapp,
       provenance: provenance({
