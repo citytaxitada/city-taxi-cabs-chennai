@@ -158,7 +158,7 @@ export const businessFacts: BusinessFacts = {
     "https://maps.google.com/?cid=13392160875195607514",
     "https://www.citytaxi.co.in",
   ],
-  lastVerified: "2026-07-05",
+  lastVerified: "2026-08-23",
 };
 
 /** Convenience: years in business as of today. Recomputed on each import. */

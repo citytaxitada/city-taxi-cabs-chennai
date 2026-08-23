@@ -101,7 +101,7 @@ var businessFacts = {
     "https://maps.google.com/?cid=13392160875195607514",
     "https://www.citytaxi.co.in"
   ],
-  lastVerified: "2026-07-05"
+  lastVerified: "2026-08-23"
 };
 var yearsInBusiness = () => (/* @__PURE__ */ new Date()).getFullYear() - businessFacts.founded;
 
