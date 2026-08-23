@@ -504,6 +504,8 @@ function destinationNode(fact: CanonicalRouteFact): RegionalAuthorityNode {
     serviceTypes: serviceTypesFor(fact),
     lastVerified: fact.lastVerified,
     status: "ACTIVE",
+    // Operational fact only — never a promotion signal.
+    ...physicalOperatingLocationFor(fact.destination),
   };
 }
 

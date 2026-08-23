@@ -1727,7 +1727,9 @@ function destinationNode(fact) {
     routeIds: [fact.routeId],
     serviceTypes: serviceTypesFor(fact),
     lastVerified: fact.lastVerified,
-    status: "ACTIVE"
+    status: "ACTIVE",
+    // Operational fact only — never a promotion signal.
+    ...physicalOperatingLocationFor(fact.destination)
   };
 }
 var supportedDestinations = (() => {
