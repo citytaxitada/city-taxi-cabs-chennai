@@ -605,10 +605,16 @@ function renderHtml(template, url, meta, hubBlock, today, opts = {}) {
       </div>`;
 
   let html = template;
-  // Drop the route-agnostic fallback description from the static template so
-  // the route-specific one injected below is the ONLY meta description in the
-  // emitted page (Bing/Seobility flag "multiple descriptions" otherwise).
+  // Drop the homepage-default head tags from the static template so the
+  // route-specific ones injected below are the ONLY canonical/description/og
+  // signals in the emitted page (Bing/Seobility flag "multiple descriptions"
+  // and Google flags duplicate canonicals otherwise). index.html carries these
+  // tags only so the served "/" document has its own canonical/og for non-JS
+  // crawlers; every per-route file replaces them here.
   html = html.replace(/\n?\s*<meta\s+name="description"[^>]*>/i, '');
+  html = html.replace(/\n?\s*<link\s+rel="canonical"[^>]*data-prerender="1"[^>]*>/i, '');
+  html = html.replace(/\n?\s*<meta\s+(?:property="og:(?:title|description|url)"|name="twitter:(?:title|description)")[^>]*data-prerender="1"[^>]*>/gi, '');
+
   html = html.replace(/<title>[^<]*<\/title>/, headInject);
 
   // Long-tail pages that are deliberately kept out of the sitemap (non-
