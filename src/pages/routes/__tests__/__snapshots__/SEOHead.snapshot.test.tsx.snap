@@ -4,7 +4,7 @@ exports[`SEOHead — full meta snapshots for sample dynamic routes > snapshot fo
 {
   "canonicalCount": 1,
   "canonicalFirst": "https://cabschennai.in/chennai-to-hosur-taxi",
-  "descriptionStartsWith": "Book Chennai to Hosur cab from ₹1,500. 4",
+  "descriptionStartsWith": "Chennai to Hosur cab ₹1,500 • 45 km 1 ho",
   "hasOg": true,
   "hasTwitter": true,
   "ogImage": "https://cabschennai.in/og-image.jpg",
@@ -19,7 +19,7 @@ exports[`SEOHead — full meta snapshots for sample dynamic routes > snapshot fo
 {
   "canonicalCount": 1,
   "canonicalFirst": "https://cabschennai.in/chennai-to-kanyakumari-taxi",
-  "descriptionStartsWith": "Book Chennai to Kanyakumari cab from ₹12",
+  "descriptionStartsWith": "Chennai to Kanyakumari cab ₹12,500 • 700",
   "hasOg": true,
   "hasTwitter": true,
   "ogImage": "https://cabschennai.in/og-image.jpg",
@@ -34,7 +34,7 @@ exports[`SEOHead — full meta snapshots for sample dynamic routes > snapshot fo
 {
   "canonicalCount": 1,
   "canonicalFirst": "https://cabschennai.in/chennai-to-mahabalipuram-taxi",
-  "descriptionStartsWith": "Book Chennai to Mahabalipuram cab from ₹",
+  "descriptionStartsWith": "Chennai to Mahabalipuram cab ₹1,800 • 60",
   "hasOg": true,
   "hasTwitter": true,
   "ogImage": "https://cabschennai.in/og-image.jpg",
@@ -49,7 +49,7 @@ exports[`SEOHead — full meta snapshots for sample dynamic routes > snapshot fo
 {
   "canonicalCount": 1,
   "canonicalFirst": "https://cabschennai.in/chennai-to-ooty-taxi",
-  "descriptionStartsWith": "Book Chennai to Ooty cab from ₹10,000. 5",
+  "descriptionStartsWith": "Chennai to Ooty cab ₹10,000 • 560 km 9 h",
   "hasOg": true,
   "hasTwitter": true,
   "ogImage": "https://cabschennai.in/og-image.jpg",
@@ -64,7 +64,7 @@ exports[`SEOHead — full meta snapshots for sample dynamic routes > snapshot fo
 {
   "canonicalCount": 1,
   "canonicalFirst": "https://cabschennai.in/chennai-to-vellore-taxi",
-  "descriptionStartsWith": "Book Chennai to Vellore cab from ₹2,500.",
+  "descriptionStartsWith": "Chennai to Vellore cab ₹2,500 • 140 km 3",
   "hasOg": true,
   "hasTwitter": true,
   "ogImage": "https://cabschennai.in/og-image.jpg",
