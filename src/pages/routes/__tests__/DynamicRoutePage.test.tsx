@@ -35,7 +35,17 @@ describe("DynamicRoutePage — meta + H1 for every dynamic route", () => {
         </MemoryRouter>
       );
 
-      const expectedTitle = `Chennai to ${route.to} Taxi ₹${fmt(route.sedanFare.min)} | One Way 40% Off`;
+      // Approved route title formula: `Chennai to X Taxi ₹{fare} | 24/7 One Way Cab`
+      // with progressive fallback so the title stays within 60 chars.
+      const candidates = [
+        `Chennai to ${route.to} Taxi ₹${fmt(route.sedanFare.min)} | 24/7 One Way Cab`,
+        `Chennai to ${route.to} Taxi ₹${fmt(route.sedanFare.min)} | One Way Cab`,
+        `Chennai to ${route.to} Taxi ₹${fmt(route.sedanFare.min)} | One Way`,
+        `Chennai to ${route.to} Taxi from ₹${fmt(route.sedanFare.min)}`,
+      ];
+      const expectedTitle = (
+        candidates.find((t) => t.length <= 60) ?? candidates[candidates.length - 1]
+      ).slice(0, 60);
 
       await waitFor(() => {
         expect(document.title).toBe(expectedTitle);
@@ -45,7 +55,7 @@ describe("DynamicRoutePage — meta + H1 for every dynamic route", () => {
       await waitFor(() => {
         const desc = document.head.querySelector('meta[name="description"]');
         expect(desc?.getAttribute("content") ?? "").toContain(
-          `Chennai to ${route.to} drop taxi from ₹${fmt(route.sedanFare.min)}`
+          `Chennai to ${route.to} cab ₹${fmt(route.sedanFare.min)}`
         );
       });
 
