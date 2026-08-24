@@ -103,7 +103,9 @@ describe("SEOHead — full meta snapshots for sample dynamic routes", () => {
     // Hard assertions — values that must never drift silently
     expect(snap.title).toBe(expectedTitle);
     expect(snap.title.length).toBeLessThanOrEqual(60);
-    expect(snap.description.startsWith(`Book Chennai to ${route.to} cab from ₹${sedan}.`)).toBe(true);
+    // Shipped description formula (RoutePageTemplate.tsx): fare-first, no
+    // "Book …" prefix. Keep this in sync with the template, not with the old copy.
+    expect(snap.description.startsWith(`Chennai to ${route.to} cab ₹${sedan} •`)).toBe(true);
     expect(snap.description.length).toBeLessThanOrEqual(160);
     expect(snap.keywords).toContain(`Chennai to ${route.to} cab`);
     expect(snap.keywords).toContain(`${route.to} drop taxi`);

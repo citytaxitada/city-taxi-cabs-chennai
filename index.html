@@ -90,19 +90,31 @@
 
     </style>
 
-    <!-- ROUTE-AGNOSTIC FALLBACK META.
-         Every per-route page overrides title/description/og/twitter/canonical via react-helmet.
-         We intentionally do NOT hard-code homepage-specific tags here, because doing so caused
-         Google Search Console to flag "Duplicate without user-selected canonical" — every URL's
-         raw HTML looked identical to the homepage before JS hydrated. -->
+    <!-- HOMEPAGE-DEFAULT META (served document for "/").
+         "/" is served from dist/index.html, so the homepage prerender file was never the
+         document crawlers actually fetched — leaving "/" (the highest-impression URL) with
+         NO canonical and NO og:title/og:description for non-JS crawlers and AI fetchers.
+         These tags are therefore the homepage's own signals, marked data-prerender="1" so
+         src/main.tsx removes them once react-helmet commits the live per-route head.
+         SPA-fallback safety: the inlined route-meta script in
+         scripts/vite-plugin-prerender.mjs rewrites canonical/og for every KNOWN route and
+         strips these homepage tags (adding robots=noindex,follow) on any unknown path, so
+         the 2026 "Duplicate without user-selected canonical" regression cannot return. -->
     <title>City Cabs Chennai — Outstation, Airport &amp; One-Way Drop Taxi</title>
     <meta name="description" data-prerender="1" content="Chennai cabs for outstation, airport transfer, one-way drop & local rentals. Sedan, SUV, Tempo. Fares from ₹14/km. 24/7 WhatsApp booking." />
+    <link rel="canonical" href="https://cabschennai.in/" data-prerender="1" />
+    <meta property="og:title" data-prerender="1" content="City Cabs Chennai — Outstation, Airport &amp; One-Way Drop Taxi" />
+    <meta property="og:description" data-prerender="1" content="Chennai cabs for outstation, airport transfer, one-way drop & local rentals. Sedan, SUV, Tempo. Fares from ₹14/km. 24/7 WhatsApp booking." />
+    <meta property="og:url" data-prerender="1" content="https://cabschennai.in/" />
+    <meta name="twitter:title" data-prerender="1" content="City Cabs Chennai — Outstation, Airport &amp; One-Way Drop Taxi" />
+    <meta name="twitter:description" data-prerender="1" content="Chennai cabs for outstation, airport transfer, one-way drop & local rentals. Sedan, SUV, Tempo. Fares from ₹14/km. 24/7 WhatsApp booking." />
     <meta name="author" content="City Cabs Chennai" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:site_name" content="City Cabs Chennai" />
     <meta name="twitter:card" content="summary_large_image" />
+
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
