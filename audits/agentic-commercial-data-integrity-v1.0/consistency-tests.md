@@ -1,9 +1,9 @@
 # Canonical Commercial Fact Consistency — test run
 
-Generated: 2026-08-25T00:25:06.682Z
+Generated: 2026-08-25T00:25:30.243Z
 
 BLOCKING checks: 41/41 passed
-REPORTED findings (owner decision required, non-blocking unless STRICT=1): 10
+REPORTED findings (owner decision required, non-blocking unless STRICT=1): 0
 
 ## Blocking checks
 
@@ -54,66 +54,6 @@ REPORTED findings (owner decision required, non-blocking unless STRICT=1): 10
 ## Reported findings
 
 ```
-FACT_CONSISTENCY_FAILURE
-  check: llms.txt distance drift CHENNAI_TIRUPATI
-  expected: 135 km
-  found: 140 km
-  status: BLOCKED (not synchronised — awaiting owner confirmation)
-
-FACT_CONSISTENCY_FAILURE
-  check: llms.txt distance drift CHENNAI_NELLORE
-  expected: 180 km
-  found: 175 km
-  status: BLOCKED (not synchronised — awaiting owner confirmation)
-
-FACT_CONSISTENCY_FAILURE
-  check: llms.txt distance drift CHENNAI_SRICITY
-  expected: 100 km
-  found: 90 km
-  status: BLOCKED (not synchronised — awaiting owner confirmation)
-
-FACT_CONSISTENCY_FAILURE
-  check: llms.txt distance drift CHENNAI_MAHABALIPURAM
-  expected: 60 km
-  found: 58 km
-  status: BLOCKED (not synchronised — awaiting owner confirmation)
-
-FACT_CONSISTENCY_FAILURE
-  check: llms.txt distance drift CHENNAI_COIMBATORE
-  expected: 510 km
-  found: 500 km
-  status: BLOCKED (not synchronised — awaiting owner confirmation)
-
-FACT_CONSISTENCY_FAILURE
-  check: llms.txt distance drift CHENNAI_RAMESWARAM
-  expected: 580 km
-  found: 575 km
-  status: BLOCKED (not synchronised — awaiting owner confirmation)
-
-FACT_CONSISTENCY_FAILURE
-  check: llms.txt distance drift CHENNAI_KODAIKANAL
-  expected: 465 km
-  found: 525 km
-  status: BLOCKED (not synchronised — awaiting owner confirmation)
-
-FACT_CONSISTENCY_FAILURE
-  check: llms.txt distance drift CHENNAI_OOTY
-  expected: 560 km
-  found: 555 km
-  status: BLOCKED (not synchronised — awaiting owner confirmation)
-
-FACT_CONSISTENCY_FAILURE
-  check: llms.txt distance drift CHENNAI_HYDERABAD
-  expected: 630 km
-  found: 625 km
-  status: BLOCKED (not synchronised — awaiting owner confirmation)
-
-FACT_CONSISTENCY_FAILURE
-  check: llms.txt distance drift CHENNAI_TIRUNELVELI
-  expected: 620 km
-  found: 625 km
-  status: BLOCKED (not synchronised — awaiting owner confirmation)
-
 ```
 
 ## Route validation matrix
