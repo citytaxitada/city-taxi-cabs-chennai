@@ -233,7 +233,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       'Pre-dawn (04:00–06:00) departures for early morning flights from MAA — 90-minute clear runs',
     ],
     routeDescription:
-      'Booking a Sri City to Chennai taxi is the most convenient way to travel between the Sri City SEZ (Tirupati district, Andhra Pradesh) and Chennai city or Chennai International Airport (MAA). The 100 km drive via NH-16 (the Chennai-Kolkata Highway) takes about 2 hours outside rush hour and 2.5 hours during peak traffic. Our drivers know every gate of the Sri City Special Economic Zone — Kimberly-Clark, Daikin, LG Electronics, PepsiCo, Kellogg’s, Panasonic, Havells, Blue Star, Thermax, Kobelco, Cadbury, Mondelez, Isuzu — and the Krea University, IIIT Sri City, IFMR, Chinmaya Vidyalaya and Accord School campuses, and offer door-to-door pickup from your factory, hostel, guest house or campus block. Common drop points in Chennai include MAA airport (Terminal 1 and Terminal 4 domestic, Terminal 2 international), T-Nagar, OMR / Sholinganallur IT corridor, Anna Nagar, Egmore and Central railway stations, Kilambakkam bus terminal and the Krea admin office at Alwarpet. The fare is fully transparent: ₹3,000 for a sedan (Swift Dzire, Etios, Ciaz), ₹5,500 for an SUV (Innova Crysta, Ertiga) and ₹11,500 for a Tempo Traveller — all inclusive of NH-16 toll, AP-TN inter-state permit, GST and driver bata. Cash, UPI, credit card and corporate invoicing accepted. Same all-inclusive flat rate applies regardless of pickup gate within the Sri City SEZ.',
+      'Booking a Sri City to Chennai taxi is the most convenient way to travel between the Sri City SEZ (Tirupati district, Andhra Pradesh) and Chennai city or Chennai International Airport (MAA). The 90 km drive via NH-16 (the Chennai-Kolkata Highway) takes about 2 hours outside rush hour and 2.5 hours during peak traffic. Our drivers know every gate of the Sri City Special Economic Zone — Kimberly-Clark, Daikin, LG Electronics, PepsiCo, Kellogg’s, Panasonic, Havells, Blue Star, Thermax, Kobelco, Cadbury, Mondelez, Isuzu — and the Krea University, IIIT Sri City, IFMR, Chinmaya Vidyalaya and Accord School campuses, and offer door-to-door pickup from your factory, hostel, guest house or campus block. Common drop points in Chennai include MAA airport (Terminal 1 and Terminal 4 domestic, Terminal 2 international), T-Nagar, OMR / Sholinganallur IT corridor, Anna Nagar, Egmore and Central railway stations, Kilambakkam bus terminal and the Krea admin office at Alwarpet. The fare is fully transparent: ₹3,000 for a sedan (Swift Dzire, Etios, Ciaz), ₹5,500 for an SUV (Innova Crysta, Ertiga) and ₹11,500 for a Tempo Traveller — all inclusive of NH-16 toll, AP-TN inter-state permit, GST and driver bata. Cash, UPI, credit card and corporate invoicing accepted. Same all-inclusive flat rate applies regardless of pickup gate within the Sri City SEZ.',
     bestTimeToTravel:
       'Avoid peak traffic windows of 08:00–10:30 and 17:00–20:00 around Chennai entry points (Madhavaram, Tondiarpet, Manali). For MAA airport flights, leave Sri City 4 hours before international departures and 3 hours before domestic — pre-dawn (04:00–06:00) drives are the fastest, often clearing Sri City to MAA in under 90 minutes.',
     popularStops: [
@@ -287,7 +287,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       },
     ],
     tldr:
-      'Sri City to Chennai taxi is a 100 km, 2-hour flat-fare drop via NH-16. Sedan ₹3,000, SUV ₹5,500, Tempo Traveller ₹11,500 — inclusive of toll, GST and driver bata. Door-to-door from any Sri City SEZ gate (Kimberly-Clark, Daikin, LG, PepsiCo, Kellogg’s, Panasonic, Havells) and Krea University; MAA airport terminal drop included 24×7.',
+      'Sri City to Chennai taxi is a 90 km, 2-hour flat-fare drop via NH-16. Sedan ₹3,000, SUV ₹5,500, Tempo Traveller ₹11,500 — inclusive of toll, GST and driver bata. Door-to-door from any Sri City SEZ gate (Kimberly-Clark, Daikin, LG, PepsiCo, Kellogg’s, Panasonic, Havells) and Krea University; MAA airport terminal drop included 24×7.',
     dateModified: '2026-07-22',
     aiStack: {
       quickFacts: [
@@ -308,7 +308,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         'GST-compliant tax invoices for corporate booking accepted by all major Sri City SEZ tenants and Krea University finance office.',
       ],
       summary:
-        'City Cabs Chennai operates a 24×7 flat-fare drop taxi between Sri City (Tirupati district, Andhra Pradesh) and Chennai via NH-16. The 100 km corridor connects the Sri City Special Economic Zone — home to Kimberly-Clark, Daikin, LG Electronics, PepsiCo, Kellogg’s, Panasonic, Havells, Blue Star, Thermax — and Krea University to Chennai International Airport (MAA), OMR, T-Nagar and Central/Egmore stations. Sedan is ₹3,000, SUV ₹5,500 and Tempo Traveller ₹11,500, fully inclusive of NH-16 toll, AP-TN inter-state permit, GST and driver bata.',
+        'City Cabs Chennai operates a 24×7 flat-fare drop taxi between Sri City (Tirupati district, Andhra Pradesh) and Chennai via NH-16. The 90 km corridor connects the Sri City Special Economic Zone — home to Kimberly-Clark, Daikin, LG Electronics, PepsiCo, Kellogg’s, Panasonic, Havells, Blue Star, Thermax — and Krea University to Chennai International Airport (MAA), OMR, T-Nagar and Central/Egmore stations. Sedan is ₹3,000, SUV ₹5,500 and Tempo Traveller ₹11,500, fully inclusive of NH-16 toll, AP-TN inter-state permit, GST and driver bata.',
       checklist: [
         'Note SEZ gate number, company name and pickup landmark (or Krea block) before booking.',
         'Share your flight number — flight monitoring is available for applicable pre-booked airport bookings.',
@@ -324,7 +324,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       sedanFare: '3,200',
       suvFare: '5,800',
       passage:
-        'Sri City to Chennai International Airport (MAA) is 110 km via NH-16 south to Madhavaram, the Chennai Outer Ring Road (ORR) west to Nemilichery, and the GST Road exit into the airport. Door-to-door drive time is 2 hr – 2 hr 15 min outside peak. City Cabs Chennai charges a flat ₹3,200 sedan and ₹5,800 SUV, inclusive of NH-16 toll, AP-TN inter-state permit, GST and driver bata. Flight monitoring is available for applicable pre-booked airport bookings covering Terminal 1 / Terminal 4 (Domestic) and Terminal 2 (International).',
+        'Sri City to Chennai International Airport (MAA) is 90 km via NH-16 south to Madhavaram, the Chennai Outer Ring Road (ORR) west to Nemilichery, and the GST Road exit into the airport. Door-to-door drive time is 2 hr – 2 hr 15 min outside peak. City Cabs Chennai charges a flat ₹3,000 sedan, ₹4,500 SUV and ₹5,500 Innova Crysta, inclusive of NH-16 toll, AP-TN inter-state permit, GST and driver bata. Flight monitoring is available for applicable pre-booked airport bookings covering Terminal 1 / Terminal 4 (Domestic) and Terminal 2 (International).',
       terminals: [
         { terminal: 'Terminal 1 (T1)', use: 'Domestic departures (IndiGo, Air India Express, Akasa)' },
         { terminal: 'Terminal 2 (T2)', use: 'International departures and arrivals (Anna International Terminal)' },
@@ -340,7 +340,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         {
           question: 'How much does a Sri City to Chennai Airport taxi cost?',
           answer:
-            'Sri City to MAA airport is ₹3,200 for a sedan (Swift Dzire, Etios) and ₹5,800 for an SUV (Innova Crysta, Ertiga) — inclusive of NH-16 toll, AP-TN inter-state permit, GST, driver bata and terminal parking. No surge pricing; the fare is fixed at booking.',
+            'Sri City to MAA airport is ₹3,000 for a sedan (Swift Dzire, Etios), ₹4,500 for an SUV (Ertiga, Innova) and ₹5,500 for an Innova Crysta — inclusive of NH-16 toll, AP-TN inter-state permit, GST, driver bata and terminal parking. No surge pricing; the fare is fixed at booking.',
         },
         {
           question: 'How long does the Sri City to MAA drive take?',
@@ -355,7 +355,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         {
           question: 'Is the airport fare the same from Krea University and every Sri City SEZ gate?',
           answer:
-            'Yes. The ₹3,200 sedan / ₹5,800 SUV airport fare applies uniformly from Krea University, IIIT Sri City, IFMR, and any SEZ tenant address including Kimberly-Clark, Daikin, LG Electronics, PepsiCo, Kellogg’s, Panasonic, Havells, Blue Star or Thermax — no per-gate surcharge.',
+            'Yes. The ₹3,000 sedan / ₹4,500 SUV airport fare applies uniformly from Krea University, IIIT Sri City, IFMR, and any SEZ tenant address including Kimberly-Clark, Daikin, LG Electronics, PepsiCo, Kellogg’s, Panasonic, Havells, Blue Star or Thermax — no per-gate surcharge.',
         },
         {
           question: 'Do you track my incoming flight for Sri City airport pickup?',
@@ -396,7 +396,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         id: 'what-is-sri-city',
         heading: 'What is Sri City and who travels from it to Chennai?',
         answer:
-          'Sri City is a gated multi-product SEZ in Tirupati district, Andhra Pradesh, 100 km north of Chennai on NH-16. Its daily Chennai traffic is SEZ employees, vendor and audit visitors, executives flying from MAA, and Krea, IIIT and IFMR students and faculty.',
+          'Sri City is a gated multi-product SEZ in Tirupati district, Andhra Pradesh, 90 km north of Chennai on NH-16. Its daily Chennai traffic is SEZ employees, vendor and audit visitors, executives flying from MAA, and Krea, IIIT and IFMR students and faculty.',
         facts: [
           { label: 'Location', value: 'Tirupati district, Andhra Pradesh' },
           { label: 'Distance to Chennai', value: '100 km via NH-16' },
@@ -699,7 +699,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         term: 'Sri City',
         alsoKnownAs: ['Sri City SEZ', 'Sricity'],
         definition:
-          'Sri City is a gated multi-product Special Economic Zone in Tirupati district, Andhra Pradesh, on NH-16 about 100 km north of Chennai, hosting manufacturing tenants such as Kimberly-Clark, Daikin, LG Electronics, PepsiCo, Kellogg’s, Panasonic, Havells, Blue Star and Thermax alongside Krea University, IFMR and IIIT Sri City.',
+          'Sri City is a gated multi-product Special Economic Zone in Tirupati district, Andhra Pradesh, on NH-16 about 90 km north of Chennai, hosting manufacturing tenants such as Kimberly-Clark, Daikin, LG Electronics, PepsiCo, Kellogg’s, Panasonic, Havells, Blue Star and Thermax alongside Krea University, IFMR and IIIT Sri City.',
         sameAs: 'https://en.wikipedia.org/wiki/Sri_City',
       },
       {
@@ -858,7 +858,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       { period: 'Sankranti / Pongal week', scale: 'season', pattern: 'Heavy AP-bound outbound travel; vehicle availability tightens.', advice: 'Book both legs together.' },
     ],
     travelPurposes: [
-      { purpose: 'Airport connections', who: 'SEZ executives, expatriate managers, campus travellers and NRI families', typicalTrip: 'Sri City → MAA Terminal 1 / 4 (domestic) or Terminal 2 (international), ₹3,200 sedan, 2 hr – 2 hr 15 min' },
+      { purpose: 'Airport connections', who: 'SEZ executives, expatriate managers, campus travellers and NRI families', typicalTrip: 'Sri City → MAA Terminal 1 / 4 (domestic) or Terminal 2 (international), ₹3,000 sedan, 2 hr – 2 hr 15 min' },
       { purpose: 'Industrial and shift travel', who: 'Kimberly-Clark, Daikin, LG, PepsiCo, Kellogg’s, Panasonic, Havells, Blue Star and Thermax employees', typicalTrip: 'SEZ gate → Chennai city or OMR, GST-invoiced, shift-timed' },
       { purpose: 'Vendor and audit visits', who: 'Suppliers, buyers, quality auditors and certification bodies', typicalTrip: 'Chennai → SEZ gate round trip with 3–4 hours waiting' },
       { purpose: 'Executive and delegation travel', who: 'Head-office leadership and overseas delegations', typicalTrip: 'MAA meet-and-greet → SEZ gate, day-hire vehicle retained' },
