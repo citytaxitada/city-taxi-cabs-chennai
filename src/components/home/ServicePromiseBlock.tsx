@@ -74,7 +74,9 @@ const ServicePromiseBlock = () => (
 
         {/* Entity card — semantic dl for AI extraction */}
         <div className="rounded-xl border bg-card p-6 shadow-sm">
-          <h3 className="text-lg font-bold mb-4">City Cabs Chennai at a glance</h3>
+          {/* Card label, not a document subsection — kept as <p> so the page
+              heading tree only contains genuine sections. */}
+          <p className="text-lg font-bold mb-4">City Cabs Chennai at a glance</p>
           {/*
             a11y (PSI "definition-list"): <dl> may only directly contain
             <dt>/<dd> pairs or a SINGLE <div> wrapper per group. Nesting a
