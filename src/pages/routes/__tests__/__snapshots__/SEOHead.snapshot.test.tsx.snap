@@ -4,12 +4,12 @@ exports[`SEOHead — full meta snapshots for sample dynamic routes > snapshot fo
 {
   "canonicalCount": 1,
   "canonicalFirst": "https://cabschennai.in/chennai-to-hosur-taxi",
-  "descriptionStartsWith": "Chennai to Hosur cab ₹1,500 • 45 km 1 ho",
+  "descriptionStartsWith": "Chennai to Hosur cab ₹5,200 • 305 km 5.5",
   "hasOg": true,
   "hasTwitter": true,
   "ogImage": "https://cabschennai.in/og-image.jpg",
   "robots": null,
-  "title": "Chennai to Hosur Taxi ₹1,500 | 24/7 One Way Cab",
+  "title": "Chennai to Hosur Taxi ₹5,200 | 24/7 One Way Cab",
   "twitterCard": "summary_large_image",
   "twitterImage": "https://cabschennai.in/og-image.jpg",
 }
