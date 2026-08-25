@@ -35,7 +35,7 @@ const AboutSection = () => {
               <Card className="border-primary/20">
                 <CardContent className="pt-6 text-center">
                   <Car className="h-10 w-10 text-primary mx-auto mb-3" />
-                  <h4 className="font-semibold mb-2">Modern Fleet</h4>
+                  <p className="font-semibold mb-2">Modern Fleet</p>
                   <p className="text-sm text-muted-foreground">
                     Well-maintained vehicles with GPS tracking
                   </p>
@@ -45,7 +45,7 @@ const AboutSection = () => {
               <Card className="border-primary/20">
                 <CardContent className="pt-6 text-center">
                   <Shield className="h-10 w-10 text-primary mx-auto mb-3" />
-                  <h4 className="font-semibold mb-2">Safe Travel</h4>
+                  <p className="font-semibold mb-2">Safe Travel</p>
                   <p className="text-sm text-muted-foreground">
                     Verified drivers and comprehensive insurance
                   </p>
@@ -55,7 +55,7 @@ const AboutSection = () => {
               <Card className="border-primary/20">
                 <CardContent className="pt-6 text-center">
                   <Clock className="h-10 w-10 text-primary mx-auto mb-3" />
-                  <h4 className="font-semibold mb-2">24/7 Availability</h4>
+                  <p className="font-semibold mb-2">24/7 Availability</p>
                   <p className="text-sm text-muted-foreground">
                     Round-the-clock booking and support
                   </p>
@@ -65,7 +65,7 @@ const AboutSection = () => {
               <Card className="border-primary/20">
                 <CardContent className="pt-6 text-center">
                   <Award className="h-10 w-10 text-primary mx-auto mb-3" />
-                  <h4 className="font-semibold mb-2">Best Rates</h4>
+                  <p className="font-semibold mb-2">Best Rates</p>
                   <p className="text-sm text-muted-foreground">
                     Competitive pricing with no hidden costs
                   </p>
