@@ -227,7 +227,7 @@ const SriCity = () => {
           {
             "@type": "Question",
             name: "What is the fare for cabs from Sri City to Chennai?",
-            acceptedAnswer: { "@type": "Answer", text: "One-way drop taxi from Sri City to Chennai starts at ₹3,000 (sedan) and ₹4,800 (SUV). Round-trip outstation cabs start at ₹4,500 sedan / ₹6,600 SUV. Tolls extra." },
+            acceptedAnswer: { "@type": "Answer", text: "One-way drop taxi from Sri City to Chennai starts at ₹3,000 (sedan) and ₹4,500 (SUV), all-inclusive of toll, permit and GST. Round-trip outstation cabs start at ₹4,500 sedan / ₹6,600 SUV." },
           },
           {
             "@type": "Question",
@@ -242,7 +242,7 @@ const SriCity = () => {
           {
             "@type": "Question",
             name: "How far is Sri City from Chennai Airport (MAA)?",
-            acceptedAnswer: { "@type": "Answer", text: "Sri City is approximately 70–95 km from Chennai International Airport via NH16. Travel time is 2 hr to 2 hr 30 min depending on traffic." },
+            acceptedAnswer: { "@type": "Answer", text: "Sri City is 90 km from Chennai International Airport (MAA) via NH16. Travel time is 2 hr to 2 hr 30 min depending on traffic. Fixed all-inclusive fare: sedan ₹3,000, SUV ₹4,500, Innova Crysta ₹5,500." },
           },
           {
             "@type": "Question",
@@ -725,7 +725,7 @@ const SriCity = () => {
                   <div className="border rounded p-4">
                     <p className="font-semibold">KREA University, Sri City</p>
                     <p className="text-muted-foreground text-xs mt-1">
-                      Liberal-arts &amp; interwoven MBA university, Sri City campus (PIN 517646). Chennai admin/head office: <strong>KREA University, Alwarpet, Chennai</strong>. We handle regular Sri City ↔ Alwarpet HO shuttles (96 km · 2 hr 20 min · Sedan ₹3,200), MAA airport transfers for parents &amp; international students, and safe MGR Central pickups for first-year arrivals.
+                      Liberal-arts &amp; interwoven MBA university, Sri City campus (PIN 517646). Chennai admin/head office: <strong>KREA University, Alwarpet, Chennai</strong>. We handle regular Sri City ↔ Alwarpet HO shuttles (90 km · 2 hr 20 min · Sedan ₹3,000), MAA airport transfers for parents &amp; international students, and safe MGR Central pickups for first-year arrivals.
                     </p>
                   </div>
                   <div className="border rounded p-4">

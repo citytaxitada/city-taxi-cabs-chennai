@@ -297,8 +297,9 @@ var allRoutes = [
     id: "chennai-sricity",
     from: "Chennai",
     to: "Sri City",
-    distance: 100,
-    distanceDisplay: "100 km",
+    // Owner-confirmed 2026-08-25: Chennai → Sri City is 90 km via NH-16.
+    distance: 90,
+    distanceDisplay: "90 km",
     duration: "2 hours",
     destinationType: "industrial",
     sedanFare: { min: 3e3, max: 3500 },
