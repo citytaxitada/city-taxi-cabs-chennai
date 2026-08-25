@@ -168,7 +168,7 @@ export default function About() {
             "name": "What areas does City Cabs Outstation serve?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "We serve Chennai and all major destinations across Tamil Nadu, Andhra Pradesh, Karnataka, and Kerala. Popular routes include Chennai to Bangalore, Pondicherry, Tirupati, Madurai, and many more."
+              "text": "We serve Chennai and all major destinations across Tamil Nadu, Andhra Pradesh, Karnataka and Puducherry, with one-way drops into Kerala. Popular routes include Chennai to Bangalore, Pondicherry, Tirupati, Madurai, and many more."
             }
           },
           {
@@ -207,7 +207,7 @@ export default function About() {
     },
     {
       question: "What areas does City Cabs Outstation serve?",
-      answer: "We serve Chennai and all major destinations across Tamil Nadu, Andhra Pradesh, Karnataka, and Kerala. Popular routes include Chennai to Bangalore, Pondicherry, Tirupati, Madurai, Coimbatore, Ooty, and many more."
+      answer: "We serve Chennai and all major destinations across Tamil Nadu, Andhra Pradesh, Karnataka and Puducherry, with one-way drops into Kerala. Popular routes include Chennai to Bangalore, Pondicherry, Tirupati, Madurai, Coimbatore, Ooty, and many more."
     },
     {
       question: "Are your drivers verified and professional?",
@@ -332,7 +332,7 @@ export default function About() {
                     <li><span className="font-semibold text-foreground">Founded:</span> 2015 in Chennai, Tamil Nadu</li>
                     <li><span className="font-semibold text-foreground">Headquarters:</span> Anna Nagar West Extension, Chennai 600101</li>
                     <li><span className="font-semibold text-foreground">Fleet:</span> Sedans, SUVs, 12–26 seater tempo travellers, luxury cars</li>
-                    <li><span className="font-semibold text-foreground">Coverage:</span> Chennai + Tamil Nadu, Andhra Pradesh, Karnataka, Kerala</li>
+                    <li><span className="font-semibold text-foreground">Coverage:</span> Chennai + Tamil Nadu, Andhra Pradesh, Karnataka, Puducherry (Kerala: drop-off only)</li>
                     <li><span className="font-semibold text-foreground">Completed trips:</span> 10,000+ outstation journeys since 2015</li>
                     <li><span className="font-semibold text-foreground">Rating:</span> 4.8 / 5 on Google · 76 Google reviews</li>
                     <li><span className="font-semibold text-foreground">Availability:</span> 24×7 booking by phone, WhatsApp and web</li>

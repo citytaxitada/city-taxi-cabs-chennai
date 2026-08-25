@@ -50,7 +50,7 @@ const DropTaxiChennai = () => {
           { "@type": "ListItem", position: 3, name: "Drop Taxi", item: pageUrl },
         ] },
         { "@type": "TaxiService", name: "Chennai Drop Taxi Service - City Cabs", provider: { "@id": "https://cabschennai.in/#organization" }, serviceType: "One-Way Drop Taxi", areaServed: [
-          { "@type": "State", name: "Tamil Nadu" }, { "@type": "State", name: "Andhra Pradesh" }, { "@type": "State", name: "Karnataka" }, { "@type": "State", name: "Kerala" }
+          { "@type": "State", name: "Tamil Nadu" }, { "@type": "State", name: "Andhra Pradesh" }, { "@type": "State", name: "Karnataka" }, { "@type": "State", name: "Puducherry" }
         ], offers: { "@type": "Offer", priceCurrency: "INR", price: "14", priceSpecification: { "@type": "UnitPriceSpecification", priceCurrency: "INR", price: "14", unitText: "per kilometre" }, availability: "https://schema.org/InStock" }, hoursAvailable: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], opens: "00:00", closes: "23:59" } },
         { "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) },
         { "@type": "LocalBusiness", name: "City Cabs Chennai", telephone: "+918428297982", priceRange: "₹₹",  },

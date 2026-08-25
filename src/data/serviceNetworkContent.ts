@@ -62,7 +62,7 @@ export const serviceNetworkContent = {
   ],
 
   coverageHierarchy: [
-    { level: "Tamil Nadu", detail: "Umbrella service area — every trip originates or terminates inside TN or the neighbouring Puducherry, Andhra Pradesh, Karnataka and Kerala border districts." },
+    { level: "Tamil Nadu", detail: "Umbrella service area — every trip originates or terminates inside TN or the neighbouring Puducherry, Andhra Pradesh and Karnataka; Kerala is a one-way drop-off destination only." },
     { level: "Districts", detail: "23 indexable district authority hubs (Coimbatore, Madurai, Trichy, Salem, Vellore, and 18 more)." },
     { level: "Chennai Zones", detail: "Airport corridor, OMR, GST, Central, North, West and South Chennai." },
     { level: "Localities", detail: "30+ curated Chennai pickup areas with pin codes and landmark stops." },

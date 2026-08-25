@@ -27,11 +27,11 @@ const OutstationTaxiChennai = () => {
   const faqs = [
     {
       question: "What routes do you cover from Chennai?",
-      answer: "Our network spans all four South Indian states. Popular corridors include the NH48 to Bangalore, ECR to Pondicherry, NH48 via Vellore to Tirupati, and NH44 corridor to Hyderabad. We also serve tier-2 cities, industrial zones, pilgrimage sites, and hill stations across Tamil Nadu, Karnataka, Andhra Pradesh, and Kerala."
+      answer: "Our network spans all four South Indian states. Popular corridors include the NH48 to Bangalore, ECR to Pondicherry, NH48 via Vellore to Tirupati, and NH44 corridor to Hyderabad. We also serve tier-2 cities, industrial zones, pilgrimage sites, and hill stations across Tamil Nadu, Karnataka and Andhra Pradesh; Kerala is served as a one-way drop-off destination only."
     },
     {
       question: "How do interstate permits work for cross-border travel?",
-      answer: "For destinations in Karnataka, Andhra Pradesh, Telangana, or Kerala, our vehicles carry valid permits. Some routes require specific border permits which we arrange in advance. The permit cost is included in your fare for standard routes; specialty permits are charged at actuals and communicated during booking."
+      answer: "For drops into Karnataka, Andhra Pradesh or Kerala, our vehicles carry valid interstate permits. Some routes require specific border permits which we arrange in advance. The permit cost is included in your fare for standard routes; specialty permits are charged at actuals and communicated during booking."
     },
     {
       question: "Can I request a specific driver for my trip?",
@@ -77,7 +77,7 @@ const OutstationTaxiChennai = () => {
         "name": "Outstation Taxi Service Chennai",
         "serviceType": "Outstation Cab Service",
         "provider": { "@id": `${pageUrl}#localbusiness` },
-        "areaServed": [{ "@type": "State", "name": "Tamil Nadu" }, { "@type": "State", "name": "Karnataka" }, { "@type": "State", "name": "Andhra Pradesh" }, { "@type": "State", "name": "Kerala" }],
+        "areaServed": [{ "@type": "State", "name": "Tamil Nadu" }, { "@type": "State", "name": "Karnataka" }, { "@type": "State", "name": "Andhra Pradesh" }, { "@type": "State", "name": "Puducherry" }],
         "description": "Premium outstation taxi service from Chennai to all major cities. One-way drops, round trips, drop taxi, corporate travel.",
         "offers": {
           "@type": "AggregateOffer",

@@ -168,7 +168,7 @@ const ServicesPage = () => {
             "name": "Do you provide cabs for outstation trips from Chennai?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, we specialize in outstation trips to destinations like Pondicherry, Bangalore, Tirupati, Coimbatore, Madurai, and all major cities in Tamil Nadu, Karnataka, Andhra Pradesh, and Kerala."
+              "text": "Yes, we specialize in outstation trips to destinations like Pondicherry, Bangalore, Tirupati, Coimbatore, Madurai, and all major cities in Tamil Nadu, Karnataka, Andhra Pradesh and Puducherry, plus one-way drops into Kerala."
             }
           },
           {

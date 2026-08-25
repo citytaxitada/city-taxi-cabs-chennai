@@ -217,10 +217,10 @@ export const routeContentMap: Record<string, RouteContent> = {
     tollCharges: '₹100-200',
     permitCharges: '₹500 (Karnataka permit)',
     bestTimeToTravel: 'Year-round. Pleasant climate due to elevation (915m). Avoid weekday peak hours (8-10 AM / 6-9 PM) for Bangalore IT corridor traffic.',
-    routeDescription: 'Book your Chennai to Hosur cab — a major industrial hub on the Tamil Nadu-Karnataka border, often called Little England for its pleasant climate. The 45 km drive (just 1 hour) makes it the closest major industrial city to Bangalore. Home to Titan, TVS Motor, Ashok Leyland, and Caterpillar manufacturing units. Frequently used for corporate transfers, factory visits and as a layover for Bangalore-bound traffic. Karnataka permit included for any cross-border drops.',
-    highlights: ['Quick corporate factory visits', 'Karnataka permit included', 'Punctual for early-shift factory drops', 'TVS, Titan, Ashok Leyland industrial belt', 'Affordable 1-hour drive', 'Combined Hosur-Bangalore packages'],
+    routeDescription: 'Book your Chennai to Hosur cab — a major industrial hub on the Tamil Nadu-Karnataka border, often called Little England for its pleasant climate. The 305 km drive (about 5.5 hours via NH48/NH44 through Vellore and Krishnagiri) makes it the closest major industrial city to Bangalore, just 40 km from Bengaluru. Home to Titan, TVS Motor, Ashok Leyland, and Caterpillar manufacturing units. Frequently used for corporate transfers, factory visits and as a layover for Bangalore-bound traffic. Karnataka permit included for any cross-border drops.',
+    highlights: ['Quick corporate factory visits', 'Karnataka permit included', 'Punctual for early-shift factory drops', 'TVS, Titan, Ashok Leyland industrial belt', 'Overnight and early-morning departures available', 'Combined Hosur-Bangalore packages'],
     popularStops: ['Vellore', 'Krishnagiri', 'Hosur SIPCOT', 'Denkanikottai', 'Kelamangalam', 'Karnataka border check post'],
-    faqs: baseFaqs('Hosur', '45 km', '1 hour', '1,500', '2,200', '₹100-200', [
+    faqs: baseFaqs('Hosur', '305 km', '5.5 hours', '5,200', '7,500', '₹100-200', [
       { question: 'Is Hosur in Tamil Nadu or Karnataka?', answer: 'Hosur is in Tamil Nadu (Krishnagiri district), but borders Karnataka and is just 40 km from Bangalore. Many residents commute daily to Bangalore IT companies. Tamil and Kannada are widely spoken.' },
       { question: 'Can we continue to Bangalore from Hosur in the same cab?', answer: 'Yes. We offer combined Chennai-Hosur-Bangalore packages with a single Karnataka permit. Useful for industrial visits in Hosur followed by client meetings in Bangalore.' },
     ]),

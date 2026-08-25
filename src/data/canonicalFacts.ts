@@ -194,6 +194,9 @@ export const OWNER_CONFIRMED_AT_VALUE = "2026-08-23";
 export const PUBLISHED_DISTANCES: Record<string, number> = {
   CHENNAI_PONDICHERRY: 150,
   CHENNAI_AIRPORT_SRI_CITY: 90,
+  // Owner-confirmed 2026-08-25. Resolves the 45 km vs 305 km conflict in
+  // favour of 305 km (Public AI/GEO/AEO Fact Consistency Audit v1.0).
+  CHENNAI_HOSUR: 305,
 };
 
 /** All-inclusive published fares carry no extra charge lines. */
