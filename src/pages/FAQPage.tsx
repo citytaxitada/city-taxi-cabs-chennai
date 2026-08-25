@@ -81,7 +81,7 @@ const faqCategories = [
       },
       {
         question: "Can I book a cab for multiple days or outstation tour packages?",
-        answer: "Absolutely! We offer flexible multi-day tour packages for family vacations, honeymoon trips, corporate travel, and group tours. Our customizable packages cover popular destinations like Ooty-Coonoor-Mysore circuit, Kodaikanal tour, Rameshwaram-Madurai temple circuit, Pondicherry-Mahabalipuram coastal tour, and Kerala backwaters exploration. Packages include vehicle, driver, fuel, and driver accommodation. Contact us with your itinerary and we'll create a personalized package for you."
+        answer: "Absolutely! We offer flexible multi-day tour packages for family vacations, honeymoon trips, corporate travel, and group tours. Our customizable packages cover popular destinations like Ooty-Coonoor-Mysore circuit, Kodaikanal tour, Rameshwaram-Madurai temple circuit, Pondicherry-Mahabalipuram coastal tour, and and one-way drops to the Kerala backwaters from Tamil Nadu. Packages include vehicle, driver, fuel, and driver accommodation. Contact us with your itinerary and we'll create a personalized package for you."
       }
     ]
   },
@@ -91,7 +91,7 @@ const faqCategories = [
     faqs: [
       {
         question: "Are your drivers experienced and verified for outstation trips?",
-        answer: "Absolutely! All our drivers undergo thorough background verification, possess valid licenses, and have extensive experience driving on highways and long-distance routes. They are professionally trained, well-versed with popular routes across Tamil Nadu, Karnataka, Andhra Pradesh, and Kerala, and are committed to passenger safety and comfort throughout the journey."
+        answer: "Absolutely! All our drivers undergo thorough background verification, possess valid licenses, and have extensive experience driving on highways and long-distance routes. They are professionally trained, well-versed with popular routes across Tamil Nadu, Karnataka, Andhra Pradesh and Puducherry, and are committed to passenger safety and comfort throughout the journey."
       },
       {
         question: "Are the cabs equipped with GPS tracking?",

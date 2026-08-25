@@ -100,7 +100,7 @@ const Index = () => {
           { "@type": "State", "name": "Tamil Nadu" },
           { "@type": "State", "name": "Karnataka" },
           { "@type": "State", "name": "Andhra Pradesh" },
-          { "@type": "State", "name": "Kerala" }
+          { "@type": "State", "name": "Puducherry" }
         ],
         "offers": {
           "@type": "Offer",

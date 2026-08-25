@@ -34,7 +34,7 @@ const contactFaqs = [
   },
   {
     question: "What areas does City Cabs Chennai serve?",
-    answer: "Based in Anna Nagar West Extension, Chennai, we serve all areas of Chennai including T Nagar, Anna Nagar, Velachery, OMR, Guindy, Adyar, Mylapore, and surrounding suburbs. For outstation trips, we cover Tamil Nadu, Kerala, Karnataka, and Andhra Pradesh. Popular routes include Chennai to Pondicherry, Chennai to Bangalore, Chennai to Coimbatore, Chennai to Tirupati, and Chennai to Madurai."
+    answer: "Based in Anna Nagar West Extension, Chennai, we serve all areas of Chennai including T Nagar, Anna Nagar, Velachery, OMR, Guindy, Adyar, Mylapore, and surrounding suburbs. For outstation trips, we cover Tamil Nadu, Andhra Pradesh, Karnataka and Puducherry, with one-way drops into Kerala. Popular routes include Chennai to Pondicherry, Chennai to Bangalore, Chennai to Coimbatore, Chennai to Tirupati, and Chennai to Madurai."
   },
   {
     question: "Is advance booking required for Chennai taxi services?",
@@ -781,7 +781,7 @@ export default function Contact() {
                     <CardTitle className="text-base text-primary">Wide Coverage</CardTitle>
                   </CardHeader>
                   <CardContent className="p-6 pt-0 text-sm text-muted-foreground text-justify">
-                    6 physical branches plus 350+ Tamil Nadu locations served. Outstation reach across Tamil Nadu, Andhra Pradesh, Karnataka and Kerala — round-trip or one-way.
+                    6 physical branches plus 350+ Tamil Nadu locations served. Outstation reach across Tamil Nadu, Andhra Pradesh, Karnataka and Puducherry — round-trip or one-way, plus one-way drops into Kerala.
                   </CardContent>
                 </Card>
               </div>

@@ -387,13 +387,16 @@ export const allRoutes: RouteInfo[] = [
     id: 'chennai-hosur',
     from: 'Chennai',
     to: 'Hosur',
-    distance: 45,
-    distanceDisplay: '45 km',
-    duration: '1 hour',
+    // Owner-confirmed 2026-08-25: Chennai→Hosur is 305 km (NH48/NH44 via
+    // Vellore & Krishnagiri). The previous 45 km was the Hosur–Bengaluru leg.
+    // Fares derived from src/lib/pricing.ts at 305 km.
+    distance: 305,
+    distanceDisplay: '305 km',
+    duration: '5.5 hours',
     destinationType: 'industrial',
-    sedanFare: { min: 1500, max: 1800 },
-    suvFare: { min: 2200, max: 2600 },
-    maxiCabFare: { min: 5500, max: 6500 },
+    sedanFare: { min: 5200, max: 5900 },
+    suvFare: { min: 7500, max: 8400 },
+    maxiCabFare: { min: 16100, max: 18000 },
     hasDetailedInfo: false
   },
   {

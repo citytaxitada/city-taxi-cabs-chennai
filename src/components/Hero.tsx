@@ -77,7 +77,7 @@ const Hero = () => {
           Cabs in Chennai — Outstation &amp; Airport Drop Taxi Service
         </h1>
         <p className="text-sm sm:text-base md:text-lg text-muted-foreground mb-4 md:mb-6 text-center px-2 hero-description">
-          Book airport transfers, one-way outstation taxis, round trips, local hourly rentals and corporate travel across Chennai, Tamil Nadu, Andhra Pradesh, Karnataka, Kerala and Puducherry — fixed fare from ₹14/km, verified drivers, WhatsApp confirmation, 24×7 dispatch.
+          Book airport transfers, one-way outstation taxis, round trips, local hourly rentals and corporate travel across Chennai, Tamil Nadu, Andhra Pradesh, Karnataka and Puducherry, plus one-way drops into Kerala — fixed fare from ₹14/km, verified drivers, WhatsApp confirmation, 24×7 dispatch.
         </p>
 
         <HeroValueStrip />

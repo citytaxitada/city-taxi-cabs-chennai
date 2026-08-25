@@ -192,7 +192,7 @@ Chennai to Trichy: 330 km, 5.5-6 hrs | Sedan 5200-6000 | SUV 7200-8200
 Chennai to Salem: 340 km, 5.5-6 hrs | Sedan 5400-6200 | SUV 7400-8400
 Chennai to Yercaud: 360 km, 6-6.5 hrs | Sedan 5600-6400 | SUV 7800-8800
 Chennai to Thanjavur: 340 km, 5.5-6 hrs | Sedan 5400-6200 | SUV 7400-8400
-Chennai to Hosur: 310 km, 5-5.5 hrs | Sedan 5000-5800 | SUV 6800-7800
+Chennai to Hosur: 305 km, 5-5.5 hrs | Sedan 5200-5900 | SUV 7500-8400
 Chennai to Vijayawada: 380 km, 6-7 hrs | Sedan 6000-6800 | SUV 8200-9200
 Chennai to Mysore: 490 km, 8-9 hrs | Sedan 7600-8800 | SUV 10500-12000
 
