@@ -1,9 +1,9 @@
 # Canonical Commercial Fact Consistency — test run
 
-Generated: 2026-08-25T03:28:54.557Z
+Generated: 2026-08-25T07:39:31.826Z
 
 BLOCKING checks: 41/41 passed
-REPORTED findings (owner decision required, non-blocking unless STRICT=1): 0
+REPORTED findings (owner decision required, non-blocking unless STRICT=1): 1
 
 ## Blocking checks
 
@@ -54,6 +54,12 @@ REPORTED findings (owner decision required, non-blocking unless STRICT=1): 0
 ## Reported findings
 
 ```
+FACT_CONSISTENCY_FAILURE
+  check: llms.txt distance drift CHENNAI_SRICITY
+  expected: 100 km
+  found: 90 km
+  status: BLOCKED (not synchronised — awaiting owner confirmation)
+
 ```
 
 ## Route validation matrix
