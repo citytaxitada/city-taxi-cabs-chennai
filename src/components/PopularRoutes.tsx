@@ -149,7 +149,7 @@ const PopularRoutes = () => {
                     </div>
 
 
-                    <h3 className="flex items-center justify-between mb-3">
+                    <div className="flex items-center justify-between mb-3">
                       <Link
                         to={route.slug}
                         className="flex items-center justify-between w-full min-h-12 rounded-lg after:absolute after:inset-0 after:content-[''] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
@@ -165,7 +165,7 @@ const PopularRoutes = () => {
                         </span>
                         <span className="sr-only">taxi</span>
                       </Link>
-                    </h3>
+                    </div>
 
                     <p className="text-xs text-muted-foreground mb-3 italic">{route.tagline}</p>
 
