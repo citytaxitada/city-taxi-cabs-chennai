@@ -1,0 +1,12 @@
+file,surface,old_value,canonical_value,authority,reason
+src/data/allRoutes.ts,chennai-sricity route record,"distance 100 / '100 km'","distance 90 / '90 km'",owner-confirmed 2026-08-25,City-origin Chennai to Sri City distance normalised; fares re-derived by pricing.ts engine (not hand-edited)
+src/data/routeContent.ts,route description + FAQ set,"80 km north on NH16 / baseFaqs('Sri City','80 km')","90 km",owner-confirmed 2026-08-25,Contradicted canonical distance
+src/data/routeContent.ts,MAA to Sri City FAQ answer,"₹3,200 sedan / ₹4,500 Innova Crysta","₹3,000 sedan / ₹4,500 SUV / ₹5,500 Crysta all-inclusive",canonicalFacts.CHENNAI_AIRPORT_SRI_CITY,Airport-leg fare contradicted the canonical published record
+src/data/clusterQueryIntent.ts,MAA<->Sri City rows + 2 FAQ answers,"95 km / ₹3,200 / ₹4,800","90 km / ₹3,000 / ₹4,500",canonicalFacts.CHENNAI_AIRPORT_SRI_CITY,Airport leg is pinned at 90 km with published fares
+src/pages/SriCity.tsx,FAQ 'How far from MAA',"approximately 70-95 km","90 km + published fares",canonicalFacts.CHENNAI_AIRPORT_SRI_CITY,Vague range contradicted the pinned distance
+src/pages/SriCity.tsx,Krea Alwarpet shuttle line,"96 km / Sedan ₹3,200","90 km / Sedan ₹3,000",owner-confirmed 2026-08-25,Chennai city corridor distance
+src/pages/SriCity.tsx,Sri City to Chennai fare FAQ,"₹4,800 SUV / 'Tolls extra'","₹4,500 SUV / all-inclusive",canonicalFacts inclusions,Contradicted the all-inclusive policy and SUV fare
+src/data/reverseRouteContent.ts,Sri City reverse route (5 corridor mentions),"100 km","90 km",owner-confirmed 2026-08-25,Corridor distance
+src/data/reverseRouteContent.ts,Sri City to MAA (4 mentions),"110 km / ₹3,200 sedan / ₹5,800 SUV","90 km / ₹3,000 sedan / ₹4,500 SUV / ₹5,500 Crysta",canonicalFacts.CHENNAI_AIRPORT_SRI_CITY,Airport-leg distance and fares contradicted the canonical record
+src/data/blogPosts.ts,Sri City distance FAQ,"55 km from Chennai / 65 km from MAA","90 km / 90 km",owner-confirmed 2026-08-25 + canonicalFacts,Clearly wrong published distances
+public/llms.txt,Chennai to Sri City line,"100 km","90 km",owner-confirmed 2026-08-25,AI-surface alignment
