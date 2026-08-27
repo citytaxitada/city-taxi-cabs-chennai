@@ -31,6 +31,8 @@ Audit only. No source, public files, metadata, schema, MCP, profiles, listings o
 - The 6% external SEO score recorded as context only.
 - No proposal may touch bundle, critical path, hydration, providers, booking or pricing.
 - `README.md` closes with a no-changes attestation, and the audit ends with the single final classification (A–G).
+- The final analysis must distinguish, in order, between: entity ambiguity → external authority weakness → domain/sibling fragmentation → geographic corroboration weakness → Gemini retrieval variability — rather than collapsing everything into "need more backlinks."
+- No recommendation is implemented from this audit until `gap-register.md` and `recommendations.md` have been reviewed.
 
 ## Open item
 
