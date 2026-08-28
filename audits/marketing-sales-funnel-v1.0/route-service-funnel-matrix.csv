@@ -1,0 +1,20 @@
+node,type,discovery_page_exists,primary_cta_present,whatsapp_cta,phone_cta,booking_capture_path,confirmation_path,source_attribution,funnel_completeness,notes
+Chennai,core hub,YES,YES,YES,YES,YES (hero panel + callback),YES (reference + email),NO,COMPLETE-UNATTRIBUTED,Primary origin for all services
+MAA Chennai Airport,core hub,YES,YES,YES,YES,YES,YES,NO,COMPLETE-UNATTRIBUTED,Healthiest measured segment (4 completed / 4 cancelled)
+Gummidipoondi,core corridor,YES,YES,YES,YES,YES (routes to homepage panel),YES,NO,COMPLETE-UNATTRIBUTED,Deep knowledge layer; no local capture form on page
+Sri City,core corridor,YES,YES,YES,YES,YES,YES,NO,COMPLETE-UNATTRIBUTED,Physical presence claimed; airport leg fares canonical
+Tada,core corridor,YES,YES,YES,YES,YES,YES,NO,COMPLETE-UNATTRIBUTED,v3.1 knowledge pack
+Sullurpeta,core corridor,YES,YES,YES,YES,YES,YES,NO,COMPLETE-UNATTRIBUTED,v3.1 knowledge pack
+Pondicherry,supported destination,YES,YES,YES,YES,YES,YES,NO,COMPLETE-UNATTRIBUTED,Multiple page variants (one-way/round-trip/tour/airport)
+Tirupati,supported destination,YES,YES,YES,YES,YES,YES,NO,COMPLETE-UNATTRIBUTED,Dedicated landing page
+Nellore,supported destination,YES,YES,YES,YES,YES,YES,NO,COMPLETE-UNATTRIBUTED,Reverse-route coverage present
+airport_transfer,service,YES,YES,YES,YES,YES,YES,NO,MEASURABLE,4 completed / 4 cancelled / avg completed 2100
+outstation_roundtrip,service,YES,YES,YES,YES,YES,YES,NO,MEASURABLE,2 completed / 1 cancelled / avg completed 12583 - highest value
+outstation_oneway,service,YES,YES,YES,YES,YES,YES,NO,LEAKY,4 completed / 14 cancelled / 22 percent completion - cause NOT DETERMINABLE
+fullday,service,YES,YES,YES,YES,YES,YES,NO,DATA-INCOMPLETE,1 completed row with zero fare
+halfday,service,YES,YES,YES,YES,YES,YES,NO,NO-DATA,No rows recorded
+contact_form,channel,YES,YES,n/a,n/a,NO (email only - not persisted),NO,NO,BROKEN-MEASUREMENT,Lead loss risk if email fails
+whatsapp,channel,n/a,YES,YES,n/a,NO (offsite),NO,NO,UNTRACKED,No click event and no route context
+phone,channel,n/a,YES,n/a,YES,NO (offsite),NO,NO,UNTRACKED,No click event
+google_business,channel,n/a,YES,n/a,YES,NO (offsite),NO,NO,UNTRACKED,Calls bypass the website entirely
+chatbot_voice,channel,YES,YES,n/a,n/a,NO (no lead write observed),NO,NO,UNTRACKED,Conversational intent not captured
