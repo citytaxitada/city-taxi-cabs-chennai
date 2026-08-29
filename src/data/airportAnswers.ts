@@ -48,7 +48,7 @@ export const AIRPORT_ANSWERS: AirportAnswer[] = [
   {
     id: 'AP-03',
     heading: 'Which Chennai Airport terminal — Terminal 1, Terminal 2 or Terminal 4?',
-    answer: `According to the Airports Authority of India (AAI), ${MAA_TERMINAL_SUMMARY.charAt(0).toLowerCase()}${MAA_TERMINAL_SUMMARY.slice(1)} Tell us your terminal when booking so the driver plans the correct approach.`,
+    answer: `${MAA_TERMINAL_SUMMARY} This is the current allocation published by the Airports Authority of India (AAI). Tell us your terminal when booking so the driver plans the correct approach.`,
     points: [
       'Terminal 1 — Domestic (AAI current allocation).',
       'Terminal 2 (Anna International Terminal) — International (AAI current allocation).',
@@ -95,7 +95,7 @@ export const AIRPORT_ANSWERS: AirportAnswer[] = [
   {
     id: 'AP-12',
     heading: 'Wheelchair, PRM and senior-citizen pickup at Chennai Airport',
-    answer: `Under the current airport arrangement, ${MAA_PRM_EXCEPTION.charAt(0).toLowerCase()}${MAA_PRM_EXCEPTION.slice(1)} That is an airport rule, and it applies alongside the standard pre-booked pickup arrangement.`,
+    answer: `${MAA_PRM_EXCEPTION} That is an airport rule under the current arrangement, and it applies alongside the standard pre-booked pickup procedure.`,
     points: [
       'Please mention accessibility requirements when booking so the City Cabs team can coordinate the appropriate pickup procedure.',
       MAA_PICKUP_GUIDANCE,

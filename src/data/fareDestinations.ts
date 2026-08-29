@@ -114,7 +114,7 @@ export const fareDestinations: Record<string, FareDestination> = {
     ],
     stops: ["Mahabalipuram", "Kalpakkam", "Marakkanam", "Auroville approach"],
     faqs: [
-      { q: "What is the cab fare from Chennai to Pondicherry one way?", a: "Sedan ₹3,200, SUV ₹4,800, Innova Crysta ₹5,500 for the 150 km ECR route. Fare inclusive of all charges — no hidden charges." },
+      { q: "What is the cab fare from Chennai to Pondicherry one way?", a: `Sedan ₹${mk(150).sedan.oneWay.toLocaleString("en-IN")}, SUV ₹${mk(150).suv.oneWay.toLocaleString("en-IN")}, Innova Crysta ₹${mk(150).crysta.oneWay.toLocaleString("en-IN")} for the 150 km ECR route. Fare inclusive of all charges — no hidden charges.` },
       { q: "Is ECR or GST road better for Chennai to Pondicherry?", a: "ECR is scenic and direct (~3 hrs). GST Road is wider but adds 15 km. Most travellers prefer ECR." },
       { q: "Can I book a round-trip same-day cab to Pondicherry?", a: `Yes — sedan round-trip from ₹${mk(150).sedan.roundTrip.toLocaleString("en-IN")}, Innova from ₹${mk(150).crysta.roundTrip.toLocaleString("en-IN")}, driver allowance included.` },
     ],
