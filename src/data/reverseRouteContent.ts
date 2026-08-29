@@ -207,7 +207,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
     slug: 'sricity-to-chennai-taxi',
     from: 'Sri City',
     to: 'Chennai',
-    distance: '100 km',
+    distance: '90 km',
     duration: '2 hours',
     sedanFare: '3,000',
     suvFare: '5,500',
@@ -291,7 +291,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
     dateModified: '2026-07-22',
     aiStack: {
       quickFacts: [
-        { label: 'Distance', value: '100 km via NH-16' },
+        { label: 'Distance', value: '90 km via NH-16' },
         { label: 'Drive time', value: '1 hr 55 min – 2 hr 15 min' },
         { label: 'Sedan (flat)', value: '₹3,000' },
         { label: 'SUV (flat)', value: '₹5,500' },
@@ -319,10 +319,10 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       ],
     },
     airportSection: {
-      distance: '110 km',
+      distance: '90 km',
       duration: '2 hr – 2 hr 15 min',
-      sedanFare: '3,200',
-      suvFare: '5,800',
+      sedanFare: '3,000',
+      suvFare: '4,500',
       passage:
         'Sri City to Chennai International Airport (MAA) is 90 km via NH-16 south to Madhavaram, the Chennai Outer Ring Road (ORR) west to Nemilichery, and the GST Road exit into the airport. Door-to-door drive time is 2 hr – 2 hr 15 min outside peak. City Cabs Chennai charges a flat ₹3,000 sedan, ₹4,500 SUV and ₹5,500 Innova Crysta, inclusive of NH-16 toll, AP-TN inter-state permit, GST and driver bata. Flight monitoring is available for applicable pre-booked airport bookings covering Terminal 1 / Terminal 4 (Domestic) and Terminal 2 (International).',
       terminals: [
@@ -399,8 +399,8 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
           'Sri City is a gated multi-product SEZ in Tirupati district, Andhra Pradesh, 90 km north of Chennai on NH-16. Its daily Chennai traffic is SEZ employees, vendor and audit visitors, executives flying from MAA, and Krea, IIIT and IFMR students and faculty.',
         facts: [
           { label: 'Location', value: 'Tirupati district, Andhra Pradesh' },
-          { label: 'Distance to Chennai', value: '100 km via NH-16' },
-          { label: 'Distance to MAA', value: '110 km via NH-16 + ORR' },
+          { label: 'Distance to Chennai', value: '90 km via NH-16' },
+          { label: 'Distance to MAA', value: '90 km via NH-16 + ORR' },
           { label: 'Corridor fare', value: '₹3,000 sedan · ₹5,500 SUV · flat' },
         ],
         details: [
@@ -888,7 +888,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       purpose: 'Shift travel, airport connection, plant audits, executive visits, education, port access and leisure',
       destination: 'Chennai city, MAA airport terminals, OMR IT corridor, Central and Egmore stations, Alwarpet (Krea head office), Kattupalli and Krishnapatnam ports',
       vehicle: 'Sedan (4 seats) · SUV (6–7 seats) · Tempo Traveller (12 seats)',
-      travelTime: '2 hr – 2 hr 15 min for 100 km via NH-16',
+      travelTime: '2 hr – 2 hr 15 min for 90 km via NH-16',
       route: 'Sri City → Tada (AP-TN border) → Sullurupeta bypass → Gummidipoondi → Redhills → Madhavaram → Chennai / ORR → GST Road → MAA',
       nearbyEntities: ['Tada', 'Sullurupeta', 'Naidupeta', 'Sriharikota', 'Pulicat Lake', 'Gummidipoondi', 'Krishnapatnam Port'],
       relatedPages: [
@@ -1903,8 +1903,8 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         name: 'Sri City',
         wikipedia: 'https://en.wikipedia.org/wiki/Sri_City',
         wikidata: 'https://www.wikidata.org/wiki/Q7581224',
-        distanceToChennai: '100 km',
-        distanceToMAA: '105 km',
+        distanceToChennai: '90 km',
+        distanceToMAA: '90 km',
         driveToMAA: '2 hr 15 min',
         sedanFareToChennai: '3,000',
         sedanFareToMAA: '3,400',
