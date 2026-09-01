@@ -1,0 +1,19 @@
+id,priority,finding,layer,evidence_label,fixable_inside_project,external_evidence_required
+A-1,P0,"No source/UTM/referrer/landing-page capture at any conversion point; join key between analytics session and booking does not exist",Attribution,VERIFIED,YES,NO
+A-2,P0,"No persistent lead object; contact/phone/WhatsApp enquiries leave no structured record, so most demand is unattributable by construction",Funnel,OBSERVED,YES,NO
+A-3,P0,"No GA4 value-bearing conversion event; booking revenue never reaches analytics",Analytics,VERIFIED,YES,NO
+A-4,P1,"funnel_* events silently dropped before the deferred GA4 loader initialises dataLayer",Analytics,VERIFIED,YES,NO
+A-5,P1,"No CTA click events for tel:, wa.me, chatbot open, voice open, contact submit",Analytics,OBSERVED,YES,NO
+A-6,P1,"funnel_quote_shown declared but never fired; the quote abandonment boundary is unmeasured",Analytics,VERIFIED,YES,NO
+A-7,P1,"MCP exposes 18 tools with no request log, client identity or correlation id: zero measurement surface for AI-agent consumption",MCP,VERIFIED,YES,NO
+A-8,P1,"Lovable AI gateway metrics (60 requests, 100% success, 702 ms) are being interpreted as public AI visibility evidence; they are outbound own-usage metrics",Interpretation,VERIFIED,YES,NO
+A-9,P1,"Google AI Overview impressions and in-answer citations are not observable from inside the project by any means",AI retrieval,NOT DETERMINABLE,NO,YES
+A-10,P1,"Public grounded-retrieval benchmark shows 1 citation / 0 brand mentions across 24 queries; competitor-dominant in 21",AI retrieval,OBSERVED,PARTIAL,YES
+A-11,P1,"Registered CIDs do not match live Google Maps entities (external entity audit P0)",Entity authority,OBSERVED,NO,YES
+A-12,P2,"Approximately half of measured traffic is Direct and cannot be decomposed; US 752 / CN 372 and content-feed referrers indicate material non-customer traffic inflating totals",Analytics,VERIFIED,PARTIAL,NO
+A-13,P2,"Server visitor counter and GA4 produce two disagreeing traffic numbers with no authoritative label",Analytics,VERIFIED,YES,NO
+A-14,P2,"get_route_fare Sri City returns the city-leg one-way estimate (2600 sedan) while public pages quote the airport leg (3000/4500/5500); legs are not explicitly labelled in the MCP response",MCP,VERIFIED,YES,NO
+A-15,P2,"18 of 31 live booking rows are zero-fare callback placeholders; 0 of 19 cancellations carry a reason: future attribution reporting would be distorted",Data quality,OBSERVED,YES,NO
+A-16,P2,"On-site chatbot recorded zero end-user invocations in the retained 7-day gateway window; an AI conversion surface is unused and unmeasured",AI surface,VERIFIED,YES,NO
+A-17,P3,"No first-party classification list for AI referrers (chat.openai.com, perplexity.ai, copilot, gemini) even if referrers were captured",Analytics,VERIFIED,YES,NO
+A-18,P3,"MCP transport requires Accept: application/json, text/event-stream; hand-written clients receive 406",MCP,VERIFIED,YES,NO
