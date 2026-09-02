@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { businessFacts } from "@/data/businessFacts";
 import { eeatFacts } from "@/data/eeatFacts";
+import { serializeGraph } from "@/lib/schemaSerializer";
 
 /**
  * Homepage pre-booking FAQs — reviewer-grouped by category.
@@ -272,7 +273,7 @@ const FAQ = () => {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+          __html: serializeGraph({
             "@context": "https://schema.org",
             "@type": "FAQPage",
             "@id": "https://cabschennai.in/#faqpage",
