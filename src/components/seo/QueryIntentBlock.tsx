@@ -1,10 +1,18 @@
 /**
  * QueryIntentBlock — renders a distance/fare matrix + intro paragraph
- * + FAQ accordion + FAQPage JSON-LD. Drop-in section for hub pages
+ * + FAQ accordion. Drop-in section for hub pages
  * (SriCity, Sullurupeta, AirportTransfers) to capture high-impression
  * zero-click GSC queries. Patch B (June 2026 SEO Plan).
+ *
+ * NO JSON-LD IS EMITTED HERE — deliberately.
+ * Google honours only one FAQPage per page, and all three consumers already
+ * declare a page-level FAQPage (`<canonical>#faq`) in their own graph. This
+ * block previously emitted a second, anonymous FAQPage, so /sri-city and
+ * /airport-transfers each shipped two competing FAQ nodes. The questions below
+ * stay fully machine-readable through the rendered accordion markup; if they
+ * need to be in structured data, add them to the host page's `#faq` node so
+ * there is exactly one FAQPage per URL.
  */
-import { Helmet } from "react-helmet";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Accordion,
@@ -21,7 +29,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import type { ClusterIntent } from "@/data/clusterQueryIntent";
-import { serializeGraph } from "@/lib/schemaSerializer";
 
 interface Props {
   cluster: ClusterIntent;
@@ -30,25 +37,13 @@ interface Props {
 }
 
 const QueryIntentBlock = ({ cluster, anchorId = "distance-fare" }: Props) => {
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: cluster.faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
-
   return (
     <section
       id={anchorId}
       className="py-10 md:py-12 bg-card/50"
       aria-labelledby={`${anchorId}-heading`}
     >
-      <Helmet>
-        <script type="application/ld+json">{serializeGraph(faqJsonLd)}</script>
-      </Helmet>
+
       <div className="container max-w-6xl">
         <h2
           id={`${anchorId}-heading`}
