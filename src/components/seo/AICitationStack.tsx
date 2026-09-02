@@ -38,7 +38,12 @@ export default function AICitationStack({
   const speakableJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "@id": `https://cabschennai.in${pathId}#aistack`,
+    // Same @id as the host page's own WebPage node. `speakable` is a property
+    // of the page, not of a separate document — minting `#aistack` created a
+    // second WebPage for one URL. Sharing the @id lets consumers merge this
+    // speakable declaration into the single canonical WebPage node.
+    "@id": `https://cabschennai.in${pathId}#webpage`,
+
     speakable: {
       "@type": "SpeakableSpecification",
       cssSelector: [`#${speakableId}`, `#${pathId}-summary`],
