@@ -19,6 +19,7 @@ import QuickEnquiryForm from "@/components/routes/QuickEnquiryForm";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { serializeGraph } from "@/lib/schemaSerializer";
 import {
   Accordion,
   AccordionContent,
@@ -164,7 +165,7 @@ const ChennaiToTrichyLanding = () => {
         <meta property="og:url" content={CANONICAL} />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
-        <script type="application/ld+json">{JSON.stringify(schemaGraph)}</script>
+        <script type="application/ld+json">{serializeGraph(schemaGraph)}</script>
       </Helmet>
       <SEOHead path="/tamil-nadu/tiruchirappalli" originCity="Chennai" destination="Tiruchirappalli" />
 

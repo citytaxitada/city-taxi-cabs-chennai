@@ -9,6 +9,7 @@ import TimestampBadge from "@/components/TimestampBadge";
 import { Card, CardContent } from "@/components/ui/card";
 import { BookOpen } from "lucide-react";
 import { ENTITY_IDS, SITE_ORIGIN } from "@/lib/entityGraph";
+import { serializeGraph } from "@/lib/schemaSerializer";
 
 const CANONICAL = `${SITE_ORIGIN}/resources`;
 
@@ -135,7 +136,7 @@ export default function Resources() {
           content="Topical index of travel guides, route explainers and planning resources for Chennai cab travellers — airport, outstation, Sri City, corporate and more."
         />
         <link rel="canonical" href={CANONICAL} />
-        <script type="application/ld+json">{JSON.stringify(schemaGraph)}</script>
+        <script type="application/ld+json">{serializeGraph(schemaGraph)}</script>
       </Helmet>
 
       <div className="min-h-screen flex flex-col">

@@ -35,7 +35,7 @@ export interface BlogPost {
 }
 
 const AUTHOR = 'City Cabs Editorial Team';
-const TODAY = '2026-05-29';
+const TODAY = '2026-09-02';
 
 export const blogPosts: BlogPost[] = [
   {

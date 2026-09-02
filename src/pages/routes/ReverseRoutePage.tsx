@@ -17,6 +17,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { ArrowLeftRight, Phone, MapPin, Clock, IndianRupee, CheckCircle, Tag, Plane, Factory, Network } from "lucide-react";
 import { reverseRouteMap, type ReverseRouteContent } from "@/data/reverseRouteContent";
+import { serializeGraph } from "@/lib/schemaSerializer";
 import {
   AccommodationModule,
   DecisionTreeModule,
@@ -258,7 +259,7 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content={pageDescription} />
-        <script type="application/ld+json">{JSON.stringify(schema)}</script>
+        <script type="application/ld+json">{serializeGraph(schema)}</script>
       </Helmet>
 
       <div className="min-h-screen flex flex-col">

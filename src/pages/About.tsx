@@ -12,6 +12,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Car, Users, Award, Clock } from 'lucide-react';
+import { serializeGraph } from "@/lib/schemaSerializer";
 
 export default function About() {
   const schemaGraph = {
@@ -253,7 +254,7 @@ export default function About() {
         <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
         
         <script type="application/ld+json">
-          {JSON.stringify(schemaGraph)}
+          {serializeGraph(schemaGraph)}
         </script>
       </Helmet>
 

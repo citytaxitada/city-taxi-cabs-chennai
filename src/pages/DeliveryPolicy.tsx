@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 
 import SEOHead from "@/components/SEOHead";
 import PageStickyNav from "@/components/PageStickyNav";
+import { serializeGraph } from "@/lib/schemaSerializer";
 const Footer = lazy(() => import("@/components/Footer"));
 
 const DeliveryPolicy = () => {
@@ -119,7 +120,7 @@ const DeliveryPolicy = () => {
         
         {/* Structured Data */}
         <script type="application/ld+json">
-          {JSON.stringify(structuredData)}
+          {serializeGraph(structuredData)}
         </script>
       </Helmet>
       <div className="min-h-screen flex flex-col">

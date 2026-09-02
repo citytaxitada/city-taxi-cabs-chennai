@@ -4,6 +4,7 @@ import { Car, Plane, ArrowRight, Clock, MapPin, Package, CheckCircle2, Crown } f
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { serializeGraph } from "@/lib/schemaSerializer";
 const services = [{
   icon: Car,
   title: "Outstation Cab Services Chennai",
@@ -147,7 +148,7 @@ const Services = () => {
   return <>
       <Helmet>
         <script type="application/ld+json">
-          {JSON.stringify(servicesSchema)}
+          {serializeGraph(servicesSchema)}
         </script>
       </Helmet>
     <section id="services" className="relative z-0 bg-background py-16 md:py-24 scroll-mt-[calc(var(--header-h,80px)+16px)]">

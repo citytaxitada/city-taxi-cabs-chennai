@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { serializeGraph } from "@/lib/schemaSerializer";
 import {
   Phone,
   MessageCircle,
@@ -581,8 +582,8 @@ const Tariff = () => {
         <meta name="twitter:description" content={seo.description} />
         <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
 
-        <script type="application/ld+json">{JSON.stringify(schemaGraph)}</script>
-        <script type="application/ld+json">{JSON.stringify(buildFleetItemList(undefined, "City Cabs Chennai — Full Fleet & Tariff"))}</script>
+        <script type="application/ld+json">{serializeGraph(schemaGraph)}</script>
+        <script type="application/ld+json">{serializeGraph(buildFleetItemList(undefined, "City Cabs Chennai — Full Fleet & Tariff"))}</script>
       </Helmet>
 
       <SEOHead path="/tariff" />

@@ -14,6 +14,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { MapPin, Clock, Car, Camera, Phone, MessageCircle } from "lucide-react";
+import { serializeGraph } from "@/lib/schemaSerializer";
 const Footer = lazy(() => import("@/components/Footer"));
 
 const TravelGuide = () => {
@@ -234,7 +235,7 @@ const TravelGuide = () => {
         <meta name="twitter:description" content="Complete travel guide with distances, routes, attractions, and cab booking information." />
         <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
         <script type="application/ld+json">
-          {JSON.stringify(schemaGraph)}
+          {serializeGraph(schemaGraph)}
         </script>
       </Helmet>
 

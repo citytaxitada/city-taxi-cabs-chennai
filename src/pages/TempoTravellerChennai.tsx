@@ -10,6 +10,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Car, Phone, Users, Briefcase, Shield, Clock, MapPin, CheckCircle } from "lucide-react";
+import { serializeGraph } from "@/lib/schemaSerializer";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -117,8 +118,8 @@ const TempoTravellerChennai = () => {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content={pageDescription} />
-        <script type="application/ld+json">{JSON.stringify(schema)}</script>
-        <script type="application/ld+json">{JSON.stringify(buildFleetItemList(["tempo"], "City Cabs Chennai — Tempo Traveller Fleet"))}</script>
+        <script type="application/ld+json">{serializeGraph(schema)}</script>
+        <script type="application/ld+json">{serializeGraph(buildFleetItemList(["tempo"], "City Cabs Chennai — Tempo Traveller Fleet"))}</script>
       </Helmet>
 
       <div className="min-h-screen flex flex-col">

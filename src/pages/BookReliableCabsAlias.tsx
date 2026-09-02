@@ -6,6 +6,7 @@ import PageStickyNav from "@/components/PageStickyNav";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Phone, MessageCircle, Shield, Star, CheckCircle2 } from "lucide-react";
+import { serializeGraph } from "@/lib/schemaSerializer";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -71,7 +72,7 @@ const BookReliableCabsAlias = () => {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
-        <script type="application/ld+json">{JSON.stringify(schema)}</script>
+        <script type="application/ld+json">{serializeGraph(schema)}</script>
       </Helmet>
 
       <div className="min-h-screen flex flex-col">

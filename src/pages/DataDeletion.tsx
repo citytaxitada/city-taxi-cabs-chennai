@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import SEOHead from "@/components/SEOHead";
 import PageStickyNav from "@/components/PageStickyNav";
 import { Trash2, Clock, Mail, Shield, FileText, CheckCircle } from "lucide-react";
+import { serializeGraph } from "@/lib/schemaSerializer";
 const Footer = lazy(() => import("@/components/Footer"));
 
 const DataDeletion = () => {
@@ -84,7 +85,7 @@ const DataDeletion = () => {
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content="Request deletion of your personal data from City Cabs Chennai." />
         <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+        <script type="application/ld+json">{serializeGraph(structuredData)}</script>
       </Helmet>
 
       <Header />

@@ -40,6 +40,7 @@ import RouteComparisonTable from "@/components/routes/RouteComparisonTable";
 import EEATBlock from "@/components/seo/EEATBlock";
 import { getDestinationKnowledge } from "@/data/destinationKnowledge";
 import { getComparisonForDestination } from "@/data/routeComparisons";
+import { serializeGraph } from "@/lib/schemaSerializer";
 
 const Footer = lazy(() => import("@/components/Footer"));
 const ForwardRouteKnowledgeLayer = lazy(
@@ -254,7 +255,7 @@ const RoutePageTemplate = ({
         <meta name="twitter:description" content={pageDescription} />
         <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
         
-        <script type="application/ld+json">{JSON.stringify(schemaMarkup)}</script>
+        <script type="application/ld+json">{serializeGraph(schemaMarkup)}</script>
       </Helmet>
 
       <div className="min-h-screen flex flex-col">

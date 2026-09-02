@@ -85,7 +85,12 @@ const FLEET: FleetEntry[] = [
 
 const buildCarNode = (v: FleetEntry) => ({
   "@type": "Car",
-  "@id": `https://cabschennai.in/tariff#${v.category}`,
+  // Namespaced as #vehicle-<category>. The bare `#<category>` fragment is
+  // already owned by the per-km Service nodes on /tariff; sharing it made one
+  // @id describe both a Service and a Car, which is what surfaced as duplicate
+  // declarations in the rendered graph.
+  "@id": `https://cabschennai.in/tariff#vehicle-${v.category}`,
+
   name: v.name,
   description: v.description,
   brand: { "@type": "Brand", name: v.brand },

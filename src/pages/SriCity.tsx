@@ -33,6 +33,7 @@ import {
 } from "lucide-react";
 import QueryIntentBlock from "@/components/seo/QueryIntentBlock";
 import { sriCityIntent } from "@/data/clusterQueryIntent";
+import { serializeGraph } from "@/lib/schemaSerializer";
 const Footer = lazy(() => import("@/components/Footer"));
 
 const today = new Date().toISOString().split("T")[0];
@@ -372,7 +373,7 @@ const SriCity = () => {
           content="Drop taxi, local car rental & MGR Central safe-family transfers. From ₹3,000."
         />
         <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(schemaGraph)}</script>
+        <script type="application/ld+json">{serializeGraph(schemaGraph)}</script>
       </Helmet>
 
       <div className="min-h-screen bg-background">

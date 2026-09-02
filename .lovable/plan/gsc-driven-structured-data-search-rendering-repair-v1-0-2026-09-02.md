@@ -9,20 +9,20 @@ scan of six representative pages. Every claim below is labelled.
 **VERIFIED (live, 2026-08-02 → 2026-08-29, property `https://cabschennai.in/`):**
 
 - 455 clicks, 59,116 impressions, CTR 0.77%, avg position 12.0. Prior 28 days: 421 / 50,364.
-  Impressions up 8,752, clicks nearly flat — an impression-rich, click-poor profile.
+Impressions up 8,752, clicks nearly flat — an impression-rich, click-poor profile.
 - Homepage: Submitted and indexed, Google canonical = user canonical, crawled as MOBILE.
 - `/tariff` and `/sri-city`: PASS, indexed, canonical agrees, no canonical conflict.
 - `/sri-city` — 4,954 impressions, 11 clicks (0.22% CTR). `/airport-transfers` — 2,524
-  impressions, 12 clicks (0.48%). These are the weakest snippet performers on the site.
+impressions, 12 clicks (0.48%). These are the weakest snippet performers on the site.
 
 **VERIFIED — the decisive rich-result evidence:**
 
 - Search appearance for the whole property returns exactly **one** row: `TRANSLATED_RESULT`
-  (9 clicks / 605 impressions). No breadcrumb, review, FAQ, product or merchant appearance
-  exists.
+(9 clicks / 605 impressions). No breadcrumb, review, FAQ, product or merchant appearance
+exists.
 - URL Inspection on `/tariff` and `/sri-city` detects exactly **one** rich result type:
-  `Breadcrumbs`, and its item is reported as **"Unnamed item"** — Google parsed the
-  BreadcrumbList but could not resolve a name for the item.
+`Breadcrumbs`, and its item is reported as **"Unnamed item"** — Google parsed the
+BreadcrumbList but could not resolve a name for the item.
 
 **NOT DETERMINABLE:** the Search Console API exposes no Enhancements, Merchant listings or
 Product snippets reports. Their absence here is an API limitation, not proof of clean state.
@@ -34,37 +34,39 @@ Product snippets reports. Their absence here is an API limitation, not proof of 
 
 **VERIFIED by rendered-DOM scan** (every page ships 4 JSON-LD blocks, 0 unparsable):
 
-| Page | Duplicated `@id` occurrences |
-|---|---|
-| `/sri-city` | `#localbusiness` ×4, `/sri-city#localbusiness` ×3, `#servicearea` ×3, `/sri-city#organization` ×2, `/sri-city#website` ×2, `#organization` ×2, `#brand` ×2, `#reserveaction` ×2 |
-| `/airport-transfers` | `#localbusiness` ×4, `/airport-transfers#localbusiness` ×2, `#servicearea` ×3 |
-| `/chennai-to-pondicherry-taxi` | `#organization` ×3, `…#breadcrumb` ×2, `…#hero-image` ×2, `…#localbusiness` ×2 |
-| `/tamil-nadu/kanchipuram` | `#organization` ×5, `…#breadcrumb` ×2, `…#localbusiness` ×2 |
+
+| Page                           | Duplicated `@id` occurrences                                                                                                                                                    |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/sri-city`                    | `#localbusiness` ×4, `/sri-city#localbusiness` ×3, `#servicearea` ×3, `/sri-city#organization` ×2, `/sri-city#website` ×2, `#organization` ×2, `#brand` ×2, `#reserveaction` ×2 |
+| `/airport-transfers`           | `#localbusiness` ×4, `/airport-transfers#localbusiness` ×2, `#servicearea` ×3                                                                                                   |
+| `/chennai-to-pondicherry-taxi` | `#organization` ×3, `…#breadcrumb` ×2, `…#hero-image` ×2, `…#localbusiness` ×2                                                                                                  |
+| `/tamil-nadu/kanchipuram`      | `#organization` ×5, `…#breadcrumb` ×2, `…#localbusiness` ×2                                                                                                                     |
+
 
 Two distinct defects sit inside those numbers:
 
 1. **Page-scoped clones of sitewide entities.** Pages mint `/{route}#localbusiness`,
-   `/{route}#organization`, `/{route}#website` alongside the sitewide `/#localbusiness`,
+  `/{route}#organization`, `/{route}#website` alongside the sitewide `/#localbusiness`,
    `/#organization`, `/#website`. Same real-world entity, different `@id` — the exact
    fragmentation the entity-graph module was written to prevent.
-2. **BreadcrumbList declared twice with the same `@id`** on route and TN-location pages.
-   This is the most probable cause of Google's **"Unnamed item"** breadcrumb reading.
+2. **BreadcrumbList declared twice with the same `@id**` on route and TN-location pages.
+  This is the most probable cause of Google's **"Unnamed item"** breadcrumb reading.
 
 **VERIFIED elsewhere:**
 
 - 53 files reference LocalBusiness; 48 reference FAQPage; ~27 emit Offer nodes.
 - `scripts/vite-plugin-prerender.mjs` hardcodes **431 rupee fare strings** and dozens of
-  distances inside 18 route FAQ blocks — a second fare authority independent of
-  `canonicalFacts.ts` and the pricing engine.
+distances inside 18 route FAQ blocks — a second fare authority independent of
+`canonicalFacts.ts` and the pricing engine.
 - `/tamil-nadu/kanchipuram`: prerender title is `Cabs in Kanchipuram | … ₹1,400`; the live
-  hydrated title is `Chennai Airport to Kanchipuram Cab | One-Way Taxi Service`. Title
-  conflict between the two layers.
+hydrated title is `Chennai Airport to Kanchipuram Cab | One-Way Taxi Service`. Title
+conflict between the two layers.
 - Five Pondicherry pages type their service as `["Product", "Service"]`.
 - **Review markup is already compliant** — no `Review`/`AggregateRating` in any emitted
-  JSON-LD; `ratingConfig.ts` restricts the 4.8/76 GBP claim to visible copy. **No change.**
+JSON-LD; `ratingConfig.ts` restricts the 4.8/76 GBP claim to visible copy. **No change.**
 - One canonical, one title, one description per page. **No canonical or HTTPS defect found.**
 - Hreflang is a self-referencing `en-IN` + `x-default` only. Correct for a single-language
-  site. **No change.**
+site. **No change.**
 
 ## The plan
 
@@ -136,4 +138,33 @@ rich-result eligibility or ranking outcome is promised.
 
 A full report under `audits/gsc-structured-data-repair-v1.0/` covering all 27 requested
 sections, with every conclusion labelled OBSERVED / VERIFIED / INFERRED / NOT DETERMINABLE /
-EXTERNAL-OWNER-VERIFICATION-REQUIRED / NOT APPLICABLE.
+EXTERNAL-OWNER-VERIFICATION-REQUIRED / NOT APPLICABLE.  
+  
+Add this exact requirement to the plan
+
+Place it immediately before **“PHASE 3 — DUPLICATE STRUCTURED DATA AUDIT”**:
+
+```
+
+```
+
+```
+GLOBAL JSON-LD GENERATOR RULE:
+Before making any implementation change, trace every shared component, helper, generator and template that emits LocalBusiness, Organization, WebSite, WebPage, BreadcrumbList, FAQPage, Offer, Product, Review, AggregateRating and ImageObject JSON-LD across the entire 244-page/prerendered surface.
+
+Fix duplication at the underlying shared generator/source wherever possible, rather than applying page-specific patches.
+
+After the fix, prove by rendered-DOM scan that the corrected generator produces one coherent entity graph across representative route, locality, tariff, airport and service templates and that no alternate generator still emits duplicate @id declarations.
+```
+
+### Also make one priority adjustment
+
+Change:
+
+> **P1 — one fare and distance authority**
+
+to:
+
+> **P0/P1 BLOCKER — one fare and distance authority**
+
+Reason: the discovery of **431 hardcoded fare strings in** `vite-plugin-prerender.mjs` means this isn't merely a cosmetic SEO issue. It can recreate the exact commercial inconsistency problems we've already spent time eliminating.

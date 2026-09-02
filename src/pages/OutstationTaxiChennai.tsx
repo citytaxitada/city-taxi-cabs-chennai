@@ -14,6 +14,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Car, Phone, MapPin, Navigation, Shield, Clock, Star, Route, Plane } from "lucide-react";
+import { serializeGraph } from "@/lib/schemaSerializer";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -177,7 +178,7 @@ const OutstationTaxiChennai = () => {
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content={pageDescription} />
         <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(schemaMarkup)}</script>
+        <script type="application/ld+json">{serializeGraph(schemaMarkup)}</script>
       </Helmet>
 
       <div className="min-h-screen flex flex-col">

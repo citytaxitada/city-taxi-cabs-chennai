@@ -15,6 +15,7 @@ import {
   Car,
 } from "lucide-react";
 import type { LocalityKnowledge } from "@/data/localityKnowledge";
+import { serializeGraph } from "@/lib/schemaSerializer";
 
 /**
  * Locality Knowledge Block — Phase 1 SEO/AEO v3 (Section G).
@@ -46,7 +47,7 @@ export default function LocalityKnowledgeBlock({ data }: { data: LocalityKnowled
       className="container px-4 py-8 md:py-12 border-t"
     >
       <Helmet>
-        <script type="application/ld+json">{JSON.stringify(placeJsonLd)}</script>
+        <script type="application/ld+json">{serializeGraph(placeJsonLd)}</script>
       </Helmet>
 
       <div className="flex items-center gap-2 mb-3">

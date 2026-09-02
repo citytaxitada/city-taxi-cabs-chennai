@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { CheckCircle2, Sparkles, ListChecks } from "lucide-react";
+import { serializeGraph } from "@/lib/schemaSerializer";
 
 export interface AICitationStackProps {
   /** Page slug (used for stable @id on the Speakable JSON-LD). */
@@ -37,7 +38,12 @@ export default function AICitationStack({
   const speakableJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "@id": `https://cabschennai.in${pathId}#aistack`,
+    // Same @id as the host page's own WebPage node. `speakable` is a property
+    // of the page, not of a separate document — minting `#aistack` created a
+    // second WebPage for one URL. Sharing the @id lets consumers merge this
+    // speakable declaration into the single canonical WebPage node.
+    "@id": `https://cabschennai.in${pathId}#webpage`,
+
     speakable: {
       "@type": "SpeakableSpecification",
       cssSelector: [`#${speakableId}`, `#${pathId}-summary`],
@@ -50,7 +56,7 @@ export default function AICitationStack({
       className="container px-4 py-8 md:py-12"
     >
       <Helmet>
-        <script type="application/ld+json">{JSON.stringify(speakableJsonLd)}</script>
+        <script type="application/ld+json">{serializeGraph(speakableJsonLd)}</script>
       </Helmet>
 
       <div className="flex items-center gap-2 mb-4">

@@ -450,7 +450,16 @@ function buildJsonLd(meta, pageUrl) {
     });
   }
   if (!blocks.length) return '';
-  return blocks.map(b => `<script type="application/ld+json">${JSON.stringify(b)}</script>`).join('\n');
+  // Stamped data-prerender="1" like every other injected SEO tag. Non-JS
+  // crawlers read these blocks from the static HTML; once React + Helmet
+  // hydrate, main.tsx strips them so the app's own graph is the only
+  // structured data in the rendered DOM. Without the stamp these blocks
+  // survive hydration and the page ends up declaring FAQPage (and friends)
+  // twice — once from the prerender, once from the React page.
+  return blocks
+    .map(b => `<script type="application/ld+json" data-prerender="1">${JSON.stringify(b)}</script>`)
+    .join('\n');
+
 }
 
 // 15 indexable TN district hubs — injected as a <noscript> link block into

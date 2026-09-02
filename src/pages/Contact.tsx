@@ -14,6 +14,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Phone, Mail, MapPin, Clock, MessageCircle, Building2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
+import { serializeGraph } from "@/lib/schemaSerializer";
 
 const contactFaqs = [
   {
@@ -488,7 +489,7 @@ export default function Contact() {
         <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
         
         <script type="application/ld+json">
-          {JSON.stringify(schemaData)}
+          {serializeGraph(schemaData)}
         </script>
       </Helmet>
 

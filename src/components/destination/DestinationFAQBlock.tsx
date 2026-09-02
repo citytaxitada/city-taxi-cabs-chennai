@@ -6,6 +6,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { buildLinkedGraph } from "@/lib/entityGraph";
+import { serializeGraph } from "@/lib/schemaSerializer";
 
 interface Props {
   destinationName: string;
@@ -32,7 +33,7 @@ const DestinationFAQBlock = ({ destinationName, path, faqs }: Props) => {
   return (
     <>
       <Helmet>
-        <script type="application/ld+json">{JSON.stringify(graph)}</script>
+        <script type="application/ld+json">{serializeGraph(graph)}</script>
       </Helmet>
       <section
         id={`destination-faqs-${slug(destinationName)}`}

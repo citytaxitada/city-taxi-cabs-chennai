@@ -16,6 +16,7 @@ import QueryIntentBlock from "@/components/seo/QueryIntentBlock";
 import { airportIntent } from "@/data/clusterQueryIntent";
 import { buildGbpLocalBusiness } from "@/lib/gbpLocalBusiness";
 import { AIRPORT_ANSWERS } from "@/data/airportAnswers";
+import { serializeGraph } from "@/lib/schemaSerializer";
 const Footer = lazy(() => import("@/components/Footer"));
 
 interface District {
@@ -275,7 +276,7 @@ const AirportTransfers = () => {
         <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
         
         <meta name="revised" content={currentDate} />
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+        <script type="application/ld+json">{serializeGraph(jsonLd)}</script>
       </Helmet>
 
       <Header />

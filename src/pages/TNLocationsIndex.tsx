@@ -11,6 +11,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { supabase } from "@/integrations/supabase/client";
+import { serializeGraph } from "@/lib/schemaSerializer";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -196,7 +197,7 @@ const TNLocationsIndex = () => {
         <meta name="twitter:title" content="Tamil Nadu Cab Service | All Districts" />
         <meta name="twitter:description" content="Book outstation cab service from Chennai to all districts in Tamil Nadu." />
         <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(schemaMarkup)}</script>
+        <script type="application/ld+json">{serializeGraph(schemaMarkup)}</script>
       </Helmet>
 
       <div className="min-h-screen flex flex-col">

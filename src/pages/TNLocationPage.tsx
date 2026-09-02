@@ -24,6 +24,7 @@ import { isDroppedTnSlug, getDropRedirectTarget } from "@/data/keepTnSlugs";
 import { isIndexableTnDistrict, isForceIndexTnDistrict } from "@/data/tnIndexableDistricts";
 import DistrictKnowledgeBlock from "@/components/district/DistrictKnowledgeBlock";
 import { getDistrictKnowledge } from "@/data/districtKnowledge";
+import { serializeGraph } from "@/lib/schemaSerializer";
 const Footer = lazy(() => import("@/components/Footer"));
 
 interface TNLocation {
@@ -628,7 +629,7 @@ const TNLocationPage = () => {
         <meta name="geo.region" content="IN-TN" />
         <meta name="geo.placename" content={locationName} />
         
-        <script type="application/ld+json">{JSON.stringify(schemaMarkup)}</script>
+        <script type="application/ld+json">{serializeGraph(schemaMarkup)}</script>
       </Helmet>
 
       <div className="min-h-screen flex flex-col">

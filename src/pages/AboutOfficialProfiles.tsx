@@ -11,6 +11,7 @@ import { ExternalLink, ShieldCheck } from "lucide-react";
 import { officialProfiles, CATEGORY_LABEL, ProfileCategory } from "@/data/officialProfiles";
 import { businessFacts } from "@/data/businessFacts";
 import { ENTITY_IDS, SITE_ORIGIN } from "@/lib/entityGraph";
+import { serializeGraph } from "@/lib/schemaSerializer";
 
 const CANONICAL = `${SITE_ORIGIN}/about/official-profiles`;
 
@@ -70,7 +71,7 @@ export default function AboutOfficialProfiles() {
           content="Verified list of every official City Cabs Chennai profile across Google, social media, video and directories. Confirm you are contacting the real operator."
         />
         <link rel="canonical" href={CANONICAL} />
-        <script type="application/ld+json">{JSON.stringify(schemaGraph)}</script>
+        <script type="application/ld+json">{serializeGraph(schemaGraph)}</script>
       </Helmet>
 
       <div className="min-h-screen flex flex-col">

@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet";
 import { siteConfig } from "@/config/seoConfig";
 import { HREFLANG_LOCALES, buildHreflangUrl } from "@/config/hreflangLocales";
+import { serializeGraph } from "@/lib/schemaSerializer";
 
 interface SEOHeadProps {
   path: string; // e.g., "/" or "/about" or "/services"
@@ -105,7 +106,7 @@ const SEOHead = ({ path, dateModified, noIndex = false, originCity, destination 
 
 
       {/* Per-route booking-intent schema. Unique per URL when destination is set. */}
-      <script type="application/ld+json">{JSON.stringify(reserveAction)}</script>
+      <script type="application/ld+json">{serializeGraph(reserveAction)}</script>
     </Helmet>
   );
 };

@@ -19,6 +19,7 @@ import Header from "@/components/Header";
 const Footer = lazy(() => import("@/components/Footer"));
 import RouteDetailModal from "@/components/RouteDetailModal";
 import { getRouteByDestination, RouteDetail } from "@/data/routeDetails";
+import { serializeGraph } from "@/lib/schemaSerializer";
 import {
   allRoutes,
   filterRoutes,
@@ -210,7 +211,7 @@ const Routes = () => {
         <meta name="twitter:description" content={seo.description} />
         <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
         
-        <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
+        <script type="application/ld+json">{serializeGraph(schemaData)}</script>
       </Helmet>
 
       <Header />

@@ -14,6 +14,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Building2, Briefcase, Plane, Clock, Phone, MapPin, CheckCircle, Users } from "lucide-react";
+import { serializeGraph } from "@/lib/schemaSerializer";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -140,7 +141,7 @@ const SriCityCorporateCab = () => {
         />
         <meta property="og:url" content={pageUrl} />
         <meta property="og:type" content="website" />
-        <script type="application/ld+json">{JSON.stringify(schemaGraph)}</script>
+        <script type="application/ld+json">{serializeGraph(schemaGraph)}</script>
       </Helmet>
 
       <div className="min-h-screen flex flex-col bg-background">

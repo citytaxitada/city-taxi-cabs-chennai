@@ -9,6 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Calendar, Clock, User, ArrowRight, Phone } from "lucide-react";
 import { getBlogPost, type BlogPost } from "@/data/blogPosts";
 import { siteConfig } from "@/config/seoConfig";
+import { serializeGraph } from "@/lib/schemaSerializer";
 
 const SITE = "https://cabschennai.in";
 
@@ -203,7 +204,7 @@ const BlogArticle = () => {
         <meta name="twitter:description" content={post.description} />
         <meta name="twitter:image" content={post.image} />
 
-        <script type="application/ld+json">{JSON.stringify(schemaGraph)}</script>
+        <script type="application/ld+json">{serializeGraph(schemaGraph)}</script>
       </Helmet>
 
       <div className="min-h-screen bg-background">
