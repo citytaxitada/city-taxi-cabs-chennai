@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { serializeGraph } from "@/lib/schemaSerializer";
 
 const faqCategories = [
   {
@@ -240,7 +241,7 @@ const FAQPage = () => {
         <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
         
         <script type="application/ld+json">
-          {JSON.stringify(schemaData)}
+          {serializeGraph(schemaData)}
         </script>
       </Helmet>
 

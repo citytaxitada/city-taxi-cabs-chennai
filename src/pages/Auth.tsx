@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { toast } from 'sonner';
 import { Loader2, Mail, Phone, ArrowLeft, Lock, Eye, EyeOff, KeyRound } from 'lucide-react';
 import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp';
+import { serializeGraph } from "@/lib/schemaSerializer";
 
 type AuthMethod = 'password' | 'otp';
 type AuthStep = 'credentials' | 'otp';
@@ -193,7 +194,7 @@ export default function Auth() {
         <title>Admin Login - City Cabs Chennai</title>
         <meta name="robots" content="noindex, nofollow" />
         <script type="application/ld+json">
-          {JSON.stringify(schemaGraph)}
+          {serializeGraph(schemaGraph)}
         </script>
       </Helmet>
 

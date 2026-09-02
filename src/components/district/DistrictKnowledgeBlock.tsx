@@ -14,6 +14,7 @@ import {
   Car,
 } from "lucide-react";
 import type { DistrictKnowledge } from "@/data/districtKnowledge";
+import { serializeGraph } from "@/lib/schemaSerializer";
 
 /**
  * District Knowledge Block — Phase 1 SEO/AEO v3 (Section H).
@@ -41,7 +42,7 @@ export default function DistrictKnowledgeBlock({ data }: { data: DistrictKnowled
       className="container px-4 py-8 md:py-12 border-t"
     >
       <Helmet>
-        <script type="application/ld+json">{JSON.stringify(adminAreaJsonLd)}</script>
+        <script type="application/ld+json">{serializeGraph(adminAreaJsonLd)}</script>
       </Helmet>
 
       <div className="flex items-center gap-2 mb-3">

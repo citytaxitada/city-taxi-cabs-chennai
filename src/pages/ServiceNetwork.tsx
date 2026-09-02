@@ -13,6 +13,7 @@ import EEATBlock from "@/components/seo/EEATBlock";
 import { serviceNetworkContent as sn } from "@/data/serviceNetworkContent";
 import { chennaiLocalities } from "@/data/chennaiLocalities";
 import { districtKnowledge } from "@/data/districtKnowledge";
+import { serializeGraph } from "@/lib/schemaSerializer";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -136,7 +137,7 @@ export default function ServiceNetwork() {
         <meta property="og:url" content={CANONICAL} />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
-        <script type="application/ld+json">{JSON.stringify(jsonLdGraph)}</script>
+        <script type="application/ld+json">{serializeGraph(jsonLdGraph)}</script>
       </Helmet>
 
       <Header />

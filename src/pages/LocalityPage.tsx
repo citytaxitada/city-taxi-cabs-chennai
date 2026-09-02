@@ -19,6 +19,7 @@ import { getLocalityBySlug, zoneLabels, chennaiLocalities } from "@/data/chennai
 import LocalityAirportDistance from "@/components/locality/LocalityAirportDistance";
 import LocalityKnowledgeBlock from "@/components/locality/LocalityKnowledgeBlock";
 import { getLocalityKnowledge } from "@/data/localityKnowledge";
+import { serializeGraph } from "@/lib/schemaSerializer";
 const Footer = lazy(() => import("@/components/Footer"));
 
 const LocalityPage = () => {
@@ -183,7 +184,7 @@ const LocalityPage = () => {
         <meta name="twitter:description" content={pageDescription} />
         <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
         
-        <script type="application/ld+json">{JSON.stringify(schemaMarkup)}</script>
+        <script type="application/ld+json">{serializeGraph(schemaMarkup)}</script>
       </Helmet>
 
       <div className="min-h-screen flex flex-col">

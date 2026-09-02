@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { chennaiLocalities, zoneLabels } from "@/data/chennaiLocalities";
+import { serializeGraph } from "@/lib/schemaSerializer";
 const Footer = lazy(() => import("@/components/Footer"));
 
 type ZoneFilter = 'all' | 'north' | 'south' | 'central' | 'west';
@@ -129,7 +130,7 @@ const Locations = () => {
         <meta name="twitter:description" content="Find cab services in all Chennai localities. 24/7 doorstep pickup." />
         <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
         
-        <script type="application/ld+json">{JSON.stringify(schemaMarkup)}</script>
+        <script type="application/ld+json">{serializeGraph(schemaMarkup)}</script>
       </Helmet>
 
       <SEOHead path="/locations" />

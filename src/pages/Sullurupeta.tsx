@@ -35,6 +35,7 @@ import {
 } from "lucide-react";
 import QueryIntentBlock from "@/components/seo/QueryIntentBlock";
 import { sullurupetaIntent } from "@/data/clusterQueryIntent";
+import { serializeGraph } from "@/lib/schemaSerializer";
 const Footer = lazy(() => import("@/components/Footer"));
 
 const PAGE_URL = "https://cabschennai.in/sullurupeta";
@@ -287,7 +288,7 @@ const Sullurupeta = () => {
         <meta name="twitter:description" content="24/7 drop taxi from Sullurupeta to Chennai Airport ₹2,400. WhatsApp 84282 97982." />
         <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
 
-        <script type="application/ld+json">{JSON.stringify(schemaGraph)}</script>
+        <script type="application/ld+json">{serializeGraph(schemaGraph)}</script>
       </Helmet>
 
       <div className="min-h-screen bg-background">

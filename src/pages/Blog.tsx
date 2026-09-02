@@ -8,6 +8,7 @@ import PageStickyNav from "@/components/PageStickyNav";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Calendar, User, Clock } from "lucide-react";
 import { blogPosts } from "@/data/blogPosts";
+import { serializeGraph } from "@/lib/schemaSerializer";
 
 const SITE = "https://cabschennai.in";
 
@@ -84,7 +85,7 @@ const Blog = () => {
         <meta name="twitter:description" content="Travel tips, destination guides, and expert advice for journeys across Tamil Nadu." />
         <meta name="twitter:image" content={`${SITE}/og-image.jpg`} />
 
-        <script type="application/ld+json">{JSON.stringify(schemaGraph)}</script>
+        <script type="application/ld+json">{serializeGraph(schemaGraph)}</script>
       </Helmet>
 
       <div className="min-h-screen bg-background">

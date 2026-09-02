@@ -11,6 +11,7 @@ import PageStickyNav from "@/components/PageStickyNav";
 import { buildFleetItemList } from "@/data/fleetSchemas";
 import SEOHead from "@/components/SEOHead";
 import { siteConfig, companyNAP } from "@/config/seoConfig";
+import { serializeGraph } from "@/lib/schemaSerializer";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -193,8 +194,8 @@ export default function LuxuryCarRental() {
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content={pageDescription} />
         <meta name="twitter:image" content={`${siteConfig.siteUrl}${siteConfig.defaultImage}`} />
-        <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
-        <script type="application/ld+json">{JSON.stringify(buildFleetItemList(["suv"], "City Cabs Chennai — Luxury SUV Fleet"))}</script>
+        <script type="application/ld+json">{serializeGraph(schemaData)}</script>
+        <script type="application/ld+json">{serializeGraph(buildFleetItemList(["suv"], "City Cabs Chennai — Luxury SUV Fleet"))}</script>
       </Helmet>
 
       <Header />

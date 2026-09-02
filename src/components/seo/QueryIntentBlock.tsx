@@ -21,6 +21,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import type { ClusterIntent } from "@/data/clusterQueryIntent";
+import { serializeGraph } from "@/lib/schemaSerializer";
 
 interface Props {
   cluster: ClusterIntent;
@@ -46,7 +47,7 @@ const QueryIntentBlock = ({ cluster, anchorId = "distance-fare" }: Props) => {
       aria-labelledby={`${anchorId}-heading`}
     >
       <Helmet>
-        <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
+        <script type="application/ld+json">{serializeGraph(faqJsonLd)}</script>
       </Helmet>
       <div className="container max-w-6xl">
         <h2

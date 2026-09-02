@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Plane, Phone, Shield, Clock, MapPin, CheckCircle, Star, Car } from "lucide-react";
 import { buildGbpLocalBusiness } from "@/lib/gbpLocalBusiness";
+import { serializeGraph } from "@/lib/schemaSerializer";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -73,7 +74,7 @@ const ChennaiAirportDropTaxi = () => {
         <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
         <meta property="og:site_name" content="City Cabs Chennai" />
         <meta name="twitter:card" content="summary_large_image" />
-        <script type="application/ld+json">{JSON.stringify(schema)}</script>
+        <script type="application/ld+json">{serializeGraph(schema)}</script>
       </Helmet>
 
       <div className="min-h-screen flex flex-col">

@@ -6,6 +6,7 @@ import PageStickyNav from "@/components/PageStickyNav";
 import SEOHead from "@/components/SEOHead";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { serializeGraph } from "@/lib/schemaSerializer";
 
 const Services = lazy(() => import("@/components/Services"));
 const Footer = lazy(() => import("@/components/Footer"));
@@ -205,7 +206,7 @@ const ServicesPage = () => {
         <meta property="og:site_name" content="City Cabs Chennai" />
         
         <script type="application/ld+json">
-          {JSON.stringify(schemaData)}
+          {serializeGraph(schemaData)}
         </script>
       </Helmet>
 

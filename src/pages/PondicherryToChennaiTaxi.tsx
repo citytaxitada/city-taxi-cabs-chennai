@@ -18,6 +18,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { ArrowLeftRight, Phone, MessageCircle, MapPin, Clock, IndianRupee, CheckCircle } from "lucide-react";
 import { buildBrand, SITE_IMAGE } from "@/data/pondySchemaHelpers";
 import { buildGbpLocalBusiness } from "@/lib/gbpLocalBusiness";
+import { serializeGraph } from "@/lib/schemaSerializer";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -96,7 +97,7 @@ const PondicherryToChennaiTaxi = () => {
         <meta property="og:description" content={pageDescription} />
         <meta property="og:url" content={pageUrl} />
         <meta property="og:type" content="website" />
-        <script type="application/ld+json">{JSON.stringify(schema)}</script>
+        <script type="application/ld+json">{serializeGraph(schema)}</script>
       </Helmet>
 
       <div className="min-h-screen flex flex-col">

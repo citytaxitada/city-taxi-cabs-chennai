@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { HotelSearchAutocomplete } from '@/components/HotelSearchAutocomplete';
+import { serializeGraph } from "@/lib/schemaSerializer";
 
 // Define hotel type
 interface Hotel {
@@ -818,7 +819,7 @@ export default function HotelComparison() {
         <meta name="twitter:description" content="Compare top 5-star hotels in Chennai with amenities, distances, and airport transfer options." />
         <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
         
-        <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
+        <script type="application/ld+json">{serializeGraph(schemaData)}</script>
       </Helmet>
 
       <div className="min-h-screen flex flex-col bg-gradient-to-b from-background via-background to-muted/20">

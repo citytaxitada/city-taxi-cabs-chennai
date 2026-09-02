@@ -10,6 +10,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Home, MapPin, Route, Building2, FileText, Phone, ChevronDown, ChevronRight, Plane, Car, Clock, Info, BookOpen, HelpCircle, Hotel, Globe } from "lucide-react";
 import { chennaiLocalities } from "@/data/chennaiLocalities";
+import { serializeGraph } from "@/lib/schemaSerializer";
 const Footer = lazy(() => import("@/components/Footer"));
 
 const Sitemap = () => {
@@ -128,7 +129,7 @@ const Sitemap = () => {
         <meta name="twitter:title" content="Site Map - City Cabs Chennai" />
         <meta name="twitter:description" content="Complete website navigation for City Cabs Chennai." />
         <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(schemaMarkup)}</script>
+        <script type="application/ld+json">{serializeGraph(schemaMarkup)}</script>
       </Helmet>
 
       <Header />

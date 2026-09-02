@@ -18,6 +18,7 @@ import { buildGbpLocalBusiness } from "@/lib/gbpLocalBusiness";
 import AICitationStack from "@/components/seo/AICitationStack";
 import PondyAirportConnectivity from "@/components/routes/PondyAirportConnectivity";
 import { PONDY_AI_STACKS, PONDY_DATE_MODIFIED } from "@/data/pondyAiStacks";
+import { serializeGraph } from "@/lib/schemaSerializer";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -94,7 +95,7 @@ const ChennaiAirportToPondicherryTaxi = () => {
         <meta property="og:description" content={pageDescription} />
         <meta property="og:url" content={pageUrl} />
         <meta property="og:type" content="website" />
-        <script type="application/ld+json">{JSON.stringify(schema)}</script>
+        <script type="application/ld+json">{serializeGraph(schema)}</script>
       </Helmet>
 
       <div className="min-h-screen flex flex-col">

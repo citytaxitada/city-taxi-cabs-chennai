@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { CheckCircle2, Sparkles, ListChecks } from "lucide-react";
+import { serializeGraph } from "@/lib/schemaSerializer";
 
 export interface AICitationStackProps {
   /** Page slug (used for stable @id on the Speakable JSON-LD). */
@@ -50,7 +51,7 @@ export default function AICitationStack({
       className="container px-4 py-8 md:py-12"
     >
       <Helmet>
-        <script type="application/ld+json">{JSON.stringify(speakableJsonLd)}</script>
+        <script type="application/ld+json">{serializeGraph(speakableJsonLd)}</script>
       </Helmet>
 
       <div className="flex items-center gap-2 mb-4">

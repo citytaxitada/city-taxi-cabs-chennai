@@ -7,6 +7,7 @@ import PageStickyNav from '@/components/PageStickyNav';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Car, Clock, Shield, DollarSign, Users, MapPin, Phone, Calendar } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { serializeGraph } from "@/lib/schemaSerializer";
 const Footer = lazy(() => import("@/components/Footer"));
 
 export default function BookReliableCab() {
@@ -175,7 +176,7 @@ export default function BookReliableCab() {
         <meta name="twitter:description" content="24/7 cab booking service in Chennai with professional drivers and transparent pricing." />
         <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
         <script type="application/ld+json">
-          {JSON.stringify(schemaGraph)}
+          {serializeGraph(schemaGraph)}
         </script>
       </Helmet>
 

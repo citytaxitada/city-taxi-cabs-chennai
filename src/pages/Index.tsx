@@ -9,6 +9,7 @@ import { siteConfig, pageSEO } from "@/config/seoConfig";
 // hid every hub from the in-admin link-graph scanner and Googlebot's first
 // pass alike. ~2KB gzip, no perf impact.
 import TamilNaduDistrictHubs from "@/components/TamilNaduDistrictHubs";
+import { serializeGraph } from "@/lib/schemaSerializer";
 
 // Lazy load below-fold + non-critical components for better Speed Index / TBT
 const PageStickyNav = lazy(() => import("@/components/PageStickyNav"));
@@ -206,7 +207,7 @@ const Index = () => {
         {/* JSON-LD schema graph emitted synchronously so Googlebot sees it on first parse.
             (Previously deferred via requestIdleCallback for TBT — reverted because Google
             was missing structured data on low-priority crawls, hurting rich-results validation.) */}
-        <script type="application/ld+json">{JSON.stringify(schemaGraph)}</script>
+        <script type="application/ld+json">{serializeGraph(schemaGraph)}</script>
       </Helmet>
 
       <div className="min-h-screen flex flex-col">
