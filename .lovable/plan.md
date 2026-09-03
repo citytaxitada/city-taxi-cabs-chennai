@@ -1,201 +1,162 @@
-# Prerender Commercial Fare & Distance Authority Consolidation v1.0 — Audit & Architecture
+# Fare Authority Reconciliation Matrix v1.0 — Decision Deliverable
 
-Audit only. No files were changed. Everything below was verified this turn by reading the
-files and by executing the actual pricing/canonical modules.
+**Implementation is frozen. No implementation until fare authority is approved.**
+Nothing in `pricing.ts`, `allRoutes.ts`, `canonicalFacts.ts` or the prerender layer will be
+touched until you sign off the Final decision column below. No number is published, changed
+or "silently chosen" here.
 
-## A. Executive finding
+## How to read the table
 
-The prerender pipeline is not the root problem. It is the **loudest symptom of four
-parallel commercial authorities** that already disagree with each other inside `src/`:
+- **Advertised** = `src/data/allRoutes.ts` `sedanFare.min` — the number customers see today on
+  the route grid, route pages and prerendered titles/descriptions.
+- **Engine** = what `src/lib/pricing.ts` computes for that distance
+  (one-way sedan: `max(km, 130) × ₹15 + ₹500 bata + ₹150 margin`).
+- **Status** = current label in `src/data/canonicalFacts.ts`. `PUBLISHED` = owner-pinned.
+  `ESTIMATED` = derived from the engine.
+- **Δ** = Advertised − Engine.
+- **Decision** = yours. One of `PUBLISHED` (advertised number is the truth → pin it),
+  `ENGINE` (engine number becomes the published truth → advertised copy is retired), or
+  `ESTIMATED` (keep the engine number but label it "from ₹X, calculated" everywhere).
 
-```text
-1. src/lib/pricing.ts          rate engine  (booking flow, quotations, MCP, canonical facts)
-2. src/data/allRoutes.ts       49 routes with fixed sedan/suv/maxi fare bands
-3. src/data/fareDestinations.ts  7 fare pages, correctly derived from pricing.ts
-4. scripts/vite-plugin-prerender.mjs  68 hand-written STATIC_PAGE_META entries
-   + src/data/routeContent.ts / reverseRouteContent.ts / clusterQueryIntent.ts literals
-```
+Distances need no decision: canonical and advertised agree on all 49 routes (0 drift).
 
-Measured, not estimated:
+## Section 1 — Owner-locked (no action, already consistent)
 
-- `scripts/vite-plugin-prerender.mjs` — 1,157 lines, **453 `₹` occurrences**, 142 `km`
-  occurrences. (The earlier "431" figure was of the same order; the exact count is 453.)
-  All but a handful sit inside the 68-entry `STATIC_PAGE_META` literal map (lines 43–430).
-- Route pages `/chennai-to-<x>-taxi`, locality pages, TN district pages and reverse routes
-  are **already generated** from `allRoutes.ts` / `routeContent.ts` /
-  `reverseRouteContent.ts` — they are not hand-written. Only **5 route pages** carry a
-  hand-written override: Pondicherry (×3 variants), Tirupati, Kanchipuram.
-- **Distance is healthy.** Canonical vs browse dataset: 51 canonical facts, 49 browse rows,
-  **0 distance drift**.
-- **Fare is not.** **48 of 49** routes disagree between `canonicalFacts.ts` (derived from
-  `pricing.ts`, labelled `ESTIMATED`) and `allRoutes.ts` (fixed bands used by the prerender
-  titles, the routes grid and the route pages). Examples:
-  Gummidipoondi canon ₹2,600 / browse ₹1,800 · Sriperumbudur ₹2,600 / ₹1,500 ·
-  Kanchipuram ₹2,600 / ₹2,200 · Tirupati ₹2,675 / ₹3,500 · Rameswaram ₹9,350 / ₹10,500.
-  Only Pondicherry and the airport→Sri City leg agree, because they are owner-pinned.
+| Route | Distance | Advertised | Engine | Status | Decision |
+|---|---|---|---|---|---|
+| Chennai → Pondicherry | 150 km | ₹3,200 | ₹2,600 | **PUBLISHED** (23 Aug 2026, all-inclusive) | LOCKED |
+| MAA Airport → Sri City | 90 km | — | — | **PUBLISHED** ₹3,000 / ₹4,500 / ₹5,500 | LOCKED |
 
-This is the real blocker. Pointing the prerenderer at the canonical layer today would
-rewrite ~48 publicly advertised fares in one build. That is a business decision, not a
-refactor.
+## Section 2 — The 47 open routes
 
-## B. Hardcoded commercial-value inventory
+Group A — advertised is **below** the engine (advertising a loss-making fare, or the engine's
+130 km minimum is wrong for short hops). These are the highest-risk rows.
 
-| Producer | ₹ literals | Feeds |
-|---|---|---|
-| `scripts/vite-plugin-prerender.mjs` (`STATIC_PAGE_META`, 68 entries) | 453 | prerendered title/desc/H1/intro/highlights/FAQ + FAQ JSON-LD |
-| `src/data/reverseRouteContent.ts` | 266 | 5 reverse pages, prerender + React |
-| `src/data/routeContent.ts` | 160 | route-page FAQ/highlights, prerender + React |
-| `src/data/clusterQueryIntent.ts` | 124 | intent/answer blocks |
-| `src/data/sriCityHubPages.ts` | 90 | Sri City hub cluster |
-| `src/data/pondyAiStacks.ts` | 56 | Pondicherry AI stack |
-| `src/data/fareDestinations.ts` | 40 | 7 fare pages — **derived, not literal** (₹ is formatting) |
-| `src/data/allRoutes.ts` | 6 | label strings only; the fares are numeric fields |
-| `public/llms.txt` | 8 | agent-facing summary |
+| Route | km | Advertised | Engine | Δ | Decision |
+|---|---|---|---|---|---|
+| Sriperumbudur | 45 | ₹1,500 | ₹2,600 | −1,100 | ☐ |
+| Gummidipoondi | 60 | ₹1,800 | ₹2,600 | −800 | ☐ |
+| Mahabalipuram | 60 | ₹1,800 | ₹2,600 | −800 | ☐ |
+| Arakkonam | 70 | ₹1,800 | ₹2,600 | −800 | ☐ |
+| Tiruttani | 85 | ₹2,000 | ₹2,600 | −600 | ☐ |
+| Kanchipuram | 75 | ₹2,200 | ₹2,600 | −400 | ☐ |
+| Tindivanam | 130 | ₹2,400 | ₹2,600 | −200 | ☐ |
+| Vellore | 140 | ₹2,500 | ₹2,750 | −250 | ☐ |
+| Cuddalore | 190 | ₹3,400 | ₹3,500 | −100 | ☐ |
+| Thiruvannamalai | 200 | ₹3,600 | ₹3,650 | −50 | ☐ |
+| Villupuram | 160 | ₹2,900 | ₹3,050 | −150 | ☐ |
+| Hosur | 305 | ₹5,200 | ₹5,225 | −25 | ☐ |
 
-## C. Classification matrix
+Everything at or under 130 km hits the engine's ₹2,600 floor
+(`minBillableKm: 130`). If the short-hop advertised fares are correct, the real fix is the
+minimum-billable rule, not the route fares — that is a `pricing.ts` change and stays frozen
+until you say so.
 
-- **A — must derive from canonical authority**
-  - 5 hand-written route overrides in `STATIC_PAGE_META`
-    (`/chennai-to-pondicherry-taxi`, `-one-way-`, `-round-trip-`, `/chennai-to-tirupati-taxi`,
-    `/chennai-to-kanchipuram-taxi`) and `/pondicherry-to-chennai-taxi`.
-  - 7 `/fare-from-chennai-to-*` entries (see conflict matrix — worst offenders).
-  - Fare/distance strings in `routeContent.ts` `baseFaqs(...)` and
-    `reverseRouteContent.ts` (`sedanFare`, `suvFare`, `distance`).
-  - The single fare authority question: `allRoutes.ts` bands vs `pricing.ts` derivation.
-- **B — legitimate package/local tariff** (not per-route): local rental slabs (₹1,300–₹3,300),
-  airport slabs (₹700–₹2,300), tour packages (₹5,680 / ₹8,900 / ₹12,400), wedding ₹5,000,
-  tempo ₹25/km, luxury ₹25/km. These already match `LOCAL_PACKAGES` / `AIRPORT_SLABS` or are
-  product prices with no canonical route record.
-- **C — third-party / reference**: airport prepaid-counter references, train/bus comparisons.
-- **D — contextual non-commercial**: distances, durations, counts, ratings.
-- **E — intentionally static business fact**: `₹15/km` and `₹22/km` headline rates (these do
-  equal `ONEWAY_RATES.sedan.perKm` / `.suv.perKm`), phone number, GST wording.
-- **F — requires owner verification**: the 48-route fare divergence, the Kanchipuram ₹1,400,
-  and the 7 fare-page numbers.
+Group B — advertised is **above** the engine (engine under-prices; advertised likely the real
+rate card).
 
-## D. Canonical-source mapping
+| Route | km | Advertised | Engine | Δ | Decision |
+|---|---|---|---|---|---|
+| Sullurupeta | 80 | ₹3,200 | ₹2,600 | +600 | ☐ |
+| Tada | 85 | ₹3,000 | ₹2,600 | +400 | ☐ |
+| Sri City (city origin) | 90 | ₹3,000 | ₹2,600 | +400 | ☐ |
+| Tirupati | 135 | ₹3,500 | ₹2,675 | +825 | ☐ |
+| Auroville | 160 | ₹3,200 | ₹3,050 | +150 | ☐ |
+| Nellore | 180 | ₹4,000 | ₹3,350 | +650 | ☐ |
+| Yelagiri | 230 | ₹4,200 | ₹4,100 | +100 | ☐ |
+| Chidambaram | 245 | ₹4,400 | ₹4,325 | +75 | ☐ |
+| Krishnagiri | 270 | ₹4,900 | ₹4,700 | +200 | ☐ |
+| Kumbakonam | 290 | ₹5,200 | ₹5,000 | +200 | ☐ |
+| Karaikal | 290 | ₹5,200 | ₹5,000 | +200 | ☐ |
+| Dharmapuri | 300 | ₹5,400 | ₹5,150 | +250 | ☐ |
+| Nagapattinam | 320 | ₹5,600 | ₹5,450 | +150 | ☐ |
+| Trichy | 330 | ₹5,800 | ₹5,600 | +200 | ☐ |
+| Thanjavur | 340 | ₹6,000 | ₹5,750 | +250 | ☐ |
+| Salem | 340 | ₹6,000 | ₹5,750 | +250 | ☐ |
+| Bangalore | 350 | ₹6,500 | ₹5,900 | +600 | ☐ |
+| Yercaud | 365 | ₹6,500 | ₹6,125 | +375 | ☐ |
+| Pudukkottai | 365 | ₹6,500 | ₹6,125 | +375 | ☐ |
+| Karur | 380 | ₹6,800 | ₹6,350 | +450 | ☐ |
+| Namakkal | 380 | ₹6,800 | ₹6,350 | +450 | ☐ |
+| Dindigul | 395 | ₹7,100 | ₹6,575 | +525 | ☐ |
+| Vijayawada | 400 | ₹7,200 | ₹6,650 | +550 | ☐ |
+| Erode | 405 | ₹7,300 | ₹6,725 | +575 | ☐ |
+| Sivagangai | 430 | ₹7,800 | ₹7,100 | +700 | ☐ |
+| Madurai | 460 | ₹8,500 | ₹7,550 | +950 | ☐ |
+| Kodaikanal | 465 | ₹8,500 | ₹7,625 | +875 | ☐ |
+| Mysore | 480 | ₹8,800 | ₹7,850 | +950 | ☐ |
+| Coimbatore | 510 | ₹9,000 | ₹8,300 | +700 | ☐ |
+| Theni | 510 | ₹9,200 | ₹8,300 | +900 | ☐ |
+| Ooty | 560 | ₹10,000 | ₹9,050 | +950 | ☐ |
+| Rameswaram | 580 | ₹10,500 | ₹9,350 | +1,150 | ☐ |
+| Tuticorin | 600 | ₹11,000 | ₹9,650 | +1,350 | ☐ |
+| Tirunelveli | 620 | ₹11,500 | ₹9,950 | +1,550 | ☐ |
+| Hyderabad | 630 | ₹11,500 | ₹10,100 | +1,400 | ☐ |
+| Kanyakumari | 700 | ₹12,500 | ₹11,150 | +1,350 | ☐ |
 
-| Value class | Canonical source | Key |
-|---|---|---|
-| Per-km rate, bata, margin, minimum billable km | `src/lib/pricing.ts` `ONEWAY_RATES` / `ROUNDTRIP_RATES` | vehicle |
-| Airport slab price | `pricing.ts` `AIRPORT_SLABS` | vehicle + km band |
-| Local package price | `pricing.ts` `LOCAL_PACKAGES` | `"8hr-80km"` etc. |
-| Route distance, canonical URL, inclusions, fare status | `src/data/canonicalFacts.ts` | `routeId` (`CHENNAI_PONDICHERRY`) |
-| Owner-published fare | `canonicalFacts.ts` `PUBLISHED_PINS` | `routeId` + vehicle |
-| Owner-published distance | `canonicalFacts.ts` `PUBLISHED_DISTANCES` | `routeId` |
-| Route identity / display name / duration | `allRoutes.ts` | `id` (`chennai-pondicherry`) |
+Group B has a clean pattern: the advertised fares track roughly the engine plus an
+inter-state/long-distance uplift. A single decision — "advertised is the published rate card
+for all Group B routes" — would resolve 35 rows at once.
 
-## E. Conflict / mismatch matrix (exact values)
+## Section 3 — The 7 fare-from-* pages (three-way conflict)
 
-| # | Surface | Value | Contradicts | Severity |
+Prerendered meta uses a **retired ₹14/km card** that exists nowhere in `pricing.ts`. The
+hydrated page derives correctly from the engine. Distances also differ.
+
+| Page | Prerender (stale) | Hydrated (engine) | Canonical km | Decision |
 |---|---|---|---|---|
-| 1 | prerender `/fare-from-chennai-to-pondicherry` (line 258) | 160 km, sedan ₹2,240, SUV ₹2,880, Innova ₹3,200 | hydrated page derives 150 km, ₹2,900 / ₹4,120 / ₹5,120; canonical 150 km, pinned sedan ₹3,200 | **P0** |
-| 2 | prerender `/fare-from-chennai-to-tirupati` (259) | 140 km, ₹1,960 / ₹2,520 / ₹2,800 | hydrated ₹2,750 / ₹3,900 / ₹4,850; canonical 135 km | **P0** |
-| 3 | prerender `/fare-from-chennai-to-vellore` (260) | 145 km, ₹2,030 | hydrated ₹2,830; canonical 140 km | **P0** |
-| 4 | prerender `/fare-from-chennai-to-bangalore` (257) | ₹4,900 / ₹6,300 / ₹7,000 | hydrated ₹5,900 / ₹8,520 / ₹10,520 | **P0** |
-| 5 | `/fare-from-chennai-to-coimbatore` / `-madurai` / `-trichy` (261–263) | ₹7,140 / ₹6,440 / ₹4,620 | hydrated ₹8,300 / ₹7,550 / ₹5,600 | **P0** |
-| 6 | prerender `/chennai-to-kanchipuram-taxi` (388–398) | title "₹1,400 \| 75 km", SUV ₹2,100, Innova ₹2,400, airport leg ₹1,800 | `allRoutes` ₹2,200 sedan / ₹2,700 SUV; canonical derived ₹2,600 | **P0** |
-| 7 | Sitewide | `allRoutes.ts` fixed bands | `canonicalFacts.ts` derivation on **48/49 routes** | **P0 (owner)** |
-| 8 | `/drop-taxi-chennai`, `/routes` meta | Pondicherry ₹3,000, Tirupati ₹3,500, Bangalore ₹4,900, Vellore ₹2,600 | canonical Pondicherry pinned **₹3,200**; Bangalore browse ₹6,500 | **P1** |
-| 9 | Reverse routes | `sedanFareToChennai` ₹3,000 vs `sedanFareToMAA` ₹3,200 (Sri City) | no canonical reverse record exists to validate against | **P1** |
+| /fare-from-chennai-to-bangalore | ₹4,900 / 6,300 / 7,000 | ₹5,900 / 8,520 / 10,520 | 350 | ☐ |
+| /fare-from-chennai-to-pondicherry | ₹2,240 / 2,880 / 3,200 · 160 km | ₹2,900 / 4,120 / 5,120 · 150 km | 150 (pinned ₹3,200) | ☐ |
+| /fare-from-chennai-to-tirupati | ₹1,960 / 2,520 / 2,800 · 140 km | ₹2,750 / 3,900 / 4,850 | 135 | ☐ |
+| /fare-from-chennai-to-vellore | ₹2,030 / 2,610 / 2,900 · 145 km | ₹2,830 / 4,010 / 4,990 | 140 | ☐ |
+| /fare-from-chennai-to-coimbatore | ₹7,140 / 9,180 / 10,200 | ₹8,300 / 12,040 / 14,840 | 510 | ☐ |
+| /fare-from-chennai-to-madurai | ₹6,440 / 8,280 / 9,200 | ₹7,550 / 10,940 / 13,490 | 460 | ☐ |
+| /fare-from-chennai-to-trichy | ₹4,620 / 5,940 / 6,600 | ₹5,600 / 8,080 / 9,980 | 330 | ☐ |
 
-The 7 fare pages share one signature: every prerendered fare equals `distance × 14`, a rate
-that exists nowhere in `pricing.ts` (one-way sedan is ₹15/km + ₹500 bata + ₹150 margin, min
-130 km). They are a retired rate card frozen into the build script.
+Recommended (subject to your approval): mark all 7 prerender blocks **REMOVE/REPAIR** — they
+are demonstrably a retired rate card, and the hydrated page already contradicts them on every
+line. Note the Pondicherry fare page also contradicts the owner-pinned ₹3,200.
 
-## F. Route-direction audit
+## Section 4 — Kanchipuram (four-way)
 
-| Direction | Canonical coverage | Authority today |
-|---|---|---|
-| Chennai → destination (outstation one-way) | 49 records | canonical + browse (in conflict) |
-| destination → Chennai (reverse) | **none** | `reverseRouteContent.ts` literals only |
-| Airport → destination | 2 records (`CHENNAI_AIRPORT_SRI_CITY`, `CHENNAI_AIRPORT_PONDICHERRY`), both owner-pinned | canonical |
-| destination → airport | **none** | `sedanFareToMAA` literals |
-| Local / rental | `LOCAL_PACKAGES` | canonical |
-| Drop-only (Kerala) | `regionalAuthority.ts` | canonical |
+| Surface | Value |
+|---|---|
+| Prerender title/meta/intro | ₹1,400 sedan · ₹2,100 SUV · ₹2,400 Innova · 75 km · airport leg 65 km / ₹1,800 |
+| `allRoutes.ts` (site + grid) | ₹2,200 sedan · ₹2,700 SUV |
+| Engine / canonical | ₹2,600 (ESTIMATED) |
+| Hydrated title | "Chennai Airport to Kanchipuram Cab \| One-Way Taxi Service" (no fare) |
 
-Reverse and destination→airport legs are **not** equivalent to their forward direction in the
-current data (Sri City: ₹3,000 to Chennai, ₹3,200 to MAA) and must not be auto-derived.
+Three separate decisions: ☐ the sedan fare, ☐ the temple-day package ₹3,500 / ₹5,200,
+☐ whether the airport→Kanchipuram leg (65 km / ₹1,800) becomes a canonical airport record.
 
-## G. Target architecture
+## Section 5 — Two defects that need no commercial decision
 
-```text
-pricing.ts ──► canonicalFacts.ts ──► commercialCopy (new, pure, build-time)
-                                       ├─► vite-plugin-prerender.mjs (via ssrLoadModule)
-                                       ├─► routeContent / reverseRouteContent FAQ builders
-                                       └─► JSON-LD offer builders
-allRoutes.ts ──► identity only (id, from, to, duration, destinationType)
-```
+1. `CHENNAI_AIRPORT_PONDICHERRY` derives **₹2,300** because `AIRPORT_SLABS` stops at a
+   120 km band, so a 150 km airport leg falls into the top slab and prices below the
+   ₹3,200 city route. This is a slab-coverage gap, not a pricing decision. Flagged, untouched.
+2. Reverse routes and destination→airport legs have **no canonical record at all**
+   (e.g. Sri City ₹3,000 to Chennai vs ₹3,200 to MAA lives only in
+   `reverseRouteContent.ts`). They must not be auto-derived from the forward direction.
 
-`src/data/commercialCopy.ts`: pure, no React, no I/O. Exposes
-`fareText(routeId, vehicle)`, `distanceText(routeId)`, `routeFareLine(routeId)` returning
-formatted strings plus the `PUBLISHED | ESTIMATED` label. The prerender plugin already boots
-a Vite SSR server and `ssrLoadModule`s `.ts` data files, so it can consume this with zero
-client-bundle impact.
+## What happens after you approve
 
-## H. Exact change plan (for the later implementation phase)
+1. Owner-locked rows stay untouched.
+2. Every `PUBLISHED` decision is written into `canonicalFacts.ts` `PUBLISHED_PINS` with your
+   confirmation date and evidence note.
+3. Every `ESTIMATED` route is labelled as a calculated estimate on all public surfaces.
+4. Every `REMOVE/REPAIR` value is deleted from the prerender layer.
+5. Only then the architecture lands:
+   `pricing.ts → canonicalFacts.ts → commercialCopy.ts → prerender / FAQ / JSON-LD`,
+   removing the prerender layer's independent commercial authority.
+6. Validation: 103/103 tests, `audit-commercial-facts.mjs` (incl. `STRICT=1`),
+   pricing/regional/schema audits, prerender-vs-hydrated parity, FAQ ↔ JSON-LD parity,
+   production build, perf budget before/after, zero unexpected drift.
 
-Phase 1 — no public number changes (safe):
-1. Add `src/data/commercialCopy.ts` (derives from `canonicalFacts.ts`).
-2. `vite-plugin-prerender.mjs`: `ssrLoadModule('/src/data/commercialCopy.ts')`; delete the
-   5 hand-written route overrides + `/pondicherry-to-chennai-taxi` so those pages fall
-   through to the existing generated branch.
-3. Extend `scripts/audit-commercial-facts.mjs` with a prerender-vs-canonical assertion over
-   built HTML, and a FAQ-text ↔ FAQ-JSON-LD parity check.
-4. Make `allRoutes.ts` fares read from `canonicalFacts` pins where a pin exists (today only
-   Pondicherry / Sri City — already consistent), leaving unpinned bands untouched.
+`roadmap.md` gets two entries at implementation time: "Fare authority decision (blocked on
+owner)" and "commercialCopy consolidation (blocked on the former)".
 
-Phase 2 — gated on owner confirmation (Section "requires owner verification"):
-5. Decide the single fare authority per route, record it in `PUBLISHED_PINS`, then rewrite
-   the 7 `/fare-from-*` entries and Kanchipuram from the canonical layer.
+## Answer to your question
 
-## I. Risks and rollback
-
-- Deleting a `STATIC_PAGE_META` override changes that page's title/description → title
-  length and uniqueness must be re-asserted (`audit-live-titles.mjs`, `audit-snippet-length.mjs`).
-- `commercialCopy.ts` must never be imported from `src/components` or `src/pages`, or it
-  pulls `canonicalFacts` → `allRoutes` into the client bundle. Enforce with a lint/audit rule.
-- Rollback is per-file and mechanical: the overrides are self-contained literal entries.
-
-## J. Validation plan
-
-103/103 vitest · `audit-commercial-facts.mjs` (blocking + `STRICT=1`) ·
-`audit-pricing-consistency.mjs` · `audit-regional-authority.mjs` · `audit-schema-validation.mjs` ·
-FAQ text ↔ FAQ JSON-LD parity · prerendered HTML vs hydrated DOM on
-`/chennai-to-pondicherry-taxi`, `/fare-from-chennai-to-tirupati`, `/chennai-to-kanchipuram-taxi`,
-`/sri-city`, `/sullurupeta-to-chennai-taxi` · production build ·
-`audit-perf-budget.mjs` before/after · zero unexpected fare/distance drift.
-
----
-
-## SAFE TO CONSOLIDATE NOW
-
-- `src/data/commercialCopy.ts` derivation layer + prerender wiring.
-- Removing the 5 route overrides + `/pondicherry-to-chennai-taxi` (their generated
-  equivalents already exist and already use the same browse values).
-- Distances everywhere — canonical and browse agree on all 49 routes, 0 drift.
-- Pondicherry and airport→Sri City fares — owner-pinned and already consistent.
-- Validator, parity tests, lint rule, reports.
-
-## REQUIRES OWNER VERIFICATION
-
-1. The fare authority itself: for 48 routes the advertised band (`allRoutes.ts`) is not what
-   `pricing.ts` computes. Which one is the price a customer pays?
-2. The 7 `/fare-from-*` pages priced at `distance × 14` (Pondicherry ₹2,240, Tirupati ₹1,960,
-   Vellore ₹2,030, Bangalore ₹4,900, Coimbatore ₹7,140, Madurai ₹6,440, Trichy ₹4,620).
-3. Kanchipuram: ₹1,400 (prerender) vs ₹2,200 (site) vs ₹2,600 (engine); and 65 km / ₹1,800
-   for the airport leg, which has no canonical record.
-4. Distance variants on the fare pages: Pondicherry 160 vs 150, Tirupati 140 vs 135,
-   Vellore 145 vs 140.
-5. Reverse and destination→airport fares — no canonical record exists for either direction.
-
-## MUST REMAIN STATIC
-
-Local rental slabs, airport slabs, tour/wedding/luxury/tempo package prices, `₹15/km` and
-`₹22/km` headline rates, third-party reference prices, phone/GST/business facts.
-
-## OUT OF SCOPE
-
-Booking flow and calculations, the pricing engine's rate values, database, MCP transport or
-tool schema, analytics, auth, payments, new pages, redirects, canonical URLs, hreflang,
-headings, client bundle, hydration.
+Yes — the matrix first is the right sequence, and no, I will not pick between ₹2,600 and
+₹1,800. The fastest path is three ticks: **Group A short hops** (one rule), **Group B**
+(one rule: advertised = published rate card), **the 7 fare pages + Kanchipuram** (retire).
