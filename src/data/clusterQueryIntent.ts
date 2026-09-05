@@ -64,12 +64,12 @@ export const sullurupetaIntent: ClusterIntent = {
   intro:
     "Sullurupeta (Pin 524121) sits on NH-16, 85 km north of Chennai Airport and 20 km from Sri City. It is the nearest town for Satish Dhawan Space Centre (Sriharikota / SHAR), Pulicat Lake and Naidupet industrial belt. City Cabs runs 24/7 verified sedan and SUV transfers with online and WhatsApp booking.",
   distanceRows: [
-    { from: "Sullurupeta", to: "Chennai Airport (MAA)", distance: "85 km", drive: "2 hr", sedan: "₹2,500", suv: "₹4,000" },
-    { from: "Sullurupeta", to: "Chennai (T.Nagar)", distance: "85 km", drive: "2 hr", sedan: "₹2,500", suv: "₹4,000" },
-    { from: "Sullurupeta", to: "Sri City", distance: "20 km", drive: "30 min", sedan: "₹750", suv: "₹1,100" },
-    { from: "Sullurupeta", to: "Tada", distance: "10 km", drive: "15 min", sedan: "₹500", suv: "₹750" },
-    { from: "Sullurupeta", to: "Tirupati", distance: "65 km", drive: "1 hr 20 min", sedan: "₹2,200", suv: "₹3,300" },
-    { from: "Sullurupeta", to: "Sriharikota (SHAR)", distance: "18 km", drive: "30 min", sedan: "₹700", suv: "₹1,050" },
+    { from: "Sullurupeta", to: "Chennai Airport (MAA)", distance: "85 km", drive: "2 hr", sedan: "₹3,500", suv: "₹4,500" },
+    { from: "Sullurupeta", to: "Chennai (T.Nagar)", distance: "85 km", drive: "2 hr", sedan: "₹3,200", suv: "₹4,500" },
+    { from: "Sullurupeta", to: "Sri City", distance: "20 km", drive: "30 min", sedan: "₹1200", suv: "₹2,000" },
+    { from: "Sullurupeta", to: "Tada", distance: "10 km", drive: "15 min", sedan: "₹800", suv: "₹1,500" },
+    { from: "Sullurupeta", to: "Tirupati", distance: "65 km", drive: "1 hr 20 min", sedan: "₹3,200", suv: "₹4,500" },
+    { from: "Sullurupeta", to: "Sriharikota (SHAR)", distance: "18 km", drive: "30 min", sedan: "₹1,800", suv: "₹2,500" },
   ],
   faqs: [
     { q: "What is the Sullurupeta to Chennai Airport distance?", a: "Sullurupeta to Chennai Airport (MAA) is 85 km via NH-16 — 1 hr 45 min to 2 hr 15 min by cab depending on Tada toll and Redhills traffic. Sedan one-way ₹2,500, SUV ₹4,000, all toll included." },
