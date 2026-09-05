@@ -306,16 +306,16 @@ const SriCity = () => {
   const stations = [
     { name: "MGR Chennai Central", distance: "70 km", time: "2 hr 15 min", note: "Meet & greet at Platform 1" },
     { name: "Tambaram Railway Station", distance: "115 km", time: "3 hr", note: "Via GST Road + ORR" },
-    { name: "Sullurupeta Railway Station", distance: "10 km", time: "20 min", note: "Closest station to Sri City" },
-    { name: "Gummidipoondi Station", distance: "38 km", time: "55 min", note: "EMU connectivity to Chennai" },
-    { name: "Renigunta Junction (Tirupati)", distance: "115 km", time: "2 hr 30 min", note: "Via NH16 + NH71" },
+    { name: "Sullurupeta Railway Station", distance: "25 km", time: "45 min", note: "Closest station to Sri City" },
+    { name: "Gummidipoondi Station", distance: "32 km", time: "45 min", note: "EMU connectivity to Chennai" },
+    { name: "Renigunta Junction (Tirupati)", distance: "115 km", time: "2 hr 00 min", note: "Via NH16 + NH71" },
   ];
 
   const attractions = [
-    { name: "Pulicat Lake Bird Sanctuary", distance: "22 km", best: "Nov–Feb (flamingos)" },
-    { name: "Nelapattu Bird Sanctuary", distance: "20 km", best: "Oct–Mar" },
+    { name: "Pulicat Lake Bird Sanctuary", distance: "35 km", best: "Nov–Feb (flamingos)" },
+    { name: "Nelapattu Bird Sanctuary", distance: "40 km", best: "Oct–Mar" },
     { name: "Sri Kalahasti Temple", distance: "55 km", best: "Rahu-Ketu pooja, year-round" },
-    { name: "Sriharikota (ISRO SHAR)", distance: "18 km", best: "Launch days with passes" },
+    { name: "Sriharikota (ISRO SHAR)", distance: "45 km", best: "Launch days with passes" },
     { name: "Tada Falls (Ubbalamadugu)", distance: "30 km", best: "Aug–Jan trekking" },
   ];
 
@@ -464,7 +464,7 @@ const SriCity = () => {
                   </ul>
                 </div>
                 <div className="bg-muted p-3 rounded text-sm">
-                  <strong>Fixed fare from MGR Chennai Central:</strong> Sedan ₹3,000 · SUV ₹4,800 · Tempo Traveller ₹7,500 (one-way, tolls extra).
+                  <strong>Fixed fare from MGR Chennai Central:</strong> Sedan ₹3,000 · SUV ₹4,500 · Tempo Traveller ₹10,500 (one-way, tolls extra).
                 </div>
               </CardContent>
             </Card>
@@ -627,7 +627,7 @@ const SriCity = () => {
             <Card id="pricing">
               <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
                 <CardTitle className="flex items-center gap-2">
-                  <Car className="h-6 w-6 text-primary" /> Sri City &amp; Tada Cab Tariff
+                  <Car className="h-6 w-6 text-primary" /> Sri City &amp; Tada&nbsp; to Chennai Cab Tariff
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-6">
@@ -732,7 +732,7 @@ const SriCity = () => {
                   <div className="border rounded p-4">
                     <p className="font-semibold">IIIT Sri City, Chittoor</p>
                     <p className="text-muted-foreground text-xs mt-1">
-                      Indian Institute of Information Technology Sri City — IIIT-DM institute of national importance. Located inside Sri City near the Business Centre. Weekend Chennai runs (₹3,000 sedan), Tirupati Airport transfers (80 km · ₹2,600) and campus placement fleet on request.
+                      Indian Institute of Information Technology Sri City — IIIT-DM institute of national importance. Located inside Sri City near the Business Centre. Weekend Chennai runs (₹3,000 sedan), Tirupati Airport transfers (80 km · ₹3,200) and campus placement fleet on request.
                     </p>
                   </div>
                   <div className="border rounded p-4">
@@ -786,19 +786,19 @@ const SriCity = () => {
                   </thead>
                   <tbody>
                     {[
-                      ["MGR Chennai Central", "88 km", "2 hr", "Sedan / SUV", "3 hr before train"],
-                      ["Chennai Egmore", "90 km", "2 hr 10 min", "Sedan", "3 hr before train"],
-                      ["Chennai Airport (MAA)", "95 km", "2 hr 15 min", "Sedan / SUV", "4 hr before flight"],
-                      ["Tirupati (Renigunta) Airport", "80 km", "1 hr 30 min", "Sedan / SUV", "3 hr before flight"],
-                      ["Tambaram", "110 km", "2 hr 45 min", "SUV", "3 hr before train"],
-                      ["Kilambakkam Bus Terminus", "112 km", "2 hr 45 min", "SUV", "2.5 hr before bus"],
-                      ["Koyambedu CMBT", "96 km", "2 hr 20 min", "Sedan", "2.5 hr before bus"],
-                      ["Madhavaram Bus Hub", "70 km", "1 hr 40 min", "Sedan", "2 hr before bus"],
-                      ["Perambur", "82 km", "1 hr 55 min", "Sedan", "As required"],
-                      ["Anna Nagar", "86 km", "2 hr", "Sedan", "As required"],
-                      ["Alandur Metro", "95 km", "2 hr 20 min", "Sedan", "Off-peak"],
+                      ["MGR Chennai Central", "75 km", "2 hr", "Sedan / SUV", "3 hr before train"],
+                      ["Chennai Egmore", "80 km", "2 hr 10 min", "Sedan", "3 hr before train"],
+                      ["Chennai Airport (MAA)", "90 km", "2 hr 15 min", "Sedan / SUV", "4 hr before flight"],
+                      ["Tirupati (Renigunta) Airport", "115 km", "2 hr 30 min", "Sedan / SUV", "3 hr before flight"],
+                      ["Tambaram", "115 km", "2 hr 45 min", "SUV", "3 hr before train"],
+                      ["Kilambakkam Bus Terminus", "120 km", "2 hr 45 min", "SUV", "2.5 hr before bus"],
+                      ["Koyambedu CMBT", "70 km", "2 hr 20 min", "Sedan", "2.5 hr before bus"],
+                      ["Madhavaram Bus Hub", "60 km", "1 hr 40 min", "Sedan", "2 hr before bus"],
+                      ["Perambur", "70 km", "1 hr 55 min", "Sedan", "As required"],
+                      ["Anna Nagar", "70 km", "2 hr", "Sedan", "As required"],
+                      ["Alandur Metro", "85 km", "2 hr 20 min", "Sedan", "Off-peak"],
                       ["Wimco Nagar Metro", "75 km", "1 hr 45 min", "Sedan", "Off-peak"],
-                      ["KREA HO — Alwarpet, Chennai", "96 km", "2 hr 20 min", "Sedan / Crysta", "Off-peak"],
+                      ["KREA HO — Alwarpet, Chennai", "78 km", "2 hr 20 min", "Sedan / Crysta", "Off-peak"],
                     ].map((r) => (
                       <tr key={r[0]} className="border-b">
                         <td className="p-2 font-medium">{r[0]}</td>
@@ -826,14 +826,14 @@ const SriCity = () => {
               <CardContent className="p-6 grid md:grid-cols-2 gap-4 text-sm">
                 <div className="border rounded p-4">
                   <p className="font-semibold">Chennai International Airport (MAA)</p>
-                  <p className="text-xs text-muted-foreground mt-1">95 km · 2 hr 15 min via NH-16 + ORR</p>
-                  <p className="text-xs text-muted-foreground mt-2">Widest domestic &amp; international connectivity, best for long-haul, Middle East, South-East Asia and metro flights. Sedan ₹3,200 / SUV ₹4,800 all-inclusive.</p>
+                  <p className="text-xs text-muted-foreground mt-1">90 km · 2 hr 15 min via NH-16 + ORR</p>
+                  <p className="text-xs text-muted-foreground mt-2">Widest domestic &amp; international connectivity, best for long-haul, Middle East, South-East Asia and metro flights. Sedan ₹3,200 / SUV ₹4,500 all-inclusive.</p>
                 </div>
                 <div className="border rounded p-4">
                   <p className="font-semibold">Tirupati International Airport (TIR / Renigunta)</p>
-                  <p className="text-xs text-muted-foreground mt-1">80 km · 1 hr 30 min via the new Naidupeta–Tirupati National Highway</p>
+                  <p className="text-xs text-muted-foreground mt-1">115 km · 2 hr 30 min via the new Naidupeta–Tirupati National Highway</p>
                   <p className="text-xs text-muted-foreground mt-2">
-                    The Naidupeta–Tirupati NH is a modern, grade-separated corridor with minimal traffic signals and largely uninterrupted driving, which shortens the practical travel time versus the older route. Good option for domestic connections to Hyderabad, Bengaluru, Delhi, Mumbai and select international flights. Sedan ₹2,600 / SUV ₹3,900.
+                    The Naidupeta–Tirupati NH is a modern, grade-separated corridor with minimal traffic signals and largely uninterrupted driving, which shortens the practical travel time versus the older route. Good option for domestic connections to Hyderabad, Bengaluru, Delhi, Mumbai and select international flights. Sedan ₹3,200 / SUV ₹5,000.
                   </p>
                 </div>
                 <p className="md:col-span-2 text-xs text-muted-foreground">
@@ -860,7 +860,7 @@ const SriCity = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    <tr className="border-b"><td className="p-2 font-medium">Kattupalli Port</td><td className="p-2">55 km</td><td className="p-2">1 hr 15 min</td><td className="p-2 text-muted-foreground">Auto &amp; electronics exports, shipping-line supervisor visits</td></tr>
+                    <tr className="border-b"><td className="p-2 font-medium">Kattupalli Port</td><td className="p-2">65 km</td><td className="p-2">1 hr 15 min</td><td className="p-2 text-muted-foreground">Auto &amp; electronics exports, shipping-line supervisor visits</td></tr>
                     <tr className="border-b"><td className="p-2 font-medium">Krishnapatnam Port</td><td className="p-2">95 km</td><td className="p-2">1 hr 45 min</td><td className="p-2 text-muted-foreground">Bulk cargo, coking coal, granite; vendor / expat surveyor runs</td></tr>
                     <tr className="border-b"><td className="p-2 font-medium">Chennai Port</td><td className="p-2">85 km</td><td className="p-2">2 hr 10 min</td><td className="p-2 text-muted-foreground">Containerised electronics/FMCG exports, CHA &amp; freight-forwarder visits</td></tr>
                   </tbody>
@@ -888,10 +888,10 @@ const SriCity = () => {
                   <tbody>
                     {[
                       ["Sri City ↔ Tada", "12 km", "20 min", "Tada station on Chennai–Vijayawada line"],
-                      ["Sri City ↔ Sullurupeta", "20 km", "30 min", "Sullurupeta station; ISRO SHAR gateway"],
-                      ["Sri City ↔ Naidupeta", "25 km", "35 min", "Naidupeta industrial belt"],
-                      ["Sri City ↔ Gudur", "70 km", "1 hr 20 min", "Gudur Junction — major SCR hub"],
-                      ["Sri City ↔ Nellore", "115 km", "2 hr", "Nellore Junction; frequent Chennai/Vijayawada trains"],
+                      ["Sri City ↔ Sullurupeta", "25 km", "45 min", "Sullurupeta station; ISRO SHAR gateway"],
+                      ["Sri City ↔ Naidupeta", "55 km", "1 hr 35 min", "Naidupeta industrial belt"],
+                      ["Sri City ↔ Gudur", "80 km", "2 hr", "Gudur Junction — major SCR hub"],
+                      ["Sri City ↔ Nellore", "100km", "2 hr 30 min", "Nellore Junction; frequent Chennai/Vijayawada trains"],
                       ["Sri City ↔ Gummidipoondi", "32 km", "45 min", "Chennai EMU terminus"],
                     ].map((r) => (
                       <tr key={r[0]} className="border-b">
