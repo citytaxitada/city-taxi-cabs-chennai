@@ -398,7 +398,7 @@ const Sullurupeta = () => {
                   <ul className="space-y-2">
                     <li className="flex items-start gap-2"><MapPin className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" /><span><strong>Distance:</strong> 85 km via NH-16 South</span></li>
                     <li className="flex items-start gap-2"><Clock className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" /><span><strong>Travel time:</strong> 1h 45m – 2h 15m</span></li>
-                    <li className="flex items-start gap-2"><Car className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" /><span><strong>Drop fare:</strong> Sedan ₹2,400 · SUV ₹3,800 · Innova Crysta ₹4,500</span></li>
+                    <li className="flex items-start gap-2"><Car className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" /><span><strong>Drop fare:</strong> Sedan ₹3,200 · SUV ₹4,500 · Innova Crysta ₹5,500</span></li>
                   </ul>
                 </div>
 
