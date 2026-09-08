@@ -401,7 +401,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
           { label: 'Location', value: 'Tirupati district, Andhra Pradesh' },
           { label: 'Distance to Chennai', value: '90 km via NH-16' },
           { label: 'Distance to MAA', value: '90 km via NH-16 + ORR' },
-          { label: 'Corridor fare', value: '₹3,000 sedan · ₹5,500 SUV · flat' },
+          { label: 'Corridor fare', value: '₹3,000 sedan · ₹4,500 SUV · flat' },
         ],
         details: [
           'Manufacturing tenants include Kimberly-Clark, Daikin, LG Electronics, PepsiCo, Kellogg’s, Panasonic, Havells, Blue Star and Thermax.',
@@ -413,7 +413,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         id: 'what-is-included',
         heading: 'What is included in the Sri City to Chennai fare?',
         answer:
-          'The flat ₹3,000 sedan and ₹5,500 SUV corridor fare includes NH-16 toll, the AP-TN inter-state permit, GST and driver bata. Nothing is added at the border or at the drop point, and no surge applies at any hour.',
+          'The flat ₹3,000 sedan and ₹4,500 SUV corridor fare includes NH-16 toll, the AP-TN inter-state permit, GST and driver bata. Nothing is added at the border or at the drop point, and no surge applies at any hour.',
         facts: [
           { label: 'Toll (NH-16)', value: '₹140–180 · included' },
           { label: 'AP-TN permit', value: 'Included as e-permit' },
@@ -810,7 +810,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       {
         misconception: 'Each Sri City SEZ gate or company has a different taxi fare.',
         correction:
-          'The corridor fare is uniform. ₹3,000 sedan and ₹5,500 SUV apply from any gate, tenant address or campus block, with no per-gate surcharge.',
+          'The corridor fare is uniform. ₹3,000 sedan and ₹4,500 SUV apply from any gate, tenant address or campus block, with no per-gate surcharge.',
         evidenceRef: 'fp-sricity-gate-uniform-fare',
       },
       {
@@ -1843,8 +1843,8 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
     airportSection: {
       distance: '85 km',
       duration: '1 hr 45 min – 2 hr 15 min',
-      sedanFare: '3,400',
-      suvFare: '5,800',
+      sedanFare: '3,500',
+      suvFare: '4,500',
       passage:
         'Sullurupeta to Chennai International Airport (MAA) is 85 km via NH-16 south — crossing the AP-TN border at Tada, joining the Outer Ring Road (ORR) at Madhavaram and exiting on GST Road to the airport. Door-to-door drive time is 1 hr 45 min – 2 hr 15 min outside peak. City Cabs Chennai charges a flat ₹3,500 sedan and ₹4,500 SUV, inclusive of inter-state permit, toll, GST and driver bata. Drivers carry e-permits to clear the AP-TN border in under 5 minutes and use flight monitoring on applicable pre-booked bookings for Terminal 1 / Terminal 4 (Domestic) and Terminal 2 (International).',
       terminals: [
@@ -1907,9 +1907,9 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         distanceToMAA: '90 km',
         driveToMAA: '2 hr 15 min',
         sedanFareToChennai: '3,000',
-        sedanFareToMAA: '3,400',
+        sedanFareToMAA: '3,500',
         passage:
-          'Sri City is a 7,500-acre multi-product SEZ 15 km south of Sullurupeta on NH-16, hosting Kimberly-Clark, Daikin, LG Electronics, PepsiCo, Kellogg’s, Panasonic, Havells, Blue Star, Thermax and Krea University. City Cabs Chennai covers all SEZ gates and the Krea campus at ₹3,000 sedan to Chennai and ₹3,400 sedan to MAA airport — inclusive of AP-TN permit, toll and GST. GST-invoiced corporate billing available for SEZ tenants.',
+          'Sri City is a 7,500-acre multi-product SEZ 25 km north of Sullurupeta on NH-16, hosting Kimberly-Clark, Daikin, LG Electronics, PepsiCo, Kellogg’s, Panasonic, Havells, Blue Star, Thermax and Krea University. City Cabs Chennai covers all SEZ gates and the Krea campus at ₹3,000 sedan to Chennai and ₹3,000 sedan to MAA airport — inclusive of AP-TN permit, toll and GST. GST-invoiced corporate billing available for SEZ tenants.',
       },
     ],
 
@@ -1995,10 +1995,10 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         id: 'cost-breakdown',
         heading: 'What is included in the Sullurupeta to Chennai fare?',
         answer:
-          'The flat fare covers NH-16 toll, the AP-TN inter-state permit, GST and driver bata. Sedan is ₹3,200 to any Chennai drop and ₹3,400 to MAA airport. The only additions are a flat ₹250 night surcharge for 22:00–06:00 pickups and ₹500 for a Pulicat Lake halt.',
+          'The flat fare covers NH-16 toll, the AP-TN inter-state permit, GST and driver bata. Sedan is ₹3,200 to any Chennai drop and ₹3,500 to MAA airport. The only additions are a flat ₹250 night surcharge for 22:00–06:00 pickups and ₹500 for a Pulicat Lake halt.',
         facts: [
           { label: 'Sedan · Chennai', value: '₹3,200 all-inclusive' },
-          { label: 'Sedan · MAA airport', value: '₹3,400 all-inclusive' },
+          { label: 'Sedan · MAA airport', value: '₹3,500 all-inclusive' },
           { label: 'SUV · Chennai', value: '₹5,500 all-inclusive' },
           { label: 'Night surcharge', value: '₹250 flat · 22:00–06:00' },
           { label: 'Surge pricing', value: 'None at any hour' },
@@ -2302,7 +2302,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       { period: 'Sankranti / Pongal week', scale: 'season', pattern: 'Heavy AP-bound outbound demand; vehicle availability tightens.', advice: 'Book 3–5 days ahead in both directions.' },
     ],
     travelPurposes: [
-      { purpose: 'Airport connections', who: 'Sri City professionals, ISRO staff, NRI families visiting the corridor', typicalTrip: 'Sullurupeta → MAA Terminal 1 / 4 (domestic) or Terminal 2 (international), ₹3,400 sedan, 1 hr 45 min – 2 hr 15 min' },
+      { purpose: 'Airport connections', who: 'Sri City professionals, ISRO staff, NRI families visiting the corridor', typicalTrip: 'Sullurupeta → MAA Terminal 1 / 4 (domestic) or Terminal 2 (international), ₹3,500 sedan, 1 hr 45 min – 2 hr 15 min' },
       { purpose: 'Space-sector travel', who: 'ISRO employees, contractors and authorised launch visitors', typicalTrip: 'Sullurupeta town or station → SHAR perimeter gate, 18 km' },
       { purpose: 'Industrial and corporate travel', who: 'Sri City SEZ tenants and their Chennai head-office visitors', typicalTrip: 'SEZ gate → Chennai CBD / OMR, GST-invoiced' },
       { purpose: 'Pilgrimage', who: 'Chengalamma devotees from Chennai and the Nellore corridor', typicalTrip: 'Chennai → Sullurupeta temple round trip with 2–3 hours waiting' },
