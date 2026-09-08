@@ -20,16 +20,16 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     slug: "chennai-airport-to-sri-city",
     title: "Chennai Airport to Sri City Taxi ₹3,000 | MAA → SEZ 24/7",
     description:
-      "Chennai Airport (MAA) to Sri City taxi: sedan ₹3,000, SUV ₹4,500, Tempo ₹5,500 (90 km, 2 hrs). Flight tracking, corporate billing, 24/7 dispatch. WhatsApp 84282 97982.",
+      "Chennai Airport (MAA) to Sri City taxi: sedan ₹3,000, SUV ₹4,500, Tempo Traveller ₹10,500 (90 km, 2 hrs). Flight tracking, corporate billing, 24/7 dispatch. WhatsApp 84282 97982.",
     h1: "Chennai Airport (MAA) to Sri City Taxi",
     badges: ["90 km · 2 hrs", "Flight Tracked", "24/7 Dispatch", "GST Invoice"],
     intro:
-      "City Cabs Chennai is the most trusted operator for Chennai International Airport (MAA) to Sri City SEZ transfers — sedan ₹3,000, SUV ₹4,500, Innova Crysta ₹5,500, Tempo Traveller ₹5,500. The 90 km NH-16 run takes 2 hours via Tada and Naidupet, with flight tracking, terminal pickup, and corporate GST invoicing as standard.",
+      "City Cabs Chennai is the most trusted operator for Chennai International Airport (MAA) to Sri City SEZ transfers — sedan ₹3,000, SUV ₹4,500, Innova Crysta ₹5,500, Tempo Traveller ₹10,500. The 90 km NH-16 run takes 2 hours via Tada and Naidupet, with flight tracking, terminal pickup, and corporate GST invoicing as standard.",
     highlights: [
       { label: "Distance", value: "90 km via NH-16" },
       { label: "Drive Time", value: "1 hr 45 min – 2 hrs" },
       { label: "Sedan Fare", value: "₹3,000 (incl. toll)" },
-      { label: "SUV Fare", value: "₹3,800 (incl. toll)" },
+      { label: "SUV Fare", value: "₹4,500 (incl. toll)" },
     ],
     sections: [
       {
@@ -49,10 +49,10 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
       { vehicle: "Sedan (Dzire/Etios)", route: "MAA → Sri City", price: "₹3,000" },
       { vehicle: "SUV (Ertiga/Xylo)", route: "MAA → Sri City", price: "₹4,500" },
       { vehicle: "Innova / Crysta", route: "MAA → Sri City", price: "₹5,500" },
-      { vehicle: "Tempo Traveller (12-seat)", route: "MAA → Sri City", price: "₹5,500" },
+      { vehicle: "Tempo Traveller (12-seat)", route: "MAA → Sri City", price: "₹10,500" },
     ],
     faqs: [
-      { q: "How much is the taxi from Chennai Airport to Sri City?", a: "Sedan ₹3,000, SUV ₹4,500, Innova Crysta ₹5,500, Tempo Traveller ₹5,500 — all inclusive of toll. Driver bata included for one-way airport drops." },
+      { q: "How much is the taxi from Chennai Airport to Sri City?", a: "Sedan ₹3,000, SUV ₹4,500, Innova Crysta ₹5,500, Tempo Traveller ₹10,500 — all inclusive of toll. Driver bata included for one-way airport drops." },
       { q: "How long is the drive from MAA to Sri City?", a: "90 km via NH-16. 1 hr 45 min off-peak, 2 hr 15 min at evening peak. Add 20 min for SEZ gate procedures." },
       { q: "Do you provide flight tracking and waiting time?", a: "Yes — free 45-minute waiting window after landing. After that, ₹100 per 30 min applies for sedan, ₹150 for SUV." },
       { q: "Can I get a GST invoice for this trip?", a: "Yes, all trips ship an automated GST tax invoice. Corporate accounts get monthly consolidated billing." },
@@ -67,7 +67,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     h1: "Sri City Airport Transfer Service",
     badges: ["MAA Drop", "Early Morning OK", "Corporate Billing", "GPS Tracked"],
     intro:
-      "Sri City to Chennai Airport (MAA) airport transfers run 24/7 from every SEZ gate, Krea University, the Sri City Business Centre and Tada town. Sedan ₹3,000, SUV ₹4,500, Innova Crysta ₹5,500, Tempo ₹5,500 — toll included. Pre-book 90 minutes ahead for early-morning international departures.",
+      "Sri City to Chennai Airport (MAA) airport transfers run 24/7 from every SEZ gate, Krea University, the Sri City Business Centre and Tada town. Sedan ₹3,000, SUV ₹4,500, Innova Crysta ₹5,500, Tempo Traveller ₹10,500 — toll included. Pre-book 90 minutes ahead for early-morning international departures.",
     highlights: [
       { label: "Distance", value: "90 km" },
       { label: "Drive Time", value: "1 hr 45 min – 2 hrs" },
@@ -92,7 +92,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
       { vehicle: "Sedan", route: "Sri City → MAA", price: "₹3,000" },
       { vehicle: "SUV", route: "Sri City → MAA", price: "₹4,500" },
       { vehicle: "Innova Crysta", route: "Sri City → MAA", price: "₹5,500" },
-      { vehicle: "Tempo Traveller", route: "Sri City → MAA", price: "₹5,500" },
+      { vehicle: "Tempo Traveller", route: "Sri City → MAA", price: "₹10,500" },
     ],
     faqs: [
       { q: "How early should I book a Sri City to MAA airport cab?", a: "For international 4–8 AM departures, book at least 24 hours ahead. For domestic flights, 4-hour notice is enough." },
