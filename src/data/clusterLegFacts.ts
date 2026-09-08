@@ -1,0 +1,176 @@
+/**
+ * CLUSTER LEG FACTS — Sri City / Sullurupeta corridor single source of truth.
+ *
+ * Every Sri City and Sullurupeta surface (cluster intent tables, page copy,
+ * hub pages, reverse-route knowledge, Google Business Profile sync sheet)
+ * must publish exactly these distances, drive times and one-way fares.
+ *
+ * `scripts/audit-cluster-fare-sync.mjs` fails the build when a retired value
+ * reappears anywhere in the repository.
+ *
+ * Owner-published, verified 2026-09-08.
+ */
+
+export interface ClusterLegFact {
+  from: string;
+  to: string;
+  /** One-way road distance, display form. */
+  distance: string;
+  /** Typical door-to-door drive time, display form. */
+  drive: string;
+  sedan?: string;
+  suv?: string;
+  innovaCrysta?: string;
+  tempoTraveller?: string;
+  /** True when the same numbers apply in the reverse direction. */
+  bidirectional: boolean;
+}
+
+export const clusterLegFacts: ClusterLegFact[] = [
+  {
+    from: "Chennai (city)",
+    to: "Sri City",
+    distance: "90 km",
+    drive: "2 hr",
+    sedan: "₹3,000",
+    suv: "₹4,500",
+    innovaCrysta: "₹5,500",
+    tempoTraveller: "₹10,500",
+    bidirectional: true,
+  },
+  {
+    from: "Chennai Airport (MAA)",
+    to: "Sri City",
+    distance: "90 km",
+    drive: "2 hr 15 min",
+    sedan: "₹3,000",
+    suv: "₹4,500",
+    innovaCrysta: "₹5,500",
+    tempoTraveller: "₹10,500",
+    bidirectional: true,
+  },
+  {
+    from: "Sri City",
+    to: "Tirupati (Renigunta) Airport",
+    distance: "115 km",
+    drive: "2 hr 30 min",
+    sedan: "₹3,200",
+    suv: "₹4,500",
+    bidirectional: true,
+  },
+  {
+    from: "Sri City",
+    to: "Sullurupeta",
+    distance: "25 km",
+    drive: "45 min",
+    sedan: "₹1,200",
+    suv: "₹2,000",
+    bidirectional: true,
+  },
+  {
+    from: "Tada Railway Station",
+    to: "Sri City",
+    distance: "12 km",
+    drive: "20 min",
+    sedan: "₹600",
+    suv: "₹900",
+    bidirectional: true,
+  },
+  {
+    from: "Sullurupeta",
+    to: "Chennai Airport (MAA)",
+    distance: "85 km",
+    drive: "2 hr",
+    sedan: "₹3,500",
+    suv: "₹4,500",
+    innovaCrysta: "₹5,500",
+    bidirectional: true,
+  },
+  {
+    from: "Sullurupeta",
+    to: "Chennai (city)",
+    distance: "85 km",
+    drive: "2 hr",
+    sedan: "₹3,200",
+    suv: "₹4,500",
+    tempoTraveller: "₹11,500",
+    bidirectional: true,
+  },
+  {
+    from: "Sullurupeta",
+    to: "Tada",
+    distance: "12 km",
+    drive: "20 min",
+    sedan: "₹800",
+    suv: "₹1,500",
+    bidirectional: true,
+  },
+  {
+    from: "Sullurupeta",
+    to: "Tirupati",
+    distance: "75 km",
+    drive: "1 hr 30 min",
+    sedan: "₹3,200",
+    suv: "₹4,500",
+    bidirectional: true,
+  },
+  {
+    from: "Sullurupeta",
+    to: "Sriharikota (SHAR)",
+    distance: "18 km",
+    drive: "30 min",
+    sedan: "₹1,800",
+    suv: "₹2,500",
+    bidirectional: true,
+  },
+  {
+    from: "Sri City",
+    to: "Kattupalli Port",
+    distance: "65 km",
+    drive: "1 hr 15 min",
+    sedan: "₹1,900",
+    suv: "₹3,500",
+    bidirectional: true,
+  },
+  {
+    from: "Sri City",
+    to: "Krishnapatnam Port",
+    distance: "95 km",
+    drive: "1 hr 45 min",
+    sedan: "₹4,000",
+    suv: "₹5,500",
+    bidirectional: true,
+  },
+  {
+    from: "Gummidipoondi",
+    to: "Sri City",
+    distance: "32 km",
+    drive: "45 min",
+    sedan: "₹1,500",
+    suv: "₹2,500",
+    bidirectional: true,
+  },
+  {
+    from: "Gummidipoondi",
+    to: "Chennai Airport (MAA)",
+    distance: "60 km",
+    drive: "1 hr 30 min",
+    sedan: "₹1,800",
+    suv: "₹2,800",
+    bidirectional: true,
+  },
+];
+
+/**
+ * Values retired on 2026-09-08. Any reappearance in Sri City / Sullurupeta
+ * surfaces is a contradiction — the audit script blocks them.
+ */
+export const retiredClusterValues: string[] = [
+  "₹2,400",
+  "₹2,500 sedan",
+  "₹2,600 sedan",
+  "₹2,900 sedan",
+  "₹3,400 sedan",
+  "₹5,800 SUV",
+  "80 km corridor",
+];
