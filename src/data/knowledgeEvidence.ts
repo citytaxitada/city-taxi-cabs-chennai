@@ -109,7 +109,7 @@ const facts: EvidenceFact[] = [
   // ---- Sullurupeta cluster ----
   {
     id: 'sullurupeta-place',
-    fact: 'Sullurupeta is a town and mandal headquarters in Tirupati district, Andhra Pradesh, on NH-16 about 80 km north of Chennai.',
+    fact: 'Sullurupeta is a town and mandal headquarters in Tirupati district, Andhra Pradesh, on NH-16 about 85 km north of Chennai.',
     source: 'Wikipedia',
     sourceUrl: 'https://en.wikipedia.org/wiki/Sullurpeta',
     verified: true,
@@ -205,7 +205,7 @@ const facts: EvidenceFact[] = [
   },
   {
     id: 'krea-university',
-    fact: 'Krea University and IFMR are located inside Sri City, 15 km south of Sullurupeta.',
+    fact: 'Krea University and IFMR are located inside Sri City, 25 km north of Sullurupeta.',
     source: 'Wikipedia',
     sourceUrl: 'https://en.wikipedia.org/wiki/Krea_University',
     verified: true,
@@ -240,7 +240,7 @@ const facts: EvidenceFact[] = [
   },
   {
     id: 'renigunta-airport',
-    fact: 'Tirupati (Renigunta) International Airport is the alternate air gateway for the Sri City corridor, about 120 km north-west, though most long-haul traffic uses Chennai MAA.',
+    fact: 'Tirupati (Renigunta) International Airport is the alternate air gateway for the Sri City corridor, about 115 km north-west, though most long-haul traffic uses Chennai MAA.',
     source: 'AAI',
     sourceUrl: 'https://en.wikipedia.org/wiki/Tirupati_International_Airport',
     verified: true,

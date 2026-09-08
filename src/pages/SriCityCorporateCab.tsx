@@ -45,7 +45,7 @@ const SriCityCorporateCab = () => {
     {
       question: "What is the fare from Chennai Airport (MAA) to Sri City SEZ?",
       answer:
-        "Sedan ₹3,000, SUV ₹3,800, Tempo Traveller ₹5,500 — all inclusive of tolls and one-way drop charges. Flight tracking is included free for corporate accounts.",
+        "Sedan ₹3,000, SUV ₹4,500, Tempo Traveller ₹10,500 — all inclusive of tolls and one-way drop charges. Flight tracking is included free for corporate accounts.",
     },
     {
       question: "Can you handle shift transport for SEZ employees?",
@@ -230,7 +230,7 @@ const SriCityCorporateCab = () => {
                 <CardContent className="text-sm text-muted-foreground space-y-2">
                   <p>
                     Fixed one-way fares between Chennai International Airport (MAA) and the Sri City SEZ
-                    gates — Sedan ₹3,000, SUV ₹3,800, Tempo Traveller ₹5,500. Flight tracking included,
+                    gates — Sedan ₹3,000, SUV ₹4,500, Tempo Traveller ₹10,500. Flight tracking included,
                     meet-and-greet at arrivals, and pre-paid for corporate accounts and overseas visitors.
                   </p>
                   <p>

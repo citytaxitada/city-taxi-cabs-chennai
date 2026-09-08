@@ -305,10 +305,10 @@ const SriCity = () => {
 
   const stations = [
     { name: "MGR Chennai Central", distance: "70 km", time: "2 hr 15 min", note: "Meet & greet at Platform 1" },
-    { name: "Tambaram Railway Station", distance: "115 km", time: "3 hr", note: "Via GST Road + ORR" },
+    { name: "Tambaram Railway Station", distance: "115 km", time: "2 hr 45 min", note: "Via GST Road + ORR" },
     { name: "Sullurupeta Railway Station", distance: "25 km", time: "45 min", note: "Closest station to Sri City" },
     { name: "Gummidipoondi Station", distance: "32 km", time: "45 min", note: "EMU connectivity to Chennai" },
-    { name: "Renigunta Junction (Tirupati)", distance: "115 km", time: "2 hr 00 min", note: "Via NH16 + NH71" },
+    { name: "Renigunta Junction (Tirupati)", distance: "115 km", time: "2 hr 30 min", note: "Via NH16 + NH71" },
   ];
 
   const attractions = [
@@ -523,7 +523,7 @@ const SriCity = () => {
                 </p>
                 <p className="text-muted-foreground" style={{ textAlign: "justify" }}>
                   The township is well-connected via <strong>NH16 (Grand Northern Trunk Road)</strong> — 70 km to Chennai MGR Central,
-                  10 km to Sullurpet station, and 18 km to ISRO's Sriharikota launch range. City Cabs Chennai runs structured shuttles,
+                  25 km to Sullurpet station, and 18 km to ISRO's Sriharikota launch range. City Cabs Chennai runs structured shuttles,
                   drop taxis and corporate packages along this corridor every single day.
                 </p>
               </CardContent>
@@ -786,13 +786,13 @@ const SriCity = () => {
                   </thead>
                   <tbody>
                     {[
-                      ["MGR Chennai Central", "75 km", "2 hr", "Sedan / SUV", "3 hr before train"],
-                      ["Chennai Egmore", "80 km", "2 hr 10 min", "Sedan", "3 hr before train"],
+                      ["MGR Chennai Central", "70 km", "2 hr", "Sedan / SUV", "3 hr before train"],
+                      ["Chennai Egmore", "75 km", "2 hr 10 min", "Sedan", "3 hr before train"],
                       ["Chennai Airport (MAA)", "90 km", "2 hr 15 min", "Sedan / SUV", "4 hr before flight"],
                       ["Tirupati (Renigunta) Airport", "115 km", "2 hr 30 min", "Sedan / SUV", "3 hr before flight"],
                       ["Tambaram", "115 km", "2 hr 45 min", "SUV", "3 hr before train"],
                       ["Kilambakkam Bus Terminus", "120 km", "2 hr 45 min", "SUV", "2.5 hr before bus"],
-                      ["Koyambedu CMBT", "70 km", "2 hr 20 min", "Sedan", "2.5 hr before bus"],
+                      ["Koyambedu CMBT", "75 km", "2 hr 15 min", "Sedan", "2.5 hr before bus"],
                       ["Madhavaram Bus Hub", "60 km", "1 hr 40 min", "Sedan", "2 hr before bus"],
                       ["Perambur", "70 km", "1 hr 55 min", "Sedan", "As required"],
                       ["Anna Nagar", "70 km", "2 hr", "Sedan", "As required"],
