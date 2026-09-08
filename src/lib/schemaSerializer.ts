@@ -42,7 +42,7 @@
 
 export const SCHEMA_ORIGIN = "https://cabschennai.in";
 
-/** Entities declared once, sitewide, in `index.html`. */
+/** Real-world entities that must resolve to one canonical `@id` sitewide. */
 const SITEWIDE_FRAGMENTS = [
   "organization",
   "localbusiness",
@@ -52,9 +52,17 @@ const SITEWIDE_FRAGMENTS = [
   "onlinebusiness",
 ] as const;
 
+/**
+ * Entities actually *declared* in `index.html`. Only these may be dropped when
+ * a page re-declares them. `#website` is deliberately absent: no sitewide
+ * WebSite node exists in the shell, so dropping page-level declarations would
+ * leave every `isPartOf` reference dangling.
+ */
 const SITEWIDE_IDS = new Set(
-  SITEWIDE_FRAGMENTS.map((f) => `${SCHEMA_ORIGIN}/#${f}`),
+  (["organization", "localbusiness", "brand", "servicearea", "onlinebusiness"] as const)
+    .map((f) => `${SCHEMA_ORIGIN}/#${f}`),
 );
+
 
 /** `#localbusiness-hq` is the sitewide business under a second name. */
 const ALIAS_IDS: Record<string, string> = {

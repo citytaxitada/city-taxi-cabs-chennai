@@ -53,7 +53,7 @@ const Sullurupeta = () => {
     },
     {
       q: "What is the cab fare from Sullurupeta to Chennai Airport?",
-      a: "Indicative one-way drop taxi fare from Sullurupeta to Chennai Airport: Sedan (Swift Dzire / Etios / Aura) ₹2,400–₹2,700, SUV (Innova / Crysta / Hycross) ₹3,800–₹4,500, Maxi Cab (Tempo Traveller) on request. Round trip rates start at ₹14/km (sedan) with driver bata. Toll plazas at Tada, Nallur and Vanagaram are billed separately.",
+      a: "Indicative one-way drop taxi fare from Sullurupeta to Chennai Airport: Sedan (Swift Dzire / Etios / Aura) ₹3,500, SUV (Innova / Crysta / Hycross) ₹4,500, Maxi Cab (Tempo Traveller) on request. Round trip rates start at ₹14/km (sedan) with driver bata. Toll plazas at Tada, Nallur and Vanagaram are billed separately.",
     },
     {
       q: "Can City Cabs pick me up immediately from Chennai Airport if I land in Sullurupeta urgently?",
@@ -65,7 +65,7 @@ const Sullurupeta = () => {
     },
     {
       q: "How far is Sullurupeta from Sri City, Tirupati and Nellore?",
-      a: "From Sullurpet: Sri City ~18 km (30 min), Tada ~12 km (20 min), Naidupet ~24 km (35 min), Gudur ~50 km (1 hr), Nellore ~95 km (1 hr 45 min), Tirupati ~75 km (1 hr 30 min via Sri Kalahasti), Sri Kalahasti ~60 km (1 hr 15 min), Chennai Central ~95 km (2 hr 15 min).",
+      a: "From Sullurpet: Sri City ~25 km (45 min), Tada ~12 km (20 min), Naidupet ~24 km (35 min), Gudur ~50 km (1 hr), Nellore ~95 km (1 hr 45 min), Tirupati ~75 km (1 hr 30 min via Sri Kalahasti), Sri Kalahasti ~60 km (1 hr 15 min), Chennai Central ~95 km (2 hr 15 min).",
     },
     {
       q: "Do you provide cabs for the Pulicat Flamingo Festival and Satish Dhawan Space Centre (ISRO SHAR) visits?",
@@ -106,7 +106,7 @@ const Sullurupeta = () => {
         "url": PAGE_URL,
         "name": "Sullurupeta Taxi & Chennai Airport Cab | City Cabs",
         "description":
-          "Sullurupeta cab service: Chennai Airport drop taxi ₹2,400, Sri City, Tirupati, Pulicat & ISRO SHAR. 24/7 sedan & SUV. Call +91 84282 97982.",
+          "Sullurupeta cab service: Chennai Airport drop taxi ₹3,500, Sri City, Tirupati, Pulicat & ISRO SHAR. 24/7 sedan & SUV. Call +91 84282 97982.",
         "isPartOf": { "@id": `${PAGE_URL}#website` },
         "datePublished": "2025-05-18",
         "dateModified": today,
@@ -245,7 +245,7 @@ const Sullurupeta = () => {
   const distances: Array<[string, string, string]> = [
     ["Chennai International Airport (MAA)", "85 km", "1h 45m"],
     ["Chennai Central Railway Station", "95 km", "2h 15m"],
-    ["Sri City Industrial Park", "18 km", "30 min"],
+    ["Sri City Industrial Park", "25 km", "45 min"],
     ["Tada", "12 km", "20 min"],
     ["Naidupet", "24 km", "35 min"],
     ["Gummidipoondi", "32 km", "45 min"],
@@ -264,28 +264,28 @@ const Sullurupeta = () => {
     <>
       <SEOHead path="/sullurupeta" dateModified={today} />
       <Helmet>
-        <title>Sullurupeta Taxi ₹2,400 | Chennai Airport, Sri City Cab 24/7</title>
+        <title>Sullurupeta Taxi ₹3,500 | Chennai Airport, Sri City Cab 24/7</title>
         <meta
           name="description"
-          content="Sullurupeta cab: Chennai Airport drop ₹2,400, Sri City, Tirupati, Pulicat & ISRO SHAR. 24/7 sedan & SUV. WhatsApp 84282 97982. Fixed fare, verified drivers."
+          content="Sullurupeta cab: Chennai Airport drop ₹3,500, Sri City, Tirupati, Pulicat & ISRO SHAR. 24/7 sedan & SUV. WhatsApp 84282 97982. Fixed fare, verified drivers."
         />
         <meta
           name="keywords"
           content="Sullurupeta cabs, Sullurpet to Chennai airport taxi, Sullurupeta drop taxi, Sullurupeta cab near me, Sri City to Chennai airport cab, outstation cabs from Sullurpet, full day cab Sullurupeta, airport taxi Sullurpet, Sullurpet to Tirupati taxi, Pulicat flamingo cab"
         />
 
-        <meta property="og:title" content="Sullurupeta Taxi ₹2,400 | Chennai Airport, Sri City Cab 24/7" />
+        <meta property="og:title" content="Sullurupeta Taxi ₹3,500 | Chennai Airport, Sri City Cab 24/7" />
         <meta
           property="og:description"
-          content="Sullurupeta cab to Chennai Airport ₹2,400, Sri City, Tirupati, Pulicat, ISRO SHAR. 24/7 sedan/SUV. WhatsApp instant book."
+          content="Sullurupeta cab to Chennai Airport ₹3,500, Sri City, Tirupati, Pulicat, ISRO SHAR. 24/7 sedan/SUV. WhatsApp instant book."
         />
         <meta property="og:url" content={PAGE_URL} />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
         <meta property="og:site_name" content="City Cabs Chennai" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Sullurupeta Taxi ₹2,400 | Chennai Airport Cab 24/7" />
-        <meta name="twitter:description" content="24/7 drop taxi from Sullurupeta to Chennai Airport ₹2,400. WhatsApp 84282 97982." />
+        <meta name="twitter:title" content="Sullurupeta Taxi ₹3,500 | Chennai Airport Cab 24/7" />
+        <meta name="twitter:description" content="24/7 drop taxi from Sullurupeta to Chennai Airport ₹3,500. WhatsApp 84282 97982." />
         <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
 
         <script type="application/ld+json">{serializeGraph(schemaGraph)}</script>
@@ -398,7 +398,7 @@ const Sullurupeta = () => {
                   <ul className="space-y-2">
                     <li className="flex items-start gap-2"><MapPin className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" /><span><strong>Distance:</strong> 85 km via NH-16 South</span></li>
                     <li className="flex items-start gap-2"><Clock className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" /><span><strong>Travel time:</strong> 1h 45m – 2h 15m</span></li>
-                    <li className="flex items-start gap-2"><Car className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" /><span><strong>Drop fare:</strong> Sedan ₹3,200 · SUV ₹4,500 · Innova Crysta ₹5,500</span></li>
+                    <li className="flex items-start gap-2"><Car className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" /><span><strong>Drop fare:</strong> Sedan ₹3,500 · SUV ₹4,500 · Innova Crysta ₹5,500</span></li>
                   </ul>
                 </div>
 
@@ -468,7 +468,7 @@ const Sullurupeta = () => {
                   <li>Zilla Parishad High School, Sullurpet</li>
                   <li>Sri Saraswathi Vidya Mandir & Bhashyam High School</li>
                   <li>Government Junior College, Sullurpet</li>
-                  <li><Link to="/sri-city" className="text-primary underline">Krea University</Link>, IIIT Sri City, Indian Institute of Information Technology Sri City (18 km)</li>
+                  <li><Link to="/sri-city" className="text-primary underline">Krea University</Link>, IIIT Sri City, Indian Institute of Information Technology Sri City (25 km)</li>
                   <li>Madanapalle Institute of Technology – Sri City campus</li>
                 </ul>
               </CardContent>
@@ -514,7 +514,7 @@ const Sullurupeta = () => {
                   <ul className="list-disc pl-5 space-y-1 text-sm">
                     <li>Haritha Pulicat Resort (APTDC)</li>
                     <li>Hotel Sri Vinayaka, Hotel Vasantha Bhavan</li>
-                    <li>Aloft Sri City (4★, 18 km)</li>
+                    <li>Aloft Sri City (4★, 25 km)</li>
                     <li>Holiday Inn Express Sri City (4★)</li>
                     <li>Compare more on our <Link to="/hotel-comparison" className="text-primary underline">hotel comparison page</Link></li>
                   </ul>

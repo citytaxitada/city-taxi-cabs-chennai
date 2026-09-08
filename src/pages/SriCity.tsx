@@ -288,7 +288,7 @@ const SriCity = () => {
           {
             "@type": "Question",
             name: "Do you provide pickup from Sullurpet Railway Station?",
-            acceptedAnswer: { "@type": "Answer", text: "Yes. Sullurpet station is only 10 km from Sri City. Our cab waits at the station with a name placard for passengers arriving by Tirupati / Howrah-bound trains." },
+            acceptedAnswer: { "@type": "Answer", text: "Yes. Sullurpet station is only 25 km from Sri City. Our cab waits at the station with a name placard for passengers arriving by Tirupati / Howrah-bound trains." },
           },
         ],
       },
@@ -732,7 +732,7 @@ const SriCity = () => {
                   <div className="border rounded p-4">
                     <p className="font-semibold">IIIT Sri City, Chittoor</p>
                     <p className="text-muted-foreground text-xs mt-1">
-                      Indian Institute of Information Technology Sri City — IIIT-DM institute of national importance. Located inside Sri City near the Business Centre. Weekend Chennai runs (₹3,000 sedan), Tirupati Airport transfers (80 km · ₹3,200) and campus placement fleet on request.
+                      Indian Institute of Information Technology Sri City — IIIT-DM institute of national importance. Located inside Sri City near the Business Centre. Weekend Chennai runs (₹3,000 sedan), Tirupati Airport transfers (115 km · ₹3,200) and campus placement fleet on request.
                     </p>
                   </div>
                   <div className="border rounded p-4">
@@ -891,7 +891,7 @@ const SriCity = () => {
                       ["Sri City ↔ Sullurupeta", "25 km", "45 min", "Sullurupeta station; ISRO SHAR gateway"],
                       ["Sri City ↔ Naidupeta", "55 km", "1 hr 35 min", "Naidupeta industrial belt"],
                       ["Sri City ↔ Gudur", "80 km", "2 hr", "Gudur Junction — major SCR hub"],
-                      ["Sri City ↔ Nellore", "100km", "2 hr 30 min", "Nellore Junction; frequent Chennai/Vijayawada trains"],
+                      ["Sri City ↔ Nellore", "100 km", "2 hr 30 min", "Nellore Junction; frequent Chennai/Vijayawada trains"],
                       ["Sri City ↔ Gummidipoondi", "32 km", "45 min", "Chennai EMU terminus"],
                     ].map((r) => (
                       <tr key={r[0]} className="border-b">
