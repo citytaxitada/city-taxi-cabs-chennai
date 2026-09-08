@@ -20,11 +20,11 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     slug: "chennai-airport-to-sri-city",
     title: "Chennai Airport to Sri City Taxi ₹3,000 | MAA → SEZ 24/7",
     description:
-      "Chennai Airport (MAA) to Sri City taxi: sedan ₹3,000, SUV ₹3,800, Tempo ₹5,500 (90 km, 2 hrs). Flight tracking, corporate billing, 24/7 dispatch. WhatsApp 84282 97982.",
+      "Chennai Airport (MAA) to Sri City taxi: sedan ₹3,000, SUV ₹4,500, Tempo ₹5,500 (90 km, 2 hrs). Flight tracking, corporate billing, 24/7 dispatch. WhatsApp 84282 97982.",
     h1: "Chennai Airport (MAA) to Sri City Taxi",
     badges: ["90 km · 2 hrs", "Flight Tracked", "24/7 Dispatch", "GST Invoice"],
     intro:
-      "City Cabs Chennai is the most trusted operator for Chennai International Airport (MAA) to Sri City SEZ transfers — sedan ₹3,000, SUV ₹3,800, Innova ₹4,200, Tempo Traveller ₹5,500. The 90 km NH-16 run takes 2 hours via Tada and Naidupet, with flight tracking, terminal pickup, and corporate GST invoicing as standard.",
+      "City Cabs Chennai is the most trusted operator for Chennai International Airport (MAA) to Sri City SEZ transfers — sedan ₹3,000, SUV ₹4,500, Innova Crysta ₹5,500, Tempo Traveller ₹5,500. The 90 km NH-16 run takes 2 hours via Tada and Naidupet, with flight tracking, terminal pickup, and corporate GST invoicing as standard.",
     highlights: [
       { label: "Distance", value: "90 km via NH-16" },
       { label: "Drive Time", value: "1 hr 45 min – 2 hrs" },
@@ -47,12 +47,12 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     ],
     fares: [
       { vehicle: "Sedan (Dzire/Etios)", route: "MAA → Sri City", price: "₹3,000" },
-      { vehicle: "SUV (Ertiga/Xylo)", route: "MAA → Sri City", price: "₹3,800" },
-      { vehicle: "Innova / Crysta", route: "MAA → Sri City", price: "₹4,200" },
+      { vehicle: "SUV (Ertiga/Xylo)", route: "MAA → Sri City", price: "₹4,500" },
+      { vehicle: "Innova / Crysta", route: "MAA → Sri City", price: "₹5,500" },
       { vehicle: "Tempo Traveller (12-seat)", route: "MAA → Sri City", price: "₹5,500" },
     ],
     faqs: [
-      { q: "How much is the taxi from Chennai Airport to Sri City?", a: "Sedan ₹3,000, SUV ₹3,800, Innova ₹4,200, Tempo Traveller ₹5,500 — all inclusive of toll. Driver bata included for one-way airport drops." },
+      { q: "How much is the taxi from Chennai Airport to Sri City?", a: "Sedan ₹3,000, SUV ₹4,500, Innova Crysta ₹5,500, Tempo Traveller ₹5,500 — all inclusive of toll. Driver bata included for one-way airport drops." },
       { q: "How long is the drive from MAA to Sri City?", a: "90 km via NH-16. 1 hr 45 min off-peak, 2 hr 15 min at evening peak. Add 20 min for SEZ gate procedures." },
       { q: "Do you provide flight tracking and waiting time?", a: "Yes — free 45-minute waiting window after landing. After that, ₹100 per 30 min applies for sedan, ₹150 for SUV." },
       { q: "Can I get a GST invoice for this trip?", a: "Yes, all trips ship an automated GST tax invoice. Corporate accounts get monthly consolidated billing." },
@@ -63,11 +63,11 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     slug: "sri-city-airport-transfer",
     title: "Sri City Airport Transfer ₹3,000 | Cab to Chennai MAA 24/7",
     description:
-      "Sri City to Chennai Airport (MAA) cab: sedan ₹3,000, SUV ₹3,800. 90 km, 2 hrs. Early-morning departures, corporate billing, 24/7 doorstep pickup.",
+      "Sri City to Chennai Airport (MAA) cab: sedan ₹3,000, SUV ₹4,500. 90 km, 2 hrs. Early-morning departures, corporate billing, 24/7 doorstep pickup.",
     h1: "Sri City Airport Transfer Service",
     badges: ["MAA Drop", "Early Morning OK", "Corporate Billing", "GPS Tracked"],
     intro:
-      "Sri City to Chennai Airport (MAA) airport transfers run 24/7 from every SEZ gate, Krea University, the Sri City Business Centre and Tada town. Sedan ₹3,000, SUV ₹3,800, Innova ₹4,200, Tempo ₹5,500 — toll included. Pre-book 90 minutes ahead for early-morning international departures.",
+      "Sri City to Chennai Airport (MAA) airport transfers run 24/7 from every SEZ gate, Krea University, the Sri City Business Centre and Tada town. Sedan ₹3,000, SUV ₹4,500, Innova Crysta ₹5,500, Tempo ₹5,500 — toll included. Pre-book 90 minutes ahead for early-morning international departures.",
     highlights: [
       { label: "Distance", value: "90 km" },
       { label: "Drive Time", value: "1 hr 45 min – 2 hrs" },
@@ -90,8 +90,8 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     ],
     fares: [
       { vehicle: "Sedan", route: "Sri City → MAA", price: "₹3,000" },
-      { vehicle: "SUV", route: "Sri City → MAA", price: "₹3,800" },
-      { vehicle: "Innova Crysta", route: "Sri City → MAA", price: "₹4,200" },
+      { vehicle: "SUV", route: "Sri City → MAA", price: "₹4,500" },
+      { vehicle: "Innova Crysta", route: "Sri City → MAA", price: "₹5,500" },
       { vehicle: "Tempo Traveller", route: "Sri City → MAA", price: "₹5,500" },
     ],
     faqs: [
@@ -179,7 +179,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
       { vehicle: "Tempo Traveller (8 hr/80 km)", route: "Supplier delegation", price: "₹5,200" },
     ],
     faqs: [
-      { q: "Can you pick up a supplier from Chennai Airport directly to Sri City?", a: "Yes — MAA → Sri City SEZ vendor gate sedan ₹3,000, SUV ₹3,800, with name placard and GST invoice." },
+      { q: "Can you pick up a supplier from Chennai Airport directly to Sri City?", a: "Yes — MAA → Sri City SEZ vendor gate sedan ₹3,000, SUV ₹4,500, with name placard and GST invoice." },
       { q: "Do you have COI on file for SEZ tenants?", a: "Yes — COI is on file with Kimberly-Clark, Daikin, Isuzu and Krea. New tenants can request a COI within 48 hours." },
       { q: "Is night-time vendor pickup safe?", a: "Yes — police-verified drivers, GPS tracking, female assistant escort optional. Night charge ₹300 (10 PM–6 AM)." },
     ],
@@ -189,7 +189,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     slug: "sri-city-factory-visit-taxi",
     title: "Sri City Factory Visit Taxi | Plant Tour Cab · 8 hrs ₹3,000",
     description:
-      "Sri City factory visit taxi — Kimberly-Clark, Daikin, Isuzu, Kellogg's plant tours. 8 hr / 80 km sedan ₹3,000, SUV ₹3,800, Tempo ₹5,200. Multi-plant routing.",
+      "Sri City factory visit taxi — Kimberly-Clark, Daikin, Isuzu, Kellogg's plant tours. 8 hr / 80 km sedan ₹3,000, SUV ₹4,500, Tempo ₹5,200. Multi-plant routing.",
     h1: "Sri City Factory & Plant Visit Taxi",
     badges: ["8 hr / 80 km", "Multi-Plant Routing", "Gate Pass Assist", "GST Invoice"],
     intro:
@@ -217,7 +217,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     fares: [
       { vehicle: "Sedan (4 hr/40 km)", route: "Single plant", price: "₹1,400" },
       { vehicle: "Sedan (8 hr/80 km)", route: "Multi-plant tour", price: "₹3,000" },
-      { vehicle: "SUV (8 hr/80 km)", route: "Multi-plant tour", price: "₹3,800" },
+      { vehicle: "SUV (8 hr/80 km)", route: "Multi-plant tour", price: "₹4,500" },
       { vehicle: "Tempo (8 hr/80 km)", route: "Student/team tour", price: "₹5,200" },
     ],
     faqs: [
@@ -249,7 +249,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
       },
       {
         heading: "MAA → Sri City executive run",
-        body: "Innova Crysta MAA → Sri City SEZ ₹4,200 all-in (toll included). Driver greets you at the current airport pickup point with a name placard, bottled water and phone-charger cable; cabin is wiped down before pickup.",
+        body: "Innova Crysta MAA → Sri City SEZ ₹5,500 all-in (toll included). Driver greets you at the current airport pickup point with a name placard, bottled water and phone-charger cable; cabin is wiped down before pickup.",
       },
       {
         heading: "Dedicated executive transport",
@@ -259,7 +259,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     fares: [
       { vehicle: "Innova Crysta local (4 hr/40 km)", route: "Sri City executive run", price: "₹3,500" },
       { vehicle: "Innova Crysta local (8 hr/80 km)", route: "Sri City executive day", price: "₹6,500" },
-      { vehicle: "Crysta MAA → Sri City", route: "Airport drop", price: "₹4,200" },
+      { vehicle: "Crysta MAA → Sri City", route: "Airport drop", price: "₹5,500" },
       { vehicle: "Crysta dedicated (monthly)", route: "Leadership", price: "₹85,000" },
     ],
     faqs: [

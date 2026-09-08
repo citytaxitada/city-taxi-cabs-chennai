@@ -126,12 +126,12 @@ export const allRoutes: RouteInfo[] = [
     id: 'chennai-sullurupeta',
     from: 'Chennai',
     to: 'Sullurupeta',
-    distance: 80,
-    distanceDisplay: '80 km',
+    distance: 85,
+    distanceDisplay: '85 km',
     duration: '2 hours',
     destinationType: 'city',
     sedanFare: { min: 3200, max: 3700 },
-    suvFare: { min: 5500, max: 6500 },
+    suvFare: { min: 4500, max: 5500 },
     maxiCabFare: { min: 11500, max: 14000 },
     hasDetailedInfo: true
   },
@@ -145,8 +145,8 @@ export const allRoutes: RouteInfo[] = [
     duration: '2 hours',
     destinationType: 'industrial',
     sedanFare: { min: 3000, max: 3500 },
-    suvFare: { min: 5500, max: 6500 },
-    maxiCabFare: { min: 11500, max: 14000 },
+    suvFare: { min: 4500, max: 5500 },
+    maxiCabFare: { min: 10500, max: 13000 },
     hasDetailedInfo: true
   },
   {

@@ -284,12 +284,12 @@ var allRoutes = [
     id: "chennai-sullurupeta",
     from: "Chennai",
     to: "Sullurupeta",
-    distance: 80,
-    distanceDisplay: "80 km",
+    distance: 85,
+    distanceDisplay: "85 km",
     duration: "2 hours",
     destinationType: "city",
     sedanFare: { min: 3200, max: 3700 },
-    suvFare: { min: 5500, max: 6500 },
+    suvFare: { min: 4500, max: 5500 },
     maxiCabFare: { min: 11500, max: 14e3 },
     hasDetailedInfo: true
   },
@@ -303,8 +303,8 @@ var allRoutes = [
     duration: "2 hours",
     destinationType: "industrial",
     sedanFare: { min: 3e3, max: 3500 },
-    suvFare: { min: 5500, max: 6500 },
-    maxiCabFare: { min: 11500, max: 14e3 },
+    suvFare: { min: 4500, max: 5500 },
+    maxiCabFare: { min: 10500, max: 13e3 },
     hasDetailedInfo: true
   },
   {

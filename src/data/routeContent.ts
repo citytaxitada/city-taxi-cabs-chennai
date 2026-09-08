@@ -508,8 +508,8 @@ export const routeContentMap: Record<string, RouteContent> = {
     bestTimeToTravel: 'Year-round. Most corporate transfers happen Monday-Friday; weekends are quieter and faster.',
     routeDescription: 'Travel from Chennai to Sri City — 90 km north on NH16, just across the Tamil Nadu-Andhra Pradesh border in Tirupati district. Approximately 1.75–2.25 hours. Sri City is a 7,500-acre integrated business city housing 200+ multinational companies including Kimberly-Clark, Daikin, LG Electronics, Isuzu, Kellogg\'s, PepsiCo, Panasonic, Havells, Thermax, Cadbury and Colgate-Palmolive. Our service handles executive airport transfers, factory visits, expat housing pickups, and corporate event transport with English-speaking drivers and premium Innova Crysta fleet.',
     highlights: ['Kimberly-Clark, Daikin, LG & MNC factory transfers', 'Expat & executive premium transport', 'Chennai airport ↔ Sri City direct transfers', 'Combined Sricity-Sullurupeta-Sriharikota trips', 'English-speaking drivers for foreign visitors', 'Corporate monthly contracts with billing'],
-    popularStops: ['Madhavaram', 'Tada (TN-AP border)', 'Sri City Gate-1', 'Sri City SEZ', 'Sullurupeta (15 km)', 'Pulicat Lake'],
-    faqs: baseFaqs('Sri City', '90 km', '1.75-2.25 hours', '3,000', '3,500', '₹150-200', [
+    popularStops: ['Madhavaram', 'Tada (TN-AP border)', 'Sri City Gate-1', 'Sri City SEZ', 'Sullurupeta (25 km)', 'Pulicat Lake'],
+    faqs: baseFaqs('Sri City', '90 km', '1.75-2.25 hours', '3,000', '4,500', '₹150-200', [
       { question: 'Do you handle Chennai Airport to Sri City direct transfers?', answer: 'Yes. Direct Chennai Airport (MAA) to Sri City corporate transfers with flight-tracking, Innova Crysta and English-speaking drivers. Fixed price ₹3,000 (sedan) / ₹4,500 (SUV) / ₹5,500 (Innova Crysta), all-inclusive. 90 km, 2-hour journey via NH16. Perfect for visiting executives.' },
       { question: 'Can you provide AP state-permit vehicles?', answer: 'All our outstation vehicles carry valid Andhra Pradesh inter-state permits — no extra paperwork at Tada border. Permit charges are included in our quoted fare; no surprise tolls.' },
     ]),
@@ -518,10 +518,10 @@ export const routeContentMap: Record<string, RouteContent> = {
   'chennai-sullurupeta': {
     tollCharges: '₹160-220',
     bestTimeToTravel: 'Plan around ISRO launch dates (announced 2-3 weeks ahead) for SHAR launch viewing. Otherwise year-round.',
-    routeDescription: 'Book a Chennai to Sullurupeta cab — 90 km north on NH16, about 2 hours, just inside Andhra Pradesh. Sullurupeta is the gateway town to Satish Dhawan Space Centre (SHAR) at Sriharikota — India\'s primary satellite launch facility. Also famous for the 14th-century Sri Chengalamma Parameswari Temple (a popular Friday-vow destination), Pulicat Lake bird sanctuary (flamingos Nov–Feb), and as the closest hub to ISRO launch viewing galleries. Heavy demand on launch days.',
+    routeDescription: 'Book a Chennai to Sullurupeta cab — 85 km north on NH16, about 2 hours, just inside Andhra Pradesh. Sullurupeta is the gateway town to Satish Dhawan Space Centre (SHAR) at Sriharikota — India\'s primary satellite launch facility. Also famous for the 14th-century Sri Chengalamma Parameswari Temple (a popular Friday-vow destination), Pulicat Lake bird sanctuary (flamingos Nov–Feb), and as the closest hub to ISRO launch viewing galleries. Heavy demand on launch days.',
     highlights: ['ISRO Sriharikota launch-viewing transfers', 'Sri Chengalamma Temple Friday darshan', 'Pulicat Lake flamingo bird-watching', 'Combined Sricity + Sullurupeta packages', 'AP state-permit vehicles included', 'Launch-day waiting + return packages'],
     popularStops: ['Tada border', 'Sri City', 'Sullurupeta town', 'Sri Chengalamma Temple', 'Pulicat Lake', 'SHAR Launch Viewing Gallery (registration required)'],
-    faqs: baseFaqs('Sullurupeta', '90 km', '2 hours', '2,500', '3,800', '₹160-220', [
+    faqs: baseFaqs('Sullurupeta', '85 km', '2 hours', '3,200', '4,500', '₹160-220', [
       { question: 'Can you arrange ISRO SHAR launch viewing trips?', answer: 'Yes — but launch gallery entry requires advance ISRO registration (free, via isro.gov.in). We handle the transport: Chennai pickup at 4 AM, reach Sullurupeta by 6 AM, drop at gallery, wait through launch, return by evening. Special launch-day package ₹5,500 (sedan, 14 hr).' },
       { question: 'Is Sri Chengalamma Temple worth a Friday trip?', answer: 'Yes — it is among Andhra\'s most powerful Amman temples, especially for Friday vow-fulfilment. Combined Chennai-Sullurupeta-Chengalamma-Pulicat day trips from ₹4,200 (sedan, 12 hr). Avoid Pournami days due to heavy crowds.' },
     ]),
