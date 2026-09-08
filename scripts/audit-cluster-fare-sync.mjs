@@ -34,7 +34,7 @@ const RETIRED = [
   ["15 km south of Sri City", "Sullurupeta is 25 km from Sri City"],
   ["15 km south of Sullurupeta", "Sri City is 25 km north of Sullurupeta"],
   ["Sullurupeta, 15 km", "Sullurupeta is 25 km from Sri City"],
-  ["80 km corridor", "Sullurupeta ↔ Chennai corridor is 85 km"],
+  [" 80 km corridor", "Sullurupeta ↔ Chennai corridor is 85 km"],
   ["80 km, 2-hour", "Sullurupeta ↔ Chennai corridor is 85 km"],
   ["Sullurupeta (15 km)", "Sullurupeta is 25 km from Sri City"],
 ];
