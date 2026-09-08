@@ -274,8 +274,8 @@ export const destinationKnowledge: Record<string, DestinationKnowledge> = {
       { name: "Nelapattu Bird Sanctuary (12 km)", note: "Pelicans, painted storks Oct-Mar. Open 6 AM-6 PM, ₹30 entry." },
     ],
     connectivity: {
-      nearestRailway: "Tada Railway Station (TDD) — 8 km. Sullurupeta (SPE) — 15 km, more express trains.",
-      nearestAirport: "Chennai International (MAA) — 55 km, 1 hr 15 min. Tirupati (TIR) 100 km, 1 hr 45 min.",
+      nearestRailway: "Tada Railway Station (TDD) — 12 km. Sullurupeta (SPE) — 25 km, more express trains.",
+      nearestAirport: "Chennai International (MAA) — 90 km, 2 hr 15 min. Tirupati (TIR) — 115 km, 2 hr 30 min.",
       busTerminal: "Tada bus stop on NH16 — APSRTC + TNSTC services. Sri City has employee shuttle to/from Tada.",
     },
     travelTips: {
@@ -288,10 +288,10 @@ export const destinationKnowledge: Record<string, DestinationKnowledge> = {
       hospitals: ["Sri City Medical Centre (occupational health)", "Apollo Reach Hospital Tada", "Chennai apex hospitals 55 km away (Apollo Greams Road, Fortis Malar)"],
       policeHelpline: POLICE_HELPLINE_AP,
     },
-    nearbyDestinations: ["Pulicat Lake (15 km)", "Nelapattu Bird Sanctuary (12 km)", "Tada Falls (45 km, monsoon only)", "Sullurupeta (15 km)", "Tirupati (95 km — 2 hr from Sri City)"],
+    nearbyDestinations: ["Pulicat Lake (15 km)", "Nelapattu Bird Sanctuary (12 km)", "Tada Falls (45 km, monsoon only)", "Sullurupeta (25 km)", "Tirupati (85 km — 2 hr 30 min from Sri City)"],
     suggestedDuration: "Day trip from Chennai. Multi-day only if combining with Tirupati (Sri City → Tirupati 2 hrs).",
     faqs: [
-      { question: "What is the fixed fare from Chennai to Sri City for a sedan?", answer: "₹3,000 one-way for sedan (Swift Dzire, Etios) from Chennai city limits to any Sri City company gate. Toll ₹110 extra (one-way). SUV ₹4,200, Tempo Traveller ₹6,500. No surge pricing." },
+      { question: "What is the fixed fare from Chennai to Sri City for a sedan?", answer: "₹3,000 one-way for sedan (Swift Dzire, Etios) from Chennai city limits to any Sri City company gate, toll included. SUV ₹4,500, Innova Crysta ₹5,500, Tempo Traveller ₹10,500. No surge pricing." },
       { question: "Do you have a Sri City entry permit?", answer: "Yes — our drivers have valid Sri City gate passes for all 200+ companies. You only need to share host company name + employee/visitor ID at booking. We pre-authorize the gate-pass." },
       { question: "Can the cab drop directly at the company building inside Sri City?", answer: "Yes — Sri City is a 7500-acre campus with internal roads. Our driver will drop you at the specific company's main lobby (Kimberly-Clark, Isuzu, Cadbury, Kobelco, Kellogg's etc.) — no walking required." },
       { question: "Is there a Sri City to Chennai Airport return service?", answer: "Yes — Sri City to MAA (Chennai Airport) sedan one-way is ₹3,000 + toll ₹110. We pre-stage cabs at Sri City for outbound corporate travellers (book min 4 hrs before flight)." },
@@ -1000,7 +1000,7 @@ export const destinationKnowledge: Record<string, DestinationKnowledge> = {
       hospitals: ["Government Hospital Gummidipoondi", "Apollo Hospital Chennai (45 km)"],
       policeHelpline: POLICE_HELPLINE_TN,
     },
-    nearbyDestinations: ["Sri City (15 km)", "Sullurupeta (30 km)", "Ponneri (15 km)", "Pulicat Lake (10 km)", "Chennai (45 km)"],
+    nearbyDestinations: ["Sri City (32 km)", "Sullurupeta (55 km)", "Ponneri (15 km)", "Pulicat Lake (10 km)", "Chennai (45 km)"],
     suggestedDuration: "Day trip from Chennai (or single visit for industrial work).",
     faqs: [
       { question: "What is the Chennai to Gummidipoondi cab fare?", answer: "Chennai → Gummidipoondi one-way sedan ₹1,200, SUV ₹1,800. Round-trip same-day ₹2,200 sedan, ₹3,200 SUV. Fixed pricing, no surge." },

@@ -54,8 +54,8 @@ export const sriCityIntent: ClusterIntent = {
     { q: "How far is Tada railway station from Sri City?", a: "Tada railway station is 12 km / 20 minutes from Sri City main gate. Sedan pickup ₹600, SUV ₹900. Drivers track Howrah Mail, Coromandel Express and Tirupati passenger arrivals for on-time pickups." },
     { q: "How many companies operate in Sri City today?", a: "Sri City hosts 200+ operational companies across electronics, auto, FMCG, personal care, pharma, building materials and paper — including Kimberly-Clark, Daikin, Daikin Aluminium, LG Electronics, PepsiCo, Kellogg's, Panasonic, Havells, Blue Star, Thermax, Isuzu, Colgate-Palmolive, Mondelez, Cadbury, Hero MotoCorp, Alstom, Kobelco, PG Technoplast and Solum India Hightech. The authoritative live tenant list is maintained by Sri City Pvt Ltd at sricity.in." },
     { q: "Does City Cabs serve all Sri City company gates?", a: "Yes. We pick up & drop at all Sri City SEZ gates — Kimberly-Clark, Daikin, LG Electronics, Kellogg's, Isuzu, Colgate, PepsiCo, Mondelez, Hero MotoCorp, Cadbury, Alstom, Panasonic, Havells, Thermax and PG Technoplast — plus KREA University academic block, IIIT Sri City Chittoor, IFMR and the Sri City schools. Pre-booked badged drivers for vendor and visitor entries." },
-    { q: "How do I get from Sri City to Kattupalli or Krishnapatnam Port?", a: "Sri City to Kattupalli Port is 55 km / 1 hr 15 min via NH-16 and the port service road — sedan ₹1,900, SUV ₹2,900. Sri City to Krishnapatnam Port is 95 km / 1 hr 45 min via NH-16 north — sedan ₹3,000, SUV ₹4,500. Used daily for export/import supervisor runs, shipping-line vendor visits and expat surveyor pickups." },
-    { q: "What is the Gummidipoondi to Chennai Airport distance?", a: "Gummidipoondi to Chennai Airport (MAA) is 62 km / 1 hr 30 min via NH-16 and Outer Ring Road. Sedan ₹2,100, SUV ₹3,200. Common route for early-morning shift travellers from Sri City and Tada industries staying in Gummidipoondi." },
+    { q: "How do I get from Sri City to Kattupalli or Krishnapatnam Port?", a: "Sri City to Kattupalli Port is 65 km / 1 hr 15 min via NH-16 and the port service road — sedan ₹1,900, SUV ₹3,500. Sri City to Krishnapatnam Port is 95 km / 1 hr 45 min via NH-16 north — sedan ₹4,000, SUV ₹5,500. Used daily for export/import supervisor runs, shipping-line vendor visits and expat surveyor pickups." },
+    { q: "What is the Gummidipoondi to Chennai Airport distance?", a: "Gummidipoondi to Chennai Airport (MAA) is 60 km / 1 hr 30 min via NH-16 and Outer Ring Road. Sedan ₹1,800, SUV ₹2,800. Common route for early-morning shift travellers from Sri City and Tada industries staying in Gummidipoondi." },
   ],
 
 };
@@ -68,14 +68,14 @@ export const sullurupetaIntent: ClusterIntent = {
     { from: "Sullurupeta", to: "Chennai Airport (MAA)", distance: "85 km", drive: "2 hr", sedan: "₹3,500", suv: "₹4,500" },
     { from: "Sullurupeta", to: "Chennai (T.Nagar)", distance: "85 km", drive: "2 hr", sedan: "₹3,200", suv: "₹4,500" },
     { from: "Sullurupeta", to: "Sri City", distance: "25 km", drive: "45 min", sedan: "₹1,200", suv: "₹2,000" },
-    { from: "Sullurupeta", to: "Tada", distance: "10 km", drive: "15 min", sedan: "₹800", suv: "₹1,500" },
-    { from: "Sullurupeta", to: "Tirupati", distance: "65 km", drive: "1 hr 20 min", sedan: "₹3,200", suv: "₹4,500" },
+    { from: "Sullurupeta", to: "Tada", distance: "12 km", drive: "20 min", sedan: "₹800", suv: "₹1,500" },
+    { from: "Sullurupeta", to: "Tirupati", distance: "75 km", drive: "1 hr 30 min", sedan: "₹3,200", suv: "₹4,500" },
     { from: "Sullurupeta", to: "Sriharikota (SHAR)", distance: "18 km", drive: "30 min", sedan: "₹1,800", suv: "₹2,500" },
   ],
   faqs: [
     { q: "What is the Sullurupeta to Chennai Airport distance?", a: "Sullurupeta to Chennai Airport (MAA) is 85 km via NH-16 — 1 hr 45 min to 2 hr 15 min by cab depending on Tada toll and Redhills traffic. Sedan one-way ₹3,500, SUV ₹4,500, all toll included." },
     { q: "What is the Sri City to Sullurupeta distance?", a: "Sri City to Sullurupeta is 25 km / 45 minutes via NH-16 service road. Sedan ₹1,200, SUV ₹2,000 — used daily by Kimberly-Clark, Krea University and Kellogg's commuters." },
-    { q: "Is a cab available from Sullurupeta to Tirupati?", a: "Yes — Sullurupeta to Tirupati is 65 km / 1 hr 20 min via NH-16 Naidupet route. Sedan ₹2,200, SUV ₹3,300. Round-trip darshan packages from ₹3,500 with 6-hour Tirumala wait." },
+    { q: "Is a cab available from Sullurupeta to Tirupati?", a: "Yes — Sullurupeta to Tirupati is 75 km / 1 hr 30 min via NH-16 and Sri Kalahasti. Sedan ₹3,200, SUV ₹4,500. Round-trip darshan packages from ₹3,500 with 6-hour Tirumala wait." },
     { q: "Can I book a cab from Sullurupeta to Sriharikota (SHAR)?", a: "Yes. Sullurupeta to SHAR / Satish Dhawan Space Centre is 18 km / 30 minutes. We arrange escorted entry-gate drops for ISRO visitors and contractors with photo-ID drivers." },
   ],
 };

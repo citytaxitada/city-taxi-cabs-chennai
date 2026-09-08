@@ -895,7 +895,7 @@ export const routeDetails: RouteDetail[] = [
     id: "chennai-sullurupeta",
     from: "Chennai",
     to: "Sullurupeta",
-    distance: "80 km",
+    distance: "85 km",
     duration: "2 hours",
     overview: {
       summary: "Sullurupeta (Sullurpet) is a town in Andhra Pradesh's Tirupati district, known as a gateway to Sri City industrial hub and nearby tourist destinations. It's an important transit point for pilgrims heading to Tirupati.",
