@@ -65,7 +65,7 @@ const Sullurupeta = () => {
     },
     {
       q: "How far is Sullurupeta from Sri City, Tirupati and Nellore?",
-      a: "From Sullurpet: Sri City ~18 km (30 min), Tada ~12 km (20 min), Naidupet ~24 km (35 min), Gudur ~50 km (1 hr), Nellore ~95 km (1 hr 45 min), Tirupati ~75 km (1 hr 30 min via Sri Kalahasti), Sri Kalahasti ~60 km (1 hr 15 min), Chennai Central ~95 km (2 hr 15 min).",
+      a: "From Sullurpet: Sri City ~25 km (45 min), Tada ~12 km (20 min), Naidupet ~24 km (35 min), Gudur ~50 km (1 hr), Nellore ~95 km (1 hr 45 min), Tirupati ~75 km (1 hr 30 min via Sri Kalahasti), Sri Kalahasti ~60 km (1 hr 15 min), Chennai Central ~95 km (2 hr 15 min).",
     },
     {
       q: "Do you provide cabs for the Pulicat Flamingo Festival and Satish Dhawan Space Centre (ISRO SHAR) visits?",
@@ -245,7 +245,7 @@ const Sullurupeta = () => {
   const distances: Array<[string, string, string]> = [
     ["Chennai International Airport (MAA)", "85 km", "1h 45m"],
     ["Chennai Central Railway Station", "95 km", "2h 15m"],
-    ["Sri City Industrial Park", "18 km", "30 min"],
+    ["Sri City Industrial Park", "25 km", "45 min"],
     ["Tada", "12 km", "20 min"],
     ["Naidupet", "24 km", "35 min"],
     ["Gummidipoondi", "32 km", "45 min"],
@@ -468,7 +468,7 @@ const Sullurupeta = () => {
                   <li>Zilla Parishad High School, Sullurpet</li>
                   <li>Sri Saraswathi Vidya Mandir & Bhashyam High School</li>
                   <li>Government Junior College, Sullurpet</li>
-                  <li><Link to="/sri-city" className="text-primary underline">Krea University</Link>, IIIT Sri City, Indian Institute of Information Technology Sri City (18 km)</li>
+                  <li><Link to="/sri-city" className="text-primary underline">Krea University</Link>, IIIT Sri City, Indian Institute of Information Technology Sri City (25 km)</li>
                   <li>Madanapalle Institute of Technology – Sri City campus</li>
                 </ul>
               </CardContent>
@@ -514,7 +514,7 @@ const Sullurupeta = () => {
                   <ul className="list-disc pl-5 space-y-1 text-sm">
                     <li>Haritha Pulicat Resort (APTDC)</li>
                     <li>Hotel Sri Vinayaka, Hotel Vasantha Bhavan</li>
-                    <li>Aloft Sri City (4★, 18 km)</li>
+                    <li>Aloft Sri City (4★, 25 km)</li>
                     <li>Holiday Inn Express Sri City (4★)</li>
                     <li>Compare more on our <Link to="/hotel-comparison" className="text-primary underline">hotel comparison page</Link></li>
                   </ul>
