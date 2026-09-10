@@ -67,17 +67,22 @@ No numeric global replace is performed under any circumstance.
 
 Everything above is a *forward-leg, owner-confirmed* value. Nothing else moves.
 
-## C. Disputed values that remain frozen (untouched this pass)
+## C. Separate commercial products — audited and reported, NOT changed
+
+These are different directional or product facts, not alternative versions of the forward fare. Each is checked and any remaining contradiction is listed in the final report without being edited.
 
 - `/pondicherry-to-chennai-taxi` — every fare, distance and FAQ. No reverse value is inferred from the forward pin.
-- `/chennai-airport-to-pondicherry-taxi` — fares (₹3,200/₹4,500) and the 145 / 150 / 155 km disagreement.
-- Destination → MAA drop fares (₹3,200 / ₹4,800 variants on the reverse page).
+- `/chennai-airport-to-pondicherry-taxi` — fares and the 145 / 150 / 155 km disagreement; not rewritten with the 150 km city figure.
+- Destination → MAA drop fares on the reverse page.
 - Round-trip matrix: 1D ₹5,680 · 2D ₹8,900 · 3D ₹12,400 · 4D ₹16,200 and the SUV ladder.
 - `/chennai-to-pondicherry-tour-package` package prices.
 - Tempo Traveller ₹11,600 and `maxiCabFare` in `allRoutes.ts`.
-- Blog "165 km" and any 155 km statement outside the three forward URLs.
-- `canonicalFacts.CHENNAI_AIRPORT_PONDICHERRY.distanceKm` (150) — not owner-confirmed, left as-is.
-- Titles, meta structure, URLs, canonicals, hreflang, robots, headings, booking UX, `pricing.ts` behaviour, MCP tools, analytics, database, hydration/providers.
+- `canonicalFacts.CHENNAI_AIRPORT_PONDICHERRY.distanceKm` — separate airport authority, left as-is.
+- Unrelated numbers that merely contain 150/155/160/165 (hotel bands, boat tariffs, other routes).
+
+**Blog exception:** `/blog/best-time-to-visit-pondicherry-from-chennai` states "165 km, 3 hours" as a direct claim about this exact route, so it is a DIRECT FORWARD occurrence and is corrected to 150 km. Contextual editorial numbers elsewhere in the same posts are untouched.
+
+Also unchanged: URLs, canonicals, title structure, meta architecture, hreflang, robots, redirects, sitemap structure, headings, page count, booking flow/UX, database, payments, auth, analytics, MCP transport and tool contracts, hydration architecture, critical rendering path, client bundle architecture, `pricing.ts`, `schemaSerializer.ts` / entity-graph architecture.
 
 ## D. Data flow
 
