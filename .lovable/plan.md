@@ -1,18 +1,31 @@
 # P0 Commercial Fact Synchronization — Chennai → Pondicherry (owner-confirmed only)
 
-Scope is deliberately narrow: make the **already owner-confirmed** Chennai → Pondicherry forward-leg facts the single authority across every surface, and remove only the representations that directly contradict them. Everything disputed stays exactly as it is today.
+Make the **final owner-confirmed** Chennai → Pondicherry forward-leg facts the single published authority across every surface, and eliminate every direct-forward representation that contradicts them. Directional siblings (reverse, airport, round-trip, tour, Tempo) are separate commercial products and are audited but not changed.
 
-## Authority used (no other value is touched)
+## FINAL authority — not disputed, not re-derived
 
 | Fact | Value | Source |
 |---|---|---|
-| Sedan one-way | ₹3,200 | `PUBLISHED_PINS.CHENNAI_PONDICHERRY`, owner-confirmed 2026-08-23 |
+| Sedan one-way | ₹3,200 | `PUBLISHED_PINS.CHENNAI_PONDICHERRY`, owner-confirmed |
 | SUV one-way | ₹4,800 | same pin |
 | Innova Crysta one-way | ₹5,500 | same pin |
 | Distance | 150 km | `PUBLISHED_DISTANCES.CHENNAI_PONDICHERRY` |
-| Inclusion policy | all-inclusive, no hidden charges | `ALL_INCLUSIVE_ROUTES` |
+| Basis | one-way, all-inclusive / no hidden charges | `ALL_INCLUSIVE_ROUTES` |
+
+No second pricing authority is created. `pricing.ts` is not modified; if the pinned figures turn out to be unrepresentable through the existing authority, work stops and the defect is reported instead.
 
 MAA → Sri City stays pinned as-is and is not part of this pass.
+
+## Pre-edit global trace (mandatory first step)
+
+Before any file is touched, every repository occurrence of `3200`, `4800`, `5500`, `4500`, `5000`, `2240`, `2880`, `3000`, `150`, `155`, `160`, `165`, `Chennai to Pondicherry`, `Pondicherry fare`, `Pondicherry distance` is enumerated and classified into one of four buckets:
+
+1. **DIRECT FORWARD** — a Chennai → Pondicherry one-way commercial fact. Synchronized.
+2. **DIRECTIONAL SIBLING** — reverse, airport, round-trip, tour, Tempo. Reported, not changed.
+3. **UNRELATED** — another route, package, hotel band, boat tariff, business fact, editorial number. Untouched.
+4. **AMBIGUOUS** — cannot be safely classified. **Hard stop**: reported with file, line, value and context; no guess is made.
+
+No numeric global replace is performed under any circumstance.
 
 ## A. Exact files and functions to modify
 
@@ -54,17 +67,22 @@ MAA → Sri City stays pinned as-is and is not part of this pass.
 
 Everything above is a *forward-leg, owner-confirmed* value. Nothing else moves.
 
-## C. Disputed values that remain frozen (untouched this pass)
+## C. Separate commercial products — audited and reported, NOT changed
+
+These are different directional or product facts, not alternative versions of the forward fare. Each is checked and any remaining contradiction is listed in the final report without being edited.
 
 - `/pondicherry-to-chennai-taxi` — every fare, distance and FAQ. No reverse value is inferred from the forward pin.
-- `/chennai-airport-to-pondicherry-taxi` — fares (₹3,200/₹4,500) and the 145 / 150 / 155 km disagreement.
-- Destination → MAA drop fares (₹3,200 / ₹4,800 variants on the reverse page).
+- `/chennai-airport-to-pondicherry-taxi` — fares and the 145 / 150 / 155 km disagreement; not rewritten with the 150 km city figure.
+- Destination → MAA drop fares on the reverse page.
 - Round-trip matrix: 1D ₹5,680 · 2D ₹8,900 · 3D ₹12,400 · 4D ₹16,200 and the SUV ladder.
 - `/chennai-to-pondicherry-tour-package` package prices.
 - Tempo Traveller ₹11,600 and `maxiCabFare` in `allRoutes.ts`.
-- Blog "165 km" and any 155 km statement outside the three forward URLs.
-- `canonicalFacts.CHENNAI_AIRPORT_PONDICHERRY.distanceKm` (150) — not owner-confirmed, left as-is.
-- Titles, meta structure, URLs, canonicals, hreflang, robots, headings, booking UX, `pricing.ts` behaviour, MCP tools, analytics, database, hydration/providers.
+- `canonicalFacts.CHENNAI_AIRPORT_PONDICHERRY.distanceKm` — separate airport authority, left as-is.
+- Unrelated numbers that merely contain 150/155/160/165 (hotel bands, boat tariffs, other routes).
+
+**Blog exception:** `/blog/best-time-to-visit-pondicherry-from-chennai` states "165 km, 3 hours" as a direct claim about this exact route, so it is a DIRECT FORWARD occurrence and is corrected to 150 km. Contextual editorial numbers elsewhere in the same posts are untouched.
+
+Also unchanged: URLs, canonicals, title structure, meta architecture, hreflang, robots, redirects, sitemap structure, headings, page count, booking flow/UX, database, payments, auth, analytics, MCP transport and tool contracts, hydration architecture, critical rendering path, client bundle architecture, `pricing.ts`, `schemaSerializer.ts` / entity-graph architecture.
 
 ## D. Data flow
 
@@ -118,7 +136,17 @@ reverse / airport / round-trip / tour surfaces ── untouched, no edge into th
 11. `node scripts/audit-sitemap-canonicals.mjs` + `audit-https.mjs` — canonical, hreflang, robots and sitemap entries byte-identical.
 12. `git diff --stat` reviewed: no file outside section A appears, and no reverse/airport/round-trip surface is in the diff.
 
-Gate 5 and gate 12 together are what guarantee the frozen values in section C stayed frozen.
+13. `node scripts/audit-regional-authority.mjs` and a global stale-value rescan of the classification buckets.
+
+Gate 5 and gate 12 together are what guarantee the section C products stayed untouched.
+
+## G. Acceptance criteria
+
+Exactly one published answer exists for "Chennai to Pondicherry taxi fare": **Sedan ₹3,200 · SUV ₹4,800 · Innova Crysta ₹5,500 · 150 km · one-way · all-inclusive, no hidden charges.** No direct-forward public page, prerendered HTML, JSON-LD node, FAQ answer, AI/GEO data file or llms.txt line may contradict it.
+
+## H. Final report delivered after implementation
+
+A. every file changed · B. every forward surface synchronized · C. confirmation of the four final figures · D. every obsolete forward value removed · E. remaining reverse/airport/round-trip/tour discrepancies listed but unchanged · F. test, audit and build results · G. bundle/performance comparison · H. confirmation `pricing.ts` untouched · I. confirmation booking/DB/analytics/MCP/auth/payments untouched · J. confirmation `schemaSerializer`/entity graph preserved (no duplicate Organization, LocalBusiness, WebSite, BreadcrumbList or anonymous commercial entity) · K. per-file diff justification.
 
 ## Not in this pass
 
