@@ -136,7 +136,17 @@ reverse / airport / round-trip / tour surfaces ── untouched, no edge into th
 11. `node scripts/audit-sitemap-canonicals.mjs` + `audit-https.mjs` — canonical, hreflang, robots and sitemap entries byte-identical.
 12. `git diff --stat` reviewed: no file outside section A appears, and no reverse/airport/round-trip surface is in the diff.
 
-Gate 5 and gate 12 together are what guarantee the frozen values in section C stayed frozen.
+13. `node scripts/audit-regional-authority.mjs` and a global stale-value rescan of the classification buckets.
+
+Gate 5 and gate 12 together are what guarantee the section C products stayed untouched.
+
+## G. Acceptance criteria
+
+Exactly one published answer exists for "Chennai to Pondicherry taxi fare": **Sedan ₹3,200 · SUV ₹4,800 · Innova Crysta ₹5,500 · 150 km · one-way · all-inclusive, no hidden charges.** No direct-forward public page, prerendered HTML, JSON-LD node, FAQ answer, AI/GEO data file or llms.txt line may contradict it.
+
+## H. Final report delivered after implementation
+
+A. every file changed · B. every forward surface synchronized · C. confirmation of the four final figures · D. every obsolete forward value removed · E. remaining reverse/airport/round-trip/tour discrepancies listed but unchanged · F. test, audit and build results · G. bundle/performance comparison · H. confirmation `pricing.ts` untouched · I. confirmation booking/DB/analytics/MCP/auth/payments untouched · J. confirmation `schemaSerializer`/entity graph preserved (no duplicate Organization, LocalBusiness, WebSite, BreadcrumbList or anonymous commercial entity) · K. per-file diff justification.
 
 ## Not in this pass
 
