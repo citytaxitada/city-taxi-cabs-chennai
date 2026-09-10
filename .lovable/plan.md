@@ -1,18 +1,31 @@
 # P0 Commercial Fact Synchronization — Chennai → Pondicherry (owner-confirmed only)
 
-Scope is deliberately narrow: make the **already owner-confirmed** Chennai → Pondicherry forward-leg facts the single authority across every surface, and remove only the representations that directly contradict them. Everything disputed stays exactly as it is today.
+Make the **final owner-confirmed** Chennai → Pondicherry forward-leg facts the single published authority across every surface, and eliminate every direct-forward representation that contradicts them. Directional siblings (reverse, airport, round-trip, tour, Tempo) are separate commercial products and are audited but not changed.
 
-## Authority used (no other value is touched)
+## FINAL authority — not disputed, not re-derived
 
 | Fact | Value | Source |
 |---|---|---|
-| Sedan one-way | ₹3,200 | `PUBLISHED_PINS.CHENNAI_PONDICHERRY`, owner-confirmed 2026-08-23 |
+| Sedan one-way | ₹3,200 | `PUBLISHED_PINS.CHENNAI_PONDICHERRY`, owner-confirmed |
 | SUV one-way | ₹4,800 | same pin |
 | Innova Crysta one-way | ₹5,500 | same pin |
 | Distance | 150 km | `PUBLISHED_DISTANCES.CHENNAI_PONDICHERRY` |
-| Inclusion policy | all-inclusive, no hidden charges | `ALL_INCLUSIVE_ROUTES` |
+| Basis | one-way, all-inclusive / no hidden charges | `ALL_INCLUSIVE_ROUTES` |
+
+No second pricing authority is created. `pricing.ts` is not modified; if the pinned figures turn out to be unrepresentable through the existing authority, work stops and the defect is reported instead.
 
 MAA → Sri City stays pinned as-is and is not part of this pass.
+
+## Pre-edit global trace (mandatory first step)
+
+Before any file is touched, every repository occurrence of `3200`, `4800`, `5500`, `4500`, `5000`, `2240`, `2880`, `3000`, `150`, `155`, `160`, `165`, `Chennai to Pondicherry`, `Pondicherry fare`, `Pondicherry distance` is enumerated and classified into one of four buckets:
+
+1. **DIRECT FORWARD** — a Chennai → Pondicherry one-way commercial fact. Synchronized.
+2. **DIRECTIONAL SIBLING** — reverse, airport, round-trip, tour, Tempo. Reported, not changed.
+3. **UNRELATED** — another route, package, hotel band, boat tariff, business fact, editorial number. Untouched.
+4. **AMBIGUOUS** — cannot be safely classified. **Hard stop**: reported with file, line, value and context; no guess is made.
+
+No numeric global replace is performed under any circumstance.
 
 ## A. Exact files and functions to modify
 
