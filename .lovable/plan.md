@@ -1,167 +1,125 @@
-# Pondicherry / Puducherry Full Search, Technical & AI Visibility Audit v1.0
+# P0 Commercial Fact Synchronization — Chennai → Pondicherry (owner-confirmed only)
 
-Audit only. No file, code, content, schema or SEO changes were made in this run.
+Scope is deliberately narrow: make the **already owner-confirmed** Chennai → Pondicherry forward-leg facts the single authority across every surface, and remove only the representations that directly contradict them. Everything disputed stays exactly as it is today.
 
-## 1. Executive verdict
+## Authority used (no other value is touched)
 
-The Pondicherry cluster is **structurally strong and commercially broken**.
+| Fact | Value | Source |
+|---|---|---|
+| Sedan one-way | ₹3,200 | `PUBLISHED_PINS.CHENNAI_PONDICHERRY`, owner-confirmed 2026-08-23 |
+| SUV one-way | ₹4,800 | same pin |
+| Innova Crysta one-way | ₹5,500 | same pin |
+| Distance | 150 km | `PUBLISHED_DISTANCES.CHENNAI_PONDICHERRY` |
+| Inclusion policy | all-inclusive, no hidden charges | `ALL_INCLUSIVE_ROUTES` |
 
-Six bespoke pages, a dedicated AI-citation data layer, gallery/hub components, sitemap coverage, llms.txt entries and regional-authority classification are all in place — the architecture is better than every competitor on the SERP. But the cluster publishes **at least four incompatible fare sets and four incompatible distances for the same trip**, and the prerendered HTML that Google reads disagrees with the hydrated page a user sees. Measured position for the money term is **#27** (Semrush, IN) on a keyword whose difficulty is only **18/100**.
+MAA → Sri City stays pinned as-is and is not part of this pass.
 
-Verdict: do not build new Pondicherry content. Fix the contradiction layer first; that is almost certainly the largest single constraint.
+## A. Exact files and functions to modify
 
-## 2. Complete cluster inventory
+**New — one file only**
 
-Indexable pages (7):
+`src/data/commercialCopy.ts`
+- `getPublishedRouteCopy(routeId)` — reads `canonicalFacts.ts` (which already derives from `pricing.ts`) and returns a frozen object: `{ sedan, suv, crysta, distanceKm, allInclusive, fareSentence, distanceSentence, faqPairs, offers }`.
+- `pondicherryForwardCopy` — the single exported constant for `CHENNAI_PONDICHERRY`, consumed by pages, prerender and llms.txt generation.
+- Deliberately **read-only**: no new prices are defined here; if a value is not pinned in `canonicalFacts.ts`, the helper returns `null` and callers keep their existing literal.
 
-| URL | Producer |
-|---|---|
-| `/chennai-to-pondicherry-taxi` | `ChennaiToPondicherryTaxi.tsx` (1,158 lines — hub) |
-| `/chennai-to-pondicherry-one-way-taxi` | `ChennaiToPondicherryOneWay.tsx` |
-| `/chennai-to-pondicherry-round-trip-taxi` | `ChennaiToPondicherryRoundTrip.tsx` |
-| `/chennai-to-pondicherry-tour-package` | `ChennaiToPondicherryTourPackage.tsx` |
-| `/pondicherry-to-chennai-taxi` | `PondicherryToChennaiTaxi.tsx` |
-| `/chennai-airport-to-pondicherry-taxi` | `ChennaiAirportToPondicherryTaxi.tsx` |
-| `/fare-from-chennai-to-pondicherry` | `FareClusterPage` + `fareDestinations.ts` |
+**Modified — forward-leg surfaces only**
 
-Supporting surfaces carrying Pondicherry commercial or service claims: `pondyAiStacks.ts`, `pondySchemaHelpers.ts`, `canonicalFacts.ts`, `allRoutes.ts`, `routeDetails.ts`, `routeContent.ts` (Auroville/Cuddalore/Villupuram/Tindivanam/Chidambaram cross-refs), `fareDestinations.ts`, `regionalAuthority.ts`, `regionalIntents.ts`, `routeComparisons.ts`, `internalLinksMap.ts`, `destinationKnowledge.ts`, `districtKnowledge.ts`, `serviceNetworkContent.ts`, `blogPosts.ts` (`/blog/best-time-to-visit-pondicherry-from-chennai`, `/blog/top-10-tourist-destinations-near-chennai`), `PondyAirportConnectivity.tsx`, `PondyGallery.tsx`, `PondyHubNav.tsx`, `public/llms.txt`, `sitemap-priority.xml`, `sitemap-long-tail.xml`, `scripts/vite-plugin-prerender.mjs`, MCP tools (`get-route-fare.ts`, `search-routes.ts`), chatbot edge function, plus 8 `src/assets/pondy/*.webp` image records.
+| File | Function / region | Change |
+|---|---|---|
+| `scripts/vite-plugin-prerender.mjs` | `STATIC_PAGE_META['/chennai-to-pondicherry-taxi']`, `['/chennai-to-pondicherry-one-way-taxi']`, `['/fare-from-chennai-to-pondicherry']` | Replace hardcoded fare/distance substrings inside `title`, `description`, `intro`, `highlights`, `faqs` with the pinned values. Key names, ordering, title *structure* and length budgets unchanged. |
+| `src/pages/ChennaiToPondicherryTaxi.tsx` | `pageTitle`, `pageDescription`, FAQ array, `HowToStep` text, speakable answer block, `PriceSpecification` nodes | SUV `4500 → 4800`; Crysta `5000 → 5500` where it describes the forward one-way leg. |
+| `src/pages/ChennaiToPondicherryOneWay.tsx` | FAQ array, hero chips, fare table cells, `buildTripSchema` price, `HowToStep` | Same SUV/Crysta correction; distance already 150 km — left alone. |
+| `src/data/pondyAiStacks.ts` | `chennai-to-pondicherry-one-way-taxi` and `chennai-to-pondicherry-taxi` entries | SUV `₹4,800` is already correct there; only the `chennai-to-pondicherry-taxi` `quickFacts`/`summary` strings are re-sourced from the helper so they cannot drift again. |
+| `src/data/fareDestinations.ts` | `pondicherry` entry | `mk(150)`-derived answers replaced by the pinned figures so `/fare-from-chennai-to-pondicherry` stops publishing ₹2,240 / ₹2,880 / ₹3,200. |
+| `public/llms.txt` | lines 31–32 | Make the hub line and the one-way line state the same sedan/SUV/Crysta set. |
+| `scripts/audit-all.mjs` | registry array | Register the new audit (below). |
 
-Note: `reverseRouteContent.ts` contains **no** Pondicherry entry — the reverse leg is page-local only.
+**New audit**
 
-## 3. Current technical strengths (STRONG — freeze)
+`scripts/audit-pondy-fact-sync.mjs`, modelled on `scripts/audit-cluster-fare-sync.mjs`: blocking, exit 1 on drift. It checks, for the forward leg only, that (a) no retired literal (`₹2,240`, `₹2,880`, `₹3,000 sedan` on a Pondicherry surface, `160 km`, `165 km` on the cluster pages) survives, (b) prerender `STATIC_PAGE_META`, page source, FAQ text, FAQ JSON-LD and every `Offer`/`PriceSpecification` on the three forward URLs carry the identical pinned set, and (c) `llms.txt` agrees.
 
-- Six intent-separated pages, no thin duplication between one-way / round-trip / tour / reverse / airport.
-- `pondyAiStacks.ts` Quick Facts → Key Takeaways → Summary → Checklist chunking is genuinely AI-retrieval-shaped and ahead of every ranked competitor.
-- Schema depth: `Service`, `Offer`, `PriceSpecification`, `Trip`, `TouristDestination`, `TouristAttraction`, `FAQPage`, `BreadcrumbList`, `WebPage`, `HowTo`, `SpeakableSpecification`.
-- `schemaSerializer.ts` enforces one sitewide entity graph; no competing `#localbusiness`/`#organization` declarations found in the cluster.
-- Hub page hosts real first-party destination knowledge (Pichavaram boat tariffs, named restaurants, hotel bands, JIPMER, foreign-currency indication) that no aggregator carries.
-- Airport page already uses the corrected MAA fact register (T1/T4/T2, West MLCP, no-entry-fee wording).
-- Regional-authority layer already classifies Pondicherry as region `Puducherry` with declared evidence sources.
+## B. Exact values to synchronize
 
-## 4. Current technical weaknesses
+| Surface | Before | After |
+|---|---|---|
+| prerender `/chennai-to-pondicherry-taxi` title | `₹3,000` | `₹3,200` |
+| prerender `/chennai-to-pondicherry-taxi` desc + intro + highlights + FAQ | `₹3,000 / ₹4,500 / ₹5,000`, `160 km` | `₹3,200 / ₹4,800 / ₹5,500`, `150 km` |
+| prerender `/chennai-to-pondicherry-one-way-taxi` | `₹3,000 / ₹4,500 / ₹5,000`, `160 km` | `₹3,200 / ₹4,800 / ₹5,500`, `150 km` |
+| prerender `/fare-from-chennai-to-pondicherry` | `₹2,240 / ₹2,880 / ₹3,200`, `160 km` | `₹3,200 / ₹4,800 / ₹5,500`, `150 km` |
+| hub page rendered fare + FAQ + HowTo + PriceSpecification | SUV `₹4,500`, Crysta `₹5,000` | SUV `₹4,800`, Crysta `₹5,500` |
+| one-way page table, chips, FAQ, Trip/Offer schema | SUV `₹4,500` | SUV `₹4,800` |
+| `fareDestinations.pondicherry` FAQ answers | engine-derived | pinned set |
+| `llms.txt` hub line vs one-way line | ₹4,800 on one line only | ₹4,800 on both |
 
-| Code | Finding |
-|---|---|
-| CONFLICT | Prerendered HTML vs hydrated DOM disagree on price and distance on the same URL (see §5). |
-| CONFLICT | SUV fare: canonical pin says ₹4,800; every rendered page says ₹4,500. |
-| CONFLICT | Distance: 150 / 155 / 160 / 165 km across surfaces for one route. |
-| WEAK | `/fare-from-chennai-to-pondicherry` still publishes a retired ₹2,240 / ₹2,880 / ₹3,200 card at 160 km. |
-| DUPLICATE | Hub, one-way and fare pages overlap on the same "Chennai to Pondicherry fare" answer with different numbers. |
-| WEAK | Hub page ~1,158 lines — heavy for a ranking-sensitive commercial page. |
-| MISSING | No reverse-route authority record for Pondicherry→Chennai in `reverseRouteContent.ts`. |
-| RISK | `llms.txt` states ₹3,200 sedan on one line and ₹4,800 SUV on the next while pages show ₹4,500. |
-| OPPORTUNITY | KD 18 with current position 27 — headroom is large and non-speculative. |
+Everything above is a *forward-leg, owner-confirmed* value. Nothing else moves.
 
-## 5. Commercial-data consistency audit (evidence)
+## C. Disputed values that remain frozen (untouched this pass)
 
-Chennai → Pondicherry, sedan / SUV / Crysta, distance:
+- `/pondicherry-to-chennai-taxi` — every fare, distance and FAQ. No reverse value is inferred from the forward pin.
+- `/chennai-airport-to-pondicherry-taxi` — fares (₹3,200/₹4,500) and the 145 / 150 / 155 km disagreement.
+- Destination → MAA drop fares (₹3,200 / ₹4,800 variants on the reverse page).
+- Round-trip matrix: 1D ₹5,680 · 2D ₹8,900 · 3D ₹12,400 · 4D ₹16,200 and the SUV ladder.
+- `/chennai-to-pondicherry-tour-package` package prices.
+- Tempo Traveller ₹11,600 and `maxiCabFare` in `allRoutes.ts`.
+- Blog "165 km" and any 155 km statement outside the three forward URLs.
+- `canonicalFacts.CHENNAI_AIRPORT_PONDICHERRY.distanceKm` (150) — not owner-confirmed, left as-is.
+- Titles, meta structure, URLs, canonicals, hreflang, robots, headings, booking UX, `pricing.ts` behaviour, MCP tools, analytics, database, hydration/providers.
 
-| Surface | Sedan | SUV | Crysta | Distance |
-|---|---|---|---|---|
-| `canonicalFacts.ts` `PUBLISHED_PINS` (owner-confirmed 2026-08-23) | 3,200 | **4,800** | 5,500 | **150** |
-| `allRoutes.ts` | 3,200 | **4,800** | — | 150 |
-| `pondyAiStacks.ts` | 3,200 | **4,800** | — | 150 |
-| Hub / one-way / airport / reverse pages (rendered) | 3,200 | **4,500** | 5,000–5,500 | 150 / **155** |
-| `prerender` `STATIC_PAGE_META` `/chennai-to-pondicherry-taxi` | **3,000** | **4,500** | 5,000 | **160** |
-| `prerender` `/chennai-to-pondicherry-one-way-taxi` | **3,000** | 4,500 | 5,000 | **160** |
-| `prerender` `/chennai-airport-to-pondicherry-taxi` | 3,200 | **4,800** | 5,500 | **145** |
-| `/fare-from-chennai-to-pondicherry` (prerender) | **2,240** | **2,880** | **3,200** | **160** |
-| `llms.txt` | 3,200 | **4,800** | 5,500 | 150 |
-| Blog: best-time-to-visit | — | — | — | **165** |
+## D. Data flow
 
-MAA → Pondicherry distance: 145 (prerender) vs 150 (`canonicalFacts` `CHENNAI_AIRPORT_PONDICHERRY`) vs 155 (page + `pondyAiStacks`).
+Before:
+```text
+pricing.ts ─► canonicalFacts.ts ─► allRoutes / pondyAiStacks     (₹3,200 / ₹4,800 / 150 km)
+prerender STATIC_PAGE_META (literals)                            (₹3,000 / ₹4,500 / 160 km)
+page components (literals)                                       (₹3,200 / ₹4,500 / 150 km)
+fareDestinations.ts mk(150)                                      (₹2,240 / ₹2,880 / 160 km)
+llms.txt (literals)                                              (mixed)
+```
 
-Reverse leg: page and prerender both state ₹3,000/₹3,200 sedan variants with a ₹4,800 SUV airport drop — not derived from and not reconciled with the forward pin.
+After:
+```text
+pricing.ts
+   └─► canonicalFacts.ts  (PUBLISHED_PINS + PUBLISHED_DISTANCES = authority)
+          └─► commercialCopy.ts  (getPublishedRouteCopy → frozen strings + offers)
+                 ├─► scripts/vite-plugin-prerender.mjs   (3 forward keys)
+                 ├─► page components: hub + one-way      (text, FAQ, HowTo, Offer)
+                 ├─► pondyAiStacks.ts                    (quickFacts, summary)
+                 ├─► fareDestinations.pondicherry        (FAQ answers)
+                 └─► public/llms.txt                     (2 lines)
 
-**No number was changed.** The owner-confirmed pin (₹3,200 / ₹4,800 / ₹5,500, 150 km, all charges included) is treated as authoritative; every divergence above is a surface drift, except the SUV figure, where the rendered site has published ₹4,500 site-wide for long enough that it requires owner confirmation rather than silent correction.
+audit-pondy-fact-sync.mjs ── blocking gate over all of the above
+reverse / airport / round-trip / tour surfaces ── untouched, no edge into the new path
+```
 
-## 6. Schema / entity audit
+## E. Regression risks
 
-- Entity graph: **coherent**. One sitewide business node; page nodes reference it correctly.
-- `Offer`/`PriceSpecification` values (3,200 / 4,500 / 11,600) contradict the canonical pin (4,800) — a machine-readable contradiction, worse than a prose one.
-- `Trip` schema hardcodes `distance: "150 km"` while the airport page prose says 155 km.
-- `buildReviewArray` is a deliberate no-op; reviews live only sitewide. Correct — do not re-add.
-- Missing: `ImageObject` metadata on the 8 `pondy/*.webp` assets; no `speakable` on the airport or round-trip pages.
+| Risk | Likelihood | Mitigation |
+|---|---|---|
+| Snippet change on an indexed page (`/fare-from-chennai-to-pondicherry` carries traffic) | Certain — it is the point | Single pass, no URL/canonical/title-structure change; price correction only |
+| Perceived price increase (₹2,240 → ₹3,200 on the fare page) | Certain | The ₹2,240 card is a retired engine derivation, not an owner price; correcting it removes a contradiction rather than raising a real fare |
+| Prerender/hydration mismatch introduced by partial edits | Medium | Audit compares prerender literal against page literal for the same URL |
+| Title exceeding 60 chars after `₹3,000 → ₹3,200` | Low | Same character count; audit-snippet-length re-run |
+| Accidental reverse-leg edit while search-replacing `₹4,500` | Medium | Edits scoped by file; reverse and airport pages excluded from the change set and asserted unchanged by `git diff --stat` |
+| Bundle/perf impact | Very low | `commercialCopy.ts` is a small pure module already in the data graph; measured against current build output |
 
-## 7. Internal-link audit
+## F. Validation gates (all must pass before the change is considered done)
 
-`internalLinksMap.ts` maps `pondicherry → /chennai-to-pondicherry-taxi` and clusters chengalpattu/villupuram/cuddalore. `PondyHubNav` links the six pages. Weak points: the fare page is not in the hub nav; the blog posts do not link into the cluster with commercial anchors; Auroville/Chidambaram/Cuddalore route pages mention Pondicherry in prose without linking.
+1. `npm test` — 103/103 vitest.
+2. `node scripts/audit-pondy-fact-sync.mjs` — new blocking gate, zero drift.
+3. `node scripts/audit-commercial-facts.mjs`.
+4. `node scripts/audit-route-content.mjs`.
+5. `node scripts/audit-reverse-routes.mjs` — must report **no change** for Pondicherry.
+6. `node scripts/audit-schema-validation.mjs` + `audit-schema-rating-duplication.mjs`.
+7. FAQ text ↔ FAQ JSON-LD parity for the three forward URLs (asserted inside the new audit).
+8. Prerender ↔ hydrated-DOM parity: build, then headless-browser read of the three URLs comparing rendered fare/distance against the prerendered HTML.
+9. `npx tsgo --noEmit -p tsconfig.app.json`, then production build clean.
+10. `node scripts/audit-perf-budget.mjs` and bundle-size diff vs the pre-change build.
+11. `node scripts/audit-sitemap-canonicals.mjs` + `audit-https.mjs` — canonical, hreflang, robots and sitemap entries byte-identical.
+12. `git diff --stat` reviewed: no file outside section A appears, and no reverse/airport/round-trip surface is in the diff.
 
-## 8–13. SERP and AI-system comparison
+Gate 5 and gate 12 together are what guarantee the frozen values in section C stayed frozen.
 
-**OBSERVED (Semrush, IN database, this turn)** — `chennai to pondicherry taxi`, 1,900/mo, KD 18. Top 10: uber.com, onewaydroptaxi.com, makemytrip.com, quickride.in, gozocabs.com, fasttrackcalltaxi.in, savaari.com, olacabs.com, goibibo.com, indrive.com. cabschennai.in is **not** in the top 10; measured positions are 27 (`taxi`), 30 (`cab`), 61 (`cab prices`).
+## Not in this pass
 
-**OBSERVED (web search, this turn)** — competitor pricing anchors are per-km or discount-led: onewaytaxi.com ₹13/km + ₹700 off, Gozo ₹1,401, Uber ₹2,849, pondicherrycab.com ₹2,000 Pondy→MAA. City Cabs' ₹3,200 flat all-inclusive is higher than every visible headline number and the pages do not currently explain why (all-inclusive vs per-km + toll + bata).
-
-**SUPPORTED INFERENCE** — the SERP is aggregator-dominated; Google is rewarding marketplace scale and price display, not editorial depth. That is precisely the surface where a first-party operator with verified, consistent facts can win the AI-answer layer even while trailing the organic top 10.
-
-**UNKNOWN — must be measured, not assumed:** live Google AI Overview composition, Gemini, ChatGPT Search, Perplexity and Copilot retrieval for these queries were **not** individually queried in this run, so no per-system citation claim is made. Also unknown: whether Pondicherry vs Puducherry spelling changes retrieval, and whether reverse-route or airport queries behave differently. Section 18 P1-4 proposes the measurement pass. Do not treat any AI-ranking mechanism as documented.
-
-## 14. Competitor gap analysis
-
-All ten ranked competitors are missing, uniformly:
-
-- All-inclusive fare logic stated as a rule (they show per-km headline + variable extras).
-- Route-direction semantics — reverse legs are auto-generated mirrors with no Pondicherry-side pickup knowledge.
-- Airport-operational specifics (terminal mapping, West MLCP, waiting policy, flight-tracking terms).
-- First-party destination operations: Pichavaram boat tariffs, Matrimandir pass timing, White Town lane access, JIPMER pickup.
-- Machine-readable answer chunks; none ships an llms.txt equivalent (only airporttransferportal.com does, and it is not a Chennai operator).
-- Service-area boundary honesty.
-
-## 15. Regional-operator authority
-
-Positioning is already correct: Chennai core, Puducherry as corridor destination, MAA as transfer origin, no fabricated Pondicherry branch or local fleet. `regionalAuthority.ts` encodes this. Weakness: the pages assert corridor competence more than they evidence it — no trip-count, no named pickup-zone operating detail on the Pondicherry side beyond a list, no stated waiting/cancellation terms on the reverse leg.
-
-## 16–17. First-party opportunities competitors cannot copy
-
-Verified route facts under one authority; exact MAA terminal-to-Pondicherry operating procedure; genuine inclusion arithmetic ("₹3,200 all-in vs ₹13/km + toll + bata ≈ ₹X" — requires owner sign-off on the comparison); real operational FAQs (monsoon ECR, Marakkanam toll, night pickup); Pondicherry-side pickup-zone knowledge; ImageObject-backed original photography.
-
-## 18. Opportunity matrix and roadmap
-
-| Area | Current strength | Current weakness | Competitor advantage | City Cabs opportunity | Priority | Safe additive? |
-|---|---|---|---|---|---|---|
-| Fare consistency | Owner-pinned canonical | 4 conflicting sets | Single price everywhere | One authority, one number | P0 | No — corrective |
-| Distance | 150 km pinned | 145/150/155/160/165 | Consistent | Single distance | P0 | No — corrective |
-| Prerender vs DOM | Prerender exists | Values disagree | N/A | Parity | P0 | No — corrective |
-| `/fare-from-*` page | Indexed | Retired ₹2,240 card | — | Align or fold in | P0 | No — corrective |
-| Schema Offer values | Rich types | Contradict pin | Thin schema | Consistent offers | P0 | No — corrective |
-| llms.txt | Exists | Internally inconsistent | Absent | Clean AI-facing facts | P1 | Yes |
-| Reverse-route authority | Page exists | No data record | Auto-mirrors | Real reverse knowledge | P1 | Yes |
-| AI retrieval measurement | AI stacks shipped | Never measured | — | Benchmark then target | P1 | Yes (read-only) |
-| Inclusion transparency | All-inclusive policy | Not explained vs ₹/km | Cheap headline | Price-justification block | P1 | Yes |
-| Airport operational depth | Fact register correct | Not on all cluster pages | Weak | MAA procedure block | P2 | Yes |
-| Internal links | Hub nav | Fare page + blogs orphaned | — | Contextual links | P2 | Yes |
-| Image metadata | 8 assets | No ImageObject | Stock images | Original-evidence signal | P3 | Yes |
-
-Priority definitions used above: **P0** contradiction/technical integrity, **P1** high-value additive, **P2** useful additive, **P3** optional experiment.
-
-Each P0 above shares one dependency: the owner must confirm the SUV figure (₹4,800 pin vs ₹4,500 published) and the canonical distance before any surface is touched.
-
-## 19. Files likely involved when implementation is later approved
-
-`canonicalFacts.ts`, `scripts/vite-plugin-prerender.mjs` (`STATIC_PAGE_META`), `fareDestinations.ts`, the six page components, `pondyAiStacks.ts`, `pondySchemaHelpers.ts`, `allRoutes.ts`, `public/llms.txt`, `reverseRouteContent.ts`, plus a new `scripts/audit-pondy-fact-sync.mjs` in the style of `audit-cluster-fare-sync.mjs`.
-
-## 20. Risk and regression analysis
-
-Highest risk is the fare correction itself: `/chennai-to-pondicherry-taxi` and `/fare-from-chennai-to-pondicherry` are both indexed and the second carries visible search traffic. Changing prices changes snippets. Mitigation: single-pass change, one canonical source, audit script gate, no URL/canonical/title-structure changes in the same pass.
-
-## 21. Validation plan (for the later build turn)
-
-1. New fact-sync audit script must report zero drift across all Pondicherry surfaces.
-2. `scripts/audit-commercial-facts.mjs`, `audit-route-content.mjs`, `audit-reverse-routes.mjs`, `audit-schema-validation.mjs` pass.
-3. Prerendered HTML for all 7 URLs grepped for a single fare/distance set.
-4. Rendered-DOM check via headless browser confirms prerender/hydration parity.
-5. Rich Results validation of Offer/Trip/FAQ on hub, airport and reverse pages.
-6. No change to canonical, hreflang, robots, sitemap entries or bundle size.
-
-### DO NOT CHANGE
-Six page URLs and canonicals; `schemaSerializer.ts` behaviour; sitewide review/AggregateRating placement; `buildReviewArray` no-op; hub page's first-party destination content; airport fact register wording (MLCP, terminals, no entry fee); regional-authority classification (no Pondicherry local presence); booking flow, pricing engine internals, MCP transport, analytics, hydration providers, critical rendering path.
-
-### SAFE ADDITIVE ENHANCEMENTS
-llms.txt fact alignment; reverse-route knowledge record; inclusion-transparency block; MAA operational block on cluster pages; contextual internal links from blog and Auroville/Cuddalore/Villupuram pages; ImageObject metadata; speakable on airport and round-trip pages; read-only AI retrieval benchmark.
-
-### REQUIRES EVIDENCE / OWNER CONFIRMATION
-SUV fare ₹4,800 vs ₹4,500; canonical Chennai↔Pondicherry distance (150 vs 155 vs 160); MAA→Pondicherry distance (145/150/155); reverse-leg and airport-drop fares as independent facts; round-trip 1D/2D/3D matrix; Tempo ₹11,600; any competitor price comparison; trip-count or experience claims.
-
-### DO NOT IMPLEMENT YET
-Any fare or distance edit before owner confirmation; consolidating or redirecting `/fare-from-chennai-to-pondicherry`; splitting or trimming the 1,158-line hub page; new Pondicherry pages; title/meta rewrites on the hub page.
+AI/Gemini/ChatGPT/Perplexity/Copilot enhancements, the measurement phase, new pages, hub-page splitting, internal-link additions, ImageObject metadata, inclusion-transparency copy — all deferred to their own approved runs.
