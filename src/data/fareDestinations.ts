@@ -7,6 +7,7 @@
 // `pricing.ts` and the numbers on every Chennai → X fare page re-derive.
 
 import { ONEWAY_RATES, ROUNDTRIP_RATES, type FareVehicle } from "@/lib/pricing";
+import { getPublishedRouteCopy } from "@/data/commercialCopy";
 
 export interface VehicleFare { perKm: number; oneWay: number; roundTrip: number; }
 
@@ -70,6 +71,27 @@ const mk = (d: number) => {
   };
 };
 
+/**
+ * Apply the owner-pinned published one-way fare where one exists. Round-trip
+ * and per-km values stay engine-derived; only the published one-way figure is
+ * overridden so the page cannot contradict the canonical authority.
+ */
+const withPublishedOneWay = (fares: ReturnType<typeof mk>, routeId: string) => {
+  const pin = getPublishedRouteCopy(routeId);
+  if (!pin) return fares;
+  const crysta = { ...fares.crysta, oneWay: pin.crysta };
+  return {
+    ...fares,
+    sedan: { ...fares.sedan, oneWay: pin.sedan },
+    suv: { ...fares.suv, oneWay: pin.suv },
+    crysta,
+    innova: crysta,
+  };
+};
+
+/** Published forward Chennai → Pondicherry fares (single source). */
+const PONDY_FARES = withPublishedOneWay(mk(150), "CHENNAI_PONDICHERRY");
+
 // Driver bata / night charge for marketing copy (per current rate card).
 const BATA = ONEWAY_RATES.sedan.driverBata; // ₹500
 const BATA_SUV = ONEWAY_RATES.suv.driverBata; // ₹600
@@ -104,7 +126,7 @@ export const fareDestinations: Record<string, FareDestination> = {
     routeSlug: "chennai-to-pondicherry-taxi",
     distanceKm: 150,
     driveHours: "3 hrs",
-    fares: mk(150),
+    fares: PONDY_FARES,
     driverBata: BATA,
     nightCharge: NIGHT,
     highlights: [
@@ -114,9 +136,9 @@ export const fareDestinations: Record<string, FareDestination> = {
     ],
     stops: ["Mahabalipuram", "Kalpakkam", "Marakkanam", "Auroville approach"],
     faqs: [
-      { q: "What is the cab fare from Chennai to Pondicherry one way?", a: `Sedan ₹${mk(150).sedan.oneWay.toLocaleString("en-IN")}, SUV ₹${mk(150).suv.oneWay.toLocaleString("en-IN")}, Innova Crysta ₹${mk(150).crysta.oneWay.toLocaleString("en-IN")} for the 150 km ECR route. Fare inclusive of all charges — no hidden charges.` },
+      { q: "What is the cab fare from Chennai to Pondicherry one way?", a: `Sedan ₹${PONDY_FARES.sedan.oneWay.toLocaleString("en-IN")}, SUV ₹${PONDY_FARES.suv.oneWay.toLocaleString("en-IN")}, Innova Crysta ₹${PONDY_FARES.crysta.oneWay.toLocaleString("en-IN")} for the 150 km ECR route. Fare inclusive of all charges — no hidden charges.` },
       { q: "Is ECR or GST road better for Chennai to Pondicherry?", a: "ECR is scenic and direct (~3 hrs). GST Road is wider but adds 15 km. Most travellers prefer ECR." },
-      { q: "Can I book a round-trip same-day cab to Pondicherry?", a: `Yes — sedan round-trip from ₹${mk(150).sedan.roundTrip.toLocaleString("en-IN")}, Innova from ₹${mk(150).crysta.roundTrip.toLocaleString("en-IN")}, driver allowance included.` },
+      { q: "Can I book a round-trip same-day cab to Pondicherry?", a: `Yes — sedan round-trip from ₹${PONDY_FARES.sedan.roundTrip.toLocaleString("en-IN")}, Innova from ₹${PONDY_FARES.crysta.roundTrip.toLocaleString("en-IN")}, driver allowance included.` },
     ],
   },
   tirupati: {
