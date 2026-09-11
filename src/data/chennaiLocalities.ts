@@ -61,14 +61,14 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "GN Chetty Road"
     ],
     popularRoutes: [
-      { destination: "Pondicherry", distance: "150 km", fare: "₹3,000" },
+      { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" },
       { destination: "Mahabalipuram", distance: "60 km", fare: "₹1,500" },
       { destination: "Kanchipuram", distance: "75 km", fare: "₹1,800" },
       { destination: "Tirupati", distance: "135 km", fare: "₹3,400" }
     ],
     faqs: [
       { question: "What is the best cab service in T. Nagar for outstation trips?", answer: "City Cabs offers the most reliable outstation service from T. Nagar with transparent pricing, verified drivers, and 24/7 availability." },
-      { question: "How much does a cab from T. Nagar to Pondicherry cost?", answer: "Sedan: ₹3,000-3,500, SUV: ₹4,500-5,000. Toll extra. Journey takes approximately 3 hours via ECR or GST Road." },
+      { question: "How much does a cab from T. Nagar to Pondicherry cost?", answer: "Sedan ₹3,200, SUV ₹4,800, Innova Crysta ₹5,500 — inclusive of all charges, no hidden charges. Journey takes approximately 3 hours via ECR or GST Road." },
       { question: "Can I book a round trip cab from T. Nagar?", answer: "Yes, round trip packages available with 250km minimum billing per day. Driver bata and fuel included. Book via website or call." }
     ],
     latitude: 13.0418,
@@ -91,7 +91,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     ],
     popularRoutes: [
       { destination: "Mahabalipuram", distance: "55 km", fare: "₹1,400" },
-      { destination: "Pondicherry", distance: "145 km", fare: "₹2,900" },
+      { destination: "Pondicherry", distance: "145 km", fare: "₹3,200" },
       { destination: "Yelagiri", distance: "230 km", fare: "₹4,500" },
       { destination: "Chennai Airport", distance: "18 km", fare: "₹700" }
     ],
@@ -120,7 +120,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     ],
     popularRoutes: [
       { destination: "Chennai Airport", distance: "12 km", fare: "₹500" },
-      { destination: "Pondicherry", distance: "155 km", fare: "₹3,100" },
+      { destination: "Pondicherry", distance: "155 km", fare: "₹3,200" },
       { destination: "Bangalore", distance: "340 km", fare: "₹6,600" },
       { destination: "Ooty", distance: "530 km", fare: "₹9,500" }
     ],
@@ -149,13 +149,13 @@ export const chennaiLocalities: ChennaiLocality[] = [
     ],
     popularRoutes: [
       { destination: "Mahabalipuram", distance: "30-50 km", fare: "₹800-1,500" },
-      { destination: "Pondicherry", distance: "130 km", fare: "₹2,800" },
+      { destination: "Pondicherry", distance: "130 km", fare: "₹3,200" },
       { destination: "Chennai Airport", distance: "15-25 km", fare: "₹600-1,000" },
       { destination: "Tirupati", distance: "150 km", fare: "₹3,600" }
     ],
     faqs: [
       { question: "Which is the best cab service on OMR for airport drops?", answer: "City Cabs is the preferred choice for OMR IT professionals. Reliable pickups from tech parks, transparent pricing, and flight tracking." },
-      { question: "How much is the taxi fare from OMR to Pondicherry?", answer: "Depending on your OMR location: ₹2,500-3,200 for sedan. Sholinganallur to Pondicherry takes about 2.5 hours." },
+      { question: "How much is the taxi fare from OMR to Pondicherry?", answer: "Sedan ₹3,200 all-inclusive from any OMR pickup point. Sholinganallur to Pondicherry takes about 2.5 hours." },
       { question: "Can I book cabs for late night IT shift drops on OMR?", answer: "Yes, City Cabs operates 24/7 on OMR with special rates for IT shift drops and pickups. Corporate billing available." }
     ],
     latitude: 12.9010,
@@ -177,7 +177,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Pallavaram"
     ],
     popularRoutes: [
-      { destination: "Pondicherry", distance: "140 km", fare: "₹2,800" },
+      { destination: "Pondicherry", distance: "140 km", fare: "₹3,200" },
       { destination: "Madurai", distance: "450 km", fare: "₹8,500" },
       { destination: "Trichy", distance: "320 km", fare: "₹6,200" },
       { destination: "Chennai Airport", distance: "8 km", fare: "₹400" }
@@ -235,13 +235,13 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Mahabalipuram"
     ],
     popularRoutes: [
-      { destination: "Pondicherry", distance: "100-160 km", fare: "₹2,500-3,200" },
+      { destination: "Pondicherry", distance: "100-160 km", fare: "₹3,200" },
       { destination: "Mahabalipuram", distance: "20-60 km", fare: "₹600-1,500" },
       { destination: "Chennai Airport", distance: "20-40 km", fare: "₹700-1,200" },
       { destination: "Auroville", distance: "120-150 km", fare: "₹2,800-3,500" }
     ],
     faqs: [
-      { question: "What is the cab fare from ECR to Pondicherry?", answer: "Varies by pickup point: Thiruvanmiyur ₹3,000, Mahabalipuram ₹2,000. Scenic 2-3 hour drive along the coast." },
+      { question: "What is the cab fare from ECR to Pondicherry?", answer: "Sedan ₹3,200 all-inclusive from ECR pickup points such as Thiruvanmiyur. Scenic 2-3 hour drive along the coast." },
       { question: "Can I book a cab for ECR beach hopping?", answer: "Yes! Book half-day or full-day packages for visiting multiple ECR beaches, resorts, and Crocodile Bank. Starting ₹2,500." },
       { question: "Are cabs available from ECR resorts for airport transfers?", answer: "Yes, City Cabs serves all ECR resorts and beach properties. Pre-book for early morning or late night airport drops." }
     ],
@@ -265,7 +265,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     ],
     popularRoutes: [
       { destination: "Chennai Airport", distance: "8 km", fare: "₹350" },
-      { destination: "Pondicherry", distance: "150 km", fare: "₹3,000" },
+      { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" },
       { destination: "Bangalore", distance: "345 km", fare: "₹6,600" },
       { destination: "Vellore", distance: "140 km", fare: "₹2,700" }
     ],
@@ -295,7 +295,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     popularRoutes: [
       { destination: "Chennai Airport", distance: "18 km", fare: "₹650" },
       { destination: "Tirupati", distance: "140 km", fare: "₹3,400" },
-      { destination: "Pondicherry", distance: "165 km", fare: "₹3,300" },
+      { destination: "Pondicherry", distance: "165 km", fare: "₹3,200" },
       { destination: "Bangalore", distance: "355 km", fare: "₹6,800" }
     ],
     faqs: [
@@ -473,13 +473,13 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Indira Nagar"
     ],
     popularRoutes: [
-      { destination: "Pondicherry", distance: "140 km", fare: "₹2,900" },
+      { destination: "Pondicherry", distance: "140 km", fare: "₹3,200" },
       { destination: "Mahabalipuram", distance: "45 km", fare: "₹1,200" },
       { destination: "Chennai Airport", distance: "18 km", fare: "₹650" },
       { destination: "Auroville", distance: "135 km", fare: "₹3,200" }
     ],
     faqs: [
-      { question: "What is the cab fare from Thiruvanmiyur to Pondicherry?", answer: "Sedan fare ₹2,900-3,400. Scenic ECR route takes 2.5-3 hours. SUV fare ₹4,200-4,800." },
+      { question: "What is the cab fare from Thiruvanmiyur to Pondicherry?", answer: "Sedan ₹3,200, SUV ₹4,800 — all-inclusive. Scenic ECR route takes 2.5-3 hours." },
       { question: "Can I book a cab from Thiruvanmiyur to Mahabalipuram?", answer: "Yes, one-way fare ₹1,200-1,500. Perfect for day trips to shore temple and monuments." },
       { question: "Are airport cabs available from Thiruvanmiyur?", answer: "Yes, airport transfer ₹600-800. Pre-book for early morning/late night flights." }
     ],
@@ -502,13 +502,13 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "2nd Avenue"
     ],
     popularRoutes: [
-      { destination: "Pondicherry", distance: "150 km", fare: "₹3,000" },
+      { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" },
       { destination: "Mahabalipuram", distance: "50 km", fare: "₹1,300" },
       { destination: "Chennai Airport", distance: "17 km", fare: "₹600" },
       { destination: "Yelagiri", distance: "220 km", fare: "₹4,400" }
     ],
     faqs: [
-      { question: "How to book a cab from Besant Nagar to Pondicherry?", answer: "Call +91 8428297982. Besant Nagar to Pondicherry sedan fare ₹3,000-3,500. ECR scenic route recommended." },
+      { question: "How to book a cab from Besant Nagar to Pondicherry?", answer: "Call +91 8428297982. Besant Nagar to Pondicherry sedan fare ₹3,200 all-inclusive. ECR scenic route recommended." },
       { question: "Are cabs available from Elliot's Beach area?", answer: "Yes, City Cabs serves all Besant Nagar areas including Elliot's Beach 24/7. Beach-side hotel pickups available." },
       { question: "What is the airport taxi fare from Besant Nagar?", answer: "Airport transfer costs ₹550-750. Quick 30-35 minute ride via Adyar." }
     ],
@@ -532,7 +532,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     ],
     popularRoutes: [
       { destination: "Chennai Airport", distance: "14 km", fare: "₹550" },
-      { destination: "Pondicherry", distance: "140 km", fare: "₹2,900" },
+      { destination: "Pondicherry", distance: "140 km", fare: "₹3,200" },
       { destination: "Mahabalipuram", distance: "40 km", fare: "₹1,100" },
       { destination: "Bangalore", distance: "340 km", fare: "₹6,500" }
     ],
@@ -561,7 +561,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     ],
     popularRoutes: [
       { destination: "Chennai Airport", distance: "13 km", fare: "₹500" },
-      { destination: "Pondicherry", distance: "145 km", fare: "₹3,000" },
+      { destination: "Pondicherry", distance: "145 km", fare: "₹3,200" },
       { destination: "Mahabalipuram", distance: "35 km", fare: "₹950" },
       { destination: "Tirupati", distance: "145 km", fare: "₹3,500" }
     ],
@@ -590,13 +590,13 @@ export const chennaiLocalities: ChennaiLocality[] = [
     ],
     popularRoutes: [
       { destination: "Chennai Airport", distance: "11 km", fare: "₹450" },
-      { destination: "Pondicherry", distance: "150 km", fare: "₹3,100" },
+      { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" },
       { destination: "Mahabalipuram", distance: "40 km", fare: "₹1,100" },
       { destination: "Bangalore", distance: "335 km", fare: "₹6,400" }
     ],
     faqs: [
       { question: "Are cabs available from Medavakkam to Chennai Airport?", answer: "Yes, airport transfer ₹400-550. Quick 20-25 minute ride via Velachery." },
-      { question: "What is the taxi fare from Medavakkam to Pondicherry?", answer: "Sedan fare ₹3,100-3,600. Journey takes 3 hours via OMR-ECR." },
+      { question: "What is the taxi fare from Medavakkam to Pondicherry?", answer: "Sedan fare ₹3,200 all-inclusive. Journey takes 3 hours via OMR-ECR." },
       { question: "Can I book round trip cabs from Medavakkam?", answer: "Yes, round trip packages available with 250km/day minimum. Driver accommodation included." }
     ],
     latitude: 12.9200,
@@ -619,7 +619,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     ],
     popularRoutes: [
       { destination: "Chennai Airport", distance: "18 km", fare: "₹700" },
-      { destination: "Pondicherry", distance: "125 km", fare: "₹2,700" },
+      { destination: "Pondicherry", distance: "125 km", fare: "₹3,200" },
       { destination: "Mahabalipuram", distance: "25 km", fare: "₹700" },
       { destination: "Bangalore", distance: "330 km", fare: "₹6,300" }
     ],
@@ -648,7 +648,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     ],
     popularRoutes: [
       { destination: "Chennai Airport", distance: "5 km", fare: "₹300" },
-      { destination: "Pondicherry", distance: "145 km", fare: "₹2,900" },
+      { destination: "Pondicherry", distance: "145 km", fare: "₹3,200" },
       { destination: "Tirupati", distance: "130 km", fare: "₹3,200" },
       { destination: "Madurai", distance: "450 km", fare: "₹8,500" }
     ],
@@ -766,7 +766,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     ],
     popularRoutes: [
       { destination: "Chennai Airport", distance: "14 km", fare: "₹550" },
-      { destination: "Pondicherry", distance: "155 km", fare: "₹3,100" },
+      { destination: "Pondicherry", distance: "155 km", fare: "₹3,200" },
       { destination: "Tirupati", distance: "140 km", fare: "₹3,400" },
       { destination: "Rameshwaram", distance: "550 km", fare: "₹10,500" }
     ],
@@ -826,7 +826,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     ],
     popularRoutes: [
       { destination: "Chennai Airport", distance: "13 km", fare: "₹500" },
-      { destination: "Pondicherry", distance: "155 km", fare: "₹3,100" },
+      { destination: "Pondicherry", distance: "155 km", fare: "₹3,200" },
       { destination: "Tirupati", distance: "140 km", fare: "₹3,400" },
       { destination: "Ooty", distance: "530 km", fare: "₹9,500" }
     ],
