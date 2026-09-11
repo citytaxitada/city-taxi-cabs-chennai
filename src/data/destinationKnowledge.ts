@@ -82,7 +82,7 @@ export const destinationKnowledge: Record<string, DestinationKnowledge> = {
       teaStops: ["Muttukadu boat house cafe (km 36)", "ECR tea estate Kalpakkam (km 70)"],
     },
     overview: {
-      summary: "Pondicherry (Puducherry) is a former French colony 165 km south of Chennai famed for its colonial French Quarter, Auroville, Promenade Beach and Sri Aurobindo Ashram. The drive via ECR hugs the Bay of Bengal coastline through Mahabalipuram and Marakkanam.",
+      summary: "Pondicherry (Puducherry) is a former French colony 150 km south of Chennai famed for its colonial French Quarter, Auroville, Promenade Beach and Sri Aurobindo Ashram. The drive via ECR hugs the Bay of Bengal coastline through Mahabalipuram and Marakkanam.",
       history: "French sovereignty from 1674 to 1954 left mustard-yellow heritage villas, French-named streets like Rue Romain Rolland, and bilingual signboards still in use today.",
       weatherGuide: "October to March: 22-30°C, ideal for cycling and beach walks. April to June: 32-38°C, humid; restrict outdoor sightseeing to early morning and evenings. July to September: south-west monsoon brings rain showers — pleasant for cafes but unsuitable for beach activities.",
       roadCondition: "ECR is 4-lane divided highway with smooth tarmac, well-lit through Mahabalipuram. NH32 alternate is 6-lane and faster during ECR weekend congestion.",
@@ -99,7 +99,7 @@ export const destinationKnowledge: Record<string, DestinationKnowledge> = {
     ],
     connectivity: {
       nearestRailway: "Puducherry Railway Station (PDY) — 5 km from beach, limited express trains. Villupuram Junction (VM) 38 km away has more options.",
-      nearestAirport: "Chennai International (MAA) is the practical airport (165 km, 3.5 hrs by cab). Pondicherry Airport (PNY) has limited regional flights only.",
+      nearestAirport: "Chennai International (MAA) is the practical airport (150 km from Chennai city, 3.5 hrs by cab). Pondicherry Airport (PNY) has limited regional flights only.",
       busTerminal: "New Bus Stand on Maraimalai Adigal Salai — TNSTC + Express buses to Chennai every 30 min.",
     },
     travelTips: {
@@ -769,7 +769,7 @@ export const destinationKnowledge: Record<string, DestinationKnowledge> = {
     faqs: [
       { question: "What is the dress code at Thillai Nataraja Temple?", answer: "Traditional — men MUST wear dhoti (no shorts or pants permitted in sanctum). Women: saree, half-saree, or salwar-kameez. Dhotis available for rent at temple gate ₹50." },
       { question: "What is the special significance of Chidambaram temple?", answer: "Thillai Nataraja Temple is the Sky element (Akasha Lingam) among the 5 Panchabhoota Sthalas. The Chit Sabha (Hall of Consciousness) houses the formless Akasha Lingam — visible only as empty space behind a curtain (Chidambara Rahasyam)." },
-      { question: "Can we combine Chidambaram with Pondicherry?", answer: "Yes — Chennai → Pondicherry (165 km) → Chidambaram (60 km further south, 1.5 hrs) → return same day or overnight at Pondicherry. 2-day package recommended." },
+      { question: "Can we combine Chidambaram with Pondicherry?", answer: "Yes — Chennai → Pondicherry (150 km) → Chidambaram (60 km further south, 1.5 hrs) → return same day or overnight at Pondicherry. 2-day package recommended." },
       { question: "Is Pichavaram mangrove worth visiting?", answer: "Yes — India's 2nd-largest mangrove forest (15 km from Chidambaram). Boat rides ₹300/person, 1-1.5 hours, navigate dense mangrove channels. Best Oct-Feb (cooler). Carry water + sunscreen." },
       { question: "What is the best time for darshan?", answer: "Early morning 6-8 AM has fewest crowds and ritual abhishekam at 8 AM. Avoid noon closure (12 PM-5 PM). Evening Arati at 9 PM is highly recommended." },
       { question: "Is photography allowed inside the temple?", answer: "Outdoor courtyards: yes. Inner sanctum + Chit Sabha: NO. Phone deposit at gate (free)." },

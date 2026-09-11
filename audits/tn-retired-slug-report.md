@@ -1,6 +1,6 @@
 # Retired Tamil Nadu Slugs — Classification Report
 
-Generated: 2026-08-15
+Generated: 2026-09-11
 
 | Metric | Count |
 | --- | --- |

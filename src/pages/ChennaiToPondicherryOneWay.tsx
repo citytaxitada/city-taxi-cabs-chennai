@@ -19,19 +19,23 @@ import { Car, Phone, MessageCircle, MapPin, Clock, IndianRupee, CheckCircle, Rou
 import { buildBrand, buildTripSchema, SITE_IMAGE } from "@/data/pondySchemaHelpers";
 import { buildGbpLocalBusiness } from "@/lib/gbpLocalBusiness";
 import { serializeGraph } from "@/lib/schemaSerializer";
+import { pondicherryForwardCopy } from "@/data/commercialCopy";
 
 const Footer = lazy(() => import("@/components/Footer"));
+
+// Owner-pinned published authority (canonicalFacts.ts → commercialCopy.ts).
+const pondy = pondicherryForwardCopy!;
 
 const slug = "chennai-to-pondicherry-one-way-taxi";
 const pageUrl = `https://cabschennai.in/${slug}`;
 const pageTitle = "Chennai to Pondicherry One Way Taxi ₹3,200 | All-Inclusive";
-const pageDescription = "Chennai to Pondicherry one way drop taxi — Sedan ₹3,200, SUV ₹4,500 all-inclusive (toll, tax, driver bata). 150 km via ECR. Instant WhatsApp booking, 24/7.";
+const pageDescription = "Chennai to Pondicherry one way drop taxi — Sedan ₹3,200, SUV ₹4,800 all-inclusive (toll, tax, driver bata). 150 km via ECR. Instant WhatsApp booking, 24/7.";
 
 const faqs = [
-  { q: "What is the exact one-way drop fare from Chennai to Pondicherry?", a: "Sedan (Swift Dzire, Etios, Aura, Ciaz) is ₹3,200 and SUV (Innova, Crysta, Ertiga, Rumion) is ₹4,500 — both fully inclusive of toll, GST and driver bata. No hidden surcharges, no per-kilometre meter once the trip is confirmed." },
+  { q: "What is the exact one-way drop fare from Chennai to Pondicherry?", a: "Sedan (Swift Dzire, Etios, Aura, Ciaz) is ₹3,200, SUV (Ertiga, Rumion) is ₹4,800 and Innova Crysta is ₹5,500 — both fully inclusive of toll, GST and driver bata. No hidden surcharges, no per-kilometre meter once the trip is confirmed." },
   { q: "Why is one-way cheaper than round trip from Chennai to Pondicherry?", a: "A one-way drop taxi charges only for the outbound 150 km. The empty return leg is covered by the operator on the back-haul, so you save roughly 40–45% compared to a same-day round-trip booking." },
   { q: "How many hours does the one-way Chennai to Pondicherry drive take?", a: "3 to 3.5 hours via East Coast Road (ECR / SH-49) covering 150 km. NH-32 via Tindivanam is 165 km and slightly faster in off-peak hours. Drivers pick the faster route based on live Google Maps traffic." },
-  { q: "Are tolls and driver allowance included in ₹3,200?", a: "Yes. The ₹3,200 sedan fare and ₹4,500 SUV fare are all-inclusive — Marakkanam toll, ECR road tax and the standard driver bata are already built in. You pay the quoted amount, nothing extra." },
+  { q: "Are tolls and driver allowance included in ₹3,200?", a: "Yes. The ₹3,200 sedan, ₹4,800 SUV and ₹5,500 Innova Crysta fares are all-inclusive — Marakkanam toll, ECR road tax and the standard driver bata are already built in. You pay the quoted amount, nothing extra." },
   { q: "Can I get pickup from anywhere in Chennai?", a: "Yes. Door-to-door pickup is included from any address inside Chennai city limits — Anna Nagar, T. Nagar, OMR, Velachery, Tambaram, Porur, ECR, Adyar, Mylapore, Guindy, Kilpauk, Sholinganallur and 30+ pickup zones. Airport pickup (MAA) is also available without surcharge." },
   { q: "What happens if my drop point in Pondicherry is outside the city?", a: "Drops up to 10 km beyond the official Pondicherry city limit (covering Auroville, Chunnambar, Serenity Beach, Kalapet, JIPMER) are included. Beyond that we charge a transparent ₹15/km extra, confirmed before pickup." },
   { q: "Do you offer one-way taxi from Chennai Airport directly to Pondicherry hotels?", a: "Yes — most international travellers book the airport (MAA) → Pondicherry hotel one-way. Flight monitoring is available for applicable pre-booked bookings; the driver meets you with a name placard at the current airport pickup point, with 60 minutes of free waiting for international flights." },
@@ -81,10 +85,11 @@ const ChennaiToPondicherryOneWay = () => {
         ],
         offers: [
           { "@type": "Offer", name: "Sedan one-way drop (all-inclusive)", price: "3200", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
-          { "@type": "Offer", name: "SUV one-way drop (all-inclusive)", price: "4500", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
+          { "@type": "Offer", name: "SUV one-way drop (all-inclusive)", price: "4800", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
+          { "@type": "Offer", name: "Innova Crysta one-way drop (all-inclusive)", price: "5500", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
         ],
       },
-      buildTripSchema(pageUrl, { from: "Chennai", to: "Pondicherry", distance: "150 km", price: "3200", subjectOf: `${pageUrl}#service` }),
+      buildTripSchema(pageUrl, { from: "Chennai", to: "Pondicherry", distance: pondy.distanceText, price: String(pondy.sedan), subjectOf: `${pageUrl}#service` }),
       {
         "@type": "HowTo",
         "@id": `${pageUrl}#howto`,
@@ -92,7 +97,7 @@ const ChennaiToPondicherryOneWay = () => {
         totalTime: "PT2M",
         step: [
           { "@type": "HowToStep", position: 1, name: "Enter trip details", text: "Pick Chennai pickup point and Pondicherry drop address, choose date and time." },
-          { "@type": "HowToStep", position: 2, name: "Select vehicle", text: "Choose Sedan ₹3,200 or SUV ₹4,500 — both all-inclusive of toll, tax and driver bata." },
+          { "@type": "HowToStep", position: 2, name: "Select vehicle", text: "Choose Sedan ₹3,200, SUV ₹4,800 or Innova Crysta ₹5,500 — all-inclusive of toll, tax and driver bata." },
           { "@type": "HowToStep", position: 3, name: "Confirm on WhatsApp", text: "Receive driver and vehicle details on WhatsApp within 2 minutes. Pay after the trip ends." },
         ],
       },
@@ -140,7 +145,7 @@ const ChennaiToPondicherryOneWay = () => {
                 <aside role="note" aria-label="Quick answer" className="speakable-answer not-prose my-4 rounded-lg border border-primary/20 bg-primary/5 px-4 py-3 text-left">
                   <p className="text-base leading-relaxed">
                     <span className="font-semibold text-primary">Quick answer: </span>
-                    Chennai to Pondicherry one-way drop taxi is <strong>₹3,200 (Sedan) or ₹4,500 (SUV)</strong>, fully inclusive of toll, GST and driver bata. The 150 km journey on East Coast Road takes 3 to 3.5 hours. Book in under 2 minutes on WhatsApp; pay after the trip.
+                    Chennai to Pondicherry one-way drop taxi is <strong>₹3,200 (Sedan), ₹4,800 (SUV) or ₹5,500 (Innova Crysta)</strong>, fully inclusive of toll, GST and driver bata. The 150 km journey on East Coast Road takes 3 to 3.5 hours. Book in under 2 minutes on WhatsApp; pay after the trip.
                   </p>
                 </aside>
                 <div className="flex flex-wrap justify-center gap-3 mb-6">
@@ -194,9 +199,15 @@ const ChennaiToPondicherryOneWay = () => {
                           <TableCell className="hidden md:table-cell text-xs">Toll · GST · Driver bata</TableCell>
                         </TableRow>
                         <TableRow>
-                          <TableCell className="font-medium">SUV — Innova, Crysta, Ertiga, Rumion</TableCell>
+                          <TableCell className="font-medium">SUV — Ertiga, Rumion, Innova</TableCell>
                           <TableCell>6 – 7 passengers</TableCell>
-                          <TableCell className="font-bold text-primary text-lg">₹4,500</TableCell>
+                          <TableCell className="font-bold text-primary text-lg">₹4,800</TableCell>
+                          <TableCell className="hidden md:table-cell text-xs">Toll · GST · Driver bata</TableCell>
+                        </TableRow>
+                        <TableRow>
+                          <TableCell className="font-medium">Innova Crysta</TableCell>
+                          <TableCell>6 – 7 passengers</TableCell>
+                          <TableCell className="font-bold text-primary text-lg">₹5,500</TableCell>
                           <TableCell className="hidden md:table-cell text-xs">Toll · GST · Driver bata</TableCell>
                         </TableRow>
                       </TableBody>

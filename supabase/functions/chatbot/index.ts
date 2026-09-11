@@ -179,7 +179,7 @@ Chennai to Gummidipoondi: 55 km, 1-1.5 hrs | Sedan 2220-2500 | SUV 3220-3600
 
 *** Medium Distance (100-200 km) ***
 Chennai to Tirupati: 135 km, 2.5-3 hrs | Sedan 2500-3200 | SUV 3500-4200
-Chennai to Pondicherry: 150 km, 3-3.5 hrs | Sedan 2800-3000 | SUV 3700-3900
+Chennai to Pondicherry: 150 km, 3-3.5 hrs | Sedan 3200 | SUV 4800 | Innova Crysta 5500 (one-way, all-inclusive, no hidden charges)
 Chennai to Vellore: 140 km, 2.5-3 hrs | Sedan 2600-3200 | SUV 3600-4200
 Chennai to Nellore: 180 km, 3-3.5 hrs | Sedan 3000-3600 | SUV 4200-5000
 Chennai to Sullurupeta: 100 km, 2-2.5 hrs | Sedan 2220-2800 | SUV 3220-3800

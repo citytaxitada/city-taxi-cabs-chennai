@@ -1,6 +1,6 @@
 # Indexation Priority Audit (Patch 6)
 
-Generated: 2026-08-15T08:55:17.063Z
+Generated: 2026-09-11T06:55:06.749Z
 Total URLs across sitemaps: **172**
 
 | Tier | Count | Description |
