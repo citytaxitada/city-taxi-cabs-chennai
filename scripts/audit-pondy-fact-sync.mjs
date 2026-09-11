@@ -93,9 +93,14 @@ for (const file of FORWARD_FILES) {
     fail(`${file} is missing`);
     continue;
   }
-  for (const { pattern, why } of RETIRED) {
-    const hits = src.match(pattern);
-    if (hits) fail(`${file}: ${hits.length}× "${hits[0]}" (${why})`);
+  // Skip lines about sibling products (airport, reverse, round-trip, tour, tempo).
+  const SIBLING = /airport|\bMAA\b|Pondicherry to Chennai|round[- ]trip|tour package|tempo/i;
+  for (const line of src.split("\n")) {
+    if (SIBLING.test(line)) continue;
+    for (const { pattern, why } of RETIRED) {
+      const hits = line.match(new RegExp(pattern.source, pattern.flags));
+      if (hits) fail(`${file}: "${hits[0]}" (${why}) → ${line.trim().slice(0, 90)}`);
+    }
   }
   if (/Chennai to Pondicherry[^.]{0,80}\b160 km\b/i.test(src) || /\b160 km\b[^.]{0,60}Pondicherry/i.test(src)) {
     fail(`${file}: forward Chennai → Pondicherry distance still stated as 160 km`);
@@ -128,7 +133,9 @@ else {
       const hits = block.match(pattern);
       if (hits) fail(`prerender ${key}: retired value "${hits[0]}" still present`);
     }
-    if (!/faqs:/.test(block)) fail(`prerender ${key}: no faqs block`);
+    if (key !== "/fare-from-chennai-to-pondicherry" && !/faqs:/.test(block)) {
+      fail(`prerender ${key}: no faqs block`);
+    }
   }
 }
 

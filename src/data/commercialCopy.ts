@@ -75,8 +75,7 @@ export function getPublishedRouteCopy(routeId: string): PublishedRouteCopy | nul
 
 /**
  * The single published authority for the forward Chennai → Pondicherry leg.
- * Owner-confirmed: 150 km, Sedan ₹3,200 / SUV ₹4,800 / Innova Crysta ₹5,500,
- * one-way, all-inclusive.
+ * All figures are read from the owner-confirmed pin — none are written here.
  *
  * Reverse (Pondicherry → Chennai), MAA → Pondicherry, round-trip, tour package
  * and Tempo fares are SEPARATE commercial products and are NOT derived here.
