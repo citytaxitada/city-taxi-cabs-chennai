@@ -144,7 +144,7 @@ const faqs = [
   },
   {
     question: "How much does a cab from Chennai to Pondicherry cost?",
-    answer: "Chennai to Pondicherry cab fare ranges from ₹3,000-₹3,500 for Sedan, ₹4,500-₹4,800 for SUV, and ₹11,600-₹12,000 for Maxi Cab. The journey covers 150km and takes approximately 3 hours via ECR or OMR route. We recommend the scenic East Coast Road for beautiful views."
+    answer: "Chennai to Pondicherry one-way cab fare is ₹3,200 for Sedan, ₹4,800 for SUV and ₹5,500 for Innova Crysta — inclusive of all charges, no hidden charges. The journey covers 150km and takes approximately 3 hours via ECR or OMR route. We recommend the scenic East Coast Road for beautiful views."
   },
   {
     question: "What is the best cab service in Chennai for outstation travel?",
