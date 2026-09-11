@@ -28,7 +28,7 @@ export interface PublishedRouteCopy {
   sedanText: string;
   suvText: string;
   crystaText: string;
-  /** "150 km" */
+  /** Formatted published distance, e.g. `"150 km"`. */
   distanceText: string;
   /** "Sedan ₹3,200, SUV ₹4,800, Innova Crysta ₹5,500" */
   fareSentence: string;

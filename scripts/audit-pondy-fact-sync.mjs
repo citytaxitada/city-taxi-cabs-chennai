@@ -79,8 +79,9 @@ const copy = read("src/data/commercialCopy.ts");
 if (!copy) fail("src/data/commercialCopy.ts is missing");
 else {
   if (!/from "\.\/canonicalFacts"/.test(copy)) fail("commercialCopy.ts does not read canonicalFacts.ts");
+  const codeOnly = copy.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
   for (const n of [3200, 4800, 5500, 150]) {
-    if (new RegExp(`\\b${n}\\b`).test(copy)) {
+    if (new RegExp(`\\b${n}\\b`).test(codeOnly)) {
       fail(`commercialCopy.ts hardcodes ${n} — it must derive every value from canonicalFacts.ts`);
     }
   }
