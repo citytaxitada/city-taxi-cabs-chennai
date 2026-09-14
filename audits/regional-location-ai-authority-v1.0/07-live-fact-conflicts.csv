@@ -1,0 +1,35 @@
+severity,location,surface,conflictType,observed,authoritySays,resolution
+P0,Ponneri,src/lib/mcp/serviceLocations.ts,COVERAGE_CLAIM_WITHOUT_AUTHORITY,"exposed as MCP ""service location"" (owner_provided, verifiedAt=null)","regionalIntents.unclaimedIntentCandidates → NOT_CLAIMED (no canonical route, no first-party evidence)",OWNER_DECISION_REQUIRED
+P0,Ponneri,src/lib/mcp/serviceLocations.ts,MCP_LOCATION_WITHOUT_AUTHORITY_NODE,service location / owner_provided / verifiedAt=null,NOT_CLAIMED,OWNER_DECISION_REQUIRED
+P2,South India,src/components/PopularRoutes.tsx,BLANKET_COVERAGE_WORDING,across South India,regionalAuthority.notClaimed#gap:south-india-blanket,REPAIR_CANDIDATE
+P2,South India,src/components/Services.tsx,BLANKET_COVERAGE_WORDING,across South India,regionalAuthority.notClaimed#gap:south-india-blanket,REPAIR_CANDIDATE
+P2,South India,src/components/VoiceAssistant.tsx,BLANKET_COVERAGE_WORDING,across South India,regionalAuthority.notClaimed#gap:south-india-blanket,REPAIR_CANDIDATE
+P2,South India,src/data/blogPosts.ts,BLANKET_COVERAGE_WORDING,across South India,regionalAuthority.notClaimed#gap:south-india-blanket,REPAIR_CANDIDATE
+P2,South India,src/data/chennaiLocalities.ts,BLANKET_COVERAGE_WORDING,across South India,regionalAuthority.notClaimed#gap:south-india-blanket,REPAIR_CANDIDATE
+P2,South India,src/data/routeDetails.ts,BLANKET_COVERAGE_WORDING,across South India,regionalAuthority.notClaimed#gap:south-india-blanket,REPAIR_CANDIDATE
+P2,South India,src/pages/About.tsx,BLANKET_COVERAGE_WORDING,across South India,regionalAuthority.notClaimed#gap:south-india-blanket,REPAIR_CANDIDATE
+P1,corridor towns,src/pages/Contact.tsx,BRANCH_WORDING_RISK,Branch Office,"regionalIntents.NEAR_ME_DISCLAIMER — no local office, fleet base or address outside Chennai (Sri City operations point excepted)",MANUAL_REVIEW
+P2,South India,src/pages/LuxuryCarRental.tsx,BLANKET_COVERAGE_WORDING,across South India,regionalAuthority.notClaimed#gap:south-india-blanket,REPAIR_CANDIDATE
+P2,South India,src/pages/ServicesPage.tsx,BLANKET_COVERAGE_WORDING,across South India,regionalAuthority.notClaimed#gap:south-india-blanket,REPAIR_CANDIDATE
+P2,South India,src/pages/Sullurupeta.tsx,BLANKET_COVERAGE_WORDING,across South India,regionalAuthority.notClaimed#gap:south-india-blanket,REPAIR_CANDIDATE
+P0,South India,"index.html (site-wide entity graph, published on every page)",AREASERVED_WITHOUT_AUTHORITY,"declared in a site-wide areaServed list as ""South India""",regionalAuthority.notClaimed#gap:south-india-blanket — blanket coverage never claimed,OWNER_DECISION_REQUIRED
+P1,Chennai to Nellore service corridor,"index.html (site-wide entity graph, published on every page)",AREASERVED_WITHOUT_AUTHORITY,"declared in a site-wide areaServed list as ""Chennai to Nellore service corridor""",no matching ACTIVE regionalAuthority node,MANUAL_REVIEW
+P0,Kavaraipettai,"index.html (site-wide entity graph, published on every page)",AREASERVED_WITHOUT_AUTHORITY,"declared in a site-wide areaServed list as ""Kavaraipettai""",regionalIntents.unclaimedIntentCandidates → NOT_CLAIMED,OWNER_DECISION_REQUIRED
+P0,Ponneri,"index.html (site-wide entity graph, published on every page)",AREASERVED_WITHOUT_AUTHORITY,"declared in a site-wide areaServed list as ""Ponneri""",regionalIntents.unclaimedIntentCandidates → NOT_CLAIMED,OWNER_DECISION_REQUIRED
+P1,Redhills,"index.html (site-wide entity graph, published on every page)",AREASERVED_WITHOUT_AUTHORITY,"declared in a site-wide areaServed list as ""Redhills""",no matching ACTIVE regionalAuthority node,MANUAL_REVIEW
+P1,Meenambakkam,"index.html (site-wide entity graph, published on every page)",AREASERVED_WITHOUT_AUTHORITY,"declared in a site-wide areaServed list as ""Meenambakkam""",no matching ACTIVE regionalAuthority node,MANUAL_REVIEW
+P1,Gudur,"index.html (site-wide entity graph, published on every page)",AREASERVED_WITHOUT_AUTHORITY,"declared in a site-wide areaServed list as ""Gudur""",no matching ACTIVE regionalAuthority node,MANUAL_REVIEW
+P0,Ponneri,index.html #servicearea GeoShape (site-wide),SERVICE_POLYGON_WITHOUT_AUTHORITY,named inside the published service-polygon description,regionalIntents.unclaimedIntentCandidates → NOT_CLAIMED,OWNER_DECISION_REQUIRED
+P0,Gudur,index.html #servicearea GeoShape (site-wide),SERVICE_POLYGON_WITHOUT_AUTHORITY,named inside the published service-polygon description,no matching ACTIVE regionalAuthority node,OWNER_DECISION_REQUIRED
+P1,Ponneri,https://cabschennai.in/ (published HTML),UNCLAIMED_LOCATION_PUBLISHED,Ponneri named on a published surface,regionalIntents.unclaimedIntentCandidates → NOT_CLAIMED,OWNER_DECISION_REQUIRED
+P1,Ponneri,https://cabschennai.in/airport-transfers (published HTML),UNCLAIMED_LOCATION_PUBLISHED,Ponneri named on a published surface,regionalIntents.unclaimedIntentCandidates → NOT_CLAIMED,OWNER_DECISION_REQUIRED
+P1,Ponneri,https://cabschennai.in/sri-city (published HTML),UNCLAIMED_LOCATION_PUBLISHED,Ponneri named on a published surface,regionalIntents.unclaimedIntentCandidates → NOT_CLAIMED,OWNER_DECISION_REQUIRED
+P1,Ponneri,https://cabschennai.in/sullurupeta (published HTML),UNCLAIMED_LOCATION_PUBLISHED,Ponneri named on a published surface,regionalIntents.unclaimedIntentCandidates → NOT_CLAIMED,OWNER_DECISION_REQUIRED
+P1,Ponneri,https://cabschennai.in/chennai-to-sricity-taxi (published HTML),UNCLAIMED_LOCATION_PUBLISHED,Ponneri named on a published surface,regionalIntents.unclaimedIntentCandidates → NOT_CLAIMED,OWNER_DECISION_REQUIRED
+P1,Ponneri,https://cabschennai.in/sricity-to-chennai-taxi (published HTML),UNCLAIMED_LOCATION_PUBLISHED,Ponneri named on a published surface,regionalIntents.unclaimedIntentCandidates → NOT_CLAIMED,OWNER_DECISION_REQUIRED
+P1,Ponneri,https://cabschennai.in/chennai-to-gummidipoondi-taxi (published HTML),UNCLAIMED_LOCATION_PUBLISHED,Ponneri named on a published surface,regionalIntents.unclaimedIntentCandidates → NOT_CLAIMED,OWNER_DECISION_REQUIRED
+P1,Ponneri,https://cabschennai.in/gummidipoondi-to-chennai-taxi (published HTML),UNCLAIMED_LOCATION_PUBLISHED,Ponneri named on a published surface,regionalIntents.unclaimedIntentCandidates → NOT_CLAIMED,OWNER_DECISION_REQUIRED
+P1,Ponneri,https://cabschennai.in/tada-to-chennai-taxi (published HTML),UNCLAIMED_LOCATION_PUBLISHED,Ponneri named on a published surface,regionalIntents.unclaimedIntentCandidates → NOT_CLAIMED,OWNER_DECISION_REQUIRED
+P1,Ponneri,https://cabschennai.in/chennai-to-nellore-taxi (published HTML),UNCLAIMED_LOCATION_PUBLISHED,Ponneri named on a published surface,regionalIntents.unclaimedIntentCandidates → NOT_CLAIMED,OWNER_DECISION_REQUIRED
+P1,Ponneri,https://cabschennai.in/locations (published HTML),UNCLAIMED_LOCATION_PUBLISHED,Ponneri named on a published surface,regionalIntents.unclaimedIntentCandidates → NOT_CLAIMED,OWNER_DECISION_REQUIRED
+P1,Ponneri,https://cabschennai.in/service-network (published HTML),UNCLAIMED_LOCATION_PUBLISHED,Ponneri named on a published surface,regionalIntents.unclaimedIntentCandidates → NOT_CLAIMED,OWNER_DECISION_REQUIRED
