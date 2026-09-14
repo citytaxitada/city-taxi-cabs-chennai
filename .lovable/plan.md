@@ -23,6 +23,33 @@ Being explicit up front, because several phases depend on access I do not have.
 Any AI-platform row in the deliverables will carry platform, query, date and retrieval mode,
 or be left blank. Nothing gets fabricated to fill a matrix.
 
+### Evidence-separation rules
+
+- Historical AI evidence already in `audits/` (ai-visibility, ai-citation-benchmark,
+  ai-authority, external-entity-authority, mcp-health) is reproduced only in a clearly
+  labelled HISTORICAL / NON-CURRENT section, preserving its original platform, query set,
+  date, methodology and stated limitations.
+- Historical evidence is never merged into, averaged with, or used to fill current
+  measurement cells. Current platform status stays UNMEASURED unless observed during this
+  audit or supplied by you.
+- GSC supplies City Cabs query/page performance only. Semrush supplies SERP competitors,
+  ranking context and estimated demand only. External competitor/retrieval evidence is
+  reported in its own tables, never blended with GSC rows.
+
+### P0 gating rule
+
+No new location page, content expansion, AI enhancement or entity optimization may be
+recommended until every P0 factual/entity contradiction on existing public surfaces is
+either resolved or explicitly classified. A new page is never proposed as a workaround for
+an unresolved authority conflict elsewhere on the site. Phase E therefore blocks Phase J:
+the roadmap will state this dependency per item.
+
+### Prohibited recommendations
+
+Mass location pages, fake branches, fake addresses, duplicate GBPs, blanket "South India"
+coverage, keyword stuffing, and "AI-only" schema are out of scope and will not appear in
+any output.
+
 ## Phase A — Repository authority trace
 
 Trace and map every producer of location/service-area identity: `businessFacts`,
@@ -55,8 +82,16 @@ Output: `03-location-truth-matrix.csv`.
 Build the full location × intent grid from your list (Chennai, MAA, Sri City,
 Gummidipoondi, Tada, Sullurupeta, Ponneri, Kavaraipettai, plus Nellore / Naidupeta /
 Gudur / Venkatagiri as drop-only), including spelling variants, "near me" variants and
-both directions. For each query: which page (if any) should own it, whether the intent
-is legitimate given the authority class, and current owner page if one exists.
+both directions.
+
+Columns: `query`, `location`, `queryIntent`, `businessMeaning`, `authorityClass`,
+`localTaxiIntent`, `serviceAreaIntent`, `routeIntent`, `airportIntent`, `railwayIntent`,
+`corporateIntent`, `pilgrimageIntent`, `currentOwnerPage`, `recommendedOwnerPage`,
+`shouldTarget`, `reason`.
+
+Intent vocabulary: LOCAL_TAXI, SERVICE_AREA, OUTSTATION, ROUTE, AIRPORT_TRANSFER,
+RAILWAY_TRANSFER, CORPORATE, INDUSTRIAL, TOURISM, PILGRIMAGE, NEAR_ME, UNSUPPORTED,
+AMBIGUOUS. AMBIGUOUS and UNSUPPORTED rows carry `shouldTarget = no` pending your decision.
 
 Output: `04-query-intent-matrix.csv`.
 
@@ -124,8 +159,14 @@ evidence that makes us authoritative, missing external signals, and which AI sys
 retrieve us (only where measured). Then P0/P1/P2/P3 with exact files each remediation
 would touch, plus explicit "do nothing — current architecture is correct" calls.
 
+The executive summary answers, per important location, in one table: what City Cabs
+truthfully claims, which search intent it should own, the exact page that owns it, the
+evidence proving the claim, what Google sees, what each AI system sees where measured, and
+the single change that would most improve discoverability without creating a geographic or
+entity contradiction.
+
 Output: `14-strategy.md`, `15-priority-roadmap.md`, `16-do-nothing.md`,
-and `00-executive-summary.md`.
+`17-historical-ai-evidence.md` (labelled non-current), and `00-executive-summary.md`.
 
 ## Technical notes
 
