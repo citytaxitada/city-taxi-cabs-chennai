@@ -1,112 +1,60 @@
-# Review Snippets — Audit Report (no changes made)
+# Review Snippet Policy Guard
 
-## Headline finding
+Approved scope: add a permanent check that protects the existing decision not
+to publish review or rating data in the site's search data. No review markup is
+added, nothing else changes.
 
-The site currently publishes **no review or rating data at all** in its search
-data — on any page, live. That is why Search Console first showed "Invalid"
-items falling to 0 and then "Valid" items falling as well: Google is slowly
-dropping items it can no longer find. This was a **deliberate earlier
-decision**, not a bug.
+## Audit result before building (evidence)
 
-The 4.8★ / 76 reviews shown on the site are **Google's own reviews**, hosted on
-the Google Business Profile. Google's own rules do not allow a business to
-republish those as its own review markup on its own site, and self-serving
-review markup for a local business is not eligible for review stars in search.
-Re-adding it would risk a structured-data manual action — a much bigger loss
-than the star ratings.
+- No page, data file, prerender block or the site-wide template emits Review,
+  AggregateRating, ratingValue or reviewCount. Live fetches of the homepage and
+  `/tariff` confirm it.
+- Search Console for the period the "Valid" count fell: clicks 405 → 506,
+  impressions 53,192 → 58,299, average position 12.4 → 11.3. No loss.
+- Conclusion: the decline is the expected result of a compliant clean-up.
 
-**Recommendation: no repair. Confirm the decision, add a guard, and move on.**
+Three places mention rating words but are **not** search markup, so the check
+will allow them and say why:
 
-## 1. What the data shows
+| Place | Why it is fine |
+|---|---|
+| `src/config/ratingConfig.ts` | the display-only 4.8★ / 76 constants |
+| Assistant business-reputation reply | plain data for the assistant, not search markup |
+| Admin report checklist | internal wording, not published |
 
-Search Console (connected property `https://cabschennai.in/`):
+One genuine judgement call, flagged rather than silently allowed: the hotel
+comparison page publishes each hotel's **star classification** (e.g. 5-star).
+That is a hotel category, not a customer review, and it matches what the page
+shows, so it stays and the check permits it narrowly.
 
-- Homepage: Submitted and indexed, canonical correct, last crawled 2026-09-13.
-- 2026-08-15 → 2026-09-11: 506 clicks, 58,299 impressions, avg position 11.3.
-- Previous 28 days: 405 clicks, 53,192 impressions, avg position 12.4.
-- So clicks **+101**, impressions **+5,107**, position **improved** across the
-  period the review items were disappearing.
+## What gets built
 
-Limitation to state plainly: Search Console's API does **not** expose the
-rich-result enhancement reports. Day-by-day historical Valid / Invalid Review
-snippet counts, issue names, validation start/end dates and example URLs
-**cannot be fetched programmatically** — only the export already in hand shows
-them. No timeline table is fabricated here.
+1. **New file `scripts/audit-review-snippets.mjs`** — fails the checks if
+   review or rating markup reappears anywhere in the project source (pages,
+   data, schema helpers, prerender generator, public files, site template) or
+   in the generated pages themselves, so it cannot be slipped in through a new
+   helper. It never reads Search Console and never fails because a Google count
+   moved.
+2. **Register it** in `scripts/audit-all.mjs`, right after the existing
+   rating-duplication check.
+3. **Short policy note** added to `src/config/ratingConfig.ts` recording that
+   the 4.8★ / 76 figure is a Google Business Profile signal, shown to visitors
+   only, deliberately not published as search markup — so nobody "fixes" the
+   Search Console count later by re-adding it.
 
-## 2. Invalid increase, or Valid decrease?
+## Untouched
 
-- A. Invalid did **not** increase — it went to 0.
-- B. Valid **decreased**, and the direction of travel is to 0.
-- C/D. The decline follows the removal of per-page rating markup; it is a
-  gradual decay as Google re-crawls each URL, not a step change.
-- E. It correlates with the schema de-duplication / entity-graph work
-  (`schemaSerializer.ts`, `entityGraph.ts`, `gbpLocalBusiness.ts`,
-  `ratingConfig.ts`), which fixed the "multiple aggregate ratings" and
-  "Invalid object type for field" errors that produced the Invalid peak.
-- F. Current state = **reduced markup coverage by design**, not invalid markup.
+Schema serializer, entity graph, local-business helper, pricing, booking,
+database, analytics, assistant/MCP, login, payments, canonical addresses,
+language tags, robots, page addresses, page structure, performance setup. No
+review markup added, no review collection feature built.
 
-## 3. Evidence
+## Validation to run
 
-- Repo-wide search for `aggregateRating`, `@type:"Review"`, `ratingValue`,
-  `reviewCount`, `itemReviewed`: no emitter remains in any page, component,
-  data file, prerender script or `index.html` graph.
-- Live fetch of `https://cabschennai.in/` and `/tariff`: zero matches for
-  `aggregateRating`, `ratingValue`, `reviewCount`, `Review`.
-- `src/config/ratingConfig.ts` states the policy explicitly: display-only,
-  never structured data, because the reviews are third-party (Google-hosted).
-- `src/lib/gbpLocalBusiness.ts` deliberately omits `aggregateRating`.
-- `scripts/audit-schema-rating-duplication.mjs` already fails the build if any
-  page re-introduces a rating or review node.
-- `schemaSerializer.ts` never strips review nodes — it only collapses
-  duplicate site-wide business/website entities. It is not the cause.
+Full test suite, schema validation check, rating-duplication check, the new
+review check, TypeScript check, production build, and the performance/bundle
+check that runs with the build.
 
-Prerender vs hydrated DOM parity: not a factor here — neither surface contains
-review markup, so there is nothing to diverge.
+## Next step
 
-## 4. Impact
-
-- Indexing: none — homepage indexed, crawl healthy.
-- Rankings / clicks / impressions: no loss visible; both improved.
-- Review stars in results: were never eligible anyway for this markup type.
-- AI answers and brand understanding: unaffected — the 4.8★/76 claim is still
-  visible on the page and on the linked Google Business Profile, which is the
-  source Google and AI systems actually trust.
-- Booking traffic: no risk identified.
-
-## 5. Root-cause classification
-
-**P2 — expected reporting effect of an intentional, compliant clean-up.**
-Confidence: high. No P0 or P1 defect found. Nothing to repair.
-
-## 6. What I propose doing (small, optional)
-
-Only if you want the position locked in permanently:
-
-1. Add `scripts/audit-review-snippets.mjs` — a standing check that fails on
-   real structural defects (duplicate review or rating nodes, a review with no
-   valid parent, missing `itemReviewed`, out-of-range `ratingValue`, a rating
-   count that disagrees with `ratingConfig.ts`, prerender/hydration mismatch,
-   review markup on an ineligible page type). It will **never** fail because a
-   Search Console count moved.
-2. Register it in `scripts/audit-all.mjs`.
-3. Record a short note in `ratingConfig.ts` explaining the Search Console
-   decline so nobody "fixes" it later by re-adding markup.
-
-Nothing else changes: no new pages, no schema additions, no fake reviews, no
-reviewCount inflation, no change to `schemaSerializer.ts`, pricing, booking,
-MCP, analytics, canonicals, robots or hreflang.
-
-Validation after that change: existing tests, schema validation audit, the
-rating-duplication audit, the new review audit, typecheck and production build.
-
-## 7. The only legitimate route to review stars
-
-If you do want star ratings in search results one day, the compliant path is
-first-party reviews collected on cabschennai.in — customers submitting reviews
-to us, shown visibly on the page, with the markup matching what is displayed.
-That is a product build, not a schema fix, and it is out of scope here.
-
-## Decision needed
-
-Do you want the standing guard script (item 6), or should I leave the code
-exactly as it is?
+This needs build mode to create the two script files and add the comment.
