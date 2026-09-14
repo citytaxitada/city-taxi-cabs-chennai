@@ -17,6 +17,7 @@ const SCRIPTS = [
   ["aeo-readiness", "scripts/audit-aeo-readiness.mjs"],
   ["route-content", "scripts/audit-route-content.mjs"],
   ["schema-rating", "scripts/audit-schema-rating-duplication.mjs"],
+  ["review-snippets", "scripts/audit-review-snippets.mjs"],
   ["tn-hub-linkgraph", "scripts/audit-tn-hub-linkgraph.mjs"],
   ["https", "scripts/audit-https.mjs"],
   ["indexation-priority", "scripts/audit-indexation-priority.mjs"],
