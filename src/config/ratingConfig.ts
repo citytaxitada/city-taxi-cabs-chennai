@@ -15,6 +15,19 @@
  *
  * When the GBP count changes, update it here and re-verify against the
  * profile — do not hardcode the number in components.
+ *
+ * POLICY NOTE — Search Console "Review snippets" decline is EXPECTED.
+ * Because this rating is a third-party Google Business Profile signal and is
+ * intentionally display-only, the site emits no Review / AggregateRating
+ * structured data. Google therefore drops the historical Review-snippet items
+ * and the "Valid" count trends to zero. That is the compliant state, not a
+ * defect: do NOT "fix" the count by re-adding review markup — self-serving
+ * LocalBusiness review markup is ineligible for review rich results and risks
+ * a structured-data manual action. `scripts/audit-review-snippets.mjs` fails
+ * the build if any such markup reappears. The only legitimate route to review
+ * rich results is first-party reviews collected and visibly displayed on
+ * cabschennai.in; if that is ever built, update this note and that audit
+ * together.
  */
 export const GOOGLE_RATING = {
   /** Average star rating shown on the Google Business Profile. */
