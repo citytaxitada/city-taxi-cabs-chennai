@@ -1,0 +1,20 @@
+path,primaryLocation,authorityClass,direction,primaryIntent,classification
+/airport-transfers,Chennai,CORE,HUB,AIRPORT_TRANSFER,KEEP
+/chennai-airport-drop-taxi,Chennai,CORE,HUB,AIRPORT_TRANSFER,KEEP
+/chennai-airport-to-pondicherry-taxi,Chennai,CORE,HUB,AIRPORT_TRANSFER,KEEP
+/chennai-airport-to-sri-city,Chennai,CORE,HUB,AIRPORT_TRANSFER,KEEP
+/gummidipoondi-to-chennai-taxi,Chennai,CORE,REVERSE,ROUTE,KEEP
+/locations,Chennai,CORE,HUB,SERVICE_AREA,KEEP
+/nellore-to-chennai-taxi,Chennai,CORE,REVERSE,ROUTE,KEEP
+/service-network,Chennai,CORE,HUB,SERVICE_AREA,KEEP
+/sri-city,Sri City,CORE_CORRIDOR,HUB,SERVICE_AREA,KEEP
+/sri-city-airport-transfer,Sri City,CORE_CORRIDOR,HUB,AIRPORT_TRANSFER,KEEP
+/sri-city-corporate-cab,Sri City,CORE_CORRIDOR,HUB,SERVICE_AREA,KEEP
+/sri-city-employee-transport,Sri City,CORE_CORRIDOR,HUB,SERVICE_AREA,KEEP
+/sri-city-executive-cab,Sri City,CORE_CORRIDOR,HUB,SERVICE_AREA,KEEP
+/sri-city-factory-visit-taxi,Sri City,CORE_CORRIDOR,HUB,SERVICE_AREA,KEEP
+/sri-city-vendor-transport,Sri City,CORE_CORRIDOR,HUB,SERVICE_AREA,KEEP
+/sricity-to-chennai-taxi,Chennai,CORE,REVERSE,ROUTE,KEEP
+/sullurupeta,Sullurupeta,CORE_CORRIDOR,HUB,SERVICE_AREA,KEEP
+/sullurupeta-to-chennai-taxi,Chennai,CORE,REVERSE,ROUTE,KEEP
+/tada-to-chennai-taxi,Chennai,CORE,REVERSE,ROUTE,KEEP

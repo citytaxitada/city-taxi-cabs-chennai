@@ -1,0 +1,916 @@
+location,file,producerKind,mentions,claimSource
+Chennai,src/data/reverseRouteContent.ts,data-layer,603,hardcoded-or-prose
+Chennai,scripts/vite-plugin-prerender.mjs,build/audit,435,hardcoded-or-prose
+Chennai,supabase/functions/mcp/index.ts,component/other,308,hardcoded-or-prose
+Chennai,src/data/districtKnowledge.ts,data-layer,286,hardcoded-or-prose
+Chennai,src/data/blogPosts.ts,data-layer,256,hardcoded-or-prose
+Chennai,src/config/seoConfig.ts,component/other,210,hardcoded-or-prose
+Chennai,public/sitemap-long-tail.xml,public-asset,195,hardcoded-or-prose
+Chennai,src/data/destinationKnowledge.ts,data-layer,168,hardcoded-or-prose
+Chennai,src/data/routeContent.ts,data-layer,161,hardcoded-or-prose
+Chennai,supabase/functions/chatbot/index.ts,component/other,147,hardcoded-or-prose
+Chennai,src/pages/Contact.tsx,page,139,hardcoded-or-prose
+Chennai,src/data/localityKnowledge.ts,data-layer,134,hardcoded-or-prose
+Chennai,src/App.tsx,component/other,115,hardcoded-or-prose
+Chennai,src/pages/SriCity.tsx,page,110,hardcoded-or-prose
+Chennai,src/pages/Tariff.tsx,page,107,hardcoded-or-prose
+Chennai,scripts/generate-sitemaps.mjs,build/audit,106,hardcoded-or-prose
+Chennai,src/data/chennaiLocalities.ts,data-layer,103,hardcoded-or-prose
+Chennai,src/data/allRoutes.ts,data-layer,102,hardcoded-or-prose
+Chennai,scripts/audit-ai-recommendation-v2026.mjs,build/audit,101,hardcoded-or-prose
+Chennai,src/pages/BookReliableCab.tsx,page,100,hardcoded-or-prose
+Chennai,public/llms.txt,public-asset,94,hardcoded-or-prose
+Chennai,public/sitemap-priority.xml,public-asset,94,hardcoded-or-prose
+Chennai,src/data/regionalAuthority.ts,data-layer,92,derived
+Chennai,index.html,component/other,87,hardcoded-or-prose
+Chennai,src/pages/ChennaiToPondicherryTaxi.tsx,page,83,derived
+Chennai,src/pages/Sullurupeta.tsx,page,82,hardcoded-or-prose
+Chennai,src/pages/Sitemap.tsx,page,79,hardcoded-or-prose
+Chennai,src/data/serviceNetworkContent.ts,data-layer,78,hardcoded-or-prose
+Chennai,src/pages/AirportTransfers.tsx,page,78,hardcoded-or-prose
+Chennai,src/pages/TravelGuide.tsx,page,73,hardcoded-or-prose
+Chennai,src/pages/About.tsx,page,67,hardcoded-or-prose
+Chennai,src/components/Services.tsx,component/other,61,hardcoded-or-prose
+Chennai,scripts/audit-core-service-visibility.mjs,build/audit,61,hardcoded-or-prose
+Chennai,src/pages/LocalityPage.tsx,page,59,hardcoded-or-prose
+Chennai,src/pages/TNLocationPage.tsx,page,58,hardcoded-or-prose
+Chennai,src/pages/HotelComparison.tsx,page,57,hardcoded-or-prose
+Chennai,src/pages/Locations.tsx,page,57,hardcoded-or-prose
+Chennai,supabase/functions/generate-location-content/index.ts,component/other,56,hardcoded-or-prose
+Chennai,src/components/VoiceAssistant.tsx,component/other,54,hardcoded-or-prose
+Chennai,scripts/audit-reverse-routes.mjs,build/audit,52,hardcoded-or-prose
+Chennai,src/data/routeDetails.ts,data-layer,49,hardcoded-or-prose
+Chennai,src/data/clusterQueryIntent.ts,data-layer,48,hardcoded-or-prose
+Chennai,src/pages/DropTaxiChennai.tsx,page,48,hardcoded-or-prose
+Chennai,src/components/Footer.tsx,component/other,47,hardcoded-or-prose
+Chennai,src/pages/LuxuryCarRental.tsx,page,47,hardcoded-or-prose
+Chennai,src/data/internalLinksMap.ts,data-layer,46,hardcoded-or-prose
+Chennai,src/data/forwardRouteKnowledge.ts,data-layer,44,hardcoded-or-prose
+Chennai,src/pages/ServicesPage.tsx,page,43,hardcoded-or-prose
+Chennai,src/pages/TermsConditions.tsx,page,43,hardcoded-or-prose
+Chennai,src/pages/routes/ReverseRoutePage.tsx,page,43,hardcoded-or-prose
+Chennai,src/data/canonicalFacts.ts,data-layer,42,hardcoded-or-prose
+Chennai,scripts/audit-locations-tn.mjs,build/audit,42,hardcoded-or-prose
+Chennai,src/data/knowledgeEvidence.ts,data-layer,41,hardcoded-or-prose
+Chennai,src/pages/OneWayCabChennai.tsx,page,41,hardcoded-or-prose
+Chennai,src/pages/OutstationTaxiChennai.tsx,page,40,hardcoded-or-prose
+Chennai,src/pages/PrivacyPolicy.tsx,page,40,hardcoded-or-prose
+Chennai,src/pages/Routes.tsx,page,40,hardcoded-or-prose
+Chennai,src/pages/DeliveryPolicy.tsx,page,39,hardcoded-or-prose
+Chennai,supabase/functions/generate-sitemap/index.ts,component/other,39,hardcoded-or-prose
+Chennai,src/pages/TempoTravellerChennai.tsx,page,38,hardcoded-or-prose
+Chennai,src/components/admin/SystemReportGenerator.tsx,component/other,37,hardcoded-or-prose
+Chennai,src/pages/ReliableCabBookingServiceAlias.tsx,page,37,hardcoded-or-prose
+Chennai,src/pages/ServiceNetwork.tsx,page,37,hardcoded-or-prose
+Chennai,src/pages/NightTaxiChennai.tsx,page,36,hardcoded-or-prose
+Chennai,src/pages/routes/RoutePageTemplate.tsx,page,36,hardcoded-or-prose
+Chennai,src/pages/BestPractices.tsx,page,35,hardcoded-or-prose
+Chennai,src/pages/ChennaiToPondicherryOneWay.tsx,page,35,derived
+Chennai,src/pages/ChennaiToTrichyLanding.tsx,page,35,hardcoded-or-prose
+Chennai,src/pages/BookReliableCabsAlias.tsx,page,34,hardcoded-or-prose
+Chennai,src/pages/CorporateCabChennai.tsx,page,34,hardcoded-or-prose
+Chennai,scripts/audit-regional-location-authority.mjs,build/audit,34,hardcoded-or-prose
+Chennai,src/data/intentMap.ts,data-layer,33,hardcoded-or-prose
+Chennai,src/pages/ChennaiToPondicherryTourPackage.tsx,page,33,hardcoded-or-prose
+Chennai,src/pages/PondicherryToChennaiTaxi.tsx,page,33,hardcoded-or-prose
+Chennai,src/pages/FareClusterPage.tsx,page,31,hardcoded-or-prose
+Chennai,src/pages/RefundPolicy.tsx,page,31,hardcoded-or-prose
+Chennai,src/components/Chatbot.tsx,component/other,30,hardcoded-or-prose
+Chennai,src/pages/ChennaiAirportDropTaxi.tsx,page,30,hardcoded-or-prose
+Chennai,src/pages/Index.tsx,page,30,hardcoded-or-prose
+Chennai,src/components/PopularRoutes.tsx,component/other,29,hardcoded-or-prose
+Chennai,src/pages/ChennaiToPondicherryRoundTrip.tsx,page,29,hardcoded-or-prose
+Chennai,src/pages/Resources.tsx,page,29,hardcoded-or-prose
+Chennai,src/pages/TNLocationsIndex.tsx,page,29,hardcoded-or-prose
+Chennai,src/pages/WeddingCarHireChennai.tsx,page,29,hardcoded-or-prose
+Chennai,src/components/FAQ.tsx,component/other,28,hardcoded-or-prose
+Chennai,src/data/fareDestinations.ts,data-layer,28,derived
+Chennai,src/data/pondyAiStacks.ts,data-layer,28,hardcoded-or-prose
+Chennai,src/pages/DataDeletion.tsx,page,27,hardcoded-or-prose
+Chennai,src/pages/RoundTripTaxiChennai.tsx,page,27,hardcoded-or-prose
+Chennai,scripts/audit-airport-ai-retrieval.mjs,build/audit,27,hardcoded-or-prose
+Chennai,scripts/audit-indexation-priority.mjs,build/audit,27,hardcoded-or-prose
+Chennai,src/data/contentFreshness.ts,data-layer,26,hardcoded-or-prose
+Chennai,src/pages/CancellationPolicy.tsx,page,26,hardcoded-or-prose
+Chennai,supabase/functions/submit-google-indexing/index.ts,component/other,26,hardcoded-or-prose
+Chennai,src/pages/SriCityCorporateCab.tsx,page,25,hardcoded-or-prose
+Chennai,scripts/audit-pondy-fact-sync.mjs,build/audit,25,hardcoded-or-prose
+Chennai,src/data/regionalIntents.ts,data-layer,24,derived
+Chennai,src/pages/FAQPage.tsx,page,24,hardcoded-or-prose
+Chennai,src/components/admin/SEOValidator.tsx,component/other,23,hardcoded-or-prose
+Chennai,src/pages/ChennaiAirportToPondicherryTaxi.tsx,page,23,hardcoded-or-prose
+Chennai,scripts/audit-commercial-facts.mjs,build/audit,22,hardcoded-or-prose
+Chennai,supabase/functions/send-booking-notification/index.ts,component/other,21,hardcoded-or-prose
+Chennai,supabase/functions/submit-indexnow/index.ts,component/other,20,hardcoded-or-prose
+Chennai,src/pages/Shop.tsx,page,19,hardcoded-or-prose
+Chennai,src/data/keepTnSlugs.ts,data-layer,18,hardcoded-or-prose
+Chennai,src/pages/ChennaiToBangaloreTaxi.tsx,page,18,hardcoded-or-prose
+Chennai,src/data/sriCityHubPages.ts,data-layer,17,hardcoded-or-prose
+Chennai,scripts/audit-fact-register.mjs,build/audit,17,hardcoded-or-prose
+Chennai,supabase/functions/generate-sitemap-index/index.ts,component/other,16,hardcoded-or-prose
+Chennai,src/pages/ChennaiToTirupatiCab.tsx,page,15,hardcoded-or-prose
+Chennai,scripts/lib/tn-retired-slugs.mjs,build/audit,15,hardcoded-or-prose
+Chennai,src/components/Header.tsx,component/other,14,hardcoded-or-prose
+Chennai,src/pages/routes/__tests__/SEOHead.snapshot.test.tsx,page,14,hardcoded-or-prose
+Chennai,src/components/admin/URLIssuesTable.tsx,component/other,13,hardcoded-or-prose
+Chennai,src/pages/Blog.tsx,page,13,hardcoded-or-prose
+Chennai,src/components/admin/KeywordsAnalyzer.tsx,component/other,12,hardcoded-or-prose
+Chennai,src/data/routeComparisons.ts,data-layer,12,hardcoded-or-prose
+Chennai,supabase/functions/whatsapp-webhook/index.ts,component/other,12,hardcoded-or-prose
+Chennai,src/components/routes/RelatedFareLinks.tsx,component/other,11,hardcoded-or-prose
+Chennai,src/pages/Auth.tsx,page,11,hardcoded-or-prose
+Chennai,scripts/audit-intent-matrix.mjs,build/audit,11,hardcoded-or-prose
+Chennai,src/components/admin/URLAuditDashboard.tsx,component/other,10,hardcoded-or-prose
+Chennai,src/components/routes/RelatedRoutes.tsx,component/other,10,hardcoded-or-prose
+Chennai,src/pages/SriCityHubPage.tsx,page,10,hardcoded-or-prose
+Chennai,src/pages/routes/__tests__/DynamicRoutePage.test.tsx,page,10,hardcoded-or-prose
+Chennai,scripts/audit-airport-facts.mjs,build/audit,10,hardcoded-or-prose
+Chennai,scripts/audit-sri-city-content.mjs,build/audit,10,hardcoded-or-prose
+Chennai,supabase/functions/resubmit-sitemap/index.ts,component/other,10,hardcoded-or-prose
+Chennai,src/components/ServiceCoverage.tsx,component/other,9,hardcoded-or-prose
+Chennai,src/components/routes/PondyAirportConnectivity.tsx,component/other,9,hardcoded-or-prose
+Chennai,src/data/officialProfiles.ts,data-layer,9,hardcoded-or-prose
+Chennai,src/data/topicGraph.ts,data-layer,9,hardcoded-or-prose
+Chennai,src/pages/BlogArticle.tsx,page,9,hardcoded-or-prose
+Chennai,scripts/audit-mcp-fact-consistency.mjs,build/audit,9,hardcoded-or-prose
+Chennai,supabase/functions/send-invoice/index.ts,component/other,9,hardcoded-or-prose
+Chennai,src/data/airportAnswers.ts,data-layer,8,hardcoded-or-prose
+Chennai,src/data/businessFacts.ts,data-layer,8,hardcoded-or-prose
+Chennai,src/data/fleetSchemas.ts,data-layer,8,hardcoded-or-prose
+Chennai,src/pages/AboutOfficialProfiles.tsx,page,8,hardcoded-or-prose
+Chennai,src/pages/AdminSettings.tsx,page,8,hardcoded-or-prose
+Chennai,src/components/AboutSection.tsx,component/other,7,hardcoded-or-prose
+Chennai,src/components/routes/PondyHubNav.tsx,component/other,7,hardcoded-or-prose
+Chennai,src/data/editorialPolicy.ts,data-layer,7,hardcoded-or-prose
+Chennai,src/pages/Review.tsx,page,7,hardcoded-or-prose
+Chennai,scripts/audit-knowledge-crosscompare.mjs,build/audit,7,hardcoded-or-prose
+Chennai,scripts/audit-schema-validation.mjs,build/audit,7,hardcoded-or-prose
+Chennai,scripts/lib/route-inventory.mjs,build/audit,7,hardcoded-or-prose
+Chennai,src/components/SEOHead.tsx,component/other,6,hardcoded-or-prose
+Chennai,src/lib/mcp/__tests__/mcp-v2.test.ts,mcp,6,hardcoded-or-prose
+Chennai,src/lib/mcp/index.ts,mcp,6,hardcoded-or-prose
+Chennai,src/lib/mcp/tools/get-airport-operating-policy.ts,mcp,6,hardcoded-or-prose
+Chennai,src/lib/mcp/tools/get-airport-service.ts,mcp,6,hardcoded-or-prose
+Chennai,src/lib/mcp/tools/search-routes.ts,mcp,6,hardcoded-or-prose
+Chennai,src/lib/schemaSerializer.ts,component/other,6,hardcoded-or-prose
+Chennai,src/components/admin/PerformanceTrackingDashboard.tsx,component/other,5,hardcoded-or-prose
+Chennai,src/components/locality/LocalityAirportDistance.tsx,component/other,5,hardcoded-or-prose
+Chennai,src/data/areaEntities.ts,data-layer,5,hardcoded-or-prose
+Chennai,src/data/clusterLegFacts.ts,data-layer,5,hardcoded-or-prose
+Chennai,src/data/pondySchemaHelpers.ts,data-layer,5,hardcoded-or-prose
+Chennai,src/lib/gbpLocalBusiness.ts,component/other,5,hardcoded-or-prose
+Chennai,src/lib/mcp/tools/get-airport-pickup-guidance.ts,mcp,5,hardcoded-or-prose
+Chennai,src/lib/mcp/tools/get-service-area.ts,mcp,5,hardcoded-or-prose
+Chennai,scripts/audit-knowledge-asset-v31.mjs,build/audit,5,hardcoded-or-prose
+Chennai,scripts/audit-sitemap-canonicals.mjs,build/audit,5,hardcoded-or-prose
+Chennai,supabase/functions/_shared/email-sender.ts,component/other,5,hardcoded-or-prose
+Chennai,src/components/Hero.tsx,component/other,4,hardcoded-or-prose
+Chennai,src/components/HotelSearchAutocomplete.tsx,component/other,4,hardcoded-or-prose
+Chennai,src/components/admin/LocationsManager.tsx,component/other,4,hardcoded-or-prose
+Chennai,src/components/home/ServicePromiseBlock.tsx,component/other,4,hardcoded-or-prose
+Chennai,src/data/chennaiPickupAreas.ts,data-layer,4,hardcoded-or-prose
+Chennai,src/lib/mcp/provenance.ts,mcp,4,hardcoded-or-prose
+Chennai,src/lib/mcp/serviceLocations.ts,mcp,4,hardcoded-or-prose
+Chennai,src/lib/mcp/tools/get-airport-terminals.ts,mcp,4,hardcoded-or-prose
+Chennai,src/lib/mcp/tools/get-branch-locations.ts,mcp,4,hardcoded-or-prose
+Chennai,src/lib/mcp/tools/get-business-profile.ts,mcp,4,hardcoded-or-prose
+Chennai,src/lib/mcp/tools/list-routes.ts,mcp,4,hardcoded-or-prose
+Chennai,public/robots.txt,public-asset,4,hardcoded-or-prose
+Chennai,scripts/audit-ai-citation-ctr.mjs,build/audit,4,hardcoded-or-prose
+Chennai,scripts/audit-https.mjs,build/audit,4,hardcoded-or-prose
+Chennai,scripts/audit-route-content.mjs,build/audit,4,hardcoded-or-prose
+Chennai,src/components/RouteDetailModal.tsx,component/other,3,hardcoded-or-prose
+Chennai,src/components/admin/BulkContentGenerator.tsx,component/other,3,hardcoded-or-prose
+Chennai,src/components/admin/TNIndexingHealthCard.tsx,component/other,3,hardcoded-or-prose
+Chennai,src/components/booking/ConfirmationModal.tsx,component/other,3,hardcoded-or-prose
+Chennai,src/components/district/DistrictKnowledgeBlock.tsx,component/other,3,hardcoded-or-prose
+Chennai,src/components/locality/LocalityKnowledgeBlock.tsx,component/other,3,hardcoded-or-prose
+Chennai,src/config/ratingConfig.ts,component/other,3,hardcoded-or-prose
+Chennai,src/data/airportFacts.ts,data-layer,3,hardcoded-or-prose
+Chennai,src/data/commercialCopy.ts,data-layer,3,derived
+Chennai,src/lib/entityGraph.ts,component/other,3,hardcoded-or-prose
+Chennai,src/lib/mcp/README.md,mcp,3,hardcoded-or-prose
+Chennai,src/lib/mcp/tools/get-business-info.ts,mcp,3,hardcoded-or-prose
+Chennai,src/lib/mcp/tools/get-business-reputation.ts,mcp,3,hardcoded-or-prose
+Chennai,src/lib/mcp/tools/get-flight-monitoring-policy.ts,mcp,3,hardcoded-or-prose
+Chennai,src/pages/routes/DynamicRoutePage.tsx,page,3,hardcoded-or-prose
+Chennai,scripts/audit-airport-regression.mjs,build/audit,3,hardcoded-or-prose
+Chennai,scripts/audit-cluster-fare-sync.mjs,build/audit,3,hardcoded-or-prose
+Chennai,scripts/audit-live-titles.mjs,build/audit,3,hardcoded-or-prose
+Chennai,scripts/audit-seo-uniqueness.mjs,build/audit,3,hardcoded-or-prose
+Chennai,supabase/functions/check-pending-bookings/index.ts,component/other,3,hardcoded-or-prose
+Chennai,supabase/functions/send-contact-email/index.ts,component/other,3,hardcoded-or-prose
+Chennai,src/components/HomepageQuickCallback.tsx,component/other,2,hardcoded-or-prose
+Chennai,src/components/PageStickyNav.tsx,component/other,2,hardcoded-or-prose
+Chennai,src/components/TamilNaduDistrictHubs.tsx,component/other,2,hardcoded-or-prose
+Chennai,src/components/admin/HreflangPreview.tsx,component/other,2,hardcoded-or-prose
+Chennai,src/components/admin/SEODashboard.tsx,component/other,2,hardcoded-or-prose
+Chennai,src/components/admin/pricing/PricingRulesManager.tsx,component/other,2,hardcoded-or-prose
+Chennai,src/components/booking/QuotationModal.tsx,component/other,2,hardcoded-or-prose
+Chennai,src/components/knowledge/KnowledgeModules.tsx,component/other,2,hardcoded-or-prose
+Chennai,src/data/eeatFacts.ts,data-layer,2,hardcoded-or-prose
+Chennai,src/hooks/useVisitorCounter.tsx,component/other,2,hardcoded-or-prose
+Chennai,src/lib/mcp/tools/get-availability-policy.ts,mcp,2,hardcoded-or-prose
+Chennai,src/lib/mcp/tools/get-booking-policy.ts,mcp,2,hardcoded-or-prose
+Chennai,src/lib/mcp/tools/get-fare-policy.ts,mcp,2,hardcoded-or-prose
+Chennai,src/lib/mcp/tools/get-tariff.ts,mcp,2,hardcoded-or-prose
+Chennai,src/pages/NotFound.tsx,page,2,hardcoded-or-prose
+Chennai,src/pages/Reports.tsx,page,2,hardcoded-or-prose
+Chennai,src/pages/routes/__tests__/RouteHydration.test.tsx,page,2,hardcoded-or-prose
+Chennai,public/offline.html,public-asset,2,hardcoded-or-prose
+Chennai,public/sitemap-index.xml,public-asset,2,hardcoded-or-prose
+Chennai,public/sitemap.xml,public-asset,2,hardcoded-or-prose
+Chennai,scripts/audit-regional-authority.mjs,build/audit,2,hardcoded-or-prose
+Chennai,scripts/audit-review-snippets.mjs,build/audit,2,hardcoded-or-prose
+Chennai,scripts/report-regional-authority.mjs,build/audit,2,hardcoded-or-prose
+Chennai,scripts/validate-sitemap.mjs,build/audit,2,hardcoded-or-prose
+Chennai,supabase/functions/seo-health-check/index.ts,component/other,2,hardcoded-or-prose
+Chennai,src/components/ReCaptcha.tsx,component/other,1,hardcoded-or-prose
+Chennai,src/components/RouteMap.tsx,component/other,1,hardcoded-or-prose
+Chennai,src/components/TimestampBadge.tsx,component/other,1,hardcoded-or-prose
+Chennai,src/components/admin/ContentPreviewModal.tsx,component/other,1,hardcoded-or-prose
+Chennai,src/components/admin/LocationContentEditor.tsx,component/other,1,hardcoded-or-prose
+Chennai,src/components/admin/LocationFAQsEditor.tsx,component/other,1,hardcoded-or-prose
+Chennai,src/components/booking/BookingForm.tsx,component/other,1,hardcoded-or-prose
+Chennai,src/components/destination/DestinationFAQBlock.tsx,component/other,1,hardcoded-or-prose
+Chennai,src/components/destination/DestinationKnowledgeBlock.tsx,component/other,1,hardcoded-or-prose
+Chennai,src/components/home/BookingFlowStrip.tsx,component/other,1,hardcoded-or-prose
+Chennai,src/components/home/HeroValueStrip.tsx,component/other,1,hardcoded-or-prose
+Chennai,src/components/routes/MobileStickyCTA.tsx,component/other,1,hardcoded-or-prose
+Chennai,src/components/routes/QuickEnquiryForm.tsx,component/other,1,hardcoded-or-prose
+Chennai,src/components/routes/RouteComparisonTable.tsx,component/other,1,hardcoded-or-prose
+Chennai,src/components/routes/ServiceAreaDistricts.tsx,component/other,1,hardcoded-or-prose
+Chennai,src/components/seo/AICitationStack.tsx,component/other,1,hardcoded-or-prose
+Chennai,src/components/seo/EEATBlock.tsx,component/other,1,hardcoded-or-prose
+Chennai,src/data/forwardRouteKnowledgeSlugs.ts,data-layer,1,hardcoded-or-prose
+Chennai,src/data/knowledgeModules.ts,data-layer,1,hardcoded-or-prose
+Chennai,src/lib/canonicalGuard.ts,component/other,1,hardcoded-or-prose
+Chennai,src/lib/mcp/tools/compare-vehicle-options.ts,mcp,1,hardcoded-or-prose
+Chennai,src/lib/mcp/tools/get-route-fare.ts,mcp,1,hardcoded-or-prose
+Chennai,src/lib/razorpay.ts,component/other,1,hardcoded-or-prose
+Chennai,src/pages/Admin.tsx,page,1,hardcoded-or-prose
+Chennai,src/pages/routes/__tests__/RouteNotFound.test.tsx,page,1,hardcoded-or-prose
+Chennai,public/sitemap-locations.xml,public-asset,1,hardcoded-or-prose
+Chennai,public/sitemap-pages.xml,public-asset,1,hardcoded-or-prose
+Chennai,public/sitemap-routes.xml,public-asset,1,hardcoded-or-prose
+Chennai,scripts/audit-aeo-readiness.mjs,build/audit,1,hardcoded-or-prose
+Chennai,scripts/audit-gsc-https-coverage.mjs,build/audit,1,hardcoded-or-prose
+Chennai,scripts/audit-homepage-product-trust.mjs,build/audit,1,hardcoded-or-prose
+Chennai,scripts/audit-knowledge-asset.mjs,build/audit,1,hardcoded-or-prose
+Chennai,scripts/audit-tn-retired-slugs.mjs,build/audit,1,hardcoded-or-prose
+Chennai,supabase/functions/batch-generate-content/index.ts,component/other,1,hardcoded-or-prose
+Chennai,supabase/functions/send-booking-reminder/index.ts,component/other,1,hardcoded-or-prose
+Chennai International Airport (MAA),scripts/vite-plugin-prerender.mjs,build/audit,83,hardcoded-or-prose
+Chennai International Airport (MAA),src/data/reverseRouteContent.ts,data-layer,82,hardcoded-or-prose
+Chennai International Airport (MAA),src/data/chennaiLocalities.ts,data-layer,41,hardcoded-or-prose
+Chennai International Airport (MAA),src/data/blogPosts.ts,data-layer,38,hardcoded-or-prose
+Chennai International Airport (MAA),src/pages/AirportTransfers.tsx,page,35,hardcoded-or-prose
+Chennai International Airport (MAA),src/data/clusterQueryIntent.ts,data-layer,32,hardcoded-or-prose
+Chennai International Airport (MAA),src/pages/TravelGuide.tsx,page,31,hardcoded-or-prose
+Chennai International Airport (MAA),src/pages/Sullurupeta.tsx,page,27,hardcoded-or-prose
+Chennai International Airport (MAA),src/data/localityKnowledge.ts,data-layer,23,hardcoded-or-prose
+Chennai International Airport (MAA),supabase/functions/mcp/index.ts,component/other,22,hardcoded-or-prose
+Chennai International Airport (MAA),supabase/functions/generate-location-content/index.ts,component/other,19,hardcoded-or-prose
+Chennai International Airport (MAA),src/pages/ChennaiAirportToPondicherryTaxi.tsx,page,16,hardcoded-or-prose
+Chennai International Airport (MAA),src/config/seoConfig.ts,component/other,15,hardcoded-or-prose
+Chennai International Airport (MAA),src/pages/Contact.tsx,page,15,hardcoded-or-prose
+Chennai International Airport (MAA),src/pages/ChennaiAirportDropTaxi.tsx,page,12,hardcoded-or-prose
+Chennai International Airport (MAA),scripts/audit-ai-recommendation-v2026.mjs,build/audit,12,hardcoded-or-prose
+Chennai International Airport (MAA),src/data/sriCityHubPages.ts,data-layer,11,hardcoded-or-prose
+Chennai International Airport (MAA),src/pages/Tariff.tsx,page,10,hardcoded-or-prose
+Chennai International Airport (MAA),src/data/destinationKnowledge.ts,data-layer,9,hardcoded-or-prose
+Chennai International Airport (MAA),src/pages/routes/ReverseRoutePage.tsx,page,8,hardcoded-or-prose
+Chennai International Airport (MAA),scripts/audit-airport-ai-retrieval.mjs,build/audit,8,hardcoded-or-prose
+Chennai International Airport (MAA),scripts/audit-airport-facts.mjs,build/audit,8,hardcoded-or-prose
+Chennai International Airport (MAA),src/components/Services.tsx,component/other,7,hardcoded-or-prose
+Chennai International Airport (MAA),src/data/pondyAiStacks.ts,data-layer,7,hardcoded-or-prose
+Chennai International Airport (MAA),src/pages/SriCity.tsx,page,7,hardcoded-or-prose
+Chennai International Airport (MAA),scripts/audit-core-service-visibility.mjs,build/audit,7,hardcoded-or-prose
+Chennai International Airport (MAA),scripts/audit-reverse-routes.mjs,build/audit,7,hardcoded-or-prose
+Chennai International Airport (MAA),supabase/functions/chatbot/index.ts,component/other,7,hardcoded-or-prose
+Chennai International Airport (MAA),src/components/routes/PondyAirportConnectivity.tsx,component/other,6,hardcoded-or-prose
+Chennai International Airport (MAA),src/pages/HotelComparison.tsx,page,6,hardcoded-or-prose
+Chennai International Airport (MAA),src/pages/LuxuryCarRental.tsx,page,6,hardcoded-or-prose
+Chennai International Airport (MAA),scripts/audit-regional-location-authority.mjs,build/audit,6,hardcoded-or-prose
+Chennai International Airport (MAA),src/data/airportAnswers.ts,data-layer,5,hardcoded-or-prose
+Chennai International Airport (MAA),src/data/internalLinksMap.ts,data-layer,5,hardcoded-or-prose
+Chennai International Airport (MAA),src/lib/mcp/tools/get-airport-operating-policy.ts,mcp,5,hardcoded-or-prose
+Chennai International Airport (MAA),src/pages/Resources.tsx,page,5,hardcoded-or-prose
+Chennai International Airport (MAA),src/components/VoiceAssistant.tsx,component/other,4,hardcoded-or-prose
+Chennai International Airport (MAA),src/data/routeContent.ts,data-layer,4,hardcoded-or-prose
+Chennai International Airport (MAA),src/pages/ChennaiToPondicherryTaxi.tsx,page,4,derived
+Chennai International Airport (MAA),src/pages/DropTaxiChennai.tsx,page,4,hardcoded-or-prose
+Chennai International Airport (MAA),src/pages/OneWayCabChennai.tsx,page,4,hardcoded-or-prose
+Chennai International Airport (MAA),src/pages/TNLocationPage.tsx,page,4,hardcoded-or-prose
+Chennai International Airport (MAA),index.html,component/other,4,hardcoded-or-prose
+Chennai International Airport (MAA),src/components/Chatbot.tsx,component/other,3,hardcoded-or-prose
+Chennai International Airport (MAA),src/data/clusterLegFacts.ts,data-layer,3,hardcoded-or-prose
+Chennai International Airport (MAA),src/data/forwardRouteKnowledge.ts,data-layer,3,hardcoded-or-prose
+Chennai International Airport (MAA),src/data/intentMap.ts,data-layer,3,hardcoded-or-prose
+Chennai International Airport (MAA),src/data/serviceNetworkContent.ts,data-layer,3,hardcoded-or-prose
+Chennai International Airport (MAA),src/data/topicGraph.ts,data-layer,3,hardcoded-or-prose
+Chennai International Airport (MAA),src/lib/mcp/tools/search-routes.ts,mcp,3,hardcoded-or-prose
+Chennai International Airport (MAA),src/pages/PondicherryToChennaiTaxi.tsx,page,3,hardcoded-or-prose
+Chennai International Airport (MAA),public/llms.txt,public-asset,3,hardcoded-or-prose
+Chennai International Airport (MAA),scripts/audit-airport-regression.mjs,build/audit,3,hardcoded-or-prose
+Chennai International Airport (MAA),scripts/audit-sri-city-content.mjs,build/audit,3,hardcoded-or-prose
+Chennai International Airport (MAA),src/components/locality/LocalityAirportDistance.tsx,component/other,2,hardcoded-or-prose
+Chennai International Airport (MAA),src/data/airportFacts.ts,data-layer,2,hardcoded-or-prose
+Chennai International Airport (MAA),src/data/areaEntities.ts,data-layer,2,hardcoded-or-prose
+Chennai International Airport (MAA),src/data/canonicalFacts.ts,data-layer,2,hardcoded-or-prose
+Chennai International Airport (MAA),src/data/routeDetails.ts,data-layer,2,hardcoded-or-prose
+Chennai International Airport (MAA),src/lib/mcp/__tests__/mcp-v2.test.ts,mcp,2,hardcoded-or-prose
+Chennai International Airport (MAA),src/lib/mcp/index.ts,mcp,2,hardcoded-or-prose
+Chennai International Airport (MAA),src/lib/mcp/tools/get-airport-pickup-guidance.ts,mcp,2,hardcoded-or-prose
+Chennai International Airport (MAA),src/lib/mcp/tools/get-airport-service.ts,mcp,2,hardcoded-or-prose
+Chennai International Airport (MAA),src/pages/BookReliableCab.tsx,page,2,hardcoded-or-prose
+Chennai International Airport (MAA),src/pages/ChennaiToPondicherryTourPackage.tsx,page,2,hardcoded-or-prose
+Chennai International Airport (MAA),src/pages/LocalityPage.tsx,page,2,hardcoded-or-prose
+Chennai International Airport (MAA),src/pages/ReliableCabBookingServiceAlias.tsx,page,2,hardcoded-or-prose
+Chennai International Airport (MAA),src/pages/ServiceNetwork.tsx,page,2,hardcoded-or-prose
+Chennai International Airport (MAA),src/pages/SriCityCorporateCab.tsx,page,2,hardcoded-or-prose
+Chennai International Airport (MAA),src/pages/TNLocationsIndex.tsx,page,2,hardcoded-or-prose
+Chennai International Airport (MAA),scripts/audit-commercial-facts.mjs,build/audit,2,hardcoded-or-prose
+Chennai International Airport (MAA),scripts/audit-intent-matrix.mjs,build/audit,2,hardcoded-or-prose
+Chennai International Airport (MAA),scripts/audit-mcp-fact-consistency.mjs,build/audit,2,hardcoded-or-prose
+Chennai International Airport (MAA),src/components/FAQ.tsx,component/other,1,hardcoded-or-prose
+Chennai International Airport (MAA),src/components/Footer.tsx,component/other,1,hardcoded-or-prose
+Chennai International Airport (MAA),src/components/admin/BulkContentGenerator.tsx,component/other,1,hardcoded-or-prose
+Chennai International Airport (MAA),src/components/admin/KeywordsAnalyzer.tsx,component/other,1,hardcoded-or-prose
+Chennai International Airport (MAA),src/components/admin/LocationFAQsEditor.tsx,component/other,1,hardcoded-or-prose
+Chennai International Airport (MAA),src/components/locality/LocalityKnowledgeBlock.tsx,component/other,1,hardcoded-or-prose
+Chennai International Airport (MAA),src/components/routes/RelatedFareLinks.tsx,component/other,1,hardcoded-or-prose
+Chennai International Airport (MAA),src/data/businessFacts.ts,data-layer,1,hardcoded-or-prose
+Chennai International Airport (MAA),src/data/chennaiPickupAreas.ts,data-layer,1,hardcoded-or-prose
+Chennai International Airport (MAA),src/data/districtKnowledge.ts,data-layer,1,hardcoded-or-prose
+Chennai International Airport (MAA),src/data/knowledgeEvidence.ts,data-layer,1,hardcoded-or-prose
+Chennai International Airport (MAA),src/lib/mcp/serviceLocations.ts,mcp,1,hardcoded-or-prose
+Chennai International Airport (MAA),src/lib/mcp/tools/get-airport-terminals.ts,mcp,1,hardcoded-or-prose
+Chennai International Airport (MAA),src/lib/mcp/tools/get-availability-policy.ts,mcp,1,hardcoded-or-prose
+Chennai International Airport (MAA),src/lib/mcp/tools/get-business-info.ts,mcp,1,hardcoded-or-prose
+Chennai International Airport (MAA),src/lib/mcp/tools/get-business-profile.ts,mcp,1,hardcoded-or-prose
+Chennai International Airport (MAA),src/lib/mcp/tools/get-flight-monitoring-policy.ts,mcp,1,hardcoded-or-prose
+Chennai International Airport (MAA),src/pages/BlogArticle.tsx,page,1,hardcoded-or-prose
+Chennai International Airport (MAA),src/pages/BookReliableCabsAlias.tsx,page,1,hardcoded-or-prose
+Chennai International Airport (MAA),src/pages/ChennaiToPondicherryOneWay.tsx,page,1,derived
+Chennai International Airport (MAA),src/pages/ChennaiToTrichyLanding.tsx,page,1,hardcoded-or-prose
+Chennai International Airport (MAA),src/pages/FAQPage.tsx,page,1,hardcoded-or-prose
+Chennai International Airport (MAA),src/pages/NightTaxiChennai.tsx,page,1,hardcoded-or-prose
+Chennai International Airport (MAA),src/pages/OutstationTaxiChennai.tsx,page,1,hardcoded-or-prose
+Chennai International Airport (MAA),src/pages/Routes.tsx,page,1,hardcoded-or-prose
+Chennai International Airport (MAA),src/pages/ServicesPage.tsx,page,1,hardcoded-or-prose
+Chennai International Airport (MAA),scripts/audit-fact-register.mjs,build/audit,1,hardcoded-or-prose
+Sri City,src/data/reverseRouteContent.ts,data-layer,213,hardcoded-or-prose
+Sri City,src/pages/SriCity.tsx,page,132,hardcoded-or-prose
+Sri City,scripts/vite-plugin-prerender.mjs,build/audit,73,hardcoded-or-prose
+Sri City,src/data/sriCityHubPages.ts,data-layer,61,hardcoded-or-prose
+Sri City,src/data/clusterQueryIntent.ts,data-layer,56,hardcoded-or-prose
+Sri City,src/data/blogPosts.ts,data-layer,55,hardcoded-or-prose
+Sri City,scripts/audit-sri-city-content.mjs,build/audit,42,hardcoded-or-prose
+Sri City,supabase/functions/mcp/index.ts,component/other,41,hardcoded-or-prose
+Sri City,src/data/destinationKnowledge.ts,data-layer,40,hardcoded-or-prose
+Sri City,src/pages/SriCityCorporateCab.tsx,page,37,hardcoded-or-prose
+Sri City,src/pages/Sullurupeta.tsx,page,28,hardcoded-or-prose
+Sri City,src/data/routeDetails.ts,data-layer,25,hardcoded-or-prose
+Sri City,scripts/audit-reverse-routes.mjs,build/audit,24,hardcoded-or-prose
+Sri City,src/data/routeContent.ts,data-layer,22,hardcoded-or-prose
+Sri City,src/App.tsx,component/other,17,hardcoded-or-prose
+Sri City,src/pages/Contact.tsx,page,16,hardcoded-or-prose
+Sri City,src/data/knowledgeEvidence.ts,data-layer,15,hardcoded-or-prose
+Sri City,src/data/regionalAuthority.ts,data-layer,15,derived
+Sri City,src/pages/SriCityHubPage.tsx,page,15,hardcoded-or-prose
+Sri City,src/config/seoConfig.ts,component/other,13,hardcoded-or-prose
+Sri City,scripts/audit-ai-recommendation-v2026.mjs,build/audit,13,hardcoded-or-prose
+Sri City,scripts/audit-core-service-visibility.mjs,build/audit,13,hardcoded-or-prose
+Sri City,src/lib/mcp/serviceLocations.ts,mcp,12,hardcoded-or-prose
+Sri City,src/data/clusterLegFacts.ts,data-layer,11,hardcoded-or-prose
+Sri City,src/pages/Resources.tsx,page,10,hardcoded-or-prose
+Sri City,scripts/audit-cluster-fare-sync.mjs,build/audit,10,hardcoded-or-prose
+Sri City,src/data/forwardRouteKnowledge.ts,data-layer,8,hardcoded-or-prose
+Sri City,public/llms.txt,public-asset,8,hardcoded-or-prose
+Sri City,scripts/audit-regional-authority.mjs,build/audit,8,hardcoded-or-prose
+Sri City,scripts/audit-regional-location-authority.mjs,build/audit,8,hardcoded-or-prose
+Sri City,supabase/functions/chatbot/index.ts,component/other,8,hardcoded-or-prose
+Sri City,src/data/canonicalFacts.ts,data-layer,7,hardcoded-or-prose
+Sri City,index.html,component/other,6,hardcoded-or-prose
+Sri City,src/components/admin/SystemReportGenerator.tsx,component/other,5,hardcoded-or-prose
+Sri City,src/data/businessFacts.ts,data-layer,4,hardcoded-or-prose
+Sri City,src/data/regionalIntents.ts,data-layer,4,derived
+Sri City,scripts/generate-sitemaps.mjs,build/audit,4,hardcoded-or-prose
+Sri City,src/data/allRoutes.ts,data-layer,3,hardcoded-or-prose
+Sri City,src/data/routeComparisons.ts,data-layer,3,hardcoded-or-prose
+Sri City,src/data/serviceNetworkContent.ts,data-layer,3,hardcoded-or-prose
+Sri City,src/lib/mcp/__tests__/mcp-v2.test.ts,mcp,3,hardcoded-or-prose
+Sri City,src/lib/mcp/tools/search-routes.ts,mcp,3,hardcoded-or-prose
+Sri City,src/pages/ReliableCabBookingServiceAlias.tsx,page,3,hardcoded-or-prose
+Sri City,src/components/Chatbot.tsx,component/other,2,hardcoded-or-prose
+Sri City,src/components/PopularRoutes.tsx,component/other,2,hardcoded-or-prose
+Sri City,src/lib/schemaSerializer.ts,component/other,2,hardcoded-or-prose
+Sri City,scripts/audit-commercial-facts.mjs,build/audit,2,hardcoded-or-prose
+Sri City,scripts/report-regional-authority.mjs,build/audit,2,hardcoded-or-prose
+Sri City,src/components/Footer.tsx,component/other,1,hardcoded-or-prose
+Sri City,src/components/admin/SEOValidator.tsx,component/other,1,hardcoded-or-prose
+Sri City,src/components/admin/URLAuditDashboard.tsx,component/other,1,hardcoded-or-prose
+Sri City,src/components/seo/QueryIntentBlock.tsx,component/other,1,hardcoded-or-prose
+Sri City,src/data/areaEntities.ts,data-layer,1,hardcoded-or-prose
+Sri City,src/data/chennaiLocalities.ts,data-layer,1,hardcoded-or-prose
+Sri City,src/data/fareDestinations.ts,data-layer,1,derived
+Sri City,src/lib/mcp/tools/get-branch-locations.ts,mcp,1,hardcoded-or-prose
+Sri City,src/pages/Sitemap.tsx,page,1,hardcoded-or-prose
+Sri City,src/pages/TNLocationPage.tsx,page,1,hardcoded-or-prose
+Sri City,src/pages/Tariff.tsx,page,1,hardcoded-or-prose
+Sri City,public/sitemap-long-tail.xml,public-asset,1,hardcoded-or-prose
+Sri City,public/sitemap-priority.xml,public-asset,1,hardcoded-or-prose
+Sri City,scripts/audit-airport-ai-retrieval.mjs,build/audit,1,hardcoded-or-prose
+Sri City,scripts/audit-fact-register.mjs,build/audit,1,hardcoded-or-prose
+Sri City,scripts/audit-indexation-priority.mjs,build/audit,1,hardcoded-or-prose
+Sri City,scripts/audit-knowledge-asset-v31.mjs,build/audit,1,hardcoded-or-prose
+Sri City,scripts/audit-knowledge-crosscompare.mjs,build/audit,1,hardcoded-or-prose
+Sri City,scripts/audit-mcp-fact-consistency.mjs,build/audit,1,hardcoded-or-prose
+Sri City,supabase/functions/generate-sitemap/index.ts,component/other,1,hardcoded-or-prose
+Tada,src/data/reverseRouteContent.ts,data-layer,253,hardcoded-or-prose
+Tada,src/pages/SriCity.tsx,page,54,hardcoded-or-prose
+Tada,supabase/functions/mcp/index.ts,component/other,25,hardcoded-or-prose
+Tada,src/data/routeContent.ts,data-layer,22,hardcoded-or-prose
+Tada,scripts/vite-plugin-prerender.mjs,build/audit,22,hardcoded-or-prose
+Tada,src/pages/Contact.tsx,page,18,hardcoded-or-prose
+Tada,scripts/audit-core-service-visibility.mjs,build/audit,17,hardcoded-or-prose
+Tada,src/data/regionalAuthority.ts,data-layer,16,derived
+Tada,src/pages/Sullurupeta.tsx,page,16,hardcoded-or-prose
+Tada,src/data/knowledgeEvidence.ts,data-layer,13,hardcoded-or-prose
+Tada,src/data/destinationKnowledge.ts,data-layer,12,hardcoded-or-prose
+Tada,src/data/sriCityHubPages.ts,data-layer,11,hardcoded-or-prose
+Tada,src/data/clusterQueryIntent.ts,data-layer,10,hardcoded-or-prose
+Tada,scripts/audit-reverse-routes.mjs,build/audit,8,hardcoded-or-prose
+Tada,src/data/forwardRouteKnowledge.ts,data-layer,6,hardcoded-or-prose
+Tada,src/data/allRoutes.ts,data-layer,5,hardcoded-or-prose
+Tada,src/data/blogPosts.ts,data-layer,5,hardcoded-or-prose
+Tada,src/data/routeDetails.ts,data-layer,5,hardcoded-or-prose
+Tada,src/pages/SriCityCorporateCab.tsx,page,5,hardcoded-or-prose
+Tada,scripts/audit-regional-location-authority.mjs,build/audit,5,hardcoded-or-prose
+Tada,src/config/seoConfig.ts,component/other,4,hardcoded-or-prose
+Tada,src/data/regionalIntents.ts,data-layer,4,derived
+Tada,src/lib/mcp/serviceLocations.ts,mcp,4,hardcoded-or-prose
+Tada,scripts/audit-fact-register.mjs,build/audit,4,hardcoded-or-prose
+Tada,scripts/lib/route-inventory.mjs,build/audit,4,hardcoded-or-prose
+Tada,index.html,component/other,4,hardcoded-or-prose
+Tada,scripts/generate-sitemaps.mjs,build/audit,3,hardcoded-or-prose
+Tada,src/App.tsx,component/other,2,hardcoded-or-prose
+Tada,src/data/areaEntities.ts,data-layer,2,hardcoded-or-prose
+Tada,src/data/chennaiLocalities.ts,data-layer,2,hardcoded-or-prose
+Tada,src/data/clusterLegFacts.ts,data-layer,2,hardcoded-or-prose
+Tada,public/sitemap-priority.xml,public-asset,2,hardcoded-or-prose
+Tada,scripts/report-regional-authority.mjs,build/audit,2,hardcoded-or-prose
+Tada,supabase/functions/generate-location-content/index.ts,component/other,2,hardcoded-or-prose
+Tada,src/components/TamilNaduDistrictHubs.tsx,component/other,1,hardcoded-or-prose
+Tada,src/components/admin/ContentPreviewModal.tsx,component/other,1,hardcoded-or-prose
+Tada,src/components/admin/LocationsManager.tsx,component/other,1,hardcoded-or-prose
+Tada,src/data/businessFacts.ts,data-layer,1,hardcoded-or-prose
+Tada,src/data/editorialPolicy.ts,data-layer,1,hardcoded-or-prose
+Tada,src/data/routeComparisons.ts,data-layer,1,hardcoded-or-prose
+Tada,src/lib/mcp/__tests__/mcp-v2.test.ts,mcp,1,hardcoded-or-prose
+Tada,src/lib/mcp/tools/get-branch-locations.ts,mcp,1,hardcoded-or-prose
+Tada,src/lib/mcp/tools/search-routes.ts,mcp,1,hardcoded-or-prose
+Tada,src/lib/schemaSerializer.ts,component/other,1,hardcoded-or-prose
+Tada,src/pages/SriCityHubPage.tsx,page,1,hardcoded-or-prose
+Tada,src/pages/TNLocationPage.tsx,page,1,hardcoded-or-prose
+Tada,public/llms.txt,public-asset,1,hardcoded-or-prose
+Tada,scripts/audit-ai-visibility-v2.mjs,build/audit,1,hardcoded-or-prose
+Tada,scripts/audit-airport-ai-retrieval.mjs,build/audit,1,hardcoded-or-prose
+Tada,scripts/audit-knowledge-asset-v31.mjs,build/audit,1,hardcoded-or-prose
+Tada,scripts/audit-knowledge-crosscompare.mjs,build/audit,1,hardcoded-or-prose
+Tada,scripts/audit-mcp-fact-consistency.mjs,build/audit,1,hardcoded-or-prose
+Tada,supabase/functions/chatbot/index.ts,component/other,1,hardcoded-or-prose
+Sullurupeta,src/data/reverseRouteContent.ts,data-layer,188,hardcoded-or-prose
+Sullurupeta,src/pages/Sullurupeta.tsx,page,103,hardcoded-or-prose
+Sullurupeta,scripts/vite-plugin-prerender.mjs,build/audit,26,hardcoded-or-prose
+Sullurupeta,src/pages/SriCity.tsx,page,25,hardcoded-or-prose
+Sullurupeta,src/data/knowledgeEvidence.ts,data-layer,24,hardcoded-or-prose
+Sullurupeta,supabase/functions/mcp/index.ts,component/other,22,hardcoded-or-prose
+Sullurupeta,src/data/clusterQueryIntent.ts,data-layer,18,hardcoded-or-prose
+Sullurupeta,src/data/regionalAuthority.ts,data-layer,15,derived
+Sullurupeta,scripts/audit-cluster-fare-sync.mjs,build/audit,15,hardcoded-or-prose
+Sullurupeta,src/data/routeContent.ts,data-layer,11,hardcoded-or-prose
+Sullurupeta,scripts/audit-core-service-visibility.mjs,build/audit,10,hardcoded-or-prose
+Sullurupeta,src/App.tsx,component/other,9,hardcoded-or-prose
+Sullurupeta,src/data/clusterLegFacts.ts,data-layer,9,hardcoded-or-prose
+Sullurupeta,src/data/routeDetails.ts,data-layer,9,hardcoded-or-prose
+Sullurupeta,index.html,component/other,9,hardcoded-or-prose
+Sullurupeta,src/data/blogPosts.ts,data-layer,8,hardcoded-or-prose
+Sullurupeta,scripts/audit-regional-location-authority.mjs,build/audit,8,hardcoded-or-prose
+Sullurupeta,scripts/audit-reverse-routes.mjs,build/audit,7,hardcoded-or-prose
+Sullurupeta,src/pages/SriCityCorporateCab.tsx,page,6,hardcoded-or-prose
+Sullurupeta,src/lib/canonicalGuard.ts,component/other,5,hardcoded-or-prose
+Sullurupeta,public/llms.txt,public-asset,5,hardcoded-or-prose
+Sullurupeta,src/data/canonicalFacts.ts,data-layer,4,hardcoded-or-prose
+Sullurupeta,src/data/regionalIntents.ts,data-layer,4,derived
+Sullurupeta,supabase/functions/chatbot/index.ts,component/other,4,hardcoded-or-prose
+Sullurupeta,src/data/areaEntities.ts,data-layer,3,hardcoded-or-prose
+Sullurupeta,src/data/destinationKnowledge.ts,data-layer,3,hardcoded-or-prose
+Sullurupeta,src/pages/SriCityHubPage.tsx,page,3,hardcoded-or-prose
+Sullurupeta,scripts/generate-sitemaps.mjs,build/audit,3,hardcoded-or-prose
+Sullurupeta,src/components/Footer.tsx,component/other,2,hardcoded-or-prose
+Sullurupeta,src/data/allRoutes.ts,data-layer,2,hardcoded-or-prose
+Sullurupeta,public/sitemap-long-tail.xml,public-asset,2,hardcoded-or-prose
+Sullurupeta,scripts/audit-ai-recommendation-v2026.mjs,build/audit,2,hardcoded-or-prose
+Sullurupeta,scripts/audit-fact-register.mjs,build/audit,2,hardcoded-or-prose
+Sullurupeta,scripts/audit-sri-city-content.mjs,build/audit,2,hardcoded-or-prose
+Sullurupeta,scripts/report-regional-authority.mjs,build/audit,2,hardcoded-or-prose
+Sullurupeta,src/components/PopularRoutes.tsx,component/other,1,hardcoded-or-prose
+Sullurupeta,src/components/seo/QueryIntentBlock.tsx,component/other,1,hardcoded-or-prose
+Sullurupeta,src/data/businessFacts.ts,data-layer,1,hardcoded-or-prose
+Sullurupeta,src/data/fareDestinations.ts,data-layer,1,derived
+Sullurupeta,src/data/forwardRouteKnowledge.ts,data-layer,1,hardcoded-or-prose
+Sullurupeta,src/data/sriCityHubPages.ts,data-layer,1,hardcoded-or-prose
+Sullurupeta,src/pages/Resources.tsx,page,1,hardcoded-or-prose
+Sullurupeta,src/pages/TNLocationPage.tsx,page,1,hardcoded-or-prose
+Sullurupeta,public/sitemap-priority.xml,public-asset,1,hardcoded-or-prose
+Sullurupeta,scripts/audit-airport-ai-retrieval.mjs,build/audit,1,hardcoded-or-prose
+Sullurupeta,scripts/audit-indexation-priority.mjs,build/audit,1,hardcoded-or-prose
+Sullurupeta,scripts/audit-knowledge-asset-v31.mjs,build/audit,1,hardcoded-or-prose
+Sullurupeta,scripts/audit-knowledge-crosscompare.mjs,build/audit,1,hardcoded-or-prose
+Sullurupeta,supabase/functions/generate-sitemap/index.ts,component/other,1,hardcoded-or-prose
+Gummidipoondi,src/data/reverseRouteContent.ts,data-layer,168,hardcoded-or-prose
+Gummidipoondi,src/data/forwardRouteKnowledge.ts,data-layer,70,hardcoded-or-prose
+Gummidipoondi,src/data/knowledgeEvidence.ts,data-layer,64,hardcoded-or-prose
+Gummidipoondi,src/data/destinationKnowledge.ts,data-layer,24,hardcoded-or-prose
+Gummidipoondi,supabase/functions/mcp/index.ts,component/other,20,hardcoded-or-prose
+Gummidipoondi,src/pages/Contact.tsx,page,15,hardcoded-or-prose
+Gummidipoondi,src/data/regionalAuthority.ts,data-layer,14,derived
+Gummidipoondi,src/pages/AirportTransfers.tsx,page,12,hardcoded-or-prose
+Gummidipoondi,src/data/routeDetails.ts,data-layer,10,hardcoded-or-prose
+Gummidipoondi,src/data/clusterQueryIntent.ts,data-layer,7,hardcoded-or-prose
+Gummidipoondi,src/data/routeContent.ts,data-layer,7,hardcoded-or-prose
+Gummidipoondi,scripts/audit-regional-location-authority.mjs,build/audit,7,hardcoded-or-prose
+Gummidipoondi,src/pages/SriCity.tsx,page,6,hardcoded-or-prose
+Gummidipoondi,scripts/audit-reverse-routes.mjs,build/audit,6,hardcoded-or-prose
+Gummidipoondi,index.html,component/other,6,hardcoded-or-prose
+Gummidipoondi,src/pages/Sullurupeta.tsx,page,5,hardcoded-or-prose
+Gummidipoondi,scripts/audit-core-service-visibility.mjs,build/audit,5,hardcoded-or-prose
+Gummidipoondi,src/components/admin/LocationsManager.tsx,component/other,4,hardcoded-or-prose
+Gummidipoondi,src/lib/mcp/serviceLocations.ts,mcp,4,hardcoded-or-prose
+Gummidipoondi,src/data/regionalIntents.ts,data-layer,3,derived
+Gummidipoondi,scripts/report-regional-authority.mjs,build/audit,3,hardcoded-or-prose
+Gummidipoondi,src/App.tsx,component/other,2,hardcoded-or-prose
+Gummidipoondi,src/data/allRoutes.ts,data-layer,2,hardcoded-or-prose
+Gummidipoondi,src/data/areaEntities.ts,data-layer,2,hardcoded-or-prose
+Gummidipoondi,src/data/clusterLegFacts.ts,data-layer,2,hardcoded-or-prose
+Gummidipoondi,src/data/districtKnowledge.ts,data-layer,2,hardcoded-or-prose
+Gummidipoondi,scripts/audit-sri-city-content.mjs,build/audit,2,hardcoded-or-prose
+Gummidipoondi,scripts/generate-sitemaps.mjs,build/audit,2,hardcoded-or-prose
+Gummidipoondi,scripts/vite-plugin-prerender.mjs,build/audit,2,hardcoded-or-prose
+Gummidipoondi,supabase/functions/generate-sitemap/index.ts,component/other,2,hardcoded-or-prose
+Gummidipoondi,src/components/PopularRoutes.tsx,component/other,1,hardcoded-or-prose
+Gummidipoondi,src/components/admin/LocationFAQsEditor.tsx,component/other,1,hardcoded-or-prose
+Gummidipoondi,src/data/forwardRouteKnowledgeSlugs.ts,data-layer,1,hardcoded-or-prose
+Gummidipoondi,src/data/keepTnSlugs.ts,data-layer,1,hardcoded-or-prose
+Gummidipoondi,src/data/knowledgeModules.ts,data-layer,1,hardcoded-or-prose
+Gummidipoondi,src/data/officialProfiles.ts,data-layer,1,hardcoded-or-prose
+Gummidipoondi,src/data/sriCityHubPages.ts,data-layer,1,hardcoded-or-prose
+Gummidipoondi,src/lib/mcp/__tests__/mcp-v2.test.ts,mcp,1,hardcoded-or-prose
+Gummidipoondi,src/lib/mcp/tools/get-branch-locations.ts,mcp,1,hardcoded-or-prose
+Gummidipoondi,src/pages/SriCityCorporateCab.tsx,page,1,hardcoded-or-prose
+Gummidipoondi,src/pages/TNLocationsIndex.tsx,page,1,hardcoded-or-prose
+Gummidipoondi,public/llms.txt,public-asset,1,hardcoded-or-prose
+Gummidipoondi,public/sitemap-long-tail.xml,public-asset,1,hardcoded-or-prose
+Gummidipoondi,public/sitemap-priority.xml,public-asset,1,hardcoded-or-prose
+Gummidipoondi,scripts/audit-airport-ai-retrieval.mjs,build/audit,1,hardcoded-or-prose
+Gummidipoondi,scripts/audit-commercial-facts.mjs,build/audit,1,hardcoded-or-prose
+Gummidipoondi,scripts/audit-knowledge-asset-v31.mjs,build/audit,1,hardcoded-or-prose
+Gummidipoondi,scripts/audit-knowledge-asset.mjs,build/audit,1,hardcoded-or-prose
+Gummidipoondi,scripts/audit-knowledge-crosscompare.mjs,build/audit,1,hardcoded-or-prose
+Gummidipoondi,scripts/audit-mcp-fact-consistency.mjs,build/audit,1,hardcoded-or-prose
+Gummidipoondi,supabase/functions/chatbot/index.ts,component/other,1,hardcoded-or-prose
+Gummidipoondi,supabase/functions/generate-location-content/index.ts,component/other,1,hardcoded-or-prose
+Ponneri,src/data/reverseRouteContent.ts,data-layer,37,hardcoded-or-prose
+Ponneri,src/pages/Contact.tsx,page,17,hardcoded-or-prose
+Ponneri,src/pages/AirportTransfers.tsx,page,12,hardcoded-or-prose
+Ponneri,src/data/knowledgeEvidence.ts,data-layer,10,hardcoded-or-prose
+Ponneri,src/data/forwardRouteKnowledge.ts,data-layer,9,hardcoded-or-prose
+Ponneri,src/data/destinationKnowledge.ts,data-layer,8,hardcoded-or-prose
+Ponneri,scripts/audit-regional-location-authority.mjs,build/audit,7,hardcoded-or-prose
+Ponneri,src/lib/mcp/serviceLocations.ts,mcp,4,hardcoded-or-prose
+Ponneri,supabase/functions/mcp/index.ts,component/other,4,hardcoded-or-prose
+Ponneri,src/pages/SriCity.tsx,page,3,hardcoded-or-prose
+Ponneri,scripts/audit-core-service-visibility.mjs,build/audit,3,hardcoded-or-prose
+Ponneri,index.html,component/other,3,hardcoded-or-prose
+Ponneri,src/data/areaEntities.ts,data-layer,2,hardcoded-or-prose
+Ponneri,src/data/chennaiLocalities.ts,data-layer,2,hardcoded-or-prose
+Ponneri,src/data/districtKnowledge.ts,data-layer,2,hardcoded-or-prose
+Ponneri,scripts/audit-reverse-routes.mjs,build/audit,2,hardcoded-or-prose
+Ponneri,src/data/keepTnSlugs.ts,data-layer,1,hardcoded-or-prose
+Ponneri,src/data/regionalIntents.ts,data-layer,1,derived
+Ponneri,src/data/routeContent.ts,data-layer,1,hardcoded-or-prose
+Ponneri,src/lib/mcp/__tests__/mcp-v2.test.ts,mcp,1,hardcoded-or-prose
+Ponneri,src/lib/mcp/tools/get-branch-locations.ts,mcp,1,hardcoded-or-prose
+Ponneri,src/pages/Sullurupeta.tsx,page,1,hardcoded-or-prose
+Ponneri,scripts/audit-mcp-fact-consistency.mjs,build/audit,1,hardcoded-or-prose
+Ponneri,supabase/functions/generate-sitemap/index.ts,component/other,1,hardcoded-or-prose
+Kavaraipettai,src/data/reverseRouteContent.ts,data-layer,29,hardcoded-or-prose
+Kavaraipettai,src/pages/AirportTransfers.tsx,page,10,hardcoded-or-prose
+Kavaraipettai,src/data/forwardRouteKnowledge.ts,data-layer,5,hardcoded-or-prose
+Kavaraipettai,src/data/knowledgeEvidence.ts,data-layer,3,hardcoded-or-prose
+Kavaraipettai,scripts/audit-regional-location-authority.mjs,build/audit,3,hardcoded-or-prose
+Kavaraipettai,src/data/areaEntities.ts,data-layer,2,hardcoded-or-prose
+Kavaraipettai,index.html,component/other,2,hardcoded-or-prose
+Kavaraipettai,src/data/regionalIntents.ts,data-layer,1,derived
+Nellore,src/data/reverseRouteContent.ts,data-layer,154,hardcoded-or-prose
+Nellore,src/data/routeContent.ts,data-layer,14,hardcoded-or-prose
+Nellore,src/data/routeDetails.ts,data-layer,14,hardcoded-or-prose
+Nellore,src/data/knowledgeEvidence.ts,data-layer,12,hardcoded-or-prose
+Nellore,src/pages/Sullurupeta.tsx,page,10,hardcoded-or-prose
+Nellore,scripts/audit-core-service-visibility.mjs,build/audit,10,hardcoded-or-prose
+Nellore,index.html,component/other,9,hardcoded-or-prose
+Nellore,supabase/functions/mcp/index.ts,component/other,7,hardcoded-or-prose
+Nellore,src/data/regionalAuthority.ts,data-layer,4,derived
+Nellore,src/data/regionalIntents.ts,data-layer,4,derived
+Nellore,src/pages/DropTaxiChennai.tsx,page,4,hardcoded-or-prose
+Nellore,src/pages/SriCity.tsx,page,4,hardcoded-or-prose
+Nellore,scripts/audit-regional-location-authority.mjs,build/audit,4,hardcoded-or-prose
+Nellore,scripts/audit-reverse-routes.mjs,build/audit,4,hardcoded-or-prose
+Nellore,scripts/report-regional-authority.mjs,build/audit,4,hardcoded-or-prose
+Nellore,src/data/areaEntities.ts,data-layer,3,hardcoded-or-prose
+Nellore,src/data/chennaiLocalities.ts,data-layer,3,hardcoded-or-prose
+Nellore,src/data/forwardRouteKnowledge.ts,data-layer,3,hardcoded-or-prose
+Nellore,public/llms.txt,public-asset,3,hardcoded-or-prose
+Nellore,scripts/generate-sitemaps.mjs,build/audit,3,hardcoded-or-prose
+Nellore,scripts/vite-plugin-prerender.mjs,build/audit,3,hardcoded-or-prose
+Nellore,src/App.tsx,component/other,2,hardcoded-or-prose
+Nellore,src/data/allRoutes.ts,data-layer,2,hardcoded-or-prose
+Nellore,supabase/functions/chatbot/index.ts,component/other,2,hardcoded-or-prose
+Nellore,src/components/Footer.tsx,component/other,1,hardcoded-or-prose
+Nellore,src/components/PopularRoutes.tsx,component/other,1,hardcoded-or-prose
+Nellore,src/data/businessFacts.ts,data-layer,1,hardcoded-or-prose
+Nellore,src/data/clusterQueryIntent.ts,data-layer,1,hardcoded-or-prose
+Nellore,src/pages/OneWayCabChennai.tsx,page,1,hardcoded-or-prose
+Nellore,src/pages/ReliableCabBookingServiceAlias.tsx,page,1,hardcoded-or-prose
+Nellore,src/pages/Sitemap.tsx,page,1,hardcoded-or-prose
+Nellore,src/pages/Tariff.tsx,page,1,hardcoded-or-prose
+Nellore,public/sitemap-long-tail.xml,public-asset,1,hardcoded-or-prose
+Nellore,public/sitemap-priority.xml,public-asset,1,hardcoded-or-prose
+Nellore,scripts/audit-airport-ai-retrieval.mjs,build/audit,1,hardcoded-or-prose
+Nellore,scripts/audit-commercial-facts.mjs,build/audit,1,hardcoded-or-prose
+Nellore,scripts/audit-fact-register.mjs,build/audit,1,hardcoded-or-prose
+Nellore,scripts/audit-knowledge-asset-v31.mjs,build/audit,1,hardcoded-or-prose
+Nellore,scripts/audit-knowledge-crosscompare.mjs,build/audit,1,hardcoded-or-prose
+Nellore,scripts/audit-regional-authority.mjs,build/audit,1,hardcoded-or-prose
+Nellore,scripts/audit-sri-city-content.mjs,build/audit,1,hardcoded-or-prose
+Nellore,supabase/functions/generate-sitemap/index.ts,component/other,1,hardcoded-or-prose
+Naidupeta,src/data/reverseRouteContent.ts,data-layer,28,hardcoded-or-prose
+Naidupeta,src/pages/SriCity.tsx,page,5,hardcoded-or-prose
+Naidupeta,src/data/knowledgeEvidence.ts,data-layer,3,hardcoded-or-prose
+Naidupeta,scripts/audit-regional-location-authority.mjs,build/audit,3,hardcoded-or-prose
+Naidupeta,src/data/clusterQueryIntent.ts,data-layer,2,hardcoded-or-prose
+Naidupeta,src/data/regionalIntents.ts,data-layer,1,derived
+Naidupeta,src/data/routeContent.ts,data-layer,1,hardcoded-or-prose
+Naidupeta,scripts/audit-sri-city-content.mjs,build/audit,1,hardcoded-or-prose
+Gudur,src/pages/SriCity.tsx,page,3,hardcoded-or-prose
+Gudur,scripts/audit-regional-location-authority.mjs,build/audit,3,hardcoded-or-prose
+Gudur,index.html,component/other,3,hardcoded-or-prose
+Gudur,src/data/areaEntities.ts,data-layer,2,hardcoded-or-prose
+Gudur,src/data/forwardRouteKnowledge.ts,data-layer,2,hardcoded-or-prose
+Gudur,src/pages/Sullurupeta.tsx,page,2,hardcoded-or-prose
+Gudur,src/data/clusterQueryIntent.ts,data-layer,1,hardcoded-or-prose
+Gudur,src/data/knowledgeEvidence.ts,data-layer,1,hardcoded-or-prose
+Gudur,src/data/routeContent.ts,data-layer,1,hardcoded-or-prose
+Gudur,scripts/audit-sri-city-content.mjs,build/audit,1,hardcoded-or-prose
+Venkatagiri,scripts/audit-regional-location-authority.mjs,build/audit,3,hardcoded-or-prose
+Tirupati,src/data/localityKnowledge.ts,data-layer,51,hardcoded-or-prose
+Tirupati,src/data/blogPosts.ts,data-layer,49,hardcoded-or-prose
+Tirupati,src/data/reverseRouteContent.ts,data-layer,48,hardcoded-or-prose
+Tirupati,scripts/vite-plugin-prerender.mjs,build/audit,44,hardcoded-or-prose
+Tirupati,src/data/chennaiLocalities.ts,data-layer,38,hardcoded-or-prose
+Tirupati,src/data/destinationKnowledge.ts,data-layer,27,hardcoded-or-prose
+Tirupati,src/data/routeContent.ts,data-layer,24,hardcoded-or-prose
+Tirupati,src/pages/Sullurupeta.tsx,page,20,hardcoded-or-prose
+Tirupati,scripts/audit-ai-recommendation-v2026.mjs,build/audit,17,hardcoded-or-prose
+Tirupati,src/data/routeDetails.ts,data-layer,15,hardcoded-or-prose
+Tirupati,src/pages/ChennaiToTirupatiCab.tsx,page,15,hardcoded-or-prose
+Tirupati,src/pages/SriCity.tsx,page,15,hardcoded-or-prose
+Tirupati,supabase/functions/mcp/index.ts,component/other,10,hardcoded-or-prose
+Tirupati,src/data/clusterQueryIntent.ts,data-layer,9,hardcoded-or-prose
+Tirupati,src/data/knowledgeEvidence.ts,data-layer,9,hardcoded-or-prose
+Tirupati,src/pages/Contact.tsx,page,9,hardcoded-or-prose
+Tirupati,src/pages/DropTaxiChennai.tsx,page,9,hardcoded-or-prose
+Tirupati,src/App.tsx,component/other,8,hardcoded-or-prose
+Tirupati,src/components/PopularRoutes.tsx,component/other,7,hardcoded-or-prose
+Tirupati,src/data/fareDestinations.ts,data-layer,7,derived
+Tirupati,scripts/audit-core-service-visibility.mjs,build/audit,7,hardcoded-or-prose
+Tirupati,index.html,component/other,7,hardcoded-or-prose
+Tirupati,src/components/FAQ.tsx,component/other,6,hardcoded-or-prose
+Tirupati,src/pages/OutstationTaxiChennai.tsx,page,6,hardcoded-or-prose
+Tirupati,src/data/districtKnowledge.ts,data-layer,5,hardcoded-or-prose
+Tirupati,src/data/internalLinksMap.ts,data-layer,5,hardcoded-or-prose
+Tirupati,src/data/routeComparisons.ts,data-layer,5,hardcoded-or-prose
+Tirupati,src/pages/Routes.tsx,page,5,hardcoded-or-prose
+Tirupati,src/pages/Tariff.tsx,page,5,hardcoded-or-prose
+Tirupati,scripts/generate-sitemaps.mjs,build/audit,5,hardcoded-or-prose
+Tirupati,src/components/Footer.tsx,component/other,4,hardcoded-or-prose
+Tirupati,src/components/Services.tsx,component/other,4,hardcoded-or-prose
+Tirupati,src/config/seoConfig.ts,component/other,4,hardcoded-or-prose
+Tirupati,src/data/serviceNetworkContent.ts,data-layer,4,hardcoded-or-prose
+Tirupati,public/llms.txt,public-asset,4,hardcoded-or-prose
+Tirupati,src/components/Chatbot.tsx,component/other,3,hardcoded-or-prose
+Tirupati,src/components/VoiceAssistant.tsx,component/other,3,hardcoded-or-prose
+Tirupati,src/components/admin/PerformanceTrackingDashboard.tsx,component/other,3,hardcoded-or-prose
+Tirupati,src/data/areaEntities.ts,data-layer,3,hardcoded-or-prose
+Tirupati,src/data/canonicalFacts.ts,data-layer,3,hardcoded-or-prose
+Tirupati,src/data/contentFreshness.ts,data-layer,3,hardcoded-or-prose
+Tirupati,src/data/regionalAuthority.ts,data-layer,3,derived
+Tirupati,src/data/regionalIntents.ts,data-layer,3,derived
+Tirupati,src/pages/BookReliableCabsAlias.tsx,page,3,hardcoded-or-prose
+Tirupati,src/pages/FAQPage.tsx,page,3,hardcoded-or-prose
+Tirupati,src/pages/LuxuryCarRental.tsx,page,3,hardcoded-or-prose
+Tirupati,src/pages/TempoTravellerChennai.tsx,page,3,hardcoded-or-prose
+Tirupati,scripts/audit-commercial-facts.mjs,build/audit,3,hardcoded-or-prose
+Tirupati,supabase/functions/chatbot/index.ts,component/other,3,hardcoded-or-prose
+Tirupati,src/components/Header.tsx,component/other,2,hardcoded-or-prose
+Tirupati,src/data/allRoutes.ts,data-layer,2,hardcoded-or-prose
+Tirupati,src/data/clusterLegFacts.ts,data-layer,2,hardcoded-or-prose
+Tirupati,src/data/forwardRouteKnowledge.ts,data-layer,2,hardcoded-or-prose
+Tirupati,src/lib/entityGraph.ts,component/other,2,hardcoded-or-prose
+Tirupati,src/lib/mcp/__tests__/mcp-v2.test.ts,mcp,2,hardcoded-or-prose
+Tirupati,src/pages/About.tsx,page,2,hardcoded-or-prose
+Tirupati,src/pages/AirportTransfers.tsx,page,2,hardcoded-or-prose
+Tirupati,src/pages/Blog.tsx,page,2,hardcoded-or-prose
+Tirupati,src/pages/BookReliableCab.tsx,page,2,hardcoded-or-prose
+Tirupati,src/pages/ChennaiToPondicherryTaxi.tsx,page,2,derived
+Tirupati,src/pages/ChennaiToTrichyLanding.tsx,page,2,hardcoded-or-prose
+Tirupati,src/pages/LocalityPage.tsx,page,2,hardcoded-or-prose
+Tirupati,src/pages/OneWayCabChennai.tsx,page,2,hardcoded-or-prose
+Tirupati,src/pages/ReliableCabBookingServiceAlias.tsx,page,2,hardcoded-or-prose
+Tirupati,src/pages/Resources.tsx,page,2,hardcoded-or-prose
+Tirupati,src/pages/ServiceNetwork.tsx,page,2,hardcoded-or-prose
+Tirupati,src/pages/Shop.tsx,page,2,hardcoded-or-prose
+Tirupati,public/sitemap-priority.xml,public-asset,2,hardcoded-or-prose
+Tirupati,scripts/audit-regional-location-authority.mjs,build/audit,2,hardcoded-or-prose
+Tirupati,scripts/audit-sri-city-content.mjs,build/audit,2,hardcoded-or-prose
+Tirupati,supabase/functions/generate-sitemap/index.ts,component/other,2,hardcoded-or-prose
+Tirupati,src/components/AboutSection.tsx,component/other,1,hardcoded-or-prose
+Tirupati,src/components/admin/SEOValidator.tsx,component/other,1,hardcoded-or-prose
+Tirupati,src/components/admin/SystemReportGenerator.tsx,component/other,1,hardcoded-or-prose
+Tirupati,src/components/admin/TNIndexingHealthCard.tsx,component/other,1,hardcoded-or-prose
+Tirupati,src/components/home/ServicePromiseBlock.tsx,component/other,1,hardcoded-or-prose
+Tirupati,src/components/routes/ServiceAreaDistricts.tsx,component/other,1,hardcoded-or-prose
+Tirupati,src/data/businessFacts.ts,data-layer,1,hardcoded-or-prose
+Tirupati,src/lib/mcp/tools/get-route-fare.ts,mcp,1,hardcoded-or-prose
+Tirupati,src/pages/BlogArticle.tsx,page,1,hardcoded-or-prose
+Tirupati,src/pages/Index.tsx,page,1,hardcoded-or-prose
+Tirupati,src/pages/Locations.tsx,page,1,hardcoded-or-prose
+Tirupati,src/pages/NightTaxiChennai.tsx,page,1,hardcoded-or-prose
+Tirupati,src/pages/Review.tsx,page,1,hardcoded-or-prose
+Tirupati,src/pages/RoundTripTaxiChennai.tsx,page,1,hardcoded-or-prose
+Tirupati,src/pages/ServicesPage.tsx,page,1,hardcoded-or-prose
+Tirupati,src/pages/Sitemap.tsx,page,1,hardcoded-or-prose
+Tirupati,src/pages/TNLocationPage.tsx,page,1,hardcoded-or-prose
+Tirupati,src/pages/routes/__tests__/DynamicRoutePage.test.tsx,page,1,hardcoded-or-prose
+Tirupati,public/sitemap-long-tail.xml,public-asset,1,hardcoded-or-prose
+Tirupati,scripts/audit-ai-citation-ctr.mjs,build/audit,1,hardcoded-or-prose
+Tirupati,scripts/audit-airport-ai-retrieval.mjs,build/audit,1,hardcoded-or-prose
+Tirupati,scripts/audit-fact-register.mjs,build/audit,1,hardcoded-or-prose
+Tirupati,scripts/audit-indexation-priority.mjs,build/audit,1,hardcoded-or-prose
+Tirupati,scripts/audit-mcp-fact-consistency.mjs,build/audit,1,hardcoded-or-prose
+Tirupati,scripts/audit-route-content.mjs,build/audit,1,hardcoded-or-prose
+Tirupati,supabase/functions/generate-sitemap-index/index.ts,component/other,1,hardcoded-or-prose
+Tirupati,supabase/functions/resubmit-sitemap/index.ts,component/other,1,hardcoded-or-prose
+Tirupati,supabase/functions/submit-google-indexing/index.ts,component/other,1,hardcoded-or-prose
+Pondicherry,src/pages/ChennaiToPondicherryTaxi.tsx,page,103,derived
+Pondicherry,scripts/vite-plugin-prerender.mjs,build/audit,81,hardcoded-or-prose
+Pondicherry,src/data/blogPosts.ts,data-layer,66,hardcoded-or-prose
+Pondicherry,src/data/localityKnowledge.ts,data-layer,53,hardcoded-or-prose
+Pondicherry,src/pages/ChennaiToPondicherryTourPackage.tsx,page,42,hardcoded-or-prose
+Pondicherry,src/data/routeContent.ts,data-layer,37,hardcoded-or-prose
+Pondicherry,src/pages/ChennaiToPondicherryOneWay.tsx,page,36,derived
+Pondicherry,supabase/functions/mcp/index.ts,component/other,36,hardcoded-or-prose
+Pondicherry,src/data/chennaiLocalities.ts,data-layer,33,hardcoded-or-prose
+Pondicherry,src/pages/PondicherryToChennaiTaxi.tsx,page,33,hardcoded-or-prose
+Pondicherry,src/data/destinationKnowledge.ts,data-layer,31,hardcoded-or-prose
+Pondicherry,src/pages/ChennaiToPondicherryRoundTrip.tsx,page,29,hardcoded-or-prose
+Pondicherry,src/data/pondyAiStacks.ts,data-layer,28,hardcoded-or-prose
+Pondicherry,src/pages/ChennaiAirportToPondicherryTaxi.tsx,page,27,hardcoded-or-prose
+Pondicherry,src/App.tsx,component/other,26,hardcoded-or-prose
+Pondicherry,scripts/audit-pondy-fact-sync.mjs,build/audit,26,hardcoded-or-prose
+Pondicherry,scripts/audit-ai-recommendation-v2026.mjs,build/audit,21,hardcoded-or-prose
+Pondicherry,src/data/canonicalFacts.ts,data-layer,17,hardcoded-or-prose
+Pondicherry,scripts/generate-sitemaps.mjs,build/audit,17,hardcoded-or-prose
+Pondicherry,src/data/districtKnowledge.ts,data-layer,16,hardcoded-or-prose
+Pondicherry,public/llms.txt,public-asset,16,hardcoded-or-prose
+Pondicherry,src/components/routes/PondyGallery.tsx,component/other,15,hardcoded-or-prose
+Pondicherry,src/data/regionalAuthority.ts,data-layer,14,derived
+Pondicherry,src/data/routeDetails.ts,data-layer,13,hardcoded-or-prose
+Pondicherry,src/components/routes/PondyHubNav.tsx,component/other,11,hardcoded-or-prose
+Pondicherry,scripts/audit-core-service-visibility.mjs,build/audit,11,hardcoded-or-prose
+Pondicherry,src/data/fareDestinations.ts,data-layer,10,derived
+Pondicherry,src/data/serviceNetworkContent.ts,data-layer,10,hardcoded-or-prose
+Pondicherry,src/components/routes/PondyAirportConnectivity.tsx,component/other,9,hardcoded-or-prose
+Pondicherry,src/pages/Contact.tsx,page,9,hardcoded-or-prose
+Pondicherry,src/pages/DropTaxiChennai.tsx,page,9,hardcoded-or-prose
+Pondicherry,scripts/audit-airport-ai-retrieval.mjs,build/audit,9,hardcoded-or-prose
+Pondicherry,src/pages/Routes.tsx,page,7,hardcoded-or-prose
+Pondicherry,public/sitemap-priority.xml,public-asset,7,hardcoded-or-prose
+Pondicherry,scripts/audit-indexation-priority.mjs,build/audit,7,hardcoded-or-prose
+Pondicherry,src/components/FAQ.tsx,component/other,6,hardcoded-or-prose
+Pondicherry,src/components/PopularRoutes.tsx,component/other,6,hardcoded-or-prose
+Pondicherry,src/pages/OutstationTaxiChennai.tsx,page,6,hardcoded-or-prose
+Pondicherry,scripts/audit-mcp-fact-consistency.mjs,build/audit,6,hardcoded-or-prose
+Pondicherry,src/components/Services.tsx,component/other,5,hardcoded-or-prose
+Pondicherry,src/data/commercialCopy.ts,data-layer,5,derived
+Pondicherry,src/data/internalLinksMap.ts,data-layer,5,hardcoded-or-prose
+Pondicherry,src/data/regionalIntents.ts,data-layer,5,derived
+Pondicherry,src/lib/mcp/__tests__/mcp-v2.test.ts,mcp,5,hardcoded-or-prose
+Pondicherry,src/pages/About.tsx,page,5,hardcoded-or-prose
+Pondicherry,src/pages/OneWayCabChennai.tsx,page,5,hardcoded-or-prose
+Pondicherry,index.html,component/other,5,hardcoded-or-prose
+Pondicherry,src/components/Footer.tsx,component/other,4,hardcoded-or-prose
+Pondicherry,src/config/seoConfig.ts,component/other,4,hardcoded-or-prose
+Pondicherry,src/data/routeComparisons.ts,data-layer,4,hardcoded-or-prose
+Pondicherry,src/lib/mcp/tools/search-routes.ts,mcp,4,hardcoded-or-prose
+Pondicherry,src/pages/TempoTravellerChennai.tsx,page,4,hardcoded-or-prose
+Pondicherry,scripts/audit-commercial-facts.mjs,build/audit,4,hardcoded-or-prose
+Pondicherry,scripts/audit-regional-location-authority.mjs,build/audit,4,hardcoded-or-prose
+Pondicherry,scripts/report-regional-authority.mjs,build/audit,4,hardcoded-or-prose
+Pondicherry,supabase/functions/generate-location-content/index.ts,component/other,4,hardcoded-or-prose
+Pondicherry,src/assets/pondy/french-colony-pondicherry.webp.asset.json,component/other,3,hardcoded-or-prose
+Pondicherry,src/assets/pondy/jipmer-pondicherry.webp.asset.json,component/other,3,hardcoded-or-prose
+Pondicherry,src/assets/pondy/puducherry-arch-gateway.webp.asset.json,component/other,3,hardcoded-or-prose
+Pondicherry,src/assets/pondy/white-town-pondicherry.webp.asset.json,component/other,3,hardcoded-or-prose
+Pondicherry,src/components/Chatbot.tsx,component/other,3,hardcoded-or-prose
+Pondicherry,src/components/HotelSearchAutocomplete.tsx,component/other,3,hardcoded-or-prose
+Pondicherry,src/components/VoiceAssistant.tsx,component/other,3,hardcoded-or-prose
+Pondicherry,src/pages/BookReliableCabsAlias.tsx,page,3,hardcoded-or-prose
+Pondicherry,src/pages/Tariff.tsx,page,3,hardcoded-or-prose
+Pondicherry,scripts/audit-fact-register.mjs,build/audit,3,hardcoded-or-prose
+Pondicherry,supabase/functions/chatbot/index.ts,component/other,3,hardcoded-or-prose
+Pondicherry,src/components/Header.tsx,component/other,2,hardcoded-or-prose
+Pondicherry,src/components/admin/HreflangPreview.tsx,component/other,2,hardcoded-or-prose
+Pondicherry,src/data/allRoutes.ts,data-layer,2,hardcoded-or-prose
+Pondicherry,src/data/areaEntities.ts,data-layer,2,hardcoded-or-prose
+Pondicherry,src/data/businessFacts.ts,data-layer,2,hardcoded-or-prose
+Pondicherry,src/data/contentFreshness.ts,data-layer,2,hardcoded-or-prose
+Pondicherry,src/lib/pricing.ts,component/other,2,hardcoded-or-prose
+Pondicherry,src/pages/AirportTransfers.tsx,page,2,hardcoded-or-prose
+Pondicherry,src/pages/Blog.tsx,page,2,hardcoded-or-prose
+Pondicherry,src/pages/BookReliableCab.tsx,page,2,hardcoded-or-prose
+Pondicherry,src/pages/ChennaiToTrichyLanding.tsx,page,2,hardcoded-or-prose
+Pondicherry,src/pages/FAQPage.tsx,page,2,hardcoded-or-prose
+Pondicherry,src/pages/Index.tsx,page,2,hardcoded-or-prose
+Pondicherry,src/pages/LuxuryCarRental.tsx,page,2,hardcoded-or-prose
+Pondicherry,src/pages/NightTaxiChennai.tsx,page,2,hardcoded-or-prose
+Pondicherry,src/pages/Resources.tsx,page,2,hardcoded-or-prose
+Pondicherry,src/pages/RoundTripTaxiChennai.tsx,page,2,hardcoded-or-prose
+Pondicherry,src/pages/ServiceNetwork.tsx,page,2,hardcoded-or-prose
+Pondicherry,src/pages/ServicesPage.tsx,page,2,hardcoded-or-prose
+Pondicherry,src/pages/Sullurupeta.tsx,page,2,hardcoded-or-prose
+Pondicherry,scripts/audit-reverse-routes.mjs,build/audit,2,hardcoded-or-prose
+Pondicherry,supabase/functions/generate-sitemap/index.ts,component/other,2,hardcoded-or-prose
+Pondicherry,src/components/AboutSection.tsx,component/other,1,hardcoded-or-prose
+Pondicherry,src/components/Hero.tsx,component/other,1,hardcoded-or-prose
+Pondicherry,src/components/admin/PerformanceTrackingDashboard.tsx,component/other,1,hardcoded-or-prose
+Pondicherry,src/components/admin/SEODashboard.tsx,component/other,1,hardcoded-or-prose
+Pondicherry,src/components/admin/SEOValidator.tsx,component/other,1,hardcoded-or-prose
+Pondicherry,src/components/admin/SystemReportGenerator.tsx,component/other,1,hardcoded-or-prose
+Pondicherry,src/components/admin/TNIndexingHealthCard.tsx,component/other,1,hardcoded-or-prose
+Pondicherry,src/data/pondySchemaHelpers.ts,data-layer,1,hardcoded-or-prose
+Pondicherry,src/lib/mcp/tools/get-route-fare.ts,mcp,1,hardcoded-or-prose
+Pondicherry,src/pages/LocalityPage.tsx,page,1,hardcoded-or-prose
+Pondicherry,src/pages/Locations.tsx,page,1,hardcoded-or-prose
+Pondicherry,src/pages/ReliableCabBookingServiceAlias.tsx,page,1,hardcoded-or-prose
+Pondicherry,src/pages/Shop.tsx,page,1,hardcoded-or-prose
+Pondicherry,src/pages/Sitemap.tsx,page,1,hardcoded-or-prose
+Pondicherry,src/pages/TNLocationPage.tsx,page,1,hardcoded-or-prose
+Pondicherry,src/pages/routes/__tests__/DynamicRoutePage.test.tsx,page,1,hardcoded-or-prose
+Pondicherry,public/sitemap-long-tail.xml,public-asset,1,hardcoded-or-prose
+Pondicherry,scripts/audit-ai-citation-ctr.mjs,build/audit,1,hardcoded-or-prose
+Pondicherry,scripts/audit-regional-authority.mjs,build/audit,1,hardcoded-or-prose
+Pondicherry,scripts/audit-route-content.mjs,build/audit,1,hardcoded-or-prose
+Pondicherry,supabase/functions/generate-sitemap-index/index.ts,component/other,1,hardcoded-or-prose
+Pondicherry,supabase/functions/resubmit-sitemap/index.ts,component/other,1,hardcoded-or-prose
+Pondicherry,supabase/functions/submit-google-indexing/index.ts,component/other,1,hardcoded-or-prose
+Kerala,supabase/functions/mcp/index.ts,component/other,30,hardcoded-or-prose
+Kerala,src/data/regionalAuthority.ts,data-layer,28,derived
+Kerala,scripts/audit-regional-authority.mjs,build/audit,21,hardcoded-or-prose
+Kerala,scripts/audit-regional-location-authority.mjs,build/audit,19,hardcoded-or-prose
+Kerala,src/data/districtKnowledge.ts,data-layer,12,hardcoded-or-prose
+Kerala,src/lib/mcp/__tests__/mcp-v2.test.ts,mcp,9,hardcoded-or-prose
+Kerala,src/data/businessFacts.ts,data-layer,4,hardcoded-or-prose
+Kerala,src/data/routeContent.ts,data-layer,4,hardcoded-or-prose
+Kerala,public/llms.txt,public-asset,4,hardcoded-or-prose
+Kerala,src/lib/mcp/tools/get-service-area.ts,mcp,3,hardcoded-or-prose
+Kerala,src/pages/About.tsx,page,3,hardcoded-or-prose
+Kerala,src/data/localityKnowledge.ts,data-layer,2,hardcoded-or-prose
+Kerala,src/pages/Contact.tsx,page,2,hardcoded-or-prose
+Kerala,src/pages/OutstationTaxiChennai.tsx,page,2,hardcoded-or-prose
+Kerala,scripts/audit-fact-register.mjs,build/audit,2,hardcoded-or-prose
+Kerala,src/components/FAQ.tsx,component/other,1,hardcoded-or-prose
+Kerala,src/components/Hero.tsx,component/other,1,hardcoded-or-prose
+Kerala,src/components/HotelSearchAutocomplete.tsx,component/other,1,hardcoded-or-prose
+Kerala,src/components/Services.tsx,component/other,1,hardcoded-or-prose
+Kerala,src/data/blogPosts.ts,data-layer,1,hardcoded-or-prose
+Kerala,src/data/keepTnSlugs.ts,data-layer,1,hardcoded-or-prose
+Kerala,src/data/serviceNetworkContent.ts,data-layer,1,hardcoded-or-prose
+Kerala,src/lib/pricing.ts,component/other,1,hardcoded-or-prose
+Kerala,src/pages/FAQPage.tsx,page,1,hardcoded-or-prose
+Kerala,src/pages/ServicesPage.tsx,page,1,hardcoded-or-prose
+Kerala,src/pages/TempoTravellerChennai.tsx,page,1,hardcoded-or-prose
+Kerala,supabase/functions/generate-location-content/index.ts,component/other,1,hardcoded-or-prose
+Kerala,index.html,component/other,1,hardcoded-or-prose

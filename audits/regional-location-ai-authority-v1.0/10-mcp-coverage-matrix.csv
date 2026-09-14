@@ -1,0 +1,7 @@
+mcpLocationName,locality,state,scope,sourceType,verifiedAt,freshness,regionalAuthorityClassification,verdict
+City Cabs Chennai — Anna Nagar HQ,Anna Nagar West,Tamil Nadu,head office,first_party,2026-08-23,verified,no authority node,consistent
+City Cabs — Gummidipoondi service location,Gummidipoondi,Tamil Nadu,service location,owner_provided,null,needs_review,SUPPORTED_DESTINATION,consistent
+City Cabs — Sri City operations,Sri City,Andhra Pradesh,operations point,first_party,2026-08-23,verified,SUPPORTED_DESTINATION,consistent
+City Cabs — Tada service location,Tada,Andhra Pradesh,service location,owner_provided,null,needs_review,SUPPORTED_DESTINATION,consistent
+City Cabs — Ponneri service location,Ponneri,Tamil Nadu,service location,owner_provided,null,needs_review,NOT_CLAIMED,CONFLICT — exposed without authority backing
+City Cabs — Chennai International Airport (MAA) service location,"Chennai International Airport (MAA), Meenambakkam",Tamil Nadu,service location,owner_provided,null,needs_review,no authority node,consistent
