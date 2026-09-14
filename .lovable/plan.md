@@ -82,8 +82,16 @@ Output: `03-location-truth-matrix.csv`.
 Build the full location × intent grid from your list (Chennai, MAA, Sri City,
 Gummidipoondi, Tada, Sullurupeta, Ponneri, Kavaraipettai, plus Nellore / Naidupeta /
 Gudur / Venkatagiri as drop-only), including spelling variants, "near me" variants and
-both directions. For each query: which page (if any) should own it, whether the intent
-is legitimate given the authority class, and current owner page if one exists.
+both directions.
+
+Columns: `query`, `location`, `queryIntent`, `businessMeaning`, `authorityClass`,
+`localTaxiIntent`, `serviceAreaIntent`, `routeIntent`, `airportIntent`, `railwayIntent`,
+`corporateIntent`, `pilgrimageIntent`, `currentOwnerPage`, `recommendedOwnerPage`,
+`shouldTarget`, `reason`.
+
+Intent vocabulary: LOCAL_TAXI, SERVICE_AREA, OUTSTATION, ROUTE, AIRPORT_TRANSFER,
+RAILWAY_TRANSFER, CORPORATE, INDUSTRIAL, TOURISM, PILGRIMAGE, NEAR_ME, UNSUPPORTED,
+AMBIGUOUS. AMBIGUOUS and UNSUPPORTED rows carry `shouldTarget = no` pending your decision.
 
 Output: `04-query-intent-matrix.csv`.
 
