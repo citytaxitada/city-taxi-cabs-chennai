@@ -34,6 +34,8 @@ for (const root of ROOTS) {
   if (!fs.existsSync(root)) continue;
   for (const f of walk(root)) {
     if (ALLOWED.has(path.basename(f))) continue;
+    // Audit/validator scripts carry these tokens as detection patterns, not markup.
+    if (/^(audit|validate)-/.test(path.basename(f)) && f.startsWith("scripts")) continue;
     const src = fs.readFileSync(f, "utf8");
     // Allow plain comments mentioning aggregateRating (e.g. "// removed aggregateRating")
     const hasRating = rating.test(src) &&
