@@ -43,6 +43,9 @@ const ALLOWED = new Map([
   ["src/lib/mcp/tools/get-business-reputation.ts", "MCP JSON payload, not JSON-LD"],
   ["src/lib/mcp/__tests__/mcp-v2.test.ts", "test asserting the MCP payload"],
   ["src/components/admin/SystemReportGenerator.tsx", "internal admin report checklist strings"],
+  ["src/components/home/ProductTrustBar.tsx", "visible trust-bar text, not JSON-LD"],
+  ["src/data/officialProfiles.ts", "GBP profile records (plain data, never emitted as schema)"],
+  ["supabase/functions/mcp/index.ts", "bundled MCP edge function; JSON payload, not JSON-LD"],
 ]);
 
 /** Checker/validator scripts legitimately contain the token patterns. */
