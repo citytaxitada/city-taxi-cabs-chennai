@@ -159,8 +159,14 @@ evidence that makes us authoritative, missing external signals, and which AI sys
 retrieve us (only where measured). Then P0/P1/P2/P3 with exact files each remediation
 would touch, plus explicit "do nothing — current architecture is correct" calls.
 
+The executive summary answers, per important location, in one table: what City Cabs
+truthfully claims, which search intent it should own, the exact page that owns it, the
+evidence proving the claim, what Google sees, what each AI system sees where measured, and
+the single change that would most improve discoverability without creating a geographic or
+entity contradiction.
+
 Output: `14-strategy.md`, `15-priority-roadmap.md`, `16-do-nothing.md`,
-and `00-executive-summary.md`.
+`17-historical-ai-evidence.md` (labelled non-current), and `00-executive-summary.md`.
 
 ## Technical notes
 
