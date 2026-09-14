@@ -23,6 +23,33 @@ Being explicit up front, because several phases depend on access I do not have.
 Any AI-platform row in the deliverables will carry platform, query, date and retrieval mode,
 or be left blank. Nothing gets fabricated to fill a matrix.
 
+### Evidence-separation rules
+
+- Historical AI evidence already in `audits/` (ai-visibility, ai-citation-benchmark,
+  ai-authority, external-entity-authority, mcp-health) is reproduced only in a clearly
+  labelled HISTORICAL / NON-CURRENT section, preserving its original platform, query set,
+  date, methodology and stated limitations.
+- Historical evidence is never merged into, averaged with, or used to fill current
+  measurement cells. Current platform status stays UNMEASURED unless observed during this
+  audit or supplied by you.
+- GSC supplies City Cabs query/page performance only. Semrush supplies SERP competitors,
+  ranking context and estimated demand only. External competitor/retrieval evidence is
+  reported in its own tables, never blended with GSC rows.
+
+### P0 gating rule
+
+No new location page, content expansion, AI enhancement or entity optimization may be
+recommended until every P0 factual/entity contradiction on existing public surfaces is
+either resolved or explicitly classified. A new page is never proposed as a workaround for
+an unresolved authority conflict elsewhere on the site. Phase E therefore blocks Phase J:
+the roadmap will state this dependency per item.
+
+### Prohibited recommendations
+
+Mass location pages, fake branches, fake addresses, duplicate GBPs, blanket "South India"
+coverage, keyword stuffing, and "AI-only" schema are out of scope and will not appear in
+any output.
+
 ## Phase A — Repository authority trace
 
 Trace and map every producer of location/service-area identity: `businessFacts`,
