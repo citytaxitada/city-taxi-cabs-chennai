@@ -380,7 +380,11 @@ const FareClusterPage = () => {
                     className="flex items-center justify-between gap-2 p-3 rounded-md border bg-card hover:border-primary hover:text-primary transition-colors text-sm"
                   >
                     <span>Chennai → {d.destination}</span>
-                    <span className="text-xs text-muted-foreground">₹{d.fares.sedan.perKm}/km</span>
+                    <span className="text-xs text-muted-foreground">
+                      {d.published
+                        ? `₹${d.fares.sedan.oneWay.toLocaleString("en-IN")} one-way`
+                        : `₹${d.fares.sedan.perKm}/km`}
+                    </span>
                   </Link>
                 ))}
               </div>
