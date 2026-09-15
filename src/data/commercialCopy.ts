@@ -15,6 +15,8 @@ import {
   ALL_INCLUSIVE_ROUTES,
   PUBLISHED_DISTANCES,
   PUBLISHED_PINS,
+  pricingModelFor,
+  type PricingModel,
 } from "./canonicalFacts";
 
 export interface PublishedRouteCopy {
@@ -34,6 +36,18 @@ export interface PublishedRouteCopy {
   fareSentence: string;
   /** Full published statement used in FAQ answers and intros. */
   inclusiveSentence: string;
+  /** How the fare must be presented. */
+  pricingModel: PricingModel;
+  /**
+   * False for a fixed published one-way fare: showing a per-km rate next to the
+   * published total implies an arithmetic that produces a different number.
+   */
+  showPerKm: boolean;
+  /**
+   * Extra-charge line for this route, or `null` when the published fare is
+   * all-inclusive and no extras may be advertised.
+   */
+  extrasSentence: string | null;
 }
 
 const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
@@ -54,6 +68,7 @@ export function getPublishedRouteCopy(routeId: string): PublishedRouteCopy | nul
 
   const allInclusive = ALL_INCLUSIVE_ROUTES.has(routeId);
   const fareSentence = `Sedan ${inr(sedan)}, SUV ${inr(suv)}, Innova Crysta ${inr(crysta)}`;
+  const pricingModel = pricingModelFor(routeId);
 
   return Object.freeze({
     routeId,
@@ -70,6 +85,11 @@ export function getPublishedRouteCopy(routeId: string): PublishedRouteCopy | nul
     inclusiveSentence: allInclusive
       ? `${fareSentence} — one-way, inclusive of all charges. No hidden charges.`
       : `${fareSentence} — one-way.`,
+    pricingModel,
+    showPerKm: pricingModel !== "PUBLISHED_FIXED_ONE_WAY",
+    extrasSentence: allInclusive
+      ? null
+      : "Toll, parking, inter-state permit and GST extra at actuals.",
   });
 }
 
