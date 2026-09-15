@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 
 import SEOHead from "@/components/SEOHead";
+import { sriCityNelloreLeg } from "@/data/clusterLegFacts";
 import PageStickyNav from "@/components/PageStickyNav";
 import { InterstateNoticeBanner } from "@/components/InterstateNoticeBanner";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -891,7 +892,7 @@ const SriCity = () => {
                       ["Sri City ↔ Sullurupeta", "25 km", "45 min", "Sullurupeta station; ISRO SHAR gateway"],
                       ["Sri City ↔ Naidupeta", "55 km", "1 hr 35 min", "Naidupeta industrial belt"],
                       ["Sri City ↔ Gudur", "80 km", "2 hr", "Gudur Junction — major SCR hub"],
-                      ["Sri City ↔ Nellore", "100 km", "2 hr 30 min", "Nellore Junction; frequent Chennai/Vijayawada trains"],
+                      ["Sri City ↔ Nellore", sriCityNelloreLeg.distance, sriCityNelloreLeg.drive, "Nellore Junction; frequent Chennai/Vijayawada trains"],
                       ["Sri City ↔ Gummidipoondi", "32 km", "45 min", "Chennai EMU terminus"],
                     ].map((r) => (
                       <tr key={r[0]} className="border-b">

@@ -142,6 +142,17 @@ export const clusterLegFacts: ClusterLegFact[] = [
     bidirectional: true,
   },
   {
+    // Owner-confirmed 2026-09-15 — resolves the 100 km vs 115 km conflict.
+    from: "Sri City",
+    to: "Nellore",
+    distance: "100 km",
+    drive: "2 hr 30 min",
+    sedan: "₹3,500",
+    suv: "₹4,500",
+    bidirectional: true,
+  },
+  {
+
     from: "Gummidipoondi",
     to: "Sri City",
     distance: "32 km",
@@ -160,6 +171,27 @@ export const clusterLegFacts: ClusterLegFact[] = [
     bidirectional: true,
   },
 ];
+
+/**
+ * Look up a corridor leg. Matching is case-insensitive and honours
+ * `bidirectional` legs, so `Nellore → Sri City` resolves to the same record.
+ * Returns `undefined` when the leg is not an owner-published fact — callers
+ * must never invent one.
+ */
+export const getClusterLeg = (from: string, to: string): ClusterLegFact | undefined => {
+  const a = from.trim().toLowerCase();
+  const b = to.trim().toLowerCase();
+  return clusterLegFacts.find(
+    (l) =>
+      (l.from.toLowerCase() === a && l.to.toLowerCase() === b) ||
+      (l.bidirectional && l.from.toLowerCase() === b && l.to.toLowerCase() === a),
+  );
+};
+
+/** The single published Sri City ↔ Nellore leg (100 km · 2 hr 30 min). */
+export const sriCityNelloreLeg = getClusterLeg("Sri City", "Nellore")!;
+
+
 
 /**
  * Values retired on 2026-09-08. Any reappearance in Sri City / Sullurupeta

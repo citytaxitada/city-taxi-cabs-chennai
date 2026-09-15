@@ -30,6 +30,8 @@ const SCRIPTS = [
   ["sri-city-content", "scripts/audit-sri-city-content.mjs"],
   ["cluster-fare-sync", "scripts/audit-cluster-fare-sync.mjs"],
   ["pondy-fact-sync", "scripts/audit-pondy-fact-sync.mjs"],
+  ["pondy-commercial-facts", "scripts/audit-pondy-commercial-facts.mjs"],
+  ["sri-city-nellore-facts", "scripts/audit-sri-city-nellore-facts.mjs"],
   ["homepage-product-trust", "scripts/audit-homepage-product-trust.mjs"],
   ["reverse-routes-v1.0", "scripts/audit-reverse-routes.mjs"],
   ["locations-tn-v1.0", "scripts/audit-locations-tn.mjs"],

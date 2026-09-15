@@ -132,7 +132,7 @@ export const pageSEO = {
   },
   routes: {
     title: "30+ Outstation Cab Routes from Chennai ₹15/km | Fixed Fare",
-    description: "Chennai outstation drop fares: Bangalore ₹4,900, Pondicherry ₹3,000, Tirupati ₹3,500, Madurai ₹6,900. Sedan/SUV/Tempo. WhatsApp instant confirm.",
+    description: "Chennai outstation drop fares: Bangalore ₹4,900, Pondicherry ₹3,200, Tirupati ₹3,500, Madurai ₹6,900. Sedan/SUV/Tempo. WhatsApp instant confirm.",
     keywords: [
       "Chennai cab routes", "outstation destinations Chennai", "popular taxi routes", "drop taxi routes",
       "Chennai to Bangalore cab", "Chennai to Pondicherry taxi", "Chennai to Tirupati cab",
@@ -156,7 +156,7 @@ export const pageSEO = {
   },
   oneWayCab: {
     title: "One Way Cab Chennai ₹15/km | Drop Taxi · No Return Fare",
-    description: "One way drop taxi from Chennai ₹15/km sedan, ₹22/km SUV — no return charge. Pondicherry ₹3,000, Bangalore ₹4,900, Tirupati ₹3,500. WhatsApp 24/7.",
+    description: "One way drop taxi from Chennai ₹15/km sedan, ₹22/km SUV — no return charge. Pondicherry ₹3,200 all-inclusive, Bangalore ₹4,900, Tirupati ₹3,500. WhatsApp 24/7.",
     keywords: [
       "one way cab Chennai", "drop taxi", "drop cab Chennai", "cabs in chennai", "online cab booking",
       "single side taxi", "one way taxi", "one way drop Chennai", "cheapest one way cab",

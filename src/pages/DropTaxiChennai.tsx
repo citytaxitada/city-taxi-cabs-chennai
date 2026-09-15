@@ -18,14 +18,14 @@ const DropTaxiChennai = () => {
   const pageUrl = "https://cabschennai.in/drop-taxi-chennai";
   const pageTitle = "Drop Taxi Chennai ₹15/km | One Way Cab · No Return Fare";
   const pageDescription =
-    "Chennai drop taxi ₹15/km sedan, ₹22/km SUV — one-way to Bangalore ₹4,900, Pondicherry ₹3,000, Tirupati ₹3,500, Vellore ₹2,600. No return charge. WhatsApp 24/7.";
+    "Chennai drop taxi ₹15/km sedan, ₹22/km SUV — one-way to Bangalore ₹4,900, Pondicherry ₹3,200, Tirupati ₹3,500, Vellore ₹2,600. No return charge. WhatsApp 24/7.";
 
   const faqs = [
     { question: "What is drop taxi in Chennai?", answer: "A drop taxi (also called one-way drop cab) charges you only for the outward journey — not the return leg. You pay ₹14–₹16 per km from Chennai to your destination with no return fare, making it 40-50% cheaper than a round-trip outstation taxi." },
     { question: "How much does a Chennai to Bangalore drop taxi cost?", answer: "Chennai to Bangalore drop taxi starts at ₹4,900 for a sedan and ₹6,500 for an SUV — all-inclusive of toll, driver bata and one-way km. Distance is 350 km via NH48." },
     { question: "Do drop taxis from Chennai cover Tamil Nadu, AP and Karnataka?", answer: "Yes. Our drop taxi network covers every district in Tamil Nadu, plus inter-state routes to Bangalore, Mysore, Tirupati, Nellore, Hyderabad, Kochi and Trivandrum with valid commercial permits." },
     { question: "Is there a minimum km charge for one-way drop?", answer: "Yes — most drop taxi routes have a 130 km minimum billing. For destinations under 130 km (e.g. Mahabalipuram, Kanchipuram), you pay the minimum slab. Longer routes are billed strictly per actual km." },
-    { question: "Can I book a drop taxi from Chennai Airport (MAA)?", answer: "Absolutely. We do airport drop taxi pickups with flight monitoring on applicable pre-booked bookings — the driver meets you with a name board at the current airport pickup point. Common airport drop routes: MAA → Pondicherry ₹3,000, MAA → Vellore ₹2,600, MAA → Tirupati ₹3,500." },
+    { question: "Can I book a drop taxi from Chennai Airport (MAA)?", answer: "Absolutely. We do airport drop taxi pickups with flight monitoring on applicable pre-booked bookings — the driver meets you with a name board at the current airport pickup point. Common airport drop routes: MAA → Pondicherry ₹3,200, MAA → Vellore ₹2,600, MAA → Tirupati ₹3,500." },
     { question: "How safe and secure is your drop taxi service?", answer: "Every drop cab is GPS-tracked with live trip sharing. Drivers are police-verified, trained in defensive highway driving, and carry valid commercial badges. SOS button, 24/7 control room, and ₹5 lakh passenger insurance on every trip." },
   ];
 

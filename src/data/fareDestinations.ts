@@ -7,7 +7,7 @@
 // `pricing.ts` and the numbers on every Chennai → X fare page re-derive.
 
 import { ONEWAY_RATES, ROUNDTRIP_RATES, type FareVehicle } from "@/lib/pricing";
-import { getPublishedRouteCopy } from "@/data/commercialCopy";
+import { getPublishedRouteCopy, type PublishedRouteCopy } from "@/data/commercialCopy";
 
 export interface VehicleFare { perKm: number; oneWay: number; roundTrip: number; }
 
@@ -27,6 +27,12 @@ export interface FareDestination {
   };
   driverBata: number;
   nightCharge: number;
+  /**
+   * Owner-pinned published commercial policy for this destination, when one
+   * exists. When present the page MUST render the published fixed one-way
+   * presentation and MUST NOT advertise per-km rates or extra charges.
+   */
+  published?: PublishedRouteCopy | null;
   highlights: string[];
   stops: string[];
   faqs: { q: string; a: string }[];
@@ -129,6 +135,7 @@ export const fareDestinations: Record<string, FareDestination> = {
     fares: PONDY_FARES,
     driverBata: BATA,
     nightCharge: NIGHT,
+    published: getPublishedRouteCopy("CHENNAI_PONDICHERRY"),
     highlights: [
       "Scenic ECR (East Coast Road) via Mahabalipuram, Pondicherry — beach drive",
       "Alternate GST/NH32 via Tindivanum (faster in monsoon)",
