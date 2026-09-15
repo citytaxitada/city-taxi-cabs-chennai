@@ -24,7 +24,7 @@ describe("Chennai → Pondicherry published commercial authority", () => {
   });
 
   it("is wired into the fare page data", () => {
-    const pondy = fareDestinations.find((d) => d.slug === "pondicherry");
+    const pondy = fareDestinations.pondicherry;
     expect(pondy?.published?.pricingModel).toBe("PUBLISHED_FIXED_ONE_WAY");
     expect(pondy?.fares.sedan.oneWay).toBe(3200);
     expect(pondy?.fares.suv.oneWay).toBe(4800);
