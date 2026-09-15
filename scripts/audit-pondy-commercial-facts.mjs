@@ -82,10 +82,10 @@ else {
       fail(`FareClusterPage.tsx renders the ${label} unconditionally`);
     }
   }
-  if (/<td className="p-3">₹\{v\.perKm\}\/km<\/td>/.test(farePage)) {
+  if (/(?<!showPerKm && )<td className="p-3">₹\{v\.perKm\}\/km<\/td>/.test(farePage)) {
     fail("FareClusterPage.tsx renders the per-km column unconditionally");
   }
-  if (/Fare ₹\$\{data\.fares\.sedan\.perKm\}\/km \| One-Way Cab Tariff`;/.test(farePage)) {
+  if (/(?<!: )`Chennai to \$\{data\.destination\} Fare ₹\$\{data\.fares\.sedan\.perKm\}/.test(farePage)) {
     fail("FareClusterPage.tsx builds the title from per-km unconditionally");
   }
 }
