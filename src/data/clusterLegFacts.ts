@@ -142,6 +142,17 @@ export const clusterLegFacts: ClusterLegFact[] = [
     bidirectional: true,
   },
   {
+    // Owner-confirmed 2026-09-15 — resolves the 100 km vs 115 km conflict.
+    from: "Sri City",
+    to: "Nellore",
+    distance: "100 km",
+    drive: "2 hr 30 min",
+    sedan: "₹3,500",
+    suv: "₹4,500",
+    bidirectional: true,
+  },
+  {
+
     from: "Gummidipoondi",
     to: "Sri City",
     distance: "32 km",

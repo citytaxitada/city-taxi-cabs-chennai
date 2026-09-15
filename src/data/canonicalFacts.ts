@@ -214,8 +214,28 @@ export const ALL_INCLUSIVE_ROUTES = new Set([
   "CHENNAI_AIRPORT_SRI_CITY",
 ]);
 
+/**
+ * How a published route's price is presented to the customer.
+ *
+ * `PUBLISHED_FIXED_ONE_WAY` — the owner publishes a fixed one-way total. The
+ * fare is NOT derived from a displayed per-km rate, so no per-km figure and no
+ * extra-charge line may be shown for it: the arithmetic would contradict the
+ * published total. `ENGINE_PER_KM` is the default for every other destination,
+ * which legitimately quotes a per-km rate plus extras at actuals.
+ */
+export type PricingModel = "PUBLISHED_FIXED_ONE_WAY" | "ENGINE_PER_KM";
+
+/** Routes presented as a fixed published one-way fare (never as per-km). */
+export const PUBLISHED_FIXED_ONE_WAY_ROUTES = new Set([
+  "CHENNAI_PONDICHERRY",
+]);
+
+export const pricingModelFor = (routeId: string): PricingModel =>
+  PUBLISHED_FIXED_ONE_WAY_ROUTES.has(routeId) ? "PUBLISHED_FIXED_ONE_WAY" : "ENGINE_PER_KM";
+
 export const isPublishedRoute = (routeId: string): boolean =>
   Object.keys(PUBLISHED_PINS).includes(routeId);
+
 
 // ─── Unresolved commercial facts (BLOCKED — never auto-resolved) ────────────
 
