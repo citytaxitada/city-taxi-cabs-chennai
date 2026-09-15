@@ -2,6 +2,8 @@
 // Wired into QueryIntentBlock + QueryFAQBlock on the relevant landing pages.
 // Patch B (Plan v1) — June 2026.
 
+import { sriCityNelloreLeg } from "./clusterLegFacts";
+
 export type DistanceRow = { from: string; to: string; distance: string; drive: string; sedan: string; suv: string };
 export type FaqRow = { q: string; a: string };
 
@@ -37,7 +39,7 @@ export const sriCityIntent: ClusterIntent = {
     { from: "Sri City", to: "Sullurupeta", distance: "25 km", drive: "45 min", sedan: "₹1,200", suv: "₹2,000" },
     { from: "Sri City", to: "Naidupeta", distance: "55 km", drive: "1 hr 35 min", sedan: "₹2,800", suv: "₹3,500" },
     { from: "Sri City", to: "Gudur", distance: "80 km", drive: "2 hr", sedan: "₹3,200", suv: "₹4,500" },
-    { from: "Sri City", to: "Nellore", distance: "115 km", drive: "2 hr", sedan: "₹3,500", suv: "₹4,500" },
+    { from: "Sri City", to: "Nellore", distance: sriCityNelloreLeg.distance, drive: sriCityNelloreLeg.drive, sedan: sriCityNelloreLeg.sedan!, suv: sriCityNelloreLeg.suv! },
     { from: "Sri City", to: "Tirupati Town", distance: "85 km", drive: "2 hr 30 min", sedan: "₹3,200", suv: "₹4,500" },
     { from: "Sri City", to: "Kattupalli Port", distance: "65 km", drive: "1 hr 15 min", sedan: "₹1,900", suv: "₹3,500" },
     { from: "Sri City", to: "Krishnapatnam Port", distance: "95 km", drive: "1 hr 45 min", sedan: "₹4,000", suv: "₹5,500" },
