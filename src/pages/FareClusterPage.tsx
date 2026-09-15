@@ -34,7 +34,17 @@ const FareClusterPage = () => {
 
   const path = `/fare-from-chennai-to-${data.slug}`;
   const canonical = `https://cabschennai.in${path}`;
-  const title = `Chennai to ${data.destination} Fare ₹${data.fares.sedan.perKm}/km | One-Way Cab Tariff`;
+  /**
+   * Owner-pinned published policy (fixed one-way, all-inclusive). When set, the
+   * page must not publish a per-km rate or any extra-charge line for this
+   * route — both would contradict the published total.
+   */
+  const published = data.published ?? null;
+  const fixedOneWay = published?.pricingModel === "PUBLISHED_FIXED_ONE_WAY";
+  const showPerKm = !fixedOneWay;
+  const title = fixedOneWay
+    ? `Chennai to ${data.destination} Fare ₹${data.fares.sedan.oneWay.toLocaleString("en-IN")} | One-Way Cab Tariff`
+    : `Chennai to ${data.destination} Fare ₹${data.fares.sedan.perKm}/km | One-Way Cab Tariff`;
   const description = `Chennai to ${data.destination} taxi fare: sedan ₹${data.fares.sedan.oneWay.toLocaleString("en-IN")}, SUV ₹${data.fares.suv.oneWay.toLocaleString("en-IN")}, Innova ₹${data.fares.innova.oneWay.toLocaleString("en-IN")}. ${data.distanceKm} km · ${data.driveHours}. 24/7 booking. WhatsApp 84282 97982.`.slice(0, 160);
 
   const schema = {
@@ -180,8 +190,17 @@ const FareClusterPage = () => {
                 Chennai to {data.destination} Fare Table ({data.distanceKm} km)
               </h2>
               <p className="text-sm text-muted-foreground mb-4">
-                Fares below include fuel and driver salary. Toll, parking and ₹{data.driverBata} driver bata are extra.
-                Night driving charge ₹{data.nightCharge} applies 10 PM–6 AM.
+                {fixedOneWay ? (
+                  <>
+                    Published one-way fare, inclusive of all charges — no hidden charges. No
+                    separate toll, parking, permit, GST or driver bata is billed on this route.
+                  </>
+                ) : (
+                  <>
+                    Fares below include fuel and driver salary. Toll, parking and ₹{data.driverBata} driver bata are extra.
+                    Night driving charge ₹{data.nightCharge} applies 10 PM–6 AM.
+                  </>
+                )}
               </p>
               <div className="overflow-x-auto rounded-lg border">
                 <table className="w-full text-sm">
@@ -189,8 +208,8 @@ const FareClusterPage = () => {
                     <tr className="text-left">
                       <th className="p-3">Vehicle</th>
                       <th className="p-3">Capacity</th>
-                      <th className="p-3">Per KM</th>
-                      <th className="p-3">One-Way ({data.distanceKm} km)</th>
+                      {showPerKm && <th className="p-3">Per KM</th>}
+                      <th className="p-3">{fixedOneWay ? "Published One-Way" : "One-Way"} ({data.distanceKm} km)</th>
                       <th className="p-3">Round-Trip ({data.distanceKm * 2} km)</th>
                     </tr>
                   </thead>
@@ -199,7 +218,7 @@ const FareClusterPage = () => {
                       <tr key={v.name} className="border-t">
                         <td className="p-3 font-medium">{v.name}</td>
                         <td className="p-3 text-muted-foreground">{v.seats}</td>
-                        <td className="p-3">₹{v.perKm}/km</td>
+                        {showPerKm && <td className="p-3">₹{v.perKm}/km</td>}
                         <td className="p-3 font-semibold">₹{v.oneWay.toLocaleString("en-IN")}</td>
                         <td className="p-3 font-semibold">₹{v.roundTrip.toLocaleString("en-IN")}</td>
                       </tr>
@@ -208,9 +227,19 @@ const FareClusterPage = () => {
                 </table>
               </div>
               <ul className="text-xs text-muted-foreground mt-3 space-y-1">
-                <li>• Driver bata: ₹{data.driverBata}/day · Night charge: ₹{data.nightCharge} (10 PM–6 AM)</li>
-                <li>• Toll, parking, inter-state permit and GST extra at actuals</li>
-                <li>• Round-trip includes 1 day stay (additional ₹{data.driverBata}/day for multi-day)</li>
+                {fixedOneWay ? (
+                  <>
+                    <li>• One-way fare is a fixed published rate — {published?.fareSentence}</li>
+                    <li>• Inclusive of toll, parking, permit, GST and driver bata. No hidden charges.</li>
+                    <li>• Round-trip includes 1 day stay (additional ₹{data.driverBata}/day for multi-day)</li>
+                  </>
+                ) : (
+                  <>
+                    <li>• Driver bata: ₹{data.driverBata}/day · Night charge: ₹{data.nightCharge} (10 PM–6 AM)</li>
+                    <li>• Toll, parking, inter-state permit and GST extra at actuals</li>
+                    <li>• Round-trip includes 1 day stay (additional ₹{data.driverBata}/day for multi-day)</li>
+                  </>
+                )}
               </ul>
             </div>
           </section>
@@ -226,13 +255,17 @@ const FareClusterPage = () => {
                       <div className="flex items-start justify-between gap-3">
                         <div>
                           <h3 className="font-semibold">{v.name}</h3>
-                          <p className="text-xs text-muted-foreground">Seats {v.seats} · ₹{v.perKm}/km</p>
+                          <p className="text-xs text-muted-foreground">
+                            Seats {v.seats}{showPerKm ? ` · ₹${v.perKm}/km` : " · all-inclusive"}
+                          </p>
                         </div>
                         <div className="text-right">
                           <p className="text-lg font-bold text-primary">
                             ₹{v.oneWay.toLocaleString("en-IN")}
                           </p>
-                          <p className="text-xs text-muted-foreground">One-way</p>
+                          <p className="text-xs text-muted-foreground">
+                            {fixedOneWay ? "One-way · all-inclusive" : "One-way"}
+                          </p>
                         </div>
                       </div>
                       <Button size="sm" className="w-full mt-3" onClick={goBook}>
