@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/table";
 import { Car, Phone, IndianRupee, Calculator, MapPin, Clock, Wallet } from "lucide-react";
 import { serializeGraph } from "@/lib/schemaSerializer";
+import { pondicherryForwardCopy } from "@/data/commercialCopy";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -134,7 +135,12 @@ const OneWayCabChennai = () => {
   const scrollToBooking = () => navigate("/#booking");
 
   const oneWayFares = [
-    { route: "Chennai to Pondicherry", distance: "150 km", sedan: "₹3,000", suv: "₹4,500" },
+    {
+      route: "Chennai to Pondicherry",
+      distance: pondicherryForwardCopy?.distanceText ?? "150 km",
+      sedan: pondicherryForwardCopy?.sedanText ?? "₹3,200",
+      suv: pondicherryForwardCopy?.suvText ?? "₹4,800",
+    },
     { route: "Chennai to Tirupati", distance: "135 km", sedan: "₹3,500", suv: "₹6,700" },
     { route: "Chennai to Bangalore", distance: "350 km", sedan: "₹6,500", suv: "₹8,600" },
     { route: "Chennai to Vellore", distance: "140 km", sedan: "₹2,600", suv: "₹4,000" },
