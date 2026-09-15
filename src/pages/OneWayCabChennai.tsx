@@ -31,13 +31,13 @@ const OneWayCabChennai = () => {
   const navigate = useNavigate();
   const pageUrl = "https://cabschennai.in/one-way-cab-chennai";
   const pageTitle = "One Way Cab Chennai ₹15/km | Drop Taxi · No Return Fare";
-  const pageDescription = "One way drop taxi from Chennai ₹15/km sedan, ₹22/km SUV — no return charge. Pondicherry ₹3,000, Bangalore ₹4,900, Tirupati ₹3,500. WhatsApp 84282 97982 · 24/7.";
+  const pageDescription = "One way drop taxi from Chennai ₹15/km sedan, ₹22/km SUV — no return charge. Pondicherry ₹3,200 all-inclusive, Bangalore ₹4,900, Tirupati ₹3,500. WhatsApp 84282 97982 · 24/7.";
 
   // UNIQUE FAQs - completely different from other service pages
   const faqs = [
     {
       question: "How does the one-way fare calculation work?",
-      answer: "Your fare is calculated based on actual distance traveled one way. For example, a 150 km journey to Pondicherry costs approximately ₹2,100 (150 km × ₹15/km for Sedan). We add a small base charge to cover the driver's return fuel, making it still 40-50% cheaper than traditional round-trip fares."
+      answer: "Your fare is calculated based on actual distance traveled one way. A small base charge covers the driver's return fuel, so it is still 40-50% cheaper than a traditional round-trip fare. Some routes are published as a fixed all-inclusive one-way fare instead — Chennai to Pondicherry, for example, is a flat ₹3,200 sedan with no separate toll, permit, GST or driver bata."
     },
     {
       question: "What makes drop taxi different from regular cab booking?",
