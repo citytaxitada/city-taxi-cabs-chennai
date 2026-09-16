@@ -18,6 +18,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { ArrowLeftRight, Phone, MapPin, Clock, IndianRupee, CheckCircle, Tag, Plane, Factory, Network } from "lucide-react";
 import { reverseRouteMap, type ReverseRouteContent } from "@/data/reverseRouteContent";
 import { serializeGraph } from "@/lib/schemaSerializer";
+import CorridorLinkMesh from "@/components/seo/CorridorLinkMesh";
+import { getCorridorPlace } from "@/data/corridorLinkGraph";
 import {
   AccommodationModule,
   DecisionTreeModule,
@@ -776,6 +778,10 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
               </Card>
             </div>
           </section>
+
+          {getCorridorPlace(data.from) && (
+            <CorridorLinkMesh place={data.from} anchorId="corridor-network" />
+          )}
         </main>
 
         <Suspense fallback={null}><Footer /></Suspense>
