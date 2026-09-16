@@ -1899,6 +1899,8 @@ function regionalAuthoritySummary() {
     note: "Geographic authority classification only. Fares, distances and inclusions live in the canonical commercial fact layer and are not restated here."
   };
 }
+var SERVICE_AREA_CONFIRMED_AT = "2026-09-16";
+var ownerConfirmation = `owner confirmation ${SERVICE_AREA_CONFIRMED_AT}: local, outstation and airport service with vehicles stationed in the town`;
 
 // src/lib/mcp/tools/get-service-area.ts
 var get_service_area_default = defineTool7({
