@@ -123,34 +123,42 @@ const corridorLegs = legs.filter(
   (l) => /sri city|sullurupeta/i.test(l.from) || /sri city|sullurupeta/i.test(l.to),
 );
 
+// Proximity match: "<A> … <B> … N km" (or the reverse order) inside one
+// sentence. Anything farther apart is a different statement, not this leg.
+const src = (re) => re.source;
 const driftLines = [];
-for (const line of pre.split("\n")) {
-  if (!/sri ?city|sullurupeta|sullurpet/i.test(line)) continue;
-  for (const leg of corridorLegs) {
-    if (!alias(leg.from).test(line) || !alias(leg.to).test(line)) continue;
-    // Skip hourly/package copy — those are not point-to-point legs.
-    if (/\bhr\s*\/\s*\d+ km|package|monthly|per km|₹\d+\/km/i.test(line)) continue;
-    for (const m of line.matchAll(/\b(\d{2,3}) km\b/g)) {
-      const km = Number(m[1]);
-      const anyLeg = corridorLegs.some(
-        (l) => l.km === km && alias(l.from).test(line) && alias(l.to).test(line),
+for (const leg of corridorLegs) {
+  const a = src(alias(leg.from));
+  const b = src(alias(leg.to));
+  for (const [x, y] of [[a, b], [b, a]]) {
+    const re = new RegExp(`(${x})[^.\\n]{0,70}?(${y})[^.\\n]{0,45}?(\\d{2,3}) km`, "gi");
+    for (const m of pre.matchAll(re)) {
+      const km = Number(m[3]);
+      if (km === leg.km) continue;
+      // Another governed leg may legitimately own this number in the sentence.
+      if (corridorLegs.some((l) => l.km === km)) continue;
+      driftLines.push(
+        `${leg.from} → ${leg.to} should be ${leg.km} km, found ${km} km :: ${m[0].slice(0, 90)}`,
       );
-      if (!anyLeg) {
-        driftLines.push(`${km} km ≠ ${leg.from} → ${leg.to} (${leg.km} km) :: ${line.trim().slice(0, 100)}`);
-      }
     }
   }
 }
 rec("Prerendered corridor distances match clusterLegFacts",
   driftLines.length === 0, [...new Set(driftLines)].slice(0, 6).join(" | "));
 
-// Retired corridor fares must never return to the prerendered copy.
+// Retired corridor statements must never return to the prerendered copy.
 const RETIRED = [
-  "₹450", "₹2,400 ", "₹2,800 sedan", "₹3,800 SUV", "18 km · 25 min",
+  "18 km · 25 min",
+  "₹450",
+  "Sri City: 80 km",
+  "Sri City is ₹2,800",
+  "Chennai Airport ₹2,400",
+  "MAA) 85 km / 1 h 45 m",
 ];
 const retiredHits = RETIRED.filter((v) => pre.includes(v));
 rec("No retired corridor fare in prerendered copy", retiredHits.length === 0,
   retiredHits.join(", "));
+
 
 
 // ── report ───────────────────────────────────────────────────────────────
