@@ -246,6 +246,9 @@ const STATIC_PAGE_META = {
       'Sullurupeta → Nellore: 75 km · 1 h 30 m · ₹1,500',
       'Sullurupeta → Chennai Central: 90 km · 2 hrs · ₹2,500',
       'ISRO SHAR & Pulicat Lake local pickup ₹250–₹500',
+      'Cars stationed in Sullurupeta — local half-day and full-day trips without a Chennai wait',
+      'Sullurupeta local taxi: SHAR gate, Pulicat, railway station, Tada, Sri City SEZ town runs',
+      'Onward drops: Sri City, Tada, Gummidipoondi, Ponneri, Kavaraipettai, Naidupeta, Gudur, Nellore',
       'Sedan, SUV, Innova · 24/7 · WhatsApp 84282 97982',
     ],
     faqs: [
