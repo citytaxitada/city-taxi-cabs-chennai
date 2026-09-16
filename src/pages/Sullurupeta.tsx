@@ -34,6 +34,7 @@ import {
   Users,
 } from "lucide-react";
 import QueryIntentBlock from "@/components/seo/QueryIntentBlock";
+import CorridorLinkMesh from "@/components/seo/CorridorLinkMesh";
 import { sullurupetaIntent } from "@/data/clusterQueryIntent";
 import { serializeGraph } from "@/lib/schemaSerializer";
 const Footer = lazy(() => import("@/components/Footer"));
@@ -640,6 +641,7 @@ const Sullurupeta = () => {
             </Card>
           </section>
 
+          <CorridorLinkMesh place="Sullurupeta" anchorId="sullurupeta-corridor-network" />
           <QueryIntentBlock cluster={sullurupetaIntent} anchorId="sullurupeta-distance-fare" />
         </main>
 

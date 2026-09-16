@@ -717,6 +717,9 @@ export function regionalAuthoritySummary() {
     supportedDestinations: supportedDestinations.map(strip),
     // Places served INTO without being operated FROM. Direction matters.
     destinationScopes,
+    // Owner-confirmed corridor towns with stationed vehicles + local service.
+    serviceAreaTowns,
+    outstationDestinationsOnly,
     notClaimed: notClaimed.map((n) => ({ ...strip(n), gapReason: n.gapReason })),
     regionalScopeDisclaimer: REGIONAL_SCOPE_DISCLAIMER,
     coverageAuthorityNote:
@@ -727,3 +730,127 @@ export function regionalAuthoritySummary() {
     note: "Geographic authority classification only. Fares, distances and inclusions live in the canonical commercial fact layer and are not restated here.",
   };
 }
+
+// ─── Corridor service-area towns (owner-confirmed, 2026-09-16) ──────────────
+
+/**
+ * Towns where City Cabs keeps vehicles stationed locally and therefore serves
+ * LOCAL intent (half-day / full-day rentals, station and airport transfers)
+ * in addition to the corridor route work already classified above.
+ *
+ * This layer is additive and carries NO fare, distance, address or geo point.
+ * It never promotes a node, never creates a branch claim and never widens the
+ * classification graph — it records WHICH SERVICES are truthfully offered in
+ * an already-served corridor town, so public surfaces stop under-claiming
+ * local service and stop over-claiming places that are only destinations.
+ */
+export type CorridorServiceType =
+  | "LOCAL_RENTAL"
+  | "AIRPORT_TRANSFER"
+  | "RAILWAY_TRANSFER"
+  | "ONE_WAY"
+  | "OUTSTATION";
+
+export interface ServiceAreaTown {
+  id: string;
+  name: string;
+  state: string;
+  country: "IN";
+  /** Vehicles stationed in or around the town (owner-confirmed operational fact). */
+  stationedFleet: boolean;
+  serviceTypes: CorridorServiceType[];
+  /** Page that owns this town's search intent today. */
+  owningPath: string;
+  evidenceSources: string[];
+  lastVerified: string;
+}
+
+export const SERVICE_AREA_CONFIRMED_AT = "2026-09-16";
+
+const ownerConfirmation = `owner confirmation ${SERVICE_AREA_CONFIRMED_AT}: local, outstation and airport service with vehicles stationed in the town`;
+
+export const serviceAreaTowns: ServiceAreaTown[] = [
+  {
+    id: "servicearea:sri-city",
+    name: "Sri City",
+    state: "Andhra Pradesh",
+    country: "IN",
+    stationedFleet: true,
+    serviceTypes: ["LOCAL_RENTAL", "AIRPORT_TRANSFER", "RAILWAY_TRANSFER", "ONE_WAY", "OUTSTATION"],
+    owningPath: "/sri-city",
+    evidenceSources: [ownerConfirmation, "corridor:chennai-sricity", "route:/sri-city"],
+    lastVerified: SERVICE_AREA_CONFIRMED_AT,
+  },
+  {
+    id: "servicearea:sullurupeta",
+    name: "Sullurupeta",
+    state: "Andhra Pradesh",
+    country: "IN",
+    stationedFleet: true,
+    serviceTypes: ["LOCAL_RENTAL", "AIRPORT_TRANSFER", "RAILWAY_TRANSFER", "ONE_WAY", "OUTSTATION"],
+    owningPath: "/sullurupeta",
+    evidenceSources: [ownerConfirmation, "corridor:chennai-sullurupeta", "route:/sullurupeta"],
+    lastVerified: SERVICE_AREA_CONFIRMED_AT,
+  },
+  {
+    id: "servicearea:gummidipoondi",
+    name: "Gummidipoondi",
+    state: "Tamil Nadu",
+    country: "IN",
+    stationedFleet: true,
+    serviceTypes: ["LOCAL_RENTAL", "AIRPORT_TRANSFER", "RAILWAY_TRANSFER", "ONE_WAY", "OUTSTATION"],
+    owningPath: "/gummidipoondi-to-chennai-taxi",
+    evidenceSources: [ownerConfirmation, "corridor:chennai-gummidipoondi", "route:/gummidipoondi-to-chennai-taxi"],
+    lastVerified: SERVICE_AREA_CONFIRMED_AT,
+  },
+  {
+    id: "servicearea:tada",
+    name: "Tada",
+    state: "Andhra Pradesh",
+    country: "IN",
+    stationedFleet: true,
+    serviceTypes: ["LOCAL_RENTAL", "AIRPORT_TRANSFER", "RAILWAY_TRANSFER", "ONE_WAY", "OUTSTATION"],
+    owningPath: "/tada-to-chennai-taxi",
+    evidenceSources: [ownerConfirmation, "corridor:chennai-tada", "route:/tada-to-chennai-taxi"],
+    lastVerified: SERVICE_AREA_CONFIRMED_AT,
+  },
+  {
+    id: "servicearea:ponneri",
+    name: "Ponneri",
+    state: "Tamil Nadu",
+    country: "IN",
+    stationedFleet: true,
+    serviceTypes: ["LOCAL_RENTAL", "AIRPORT_TRANSFER", "RAILWAY_TRANSFER", "ONE_WAY", "OUTSTATION"],
+    owningPath: "/service-network",
+    evidenceSources: [ownerConfirmation],
+    lastVerified: SERVICE_AREA_CONFIRMED_AT,
+  },
+  {
+    id: "servicearea:kavaraipettai",
+    name: "Kavaraipettai",
+    state: "Tamil Nadu",
+    country: "IN",
+    stationedFleet: true,
+    serviceTypes: ["LOCAL_RENTAL", "AIRPORT_TRANSFER", "RAILWAY_TRANSFER", "ONE_WAY", "OUTSTATION"],
+    owningPath: "/service-network",
+    evidenceSources: [ownerConfirmation],
+    lastVerified: SERVICE_AREA_CONFIRMED_AT,
+  },
+];
+
+/**
+ * Places reached as OUTSTATION DESTINATIONS only. No stationed fleet, no local
+ * service, no address. They must never appear as a served city in an
+ * `areaServed` list or a Google Business Profile service area.
+ */
+export const outstationDestinationsOnly: string[] = [
+  "Gudur",
+  "Naidupeta",
+  "Nellore",
+  "Sri Kalahasthi",
+  "Tirupati",
+  "Tirumala",
+];
+
+export const isServiceAreaTown = (name: string): boolean =>
+  serviceAreaTowns.some((t) => t.name.toLowerCase() === name.toLowerCase());

@@ -74,11 +74,11 @@ describe("MCP v2 — business tools", () => {
     expect(structured.data.headOffice.locality).toBe(businessFacts.headquarters.locality);
   });
 
-  it("get_branch_locations returns the six approved locations with explicit scope", async () => {
+  it("get_branch_locations returns the eight approved locations with explicit scope", async () => {
     const { structured } = await call("get_branch_locations");
     const localities = structured.data.locations.map((l: any) => l.locality.toLowerCase());
-    expect(structured.data.count).toBe(6);
-    for (const key of ["anna nagar west", "gummidipoondi", "sri city", "tada", "ponneri"]) {
+    expect(structured.data.count).toBe(8);
+    for (const key of ["anna nagar west", "gummidipoondi", "sri city", "tada", "ponneri", "kavaraipettai", "sullurupeta"]) {
       expect(localities.some((l: string) => l.includes(key))).toBe(true);
     }
     expect(localities.some((l: string) => l.includes("airport"))).toBe(true);

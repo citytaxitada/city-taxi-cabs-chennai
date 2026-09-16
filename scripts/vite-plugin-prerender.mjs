@@ -212,6 +212,9 @@ const STATIC_PAGE_META = {
       'Sedan ₹3,000 · SUV ₹4,500 · Innova ₹5,000 one-way',
       'Sri City to Chennai: same ₹3,000 sedan return drop',
       'Daily SEZ employee transport · Foxconn, Daikin, Isuzu, Krea',
+      'Cars stationed in Sri City — local half-day and full-day trips without waiting for a Chennai vehicle',
+      'Sri City local taxi: SEZ gates, Krea University, Tada railway, Sullurupeta, Naidupeta town runs',
+      'Onward drops: Sullurupeta, Tada, Gummidipoondi, Ponneri, Kavaraipettai, Gudur, Nellore, Tirupati',
       'Police-verified drivers · GST invoice · 24/7 WhatsApp 84282 97982',
     ],
     faqs: [
@@ -243,6 +246,9 @@ const STATIC_PAGE_META = {
       'Sullurupeta → Nellore: 75 km · 1 h 30 m · ₹1,500',
       'Sullurupeta → Chennai Central: 90 km · 2 hrs · ₹2,500',
       'ISRO SHAR & Pulicat Lake local pickup ₹250–₹500',
+      'Cars stationed in Sullurupeta — local half-day and full-day trips without a Chennai wait',
+      'Sullurupeta local taxi: SHAR gate, Pulicat, railway station, Tada, Sri City SEZ town runs',
+      'Onward drops: Sri City, Tada, Gummidipoondi, Ponneri, Kavaraipettai, Naidupeta, Gudur, Nellore',
       'Sedan, SUV, Innova · 24/7 · WhatsApp 84282 97982',
     ],
     faqs: [

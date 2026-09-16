@@ -192,8 +192,10 @@ const ROWS: Row[] = [
  * gaps, never as intents, and must not be converted into coverage.
  */
 export const unclaimedIntentCandidates = [
-  "Ponneri",
-  "Kavaraipettai",
+  // Ponneri and Kavaraipettai were reclassified on 2026-09-16 after owner
+  // confirmation of local, outstation and airport service with vehicles
+  // stationed in both towns. They are now recorded in
+  // src/data/regionalAuthority.ts#serviceAreaTowns.
   "Karanodai",
   "Thiruvallur",
   "Chengalpattu",
