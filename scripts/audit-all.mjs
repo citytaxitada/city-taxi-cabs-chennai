@@ -37,6 +37,7 @@ const SCRIPTS = [
   ["locations-tn-v1.0", "scripts/audit-locations-tn.mjs"],
   ["knowledge-asset-v3.0", "scripts/audit-knowledge-asset.mjs"],
   ["tn-retired-slugs", "scripts/audit-tn-retired-slugs.mjs"],
+  ["corridor-authority", "scripts/audit-corridor-authority.mjs"],
 
 
 ];
