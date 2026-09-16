@@ -212,6 +212,9 @@ const STATIC_PAGE_META = {
       'Sedan ₹3,000 · SUV ₹4,500 · Innova ₹5,000 one-way',
       'Sri City to Chennai: same ₹3,000 sedan return drop',
       'Daily SEZ employee transport · Foxconn, Daikin, Isuzu, Krea',
+      'Cars stationed in Sri City — local half-day and full-day trips without waiting for a Chennai vehicle',
+      'Sri City local taxi: SEZ gates, Krea University, Tada railway, Sullurupeta, Naidupeta town runs',
+      'Onward drops: Sullurupeta, Tada, Gummidipoondi, Ponneri, Kavaraipettai, Gudur, Nellore, Tirupati',
       'Police-verified drivers · GST invoice · 24/7 WhatsApp 84282 97982',
     ],
     faqs: [
