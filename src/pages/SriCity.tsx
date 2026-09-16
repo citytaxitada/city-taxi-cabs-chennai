@@ -33,6 +33,7 @@ import {
   Baby,
 } from "lucide-react";
 import QueryIntentBlock from "@/components/seo/QueryIntentBlock";
+import CorridorLinkMesh from "@/components/seo/CorridorLinkMesh";
 import { sriCityIntent } from "@/data/clusterQueryIntent";
 import { serializeGraph } from "@/lib/schemaSerializer";
 const Footer = lazy(() => import("@/components/Footer"));
@@ -947,6 +948,7 @@ const SriCity = () => {
             </div>
           </section>
 
+          <CorridorLinkMesh place="Sri City" anchorId="sri-city-corridor-network" />
           <QueryIntentBlock cluster={sriCityIntent} anchorId="sri-city-distance-fare" />
         </main>
 
