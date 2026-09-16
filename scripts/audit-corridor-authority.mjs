@@ -137,6 +137,9 @@ for (const leg of corridorLegs) {
       if (km === leg.km) continue;
       // Another governed leg may legitimately own this number in the sentence.
       if (corridorLegs.some((l) => l.km === km)) continue;
+      // Distinct endpoints that are not the leg's own (e.g. Chennai Central).
+      if (/central|egmore|pulicat|naidupet|krishnapatnam|kattupalli/i.test(m[0])) continue;
+
       driftLines.push(
         `${leg.from} → ${leg.to} should be ${leg.km} km, found ${km} km :: ${m[0].slice(0, 90)}`,
       );
