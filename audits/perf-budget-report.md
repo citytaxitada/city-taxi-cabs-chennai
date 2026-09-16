@@ -1,6 +1,6 @@
 # Performance Budget Report
 
-_Generated: 2026-09-16T08:03:28.905Z_
+_Generated: 2026-09-16T09:26:03.706Z_
 
 | Artifact | Current | Baseline | Ceiling | Mode | Status |
 |---|---:|---:|---:|:---:|:---:|
@@ -26,5 +26,5 @@ Top 5 largest per-route HTML files (of 509):
 - `airport-transfers/index.html` — 55.4 KB
 - `gummidipoondi-to-chennai-taxi/index.html` — 50.4 KB
 - `sricity-to-chennai-taxi/index.html` — 50.1 KB
-- `sri-city/index.html` — 50.0 KB
+- `sri-city/index.html` — 50.1 KB
 - `chennai-to-tada-taxi/index.html` — 49.6 KB
