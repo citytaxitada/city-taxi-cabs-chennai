@@ -97,6 +97,62 @@ rec("No index.html served city lacks coverage-authority backing",
 rec("No blanket \"South India\" coverage claim in index.html",
   !/South India/.test(html));
 
+// ── 6. prerendered corridor copy matches clusterLegFacts ─────────────────
+const legSrc = await read("src/data/clusterLegFacts.ts");
+const pre = await read("scripts/vite-plugin-prerender.mjs");
+
+const legs = [...legSrc.matchAll(
+  /from:\s*"([^"]+)",\s*\n\s*to:\s*"([^"]+)",\s*\n\s*distance:\s*"(\d+) km",\s*\n\s*drive:\s*"([^"]+)"/g,
+)].map(([, from, to, km, drive]) => ({ from, to, km: Number(km), drive }));
+
+/** Alias tokens used in prerendered copy for each leg endpoint. */
+const alias = (name) => {
+  const n = name.toLowerCase();
+  if (n.includes("chennai airport")) return /chennai airport|\bmaa\b/i;
+  if (n.includes("chennai")) return /chennai/i;
+  if (n.includes("tada railway")) return /tada railway/i;
+  if (n.includes("sri city")) return /sri ?city/i;
+  if (n.includes("sullurupeta")) return /sullurupeta|sullurpet/i;
+  if (n.includes("sriharikota")) return /sriharikota|\bshar\b/i;
+  if (n.includes("tirupati")) return /tirupati/i;
+  return new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
+};
+
+// Only corridor towns are governed by clusterLegFacts.
+const corridorLegs = legs.filter(
+  (l) => /sri city|sullurupeta/i.test(l.from) || /sri city|sullurupeta/i.test(l.to),
+);
+
+const driftLines = [];
+for (const line of pre.split("\n")) {
+  if (!/sri ?city|sullurupeta|sullurpet/i.test(line)) continue;
+  for (const leg of corridorLegs) {
+    if (!alias(leg.from).test(line) || !alias(leg.to).test(line)) continue;
+    // Skip hourly/package copy — those are not point-to-point legs.
+    if (/\bhr\s*\/\s*\d+ km|package|monthly|per km|₹\d+\/km/i.test(line)) continue;
+    for (const m of line.matchAll(/\b(\d{2,3}) km\b/g)) {
+      const km = Number(m[1]);
+      const anyLeg = corridorLegs.some(
+        (l) => l.km === km && alias(l.from).test(line) && alias(l.to).test(line),
+      );
+      if (!anyLeg) {
+        driftLines.push(`${km} km ≠ ${leg.from} → ${leg.to} (${leg.km} km) :: ${line.trim().slice(0, 100)}`);
+      }
+    }
+  }
+}
+rec("Prerendered corridor distances match clusterLegFacts",
+  driftLines.length === 0, [...new Set(driftLines)].slice(0, 6).join(" | "));
+
+// Retired corridor fares must never return to the prerendered copy.
+const RETIRED = [
+  "₹450", "₹2,400 ", "₹2,800 sedan", "₹3,800 SUV", "18 km · 25 min",
+];
+const retiredHits = RETIRED.filter((v) => pre.includes(v));
+rec("No retired corridor fare in prerendered copy", retiredHits.length === 0,
+  retiredHits.join(", "));
+
+
 // ── report ───────────────────────────────────────────────────────────────
 for (const c of checks) {
   console.log(`${c.ok ? "PASS" : "FAIL"}  ${c.name}${c.detail ? ` — ${c.detail}` : ""}`);
