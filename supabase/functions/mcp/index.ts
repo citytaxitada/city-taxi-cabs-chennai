@@ -1359,8 +1359,8 @@ var mcpServiceLocations = [
     country: "IN",
     scope: "service location",
     sourceType: "owner_provided",
-    verifiedAt: null,
-    freshnessStatus: "needs_review"
+    verifiedAt: "2026-09-16",
+    freshnessStatus: "verified"
   },
   ...sriCity ? [
     {
@@ -1386,8 +1386,8 @@ var mcpServiceLocations = [
     country: "IN",
     scope: "service location",
     sourceType: "owner_provided",
-    verifiedAt: null,
-    freshnessStatus: "needs_review"
+    verifiedAt: "2026-09-16",
+    freshnessStatus: "verified"
   },
   {
     name: "City Cabs \u2014 Ponneri service location",
@@ -1397,8 +1397,30 @@ var mcpServiceLocations = [
     country: "IN",
     scope: "service location",
     sourceType: "owner_provided",
-    verifiedAt: null,
-    freshnessStatus: "needs_review"
+    verifiedAt: "2026-09-16",
+    freshnessStatus: "verified"
+  },
+  {
+    name: "City Cabs \u2014 Kavaraipettai service location",
+    locality: "Kavaraipettai",
+    city: "Kavaraipettai",
+    state: "Tamil Nadu",
+    country: "IN",
+    scope: "service location",
+    sourceType: "owner_provided",
+    verifiedAt: "2026-09-16",
+    freshnessStatus: "verified"
+  },
+  {
+    name: "City Cabs \u2014 Sullurupeta service location",
+    locality: "Sullurupeta",
+    city: "Sullurupeta",
+    state: "Andhra Pradesh",
+    country: "IN",
+    scope: "service location",
+    sourceType: "owner_provided",
+    verifiedAt: "2026-09-16",
+    freshnessStatus: "verified"
   },
   {
     name: "City Cabs \u2014 Chennai International Airport (MAA) service location",
@@ -1408,8 +1430,8 @@ var mcpServiceLocations = [
     country: "IN",
     scope: "service location",
     sourceType: "owner_provided",
-    verifiedAt: null,
-    freshnessStatus: "needs_review"
+    verifiedAt: "2026-09-16",
+    freshnessStatus: "verified"
   }
 ];
 
