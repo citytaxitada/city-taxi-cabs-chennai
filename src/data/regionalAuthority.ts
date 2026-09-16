@@ -717,6 +717,9 @@ export function regionalAuthoritySummary() {
     supportedDestinations: supportedDestinations.map(strip),
     // Places served INTO without being operated FROM. Direction matters.
     destinationScopes,
+    // Owner-confirmed corridor towns with stationed vehicles + local service.
+    serviceAreaTowns,
+    outstationDestinationsOnly,
     notClaimed: notClaimed.map((n) => ({ ...strip(n), gapReason: n.gapReason })),
     regionalScopeDisclaimer: REGIONAL_SCOPE_DISCLAIMER,
     coverageAuthorityNote:

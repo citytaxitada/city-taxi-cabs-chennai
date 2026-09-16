@@ -1913,6 +1913,9 @@ function regionalAuthoritySummary() {
     supportedDestinations: supportedDestinations.map(strip),
     // Places served INTO without being operated FROM. Direction matters.
     destinationScopes,
+    // Owner-confirmed corridor towns with stationed vehicles + local service.
+    serviceAreaTowns,
+    outstationDestinationsOnly,
     notClaimed: notClaimed.map((n) => ({ ...strip(n), gapReason: n.gapReason })),
     regionalScopeDisclaimer: REGIONAL_SCOPE_DISCLAIMER,
     coverageAuthorityNote: "This classification is the authoritative City Cabs Chennai coverage answer. Business-record fields (businessFacts.primaryStates / serviceAreas) are supporting inputs and never widen it.",
@@ -1923,6 +1926,82 @@ function regionalAuthoritySummary() {
 }
 var SERVICE_AREA_CONFIRMED_AT = "2026-09-16";
 var ownerConfirmation = `owner confirmation ${SERVICE_AREA_CONFIRMED_AT}: local, outstation and airport service with vehicles stationed in the town`;
+var serviceAreaTowns = [
+  {
+    id: "servicearea:sri-city",
+    name: "Sri City",
+    state: "Andhra Pradesh",
+    country: "IN",
+    stationedFleet: true,
+    serviceTypes: ["LOCAL_RENTAL", "AIRPORT_TRANSFER", "RAILWAY_TRANSFER", "ONE_WAY", "OUTSTATION"],
+    owningPath: "/sri-city",
+    evidenceSources: [ownerConfirmation, "corridor:chennai-sricity", "route:/sri-city"],
+    lastVerified: SERVICE_AREA_CONFIRMED_AT
+  },
+  {
+    id: "servicearea:sullurupeta",
+    name: "Sullurupeta",
+    state: "Andhra Pradesh",
+    country: "IN",
+    stationedFleet: true,
+    serviceTypes: ["LOCAL_RENTAL", "AIRPORT_TRANSFER", "RAILWAY_TRANSFER", "ONE_WAY", "OUTSTATION"],
+    owningPath: "/sullurupeta",
+    evidenceSources: [ownerConfirmation, "corridor:chennai-sullurupeta", "route:/sullurupeta"],
+    lastVerified: SERVICE_AREA_CONFIRMED_AT
+  },
+  {
+    id: "servicearea:gummidipoondi",
+    name: "Gummidipoondi",
+    state: "Tamil Nadu",
+    country: "IN",
+    stationedFleet: true,
+    serviceTypes: ["LOCAL_RENTAL", "AIRPORT_TRANSFER", "RAILWAY_TRANSFER", "ONE_WAY", "OUTSTATION"],
+    owningPath: "/gummidipoondi-to-chennai-taxi",
+    evidenceSources: [ownerConfirmation, "corridor:chennai-gummidipoondi", "route:/gummidipoondi-to-chennai-taxi"],
+    lastVerified: SERVICE_AREA_CONFIRMED_AT
+  },
+  {
+    id: "servicearea:tada",
+    name: "Tada",
+    state: "Andhra Pradesh",
+    country: "IN",
+    stationedFleet: true,
+    serviceTypes: ["LOCAL_RENTAL", "AIRPORT_TRANSFER", "RAILWAY_TRANSFER", "ONE_WAY", "OUTSTATION"],
+    owningPath: "/tada-to-chennai-taxi",
+    evidenceSources: [ownerConfirmation, "corridor:chennai-tada", "route:/tada-to-chennai-taxi"],
+    lastVerified: SERVICE_AREA_CONFIRMED_AT
+  },
+  {
+    id: "servicearea:ponneri",
+    name: "Ponneri",
+    state: "Tamil Nadu",
+    country: "IN",
+    stationedFleet: true,
+    serviceTypes: ["LOCAL_RENTAL", "AIRPORT_TRANSFER", "RAILWAY_TRANSFER", "ONE_WAY", "OUTSTATION"],
+    owningPath: "/service-network",
+    evidenceSources: [ownerConfirmation],
+    lastVerified: SERVICE_AREA_CONFIRMED_AT
+  },
+  {
+    id: "servicearea:kavaraipettai",
+    name: "Kavaraipettai",
+    state: "Tamil Nadu",
+    country: "IN",
+    stationedFleet: true,
+    serviceTypes: ["LOCAL_RENTAL", "AIRPORT_TRANSFER", "RAILWAY_TRANSFER", "ONE_WAY", "OUTSTATION"],
+    owningPath: "/service-network",
+    evidenceSources: [ownerConfirmation],
+    lastVerified: SERVICE_AREA_CONFIRMED_AT
+  }
+];
+var outstationDestinationsOnly = [
+  "Gudur",
+  "Naidupeta",
+  "Nellore",
+  "Sri Kalahasthi",
+  "Tirupati",
+  "Tirumala"
+];
 
 // src/lib/mcp/tools/get-service-area.ts
 var get_service_area_default = defineTool7({
