@@ -97,6 +97,73 @@ rec("No index.html served city lacks coverage-authority backing",
 rec("No blanket \"South India\" coverage claim in index.html",
   !/South India/.test(html));
 
+// ── 6. prerendered corridor copy matches clusterLegFacts ─────────────────
+const legSrc = await read("src/data/clusterLegFacts.ts");
+const pre = await read("scripts/vite-plugin-prerender.mjs");
+
+const legs = [...legSrc.matchAll(
+  /from:\s*"([^"]+)",\s*\n\s*to:\s*"([^"]+)",\s*\n\s*distance:\s*"(\d+) km",\s*\n\s*drive:\s*"([^"]+)"/g,
+)].map(([, from, to, km, drive]) => ({ from, to, km: Number(km), drive }));
+
+/** Alias tokens used in prerendered copy for each leg endpoint. */
+const alias = (name) => {
+  const n = name.toLowerCase();
+  if (n.includes("chennai airport")) return /chennai airport|\bmaa\b/i;
+  if (n.includes("chennai")) return /chennai/i;
+  if (n.includes("tada railway")) return /tada railway/i;
+  if (n.includes("sri city")) return /sri ?city/i;
+  if (n.includes("sullurupeta")) return /sullurupeta|sullurpet/i;
+  if (n.includes("sriharikota")) return /sriharikota|\bshar\b/i;
+  if (n.includes("tirupati")) return /tirupati/i;
+  return new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
+};
+
+// Only corridor towns are governed by clusterLegFacts.
+const corridorLegs = legs.filter(
+  (l) => /sri city|sullurupeta/i.test(l.from) || /sri city|sullurupeta/i.test(l.to),
+);
+
+// Proximity match: "<A> … <B> … N km" (or the reverse order) inside one
+// sentence. Anything farther apart is a different statement, not this leg.
+const src = (re) => re.source;
+const driftLines = [];
+for (const leg of corridorLegs) {
+  const a = src(alias(leg.from));
+  const b = src(alias(leg.to));
+  for (const [x, y] of [[a, b], [b, a]]) {
+    const re = new RegExp(`(${x})[^.\\n]{0,70}?(${y})[^.\\n]{0,45}?(\\d{2,3}) km`, "gi");
+    for (const m of pre.matchAll(re)) {
+      const km = Number(m[3]);
+      if (km === leg.km) continue;
+      // Another governed leg may legitimately own this number in the sentence.
+      if (corridorLegs.some((l) => l.km === km)) continue;
+      // Distinct endpoints that are not the leg's own (e.g. Chennai Central).
+      if (/central|egmore|pulicat|naidupet|krishnapatnam|kattupalli/i.test(m[0])) continue;
+
+      driftLines.push(
+        `${leg.from} → ${leg.to} should be ${leg.km} km, found ${km} km :: ${m[0].slice(0, 90)}`,
+      );
+    }
+  }
+}
+rec("Prerendered corridor distances match clusterLegFacts",
+  driftLines.length === 0, [...new Set(driftLines)].slice(0, 6).join(" | "));
+
+// Retired corridor statements must never return to the prerendered copy.
+const RETIRED = [
+  "18 km · 25 min",
+  "₹450",
+  "Sri City: 80 km",
+  "Sri City is ₹2,800",
+  "Chennai Airport ₹2,400",
+  "MAA) 85 km / 1 h 45 m",
+];
+const retiredHits = RETIRED.filter((v) => pre.includes(v));
+rec("No retired corridor fare in prerendered copy", retiredHits.length === 0,
+  retiredHits.join(", "));
+
+
+
 // ── report ───────────────────────────────────────────────────────────────
 for (const c of checks) {
   console.log(`${c.ok ? "PASS" : "FAIL"}  ${c.name}${c.detail ? ` — ${c.detail}` : ""}`);

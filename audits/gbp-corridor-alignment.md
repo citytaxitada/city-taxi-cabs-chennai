@@ -1,24 +1,44 @@
 # Google Business Profile — corridor alignment sheet
 
-Owner-confirmed 2026-09-16. Copy these values into the existing verified
-City Cabs profile so the profile and the website tell one story. One profile
-only — no second listing, no address outside the registered Chennai office.
+Checked against the live profile on 2026-09-16 (owner screenshots of the
+"Areas served" panel). One profile only — no second listing, no address outside
+the registered Chennai office.
 
-## Service areas (set exactly these, in this order)
+## Areas served — currently on the profile
 
-1. Chennai, Tamil Nadu
-2. Ponneri, Tamil Nadu
-3. Kavaraipettai, Tamil Nadu
-4. Gummidipoondi, Tamil Nadu
-5. Tada, Andhra Pradesh
-6. Sri City, Andhra Pradesh
-7. Sullurupeta, Andhra Pradesh
+517646, Nellore, Nayudupeta, Vellore, Mahabalipuram, Tiruvallur, Kanchipuram,
+Chennai, Sriperumbudur, Puducherry, Sullurupeta, Kelambakkam, Tamil Nadu,
+Meenambakkam, Nanganallur, Chennai (duplicate), Gummidipoondi, Minjur, Ponneri,
+Tada.
 
-Do **not** add Gudur, Naidupeta, Nellore, Sri Kalahasthi, Tirupati or Tirumala
-as service areas. They are outstation drop destinations, not towns where cars
-are stationed, and listing them contradicts the website.
+## Changes to make
+
+**Add**
+
+1. Sri City, Andhra Pradesh — the strongest corridor page on the site and the
+   only stationed-fleet town missing from the profile.
+2. Kavaraipettai, Tamil Nadu — now recorded on the site as a served town.
+
+**Remove**
+
+- The duplicate "Chennai" entry.
+- The bare postcode "517646" — it duplicates Sullurupeta/Tada coverage and adds
+  no matchable place name.
+
+**Keep as-is**
+
+- Nellore, Nayudupeta, Vellore, Mahabalipuram, Tiruvallur, Kanchipuram,
+  Sriperumbudur, Puducherry — outstation drop destinations. The website does not
+  claim stationed cars in these places, so there is no contradiction.
+- Meenambakkam, Nanganallur, Minjur, Kelambakkam — Chennai metro zones.
+- Tamil Nadu — state-level coverage, consistent with the site.
 
 Do not use "South India" anywhere in the profile.
+
+## Towns where the site claims stationed vehicles
+
+Chennai, Ponneri, Kavaraipettai, Gummidipoondi, Tada, Sri City, Sullurupeta.
+Every one of these must appear in the profile's areas served.
 
 ## Services to list
 
@@ -39,6 +59,20 @@ Do not use "South India" anywhere in the profile.
 > stationed along the north corridor — Ponneri, Kavaraipettai, Gummidipoondi,
 > Tada, Sri City and Sullurupeta — so local trips do not wait for a car from
 > Chennai.
+
+## Published corridor fares (must match the website exactly)
+
+| Trip | Distance | Drive time | Sedan | SUV |
+|---|---|---|---|---|
+| Chennai ↔ Sri City | 90 km | 2 hr | ₹3,000 | ₹4,500 |
+| Chennai Airport (MAA) ↔ Sri City | 90 km | 2 hr 15 min | ₹3,000 | ₹4,500 |
+| Sri City ↔ Sullurupeta | 25 km | 45 min | ₹1,200 | ₹2,000 |
+| Sullurupeta ↔ Chennai Airport (MAA) | 85 km | 2 hr | ₹3,500 | ₹4,500 |
+| Sullurupeta ↔ Tirupati | 75 km | 1 hr 30 min | ₹3,200 | ₹4,500 |
+| Sullurupeta ↔ Sriharikota (SHAR) | 18 km | 30 min | ₹1,800 | ₹2,500 |
+| Tada Railway Station ↔ Sri City | 12 km | 20 min | ₹600 | ₹900 |
+| Gummidipoondi ↔ Sri City | 32 km | 45 min | ₹1,500 | ₹2,500 |
+| Gummidipoondi ↔ Chennai Airport (MAA) | 60 km | 1 hr 30 min | ₹1,800 | ₹2,800 |
 
 ## Posts / Q&A worth adding (local intent)
 
