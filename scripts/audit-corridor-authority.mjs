@@ -77,9 +77,12 @@ rec("Outstation-only places are declared in the authority",
   destinationOnly.filter((n) => !notClaimedNames.includes(`"${n}"`)).join(", "));
 
 const canonicalSrc = await read("src/data/canonicalFacts.ts");
-const knownDestinations = new Set(
-  [...canonicalSrc.matchAll(/destination:\s*"([^"]+)"/g)].map((m) => m[1]),
-);
+const routesSrc = await read("src/data/allRoutes.ts");
+const knownDestinations = new Set([
+  ...[...canonicalSrc.matchAll(/destination:\s*"([^"]+)"/g)].map((m) => m[1]),
+  // Published outstation destinations with their own route page.
+  ...[...routesSrc.matchAll(/\bto:\s*["']([^"']+)["']/g)].map((m) => m[1]),
+]);
 const authorised = new Set([
   ...authTowns,
   ...places.map((p) => p.name),
