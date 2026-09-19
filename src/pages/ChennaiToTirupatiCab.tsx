@@ -5,7 +5,7 @@ const ChennaiToTirupatiCab = () => {
     <RoutePageTemplate
       from="Chennai"
       to="Tirupati"
-      distance="135 km"
+      distance="140 km"
       duration="2.5-3 hours"
       sedanFare="3,500"
       suvFare="6,700"
@@ -27,23 +27,23 @@ const ChennaiToTirupatiCab = () => {
         },
         {
           question: "How long does it take to reach Tirupati from Chennai?",
-          answer: "The journey from Chennai to Tirupati takes approximately 2.5-3 hours. The distance is around 135 km via NH48. Travel time may vary based on traffic at toll plazas."
+          answer: "The journey from Chennai to Tirupati takes approximately 2.5-3 hours for the 140 km run via NH716 through Tiruvallur, Nagari and Puttur. Add about an hour for the Alipiri ghat climb to Tirumala."
         },
         {
-          question: "Do you provide Tirupati darshan packages from Chennai?",
-          answer: "Yes, we offer complete Tirupati Balaji darshan packages including round-trip transportation, waiting time at Tirumala, and assistance for elderly passengers. Packages start from ₹4,500 for sedan. VIP darshan tickets can be arranged separately."
+          question: "Do you provide Tirupati darshan trip packages from Chennai?",
+          answer: "We provide the transport: round-trip pickup from Chennai, the ghat climb to Tirumala, waiting at the Tirumala parking area while you complete darshan, and the return drive. Darshan tickets and sevas are not part of it — those are booked only through TTD on ttdevasthanams.ap.gov.in."
         },
         {
-          question: "Can you drop directly at Tirumala temple?",
-          answer: "Private vehicles are not allowed beyond the first ghat road. We drop you at Tirumala bus stand from where free shuttle buses or walking path leads to the temple. For elderly/disabled passengers, we arrange wheelchair assistance."
+          question: "Can you drop directly at the Tirumala temple?",
+          answer: "Our cab climbs the Alipiri ghat road and drops at the Tirumala parking area; vehicles cannot go beyond the designated parking, and you walk or take the free TTD shuttle from there. For elderly passengers we drop as close as the parking rules allow and the driver waits until you return."
         },
         {
-          question: "Is early morning Tirupati cab available from Chennai?",
-          answer: "Yes, we operate 24/7. For early morning darshan slots (3-6 AM), we recommend departure from Chennai by midnight or stay overnight in Tirupati. Our drivers are experienced in night driving."
+          question: "Is an early morning Tirupati cab available from Chennai?",
+          answer: "Yes, we operate 24/7. Pilgrims with an early Special Entry Darshan slot usually leave Chennai in the small hours; those collecting a free Slotted Sarva Darshan token travel the previous evening, since the Tirupati token counters open at midnight for the next day."
         },
         {
-          question: "What is included in Tirupati round trip package?",
-          answer: "Round trip package includes pick-up from Chennai, drop at Tirumala bus stand, waiting time (up to 8 hours), return journey, toll charges, and driver bata. Temple tickets and food are not included."
+          question: "What does the round trip include?",
+          answer: "Pick-up from Chennai, the drive to Tirupati and up the Alipiri ghat road, waiting time at the Tirumala parking area, the return journey, toll charges and driver bata. Temple tickets, sevas, TTD accommodation and food are not included."
         }
       ]}
       popularStops={[
