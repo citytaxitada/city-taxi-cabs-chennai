@@ -36,6 +36,8 @@ import TLDR from "@/components/TLDR";
 import TimestampBadge from "@/components/TimestampBadge";
 import DestinationKnowledgeBlock from "@/components/destination/DestinationKnowledgeBlock";
 import DestinationFAQBlock from "@/components/destination/DestinationFAQBlock";
+import TirupatiPilgrimBlock from "@/components/destination/TirupatiPilgrimBlock";
+import { hasTtdKnowledge } from "@/data/ttdKnowledge";
 import RouteComparisonTable from "@/components/routes/RouteComparisonTable";
 import EEATBlock from "@/components/seo/EEATBlock";
 import { getDestinationKnowledge } from "@/data/destinationKnowledge";
