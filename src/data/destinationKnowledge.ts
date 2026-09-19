@@ -131,7 +131,7 @@ export const destinationKnowledge: Record<string, DestinationKnowledge> = {
   tirupati: {
     quickFacts: {
       highway: "NH716 via Tiruttani and Puttur — 4-lane divided. Alternate via Chittoor adds 25 km but bypasses Tiruttani Sunday congestion.",
-      drivingDistance: "150 km via NH716",
+      drivingDistance: "140 km via NH716",
       drivingTime: "3 hr 15 min off-peak; allow 4 hrs on Sat/Sun and festival days",
       tollPlazas: ["Surutapalli toll (₹70 car one-way)", "Nagari border toll (₹55 car)"],
       bestDepartureTime: "Depart Chennai 4:00 AM to reach Tirumala by 8:00 AM and complete darshan before midday rush. For Sarva Darshan: depart 2:00 AM.",
@@ -141,7 +141,7 @@ export const destinationKnowledge: Record<string, DestinationKnowledge> = {
       teaStops: ["Tiruttani temple tea stall", "Puttur bypass tea joint"],
     },
     overview: {
-      summary: "Tirupati and Tirumala together form the world's most-visited Hindu pilgrimage site, home to Sri Venkateswara Temple. Located 150 km north-west of Chennai in Andhra Pradesh, the temple sits atop the Seven Hills (Tirumala) reached via the Alipiri ghat road from Tirupati town.",
+      summary: "Tirupati and Tirumala together form the world's most-visited Hindu pilgrimage site, home to Sri Venkateswara Temple. Located 140 km north-west of Chennai in Andhra Pradesh, the temple sits atop the Seven Hills (Tirumala) reached via the Alipiri ghat road from Tirupati town.",
       history: "Temple history traces to 300 AD with documented Pallava, Chola, Pandya and Vijayanagara endowments. The current gopuram was extended by Krishnadevaraya in the 16th century.",
       weatherGuide: "Pleasant year-round at Tirumala (700m elevation, 5°C cooler than Tirupati town). Best: October-March. Avoid: Brahmotsavam (Sept-Oct) for crowd peak.",
       roadCondition: "NH716 is excellent 4-lane until Renigunta. Alipiri ghat road (Tirupati → Tirumala) is 22 km of mandatory one-way uphill via 1st ghat; 2nd ghat for downhill — drive carefully around 57 hairpin bends.",
@@ -149,18 +149,18 @@ export const destinationKnowledge: Record<string, DestinationKnowledge> = {
       festivalTrafficAdvisory: "Brahmotsavam (Sept-Oct), Vaikunta Ekadasi (Dec-Jan) and Ratha Saptami (Feb) see 5x crowds — expect 6-12 hour darshan queues even with paid Special Entry tickets.",
     },
     attractions: [
-      { name: "Sri Venkateswara Temple (Tirumala)", note: "Main shrine. Free Sarvadarshan or paid ₹300 Special Entry Darshan (SED). Online booking via tirupatibalaji.ap.gov.in.", type: "temple" },
-      { name: "Sri Padmavathi Temple, Tiruchanur", note: "Consort temple — pilgrims traditionally visit here before Tirumala.", type: "temple" },
-      { name: "Sri Govindaraja Swamy Temple, Tirupati town", note: "Significant Vaishnavite temple opposite TTD bus stand.", type: "temple" },
-      { name: "Alipiri Footpath", note: "3550-step traditional pilgrim climb to Tirumala (4-5 hrs). Free luggage transport via TTD." },
+      { name: "Sri Venkateswara Temple (Tirumala)", note: "Main shrine. Free Sarva Darshan, free Slotted Sarva Darshan (SSD) tokens from Tirupati counters, or the ₹300 Special Entry Darshan booked online on ttdevasthanams.ap.gov.in.", type: "temple" },
+      { name: "Sri Padmavathi Temple, Tiruchanur", note: "Consort temple 5 km from Tirupati — pilgrims traditionally visit here before Tirumala. Open 6 AM–8 PM with a 1–3 PM break.", type: "temple" },
+      { name: "Sri Govindaraja Swamy Temple, Tirupati town", note: "Principal temple in Tirupati town, 1.5 km from the railway station. Open 5 AM–9:30 PM with a 1–3 PM break; free entry.", type: "temple" },
+      { name: "Alipiri Footpath", note: "3,550-step traditional pilgrim climb to Tirumala — about 9 km, open 4 AM to 10 PM." },
       { name: "Akasaganga + Papavinasanam Theerthams", note: "Sacred bathing tanks on Tirumala hills." },
       { name: "Sri Venkateswara Museum, Tirumala", note: "Open 8 AM–8 PM. ₹10 entry. Temple history and ritual artefacts.", type: "museum" },
     ],
     templeInfo: {
       name: "Sri Venkateswara Swamy Temple, Tirumala",
-      timings: "Sarvadarshan: 24/7 (typical 6-12 hr wait). SED ₹300: slotted 9 AM-5 PM (2-4 hr wait). Special Darshans (Suprabhata, Thomala) require pre-booking.",
-      dressCode: "Traditional only. Men: dhoti or pyjama-kurta or formal pant-shirt. Women: saree, half-saree or salwar-kameez. No T-shirts, jeans, shorts, or short skirts. Same dress code applies to all temples at Tirumala.",
-      entryTickets: "Sarvadarshan: free. Special Entry Darshan: ₹300 online booking. Time-slot Sheegra Darshan (₹500-1000) seasonal. Free annadanam (meals) and accommodation queue available.",
+      timings: "TTD allots about 18 hours a day to Sarva Darshan (about 20 hours on peak days). Special Entry Darshan runs to the slot printed on the ticket. Arjitha sevas are pre-booked on the TTD portal. TTD publishes a fresh day schedule for every date — check it for your travel day.",
+      dressCode: "Traditional only. Men: dhoti with shirt, or kurta with pyjama. Women: saree, half-saree or chudidhar with pyjama. Footwear is left outside.",
+      entryTickets: "Sarva Darshan: free, no token. Slotted Sarva Darshan (SSD): free token, issued only at the Tirupati counters — never online, Aadhaar mandatory for ages 12 and above. Special Entry Darshan: ₹300, online only on ttdevasthanams.ap.gov.in, quota released about three months ahead. Free Annaprasadam is served in the queue complex.",
     },
     connectivity: {
       nearestRailway: "Tirupati Junction (TPTY) — 5 km from temple base. Renigunta Junction 12 km for major Chennai/Bangalore expresses.",
