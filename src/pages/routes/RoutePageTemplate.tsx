@@ -552,6 +552,12 @@ const RoutePageTemplate = ({
             </>
           )}
 
+          {/* Verified TTD pilgrim knowledge layer — renders only for
+              destinations registered in src/data/ttdKnowledge.ts. */}
+          {hasTtdKnowledge(to) && <TirupatiPilgrimBlock />}
+
+
+
           {/* Additive forward-route knowledge layer — renders only for slugs
               registered in forwardRouteKnowledgeSlugs.ts; every other route is
               byte-identical to before. */}
