@@ -13,12 +13,12 @@ const ChennaiToTirupatiCab = () => {
       tollCharges="₹500-700"
       permitCharges="₹500 (AP permit)"
       highlights={[
-        "Direct service to Tirumala temple entrance",
-        "Drivers familiar with temple timings and VIP darshan",
-        "Comfortable vehicles for elderly pilgrims",
-        "Wheelchair assistance available on request",
-        "Round trip packages for same-day darshan",
-        "24/7 service for early morning darshan slots"
+        "Alipiri ghat climb to the Tirumala parking area, second ghat road on the way down",
+        "Drivers who know the token counters, Alipiri toll gate check and parking routine",
+        "Pickup timed to your darshan slot — Special Entry, SSD token or footpath climb",
+        "Comfortable vehicles for elderly pilgrims, driver waits through the darshan",
+        "Tiruchanur, Kapila Theertham, Sri Kalahasti and Kanipakam added on request",
+        "24/7 service, including midnight departures for early darshan"
       ]}
       faqs={[
         {
@@ -54,8 +54,8 @@ const ChennaiToTirupatiCab = () => {
         "Chandragiri Fort",
         "Talakona Waterfalls"
       ]}
-      bestTimeToTravel="For Tirumala darshan, start early morning (4-5 AM) from Chennai to reach by 7-8 AM. Weekdays are less crowded. Avoid public holidays and festival seasons for shorter queue times."
-      routeDescription="Book your Chennai to Tirupati cab for a spiritual journey to the world-famous Tirumala Tirupati temple, one of the richest and most visited Hindu temples in the world. The 135 km journey takes approximately 2.5-3 hours via well-maintained highways. Our experienced drivers are familiar with temple timings, parking areas, and can guide you through the darshan process. We offer special packages for elderly pilgrims with wheelchair assistance and comfortable vehicles. Whether you need a one-way drop or round-trip with waiting time for darshan, City Cabs Chennai ensures a hassle-free pilgrimage experience."
+      bestTimeToTravel="Fix the darshan first and set the pickup backwards from it. Weekdays are far less crowded than Friday to Sunday, and Brahmotsavam, Vaikunta Ekadasi and Ratha Saptami see the heaviest queues of the year."
+      routeDescription="Book your Chennai to Tirupati cab for the journey to Sri Venkateswara Swamy Temple at Tirumala, the most visited Hindu pilgrimage site in the world. The 140 km drive takes about 2.5 to 3 hours on NH716 via Tiruvallur, Nagari and Puttur, followed by the Alipiri ghat road up to the hill. Our drivers know the ghat road, the Alipiri toll gate check and the Tirumala parking routine, and wait there while you complete darshan. Below you will find the darshan types TTD offers, where free tokens are issued in Tirupati, how the official booking portal works and which temples are worth adding on the return leg — each with its source and the date we last verified it. We provide the transport only; darshan tickets and sevas come from TTD."
       slug="chennai-to-tirupati-taxi"
     />
   );
