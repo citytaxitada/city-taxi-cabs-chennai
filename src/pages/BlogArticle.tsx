@@ -353,7 +353,7 @@ const BlogArticle = () => {
 
             {/* Authoritative external links (SEO trust signal) */}
             <section className="mt-8 text-xs text-muted-foreground border-t pt-4">
-              <p>Authoritative references: <a href="https://www.tirupatibalaji.ap.gov.in/" target="_blank" rel="noopener noreferrer nofollow" className="text-primary hover:underline">TTD official</a>, <a href="https://www.aai.aero/en/airports/chennai" target="_blank" rel="noopener noreferrer nofollow" className="text-primary hover:underline">AAI Chennai Airport</a>, <a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener noreferrer nofollow" className="text-primary hover:underline">IMD weather</a>.</p>
+              <p>Authoritative references: <a href="https://ttdevasthanams.ap.gov.in/" target="_blank" rel="noopener noreferrer nofollow" className="text-primary hover:underline">TTD official</a>, <a href="https://www.aai.aero/en/airports/chennai" target="_blank" rel="noopener noreferrer nofollow" className="text-primary hover:underline">AAI Chennai Airport</a>, <a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener noreferrer nofollow" className="text-primary hover:underline">IMD weather</a>.</p>
             </section>
           </article>
         </main>
