@@ -348,7 +348,7 @@ export const blogPosts: BlogPost[] = [
     ],
     sections: [
       { heading: 'Step 1 — Book darshan tickets online (60 days ahead)', id: 'darshan-booking', body: [
-        'Visit tirupatibalaji.ap.gov.in. Create a TTD login. Book ₹300 Special Entry Darshan (SED) tickets for your chosen date — released 60 days in advance at 11 AM. SED tickets get you through Tirumala darshan in 2–4 hours vs 8–12 hours for free Sarva Darshan. Each ticket needs the pilgrim\'s name + Aadhaar/passport number. Carry the printed ticket and ID on the day.',
+        'Visit ttdevasthanams.ap.gov.in, the only official TTD booking portal. Create a TTD login. Book ₹300 Special Entry Darshan (SED) tickets for your chosen date — the quota is released roughly three months ahead and is sold online only. SED tickets get you through Tirumala darshan in 2–4 hours vs 8–12 hours for free Sarva Darshan. Each ticket needs the pilgrim\'s name + Aadhaar/passport number. Carry the printed ticket and ID on the day.',
       ] },
       { heading: 'Step 2 — Choose your route (NH16 vs Tiruttani-Tirupati)', id: 'route-choice', body: [
         'Main route: Chennai → NH16 → Naidupet → Renigunta → Tirupati (140 km, 2h 45m). This is the standard cab route — wide divided highway, all-night truck traffic, fuel stations every 30 km. Alternate route: Chennai → Tiruttani → Puttur → Tirupati (160 km, 3h 30m). Slightly longer and slower but lets you stop at Tiruttani Murugan Temple en route — adds 45 minutes for a quick darshan there.',
@@ -380,7 +380,7 @@ export const blogPosts: BlogPost[] = [
     faqs: [
       { question: 'Can I complete Tirupati darshan in one day from Chennai?', answer: 'Yes — with a midnight Chennai pickup and pre-booked ₹300 SED darshan ticket, you finish by 9 AM and return to Chennai by 8 PM. The total round trip is 18–20 hours.' },
       { question: 'How much does a Chennai to Tirupati one-day cab cost?', answer: 'Sedan ₹4,500, SUV ₹6,500, Tempo Traveller (12 seats) ₹11,500. Includes fuel, toll, driver bata, AP inter-state permit and ghat-road experienced driver.' },
-      { question: 'How do I book Tirupati darshan tickets?', answer: 'Visit tirupatibalaji.ap.gov.in, create a TTD account, and book ₹300 Special Entry Darshan tickets 60 days in advance. SED gets you through darshan in 2–4 hours vs 8–12 hours for free Sarva Darshan.' },
+      { question: 'How do I book Tirupati darshan tickets?', answer: 'Visit ttdevasthanams.ap.gov.in, the official TTD portal, create a TTD account and book ₹300 Special Entry Darshan tickets when the quota opens — roughly three months ahead, online only. SED gets you through darshan in 2–4 hours vs 8–12 hours for free Sarva Darshan.' },
       { question: 'What is the best time to start from Chennai?', answer: '11 PM–1 AM departure works best for 5–9 AM darshan slots. This avoids daytime ghat-road congestion and lets you return to Chennai by evening.' },
       { question: 'Is there a dress code at Tirumala?', answer: 'Yes — traditional Indian attire is required for SED ticket holders. Men: dhoti and shirt OR pant and shirt. Women: saree or salwar kameez. Shorts, sleeveless tops and Western dress are not permitted inside the sanctum.' },
       { question: 'Are phones allowed inside the temple?', answer: 'No. Phones, cameras and electronic items are banned in the inner sanctum. Free lockers are available at the Vaikuntam Queue Complex.' },
