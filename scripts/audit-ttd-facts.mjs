@@ -126,7 +126,12 @@ for (const file of files) {
   const text = read(file);
   for (const { re, why, skipIfNegated } of RETIRED) {
     const hit = text.match(re);
-    if (hit && skipIfNegated && /\b(not|never|no)\b/i.test(hit[0])) continue;
+    if (hit && skipIfNegated) {
+      // a question ("Does City Cabs arrange…?") answered with a denial, or an
+      // explicit "we do not arrange" disclaimer, is the correct wording
+      const ctx = text.slice(Math.max(0, hit.index - 60), hit.index + hit[0].length + 120);
+      if (/\b(not|never|No\.|"No)\b/i.test(ctx)) continue;
+    }
     if (hit) fail(`${file}: retired TTD claim "${hit[0].trim()}" — ${why}.`);
   }
 }
