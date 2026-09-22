@@ -80,9 +80,10 @@ const RETIRED = [
     why: "implies City Cabs sells or arranges darshan tickets — TTD is the only seller",
   },
   {
-    re: /\b(arrange|arranged|arranging|book|obtain|procure)\b[^.\n]{0,60}\b(VIP|special entry|break)\s+darshan\b[^.\n]{0,60}\b(ticket|pass|slot)/i,
+    re: /\b(we|our|City Cabs)\b[^.\n]{0,60}\b(arrange|arranged|arranging|obtain|procure|sell)\b[^.\n]{0,60}\b(VIP|special entry|break)?\s*darshan\b[^.\n]{0,60}\b(ticket|pass|slot)/i,
     why: "implies City Cabs sells or arranges darshan tickets — TTD is the only seller",
   },
+
   {
     // only in pilgrim context — unrelated "pre-book 60 days ahead" copy is fine
     re: /\b(darshan|SED|TTD)\b[^.\n]{0,80}\b60[\s-]?days?\b[^.\n]{0,40}\b(advance|ahead)\b|\b60[\s-]?days?\b[^.\n]{0,40}\b(advance|ahead)\b[^.\n]{0,60}\b(darshan|SED|TTD)\b/i,
