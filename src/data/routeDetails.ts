@@ -258,7 +258,7 @@ export const routeDetails: RouteDetail[] = [
     id: "chennai-tirupati",
     from: "Chennai",
     to: "Tirupati",
-    distance: "135 km",
+    distance: "140 km",
     duration: "2.5 hours",
     overview: {
       summary: "Tirupati is one of the most sacred Hindu pilgrimage sites in India, home to the world-famous Sri Venkateswara Temple (Tirumala Temple) dedicated to Lord Vishnu. Millions of devotees visit annually, making it the most visited religious site globally.",

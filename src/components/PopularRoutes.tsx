@@ -70,7 +70,7 @@ const routes: Array<{
   slug?: string;
 }> = [
   { from: "Chennai", to: "Pondicherry", distance: "150 km", duration: "3 hours", slug: "/chennai-to-pondicherry-taxi" },
-  { from: "Chennai", to: "Tirupati", distance: "135 km", duration: "2.5 hours", slug: "/chennai-to-tirupati-taxi" },
+  { from: "Chennai", to: "Tirupati", distance: "140 km", duration: "2.5 hours", slug: "/chennai-to-tirupati-taxi" },
   { from: "Chennai", to: "Nellore", distance: "180 km", duration: "3.5 hours" },
   { from: "Chennai", to: "Gummidipoondi", distance: "60 km", duration: "1.5 hours" },
   { from: "Chennai", to: "Bangalore", distance: "350 km", duration: "6 hours", slug: "/chennai-to-bangalore-taxi" },

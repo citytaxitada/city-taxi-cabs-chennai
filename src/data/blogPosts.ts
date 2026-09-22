@@ -342,12 +342,12 @@ export const blogPosts: BlogPost[] = [
     tldr: [
       'Total distance: 140 km Chennai to Tirupati town + 22 km uphill to Tirumala',
       'Best departure window: 11 PM to 1 AM (Chennai pickup)',
-      'Book ₹300 Special Entry Darshan online 60 days in advance',
+      'Book ₹300 Special Entry Darshan online about three months in advance',
       'Sedan one-day package ₹4,500; SUV ₹6,500 — toll, bata, AP permit included',
       'Combine with Padmavathi Temple, Govindaraja Swamy & Kanipakam (optional 2nd day)',
     ],
     sections: [
-      { heading: 'Step 1 — Book darshan tickets online (60 days ahead)', id: 'darshan-booking', body: [
+      { heading: 'Step 1 — Book darshan tickets online (about three months ahead)', id: 'darshan-booking', body: [
         'Visit ttdevasthanams.ap.gov.in, the only official TTD booking portal. Create a TTD login. Book ₹300 Special Entry Darshan (SED) tickets for your chosen date — the quota is released roughly three months ahead and is sold online only. SED tickets get you through Tirumala darshan in 2–4 hours vs 8–12 hours for free Sarva Darshan. Each ticket needs the pilgrim\'s name + Aadhaar/passport number. Carry the printed ticket and ID on the day.',
       ] },
       { heading: 'Step 2 — Choose your route (NH16 vs Tiruttani-Tirupati)', id: 'route-choice', body: [
