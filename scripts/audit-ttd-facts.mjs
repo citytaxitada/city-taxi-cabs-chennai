@@ -157,7 +157,7 @@ if (existsSync(join(ROOT, PRERENDER))) {
 // ── 6 · Chennai → Tirupati route distance must be 140 km everywhere ─────────
 const CANONICAL_KM = 140;
 const distanceRe =
-  /(?:Chennai(?:\s*(?:to|→|-)\s*)Tirupati|Tirupati)[^.\n]{0,60}?\b(1[0-9]{2})\s?km|\b(1[0-9]{2})\s?km[^.\n]{0,50}?Chennai\s*(?:to|→|-)\s*Tirupati/gi;
+  /Chennai\s*(?:to|→|-|–)\s*Tirupati[^.\n]{0,80}?\b(1[0-9]{2})\s?km|\b(1[0-9]{2})\s?km[^.\n]{0,60}?Chennai\s*(?:to|→|-|–)\s*Tirupati/gi;
 // origins other than Chennai city (airport, Vellore, Nellore, Sri City …) and
 // alternative route variants legitimately state a different distance
 const OTHER_ORIGIN =
