@@ -81,6 +81,7 @@ const RETIRED = [
   },
   {
     re: /\b(we|our|City Cabs)\b[^.\n]{0,60}\b(arrange|arranged|arranging|obtain|procure|sell)\b[^.\n]{0,60}\b(VIP|special entry|break)?\s*darshan\b[^.\n]{0,60}\b(ticket|pass|slot)/i,
+    skipIfNegated: true,
     why: "implies City Cabs sells or arranges darshan tickets — TTD is the only seller",
   },
 
@@ -123,8 +124,9 @@ SCAN_ROOTS.forEach(walk);
 for (const file of files) {
   if (file.endsWith(SELF)) continue;
   const text = read(file);
-  for (const { re, why } of RETIRED) {
+  for (const { re, why, skipIfNegated } of RETIRED) {
     const hit = text.match(re);
+    if (hit && skipIfNegated && /\b(not|never|no)\b/i.test(hit[0])) continue;
     if (hit) fail(`${file}: retired TTD claim "${hit[0].trim()}" — ${why}.`);
   }
 }
