@@ -153,6 +153,34 @@ if (existsSync(join(ROOT, PRERENDER))) {
   if (!errors.length) pass("Token counters agree between ttdKnowledge and prerendered copy.");
 }
 
+// ── 6 · Chennai → Tirupati route distance must be 140 km everywhere ─────────
+const CANONICAL_KM = 140;
+const distanceRe =
+  /(?:Chennai(?:\s*(?:to|→|-)\s*)Tirupati|Tirupati)[^.\n]{0,60}?\b(1[0-9]{2})\s?km|\b(1[0-9]{2})\s?km[^.\n]{0,50}?Chennai\s*(?:to|→|-)\s*Tirupati/gi;
+// origins other than Chennai city (airport, Vellore, Nellore, Sri City …) and
+// alternative route variants legitimately state a different distance
+const OTHER_ORIGIN =
+  /airport|MAA|Meenambakkam|Vellore|Nellore|Sri City|Sullurupeta|Gummidipoondi|Tada|Naidupet|Renigunta|via |route|Tondiarpet|Karaikal|from [A-Z]/i;
+
+for (const file of files) {
+  if (file.endsWith(SELF) || file.startsWith("src/data/chennaiLocalities")) continue;
+  for (const line of read(file).split("\n")) {
+    if (!/Tirupati/i.test(line)) continue;
+    if (OTHER_ORIGIN.test(line)) continue;
+    distanceRe.lastIndex = 0;
+    let m;
+    while ((m = distanceRe.exec(line))) {
+      const km = Number(m[1] ?? m[2]);
+      if (km !== CANONICAL_KM) {
+        fail(
+          `${file}: Chennai → Tirupati stated as ${km} km — the canonical route distance is ${CANONICAL_KM} km.`,
+        );
+      }
+    }
+  }
+}
+if (!errors.length) pass(`Chennai → Tirupati distance is ${CANONICAL_KM} km on every customer-visible surface.`);
+
 // ── report ──────────────────────────────────────────────────────────────────
 notes.forEach((n) => console.log(n));
 if (errors.length) {
@@ -160,4 +188,5 @@ if (errors.length) {
   errors.forEach((e) => console.error(`  • ${e}`));
   process.exit(1);
 }
+
 console.log("\nPASS  ttd-facts — TTD pilgrim facts are sourced, fresh and consistent.");
