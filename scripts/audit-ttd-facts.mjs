@@ -80,9 +80,14 @@ const RETIRED = [
     why: "implies City Cabs sells or arranges darshan tickets — TTD is the only seller",
   },
   {
-    re: /slots?\s+open\s+60\s+days\s+in\s+advance/i,
+    re: /\b(arrange|arranged|arranging|book|obtain|procure)\b[^.\n]{0,60}\b(VIP|special entry|break)\s+darshan\b[^.\n]{0,60}\b(ticket|pass|slot)/i,
+    why: "implies City Cabs sells or arranges darshan tickets — TTD is the only seller",
+  },
+  {
+    re: /\b60[\s-]?days?\b[^.\n]{0,40}\b(advance|ahead)\b/i,
     why: "retired release window — TTD releases the ₹300 quota about three months ahead",
   },
+
   {
     re: /same-?day\s+quota[^.\n]{0,50}Vishnu\s+Nivasam[^.\n]{0,30}₹\s?300/i,
     why: "unverifiable offline ₹300 quota claim — Special Entry Darshan is online only",
