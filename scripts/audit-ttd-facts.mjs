@@ -84,9 +84,11 @@ const RETIRED = [
     why: "implies City Cabs sells or arranges darshan tickets — TTD is the only seller",
   },
   {
-    re: /\b60[\s-]?days?\b[^.\n]{0,40}\b(advance|ahead)\b/i,
+    // only in pilgrim context — unrelated "pre-book 60 days ahead" copy is fine
+    re: /\b(darshan|SED|TTD)\b[^.\n]{0,80}\b60[\s-]?days?\b[^.\n]{0,40}\b(advance|ahead)\b|\b60[\s-]?days?\b[^.\n]{0,40}\b(advance|ahead)\b[^.\n]{0,60}\b(darshan|SED|TTD)\b/i,
     why: "retired release window — TTD releases the ₹300 quota about three months ahead",
   },
+
 
   {
     re: /same-?day\s+quota[^.\n]{0,50}Vishnu\s+Nivasam[^.\n]{0,30}₹\s?300/i,
