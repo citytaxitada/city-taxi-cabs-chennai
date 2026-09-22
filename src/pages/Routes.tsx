@@ -121,7 +121,7 @@ const Routes = () => {
             "name": "What are the most popular outstation routes from Chennai?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The most popular outstation routes from Chennai include Pondicherry (150 km), Tirupati (135 km), Bangalore (350 km), Kanchipuram (75 km), Vellore (140 km), Mahabalipuram (60 km), Ooty (560 km), and Kodaikanal (465 km). City Cabs offers reliable cab services to all these destinations."
+              "text": "The most popular outstation routes from Chennai include Pondicherry (150 km), Tirupati (140 km), Bangalore (350 km), Kanchipuram (75 km), Vellore (140 km), Mahabalipuram (60 km), Ooty (560 km), and Kodaikanal (465 km). City Cabs offers reliable cab services to all these destinations."
             }
           },
           {

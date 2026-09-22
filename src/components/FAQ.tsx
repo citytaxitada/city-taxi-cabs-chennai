@@ -132,7 +132,7 @@ const faqs = [
   },
   {
     question: "Do you provide cabs for Tirupati darshan from Chennai?",
-    answer: "Yes, we offer specialized pilgrim packages for Tirupati Balaji darshan from Chennai. Our Tirupati package includes round-trip transportation, experienced drivers familiar with the route and temple timings, waiting time at Tirumala temple, and accommodation of elderly passengers with wheelchair assistance if needed. Package starts from ₹4,500 for sedan and ₹6,500 for SUV. We can also arrange for VIP darshan tickets through our local contacts upon request."
+    answer: "Yes, we offer specialized pilgrim packages for Tirupati Balaji darshan from Chennai. Our Tirupati package includes round-trip transportation, experienced drivers familiar with the route and temple timings, waiting time at Tirumala temple, and accommodation of elderly passengers with wheelchair assistance if needed. Package starts from ₹4,500 for sedan and ₹6,500 for SUV."
   },
   {
     question: "Is there a minimum kilometer charge for one-way drop trips?",

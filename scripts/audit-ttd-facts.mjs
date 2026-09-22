@@ -80,9 +80,18 @@ const RETIRED = [
     why: "implies City Cabs sells or arranges darshan tickets — TTD is the only seller",
   },
   {
-    re: /slots?\s+open\s+60\s+days\s+in\s+advance/i,
+    re: /\b(we|our|City Cabs)\b[^.\n]{0,60}\b(arrange|arranged|arranging|obtain|procure|sell)\b[^.\n]{0,60}\b(VIP|special entry|break)?\s*darshan\b[^.\n]{0,60}\b(ticket|pass|slot)/i,
+    skipIfNegated: true,
+    why: "implies City Cabs sells or arranges darshan tickets — TTD is the only seller",
+  },
+
+  {
+    // only in pilgrim context — unrelated "pre-book 60 days ahead" copy is fine
+    re: /\b(darshan|SED|TTD)\b[^.\n]{0,80}\b60[\s-]?days?\b[^.\n]{0,40}\b(advance|ahead)\b|\b60[\s-]?days?\b[^.\n]{0,40}\b(advance|ahead)\b[^.\n]{0,60}\b(darshan|SED|TTD)\b/i,
     why: "retired release window — TTD releases the ₹300 quota about three months ahead",
   },
+
+
   {
     re: /same-?day\s+quota[^.\n]{0,50}Vishnu\s+Nivasam[^.\n]{0,30}₹\s?300/i,
     why: "unverifiable offline ₹300 quota claim — Special Entry Darshan is online only",
@@ -115,8 +124,14 @@ SCAN_ROOTS.forEach(walk);
 for (const file of files) {
   if (file.endsWith(SELF)) continue;
   const text = read(file);
-  for (const { re, why } of RETIRED) {
+  for (const { re, why, skipIfNegated } of RETIRED) {
     const hit = text.match(re);
+    if (hit && skipIfNegated) {
+      // a question ("Does City Cabs arrange…?") answered with a denial, or an
+      // explicit "we do not arrange" disclaimer, is the correct wording
+      const ctx = text.slice(Math.max(0, hit.index - 60), hit.index + hit[0].length + 120);
+      if (/\bnot\b|\bnever\b|\bno\b/i.test(ctx)) continue;
+    }
     if (hit) fail(`${file}: retired TTD claim "${hit[0].trim()}" — ${why}.`);
   }
 }
@@ -146,6 +161,34 @@ if (existsSync(join(ROOT, PRERENDER))) {
   if (!errors.length) pass("Token counters agree between ttdKnowledge and prerendered copy.");
 }
 
+// ── 6 · Chennai → Tirupati route distance must be 140 km everywhere ─────────
+const CANONICAL_KM = 140;
+const distanceRe =
+  /Chennai\s*(?:to|→|-|–)\s*Tirupati[^.\n]{0,80}?\b(1[0-9]{2})\s?km|\b(1[0-9]{2})\s?km[^.\n]{0,60}?Chennai\s*(?:to|→|-|–)\s*Tirupati/gi;
+// origins other than Chennai city (airport, Vellore, Nellore, Sri City …) and
+// alternative route variants legitimately state a different distance
+const OTHER_ORIGIN =
+  /airport|MAA|Meenambakkam|Vellore|Nellore|Sri City|Sullurupeta|Gummidipoondi|Tada|Naidupet|Renigunta|via |route|Tondiarpet|Karaikal|from [A-Z]/i;
+
+for (const file of files) {
+  if (file.endsWith(SELF) || file.startsWith("src/data/chennaiLocalities")) continue;
+  for (const line of read(file).split("\n")) {
+    if (!/Tirupati/i.test(line)) continue;
+    if (OTHER_ORIGIN.test(line)) continue;
+    distanceRe.lastIndex = 0;
+    let m;
+    while ((m = distanceRe.exec(line))) {
+      const km = Number(m[1] ?? m[2]);
+      if (km !== CANONICAL_KM) {
+        fail(
+          `${file}: Chennai → Tirupati stated as ${km} km — the canonical route distance is ${CANONICAL_KM} km.`,
+        );
+      }
+    }
+  }
+}
+if (!errors.length) pass(`Chennai → Tirupati distance is ${CANONICAL_KM} km on every customer-visible surface.`);
+
 // ── report ──────────────────────────────────────────────────────────────────
 notes.forEach((n) => console.log(n));
 if (errors.length) {
@@ -153,4 +196,5 @@ if (errors.length) {
   errors.forEach((e) => console.error(`  • ${e}`));
   process.exit(1);
 }
+
 console.log("\nPASS  ttd-facts — TTD pilgrim facts are sourced, fresh and consistent.");
