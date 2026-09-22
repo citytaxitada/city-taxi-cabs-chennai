@@ -14,7 +14,7 @@ const priorityRoutes = [
     from: "Chennai",
     to: "Tirupati",
     slug: "/chennai-to-tirupati-taxi",
-    distance: "135 km",
+    distance: "140 km",
     duration: "2.5 hours",
     fareFrom: "₹3,500",
     badge: "Most Booked",
