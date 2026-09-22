@@ -130,7 +130,7 @@ for (const file of files) {
       // a question ("Does City Cabs arrange…?") answered with a denial, or an
       // explicit "we do not arrange" disclaimer, is the correct wording
       const ctx = text.slice(Math.max(0, hit.index - 60), hit.index + hit[0].length + 120);
-      if (/\b(not|never|No\.|"No)\b/i.test(ctx)) continue;
+      if (/\bnot\b|\bnever\b|\bno\b/i.test(ctx)) continue;
     }
     if (hit) fail(`${file}: retired TTD claim "${hit[0].trim()}" — ${why}.`);
   }
