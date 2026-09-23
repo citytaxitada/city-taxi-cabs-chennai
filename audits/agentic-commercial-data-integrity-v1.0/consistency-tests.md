@@ -1,6 +1,6 @@
 # Canonical Commercial Fact Consistency — test run
 
-Generated: 2026-09-20T04:36:43.994Z
+Generated: 2026-09-23T15:11:05.675Z
 
 BLOCKING checks: 41/41 passed
 REPORTED findings (owner decision required, non-blocking unless STRICT=1): 0
@@ -34,8 +34,8 @@ REPORTED findings (owner decision required, non-blocking unless STRICT=1): 0
 | MCP sedan fare matches record (CHENNAI_AIRPORT_SRI_CITY) | PASS | 3000 | 3000 |
 | MCP labels fare status (CHENNAI_AIRPORT_SRI_CITY) | PASS | PUBLISHED | PUBLISHED |
 | MCP canonical URL matches record (CHENNAI_TIRUPATI) | PASS | https://cabschennai.in/chennai-to-tirupati-taxi | https://cabschennai.in/chennai-to-tirupati-taxi |
-| MCP distance matches record (CHENNAI_TIRUPATI) | PASS | 135 | 135 |
-| MCP sedan fare matches record (CHENNAI_TIRUPATI) | PASS | 2675 | 2675 |
+| MCP distance matches record (CHENNAI_TIRUPATI) | PASS | 140 | 140 |
+| MCP sedan fare matches record (CHENNAI_TIRUPATI) | PASS | 2750 | 2750 |
 | MCP labels fare status (CHENNAI_TIRUPATI) | PASS | ESTIMATED | ESTIMATED |
 | MCP canonical URL matches record (CHENNAI_NELLORE) | PASS | https://cabschennai.in/chennai-to-nellore-taxi | https://cabschennai.in/chennai-to-nellore-taxi |
 | MCP distance matches record (CHENNAI_NELLORE) | PASS | 180 | 180 |
