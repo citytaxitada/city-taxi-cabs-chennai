@@ -112,7 +112,7 @@ const faqs = [
   },
   {
     question: "What is your cancellation policy for cab bookings?",
-    answer: "We offer flexible cancellation terms. Free cancellation is available up to 6 hours before the scheduled pickup time without any charges. Cancellations made between 3-6 hours before pickup may incur 25% of the booking amount, and cancellations within 3 hours of pickup time will incur 50% of the total fare. No-shows are charged 100% of the booking amount."
+    answer: CANCELLATION_SUMMARY
   },
   {
     question: "Can I make multiple stops during an outstation trip?",
