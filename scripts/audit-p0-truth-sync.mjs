@@ -250,22 +250,29 @@ requires('16. Prerendered HTML carries the pinned airport route facts', 'scripts
   /Chennai Airport → Tirumala: 180 km/,
 ]);
 
-// 17. City-origin Chennai → Tirupati SUV published fare ---------------------
-requires('17. canonicalFacts pins city Chennai → Tirupati SUV ₹6,700 (140 km)', 'src/data/canonicalFacts.ts', [
-  /CHENNAI_TIRUPATI:\s*\{\s*\n\s*suv:\s*\{\s*fare:\s*6700/,
-  /CHENNAI_TIRUPATI:\s*140,/,
-  /CITY_TIRUPATI_SUV_FARE = 6700/,
+// 17. City-origin Chennai → Tirupati / Tirumala SUV published fares ---------
+requires('17. canonicalFacts pins city Chennai → Tirupati SUV ₹5,800 (160 km) and Tirumala SUV ₹6,300 (180 km)', 'src/data/canonicalFacts.ts', [
+  /CHENNAI_TIRUPATI:\s*\{\s*\n\s*suv:\s*\{\s*fare:\s*5800/,
+  /CHENNAI_TIRUMALA:\s*\{\s*\n\s*suv:\s*\{\s*fare:\s*6300/,
+  /CHENNAI_TIRUPATI:\s*160,/,
+  /CHENNAI_TIRUMALA:\s*180,/,
+  /CITY_TIRUPATI_SUV_FARE = 5800/,
+  /CITY_TIRUMALA_SUV_FARE = 6300/,
 ]);
 
-requires('18. Chennai → Tirupati public surfaces show SUV ₹6,700', 'src/pages/ChennaiToTirupatiCab.tsx', [
-  /suvFare="6,700"/,
-  /₹6,700 for SUV/,
+requires('18. Chennai → Tirupati public surfaces show 160 km and SUV ₹5,800', 'src/pages/ChennaiToTirupatiCab.tsx', [
+  /distance="160 km"/,
+  /suvFare="5,800"/,
+  /₹5,800 for SUV/,
 ]);
 
-banned('19. No stale Chennai → Tirupati SUV fare', [
-  /Chennai[^\n]{0,40}Tirupati[^\n]{0,120}SUV[^\n]{0,20}₹5,200/i,
-  /SUV[^\n]{0,20}₹5,200[^\n]{0,120}Tirupati/i,
+banned('19. No cancelled Chennai → Tirupati SUV fares (₹6,700 / ₹5,200) or obsolete 140 km distance', [
+  /Chennai[^\n]{0,40}Tirupati[^\n]{0,160}(₹6,700|₹5,200)/i,
+  /(₹6,700|₹5,200)[^\n]{0,160}Tirupati/i,
+  /Tirupati[^\n]{0,60}140 km/i,
+  /140 km[^\n]{0,60}Tirupati/i,
 ]);
+
 
 
 requires('17. Booking copy treats the pinned airport routes as all-inclusive', 'src/data/inclusionCopy.ts', [
