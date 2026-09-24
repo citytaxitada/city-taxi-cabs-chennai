@@ -63,7 +63,7 @@ export const eeatFacts: EEATFacts = {
   citiesCovered: 45,
   averageAirportPickupTimeMin: 8,
   averageDispatchTimeMin: 12,
-  flightTrackingFreeWaitMin: 60,
+  flightTrackingFreeWaitMin: MAA_WAITING_POLICY.domesticFreeWaitMin,
   gstRegistered: true,
   commercialPermits: [
     "All-India Tourist Permit (AITP) on every outstation vehicle",
