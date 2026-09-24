@@ -602,19 +602,19 @@ export default function Contact() {
             </div>
           </section>
 
-          {/* Branch Offices Section - 3 Horizontal Cards with Maps */}
+          {/* Physical offices — verified premises only (Anna Nagar HQ + Sri City) */}
           <section className="py-16 bg-background">
             <div className="container mx-auto px-4">
               <h2 className="text-3xl font-bold text-center mb-4 text-primary">
                 <Building2 className="inline-block h-8 w-8 mr-2 mb-1" />
-                City Cabs Chennai Branch Offices
+                City Cabs Chennai Offices
               </h2>
               <p className="text-center text-muted-foreground mb-10 max-w-2xl mx-auto">
-                Visit any of our conveniently located offices across Tamil Nadu and Andhra Pradesh for in-person assistance with your travel needs.
+                We have two physical offices — the Anna Nagar head office in Chennai and the Sri City branch in Andhra Pradesh. Visit either for in-person assistance with your travel needs.
               </p>
-              
-              <div className="grid gap-6 md:grid-cols-3">
-                {branchOffices.map((office, index) => (
+
+              <div className="grid gap-6 md:grid-cols-2 max-w-4xl mx-auto">
+                {physicalOffices.map((office, index) => (
                   <Card key={index} className="brand-border-card rounded-lg overflow-hidden h-full flex flex-col">
                     <CardHeader className="pb-3">
                       <CardTitle className="flex items-center gap-2 text-lg">
