@@ -81,13 +81,13 @@ const STATIC_PAGE_META = {
       'Flight tracking + 30 min free wait (domestic) · 60 min (international) · extra wait ₹150/hr sedan, ₹200/hr SUV & Crysta · GST invoice · 4.8★ rated',
     ],
     faqs: [
+      { question: 'What is the Chennai Airport to Tirupati taxi fare?', answer: 'Chennai Airport (MAA) to Tirupati is 160 km, one way — Sedan ₹3,500, SUV (Ertiga/Carens) ₹5,800, Innova Crysta ₹9,050, Tempo Traveller ₹14,050. Fare inclusive of all charges.' },
+      { question: 'What is the Chennai Airport to Tirumala taxi fare?', answer: 'Chennai Airport (MAA) to Tirumala is 180 km, one way — Sedan ₹4,200, SUV (Ertiga/Carens) ₹6,300, Innova Crysta ₹9,520, Tempo Traveller ₹15,550. Fare inclusive of all charges.' },
       { question: 'What is the Velachery to Chennai Airport distance?', answer: 'Velachery to Chennai Airport (MAA) is 14 km via 100ft Road and GST Road — 25–35 minutes by cab depending on traffic. Sedan fare ₹650, SUV ₹950, fixed price with toll included.' },
       { question: 'What is the Porur to Chennai Airport distance and taxi fare?', answer: 'Porur to MAA airport is 18 km via Mount-Poonamallee Road and GST Road, 30–40 minutes. Sedan ₹750, SUV ₹1,100. 24/7 doorstep pickup, WhatsApp 84282 97982.' },
       { question: 'How much is the Chennai Airport taxi fare?', answer: 'Chennai Airport taxi minimum is ₹800 sedan / ₹1,500 SUV for the first 12 km, then ₹15/km sedan / ₹22/km SUV. Most city-area drops fall in the ₹550–₹1,200 sedan range.' },
       { question: 'Chromepet to Airport distance?', answer: 'Chromepet to Chennai Airport is just 9 km / 20 minutes — the closest GST-Road suburb. Sedan ₹550, SUV ₹900 with night surcharge ₹150 (10 PM–6 AM).' },
       { question: 'Pallikaranai to Airport distance?', answer: 'Pallikaranai to Chennai Airport is 16 km / 30–40 minutes via Velachery–Tambaram Road. Sedan ₹700, SUV ₹1,050.' },
-      { question: 'What is the Chennai Airport to Tirupati taxi fare?', answer: 'Chennai Airport (MAA) to Tirupati is 160 km, one way — Sedan ₹3,500, SUV (Ertiga/Carens) ₹5,800, Innova Crysta ₹9,050, Tempo Traveller ₹14,050. Fare inclusive of all charges.' },
-      { question: 'What is the Chennai Airport to Tirumala taxi fare?', answer: 'Chennai Airport (MAA) to Tirumala is 180 km, one way — Sedan ₹4,200, SUV (Ertiga/Carens) ₹6,300, Innova Crysta ₹9,520, Tempo Traveller ₹15,550. Fare inclusive of all charges.' },
       { question: 'Do you serve Sholinganallur and OMR airport transfers?', answer: 'Yes — Sholinganallur to MAA is 22 km (₹850 sedan); Siruseri/Navalur 28–32 km (₹1,050–₹1,150). Pre-book for early-morning international departures with flight tracking.' },
     ],
     // Answer-first passages mirrored from src/data/airportAnswers.ts so the
