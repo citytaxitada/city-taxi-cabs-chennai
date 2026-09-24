@@ -85,7 +85,7 @@ export const sullurupetaIntent: ClusterIntent = {
 export const airportIntent: ClusterIntent = {
   heading: "Chennai Airport (MAA) — Distance & Fare from Every Locality",
   intro:
-    "Chennai International Airport (MAA) sits in Meenambakkam, 21 km south-west of T.Nagar. Below is the live distance-and-fare matrix used by City Cabs Chennai for 24/7 metered airport pickup and drop from every major locality — Velachery, Porur, Chromepet, Pallikaranai, Thiruvanmiyur, Sholinganallur, OMR, T.Nagar, Anna Nagar and ECR — with flight tracking and 45 minutes of free wait.",
+    "Chennai International Airport (MAA) sits in Meenambakkam, 21 km south-west of T.Nagar. Below is the live distance-and-fare matrix used by City Cabs Chennai for 24/7 metered airport pickup and drop from every major locality — Velachery, Porur, Chromepet, Pallikaranai, Thiruvanmiyur, Sholinganallur, OMR, T.Nagar, Anna Nagar and ECR — with flight tracking and 30 minutes of complimentary waiting for domestic arrivals and 60 minutes for international arrivals.",
   distanceRows: [
     { from: "Velachery", to: "Chennai Airport", distance: "14 km", drive: "30 min", sedan: "₹650", suv: "₹950" },
     { from: "Porur", to: "Chennai Airport", distance: "18 km", drive: "35 min", sedan: "₹750", suv: "₹1,100" },

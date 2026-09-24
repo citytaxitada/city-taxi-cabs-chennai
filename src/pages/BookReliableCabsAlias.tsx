@@ -150,8 +150,9 @@ const BookReliableCabsAlias = () => {
                   <h2 className="text-xl font-semibold mb-2">24/7 Instant Confirmation</h2>
                   <p className="text-muted-foreground">
                     Dispatch runs round the clock. Bookings made before 10 PM are confirmed
-                    in under 15 minutes; airport pickups include flight tracking and 60
-                    minutes of free waiting at MAA arrivals.
+                    in under 15 minutes; airport pickups include flight tracking with 30
+                    minutes of complimentary waiting on domestic arrivals and 60
+                    minutes on international arrivals at MAA.
                   </p>
                 </CardContent>
               </Card>

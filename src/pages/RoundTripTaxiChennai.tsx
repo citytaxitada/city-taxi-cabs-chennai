@@ -32,7 +32,7 @@ const RoundTripTaxiChennai = () => {
     },
     {
       question: "What does driver bata cover during overnight stays?",
-      answer: "Driver bata (₹400-500 daily) covers your driver's meals and basic accommodation. Drivers typically arrange their own lodging near your hotel. If you prefer the driver stays at your accommodation, you would provide a room or cover those additional costs."
+      answer: "Driver bata (₹500/day sedan, ₹700/day SUV on round trips) covers your driver's meals and basic accommodation. Drivers typically arrange their own lodging near your hotel. If you prefer the driver stays at your accommodation, you would provide a room or cover those additional costs."
     },
     {
       question: "Can we customize our itinerary mid-trip?",

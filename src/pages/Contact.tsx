@@ -31,7 +31,7 @@ const contactFaqs = [
   },
   {
     question: "What are your taxi rates and pricing structure?",
-    answer: "We offer transparent, competitive pricing with no hidden charges. Sedan rates start at ₹12/km, SUV rates at ₹18/km, and Maxi Cab rates at ₹22/km. Airport transfers have fixed rates based on distance. Outstation trips are calculated based on distance and duration. Driver allowance, toll charges, and parking fees are additional. Request a free quote for accurate pricing tailored to your specific journey."
+    answer: "We offer transparent, competitive pricing with no hidden charges. Outstation one-way rates are ₹15/km for a sedan and ₹22/km for an SUV (130 km minimum billable). Round-trip rates are ₹14/km for a sedan and ₹18/km for an SUV with a 250 km/day minimum. Tempo Traveller is ₹23/km. Airport transfers have fixed rates based on distance. Outstation trips are calculated based on distance and duration. Driver allowance (₹500/day sedan, ₹600/day SUV one-way), toll charges and parking fees are additional, except on routes published as an all-inclusive fixed fare. Request a free quote for accurate pricing tailored to your specific journey."
   },
   {
     question: "What areas does City Cabs Chennai serve?",
@@ -59,37 +59,39 @@ const contactFaqs = [
   }
 ];
 
-const branchOffices = [
+/**
+ * VERIFIED PHYSICAL PREMISES ONLY.
+ * Source of truth: src/data/businessFacts.ts (Anna Nagar HQ + Sri City branch).
+ * Owner-confirmed 2026-09-24. Never add a location here unless it is a real
+ * public-facing office — service areas and stationed-fleet hubs belong in
+ * `operatingHubs` below and must never be rendered as a branch office.
+ */
+const physicalOffices = [
   {
     name: "City Cabs Chennai Head Office - Anna Nagar",
     address: "#W 303, 20th St, C-Sector, Anna Nagar West Extension, Chennai 600101",
     mapEmbed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3886.5!2d80.2089!3d13.0878!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sAnna%20Nagar%20West%20Extension%2C%20Chennai!5e0!3m2!1sen!2sin!4v1701590000000!5m2!1sen!2sin"
   },
   {
-    name: "City Cabs Gummidipoondi Branch",
-    address: "#4/99, K.A.T Complex, Apple Scans, GNT Road, Gummidipoondi, Thiruvallur, Tamil Nadu 601201",
-    mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15532.5!2d80.1095!3d13.4067!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a528d2b5c8a2f75%3A0x6b37f9e6c1c2e8a1!2sGummidipoondi%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1701590000001!5m2!1sen!2sin"
-  },
-  {
     name: "City Cabs Sri City Branch",
     address: "Near KREA University, Central Expressway, Appaiahpalem, Chengambakkam, Sri City, Andhra Pradesh 517646",
     mapEmbed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3886.5!2d79.9895!3d13.5560!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sSri%20City%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1701590000002!5m2!1sen!2sin"
-  },
-  {
-    name: "City Cabs Tada Branch",
-    address: "Car Travels - Airport Cabs in Tada\nH2QJ+VVQ, Tirupati Rd, Tada, Andhra Pradesh 524401",
-    mapEmbed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3886.5!2d80.0010!3d13.7550!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sTada%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1701590000003!5m2!1sen!2sin"
-  },
-  {
-    name: "City Cabs Ponneri Branch",
-    address: "GNT Road, Near Railway Station, NGO Nagar, Near LNG College, Ponneri, Thiruvallur District, Tamil Nadu 601204",
-    mapEmbed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3886.5!2d80.1944!3d13.3340!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sPonneri%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1701590000004!5m2!1sen!2sin"
-  },
-  {
-    name: "City Cabs MAA Chennai Airport Branch",
-    address: "Chennai International Airport (MAA), Terminals T1, T2 & T4, Meenambakkam, Chennai, Tamil Nadu 600027",
-    mapEmbed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3889.5!2d80.1667!3d12.9817!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sChennai%20International%20Airport!5e0!3m2!1sen!2sin!4v1701590000005!5m2!1sen!2sin"
   }
+];
+
+/**
+ * Service / stationed-fleet operating hubs — NOT physical branch offices and
+ * NOT separate business entities. Owner-confirmed 2026-09-24.
+ */
+const operatingHubs = [
+  { name: "Gummidipoondi", note: "Stationed fleet — SIPCOT and GNT Road corridor" },
+  { name: "Ponneri", note: "Stationed fleet — Ponneri taluk and Minjur–Kattupalli belt" },
+  { name: "Tada", note: "Stationed fleet — Tada and Sri City north gates" },
+  { name: "Sullurupeta", note: "Stationed fleet — Sullurupeta and Sriharikota road" },
+  { name: "Naidupeta", note: "Stationed fleet — NH-16 Naidupeta junction" },
+  { name: "Gudur", note: "Stationed fleet — Gudur town and rail head" },
+  { name: "Nellore", note: "Stationed fleet — Nellore city transfers" },
+  { name: "Chennai Airport (MAA)", note: "24/7 pre-booked pickup and drop zone at the current West MLCP pickup point" }
 ];
 
 export default function Contact() {
@@ -172,26 +174,6 @@ export default function Contact() {
       },
       {
         "@type": "LocalBusiness",
-        "@id": "https://cabschennai.in/#localbusiness-gummidipoondi",
-        "name": "City Cabs Chennai - Gummidipoondi Branch",
-        "telephone": "+918428297982",
-        "email": "booking@cabschennai.in",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "#4/99, K.A.T Complex, Apple Scans, GNT Road",
-          "addressLocality": "Gummidipoondi",
-          "addressRegion": "Thiruvallur, Tamil Nadu",
-          "postalCode": "601201",
-          "addressCountry": "IN"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": "13.4067",
-          "longitude": "80.1095"
-        }
-      },
-      {
-        "@type": "LocalBusiness",
         "@id": "https://cabschennai.in/#localbusiness-sricity",
         "name": "City Cabs Chennai - Sri City Branch",
         "telephone": "+918428297982",
@@ -208,66 +190,6 @@ export default function Contact() {
           "@type": "GeoCoordinates",
           "latitude": "13.5567",
           "longitude": "79.9895"
-        }
-      },
-      {
-        "@type": "LocalBusiness",
-        "@id": "https://cabschennai.in/#localbusiness-tada",
-        "name": "City Cabs Chennai - Tada Branch",
-        "telephone": "+918428297982",
-        "email": "booking@cabschennai.in",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "H2QJ+VVQ, Tirupati Road",
-          "addressLocality": "Tada",
-          "addressRegion": "Andhra Pradesh",
-          "postalCode": "524401",
-          "addressCountry": "IN"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": "13.7550",
-          "longitude": "80.0010"
-        }
-      },
-      {
-        "@type": "LocalBusiness",
-        "@id": "https://cabschennai.in/#localbusiness-ponneri",
-        "name": "City Cabs Chennai - Ponneri Branch",
-        "telephone": "+918428297982",
-        "email": "booking@cabschennai.in",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "GNT Road, Near Railway Station",
-          "addressLocality": "Ponneri",
-          "addressRegion": "Tamil Nadu",
-          "postalCode": "601204",
-          "addressCountry": "IN"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": "13.3340",
-          "longitude": "80.1944"
-        }
-      },
-      {
-        "@type": "LocalBusiness",
-        "@id": "https://cabschennai.in/#localbusiness-maa-airport",
-        "name": "City Cabs Chennai - MAA Chennai Airport Branch",
-        "telephone": "+918428297982",
-        "email": "booking@cabschennai.in",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Chennai International Airport (MAA), Terminals T1, T2 & T4, Meenambakkam",
-          "addressLocality": "Chennai",
-          "addressRegion": "Tamil Nadu",
-          "postalCode": "600027",
-          "addressCountry": "IN"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": "12.9817",
-          "longitude": "80.1667"
         }
       },
       {
@@ -444,16 +366,12 @@ export default function Contact() {
       },
       {
         "@type": "ItemList",
-        "@id": "https://cabschennai.in/contact#branch-list",
-        "name": "City Cabs Chennai Branch Network",
-        "numberOfItems": 6,
+        "@id": "https://cabschennai.in/contact#office-list",
+        "name": "City Cabs Chennai Physical Offices",
+        "numberOfItems": 2,
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Anna Nagar Head Office", "url": "https://cabschennai.in/contact#localbusiness-hq" },
-          { "@type": "ListItem", "position": 2, "name": "Gummidipoondi Branch", "url": "https://cabschennai.in/contact#localbusiness-gummidipoondi" },
-          { "@type": "ListItem", "position": 3, "name": "Sri City Branch", "url": "https://cabschennai.in/contact#localbusiness-sricity" },
-          { "@type": "ListItem", "position": 4, "name": "Tada Branch", "url": "https://cabschennai.in/contact#localbusiness-tada" },
-          { "@type": "ListItem", "position": 5, "name": "Ponneri Branch", "url": "https://cabschennai.in/contact#localbusiness-ponneri" },
-          { "@type": "ListItem", "position": 6, "name": "MAA Chennai Airport Branch", "url": "https://cabschennai.in/contact#localbusiness-maa-airport" }
+          { "@type": "ListItem", "position": 1, "name": "Anna Nagar Head Office (Chennai)", "url": "https://cabschennai.in/contact#localbusiness-hq" },
+          { "@type": "ListItem", "position": 2, "name": "Sri City Branch (Andhra Pradesh)", "url": "https://cabschennai.in/contact#localbusiness-sricity" }
         ]
       }
     ]
@@ -684,19 +602,19 @@ export default function Contact() {
             </div>
           </section>
 
-          {/* Branch Offices Section - 3 Horizontal Cards with Maps */}
+          {/* Physical offices — verified premises only (Anna Nagar HQ + Sri City) */}
           <section className="py-16 bg-background">
             <div className="container mx-auto px-4">
               <h2 className="text-3xl font-bold text-center mb-4 text-primary">
                 <Building2 className="inline-block h-8 w-8 mr-2 mb-1" />
-                City Cabs Chennai Branch Offices
+                City Cabs Chennai Offices
               </h2>
               <p className="text-center text-muted-foreground mb-10 max-w-2xl mx-auto">
-                Visit any of our conveniently located offices across Tamil Nadu and Andhra Pradesh for in-person assistance with your travel needs.
+                We have two physical offices — the Anna Nagar head office in Chennai and the Sri City branch in Andhra Pradesh. Visit either for in-person assistance with your travel needs.
               </p>
-              
-              <div className="grid gap-6 md:grid-cols-3">
-                {branchOffices.map((office, index) => (
+
+              <div className="grid gap-6 md:grid-cols-2 max-w-4xl mx-auto">
+                {physicalOffices.map((office, index) => (
                   <Card key={index} className="brand-border-card rounded-lg overflow-hidden h-full flex flex-col">
                     <CardHeader className="pb-3">
                       <CardTitle className="flex items-center gap-2 text-lg">
@@ -725,6 +643,21 @@ export default function Contact() {
                   </Card>
                 ))}
               </div>
+
+              <div className="mt-12 max-w-4xl mx-auto">
+                <h3 className="text-xl font-bold text-center mb-2">Service &amp; Stationed-Fleet Operating Hubs</h3>
+                <p className="text-center text-muted-foreground text-sm mb-6">
+                  These are operating hubs where we keep vehicles stationed for faster pickup. They are service points, not separate offices — bookings, billing and support are handled by the Anna Nagar head office and the Sri City branch.
+                </p>
+                <ul className="grid gap-3 sm:grid-cols-2">
+                  {operatingHubs.map((hub) => (
+                    <li key={hub.name} className="flex gap-2 rounded-lg border border-border p-3 text-sm">
+                      <MapPin className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" aria-hidden="true" />
+                      <span><strong>{hub.name}</strong> — {hub.note}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </section>
 
@@ -735,7 +668,7 @@ export default function Contact() {
                 Reliable, Safe & Affordable Cab Service Across Chennai, Tamil Nadu & Andhra Pradesh
               </h2>
               <p className="text-center text-muted-foreground mb-10 max-w-3xl mx-auto text-justify">
-                City Cabs Chennai operates a 6-branch network covering Anna Nagar (HQ), Gummidipoondi, Ponneri, Tada, Sri City and a dedicated branch is very near Chennai International Airport (MAA). Whether you need a quick local ride, a cross-state outstation trip, or a 24/7 airport transfer, our verified drivers, GPS-tracked fleet and transparent fixed fares deliver a consistently safe, secure and affordable experience for families, corporates, NRIs and international travellers.
+                City Cabs Chennai runs two offices — the Anna Nagar head office in Chennai and the Sri City branch in Andhra Pradesh — supported by stationed-fleet operating hubs at Gummidipoondi, Ponneri, Tada, Sullurupeta, Naidupeta, Gudur, Nellore and Chennai International Airport (MAA). Whether you need a quick local ride, a cross-state outstation trip, or a 24/7 airport transfer, our verified drivers, GPS-tracked fleet and transparent fares deliver a consistently safe, secure and affordable experience for families, corporates, NRIs and international travellers.
               </p>
 
               <Card className="brand-border-card rounded-lg mb-8 max-w-5xl mx-auto bg-gradient-to-br from-primary/5 to-secondary/5">
@@ -774,7 +707,7 @@ export default function Contact() {
                     <CardTitle className="text-base text-primary">Transparent Pricing</CardTitle>
                   </CardHeader>
                   <CardContent className="p-6 pt-0 text-sm text-muted-foreground text-justify">
-                    Fixed airport fares from ₹700, sedans from ₹12/km, SUVs from ₹18/km. Instant WhatsApp quotes, no surge pricing, no hidden tolls — what you see is what you pay.
+                    Fixed airport fares from ₹700, outstation sedans ₹15/km, SUVs ₹22/km. Instant WhatsApp quotes, no surge pricing, no hidden tolls — what you see is what you pay.
                   </CardContent>
                 </Card>
                 <Card className="brand-border-card rounded-lg">

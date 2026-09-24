@@ -88,7 +88,7 @@ const LocalityAirportDistance = ({ localityName, latitude, longitude }: Props) =
         </div>
         <p className="text-xs text-muted-foreground mt-3">
           Estimated drop fare from {localityName} to Chennai International Airport (MAA).
-          24/7 doorstep pickup, flight-tracking, no waiting charges for first 45 minutes.{" "}
+          24/7 doorstep pickup, flight-tracking, complimentary waiting of 30 minutes on domestic arrivals and 60 minutes on international arrivals.{" "}
           <Link to="/chennai-airport-drop-taxi" className="text-primary hover:underline">
             View airport drop taxi details
           </Link>{" "}

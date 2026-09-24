@@ -136,7 +136,7 @@ const ReliableCabBookingServiceAlias = () => {
                   <Plane className="w-8 h-8 text-primary mb-3" />
                   <h2 className="text-xl font-semibold mb-2">Chennai Airport (MAA) Transfers</h2>
                   <p className="text-muted-foreground">
-                    Flight-tracked pickup at T2/T1, 60 minutes free waiting, meet-and-greet
+                    Flight-tracked pickup at T1/T2/T4, 30 min free wait (domestic) · 60 min (international), meet-and-greet
                     at arrivals. Fixed sedan ₹800 / SUV ₹1,200 to most Chennai localities;
                     OMR/ECR and Tambaram from ₹650.
                   </p>

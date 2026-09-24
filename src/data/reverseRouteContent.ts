@@ -626,7 +626,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       { metric: 'Typical SEZ gate clearance when pre-notified', value: '3–5 minutes', basis: 'observed' },
       { metric: 'Monsoon delay allowance (Oct–Dec)', value: '+20 minutes', basis: 'approximate' },
       { metric: 'Shift-change gate delay', value: '+10–15 minutes', basis: 'approximate' },
-      { metric: 'Free airport waiting after landing', value: '60 minutes', basis: 'observed' },
+      { metric: 'Free airport waiting after landing', value: '30 minutes domestic · 60 minutes international', basis: 'observed' },
     ],
     communityTips: [
       {
@@ -642,7 +642,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         tips: [
           'Share the PNR so the driver goes straight to the correct terminal — T1 / T4 for domestic and T2 for international.',
           'For a red-eye international flight, a 02:00–03:00 departure is the most reliable slot of the day.',
-          'On arrivals, share the flight number — 60 minutes of free waiting is tracked from actual landing.',
+          'On arrivals, share the flight number — complimentary waiting of 30 minutes (domestic) or 60 minutes (international) is tracked from actual landing.',
         ],
       },
       {
@@ -755,7 +755,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         branches: [
           { condition: 'your flight is international', recommendation: 'leave Sri City 4 hours before departure and book to Terminal 2 (International).' },
           { condition: 'your flight is domestic', recommendation: 'leave 3 hours ahead and book to Terminal 1 or Terminal 4 (Domestic).' },
-          { condition: 'you land at MAA and need a return', recommendation: 'share the flight number — 60 minutes of free waiting is tracked from actual landing at your arrival terminal.' },
+          { condition: 'you land at MAA and need a return', recommendation: 'share the flight number — complimentary waiting of 30 minutes (domestic) or 60 minutes (international) is tracked from actual landing at your arrival terminal.' },
           { condition: 'your flight is a domestic metro hop', recommendation: 'compare Tirupati (Renigunta) before defaulting to MAA.' },
         ],
       },
@@ -1098,7 +1098,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         {
           question: 'Do you track my incoming flight for airport pickup?',
           answer:
-            'Yes. Share your flight number at booking and flight monitoring is applied to the booking. Pickup time is revised for known delays with no extra waiting charge for up to 60 minutes after landing. Name-board meet-and-greet is included at the current airport pickup point.',
+            'Yes. Share your flight number at booking and flight monitoring is applied to the booking. Pickup time is revised for known delays with no extra waiting charge for up to 30 minutes after landing on domestic arrivals and 60 minutes on international arrivals. Name-board meet-and-greet is included at the current airport pickup point.',
         },
         {
           question: 'Is the Gummidipoondi to MAA fare the same for early morning red-eye flights?',
@@ -1366,7 +1366,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       { metric: 'Booking confirmation time', value: '15–30 minutes', basis: 'observed' },
       { metric: 'Recommended advance booking for red-eye departures', value: '4 hours', basis: 'approximate' },
       { metric: 'Monsoon-season time buffer', value: '+20 minutes', basis: 'approximate' },
-      { metric: 'Free airport waiting after landing', value: '60 minutes', basis: 'observed' },
+      { metric: 'Free airport waiting after landing', value: '30 minutes domestic · 60 minutes international', basis: 'observed' },
     ],
     communityTips: [
       {
@@ -1503,7 +1503,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
           { condition: 'your flight is international', recommendation: 'leave Gummidipoondi 3 hours before departure and book to Terminal 2 (International).' },
           { condition: 'your flight is domestic', recommendation: 'leave 2 hr 30 min ahead and book to Terminal 1 or Terminal 4 (Domestic).' },
           { condition: 'you depart between 08:00 and 10:00', recommendation: 'add 30 minutes for the Redhills–Madhavaram peak, or start before 06:30.' },
-          { condition: 'you land at MAA and need a return', recommendation: 'share the flight number — 60 minutes of free waiting is tracked from actual landing at your arrival terminal.' },
+          { condition: 'you land at MAA and need a return', recommendation: 'share the flight number — complimentary waiting of 30 minutes (domestic) or 60 minutes (international) is tracked from actual landing at your arrival terminal.' },
         ],
       },
       {
@@ -2110,7 +2110,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       { metric: 'Median Sullurupeta → MAA drive time (08:30–10:00)', value: '2 hr 20 min', basis: 'observed' },
       { metric: 'Tada border clearance with e-permit', value: 'Under 5 minutes', basis: 'observed' },
       { metric: 'Booking confirmation time', value: '15–30 minutes', basis: 'observed' },
-      { metric: 'Free airport waiting after landing', value: '60 minutes', basis: 'observed' },
+      { metric: 'Free airport waiting after landing', value: '30 minutes domestic · 60 minutes international', basis: 'observed' },
       { metric: 'Launch-day added travel time', value: '~45 minutes', basis: 'approximate' },
     ],
     communityTips: [
@@ -2143,7 +2143,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         tips: [
           'Share the flight number so the driver maps the correct MAA terminal.',
           'Leave 3 hr 30 min ahead for international and 3 hr for domestic departures.',
-          'Arrivals get 60 minutes of free waiting, counted from the actual landing time confirmed for the booking.',
+          'Arrivals get 30 minutes of complimentary waiting for domestic arrivals and 60 minutes for international arrivals, counted from the actual landing time confirmed for the booking.',
         ],
       },
     ],
@@ -2226,7 +2226,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         branches: [
           { condition: 'your flight is international', recommendation: 'leave Sullurupeta 3 hr 30 min before departure and book a sedan to Terminal 2 (International).' },
           { condition: 'your flight is domestic', recommendation: 'leave 3 hours ahead and book to Terminal 1 or Terminal 4 (Domestic).' },
-          { condition: 'you land at MAA and need a return', recommendation: 'share the flight number — 60 minutes of free waiting is tracked from actual landing at your arrival terminal.' },
+          { condition: 'you land at MAA and need a return', recommendation: 'share the flight number — complimentary waiting of 30 minutes (domestic) or 60 minutes (international) is tracked from actual landing at your arrival terminal.' },
           { condition: 'you travel between 22:00 and 06:00', recommendation: 'budget the flat ₹250 night surcharge; the corridor is fastest in this window.' },
         ],
       },

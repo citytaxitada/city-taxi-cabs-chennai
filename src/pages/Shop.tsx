@@ -29,7 +29,7 @@ const Shop = () => {
     {
       icon: Plane,
       title: "Airport Transfers (MAA)",
-      desc: "Flight-tracked pickups, fixed sedan ₹800 / SUV ₹1,200, 60-minute free waiting at arrivals.",
+      desc: "Flight-tracked pickups, fixed sedan ₹800 / SUV ₹1,200, 30 min free wait (domestic) · 60 min (international) at arrivals.",
       href: "/airport-transfers",
       cta: "Book Airport Cab",
     },

@@ -41,7 +41,7 @@ const faqs = [
   { q: "What is the daily kilometre limit on the round-trip package?", a: "250 km per day inclusive (so 500 km for a 2-day trip, 750 km for 3 days). The Chennai → Pondicherry → Chennai loop is ~300 km, leaving generous buffer for Auroville, Paradise Beach, Pichavaram and other local sightseeing inside the package." },
   { q: "Can I extend the round trip by one day at the last moment?", a: "Yes — pay the per-day rate (₹2,800 sedan / ₹3,500 SUV) plus actual toll. Inform the driver 4 hours before the planned return so we can confirm vehicle availability." },
   { q: "Is the round-trip fare cheaper than booking two one-way drops?", a: "For 1-day same-day return, a round-trip (₹5,680 sedan) is cheaper than two one-way drops (₹3,200 × 2 = ₹6,400) and you keep the cab for local sightseeing. For multi-day with a long Pondicherry stay, two one-way drops can be cheaper if you don't need a vehicle locally." },
-  { q: "What if Pondicherry hotel check-in is delayed and the driver has to wait?", a: "Free waiting time up to 60 minutes at every stop. Beyond that ₹100/hr is charged. The driver is informed in advance about your hotel check-in time to plan rest stops." },
+  { q: "What if Pondicherry hotel check-in is delayed and the driver has to wait?", a: "Complimentary waiting of up to 60 minutes at every stop. Beyond that ₹100/hr is charged. The driver is informed in advance about your hotel check-in time to plan rest stops." },
   { q: "Do you provide GST invoice for corporate round-trip bookings?", a: "Yes — a GST-compliant invoice with company name and GSTIN is emailed within 24 hours of trip completion. Useful for travel-expense reimbursement and ITC claim where eligible." },
 ];
 

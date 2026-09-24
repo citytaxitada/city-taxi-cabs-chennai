@@ -413,7 +413,7 @@ const FareClusterPage = () => {
               </h2>
               <p className="text-muted-foreground mb-5 max-w-xl mx-auto">
                 Sedan from ₹{data.fares.sedan.oneWay.toLocaleString("en-IN")} · Innova from ₹{data.fares.innova.oneWay.toLocaleString("en-IN")}.
-                Driver details shared in 5 minutes.
+                Driver details shared 60–90 minutes before pickup.
               </p>
               <div className="flex flex-wrap gap-3 justify-center">
                 <Button size="lg" onClick={goBook}>Book Online</Button>

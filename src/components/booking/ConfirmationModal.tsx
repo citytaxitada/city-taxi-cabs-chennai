@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import { CheckCircle2, Copy, MessageCircle, X } from "lucide-react";
 import { toast } from "sonner";
 import { Link } from "react-router-dom";
+import { isAllInclusiveTrip, inclusionNoteFor } from "@/data/inclusionCopy";
+import { DRIVER_DETAILS_POLICY } from "@/data/airportFacts";
 
 interface ConfirmationModalProps {
   open: boolean;
@@ -12,6 +14,9 @@ interface ConfirmationModalProps {
   bookingTime?: string;
   quotedPrice?: number;
   vehicleType?: string;
+  /** Trip endpoints — used only to pick route-aware inclusion wording. */
+  fromLocation?: string;
+  toLocation?: string;
 }
 
 export const ConfirmationModal = ({ 
@@ -21,8 +26,12 @@ export const ConfirmationModal = ({
   bookingDate, 
   bookingTime,
   quotedPrice,
-  vehicleType
+  vehicleType,
+  fromLocation,
+  toLocation
 }: ConfirmationModalProps) => {
+  const allInclusive = isAllInclusiveTrip(fromLocation, toLocation);
+  const inclusionNote = inclusionNoteFor(fromLocation, toLocation);
   const copyToClipboard = () => {
     navigator.clipboard.writeText(bookingReference);
     toast.success("Booking reference copied to clipboard!");
@@ -130,7 +139,9 @@ export const ConfirmationModal = ({
           {/* PROMINENT Estimated Fare with Vehicle Type */}
           {quotedPrice && quotedPrice > 0 && (
             <div className="bg-gradient-to-r from-primary via-primary/90 to-secondary/80 rounded-xl p-5 text-center shadow-lg">
-              <p className="text-[11px] text-white/80 uppercase tracking-wider mb-1">Estimated Fare</p>
+              <p className="text-[11px] text-white/80 uppercase tracking-wider mb-1">
+                {allInclusive ? 'All-Inclusive Fare' : 'Estimated Fare'}
+              </p>
               <p className="text-4xl font-extrabold text-white">
                 ₹{quotedPrice.toLocaleString('en-IN')}
               </p>
@@ -138,7 +149,7 @@ export const ConfirmationModal = ({
                 <p className="text-sm text-white/90 font-medium mt-1">{vehicleType}</p>
               )}
               <p className="text-[9px] text-white/60 mt-3 leading-tight max-w-[280px] mx-auto">
-                *Toll, Parking, Interstate Permit, Heavy Luggage, Rooftop Carrier & Waiting Charges are not included.
+                {inclusionNote}
               </p>
             </div>
           )}
@@ -153,7 +164,7 @@ export const ConfirmationModal = ({
               </li>
               <li className="flex items-start gap-2">
                 <span className="flex-shrink-0 w-5 h-5 bg-green-500 text-white rounded-full flex items-center justify-center text-[10px] font-bold">✓</span>
-                <span>Driver details shared <strong className="text-foreground">before pickup</strong></span>
+                <span>Driver details shared <strong className="text-foreground">{DRIVER_DETAILS_POLICY.leadTimeMinFrom}–{DRIVER_DETAILS_POLICY.leadTimeMinTo} minutes before pickup</strong> (by {DRIVER_DETAILS_POLICY.earlyMorningCutoffIST} IST the previous evening for early-morning trips)</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="flex-shrink-0 w-5 h-5 bg-green-500 text-white rounded-full flex items-center justify-center text-[10px] font-bold">✓</span>

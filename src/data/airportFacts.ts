@@ -70,3 +70,41 @@ export const MAA_AVAILABILITY =
 /** B/C — charge disclosure. Airport-levied charges are never merged with City Cabs pricing. */
 export const AIRPORT_CHARGE_DISCLOSURE =
   'Any applicable airport parking, entry or other access charge will be disclosed in the quotation where applicable.';
+
+/**
+ * B — CANONICAL airport waiting policy. Owner-confirmed 2026-09-24.
+ * This is the ONLY source for complimentary waiting durations anywhere on the
+ * site (page copy, FAQs, schema, llms.txt, prerender, MCP). Never hard-code a
+ * different number — import these constants instead.
+ */
+export const MAA_WAITING_POLICY = {
+  domesticFreeWaitMin: 30,
+  internationalFreeWaitMin: 60,
+  extraWaitSedan: '₹100 per 30 minutes',
+  extraWaitSuv: '₹150 per 30 minutes',
+} as const;
+
+/** B — one-line canonical waiting sentence for prose and FAQs. */
+export const MAA_WAITING_SUMMARY =
+  `Complimentary waiting after wheels-down is ${MAA_WAITING_POLICY.domesticFreeWaitMin} minutes for domestic arrivals and ${MAA_WAITING_POLICY.internationalFreeWaitMin} minutes for international arrivals, measured from the actual landing time when the flight number is shared at booking.`;
+
+/** B — short badge-style label. */
+export const MAA_WAITING_SHORT =
+  `${MAA_WAITING_POLICY.domesticFreeWaitMin} min free wait (domestic) · ${MAA_WAITING_POLICY.internationalFreeWaitMin} min (international)`;
+
+/** B — waiting charge disclosure beyond the complimentary window. */
+export const MAA_WAITING_OVERAGE =
+  `Beyond the complimentary window, waiting is charged at ${MAA_WAITING_POLICY.extraWaitSedan} for sedans and ${MAA_WAITING_POLICY.extraWaitSuv} for SUVs.`;
+
+/**
+ * B — CANONICAL driver-details notification policy. Owner-confirmed 2026-09-24.
+ * Replaces all earlier 5-minute / 30-minute / 90-minute claims.
+ */
+export const DRIVER_DETAILS_POLICY = {
+  leadTimeMinFrom: 60,
+  leadTimeMinTo: 90,
+  earlyMorningCutoffIST: '21:00',
+} as const;
+
+export const DRIVER_DETAILS_SUMMARY =
+  'Driver name, contact number, vehicle model and registration number are shared by WhatsApp and SMS 60–90 minutes before the scheduled pickup, or by 21:00 IST the previous evening for early-morning departures.';

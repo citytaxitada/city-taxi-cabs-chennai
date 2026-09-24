@@ -1,0 +1,40 @@
+/**
+ * Route-aware inclusion wording for booking surfaces.
+ *
+ * Some routes are published by the owner as a FIXED ALL-INCLUSIVE one-way fare
+ * (see ALL_INCLUSIVE_ROUTES in src/data/canonicalFacts.ts). Showing the generic
+ * "Toll, Parking, Permit not included" line on those routes contradicts the
+ * published fare, so booking copy must be selected from here.
+ *
+ * This module is intentionally dependency-free so lazy booking components can
+ * import it without pulling the canonical fact graph into the client bundle.
+ * The route list below MUST mirror ALL_INCLUSIVE_ROUTES; the build-time check
+ * in scripts/audit-p0-truth-sync.mjs asserts that it does.
+ */
+
+/** Matching tokens for the owner-published all-inclusive routes. */
+const ALL_INCLUSIVE_PAIRS: Array<[RegExp, RegExp]> = [
+  // CHENNAI_PONDICHERRY
+  [/chennai/i, /pondicherr|puducherr|pondy/i],
+  // CHENNAI_AIRPORT_SRI_CITY
+  [/chennai\s*(international\s*)?airport|\bmaa\b/i, /sri\s*city/i],
+];
+
+export const ALL_INCLUSIVE_NOTE =
+  '*This route is published as an all-inclusive one-way fare — toll, permit, GST, parking and driver bata are already included. No hidden charges.';
+
+export const ESTIMATED_FARE_NOTE =
+  '*Estimated fare. Toll, parking, interstate permit, heavy luggage, rooftop carrier and waiting charges are billed at actuals where applicable.';
+
+export function isAllInclusiveTrip(from?: string, to?: string): boolean {
+  const a = (from || '').trim();
+  const b = (to || '').trim();
+  if (!a || !b) return false;
+  return ALL_INCLUSIVE_PAIRS.some(
+    ([x, y]) => (x.test(a) && y.test(b)) || (x.test(b) && y.test(a)),
+  );
+}
+
+export function inclusionNoteFor(from?: string, to?: string): string {
+  return isAllInclusiveTrip(from, to) ? ALL_INCLUSIVE_NOTE : ESTIMATED_FARE_NOTE;
+}

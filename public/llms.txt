@@ -2,7 +2,27 @@
 
 > Chennai's trusted outstation cab booking service. Specialises in one-way drop taxis, Chennai International Airport (MAA) transfers, round-trip outstation cabs, hourly local rentals, tempo travellers and luxury car rentals across Tamil Nadu, Andhra Pradesh, Karnataka and Puducherry. Kerala is served as an outbound drop-off destination only (drops into Kerala from Tamil Nadu, Andhra Pradesh or Karnataka); there is no Kerala-origin pickup and no Kerala local service.
 
-Founded 2015. 24/7 booking. Rated 4.8/5 on Google across 76 Google reviews. Verified drivers, GPS-tracked fleet, transparent per-km pricing with no hidden charges. Multi-language support (English, Tamil, Hindi, Telugu). Flight tracking for airport pickups. Operates a Chennai → Nellore service corridor covering Sri City, Sullurupeta, Tada and Gummidipoondi. Phone / WhatsApp: +91 84282 97982. Email: booking@cabschennai.in.
+Founded 2015. 24/7 booking. Rated 4.8/5 on Google across 76 Google reviews. Verified drivers, GPS-tracked fleet, transparent per-km pricing with no hidden charges. Multi-language support (English, Tamil, Hindi, Telugu). Flight monitoring on applicable pre-booked airport bookings. Operates a Chennai → Nellore service corridor covering Sri City, Sullurupeta, Tada and Gummidipoondi. Phone / WhatsApp: +91 84282 97982. Email: booking@cabschennai.in.
+
+## Operating facts (authoritative)
+These values mirror the project's canonical fact sources and the published policy pages. Where a page and this file appear to differ, the published policy page governs.
+
+- Physical offices (2): Anna Nagar head office — #W 303, 20th St, C-Sector, Anna Nagar West Extension, Chennai 600101; Sri City branch — near Krea University, Central Expressway, Appaiahpalem, Chengambakkam, Sri City, Andhra Pradesh 517646.
+- Service and stationed-fleet operating hubs (NOT branch offices, no separate premises): Gummidipoondi, Ponneri, Tada, Sullurupeta, Naidupeta, Gudur, Nellore and Chennai International Airport (MAA).
+- Service boundary: Tamil Nadu, Andhra Pradesh, Karnataka and Puducherry. Kerala is drop-off only — no Kerala-origin pickup and no Kerala local service.
+- Chennai Airport (MAA) terminals: Terminal 1 and Terminal 4 handle domestic flights; Terminal 2 (Anna International Terminal) handles international flights.
+- Chennai Airport pickup: follow the current airport pickup instructions for West MLCP. The terminals are connected to West MLCP and cab/taxi service counters are near the West MLCP ground-floor entrance. PRM and senior-citizen passengers may continue to be picked up at the arrival kerb. There is no fixed pillar or bay number.
+- Airport waiting policy: 30 minutes of complimentary waiting after wheels-down for domestic arrivals and 60 minutes for international arrivals, counted from the actual landing time when the flight number is shared at booking. Beyond that, waiting is ₹100 per 30 minutes for sedans and ₹150 per 30 minutes for SUVs.
+- Airport charges: any applicable airport parking, entry or other access charge is disclosed in the quotation where applicable.
+- Driver details: driver name, contact number, vehicle model and registration are shared by WhatsApp and SMS 60–90 minutes before the scheduled pickup, or by 21:00 IST the previous evening for early-morning departures.
+- Outstation one-way base rates: Sedan ₹15/km, SUV ₹22/km, Innova Crysta ₹27/km, Tempo Traveller ₹23/km. Minimum billable distance 130 km (Tempo is billed as a round trip).
+- Outstation round-trip base rates: Sedan ₹14/km, SUV ₹18/km, Innova Crysta ₹23/km, Tempo Traveller ₹23/km, with a 250 km/day minimum.
+- Driver bata (allowance): one-way — Sedan ₹500/day, SUV ₹600/day, Innova Crysta ₹600/day, Tempo ₹1,000/day. Round trip — Sedan ₹500/day, SUV ₹700/day, Crysta ₹700/day, Tempo ₹1,000/day.
+- Fare types: a calculated per-km fare is an ESTIMATE; only owner-published routes carry a fixed fare. Published all-inclusive routes: Chennai ↔ Pondicherry (Sedan ₹3,200, SUV ₹4,800, Innova Crysta ₹5,500, 150 km) and Chennai Airport ↔ Sri City (Sedan ₹3,000, SUV ₹4,500, Crysta ₹5,500, 90 km). On those routes toll, permit, GST, parking and driver bata are already included. On all other routes toll, parking and interstate permit are billed at actuals.
+- Cancellation policy: free of charge up to 6 hours before pickup (0% from 24 hours down to the 6-hour mark); 10% of the fare if cancelled less than 6 hours before pickup; 25% for a no-show. If City Cabs cancels, a full refund is issued within 5–7 business days. Force majeure cancellations carry no penalty.
+- Vehicle types and capacity: Sedan (Swift Dzire, Etios, Aura) 4 passengers; SUV (Ertiga, Xylo, Innova) 6–7 passengers; Innova Crysta 6–7 passengers; Tempo Traveller 12–17 passengers. Luxury vehicles on request.
+- Booking channels: cabschennai.in booking form, phone and WhatsApp +91 84282 97982, email booking@cabschennai.in. Bookings are confirmed in advance; airport cabs are pre-booked, not hailed on arrival.
+
 
 ## Pages
 - [Home](/): Outstation taxi and airport transfer booking from Chennai with live fare estimates.
@@ -76,12 +96,12 @@ Founded 2015. 24/7 booking. Rated 4.8/5 on Google across 76 Google reviews. Veri
 
 ## About & Contact
 - [About City Cabs](/about): Company background, founder, fleet, trust signals and E-E-A-T credentials.
-- [Contact](/contact): Branch locations, phone, WhatsApp, email, 24/7 booking number.
+- [Contact](/contact): Two physical offices (Anna Nagar HQ, Sri City branch), stationed-fleet operating hubs, phone, WhatsApp, email, 24/7 booking number.
 
 ## Optional
 - [Privacy Policy](/privacy-policy): How we handle and protect customer data.
 - [Terms & Conditions](/terms-conditions): Booking and service terms.
-- [Cancellation Policy](/cancellation-policy): Free cancel 6+ hours before pickup, slab-based after.
+- [Cancellation Policy](/cancellation-policy): Free cancellation up to 6 hours before pickup; 10% under 6 hours; 25% no-show.
 - [Refund Policy](/refund-policy): Refund timelines, eligibility and reversal procedures.
 - [Delivery Policy](/delivery-policy): Service delivery standards and SLAs.
 - [Data Deletion](/data-deletion): GDPR-style data deletion request workflow.

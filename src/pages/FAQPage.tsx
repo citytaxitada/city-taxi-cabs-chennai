@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { CANCELLATION_SUMMARY } from "@/data/cancellationPolicy";
 import { serializeGraph } from "@/lib/schemaSerializer";
 
 const faqCategories = [
@@ -44,7 +45,7 @@ const faqCategories = [
       },
       {
         question: "How is the cab fare calculated for outstation trips?",
-        answer: "Outstation one-way fares are calculated at ₹14-15/km for sedans and ₹20-21/km for SUVs, with minimum kilometer charges based on the route. Round trip fares are ₹14/km for sedans and ₹18/km for SUVs with a minimum of 250km per day. Additional charges include driver bata (₹400-600/day), toll charges (actual), parking fees, night surcharges (10-20% for trips between 10 PM-6 AM), and applicable GST. We provide transparent pricing with no hidden charges."
+        answer: "Outstation one-way fares are calculated at ₹15/km for sedans and ₹22/km for SUVs, with minimum kilometer charges based on the route. Round trip fares are ₹14/km for sedans and ₹18/km for SUVs with a minimum of 250km per day. Additional charges include driver bata (₹500/day sedan, ₹600–₹700/day SUV), toll charges (actual), parking fees, night surcharges (10-20% for trips between 10 PM-6 AM), and applicable GST. We provide transparent pricing with no hidden charges."
       },
       {
         question: "What payment methods do you accept for cab bookings?",
@@ -110,7 +111,7 @@ const faqCategories = [
     faqs: [
       {
         question: "What is your cancellation policy for cab bookings?",
-        answer: "We offer flexible cancellation terms. Free cancellation is available up to 6 hours before the scheduled pickup time without any charges. Cancellations made between 3-6 hours before pickup may incur 25% of the booking amount, and cancellations within 3 hours of pickup time will incur 50% of the total fare. No-shows are charged 100% of the booking amount."
+        answer: CANCELLATION_SUMMARY
       },
       {
         question: "How do I get a refund if I cancel my booking?",

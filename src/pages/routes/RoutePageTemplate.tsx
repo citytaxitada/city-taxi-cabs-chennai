@@ -416,7 +416,7 @@ const RoutePageTemplate = ({
                       </TableBody>
                     </Table>
                     <p className="text-sm text-muted-foreground mt-4">
-                      * Toll charges: {tollCharges} | {permitCharges ? `Permit: ${permitCharges} | ` : ''}Driver bata: ₹400/day extra
+                      * Toll charges: {tollCharges} | {permitCharges ? `Permit: ${permitCharges} | ` : ''}Driver bata: ₹500/day (Sedan) / ₹600/day (SUV) extra
                     </p>
                   </CardContent>
                 </Card>
