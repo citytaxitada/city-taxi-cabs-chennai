@@ -932,6 +932,8 @@ var OWNER_CONFIRMED_AT = "2026-08-23";
 var OWNER_EVIDENCE = "Business owner confirmation, 23 Aug 2026: published route card \u2014 fare inclusive of all charges, no hidden charges.";
 var AIRPORT_TIRU_CONFIRMED_AT = "2026-09-24";
 var AIRPORT_TIRU_EVIDENCE = "Business owner confirmation, 24 Sep 2026: published one-way airport transfer fares \u2014 fare inclusive of all charges.";
+var CITY_TIRUPATI_CONFIRMED_AT = "2026-09-24";
+var CITY_TIRUPATI_EVIDENCE = "Business owner confirmation, 24 Sep 2026: Chennai City \u2192 Tirupati (140 km, one way) SUV (Ertiga/Carens) published fare \u20B96,700.";
 var toRouteId = (slugId) => slugId.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").toUpperCase();
 var CANONICAL_URL_OVERRIDES = {
   // Bespoke pages that take precedence over the generated route in App.tsx.

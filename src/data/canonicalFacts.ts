@@ -128,6 +128,12 @@ const AIRPORT_TIRU_CONFIRMED_AT = "2026-09-24";
 const AIRPORT_TIRU_EVIDENCE =
   "Business owner confirmation, 24 Sep 2026: published one-way airport transfer fares — fare inclusive of all charges.";
 
+/** Owner confirmation for the city-origin Chennai → Tirupati SUV fare. */
+const CITY_TIRUPATI_CONFIRMED_AT = "2026-09-24";
+const CITY_TIRUPATI_EVIDENCE =
+  "Business owner confirmation, 24 Sep 2026: Chennai City → Tirupati (140 km, one way) SUV (Ertiga/Carens) published fare ₹6,700.";
+
+
 // ─── Route identity ─────────────────────────────────────────────────────────
 
 /** `chennai-pondicherry` → `CHENNAI_PONDICHERRY`. Deterministic, collision-free. */
