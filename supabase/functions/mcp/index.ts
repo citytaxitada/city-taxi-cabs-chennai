@@ -930,6 +930,8 @@ var RATE_CARD_VALID_FROM = "2026-01-01";
 var VEHICLES = ["sedan", "suv", "crysta", "tempo"];
 var OWNER_CONFIRMED_AT = "2026-08-23";
 var OWNER_EVIDENCE = "Business owner confirmation, 23 Aug 2026: published route card \u2014 fare inclusive of all charges, no hidden charges.";
+var AIRPORT_TIRU_CONFIRMED_AT = "2026-09-24";
+var AIRPORT_TIRU_EVIDENCE = "Business owner confirmation, 24 Sep 2026: published one-way airport transfer fares \u2014 fare inclusive of all charges.";
 var toRouteId = (slugId) => slugId.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").toUpperCase();
 var CANONICAL_URL_OVERRIDES = {
   // Bespoke pages that take precedence over the generated route in App.tsx.
@@ -954,11 +956,31 @@ var PUBLISHED_PINS = {
     sedan: { fare: 3e3, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE },
     suv: { fare: 4500, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE },
     crysta: { fare: 5500, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE }
+  },
+  // Owner-confirmed 2026-09-24. One-way airport transfer, fare inclusive of all
+  // charges. DISTINCT from the city-origin Chennai → Tirupati route (140 km).
+  CHENNAI_AIRPORT_TIRUPATI: {
+    sedan: { fare: 3500, verifiedAt: AIRPORT_TIRU_CONFIRMED_AT, evidence: AIRPORT_TIRU_EVIDENCE },
+    suv: { fare: 5800, verifiedAt: AIRPORT_TIRU_CONFIRMED_AT, evidence: AIRPORT_TIRU_EVIDENCE },
+    crysta: { fare: 9050, verifiedAt: AIRPORT_TIRU_CONFIRMED_AT, evidence: AIRPORT_TIRU_EVIDENCE },
+    tempo: { fare: 14050, verifiedAt: AIRPORT_TIRU_CONFIRMED_AT, evidence: AIRPORT_TIRU_EVIDENCE }
+  },
+  // Owner-confirmed 2026-09-24. One-way airport transfer to Tirumala hill,
+  // DISTINCT from Chennai Airport → Tirupati (160 km).
+  CHENNAI_AIRPORT_TIRUMALA: {
+    sedan: { fare: 4200, verifiedAt: AIRPORT_TIRU_CONFIRMED_AT, evidence: AIRPORT_TIRU_EVIDENCE },
+    suv: { fare: 6300, verifiedAt: AIRPORT_TIRU_CONFIRMED_AT, evidence: AIRPORT_TIRU_EVIDENCE },
+    crysta: { fare: 9520, verifiedAt: AIRPORT_TIRU_CONFIRMED_AT, evidence: AIRPORT_TIRU_EVIDENCE },
+    tempo: { fare: 15550, verifiedAt: AIRPORT_TIRU_CONFIRMED_AT, evidence: AIRPORT_TIRU_EVIDENCE }
   }
 };
 var PUBLISHED_DISTANCES = {
   CHENNAI_PONDICHERRY: 150,
   CHENNAI_AIRPORT_SRI_CITY: 90,
+  // Owner-confirmed 2026-09-24. Airport-origin routes; kept separate from the
+  // city-origin CHENNAI_TIRUPATI leg (140 km).
+  CHENNAI_AIRPORT_TIRUPATI: 160,
+  CHENNAI_AIRPORT_TIRUMALA: 180,
   // Owner-confirmed 2026-08-25. Resolves the 45 km vs 305 km conflict in
   // favour of 305 km (Public AI/GEO/AEO Fact Consistency Audit v1.0).
   CHENNAI_HOSUR: 305
@@ -972,7 +994,9 @@ var ALL_CHARGES_INCLUDED = {
 };
 var ALL_INCLUSIVE_ROUTES = /* @__PURE__ */ new Set([
   "CHENNAI_PONDICHERRY",
-  "CHENNAI_AIRPORT_SRI_CITY"
+  "CHENNAI_AIRPORT_SRI_CITY",
+  "CHENNAI_AIRPORT_TIRUPATI",
+  "CHENNAI_AIRPORT_TIRUMALA"
 ]);
 var isPublishedRoute = (routeId) => Object.keys(PUBLISHED_PINS).includes(routeId);
 var UNRESOLVED_FACTS = [];
@@ -2119,12 +2143,18 @@ var AIRPORT_CHARGE_DISCLOSURE = "Any applicable airport parking, entry or other 
 var MAA_WAITING_POLICY = {
   domesticFreeWaitMin: 30,
   internationalFreeWaitMin: 60,
-  extraWaitSedan: "\u20B9100 per 30 minutes",
-  extraWaitSuv: "\u20B9150 per 30 minutes"
+  extraWaitSedan: "\u20B9150 per hour",
+  extraWaitSuv: "\u20B9200 per hour",
+  extraWaitCrysta: "\u20B9200 per hour",
+  /**
+   * No Tempo Traveller airport waiting rate has been confirmed by the business
+   * owner. Never publish an invented figure — quote on request instead.
+   */
+  extraWaitTempo: null
 };
 var MAA_WAITING_SUMMARY = `Complimentary waiting after wheels-down is ${MAA_WAITING_POLICY.domesticFreeWaitMin} minutes for domestic arrivals and ${MAA_WAITING_POLICY.internationalFreeWaitMin} minutes for international arrivals, measured from the actual landing time when the flight number is shared at booking.`;
 var MAA_WAITING_SHORT = `${MAA_WAITING_POLICY.domesticFreeWaitMin} min free wait (domestic) \xB7 ${MAA_WAITING_POLICY.internationalFreeWaitMin} min (international)`;
-var MAA_WAITING_OVERAGE = `Beyond the complimentary window, waiting is charged at ${MAA_WAITING_POLICY.extraWaitSedan} for sedans and ${MAA_WAITING_POLICY.extraWaitSuv} for SUVs.`;
+var MAA_WAITING_OVERAGE = `Beyond the complimentary window, waiting is charged at ${MAA_WAITING_POLICY.extraWaitSedan} for sedans, ${MAA_WAITING_POLICY.extraWaitSuv} for SUVs and ${MAA_WAITING_POLICY.extraWaitCrysta} for an Innova Crysta. Tempo Traveller waiting is quoted on request.`;
 
 // src/lib/mcp/tools/get-airport-service.ts
 var get_airport_service_default = defineTool9({

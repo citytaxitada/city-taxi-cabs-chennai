@@ -80,8 +80,14 @@ export const AIRPORT_CHARGE_DISCLOSURE =
 export const MAA_WAITING_POLICY = {
   domesticFreeWaitMin: 30,
   internationalFreeWaitMin: 60,
-  extraWaitSedan: '₹100 per 30 minutes',
-  extraWaitSuv: '₹150 per 30 minutes',
+  extraWaitSedan: '₹150 per hour',
+  extraWaitSuv: '₹200 per hour',
+  extraWaitCrysta: '₹200 per hour',
+  /**
+   * No Tempo Traveller airport waiting rate has been confirmed by the business
+   * owner. Never publish an invented figure — quote on request instead.
+   */
+  extraWaitTempo: null,
 } as const;
 
 /** B — one-line canonical waiting sentence for prose and FAQs. */
@@ -94,7 +100,7 @@ export const MAA_WAITING_SHORT =
 
 /** B — waiting charge disclosure beyond the complimentary window. */
 export const MAA_WAITING_OVERAGE =
-  `Beyond the complimentary window, waiting is charged at ${MAA_WAITING_POLICY.extraWaitSedan} for sedans and ${MAA_WAITING_POLICY.extraWaitSuv} for SUVs.`;
+  `Beyond the complimentary window, waiting is charged at ${MAA_WAITING_POLICY.extraWaitSedan} for sedans, ${MAA_WAITING_POLICY.extraWaitSuv} for SUVs and ${MAA_WAITING_POLICY.extraWaitCrysta} for an Innova Crysta. Tempo Traveller waiting is quoted on request.`;
 
 /**
  * B — CANONICAL driver-details notification policy. Owner-confirmed 2026-09-24.

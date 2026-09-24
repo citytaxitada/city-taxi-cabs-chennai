@@ -18,6 +18,10 @@ const ALL_INCLUSIVE_PAIRS: Array<[RegExp, RegExp]> = [
   [/chennai/i, /pondicherr|puducherr|pondy/i],
   // CHENNAI_AIRPORT_SRI_CITY
   [/chennai\s*(international\s*)?airport|\bmaa\b/i, /sri\s*city/i],
+  // CHENNAI_AIRPORT_TIRUPATI
+  [/chennai\s*(international\s*)?airport|\bmaa\b/i, /tirupat[hi]i?/i],
+  // CHENNAI_AIRPORT_TIRUMALA
+  [/chennai\s*(international\s*)?airport|\bmaa\b/i, /tirumala/i],
 ];
 
 export const ALL_INCLUSIVE_NOTE =
