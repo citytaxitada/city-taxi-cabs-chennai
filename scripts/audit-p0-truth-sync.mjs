@@ -1,0 +1,200 @@
+#!/usr/bin/env node
+/**
+ * P0/P1 TRUTH-SYNC REGRESSION GUARD
+ *
+ * Fails the build if a commercial fact drifts away from its authoritative
+ * source. Owner-confirmed 2026-09-24.
+ *
+ *   Airport waiting      → src/data/airportFacts.ts (MAA_WAITING_POLICY)
+ *   Driver details SLA   → src/data/airportFacts.ts (DRIVER_DETAILS_POLICY)
+ *   Physical branches    → src/data/businessFacts.ts (Anna Nagar HQ + Sri City)
+ *   Cancellation slabs   → src/pages/CancellationPolicy.tsx
+ *   Per-km + driver bata → src/lib/pricing.ts
+ *   All-inclusive routes → src/data/canonicalFacts.ts (ALL_INCLUSIVE_ROUTES)
+ *
+ * Usage: node scripts/audit-p0-truth-sync.mjs
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = process.cwd();
+const failures = [];
+const notes = [];
+
+const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+const exists = (p) => fs.existsSync(path.join(ROOT, p));
+
+function walk(dir, out = []) {
+  for (const e of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
+    const rel = `${dir}/${e.name}`;
+    if (e.isDirectory()) {
+      if (['node_modules', 'dist', '.git'].includes(e.name)) continue;
+      walk(rel, out);
+    } else if (/\.(tsx?|mjs|js|txt|md)$/.test(e.name)) {
+      out.push(rel);
+    }
+  }
+  return out;
+}
+
+const SCAN = [...walk('src'), ...walk('scripts'), 'public/llms.txt'].filter(exists);
+const SELF = 'scripts/audit-p0-truth-sync.mjs';
+
+/** Assert no scanned file contains any of the banned patterns. */
+function banned(label, patterns, allow = []) {
+  const hits = [];
+  for (const f of SCAN) {
+    if (f === SELF || allow.includes(f)) continue;
+    const src = read(f);
+    src.split('\n').forEach((line, i) => {
+      for (const re of patterns) {
+        if (re.test(line)) hits.push(`${f}:${i + 1} ${line.trim().slice(0, 140)}`);
+      }
+    });
+  }
+  if (hits.length) failures.push(`${label}\n    ` + hits.join('\n    '));
+  else notes.push(`OK  ${label}`);
+}
+
+function requires(label, file, patterns) {
+  if (!exists(file)) return failures.push(`${label} — missing file ${file}`);
+  const src = read(file);
+  const missing = patterns.filter((re) => !re.test(src));
+  if (missing.length) failures.push(`${label} — ${file} missing ${missing.join(', ')}`);
+  else notes.push(`OK  ${label}`);
+}
+
+// 1. Airport waiting-time drift -------------------------------------------
+banned('1. Airport waiting time must be 30 min domestic / 60 min international', [
+  /\b45\s*(-|–|\s)?\s*min(ute)?s?\s+(of\s+)?(complimentary|free)\s+wait/i,
+  /(complimentary|free)\s+wait(ing)?\s+(time\s+)?(of\s+)?45\s*min/i,
+  /90\s*min(ute)?s?\s+(of\s+)?(complimentary|free)\s+wait/i,
+  /Pillar\s*(6|11)\b/i,
+]);
+
+// 2. Driver-details notification SLA --------------------------------------
+banned('2. Driver details SLA must be 60–90 min before pickup (or 21:00 IST)', [
+  /driver\s+details\s+(are\s+)?(shared|sent)\s+in\s+\d+\s*minute/i,
+  /driver\s+details.{0,30}\b(instantly|immediately)\b/i,
+  /driver\s+details.{0,40}\b(2|3|4|5|10|15|30)\s*minutes\b/i,
+]);
+
+// 3. Physical branches vs service hubs ------------------------------------
+banned('3. No multi-branch network claims (2 physical offices only)', [
+  /\b(6|six|5|five|4|four|3|three)[\s-]?branch(es)?\s+(network|across|in)/i,
+  /\bbranch\s+network\s+(of|covering)\s+(3|4|5|6|three|four|five|six)/i,
+  /(Gummidipoondi|Tada|Ponneri|Sullurupeta|Naidupeta|Gudur|Nellore)\s+Branch\b/,
+  /MAA\s+Chennai\s+Airport\s+Branch/i,
+]);
+
+{
+  const contact = read('src/pages/Contact.tsx');
+  const ids = contact.match(/#localbusiness[a-z-]*/g) || [];
+  const uniq = [...new Set(ids)];
+  const allowed = ['#localbusiness-hq', '#localbusiness-sricity', '#localbusiness'];
+  const extra = uniq.filter((id) => !allowed.includes(id));
+  if (extra.length) failures.push(`3b. Contact page declares non-verified LocalBusiness entities: ${extra.join(', ')}`);
+  else notes.push('OK  3b. Contact page LocalBusiness nodes limited to HQ + Sri City');
+
+  const lbCount = (contact.match(/"@type":\s*"LocalBusiness"/g) || []).length;
+  if (lbCount > 2) failures.push(`3c. Contact page has ${lbCount} LocalBusiness nodes; expected at most 2`);
+  else notes.push(`OK  3c. Contact page LocalBusiness node count = ${lbCount}`);
+}
+
+// 4. Cancellation slabs ----------------------------------------------------
+banned('4. Cancellation slabs must match CancellationPolicy.tsx (0/0/10%/25%)', [
+  /25%\s+of\s+the\s+booking\s+amount/i,
+  /50%\s+of\s+the\s+total\s+fare/i,
+  /No-?shows?\s+are\s+charged\s+100%/i,
+]);
+requires('4b. Canonical cancellation module present', 'src/data/cancellationPolicy.ts', [
+  /CANCELLATION_SUMMARY/,
+  /10% of the total fare/,
+  /25%/,
+]);
+requires('4c. Cancellation policy page retains authoritative slabs', 'src/pages/CancellationPolicy.tsx', [
+  /Less than 6 hours before pickup:<\/strong> 10% of the total fare/,
+  /No-show:<\/strong> 25% of the total fare/,
+]);
+
+// 5. Per-km rates and driver bata -----------------------------------------
+banned('5. No stale per-km / driver-bata values', [
+  /Sedan\s+rates?\s+start\s+at\s+₹12\/km/i,
+  /sedans?\s+from\s+₹12\/km/i,
+  /₹14-15\/km\s+for\s+sedans/i,
+  /₹20-21\/km\s+for\s+SUVs/i,
+  /[Dd]river\s+bata:?\s*₹400\/day/,
+  /[Dd]river\s+bata\s*\(₹400/,
+]);
+requires('5b. Pricing engine rates unchanged', 'src/lib/pricing.ts', [
+  /sedan:\s*\{\s*perKm:\s*15,\s*driverBata:\s*500/,
+  /suv:\s*\{\s*perKm:\s*22,\s*driverBata:\s*600/,
+]);
+
+// 6. Canonical fact modules exist and stay wired --------------------------
+requires('6. Airport waiting + driver-details canonical constants', 'src/data/airportFacts.ts', [
+  /MAA_WAITING_POLICY/,
+  /domesticFreeWaitMin:\s*30/,
+  /internationalFreeWaitMin:\s*60/,
+  /DRIVER_DETAILS_POLICY/,
+  /leadTimeMinFrom:\s*60/,
+  /leadTimeMinTo:\s*90/,
+  /earlyMorningCutoffIST:\s*'21:00'/,
+]);
+requires('6b. eeatFacts consumes the canonical waiting policy', 'src/data/eeatFacts.ts', [
+  /MAA_WAITING_POLICY/,
+]);
+
+// 7. inclusionCopy mirrors ALL_INCLUSIVE_ROUTES ---------------------------
+{
+  const canonical = read('src/data/canonicalFacts.ts');
+  const block = canonical.match(/ALL_INCLUSIVE_ROUTES\s*=\s*new Set\(\[([\s\S]*?)\]\)/);
+  const routes = block ? [...block[1].matchAll(/"([A-Z_]+)"/g)].map((m) => m[1]) : [];
+  const inclusion = exists('src/data/inclusionCopy.ts') ? read('src/data/inclusionCopy.ts') : '';
+  if (!inclusion) {
+    failures.push('7. src/data/inclusionCopy.ts is missing');
+  } else {
+    const map = {
+      CHENNAI_PONDICHERRY: /pondicherr|puducherr|pondy/i,
+      CHENNAI_AIRPORT_SRI_CITY: /sri\\?\s*s?\*?city|sri\s*city/i,
+    };
+    const unmirrored = routes.filter((r) => !map[r] || !map[r].test(inclusion));
+    if (unmirrored.length) failures.push(`7. inclusionCopy.ts does not mirror ALL_INCLUSIVE_ROUTES: ${unmirrored.join(', ')}`);
+    else notes.push(`OK  7. inclusionCopy mirrors ALL_INCLUSIVE_ROUTES (${routes.join(', ')})`);
+  }
+}
+
+// 8. llms.txt fact drift ---------------------------------------------------
+requires('8. llms.txt states the verified operating facts', 'public/llms.txt', [
+  /30 minutes of complimentary waiting/,
+  /60 minutes for international/,
+  /60–90 minutes before the scheduled pickup/,
+  /Physical offices \(2\)/,
+  /NOT branch offices/,
+  /Sedan ₹15\/km, SUV ₹22\/km/,
+  /free of charge up to 6 hours before pickup/,
+]);
+
+// 9. Schema duplication guard ---------------------------------------------
+{
+  const dupes = [];
+  for (const f of SCAN.filter((f) => f.endsWith('.tsx'))) {
+    const src = read(f);
+    const website = (src.match(/"@id":\s*"https:\/\/cabschennai\.in\/#website"/g) || []).length;
+    const webpage = (src.match(/"@id":\s*"https:\/\/cabschennai\.in\/#webpage"/g) || []).length;
+    if (website > 1 || webpage > 1) dupes.push(`${f} (#website x${website}, #webpage x${webpage})`);
+  }
+  if (dupes.length) failures.push(`9. Duplicate WebSite/WebPage @id in a single file:\n    ${dupes.join('\n    ')}`);
+  else notes.push('OK  9. No file declares a duplicate #website / #webpage node');
+}
+
+// ── Report ────────────────────────────────────────────────────────────────
+console.log('\nP0/P1 TRUTH-SYNC REGRESSION GUARD\n' + '='.repeat(60));
+notes.forEach((n) => console.log('  ' + n));
+if (failures.length) {
+  console.error('\nFAILURES (' + failures.length + ')\n' + '-'.repeat(60));
+  failures.forEach((f) => console.error('  ✗ ' + f));
+  console.error('');
+  process.exit(1);
+}
+console.log('\nAll truth-sync checks passed.\n');
