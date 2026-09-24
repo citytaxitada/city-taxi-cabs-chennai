@@ -59,37 +59,39 @@ const contactFaqs = [
   }
 ];
 
-const branchOffices = [
+/**
+ * VERIFIED PHYSICAL PREMISES ONLY.
+ * Source of truth: src/data/businessFacts.ts (Anna Nagar HQ + Sri City branch).
+ * Owner-confirmed 2026-09-24. Never add a location here unless it is a real
+ * public-facing office — service areas and stationed-fleet hubs belong in
+ * `operatingHubs` below and must never be rendered as a branch office.
+ */
+const physicalOffices = [
   {
     name: "City Cabs Chennai Head Office - Anna Nagar",
     address: "#W 303, 20th St, C-Sector, Anna Nagar West Extension, Chennai 600101",
     mapEmbed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3886.5!2d80.2089!3d13.0878!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sAnna%20Nagar%20West%20Extension%2C%20Chennai!5e0!3m2!1sen!2sin!4v1701590000000!5m2!1sen!2sin"
   },
   {
-    name: "City Cabs Gummidipoondi Branch",
-    address: "#4/99, K.A.T Complex, Apple Scans, GNT Road, Gummidipoondi, Thiruvallur, Tamil Nadu 601201",
-    mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15532.5!2d80.1095!3d13.4067!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a528d2b5c8a2f75%3A0x6b37f9e6c1c2e8a1!2sGummidipoondi%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1701590000001!5m2!1sen!2sin"
-  },
-  {
     name: "City Cabs Sri City Branch",
     address: "Near KREA University, Central Expressway, Appaiahpalem, Chengambakkam, Sri City, Andhra Pradesh 517646",
     mapEmbed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3886.5!2d79.9895!3d13.5560!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sSri%20City%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1701590000002!5m2!1sen!2sin"
-  },
-  {
-    name: "City Cabs Tada Branch",
-    address: "Car Travels - Airport Cabs in Tada\nH2QJ+VVQ, Tirupati Rd, Tada, Andhra Pradesh 524401",
-    mapEmbed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3886.5!2d80.0010!3d13.7550!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sTada%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1701590000003!5m2!1sen!2sin"
-  },
-  {
-    name: "City Cabs Ponneri Branch",
-    address: "GNT Road, Near Railway Station, NGO Nagar, Near LNG College, Ponneri, Thiruvallur District, Tamil Nadu 601204",
-    mapEmbed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3886.5!2d80.1944!3d13.3340!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sPonneri%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1701590000004!5m2!1sen!2sin"
-  },
-  {
-    name: "City Cabs MAA Chennai Airport Branch",
-    address: "Chennai International Airport (MAA), Terminals T1, T2 & T4, Meenambakkam, Chennai, Tamil Nadu 600027",
-    mapEmbed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3889.5!2d80.1667!3d12.9817!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sChennai%20International%20Airport!5e0!3m2!1sen!2sin!4v1701590000005!5m2!1sen!2sin"
   }
+];
+
+/**
+ * Service / stationed-fleet operating hubs — NOT physical branch offices and
+ * NOT separate business entities. Owner-confirmed 2026-09-24.
+ */
+const operatingHubs = [
+  { name: "Gummidipoondi", note: "Stationed fleet — SIPCOT and GNT Road corridor" },
+  { name: "Ponneri", note: "Stationed fleet — Ponneri taluk and Minjur–Kattupalli belt" },
+  { name: "Tada", note: "Stationed fleet — Tada and Sri City north gates" },
+  { name: "Sullurupeta", note: "Stationed fleet — Sullurupeta and Sriharikota road" },
+  { name: "Naidupeta", note: "Stationed fleet — NH-16 Naidupeta junction" },
+  { name: "Gudur", note: "Stationed fleet — Gudur town and rail head" },
+  { name: "Nellore", note: "Stationed fleet — Nellore city transfers" },
+  { name: "Chennai Airport (MAA)", note: "24/7 pre-booked pickup and drop zone at the current West MLCP pickup point" }
 ];
 
 export default function Contact() {
