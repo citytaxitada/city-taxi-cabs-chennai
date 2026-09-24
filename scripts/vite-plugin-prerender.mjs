@@ -46,7 +46,29 @@ const STATIC_PAGE_META = {
   // the homepage description on every one of them (Semrush "duplicate meta
   // description"). Descriptions below are copied verbatim from each page
   // component's existing <meta name="description">.
-  '/drop-taxi-chennai': { title: 'Drop Taxi Chennai ₹15/km | One Way Cab · No Return Fare', description: 'Chennai drop taxi ₹15/km sedan, ₹22/km SUV — one-way to Bangalore ₹4,900, Pondicherry ₹3,200, Tirupati ₹3,500, Vellore ₹2,600. No return charge. WhatsApp 24/7.', h1: 'Drop Taxi Chennai — One Way Cab' },
+  '/drop-taxi-chennai': {
+    title: 'Drop Taxi Chennai ₹15/km | One Way Cab · No Return Fare',
+    description: 'Chennai drop taxi ₹15/km sedan, ₹22/km SUV — one-way to Bangalore ₹4,900, Pondicherry ₹3,200, Tirupati ₹3,500, Vellore ₹2,600. No return charge. WhatsApp 24/7.',
+    h1: 'Drop Taxi in Chennai — One-Way Drop Cab Service',
+    intro: 'Pay only for the outward journey. Chennai drop taxi to Bangalore, Pondicherry, Tirupati, Vellore and every Tamil Nadu district from ₹15/km — no return fare, no hidden charges, GPS-tracked safe rides. A drop taxi bills only the outbound leg, which makes it 40-50% cheaper than a round-trip outstation taxi for single-direction travel.',
+    highlights: [
+      'Sedan (Dzire / Etios / Xcent) one-way drop at ₹15 per km; SUV (Ertiga / Carens) at ₹22 per km.',
+      'Chennai to Bangalore drop taxi from ₹4,900 sedan, ₹6,500 SUV — 350 km via NH48.',
+      'Chennai to Pondicherry drop taxi ₹3,200; Chennai to Tirupati ₹3,500; Chennai to Vellore ₹2,600.',
+      'One-way billing with no return-leg fare on any drop route.',
+      'Minimum billing of 130 km applies on short drop routes such as Mahabalipuram and Kanchipuram.',
+      'Police-verified drivers, GPS-tracked trips, live trip sharing and 24/7 dispatch.',
+      'Coverage across every Tamil Nadu district plus inter-state drops to Bangalore, Mysore, Tirupati, Nellore, Hyderabad, Kochi and Trivandrum.',
+    ],
+    faqs: [
+      { question: 'What is drop taxi in Chennai?', answer: 'A drop taxi (also called one-way drop cab) charges you only for the outward journey — not the return leg. You pay ₹14–₹16 per km from Chennai to your destination with no return fare, making it 40-50% cheaper than a round-trip outstation taxi.' },
+      { question: 'How much does a Chennai to Bangalore drop taxi cost?', answer: 'Chennai to Bangalore drop taxi starts at ₹4,900 for a sedan and ₹6,500 for an SUV — all-inclusive of toll, driver bata and one-way km. Distance is 350 km via NH48.' },
+      { question: 'Do drop taxis from Chennai cover Tamil Nadu, AP and Karnataka?', answer: 'Yes. Our drop taxi network covers every district in Tamil Nadu, plus inter-state routes to Bangalore, Mysore, Tirupati, Nellore, Hyderabad, Kochi and Trivandrum with valid commercial permits.' },
+      { question: 'Is there a minimum km charge for one-way drop?', answer: 'Yes — most drop taxi routes have a 130 km minimum billing. For destinations under 130 km (e.g. Mahabalipuram, Kanchipuram), you pay the minimum slab. Longer routes are billed strictly per actual km.' },
+      { question: 'Can I book a drop taxi from Chennai Airport (MAA)?', answer: 'Yes. We do airport drop taxi pickups with flight monitoring on applicable pre-booked bookings — the driver meets you with a name board at the current airport pickup point. Common airport drop routes: MAA to Pondicherry ₹3,200, MAA to Vellore ₹2,600, MAA to Tirupati ₹3,500.' },
+      { question: 'How safe and secure is your drop taxi service?', answer: 'Every drop cab is GPS-tracked with live trip sharing. Drivers are police-verified, trained in defensive highway driving, and carry valid commercial badges. SOS button, 24/7 control room, and ₹5 lakh passenger insurance on every trip.' },
+    ],
+  },
   '/chennai-airport-drop-taxi': { title: 'Chennai Airport Drop Taxi ₹800 | MAA Terminal 1/2/4 · 24/7', description: 'Chennai Airport drop cab ₹800 from Anna Nagar/T.Nagar, ₹699 from Adyar/Velachery. MAA Terminal 1/2/4. Flight-time alerts, fixed fare. WhatsApp 24/7.', h1: 'Chennai Airport Drop Taxi (MAA)' },
   '/sri-city-corporate-cab': { title: 'Sri City Corporate Cab | SEZ Employee Transport · GST', description: 'Corporate cab service for Sri City SEZ — Kimberly-Clark, Daikin, LG, Isuzu, KREA. Monthly contracts, GST invoicing, employee shift transport & airport transfers.', h1: 'Sri City Corporate Cab Service' },
   '/chennai-to-pondicherry-tour-package': { title: 'Chennai to Pondicherry Tour Package ₹5,680 | 1–3 Day Cab', description: 'Pondicherry tour package from Chennai with cab — 1D ₹5,680, 2D ₹8,900, 3D ₹12,400. Auroville, Paradise Beach, Promenade, Pichavaram itineraries.', h1: 'Chennai to Pondicherry Tour Package' },

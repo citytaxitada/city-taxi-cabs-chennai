@@ -196,11 +196,15 @@ const App = () => (
           <Route path="/hotel-comparison" element={<Suspense fallback={<PageLoader />}><HotelComparison /></Suspense>} />
           <Route path="/routes" element={<Suspense fallback={<PageLoader />}><RoutesPage /></Suspense>} />
           <Route path="/locations" element={<Suspense fallback={<PageLoader />}><Locations /></Suspense>} />
+          {/* Misspelled locality alias → canonical locality hub */}
+          <Route path="/chennai/chrompet" element={<Navigate to="/chennai/chromepet" replace />} />
           <Route path="/chennai/:locality" element={<Suspense fallback={<PageLoader />}><LocalityPage /></Suspense>} />
           {/* Tamil Nadu District Routes */}
           <Route path="/tamil-nadu" element={<Suspense fallback={<PageLoader />}><TNLocationsIndex /></Suspense>} />
           {/* Money/landing page override — MUST come before the dynamic :district route */}
           <Route path="/tamil-nadu/tiruchirappalli" element={<Suspense fallback={<PageLoader />}><ChennaiToTrichyLanding /></Suspense>} />
+          {/* Alternate spelling → canonical district slug */}
+          <Route path="/tamil-nadu/tiruvallur" element={<Navigate to="/tamil-nadu/thiruvallur" replace />} />
           <Route path="/tamil-nadu/:district" element={<Suspense fallback={<PageLoader />}><TNLocationPage /></Suspense>} />
           <Route path="/tamil-nadu/:district/:taluk" element={<Suspense fallback={<PageLoader />}><TNLocationPage /></Suspense>} />
           {/* Deep nesting (/tamil-nadu/d/t/city) removed — 3-segment URLs forbidden per SEO plan.

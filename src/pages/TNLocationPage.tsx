@@ -235,7 +235,12 @@ const TNLocationPage = () => {
     return <Navigate to={`/tamil-nadu/${district}`} replace />;
   }
 
-  if (notFound) {
+  // Indexable district hubs must never bounce to /tamil-nadu on a transient
+  // data-fetch failure — Google reads that redirect as a soft 404. Render a
+  // stable, indexable district page instead and let the data fill in later.
+  const isResilientDistrictHub = !city && !taluk && !!district && isIndexableTnDistrict(district);
+
+  if (notFound && !isResilientDistrictHub) {
     return <Navigate to="/tamil-nadu" replace />;
   }
 
@@ -257,7 +262,44 @@ const TNLocationPage = () => {
   }
 
   if (!location) {
-    return <Navigate to="/tamil-nadu" replace />;
+    if (!isResilientDistrictHub) {
+      return <Navigate to="/tamil-nadu" replace />;
+    }
+    const districtLabel = (district || '')
+      .split('-')
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(' ');
+    return (
+      <div className="min-h-screen flex flex-col">
+        <SEOHead path={`/tamil-nadu/${district}`} originCity="Chennai" destination={districtLabel} />
+        <Header />
+        <main className="flex-1 container px-4 py-12">
+          <div className="max-w-4xl mx-auto space-y-6">
+            <h1 className="text-3xl md:text-4xl font-bold">
+              Chennai to {districtLabel} Taxi — One Way Drop Cab
+            </h1>
+            <p className="text-lg text-muted-foreground">
+              City Cabs Chennai runs one-way drop taxis and round-trip outstation cabs between
+              Chennai and {districtLabel} district, Tamil Nadu. Sedans are billed at ₹15 per km and
+              SUVs at ₹22 per km, with toll, driver bata and permit charges applied at actuals on
+              city routes. Bookings are confirmed 24/7 and driver details are shared 60–90 minutes
+              before pickup, or by 21:00 IST for early-morning departures.
+            </p>
+            <p className="text-muted-foreground">
+              Detailed {districtLabel} town, landmark and fare information is loading. You can book
+              immediately by phone or WhatsApp, or browse our full network below.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Button asChild size="lg"><a href="tel:+918428297982">Call 84282 97982</a></Button>
+              <Button asChild size="lg" variant="outline"><Link to="/tamil-nadu">All Tamil Nadu Districts</Link></Button>
+              <Button asChild size="lg" variant="outline"><Link to="/tariff">Cab Tariff</Link></Button>
+              <Button asChild size="lg" variant="outline"><Link to="/routes">Popular Routes</Link></Button>
+            </div>
+          </div>
+        </main>
+        <Suspense fallback={<div className="h-64 bg-card"></div>}><Footer /></Suspense>
+      </div>
+    );
   }
 
   // Build location name
