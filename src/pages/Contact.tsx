@@ -31,7 +31,7 @@ const contactFaqs = [
   },
   {
     question: "What are your taxi rates and pricing structure?",
-    answer: "We offer transparent, competitive pricing with no hidden charges. Sedan rates start at ₹12/km, SUV rates at ₹18/km, and Maxi Cab rates at ₹22/km. Airport transfers have fixed rates based on distance. Outstation trips are calculated based on distance and duration. Driver allowance, toll charges, and parking fees are additional. Request a free quote for accurate pricing tailored to your specific journey."
+    answer: "We offer transparent, competitive pricing with no hidden charges. Outstation one-way rates are ₹15/km for a sedan and ₹22/km for an SUV (130 km minimum billable). Round-trip rates are ₹14/km for a sedan and ₹18/km for an SUV with a 250 km/day minimum. Tempo Traveller is ₹23/km. Airport transfers have fixed rates based on distance. Outstation trips are calculated based on distance and duration. Driver allowance (₹500/day sedan, ₹600/day SUV one-way), toll charges and parking fees are additional, except on routes published as an all-inclusive fixed fare. Request a free quote for accurate pricing tailored to your specific journey."
   },
   {
     question: "What areas does City Cabs Chennai serve?",
@@ -707,7 +707,7 @@ export default function Contact() {
                     <CardTitle className="text-base text-primary">Transparent Pricing</CardTitle>
                   </CardHeader>
                   <CardContent className="p-6 pt-0 text-sm text-muted-foreground text-justify">
-                    Fixed airport fares from ₹700, sedans from ₹12/km, SUVs from ₹18/km. Instant WhatsApp quotes, no surge pricing, no hidden tolls — what you see is what you pay.
+                    Fixed airport fares from ₹700, outstation sedans ₹15/km, SUVs ₹22/km. Instant WhatsApp quotes, no surge pricing, no hidden tolls — what you see is what you pay.
                   </CardContent>
                 </Card>
                 <Card className="brand-border-card rounded-lg">

@@ -190,7 +190,7 @@ const SriCityHubPage = () => {
               </div>
               <p className="text-xs text-muted-foreground mt-3">
                 Toll, parking, inter-state permit and GST extra at actuals.
-                Night charge ₹300 (10 PM–6 AM). Driver bata ₹400/day outstation.
+                Night charge ₹300 (10 PM–6 AM). Driver bata ₹500/day (sedan) / ₹600/day (SUV) outstation.
               </p>
             </div>
           </section>
@@ -289,7 +289,7 @@ const SriCityHubPage = () => {
             <div className="container px-4 text-center">
               <h2 className="text-2xl md:text-3xl font-bold mb-3">{data.ctaLabel}</h2>
               <p className="text-muted-foreground mb-5 max-w-xl mx-auto">
-                24/7 doorstep pickup, police-verified drivers, GST invoicing. Driver details shared in 5 minutes.
+                24/7 doorstep pickup, police-verified drivers, GST invoicing. Driver details shared 60–90 minutes before pickup (by 21:00 IST the previous evening for early-morning trips).
               </p>
               <div className="flex flex-wrap gap-3 justify-center">
                 <Button size="lg" onClick={() => navigate("/?service=outstation&drop=Sri%20City#booking")}>

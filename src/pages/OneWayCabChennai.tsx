@@ -281,7 +281,7 @@ const OneWayCabChennai = () => {
                       </TableBody>
                     </Table>
                     <p className="text-xs text-muted-foreground mt-4">
-                      * Toll charges and driver bata (₹400/day) are additional
+                      * Toll charges and driver bata (₹500/day sedan, ₹600/day SUV) are additional, except on routes published as an all-inclusive fixed fare
                     </p>
                   </CardContent>
                 </Card>

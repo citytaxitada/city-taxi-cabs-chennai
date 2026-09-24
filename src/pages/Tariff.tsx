@@ -1075,7 +1075,7 @@ const Tariff = () => {
                 </li>
                 <li className="flex items-start gap-2">
                   <IndianRupee className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                  <span>Driver bata: ₹400/day (Sedan/SUV), ₹500/day (Maxi Cab). ₹600 flat if 500+ km same day.</span>
+                  <span>Driver bata: ₹500/day (Sedan), ₹600/day (SUV / Premium SUV), ₹1,000/day (Tempo Traveller) on one-way trips; ₹500/day (Sedan) and ₹700/day (SUV) on round trips.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <IndianRupee className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
