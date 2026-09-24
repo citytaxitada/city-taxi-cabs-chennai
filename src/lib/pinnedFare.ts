@@ -19,9 +19,12 @@ const ROUTE_MATCHERS: Array<{ routeId: string; a: RegExp; b: RegExp }> = [
   { routeId: "CHENNAI_PONDICHERRY", a: /chennai/i, b: /pondicherr|puducherr|pondy/i },
 ];
 
-export function pinnedRouteIdFor(from?: string, to?: string): string | null {
-  const x = (from || "").trim();
-  const y = (to || "").trim();
+const asText = (v: unknown): string =>
+  typeof v === "string" ? v : v == null ? "" : String((v as { label?: string; value?: string })?.label ?? (v as { value?: string })?.value ?? "");
+
+export function pinnedRouteIdFor(from?: unknown, to?: unknown): string | null {
+  const x = asText(from).trim();
+  const y = asText(to).trim();
   if (!x || !y) return null;
   // Airport-origin pins apply to the airport → destination direction only when
   // one side is the airport and the other is the destination.
@@ -40,8 +43,8 @@ export interface PinnedFare {
 
 /** Returns the published fare for this trip + vehicle, or null when unpinned. */
 export function pinnedFareFor(
-  from: string | undefined,
-  to: string | undefined,
+  from: unknown,
+  to: unknown,
   vehicleType: string,
   serviceType?: string,
 ): PinnedFare | null {
