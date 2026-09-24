@@ -11,6 +11,8 @@
  * a smaller verifiable one.
  */
 
+import { MAA_WAITING_POLICY, DRIVER_DETAILS_SUMMARY } from "./airportFacts";
+
 export interface EEATFacts {
   /** Brand identity */
   legalName: string;
