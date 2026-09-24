@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Plane, ArrowRight } from "lucide-react";
+import { MAA_WAITING_POLICY, MAA_PRM_EXCEPTION } from "@/data/airportFacts";
 
 /**
  * Chennai Airport (MAA) ↔ Pondicherry connectivity block.
@@ -14,23 +15,26 @@ import { Plane, ArrowRight } from "lucide-react";
  *     with descriptive, keyword-bearing internal anchors.
  */
 
+const DOM_WAIT = `${MAA_WAITING_POLICY.domesticFreeWaitMin} min free`;
+const INTL_WAIT = `${MAA_WAITING_POLICY.internationalFreeWaitMin} min free`;
+
 const TERMINALS = [
   {
-    terminal: "T1 · Domestic (new integrated)",
-    pickup: "Current airport pickup point (West MLCP) — driver with name placard",
-    waiting: "30 min free",
+    terminal: "T1 · Domestic",
+    pickup: "Current airport pickup point (West MLCP) — driver with name board on request",
+    waiting: DOM_WAIT,
     fare: "₹3,200 Sedan · ₹4,500 SUV",
   },
   {
-    terminal: "T2 · Domestic (legacy)",
-    pickup: "Arrivals kerb, Column B — pre-paid taxi lane bypassed",
-    waiting: "30 min free",
-    fare: "₹3,200 Sedan · ₹4,500 SUV",
-  },
-  {
-    terminal: "T4 · International",
+    terminal: "T2 · International (Anna International Terminal)",
     pickup: "Current airport pickup point (West MLCP) — meet & greet after customs",
-    waiting: "60 min free",
+    waiting: INTL_WAIT,
+    fare: "₹3,200 Sedan · ₹4,500 SUV",
+  },
+  {
+    terminal: "T4 · Domestic",
+    pickup: "Current airport pickup point (West MLCP) — driver contacts you after landing",
+    waiting: DOM_WAIT,
     fare: "₹3,200 Sedan · ₹4,500 SUV",
   },
 ];
