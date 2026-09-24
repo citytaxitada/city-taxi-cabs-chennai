@@ -2116,6 +2116,15 @@ var MAA_MEET_PROCEDURE = "City Cabs shares the driver name and contact number be
 var MAA_FLIGHT_MONITORING = "Flight monitoring is available for applicable pre-booked airport bookings using the flight details you provide.";
 var MAA_AVAILABILITY = "Pre-booked airport trips are serviced 24/7, subject to booking confirmation.";
 var AIRPORT_CHARGE_DISCLOSURE = "Any applicable airport parking, entry or other access charge will be disclosed in the quotation where applicable.";
+var MAA_WAITING_POLICY = {
+  domesticFreeWaitMin: 30,
+  internationalFreeWaitMin: 60,
+  extraWaitSedan: "\u20B9100 per 30 minutes",
+  extraWaitSuv: "\u20B9150 per 30 minutes"
+};
+var MAA_WAITING_SUMMARY = `Complimentary waiting after wheels-down is ${MAA_WAITING_POLICY.domesticFreeWaitMin} minutes for domestic arrivals and ${MAA_WAITING_POLICY.internationalFreeWaitMin} minutes for international arrivals, measured from the actual landing time when the flight number is shared at booking.`;
+var MAA_WAITING_SHORT = `${MAA_WAITING_POLICY.domesticFreeWaitMin} min free wait (domestic) \xB7 ${MAA_WAITING_POLICY.internationalFreeWaitMin} min (international)`;
+var MAA_WAITING_OVERAGE = `Beyond the complimentary window, waiting is charged at ${MAA_WAITING_POLICY.extraWaitSedan} for sedans and ${MAA_WAITING_POLICY.extraWaitSuv} for SUVs.`;
 
 // src/lib/mcp/tools/get-airport-service.ts
 var get_airport_service_default = defineTool9({

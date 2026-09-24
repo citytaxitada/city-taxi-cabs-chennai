@@ -81,9 +81,9 @@ export const eeatFacts: EEATFacts = {
   ],
   airportPickupSops: [
     "Flight monitoring on applicable pre-booked bookings via the flight number you provide — dispatch is revised to the confirmed landing time",
-    "60-minute free waiting after wheels-down (domestic) and 90-minute (international)",
-    "Driver waits at MAA Arrivals Pillar 6 (T1) / Pillar 11 (T4) with name placard",
-    "WhatsApp share of driver name, photo, vehicle number 90 minutes before pickup",
+    `${MAA_WAITING_POLICY.domesticFreeWaitMin}-minute complimentary waiting after wheels-down (domestic) and ${MAA_WAITING_POLICY.internationalFreeWaitMin}-minute (international)`,
+    "Driver meets you following the current airport pickup instructions for West MLCP with a name board on request; PRM and senior-citizen passengers may be picked up at the arrival kerb",
+    DRIVER_DETAILS_SUMMARY,
     "GST tax invoice auto-emailed within 30 minutes of trip completion",
   ],
   lastReviewed: new Date().toISOString().slice(0, 10),
