@@ -180,8 +180,9 @@ requires('8. llms.txt states the verified operating facts', 'public/llms.txt', [
   const dupes = [];
   for (const f of SCAN.filter((f) => f.endsWith('.tsx'))) {
     const src = read(f);
-    const website = (src.match(/"@id":\s*"https:\/\/cabschennai\.in\/#website"/g) || []).length;
-    const webpage = (src.match(/"@id":\s*"https:\/\/cabschennai\.in\/#webpage"/g) || []).length;
+    // Count declarations (a node with an explicit @type), not references.
+    const website = (src.match(/"@type":\s*"WebSite"/g) || []).length;
+    const webpage = (src.match(/"@type":\s*"WebPage"/g) || []).length;
     if (website > 1 || webpage > 1) dupes.push(`${f} (#website x${website}, #webpage x${webpage})`);
   }
   if (dupes.length) failures.push(`9. Duplicate WebSite/WebPage @id in a single file:\n    ${dupes.join('\n    ')}`);
