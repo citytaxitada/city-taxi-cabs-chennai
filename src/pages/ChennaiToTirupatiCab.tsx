@@ -5,10 +5,10 @@ const ChennaiToTirupatiCab = () => {
     <RoutePageTemplate
       from="Chennai"
       to="Tirupati"
-      distance="140 km"
-      duration="2.5-3 hours"
+      distance="160 km"
+      duration="3 hours"
       sedanFare="3,500"
-      suvFare="6,700"
+      suvFare="5,800"
       maxiCabFare="15,700"
       tollCharges="₹500-700"
       permitCharges="₹500 (AP permit)"
@@ -23,11 +23,11 @@ const ChennaiToTirupatiCab = () => {
       faqs={[
         {
           question: "What is the cab fare from Chennai to Tirupati?",
-          answer: "Chennai to Tirupati cab fare starts from ₹3,500 for Sedan, ₹6,700 for SUV, and ₹15,700 for Tempo Traveller. Additional charges include toll (₹500-700), AP permit (₹500), and driver bata (₹500/day sedan, ₹600/day SUV)."
+          answer: "Chennai to Tirupati cab fare starts from ₹3,500 for Sedan, ₹5,800 for SUV, and ₹15,700 for Tempo Traveller. Additional charges include toll (₹500-700), AP permit (₹500), and driver bata (₹500/day sedan, ₹600/day SUV)."
         },
         {
           question: "How long does it take to reach Tirupati from Chennai?",
-          answer: "The journey from Chennai to Tirupati takes approximately 2.5-3 hours for the 140 km run via NH716 through Tiruvallur, Nagari and Puttur. Add about an hour for the Alipiri ghat climb to Tirumala."
+          answer: "The journey from Chennai to Tirupati takes approximately 3 hours for the 160 km run via NH716 through Tiruvallur, Nagari and Puttur. Add about an hour for the Alipiri ghat climb to Tirumala."
         },
         {
           question: "Do you provide Tirupati darshan trip packages from Chennai?",
@@ -55,7 +55,7 @@ const ChennaiToTirupatiCab = () => {
         "Talakona Waterfalls"
       ]}
       bestTimeToTravel="Fix the darshan first and set the pickup backwards from it. Weekdays are far less crowded than Friday to Sunday, and Brahmotsavam, Vaikunta Ekadasi and Ratha Saptami see the heaviest queues of the year."
-      routeDescription="Book your Chennai to Tirupati cab for the journey to Sri Venkateswara Swamy Temple at Tirumala, the most visited Hindu pilgrimage site in the world. The 140 km drive takes about 2.5 to 3 hours on NH716 via Tiruvallur, Nagari and Puttur, followed by the Alipiri ghat road up to the hill. Our drivers know the ghat road, the Alipiri toll gate check and the Tirumala parking routine, and wait there while you complete darshan. Below you will find the darshan types TTD offers, where free tokens are issued in Tirupati, how the official booking portal works and which temples are worth adding on the return leg — each with its source and the date we last verified it. We provide the transport only; darshan tickets and sevas come from TTD."
+      routeDescription="Book your Chennai to Tirupati cab for the journey to Sri Venkateswara Swamy Temple at Tirumala, the most visited Hindu pilgrimage site in the world. The 160 km drive takes about 3 hours on NH716 via Tiruvallur, Nagari and Puttur, followed by the Alipiri ghat road up to the hill. Our drivers know the ghat road, the Alipiri toll gate check and the Tirumala parking routine, and wait there while you complete darshan. Below you will find the darshan types TTD offers, where free tokens are issued in Tirupati, how the official booking portal works and which temples are worth adding on the return leg — each with its source and the date we last verified it. We provide the transport only; darshan tickets and sevas come from TTD."
       slug="chennai-to-tirupati-taxi"
     />
   );
