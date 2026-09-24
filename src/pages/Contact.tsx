@@ -364,16 +364,12 @@ export default function Contact() {
       },
       {
         "@type": "ItemList",
-        "@id": "https://cabschennai.in/contact#branch-list",
-        "name": "City Cabs Chennai Branch Network",
-        "numberOfItems": 6,
+        "@id": "https://cabschennai.in/contact#office-list",
+        "name": "City Cabs Chennai Physical Offices",
+        "numberOfItems": 2,
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Anna Nagar Head Office", "url": "https://cabschennai.in/contact#localbusiness-hq" },
-          { "@type": "ListItem", "position": 2, "name": "Gummidipoondi Branch", "url": "https://cabschennai.in/contact#localbusiness-gummidipoondi" },
-          { "@type": "ListItem", "position": 3, "name": "Sri City Branch", "url": "https://cabschennai.in/contact#localbusiness-sricity" },
-          { "@type": "ListItem", "position": 4, "name": "Tada Branch", "url": "https://cabschennai.in/contact#localbusiness-tada" },
-          { "@type": "ListItem", "position": 5, "name": "Ponneri Branch", "url": "https://cabschennai.in/contact#localbusiness-ponneri" },
-          { "@type": "ListItem", "position": 6, "name": "MAA Chennai Airport Branch", "url": "https://cabschennai.in/contact#localbusiness-maa-airport" }
+          { "@type": "ListItem", "position": 1, "name": "Anna Nagar Head Office (Chennai)", "url": "https://cabschennai.in/contact#localbusiness-hq" },
+          { "@type": "ListItem", "position": 2, "name": "Sri City Branch (Andhra Pradesh)", "url": "https://cabschennai.in/contact#localbusiness-sricity" }
         ]
       }
     ]
