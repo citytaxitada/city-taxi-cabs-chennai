@@ -211,66 +211,6 @@ export default function Contact() {
         }
       },
       {
-        "@type": "LocalBusiness",
-        "@id": "https://cabschennai.in/#localbusiness-tada",
-        "name": "City Cabs Chennai - Tada Branch",
-        "telephone": "+918428297982",
-        "email": "booking@cabschennai.in",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "H2QJ+VVQ, Tirupati Road",
-          "addressLocality": "Tada",
-          "addressRegion": "Andhra Pradesh",
-          "postalCode": "524401",
-          "addressCountry": "IN"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": "13.7550",
-          "longitude": "80.0010"
-        }
-      },
-      {
-        "@type": "LocalBusiness",
-        "@id": "https://cabschennai.in/#localbusiness-ponneri",
-        "name": "City Cabs Chennai - Ponneri Branch",
-        "telephone": "+918428297982",
-        "email": "booking@cabschennai.in",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "GNT Road, Near Railway Station",
-          "addressLocality": "Ponneri",
-          "addressRegion": "Tamil Nadu",
-          "postalCode": "601204",
-          "addressCountry": "IN"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": "13.3340",
-          "longitude": "80.1944"
-        }
-      },
-      {
-        "@type": "LocalBusiness",
-        "@id": "https://cabschennai.in/#localbusiness-maa-airport",
-        "name": "City Cabs Chennai - MAA Chennai Airport Branch",
-        "telephone": "+918428297982",
-        "email": "booking@cabschennai.in",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Chennai International Airport (MAA), Terminals T1, T2 & T4, Meenambakkam",
-          "addressLocality": "Chennai",
-          "addressRegion": "Tamil Nadu",
-          "postalCode": "600027",
-          "addressCountry": "IN"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": "12.9817",
-          "longitude": "80.1667"
-        }
-      },
-      {
         "@type": "Organization",
         "@id": "https://cabschennai.in/#organization",
         "name": "City Cabs Chennai",
