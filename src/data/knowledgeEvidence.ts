@@ -577,7 +577,7 @@ const facts: EvidenceFact[] = [
   },
   {
     id: 'fp-airport-waiting',
-    fact: 'Airport arrivals get 60 minutes of free waiting after landing, counted from the actual landing time confirmed for the booking.',
+    fact: 'Airport arrivals get 30 minutes of complimentary waiting for domestic arrivals and 60 minutes for international arrivals, counted from the actual landing time confirmed for the booking.',
     source: 'first-party',
     verified: true,
     reviewDate: '2026-08-01',

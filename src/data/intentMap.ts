@@ -39,7 +39,7 @@ export const intentMap: IntentEntry[] = [
     intent: "Transactional",
     serviceType: "AirportTransportationService",
     uniqueOpening:
-      "Flight-tracked Chennai Airport (MAA) pickup and drop with 60-minute free waiting and fixed slab fares from ₹800.",
+      "Flight-tracked Chennai Airport (MAA) pickup and drop with 30 minutes of complimentary waiting for domestic arrivals and 60 minutes for international arrivals and fixed slab fares from ₹800.",
     primaryQuery: "chennai airport taxi",
     h1Hint: "Chennai Airport Taxi — MAA Pickup & Drop",
   },

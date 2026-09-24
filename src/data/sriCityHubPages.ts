@@ -34,7 +34,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     sections: [
       {
         heading: "Why choose us for MAA → Sri City transfers",
-        body: "Kimberly-Clark, Daikin, Isuzu, Kellogg's, Mondelez and Krea University travellers book through City Cabs because airport pickups include flight monitoring on applicable pre-booked bookings, a 45-minute free waiting window after landing, name placards at the current airport pickup point, and police-verified chauffeurs trained for SEZ gate protocols.",
+        body: "Kimberly-Clark, Daikin, Isuzu, Kellogg's, Mondelez and Krea University travellers book through City Cabs because airport pickups include flight monitoring on applicable pre-booked bookings, a complimentary waiting window after landing of 30 minutes for domestic arrivals and 60 minutes for international arrivals, name placards at the current airport pickup point, and police-verified chauffeurs trained for SEZ gate protocols.",
       },
       {
         heading: "Pickup zones at Chennai Airport",
@@ -54,7 +54,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     faqs: [
       { q: "How much is the taxi from Chennai Airport to Sri City?", a: "Sedan ₹3,000, SUV ₹4,500, Innova Crysta ₹5,500, Tempo Traveller ₹10,500 — all inclusive of toll. Driver bata included for one-way airport drops." },
       { q: "How long is the drive from MAA to Sri City?", a: "90 km via NH-16. 1 hr 45 min off-peak, 2 hr 15 min at evening peak. Add 20 min for SEZ gate procedures." },
-      { q: "Do you provide flight tracking and waiting time?", a: "Yes — free 45-minute waiting window after landing. After that, ₹100 per 30 min applies for sedan, ₹150 for SUV." },
+      { q: "Do you provide flight tracking and waiting time?", a: "Yes — complimentary waiting after landing is 30 minutes for domestic arrivals and 60 minutes for international arrivals. After that, ₹100 per 30 min applies for sedan, ₹150 for SUV." },
       { q: "Can I get a GST invoice for this trip?", a: "Yes, all trips ship an automated GST tax invoice. Corporate accounts get monthly consolidated billing." },
     ],
     ctaLabel: "Book MAA → Sri City Cab",

@@ -230,7 +230,7 @@ export const blogPosts: BlogPost[] = [
       { question: 'What is the difference between one-way and round-trip cab?', answer: 'One-way = cab drops you and returns empty; you pay only outbound km. Round-trip = same cab waits and returns with you; charged total km + driver bata. One-way is 40–50% cheaper for single-direction travel.' },
       { question: 'Is driver bata mandatory?', answer: 'Yes — for any trip with an overnight halt, ₹400 per night is paid to the driver for food and accommodation. It is industry-standard across South India.' },
       { question: 'Can I extend my trip mid-journey?', answer: 'Yes. Call our 24/7 helpline; we recalculate fare on the spot and SMS the revised quote. Extensions are charged at the same per-km rate.' },
-      { question: 'What if my flight is delayed for an airport drop?', answer: 'Driver waits up to 60 minutes free. Beyond that, ₹150/hour waiting charge applies. Notify us via WhatsApp the moment you know about the delay.' },
+      { question: 'What if my flight is delayed for an airport drop?', answer: 'Complimentary waiting is 30 minutes for domestic arrivals and 60 minutes for international arrivals. Beyond that, ₹150/hour waiting charge applies. Notify us via WhatsApp the moment you know about the delay.' },
       { question: 'Are inter-state permits handled by the cab company?', answer: 'Yes. For Andhra Pradesh, Karnataka and Pondicherry runs, City Cabs procures and pre-pays the permit (₹400–700 included in your quote).' },
       { question: 'How early should I book an outstation cab?', answer: '24 hours ahead for standard trips; 3–5 days ahead for long weekends, Tirupati Brahmotsavam dates, or 12-seat Tempo Travellers.' },
     ],
@@ -266,7 +266,7 @@ export const blogPosts: BlogPost[] = [
       'Fixed cab fares from Chennai: Anna Nagar ₹650, T. Nagar ₹600, OMR ₹900, ECR ₹950',
       'Pre-booked cabs use the designated pickup-zone outside Arrivals — driver meets you',
       'Always book GPS-tracked + flight-monitored cabs for late-night arrivals',
-      '60 minutes of free waiting included on every pickup',
+      '30 minutes of complimentary waiting for domestic arrivals and 60 minutes for international arrivals',
     ],
     sections: [
       { heading: 'Chennai Airport terminal map', id: 'terminals', body: [
@@ -284,7 +284,7 @@ export const blogPosts: BlogPost[] = [
         'Nungambakkam → MAA: Sedan ₹650, SUV ₹950',
         'Egmore → MAA: Sedan ₹700, SUV ₹1,000',
       ], body: [
-        'All fares are fixed (no surge) and include fuel, toll, parking and 60 minutes free waiting. Add ₹150 for 11 PM–5 AM pickups.',
+        'All fares are fixed (no surge) and include fuel, toll, parking and 30 minutes of complimentary waiting for domestic arrivals and 60 minutes for international arrivals. Add ₹150 for 11 PM–5 AM pickups.',
       ] },
       { heading: 'Where to find your pre-booked cab', id: 'pickup-zone', body: [
         'For pre-booked cabs, follow the current airport pickup instructions provided for West MLCP — the terminals are connected to West MLCP and cab service counters are near its ground-floor entrance, with buggy assistance available. PRM and senior-citizen passengers may continue to be picked up at the arrival kerb. You\'ll get an SMS with the driver name and vehicle number; look for the City Cabs nameplate.',
@@ -304,7 +304,7 @@ export const blogPosts: BlogPost[] = [
       ] },
     ],
     faqs: [
-      { question: 'How much does a cab from Chennai Airport to T. Nagar cost?', answer: 'Sedan ₹600, SUV ₹850, including toll, parking and 60 minutes free waiting. Add ₹150 night charge for 11 PM–5 AM pickups.' },
+      { question: 'How much does a cab from Chennai Airport to T. Nagar cost?', answer: 'Sedan ₹600, SUV ₹850, including toll, parking and 30 minutes of complimentary waiting for domestic arrivals and 60 minutes for international arrivals. Add ₹150 night charge for 11 PM–5 AM pickups.' },
       { question: 'Where do I find my pre-booked cab at Chennai Airport?', answer: 'Follow the current airport pickup instructions provided for West MLCP; the terminals are connected to West MLCP and cab service counters are near its ground-floor entrance. Your driver will be there with a City Cabs nameplate, and you\'ll receive the driver name and vehicle number via SMS. PRM and senior-citizen passengers may continue to be picked up at the arrival kerb.' },
       { question: 'Does the cab track my flight?', answer: 'Flight monitoring is available for applicable pre-booked airport bookings using the flight number you provide, so the driver is scheduled against your confirmed landing time.' },
       { question: 'What if my flight lands at 2 AM?', answer: 'No problem — we operate 24/7. A ₹150 night charge applies for 11 PM–5 AM pickups. Driver is positioned 15 minutes before landing.' },
@@ -574,7 +574,7 @@ export const blogPosts: BlogPost[] = [
       'Airport to Sholinganallur: 24 km, 45 min — Sedan ₹900, SUV ₹1,300',
       'Airport to Navalur/Siruseri: 32 km, 55 min — Sedan ₹1,000, SUV ₹1,500',
       'Airport to Padur/Kelambakkam: 40 km, 1h 15m — Sedan ₹1,200, SUV ₹1,800',
-      'All fares include toll, parking, 60 min free waiting; ₹150 night charge 11 PM–5 AM',
+      'All fares include toll, parking, 30 min free wait (domestic) · 60 min (international); ₹150 night charge 11 PM–5 AM',
     ],
     sections: [
       { heading: 'Fixed cab fares: MAA Airport → OMR stops', id: 'fares-table', list: [
@@ -606,7 +606,7 @@ export const blogPosts: BlogPost[] = [
       ] },
     ],
     faqs: [
-      { question: 'How much is a cab from Chennai Airport to Sholinganallur?', answer: 'Sedan ₹900, SUV ₹1,300 — fixed fare including toll, parking and 60 minutes free waiting. Drive distance 24 km, time 45 minutes off-peak.' },
+      { question: 'How much is a cab from Chennai Airport to Sholinganallur?', answer: 'Sedan ₹900, SUV ₹1,300 — fixed fare including toll, parking and 30 minutes of complimentary waiting for domestic arrivals and 60 minutes for international arrivals. Drive distance 24 km, time 45 minutes off-peak.' },
       { question: 'What is the cab fare from Chennai Airport to Siruseri SIPCOT?', answer: 'Sedan ₹1,000, SUV ₹1,500. Distance 33 km, drive time 1 hour. Add ₹150 night charge for 11 PM–5 AM pickups.' },
       { question: 'How long does it take from Chennai Airport to OMR Tidel Park?', answer: '35 minutes in off-peak hours (18 km via GST and Velachery). 50–60 minutes during 9 AM and 6 PM peaks.' },
       { question: 'Can I share an airport-to-OMR cab with colleagues?', answer: 'Yes — book a sedan (4 passengers) or SUV (6 passengers). The fare is the same whether 1 or 6 passengers travel, so sharing is cost-effective.' },
