@@ -643,6 +643,21 @@ export default function Contact() {
                   </Card>
                 ))}
               </div>
+
+              <div className="mt-12 max-w-4xl mx-auto">
+                <h3 className="text-xl font-bold text-center mb-2">Service &amp; Stationed-Fleet Operating Hubs</h3>
+                <p className="text-center text-muted-foreground text-sm mb-6">
+                  These are operating hubs where we keep vehicles stationed for faster pickup. They are service points, not separate offices — bookings, billing and support are handled by the Anna Nagar head office and the Sri City branch.
+                </p>
+                <ul className="grid gap-3 sm:grid-cols-2">
+                  {operatingHubs.map((hub) => (
+                    <li key={hub.name} className="flex gap-2 rounded-lg border border-border p-3 text-sm">
+                      <MapPin className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" aria-hidden="true" />
+                      <span><strong>{hub.name}</strong> — {hub.note}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </section>
 
@@ -653,7 +668,7 @@ export default function Contact() {
                 Reliable, Safe & Affordable Cab Service Across Chennai, Tamil Nadu & Andhra Pradesh
               </h2>
               <p className="text-center text-muted-foreground mb-10 max-w-3xl mx-auto text-justify">
-                City Cabs Chennai operates a 6-branch network covering Anna Nagar (HQ), Gummidipoondi, Ponneri, Tada, Sri City and a dedicated branch is very near Chennai International Airport (MAA). Whether you need a quick local ride, a cross-state outstation trip, or a 24/7 airport transfer, our verified drivers, GPS-tracked fleet and transparent fixed fares deliver a consistently safe, secure and affordable experience for families, corporates, NRIs and international travellers.
+                City Cabs Chennai runs two offices — the Anna Nagar head office in Chennai and the Sri City branch in Andhra Pradesh — supported by stationed-fleet operating hubs at Gummidipoondi, Ponneri, Tada, Sullurupeta, Naidupeta, Gudur, Nellore and Chennai International Airport (MAA). Whether you need a quick local ride, a cross-state outstation trip, or a 24/7 airport transfer, our verified drivers, GPS-tracked fleet and transparent fares deliver a consistently safe, secure and affordable experience for families, corporates, NRIs and international travellers.
               </p>
 
               <Card className="brand-border-card rounded-lg mb-8 max-w-5xl mx-auto bg-gradient-to-br from-primary/5 to-secondary/5">
