@@ -128,10 +128,10 @@ const AIRPORT_TIRU_CONFIRMED_AT = "2026-09-24";
 const AIRPORT_TIRU_EVIDENCE =
   "Business owner confirmation, 24 Sep 2026: published one-way airport transfer fares — fare inclusive of all charges.";
 
-/** Owner confirmation for the city-origin Chennai → Tirupati SUV fare. */
+/** Owner confirmation for the city-origin Chennai → Tirupati / Tirumala SUV fares. */
 const CITY_TIRUPATI_CONFIRMED_AT = "2026-09-24";
 const CITY_TIRUPATI_EVIDENCE =
-  "Business owner confirmation, 24 Sep 2026: Chennai City → Tirupati (140 km, one way) SUV (Ertiga/Carens) published fare ₹6,700.";
+  "Business owner confirmation, 24 Sep 2026 (final SUV matrix): Chennai → Tirupati 160 km SUV (Ertiga/Carens) ₹5,800; Chennai → Tirumala 180 km SUV (Ertiga/Carens) ₹6,300. The earlier ₹6,700 SUV fare is cancelled.";
 
 
 // ─── Route identity ─────────────────────────────────────────────────────────
