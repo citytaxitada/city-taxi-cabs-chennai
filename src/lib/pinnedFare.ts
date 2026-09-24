@@ -17,6 +17,10 @@ const ROUTE_MATCHERS: Array<{ routeId: string; a: RegExp; b: RegExp }> = [
   { routeId: "CHENNAI_AIRPORT_TIRUPATI", a: AIRPORT, b: /tirupat[hi]?i?/i },
   { routeId: "CHENNAI_AIRPORT_SRI_CITY", a: AIRPORT, b: /sri\s*city/i },
   { routeId: "CHENNAI_PONDICHERRY", a: /chennai/i, b: /pondicherr|puducherr|pondy/i },
+  // City-origin Chennai → Tirupati. Declared AFTER the airport matchers so an
+  // airport pickup never falls through to the city fare.
+  { routeId: "CHENNAI_TIRUPATI", a: /chennai/i, b: /tirupat[hi]?i?/i },
+
 ];
 
 const asText = (v: unknown): string =>

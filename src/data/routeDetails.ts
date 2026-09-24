@@ -289,7 +289,7 @@ export const routeDetails: RouteDetail[] = [
       ],
       estimatedFares: [
         { vehicleType: "Sedan", fare: "₹3,500 - ₹4,200" },
-        { vehicleType: "SUV", fare: "₹6,700 - ₹7,900" },
+        { vehicleType: "SUV", fare: "₹6,700" },
         { vehicleType: "Maxi Cab", fare: "₹15,700 - ₹18,500" }
       ],
       trustNote: CITY_CABS_TRUST_NOTE("Tirupati")

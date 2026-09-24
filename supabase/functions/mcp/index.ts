@@ -932,6 +932,8 @@ var OWNER_CONFIRMED_AT = "2026-08-23";
 var OWNER_EVIDENCE = "Business owner confirmation, 23 Aug 2026: published route card \u2014 fare inclusive of all charges, no hidden charges.";
 var AIRPORT_TIRU_CONFIRMED_AT = "2026-09-24";
 var AIRPORT_TIRU_EVIDENCE = "Business owner confirmation, 24 Sep 2026: published one-way airport transfer fares \u2014 fare inclusive of all charges.";
+var CITY_TIRUPATI_CONFIRMED_AT = "2026-09-24";
+var CITY_TIRUPATI_EVIDENCE = "Business owner confirmation, 24 Sep 2026: Chennai City \u2192 Tirupati (140 km, one way) SUV (Ertiga/Carens) published fare \u20B96,700.";
 var toRouteId = (slugId) => slugId.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").toUpperCase();
 var CANONICAL_URL_OVERRIDES = {
   // Bespoke pages that take precedence over the generated route in App.tsx.
@@ -972,6 +974,13 @@ var PUBLISHED_PINS = {
     suv: { fare: 6300, verifiedAt: AIRPORT_TIRU_CONFIRMED_AT, evidence: AIRPORT_TIRU_EVIDENCE },
     crysta: { fare: 9520, verifiedAt: AIRPORT_TIRU_CONFIRMED_AT, evidence: AIRPORT_TIRU_EVIDENCE },
     tempo: { fare: 15550, verifiedAt: AIRPORT_TIRU_CONFIRMED_AT, evidence: AIRPORT_TIRU_EVIDENCE }
+  },
+  // Owner-confirmed 2026-09-24. CITY-ORIGIN Chennai → Tirupati (140 km), a
+  // SEPARATE product from Chennai Airport → Tirupati (160 km). Only the SUV
+  // (Ertiga/Carens) category is owner-pinned; the other vehicle classes remain
+  // engine estimates. Not all-inclusive: toll, AP permit and bata apply.
+  CHENNAI_TIRUPATI: {
+    suv: { fare: 6700, verifiedAt: CITY_TIRUPATI_CONFIRMED_AT, evidence: CITY_TIRUPATI_EVIDENCE }
   }
 };
 var PUBLISHED_DISTANCES = {
@@ -981,6 +990,8 @@ var PUBLISHED_DISTANCES = {
   // city-origin CHENNAI_TIRUPATI leg (140 km).
   CHENNAI_AIRPORT_TIRUPATI: 160,
   CHENNAI_AIRPORT_TIRUMALA: 180,
+  // Owner-confirmed: city-origin Chennai → Tirupati leg.
+  CHENNAI_TIRUPATI: 140,
   // Owner-confirmed 2026-08-25. Resolves the 45 km vs 305 km conflict in
   // favour of 305 km (Public AI/GEO/AEO Fact Consistency Audit v1.0).
   CHENNAI_HOSUR: 305

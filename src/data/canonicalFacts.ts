@@ -128,6 +128,12 @@ const AIRPORT_TIRU_CONFIRMED_AT = "2026-09-24";
 const AIRPORT_TIRU_EVIDENCE =
   "Business owner confirmation, 24 Sep 2026: published one-way airport transfer fares — fare inclusive of all charges.";
 
+/** Owner confirmation for the city-origin Chennai → Tirupati SUV fare. */
+const CITY_TIRUPATI_CONFIRMED_AT = "2026-09-24";
+const CITY_TIRUPATI_EVIDENCE =
+  "Business owner confirmation, 24 Sep 2026: Chennai City → Tirupati (140 km, one way) SUV (Ertiga/Carens) published fare ₹6,700.";
+
+
 // ─── Route identity ─────────────────────────────────────────────────────────
 
 /** `chennai-pondicherry` → `CHENNAI_PONDICHERRY`. Deterministic, collision-free. */
@@ -203,7 +209,18 @@ export const PUBLISHED_PINS: Record<
     crysta: { fare: 9520, verifiedAt: AIRPORT_TIRU_CONFIRMED_AT, evidence: AIRPORT_TIRU_EVIDENCE },
     tempo: { fare: 15550, verifiedAt: AIRPORT_TIRU_CONFIRMED_AT, evidence: AIRPORT_TIRU_EVIDENCE },
   },
+  // Owner-confirmed 2026-09-24. CITY-ORIGIN Chennai → Tirupati (140 km), a
+  // SEPARATE product from Chennai Airport → Tirupati (160 km). Only the SUV
+  // (Ertiga/Carens) category is owner-pinned; the other vehicle classes remain
+  // engine estimates. Not all-inclusive: toll, AP permit and bata apply.
+  CHENNAI_TIRUPATI: {
+    suv: { fare: 6700, verifiedAt: CITY_TIRUPATI_CONFIRMED_AT, evidence: CITY_TIRUPATI_EVIDENCE },
+  },
 };
+
+/** Owner confirmation stamp for the city-origin Chennai → Tirupati SUV fare. */
+export const CITY_TIRUPATI_SUV_FARE = 6700;
+
 
 /** Owner confirmation stamp for the two pinned airport → Tirupati/Tirumala routes. */
 export const AIRPORT_TIRU_CONFIRMED_AT_VALUE = "2026-09-24";
@@ -222,6 +239,9 @@ export const PUBLISHED_DISTANCES: Record<string, number> = {
   // city-origin CHENNAI_TIRUPATI leg (140 km).
   CHENNAI_AIRPORT_TIRUPATI: 160,
   CHENNAI_AIRPORT_TIRUMALA: 180,
+  // Owner-confirmed: city-origin Chennai → Tirupati leg.
+  CHENNAI_TIRUPATI: 140,
+
   // Owner-confirmed 2026-08-25. Resolves the 45 km vs 305 km conflict in
   // favour of 305 km (Public AI/GEO/AEO Fact Consistency Audit v1.0).
   CHENNAI_HOSUR: 305,
