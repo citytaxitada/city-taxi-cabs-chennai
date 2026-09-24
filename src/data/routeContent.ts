@@ -22,7 +22,7 @@ const baseFaqs = (
 ): { question: string; answer: string }[] => ([
   {
     question: `What is the cab fare from Chennai to ${to}?`,
-    answer: `Chennai to ${to} cab fare starts at ₹${sedan} for Sedan (Swift Dzire, Etios), ₹${suv} for SUV (Innova Crysta, Ertiga). Toll ${toll} and driver bata ₹400/day are extra. Final fare confirmed at booking — no hidden charges.`,
+    answer: `Chennai to ${to} cab fare starts at ₹${sedan} for Sedan (Swift Dzire, Etios), ₹${suv} for SUV (Innova Crysta, Ertiga). Toll ${toll} and driver bata (₹500/day sedan, ₹600/day SUV) are extra. Final fare confirmed at booking — no hidden charges.`,
   },
   {
     question: `How long does Chennai to ${to} drive take?`,
