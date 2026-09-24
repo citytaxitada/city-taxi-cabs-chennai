@@ -591,7 +591,7 @@ const HeroBookingPanel = () => {
           setDuration(0);
           setFlightNumber("");
           setRentalPackage("");
-        }} bookingReference={bookingReference} bookingDate={bookingDate} bookingTime={bookingTime} quotedPrice={quotedPrice} vehicleType={selectedVehicle?.name} />
+        }} bookingReference={bookingReference} bookingDate={bookingDate} bookingTime={bookingTime} quotedPrice={quotedPrice} vehicleType={selectedVehicle?.name} fromLocation={pickupLocations[0]?.value} toLocation={dropoffLocations[dropoffLocations.length - 1]?.value} />
           </Suspense>}
     </>;
 

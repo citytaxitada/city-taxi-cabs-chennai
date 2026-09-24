@@ -164,7 +164,7 @@ export const ConfirmationModal = ({
               </li>
               <li className="flex items-start gap-2">
                 <span className="flex-shrink-0 w-5 h-5 bg-green-500 text-white rounded-full flex items-center justify-center text-[10px] font-bold">✓</span>
-                <span>Driver details shared <strong className="text-foreground">before pickup</strong></span>
+                <span>Driver details shared <strong className="text-foreground">{DRIVER_DETAILS_POLICY.leadTimeMinFrom}–{DRIVER_DETAILS_POLICY.leadTimeMinTo} minutes before pickup</strong> (by {DRIVER_DETAILS_POLICY.earlyMorningCutoffIST} IST the previous evening for early-morning trips)</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="flex-shrink-0 w-5 h-5 bg-green-500 text-white rounded-full flex items-center justify-center text-[10px] font-bold">✓</span>

@@ -2,6 +2,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ShieldCheck, Users, Car, Clock, FileBadge, Award } from "lucide-react";
 import { eeatFacts } from "@/data/eeatFacts";
+import { MAA_WAITING_POLICY } from "@/data/airportFacts";
 
 /**
  * EEAT Block — Phase 1 SEO/AEO v3 (Section L).
@@ -16,7 +17,7 @@ export default function EEATBlock() {
     { icon: Clock, label: `${eeatFacts.yearsInBusiness}+ years`, sub: `Since ${eeatFacts.yearFounded}` },
     { icon: Car, label: `${eeatFacts.fleetSize} vehicles`, sub: "Sedan • SUV • Maxi" },
     { icon: Users, label: `${eeatFacts.numberOfDrivers} drivers`, sub: `Avg ${eeatFacts.driverAverageExperienceYears} yrs exp` },
-    { icon: ShieldCheck, label: `${eeatFacts.flightTrackingFreeWaitMin} min free wait`, sub: "Flight-tracked pickups" },
+    { icon: ShieldCheck, label: `${MAA_WAITING_POLICY.domesticFreeWaitMin}/${MAA_WAITING_POLICY.internationalFreeWaitMin} min free wait`, sub: "Domestic / international arrivals" },
   ];
 
   return (
