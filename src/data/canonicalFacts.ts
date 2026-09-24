@@ -239,6 +239,9 @@ export const PUBLISHED_DISTANCES: Record<string, number> = {
   // city-origin CHENNAI_TIRUPATI leg (140 km).
   CHENNAI_AIRPORT_TIRUPATI: 160,
   CHENNAI_AIRPORT_TIRUMALA: 180,
+  // Owner-confirmed: city-origin Chennai → Tirupati leg.
+  CHENNAI_TIRUPATI: 140,
+
   // Owner-confirmed 2026-08-25. Resolves the 45 km vs 305 km conflict in
   // favour of 305 km (Public AI/GEO/AEO Fact Consistency Audit v1.0).
   CHENNAI_HOSUR: 305,
