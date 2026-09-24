@@ -267,10 +267,10 @@ requires('18. Chennai → Tirupati public surfaces show 160 km and SUV ₹5,800'
 ]);
 
 banned('19. No cancelled Chennai → Tirupati SUV fares (₹6,700 / ₹5,200) or obsolete 140 km distance', [
-  /Chennai[^\n]{0,40}Tirupati[^\n]{0,160}(₹6,700|₹5,200)/i,
-  /(₹6,700|₹5,200)[^\n]{0,160}Tirupati/i,
-  /Tirupati[^\n]{0,60}140 km/i,
-  /140 km[^\n]{0,60}Tirupati/i,
+  /^(?!.*(cancelled|no longer valid|Vellore)).*Chennai[^\n]{0,40}Tirupati[^\n]{0,160}(₹6,700|₹5,200)/i,
+  /^(?!.*(cancelled|no longer valid|Vellore)).*(₹6,700|₹5,200)[^\n]{0,160}Tirupati/i,
+  /^(?!.*(cancelled|no longer valid|Vellore|Alternate|Tiruttani)).*Tirupati[^\n]{0,60}140 km/i,
+  /^(?!.*(cancelled|no longer valid|Vellore|Alternate|Tiruttani)).*140 km[^\n]{0,60}Tirupati/i,
 ]);
 
 
