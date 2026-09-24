@@ -203,7 +203,18 @@ export const PUBLISHED_PINS: Record<
     crysta: { fare: 9520, verifiedAt: AIRPORT_TIRU_CONFIRMED_AT, evidence: AIRPORT_TIRU_EVIDENCE },
     tempo: { fare: 15550, verifiedAt: AIRPORT_TIRU_CONFIRMED_AT, evidence: AIRPORT_TIRU_EVIDENCE },
   },
+  // Owner-confirmed 2026-09-24. CITY-ORIGIN Chennai → Tirupati (140 km), a
+  // SEPARATE product from Chennai Airport → Tirupati (160 km). Only the SUV
+  // (Ertiga/Carens) category is owner-pinned; the other vehicle classes remain
+  // engine estimates. Not all-inclusive: toll, AP permit and bata apply.
+  CHENNAI_TIRUPATI: {
+    suv: { fare: 6700, verifiedAt: CITY_TIRUPATI_CONFIRMED_AT, evidence: CITY_TIRUPATI_EVIDENCE },
+  },
 };
+
+/** Owner confirmation stamp for the city-origin Chennai → Tirupati SUV fare. */
+export const CITY_TIRUPATI_SUV_FARE = 6700;
+
 
 /** Owner confirmation stamp for the two pinned airport → Tirupati/Tirumala routes. */
 export const AIRPORT_TIRU_CONFIRMED_AT_VALUE = "2026-09-24";
