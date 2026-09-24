@@ -161,8 +161,8 @@ if (existsSync(join(ROOT, PRERENDER))) {
   if (!errors.length) pass("Token counters agree between ttdKnowledge and prerendered copy.");
 }
 
-// ── 6 · Chennai → Tirupati route distance must be 140 km everywhere ─────────
-const CANONICAL_KM = 140;
+// ── 6 · Chennai → Tirupati route distance must be 160 km everywhere ─────────
+const CANONICAL_KM = 160;
 const distanceRe =
   /Chennai\s*(?:to|→|-|–)\s*Tirupati[^.\n]{0,80}?\b(1[0-9]{2})\s?km|\b(1[0-9]{2})\s?km[^.\n]{0,60}?Chennai\s*(?:to|→|-|–)\s*Tirupati/gi;
 // origins other than Chennai city (airport, Vellore, Nellore, Sri City …) and

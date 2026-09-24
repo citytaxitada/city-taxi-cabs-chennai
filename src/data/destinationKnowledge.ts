@@ -131,7 +131,7 @@ export const destinationKnowledge: Record<string, DestinationKnowledge> = {
   tirupati: {
     quickFacts: {
       highway: "NH716 via Tiruttani and Puttur — 4-lane divided. Alternate via Chittoor adds 25 km but bypasses Tiruttani Sunday congestion.",
-      drivingDistance: "140 km via NH716",
+      drivingDistance: "160 km via NH716",
       drivingTime: "3 hr 15 min off-peak; allow 4 hrs on Sat/Sun and festival days",
       tollPlazas: ["Surutapalli toll (₹70 car one-way)", "Nagari border toll (₹55 car)"],
       bestDepartureTime: "Depart Chennai 4:00 AM to reach Tirumala by 8:00 AM and complete darshan before midday rush. For Sarva Darshan: depart 2:00 AM.",
@@ -141,7 +141,7 @@ export const destinationKnowledge: Record<string, DestinationKnowledge> = {
       teaStops: ["Tiruttani temple tea stall", "Puttur bypass tea joint"],
     },
     overview: {
-      summary: "Tirupati and Tirumala together form the world's most-visited Hindu pilgrimage site, home to Sri Venkateswara Temple. Located 140 km north-west of Chennai in Andhra Pradesh, the temple sits atop the Seven Hills (Tirumala) reached via the Alipiri ghat road from Tirupati town.",
+      summary: "Tirupati and Tirumala together form the world's most-visited Hindu pilgrimage site, home to Sri Venkateswara Temple. Located 160 km north-west of Chennai in Andhra Pradesh, the temple sits atop the Seven Hills (Tirumala) reached via the Alipiri ghat road from Tirupati town.",
       history: "Temple history traces to 300 AD with documented Pallava, Chola, Pandya and Vijayanagara endowments. The current gopuram was extended by Krishnadevaraya in the 16th century.",
       weatherGuide: "Pleasant year-round at Tirumala (700m elevation, 5°C cooler than Tirupati town). Best: October-March. Avoid: Brahmotsavam (Sept-Oct) for crowd peak.",
       roadCondition: "NH716 is excellent 4-lane until Renigunta. Alipiri ghat road (Tirupati → Tirumala) is 22 km of mandatory one-way uphill via 1st ghat; 2nd ghat for downhill — drive carefully around 57 hairpin bends.",
@@ -354,7 +354,7 @@ export const destinationKnowledge: Record<string, DestinationKnowledge> = {
       { question: "What is the dress code for Sripuram Golden Temple?", answer: "Traditional only — saree/salwar for women, dhoti or formal pant-shirt for men. No shorts, sleeveless tops, T-shirts or jeans. Footwear deposited at entrance. Cameras and phones prohibited inside the Sri Chakra path." },
       { question: "Can we visit Golden Temple and Vellore Fort in one day?", answer: "Yes — start Chennai 6 AM → Vellore Fort 9 AM (2 hrs) → lunch 11:30 → Golden Temple 1 PM (3 hrs) → depart 5 PM → Chennai 8 PM. 14-hour package recommended." },
       { question: "Is night travel from Chennai to Vellore safe?", answer: "Yes — NH48 Expressway is fenced, well-lit and CCTV-monitored. CMC emergencies often have 11 PM + 2 AM Chennai departures; our 24/7 fleet handles these regularly." },
-      { question: "Can we combine Vellore with Tirupati in one trip?", answer: "Yes — Chennai → Vellore (140 km) → Tirupati (115 km from Vellore) → Chennai. Total 400 km. Best as 2-day package with overnight at Tirupati. Sedan ₹9,500, SUV ₹13,500 inclusive." },
+      { question: "Can we combine Vellore with Tirupati in one trip?", answer: "Yes — Chennai → Vellore (140 km) → Tirupati (115 km from Vellore, separate leg) → Chennai. Total 400 km. Best as 2-day package with overnight at Tirupati. Sedan ₹9,500, SUV ₹13,500 inclusive." },
       { question: "Is parking free at Sripuram Golden Temple?", answer: "Yes — free car parking inside the temple complex. Tourist buses use separate lot. Cab driver waits in shaded driver-rest area provided by the temple authority." },
       { question: "Are credit cards accepted for fare payment?", answer: "Yes — UPI, credit card, debit card and cash all accepted. GST invoice provided for corporate/medical reimbursement bookings." },
       { question: "What is the best Vellore hotel for CMC patients?", answer: "We recommend Hotel Best, Hotel Darling Residency or Maris Park — all 1-2 km from CMC with cab-friendly lobby pickup. Our driver knows these venues and adjusts pickup timing." },

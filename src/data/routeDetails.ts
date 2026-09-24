@@ -258,8 +258,8 @@ export const routeDetails: RouteDetail[] = [
     id: "chennai-tirupati",
     from: "Chennai",
     to: "Tirupati",
-    distance: "140 km",
-    duration: "2.5 hours",
+    distance: "160 km",
+    duration: "3 hours",
     overview: {
       summary: "Tirupati is one of the most sacred Hindu pilgrimage sites in India, home to the world-famous Sri Venkateswara Temple (Tirumala Temple) dedicated to Lord Vishnu. Millions of devotees visit annually, making it the most visited religious site globally.",
       bestTimeToVisit: "September to February (cooler weather); avoid peak festivals for shorter queues",
@@ -275,21 +275,21 @@ export const routeDetails: RouteDetail[] = [
       modeOptions: ["Sedan (4 passengers)", "SUV (6-7 passengers)", "Maxi Cab (10-12 passengers)"],
       routeOptions: [
         {
-          name: "NH48 via Tada",
+          name: "NH716 via Tiruvallur, Nagari and Puttur",
           description: "Main highway route, well-maintained roads with good facilities",
-          distance: "135 km",
-          duration: "2.5 hours"
+          distance: "160 km",
+          duration: "3 hours"
         },
         {
-          name: "Via Puttur",
-          description: "Alternative scenic route through smaller towns",
-          distance: "145 km",
+          name: "NH16 via Tada and Srikalahasti",
+          description: "Alternative route via the Sri City corridor and Srikalahasti temple",
+          distance: "160 km",
           duration: "3 hours"
         }
       ],
       estimatedFares: [
         { vehicleType: "Sedan", fare: "₹3,500 - ₹4,200" },
-        { vehicleType: "SUV", fare: "₹6,700" },
+        { vehicleType: "SUV", fare: "₹5,800" },
         { vehicleType: "Maxi Cab", fare: "₹15,700 - ₹18,500" }
       ],
       trustNote: CITY_CABS_TRUST_NOTE("Tirupati")

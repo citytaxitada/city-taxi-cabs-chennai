@@ -232,12 +232,12 @@ var allRoutes = [
     id: "chennai-tirupati",
     from: "Chennai",
     to: "Tirupati",
-    distance: 140,
-    distanceDisplay: "140 km",
-    duration: "2.5 hours",
+    distance: 160,
+    distanceDisplay: "160 km",
+    duration: "3 hours",
     destinationType: "pilgrimage",
     sedanFare: { min: 3500, max: 4200 },
-    suvFare: { min: 6700, max: 7900 },
+    suvFare: { min: 5800, max: 5800 },
     maxiCabFare: { min: 15700, max: 18500 },
     hasDetailedInfo: true
   },
@@ -933,7 +933,7 @@ var OWNER_EVIDENCE = "Business owner confirmation, 23 Aug 2026: published route 
 var AIRPORT_TIRU_CONFIRMED_AT = "2026-09-24";
 var AIRPORT_TIRU_EVIDENCE = "Business owner confirmation, 24 Sep 2026: published one-way airport transfer fares \u2014 fare inclusive of all charges.";
 var CITY_TIRUPATI_CONFIRMED_AT = "2026-09-24";
-var CITY_TIRUPATI_EVIDENCE = "Business owner confirmation, 24 Sep 2026: Chennai City \u2192 Tirupati (140 km, one way) SUV (Ertiga/Carens) published fare \u20B96,700.";
+var CITY_TIRUPATI_EVIDENCE = "Business owner confirmation, 24 Sep 2026 (final SUV matrix): Chennai \u2192 Tirupati 160 km SUV (Ertiga/Carens) \u20B95,800; Chennai \u2192 Tirumala 180 km SUV (Ertiga/Carens) \u20B96,300. The earlier \u20B96,700 SUV fare is cancelled.";
 var toRouteId = (slugId) => slugId.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").toUpperCase();
 var CANONICAL_URL_OVERRIDES = {
   // Bespoke pages that take precedence over the generated route in App.tsx.
@@ -960,7 +960,7 @@ var PUBLISHED_PINS = {
     crysta: { fare: 5500, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE }
   },
   // Owner-confirmed 2026-09-24. One-way airport transfer, fare inclusive of all
-  // charges. DISTINCT from the city-origin Chennai → Tirupati route (140 km).
+  // charges. DISTINCT from the city-origin Chennai → Tirupati route (160 km).
   CHENNAI_AIRPORT_TIRUPATI: {
     sedan: { fare: 3500, verifiedAt: AIRPORT_TIRU_CONFIRMED_AT, evidence: AIRPORT_TIRU_EVIDENCE },
     suv: { fare: 5800, verifiedAt: AIRPORT_TIRU_CONFIRMED_AT, evidence: AIRPORT_TIRU_EVIDENCE },
@@ -975,23 +975,30 @@ var PUBLISHED_PINS = {
     crysta: { fare: 9520, verifiedAt: AIRPORT_TIRU_CONFIRMED_AT, evidence: AIRPORT_TIRU_EVIDENCE },
     tempo: { fare: 15550, verifiedAt: AIRPORT_TIRU_CONFIRMED_AT, evidence: AIRPORT_TIRU_EVIDENCE }
   },
-  // Owner-confirmed 2026-09-24. CITY-ORIGIN Chennai → Tirupati (140 km), a
-  // SEPARATE product from Chennai Airport → Tirupati (160 km). Only the SUV
-  // (Ertiga/Carens) category is owner-pinned; the other vehicle classes remain
-  // engine estimates. Not all-inclusive: toll, AP permit and bata apply.
+  // Owner-confirmed 2026-09-24 (final SUV matrix). CITY-ORIGIN Chennai →
+  // Tirupati (160 km), a SEPARATE product from Chennai Airport → Tirupati.
+  // Only the SUV (Ertiga/Carens) category is owner-pinned; the other vehicle
+  // classes remain engine estimates. Not all-inclusive: toll, AP permit and
+  // bata apply.
   CHENNAI_TIRUPATI: {
-    suv: { fare: 6700, verifiedAt: CITY_TIRUPATI_CONFIRMED_AT, evidence: CITY_TIRUPATI_EVIDENCE }
+    suv: { fare: 5800, verifiedAt: CITY_TIRUPATI_CONFIRMED_AT, evidence: CITY_TIRUPATI_EVIDENCE }
+  },
+  // Owner-confirmed 2026-09-24 (final SUV matrix). CITY-ORIGIN Chennai →
+  // Tirumala (180 km), SEPARATE from Chennai Airport → Tirumala.
+  CHENNAI_TIRUMALA: {
+    suv: { fare: 6300, verifiedAt: CITY_TIRUPATI_CONFIRMED_AT, evidence: CITY_TIRUPATI_EVIDENCE }
   }
 };
 var PUBLISHED_DISTANCES = {
   CHENNAI_PONDICHERRY: 150,
   CHENNAI_AIRPORT_SRI_CITY: 90,
-  // Owner-confirmed 2026-09-24. Airport-origin routes; kept separate from the
-  // city-origin CHENNAI_TIRUPATI leg (140 km).
+  // Owner-confirmed 2026-09-24. Airport-origin routes; kept as separate route
+  // identities from the city-origin legs even though the distances match.
   CHENNAI_AIRPORT_TIRUPATI: 160,
   CHENNAI_AIRPORT_TIRUMALA: 180,
-  // Owner-confirmed: city-origin Chennai → Tirupati leg.
-  CHENNAI_TIRUPATI: 140,
+  // Owner-confirmed 2026-09-24 (final matrix). City-origin legs.
+  CHENNAI_TIRUPATI: 160,
+  CHENNAI_TIRUMALA: 180,
   // Owner-confirmed 2026-08-25. Resolves the 45 km vs 305 km conflict in
   // favour of 305 km (Public AI/GEO/AEO Fact Consistency Audit v1.0).
   CHENNAI_HOSUR: 305

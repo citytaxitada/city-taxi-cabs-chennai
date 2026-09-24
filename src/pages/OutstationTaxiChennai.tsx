@@ -153,7 +153,7 @@ const OutstationTaxiChennai = () => {
   const popularRoutes = [
     { name: "Chennai to Bangalore", distance: "350 km", fare: "₹6,500+", link: "/chennai-to-bangalore-taxi" },
     { name: "Chennai to Pondicherry", distance: "150 km", fare: "₹3,200", link: "/chennai-to-pondicherry-taxi" },
-    { name: "Chennai to Tirupati", distance: "140 km", fare: "₹3,500+", link: "/chennai-to-tirupati-taxi" },
+    { name: "Chennai to Tirupati", distance: "160 km", fare: "₹3,500+", link: "/chennai-to-tirupati-taxi" },
     { name: "Chennai to Coimbatore", distance: "510 km", fare: "₹9,000+", link: "/routes" },
     { name: "Chennai to Madurai", distance: "460 km", fare: "₹8,500+", link: "/routes" },
     { name: "Chennai to Ooty", distance: "560 km", fare: "₹9,500+", link: "/routes" },

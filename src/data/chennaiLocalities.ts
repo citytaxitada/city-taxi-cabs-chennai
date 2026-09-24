@@ -32,7 +32,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "VR Mall Anna Nagar"
     ],
     popularRoutes: [
-      { destination: "Tirupati", distance: "140 km", fare: "₹3,500" },
+      { destination: "Tirupati", distance: "160 km", fare: "₹3,500" },
       { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" },
       { destination: "Bangalore", distance: "350 km", fare: "₹6,800" },
       { destination: "Vellore", distance: "145 km", fare: "₹2,800" }
@@ -64,7 +64,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
       { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" },
       { destination: "Mahabalipuram", distance: "60 km", fare: "₹1,500" },
       { destination: "Kanchipuram", distance: "75 km", fare: "₹1,800" },
-      { destination: "Tirupati", distance: "140 km", fare: "₹3,400" }
+      { destination: "Tirupati", distance: "160 km", fare: "₹3,400" }
     ],
     faqs: [
       { question: "What is the best cab service in T. Nagar for outstation trips?", answer: "City Cabs offers the most reliable outstation service from T. Nagar with transparent pricing, verified drivers, and 24/7 availability." },
@@ -294,7 +294,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     ],
     popularRoutes: [
       { destination: "Chennai Airport", distance: "18 km", fare: "₹650" },
-      { destination: "Tirupati", distance: "140 km", fare: "₹3,400" },
+      { destination: "Tirupati", distance: "160 km", fare: "₹3,400" },
       { destination: "Pondicherry", distance: "165 km", fare: "₹3,200" },
       { destination: "Bangalore", distance: "355 km", fare: "₹6,800" }
     ],
@@ -355,7 +355,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Basin Bridge"
     ],
     popularRoutes: [
-      { destination: "Tirupati", distance: "140 km", fare: "₹3,300" },
+      { destination: "Tirupati", distance: "160 km", fare: "₹3,300" },
       { destination: "Srikalahasti", distance: "115 km", fare: "₹2,800" },
       { destination: "Chennai Airport", distance: "25 km", fare: "₹900" },
       { destination: "Nellore", distance: "180 km", fare: "₹4,300" }
@@ -442,7 +442,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Ambattur Industrial Estate"
     ],
     popularRoutes: [
-      { destination: "Tirupati", distance: "140 km", fare: "₹3,400" },
+      { destination: "Tirupati", distance: "160 km", fare: "₹3,400" },
       { destination: "Vellore", distance: "130 km", fare: "₹2,700" },
       { destination: "Chennai Airport", distance: "20 km", fare: "₹750" },
       { destination: "Bangalore", distance: "340 km", fare: "₹6,500" }
@@ -678,7 +678,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Mandaveli"
     ],
     popularRoutes: [
-      { destination: "Tirupati", distance: "140 km", fare: "₹3,400" },
+      { destination: "Tirupati", distance: "160 km", fare: "₹3,400" },
       { destination: "Mahabalipuram", distance: "55 km", fare: "₹1,400" },
       { destination: "Chennai Airport", distance: "15 km", fare: "₹600" },
       { destination: "Pondicherry", distance: "155 km", fare: "₹3,200" }
@@ -708,7 +708,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     ],
     popularRoutes: [
       { destination: "Chennai Airport", distance: "15 km", fare: "₹550" },
-      { destination: "Tirupati", distance: "140 km", fare: "₹3,500" },
+      { destination: "Tirupati", distance: "160 km", fare: "₹3,500" },
       { destination: "Bangalore", distance: "350 km", fare: "₹6,700" },
       { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" }
     ],
@@ -767,7 +767,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     popularRoutes: [
       { destination: "Chennai Airport", distance: "14 km", fare: "₹550" },
       { destination: "Pondicherry", distance: "155 km", fare: "₹3,200" },
-      { destination: "Tirupati", distance: "140 km", fare: "₹3,400" },
+      { destination: "Tirupati", distance: "160 km", fare: "₹3,400" },
       { destination: "Rameshwaram", distance: "550 km", fare: "₹10,500" }
     ],
     faqs: [
@@ -796,7 +796,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "100 Feet Road"
     ],
     popularRoutes: [
-      { destination: "Tirupati", distance: "140 km", fare: "₹3,400" },
+      { destination: "Tirupati", distance: "160 km", fare: "₹3,400" },
       { destination: "Chennai Airport", distance: "12 km", fare: "₹500" },
       { destination: "Palani", distance: "350 km", fare: "₹6,800" },
       { destination: "Bangalore", distance: "340 km", fare: "₹6,500" }
@@ -827,7 +827,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     popularRoutes: [
       { destination: "Chennai Airport", distance: "13 km", fare: "₹500" },
       { destination: "Pondicherry", distance: "155 km", fare: "₹3,200" },
-      { destination: "Tirupati", distance: "140 km", fare: "₹3,400" },
+      { destination: "Tirupati", distance: "160 km", fare: "₹3,400" },
       { destination: "Ooty", distance: "530 km", fare: "₹9,500" }
     ],
     faqs: [
@@ -884,7 +884,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     ],
     popularRoutes: [
       { destination: "Chennai Airport", distance: "18 km", fare: "₹700" },
-      { destination: "Tirupati", distance: "140 km", fare: "₹3,300" },
+      { destination: "Tirupati", distance: "160 km", fare: "₹3,300" },
       { destination: "Vellore", distance: "125 km", fare: "₹2,600" },
       { destination: "Bangalore", distance: "335 km", fare: "₹6,400" }
     ],

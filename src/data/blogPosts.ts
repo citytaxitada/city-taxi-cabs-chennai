@@ -58,7 +58,7 @@ export const blogPosts: BlogPost[] = [
       'Shortest trip: Mahabalipuram (58 km, 1h 15m) — UNESCO Shore Temple + beach combo',
       'Most popular weekender: Pondicherry (150 km via ECR, 3.5h) — French Quarter, Auroville, Promenade',
       'Best hill station under 4 hrs: Yelagiri (235 km, 4h) — small but cool, family-friendly',
-      'Best spiritual day-trip: Tirupati (140 km, 3h) — Lord Venkateswara darshan',
+      'Best spiritual day-trip: Tirupati (160 km, 3h) — Lord Venkateswara darshan',
       'One-way sedan fares range ₹1,200 (Mahabalipuram) to ₹6,500 (Yelagiri); SUVs add ~40%',
     ],
     sections: [
@@ -82,7 +82,7 @@ export const blogPosts: BlogPost[] = [
         heading: '3. Tirupati — Lord Venkateswara temple darshan',
         id: 'tirupati',
         body: [
-          'At 140 km (3 hours) on the GST/NH16 corridor, Tirupati is the most-booked single-day religious trip from Chennai. The Tirumala temple is reached by a 22-km uphill drive from Tirupati town (additional 45 minutes). Most pilgrims book ₹300 SeegHra Darshan online tickets and aim for the 4 AM darshan slot.',
+          'At 160 km (3 hours) on the GST/NH16 corridor, Tirupati is the most-booked single-day religious trip from Chennai. The Tirumala temple is reached by a 22-km uphill drive from Tirupati town (additional 45 minutes). Most pilgrims book ₹300 SeegHra Darshan online tickets and aim for the 4 AM darshan slot.',
           'Cab packages typically include Chennai pickup at midnight, Tirumala darshan by morning, and return by evening (16-18 hour day). Sedan package ₹4,500–₹5,500, SUV ₹6,500–₹7,500. Book a vehicle with experienced ghat-driving chauffeurs — the Tirumala ghat road has 24 hairpin bends.',
         ],
       },
@@ -340,7 +340,7 @@ export const blogPosts: BlogPost[] = [
     intro:
       'A same-day Chennai-to-Tirupati pilgrimage is the most-booked outstation cab package in South India — over 18,000 City Cabs trips a year. With the right planning (correct darshan slot, smart departure time, ghat-experienced driver), you can leave Chennai at midnight, complete Lord Venkateswara darshan by 9 AM, visit Padmavathi Temple and Govindaraja Swamy Temple in town, and be back home by 8 PM. This guide walks through every step.',
     tldr: [
-      'Total distance: 140 km Chennai to Tirupati town + 22 km uphill to Tirumala',
+      'Total distance: 160 km Chennai to Tirupati town + 22 km uphill to Tirumala',
       'Best departure window: 11 PM to 1 AM (Chennai pickup)',
       'Book ₹300 Special Entry Darshan online about three months in advance',
       'Sedan one-day package ₹4,500; SUV ₹6,500 — toll, bata, AP permit included',
@@ -351,7 +351,7 @@ export const blogPosts: BlogPost[] = [
         'Visit ttdevasthanams.ap.gov.in, the only official TTD booking portal. Create a TTD login. Book ₹300 Special Entry Darshan (SED) tickets for your chosen date — the quota is released roughly three months ahead and is sold online only. SED tickets get you through Tirumala darshan in 2–4 hours vs 8–12 hours for free Sarva Darshan. Each ticket needs the pilgrim\'s name + Aadhaar/passport number. Carry the printed ticket and ID on the day.',
       ] },
       { heading: 'Step 2 — Choose your route (NH16 vs Tiruttani-Tirupati)', id: 'route-choice', body: [
-        'Main route: Chennai → NH16 → Naidupet → Renigunta → Tirupati (140 km, 2h 45m). This is the standard cab route — wide divided highway, all-night truck traffic, fuel stations every 30 km. Alternate route: Chennai → Tiruttani → Puttur → Tirupati (160 km, 3h 30m). Slightly longer and slower but lets you stop at Tiruttani Murugan Temple en route — adds 45 minutes for a quick darshan there.',
+        'Main route: Chennai → NH16 → Naidupet → Renigunta → Tirupati (160 km, about 3h). This is the standard cab route — wide divided highway, all-night truck traffic, fuel stations every 30 km. Alternate route: Chennai → Tiruttani → Puttur → Tirupati (160 km, 3h 30m). Slightly longer and slower but lets you stop at Tiruttani Murugan Temple en route — adds 45 minutes for a quick darshan there.',
       ] },
       { heading: 'Step 3 — Pick the right departure time', id: 'departure', body: [
         'For 5 AM Tirumala darshan: depart Chennai 11 PM. Reach Tirupati 2 AM, ghat road climb takes 45 min, reach Tirumala 3 AM, queue starts at 3:30 AM for 5 AM slot. For 9 AM darshan: depart Chennai 2 AM, reach Tirumala 5:30 AM. Avoid daytime ghat-road travel — it gets crowded with private buses and slows the climb to 90+ minutes.',
