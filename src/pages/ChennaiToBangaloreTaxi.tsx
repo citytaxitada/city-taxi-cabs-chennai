@@ -22,7 +22,7 @@ const ChennaiToBangaloreTaxi = () => {
       faqs={[
         {
           question: "What is the cab fare from Chennai to Bangalore?",
-          answer: "Chennai to Bangalore cab fare starts from ₹6,500 for Sedan (Swift Dzire), ₹8,600 for SUV (Innova Crysta), and ₹21,500 for Tempo Traveller. Toll charges (₹500-600) and driver bata (₹400) are additional."
+          answer: "Chennai to Bangalore cab fare starts from ₹6,500 for Sedan (Swift Dzire), ₹8,600 for SUV (Innova Crysta), and ₹21,500 for Tempo Traveller. Toll charges (₹500-600) and driver bata (₹500–₹700) are additional."
         },
         {
           question: "How long does Chennai to Bangalore cab take?",

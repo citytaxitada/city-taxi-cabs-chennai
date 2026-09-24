@@ -23,7 +23,7 @@ const ChennaiToTirupatiCab = () => {
       faqs={[
         {
           question: "What is the cab fare from Chennai to Tirupati?",
-          answer: "Chennai to Tirupati cab fare starts from ₹3,500 for Sedan, ₹6,700 for SUV, and ₹15,700 for Tempo Traveller. Additional charges include toll (₹500-700), AP permit (₹500), and driver bata (₹400/day)."
+          answer: "Chennai to Tirupati cab fare starts from ₹3,500 for Sedan, ₹6,700 for SUV, and ₹15,700 for Tempo Traveller. Additional charges include toll (₹500-700), AP permit (₹500), and driver bata (₹500/day sedan, ₹600/day SUV)."
         },
         {
           question: "How long does it take to reach Tirupati from Chennai?",

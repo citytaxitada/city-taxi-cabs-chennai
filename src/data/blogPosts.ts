@@ -182,14 +182,14 @@ export const blogPosts: BlogPost[] = [
       'Outstation cab travel from Chennai has become the default choice for families, corporate groups and pilgrims heading to Tirupati, Pondicherry, Bangalore, Madurai, Coimbatore and dozens of smaller destinations across Tamil Nadu, Andhra Pradesh and Karnataka. But fare confusion, last-minute cancellations and unfamiliar terms like "driver bata" and "minimum kilometres" trip up first-time bookers. This guide covers the 12 most important things to know before you book.',
     tldr: [
       'One-way drop = pay only outbound km (cheapest for one-direction trips)',
-      'Round-trip = ₹13–18/km × actual km + driver bata (₹400–500/night)',
+      'Round-trip = ₹13–18/km × actual km + driver bata (₹500–₹700/night)',
       'Round-trip has a 250 km/day minimum charge even if you drive less',
       'Tolls are usually charged separately at actual cost',
       'Best departure times: 5–7 AM for hill stations, post-midnight for Tirupati',
     ],
     sections: [
       { heading: '1. Understand the two fare models', id: 'fare-models', body: [
-        'There are exactly two outstation fare structures: one-way drop and round-trip. One-way means the cab drops you and returns empty — you only pay for the outbound km plus toll. Round-trip means the same vehicle waits and returns with you — charged per km of total distance with a minimum 250 km/day and a driver bata of ₹400–500 per night halt. For a single-direction trip (e.g. flying back), always pick one-way; it saves 40–50%.',
+        'There are exactly two outstation fare structures: one-way drop and round-trip. One-way means the cab drops you and returns empty — you only pay for the outbound km plus toll. Round-trip means the same vehicle waits and returns with you — charged per km of total distance with a minimum 250 km/day and a driver bata of ₹500–500 per night halt. For a single-direction trip (e.g. flying back), always pick one-way; it saves 40–50%.',
       ] },
       { heading: '2. Know the per-km rates by vehicle', id: 'per-km-rates', body: [
         'Sedan (Swift Dzire, Etios, Honda Amaze): ₹14/km outstation. SUV (Innova Crysta, Ertiga, Kia Carens): ₹18/km. Maxi-Cab / Tempo Traveller 12-seater: ₹22/km. These rates are inclusive of fuel, driver salary and basic maintenance — they DO NOT include tolls (paid at actuals) or, on round trips, driver bata.',
@@ -231,7 +231,7 @@ export const blogPosts: BlogPost[] = [
       { question: 'Is driver bata mandatory?', answer: 'Yes — for any trip with an overnight halt, ₹400 per night is paid to the driver for food and accommodation. It is industry-standard across South India.' },
       { question: 'Can I extend my trip mid-journey?', answer: 'Yes. Call our 24/7 helpline; we recalculate fare on the spot and SMS the revised quote. Extensions are charged at the same per-km rate.' },
       { question: 'What if my flight is delayed for an airport drop?', answer: 'Complimentary waiting is 30 minutes for domestic arrivals and 60 minutes for international arrivals. Beyond that, ₹150/hour waiting charge applies. Notify us via WhatsApp the moment you know about the delay.' },
-      { question: 'Are inter-state permits handled by the cab company?', answer: 'Yes. For Andhra Pradesh, Karnataka and Pondicherry runs, City Cabs procures and pre-pays the permit (₹400–700 included in your quote).' },
+      { question: 'Are inter-state permits handled by the cab company?', answer: 'Yes. For Andhra Pradesh, Karnataka and Pondicherry runs, City Cabs procures and pre-pays the permit (₹500–₹700 included in your quote).' },
       { question: 'How early should I book an outstation cab?', answer: '24 hours ahead for standard trips; 3–5 days ahead for long weekends, Tirupati Brahmotsavam dates, or 12-seat Tempo Travellers.' },
     ],
     relatedRoutes: [
@@ -524,7 +524,7 @@ export const blogPosts: BlogPost[] = [
       ] },
       { heading: 'How City Cabs Chennai gets you to Pondicherry safely', id: 'safe-cab', body: [
         'The ECR (East Coast Road) Chennai → Pondicherry run is 150 km and takes ~3.5 hours with a single coffee halt at Mamallapuram or Marakkanam. City Cabs has been running this route since 2014 with verified, background-checked drivers, GPS-tracked vehicles and a 24/7 dispatch desk on +91 84282 97982.',
-        'Fixed one-way fares with no hidden charges: Sedan (Dzire/Etios/Aura/Xcent) ₹3,000+; SUV (Ertiga/Innova/Crysta/Rumion) ₹4,500; 12–14 seater Tempo Traveller ₹11,600. Tolls (~₹150) and driver bata (₹400 for overnight halt) are billed transparently — not bundled into a surge price.',
+        'Fixed one-way fares with no hidden charges: Sedan (Dzire/Etios/Aura/Xcent) ₹3,000+; SUV (Ertiga/Innova/Crysta/Rumion) ₹4,500; 12–14 seater Tempo Traveller ₹11,600. Tolls (~₹150) and driver bata (₹500–₹700 per overnight halt) are billed transparently — not bundled into a surge price.',
         'Female travellers and families: female-passenger safe-drop confirmation call, child booster seat on request, live GPS share with up to 3 family members, and a "panic" hotline answered in under 60 seconds. We have driven thousands of solo women travellers and Krea/IFMR alumni weekenders on this corridor with a zero-incident record. Book a one-way drop, a round-trip with overnight halt, or a 2-day local package once you arrive in Pondy — City Cabs Chennai will take you there safely, on time and with the care that turns a trip into a memorable moment.',
       ] },
     ],
