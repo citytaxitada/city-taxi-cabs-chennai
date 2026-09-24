@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { CANCELLATION_SUMMARY } from "@/data/cancellationPolicy";
 import { serializeGraph } from "@/lib/schemaSerializer";
 
 const faqCategories = [
