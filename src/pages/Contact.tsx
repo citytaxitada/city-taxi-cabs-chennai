@@ -172,26 +172,6 @@ export default function Contact() {
       },
       {
         "@type": "LocalBusiness",
-        "@id": "https://cabschennai.in/#localbusiness-gummidipoondi",
-        "name": "City Cabs Chennai - Gummidipoondi Branch",
-        "telephone": "+918428297982",
-        "email": "booking@cabschennai.in",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "#4/99, K.A.T Complex, Apple Scans, GNT Road",
-          "addressLocality": "Gummidipoondi",
-          "addressRegion": "Thiruvallur, Tamil Nadu",
-          "postalCode": "601201",
-          "addressCountry": "IN"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": "13.4067",
-          "longitude": "80.1095"
-        }
-      },
-      {
-        "@type": "LocalBusiness",
         "@id": "https://cabschennai.in/#localbusiness-sricity",
         "name": "City Cabs Chennai - Sri City Branch",
         "telephone": "+918428297982",
