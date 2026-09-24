@@ -139,7 +139,9 @@ export const ConfirmationModal = ({
           {/* PROMINENT Estimated Fare with Vehicle Type */}
           {quotedPrice && quotedPrice > 0 && (
             <div className="bg-gradient-to-r from-primary via-primary/90 to-secondary/80 rounded-xl p-5 text-center shadow-lg">
-              <p className="text-[11px] text-white/80 uppercase tracking-wider mb-1">Estimated Fare</p>
+              <p className="text-[11px] text-white/80 uppercase tracking-wider mb-1">
+                {allInclusive ? 'All-Inclusive Fare' : 'Estimated Fare'}
+              </p>
               <p className="text-4xl font-extrabold text-white">
                 ₹{quotedPrice.toLocaleString('en-IN')}
               </p>
@@ -147,7 +149,7 @@ export const ConfirmationModal = ({
                 <p className="text-sm text-white/90 font-medium mt-1">{vehicleType}</p>
               )}
               <p className="text-[9px] text-white/60 mt-3 leading-tight max-w-[280px] mx-auto">
-                *Toll, Parking, Interstate Permit, Heavy Luggage, Rooftop Carrier & Waiting Charges are not included.
+                {inclusionNote}
               </p>
             </div>
           )}
