@@ -194,7 +194,7 @@ export const PUBLISHED_PINS: Record<
     crysta: { fare: 5500, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE },
   },
   // Owner-confirmed 2026-09-24. One-way airport transfer, fare inclusive of all
-  // charges. DISTINCT from the city-origin Chennai → Tirupati route (140 km).
+  // charges. DISTINCT from the city-origin Chennai → Tirupati route (160 km).
   CHENNAI_AIRPORT_TIRUPATI: {
     sedan: { fare: 3500, verifiedAt: AIRPORT_TIRU_CONFIRMED_AT, evidence: AIRPORT_TIRU_EVIDENCE },
     suv: { fare: 5800, verifiedAt: AIRPORT_TIRU_CONFIRMED_AT, evidence: AIRPORT_TIRU_EVIDENCE },
@@ -209,17 +209,26 @@ export const PUBLISHED_PINS: Record<
     crysta: { fare: 9520, verifiedAt: AIRPORT_TIRU_CONFIRMED_AT, evidence: AIRPORT_TIRU_EVIDENCE },
     tempo: { fare: 15550, verifiedAt: AIRPORT_TIRU_CONFIRMED_AT, evidence: AIRPORT_TIRU_EVIDENCE },
   },
-  // Owner-confirmed 2026-09-24. CITY-ORIGIN Chennai → Tirupati (140 km), a
-  // SEPARATE product from Chennai Airport → Tirupati (160 km). Only the SUV
-  // (Ertiga/Carens) category is owner-pinned; the other vehicle classes remain
-  // engine estimates. Not all-inclusive: toll, AP permit and bata apply.
+  // Owner-confirmed 2026-09-24 (final SUV matrix). CITY-ORIGIN Chennai →
+  // Tirupati (160 km), a SEPARATE product from Chennai Airport → Tirupati.
+  // Only the SUV (Ertiga/Carens) category is owner-pinned; the other vehicle
+  // classes remain engine estimates. Not all-inclusive: toll, AP permit and
+  // bata apply.
   CHENNAI_TIRUPATI: {
-    suv: { fare: 6700, verifiedAt: CITY_TIRUPATI_CONFIRMED_AT, evidence: CITY_TIRUPATI_EVIDENCE },
+    suv: { fare: 5800, verifiedAt: CITY_TIRUPATI_CONFIRMED_AT, evidence: CITY_TIRUPATI_EVIDENCE },
+  },
+  // Owner-confirmed 2026-09-24 (final SUV matrix). CITY-ORIGIN Chennai →
+  // Tirumala (180 km), SEPARATE from Chennai Airport → Tirumala.
+  CHENNAI_TIRUMALA: {
+    suv: { fare: 6300, verifiedAt: CITY_TIRUPATI_CONFIRMED_AT, evidence: CITY_TIRUPATI_EVIDENCE },
   },
 };
 
 /** Owner confirmation stamp for the city-origin Chennai → Tirupati SUV fare. */
-export const CITY_TIRUPATI_SUV_FARE = 6700;
+export const CITY_TIRUPATI_SUV_FARE = 5800;
+
+/** Owner confirmation stamp for the city-origin Chennai → Tirumala SUV fare. */
+export const CITY_TIRUMALA_SUV_FARE = 6300;
 
 
 /** Owner confirmation stamp for the two pinned airport → Tirupati/Tirumala routes. */
@@ -235,12 +244,13 @@ export const OWNER_CONFIRMED_AT_VALUE = "2026-08-23";
 export const PUBLISHED_DISTANCES: Record<string, number> = {
   CHENNAI_PONDICHERRY: 150,
   CHENNAI_AIRPORT_SRI_CITY: 90,
-  // Owner-confirmed 2026-09-24. Airport-origin routes; kept separate from the
-  // city-origin CHENNAI_TIRUPATI leg (140 km).
+  // Owner-confirmed 2026-09-24. Airport-origin routes; kept as separate route
+  // identities from the city-origin legs even though the distances match.
   CHENNAI_AIRPORT_TIRUPATI: 160,
   CHENNAI_AIRPORT_TIRUMALA: 180,
-  // Owner-confirmed: city-origin Chennai → Tirupati leg.
-  CHENNAI_TIRUPATI: 140,
+  // Owner-confirmed 2026-09-24 (final matrix). City-origin legs.
+  CHENNAI_TIRUPATI: 160,
+  CHENNAI_TIRUMALA: 180,
 
   // Owner-confirmed 2026-08-25. Resolves the 45 km vs 305 km conflict in
   // favour of 305 km (Public AI/GEO/AEO Fact Consistency Audit v1.0).
