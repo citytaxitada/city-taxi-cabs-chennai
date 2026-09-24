@@ -10,6 +10,7 @@ import sedanImage from "@/assets/sedan-hyundai-aura.webp";
 import suvImage from "@/assets/suv-crysta-white.webp";
 import maxiCabImage from "@/assets/maxicab-tempo-traveller.webp";
 import { calculateFare, isInterstateTrip, type FareBreakdown } from "@/lib/pricing";
+import { pinnedFareFor } from "@/lib/pinnedFare";
 import { InterstateNoticeBanner } from "@/components/InterstateNoticeBanner";
 
 interface Vehicle {
@@ -89,6 +90,9 @@ export const QuotationModal = ({
   };
 
   const exceedsCapacity = (vehiclePax: number) => adults > vehiclePax;
+
+  const getPinned = (vehicleType: string) =>
+    pinnedFareFor(pickup, dropoff, vehicleType, serviceType);
 
   const getBreakdown = (vehicleType: string): FareBreakdown =>
     calculateFare({
@@ -226,12 +230,26 @@ export const QuotationModal = ({
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mt-4">
             {vehicles.map((vehicle) => {
-              const breakdown = getBreakdown(vehicle.vehicle_type);
+              const engineBreakdown = getBreakdown(vehicle.vehicle_type);
+              const pinned = getPinned(vehicle.vehicle_type);
+              const breakdown: FareBreakdown = pinned
+                ? {
+                    ...engineBreakdown,
+                    total: pinned.total,
+                    perKm: 0,
+                    driverBata: 0,
+                    tollEstimate: 0,
+                    billableKm: pinned.distanceKm ?? engineBreakdown.billableKm,
+                    formula: `Owner-published fixed one-way fare (${pinned.distanceKm ?? engineBreakdown.billableKm} km) — fare inclusive of all charges`,
+                  }
+                : engineBreakdown;
               const quotedPrice = breakdown.total;
               const isExpanded = expandedInclusions === vehicle.id;
               const isBreakdownOpen = showBreakdown === vehicle.id;
               const inclusions = getVehicleInclusions(vehicle.vehicle_type);
-              const exclusions = getVehicleExclusions(vehicle.vehicle_type);
+              const exclusions = pinned?.allInclusive
+                ? []
+                : getVehicleExclusions(vehicle.vehicle_type);
               const isOverCapacity = exceedsCapacity(vehicle.pax);
               const seats = VEHICLE_SEATS[vehicle.vehicle_type] || vehicle.pax;
               const bootSpace = BOOT_SPACE[vehicle.vehicle_type];
@@ -321,6 +339,13 @@ export const QuotationModal = ({
                         </ul>
                       </div>
 
+                      {pinned?.allInclusive && (
+                        <p className="text-[10px] sm:text-xs text-green-700 dark:text-green-400">
+                          Fare inclusive of all charges — toll, permit, GST, parking and driver bata included.
+                        </p>
+                      )}
+
+                      {exclusions.length > 0 && (
                       <div>
                         <h4 className="font-semibold text-xs mb-1.5 text-red-600">✗ Excluded</h4>
                         <ul className="space-y-0.5">
@@ -332,6 +357,7 @@ export const QuotationModal = ({
                           ))}
                         </ul>
                       </div>
+                      )}
                     </CollapsibleContent>
                   </Collapsible>
 

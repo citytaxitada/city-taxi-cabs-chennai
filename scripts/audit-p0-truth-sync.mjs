@@ -157,6 +157,8 @@ requires('6b. eeatFacts consumes the canonical waiting policy', 'src/data/eeatFa
     const map = {
       CHENNAI_PONDICHERRY: /pondicherr|puducherr|pondy/i,
       CHENNAI_AIRPORT_SRI_CITY: /sri\\?\s*s?\*?city|sri\s*city/i,
+      CHENNAI_AIRPORT_TIRUPATI: /tirupat/i,
+      CHENNAI_AIRPORT_TIRUMALA: /tirumala/i,
     };
     const unmirrored = routes.filter((r) => !map[r] || !map[r].test(inclusion));
     if (unmirrored.length) failures.push(`7. inclusionCopy.ts does not mirror ALL_INCLUSIVE_ROUTES: ${unmirrored.join(', ')}`);
@@ -188,6 +190,69 @@ requires('8. llms.txt states the verified operating facts', 'public/llms.txt', [
   if (dupes.length) failures.push(`9. Duplicate WebSite/WebPage @id in a single file:\n    ${dupes.join('\n    ')}`);
   else notes.push('OK  9. No file declares a duplicate #website / #webpage node');
 }
+
+// 10. Pinned airport → Tirupati / Tirumala published fares -----------------
+requires('10. canonicalFacts pins Chennai Airport → Tirupati (160 km) and → Tirumala (180 km)', 'src/data/canonicalFacts.ts', [
+  /CHENNAI_AIRPORT_TIRUPATI:\s*\{[\s\S]*?sedan:\s*\{\s*fare:\s*3500/,
+  /CHENNAI_AIRPORT_TIRUPATI:\s*\{[\s\S]*?suv:\s*\{\s*fare:\s*5800/,
+  /CHENNAI_AIRPORT_TIRUPATI:\s*\{[\s\S]*?crysta:\s*\{\s*fare:\s*9050/,
+  /CHENNAI_AIRPORT_TIRUPATI:\s*\{[\s\S]*?tempo:\s*\{\s*fare:\s*14050/,
+  /CHENNAI_AIRPORT_TIRUMALA:\s*\{[\s\S]*?sedan:\s*\{\s*fare:\s*4200/,
+  /CHENNAI_AIRPORT_TIRUMALA:\s*\{[\s\S]*?suv:\s*\{\s*fare:\s*6300/,
+  /CHENNAI_AIRPORT_TIRUMALA:\s*\{[\s\S]*?crysta:\s*\{\s*fare:\s*9520/,
+  /CHENNAI_AIRPORT_TIRUMALA:\s*\{[\s\S]*?tempo:\s*\{\s*fare:\s*15550/,
+  /CHENNAI_AIRPORT_TIRUPATI:\s*160,/,
+  /CHENNAI_AIRPORT_TIRUMALA:\s*180,/,
+  /ALL_INCLUSIVE_ROUTES[\s\S]*?"CHENNAI_AIRPORT_TIRUPATI"/,
+  /ALL_INCLUSIVE_ROUTES[\s\S]*?"CHENNAI_AIRPORT_TIRUMALA"/,
+  /PUBLISHED_FIXED_ONE_WAY_ROUTES[\s\S]*?"CHENNAI_AIRPORT_TIRUPATI"/,
+  /PUBLISHED_FIXED_ONE_WAY_ROUTES[\s\S]*?"CHENNAI_AIRPORT_TIRUMALA"/,
+]);
+
+// 11. Waiting overage rates -------------------------------------------------
+requires('11. airportFacts publishes hourly waiting overage rates', 'src/data/airportFacts.ts', [
+  /extraWaitSedan: '₹150 per hour'/,
+  /extraWaitSuv: '₹200 per hour'/,
+  /extraWaitCrysta: '₹200 per hour'/,
+  /extraWaitTempo: null/,
+]);
+
+banned('12. No obsolete airport waiting overage or Tempo waiting rate', [
+  /₹100 per 30 minutes/,
+  /extraWaitTempo:\s*'/,
+]);
+
+// 13. Stale airport → Tirupati values --------------------------------------
+banned('13. No stale Chennai Airport → Tirupati distance or fare', [
+  /Airport[^\n]{0,60}Tirupati[^\n]{0,80}135 km/i,
+  /135 km[^\n]{0,80}Airport[^\n]{0,60}Tirupati/i,
+  /Airport[^\n]{0,60}Tirupati[^\n]{0,80}₹3,800/i,
+  /₹1,960/,
+]);
+
+// 14. Public surfaces carry the pinned airport fares ------------------------
+requires('14. llms.txt publishes the pinned airport routes', 'public/llms.txt', [
+  /Chennai Airport → Tirupati \(160 km, one way — Sedan ₹3,500, SUV Ertiga\/Carens ₹5,800, Innova Crysta ₹9,050, Tempo Traveller ₹14,050\)/,
+  /Chennai Airport → Tirumala \(180 km, one way — Sedan ₹4,200, SUV Ertiga\/Carens ₹6,300, Innova Crysta ₹9,520, Tempo Traveller ₹15,550\)/,
+  /₹150 per hour for sedans, ₹200 per hour for SUVs and ₹200 per hour for an Innova Crysta/,
+  /Chennai city → Tirupati \(140 km\) is a different product/,
+]);
+
+requires('15. Airport hub page publishes the pinned fares', 'src/pages/AirportTransfers.tsx', [
+  /Chennai Airport \(MAA\) to Tirupati is 160 km, one way/,
+  /Chennai Airport \(MAA\) to Tirumala is 180 km, one way/,
+  /PINNED_AIRPORT_ROUTES/,
+]);
+
+requires('16. Prerendered HTML carries the pinned airport route facts', 'scripts/vite-plugin-prerender.mjs', [
+  /Chennai Airport → Tirupati: 160 km/,
+  /Chennai Airport → Tirumala: 180 km/,
+]);
+
+requires('17. Booking copy treats the pinned airport routes as all-inclusive', 'src/data/inclusionCopy.ts', [
+  /tirupat\[hi\]i\?/,
+  /tirumala/,
+]);
 
 // ── Report ────────────────────────────────────────────────────────────────
 console.log('\nP0/P1 TRUTH-SYNC REGRESSION GUARD\n' + '='.repeat(60));

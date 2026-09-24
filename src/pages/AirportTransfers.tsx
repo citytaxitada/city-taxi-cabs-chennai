@@ -17,6 +17,9 @@ import { airportIntent } from "@/data/clusterQueryIntent";
 import { buildGbpLocalBusiness } from "@/lib/gbpLocalBusiness";
 import { AIRPORT_ANSWERS } from "@/data/airportAnswers";
 import { serializeGraph } from "@/lib/schemaSerializer";
+import { PINNED_AIRPORT_ROUTES, pinnedAirportOffers } from "@/data/airportPinnedRoutes";
+import { MAA_WAITING_SUMMARY, MAA_WAITING_OVERAGE } from "@/data/airportFacts";
+import { CANCELLATION_SUMMARY } from "@/data/cancellationPolicy";
 const Footer = lazy(() => import("@/components/Footer"));
 
 interface District {
@@ -62,15 +65,28 @@ const AirportTransfers = () => {
   }, []);
 
   const popularRoutes = [
-    { from: "Chennai Airport", to: "Coimbatore", distance: "505 km", time: "8 hrs", price: "₹8,500" },
-    { from: "Chennai Airport", to: "Madurai", distance: "460 km", time: "7 hrs", price: "₹7,800" },
-    { from: "Chennai Airport", to: "Trichy", distance: "330 km", time: "5 hrs", price: "₹5,600" },
-    { from: "Chennai Airport", to: "Pondicherry", distance: "150 km", time: "3 hrs", price: "₹3,000" },
-    { from: "Chennai Airport", to: "Tirupati", distance: "135 km", time: "2.5 hrs", price: "₹3,500" },
-    { from: "Chennai Airport", to: "Vellore", distance: "145 km", time: "3 hrs", price: "₹2,600" },
+    { from: "Chennai Airport", to: "Coimbatore", distance: "505 km", time: "8 hrs", price: "₹8,500", published: false },
+    { from: "Chennai Airport", to: "Madurai", distance: "460 km", time: "7 hrs", price: "₹7,800", published: false },
+    { from: "Chennai Airport", to: "Trichy", distance: "330 km", time: "5 hrs", price: "₹5,600", published: false },
+    { from: "Chennai Airport", to: "Pondicherry", distance: "150 km", time: "3 hrs", price: "₹3,000", published: false },
+    { from: "Chennai Airport", to: "Tirupati", distance: "160 km", time: "3.5 hrs", price: "₹3,500", published: true },
+    { from: "Chennai Airport", to: "Tirumala", distance: "180 km", time: "4 hrs", price: "₹4,200", published: true },
+    { from: "Chennai Airport", to: "Vellore", distance: "145 km", time: "3 hrs", price: "₹2,600", published: false },
   ];
 
   const airportFaqs = [
+    {
+      question: "What is the Chennai Airport to Tirupati taxi fare?",
+      answer: "Chennai Airport (MAA) to Tirupati is 160 km, one way. Published one-way transfer fares: Sedan ₹3,500, SUV (Ertiga / Carens) ₹5,800, Innova Crysta ₹9,050 and Tempo Traveller ₹14,050. Fare inclusive of all charges."
+    },
+    {
+      question: "What is the Chennai Airport to Tirumala taxi fare?",
+      answer: "Chennai Airport (MAA) to Tirumala is 180 km, one way. Published one-way transfer fares: Sedan ₹4,200, SUV (Ertiga / Carens) ₹6,300, Innova Crysta ₹9,520 and Tempo Traveller ₹15,550. Fare inclusive of all charges."
+    },
+    {
+      question: "How long does City Cabs wait free of charge at Chennai Airport?",
+      answer: `${MAA_WAITING_SUMMARY} ${MAA_WAITING_OVERAGE}`
+    },
     {
       question: "How do I book a cab from Chennai Airport?",
       answer: "Book online at cabschennai.in or call +91 84282 97982. Provide your flight number, and we'll track it for on-time pickup at arrivals."
@@ -101,7 +117,7 @@ const AirportTransfers = () => {
     },
     {
       question: "Can I cancel or modify my airport transfer booking?",
-      answer: "Free cancellation up to 6 hours before pickup. 25% charge for 3-6 hours, 50% within 3 hours. Modifications are free up to 24 hours before."
+      answer: CANCELLATION_SUMMARY
     },
     {
       question: "Is Chennai Airport pickup available for international flights?",
@@ -223,6 +239,19 @@ const AirportTransfers = () => {
           }
         }))
       },
+      ...PINNED_AIRPORT_ROUTES.map((r) => ({
+        "@type": "Service",
+        "@id": `https://cabschennai.in/airport-transfers#${r.routeId.toLowerCase().replace(/_/g, "-")}`,
+        "name": `${r.origin} to ${r.destination} Taxi`,
+        "serviceType": "One-way airport transfer",
+        "description": r.answer,
+        "provider": { "@id": "https://cabschennai.in/#localbusiness" },
+        "areaServed": [
+          { "@type": "City", "name": "Chennai" },
+          { "@type": "City", "name": r.destination }
+        ],
+        "offers": pinnedAirportOffers(r)
+      })),
       {
         "@type": "Airport",
         "@id": "https://cabschennai.in/airport-transfers#airport",
@@ -366,6 +395,46 @@ const AirportTransfers = () => {
           </div>
         </section>
 
+        {/* Published airport transfer fares — canonical pinned routes */}
+        <section id="pinned-airport-fares" className="py-12" aria-labelledby="pinned-airport-fares-heading">
+          <div className="container mx-auto px-4 max-w-4xl">
+            <h2 id="pinned-airport-fares-heading" className="text-2xl font-bold mb-2">
+              Chennai Airport to Tirupati &amp; Tirumala — Published One-Way Fares
+            </h2>
+            <p className="text-muted-foreground mb-6">
+              Fixed published one-way transfer fares. Fare inclusive of all charges.
+            </p>
+            <div className="grid md:grid-cols-2 gap-4">
+              {PINNED_AIRPORT_ROUTES.map((r) => (
+                <Card key={r.routeId}>
+                  <CardHeader>
+                    <CardTitle className="text-lg">
+                      {r.origin} → {r.destination}
+                    </CardTitle>
+                    <p className="text-sm text-muted-foreground">
+                      {r.distanceText} · {r.tripType} · Fare inclusive of all charges
+                    </p>
+                  </CardHeader>
+                  <CardContent>
+                    <table className="w-full text-sm">
+                      <tbody>
+                        <tr className="border-b"><td className="py-2">Sedan</td><td className="py-2 text-right font-semibold">{r.sedanText}</td></tr>
+                        <tr className="border-b"><td className="py-2">SUV (Ertiga / Carens)</td><td className="py-2 text-right font-semibold">{r.suvText}</td></tr>
+                        <tr className="border-b"><td className="py-2">Innova Crysta</td><td className="py-2 text-right font-semibold">{r.crystaText}</td></tr>
+                        <tr><td className="py-2">Tempo Traveller</td><td className="py-2 text-right font-semibold">{r.tempoText}</td></tr>
+                      </tbody>
+                    </table>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+            <p className="text-sm text-muted-foreground mt-4">{MAA_WAITING_SUMMARY} {MAA_WAITING_OVERAGE}</p>
+            <p className="text-sm text-muted-foreground mt-2">
+              Book online, call <a className="underline" href="tel:+918428297982">+91 84282 97982</a> or message us on WhatsApp.
+            </p>
+          </div>
+        </section>
+
         {/* Popular Routes */}
         <section className="py-12">
           <div className="container mx-auto px-4">
@@ -384,7 +453,7 @@ const AirportTransfers = () => {
                     <div className="flex justify-between text-sm text-muted-foreground">
                       <span>{route.distance}</span>
                       <span>{route.time}</span>
-                      <span className="font-semibold text-primary">{route.price}+</span>
+                      <span className="font-semibold text-primary">{route.price}{route.published ? "" : "+"}</span>
                     </div>
                   </CardContent>
                 </Card>
