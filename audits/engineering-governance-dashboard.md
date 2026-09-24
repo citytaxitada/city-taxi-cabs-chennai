@@ -1,6 +1,6 @@
 # Engineering Governance Dashboard
 
-_Generated: 2026-09-24T16:08:17.489Z_
+_Generated: 2026-09-24T17:03:20.163Z_
 
 | Area | Status |
 |---|:---:|
