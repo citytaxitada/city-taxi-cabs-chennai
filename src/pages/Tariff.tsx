@@ -260,10 +260,10 @@ const Tariff = () => {
       question: "What is the fare from Chennai to Tirupati?",
       answer:
         (() => {
-          const s = calculateFare({ serviceType: "outstation_oneway", vehicleType: "sedan", distanceKm: 140 }).total;
-          const u = calculateFare({ serviceType: "outstation_oneway", vehicleType: "suv", distanceKm: 140 }).total;
-          const c = calculateFare({ serviceType: "outstation_oneway", vehicleType: "crysta", distanceKm: 140 }).total;
-          return `Chennai to Tirupati (140 km, 2.5 hrs): Sedan ${inr(s)}, SUV ${inr(u)}, Premium SUV ${inr(c)}. Toll and permit extra. Same-day return packages available.`;
+          const s = calculateFare({ serviceType: "outstation_oneway", vehicleType: "sedan", distanceKm: 160 }).total;
+          const u = calculateFare({ serviceType: "outstation_oneway", vehicleType: "suv", distanceKm: 160 }).total;
+          const c = calculateFare({ serviceType: "outstation_oneway", vehicleType: "crysta", distanceKm: 160 }).total;
+          return `Chennai to Tirupati (160 km, about 3 hrs): Sedan ${inr(s)}, SUV ${inr(u)}, Premium SUV ${inr(c)}. Toll and permit extra. Same-day return packages available.`;
         })(),
     },
     {

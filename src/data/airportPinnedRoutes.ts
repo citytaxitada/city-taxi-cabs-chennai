@@ -4,7 +4,7 @@
  * READ-ONLY derivation layer: every number comes from PUBLISHED_PINS /
  * PUBLISHED_DISTANCES in `canonicalFacts.ts`. No fare is written here.
  * These are two DISTINCT commercial products and must never be merged, and
- * neither may be confused with the city-origin Chennai → Tirupati leg (140 km).
+ * neither may be confused with the city-origin Chennai → Tirupati leg.
  */
 
 import { airportTirupatiCopy, airportTirumalaCopy } from "./commercialCopy";
