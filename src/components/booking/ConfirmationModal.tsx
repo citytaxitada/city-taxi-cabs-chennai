@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import { CheckCircle2, Copy, MessageCircle, X } from "lucide-react";
 import { toast } from "sonner";
 import { Link } from "react-router-dom";
+import { isAllInclusiveTrip, inclusionNoteFor } from "@/data/inclusionCopy";
+import { DRIVER_DETAILS_POLICY } from "@/data/airportFacts";
 
 interface ConfirmationModalProps {
   open: boolean;
@@ -12,6 +14,9 @@ interface ConfirmationModalProps {
   bookingTime?: string;
   quotedPrice?: number;
   vehicleType?: string;
+  /** Trip endpoints — used only to pick route-aware inclusion wording. */
+  fromLocation?: string;
+  toLocation?: string;
 }
 
 export const ConfirmationModal = ({ 
@@ -21,8 +26,12 @@ export const ConfirmationModal = ({
   bookingDate, 
   bookingTime,
   quotedPrice,
-  vehicleType
+  vehicleType,
+  fromLocation,
+  toLocation
 }: ConfirmationModalProps) => {
+  const allInclusive = isAllInclusiveTrip(fromLocation, toLocation);
+  const inclusionNote = inclusionNoteFor(fromLocation, toLocation);
   const copyToClipboard = () => {
     navigator.clipboard.writeText(bookingReference);
     toast.success("Booking reference copied to clipboard!");
