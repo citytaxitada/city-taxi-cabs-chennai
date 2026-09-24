@@ -131,7 +131,7 @@ export const destinationKnowledge: Record<string, DestinationKnowledge> = {
   tirupati: {
     quickFacts: {
       highway: "NH716 via Tiruttani and Puttur — 4-lane divided. Alternate via Chittoor adds 25 km but bypasses Tiruttani Sunday congestion.",
-      drivingDistance: "140 km via NH716",
+      drivingDistance: "160 km via NH716",
       drivingTime: "3 hr 15 min off-peak; allow 4 hrs on Sat/Sun and festival days",
       tollPlazas: ["Surutapalli toll (₹70 car one-way)", "Nagari border toll (₹55 car)"],
       bestDepartureTime: "Depart Chennai 4:00 AM to reach Tirumala by 8:00 AM and complete darshan before midday rush. For Sarva Darshan: depart 2:00 AM.",
@@ -141,7 +141,7 @@ export const destinationKnowledge: Record<string, DestinationKnowledge> = {
       teaStops: ["Tiruttani temple tea stall", "Puttur bypass tea joint"],
     },
     overview: {
-      summary: "Tirupati and Tirumala together form the world's most-visited Hindu pilgrimage site, home to Sri Venkateswara Temple. Located 140 km north-west of Chennai in Andhra Pradesh, the temple sits atop the Seven Hills (Tirumala) reached via the Alipiri ghat road from Tirupati town.",
+      summary: "Tirupati and Tirumala together form the world's most-visited Hindu pilgrimage site, home to Sri Venkateswara Temple. Located 160 km north-west of Chennai in Andhra Pradesh, the temple sits atop the Seven Hills (Tirumala) reached via the Alipiri ghat road from Tirupati town.",
       history: "Temple history traces to 300 AD with documented Pallava, Chola, Pandya and Vijayanagara endowments. The current gopuram was extended by Krishnadevaraya in the 16th century.",
       weatherGuide: "Pleasant year-round at Tirumala (700m elevation, 5°C cooler than Tirupati town). Best: October-March. Avoid: Brahmotsavam (Sept-Oct) for crowd peak.",
       roadCondition: "NH716 is excellent 4-lane until Renigunta. Alipiri ghat road (Tirupati → Tirumala) is 22 km of mandatory one-way uphill via 1st ghat; 2nd ghat for downhill — drive carefully around 57 hairpin bends.",
