@@ -133,6 +133,11 @@ const CITY_TIRUPATI_CONFIRMED_AT = "2026-09-24";
 const CITY_TIRUPATI_EVIDENCE =
   "Business owner confirmation, 24 Sep 2026 (final SUV matrix): Chennai → Tirupati 160 km SUV (Ertiga/Carens) ₹5,800; Chennai → Tirumala 180 km SUV (Ertiga/Carens) ₹6,300. The earlier ₹6,700 SUV fare is cancelled.";
 
+/** Owner confirmation for the Gummidipoondi service-area route cluster. */
+const GUMMIDIPOONDI_CONFIRMED_AT = "2026-09-25";
+const GUMMIDIPOONDI_EVIDENCE =
+  "Business owner confirmation, 25 Sep 2026: Gummidipoondi cluster published one-way fares. Gummidipoondi is a service area / stationed-fleet operating hub, not a physical office.";
+
 
 // ─── Route identity ─────────────────────────────────────────────────────────
 
@@ -221,6 +226,54 @@ export const PUBLISHED_PINS: Record<
   // Tirumala (180 km), SEPARATE from Chennai Airport → Tirumala.
   CHENNAI_TIRUMALA: {
     suv: { fare: 6300, verifiedAt: CITY_TIRUPATI_CONFIRMED_AT, evidence: CITY_TIRUPATI_EVIDENCE },
+  },
+  // ── Gummidipoondi service-area cluster ────────────────────────────────
+  // Owner-confirmed 2026-09-25. Gummidipoondi is a SERVICE AREA / stationed-
+  // fleet operating hub (no physical office). Each leg is a distinct route
+  // identity — never matched on destination alone.
+  GUMMIDIPOONDI_CHENNAI: {
+    sedan: { fare: 1800, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
+    suv: { fare: 2800, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
+    tempo: { fare: 7500, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
+  },
+  GUMMIDIPOONDI_AIRPORT: {
+    sedan: { fare: 1800, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
+    suv: { fare: 2800, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
+  },
+  GUMMIDIPOONDI_SRI_CITY: {
+    sedan: { fare: 1500, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
+    suv: { fare: 2500, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
+  },
+  GUMMIDIPOONDI_TADA: {
+    sedan: { fare: 1200, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
+    suv: { fare: 1800, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
+  },
+  GUMMIDIPOONDI_PONNERI: {
+    sedan: { fare: 1000, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
+    suv: { fare: 1600, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
+  },
+  GUMMIDIPOONDI_NELLORE: {
+    sedan: { fare: 3800, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
+    suv: { fare: 5200, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
+  },
+  // Sullurupeta town and Sullurupeta Railway Station (SPE) are DISTINCT search
+  // intents that share the same canonical 32 km distance and fares.
+  GUMMIDIPOONDI_SULLURUPETA: {
+    sedan: { fare: 2200, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
+    suv: { fare: 3300, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
+  },
+  GUMMIDIPOONDI_SULLURUPETA_SPE: {
+    sedan: { fare: 2200, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
+    suv: { fare: 3300, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
+  },
+  // All-inclusive one-way pilgrim transfers (see ALL_INCLUSIVE_ROUTES).
+  GUMMIDIPOONDI_TIRUPATI: {
+    sedan: { fare: 3800, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
+    suv: { fare: 6000, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
+  },
+  GUMMIDIPOONDI_TIRUMALA: {
+    sedan: { fare: 4200, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
+    suv: { fare: 6600, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
   },
 };
 

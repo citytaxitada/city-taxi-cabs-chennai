@@ -934,6 +934,8 @@ var AIRPORT_TIRU_CONFIRMED_AT = "2026-09-24";
 var AIRPORT_TIRU_EVIDENCE = "Business owner confirmation, 24 Sep 2026: published one-way airport transfer fares \u2014 fare inclusive of all charges.";
 var CITY_TIRUPATI_CONFIRMED_AT = "2026-09-24";
 var CITY_TIRUPATI_EVIDENCE = "Business owner confirmation, 24 Sep 2026 (final SUV matrix): Chennai \u2192 Tirupati 160 km SUV (Ertiga/Carens) \u20B95,800; Chennai \u2192 Tirumala 180 km SUV (Ertiga/Carens) \u20B96,300. The earlier \u20B96,700 SUV fare is cancelled.";
+var GUMMIDIPOONDI_CONFIRMED_AT = "2026-09-25";
+var GUMMIDIPOONDI_EVIDENCE = "Business owner confirmation, 25 Sep 2026: Gummidipoondi cluster published one-way fares. Gummidipoondi is a service area / stationed-fleet operating hub, not a physical office.";
 var toRouteId = (slugId) => slugId.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").toUpperCase();
 var CANONICAL_URL_OVERRIDES = {
   // Bespoke pages that take precedence over the generated route in App.tsx.
@@ -987,6 +989,54 @@ var PUBLISHED_PINS = {
   // Tirumala (180 km), SEPARATE from Chennai Airport → Tirumala.
   CHENNAI_TIRUMALA: {
     suv: { fare: 6300, verifiedAt: CITY_TIRUPATI_CONFIRMED_AT, evidence: CITY_TIRUPATI_EVIDENCE }
+  },
+  // ── Gummidipoondi service-area cluster ────────────────────────────────
+  // Owner-confirmed 2026-09-25. Gummidipoondi is a SERVICE AREA / stationed-
+  // fleet operating hub (no physical office). Each leg is a distinct route
+  // identity — never matched on destination alone.
+  GUMMIDIPOONDI_CHENNAI: {
+    sedan: { fare: 1800, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
+    suv: { fare: 2800, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
+    tempo: { fare: 7500, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE }
+  },
+  GUMMIDIPOONDI_AIRPORT: {
+    sedan: { fare: 1800, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
+    suv: { fare: 2800, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE }
+  },
+  GUMMIDIPOONDI_SRI_CITY: {
+    sedan: { fare: 1500, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
+    suv: { fare: 2500, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE }
+  },
+  GUMMIDIPOONDI_TADA: {
+    sedan: { fare: 1200, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
+    suv: { fare: 1800, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE }
+  },
+  GUMMIDIPOONDI_PONNERI: {
+    sedan: { fare: 1e3, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
+    suv: { fare: 1600, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE }
+  },
+  GUMMIDIPOONDI_NELLORE: {
+    sedan: { fare: 3800, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
+    suv: { fare: 5200, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE }
+  },
+  // Sullurupeta town and Sullurupeta Railway Station (SPE) are DISTINCT search
+  // intents that share the same canonical 32 km distance and fares.
+  GUMMIDIPOONDI_SULLURUPETA: {
+    sedan: { fare: 2200, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
+    suv: { fare: 3300, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE }
+  },
+  GUMMIDIPOONDI_SULLURUPETA_SPE: {
+    sedan: { fare: 2200, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
+    suv: { fare: 3300, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE }
+  },
+  // All-inclusive one-way pilgrim transfers (see ALL_INCLUSIVE_ROUTES).
+  GUMMIDIPOONDI_TIRUPATI: {
+    sedan: { fare: 3800, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
+    suv: { fare: 6e3, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE }
+  },
+  GUMMIDIPOONDI_TIRUMALA: {
+    sedan: { fare: 4200, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
+    suv: { fare: 6600, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE }
   }
 };
 var PUBLISHED_DISTANCES = {
