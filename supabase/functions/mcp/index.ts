@@ -934,6 +934,8 @@ var AIRPORT_TIRU_CONFIRMED_AT = "2026-09-24";
 var AIRPORT_TIRU_EVIDENCE = "Business owner confirmation, 24 Sep 2026: published one-way airport transfer fares \u2014 fare inclusive of all charges.";
 var CITY_TIRUPATI_CONFIRMED_AT = "2026-09-24";
 var CITY_TIRUPATI_EVIDENCE = "Business owner confirmation, 24 Sep 2026 (final SUV matrix): Chennai \u2192 Tirupati 160 km SUV (Ertiga/Carens) \u20B95,800; Chennai \u2192 Tirumala 180 km SUV (Ertiga/Carens) \u20B96,300. The earlier \u20B96,700 SUV fare is cancelled.";
+var GUMMIDIPOONDI_CONFIRMED_AT = "2026-09-25";
+var GUMMIDIPOONDI_EVIDENCE = "Business owner confirmation, 25 Sep 2026: Gummidipoondi cluster published one-way fares. Gummidipoondi is a service area / stationed-fleet operating hub, not a physical office.";
 var toRouteId = (slugId) => slugId.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").toUpperCase();
 var CANONICAL_URL_OVERRIDES = {
   // Bespoke pages that take precedence over the generated route in App.tsx.

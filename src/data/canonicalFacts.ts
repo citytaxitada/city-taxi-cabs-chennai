@@ -133,6 +133,11 @@ const CITY_TIRUPATI_CONFIRMED_AT = "2026-09-24";
 const CITY_TIRUPATI_EVIDENCE =
   "Business owner confirmation, 24 Sep 2026 (final SUV matrix): Chennai → Tirupati 160 km SUV (Ertiga/Carens) ₹5,800; Chennai → Tirumala 180 km SUV (Ertiga/Carens) ₹6,300. The earlier ₹6,700 SUV fare is cancelled.";
 
+/** Owner confirmation for the Gummidipoondi service-area route cluster. */
+const GUMMIDIPOONDI_CONFIRMED_AT = "2026-09-25";
+const GUMMIDIPOONDI_EVIDENCE =
+  "Business owner confirmation, 25 Sep 2026: Gummidipoondi cluster published one-way fares. Gummidipoondi is a service area / stationed-fleet operating hub, not a physical office.";
+
 
 // ─── Route identity ─────────────────────────────────────────────────────────
 
