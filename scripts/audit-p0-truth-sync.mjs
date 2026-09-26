@@ -357,6 +357,43 @@ banned('26. No fake Gummidipoondi office, branch or separate business entity', [
   /(branch|office|showroom|taxi stand)[^\\n]{0,30}at Gummidipoondi/i,
 ]);
 
+banned('27. No stale 50 km Chennai–Gummidipoondi distance', [
+  /Gummidipoondi[^\n]{0,120}\b50\s*km/i,
+  /\b50\s*km[^\n]{0,120}Gummidipoondi/i,
+]);
+
+banned('28. No retired Chennai–Gummidipoondi sedan ₹1,500 / SUV ₹2,300 fares', [
+  /Gummidipoondi[^\n]{0,200}₹2,300/i,
+  /₹2,300[^\n]{0,200}Gummidipoondi/i,
+  /Chennai[^\n]{0,40}Gummidipoondi[^\n]{0,60}₹1,500/i,
+]);
+
+banned('29. No toll-extra wording on the fixed-fare Gummidipoondi corridors', [
+  /Gummidipoondi[^\n]{0,200}(₹60-100|₹80-120|₹80–120)/i,
+  /(₹60-100|₹80-120|₹80–120)[^\n]{0,200}Gummidipoondi/i,
+]);
+
+banned('30. No retired Gummidipoondi → Chennai Airport ₹2,100 / ₹3,200 fares', [
+  /Gummidipoondi[^\n]{0,200}₹2,100/i,
+  /₹2,100[^\n]{0,80}sedan[^\n]{0,80}₹3,200/i,
+]);
+
+banned('31. No unsupported Gummidipoondi corporate/client company claims', [
+  /Gummidipoondi[^\n]{0,300}(Britannia|Saint-Gobain|Ashok Leyland|\bBHEL\b|Hyundai\s+(vendor|supplier)|Yamaha\s+(vendor|unit))/i,
+  /(Britannia|Saint-Gobain|Ashok Leyland|\bBHEL\b|Hyundai\s+(vendor|supplier)|Yamaha\s+(vendor|unit))[^\n]{0,300}Gummidipoondi/i,
+  /(Kavaraipettai|Elavur)[^\n]{0,150}(Britannia|Saint-Gobain|Ashok Leyland\s+vendor|\bBHEL\b)/i,
+]);
+
+requires('32. Chennai–Gummidipoondi fixed one-way fares stay canonical', 'src/data/allRoutes.ts', [
+  /id: 'chennai-gummidipoondi'[\s\S]{0,400}?sedanFare:\s*\{\s*min:\s*1800,\s*max:\s*1800\s*\}/,
+  /id: 'chennai-gummidipoondi'[\s\S]{0,400}?suvFare:\s*\{\s*min:\s*2800,\s*max:\s*2800\s*\}/,
+  /id: 'chennai-gummidipoondi'[\s\S]{0,400}?maxiCabFare:\s*\{\s*min:\s*7500,\s*max:\s*7500\s*\}/,
+]);
+
+requires('33. /gummidipoondi is published in the priority sitemap', 'scripts/generate-sitemaps.mjs', [
+  /PRIORITY_PATHS[\s\S]*?'\/gummidipoondi',/,
+]);
+
 // ── Report ────────────────────────────────────────────────────────────────
 console.log('\nP0/P1 TRUTH-SYNC REGRESSION GUARD\n' + '='.repeat(60));
 notes.forEach((n) => console.log('  ' + n));

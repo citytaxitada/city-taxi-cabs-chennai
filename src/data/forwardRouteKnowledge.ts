@@ -101,7 +101,7 @@ const forwardRouteKnowledge: Record<string, ForwardRouteKnowledge> = {
         ],
         details: [
           "SIPCOT lists two further Thiruvallur-district parks — Manallur and Thervoykandigai — so a visitor itinerary described only as \"SIPCOT near Chennai\" should be confirmed against the actual park name.",
-          "Publicly documented tenant categories at the Gummidipoondi complex include Britannia, Saint-Gobain, Yamaha and Ashok Leyland vendor units.",
+          "Publicly documented tenant categories at the Gummidipoondi complex include food processing, glass and building materials, auto-component and general engineering units.",
         ],
       },
       {

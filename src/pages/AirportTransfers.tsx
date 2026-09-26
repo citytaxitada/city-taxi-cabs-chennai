@@ -129,7 +129,7 @@ const AirportTransfers = () => {
     },
     {
       question: "How much is a Gummidipoondi to Chennai Airport (MAA) taxi?",
-      answer: "Gummidipoondi to MAA is 62 km / 1 hr 30 min via NH-16 and the Chennai Outer Ring Road. Flat sedan ₹2,100 and SUV ₹3,200 — inclusive of NH-16 toll, GST, driver bata and terminal parking. Available 24/7 with flight tracking for both Terminal 1 / Terminal 4 (Domestic) and Terminal 2 (International)."
+      answer: "Gummidipoondi to MAA is 60 km / about 1 hr 30 min via NH-16 and the Chennai Outer Ring Road. Flat sedan ₹1,800 and SUV ₹2,800 — inclusive of NH-16 toll, GST, driver bata and terminal parking. Available 24/7 with flight monitoring on applicable pre-booked trips for Terminal 1 / Terminal 4 (Domestic) and Terminal 2 (International)."
     },
     {
       question: "What is the Kavaraipettai to Chennai Airport taxi fare and drive time?",
@@ -607,7 +607,7 @@ const AirportTransfers = () => {
               <Card>
                 <CardContent className="pt-5 space-y-2">
                   <h3 className="font-semibold flex items-center gap-2"><Plane className="w-4 h-4 text-primary" />Gummidipoondi → MAA</h3>
-                  <p className="text-sm text-muted-foreground">SIPCOT industrial estate, Gummidipoondi railway station and town centre. Terminal-aware drop (T1 / T4 domestic, T2 international). Leave 3 hours before international, 2.5 hours before domestic departures. GST invoice for Britannia, Saint-Gobain, Yamaha, Hyundai vendor units.</p>
+                  <p className="text-sm text-muted-foreground">SIPCOT industrial estate, Gummidipoondi railway station and town centre. Terminal-aware drop (T1 / T4 domestic, T2 international). Leave 3 hours before international, 2.5 hours before domestic departures. GST invoice available on request for business travel.</p>
                   <Link to="/gummidipoondi-to-chennai-taxi#airport-transfer" className="text-sm text-primary hover:underline inline-flex items-center gap-1">Full details <ArrowRight className="w-3 h-3" /></Link>
                 </CardContent>
               </Card>

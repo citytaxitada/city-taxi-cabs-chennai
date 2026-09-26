@@ -291,6 +291,7 @@ const PRIORITY_PATHS = new Set([
   '/blog/chennai-to-sri-city-cab-guide-krea-university',
   // June-2026 Phase 2 reverse-direction satellite-city routes
   '/sricity-to-chennai-taxi',
+  '/gummidipoondi',
   '/gummidipoondi-to-chennai-taxi',
   '/sullurupeta-to-chennai-taxi',
   '/nellore-to-chennai-taxi',

@@ -262,9 +262,9 @@ var allRoutes = [
     distanceDisplay: "60 km",
     duration: "1.5 hours",
     destinationType: "industrial",
-    sedanFare: { min: 1800, max: 2200 },
-    suvFare: { min: 2800, max: 3500 },
-    maxiCabFare: { min: 7500, max: 8500 },
+    sedanFare: { min: 1800, max: 1800 },
+    suvFare: { min: 2800, max: 2800 },
+    maxiCabFare: { min: 7500, max: 7500 },
     hasDetailedInfo: true
   },
   {
