@@ -129,7 +129,7 @@ const AirportTransfers = () => {
     },
     {
       question: "How much is a Gummidipoondi to Chennai Airport (MAA) taxi?",
-      answer: "Gummidipoondi to MAA is 62 km / 1 hr 30 min via NH-16 and the Chennai Outer Ring Road. Flat sedan ₹2,100 and SUV ₹3,200 — inclusive of NH-16 toll, GST, driver bata and terminal parking. Available 24/7 with flight tracking for both Terminal 1 / Terminal 4 (Domestic) and Terminal 2 (International)."
+      answer: "Gummidipoondi to MAA is 60 km / about 1 hr 30 min via NH-16 and the Chennai Outer Ring Road. Flat sedan ₹1,800 and SUV ₹2,800 — inclusive of NH-16 toll, GST, driver bata and terminal parking. Available 24/7 with flight monitoring on applicable pre-booked trips for Terminal 1 / Terminal 4 (Domestic) and Terminal 2 (International)."
     },
     {
       question: "What is the Kavaraipettai to Chennai Airport taxi fare and drive time?",

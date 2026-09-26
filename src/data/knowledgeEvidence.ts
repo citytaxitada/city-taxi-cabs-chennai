@@ -313,7 +313,7 @@ const facts: EvidenceFact[] = [
   },
   {
     id: 'sipcot-gummidipoondi',
-    fact: 'SIPCOT Gummidipoondi is a State Industries Promotion Corporation of Tamil Nadu industrial complex whose tenants include Britannia, Saint-Gobain, Yamaha and Ashok Leyland vendor units.',
+    fact: 'SIPCOT Gummidipoondi is a State Industries Promotion Corporation of Tamil Nadu industrial complex hosting food processing, glass and building-material, auto-component and general engineering units.',
     source: 'Wikipedia',
     sourceUrl: 'https://en.wikipedia.org/wiki/SIPCOT',
     verified: true,
