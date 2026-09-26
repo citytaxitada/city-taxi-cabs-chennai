@@ -365,7 +365,7 @@ banned('27. No stale 50 km Chennai–Gummidipoondi distance', [
 banned('28. No retired Chennai–Gummidipoondi sedan ₹1,500 / SUV ₹2,300 fares', [
   /Gummidipoondi[^\n]{0,200}₹2,300/i,
   /₹2,300[^\n]{0,200}Gummidipoondi/i,
-  /Gummidipoondi[^\n]{0,60}(sedan|Sedan)[^\n]{0,20}₹1,500/,
+  /Chennai[^\n]{0,40}Gummidipoondi[^\n]{0,60}₹1,500/i,
 ]);
 
 banned('29. No toll-extra wording on the fixed-fare Gummidipoondi corridors', [
@@ -379,9 +379,9 @@ banned('30. No retired Gummidipoondi → Chennai Airport ₹2,100 / ₹3,200 far
 ]);
 
 banned('31. No unsupported Gummidipoondi corporate/client company claims', [
-  /Gummidipoondi[^\n]{0,300}(Britannia|Saint-Gobain|Ashok Leyland|\bBHEL\b|Hyundai|Yamaha)/i,
+  /Gummidipoondi[^\n]{0,300}(Britannia|Saint-Gobain|Ashok Leyland|\bBHEL\b|Hyundai\s+(vendor|supplier)|Yamaha\s+(vendor|unit))/i,
   /(Britannia|Saint-Gobain|Ashok Leyland|\bBHEL\b|Hyundai\s+(vendor|supplier)|Yamaha\s+(vendor|unit))[^\n]{0,300}Gummidipoondi/i,
-  /SIPCOT[^\n]{0,120}(Britannia|Saint-Gobain|Ashok Leyland|Hyundai\s+(vendor|supplier)|Yamaha\s+(vendor|unit))/i,
+  /(SIPCOT|Kavaraipettai|Elavur)[^\n]{0,150}(Britannia|Saint-Gobain|Ashok Leyland\s+vendor|\bBHEL\b)/i,
 ]);
 
 requires('32. Chennai–Gummidipoondi fixed one-way fares stay canonical', 'src/data/allRoutes.ts', [

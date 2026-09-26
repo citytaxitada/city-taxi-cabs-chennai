@@ -607,7 +607,7 @@ const AirportTransfers = () => {
               <Card>
                 <CardContent className="pt-5 space-y-2">
                   <h3 className="font-semibold flex items-center gap-2"><Plane className="w-4 h-4 text-primary" />Gummidipoondi → MAA</h3>
-                  <p className="text-sm text-muted-foreground">SIPCOT industrial estate, Gummidipoondi railway station and town centre. Terminal-aware drop (T1 / T4 domestic, T2 international). Leave 3 hours before international, 2.5 hours before domestic departures. GST invoice for Britannia, Saint-Gobain, Yamaha, Hyundai vendor units.</p>
+                  <p className="text-sm text-muted-foreground">SIPCOT industrial estate, Gummidipoondi railway station and town centre. Terminal-aware drop (T1 / T4 domestic, T2 international). Leave 3 hours before international, 2.5 hours before domestic departures. GST invoice available on request for business travel.</p>
                   <Link to="/gummidipoondi-to-chennai-taxi#airport-transfer" className="text-sm text-primary hover:underline inline-flex items-center gap-1">Full details <ArrowRight className="w-3 h-3" /></Link>
                 </CardContent>
               </Card>
