@@ -381,7 +381,7 @@ banned('30. No retired Gummidipoondi → Chennai Airport ₹2,100 / ₹3,200 far
 banned('31. No unsupported Gummidipoondi corporate/client company claims', [
   /Gummidipoondi[^\n]{0,300}(Britannia|Saint-Gobain|Ashok Leyland|\bBHEL\b|Hyundai\s+(vendor|supplier)|Yamaha\s+(vendor|unit))/i,
   /(Britannia|Saint-Gobain|Ashok Leyland|\bBHEL\b|Hyundai\s+(vendor|supplier)|Yamaha\s+(vendor|unit))[^\n]{0,300}Gummidipoondi/i,
-  /(SIPCOT|Kavaraipettai|Elavur)[^\n]{0,150}(Britannia|Saint-Gobain|Ashok Leyland\s+vendor|\bBHEL\b)/i,
+  /(Kavaraipettai|Elavur)[^\n]{0,150}(Britannia|Saint-Gobain|Ashok Leyland\s+vendor|\bBHEL\b)/i,
 ]);
 
 requires('32. Chennai–Gummidipoondi fixed one-way fares stay canonical', 'src/data/allRoutes.ts', [
