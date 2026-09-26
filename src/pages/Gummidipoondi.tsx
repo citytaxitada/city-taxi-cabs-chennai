@@ -214,7 +214,7 @@ const Gummidipoondi = () => {
                     <MessageCircle className="w-4 h-4 mr-2" /> WhatsApp
                   </Button>
                 </a>
-                <Link to="/?service=outstation&pickup=Gummidipoondi#booking">
+                <Link to="/?service=outstation&pickup=Gummidipoondi#booking" rel="nofollow">
                   <Button size="lg" variant="secondary" className="min-h-12">
                     <Car className="w-4 h-4 mr-2" /> Get an instant quote
                   </Button>

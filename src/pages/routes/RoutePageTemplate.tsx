@@ -526,7 +526,7 @@ const RoutePageTemplate = ({
                       </div>
                     </div>
                     <Button asChild size="sm" className="flex-shrink-0">
-                      <Link to={`/?pickup=${encodeURIComponent(to)}&drop=${encodeURIComponent(from)}#booking`}>
+                      <Link to={`/?pickup=${encodeURIComponent(to)}&drop=${encodeURIComponent(from)}#booking`} rel="nofollow">
                         Book {to} → {from}
                       </Link>
                     </Button>

@@ -71,7 +71,7 @@ const SriCityHubPage = () => {
       },
       {
         "@type": "ReserveAction",
-        target: "https://cabschennai.in/?service=outstation&drop=Sri%20City#booking",
+        target: "https://cabschennai.in/#booking",
         result: { "@type": "Reservation", name: data.h1 },
       },
     ],
