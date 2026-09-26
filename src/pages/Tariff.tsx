@@ -1158,7 +1158,7 @@ const Tariff = () => {
                     <li>✓ Extra legroom</li>
                     <li>✓ Premium comfort</li>
                   </ul>
-                  <p className="mt-4 text-xl font-bold text-primary">From ₹24/km</p>
+                  <p className="mt-4 text-xl font-bold text-primary">From ₹22/km</p>
                 </div>
 
                 <div className="border rounded-lg p-5 bg-card text-center">
