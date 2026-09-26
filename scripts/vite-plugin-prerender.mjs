@@ -263,9 +263,9 @@ const STATIC_PAGE_META = {
   // Gummidipoondi is a SERVICE AREA / stationed-fleet hub, never an office.
   '/gummidipoondi': {
     title: 'Gummidipoondi Taxi & Cab Service | SIPCOT · Airport · 24x7',
-    description: 'Gummidipoondi taxi and cab service — Chennai ₹1,800, Chennai Airport ₹1,800, Sri City ₹1,500, Sullurupeta ₹2,200, Tirupati ₹3,800 all-inclusive. Call +91 84282 97982.',
+    description: 'Gummidipoondi taxi and cab service — Tirupati ₹3,800 all-inclusive, Chennai ₹1,800, Sri City ₹1,500, Sullurupeta ₹2,200, Chennai Airport (MAA) ₹1,800. Call +91 84282 97982.',
     h1: 'Gummidipoondi Taxi & Cab Service',
-    intro: 'City Cabs runs a pre-booked taxi and cab service in Gummidipoondi, a taluk town in Thiruvallur district on the GNT Road / NH-16 corridor between Chennai and the Andhra Pradesh border. Gummidipoondi is a City Cabs service area and stationed-fleet operating hub — sedans, SUVs and Tempo Travellers are dispatched here for local trips, SIPCOT and Manallur industrial visits, railway station and airport transfers, and intercity drops. There is no City Cabs walk-in office in Gummidipoondi; cabs are booked by phone, WhatsApp or online. Gummidipoondi to Chennai is 60 km at ₹1,800 sedan and ₹2,800 SUV, Chennai Airport (MAA) 60 km at ₹1,800 sedan and ₹2,800 SUV, and Tirupati 114 km at ₹3,800 sedan inclusive of all charges.',
+    intro: 'City Cabs runs a pre-booked taxi and cab service in Gummidipoondi, a taluk town in Thiruvallur district on the GNT Road / NH-16 corridor between Chennai and the Andhra Pradesh border. Gummidipoondi is a City Cabs service area and stationed-fleet operating hub — sedans, SUVs and Tempo Travellers are dispatched here for local trips, SIPCOT and Manallur industrial visits, railway station and airport transfers, and intercity drops. There is no City Cabs walk-in office in Gummidipoondi; cabs are booked by phone, WhatsApp or online. Gummidipoondi to Tirupati is 114 km at ₹3,800 sedan inclusive of all charges. Gummidipoondi to Chennai is 60 km at ₹1,800 sedan and ₹2,800 SUV, and Chennai Airport (MAA) is 60 km at ₹1,800 sedan and ₹2,800 SUV.',
     highlights: [
       'Gummidipoondi → Chennai: 60 km · 1 h 30 m · sedan ₹1,800 · SUV ₹2,800 · Tempo Traveller ₹7,500',
       'Gummidipoondi → Chennai Airport (MAA): 60 km · sedan ₹1,800 · SUV ₹2,800',

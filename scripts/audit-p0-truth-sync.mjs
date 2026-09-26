@@ -159,6 +159,8 @@ requires('6b. eeatFacts consumes the canonical waiting policy', 'src/data/eeatFa
       CHENNAI_AIRPORT_SRI_CITY: /sri\\?\s*s?\*?city|sri\s*city/i,
       CHENNAI_AIRPORT_TIRUPATI: /tirupat/i,
       CHENNAI_AIRPORT_TIRUMALA: /tirumala/i,
+      GUMMIDIPOONDI_TIRUPATI: /gummidi\\s\*poondi\/i, \/tirupat/,
+      GUMMIDIPOONDI_TIRUMALA: /gummidi\\s\*poondi\/i, \/tirumala/,
     };
     const unmirrored = routes.filter((r) => !map[r] || !map[r].test(inclusion));
     if (unmirrored.length) failures.push(`7. inclusionCopy.ts does not mirror ALL_INCLUSIVE_ROUTES: ${unmirrored.join(', ')}`);
