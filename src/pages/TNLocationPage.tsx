@@ -807,6 +807,7 @@ const TNLocationPage = () => {
                       <div className="flex items-center">
                         <Link
                           to={`/?service=outstation&drop=${encodeURIComponent(locationName)}#booking`}
+                          rel="nofollow"
                           className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline min-h-12 px-3 py-3"
                           aria-label={`Calculate Chennai to ${locationName} cab fare`}
                         >
