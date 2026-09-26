@@ -678,7 +678,7 @@ function renderHtml(template, url, meta, hubBlock, today, opts = {}) {
   // so the hydrated paragraph is never materially larger than the static one.
   const TEXT_LG = 'font-size:1.125rem;line-height:1.75rem;color:#6b7280';
   const introStyle = meta.heroStyle === 'sriCity'
-    ? `${TEXT_LG};max-width:48rem;margin:0 auto 1.5rem;text-align:justify`
+    ? `font-size:1.125rem;line-height:1.8rem;color:#6b7280;max-width:48rem;margin:0 auto 1.5rem;text-align:justify`
     : `${TEXT_LG};margin:0 0 1.5rem`;
   const fallback = `
       <div style="max-width:1280px;margin:0 auto;padding:1.5rem 1rem;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
