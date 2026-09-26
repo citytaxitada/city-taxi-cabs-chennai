@@ -456,8 +456,22 @@ requires('41c. Prerender /tariff uses the same hero copy + matching typography +
   /ssrLoadModule\('\/src\/data\/tariffHero\.ts'\)/,
   /intro: T\.intro, heroStyle: 'tariff'/,
   /font-size:1\.125rem;line-height:1\.75rem;color:#6b7280/,
-  /ROUTE_PRELOAD_MODULES = \{ '\/tariff':/,
+  /ROUTE_PRELOAD_MODULES = \{\s*'\/tariff':/,
   /rel="modulepreload"/,
+]);
+requires('41d. /sri-city React hero consumes the shared hero definition', 'src/pages/SriCity.tsx', [
+  /data\/sriCityHero/,
+  /\{SRI_CITY_HERO\.introBefore\}/,
+  /className="text-center text-lg text-muted-foreground max-w-3xl mx-auto"/,
+]);
+requires('41e. Prerender /sri-city + spokes use shared hero copy, text-lg geometry and modulepreload', 'scripts/vite-plugin-prerender.mjs', [
+  /ssrLoadModule\('\/src\/data\/sriCityHero\.ts'\)/,
+  /intro: sh\.SRI_CITY_HERO_INTRO, heroStyle: 'sriCity'/,
+  /ssrLoadModule\('\/src\/data\/sriCityHubPages\.ts'\)/,
+  /max-width:48rem;margin:0 auto 1\.5rem;text-align:justify/,
+  /: `\$\{TEXT_LG\};margin:0 0 1\.5rem`/,
+  ...['/sri-city', '/chennai-airport-to-sri-city', '/sri-city-airport-transfer', '/chennai-to-sricity-taxi', '/sullurupeta', '/chennai/thiruvanmiyur']
+    .map((r) => new RegExp(`'${r.replace(/[/]/g, '\\/')}':\\s*\\/`)),
 ]);
 {
   const html = read('index.html');
