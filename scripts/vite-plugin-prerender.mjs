@@ -706,7 +706,7 @@ function renderHtml(template, url, meta, hubBlock, today, opts = {}) {
   html = html.replace(/<title>[^<]*<\/title>/, headInject);
   // Route-chunk modulepreload (from the Rollup bundle graph, never hardcoded).
   if (opts.preload && opts.preload.length) {
-    const links = opts.preload.filter((f) => !html.includes(`/${f}"`)).map((f) => `<link rel="modulepreload" crossorigin href="/${f}" />`).join('\n    ');
+    const links = opts.preload.filter((f) => !html.includes(`/${f}"`)).map((f) => `<link rel="modulepreload" crossorigin fetchpriority="low" href="/${f}" />`).join('\n    ');
     html = html.replace('</head>', `    ${links}\n</head>`);
   }
 
@@ -743,13 +743,9 @@ export function prerenderPlugin() {
       for (const [route, re] of Object.entries(ROUTE_PRELOAD_MODULES)) {
         const chunk = Object.values(bundle).find((c) => c.type === 'chunk' && c.facadeModuleId && re.test(c.facadeModuleId.replace(/\\/g, '/')));
         if (!chunk) continue;
-        const files = new Set([chunk.fileName]);
-        for (const imp of chunk.imports || []) {
-          const dep = bundle[imp];
-          // Skip the entry chunk (already loaded) — only preload route deps.
-          if (dep && dep.type === 'chunk' && !dep.isEntry) files.add(imp);
-        }
-        routePreloads[route] = [...files];
+        // Only the route chunk itself: preloading its whole dependency graph
+        // competed with the render-critical CSS on throttled mobile.
+        routePreloads[route] = [chunk.fileName];
       }
     },
     async closeBundle() {
