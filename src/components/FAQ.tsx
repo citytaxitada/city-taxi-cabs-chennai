@@ -93,7 +93,7 @@ const faqs = [
   },
   {
     question: "What is the one-way drop taxi fare from Chennai per kilometre?",
-    answer: "Chennai one-way drop taxi fares start at ₹15/km for sedans (Swift Dzire, Etios, Aura), ₹22/km for SUVs (Innova Crysta, Ertiga) and ₹26/km for 12-seater tempo travellers. Minimum kilometre charges of 130 km apply on shorter routes to cover the driver's empty-return leg. Toll, driver bata and parking are included in the quoted one-way price for transparency — what you see at booking is what you pay. For exact fares to your destination, the homepage booking form returns a live quote in under 10 seconds, or you can call +91 84282 97982 for a verbal quote."
+    answer: "Chennai one-way drop taxi fares start at ₹15/km for sedans (Swift Dzire, Etios, Aura), ₹22/km for SUVs (Ertiga, Innova) and ₹23/km for 12-seater tempo travellers. Minimum kilometre charges of 130 km apply on shorter routes to cover the driver's empty-return leg. Toll, driver bata and parking are included in the quoted one-way price for transparency — what you see at booking is what you pay. For exact fares to your destination, the homepage booking form returns a live quote in under 10 seconds, or you can call +91 84282 97982 for a verbal quote."
   },
   {
     question: "How do I book an outstation cab from Chennai?",

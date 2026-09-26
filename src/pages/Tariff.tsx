@@ -15,6 +15,16 @@ import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { serializeGraph } from "@/lib/schemaSerializer";
+import { pinnedFareFor } from "@/lib/pinnedFare";
+import { TARIFF_HERO, TARIFF_HERO_INTRO_CLASS } from "@/data/tariffHero";
+import {
+  PREMIUM_TARIFFS,
+  PREMIUM_CHARGEABLE_NOTE,
+  PREMIUM_EXTRAS_WINDOW,
+  PREMIUM_PERMIT_STATES,
+  CRYSTA_TARIFF_2026,
+  HYCROSS_TARIFF_2026,
+} from "@/data/premiumVehicleTariff2026";
 import {
   Phone,
   MessageCircle,
@@ -147,7 +157,6 @@ const localPackagePricing = Object.entries(LOCAL_PACKAGES).map(([key, p]) => {
     package: `${hrs.replace("hr", " Hours")} ${km.toUpperCase()}`,
     sedan: inr(p.sedan),
     suv: inr(p.suv),
-    crysta: inr(p.crysta),
     tempo: inr(p.tempo),
   };
 });
@@ -172,15 +181,23 @@ const routeDistances: { route: string; slug: string; km: number }[] = [
   { route: "Chennai to Yercaud",       slug: "routes",                      km: 360 },
 ];
 
-const popularRoutesPricing = routeDistances.map((r) => ({
-  route: r.route,
-  slug: r.slug,
-  distance: `${r.km} km`,
-  sedan:  inr(calculateFare({ serviceType: "outstation_oneway", vehicleType: "sedan",  distanceKm: r.km }).total),
-  suv:    inr(calculateFare({ serviceType: "outstation_oneway", vehicleType: "suv",    distanceKm: r.km }).total),
-  crysta: inr(calculateFare({ serviceType: "outstation_oneway", vehicleType: "crysta", distanceKm: r.km }).total),
-  tempo:  inr(calculateFare({ serviceType: "outstation_oneway", vehicleType: "tempo",  distanceKm: r.km }).total),
-}));
+// Owner-published (pinned, all-inclusive) fares always win over the per-km engine.
+const routeFare = (dest: string, v: FareVehicle, km: number) => {
+  const pin = pinnedFareFor("Chennai", dest, v, "outstation_oneway");
+  return inr(pin ? pin.total : calculateFare({ serviceType: "outstation_oneway", vehicleType: v, distanceKm: km }).total);
+};
+const popularRoutesPricing = routeDistances.map((r) => {
+  const dest = r.route.replace(/^Chennai to /, "");
+  return {
+    route: r.route,
+    slug: r.slug,
+    distance: `${r.km} km`,
+    sedan:  routeFare(dest, "sedan", r.km),
+    suv:    routeFare(dest, "suv", r.km),
+    crysta: routeFare(dest, "crysta", r.km),
+    tempo:  routeFare(dest, "tempo", r.km),
+  };
+});
 
 const Tariff = () => {
   // Live per-vehicle worked-example strings — engine-derived.
@@ -188,6 +205,50 @@ const Tariff = () => {
   const suvMin = inr(owMinFare("suv"));
   const crystaMin = inr(owMinFare("crysta"));
   const airportMin = inr(AIRPORT_SLABS.sedan[0].price);
+
+  const allIncl = (dest: string) => pinnedFareFor("Chennai", dest, "sedan", "outstation_oneway");
+  const quickAnswers = [
+    {
+      q: "What is the taxi fare per km in Chennai?",
+      a: `Sedan ${inr(ONEWAY_RATES.sedan.perKm)}/km and SUV ${inr(ONEWAY_RATES.suv.perKm)}/km one-way (minimum ${ONEWAY_RATES.sedan.minBillableKm} km); round trips are ${inr(ROUNDTRIP_RATES.sedan.perKm)}/km sedan and ${inr(ROUNDTRIP_RATES.suv.perKm)}/km SUV with a ${ROUNDTRIP_RATES.sedan.minKmPerDay} km/day minimum.`,
+      href: "#outstation-oneway", link: "See the per-km table",
+    },
+    {
+      q: "What is the Chennai cab fare?",
+      a: `A Chennai cab costs from ${airportMin} for an airport transfer, ${inr(LOCAL_PACKAGES["4hr-40km"].sedan)} for a 4 hr / 40 km sedan package, and ${inr(ONEWAY_RATES.sedan.perKm)}/km for outstation sedan trips.`,
+      href: "#local-chennai", link: "See city packages",
+    },
+    {
+      q: "What is the Chennai Airport taxi fare?",
+      a: `Local Chennai Airport (MAA) transfers are slab-priced by distance: sedan from ${airportMin} (up to ${AIRPORT_SLABS.sedan[0].maxKm} km), SUV from ${inr(AIRPORT_SLABS.suv[0].price)}, Innova Crysta ${inr(CRYSTA_TARIFF_2026.airportTransfer)}, Toyota Hycross ${inr(HYCROSS_TARIFF_2026.airportTransfer)}.`,
+      href: "#airport-transfer", link: "See airport slabs",
+    },
+    {
+      q: "What are Chennai airport transfer charges for outstation routes?",
+      a: "Route-specific airport fares are published separately and are fixed, e.g. Chennai Airport → Tirupati, Tirumala, Sri City and Pondicherry; those published fares are all-inclusive.",
+      href: "/airport-transfers", link: "See airport route fares",
+    },
+    {
+      q: "What is a one-way / drop taxi tariff from Chennai?",
+      a: `You pay only the outbound distance: ${inr(ONEWAY_RATES.sedan.perKm)}/km sedan, ${inr(ONEWAY_RATES.suv.perKm)}/km SUV, with no return-leg charge.${allIncl("Pondicherry") ? ` Published drops such as Chennai → Pondicherry are fixed at ${inr(allIncl("Pondicherry")!.total)} sedan, all-inclusive.` : ""}`,
+      href: "/one-way-cab-chennai", link: "One-way cab details",
+    },
+    {
+      q: "What are full-day and hourly cab packages in Chennai?",
+      a: `Sedan packages run from ${inr(LOCAL_PACKAGES["4hr-40km"].sedan)} (4 hr / 40 km) to ${inr(LOCAL_PACKAGES["12hr-120km"].sedan)} (12 hr / 120 km). Innova Crysta packages are ${CRYSTA_TARIFF_2026.packages.map((p) => `${inr(p.price)} for ${p.hours} hr`).join(", ")}; Hycross ${HYCROSS_TARIFF_2026.packages.map((p) => `${inr(p.price)} for ${p.hours} hr`).join(", ")}.`,
+      href: "#premium-tariff", link: "Crysta & Hycross packages",
+    },
+    {
+      q: "What is the outstation cab tariff from Chennai?",
+      a: `Outstation one-way: sedan ${inr(ONEWAY_RATES.sedan.perKm)}/km, SUV ${inr(ONEWAY_RATES.suv.perKm)}/km, Innova Crysta ${inr(CRYSTA_TARIFF_2026.outstation.perKm)}/km (min ${CRYSTA_TARIFF_2026.outstation.minKmPerDay} km), Toyota Hycross ${inr(HYCROSS_TARIFF_2026.outstation.perKm)}/km (min ${HYCROSS_TARIFF_2026.outstation.minKmPerDay} km/day), plus driver allowance.`,
+      href: "/outstation-taxi-chennai", link: "Outstation taxi guide",
+    },
+    {
+      q: "How can I book a cab in Chennai?",
+      a: "Book online in about 30 seconds, or call / WhatsApp +91 84282 97982 any time; the fare is confirmed before pickup.",
+      href: "/cab-booking-chennai", link: "Book a Chennai cab",
+    },
+  ];
 
   // Expanded FAQs for Google Q&A and Voice Search (AEO)
   const faqs = [
@@ -199,7 +260,7 @@ const Tariff = () => {
     {
       question: "How much does a cab from Chennai Airport to city cost?",
       answer:
-        `Chennai Airport sedan transfer starts at ${airportMin} (0-${AIRPORT_SLABS.sedan[0].maxKm} km). SUV starts at ${inr(AIRPORT_SLABS.suv[0].price)}, Innova Crysta at ${inr(AIRPORT_SLABS.crysta[0].price)}. Night surcharge (10%) applies between 10 PM - 6 AM.`,
+        `Chennai Airport sedan transfer starts at ${airportMin} (0-${AIRPORT_SLABS.sedan[0].maxKm} km). SUV starts at ${inr(AIRPORT_SLABS.suv[0].price)}. Innova Crysta city airport transfer is ${inr(CRYSTA_TARIFF_2026.airportTransfer)} and Toyota Hycross ${inr(HYCROSS_TARIFF_2026.airportTransfer)}. Night surcharge (10%) applies between 10 PM - 6 AM.`,
     },
     {
       question: "What is included in the Local Chennai 8-hour package?",
@@ -260,11 +321,22 @@ const Tariff = () => {
       question: "What is the fare from Chennai to Tirupati?",
       answer:
         (() => {
-          const s = calculateFare({ serviceType: "outstation_oneway", vehicleType: "sedan", distanceKm: 160 }).total;
-          const u = calculateFare({ serviceType: "outstation_oneway", vehicleType: "suv", distanceKm: 160 }).total;
-          const c = calculateFare({ serviceType: "outstation_oneway", vehicleType: "crysta", distanceKm: 160 }).total;
-          return `Chennai to Tirupati (160 km, about 3 hrs): Sedan ${inr(s)}, SUV ${inr(u)}, Premium SUV ${inr(c)}. Toll and permit extra. Same-day return packages available.`;
+          const s = routeFare("Tirupati", "sedan", 160);
+          const u = routeFare("Tirupati", "suv", 160);
+          return `Chennai to Tirupati (160 km, about 3 hrs) is a published all-inclusive one-way fare: Sedan ${s}, SUV ${u}. No extra toll, permit or driver bata lines are added. Same-day return packages available.`;
         })(),
+    },
+    {
+      question: "What is the Innova Crysta rental tariff in Chennai?",
+      answer: `Innova Crysta 2026: Chennai Airport transfer ${inr(CRYSTA_TARIFF_2026.airportTransfer)}; city packages ${CRYSTA_TARIFF_2026.packages.map((p) => `${p.hours} hr/${p.km} km ${inr(p.price)}`).join(", ")}; outstation ${inr(CRYSTA_TARIFF_2026.outstation.perKm)}/km with a ${CRYSTA_TARIFF_2026.outstation.minKmPerDay} km/day minimum and ${inr(CRYSTA_TARIFF_2026.outstation.driverBataPerDay)}/day driver allowance.`,
+    },
+    {
+      question: "What is the Toyota Hycross rental tariff in Chennai?",
+      answer: `Toyota Hycross 2026: Chennai Airport transfer ${inr(HYCROSS_TARIFF_2026.airportTransfer)}; city packages ${HYCROSS_TARIFF_2026.packages.map((p) => `${p.hours} hr/${p.km} km ${inr(p.price)}`).join(", ")}; outstation ${inr(HYCROSS_TARIFF_2026.outstation.perKm)}/km with a ${HYCROSS_TARIFF_2026.outstation.minKmPerDay} km/day minimum and ${inr(HYCROSS_TARIFF_2026.outstation.driverBataPerDay)}/day driver allowance.`,
+    },
+    {
+      question: "Is this the government taxi tariff for Chennai?",
+      answer: "No. These are City Cabs Chennai's own published commercial rates for pre-booked private cabs. They are not a government-notified or government-approved fare. Government meter or auto-rickshaw fare notifications are separate regulatory references.",
     },
     {
       question: "Do you provide Tempo Traveller for groups?",
@@ -281,7 +353,7 @@ const Tariff = () => {
         "@type": "WebPage",
         "@id": "https://cabschennai.in/tariff#webpage",
         url: "https://cabschennai.in/tariff",
-        name: "Chennai Cab Tariff 2026 | Outstation & Airport Taxi Rates | City Cabs",
+        name: TARIFF_HERO.title,
         description:
           `Chennai outstation cab tariff: Sedan ${inr(ONEWAY_RATES.sedan.perKm)}/km, SUV ${inr(ONEWAY_RATES.suv.perKm)}/km, Premium SUV ${inr(ONEWAY_RATES.crysta.perKm)}/km. Airport transfer from ${airportMin}. Book 24/7 at +91 84282 97982.`,
         isPartOf: { "@id": "https://cabschennai.in#website" },
@@ -554,10 +626,9 @@ const Tariff = () => {
   };
 
   const seo = {
-    title: `Chennai Cab Tariff 2026 | ${inr(ONEWAY_RATES.sedan.perKm)}/km Sedan, ${inr(ONEWAY_RATES.suv.perKm)}/km SUV · Fixed`,
-    description:
-      `Live Chennai cab fare: outstation sedan ${inr(ONEWAY_RATES.sedan.perKm)}/km, SUV ${inr(ONEWAY_RATES.suv.perKm)}/km, Premium SUV ${inr(ONEWAY_RATES.crysta.perKm)}/km, airport from ${airportMin}, local 6hr ${inr(LOCAL_PACKAGES["6hr-60km"].sedan)}. No surge, no hidden toll. WhatsApp 84282 97982.`,
-    keywords: "Chennai cab tariff 2026, outstation taxi rates, Chennai airport taxi price, cab fare Chennai, drop taxi rate Chennai, drop taxi service, one way cab booking fare, drop cab service from Chennai airport, pre-book taxi India, Innova Crysta Chennai",
+    title: TARIFF_HERO.title,
+    description: TARIFF_HERO.description,
+    keywords: "Chennai taxi fare, taxi fare per km Chennai, Chennai cab tariff 2026, Innova Crysta tariff, Hycross tariff, outstation taxi rates, Chennai airport taxi price, cab fare Chennai, drop taxi rate Chennai, drop taxi service, one way cab booking fare, drop cab service from Chennai airport, pre-book taxi India, Innova Crysta Chennai",
   };
 
   return (
@@ -601,13 +672,8 @@ const Tariff = () => {
         {/* Hero Section */}
         <section className="bg-gradient-to-r from-primary/10 to-secondary/10 py-12">
           <div className="container px-4">
-            <h1 className="text-4xl md:text-5xl font-bold text-center mb-4">
-              Chennai Cab <span className="text-primary">Tariff 2026</span>
-            </h1>
-            <p className="text-lg text-muted-foreground mb-6 text-justify">
-              Transparent, competitive pricing for outstation cabs, airport transfers, local packages, and group travel.
-              No hidden charges. Every fare shown here is computed by the same engine that powers our live quotation.
-            </p>
+            <h1 className="text-3xl md:text-5xl font-bold mb-4">{TARIFF_HERO.h1}</h1>
+            <p className={TARIFF_HERO_INTRO_CLASS}>{TARIFF_HERO.intro}</p>
 
             {/* Quick Pricing Summary - GEO Optimized */}
             <div className="price-summary bg-background rounded-xl p-6 max-w-5xl mx-auto shadow-lg border">
@@ -642,6 +708,25 @@ const Tariff = () => {
           </div>
         </section>
 
+
+        {/* Answer-first fare questions (GSC query themes) — every ₹ engine-derived */}
+        <section className="container px-4 py-8" id="fare-answers" aria-labelledby="fare-answers-heading">
+          <div className="max-w-4xl mx-auto space-y-5">
+            <h2 id="fare-answers-heading" className="text-2xl font-bold">Chennai Cab Fare — Quick Answers</h2>
+            {quickAnswers.map((qa) => (
+              <div key={qa.q}>
+                <h3 className="text-lg font-semibold mb-1">{qa.q}</h3>
+                <p className="text-muted-foreground">
+                  {qa.a}{" "}
+                  <a href={qa.href} className="text-primary underline">{qa.link}</a>
+                </p>
+              </div>
+            ))}
+            <div className="rounded-lg border p-4 bg-muted/40 text-sm" role="note">
+              <strong>Commercial tariff notice:</strong> the fares on this page are City Cabs Chennai's own published commercial rates for pre-booked private cabs. They are not a government-notified or government-approved tariff. Government auto-rickshaw or meter-fare notifications are separate regulatory references and do not apply to these bookings.
+            </div>
+          </div>
+        </section>
 
         {/* Drop Taxi & International Pricing Content */}
         <section className="container px-4 py-8">
@@ -907,9 +992,6 @@ const Tariff = () => {
                         SUV (6/7)
                       </TableHead>
                       <TableHead scope="col" className="font-semibold">
-                        Premium (Crysta)
-                      </TableHead>
-                      <TableHead scope="col" className="font-semibold">
                         Tempo (12)
                       </TableHead>
                     </TableRow>
@@ -920,7 +1002,6 @@ const Tariff = () => {
                         <TableCell className="font-medium">{item.package}</TableCell>
                         <TableCell className="text-primary font-semibold">{item.sedan}</TableCell>
                         <TableCell className="text-primary font-semibold">{item.suv}</TableCell>
-                        <TableCell className="text-primary font-semibold">{item.crysta}</TableCell>
                         <TableCell className="text-primary font-semibold">{item.tempo}</TableCell>
                       </TableRow>
                     ))}
@@ -933,6 +1014,43 @@ const Tariff = () => {
                   <strong>Extra charges:</strong> Extra hour ₹250/hr | Extra km ₹25 Sedan - Extra hour ₹350/hr | Extra km ₹35 SUV. Either extra hour/extra km any one will be consider for billing (whichever is higher)
                 </p>
               </div>
+            </CardContent>
+          </Card>
+
+          {/* Crysta + Hycross 2026 — from src/data/premiumVehicleTariff2026.ts */}
+          <Card className="mb-8" id="premium-tariff">
+            <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
+              <CardTitle className="flex items-center gap-2">
+                <Car className="h-6 w-6 text-primary" />
+                Innova Crysta &amp; Toyota Hycross Tariff 2026
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="p-6 space-y-6">
+              <p className="text-muted-foreground">
+                Innova Crysta rents at {inr(CRYSTA_TARIFF_2026.outstation.perKm)}/km and Toyota Hycross at {inr(HYCROSS_TARIFF_2026.outstation.perKm)}/km for outstation trips; city airport transfers are {inr(CRYSTA_TARIFF_2026.airportTransfer)} (Crysta) and {inr(HYCROSS_TARIFF_2026.airportTransfer)} (Hycross). Hourly city packages for both are listed below.
+              </p>
+              <div className="grid md:grid-cols-2 gap-6">
+                {PREMIUM_TARIFFS.map((t) => (
+                  <div key={t.id} className="rounded-lg border p-4">
+                    <h3 className="font-semibold text-lg mb-2">{t.name} <span className="text-sm text-muted-foreground">({t.seats})</span></h3>
+                    <Table aria-label={`${t.name} tariff`}>
+                      <TableBody>
+                        <TableRow><TableCell>Chennai Airport transfer</TableCell><TableCell className="text-primary font-semibold">{inr(t.airportTransfer)}</TableCell></TableRow>
+                        {t.packages.map((p) => (
+                          <TableRow key={p.key}><TableCell>{p.hours} hours / {p.km} km</TableCell><TableCell className="text-primary font-semibold">{inr(p.price)}</TableCell></TableRow>
+                        ))}
+                        <TableRow><TableCell>Outstation (min {t.outstation.minKmPerDay} km/day)</TableCell><TableCell className="text-primary font-semibold">{inr(t.outstation.perKm)}/km</TableCell></TableRow>
+                        <TableRow><TableCell>Driver allowance</TableCell><TableCell>{inr(t.outstation.driverBataPerDay)}/day</TableCell></TableRow>
+                        <TableRow><TableCell>Roof-top carrier (on demand)</TableCell><TableCell>{inr(t.extras.roofCarrier)}</TableCell></TableRow>
+                        <TableRow><TableCell>Hill-road charge (where applicable)</TableCell><TableCell>{inr(t.extras.hillRoad)}</TableCell></TableRow>
+                        <TableRow><TableCell>{PREMIUM_PERMIT_STATES} permit</TableCell><TableCell>{inr(t.extras.interstatePermit)}</TableCell></TableRow>
+                        <TableRow><TableCell>Night driver allowance ({PREMIUM_EXTRAS_WINDOW})</TableCell><TableCell>{inr(t.extras.nightAllowance)}</TableCell></TableRow>
+                      </TableBody>
+                    </Table>
+                  </div>
+                ))}
+              </div>
+              <p className="text-sm text-muted-foreground">{PREMIUM_CHARGEABLE_NOTE}</p>
             </CardContent>
           </Card>
 

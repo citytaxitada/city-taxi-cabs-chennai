@@ -238,14 +238,14 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
       "Sri City executive cab service for visiting CEOs, board members and senior leadership of Kimberly-Clark, Daikin, Isuzu, Kellogg's, Mondelez and Krea University. Innova Crysta and premium SUVs, discreet uniformed drivers, complimentary bottled water and a strict NDA-style confidentiality protocol on conversations.",
     highlights: [
       { label: "Primary Vehicle", value: "Innova Crysta" },
-      { label: "Per KM", value: "₹20 (outstation)" },
-      { label: "Local Half-Day", value: "₹3,500 (4 hr/40 km)" },
+      { label: "Per KM", value: "₹21 (outstation, 250 km/day min)" },
+      { label: "Local 5 hr/50 km", value: "₹2,500" },
       { label: "Dedicated Monthly", value: "From ₹85,000" },
     ],
     sections: [
       {
         heading: "Executive trip packages",
-        body: "Innova Crysta half-day local ₹3,500 (4 hr/40 km), full-day ₹6,500 (8 hr/80 km). Outstation Bangalore/Hyderabad executive trips at ₹22/km with ₹500/day bata. Toyota Vellfire and premium SUVs available on 72-hour notice.",
+        body: "Innova Crysta local packages: ₹2,500 (5 hr/50 km), ₹4,300 (10 hr/100 km). Outstation Bangalore/Hyderabad executive trips at ₹21/km (250 km/day minimum) with ₹600/day driver allowance. Toyota Vellfire and premium SUVs available on 72-hour notice.",
       },
       {
         heading: "MAA → Sri City executive run",
@@ -257,8 +257,8 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
       },
     ],
     fares: [
-      { vehicle: "Innova Crysta local (4 hr/40 km)", route: "Sri City executive run", price: "₹3,500" },
-      { vehicle: "Innova Crysta local (8 hr/80 km)", route: "Sri City executive day", price: "₹6,500" },
+      { vehicle: "Innova Crysta local (5 hr/50 km)", route: "Sri City executive run", price: "₹2,500" },
+      { vehicle: "Innova Crysta local (10 hr/100 km)", route: "Sri City executive day", price: "₹4,300" },
       { vehicle: "Crysta MAA → Sri City", route: "Airport drop", price: "₹5,500" },
       { vehicle: "Crysta dedicated (monthly)", route: "Leadership", price: "₹85,000" },
     ],

@@ -29,11 +29,23 @@ async function loadEngine() {
   const enginePath = path.join(projectRoot, "src/lib/pricing.ts");
   const src = await fs.readFile(enginePath, "utf8");
 
+  // Crysta/Hycross rates live in the 2026 premium tariff module; pricing.ts
+  // references CRYSTA_TARIFF_2026, so evaluate it first and pass it in scope.
+  const premSrc = await fs.readFile(path.join(projectRoot, "src/data/premiumVehicleTariff2026.ts"), "utf8");
+  const EXTRAS = {};
+  const grabPrem = (name) => {
+    const m = premSrc.match(new RegExp(`export const ${name}[^=]*=\\s*({[\\s\\S]*?\\n});`, "m"));
+    if (!m) throw new Error(`could not locate ${name}`);
+    // eslint-disable-next-line no-new-func
+    return new Function("EXTRAS", `return (${m[1]})`)(EXTRAS);
+  };
+  const CRYSTA_TARIFF_2026 = grabPrem("CRYSTA_TARIFF_2026");
+  const HYCROSS_TARIFF_2026 = grabPrem("HYCROSS_TARIFF_2026");
   const grab = (name) => {
     const m = src.match(new RegExp(`export const ${name}[^=]*=\\s*({[\\s\\S]*?});`, "m"));
     if (!m) throw new Error(`could not locate ${name}`);
     // eslint-disable-next-line no-new-func
-    return new Function(`return (${m[1]})`)();
+    return new Function("CRYSTA_TARIFF_2026", `return (${m[1]})`)(CRYSTA_TARIFF_2026);
   };
 
   return {
@@ -41,6 +53,7 @@ async function loadEngine() {
     ROUNDTRIP_RATES: grab("ROUNDTRIP_RATES"),
     AIRPORT_SLABS: grab("AIRPORT_SLABS"),
     LOCAL_PACKAGES: grab("LOCAL_PACKAGES"),
+    PREMIUM: [CRYSTA_TARIFF_2026, HYCROSS_TARIFF_2026],
   };
 }
 
@@ -60,6 +73,11 @@ function buildWhitelist(engine) {
   }
   for (const pkg of Object.values(engine.LOCAL_PACKAGES)) {
     for (const p of Object.values(pkg)) add(p);
+  }
+  for (const t of engine.PREMIUM || []) {
+    add(t.airportTransfer); t.packages.forEach((p) => add(p.price));
+    add(t.outstation.perKm); add(t.outstation.driverBataPerDay);
+    Object.values(t.extras || {}).forEach(add);
   }
   return nums;
 }
