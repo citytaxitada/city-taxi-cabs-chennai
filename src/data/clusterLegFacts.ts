@@ -170,6 +170,84 @@ export const clusterLegFacts: ClusterLegFact[] = [
     suv: "₹2,800",
     bidirectional: true,
   },
+  // ── Gummidipoondi service-area cluster, owner-confirmed 2026-09-25 ───────
+  {
+    from: "Gummidipoondi",
+    to: "Chennai (city)",
+    distance: "60 km",
+    drive: "1 hr 30 min",
+    sedan: "₹1,800",
+    suv: "₹2,800",
+    tempoTraveller: "₹7,500",
+    bidirectional: true,
+  },
+  {
+    from: "Gummidipoondi",
+    to: "Tada",
+    distance: "24 km",
+    drive: "35 min",
+    sedan: "₹1,200",
+    suv: "₹1,800",
+    bidirectional: true,
+  },
+  {
+    from: "Gummidipoondi",
+    to: "Ponneri",
+    distance: "22 km",
+    drive: "30 min",
+    sedan: "₹1,000",
+    suv: "₹1,600",
+    bidirectional: true,
+  },
+  {
+    from: "Gummidipoondi",
+    to: "Nellore",
+    distance: "110 km",
+    drive: "2 hr 15 min",
+    sedan: "₹3,800",
+    suv: "₹5,200",
+    bidirectional: true,
+  },
+  {
+    from: "Gummidipoondi",
+    to: "Sullurupeta",
+    distance: "32 km",
+    drive: "45 min",
+    sedan: "₹2,200",
+    suv: "₹3,300",
+    bidirectional: false,
+  },
+  {
+    // DISTINCT search intent from Sullurupeta town, IDENTICAL canonical
+    // distance and fares. A 35 km SPE value is retired.
+    from: "Gummidipoondi",
+    to: "Sullurupeta Railway Station (SPE)",
+    distance: "32 km",
+    drive: "45 min",
+    sedan: "₹2,200",
+    suv: "₹3,300",
+    bidirectional: false,
+  },
+  {
+    // One-way fare inclusive of all charges.
+    from: "Gummidipoondi",
+    to: "Tirupati",
+    distance: "114 km",
+    drive: "2 hr 30 min",
+    sedan: "₹3,800",
+    suv: "₹6,000",
+    bidirectional: false,
+  },
+  {
+    // One-way fare inclusive of all charges, hill climb included.
+    from: "Gummidipoondi",
+    to: "Tirumala",
+    distance: "134 km",
+    drive: "3 hr",
+    sedan: "₹4,200",
+    suv: "₹6,600",
+    bidirectional: false,
+  },
 ];
 
 /**
