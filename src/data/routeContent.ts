@@ -493,15 +493,17 @@ export const routeContentMap: Record<string, RouteContent> = {
     ]),
   },
   'chennai-gummidipoondi': {
-    tollCharges: '₹60-100',
-    bestTimeToTravel: 'Year-round. Weekday early-morning shifts (5–6 AM) and night-shift drops (10 PM–midnight) are most in demand for factory workers.',
-    routeDescription: 'Chennai to Gummidipoondi cab — 50 km north on NH16 (Chennai-Kolkata Highway), about 1–1.25 hours. Gummidipoondi hosts the SIPCOT Industrial Complex with 200+ factories including auto-component, chemical, textile and engineering units. We provide reliable corporate pickup-drop, employee shift transfers, vendor visits and SIPCOT plant transfers. Also a gateway to Pulicat Lake bird sanctuary and Sricity SEZ further north.',
-    highlights: ['SIPCOT industrial estate transfers', 'Corporate employee shift cabs (3-shift coverage)', 'Vendor & client factory visits', 'Combined Pulicat Lake + Sricity day trips', 'Monthly contract pricing for HR teams', 'Background-verified drivers for plant entry'],
-    popularStops: ['Madhavaram', 'Redhills', 'Tada toll plaza', 'Gummidipoondi SIPCOT', 'Pulicat Lake (20 km detour)', 'Sricity (30 km north)'],
-    faqs: baseFaqs('Gummidipoondi', '50 km', '1-1.25 hours', '1,500', '2,300', '₹60-100', [
-      { question: 'Do you offer monthly employee transport contracts?', answer: 'Yes. We run monthly Chennai-Gummidipoondi SIPCOT shift contracts for IT, manufacturing and chemical companies. Pickup from designated points across Chennai (Velachery, Tambaram, Anna Nagar) with GPS-tracked Innova/Tempo Traveller. Custom quotes for HR teams.' },
-      { question: 'Can the cab wait for a 4-hour factory meeting?', answer: 'Yes. Half-day (4 hr) and full-day (8 hr) plant-visit packages include waiting time. Sedan from ₹2,200 (4 hr) / ₹3,200 (8 hr). Driver waits at SIPCOT visitor parking with hourly extension available.' },
-    ]),
+    tollCharges: 'Included in the fixed one-way fare',
+    bestTimeToTravel: 'Year-round. Early-morning (5–6 AM) and late-evening (10 PM–midnight) departures are the quietest on the NH-16 stretch.',
+    routeDescription: 'Chennai to Gummidipoondi cab — 60 km north on NH16 (Chennai-Kolkata Highway), about 1.5 hours. Gummidipoondi is a Tiruvallur district industrial town and the location of the SIPCOT industrial area, with the Manallur side (also searched as Manellore) on the same corridor. Published one-way fares are fixed: sedan ₹1,800, SUV ₹2,800 and Tempo Traveller ₹7,500. The town is also a road gateway towards Pulicat Lake, Sri City and Tada further north.',
+    highlights: ['Fixed one-way fare — sedan ₹1,800, SUV ₹2,800, Tempo Traveller ₹7,500', 'Drops anywhere in Gummidipoondi town and the SIPCOT industrial area', 'Manallur (Manellore) and GNT Road / NH-16 corridor pickups', 'Onward connections to Sri City, Tada and Sullurupeta', 'Chennai International Airport (MAA) transfers with flight timing', '24/7 pre-booked dispatch by phone, WhatsApp or online'],
+    popularStops: ['Madhavaram', 'Redhills', 'Ponneri', 'Gummidipoondi SIPCOT', 'Kavaraipettai', 'Elavur'],
+    faqs: [
+      { question: 'What is the cab fare from Chennai to Gummidipoondi?', answer: 'Chennai to Gummidipoondi is a fixed one-way fare: ₹1,800 for a sedan (Swift Dzire, Etios), ₹2,800 for an SUV (Innova Crysta, Ertiga) and ₹7,500 for a Tempo Traveller. The same fares apply in the Gummidipoondi to Chennai direction.' },
+      { question: 'How long does Chennai to Gummidipoondi drive take?', answer: 'The 60 km drive from Chennai to Gummidipoondi takes about 1.5 hours on a normal traffic day. Departure timing affects journey duration; pre-dawn starts shave 30–60 minutes off peak-hour drives.' },
+      { question: 'Can I book a one-way drop taxi from Chennai to Gummidipoondi?', answer: 'Yes. Our one-way drop taxi service to Gummidipoondi charges only for the outbound leg — you do not pay return fare. Sedan, SUV and Tempo Traveller are available 24/7 with instant booking confirmation and GPS tracking.' },
+      { question: 'Can the cab wait during a meeting in Gummidipoondi?', answer: 'Yes. Waiting time and half-day or full-day local packages can be added when you book; the quote is confirmed for your specific trip before the cab is dispatched.' },
+    ],
   },
   'chennai-sricity': {
     tollCharges: '₹150-200',

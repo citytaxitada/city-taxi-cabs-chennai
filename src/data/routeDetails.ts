@@ -600,9 +600,9 @@ export const routeDetails: RouteDetail[] = [
         }
       ],
       estimatedFares: [
-        { vehicleType: "Sedan", fare: "₹1,800 - ₹2,200" },
-        { vehicleType: "SUV", fare: "₹2,800 - ₹3,500" },
-        { vehicleType: "Maxi Cab", fare: "₹7,500 - ₹8,500" }
+        { vehicleType: "Sedan", fare: "₹1,800" },
+        { vehicleType: "SUV", fare: "₹2,800" },
+        { vehicleType: "Tempo Traveller", fare: "₹7,500" }
       ],
       trustNote: CITY_CABS_TRUST_NOTE("Gummidipoondi")
     },
