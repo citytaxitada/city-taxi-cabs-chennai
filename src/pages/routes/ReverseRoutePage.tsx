@@ -461,8 +461,8 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
                           </div>
                           <p className="text-sm text-muted-foreground leading-relaxed">{n.passage}</p>
                           <div className="grid grid-cols-2 gap-2 text-xs">
-                            <div><span className="text-muted-foreground block">To Chennai (sedan)</span><strong>₹{n.sedanFareToChennai}</strong></div>
-                            <div><span className="text-muted-foreground block">To MAA (sedan)</span><strong>₹{n.sedanFareToMAA}</strong></div>
+                            {n.sedanFareToChennai ? <div><span className="text-muted-foreground block">To Chennai (sedan)</span><strong>₹{n.sedanFareToChennai}</strong></div> : null}
+                            {n.sedanFareToMAA ? <div><span className="text-muted-foreground block">To MAA (sedan)</span><strong>₹{n.sedanFareToMAA}</strong></div> : null}
                             <div><span className="text-muted-foreground block">MAA distance</span><strong>{n.distanceToMAA}</strong></div>
                             <div><span className="text-muted-foreground block">MAA drive</span><strong>{n.driveToMAA}</strong></div>
                           </div>

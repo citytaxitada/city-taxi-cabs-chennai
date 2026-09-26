@@ -132,12 +132,12 @@ const AirportTransfers = () => {
       answer: "Gummidipoondi to MAA is 60 km / about 1 hr 30 min via NH-16 and the Chennai Outer Ring Road. Flat sedan ₹1,800 and SUV ₹2,800 — inclusive of NH-16 toll, GST, driver bata and terminal parking. Available 24/7 with flight monitoring on applicable pre-booked trips for Terminal 1 / Terminal 4 (Domestic) and Terminal 2 (International)."
     },
     {
-      question: "What is the Kavaraipettai to Chennai Airport taxi fare and drive time?",
-      answer: "Kavaraipettai to Chennai Airport (MAA) is 58 km / 1 hr 20 min via NH-16 south and the Outer Ring Road. Flat sedan ₹2,000, SUV ₹3,000 — inclusive of toll, GST and driver bata. Same NH-16 SIPCOT-corridor flat fare as Gummidipoondi and Elavur."
+      question: "Can I book a Kavaraipettai to Chennai Airport taxi?",
+      answer: "Yes. Kavaraipettai is served as a pre-booked pickup area on the NH-16 corridor connecting to Chennai International Airport (MAA), roughly 1 hr 20 min via NH-16 south and the Outer Ring Road. Confirm the pickup address and current quotation when booking."
     },
     {
       question: "How do I book a Ponneri to Chennai Airport transfer?",
-      answer: "Ponneri to Chennai Airport (MAA) is 52 km / 1 hr 10 min via GNT Road / NH-16 and the Outer Ring Road. Flat sedan ₹1,800 and SUV ₹2,700. Book online, WhatsApp +91 84282 97982 or call our Ponneri branch (GNT Road, near the railway station). Pickup from LNG College, Ponneri railway station or any residential address."
+      answer: "Ponneri to Chennai Airport (MAA) is 52 km / 1 hr 10 min via GNT Road / NH-16 and the Outer Ring Road. Flat sedan ₹1,800 and SUV ₹2,700. Pre-booked pickups use stationed-fleet service-area dispatch for LNG College, Ponneri railway station and residential addresses. Book online, WhatsApp +91 84282 97982 or call +91 84282 97982."
     },
     {
       question: "Which Chennai Airport terminal will my Gummidipoondi / Kavaraipettai / Ponneri cab drop me at?",
@@ -587,8 +587,7 @@ const AirportTransfers = () => {
                     <td className="p-3 font-semibold">Kavaraipettai</td>
                     <td className="p-3">58 km</td>
                     <td className="p-3">1 hr 20 min</td>
-                    <td className="p-3">₹2,000</td>
-                    <td className="p-3">₹3,000</td>
+                    <td className="p-3" colSpan={2}>Quotation confirmed at booking</td>
                     <td className="p-3">NH-16 → ORR → GST Road</td>
                   </tr>
                   <tr className="border-t">
@@ -614,15 +613,15 @@ const AirportTransfers = () => {
               <Card>
                 <CardContent className="pt-5 space-y-2">
                   <h3 className="font-semibold flex items-center gap-2"><Plane className="w-4 h-4 text-primary" />Kavaraipettai → MAA</h3>
-                  <p className="text-sm text-muted-foreground">NH-16 pickup on the Kavaraipettai stretch (10 km south of Gummidipoondi). Same SIPCOT-corridor flat-fare structure. Ideal for shift-end departures from Elavur / Kavaraipettai vendor plants. 1 hr 20 min door-to-terminal outside peak.</p>
+                  <p className="text-sm text-muted-foreground">Kavaraipettai is served as a pre-booked pickup area along the NH-16 corridor connecting to Chennai International Airport. Confirm the pickup address and current quotation when booking.</p>
                   <a href="https://wa.me/918428297982?text=Kavaraipettai%20to%20Chennai%20Airport" className="text-sm text-primary hover:underline inline-flex items-center gap-1">Book via WhatsApp <ArrowRight className="w-3 h-3" /></a>
                 </CardContent>
               </Card>
               <Card>
                 <CardContent className="pt-5 space-y-2">
                   <h3 className="font-semibold flex items-center gap-2"><Plane className="w-4 h-4 text-primary" />Ponneri → MAA</h3>
-                  <p className="text-sm text-muted-foreground">GNT Road pickup — Ponneri railway station, LNG College, NGO Nagar and any residential address. Our Ponneri branch dispatches locally. 1 hr 10 min door-to-terminal; sedan ₹1,800 all-inclusive.</p>
-                  <a href="tel:+918428297982" className="text-sm text-primary hover:underline inline-flex items-center gap-1">Call Ponneri branch <ArrowRight className="w-3 h-3" /></a>
+                  <p className="text-sm text-muted-foreground">GNT Road pickup — Ponneri railway station, LNG College, NGO Nagar and residential addresses are covered through stationed-fleet service-area dispatch. 1 hr 10 min door-to-terminal; sedan ₹1,800 all-inclusive.</p>
+                  <a href="tel:+918428297982" className="text-sm text-primary hover:underline inline-flex items-center gap-1">Call for Ponneri pickup <ArrowRight className="w-3 h-3" /></a>
                 </CardContent>
               </Card>
             </div>

@@ -394,6 +394,17 @@ requires('33. /gummidipoondi is published in the priority sitemap', 'scripts/gen
   /PRIORITY_PATHS[\s\S]*?'\/gummidipoondi',/,
 ]);
 
+banned('34. No unconfirmed Kavaraipettai ₹1,700 / ₹2,000 fare remains', [
+  /Kavaraipettai[^\n]{0,240}(₹1,700|₹2,000)/i,
+  /(₹1,700|₹2,000)[^\n]{0,240}Kavaraipettai/i,
+  /name:\s*['"]Kavaraipettai['"][\s\S]{0,300}?sedanFareTo(Chennai|MAA):/i,
+]);
+
+banned('35. No Ponneri branch or physical-office claim remains', [
+  /Ponneri[^\n]{0,80}(branch|physical office|office near|office on)/i,
+  /(branch|physical office|office near|office on)[^\n]{0,80}Ponneri/i,
+]);
+
 // ── Report ────────────────────────────────────────────────────────────────
 console.log('\nP0/P1 TRUTH-SYNC REGRESSION GUARD\n' + '='.repeat(60));
 notes.forEach((n) => console.log('  ' + n));

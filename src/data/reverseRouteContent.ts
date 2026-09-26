@@ -44,8 +44,8 @@ export interface ReverseRouteNearbyTown {
   distanceToChennai: string;
   distanceToMAA: string;
   driveToMAA: string;
-  sedanFareToChennai: string;
-  sedanFareToMAA: string;
+  sedanFareToChennai?: string;
+  sedanFareToMAA?: string;
   passage: string;
 }
 
@@ -1106,9 +1106,9 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
             'The base ₹1,800 sedan / ₹2,800 SUV fare applies 06:00–22:00. Between 22:00 and 06:00 a flat ₹250 night surcharge is added — disclosed upfront and no other charges levied. Pre-booking 4 hours ahead guarantees driver allocation for red-eye departures.',
         },
         {
-          question: 'Is the airport fare the same from Kavaraipettai and Elavur pickup?',
+          question: 'Can I book an airport pickup from Kavaraipettai and Elavur?',
           answer:
-            'Yes. The ₹1,800 sedan / ₹2,800 SUV airport fare applies uniformly from Gummidipoondi town, any SIPCOT gate, Kavaraipettai and Elavur pickup — no per-address surcharge inside the NH-16 corridor.',
+            'Yes. Pre-booked pickups are served from Kavaraipettai and Elavur along the NH-16 corridor connecting to Chennai International Airport. Confirm the pickup address and current quotation when booking.',
         },
       ],
     },
@@ -1120,10 +1120,8 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         distanceToChennai: '55 km',
         distanceToMAA: '58 km',
         driveToMAA: '1 hr 20 min',
-        sedanFareToChennai: '1,700',
-        sedanFareToMAA: '2,000',
         passage:
-          'Kavaraipettai is a Tiruvallur district town on NH-16, 10 km south of Gummidipoondi and part of the same SIPCOT industrial belt (engineering and fabrication units). City Cabs Chennai serves Kavaraipettai as an anchored pickup zone under the Gummidipoondi flat-fare structure: ₹1,700 sedan to any Chennai drop and ₹2,000 sedan to MAA airport, both inclusive of NH-16 toll and GST. Drive to MAA takes 1 hr 20 min via NH-16 south and the Chennai Outer Ring Road (ORR).',
+          'Kavaraipettai is a Tiruvallur district town on NH-16, 10 km south of Gummidipoondi and part of the same industrial belt. Pre-booked pickups are served along the NH-16 corridor connecting to Chennai and Chennai International Airport (MAA), roughly 1 hr 20 min via NH-16 south and the Outer Ring Road (ORR).',
       },
       {
         name: 'Elavur',
@@ -1146,7 +1144,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         sedanFareToChennai: '1,500',
         sedanFareToMAA: '1,800',
         passage:
-          'Ponneri is a Tiruvallur district town and taluk headquarters on GNT Road / NH-16, 45 km north of Chennai and served by the Chennai Suburban railway line. City Cabs Chennai operates a Ponneri branch (near the railway station on GNT Road) offering flat sedan drops at ₹1,500 to any Chennai address and ₹1,800 to Chennai International Airport (MAA) — 52 km / 1 hr 10 min via NH-16 south, Redhills, Madhavaram and the Chennai Outer Ring Road (ORR) west to Nemilichery / GST Road, dropping directly at Terminal 1 or Terminal 4 (domestic) or Terminal 2 (international). LNG College, Ponneri railway station, Ponneri bus stand, NGO Nagar, Kattupalli Port feeder road and the Ennore Port approach are covered pickup zones. SUV (Innova Crysta, Ertiga) to MAA is ₹2,700, all-inclusive of NH-16 toll, GST, driver bata and terminal parking. A flat ₹250 night surcharge applies for pickups between 22:00 and 06:00.',
+          'Ponneri is a Tiruvallur district town and taluk headquarters on GNT Road / NH-16, 45 km north of Chennai and served by the Chennai Suburban railway line. City Cabs Chennai covers Ponneri and the GNT Road corridor via stationed-fleet service-area dispatch, serving LNG College, Ponneri railway station, Ponneri bus stand, NGO Nagar and the port feeder corridors. Flat sedan drops are ₹1,500 to Chennai and ₹1,800 to Chennai International Airport (MAA) — 52 km / 1 hr 10 min via NH-16 south, Redhills, Madhavaram and the Chennai Outer Ring Road (ORR) west to Nemilichery / GST Road. SUV (Innova Crysta, Ertiga) to MAA is ₹2,700, inclusive of NH-16 toll, GST, driver bata and terminal parking. A flat ₹250 night surcharge applies for pickups between 22:00 and 06:00.',
       },
     ],
     knowledgeSections: [
