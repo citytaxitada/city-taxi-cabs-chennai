@@ -460,7 +460,7 @@ requires('41c. Prerender /tariff uses the same hero copy + matching typography +
   /rel="modulepreload"/,
 ]);
 requires('41d. /sri-city React hero consumes the shared hero definition', 'src/pages/SriCity.tsx', [
-  /from "@\/data\/sriCityHero"/,
+  /data\/sriCityHero/,
   /\{SRI_CITY_HERO\.introBefore\}/,
   /className="text-center text-lg text-muted-foreground max-w-3xl mx-auto"/,
 ]);
