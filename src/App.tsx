@@ -23,6 +23,7 @@ const Tariff = lazy(() => import("./pages/Tariff"));
 const SriCity = lazy(() => import("./pages/SriCity"));
 const SriCityCorporateCab = lazy(() => import("./pages/SriCityCorporateCab"));
 const Sullurupeta = lazy(() => import("./pages/Sullurupeta"));
+const Gummidipoondi = lazy(() => import("./pages/Gummidipoondi"));
 const FareClusterPage = lazy(() => import("./pages/FareClusterPage"));
 const SriCityHubPage = lazy(() => import("./pages/SriCityHubPage"));
 const TravelGuide = lazy(() => import("./pages/TravelGuide"));
@@ -150,6 +151,10 @@ const App = () => (
           <Route path="/sri-city-factory-visit-taxi"   element={<Suspense fallback={<PageLoader />}><SriCityHubPage /></Suspense>} />
           <Route path="/sri-city-executive-cab"        element={<Suspense fallback={<PageLoader />}><SriCityHubPage /></Suspense>} />
           <Route path="/sullurupeta" element={<Suspense fallback={<PageLoader />}><Sullurupeta /></Suspense>} />
+          {/* Gummidipoondi local service hub — the single indexable page for
+              local "Gummidipoondi taxi / cab" intent. The two directional
+              Chennai route pages stay separate route-intent pages. */}
+          <Route path="/gummidipoondi" element={<Suspense fallback={<PageLoader />}><Gummidipoondi /></Suspense>} />
           {/* Spelling alias — the page already canonicalises to /sullurupeta,
               so serve it as a real redirect instead of a duplicate 200. */}
           <Route path="/sullurpet" element={<Navigate to="/sullurupeta" replace />} />
@@ -205,6 +210,8 @@ const App = () => (
           <Route path="/tamil-nadu/tiruchirappalli" element={<Suspense fallback={<PageLoader />}><ChennaiToTrichyLanding /></Suspense>} />
           {/* Alternate spelling → canonical district slug */}
           <Route path="/tamil-nadu/tiruvallur" element={<Navigate to="/tamil-nadu/thiruvallur" replace />} />
+          {/* Legacy taluk URL → canonical Gummidipoondi hub (single hop, no chain) */}
+          <Route path="/tamil-nadu/thiruvallur/gummidipoondi" element={<Navigate to="/gummidipoondi" replace />} />
           <Route path="/tamil-nadu/:district" element={<Suspense fallback={<PageLoader />}><TNLocationPage /></Suspense>} />
           <Route path="/tamil-nadu/:district/:taluk" element={<Suspense fallback={<PageLoader />}><TNLocationPage /></Suspense>} />
           {/* Deep nesting (/tamil-nadu/d/t/city) removed — 3-segment URLs forbidden per SEO plan.

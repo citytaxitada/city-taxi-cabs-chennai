@@ -159,6 +159,8 @@ requires('6b. eeatFacts consumes the canonical waiting policy', 'src/data/eeatFa
       CHENNAI_AIRPORT_SRI_CITY: /sri\\?\s*s?\*?city|sri\s*city/i,
       CHENNAI_AIRPORT_TIRUPATI: /tirupat/i,
       CHENNAI_AIRPORT_TIRUMALA: /tirumala/i,
+      GUMMIDIPOONDI_TIRUPATI: /gummidi\\s\*poondi\/i, \/tirupat/,
+      GUMMIDIPOONDI_TIRUMALA: /gummidi\\s\*poondi\/i, \/tirumala/,
     };
     const unmirrored = routes.filter((r) => !map[r] || !map[r].test(inclusion));
     if (unmirrored.length) failures.push(`7. inclusionCopy.ts does not mirror ALL_INCLUSIVE_ROUTES: ${unmirrored.join(', ')}`);
@@ -278,6 +280,81 @@ banned('19. No cancelled Chennai → Tirupati SUV fares (₹6,700 / ₹5,200) or
 requires('17. Booking copy treats the pinned airport routes as all-inclusive', 'src/data/inclusionCopy.ts', [
   /tirupat\[hi\]i\?/,
   /tirumala/,
+]);
+
+
+// ── 20-24. Gummidipoondi service-area cluster (owner-confirmed 2026-09-25) ──
+requires('20. canonicalFacts pins the Gummidipoondi fare matrix', 'src/data/canonicalFacts.ts', [
+  /GUMMIDIPOONDI_CHENNAI:\s*\{[\s\S]{0,400}?sedan:\s*\{\s*fare:\s*1800/,
+  /GUMMIDIPOONDI_CHENNAI:\s*\{[\s\S]{0,400}?suv:\s*\{\s*fare:\s*2800/,
+  /GUMMIDIPOONDI_CHENNAI:\s*\{[\s\S]{0,400}?tempo:\s*\{\s*fare:\s*7500/,
+  /GUMMIDIPOONDI_AIRPORT:\s*\{[\s\S]{0,300}?sedan:\s*\{\s*fare:\s*1800/,
+  /GUMMIDIPOONDI_AIRPORT:\s*\{[\s\S]{0,300}?suv:\s*\{\s*fare:\s*2800/,
+  /GUMMIDIPOONDI_SRI_CITY:\s*\{[\s\S]{0,300}?sedan:\s*\{\s*fare:\s*1500/,
+  /GUMMIDIPOONDI_SRI_CITY:\s*\{[\s\S]{0,300}?suv:\s*\{\s*fare:\s*2500/,
+  /GUMMIDIPOONDI_TADA:\s*\{[\s\S]{0,300}?sedan:\s*\{\s*fare:\s*1200/,
+  /GUMMIDIPOONDI_TADA:\s*\{[\s\S]{0,300}?suv:\s*\{\s*fare:\s*1800/,
+  /GUMMIDIPOONDI_PONNERI:\s*\{[\s\S]{0,300}?sedan:\s*\{\s*fare:\s*1000/,
+  /GUMMIDIPOONDI_PONNERI:\s*\{[\s\S]{0,300}?suv:\s*\{\s*fare:\s*1600/,
+  /GUMMIDIPOONDI_NELLORE:\s*\{[\s\S]{0,300}?sedan:\s*\{\s*fare:\s*3800/,
+  /GUMMIDIPOONDI_NELLORE:\s*\{[\s\S]{0,300}?suv:\s*\{\s*fare:\s*5200/,
+  /GUMMIDIPOONDI_SULLURUPETA:\s*\{[\s\S]{0,300}?sedan:\s*\{\s*fare:\s*2200/,
+  /GUMMIDIPOONDI_SULLURUPETA:\s*\{[\s\S]{0,300}?suv:\s*\{\s*fare:\s*3300/,
+  /GUMMIDIPOONDI_SULLURUPETA_SPE:\s*\{[\s\S]{0,300}?sedan:\s*\{\s*fare:\s*2200/,
+  /GUMMIDIPOONDI_SULLURUPETA_SPE:\s*\{[\s\S]{0,300}?suv:\s*\{\s*fare:\s*3300/,
+  /GUMMIDIPOONDI_TIRUPATI:\s*\{[\s\S]{0,300}?sedan:\s*\{\s*fare:\s*3800/,
+  /GUMMIDIPOONDI_TIRUPATI:\s*\{[\s\S]{0,300}?suv:\s*\{\s*fare:\s*6000/,
+  /GUMMIDIPOONDI_TIRUMALA:\s*\{[\s\S]{0,300}?sedan:\s*\{\s*fare:\s*4200/,
+  /GUMMIDIPOONDI_TIRUMALA:\s*\{[\s\S]{0,300}?suv:\s*\{\s*fare:\s*6600/,
+  /GUMMIDIPOONDI_CHENNAI:\s*60,/,
+  /GUMMIDIPOONDI_AIRPORT:\s*60,/,
+  /GUMMIDIPOONDI_SRI_CITY:\s*32,/,
+  /GUMMIDIPOONDI_TADA:\s*24,/,
+  /GUMMIDIPOONDI_PONNERI:\s*22,/,
+  /GUMMIDIPOONDI_NELLORE:\s*110,/,
+  /GUMMIDIPOONDI_SULLURUPETA:\s*32,/,
+  /GUMMIDIPOONDI_SULLURUPETA_SPE:\s*32,/,
+  /GUMMIDIPOONDI_TIRUPATI:\s*114,/,
+  /GUMMIDIPOONDI_TIRUMALA:\s*134,/,
+  /ALL_INCLUSIVE_ROUTES[\s\S]*?"GUMMIDIPOONDI_TIRUPATI"/,
+  /ALL_INCLUSIVE_ROUTES[\s\S]*?"GUMMIDIPOONDI_TIRUMALA"/,
+]);
+
+requires('21. Booking/quotation engine resolves the Gummidipoondi corridors', 'src/lib/pinnedFare.ts', [
+  /GUMMIDIPOONDI_SULLURUPETA_SPE/,
+  /GUMMIDIPOONDI_TIRUMALA[\s\S]{0,400}?GUMMIDIPOONDI_TIRUPATI/,
+  /GUMMIDIPOONDI_AIRPORT/,
+]);
+
+requires('22. Booking copy treats Gummidipoondi pilgrim routes as all-inclusive', 'src/data/inclusionCopy.ts', [
+  /gummidi\\s\*poondi\/i, \/tirupat/,
+  /gummidi\\s\*poondi\/i, \/tirumala/,
+]);
+
+requires('23. Gummidipoondi hub page and prerendered HTML carry the canonical facts', 'scripts/vite-plugin-prerender.mjs', [
+  /'\/gummidipoondi': \{/,
+  /Gummidipoondi → Chennai: 60 km/,
+  /Gummidipoondi → Sullurupeta Railway Station \(SPE\): 32 km/,
+  /Gummidipoondi → Tirupati: 114 km/,
+  /Gummidipoondi → Tirumala: 134 km/,
+]);
+
+requires('24. llms.txt publishes the Gummidipoondi cluster', 'public/llms.txt', [
+  /Gummidipoondi ↔ Chennai 60 km \(Sedan ₹1,800, SUV ₹2,800, Tempo Traveller ₹7,500\)/,
+  /Gummidipoondi → Sullurupeta Railway Station \(SPE\) 32 km \(Sedan ₹2,200, SUV ₹3,300\)/,
+  /Gummidipoondi → Tirupati 114 km \(Sedan ₹3,800, SUV ₹6,000\)/,
+  /Gummidipoondi → Tirumala 134 km \(Sedan ₹4,200, SUV ₹6,600, hill climb included\)/,
+]);
+
+banned('25. No 35 km Gummidipoondi ↔ Sullurupeta/SPE distance anywhere', [
+  /Gummidipoondi[^\\n]{0,80}(Sullur|SPE)[^\\n]{0,80}35 km/i,
+  /(Sullur|SPE)[^\\n]{0,80}Gummidipoondi[^\\n]{0,80}35 km/i,
+  /35 km[^\\n]{0,80}Gummidipoondi/i,
+]);
+
+banned('26. No fake Gummidipoondi office, branch or separate business entity', [
+  /Gummidipoondi[^\\n]{0,60}(branch office|our office in|office in Gummidipoondi|walk-in office)(?![^\\n]{0,40}(no |not |never ))/i,
+  /(branch|office|showroom|taxi stand)[^\\n]{0,30}at Gummidipoondi/i,
 ]);
 
 // ── Report ────────────────────────────────────────────────────────────────

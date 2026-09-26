@@ -70,7 +70,8 @@ export const KEEP_TN_SLUGS: ReadonlySet<string> = new Set([
   "thiruvallur",
   "thiruvallur/ambattur",
   "thiruvallur/avadi",
-  "thiruvallur/gummidipoondi",
+  // "thiruvallur/gummidipoondi" removed — the taluk URL now redirects to the
+  // canonical /gummidipoondi local service hub.
   "thiruvallur/pallipattu",
   "thiruvallur/ponneri",
   "thiruvallur/poonamallee",
