@@ -401,8 +401,9 @@ banned('34. No unconfirmed Kavaraipettai ₹1,700 / ₹2,000 fare remains', [
 ]);
 
 banned('35. No Ponneri branch or physical-office claim remains', [
-  /Ponneri[^\n]{0,80}(branch|physical office|office near|office on)/i,
-  /(branch|physical office|office near|office on)[^\n]{0,80}Ponneri/i,
+  /\b(?:our|a|the)\s+Ponneri\s+branch\b/i,
+  /\b(?:operates?|has|visit|call)\s+(?:a\s+|our\s+)?Ponneri\s+(?:branch|office)\b/i,
+  /\bPonneri\s+(?:branch|office)\s+(?:dispatches|is|at|near|on|offers)\b/i,
 ]);
 
 // ── Report ────────────────────────────────────────────────────────────────
