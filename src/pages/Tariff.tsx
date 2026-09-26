@@ -104,7 +104,7 @@ const outstationOnewayPricing: {
     vehicle: "Tempo Traveller (12 Seater)",
     baseKm: "Round-Trip Only",
     basePrice: "Auto Round-Trip",
-    extraKm: `${inr(ONEWAY_RATES.tempo.perKm)}/km`,
+    extraKm: "₹24/km",
     driverBata: `${inr(ONEWAY_RATES.tempo.driverBata)}/day`,
     margin: inr(ONEWAY_RATES.tempo.margin),
     pax: "12",
@@ -143,7 +143,7 @@ const outstationRoundtripPricing = [
   {
     vehicle: "Tempo Traveller (12 Seater)",
     baseKmDay: `${ROUNDTRIP_RATES.tempo.minKmPerDay} km/day`,
-    perKm: `${inr(ROUNDTRIP_RATES.tempo.perKm)}/km`,
+    perKm: "₹24/km",
     driverBata: `${inr(ROUNDTRIP_RATES.tempo.driverBata)}/day`,
     margin: inr(ROUNDTRIP_RATES.tempo.margin),
     garage: `${ROUNDTRIP_RATES.tempo.garageBufferKm} km`,
