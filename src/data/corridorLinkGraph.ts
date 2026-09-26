@@ -42,7 +42,7 @@ export const corridorPlaces: CorridorPlace[] = [
   { name: "Chennai Airport (MAA)", path: "/airport-transfers", state: "Tamil Nadu", role: "HUB", stationedFleet: true },
   { name: "Ponneri", path: "/service-network", state: "Tamil Nadu", role: "SERVICE_AREA", stationedFleet: true },
   { name: "Kavaraipettai", path: "/service-network", state: "Tamil Nadu", role: "SERVICE_AREA", stationedFleet: true },
-  { name: "Gummidipoondi", path: "/gummidipoondi-to-chennai-taxi", state: "Tamil Nadu", role: "SERVICE_AREA", stationedFleet: true },
+  { name: "Gummidipoondi", path: "/gummidipoondi", state: "Tamil Nadu", role: "SERVICE_AREA", stationedFleet: true },
   { name: "Tada", path: "/tada-to-chennai-taxi", state: "Andhra Pradesh", role: "SERVICE_AREA", stationedFleet: true },
   { name: "Sri City", path: "/sri-city", state: "Andhra Pradesh", role: "SERVICE_AREA", stationedFleet: true },
   { name: "Sullurupeta", path: "/sullurupeta", state: "Andhra Pradesh", role: "SERVICE_AREA", stationedFleet: true },
