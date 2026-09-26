@@ -70,7 +70,7 @@ const AirportTransfers = () => {
     { from: "Chennai Airport", to: "Trichy", distance: "330 km", time: "5 hrs", price: "₹5,600", published: false },
     { from: "Chennai Airport", to: "Pondicherry", distance: "150 km", time: "3 hrs", price: "₹3,000", published: false },
     { from: "Chennai Airport", to: "Tirupati", distance: "160 km", time: "3.5 hrs", price: "₹3,500", published: true },
-    { from: "Chennai Airport", to: "Tirumala", distance: "180 km", time: "4 hrs", price: "₹4,200", published: true },
+    { from: "Chennai Airport", to: "Tirumala", distance: "180 km", time: "4 hrs", price: "₹4,300", published: true },
     { from: "Chennai Airport", to: "Vellore", distance: "145 km", time: "3 hrs", price: "₹2,600", published: false },
   ];
 
