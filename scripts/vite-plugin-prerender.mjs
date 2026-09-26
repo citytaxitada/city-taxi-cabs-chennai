@@ -259,6 +259,36 @@ const STATIC_PAGE_META = {
   '/sri-city-vendor-transport':     { title: 'Sri City Vendor Transport | Supplier Cab · GST Billed', description: 'Vendor & supplier cab service for Sri City SEZ — Foxconn, Daikin, Kellogg\'s vendor visits. Sedan ₹15/km, SUV ₹18/km, GST invoice, on-time SLA.', h1: 'Sri City Vendor & Supplier Cab', intro: 'Sri City SEZ vendor and supplier visits demand on-time arrival, single-window billing and seamless gate access. City Cabs Chennai handles all three — sedan ₹15/km, SUV ₹18/km, Innova ₹22/km — with pre-paid corporate accounts, COI on file with Foxconn, Daikin, Isuzu and Krea, and police-verified chauffeurs trained for SEZ security protocols. Multi-stop bookings can chain airport pickup → SEZ vendor → Tada plant → return.' },
   '/sri-city-factory-visit-taxi':   { title: 'Sri City Factory Visit Taxi | Plant Tour Cab · 8 hrs ₹2,800', description: 'Sri City factory visit taxi — Foxconn, Daikin, Isuzu, Kellogg\'s plant tours. 8 hr / 80 km sedan ₹2,800, SUV ₹3,800, Tempo ₹5,200. Multi-plant routing.', h1: 'Sri City Factory & Plant Visit Taxi', intro: 'City Cabs runs structured factory visit and plant tour cabs for Sri City SEZ — covering Foxconn, Daikin, Isuzu, Kellogg’s, Mondelez, Colgate-Palmolive and Tata Coffee. Standard 8 hr / 80 km package at ₹2,800 sedan, ₹3,800 SUV, ₹5,200 Tempo handles multi-plant procurement tours and Krea University student visits with driver-assisted gate-pass coordination.' },
   '/sri-city-executive-cab':        { title: 'Sri City Executive Cab | Crysta · Innova · CEO Transport', description: 'Executive cab service for Sri City — Innova Crysta, premium SUVs, female-safe protocol. CEO transport, board meetings, airport runs. GST billed monthly.', h1: 'Sri City Executive Cab Service', intro: 'Sri City executive cab service for visiting CEOs, board members and senior leadership. Innova Crysta and premium SUVs, discreet uniformed drivers, NDA-style confidentiality protocol on in-cabin conversations, complimentary bottled water and phone-charger cable. Half-day local ₹3,500, full-day ₹6,500, MAA → SEZ Crysta ₹5,500, dedicated monthly Crysta from ₹85,000.' },
+  // Gummidipoondi local service hub — owner-confirmed 2026-09-25 fare matrix.
+  // Gummidipoondi is a SERVICE AREA / stationed-fleet hub, never an office.
+  '/gummidipoondi': {
+    title: 'Gummidipoondi Taxi & Cab Service | SIPCOT · Airport · 24x7',
+    description: 'Gummidipoondi taxi and cab service — Chennai ₹1,800, Chennai Airport ₹1,800, Sri City ₹1,500, Sullurupeta ₹2,200, Tirupati ₹3,800 all-inclusive. Call +91 84282 97982.',
+    h1: 'Gummidipoondi Taxi & Cab Service',
+    intro: 'City Cabs runs a pre-booked taxi and cab service in Gummidipoondi, a taluk town in Thiruvallur district on the GNT Road / NH-16 corridor between Chennai and the Andhra Pradesh border. Gummidipoondi is a City Cabs service area and stationed-fleet operating hub — sedans, SUVs and Tempo Travellers are dispatched here for local trips, SIPCOT and Manallur industrial visits, railway station and airport transfers, and intercity drops. There is no City Cabs walk-in office in Gummidipoondi; cabs are booked by phone, WhatsApp or online. Gummidipoondi to Chennai is 60 km at ₹1,800 sedan and ₹2,800 SUV, Chennai Airport (MAA) 60 km at ₹1,800 sedan and ₹2,800 SUV, and Tirupati 114 km at ₹3,800 sedan inclusive of all charges.',
+    highlights: [
+      'Gummidipoondi → Chennai: 60 km · 1 h 30 m · sedan ₹1,800 · SUV ₹2,800 · Tempo Traveller ₹7,500',
+      'Gummidipoondi → Chennai Airport (MAA): 60 km · sedan ₹1,800 · SUV ₹2,800',
+      'Gummidipoondi → Sri City: 32 km · sedan ₹1,500 · SUV ₹2,500',
+      'Gummidipoondi → Tada: 24 km · sedan ₹1,200 · SUV ₹1,800',
+      'Gummidipoondi → Ponneri: 22 km · sedan ₹1,000 · SUV ₹1,600',
+      'Gummidipoondi → Sullurupeta (town): 32 km · sedan ₹2,200 · SUV ₹3,300',
+      'Gummidipoondi → Sullurupeta Railway Station (SPE): 32 km · sedan ₹2,200 · SUV ₹3,300',
+      'Gummidipoondi → Nellore: 110 km · sedan ₹3,800 · SUV ₹5,200',
+      'Gummidipoondi → Tirupati: 114 km · sedan ₹3,800 · SUV ₹6,000 · inclusive of all charges',
+      'Gummidipoondi → Tirumala: 134 km · sedan ₹4,200 · SUV ₹6,600 · inclusive of all charges, hill climb included',
+      'Local pickup: Gummidipoondi town, bus stand, railway station, SIPCOT, Manallur (Manellore), Madharpakkam, Kavaraipettai, Elavur, Gummidipoondi Bypass',
+      'Service area and stationed fleet only — City Cabs has no office or branch in Gummidipoondi',
+    ],
+    faqs: [
+      { question: 'Does City Cabs provide taxi service in Gummidipoondi?', answer: 'Yes. Gummidipoondi is a City Cabs service area with a stationed fleet — sedans, SUVs and Tempo Travellers are dispatched here on pre-booked trips. There is no City Cabs walk-in office in Gummidipoondi; cabs are booked by phone, WhatsApp or online and the vehicle reaches your pickup point in Gummidipoondi town, SIPCOT, Manallur, Madharpakkam or along the GNT Road / NH-16 corridor.' },
+      { question: 'What are the taxi fares from Gummidipoondi to Chennai?', answer: 'Gummidipoondi to Chennai is 60 km. One-way published fares: sedan ₹1,800, SUV ₹2,800, Tempo Traveller ₹7,500. The same fares apply in the Chennai to Gummidipoondi direction.' },
+      { question: 'How much is a Gummidipoondi to Chennai Airport taxi?', answer: 'Gummidipoondi to Chennai International Airport (MAA) is 60 km via NH-16. One-way published fares: sedan ₹1,800 and SUV ₹2,800. Share your flight number at booking so the pickup is timed to the flight.' },
+      { question: 'What is the fare from Gummidipoondi to Sullurupeta Railway Station?', answer: 'Gummidipoondi to Sullurupeta Railway Station (SPE) is 32 km, about 45 minutes — sedan ₹2,200 and SUV ₹3,300, the same distance and fare as a Sullurupeta town drop.' },
+      { question: 'Can I book a taxi from Gummidipoondi to Tirupati or Tirumala?', answer: 'Yes. Gummidipoondi to Tirupati is 114 km — sedan ₹3,800, SUV ₹6,000. Gummidipoondi to Tirumala is 134 km — sedan ₹4,200, SUV ₹6,600, hill climb included. Both are published as one-way fares inclusive of all charges, with no separate toll, permit or driver allowance.' },
+      { question: 'Does City Cabs serve industrial travel around Gummidipoondi and Manallur?', answer: 'Yes. Business visitors, technical teams and vendors travelling to the SIPCOT industrial area in Gummidipoondi or the Manallur side (also searched as Manellore) can pre-book local and intercity cabs. Trips are quoted per journey; City Cabs publishes no corporate contract or employee-transport agreement for these companies.' },
+    ],
+  },
   '/sullurupeta': {
     title: 'Sullurupeta to Chennai Airport Taxi ₹3,500 | 85 km · 24/7',
     description: 'Sullurupeta cab: Chennai Airport ₹3,500 (85 km), Sri City ₹1,200 (25 km), Tirupati ₹3,200. ISRO SHAR & Pulicat drops. Sedan/SUV 24/7. WhatsApp 84282 97982.',
