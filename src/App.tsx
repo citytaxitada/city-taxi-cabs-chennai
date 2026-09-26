@@ -150,6 +150,10 @@ const App = () => (
           <Route path="/sri-city-factory-visit-taxi"   element={<Suspense fallback={<PageLoader />}><SriCityHubPage /></Suspense>} />
           <Route path="/sri-city-executive-cab"        element={<Suspense fallback={<PageLoader />}><SriCityHubPage /></Suspense>} />
           <Route path="/sullurupeta" element={<Suspense fallback={<PageLoader />}><Sullurupeta /></Suspense>} />
+          {/* Gummidipoondi local service hub — the single indexable page for
+              local "Gummidipoondi taxi / cab" intent. The two directional
+              Chennai route pages stay separate route-intent pages. */}
+          <Route path="/gummidipoondi" element={<Suspense fallback={<PageLoader />}><Gummidipoondi /></Suspense>} />
           {/* Spelling alias — the page already canonicalises to /sullurupeta,
               so serve it as a real redirect instead of a duplicate 200. */}
           <Route path="/sullurpet" element={<Navigate to="/sullurupeta" replace />} />
