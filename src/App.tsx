@@ -210,6 +210,8 @@ const App = () => (
           <Route path="/tamil-nadu/tiruchirappalli" element={<Suspense fallback={<PageLoader />}><ChennaiToTrichyLanding /></Suspense>} />
           {/* Alternate spelling → canonical district slug */}
           <Route path="/tamil-nadu/tiruvallur" element={<Navigate to="/tamil-nadu/thiruvallur" replace />} />
+          {/* Legacy taluk URL → canonical Gummidipoondi hub (single hop, no chain) */}
+          <Route path="/tamil-nadu/thiruvallur/gummidipoondi" element={<Navigate to="/gummidipoondi" replace />} />
           <Route path="/tamil-nadu/:district" element={<Suspense fallback={<PageLoader />}><TNLocationPage /></Suspense>} />
           <Route path="/tamil-nadu/:district/:taluk" element={<Suspense fallback={<PageLoader />}><TNLocationPage /></Suspense>} />
           {/* Deep nesting (/tamil-nadu/d/t/city) removed — 3-segment URLs forbidden per SEO plan.
