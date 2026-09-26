@@ -672,9 +672,14 @@ function renderHtml(template, url, meta, hubBlock, today, opts = {}) {
   const h1Style = isTariffHero
     ? 'font-size:1.875rem;line-height:2.25rem;font-weight:700;color:#1e3a5f;margin:0 0 1rem'
     : 'font-size:1.875rem;font-weight:700;color:#1e3a5f;margin:0 0 1rem';
-  const introStyle = isTariffHero
-    ? 'font-size:1.125rem;line-height:1.75rem;color:#6b7280;margin:0 0 1.5rem'
-    : 'color:#374151;line-height:1.6;margin:0 0 1.25rem';
+  // Default intro mirrors the shared React hero/intro typography (Tailwind
+  // text-lg text-muted-foreground) used by SriCity, SriCityHubPage,
+  // LocalityPage, Sullurupeta and RoutePageTemplate's routeDescription —
+  // so the hydrated paragraph is never materially larger than the static one.
+  const TEXT_LG = 'font-size:1.125rem;line-height:1.75rem;color:#6b7280';
+  const introStyle = meta.heroStyle === 'sriCity'
+    ? `${TEXT_LG};max-width:48rem;margin:0 auto 1.5rem;text-align:justify`
+    : `${TEXT_LG};margin:0 0 1.5rem`;
   const fallback = `
       <div style="max-width:1280px;margin:0 auto;padding:1.5rem 1rem;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
         <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid #e5e7eb">
@@ -732,7 +737,15 @@ function renderHtml(template, url, meta, hubBlock, today, opts = {}) {
 
 // Route → lazy page module whose hashed chunk (and static imports) get a
 // <link rel="modulepreload"> in that route's prerendered HTML.
-const ROUTE_PRELOAD_MODULES = { '/tariff': /\/src\/pages\/Tariff\.tsx$/ };
+const ROUTE_PRELOAD_MODULES = {
+  '/tariff': /\/src\/pages\/Tariff\.tsx$/,
+  '/sri-city': /\/src\/pages\/SriCity\.tsx$/,
+  '/chennai-airport-to-sri-city': /\/src\/pages\/SriCityHubPage\.tsx$/,
+  '/sri-city-airport-transfer': /\/src\/pages\/SriCityHubPage\.tsx$/,
+  '/chennai-to-sricity-taxi': /\/src\/pages\/routes\/DynamicRoutePage\.tsx$/,
+  '/sullurupeta': /\/src\/pages\/Sullurupeta\.tsx$/,
+  '/chennai/thiruvanmiyur': /\/src\/pages\/LocalityPage\.tsx$/,
+};
 
 export function prerenderPlugin() {
   const routePreloads = {};
@@ -804,6 +817,15 @@ export function prerenderPlugin() {
           if (th.TARIFF_HERO) {
             const T = th.TARIFF_HERO;
             STATIC_PAGE_META['/tariff'] = { ...STATIC_PAGE_META['/tariff'], title: T.title, description: T.description, h1: T.h1, intro: T.intro, heroStyle: 'tariff' };
+          }
+          const sh = await ssrServer.ssrLoadModule('/src/data/sriCityHero.ts');
+          if (sh.SRI_CITY_HERO_INTRO) {
+            STATIC_PAGE_META['/sri-city'] = { ...STATIC_PAGE_META['/sri-city'], intro: sh.SRI_CITY_HERO_INTRO, heroStyle: 'sriCity' };
+          }
+          const hp = await ssrServer.ssrLoadModule('/src/data/sriCityHubPages.ts');
+          for (const [slug, d] of Object.entries(hp.sriCityHubPages ?? {})) {
+            const k = `/${slug}`;
+            if (STATIC_PAGE_META[k] && d?.intro) STATIC_PAGE_META[k] = { ...STATIC_PAGE_META[k], intro: d.intro };
           }
         } finally {
           await ssrServer.close();

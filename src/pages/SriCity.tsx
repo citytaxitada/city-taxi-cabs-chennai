@@ -396,15 +396,13 @@ const SriCity = () => {
                 Cabs in <span className="text-primary">Sri City &amp; Tada</span> — Chennai ↔ Sri City Taxi
               </h1>
               <p className="text-center text-lg text-muted-foreground max-w-3xl mx-auto" style={{ textAlign: "justify" }}>
-                City Cabs Chennai operates a full taxi service in Sri City covering cabs in Tada, drop taxi, one way taxi, full day
-                cabs, outstation cabs and local car rental. From Krea University students to Sri City SEZ employees and families
-                visiting Sriharikota, our verified fleet of sedans, SUVs and tempo travellers is dispatched 24×7 — including a
-                dedicated safe-family transfer between <strong>MGR Chennai Central</strong> and Sri City for kids, senior parents
-                and female travellers. For fixed Chennai → Sri City route fares, see our&nbsp;
-                <Link to="/chennai-to-sri-city-taxi" className="text-primary underline">
-                  Chennai to Sri City taxi
-                </Link>{" "}
-                page.
+                {SRI_CITY_HERO.introBefore}
+                <strong>{SRI_CITY_HERO.introStrong}</strong>
+                {SRI_CITY_HERO.introMiddle}
+                <Link to={SRI_CITY_HERO.linkHref} className="text-primary underline">
+                  {SRI_CITY_HERO.linkText}
+                </Link>
+                {SRI_CITY_HERO.introAfter}
               </p>
             </div>
           </section>
