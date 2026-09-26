@@ -94,7 +94,7 @@ const FareClusterPage = () => {
       },
       {
         "@type": "ReserveAction",
-        target: `https://cabschennai.in/?service=outstation&drop=${encodeURIComponent(data.destination)}#booking`,
+        target: "https://cabschennai.in/#booking",
         result: { "@type": "Reservation", name: `Chennai to ${data.destination} Cab Booking` },
       },
     ],

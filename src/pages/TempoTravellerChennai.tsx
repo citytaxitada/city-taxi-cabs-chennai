@@ -139,7 +139,7 @@ const TempoTravellerChennai = () => {
               <h1 className="text-3xl md:text-5xl font-bold mb-4">Tempo Traveller Hire in Chennai</h1>
               <p className="speakable-intro text-lg md:text-xl text-muted-foreground mb-6">12 to 26 seater tempo traveller for outstation trips, pilgrimages, weddings & corporate travel. AC, push-back seats, professional drivers.</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button size="lg" asChild><Link to="/?service=fullday#booking"><Car className="w-5 h-5 mr-2" />Book Tempo Traveller</Link></Button>
+                <Button size="lg" asChild><Link to="/?service=fullday#booking" rel="nofollow"><Car className="w-5 h-5 mr-2" />Book Tempo Traveller</Link></Button>
                 <Button size="lg" variant="outline" asChild><a href="tel:+918428297982"><Phone className="w-5 h-5 mr-2" />Call: 84282 97982</a></Button>
               </div>
             </div>

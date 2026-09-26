@@ -187,7 +187,7 @@ const Header = () => {
 
         {/* CTA Buttons */}
         <div className="flex items-center gap-2">
-          <Link to="/auth" aria-label="Admin login page">
+          <Link to="/auth" rel="nofollow" aria-label="Admin login page">
             <Button variant="outline" size="sm" className="hidden md:flex items-center gap-2">
               <LogIn className="h-4 w-4" aria-hidden="true" />
               Admin
@@ -221,6 +221,7 @@ const Header = () => {
               <nav className="flex flex-col gap-4 mt-8">
                 <Link
                   to="/auth"
+                  rel="nofollow"
                   className="text-lg font-medium transition-colors hover:text-primary flex items-center gap-2"
                   onClick={() => {
                     setIsSheetOpen(false);

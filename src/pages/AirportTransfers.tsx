@@ -338,7 +338,7 @@ const AirportTransfers = () => {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" asChild>
-                  <Link to="/?pickup=Chennai+Airport&service=airport_transfer#booking">
+                  <Link to="/?pickup=Chennai+Airport&service=airport_transfer#booking" rel="nofollow">
                     <Car className="w-5 h-5 mr-2" />
                     Book Airport Cab Now
                   </Link>
@@ -518,7 +518,7 @@ const AirportTransfers = () => {
                   <p className="text-3xl font-bold text-primary">₹14<span className="text-base font-normal">/km</span></p>
                   <p className="text-sm text-muted-foreground mt-2">4 passengers, 2 bags</p>
                   <Button className="w-full mt-4" asChild>
-                    <Link to="/?pickup=Chennai+Airport&vehicle=sedan#booking">Book Sedan</Link>
+                    <Link to="/?pickup=Chennai+Airport&vehicle=sedan#booking" rel="nofollow">Book Sedan</Link>
                   </Button>
                 </CardContent>
               </Card>
@@ -533,7 +533,7 @@ const AirportTransfers = () => {
                   <p className="text-3xl font-bold text-primary">₹20<span className="text-base font-normal">/km</span></p>
                   <p className="text-sm text-muted-foreground mt-2">5 passengers, 4 bags</p>
                   <Button className="w-full mt-4" asChild>
-                    <Link to="/?pickup=Chennai+Airport&vehicle=suv#booking">Book SUV</Link>
+                    <Link to="/?pickup=Chennai+Airport&vehicle=suv#booking" rel="nofollow">Book SUV</Link>
                   </Button>
                 </CardContent>
               </Card>
@@ -547,7 +547,7 @@ const AirportTransfers = () => {
                   <p className="text-3xl font-bold text-primary">₹25<span className="text-base font-normal">/km</span></p>
                   <p className="text-sm text-muted-foreground mt-2">Groups & families</p>
                   <Button className="w-full mt-4" asChild>
-                    <Link to="/?pickup=Chennai+Airport&vehicle=tempo#booking">Book Tempo</Link>
+                    <Link to="/?pickup=Chennai+Airport&vehicle=tempo#booking" rel="nofollow">Book Tempo</Link>
                   </Button>
                 </CardContent>
               </Card>
