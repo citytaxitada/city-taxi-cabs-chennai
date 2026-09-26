@@ -83,7 +83,7 @@ export const AIRPORT_SLABS: Record<FareVehicle, { maxKm: number; price: number }
   // Crysta city airport transfer (≤50 km) = 2026 tariff sheet; longer
   // airport runs keep the existing distance slabs.
   crysta: [
-    { maxKm: 50, price: CRYSTA_TARIFF_2026.airportTransfer }, { maxKm: 75, price: 4200 }, { maxKm: 120, price: 5800 },
+    { maxKm: 50, price: CRYSTA_TARIFF_2026.airportTransfer }, { maxKm: 75, price: 3500 }, { maxKm: 120, price: 6300 },
   ],
   tempo: [
     { maxKm: 35, price: 3500 }, { maxKm: 40, price: 4000 }, { maxKm: 45, price: 4500 },

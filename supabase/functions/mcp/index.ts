@@ -783,8 +783,8 @@ var AIRPORT_SLABS = {
   // airport runs keep the existing distance slabs.
   crysta: [
     { maxKm: 50, price: CRYSTA_TARIFF_2026.airportTransfer },
-    { maxKm: 75, price: 4200 },
-    { maxKm: 120, price: 5800 }
+    { maxKm: 75, price: 3500 },
+    { maxKm: 120, price: 6300 }
   ],
   tempo: [
     { maxKm: 35, price: 3500 },
