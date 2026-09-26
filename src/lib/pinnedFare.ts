@@ -10,9 +10,28 @@ import { PUBLISHED_PINS, PUBLISHED_DISTANCES, ALL_INCLUSIVE_ROUTES } from "@/dat
 import { normalizeVehicle, type FareVehicle } from "@/lib/pricing";
 
 const AIRPORT = /chennai\s*(international\s*)?airport|\bmaa\b|meenambakkam/i;
+const GUMMIDIPOONDI = /gummidi\s*poondi|gummidipundi/i;
+const SPE_STATION = /(sullur\w*\s*(pet|peta|pettai)?\s*(railway|rly|train)\s*station)|\bspe\s*(railway\s*)?station\b/i;
+const SULLURUPETA = /sullur\w*(pet|peta|pettai)?/i;
 
 /** Ordered matchers — the first match wins, so Tirumala precedes Tirupati. */
 const ROUTE_MATCHERS: Array<{ routeId: string; a: RegExp; b: RegExp }> = [
+  // ── Gummidipoondi service-area cluster (deterministic, owner-published) ──
+  // Declared FIRST so a Gummidipoondi pickup or drop never falls through to a
+  // Chennai-origin pin or to the generic per-km engine. Most specific first:
+  // Tirumala before Tirupati, railway station before the town, airport before
+  // the city.
+  { routeId: "GUMMIDIPOONDI_TIRUMALA", a: GUMMIDIPOONDI, b: /tirumala/i },
+  { routeId: "GUMMIDIPOONDI_TIRUPATI", a: GUMMIDIPOONDI, b: /tirupat[hi]?i?/i },
+  { routeId: "GUMMIDIPOONDI_SULLURUPETA_SPE", a: GUMMIDIPOONDI, b: SPE_STATION },
+  { routeId: "GUMMIDIPOONDI_SULLURUPETA", a: GUMMIDIPOONDI, b: SULLURUPETA },
+  { routeId: "GUMMIDIPOONDI_AIRPORT", a: GUMMIDIPOONDI, b: AIRPORT },
+  { routeId: "GUMMIDIPOONDI_SRI_CITY", a: GUMMIDIPOONDI, b: /sri\s*city/i },
+  { routeId: "GUMMIDIPOONDI_TADA", a: GUMMIDIPOONDI, b: /\btada\b/i },
+  { routeId: "GUMMIDIPOONDI_PONNERI", a: GUMMIDIPOONDI, b: /ponneri/i },
+  { routeId: "GUMMIDIPOONDI_NELLORE", a: GUMMIDIPOONDI, b: /nellore/i },
+  { routeId: "GUMMIDIPOONDI_CHENNAI", a: GUMMIDIPOONDI, b: /chennai/i },
+
   { routeId: "CHENNAI_AIRPORT_TIRUMALA", a: AIRPORT, b: /tirumala/i },
   { routeId: "CHENNAI_AIRPORT_TIRUPATI", a: AIRPORT, b: /tirupat[hi]?i?/i },
   { routeId: "CHENNAI_AIRPORT_SRI_CITY", a: AIRPORT, b: /sri\s*city/i },
