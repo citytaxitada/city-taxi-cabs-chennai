@@ -1051,7 +1051,20 @@ var PUBLISHED_DISTANCES = {
   CHENNAI_TIRUMALA: 180,
   // Owner-confirmed 2026-08-25. Resolves the 45 km vs 305 km conflict in
   // favour of 305 km (Public AI/GEO/AEO Fact Consistency Audit v1.0).
-  CHENNAI_HOSUR: 305
+  CHENNAI_HOSUR: 305,
+  // Owner-confirmed 2026-09-25 — Gummidipoondi service-area cluster.
+  GUMMIDIPOONDI_CHENNAI: 60,
+  GUMMIDIPOONDI_AIRPORT: 60,
+  GUMMIDIPOONDI_SRI_CITY: 32,
+  GUMMIDIPOONDI_TADA: 24,
+  GUMMIDIPOONDI_PONNERI: 22,
+  GUMMIDIPOONDI_NELLORE: 110,
+  // Sullurupeta town and Sullurupeta Railway Station (SPE) share 32 km.
+  // A 35 km SPE value is retired and banned by the truth-sync guard.
+  GUMMIDIPOONDI_SULLURUPETA: 32,
+  GUMMIDIPOONDI_SULLURUPETA_SPE: 32,
+  GUMMIDIPOONDI_TIRUPATI: 114,
+  GUMMIDIPOONDI_TIRUMALA: 134
 };
 var ALL_CHARGES_INCLUDED = {
   tollIncluded: true,
@@ -1064,7 +1077,10 @@ var ALL_INCLUSIVE_ROUTES = /* @__PURE__ */ new Set([
   "CHENNAI_PONDICHERRY",
   "CHENNAI_AIRPORT_SRI_CITY",
   "CHENNAI_AIRPORT_TIRUPATI",
-  "CHENNAI_AIRPORT_TIRUMALA"
+  "CHENNAI_AIRPORT_TIRUMALA",
+  // Owner-confirmed 2026-09-25 — one-way fare inclusive of all charges.
+  "GUMMIDIPOONDI_TIRUPATI",
+  "GUMMIDIPOONDI_TIRUMALA"
 ]);
 var isPublishedRoute = (routeId) => Object.keys(PUBLISHED_PINS).includes(routeId);
 var UNRESOLVED_FACTS = [];
