@@ -406,6 +406,67 @@ banned('35. No Ponneri branch or physical-office claim remains', [
   /\bPonneri\s+(?:branch|office)\s+(?:dispatches|is|at|near|on|offers)\b/i,
 ]);
 
+// ── /tariff 2026 patch guards (owner-confirmed 2026-09-26) ─────────────────
+requires('36. One canonical Crysta + Hycross tariff (premiumVehicleTariff2026.ts)', 'src/data/premiumVehicleTariff2026.ts', [
+  /CRYSTA_TARIFF_2026[\s\S]*?airportTransfer:\s*2500[\s\S]*?"5hr-50km", hours: 5, km: 50, price: 2500[\s\S]*?"10hr-100km", hours: 10, km: 100, price: 4300[\s\S]*?"15hr-150km", hours: 15, km: 150, price: 6300[\s\S]*?"20hr-200km", hours: 20, km: 200, price: 8300[\s\S]*?perKm: 21, minKmPerDay: 250, driverBataPerDay: 600/,
+  /HYCROSS_TARIFF_2026[\s\S]*?airportTransfer:\s*3000[\s\S]*?price: 3000[\s\S]*?"8hr-80km", hours: 8, km: 80, price: 5000[\s\S]*?price: 6000[\s\S]*?"15hr-150km", hours: 15, km: 150, price: 8500[\s\S]*?perKm: 27, minKmPerDay: 300, driverBataPerDay: 800/,
+  /roofCarrier: 500, hillRoad: 500, interstatePermit: 1200, nightAllowance: 600/,
+]);
+requires('37. Fare engine derives Crysta from the canonical tariff (no literal Crysta rates)', 'src/lib/pricing.ts', [
+  /crysta: \{ perKm: CRYSTA_TARIFF_2026\.outstation\.perKm[^\n]*minBillableKm: CRYSTA_TARIFF_2026\.outstation\.minKmPerDay/,
+  /crysta: \{ perKm: CRYSTA_TARIFF_2026\.outstation\.perKm[^\n]*minKmPerDay: CRYSTA_TARIFF_2026\.outstation\.minKmPerDay/,
+  /\{ maxKm: 50, price: CRYSTA_TARIFF_2026\.airportTransfer \}/,
+  /premiumPackageFor\(CRYSTA_TARIFF_2026, key\)/,
+]);
+banned('38. No stale Crysta / Hycross prices remain', [
+  /Crysta[^\n₹]{0,40}₹(27|23|25|18|20|22|24)\/km/i,
+  /₹(18|20|22|23|24|25)\/km[^\n₹]{0,20}\((Innova )?Crysta/i,
+  /Hycross[^\n₹]{0,40}₹(?!27\/km)\d+\/km/i,
+  /Crysta[^\n]{0,40}\((4 hr\/40 km|8 hr\/80 km)\)[^\n]{0,20}₹(3,500|6,500)/i,
+  /Crysta[^\n]{0,20}(half-day|full-day) local ₹(3,500|6,500)/i,
+  /Innova (Crysta )?₹2,400/,
+]);
+{
+  const hits = [];
+  for (const f of SCAN) {
+    if (f === SELF) continue;
+    read(f).split('\n').forEach((line, i) => {
+      if (/government[- ]approved|govt\.?[- ]approved|government[- ]tariff/i.test(line) && !/\bnot\b|\bnever\b|\bno\b|\/government|banned|\bclaim/i.test(line)) hits.push(`${f}:${i + 1} ${line.trim().slice(0, 140)}`);
+    });
+  }
+  if (hits.length) failures.push('39. No government-approved tariff claim\n    ' + hits.join('\n    '));
+  else notes.push('OK  39. No government-approved tariff claim');
+}
+{
+  const bad = ['src/lib/pinnedFare.ts', 'src/data/canonicalFacts.ts'].filter((f) => /premiumVehicleTariff2026|PREMIUM_|interstatePermit|roofCarrier/.test(read(f)));
+  const cf = read('src/data/canonicalFacts.ts');
+  const pins = [/crysta: \{ fare: 9050/, /crysta: \{ fare: 9520/, /crysta: \{ fare: 5500/];
+  const pinMiss = pins.filter((re) => !re.test(cf)).map(String);
+  if (bad.length || pinMiss.length) failures.push(`40. Package extras isolated from ALL-INCLUSIVE pins / pinned Crysta fares intact\n    ${bad.join(', ')} ${pinMiss.join(', ')}`);
+  else notes.push('OK  40. Package extras isolated from ALL-INCLUSIVE pins; pinned Crysta fares intact');
+}
+requires('41a. /tariff React hero renders the shared TARIFF_HERO copy', 'src/pages/Tariff.tsx', [
+  /<h1[^>]*>\{TARIFF_HERO\.h1\}<\/h1>/,
+  /<p className=\{TARIFF_HERO_INTRO_CLASS\}>\{TARIFF_HERO\.intro\}<\/p>/,
+]);
+requires('41b. /tariff hero class has no layout-changing extras', 'src/data/tariffHero.ts', [
+  /TARIFF_HERO_INTRO_CLASS = "text-lg text-muted-foreground mb-6";/,
+]);
+requires('41c. Prerender /tariff uses the same hero copy + matching typography + route modulepreload', 'scripts/vite-plugin-prerender.mjs', [
+  /ssrLoadModule\('\/src\/data\/tariffHero\.ts'\)/,
+  /intro: T\.intro, heroStyle: 'tariff'/,
+  /font-size:1\.125rem;line-height:1\.75rem;color:#6b7280/,
+  /ROUTE_PRELOAD_MODULES = \{ '\/tariff':/,
+  /rel="modulepreload"/,
+]);
+{
+  const html = read('index.html');
+  const ok = /addEventListener\('load',function\(\)\{\s*setTimeout\(function\(\)\{[\s\S]{0,200}requestIdleCallback\(load/.test(html)
+    && !/requestIdleCallback\(load,\{timeout:6000\}\)/.test(html);
+  if (ok) notes.push('OK  42. GTM/GA deferred past the hydration window');
+  else failures.push('42. GTM/GA must not start at the load event (hydration window)');
+}
+
 // ── Report ────────────────────────────────────────────────────────────────
 console.log('\nP0/P1 TRUTH-SYNC REGRESSION GUARD\n' + '='.repeat(60));
 notes.forEach((n) => console.log('  ' + n));

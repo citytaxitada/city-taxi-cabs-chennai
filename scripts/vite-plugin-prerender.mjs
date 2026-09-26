@@ -209,7 +209,7 @@ const STATIC_PAGE_META = {
       { question: 'How is this page different from the individual route and locality pages?', answer: 'Route, locality and district pages are the transactional surfaces for a specific origin-destination pair. /service-network is the parent knowledge hub that links them together and explains the overall coverage model.' },
     ],
   },
-  '/luxury-car-rental-chennai': { title: 'Luxury Car Rental Chennai | BMW, Mercedes, Crysta · ₹25/km', description: 'Premium chauffeur-driven cars in Chennai — Mercedes, BMW, Innova Crysta, Fortuner, Vellfire. Wedding, corporate, airport luxury transfers. WhatsApp 24/7.', h1: 'Luxury Car Rental Chennai' },
+  '/luxury-car-rental-chennai': { title: 'Luxury Car Rental Chennai | Crysta, Hycross, Mercedes, BMW', description: 'Premium chauffeur-driven cars in Chennai — Mercedes, BMW, Innova Crysta, Fortuner, Vellfire. Wedding, corporate, airport luxury transfers. WhatsApp 24/7.', h1: 'Luxury Car Rental Chennai' },
   '/tempo-traveller-chennai': { title: 'Tempo Traveller Chennai ₹25/km | 12/17/25 Seater AC 24/7', description: 'Hire tempo traveller in Chennai — 12, 17, 20, 26 seater AC vans. Group outstation, weddings, pilgrimage. ₹25/km, push-back seats. WhatsApp book.', h1: 'Tempo Traveller Rental Chennai' },
   '/corporate-cab-chennai': { title: 'Corporate Cab Chennai | Employee Transport · GST Invoice', description: 'Corporate cab service in Chennai — monthly billing, GST invoice, dedicated drivers, IT-park pickups. Employee transport & executive travel. 24/7.', h1: 'Corporate Cab Service Chennai' },
   '/night-taxi-chennai': { title: '24 Hour Taxi Chennai ₹399 | Late-Night & Early-Morning Cab', description: 'Round-the-clock Chennai cab — late-night pickups, early-morning airport runs, red-eye flights. Women-safe, GPS-tracked, verified drivers. WhatsApp 24/7.', h1: 'Night Taxi Service Chennai' },
@@ -217,7 +217,9 @@ const STATIC_PAGE_META = {
   '/book-reliable-cabs-in-chennai': { title: 'Book Reliable Cabs in Chennai ₹15/km | Verified Drivers 24/7', description: 'Reliable Chennai cab in 30 sec — verified drivers, GPS tracking, fixed fare. Airport ₹800, outstation ₹15/km. WhatsApp 84282 97982. 4.8★ rated.', h1: 'Book Reliable Cabs in Chennai', intro: 'City Cabs Chennai helps you book a reliable, verified cab in Chennai in under a minute. Airport pickup at any hour, outstation drops to Tirupati, Pondicherry, Bangalore and Madurai, or full-day local rentals — confirmed instantly with transparent, slab-based fares and zero surge.' },
   '/reliable-cab-booking-service-in-chennai': { title: 'Reliable Cab Booking Service Chennai ₹15/km | 24/7 WhatsApp', description: 'Reliable Chennai cab booking — airport pickup, outstation drop, corporate, wedding. GST invoice, fixed slab fares, verified drivers. WhatsApp 84282 97982.', h1: 'Reliable Cab Booking Service in Chennai', intro: 'City Cabs Chennai runs an end-to-end reliable cab booking service for airport transfers, outstation trips, corporate employee travel, wedding fleets and full-day local rentals across Chennai, Tamil Nadu and South India — booked online, on WhatsApp or by phone, 24 hours a day.' },
   '/shop': { title: 'Cab Service Shop Chennai | Book Airport, Outstation, Tempo', description: 'Shop all City Cabs Chennai services — airport ₹800, outstation ₹15/km, one-way drop, round trip, local, tempo, luxury, wedding. WhatsApp instant book.', h1: 'City Cabs Chennai – Service Shop', intro: 'Browse the full City Cabs Chennai service catalogue and pick the cab product that matches your trip. Every service ships with verified drivers, transparent slab fares, GST invoice and 24/7 dispatch.' },
-  '/tariff': { title: 'Chennai Cab Tariff 2026 | ₹15/km Sedan, ₹22/km SUV · Fixed', description: 'Live Chennai cab fare: outstation sedan ₹15/km, SUV ₹22/km, airport ₹800, local 8hr ₹1,800. No surge, no hidden toll. Instant quote on WhatsApp.', h1: 'Cab Tariff & Rates' },
+  // /tariff title/description/h1/intro are OVERWRITTEN at build time from
+  // src/data/tariffHero.ts (shared with the React hero → LCP parity).
+  '/tariff': { title: 'Chennai Taxi Fare & Cab Tariff 2026 | Per Km & Package Rates', description: 'Chennai taxi fare 2026 — per km, airport, packages, Crysta and Hycross.', h1: 'Chennai Taxi Fare & Cab Tariff 2026', heroStyle: 'tariff' },
   '/faq': { title: 'Cab Booking FAQ Chennai | Fare, Cancellation, Toll · 24/7', description: 'Chennai cab FAQ — fares, cancellation, driver bata, toll charges, outstation rules, payment. Everything you need before you book with City Cabs.', h1: 'Frequently Asked Questions' },
   '/tamil-nadu': { title: 'Tamil Nadu Cab Service ₹15/km | 350+ Cities · 24/7 Drop', description: 'Cab across Tamil Nadu — Coimbatore, Madurai, Trichy, Salem, Vellore + 350 towns. Outstation sedan ₹15/km, SUV ₹22/km. Airport-to-anywhere. WhatsApp.', h1: 'Tamil Nadu Cab Coverage' },
   '/about': { title: 'About City Cabs Chennai | Trusted Taxi Since 2015 · 4.8★', description: '10+ years, 50K+ trips, 4.8★ rating. Verified drivers, GPS-tracked sedan/SUV/tempo fleet. 24/7 support across Chennai & Tamil Nadu. Call 84282 97982.', h1: 'About City Cabs Chennai' },
@@ -457,18 +459,18 @@ const STATIC_PAGE_META = {
     title: 'Chennai to Kanchipuram Taxi ₹1,400 | 75 km · Temple Tour',
     description: 'Chennai to Kanchipuram cab ₹1,400 sedan, ₹2,100 SUV (75 km, 1 h 45 m). Temple-day package ₹3,500. Silk-saree shopping drops. WhatsApp 84282 97982.',
     h1: 'Chennai to Kanchipuram Taxi — Temple Tour & Cab Fare',
-    intro: 'Chennai to Kanchipuram is 75 km / 1 h 45 m via Chennai Bypass and GST Road. Sedan one-way ₹1,400, SUV ₹2,100, Innova ₹2,400. Most popular is the full-day temple-tour package at ₹3,500 sedan / ₹5,200 Innova covering Kamakshi Amman, Ekambareswarar, Varadaraja Perumal and Kailasanathar temples plus a silk-saree showroom stop. Chennai Airport (MAA) to Kanchipuram is 65 km / 1 h 30 m at ₹1,800 sedan.',
+    intro: 'Chennai to Kanchipuram is 75 km / 1 h 45 m via Chennai Bypass and GST Road. Sedan one-way ₹1,400, SUV ₹2,100. Most popular is the full-day temple-tour package at ₹3,500 sedan / ₹5,200 Innova covering Kamakshi Amman, Ekambareswarar, Varadaraja Perumal and Kailasanathar temples plus a silk-saree showroom stop. Chennai Airport (MAA) to Kanchipuram is 65 km / 1 h 30 m at ₹1,800 sedan.',
     highlights: [
       'Chennai to Kanchipuram: 75 km · 1 h 45 m · ₹1,400 sedan',
       'Temple-day package: ₹3,500 sedan / ₹5,200 Innova (8 hrs)',
       'Chennai Airport → Kanchipuram: 65 km · ₹1,800',
-      'SUV ₹2,100 · Innova Crysta ₹2,400 one-way',
+      'SUV ₹2,100 one-way · Innova Crysta ₹21/km (250 km min)',
       'Car rental package — full day local Kanchipuram',
       'Kanchipuram → Sri City: 90 km · ₹2,700',
       '4 famous temples + silk-saree showroom included',
     ],
     faqs: [
-      { question: 'Chennai to Kanchipuram taxi fare?', answer: 'Sedan one-way ₹1,400, SUV ₹2,100, Innova ₹2,400 for 75 km / 1 h 45 m. Same-day return Innova ₹3,500.' },
+      { question: 'Chennai to Kanchipuram taxi fare?', answer: 'Sedan one-way ₹1,400, SUV ₹2,100 for 75 km / 1 h 45 m. Same-day return Innova ₹3,500.' },
       { question: 'Chennai to Kanchipuram car rental package?', answer: 'Full-day 8-hour / 80 km local Kanchipuram package — ₹3,500 sedan, ₹5,200 Innova — covers all 4 famous temples and silk-saree showroom. Extra km ₹14/sedan, ₹18/Innova.' },
       { question: 'Chennai Airport to Kanchipuram fare?', answer: 'MAA airport to Kanchipuram is 65 km / 1 h 30 m via GST Road. Sedan ₹1,800, SUV ₹2,700, Innova ₹3,000 with flight tracking.' },
       { question: 'Drop taxi Chennai to Kanchipuram?', answer: 'Yes — one-way drop sedan ₹1,400, no return-leg charge. 24/7 doorstep pickup on WhatsApp 84282 97982.' },
@@ -489,7 +491,7 @@ const STATIC_PAGE_META = {
       'Silk-saree showroom stop included',
     ],
     faqs: [
-      { question: 'Chennai to Kanchipuram cab fare?', answer: 'Sedan ₹1,400, SUV ₹2,100, Innova ₹2,400 one-way for 75 km / 1 h 45 m via GST Road.' },
+      { question: 'Chennai to Kanchipuram cab fare?', answer: 'Sedan ₹1,400, SUV ₹2,100 one-way for 75 km / 1 h 45 m via GST Road.' },
       { question: 'Chennai to Kanchipuram car package?', answer: 'Full-day 8-hour / 80 km temple-tour package: ₹3,500 sedan, ₹5,200 Innova. Covers all 4 famous temples and silk-saree shopping.' },
       { question: 'Bangalore to Kanchipuram one-way taxi?', answer: 'Bangalore to Kanchipuram is 290 km via NH48 — sedan one-way ₹6,500, Innova ₹9,500 (5–6 hrs).' },
       { question: 'Pondicherry to Kanchipuram drop taxi?', answer: 'Pondicherry to Kanchipuram is 175 km / 3 h 30 m via Tindivanam. Sedan drop ₹3,600, Innova ₹5,300.' },
@@ -664,15 +666,24 @@ function renderHtml(template, url, meta, hubBlock, today, opts = {}) {
     .map(a => `<section><h2 style="font-size:1.25rem;font-weight:700;color:#1e3a5f;margin:1.5rem 0 0.5rem">${escHtml(a.heading)}</h2><p style="color:#374151;line-height:1.6;margin:0 0 0.75rem">${escHtml(a.answer)}</p>${(a.points || []).length ? `<ul style="color:#374151;line-height:1.7;padding-left:1.25rem;margin:0">${(a.points || []).map(p => `<li>${escHtml(p)}</li>`).join('')}</ul>` : ''}</section>`)
     .join('');
 
+  // heroStyle 'tariff': mirror the React hero typography (text-3xl H1,
+  // text-lg muted intro) so hydration never paints a larger LCP paragraph.
+  const isTariffHero = meta.heroStyle === 'tariff';
+  const h1Style = isTariffHero
+    ? 'font-size:1.875rem;line-height:2.25rem;font-weight:700;color:#1e3a5f;margin:0 0 1rem'
+    : 'font-size:1.875rem;font-weight:700;color:#1e3a5f;margin:0 0 1rem';
+  const introStyle = isTariffHero
+    ? 'font-size:1.125rem;line-height:1.75rem;color:#6b7280;margin:0 0 1.5rem'
+    : 'color:#374151;line-height:1.6;margin:0 0 1.25rem';
   const fallback = `
       <div style="max-width:1280px;margin:0 auto;padding:1.5rem 1rem;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
         <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid #e5e7eb">
           <img src="/city-cabs-logo-64.webp" alt="City Cabs Chennai" width="48" height="48" loading="eager" decoding="async" />
           <span style="font-size:1.125rem;font-weight:700;color:#1e3a5f">City Cabs Chennai</span>
         </div>
-        <h1 style="font-size:1.875rem;font-weight:700;color:#1e3a5f;margin:0 0 1rem">${escHtml(meta.h1)}</h1>
+        <h1 style="${h1Style}">${escHtml(meta.h1)}</h1>
         <p style="color:#6b7280;font-size:0.875rem;margin:0 0 1rem">Last updated: <time datetime="${today}">${today}</time></p>
-        <p style="color:#374151;line-height:1.6;margin:0 0 1.25rem">${escHtml(meta.intro)}</p>
+        <p class="prerender-hero-intro" style="${introStyle}">${escHtml(meta.intro)}</p>
         ${highlightsList ? `<ul style="color:#374151;line-height:1.8;padding-left:1.25rem;margin:0 0 1.5rem">${highlightsList}</ul>` : ''}
         ${answersList}
         <p style="color:#374151;margin:0 0 1.5rem">Call <a href="tel:+918428297982" style="color:#4285F4;font-weight:600">+91 84282 97982</a> or email <a href="mailto:booking@cabschennai.in" style="color:#4285F4">booking@cabschennai.in</a> to book.</p>
@@ -693,6 +704,11 @@ function renderHtml(template, url, meta, hubBlock, today, opts = {}) {
   html = html.replace(/\n?\s*<meta\s+(?:property="og:(?:title|description|url)"|name="twitter:(?:title|description)")[^>]*data-prerender="1"[^>]*>/gi, '');
 
   html = html.replace(/<title>[^<]*<\/title>/, headInject);
+  // Route-chunk modulepreload (from the Rollup bundle graph, never hardcoded).
+  if (opts.preload && opts.preload.length) {
+    const links = opts.preload.filter((f) => !html.includes(`/${f}"`)).map((f) => `<link rel="modulepreload" crossorigin fetchpriority="low" href="/${f}" />`).join('\n    ');
+    html = html.replace('</head>', `    ${links}\n</head>`);
+  }
 
   // Long-tail pages that are deliberately kept out of the sitemap (non-
   // whitelisted TN districts and taluks) must carry noindex,follow in the
@@ -714,10 +730,24 @@ function renderHtml(template, url, meta, hubBlock, today, opts = {}) {
   return html;
 }
 
+// Route → lazy page module whose hashed chunk (and static imports) get a
+// <link rel="modulepreload"> in that route's prerendered HTML.
+const ROUTE_PRELOAD_MODULES = { '/tariff': /\/src\/pages\/Tariff\.tsx$/ };
+
 export function prerenderPlugin() {
+  const routePreloads = {};
   return {
     name: 'cabs-prerender',
     apply: 'build',
+    generateBundle(_opts, bundle) {
+      for (const [route, re] of Object.entries(ROUTE_PRELOAD_MODULES)) {
+        const chunk = Object.values(bundle).find((c) => c.type === 'chunk' && c.facadeModuleId && re.test(c.facadeModuleId.replace(/\\/g, '/')));
+        if (!chunk) continue;
+        // Only the route chunk itself: preloading its whole dependency graph
+        // competed with the render-critical CSS on throttled mobile.
+        routePreloads[route] = [chunk.fileName];
+      }
+    },
     async closeBundle() {
       const projectRoot = process.cwd();
       const distDir = path.join(projectRoot, 'dist');
@@ -770,6 +800,11 @@ export function prerenderPlugin() {
           reverseRoutes = rr.reverseRouteMap ?? {};
           const tn = await ssrServer.ssrLoadModule('/src/data/keepTnSlugs.ts');
           keepTnSlugs = Array.from(tn.KEEP_TN_SLUGS ?? []);
+          const th = await ssrServer.ssrLoadModule('/src/data/tariffHero.ts');
+          if (th.TARIFF_HERO) {
+            const T = th.TARIFF_HERO;
+            STATIC_PAGE_META['/tariff'] = { ...STATIC_PAGE_META['/tariff'], title: T.title, description: T.description, h1: T.h1, intro: T.intro, heroStyle: 'tariff' };
+          }
         } finally {
           await ssrServer.close();
         }
@@ -970,7 +1005,7 @@ export function prerenderPlugin() {
           ...(noindexPaths.has(pathname) ? { x: 1 } : {}),
         };
 
-        const html = renderHtml(template, url, meta, hubBlock, today, { noindex: noindexPaths.has(pathname) });
+        const html = renderHtml(template, url, meta, hubBlock, today, { noindex: noindexPaths.has(pathname), preload: routePreloads[pathname] });
 
         if (pathname === '/') {
           fs.writeFileSync(path.join(distDir, 'home.prerendered.html'), html, 'utf8');

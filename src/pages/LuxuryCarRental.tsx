@@ -94,7 +94,7 @@ const faqs = [
   },
   {
     q: "What is the pricing for a luxury car rental in Chennai?",
-    a: "Luxury car rental pricing varies by vehicle and trip type. Innova Crysta starts from ₹18/km for outstation one-way bookings, while Mercedes and Vellfire are quoted on request. All fares are transparent with no hidden charges. Visit our Tariff page or WhatsApp us for an instant personalised quote.",
+    a: "Luxury car rental pricing varies by vehicle and trip type. Innova Crysta is ₹21/km for outstation trips (250 km/day minimum) and Toyota Hycross ₹27/km (300 km/day minimum), while Mercedes and Vellfire are quoted on request. All fares are transparent with no hidden charges. Visit our Tariff page or WhatsApp us for an instant personalised quote.",
   },
   {
     q: "Do you offer one-way luxury cab booking from Chennai?",

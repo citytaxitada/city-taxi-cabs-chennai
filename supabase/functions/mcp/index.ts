@@ -681,6 +681,43 @@ var allRoutes = [
   { id: "chennai-arakkonam", from: "Chennai", to: "Arakkonam", distance: 70, distanceDisplay: "70 km", duration: "1.5 hours", destinationType: "city", sedanFare: { min: 1800, max: 2200 }, suvFare: { min: 2700, max: 3200 }, maxiCabFare: { min: 7e3, max: 8e3 }, hasDetailedInfo: false }
 ];
 
+// src/data/premiumVehicleTariff2026.ts
+var EXTRAS = { roofCarrier: 500, hillRoad: 500, interstatePermit: 1200, nightAllowance: 600 };
+var CRYSTA_TARIFF_2026 = {
+  id: "crysta",
+  name: "Toyota Innova Crysta",
+  seats: "6\u20137 passengers",
+  airportTransfer: 2500,
+  packages: [
+    { key: "5hr-50km", hours: 5, km: 50, price: 2500 },
+    { key: "10hr-100km", hours: 10, km: 100, price: 4300 },
+    { key: "15hr-150km", hours: 15, km: 150, price: 6300 },
+    { key: "20hr-200km", hours: 20, km: 200, price: 8300 }
+  ],
+  outstation: { perKm: 21, minKmPerDay: 250, driverBataPerDay: 600 },
+  extras: { ...EXTRAS }
+};
+var HYCROSS_TARIFF_2026 = {
+  id: "hycross",
+  name: "Toyota Innova Hycross",
+  seats: "6\u20137 passengers",
+  airportTransfer: 3e3,
+  packages: [
+    { key: "5hr-50km", hours: 5, km: 50, price: 3e3 },
+    { key: "8hr-80km", hours: 8, km: 80, price: 5e3 },
+    { key: "10hr-100km", hours: 10, km: 100, price: 6e3 },
+    { key: "15hr-150km", hours: 15, km: 150, price: 8500 }
+  ],
+  outstation: { perKm: 27, minKmPerDay: 300, driverBataPerDay: 800 },
+  extras: { ...EXTRAS }
+};
+function premiumPackageFor(t, packageKey) {
+  const exact = t.packages.find((p) => p.key === packageKey);
+  if (exact) return exact;
+  const hrs = Number(/^(\d+)hr/.exec(packageKey || "")?.[1] || 0);
+  return t.packages.find((p) => p.hours >= hrs) ?? t.packages[t.packages.length - 1];
+}
+
 // src/lib/pricing.ts
 var normalizeVehicle = (v) => {
   const key = (v || "").toLowerCase().replace(/[- ]/g, "_");
@@ -701,13 +738,14 @@ var normalizeService = (s) => {
 var ONEWAY_RATES = {
   sedan: { perKm: 15, driverBata: 500, margin: 150, garageBufferKm: 0, minKmPerDay: 0, minBillableKm: 130, forceRoundTrip: false },
   suv: { perKm: 22, driverBata: 600, margin: 220, garageBufferKm: 0, minKmPerDay: 0, minBillableKm: 130, forceRoundTrip: false },
-  crysta: { perKm: 27, driverBata: 600, margin: 200, garageBufferKm: 10, minKmPerDay: 0, minBillableKm: 130, forceRoundTrip: false },
+  // Crysta: 2026 tariff sheet — ₹21/km, 250 km minimum, ₹600/day driver allowance.
+  crysta: { perKm: CRYSTA_TARIFF_2026.outstation.perKm, driverBata: CRYSTA_TARIFF_2026.outstation.driverBataPerDay, margin: 200, garageBufferKm: 10, minKmPerDay: 0, minBillableKm: CRYSTA_TARIFF_2026.outstation.minKmPerDay, forceRoundTrip: false },
   tempo: { perKm: 23, driverBata: 1e3, margin: 400, garageBufferKm: 30, minKmPerDay: 0, minBillableKm: 0, forceRoundTrip: true }
 };
 var ROUNDTRIP_RATES = {
   sedan: { perKm: 14, driverBata: 500, margin: 200, garageBufferKm: 8, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
   suv: { perKm: 18, driverBata: 700, margin: 300, garageBufferKm: 10, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
-  crysta: { perKm: 23, driverBata: 700, margin: 300, garageBufferKm: 20, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
+  crysta: { perKm: CRYSTA_TARIFF_2026.outstation.perKm, driverBata: CRYSTA_TARIFF_2026.outstation.driverBataPerDay, margin: 300, garageBufferKm: 20, minKmPerDay: CRYSTA_TARIFF_2026.outstation.minKmPerDay, minBillableKm: 0, forceRoundTrip: false },
   tempo: { perKm: 23, driverBata: 1e3, margin: 500, garageBufferKm: 15, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false }
 };
 var AIRPORT_SLABS = {
@@ -741,11 +779,10 @@ var AIRPORT_SLABS = {
     { maxKm: 75, price: 3800 },
     { maxKm: 120, price: 5100 }
   ],
+  // Crysta city airport transfer (≤50 km) = 2026 tariff sheet; longer
+  // airport runs keep the existing distance slabs.
   crysta: [
-    { maxKm: 15, price: 1800 },
-    { maxKm: 25, price: 2100 },
-    { maxKm: 35, price: 2400 },
-    { maxKm: 50, price: 2900 },
+    { maxKm: 50, price: CRYSTA_TARIFF_2026.airportTransfer },
     { maxKm: 75, price: 4200 },
     { maxKm: 120, price: 5800 }
   ],
@@ -759,15 +796,15 @@ var AIRPORT_SLABS = {
   ]
 };
 var LOCAL_PACKAGES = {
-  "4hr-40km": { sedan: 1300, suv: 2e3, crysta: 2400, tempo: 3500 },
-  "5hr-50km": { sedan: 1550, suv: 2700, crysta: 3e3, tempo: 3500 },
-  "6hr-60km": { sedan: 1800, suv: 2700, crysta: 3200, tempo: 4e3 },
-  "7hr-70km": { sedan: 2050, suv: 3400, crysta: 3800, tempo: 4500 },
-  "8hr-80km": { sedan: 2300, suv: 3400, crysta: 4e3, tempo: 5e3 },
-  "9hr-90km": { sedan: 2550, suv: 3800, crysta: 4400, tempo: 5500 },
-  "10hr-100km": { sedan: 2800, suv: 3800, crysta: 4500, tempo: 6e3 },
-  "11hr-110km": { sedan: 3050, suv: 4150, crysta: 4900, tempo: 6500 },
-  "12hr-120km": { sedan: 3300, suv: 4700, crysta: 5500, tempo: 7e3 }
+  "4hr-40km": { sedan: 1300, suv: 2e3, tempo: 3500 },
+  "5hr-50km": { sedan: 1550, suv: 2700, tempo: 3500 },
+  "6hr-60km": { sedan: 1800, suv: 2700, tempo: 4e3 },
+  "7hr-70km": { sedan: 2050, suv: 3400, tempo: 4500 },
+  "8hr-80km": { sedan: 2300, suv: 3400, tempo: 5e3 },
+  "9hr-90km": { sedan: 2550, suv: 3800, tempo: 5500 },
+  "10hr-100km": { sedan: 2800, suv: 3800, tempo: 6e3 },
+  "11hr-110km": { sedan: 3050, suv: 4150, tempo: 6500 },
+  "12hr-120km": { sedan: 3300, suv: 4700, tempo: 7e3 }
 };
 var inr = (n) => `\u20B9${Math.round(n).toLocaleString("en-IN")}`;
 var marginLabel = (v) => v === "crysta" ? "Premium Vehicle Charges" : "Operational Charges";
@@ -887,9 +924,16 @@ var calculateFare = (input) => {
       ]
     };
   }
-  const key = input.packageKey || "6hr-60km";
-  const pkg = LOCAL_PACKAGES[key] || LOCAL_PACKAGES["6hr-60km"];
-  const price = pkg[vehicle];
+  let key = input.packageKey || "6hr-60km";
+  let price;
+  if (vehicle === "crysta") {
+    const p = premiumPackageFor(CRYSTA_TARIFF_2026, key);
+    key = p.key;
+    price = p.price;
+  } else {
+    const pkg = LOCAL_PACKAGES[key] || LOCAL_PACKAGES["6hr-60km"];
+    price = pkg[vehicle];
+  }
   return {
     total: price,
     baseFare: price,

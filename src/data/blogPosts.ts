@@ -192,7 +192,7 @@ export const blogPosts: BlogPost[] = [
         'There are exactly two outstation fare structures: one-way drop and round-trip. One-way means the cab drops you and returns empty — you only pay for the outbound km plus toll. Round-trip means the same vehicle waits and returns with you — charged per km of total distance with a minimum 250 km/day and a driver bata of ₹500–500 per night halt. For a single-direction trip (e.g. flying back), always pick one-way; it saves 40–50%.',
       ] },
       { heading: '2. Know the per-km rates by vehicle', id: 'per-km-rates', body: [
-        'Sedan (Swift Dzire, Etios, Honda Amaze): ₹14/km outstation. SUV (Innova Crysta, Ertiga, Kia Carens): ₹18/km. Maxi-Cab / Tempo Traveller 12-seater: ₹22/km. These rates are inclusive of fuel, driver salary and basic maintenance — they DO NOT include tolls (paid at actuals) or, on round trips, driver bata.',
+        'Sedan (Swift Dzire, Etios, Honda Amaze): ₹14/km outstation. SUV (Innova, Ertiga, Kia Carens): ₹18/km. Maxi-Cab / Tempo Traveller 12-seater: ₹22/km. These rates are inclusive of fuel, driver salary and basic maintenance — they DO NOT include tolls (paid at actuals) or, on round trips, driver bata.',
       ] },
       { heading: '3. The 250 km/day minimum rule', id: 'minimum-km', body: [
         'On round trips, even if you only drive 180 km in a day, you are billed for 250 km. This catches a lot of people off-guard for short Vellore or Kanchipuram trips. For sub-200 km round trips, ask for a special "local outstation package" — it\'s often cheaper than the standard formula.',

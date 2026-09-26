@@ -199,8 +199,10 @@
     <script type="module" src="/src/main.tsx"></script>
 
     
-    <!-- Google Analytics - GA4 loaded on first user interaction OR 6s idle,
-         whichever comes first. Removes ~175 KiB from PageSpeed critical path. -->
+    <!-- Google Analytics - GA4 loaded on first user interaction, OR after the
+         hydration window (load + 5s, then idle). Keeps GTM off the critical
+         render/hydration path (measured: GTM at load overlapped the route
+         chunk and added a 151 ms long task before the final LCP). -->
     <script>
       (function(){
         var loaded=false;
@@ -214,8 +216,10 @@
         }
         ['pointerdown','keydown','scroll','touchstart'].forEach(function(e){window.addEventListener(e,load,{passive:true,once:true})});
         window.addEventListener('load',function(){
-          if('requestIdleCallback' in window){requestIdleCallback(load,{timeout:6000})}
-          else{setTimeout(load,5000)}
+          setTimeout(function(){
+            if('requestIdleCallback' in window){requestIdleCallback(load,{timeout:3000})}
+            else{load()}
+          },5000);
         });
       })();
     </script>

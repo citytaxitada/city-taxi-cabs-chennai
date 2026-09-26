@@ -5,8 +5,9 @@
  * derived from `ONEWAY_RATES` at build time — never hardcode a number here.
  */
 import { ONEWAY_RATES } from "@/lib/pricing";
+import { HYCROSS_TARIFF_2026 } from "@/data/premiumVehicleTariff2026";
 
-export type FleetCategory = "sedan" | "suv" | "crysta" | "tempo";
+export type FleetCategory = "sedan" | "suv" | "crysta" | "hycross" | "tempo";
 
 interface FleetEntry {
   category: FleetCategory;
@@ -22,7 +23,9 @@ interface FleetEntry {
   description: string;
 }
 
-const rate = (cat: FleetCategory) => String(ONEWAY_RATES[cat].perKm);
+// Hycross is not a fare-engine vehicle; its rate comes from the 2026 tariff source.
+const rate = (cat: FleetCategory) =>
+  String(cat === "hycross" ? HYCROSS_TARIFF_2026.outstation.perKm : ONEWAY_RATES[cat].perKm);
 
 const FLEET: FleetEntry[] = [
   {
@@ -66,6 +69,20 @@ const FLEET: FleetEntry[] = [
     image: "https://cabschennai.in/city-cabs-logo-new.webp",
     description:
       "Premium 7-seater with reclining captain seats and superior insulation — the flagship pick for corporate travel, long outstation runs and VIP transfers.",
+  },
+  {
+    category: "hycross",
+    name: "Premium MPV (Toyota Innova Hycross)",
+    brand: "Toyota",
+    model: "Innova Hycross",
+    seats: 7,
+    doors: 4,
+    fuelType: "Petrol Hybrid",
+    cargoLitres: 300,
+    pricePerKm: rate("hycross"),
+    image: "https://cabschennai.in/city-cabs-logo-new.webp",
+    description:
+      "Premium 7-seater Innova Hycross for executive airport transfers, hourly city packages and outstation rentals from Chennai.",
   },
   {
     category: "tempo",

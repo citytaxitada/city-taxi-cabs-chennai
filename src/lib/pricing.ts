@@ -9,6 +9,8 @@
  * loadTariff() lets the admin dashboard read/update DB rates at runtime.
  */
 
+import { CRYSTA_TARIFF_2026, premiumPackageFor } from "../data/premiumVehicleTariff2026";
+
 export type FareVehicle = "sedan" | "suv" | "crysta" | "tempo";
 export type FareService =
   | "outstation_oneway"
@@ -50,14 +52,15 @@ export interface RateRow {
 export const ONEWAY_RATES: Record<FareVehicle, RateRow> = {
   sedan:  { perKm: 15, driverBata: 500,  margin: 150, garageBufferKm: 0,  minKmPerDay: 0,   minBillableKm: 130, forceRoundTrip: false },
   suv:    { perKm: 22, driverBata: 600,  margin: 220, garageBufferKm: 0,  minKmPerDay: 0,   minBillableKm: 130, forceRoundTrip: false },
-  crysta: { perKm: 27, driverBata: 600,  margin: 200, garageBufferKm: 10, minKmPerDay: 0,   minBillableKm: 130, forceRoundTrip: false },
+  // Crysta: 2026 tariff sheet — ₹21/km, 250 km minimum, ₹600/day driver allowance.
+  crysta: { perKm: CRYSTA_TARIFF_2026.outstation.perKm, driverBata: CRYSTA_TARIFF_2026.outstation.driverBataPerDay, margin: 200, garageBufferKm: 10, minKmPerDay: 0, minBillableKm: CRYSTA_TARIFF_2026.outstation.minKmPerDay, forceRoundTrip: false },
   tempo:  { perKm: 23, driverBata: 1000, margin: 400, garageBufferKm: 30, minKmPerDay: 0,   minBillableKm: 0,   forceRoundTrip: true  },
 };
 
 export const ROUNDTRIP_RATES: Record<FareVehicle, RateRow> = {
   sedan:  { perKm: 14, driverBata: 500,  margin: 200, garageBufferKm: 8,  minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
   suv:    { perKm: 18, driverBata: 700,  margin: 300, garageBufferKm: 10, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
-  crysta: { perKm: 23, driverBata: 700,  margin: 300, garageBufferKm: 20, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
+  crysta: { perKm: CRYSTA_TARIFF_2026.outstation.perKm, driverBata: CRYSTA_TARIFF_2026.outstation.driverBataPerDay, margin: 300, garageBufferKm: 20, minKmPerDay: CRYSTA_TARIFF_2026.outstation.minKmPerDay, minBillableKm: 0, forceRoundTrip: false },
   tempo:  { perKm: 23, driverBata: 1000, margin: 500, garageBufferKm: 15, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
 };
 
@@ -77,9 +80,10 @@ export const AIRPORT_SLABS: Record<FareVehicle, { maxKm: number; price: number }
     { maxKm: 55, price: 2500 }, { maxKm: 60, price: 2900 }, { maxKm: 75, price: 3800 },
     { maxKm: 120, price: 5100 },
   ],
+  // Crysta city airport transfer (≤50 km) = 2026 tariff sheet; longer
+  // airport runs keep the existing distance slabs.
   crysta: [
-    { maxKm: 15, price: 1800 }, { maxKm: 25, price: 2100 }, { maxKm: 35, price: 2400 },
-    { maxKm: 50, price: 2900 }, { maxKm: 75, price: 4200 }, { maxKm: 120, price: 5800 },
+    { maxKm: 50, price: CRYSTA_TARIFF_2026.airportTransfer }, { maxKm: 75, price: 4200 }, { maxKm: 120, price: 5800 },
   ],
   tempo: [
     { maxKm: 35, price: 3500 }, { maxKm: 40, price: 4000 }, { maxKm: 45, price: 4500 },
@@ -88,16 +92,19 @@ export const AIRPORT_SLABS: Record<FareVehicle, { maxKm: number; price: number }
 };
 
 // ─── Local rental packages (unchanged) ─────────────────────────────────────
-export const LOCAL_PACKAGES: Record<string, Record<FareVehicle, number>> = {
-  "4hr-40km":  { sedan: 1300, suv: 2000, crysta: 2400, tempo: 3500 },
-  "5hr-50km":  { sedan: 1550, suv: 2700, crysta: 3000, tempo: 3500 },
-  "6hr-60km":  { sedan: 1800, suv: 2700, crysta: 3200, tempo: 4000 },
-  "7hr-70km":  { sedan: 2050, suv: 3400, crysta: 3800, tempo: 4500 },
-  "8hr-80km":  { sedan: 2300, suv: 3400, crysta: 4000, tempo: 5000 },
-  "9hr-90km":  { sedan: 2550, suv: 3800, crysta: 4400, tempo: 5500 },
-  "10hr-100km":{ sedan: 2800, suv: 3800, crysta: 4500, tempo: 6000 },
-  "11hr-110km":{ sedan: 3050, suv: 4150, crysta: 4900, tempo: 6500 },
-  "12hr-120km":{ sedan: 3300, suv: 4700, crysta: 5500, tempo: 7000 },
+// Crysta local packages come ONLY from CRYSTA_TARIFF_2026 (5/10/15/20 hr);
+// the generic ladder below covers sedan / SUV / tempo.
+type GenericVehicle = Exclude<FareVehicle, "crysta">;
+export const LOCAL_PACKAGES: Record<string, Record<GenericVehicle, number>> = {
+  "4hr-40km":  { sedan: 1300, suv: 2000, tempo: 3500 },
+  "5hr-50km":  { sedan: 1550, suv: 2700, tempo: 3500 },
+  "6hr-60km":  { sedan: 1800, suv: 2700, tempo: 4000 },
+  "7hr-70km":  { sedan: 2050, suv: 3400, tempo: 4500 },
+  "8hr-80km":  { sedan: 2300, suv: 3400, tempo: 5000 },
+  "9hr-90km":  { sedan: 2550, suv: 3800, tempo: 5500 },
+  "10hr-100km":{ sedan: 2800, suv: 3800, tempo: 6000 },
+  "11hr-110km":{ sedan: 3050, suv: 4150, tempo: 6500 },
+  "12hr-120km":{ sedan: 3300, suv: 4700, tempo: 7000 },
 };
 
 // ─── Types ─────────────────────────────────────────────────────────────────
@@ -241,9 +248,16 @@ export const calculateFare = (input: CalculateFareInput): FareBreakdown => {
   }
 
   // local_package
-  const key = input.packageKey || "6hr-60km";
-  const pkg = LOCAL_PACKAGES[key] || LOCAL_PACKAGES["6hr-60km"];
-  const price = pkg[vehicle];
+  let key = input.packageKey || "6hr-60km";
+  let price: number;
+  if (vehicle === "crysta") {
+    const p = premiumPackageFor(CRYSTA_TARIFF_2026, key);
+    key = p.key;
+    price = p.price;
+  } else {
+    const pkg = LOCAL_PACKAGES[key] || LOCAL_PACKAGES["6hr-60km"];
+    price = pkg[vehicle];
+  }
   return {
     total: price, baseFare: price,
     driverBata: 0, tollEstimate: 0, margin: 0,
