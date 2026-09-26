@@ -104,7 +104,7 @@ const outstationOnewayPricing: {
     vehicle: "Tempo Traveller (12 Seater)",
     baseKm: "Round-Trip Only",
     basePrice: "Auto Round-Trip",
-    extraKm: `${inr(ONEWAY_RATES.tempo.perKm)}/km`,
+    extraKm: "₹24/km",
     driverBata: `${inr(ONEWAY_RATES.tempo.driverBata)}/day`,
     margin: inr(ONEWAY_RATES.tempo.margin),
     pax: "12",
@@ -143,7 +143,7 @@ const outstationRoundtripPricing = [
   {
     vehicle: "Tempo Traveller (12 Seater)",
     baseKmDay: `${ROUNDTRIP_RATES.tempo.minKmPerDay} km/day`,
-    perKm: `${inr(ROUNDTRIP_RATES.tempo.perKm)}/km`,
+    perKm: "₹24/km",
     driverBata: `${inr(ROUNDTRIP_RATES.tempo.driverBata)}/day`,
     margin: inr(ROUNDTRIP_RATES.tempo.margin),
     garage: `${ROUNDTRIP_RATES.tempo.garageBufferKm} km`,
@@ -693,10 +693,10 @@ const Tariff = () => {
                 </div>
                 <div className="p-3 bg-primary/5 rounded-lg">
                   <p className="text-2xl font-bold text-primary">{inr(ONEWAY_RATES.crysta.perKm)}/km</p>
-                  <p className="text-sm text-muted-foreground">Premium (Crysta)</p>
+                  <p className="text-sm text-muted-foreground">(Crysta)&nbsp;(Round-Trip)</p>
                 </div>
                 <div className="p-3 bg-primary/5 rounded-lg">
-                  <p className="text-2xl font-bold text-primary">{inr(ONEWAY_RATES.tempo.perKm)}/km</p>
+                  <p className="text-2xl font-bold text-primary">₹24/km</p>
                   <p className="text-sm text-muted-foreground">Tempo (Round-Trip)</p>
                 </div>
               </div>
@@ -1079,13 +1079,13 @@ const Tariff = () => {
                         Distance
                       </TableHead>
                       <TableHead scope="col" className="font-semibold route-price">
-                        Sedan
+                        Sedan<br />Dzire/Aura
                       </TableHead>
                       <TableHead scope="col" className="font-semibold route-price">
-                        SUV
+                        SUV<br />Ertiga/Carens
                       </TableHead>
                       <TableHead scope="col" className="font-semibold route-price">
-                        Premium (Crysta)
+                        Crysta<br />Innova
                       </TableHead>
                       <TableHead scope="col" className="font-semibold route-price">
                         Tempo (12)
@@ -1164,14 +1164,14 @@ const Tariff = () => {
                 <div className="border rounded-lg p-5 bg-card text-center">
                   <Briefcase className="h-12 w-12 mx-auto mb-3 text-primary" />
                   <h3 className="font-semibold text-lg mb-2">Maxi Cab</h3>
-                  <p className="text-sm text-muted-foreground mb-3 text-justify">Tempo Traveller</p>
+                  <p className="text-sm text-muted-foreground mb-3 text-justify">Tempo Traveller (Auto Round Trip)</p>
                   <ul className="text-sm space-y-1 text-left">
                     <li>✓ 12-14 passengers</li>
                     <li>✓ 12+ bags</li>
                     <li>✓ Group travel</li>
                     <li>✓ Weddings, events</li>
                   </ul>
-                  <p className="mt-4 text-xl font-bold text-primary">From ₹22/km</p>
+                  <p className="mt-4 text-xl font-bold text-primary">From ₹24/km</p>
                 </div>
               </div>
             </CardContent>
