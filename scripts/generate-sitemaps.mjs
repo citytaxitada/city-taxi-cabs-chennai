@@ -132,6 +132,7 @@ const pages = [
   { path: '/sri-city-factory-visit-taxi',   priority: '0.75', changefreq: 'monthly' },
   { path: '/sri-city-executive-cab',        priority: '0.75', changefreq: 'monthly' },
   { path: '/sullurupeta', priority: '0.7', changefreq: 'monthly' },
+  { path: '/gummidipoondi', priority: '0.8', changefreq: 'monthly' },
   // Patch 2: Chennai → destination fare cluster (7 pages)
   { path: '/fare-from-chennai-to-bangalore', priority: '0.85', changefreq: 'weekly' },
   { path: '/fare-from-chennai-to-pondicherry', priority: '0.85', changefreq: 'weekly' },
