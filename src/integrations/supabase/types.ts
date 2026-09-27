@@ -89,6 +89,7 @@ export type Database = {
       bookings: {
         Row: {
           adults: number
+          attribution: Json | null
           bags_15kg: number
           bags_23kg: number
           base_fare: number
@@ -154,6 +155,7 @@ export type Database = {
         }
         Insert: {
           adults?: number
+          attribution?: Json | null
           bags_15kg?: number
           bags_23kg?: number
           base_fare: number
@@ -219,6 +221,7 @@ export type Database = {
         }
         Update: {
           adults?: number
+          attribution?: Json | null
           bags_15kg?: number
           bags_23kg?: number
           base_fare?: number
@@ -291,6 +294,42 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      contact_enquiries: {
+        Row: {
+          attribution: Json | null
+          created_at: string
+          email: string
+          email_error: string | null
+          email_status: string
+          id: string
+          message: string
+          name: string
+          phone: string
+        }
+        Insert: {
+          attribution?: Json | null
+          created_at?: string
+          email: string
+          email_error?: string | null
+          email_status?: string
+          id?: string
+          message: string
+          name: string
+          phone: string
+        }
+        Update: {
+          attribution?: Json | null
+          created_at?: string
+          email?: string
+          email_error?: string | null
+          email_status?: string
+          id?: string
+          message?: string
+          name?: string
+          phone?: string
+        }
+        Relationships: []
       }
       daily_visitors: {
         Row: {
