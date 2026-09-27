@@ -1,6 +1,7 @@
 // Lightweight booking funnel telemetry.
-// Fires events to GA4 (dataLayer) when available and mirrors to console
-// in dev so we can debug abandonment without a paid analytics tool.
+// Sends events to GA4 when gtag is ready. GA4 is deliberately deferred (see
+// index.html), so events fired earlier are buffered in memory and flushed in
+// order once the loader calls window.__ccFlushAnalytics (or on next event).
 
 export type FunnelEvent =
   | "search_clicked"
@@ -14,26 +15,58 @@ export type FunnelEvent =
   | "quick_callback_submitted";
 
 type Payload = Record<string, string | number | boolean | undefined>;
+type Gtag = (...args: unknown[]) => void;
+type W = { gtag?: Gtag; __ccFlushAnalytics?: () => void };
 
-export function trackFunnel(event: FunnelEvent, payload: Payload = {}): void {
-  try {
-    const data = { event: `funnel_${event}`, ...payload };
-    // GA4 via gtag
-    const w = window as unknown as {
-      dataLayer?: unknown[];
-      gtag?: (...args: unknown[]) => void;
-    };
-    if (Array.isArray(w.dataLayer)) {
-      w.dataLayer.push(data);
+export const MAX_QUEUE = 50;
+const queue: Array<[string, Payload]> = [];
+
+const win = (): W | undefined =>
+  typeof window === "undefined" ? undefined : (window as unknown as W);
+
+function ready(): Gtag | undefined {
+  const g = win()?.gtag;
+  return typeof g === "function" ? g : undefined;
+}
+
+export function flushAnalyticsQueue(): void {
+  const g = ready();
+  if (!g) return;
+  while (queue.length) {
+    const [name, payload] = queue.shift()!;
+    try {
+      g("event", name, payload);
+    } catch {
+      /* ignore */
     }
-    if (typeof w.gtag === "function") {
-      w.gtag("event", `funnel_${event}`, payload);
+  }
+}
+
+export function getQueuedEventCount(): number {
+  return queue.length;
+}
+
+export function trackEvent(name: string, payload: Payload = {}): void {
+  try {
+    const w = win();
+    if (w && !w.__ccFlushAnalytics) w.__ccFlushAnalytics = flushAnalyticsQueue;
+    const g = ready();
+    if (g) {
+      flushAnalyticsQueue();
+      g("event", name, payload);
+    } else {
+      if (queue.length >= MAX_QUEUE) queue.shift();
+      queue.push([name, payload]);
     }
     if (import.meta.env.DEV) {
       // eslint-disable-next-line no-console
-      console.info("[funnel]", event, payload);
+      console.info("[analytics]", name, payload);
     }
   } catch {
     // never throw from telemetry
   }
+}
+
+export function trackFunnel(event: FunnelEvent, payload: Payload = {}): void {
+  trackEvent(`funnel_${event}`, payload);
 }

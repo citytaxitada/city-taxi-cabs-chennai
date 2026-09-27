@@ -6,7 +6,8 @@ import { Card } from "@/components/ui/card";
 import { Phone, Loader2, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { trackFunnel } from "@/lib/funnelTelemetry";
+import { trackFunnel, trackEvent } from "@/lib/funnelTelemetry";
+import { attributionPayload } from "@/lib/attribution";
 
 /**
  * Homepage Quick Call-Back strip — 2-field lead capture above the full
@@ -61,6 +62,7 @@ const HomepageQuickCallback = () => {
         base_fare: 0,
         total_fare: 0,
         special_notes: `Homepage quick callback request — ${fromTxt} → ${toTxt}. Please call back within 5 minutes.`,
+        attribution: attributionPayload("callback"),
       };
 
       const { data: rpcRows, error } = await supabase
@@ -68,6 +70,7 @@ const HomepageQuickCallback = () => {
         .rpc("create_public_booking" as any, { payload: payload as any });
       if (error) throw error;
       const data = Array.isArray(rpcRows) ? rpcRows[0] : rpcRows;
+      if (data?.id) trackEvent("generate_lead", { lead_type: "callback", currency: "INR", value: 0 });
 
       if (data?.id) {
         supabase.functions

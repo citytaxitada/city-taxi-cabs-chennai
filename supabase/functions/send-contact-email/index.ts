@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { Resend } from "https://esm.sh/resend@4.0.0";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { getFrom, getBusinessInbox, readSendResult } from "../_shared/email-sender.ts";
 
 const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
@@ -77,6 +78,29 @@ const handler = async (req: Request): Promise<Response> => {
 
     console.log("Contact form submission received (validated)");
 
+    // Persist the lead BEFORE sending email so a mail failure never loses it.
+    const ALLOWED = ["utm_source","utm_medium","utm_campaign","gclid","fbclid","landing_page","referrer_url","contact_method"];
+    const rawAttr = rawBody?.attribution && typeof rawBody.attribution === "object" ? rawBody.attribution : {};
+    const attribution: Record<string, string> = {};
+    for (const k of ALLOWED) {
+      if (typeof rawAttr[k] === "string") attribution[k] = rawAttr[k].slice(0, 500);
+    }
+    const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    let enquiryId: string | null = null;
+    {
+      const { data: row, error: insErr } = await db
+        .from("contact_enquiries")
+        .insert({ name, email, phone, message, attribution })
+        .select("id")
+        .single();
+      if (insErr) console.error("[contact] persist failed:", insErr.message);
+      else enquiryId = row.id;
+    }
+    const markEmail = async (status: string, err?: string) => {
+      if (!enquiryId) return;
+      await db.from("contact_enquiries").update({ email_status: status, email_error: err ?? null }).eq("id", enquiryId);
+    };
+
     // Send email to business
     const businessEmail = await resend.emails.send({
       from: getFrom("City Cabs Contact"),
@@ -99,6 +123,7 @@ const handler = async (req: Request): Promise<Response> => {
     });
 
     const businessResult = readSendResult("contact:business", businessEmail);
+    await markEmail(businessResult.ok ? "sent" : "failed", businessResult.error);
 
     // Send confirmation email to customer (independent of the business copy)
     const confirmationEmail = await resend.emails.send({

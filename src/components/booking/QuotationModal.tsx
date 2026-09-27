@@ -12,6 +12,7 @@ import maxiCabImage from "@/assets/maxicab-tempo-traveller.webp";
 import { calculateFare, isInterstateTrip, type FareBreakdown } from "@/lib/pricing";
 import { pinnedFareFor } from "@/lib/pinnedFare";
 import { InterstateNoticeBanner } from "@/components/InterstateNoticeBanner";
+import { trackFunnel } from "@/lib/funnelTelemetry";
 
 interface Vehicle {
   id: string;
@@ -104,6 +105,32 @@ export const QuotationModal = ({
     });
 
   const interstate = isInterstateTrip(pickup, dropoff);
+
+  // Analytics: one funnel_quote_shown per real displayed vehicle quote (fare > 0).
+  useEffect(() => {
+    if (!open || vehicles.length === 0) return;
+    const locText = (v: unknown): string => {
+      const first = Array.isArray(v) ? v[0] : v;
+      if (typeof first === "string") return first.slice(0, 120);
+      const o = first as { value?: string; address?: string } | undefined;
+      return String(o?.value ?? o?.address ?? "").slice(0, 120);
+    };
+    for (const v of vehicles) {
+      const quoted = Math.round(getPinned(v.vehicle_type)?.total ?? getBreakdown(v.vehicle_type).total);
+      if (!(quoted > 0)) continue;
+      trackFunnel("quote_shown", {
+        vehicle: v.vehicle_type,
+        quoted_amount: quoted,
+        currency: "INR",
+        service_type: serviceType,
+        pickup: locText(pickup),
+        drop: locText(dropoff),
+        page_location: window.location.href.split("?")[0],
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, vehicles]);
+
 
   const getVehicleInclusions = (vehicleType: string) => {
     const baseInclusions = [

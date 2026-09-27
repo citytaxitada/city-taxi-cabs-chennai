@@ -9,6 +9,12 @@ import { snapshotInitialCanonical } from "./lib/canonicalGuard";
 // Snapshot prerendered canonical immediately, before React/Helmet hydrate.
 snapshotInitialCanonical();
 
+// First-touch attribution + delegated call/WhatsApp click tracking (no render cost).
+import("./lib/attribution").then((m) => {
+  m.captureAttribution();
+  m.installContactTracking();
+}).catch(() => {});
+
 // ---------------------------------------------------------------------------
 // One-shot service-worker self-heal.
 // After a string of rapid republishes (May 2026), some returning visitors

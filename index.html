@@ -211,7 +211,7 @@
           var s=document.createElement('script');
           s.src='https://www.googletagmanager.com/gtag/js?id=G-7RMK0VW792';
           s.async=true;document.head.appendChild(s);
-          s.onload=function(){window.dataLayer=window.dataLayer||[];function g(){dataLayer.push(arguments)}g('js',new Date());g('config','G-7RMK0VW792')};
+          s.onload=function(){window.dataLayer=window.dataLayer||[];function g(){dataLayer.push(arguments)}window.gtag=window.gtag||g;g('js',new Date());g('config','G-7RMK0VW792');try{window.__ccFlushAnalytics&&window.__ccFlushAnalytics()}catch(e){}};
           ['pointerdown','keydown','scroll','touchstart'].forEach(function(e){window.removeEventListener(e,load)});
         }
         ['pointerdown','keydown','scroll','touchstart'].forEach(function(e){window.addEventListener(e,load,{passive:true,once:true})});
