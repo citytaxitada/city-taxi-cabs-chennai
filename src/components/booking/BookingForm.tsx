@@ -10,7 +10,8 @@ import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { ReCaptcha, ReCaptchaHandle } from "@/components/ReCaptcha";
-import { trackFunnel } from "@/lib/funnelTelemetry";
+import { trackFunnel, trackEvent } from "@/lib/funnelTelemetry";
+import { attributionPayload } from "@/lib/attribution";
 import { startRazorpayPayment, advanceAmount, type PaymentMode } from "@/lib/razorpay";
 
 
@@ -212,7 +213,8 @@ export const BookingForm = ({
         child_seat_charge: priceBreakdown.childSeat,
         total_fare: finalPrice,
         payment_method: paymentChoice === "cash" ? "cash" : "online",
-        special_notes: notes.trim() || undefined
+        special_notes: notes.trim() || undefined,
+        attribution: attributionPayload("web_booking")
       };
 
 
@@ -246,6 +248,14 @@ export const BookingForm = ({
       }
 
       console.log('✅ [BOOKING] Booking created:', booking.booking_reference);
+      // Standard GA4 lead event — only after the backend returned a real booking.
+      trackEvent('generate_lead', {
+        value: Math.round(finalPrice),
+        currency: 'INR',
+        lead_type: 'web_booking',
+        service_type: bookingPayload.service_type,
+        booking_reference: booking.booking_reference,
+      });
 
       // Send notifications via edge function
       console.log('📧 [NOTIFICATION] Sending notification');

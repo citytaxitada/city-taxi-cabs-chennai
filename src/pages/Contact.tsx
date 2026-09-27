@@ -15,6 +15,8 @@ import { Phone, Mail, MapPin, Clock, MessageCircle, Building2 } from 'lucide-rea
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { serializeGraph } from "@/lib/schemaSerializer";
+import { attributionPayload } from "@/lib/attribution";
+import { trackEvent } from "@/lib/funnelTelemetry";
 
 const contactFaqs = [
   {
@@ -109,8 +111,9 @@ export default function Contact() {
 
     try {
       const { data, error } = await supabase.functions.invoke('send-contact-email', {
-        body: formData
+        body: { ...formData, attribution: attributionPayload('contact_form') }
       });
+      if (!error) trackEvent('generate_lead', { lead_type: 'contact_form', currency: 'INR', value: 0 });
 
       if (error) throw error;
 

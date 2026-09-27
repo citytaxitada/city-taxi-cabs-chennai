@@ -6,6 +6,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Send, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { trackEvent } from "@/lib/funnelTelemetry";
+import { attributionPayload } from "@/lib/attribution";
 
 interface QuickEnquiryFormProps {
   from: string;
@@ -62,6 +64,7 @@ const QuickEnquiryForm = ({ from, to }: QuickEnquiryFormProps) => {
         base_fare: 0,
         total_fare: 0,
         special_notes: `Quick enquiry from ${from} → ${to} drop taxi page`,
+        attribution: attributionPayload("quick_enquiry"),
       };
 
       // SECURITY: use SECURITY DEFINER RPC so the just-created booking's
@@ -73,6 +76,7 @@ const QuickEnquiryForm = ({ from, to }: QuickEnquiryFormProps) => {
 
       if (error) throw error;
       const data = Array.isArray(rpcRows) ? rpcRows[0] : rpcRows;
+      if (data?.id) trackEvent("generate_lead", { lead_type: "quick_enquiry", currency: "INR", value: 0 });
 
       // Fire WhatsApp + email notification to operator. Non-blocking — the
       // lead is already saved, so we never fail the UI on a notification error.
