@@ -25,10 +25,10 @@ const Footer = lazy(() => import("@/components/Footer"));
 const slug = "chennai-airport-to-pondicherry-taxi";
 const pageUrl = `https://cabschennai.in/${slug}`;
 const pageTitle = "Chennai Airport (MAA) to Pondicherry Taxi ₹3,200";
-const pageDescription = "MAA Chennai Airport to Pondicherry taxi — Sedan ₹3,200, SUV ₹4,500 all-inclusive. Free flight tracking, meet & greet at arrivals, 60-min waiting included.";
+const pageDescription = "MAA Chennai Airport to Pondicherry taxi — Sedan ₹3,200, SUV ₹4,800 all-inclusive. Free flight tracking, meet & greet at arrivals, 60-min waiting included.";
 
 const faqs = [
-  { q: "What is the taxi fare from Chennai Airport to Pondicherry?", a: "Sedan from MAA airport to Pondicherry is ₹3,200 and SUV is ₹4,500 — both fully inclusive of toll, GST and driver bata. There is no additional airport pickup surcharge in the quoted fare. Any applicable airport parking, entry or other access charge will be disclosed in the quotation where applicable." },
+  { q: "What is the taxi fare from Chennai Airport to Pondicherry?", a: "Sedan from MAA airport to Pondicherry is ₹3,200 and SUV is ₹4,800 — both fully inclusive of toll, GST and driver bata. There is no additional airport pickup surcharge in the quoted fare. Any applicable airport parking, entry or other access charge will be disclosed in the quotation where applicable." },
   { q: "Where will the driver meet me at Chennai Airport?", a: "Yes. Terminal 1 / Terminal 4 handle domestic flights and Terminal 2 handles international flights. For pickup, follow the current airport pickup instructions provided for West MLCP (terminals are connected to West MLCP and cab service counters are near its ground-floor entrance); PRM and senior-citizen passengers may continue to be picked up at the arrival kerb. The driver holds a printed placard with your name. Driver's phone number and live photo are shared on WhatsApp 2 hours before landing." },
   { q: "Do you track international flight delays?", a: "Yes — flight tracking is complimentary. We monitor your flight number via the airline's live feed and dispatch the driver to match the actual landing time, not the scheduled time. No waiting charge for delays up to 90 minutes." },
   { q: "How long is the drive from MAA airport to Pondicherry?", a: "3 to 3.5 hours covering 155 km via ECR (recommended) or 170 km via NH-32. Drivers exit the airport on GST Road and merge onto ECR at Tambaram or take NH-32 directly based on live traffic." },
@@ -64,7 +64,7 @@ const ChennaiAirportToPondicherryTaxi = () => {
         ],
         offers: [
           { "@type": "Offer", name: "Sedan MAA→Pondicherry", price: "3200", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
-          { "@type": "Offer", name: "SUV MAA→Pondicherry", price: "4500", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
+          { "@type": "Offer", name: "SUV MAA→Pondicherry", price: "4800", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
         ],
         potentialAction: {
           "@type": "ReserveAction",
@@ -115,7 +115,7 @@ const ChennaiAirportToPondicherryTaxi = () => {
                 <aside role="note" aria-label="Quick answer" className="speakable-answer not-prose my-4 rounded-lg border border-primary/20 bg-primary/5 px-4 py-3 text-left">
                   <p className="text-base leading-relaxed">
                     <span className="font-semibold text-primary">Quick answer: </span>
-                    Chennai Airport (MAA) to Pondicherry taxi is <strong>₹3,200 (Sedan) or ₹4,500 (SUV)</strong>, all-inclusive. The 155 km drive takes 3 to 3.5 hours. Free flight tracking, meet-and-greet at arrivals, and 60-minute waiting included for international flights.
+                    Chennai Airport (MAA) to Pondicherry taxi is <strong>₹3,200 (Sedan) or ₹4,800 (SUV)</strong>, all-inclusive. The 155 km drive takes 3 to 3.5 hours. Free flight tracking, meet-and-greet at arrivals, and 60-minute waiting included for international flights.
                   </p>
                 </aside>
                 <div className="flex flex-wrap justify-center gap-3 mb-6">
@@ -168,7 +168,7 @@ const ChennaiAirportToPondicherryTaxi = () => {
                         <TableRow>
                           <TableCell className="font-medium">SUV (Innova / Crysta)</TableCell>
                           <TableCell>6 pax + 6 large bags</TableCell>
-                          <TableCell className="font-bold text-primary text-lg">₹4,500</TableCell>
+                          <TableCell className="font-bold text-primary text-lg">₹4,800</TableCell>
                           <TableCell className="hidden md:table-cell text-xs">Families, NRI groups</TableCell>
                         </TableRow>
                       </TableBody>

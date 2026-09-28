@@ -25,7 +25,7 @@ const Footer = lazy(() => import("@/components/Footer"));
 const slug = "pondicherry-to-chennai-taxi";
 const pageUrl = `https://cabschennai.in/${slug}`;
 const pageTitle = "Pondicherry to Chennai Taxi ₹3,200 | One Way Drop";
-const pageDescription = "Pondicherry to Chennai drop taxi — Sedan ₹3,200, SUV ₹4,500 all-inclusive. 150 km via ECR, 3 hr. Pickup from Auroville, French Quarter, JIPMER, MAA airport drop available.";
+const pageDescription = "Pondicherry to Chennai drop taxi — Sedan ₹3,200, SUV ₹4,800 all-inclusive. 150 km via ECR, 3 hr. Pickup from Auroville, French Quarter, JIPMER, MAA airport drop available.";
 
 const pondyPickupZones = [
   "French Quarter (Promenade, White Town, Rue Suffren)",
@@ -39,9 +39,9 @@ const pondyPickupZones = [
 ];
 
 const faqs = [
-  { q: "What is the one-way drop fare from Pondicherry to Chennai?", a: "Sedan (Swift Dzire, Etios, Ciaz) is ₹3,200 and SUV (Innova, Crysta, Ertiga) is ₹4,500 — both fully inclusive of toll, GST and driver bata. This is the published Pondicherry → Chennai drop fare." },
+  { q: "What is the one-way drop fare from Pondicherry to Chennai?", a: "Sedan (Swift Dzire, Etios, Ciaz) is ₹3,200 and SUV (Innova, Crysta, Ertiga) is ₹4,800 — both fully inclusive of toll, GST and driver bata. This is the published Pondicherry → Chennai drop fare." },
   { q: "Can I get pickup from Auroville or French Quarter hotels?", a: "Yes. Door-to-door pickup is included from anywhere within 10 km of Pondicherry city — Auroville, Matrimandir gate, French Quarter heritage stays, JIPMER, Chunnambar, Serenity Beach, Kalapet, and all bus-stand / railway-station pickups." },
-  { q: "Do you drop at Chennai International Airport (MAA)?", a: "Yes — Pondicherry to MAA terminal drop is included in the ₹3,200 sedan / ₹4,500 SUV fare. Drivers are familiar with both Terminal 1 / Terminal 4 (Domestic) and Terminal 2 (International) and aim to reach 3 hours before international departures." },
+  { q: "Do you drop at Chennai International Airport (MAA)?", a: "Yes — Pondicherry to MAA terminal drop is included in the ₹3,200 sedan / ₹4,800 SUV fare. Drivers are familiar with both Terminal 1 / Terminal 4 (Domestic) and Terminal 2 (International) and aim to reach 3 hours before international departures." },
   { q: "How long does Pondicherry to Chennai drive take?", a: "3 hours on ECR (150 km) outside rush hour, 3.5 hours during peak. NH-32 via Tindivanam is 165 km and slightly faster late-night. Drivers pick the live-traffic-optimal route at no extra cost." },
   { q: "Do you offer late-night Pondicherry to Chennai pickups for early flights?", a: "Yes — 24×7 service. A flat ₹250 night surcharge applies between 22:00 and 06:00 to cover the driver's overnight shift. Pre-book 12 hours ahead for guaranteed allocation." },
   { q: "Can I pay in cash to the driver?", a: "Yes. Cash, UPI (PhonePe, Google Pay, Paytm), Visa/Mastercard, Amex and bank transfer all accepted. International cards have a transparent 4% gateway fee; UPI is zero-surcharge." },
@@ -72,7 +72,7 @@ const PondicherryToChennaiTaxi = () => {
         areaServed: [{ "@type": "City", name: "Pondicherry" }, { "@type": "City", name: "Chennai" }],
         offers: [
           { "@type": "Offer", name: "Sedan drop", price: "3200", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
-          { "@type": "Offer", name: "SUV drop", price: "4500", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
+          { "@type": "Offer", name: "SUV drop", price: "4800", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
         ],
       },
       buildGbpLocalBusiness({
@@ -117,7 +117,7 @@ const PondicherryToChennaiTaxi = () => {
                 <aside role="note" aria-label="Quick answer" className="speakable-answer not-prose my-4 rounded-lg border border-primary/20 bg-primary/5 px-4 py-3 text-left">
                   <p className="text-base leading-relaxed">
                     <span className="font-semibold text-primary">Quick answer: </span>
-                    Pondicherry to Chennai one-way drop taxi is <strong>₹3,200 (Sedan) or ₹4,500 (SUV)</strong>, all-inclusive of toll, tax and driver bata. The 150 km return drive on ECR takes 3 hours. Pickup from Auroville, French Quarter, JIPMER, Chunnambar and all hotels included.
+                    Pondicherry to Chennai one-way drop taxi is <strong>₹3,200 (Sedan) or ₹4,800 (SUV)</strong>, all-inclusive of toll, tax and driver bata. The 150 km return drive on ECR takes 3 hours. Pickup from Auroville, French Quarter, JIPMER, Chunnambar and all hotels included.
                   </p>
                 </aside>
                 <div className="flex flex-wrap justify-center gap-3 mb-6">
@@ -143,7 +143,7 @@ const PondicherryToChennaiTaxi = () => {
           <section className="py-8 bg-background border-b">
             <div className="container mx-auto px-4">
               <div className="max-w-4xl mx-auto text-sm md:text-base text-muted-foreground text-justify">
-                Heading back from Puducherry? Our <strong>Pondicherry to Chennai drop taxi service</strong> is available 24×7 with door-to-door pickup from Auroville, French Quarter, JIPMER, Chunnambar and Serenity Beach. If you've searched "<strong>cab near me Pondicherry to Chennai</strong>", you'll find the all-inclusive ₹3,200 sedan / ₹4,500 SUV drop fare for this leg — no return-leg loading, MAA airport drop included, GPS-tracked vehicles and verified drivers.
+                Heading back from Puducherry? Our <strong>Pondicherry to Chennai drop taxi service</strong> is available 24×7 with door-to-door pickup from Auroville, French Quarter, JIPMER, Chunnambar and Serenity Beach. If you've searched "<strong>cab near me Pondicherry to Chennai</strong>", you'll find the all-inclusive ₹3,200 sedan / ₹4,800 SUV drop fare for this leg — no return-leg loading, MAA airport drop included, GPS-tracked vehicles and verified drivers.
               </div>
             </div>
           </section>
@@ -173,7 +173,7 @@ const PondicherryToChennaiTaxi = () => {
                         <TableRow>
                           <TableCell className="font-medium">SUV</TableCell>
                           <TableCell>6 – 7 pax</TableCell>
-                          <TableCell className="font-bold text-primary text-lg">₹4,500</TableCell>
+                          <TableCell className="font-bold text-primary text-lg">₹4,800</TableCell>
                           <TableCell className="hidden md:table-cell">3 hr</TableCell>
                         </TableRow>
                       </TableBody>

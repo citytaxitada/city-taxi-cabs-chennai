@@ -44,8 +44,14 @@ const ROUTE_MATCHERS: Array<{ routeId: string; a: RegExp; b: RegExp }> = [
 
 ];
 
-const asText = (v: unknown): string =>
-  typeof v === "string" ? v : v == null ? "" : String((v as { label?: string; value?: string })?.label ?? (v as { value?: string })?.value ?? "");
+const asText = (v: unknown): string => {
+  if (typeof v === "string") return v;
+  if (v == null) return "";
+  // Booking panel passes arrays of { value } — use the first filled entry.
+  if (Array.isArray(v)) return v.map(asText).find((t) => t.trim()) ?? "";
+  const o = v as { label?: string; value?: string };
+  return String(o.label ?? o.value ?? "");
+};
 
 export function pinnedRouteIdFor(from?: unknown, to?: unknown): string | null {
   const x = asText(from).trim();
@@ -74,7 +80,10 @@ export function pinnedFareFor(
   serviceType?: string,
 ): PinnedFare | null {
   // Published pins are one-way transfer fares only.
-  if (serviceType && serviceType !== "outstation_oneway") return null;
+  // Accept both "outstation-oneway" (UI) and "outstation_oneway"; airport
+  // transfers are one-way too.
+  const st = (serviceType || "").toLowerCase().replace(/-/g, "_");
+  if (st && st !== "outstation_oneway" && st !== "airport_transfer") return null;
   const routeId = pinnedRouteIdFor(from, to);
   if (!routeId) return null;
   const vehicle = normalizeVehicle(vehicleType) as FareVehicle;

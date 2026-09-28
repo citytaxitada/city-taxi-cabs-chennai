@@ -23,19 +23,19 @@ const TERMINALS = [
     terminal: "T1 · Domestic",
     pickup: "Current airport pickup point (West MLCP) — driver with name board on request",
     waiting: DOM_WAIT,
-    fare: "₹3,200 Sedan · ₹4,500 SUV",
+    fare: "₹3,200 Sedan · ₹4,800 SUV",
   },
   {
     terminal: "T2 · International (Anna International Terminal)",
     pickup: "Current airport pickup point (West MLCP) — meet & greet after customs",
     waiting: INTL_WAIT,
-    fare: "₹3,200 Sedan · ₹4,500 SUV",
+    fare: "₹3,200 Sedan · ₹4,800 SUV",
   },
   {
     terminal: "T4 · Domestic",
     pickup: "Current airport pickup point (West MLCP) — driver contacts you after landing",
     waiting: DOM_WAIT,
-    fare: "₹3,200 Sedan · ₹4,500 SUV",
+    fare: "₹3,200 Sedan · ₹4,800 SUV",
   },
 ];
 
@@ -67,7 +67,7 @@ const PondyAirportConnectivity = ({
           Chennai International Airport (MAA) is <strong>155 km from Pondicherry</strong> and the
           transfer takes <strong>3 to 3.5 hours</strong> via ECR (SH-49) or NH-32 through Tindivanam.
           The all-inclusive fare for this airport transfer is{" "}
-          <strong>₹3,200 for a sedan and ₹4,500 for an SUV</strong>, with no airport entry or
+          <strong>₹3,200 for a sedan and ₹4,800 for an SUV</strong>, with no airport entry or
           parking surcharge. Flight tracking is complimentary and
           a ₹250 night surcharge applies for pickups between 22:00 and 06:00.
         </p>
