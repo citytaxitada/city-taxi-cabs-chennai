@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { isLeadRecord } from '@/lib/bookingRecordType';
 import { useNavigate, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import { useAuth } from '@/hooks/useAuth';
