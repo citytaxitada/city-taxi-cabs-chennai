@@ -99,11 +99,12 @@ export default function Admin() {
     try {
       const { data: bookings, error: bookingsError } = await supabase
         .from('bookings')
-        .select('status, deleted_at, edited_at');
+        .select('status, deleted_at, edited_at, base_fare, total_fare, customer_email');
 
       if (bookingsError) throw bookingsError;
 
-      const activeBookings = bookings?.filter(b => !b.deleted_at) || [];
+      // Callback/enquiry leads (₹0 or placeholder email) are not bookings.
+      const activeBookings = bookings?.filter(b => !b.deleted_at && !isLeadRecord(b)) || [];
       const totalBookings = activeBookings.length;
       const pendingBookings = activeBookings.filter(b => b.status === 'pending').length;
       const confirmedBookings = activeBookings.filter(b => b.status === 'confirmed').length;

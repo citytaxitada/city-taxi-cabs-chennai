@@ -1,3 +1,4 @@
+import { recordType, RECORD_TYPE_LABEL } from "@/lib/bookingRecordType";
 import { useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { Database } from '@/integrations/supabase/types';
@@ -214,7 +215,7 @@ export function BookingsTable({ statusFilter: parentStatusFilter = 'all', onStat
     total: filteredBookings.length,
     completed: filteredBookings.filter(b => b.status === 'completed' && !b.deleted_at).length,
     pending: filteredBookings.filter(b => b.status === 'pending' && !b.deleted_at).length,
-    confirmed: filteredBookings.filter(b => b.status === 'confirmed' && !b.deleted_at).length,
+    confirmed: filteredBookings.filter(b => b.status === 'confirmed' && !b.deleted_at && recordType(b as any) === 'confirmed').length,
     cancelled: filteredBookings.filter(b => b.status === 'cancelled' && !b.deleted_at).length,
     edited: filteredBookings.filter(b => b.edited_at && !b.deleted_at).length,
     deleted: bookings.filter(b => b.deleted_at).length,
@@ -404,6 +405,9 @@ export function BookingsTable({ statusFilter: parentStatusFilter = 'all', onStat
                     </TableCell>
                     <TableCell className="font-medium">
                       {booking.booking_reference}
+                      <div className="text-[10px] font-normal text-muted-foreground mt-0.5">
+                        {RECORD_TYPE_LABEL[recordType(booking as any)]}
+                      </div>
                     </TableCell>
                     <TableCell>
                       <div className="space-y-1">
