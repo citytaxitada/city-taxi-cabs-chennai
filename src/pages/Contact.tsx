@@ -17,6 +17,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { serializeGraph } from "@/lib/schemaSerializer";
 import { attributionPayload } from "@/lib/attribution";
 import { trackEvent } from "@/lib/funnelTelemetry";
+import { CONTACT_HERO } from "@/data/staticPageHeroes";
 
 const contactFaqs = [
   {
@@ -430,7 +431,7 @@ export default function Contact() {
           <section className="py-12 bg-gradient-to-br from-primary/10 via-background to-secondary/10 border-b-4 border-primary">
             <div className="container mx-auto px-4">
               <h1 className="text-4xl md:text-5xl font-bold text-center mb-10 text-primary">
-                Contact City Cabs Chennai - Your Trusted Transportation Partner
+                {CONTACT_HERO.h1}
               </h1>
               
               <div className="grid gap-8 lg:grid-cols-2">

@@ -10,6 +10,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { BookOpen } from "lucide-react";
 import { ENTITY_IDS, SITE_ORIGIN } from "@/lib/entityGraph";
 import { serializeGraph } from "@/lib/schemaSerializer";
+import { RESOURCES_HERO } from "@/data/staticPageHeroes";
 
 const CANONICAL = `${SITE_ORIGIN}/resources`;
 
@@ -155,15 +156,13 @@ export default function Resources() {
                 <BookOpen className="w-8 h-8 text-primary" aria-hidden="true" />
                 <TimestampBadge pageId="page:/resources" />
               </div>
-              <h1 className="text-3xl md:text-4xl font-bold mb-3">Chennai Cab Travel Resources</h1>
+              <h1 className="text-3xl md:text-4xl font-bold mb-3">{RESOURCES_HERO.h1}</h1>
               <p className="text-base md:text-lg text-muted-foreground text-justify">
-                A single index of the travel guides, route explainers and planning content we publish
-                — grouped by the way most travellers actually search. Every article is written or
-                reviewed by our operations desk. See our{" "}
-                <Link to="/about#editorial" className="text-primary hover:underline">
-                  editorial &amp; content governance
-                </Link>{" "}
-                for how these pages are maintained.
+                {RESOURCES_HERO.introBefore}
+                <Link to={RESOURCES_HERO.linkHref} className="text-primary hover:underline">
+                  {RESOURCES_HERO.linkLabel}
+                </Link>
+                {RESOURCES_HERO.introAfter}
               </p>
             </div>
           </section>

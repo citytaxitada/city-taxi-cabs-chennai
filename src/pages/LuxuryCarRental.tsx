@@ -12,6 +12,7 @@ import { buildFleetItemList } from "@/data/fleetSchemas";
 import SEOHead from "@/components/SEOHead";
 import { siteConfig, companyNAP } from "@/config/seoConfig";
 import { serializeGraph } from "@/lib/schemaSerializer";
+import { LUXURY_HERO } from "@/data/staticPageHeroes";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -215,10 +216,10 @@ export default function LuxuryCarRental() {
           <div className="container px-4 max-w-5xl mx-auto text-center">
             <Badge variant="secondary" className="mb-4 text-xs"><Crown className="h-3 w-3 mr-1 inline" />Premium Fleet</Badge>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">
-              Luxury Car Rental in Chennai
+              {LUXURY_HERO.h1}
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground max-w-3xl mx-auto mb-6">
-              Chauffeur-driven Innova Crysta, Hycross, Fortuner, Mercedes-Benz, Vellfire &amp; Luxury Tempo Traveller for airport transfers, corporate travel, weddings, and outstation tours across South India.
+              {LUXURY_HERO.intro}
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <a href={`${WHATSAPP_BASE}?text=${encodeURIComponent("Hi, I'd like to book a luxury car rental in Chennai.")}`} target="_blank" rel="noopener noreferrer">
