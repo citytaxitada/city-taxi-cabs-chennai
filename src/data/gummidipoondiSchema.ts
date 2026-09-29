@@ -31,10 +31,19 @@ export function buildGummidipoondiServiceNodes(): Record<string, unknown>[] {
     {
       "@type": "TaxiService",
       "@id": `${url}#taxiservice`,
-      name: "City Cabs Chennai — Gummidipoondi taxi service",
-      url,
+      name: "Gummidipoondi Taxi & Cab Service",
       provider: { "@id": "https://cabschennai.in/#organization" },
-      areaServed: { "@type": "City", name: "Gummidipoondi" },
+      areaServed: [
+        { "@type": "City", name: "Gummidipoondi", sameAs: "https://en.wikipedia.org/wiki/Gummidipoondi" },
+        { "@type": "Place", name: "SIPCOT Gummidipoondi industrial area" },
+        { "@type": "Place", name: "Manallur, Madharpakkam, Kavaraipettai, Elavur (NH-16 corridor)" },
+        { "@type": "City", name: "Ponneri" },
+        { "@type": "City", name: "Tada" },
+        { "@type": "City", name: "Sri City" },
+        { "@type": "City", name: "Sullurupeta" },
+        { "@type": "City", name: "Nellore" },
+        { "@type": "City", name: "Tirupati" },
+      ],
     },
     {
       "@type": "Service",
