@@ -1,11 +1,19 @@
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import sriCitySrc from "../../pages/SriCity.tsx?raw";
+import airportSrc from "../../pages/AirportTransfers.tsx?raw";
+import prerenderSrc from "../../../scripts/vite-plugin-prerender.mjs?raw";
+import sitemapSrc from "../../../scripts/generate-sitemaps.mjs?raw";
 import { buildGummidipoondiServiceNodes, GUMMIDIPOONDI_FARE_ROWS } from "@/data/gummidipoondiSchema";
 import { getForwardRouteKnowledge } from "@/data/forwardRouteKnowledge";
 import { blogPosts } from "@/data/blogPosts";
 
-const read = (p: string) => readFileSync(resolve(process.cwd(), p), "utf8");
+const files: Record<string, string> = {
+  "src/pages/SriCity.tsx": sriCitySrc,
+  "src/pages/AirportTransfers.tsx": airportSrc,
+  "scripts/vite-plugin-prerender.mjs": prerenderSrc,
+  "scripts/generate-sitemaps.mjs": sitemapSrc,
+};
+const read = (p: string) => files[p];
 
 describe("Gummidipoondi discovery links", () => {
   it("/sri-city has the 32 km statement linked to the hub", () => {
