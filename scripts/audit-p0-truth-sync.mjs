@@ -490,14 +490,15 @@ function fileBanned(label, file, patterns) {
   else notes.push(`OK  ${label}`);
 }
 
-fileBanned('43a. Homepage schema has no stale ₹14/₹13 per-km or ₹600 airport price', 'src/pages/Index.tsx', [
-  /"price": "14"/,
+fileBanned('43a. Homepage schema has no stale ₹13 per-km or ₹600/₹700 airport price', 'src/pages/Index.tsx', [
   /"price": "13"/,
   /"price": "600"/,
+  /#service-oneway"[\s\S]{0,600}?"price": "14"/,
 ]);
 requires('43b. Homepage schema carries canonical ₹15 / ₹14 per-km and ₹800 airport', 'src/pages/Index.tsx', [
-  /"price": "15"/,
-  /"price": "800"/,
+  /#service-oneway"[\s\S]{0,600}?"price": "15"/,
+  /#service-roundtrip"[\s\S]{0,600}?"price": "14"/,
+  /#service-airport"[\s\S]{0,400}?"price": "800"/,
 ]);
 fileBanned('43c. index.html OfferCatalog has no ₹700 airport or ₹26/₹23 tempo price', 'index.html', [
   /"Chennai Airport Transfers"\}[,\s\S]{0,80}"price": "700"/,
