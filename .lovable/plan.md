@@ -1,67 +1,75 @@
-# Semrush "Slow Load Speed" (2026-09-06) — Current-State Audit
+# Semrush "Slow Load Speed" (2026-09-06): Where Things Stand Today
 
-Audit only. No files changed. Measured today from the live site (cabschennai.in, mobile user agent, gzip/br accepted) and the current build output.
+Audit only. No files changed. All measurements were taken today against the live site (cabschennai.in). The phone-speed test used a 393x851 screen, 4x slower CPU and a 150 ms delay per request (roughly 4G). Each page was tested once with scripts off and once with scripts on.
 
-## A. Status of the 48 Semrush pages today
-All 18 pages I measured, covering every template family, returned 200 with gzip and a static HTML size of 11–14 KB compressed (46–52 KB raw). TTFB ranged from 110 ms to 715 ms. None of them is slow at the HTML/TTFB level today. Semrush measures raw HTML download time with JS turned off, so it never saw the React/LCP work at all.
+## A. Status of the 48 pages today
 
-| URL | TTFB | Gzip size |
-|---|---:|---:|
-| /airport-transfers | 301 ms | 14.4 KB |
-| /sullurupeta | 214 ms | 12.6 KB |
-| /travel-guide | 110 ms | 11.5 KB |
-| /sri-city | 161 ms | 12.9 KB |
-| /drop-taxi-chennai | 715 ms (one sample) | 12.9 KB |
-| /contact | 258 ms | 11.4 KB |
-| /fare-from-chennai-to-madurai | 553 ms (one sample) | 11.7 KB |
-| /fare-from-chennai-to-pondicherry | 282 ms | 11.7 KB |
-| /luxury-car-rental-chennai | 115 ms | 11.5 KB |
-| /resources | 231 ms | 11.4 KB |
-| /service-network | 156 ms | 12.6 KB |
-| /chennai/velachery, /adyar, /t-nagar | 243–299 ms | 12.1–12.2 KB |
-| /chennai-to-tirupati-taxi (RoutePageTemplate) | 319 ms | 12.9 KB |
-| /tariff, /gummidipoondi | 131 / 207 ms | 11.6 / 12.9 KB |
+| URL | Family | Speed from server | Size (gzip) | Load with scripts off | First largest element | Final largest element | Swapped after scripts run? |
+|---|---|---:|---:|---:|---|---|---|
+| /chennai/velachery | Locality | 128 ms | 12.1 KB | 617 ms | 1.01 s intro | same | No |
+| /chennai-to-tirupati-taxi | RoutePageTemplate | 130 ms | 12.9 KB | 660 ms | 1.07 s intro | same | No |
+| /airport-transfers | Airport | 147 ms | 14.4 KB | 665 ms | 1.06 s intro | same | No |
+| /fare-from-chennai-to-madurai | Fare pages | 205 ms | 11.7 KB | 661 ms | 1.04 s intro | same | No |
+| /fare-from-chennai-to-trichy | Fare pages | 289 ms | ~11.7 KB | 702 ms | 1.06 s intro | same | No |
+| /drop-taxi-chennai | Service landing | 264 ms | 12.9 KB | 733 ms | 1.12 s intro | same | No |
+| /contact | Static page | 206 ms | 11.4 KB | 645 ms | 1.00 s intro (37k px²) | **3.10 s** heading (66k px²) | **Yes** |
+| /service-network | Static page | 108 ms | 12.6 KB | 659 ms | 1.06 s intro (77k px²) | **3.23 s** paragraph (102k px²) | **Yes** |
+| /resources | Static page | 129 ms | 11.4 KB | 620 ms | 1.08 s intro (37k px²) | **2.52 s** paragraph (60k px²) | **Yes** |
+| /luxury-car-rental-chennai | Static page | 262 ms | 11.5 KB | 746 ms | 1.06 s intro (39k px²) | **2.74 s** paragraph (42k px²) | **Yes** |
+
+Earlier checks this session: /sri-city, /sullurupeta, /travel-guide, /tariff and /gummidipoondi all load in 110 to 300 ms at 11.5 to 13 KB.
+
+Every page returns gzip-compressed HTML with `Cache-Control: no-cache, must-revalidate, max-age=0`.
 
 ## B. Already fixed
-/tariff, /sri-city and its spokes, /sullurupeta, /travel-guide, /gummidipoondi, /airport-transfers, RoutePageTemplate routes, LocalityPage (Chennai localities), and the sitewide analytics deferral. Controlled mobile traces confirmed these in earlier turns.
+- Chennai locality pages (Velachery, Adyar, T Nagar and the rest)
+- RoutePageTemplate route pages
+- Fare pages (FareClusterPage)
+- /drop-taxi-chennai
+- /airport-transfers, /tariff, /sri-city and its spokes, /sullurupeta, /travel-guide, /gummidipoondi
+- Analytics deferral
 
-## C. Still actually slow
-No family is confirmed slow at the static HTML level. The only outliers were single TTFB samples: /drop-taxi-chennai (715 ms) and /fare-from-chennai-to-madurai (553 ms). These look like cache-miss or edge variance, because the same template family's other pages respond in about 280 ms.
+On all of these, the intro text shown first stays the largest element. It settles at about 1.0 to 1.1 s and scripts never replace it.
 
-Not yet traced with JS turned on:
-- Service pages: /drop-taxi-chennai, /luxury-car-rental-chennai
-- Fare-cluster pages: FareClusterPage
-- /contact, /resources, /service-network
+## C. Still slow (phone test with scripts on only)
+The static pages whose React intro differs from the prerendered one:
+- /contact (final LCP 3.10 s)
+- /service-network (3.23 s)
+- /resources (2.52 s)
+- /luxury-car-rental-chennai (2.74 s)
 
-These may still have the "hydrated intro becomes a bigger LCP" pattern.
+Other Semrush pages that use the same static-page template (the fallback that uses only the description as the intro) probably behave the same way. That still needs checking page by page.
 
-## D. Root cause of the old Semrush flags
-Semrush crawled before the prerender/LCP fixes, and its "load speed" is download-time based. The pages are no longer oversized.
+## D. Root cause
+For these pages, the prerender plugin writes the meta description into `<p class="prerender-hero-intro">`. The React page then renders its own intro or heading, which is longer or set in a larger font. After React loads (about 2.5 to 3.2 s on a slow phone), that bigger element becomes a later, larger LCP candidate.
 
-Every HTML response is sent with `Cache-Control: no-cache, must-revalidate, max-age=0` and no CDN cache-hit header. Every crawl therefore goes back to the origin, which explains the TTFB spread. This is a hosting-level behavior.
+This is the same mechanism already fixed for Sri City, Sullurupeta and Travel Guide.
 
-## E. Static HTML vs JS-enabled
-- **Static HTML:** every page ships a prerendered H1 and hero intro (1 H1, 1 intro block each). A non-JS crawler therefore gets full content quickly.
-- **JS enabled:** LCP depends on whether the React intro matches the prerendered intro.
-  - Matched (fixed) for the families in B.
-  - Unverified for the untraced families in C.
+## E. Scripts off vs scripts on
+- **Scripts off (how Semrush crawled):** every page finishes loading in 0.6 to 0.75 s. Nothing is slow.
+- **Scripts on:** only the four pages in C get a late LCP, 1.5 to 2.2 s after the first paint.
 
-## F. Responsible factor
-- **HTML size:** OK. Largest page is 14 KB gzip; the p95 budget passes.
-- **Compression:** OK (gzip everywhere).
-- **TTFB:** mostly OK. Occasional origin variance from the no-cache policy, which can't be controlled in project code.
-- **Client execution:** the only possible remaining factor, limited to untraced families.
+## F. What is responsible
+- **Server response time:** fine (91 to 290 ms).
+- **Page size:** fine (11 to 14 KB compressed).
+- **Compression:** fine (gzip).
+- **Caching:** no-cache HTML is a hosting-level setting and causes small timing spread only. It is not the problem.
+- **Browser work after scripts load:** responsible, but only for the four static pages in C.
 
-## G. Smallest possible build scope (conditional)
-1. First run controlled mobile traces (JS on) for one representative each:
-   - /drop-taxi-chennai
-   - /fare-from-chennai-to-madurai
-   - /contact
-   - /service-network
-2. Only for a family whose hydrated intro produces a larger later LCP: apply the same shared-intro pattern used for Sullurupeta and Travel Guide. That means one data file per template, read by both the page and the prerender plugin, plus a guard in the truth audit.
-3. No pricing, SEO text, robots, sitemap, analytics or booking changes.
+Semrush's 2026-09-06 "slow" label does not reflect current behavior for any page.
+
+## G. Smallest shared fix
+Apply the existing shared-intro pattern to the static-page template:
+1. Add one intro data source per affected page (contact, service-network, resources, luxury-car-rental). Both the React page and the prerender plugin (`STATIC_PAGE_META` in `scripts/vite-plugin-prerender.mjs`) read from it, so the first and final intro match in text and font size.
+2. Add a truth-audit check that the prerender intro equals the React intro for these routes.
+3. Re-test these 4 pages, and spot-check /tariff, /sri-city, a locality page and a route page for regressions.
+
+No pricing, SEO wording, robots, sitemap, analytics or booking changes. Page wording stays exactly as it is today: the page's current React intro text becomes the shared source.
 
 ## H. No action needed
-All Chennai locality pages, RoutePageTemplate routes, /tariff, /sri-city and spokes, /sullurupeta, /travel-guide, /gummidipoondi, /airport-transfers, /luxury-car-rental-chennai, /resources, and /fare-from-chennai-to-pondicherry, as far as static HTML/TTFB goes.
+- All Chennai locality pages
+- RoutePageTemplate routes
+- All fare pages (Madurai, Trichy, Pondicherry, Vellore and the rest)
+- /drop-taxi-chennai, /airport-transfers, /tariff, /sri-city and its spokes, /sullurupeta, /travel-guide, /gummidipoondi
 
-Re-crawl in Semrush with the current build before acting on the 2026-09-06 list.
+After deploying, re-crawl in Semrush so the old 2026-09-06 list is replaced.
