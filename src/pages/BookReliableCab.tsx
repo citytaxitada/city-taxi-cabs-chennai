@@ -8,6 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Car, Clock, Shield, DollarSign, Users, MapPin, Phone, Calendar } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { serializeGraph } from "@/lib/schemaSerializer";
+import { CAB_BOOKING_HERO_INTRO } from "@/data/staticPageHeroes";
 const Footer = lazy(() => import("@/components/Footer"));
 
 export default function BookReliableCab() {
@@ -197,7 +198,7 @@ export default function BookReliableCab() {
                 Book Reliable Cab in Chennai
               </h1>
               <p className="text-xl text-muted-foreground max-w-3xl mx-auto md:mx-0 text-justify">
-                Experience hassle-free travel with City Cabs Chennai. Whether you need an airport transfer, planning an outstation trip, or require a full-day rental, our reliable cab service ensures comfortable and safe journeys. Professional drivers, well-maintained vehicles, and transparent pricing make us Chennai's most trusted taxi service. Book now for instant confirmation and 24/7 availability.
+                {CAB_BOOKING_HERO_INTRO}
               </p>
               <div className="mt-8 flex flex-wrap gap-4 justify-center md:justify-start">
                 <Button size="lg" asChild>

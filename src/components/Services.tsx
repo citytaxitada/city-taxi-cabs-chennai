@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { serializeGraph } from "@/lib/schemaSerializer";
+import { SERVICES_SECTION_INTRO } from "@/data/staticPageHeroes";
 const services = [{
   icon: Car,
   title: "Outstation Cab Services Chennai",
@@ -158,7 +159,7 @@ const Services = () => {
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
             Professional Cab Services in Chennai
           </h2>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">Comprehensive drop taxi and cab rental solutions for all your travel needs in Chennai and beyond. From airport transfers to outstation journeys, experience reliable transportation with City Cabs Chennai.</p>
+          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">{SERVICES_SECTION_INTRO}</p>
         </header>
 
         {/* Services Grid */}
