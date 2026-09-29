@@ -519,6 +519,9 @@ function buildJsonLd(meta, pageUrl) {
       })),
     });
   }
+  if (meta.schemaNodes && meta.schemaNodes.length > 0) {
+    for (const n of meta.schemaNodes) blocks.push({ '@context': 'https://schema.org', ...n });
+  }
   if (!blocks.length) return '';
   // Stamped data-prerender="1" like every other injected SEO tag. Non-JS
   // crawlers read these blocks from the static HTML; once React + Helmet
@@ -876,6 +879,10 @@ export function prerenderPlugin() {
             STATIC_PAGE_META['/routes'] = { ...STATIC_PAGE_META['/routes'], intro: sph.ROUTES_INTRO, heroStyle: 'routesIntro' };
             STATIC_PAGE_META['/locations'] = { ...STATIC_PAGE_META['/locations'], intro: sph.LOCATIONS_HERO_INTRO, heroStyle: 'locationsHero' };
             STATIC_PAGE_META['/cab-booking-chennai'] = { ...STATIC_PAGE_META['/cab-booking-chennai'], intro: sph.CAB_BOOKING_HERO_INTRO, heroStyle: 'cabBookingHero' };
+          }
+          const gs = await ssrServer.ssrLoadModule('/src/data/gummidipoondiSchema.ts');
+          if (gs.buildGummidipoondiServiceNodes) {
+            STATIC_PAGE_META['/gummidipoondi'] = { ...STATIC_PAGE_META['/gummidipoondi'], schemaNodes: gs.buildGummidipoondiServiceNodes() };
           }
           const snc = await ssrServer.ssrLoadModule('/src/data/serviceNetworkContent.ts');
           if (snc.serviceNetworkContent?.hero) {

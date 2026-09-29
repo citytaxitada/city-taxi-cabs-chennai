@@ -426,6 +426,9 @@ const SriCity = () => {
                   with quick dispatch across Tada, Sullurpet and the Sri City SEZ. Our drivers know every gate of the industrial park,
                   every Krea University residence and the safest detours around the Pulicat backwaters.
                 </p>
+                <p data-gummidipoondi-distance>
+                  <Link to="/gummidipoondi" className="text-primary hover:underline">Gummidipoondi</Link> ↔ Sri City: 32 km.
+                </p>
                 <p>
                   Choose from <strong>drop taxi</strong> and <strong>one way taxi</strong> for budget-friendly travel,{" "}
                   <strong>full day cabs</strong> for industrial audits and temple circuits, or <strong>outstation cabs</strong> to
