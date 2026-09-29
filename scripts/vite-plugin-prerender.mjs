@@ -677,9 +677,19 @@ function renderHtml(template, url, meta, hubBlock, today, opts = {}) {
   // LocalityPage, Sullurupeta and RoutePageTemplate's routeDescription —
   // so the hydrated paragraph is never materially larger than the static one.
   const TEXT_LG = 'font-size:1.125rem;line-height:1.75rem;color:#6b7280';
+  // 'sullurupeta': React uses text-base (mobile) / md:text-lg, max-w-3xl, justify.
+  // 'travelGuide': React uses text-lg, max-w-3xl, justify. Line-height is
+  // slightly taller than React so the static block is never smaller.
   const introStyle = meta.heroStyle === 'sriCity'
     ? `font-size:1.125rem;line-height:1.8rem;color:#6b7280;max-width:48rem;margin:0 auto 1.5rem;text-align:justify`
+    : meta.heroStyle === 'sullurupeta'
+    ? `font-size:1rem;line-height:1.6rem;color:#6b7280;max-width:48rem;margin:0 auto 1.5rem;text-align:justify`
+    : meta.heroStyle === 'travelGuide'
+    ? `font-size:1.125rem;line-height:1.8rem;color:#6b7280;max-width:48rem;margin:0 auto 1.5rem;text-align:justify`
     : `${TEXT_LG};margin:0 0 1.5rem`;
+  const introMdCss = meta.heroStyle === 'sullurupeta'
+    ? '<style>@media(min-width:768px){.prerender-hero-intro{font-size:1.125rem!important;line-height:1.8rem!important}}</style>'
+    : '';
   const fallback = `
       <div style="max-width:1280px;margin:0 auto;padding:1.5rem 1rem;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
         <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid #e5e7eb">
@@ -688,7 +698,7 @@ function renderHtml(template, url, meta, hubBlock, today, opts = {}) {
         </div>
         <h1 style="${h1Style}">${escHtml(meta.h1)}</h1>
         <p style="color:#6b7280;font-size:0.875rem;margin:0 0 1rem">Last updated: <time datetime="${today}">${today}</time></p>
-        <p class="prerender-hero-intro" style="${introStyle}">${escHtml(meta.intro)}</p>
+        ${introMdCss}<p class="prerender-hero-intro" style="${introStyle}">${escHtml(meta.intro)}</p>
         ${highlightsList ? `<ul style="color:#374151;line-height:1.8;padding-left:1.25rem;margin:0 0 1.5rem">${highlightsList}</ul>` : ''}
         ${answersList}
         <p style="color:#374151;margin:0 0 1.5rem">Call <a href="tel:+918428297982" style="color:#4285F4;font-weight:600">+91 84282 97982</a> or email <a href="mailto:booking@cabschennai.in" style="color:#4285F4">booking@cabschennai.in</a> to book.</p>
@@ -744,6 +754,7 @@ const ROUTE_PRELOAD_MODULES = {
   '/sri-city-airport-transfer': /\/src\/pages\/SriCityHubPage\.tsx$/,
   '/chennai-to-sricity-taxi': /\/src\/pages\/routes\/DynamicRoutePage\.tsx$/,
   '/sullurupeta': /\/src\/pages\/Sullurupeta\.tsx$/,
+  '/travel-guide': /\/src\/pages\/TravelGuide\.tsx$/,
   '/chennai/thiruvanmiyur': /\/src\/pages\/LocalityPage\.tsx$/,
 };
 
@@ -821,6 +832,14 @@ export function prerenderPlugin() {
           const sh = await ssrServer.ssrLoadModule('/src/data/sriCityHero.ts');
           if (sh.SRI_CITY_HERO_INTRO) {
             STATIC_PAGE_META['/sri-city'] = { ...STATIC_PAGE_META['/sri-city'], intro: sh.SRI_CITY_HERO_INTRO, heroStyle: 'sriCity' };
+          }
+          const suh = await ssrServer.ssrLoadModule('/src/data/sullurupetaHero.ts');
+          if (suh.SULLURUPETA_HERO_INTRO) {
+            STATIC_PAGE_META['/sullurupeta'] = { ...STATIC_PAGE_META['/sullurupeta'], intro: suh.SULLURUPETA_HERO_INTRO, heroStyle: 'sullurupeta' };
+          }
+          const tgh = await ssrServer.ssrLoadModule('/src/data/travelGuideHero.ts');
+          if (tgh.TRAVEL_GUIDE_HERO_INTRO) {
+            STATIC_PAGE_META['/travel-guide'] = { ...STATIC_PAGE_META['/travel-guide'], intro: tgh.TRAVEL_GUIDE_HERO_INTRO, heroStyle: 'travelGuide' };
           }
           const hp = await ssrServer.ssrLoadModule('/src/data/sriCityHubPages.ts');
           for (const [slug, d] of Object.entries(hp.sriCityHubPages ?? {})) {
