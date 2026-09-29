@@ -15,7 +15,7 @@
 /** Matching tokens for the owner-published all-inclusive routes. */
 const ALL_INCLUSIVE_PAIRS: Array<[RegExp, RegExp]> = [
   // CHENNAI_PONDICHERRY
-  [/chennai/i, /pondicherr|puducherr|pondy/i],
+  [/chennai/i, /pondicherr|puducherr|pondy(?!\s*baz)/i],
   // CHENNAI_AIRPORT_SRI_CITY
   [/chennai\s*(international\s*)?airport|\bmaa\b/i, /sri\s*city/i],
   // CHENNAI_AIRPORT_TIRUPATI
