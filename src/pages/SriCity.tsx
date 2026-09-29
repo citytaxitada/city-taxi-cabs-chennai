@@ -370,7 +370,7 @@ const SriCity = () => {
         <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
         <meta property="og:site_name" content="City Cabs Chennai" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Chennai to Sri City Taxi ₹14/km | 24/7 Cab" />
+        <meta name="twitter:title" content="Chennai to Sri City Taxi ₹15/km | 24/7 Cab" />
         <meta
           name="twitter:description"
           content="Drop taxi, local car rental & MGR Central safe-family transfers. From ₹3,000."
@@ -465,7 +465,7 @@ const SriCity = () => {
                   </ul>
                 </div>
                 <div className="bg-muted p-3 rounded text-sm">
-                  <strong>Fixed fare from MGR Chennai Central:</strong> Sedan ₹3,000 · SUV ₹4,500 · Tempo Traveller ₹10,500 (one-way, tolls extra).
+                  <strong>Fixed fare from MGR Chennai Central:</strong> Sedan ₹3,000 · SUV ₹4,500 · Tempo Traveller ₹10,500 (one-way, all-inclusive of toll, permit and GST).
                 </div>
               </CardContent>
             </Card>
