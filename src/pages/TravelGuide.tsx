@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
+import { TRAVEL_GUIDE_HERO_INTRO } from "@/data/travelGuideHero";
 import Header from "@/components/Header";
 
 import SEOHead from "@/components/SEOHead";
@@ -256,7 +257,7 @@ const TravelGuide = () => {
               Travel Guide: <span className="text-primary">Mahabalipuram</span> & <span className="text-primary">Kanchipuram</span>
             </h1>
             <p className="text-center text-lg text-muted-foreground max-w-3xl mx-auto" style={{ textAlign: 'justify' }}>
-              Discover the ancient heritage of Tamil Nadu with our comprehensive travel guide to Mahabalipuram and Kanchipuram from Chennai Airport. Plan your perfect day trip or weekend getaway with City Cab Outstation.
+              {TRAVEL_GUIDE_HERO_INTRO}
             </p>
           </div>
         </section>

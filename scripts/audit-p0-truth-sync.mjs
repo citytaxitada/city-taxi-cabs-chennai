@@ -476,6 +476,21 @@ requires('41e. Prerender /sri-city + spokes use shared hero copy, text-lg geomet
   ...['/sri-city', '/chennai-airport-to-sri-city', '/sri-city-airport-transfer', '/chennai-to-sricity-taxi', '/sullurupeta', '/chennai/thiruvanmiyur']
     .map((r) => new RegExp(`'${r.replace(/[/]/g, '\\/')}':\\s*\\/`)),
 ]);
+requires('45a. /sullurupeta React + prerender share hero intro and geometry', 'src/pages/Sullurupeta.tsx', [
+  /data\/sullurupetaHero/,
+  /\{SULLURUPETA_HERO\.introBefore\}/,
+]);
+requires('45b. /travel-guide React consumes shared hero intro', 'src/pages/TravelGuide.tsx', [
+  /data\/travelGuideHero/,
+  /\{TRAVEL_GUIDE_HERO_INTRO\}/,
+]);
+requires('45c. Prerender injects Sullurupeta/Travel Guide intros with matching hero styles', 'scripts/vite-plugin-prerender.mjs', [
+  /ssrLoadModule\('\/src\/data\/sullurupetaHero\.ts'\)/,
+  /intro: suh\.SULLURUPETA_HERO_INTRO, heroStyle: 'sullurupeta'/,
+  /ssrLoadModule\('\/src\/data\/travelGuideHero\.ts'\)/,
+  /intro: tgh\.TRAVEL_GUIDE_HERO_INTRO, heroStyle: 'travelGuide'/,
+  /'\/travel-guide':\s*\//,
+]);
 {
   const html = read('index.html');
   const ok = /addEventListener\('load',function\(\)\{\s*setTimeout\(function\(\)\{[\s\S]{0,200}requestIdleCallback\(load/.test(html)
