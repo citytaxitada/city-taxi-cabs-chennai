@@ -77,7 +77,8 @@ const Hero = () => {
           Cabs in Chennai — Outstation &amp; Airport Drop Taxi Service
         </h1>
         <p className="text-sm sm:text-base md:text-lg text-muted-foreground mb-4 md:mb-6 text-center px-2 hero-description">
-          Book airport transfers, one-way outstation taxis, round trips, local hourly rentals and corporate travel across Chennai, Tamil Nadu, Andhra Pradesh, Karnataka and Puducherry, plus one-way drops into Kerala — fixed fare from ₹14/km, verified drivers, WhatsApp confirmation, 24×7 dispatch.
+          Book Chennai airport transfers, one-way outstation taxis, round trips, local hourly rentals and corporate travel across Chennai, with services to destinations including Sri City, Gummidipoondi, Ponneri, Tada and Sullurupeta, plus travel across Tamil Nadu, Andhra Pradesh, Karnataka and Puducherry. Sedan outstation rates start at ₹15/km for one-way trips and ₹14/km for round trips, with fixed fares available on selected routes.
+Verified drivers, WhatsApp confirmation and 24×7 dispatch.
         </p>
 
         <HeroValueStrip />
