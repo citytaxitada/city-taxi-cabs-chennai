@@ -238,6 +238,7 @@ export const blogPosts: BlogPost[] = [
       { label: 'Outstation Taxi Chennai', href: '/outstation-taxi-chennai' },
       { label: 'One Way Cab Chennai', href: '/one-way-cab-chennai' },
       { label: 'Round Trip Taxi Chennai', href: '/round-trip-taxi-chennai' },
+      { label: 'Gummidipoondi Taxi & Cab Service', href: '/gummidipoondi' },
     ],
     relatedReads: [
       { label: 'Top 10 Tourist Destinations Near Chennai', href: '/blog/top-10-tourist-destinations-near-chennai' },

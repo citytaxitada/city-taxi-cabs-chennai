@@ -39,11 +39,19 @@ export interface ForwardRouteKnowledge {
   evidenceRefs?: string[];
   /** ISO date the layer was last reviewed. */
   reviewDate: string;
+  /** Optional contextual link to a related local hub page. */
+  hubLink?: { before: string; label: string; href: string; after: string };
 }
 
 const forwardRouteKnowledge: Record<string, ForwardRouteKnowledge> = {
   "chennai-to-gummidipoondi-taxi": {
     heading: "Gummidipoondi industrial visitor intelligence",
+    hubLink: {
+      before: "Already in town and need a local or onward cab? See the ",
+      label: "Gummidipoondi taxi and cab service hub",
+      href: "/gummidipoondi",
+      after: " for trips starting from Gummidipoondi.",
+    },
     intro:
       "Verified reference information for people travelling from Chennai into the Gummidipoondi industrial belt. Every statement below is either sourced from an authoritative public record or labelled as City Cabs Chennai first-party operational experience.",
     sections: [

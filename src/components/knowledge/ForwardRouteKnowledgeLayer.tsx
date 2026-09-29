@@ -4,6 +4,7 @@
 // src/data/forwardRouteKnowledge.ts. Nothing here is route-specific and no
 // new schema, markup or URL is emitted — it is presentation over verified data.
 
+import { Link } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
 import { CheckCircle, Factory } from "lucide-react";
 import {
@@ -31,6 +32,13 @@ const ForwardRouteKnowledgeLayer = ({ slug }: { slug: string }) => {
                 </h2>
               </div>
               <p className="text-sm text-muted-foreground">{data.intro}</p>
+              {data.hubLink ? (
+                <p className="text-sm text-muted-foreground">
+                  {data.hubLink.before}
+                  <Link to={data.hubLink.href} className="text-primary hover:underline">{data.hubLink.label}</Link>
+                  {data.hubLink.after}
+                </p>
+              ) : null}
 
               {data.sections.map((s) => (
                 <section key={s.id} id={s.id} className="space-y-2">

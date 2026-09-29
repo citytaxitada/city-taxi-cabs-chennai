@@ -293,6 +293,7 @@ const PRIORITY_PATHS = new Set([
   '/sricity-to-chennai-taxi',
   '/gummidipoondi',
   '/gummidipoondi-to-chennai-taxi',
+  '/chennai-to-gummidipoondi-taxi',
   '/sullurupeta-to-chennai-taxi',
   '/nellore-to-chennai-taxi',
   '/tada-to-chennai-taxi',
