@@ -695,6 +695,15 @@ function renderHtml(template, url, meta, hubBlock, today, opts = {}) {
     ? `font-size:1rem;line-height:1.6rem;color:#6b7280;max-width:48rem;margin:0 auto 1.5rem;text-align:center`
     : meta.heroStyle === 'travelGuide'
     ? `font-size:1.125rem;line-height:1.8rem;color:#6b7280;max-width:48rem;margin:0 auto 1.5rem;text-align:justify`
+    // Generic-fallback parity styles (mirror the React LCP paragraph; line-height slightly taller).
+    : meta.heroStyle === 'servicesSection'
+    ? `font-size:1.125rem;line-height:1.9rem;color:#6b7280;max-width:48rem;margin:0 auto 1.5rem;text-align:center`
+    : meta.heroStyle === 'routesIntro'
+    ? `font-size:0.875rem;line-height:1.55rem;color:#6b7280;max-width:56rem;margin:0 auto 1.5rem;text-align:center;font-weight:500`
+    : meta.heroStyle === 'locationsHero'
+    ? `font-size:1.125rem;line-height:1.85rem;color:#6b7280;max-width:48rem;margin:0 auto 1.5rem;text-align:center`
+    : meta.heroStyle === 'cabBookingHero'
+    ? `font-size:1.25rem;line-height:1.9rem;color:#6b7280;max-width:48rem;margin:0 0 1.5rem;text-align:justify`
     : `${TEXT_LG};margin:0 0 1.5rem`;
   const introMdCss = (meta.heroStyle === 'sullurupeta' || meta.heroStyle === 'resources')
     ? '<style>@media(min-width:768px){.prerender-hero-intro{font-size:1.125rem!important;line-height:1.8rem!important}}</style>'
@@ -702,6 +711,8 @@ function renderHtml(template, url, meta, hubBlock, today, opts = {}) {
     ? '<style>@media(min-width:768px){.prerender-hero-intro{font-size:1.125rem!important;line-height:1.9rem!important}}</style>'
     : meta.heroStyle === 'luxury'
     ? '<style>@media(min-width:640px){.prerender-hero-intro{font-size:1.125rem!important;line-height:1.8rem!important}}</style>'
+    : meta.heroStyle === 'servicesSection'
+    ? '<style>@media(min-width:768px){.prerender-hero-intro{font-size:1.25rem!important;line-height:2rem!important}}</style>'
     : meta.heroStyle === 'contact'
     ? '<style>@media(min-width:768px){.prerender-contact-h1{font-size:3rem!important;line-height:3.3rem!important}}</style>'
     : '';
@@ -861,6 +872,10 @@ export function prerenderPlugin() {
             STATIC_PAGE_META['/contact'] = { ...STATIC_PAGE_META['/contact'], h1: sph.CONTACT_HERO.h1, heroStyle: 'contact' };
             STATIC_PAGE_META['/resources'] = { ...STATIC_PAGE_META['/resources'], h1: sph.RESOURCES_HERO.h1, intro: sph.RESOURCES_HERO_INTRO, heroStyle: 'resources' };
             STATIC_PAGE_META['/luxury-car-rental-chennai'] = { ...STATIC_PAGE_META['/luxury-car-rental-chennai'], h1: sph.LUXURY_HERO.h1, intro: sph.LUXURY_HERO.intro, heroStyle: 'luxury' };
+            STATIC_PAGE_META['/services'] = { ...STATIC_PAGE_META['/services'], intro: sph.SERVICES_SECTION_INTRO, heroStyle: 'servicesSection' };
+            STATIC_PAGE_META['/routes'] = { ...STATIC_PAGE_META['/routes'], intro: sph.ROUTES_INTRO, heroStyle: 'routesIntro' };
+            STATIC_PAGE_META['/locations'] = { ...STATIC_PAGE_META['/locations'], intro: sph.LOCATIONS_HERO_INTRO, heroStyle: 'locationsHero' };
+            STATIC_PAGE_META['/cab-booking-chennai'] = { ...STATIC_PAGE_META['/cab-booking-chennai'], intro: sph.CAB_BOOKING_HERO_INTRO, heroStyle: 'cabBookingHero' };
           }
           const snc = await ssrServer.ssrLoadModule('/src/data/serviceNetworkContent.ts');
           if (snc.serviceNetworkContent?.hero) {
