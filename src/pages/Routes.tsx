@@ -1,3 +1,4 @@
+import { ROUTES_INTRO_SEGMENTS } from "@/data/staticPageHeroes";
 import { useState, useMemo, lazy, Suspense } from "react";
 import { Helmet } from "react-helmet";
 import { Link, useNavigate } from "react-router-dom";
@@ -242,7 +243,7 @@ const Routes = () => {
           <div className="container px-4">
             <article className="prose prose-sm max-w-4xl mx-auto text-center">
               <p className="text-muted-foreground leading-relaxed">
-                City Cabs Outstation offers premium <strong>outstation cab service from Chennai</strong> to over 30 popular destinations across Tamil Nadu, Karnataka, and Andhra Pradesh. Whether you are planning a <strong>Tirupati pilgrimage</strong>, a relaxing <strong>Pondicherry beach getaway</strong>, a scenic <strong>Ooty hill station trip</strong>, or a business trip to <strong>Bangalore</strong>, our reliable <strong>Chennai taxi service</strong> ensures safe and comfortable travel. Choose from our well-maintained fleet of <strong>Sedan, SUV, and Maxi Cab</strong> vehicles with experienced drivers familiar with all routes. We provide transparent pricing with no hidden charges, <strong>24/7 customer support</strong>, and instant booking confirmation. Book your <strong>Chennai airport taxi</strong> or <strong>one-way drop cab</strong> today and experience hassle-free travel with Chennai's most trusted <strong>outstation cab booking</strong> service. All our drivers are verified, speak multiple languages, and ensure your journey is smooth from door-to-door pickup to safe drop-off at your destination.
+                {ROUTES_INTRO_SEGMENTS.map((s, i) => (s.b ? <strong key={i}>{s.t}</strong> : <span key={i}>{s.t}</span>))}
               </p>
             </article>
           </div>

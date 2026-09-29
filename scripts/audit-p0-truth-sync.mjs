@@ -632,6 +632,38 @@ requires('46c. /resources React hero from shared source', 'src/pages/Resources.t
 requires('46d. /luxury React hero from shared source', 'src/pages/LuxuryCarRental.tsx', [/\{LUXURY_HERO\.intro\}/]);
 requires('46e. /service-network React hero from shared source', 'src/pages/ServiceNetwork.tsx', [/\{sn\.hero\.lede\}/]);
 
+// ── Check 47: generic STATIC_PAGE_META fallback policy ─────────────────────
+// Every STATIC_PAGE_META route without an inline intro/heroStyle must either
+// get a shared hero at build time (STATIC_PAGE_META['/x'] = {...heroStyle})
+// or be listed below as intentionally different / pending trace. A new route
+// that silently uses the description-only fallback fails the audit.
+{
+  const plugin = read('scripts/vite-plugin-prerender.mjs');
+  const fallbackRoutes = [...plugin.matchAll(/^\s*'(\/[^']*)': \{ title:[^\n]*$/gm)]
+    .filter((m) => !/intro:|heroStyle:/.test(m[0])).map((m) => m[1]);
+  const sharedOverrides = new Set([...plugin.matchAll(/STATIC_PAGE_META\['(\/[^']*)'\] = \{[^\n]*heroStyle:/g)].map((m) => m[1]));
+  // Traced SAFE or not yet traced — each needs individual investigation before conversion.
+  const PENDING_OR_INTENTIONAL = new Set([
+    '/round-trip-taxi-chennai', // traced 2026-09-29: no hydration swap (React intro smaller)
+    '/chennai-airport-drop-taxi', '/sri-city-corporate-cab', '/chennai-to-pondicherry-tour-package',
+    '/about/official-profiles', '/blog/chennai-to-sri-city-cab-guide-krea-university',
+    '/privacy-policy', '/terms-conditions', '/refund-policy', '/cancellation-policy', '/delivery-policy', '/data-deletion',
+    '/outstation-taxi-chennai', '/one-way-cab-chennai', '/tempo-traveller-chennai', '/corporate-cab-chennai',
+    '/night-taxi-chennai', '/wedding-car-hire-chennai', '/faq', '/tamil-nadu', '/about', '/blog', '/hotel-comparison',
+  ]);
+  const unregistered = fallbackRoutes.filter((r) => !sharedOverrides.has(r) && !PENDING_OR_INTENTIONAL.has(r));
+  if (unregistered.length) failures.push(`47a. Generic fallback routes without shared hero or explicit registration: ${unregistered.join(', ')}`);
+  else notes.push(`OK  47a. Generic fallback policy (${fallbackRoutes.length} fallback routes; ${fallbackRoutes.filter((r) => sharedOverrides.has(r)).length} shared, ${fallbackRoutes.filter((r) => PENDING_OR_INTENTIONAL.has(r)).length} pending/intentional)`);
+  const converted = ['/services', '/routes', '/locations', '/cab-booking-chennai'];
+  const missing = converted.filter((r) => !sharedOverrides.has(r));
+  if (missing.length) failures.push(`47b. Converted routes lost their shared hero: ${missing.join(', ')}`);
+  else notes.push('OK  47b. /services, /routes, /locations, /cab-booking-chennai prerender from staticPageHeroes');
+}
+requires('47c. /services React LCP paragraph from shared source', 'src/components/Services.tsx', [/\{SERVICES_SECTION_INTRO\}/]);
+requires('47d. /routes React intro from shared source', 'src/pages/Routes.tsx', [/ROUTES_INTRO_SEGMENTS\.map/]);
+requires('47e. /locations React intro from shared source', 'src/pages/Locations.tsx', [/\{LOCATIONS_HERO_INTRO\}/]);
+requires('47f. /cab-booking-chennai React intro from shared source', 'src/pages/BookReliableCab.tsx', [/\{CAB_BOOKING_HERO_INTRO\}/]);
+
 // ── Report ────────────────────────────────────────────────────────────────
 console.log('\nP0/P1 TRUTH-SYNC REGRESSION GUARD\n' + '='.repeat(60));
 notes.forEach((n) => console.log('  ' + n));

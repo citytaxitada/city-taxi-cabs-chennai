@@ -1,6 +1,6 @@
 # Engineering Governance Dashboard
 
-_Generated: 2026-09-29T18:05:24.477Z_
+_Generated: 2026-09-29T18:26:00.050Z_
 
 | Area | Status |
 |---|:---:|
@@ -16,29 +16,29 @@ _Generated: 2026-09-29T18:05:24.477Z_
 
 - Budget report: `audits/perf-budget-report.md` (age: 0h ago)
 - Rows FAIL: 0, WARN: 0, DRIFT: 1
-- Baseline: `audits/perf-budget-baseline.json` (age: 2h ago)
+- Baseline: `audits/perf-budget-baseline.json` (age: 3h ago)
 - Baseline updates require `APPROVE_BASELINE=1` (manual governance gate).
 
 ## SEO — 🟢 OK
 
 - Uniqueness: `audits/seo-uniqueness.csv` (age: —, rows: 0)
-- Snippet lengths: `audits/snippet-length.csv` (age: 2h ago)
+- Snippet lengths: `audits/snippet-length.csv` (age: 3h ago)
 - Sitemap canonicals: `audits/sitemap-canonicals.csv` (age: —)
 
 ## Schema — 🟢 OK
 
-- Validation: `audits/schema-validation.csv` (age: 2h ago)
+- Validation: `audits/schema-validation.csv` (age: 3h ago)
 - Rating de-duplication: `audits/schema-rating-duplication.csv` (age: —)
 
 ## Entity Integrity — 🟢 OK
 
-- Entity audit: `audits/entity-audit.csv` (age: 2h ago, rows: 247)
+- Entity audit: `audits/entity-audit.csv` (age: 3h ago, rows: 247)
 - Entity budget rules (Organization=1, WebSite=1, no duplicate @id) enforced by audit-entity.mjs.
 
 ## Content Freshness — 🟢 OK
 
-- Registry report: `audits/content-freshness-report.csv` (age: 2h ago, rows: 17)
-- Legacy freshness: `audits/freshness-report.csv` (age: 2h ago)
+- Registry report: `audits/content-freshness-report.csv` (age: 3h ago, rows: 17)
+- Legacy freshness: `audits/freshness-report.csv` (age: 3h ago)
 
 ## Accessibility & Security — ⚪ MANUAL
 
@@ -48,7 +48,7 @@ _Generated: 2026-09-29T18:05:24.477Z_
 ## Production Readiness — 🟢 BUILD OK
 
 - Last build artifact: `dist/index.html` (age: 0h ago, size: 44.7 KB)
-- Prerender manifest: `dist/prerender-manifest.js` (age: 0h ago, size: 280.2 KB)
+- Prerender manifest: `dist/prerender-manifest.js` (age: 0h ago, size: 280.9 KB)
 - Bundle visualizer: `dist/stats.html` (age: 0h ago)
 
 ---

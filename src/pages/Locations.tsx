@@ -13,6 +13,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { chennaiLocalities, zoneLabels } from "@/data/chennaiLocalities";
 import { serializeGraph } from "@/lib/schemaSerializer";
+import { LOCATIONS_HERO_INTRO } from "@/data/staticPageHeroes";
 const Footer = lazy(() => import("@/components/Footer"));
 
 type ZoneFilter = 'all' | 'north' | 'south' | 'central' | 'west';
@@ -153,8 +154,7 @@ const Locations = () => {
                   Chennai <span className="text-primary">Cab Service</span> Locations
                 </h1>
                 <p className="text-muted-foreground text-lg mb-6">
-                  City Cabs serves all major neighborhoods across Chennai. Find your locality and book 
-                  reliable outstation cabs, airport transfers, and local taxi services with doorstep pickup.
+                  {LOCATIONS_HERO_INTRO}
                 </p>
               </div>
 
