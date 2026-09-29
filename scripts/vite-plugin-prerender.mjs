@@ -833,7 +833,7 @@ export function prerenderPlugin() {
 
 
       // Use Vite's own ssr loader to import .ts data sources without a separate bundler
-      let routes = [], localities = [], routeContent = {}, reverseRoutes = {}, keepTnSlugs = [];
+      let routes = [], localities = [], routeContent = {}, reverseRoutes = {}, keepTnSlugs = [], districtKnowledge = {};
       try {
         const ssrServer = await createServer({
           server: { middlewareMode: true },
@@ -853,6 +853,8 @@ export function prerenderPlugin() {
           reverseRoutes = rr.reverseRouteMap ?? {};
           const tn = await ssrServer.ssrLoadModule('/src/data/keepTnSlugs.ts');
           keepTnSlugs = Array.from(tn.KEEP_TN_SLUGS ?? []);
+          const dk = await ssrServer.ssrLoadModule('/src/data/districtKnowledge.ts');
+          districtKnowledge = dk.districtKnowledge ?? {};
           const th = await ssrServer.ssrLoadModule('/src/data/tariffHero.ts');
           if (th.TARIFF_HERO) {
             const T = th.TARIFF_HERO;
@@ -1032,9 +1034,22 @@ export function prerenderPlugin() {
             description: `Book a Chennai to ${name} cab with City Cabs. ${route ? `${route.distanceDisplay} drive in ${route.duration}. Sedan from ₹${route.sedanFare.min.toLocaleString('en-IN')}, SUV from ₹${route.suvFare.min.toLocaleString('en-IN')}.` : 'Sedan, SUV and Tempo Traveller available.'} One-way drop, round trip, 24/7 booking, verified drivers, GPS tracked.`.slice(0, 160),
             h1: `Chennai to ${name} Taxi & Cab Service`,
             intro: `City Cabs operates a daily cab service between Chennai and ${name} district in Tamil Nadu. ${route ? `The ${route.distanceDisplay} journey takes approximately ${route.duration} via the highway.` : ''} Choose from sedans (Swift Dzire, Etios), SUVs (Innova Crysta, Ertiga) or 12-seat Tempo Travellers, all driven by verified chauffeurs. We offer one-way drops (pay only outbound), round trips with 250 km/day minimum, and multi-day packages for ${name} sightseeing, temple tours, business travel, and family vacations. All fares are transparent — toll, parking and driver bata included where stated. Booking is 24/7 by phone (+91 84282 97982) or via the website with instant confirmation.`,
-            highlights: route
+            highlights: (route
               ? [`${route.distanceDisplay} from Chennai`, `~${route.duration} drive`, `Sedan from ₹${route.sedanFare.min.toLocaleString('en-IN')}`, `SUV from ₹${route.suvFare.min.toLocaleString('en-IN')}`, 'Verified chauffeurs', '24/7 booking']
-              : [`Cab service to ${name} district`, 'Sedan, SUV & Tempo Traveller', 'One-way & round-trip', 'Verified chauffeurs', 'GPS tracked', '24/7 booking'],
+              : [`Cab service to ${name} district`, 'Sedan, SUV & Tempo Traveller', 'One-way & round-trip', 'Verified chauffeurs', 'GPS tracked', '24/7 booking']).concat((() => {
+                // Soft-404 risk reduction: district-specific travel facts taken
+                // verbatim from src/data/districtKnowledge.ts (no new
+                // distances or fares), so the prerendered page is clearly
+                // about THIS district before hydration.
+                const k = districtKnowledge[slug];
+                if (!k) return [];
+                const clean = (x) => String(x).split(' — ')[0].trim();
+                const facts = [];
+                if (k.nationalHighways?.length) facts.push(`Highway links: ${k.nationalHighways.slice(0, 2).join('; ')}`);
+                if (k.railwayStations?.length) facts.push(`Rail stations: ${k.railwayStations.slice(0, 3).map(clean).join(', ')}`);
+                if (k.nearbyDistricts?.length) facts.push(`Neighbouring districts: ${k.nearbyDistricts.slice(0, 4).join(', ')}`);
+                return facts;
+              })()),
             faqs: [
               { question: `How long does it take to drive from Chennai to ${name}?`, answer: route ? `Approximately ${route.duration} for the ${route.distanceDisplay} journey, depending on traffic and route.` : `Drive time from Chennai to ${name} district varies by exact destination — typically between 3 and 8 hours.` },
               { question: `What is the cab fare from Chennai to ${name}?`, answer: route ? `Sedan starts at ₹${route.sedanFare.min.toLocaleString('en-IN')}, SUV at ₹${route.suvFare.min.toLocaleString('en-IN')} for one-way. Round trip is calculated at ₹14/km (sedan) with a 250 km/day minimum.` : `Sedan one-way is ₹14/km, SUV ₹18/km, plus driver bata of ₹400/day on round trips.` },
