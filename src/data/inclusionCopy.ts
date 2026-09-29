@@ -26,6 +26,12 @@ const ALL_INCLUSIVE_PAIRS: Array<[RegExp, RegExp]> = [
   [/gummidi\s*poondi/i, /tirupat[hi]i?/i],
   // GUMMIDIPOONDI_TIRUMALA
   [/gummidi\s*poondi/i, /tirumala/i],
+  // MAS_SRI_CITY
+  [/mgr\s*central|chennai\s*central|\bmas\b|central\s*railway/i, /sri\s*city/i],
+  // CBMT_SRI_CITY
+  [/koyambedu|\bcmbt\b|\bcmt\b|mofussil\s*bus\s*terminus/i, /sri\s*city/i],
+  // KILAMBAKKAM_SRI_CITY
+  [/kilambakkam|kcbt|kalaignar\s*centenary/i, /sri\s*city/i],
 ];
 
 export const ALL_INCLUSIVE_NOTE =

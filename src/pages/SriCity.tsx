@@ -231,7 +231,7 @@ const SriCity = () => {
           {
             "@type": "Question",
             name: "What is the fare for cabs from Sri City to Chennai?",
-            acceptedAnswer: { "@type": "Answer", text: "One-way drop taxi from Sri City to Chennai starts at ₹3,000 (sedan) and ₹4,500 (SUV), all-inclusive of toll, permit and GST. Round-trip outstation cabs start at ₹4,500 sedan / ₹6,600 SUV." },
+            acceptedAnswer: { "@type": "Answer", text: "Fixed all-inclusive one-way fares (toll, permit, GST, parking and driver bata included) apply between Sri City and Chennai Airport, MGR Chennai Central or Koyambedu CMBT — Sedan ₹3,000, SUV ₹4,500, Innova Crysta ₹5,500, Tempo Traveller ₹10,500 — and Kilambakkam Bus Stand — Sedan ₹3,500, SUV ₹5,500, Innova Crysta ₹6,000, Tempo Traveller ₹11,500. Other Chennai pickups are priced per km with toll and permit at actuals. Round-trip outstation cabs start at ₹4,500 sedan / ₹6,600 SUV." },
           },
           {
             "@type": "Question",
@@ -465,7 +465,7 @@ const SriCity = () => {
                   </ul>
                 </div>
                 <div className="bg-muted p-3 rounded text-sm">
-                  <strong>Fixed fare from MGR Chennai Central:</strong> Sedan ₹3,000 · SUV ₹4,500 · Tempo Traveller ₹10,500 (one-way, all-inclusive of toll, permit and GST).
+                  <strong>Fixed fare from MGR Chennai Central (MAS):</strong> Sedan ₹3,000 · SUV ₹4,500 · Innova Crysta ₹5,500 · Tempo Traveller ₹10,500 (one-way, all-inclusive of toll, permit, GST, parking and driver bata).<br /><strong>Koyambedu CMBT:</strong> Sedan ₹3,000 · SUV ₹4,500 · Innova Crysta ₹5,500 · Tempo Traveller ₹10,500. <strong>Kilambakkam Bus Stand:</strong> Sedan ₹3,500 · SUV ₹5,500 · Innova Crysta ₹6,000 · Tempo Traveller ₹11,500. Same fares in both directions, all-inclusive.
                 </div>
               </CardContent>
             </Card>

@@ -141,6 +141,11 @@ export const clusterLegFacts: ClusterLegFact[] = [
     suv: "₹5,500",
     bidirectional: true,
   },
+  // Chennai terminal ↔ Sri City, owner-confirmed 2026-09-29. All-inclusive.
+  // Distances and drive times are NOT verified and are not published.
+  { from: "MGR Chennai Central (MAS)", to: "Sri City", distance: "not published", drive: "not published", sedan: "₹3,000", suv: "₹4,500", innovaCrysta: "₹5,500", tempoTraveller: "₹10,500", bidirectional: true },
+  { from: "Koyambedu CMBT", to: "Sri City", distance: "not published", drive: "not published", sedan: "₹3,000", suv: "₹4,500", innovaCrysta: "₹5,500", tempoTraveller: "₹10,500", bidirectional: true },
+  { from: "Kilambakkam Bus Stand", to: "Sri City", distance: "not published", drive: "not published", sedan: "₹3,500", suv: "₹5,500", innovaCrysta: "₹6,000", tempoTraveller: "₹11,500", bidirectional: true },
   {
     // Owner-confirmed 2026-09-15 — resolves the 100 km vs 115 km conflict.
     from: "Sri City",
