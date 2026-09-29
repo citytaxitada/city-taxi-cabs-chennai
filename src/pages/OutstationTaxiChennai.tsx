@@ -22,7 +22,7 @@ const OutstationTaxiChennai = () => {
   const navigate = useNavigate();
   const pageUrl = "https://cabschennai.in/outstation-taxi-chennai";
   const pageTitle = "Outstation Cabs Chennai ₹15/km | 50+ Destinations 24/7";
-  const pageDescription = "Outstation taxi from Chennai — Bangalore ₹4,900, Pondicherry ₹3,200, Tirupati ₹3,500, Madurai ₹6,900. Sedan ₹15/km, SUV ₹22/km. WhatsApp 84282 97982.";
+  const pageDescription = "Outstation taxi from Chennai — Bangalore from ₹6,500+, Pondicherry ₹3,200, Tirupati ₹3,500, Madurai from ₹8,500+. Sedan ₹15/km, SUV ₹22/km. WhatsApp 84282 97982.";
 
   // UNIQUE FAQs - completely different from one-way and round-trip pages
   const faqs = [

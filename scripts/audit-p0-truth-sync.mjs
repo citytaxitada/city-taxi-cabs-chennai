@@ -481,6 +481,82 @@ requires('41e. Prerender /sri-city + spokes use shared hero copy, text-lg geomet
   else failures.push('42. GTM/GA must not start at the load event (hydration window)');
 }
 
+// 43. Top-20 commercial price consistency (file-specific assertions) -------
+function fileBanned(label, file, patterns) {
+  if (!exists(file)) return failures.push(`${label} — missing file ${file}`);
+  const src = read(file);
+  const hits = patterns.filter((re) => re.test(src)).map(String);
+  if (hits.length) failures.push(`${label} — ${file} still contains ${hits.join(', ')}`);
+  else notes.push(`OK  ${label}`);
+}
+
+fileBanned('43a. Homepage schema has no stale ₹13 per-km or ₹600/₹700 airport price', 'src/pages/Index.tsx', [
+  /"price": "13"/,
+  /"price": "600"/,
+  /#service-oneway"[\s\S]{0,600}?"price": "14"/,
+]);
+requires('43b. Homepage schema carries canonical ₹15 / ₹14 per-km and ₹800 airport', 'src/pages/Index.tsx', [
+  /#service-oneway"[\s\S]{0,600}?"price": "15"/,
+  /#service-roundtrip"[\s\S]{0,600}?"price": "14"/,
+  /#service-airport"[\s\S]{0,400}?"price": "800"/,
+]);
+fileBanned('43c. index.html OfferCatalog has no ₹700 airport or ₹26/₹23 tempo price', 'index.html', [
+  /"Chennai Airport Transfers"\}[,\s\S]{0,80}"price": "700"/,
+  /"Tempo Traveller Hire"\}[,\s\S]{0,200}"price": "(26|23)"/,
+]);
+requires('43d. index.html carries ₹800 airport and ₹24/km tempo schema', 'index.html', [
+  /"Chennai Airport Transfers"\}[,\s\S]{0,80}"price": "800"/,
+  /"Tempo Traveller Hire"\}[,\s\S]{0,200}"price": "24"/,
+]);
+fileBanned('43e. /outstation-taxi-chennai metadata drops Bangalore ₹4,900 / Madurai ₹6,900', 'src/pages/OutstationTaxiChennai.tsx', [
+  /Bangalore ₹4,900/,
+  /Madurai ₹6,900/,
+]);
+requires('43f. /outstation-taxi-chennai metadata uses published ranges', 'src/pages/OutstationTaxiChennai.tsx', [
+  /Bangalore from ₹6,500\+/,
+  /Madurai from ₹8,500\+/,
+]);
+fileBanned('43g. /one-way-cab-chennai metadata drops Bangalore ₹4,900', 'src/pages/OneWayCabChennai.tsx', [
+  /Bangalore ₹4,900/,
+]);
+requires('43h. /one-way-cab-chennai metadata keeps canonical fares', 'src/pages/OneWayCabChennai.tsx', [
+  /Bangalore from ₹6,500\+/,
+  /Pondicherry ₹3,200 all-inclusive/,
+  /Tirupati ₹3,500/,
+]);
+fileBanned('43i. /airport-transfers table has no Tirumala ₹4,300 or Pondicherry ₹3,000', 'src/pages/AirportTransfers.tsx', [
+  /to: "Tirumala"[^\n]*₹4,300/,
+  /to: "Pondicherry"[^\n]*₹3,000/,
+]);
+requires('43j. /airport-transfers table matches canonical pins', 'src/pages/AirportTransfers.tsx', [
+  /to: "Tirumala"[^\n]*₹4,200/,
+  /to: "Pondicherry"[^\n]*₹3,200/,
+]);
+fileBanned('43k. /chennai-airport-drop-taxi schema has no ghost ₹599', 'src/pages/ChennaiAirportDropTaxi.tsx', [
+  /price: "599"/,
+  /Starting fare from central Chennai to MAA/,
+]);
+requires('43l. /chennai-airport-drop-taxi schema uses visible ₹699 zone fare', 'src/pages/ChennaiAirportDropTaxi.tsx', [
+  /price: "699"/,
+  /Starting zone fare to MAA \(Adyar \/ Velachery \/ Porur\)/,
+]);
+fileBanned('43m. /sri-city metadata has no ₹14/km claim and no MAA sedan ₹3,200', 'src/pages/SriCity.tsx', [
+  /₹14\/km/,
+  /Sedan ₹3,200 \/ SUV ₹4,500/,
+  /one-way, tolls extra/,
+]);
+requires('43n. /sri-city metadata + MAA card use canonical rates', 'src/pages/SriCity.tsx', [
+  /Sri City Taxi ₹15\/km/,
+  /Sedan ₹15\/km, SUV ₹22\/km/,
+  /Sedan ₹3,000 \/ SUV ₹4,500 all-inclusive/,
+]);
+fileBanned('43o. /tempo-traveller-chennai has no ₹22/km round-trip claim', 'src/pages/TempoTravellerChennai.tsx', [
+  /round trips at ₹22\/km/,
+]);
+requires('43p. /tempo-traveller-chennai round trip is ₹24/km', 'src/pages/TempoTravellerChennai.tsx', [
+  /round trips at ₹24\/km/,
+]);
+
 // ── Report ────────────────────────────────────────────────────────────────
 console.log('\nP0/P1 TRUTH-SYNC REGRESSION GUARD\n' + '='.repeat(60));
 notes.forEach((n) => console.log('  ' + n));

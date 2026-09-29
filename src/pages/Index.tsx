@@ -81,10 +81,10 @@ const Index = () => {
         "offers": {
           "@type": "Offer",
           "priceCurrency": "INR",
-          "price": "14",
+          "price": "15",
           "priceSpecification": {
             "@type": "UnitPriceSpecification",
-            "price": "14",
+            "price": "15",
             "priceCurrency": "INR",
             "unitText": "per kilometer"
           },
@@ -106,10 +106,10 @@ const Index = () => {
         "offers": {
           "@type": "Offer",
           "priceCurrency": "INR",
-          "price": "13",
+          "price": "14",
           "priceSpecification": {
             "@type": "UnitPriceSpecification",
-            "price": "13",
+            "price": "14",
             "priceCurrency": "INR",
             "unitText": "per kilometer"
           },
@@ -126,7 +126,7 @@ const Index = () => {
         "offers": {
           "@type": "Offer",
           "priceCurrency": "INR",
-          "price": "600",
+          "price": "800",
           "availability": "https://schema.org/InStock"
         }
       },
