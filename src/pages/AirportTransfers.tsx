@@ -577,10 +577,10 @@ const AirportTransfers = () => {
                 <tbody>
                   <tr className="border-t">
                     <td className="p-3 font-semibold"><Link to="/gummidipoondi-to-chennai-taxi#airport-transfer" className="hover:underline text-primary">Gummidipoondi</Link></td>
-                    <td className="p-3">62 km</td>
+                    <td className="p-3">60 km</td>
                     <td className="p-3">1 hr 30 min</td>
-                    <td className="p-3">₹2,100</td>
-                    <td className="p-3">₹3,200</td>
+                    <td className="p-3">₹1,800</td>
+                    <td className="p-3">₹2,800</td>
                     <td className="p-3">NH-16 → ORR → GST Road</td>
                   </tr>
                   <tr className="border-t bg-muted/30">
