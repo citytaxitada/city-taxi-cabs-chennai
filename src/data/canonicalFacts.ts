@@ -183,6 +183,9 @@ export const absoluteUrl = (path: string): string => `${businessFacts.website}${
  * owner-verified published figure that survives cross-surface comparison. See
  * `UNRESOLVED_FACTS`.
  */
+const SRI_CITY_TERMINAL_CONFIRMED_AT = "2026-09-29";
+const SRI_CITY_TERMINAL_EVIDENCE = "Owner-confirmed terminal ↔ Sri City fixed one-way fare, inclusive of toll, permit, GST, parking and driver bata.";
+
 export const PUBLISHED_PINS: Record<
   string,
   Partial<Record<FareVehicle, { fare: number; verifiedAt: string; evidence: string }>>
@@ -197,6 +200,26 @@ export const PUBLISHED_PINS: Record<
     sedan: { fare: 3000, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE },
     suv: { fare: 4500, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE },
     crysta: { fare: 5500, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE },
+  },
+  // Owner-confirmed 2026-09-29 — Chennai terminal ↔ Sri City fixed one-way
+  // fares, inclusive of all charges. Distances unverified → NOT published.
+  MAS_SRI_CITY: {
+    sedan: { fare: 3000, verifiedAt: SRI_CITY_TERMINAL_CONFIRMED_AT, evidence: SRI_CITY_TERMINAL_EVIDENCE },
+    suv: { fare: 4500, verifiedAt: SRI_CITY_TERMINAL_CONFIRMED_AT, evidence: SRI_CITY_TERMINAL_EVIDENCE },
+    crysta: { fare: 5500, verifiedAt: SRI_CITY_TERMINAL_CONFIRMED_AT, evidence: SRI_CITY_TERMINAL_EVIDENCE },
+    tempo: { fare: 10500, verifiedAt: SRI_CITY_TERMINAL_CONFIRMED_AT, evidence: SRI_CITY_TERMINAL_EVIDENCE },
+  },
+  CBMT_SRI_CITY: {
+    sedan: { fare: 3000, verifiedAt: SRI_CITY_TERMINAL_CONFIRMED_AT, evidence: SRI_CITY_TERMINAL_EVIDENCE },
+    suv: { fare: 4500, verifiedAt: SRI_CITY_TERMINAL_CONFIRMED_AT, evidence: SRI_CITY_TERMINAL_EVIDENCE },
+    crysta: { fare: 5500, verifiedAt: SRI_CITY_TERMINAL_CONFIRMED_AT, evidence: SRI_CITY_TERMINAL_EVIDENCE },
+    tempo: { fare: 10500, verifiedAt: SRI_CITY_TERMINAL_CONFIRMED_AT, evidence: SRI_CITY_TERMINAL_EVIDENCE },
+  },
+  KILAMBAKKAM_SRI_CITY: {
+    sedan: { fare: 3500, verifiedAt: SRI_CITY_TERMINAL_CONFIRMED_AT, evidence: SRI_CITY_TERMINAL_EVIDENCE },
+    suv: { fare: 5500, verifiedAt: SRI_CITY_TERMINAL_CONFIRMED_AT, evidence: SRI_CITY_TERMINAL_EVIDENCE },
+    crysta: { fare: 6000, verifiedAt: SRI_CITY_TERMINAL_CONFIRMED_AT, evidence: SRI_CITY_TERMINAL_EVIDENCE },
+    tempo: { fare: 11500, verifiedAt: SRI_CITY_TERMINAL_CONFIRMED_AT, evidence: SRI_CITY_TERMINAL_EVIDENCE },
   },
   // Owner-confirmed 2026-09-24. One-way airport transfer, fare inclusive of all
   // charges. DISTINCT from the city-origin Chennai → Tirupati route (160 km).
@@ -342,6 +365,10 @@ export const ALL_INCLUSIVE_ROUTES = new Set([
   // Owner-confirmed 2026-09-25 — one-way fare inclusive of all charges.
   "GUMMIDIPOONDI_TIRUPATI",
   "GUMMIDIPOONDI_TIRUMALA",
+  // Owner-confirmed 2026-09-29 — Chennai terminal ↔ Sri City.
+  "MAS_SRI_CITY",
+  "CBMT_SRI_CITY",
+  "KILAMBAKKAM_SRI_CITY",
 ]);
 
 /**
@@ -371,6 +398,10 @@ export const PUBLISHED_FIXED_ONE_WAY_ROUTES = new Set([
   "GUMMIDIPOONDI_SULLURUPETA_SPE",
   "GUMMIDIPOONDI_TIRUPATI",
   "GUMMIDIPOONDI_TIRUMALA",
+  // Chennai terminal ↔ Sri City (2026-09-29).
+  "MAS_SRI_CITY",
+  "CBMT_SRI_CITY",
+  "KILAMBAKKAM_SRI_CITY",
 ]);
 
 export const pricingModelFor = (routeId: string): PricingModel =>

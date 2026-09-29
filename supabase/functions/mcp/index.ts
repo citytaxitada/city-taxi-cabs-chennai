@@ -993,6 +993,8 @@ function canonicalPathForRouteId(slugId) {
   return `/chennai-to-${slugId.replace(/^chennai-/, "")}-taxi`;
 }
 var absoluteUrl = (path) => `${businessFacts.website}${path}`;
+var SRI_CITY_TERMINAL_CONFIRMED_AT = "2026-09-29";
+var SRI_CITY_TERMINAL_EVIDENCE = "Owner-confirmed terminal \u2194 Sri City fixed one-way fare, inclusive of toll, permit, GST, parking and driver bata.";
 var PUBLISHED_PINS = {
   // Owner-confirmed 2026-08-23. "Fare inclusive of all charges. No Hidden Charges."
   CHENNAI_PONDICHERRY: {
@@ -1004,6 +1006,26 @@ var PUBLISHED_PINS = {
     sedan: { fare: 3e3, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE },
     suv: { fare: 4500, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE },
     crysta: { fare: 5500, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE }
+  },
+  // Owner-confirmed 2026-09-29 — Chennai terminal ↔ Sri City fixed one-way
+  // fares, inclusive of all charges. Distances unverified → NOT published.
+  MAS_SRI_CITY: {
+    sedan: { fare: 3e3, verifiedAt: SRI_CITY_TERMINAL_CONFIRMED_AT, evidence: SRI_CITY_TERMINAL_EVIDENCE },
+    suv: { fare: 4500, verifiedAt: SRI_CITY_TERMINAL_CONFIRMED_AT, evidence: SRI_CITY_TERMINAL_EVIDENCE },
+    crysta: { fare: 5500, verifiedAt: SRI_CITY_TERMINAL_CONFIRMED_AT, evidence: SRI_CITY_TERMINAL_EVIDENCE },
+    tempo: { fare: 10500, verifiedAt: SRI_CITY_TERMINAL_CONFIRMED_AT, evidence: SRI_CITY_TERMINAL_EVIDENCE }
+  },
+  CBMT_SRI_CITY: {
+    sedan: { fare: 3e3, verifiedAt: SRI_CITY_TERMINAL_CONFIRMED_AT, evidence: SRI_CITY_TERMINAL_EVIDENCE },
+    suv: { fare: 4500, verifiedAt: SRI_CITY_TERMINAL_CONFIRMED_AT, evidence: SRI_CITY_TERMINAL_EVIDENCE },
+    crysta: { fare: 5500, verifiedAt: SRI_CITY_TERMINAL_CONFIRMED_AT, evidence: SRI_CITY_TERMINAL_EVIDENCE },
+    tempo: { fare: 10500, verifiedAt: SRI_CITY_TERMINAL_CONFIRMED_AT, evidence: SRI_CITY_TERMINAL_EVIDENCE }
+  },
+  KILAMBAKKAM_SRI_CITY: {
+    sedan: { fare: 3500, verifiedAt: SRI_CITY_TERMINAL_CONFIRMED_AT, evidence: SRI_CITY_TERMINAL_EVIDENCE },
+    suv: { fare: 5500, verifiedAt: SRI_CITY_TERMINAL_CONFIRMED_AT, evidence: SRI_CITY_TERMINAL_EVIDENCE },
+    crysta: { fare: 6e3, verifiedAt: SRI_CITY_TERMINAL_CONFIRMED_AT, evidence: SRI_CITY_TERMINAL_EVIDENCE },
+    tempo: { fare: 11500, verifiedAt: SRI_CITY_TERMINAL_CONFIRMED_AT, evidence: SRI_CITY_TERMINAL_EVIDENCE }
   },
   // Owner-confirmed 2026-09-24. One-way airport transfer, fare inclusive of all
   // charges. DISTINCT from the city-origin Chennai → Tirupati route (160 km).
@@ -1124,7 +1146,11 @@ var ALL_INCLUSIVE_ROUTES = /* @__PURE__ */ new Set([
   "CHENNAI_AIRPORT_TIRUMALA",
   // Owner-confirmed 2026-09-25 — one-way fare inclusive of all charges.
   "GUMMIDIPOONDI_TIRUPATI",
-  "GUMMIDIPOONDI_TIRUMALA"
+  "GUMMIDIPOONDI_TIRUMALA",
+  // Owner-confirmed 2026-09-29 — Chennai terminal ↔ Sri City.
+  "MAS_SRI_CITY",
+  "CBMT_SRI_CITY",
+  "KILAMBAKKAM_SRI_CITY"
 ]);
 var isPublishedRoute = (routeId) => Object.keys(PUBLISHED_PINS).includes(routeId);
 var UNRESOLVED_FACTS = [];

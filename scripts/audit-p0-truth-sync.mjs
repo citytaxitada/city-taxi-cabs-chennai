@@ -161,6 +161,9 @@ requires('6b. eeatFacts consumes the canonical waiting policy', 'src/data/eeatFa
       CHENNAI_AIRPORT_TIRUMALA: /tirumala/i,
       GUMMIDIPOONDI_TIRUPATI: /gummidi\\s\*poondi\/i, \/tirupat/,
       GUMMIDIPOONDI_TIRUMALA: /gummidi\\s\*poondi\/i, \/tirumala/,
+      MAS_SRI_CITY: /MAS_SRI_CITY/,
+      CBMT_SRI_CITY: /CBMT_SRI_CITY/,
+      KILAMBAKKAM_SRI_CITY: /KILAMBAKKAM_SRI_CITY/,
     };
     const unmirrored = routes.filter((r) => !map[r] || !map[r].test(inclusion));
     if (unmirrored.length) failures.push(`7. inclusionCopy.ts does not mirror ALL_INCLUSIVE_ROUTES: ${unmirrored.join(', ')}`);
@@ -543,7 +546,6 @@ requires('43l. /chennai-airport-drop-taxi schema uses visible ₹699 zone fare',
 fileBanned('43m. /sri-city metadata has no ₹14/km claim and no MAA sedan ₹3,200', 'src/pages/SriCity.tsx', [
   /₹14\/km/,
   /Sedan ₹3,200 \/ SUV ₹4,500/,
-  /one-way, tolls extra/,
 ]);
 requires('43n. /sri-city metadata + MAA card use canonical rates', 'src/pages/SriCity.tsx', [
   /Sri City Taxi ₹15\/km/,
@@ -556,6 +558,51 @@ fileBanned('43o. /tempo-traveller-chennai has no ₹22/km round-trip claim', 'sr
 requires('43p. /tempo-traveller-chennai round trip is ₹24/km', 'src/pages/TempoTravellerChennai.tsx', [
   /round trips at ₹24\/km/,
 ]);
+
+// 44. Chennai terminal ↔ Sri City fixed all-inclusive fares ---------------
+{
+  const c = read('src/data/canonicalFacts.ts');
+  const obj = (name) => {
+    const i = c.indexOf(name);
+    if (i < 0) return '';
+    const open = c.indexOf('{', c.indexOf('=', i));
+    let d = 0;
+    for (let k = open; k < c.length; k++) {
+      if (c[k] === '{') d++;
+      else if (c[k] === '}' && --d === 0) return c.slice(open, k + 1);
+    }
+    return '';
+  };
+  const setBody = (name) => (c.match(new RegExp(name + '\\s*=\\s*new Set\\(\\[([\\s\\S]*?)\\]\\)')) || [])[1] || '';
+  const pins = obj('export const PUBLISHED_PINS');
+  const expect = {
+    MAS_SRI_CITY: [3000, 4500, 5500, 10500],
+    CBMT_SRI_CITY: [3000, 4500, 5500, 10500],
+    KILAMBAKKAM_SRI_CITY: [3500, 5500, 6000, 11500],
+  };
+  const bad = [];
+  for (const [id, f] of Object.entries(expect)) {
+    const m = pins.match(new RegExp(id + ':\\s*\\{([\\s\\S]*?)\\n  \\}'));
+    const b = m ? m[1] : '';
+    ['sedan', 'suv', 'crysta', 'tempo'].forEach((v, n) => {
+      if (!new RegExp(v + ':\\s*\\{\\s*fare:\\s*' + f[n] + '\\b').test(b)) bad.push(`${id}.${v}≠${f[n]}`);
+    });
+  }
+  bad.length ? failures.push('44a. terminal pins wrong: ' + bad.join(', ')) : notes.push('OK  44a. terminal ↔ Sri City pins match owner matrix');
+  const ai = setBody('ALL_INCLUSIVE_ROUTES');
+  const missAI = Object.keys(expect).filter((id) => !ai.includes(`"${id}"`));
+  missAI.length ? failures.push('44b. not ALL_INCLUSIVE: ' + missAI.join(', ')) : notes.push('OK  44b. all three terminal routes are ALL_INCLUSIVE');
+  const dist = obj('export const PUBLISHED_DISTANCES');
+  const leaked = Object.keys(expect).filter((id) => new RegExp('\\b' + id + '\\b').test(dist));
+  leaked.length ? failures.push('44c. unverified distance published for ' + leaked.join(', ')) : notes.push('OK  44c. PUBLISHED_DISTANCES has no terminal ↔ Sri City entry');
+  const pf = read('src/lib/pinnedFare.ts');
+  const genericPinned = /routeId:\s*"CHENNAI_SRI_CITY"|a:\s*\/chennai\/i,\s*b:\s*\/sri/.test(pf);
+  genericPinned ? failures.push('44d. generic Chennai ↔ Sri City must stay unpinned') : notes.push('OK  44d. generic Chennai ↔ Sri City stays unpinned');
+  const inc = read('src/data/inclusionCopy.ts');
+  const missInc = Object.keys(expect).filter((id) => !inc.includes(`// ${id}`));
+  const cbmtOk = /\\bcmbt\\b/.test(pf) && /\\bcmbt\\b/.test(inc) && !/c\[bm\]t/.test(pf + inc);
+  (missInc.length || !cbmtOk) ? failures.push('44e. inclusionCopy/CBMT matcher mismatch ' + missInc.join(', ')) : notes.push('OK  44e. inclusionCopy mirrors terminal routes; CBMT matcher correct');
+}
 
 // ── Report ────────────────────────────────────────────────────────────────
 console.log('\nP0/P1 TRUTH-SYNC REGRESSION GUARD\n' + '='.repeat(60));

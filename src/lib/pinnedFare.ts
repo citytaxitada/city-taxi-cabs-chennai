@@ -13,6 +13,10 @@ const AIRPORT = /chennai\s*(international\s*)?airport|\bmaa\b|meenambakkam/i;
 const GUMMIDIPOONDI = /gummidi\s*poondi|gummidipundi/i;
 const SPE_STATION = /(sullur\w*\s*(pet|peta|pettai)?\s*(railway|rly|train)\s*station)|\bspe\s*(railway\s*)?station\b/i;
 const SULLURUPETA = /sullur\w*(pet|peta|pettai)?/i;
+const SRI_CITY = /sri\s*city/i;
+const MAS = /mgr\s*central|chennai\s*central|\bmas\b|central\s*railway/i;
+const CBMT = /koyambedu|\bcmbt\b|\bcmt\b|mofussil\s*bus\s*terminus/i;
+const KILAMBAKKAM = /kilambakkam|kcbt|kalaignar\s*centenary/i;
 
 /** Ordered matchers — the first match wins, so Tirumala precedes Tirupati. */
 const ROUTE_MATCHERS: Array<{ routeId: string; a: RegExp; b: RegExp }> = [
@@ -31,6 +35,11 @@ const ROUTE_MATCHERS: Array<{ routeId: string; a: RegExp; b: RegExp }> = [
   { routeId: "GUMMIDIPOONDI_PONNERI", a: GUMMIDIPOONDI, b: /ponneri/i },
   { routeId: "GUMMIDIPOONDI_NELLORE", a: GUMMIDIPOONDI, b: /nellore/i },
   { routeId: "GUMMIDIPOONDI_CHENNAI", a: GUMMIDIPOONDI, b: /chennai/i },
+
+  // Chennai terminal ↔ Sri City — before generic Chennai matchers.
+  { routeId: "MAS_SRI_CITY", a: MAS, b: SRI_CITY },
+  { routeId: "CBMT_SRI_CITY", a: CBMT, b: SRI_CITY },
+  { routeId: "KILAMBAKKAM_SRI_CITY", a: KILAMBAKKAM, b: SRI_CITY },
 
   { routeId: "CHENNAI_AIRPORT_TIRUMALA", a: AIRPORT, b: /tirumala/i },
   { routeId: "CHENNAI_AIRPORT_TIRUPATI", a: AIRPORT, b: /tirupat[hi]?i?/i },
