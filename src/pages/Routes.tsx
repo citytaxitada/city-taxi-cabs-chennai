@@ -1,3 +1,4 @@
+import { ROUTES_INTRO_SEGMENTS } from "@/data/staticPageHeroes";
 import { useState, useMemo, lazy, Suspense } from "react";
 import { Helmet } from "react-helmet";
 import { Link, useNavigate } from "react-router-dom";
@@ -21,7 +22,6 @@ import RouteDetailModal from "@/components/RouteDetailModal";
 import { getRouteByDestination, RouteDetail } from "@/data/routeDetails";
 import { serializeGraph } from "@/lib/schemaSerializer";
 import {
-import { ROUTES_INTRO_SEGMENTS } from "@/data/staticPageHeroes";
   allRoutes,
   filterRoutes,
   DestinationType,
