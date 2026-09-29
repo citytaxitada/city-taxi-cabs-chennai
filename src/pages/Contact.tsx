@@ -17,6 +17,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { serializeGraph } from "@/lib/schemaSerializer";
 import { attributionPayload } from "@/lib/attribution";
 import { trackEvent } from "@/lib/funnelTelemetry";
+import { CONTACT_HERO } from "@/data/staticPageHeroes";
 
 const contactFaqs = [
   {

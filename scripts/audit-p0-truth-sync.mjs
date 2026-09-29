@@ -619,6 +619,19 @@ requires('43p. /tempo-traveller-chennai round trip is ₹24/km', 'src/pages/Temp
   (missInc.length || !cbmtOk) ? failures.push('44e. inclusionCopy/CBMT matcher mismatch ' + missInc.join(', ')) : notes.push('OK  44e. inclusionCopy mirrors terminal routes; CBMT matcher correct');
 }
 
+
+// ── Check 46: static-page LCP parity (/contact, /service-network, /resources, /luxury-car-rental-chennai)
+requires('46a. Prerender reads shared hero copy for 4 static pages', 'scripts/vite-plugin-prerender.mjs', [
+  /ssrLoadModule\('\/src\/data\/staticPageHeroes\.ts'\)/,
+  /ssrLoadModule\('\/src\/data\/serviceNetworkContent\.ts'\)/,
+  /heroStyle: 'contact'/, /heroStyle: 'resources'/, /heroStyle: 'luxury'/, /heroStyle: 'serviceNetwork'/,
+  /font-size:2\.25rem;line-height:2\.6rem/,
+]);
+requires('46b. /contact React H1 from shared source', 'src/pages/Contact.tsx', [/\{CONTACT_HERO\.h1\}/]);
+requires('46c. /resources React hero from shared source', 'src/pages/Resources.tsx', [/\{RESOURCES_HERO\.introBefore\}/, /\{RESOURCES_HERO\.introAfter\}/]);
+requires('46d. /luxury React hero from shared source', 'src/pages/LuxuryCarRental.tsx', [/\{LUXURY_HERO\.intro\}/]);
+requires('46e. /service-network React hero from shared source', 'src/pages/ServiceNetwork.tsx', [/\{sn\.hero\.lede\}/]);
+
 // ── Report ────────────────────────────────────────────────────────────────
 console.log('\nP0/P1 TRUTH-SYNC REGRESSION GUARD\n' + '='.repeat(60));
 notes.forEach((n) => console.log('  ' + n));

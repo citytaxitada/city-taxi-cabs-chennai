@@ -12,6 +12,7 @@ import { buildFleetItemList } from "@/data/fleetSchemas";
 import SEOHead from "@/components/SEOHead";
 import { siteConfig, companyNAP } from "@/config/seoConfig";
 import { serializeGraph } from "@/lib/schemaSerializer";
+import { LUXURY_HERO } from "@/data/staticPageHeroes";
 
 const Footer = lazy(() => import("@/components/Footer"));
 

@@ -671,6 +671,9 @@ function renderHtml(template, url, meta, hubBlock, today, opts = {}) {
   const isTariffHero = meta.heroStyle === 'tariff';
   const h1Style = isTariffHero
     ? 'font-size:1.875rem;line-height:2.25rem;font-weight:700;color:#1e3a5f;margin:0 0 1rem'
+    : meta.heroStyle === 'contact'
+    // React: text-4xl md:text-5xl centered H1 is the LCP element.
+    ? 'font-size:2.25rem;line-height:2.6rem;font-weight:700;color:#1e3a5f;margin:0 0 1rem;text-align:center'
     : 'font-size:1.875rem;font-weight:700;color:#1e3a5f;margin:0 0 1rem';
   // Default intro mirrors the shared React hero/intro typography (Tailwind
   // text-lg text-muted-foreground) used by SriCity, SriCityHubPage,
@@ -684,11 +687,23 @@ function renderHtml(template, url, meta, hubBlock, today, opts = {}) {
     ? `font-size:1.125rem;line-height:1.8rem;color:#6b7280;max-width:48rem;margin:0 auto 1.5rem;text-align:justify`
     : meta.heroStyle === 'sullurupeta'
     ? `font-size:1rem;line-height:1.6rem;color:#6b7280;max-width:48rem;margin:0 auto 1.5rem;text-align:justify`
+    : meta.heroStyle === 'serviceNetwork'
+    ? `font-size:1rem;line-height:1.7rem;color:#6b7280;max-width:48rem;margin:0 0 1.5rem`
+    : meta.heroStyle === 'resources'
+    ? `font-size:1rem;line-height:1.6rem;color:#6b7280;margin:0 0 1.5rem;text-align:justify`
+    : meta.heroStyle === 'luxury'
+    ? `font-size:1rem;line-height:1.6rem;color:#6b7280;max-width:48rem;margin:0 auto 1.5rem;text-align:center`
     : meta.heroStyle === 'travelGuide'
     ? `font-size:1.125rem;line-height:1.8rem;color:#6b7280;max-width:48rem;margin:0 auto 1.5rem;text-align:justify`
     : `${TEXT_LG};margin:0 0 1.5rem`;
-  const introMdCss = meta.heroStyle === 'sullurupeta'
+  const introMdCss = (meta.heroStyle === 'sullurupeta' || meta.heroStyle === 'resources')
     ? '<style>@media(min-width:768px){.prerender-hero-intro{font-size:1.125rem!important;line-height:1.8rem!important}}</style>'
+    : meta.heroStyle === 'serviceNetwork'
+    ? '<style>@media(min-width:768px){.prerender-hero-intro{font-size:1.125rem!important;line-height:1.9rem!important}}</style>'
+    : meta.heroStyle === 'luxury'
+    ? '<style>@media(min-width:640px){.prerender-hero-intro{font-size:1.125rem!important;line-height:1.8rem!important}}</style>'
+    : meta.heroStyle === 'contact'
+    ? '<style>@media(min-width:768px){.prerender-contact-h1{font-size:3rem!important;line-height:3.3rem!important}}</style>'
     : '';
   const fallback = `
       <div style="max-width:1280px;margin:0 auto;padding:1.5rem 1rem;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
@@ -696,7 +711,7 @@ function renderHtml(template, url, meta, hubBlock, today, opts = {}) {
           <img src="/city-cabs-logo-64.webp" alt="City Cabs Chennai" width="48" height="48" loading="eager" decoding="async" />
           <span style="font-size:1.125rem;font-weight:700;color:#1e3a5f">City Cabs Chennai</span>
         </div>
-        <h1 style="${h1Style}">${escHtml(meta.h1)}</h1>
+        <h1${meta.heroStyle === 'contact' ? ' class="prerender-contact-h1"' : ''} style="${h1Style}">${escHtml(meta.h1)}</h1>
         <p style="color:#6b7280;font-size:0.875rem;margin:0 0 1rem">Last updated: <time datetime="${today}">${today}</time></p>
         ${introMdCss}<p class="prerender-hero-intro" style="${introStyle}">${escHtml(meta.intro)}</p>
         ${highlightsList ? `<ul style="color:#374151;line-height:1.8;padding-left:1.25rem;margin:0 0 1.5rem">${highlightsList}</ul>` : ''}
@@ -840,6 +855,17 @@ export function prerenderPlugin() {
           const tgh = await ssrServer.ssrLoadModule('/src/data/travelGuideHero.ts');
           if (tgh.TRAVEL_GUIDE_HERO_INTRO) {
             STATIC_PAGE_META['/travel-guide'] = { ...STATIC_PAGE_META['/travel-guide'], intro: tgh.TRAVEL_GUIDE_HERO_INTRO, heroStyle: 'travelGuide' };
+          }
+          const sph = await ssrServer.ssrLoadModule('/src/data/staticPageHeroes.ts');
+          if (sph.CONTACT_HERO) {
+            STATIC_PAGE_META['/contact'] = { ...STATIC_PAGE_META['/contact'], h1: sph.CONTACT_HERO.h1, heroStyle: 'contact' };
+            STATIC_PAGE_META['/resources'] = { ...STATIC_PAGE_META['/resources'], h1: sph.RESOURCES_HERO.h1, intro: sph.RESOURCES_HERO_INTRO, heroStyle: 'resources' };
+            STATIC_PAGE_META['/luxury-car-rental-chennai'] = { ...STATIC_PAGE_META['/luxury-car-rental-chennai'], h1: sph.LUXURY_HERO.h1, intro: sph.LUXURY_HERO.intro, heroStyle: 'luxury' };
+          }
+          const snc = await ssrServer.ssrLoadModule('/src/data/serviceNetworkContent.ts');
+          if (snc.serviceNetworkContent?.hero) {
+            const H = snc.serviceNetworkContent.hero;
+            STATIC_PAGE_META['/service-network'] = { ...STATIC_PAGE_META['/service-network'], h1: H.h1, intro: H.lede, heroStyle: 'serviceNetwork' };
           }
           const hp = await ssrServer.ssrLoadModule('/src/data/sriCityHubPages.ts');
           for (const [slug, d] of Object.entries(hp.sriCityHubPages ?? {})) {
