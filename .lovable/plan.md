@@ -1,35 +1,83 @@
-# Generic static-page fallback: LCP audit (live site, 2026-09-29)
+# Gummidipoondi cluster: search, entity and service-area audit (2026-09-29)
 
-Audit only. No code was changed. The test used a 393x851 screen, a 4x slower CPU and 4G with a 150 ms delay per request. Each page was loaded on cabschennai.in once with scripts off and once with scripts on.
+Audit only. No code changed. Search data comes from your Google Search Console account (last 90 days, 2026-06-29 to 2026-09-26) and Google's stored index status for each URL. The page checks used the current built site.
 
-## 1. Results
+## 1. Headline finding
+**Google has not indexed /gummidipoondi yet.** Its status is "Discovered – currently not indexed": Google knows the URL from the sitemap but has never crawled it. That alone explains why the hub has no visibility. It is not a content, penalty or cannibalisation verdict. Google hasn't read the page yet.
 
-| Page | Server | Load, scripts off | First largest element | Final largest element | Swap after scripts run? | Class |
-|---|---:|---:|---|---|---|---|
-| /services | 434 ms | 618 ms | 1.00 s intro, 37,908 px² | **2.94 s** React intro, 57,630 px² (+52%) | Yes | STILL AFFECTED |
-| /routes | 259 ms | 573 ms | 1.08 s intro, 47,600 px² | **3.32 s** React paragraph, 138,263 px² (+190%) | Yes | STILL AFFECTED |
-| /locations | 179 ms | 606 ms | 1.02 s intro, 38,664 px² | **2.34 s** React intro, 47,736 px² (+23%) | Yes | STILL AFFECTED |
-| /cab-booking-chennai | 179 ms | 633 ms | 0.98 s intro, 43,928 px² | **2.26 s** React intro, 121,940 px² (+220%) | Yes | STILL AFFECTED |
-| /round-trip-taxi-chennai | 2,194 ms (one-off slow server reply) | 2,236 ms | 2.45 s intro, 43,928 px² | same | No, but it uses the same fallback (see below) | SAFE in this run, at risk |
-| /tariff (control) | 117 ms | 641 ms | 1.15 s intro, 68,352 px² | same | No | FIXED |
+## 2. Page-level status (Search Console)
 
-- **Prerender source:** for all five pages, the intro comes from the `STATIC_PAGE_META` description in `scripts/vite-plugin-prerender.mjs`. That is the generic fallback: no shared intro and no matching font style.
-- **React components:** ServicesPage.tsx, Routes page, Locations.tsx, the Cab Booking page and RoundTripTaxiChennai.tsx. Each one renders its own longer intro that differs from the fallback intro.
-- **Round-trip page:** the server was slow on this run, so the page only painted at 2.45 s. The React intro may have been below the viewport or not yet loaded within the 7 s test window. One run cannot rule the problem out.
+| URL | Index status | Last crawl | Impressions (90 d) | Clicks | Avg position | Google canonical | Sitemap |
+|---|---|---|---:|---:|---:|---|---|
+| /gummidipoondi | **Discovered, not indexed** | never | no reported data | 0 | n/a | none chosen | priority sitemap |
+| /chennai-to-gummidipoondi-taxi | Indexed | 2026-09-19 | 212 | 1 | 8.8 | self | long-tail sitemap |
+| /gummidipoondi-to-chennai-taxi | Indexed | **2026-07-19** (before recent fixes) | 38 | 0 | 12.7 | self | priority sitemap |
 
-## 2. Is the generic fallback still a problem?
-Yes. 4 of the 5 sample pages get a later, larger largest element 1.3 to 2.2 s after first paint. This is the same cause already fixed on /contact, /sri-city and the other fixed pages.
+Hub classification: **C. insufficiently discovered**. It may also be **E. too new**, since the hub was rebuilt recently. No sign of A, B or D, because the page has not been read.
 
-## 3. How many more pages need the fix
-`STATIC_PAGE_META` has 43 page entries, and 31 of them still use the description-only fallback. So about **31 pages** may need the fix, including the 5 above. The sample suggests most of them are affected. Each page is confirmed only once it is traced.
+## 3. Query coverage (only queries Google reported)
+- "gummidipoondi to sri city / sricity distance" (all variants): ~590 impressions, 1 click, position 7–8. **Google shows /sri-city**, not the hub.
+- "chennai airport to gummidipoondi (distance)": 16 impressions, position 9.5–11, shown on /airport-transfers.
+- "gummidipoondi (new) airport": 3 impressions, shown on the homepage.
+- No reported data for: Gummidipoondi taxi / cab / call taxi / local cab / SIPCOT taxi / industrial cab, or Gummidipoondi to Tada, Ponneri, Sullurupeta, Nellore, Tirupati or Tirumala. "No reported data" means low or no volume, or no ranking. It is not proof of zero searches.
+- The forward route page's 212 impressions have no query-level rows (Google hides low-volume queries), so I can't name them.
 
-## 4. Smallest possible fix (only if you approve a build)
-1. Change the prerender plugin once. For every fallback page, take the intro text and style from the same shared source the React page uses (extend `src/data/staticPageHeroes.ts`). The wording stays each page's current React text.
-2. Point each affected React page at that shared source. This changes where the text comes from, not what it says.
-3. Add one truth-audit check that fails whenever a `STATIC_PAGE_META` page has a prerender intro that differs from its React intro.
-4. Re-trace the 5 pages above plus /tariff, /contact, a locality page and a route page.
+The demand that exists right now is mostly **distance** searches (Gummidipoondi ↔ Sri City). /sri-city captures it, and that is a reasonable match, not harmful cannibalisation.
 
-No changes to pricing, SEO wording, robots, sitemaps, analytics or booking.
+## 4. Why the forward route does better than the hub and the reverse route
+- The forward route is indexed, recently crawled and linked from a blog post that Google indexed (its referring URL).
+- The hub has never been crawled, so it cannot compete.
+- The reverse route was last crawled 2026-07-19, so Google still holds an old version. Its 38 impressions at position 12.7 match that.
+- All three pages are linked from about 490 pages, but through sitewide navigation or footer blocks. Those count as weak signals. Very few contextual, in-text links point to the hub.
 
-## 5. Already-fixed page groups: no change needed
-/tariff was re-checked today and stays stable. These groups need no action: /contact, /service-network, /resources, /luxury-car-rental-chennai, /sri-city and its spokes, /sullurupeta, /travel-guide, /gummidipoondi, /airport-transfers, /drop-taxi-chennai, Chennai locality pages, RoutePageTemplate routes and fare pages.
+## 5. Physical presence and entity check
+
+| Location | What the code says | Classification |
+|---|---|---|
+| Gummidipoondi | "service area with a stationed fleet", and says 3 times that there is **no walk-in office, counter or taxi stand** | Stationed fleet / operating hub (owner-intended). **No office claim: correct** |
+| Ponneri | Destination (22 km, ₹1,000 / ₹1,600) and areaServed | Verified service area. The "stationed fleet" wording for Ponneri is **not** published: correct until confirmed |
+| Kavaraipettai, Elavur, Madharpakkam, Bypass | Geography along NH-16 only | Geographic context only: correct |
+| Thatchoor | **Not mentioned anywhere on the hub** | Not published: correct (unverified) |
+| SIPCOT / Manallur | Cited from public SIPCOT records; travel "to" these areas | Public fact plus service area: correct |
+| Voltas | "among them in public regulatory records", explicitly marked as a geographic/business reference only | Public fact. **Not presented as a client: correct** |
+| Sri City, Tada, Sullurupeta, Nellore | Destinations with fares | Owner-confirmed commercial facts |
+
+Schema:
+- The hub's structured data is a TaxiService and a Service, both with `provider` pointing to the existing organisation (`#organization`).
+- There is **no LocalBusiness node, no address and no Gummidipoondi phone number**.
+- The coordinates are labelled service-area context and are used only for a map link.
+- None of this says "we have an office here". It is correct.
+
+One gap: the page served before scripts run contains only the FAQ structured data. The TaxiService/Service data is added after scripts run, so Google sees it only if it renders the page.
+
+## 6. Fare check (hub versus official figures)
+Every figure below matches the official figures: Sullurupeta town and railway station 32 km at ₹2,200 / ₹3,300; Tirupati 114 km at ₹3,800 / ₹6,000; Tirumala 134 km at ₹4,200 / ₹6,600; Chennai and MAA ₹1,800 / ₹2,800; Sri City 32 km at ₹1,500 / ₹2,500; Tada 24 km; Ponneri 22 km at ₹1,000 / ₹1,600; Nellore 110 km at ₹3,800. None of the old figures (35 km railway station, ₹6,700, 140 km) appears on the hub. The official fare check already passes in the audit script.
+
+## 7. Nearby-area pages
+No new pages are justified today. There is no reported search demand for Kavaraipettai, Thatchoor, Elavur, the Bypass or Manallur as cab-booking searches, and there are no first-party facts that would make a page distinct. Pages built on those names would be doorway pages. Ponneri could justify a page later, but only once its stationed-fleet status is confirmed and there is demand. Keep all of them as context inside the hub.
+
+## 8. Answer-engine check
+The hub directly answers:
+- taxi availability
+- the Chennai fare
+- the MAA fare
+- Sri City
+- Tirupati and Tirumala
+- SIPCOT and Manallur
+- office versus stationed fleet (in its FAQ and visible text)
+
+It is also listed in llms.txt. The content is fine. The page just isn't indexed.
+
+## 9. Recommended next steps (smallest scope, if you approve a build)
+1. **You, in Search Console:** run URL Inspection → "Request indexing" on /gummidipoondi and /gummidipoondi-to-chennai-taxi. I can't do this through the API.
+2. Add 3–5 **in-text contextual links** to /gummidipoondi from pages Google already indexes and shows for Gummidipoondi searches: /sri-city (the "Gummidipoondi ↔ Sri City distance" answer), /airport-transfers (the MAA → Gummidipoondi row), /chennai-to-gummidipoondi-taxi and the blog post that already links the forward route. Use natural anchor text, with no new claims.
+3. On /sri-city, add one plain distance line for Gummidipoondi ↔ Sri City (32 km, already official) linking to the hub. That turns the ~590 existing impressions into a path to the hub.
+4. Include the TaxiService/Service structured data in the prerendered HTML of /gummidipoondi, so Google sees it without rendering the page.
+5. Move /chennai-to-gummidipoondi-taxi into the same priority sitemap as the other two pages (it is currently in the long-tail sitemap).
+
+No new pages, no LocalBusiness node, no office wording, no fare changes, and no claims about Thatchoor or Ponneri.
+
+## 10. What cannot be confirmed from here
+- Live Google rankings for queries with no reported data.
+- Maps / Business Profile visibility (Search Console covers web search only).
+- The cause of the delayed crawl beyond "discovered but not yet crawled". Google does not report a reason.
