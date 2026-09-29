@@ -351,16 +351,16 @@ const SriCity = () => {
     <>
       <SEOHead path="/sri-city" dateModified={today} />
       <Helmet>
-        <title>Chennai to Sri City Taxi ₹14/km | 24/7 Cab · Krea, Tada</title>
+        <title>Chennai to Sri City Taxi ₹15/km | 24/7 Cab · Krea, Tada</title>
         <meta
           name="description"
-          content="Sri City cab from Chennai ₹3,000 (90km, 2hrs). Daily corporate transfers, Krea University, Tada drop. Sedan/SUV ₹14/km. WhatsApp 84282 97982 · 24/7."
+          content="Sri City cab from Chennai ₹3,000 (90km, 2hrs). Daily corporate transfers, Krea University, Tada drop. Sedan ₹15/km, SUV ₹22/km. WhatsApp 84282 97982 · 24/7."
         />
         <meta
           name="keywords"
           content="chennai to sri city taxi, chennai to sri city cab, sri city corporate cab, sri city to chennai airport taxi, krea university cab, cabs in tada, tada to chennai taxi, sri city cab service, drop taxi sri city, chennai sri city distance"
         />
-        <meta property="og:title" content="Chennai to Sri City Taxi ₹14/km | 24/7 Cab · Krea, Tada" />
+        <meta property="og:title" content="Chennai to Sri City Taxi ₹15/km | 24/7 Cab · Krea, Tada" />
         <meta
           property="og:description"
           content="Chennai → Sri City cab ₹3,000. 90 km / 2 hrs. Daily corporate, Krea University, Tada drop. Sedan/SUV. WhatsApp 24/7."
@@ -828,7 +828,7 @@ const SriCity = () => {
                 <div className="border rounded p-4">
                   <p className="font-semibold">Chennai International Airport (MAA)</p>
                   <p className="text-xs text-muted-foreground mt-1">90 km · 2 hr 15 min via NH-16 + ORR</p>
-                  <p className="text-xs text-muted-foreground mt-2">Widest domestic &amp; international connectivity, best for long-haul, Middle East, South-East Asia and metro flights. Sedan ₹3,200 / SUV ₹4,500 all-inclusive.</p>
+                  <p className="text-xs text-muted-foreground mt-2">Widest domestic &amp; international connectivity, best for long-haul, Middle East, South-East Asia and metro flights. Sedan ₹3,000 / SUV ₹4,500 all-inclusive.</p>
                 </div>
                 <div className="border rounded p-4">
                   <p className="font-semibold">Tirupati International Airport (TIR / Renigunta)</p>
