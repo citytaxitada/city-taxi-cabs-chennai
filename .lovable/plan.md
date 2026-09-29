@@ -1,52 +1,32 @@
-# Soft 404 audit — findings (audit only, no changes made)
+# Bing "missing meta description + missing H1" — audit findings (no changes)
 
-Measured live on cabschennai.in on 2026-09-29, fetched as Googlebot.
+Measured live on cabschennai.in, 2026-09-29, fetched as Bingbot.
 
-## A. Current status of the 7 URLs
+## A. 5-page classification
 
-| URL | HTTP | Canonical | Robots | Title / H1 in raw HTML | Page-specific text before scripts run | Structured data | Status |
+| URL | HTTP | Canonical | Robots | Title | Meta description in raw HTML | H1 in raw HTML | Status |
 |---|---|---|---|---|---|---|---|
-| /tamil-nadu/nagapattinam | 200, no redirect | self | index,follow | yes / yes | about 8.2k chars (intro, facts, 4 FAQs) | 2 blocks | HISTORICALLY AFFECTED, NOW FIXED (medium confidence) |
-| /tamil-nadu/thoothukudi | 200 | self | index,follow | yes / yes | same template, about 8k chars | 2 | same as above |
-| /tamil-nadu/tenkasi | 200 | self | index,follow | yes / yes | same template | 2 | same as above |
-| /tamil-nadu/villupuram | 200 | self | index,follow | yes / yes | same template | 2 | same as above |
-| /drop-taxi-chennai | 200 | self | index,follow | yes / yes | about 10.7k chars | 2 | SAFE / NOT SOFT 404 (high confidence) |
-| /chennai-to-tada-taxi | 200 | self | index,follow | yes / yes | about 10.5k chars | 2 | SAFE / NOT SOFT 404 (high confidence) |
-| /book-reliable-cab-in-chennai | 200 (1.2 KB redirect page) | /cab-booking-chennai | noindex,follow | title only, no H1 | 114 chars: "Redirecting to…" | none | EXPECTED, NOT A DEFECT |
+| /tamil-nadu/chengalpattu | 200 | self | noindex, follow | Chengalpattu District Cab Service | yes | yes | HISTORICAL / ALREADY FIXED |
+| /tamil-nadu/krishnagiri | 200 | self | index, follow | Krishnagiri District Cab Service · 270 km from ₹4,900 | yes | yes | HISTORICAL / ALREADY FIXED |
+| /tamil-nadu/namakkal | 200 | self | noindex, follow | Namakkal District Cab Service · 380 km from ₹6,800 | yes | yes | HISTORICAL / ALREADY FIXED |
+| /tamil-nadu/namakkal/namakkal-town | 200 | self | noindex, follow | Namakkal Town Taxi, Namakkal District \| Chennai Cab | yes | yes | HISTORICAL / ALREADY FIXED |
+| /tamil-nadu/namakkal/kolli-hills | 200 (1.2 KB forwarding page) | /tamil-nadu/namakkal | noindex,follow | copies Namakkal | yes | no | SAFE (retired URL; missing H1 is expected) |
 
-None of the pages contains "not found" or "404" text.
+The four full pages each carry about 6.7–6.9k characters of page-specific text before scripts run. Title, description and H1 are in the server HTML, not added by scripts.
 
-## B. Family grouping
-- **Family A (districts):** all 4 pages come from the same district template and the same prerender output (about 49.4–49.6 KB, 212 internal links, identical layout). They share one outcome, so one conclusion covers all four.
-- **Family B (/drop-taxi-chennai)** and **Family C (/chennai-to-tada-taxi):** both have full, page-specific content in the raw HTML.
-- **Family D (/book-reliable-cab-in-chennai):** a retired URL. The site serves a small page that forwards to /cab-booking-chennai immediately and is marked noindex.
+## B. Shared implementation family
+- **District hubs** (Chengalpattu, Krishnagiri, Namakkal): same district template in `scripts/vite-plugin-prerender.mjs` (the `/tamil-nadu/:district` branch), hydrated by the dynamic Tamil Nadu district page.
+- **Taluk page** (Namakkal Town): same file, the `/tamil-nadu/:district/:taluk` branch. The code comment there records the original defect: these pages were never prerendered, so they served the homepage head. That's what Bing most likely crawled.
+- **Kolli Hills**: a retired town URL. It's served as a small noindex page that forwards to /tamil-nadu/namakkal, with a canonical pointing there.
 
-## C. Evidence and reasoning
-- **Families B and C:** full content, headings, FAQs, fares and structured data all appear before scripts run. Nothing would look empty to Google, so the 2026-09-22 verdict most likely reflects an older crawl.
-- **Family A:** each page returns 200 with a real heading, self-canonical and indexing allowed. But the page's own content is short: one paragraph, a line of facts, 4 FAQs. It sits inside roughly 5k+ characters of shared site-wide link lists that are identical on every district page, and Thoothukudi and Tenkasi have no distance or fare in their titles. Google isn't treating these as missing pages. The more likely reading is thin, near-duplicate pages within a set of template pages. That can still trigger "Soft 404" on the next crawl, so the risk is still plausible, not ruled out.
-- **Family D:** Google labels a "200 + instant forward + noindex" page as Soft 404 or "Page with redirect". That's the expected result for a retired URL and doesn't hurt the site. Only a real server-side 301 (a hosting-level rule) would clear the label.
+## C. Exact root cause
+- Bing's finding **doesn't reproduce** on the four full pages today.
+- The likely historical cause was that district and taluk URLs were missing from prerendering, so Bing saw the app shell or homepage fallback. That is already fixed.
+- Kolli Hills intentionally has no H1: it's a noindex page that forwards to /tamil-nadu/namakkal. It does have a meta description. Bing's "missing H1" there is harmless and would only go away with a real server-side 301.
+- Side observation, not a defect: Chengalpattu, Namakkal and Namakkal Town are deliberately **noindex**, following the existing policy on which Tamil Nadu pages are indexed. Bing may keep listing noindex pages in its recommendations; that doesn't need action.
 
-## D. Shared root cause
-- Nothing in the prerender system causes this across the site, and nothing reproduces as an empty page.
-- Family A has one common, template-level factor: little page-specific text compared with the shared boilerplate.
-- Separate side finding, not among the 7 URLs: a made-up missing URL (/zzz-nonexistent) also returns **200** instead of 404. Every mistyped or outdated link therefore looks like a Soft 404 to Google. This is a hosting limitation (Lovable serves the app shell for every path) and can't be changed from app code.
+## D. Overlap with the Google Soft 404 investigation
+Same district template family as the Soft 404 district pages. The Soft 404 concern was thin content; this Bing finding is outdated missing-head data. The district travel-facts change just built makes these pages richer too, but no extra fix is needed for Bing.
 
-## E. Already safe
-/drop-taxi-chennai, /chennai-to-tada-taxi.
-
-## F. Pages that may need a Build change
-Only Family A (4 district pages), and only if you want to lower the risk of a repeat verdict. No page needs an urgent fix.
-
-## G. Smallest possible Build scope (proposed, not started)
-One change to the district template, applied to all 4 pages together:
-- Add 2–3 district-specific facts to the prerendered page (key towns or pickup points, route or highway, travel-time notes), using only facts already in the project data.
-- Include the distance and starting fare in the title wherever canonical data exists; Thoothukudi and Tenkasi currently have none.
-
-After publishing, you run "Validate fix" in Search Console again. No changes to robots, sitemaps, canonicals, Check 47, fares or redirects.
-
-## H. No action needed
-/drop-taxi-chennai, /chennai-to-tada-taxi, /book-reliable-cab-in-chennai (the label is expected; leave it). You can restart validation for these now.
-
-## Limits
-- This measures today's live output. I couldn't retrieve the exact HTML Google fetched on 2026-09-22.
-- Search Console can take weeks to re-check pages.
+## E. Smallest possible Build scope
+None. No current common defect is proven. After the next publish, run "Request re-scan" in Bing Webmaster for Krishnagiri, the only indexable URL of the five. The others are noindex or retired and can be left alone.
