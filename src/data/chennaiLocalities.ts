@@ -206,15 +206,15 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "DLF Cybercity"
     ],
     popularRoutes: [
-      { destination: "Bangalore", distance: "330 km", fare: "₹6,400" },
-      { destination: "Vellore", distance: "130 km", fare: "₹2,600" },
-      { destination: "Tirupati", distance: "145 km", fare: "₹3,200" },
-      { destination: "Coimbatore", distance: "500 km", fare: "₹9,000" }
+      { destination: "Bangalore", distance: "350 km", fare: "₹6,500" },
+      { destination: "Vellore", distance: "140 km", fare: "₹2,500" },
+      { destination: "Tirupati", distance: "160 km", fare: "₹3,500" },
+      { destination: "Coimbatore", distance: "510 km", fare: "₹9,000" }
     ],
     faqs: [
-      { question: "What is the taxi fare from Porur to Bangalore?", answer: "One-way sedan fare is ₹6,200-7,000. Porur is on NH48, making it the fastest route to Bangalore (5-6 hours drive)." },
+      { question: "What is the taxi fare from Porur to Bangalore?", answer: "One-way sedan fare is ₹6,500 for the 350 km run. Porur is on NH48, making it the fastest route to Bangalore (about 6 hours drive)." },
       { question: "Is Porur a good pickup point for outstation trips?", answer: "Excellent! Porur Junction offers direct highway access to Bangalore, Vellore, and Tirupati without city traffic delays." },
-      { question: "Can I book a cab from Porur to Chennai Airport?", answer: "Yes, airport transfer from Porur costs ₹600-800. Takes 30-45 minutes depending on traffic." }
+      { question: "Can I book a cab from Porur to Chennai Airport?", answer: "{AIRPORT_ANSWER}" }
     ],
     latitude: 13.0382,
     longitude: 80.1565,
@@ -235,15 +235,15 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Mahabalipuram"
     ],
     popularRoutes: [
-      { destination: "Pondicherry", distance: "100-160 km", fare: "₹3,200" },
-      { destination: "Mahabalipuram", distance: "20-60 km", fare: "₹600-1,500" },
-      { destination: "Chennai Airport", distance: "20-40 km", fare: "₹700-1,200" },
-      { destination: "Auroville", distance: "120-150 km", fare: "₹2,800-3,500" }
+      { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" },
+      { destination: "Mahabalipuram", distance: "60 km", fare: "₹1,800" },
+      { destination: "Auroville", distance: "160 km", fare: "₹3,200" },
+      { destination: "Tirupati", distance: "160 km", fare: "₹3,500" }
     ],
     faqs: [
-      { question: "What is the cab fare from ECR to Pondicherry?", answer: "Sedan ₹3,200 all-inclusive from ECR pickup points such as Thiruvanmiyur. Scenic 2-3 hour drive along the coast." },
-      { question: "Can I book a cab for ECR beach hopping?", answer: "Yes! Book half-day or full-day packages for visiting multiple ECR beaches, resorts, and Crocodile Bank. Starting ₹2,500." },
-      { question: "Are cabs available from ECR resorts for airport transfers?", answer: "Yes, City Cabs serves all ECR resorts and beach properties. Pre-book for early morning or late night airport drops." }
+      { question: "What is the cab fare from ECR to Pondicherry?", answer: "Sedan ₹3,200 all-inclusive, quoted on the published Chennai–Pondicherry 150 km fare. ECR is a corridor, so the exact distance depends on your pickup point — Thiruvanmiyur, Uthandi, Muttukadu or Mahabalipuram — and the quote is confirmed against that reference point." },
+      { question: "Can I book a cab for ECR beach hopping?", answer: "Yes — half-day and full-day local rental packages cover multiple ECR beaches, resorts and Crocodile Bank. The 4 hr / 40 km package is ₹1,300 sedan and ₹2,000 SUV; the 8 hr / 80 km package is ₹2,300 sedan and ₹3,400 SUV." },
+      { question: "Are cabs available from ECR resorts for airport transfers?", answer: "{AIRPORT_ANSWER} City Cabs serves all ECR resorts and beach properties; pre-book for early morning or late night drops." }
     ],
     latitude: 12.8352,
     longitude: 80.2411,
@@ -560,14 +560,14 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Koot Road"
     ],
     popularRoutes: [
-      { destination: "Chennai Airport", distance: "13 km", fare: "₹500" },
-      { destination: "Pondicherry", distance: "145 km", fare: "₹3,200" },
-      { destination: "Mahabalipuram", distance: "35 km", fare: "₹950" },
-      { destination: "Tirupati", distance: "145 km", fare: "₹3,500" }
+      { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" },
+      { destination: "Mahabalipuram", distance: "60 km", fare: "₹1,800" },
+      { destination: "Tirupati", distance: "160 km", fare: "₹3,500" },
+      { destination: "Bangalore", distance: "350 km", fare: "₹6,500" }
     ],
     faqs: [
       { question: "How to book a cab from Pallikaranai?", answer: "Call +91 8428297982 or book online. Doorstep pickup from all Pallikaranai areas." },
-      { question: "What is the airport taxi fare from Pallikaranai?", answer: "Airport transfer ₹450-600. 20-25 minute journey via Velachery." },
+      { question: "What is the airport taxi fare from Pallikaranai?", answer: "{AIRPORT_ANSWER}" },
       { question: "Are cabs available for early morning airport drops?", answer: "Yes, City Cabs operates 24/7. Pre-book for 3 AM, 4 AM pickups." }
     ],
     latitude: 12.9383,
