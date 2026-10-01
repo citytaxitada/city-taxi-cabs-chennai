@@ -14,21 +14,21 @@ sricity-to-chennai-taxi,FAQ10,How long does the Sri City to MAA drive take?,48,5
 sricity-to-chennai-taxi,FAQ11,Which MAA terminal does the driver drop at for international,38,5,no,no,yes,90,yes,
 sricity-to-chennai-taxi,FAQ12,Is the airport fare the same from Krea University and every ,43,5,yes,yes,yes,90,yes,
 sricity-to-chennai-taxi,FAQ13,Do you track my incoming flight for Sri City airport pickup?,40,5,yes,no,no,80,yes,
-gummidipoondi-to-chennai-taxi,P0,About this route,193,4,yes,yes,yes,93,yes,long-form intro
+gummidipoondi-to-chennai-taxi,P0,About this route,184,4,yes,yes,yes,91,yes,long-form intro
 gummidipoondi-to-chennai-taxi,P1,Best time to travel,77,4,yes,yes,yes,80,yes,high extractability
-gummidipoondi-to-chennai-taxi,FAQ1,What is the cab fare from Gummidipoondi to Chennai?,50,5,no,yes,yes,90,yes,
-gummidipoondi-to-chennai-taxi,FAQ2,Can I get pickup from Gummidipoondi SIPCOT factories?,51,5,yes,no,yes,90,yes,
+gummidipoondi-to-chennai-taxi,FAQ1,What is the cab fare from Gummidipoondi to Chennai?,55,5,no,yes,yes,90,yes,
+gummidipoondi-to-chennai-taxi,FAQ2,Can I get pickup from Gummidipoondi SIPCOT factories?,40,5,yes,no,yes,90,yes,
 gummidipoondi-to-chennai-taxi,FAQ3,Do you drop at Chennai International Airport (MAA)?,48,5,yes,yes,yes,90,yes,
 gummidipoondi-to-chennai-taxi,FAQ4,Is there a fixed monthly contract for daily commuters?,43,5,yes,yes,no,80,yes,
 gummidipoondi-to-chennai-taxi,FAQ5,Can I book at short notice for late-night travel?,38,5,no,yes,yes,90,yes,
-gummidipoondi-to-chennai-taxi,FAQ6,Do you offer GST invoice for SIPCOT corporate booking?,35,5,yes,yes,no,80,yes,
+gummidipoondi-to-chennai-taxi,FAQ6,Do you offer GST invoice for SIPCOT corporate booking?,26,5,yes,yes,no,80,yes,
 gummidipoondi-to-chennai-taxi,FAQ7,How long does the Gummidipoondi to Chennai drive take?,51,5,no,no,yes,90,yes,
 gummidipoondi-to-chennai-taxi,FAQ8,How much does a Gummidipoondi to Chennai Airport taxi cost?,43,5,no,yes,yes,90,yes,
 gummidipoondi-to-chennai-taxi,FAQ9,How long does the Gummidipoondi to MAA drive take?,53,5,no,yes,yes,90,yes,
 gummidipoondi-to-chennai-taxi,FAQ10,Which MAA terminal will the driver drop me at?,72,3,no,no,yes,70,yes,
 gummidipoondi-to-chennai-taxi,FAQ11,Do you track my incoming flight for airport pickup?,56,5,yes,no,yes,90,yes,
 gummidipoondi-to-chennai-taxi,FAQ12,Is the Gummidipoondi to MAA fare the same for early morning ,46,5,no,no,yes,90,yes,
-gummidipoondi-to-chennai-taxi,FAQ13,Is the airport fare the same from Kavaraipettai and Elavur p,31,5,yes,no,yes,90,yes,
+gummidipoondi-to-chennai-taxi,FAQ13,Can I book an airport pickup from Kavaraipettai and Elavur?,29,5,yes,yes,yes,90,yes,
 sullurupeta-to-chennai-taxi,P0,About this route,23,3,yes,yes,no,59,yes,long-form intro
 sullurupeta-to-chennai-taxi,P1,Best time to travel,46,4,yes,yes,yes,80,yes,high extractability
 sullurupeta-to-chennai-taxi,FAQ1,What is the taxi fare from Sullurupeta to Chennai?,39,5,no,yes,yes,90,yes,

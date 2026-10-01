@@ -1,6 +1,6 @@
 # Locations & Tamil Nadu — AI Search Engineering Audit v1.0
 
-_Generated 2026-09-24. Scope: `/locations` + 30 `/chennai/*` localities + `/tamil-nadu` + 34 indexable district hubs. Audit-only — zero source mutations._
+_Generated 2026-10-01. Scope: `/locations` + 30 `/chennai/*` localities + `/tamil-nadu` + 34 indexable district hubs. Audit-only — zero source mutations._
 
 ## URL universe
 

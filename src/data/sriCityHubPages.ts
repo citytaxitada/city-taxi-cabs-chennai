@@ -105,11 +105,13 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     slug: "sri-city-employee-transport",
     title: "Sri City Employee Transport | SEZ Shift Cab · Monthly Contract",
     description:
-      "Sri City SEZ employee shift transport — sedans, SUVs, 12-seater Tempo Travellers. Monthly contract, GST billing, female-safe protocol. Kimberly-Clark, Daikin, Isuzu, Krea.",
+      "Sri City SEZ employee shift transport — sedans, SUVs, 12-seater Tempo Travellers. Monthly contract, GST billing, female-safe protocol for staff travelling to SEZ plants.",
     h1: "Sri City SEZ Employee Transport",
     badges: ["Monthly Contract", "Shift Logistics", "Female-Safe", "GST Billed"],
+    // Named companies describe the SEZ campuses we drive employees and
+    // visitors to — they are location context, not client contracts.
     intro:
-      "We operate dedicated employee transport for Sri City SEZ tenants — Kimberly-Clark, Daikin, Isuzu, Kellogg's, Mondelez, Colgate-Palmolive and Krea University. Sedans, SUVs and 12-seater Tempo Travellers run general and night shifts across Tada, Naidupet, Sullurupeta and Sri City housing with monthly billing and GST invoicing.",
+      "We run employee shift transport for staff and visitors travelling to and from the Sri City SEZ, including the campuses of tenants such as Kimberly-Clark, Daikin, Isuzu, Kellogg's, Mondelez, Colgate-Palmolive and Krea University (named here as destinations within the SEZ, not as contracted clients). Sedans, SUVs and 12-seater Tempo Travellers run general and night shifts across Tada, Naidupet, Sullurupeta and Sri City housing with monthly billing and GST invoicing.",
     highlights: [
       { label: "Fleet Size", value: "30+ vehicles" },
       { label: "Shift Types", value: "General / 2-shift / 3-shift / Night" },
@@ -138,7 +140,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     ],
     faqs: [
       { q: "What is the minimum monthly commitment?", a: "30 trips per month. Below that, hourly local rental packages are more cost-effective." },
-      { q: "Do you support 3-shift rotating schedules?", a: "Yes — including Kimberly-Clark-style 3×8 schedules. Drivers are rotated to comply with statutory rest hours." },
+      { q: "Do you support 3-shift rotating schedules?", a: "Yes — including 3×8 rotating schedules common at Sri City SEZ plants. Drivers are rotated to comply with statutory rest hours." },
       { q: "Is GST invoicing included?", a: "Yes. Monthly consolidated GST invoice with trip-level appendix is delivered by the 5th of each month." },
     ],
     ctaLabel: "Request Employee Transport Quote",

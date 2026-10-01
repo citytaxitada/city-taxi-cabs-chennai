@@ -34,12 +34,12 @@ export const chennaiLocalities: ChennaiLocality[] = [
     popularRoutes: [
       { destination: "Tirupati", distance: "160 km", fare: "₹3,500" },
       { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" },
-      { destination: "Bangalore", distance: "350 km", fare: "₹6,800" },
-      { destination: "Vellore", distance: "145 km", fare: "₹2,800" }
+      { destination: "Bangalore", distance: "350 km", fare: "₹6,500" },
+      { destination: "Vellore", distance: "140 km", fare: "₹2,500" }
     ],
     faqs: [
-      { question: "How to book a cab from Anna Nagar to Chennai Airport?", answer: "Book online or call +91 8428297982. Airport transfer from Anna Nagar costs ₹800-1200 depending on vehicle type. Doorstep pickup available 24/7." },
-      { question: "What is the taxi fare from Anna Nagar to Tirupati?", answer: "One-way sedan fare is ₹3,500-4,000. SUV costs ₹6,500-7,500. Toll and parking extra. Book through City Cabs for transparent pricing." },
+      { question: "How to book a cab from Anna Nagar to Chennai Airport?", answer: "{AIRPORT_ANSWER} Book online or call +91 8428297982 for doorstep pickup." },
+      { question: "What is the taxi fare from Anna Nagar to Tirupati?", answer: "One-way sedan fare is ₹3,500. SUV (Ertiga/Carens) is ₹5,800. Toll, AP permit and driver bata apply as stated at booking." },
       { question: "Are outstation cabs available 24/7 in Anna Nagar?", answer: "Yes, City Cabs operates 24/7 in Anna Nagar with sedans, SUVs, and Maxi Cabs. Early morning and late night pickups available." }
     ],
     latitude: 13.0850,
@@ -90,14 +90,14 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Theosophical Society"
     ],
     popularRoutes: [
-      { destination: "Mahabalipuram", distance: "55 km", fare: "₹1,400" },
-      { destination: "Pondicherry", distance: "145 km", fare: "₹3,200" },
-      { destination: "Yelagiri", distance: "230 km", fare: "₹4,500" },
-      { destination: "Chennai Airport", distance: "18 km", fare: "₹700" }
+      { destination: "Mahabalipuram", distance: "60 km", fare: "₹1,800" },
+      { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" },
+      { destination: "Yelagiri", distance: "230 km", fare: "₹4,200" },
+      { destination: "Tirupati", distance: "160 km", fare: "₹3,500" }
     ],
     faqs: [
-      { question: "How to get a cab from Adyar to Chennai Airport?", answer: "Book City Cabs for reliable airport transfers. Fare: ₹600-900. Pre-book to ensure timely pickup. Flight tracking available." },
-      { question: "What is the taxi fare from Adyar to Mahabalipuram?", answer: "One-way sedan fare is ₹1,400-1,800. Perfect for day trips. ECR route offers scenic ocean views." },
+      { question: "How to get a cab from Adyar to Chennai Airport?", answer: "{AIRPORT_ANSWER} Pre-book to ensure timely pickup. Flight tracking available." },
+      { question: "What is the taxi fare from Adyar to Mahabalipuram?", answer: "One-way sedan fare is ₹1,800 for the 60 km run. Perfect for day trips. ECR route offers scenic ocean views." },
       { question: "Are there cabs available for early morning trips from Adyar?", answer: "Yes, City Cabs operates 24/7. Early morning pickups at 3 AM, 4 AM available for temple visits and airport drops." }
     ],
     latitude: 13.0067,
@@ -119,13 +119,13 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Vijayanagar"
     ],
     popularRoutes: [
-      { destination: "Chennai Airport", distance: "12 km", fare: "₹500" },
-      { destination: "Pondicherry", distance: "155 km", fare: "₹3,200" },
-      { destination: "Bangalore", distance: "340 km", fare: "₹6,600" },
-      { destination: "Ooty", distance: "530 km", fare: "₹9,500" }
+      { destination: "Mahabalipuram", distance: "60 km", fare: "₹1,800" },
+      { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" },
+      { destination: "Bangalore", distance: "350 km", fare: "₹6,500" },
+      { destination: "Ooty", distance: "560 km", fare: "₹10,000" }
     ],
     faqs: [
-      { question: "What is the cab fare from Velachery to Chennai Airport?", answer: "Airport transfer from Velachery costs ₹400-600 for sedan, ₹700-900 for SUV. Quick 20-30 minute journey." },
+      { question: "What is the cab fare from Velachery to Chennai Airport?", answer: "{AIRPORT_ANSWER}" },
       { question: "Can I get a corporate cab booking from Velachery?", answer: "Yes, City Cabs offers corporate accounts with monthly billing, dedicated relationship managers, and priority booking for IT companies." },
       { question: "Are SUV cabs available in Velachery for family trips?", answer: "Yes, 7-seater SUVs (Innova, Crysta) and 12-seater Tempo Travellers available. Perfect for family outstation trips." }
     ],
@@ -206,15 +206,15 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "DLF Cybercity"
     ],
     popularRoutes: [
-      { destination: "Bangalore", distance: "330 km", fare: "₹6,400" },
-      { destination: "Vellore", distance: "130 km", fare: "₹2,600" },
-      { destination: "Tirupati", distance: "145 km", fare: "₹3,200" },
-      { destination: "Coimbatore", distance: "500 km", fare: "₹9,000" }
+      { destination: "Bangalore", distance: "350 km", fare: "₹6,500" },
+      { destination: "Vellore", distance: "140 km", fare: "₹2,500" },
+      { destination: "Tirupati", distance: "160 km", fare: "₹3,500" },
+      { destination: "Coimbatore", distance: "510 km", fare: "₹9,000" }
     ],
     faqs: [
-      { question: "What is the taxi fare from Porur to Bangalore?", answer: "One-way sedan fare is ₹6,200-7,000. Porur is on NH48, making it the fastest route to Bangalore (5-6 hours drive)." },
+      { question: "What is the taxi fare from Porur to Bangalore?", answer: "One-way sedan fare is ₹6,500 for the 350 km run. Porur is on NH48, making it the fastest route to Bangalore (about 6 hours drive)." },
       { question: "Is Porur a good pickup point for outstation trips?", answer: "Excellent! Porur Junction offers direct highway access to Bangalore, Vellore, and Tirupati without city traffic delays." },
-      { question: "Can I book a cab from Porur to Chennai Airport?", answer: "Yes, airport transfer from Porur costs ₹600-800. Takes 30-45 minutes depending on traffic." }
+      { question: "Can I book a cab from Porur to Chennai Airport?", answer: "{AIRPORT_ANSWER}" }
     ],
     latitude: 13.0382,
     longitude: 80.1565,
@@ -235,15 +235,15 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Mahabalipuram"
     ],
     popularRoutes: [
-      { destination: "Pondicherry", distance: "100-160 km", fare: "₹3,200" },
-      { destination: "Mahabalipuram", distance: "20-60 km", fare: "₹600-1,500" },
-      { destination: "Chennai Airport", distance: "20-40 km", fare: "₹700-1,200" },
-      { destination: "Auroville", distance: "120-150 km", fare: "₹2,800-3,500" }
+      { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" },
+      { destination: "Mahabalipuram", distance: "60 km", fare: "₹1,800" },
+      { destination: "Auroville", distance: "160 km", fare: "₹3,200" },
+      { destination: "Tirupati", distance: "160 km", fare: "₹3,500" }
     ],
     faqs: [
-      { question: "What is the cab fare from ECR to Pondicherry?", answer: "Sedan ₹3,200 all-inclusive from ECR pickup points such as Thiruvanmiyur. Scenic 2-3 hour drive along the coast." },
-      { question: "Can I book a cab for ECR beach hopping?", answer: "Yes! Book half-day or full-day packages for visiting multiple ECR beaches, resorts, and Crocodile Bank. Starting ₹2,500." },
-      { question: "Are cabs available from ECR resorts for airport transfers?", answer: "Yes, City Cabs serves all ECR resorts and beach properties. Pre-book for early morning or late night airport drops." }
+      { question: "What is the cab fare from ECR to Pondicherry?", answer: "Sedan ₹3,200 all-inclusive, quoted on the published Chennai–Pondicherry 150 km fare. ECR is a corridor, so the exact distance depends on your pickup point — Thiruvanmiyur, Uthandi, Muttukadu or Mahabalipuram — and the quote is confirmed against that reference point." },
+      { question: "Can I book a cab for ECR beach hopping?", answer: "Yes — half-day and full-day local rental packages cover multiple ECR beaches, resorts and Crocodile Bank. The 4 hr / 40 km package is ₹1,300 sedan and ₹2,000 SUV; the 8 hr / 80 km package is ₹2,300 sedan and ₹3,400 SUV." },
+      { question: "Are cabs available from ECR resorts for airport transfers?", answer: "{AIRPORT_ANSWER} City Cabs serves all ECR resorts and beach properties; pre-book for early morning or late night drops." }
     ],
     latitude: 12.8352,
     longitude: 80.2411,
@@ -560,14 +560,14 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Koot Road"
     ],
     popularRoutes: [
-      { destination: "Chennai Airport", distance: "13 km", fare: "₹500" },
-      { destination: "Pondicherry", distance: "145 km", fare: "₹3,200" },
-      { destination: "Mahabalipuram", distance: "35 km", fare: "₹950" },
-      { destination: "Tirupati", distance: "145 km", fare: "₹3,500" }
+      { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" },
+      { destination: "Mahabalipuram", distance: "60 km", fare: "₹1,800" },
+      { destination: "Tirupati", distance: "160 km", fare: "₹3,500" },
+      { destination: "Bangalore", distance: "350 km", fare: "₹6,500" }
     ],
     faqs: [
       { question: "How to book a cab from Pallikaranai?", answer: "Call +91 8428297982 or book online. Doorstep pickup from all Pallikaranai areas." },
-      { question: "What is the airport taxi fare from Pallikaranai?", answer: "Airport transfer ₹450-600. 20-25 minute journey via Velachery." },
+      { question: "What is the airport taxi fare from Pallikaranai?", answer: "{AIRPORT_ANSWER}" },
       { question: "Are cabs available for early morning airport drops?", answer: "Yes, City Cabs operates 24/7. Pre-book for 3 AM, 4 AM pickups." }
     ],
     latitude: 12.9383,
@@ -647,15 +647,15 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Pallavaram Junction"
     ],
     popularRoutes: [
-      { destination: "Chennai Airport", distance: "5 km", fare: "₹300" },
-      { destination: "Pondicherry", distance: "145 km", fare: "₹3,200" },
-      { destination: "Tirupati", distance: "130 km", fare: "₹3,200" },
-      { destination: "Madurai", distance: "450 km", fare: "₹8,500" }
+      { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" },
+      { destination: "Tirupati", distance: "160 km", fare: "₹3,500" },
+      { destination: "Madurai", distance: "460 km", fare: "₹8,500" },
+      { destination: "Kanchipuram", distance: "75 km", fare: "₹2,200" }
     ],
     faqs: [
-      { question: "What is the airport fare from Chromepet?", answer: "Just ₹250-350! Chromepet is very close to Chennai Airport. 10-15 minute ride." },
+      { question: "What is the airport fare from Chromepet?", answer: "{AIRPORT_ANSWER}" },
       { question: "Are cabs available from Chromepet Railway Station?", answer: "Yes, train arrival pickups available. Pre-book with train number for guaranteed pickup." },
-      { question: "Can I book a cab from Chromepet to Madurai?", answer: "Yes, one-way sedan fare ₹8,500-9,500. 7-8 hour journey via NH44." }
+      { question: "Can I book a cab from Chromepet to Madurai?", answer: "Yes, one-way sedan fare ₹8,500 for the 460 km journey, about 7.5 hours via NH44." }
     ],
     latitude: 12.9516,
     longitude: 80.1416,
@@ -707,14 +707,14 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Sterling Road"
     ],
     popularRoutes: [
-      { destination: "Chennai Airport", distance: "15 km", fare: "₹550" },
+      { destination: "Vellore", distance: "140 km", fare: "₹2,500" },
       { destination: "Tirupati", distance: "160 km", fare: "₹3,500" },
-      { destination: "Bangalore", distance: "350 km", fare: "₹6,700" },
+      { destination: "Bangalore", distance: "350 km", fare: "₹6,500" },
       { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" }
     ],
     faqs: [
-      { question: "Are cabs available at Egmore Railway Station?", answer: "Yes, City Cabs provides train arrival pickups 24/7. Pre-book with train number for guaranteed service." },
-      { question: "What is the fare from Egmore to Chennai Airport?", answer: "Airport transfer ₹500-650. Takes 30-40 minutes via Anna Salai." },
+      { question: "Are cabs available at Egmore Railway Station?", answer: "Yes, City Cabs provides train arrival pickups 24/7. Pre-book with train number for guaranteed service. Cabs wait on the Gandhi Irwin Road side outside the main station entrance; share your train number and arrival platform so the driver can meet you at the correct exit gate." },
+      { question: "What is the fare from Egmore to Chennai Airport?", answer: "{AIRPORT_ANSWER} Pickup is from the Gandhi Irwin Road exit of Chennai Egmore station." },
       { question: "Can I book outstation cabs from Egmore?", answer: "Yes, all outstation destinations available. Egmore has excellent highway connectivity." }
     ],
     latitude: 13.0732,

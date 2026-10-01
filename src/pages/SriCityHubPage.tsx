@@ -74,6 +74,24 @@ const SriCityHubPage = () => {
         target: "https://cabschennai.in/#booking",
         result: { "@type": "Reservation", name: data.h1 },
       },
+      // Corporate employee transport is a distinct service offering; added
+      // only on that spoke so no other hub duplicates the node.
+      ...(data.slug === "sri-city-employee-transport"
+        ? [{
+            "@type": "Service",
+            "@id": `${canonical}#service`,
+            serviceType: "Corporate Employee Transport",
+            name: "Sri City SEZ Corporate Employee Transport",
+            description:
+              "Monthly-contract shift transport for employees and visitors travelling to and from Sri City SEZ plants, in sedans, SUVs and 12-seater Tempo Travellers.",
+            provider: { "@id": "https://cabschennai.in/#organization" },
+            areaServed: [
+              { "@type": "City", name: "Sri City" },
+              { "@type": "Place", name: "Tada, Naidupet, Sullurupeta" },
+            ],
+            url: canonical,
+          }]
+        : []),
     ],
   };
 

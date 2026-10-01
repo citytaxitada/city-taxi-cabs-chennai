@@ -20,6 +20,7 @@ import LocalityAirportDistance from "@/components/locality/LocalityAirportDistan
 import LocalityKnowledgeBlock from "@/components/locality/LocalityKnowledgeBlock";
 import { getLocalityKnowledge } from "@/data/localityKnowledge";
 import { serializeGraph } from "@/lib/schemaSerializer";
+import { getLocalityAirportFacts, resolveLocalityTokens } from "@/data/localityAirportFacts";
 const Footer = lazy(() => import("@/components/Footer"));
 
 const LocalityPage = () => {
@@ -30,6 +31,20 @@ const LocalityPage = () => {
   if (!locality) {
     return <Navigate to="/locations" replace />;
   }
+
+  // Canonical airport facts — the ONLY source for this page's airport
+  // distance/fare claims (visible copy, FAQs, JSON-LD and prerendered HTML).
+  const airportFacts = getLocalityAirportFacts(
+    locality.name,
+    locality.latitude,
+    locality.longitude,
+    locality.slug,
+  );
+  const faqs = locality.faqs.map((f) => ({
+    question: f.question,
+    answer: resolveLocalityTokens(f.answer, airportFacts),
+  }));
+
 
   const schemaMarkup = {
     "@context": "https://schema.org",
@@ -117,7 +132,7 @@ const LocalityPage = () => {
       {
         "@type": "FAQPage",
         "@id": `https://cabschennai.in/chennai/${locality.slug}#faq`,
-        "mainEntity": locality.faqs.map(faq => ({
+        "mainEntity": faqs.map(faq => ({
           "@type": "Question",
           "name": faq.question,
           "acceptedAnswer": {
@@ -214,8 +229,14 @@ const LocalityPage = () => {
                   Cab Service in <span className="text-primary">{locality.name}</span>, Chennai
                 </h1>
                 
-                <p className="text-lg text-muted-foreground mb-6">
+                <p className="text-lg text-muted-foreground mb-4">
                   {locality.description}
+                </p>
+
+                {/* Answer-first canonical airport answer — identical string in
+                    the prerendered HTML, the airport card and the FAQ. */}
+                <p className="text-base font-medium mb-6" data-airport-answer="">
+                  {airportFacts.answer}
                 </p>
 
                 <div className="flex flex-wrap gap-3">
@@ -274,6 +295,7 @@ const LocalityPage = () => {
             localityName={locality.name}
             latitude={locality.latitude}
             longitude={locality.longitude}
+            slug={locality.slug}
           />
 
 
@@ -398,7 +420,7 @@ const LocalityPage = () => {
                 Frequently Asked Questions
               </h2>
               <Accordion type="single" collapsible className="w-full">
-                {locality.faqs.map((faq, idx) => (
+                {faqs.map((faq, idx) => (
                   <AccordionItem key={idx} value={`faq-${idx}`}>
                     <AccordionTrigger className="text-left">
                       {faq.question}
