@@ -1010,13 +1010,25 @@ export function prerenderPlugin() {
               `${loc.name} Cab Service | Chennai Airport Taxi`,
               `${loc.name} Cab Service Chennai`,
             ].find(t => t.length <= 60) || `${loc.name} Cab Service`;
+            // Canonical airport facts — SAME module the React page uses, so
+            // the static and hydrated primary answers are byte-identical.
+            const af = localityAirportFacts.getLocalityAirportFacts(
+              loc.name, loc.latitude, loc.longitude, loc.slug,
+            );
             meta = {
               title: localityTitle,
               description: `Book cabs from ${loc.name}, Chennai. Airport drops, outstation to ${loc.name === 'Tambaram' ? 'Tirupati & Pondicherry' : 'Tirupati, Pondicherry, Bangalore'}. Doorstep pickup, 24/7 service. Sedan, SUV, Tempo.`.slice(0, 160),
               h1: `Cab Service in ${loc.name}, Chennai`,
               intro: loc.description,
+              answers: [{
+                heading: `${loc.name} to Chennai Airport (MAA) — distance, time and fare`,
+                answer: af.answer,
+              }],
               highlights: loc.pickupPoints,
-              faqs: loc.faqs,
+              faqs: loc.faqs.map(f => ({
+                question: f.question,
+                answer: localityAirportFacts.resolveLocalityTokens(f.answer, af),
+              })),
             };
           }
         } else if (pathname.startsWith('/tamil-nadu/') && pathname.split('/').length === 3) {
