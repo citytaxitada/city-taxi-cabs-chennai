@@ -647,15 +647,15 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Pallavaram Junction"
     ],
     popularRoutes: [
-      { destination: "Chennai Airport", distance: "5 km", fare: "₹300" },
-      { destination: "Pondicherry", distance: "145 km", fare: "₹3,200" },
-      { destination: "Tirupati", distance: "130 km", fare: "₹3,200" },
-      { destination: "Madurai", distance: "450 km", fare: "₹8,500" }
+      { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" },
+      { destination: "Tirupati", distance: "160 km", fare: "₹3,500" },
+      { destination: "Madurai", distance: "460 km", fare: "₹8,500" },
+      { destination: "Kanchipuram", distance: "75 km", fare: "₹2,200" }
     ],
     faqs: [
-      { question: "What is the airport fare from Chromepet?", answer: "Just ₹250-350! Chromepet is very close to Chennai Airport. 10-15 minute ride." },
+      { question: "What is the airport fare from Chromepet?", answer: "{AIRPORT_ANSWER}" },
       { question: "Are cabs available from Chromepet Railway Station?", answer: "Yes, train arrival pickups available. Pre-book with train number for guaranteed pickup." },
-      { question: "Can I book a cab from Chromepet to Madurai?", answer: "Yes, one-way sedan fare ₹8,500-9,500. 7-8 hour journey via NH44." }
+      { question: "Can I book a cab from Chromepet to Madurai?", answer: "Yes, one-way sedan fare ₹8,500 for the 460 km journey, about 7.5 hours via NH44." }
     ],
     latitude: 12.9516,
     longitude: 80.1416,
@@ -707,14 +707,14 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Sterling Road"
     ],
     popularRoutes: [
-      { destination: "Chennai Airport", distance: "15 km", fare: "₹550" },
+      { destination: "Vellore", distance: "140 km", fare: "₹2,500" },
       { destination: "Tirupati", distance: "160 km", fare: "₹3,500" },
-      { destination: "Bangalore", distance: "350 km", fare: "₹6,700" },
+      { destination: "Bangalore", distance: "350 km", fare: "₹6,500" },
       { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" }
     ],
     faqs: [
-      { question: "Are cabs available at Egmore Railway Station?", answer: "Yes, City Cabs provides train arrival pickups 24/7. Pre-book with train number for guaranteed service." },
-      { question: "What is the fare from Egmore to Chennai Airport?", answer: "Airport transfer ₹500-650. Takes 30-40 minutes via Anna Salai." },
+      { question: "Are cabs available at Egmore Railway Station?", answer: "Yes, City Cabs provides train arrival pickups 24/7. Pre-book with train number for guaranteed service. Cabs wait on the Gandhi Irwin Road side outside the main station entrance; share your train number and arrival platform so the driver can meet you at the correct exit gate." },
+      { question: "What is the fare from Egmore to Chennai Airport?", answer: "{AIRPORT_ANSWER} Pickup is from the Gandhi Irwin Road exit of Chennai Egmore station." },
       { question: "Can I book outstation cabs from Egmore?", answer: "Yes, all outstation destinations available. Egmore has excellent highway connectivity." }
     ],
     latitude: 13.0732,
