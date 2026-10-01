@@ -20,8 +20,8 @@ const SYNCED = [
 ];
 
 const slabFareFor = (km: number, vehicle: "sedan" | "suv") => {
-  const slab = AIRPORT_SLABS.find((s) => km <= s.maxKm) ?? AIRPORT_SLABS[AIRPORT_SLABS.length - 1];
-  return vehicle === "sedan" ? slab.sedan : slab.suv;
+  const slabs = AIRPORT_SLABS[vehicle];
+  return (slabs.find((s) => km <= s.maxKm) ?? slabs[slabs.length - 1]).price;
 };
 
 describe("locality airport facts are canonical", () => {
