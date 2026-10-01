@@ -229,8 +229,14 @@ const LocalityPage = () => {
                   Cab Service in <span className="text-primary">{locality.name}</span>, Chennai
                 </h1>
                 
-                <p className="text-lg text-muted-foreground mb-6">
+                <p className="text-lg text-muted-foreground mb-4">
                   {locality.description}
+                </p>
+
+                {/* Answer-first canonical airport answer — identical string in
+                    the prerendered HTML, the airport card and the FAQ. */}
+                <p className="text-base font-medium mb-6" data-airport-answer="">
+                  {airportFacts.answer}
                 </p>
 
                 <div className="flex flex-wrap gap-3">
@@ -289,6 +295,7 @@ const LocalityPage = () => {
             localityName={locality.name}
             latitude={locality.latitude}
             longitude={locality.longitude}
+            slug={locality.slug}
           />
 
 
