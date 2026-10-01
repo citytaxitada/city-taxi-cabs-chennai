@@ -834,6 +834,7 @@ export function prerenderPlugin() {
 
       // Use Vite's own ssr loader to import .ts data sources without a separate bundler
       let routes = [], localities = [], routeContent = {}, reverseRoutes = {}, keepTnSlugs = [], districtKnowledge = {};
+      let localityAirportFacts = null;
       try {
         const ssrServer = await createServer({
           server: { middlewareMode: true },
@@ -847,6 +848,8 @@ export function prerenderPlugin() {
           routes = r.allRoutes ?? [];
           const l = await ssrServer.ssrLoadModule('/src/data/chennaiLocalities.ts');
           localities = l.chennaiLocalities ?? [];
+          // Canonical locality airport fact source (shared with LocalityPage).
+          localityAirportFacts = await ssrServer.ssrLoadModule('/src/data/localityAirportFacts.ts');
           const rc = await ssrServer.ssrLoadModule('/src/data/routeContent.ts');
           routeContent = rc.routeContentMap ?? {};
           const rr = await ssrServer.ssrLoadModule('/src/data/reverseRouteContent.ts');
