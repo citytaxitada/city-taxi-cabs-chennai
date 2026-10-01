@@ -1001,7 +1001,7 @@ export function prerenderPlugin() {
         } else if (pathname.startsWith('/chennai/')) {
           const slug = pathname.replace('/chennai/', '');
           const loc = localities.find(l => l.slug === slug);
-          if (loc) {
+          if (loc && localityAirportFacts) {
             const zone = loc.zone ? ` · ${loc.zone}` : '';
             // Titles must stay <= 60 chars WITHOUT the old blind .slice(60),
             // which chopped words mid-way ("… | Airport & Outsta") on the
