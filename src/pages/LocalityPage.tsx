@@ -32,6 +32,20 @@ const LocalityPage = () => {
     return <Navigate to="/locations" replace />;
   }
 
+  // Canonical airport facts — the ONLY source for this page's airport
+  // distance/fare claims (visible copy, FAQs, JSON-LD and prerendered HTML).
+  const airportFacts = getLocalityAirportFacts(
+    locality.name,
+    locality.latitude,
+    locality.longitude,
+    locality.slug,
+  );
+  const faqs = locality.faqs.map((f) => ({
+    question: f.question,
+    answer: resolveLocalityTokens(f.answer, airportFacts),
+  }));
+
+
   const schemaMarkup = {
     "@context": "https://schema.org",
     "@graph": [
@@ -118,7 +132,7 @@ const LocalityPage = () => {
       {
         "@type": "FAQPage",
         "@id": `https://cabschennai.in/chennai/${locality.slug}#faq`,
-        "mainEntity": locality.faqs.map(faq => ({
+        "mainEntity": faqs.map(faq => ({
           "@type": "Question",
           "name": faq.question,
           "acceptedAnswer": {
@@ -399,7 +413,7 @@ const LocalityPage = () => {
                 Frequently Asked Questions
               </h2>
               <Accordion type="single" collapsible className="w-full">
-                {locality.faqs.map((faq, idx) => (
+                {faqs.map((faq, idx) => (
                   <AccordionItem key={idx} value={`faq-${idx}`}>
                     <AccordionTrigger className="text-left">
                       {faq.question}
