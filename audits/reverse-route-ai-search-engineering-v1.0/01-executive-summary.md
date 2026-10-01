@@ -16,7 +16,7 @@
 | Information Gain | 86/100 |
 | Entity Strength | 64/100 |
 | Schema Strength | 72/100 |
-| Reverse-Intent Quality | 80/100 |
+| Reverse-Intent Quality | 78/100 |
 
 ## Top 5 findings
 

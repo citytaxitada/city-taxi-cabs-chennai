@@ -1,12 +1,12 @@
 # Indexation Priority Audit (Patch 6)
 
-Generated: 2026-09-24T16:00:12.425Z
-Total URLs across sitemaps: **172**
+Generated: 2026-10-01T00:47:36.193Z
+Total URLs across sitemaps: **173**
 
 | Tier | Count | Description |
 |------|-------|-------------|
 | A (Must index)   | 43 | Must index — commercial money page or high-CTR landing |
-| B (Nice to have) | 120 | Nice to have — long-tail topical or supporting content |
+| B (Nice to have) | 121 | Nice to have — long-tail topical or supporting content |
 | C (Low priority) | 9 | Low priority — legal, alias, or thin URL (consider removal) |
 
 ## Action items
