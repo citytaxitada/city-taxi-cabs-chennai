@@ -34,12 +34,12 @@ export const chennaiLocalities: ChennaiLocality[] = [
     popularRoutes: [
       { destination: "Tirupati", distance: "160 km", fare: "₹3,500" },
       { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" },
-      { destination: "Bangalore", distance: "350 km", fare: "₹6,800" },
-      { destination: "Vellore", distance: "145 km", fare: "₹2,800" }
+      { destination: "Bangalore", distance: "350 km", fare: "₹6,500" },
+      { destination: "Vellore", distance: "140 km", fare: "₹2,500" }
     ],
     faqs: [
-      { question: "How to book a cab from Anna Nagar to Chennai Airport?", answer: "Book online or call +91 8428297982. Airport transfer from Anna Nagar costs ₹800-1200 depending on vehicle type. Doorstep pickup available 24/7." },
-      { question: "What is the taxi fare from Anna Nagar to Tirupati?", answer: "One-way sedan fare is ₹3,500-4,000. SUV costs ₹6,500-7,500. Toll and parking extra. Book through City Cabs for transparent pricing." },
+      { question: "How to book a cab from Anna Nagar to Chennai Airport?", answer: "{AIRPORT_ANSWER} Book online or call +91 8428297982 for doorstep pickup." },
+      { question: "What is the taxi fare from Anna Nagar to Tirupati?", answer: "One-way sedan fare is ₹3,500. SUV (Ertiga/Carens) is ₹5,800. Toll, AP permit and driver bata apply as stated at booking." },
       { question: "Are outstation cabs available 24/7 in Anna Nagar?", answer: "Yes, City Cabs operates 24/7 in Anna Nagar with sedans, SUVs, and Maxi Cabs. Early morning and late night pickups available." }
     ],
     latitude: 13.0850,
@@ -90,14 +90,14 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Theosophical Society"
     ],
     popularRoutes: [
-      { destination: "Mahabalipuram", distance: "55 km", fare: "₹1,400" },
-      { destination: "Pondicherry", distance: "145 km", fare: "₹3,200" },
-      { destination: "Yelagiri", distance: "230 km", fare: "₹4,500" },
-      { destination: "Chennai Airport", distance: "18 km", fare: "₹700" }
+      { destination: "Mahabalipuram", distance: "60 km", fare: "₹1,800" },
+      { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" },
+      { destination: "Yelagiri", distance: "230 km", fare: "₹4,200" },
+      { destination: "Tirupati", distance: "160 km", fare: "₹3,500" }
     ],
     faqs: [
-      { question: "How to get a cab from Adyar to Chennai Airport?", answer: "Book City Cabs for reliable airport transfers. Fare: ₹600-900. Pre-book to ensure timely pickup. Flight tracking available." },
-      { question: "What is the taxi fare from Adyar to Mahabalipuram?", answer: "One-way sedan fare is ₹1,400-1,800. Perfect for day trips. ECR route offers scenic ocean views." },
+      { question: "How to get a cab from Adyar to Chennai Airport?", answer: "{AIRPORT_ANSWER} Pre-book to ensure timely pickup. Flight tracking available." },
+      { question: "What is the taxi fare from Adyar to Mahabalipuram?", answer: "One-way sedan fare is ₹1,800 for the 60 km run. Perfect for day trips. ECR route offers scenic ocean views." },
       { question: "Are there cabs available for early morning trips from Adyar?", answer: "Yes, City Cabs operates 24/7. Early morning pickups at 3 AM, 4 AM available for temple visits and airport drops." }
     ],
     latitude: 13.0067,
@@ -119,13 +119,13 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Vijayanagar"
     ],
     popularRoutes: [
-      { destination: "Chennai Airport", distance: "12 km", fare: "₹500" },
-      { destination: "Pondicherry", distance: "155 km", fare: "₹3,200" },
-      { destination: "Bangalore", distance: "340 km", fare: "₹6,600" },
-      { destination: "Ooty", distance: "530 km", fare: "₹9,500" }
+      { destination: "Mahabalipuram", distance: "60 km", fare: "₹1,800" },
+      { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" },
+      { destination: "Bangalore", distance: "350 km", fare: "₹6,500" },
+      { destination: "Ooty", distance: "560 km", fare: "₹10,000" }
     ],
     faqs: [
-      { question: "What is the cab fare from Velachery to Chennai Airport?", answer: "Airport transfer from Velachery costs ₹400-600 for sedan, ₹700-900 for SUV. Quick 20-30 minute journey." },
+      { question: "What is the cab fare from Velachery to Chennai Airport?", answer: "{AIRPORT_ANSWER}" },
       { question: "Can I get a corporate cab booking from Velachery?", answer: "Yes, City Cabs offers corporate accounts with monthly billing, dedicated relationship managers, and priority booking for IT companies." },
       { question: "Are SUV cabs available in Velachery for family trips?", answer: "Yes, 7-seater SUVs (Innova, Crysta) and 12-seater Tempo Travellers available. Perfect for family outstation trips." }
     ],
