@@ -20,6 +20,7 @@ import LocalityAirportDistance from "@/components/locality/LocalityAirportDistan
 import LocalityKnowledgeBlock from "@/components/locality/LocalityKnowledgeBlock";
 import { getLocalityKnowledge } from "@/data/localityKnowledge";
 import { serializeGraph } from "@/lib/schemaSerializer";
+import { getLocalityAirportFacts, resolveLocalityTokens } from "@/data/localityAirportFacts";
 const Footer = lazy(() => import("@/components/Footer"));
 
 const LocalityPage = () => {
