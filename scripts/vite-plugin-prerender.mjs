@@ -804,6 +804,7 @@ export function prerenderPlugin() {
       // Use Vite's own ssr loader to import .ts data sources without a separate bundler
       let routes = [], localities = [], routeContent = {}, reverseRoutes = {}, keepTnSlugs = [], districtKnowledge = {};
       let localityAirportFacts = null;
+      let bangaloreFacts = null;
       try {
         const ssrServer = await createServer({
           server: { middlewareMode: true },
@@ -819,6 +820,8 @@ export function prerenderPlugin() {
           localities = l.chennaiLocalities ?? [];
           // Canonical locality airport fact source (shared with LocalityPage).
           localityAirportFacts = await ssrServer.ssrLoadModule('/src/data/localityAirportFacts.ts');
+          // Owner-confirmed Chennai ↔ Bengaluru facts — same source as the React page.
+          bangaloreFacts = await ssrServer.ssrLoadModule('/src/data/bangaloreFacts.ts');
           const rc = await ssrServer.ssrLoadModule('/src/data/routeContent.ts');
           routeContent = rc.routeContentMap ?? {};
           const rr = await ssrServer.ssrLoadModule('/src/data/reverseRouteContent.ts');
@@ -995,6 +998,18 @@ export function prerenderPlugin() {
               highlights: c?.highlights || [`${route.distanceDisplay} from Chennai`, `~${route.duration} drive`, 'Verified drivers', 'Sedan, SUV & Tempo Traveller', 'One-way & round-trip', '24/7 booking'],
               faqs: c?.faqs || [],
             };
+            if (slug === 'bangalore' && bangaloreFacts) {
+              // Mirror ChennaiToBangaloreTaxi.tsx (RoutePageTemplate) verbatim.
+              const B = bangaloreFacts;
+              meta = {
+                ...meta,
+                title: `Chennai to Bangalore Taxi ₹${B.BANGALORE_TEXT.sedanNum} | 24/7 One Way Cab`,
+                description: `Chennai to Bangalore cab ₹${B.BANGALORE_TEXT.sedanNum} • ${B.BANGALORE_TEXT.distance} about 6 hours • Sedan/SUV/Tempo • Fixed fare, no surge • WhatsApp 84282 97982 • Instant 24/7 confirm.`.slice(0, 160),
+                intro: B.BANGALORE_DIRECT_ANSWER,
+                highlights: [`Standard published route: ${B.BANGALORE_ROUTE_1}`, `Alternate route: ${B.BANGALORE_ROUTE_2}`, B.BANGALORE_ROUTE_2_CAVEAT, B.BANGALORE_TIME_CAVEAT],
+                faqs: B.BANGALORE_FAQS.map((f) => ({ question: f.q, answer: f.a })),
+              };
+            }
           }
         } else if (pathname.startsWith('/chennai/')) {
           const slug = pathname.replace('/chennai/', '');

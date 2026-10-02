@@ -1,6 +1,6 @@
 # Engineering Governance Dashboard
 
-_Generated: 2026-10-02T03:09:55.331Z_
+_Generated: 2026-10-02T03:10:59.210Z_
 
 | Area | Status |
 |---|:---:|
@@ -48,7 +48,7 @@ _Generated: 2026-10-02T03:09:55.331Z_
 ## Production Readiness — 🟢 BUILD OK
 
 - Last build artifact: `dist/index.html` (age: 0h ago, size: 44.7 KB)
-- Prerender manifest: `dist/prerender-manifest.js` (age: 0h ago, size: 279.2 KB)
+- Prerender manifest: `dist/prerender-manifest.js` (age: 0h ago, size: 279.1 KB)
 - Bundle visualizer: `dist/stats.html` (age: 0h ago)
 
 ---
