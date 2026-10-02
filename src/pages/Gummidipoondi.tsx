@@ -61,9 +61,9 @@ const faqs = [
 
 const Gummidipoondi = () => {
   const today = new Date().toISOString().split("T")[0];
-  const title = "Gummidipoondi Taxi & Cab Service | SIPCOT · Airport · 24x7";
+  const title = "Gummidipoondi Taxi & Cab | SIPCOT · Airport · 24x7";
   const description =
-    "Gummidipoondi taxi and cab service — Tirupati ₹3,800 all-inclusive, Chennai ₹1,800, Sri City ₹1,500, Sullurupeta ₹2,200, Chennai Airport (MAA) ₹1,800. Call +91 84282 97982.";
+    "Gummidipoondi taxi — Tirupati ₹3,800 all-inclusive, Chennai ₹1,800, Chennai Airport (MAA) ₹1,800, Sri City ₹1,500, Sullurupeta ₹2,200. Call +91 84282 97982.";
 
   const schema = {
     "@context": "https://schema.org",
