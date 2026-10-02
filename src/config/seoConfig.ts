@@ -185,7 +185,7 @@ export const pageSEO = {
   },
   sriCity: {
     title: "Chennai to Sri City Taxi ₹3,000 | 90 km · Tada Krea 24/7",
-    description: "Chennai to Sri City distance 90 km / 2 hrs. Sedan ₹3,000, SUV ₹4,500. Tada railway, Krea University, MAA airport pickup. WhatsApp 84282 97982 · 24/7.",
+    description: "Sri City cab: Sedan ₹15/km, SUV ₹22/km. MAA transfer: 90 km, about 2 hours 30 minutes via NH16; sedan ₹3,000 all-inclusive.",
     keywords: ["Chennai to Sri City distance", "Sri City to Chennai", "Sri City cab service", "Sri City to Chennai distance", "Krea University nearest airport", "Chennai airport to Sri City Tada distance", "Tada railway station to Sri City", "Sri City taxi", "Chennai airport to Sri City taxi fare", "Sri City corporate cab"],
     h1: "Chennai to Sri City Taxi — Distance, Fare & Cab Service"
   },

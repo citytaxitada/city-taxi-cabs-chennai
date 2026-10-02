@@ -11,6 +11,8 @@
  * Owner-published, verified 2026-09-08.
  */
 
+import { SRI_CITY_AIRPORT_FACTS } from "./sriCityAirportFacts";
+
 export interface ClusterLegFact {
   from: string;
   to: string;
@@ -41,8 +43,8 @@ export const clusterLegFacts: ClusterLegFact[] = [
   {
     from: "Chennai Airport (MAA)",
     to: "Sri City",
-    distance: "90 km",
-    drive: "2 hr 15 min",
+    distance: `${SRI_CITY_AIRPORT_FACTS.distanceKm} km`,
+    drive: SRI_CITY_AIRPORT_FACTS.durationText,
     sedan: "₹3,000",
     suv: "₹4,500",
     innovaCrysta: "₹5,500",

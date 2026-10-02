@@ -683,6 +683,18 @@ var allRoutes = [
   { id: "chennai-arakkonam", from: "Chennai", to: "Arakkonam", distance: 70, distanceDisplay: "70 km", duration: "1.5 hours", destinationType: "city", sedanFare: { min: 1800, max: 2200 }, suvFare: { min: 2700, max: 3200 }, maxiCabFare: { min: 7e3, max: 8e3 }, hasDetailedInfo: false }
 ];
 
+// src/data/sriCityAirportFacts.ts
+var SRI_CITY_AIRPORT_FACTS = Object.freeze({
+  routeId: "CHENNAI_AIRPORT_SRI_CITY",
+  distanceKm: 90,
+  durationMinutes: 150,
+  durationText: "about 2 hours 30 minutes",
+  routeText: "NH16 / Chennai\u2013Nellore corridor",
+  orrText: "ORR via Nallur Toll Plaza may be selected to avoid traffic and reduce travel time.",
+  trafficText: "Actual travel time may vary slightly depending on traffic and road conditions."
+});
+var SRI_CITY_AIRPORT_TIME_ANSWER = `Chennai Airport (MAA) to Sri City is ${SRI_CITY_AIRPORT_FACTS.distanceKm} km. The standard published travel time is ${SRI_CITY_AIRPORT_FACTS.durationText} via the ${SRI_CITY_AIRPORT_FACTS.routeText}. ${SRI_CITY_AIRPORT_FACTS.orrText} ${SRI_CITY_AIRPORT_FACTS.trafficText}`;
+
 // src/data/premiumVehicleTariff2026.ts
 var EXTRAS = { roofCarrier: 500, hillRoad: 500, interstatePermit: 1200, nightAllowance: 600 };
 var CRYSTA_TARIFF_2026 = {
@@ -1155,7 +1167,8 @@ var PUBLISHED_PINS = {
   CHENNAI_AIRPORT_SRI_CITY: {
     sedan: { fare: 3e3, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE },
     suv: { fare: 4500, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE },
-    crysta: { fare: 5500, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE }
+    crysta: { fare: 5500, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE },
+    tempo: { fare: 10500, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE }
   },
   // Owner-confirmed 2026-09-29 — Chennai terminal ↔ Sri City fixed one-way
   // fares, inclusive of all charges. Distances unverified → NOT published.
@@ -1277,6 +1290,7 @@ var PUBLISHED_PINS = {
   }
 };
 var PUBLISHED_DURATIONS_MIN = {
+  CHENNAI_AIRPORT_SRI_CITY: SRI_CITY_AIRPORT_FACTS.durationMinutes,
   SULLURUPETA_CHENNAI_CENTRAL: SULLURUPETA_CENTRAL.durationMinutes,
   SULLURUPETA_AIRPORT: SULLURUPETA_AIRPORT.durationMinutes,
   CHENNAI_BANGALORE: BANGALORE_FACTS.durationMinutes
@@ -1401,12 +1415,12 @@ function routeFact(r) {
 }
 var AIRPORT_SERVICE_FACTS = [
   {
-    routeId: "CHENNAI_AIRPORT_SRI_CITY",
+    routeId: SRI_CITY_AIRPORT_FACTS.routeId,
     origin: "Chennai International Airport (MAA)",
     destination: "Sri City",
     aliases: ["sri city airport", "maa to sri city", "chennai airport to sri city"],
-    distanceKm: 95,
-    duration: "2 hr 15 min",
+    distanceKm: SRI_CITY_AIRPORT_FACTS.distanceKm,
+    duration: SRI_CITY_AIRPORT_FACTS.durationText,
     path: "/chennai-airport-to-sri-city"
   },
   {

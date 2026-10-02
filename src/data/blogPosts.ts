@@ -2,6 +2,8 @@
 // Each post ships full Article + BreadcrumbList + FAQPage + Speakable schema
 // via BlogArticle.tsx. Word count target: 1,500–2,000 words per post.
 
+import { SRI_CITY_AIRPORT_TIME_ANSWER } from "./sriCityAirportFacts";
+
 export interface BlogFAQ { question: string; answer: string }
 export interface BlogSection { heading: string; id: string; body?: string[]; list?: string[] }
 export interface BlogPlace { name: string; lat: number; lng: number; type?: 'TouristAttraction' | 'TrainStation' | 'Airport' | 'CollegeOrUniversity' | 'Place' }
@@ -752,7 +754,7 @@ export const blogPosts: BlogPost[] = [
       ] },
     ],
     faqs: [
-      { question: 'How far is Sri City from Chennai?', answer: 'Sri City is 90 km north of Chennai on NH-16, about 2 hours by car. From Chennai International Airport (MAA) it is 90 km, ~2 hours.' },
+      { question: 'How far is Sri City from Chennai?', answer: `Sri City is 90 km north of Chennai on NH16. ${SRI_CITY_AIRPORT_TIME_ANSWER}` },
       { question: 'What is the cab fare from Chennai to Sri City?', answer: 'Fixed one-way drop from City Cabs: Sedan ₹3,000 from MAA Airport or MGR Central, SUV ₹4,500, 12-seater Tempo Traveller ₹6,500. All fares include inter-state permit, toll and GST. No surge.' },
       { question: 'Which is the best transport from Chennai to Sri City — train, bus or cab?', answer: 'For students with luggage, parents and corporate visitors a dedicated cab is the best option — door-to-door, fixed fare, inter-state permit pre-handled, 24/7 dispatch. Train (to Sullurupeta) is cheapest but needs a last-mile auto. Ola/Uber often refuse the inter-state run.' },
       { question: 'Do you offer KREA University student discounts?', answer: 'We run KREA-specific student rates on shared pickups during semester-start week and exam-week (Aug, Jan, Apr, Dec). Book through our WhatsApp +91 84282 97982 mentioning KREA — a coordinator will batch you with other students on the same arrival.' },

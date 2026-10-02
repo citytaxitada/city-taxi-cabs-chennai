@@ -1,6 +1,6 @@
 # Performance Budget Report
 
-_Generated: 2026-10-02T06:29:21.464Z_
+_Generated: 2026-10-02T07:28:48.970Z_
 
 | Artifact | Current | Baseline | Ceiling | Mode | Status |
 |---|---:|---:|---:|:---:|:---:|
@@ -27,4 +27,4 @@ Top 5 largest per-route HTML files (of 512):
 - `gummidipoondi/index.html` — 54.4 KB
 - `sullurupeta/index.html` — 51.5 KB
 - `chennai-to-tirupati-taxi/index.html` — 51.2 KB
-- `sri-city/index.html` — 50.8 KB
+- `sri-city/index.html` — 51.0 KB

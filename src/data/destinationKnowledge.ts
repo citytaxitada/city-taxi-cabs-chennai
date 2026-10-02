@@ -9,6 +9,8 @@
  * Routes with no key fall back to the existing template — no change.
  */
 
+import { SRI_CITY_AIRPORT_FACTS } from "./sriCityAirportFacts";
+
 export interface DestinationKnowledge {
   /** Route quick-facts table */
   quickFacts: {
@@ -277,7 +279,7 @@ export const destinationKnowledge: Record<string, DestinationKnowledge> = {
     ],
     connectivity: {
       nearestRailway: "Tada Railway Station (TDD) — 12 km. Sullurupeta (SPE) — 25 km, more express trains.",
-      nearestAirport: "Chennai International (MAA) — 90 km, 2 hr 15 min. Tirupati (TIR) — 115 km, 2 hr 30 min.",
+      nearestAirport: `Chennai International (MAA) — 90 km, ${SRI_CITY_AIRPORT_FACTS.durationText} via the ${SRI_CITY_AIRPORT_FACTS.routeText}. Tirupati (TIR) — 115 km, 2 hr 30 min.`,
       busTerminal: "Tada bus stop on NH16 — APSRTC + TNSTC services. Sri City has employee shuttle to/from Tada.",
     },
     travelTips: {
