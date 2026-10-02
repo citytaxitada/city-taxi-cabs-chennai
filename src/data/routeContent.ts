@@ -1,3 +1,4 @@
+import { allRoutes } from "./allRoutes";
 import { SULLURUPETA_CENTRAL, SULLURUPETA_AIRPORT, SULLURUPETA_FARE_LIST, ORR_OPTION } from "./sullurupetaFacts";
 // Per-destination unique content for /chennai-to-{slug}-taxi pages.
 // Keyed by RouteInfo.id (e.g. 'chennai-madurai').
@@ -493,7 +494,7 @@ export const routeContentMap: Record<string, RouteContent> = {
     highlights: ['CMC Hospital patient & attendant transfers', 'Sripuram Golden Temple darshan trips', 'Vellore Fort & Jalakandeswarar Temple', 'VIT University parent visits', 'Medical-grade clean vehicles for senior citizens', 'Round-trip & multi-day waiting packages'],
     popularStops: ['Sriperumbudur', 'Kanchipuram (detour)', 'Walajapet toll plaza', 'Ranipet SIPCOT', 'Sripuram Golden Temple', 'Vellore Fort'],
     faqs: baseFaqs('Vellore', '140 km', '2.5-3 hours', '2,800', '4,200', '₹180-240', [
-      { question: 'Do you offer CMC Hospital pickup and drop?', answer: 'Yes. Chennai-CMC Vellore is our most-booked medical route. We offer one-way drop (₹2,800 sedan), same-day round-trip with 4-hour waiting (₹4,500), and multi-day patient packages with daily pickup-drop. Drivers know hospital entry gates and parking.' },
+      { question: 'Do you offer CMC Hospital pickup and drop?', answer: 'Yes. Chennai-CMC Vellore is our most-booked medical route. We offer one-way drop (from ₹2,500 sedan), same-day round-trip with 4-hour waiting (₹4,500), and multi-day patient packages with daily pickup-drop. Drivers know hospital entry gates and parking.' },
       { question: 'Can we visit Sripuram Golden Temple and return same day?', answer: 'Absolutely. The Golden Temple opens 8 AM–8 PM. Leave Chennai by 6 AM, reach by 9 AM, complete darshan by noon, lunch in Vellore, return by 6 PM. Day-trip package from ₹4,500 (sedan, 12 hours).' },
     ]),
   },
@@ -548,10 +549,10 @@ export const routeContentMap: Record<string, RouteContent> = {
   'chennai-nellore': {
     tollCharges: '₹280-380',
     bestTimeToTravel: 'October to March for comfortable coastal travel. Avoid May–June heat. Penchalakona temple is best Nov–Feb.',
-    routeDescription: 'Travel from Chennai to Nellore — 175 km north on NH16, approximately 3–3.5 hours. Nellore is a major coastal Andhra district headquarters known for paddy cultivation, aquaculture, the Pulicat Lake (south end), Mypadu Beach, Sri Ranganatha Swamy Temple at Nellore, and the famous Penchalakona Narasimha Swamy Temple (90 km west). Heavily booked for business travel, family functions, and as a transit hub for onward journeys to Tirupati, Vijayawada and Kadapa.',
+    routeDescription: 'Travel from Chennai to Nellore — 180 km north on NH16, approximately 3–3.5 hours. Nellore is a major coastal Andhra district headquarters known for paddy cultivation, aquaculture, the Pulicat Lake (south end), Mypadu Beach, Sri Ranganatha Swamy Temple at Nellore, and the famous Penchalakona Narasimha Swamy Temple (90 km west). Heavily booked for business travel, family functions, and as a transit hub for onward journeys to Tirupati, Vijayawada and Kadapa.',
     highlights: ['Coastal Andhra business transfers', 'Penchalakona Narasimha Swamy darshan', 'Mypadu Beach & Pulicat Lake day trips', 'Onward connections to Tirupati & Vijayawada', 'Family function & wedding transport', 'AP-permit Innova Crysta for long comfort'],
     popularStops: ['Sricity', 'Sullurupeta', 'Naidupeta', 'Gudur Junction', 'Nellore city', 'Mypadu Beach (20 km)'],
-    faqs: baseFaqs('Nellore', '175 km', '3-3.5 hours', '3,800', '5,500', '₹280-380', [
+    faqs: baseFaqs('Nellore', '180 km', '3-3.5 hours', '3,800', '5,500', '₹280-380', [
       { question: 'Can we combine Nellore with Tirupati darshan?', answer: 'Yes — Tirupati is 130 km west of Nellore. Popular 2-day Chennai-Nellore-Tirupati-Chennai circuit covers business meetings + Balaji darshan. From ₹9,500 (sedan, 2 days incl. driver bata). Innova Crysta ₹13,500 for family groups.' },
       { question: 'Is Penchalakona temple a good day trip from Nellore?', answer: 'Yes. Penchalakona Lakshmi Narasimha Swamy is 90 km west of Nellore in the Eastern Ghats. Combined Chennai-Nellore-Penchalakona day trip needs 14 hours (leave 5 AM, return 9 PM). From ₹6,500 (sedan).' },
     ]),
@@ -572,3 +573,21 @@ export const routeContentMap: Record<string, RouteContent> = {
     permitCharges: 'Included (AP inter-state permit)',
   },
 };
+
+/**
+ * Route-registry authority: the generic "What is the cab fare from Chennai to
+ * X?" answer must quote the same sedan / SUV "from" fare the route page renders
+ * from allRoutes.ts. Pinned / custom FAQ answers (no "cab fare starts at"
+ * template) are left untouched.
+ */
+for (const [id, content] of Object.entries(routeContentMap)) {
+  const r = allRoutes.find((x) => x.id === id);
+  if (!r) continue;
+  const inr = (n: number) => n.toLocaleString("en-IN");
+  content.faqs = content.faqs.map((f) =>
+    f.question === `What is the cab fare from Chennai to ${r.to}?` &&
+    f.answer.startsWith(`Chennai to ${r.to} cab fare starts at ₹`)
+      ? { ...f, answer: f.answer.replace(/starts at ₹[\d,]+ for Sedan/, `starts at ₹${inr(r.sedanFare.min)} for Sedan`).replace(/, ₹[\d,]+ for SUV/, `, ₹${inr(r.suvFare.min)} for SUV`) }
+      : f,
+  );
+}
