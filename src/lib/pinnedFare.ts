@@ -105,9 +105,11 @@ export function pinnedFareFor(
   if (!routeId) return null;
   const leg = SULLURUPETA_LEGS.find((l) => l.routeId === routeId);
   if (leg) {
+    const sv = sullurupetaVehicleFor(vehicleType);
+    if (!sv) return null;
     return {
       routeId,
-      total: leg.fares[sullurupetaVehicleFor(vehicleType)],
+      total: leg.fares[sv],
       distanceKm: leg.distanceKm,
       allInclusive: leg.allInclusive,
     };
