@@ -83,7 +83,7 @@ const STATIC_PAGE_META = {
   '/data-deletion': { title: 'Data Deletion Request | City Cabs Chennai', description: 'Request deletion of your personal data from City Cabs Chennai. Clear procedures for data removal, privacy protection, and GDPR compliance.', h1: 'Data Deletion Request' },
 
   '/': { title: 'Cabs in Chennai ₹15/km | 24/7 Airport & Outstation Taxi', description: 'Book Chennai cabs in 30 sec • Airport drop ₹800 • Outstation ₹15/km • Sedan/SUV/Tempo • WhatsApp 84282 97982 • Instant confirmation • Rated 4.8★ on Google.', h1: 'City Cabs Chennai – Trusted Taxi Service', intro: 'City Cabs Chennai is a trusted taxi service offering airport transfers, outstation cabs, one-way drops, round trips, and local rentals across Chennai and Tamil Nadu. With sedans, SUVs, and Tempo Travellers driven by verified chauffeurs, we operate 24/7 with transparent pricing, zero hidden charges, GPS-tracked vehicles, and instant booking confirmation.' },
-  '/outstation-taxi-chennai': { title: 'Outstation Cabs Chennai ₹15/km | 50+ Destinations 24/7', description: 'Outstation taxi from Chennai — Bangalore ₹6,500, Pondicherry ₹3,200, Tirupati ₹3,500, Madurai from ₹8,500. Sedan ₹15/km, SUV ₹22/km. WhatsApp 24/7.', h1: 'Outstation Taxi from Chennai' },
+  '/outstation-taxi-chennai': { title: 'Outstation Cabs Chennai ₹15/km | 50+ Destinations 24/7', description: 'Outstation taxi from Chennai — Bangalore ₹6,500, Pondicherry ₹3,200, Tirupati ₹3,500, Madurai from ₹8,500+. Sedan ₹15/km, SUV ₹22/km. WhatsApp 84282 97982.', h1: 'Outstation Taxi from Chennai' },
   '/one-way-cab-chennai': { title: 'One Way Cab Chennai ₹15/km | Drop Taxi · No Return Fare', description: 'One way drop taxi from Chennai ₹15/km sedan, ₹22/km SUV — no return fare. Pondicherry ₹3,200 all-inclusive, Bangalore ₹6,500, Tirupati ₹3,500. 24/7.', h1: 'One Way Cab Service from Chennai' },
   '/airport-transfers': {
     title: 'Chennai Airport Taxi ₹800 | Velachery, Porur, OMR · 24/7',
@@ -228,8 +228,8 @@ const STATIC_PAGE_META = {
   '/travel-guide': { title: 'South India Travel Guide | Best Routes from Chennai 2026', description: 'South India travel guide — best routes from Chennai, must-visit destinations, temple tours, hill stations, beaches, festivals with cab fares.', h1: 'South India Travel Guide' },
   '/hotel-comparison': { title: 'Best Hotels South India | Airport Distance & Cab Fare Guide', description: 'Compare hotels in Pondicherry, Tirupati, Madurai, Ooty, Kodaikanal — distance, cab fare, amenities. Pre-book hotel pickup with City Cabs 24/7.', h1: 'Hotel Comparison Guide' },
   '/sri-city': {
-    title: 'Chennai to Sri City Taxi ₹3,000 | 90 km · Tada Krea 24/7',
-    description: 'Chennai to Sri City distance 90 km / 2 hrs. Sedan ₹3,000, SUV ₹4,500. Tada railway, Krea University, MAA airport pickup. WhatsApp 84282 97982 · 24/7.',
+    title: 'Chennai to Sri City Taxi ₹15/km | 24/7 Cab · Krea, Tada',
+    description: 'Sri City cab from Chennai ₹3,000 (90km, 2hrs). Daily corporate transfers, Krea University, Tada drop. Sedan ₹15/km, SUV ₹22/km. WhatsApp 84282 97982 · 24/7.',
     h1: 'Chennai to Sri City Taxi — Distance, Fare & Cab Service',
     intro: 'Chennai to Sri City is 90 km / 2 hours via NH-16 (the Chennai–Kolkata highway) through Gummidipoondi and Tada. City Cabs runs 24/7 sedan and SUV drops to Sri City SEZ, Krea University, Tada Railway Station and every gate inside the Andhra Pradesh industrial corridor. Sedan ₹3,000 one-way, SUV ₹4,500, Innova Crysta ₹5,500. Same fares apply Sri City → Chennai (return drop). Chennai Airport (MAA) to Sri City is 90 km / 2 h 15 m at ₹3,000 sedan.',
     highlights: [

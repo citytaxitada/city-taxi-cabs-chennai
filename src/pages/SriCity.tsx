@@ -351,16 +351,16 @@ const SriCity = () => {
     <>
       <SEOHead path="/sri-city" dateModified={today} />
       <Helmet>
-        <title>Chennai to Sri City Taxi ₹3,000 | 90 km · Tada Krea 24/7</title>
+        <title>Chennai to Sri City Taxi ₹15/km | 24/7 Cab · Krea, Tada</title>
         <meta
           name="description"
-          content="Chennai to Sri City distance 90 km / 2 hrs. Sedan ₹3,000, SUV ₹4,500. Tada railway, Krea University, MAA airport pickup. WhatsApp 84282 97982 · 24/7."
+          content="Sri City cab from Chennai ₹3,000 (90km, 2hrs). Daily corporate transfers, Krea University, Tada drop. Sedan ₹15/km, SUV ₹22/km. WhatsApp 84282 97982 · 24/7."
         />
         <meta
           name="keywords"
           content="chennai to sri city taxi, chennai to sri city cab, sri city corporate cab, sri city to chennai airport taxi, krea university cab, cabs in tada, tada to chennai taxi, sri city cab service, drop taxi sri city, chennai sri city distance"
         />
-        <meta property="og:title" content="Chennai to Sri City Taxi ₹3,000 | 90 km · Tada Krea 24/7" />
+        <meta property="og:title" content="Chennai to Sri City Taxi ₹15/km | 24/7 Cab · Krea, Tada" />
         <meta
           property="og:description"
           content="Chennai → Sri City cab ₹3,000. 90 km / 2 hrs. Daily corporate, Krea University, Tada drop. Sedan/SUV. WhatsApp 24/7."
