@@ -66,6 +66,12 @@ export interface RoutePageProps {
   bestTimeToTravel?: string;
   routeDescription: string;
   slug: string;
+  /**
+   * Owner-published fixed one-way fares (all-inclusive). When set, the page
+   * shows the direct answer verbatim, adds the Innova Crysta row and drops
+   * "from"/"+" and toll/bata-extra wording.
+   */
+  published?: { crystaFare: string; directAnswer: string; footnote: string };
 }
 
 const RoutePageTemplate = ({
@@ -84,6 +90,7 @@ const RoutePageTemplate = ({
   bestTimeToTravel,
   routeDescription,
   slug,
+  published,
 }: RoutePageProps) => {
   const navigate = useNavigate();
   const pageUrl = `https://cabschennai.in/${slug}`;
@@ -183,7 +190,7 @@ const RoutePageTemplate = ({
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": `${from} to ${to} Cab Fares`,
-          "numberOfItems": 3,
+          "numberOfItems": published ? 4 : 3,
           "itemListElement": [
             {
               "@type": "Offer",
@@ -192,9 +199,14 @@ const RoutePageTemplate = ({
             },
             {
               "@type": "Offer",
-              "itemOffered": { "@type": "Service", "name": "SUV (Toyota Innova, Crysta, Rumion,  Mahindra Xylo, Maruti Ertiga)" },
+              "itemOffered": { "@type": "Service", "name": published ? "SUV (Maruti Ertiga, Toyota Rumion)" : "SUV (Toyota Innova, Crysta, Rumion,  Mahindra Xylo, Maruti Ertiga)" },
               "priceSpecification": { "@type": "PriceSpecification", "price": suvFare.replace(/[^0-9]/g, ''), "priceCurrency": "INR" }
             },
+            ...(published ? [{
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Innova Crysta" },
+              "priceSpecification": { "@type": "PriceSpecification", "price": published.crystaFare.replace(/[^0-9]/g, ''), "priceCurrency": "INR" }
+            }] : []),
             {
               "@type": "Offer",
               "itemOffered": { "@type": "Service", "name": "Tempo Traveller / Maxi Cab" },
@@ -228,7 +240,7 @@ const RoutePageTemplate = ({
         ]
       }
     ]
-  }), [from, to, distance, duration, sedanFare, suvFare, maxiCabFare, faqs, pageUrl, pageTitle, pageDescription]);
+  }), [from, to, distance, duration, sedanFare, suvFare, maxiCabFare, faqs, pageUrl, pageTitle, pageDescription, published]);
 
   const scrollToBooking = () => {
     navigate(`/?pickup=${encodeURIComponent(from)}&drop=${encodeURIComponent(to)}#booking`);
@@ -302,11 +314,13 @@ const RoutePageTemplate = ({
                     Perplexity and ChatGPT Search to lift verbatim. */}
                 <div className="max-w-3xl mx-auto text-left mb-4">
                   <TLDR>
+                    {published ? published.directAnswer : (<>
                     {from} to {to} one-way taxi fare starts at ₹{sedanFare} for a sedan,
                     ₹{suvFare} for an SUV and ₹{maxiCabFare} for a 12-seater tempo
                     traveller. The {distance} trip takes about {duration} with toll {tollCharges}
                     {permitCharges ? ` and permit ${permitCharges}` : ""}.
-                    Booking is 24/7 on +91 84282 97982 with verified drivers and GPS-tracked vehicles.
+                    </>)}
+                    {" "}Booking is 24/7 on +91 84282 97982 with verified drivers and GPS-tracked vehicles.
                   </TLDR>
                 </div>
 
@@ -329,7 +343,7 @@ const RoutePageTemplate = ({
                   </div>
                   <div className="flex items-center gap-2 bg-background/80 px-4 py-2 rounded-lg">
                     <IndianRupee className="h-5 w-5 text-primary" />
-                    <span className="font-semibold">From ₹{sedanFare}</span>
+                    <span className="font-semibold">{published ? `Sedan ₹${sedanFare}` : `From ₹${sedanFare}`}</span>
                   </div>
                 </div>
 
@@ -383,9 +397,11 @@ const RoutePageTemplate = ({
                 {/* AEO direct-answer snippet — formatted for AI Overviews / Perplexity
                     to lift verbatim above the tariff table. */}
                 <p className="text-center text-base md:text-lg font-semibold mb-6 max-w-3xl mx-auto">
+                  {published ? published.directAnswer : (<>
                   Fixed one-way taxi fare from {from} to {to} starts at ₹{sedanFare} for a Sedan,
                   ₹{suvFare} for an SUV (Innova Crysta) and ₹{maxiCabFare} for a 12-seater Tempo
                   Traveller, inclusive of base toll allowance ({tollCharges}).
+                  </>)}
                 </p>
                 <Card>
                   <CardContent className="pt-6">
@@ -401,22 +417,29 @@ const RoutePageTemplate = ({
                         <TableRow>
                           <TableCell className="font-medium">Sedan (Maruti Ciaz,  Swift Dzire, Hyundai Aura, Xcent, Toyota Etios)</TableCell>
                           <TableCell>4 Passengers</TableCell>
-                          <TableCell className="font-bold text-primary">₹{sedanFare}+</TableCell>
+                          <TableCell className="font-bold text-primary">₹{sedanFare}{published ? "" : "+"}</TableCell>
                         </TableRow>
                         <TableRow>
-                          <TableCell className="font-medium">SUV (Innova, Crysta)</TableCell>
+                          <TableCell className="font-medium">{published ? "SUV (Ertiga, Rumion)" : "SUV (Innova, Crysta)"}</TableCell>
                           <TableCell>6 Passengers</TableCell>
-                          <TableCell className="font-bold text-primary">₹{suvFare}+</TableCell>
+                          <TableCell className="font-bold text-primary">₹{suvFare}{published ? "" : "+"}</TableCell>
                         </TableRow>
+                        {published && (
+                          <TableRow>
+                            <TableCell className="font-medium">Innova Crysta</TableCell>
+                            <TableCell>7 Passengers</TableCell>
+                            <TableCell className="font-bold text-primary">₹{published.crystaFare}</TableCell>
+                          </TableRow>
+                        )}
                         <TableRow>
                           <TableCell className="font-medium">Maxi Cab (Tempo Traveller)</TableCell>
                           <TableCell>12-14 Passengers</TableCell>
-                          <TableCell className="font-bold text-primary">₹{maxiCabFare}+</TableCell>
+                          <TableCell className="font-bold text-primary">₹{maxiCabFare}{published ? "" : "+"}</TableCell>
                         </TableRow>
                       </TableBody>
                     </Table>
                     <p className="text-sm text-muted-foreground mt-4">
-                      * Toll charges: {tollCharges} | {permitCharges ? `Permit: ${permitCharges} | ` : ''}Driver bata: ₹500/day (Sedan) / ₹600/day (SUV) extra
+                      {published ? `* ${published.footnote}` : <>* Toll charges: {tollCharges} | {permitCharges ? `Permit: ${permitCharges} | ` : ''}Driver bata: ₹500/day (Sedan) / ₹600/day (SUV) extra</>}
                     </p>
                   </CardContent>
                 </Card>
@@ -474,7 +497,7 @@ const RoutePageTemplate = ({
                     A drop taxi from {from} to {to} is the most convenient way to travel the {distance} distance. Unlike round-trip cabs, our drop cab service charges you only for the one-way journey — no return fare, no hidden costs. Whether you're traveling for business, a family trip, or a temple visit, our {from} to {to} drop taxi ensures a comfortable and affordable ride with professional drivers who know the route well.
                   </p>
                   <p className="text-justify">
-                    Booking your {from} to {to} cab is quick and easy. Choose from sedan (Swift Dzire, Hyundai Aura), SUV (Innova Crysta, Ertiga), or Tempo Traveller based on your group size and luggage needs. Sedan fares start at ₹{sedanFare}, SUV at ₹{suvFare}, and Maxi Cab at ₹{maxiCabFare}. All fares include driver bata and are exclusive of toll charges ({tollCharges}). You get instant confirmation with driver details, GPS tracking, and 24/7 support throughout your journey.
+                    {published ? `Booking your ${from} to ${to} cab is quick and easy. ${published.directAnswer} You get instant confirmation with driver details, GPS tracking, and 24/7 support throughout your journey.` : <>Booking your {from} to {to} cab is quick and easy. Choose from sedan (Swift Dzire, Hyundai Aura), SUV (Innova Crysta, Ertiga), or Tempo Traveller based on your group size and luggage needs. Sedan fares start at ₹{sedanFare}, SUV at ₹{suvFare}, and Maxi Cab at ₹{maxiCabFare}. All fares include driver bata and are exclusive of toll charges ({tollCharges}). You get instant confirmation with driver details, GPS tracking, and 24/7 support throughout your journey.</>}
                   </p>
                   <p className="text-justify">
                     City Cabs Chennai has been a trusted outstation taxi provider since 2015, completing over 10,000 trips on this route. Our {from} to {to} taxi service is available 24/7, including early morning airport pickups and late-night drops. NRI and international travelers can pre-book their drop cab online and pay via UPI, credit card, or cash. Experience safe, reliable, and transparent cab service on every ride.
