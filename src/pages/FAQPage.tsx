@@ -41,7 +41,7 @@ const faqCategories = [
     faqs: [
       {
         question: "What is the one-way cab fare from Chennai to Bangalore?",
-        answer: "One-way cab fare from Chennai to Bangalore starts from ₹4,200 for a sedan and ₹6,000 for an SUV. The fare includes distance charges of approximately 350km. Additional charges apply for tolls (₹500-600), parking, and night surcharges if applicable. For accurate quotes based on your specific pickup and drop location, contact us with your travel details."
+        answer: "Chennai to Bengaluru is 330 km (about 6 hours). Standard published one-way fare: Sedan ₹6,500, SUV ₹9,500, Innova Crysta ₹11,640, Tempo Traveller ₹21,500 — inclusive of all standard charges on the standard route via Vellore, Ambur, Vaniyambadi, Bargur and Hosur. The alternate Andhra Pradesh route via Chittoor may add AP permit and toll."
       },
       {
         question: "How is the cab fare calculated for outstation trips?",

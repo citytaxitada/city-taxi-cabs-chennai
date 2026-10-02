@@ -22,7 +22,7 @@ const OutstationTaxiChennai = () => {
   const navigate = useNavigate();
   const pageUrl = "https://cabschennai.in/outstation-taxi-chennai";
   const pageTitle = "Outstation Cabs Chennai ₹15/km | 50+ Destinations 24/7";
-  const pageDescription = "Outstation taxi from Chennai — Bangalore from ₹6,500+, Pondicherry ₹3,200, Tirupati ₹3,500, Madurai from ₹8,500+. Sedan ₹15/km, SUV ₹22/km. WhatsApp 84282 97982.";
+  const pageDescription = "Outstation taxi from Chennai — Bangalore ₹6,500, Pondicherry ₹3,200, Tirupati ₹3,500, Madurai from ₹8,500+. Sedan ₹15/km, SUV ₹22/km. WhatsApp 84282 97982.";
 
   // UNIQUE FAQs - completely different from one-way and round-trip pages
   const faqs = [
@@ -151,7 +151,7 @@ const OutstationTaxiChennai = () => {
   ];
 
   const popularRoutes = [
-    { name: "Chennai to Bangalore", distance: "350 km", fare: "₹6,500+", link: "/chennai-to-bangalore-taxi" },
+    { name: "Chennai to Bangalore", distance: "330 km", fare: "₹6,500", link: "/chennai-to-bangalore-taxi" },
     { name: "Chennai to Pondicherry", distance: "150 km", fare: "₹3,200", link: "/chennai-to-pondicherry-taxi" },
     { name: "Chennai to Tirupati", distance: "160 km", fare: "₹3,500+", link: "/chennai-to-tirupati-taxi" },
     { name: "Chennai to Coimbatore", distance: "510 km", fare: "₹9,000+", link: "/routes" },

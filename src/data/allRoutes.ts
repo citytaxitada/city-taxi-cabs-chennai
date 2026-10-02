@@ -113,13 +113,14 @@ export const allRoutes: RouteInfo[] = [
     id: 'chennai-bangalore',
     from: 'Chennai',
     to: 'Bangalore',
-    distance: 350,
-    distanceDisplay: '350 km',
+    // Owner-confirmed 2026-10-02 fixed one-way fares (src/data/bangaloreFacts.ts).
+    distance: 330,
+    distanceDisplay: '330 km',
     duration: '6 hours',
     destinationType: 'city',
-    sedanFare: { min: 6500, max: 7000 },
-    suvFare: { min: 8600, max: 9300 },
-    maxiCabFare: { min: 21500, max: 23500 },
+    sedanFare: { min: 6500, max: 6500 },
+    suvFare: { min: 9500, max: 9500 },
+    maxiCabFare: { min: 21500, max: 21500 },
     hasDetailedInfo: true
   },
   {

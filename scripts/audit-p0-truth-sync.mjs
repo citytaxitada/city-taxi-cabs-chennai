@@ -166,6 +166,7 @@ requires('6b. eeatFacts consumes the canonical waiting policy', 'src/data/eeatFa
       KILAMBAKKAM_SRI_CITY: /KILAMBAKKAM_SRI_CITY/,
       SULLURUPETA_CHENNAI_CENTRAL: /SULLURUPETA_CHENNAI_CENTRAL/,
       SULLURUPETA_AIRPORT: /SULLURUPETA_AIRPORT/,
+      CHENNAI_BANGALORE: /CHENNAI_BANGALORE/,
     };
     const unmirrored = routes.filter((r) => !map[r] || !map[r].test(inclusion));
     if (unmirrored.length) failures.push(`7. inclusionCopy.ts does not mirror ALL_INCLUSIVE_ROUTES: ${unmirrored.join(', ')}`);
@@ -533,14 +534,14 @@ fileBanned('43e. /outstation-taxi-chennai metadata drops Bangalore ₹4,900 / Ma
   /Madurai ₹6,900/,
 ]);
 requires('43f. /outstation-taxi-chennai metadata uses published ranges', 'src/pages/OutstationTaxiChennai.tsx', [
-  /Bangalore from ₹6,500\+/,
+  /Bangalore ₹6,500[^,]*?[,.]/,
   /Madurai from ₹8,500\+/,
 ]);
 fileBanned('43g. /one-way-cab-chennai metadata drops Bangalore ₹4,900', 'src/pages/OneWayCabChennai.tsx', [
   /Bangalore ₹4,900/,
 ]);
 requires('43h. /one-way-cab-chennai metadata keeps canonical fares', 'src/pages/OneWayCabChennai.tsx', [
-  /Bangalore from ₹6,500\+/,
+  /Bangalore ₹6,500[^,]*?[,.]/,
   /Pondicherry ₹3,200 all-inclusive/,
   /Tirupati ₹3,500/,
 ]);

@@ -63,7 +63,7 @@ These values mirror the project's canonical fact sources and the published polic
 - [Chennai Airport (MAA) to Pondicherry Taxi](/chennai-airport-to-pondicherry-taxi): Airport pickup with flight tracking, meet and greet.
 - [Pondicherry to Chennai Taxi](/pondicherry-to-chennai-taxi): Return-leg drop taxi from Pondicherry pickup zones.
 - [Chennai to Tirupati](/chennai-to-tirupati-taxi): city-origin route, 160 km, about 3 hours. One way Sedan ₹3,500, SUV (Ertiga/Carens) ₹5,800, Tempo Traveller ₹15,700; toll, AP permit and driver bata extra at actuals. Distinct from Chennai Airport → Tirupati (160 km, SUV ₹5,800, all-inclusive). Chennai → Tirumala is a separate 180 km route with SUV (Ertiga/Carens) ₹6,300.
-- [Chennai to Bangalore](/chennai-to-bangalore-taxi): 350 km, ~6 hours, sedan from ₹6,500.
+- [Chennai to Bangalore](/chennai-to-bangalore-taxi): 330 km, about 6 hours. Standard published one-way fare, all-inclusive: Sedan ₹6,500, SUV ₹9,500, Innova Crysta ₹11,640, Tempo Traveller ₹21,500 (via Vellore–Hosur). Alternate Andhra Pradesh route via Chittoor may add AP permit and toll.
 - [Chennai to Mahabalipuram](/chennai-to-mahabalipuram-taxi): 60 km on ECR, ~1h 15m.
 - [Chennai to Madurai](/chennai-to-madurai-taxi): 460 km, ~8 hours overnight option.
 - [Chennai to Vellore](/chennai-to-vellore-taxi): 140 km on NH48, ~2h 45m.

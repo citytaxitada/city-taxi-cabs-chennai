@@ -85,7 +85,7 @@ const faqs = [
   },
   {
     question: "What is the cheapest cab from Chennai to Bangalore?",
-    answer: "The cheapest Chennai-to-Bangalore cab is a one-way sedan drop (Swift Dzire / Etios) starting at ₹6,500 all-inclusive for the 350 km, ~6 hour journey on NH48. Round-trip with the same vehicle is ₹14/km plus ₹400/day driver bata. SUV one-way starts at ₹8,600 and is the value pick for 4+ passengers or heavy luggage. Cheapest does not mean compromised — every booking includes a police-verified driver, GPS tracking, toll receipts and 24/7 customer support. Book early-morning or post-midnight slots to avoid night surcharges (10-20% between 10 PM and 6 AM)."
+    answer: "The cheapest Chennai-to-Bangalore cab is a one-way sedan drop (Swift Dzire / Etios) at ₹6,500 all-inclusive for the 330 km, about 6 hour journey on the standard route via Vellore and Hosur. Round-trip with the same vehicle is ₹14/km plus ₹400/day driver bata. SUV one-way is ₹9,500 all-inclusive and is the value pick for 4+ passengers or heavy luggage. Cheapest does not mean compromised — every booking includes a police-verified driver, GPS tracking, toll receipts and 24/7 customer support. Book early-morning or post-midnight slots to avoid night surcharges (10-20% between 10 PM and 6 AM)."
   },
   {
     question: "Is there a 24/7 outstation taxi service available in Chennai?",
@@ -101,7 +101,7 @@ const faqs = [
   },
   {
     question: "What is the one-way cab fare from Chennai to Bangalore?",
-    answer: "One-way cab fare from Chennai to Bangalore starts from ₹6,500 for a sedan and ₹8,600 for an SUV. The fare includes distance charges of approximately 350km. Additional charges apply for tolls (₹500-600), parking, and night surcharges if applicable. For accurate quotes based on your specific pickup and drop location, contact us with your travel details."
+    answer: "Chennai to Bengaluru is 330 km (about 6 hours). Standard published one-way fare: Sedan ₹6,500, SUV ₹9,500, Innova Crysta ₹11,640, Tempo Traveller ₹21,500 — inclusive of all standard charges on the standard route via Vellore and Hosur. The alternate Andhra Pradesh route via Chittoor may add AP permit and toll."
   },
   {
     question: "Do you provide airport pickup services in Chennai?",

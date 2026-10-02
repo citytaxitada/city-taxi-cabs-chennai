@@ -48,12 +48,12 @@ const STATIC_PAGE_META = {
   // component's existing <meta name="description">.
   '/drop-taxi-chennai': {
     title: 'Drop Taxi Chennai ₹15/km | One Way Cab · No Return Fare',
-    description: 'Chennai drop taxi ₹15/km sedan, ₹22/km SUV — one-way to Bangalore from ₹6,500, Pondicherry ₹3,200, Tirupati ₹3,500, Vellore from ₹2,500. No return charge. WhatsApp 24/7.',
+    description: 'Chennai drop taxi ₹15/km sedan, ₹22/km SUV — one-way to Bangalore ₹6,500, Pondicherry ₹3,200, Tirupati ₹3,500, Vellore from ₹2,500. No return charge. WhatsApp 24/7.',
     h1: 'Drop Taxi in Chennai — One-Way Drop Cab Service',
     intro: 'Pay only for the outward journey. Chennai drop taxi to Bangalore, Pondicherry, Tirupati, Vellore and every Tamil Nadu district from ₹15/km — no return fare, no hidden charges, GPS-tracked safe rides. A drop taxi bills only the outbound leg, which makes it 40-50% cheaper than a round-trip outstation taxi for single-direction travel.',
     highlights: [
       'Sedan (Dzire / Etios / Xcent) one-way drop at ₹15 per km; SUV (Ertiga / Carens) at ₹22 per km.',
-      'Chennai to Bangalore drop taxi from ₹6,500 sedan, ₹8,600 SUV — 350 km via NH48.',
+      'Chennai to Bangalore drop taxi: Sedan ₹6,500, SUV ₹9,500, Innova Crysta ₹11,640, Tempo Traveller ₹21,500 — 330 km, all-inclusive on the standard route.',
       'Chennai to Pondicherry drop taxi ₹3,200; Chennai to Tirupati ₹3,500; Chennai to Vellore from ₹2,500.',
       'One-way billing with no return-leg fare on any drop route.',
       'Minimum billing of 130 km applies on short drop routes such as Mahabalipuram and Kanchipuram.',
@@ -62,7 +62,7 @@ const STATIC_PAGE_META = {
     ],
     faqs: [
       { question: 'What is drop taxi in Chennai?', answer: 'A drop taxi (also called one-way drop cab) charges you only for the outward journey — not the return leg. You pay ₹14–₹16 per km from Chennai to your destination with no return fare, making it 40-50% cheaper than a round-trip outstation taxi.' },
-      { question: 'How much does a Chennai to Bangalore drop taxi cost?', answer: 'Chennai to Bangalore drop taxi starts at ₹6,500 for a sedan and ₹8,600 for an SUV. Toll and driver bata are extra; interstate permit confirmed at booking. Distance is 350 km via NH48.' },
+      { question: 'How much does a Chennai to Bangalore drop taxi cost?', answer: 'Chennai to Bangalore drop taxi is Sedan ₹6,500, SUV ₹9,500, Innova Crysta ₹11,640, Tempo Traveller ₹21,500 one-way, inclusive of all standard charges on the standard route via Vellore and Hosur. Distance is 330 km (about 6 hours). The alternate Andhra Pradesh route may add AP permit and toll.' },
       { question: 'Do drop taxis from Chennai cover Tamil Nadu, AP and Karnataka?', answer: 'Yes. Our drop taxi network covers every district in Tamil Nadu, plus inter-state routes to Bangalore, Mysore, Tirupati, Nellore, Hyderabad, Kochi and Trivandrum with valid commercial permits.' },
       { question: 'Is there a minimum km charge for one-way drop?', answer: 'Yes — most drop taxi routes have a 130 km minimum billing. For destinations under 130 km (e.g. Mahabalipuram, Kanchipuram), you pay the minimum slab. Longer routes are billed strictly per actual km.' },
       { question: 'Can I book a drop taxi from Chennai Airport (MAA)?', answer: 'Yes. We do airport drop taxi pickups with flight monitoring on applicable pre-booked bookings — the driver meets you with a name board at the current airport pickup point. Common airport drop routes: MAA to Pondicherry ₹3,200 and MAA to Tirupati ₹3,500 (both all-inclusive).' },
@@ -83,8 +83,8 @@ const STATIC_PAGE_META = {
   '/data-deletion': { title: 'Data Deletion Request | City Cabs Chennai', description: 'Request deletion of your personal data from City Cabs Chennai. Clear procedures for data removal, privacy protection, and GDPR compliance.', h1: 'Data Deletion Request' },
 
   '/': { title: 'Cabs in Chennai ₹15/km | 24/7 Airport & Outstation Taxi', description: 'Book Chennai cabs in 30 sec • Airport drop ₹800 • Outstation ₹15/km • Sedan/SUV/Tempo • WhatsApp 84282 97982 • Instant confirmation • Rated 4.8★ on Google.', h1: 'City Cabs Chennai – Trusted Taxi Service', intro: 'City Cabs Chennai is a trusted taxi service offering airport transfers, outstation cabs, one-way drops, round trips, and local rentals across Chennai and Tamil Nadu. With sedans, SUVs, and Tempo Travellers driven by verified chauffeurs, we operate 24/7 with transparent pricing, zero hidden charges, GPS-tracked vehicles, and instant booking confirmation.' },
-  '/outstation-taxi-chennai': { title: 'Outstation Cabs Chennai ₹15/km | 50+ Destinations 24/7', description: 'Outstation taxi from Chennai — Bangalore from ₹6,500, Pondicherry ₹3,200, Tirupati ₹3,500, Madurai from ₹8,500. Sedan ₹15/km, SUV ₹22/km. WhatsApp 24/7.', h1: 'Outstation Taxi from Chennai' },
-  '/one-way-cab-chennai': { title: 'One Way Cab Chennai ₹15/km | Drop Taxi · No Return Fare', description: 'One way drop taxi from Chennai ₹15/km sedan, ₹22/km SUV — no return charge. Pondicherry ₹3,200 all-inclusive, Bangalore from ₹6,500, Tirupati ₹3,500. WhatsApp 24/7.', h1: 'One Way Cab Service from Chennai' },
+  '/outstation-taxi-chennai': { title: 'Outstation Cabs Chennai ₹15/km | 50+ Destinations 24/7', description: 'Outstation taxi from Chennai — Bangalore ₹6,500, Pondicherry ₹3,200, Tirupati ₹3,500, Madurai from ₹8,500. Sedan ₹15/km, SUV ₹22/km. WhatsApp 24/7.', h1: 'Outstation Taxi from Chennai' },
+  '/one-way-cab-chennai': { title: 'One Way Cab Chennai ₹15/km | Drop Taxi · No Return Fare', description: 'One way drop taxi from Chennai ₹15/km sedan, ₹22/km SUV — no return charge. Pondicherry ₹3,200 all-inclusive, Bangalore ₹6,500, Tirupati ₹3,500. WhatsApp 24/7.', h1: 'One Way Cab Service from Chennai' },
   '/airport-transfers': {
     title: 'Chennai Airport Taxi ₹800 | Velachery, Porur, OMR · 24/7',
     description: 'Chennai Airport (MAA) taxi: Velachery ₹650, Porur ₹750, OMR ₹950, Chromepet ₹550, Pallikaranai ₹700. Sedan ₹800 min · SUV ₹1,500 · flight tracking 24/7.',
@@ -185,7 +185,7 @@ const STATIC_PAGE_META = {
   '/cab-booking-chennai': { title: 'Cab Booking Chennai ₹15/km | Verified Drivers · 24/7', description: 'Book Chennai cabs online in 30 sec. Airport ₹800, outstation ₹15/km, local 8hr ₹1,800. GPS tracked, verified drivers, instant WhatsApp confirmation.', h1: 'Cab Booking in Chennai' },
   '/round-trip-taxi-chennai': { title: 'Round Trip Taxi Chennai ₹14/km | 250km/day All-Inclusive', description: 'Round trip cab from Chennai — sedan ₹14/km, SUV ₹18/km, 250km/day included, driver bata covered. Temple tours, weekend trips. WhatsApp book 24/7.', h1: 'Round Trip Taxi from Chennai' },
   '/services': { title: 'Taxi Services in Chennai ₹15/km | Airport, Outstation, Local', description: 'All Chennai taxi services — airport ₹800, outstation ₹15/km, local ₹1,800/8hr, tempo, wedding. WhatsApp booking, GST invoice, 24/7 dispatch.', h1: 'Our Taxi Services' },
-  '/routes': { title: '30+ Outstation Cab Routes from Chennai ₹15/km | Fixed Fare', description: 'Chennai outstation drop fares: Bangalore from ₹6,500, Pondicherry ₹3,200, Tirupati ₹3,500, Madurai from ₹8,500. Sedan/SUV/Tempo. WhatsApp instant confirm.', h1: 'Popular Routes from Chennai' },
+  '/routes': { title: '30+ Outstation Cab Routes from Chennai ₹15/km | Fixed Fare', description: 'Chennai outstation drop fares: Bangalore ₹6,500, Pondicherry ₹3,200, Tirupati ₹3,500, Madurai from ₹8,500. Sedan/SUV/Tempo. WhatsApp instant confirm.', h1: 'Popular Routes from Chennai' },
   '/locations': { title: 'Chennai Cab Pickup Locations | 30+ Areas · Doorstep 24/7', description: 'Doorstep cab pickup from Anna Nagar, T.Nagar, OMR, Velachery, Adyar, Porur, ECR + 30 areas. Airport ₹800, outstation ₹15/km. WhatsApp instant book.', h1: 'Chennai Locality Cab Service' },
   '/service-network': {
     title: 'Cabs Chennai Service Network | 30+ Areas · 23 Districts',
@@ -804,6 +804,7 @@ export function prerenderPlugin() {
       // Use Vite's own ssr loader to import .ts data sources without a separate bundler
       let routes = [], localities = [], routeContent = {}, reverseRoutes = {}, keepTnSlugs = [], districtKnowledge = {};
       let localityAirportFacts = null;
+      let bangaloreFacts = null;
       try {
         const ssrServer = await createServer({
           server: { middlewareMode: true },
@@ -819,6 +820,8 @@ export function prerenderPlugin() {
           localities = l.chennaiLocalities ?? [];
           // Canonical locality airport fact source (shared with LocalityPage).
           localityAirportFacts = await ssrServer.ssrLoadModule('/src/data/localityAirportFacts.ts');
+          // Owner-confirmed Chennai ↔ Bengaluru facts — same source as the React page.
+          bangaloreFacts = await ssrServer.ssrLoadModule('/src/data/bangaloreFacts.ts');
           const rc = await ssrServer.ssrLoadModule('/src/data/routeContent.ts');
           routeContent = rc.routeContentMap ?? {};
           const rr = await ssrServer.ssrLoadModule('/src/data/reverseRouteContent.ts');
@@ -995,6 +998,18 @@ export function prerenderPlugin() {
               highlights: c?.highlights || [`${route.distanceDisplay} from Chennai`, `~${route.duration} drive`, 'Verified drivers', 'Sedan, SUV & Tempo Traveller', 'One-way & round-trip', '24/7 booking'],
               faqs: c?.faqs || [],
             };
+            if (slug === 'bangalore' && bangaloreFacts) {
+              // Mirror ChennaiToBangaloreTaxi.tsx (RoutePageTemplate) verbatim.
+              const B = bangaloreFacts;
+              meta = {
+                ...meta,
+                title: `Chennai to Bangalore Taxi ₹${B.BANGALORE_TEXT.sedanNum} | 24/7 One Way Cab`,
+                description: `Chennai to Bangalore cab ₹${B.BANGALORE_TEXT.sedanNum} • ${B.BANGALORE_TEXT.distance} about 6 hours • Sedan/SUV/Tempo • Fixed fare, no surge • WhatsApp 84282 97982 • Instant 24/7 confirm.`.slice(0, 160),
+                intro: B.BANGALORE_DIRECT_ANSWER,
+                highlights: [`Standard published route: ${B.BANGALORE_ROUTE_1}`, `Alternate route: ${B.BANGALORE_ROUTE_2}`, B.BANGALORE_ROUTE_2_CAVEAT, B.BANGALORE_TIME_CAVEAT],
+                faqs: B.BANGALORE_FAQS.map((f) => ({ question: f.q, answer: f.a })),
+              };
+            }
           }
         } else if (pathname.startsWith('/chennai/')) {
           const slug = pathname.replace('/chennai/', '');

@@ -31,7 +31,7 @@ const OneWayCabChennai = () => {
   const navigate = useNavigate();
   const pageUrl = "https://cabschennai.in/one-way-cab-chennai";
   const pageTitle = "One Way Cab Chennai ₹15/km | Drop Taxi · No Return Fare";
-  const pageDescription = "One way drop taxi from Chennai ₹15/km sedan, ₹22/km SUV — no return charge. Pondicherry ₹3,200 all-inclusive, Bangalore from ₹6,500+, Tirupati ₹3,500. WhatsApp 84282 97982 · 24/7.";
+  const pageDescription = "One way drop taxi from Chennai ₹15/km sedan, ₹22/km SUV — no return charge. Pondicherry ₹3,200 all-inclusive, Bangalore ₹6,500, Tirupati ₹3,500. WhatsApp 84282 97982 · 24/7.";
 
   // UNIQUE FAQs - completely different from other service pages
   const faqs = [
@@ -142,7 +142,7 @@ const OneWayCabChennai = () => {
       suv: pondicherryForwardCopy?.suvText ?? "₹4,800",
     },
     { route: "Chennai to Tirupati", distance: "160 km", sedan: "₹3,500", suv: "₹5,800" },
-    { route: "Chennai to Bangalore", distance: "350 km", sedan: "₹6,500", suv: "₹8,600" },
+    { route: "Chennai to Bangalore", distance: "330 km", sedan: "₹6,500", suv: "₹9,500" },
     { route: "Chennai to Vellore", distance: "140 km", sedan: "₹2,500", suv: "₹3,600" },
     { route: "Chennai to Nellore", distance: "180 km", sedan: "₹4,000", suv: "₹6,500" },
     { route: "Chennai to Kanchipuram", distance: "75 km", sedan: "₹2,200", suv: "₹2,700" },

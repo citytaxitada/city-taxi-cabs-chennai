@@ -197,9 +197,9 @@ export const destinationKnowledge: Record<string, DestinationKnowledge> = {
 
   bangalore: {
     quickFacts: {
-      highway: "NH48 (Chennai-Bengaluru Expressway) — 6-lane access-controlled, India's fastest. Old route via NH75/NH4 (KGF/Krishnagiri) is 60 km longer.",
-      drivingDistance: "350 km via NH48 Expressway",
-      drivingTime: "5 hr 30 min off-peak via Expressway; 6 hr 30 min via old Krishnagiri route",
+      highway: "Standard route: Chennai – Vellore – Ambur – Vaniyambadi – Bargur – Hosur – Bengaluru (TN + KA). Alternate: Chennai – Arakkonam – Chittoor – Palamaner – Koolur – Hoskote – Bengaluru (TN + AP + KA); AP permit and toll may apply.",
+      drivingDistance: "330 km via the standard route",
+      drivingTime: "About 6 hours; actual time may differ with traffic, road work, diversions and weather",
       tollPlazas: ["Sriperumbudur (₹95)", "Walajapet (₹115)", "Krishnagiri (₹145)", "Hosur (₹95)"],
       bestDepartureTime: "Depart Chennai 5:00 AM to reach Bengaluru office areas by 11 AM avoiding Electronic City peak. Avoid Friday 4-9 PM outbound; Sunday 4-10 PM inbound is jammed at Hosur border.",
       fuelStops: ["IOC Sriperumbudur (km 40)", "HP Vellore (km 140)", "BPCL Krishnagiri (km 240)", "IOC Hosur (km 310)"],
@@ -208,7 +208,7 @@ export const destinationKnowledge: Record<string, DestinationKnowledge> = {
       teaStops: ["Hotel Sangeetha Walajapet", "Krishnagiri tea estate stalls"],
     },
     overview: {
-      summary: "Bengaluru (Bangalore) is India's tech capital and the third-largest city — 350 km west of Chennai connected by the new Chennai-Bengaluru Expressway (NH48). The drive cuts through Vellore, Krishnagiri and Hosur and is the most travelled outstation route in South India.",
+      summary: "Bengaluru (Bangalore) is India's tech capital and the third-largest city — 330 km west of Chennai (about 6 hours). The standard route runs via Vellore, Ambur, Vaniyambadi, Bargur and Hosur and is the most travelled outstation route in South India.",
       weatherGuide: "Pleasant year-round (15-30°C). Best: November-February. Monsoon (June-September) brings light showers — pleasant for the drive. Avoid mid-April Karnataka heatwave only at noon hours.",
       roadCondition: "Expressway is concrete-surface, 120 kmph speed limit, fenced (no animal crossings), with frequent service plazas. Old NH75 has more potholes near Bargur but is acceptable for SUVs.",
       weekendTrafficPattern: "Friday 4 PM-9 PM outbound from Chennai = severe congestion at Sriperumbudur. Sunday 5-10 PM inbound at Hosur border = 1-2 hr jam. Saturday morning is the smoothest outbound window.",
@@ -239,13 +239,13 @@ export const destinationKnowledge: Record<string, DestinationKnowledge> = {
     nearbyDestinations: ["Mysuru (140 km)", "Nandi Hills (60 km)", "Coorg (260 km)", "Ramanagara (50 km)", "Shivanasamudra Falls (135 km)"],
     suggestedDuration: "2 nights / 3 days minimum to combine city + Nandi Hills + Bannerghatta.",
     faqs: [
-      { question: "Is the new Chennai-Bengaluru Expressway open?", answer: "Yes — the access-controlled NH48 Expressway is fully open and is now the default route. It reduces Chennai-Bengaluru drive time by ~90 minutes vs the old NH75 Krishnagiri route." },
-      { question: "What is the toll cost for a sedan Chennai to Bangalore?", answer: "Approximately ₹450 one-way for a sedan across 4 toll plazas (Sriperumbudur ₹95, Walajapet ₹115, Krishnagiri ₹145, Hosur ₹95). SUVs ~₹650. FASTag mandatory." },
+      { question: "Which route does the Chennai to Bengaluru cab take?", answer: "The standard published route is Chennai – Vellore – Ambur – Vaniyambadi – Bargur – Hosur – Bengaluru: 330 km, about 6 hours. The alternate route via Arakkonam, Chittoor, Palamaner, Koolur and Hoskote crosses Andhra Pradesh; distance and time may differ and AP permit and toll may be added, with the fare recalculated on the actual route." },
+      { question: "Are tolls included in the Chennai to Bangalore fare?", answer: "Yes — the standard published one-way fares (Sedan ₹6,500, SUV ₹9,500, Innova Crysta ₹11,640, Tempo Traveller ₹21,500) are inclusive of all standard charges on the standard route. Only the alternate Andhra Pradesh route may add AP permit and toll." },
       { question: "Can the cab drop me at Bengaluru airport (BLR) instead of city?", answer: "Yes — we offer Chennai → BLR airport direct drops. The route bypasses central Bengaluru via NH75 → STRR (Satellite Town Ring Road) → Devanahalli. Allow 6 hrs total." },
       { question: "Is night drive Chennai to Bangalore safe?", answer: "Yes — Expressway is fenced, well-lit, CCTV-patrolled and India's safest highway. Many tech professionals prefer Friday 10 PM Chennai departure to arrive Bengaluru by 4 AM." },
       { question: "Are there clean restrooms en route?", answer: "Yes — 4 designated rest areas on the Expressway (Sriperumbudur, Vellore, Krishnagiri, Hosur) with restrooms, food courts, fuel and EV charging. Cleaner than NH75 wayside stops." },
       { question: "What is the Bengaluru airport waiting policy?", answer: "Free 60 minutes wait at BLR pickup. Beyond that ₹150/hour. Any applicable airport parking, entry or other access charge will be disclosed in the quotation where applicable. Follow the current airport pickup instructions displayed at the terminal." },
-      { question: "Can I book a one-way drop without paying return fare?", answer: "Yes — Chennai to Bangalore one-way drop taxi pricing starts at ₹15/km (sedan). You only pay for the outbound distance + toll + driver bata; no empty-return charge." },
+      { question: "Can I book a one-way drop without paying return fare?", answer: "Yes — Chennai to Bangalore one-way drop is a fixed published fare: Sedan ₹6,500, SUV ₹9,500, Innova Crysta ₹11,640, Tempo Traveller ₹21,500, all-inclusive on the standard route. No empty-return charge." },
       { question: "What time should I avoid for Bangalore office area arrival?", answer: "Avoid arriving Electronic City / Whitefield / ORR between 8:30-11 AM weekdays — single-lane choke points add 60-90 min. Plan arrival before 8 AM or after 11:30 AM." },
       { question: "Do you offer corporate billing for repeat Chennai-Bangalore trips?", answer: "Yes — corporate accounts get GST invoices, monthly billing, dedicated relationship manager and 8-10% volume discount on 10+ trips/month. Contact us for corporate enrolment." },
       { question: "Is luggage limit different for Bangalore drops?", answer: "Sedan fits 2 large + 2 cabin bags. SUV fits 4 large + 4 cabin bags. For excess luggage or relocation needs, book a Tempo Traveller (12-seater) or our Innova Crysta variant." },

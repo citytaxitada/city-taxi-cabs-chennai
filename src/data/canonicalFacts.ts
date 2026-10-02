@@ -37,6 +37,7 @@ import {
   SULLURUPETA_CONFIRMED_AT,
   SULLURUPETA_EVIDENCE,
 } from "./sullurupetaFacts";
+import { BANGALORE_FACTS, BANGALORE_CONFIRMED_AT, BANGALORE_EVIDENCE } from "./bangaloreFacts";
 
 // ─── Types ──────────────────────────────────────────────────────────────────
 
@@ -318,12 +319,20 @@ export const PUBLISHED_PINS: Record<
     suv: { fare: SULLURUPETA_AIRPORT.fares.suv, verifiedAt: SULLURUPETA_CONFIRMED_AT, evidence: SULLURUPETA_EVIDENCE },
     crysta: { fare: SULLURUPETA_AIRPORT.fares.crysta, verifiedAt: SULLURUPETA_CONFIRMED_AT, evidence: SULLURUPETA_EVIDENCE },
   },
+  // ── Chennai ↔ Bengaluru (owner-confirmed 2026-10-02, src/data/bangaloreFacts.ts) ──
+  CHENNAI_BANGALORE: {
+    sedan: { fare: BANGALORE_FACTS.fares.sedan, verifiedAt: BANGALORE_CONFIRMED_AT, evidence: BANGALORE_EVIDENCE },
+    suv: { fare: BANGALORE_FACTS.fares.suv, verifiedAt: BANGALORE_CONFIRMED_AT, evidence: BANGALORE_EVIDENCE },
+    crysta: { fare: BANGALORE_FACTS.fares.crysta, verifiedAt: BANGALORE_CONFIRMED_AT, evidence: BANGALORE_EVIDENCE },
+    tempo: { fare: BANGALORE_FACTS.fares.tempo, verifiedAt: BANGALORE_CONFIRMED_AT, evidence: BANGALORE_EVIDENCE },
+  },
 };
 
 /** Owner-published durations (minutes) for pinned routes. */
 export const PUBLISHED_DURATIONS_MIN: Record<string, number> = {
   SULLURUPETA_CHENNAI_CENTRAL: SULLURUPETA_CENTRAL.durationMinutes,
   SULLURUPETA_AIRPORT: SULLURUPETA_AIRPORT.durationMinutes,
+  CHENNAI_BANGALORE: BANGALORE_FACTS.durationMinutes,
 };
 
 /** Owner confirmation stamp for the city-origin Chennai → Tirupati SUV fare. */
@@ -375,6 +384,7 @@ export const PUBLISHED_DISTANCES: Record<string, number> = {
   SULLURUPETA_CHENNAI_CENTRAL: SULLURUPETA_CENTRAL.distanceKm,
   SULLURUPETA_AIRPORT: SULLURUPETA_AIRPORT.distanceKm,
   CHENNAI_SULLURUPETA: SULLURUPETA_CENTRAL.distanceKm,
+  CHENNAI_BANGALORE: BANGALORE_FACTS.distanceKm,
 };
 
 /** All-inclusive published fares carry no extra charge lines. */
@@ -402,6 +412,7 @@ export const ALL_INCLUSIVE_ROUTES = new Set([
   // Owner-confirmed 2026-10-01 — Sullurupeta corridor.
   "SULLURUPETA_CHENNAI_CENTRAL",
   "SULLURUPETA_AIRPORT",
+  "CHENNAI_BANGALORE",
 ]);
 
 /**
@@ -437,6 +448,7 @@ export const PUBLISHED_FIXED_ONE_WAY_ROUTES = new Set([
   "KILAMBAKKAM_SRI_CITY",
   "SULLURUPETA_CHENNAI_CENTRAL",
   "SULLURUPETA_AIRPORT",
+  "CHENNAI_BANGALORE",
 ]);
 
 export const pricingModelFor = (routeId: string): PricingModel =>

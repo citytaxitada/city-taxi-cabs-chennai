@@ -165,7 +165,7 @@ const localPackagePricing = Object.entries(LOCAL_PACKAGES).map(([key, p]) => {
 const routeDistances: { route: string; slug: string; km: number }[] = [
   { route: "Chennai to Pondicherry",   slug: "chennai-to-pondicherry-taxi", km: 160 },
   { route: "Chennai to Tirupati",      slug: "chennai-to-tirupati-taxi",    km: 140 },
-  { route: "Chennai to Bangalore",     slug: "chennai-to-bangalore-taxi",   km: 350 },
+  { route: "Chennai to Bangalore",     slug: "chennai-to-bangalore-taxi",   km: 330 },
   { route: "Chennai to Vellore",       slug: "chennai-to-vellore-taxi",     km: 145 },
   { route: "Chennai to Sri City, Krea University", slug: "sri-city", km: 90 },
   { route: "Chennai to Madurai",       slug: "chennai-to-madurai-taxi",     km: 460 },
