@@ -7,7 +7,7 @@ Exactly the 60 URLs in the brief, plus every connected relationship: reverse rou
 
 ## Evidence sources (all read-only)
 1. **Canonical authority**: canonicalFacts, bangaloreFacts, sullurupetaFacts, Pondicherry/Sri City/Nellore/Tirupati fact files, allRoutes, fareDestinations, locality airport facts, regionalAuthority.
-2. **Current build output**: the existing `dist/` from the last successful build (raw HTML per URL: title, meta, H1, first answer, FAQs, JSON-LD, canonical, links).
+2. **Current build output**: a fresh production build's `dist/` (raw HTML per URL: title, meta, H1, first answer, FAQs, JSON-LD, canonical, links).
 3. **Live production**: fetch each of the 60 URLs from https://cabschennai.in and diff against `dist/` (detects unpublished changes).
 4. **Rendered page**: headless browser on the preview for visible hero/first answer, fare tables, CTAs, and hydration parity with raw HTML.
 5. **Booking/quotation**: call the pinned-fare resolver and pricing engine in a throwaway script under /tmp for each route and its reverse; compare with advertised fares and inclusions.
@@ -18,7 +18,7 @@ Exactly the 60 URLs in the brief, plus every connected relationship: reverse rou
 Commercial truth, distance/duration/route, AEO direct answer + FAQ parity, GEO entity type (office vs service area vs corridor; Gummidipoondi never LocalBusiness; Kerala drop-off only; Sri City client caveat), SEO (title ≤60, desc ≤160, single H1, self canonical, internal links), schema (Offer prices, FAQPage parity, duplicate IDs, LocalBusiness misuse), prerender parity, booking, quotation, relationship graph, sitewide stale-value scan (Bangalore banned values, old Sullurupeta/Pondicherry/Nellore figures, etc.), broken CTAs/links.
 
 ## Verification gates
-Run read-only: vitest suite, typecheck, `audit-p0-truth-sync`, `audit-commercial-facts`, `validate-prerender` against existing `dist/`. **Production build is not run** (standing rule: audit-only prohibits builds); the last build result is reported with its timestamp, and the gate is marked accordingly.
+Run: vitest suite, typecheck, `audit-p0-truth-sync`, `audit-commercial-facts`, then a **fresh production build** (approved by you for this audit; it only regenerates build output, no source changes), then `validate-prerender` against the new `dist/`. Any build or gate failure is reported as a blocker, not fixed.
 
 ## Known open items to carry in
 - Unpinned route "from" fares vs engine quotes (marketing vs booking drift).
