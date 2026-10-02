@@ -25,7 +25,7 @@ const DropTaxiChennai = () => {
     { question: "How much does a Chennai to Bangalore drop taxi cost?", answer: "Chennai to Bangalore drop taxi starts at ₹6,500 for a sedan and ₹8,600 for an SUV. Toll and driver bata are extra; interstate permit confirmed at booking. Distance is 350 km via NH48." },
     { question: "Do drop taxis from Chennai cover Tamil Nadu, AP and Karnataka?", answer: "Yes. Our drop taxi network covers every district in Tamil Nadu, plus inter-state routes to Bangalore, Mysore, Tirupati, Nellore, Hyderabad, Kochi and Trivandrum with valid commercial permits." },
     { question: "Is there a minimum km charge for one-way drop?", answer: "Yes — most drop taxi routes have a 130 km minimum billing. For destinations under 130 km (e.g. Mahabalipuram, Kanchipuram), you pay the minimum slab. Longer routes are billed strictly per actual km." },
-    { question: "Can I book a drop taxi from Chennai Airport (MAA)?", answer: "Absolutely. We do airport drop taxi pickups with flight monitoring on applicable pre-booked bookings — the driver meets you with a name board at the current airport pickup point. Common airport drop routes: MAA → Pondicherry ₹3,200, MAA → Vellore ₹2,600, MAA → Tirupati ₹3,500." },
+    { question: "Can I book a drop taxi from Chennai Airport (MAA)?", answer: "Absolutely. We do airport drop taxi pickups with flight monitoring on applicable pre-booked bookings — the driver meets you with a name board at the current airport pickup point. Common airport drop routes: MAA → Pondicherry ₹3,200 and MAA → Tirupati ₹3,500 (both all-inclusive)." },
     { question: "How safe and secure is your drop taxi service?", answer: "Every drop cab is GPS-tracked with live trip sharing. Drivers are police-verified, trained in defensive highway driving, and carry valid commercial badges. SOS button, 24/7 control room, and ₹5 lakh passenger insurance on every trip." },
   ];
 
@@ -33,7 +33,7 @@ const DropTaxiChennai = () => {
     { to: "Bangalore", km: "350 km", fare: "from ₹6,500", slug: "/chennai-to-bangalore-taxi" },
     { to: "Pondicherry", km: "150 km", fare: "₹3,200", slug: "/chennai-to-pondicherry-one-way-taxi" },
     { to: "Tirupati", km: "160 km", fare: "₹3,500", slug: "/chennai-to-tirupati-taxi" },
-    { to: "Vellore", km: "140 km", fare: "₹2,600", slug: "/chennai-to-vellore-taxi" },
+    { to: "Vellore", km: "140 km", fare: "from ₹2,500", slug: "/chennai-to-vellore-taxi" },
     { to: "Madurai", km: "460 km", fare: "from ₹8,500", slug: "/chennai-to-madurai-taxi" },
     { to: "Coimbatore", km: "500 km", fare: "₹7,400", slug: "/chennai-to-coimbatore-taxi" },
     { to: "Trichy", km: "330 km", fare: "₹4,800", slug: "/chennai-to-trichy-taxi" },

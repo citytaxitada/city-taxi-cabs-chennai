@@ -143,9 +143,9 @@ const OneWayCabChennai = () => {
     },
     { route: "Chennai to Tirupati", distance: "160 km", sedan: "₹3,500", suv: "₹5,800" },
     { route: "Chennai to Bangalore", distance: "350 km", sedan: "₹6,500", suv: "₹8,600" },
-    { route: "Chennai to Vellore", distance: "140 km", sedan: "₹2,600", suv: "₹4,000" },
+    { route: "Chennai to Vellore", distance: "140 km", sedan: "₹2,500", suv: "₹3,600" },
     { route: "Chennai to Nellore", distance: "180 km", sedan: "₹4,000", suv: "₹6,500" },
-    { route: "Chennai to Kanchipuram", distance: "75 km", sedan: "₹1,800", suv: "₹2,800" },
+    { route: "Chennai to Kanchipuram", distance: "75 km", sedan: "₹2,200", suv: "₹2,700" },
   ];
 
   // UNIQUE content structure - Price Calculator Focus (different from other pages)
