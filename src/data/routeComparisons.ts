@@ -121,11 +121,12 @@ export const routeComparisons: Record<string, RouteComparisonSet> = {
       {
         destination: "Bangalore",
         slug: "chennai-to-bangalore-taxi",
-        distanceKm: 350,
-        durationHrs: "5h 30m",
-        highway: "NH48 Expressway",
-        tollOneWayRupees: 450,
-        sedanFareRupees: 5250,
+        distanceKm: 330,
+        durationHrs: "About 6h",
+        highway: "Vellore – Ambur – Hosur",
+        // Owner-published fare is all-inclusive on the standard route.
+        tollOneWayRupees: 0,
+        sedanFareRupees: 6500,
         bestVehicle: "Sedan or SUV",
         bestSeason: "Year-round",
         idealFor: "Corporate, weekend getaways, Electronic City pickups",
