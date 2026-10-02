@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import page from "../../pages/Sullurupeta.tsx?raw";
+import prerender from "../../../scripts/vite-plugin-prerender.mjs?raw";
+import llms from "../../../public/llms.txt?raw";
 import {
   SULLURUPETA_CENTRAL as C,
   SULLURUPETA_AIRPORT as A,
@@ -14,11 +15,7 @@ import { reverseRouteMap } from "@/data/reverseRouteContent";
 import { allRoutes } from "@/data/allRoutes";
 import { clusterLegFacts } from "@/data/clusterLegFacts";
 
-const read = (p: string) => readFileSync(resolve(process.cwd(), p), "utf8");
 const rev = reverseRouteMap["sullurupeta-to-chennai-taxi"];
-const page = read("src/pages/Sullurupeta.tsx");
-const prerender = read("scripts/vite-plugin-prerender.mjs");
-const llms = read("public/llms.txt");
 
 /** Every published text surface that talks about the corridor. */
 const surfaces: Record<string, string> = {
