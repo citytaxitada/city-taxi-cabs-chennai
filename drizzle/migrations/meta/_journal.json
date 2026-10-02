@@ -15,6 +15,13 @@
       "when": 1790929039028,
       "tag": "0001_create_leads",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1790936046023,
+      "tag": "0002_harden_leads_controls",
+      "breakpoints": true
     }
   ]
 }
