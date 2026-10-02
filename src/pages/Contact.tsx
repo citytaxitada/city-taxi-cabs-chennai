@@ -15,6 +15,7 @@ import { Phone, Mail, MapPin, Clock, MessageCircle, Building2 } from 'lucide-rea
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { serializeGraph } from "@/lib/schemaSerializer";
+import { submitLead } from '@/lib/leads';
 import { attributionPayload } from "@/lib/attribution";
 import { trackEvent } from "@/lib/funnelTelemetry";
 import { CONTACT_HERO } from "@/data/staticPageHeroes";
