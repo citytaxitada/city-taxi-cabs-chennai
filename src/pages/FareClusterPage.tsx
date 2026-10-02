@@ -13,7 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import {
   Accordion, AccordionContent, AccordionItem, AccordionTrigger,
 } from "@/components/ui/accordion";
-import { fareDestinations, fareDestinationList } from "@/data/fareDestinations";
+import { fareDestinations, fareDestinationList, fareClusterMeta } from "@/data/fareDestinations";
 import { InterstateNoticeBanner } from "@/components/InterstateNoticeBanner";
 import { isInterstateTrip } from "@/lib/pricing";
 import { serializeGraph } from "@/lib/schemaSerializer";
@@ -42,10 +42,7 @@ const FareClusterPage = () => {
   const published = data.published ?? null;
   const fixedOneWay = published?.pricingModel === "PUBLISHED_FIXED_ONE_WAY";
   const showPerKm = !fixedOneWay;
-  const title = fixedOneWay
-    ? `Chennai to ${data.destination} Fare ₹${data.fares.sedan.oneWay.toLocaleString("en-IN")} | One-Way Cab Tariff`
-    : `Chennai to ${data.destination} Fare ₹${data.fares.sedan.perKm}/km | One-Way Cab Tariff`;
-  const description = `Chennai to ${data.destination} taxi fare: sedan ₹${data.fares.sedan.oneWay.toLocaleString("en-IN")}, SUV ₹${data.fares.suv.oneWay.toLocaleString("en-IN")}, Innova ₹${data.fares.innova.oneWay.toLocaleString("en-IN")}. ${data.distanceKm} km · ${data.driveHours}. 24/7 booking. WhatsApp 84282 97982.`.slice(0, 160);
+  const { title, description } = fareClusterMeta(data);
 
   const schema = {
     "@context": "https://schema.org",

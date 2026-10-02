@@ -8,6 +8,7 @@
 
 import { ONEWAY_RATES, ROUNDTRIP_RATES, type FareVehicle } from "@/lib/pricing";
 import { getPublishedRouteCopy, type PublishedRouteCopy } from "@/data/commercialCopy";
+import { allRoutes } from "@/data/allRoutes";
 
 export interface VehicleFare { perKm: number; oneWay: number; roundTrip: number; }
 
@@ -95,6 +96,34 @@ const withPublishedOneWay = (fares: ReturnType<typeof mk>, routeId: string) => {
   };
 };
 
+/**
+ * Route-registry authority (allRoutes.ts). The sedan / SUV one-way "from"
+ * figures and the distance published on the /chennai-to-{x}-taxi route page
+ * are the ONLY published values for these corridors — the fare page must
+ * never publish a competing figure. Crysta / Tempo stay engine-derived.
+ */
+const registryRoute = (routeId: string) => {
+  const r = allRoutes.find((x) => x.id === routeId);
+  if (!r) throw new Error(`fareDestinations: ${routeId} missing from allRoutes`);
+  return r;
+};
+const fromRegistry = (routeId: string) => {
+  const r = registryRoute(routeId);
+  const base = mk(r.distance);
+  return {
+    ...base,
+    sedan: { ...base.sedan, oneWay: r.sedanFare.min },
+    suv: { ...base.suv, oneWay: r.suvFare.min },
+  };
+};
+const KM = (routeId: string) => registryRoute(routeId).distance;
+const BLR = fromRegistry("chennai-bangalore");
+const TPT = fromRegistry("chennai-tirupati");
+const VLR = fromRegistry("chennai-vellore");
+const CBE = fromRegistry("chennai-coimbatore");
+const MDU = fromRegistry("chennai-madurai");
+const TRY = fromRegistry("chennai-trichy");
+
 /** Published forward Chennai → Pondicherry fares (single source). */
 const PONDY_FARES = withPublishedOneWay(mk(150), "CHENNAI_PONDICHERRY");
 
@@ -108,9 +137,9 @@ export const fareDestinations: Record<string, FareDestination> = {
     slug: "bangalore",
     destination: "Bangalore",
     routeSlug: "chennai-to-bangalore-taxi",
-    distanceKm: 350,
+    distanceKm: KM("chennai-bangalore"),
     driveHours: "5–6 hrs",
-    fares: mk(350),
+    fares: BLR,
     driverBata: BATA,
     nightCharge: NIGHT,
     highlights: [
@@ -120,7 +149,7 @@ export const fareDestinations: Record<string, FareDestination> = {
     ],
     stops: ["Sriperumbudur", "Kanchipuram bypass", "Vellore (Saravana Bhavan)", "Krishnagiri (A2B)", "Hosur"],
     faqs: [
-      { q: "What is the one-way taxi fare from Chennai to Bangalore?", a: `Sedan ₹${mk(350).sedan.oneWay.toLocaleString("en-IN")}, SUV ₹${mk(350).suv.oneWay.toLocaleString("en-IN")}, Innova Crysta ₹${mk(350).crysta.oneWay.toLocaleString("en-IN")} — includes distance charges, driver allowance and operational charges. Tolls extra (~₹650).` },
+      { q: "What is the one-way taxi fare from Chennai to Bangalore?", a: `Sedan ₹${BLR.sedan.oneWay.toLocaleString("en-IN")}, SUV ₹${BLR.suv.oneWay.toLocaleString("en-IN")}, Innova Crysta ₹${BLR.crysta.oneWay.toLocaleString("en-IN")} — includes distance charges, driver allowance and operational charges. Tolls extra (~₹650).` },
       { q: "How long does it take to drive from Chennai to Bangalore?", a: "5 to 6 hours non-stop via NH48 (350 km). Add 30–45 minutes for one breakfast halt and toll queues." },
       { q: "Is one-way Chennai to Bangalore cab available?", a: "Yes — pay only for one side. Drop at any Bangalore address (BLR Airport, Whitefield, Electronic City, MG Road). Interstate permit charges are additional and confirmed before booking." },
       { q: "Do you charge night driving fees?", a: `₹${NIGHT} night charge applies for departures between 10 PM and 6 AM. Available 24/7 with police-verified chauffeurs.` },
@@ -152,9 +181,9 @@ export const fareDestinations: Record<string, FareDestination> = {
     slug: "tirupati",
     destination: "Tirupati",
     routeSlug: "chennai-to-tirupati-taxi",
-    distanceKm: 140,
-    driveHours: "2.5–3 hrs",
-    fares: mk(140),
+    distanceKm: KM("chennai-tirupati"),
+    driveHours: "3 hrs",
+    fares: TPT,
     driverBata: BATA,
     nightCharge: NIGHT,
     highlights: [
@@ -164,8 +193,8 @@ export const fareDestinations: Record<string, FareDestination> = {
     ],
     stops: ["Tiruvallur", "Nagari", "Puttur", "Tirupati Bypass"],
     faqs: [
-      { q: "How much does Chennai to Tirupati taxi cost one way?", a: `Sedan ₹${mk(140).sedan.oneWay.toLocaleString("en-IN")}, SUV ₹${mk(140).suv.oneWay.toLocaleString("en-IN")}, Innova ₹${mk(140).crysta.oneWay.toLocaleString("en-IN")} — 140 km one-way minimum 130 km applied. Toll ~₹100.` },
-      { q: "What is the same-day Tirupati darshan cab package from Chennai?", a: `Round-trip Innova from ₹${mk(140).crysta.roundTrip.toLocaleString("en-IN")} including driver allowance. Pick-up 3 AM, return by 6 PM.` },
+      { q: "How much does Chennai to Tirupati taxi cost one way?", a: `Sedan ₹${TPT.sedan.oneWay.toLocaleString("en-IN")}, SUV ₹${TPT.suv.oneWay.toLocaleString("en-IN")}, Innova ₹${TPT.crysta.oneWay.toLocaleString("en-IN")} — 160 km one way. Toll ~₹100.` },
+      { q: "What is the same-day Tirupati darshan cab package from Chennai?", a: `Round-trip Innova from ₹${TPT.crysta.roundTrip.toLocaleString("en-IN")} including driver allowance. Pick-up 3 AM, return by 6 PM.` },
       { q: "Is parking & VIP darshan included?", a: "Driver waits at Alipiri parking. VIP darshan, accommodation and prasadam are not part of the taxi fare." },
     ],
   },
@@ -173,9 +202,9 @@ export const fareDestinations: Record<string, FareDestination> = {
     slug: "vellore",
     destination: "Vellore",
     routeSlug: "chennai-to-vellore-taxi",
-    distanceKm: 145,
-    driveHours: "2.5 hrs",
-    fares: mk(145),
+    distanceKm: KM("chennai-vellore"),
+    driveHours: "3 hrs",
+    fares: VLR,
     driverBata: BATA,
     nightCharge: NIGHT,
     highlights: [
@@ -185,18 +214,18 @@ export const fareDestinations: Record<string, FareDestination> = {
     ],
     stops: ["Sriperumbudur", "Kanchipuram", "Walajapet", "Ranipet"],
     faqs: [
-      { q: "What is the cab fare from Chennai to Vellore CMC Hospital?", a: `Sedan ₹${mk(145).sedan.oneWay.toLocaleString("en-IN")}, SUV ₹${mk(145).suv.oneWay.toLocaleString("en-IN")}. Doorstep pickup, CMC main gate drop.` },
-      { q: "How long is the Chennai to Vellore drive?", a: "2 hrs 30 min via NH48 (Chennai–Bangalore highway). Add 30 min during peak office hours." },
-      { q: "Is round-trip same-day Vellore cab available?", a: `Yes — Innova round-trip from ₹${mk(145).crysta.roundTrip.toLocaleString("en-IN")}. Useful for CMC OP consultation in a single day.` },
+      { q: "What is the cab fare from Chennai to Vellore CMC Hospital?", a: `Sedan ₹${VLR.sedan.oneWay.toLocaleString("en-IN")}, SUV ₹${VLR.suv.oneWay.toLocaleString("en-IN")}. Doorstep pickup, CMC main gate drop.` },
+      { q: "How long is the Chennai to Vellore drive?", a: "About 3 hours for 140 km via NH48 (Chennai–Bangalore highway). Add 30 min during peak office hours." },
+      { q: "Is round-trip same-day Vellore cab available?", a: `Yes — Innova round-trip from ₹${VLR.crysta.roundTrip.toLocaleString("en-IN")}. Useful for CMC OP consultation in a single day.` },
     ],
   },
   coimbatore: {
     slug: "coimbatore",
     destination: "Coimbatore",
     routeSlug: "chennai-to-coimbatore-taxi",
-    distanceKm: 510,
+    distanceKm: KM("chennai-coimbatore"),
     driveHours: "8–9 hrs",
-    fares: mk(510),
+    fares: CBE,
     driverBata: BATA_SUV,
     nightCharge: 400,
     highlights: [
@@ -206,7 +235,7 @@ export const fareDestinations: Record<string, FareDestination> = {
     ],
     stops: ["Vellore", "Krishnagiri", "Dharmapuri", "Salem (A2B)", "Erode", "Tirupur"],
     faqs: [
-      { q: "What is the one-way taxi fare from Chennai to Coimbatore?", a: `Sedan ₹${mk(510).sedan.oneWay.toLocaleString("en-IN")}, SUV ₹${mk(510).suv.oneWay.toLocaleString("en-IN")}, Innova Crysta ₹${mk(510).crysta.oneWay.toLocaleString("en-IN")} for 510 km. Toll ~₹950.` },
+      { q: "What is the one-way taxi fare from Chennai to Coimbatore?", a: `Sedan ₹${CBE.sedan.oneWay.toLocaleString("en-IN")}, SUV ₹${CBE.suv.oneWay.toLocaleString("en-IN")}, Innova Crysta ₹${CBE.crysta.oneWay.toLocaleString("en-IN")} for 510 km. Toll ~₹950.` },
       { q: "Is Chennai to Coimbatore night travel safe?", a: "Yes — NH44 is fully lit, police-verified driver, GPS tracked. ₹400 night charge applies for 10 PM–6 AM departures." },
       { q: "Can I add Pollachi / Valparai in the same trip?", a: `Yes — outstation Innova at ₹${ONEWAY_RATES.crysta.perKm}/km round-trip with 250 km/day minimum.` },
     ],
@@ -215,9 +244,9 @@ export const fareDestinations: Record<string, FareDestination> = {
     slug: "madurai",
     destination: "Madurai",
     routeSlug: "chennai-to-madurai-taxi",
-    distanceKm: 460,
+    distanceKm: KM("chennai-madurai"),
     driveHours: "7–8 hrs",
-    fares: mk(460),
+    fares: MDU,
     driverBata: BATA_SUV,
     nightCharge: 400,
     highlights: [
@@ -227,7 +256,7 @@ export const fareDestinations: Record<string, FareDestination> = {
     ],
     stops: ["Tindivanum", "Ulundurpet", "Trichy", "Dindigul", "Madurai bypass"],
     faqs: [
-      { q: "What is the Chennai to Madurai taxi fare one way?", a: `Sedan ₹${mk(460).sedan.oneWay.toLocaleString("en-IN")}, SUV ₹${mk(460).suv.oneWay.toLocaleString("en-IN")}, Innova ₹${mk(460).crysta.oneWay.toLocaleString("en-IN")} for 460 km via NH38. Toll ~₹820.` },
+      { q: "What is the Chennai to Madurai taxi fare one way?", a: `Sedan ₹${MDU.sedan.oneWay.toLocaleString("en-IN")}, SUV ₹${MDU.suv.oneWay.toLocaleString("en-IN")}, Innova ₹${MDU.crysta.oneWay.toLocaleString("en-IN")} for 460 km via NH38. Toll ~₹820.` },
       { q: "Can I extend the trip to Rameshwaram?", a: `Yes — Madurai → Rameshwaram is 170 km extra. Quote at ₹${ROUNDTRIP_RATES.crysta.perKm}/km Innova round-trip including driver allowance.` },
       { q: "Is same-day round-trip practical?", a: "Not recommended (920 km in a day). Overnight Madurai stay or 2-day package is safer and similar cost when fuel + driver time are accounted." },
     ],
@@ -236,9 +265,9 @@ export const fareDestinations: Record<string, FareDestination> = {
     slug: "trichy",
     destination: "Trichy",
     routeSlug: "chennai-to-trichy-taxi",
-    distanceKm: 330,
+    distanceKm: KM("chennai-trichy"),
     driveHours: "5–6 hrs",
-    fares: mk(330),
+    fares: TRY,
     driverBata: BATA,
     nightCharge: NIGHT,
     highlights: [
@@ -248,7 +277,7 @@ export const fareDestinations: Record<string, FareDestination> = {
     ],
     stops: ["Tindivanam", "Ulundurpet", "Perambalur", "Samayapuram"],
     faqs: [
-      { q: "What is the Chennai to Trichy cab fare?", a: `Sedan ₹${mk(330).sedan.oneWay.toLocaleString("en-IN")}, SUV ₹${mk(330).suv.oneWay.toLocaleString("en-IN")}, Innova ₹${mk(330).crysta.oneWay.toLocaleString("en-IN")} for 330 km one way. Toll ~₹620.` },
+      { q: "What is the Chennai to Trichy cab fare?", a: `Sedan ₹${TRY.sedan.oneWay.toLocaleString("en-IN")}, SUV ₹${TRY.suv.oneWay.toLocaleString("en-IN")}, Innova ₹${TRY.crysta.oneWay.toLocaleString("en-IN")} for 330 km one way. Toll ~₹620.` },
       { q: "How long is the Chennai to Trichy drive?", a: "5 to 6 hrs via NH38. 3 AM departure clears all city traffic and reaches Trichy by 8:30 AM." },
       { q: "Can I add Tanjore + Kumbakonam to the trip?", a: `Yes — Trichy + Tanjore + Kumbakonam temple circuit is a popular 2-day round-trip package with Innova at ₹${ROUNDTRIP_RATES.crysta.perKm}/km.` },
     ],
@@ -256,3 +285,23 @@ export const fareDestinations: Record<string, FareDestination> = {
 };
 
 export const fareDestinationList = Object.values(fareDestinations);
+
+/**
+ * Single metadata source for /fare-from-chennai-to-{slug}. React and the
+ * prerender plugin both call this so title / description never drift.
+ */
+export const fareClusterMeta = (d: FareDestination) => {
+  const fixed = d.published?.pricingModel === "PUBLISHED_FIXED_ONE_WAY";
+  const inr = (n: number) => n.toLocaleString("en-IN");
+  const title = fixed
+    ? `Chennai to ${d.destination} Fare ₹${inr(d.fares.sedan.oneWay)} | One-Way Cab Tariff`
+    : `Chennai to ${d.destination} Fare ₹${inr(d.fares.sedan.oneWay)} | One-Way Cab Tariff`;
+  const description = (fixed
+    ? `Chennai to ${d.destination} taxi fare: sedan ₹${inr(d.fares.sedan.oneWay)}, SUV ₹${inr(d.fares.suv.oneWay)}, Innova ₹${inr(d.fares.innova.oneWay)}. ${d.distanceKm} km · ${d.driveHours}. All-inclusive. 24/7.`
+    : `Chennai to ${d.destination} taxi fare from sedan ₹${inr(d.fares.sedan.oneWay)}, SUV ₹${inr(d.fares.suv.oneWay)} one way. ${d.distanceKm} km · ${d.driveHours}. Toll & bata extra. 24/7 booking.`
+  ).slice(0, 160);
+  const intro = fixed
+    ? `Chennai to ${d.destination} is ${d.distanceKm} km (${d.driveHours}). Published one-way fare: sedan ₹${inr(d.fares.sedan.oneWay)}, SUV ₹${inr(d.fares.suv.oneWay)}, Innova Crysta ₹${inr(d.fares.innova.oneWay)} — inclusive of all charges.`
+    : `Chennai to ${d.destination} is ${d.distanceKm} km (${d.driveHours}). One-way fare starts from sedan ₹${inr(d.fares.sedan.oneWay)} and SUV ₹${inr(d.fares.suv.oneWay)}; toll and driver bata are extra and your exact fare is confirmed at booking.`;
+  return { title, description, intro };
+};

@@ -48,13 +48,13 @@ const STATIC_PAGE_META = {
   // component's existing <meta name="description">.
   '/drop-taxi-chennai': {
     title: 'Drop Taxi Chennai ₹15/km | One Way Cab · No Return Fare',
-    description: 'Chennai drop taxi ₹15/km sedan, ₹22/km SUV — one-way to Bangalore ₹4,900, Pondicherry ₹3,200, Tirupati ₹3,500, Vellore ₹2,600. No return charge. WhatsApp 24/7.',
+    description: 'Chennai drop taxi ₹15/km sedan, ₹22/km SUV — one-way to Bangalore from ₹6,500, Pondicherry ₹3,200, Tirupati ₹3,500, Vellore from ₹2,500. No return charge. WhatsApp 24/7.',
     h1: 'Drop Taxi in Chennai — One-Way Drop Cab Service',
     intro: 'Pay only for the outward journey. Chennai drop taxi to Bangalore, Pondicherry, Tirupati, Vellore and every Tamil Nadu district from ₹15/km — no return fare, no hidden charges, GPS-tracked safe rides. A drop taxi bills only the outbound leg, which makes it 40-50% cheaper than a round-trip outstation taxi for single-direction travel.',
     highlights: [
       'Sedan (Dzire / Etios / Xcent) one-way drop at ₹15 per km; SUV (Ertiga / Carens) at ₹22 per km.',
-      'Chennai to Bangalore drop taxi from ₹4,900 sedan, ₹6,500 SUV — 350 km via NH48.',
-      'Chennai to Pondicherry drop taxi ₹3,200; Chennai to Tirupati ₹3,500; Chennai to Vellore ₹2,600.',
+      'Chennai to Bangalore drop taxi from ₹6,500 sedan, ₹8,600 SUV — 350 km via NH48.',
+      'Chennai to Pondicherry drop taxi ₹3,200; Chennai to Tirupati ₹3,500; Chennai to Vellore from ₹2,500.',
       'One-way billing with no return-leg fare on any drop route.',
       'Minimum billing of 130 km applies on short drop routes such as Mahabalipuram and Kanchipuram.',
       'Police-verified drivers, GPS-tracked trips, live trip sharing and 24/7 dispatch.',
@@ -62,10 +62,10 @@ const STATIC_PAGE_META = {
     ],
     faqs: [
       { question: 'What is drop taxi in Chennai?', answer: 'A drop taxi (also called one-way drop cab) charges you only for the outward journey — not the return leg. You pay ₹14–₹16 per km from Chennai to your destination with no return fare, making it 40-50% cheaper than a round-trip outstation taxi.' },
-      { question: 'How much does a Chennai to Bangalore drop taxi cost?', answer: 'Chennai to Bangalore drop taxi starts at ₹4,900 for a sedan and ₹6,500 for an SUV — all-inclusive of toll, driver bata and one-way km. Distance is 350 km via NH48.' },
+      { question: 'How much does a Chennai to Bangalore drop taxi cost?', answer: 'Chennai to Bangalore drop taxi starts at ₹6,500 for a sedan and ₹8,600 for an SUV. Toll and driver bata are extra; interstate permit confirmed at booking. Distance is 350 km via NH48.' },
       { question: 'Do drop taxis from Chennai cover Tamil Nadu, AP and Karnataka?', answer: 'Yes. Our drop taxi network covers every district in Tamil Nadu, plus inter-state routes to Bangalore, Mysore, Tirupati, Nellore, Hyderabad, Kochi and Trivandrum with valid commercial permits.' },
       { question: 'Is there a minimum km charge for one-way drop?', answer: 'Yes — most drop taxi routes have a 130 km minimum billing. For destinations under 130 km (e.g. Mahabalipuram, Kanchipuram), you pay the minimum slab. Longer routes are billed strictly per actual km.' },
-      { question: 'Can I book a drop taxi from Chennai Airport (MAA)?', answer: 'Yes. We do airport drop taxi pickups with flight monitoring on applicable pre-booked bookings — the driver meets you with a name board at the current airport pickup point. Common airport drop routes: MAA to Pondicherry ₹3,200, MAA to Vellore ₹2,600, MAA to Tirupati ₹3,500.' },
+      { question: 'Can I book a drop taxi from Chennai Airport (MAA)?', answer: 'Yes. We do airport drop taxi pickups with flight monitoring on applicable pre-booked bookings — the driver meets you with a name board at the current airport pickup point. Common airport drop routes: MAA to Pondicherry ₹3,200 and MAA to Tirupati ₹3,500 (both all-inclusive).' },
       { question: 'How safe and secure is your drop taxi service?', answer: 'Every drop cab is GPS-tracked with live trip sharing. Drivers are police-verified, trained in defensive highway driving, and carry valid commercial badges. SOS button, 24/7 control room, and ₹5 lakh passenger insurance on every trip.' },
     ],
   },
@@ -83,8 +83,8 @@ const STATIC_PAGE_META = {
   '/data-deletion': { title: 'Data Deletion Request | City Cabs Chennai', description: 'Request deletion of your personal data from City Cabs Chennai. Clear procedures for data removal, privacy protection, and GDPR compliance.', h1: 'Data Deletion Request' },
 
   '/': { title: 'Cabs in Chennai ₹15/km | 24/7 Airport & Outstation Taxi', description: 'Book Chennai cabs in 30 sec • Airport drop ₹800 • Outstation ₹15/km • Sedan/SUV/Tempo • WhatsApp 84282 97982 • Instant confirmation • Rated 4.8★ on Google.', h1: 'City Cabs Chennai – Trusted Taxi Service', intro: 'City Cabs Chennai is a trusted taxi service offering airport transfers, outstation cabs, one-way drops, round trips, and local rentals across Chennai and Tamil Nadu. With sedans, SUVs, and Tempo Travellers driven by verified chauffeurs, we operate 24/7 with transparent pricing, zero hidden charges, GPS-tracked vehicles, and instant booking confirmation.' },
-  '/outstation-taxi-chennai': { title: 'Outstation Cabs Chennai ₹15/km | 50+ Destinations 24/7', description: 'Outstation taxi from Chennai — Bangalore ₹4,900, Pondicherry ₹3,200, Tirupati ₹3,500, Madurai ₹6,900. Sedan ₹15/km, SUV ₹22/km. WhatsApp instant book.', h1: 'Outstation Taxi from Chennai' },
-  '/one-way-cab-chennai': { title: 'One Way Cab Chennai ₹15/km | Drop Taxi · No Return Fare', description: 'One way drop taxi from Chennai ₹15/km sedan, ₹22/km SUV — no return charge. Pondicherry ₹3,200 all-inclusive, Bangalore ₹4,900, Tirupati ₹3,500. WhatsApp 24/7.', h1: 'One Way Cab Service from Chennai' },
+  '/outstation-taxi-chennai': { title: 'Outstation Cabs Chennai ₹15/km | 50+ Destinations 24/7', description: 'Outstation taxi from Chennai — Bangalore from ₹6,500, Pondicherry ₹3,200, Tirupati ₹3,500, Madurai from ₹8,500. Sedan ₹15/km, SUV ₹22/km. WhatsApp 24/7.', h1: 'Outstation Taxi from Chennai' },
+  '/one-way-cab-chennai': { title: 'One Way Cab Chennai ₹15/km | Drop Taxi · No Return Fare', description: 'One way drop taxi from Chennai ₹15/km sedan, ₹22/km SUV — no return charge. Pondicherry ₹3,200 all-inclusive, Bangalore from ₹6,500, Tirupati ₹3,500. WhatsApp 24/7.', h1: 'One Way Cab Service from Chennai' },
   '/airport-transfers': {
     title: 'Chennai Airport Taxi ₹800 | Velachery, Porur, OMR · 24/7',
     description: 'Chennai Airport (MAA) taxi: Velachery ₹650, Porur ₹750, OMR ₹950, Chromepet ₹550, Pallikaranai ₹700. Sedan ₹800 min · SUV ₹1,500 · flight tracking 24/7.',
@@ -185,7 +185,7 @@ const STATIC_PAGE_META = {
   '/cab-booking-chennai': { title: 'Cab Booking Chennai ₹15/km | Verified Drivers · 24/7', description: 'Book Chennai cabs online in 30 sec. Airport ₹800, outstation ₹15/km, local 8hr ₹1,800. GPS tracked, verified drivers, instant WhatsApp confirmation.', h1: 'Cab Booking in Chennai' },
   '/round-trip-taxi-chennai': { title: 'Round Trip Taxi Chennai ₹14/km | 250km/day All-Inclusive', description: 'Round trip cab from Chennai — sedan ₹14/km, SUV ₹18/km, 250km/day included, driver bata covered. Temple tours, weekend trips. WhatsApp book 24/7.', h1: 'Round Trip Taxi from Chennai' },
   '/services': { title: 'Taxi Services in Chennai ₹15/km | Airport, Outstation, Local', description: 'All Chennai taxi services — airport ₹800, outstation ₹15/km, local ₹1,800/8hr, tempo, wedding. WhatsApp booking, GST invoice, 24/7 dispatch.', h1: 'Our Taxi Services' },
-  '/routes': { title: '30+ Outstation Cab Routes from Chennai ₹15/km | Fixed Fare', description: 'Chennai outstation drop fares: Bangalore ₹4,900, Pondicherry ₹3,200, Tirupati ₹3,500, Madurai ₹6,900. Sedan/SUV/Tempo. WhatsApp instant confirm.', h1: 'Popular Routes from Chennai' },
+  '/routes': { title: '30+ Outstation Cab Routes from Chennai ₹15/km | Fixed Fare', description: 'Chennai outstation drop fares: Bangalore from ₹6,500, Pondicherry ₹3,200, Tirupati ₹3,500, Madurai from ₹8,500. Sedan/SUV/Tempo. WhatsApp instant confirm.', h1: 'Popular Routes from Chennai' },
   '/locations': { title: 'Chennai Cab Pickup Locations | 30+ Areas · Doorstep 24/7', description: 'Doorstep cab pickup from Anna Nagar, T.Nagar, OMR, Velachery, Adyar, Porur, ECR + 30 areas. Airport ₹800, outstation ₹15/km. WhatsApp instant book.', h1: 'Chennai Locality Cab Service' },
   '/service-network': {
     title: 'Cabs Chennai Service Network | 30+ Areas · 23 Districts',
@@ -309,13 +309,13 @@ const STATIC_PAGE_META = {
     faqs: [],
   },
   // Patch 2: Chennai → destination fare cluster (7 indexable pages)
-  '/fare-from-chennai-to-bangalore':  { title: 'Chennai to Bangalore Taxi Fare | One-Way ₹4,900 · 24/7', description: 'Chennai to Bangalore taxi fare: sedan ₹4,900, SUV ₹6,300, Innova ₹7,000 (350 km, 5–6 hrs via NH48). Toll, driver bata, night charge shown upfront.', h1: 'Chennai to Bangalore Taxi Fare', intro: 'Transparent per-km fares for Chennai to Bangalore one-way and round-trip cabs. 350 km via NH48 (Sriperumbudur, Vellore, Krishnagiri, Hosur). Sedan from ₹4,900, SUV ₹6,300, Innova Crysta ₹7,000, Tempo Traveller ₹8,400. Toll ~₹650, driver bata ₹500/day, night charge ₹300 (10 PM–6 AM). Drop at BLR Airport, Whitefield, Electronic City or any Bangalore address with no return fare. 24/7 booking via WhatsApp 84282 97982.' },
+  '/fare-from-chennai-to-bangalore': { title: '', description: '', h1: 'Chennai to Bangalore Taxi Fare', intro: '' }, // title/description/intro derived from fareDestinations.ts at build time
   '/fare-from-chennai-to-pondicherry': { title: 'Chennai to Pondicherry Fare ₹3,200 | One-Way Cab Tariff', description: 'Chennai to Pondicherry taxi fare: sedan ₹3,200, SUV ₹4,800, Innova ₹5,500. 150 km · 3 hrs. All-inclusive, no hidden charges. 24/7 booking.', h1: 'Chennai to Pondicherry Taxi Fare', intro: 'Chennai to Pondicherry is the most-booked weekend route at City Cabs — 150 km along the East Coast Road (ECR) past Mahabalipuram, Kalpakkam and Marakkanam in just 3 hours. Sedan ₹3,200, SUV ₹4,800, Innova Crysta ₹5,500 one-way, inclusive of all charges with no hidden charges. Round-trip Innova (8 hrs / 320 km package) ₹6,400 including driver bata. ECR is scenic; GST/NH32 via Tindivanum is faster in monsoon. 24/7 doorstep pickup with GPS-tracked vehicles and police-verified chauffeurs.' },
-  '/fare-from-chennai-to-tirupati':    { title: 'Chennai to Tirupati Taxi Fare | One-Way ₹3,500 · Darshan', description: 'Chennai to Tirupati taxi fare: sedan ₹3,500, SUV ₹5,800 (160 km, 3 hrs). Same-day darshan Innova ₹6,500. WhatsApp 84282 97982.', h1: 'Chennai to Tirupati Taxi Fare', intro: 'Chennai to Tirupati cab fares cover the 160 km NH716 corridor via Tiruvallur, Nagari and Puttur in about 3 hours. Sedan ₹3,500, SUV (Ertiga/Carens) ₹5,800, Tempo Traveller ₹15,700 one-way. Most popular booking is the same-day darshan Innova at ₹6,500 (12 hrs / 350 km, 3 AM pickup, Alipiri parking, return by 6 PM). Driver bata ₹500 sedan / ₹600 SUV, AP permit and toll extra at actuals. Chennai Airport (MAA) to Tirupati is a separate published transfer: 160 km, sedan ₹3,500, SUV ₹5,800, Innova Crysta ₹9,050, Tempo Traveller ₹14,050, fare inclusive of all charges. Sri City corridor (Sullurupeta) covered for industrial passengers.' },
-  '/fare-from-chennai-to-vellore':     { title: 'Chennai to Vellore Taxi Fare | CMC Hospital Cab ₹2,030', description: 'Chennai to Vellore taxi: sedan ₹2,030, SUV ₹2,610, Innova ₹2,900 (145 km, 2.5 hrs). CMC, VIT direct drop. Same-day round-trip ₹6,000.', h1: 'Chennai to Vellore Taxi Fare', intro: 'Chennai to Vellore cab fares for CMC Hospital, Christian Medical College and VIT University drops. 145 km via NH48 (Sriperumbudur, Kanchipuram bypass, Walajapet, Ranipet) in 2 hrs 30 min. Sedan ₹2,030, SUV ₹2,610, Innova Crysta ₹2,900 one-way. Same-day round-trip Innova ₹6,000 for CMC OP consultation. Toll ~₹150, driver bata ₹500, night charge ₹300 (10 PM–6 AM). Doorstep pickup anywhere in Chennai.' },
-  '/fare-from-chennai-to-coimbatore':  { title: 'Chennai to Coimbatore Taxi Fare | One-Way ₹7,140 · NH44', description: 'Chennai to Coimbatore taxi: sedan ₹7,140, SUV ₹9,180, Innova ₹10,200 (510 km, 8–9 hrs via NH44). Night cabs available. WhatsApp 84282 97982.', h1: 'Chennai to Coimbatore Taxi Fare', intro: 'Chennai to Coimbatore is a 510 km overnight or full-day drive on NH44 through Vellore, Salem and Erode. Sedan ₹7,140, SUV ₹9,180, Innova Crysta ₹10,200, Tempo Traveller ₹12,240 one-way. Toll ~₹950 across 6 plazas, driver bata ₹500/day, ₹400 night charge for 10 PM–6 AM departures. Fully 4-lane highway, well-lit. Add Pollachi or Valparai at ₹22/km Innova with 250 km/day minimum. Doorstep pickup with GPS-tracked vehicles.' },
-  '/fare-from-chennai-to-madurai':     { title: 'Chennai to Madurai Taxi Fare | One-Way ₹6,440 · 460 km', description: 'Chennai to Madurai taxi: sedan ₹6,440, SUV ₹8,280, Innova ₹9,200 (460 km, 7–8 hrs via NH38). Rameshwaram & Kodaikanal add-on available.', h1: 'Chennai to Madurai Taxi Fare', intro: 'Chennai to Madurai cab via NH38 — 460 km through Villupuram, Trichy and Dindigul ending at the Meenakshi Amman Temple in 7–8 hours. Sedan ₹6,440, SUV ₹8,280, Innova Crysta ₹9,200 one-way. Toll ~₹820, driver bata ₹500/day, night charge ₹400. Most travellers extend to Rameshwaram (+170 km) or Kodaikanal (+120 km) — same-day round-trip is not recommended (920 km in a day) so most pick the 2-day Innova package starting ₹13,500 all-inclusive.' },
-  '/fare-from-chennai-to-trichy':      { title: 'Chennai to Trichy Taxi Fare | One-Way ₹4,620 · 330 km', description: 'Chennai to Trichy taxi: sedan ₹4,620, SUV ₹5,940, Innova ₹6,600 (330 km, 5–6 hrs via NH38). Tanjore + Kumbakonam circuit ₹13,500.', h1: 'Chennai to Trichy Taxi Fare', intro: 'Chennai to Trichy cab fares for Trichy Airport, Srirangam temple and BHEL township drops. 330 km via NH38 (Tindivanam, Ulundurpet, Perambalur, Samayapuram) in 5–6 hours. Sedan ₹4,620, SUV ₹5,940, Innova Crysta ₹6,600 one-way. 3 AM departure clears Chennai traffic and reaches Trichy by 8:30 AM. Toll ~₹620, driver bata ₹500, night charge ₹300. Add Tanjore + Kumbakonam temple circuit as a 2-day Innova package from ₹13,500 all-inclusive.' },
+  '/fare-from-chennai-to-tirupati': { title: '', description: '', h1: 'Chennai to Tirupati Taxi Fare', intro: '' }, // title/description/intro derived from fareDestinations.ts at build time
+  '/fare-from-chennai-to-vellore': { title: '', description: '', h1: 'Chennai to Vellore Taxi Fare', intro: '' }, // title/description/intro derived from fareDestinations.ts at build time
+  '/fare-from-chennai-to-coimbatore': { title: '', description: '', h1: 'Chennai to Coimbatore Taxi Fare', intro: '' }, // title/description/intro derived from fareDestinations.ts at build time
+  '/fare-from-chennai-to-madurai': { title: '', description: '', h1: 'Chennai to Madurai Taxi Fare', intro: '' }, // title/description/intro derived from fareDestinations.ts at build time
+  '/fare-from-chennai-to-trichy': { title: '', description: '', h1: 'Chennai to Trichy Taxi Fare', intro: '' }, // title/description/intro derived from fareDestinations.ts at build time
   '/blog/top-10-tourist-destinations-near-chennai': { title: 'Top 10 Tourist Destinations Near Chennai (2026)', description: 'The 10 best weekend getaways within 300 km of Chennai — Pondicherry, Tirupati, Mahabalipuram, Yelagiri, Vellore and more, with cab fares & drive times.', h1: 'Top 10 Tourist Destinations Near Chennai', intro: 'Chennai is one of India\'s best-positioned base cities for short trips — UNESCO temples, French colonial towns, hill stations, lakes, beaches and bird sanctuaries are all within a single tank of fuel. This guide ranks the 10 best tourist destinations within 300 km of Chennai by drive time, things to do, and realistic one-way cab fares as of 2026.' },
   '/blog/essential-tips-outstation-travel-from-chennai': { title: 'Essential Tips for Outstation Travel from Chennai', description: 'Outstation travel from Chennai — packing, route planning, driver bata, toll, night driving, fuel and safety tips for sedans, SUVs and Tempo Travellers.', h1: 'Essential Tips for Outstation Travel from Chennai', intro: 'Planning an outstation cab trip from Chennai? This in-depth guide covers packing essentials, route planning, fuel and toll math, driver bata rules, night-driving safety, vehicle choice (sedan vs SUV vs Tempo Traveller) and the small habits that turn a 6-hour drive into a comfortable journey.' },
   '/blog/chennai-airport-transfer-guide': { title: 'Chennai Airport Transfer Guide – Fares, Pickup & Tips', description: 'Complete Chennai Airport (MAA) transfer guide: terminal-wise pickup zones, sedan/SUV fares, flight-tracking, night surcharge, OMR/ECR/Anna Nagar drop times.', h1: 'Chennai Airport Transfer Guide', intro: 'Chennai International Airport (MAA) handles 22+ million passengers a year. This guide explains terminal-wise pickup zones, fixed cab fares to every major Chennai locality, night and early-morning surcharges, flight-tracking pickups, and how to avoid the most common airport-transfer mistakes.' },
@@ -446,35 +446,13 @@ const STATIC_PAGE_META = {
       { question: 'How long is the Chennai to Tirupati drive?', answer: '2.5 to 3 hours via NH716 — Tiruvallur, Nagari, Puttur, Tirupati. Add 1 hour for ghat-road climb to Tirumala (Alipiri Toll Gate).' },
     ],
   },
-  '/chennai-to-kanchipuram-taxi': {
-    title: 'Chennai to Kanchipuram Taxi ₹1,400 | 75 km · Temple Tour',
-    description: 'Chennai to Kanchipuram cab ₹1,400 sedan, ₹2,100 SUV (75 km, 1 h 45 m). Temple-day package ₹3,500. Silk-saree shopping drops. WhatsApp 84282 97982.',
-    h1: 'Chennai to Kanchipuram Taxi — Temple Tour & Cab Fare',
-    intro: 'Chennai to Kanchipuram is 75 km / 1 h 45 m via Chennai Bypass and GST Road. Sedan one-way ₹1,400, SUV ₹2,100. Most popular is the full-day temple-tour package at ₹3,500 sedan / ₹5,200 Innova covering Kamakshi Amman, Ekambareswarar, Varadaraja Perumal and Kailasanathar temples plus a silk-saree showroom stop. Chennai Airport (MAA) to Kanchipuram is 65 km / 1 h 30 m at ₹1,800 sedan.',
-    highlights: [
-      'Chennai to Kanchipuram: 75 km · 1 h 45 m · ₹1,400 sedan',
-      'Temple-day package: ₹3,500 sedan / ₹5,200 Innova (8 hrs)',
-      'Chennai Airport → Kanchipuram: 65 km · ₹1,800',
-      'SUV ₹2,100 one-way · Innova Crysta ₹21/km (250 km min)',
-      'Car rental package — full day local Kanchipuram',
-      'Kanchipuram → Sri City: 90 km · ₹2,700',
-      '4 famous temples + silk-saree showroom included',
-    ],
-    faqs: [
-      { question: 'Chennai to Kanchipuram taxi fare?', answer: 'Sedan one-way ₹1,400, SUV ₹2,100 for 75 km / 1 h 45 m. Same-day return Innova ₹3,500.' },
-      { question: 'Chennai to Kanchipuram car rental package?', answer: 'Full-day 8-hour / 80 km local Kanchipuram package — ₹3,500 sedan, ₹5,200 Innova — covers all 4 famous temples and silk-saree showroom. Extra km ₹14/sedan, ₹18/Innova.' },
-      { question: 'Chennai Airport to Kanchipuram fare?', answer: 'MAA airport to Kanchipuram is 65 km / 1 h 30 m via GST Road. Sedan ₹1,800, SUV ₹2,700, Innova ₹3,000 with flight tracking.' },
-      { question: 'Drop taxi Chennai to Kanchipuram?', answer: 'Yes — one-way drop sedan ₹1,400, no return-leg charge. 24/7 doorstep pickup on WhatsApp 84282 97982.' },
-      { question: 'Kanchipuram to Sri City distance?', answer: 'Kanchipuram to Sri City is 90 km / 2 h via NH-16 bypass. Sedan ₹2,700, SUV ₹4,000 one-way.' },
-    ],
-  },
   '/tamil-nadu/kanchipuram': {
-    title: 'Cabs in Kanchipuram | Chennai → Kanchipuram Taxi ₹1,400',
-    description: 'Kanchipuram cab service: Chennai drop ₹1,400, temple-tour ₹3,500, airport ₹1,800. 4 famous temples, silk-saree shopping. Sedan/SUV 24/7. WhatsApp 84282 97982.',
+    title: 'Cabs in Kanchipuram | Chennai → Kanchipuram Taxi ₹2,200',
+    description: 'Kanchipuram cab service: Chennai drop ₹2,200, temple-tour ₹3,500, airport ₹1,800. 4 famous temples, silk-saree shopping. Sedan/SUV 24/7. WhatsApp 84282 97982.',
     h1: 'Kanchipuram Cab Service — Chennai, Airport & Temple Tour',
-    intro: 'Kanchipuram is 75 km from Chennai — the city of a thousand temples and silk sarees. City Cabs runs daily sedan and SUV drops from Chennai (₹1,400), Chennai Airport (₹1,800) and Bangalore one-way (₹6,500). Full-day temple-tour package ₹3,500 sedan / ₹5,200 Innova covers Kamakshi Amman, Ekambareswarar, Varadaraja Perumal and Kailasanathar.',
+    intro: 'Kanchipuram is 75 km from Chennai — the city of a thousand temples and silk sarees. City Cabs runs daily sedan and SUV drops from Chennai (from ₹2,200), Chennai Airport (₹1,800) and Bangalore one-way (₹6,500). Full-day temple-tour package ₹3,500 sedan / ₹5,200 Innova covers Kamakshi Amman, Ekambareswarar, Varadaraja Perumal and Kailasanathar.',
     highlights: [
-      'Chennai → Kanchipuram drop: ₹1,400 sedan',
+      'Chennai → Kanchipuram drop: from ₹2,200 sedan',
       'Chennai Airport → Kanchipuram: ₹1,800',
       'Temple-day Innova: ₹5,200 (8 hrs)',
       'Bangalore → Kanchipuram one-way: ₹6,500',
@@ -482,7 +460,7 @@ const STATIC_PAGE_META = {
       'Silk-saree showroom stop included',
     ],
     faqs: [
-      { question: 'Chennai to Kanchipuram cab fare?', answer: 'Sedan ₹1,400, SUV ₹2,100 one-way for 75 km / 1 h 45 m via GST Road.' },
+      { question: 'Chennai to Kanchipuram cab fare?', answer: 'Sedan from ₹2,200, SUV from ₹2,700 one-way for 75 km (about 1.5 hours). Toll and driver bata extra; exact fare confirmed at booking.' },
       { question: 'Chennai to Kanchipuram car package?', answer: 'Full-day 8-hour / 80 km temple-tour package: ₹3,500 sedan, ₹5,200 Innova. Covers all 4 famous temples and silk-saree shopping.' },
       { question: 'Bangalore to Kanchipuram one-way taxi?', answer: 'Bangalore to Kanchipuram is 290 km via NH48 — sedan one-way ₹6,500, Innova ₹9,500 (5–6 hrs).' },
       { question: 'Pondicherry to Kanchipuram drop taxi?', answer: 'Pondicherry to Kanchipuram is 175 km / 3 h 30 m via Tindivanam. Sedan drop ₹3,600, Innova ₹5,300.' },
@@ -906,6 +884,14 @@ export function prerenderPlugin() {
           for (const [slug, d] of Object.entries(hp.sriCityHubPages ?? {})) {
             const k = `/${slug}`;
             if (STATIC_PAGE_META[k] && d?.intro) STATIC_PAGE_META[k] = { ...STATIC_PAGE_META[k], intro: d.intro };
+          }
+          // Fare cluster pages — metadata from the same helper React uses.
+          const fd = await ssrServer.ssrLoadModule('/src/data/fareDestinations.ts');
+          for (const d of fd.fareDestinationList ?? []) {
+            const k = `/fare-from-chennai-to-${d.slug}`;
+            if (!STATIC_PAGE_META[k]) continue;
+            const m = fd.fareClusterMeta(d);
+            STATIC_PAGE_META[k] = { ...STATIC_PAGE_META[k], title: m.title, description: m.description, intro: m.intro };
           }
         } finally {
           await ssrServer.close();
