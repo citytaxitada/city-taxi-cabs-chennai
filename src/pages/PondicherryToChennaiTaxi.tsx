@@ -25,7 +25,7 @@ const Footer = lazy(() => import("@/components/Footer"));
 const slug = "pondicherry-to-chennai-taxi";
 const pageUrl = `https://cabschennai.in/${slug}`;
 const pageTitle = "Pondicherry to Chennai Taxi ₹3,200 | One Way Drop";
-const pageDescription = "Pondicherry to Chennai drop taxi — Sedan ₹3,200, SUV ₹4,800 all-inclusive. 150 km via ECR, 3 hr. Pickup from Auroville, French Quarter, JIPMER, MAA airport drop available.";
+const pageDescription = "Pondicherry to Chennai drop taxi — Sedan ₹3,200, SUV ₹4,800 all-inclusive, 150 km via ECR, 3 hr. Auroville & White Town pickup, MAA airport drop.";
 
 const pondyPickupZones = [
   "French Quarter (Promenade, White Town, Rue Suffren)",

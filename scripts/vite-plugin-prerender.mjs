@@ -348,7 +348,7 @@ const STATIC_PAGE_META = {
   },
   '/pondicherry-to-chennai-taxi': {
     title: 'Pondicherry to Chennai Taxi ₹3,200 | One Way Drop',
-    description: 'Pondicherry to Chennai drop taxi — Sedan ₹3,200, SUV ₹4,800 all-inclusive. 150 km via ECR, 3 hr. Pickup from Auroville, French Quarter, JIPMER, MAA airport drop available.',
+    description: 'Pondicherry to Chennai drop taxi — Sedan ₹3,200, SUV ₹4,800 all-inclusive, 150 km via ECR, 3 hr. Auroville & White Town pickup, MAA airport drop.',
     h1: 'Pondicherry to Chennai Taxi — One-Way Cab & Airport Drop',
     intro: 'Pondicherry to Chennai is 150 km via ECR — about 3 hours doorstep to doorstep. One-way all-inclusive fares: Sedan ₹3,200, SUV ₹4,800, Innova Crysta ₹5,500. Drop at Chennai Airport (MAA) is included at the same fare. Pickup from White Town, Auroville, Promenade Beach, Pondicherry Bus Stand or any hotel.',
     highlights: [

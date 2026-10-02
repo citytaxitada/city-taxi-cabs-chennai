@@ -5,3 +5,5 @@
 - /fare-from-chennai-to-{x} pages take sedan/SUV fares and distance from allRoutes.ts via fareDestinations.ts, and React + prerender share fareClusterMeta — why: fare pages and route pages must never publish competing prices.
 - Generic route FAQ fare answers are rewritten from allRoutes.ts at module load in routeContent.ts — why: hand-typed FAQ fares drifted from the route page.
 - Chennai ↔ Bengaluru fares, distance, time and route options live only in src/data/bangaloreFacts.ts; canonical pins, booking/quotation, route registry, fare page, route page and prerender read from it — why: owner-confirmed fixed fares must never drift between surfaces.
+- A page's React title/description must be byte-identical to its prerender entry (STATIC_PAGE_META, locality and route formulas in vite-plugin-prerender.mjs) — why: raw HTML and the hydrated page published competing titles and, in places, competing fares.
+- Area-page Bangalore routes must state the canonical 330 km / ₹6,500 from bangaloreFacts.ts, never area-specific Bangalore distances or fares — why: locality cards published competing Bangalore prices.
