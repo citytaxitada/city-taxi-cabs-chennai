@@ -100,3 +100,27 @@ describe("Chennai ↔ Bengaluru owner-confirmed facts", () => {
     });
   }
 });
+
+describe("Connected Bangalore surfaces (60/60 blockers)", () => {
+  it("Popular Routes card shows 330 km for Bangalore", () => {
+    const s = fs.readFileSync("src/components/PopularRoutes.tsx", "utf8");
+    const block = s.slice(s.indexOf('to: "Bangalore"'), s.indexOf('to: "Bangalore"') + 200);
+    expect(block).toMatch(/distance: "330 km"/);
+  });
+
+  it("every locality Bangalore route uses the confirmed 330 km / ₹6,500", async () => {
+    const { chennaiLocalities } = await import("@/data/chennaiLocalities");
+    for (const loc of chennaiLocalities as any[]) {
+      for (const r of loc.popularRoutes ?? []) {
+        if (/bangalore|bengaluru/i.test(r.destination)) {
+          expect({ slug: loc.slug, d: r.distance, f: r.fare }).toEqual({ slug: loc.slug, d: "330 km", f: "₹6,500" });
+        }
+      }
+      for (const q of loc.faqs ?? []) {
+        if (/bangalore|bengaluru/i.test(q.question)) {
+          expect(q.answer).not.toMatch(/toll[^.]*extra|₹6,500-7,500|3[4-6][05] km/i);
+        }
+      }
+    }
+  });
+});
