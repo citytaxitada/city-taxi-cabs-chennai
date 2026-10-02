@@ -36,6 +36,8 @@ const ALL_INCLUSIVE_PAIRS: Array<[RegExp, RegExp]> = [
   [/sullur\w*/i, /mgr\s*central|chennai\s*central|\bmas\b|central\s*railway/i],
   // SULLURUPETA_AIRPORT
   [/sullur\w*/i, /chennai\s*(international\s*)?airport|\bmaa\b|meenambakkam/i],
+  // CHENNAI_BANGALORE
+  [/chennai/i, /bangalore|bengaluru|\bblr\b/i],
 ];
 
 export const ALL_INCLUSIVE_NOTE =
