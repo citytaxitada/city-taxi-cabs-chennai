@@ -208,7 +208,7 @@ export const destinationKnowledge: Record<string, DestinationKnowledge> = {
       teaStops: ["Hotel Sangeetha Walajapet", "Krishnagiri tea estate stalls"],
     },
     overview: {
-      summary: "Bengaluru (Bangalore) is India's tech capital and the third-largest city — 350 km west of Chennai connected by the new Chennai-Bengaluru Expressway (NH48). The drive cuts through Vellore, Krishnagiri and Hosur and is the most travelled outstation route in South India.",
+      summary: "Bengaluru (Bangalore) is India's tech capital and the third-largest city — 330 km west of Chennai (about 6 hours). The standard route runs via Vellore, Ambur, Vaniyambadi, Bargur and Hosur and is the most travelled outstation route in South India.",
       weatherGuide: "Pleasant year-round (15-30°C). Best: November-February. Monsoon (June-September) brings light showers — pleasant for the drive. Avoid mid-April Karnataka heatwave only at noon hours.",
       roadCondition: "Expressway is concrete-surface, 120 kmph speed limit, fenced (no animal crossings), with frequent service plazas. Old NH75 has more potholes near Bargur but is acceptable for SUVs.",
       weekendTrafficPattern: "Friday 4 PM-9 PM outbound from Chennai = severe congestion at Sriperumbudur. Sunday 5-10 PM inbound at Hosur border = 1-2 hr jam. Saturday morning is the smoothest outbound window.",

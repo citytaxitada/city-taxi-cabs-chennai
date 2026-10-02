@@ -34,7 +34,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     popularRoutes: [
       { destination: "Tirupati", distance: "160 km", fare: "₹3,500" },
       { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" },
-      { destination: "Bangalore", distance: "350 km", fare: "₹6,500" },
+      { destination: "Bangalore", distance: "330 km", fare: "₹6,500" },
       { destination: "Vellore", distance: "140 km", fare: "₹2,500" }
     ],
     faqs: [
@@ -121,7 +121,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     popularRoutes: [
       { destination: "Mahabalipuram", distance: "60 km", fare: "₹1,800" },
       { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" },
-      { destination: "Bangalore", distance: "350 km", fare: "₹6,500" },
+      { destination: "Bangalore", distance: "330 km", fare: "₹6,500" },
       { destination: "Ooty", distance: "560 km", fare: "₹10,000" }
     ],
     faqs: [
@@ -206,13 +206,13 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "DLF Cybercity"
     ],
     popularRoutes: [
-      { destination: "Bangalore", distance: "350 km", fare: "₹6,500" },
+      { destination: "Bangalore", distance: "330 km", fare: "₹6,500" },
       { destination: "Vellore", distance: "140 km", fare: "₹2,500" },
       { destination: "Tirupati", distance: "160 km", fare: "₹3,500" },
       { destination: "Coimbatore", distance: "510 km", fare: "₹9,000" }
     ],
     faqs: [
-      { question: "What is the taxi fare from Porur to Bangalore?", answer: "One-way sedan fare is ₹6,500 for the 350 km run. Porur is on NH48, making it the fastest route to Bangalore (about 6 hours drive)." },
+      { question: "What is the taxi fare from Porur to Bangalore?", answer: "One-way sedan fare is ₹6,500 all-inclusive for the 330 km Chennai–Bengaluru run. Porur is on NH48, making it the fastest route to Bangalore (about 6 hours drive)." },
       { question: "Is Porur a good pickup point for outstation trips?", answer: "Excellent! Porur Junction offers direct highway access to Bangalore, Vellore, and Tirupati without city traffic delays." },
       { question: "Can I book a cab from Porur to Chennai Airport?", answer: "{AIRPORT_ANSWER}" }
     ],
@@ -563,7 +563,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
       { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" },
       { destination: "Mahabalipuram", distance: "60 km", fare: "₹1,800" },
       { destination: "Tirupati", distance: "160 km", fare: "₹3,500" },
-      { destination: "Bangalore", distance: "350 km", fare: "₹6,500" }
+      { destination: "Bangalore", distance: "330 km", fare: "₹6,500" }
     ],
     faqs: [
       { question: "How to book a cab from Pallikaranai?", answer: "Call +91 8428297982 or book online. Doorstep pickup from all Pallikaranai areas." },
@@ -709,7 +709,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     popularRoutes: [
       { destination: "Vellore", distance: "140 km", fare: "₹2,500" },
       { destination: "Tirupati", distance: "160 km", fare: "₹3,500" },
-      { destination: "Bangalore", distance: "350 km", fare: "₹6,500" },
+      { destination: "Bangalore", distance: "330 km", fare: "₹6,500" },
       { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" }
     ],
     faqs: [

@@ -222,7 +222,7 @@ export const blogPosts: BlogPost[] = [
         'City Cabs allows free cancellation up to 4 hours before scheduled pickup; within 4 hours, a ₹200 driver-positioning fee applies. No-shows are charged 25% of the trip estimate. Always cancel via WhatsApp or call — email gets missed.',
       ] },
       { heading: '12. Use one-way drop strategically', id: 'one-way-strategy', body: [
-        'If you\'re flying back from Bangalore, Hyderabad or Madurai, book a Chennai-to-airport one-way drop instead of a round trip. Pay only for the outbound 350 km instead of 700 km — savings of ₹4,000+. Same logic applies to Tirupati if you\'re returning by train.',
+        'If you\'re flying back from Bangalore, Hyderabad or Madurai, book a Chennai-to-airport one-way drop instead of a round trip. Pay only for the outbound 330 km instead of 660 km — savings of ₹4,000+. Same logic applies to Tirupati if you\'re returning by train.',
       ] },
     ],
     faqs: [
