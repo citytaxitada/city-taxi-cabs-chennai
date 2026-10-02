@@ -208,6 +208,7 @@ export const PUBLISHED_PINS: Record<
     sedan: { fare: 3000, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE },
     suv: { fare: 4500, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE },
     crysta: { fare: 5500, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE },
+    tempo: { fare: 10500, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE },
   },
   // Owner-confirmed 2026-09-29 — Chennai terminal ↔ Sri City fixed one-way
   // fares, inclusive of all charges. Distances unverified → NOT published.

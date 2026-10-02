@@ -11,6 +11,7 @@ const vehicles = [
   ["sedan", 3000],
   ["suv", 4500],
   ["crysta", 5500],
+  ["tempo", 10500],
 ] as const;
 
 describe("Chennai Airport (MAA) ↔ Sri City owner-confirmed duration", () => {
