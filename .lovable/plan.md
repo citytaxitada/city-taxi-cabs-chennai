@@ -1,30 +1,43 @@
-# Final 60/60 Commercial + AEO + GEO + SEO + Schema + Prerender + Booking Audit (Audit Only)
+# Close the 60/60 Audit Blockers (Build)
 
-No changes to code, data, content, database, metadata, prerender, booking logic or config. Output is a report only.
+Fix only the confirmed blockers, then run the full verification gate. No new URL batch, no redesign.
 
-## Scope
-Exactly the 60 URLs in the brief, plus every connected relationship: reverse routes, hubs/spokes, service-location links, fare pages, booking pins and quotation inclusions that use these facts.
+## 1. Bangalore truth everywhere
+Confirmed facts: 330 km, about 6 hours; Sedan ₹6,500, SUV ₹9,500, Innova Crysta ₹11,640, Tempo Traveller ₹21,500; one-way, all-inclusive on the standard route.
+- **Popular Routes card**: change Bangalore from "350 km" to 330 km in the shared card list, so every page that shows it is fixed. Then check every page that uses it.
+- **Area pages** (Porur, Guindy, Nungambakkam, Royapuram, Kolathur, Perungudi): replace the area-specific Bangalore figures (345/355/360/340 km, ₹6,600/₹6,800/₹7,000, the "₹6,500–7,500, toll extra" answer) with the confirmed facts. Where possible these read from the single Bangalore fact source, so they can't drift. No new area-specific prices.
+- Re-scan the whole project and generated pages for any banned value (350 km for Bangalore, ₹4,900, ₹8,600, ₹4,200 as a Bangalore fare, any other competing Bangalore fare).
 
-## Evidence sources (all read-only)
-1. **Canonical authority**: canonicalFacts, bangaloreFacts, sullurupetaFacts, Pondicherry/Sri City/Nellore/Tirupati fact files, allRoutes, fareDestinations, locality airport facts, regionalAuthority.
-2. **Current build output**: a fresh production build's `dist/` (raw HTML per URL: title, meta, H1, first answer, FAQs, JSON-LD, canonical, links).
-3. **Live production**: fetch each of the 60 URLs from https://cabschennai.in and diff against `dist/` (detects unpublished changes).
-4. **Rendered page**: headless browser on the preview for visible hero/first answer, fare tables, CTAs, and hydration parity with raw HTML.
-5. **Booking/quotation**: call the pinned-fare resolver and pricing engine in a throwaway script under /tmp for each route and its reverse; compare with advertised fares and inclusions.
-6. **AI data surfaces**: llms.txt and MCP tool outputs (via the existing read-only loader).
-7. **Search data**: latest 90-day GSC for the 60 URLs if accessible; AI citation marked "not observed" where no live observation exists (no speculation).
+## 2. Title and description length
+- Shorten titles to 60 characters or fewer on: /, /tariff, /gummidipoondi, /night-taxi-chennai.
+- Shorten descriptions to 160 characters or fewer on: /one-way-cab-chennai, /chennai-airport-to-pondicherry-taxi, /gummidipoondi, /sri-city-corporate-cab, /sri-city-employee-transport.
+- Keep the main search intent and the confirmed prices. Edit both the in-app page tags and the pre-generated page tags so they match, and update the social sharing title/description to match.
 
-## Checks per URL (brief sections 3–17)
-Commercial truth, distance/duration/route, AEO direct answer + FAQ parity, GEO entity type (office vs service area vs corridor; Gummidipoondi never LocalBusiness; Kerala drop-off only; Sri City client caveat), SEO (title ≤60, desc ≤160, single H1, self canonical, internal links), schema (Offer prices, FAQPage parity, duplicate IDs, LocalBusiness misuse), prerender parity, booking, quotation, relationship graph, sitewide stale-value scan (Bangalore banned values, old Sullurupeta/Pondicherry/Nellore figures, etc.), broken CTAs/links.
+## 3. Values that must stay as they are
+- ₹3,200 Sullurupeta → Tirupati
+- ₹4,200 Airport → Tirumala
+- 350 km Tirupati darshan package limit
+- Missing FAQ data on 21 pages is not treated as a failure.
+- Gummidipoondi stays a service area with stationed fleet, never shown as a walk-in branch or local business.
 
-## Verification gates
-Run: vitest suite, typecheck, `audit-p0-truth-sync`, `audit-commercial-facts`, then a **fresh production build** (approved by you for this audit; it only regenerates build output, no source changes), then `validate-prerender` against the new `dist/`. Any build or gate failure is reported as a blocker, not fixed.
+## 4. Verification gate (all must pass)
+- Automated tests, plus new checks for the Popular Routes 330 km and the six area pages.
+- Fare-truth audit and commercial-facts audit.
+- Type check.
+- Fresh production build.
+- Check of the pre-generated pages.
+- Booking and quotation checks for Bangalore in both directions, for Sedan, SUV, Crysta and Tempo: fixed fare wins over per-km, 330 km, all-inclusive. Same check for the other pinned routes among the 60 (Pondicherry, Sri City, Tirupati, Nellore, Sullurupeta, Gummidipoondi).
+- For each changed page, compare the pre-generated page with what the browser shows: H1, first answer, fares, schema prices, one H1, canonical link, index/follow.
+- Re-run the 60-URL check against the new build. It can't run against the live site until you publish.
 
-## Known open items to carry in
-- Unpinned route "from" fares vs engine quotes (marketing vs booking drift).
-- Innova/Crysta and Tempo values engine-derived on fare pages.
-- Tempo ₹25/km vs ₹24/km wording.
-These will be marked FAIL if a confirmed contradiction, or CONDITIONAL only if purely awaiting owner confirmation with no published conflict.
+## 5. Report
+- Final 60-row status list.
+- What changed (file and old → new value).
+- Gate results.
+- Final call: "60/60 PASS — ready" or the exact list of remaining blockers. Live status is pending until you publish.
 
-## Deliverable
-Report in chat following the brief's Parts A–N: executive summary, full 60-row matrix (no blank cells, one status each: PASS/CONDITIONAL/FAIL/N/A), findings per category with authority source and severity, weighted scorecard, verification results, and the final decision ("60/60 PASS — READY" or "NOT COMPLETE — blockers listed"), plus smallest suggested fix batches. Methodology kept reusable for future batches.
+## Technical details
+- Popular Routes card: `src/components/PopularRoutes.tsx`. Area pages: `src/data/chennaiLocalities.ts`, taking values from `src/data/bangaloreFacts.ts`.
+- Titles and descriptions: page SEO props plus the matching entries in `scripts/vite-plugin-prerender.mjs` / `seoConfig.ts`.
+- Add tests to `src/lib/__tests__/bangaloreFacts.test.ts`.
+- If the area pages start reading from the Bangalore source, update the Bangalore rule in AGENTS.md to cover them.
