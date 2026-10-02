@@ -992,8 +992,15 @@ export function prerenderPlugin() {
             // Per-slug-unique title/description — formula guarantees no two routes
             // produce identical strings (uses to-name, distance, duration, fare).
             meta = {
-              title: `Chennai to ${route.to} Taxi · ${route.distanceDisplay} from ₹${sedan}`.slice(0, 60),
-              description: `Chennai to ${route.to} cab covers ${route.distanceDisplay} in ${route.duration}. Sedan ₹${sedan}, SUV ₹${suv}. One-way drop, round trip & 24/7 booking. Verified drivers, GPS tracked.`.slice(0, 160),
+              // Mirrors RoutePageTemplate.tsx title/description formula so the
+              // raw HTML and the hydrated page carry identical strings.
+              title: ([
+                `Chennai to ${route.to} Taxi ₹${sedan} | 24/7 One Way Cab`,
+                `Chennai to ${route.to} Taxi ₹${sedan} | One Way Cab`,
+                `Chennai to ${route.to} Taxi ₹${sedan} | One Way`,
+                `Chennai to ${route.to} Taxi from ₹${sedan}`,
+              ].find((t) => t.length <= 60) ?? `Chennai to ${route.to} Taxi from ₹${sedan}`).slice(0, 60),
+              description: `Chennai to ${route.to} cab ₹${sedan} • ${route.distanceDisplay} ${route.duration} • Sedan/SUV/Tempo • Fixed fare, no surge • WhatsApp 84282 97982 • Instant 24/7 confirm.`.slice(0, 160),
               h1: `Chennai to ${route.to} Taxi — ${route.distanceDisplay}`,
               intro: c?.routeDescription || `Book a Chennai to ${route.to} cab for the ${route.distanceDisplay} journey (approximately ${route.duration}). City Cabs offers sedans (Swift Dzire, Etios) from ₹${sedan}, SUVs (Innova, Ertiga) from ₹${suv}, and Tempo Travellers for groups. Choose one-way drop, round trip, or multi-day packages with verified chauffeurs, GPS tracking, transparent toll-included fares, and 24/7 booking confirmation.`,
               highlights: c?.highlights || [`${route.distanceDisplay} from Chennai`, `~${route.duration} drive`, 'Verified drivers', 'Sedan, SUV & Tempo Traveller', 'One-way & round-trip', '24/7 booking'],
