@@ -72,6 +72,9 @@ export interface RoutePageProps {
    * "from"/"+" and toll/bata-extra wording.
    */
   published?: { crystaFare: string; directAnswer: string; footnote: string };
+  /** Optional exact title/description — must match the page's STATIC_PAGE_META prerender entry. */
+  metaTitle?: string;
+  metaDescription?: string;
 }
 
 const RoutePageTemplate = ({
@@ -109,10 +112,10 @@ const RoutePageTemplate = ({
     `Chennai to ${to} Taxi ₹${sedanFare} | One Way`,
     `Chennai to ${to} Taxi from ₹${sedanFare}`,
   ];
-  const pageTitle = (titleCandidates.find((t) => t.length <= 60)
+  const pageTitle = metaTitle ?? (titleCandidates.find((t) => t.length <= 60)
     ?? titleCandidates[titleCandidates.length - 1]).slice(0, 60);
   // Price hook + distance/time + trust + CTA. <=160 chars.
-  const pageDescription = `Chennai to ${to} cab ₹${sedanFare} • ${distance} ${duration} • Sedan/SUV/Tempo • Fixed fare, no surge • WhatsApp 84282 97982 • Instant 24/7 confirm.`.slice(0, 160);
+  const pageDescription = metaDescription ?? `Chennai to ${to} cab ₹${sedanFare} • ${distance} ${duration} • Sedan/SUV/Tempo • Fixed fare, no surge • WhatsApp 84282 97982 • Instant 24/7 confirm.`.slice(0, 160);
   // 5 unique keywords per route - prevents cannibalization
   const pageKeywords = [
     `Chennai to ${to} cab`,
