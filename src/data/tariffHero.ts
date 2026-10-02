@@ -11,7 +11,7 @@ import { CRYSTA_TARIFF_2026, HYCROSS_TARIFF_2026 } from "./premiumVehicleTariff2
 const inr = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
 
 export const TARIFF_HERO = {
-  title: "Chennai Taxi Fare & Cab Tariff 2026 | Per Km & Package Rates",
+  title: "Chennai Taxi Fare & Tariff 2026 | Per Km & Packages",
   h1: "Chennai Taxi Fare & Cab Tariff 2026",
   intro:
     `Chennai taxi fare is ${inr(ONEWAY_RATES.sedan.perKm)}/km for a sedan and ${inr(ONEWAY_RATES.suv.perKm)}/km for an SUV on one-way outstation trips. ` +

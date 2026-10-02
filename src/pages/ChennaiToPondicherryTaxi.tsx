@@ -75,8 +75,8 @@ const slug = "chennai-to-pondicherry-taxi";
 const ChennaiToPondicherryTaxi = () => {
   const navigate = useNavigate();
   const pageUrl = `https://cabschennai.in/${slug}`;
-  const pageTitle = `Chennai to Pondicherry Taxi ₹3,200 | One Way Drop Cab`;
-  const pageDescription = `Chennai to Pondicherry drop taxi from ₹3,200 (Sedan) / ₹4,800 (SUV), all-inclusive. 150 km ECR, ~3.5 hr. 10K+ trips, 4.8★. Book 24/7 — 84282 97982.`;
+  const pageTitle = `Chennai to Pondicherry Taxi ₹3,200 | 150 km ECR · 3 hrs`;
+  const pageDescription = `Chennai to Pondicherry one-way taxi ₹3,200 sedan, ₹4,800 SUV (150 km, 3 hrs via ECR). All-inclusive drop taxi, no return fare. WhatsApp 84282 97982.`;
   const pageKeywords = [
     "Chennai to Pondicherry cab",
     "Chennai to Puducherry taxi",

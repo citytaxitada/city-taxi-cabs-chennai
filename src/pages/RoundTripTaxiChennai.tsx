@@ -22,7 +22,7 @@ const RoundTripTaxiChennai = () => {
   const navigate = useNavigate();
   const pageUrl = "https://cabschennai.in/round-trip-taxi-chennai";
   const pageTitle = "Round Trip Taxi Chennai ₹14/km | 250km/day All-Inclusive";
-  const pageDescription = "Round trip cab from Chennai — sedan ₹14/km, SUV ₹18/km, 250km/day included, driver bata covered. Temple tours, weekend trips. WhatsApp 84282 97982 · 24/7.";
+  const pageDescription = "Round trip cab from Chennai — sedan ₹14/km, SUV ₹18/km, 250km/day included, driver bata covered. Temple tours, weekend trips. WhatsApp book 24/7.";
 
   // UNIQUE FAQs - completely different from one-way and outstation pages
   const faqs = [

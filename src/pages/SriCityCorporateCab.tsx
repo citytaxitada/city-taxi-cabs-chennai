@@ -79,7 +79,7 @@ const SriCityCorporateCab = () => {
           url: pageUrl,
           name: "Sri City Corporate Cab",
           description:
-            "Corporate cab service for Sri City SEZ — Kimberly-Clark, Daikin, LG, Isuzu, KREA. Monthly contracts, GST invoicing, employee shift transport & airport transfers.",
+            "Corporate cab service for Sri City SEZ — monthly contracts, GST invoicing, employee shift transport and airport transfers from ₹3,000.",
           isPartOf: { "@id": "https://cabschennai.in/#website" },
           datePublished: "2024-06-01",
           dateModified: today,
@@ -129,15 +129,15 @@ const SriCityCorporateCab = () => {
     <>
       <SEOHead path="/sri-city-corporate-cab" dateModified={today} />
       <Helmet>
-        <title>Sri City Corporate Cab ₹3,000 | SEZ Employee Transport</title>
+        <title>Sri City Corporate Cab | SEZ Employee Transport · GST</title>
         <meta
           name="description"
-          content="Corporate cab service for Sri City SEZ — Kimberly-Clark, Daikin, LG, Isuzu, KREA. Monthly contracts, GST invoicing, employee shift transport & airport transfers from ₹3,000."
+          content="Corporate cab service for Sri City SEZ — monthly contracts, GST invoicing, employee shift transport and airport transfers from ₹3,000."
         />
-        <meta property="og:title" content="Sri City Corporate Cab | SEZ Employee Transport" />
+        <meta property="og:title" content="Sri City Corporate Cab | SEZ Employee Transport · GST" />
         <meta
           property="og:description"
-          content="Monthly corporate contracts, GST invoicing, SEZ shift transport, airport runs. Trusted by Kimberly-Clark, Daikin, LG Electronics, Isuzu and KREA."
+          content="Corporate cab service for Sri City SEZ — monthly contracts, GST invoicing, employee shift transport and airport transfers from ₹3,000."
         />
         <meta property="og:url" content={pageUrl} />
         <meta property="og:type" content="website" />

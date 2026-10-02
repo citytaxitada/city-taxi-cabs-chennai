@@ -149,3 +149,11 @@ describe("Surfaces derive from the canonical source (23–29)", () => {
     expect(pinnedFareFor("Gummidipoondi", "Sullurupeta", "sedan")).toMatchObject({ total: 2200 });
   });
 });
+
+describe("Sullurupeta Tempo Traveller is not pinned to the sedan fare", () => {
+  it("returns no fixed fare for tempo so the engine quotes it", async () => {
+    const { pinnedFareFor } = await import("@/lib/pinnedFare");
+    expect(pinnedFareFor("Chennai Central", "Sullurupeta", "tempo", "outstation_oneway")).toBeNull();
+    expect(pinnedFareFor("Sullurupeta", "Chennai Airport", "tempo_traveller", "airport_transfer")).toBeNull();
+  });
+});

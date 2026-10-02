@@ -25,7 +25,7 @@ const Footer = lazy(() => import("@/components/Footer"));
 const slug = "pondicherry-to-chennai-taxi";
 const pageUrl = `https://cabschennai.in/${slug}`;
 const pageTitle = "Pondicherry to Chennai Taxi ₹3,200 | One Way Drop";
-const pageDescription = "Pondicherry to Chennai drop taxi — Sedan ₹3,200, SUV ₹4,800 all-inclusive. 150 km via ECR, 3 hr. Pickup from Auroville, French Quarter, JIPMER, MAA airport drop available.";
+const pageDescription = "Pondicherry to Chennai drop taxi — Sedan ₹3,200, SUV ₹4,800 all-inclusive, 150 km via ECR, 3 hr. Auroville & White Town pickup, MAA airport drop.";
 
 const pondyPickupZones = [
   "French Quarter (Promenade, White Town, Rue Suffren)",
@@ -39,7 +39,7 @@ const pondyPickupZones = [
 ];
 
 const faqs = [
-  { q: "What is the one-way drop fare from Pondicherry to Chennai?", a: "Sedan (Swift Dzire, Etios, Ciaz) is ₹3,200 and SUV (Innova, Crysta, Ertiga) is ₹4,800 — both fully inclusive of toll, GST and driver bata. This is the published Pondicherry → Chennai drop fare." },
+  { q: "What is the one-way drop fare from Pondicherry to Chennai?", a: "Sedan (Swift Dzire, Etios, Ciaz) is ₹3,200, SUV (Ertiga, Innova) is ₹4,800 and Innova Crysta is ₹5,500 — both fully inclusive of toll, GST and driver bata. This is the published Pondicherry → Chennai drop fare." },
   { q: "Can I get pickup from Auroville or French Quarter hotels?", a: "Yes. Door-to-door pickup is included from anywhere within 10 km of Pondicherry city — Auroville, Matrimandir gate, French Quarter heritage stays, JIPMER, Chunnambar, Serenity Beach, Kalapet, and all bus-stand / railway-station pickups." },
   { q: "Do you drop at Chennai International Airport (MAA)?", a: "Yes — Pondicherry to MAA terminal drop is included in the ₹3,200 sedan / ₹4,800 SUV fare. Drivers are familiar with both Terminal 1 / Terminal 4 (Domestic) and Terminal 2 (International) and aim to reach 3 hours before international departures." },
   { q: "How long does Pondicherry to Chennai drive take?", a: "3 hours on ECR (150 km) outside rush hour, 3.5 hours during peak. NH-32 via Tindivanam is 165 km and slightly faster late-night. Drivers pick the live-traffic-optimal route at no extra cost." },

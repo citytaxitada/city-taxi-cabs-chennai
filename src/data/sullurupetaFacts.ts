@@ -110,8 +110,11 @@ export const SULLURUPETA_FARE_LIST =
   "Sedan ₹3,500, SUV (Ertiga/Rumion) ₹4,500, Innova ₹5,000, Innova Crysta ₹6,000";
 
 /** Map a free-text booking vehicle to a Sullurupeta fare class. */
-export function sullurupetaVehicleFor(vehicleType: string): SullurupetaVehicle {
+export function sullurupetaVehicleFor(vehicleType: string): SullurupetaVehicle | null {
   const v = (vehicleType || "").toLowerCase();
+  // No owner-confirmed Tempo Traveller / maxi fare on this corridor — never
+  // fall back to the sedan fare; let the booking engine quote it instead.
+  if (/tempo|traveller|maxi|tt\b|12.?seat/.test(v)) return null;
   if (/crysta|premium_suv|premium suv/.test(v)) return "crysta";
   if (/innova/.test(v)) return "innova";
   if (/suv|ertiga|rumion/.test(v)) return "suv";

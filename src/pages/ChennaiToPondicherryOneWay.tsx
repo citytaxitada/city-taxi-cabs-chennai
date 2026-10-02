@@ -28,8 +28,8 @@ const pondy = pondicherryForwardCopy!;
 
 const slug = "chennai-to-pondicherry-one-way-taxi";
 const pageUrl = `https://cabschennai.in/${slug}`;
-const pageTitle = "Chennai to Pondicherry One Way Taxi ₹3,200 | All-Inclusive";
-const pageDescription = "Chennai to Pondicherry one way drop taxi — Sedan ₹3,200, SUV ₹4,800 all-inclusive (toll, tax, driver bata). 150 km via ECR. Instant WhatsApp booking, 24/7.";
+const pageTitle = "Chennai to Pondicherry One-Way Taxi ₹3,200 | Drop · 24/7";
+const pageDescription = "Chennai to Pondicherry one-way drop taxi ₹3,200 sedan, ₹4,800 SUV. All-inclusive, no return fare. 150 km via ECR · 3 hrs. WhatsApp 84282 97982.";
 
 const faqs = [
   { q: "What is the exact one-way drop fare from Chennai to Pondicherry?", a: "Sedan (Swift Dzire, Etios, Aura, Ciaz) is ₹3,200, SUV (Ertiga, Rumion) is ₹4,800 and Innova Crysta is ₹5,500 — both fully inclusive of toll, GST and driver bata. No hidden surcharges, no per-kilometre meter once the trip is confirmed." },

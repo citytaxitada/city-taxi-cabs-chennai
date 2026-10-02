@@ -70,7 +70,7 @@ const STATIC_PAGE_META = {
     ],
   },
   '/chennai-airport-drop-taxi': { title: 'Chennai Airport Drop Taxi ₹800 | MAA Terminal 1/2/4 · 24/7', description: 'Chennai Airport drop cab ₹800 from Anna Nagar/T.Nagar, ₹699 from Adyar/Velachery. MAA Terminal 1/2/4. Flight-time alerts, fixed fare. WhatsApp 24/7.', h1: 'Chennai Airport Drop Taxi (MAA)' },
-  '/sri-city-corporate-cab': { title: 'Sri City Corporate Cab | SEZ Employee Transport · GST', description: 'Corporate cab service for Sri City SEZ — Kimberly-Clark, Daikin, LG, Isuzu, KREA. Monthly contracts, GST invoicing, employee shift transport & airport transfers.', h1: 'Sri City Corporate Cab Service' },
+  '/sri-city-corporate-cab': { title: 'Sri City Corporate Cab | SEZ Employee Transport · GST', description: 'Corporate cab service for Sri City SEZ — monthly contracts, GST invoicing, employee shift transport and airport transfers from ₹3,000.', h1: 'Sri City Corporate Cab Service' },
   '/chennai-to-pondicherry-tour-package': { title: 'Chennai to Pondicherry Tour Package ₹5,680 | 1–3 Day Cab', description: 'Pondicherry tour package from Chennai with cab — 1D ₹5,680, 2D ₹8,900, 3D ₹12,400. Auroville, Paradise Beach, Promenade, Pichavaram itineraries.', h1: 'Chennai to Pondicherry Tour Package' },
   '/resources': { title: 'Chennai Cab Travel Resources | Guides & Route Explainers', description: 'Topical index of travel guides, route explainers and planning resources for Chennai cab travellers — airport, outstation, Sri City, corporate and more.', h1: 'Travel Resources & Guides' },
   '/about/official-profiles': { title: 'Official City Cabs Chennai Profiles | Verified Accounts', description: 'Verified list of every official City Cabs Chennai profile across Google, social media, video and directories. Confirm you are contacting the real operator.', h1: 'Official City Cabs Chennai Profiles' },
@@ -83,8 +83,8 @@ const STATIC_PAGE_META = {
   '/data-deletion': { title: 'Data Deletion Request | City Cabs Chennai', description: 'Request deletion of your personal data from City Cabs Chennai. Clear procedures for data removal, privacy protection, and GDPR compliance.', h1: 'Data Deletion Request' },
 
   '/': { title: 'Cabs in Chennai ₹15/km | 24/7 Airport & Outstation Taxi', description: 'Book Chennai cabs in 30 sec • Airport drop ₹800 • Outstation ₹15/km • Sedan/SUV/Tempo • WhatsApp 84282 97982 • Instant confirmation • Rated 4.8★ on Google.', h1: 'City Cabs Chennai – Trusted Taxi Service', intro: 'City Cabs Chennai is a trusted taxi service offering airport transfers, outstation cabs, one-way drops, round trips, and local rentals across Chennai and Tamil Nadu. With sedans, SUVs, and Tempo Travellers driven by verified chauffeurs, we operate 24/7 with transparent pricing, zero hidden charges, GPS-tracked vehicles, and instant booking confirmation.' },
-  '/outstation-taxi-chennai': { title: 'Outstation Cabs Chennai ₹15/km | 50+ Destinations 24/7', description: 'Outstation taxi from Chennai — Bangalore ₹6,500, Pondicherry ₹3,200, Tirupati ₹3,500, Madurai from ₹8,500. Sedan ₹15/km, SUV ₹22/km. WhatsApp 24/7.', h1: 'Outstation Taxi from Chennai' },
-  '/one-way-cab-chennai': { title: 'One Way Cab Chennai ₹15/km | Drop Taxi · No Return Fare', description: 'One way drop taxi from Chennai ₹15/km sedan, ₹22/km SUV — no return charge. Pondicherry ₹3,200 all-inclusive, Bangalore ₹6,500, Tirupati ₹3,500. WhatsApp 24/7.', h1: 'One Way Cab Service from Chennai' },
+  '/outstation-taxi-chennai': { title: 'Outstation Cabs Chennai ₹15/km | 50+ Destinations 24/7', description: 'Outstation taxi from Chennai — Bangalore ₹6,500, Pondicherry ₹3,200, Tirupati ₹3,500, Madurai from ₹8,500+. Sedan ₹15/km, SUV ₹22/km. WhatsApp 84282 97982.', h1: 'Outstation Taxi from Chennai' },
+  '/one-way-cab-chennai': { title: 'One Way Cab Chennai ₹15/km | Drop Taxi · No Return Fare', description: 'One way drop taxi from Chennai ₹15/km sedan, ₹22/km SUV — no return fare. Pondicherry ₹3,200 all-inclusive, Bangalore ₹6,500, Tirupati ₹3,500. 24/7.', h1: 'One Way Cab Service from Chennai' },
   '/airport-transfers': {
     title: 'Chennai Airport Taxi ₹800 | Velachery, Porur, OMR · 24/7',
     description: 'Chennai Airport (MAA) taxi: Velachery ₹650, Porur ₹750, OMR ₹950, Chromepet ₹550, Pallikaranai ₹700. Sedan ₹800 min · SUV ₹1,500 · flight tracking 24/7.',
@@ -212,14 +212,14 @@ const STATIC_PAGE_META = {
   '/luxury-car-rental-chennai': { title: 'Luxury Car Rental Chennai | Crysta, Hycross, Mercedes, BMW', description: 'Premium chauffeur-driven cars in Chennai — Mercedes, BMW, Innova Crysta, Fortuner, Vellfire. Wedding, corporate, airport luxury transfers. WhatsApp 24/7.', h1: 'Luxury Car Rental Chennai' },
   '/tempo-traveller-chennai': { title: 'Tempo Traveller Chennai ₹25/km | 12/17/25 Seater AC 24/7', description: 'Hire tempo traveller in Chennai — 12, 17, 20, 26 seater AC vans. Group outstation, weddings, pilgrimage. ₹25/km, push-back seats. WhatsApp book.', h1: 'Tempo Traveller Rental Chennai' },
   '/corporate-cab-chennai': { title: 'Corporate Cab Chennai | Employee Transport · GST Invoice', description: 'Corporate cab service in Chennai — monthly billing, GST invoice, dedicated drivers, IT-park pickups. Employee transport & executive travel. 24/7.', h1: 'Corporate Cab Service Chennai' },
-  '/night-taxi-chennai': { title: '24 Hour Taxi Chennai ₹399 | Late-Night & Early-Morning Cab', description: 'Round-the-clock Chennai cab — late-night pickups, early-morning airport runs, red-eye flights. Women-safe, GPS-tracked, verified drivers. WhatsApp 24/7.', h1: 'Night Taxi Service Chennai' },
+  '/night-taxi-chennai': { title: '24 Hour Taxi Chennai ₹399 | Late-Night & Early Cab', description: 'Round-the-clock Chennai cab — late-night pickups, early-morning airport runs, red-eye flights. Women-safe, GPS-tracked, verified drivers. WhatsApp 24/7.', h1: 'Night Taxi Service Chennai' },
   '/wedding-car-hire-chennai': { title: 'Wedding Car Hire Chennai ₹5,000 | Decorated Bridal Car', description: 'Wedding car hire in Chennai — decorated Innova Crysta, Fortuner, Mercedes, BMW for bride/groom. Guest transport with tempo. Book wedding cab 24/7.', h1: 'Wedding Car Hire Chennai' },
   '/book-reliable-cabs-in-chennai': { title: 'Book Reliable Cabs in Chennai ₹15/km | Verified Drivers 24/7', description: 'Reliable Chennai cab in 30 sec — verified drivers, GPS tracking, fixed fare. Airport ₹800, outstation ₹15/km. WhatsApp 84282 97982. 4.8★ rated.', h1: 'Book Reliable Cabs in Chennai', intro: 'City Cabs Chennai helps you book a reliable, verified cab in Chennai in under a minute. Airport pickup at any hour, outstation drops to Tirupati, Pondicherry, Bangalore and Madurai, or full-day local rentals — confirmed instantly with transparent, slab-based fares and zero surge.' },
   '/reliable-cab-booking-service-in-chennai': { title: 'Reliable Cab Booking Service Chennai ₹15/km | 24/7 WhatsApp', description: 'Reliable Chennai cab booking — airport pickup, outstation drop, corporate, wedding. GST invoice, fixed slab fares, verified drivers. WhatsApp 84282 97982.', h1: 'Reliable Cab Booking Service in Chennai', intro: 'City Cabs Chennai runs an end-to-end reliable cab booking service for airport transfers, outstation trips, corporate employee travel, wedding fleets and full-day local rentals across Chennai, Tamil Nadu and South India — booked online, on WhatsApp or by phone, 24 hours a day.' },
   '/shop': { title: 'Cab Service Shop Chennai | Book Airport, Outstation, Tempo', description: 'Shop all City Cabs Chennai services — airport ₹800, outstation ₹15/km, one-way drop, round trip, local, tempo, luxury, wedding. WhatsApp instant book.', h1: 'City Cabs Chennai – Service Shop', intro: 'Browse the full City Cabs Chennai service catalogue and pick the cab product that matches your trip. Every service ships with verified drivers, transparent slab fares, GST invoice and 24/7 dispatch.' },
   // /tariff title/description/h1/intro are OVERWRITTEN at build time from
   // src/data/tariffHero.ts (shared with the React hero → LCP parity).
-  '/tariff': { title: 'Chennai Taxi Fare & Cab Tariff 2026 | Per Km & Package Rates', description: 'Chennai taxi fare 2026 — per km, airport, packages, Crysta and Hycross.', h1: 'Chennai Taxi Fare & Cab Tariff 2026', heroStyle: 'tariff' },
+  '/tariff': { title: 'Chennai Taxi Fare & Tariff 2026 | Per Km & Packages', description: 'Chennai taxi fare 2026 — per km, airport, packages, Crysta and Hycross.', h1: 'Chennai Taxi Fare & Cab Tariff 2026', heroStyle: 'tariff' },
   '/faq': { title: 'Cab Booking FAQ Chennai | Fare, Cancellation, Toll · 24/7', description: 'Chennai cab FAQ — fares, cancellation, driver bata, toll charges, outstation rules, payment. Everything you need before you book with City Cabs.', h1: 'Frequently Asked Questions' },
   '/tamil-nadu': { title: 'Tamil Nadu Cab Service ₹15/km | 350+ Cities · 24/7 Drop', description: 'Cab across Tamil Nadu — Coimbatore, Madurai, Trichy, Salem, Vellore + 350 towns. Outstation sedan ₹15/km, SUV ₹22/km. Airport-to-anywhere. WhatsApp.', h1: 'Tamil Nadu Cab Coverage' },
   '/about': { title: 'About City Cabs Chennai | Trusted Taxi Since 2015 · 4.8★', description: '10+ years, 50K+ trips, 4.8★ rating. Verified drivers, GPS-tracked sedan/SUV/tempo fleet. 24/7 support across Chennai & Tamil Nadu. Call 84282 97982.', h1: 'About City Cabs Chennai' },
@@ -228,8 +228,8 @@ const STATIC_PAGE_META = {
   '/travel-guide': { title: 'South India Travel Guide | Best Routes from Chennai 2026', description: 'South India travel guide — best routes from Chennai, must-visit destinations, temple tours, hill stations, beaches, festivals with cab fares.', h1: 'South India Travel Guide' },
   '/hotel-comparison': { title: 'Best Hotels South India | Airport Distance & Cab Fare Guide', description: 'Compare hotels in Pondicherry, Tirupati, Madurai, Ooty, Kodaikanal — distance, cab fare, amenities. Pre-book hotel pickup with City Cabs 24/7.', h1: 'Hotel Comparison Guide' },
   '/sri-city': {
-    title: 'Chennai to Sri City Taxi ₹3,000 | 90 km · Tada Krea 24/7',
-    description: 'Chennai to Sri City distance 90 km / 2 hrs. Sedan ₹3,000, SUV ₹4,500. Tada railway, Krea University, MAA airport pickup. WhatsApp 84282 97982 · 24/7.',
+    title: 'Chennai to Sri City Taxi ₹15/km | 24/7 Cab · Krea, Tada',
+    description: 'Sri City cab from Chennai ₹3,000 (90km, 2hrs). Daily corporate transfers, Krea University, Tada drop. Sedan ₹15/km, SUV ₹22/km. WhatsApp 84282 97982 · 24/7.',
     h1: 'Chennai to Sri City Taxi — Distance, Fare & Cab Service',
     intro: 'Chennai to Sri City is 90 km / 2 hours via NH-16 (the Chennai–Kolkata highway) through Gummidipoondi and Tada. City Cabs runs 24/7 sedan and SUV drops to Sri City SEZ, Krea University, Tada Railway Station and every gate inside the Andhra Pradesh industrial corridor. Sedan ₹3,000 one-way, SUV ₹4,500, Innova Crysta ₹5,500. Same fares apply Sri City → Chennai (return drop). Chennai Airport (MAA) to Sri City is 90 km / 2 h 15 m at ₹3,000 sedan.',
     highlights: [
@@ -257,15 +257,15 @@ const STATIC_PAGE_META = {
   // Patch 3: Sri City authority hub (6 spokes)
   '/chennai-airport-to-sri-city':   { title: 'Chennai Airport to Sri City Taxi ₹3,000 | MAA → SEZ 24/7', description: 'Chennai Airport (MAA) to Sri City taxi: sedan ₹3,000, SUV ₹4,500, Tempo ₹10,500 (90 km, 2 h 15 m). Flight tracking, corporate billing, 24/7 dispatch.', h1: 'Chennai Airport (MAA) to Sri City Taxi', intro: 'City Cabs Chennai is the most trusted operator for Chennai International Airport (MAA) to Sri City SEZ transfers — sedan ₹3,000, SUV ₹4,500, Innova Crysta ₹5,500, Tempo Traveller ₹10,500. The 90 km NH-16 run takes 2 hours 15 minutes via Tada and Naidupet with flight tracking, terminal pickup at T1/T4, 30 minutes of complimentary waiting for domestic arrivals and 60 minutes for international arrivals, name placards at arrival, and corporate GST invoicing as standard for Foxconn, Daikin, Isuzu and Krea travellers.' },
   '/sri-city-airport-transfer':     { title: 'Sri City Airport Transfer ₹3,000 | Cab to Chennai MAA 24/7', description: 'Sri City to Chennai Airport (MAA) cab: sedan ₹3,000, SUV ₹4,500. 90 km, 2 h 15 m. Early-morning departures, corporate billing, 24/7 doorstep pickup.', h1: 'Sri City Airport Transfer Service', intro: 'Sri City to Chennai Airport (MAA) airport transfers run 24/7 from every SEZ gate, Krea University, the Sri City Business Centre and Tada town. Sedan ₹3,000, SUV ₹4,500, Innova Crysta ₹5,500, Tempo ₹10,500 — toll included. For 4 AM–8 AM international departures, pickup should be scheduled by midnight–3 AM. Female-passenger safety protocol shares driver photo, vehicle number and live GPS link with 3 emergency contacts.' },
-  '/sri-city-employee-transport':   { title: 'Sri City Employee Transport | SEZ Shift Cab Contract', description: 'Sri City SEZ employee shift transport — sedans, SUVs, 12-seater Tempo Travellers. Monthly contract, GST billing, female-safe protocol. Foxconn, Daikin, Isuzu, Krea.', h1: 'Sri City SEZ Employee Transport', intro: 'We operate dedicated employee transport for Sri City SEZ tenants — Foxconn, Daikin, Isuzu, Kellogg’s, Mondelez, Colgate-Palmolive and Krea University. Sedans, SUVs and 12-seater Tempo Travellers run general and night shifts across Tada, Naidupet, Sullurupeta and Sri City housing. Monthly billing, GST invoicing, female-employee safety protocol with HR notifications, and dedicated leadership vehicles from ₹65,000/month.' },
+  '/sri-city-employee-transport':   { title: 'Sri City Employee Transport | SEZ Shift Cab Contract', description: 'Sri City SEZ employee shift transport — sedans, SUVs and 12-seater Tempo Travellers. Monthly contract, GST billing, female-safe protocol for staff.', h1: 'Sri City SEZ Employee Transport', intro: 'We run employee transport to Sri City SEZ campuses such as Foxconn, Daikin, Isuzu, Kellogg’s, Mondelez, Colgate-Palmolive and Krea University. Sedans, SUVs and 12-seater Tempo Travellers run general and night shifts across Tada, Naidupet, Sullurupeta and Sri City housing. Monthly billing, GST invoicing, female-employee safety protocol with HR notifications, and dedicated leadership vehicles from ₹65,000/month.' },
   '/sri-city-vendor-transport':     { title: 'Sri City Vendor Transport | Supplier Cab · GST Billed', description: 'Vendor & supplier cab service for Sri City SEZ — Foxconn, Daikin, Kellogg\'s vendor visits. Sedan ₹15/km, SUV ₹18/km, GST invoice, on-time SLA.', h1: 'Sri City Vendor & Supplier Cab', intro: 'Sri City SEZ vendor and supplier visits demand on-time arrival, single-window billing and seamless gate access. City Cabs Chennai handles all three — sedan ₹15/km, SUV ₹18/km, Innova ₹22/km — with pre-paid corporate accounts, COI on file with Foxconn, Daikin, Isuzu and Krea, and police-verified chauffeurs trained for SEZ security protocols. Multi-stop bookings can chain airport pickup → SEZ vendor → Tada plant → return.' },
   '/sri-city-factory-visit-taxi':   { title: 'Sri City Factory Visit Taxi | Plant Tour Cab · 8 hrs ₹2,800', description: 'Sri City factory visit taxi — Foxconn, Daikin, Isuzu, Kellogg\'s plant tours. 8 hr / 80 km sedan ₹2,800, SUV ₹3,800, Tempo ₹5,200. Multi-plant routing.', h1: 'Sri City Factory & Plant Visit Taxi', intro: 'City Cabs runs structured factory visit and plant tour cabs for Sri City SEZ — covering Foxconn, Daikin, Isuzu, Kellogg’s, Mondelez, Colgate-Palmolive and Tata Coffee. Standard 8 hr / 80 km package at ₹2,800 sedan, ₹3,800 SUV, ₹5,200 Tempo handles multi-plant procurement tours and Krea University student visits with driver-assisted gate-pass coordination.' },
   '/sri-city-executive-cab':        { title: 'Sri City Executive Cab | Crysta · Innova · CEO Transport', description: 'Executive cab service for Sri City — Innova Crysta, premium SUVs, female-safe protocol. CEO transport, board meetings, airport runs. GST billed monthly.', h1: 'Sri City Executive Cab Service', intro: 'Sri City executive cab service for visiting CEOs, board members and senior leadership. Innova Crysta and premium SUVs, discreet uniformed drivers, NDA-style confidentiality protocol on in-cabin conversations, complimentary bottled water and phone-charger cable. Half-day local ₹3,500, full-day ₹6,500, MAA → SEZ Crysta ₹5,500, dedicated monthly Crysta from ₹85,000.' },
   // Gummidipoondi local service hub — owner-confirmed 2026-09-25 fare matrix.
   // Gummidipoondi is a SERVICE AREA / stationed-fleet hub, never an office.
   '/gummidipoondi': {
-    title: 'Gummidipoondi Taxi & Cab Service | SIPCOT · Airport · 24x7',
-    description: 'Gummidipoondi taxi and cab service — Tirupati ₹3,800 all-inclusive, Chennai ₹1,800, Sri City ₹1,500, Sullurupeta ₹2,200, Chennai Airport (MAA) ₹1,800. Call +91 84282 97982.',
+    title: 'Gummidipoondi Taxi & Cab | SIPCOT · Airport · 24x7',
+    description: 'Gummidipoondi taxi — Tirupati ₹3,800 all-inclusive, Chennai ₹1,800, Chennai Airport (MAA) ₹1,800, Sri City ₹1,500, Sullurupeta ₹2,200. Call +91 84282 97982.',
     h1: 'Gummidipoondi Taxi & Cab Service',
     intro: 'City Cabs runs a pre-booked taxi and cab service in Gummidipoondi, a taluk town in Thiruvallur district on the GNT Road / NH-16 corridor between Chennai and the Andhra Pradesh border. Gummidipoondi is a City Cabs service area and stationed-fleet operating hub — sedans, SUVs and Tempo Travellers are dispatched here for local trips, SIPCOT and Manallur industrial visits, railway station and airport transfers, and intercity drops. There is no City Cabs walk-in office in Gummidipoondi; cabs are booked by phone, WhatsApp or online. Gummidipoondi to Tirupati is 114 km at ₹3,800 sedan inclusive of all charges. Gummidipoondi to Chennai is 60 km at ₹1,800 sedan and ₹2,800 SUV, and Chennai Airport (MAA) is 60 km at ₹1,800 sedan and ₹2,800 SUV.',
     highlights: [
@@ -347,27 +347,28 @@ const STATIC_PAGE_META = {
     ],
   },
   '/pondicherry-to-chennai-taxi': {
-    title: 'Pondicherry to Chennai Taxi ₹3,000 | One-Way Drop · 3 hrs',
-    description: 'Pondicherry to Chennai one-way taxi ₹3,000 sedan, ₹4,500 SUV (160 km, 3 hrs). MAA airport drop ₹3,200. Doorstep ECR pickup 24/7. WhatsApp 84282 97982.',
+    title: 'Pondicherry to Chennai Taxi ₹3,200 | One Way Drop',
+    description: 'Pondicherry to Chennai drop taxi — Sedan ₹3,200, SUV ₹4,800 all-inclusive, 150 km via ECR, 3 hr. Auroville & White Town pickup, MAA airport drop.',
     h1: 'Pondicherry to Chennai Taxi — One-Way Cab & Airport Drop',
-    intro: 'Pondicherry to Chennai is 160 km via ECR — 3 hours doorstep to doorstep. Sedan ₹3,000, SUV ₹4,500, Innova Crysta ₹5,000 one-way. Pondicherry to Chennai Airport (MAA) drop is ₹3,200 sedan / ₹4,800 SUV with flight tracking. Pickup from White Town, Auroville, Promenade Beach, Pondicherry Bus Stand or any hotel.',
+    intro: 'Pondicherry to Chennai is 150 km via ECR — about 3 hours doorstep to doorstep. One-way all-inclusive fares: Sedan ₹3,200, SUV ₹4,800, Innova Crysta ₹5,500. Drop at Chennai Airport (MAA) is included at the same fare. Pickup from White Town, Auroville, Promenade Beach, Pondicherry Bus Stand or any hotel.',
     highlights: [
-      'Pondicherry → Chennai: 160 km · 3 hrs · ₹3,000 sedan',
-      'Pondicherry → Chennai Airport (MAA): 145 km · ₹3,200',
-      'SUV ₹4,500 · Innova Crysta ₹5,000',
+      'Pondicherry → Chennai: 150 km · 3 hrs · ₹3,200 sedan',
+      'SUV ₹4,800 · Innova Crysta ₹5,500 · all-inclusive',
+      'Chennai Airport (MAA) drop at the same fare',
       'Doorstep pickup: White Town, Auroville, Promenade',
       'Flight tracking on airport drops · 24/7 dispatch',
       'GST invoice · GPS tracked · police-verified drivers',
     ],
     faqs: [
-      { question: 'What is the Pondicherry to Chennai taxi fare?', answer: 'Pondicherry to Chennai sedan drop is ₹3,000, SUV ₹4,500, Innova Crysta ₹5,000 for the 160 km / 3 hour run via ECR.' },
-      { question: 'Pondicherry to Chennai Airport drop?', answer: 'Pondicherry to MAA airport is ₹3,200 sedan / ₹4,800 SUV with flight tracking and meet-and-greet at terminal arrivals.' },
+      { question: 'What is the Pondicherry to Chennai taxi fare?', answer: 'Pondicherry to Chennai one-way is Sedan ₹3,200, SUV ₹4,800, Innova Crysta ₹5,500 — all-inclusive for the 150 km / 3 hour run via ECR.' },
+      { question: 'Pondicherry to Chennai Airport drop?', answer: 'Yes — Pondicherry to Chennai Airport (MAA) drop is included in the same fare: Sedan ₹3,200, SUV ₹4,800, with flight tracking.' },
       { question: 'Do you pick up from White Town or Auroville?', answer: 'Yes — 24/7 doorstep pickup from White Town, Auroville, Promenade Beach, Pondicherry Bus Stand, ISKCON or any hotel.' },
     ],
   },
+
   '/chennai-airport-to-pondicherry-taxi': {
     title: 'Chennai Airport to Pondicherry Taxi ₹3,200 | MAA → Pondy',
-    description: 'Chennai Airport (MAA) to Pondicherry taxi ₹3,200 sedan, ₹4,800 SUV (145 km, 2 h 45 m via ECR). Flight tracking, name placard, 30 min free wait (domestic) · 60 min (international). 24/7.',
+    description: 'Chennai Airport (MAA) to Pondicherry taxi — Sedan ₹3,200, SUV ₹4,800 all-inclusive, 145 km via ECR. Flight tracking, name placard, free airport waiting. 24/7.',
     h1: 'Chennai Airport to Pondicherry Taxi — MAA Direct Drop',
     intro: 'Chennai Airport (MAA) to Pondicherry is 145 km / 2 h 45 m via the East Coast Road bypass. Sedan ₹3,200, SUV ₹4,800, Innova Crysta ₹5,500. Includes flight tracking, name placard at terminal arrivals, 30 minutes of complimentary waiting for domestic arrivals and 60 minutes for international arrivals and toll. Most popular with NRI families heading to Pondy beach hotels and Auroville guests.',
     highlights: [
@@ -991,8 +992,15 @@ export function prerenderPlugin() {
             // Per-slug-unique title/description — formula guarantees no two routes
             // produce identical strings (uses to-name, distance, duration, fare).
             meta = {
-              title: `Chennai to ${route.to} Taxi · ${route.distanceDisplay} from ₹${sedan}`.slice(0, 60),
-              description: `Chennai to ${route.to} cab covers ${route.distanceDisplay} in ${route.duration}. Sedan ₹${sedan}, SUV ₹${suv}. One-way drop, round trip & 24/7 booking. Verified drivers, GPS tracked.`.slice(0, 160),
+              // Mirrors RoutePageTemplate.tsx title/description formula so the
+              // raw HTML and the hydrated page carry identical strings.
+              title: ([
+                `Chennai to ${route.to} Taxi ₹${sedan} | 24/7 One Way Cab`,
+                `Chennai to ${route.to} Taxi ₹${sedan} | One Way Cab`,
+                `Chennai to ${route.to} Taxi ₹${sedan} | One Way`,
+                `Chennai to ${route.to} Taxi from ₹${sedan}`,
+              ].find((t) => t.length <= 60) ?? `Chennai to ${route.to} Taxi from ₹${sedan}`).slice(0, 60),
+              description: `Chennai to ${route.to} cab ₹${sedan} • ${route.distanceDisplay} ${route.duration} • Sedan/SUV/Tempo • Fixed fare, no surge • WhatsApp 84282 97982 • Instant 24/7 confirm.`.slice(0, 160),
               h1: `Chennai to ${route.to} Taxi — ${route.distanceDisplay}`,
               intro: c?.routeDescription || `Book a Chennai to ${route.to} cab for the ${route.distanceDisplay} journey (approximately ${route.duration}). City Cabs offers sedans (Swift Dzire, Etios) from ₹${sedan}, SUVs (Innova, Ertiga) from ₹${suv}, and Tempo Travellers for groups. Choose one-way drop, round trip, or multi-day packages with verified chauffeurs, GPS tracking, transparent toll-included fares, and 24/7 booking confirmation.`,
               highlights: c?.highlights || [`${route.distanceDisplay} from Chennai`, `~${route.duration} drive`, 'Verified drivers', 'Sedan, SUV & Tempo Traveller', 'One-way & round-trip', '24/7 booking'],

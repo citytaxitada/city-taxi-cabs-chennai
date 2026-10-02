@@ -16,8 +16,8 @@ const Footer = lazy(() => import("@/components/Footer"));
 const CorporateCabChennai = () => {
   const currentDate = new Date().toISOString().split("T")[0];
   const pageUrl = "https://cabschennai.in/corporate-cab-chennai";
-  const pageTitle = "Corporate Cab Chennai | Monthly Pass · GST · 4.8★";
-  const pageDescription = "Corporate cab service in Chennai for employee transport, client meetings & business travel. Monthly packages, dedicated drivers. GST invoice. Book now!";
+  const pageTitle = "Corporate Cab Chennai | Employee Transport · GST Invoice";
+  const pageDescription = "Corporate cab service in Chennai — monthly billing, GST invoice, dedicated drivers, IT-park pickups. Employee transport & executive travel. 24/7.";
 
   const faqs = [
     { question: "Do you offer monthly corporate cab packages in Chennai?", answer: "Yes! We offer monthly cab packages starting at ₹18,000/month for sedans. Includes dedicated driver, fixed routes, and GST-compliant invoicing for your company." },
