@@ -161,10 +161,19 @@ const LocalityPage = () => {
   // Per-slug UNIQUE title & description (Bing/GSC duplicate-meta fix).
   const shortName = locality.name.includes('(') ? locality.name.split('(')[0].trim() : locality.name;
   const zoneTag = locality.zone ? ` ${locality.zone}` : '';
-  const rawTitle = `${shortName} Cab Service${zoneTag} | City Cabs Chennai`;
-  const pageTitle = (rawTitle.length > 60 ? `${shortName} Cab Service | City Cabs Chennai` : rawTitle).slice(0, 60);
+  // Must match the prerender title formula in scripts/vite-plugin-prerender.mjs
+  // so the raw HTML and hydrated page carry the same title.
+  void shortName;
+  const zoneSeg = locality.zone ? ` · ${locality.zone}` : '';
+  const pageTitle = [
+    `${locality.name} Cab Service${zoneSeg} | Airport & Outstation`,
+    `${locality.name} Cab Service | Airport & Outstation`,
+    `${locality.name} Cab Service | Chennai Airport Taxi`,
+    `${locality.name} Cab Service Chennai`,
+  ].find((t) => t.length <= 60) || `${locality.name} Cab Service`;
   const landmarkHint = locality.pickupPoints?.[0] ? ` Pickup near ${locality.pickupPoints[0]}.` : '';
-  const pageDescription = `Book a cab from ${locality.name}, Chennai for airport drops, outstation trips & local rentals.${landmarkHint} Sedan, SUV & Tempo. 24/7 doorstep pickup. Call 84282 97982.`.slice(0, 160);
+  void landmarkHint;
+  const pageDescription = `Book cabs from ${locality.name}, Chennai. Airport drops, outstation to ${locality.name === 'Tambaram' ? 'Tirupati & Pondicherry' : 'Tirupati, Pondicherry, Bangalore'}. Doorstep pickup, 24/7 service. Sedan, SUV, Tempo.`.slice(0, 160);
   const pageKeywords = `${locality.name} cab service, taxi in ${locality.name}, ${locality.name} airport cab, outstation cab from ${locality.name}, drop taxi from ${locality.name}, drop cab ${locality.name}, ${locality.name} to Tirupati taxi, cab near ${locality.name}, taxi near ${locality.name} Chennai, cab service ${locality.name}, airport cab from ${locality.name}, cab near me ${locality.name}, cheapest cab ${locality.name}`;
   const canonicalUrl = `https://cabschennai.in/chennai/${locality.slug}`;
 

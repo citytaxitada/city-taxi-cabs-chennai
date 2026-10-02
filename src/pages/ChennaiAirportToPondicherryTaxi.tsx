@@ -24,7 +24,7 @@ const Footer = lazy(() => import("@/components/Footer"));
 
 const slug = "chennai-airport-to-pondicherry-taxi";
 const pageUrl = `https://cabschennai.in/${slug}`;
-const pageTitle = "Chennai Airport (MAA) to Pondicherry Taxi ₹3,200";
+const pageTitle = "Chennai Airport to Pondicherry Taxi ₹3,200 | MAA → Pondy";
 const pageDescription = "Chennai Airport (MAA) to Pondicherry taxi — Sedan ₹3,200, SUV ₹4,800 all-inclusive, 145 km via ECR. Flight tracking, name placard, free airport waiting. 24/7.";
 
 const faqs = [
