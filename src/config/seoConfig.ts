@@ -282,7 +282,7 @@ export const pageSEO = {
   },
   luxuryCarRental: {
     title: "Luxury Car Rental Chennai | Innova, Fortuner, Mercedes",
-    description: "Book luxury car rental in Chennai — Innova Crysta, Fortuner, Mercedes, Vellfire & Tempo Traveller. Chauffeur-driven, airport & outstation.",
+    description: "Premium chauffeur-driven cars in Chennai — Mercedes, BMW, Innova Crysta, Fortuner, Vellfire. Wedding, corporate, airport luxury transfers. WhatsApp 24/7.",
     keywords: [
       "luxury car rental Chennai", "Innova Crysta hire Chennai", "Toyota Fortuner rental",
       "Mercedes rental Chennai", "premium cab booking Chennai", "drop taxi service",
@@ -291,8 +291,8 @@ export const pageSEO = {
     h1: "Luxury Car Rental in Chennai"
   },
   tempoTraveller: {
-    title: "Tempo Traveller Chennai | 12-26 Seater | ₹25/km",
-    description: "Hire tempo traveller in Chennai for group travel, weddings, pilgrimages & corporate trips. 12, 14, 17, 20 & 26 seater. AC, push-back seats. Book now!",
+    title: "Tempo Traveller Chennai ₹25/km | 12/17/25 Seater AC 24/7",
+    description: "Hire tempo traveller in Chennai — 12, 17, 20, 26 seater AC vans. Group outstation, weddings, pilgrimage. ₹25/km, push-back seats. WhatsApp book.",
     keywords: [
       "tempo traveller Chennai", "tempo traveller hire Chennai", "12 seater tempo traveller",
       "minibus rental Chennai", "group travel cab Chennai", "tempo traveller booking",
@@ -303,7 +303,7 @@ export const pageSEO = {
   },
   corporateCab: {
     title: "Corporate Cab Chennai | Employee Transport | Monthly",
-    description: "Corporate cab service in Chennai for employee transport, client meetings & business travel. Monthly packages, dedicated drivers. GST invoice. Book now!",
+    description: "Corporate cab service in Chennai — monthly billing, GST invoice, dedicated drivers, IT-park pickups. Employee transport & executive travel. 24/7.",
     keywords: [
       "corporate cab Chennai", "employee transport Chennai", "monthly cab package Chennai",
       "corporate taxi service", "office cab booking", "IT park cab Chennai",

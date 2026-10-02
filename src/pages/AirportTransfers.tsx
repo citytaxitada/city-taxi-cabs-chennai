@@ -276,8 +276,8 @@ const AirportTransfers = () => {
   };
 
   const seo = {
-    title: "Chennai Airport Taxi ₹800 | 24/7 MAA Pickup & Drop · 4.8★",
-    description: "MAA airport cab from ₹800 • Flight tracking & meet-greet at Terminal 1/2/4 • Verified drivers • WhatsApp 84282 97982 • Instant confirmation 24/7.",
+    title: "Chennai Airport Taxi ₹800 | Velachery, Porur, OMR · 24/7",
+    description: "Chennai Airport (MAA) taxi: Velachery ₹650, Porur ₹750, OMR ₹950, Chromepet ₹550, Pallikaranai ₹700. Sedan ₹800 min · SUV ₹1,500 · flight tracking 24/7.",
     keywords: "Chennai airport taxi, MAA airport cab, airport transfer Chennai, Chennai airport pickup, drop taxi Chennai airport, drop cab service from Chennai airport, one way cab booking, pre-book taxi India, private car hire Chennai, NRI airport transfer"
   };
 

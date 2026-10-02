@@ -17,8 +17,8 @@ const Footer = lazy(() => import("@/components/Footer"));
 const TempoTravellerChennai = () => {
   const currentDate = new Date().toISOString().split("T")[0];
   const pageUrl = "https://cabschennai.in/tempo-traveller-chennai";
-  const pageTitle = "Tempo Traveller Chennai | 12-26 Seater | ₹25/km";
-  const pageDescription = "Hire tempo traveller in Chennai for group travel, weddings, pilgrimages & corporate trips. 12, 14, 17, 20 & 26 seater. AC, push-back seats. Book now!";
+  const pageTitle = "Tempo Traveller Chennai ₹25/km | 12/17/25 Seater AC 24/7";
+  const pageDescription = "Hire tempo traveller in Chennai — 12, 17, 20, 26 seater AC vans. Group outstation, weddings, pilgrimage. ₹25/km, push-back seats. WhatsApp book.";
 
   const faqs = [
     { question: "How much does a tempo traveller cost in Chennai?", answer: "Tempo traveller hire in Chennai starts at ₹25/km for a 12-seater. 14-seater costs ₹28/km, 17-seater ₹30/km, and 26-seater ₹35/km. Driver bata ₹500/day extra." },

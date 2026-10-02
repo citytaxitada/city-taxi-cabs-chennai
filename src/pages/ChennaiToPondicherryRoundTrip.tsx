@@ -24,8 +24,8 @@ const Footer = lazy(() => import("@/components/Footer"));
 
 const slug = "chennai-to-pondicherry-round-trip-taxi";
 const pageUrl = `https://cabschennai.in/${slug}`;
-const pageTitle = "Chennai to Pondicherry Round Trip Taxi | 1D ₹5,680";
-const pageDescription = "Round-trip taxi Chennai to Pondicherry — Sedan from ₹5,680 (1 day), ₹8,900 (2 days), ₹12,400 (3 days). Same vehicle and driver throughout. All-inclusive pricing.";
+const pageTitle = "Chennai to Pondicherry Round Trip ₹6,400 | Innova 2-Day";
+const pageDescription = "Chennai to Pondicherry round-trip Innova ₹6,400 (320 km / 2 days, driver bata included). Sedan ₹4,800. Weekend trips, beach hotels. 24/7 booking.";
 
 const sedanPricing = [
   { days: "1 Day Round Trip", fare: "₹5,680", suv: "₹8,060", note: "Same-day return · ideal for day trip with sightseeing" },
