@@ -103,9 +103,9 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
   },
   "sri-city-employee-transport": {
     slug: "sri-city-employee-transport",
-    title: "Sri City Employee Transport | SEZ Shift Cab · Monthly Contract",
+    title: "Sri City Employee Transport | SEZ Shift Cab Contract",
     description:
-      "Sri City SEZ employee shift transport — sedans, SUVs, 12-seater Tempo Travellers. Monthly contract, GST billing, female-safe protocol for staff travelling to SEZ plants.",
+      "Sri City SEZ employee shift transport — sedans, SUVs and 12-seater Tempo Travellers. Monthly contract, GST billing, female-safe protocol for staff.",
     h1: "Sri City SEZ Employee Transport",
     badges: ["Monthly Contract", "Shift Logistics", "Female-Safe", "GST Billed"],
     // Named companies describe the SEZ campuses we drive employees and
