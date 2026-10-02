@@ -56,6 +56,13 @@ describe("lead capture", () => {
     expect(readFileSync("src/components/booking/BookingForm.tsx", "utf8")).toMatch(/create_public_booking/);
   });
 
+  it("phone/WhatsApp click tracking never creates leads", () => {
+    const attr = readFileSync("src/lib/attribution.ts", "utf8");
+    expect(attr).not.toMatch(/submitLead|create_public_lead/);
+    const surfaces = ["src/components/HomepageQuickCallback.tsx", "src/components/routes/QuickEnquiryForm.tsx", "src/components/booking/QuoteCallbackForm.tsx", "src/pages/Contact.tsx"];
+    for (const f of surfaces) expect(readFileSync(f, "utf8")).not.toMatch(/contact_method:\s*["'](phone_click|whatsapp_click)/);
+  });
+
   it("trackFunnelOnce de-duplicates repeated clicks", async () => {
     const m = await import("@/lib/funnelTelemetry");
     expect(m.trackFunnelOnce("phone_click", "/x")).toBe(true);
