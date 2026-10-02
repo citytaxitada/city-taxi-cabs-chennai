@@ -94,6 +94,8 @@ const RoutePageTemplate = ({
   routeDescription,
   slug,
   published,
+  metaTitle,
+  metaDescription,
 }: RoutePageProps) => {
   const navigate = useNavigate();
   const pageUrl = `https://cabschennai.in/${slug}`;

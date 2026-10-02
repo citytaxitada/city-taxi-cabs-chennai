@@ -5,6 +5,8 @@ const ChennaiToTirupatiCab = () => {
     <RoutePageTemplate
       from="Chennai"
       to="Tirupati"
+      metaTitle="Chennai to Tirupati Taxi ₹3,500 | 160 km · Same-Day Darshan"
+      metaDescription="Chennai to Tirupati cab ₹3,500 sedan, ₹5,800 SUV (160 km, 3 hrs via NH716). Same-day darshan Innova ₹6,500. WhatsApp 84282 97982 · 24/7."
       distance="160 km"
       duration="3 hours"
       sedanFare="3,500"
