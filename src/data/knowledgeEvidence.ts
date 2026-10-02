@@ -109,7 +109,7 @@ const facts: EvidenceFact[] = [
   // ---- Sullurupeta cluster ----
   {
     id: 'sullurupeta-place',
-    fact: 'Sullurupeta is a town and mandal headquarters in Tirupati district, Andhra Pradesh, on NH-16 about 85 km north of Chennai.',
+    fact: 'Sullurupeta is a town and mandal headquarters in Tirupati district, Andhra Pradesh, on NH-16, 85 km from Chennai Central and 95 km from Chennai Airport.',
     source: 'Wikipedia',
     sourceUrl: 'https://en.wikipedia.org/wiki/Sullurpeta',
     verified: true,
@@ -599,7 +599,7 @@ const facts: EvidenceFact[] = [
   },
   {
     id: 'fp-predawn-run',
-    fact: 'Pre-dawn departures between 04:00 and 06:00 reach MAA from Sullurupeta in about 100 minutes; the same trip after 08:30 routinely exceeds 2 hr 15 min.',
+    fact: 'Sullurupeta to Chennai Airport (MAA) is 95 km and approximately 3 hours via the City route/NH-16; an optional ORR route from Nallur Toll Plaza (up to ₹400 extra) avoids heavy city traffic.',
     source: 'first-party',
     verified: true,
     reviewDate: '2026-08-01',

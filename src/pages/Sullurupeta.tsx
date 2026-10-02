@@ -2,6 +2,15 @@ import { lazy, Suspense } from "react";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import { SULLURUPETA_HERO } from "@/data/sullurupetaHero";
+import {
+  SULLURUPETA_CENTRAL,
+  SULLURUPETA_AIRPORT,
+  SULLURUPETA_FAQS,
+  SULLURUPETA_VEHICLES,
+  SULLURUPETA_META,
+  ORR_OPTION,
+  inr,
+} from "@/data/sullurupetaFacts";
 import Header from "@/components/Header";
 import SEOHead from "@/components/SEOHead";
 import PageStickyNav from "@/components/PageStickyNav";
@@ -48,26 +57,17 @@ const WHATSAPP = "https://wa.me/918428297982?text=Hi,%20I%20need%20a%20cab%20fro
 const Sullurupeta = () => {
   const today = new Date().toISOString().split("T")[0];
 
+  // Canonical corridor FAQs first (src/data/sullurupetaFacts.ts) — the
+  // visible accordion and FAQPage JSON-LD both read this one array.
   const faqs = [
+    ...SULLURUPETA_FAQS.map((f) => ({ q: f.question, a: f.answer })),
     {
-      q: "How far is Chennai Airport from Sullurupeta and how long does the cab take?",
-      a: "Sullurupeta (524121) is approximately 85 km from Chennai International Airport (MAA) via NH-16. A City Cabs sedan or SUV typically completes the airport drop in 1 hour 45 minutes to 2 hours 15 minutes depending on Tada toll, Gummidipoondi, Redhills and ORR traffic. For early-morning flights we recommend leaving Sullurpet 3 hours before departure.",
-    },
-    {
-      q: "What is the cab fare from Sullurupeta to Chennai Airport?",
-      a: "Indicative one-way drop taxi fare from Sullurupeta to Chennai Airport: Sedan (Swift Dzire / Etios / Aura) ₹3,500, SUV (Innova / Crysta / Hycross) ₹4,500, Maxi Cab (Tempo Traveller) on request. Round trip rates start at ₹14/km (sedan) with driver bata. Toll plazas at Tada, Nallur and Vanagaram are billed separately.",
+      q: "How far is Sullurupeta from Sri City, Tirupati and Nellore?",
+      a: "From Sullurpet: Sri City ~25 km (45 min), Tada ~12 km (20 min), Naidupet ~24 km (35 min), Gudur ~50 km (1 hr), Nellore ~95 km (1 hr 45 min), Tirupati ~75 km (1 hr 30 min via Sri Kalahasti), Sri Kalahasti ~60 km (1 hr 15 min).",
     },
     {
       q: "Can City Cabs pick me up immediately from Chennai Airport if I land in Sullurupeta urgently?",
       a: "Pre-booked airport trips are serviced 24/7, subject to booking confirmation. If your guest, family member or executive lands at MAA and needs a cab to Sullurupeta, Sri City, Tada or Naidupet, call +91 84282 97982 to confirm the booking and a verified sedan or SUV is assigned.",
-    },
-    {
-      q: "Which route is fastest from Sullurupeta to Chennai – via Outer Ring Road or via inner city?",
-      a: "The fastest route from Sullurupeta to Chennai Airport is NH-16 South → Tada → Gummidipoondi → Redhills → Chennai Outer Ring Road (CORR) → Nemilichery → Airport. This avoids inner-city Chennai congestion. For Egmore, Central Railway Station or T. Nagar drops we use NH-16 → Inner Ring Road via Anna Nagar.",
-    },
-    {
-      q: "How far is Sullurupeta from Sri City, Tirupati and Nellore?",
-      a: "From Sullurpet: Sri City ~25 km (45 min), Tada ~12 km (20 min), Naidupet ~24 km (35 min), Gudur ~50 km (1 hr), Nellore ~95 km (1 hr 45 min), Tirupati ~75 km (1 hr 30 min via Sri Kalahasti), Sri Kalahasti ~60 km (1 hr 15 min), Chennai Central ~95 km (2 hr 15 min).",
     },
     {
       q: "Do you provide cabs for the Pulicat Flamingo Festival and Satish Dhawan Space Centre (ISRO SHAR) visits?",
@@ -106,9 +106,8 @@ const Sullurupeta = () => {
         "@type": "WebPage",
         "@id": `${PAGE_URL}#webpage`,
         "url": PAGE_URL,
-        "name": "Sullurupeta Taxi & Chennai Airport Cab | City Cabs",
-        "description":
-          "Sullurupeta cab service: Chennai Airport drop taxi ₹3,500, Sri City, Tirupati, Pulicat & ISRO SHAR. 24/7 sedan & SUV. Call +91 84282 97982.",
+        "name": SULLURUPETA_META.title,
+        "description": SULLURUPETA_META.description,
         "isPartOf": { "@id": `${PAGE_URL}#website` },
         "datePublished": "2025-05-18",
         "dateModified": today,
@@ -175,20 +174,16 @@ const Sullurupeta = () => {
       {
         "@type": "TaxiService",
         "@id": `${PAGE_URL}#taxiservice`,
-        "name": "Sullurupeta to Chennai Airport Cab Service",
-        "description":
-          "Door-to-door drop taxi, outstation cabs, airport transfers and full-day rentals from Sullurupeta (Nellore district, AP) covering Sri City, Tada, Tirupati and Chennai.",
+        "name": "Sullurupeta to Chennai Central & Chennai Airport Taxi",
+        "description": `${SULLURUPETA_CENTRAL.directAnswer} ${SULLURUPETA_AIRPORT.directAnswer}`,
         "provider": { "@id": `${PAGE_URL}#localbusiness` },
         "areaServed": ["Sullurupeta", "Sri City", "Tada", "Naidupet", "Chennai Airport", "Tirupati"],
-        "offers": {
+        "offers": SULLURUPETA_VEHICLES.map((v) => ({
           "@type": "Offer",
-          "priceSpecification": {
-            "@type": "PriceSpecification",
-            "priceCurrency": "INR",
-            "minPrice": "2400",
-            "maxPrice": "4500",
-          },
-        },
+          "name": `Sullurupeta → Chennai Central (${SULLURUPETA_CENTRAL.distanceKm} km) · ${v.label} · one-way, all-inclusive`,
+          "price": String(SULLURUPETA_CENTRAL.fares[v.key]),
+          "priceCurrency": "INR",
+        })),
       },
       {
         "@type": "Place",
@@ -231,22 +226,32 @@ const Sullurupeta = () => {
       {
         "@type": "Service",
         "@id": `${PAGE_URL}#dropservice`,
-        "name": "Sullurupeta to Chennai Airport Drop Taxi",
+        "name": "Sullurupeta to Chennai Airport (MAA) Transfer",
         "serviceType": "Airport Transfer",
+        "description": SULLURUPETA_AIRPORT.directAnswer,
         "provider": { "@id": `${PAGE_URL}#organization` },
         "areaServed": "Sullurupeta",
-        "offers": {
+        // Base Offers are all-inclusive; the optional ORR charge is a separate
+        // add-on and is never merged into the base price.
+        "offers": SULLURUPETA_VEHICLES.map((v) => ({
           "@type": "Offer",
-          "price": "2400",
+          "name": `Sullurupeta → Chennai Airport (${SULLURUPETA_AIRPORT.distanceKm} km) · ${v.label} · one-way, all-inclusive`,
+          "price": String(SULLURUPETA_AIRPORT.fares[v.key]),
           "priceCurrency": "INR",
-        },
+          "addOn": {
+            "@type": "Offer",
+            "name": `Optional ORR route from ${ORR_OPTION.entryPoint}`,
+            "description": ORR_OPTION.description,
+            "priceSpecification": { "@type": "PriceSpecification", "maxPrice": String(ORR_OPTION.additionalChargeMax), "priceCurrency": "INR" },
+          },
+        })),
       },
     ],
   };
 
   const distances: Array<[string, string, string]> = [
-    ["Chennai International Airport (MAA)", "85 km", "1h 45m"],
-    ["Chennai Central Railway Station", "95 km", "2h 15m"],
+    [SULLURUPETA_CENTRAL.destinationFullName, `${SULLURUPETA_CENTRAL.distanceKm} km`, SULLURUPETA_CENTRAL.durationDisplay],
+    [SULLURUPETA_AIRPORT.destinationFullName, `${SULLURUPETA_AIRPORT.distanceKm} km`, SULLURUPETA_AIRPORT.durationDisplay],
     ["Sri City Industrial Park", "25 km", "45 min"],
     ["Tada", "12 km", "20 min"],
     ["Naidupet", "24 km", "35 min"],
@@ -266,28 +271,21 @@ const Sullurupeta = () => {
     <>
       <SEOHead path="/sullurupeta" dateModified={today} />
       <Helmet>
-        <title>Sullurupeta Taxi ₹3,500 | Chennai Airport, Sri City Cab 24/7</title>
-        <meta
-          name="description"
-          content="Sullurupeta cab: Chennai Airport drop ₹3,500, Sri City, Tirupati, Pulicat & ISRO SHAR. 24/7 sedan & SUV. WhatsApp 84282 97982. Fixed fare, verified drivers."
-        />
+        <title>{SULLURUPETA_META.title}</title>
+        <meta name="description" content={SULLURUPETA_META.description} />
         <meta
           name="keywords"
-          content="Sullurupeta cabs, Sullurpet to Chennai airport taxi, Sullurupeta drop taxi, Sullurupeta cab near me, Sri City to Chennai airport cab, outstation cabs from Sullurpet, full day cab Sullurupeta, airport taxi Sullurpet, Sullurpet to Tirupati taxi, Pulicat flamingo cab"
+          content="Sullurupeta to Chennai Central taxi, Sullurupeta to Chennai Airport taxi, Sullurpet to Chennai cab fare, Sullurupeta to MAA airport taxi, Sullurupeta drop taxi, Sullurupeta cab near me, Sri City to Chennai airport cab"
         />
-
-        <meta property="og:title" content="Sullurupeta Taxi ₹3,500 | Chennai Airport, Sri City Cab 24/7" />
-        <meta
-          property="og:description"
-          content="Sullurupeta cab to Chennai Airport ₹3,500, Sri City, Tirupati, Pulicat, ISRO SHAR. 24/7 sedan/SUV. WhatsApp instant book."
-        />
+        <meta property="og:title" content={SULLURUPETA_META.title} />
+        <meta property="og:description" content={SULLURUPETA_META.description} />
         <meta property="og:url" content={PAGE_URL} />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
         <meta property="og:site_name" content="City Cabs Chennai" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Sullurupeta Taxi ₹3,500 | Chennai Airport Cab 24/7" />
-        <meta name="twitter:description" content="24/7 drop taxi from Sullurupeta to Chennai Airport ₹3,500. WhatsApp 84282 97982." />
+        <meta name="twitter:title" content={SULLURUPETA_META.title} />
+        <meta name="twitter:description" content={SULLURUPETA_META.description} />
         <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
 
         <script type="application/ld+json">{serializeGraph(schemaGraph)}</script>
@@ -300,7 +298,7 @@ const Sullurupeta = () => {
           breadcrumbs={[{ label: "Locations", href: "/locations" }, { label: "Sullurupeta" }]}
           shareUrl={PAGE_URL}
           shareTitle="Sullurupeta Taxi & Chennai Airport Cab"
-          shareDescription="Trusted Sullurupeta cab service for Chennai Airport, Sri City, Tirupati & ISRO SHAR. 24/7."
+          shareDescription={SULLURUPETA_META.description}
         />
 
         <main>
@@ -330,6 +328,34 @@ const Sullurupeta = () => {
                   </Link>
                 </Button>
               </div>
+            </div>
+          </section>
+
+          {/* AI Direct Answer — canonical corridor facts, first content after the hero */}
+          <section id="direct-answer" data-aeo-direct-answer="" className="container px-4 pt-8" aria-labelledby="direct-answer-heading">
+            <h2 id="direct-answer-heading" className="text-2xl font-bold mb-4">Sullurupeta to Chennai Central &amp; Chennai Airport — distance, time and fare</h2>
+            <div className="grid md:grid-cols-2 gap-4">
+              {[SULLURUPETA_CENTRAL, SULLURUPETA_AIRPORT].map((leg) => (
+                <Card key={leg.routeId}>
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-lg">Sullurupeta → {leg.destinationFullName}</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <p className="speakable-answer">{leg.directAnswer}</p>
+                    <ul className="text-sm space-y-1">
+                      <li><strong>Distance:</strong> {leg.distanceKm} km</li>
+                      <li><strong>Travel time:</strong> approximately {leg.durationDisplay}</li>
+                      <li><strong>Route:</strong> {leg.route}</li>
+                      {SULLURUPETA_VEHICLES.map((v) => (
+                        <li key={v.key}><strong>{v.label}:</strong> {inr(leg.fares[v.key])} one-way, all-inclusive</li>
+                      ))}
+                      {leg.orrOption ? (
+                        <li><strong>Optional ORR:</strong> from {leg.orrOption.entryPoint}, additional charge {leg.orrOption.additionalChargeDisplay} — not included in the base fare</li>
+                      ) : null}
+                    </ul>
+                  </CardContent>
+                </Card>
+              ))}
             </div>
           </section>
 
@@ -398,28 +424,24 @@ const Sullurupeta = () => {
               <CardContent className="space-y-4">
                 <div className="bg-primary/10 p-4 rounded-lg">
                   <ul className="space-y-2">
-                    <li className="flex items-start gap-2"><MapPin className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" /><span><strong>Distance:</strong> 85 km via NH-16 South</span></li>
-                    <li className="flex items-start gap-2"><Clock className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" /><span><strong>Travel time:</strong> 1h 45m – 2h 15m</span></li>
-                    <li className="flex items-start gap-2"><Car className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" /><span><strong>Drop fare:</strong> Sedan ₹3,500 · SUV ₹4,500 · Innova Crysta ₹5,500</span></li>
+                    <li className="flex items-start gap-2"><MapPin className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" /><span><strong>Distance:</strong> {SULLURUPETA_AIRPORT.distanceKm} km · {SULLURUPETA_AIRPORT.route}</span></li>
+                    <li className="flex items-start gap-2"><Clock className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" /><span><strong>Travel time:</strong> approximately {SULLURUPETA_AIRPORT.durationDisplay}</span></li>
+                    <li className="flex items-start gap-2"><Car className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" /><span><strong>One-way all-inclusive fare:</strong> {SULLURUPETA_VEHICLES.map((v) => `${v.label} ${inr(SULLURUPETA_AIRPORT.fares[v.key])}`).join(" · ")}</span></li>
                   </ul>
                 </div>
 
-                <h3 className="font-semibold text-lg text-primary">Route Option 1 – NH-16 + Chennai Outer Ring Road (ORR) – Recommended</h3>
+                <h3 className="font-semibold text-lg text-primary">Primary route – City route via NH-16</h3>
                 <p style={{ textAlign: "justify" }}>
-                  This is the fastest and most-used route. From Sullurpet town we enter NH-16 South, cross the AP–TN border at Tada (12 km), pay the <strong>Tada toll plaza</strong> (~₹110 sedan), continue through Gummidipoondi, Ponneri and Periyapalayam. At Tiruvallur Junction we take the Chennai <strong>Outer Ring Road (ORR)</strong> via Nemilichery and exit at the Airport Approach Road. This avoids inner-city Chennai traffic entirely and is preferred for early-morning and late-night flights.
+                  The standard Airport transfer runs from Sullurpet on NH-16 South, crossing the AP–TN border at Tada and continuing through Gummidipoondi and the city route to Chennai International Airport (MAA). The all-inclusive fare covers toll, permit, GST and driver charges.
                 </p>
 
-                <h3 className="font-semibold text-lg text-primary">Route Option 2 – NH-16 + Inner Ring Road / Anna Nagar</h3>
+                <h3 className="font-semibold text-lg text-primary">Optional – ORR route from {ORR_OPTION.entryPoint}</h3>
                 <p style={{ textAlign: "justify" }}>
-                  Recommended when the passenger also needs a drop in Chennai Central, Egmore, T. Nagar or Anna Nagar before the airport. Same NH-16 corridor until Redhills, then Inner Ring Road via Padi → Anna Nagar → Vadapalani → 100-Feet Road → Airport. Adds approximately 25 minutes vs ORR but eliminates a separate inner-city leg.
+                  {ORR_OPTION.description} This option is not mandatory and is not part of the base fare — it applies only when you choose it.
                 </p>
 
-                <h3 className="font-semibold text-lg text-primary">Toll plazas en route</h3>
-                <ul className="list-disc pl-6 space-y-1">
-                  <li>Surutapalli / Tada toll plaza – NH-16</li>
-                  <li>Nallur toll plaza – Periyapalayam stretch</li>
-                  <li>Vanagaram toll plaza – Chennai ORR (only on Option 1)</li>
-                </ul>
+                <h3 className="font-semibold text-lg text-primary">Going to Chennai Central instead?</h3>
+                <p style={{ textAlign: "justify" }}>{SULLURUPETA_CENTRAL.directAnswer}</p>
 
                 <h3 className="font-semibold text-lg text-primary">Sedan options (4 passengers + 2 bags)</h3>
                 <p>{sedans.join(" · ")}</p>
@@ -535,7 +557,7 @@ const Sullurupeta = () => {
                 <p><Train className="inline h-4 w-4 mr-1" /><strong>Railway:</strong> Sullurpet (SPE) is on the Chennai–Vijayawada Howrah main line. Important trains: Sapthagiri Express (06:25), Charminar Express (18:30), Pinakini Express (16:15), Tirumala Express, and several Chennai–Tirupati Memu services.</p>
                 <p><Bus className="inline h-4 w-4 mr-1" /><strong>Road:</strong> APSRTC and TNSTC intercity buses halt at the Sullurpet RTC bus stand on NH-16. Direct buses to Chennai (CMBT), Tirupati, Nellore, Vijayawada, Bangalore and Hyderabad.</p>
                 <p><Ship className="inline h-4 w-4 mr-1" /><strong>Sea:</strong> Nearest port is Krishnapatnam Port (60 km north) — a major deep-water cargo port. Chennai Port and Kamarajar Port (Ennore) are 95–105 km south.</p>
-                <p><Plane className="inline h-4 w-4 mr-1" /><strong>Air:</strong> Chennai International Airport (MAA) at 85 km is the primary international gateway. Tirupati Airport (TIR) is 75 km away with daily flights to Bangalore, Hyderabad and Delhi.</p>
+                <p><Plane className="inline h-4 w-4 mr-1" /><strong>Air:</strong> Chennai International Airport (MAA), 95 km away (about 3 hours by road), is the primary international gateway. Tirupati Airport (TIR) is 75 km away with daily flights to Bangalore, Hyderabad and Delhi.</p>
               </CardContent>
             </Card>
 

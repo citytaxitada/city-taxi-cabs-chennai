@@ -5,7 +5,6 @@ import {
   resolveLocalityTokens,
 } from "@/data/localityAirportFacts";
 import { AIRPORT_SLABS } from "@/lib/pricing";
-import { reverseRouteMap } from "@/data/reverseRouteContent";
 
 // Pages covered by the 10-page commercial truth sync.
 const SYNCED = [
@@ -70,19 +69,5 @@ describe("locality airport facts are canonical", () => {
     const ecr = chennaiLocalities.find((l) => l.slug === "ecr")!;
     const f = getLocalityAirportFacts(ecr.name, ecr.latitude, ecr.longitude, "ecr");
     expect(f.answer).toMatch(/Thiruvanmiyur/i);
-  });
-});
-
-describe("Sullurupeta → Chennai source conflict is still unresolved", () => {
-  // Requirement 6 of the truth sync: do NOT pick a figure without
-  // owner-confirmed data. This test documents the conflict so it cannot be
-  // silently "fixed" by guessing; update it when the owner confirms.
-  it("records the conflicting distance and SUV fare sources", () => {
-    const r = reverseRouteMap["sullurupeta-to-chennai-taxi"];
-    expect(r).toBeTruthy();
-    const blob = JSON.stringify(r);
-    const hasEightyFive = /85\s?km/.test(blob);
-    const hasEighty = /\b80\s?km/.test(blob);
-    expect(hasEightyFive || hasEighty).toBe(true);
   });
 });

@@ -31,6 +31,12 @@
 import { allRoutes, type RouteInfo } from "./allRoutes";
 import { businessFacts } from "./businessFacts";
 import { calculateFare, type FareVehicle } from "../lib/pricing";
+import {
+  SULLURUPETA_CENTRAL,
+  SULLURUPETA_AIRPORT,
+  SULLURUPETA_CONFIRMED_AT,
+  SULLURUPETA_EVIDENCE,
+} from "./sullurupetaFacts";
 
 // ─── Types ──────────────────────────────────────────────────────────────────
 
@@ -298,6 +304,26 @@ export const PUBLISHED_PINS: Record<
     sedan: { fare: 4200, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
     suv: { fare: 6600, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
   },
+  // ── Sullurupeta corridor (owner-confirmed 2026-10-01) ──────────────────
+  // Values come from src/data/sullurupetaFacts.ts — never literals here.
+  // Innova (₹5,000) has no FareVehicle class; pinnedFare.ts resolves it from
+  // the same source.
+  SULLURUPETA_CHENNAI_CENTRAL: {
+    sedan: { fare: SULLURUPETA_CENTRAL.fares.sedan, verifiedAt: SULLURUPETA_CONFIRMED_AT, evidence: SULLURUPETA_EVIDENCE },
+    suv: { fare: SULLURUPETA_CENTRAL.fares.suv, verifiedAt: SULLURUPETA_CONFIRMED_AT, evidence: SULLURUPETA_EVIDENCE },
+    crysta: { fare: SULLURUPETA_CENTRAL.fares.crysta, verifiedAt: SULLURUPETA_CONFIRMED_AT, evidence: SULLURUPETA_EVIDENCE },
+  },
+  SULLURUPETA_AIRPORT: {
+    sedan: { fare: SULLURUPETA_AIRPORT.fares.sedan, verifiedAt: SULLURUPETA_CONFIRMED_AT, evidence: SULLURUPETA_EVIDENCE },
+    suv: { fare: SULLURUPETA_AIRPORT.fares.suv, verifiedAt: SULLURUPETA_CONFIRMED_AT, evidence: SULLURUPETA_EVIDENCE },
+    crysta: { fare: SULLURUPETA_AIRPORT.fares.crysta, verifiedAt: SULLURUPETA_CONFIRMED_AT, evidence: SULLURUPETA_EVIDENCE },
+  },
+};
+
+/** Owner-published durations (minutes) for pinned routes. */
+export const PUBLISHED_DURATIONS_MIN: Record<string, number> = {
+  SULLURUPETA_CHENNAI_CENTRAL: SULLURUPETA_CENTRAL.durationMinutes,
+  SULLURUPETA_AIRPORT: SULLURUPETA_AIRPORT.durationMinutes,
 };
 
 /** Owner confirmation stamp for the city-origin Chennai → Tirupati SUV fare. */
@@ -345,6 +371,10 @@ export const PUBLISHED_DISTANCES: Record<string, number> = {
   GUMMIDIPOONDI_SULLURUPETA_SPE: 32,
   GUMMIDIPOONDI_TIRUPATI: 114,
   GUMMIDIPOONDI_TIRUMALA: 134,
+  // Owner-confirmed 2026-10-01 — Central and Airport are DISTINCT distances.
+  SULLURUPETA_CHENNAI_CENTRAL: SULLURUPETA_CENTRAL.distanceKm,
+  SULLURUPETA_AIRPORT: SULLURUPETA_AIRPORT.distanceKm,
+  CHENNAI_SULLURUPETA: SULLURUPETA_CENTRAL.distanceKm,
 };
 
 /** All-inclusive published fares carry no extra charge lines. */
@@ -369,6 +399,9 @@ export const ALL_INCLUSIVE_ROUTES = new Set([
   "MAS_SRI_CITY",
   "CBMT_SRI_CITY",
   "KILAMBAKKAM_SRI_CITY",
+  // Owner-confirmed 2026-10-01 — Sullurupeta corridor.
+  "SULLURUPETA_CHENNAI_CENTRAL",
+  "SULLURUPETA_AIRPORT",
 ]);
 
 /**
@@ -402,6 +435,8 @@ export const PUBLISHED_FIXED_ONE_WAY_ROUTES = new Set([
   "MAS_SRI_CITY",
   "CBMT_SRI_CITY",
   "KILAMBAKKAM_SRI_CITY",
+  "SULLURUPETA_CHENNAI_CENTRAL",
+  "SULLURUPETA_AIRPORT",
 ]);
 
 export const pricingModelFor = (routeId: string): PricingModel =>

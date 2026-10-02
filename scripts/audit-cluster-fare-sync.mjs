@@ -29,13 +29,13 @@ const SURFACES = [
 const RETIRED = [
   ["₹3,400 sedan", "Sullurupeta → MAA sedan is ₹3,500"],
   ["₹5,800", "Sullurupeta → MAA SUV is ₹4,500"],
-  ["₹2,600 sedan", "Sullurupeta → Chennai sedan is ₹3,200"],
+  ["₹2,600 sedan", "Sullurupeta → Chennai Central sedan is ₹3,500"],
   ["₹2,900 sedan", "Sullurupeta → MAA sedan is ₹3,500"],
   ["15 km south of Sri City", "Sullurupeta is 25 km from Sri City"],
   ["15 km south of Sullurupeta", "Sri City is 25 km north of Sullurupeta"],
   ["Sullurupeta, 15 km", "Sullurupeta is 25 km from Sri City"],
-  [" 80 km corridor", "Sullurupeta ↔ Chennai corridor is 85 km"],
-  ["80 km, 2-hour", "Sullurupeta ↔ Chennai corridor is 85 km"],
+  [" 80 km corridor", "Sullurupeta → Chennai Central is 85 km; Airport is 95 km"],
+  ["80 km, 2-hour", "Sullurupeta → Chennai Central is 85 km; Airport is 95 km"],
   ["Sullurupeta (15 km)", "Sullurupeta is 25 km from Sri City"],
 ];
 

@@ -128,10 +128,11 @@ export const allRoutes: RouteInfo[] = [
     to: 'Sullurupeta',
     distance: 85,
     distanceDisplay: '85 km',
-    duration: '2 hours',
+    duration: '3 hours',
     destinationType: 'city',
-    sedanFare: { min: 3200, max: 3700 },
-    suvFare: { min: 4500, max: 5500 },
+    // Owner-confirmed 2026-10-01 fixed one-way fares (src/data/sullurupetaFacts.ts).
+    sedanFare: { min: 3500, max: 3500 },
+    suvFare: { min: 4500, max: 4500 },
     maxiCabFare: { min: 11500, max: 14000 },
     hasDetailedInfo: true
   },

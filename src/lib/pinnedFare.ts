@@ -8,6 +8,7 @@
 
 import { PUBLISHED_PINS, PUBLISHED_DISTANCES, ALL_INCLUSIVE_ROUTES } from "@/data/canonicalFacts";
 import { normalizeVehicle, type FareVehicle } from "@/lib/pricing";
+import { SULLURUPETA_LEGS, sullurupetaVehicleFor } from "@/data/sullurupetaFacts";
 
 const AIRPORT = /chennai\s*(international\s*)?airport|\bmaa\b|meenambakkam/i;
 const GUMMIDIPOONDI = /gummidi\s*poondi|gummidipundi/i;
@@ -35,6 +36,11 @@ const ROUTE_MATCHERS: Array<{ routeId: string; a: RegExp; b: RegExp }> = [
   { routeId: "GUMMIDIPOONDI_PONNERI", a: GUMMIDIPOONDI, b: /ponneri/i },
   { routeId: "GUMMIDIPOONDI_NELLORE", a: GUMMIDIPOONDI, b: /nellore/i },
   { routeId: "GUMMIDIPOONDI_CHENNAI", a: GUMMIDIPOONDI, b: /chennai/i },
+
+  // Sullurupeta corridor (owner-confirmed 2026-10-01). Airport before Central;
+  // the SPE station pin above is Gummidipoondi-origin only.
+  { routeId: "SULLURUPETA_AIRPORT", a: SULLURUPETA, b: AIRPORT },
+  { routeId: "SULLURUPETA_CHENNAI_CENTRAL", a: SULLURUPETA, b: MAS },
 
   // Chennai terminal ↔ Sri City — before generic Chennai matchers.
   { routeId: "MAS_SRI_CITY", a: MAS, b: SRI_CITY },
@@ -95,6 +101,15 @@ export function pinnedFareFor(
   if (st && st !== "outstation_oneway" && st !== "airport_transfer") return null;
   const routeId = pinnedRouteIdFor(from, to);
   if (!routeId) return null;
+  const leg = SULLURUPETA_LEGS.find((l) => l.routeId === routeId);
+  if (leg) {
+    return {
+      routeId,
+      total: leg.fares[sullurupetaVehicleFor(vehicleType)],
+      distanceKm: leg.distanceKm,
+      allInclusive: leg.allInclusive,
+    };
+  }
   const vehicle = normalizeVehicle(vehicleType) as FareVehicle;
   const pin = PUBLISHED_PINS[routeId]?.[vehicle];
   if (!pin) return null;

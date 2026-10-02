@@ -1,3 +1,4 @@
+import { SULLURUPETA_CENTRAL, SULLURUPETA_AIRPORT, SULLURUPETA_FAQS, SULLURUPETA_VEHICLES } from "./sullurupetaFacts";
 // Reverse-direction route content (origin → Chennai).
 // Mirrors routeContent.ts but for inbound trips from satellite cities INTO Chennai.
 // Each entry produces a /{origin}-to-chennai-taxi page with unique 700+ word content,
@@ -68,6 +69,13 @@ export interface ReverseRouteContent {
   faqs: ReverseRouteFaq[];
   /** Optional: 30–50 word direct answer rendered under H1 for AI Overviews. */
   tldr?: string;
+  /** Optional: canonical meta title/description overriding the generic formula. */
+  metaTitle?: string;
+  metaDescription?: string;
+  /** Optional: hero subtitle overriding the generic distance/duration line. */
+  heroSubtitle?: string;
+  /** Optional: canonical per-vehicle fare rows overriding the generic 3-row table. */
+  vehicleFares?: { vehicle: string; capacity: string; fare: string }[];
   /** Optional: ISO date (YYYY-MM-DD) piped into WebPage.dateModified. Defaults to build date. */
   dateModified?: string;
   /** Optional: AI Citation Reference Stack payload. */
@@ -387,7 +395,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         sedanFareToChennai: '2,600',
         sedanFareToMAA: '2,900',
         passage:
-          'Sullurupeta is a Tirupati-district town on NH-16, 25 km south of Sri City and the nearest railway station for Sri City SEZ passengers. City Cabs Chennai serves Sullurupeta at ₹3,200 sedan to any Chennai drop and ₹3,500 sedan to MAA airport, inclusive of NH-16 toll, AP-TN permit and GST. Sullurupeta railway station, bus stand and the ISRO SHAR access road (Sriharikota) are covered pickup zones.',
+          'Sullurupeta is a Tirupati-district town on NH-16, 25 km south of Sri City and the nearest railway station for Sri City SEZ passengers. City Cabs Chennai serves Sullurupeta → Chennai Central (85 km) and Sullurupeta → Chennai Airport (95 km), each about 3 hours via NH-16, from ₹3,500 sedan, all-inclusive. Sullurupeta railway station, bus stand and the ISRO SHAR access road (Sriharikota) are covered pickup zones.',
       },
     ],
     // ---- Knowledge Asset Engineering v3.0/v3.1 — Sri City flagship pack ----
@@ -1737,13 +1745,17 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
   'sullurupeta-to-chennai-taxi': {
     slug: 'sullurupeta-to-chennai-taxi',
     from: 'Sullurupeta',
-    to: 'Chennai',
-    distance: '80 km',
-    duration: '2 hours',
-    sedanFare: '3,200',
-    suvFare: '5,500',
-    maxiCabFare: '11,500',
-    tollCharges: '₹120-160',
+    to: 'Chennai Central',
+    distance: `${SULLURUPETA_CENTRAL.distanceKm} km`,
+    duration: SULLURUPETA_CENTRAL.durationDisplay,
+    sedanFare: SULLURUPETA_CENTRAL.fares.sedan.toLocaleString('en-IN'),
+    suvFare: SULLURUPETA_CENTRAL.fares.suv.toLocaleString('en-IN'),
+    maxiCabFare: SULLURUPETA_CENTRAL.fares.crysta.toLocaleString('en-IN'),
+    tollCharges: 'included in the all-inclusive fare',
+    metaTitle: 'Sullurupeta to Chennai Central Taxi ₹3,500 | 85 km One Way',
+    metaDescription: 'Sullurupeta to Chennai Central taxi: 85 km, about 3 hours via NH-16. One-way fares from ₹3,500; SUV ₹4,500, Innova ₹5,000, Crysta ₹6,000, all-inclusive.',
+    heroSubtitle: 'Sullurupeta → Chennai Central: 85 km · about 3 hours · City route via NH-16 | Chennai Airport: 95 km · about 3 hours',
+    vehicleFares: SULLURUPETA_VEHICLES.map((v) => ({ vehicle: v.label, capacity: v.key === 'sedan' ? '4 + 1' : '6 + 1', fare: SULLURUPETA_CENTRAL.fares[v.key].toLocaleString('en-IN') })),
     forwardSlug: 'chennai-to-sullurupeta-taxi',
     pickupZones: [
       'Sullurupeta town centre and bus stand',
@@ -1756,14 +1768,14 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
     ],
     highlights: [
       'Door-to-door Sullurupeta town and ISRO SHAR perimeter pickup',
-      'Chennai airport (MAA) drop in 90–110 minutes',
+      'Chennai Airport (MAA): 95 km · about 3 hours · optional ORR from Nallur Toll Plaza (up to ₹400)',
       'Pulicat Lake birdwatcher day trip extensions',
       'Flat all-inclusive fare with GST receipt',
       'Late-night/early-morning 24×7 service',
       'Multilingual drivers (Tamil, Telugu, English) for ISRO visitors',
     ],
     routeDescription:
-      'Book a Sullurupeta to Chennai taxi for an 85 km, 2-hour drive via NH-16. Sullurupeta is the gateway town for ISRO\'s Satish Dhawan Space Centre (SDSC SHAR) on Sriharikota island and a popular base for Pulicat Lake birdwatching. Our cabs offer door-to-door pickup from the town centre, railway station, the SHAR perimeter road and nearby Tada and Sri City SEZ addresses. Most travelers head to Chennai International Airport (MAA), OMR, T-Nagar, Anna Nagar, or the Central and Egmore railway stations. Sedan ₹3,200, SUV ₹4,500, Tempo Traveller ₹11,500 — all-inclusive of toll, GST and driver bata. We also handle Sullurupeta day trips to Chennai for ISRO families, Pulicat Lake tourists and Sriharikota launch-viewing visitors.',
+      `${SULLURUPETA_CENTRAL.directAnswer} Sullurupeta is the gateway town for ISRO's Satish Dhawan Space Centre (SDSC SHAR) on Sriharikota island and a popular base for Pulicat Lake birdwatching. Pickup is door-to-door from the town centre, railway station, the SHAR perimeter road and nearby Tada and Sri City SEZ addresses. ${SULLURUPETA_AIRPORT.directAnswer}`,
     bestTimeToTravel:
       'Pre-dawn (04:00–06:00) and mid-morning (10:30–12:00) are fastest. Avoid 08:00–10:00 and 17:30–20:00 Chennai-side peaks. Pulicat Lake birdwatching season is November to February — combine with a Chennai drop for a productive day trip.',
     popularStops: [
@@ -1774,115 +1786,55 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       'Ponneri checkpost',
       'Madhavaram Chennai entry',
     ],
-    faqs: [
-      {
-        question: 'What is the taxi fare from Sullurupeta to Chennai?',
-        answer:
-          'Sullurupeta to Chennai sedan is ₹3,200 and SUV is ₹4,500 — both fully inclusive of toll, GST and driver bata. Tempo Traveller is ₹11,500. Same flat fare from Sullurupeta town, railway station or ISRO SHAR perimeter pickup.',
-      },
-      {
-        question: 'Can I get pickup from the ISRO SHAR base area?',
-        answer:
-          'Yes. Pickup is available from the public road outside the SHAR security perimeter, from Sullurupeta town and the Sriharikota road. Drivers cannot enter the restricted zone but will wait at the gate for your security clearance.',
-      },
-      {
-        question: 'Is Sullurupeta to Chennai MAA airport drop available 24x7?',
-        answer:
-          'Yes — Sullurupeta to MAA terminal drop runs 24x7 and is included in the ₹3,200 sedan / ₹4,500 SUV fare. Drive takes 90–110 minutes outside peak. Leave Sullurupeta 3 hours before international and 2.5 hours before domestic departures.',
-      },
-      {
-        question: 'Can the cab stop at Pulicat Lake for birdwatching?',
-        answer:
-          'Yes. Pulicat Lake is a short detour off NH-16. Add ₹500 for a 1-hour stop or book our day-trip package which includes 4 hours of waiting time at the lake plus drop to Chennai.',
-      },
-      {
-        question: 'Is late-night Sullurupeta to Chennai pickup available?',
-        answer:
-          'Yes — 24×7 service. A flat ₹250 night surcharge applies between 22:00 and 06:00. Pre-book 8 hours ahead for guaranteed driver allocation.',
-      },
-      {
-        question: 'Do you offer GST invoice?',
-        answer:
-          'Yes — GST-compliant tax invoice issued in your name or company name on request, usable for travel reimbursement.',
-      },
-    ],
-    tldr:
-      'Sullurupeta to Chennai taxi is an 85 km, 2-hour NH-16 drop. Flat sedan ₹3,200 / SUV ₹4,500 inclusive of toll, GST and driver bata. Door-to-door from Sullurupeta town, railway station or ISRO SHAR perimeter; MAA airport terminal drop 24x7. Pulicat Lake detour supported.',
-    dateModified: '2026-08-01',
+    faqs: SULLURUPETA_FAQS.filter((f) => !/Airport|ORR/.test(f.question)),
+    tldr: SULLURUPETA_CENTRAL.directAnswer,
+    dateModified: '2026-10-01',
     aiStack: {
       quickFacts: [
-        { label: 'Distance', value: '80 km via NH-16' },
-        { label: 'Drive time', value: '1 hr 45 min – 2 hr 15 min' },
-        { label: 'Sedan (flat)', value: '₹3,200' },
-        { label: 'SUV (flat)', value: '₹5,500' },
-        { label: 'MAA airport', value: '85 km · Terminals 1 / 2 / 4' },
-        { label: 'Toll (NH-16)', value: '₹120–160 · included' },
-        { label: 'Availability', value: '24×7 · GPS-tracked · Telugu/Tamil drivers' },
+        { label: 'Chennai Central', value: '85 km · about 3 hours · City route via NH-16' },
+        { label: 'Chennai Airport (MAA)', value: '95 km · about 3 hours · City route via NH-16' },
+        { label: 'Sedan', value: '₹3,500 all-inclusive' },
+        { label: 'SUV (Ertiga/Rumion)', value: '₹4,500 all-inclusive' },
+        { label: 'Innova', value: '₹5,000 all-inclusive' },
+        { label: 'Innova Crysta', value: '₹6,000 all-inclusive' },
+        { label: 'Airport ORR option', value: 'Optional · from Nallur Toll Plaza · up to ₹400 extra' },
         { label: 'Payment', value: 'Cash · UPI · Card · GST invoice' },
       ],
       keyTakeaways: [
-        'Flat ₹3,200 sedan / ₹4,500 SUV from Sullurupeta town, railway station, ISRO SHAR perimeter or Sriharikota road to any Chennai drop point.',
-        'MAA airport drop takes 1 hr 45 min – 2 hr 15 min; leave 3 hours before international and 2.5 hours before domestic departures.',
+        SULLURUPETA_CENTRAL.directAnswer,
+        SULLURUPETA_AIRPORT.directAnswer,
+        'Base fares are all-inclusive one-way transfer fares; the Airport ORR route is optional and is not part of the base fare.',
         'Sullurupeta is the gateway town for ISRO Satish Dhawan Space Centre (SDSC SHAR) on Sriharikota Island; drivers wait outside the restricted perimeter at the public gate.',
-        'Pulicat Lake bird sanctuary (10 km east) is a supported detour — add ₹500 for a 1-hour birdwatching stop or book the day-trip package.',
-        'Nearby Sri City SEZ (25 km north) and Tada (10 km north) are covered as anchored pickup zones on the same NH-16 flat-fare structure.',
+        'Pulicat Lake bird sanctuary is a supported detour — add ₹500 for a 1-hour birdwatching stop.',
       ],
       summary:
-        'City Cabs Chennai runs a 24×7 flat-fare drop taxi between Sullurupeta (Tirupati district, Andhra Pradesh) and Chennai via NH-16. The 85 km corridor connects Sullurupeta town, ISRO SDSC SHAR gateway and Pulicat Lake to Chennai International Airport (MAA), OMR IT corridor and the Central/Egmore railway stations. Sedan is ₹3,200, SUV ₹4,500 and Tempo Traveller ₹11,500 — fully inclusive of AP-TN inter-state permit, toll, GST and driver bata. Bookings confirm in 15–30 minutes.',
+        `City Cabs Chennai runs fixed one-way transfers from Sullurupeta (Tirupati district, Andhra Pradesh). ${SULLURUPETA_CENTRAL.directAnswer} ${SULLURUPETA_AIRPORT.directAnswer}`,
       checklist: [
         'Note the exact pickup point — town centre, railway station, SHAR gate or Sriharikota road.',
         'For ISRO SHAR visits, arrange your security pass ahead — drivers cannot enter the restricted zone.',
         'Share your flight number — flight monitoring is available for applicable pre-booked airport bookings.',
-        'For 22:00–06:00 pickups budget a flat ₹250 night surcharge.',
         'Combine with Pulicat Lake (Nov–Feb bird season) or Sri City SEZ pickup on the same trip at no extra charge.',
         'Request a GST invoice at booking time if you need corporate reimbursement.',
       ],
     },
     airportSection: {
-      distance: '85 km',
-      duration: '1 hr 45 min – 2 hr 15 min',
-      sedanFare: '3,500',
-      suvFare: '4,500',
-      passage:
-        'Sullurupeta to Chennai International Airport (MAA) is 85 km via NH-16 south — crossing the AP-TN border at Tada, joining the Outer Ring Road (ORR) at Madhavaram and exiting on GST Road to the airport. Door-to-door drive time is 1 hr 45 min – 2 hr 15 min outside peak. City Cabs Chennai charges a flat ₹3,500 sedan and ₹4,500 SUV, inclusive of inter-state permit, toll, GST and driver bata. Drivers carry e-permits to clear the AP-TN border in under 5 minutes and use flight monitoring on applicable pre-booked bookings for Terminal 1 / Terminal 4 (Domestic) and Terminal 2 (International).',
+      distance: `${SULLURUPETA_AIRPORT.distanceKm} km`,
+      duration: SULLURUPETA_AIRPORT.durationDisplay,
+      sedanFare: SULLURUPETA_AIRPORT.fares.sedan.toLocaleString('en-IN'),
+      suvFare: SULLURUPETA_AIRPORT.fares.suv.toLocaleString('en-IN'),
+      passage: SULLURUPETA_AIRPORT.directAnswer,
       terminals: [
         { terminal: 'Terminal 1 (T1)', use: 'Domestic departures (IndiGo, Air India Express, Akasa, SpiceJet)' },
         { terminal: 'Terminal 2 (T2)', use: 'International departures and arrivals (Anna International Terminal)' },
         { terminal: 'Terminal 4 (T4)', use: 'Domestic departures and arrivals' },
       ],
       buffers: {
-        international: 'Leave Sullurupeta 3 hr 30 min before international departure (2 hr 15 min drive + border + 1 hr check-in / immigration).',
-        domestic: 'Leave Sullurupeta 3 hours before domestic departure (2 hr drive + 60 min check-in / security).',
+        international: 'Allow about 3 hours of driving plus international check-in and immigration time when planning your Sullurupeta departure.',
+        domestic: 'Allow about 3 hours of driving plus domestic check-in and security time when planning your Sullurupeta departure.',
       },
       approachRoute:
-        'NH-16 south → Tada AP-TN border → Sri City SEZ bypass → Gummidipoondi → Madhavaram → Outer Ring Road (ORR) west → Nemilichery → GST Road → Airport Approach Road. Fastest 22:00–08:00.',
-      faqs: [
-        {
-          question: 'How much does a Sullurupeta to Chennai Airport taxi cost?',
-          answer:
-            'Sullurupeta to MAA airport is ₹3,500 sedan (Swift Dzire, Etios) and ₹4,500 SUV (Ertiga / Innova) — fully inclusive of AP-TN inter-state permit, NH-16 toll, GST, driver bata and terminal parking. No surge; fare is fixed at booking.',
-        },
-        {
-          question: 'How long does the Sullurupeta to MAA drive take?',
-          answer:
-            '1 hr 45 min – 2 hr 15 min outside rush hour via NH-16 and Chennai Outer Ring Road (ORR). Pre-dawn drives (04:00–06:00) often finish in 100 minutes. Add 30–45 minutes during 08:30–10:30 and 17:30–20:00 peaks.',
-        },
-        {
-          question: 'Which MAA terminal will the driver drop me at?',
-          answer:
-            'Share your PNR or airline. City Cabs drops at Terminal 1 or Terminal 4 for domestic flights and at Terminal 2 (Anna International Terminal) for international flights. For arrivals, follow the current airport pickup instructions provided for West MLCP (terminals are connected to West MLCP and cab service counters are near its ground-floor entrance); PRM and senior-citizen passengers may continue to be picked up at the arrival kerb.',
-        },
-        {
-          question: 'Is the AP-TN inter-state permit already included?',
-          answer:
-            'Yes. The e-permit for crossing from Andhra Pradesh (Tirupati district) into Tamil Nadu at Tada border is pre-arranged and included in the quoted fare. Border clearance takes under 5 minutes with no additional charge to you.',
-        },
-        {
-          question: 'Can I pick up ISRO SHAR visitors and drop at MAA?',
-          answer:
-            'Yes. Pickup is available from the SHAR public gate on the Sullurupeta–Sriharikota road once your visitor pass is cleared. Drivers wait outside the restricted zone and drive you directly to MAA on the same flat ₹3,500 sedan / ₹4,500 SUV fare.',
-        },
-      ],
+        'Primary: City route via NH-16 (95 km, about 3 hours). Optional: ORR route from Nallur Toll Plaza to avoid heavy city traffic, additional charge up to ₹400.',
+      faqs: SULLURUPETA_FAQS.filter((f) => /Airport|ORR/.test(f.question)),
     },
     nearbyCoverage: [
       {
@@ -1938,7 +1890,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         facts: [
           { label: 'Border point', value: 'Tada, NH-16' },
           { label: 'Typical clearance', value: 'Under 5 minutes with e-permit' },
-          { label: 'Permit cost', value: 'Included in the flat fare' },
+          { label: 'Permit cost', value: 'Included in the all-inclusive fare' },
           { label: 'Documents', value: 'Driver carries permit; passenger needs none' },
         ],
       },
@@ -1946,12 +1898,11 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         id: 'when-to-leave',
         heading: 'When should you leave Sullurupeta for Chennai?',
         answer:
-          'Leave between 04:00 and 06:00 for the fastest run — Sullurupeta to MAA takes about 100 minutes in that window. The same trip started after 08:30 routinely crosses 2 hr 15 min because of Redhills–Madhavaram congestion at the Chennai entry.',
+          'Plan on approximately 3 hours from Sullurupeta to either Chennai Central (85 km) or Chennai Airport (95 km) via the City route/NH-16. Early departures avoid Redhills–Madhavaram congestion; for the Airport, the optional ORR route from Nallur Toll Plaza (up to ₹400 extra) avoids heavy city traffic.',
         facts: [
-          { label: 'Fastest window', value: '04:00–06:00 · ~1 hr 40 min to MAA' },
+          { label: 'Planned drive time', value: 'About 3 hours to Central or Airport' },
           { label: 'Slowest window', value: '08:00–10:00 and 17:30–20:30' },
-          { label: 'International flight', value: 'Leave 3 hr 30 min before departure' },
-          { label: 'Domestic flight', value: 'Leave 3 hr before departure' },
+          { label: 'Airport traffic option', value: 'Optional ORR from Nallur Toll Plaza · up to ₹400' },
         ],
       },
       {
@@ -1960,7 +1911,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         answer:
           'Sri Chengalamma Parameswari Temple in Sullurupeta is a regional pilgrimage centre on the Kalangi river, drawing large crowds on Fridays, during Amavasya and at the annual jatara. Chennai pilgrims typically book a round trip with 2–3 hours of waiting rather than a one-way drop.',
         facts: [
-          { label: 'From Chennai', value: '80 km · about 2 hours via NH-16' },
+          { label: 'From Chennai Central', value: '85 km · about 3 hours via NH-16' },
           { label: 'Peak days', value: 'Fridays, Amavasya, annual jatara' },
           { label: 'Recommended booking', value: 'Round trip with waiting, not one-way' },
           { label: 'Parking', value: 'Drop near the temple street; vehicle waits at the town lot' },
@@ -1993,12 +1944,12 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         id: 'cost-breakdown',
         heading: 'What is included in the Sullurupeta to Chennai fare?',
         answer:
-          'The flat fare covers NH-16 toll, the AP-TN inter-state permit, GST and driver bata. Sedan is ₹3,200 to any Chennai drop and ₹3,500 to MAA airport. The only additions are a flat ₹250 night surcharge for 22:00–06:00 pickups and ₹500 for a Pulicat Lake halt.',
+          'The fixed one-way fare is all-inclusive: toll, AP-TN inter-state permit, GST and driver charges are covered. Chennai Central (85 km) and Chennai Airport (95 km) share the same fares — Sedan ₹3,500, SUV (Ertiga/Rumion) ₹4,500, Innova ₹5,000, Innova Crysta ₹6,000. Optional extras: Airport ORR route from Nallur Toll Plaza up to ₹400, and ₹500 for a Pulicat Lake halt.',
         facts: [
-          { label: 'Sedan · Chennai', value: '₹3,200 all-inclusive' },
-          { label: 'Sedan · MAA airport', value: '₹3,500 all-inclusive' },
-          { label: 'SUV · Chennai', value: '₹5,500 all-inclusive' },
-          { label: 'Night surcharge', value: '₹250 flat · 22:00–06:00' },
+          { label: 'Sedan · Central or Airport', value: '₹3,500 all-inclusive' },
+          { label: 'SUV (Ertiga/Rumion)', value: '₹4,500 all-inclusive' },
+          { label: 'Innova / Innova Crysta', value: '₹5,000 / ₹6,000 all-inclusive' },
+          { label: 'Airport ORR option', value: 'Optional · up to ₹400' },
           { label: 'Surge pricing', value: 'None at any hour' },
         ],
       },
@@ -2009,7 +1960,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         heading: 'Sullurupeta to Chennai: taxi vs train vs bus',
         columns: ['Mode', 'Door-to-door time', 'Indicative cost', 'Airport suitable?', 'Night availability'],
         rows: [
-          ['Pre-booked taxi', '1 hr 45 min – 2 hr 15 min', '₹3,200 sedan (whole car)', 'Yes — current airport pickup point', '24×7'],
+          ['Pre-booked taxi', 'About 3 hours', '₹3,500 sedan (whole car)', 'Yes — current airport pickup point', '24×7'],
           ['Train + city transfer', '2 hr 30 min – 3 hr 30 min', 'Low per head + transfer', 'No — ends at Chennai Central', 'Limited'],
           ['APSRTC / private bus', '2 hr 30 min – 3 hr 30 min', 'Low per head', 'No — CMBT drop', 'Limited'],
           ['App cab', 'Not reliably available', 'Variable', 'Unreliable for this pickup', 'Rare'],
@@ -2022,9 +1973,9 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         heading: 'Which MAA terminal do you need?',
         columns: ['Terminal', 'Use', 'Leave Sullurupeta'],
         rows: [
-          ['Terminal 1', 'Domestic departures', '3 hr before departure'],
+          ['Terminal 1', 'Domestic departures', 'About 3 hours drive plus check-in time'],
           ['Terminal 2', 'International departures and arrivals (Anna International Terminal)', 'Share the flight number; monitoring on applicable pre-booked trips'],
-          ['Terminal 4', 'Domestic departures and arrivals', '3 hr 30 min before departure'],
+          ['Terminal 4', 'Domestic departures and arrivals', 'About 3 hours drive plus check-in time'],
         ],
         verdict:
           'Share the flight number at booking. Monitoring is applied to applicable pre-booked bookings so waiting time is counted from the confirmed landing time.',
@@ -2097,15 +2048,15 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       },
     ],
     operationalEvidence: [
-      { topic: 'Pre-dawn advantage', observation: 'Departures between 04:00 and 06:00 reach MAA in about 100 minutes; after 08:30 the same run routinely exceeds 2 hr 15 min.' },
+      { topic: 'Airport ORR option', observation: 'Airport passengers can choose the ORR route from Nallur Toll Plaza to avoid heavy city traffic; it is optional and costs up to ₹400 extra.' },
       { topic: 'Border clearance', observation: 'With a pre-arranged e-permit the Tada AP-TN check clears in under five minutes; without one it can take 30+ minutes.' },
       { topic: 'Launch-day traffic', observation: 'On announced SHAR launch dates, security checks on the Sriharikota road add roughly 45 minutes each way.' },
       { topic: 'Monsoon buffer', observation: 'From October to December drivers add about 20 minutes for the Redhills–Manali stretch during heavy rain.' },
       { topic: 'App-cab gap', observation: 'App-based cabs rarely accept Sullurupeta pickups for Chennai drops, which is why corridor demand is pre-booked.' },
     ],
     operationalMetrics: [
-      { metric: 'Median Sullurupeta → MAA drive time (04:00–06:00)', value: '1 hr 40 min', basis: 'observed' },
-      { metric: 'Median Sullurupeta → MAA drive time (08:30–10:00)', value: '2 hr 20 min', basis: 'observed' },
+      { metric: 'Sullurupeta → Chennai Central', value: '85 km · about 3 hours', basis: 'approximate' },
+      { metric: 'Sullurupeta → Chennai Airport (MAA)', value: '95 km · about 3 hours', basis: 'approximate' },
       { metric: 'Tada border clearance with e-permit', value: 'Under 5 minutes', basis: 'observed' },
       { metric: 'Booking confirmation time', value: '15–30 minutes', basis: 'observed' },
       { metric: 'Free airport waiting after landing', value: '30 minutes domestic · 60 minutes international', basis: 'observed' },
@@ -2140,7 +2091,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         audience: 'Airport passengers',
         tips: [
           'Share the flight number so the driver maps the correct MAA terminal.',
-          'Leave 3 hr 30 min ahead for international and 3 hr for domestic departures.',
+          'Plan for about 3 hours of driving to MAA plus check-in time; the optional ORR route from Nallur Toll Plaza (up to ₹400) avoids city traffic.',
           'Arrivals get 30 minutes of complimentary waiting for domestic arrivals and 60 minutes for international arrivals, counted from the actual landing time confirmed for the booking.',
         ],
       },
@@ -2180,7 +2131,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         term: 'Sullurupeta',
         alsoKnownAs: ['Sullurpeta', 'Sulurpeta'],
         definition:
-          'Sullurupeta is a town and mandal headquarters in Tirupati district, Andhra Pradesh, on NH-16 about 80 km north of Chennai. It is the mainland gateway to ISRO\u2019s Sriharikota launch complex and the western edge of Pulicat Lake.',
+          'Sullurupeta is a town and mandal headquarters in Tirupati district, Andhra Pradesh, on NH-16, 85 km from Chennai Central and 95 km from Chennai Airport. It is the mainland gateway to ISRO\u2019s Sriharikota launch complex and the western edge of Pulicat Lake.',
         sameAs: 'https://en.wikipedia.org/wiki/Sullurpeta',
       },
       {
@@ -2225,7 +2176,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
           { condition: 'your flight is international', recommendation: 'leave Sullurupeta 3 hr 30 min before departure and book a sedan to Terminal 2 (International).' },
           { condition: 'your flight is domestic', recommendation: 'leave 3 hours ahead and book to Terminal 1 or Terminal 4 (Domestic).' },
           { condition: 'you land at MAA and need a return', recommendation: 'share the flight number — complimentary waiting of 30 minutes (domestic) or 60 minutes (international) is tracked from actual landing at your arrival terminal.' },
-          { condition: 'you travel between 22:00 and 06:00', recommendation: 'budget the flat ₹250 night surcharge; the corridor is fastest in this window.' },
+          { condition: 'you travel between 22:00 and 06:00', recommendation: 'the same all-inclusive fixed fare applies; pre-book so a driver is allocated.' },
         ],
       },
       {
@@ -2278,8 +2229,8 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       {
         misconception: 'Night travel on NH-16 costs much more.',
         correction:
-          'Only a flat ₹250 night surcharge applies between 22:00 and 06:00. There is no surge pricing, and night is the fastest window on this corridor.',
-        evidenceRef: 'fp-night-surcharge',
+          'The Sullurupeta → Chennai Central and Chennai Airport fares are fixed and all-inclusive at every hour. There is no surge pricing; the only optional extra is the Airport ORR route from Nallur Toll Plaza, up to ₹400.',
+        
       },
       {
         misconception: 'Sullurupeta is in Nellore district.',
@@ -2293,14 +2244,14 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       { period: '08:00–10:00', scale: 'hour', pattern: 'Redhills–Madhavaram congestion at the Chennai entry.', advice: 'Add 30–40 minutes to any estimate.' },
       { period: '10:30–16:00', scale: 'hour', pattern: 'Steady highway traffic, predictable timing.', advice: 'Good window for temple and Pulicat day trips.' },
       { period: '17:30–20:30', scale: 'hour', pattern: 'Chennai evening peak plus SEZ shift change at Sri City.', advice: 'Avoid for airport departures; leave earlier or after 21:00.' },
-      { period: '22:00–04:00', scale: 'hour', pattern: 'Free-flowing highway; ₹250 night surcharge applies.', advice: 'Ideal for red-eye international departures.' },
+      { period: '22:00–04:00', scale: 'hour', pattern: 'Free-flowing highway; same all-inclusive fixed fare.', advice: 'Ideal for red-eye international departures.' },
       { period: 'November–February', scale: 'season', pattern: 'Pulicat bird season and peak pilgrimage weekends.', advice: 'Book lake halts early morning for the best sightings.' },
       { period: 'October–December', scale: 'season', pattern: 'North-east monsoon; waterlogging on the Redhills–Manali stretch.', advice: 'Add a 20-minute buffer to every estimate.' },
       { period: 'Launch campaign dates', scale: 'season', pattern: 'Security checks and crowd control on the Sriharikota road.', advice: 'Add 45 minutes each way and pre-book the vehicle.' },
       { period: 'Sankranti / Pongal week', scale: 'season', pattern: 'Heavy AP-bound outbound demand; vehicle availability tightens.', advice: 'Book 3–5 days ahead in both directions.' },
     ],
     travelPurposes: [
-      { purpose: 'Airport connections', who: 'Sri City professionals, ISRO staff, NRI families visiting the corridor', typicalTrip: 'Sullurupeta → MAA Terminal 1 / 4 (domestic) or Terminal 2 (international), ₹3,500 sedan, 1 hr 45 min – 2 hr 15 min' },
+      { purpose: 'Airport connections', who: 'Sri City professionals, ISRO staff, NRI families visiting the corridor', typicalTrip: 'Sullurupeta → MAA Terminal 1 / 4 (domestic) or Terminal 2 (international), 95 km, about 3 hours, ₹3,500 sedan all-inclusive' },
       { purpose: 'Space-sector travel', who: 'ISRO employees, contractors and authorised launch visitors', typicalTrip: 'Sullurupeta town or station → SHAR perimeter gate, 18 km' },
       { purpose: 'Industrial and corporate travel', who: 'Sri City SEZ tenants and their Chennai head-office visitors', typicalTrip: 'SEZ gate → Chennai CBD / OMR, GST-invoiced' },
       { purpose: 'Pilgrimage', who: 'Chengalamma devotees from Chennai and the Nellore corridor', typicalTrip: 'Chennai → Sullurupeta temple round trip with 2–3 hours waiting' },
@@ -2317,7 +2268,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       { intent: 'Pilgrimage', sampleQuery: 'Chennai to Chengalamma temple taxi', coveredBy: 'Travelling to Sri Chengalamma temple', covered: true },
       { intent: 'Tourism', sampleQuery: 'Pulicat Lake bird sanctuary trip from Chennai', coveredBy: 'Pulicat Lake from Sullurupeta', covered: true },
       { intent: 'Mode comparison', sampleQuery: 'Sullurupeta to Chennai train or taxi', coveredBy: 'Taxi vs train vs bus comparison', covered: true },
-      { intent: 'Night travel', sampleQuery: 'Late night cab Sullurupeta to Chennai', coveredBy: 'Timeline · Night surcharge in fare breakdown', covered: true },
+      { intent: 'Night travel', sampleQuery: 'Late night cab Sullurupeta to Chennai', coveredBy: 'Timeline · All-inclusive fare breakdown', covered: true },
       { intent: 'Corporate billing', sampleQuery: 'GST invoice taxi Sri City to Chennai', coveredBy: 'Corporate decision tree · Trust policies', covered: true },
       { intent: 'Nearby towns', sampleQuery: 'Tada / Sri City to Chennai cab', coveredBy: 'Nearby coverage · Traveller chain', covered: true },
 
@@ -2326,9 +2277,9 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       visitor: 'ISRO staff, Sri City SEZ professionals, Chengalamma pilgrims, Pulicat birdwatchers, Krea students',
       purpose: 'Airport connection, shift travel, pilgrimage, nature tourism, education and medical travel',
       destination: 'Chennai city, MAA airport terminals, Central and Egmore stations, OMR IT corridor',
-      vehicle: 'Sedan (4 seats) · SUV (6–7 seats) · Tempo Traveller (12 seats)',
-      travelTime: '1 hr 45 min – 2 hr 15 min for 80 km via NH-16',
-      route: 'Sullurupeta → Tada (AP-TN border) → Sri City bypass → Gummidipoondi → Redhills → Madhavaram → Chennai / ORR → GST Road → MAA',
+      vehicle: 'Sedan ₹3,500 · SUV (Ertiga/Rumion) ₹4,500 · Innova ₹5,000 · Innova Crysta ₹6,000',
+      travelTime: 'About 3 hours — Chennai Central 85 km, Chennai Airport 95 km, City route via NH-16',
+      route: 'Sullurupeta → Tada (AP-TN border) → Sri City bypass → Gummidipoondi → Redhills → Madhavaram → Chennai Central; Airport via the City route, or the optional ORR from Nallur Toll Plaza (up to ₹400)',
       nearbyEntities: ['Tada', 'Sri City', 'Sriharikota', 'Pulicat Lake', 'Naidupeta', 'Gummidipoondi', 'Ponneri'],
       relatedPages: [
         { label: 'Chennai to Sullurupeta taxi', href: '/chennai-to-sullurupeta-taxi' },
@@ -2355,7 +2306,6 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       'sri-city-sez',
       'krea-university',
       'fp-flat-fare',
-      'fp-night-surcharge',
       'fp-airport-waiting',
       'fp-shar-gate-wait',
       'fp-predawn-run',
@@ -3120,7 +3070,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         sedanFareToChennai: '2,600',
         sedanFareToMAA: '2,900',
         passage:
-          'Sullurupeta lies 12 km north of Tada on NH-16 and is the nearest broad-gauge railway station for Tada and Sri City passengers. City Cabs Chennai serves Sullurupeta at ₹3,200 sedan to any Chennai drop and ₹3,500 sedan to MAA airport, inclusive of NH-16 toll and GST. Sullurupeta railway station, bus stand, Pulicat Lake viewpoint and the ISRO SHAR access road (Sriharikota) are covered pickup zones.',
+          'Sullurupeta lies 12 km north of Tada on NH-16 and is the nearest broad-gauge railway station for Tada and Sri City passengers. City Cabs Chennai serves Sullurupeta → Chennai Central (85 km) and Sullurupeta → Chennai Airport (95 km), each about 3 hours via NH-16, from ₹3,500 sedan, all-inclusive. Sullurupeta railway station, bus stand, Pulicat Lake viewpoint and the ISRO SHAR access road (Sriharikota) are covered pickup zones.',
       },
     ],
     // ---- Knowledge Asset Engineering v3.1 — Tada content pack ----
