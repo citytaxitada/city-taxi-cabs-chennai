@@ -164,6 +164,8 @@ requires('6b. eeatFacts consumes the canonical waiting policy', 'src/data/eeatFa
       MAS_SRI_CITY: /MAS_SRI_CITY/,
       CBMT_SRI_CITY: /CBMT_SRI_CITY/,
       KILAMBAKKAM_SRI_CITY: /KILAMBAKKAM_SRI_CITY/,
+      SULLURUPETA_CHENNAI_CENTRAL: /SULLURUPETA_CHENNAI_CENTRAL/,
+      SULLURUPETA_AIRPORT: /SULLURUPETA_AIRPORT/,
     };
     const unmirrored = routes.filter((r) => !map[r] || !map[r].test(inclusion));
     if (unmirrored.length) failures.push(`7. inclusionCopy.ts does not mirror ALL_INCLUSIVE_ROUTES: ${unmirrored.join(', ')}`);
