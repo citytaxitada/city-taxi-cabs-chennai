@@ -727,7 +727,7 @@ export const routeDetails: RouteDetail[] = [
     id: "chennai-bangalore",
     from: "Chennai",
     to: "Bangalore",
-    distance: "350 km",
+    distance: "330 km",
     duration: "6 hours",
     overview: {
       summary: "Bangalore (Bengaluru), the Silicon Valley of India, is Karnataka's capital and India's IT hub. The journey from Chennai offers scenic views through the Eastern Ghats with pleasant climate awaiting at the destination.",
@@ -745,22 +745,23 @@ export const routeDetails: RouteDetail[] = [
       modeOptions: ["Sedan (4 passengers)", "SUV (6-7 passengers)", "Maxi Cab (10-12 passengers)"],
       routeOptions: [
         {
-          name: "NH48 via Vellore",
-          description: "Main highway route through Vellore with excellent road conditions",
-          distance: "350 km",
-          duration: "5.5-6 hours"
+          name: "Standard route via Vellore, Ambur, Vaniyambadi, Bargur, Hosur",
+          description: "Tamil Nadu + Karnataka. Standard published fares are all-inclusive on this route.",
+          distance: "330 km",
+          duration: "About 6 hours"
         },
         {
-          name: "Alternate via Krishnagiri",
-          description: "Slightly different route with scenic views",
-          distance: "360 km",
-          duration: "6-6.5 hours"
+          name: "Alternate via Arakkonam, Chittoor, Palamaner, Koolur, Hoskote",
+          description: "Tamil Nadu + Andhra Pradesh + Karnataka. Distance/time may differ; additional AP permit and toll may apply and the fare is recalculated on the actual route.",
+          distance: "Varies",
+          duration: "Varies"
         }
       ],
       estimatedFares: [
-        { vehicleType: "Sedan", fare: "₹6,500 - ₹7,000" },
-        { vehicleType: "SUV", fare: "₹8,600 - ₹9,300" },
-        { vehicleType: "Maxi Cab", fare: "₹21,500 - ₹23,500" }
+        { vehicleType: "Sedan", fare: "₹6,500" },
+        { vehicleType: "SUV", fare: "₹9,500" },
+        { vehicleType: "Innova Crysta", fare: "₹11,640" },
+        { vehicleType: "Tempo Traveller", fare: "₹21,500" }
       ],
       trustNote: CITY_CABS_TRUST_NOTE("Bangalore")
     },

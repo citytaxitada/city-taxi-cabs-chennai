@@ -30,7 +30,7 @@ const DropTaxiChennai = () => {
   ];
 
   const popularDrops = [
-    { to: "Bangalore", km: "350 km", fare: "from ₹6,500", slug: "/chennai-to-bangalore-taxi" },
+    { to: "Bangalore", km: "330 km", fare: "₹6,500", slug: "/chennai-to-bangalore-taxi" },
     { to: "Pondicherry", km: "150 km", fare: "₹3,200", slug: "/chennai-to-pondicherry-one-way-taxi" },
     { to: "Tirupati", km: "160 km", fare: "₹3,500", slug: "/chennai-to-tirupati-taxi" },
     { to: "Vellore", km: "140 km", fare: "from ₹2,500", slug: "/chennai-to-vellore-taxi" },

@@ -73,7 +73,7 @@ const routes: Array<{
   { from: "Chennai", to: "Tirupati", distance: "160 km", duration: "3 hours", slug: "/chennai-to-tirupati-taxi" },
   { from: "Chennai", to: "Nellore", distance: "180 km", duration: "3.5 hours" },
   { from: "Chennai", to: "Gummidipoondi", distance: "60 km", duration: "1.5 hours" },
-  { from: "Chennai", to: "Bangalore", distance: "350 km", duration: "6 hours", slug: "/chennai-to-bangalore-taxi" },
+  { from: "Chennai", to: "Bangalore", distance: "330 km", duration: "6 hours", slug: "/chennai-to-bangalore-taxi" },
   { from: "Chennai", to: "Sullurupeta", distance: "85 km", duration: "3 hours" },
   { from: "Chennai", to: "Sri City", distance: "100 km", duration: "2 hours", slug: "/sri-city" },
   { from: "Chennai", to: "Kanchipuram", distance: "75 km", duration: "1.5 hours" },
