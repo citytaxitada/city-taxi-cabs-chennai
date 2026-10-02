@@ -38,7 +38,7 @@ const priorityRoutes = [
     from: "Chennai",
     to: "Bangalore",
     slug: "/chennai-to-bangalore-taxi",
-    distance: "350 km",
+    distance: "330 km",
     duration: "6 hours",
     fareFrom: "₹6,500",
     badge: "Premium Route",
