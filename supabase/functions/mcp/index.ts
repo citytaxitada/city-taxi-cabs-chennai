@@ -271,13 +271,14 @@ var allRoutes = [
     id: "chennai-bangalore",
     from: "Chennai",
     to: "Bangalore",
-    distance: 350,
-    distanceDisplay: "350 km",
+    // Owner-confirmed 2026-10-02 fixed one-way fares (src/data/bangaloreFacts.ts).
+    distance: 330,
+    distanceDisplay: "330 km",
     duration: "6 hours",
     destinationType: "city",
-    sedanFare: { min: 6500, max: 7e3 },
-    suvFare: { min: 8600, max: 9300 },
-    maxiCabFare: { min: 21500, max: 23500 },
+    sedanFare: { min: 6500, max: 6500 },
+    suvFare: { min: 9500, max: 9500 },
+    maxiCabFare: { min: 21500, max: 21500 },
     hasDetailedInfo: true
   },
   {
@@ -1051,6 +1052,58 @@ var SULLURUPETA_FAQS = [
   }
 ];
 
+// src/data/bangaloreFacts.ts
+var BANGALORE_CONFIRMED_AT = "2026-10-02";
+var BANGALORE_EVIDENCE = "Owner-confirmed Chennai \u2194 Bengaluru standard published one-way fare, inclusive of all standard charges (Route Option 1).";
+var BANGALORE_FACTS = Object.freeze({
+  routeId: "CHENNAI_BANGALORE",
+  distanceKm: 330,
+  durationMinutes: 360,
+  fares: Object.freeze({ sedan: 6500, suv: 9500, crysta: 11640, tempo: 21500 }),
+  allInclusive: true
+});
+var inr2 = (n) => `\u20B9${n.toLocaleString("en-IN")}`;
+var BANGALORE_TEXT = Object.freeze({
+  distance: `${BANGALORE_FACTS.distanceKm} km`,
+  duration: "About 6 hours",
+  sedan: inr2(BANGALORE_FACTS.fares.sedan),
+  suv: inr2(BANGALORE_FACTS.fares.suv),
+  crysta: inr2(BANGALORE_FACTS.fares.crysta),
+  tempo: inr2(BANGALORE_FACTS.fares.tempo),
+  /** Raw numbers without ₹ for templates that prefix the symbol. */
+  sedanNum: BANGALORE_FACTS.fares.sedan.toLocaleString("en-IN"),
+  suvNum: BANGALORE_FACTS.fares.suv.toLocaleString("en-IN"),
+  crystaNum: BANGALORE_FACTS.fares.crysta.toLocaleString("en-IN"),
+  tempoNum: BANGALORE_FACTS.fares.tempo.toLocaleString("en-IN")
+});
+var BANGALORE_ROUTE_1 = "Chennai \u2013 Vellore \u2013 Ambur \u2013 Vaniyambadi \u2013 Bargur \u2013 Hosur \u2013 Bengaluru (Tamil Nadu + Karnataka)";
+var BANGALORE_ROUTE_2 = "Chennai \u2013 Arakkonam \u2013 Chittoor \u2013 Palamaner \u2013 Koolur \u2013 Hoskote \u2013 Bengaluru (Tamil Nadu + Andhra Pradesh + Karnataka)";
+var BANGALORE_TIME_CAVEAT = "Actual travel time may differ due to road conditions, city traffic, road work, congestion, route diversions, natural calamities and other travel conditions.";
+var BANGALORE_ROUTE_2_CAVEAT = "On the alternate Andhra Pradesh route, distance and time may differ, additional AP permit and toll charges may apply, and the final fare is recalculated on the actual route used. You can choose the route at booking or change it during travel.";
+var BANGALORE_DIRECT_ANSWER = `Chennai to Bengaluru is ${BANGALORE_TEXT.distance} (about 6 hours). Standard published one-way fare, all-inclusive: Sedan ${BANGALORE_TEXT.sedan}, SUV ${BANGALORE_TEXT.suv}, Innova Crysta ${BANGALORE_TEXT.crysta}, Tempo Traveller ${BANGALORE_TEXT.tempo} via Vellore, Ambur, Vaniyambadi, Bargur and Hosur. The alternate Andhra Pradesh route via Chittoor may add AP permit and toll.`;
+var BANGALORE_FAQS = [
+  {
+    q: "What is the one-way taxi fare from Chennai to Bangalore?",
+    a: `Standard published one-way fare: Sedan ${BANGALORE_TEXT.sedan}, SUV ${BANGALORE_TEXT.suv}, Innova Crysta ${BANGALORE_TEXT.crysta}, Tempo Traveller ${BANGALORE_TEXT.tempo} \u2014 inclusive of all standard charges on the standard route.`
+  },
+  {
+    q: "What is the distance and travel time from Chennai to Bangalore?",
+    a: `Chennai to Bengaluru is ${BANGALORE_TEXT.distance} and takes about 6 hours. ${BANGALORE_TIME_CAVEAT}`
+  },
+  {
+    q: "Which route is used for the Chennai to Bangalore published fare?",
+    a: `The standard published route is ${BANGALORE_ROUTE_1}. The published fares are all-inclusive on this route.`
+  },
+  {
+    q: "Can I take the Chittoor / Andhra Pradesh route to Bangalore?",
+    a: `Yes. The alternate route is ${BANGALORE_ROUTE_2}. ${BANGALORE_ROUTE_2_CAVEAT}`
+  },
+  {
+    q: "What is the Tempo Traveller fare from Chennai to Bangalore?",
+    a: `The published one-way Tempo Traveller fare is ${BANGALORE_TEXT.tempo}, all-inclusive on the standard route. Round-trip Tempo Traveller bookings use the \u20B924/km round-trip tariff.`
+  }
+];
+
 // src/data/canonicalFacts.ts
 var OUTSTATION_INCLUSIONS = {
   tollIncluded: false,
@@ -1214,11 +1267,19 @@ var PUBLISHED_PINS = {
     sedan: { fare: SULLURUPETA_AIRPORT.fares.sedan, verifiedAt: SULLURUPETA_CONFIRMED_AT, evidence: SULLURUPETA_EVIDENCE },
     suv: { fare: SULLURUPETA_AIRPORT.fares.suv, verifiedAt: SULLURUPETA_CONFIRMED_AT, evidence: SULLURUPETA_EVIDENCE },
     crysta: { fare: SULLURUPETA_AIRPORT.fares.crysta, verifiedAt: SULLURUPETA_CONFIRMED_AT, evidence: SULLURUPETA_EVIDENCE }
+  },
+  // ── Chennai ↔ Bengaluru (owner-confirmed 2026-10-02, src/data/bangaloreFacts.ts) ──
+  CHENNAI_BANGALORE: {
+    sedan: { fare: BANGALORE_FACTS.fares.sedan, verifiedAt: BANGALORE_CONFIRMED_AT, evidence: BANGALORE_EVIDENCE },
+    suv: { fare: BANGALORE_FACTS.fares.suv, verifiedAt: BANGALORE_CONFIRMED_AT, evidence: BANGALORE_EVIDENCE },
+    crysta: { fare: BANGALORE_FACTS.fares.crysta, verifiedAt: BANGALORE_CONFIRMED_AT, evidence: BANGALORE_EVIDENCE },
+    tempo: { fare: BANGALORE_FACTS.fares.tempo, verifiedAt: BANGALORE_CONFIRMED_AT, evidence: BANGALORE_EVIDENCE }
   }
 };
 var PUBLISHED_DURATIONS_MIN = {
   SULLURUPETA_CHENNAI_CENTRAL: SULLURUPETA_CENTRAL.durationMinutes,
-  SULLURUPETA_AIRPORT: SULLURUPETA_AIRPORT.durationMinutes
+  SULLURUPETA_AIRPORT: SULLURUPETA_AIRPORT.durationMinutes,
+  CHENNAI_BANGALORE: BANGALORE_FACTS.durationMinutes
 };
 var PUBLISHED_DISTANCES = {
   CHENNAI_PONDICHERRY: 150,
@@ -1249,7 +1310,8 @@ var PUBLISHED_DISTANCES = {
   // Owner-confirmed 2026-10-01 — Central and Airport are DISTINCT distances.
   SULLURUPETA_CHENNAI_CENTRAL: SULLURUPETA_CENTRAL.distanceKm,
   SULLURUPETA_AIRPORT: SULLURUPETA_AIRPORT.distanceKm,
-  CHENNAI_SULLURUPETA: SULLURUPETA_CENTRAL.distanceKm
+  CHENNAI_SULLURUPETA: SULLURUPETA_CENTRAL.distanceKm,
+  CHENNAI_BANGALORE: BANGALORE_FACTS.distanceKm
 };
 var ALL_CHARGES_INCLUDED = {
   tollIncluded: true,
@@ -1272,7 +1334,8 @@ var ALL_INCLUSIVE_ROUTES = /* @__PURE__ */ new Set([
   "KILAMBAKKAM_SRI_CITY",
   // Owner-confirmed 2026-10-01 — Sullurupeta corridor.
   "SULLURUPETA_CHENNAI_CENTRAL",
-  "SULLURUPETA_AIRPORT"
+  "SULLURUPETA_AIRPORT",
+  "CHENNAI_BANGALORE"
 ]);
 var isPublishedRoute = (routeId) => Object.keys(PUBLISHED_PINS).includes(routeId);
 var UNRESOLVED_FACTS = [];

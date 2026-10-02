@@ -55,6 +55,8 @@ const ROUTE_MATCHERS: Array<{ routeId: string; a: RegExp; b: RegExp }> = [
   // never falls through to the city fare. Tirumala precedes Tirupati.
   { routeId: "CHENNAI_TIRUMALA", a: /chennai/i, b: /tirumala/i },
   { routeId: "CHENNAI_TIRUPATI", a: /chennai/i, b: /tirupat[hi]?i?/i },
+  // Chennai ↔ Bengaluru standard published route (src/data/bangaloreFacts.ts).
+  { routeId: "CHENNAI_BANGALORE", a: /chennai/i, b: /bangalore|bengaluru|\bblr\b/i },
 
 
 ];
