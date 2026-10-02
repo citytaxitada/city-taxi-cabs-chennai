@@ -896,7 +896,7 @@ export const routeDetails: RouteDetail[] = [
     from: "Chennai",
     to: "Sullurupeta",
     distance: "85 km",
-    duration: "2 hours",
+    duration: "3 hours",
     overview: {
       summary: "Sullurupeta (Sullurpet) is a town in Andhra Pradesh's Tirupati district, known as a gateway to Sri City industrial hub and nearby tourist destinations. It's an important transit point for pilgrims heading to Tirupati.",
       bestTimeToVisit: "October to March (pleasant weather)",
@@ -911,16 +911,17 @@ export const routeDetails: RouteDetail[] = [
       modeOptions: ["Sedan (4 passengers)", "SUV (6-7 passengers)", "Maxi Cab (10-12 passengers)"],
       routeOptions: [
         {
-          name: "NH16",
-          description: "Direct highway route with good road conditions",
-          distance: "80 km",
-          duration: "2 hours"
+          name: "City route via NH-16 (Chennai Central)",
+          description: "Owner-confirmed route between Chennai Central and Sullurupeta",
+          distance: "85 km",
+          duration: "3 hours"
         }
       ],
       estimatedFares: [
-        { vehicleType: "Sedan", fare: "₹3,200 - ₹3,700" },
-        { vehicleType: "SUV", fare: "₹5,500 - ₹6,500" },
-        { vehicleType: "Maxi Cab", fare: "₹11,500 - ₹14,000" }
+        { vehicleType: "Sedan", fare: "₹3,500" },
+        { vehicleType: "SUV (Ertiga/Rumion)", fare: "₹4,500" },
+        { vehicleType: "Innova", fare: "₹5,000" },
+        { vehicleType: "Innova Crysta", fare: "₹6,000" }
       ],
       trustNote: CITY_CABS_TRUST_NOTE("Sullurupeta")
     },

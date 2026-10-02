@@ -63,8 +63,8 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
 
   const pageUrl = `https://cabschennai.in/${data.slug}`;
   const forwardUrl = `https://cabschennai.in/${data.forwardSlug}`;
-  const pageTitle = `${data.from} to Chennai Taxi ₹${data.sedanFare} | One Way Drop`.slice(0, 60);
-  const pageDescription =
+  const pageTitle = data.metaTitle ?? `${data.from} to Chennai Taxi ₹${data.sedanFare} | One Way Drop`.slice(0, 60);
+  const pageDescription = data.metaDescription ??
     `Book ${data.from} to Chennai cab from ₹${data.sedanFare}. ${data.distance}, ${data.duration}. 24/7 drop taxi, MAA airport drop, transparent fare, GST invoice.`.slice(0, 160);
 
   const dateModified = data.dateModified || new Date().toISOString().split("T")[0];
@@ -110,7 +110,9 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
           ...(data.nearbyCoverage?.map((n) => ({ "@type": "City", name: n.name, sameAs: n.wikipedia })) ?? []),
         ],
         serviceType: ["One Way Drop", "Airport Transfer", "Corporate Transfer"],
-        offers: [
+        offers: data.vehicleFares
+          ? data.vehicleFares.map((v) => ({ "@type": "Offer", name: `${v.vehicle} one-way transfer (all-inclusive)`, price: v.fare.replace(/[^0-9]/g, ""), priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl }))
+          : [
           { "@type": "Offer", name: "Sedan drop", price: data.sedanFare.replace(/[^0-9]/g, ""), priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "SUV drop", price: data.suvFare.replace(/[^0-9]/g, ""), priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "Tempo Traveller", price: data.maxiCabFare.replace(/[^0-9]/g, ""), priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
@@ -164,7 +166,7 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
           "@type": "PriceSpecification",
           price: data.airportSection.sedanFare.replace(/[^0-9]/g, ""),
           priceCurrency: "INR",
-          description: `Sedan ₹${data.airportSection.sedanFare} / SUV ₹${data.airportSection.suvFare} — inclusive of toll, GST and driver bata`,
+          description: data.vehicleFares ? data.airportSection.passage : `Sedan ₹${data.airportSection.sedanFare} / SUV ₹${data.airportSection.suvFare} — inclusive of toll, GST and driver bata`,
         },
       });
     }
@@ -293,7 +295,7 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
                   {data.from} to Chennai Taxi
                 </h1>
                 <p className="speakable-intro text-lg md:text-xl text-muted-foreground mb-4">
-                  One Way Drop Taxi from {data.from} to Chennai &amp; MAA Airport | {data.distance} | {data.duration}
+                  {data.heroSubtitle ?? <>One Way Drop Taxi from {data.from} to Chennai &amp; MAA Airport | {data.distance} | {data.duration}</>}
                 </p>
                 <div className="flex flex-wrap justify-center gap-3 text-sm mb-6">
                   <Badge variant="outline"><IndianRupee className="w-3 h-3 mr-1" />Sedan from ₹{data.sedanFare}</Badge>
@@ -342,12 +344,16 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
                       </TableRow>
                     </TableHeader>
                     <TableBody>
+                      {data.vehicleFares ? data.vehicleFares.map((v) => (
+                        <TableRow key={v.vehicle}><TableCell>{v.vehicle}</TableCell><TableCell>{v.capacity}</TableCell><TableCell className="text-right">₹{v.fare}</TableCell></TableRow>
+                      )) : <>
                       <TableRow><TableCell>Sedan (Dzire / Etios / Ciaz)</TableCell><TableCell>4 + 1</TableCell><TableCell className="text-right">₹{data.sedanFare}</TableCell></TableRow>
                       <TableRow><TableCell>SUV (Innova / Crysta / Ertiga)</TableCell><TableCell>6 + 1</TableCell><TableCell className="text-right">₹{data.suvFare}</TableCell></TableRow>
                       <TableRow><TableCell>Tempo Traveller</TableCell><TableCell>12 + 1</TableCell><TableCell className="text-right">₹{data.maxiCabFare}</TableCell></TableRow>
+                      </>}
                     </TableBody>
                   </Table>
-                  <p className="text-xs text-muted-foreground mt-3">All-inclusive of toll, GST and driver bata. Toll range: {data.tollCharges}.</p>
+                  <p className="text-xs text-muted-foreground mt-3">All-inclusive of toll, GST and driver bata.{data.vehicleFares ? null : <> Toll range: {data.tollCharges}.</>}</p>
                 </CardContent>
               </Card>
 

@@ -1,3 +1,4 @@
+import { SULLURUPETA_CENTRAL, SULLURUPETA_AIRPORT, SULLURUPETA_FARE_LIST, ORR_OPTION } from "./sullurupetaFacts";
 // Per-destination unique content for /chennai-to-{slug}-taxi pages.
 // Keyed by RouteInfo.id (e.g. 'chennai-madurai').
 // Pondicherry, Tirupati and Bangalore have their own bespoke pages and are NOT in this map.
@@ -10,6 +11,21 @@ export interface RouteContent {
   tollCharges: string;
   permitCharges?: string;
 }
+
+// Sullurupeta forward FAQs come from the canonical corridor source.
+const sullurupetaForwardFaqs = (
+  extra: { question: string; answer: string }[],
+): { question: string; answer: string }[] => [
+  {
+    question: 'What is the cab fare from Chennai to Sullurupeta?',
+    answer: `Chennai Central to Sullurupeta is ${SULLURUPETA_CENTRAL.distanceKm} km and approximately ${SULLURUPETA_CENTRAL.durationDisplay} via the City route/NH-16. One-way all-inclusive fares: ${SULLURUPETA_FARE_LIST}.`,
+  },
+  {
+    question: 'What is the Chennai Airport to Sullurupeta distance and fare?',
+    answer: `Chennai Airport to Sullurupeta is ${SULLURUPETA_AIRPORT.distanceKm} km and approximately ${SULLURUPETA_AIRPORT.durationDisplay} via the City route/NH-16, at the same all-inclusive fares: ${SULLURUPETA_FARE_LIST}. ${ORR_OPTION.description}`,
+  },
+  ...extra,
+];
 
 const baseFaqs = (
   to: string,
@@ -518,13 +534,13 @@ export const routeContentMap: Record<string, RouteContent> = {
     permitCharges: 'Included (AP inter-state permit)',
   },
   'chennai-sullurupeta': {
-    tollCharges: '₹160-220',
+    tollCharges: 'Included in the all-inclusive fare',
     bestTimeToTravel: 'Plan around ISRO launch dates (announced 2-3 weeks ahead) for SHAR launch viewing. Otherwise year-round.',
-    routeDescription: 'Book a Chennai to Sullurupeta cab — 85 km north on NH16, about 2 hours, just inside Andhra Pradesh. Sullurupeta is the gateway town to Satish Dhawan Space Centre (SHAR) at Sriharikota — India\'s primary satellite launch facility. Also famous for the 14th-century Sri Chengalamma Parameswari Temple (a popular Friday-vow destination), Pulicat Lake bird sanctuary (flamingos Nov–Feb), and as the closest hub to ISRO launch viewing galleries. Heavy demand on launch days.',
+    routeDescription: 'Chennai Central to Sullurupeta is 85 km and approximately 3 hours via the City route/NH-16. One-way all-inclusive fares are ₹3,500 for a Sedan, ₹4,500 for an Ertiga/Rumion SUV, ₹5,000 for an Innova and ₹6,000 for an Innova Crysta. Sullurupeta sits just inside Andhra Pradesh. Sullurupeta is the gateway town to Satish Dhawan Space Centre (SHAR) at Sriharikota — India\'s primary satellite launch facility. Also famous for the 14th-century Sri Chengalamma Parameswari Temple (a popular Friday-vow destination), Pulicat Lake bird sanctuary (flamingos Nov–Feb), and as the closest hub to ISRO launch viewing galleries. Heavy demand on launch days.',
     highlights: ['ISRO Sriharikota launch-viewing transfers', 'Sri Chengalamma Temple Friday darshan', 'Pulicat Lake flamingo bird-watching', 'Combined Sricity + Sullurupeta packages', 'AP state-permit vehicles included', 'Launch-day waiting + return packages'],
     popularStops: ['Tada border', 'Sri City', 'Sullurupeta town', 'Sri Chengalamma Temple', 'Pulicat Lake', 'SHAR Launch Viewing Gallery (registration required)'],
-    faqs: baseFaqs('Sullurupeta', '85 km', '2 hours', '3,200', '4,500', '₹160-220', [
-      { question: 'Can you arrange ISRO SHAR launch viewing trips?', answer: 'Yes — but launch gallery entry requires advance ISRO registration (free, via isro.gov.in). We handle the transport: Chennai pickup at 4 AM, reach Sullurupeta by 6 AM, drop at gallery, wait through launch, return by evening. Special launch-day package ₹5,500 (sedan, 14 hr).' },
+    faqs: sullurupetaForwardFaqs([
+      { question: 'Can you arrange ISRO SHAR launch viewing trips?', answer: 'Yes — but launch gallery entry requires advance ISRO registration (free, via isro.gov.in). We handle the transport: Chennai pickup at 4 AM, reach Sullurupeta by 6 AM, drop at gallery, wait through launch, return by evening. Launch-day waiting packages are quoted at booking.' },
       { question: 'Is Sri Chengalamma Temple worth a Friday trip?', answer: 'Yes — it is among Andhra\'s most powerful Amman temples, especially for Friday vow-fulfilment. Combined Chennai-Sullurupeta-Chengalamma-Pulicat day trips from ₹4,200 (sedan, 12 hr). Avoid Pournami days due to heavy crowds.' },
     ]),
     permitCharges: 'Included (AP inter-state permit)',

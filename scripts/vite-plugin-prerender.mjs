@@ -292,30 +292,21 @@ const STATIC_PAGE_META = {
     ],
   },
   '/sullurupeta': {
-    title: 'Sullurupeta to Chennai Airport Taxi ₹3,500 | 85 km · 24/7',
-    description: 'Sullurupeta cab: Chennai Airport ₹3,500 (85 km), Sri City ₹1,200 (25 km), Tirupati ₹3,200. ISRO SHAR & Pulicat drops. Sedan/SUV 24/7. WhatsApp 84282 97982.',
-    h1: 'Sullurupeta Taxi — Chennai Airport, Sri City & Tirupati Cab',
-    intro: 'Sullurupeta (524121) is the Andhra Pradesh gateway town to Satish Dhawan Space Centre SHAR, Pulicat Lake bird sanctuary and Sri City SEZ. City Cabs runs 24/7 sedan and SUV drops: Sullurupeta to Chennai Airport (MAA) 85 km / 2 hrs ₹3,500, Sullurupeta to Sri City 25 km / 45 min ₹1,200, Sullurupeta to Tirupati 75 km / 1 h 30 m ₹3,200. Doorstep pickup across Sullurpet, Tada, Naidupet, Doravarisatram and Naidu colony.',
-    highlights: [
-      'Sullurupeta → Chennai Airport (MAA): 85 km · 2 hrs · ₹3,500',
+    // Title, description, direct answers and FAQs are overwritten at build
+    // time from src/data/sullurupetaFacts.ts (see the ssrLoadModule block).
+    title: 'Sullurupeta Taxi ₹3,500 | Chennai Central & Airport Cab',
+    description: 'Sullurupeta to Chennai Central 85 km, Airport 95 km, about 3 hours via NH-16. Fares from ₹3,500; SUV ₹4,500, Innova ₹5,000, Crysta ₹6,000, all-inclusive.',
+    h1: 'Sullurupeta Taxi — Chennai Central, Chennai Airport, Sri City & Tirupati Cab',
+    intro: '',
+    highlights: [],
+    otherRoutes: [
       'Sullurupeta → Sri City: 25 km · 45 min · ₹1,200',
-      'Sri City → Sullurupeta: 25 km · 45 min · ₹1,200',
       'Sullurupeta → Tirupati: 75 km · 1 h 30 m · ₹3,200',
-      'Sullurupeta → Nellore: 75 km · 1 h 30 m · ₹1,500',
-      'Sullurupeta → Chennai Central: 90 km · 2 hrs · ₹2,500',
-      'ISRO SHAR & Pulicat Lake local pickup ₹250–₹500',
-      'Cars stationed in Sullurupeta — local half-day and full-day trips without a Chennai wait',
-      'Sullurupeta local taxi: SHAR gate, Pulicat, railway station, Tada, Sri City SEZ town runs',
+      'ISRO SHAR & Pulicat Lake local pickups',
       'Onward drops: Sri City, Tada, Gummidipoondi, Ponneri, Kavaraipettai, Naidupeta, Gudur, Nellore',
-      'Sedan, SUV, Innova · 24/7 · WhatsApp 84282 97982',
+      'Service area with stationed cars — no City Cabs office in Sullurupeta · WhatsApp 84282 97982',
     ],
-    faqs: [
-      { question: 'Sullurupeta to Chennai Airport distance?', answer: 'Sullurupeta to Chennai Airport (MAA) is 85 km via NH-16 — 2 hours by cab. Sedan ₹3,500, SUV ₹4,500, Innova Crysta ₹5,500 fixed-fare drop with flight-tracking included.' },
-      { question: 'Sullurupeta to Sri City distance?', answer: 'Sullurupeta to Sri City main gate is 25 km / 45 minutes via NH-16. Sedan drop ₹1,200, SUV ₹2,000. We run hourly cabs both directions for SEZ employees and Krea visitors.' },
-      { question: 'Sri City to Sullurupeta distance and fare?', answer: 'Same 25 km / 45 minutes — ₹1,200 sedan, ₹2,000 SUV. Return-leg pickups can be pre-scheduled from any SEZ gate or Krea University.' },
-      { question: 'Sullurupeta to Tirupati taxi?', answer: 'Sullurupeta to Tirupati is 75 km via Naidupet and Renigunta — 1 hour 30 minutes by cab. Sedan ₹3,200, SUV ₹4,500 one-way. Same-day darshan return Innova ₹4,500 (12 hrs).' },
-      { question: 'Do you cover ISRO SHAR and Pulicat Lake?', answer: 'Yes — 24/7 local cabs from Sullurupeta to Satish Dhawan Space Centre SHAR (18 km, ₹1,800 sedan / ₹2,500 SUV) and Pulicat Lake bird sanctuary (28 km). Permit assistance available.' },
-    ],
+    faqs: [],
   },
   // Patch 2: Chennai → destination fare cluster (7 indexable pages)
   '/fare-from-chennai-to-bangalore':  { title: 'Chennai to Bangalore Taxi Fare | One-Way ₹4,900 · 24/7', description: 'Chennai to Bangalore taxi fare: sedan ₹4,900, SUV ₹6,300, Innova ₹7,000 (350 km, 5–6 hrs via NH48). Toll, driver bata, night charge shown upfront.', h1: 'Chennai to Bangalore Taxi Fare', intro: 'Transparent per-km fares for Chennai to Bangalore one-way and round-trip cabs. 350 km via NH48 (Sriperumbudur, Vellore, Krishnagiri, Hosur). Sedan from ₹4,900, SUV ₹6,300, Innova Crysta ₹7,000, Tempo Traveller ₹8,400. Toll ~₹650, driver bata ₹500/day, night charge ₹300 (10 PM–6 AM). Drop at BLR Airport, Whitefield, Electronic City or any Bangalore address with no return fare. 24/7 booking via WhatsApp 84282 97982.' },
@@ -871,6 +862,23 @@ export function prerenderPlugin() {
           if (suh.SULLURUPETA_HERO_INTRO) {
             STATIC_PAGE_META['/sullurupeta'] = { ...STATIC_PAGE_META['/sullurupeta'], intro: suh.SULLURUPETA_HERO_INTRO, heroStyle: 'sullurupeta' };
           }
+          // Sullurupeta corridor facts — the single canonical source, so the
+          // static direct answer is byte-identical to the React one.
+          const suf = await ssrServer.ssrLoadModule('/src/data/sullurupetaFacts.ts');
+          if (suf.SULLURUPETA_CENTRAL) {
+            const m = STATIC_PAGE_META['/sullurupeta'];
+            STATIC_PAGE_META['/sullurupeta'] = {
+              ...m,
+              title: suf.SULLURUPETA_META.title,
+              description: suf.SULLURUPETA_META.description,
+              answers: [
+                { heading: 'Sullurupeta to Chennai Central', answer: suf.SULLURUPETA_CENTRAL.directAnswer },
+                { heading: 'Sullurupeta to Chennai Airport (MAA)', answer: suf.SULLURUPETA_AIRPORT.directAnswer },
+                { heading: 'Other Sullurupeta routes', answer: 'Local and onward trips from Sullurupeta:', points: m.otherRoutes || [] },
+              ],
+              faqs: suf.SULLURUPETA_FAQS,
+            };
+          }
           const tgh = await ssrServer.ssrLoadModule('/src/data/travelGuideHero.ts');
           if (tgh.TRAVEL_GUIDE_HERO_INTRO) {
             STATIC_PAGE_META['/travel-guide'] = { ...STATIC_PAGE_META['/travel-guide'], intro: tgh.TRAVEL_GUIDE_HERO_INTRO, heroStyle: 'travelGuide' };
@@ -966,11 +974,15 @@ export function prerenderPlugin() {
           // read matches what the React page renders.
           const d = reverseRoutes[pathname.slice(1)];
           meta = {
-            title: `${d.from} to Chennai Taxi ₹${d.sedanFare} | One Way Drop`.slice(0, 60),
-            description: `Book ${d.from} to Chennai cab from ₹${d.sedanFare}. ${d.distance}, ${d.duration}. 24/7 drop taxi, MAA airport drop, transparent fare, GST invoice.`.slice(0, 160),
+            title: d.metaTitle ?? `${d.from} to Chennai Taxi ₹${d.sedanFare} | One Way Drop`.slice(0, 60),
+            description: d.metaDescription ?? `Book ${d.from} to Chennai cab from ₹${d.sedanFare}. ${d.distance}, ${d.duration}. 24/7 drop taxi, MAA airport drop, transparent fare, GST invoice.`.slice(0, 160),
             h1: `${d.from} to Chennai Taxi — One Way Drop`,
             intro: d.intro || d.summary || d.tldr || `${d.from} to Chennai is ${d.distance} and takes about ${d.duration}. Sedan from ₹${d.sedanFare}, SUV from ₹${d.suvFare}, including toll and driver bata, with 24/7 doorstep pickup and MAA airport drops.`,
-            highlights: [
+            highlights: d.vehicleFares ? [
+              d.heroSubtitle,
+              ...d.vehicleFares.map((v) => `${v.vehicle}: ₹${v.fare} one-way, all-inclusive`),
+              ...(d.airportSection ? [d.airportSection.approachRoute] : []),
+            ].filter(Boolean) : [
               `${d.from} → Chennai: ${d.distance} · ${d.duration}`,
               `Sedan from ₹${d.sedanFare} · SUV from ₹${d.suvFare}`,
               'One-way drop — no return fare',
