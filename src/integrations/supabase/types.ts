@@ -385,6 +385,126 @@ export type Database = {
         }
         Relationships: []
       }
+      leads: {
+        Row: {
+          assigned_to: string | null
+          contact_method: string
+          created_at: string
+          currency: string
+          drop_location: string | null
+          email: string | null
+          email_error: string | null
+          email_status: string
+          fbclid: string | null
+          follow_up_notes: string | null
+          gclid: string | null
+          id: string
+          landing_page: string | null
+          last_contacted_at: string | null
+          lead_reference: string
+          lead_status: string
+          lost_reason: string | null
+          message: string | null
+          name: string
+          notification_token: string | null
+          page_path: string | null
+          phone: string
+          pickup: string | null
+          quote_snapshot: Json | null
+          quoted_amount: number | null
+          referrer_url: string | null
+          route_id: string | null
+          service_type: string | null
+          travel_date: string | null
+          travel_time: string | null
+          updated_at: string
+          utm_campaign: string | null
+          utm_medium: string | null
+          utm_source: string | null
+          vehicle: string | null
+          whatsapp_error: string | null
+          whatsapp_status: string
+        }
+        Insert: {
+          assigned_to?: string | null
+          contact_method: string
+          created_at?: string
+          currency?: string
+          drop_location?: string | null
+          email?: string | null
+          email_error?: string | null
+          email_status?: string
+          fbclid?: string | null
+          follow_up_notes?: string | null
+          gclid?: string | null
+          id?: string
+          landing_page?: string | null
+          last_contacted_at?: string | null
+          lead_reference: string
+          lead_status?: string
+          lost_reason?: string | null
+          message?: string | null
+          name: string
+          notification_token?: string | null
+          page_path?: string | null
+          phone: string
+          pickup?: string | null
+          quote_snapshot?: Json | null
+          quoted_amount?: number | null
+          referrer_url?: string | null
+          route_id?: string | null
+          service_type?: string | null
+          travel_date?: string | null
+          travel_time?: string | null
+          updated_at?: string
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          vehicle?: string | null
+          whatsapp_error?: string | null
+          whatsapp_status?: string
+        }
+        Update: {
+          assigned_to?: string | null
+          contact_method?: string
+          created_at?: string
+          currency?: string
+          drop_location?: string | null
+          email?: string | null
+          email_error?: string | null
+          email_status?: string
+          fbclid?: string | null
+          follow_up_notes?: string | null
+          gclid?: string | null
+          id?: string
+          landing_page?: string | null
+          last_contacted_at?: string | null
+          lead_reference?: string
+          lead_status?: string
+          lost_reason?: string | null
+          message?: string | null
+          name?: string
+          notification_token?: string | null
+          page_path?: string | null
+          phone?: string
+          pickup?: string | null
+          quote_snapshot?: Json | null
+          quoted_amount?: number | null
+          referrer_url?: string | null
+          route_id?: string | null
+          service_type?: string | null
+          travel_date?: string | null
+          travel_time?: string | null
+          updated_at?: string
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          vehicle?: string | null
+          whatsapp_error?: string | null
+          whatsapp_status?: string
+        }
+        Relationships: []
+      }
       local_rental_packages: {
         Row: {
           created_at: string
@@ -1317,6 +1437,15 @@ export type Database = {
         Returns: {
           booking_reference: string
           id: string
+          notification_token: string
+        }[]
+      }
+      create_public_lead: {
+        Args: { payload: Json }
+        Returns: {
+          duplicate: boolean
+          id: string
+          lead_reference: string
           notification_token: string
         }[]
       }

@@ -319,6 +319,7 @@ const HeroBookingPanel = () => {
     setShowQuotationModal(false);
     setShowBookingForm(true);
     trackFunnel("booking_form_opened");
+    trackFunnel("booking_start", { vehicle: vehicle?.vehicle_type, price });
   }, []);
   const handleBookingSuccess = useCallback((ref: string, date: string, time: string) => {
     trackFunnel("booking_succeeded", { ref });

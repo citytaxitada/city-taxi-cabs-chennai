@@ -9,8 +9,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
-import { Loader2, LogOut, Users, Car, Calendar, Settings, ArrowLeft, CheckCircle2, Clock, XCircle, CalendarCheck, Edit3, Trash2, FileText, MapPin, History } from 'lucide-react';
+import { Loader2, LogOut, Users, Car, Calendar, Settings, ArrowLeft, CheckCircle2, Clock, XCircle, CalendarCheck, Edit3, Trash2, FileText, MapPin, History, PhoneIncoming } from 'lucide-react';
 import { BookingsTable } from '@/components/admin/BookingsTable';
+import { LeadsTable } from '@/components/admin/LeadsTable';
 import { VehiclesManager } from '@/components/admin/VehiclesManager';
 import { UserRolesManager } from '@/components/admin/UserRolesManager';
 import { DriverActivityCard } from '@/components/admin/DriverActivityCard';
@@ -373,10 +374,14 @@ export default function Admin() {
           )}
 
           <Tabs defaultValue="bookings" className="w-full">
-            <TabsList className="grid w-full grid-cols-5">
+            <TabsList className="grid w-full grid-cols-6">
               <TabsTrigger value="bookings">
                 <Calendar className="mr-2 h-4 w-4" />
                 Bookings
+              </TabsTrigger>
+              <TabsTrigger value="leads">
+                <PhoneIncoming className="mr-2 h-4 w-4" />
+                Leads
               </TabsTrigger>
               <TabsTrigger value="vehicles">
                 <Car className="mr-2 h-4 w-4" />
@@ -408,6 +413,12 @@ export default function Admin() {
               )}
             </TabsContent>
             
+            <TabsContent value="leads" className="mt-6">
+              {hasAdminAccess ? <LeadsTable /> : (
+                <Card><CardContent className="py-12 text-center text-muted-foreground">You need staff access to view leads</CardContent></Card>
+              )}
+            </TabsContent>
+
             <TabsContent value="vehicles" className="mt-6">
               {hasAdminAccess ? (
                 <VehiclesManager />

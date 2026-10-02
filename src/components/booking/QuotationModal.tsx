@@ -13,6 +13,7 @@ import { calculateFare, isInterstateTrip, type FareBreakdown } from "@/lib/prici
 import { pinnedFareFor } from "@/lib/pinnedFare";
 import { InterstateNoticeBanner } from "@/components/InterstateNoticeBanner";
 import { trackFunnel } from "@/lib/funnelTelemetry";
+import { QuoteCallbackForm } from "@/components/booking/QuoteCallbackForm";
 
 interface Vehicle {
   id: string;
@@ -68,6 +69,13 @@ export const QuotationModal = ({
   const [loading, setLoading] = useState(true);
   const [expandedInclusions, setExpandedInclusions] = useState<string | null>(null);
   const [showBreakdown, setShowBreakdown] = useState<string | null>(null);
+  const [callbackFor, setCallbackFor] = useState<string | null>(null);
+  const locLabel = (v: unknown): string => {
+    const first = Array.isArray(v) ? v[0] : v;
+    if (typeof first === "string") return first.slice(0, 300);
+    const o = first as { value?: string; address?: string } | undefined;
+    return String(o?.value ?? o?.address ?? "").slice(0, 300);
+  };
 
   useEffect(() => {
     if (open) {
@@ -394,6 +402,32 @@ export const QuotationModal = ({
                   >
                     Select
                   </Button>
+                  {callbackFor === vehicle.id ? (
+                    <QuoteCallbackForm
+                      snapshot={{
+                        vehicle: vehicle.vehicle_type,
+                        vehicle_name: getVehicleDisplayName(vehicle.vehicle_type),
+                        quoted_amount: Math.round(quotedPrice),
+                        currency: "INR",
+                        service_type: serviceType,
+                        distance_km: Number(distance.toFixed(1)),
+                        duration_min: duration || undefined,
+                        pickup: locLabel(pickup),
+                        drop: locLabel(dropoff),
+                        all_inclusive: !!pinned?.allInclusive,
+                        formula: breakdown.formula,
+                        shown_at: new Date().toISOString(),
+                      }}
+                    />
+                  ) : (
+                    <button
+                      type="button"
+                      className="text-xs text-primary underline underline-offset-2 mt-2 min-h-[32px]"
+                      onClick={() => setCallbackFor(vehicle.id)}
+                    >
+                      Request a callback for this quote
+                    </button>
+                  )}
                 </Card>
               );
             })}

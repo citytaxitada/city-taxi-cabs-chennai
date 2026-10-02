@@ -5,15 +5,12 @@ import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { Phone, Loader2, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
-import { trackFunnel, trackEvent } from "@/lib/funnelTelemetry";
-import { attributionPayload } from "@/lib/attribution";
+import { trackFunnel } from "@/lib/funnelTelemetry";
+import { submitLead } from "@/lib/leads";
 
 /**
- * Homepage Quick Call-Back strip — 2-field lead capture above the full
- * booking panel. Removes friction for visitors who don't want to fill in
- * pickup/drop/date/time + email. Submits to the same create_public_booking
- * RPC with a placeholder pickup date so admin workflow stays the same.
+ * Homepage Quick Call-Back strip — 2-field lead capture. Creates a real lead
+ * (never a placeholder ₹0 booking) and alerts the team by email + WhatsApp.
  */
 const schema = z.object({
   customer_name: z.string().trim().min(2, "Enter your name").max(80),
@@ -34,6 +31,7 @@ const HomepageQuickCallback = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting || done) return;
     const parsed = schema.safeParse({ customer_name: name, customer_phone: phone });
     if (!parsed.success) {
       toast.error(parsed.error.issues[0]?.message ?? "Invalid input");
@@ -42,59 +40,17 @@ const HomepageQuickCallback = () => {
 
     setSubmitting(true);
     try {
-      const tomorrow = new Date(Date.now() + 86400000);
-      const fromTxt = from.trim() || "Chennai (to confirm)";
-      const toTxt = to.trim() || "Destination (to confirm)";
-
-      const payload = {
-        service_type: "outstation_oneway" as const,
-        pickup_locations: [{ id: 1, value: fromTxt }] as unknown as never,
-        dropoff_locations: [{ id: 1, value: toTxt }] as unknown as never,
-        pickup_date: tomorrow.toISOString().split("T")[0],
-        pickup_time: "09:00",
-        customer_name: parsed.data.customer_name,
-        customer_phone: parsed.data.customer_phone,
-        customer_email: `callback+${parsed.data.customer_phone.replace(/\D/g, "")}@cabschennai.in`,
-        adults: 1,
-        kids: 0,
-        bags_23kg: 0,
-        bags_15kg: 0,
-        base_fare: 0,
-        total_fare: 0,
-        special_notes: `Homepage quick callback request — ${fromTxt} → ${toTxt}. Please call back within 5 minutes.`,
-        attribution: attributionPayload("callback"),
-      };
-
-      const { data: rpcRows, error } = await supabase
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        .rpc("create_public_booking" as any, { payload: payload as any });
-      if (error) throw error;
-      const data = Array.isArray(rpcRows) ? rpcRows[0] : rpcRows;
-      if (data?.id) trackEvent("generate_lead", { lead_type: "callback", currency: "INR", value: 0 });
-
-      if (data?.id) {
-        supabase.functions
-          .invoke("send-booking-notification", {
-            body: {
-              bookingId: data.id,
-              // eslint-disable-next-line @typescript-eslint/no-explicit-any
-              notificationToken: (data as any).notification_token,
-              source: "homepage_quick_callback",
-            },
-          })
-          .then(({ error: notifError }) => {
-            if (notifError) console.warn("[QuickCallback] notify failed", notifError);
-          });
-      }
-
-      setReference(data?.booking_reference ?? null);
+      const r = await submitLead({
+        contact_method: "quick_callback",
+        name: parsed.data.customer_name,
+        phone: parsed.data.customer_phone,
+        pickup: from.trim() || undefined,
+        drop: to.trim() || undefined,
+      });
+      setReference(r.reference);
       setDone(true);
-      trackFunnel("quick_callback_submitted", { ref: data?.booking_reference });
-      toast.success(
-        data?.booking_reference
-          ? `We'll call you in 5 minutes — Ref ${data.booking_reference}`
-          : "Thank you! We'll call you within 5 minutes."
-      );
+      trackFunnel("quick_callback_submitted", { ref: r.reference });
+      toast.success(`We'll call you in 5 minutes — Ref ${r.reference}`);
     } catch (err) {
       console.error("Quick callback failed", err);
       toast.error("Could not submit. Please call +91 84282 97982.");

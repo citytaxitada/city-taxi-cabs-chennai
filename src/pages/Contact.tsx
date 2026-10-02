@@ -15,6 +15,7 @@ import { Phone, Mail, MapPin, Clock, MessageCircle, Building2 } from 'lucide-rea
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { serializeGraph } from "@/lib/schemaSerializer";
+import { submitLead } from '@/lib/leads';
 import { attributionPayload } from "@/lib/attribution";
 import { trackEvent } from "@/lib/funnelTelemetry";
 import { CONTACT_HERO } from "@/data/staticPageHeroes";
@@ -108,16 +109,30 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
     setIsSubmitting(true);
 
+    // 1) Persist a real lead first — the enquiry survives even if email fails.
+    let leadSaved = false;
     try {
-      const { data, error } = await supabase.functions.invoke('send-contact-email', {
+      await submitLead({
+        contact_method: 'contact_form',
+        name: formData.name,
+        phone: formData.phone,
+        email: formData.email,
+        message: formData.message,
+      });
+      leadSaved = true;
+    } catch (err) {
+      console.warn('Lead save failed', err);
+    }
+
+    // 2) Existing contact email (also archives to contact_enquiries + customer ack).
+    try {
+      const { error } = await supabase.functions.invoke('send-contact-email', {
         body: { ...formData, attribution: attributionPayload('contact_form') }
       });
-      if (!error) trackEvent('generate_lead', { lead_type: 'contact_form', currency: 'INR', value: 0 });
-
-      if (error) throw error;
-
+      if (error && !leadSaved) throw error;
       toast.success('Thank you! We will get back to you soon.');
       setFormData({ name: '', email: '', phone: '', message: '' });
     } catch (error) {

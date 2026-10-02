@@ -1,7 +1,7 @@
 // First-touch attribution + global click-to-call / WhatsApp tracking.
 // Zero render cost: reads URL once, stores in sessionStorage, and installs a
 // single delegated click listener. Never alters link behaviour.
-import { trackEvent } from "./funnelTelemetry";
+import { trackEvent, trackFunnelOnce } from "./funnelTelemetry";
 
 export interface Attribution {
   utm_source?: string;
@@ -13,7 +13,16 @@ export interface Attribution {
   landing_page?: string;
 }
 
-export type ContactMethod = "web_booking" | "callback" | "quick_enquiry" | "contact_form";
+export type ContactMethod =
+  | "web_booking"
+  | "callback"
+  | "quick_enquiry"
+  | "contact_form"
+  | "web_enquiry"
+  | "quick_callback"
+  | "quote_request"
+  | "whatsapp_click"
+  | "phone_click";
 
 const KEY = "cc_attribution_v1";
 const PARAMS = ["utm_source", "utm_medium", "utm_campaign", "gclid", "fbclid"] as const;
@@ -100,6 +109,8 @@ export function installContactTracking(): void {
           page_location: window.location.href.split("?")[0],
           route_context: getRouteContext(),
         });
+        const page = window.location.pathname;
+        trackFunnelOnce(kind === "tel" ? "phone_click" : "whatsapp_click", page, { page });
       } catch {
         /* never interfere with the click */
       }

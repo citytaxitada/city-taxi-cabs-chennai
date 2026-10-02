@@ -12,7 +12,11 @@ export type FunnelEvent =
   | "booking_submitted"
   | "booking_succeeded"
   | "booking_failed"
-  | "quick_callback_submitted";
+  | "quick_callback_submitted"
+  | "lead_submitted"
+  | "booking_start"
+  | "phone_click"
+  | "whatsapp_click";
 
 type Payload = Record<string, string | number | boolean | undefined>;
 type Gtag = (...args: unknown[]) => void;
@@ -69,4 +73,16 @@ export function trackEvent(name: string, payload: Payload = {}): void {
 
 export function trackFunnel(event: FunnelEvent, payload: Payload = {}): void {
   trackEvent(`funnel_${event}`, payload);
+}
+
+const lastFired = new Map<string, number>();
+/** Fire at most once per key within windowMs — prevents double counting repeated clicks / re-renders. */
+export function trackFunnelOnce(event: FunnelEvent, key: string, payload: Payload = {}, windowMs = 5000): boolean {
+  const k = `${event}|${key}`;
+  const now = Date.now();
+  const prev = lastFired.get(k);
+  if (prev !== undefined && now - prev < windowMs) return false;
+  lastFired.set(k, now);
+  trackFunnel(event, payload);
+  return true;
 }
