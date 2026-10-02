@@ -1,4 +1,5 @@
 import { SRI_CITY_HERO } from "@/data/sriCityHero";
+import { SRI_CITY_AIRPORT_TIME_ANSWER } from "@/data/sriCityAirportFacts";
 import { lazy, Suspense } from "react";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
@@ -246,7 +247,7 @@ const SriCity = () => {
           {
             "@type": "Question",
             name: "How far is Sri City from Chennai Airport (MAA)?",
-            acceptedAnswer: { "@type": "Answer", text: "Sri City is 90 km from Chennai International Airport (MAA) via NH16. Travel time is 2 hr to 2 hr 30 min depending on traffic. Fixed all-inclusive fare: sedan ₹3,000, SUV ₹4,500, Innova Crysta ₹5,500." },
+            acceptedAnswer: { "@type": "Answer", text: `${SRI_CITY_AIRPORT_TIME_ANSWER} Fixed all-inclusive fares: sedan ₹3,000, SUV ₹4,500 and Innova Crysta ₹5,500.` },
           },
           {
             "@type": "Question",
@@ -354,7 +355,7 @@ const SriCity = () => {
         <title>Chennai to Sri City Taxi ₹15/km | 24/7 Cab · Krea, Tada</title>
         <meta
           name="description"
-          content="Sri City cab from Chennai ₹3,000 (90km, 2hrs). Daily corporate transfers, Krea University, Tada drop. Sedan ₹15/km, SUV ₹22/km. WhatsApp 84282 97982 · 24/7."
+          content="Sri City cab: Sedan ₹15/km, SUV ₹22/km. MAA transfer: 90 km, about 2 hours 30 minutes via NH16; sedan ₹3,000 all-inclusive."
         />
         <meta
           name="keywords"
@@ -363,7 +364,7 @@ const SriCity = () => {
         <meta property="og:title" content="Chennai to Sri City Taxi ₹15/km | 24/7 Cab · Krea, Tada" />
         <meta
           property="og:description"
-          content="Chennai → Sri City cab ₹3,000. 90 km / 2 hrs. Daily corporate, Krea University, Tada drop. Sedan/SUV. WhatsApp 24/7."
+          content="Sri City cab: Sedan ₹15/km, SUV ₹22/km. MAA transfer: 90 km, about 2 hours 30 minutes via NH16; sedan ₹3,000 all-inclusive."
         />
         <meta property="og:url" content="https://cabschennai.in/sri-city" />
         <meta property="og:type" content="website" />
@@ -792,7 +793,7 @@ const SriCity = () => {
                     {[
                       ["MGR Chennai Central", "70 km", "2 hr", "Sedan / SUV", "3 hr before train"],
                       ["Chennai Egmore", "75 km", "2 hr 10 min", "Sedan", "3 hr before train"],
-                      ["Chennai Airport (MAA)", "90 km", "2 hr 15 min", "Sedan / SUV", "4 hr before flight"],
+                      ["Chennai Airport (MAA)", "90 km", "about 2 hours 30 minutes", "Sedan / SUV", "4 hr before flight"],
                       ["Tirupati (Renigunta) Airport", "115 km", "2 hr 30 min", "Sedan / SUV", "3 hr before flight"],
                       ["Tambaram", "115 km", "2 hr 45 min", "SUV", "3 hr before train"],
                       ["Kilambakkam Bus Terminus", "120 km", "2 hr 45 min", "SUV", "2.5 hr before bus"],

@@ -1,4 +1,5 @@
 import { SULLURUPETA_AIRPORT } from "./sullurupetaFacts";
+import { SRI_CITY_AIRPORT_FACTS, SRI_CITY_AIRPORT_TIME_ANSWER } from "./sriCityAirportFacts";
 // Per-cluster distance/fare/FAQ data targeting zero-click GSC queries.
 // Wired into QueryIntentBlock + QueryFAQBlock on the relevant landing pages.
 // Patch B (Plan v1) — June 2026.
@@ -18,13 +19,13 @@ export interface ClusterIntent {
 export const sriCityIntent: ClusterIntent = {
   heading: "Sri City Distance & Fare from Chennai, Tada, Krea University",
   intro:
-    "Sri City (SEZ) is 90 km north of Chennai on NH-16, just past Tada in Andhra Pradesh. The drive takes 1 hr 45 min – 2 hr 15 min depending on Redhills and Gummidipoondi traffic. Chennai Airport (MAA) to Sri City is 90 km / 2 hr 15 min via ORR + NH-16. Below are exact distances and one-way fares used by City Cabs Chennai for 24/7 verified sedan/SUV transfers — Krea University, Kimberly-Clark, Kellogg's, Isuzu, Colgate, Pepsi and Mondelez gates included.",
+    `Sri City (SEZ) is north of Chennai on NH16, just past Tada in Andhra Pradesh. ${SRI_CITY_AIRPORT_TIME_ANSWER} Below are the published distances and one-way fares used by City Cabs Chennai for 24/7 verified sedan/SUV transfers.`,
   distanceRows: [
     { from: "Chennai (T.Nagar)", to: "Sri City Main Gate", distance: "90 km", drive: "2 hr", sedan: "₹3,000", suv: "₹4,500" },
-    { from: "Chennai Airport (MAA)", to: "Sri City / Krea", distance: "90 km", drive: "2 hr 15 min", sedan: "₹3,000", suv: "₹4,500" },
+    { from: "Chennai Airport (MAA)", to: "Sri City / Krea", distance: "90 km", drive: SRI_CITY_AIRPORT_FACTS.durationText, sedan: "₹3,000", suv: "₹4,500" },
     { from: "Tada Railway Station", to: "Sri City", distance: "12 km", drive: "20 min", sedan: "₹600", suv: "₹900" },
     { from: "Sri City", to: "Chennai (one-way drop)", distance: "90 km", drive: "2 hr", sedan: "₹3,000", suv: "₹4,500" },
-    { from: "Sri City", to: "Chennai Airport (MAA)", distance: "90 km", drive: "2 hr 15 min", sedan: "₹3,000", suv: "₹4,500" },
+    { from: "Sri City", to: "Chennai Airport (MAA)", distance: "90 km", drive: SRI_CITY_AIRPORT_FACTS.durationText, sedan: "₹3,000", suv: "₹4,500" },
     { from: "Sri City", to: "Tirupati (Renigunta) Airport (TIR)", distance: "115 km", drive: "2 hr 30 min", sedan: "₹3,200", suv: "₹4,500" },
     { from: "Sri City", to: "MGR Chennai Central", distance: "70 km", drive: "2 hr", sedan: "₹3,000", suv: "₹4,500" },
     { from: "Sri City", to: "Chennai Egmore", distance: "75 km", drive: "2 hr 10 min", sedan: "₹3,000", suv: "₹4,500" },
@@ -52,8 +53,8 @@ export const sriCityIntent: ClusterIntent = {
   faqs: [
     { q: "What is the Chennai to Sri City distance and how long is the drive?", a: "Chennai to Sri City is 90 km via NH-16 (Tada exit). Door-to-door drive time is 1 hr 45 min to 2 hr 15 min depending on Redhills, Gummidipoondi and Tada toll traffic. City Cabs sedan one-way fare is ₹3,000 inclusive of toll." },
     { q: "What is the Sri City to Chennai distance and cab fare?", a: "Sri City to Chennai is 90 km via NH-16, 1 hr 45 min – 2 hr in normal traffic. Sedan one-way drop ₹3,000, SUV ₹4,500 — toll, AP entry and driver bata included. Round trip starts at ₹14/km sedan with 250 km/day cap." },
-    { q: "What is the Sri City to Chennai Airport (MAA) distance?", a: "Sri City to Chennai Airport (MAA) is 90 km via NH-16 and Outer Ring Road — 2 hr to 2 hr 15 min. Sedan ₹3,000, SUV ₹4,500, Innova Crysta ₹5,500, all-inclusive. Pre-book 90 minutes ahead for 4–8 AM international departures." },
-    { q: "Which is the nearest airport to Sri City and Krea University?", a: "Chennai International Airport (MAA) is the primary nearest airport — 90 km / 2 hr 15 min via NH-16 with wide domestic and international connectivity. Tirupati (Renigunta) International Airport (TIR) is 115 km / 2 hr 30 min via the new Naidupeta–Tirupati National Highway (grade-separated, minimal signals) and is a good alternative for domestic flights from Hyderabad, Bengaluru, Delhi and Mumbai." },
+    { q: "What is the Sri City to Chennai Airport (MAA) distance?", a: `${SRI_CITY_AIRPORT_TIME_ANSWER} Sedan ₹3,000, SUV ₹4,500 and Innova Crysta ₹5,500 are all-inclusive.` },
+    { q: "Which is the nearest airport to Sri City and Krea University?", a: `Chennai International Airport (MAA) is the primary nearest airport — ${SRI_CITY_AIRPORT_FACTS.distanceKm} km and ${SRI_CITY_AIRPORT_FACTS.durationText} via the ${SRI_CITY_AIRPORT_FACTS.routeText}. ${SRI_CITY_AIRPORT_FACTS.trafficText} Tirupati (Renigunta) International Airport (TIR) is 115 km / 2 hr 30 min via the Naidupeta–Tirupati National Highway.` },
     { q: "How far is Tada railway station from Sri City?", a: "Tada railway station is 12 km / 20 minutes from Sri City main gate. Sedan pickup ₹600, SUV ₹900. Drivers track Howrah Mail, Coromandel Express and Tirupati passenger arrivals for on-time pickups." },
     { q: "How many companies operate in Sri City today?", a: "Sri City hosts 200+ operational companies across electronics, auto, FMCG, personal care, pharma, building materials and paper — including Kimberly-Clark, Daikin, Daikin Aluminium, LG Electronics, PepsiCo, Kellogg's, Panasonic, Havells, Blue Star, Thermax, Isuzu, Colgate-Palmolive, Mondelez, Cadbury, Hero MotoCorp, Alstom, Kobelco, PG Technoplast and Solum India Hightech. The authoritative live tenant list is maintained by Sri City Pvt Ltd at sricity.in." },
     { q: "Does City Cabs serve all Sri City company gates?", a: "Yes. We pick up & drop at all Sri City SEZ gates — Kimberly-Clark, Daikin, LG Electronics, Kellogg's, Isuzu, Colgate, PepsiCo, Mondelez, Hero MotoCorp, Cadbury, Alstom, Panasonic, Havells, Thermax and PG Technoplast — plus KREA University academic block, IIIT Sri City Chittoor, IFMR and the Sri City schools. Pre-booked badged drivers for vendor and visitor entries." },

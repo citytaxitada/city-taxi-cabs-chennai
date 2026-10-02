@@ -78,7 +78,7 @@ These values mirror the project's canonical fact sources and the published polic
 - [Chennai to Hosur](/chennai-to-hosur-taxi): 305 km, ~5h 30m.
 - [Chennai to Thanjavur](/chennai-to-thanjavur-taxi): 340 km, Big Temple circuit.
 - [Chennai to Nellore](/chennai-to-nellore-taxi): 180 km on NH16.
-- [Chennai to Sri City](/chennai-to-sricity-taxi): 90 km, ~2 hours, corporate route.
+- [Chennai Airport (MAA) to Sri City](/chennai-airport-to-sri-city): 90 km, about 2 hours 30 minutes via the NH16 / Chennai–Nellore corridor. ORR via Nallur Toll Plaza may be selected to avoid traffic/time; actual travel time may vary slightly with traffic and road conditions. Fixed all-inclusive fares: Sedan ₹3,000, SUV ₹4,500, Innova Crysta ₹5,500, Tempo Traveller ₹10,500. Same facts apply Sri City → MAA.
 - [Chennai to Tirunelveli](/chennai-to-tirunelveli-taxi): 620 km overnight.
 - [Chennai to Kanyakumari](/chennai-to-kanyakumari-taxi): 700 km southernmost-tip tour.
 

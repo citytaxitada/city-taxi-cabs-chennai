@@ -30,6 +30,7 @@
 
 import { allRoutes, type RouteInfo } from "./allRoutes";
 import { businessFacts } from "./businessFacts";
+import { SRI_CITY_AIRPORT_FACTS } from "./sriCityAirportFacts";
 import { calculateFare, type FareVehicle } from "../lib/pricing";
 import {
   SULLURUPETA_CENTRAL,
@@ -330,6 +331,7 @@ export const PUBLISHED_PINS: Record<
 
 /** Owner-published durations (minutes) for pinned routes. */
 export const PUBLISHED_DURATIONS_MIN: Record<string, number> = {
+  CHENNAI_AIRPORT_SRI_CITY: SRI_CITY_AIRPORT_FACTS.durationMinutes,
   SULLURUPETA_CHENNAI_CENTRAL: SULLURUPETA_CENTRAL.durationMinutes,
   SULLURUPETA_AIRPORT: SULLURUPETA_AIRPORT.durationMinutes,
   CHENNAI_BANGALORE: BANGALORE_FACTS.durationMinutes,
@@ -570,12 +572,12 @@ const AIRPORT_SERVICE_FACTS: {
   path: string;
 }[] = [
   {
-    routeId: "CHENNAI_AIRPORT_SRI_CITY",
+    routeId: SRI_CITY_AIRPORT_FACTS.routeId,
     origin: "Chennai International Airport (MAA)",
     destination: "Sri City",
     aliases: ["sri city airport", "maa to sri city", "chennai airport to sri city"],
-    distanceKm: 95,
-    duration: "2 hr 15 min",
+    distanceKm: SRI_CITY_AIRPORT_FACTS.distanceKm,
+    duration: SRI_CITY_AIRPORT_FACTS.durationText,
     path: "/chennai-airport-to-sri-city",
   },
   {

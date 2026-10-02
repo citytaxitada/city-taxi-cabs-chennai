@@ -1,4 +1,5 @@
 import { SULLURUPETA_CENTRAL, SULLURUPETA_AIRPORT, SULLURUPETA_FAQS, SULLURUPETA_VEHICLES } from "./sullurupetaFacts";
+import { SRI_CITY_AIRPORT_FACTS, SRI_CITY_AIRPORT_TIME_ANSWER } from "./sriCityAirportFacts";
 // Reverse-direction route content (origin → Chennai).
 // Mirrors routeContent.ts but for inbound trips from satellite cities INTO Chennai.
 // Each entry produces a /{origin}-to-chennai-taxi page with unique 700+ word content,
@@ -310,7 +311,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       ],
       keyTakeaways: [
         'Flat ₹3,000 sedan / ₹4,500 SUV from any Sri City SEZ gate — Kimberly-Clark, Daikin, LG Electronics, PepsiCo, Kellogg’s, Panasonic, Havells, Blue Star, Thermax — or Krea University to any Chennai drop point.',
-        'MAA airport drop takes 2 hr – 2 hr 15 min via NH-16 and the Chennai Outer Ring Road (ORR); leave Sri City 4 hours before international, 3 hours before domestic departures.',
+        `${SRI_CITY_AIRPORT_TIME_ANSWER} Leave Sri City 4 hours before international and 3 hours before domestic departures.`,
         'Krea University Sri City campus pickups connect directly with the Krea admin office at Alwarpet, Chennai — same flat fare, no per-address surcharge.',
         'IIIT Sri City, IFMR, Chinmaya Vidyalaya and Accord School are supported campus pickup zones at the standard flat corridor rate.',
         'GST-compliant tax invoices for corporate booking accepted by all major Sri City SEZ tenants and Krea University finance office.',
@@ -866,7 +867,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       { period: 'Sankranti / Pongal week', scale: 'season', pattern: 'Heavy AP-bound outbound travel; vehicle availability tightens.', advice: 'Book both legs together.' },
     ],
     travelPurposes: [
-      { purpose: 'Airport connections', who: 'SEZ executives, expatriate managers, campus travellers and NRI families', typicalTrip: 'Sri City → MAA Terminal 1 / 4 (domestic) or Terminal 2 (international), ₹3,000 sedan, 2 hr – 2 hr 15 min' },
+      { purpose: 'Airport connections', who: 'SEZ executives, expatriate managers, campus travellers and NRI families', typicalTrip: `Sri City → MAA Terminal 1 / 4 (domestic) or Terminal 2 (international), ₹3,000 sedan, ${SRI_CITY_AIRPORT_FACTS.durationText}` },
       { purpose: 'Industrial and shift travel', who: 'Kimberly-Clark, Daikin, LG, PepsiCo, Kellogg’s, Panasonic, Havells, Blue Star and Thermax employees', typicalTrip: 'SEZ gate → Chennai city or OMR, GST-invoiced, shift-timed' },
       { purpose: 'Vendor and audit visits', who: 'Suppliers, buyers, quality auditors and certification bodies', typicalTrip: 'Chennai → SEZ gate round trip with 3–4 hours waiting' },
       { purpose: 'Executive and delegation travel', who: 'Head-office leadership and overseas delegations', typicalTrip: 'MAA meet-and-greet → SEZ gate, day-hire vehicle retained' },
@@ -1855,7 +1856,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         wikidata: 'https://www.wikidata.org/wiki/Q7581224',
         distanceToChennai: '90 km',
         distanceToMAA: '90 km',
-        driveToMAA: '2 hr 15 min',
+        driveToMAA: SRI_CITY_AIRPORT_FACTS.durationText,
         sedanFareToChennai: '3,000',
         sedanFareToMAA: '3,500',
         passage:
