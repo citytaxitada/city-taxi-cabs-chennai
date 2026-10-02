@@ -86,22 +86,3 @@ export function trackFunnelOnce(event: FunnelEvent, key: string, payload: Payloa
   trackFunnel(event, payload);
   return true;
 }
-
-/** Delegated tel: / WhatsApp click tracking (phone_click, whatsapp_click). Idempotent. */
-export function installContactClickTracking(): void {
-  const w = win() as (W & { __ccContactClicks?: boolean }) | undefined;
-  if (!w || w.__ccContactClicks || typeof document === "undefined") return;
-  w.__ccContactClicks = true;
-  document.addEventListener(
-    "click",
-    (e) => {
-      const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
-      if (!a) return;
-      const href = a.getAttribute("href") || "";
-      const page = window.location.pathname;
-      if (href.startsWith("tel:")) trackFunnelOnce("phone_click", href + page, { page });
-      else if (/wa\.me|whatsapp\.com/i.test(href)) trackFunnelOnce("whatsapp_click", page, { page });
-    },
-    { capture: true, passive: true },
-  );
-}
