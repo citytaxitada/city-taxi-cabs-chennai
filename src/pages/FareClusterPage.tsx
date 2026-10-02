@@ -42,7 +42,7 @@ const FareClusterPage = () => {
   const published = data.published ?? null;
   const fixedOneWay = published?.pricingModel === "PUBLISHED_FIXED_ONE_WAY";
   const showPerKm = !fixedOneWay;
-  const { title, description } = fareClusterMeta(data);
+  const { title, description, intro } = fareClusterMeta(data);
 
   const schema = {
     "@context": "https://schema.org",
@@ -160,9 +160,13 @@ const FareClusterPage = () => {
                 Chennai to <span className="text-primary">{data.destination}</span> Taxi Fare
               </h1>
               <p className="text-lg text-muted-foreground mb-6">
-                Transparent per-km fares for one-way and round-trip cabs from Chennai to {data.destination}.
-                Sedan, SUV, Innova Crysta and Tempo Traveller — driver bata, GST and night charges shown
-                up-front. {data.distanceKm} km · {data.driveHours} drive.
+                {fixedOneWay ? intro : (
+                  <>
+                    Transparent per-km fares for one-way and round-trip cabs from Chennai to {data.destination}.
+                    Sedan, SUV, Innova Crysta and Tempo Traveller — driver bata, GST and night charges shown
+                    up-front. {data.distanceKm} km · {data.driveHours} drive.
+                  </>
+                )}
               </p>
               <div className="flex flex-wrap gap-3">
                 <Button size="lg" onClick={goBook}>

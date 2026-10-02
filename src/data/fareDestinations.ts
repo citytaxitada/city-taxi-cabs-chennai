@@ -9,7 +9,7 @@
 import { ONEWAY_RATES, ROUNDTRIP_RATES, type FareVehicle } from "@/lib/pricing";
 import { getPublishedRouteCopy, type PublishedRouteCopy } from "@/data/commercialCopy";
 import { allRoutes } from "@/data/allRoutes";
-import { BANGALORE_FACTS, BANGALORE_FAQS, BANGALORE_ROUTE_1, BANGALORE_ROUTE_2_CAVEAT } from "@/data/bangaloreFacts";
+import { BANGALORE_DIRECT_ANSWER, BANGALORE_FACTS, BANGALORE_FAQS, BANGALORE_ROUTE_1, BANGALORE_ROUTE_2_CAVEAT } from "@/data/bangaloreFacts";
 
 export interface VehicleFare { perKm: number; oneWay: number; roundTrip: number; }
 
@@ -35,6 +35,8 @@ export interface FareDestination {
    * presentation and MUST NOT advertise per-km rates or extra charges.
    */
   published?: PublishedRouteCopy | null;
+  /** Owner-confirmed first meaningful answer; overrides the generated intro. */
+  directAnswer?: string;
   highlights: string[];
   stops: string[];
   faqs: { q: string; a: string }[];
@@ -148,6 +150,7 @@ export const fareDestinations: Record<string, FareDestination> = {
     driverBata: BATA,
     nightCharge: NIGHT,
     published: getPublishedRouteCopy("CHENNAI_BANGALORE"),
+    directAnswer: BANGALORE_DIRECT_ANSWER,
     highlights: [
       `Standard published route: ${BANGALORE_ROUTE_1}`,
       "Published one-way fares are inclusive of all standard charges on the standard route",
@@ -301,7 +304,7 @@ export const fareClusterMeta = (d: FareDestination) => {
     ? `Chennai to ${d.destination} taxi fare: sedan ₹${inr(d.fares.sedan.oneWay)}, SUV ₹${inr(d.fares.suv.oneWay)}, Innova ₹${inr(d.fares.innova.oneWay)}. ${d.distanceKm} km · ${d.driveHours}. All-inclusive. 24/7.`
     : `Chennai to ${d.destination} taxi fare from sedan ₹${inr(d.fares.sedan.oneWay)}, SUV ₹${inr(d.fares.suv.oneWay)} one way. ${d.distanceKm} km · ${d.driveHours}. Toll & bata extra. 24/7 booking.`
   ).slice(0, 160);
-  const intro = fixed
+  const intro = d.directAnswer ? d.directAnswer : fixed
     ? `Chennai to ${d.destination} is ${d.distanceKm} km (${d.driveHours}). Published one-way fare: sedan ₹${inr(d.fares.sedan.oneWay)}, SUV ₹${inr(d.fares.suv.oneWay)}, Innova Crysta ₹${inr(d.fares.innova.oneWay)} — inclusive of all charges.`
     : `Chennai to ${d.destination} is ${d.distanceKm} km (${d.driveHours}). One-way fare starts from sedan ₹${inr(d.fares.sedan.oneWay)} and SUV ₹${inr(d.fares.suv.oneWay)}; toll and driver bata are extra and your exact fare is confirmed at booking.`;
   return { title, description, intro };
