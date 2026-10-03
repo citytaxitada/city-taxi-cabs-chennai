@@ -54,14 +54,14 @@ export const ONEWAY_RATES: Record<FareVehicle, RateRow> = {
   suv:    { perKm: 22, driverBata: 600,  margin: 220, garageBufferKm: 0,  minKmPerDay: 0,   minBillableKm: 130, forceRoundTrip: false },
   // Crysta: 2026 tariff sheet — ₹21/km, 250 km minimum, ₹600/day driver allowance.
   crysta: { perKm: CRYSTA_TARIFF_2026.outstation.perKm, driverBata: CRYSTA_TARIFF_2026.outstation.driverBataPerDay, margin: 200, garageBufferKm: 10, minKmPerDay: 0, minBillableKm: CRYSTA_TARIFF_2026.outstation.minKmPerDay, forceRoundTrip: false },
-  tempo:  { perKm: 23, driverBata: 1000, margin: 400, garageBufferKm: 30, minKmPerDay: 0,   minBillableKm: 0,   forceRoundTrip: true  },
+  tempo:  { perKm: 24, driverBata: 1000, margin: 400, garageBufferKm: 30, minKmPerDay: 0,   minBillableKm: 0,   forceRoundTrip: true  },
 };
 
 export const ROUNDTRIP_RATES: Record<FareVehicle, RateRow> = {
   sedan:  { perKm: 14, driverBata: 500,  margin: 200, garageBufferKm: 8,  minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
   suv:    { perKm: 18, driverBata: 700,  margin: 300, garageBufferKm: 10, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
   crysta: { perKm: CRYSTA_TARIFF_2026.outstation.perKm, driverBata: CRYSTA_TARIFF_2026.outstation.driverBataPerDay, margin: 300, garageBufferKm: 20, minKmPerDay: CRYSTA_TARIFF_2026.outstation.minKmPerDay, minBillableKm: 0, forceRoundTrip: false },
-  tempo:  { perKm: 23, driverBata: 1000, margin: 500, garageBufferKm: 15, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
+  tempo:  { perKm: 24, driverBata: 1000, margin: 500, garageBufferKm: 15, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
 };
 
 // ─── Airport transfer slabs (unchanged) ────────────────────────────────────
@@ -100,7 +100,7 @@ export const LOCAL_PACKAGES: Record<string, Record<GenericVehicle, number>> = {
   "5hr-50km":  { sedan: 1550, suv: 2700, tempo: 3500 },
   "6hr-60km":  { sedan: 1800, suv: 2700, tempo: 4000 },
   "7hr-70km":  { sedan: 2050, suv: 3400, tempo: 4500 },
-  "8hr-80km":  { sedan: 2300, suv: 3400, tempo: 5000 },
+  "8hr-80km":  { sedan: 2300, suv: 3300, tempo: 7500 },
   "9hr-90km":  { sedan: 2550, suv: 3800, tempo: 5500 },
   "10hr-100km":{ sedan: 2800, suv: 3800, tempo: 6000 },
   "11hr-110km":{ sedan: 3050, suv: 4150, tempo: 6500 },

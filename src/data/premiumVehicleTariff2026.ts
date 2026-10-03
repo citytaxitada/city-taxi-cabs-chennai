@@ -56,10 +56,14 @@ const EXTRAS = { roofCarrier: 500, hillRoad: 500, interstatePermit: 1200, nightA
 export const CRYSTA_TARIFF_2026: PremiumVehicleTariff = {
   id: "crysta",
   name: "Toyota Innova Crysta",
-  seats: "6–7 passengers",
+  seats: "6+1 standard (7+1 subject to availability)",
   airportTransfer: 2500,
+  // 8h/80km, 9h/90km and 10h/100km are one ₹4,300 band: after 8 hours the
+  // 10-hour package rule applies.
   packages: [
     { key: "5hr-50km", hours: 5, km: 50, price: 2500 },
+    { key: "8hr-80km", hours: 8, km: 80, price: 4300 },
+    { key: "9hr-90km", hours: 9, km: 90, price: 4300 },
     { key: "10hr-100km", hours: 10, km: 100, price: 4300 },
     { key: "15hr-150km", hours: 15, km: 150, price: 6300 },
     { key: "20hr-200km", hours: 20, km: 200, price: 8300 },
