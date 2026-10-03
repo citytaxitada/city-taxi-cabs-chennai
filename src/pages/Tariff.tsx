@@ -1166,7 +1166,7 @@ const Tariff = () => {
                   <h3 className="font-semibold text-lg mb-2">Maxi Cab</h3>
                   <p className="text-sm text-muted-foreground mb-3 text-justify">Tempo Traveller (Auto Round Trip)</p>
                   <ul className="text-sm space-y-1 text-left">
-                    <li>✓ 12-14 passengers</li>
+                    <li>✓ 12+1 standard (18+1 / 24+1 on demand)</li>
                     <li>✓ 12+ bags</li>
                     <li>✓ Group travel</li>
                     <li>✓ Weddings, events</li>

@@ -132,12 +132,11 @@ export const businessFacts: BusinessFacts = {
   // authoritative coverage layer. Owner decision, 2026-08-23.
   primaryStates: ["Tamil Nadu", "Andhra Pradesh", "Karnataka", "Puducherry"],
   fleetTypes: [
-    "Sedan (Etios / Dzire / Xcent)",
-    "SUV (Innova / Ertiga / Xylo)",
-    "Innova Crysta (premium)",
-    "Tempo Traveller 12-seater",
-    "Tempo Traveller 14-seater",
-    "Luxury (Camry / Fortuner / BMW / Mercedes on request)",
+    "Sedan / passenger car (Swift Dzire, Aura, Amaze, Sunny, Zest, Tigor, Urban Cruiser Taisor, Fronx, Ciaz, Glanza, Baleno, Etios)",
+    "SUV / MPV (Innova, Xylo, Lodgy, Carens, Ertiga, Rumion, Marazzo)",
+    "Toyota Innova Crysta (6+1 standard; 7+1 subject to availability)",
+    "Tempo Traveller 12+1 (18+1 and 24+1 on demand)",
+    "Premium / Luxury (Toyota Innova Crysta, Kia Carnival, Toyota Urban Cruiser Hyryder, Toyota Innova Hycross, Toyota Fortuner, Toyota Vellfire)",
   ],
   paymentMethods: ["UPI", "Card", "Net Banking", "Cash", "Corporate Invoice", "Advance Bank Transfer"],
   languages: ["English", "Tamil", "Telugu", "Hindi"],
