@@ -21,11 +21,11 @@ const TempoTravellerChennai = () => {
   const pageDescription = "Hire tempo traveller in Chennai — 12, 17, 20, 26 seater AC vans. Group outstation, weddings, pilgrimage. ₹25/km, push-back seats. WhatsApp book.";
 
   const faqs = [
-    { question: "How much does a tempo traveller cost in Chennai?", answer: "Tempo traveller hire in Chennai starts at ₹25/km for a 12-seater. 14-seater costs ₹28/km, 17-seater ₹30/km, and 26-seater ₹35/km. Driver bata ₹500/day extra." },
-    { question: "Can I book a tempo traveller for a one-way outstation trip?", answer: "Yes! We offer one-way drop taxi service for tempo travellers. Pay only for one-way distance — no return fare charged. Available for Pondicherry, Tirupati, Bangalore, and all outstation routes." },
+    { question: "How much does a tempo traveller cost in Chennai?", answer: "A 12+1 Tempo Traveller is ₹24/km on a round trip, with driver bata ₹1,000/day. One-way Tempo trips are calculated automatically as a round trip. On outstation trips, toll, parking and permit are extra at actuals. The Chennai local 8 hr / 80 km package is ₹7,500. 18+1 and 24+1 Tempo Travellers are available on demand, subject to availability, and are quoted on request." },
+    { question: "Can I book a tempo traveller for a one-way outstation trip?", answer: "Yes. One-way Tempo Traveller trips are priced automatically as a round trip at ₹24/km plus ₹1,000/day driver bata. Owner-published fixed fares (for example Chennai to Bangalore ₹21,500, all-inclusive) apply where a route has one." },
     { question: "Is AC available in tempo travellers?", answer: "All our tempo travellers come with AC, push-back reclining seats, music system, charging points, and ample luggage space. We maintain a clean, sanitized fleet." },
     { question: "How to book a tempo traveller in Chennai?", answer: "Book online at cabschennai.in, call +91 84282 97982, or WhatsApp us. Instant confirmation with driver details. We accept UPI, cards, and cash." },
-    { question: "Which tempo traveller is best for a group of 15?", answer: "For 15 passengers, we recommend our 17-seater tempo traveller at ₹30/km. It offers comfortable push-back seats with ample legroom and luggage space for everyone." },
+    { question: "Which tempo traveller is best for a group of 15?", answer: "For 15 passengers, request an 18+1 Tempo Traveller. Larger configurations (18+1 and 24+1) are available on demand, subject to availability, and are quoted on request." },
     { question: "Do you provide tempo travellers for wedding transport?", answer: "Yes! We offer decorated and non-decorated tempo travellers for wedding guest transport, reception pickups, and wedding processions across Chennai and outstation." },
   ];
 
@@ -63,20 +63,19 @@ const TempoTravellerChennai = () => {
         areaServed: [{ "@type": "City", name: "Chennai" }, { "@type": "State", name: "Tamil Nadu" }],
         offers: {
           "@type": "AggregateOffer",
-          lowPrice: "25",
-          highPrice: "35",
+          lowPrice: "24",
+          highPrice: "24",
           priceCurrency: "INR",
-          offerCount: "5",
+          offerCount: "1",
           availability: "https://schema.org/InStock"
         },
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Tempo Traveller Packages",
-          numberOfItems: 3,
+          numberOfItems: 2,
           itemListElement: [
-            { "@type": "Offer", itemOffered: { "@type": "Service", name: "12 Seater Tempo Traveller" }, priceSpecification: { "@type": "PriceSpecification", price: "25", priceCurrency: "INR", unitText: "per km" } },
-            { "@type": "Offer", itemOffered: { "@type": "Service", name: "17 Seater Tempo Traveller" }, priceSpecification: { "@type": "PriceSpecification", price: "30", priceCurrency: "INR", unitText: "per km" } },
-            { "@type": "Offer", itemOffered: { "@type": "Service", name: "26 Seater Mini Bus" }, priceSpecification: { "@type": "PriceSpecification", price: "35", priceCurrency: "INR", unitText: "per km" } }
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: "12+1 Tempo Traveller — round trip" }, priceSpecification: { "@type": "PriceSpecification", price: "24", priceCurrency: "INR", unitText: "per km" } },
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: "12+1 Tempo Traveller — Chennai local 8 hr / 80 km" }, price: "7500", priceCurrency: "INR" }
           ]
         }
       },
@@ -94,11 +93,9 @@ const TempoTravellerChennai = () => {
   }), [currentDate]);
 
   const vehicles = [
-    { seats: "12 Seater", rate: "₹25/km", best: "Small groups, family trips", features: ["AC", "Push-back seats", "Music system"] },
-    { seats: "14 Seater", rate: "₹28/km", best: "Medium groups, pilgrimages", features: ["AC", "Push-back seats", "Charging points"] },
-    { seats: "17 Seater", rate: "₹30/km", best: "Large groups, corporate", features: ["AC", "Push-back seats", "LCD screen"] },
-    { seats: "20 Seater", rate: "₹32/km", best: "Wedding guests, events", features: ["AC", "Reclining seats", "PA system"] },
-    { seats: "26 Seater Mini Bus", rate: "₹35/km", best: "Large events, tours", features: ["AC", "Luggage hold", "PA system"] },
+    { seats: "12+1 (standard)", rate: "₹24/km round trip", best: "Groups up to 12, outstation & pilgrimages", features: ["Driver bata ₹1,000/day", "One-way calculated as round trip", "Local 8 hr / 80 km ₹7,500", "Toll, parking, permit at actuals (outstation)"] },
+    { seats: "18+1 (on demand)", rate: "On request", best: "Larger groups, weddings", features: ["Subject to availability", "Quoted before confirmation"] },
+    { seats: "24+1 (on demand)", rate: "On request", best: "Large events, tours", features: ["Subject to availability", "Quoted before confirmation"] },
   ];
 
   return (
@@ -137,7 +134,7 @@ const TempoTravellerChennai = () => {
             <div className="container mx-auto px-4 text-center max-w-4xl">
               <Badge variant="secondary" className="mb-4"><Users className="w-4 h-4 mr-1" />Group Travel Specialist</Badge>
               <h1 className="text-3xl md:text-5xl font-bold mb-4">Tempo Traveller Hire in Chennai</h1>
-              <p className="speakable-intro text-lg md:text-xl text-muted-foreground mb-6">12 to 26 seater tempo traveller for outstation trips, pilgrimages, weddings & corporate travel. AC, push-back seats, professional drivers.</p>
+              <p className="speakable-intro text-lg md:text-xl text-muted-foreground mb-6">12+1 Tempo Traveller (18+1 and 24+1 on demand) for outstation trips, pilgrimages, weddings & corporate travel. AC, push-back seats, professional drivers.</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" asChild><Link to="/?service=fullday#booking" rel="nofollow"><Car className="w-5 h-5 mr-2" />Book Tempo Traveller</Link></Button>
                 <Button size="lg" variant="outline" asChild><a href="tel:+918428297982"><Phone className="w-5 h-5 mr-2" />Call: 84282 97982</a></Button>

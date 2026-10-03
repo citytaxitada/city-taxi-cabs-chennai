@@ -2769,10 +2769,10 @@ var search_routes_default = defineTool13({
 import { defineTool as defineTool14 } from "npm:@lovable.dev/mcp-js@0.20.0";
 import { z as z5 } from "npm:zod@^4.4.3";
 var VEHICLES2 = [
-  { key: "sedan", label: "Sedan (Etios / Dzire / Xcent)", seats: "4 passengers" },
-  { key: "suv", label: "SUV (Innova / Ertiga / Xylo)", seats: "6\u20137 passengers" },
-  { key: "crysta", label: "Innova Crysta (premium)", seats: "6\u20137 passengers" },
-  { key: "tempo", label: "Tempo Traveller (12\u201314 seater)", seats: "12\u201314 passengers" }
+  { key: "sedan", label: "Sedan / passenger car (Swift Dzire / Aura / Etios or similar)", seats: "City Cabs recommended booking capacity: 4 passengers (manufacturer seating varies by model)" },
+  { key: "suv", label: "SUV / MPV (Ertiga / Rumion / Innova or similar)", seats: "6+1 and 7+1 options, subject to availability" },
+  { key: "crysta", label: "Toyota Innova Crysta", seats: "6+1 standard; 7+1 subject to availability" },
+  { key: "tempo", label: "Tempo Traveller (12+1)", seats: "12+1 standard; 18+1 and 24+1 on demand, subject to availability" }
 ];
 var compare_vehicle_options_default = defineTool14({
   name: "compare_vehicle_options",
