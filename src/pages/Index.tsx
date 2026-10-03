@@ -140,7 +140,7 @@ const Index = () => {
         "offers": {
           "@type": "Offer",
           "priceCurrency": "INR",
-          "price": "2200",
+          "price": "2300",
           "availability": "https://schema.org/InStock"
         }
       },

@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { X } from "lucide-react";
+import { applyAnalyticsDenial } from "@/lib/funnelTelemetry";
 
 const CookieConsent = () => {
   const [showConsent, setShowConsent] = useState(false);
@@ -16,10 +17,14 @@ const CookieConsent = () => {
   const handleAccept = () => {
     localStorage.setItem("cookieConsent", "accepted");
     setShowConsent(false);
+    try {
+      (window as unknown as { __ccLoadAnalytics?: () => void }).__ccLoadAnalytics?.();
+    } catch { /* ignore */ }
   };
 
   const handleDeny = () => {
     localStorage.setItem("cookieConsent", "denied");
+    applyAnalyticsDenial();
     setShowConsent(false);
   };
 

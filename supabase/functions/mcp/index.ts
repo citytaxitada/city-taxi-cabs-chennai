@@ -75,12 +75,11 @@ var businessFacts = {
   // authoritative coverage layer. Owner decision, 2026-08-23.
   primaryStates: ["Tamil Nadu", "Andhra Pradesh", "Karnataka", "Puducherry"],
   fleetTypes: [
-    "Sedan (Etios / Dzire / Xcent)",
-    "SUV (Innova / Ertiga / Xylo)",
-    "Innova Crysta (premium)",
-    "Tempo Traveller 12-seater",
-    "Tempo Traveller 14-seater",
-    "Luxury (Camry / Fortuner / BMW / Mercedes on request)"
+    "Sedan / passenger car (Swift Dzire, Aura, Amaze, Sunny, Zest, Tigor, Urban Cruiser Taisor, Fronx, Ciaz, Glanza, Baleno, Etios)",
+    "SUV / MPV (Innova, Xylo, Lodgy, Carens, Ertiga, Rumion, Marazzo)",
+    "Toyota Innova Crysta (6+1 standard; 7+1 subject to availability)",
+    "Tempo Traveller 12+1 (18+1 and 24+1 on demand)",
+    "Premium / Luxury (Toyota Innova Crysta, Kia Carnival, Toyota Urban Cruiser Hyryder, Toyota Innova Hycross, Toyota Fortuner, Toyota Vellfire)"
   ],
   paymentMethods: ["UPI", "Card", "Net Banking", "Cash", "Corporate Invoice", "Advance Bank Transfer"],
   languages: ["English", "Tamil", "Telugu", "Hindi"],
@@ -700,10 +699,14 @@ var EXTRAS = { roofCarrier: 500, hillRoad: 500, interstatePermit: 1200, nightAll
 var CRYSTA_TARIFF_2026 = {
   id: "crysta",
   name: "Toyota Innova Crysta",
-  seats: "6\u20137 passengers",
+  seats: "6+1 standard (7+1 subject to availability)",
   airportTransfer: 2500,
+  // 8h/80km, 9h/90km and 10h/100km are one ₹4,300 band: after 8 hours the
+  // 10-hour package rule applies.
   packages: [
     { key: "5hr-50km", hours: 5, km: 50, price: 2500 },
+    { key: "8hr-80km", hours: 8, km: 80, price: 4300 },
+    { key: "9hr-90km", hours: 9, km: 90, price: 4300 },
     { key: "10hr-100km", hours: 10, km: 100, price: 4300 },
     { key: "15hr-150km", hours: 15, km: 150, price: 6300 },
     { key: "20hr-200km", hours: 20, km: 200, price: 8300 }
@@ -754,13 +757,13 @@ var ONEWAY_RATES = {
   suv: { perKm: 22, driverBata: 600, margin: 220, garageBufferKm: 0, minKmPerDay: 0, minBillableKm: 130, forceRoundTrip: false },
   // Crysta: 2026 tariff sheet — ₹21/km, 250 km minimum, ₹600/day driver allowance.
   crysta: { perKm: CRYSTA_TARIFF_2026.outstation.perKm, driverBata: CRYSTA_TARIFF_2026.outstation.driverBataPerDay, margin: 200, garageBufferKm: 10, minKmPerDay: 0, minBillableKm: CRYSTA_TARIFF_2026.outstation.minKmPerDay, forceRoundTrip: false },
-  tempo: { perKm: 23, driverBata: 1e3, margin: 400, garageBufferKm: 30, minKmPerDay: 0, minBillableKm: 0, forceRoundTrip: true }
+  tempo: { perKm: 24, driverBata: 1e3, margin: 400, garageBufferKm: 30, minKmPerDay: 0, minBillableKm: 0, forceRoundTrip: true }
 };
 var ROUNDTRIP_RATES = {
   sedan: { perKm: 14, driverBata: 500, margin: 200, garageBufferKm: 8, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
   suv: { perKm: 18, driverBata: 700, margin: 300, garageBufferKm: 10, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
   crysta: { perKm: CRYSTA_TARIFF_2026.outstation.perKm, driverBata: CRYSTA_TARIFF_2026.outstation.driverBataPerDay, margin: 300, garageBufferKm: 20, minKmPerDay: CRYSTA_TARIFF_2026.outstation.minKmPerDay, minBillableKm: 0, forceRoundTrip: false },
-  tempo: { perKm: 23, driverBata: 1e3, margin: 500, garageBufferKm: 15, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false }
+  tempo: { perKm: 24, driverBata: 1e3, margin: 500, garageBufferKm: 15, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false }
 };
 var AIRPORT_SLABS = {
   sedan: [
@@ -814,7 +817,7 @@ var LOCAL_PACKAGES = {
   "5hr-50km": { sedan: 1550, suv: 2700, tempo: 3500 },
   "6hr-60km": { sedan: 1800, suv: 2700, tempo: 4e3 },
   "7hr-70km": { sedan: 2050, suv: 3400, tempo: 4500 },
-  "8hr-80km": { sedan: 2300, suv: 3400, tempo: 5e3 },
+  "8hr-80km": { sedan: 2300, suv: 3300, tempo: 7500 },
   "9hr-90km": { sedan: 2550, suv: 3800, tempo: 5500 },
   "10hr-100km": { sedan: 2800, suv: 3800, tempo: 6e3 },
   "11hr-110km": { sedan: 3050, suv: 4150, tempo: 6500 },
@@ -2765,10 +2768,10 @@ var search_routes_default = defineTool13({
 import { defineTool as defineTool14 } from "npm:@lovable.dev/mcp-js@0.20.0";
 import { z as z5 } from "npm:zod@^4.4.3";
 var VEHICLES2 = [
-  { key: "sedan", label: "Sedan (Etios / Dzire / Xcent)", seats: "4 passengers" },
-  { key: "suv", label: "SUV (Innova / Ertiga / Xylo)", seats: "6\u20137 passengers" },
-  { key: "crysta", label: "Innova Crysta (premium)", seats: "6\u20137 passengers" },
-  { key: "tempo", label: "Tempo Traveller (12\u201314 seater)", seats: "12\u201314 passengers" }
+  { key: "sedan", label: "Sedan / passenger car (Swift Dzire / Aura / Etios or similar)", seats: "City Cabs recommended booking capacity: 4 passengers (manufacturer seating varies by model)" },
+  { key: "suv", label: "SUV / MPV (Ertiga / Rumion / Innova or similar)", seats: "6+1 and 7+1 options, subject to availability" },
+  { key: "crysta", label: "Toyota Innova Crysta", seats: "6+1 standard; 7+1 subject to availability" },
+  { key: "tempo", label: "Tempo Traveller (12+1)", seats: "12+1 standard; 18+1 and 24+1 on demand, subject to availability" }
 ];
 var compare_vehicle_options_default = defineTool14({
   name: "compare_vehicle_options",

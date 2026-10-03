@@ -6,6 +6,7 @@
  */
 import { ONEWAY_RATES } from "@/lib/pricing";
 import { HYCROSS_TARIFF_2026 } from "@/data/premiumVehicleTariff2026";
+import { FLEET_CATEGORIES } from "@/data/vehicleCapacity";
 
 export type FleetCategory = "sedan" | "suv" | "crysta" | "hycross" | "tempo";
 
@@ -14,7 +15,13 @@ interface FleetEntry {
   name: string;
   brand: string;
   model: string;
-  seats: number;
+  /**
+   * Manufacturer seating of the named model only when it is unambiguous.
+   * Never a commercial-category default (models in a category differ).
+   */
+  seats?: number;
+  /** City Cabs recommended booking capacity / operational configuration. */
+  bookingCapacity: string;
   doors: number;
   fuelType: string;
   cargoLitres: number;
@@ -33,70 +40,70 @@ const FLEET: FleetEntry[] = [
     name: "Sedan Taxi (Swift Dzire / Aura / Etios / Similar)",
     brand: "Maruti Suzuki",
     model: "Swift Dzire",
-    seats: 4,
+    bookingCapacity: FLEET_CATEGORIES.sedan.configurationNote,
     doors: 4,
     fuelType: "Diesel",
     cargoLitres: 378,
     pricePerKm: rate("sedan"),
     image: "https://cabschennai.in/city-cabs-logo-new.webp",
     description:
-      "Comfortable AC sedan for 4 passengers with ample boot space — ideal for airport transfers, intercity drops, and small-family outstation trips.",
+      "Comfortable AC sedan (recommended booking capacity 4 passengers) with ample boot space — ideal for airport transfers, intercity drops, and small-family outstation trips.",
   },
   {
     category: "suv",
-    name: "SUV Taxi (Innova / Ertiga / Rumion / Similar)",
+    name: "SUV Taxi (Ertiga / Rumion / Innova / Similar)",
     brand: "Toyota",
     model: "Innova",
-    seats: 7,
+    bookingCapacity: FLEET_CATEGORIES.suv.configurationNote,
     doors: 4,
     fuelType: "Diesel",
     cargoLitres: 300,
     pricePerKm: rate("suv"),
     image: "https://cabschennai.in/city-cabs-logo-new.webp",
     description:
-      "Spacious 7-seater SUV — preferred for outstation trips, hill stations and group family travel across Tamil Nadu.",
+      "Spacious SUV / MPV (6+1 and 7+1 options, subject to availability) — preferred for outstation trips, hill stations and group family travel across Tamil Nadu.",
   },
   {
     category: "crysta",
-    name: "Premium SUV (Toyota Innova Crysta / Similar)",
+    name: "Toyota Innova Crysta",
     brand: "Toyota",
     model: "Innova Crysta",
-    seats: 7,
+    bookingCapacity: FLEET_CATEGORIES.crysta.configurationNote,
     doors: 4,
     fuelType: "Diesel",
     cargoLitres: 300,
     pricePerKm: rate("crysta"),
     image: "https://cabschennai.in/city-cabs-logo-new.webp",
     description:
-      "Premium 7-seater with reclining captain seats and superior insulation — the flagship pick for corporate travel, long outstation runs and VIP transfers.",
+      "Toyota Innova Crysta (6+1 standard, 7+1 subject to availability) with captain seats and superior insulation — the flagship pick for corporate travel, long outstation runs and VIP transfers.",
   },
   {
     category: "hycross",
     name: "Premium MPV (Toyota Innova Hycross)",
     brand: "Toyota",
     model: "Innova Hycross",
-    seats: 7,
+    bookingCapacity: FLEET_CATEGORIES.premium.configurationNote,
     doors: 4,
     fuelType: "Petrol Hybrid",
     cargoLitres: 300,
     pricePerKm: rate("hycross"),
     image: "https://cabschennai.in/city-cabs-logo-new.webp",
     description:
-      "Premium 7-seater Innova Hycross for executive airport transfers, hourly city packages and outstation rentals from Chennai.",
+      "Toyota Innova Hycross (6+1 / 7+1 subject to availability) for executive airport transfers, hourly city packages and outstation rentals from Chennai.",
   },
   {
     category: "tempo",
-    name: "Tempo Traveller (12 Seater)",
+    name: "Tempo Traveller (12+1)",
     brand: "Force Motors",
-    model: "Force Traveller 3700",
-    seats: 12,
+    model: "Traveller",
+    bookingCapacity: FLEET_CATEGORIES.tempo.configurationNote,
     doors: 2,
     fuelType: "Diesel",
     cargoLitres: 800,
     pricePerKm: rate("tempo"),
     image: "https://cabschennai.in/city-cabs-logo-new.webp",
     description:
-      "12-seater AC tempo traveller with push-back seats and roof carrier — built for group tours, pilgrimages and corporate outings. All Tempo trips are billed at round-trip rates.",
+      "12+1 AC Tempo Traveller (18+1 and 24+1 on demand, subject to availability) with push-back seats and roof carrier — built for group tours, pilgrimages and corporate outings. All Tempo trips are billed at round-trip rates.",
   },
 ];
 
@@ -112,7 +119,12 @@ const buildCarNode = (v: FleetEntry) => ({
   description: v.description,
   brand: { "@type": "Brand", name: v.brand },
   model: v.model,
-  vehicleSeatingCapacity: v.seats,
+  ...(v.seats ? { vehicleSeatingCapacity: v.seats } : {}),
+  additionalProperty: {
+    "@type": "PropertyValue",
+    name: "City Cabs booking capacity",
+    value: v.bookingCapacity,
+  },
   numberOfDoors: v.doors,
   fuelType: v.fuelType,
   cargoVolume: {

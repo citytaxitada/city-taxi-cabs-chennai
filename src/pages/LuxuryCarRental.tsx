@@ -22,7 +22,7 @@ const fleet = [
   {
     name: "Toyota Innova Crysta",
     tagline: "The Gold Standard of Comfort",
-    seats: "6+1",
+    seats: "6+1 standard (7+1 subject to availability)",
     luggage: "3 Large + 2 Small",
     features: ["Captain seats with recline", "Rear AC vents", "Spacious boot space", "Diesel engine – highway efficient"],
     ideal: "Family trips, corporate travel, airport transfers",
@@ -31,7 +31,7 @@ const fleet = [
   {
     name: "Toyota Innova Hycross",
     tagline: "Hybrid Luxury Redefined",
-    seats: "6+1",
+    seats: "6+1 / 7+1 (subject to availability)",
     luggage: "3 Large + 2 Small",
     features: ["Hybrid powertrain – smooth & silent", "Ottoman seats (2nd row)", "Panoramic sunroof", "Connected car technology"],
     ideal: "Premium airport transfers, executive travel",
@@ -40,34 +40,34 @@ const fleet = [
   {
     name: "Toyota Fortuner",
     tagline: "Commanding Presence on Every Road",
-    seats: "6+1",
+    seats: "6+1 / 7+1 (subject to availability)",
     luggage: "4 Large",
     features: ["4x4 capability", "Premium leather interior", "Powerful diesel engine", "High ground clearance"],
     ideal: "VIP travel, hill station tours, corporate events",
     whatsappMsg: "Hi, I'd like to book a Toyota Fortuner luxury cab in Chennai.",
   },
   {
-    name: "Mercedes-Benz C-Class",
-    tagline: "Executive Elegance",
-    seats: "4",
-    luggage: "2 Large + 1 Small",
-    features: ["AMG body styling", "MBUX infotainment system", "Ambient lighting", "Premium Burmester sound"],
-    ideal: "Corporate executives, wedding car, VIP transfers",
-    whatsappMsg: "Hi, I'd like to book a Mercedes C-Class luxury car in Chennai.",
+    name: "Kia Carnival",
+    tagline: "Spacious Premium MPV",
+    seats: "6+1 / 7+1 (subject to availability)",
+    luggage: "3 Large + 2 Small",
+    features: ["Captain seats", "Rear AC vents", "Electric sliding doors", "Large boot space"],
+    ideal: "Executive travel, family groups, airport transfers",
+    whatsappMsg: "Hi, I'd like to book a Kia Carnival luxury cab in Chennai.",
   },
   {
-    name: "Mercedes-Benz E-Class",
-    tagline: "The Pinnacle of Business Travel",
-    seats: "4",
-    luggage: "2 Large + 2 Small",
-    features: ["Rear executive seats with massage", "Extended wheelbase", "Air suspension ride", "Rear entertainment screens"],
-    ideal: "CEO-level transfers, diplomatic travel, luxury weddings",
-    whatsappMsg: "Hi, I'd like to book a Mercedes E-Class luxury car in Chennai.",
+    name: "Toyota Urban Cruiser Hyryder",
+    tagline: "Hybrid Comfort for City Trips",
+    seats: "Recommended up to 4 passengers",
+    luggage: "2 Large + 1 Small",
+    features: ["Hybrid powertrain", "Quiet cabin", "Rear AC vents", "Connected car technology"],
+    ideal: "Business travel, airport transfers, city trips",
+    whatsappMsg: "Hi, I'd like to book a Toyota Urban Cruiser Hyryder in Chennai.",
   },
   {
     name: "Luxury Tempo Traveller",
     tagline: "Group Travel in Grand Style",
-    seats: "12-16",
+    seats: "12+1 standard (18+1 / 24+1 on demand)",
     luggage: "8+ Large bags",
     features: ["Push-back recliner seats", "Individual AC vents", "LED entertainment system", "Ample standing height"],
     ideal: "Large groups, pilgrimages, corporate outings, weddings",
@@ -76,7 +76,7 @@ const fleet = [
   {
     name: "Toyota Vellfire",
     tagline: "Ultra-Premium Luxury MPV",
-    seats: "6",
+    seats: "6+1 / 7+1 (subject to availability)",
     luggage: "3 Large",
     features: ["Power Ottoman executive seats", "Twin moonroof", "JBL premium audio", "Electric sliding doors"],
     ideal: "Ultra-VIP travel, celebrity transfers, luxury weddings",
@@ -87,7 +87,7 @@ const fleet = [
 const faqs = [
   {
     q: "What luxury vehicles are available for hire in Chennai?",
-    a: "Our premium fleet includes the Toyota Innova Crysta, Innova Hycross, Toyota Fortuner, Mercedes-Benz C-Class and E-Class, Luxury Tempo Traveller, and the Toyota Vellfire. Every vehicle is chauffeur-driven with a professionally trained driver, making it ideal for airport transfers, corporate travel, wedding car hire, and outstation journeys across Tamil Nadu and South India.",
+    a: "Our premium fleet includes the Toyota Innova Crysta, Kia Carnival, Toyota Urban Cruiser Hyryder, Toyota Innova Hycross, Toyota Fortuner and Toyota Vellfire, plus Tempo Travellers for groups. A standard Crysta is 6+1; 7+1 options are subject to availability. Every vehicle is chauffeur-driven with a professionally trained driver, making it ideal for airport transfers, corporate travel, wedding car hire, and outstation journeys across Tamil Nadu and South India.",
   },
   {
     q: "Can I pre-book a luxury cab for Chennai airport pickup as an international traveler?",
@@ -95,7 +95,7 @@ const faqs = [
   },
   {
     q: "What is the pricing for a luxury car rental in Chennai?",
-    a: "Luxury car rental pricing varies by vehicle and trip type. Innova Crysta is ₹21/km for outstation trips (250 km/day minimum) and Toyota Hycross ₹27/km (300 km/day minimum), while Mercedes and Vellfire are quoted on request. All fares are transparent with no hidden charges. Visit our Tariff page or WhatsApp us for an instant personalised quote.",
+    a: "Luxury car rental pricing varies by vehicle and trip type. Innova Crysta is ₹21/km for outstation trips (250 km/day minimum) and Toyota Hycross ₹27/km (300 km/day minimum), while Kia Carnival, Fortuner and Vellfire are quoted on request. Crysta local packages: 8 hr/80 km, 9 hr/90 km and 10 hr/100 km are all ₹4,300. All fares are transparent with no hidden charges. Visit our Tariff page or WhatsApp us for an instant personalised quote.",
   },
   {
     q: "Do you offer one-way luxury cab booking from Chennai?",
@@ -103,7 +103,7 @@ const faqs = [
   },
   {
     q: "Can I book a luxury Tempo Traveller for a group pilgrimage or wedding?",
-    a: "Yes, our Luxury Tempo Traveller (12-16 seater) with push-back recliner seats and individual AC vents is perfect for group pilgrimages to Tirupati, Rameshwaram, or Madurai, as well as wedding guest transportation across Chennai and Tamil Nadu. Book via WhatsApp for customised group packages.",
+    a: "Yes, our Tempo Traveller (12+1 standard; 18+1 and 24+1 on demand, subject to availability) with push-back recliner seats and individual AC vents is perfect for group pilgrimages to Tirupati, Rameshwaram, or Madurai, as well as wedding guest transportation across Chennai and Tamil Nadu. Book via WhatsApp for customised group packages.",
   },
   {
     q: "Is corporate billing and GST invoicing available for luxury car rentals?",
@@ -120,8 +120,8 @@ const whyChoose = [
 
 export default function LuxuryCarRental() {
   const pageUrl = `${siteConfig.siteUrl}/luxury-car-rental-chennai`;
-  const pageTitle = "Luxury Car Rental Chennai | Crysta, Hycross, Mercedes, BMW";
-  const pageDescription = "Premium chauffeur-driven cars in Chennai — Mercedes, BMW, Innova Crysta, Fortuner, Vellfire. Wedding, corporate, airport luxury transfers. WhatsApp 24/7.";
+  const pageTitle = "Luxury Car Rental Chennai | Crysta, Carnival, Fortuner";
+  const pageDescription = "Chauffeur-driven premium cars in Chennai — Innova Crysta, Kia Carnival, Hycross, Fortuner, Vellfire. Wedding, corporate and airport transfers 24/7.";
 
   const schemaData = useMemo(() => ({
     "@context": "https://schema.org",
@@ -139,7 +139,7 @@ export default function LuxuryCarRental() {
       {
         "@type": "Service",
         name: "Luxury Car Rental Chennai",
-        description: "Premium chauffeur-driven luxury car hire in Chennai including Innova Crysta, Hycross, Fortuner, Mercedes C-Class, E-Class, Vellfire and Luxury Tempo Traveller for airport transfers, corporate travel, weddings, and outstation tours.",
+        description: "Premium chauffeur-driven luxury car hire in Chennai including Innova Crysta, Kia Carnival, Urban Cruiser Hyryder, Innova Hycross, Fortuner, Vellfire and Tempo Traveller for airport transfers, corporate travel, weddings, and outstation tours.",
         provider: { "@id": `${siteConfig.siteUrl}/#localbusiness` },
         areaServed: "Chennai",
         hasOfferCatalog: {
@@ -184,7 +184,7 @@ export default function LuxuryCarRental() {
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
-        <meta name="keywords" content="luxury car rental Chennai, Innova Crysta hire Chennai, Toyota Fortuner rental, Mercedes rental Chennai, Toyota Vellfire booking, drop taxi service, one way cab booking, drop cab service from Chennai airport, private car hire India, premium cab booking Chennai, luxury tempo traveller Chennai, chauffeur driven car Chennai, NRI airport transfer Chennai, pre-book luxury taxi India" />
+        <meta name="keywords" content="luxury car rental Chennai, Innova Crysta hire Chennai, Toyota Fortuner rental, Kia Carnival rental Chennai, Toyota Vellfire booking, drop taxi service, one way cab booking, drop cab service from Chennai airport, private car hire India, premium cab booking Chennai, luxury tempo traveller Chennai, chauffeur driven car Chennai, NRI airport transfer Chennai, pre-book luxury taxi India" />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDescription} />
         <meta property="og:url" content={pageUrl} />
@@ -287,7 +287,7 @@ export default function LuxuryCarRental() {
                 Planning your arrival at Chennai International Airport (MAA)? City Cabs Chennai offers a seamless <strong>drop cab service from Chennai airport</strong> in luxury vehicles that match international standards of comfort and hospitality. Whether you are an NRI returning home, a corporate executive on a business visit, or an international tourist exploring Tamil Nadu, our premium fleet ensures your ground transportation is as refined as your journey demands.
               </p>
               <p>
-                Our <strong>one way cab booking</strong> platform allows you to pre-book a luxury Innova Crysta, Fortuner, or Mercedes-Benz from anywhere in the world via WhatsApp — no app download required. Simply share your flight details, preferred vehicle, and destination, and our chauffeur will meet you with a name board at the current airport pickup point, ready to assist with luggage and guide you to your vehicle. This hassle-free <strong>private car hire</strong> model is trusted by thousands of international travelers who value punctuality, safety, and comfort.
+                Our <strong>one way cab booking</strong> platform allows you to pre-book a luxury Innova Crysta, Kia Carnival or Fortuner from anywhere in the world via WhatsApp — no app download required. Simply share your flight details, preferred vehicle, and destination, and our chauffeur will meet you with a name board at the current airport pickup point, ready to assist with luggage and guide you to your vehicle. This hassle-free <strong>private car hire</strong> model is trusted by thousands of international travelers who value punctuality, safety, and comfort.
               </p>
               <p>
                 Beyond airport pickups, our <strong>drop taxi service</strong> extends to popular outstation routes — Chennai to Bangalore, Pondicherry, Tirupati, Coimbatore, Ooty, and across all 38 districts of Tamil Nadu. Every luxury <strong>one way cab booking</strong> includes transparent per-kilometre pricing, real-time GPS tracking shared via WhatsApp, and zero surge pricing regardless of time or season. For corporate clients, we offer GST invoicing, monthly billing cycles, and dedicated account managers to streamline your travel logistics.

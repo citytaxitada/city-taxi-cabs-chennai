@@ -305,7 +305,7 @@ const Tariff = () => {
     {
       question: "What vehicles are available for outstation trips?",
       answer:
-        "Sedan: Maruti Swift Dzire, Hyundai Aura, Toyota Etios (4 pax, 3 bags). SUV: Toyota Innova, Ertiga, Rumion (6/7 pax, 4 bags). Premium SUV: Toyota Innova Crysta (6/7 pax, captain seats). Tempo Traveller (12-14 pax). All are AC.",
+        "Sedan / passenger car: Swift Dzire, Aura, Amaze, Sunny, Zest, Tigor, Urban Cruiser Taisor, Fronx, Ciaz, Glanza, Baleno, Etios — City Cabs recommended booking capacity 4 passengers (manufacturer seating varies by model). SUV / MPV: Innova, Xylo, Lodgy, Carens, Ertiga, Rumion, Marazzo — 6+1 and 7+1 options subject to availability. Toyota Innova Crysta: 6+1 standard, 7+1 subject to availability. Tempo Traveller: 12+1 standard; 18+1 and 24+1 on demand, subject to availability. All are AC.",
     },
     {
       question: "Is night surcharge applicable and how much?",
@@ -463,7 +463,7 @@ const Tariff = () => {
         "@type": "Service",
         "@id": "https://cabschennai.in/tariff#crysta",
         name: "Premium SUV — Toyota Innova Crysta - Chennai",
-        description: "Premium 7-seater with captain seats for VIP corporate and long outstation trips",
+        description: "Toyota Innova Crysta — 6+1 standard (7+1 subject to availability) for corporate and long outstation trips",
         provider: { "@id": "https://cabschennai.in/#organization" },
         serviceType: "Taxi Service",
         areaServed: { "@type": "State", "name": "Tamil Nadu" },
@@ -1166,7 +1166,7 @@ const Tariff = () => {
                   <h3 className="font-semibold text-lg mb-2">Maxi Cab</h3>
                   <p className="text-sm text-muted-foreground mb-3 text-justify">Tempo Traveller (Auto Round Trip)</p>
                   <ul className="text-sm space-y-1 text-left">
-                    <li>✓ 12-14 passengers</li>
+                    <li>✓ 12+1 standard (18+1 / 24+1 on demand)</li>
                     <li>✓ 12+ bags</li>
                     <li>✓ Group travel</li>
                     <li>✓ Weddings, events</li>

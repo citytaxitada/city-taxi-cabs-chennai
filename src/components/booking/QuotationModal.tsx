@@ -14,6 +14,7 @@ import { pinnedFareFor } from "@/lib/pinnedFare";
 import { InterstateNoticeBanner } from "@/components/InterstateNoticeBanner";
 import { trackFunnel } from "@/lib/funnelTelemetry";
 import { QuoteCallbackForm } from "@/components/booking/QuoteCallbackForm";
+import { FLEET_CATEGORIES, categoryForVehicleType } from "@/data/vehicleCapacity";
 
 interface Vehicle {
   id: string;
@@ -42,14 +43,19 @@ interface QuotationModalProps {
 const BOOT_SPACE: Record<string, { liters: number; label: string }> = {
   sedan: { liters: 378, label: "378L Boot" },
   suv: { liters: 300, label: "300L Boot" },
+  crysta: { liters: 300, label: "300L Boot" },
   maxi_cab: { liters: 500, label: "500L Boot" },
 };
 
-// Vehicle seating
-const VEHICLE_SEATS: Record<string, number> = {
-  sedan: 4,
-  suv: 7,
-  maxi_cab: 12,
+// Crysta is a distinct vehicle identity with its own pricing; shown even when
+// the vehicles table has no Crysta row.
+const CRYSTA_VEHICLE: Vehicle = {
+  id: "crysta-virtual",
+  name: "Toyota Innova Crysta",
+  vehicle_type: "crysta",
+  pax: FLEET_CATEGORIES.crysta.recommendedPassengers,
+  rate_per_km: 0,
+  description: FLEET_CATEGORIES.crysta.configurationNote,
 };
 
 export const QuotationModal = ({
@@ -93,7 +99,17 @@ export const QuotationModal = ({
     if (error) {
       console.error('Error fetching vehicles:', error);
     } else {
-      setVehicles(data || []);
+      const list = (data || []) as Vehicle[];
+      const hasCrysta = list.some((v) => categoryForVehicleType(v.vehicle_type).id === "crysta");
+      if (hasCrysta || list.length === 0) {
+        setVehicles(list);
+      } else {
+        // Insert Crysta after the standard SUV.
+        const idx = list.findIndex((v) => v.vehicle_type === "suv");
+        const next = [...list];
+        next.splice(idx >= 0 ? idx + 1 : next.length, 0, CRYSTA_VEHICLE);
+        setVehicles(next);
+      }
     }
     setLoading(false);
   };
@@ -178,19 +194,14 @@ export const QuotationModal = ({
     const images: Record<string, string> = {
       sedan: sedanImage,
       suv: suvImage,
+      crysta: suvImage,
       maxi_cab: maxiCabImage,
     };
     return images[type] || sedanImage;
   };
 
-  const getVehicleDisplayName = (vehicleType: string) => {
-    switch (vehicleType) {
-      case "sedan": return "Maruti Swift Dzire";
-      case "suv": return "Toyota Innova Crysta";
-      case "maxi_cab": return "Force Tempo Traveller";
-      default: return "";
-    }
-  };
+  const getVehicleDisplayName = (vehicleType: string) =>
+    categoryForVehicleType(vehicleType).displayName;
 
   const getServiceLabel = () => {
     const normalizedType = serviceType.toLowerCase().replace(/-/g, '_');
@@ -249,7 +260,7 @@ export const QuotationModal = ({
           </div>
         </DialogHeader>
 
-        {interstate && <InterstateNoticeBanner className="mt-2" />}
+        {interstate && <InterstateNoticeBanner className="mt-2" pickup={pickup} drop={dropoff} />}
 
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
@@ -285,15 +296,16 @@ export const QuotationModal = ({
               const exclusions = pinned?.allInclusive
                 ? []
                 : getVehicleExclusions(vehicle.vehicle_type);
-              const isOverCapacity = exceedsCapacity(vehicle.pax);
-              const seats = VEHICLE_SEATS[vehicle.vehicle_type] || vehicle.pax;
+              const category = categoryForVehicleType(vehicle.vehicle_type);
+              const recommended = category.recommendedPassengers;
+              const isOverCapacity = exceedsCapacity(recommended);
               const bootSpace = BOOT_SPACE[vehicle.vehicle_type];
 
               return (
                 <Card key={vehicle.id} className={`p-3 sm:p-4 flex flex-col ${isOverCapacity ? 'border-amber-500/50' : 'hover:border-primary/50 transition-colors'}`}>
                   {isOverCapacity && (
                     <div className="bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-200 text-[10px] px-2 py-1 rounded-full mb-2 text-center">
-                      ⚠️ Capacity: {vehicle.pax} (You: {adults})
+                      ⚠️ Recommended: {recommended} (You: {adults})
                     </div>
                   )}
 
@@ -309,10 +321,10 @@ export const QuotationModal = ({
 
                   <h3 className="text-base sm:text-lg font-bold mb-1">{getVehicleDisplayName(vehicle.vehicle_type)}</h3>
 
-                  <div className="flex items-center gap-3 text-xs sm:text-sm text-muted-foreground mb-2">
-                    <span className="flex items-center gap-1">
+                  <div className="flex items-center gap-3 text-xs sm:text-sm text-muted-foreground mb-1">
+                    <span className="flex items-center gap-1" title="City Cabs recommended booking capacity">
                       <Users className="h-3.5 w-3.5" />
-                      {seats} Seats
+                      Up to {recommended} passengers
                     </span>
                     {bootSpace && (
                       <span className="flex items-center gap-1">
@@ -321,6 +333,8 @@ export const QuotationModal = ({
                       </span>
                     )}
                   </div>
+                  <p className="text-[11px] text-muted-foreground mb-2 leading-snug">{category.configurationNote}</p>
+
 
                   <div className="mb-1">
                     <span className="text-2xl sm:text-3xl font-bold text-primary">

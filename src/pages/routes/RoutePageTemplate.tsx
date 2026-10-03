@@ -293,7 +293,7 @@ const RoutePageTemplate = ({
           {/* Hero Section */}
           {isInterstateTrip(`Chennai, Tamil Nadu`, `${to}`) && (
             <div className="container mx-auto px-4 pt-4">
-              <InterstateNoticeBanner />
+              <InterstateNoticeBanner pickup="Chennai, Tamil Nadu" drop={to} />
             </div>
           )}
           {/* Hero Section */}

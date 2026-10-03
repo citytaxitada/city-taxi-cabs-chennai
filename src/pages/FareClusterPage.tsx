@@ -144,7 +144,7 @@ const FareClusterPage = () => {
           {/* Hero */}
           {isInterstateTrip("Chennai, Tamil Nadu", data.destination) && (
             <div className="container px-4 max-w-4xl mx-auto pt-4">
-              <InterstateNoticeBanner />
+              <InterstateNoticeBanner pickup="Chennai, Tamil Nadu" drop={data.destination} />
             </div>
           )}
           {/* Hero */}
