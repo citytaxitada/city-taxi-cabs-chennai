@@ -333,6 +333,8 @@ export const QuotationModal = ({
                       </span>
                     )}
                   </div>
+                  <p className="text-[11px] text-muted-foreground mb-2 leading-snug">{category.configurationNote}</p>
+
 
                   <div className="mb-1">
                     <span className="text-2xl sm:text-3xl font-bold text-primary">
