@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { trackVerifiedPurchase } from "@/lib/funnelTelemetry";
 
 export type PaymentMode = "full" | "advance";
 
@@ -88,6 +89,13 @@ export const startRazorpayPayment = async ({
       if (verifyError || !verified?.verified) {
         throw new Error("Payment could not be verified. Our team will confirm shortly.");
       }
+      // Purchase analytics fires only after server-side signature verification.
+      trackVerifiedPurchase({
+        bookingReference: data.bookingReference,
+        amount: Number(data.amount) / 100,
+        currency: data.currency,
+        mode,
+      });
       onSuccess();
     },
   });
