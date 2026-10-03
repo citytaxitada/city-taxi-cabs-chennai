@@ -21,7 +21,7 @@ export const RESOURCES_HERO_INTRO =
 export const LUXURY_HERO = {
   h1: 'Luxury Car Rental in Chennai',
   intro:
-    'Chauffeur-driven Innova Crysta, Hycross, Fortuner, Mercedes-Benz, Vellfire & Luxury Tempo Traveller for airport transfers, corporate travel, weddings, and outstation tours across South India.',
+    'Chauffeur-driven Innova Crysta, Kia Carnival, Hycross, Fortuner, Vellfire & Tempo Traveller for airport transfers, corporate travel, weddings, and outstation tours across South India.',
 } as const;
 
 // ── Generic STATIC_PAGE_META fallback pages (LCP parity) ──────────────────

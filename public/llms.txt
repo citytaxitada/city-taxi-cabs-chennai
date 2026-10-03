@@ -15,10 +15,10 @@ These values mirror the project's canonical fact sources and the published polic
 - Airport waiting policy: 30 minutes of complimentary waiting after wheels-down for domestic arrivals and 60 minutes for international arrivals, counted from the actual landing time when the flight number is shared at booking. Beyond that, waiting is ₹150 per hour for sedans, ₹200 per hour for SUVs and ₹200 per hour for an Innova Crysta. No Tempo Traveller airport waiting rate is published; it is quoted on request.
 - Airport charges: any applicable airport parking, entry or other access charge is disclosed in the quotation where applicable.
 - Driver details: driver name, contact number, vehicle model and registration are shared by WhatsApp and SMS 60–90 minutes before the scheduled pickup, or by 21:00 IST the previous evening for early-morning departures.
-- Outstation one-way base rates: Sedan ₹15/km, SUV ₹22/km, Tempo Traveller ₹23/km. Minimum billable distance 130 km (Tempo is billed as a round trip). Innova Crysta ₹21/km with a 250 km minimum (2026 tariff).
-- Outstation round-trip base rates: Sedan ₹14/km, SUV ₹18/km, Innova Crysta ₹21/km, Tempo Traveller ₹23/km, with a 250 km/day minimum.
+- Outstation one-way base rates: Sedan ₹15/km, SUV ₹22/km, Tempo Traveller (12+1) ₹24/km. Minimum billable distance 130 km (Tempo one-way is automatically calculated as a round trip). Innova Crysta ₹21/km with a 250 km minimum (2026 tariff).
+- Outstation round-trip base rates: Sedan ₹14/km, SUV ₹18/km, Innova Crysta ₹21/km, Tempo Traveller (12+1) ₹24/km, with a 250 km/day minimum.
 - Driver bata (allowance): one-way — Sedan ₹500/day, SUV ₹600/day, Innova Crysta ₹600/day, Tempo ₹1,000/day. Round trip — Sedan ₹500/day, SUV ₹700/day, Crysta ₹600/day, Tempo ₹1,000/day.
-- Innova Crysta tariff 2026 (source: src/data/premiumVehicleTariff2026.ts): Chennai Airport transfer ₹2,500; city packages 5 hr/50 km ₹2,500, 10 hr/100 km ₹4,300, 15 hr/150 km ₹6,300, 20 hr/200 km ₹8,300; outstation ₹21/km, minimum 250 km/day, driver allowance ₹600/day.
+- Innova Crysta tariff 2026 (source: src/data/premiumVehicleTariff2026.ts): Chennai Airport transfer ₹2,500; city packages 5 hr/50 km ₹2,500, 8 hr/80 km ₹4,300, 9 hr/90 km ₹4,300, 10 hr/100 km ₹4,300 (after 8 hours the 10-hour package rule applies), 15 hr/150 km ₹6,300, 20 hr/200 km ₹8,300; outstation ₹21/km, minimum 250 km/day, driver allowance ₹600/day.
 - Toyota Hycross tariff 2026: Chennai Airport transfer ₹3,000; city packages 5 hr/50 km ₹3,000, 8 hr/80 km ₹5,000, 10 hr/100 km ₹6,000, 15 hr/150 km ₹8,500; outstation ₹27/km, minimum 300 km/day, driver allowance ₹800/day.
 - Crysta/Hycross extras (package and per-km rental trips only, never on all-inclusive published routes): roof-top carrier ₹500 on demand, hill-road charge ₹500 where applicable, Pondicherry / Andhra Pradesh / Kerala / Telangana permit ₹1,200, night driver allowance ₹600 (11 PM – 5 AM). Toll, parking, placard / meet-and-greet may be chargeable on those trips.
 - Tariff status: all fares are City Cabs Chennai's published commercial rates for pre-booked private cabs, not a government-notified or government-approved tariff.
@@ -42,7 +42,7 @@ These values mirror the project's canonical fact sources and the published polic
 - [Round Trip Taxi](/round-trip-taxi-chennai): Multi-day tours with same vehicle and driver, 250 km/day minimum.
 - [Outstation Taxi Chennai](/outstation-taxi-chennai): Intercity cab booking from Chennai to 50+ destinations.
 - [Cab Booking Chennai](/cab-booking-chennai): Reliable cab booking landing with verified-driver guarantee.
-- [Luxury Car Rental](/luxury-car-rental-chennai): Premium fleet — Mercedes, Fortuner, Crysta with chauffeur.
+- [Luxury Car Rental](/luxury-car-rental-chennai): Premium fleet — Toyota Innova Crysta (6+1 standard, 7+1 subject to availability), Kia Carnival, Toyota Urban Cruiser Hyryder, Toyota Innova Hycross, Toyota Fortuner, Toyota Vellfire.
 - [Tempo Traveller](/tempo-traveller-chennai): 12/17/26 seater AC vans for group travel and weddings.
 - [Corporate Cab](/corporate-cab-chennai): Business travel, monthly billing, GST invoices, dedicated drivers.
 - [Wedding Car Hire](/wedding-car-hire-chennai): Decorated cars and guest transport packages.
