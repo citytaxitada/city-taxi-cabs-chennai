@@ -410,7 +410,7 @@ const SriCity = () => {
           </section>
 
           <div className="container px-4 pt-4">
-            <InterstateNoticeBanner />
+            <InterstateNoticeBanner pickup="Chennai Airport" drop="Sri City" />
           </div>
 
           <section className="container px-4 py-10 space-y-8">

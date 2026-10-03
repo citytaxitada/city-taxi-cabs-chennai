@@ -194,6 +194,7 @@ export const QuotationModal = ({
     const images: Record<string, string> = {
       sedan: sedanImage,
       suv: suvImage,
+      crysta: suvImage,
       maxi_cab: maxiCabImage,
     };
     return images[type] || sedanImage;
@@ -259,7 +260,7 @@ export const QuotationModal = ({
           </div>
         </DialogHeader>
 
-        {interstate && <InterstateNoticeBanner className="mt-2" />}
+        {interstate && <InterstateNoticeBanner className="mt-2" pickup={pickup} drop={dropoff} />}
 
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
