@@ -488,8 +488,8 @@ const Gummidipoondi = () => {
                 <CardContent className="text-sm text-muted-foreground">
                   <ul className="list-disc pl-5 space-y-1">
                     <li>Sedan — Swift Dzire, Toyota Etios, Hyundai Aura. 4 passengers.</li>
-                    <li>SUV — Ertiga, Carens, Xylo, Innova. 6–7 passengers.</li>
-                    <li>Innova Crysta — 6–7 passengers, premium comfort.</li>
+                    <li>SUV — Ertiga, Carens, Xylo, Innova. 6+1 and 7+1 options, subject to availability.</li>
+                    <li>Toyota Innova Crysta — 6+1 standard (7+1 subject to availability), premium comfort.</li>
                     <li>Tempo Traveller — 12 to 17 seats for groups and industrial teams.</li>
                   </ul>
                 </CardContent>

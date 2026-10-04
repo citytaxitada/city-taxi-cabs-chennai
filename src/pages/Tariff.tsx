@@ -1151,7 +1151,7 @@ const Tariff = () => {
                   </span>
                   <Car className="h-12 w-12 mx-auto mb-3 text-primary" />
                   <h3 className="font-semibold text-lg mb-2">SUV</h3>
-                  <p className="text-sm text-muted-foreground mb-3 text-justify">Toyota Innova, Crysta, Rumion,  Mahindra Xylo, Maruti Ertiga</p>
+                  <p className="text-sm text-muted-foreground mb-3 text-justify">Toyota Innova, Rumion, Mahindra Xylo, Maruti Ertiga</p>
                   <ul className="text-sm space-y-1 text-left">
                     <li>✓ 5 passengers</li>
                     <li>✓ 4 large bags</li>

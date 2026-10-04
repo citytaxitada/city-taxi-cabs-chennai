@@ -204,7 +204,7 @@ const RoutePageTemplate = ({
             },
             {
               "@type": "Offer",
-              "itemOffered": { "@type": "Service", "name": published ? "SUV (Maruti Ertiga, Toyota Rumion)" : "SUV (Toyota Innova, Crysta, Rumion,  Mahindra Xylo, Maruti Ertiga)" },
+              "itemOffered": { "@type": "Service", "name": published ? "SUV (Maruti Ertiga, Toyota Rumion)" : "SUV (Toyota Innova, Rumion, Mahindra Xylo, Maruti Ertiga)" },
               "priceSpecification": { "@type": "PriceSpecification", "price": suvFare.replace(/[^0-9]/g, ''), "priceCurrency": "INR" }
             },
             ...(published ? [{

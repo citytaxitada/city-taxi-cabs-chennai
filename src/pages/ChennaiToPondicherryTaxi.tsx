@@ -944,7 +944,7 @@ const ChennaiToPondicherryTaxi = () => {
                 </h2>
                 <div className="space-y-4 text-muted-foreground leading-relaxed">
                   <p className="text-justify">
-                    Pondicherry is exceptionally family-friendly. <strong>Cottages with private pools</strong> are available at Dune Eco Village, Windflower Resort, Le Pondy and Sea Side Boutique stays. For groups of 8+ travelers, we recommend booking a Tempo Traveller (12–14 seater) which costs roughly ₹11,600 one-way and saves ~30% versus 2-3 sedans.
+                    Pondicherry is exceptionally family-friendly. <strong>Cottages with private pools</strong> are available at Dune Eco Village, Windflower Resort, Le Pondy and Sea Side Boutique stays. For groups of 8+ travelers, we recommend booking a Tempo Traveller (12+1) which costs roughly ₹11,600 one-way and saves ~30% versus 2-3 sedans.
                   </p>
                   <h3 className="text-xl font-semibold text-foreground mt-6">Best Kids' Play Areas & Family Attractions</h3>
                   <ul className="space-y-2">
