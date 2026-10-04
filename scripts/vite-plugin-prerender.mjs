@@ -66,7 +66,7 @@ const STATIC_PAGE_META = {
    { question: 'Do drop taxis from Chennai cover Tamil Nadu, AP and Karnataka?', answer: 'Yes. Our drop taxi network covers every district in Tamil Nadu, plus inter-state routes to Bangalore, Mysore, Tirupati, Nellore, Hyderabad, Kochi and Trivandrum with valid commercial permits.' },
    { question: 'Is there a minimum km charge for one-way drop?', answer: 'Yes — most drop taxi routes have a 130 km minimum billing. For destinations under 130 km (e.g. Mahabalipuram, Kanchipuram), you pay the minimum slab. Longer routes are billed strictly per actual km.' },
    { question: 'Can I book a drop taxi from Chennai Airport (MAA)?', answer: 'Yes. We do airport drop taxi pickups with flight monitoring on applicable pre-booked bookings — the driver meets you with a name board at the current airport pickup point. Common airport drop routes: MAA to Pondicherry ₹3,200 and MAA to Tirupati ₹3,500 (both all-inclusive).' },
-   { question: 'How safe and secure is your drop taxi service?', answer: 'Every drop cab is with live trip sharing. Drivers are, trained in defensive highway driving, and carry valid commercial badges. emergency contact details, published support hours, and ₹5 lakh passenger insurance on every trip.' },
+   { question: 'When are driver and vehicle details shared?', answer: 'Driver and vehicle details are shared before pickup after booking confirmation.' },
   ],
  },
  '/chennai-airport-drop-taxi': { title: 'Chennai Airport Drop Taxi ₹800 | MAA Terminal 1/2/4 · 24/7', description: 'Chennai Airport drop cab ₹800 from Anna Nagar/T.Nagar, ₹699 from Adyar/Velachery. MAA Terminal 1/2/4. Flight-time alerts, fixed fare. WhatsApp 24/7.', h1: 'Chennai Airport Drop Taxi (MAA)' },

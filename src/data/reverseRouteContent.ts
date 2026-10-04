@@ -307,7 +307,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         { label: 'Tempo Traveller', value: '₹11,500' },
         { label: 'MAA airport', value: 'T1 / T2 / T4 all served' },
         { label: 'Toll (NH-16)', value: '₹140–180 · included' },
-        { label: 'Availability', value: '24×7 · GPS-tracked · AP-TN permit included' },
+        { label: 'Availability', value: '24/7 service on advance booking · AP-TN permit included' },
       ],
       keyTakeaways: [
         'Flat ₹3,000 sedan / ₹4,500 SUV from any Sri City SEZ gate — Kimberly-Clark, Daikin, LG Electronics, PepsiCo, Kellogg’s, Panasonic, Havells, Blue Star, Thermax — or Krea University to any Chennai drop point.',
@@ -984,7 +984,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       'GST invoice available on request for business travel',
       'Monthly commute contracts for daily SIPCOT–OMR / Sholinganallur travellers',
       'Tempo Traveller (12-seat) for factory shift-batch and vendor delegation transport',
-      '24×7 dispatch for shift-change pickups and pre-dawn MAA departures',
+      '24/7 service on advance booking for shift-change pickups and pre-dawn MAA departures',
     ],
     routeDescription:
       'Booking a Gummidipoondi to Chennai taxi is the fastest way to travel between the Gummidipoondi SIPCOT industrial belt (Tiruvallur district, Tamil Nadu) and Chennai city or Chennai International Airport (MAA). The 60 km drive via NH-16 (the Chennai-Kolkata Highway) takes about 1 hr 15 min – 1 hr 30 min outside rush hour and up to 2 hours during peak. Our drivers know the SIPCOT gates and offer door-to-door pickup from your factory, railway station, bus stand or residence. Common drop points in Chennai include MAA airport (Terminal 1 and Terminal 4 domestic, Terminal 2 international), the OMR / Sholinganallur IT corridor, T-Nagar, Anna Nagar, Central and Egmore railway stations, and the ORR IT parks at Ambattur and Perungalathur. The Gummidipoondi fare is transparent: ₹1,800 for a sedan (Swift Dzire, Etios, Ciaz), ₹2,800 for an SUV (Innova Crysta, Ertiga) and ₹7,500 for a Tempo Traveller — all inclusive of NH-16 toll, GST and driver bata. Cash, UPI, credit card and corporate invoicing all accepted. Kavaraipettai and Elavur remain nearby pre-booked service areas along the NH-16 corridor.',
@@ -1047,7 +1047,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         { label: 'Tempo Traveller', value: '₹7,500' },
         { label: 'MAA airport', value: '62 km · T1 / T2 / T4 all served' },
         { label: 'Toll (NH-16)', value: 'Included in the flat fare' },
-        { label: 'Availability', value: '24×7 · GPS-tracked · GST invoice on request' },
+        { label: 'Availability', value: '24/7 service on advance booking · GST invoice on request' },
       ],
       keyTakeaways: [
         'Flat ₹1,800 sedan / ₹2,800 SUV from any Gummidipoondi SIPCOT gate or Gummidipoondi railway station to any Chennai drop point.',
@@ -1530,7 +1530,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         branches: [
           { condition: 'your pickup is between 22:00 and 06:00', recommendation: 'budget the flat ₹250 night surcharge; the corridor runs fastest in this window.' },
           { condition: 'you finish a night shift at the SIPCOT gate', recommendation: 'book the return leg at booking time — app cabs rarely accept Gummidipoondi pickups after 22:00.' },
-          { condition: 'you are a lone woman traveller at night', recommendation: 'ask for the driver verification details and live trip sharing before departure.' },
+          { condition: 'you are a lone woman traveller at night', recommendation: 'confirm driver and vehicle details before departure.' },
         ],
       },
       {
@@ -2772,7 +2772,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         branches: [
           { condition: 'your pickup is between 22:00 and 06:00', recommendation: 'budget the flat ₹400 night surcharge; the corridor runs fastest then.' },
           { condition: 'you are booking at short notice after 22:00', recommendation: 'pre-book 12 hours ahead where possible for guaranteed allocation.' },
-          { condition: 'you are a lone traveller at night', recommendation: 'ask for driver verification details and live trip sharing before departure.' },
+          { condition: 'you are a lone traveller at night', recommendation: 'confirm driver and vehicle details before departure.' },
         ],
       },
     ],
@@ -2982,7 +2982,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         { label: 'Tempo Traveller', value: '₹11,500' },
         { label: 'MAA airport', value: 'T1 / T2 / T4 all served' },
         { label: 'Toll (NH-16)', value: '₹140–180 · included' },
-        { label: 'Availability', value: '24×7 · GPS-tracked · AP-TN permit included' },
+        { label: 'Availability', value: '24/7 service on advance booking · AP-TN permit included' },
       ],
       keyTakeaways: [
         'Flat ₹3,000 sedan / ₹5,200 SUV from Tada town, Tada toll plaza, Tada Falls trekking base or Sri City SEZ entrance to any Chennai drop point.',
@@ -3354,7 +3354,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         branches: [
           { condition: 'your pickup is between 22:00 and 06:00', recommendation: 'budget the flat ₹250 night surcharge; the corridor runs fastest then.' },
           { condition: 'you finish a Sri City night shift near Tada', recommendation: 'book the return leg upfront — app cabs rarely accept this pickup after 22:00.' },
-          { condition: 'you are a lone traveller at night', recommendation: 'ask for driver verification details and live trip sharing before departure.' },
+          { condition: 'you are a lone traveller at night', recommendation: 'confirm driver and vehicle details before departure.' },
         ],
       },
     ],

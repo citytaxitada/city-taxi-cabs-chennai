@@ -46,7 +46,7 @@ const FAQ_TOPICS: Topic[] = [
   { label: "Book Outstation Cab", query: "How do I book an outstation cab from Chennai?", category: 'faq' },
   { label: "Chennai to Bangalore Fare", query: "What is the one-way cab fare from Chennai to Bangalore?", category: 'faq' },
   { label: "Airport Pickup", query: "Do you provide airport pickup services in Chennai?", category: 'faq' },
-  { label: "Driver Verification", query: "Are your drivers experienced and verified for outstation trips?", category: 'faq' },
+  { label: "Driver Details", query: "When are driver and vehicle details shared?", category: 'faq' },
   { label: "Cancellation Policy", query: "What is your cancellation policy for cab bookings?", category: 'faq' },
   { label: "Multiple Stops", query: "Can I make multiple stops during an outstation trip?", category: 'faq' },
   { label: "Vehicle Types", query: "What types of vehicles are available for booking?", category: 'faq' },

@@ -171,7 +171,7 @@ const ChennaiToPondicherryOneWay = () => {
           <section className="py-8 bg-background border-b">
             <div className="container mx-auto px-4">
               <div className="max-w-4xl mx-auto text-sm md:text-base text-muted-foreground text-justify">
-                Searching for a reliable <strong>drop taxi service from Chennai to Pondicherry</strong> or "<strong>cab near me</strong>" for an early-morning ECR run? City Cabs Chennai operates a 24×7 one-way drop fleet of GPS-tracked sedans, SUVs and Innova Crystas with verified drivers, transparent all-inclusive pricing and zero return-fare loading. Most bookings are confirmed on WhatsApp in under 2 minutes — pay after the trip via UPI, cash, or international card. Popular pickups: T. Nagar, Anna Nagar, OMR, ECR, Velachery, Tambaram, Adyar, Porur, Sholinganallur and Chennai International Airport (MAA).
+                Searching for a reliable <strong>drop taxi service from Chennai to Pondicherry</strong> or "<strong>cab near me</strong>" for an early-morning ECR run? City Cabs Chennai offers one-way sedan, SUV and Innova Crysta options with transparent all-inclusive pricing and zero return-fare loading on advance booking. Most bookings are confirmed on WhatsApp in under 2 minutes — pay after the trip via UPI, cash, or international card. Popular pickups: T. Nagar, Anna Nagar, OMR, ECR, Velachery, Tambaram, Adyar, Porur, Sholinganallur and Chennai International Airport (MAA).
               </div>
             </div>
           </section>

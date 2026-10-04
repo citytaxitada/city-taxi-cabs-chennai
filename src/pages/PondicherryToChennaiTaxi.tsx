@@ -143,7 +143,7 @@ const PondicherryToChennaiTaxi = () => {
           <section className="py-8 bg-background border-b">
             <div className="container mx-auto px-4">
               <div className="max-w-4xl mx-auto text-sm md:text-base text-muted-foreground text-justify">
-                Heading back from Puducherry? Our <strong>Pondicherry to Chennai drop taxi service</strong> is available 24×7 with door-to-door pickup from Auroville, French Quarter, JIPMER, Chunnambar and Serenity Beach. If you've searched "<strong>cab near me Pondicherry to Chennai</strong>", you'll find the all-inclusive ₹3,200 sedan / ₹4,800 SUV drop fare for this leg — no return-leg loading, MAA airport drop included, GPS-tracked vehicles and verified drivers.
+                Heading back from Puducherry? Our <strong>Pondicherry to Chennai drop taxi service</strong> is available 24×7 with door-to-door pickup from Auroville, French Quarter, JIPMER, Chunnambar and Serenity Beach. If you've searched "<strong>cab near me Pondicherry to Chennai</strong>", you'll find the all-inclusive ₹3,200 sedan / ₹4,800 SUV drop fare for this leg — no return-leg loading, MAA airport drop included.
               </div>
             </div>
           </section>

@@ -528,7 +528,7 @@ export const blogPosts: BlogPost[] = [
    { heading: 'How City Cabs Chennai gets you to Pondicherry safely', id: 'safe-cab', body: [
     'The ECR (East Coast Road) Chennai → Pondicherry run is 150 km and takes ~3.5 hours with a single coffee halt at Mamallapuram or Marakkanam. City Cabs has been running this route since 2014 with verified, drivers, vehicles and a advance booking desk on +91 84282 97982.',
     'Fixed one-way fares with no hidden charges: Sedan (Dzire/Etios/Aura/Xcent) ₹3,000+; SUV (Ertiga/Innova/Rumion) ₹4,500; 12+1 Tempo Traveller ₹11,600. Tolls (~₹150) and driver bata (₹500–₹700 per overnight halt) are billed transparently — not bundled into a surge price.',
-    'Female travellers and families: female-passenger drop confirmation call, child booster seat on request, trip details share with up to 3 family members, and a "panic" hotline answered in under 60 seconds. We have driven thousands of solo women travellers and Krea/IFMR alumni weekenders on this corridor with a zero-incident record. Book a one-way drop, a round-trip with overnight halt, or a 2-day local package once you arrive in Pondy — City Cabs Chennai will take you there safely, on time and with the care that turns a trip into a memorable moment.',
+    'Solo travellers and families can book a one-way drop, a round trip with overnight halt, or request a multi-day itinerary. Driver and vehicle details are shared before pickup after confirmation.',
    ] },
   ],
   faqs: [
@@ -717,14 +717,14 @@ export const blogPosts: BlogPost[] = [
    { heading: 'Female-student safety protocol — what makes us different', id: 'female-safety', body: [
     'KREA\'s student body is roughly half women, many travelling alone from north and east Indian cities for the first time. Our female-passenger safety protocol is non-negotiable and has been refined over 11 years on this exact route.',
    ], list: [
-    'Driver verification: police background check, Aadhaar + driving licence on file, 5+ years on the Chennai ↔ Sri City corridor.',
+    'Driver and vehicle details are shared before pickup after booking confirmation.',
     'Female-passenger drop confirmation call: our dispatch desk calls the student (and a parent number on request) within 60 seconds of the drop being marked.',
     'Driver and vehicle details are shared before pickup after confirmation.',
     'Driver photo + vehicle plate sent before pickup: students verify before getting in.',
     'In-cab emergency contact details on our chatbot — answered by a human at +91 84282 97982 in under 60 seconds.',
     'No driver phone-call during the ride: communication only via our dispatch desk.',
     'Female chauffeur on request (24-hour notice): limited fleet but available for KREA parents specifically.',
-    'Zero-incident record on the Chennai ↔ Sri City corridor since 2015.',
+    'Pickup and passenger contact details are confirmed before travel.',
    ] },
    { heading: 'Major Chennai pickup points we cover', id: 'pickup-points', body: [
     'Every City Cabs Sri City trip is door-to-door. The list below is what we handle daily, but if your pickup is anywhere inside Chennai city or the suburbs we will quote a transparent fixed fare on call or WhatsApp.',

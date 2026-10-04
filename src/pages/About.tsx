@@ -427,7 +427,7 @@ export default function About() {
                   <div>
                     <h3 className="text-xl font-semibold mb-2">Safety First</h3>
                     <p className="text-muted-foreground text-justify">
-                      Your safety is our top priority. All our drivers are verified, trained, and our 
+                      Driver and vehicle details are shared before pickup, and our 
                       vehicles meet the highest safety standards.
                     </p>
                   </div>

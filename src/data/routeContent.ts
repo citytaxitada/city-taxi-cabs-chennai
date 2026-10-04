@@ -47,7 +47,7 @@ const baseFaqs = (
   },
   {
     question: `Can I book a one-way drop taxi from Chennai to ${to}?`,
-    answer: `Yes. Our one-way drop taxi service to ${to} charges only for the outbound leg — you do not pay return fare. Sedan, SUV and Tempo Traveller are available 24/7 with instant booking confirmation and GPS tracking.`,
+    answer: `Yes. Our one-way drop taxi service to ${to} charges only for the outbound leg — you do not pay return fare. Sedan, SUV and Tempo Traveller options are available with advance booking.`,
   },
   ...extra,
 ]);
@@ -484,7 +484,7 @@ export const routeContentMap: Record<string, RouteContent> = {
     popularStops: ['Avadi', 'Tiruvallur', 'Arakkonam Junction', 'INS Rajali base', 'Tiruttani (25 km)', 'Kanchipuram (35 km)'],
     faqs: baseFaqs('Arakkonam', '70 km', '1.5 hours', '1,800', '2,700', '₹100-150', [
       { question: 'Can we combine Arakkonam with Tiruttani Murugan temple?', answer: 'Yes — Tiruttani is just 25 km from Arakkonam. Combined Chennai-Arakkonam-Tiruttani Murugan-Tirupati packages are popular. Or as a quick half-day Tiruttani-Sri Kalahasti pilgrimage from Chennai. From ₹3,500.' },
-      { question: 'Do you offer naval personnel transfers?', answer: 'Yes. We provide regular Chennai-Arakkonam INS Rajali transfers with secure background-verified drivers. Monthly contracts available for naval families with discounted rates.' },
+      { question: 'Do you offer naval personnel transfers?', answer: 'Chennai-Arakkonam INS Rajali transfers and monthly requirements can be requested for quotation.' },
     ]),
   },
   'chennai-vellore': {
@@ -518,7 +518,7 @@ export const routeContentMap: Record<string, RouteContent> = {
     faqs: [
       { question: 'What is the cab fare from Chennai to Gummidipoondi?', answer: 'Chennai to Gummidipoondi is a fixed one-way fare: ₹1,800 for a sedan (Swift Dzire, Etios), ₹2,800 for an SUV (Innova Crysta, Ertiga) and ₹7,500 for a Tempo Traveller. The same fares apply in the Gummidipoondi to Chennai direction.' },
       { question: 'How long does Chennai to Gummidipoondi drive take?', answer: 'The 60 km drive from Chennai to Gummidipoondi takes about 1.5 hours on a normal traffic day. Departure timing affects journey duration; pre-dawn starts shave 30–60 minutes off peak-hour drives.' },
-      { question: 'Can I book a one-way drop taxi from Chennai to Gummidipoondi?', answer: 'Yes. Our one-way drop taxi service to Gummidipoondi charges only for the outbound leg — you do not pay return fare. Sedan, SUV and Tempo Traveller are available 24/7 with instant booking confirmation and GPS tracking.' },
+      { question: 'Can I book a one-way drop taxi from Chennai to Gummidipoondi?', answer: 'Yes. Our one-way drop taxi service to Gummidipoondi charges only for the outbound leg — you do not pay return fare. Sedan, SUV and Tempo Traveller options are available with advance booking.' },
       { question: 'Can the cab wait during a meeting in Gummidipoondi?', answer: 'Yes. Waiting time and half-day or full-day local packages can be added when you book; the quote is confirmed for your specific trip before the cab is dispatched.' },
     ],
   },

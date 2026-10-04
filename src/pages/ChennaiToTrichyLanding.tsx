@@ -52,8 +52,8 @@ const inclusions = [
   "Door-to-door pickup from any Chennai locality",
   "Driver bata, fuel & basic permit included in slab",
   "GST invoice on every booking",
-  "24/7 dispatch · WhatsApp & call support",
-  "Live GPS tracking shared with family",
+  "24/7 service on advance booking",
+  "Driver and vehicle details before pickup",
   "No hidden charges · transparent toll pass-through",
 ];
 
@@ -101,7 +101,7 @@ const internalLinks = [
 const ChennaiToTrichyLanding = () => {
   const pageTitle = "Chennai to Trichy Taxi ₹4620 | One Way Drop Cab 24/7";
   const pageDescription =
-    "Chennai to Tiruchirappalli (Trichy) drop taxi from ₹15/km · Sedan ₹4,620 · SUV ₹5,940 · Tempo ₹7,260. 24/7 booking, GST invoice, GPS tracked. Call 84282 97982.";
+    "Chennai to Tiruchirappalli (Trichy) drop taxi from ₹15/km · Sedan ₹4,620 · SUV ₹5,940 · Tempo ₹7,260. 24/7 service on advance booking, with GST invoice. Call 84282 97982.";
 
   const schemaGraph = {
     "@context": "https://schema.org",
@@ -183,14 +183,14 @@ const ChennaiToTrichyLanding = () => {
                 </h1>
                 <p className="mt-3 text-lg text-muted-foreground">
                   Book a one-way drop or round-trip cab from Chennai to Tiruchirappalli (331 km · ~5h 30m).
-                  Sedan, SUV and Tempo Traveller — driven by verified chauffeurs, billed with GST, no return-fare gimmicks.
+                  Sedan, SUV and Tempo Traveller — available with GST billing, no return-fare gimmicks.
                 </p>
 
                 <ul className="mt-5 grid sm:grid-cols-2 gap-2 text-sm">
                   {[
                     "Pay only one-way · no return charge",
                     "Fare locked at booking · zero surge",
-                    "24/7 dispatch on WhatsApp & call",
+                    "Advance booking by WhatsApp or call",
                     "Free cancellation up to 1h before pickup",
                   ].map((b) => (
                     <li key={b} className="flex items-start gap-2">
