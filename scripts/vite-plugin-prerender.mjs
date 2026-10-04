@@ -1082,7 +1082,7 @@ export function prerenderPlugin() {
       intro: `City Cabs operates a daily cab service between Chennai and ${name} district in Tamil Nadu. ${route ? `The ${route.distanceDisplay} journey takes approximately ${route.duration} via the highway.` : ''} Choose from sedans (Swift Dzire, Etios), SUVs (Innova Crysta, Ertiga) or 12-seat Tempo Travellers, all driven by chauffeurs. We offer one-way drops (pay only outbound), round trips with 250 km/day minimum, and multi-day packages for ${name} sightseeing, temple tours, business travel, and family vacations. All fares are transparent — toll, parking and driver bata included where stated. Booking is 24/7 by phone (+91 84282 97982) or via the website with instant confirmation.`,
       highlights: (route
        ? [`${route.distanceDisplay} from Chennai`, `~${route.duration} drive`, `Sedan from ₹${route.sedanFare.min.toLocaleString('en-IN')}`, `SUV from ₹${route.suvFare.min.toLocaleString('en-IN')}`, 'Booking details before pickup', '24/7 service on advance booking']
-       : [`Cab service to ${name} district`, 'Sedan, SUV & Tempo Traveller', 'One-way & round-trip', 'Verified chauffeurs', '', '24/7 booking']).concat((() => {
+       : [`Cab service to ${name} district`, 'Sedan, SUV & Tempo Traveller', 'One-way & round-trip', 'Booking details before pickup', '', '24/7 service on advance booking']).concat((() => {
         // Soft-404 risk reduction: district-specific travel facts taken
         // verbatim from src/data/districtKnowledge.ts (no new
         // distances or fares), so the prerendered page is clearly

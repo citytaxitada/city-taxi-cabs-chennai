@@ -540,7 +540,7 @@ export const blogPosts: BlogPost[] = [
    { question: 'Is the Pondicherry beach swimmable?', answer: 'Promenade beach has no swimming due to rocky shoreline. Paradise Beach (accessed by boat from Chunnambar) and Serenity Beach (8 km north) are swimmable in calm conditions. Always check the lifeguard flag — green safe, red no entry.' },
    { question: 'Which are the best luxury hotels in Pondicherry?', answer: 'Top heritage boutique: Palais de Mahe, Maison Perumal, La Villa, Le Dupleix and Villa Shanti — all restored 19th-century mansions in the French/Tamil Quarter. Family-friendly resorts: Le Pondy, The Windflower and Dune Eco Beach Village.' },
    { question: 'Where should honeymoon couples stay in Pondicherry?', answer: 'Maison Perumal (intimate Tamil-courtyard heritage), La Villa (adults-only vibe with plunge pool), or a private-pool villa at Dune Eco Beach Village. Add candlelight dinner at Le Dupleix and a Paradise Beach picnic for the classic Pondy honeymoon plan.' },
-   { question: 'Is Pondicherry safe for solo women travellers from Chennai?', answer: 'Yes — White Town is one of South India\'s safest tourist zones with 24/7 police patrols and well-lit streets. For the cab leg, City Cabs provides verified female-passenger safe-drop, trip details share with family, and a 60-second emergency hotline.' },
+   { question: 'Can solo travellers pre-book this route?', answer: 'Yes. Driver and vehicle details are shared before pickup after booking confirmation.' },
    { question: 'Can I do Pondicherry as a one-day trip from Chennai?', answer: 'Possible but rushed — leave Chennai 5 AM, spend 8 hours in Pondy, return by 9 PM. For a relaxed experience, plan 2 days/1 night minimum.' },
   ],
   relatedRoutes: [
