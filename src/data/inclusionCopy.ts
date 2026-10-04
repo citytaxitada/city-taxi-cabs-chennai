@@ -14,47 +14,47 @@
 
 /** Matching tokens for the owner-published all-inclusive routes. */
 const ALL_INCLUSIVE_PAIRS: Array<[RegExp, RegExp]> = [
- // CHENNAI_PONDICHERRY
- [/chennai/i, /pondicherr|puducherr|pondy(?!\s*baz)/i],
- // CHENNAI_AIRPORT_SRI_CITY
- [/chennai\s*(international\s*)?airport|\bmaa\b/i, /sri\s*city/i],
- // CHENNAI_AIRPORT_TIRUPATI
- [/chennai\s*(international\s*)?airport|\bmaa\b/i, /tirupat[hi]i?/i],
- // CHENNAI_AIRPORT_TIRUMALA
- [/chennai\s*(international\s*)?airport|\bmaa\b/i, /tirumala/i],
- // GUMMIDIPOONDI_TIRUPATI
- [/gummidi\s*poondi/i, /tirupat[hi]i?/i],
- // GUMMIDIPOONDI_TIRUMALA
- [/gummidi\s*poondi/i, /tirumala/i],
- // MAS_SRI_CITY
- [/mgr\s*central|chennai\s*central|\bmas\b|central\s*railway/i, /sri\s*city/i],
- // CBMT_SRI_CITY
- [/koyambedu|\bcmbt\b|\bcmt\b|mofussil\s*bus\s*terminus/i, /sri\s*city/i],
- // KILAMBAKKAM_SRI_CITY
- [/kilambakkam|kcbt|kalaignar\s*centenary/i, /sri\s*city/i],
- // SULLURUPETA_CHENNAI_CENTRAL
- [/sullur\w*/i, /mgr\s*central|chennai\s*central|\bmas\b|central\s*railway/i],
- // SULLURUPETA_AIRPORT
- [/sullur\w*/i, /chennai\s*(international\s*)?airport|\bmaa\b|meenambakkam/i],
- // CHENNAI_BANGALORE
- [/chennai/i, /bangalore|bengaluru|\bblr\b/i],
+  // CHENNAI_PONDICHERRY
+  [/chennai/i, /pondicherr|puducherr|pondy(?!\s*baz)/i],
+  // CHENNAI_AIRPORT_SRI_CITY
+  [/chennai\s*(international\s*)?airport|\bmaa\b/i, /sri\s*city/i],
+  // CHENNAI_AIRPORT_TIRUPATI
+  [/chennai\s*(international\s*)?airport|\bmaa\b/i, /tirupat[hi]i?/i],
+  // CHENNAI_AIRPORT_TIRUMALA
+  [/chennai\s*(international\s*)?airport|\bmaa\b/i, /tirumala/i],
+  // GUMMIDIPOONDI_TIRUPATI
+  [/gummidi\s*poondi/i, /tirupat[hi]i?/i],
+  // GUMMIDIPOONDI_TIRUMALA
+  [/gummidi\s*poondi/i, /tirumala/i],
+  // MAS_SRI_CITY
+  [/mgr\s*central|chennai\s*central|\bmas\b|central\s*railway/i, /sri\s*city/i],
+  // CBMT_SRI_CITY
+  [/koyambedu|\bcmbt\b|\bcmt\b|mofussil\s*bus\s*terminus/i, /sri\s*city/i],
+  // KILAMBAKKAM_SRI_CITY
+  [/kilambakkam|kcbt|kalaignar\s*centenary/i, /sri\s*city/i],
+  // SULLURUPETA_CHENNAI_CENTRAL
+  [/sullur\w*/i, /mgr\s*central|chennai\s*central|\bmas\b|central\s*railway/i],
+  // SULLURUPETA_AIRPORT
+  [/sullur\w*/i, /chennai\s*(international\s*)?airport|\bmaa\b|meenambakkam/i],
+  // CHENNAI_BANGALORE
+  [/chennai/i, /bangalore|bengaluru|\bblr\b/i],
 ];
 
 export const ALL_INCLUSIVE_NOTE =
- '*This route is published as an all-inclusive one-way fare — toll, permit, GST, parking and driver bata are already included. No hidden charges.';
+  '*This route is published as an all-inclusive one-way fare — toll, permit, GST, parking and driver bata are already included. No hidden charges.';
 
 export const ESTIMATED_FARE_NOTE =
- '*Estimated fare. Toll, parking, interstate permit, heavy luggage, rooftop carrier and waiting charges are billed at actuals where applicable.';
+  '*Estimated fare. Toll, parking, interstate permit, heavy luggage, rooftop carrier and waiting charges are billed at actuals where applicable.';
 
 export function isAllInclusiveTrip(from?: string, to?: string): boolean {
- const a = (from || '').trim();
- const b = (to || '').trim();
- if (!a || !b) return false;
- return ALL_INCLUSIVE_PAIRS.some(
-  ([x, y]) => (x.test(a) && y.test(b)) || (x.test(b) && y.test(a)),
- );
+  const a = (from || '').trim();
+  const b = (to || '').trim();
+  if (!a || !b) return false;
+  return ALL_INCLUSIVE_PAIRS.some(
+    ([x, y]) => (x.test(a) && y.test(b)) || (x.test(b) && y.test(a)),
+  );
 }
 
 export function inclusionNoteFor(from?: string, to?: string): string {
- return isAllInclusiveTrip(from, to) ? ALL_INCLUSIVE_NOTE : ESTIMATED_FARE_NOTE;
+  return isAllInclusiveTrip(from, to) ? ALL_INCLUSIVE_NOTE : ESTIMATED_FARE_NOTE;
 }

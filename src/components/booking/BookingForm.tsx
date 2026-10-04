@@ -16,527 +16,527 @@ import { startRazorpayPayment, advanceAmount, type PaymentMode } from "@/lib/raz
 
 
 interface BookingFormProps {
- open: boolean;
- onClose: () => void;
- onBack?: () => void;
- onSubmitSuccess: (bookingRef: string, bookingDate: string, bookingTime: string) => void;
- tripDetails: any;
- selectedVehicle: any;
- quotedPrice: number;
+  open: boolean;
+  onClose: () => void;
+  onBack?: () => void;
+  onSubmitSuccess: (bookingRef: string, bookingDate: string, bookingTime: string) => void;
+  tripDetails: any;
+  selectedVehicle: any;
+  quotedPrice: number;
 }
 
 export const BookingForm = ({
- open,
- onClose,
- onBack,
- onSubmitSuccess,
- tripDetails,
- selectedVehicle,
- quotedPrice
+  open,
+  onClose,
+  onBack,
+  onSubmitSuccess,
+  tripDetails,
+  selectedVehicle,
+  quotedPrice
 }: BookingFormProps) => {
- const [step, setStep] = useState(1);
- const [loading, setLoading] = useState(false);
- 
- // Form state
- const [name, setName] = useState("");
- const [phone, setPhone] = useState("");
- const [email, setEmail] = useState("");
- const [address, setAddress] = useState("");
- const [notes, setNotes] = useState("");
- 
- // reCAPTCHA ref and state
- const recaptchaRef = useRef<ReCaptchaHandle>(null);
- const [verifyingCaptcha, setVerifyingCaptcha] = useState(false);
- const [recaptchaReady, setRecaptchaReady] = useState(false);
-
- // How the customer wants to pay
- const [paymentChoice, setPaymentChoice] = useState<"cash" | "advance" | "full">("cash");
-
- 
- // Price adjustments
- const [finalPrice, setFinalPrice] = useState(quotedPrice);
- const [priceBreakdown, setPriceBreakdown] = useState({
-  baseFare: quotedPrice,
-  nightSurcharge: 0,
-  extraBaggage: 0,
-  childSeat: 0
- });
-
- // Sync price when quotedPrice prop changes (fixes ₹0 bug)
- useEffect(() => {
-  if (quotedPrice > 0) {
-   setFinalPrice(quotedPrice);
-   setPriceBreakdown(prev => ({
-    ...prev,
-    baseFare: quotedPrice
-   }));
-  }
- }, [quotedPrice]);
-
- // Zod validation schema — email is OPTIONAL (high abandonment driver on mobile).
- // If left blank we'll auto-fill a synthetic address so the RPC's non-empty
- // email check still passes.
- const bookingSchema = z.object({
-  name: z.string().trim().min(1, "Name is required").max(100, "Name must be less than 100 characters"),
-  phone: z.string().trim().regex(/^\+?[\d\s-]{10,15}$/, "Please enter a valid phone number (10-15 digits)"),
-  email: z.union([z.literal(""), z.string().trim().email("Invalid email address").max(255)]).optional(),
-  address: z.string().max(500, "Address must be less than 500 characters").optional(),
-  notes: z.string().max(1000, "Notes must be less than 1000 characters").optional()
- });
-
- const validateStep2 = () => {
-  try {
-   bookingSchema.parse({
-    name,
-    phone,
-    email,
-    address: address || undefined,
-    notes: notes || undefined
-   });
-   return true;
-  } catch (error) {
-   if (error instanceof z.ZodError) {
-    toast.error(error.issues[0].message);
-   }
-   return false;
-  }
- };
-
- const getTimeOfDay = (time: string) => {
-  const hour = parseInt(time.split(':')[0]);
-  if (hour >= 5 && hour < 12) return 'Morning';
-  if (hour >= 12 && hour < 17) return 'Noon';
-  if (hour >= 17 && hour < 21) return 'Evening';
-  return 'Night';
- };
-
- const handleNext = () => {
-  if (step === 1 && !validateStep2()) {
-   return;
-  }
-  handleSubmit();
- };
-
- const handleBack = () => {
-  setStep(step - 1);
- };
-
- const verifyRecaptcha = async (): Promise<boolean> => {
-  // If reCAPTCHA is not ready or not initialized, allow booking to proceed
-  if (!recaptchaRef.current || !recaptchaReady) {
-   console.log('🔓 [RECAPTCHA] Not ready, allowing booking to proceed');
-   return true;
-  }
-
-  // Check if we're in bypass mode (dev domain + script failed)
-  if (recaptchaRef.current.canBypass) {
-   console.log('🔓 [BOOKING] Development mode - skipping server verification');
-   return true;
-  }
-
-  setVerifyingCaptcha(true);
-  try {
-   // Execute reCAPTCHA v3 with a 5-second timeout
-   const tokenPromise = recaptchaRef.current.executeAsync();
-   const timeoutPromise = new Promise<string>((_, reject) => 
-    setTimeout(() => reject(new Error('timeout')), 5000)
-   );
-
-   let token: string;
-   try {
-    token = await Promise.race([tokenPromise, timeoutPromise]);
-   } catch {
-    console.warn('⚠️ [RECAPTCHA] Token timeout, allowing booking');
-    return true;
-   }
-
-   const { data, error } = await supabase.functions.invoke('verify-recaptcha', {
-    body: { token, action: 'booking_submit' }
-   });
-
-   if (error || !data?.success) {
-    console.warn('⚠️ [RECAPTCHA] Verification issue, allowing booking anyway:', error || data?.error);
-    return true;
-   }
-
-   console.log('✅ [RECAPTCHA] Verified, score:', data.score);
-   return true;
-  } catch (error) {
-   console.warn('⚠️ [RECAPTCHA] Error, allowing booking:', error);
-   return true;
-  } finally {
-   setVerifyingCaptcha(false);
-  }
- };
-
- const handleSubmit = async () => {
-  trackFunnel("booking_submitted", { service: tripDetails?.serviceType });
-  // Verify reCAPTCHA first
-  const isVerified = await verifyRecaptcha();
-  if (!isVerified) return;
-
-  setLoading(true);
+  const [step, setStep] = useState(1);
+  const [loading, setLoading] = useState(false);
   
+  // Form state
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [address, setAddress] = useState("");
+  const [notes, setNotes] = useState("");
   
-  try {
-   // Create booking record with proper type mapping
-   const serviceTypeMap: Record<string, string> = {
-    "outstation-oneway": "outstation_oneway",
-    "outstation-roundtrip": "outstation_roundtrip",
-    "airport-transfer": "airport_transfer",
-    "local-cab": "fullday", // Half/full day maps to fullday
-    "luxury-rental": "fullday", // Luxury rental maps to fullday
-    "fullday": "fullday",
-    "halfday": "halfday"
-   };
+  // reCAPTCHA ref and state
+  const recaptchaRef = useRef<ReCaptchaHandle>(null);
+  const [verifyingCaptcha, setVerifyingCaptcha] = useState(false);
+  const [recaptchaReady, setRecaptchaReady] = useState(false);
 
-   const bookingPayload = {
-    service_type: (serviceTypeMap[tripDetails.serviceType] || tripDetails.serviceType),
-    vehicle_id: selectedVehicle.id,
-    pickup_locations: tripDetails.pickupLocations,
-    dropoff_locations: tripDetails.dropoffLocations,
-    pickup_date: tripDetails.pickupDate,
-    pickup_time: tripDetails.pickupTime,
-    customer_name: name.trim(),
-    customer_phone: phone.trim(),
-    customer_email: email.trim() ||
-     `noemail+${phone.trim().replace(/\D/g, "")}@cabschennai.in`,
-    customer_address: address.trim() || undefined,
-    adults: tripDetails.adults,
-    kids: tripDetails.kids,
-    bags_23kg: tripDetails.bags23kg,
-    bags_15kg: tripDetails.bags15kg,
-    distance_km: tripDetails.distance,
-    base_fare: priceBreakdown.baseFare,
-    night_surcharge: priceBreakdown.nightSurcharge,
-    extra_baggage_charge: priceBreakdown.extraBaggage,
-    child_seat_charge: priceBreakdown.childSeat,
-    total_fare: finalPrice,
-    payment_method: paymentChoice === "cash" ? "cash" : "online",
-    special_notes: notes.trim() || undefined,
-    attribution: attributionPayload("web_booking")
-   };
+  // How the customer wants to pay
+  const [paymentChoice, setPaymentChoice] = useState<"cash" | "advance" | "full">("cash");
 
+  
+  // Price adjustments
+  const [finalPrice, setFinalPrice] = useState(quotedPrice);
+  const [priceBreakdown, setPriceBreakdown] = useState({
+    baseFare: quotedPrice,
+    nightSurcharge: 0,
+    extraBaggage: 0,
+    childSeat: 0
+  });
 
-   console.log('📝 [BOOKING] Creating booking for service type:', serviceTypeMap[tripDetails.serviceType] || tripDetails.serviceType);
-
-   // SECURITY: route through SECURITY DEFINER RPC so we can return the
-   // just-created id/reference WITHOUT a broad anonymous SELECT policy on
-   // the bookings table (which would otherwise let any visitor scrape PII
-   // from every booking created in the last N seconds).
-   const { data: rpcRows, error: bookingError } = await supabase
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    .rpc('create_public_booking' as any, { payload: bookingPayload as any });
-
-   if (bookingError) {
-    console.error('❌ [BOOKING] Database error:', bookingError.code);
-
-    if (bookingError.message?.includes('Invalid') || bookingError.message?.includes('too long')) {
-     toast.error('Booking failed: Invalid data provided. Please check your details.');
-    } else {
-     toast.error('Booking failed. Please try again or contact support.');
+  // Sync price when quotedPrice prop changes (fixes ₹0 bug)
+  useEffect(() => {
+    if (quotedPrice > 0) {
+      setFinalPrice(quotedPrice);
+      setPriceBreakdown(prev => ({
+        ...prev,
+        baseFare: quotedPrice
+      }));
     }
+  }, [quotedPrice]);
 
-    throw bookingError;
-   }
+  // Zod validation schema — email is OPTIONAL (high abandonment driver on mobile).
+  // If left blank we'll auto-fill a synthetic address so the RPC's non-empty
+  // email check still passes.
+  const bookingSchema = z.object({
+    name: z.string().trim().min(1, "Name is required").max(100, "Name must be less than 100 characters"),
+    phone: z.string().trim().regex(/^\+?[\d\s-]{10,15}$/, "Please enter a valid phone number (10-15 digits)"),
+    email: z.union([z.literal(""), z.string().trim().email("Invalid email address").max(255)]).optional(),
+    address: z.string().max(500, "Address must be less than 500 characters").optional(),
+    notes: z.string().max(1000, "Notes must be less than 1000 characters").optional()
+  });
 
-   const booking = Array.isArray(rpcRows) ? rpcRows[0] : rpcRows;
-   if (!booking?.id || !booking?.booking_reference) {
-    console.error('❌ [BOOKING] No booking data returned');
-    toast.error('Booking failed: No data returned. Please try again.');
-    throw new Error('No booking data returned');
-   }
-
-   console.log('✅ [BOOKING] Booking created:', booking.booking_reference);
-   // Standard GA4 lead event — only after the backend returned a real booking.
-   trackEvent('generate_lead', {
-    value: Math.round(finalPrice),
-    currency: 'INR',
-    lead_type: 'web_booking',
-    service_type: bookingPayload.service_type,
-    booking_reference: booking.booking_reference,
-   });
-
-   // Send notifications via edge function
-   console.log('📧 [NOTIFICATION] Sending notification');
-   
-   const { data: notificationData, error: notificationError } = await supabase.functions.invoke('send-booking-notification', {
-    body: { bookingId: booking.id, notificationToken: (booking as any).notification_token }
-   });
-
-   if (notificationError) {
-    console.error('❌ [NOTIFICATION] Notification error:', notificationError);
-    toast.warning('Booking created but notifications may be delayed. Your reference: ' + booking.booking_reference);
-   } else {
-    console.log('✅ [NOTIFICATION] Notification sent');
-    toast.success(`Booking confirmed! Reference: ${booking.booking_reference}`);
-   }
-   
-   // NOTE: removed auto window.open(wa.me) — mobile browsers block
-   // popups not directly user-initiated, which made the booking feel
-   // broken. The ConfirmationModal already shows a prominent WhatsApp
-   // CTA button the customer can tap themselves.
-
-   const finishBooking = () =>
-    onSubmitSuccess(booking.booking_reference, tripDetails.pickupDate, tripDetails.pickupTime);
-
-   if (paymentChoice !== "cash") {
+  const validateStep2 = () => {
     try {
-     await startRazorpayPayment({
-      bookingId: booking.id,
-      customerPhone: phone.trim(),
-      mode: paymentChoice as PaymentMode,
-      onSuccess: () => {
-       toast.success("Payment received. Your ride is confirmed!");
-       finishBooking();
-      },
-      onDismiss: () => {
-       toast.info("Payment cancelled — your booking is saved. You can pay the driver.");
-       finishBooking();
-      },
-     });
-     return;
-    } catch (paymentError: any) {
-     console.error("❌ [PAYMENT]", paymentError);
-     toast.warning(
-      `Booking saved (${booking.booking_reference}), but payment could not start. You can pay the driver.`,
-     );
+      bookingSchema.parse({
+        name,
+        phone,
+        email,
+        address: address || undefined,
+        notes: notes || undefined
+      });
+      return true;
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        toast.error(error.issues[0].message);
+      }
+      return false;
     }
-   }
+  };
 
-   finishBooking();
-  } catch (error: any) {
+  const getTimeOfDay = (time: string) => {
+    const hour = parseInt(time.split(':')[0]);
+    if (hour >= 5 && hour < 12) return 'Morning';
+    if (hour >= 12 && hour < 17) return 'Noon';
+    if (hour >= 17 && hour < 21) return 'Evening';
+    return 'Night';
+  };
 
-   trackFunnel("booking_failed", { reason: error?.code || "unknown" });
-   console.error('❌ [BOOKING] Error:', error.message || 'Unknown error');
-   
-   // Only show error toast if we haven't already shown one (avoid double errors)
-   if (!error.code || error.code === 'PGRST116') {
-    const errorMessage = error?.message || 'Unknown error occurred';
-    toast.error(`Failed to create booking: ${errorMessage}. Please try again or contact support.`);
-   }
-  } finally {
-   setLoading(false);
-  }
- };
+  const handleNext = () => {
+    if (step === 1 && !validateStep2()) {
+      return;
+    }
+    handleSubmit();
+  };
 
- return (
-  <Dialog open={open} onOpenChange={onClose}>
-   <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
-    <DialogHeader>
-     {onBack && (
-      <div className="flex items-center gap-2 mb-2">
-       <Button variant="ghost" size="sm" onClick={onBack} className="h-8 px-2">
-        <ArrowLeft className="h-4 w-4 mr-1" /> Back
-       </Button>
-      </div>
-     )}
-     <DialogTitle className="text-2xl font-bold">
-      Complete Your Booking
-     </DialogTitle>
-     <div className="flex items-center gap-2 mt-2">
-      <div className={`h-2 flex-1 rounded ${step >= 1 ? 'bg-primary' : 'bg-muted'}`} />
-      <div className={`h-2 flex-1 rounded ${step >= 2 ? 'bg-primary' : 'bg-muted'}`} />
-     </div>
-    </DialogHeader>
+  const handleBack = () => {
+    setStep(step - 1);
+  };
 
-    <div className="mt-6">
-     {step === 1 && selectedVehicle && tripDetails && (
-      <div className="space-y-4">
-       <h3 className="font-semibold text-lg">Trip Summary</h3>
-       <div className="bg-muted/50 p-4 rounded-lg space-y-2">
-        <div className="flex justify-between">
-         <span className="text-muted-foreground">Vehicle:</span>
-         <span className="font-medium">{selectedVehicle.name}</span>
-        </div>
-        <div className="flex justify-between">
-         <span className="text-muted-foreground">Service:</span>
-         <span className="font-medium">{tripDetails.serviceType}</span>
-        </div>
-        <div className="flex justify-between">
-         <span className="text-muted-foreground">Distance:</span>
-         <span className="font-medium">{tripDetails.distance.toFixed(1)} km</span>
-        </div>
-        <div className="flex justify-between">
-         <span className="text-muted-foreground">Date & Time:</span>
-         <span className="font-medium">{tripDetails.pickupDate} at {tripDetails.pickupTime} ({getTimeOfDay(tripDetails.pickupTime)})</span>
-        </div>
-        <div className="flex justify-between">
-         <span className="text-muted-foreground">Passengers:</span>
-         <span className="font-medium">{tripDetails.adults} Adults, {tripDetails.kids} Kids</span>
-        </div>
-        <div className="flex justify-between">
-         <span className="text-muted-foreground">Baggage:</span>
-         <span className="font-medium">{tripDetails.bags23kg} x 23kg, {tripDetails.bags15kg} x 15kg</span>
-        </div>
-        <div className="flex justify-between text-lg font-bold border-t pt-2 mt-2">
-         <span>Quoted Price:</span>
-         <span className="text-primary">₹{quotedPrice}</span>
-        </div>
-        <div className="text-xs text-muted-foreground mt-2 pt-2 border-t">
-         Note: Any applicable airport parking, entry or other access charge will be disclosed in the quotation where applicable.
-        </div>
-       </div>
-       
-       <h3 className="font-semibold text-lg mt-4">Your Details</h3>
-       
-       {/* Row 1: Name + Phone */}
-       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <div className="space-y-1">
-         <Label htmlFor="name">Full Name *</Label>
-         <Input
-          id="name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder="Enter your full name"
-          maxLength={100}
-         />
+  const verifyRecaptcha = async (): Promise<boolean> => {
+    // If reCAPTCHA is not ready or not initialized, allow booking to proceed
+    if (!recaptchaRef.current || !recaptchaReady) {
+      console.log('🔓 [RECAPTCHA] Not ready, allowing booking to proceed');
+      return true;
+    }
+
+    // Check if we're in bypass mode (dev domain + script failed)
+    if (recaptchaRef.current.canBypass) {
+      console.log('🔓 [BOOKING] Development mode - skipping server verification');
+      return true;
+    }
+
+    setVerifyingCaptcha(true);
+    try {
+      // Execute reCAPTCHA v3 with a 5-second timeout
+      const tokenPromise = recaptchaRef.current.executeAsync();
+      const timeoutPromise = new Promise<string>((_, reject) => 
+        setTimeout(() => reject(new Error('timeout')), 5000)
+      );
+
+      let token: string;
+      try {
+        token = await Promise.race([tokenPromise, timeoutPromise]);
+      } catch {
+        console.warn('⚠️ [RECAPTCHA] Token timeout, allowing booking');
+        return true;
+      }
+
+      const { data, error } = await supabase.functions.invoke('verify-recaptcha', {
+        body: { token, action: 'booking_submit' }
+      });
+
+      if (error || !data?.success) {
+        console.warn('⚠️ [RECAPTCHA] Verification issue, allowing booking anyway:', error || data?.error);
+        return true;
+      }
+
+      console.log('✅ [RECAPTCHA] Verified, score:', data.score);
+      return true;
+    } catch (error) {
+      console.warn('⚠️ [RECAPTCHA] Error, allowing booking:', error);
+      return true;
+    } finally {
+      setVerifyingCaptcha(false);
+    }
+  };
+
+  const handleSubmit = async () => {
+    trackFunnel("booking_submitted", { service: tripDetails?.serviceType });
+    // Verify reCAPTCHA first
+    const isVerified = await verifyRecaptcha();
+    if (!isVerified) return;
+
+    setLoading(true);
+    
+    
+    try {
+      // Create booking record with proper type mapping
+      const serviceTypeMap: Record<string, string> = {
+        "outstation-oneway": "outstation_oneway",
+        "outstation-roundtrip": "outstation_roundtrip",
+        "airport-transfer": "airport_transfer",
+        "local-cab": "fullday", // Half/full day maps to fullday
+        "luxury-rental": "fullday", // Luxury rental maps to fullday
+        "fullday": "fullday",
+        "halfday": "halfday"
+      };
+
+      const bookingPayload = {
+        service_type: (serviceTypeMap[tripDetails.serviceType] || tripDetails.serviceType),
+        vehicle_id: selectedVehicle.id,
+        pickup_locations: tripDetails.pickupLocations,
+        dropoff_locations: tripDetails.dropoffLocations,
+        pickup_date: tripDetails.pickupDate,
+        pickup_time: tripDetails.pickupTime,
+        customer_name: name.trim(),
+        customer_phone: phone.trim(),
+        customer_email: email.trim() ||
+          `noemail+${phone.trim().replace(/\D/g, "")}@cabschennai.in`,
+        customer_address: address.trim() || undefined,
+        adults: tripDetails.adults,
+        kids: tripDetails.kids,
+        bags_23kg: tripDetails.bags23kg,
+        bags_15kg: tripDetails.bags15kg,
+        distance_km: tripDetails.distance,
+        base_fare: priceBreakdown.baseFare,
+        night_surcharge: priceBreakdown.nightSurcharge,
+        extra_baggage_charge: priceBreakdown.extraBaggage,
+        child_seat_charge: priceBreakdown.childSeat,
+        total_fare: finalPrice,
+        payment_method: paymentChoice === "cash" ? "cash" : "online",
+        special_notes: notes.trim() || undefined,
+        attribution: attributionPayload("web_booking")
+      };
+
+
+      console.log('📝 [BOOKING] Creating booking for service type:', serviceTypeMap[tripDetails.serviceType] || tripDetails.serviceType);
+
+      // SECURITY: route through SECURITY DEFINER RPC so we can return the
+      // just-created id/reference WITHOUT a broad anonymous SELECT policy on
+      // the bookings table (which would otherwise let any visitor scrape PII
+      // from every booking created in the last N seconds).
+      const { data: rpcRows, error: bookingError } = await supabase
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        .rpc('create_public_booking' as any, { payload: bookingPayload as any });
+
+      if (bookingError) {
+        console.error('❌ [BOOKING] Database error:', bookingError.code);
+
+        if (bookingError.message?.includes('Invalid') || bookingError.message?.includes('too long')) {
+          toast.error('Booking failed: Invalid data provided. Please check your details.');
+        } else {
+          toast.error('Booking failed. Please try again or contact support.');
+        }
+
+        throw bookingError;
+      }
+
+      const booking = Array.isArray(rpcRows) ? rpcRows[0] : rpcRows;
+      if (!booking?.id || !booking?.booking_reference) {
+        console.error('❌ [BOOKING] No booking data returned');
+        toast.error('Booking failed: No data returned. Please try again.');
+        throw new Error('No booking data returned');
+      }
+
+      console.log('✅ [BOOKING] Booking created:', booking.booking_reference);
+      // Standard GA4 lead event — only after the backend returned a real booking.
+      trackEvent('generate_lead', {
+        value: Math.round(finalPrice),
+        currency: 'INR',
+        lead_type: 'web_booking',
+        service_type: bookingPayload.service_type,
+        booking_reference: booking.booking_reference,
+      });
+
+      // Send notifications via edge function
+      console.log('📧 [NOTIFICATION] Sending notification');
+      
+      const { data: notificationData, error: notificationError } = await supabase.functions.invoke('send-booking-notification', {
+        body: { bookingId: booking.id, notificationToken: (booking as any).notification_token }
+      });
+
+      if (notificationError) {
+        console.error('❌ [NOTIFICATION] Notification error:', notificationError);
+        toast.warning('Booking created but notifications may be delayed. Your reference: ' + booking.booking_reference);
+      } else {
+        console.log('✅ [NOTIFICATION] Notification sent');
+        toast.success(`Booking confirmed! Reference: ${booking.booking_reference}`);
+      }
+      
+      // NOTE: removed auto window.open(wa.me) — mobile browsers block
+      // popups not directly user-initiated, which made the booking feel
+      // broken. The ConfirmationModal already shows a prominent WhatsApp
+      // CTA button the customer can tap themselves.
+
+      const finishBooking = () =>
+        onSubmitSuccess(booking.booking_reference, tripDetails.pickupDate, tripDetails.pickupTime);
+
+      if (paymentChoice !== "cash") {
+        try {
+          await startRazorpayPayment({
+            bookingId: booking.id,
+            customerPhone: phone.trim(),
+            mode: paymentChoice as PaymentMode,
+            onSuccess: () => {
+              toast.success("Payment received. Your ride is confirmed!");
+              finishBooking();
+            },
+            onDismiss: () => {
+              toast.info("Payment cancelled — your booking is saved. You can pay the driver.");
+              finishBooking();
+            },
+          });
+          return;
+        } catch (paymentError: any) {
+          console.error("❌ [PAYMENT]", paymentError);
+          toast.warning(
+            `Booking saved (${booking.booking_reference}), but payment could not start. You can pay the driver.`,
+          );
+        }
+      }
+
+      finishBooking();
+    } catch (error: any) {
+
+      trackFunnel("booking_failed", { reason: error?.code || "unknown" });
+      console.error('❌ [BOOKING] Error:', error.message || 'Unknown error');
+      
+      // Only show error toast if we haven't already shown one (avoid double errors)
+      if (!error.code || error.code === 'PGRST116') {
+        const errorMessage = error?.message || 'Unknown error occurred';
+        toast.error(`Failed to create booking: ${errorMessage}. Please try again or contact support.`);
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={onClose}>
+      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+        <DialogHeader>
+          {onBack && (
+            <div className="flex items-center gap-2 mb-2">
+              <Button variant="ghost" size="sm" onClick={onBack} className="h-8 px-2">
+                <ArrowLeft className="h-4 w-4 mr-1" /> Back
+              </Button>
+            </div>
+          )}
+          <DialogTitle className="text-2xl font-bold">
+            Complete Your Booking
+          </DialogTitle>
+          <div className="flex items-center gap-2 mt-2">
+            <div className={`h-2 flex-1 rounded ${step >= 1 ? 'bg-primary' : 'bg-muted'}`} />
+            <div className={`h-2 flex-1 rounded ${step >= 2 ? 'bg-primary' : 'bg-muted'}`} />
+          </div>
+        </DialogHeader>
+
+        <div className="mt-6">
+          {step === 1 && selectedVehicle && tripDetails && (
+            <div className="space-y-4">
+              <h3 className="font-semibold text-lg">Trip Summary</h3>
+              <div className="bg-muted/50 p-4 rounded-lg space-y-2">
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Vehicle:</span>
+                  <span className="font-medium">{selectedVehicle.name}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Service:</span>
+                  <span className="font-medium">{tripDetails.serviceType}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Distance:</span>
+                  <span className="font-medium">{tripDetails.distance.toFixed(1)} km</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Date & Time:</span>
+                  <span className="font-medium">{tripDetails.pickupDate} at {tripDetails.pickupTime} ({getTimeOfDay(tripDetails.pickupTime)})</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Passengers:</span>
+                  <span className="font-medium">{tripDetails.adults} Adults, {tripDetails.kids} Kids</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Baggage:</span>
+                  <span className="font-medium">{tripDetails.bags23kg} x 23kg, {tripDetails.bags15kg} x 15kg</span>
+                </div>
+                <div className="flex justify-between text-lg font-bold border-t pt-2 mt-2">
+                  <span>Quoted Price:</span>
+                  <span className="text-primary">₹{quotedPrice}</span>
+                </div>
+                <div className="text-xs text-muted-foreground mt-2 pt-2 border-t">
+                  Note: Any applicable airport parking, entry or other access charge will be disclosed in the quotation where applicable.
+                </div>
+              </div>
+              
+              <h3 className="font-semibold text-lg mt-4">Your Details</h3>
+              
+              {/* Row 1: Name + Phone */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <Label htmlFor="name">Full Name *</Label>
+                  <Input
+                    id="name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Enter your full name"
+                    maxLength={100}
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <Label htmlFor="phone">Phone Number *</Label>
+                  <Input
+                    id="phone"
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="+91-XXXXXXXXXX"
+                    maxLength={20}
+                  />
+                </div>
+              </div>
+
+              {/* Row 2: Email + Flight No */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <Label htmlFor="email">Email Address (Optional)</Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="your@email.com (optional)"
+                    maxLength={255}
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <Label htmlFor="flightNo">Flight No. (Optional)</Label>
+                  <Input
+                    id="flightNo"
+                    value={notes.match(/Flight:\s*([A-Z0-9-]+)/i)?.[1] || ''}
+                    onChange={(e) => {
+                      const flightNo = e.target.value.toUpperCase();
+                      // Extract existing notes without flight info
+                      const existingNotes = notes.replace(/Flight:\s*[A-Z0-9-]+\s*/i, '').trim();
+                      setNotes(flightNo ? `Flight: ${flightNo}${existingNotes ? ` | ${existingNotes}` : ''}` : existingNotes);
+                    }}
+                    placeholder="e.g., AI-123"
+                    maxLength={20}
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-1">
+                <Label htmlFor="address">Pickup Address (Optional)</Label>
+                <Textarea
+                  id="address"
+                  value={address}
+                  onChange={(e) => setAddress(e.target.value)}
+                  placeholder="Enter detailed pickup address"
+                  maxLength={500}
+                  rows={2}
+                />
+              </div>
+
+              <div className="space-y-1">
+                <Label htmlFor="notes">Special Requests (Optional)</Label>
+                <Textarea
+                  id="notes"
+                  value={notes.replace(/Flight:\s*[A-Z0-9-]+\s*\|?\s*/i, '')}
+                  onChange={(e) => {
+                    const flightMatch = notes.match(/Flight:\s*([A-Z0-9-]+)/i);
+                    const flightPart = flightMatch ? `Flight: ${flightMatch[1]}` : '';
+                    const newNotes = e.target.value;
+                    setNotes(flightPart ? `${flightPart} | ${newNotes}` : newNotes);
+                  }}
+                  placeholder="Any special requirements"
+                  maxLength={1000}
+                  rows={2}
+                />
+              </div>
+
+              <div className="space-y-2 pt-2">
+                <Label>Payment</Label>
+                <div className="grid grid-cols-1 gap-2">
+                  {([
+                    {
+                      key: "cash" as const,
+                      title: "Pay the driver",
+                      sub: "Cash or UPI at the end of your trip",
+                    },
+                    {
+                      key: "advance" as const,
+                      title: `Pay ₹${advanceAmount(finalPrice)} advance now`,
+                      sub: `Balance ₹${Math.max(0, finalPrice - advanceAmount(finalPrice))} to the driver`,
+                    },
+                    {
+                      key: "full" as const,
+                      title: `Pay ₹${finalPrice} now`,
+                      sub: "UPI, cards, netbanking & wallets",
+                    },
+                  ]).map((option) => (
+                    <button
+                      key={option.key}
+                      type="button"
+                      onClick={() => setPaymentChoice(option.key)}
+                      aria-pressed={paymentChoice === option.key}
+                      className={`min-h-12 text-left rounded-lg border px-4 py-3 transition-colors ${
+                        paymentChoice === option.key
+                          ? "border-primary bg-primary/5"
+                          : "border-border hover:bg-muted/50"
+                      }`}
+                    >
+                      <span className="block font-medium text-sm">{option.title}</span>
+                      <span className="block text-xs text-muted-foreground">{option.sub}</span>
+                    </button>
+                  ))}
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  Online payments are processed securely by Razorpay.
+                </p>
+              </div>
+
+              <div className="pt-4">
+
+                <ReCaptcha 
+                  ref={recaptchaRef} 
+                  action="booking_submit" 
+                  onReady={() => setRecaptchaReady(true)}
+                />
+              </div>
+            </div>
+          )}
         </div>
 
-        <div className="space-y-1">
-         <Label htmlFor="phone">Phone Number *</Label>
-         <Input
-          id="phone"
-          type="tel"
-          value={phone}
-          onChange={(e) => setPhone(e.target.value)}
-          placeholder="+91-XXXXXXXXXX"
-          maxLength={20}
-         />
-        </div>
-       </div>
-
-       {/* Row 2: Email + Flight No */}
-       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <div className="space-y-1">
-         <Label htmlFor="email">Email Address (Optional)</Label>
-         <Input
-          id="email"
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="your@email.com (optional)"
-          maxLength={255}
-         />
-        </div>
-
-        <div className="space-y-1">
-         <Label htmlFor="flightNo">Flight No. (Optional)</Label>
-         <Input
-          id="flightNo"
-          value={notes.match(/Flight:\s*([A-Z0-9-]+)/i)?.[1] || ''}
-          onChange={(e) => {
-           const flightNo = e.target.value.toUpperCase();
-           // Extract existing notes without flight info
-           const existingNotes = notes.replace(/Flight:\s*[A-Z0-9-]+\s*/i, '').trim();
-           setNotes(flightNo ? `Flight: ${flightNo}${existingNotes ? ` | ${existingNotes}` : ''}` : existingNotes);
-          }}
-          placeholder="e.g., AI-123"
-          maxLength={20}
-         />
-        </div>
-       </div>
-
-       <div className="space-y-1">
-        <Label htmlFor="address">Pickup Address (Optional)</Label>
-        <Textarea
-         id="address"
-         value={address}
-         onChange={(e) => setAddress(e.target.value)}
-         placeholder="Enter detailed pickup address"
-         maxLength={500}
-         rows={2}
-        />
-       </div>
-
-       <div className="space-y-1">
-        <Label htmlFor="notes">Special Requests (Optional)</Label>
-        <Textarea
-         id="notes"
-         value={notes.replace(/Flight:\s*[A-Z0-9-]+\s*\|?\s*/i, '')}
-         onChange={(e) => {
-          const flightMatch = notes.match(/Flight:\s*([A-Z0-9-]+)/i);
-          const flightPart = flightMatch ? `Flight: ${flightMatch[1]}` : '';
-          const newNotes = e.target.value;
-          setNotes(flightPart ? `${flightPart} | ${newNotes}` : newNotes);
-         }}
-         placeholder="Any special requirements"
-         maxLength={1000}
-         rows={2}
-        />
-       </div>
-
-       <div className="space-y-2 pt-2">
-        <Label>Payment</Label>
-        <div className="grid grid-cols-1 gap-2">
-         {([
-          {
-           key: "cash" as const,
-           title: "Pay the driver",
-           sub: "Cash or UPI at the end of your trip",
-          },
-          {
-           key: "advance" as const,
-           title: `Pay ₹${advanceAmount(finalPrice)} advance now`,
-           sub: `Balance ₹${Math.max(0, finalPrice - advanceAmount(finalPrice))} to the driver`,
-          },
-          {
-           key: "full" as const,
-           title: `Pay ₹${finalPrice} now`,
-           sub: "UPI, cards, netbanking & wallets",
-          },
-         ]).map((option) => (
-          <button
-           key={option.key}
-           type="button"
-           onClick={() => setPaymentChoice(option.key)}
-           aria-pressed={paymentChoice === option.key}
-           className={`min-h-12 text-left rounded-lg border px-4 py-3 transition-colors ${
-            paymentChoice === option.key
-             ? "border-primary bg-primary/5"
-             : "border-border hover:bg-muted/50"
-           }`}
+        <div className="flex justify-between mt-6">
+          <Button 
+            onClick={handleNext} 
+            disabled={loading || verifyingCaptcha} 
+            className="w-full"
           >
-           <span className="block font-medium text-sm">{option.title}</span>
-           <span className="block text-xs text-muted-foreground">{option.sub}</span>
-          </button>
-         ))}
+            {loading || verifyingCaptcha ? (
+              <>
+                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                {verifyingCaptcha ? 'Verifying...' : 'Booking...'}
+              </>
+            ) : (
+              paymentChoice === "cash" ? 'Confirm Booking' : 'Confirm & Pay'
+            )}
+
+          </Button>
         </div>
-        <p className="text-xs text-muted-foreground">
-         Online payments are processed securely by Razorpay.
-        </p>
-       </div>
-
-       <div className="pt-4">
-
-        <ReCaptcha 
-         ref={recaptchaRef} 
-         action="booking_submit" 
-         onReady={() => setRecaptchaReady(true)}
-        />
-       </div>
-      </div>
-     )}
-    </div>
-
-    <div className="flex justify-between mt-6">
-     <Button 
-      onClick={handleNext} 
-      disabled={loading || verifyingCaptcha} 
-      className="w-full"
-     >
-      {loading || verifyingCaptcha ? (
-       <>
-        <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-        {verifyingCaptcha ? 'Verifying...' : 'Booking...'}
-       </>
-      ) : (
-       paymentChoice === "cash" ? 'Confirm Booking' : 'Confirm & Pay'
-      )}
-
-     </Button>
-    </div>
-   </DialogContent>
-  </Dialog>
- );
+      </DialogContent>
+    </Dialog>
+  );
 };

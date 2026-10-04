@@ -9,127 +9,127 @@ import { allRoutes } from "@/data/allRoutes";
 import cityCabsLogo from "@/assets/city-cabs-logo-64.webp";
 
 interface SpeechRecognitionEvent extends Event {
- results: SpeechRecognitionResultList;
- resultIndex: number;
+  results: SpeechRecognitionResultList;
+  resultIndex: number;
 }
 
 interface SpeechRecognitionErrorEvent extends Event {
- error: string;
+  error: string;
 }
 
 interface SpeechRecognition extends EventTarget {
- continuous: boolean;
- interimResults: boolean;
- lang: string;
- start: () => void;
- stop: () => void;
- onresult: (event: SpeechRecognitionEvent) => void;
- onerror: (event: SpeechRecognitionErrorEvent) => void;
- onend: () => void;
+  continuous: boolean;
+  interimResults: boolean;
+  lang: string;
+  start: () => void;
+  stop: () => void;
+  onresult: (event: SpeechRecognitionEvent) => void;
+  onerror: (event: SpeechRecognitionErrorEvent) => void;
+  onend: () => void;
 }
 
 declare global {
- interface Window {
-  SpeechRecognition: new () => SpeechRecognition;
-  webkitSpeechRecognition: new () => SpeechRecognition;
- }
+  interface Window {
+    SpeechRecognition: new () => SpeechRecognition;
+    webkitSpeechRecognition: new () => SpeechRecognition;
+  }
 }
 
 interface Topic {
- label: string;
- query: string;
- category: 'faq' | 'tariff' | 'routes' | 'services' | 'general' | 'luxury' | 'travel';
+  label: string;
+  query: string;
+  category: 'faq' | 'tariff' | 'routes' | 'services' | 'general' | 'luxury' | 'travel';
 }
 
 // FAQ Topics synced from main FAQ component
 const FAQ_TOPICS: Topic[] = [
- { label: "Book Outstation Cab", query: "How do I book an outstation cab from Chennai?", category: 'faq' },
- { label: "Chennai to Bangalore Fare", query: "What is the one-way cab fare from Chennai to Bangalore?", category: 'faq' },
- { label: "Airport Pickup", query: "Do you provide airport pickup services in Chennai?", category: 'faq' },
- { label: "Driver Verification", query: "Are your drivers experienced and verified for outstation trips?", category: 'faq' },
- { label: "Cancellation Policy", query: "What is your cancellation policy for cab bookings?", category: 'faq' },
- { label: "Multiple Stops", query: "Can I make multiple stops during an outstation trip?", category: 'faq' },
- { label: "Vehicle Types", query: "What types of vehicles are available for booking?", category: 'faq' },
- { label: "Fare Calculation", query: "How is the cab fare calculated for outstation trips?", category: 'faq' },
- { label: "Payment Methods", query: "What payment methods do you accept for cab bookings?", category: 'faq' },
- { label: "Tirupati Darshan", query: "Do you provide cabs for Tirupati darshan from Chennai?", category: 'faq' },
- { label: "Minimum Kilometer", query: "Is there a minimum kilometer charge for one-way drop trips?", category: 'faq' },
- { label: "Multi-day Booking", query: "Can I book a cab for multiple days or outstation tour packages?", category: 'faq' },
- { label: "Chennai to Pondicherry", query: "How much does a cab from Chennai to Pondicherry cost?", category: 'faq' },
- { label: "Best Cab Service", query: "What is the best cab service in Chennai for outstation travel?", category: 'faq' },
- { label: "Corporate Travel", query: "Do you offer cab service for corporate travel and events?", category: 'faq' },
- { label: "Night Booking Safety", query: "Is it safe to book a cab late at night from Chennai?", category: 'faq' },
- { label: "Wedding Cars", query: "Can I book a cab for wedding or special occasions?", category: 'faq' },
- { label: "Child Seats", query: "Do you provide child seats or infant carriers in cabs?", category: 'faq' },
- { label: "Flight Delay", query: "What if my flight is delayed for airport pickup?", category: 'faq' },
- { label: "Modify Booking", query: "Can I change my booking date or destination after confirmation?", category: 'faq' },
- { label: "Refund Policy", query: "What is your refund policy for cancelled bookings?", category: 'faq' },
- { label: "Privacy Policy", query: "How do you handle my personal data and privacy?", category: 'faq' },
+  { label: "Book Outstation Cab", query: "How do I book an outstation cab from Chennai?", category: 'faq' },
+  { label: "Chennai to Bangalore Fare", query: "What is the one-way cab fare from Chennai to Bangalore?", category: 'faq' },
+  { label: "Airport Pickup", query: "Do you provide airport pickup services in Chennai?", category: 'faq' },
+  { label: "Driver Verification", query: "Are your drivers experienced and verified for outstation trips?", category: 'faq' },
+  { label: "Cancellation Policy", query: "What is your cancellation policy for cab bookings?", category: 'faq' },
+  { label: "Multiple Stops", query: "Can I make multiple stops during an outstation trip?", category: 'faq' },
+  { label: "Vehicle Types", query: "What types of vehicles are available for booking?", category: 'faq' },
+  { label: "Fare Calculation", query: "How is the cab fare calculated for outstation trips?", category: 'faq' },
+  { label: "Payment Methods", query: "What payment methods do you accept for cab bookings?", category: 'faq' },
+  { label: "Tirupati Darshan", query: "Do you provide cabs for Tirupati darshan from Chennai?", category: 'faq' },
+  { label: "Minimum Kilometer", query: "Is there a minimum kilometer charge for one-way drop trips?", category: 'faq' },
+  { label: "Multi-day Booking", query: "Can I book a cab for multiple days or outstation tour packages?", category: 'faq' },
+  { label: "Chennai to Pondicherry", query: "How much does a cab from Chennai to Pondicherry cost?", category: 'faq' },
+  { label: "Best Cab Service", query: "What is the best cab service in Chennai for outstation travel?", category: 'faq' },
+  { label: "Corporate Travel", query: "Do you offer cab service for corporate travel and events?", category: 'faq' },
+  { label: "Night Booking Safety", query: "Is it safe to book a cab late at night from Chennai?", category: 'faq' },
+  { label: "Wedding Cars", query: "Can I book a cab for wedding or special occasions?", category: 'faq' },
+  { label: "Child Seats", query: "Do you provide child seats or infant carriers in cabs?", category: 'faq' },
+  { label: "Flight Delay", query: "What if my flight is delayed for airport pickup?", category: 'faq' },
+  { label: "Modify Booking", query: "Can I change my booking date or destination after confirmation?", category: 'faq' },
+  { label: "Refund Policy", query: "What is your refund policy for cancelled bookings?", category: 'faq' },
+  { label: "Privacy Policy", query: "How do you handle my personal data and privacy?", category: 'faq' },
 ];
 
 // Tariff Topics synced from Tariff page
 const TARIFF_TOPICS: Topic[] = [
- { label: "Outstation Per KM Rate", query: "What is the per kilometer rate for outstation one-way drop from Chennai? Outstation one-way drop rates are Sedan 14 rupees per kilometer with minimum 130 kilometers equals 2220 rupees. SUV 20 rupees per kilometer minimum 130 kilometers equals 3220 rupees. Maxi Cab 20 rupees per kilometer minimum 130 kilometers equals 7600 rupees. Driver allowance 400 to 500 rupees per day is extra.", category: 'tariff' },
- { label: "Airport to City Cost", query: "How much does a cab from Chennai Airport to city cost? Chennai Airport to city center costs 600 to 1200 rupees for Sedan within 0 to 40 kilometer range and 900 to 2000 rupees for SUV. Night surcharge of 10 percent applies between 10 PM to 6 AM.", category: 'tariff' },
- { label: "Local Package", query: "What is included in the Local Chennai package? Half Day package includes 6 hours and 60 kilometers at 1800 rupees for Sedan or SUV. Full Day includes 12 hours and 120 kilometers at 3300 rupees. Extra hours cost 150 rupees per hour. Extra kilometers cost 14 to 20 rupees per kilometer.", category: 'tariff' },
- { label: "Toll Charges", query: "Are toll charges included in the cab fare? No, toll charges, parking fees, interstate permit charges of 500 to 1500 rupees, and hill station entry fees are additional and charged as per actuals during the journey.", category: 'tariff' },
- { label: "Driver Allowance", query: "What is the driver bata allowance for outstation trips? Driver allowance is 400 rupees per day for Sedan and SUV, and 500 rupees per day for Maxi Cab. For single day trips exceeding 500 kilometers, a flat 600 rupees applies. This covers driver's food and night stay.", category: 'tariff' },
- { label: "Minimum Fare", query: "What is the minimum fare for an outstation one-way trip? Minimum billing is Sedan 2220 rupees for 130 kilometers, SUV 3220 rupees for 130 kilometers, Maxi Cab 7600 rupees for 130 kilometers. This covers return fuel costs.", category: 'tariff' },
- { label: "Night Surcharge", query: "Is night surcharge applicable and how much? Yes, 10 to 15 percent night surcharge applies for pickups between 10 PM to 6 AM. This is displayed upfront during booking.", category: 'tariff' },
- { label: "Tempo Traveller", query: "Do you provide Tempo Traveller or Maxi Cab for groups? Yes! 12 seater and 14 seater Tempo Travellers available for groups, weddings, and corporate events. Rates are 20 rupees per kilometer one-way with 7600 rupees base for 130 kilometer minimum.", category: 'tariff' },
+  { label: "Outstation Per KM Rate", query: "What is the per kilometer rate for outstation one-way drop from Chennai? Outstation one-way drop rates are Sedan 14 rupees per kilometer with minimum 130 kilometers equals 2220 rupees. SUV 20 rupees per kilometer minimum 130 kilometers equals 3220 rupees. Maxi Cab 20 rupees per kilometer minimum 130 kilometers equals 7600 rupees. Driver allowance 400 to 500 rupees per day is extra.", category: 'tariff' },
+  { label: "Airport to City Cost", query: "How much does a cab from Chennai Airport to city cost? Chennai Airport to city center costs 600 to 1200 rupees for Sedan within 0 to 40 kilometer range and 900 to 2000 rupees for SUV. Night surcharge of 10 percent applies between 10 PM to 6 AM.", category: 'tariff' },
+  { label: "Local Package", query: "What is included in the Local Chennai package? Half Day package includes 6 hours and 60 kilometers at 1800 rupees for Sedan or SUV. Full Day includes 12 hours and 120 kilometers at 3300 rupees. Extra hours cost 150 rupees per hour. Extra kilometers cost 14 to 20 rupees per kilometer.", category: 'tariff' },
+  { label: "Toll Charges", query: "Are toll charges included in the cab fare? No, toll charges, parking fees, interstate permit charges of 500 to 1500 rupees, and hill station entry fees are additional and charged as per actuals during the journey.", category: 'tariff' },
+  { label: "Driver Allowance", query: "What is the driver bata allowance for outstation trips? Driver allowance is 400 rupees per day for Sedan and SUV, and 500 rupees per day for Maxi Cab. For single day trips exceeding 500 kilometers, a flat 600 rupees applies. This covers driver's food and night stay.", category: 'tariff' },
+  { label: "Minimum Fare", query: "What is the minimum fare for an outstation one-way trip? Minimum billing is Sedan 2220 rupees for 130 kilometers, SUV 3220 rupees for 130 kilometers, Maxi Cab 7600 rupees for 130 kilometers. This covers return fuel costs.", category: 'tariff' },
+  { label: "Night Surcharge", query: "Is night surcharge applicable and how much? Yes, 10 to 15 percent night surcharge applies for pickups between 10 PM to 6 AM. This is displayed upfront during booking.", category: 'tariff' },
+  { label: "Tempo Traveller", query: "Do you provide Tempo Traveller or Maxi Cab for groups? Yes! 12 seater and 14 seater Tempo Travellers available for groups, weddings, and corporate events. Rates are 20 rupees per kilometer one-way with 7600 rupees base for 130 kilometer minimum.", category: 'tariff' },
 ];
 
 // Quick Pricing Summary for voice
 const PRICING_SUMMARY: Topic = {
- label: "Quick Pricing",
- query: "Tell me about your pricing. Airport Transfer starts from 600 rupees minimum. Outstation One-Way is 14 rupees per kilometer. Round Trip is 13 rupees per kilometer. Local Half Day is 1800 rupees. For more details, visit our tariff page at cabschennai.in/tariff",
- category: 'tariff'
+  label: "Quick Pricing",
+  query: "Tell me about your pricing. Airport Transfer starts from 600 rupees minimum. Outstation One-Way is 14 rupees per kilometer. Round Trip is 13 rupees per kilometer. Local Half Day is 1800 rupees. For more details, visit our tariff page at cabschennai.in/tariff",
+  category: 'tariff'
 };
 
 // Route & Destination Topics — derived from allRoutes.ts so the voice assistant
 // always stays in sync with the canonical 48 indexable outstation routes.
 const ROUTE_TOPICS: Topic[] = allRoutes.map((r) => ({
- label: r.to,
- query: `Tell me about Chennai to ${r.to} cab. Distance is approximately ${r.distance} kilometers. Visit cabschennai.in/chennai-to-${r.id.replace(/^chennai-/, '')}-taxi for fare and booking.`,
- category: 'routes' as const,
+  label: r.to,
+  query: `Tell me about Chennai to ${r.to} cab. Distance is approximately ${r.distance} kilometers. Visit cabschennai.in/chennai-to-${r.id.replace(/^chennai-/, '')}-taxi for fare and booking.`,
+  category: 'routes' as const,
 }));
 
 // Service Topics — every dedicated service landing page
 const SERVICE_TOPICS: Topic[] = [
- { label: "Airport Cabs", query: "Tell me about airport transfer services. We provide 24/7 Chennai Airport pickup and drop. Flight monitoring is available for applicable pre-booked airport bookings. Name board meet and greet at the current airport pickup point. Prices start from 600 rupees. Visit cabschennai.in/airport-transfers.", category: 'services' },
- { label: "One Way Drop", query: "Tell me about one-way cab service from Chennai. Pay only for one-way travel with no return charges. Sedan at 14 rupees per kilometer. SUV at 20 rupees per kilometer. Visit cabschennai.in/one-way-cab-chennai.", category: 'services' },
- { label: "Outstation Taxi", query: "Tell me about outstation taxi from Chennai. We cover 48 destinations across South India with sedan, SUV and tempo traveller options. Visit cabschennai.in/outstation-taxi-chennai.", category: 'services' },
- { label: "Round Trip", query: "Tell me about round trip cab service. Book for multi-day tours with flexible itinerary. Sedan at 13 rupees per kilometer. SUV at 17 rupees per kilometer. Minimum 250 kilometers per day. Visit cabschennai.in/round-trip-taxi-chennai.", category: 'services' },
- { label: "Local Packages", query: "Tell me about local Chennai cab packages. Half Day package is 6 hours and 60 kilometers at 1800 rupees. Full Day is 12 hours and 120 kilometers at 3300 rupees.", category: 'services' },
- { label: "Tempo Traveller", query: "Tell me about Tempo Traveller services. 12 to 14 seater vehicles for group travel, weddings, and corporate events. Rate is 20 rupees per kilometer. Visit cabschennai.in/tempo-traveller-chennai.", category: 'services' },
- { label: "Corporate Cab", query: "Tell me about corporate cab service in Chennai. Monthly billing, GST invoice and a dedicated account manager. Visit cabschennai.in/corporate-cab-chennai.", category: 'services' },
- { label: "Night Taxi", query: "Tell me about night taxi in Chennai. Late-night airport, station and outstation pickups on advance booking. Night surcharge 10 percent between 10 PM and 6 AM. Visit cabschennai.in/night-taxi-chennai.", category: 'services' },
- { label: "Wedding Cars", query: "Tell me about wedding car hire in Chennai. Decorated luxury vehicles including Mercedes, Innova Crysta and Fortuner for wedding processions. Visit cabschennai.in/wedding-car-hire-chennai.", category: 'services' },
- { label: "Luxury Car Rental", query: "Tell me about luxury car rental in Chennai. Premium fleet includes Innova Crysta, Hycross, Fortuner, Mercedes C-Class, Mercedes E-Class, Vellfire, and Luxury Tempo Traveller. Starting from 18 rupees per kilometer. Visit cabschennai.in/luxury-car-rental-chennai.", category: 'luxury' },
- { label: "Hotel Comparison", query: "Tell me about the hotel comparison tool. Compare top Chennai hotels side by side for ratings, distances, amenities, and wedding venues at cabschennai.in/hotel-comparison.", category: 'travel' },
+  { label: "Airport Cabs", query: "Tell me about airport transfer services. We provide 24/7 Chennai Airport pickup and drop. Flight monitoring is available for applicable pre-booked airport bookings. Name board meet and greet at the current airport pickup point. Prices start from 600 rupees. Visit cabschennai.in/airport-transfers.", category: 'services' },
+  { label: "One Way Drop", query: "Tell me about one-way cab service from Chennai. Pay only for one-way travel with no return charges. Sedan at 14 rupees per kilometer. SUV at 20 rupees per kilometer. Visit cabschennai.in/one-way-cab-chennai.", category: 'services' },
+  { label: "Outstation Taxi", query: "Tell me about outstation taxi from Chennai. We cover 48 destinations across South India with sedan, SUV and tempo traveller options. Visit cabschennai.in/outstation-taxi-chennai.", category: 'services' },
+  { label: "Round Trip", query: "Tell me about round trip cab service. Book for multi-day tours with flexible itinerary. Sedan at 13 rupees per kilometer. SUV at 17 rupees per kilometer. Minimum 250 kilometers per day. Visit cabschennai.in/round-trip-taxi-chennai.", category: 'services' },
+  { label: "Local Packages", query: "Tell me about local Chennai cab packages. Half Day package is 6 hours and 60 kilometers at 1800 rupees. Full Day is 12 hours and 120 kilometers at 3300 rupees.", category: 'services' },
+  { label: "Tempo Traveller", query: "Tell me about Tempo Traveller services. 12 to 14 seater vehicles for group travel, weddings, and corporate events. Rate is 20 rupees per kilometer. Visit cabschennai.in/tempo-traveller-chennai.", category: 'services' },
+  { label: "Corporate Cab", query: "Tell me about corporate cab service in Chennai. Monthly billing, GST invoice and a dedicated account manager. Visit cabschennai.in/corporate-cab-chennai.", category: 'services' },
+  { label: "Night Taxi", query: "Tell me about night taxi in Chennai. Late-night airport, station and outstation pickups on advance booking. Night surcharge 10 percent between 10 PM and 6 AM. Visit cabschennai.in/night-taxi-chennai.", category: 'services' },
+  { label: "Wedding Cars", query: "Tell me about wedding car hire in Chennai. Decorated luxury vehicles including Mercedes, Innova Crysta and Fortuner for wedding processions. Visit cabschennai.in/wedding-car-hire-chennai.", category: 'services' },
+  { label: "Luxury Car Rental", query: "Tell me about luxury car rental in Chennai. Premium fleet includes Innova Crysta, Hycross, Fortuner, Mercedes C-Class, Mercedes E-Class, Vellfire, and Luxury Tempo Traveller. Starting from 18 rupees per kilometer. Visit cabschennai.in/luxury-car-rental-chennai.", category: 'luxury' },
+  { label: "Hotel Comparison", query: "Tell me about the hotel comparison tool. Compare top Chennai hotels side by side for ratings, distances, amenities, and wedding venues at cabschennai.in/hotel-comparison.", category: 'travel' },
 ];
 
 // General Topics
 const GENERAL_TOPICS: Topic[] = [
- { label: "Book Now", query: "How do I book a cab with City Cabs? You can book by calling plus 91 8 4 2 8 2 9 7 9 8 2, or via WhatsApp, or through our website booking form at cabschennai.in/cab-booking-chennai.", category: 'general' },
- { label: "Contact", query: "What is your contact number? Call us at plus 91 8 4 2 8 2 9 7 9 8 2 or message on WhatsApp at the same number. We are available 24 hours 7 days a week.", category: 'general' },
- { label: "WhatsApp Booking", query: "How can I book via WhatsApp? Send your travel details to plus 91 8 4 2 8 2 9 7 9 8 2 on WhatsApp. Include pickup location, drop location, date, time, and vehicle preference.", category: 'general' },
- { label: "24/7 Service", query: "Do you operate 24 hours? Yes, City Cabs operates 24 hours a day, 7 days a week, 365 days a year including holidays.", category: 'general' },
- { label: "Travel Guide", query: "Tell me about the travel guide for Mahabalipuram and Kanchipuram from Chennai Airport. Visit cabschennai.in/travel-guide for details.", category: 'travel' },
- { label: "Sitemap", query: "Where can I find all pages on your website? Visit cabschennai.in/sitemap for the full visual sitemap with every service, route and locality we cover.", category: 'general' },
- { label: "Refund Policy", query: "What is your refund policy? Refunds are processed within 3 to 5 business days for card payments and instant for UPI. Full details at cabschennai.in/refund-policy.", category: 'general' },
- { label: "Cancellation", query: "What is your cancellation policy? Free cancellation more than 6 hours before pickup, 10 percent of fare within 6 hours, 25 percent for no-shows. Full details at cabschennai.in/cancellation-policy.", category: 'general' },
- { label: "Privacy", query: "How do you protect my data? We collect only essential booking details and never share with third parties. Full privacy policy at cabschennai.in/privacy-policy.", category: 'general' },
+  { label: "Book Now", query: "How do I book a cab with City Cabs? You can book by calling plus 91 8 4 2 8 2 9 7 9 8 2, or via WhatsApp, or through our website booking form at cabschennai.in/cab-booking-chennai.", category: 'general' },
+  { label: "Contact", query: "What is your contact number? Call us at plus 91 8 4 2 8 2 9 7 9 8 2 or message on WhatsApp at the same number. We are available 24 hours 7 days a week.", category: 'general' },
+  { label: "WhatsApp Booking", query: "How can I book via WhatsApp? Send your travel details to plus 91 8 4 2 8 2 9 7 9 8 2 on WhatsApp. Include pickup location, drop location, date, time, and vehicle preference.", category: 'general' },
+  { label: "24/7 Service", query: "Do you operate 24 hours? Yes, City Cabs operates 24 hours a day, 7 days a week, 365 days a year including holidays.", category: 'general' },
+  { label: "Travel Guide", query: "Tell me about the travel guide for Mahabalipuram and Kanchipuram from Chennai Airport. Visit cabschennai.in/travel-guide for details.", category: 'travel' },
+  { label: "Sitemap", query: "Where can I find all pages on your website? Visit cabschennai.in/sitemap for the full visual sitemap with every service, route and locality we cover.", category: 'general' },
+  { label: "Refund Policy", query: "What is your refund policy? Refunds are processed within 3 to 5 business days for card payments and instant for UPI. Full details at cabschennai.in/refund-policy.", category: 'general' },
+  { label: "Cancellation", query: "What is your cancellation policy? Free cancellation more than 6 hours before pickup, 10 percent of fare within 6 hours, 25 percent for no-shows. Full details at cabschennai.in/cancellation-policy.", category: 'general' },
+  { label: "Privacy", query: "How do you protect my data? We collect only essential booking details and never share with third parties. Full privacy policy at cabschennai.in/privacy-policy.", category: 'general' },
 ];
 
 // All topics combined
 const ALL_TOPICS: Topic[] = [
- PRICING_SUMMARY,
- ...FAQ_TOPICS,
- ...TARIFF_TOPICS,
- ...ROUTE_TOPICS,
- ...SERVICE_TOPICS,
- ...GENERAL_TOPICS,
+  PRICING_SUMMARY,
+  ...FAQ_TOPICS,
+  ...TARIFF_TOPICS,
+  ...ROUTE_TOPICS,
+  ...SERVICE_TOPICS,
+  ...GENERAL_TOPICS,
 ];
 
 // Priority topics that always appear first (shuffled among themselves)
@@ -139,624 +139,624 @@ const PRIORITY_LABELS = ['Quick Pricing', 'Airport Cabs', 'One Way Drop', 'Outst
 const USER_TOPICS_KEY = 'citycabs_voice_topics';
 
 const VoiceAssistant = () => {
- const { activeAssistant, openVoiceAssistant, closeAll } = useAssistantState();
- const isOpen = activeAssistant === "voice";
- const [isListening, setIsListening] = useState(false);
- const [isProcessing, setIsProcessing] = useState(false);
- const [transcript, setTranscript] = useState("");
- const [response, setResponse] = useState("");
- const [isSpeaking, setIsSpeaking] = useState(false);
- const [isPaused, setIsPaused] = useState(false);
- const recognitionRef = useRef<SpeechRecognition | null>(null);
- const scrollContainerRef = useRef<HTMLDivElement>(null);
- const { toast } = useToast();
+  const { activeAssistant, openVoiceAssistant, closeAll } = useAssistantState();
+  const isOpen = activeAssistant === "voice";
+  const [isListening, setIsListening] = useState(false);
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [transcript, setTranscript] = useState("");
+  const [response, setResponse] = useState("");
+  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const recognitionRef = useRef<SpeechRecognition | null>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const { toast } = useToast();
 
- // Topics state with user preference tracking
- const [displayTopics, setDisplayTopics] = useState<Topic[]>([]);
- const [userSelectedTopics, setUserSelectedTopics] = useState<string[]>([]);
+  // Topics state with user preference tracking
+  const [displayTopics, setDisplayTopics] = useState<Topic[]>([]);
+  const [userSelectedTopics, setUserSelectedTopics] = useState<string[]>([]);
 
- // Load user preferences from localStorage
- useEffect(() => {
-  try {
-   const saved = localStorage.getItem(USER_TOPICS_KEY);
-   if (saved) {
-    const parsed = JSON.parse(saved);
-    if (Array.isArray(parsed)) {
-     setUserSelectedTopics(parsed.slice(0, 3)); // Keep only top 3
-    }
-   }
-  } catch (e) {
-   console.log('Could not load topic preferences');
-  }
- }, []);
-
- // Smart topic selection based on user preferences
- const getSmartTopics = useCallback(() => {
-  // Start with user's preferred topics (if any)
-  const preferredTopics: Topic[] = [];
-  userSelectedTopics.forEach(label => {
-   const topic = ALL_TOPICS.find(t => t.label === label);
-   if (topic) preferredTopics.push(topic);
-  });
-
-  // Get priority topics (excluding user preferences already added)
-  const priorityTopics = ALL_TOPICS.filter(t => 
-   PRIORITY_LABELS.includes(t.label) && !userSelectedTopics.includes(t.label)
-  );
-
-  // Get remaining topics
-  const remainingTopics = ALL_TOPICS.filter(t => 
-   !PRIORITY_LABELS.includes(t.label) && !userSelectedTopics.includes(t.label)
-  );
-
-  // Shuffle priority topics
-  const shuffledPriority = [...priorityTopics].sort(() => Math.random() - 0.5);
-  
-  // Shuffle remaining topics
-  const shuffledRemaining = [...remainingTopics].sort(() => Math.random() - 0.5);
-
-  // Combine: user preferences first, then priority, then rest
-  return [...preferredTopics, ...shuffledPriority, ...shuffledRemaining];
- }, [userSelectedTopics]);
-
- useEffect(() => {
-  if (isOpen) {
-   setDisplayTopics(getSmartTopics());
-   // Reshuffle every 30 seconds while the panel is open so suggestions
-   // stay fresh and surface a wider slice of the catalog.
-   const interval = setInterval(() => setDisplayTopics(getSmartTopics()), 30000);
-   return () => clearInterval(interval);
-  }
- }, [isOpen, getSmartTopics]);
-
- // Track topic selection for personalization
- const trackTopicSelection = (label: string) => {
-  const newSelections = [label, ...userSelectedTopics.filter(t => t !== label)].slice(0, 3);
-  setUserSelectedTopics(newSelections);
-  try {
-   localStorage.setItem(USER_TOPICS_KEY, JSON.stringify(newSelections));
-  } catch (e) {
-   console.log('Could not save topic preference');
-  }
- };
-
- // Get soft female voice - same as Chatbot for consistency
- const getSoftFemaleVoice = () => {
-  const voices = window.speechSynthesis.getVoices();
-  // Priority list of soft, natural female voices
-  const preferredVoices = ['Samantha', 'Victoria', 'Karen', 'Moira', 'Fiona', 'Google UK English Female', 'Microsoft Zira'];
-  for (const name of preferredVoices) {
-   const voice = voices.find(v => v.name.includes(name));
-   if (voice) return voice;
-  }
-  // Fallback to any English female voice
-  const englishFemale = voices.find(v => 
-   v.lang.startsWith('en') && 
-   (v.name.toLowerCase().includes('female') || v.name.toLowerCase().includes('woman'))
-  );
-  if (englishFemale) return englishFemale;
-  // Final fallback to any English voice
-  return voices.find(v => v.lang.startsWith('en')) || voices[0];
- };
-
- // Format text for speech - improved pronunciation
- const formatForSpeech = (text: string): string => {
-  let formatted = text;
-  
-  // Replace rupee symbols with "rupees"
-  formatted = formatted.replace(/₹\s*/g, 'rupees ');
-  formatted = formatted.replace(/Rs\.?\s*/gi, 'rupees ');
-  formatted = formatted.replace(/INR\s*/gi, 'rupees ');
-  
-  // Fix "hrs" and "hours" pronunciation
-  formatted = formatted.replace(/(\d+)\s*hrs?\b/gi, '$1 hours');
-  formatted = formatted.replace(/(\d+)\s*hr\b/gi, '$1 hour');
-  
-  // Fix "km" and "kilometers" pronunciation
-  formatted = formatted.replace(/(\d+)\s*kms?\b/gi, '$1 kilometers');
-  formatted = formatted.replace(/(\d+)\s*km\b/gi, '$1 kilometers');
-  formatted = formatted.replace(/\/km\b/gi, ' per kilometer');
-  formatted = formatted.replace(/per km\b/gi, 'per kilometer');
-  
-  // Fix time expressions
-  formatted = formatted.replace(/(\d+)\s*PM/gi, '$1 P M');
-  formatted = formatted.replace(/(\d+)\s*AM/gi, '$1 A M');
-  
-  // Fix percentage
-  formatted = formatted.replace(/(\d+)%/g, '$1 percent');
-  
-  // Fix common abbreviations
-  formatted = formatted.replace(/\bpax\b/gi, 'passengers');
-  formatted = formatted.replace(/\bmin\b/gi, 'minimum');
-  formatted = formatted.replace(/\bmax\b/gi, 'maximum');
-  formatted = formatted.replace(/\bapprox\b/gi, 'approximately');
-  formatted = formatted.replace(/\betc\b/gi, 'etcetera');
-  formatted = formatted.replace(/\bAC\b/g, 'air conditioned');
-  formatted = formatted.replace(/\bSUV\b/g, 'S U V');
-  formatted = formatted.replace(/\bMAA\b/g, 'M A A');
-  
-  // Format phone numbers for digit-by-digit reading in groups
-  // +91 84282 97982 → "plus nine one, eight four two eight two, nine seven nine eight two"
-  formatted = formatted.replace(/\+91\s*84282\s*97982/g, 'plus 91, 8 4 2 8 2, 9 7 9 8 2');
-  formatted = formatted.replace(/\+91\s*8428297982/g, 'plus 91, 8 4 2 8 2, 9 7 9 8 2');
-  formatted = formatted.replace(/8428297982/g, '8 4 2 8 2, 9 7 9 8 2');
-  
-  // Clean up multiple spaces
-  formatted = formatted.replace(/\s+/g, ' ').trim();
-  
-  return formatted;
- };
-
- // Text-to-speech - soft female voice with medium speed
- const speakText = (text: string) => {
-  if (!('speechSynthesis' in window)) return;
-  
-  window.speechSynthesis.cancel();
-  
-  const formattedText = formatForSpeech(text);
-  const utterance = new SpeechSynthesisUtterance(formattedText);
-  utterance.lang = 'en-US'; // US English for better soft voice support
-  utterance.rate = 0.85; // Medium speed - easy to understand
-  utterance.pitch = 1.05; // Slightly higher for softer tone
-  utterance.volume = 0.9;
-  
-  const voice = getSoftFemaleVoice();
-  if (voice) utterance.voice = voice;
-  
-  utterance.onstart = () => {
-   setIsSpeaking(true);
-   setIsPaused(false);
-  };
-  utterance.onend = () => {
-   setIsSpeaking(false);
-   setIsPaused(false);
-  };
-  utterance.onerror = () => {
-   setIsSpeaking(false);
-   setIsPaused(false);
-  };
-  
-  window.speechSynthesis.speak(utterance);
- };
-
- const togglePauseResume = () => {
-  if (isPaused) {
-   window.speechSynthesis.resume();
-   setIsPaused(false);
-  } else {
-   window.speechSynthesis.pause();
-   setIsPaused(true);
-  }
- };
-
- const stopSpeaking = () => {
-  window.speechSynthesis.cancel();
-  setIsSpeaking(false);
-  setIsPaused(false);
- };
-
- // Initialize speech recognition
- useEffect(() => {
-  if (typeof window !== 'undefined') {
-   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-   if (SpeechRecognition) {
-    recognitionRef.current = new SpeechRecognition();
-    recognitionRef.current.continuous = false;
-    recognitionRef.current.interimResults = true;
-    recognitionRef.current.lang = 'en-IN'; // Indian English
-
-    recognitionRef.current.onresult = (event) => {
-     const current = event.resultIndex;
-     const result = event.results[current];
-     const transcriptText = result[0].transcript;
-     setTranscript(transcriptText);
-     
-     if (result.isFinal) {
-      // Wait longer before processing to allow user to complete speaking - medium speed
-      setTimeout(() => handleVoiceQuery(transcriptText), 800);
-     }
-    };
-
-    recognitionRef.current.onerror = (event) => {
-     console.error('Speech recognition error:', event.error);
-     setIsListening(false);
-     
-     // Provide specific error messages for different error types
-     let errorMessage = "Could not recognize speech. Please try again.";
-     let errorTitle = "Voice Error";
-     
-     switch (event.error) {
-      case 'not-allowed':
-       errorTitle = "Microphone Access Denied";
-       errorMessage = "Please allow microphone access in your browser settings, then try again.";
-       break;
-      case 'no-speech':
-       // Don't show toast for no-speech, just silently stop
-       return;
-      case 'network':
-       errorMessage = "Network error. Please check your connection.";
-       break;
-      case 'audio-capture':
-       errorMessage = "No microphone detected. Please connect a microphone.";
-       break;
-      case 'aborted':
-       // User or system aborted, no need to show error
-       return;
-      default:
-       errorMessage = "Voice recognition error. Please try again.";
-     }
-     
-     toast({
-      title: errorTitle,
-      description: errorMessage,
-      variant: "destructive",
-     });
-    };
-
-    recognitionRef.current.onend = () => {
-     setIsListening(false);
-    };
-   }
-  }
-
-  return () => {
-   if (recognitionRef.current) {
-    recognitionRef.current.stop();
-   }
-   stopSpeaking();
-  };
- }, []);
-
- const startListening = () => {
-  if (recognitionRef.current && !isListening) {
-   setTranscript("");
-   setResponse("");
-   stopSpeaking();
-   try {
-    recognitionRef.current.lang = 'en-IN';
-    recognitionRef.current.start();
-    setIsListening(true);
-   } catch (error) {
-    console.error('Error starting recognition:', error);
-   }
-  }
- };
-
- const stopListening = () => {
-  if (recognitionRef.current && isListening) {
-   recognitionRef.current.stop();
-   setIsListening(false);
-  }
- };
-
- const handleVoiceQuery = async (query: string, topicLabel?: string) => {
-  if (!query.trim()) return;
-  
-  // Track topic if selected from suggestions
-  if (topicLabel) {
-   trackTopicSelection(topicLabel);
-  }
-  
-  setIsProcessing(true);
-  
-  try {
-   const { data, error } = await supabase.functions.invoke('chatbot', {
-    body: { message: query, conversationHistory: [], tamilMode: false }
-   });
-
-   console.info('[voice-assistant] response', { hasData: !!data, hasError: !!error, status: (error as any)?.status, data });
-
-   let serverResponse: string | undefined = data?.response;
-   if (!serverResponse && error && typeof (error as any).context?.json === 'function') {
+  // Load user preferences from localStorage
+  useEffect(() => {
     try {
-     const body = await (error as any).context.json();
-     if (body?.response) serverResponse = body.response;
-     console.info('[voice-assistant] error body', body);
-    } catch {}
-   }
+      const saved = localStorage.getItem(USER_TOPICS_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          setUserSelectedTopics(parsed.slice(0, 3)); // Keep only top 3
+        }
+      }
+    } catch (e) {
+      console.log('Could not load topic preferences');
+    }
+  }, []);
 
-   if (!serverResponse && error) throw error;
+  // Smart topic selection based on user preferences
+  const getSmartTopics = useCallback(() => {
+    // Start with user's preferred topics (if any)
+    const preferredTopics: Topic[] = [];
+    userSelectedTopics.forEach(label => {
+      const topic = ALL_TOPICS.find(t => t.label === label);
+      if (topic) preferredTopics.push(topic);
+    });
 
-   let botResponse = serverResponse ||
-    "Sorry, I am having trouble. Please call plus 91, 8 4 2 8 2, 9 7 9 8 2.";
-   
-   // Clean response - remove asterisks and formatting
-   botResponse = botResponse
-    .replace(/\*+/g, '')
-    .replace(/\. /g, '. ')
-    .trim();
-   
-   setResponse(botResponse);
-   speakText(botResponse);
+    // Get priority topics (excluding user preferences already added)
+    const priorityTopics = ALL_TOPICS.filter(t => 
+      PRIORITY_LABELS.includes(t.label) && !userSelectedTopics.includes(t.label)
+    );
 
-  } catch (error) {
-   console.error('Error processing voice query:', error);
-   const fallback = "Sorry, connection problem. Please call plus 91, 8 4 2 8 2, 9 7 9 8 2.";
-   setResponse(fallback);
-   speakText(fallback);
-  } finally {
-   setIsProcessing(false);
-  }
- };
+    // Get remaining topics
+    const remainingTopics = ALL_TOPICS.filter(t => 
+      !PRIORITY_LABELS.includes(t.label) && !userSelectedTopics.includes(t.label)
+    );
 
- const handleTopicClick = (topic: Topic) => {
-  handleVoiceQuery(topic.query, topic.label);
- };
+    // Shuffle priority topics
+    const shuffledPriority = [...priorityTopics].sort(() => Math.random() - 0.5);
+    
+    // Shuffle remaining topics
+    const shuffledRemaining = [...remainingTopics].sort(() => Math.random() - 0.5);
 
- const handleOpen = () => {
-  openVoiceAssistant();
-  // Refresh topics with smart selection
-  setDisplayTopics(getSmartTopics());
-  // Simple English greeting
-  setTimeout(() => {
-   speakText("Welcome to City Cabs Chennai. How may I assist you today?");
-  }, 500);
- };
+    // Combine: user preferences first, then priority, then rest
+    return [...preferredTopics, ...shuffledPriority, ...shuffledRemaining];
+  }, [userSelectedTopics]);
 
- const handleClose = () => {
-  stopSpeaking();
-  stopListening();
-  closeAll();
-  setTranscript("");
-  setResponse("");
- };
+  useEffect(() => {
+    if (isOpen) {
+      setDisplayTopics(getSmartTopics());
+      // Reshuffle every 30 seconds while the panel is open so suggestions
+      // stay fresh and surface a wider slice of the catalog.
+      const interval = setInterval(() => setDisplayTopics(getSmartTopics()), 30000);
+      return () => clearInterval(interval);
+    }
+  }, [isOpen, getSmartTopics]);
 
- // Scroll handlers — also reshuffle topics so the carousel exposes fresh
- // suggestions every time the user paginates.
- const scrollLeft = () => {
-  if (scrollContainerRef.current) {
-   scrollContainerRef.current.scrollBy({ left: -150, behavior: 'smooth' });
-  }
-  setDisplayTopics(getSmartTopics());
- };
+  // Track topic selection for personalization
+  const trackTopicSelection = (label: string) => {
+    const newSelections = [label, ...userSelectedTopics.filter(t => t !== label)].slice(0, 3);
+    setUserSelectedTopics(newSelections);
+    try {
+      localStorage.setItem(USER_TOPICS_KEY, JSON.stringify(newSelections));
+    } catch (e) {
+      console.log('Could not save topic preference');
+    }
+  };
 
- const scrollRight = () => {
-  if (scrollContainerRef.current) {
-   scrollContainerRef.current.scrollBy({ left: 150, behavior: 'smooth' });
-  }
-  setDisplayTopics(getSmartTopics());
- };
+  // Get soft female voice - same as Chatbot for consistency
+  const getSoftFemaleVoice = () => {
+    const voices = window.speechSynthesis.getVoices();
+    // Priority list of soft, natural female voices
+    const preferredVoices = ['Samantha', 'Victoria', 'Karen', 'Moira', 'Fiona', 'Google UK English Female', 'Microsoft Zira'];
+    for (const name of preferredVoices) {
+      const voice = voices.find(v => v.name.includes(name));
+      if (voice) return voice;
+    }
+    // Fallback to any English female voice
+    const englishFemale = voices.find(v => 
+      v.lang.startsWith('en') && 
+      (v.name.toLowerCase().includes('female') || v.name.toLowerCase().includes('woman'))
+    );
+    if (englishFemale) return englishFemale;
+    // Final fallback to any English voice
+    return voices.find(v => v.lang.startsWith('en')) || voices[0];
+  };
 
- // Category colors for visual variety
- const getCategoryStyle = (category: Topic['category']) => {
-  switch (category) {
-   case 'tariff':
-    return 'from-emerald-500/15 to-teal-500/15 border-emerald-500/20 hover:from-emerald-500/25 hover:to-teal-500/25';
-   case 'routes':
-    return 'from-blue-500/15 to-indigo-500/15 border-blue-500/20 hover:from-blue-500/25 hover:to-indigo-500/25';
-   case 'services':
-    return 'from-amber-500/15 to-orange-500/15 border-amber-500/20 hover:from-amber-500/25 hover:to-orange-500/25';
-   case 'faq':
-    return 'from-purple-500/15 to-pink-500/15 border-purple-500/20 hover:from-purple-500/25 hover:to-pink-500/25';
-   case 'luxury':
-    return 'from-yellow-500/15 to-amber-500/15 border-yellow-500/20 hover:from-yellow-500/25 hover:to-amber-500/25';
-   case 'travel':
-    return 'from-cyan-500/15 to-sky-500/15 border-cyan-500/20 hover:from-cyan-500/25 hover:to-sky-500/25';
-   default:
-    return 'from-[#4285F4]/15 to-[#EA4335]/15 border-primary/20 hover:from-[#4285F4]/25 hover:to-[#EA4335]/25';
-  }
- };
+  // Format text for speech - improved pronunciation
+  const formatForSpeech = (text: string): string => {
+    let formatted = text;
+    
+    // Replace rupee symbols with "rupees"
+    formatted = formatted.replace(/₹\s*/g, 'rupees ');
+    formatted = formatted.replace(/Rs\.?\s*/gi, 'rupees ');
+    formatted = formatted.replace(/INR\s*/gi, 'rupees ');
+    
+    // Fix "hrs" and "hours" pronunciation
+    formatted = formatted.replace(/(\d+)\s*hrs?\b/gi, '$1 hours');
+    formatted = formatted.replace(/(\d+)\s*hr\b/gi, '$1 hour');
+    
+    // Fix "km" and "kilometers" pronunciation
+    formatted = formatted.replace(/(\d+)\s*kms?\b/gi, '$1 kilometers');
+    formatted = formatted.replace(/(\d+)\s*km\b/gi, '$1 kilometers');
+    formatted = formatted.replace(/\/km\b/gi, ' per kilometer');
+    formatted = formatted.replace(/per km\b/gi, 'per kilometer');
+    
+    // Fix time expressions
+    formatted = formatted.replace(/(\d+)\s*PM/gi, '$1 P M');
+    formatted = formatted.replace(/(\d+)\s*AM/gi, '$1 A M');
+    
+    // Fix percentage
+    formatted = formatted.replace(/(\d+)%/g, '$1 percent');
+    
+    // Fix common abbreviations
+    formatted = formatted.replace(/\bpax\b/gi, 'passengers');
+    formatted = formatted.replace(/\bmin\b/gi, 'minimum');
+    formatted = formatted.replace(/\bmax\b/gi, 'maximum');
+    formatted = formatted.replace(/\bapprox\b/gi, 'approximately');
+    formatted = formatted.replace(/\betc\b/gi, 'etcetera');
+    formatted = formatted.replace(/\bAC\b/g, 'air conditioned');
+    formatted = formatted.replace(/\bSUV\b/g, 'S U V');
+    formatted = formatted.replace(/\bMAA\b/g, 'M A A');
+    
+    // Format phone numbers for digit-by-digit reading in groups
+    // +91 84282 97982 → "plus nine one, eight four two eight two, nine seven nine eight two"
+    formatted = formatted.replace(/\+91\s*84282\s*97982/g, 'plus 91, 8 4 2 8 2, 9 7 9 8 2');
+    formatted = formatted.replace(/\+91\s*8428297982/g, 'plus 91, 8 4 2 8 2, 9 7 9 8 2');
+    formatted = formatted.replace(/8428297982/g, '8 4 2 8 2, 9 7 9 8 2');
+    
+    // Clean up multiple spaces
+    formatted = formatted.replace(/\s+/g, ' ').trim();
+    
+    return formatted;
+  };
 
- return (
-  <>
-   {/* Voice Assistant Button - City Cabs branded with gradient border */}
-   {activeAssistant === "none" && (
-    <button
-     onClick={handleOpen}
-     className="fixed bottom-56 right-4 md:right-6 z-50 w-12 h-12 min-w-[48px] min-h-[48px] rounded-full shadow-lg transition-all hover:scale-110"
-     style={{ background: 'linear-gradient(135deg, #4285F4, #EA4335)', padding: '2px' }}
-     aria-label="Open City Cabs voice assistant"
-    >
-     <div className="w-full h-full rounded-full bg-gradient-to-r from-[#4285F4] to-[#EA4335] flex items-center justify-center">
-      <Mic className="h-5 w-5 text-white" />
-     </div>
-    </button>
-   )}
+  // Text-to-speech - soft female voice with medium speed
+  const speakText = (text: string) => {
+    if (!('speechSynthesis' in window)) return;
+    
+    window.speechSynthesis.cancel();
+    
+    const formattedText = formatForSpeech(text);
+    const utterance = new SpeechSynthesisUtterance(formattedText);
+    utterance.lang = 'en-US'; // US English for better soft voice support
+    utterance.rate = 0.85; // Medium speed - easy to understand
+    utterance.pitch = 1.05; // Slightly higher for softer tone
+    utterance.volume = 0.9;
+    
+    const voice = getSoftFemaleVoice();
+    if (voice) utterance.voice = voice;
+    
+    utterance.onstart = () => {
+      setIsSpeaking(true);
+      setIsPaused(false);
+    };
+    utterance.onend = () => {
+      setIsSpeaking(false);
+      setIsPaused(false);
+    };
+    utterance.onerror = () => {
+      setIsSpeaking(false);
+      setIsPaused(false);
+    };
+    
+    window.speechSynthesis.speak(utterance);
+  };
 
-   {/* Voice Assistant Modal */}
-   {isOpen && (
-    <Card className="fixed bottom-24 right-4 md:right-6 z-[60] w-[320px] md:w-[380px] shadow-2xl animate-scale-in border-border overflow-hidden">
-     <CardHeader className="py-3 bg-gradient-to-r from-[#4285F4] to-[#EA4335]">
-      <div className="flex items-center justify-between">
-       <div className="flex items-center gap-2">
-        <img 
-         src={cityCabsLogo} 
-         alt="City Cabs" 
-         width={32}
-         height={32}
-         loading="lazy"
-         className="w-8 h-8 rounded-full object-contain bg-white p-0.5"
-        />
-        <CardTitle className="text-base text-white">City Cabs Voice Assistance</CardTitle>
-       </div>
-       <Button
-        variant="ghost"
-        size="icon"
-        onClick={handleClose}
-        className="text-white hover:bg-white/20 h-8 w-8"
-        aria-label="Close voice assistant"
-       >
-        <X className="h-5 w-5" />
-       </Button>
-      </div>
-     </CardHeader>
-     <CardContent className="p-4">
-      {/* Status Display */}
-      <div className="text-center mb-4">
-       {isListening ? (
-        <div className="flex flex-col items-center gap-2">
-         <div className="flex gap-1">
-          <span className="w-2 h-8 bg-[#4285F4] rounded animate-pulse" style={{ animationDelay: '0ms' }} />
-          <span className="w-2 h-12 bg-[#34A853] rounded animate-pulse" style={{ animationDelay: '150ms' }} />
-          <span className="w-2 h-6 bg-[#FBBC05] rounded animate-pulse" style={{ animationDelay: '300ms' }} />
-          <span className="w-2 h-10 bg-[#EA4335] rounded animate-pulse" style={{ animationDelay: '450ms' }} />
-          <span className="w-2 h-8 bg-[#4285F4] rounded animate-pulse" style={{ animationDelay: '600ms' }} />
-         </div>
-         <p className="text-sm text-muted-foreground">Listening...</p>
-        </div>
-       ) : isProcessing ? (
-        <div className="flex flex-col items-center gap-2">
-         <Loader2 className="h-8 w-8 animate-spin text-[#4285F4]" />
-         <p className="text-sm text-muted-foreground">Processing...</p>
-        </div>
-       ) : isSpeaking ? (
-        <div className="flex flex-col items-center gap-2">
-         <div className="flex gap-1">
-          <span className="w-2 h-4 bg-[#4285F4] rounded animate-pulse" />
-          <span className="w-2 h-6 bg-[#34A853] rounded animate-pulse" />
-          <span className="w-2 h-3 bg-[#FBBC05] rounded animate-pulse" />
-          <span className="w-2 h-5 bg-[#EA4335] rounded animate-pulse" />
-         </div>
-         <p className="text-sm text-muted-foreground">
-          {isPaused ? 'Paused' : 'Speaking...'}
-         </p>
-        </div>
-       ) : (
-        <p className="text-sm text-muted-foreground">Tap the mic to speak</p>
-       )}
-      </div>
+  const togglePauseResume = () => {
+    if (isPaused) {
+      window.speechSynthesis.resume();
+      setIsPaused(false);
+    } else {
+      window.speechSynthesis.pause();
+      setIsPaused(true);
+    }
+  };
 
-      {/* Transcript */}
-      {transcript && (
-       <div className="bg-muted rounded-lg p-3 mb-4">
-        <p className="text-sm font-medium text-foreground">You said:</p>
-        <p className="text-sm text-muted-foreground">{transcript}</p>
-       </div>
-      )}
+  const stopSpeaking = () => {
+    window.speechSynthesis.cancel();
+    setIsSpeaking(false);
+    setIsPaused(false);
+  };
 
-      {/* Response */}
-      {response && (
-       <div className="bg-gradient-to-r from-[#4285F4]/10 to-[#EA4335]/10 rounded-lg p-3 mb-4 max-h-[150px] overflow-y-auto border border-primary/10">
-        <p className="text-sm text-foreground whitespace-pre-wrap">{response}</p>
-       </div>
-      )}
+  // Initialize speech recognition
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SpeechRecognition) {
+        recognitionRef.current = new SpeechRecognition();
+        recognitionRef.current.continuous = false;
+        recognitionRef.current.interimResults = true;
+        recognitionRef.current.lang = 'en-IN'; // Indian English
 
-      {/* Controls - centered with equal spacing */}
-      <div className="flex justify-center items-center gap-4">
-       {/* Mic Button - Half Blue/Half Red for brand */}
-       <button
-        onClick={isListening ? stopListening : startListening}
-        disabled={isProcessing}
-        className={`w-16 h-16 rounded-full transition-all flex items-center justify-center ${
-         isListening ? 'animate-pulse' : ''
-        } ${isProcessing ? 'opacity-50 cursor-not-allowed' : 'hover:scale-105'}`}
-        style={{
-         background: isListening 
-          ? 'linear-gradient(90deg, #EA4335 50%, #EA4335 50%)' 
-          : 'linear-gradient(90deg, #4285F4 50%, #EA4335 50%)',
-         boxShadow: '0 4px 15px rgba(0,0,0,0.2)'
-        }}
-        aria-label={isListening ? "Stop listening" : "Start listening"}
-       >
-        <Mic className="h-7 w-7 text-white" />
-       </button>
+        recognitionRef.current.onresult = (event) => {
+          const current = event.resultIndex;
+          const result = event.results[current];
+          const transcriptText = result[0].transcript;
+          setTranscript(transcriptText);
+          
+          if (result.isFinal) {
+            // Wait longer before processing to allow user to complete speaking - medium speed
+            setTimeout(() => handleVoiceQuery(transcriptText), 800);
+          }
+        };
 
-       {/* Pause/Play Button - Brand colors, same size as mic, centered */}
-       {isSpeaking && (
+        recognitionRef.current.onerror = (event) => {
+          console.error('Speech recognition error:', event.error);
+          setIsListening(false);
+          
+          // Provide specific error messages for different error types
+          let errorMessage = "Could not recognize speech. Please try again.";
+          let errorTitle = "Voice Error";
+          
+          switch (event.error) {
+            case 'not-allowed':
+              errorTitle = "Microphone Access Denied";
+              errorMessage = "Please allow microphone access in your browser settings, then try again.";
+              break;
+            case 'no-speech':
+              // Don't show toast for no-speech, just silently stop
+              return;
+            case 'network':
+              errorMessage = "Network error. Please check your connection.";
+              break;
+            case 'audio-capture':
+              errorMessage = "No microphone detected. Please connect a microphone.";
+              break;
+            case 'aborted':
+              // User or system aborted, no need to show error
+              return;
+            default:
+              errorMessage = "Voice recognition error. Please try again.";
+          }
+          
+          toast({
+            title: errorTitle,
+            description: errorMessage,
+            variant: "destructive",
+          });
+        };
+
+        recognitionRef.current.onend = () => {
+          setIsListening(false);
+        };
+      }
+    }
+
+    return () => {
+      if (recognitionRef.current) {
+        recognitionRef.current.stop();
+      }
+      stopSpeaking();
+    };
+  }, []);
+
+  const startListening = () => {
+    if (recognitionRef.current && !isListening) {
+      setTranscript("");
+      setResponse("");
+      stopSpeaking();
+      try {
+        recognitionRef.current.lang = 'en-IN';
+        recognitionRef.current.start();
+        setIsListening(true);
+      } catch (error) {
+        console.error('Error starting recognition:', error);
+      }
+    }
+  };
+
+  const stopListening = () => {
+    if (recognitionRef.current && isListening) {
+      recognitionRef.current.stop();
+      setIsListening(false);
+    }
+  };
+
+  const handleVoiceQuery = async (query: string, topicLabel?: string) => {
+    if (!query.trim()) return;
+    
+    // Track topic if selected from suggestions
+    if (topicLabel) {
+      trackTopicSelection(topicLabel);
+    }
+    
+    setIsProcessing(true);
+    
+    try {
+      const { data, error } = await supabase.functions.invoke('chatbot', {
+        body: { message: query, conversationHistory: [], tamilMode: false }
+      });
+
+      console.info('[voice-assistant] response', { hasData: !!data, hasError: !!error, status: (error as any)?.status, data });
+
+      let serverResponse: string | undefined = data?.response;
+      if (!serverResponse && error && typeof (error as any).context?.json === 'function') {
+        try {
+          const body = await (error as any).context.json();
+          if (body?.response) serverResponse = body.response;
+          console.info('[voice-assistant] error body', body);
+        } catch {}
+      }
+
+      if (!serverResponse && error) throw error;
+
+      let botResponse = serverResponse ||
+        "Sorry, I am having trouble. Please call plus 91, 8 4 2 8 2, 9 7 9 8 2.";
+      
+      // Clean response - remove asterisks and formatting
+      botResponse = botResponse
+        .replace(/\*+/g, '')
+        .replace(/\. /g, '. ')
+        .trim();
+      
+      setResponse(botResponse);
+      speakText(botResponse);
+
+    } catch (error) {
+      console.error('Error processing voice query:', error);
+      const fallback = "Sorry, connection problem. Please call plus 91, 8 4 2 8 2, 9 7 9 8 2.";
+      setResponse(fallback);
+      speakText(fallback);
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  const handleTopicClick = (topic: Topic) => {
+    handleVoiceQuery(topic.query, topic.label);
+  };
+
+  const handleOpen = () => {
+    openVoiceAssistant();
+    // Refresh topics with smart selection
+    setDisplayTopics(getSmartTopics());
+    // Simple English greeting
+    setTimeout(() => {
+      speakText("Welcome to City Cabs Chennai. How may I assist you today?");
+    }, 500);
+  };
+
+  const handleClose = () => {
+    stopSpeaking();
+    stopListening();
+    closeAll();
+    setTranscript("");
+    setResponse("");
+  };
+
+  // Scroll handlers — also reshuffle topics so the carousel exposes fresh
+  // suggestions every time the user paginates.
+  const scrollLeft = () => {
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollBy({ left: -150, behavior: 'smooth' });
+    }
+    setDisplayTopics(getSmartTopics());
+  };
+
+  const scrollRight = () => {
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollBy({ left: 150, behavior: 'smooth' });
+    }
+    setDisplayTopics(getSmartTopics());
+  };
+
+  // Category colors for visual variety
+  const getCategoryStyle = (category: Topic['category']) => {
+    switch (category) {
+      case 'tariff':
+        return 'from-emerald-500/15 to-teal-500/15 border-emerald-500/20 hover:from-emerald-500/25 hover:to-teal-500/25';
+      case 'routes':
+        return 'from-blue-500/15 to-indigo-500/15 border-blue-500/20 hover:from-blue-500/25 hover:to-indigo-500/25';
+      case 'services':
+        return 'from-amber-500/15 to-orange-500/15 border-amber-500/20 hover:from-amber-500/25 hover:to-orange-500/25';
+      case 'faq':
+        return 'from-purple-500/15 to-pink-500/15 border-purple-500/20 hover:from-purple-500/25 hover:to-pink-500/25';
+      case 'luxury':
+        return 'from-yellow-500/15 to-amber-500/15 border-yellow-500/20 hover:from-yellow-500/25 hover:to-amber-500/25';
+      case 'travel':
+        return 'from-cyan-500/15 to-sky-500/15 border-cyan-500/20 hover:from-cyan-500/25 hover:to-sky-500/25';
+      default:
+        return 'from-[#4285F4]/15 to-[#EA4335]/15 border-primary/20 hover:from-[#4285F4]/25 hover:to-[#EA4335]/25';
+    }
+  };
+
+  return (
+    <>
+      {/* Voice Assistant Button - City Cabs branded with gradient border */}
+      {activeAssistant === "none" && (
         <button
-         onClick={togglePauseResume}
-         className="w-16 h-16 rounded-full transition-all flex items-center justify-center hover:scale-105"
-         style={{
-          background: isPaused 
-           ? 'linear-gradient(90deg, #34A853 50%, #34A853 50%)' // Green when paused
-           : 'linear-gradient(90deg, #4285F4 50%, #EA4335 50%)', // Blue/Red brand colors
-          boxShadow: '0 4px 15px rgba(0,0,0,0.2)'
-         }}
-         aria-label={isPaused ? "Resume speaking" : "Pause speaking"}
+          onClick={handleOpen}
+          className="fixed bottom-56 right-4 md:right-6 z-50 w-12 h-12 min-w-[48px] min-h-[48px] rounded-full shadow-lg transition-all hover:scale-110"
+          style={{ background: 'linear-gradient(135deg, #4285F4, #EA4335)', padding: '2px' }}
+          aria-label="Open City Cabs voice assistant"
         >
-         {isPaused ? (
-          <Play className="h-7 w-7 text-white" />
-         ) : (
-          <Pause className="h-7 w-7 text-white" />
-         )}
+          <div className="w-full h-full rounded-full bg-gradient-to-r from-[#4285F4] to-[#EA4335] flex items-center justify-center">
+            <Mic className="h-5 w-5 text-white" />
+          </div>
         </button>
-       )}
-      </div>
+      )}
 
-      {/* Topic Header with sparkle */}
-      <div className="mt-4 flex items-center gap-2 mb-2">
-       <Sparkles className="w-4 h-4 text-amber-500" />
-       <span className="text-xs font-medium text-muted-foreground">Popular Topics</span>
-       <div className="flex-1 h-px bg-border" />
-      </div>
+      {/* Voice Assistant Modal */}
+      {isOpen && (
+        <Card className="fixed bottom-24 right-4 md:right-6 z-[60] w-[320px] md:w-[380px] shadow-2xl animate-scale-in border-border overflow-hidden">
+          <CardHeader className="py-3 bg-gradient-to-r from-[#4285F4] to-[#EA4335]">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <img 
+                  src={cityCabsLogo} 
+                  alt="City Cabs" 
+                  width={32}
+                  height={32}
+                  loading="lazy"
+                  className="w-8 h-8 rounded-full object-contain bg-white p-0.5"
+                />
+                <CardTitle className="text-base text-white">City Cabs Voice Assistance</CardTitle>
+              </div>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={handleClose}
+                className="text-white hover:bg-white/20 h-8 w-8"
+                aria-label="Close voice assistant"
+              >
+                <X className="h-5 w-5" />
+              </Button>
+            </div>
+          </CardHeader>
+          <CardContent className="p-4">
+            {/* Status Display */}
+            <div className="text-center mb-4">
+              {isListening ? (
+                <div className="flex flex-col items-center gap-2">
+                  <div className="flex gap-1">
+                    <span className="w-2 h-8 bg-[#4285F4] rounded animate-pulse" style={{ animationDelay: '0ms' }} />
+                    <span className="w-2 h-12 bg-[#34A853] rounded animate-pulse" style={{ animationDelay: '150ms' }} />
+                    <span className="w-2 h-6 bg-[#FBBC05] rounded animate-pulse" style={{ animationDelay: '300ms' }} />
+                    <span className="w-2 h-10 bg-[#EA4335] rounded animate-pulse" style={{ animationDelay: '450ms' }} />
+                    <span className="w-2 h-8 bg-[#4285F4] rounded animate-pulse" style={{ animationDelay: '600ms' }} />
+                  </div>
+                  <p className="text-sm text-muted-foreground">Listening...</p>
+                </div>
+              ) : isProcessing ? (
+                <div className="flex flex-col items-center gap-2">
+                  <Loader2 className="h-8 w-8 animate-spin text-[#4285F4]" />
+                  <p className="text-sm text-muted-foreground">Processing...</p>
+                </div>
+              ) : isSpeaking ? (
+                <div className="flex flex-col items-center gap-2">
+                  <div className="flex gap-1">
+                    <span className="w-2 h-4 bg-[#4285F4] rounded animate-pulse" />
+                    <span className="w-2 h-6 bg-[#34A853] rounded animate-pulse" />
+                    <span className="w-2 h-3 bg-[#FBBC05] rounded animate-pulse" />
+                    <span className="w-2 h-5 bg-[#EA4335] rounded animate-pulse" />
+                  </div>
+                  <p className="text-sm text-muted-foreground">
+                    {isPaused ? 'Paused' : 'Speaking...'}
+                  </p>
+                </div>
+              ) : (
+                <p className="text-sm text-muted-foreground">Tap the mic to speak</p>
+              )}
+            </div>
 
-      {/* Scrollable Topics with Navigation Arrows */}
-      <div className="relative">
-       {/* Left Arrow */}
-       <button
-        onClick={scrollLeft}
-        className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-7 h-7 flex items-center justify-center bg-background/95 border border-border rounded-full shadow-md hover:bg-muted transition-all hover:scale-110"
-        aria-label="Scroll left"
-       >
-        <ChevronLeft className="w-4 h-4 text-foreground" />
-       </button>
-       
-       {/* Topics Container */}
-       <div 
-        ref={scrollContainerRef}
-        className="flex gap-2 overflow-x-auto scrollbar-hide px-9 py-2"
-        style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-       >
-        {displayTopics.map((topic, idx) => (
-         <button
-          key={`${topic.label}-${idx}`}
-          onClick={() => handleTopicClick(topic)}
-          disabled={isProcessing}
-          className={`text-xs px-3 py-2 min-h-[40px] whitespace-nowrap bg-gradient-to-r ${getCategoryStyle(topic.category)} rounded-full text-foreground/80 transition-all border flex-shrink-0 hover:shadow-md hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed`}
-          aria-label={`Ask about ${topic.label}`}
-         >
-          {topic.label}
-         </button>
-        ))}
-       </div>
-       
-       {/* Right Arrow */}
-       <button
-        onClick={scrollRight}
-        className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-7 h-7 flex items-center justify-center bg-background/95 border border-border rounded-full shadow-md hover:bg-muted transition-all hover:scale-110"
-        aria-label="Scroll right"
-       >
-        <ChevronRight className="w-4 h-4 text-foreground" />
-       </button>
-      </div>
+            {/* Transcript */}
+            {transcript && (
+              <div className="bg-muted rounded-lg p-3 mb-4">
+                <p className="text-sm font-medium text-foreground">You said:</p>
+                <p className="text-sm text-muted-foreground">{transcript}</p>
+              </div>
+            )}
 
-      {/* Quick Pricing Summary Card */}
-      <div className="mt-3 p-3 rounded-lg bg-gradient-to-br from-emerald-500/10 via-teal-500/5 to-cyan-500/10 border border-emerald-500/20">
-       <div className="flex items-center gap-2 mb-2">
-        <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">Quick Pricing</span>
-       </div>
-       <div className="grid grid-cols-2 gap-1.5 text-xs">
-        <div className="flex items-center gap-1">
-         <span className="font-bold text-foreground">₹800</span>
-         <span className="text-muted-foreground">Airport (min)</span>
-        </div>
-        <div className="flex items-center gap-1">
-         <span className="font-bold text-foreground">₹15/km</span>
-         <span className="text-muted-foreground">One-Way</span>
-        </div>
-        <div className="flex items-center gap-1">
-         <span className="font-bold text-foreground">₹14/km</span>
-         <span className="text-muted-foreground">Round Trip</span>
-        </div>
-        <div className="flex items-center gap-1">
-         <span className="font-bold text-foreground">₹1,800</span>
-         <span className="text-muted-foreground">Half Day</span>
-        </div>
-       </div>
-       <a 
-        href="/tariff" 
-        target="_blank"
-        className="flex items-center gap-1 mt-2 text-xs text-emerald-600 dark:text-emerald-400 hover:underline"
-       >
-        <ExternalLink className="w-3 h-3" />
-        View full tariff
-       </a>
-      </div>
-     </CardContent>
-    </Card>
-   )}
-  </>
- );
+            {/* Response */}
+            {response && (
+              <div className="bg-gradient-to-r from-[#4285F4]/10 to-[#EA4335]/10 rounded-lg p-3 mb-4 max-h-[150px] overflow-y-auto border border-primary/10">
+                <p className="text-sm text-foreground whitespace-pre-wrap">{response}</p>
+              </div>
+            )}
+
+            {/* Controls - centered with equal spacing */}
+            <div className="flex justify-center items-center gap-4">
+              {/* Mic Button - Half Blue/Half Red for brand */}
+              <button
+                onClick={isListening ? stopListening : startListening}
+                disabled={isProcessing}
+                className={`w-16 h-16 rounded-full transition-all flex items-center justify-center ${
+                  isListening ? 'animate-pulse' : ''
+                } ${isProcessing ? 'opacity-50 cursor-not-allowed' : 'hover:scale-105'}`}
+                style={{
+                  background: isListening 
+                    ? 'linear-gradient(90deg, #EA4335 50%, #EA4335 50%)' 
+                    : 'linear-gradient(90deg, #4285F4 50%, #EA4335 50%)',
+                  boxShadow: '0 4px 15px rgba(0,0,0,0.2)'
+                }}
+                aria-label={isListening ? "Stop listening" : "Start listening"}
+              >
+                <Mic className="h-7 w-7 text-white" />
+              </button>
+
+              {/* Pause/Play Button - Brand colors, same size as mic, centered */}
+              {isSpeaking && (
+                <button
+                  onClick={togglePauseResume}
+                  className="w-16 h-16 rounded-full transition-all flex items-center justify-center hover:scale-105"
+                  style={{
+                    background: isPaused 
+                      ? 'linear-gradient(90deg, #34A853 50%, #34A853 50%)'  // Green when paused
+                      : 'linear-gradient(90deg, #4285F4 50%, #EA4335 50%)', // Blue/Red brand colors
+                    boxShadow: '0 4px 15px rgba(0,0,0,0.2)'
+                  }}
+                  aria-label={isPaused ? "Resume speaking" : "Pause speaking"}
+                >
+                  {isPaused ? (
+                    <Play className="h-7 w-7 text-white" />
+                  ) : (
+                    <Pause className="h-7 w-7 text-white" />
+                  )}
+                </button>
+              )}
+            </div>
+
+            {/* Topic Header with sparkle */}
+            <div className="mt-4 flex items-center gap-2 mb-2">
+              <Sparkles className="w-4 h-4 text-amber-500" />
+              <span className="text-xs font-medium text-muted-foreground">Popular Topics</span>
+              <div className="flex-1 h-px bg-border" />
+            </div>
+
+            {/* Scrollable Topics with Navigation Arrows */}
+            <div className="relative">
+              {/* Left Arrow */}
+              <button
+                onClick={scrollLeft}
+                className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-7 h-7 flex items-center justify-center bg-background/95 border border-border rounded-full shadow-md hover:bg-muted transition-all hover:scale-110"
+                aria-label="Scroll left"
+              >
+                <ChevronLeft className="w-4 h-4 text-foreground" />
+              </button>
+              
+              {/* Topics Container */}
+              <div 
+                ref={scrollContainerRef}
+                className="flex gap-2 overflow-x-auto scrollbar-hide px-9 py-2"
+                style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+              >
+                {displayTopics.map((topic, idx) => (
+                  <button
+                    key={`${topic.label}-${idx}`}
+                    onClick={() => handleTopicClick(topic)}
+                    disabled={isProcessing}
+                    className={`text-xs px-3 py-2 min-h-[40px] whitespace-nowrap bg-gradient-to-r ${getCategoryStyle(topic.category)} rounded-full text-foreground/80 transition-all border flex-shrink-0 hover:shadow-md hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed`}
+                    aria-label={`Ask about ${topic.label}`}
+                  >
+                    {topic.label}
+                  </button>
+                ))}
+              </div>
+              
+              {/* Right Arrow */}
+              <button
+                onClick={scrollRight}
+                className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-7 h-7 flex items-center justify-center bg-background/95 border border-border rounded-full shadow-md hover:bg-muted transition-all hover:scale-110"
+                aria-label="Scroll right"
+              >
+                <ChevronRight className="w-4 h-4 text-foreground" />
+              </button>
+            </div>
+
+            {/* Quick Pricing Summary Card */}
+            <div className="mt-3 p-3 rounded-lg bg-gradient-to-br from-emerald-500/10 via-teal-500/5 to-cyan-500/10 border border-emerald-500/20">
+              <div className="flex items-center gap-2 mb-2">
+                <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">Quick Pricing</span>
+              </div>
+              <div className="grid grid-cols-2 gap-1.5 text-xs">
+                <div className="flex items-center gap-1">
+                  <span className="font-bold text-foreground">₹800</span>
+                  <span className="text-muted-foreground">Airport (min)</span>
+                </div>
+                <div className="flex items-center gap-1">
+                  <span className="font-bold text-foreground">₹15/km</span>
+                  <span className="text-muted-foreground">One-Way</span>
+                </div>
+                <div className="flex items-center gap-1">
+                  <span className="font-bold text-foreground">₹14/km</span>
+                  <span className="text-muted-foreground">Round Trip</span>
+                </div>
+                <div className="flex items-center gap-1">
+                  <span className="font-bold text-foreground">₹1,800</span>
+                  <span className="text-muted-foreground">Half Day</span>
+                </div>
+              </div>
+              <a 
+                href="/tariff" 
+                target="_blank"
+                className="flex items-center gap-1 mt-2 text-xs text-emerald-600 dark:text-emerald-400 hover:underline"
+              >
+                <ExternalLink className="w-3 h-3" />
+                View full tariff
+              </a>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+    </>
+  );
 };
 
 export default VoiceAssistant;

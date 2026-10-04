@@ -2,8 +2,8 @@ import { Phone, MessageCircle, Car } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface MobileStickyCTAProps {
- onBook: () => void;
- whatsappMessage?: string;
+  onBook: () => void;
+  whatsappMessage?: string;
 }
 
 /**
@@ -11,56 +11,56 @@ interface MobileStickyCTAProps {
  * Removes friction on the most common path-to-conversion for the drop taxi service.
  */
 const MobileStickyCTA = ({ onBook, whatsappMessage }: MobileStickyCTAProps) => {
- const waUrl = `https://wa.me/918428297982${
-  whatsappMessage ? `?text=${encodeURIComponent(whatsappMessage)}` : ""
- }`;
+  const waUrl = `https://wa.me/918428297982${
+    whatsappMessage ? `?text=${encodeURIComponent(whatsappMessage)}` : ""
+  }`;
 
- return (
-  <div
-   className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 shadow-lg"
-   style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
-   role="region"
-   aria-label="Quick booking actions"
-  >
-   <div className="grid grid-cols-3 gap-2 p-2">
-    <Button
-     asChild
-     variant="outline"
-     size="sm"
-     className="h-12 flex flex-col gap-0.5 text-xs"
+  return (
+    <div
+      className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 shadow-lg"
+      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+      role="region"
+      aria-label="Quick booking actions"
     >
-     <a href="tel:+918428297982" aria-label="Call City Cabs Chennai">
-      <Phone className="h-4 w-4" />
-      <span>Call</span>
-     </a>
-    </Button>
-    <Button
-     asChild
-     variant="outline"
-     size="sm"
-     className="h-12 flex flex-col gap-0.5 text-xs"
-    >
-     <a
-      href={waUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Chat on WhatsApp"
-     >
-      <MessageCircle className="h-4 w-4" />
-      <span>WhatsApp</span>
-     </a>
-    </Button>
-    <Button
-     size="sm"
-     onClick={onBook}
-     className="h-12 flex flex-col gap-0.5 text-xs"
-    >
-     <Car className="h-4 w-4" />
-     <span>Book Now</span>
-    </Button>
-   </div>
-  </div>
- );
+      <div className="grid grid-cols-3 gap-2 p-2">
+        <Button
+          asChild
+          variant="outline"
+          size="sm"
+          className="h-12 flex flex-col gap-0.5 text-xs"
+        >
+          <a href="tel:+918428297982" aria-label="Call City Cabs Chennai">
+            <Phone className="h-4 w-4" />
+            <span>Call</span>
+          </a>
+        </Button>
+        <Button
+          asChild
+          variant="outline"
+          size="sm"
+          className="h-12 flex flex-col gap-0.5 text-xs"
+        >
+          <a
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat on WhatsApp"
+          >
+            <MessageCircle className="h-4 w-4" />
+            <span>WhatsApp</span>
+          </a>
+        </Button>
+        <Button
+          size="sm"
+          onClick={onBook}
+          className="h-12 flex flex-col gap-0.5 text-xs"
+        >
+          <Car className="h-4 w-4" />
+          <span>Book Now</span>
+        </Button>
+      </div>
+    </div>
+  );
 };
 
 export default MobileStickyCTA;

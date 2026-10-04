@@ -8,176 +8,176 @@ import { serializeGraph } from "@/lib/schemaSerializer";
 const Footer = lazy(() => import("@/components/Footer"));
 
 const RefundPolicy = () => {
- const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-   {
-    "@type": "WebPage",
-    "@id": "https://cabschennai.in/refund-policy",
-    "url": "https://cabschennai.in/refund-policy",
-    "name": "Refund Policy - City Cabs Chennai",
-    "description": "Refund Policy for City Cabs Chennai. Learn about our refund process and timelines.",
-    "inLanguage": "en-IN",
-    "datePublished": "2024-01-15",
-    "dateModified": "2025-12-18",
-    "isPartOf": {
-     "@type": "WebSite",
-     "@id": "https://cabschennai.in",
-     "name": "City Cabs Chennai",
-     "url": "https://cabschennai.in"
-    },
-    "breadcrumb": {
-     "@type": "BreadcrumbList",
-     "itemListElement": [
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
       {
-       "@type": "ListItem",
-       "position": 1,
-       "name": "Home",
-       "item": "https://cabschennai.in"
+        "@type": "WebPage",
+        "@id": "https://cabschennai.in/refund-policy",
+        "url": "https://cabschennai.in/refund-policy",
+        "name": "Refund Policy - City Cabs Chennai",
+        "description": "Refund Policy for City Cabs Chennai. Learn about our refund process and timelines.",
+        "inLanguage": "en-IN",
+        "datePublished": "2024-01-15",
+        "dateModified": "2025-12-18",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://cabschennai.in",
+          "name": "City Cabs Chennai",
+          "url": "https://cabschennai.in"
+        },
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://cabschennai.in"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Refund Policy"
+            }
+          ]
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://cabschennai.in/#organization",
+          "name": "City Cabs Chennai",
+          "url": "https://cabschennai.in",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://cabschennai.in/city-cabs-logo.webp"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+91-8428297982",
+            "contactType": "Customer Service",
+            "email": "booking@cabschennai.in",
+            "availableLanguage": ["en", "ta"]
+          }
+        }
       },
       {
-       "@type": "ListItem",
-       "position": 2,
-       "name": "Refund Policy"
+        "@type": "LocalBusiness",
+        "@id": "https://cabschennai.in/refund-policy#localbusiness",
+        "name": "City Cabs Chennai",
+        "image": "https://cabschennai.in/city-cabs-logo-new.webp",
+        "telephone": "+918428297982",
+        "url": "https://cabschennai.in",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
+          "addressLocality": "Chennai",
+          "addressRegion": "Tamil Nadu",
+          "postalCode": "600101",
+          "addressCountry": "IN"
+        },
+        "priceRange": "₹₹",
       }
-     ]
-    },
-    "publisher": {
-     "@type": "Organization",
-     "@id": "https://cabschennai.in/#organization",
-     "name": "City Cabs Chennai",
-     "url": "https://cabschennai.in",
-     "logo": {
-      "@type": "ImageObject",
-      "url": "https://cabschennai.in/city-cabs-logo.webp"
-     },
-     "contactPoint": {
-      "@type": "ContactPoint",
-      "telephone": "+91-8428297982",
-      "contactType": "Customer Service",
-      "email": "booking@cabschennai.in",
-      "availableLanguage": ["en", "ta"]
-     }
-    }
-   },
-   {
-    "@type": "LocalBusiness",
-    "@id": "https://cabschennai.in/refund-policy#localbusiness",
-    "name": "City Cabs Chennai",
-    "image": "https://cabschennai.in/city-cabs-logo-new.webp",
-    "telephone": "+918428297982",
-    "url": "https://cabschennai.in",
-    "address": {
-     "@type": "PostalAddress",
-     "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
-     "addressLocality": "Chennai",
-     "addressRegion": "Tamil Nadu",
-     "postalCode": "600101",
-     "addressCountry": "IN"
-    },
-    "priceRange": "₹₹",
-   }
-  ]
- };
+    ]
+  };
 
- return (
-  <>
-   <SEOHead path="/refund-policy" />
-   <Helmet>
-    <title>Refund Policy - City Cabs Chennai</title>
-    <meta name="description" content="Refund Policy for City Cabs Chennai. Learn about our refund process and timelines." />
-    <meta name="keywords" content="refund policy, refund timeline, City Cabs Chennai, payment refund" />
-    
-    
-    {/* Open Graph */}
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Refund Policy - City Cabs Chennai" />
-    <meta property="og:description" content="Refund Policy for City Cabs Chennai. Learn about our refund process and timelines." />
-    <meta property="og:url" content="https://cabschennai.in/refund-policy" />
-    <meta property="og:site_name" content="City Cabs Chennai" />
-    
-    {/* Twitter Card */}
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Refund Policy - City Cabs Chennai" />
-    <meta name="twitter:description" content="Refund Policy for City Cabs Chennai. Learn about our refund process and timelines." />
-    
-    {/* Structured Data */}
-    <script type="application/ld+json">
-     {serializeGraph(structuredData)}
-    </script>
-   </Helmet>
-   <div className="min-h-screen flex flex-col">
-    <Header />
-    <PageStickyNav 
-     breadcrumbs={[{ label: "Refund Policy" }]}
-     shareUrl="https://cabschennai.in/refund-policy"
-     shareTitle="Refund Policy - City Cabs Chennai"
-     shareDescription="Learn about City Cabs Chennai refund process and timelines."
-    />
-    <main className="flex-grow bg-background">
-     <div className="container mx-auto px-4 py-6">
-      <h1 className="text-4xl font-bold text-foreground mb-6">Refund Policy</h1>
-      
-      <article className="prose prose-lg max-w-none text-foreground/90 space-y-6">
-       <section>
-        <h2 id="refund-eligibility" className="text-2xl font-semibold text-foreground mb-4 group">
-         <a href="#refund-eligibility" className="no-underline hover:underline">Refund Eligibility</a>
-        </h2>
-        <p>Refunds are processed based on our cancellation policy terms. The refund amount depends on when the cancellation is made relative to the scheduled pickup time.</p>
-       </section>
+  return (
+    <>
+      <SEOHead path="/refund-policy" />
+      <Helmet>
+        <title>Refund Policy - City Cabs Chennai</title>
+        <meta name="description" content="Refund Policy for City Cabs Chennai. Learn about our refund process and timelines." />
+        <meta name="keywords" content="refund policy, refund timeline, City Cabs Chennai, payment refund" />
+        
+        
+        {/* Open Graph */}
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Refund Policy - City Cabs Chennai" />
+        <meta property="og:description" content="Refund Policy for City Cabs Chennai. Learn about our refund process and timelines." />
+        <meta property="og:url" content="https://cabschennai.in/refund-policy" />
+        <meta property="og:site_name" content="City Cabs Chennai" />
+        
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="Refund Policy - City Cabs Chennai" />
+        <meta name="twitter:description" content="Refund Policy for City Cabs Chennai. Learn about our refund process and timelines." />
+        
+        {/* Structured Data */}
+        <script type="application/ld+json">
+          {serializeGraph(structuredData)}
+        </script>
+      </Helmet>
+      <div className="min-h-screen flex flex-col">
+        <Header />
+        <PageStickyNav 
+          breadcrumbs={[{ label: "Refund Policy" }]}
+          shareUrl="https://cabschennai.in/refund-policy"
+          shareTitle="Refund Policy - City Cabs Chennai"
+          shareDescription="Learn about City Cabs Chennai refund process and timelines."
+        />
+        <main className="flex-grow bg-background">
+          <div className="container mx-auto px-4 py-6">
+            <h1 className="text-4xl font-bold text-foreground mb-6">Refund Policy</h1>
+            
+            <article className="prose prose-lg max-w-none text-foreground/90 space-y-6">
+              <section>
+                <h2 id="refund-eligibility" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#refund-eligibility" className="no-underline hover:underline">Refund Eligibility</a>
+                </h2>
+                <p>Refunds are processed based on our cancellation policy terms. The refund amount depends on when the cancellation is made relative to the scheduled pickup time.</p>
+              </section>
 
-       <section>
-        <h2 id="refund-timeline" className="text-2xl font-semibold text-foreground mb-4 group">
-         <a href="#refund-timeline" className="no-underline hover:underline">Refund Timeline</a>
-        </h2>
-        <ul className="list-disc pl-6 space-y-2">
-         <li><strong>Online Payment (Card/UPI):</strong> 5-7 business days</li>
-         <li><strong>Cash Advance:</strong> Bank transfer within 7-10 business days</li>
-         <li><strong>Wallet Credits:</strong> Instant credit to your account</li>
-        </ul>
-       </section>
+              <section>
+                <h2 id="refund-timeline" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#refund-timeline" className="no-underline hover:underline">Refund Timeline</a>
+                </h2>
+                <ul className="list-disc pl-6 space-y-2">
+                  <li><strong>Online Payment (Card/UPI):</strong> 5-7 business days</li>
+                  <li><strong>Cash Advance:</strong> Bank transfer within 7-10 business days</li>
+                  <li><strong>Wallet Credits:</strong> Instant credit to your account</li>
+                </ul>
+              </section>
 
-       <section>
-        <h2 id="refund-method" className="text-2xl font-semibold text-foreground mb-4 group">
-         <a href="#refund-method" className="no-underline hover:underline">Refund Method</a>
-        </h2>
-        <p>Refunds will be processed through the same payment method used for the original booking. For cash payments, refunds will be made via bank transfer to the account details provided.</p>
-       </section>
+              <section>
+                <h2 id="refund-method" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#refund-method" className="no-underline hover:underline">Refund Method</a>
+                </h2>
+                <p>Refunds will be processed through the same payment method used for the original booking. For cash payments, refunds will be made via bank transfer to the account details provided.</p>
+              </section>
 
-       <section>
-        <h2 id="service-issues" className="text-2xl font-semibold text-foreground mb-4 group">
-         <a href="#service-issues" className="no-underline hover:underline">Service Issues</a>
-        </h2>
-        <p>If you experience service issues such as:</p>
-        <ul className="list-disc pl-6 space-y-2">
-         <li>Driver not arriving at pickup location</li>
-         <li>Vehicle condition not meeting standards</li>
-         <li>Significant delays from our end</li>
-        </ul>
-        <p>Please contact us immediately. We will investigate and may offer a partial or full refund based on the situation.</p>
-       </section>
+              <section>
+                <h2 id="service-issues" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#service-issues" className="no-underline hover:underline">Service Issues</a>
+                </h2>
+                <p>If you experience service issues such as:</p>
+                <ul className="list-disc pl-6 space-y-2">
+                  <li>Driver not arriving at pickup location</li>
+                  <li>Vehicle condition not meeting standards</li>
+                  <li>Significant delays from our end</li>
+                </ul>
+                <p>Please contact us immediately. We will investigate and may offer a partial or full refund based on the situation.</p>
+              </section>
 
-       <section>
-        <h2 id="processing-fee" className="text-2xl font-semibold text-foreground mb-4 group">
-         <a href="#processing-fee" className="no-underline hover:underline">Processing Fee</a>
-        </h2>
-        <p>A payment gateway processing fee of 3.5% (for card/UPI payments) is non-refundable and will be deducted from the refund amount.</p>
-       </section>
+              <section>
+                <h2 id="processing-fee" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#processing-fee" className="no-underline hover:underline">Processing Fee</a>
+                </h2>
+                <p>A payment gateway processing fee of 3.5% (for card/UPI payments) is non-refundable and will be deducted from the refund amount.</p>
+              </section>
 
-       <section>
-        <h2 id="contact-for-refunds" className="text-2xl font-semibold text-foreground mb-4 group">
-         <a href="#contact-for-refunds" className="no-underline hover:underline">Contact for Refunds</a>
-        </h2>
-        <p>For refund-related queries, contact us at:</p>
-        <p>Email: booking@cabschennai.in<br/>Phone: +91 8428297982</p>
-       </section>
-      </article>
-     </div>
-    </main>
-    <Suspense fallback={<div className="h-64 bg-card"></div>}><Footer /></Suspense>
-   </div>
-  </>
- );
+              <section>
+                <h2 id="contact-for-refunds" className="text-2xl font-semibold text-foreground mb-4 group">
+                  <a href="#contact-for-refunds" className="no-underline hover:underline">Contact for Refunds</a>
+                </h2>
+                <p>For refund-related queries, contact us at:</p>
+                <p>Email: booking@cabschennai.in<br/>Phone: +91 8428297982</p>
+              </section>
+            </article>
+          </div>
+        </main>
+        <Suspense fallback={<div className="h-64 bg-card"></div>}><Footer /></Suspense>
+      </div>
+    </>
+  );
 };
 
 export default RefundPolicy;

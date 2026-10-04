@@ -113,7 +113,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     // Named companies describe the SEZ campuses we drive employees and
     // visitors to — they are location context, not client contracts.
     intro:
-      "We run employee shift transport for staff and visitors travelling to and from the Sri City SEZ, including the campuses of tenants such as Kimberly-Clark, Daikin, Isuzu, Kellogg's, Mondelez, Colgate-Palmolive and Krea University (named here as destinations within the SEZ, not as contracted clients). Sedans, SUVs and 12-seater Tempo Travellers run general and night shifts across Tada, Naidupet, Sullurupeta and Sri City housing with monthly billing and GST invoicing. Leadership Sedan packages start at ₹65,000/month for 3,000 km, 26 working days and 12 hours/day. Leadership Sedan packages start at ₹65,000/month for 3,000 km, 26 working days and 12 hours/day.",
+      "We run employee shift transport for staff and visitors travelling to and from the Sri City SEZ, including the campuses of tenants such as Kimberly-Clark, Daikin, Isuzu, Kellogg's, Mondelez, Colgate-Palmolive and Krea University (named here as destinations within the SEZ, not as contracted clients). Sedans, SUVs and 12-seater Tempo Travellers run general and night shifts across Tada, Naidupet, Sullurupeta and Sri City housing with monthly billing and GST invoicing. Leadership Sedan packages start at ₹65,000/month for 3,000 km, 26 working days and 12 hours/day.",
     highlights: [
       { label: "Leadership Sedan", value: "From ₹65,000/month" },
       { label: "Monthly Terms", value: "3,000 km · 26 days · 12 hr/day" },
@@ -224,7 +224,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     h1: "Sri City Executive Cab Service",
     badges: ["Innova Crysta", "Leadership Transport", "Monthly Package", "Premium SUV"],
     intro:
-      "Sri City executive cab service for visiting senior leadership travelling to SEZ facilities and the Krea University campus. Toyota Innova Crysta monthly packages are available with published operating limits and variable costs disclosed separately.",
+      "Sri City executive cab service for visiting senior leadership travelling to SEZ facilities and the Krea University campus. Toyota Innova Crysta monthly packages are available with published operating limits and variable costs disclosed separately."
     highlights: [
       { label: "Primary Vehicle", value: "Innova Crysta" },
       { label: "Per KM", value: "₹21 (outstation, 250 km/day min)" },

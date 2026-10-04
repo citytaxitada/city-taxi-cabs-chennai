@@ -5,162 +5,162 @@ import { supabase } from '@/integrations/supabase/client';
 export type UserRole = 'admin' | 'manager' | 'operator' | null;
 
 export const useAuth = () => {
- const [user, setUser] = useState<User | null>(null);
- const [session, setSession] = useState<Session | null>(null);
- const [role, setRole] = useState<UserRole>(null);
- const [loading, setLoading] = useState(true);
+  const [user, setUser] = useState<User | null>(null);
+  const [session, setSession] = useState<Session | null>(null);
+  const [role, setRole] = useState<UserRole>(null);
+  const [loading, setLoading] = useState(true);
 
- useEffect(() => {
-  // Set up auth state listener FIRST
-  const { data: { subscription } } = supabase.auth.onAuthStateChange(
-   (event, session) => {
-    setSession(session);
-    setUser(session?.user ?? null);
-    
-    // Defer role fetching with setTimeout to prevent deadlock
-    if (session?.user) {
-     setTimeout(() => {
-      fetchUserRole(session.user.id);
-     }, 0);
-    } else {
-     setRole(null);
-     setLoading(false);
+  useEffect(() => {
+    // Set up auth state listener FIRST
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      (event, session) => {
+        setSession(session);
+        setUser(session?.user ?? null);
+        
+        // Defer role fetching with setTimeout to prevent deadlock
+        if (session?.user) {
+          setTimeout(() => {
+            fetchUserRole(session.user.id);
+          }, 0);
+        } else {
+          setRole(null);
+          setLoading(false);
+        }
+      }
+    );
+
+    // THEN check for existing session
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setSession(session);
+      setUser(session?.user ?? null);
+      
+      if (session?.user) {
+        setTimeout(() => {
+          fetchUserRole(session.user.id);
+        }, 0);
+      } else {
+        setLoading(false);
+      }
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  const fetchUserRole = async (userId: string) => {
+    try {
+      const { data, error } = await supabase
+        .from('user_roles')
+        .select('role')
+        .eq('user_id', userId)
+        .order('role', { ascending: true })
+        .limit(1)
+        .maybeSingle();
+
+      if (error) throw error;
+      setRole(data?.role as UserRole ?? null);
+    } catch (error) {
+      console.error('Error fetching user role:', error);
+      setRole(null);
+    } finally {
+      setLoading(false);
     }
-   }
-  );
+  };
 
-  // THEN check for existing session
-  supabase.auth.getSession().then(({ data: { session } }) => {
-   setSession(session);
-   setUser(session?.user ?? null);
-   
-   if (session?.user) {
-    setTimeout(() => {
-     fetchUserRole(session.user.id);
-    }, 0);
-   } else {
-    setLoading(false);
-   }
-  });
+  const sendOtp = async (
+    identifier: string, 
+    type: 'email' | 'phone'
+  ): Promise<{ error: AuthError | null }> => {
+    const redirectUrl = `${window.location.origin}/admin`;
+    
+    if (type === 'email') {
+      const { error } = await supabase.auth.signInWithOtp({
+        email: identifier,
+        options: {
+          emailRedirectTo: redirectUrl,
+        },
+      });
+      return { error };
+    } else {
+      const { error } = await supabase.auth.signInWithOtp({
+        phone: identifier,
+      });
+      return { error };
+    }
+  };
 
-  return () => subscription.unsubscribe();
- }, []);
+  const verifyOtp = async (
+    identifier: string, 
+    token: string,
+    type: 'email' | 'phone'
+  ): Promise<{ error: AuthError | null }> => {
+    if (type === 'email') {
+      const { error } = await supabase.auth.verifyOtp({
+        email: identifier,
+        token,
+        type: 'email',
+      });
+      return { error };
+    } else {
+      const { error } = await supabase.auth.verifyOtp({
+        phone: identifier,
+        token,
+        type: 'sms',
+      });
+      return { error };
+    }
+  };
 
- const fetchUserRole = async (userId: string) => {
-  try {
-   const { data, error } = await supabase
-    .from('user_roles')
-    .select('role')
-    .eq('user_id', userId)
-    .order('role', { ascending: true })
-    .limit(1)
-    .maybeSingle();
+  // Keep legacy methods for backward compatibility
+  const signUp = async (email: string, password: string, fullName: string, phone?: string) => {
+    const redirectUrl = `${window.location.origin}/`;
+    
+    const { error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        emailRedirectTo: redirectUrl,
+        data: {
+          full_name: fullName,
+          phone: phone || null,
+        },
+      },
+    });
+    return { error };
+  };
 
-   if (error) throw error;
-   setRole(data?.role as UserRole ?? null);
-  } catch (error) {
-   console.error('Error fetching user role:', error);
-   setRole(null);
-  } finally {
-   setLoading(false);
-  }
- };
+  const signIn = async (email: string, password: string) => {
+    const { error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
+    return { error };
+  };
 
- const sendOtp = async (
-  identifier: string, 
-  type: 'email' | 'phone'
- ): Promise<{ error: AuthError | null }> => {
-  const redirectUrl = `${window.location.origin}/admin`;
-  
-  if (type === 'email') {
-   const { error } = await supabase.auth.signInWithOtp({
-    email: identifier,
-    options: {
-     emailRedirectTo: redirectUrl,
-    },
-   });
-   return { error };
-  } else {
-   const { error } = await supabase.auth.signInWithOtp({
-    phone: identifier,
-   });
-   return { error };
-  }
- };
+  const signOut = async () => {
+    const { error } = await supabase.auth.signOut();
+    return { error };
+  };
 
- const verifyOtp = async (
-  identifier: string, 
-  token: string,
-  type: 'email' | 'phone'
- ): Promise<{ error: AuthError | null }> => {
-  if (type === 'email') {
-   const { error } = await supabase.auth.verifyOtp({
-    email: identifier,
-    token,
-    type: 'email',
-   });
-   return { error };
-  } else {
-   const { error } = await supabase.auth.verifyOtp({
-    phone: identifier,
-    token,
-    type: 'sms',
-   });
-   return { error };
-  }
- };
+  const isAdmin = role === 'admin';
+  const isManager = role === 'manager';
+  const isOperator = role === 'operator';
+  const hasAdminAccess = isAdmin;
+  const hasManagerAccess = isAdmin || isManager;
 
- // Keep legacy methods for backward compatibility
- const signUp = async (email: string, password: string, fullName: string, phone?: string) => {
-  const redirectUrl = `${window.location.origin}/`;
-  
-  const { error } = await supabase.auth.signUp({
-   email,
-   password,
-   options: {
-    emailRedirectTo: redirectUrl,
-    data: {
-     full_name: fullName,
-     phone: phone || null,
-    },
-   },
-  });
-  return { error };
- };
-
- const signIn = async (email: string, password: string) => {
-  const { error } = await supabase.auth.signInWithPassword({
-   email,
-   password,
-  });
-  return { error };
- };
-
- const signOut = async () => {
-  const { error } = await supabase.auth.signOut();
-  return { error };
- };
-
- const isAdmin = role === 'admin';
- const isManager = role === 'manager';
- const isOperator = role === 'operator';
- const hasAdminAccess = isAdmin;
- const hasManagerAccess = isAdmin || isManager;
-
- return {
-  user,
-  session,
-  role,
-  loading,
-  sendOtp,
-  verifyOtp,
-  signUp,
-  signIn,
-  signOut,
-  isAdmin,
-  isManager,
-  isOperator,
-  hasAdminAccess,
-  hasManagerAccess,
- };
+  return {
+    user,
+    session,
+    role,
+    loading,
+    sendOtp,
+    verifyOtp,
+    signUp,
+    signIn,
+    signOut,
+    isAdmin,
+    isManager,
+    isOperator,
+    hasAdminAccess,
+    hasManagerAccess,
+  };
 };

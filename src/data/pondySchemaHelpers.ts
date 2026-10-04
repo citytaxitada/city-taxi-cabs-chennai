@@ -18,21 +18,21 @@ export const SITE_IMAGE = "https://cabschennai.in/og-image.png";
 export const buildReviewArray = (_variantLabel: string): undefined => undefined;
 
 export const buildBrand = () => ({
- "@type": "Brand",
- name: "City Cabs Chennai",
- logo: SITE_LOGO,
+  "@type": "Brand",
+  name: "City Cabs Chennai",
+  logo: SITE_LOGO,
 });
 
 export const buildTripSchema = (pageUrl: string, opts: { from: string; to: string; distance: string; price: string; subjectOf: string; }) => ({
- "@type": "Trip",
- "@id": `${pageUrl}#trip`,
- name: `${opts.from} to ${opts.to} taxi trip`,
- description: `Private cab from ${opts.from} to ${opts.to} covering ${opts.distance} on ECR / NH-32 with all-inclusive pricing.`,
- itinerary: [
-  { "@type": "Place", name: opts.from, address: { "@type": "PostalAddress", addressLocality: opts.from, addressCountry: "IN" } },
-  { "@type": "Place", name: opts.to, address: { "@type": "PostalAddress", addressLocality: opts.to, addressCountry: "IN" } },
- ],
- offers: { "@type": "Offer", price: opts.price, priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
- subjectOf: { "@id": opts.subjectOf },
- provider: { "@id": "https://cabschennai.in/#localbusiness" },
+  "@type": "Trip",
+  "@id": `${pageUrl}#trip`,
+  name: `${opts.from} to ${opts.to} taxi trip`,
+  description: `Private cab from ${opts.from} to ${opts.to} covering ${opts.distance} on ECR / NH-32 with all-inclusive pricing.`,
+  itinerary: [
+    { "@type": "Place", name: opts.from, address: { "@type": "PostalAddress", addressLocality: opts.from, addressCountry: "IN" } },
+    { "@type": "Place", name: opts.to, address: { "@type": "PostalAddress", addressLocality: opts.to, addressCountry: "IN" } },
+  ],
+  offers: { "@type": "Offer", price: opts.price, priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
+  subjectOf: { "@id": opts.subjectOf },
+  provider: { "@id": "https://cabschennai.in/#localbusiness" },
 });
