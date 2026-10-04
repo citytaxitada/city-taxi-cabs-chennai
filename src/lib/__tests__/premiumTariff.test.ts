@@ -16,7 +16,7 @@ describe("Crysta / Hycross 2026 canonical tariff", () => {
     for (const p of CRYSTA_TARIFF_2026.packages) {
       expect(calculateFare({ serviceType: "local", vehicleType: "crysta", distanceKm: 0, packageKey: p.key }).total).toBe(p.price);
     }
-    expect(CRYSTA_TARIFF_2026.packages.map((p) => p.price)).toEqual([2500, 4300, 6300, 8300]);
+    expect(CRYSTA_TARIFF_2026.packages.map((p) => p.price)).toEqual([2500, 4300, 4300, 4300, 6300, 8300]);
   });
   it("Hycross sheet values", () => {
     expect(HYCROSS_TARIFF_2026.airportTransfer).toBe(3000);
