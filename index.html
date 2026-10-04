@@ -207,8 +207,11 @@
       (function(){
         var loaded=false;
         function denied(){try{return localStorage.getItem('cookieConsent')==='denied'}catch(e){return false}}
-        window.__ccLoadAnalytics=function(){load()};
-        function load(){
+        window.__ccLoadAnalytics=function(){inject()};
+        // Interaction-triggered loads wait briefly so a click on the cookie
+        // banner's Deny button is recorded before GA4 is injected.
+        function load(){if(loaded)return;setTimeout(inject,600)}
+        function inject(){
           if(loaded||denied())return;loaded=true;
           var s=document.createElement('script');
           s.src='https://www.googletagmanager.com/gtag/js?id=G-7RMK0VW792';
