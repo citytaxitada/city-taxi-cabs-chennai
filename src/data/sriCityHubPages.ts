@@ -197,11 +197,11 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     h1: "Sri City Factory & Plant Visit Taxi",
     badges: ["8 hr / 80 km", "Multi-Plant Routing", "Gate Pass Assist", "GST Invoice"],
     intro:
-      "City Cabs runs factory visit and plant tour cabs to Sri City SEZ addresses. The standard package is 8 hr / 80 km at ₹3,000 sedan, ₹3,800 SUV or ₹5,200 Tempo Traveller, with multi-plant routing and gate-pass coordination handled by the driver.",
+      "City Cabs runs factory visit and plant tour cabs to Sri City SEZ addresses. The standard package is 8 hr / 80 km at ₹3,000 sedan, ₹4,500 SUV or ₹5,200 Tempo Traveller, with multi-plant routing and gate-pass coordination handled by the driver.",
     highlights: [
       { label: "Standard Package", value: "8 hr / 80 km" },
       { label: "Sedan Fare", value: "₹3,000 all-in" },
-      { label: "SUV Fare", value: "₹3,800 all-in" },
+      { label: "SUV Fare", value: "₹4,500 all-in" },
       { label: "Tempo Fare", value: "₹5,200 all-in" },
     ],
     sections: [
