@@ -36,11 +36,11 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     sections: [
       {
         heading: "Why choose us for MAA → Sri City transfers",
-        body: "Kimberly-Clark, Daikin, Isuzu, Kellogg's, Mondelez and Krea University travellers book through City Cabs because airport pickups include flight monitoring on applicable pre-booked bookings, a complimentary waiting window after landing of 30 minutes for domestic arrivals and 60 minutes for international arrivals, name placards at the current airport pickup point, and police-verified chauffeurs trained for SEZ gate protocols.",
+        body: "Airport transfers to Sri City SEZ addresses and the Krea University campus include flight monitoring on applicable pre-booked bookings, a complimentary waiting window after landing of 30 minutes for domestic arrivals and 60 minutes for international arrivals, name placards at the current airport pickup point, and police-verified chauffeurs trained for SEZ gate protocols.",
       },
       {
         heading: "Pickup zones at Chennai Airport",
-        body: "We pick up from both Terminal 1 / Terminal 4 (domestic) and Terminal 2 (international). For pickup, follow the current airport pickup instructions provided for West MLCP. Pre-paid corporate accounts receive a name-board meet-and-greet at the current airport pickup point with KREA / Kimberly-Clark / Daikin signage on request.",
+        body: "We pick up from both Terminal 1 / Terminal 4 (domestic) and Terminal 2 (international). For pickup, follow the current airport pickup instructions provided for West MLCP. A name-board meet-and-greet at the current airport pickup point, showing the passenger or company name, is available on request.",
       },
       {
         heading: "Drop-off coverage inside Sri City",
@@ -151,11 +151,11 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     slug: "sri-city-vendor-transport",
     title: "Sri City Vendor Transport | Supplier Cab · GST Billed",
     description:
-      "Vendor & supplier cab service for Sri City SEZ — Kimberly-Clark, Daikin, Kellogg's vendor visits. Sedan ₹15/km, SUV ₹18/km, GST invoice, on-time SLA.",
+      "Vendor & supplier cab service for visits to Sri City SEZ facilities. Sedan ₹15/km, SUV ₹18/km, GST invoice, on-time SLA.",
     h1: "Sri City Vendor & Supplier Cab",
     badges: ["Vendor Pickups", "GST Invoice", "On-Time SLA", "Multi-Stop"],
     intro:
-      "Sri City SEZ vendor and supplier visits demand on-time arrival, single-window billing and seamless gate access. City Cabs Chennai handles all three — sedan ₹15/km, SUV ₹18/km, Innova ₹22/km — with pre-paid corporate accounts, COI on file with major tenants, and police-verified chauffeurs trained for SEZ security protocols.",
+      "Sri City SEZ vendor and supplier visits demand on-time arrival, single-window billing and seamless gate access. City Cabs Chennai handles all three — sedan ₹15/km, SUV ₹18/km, Innova ₹22/km — with corporate billing, vehicle and driver documents shared on request, and chauffeurs trained for SEZ security protocols.",
     highlights: [
       { label: "Vehicle Types", value: "Sedan / SUV / Innova / Tempo" },
       { label: "Per KM", value: "₹14 / ₹18 / ₹20" },
@@ -184,7 +184,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     ],
     faqs: [
       { q: "Can you pick up a supplier from Chennai Airport directly to Sri City?", a: "Yes — MAA → Sri City SEZ vendor gate sedan ₹3,000, SUV ₹4,500, with name placard and GST invoice." },
-      { q: "Do you have COI on file for SEZ tenants?", a: "Yes — COI is on file with Kimberly-Clark, Daikin, Isuzu and Krea. New tenants can request a COI within 48 hours." },
+      { q: "Can you share vehicle and driver documents for vendor onboarding?", a: "Yes — vehicle RC, driver licence and related documents can be shared on request for your vendor onboarding." },
       { q: "Is night-time vendor pickup safe?", a: "Yes — police-verified drivers, GPS tracking, female assistant escort optional. Night charge ₹300 (10 PM–6 AM)." },
     ],
     ctaLabel: "Book Vendor Transport",
@@ -193,11 +193,11 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     slug: "sri-city-factory-visit-taxi",
     title: "Sri City Factory Visit Taxi | Plant Tour Cab · 8 hrs ₹3,000",
     description:
-      "Sri City factory visit taxi — Kimberly-Clark, Daikin, Isuzu, Kellogg's plant tours. 8 hr / 80 km sedan ₹3,000, SUV ₹4,500, Tempo ₹5,200. Multi-plant routing.",
+      "Sri City factory visit taxi for SEZ plant tours. 8 hr / 80 km sedan ₹3,000, SUV ₹4,500, Tempo ₹5,200. Multi-plant routing.",
     h1: "Sri City Factory & Plant Visit Taxi",
     badges: ["8 hr / 80 km", "Multi-Plant Routing", "Gate Pass Assist", "GST Invoice"],
     intro:
-      "City Cabs runs structured factory visit and plant tour cabs for Sri City SEZ — covering Kimberly-Clark, Daikin, Isuzu, Kellogg's, Mondelez, Colgate-Palmolive and Tata Coffee. The standard package is 8 hr / 80 km at ₹3,000 sedan, ₹3,800 SUV or ₹5,200 Tempo Traveller, with multi-plant routing and gate-pass coordination handled by the driver.",
+      "City Cabs runs factory visit and plant tour cabs to Sri City SEZ addresses. The standard package is 8 hr / 80 km at ₹3,000 sedan, ₹3,800 SUV or ₹5,200 Tempo Traveller, with multi-plant routing and gate-pass coordination handled by the driver.",
     highlights: [
       { label: "Standard Package", value: "8 hr / 80 km" },
       { label: "Sedan Fare", value: "₹3,000 all-in" },
@@ -207,15 +207,15 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     sections: [
       {
         heading: "Single-plant audit visits",
-        body: "Half-day (4 hr / 40 km) sedan ₹1,400 for a single Kimberly-Clark or Daikin plant audit. Driver coordinates with security for gate-pass, waits at visitor parking, and returns when the audit completes.",
+        body: "Half-day (4 hr / 40 km) sedan ₹1,400 for a single plant audit. Driver coordinates with security for gate-pass, waits at visitor parking, and returns when the audit completes.",
       },
       {
         heading: "Multi-plant procurement tours",
-        body: "Day-long procurement tours commonly route Kimberly-Clark → Daikin → Kellogg's → Mondelez. Full 8 hr / 80 km package is enough for 3–4 plant stops with 30-min meeting buffers; extra km at ₹15/km sedan or ₹18/km SUV.",
+        body: "Day-long procurement tours can cover several SEZ plants in one booking. Full 8 hr / 80 km package is enough for 3–4 plant stops with 30-min meeting buffers; extra km at ₹15/km sedan or ₹18/km SUV.",
       },
       {
         heading: "Student & academic visits (Krea)",
-        body: "Krea University student plant visits to Kimberly-Clark, Isuzu and Kellogg's are organised regularly. Tempo Traveller (12 seats) at ₹5,200 covers the full day with safety briefing for student groups.",
+        body: "Student group plant visits within the SEZ can be arranged on request. Tempo Traveller (12 seats) at ₹5,200 covers the full day with safety briefing for student groups.",
       },
     ],
     fares: [
@@ -239,7 +239,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     h1: "Sri City Executive Cab Service",
     badges: ["Innova Crysta", "CEO Transport", "Discreet Drivers", "Premium SUV"],
     intro:
-      "Sri City executive cab service for visiting CEOs, board members and senior leadership of Kimberly-Clark, Daikin, Isuzu, Kellogg's, Mondelez and Krea University. Innova Crysta and premium SUVs, discreet uniformed drivers, complimentary bottled water and a strict NDA-style confidentiality protocol on conversations.",
+      "Sri City executive cab service for visiting senior leadership travelling to SEZ facilities and the Krea University campus. Innova Crysta and premium SUVs, discreet uniformed drivers, complimentary bottled water and a strict NDA-style confidentiality protocol on conversations.",
     highlights: [
       { label: "Primary Vehicle", value: "Innova Crysta" },
       { label: "Per KM", value: "₹21 (outstation, 250 km/day min)" },

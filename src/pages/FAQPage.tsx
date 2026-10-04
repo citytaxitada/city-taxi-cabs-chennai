@@ -71,7 +71,7 @@ const faqCategories = [
       },
       {
         question: "What types of vehicles are available for booking?",
-        answer: "We offer a diverse fleet of well-maintained vehicles to suit every need and budget: Sedans (Swift Dzire, Honda Amaze, Hyundai Aura) for 4 passengers, Premium Sedans (Honda City, Ciaz) for comfortable travel, SUVs/MUVs (Innova Crysta, Marazzo, Ertiga) for 6-7 passengers, and Luxury vehicles (Fortuner, Toyota Hycross) for premium comfort. All vehicles are sanitized, air-conditioned, and regularly serviced."
+        answer: "We offer Sedans (Swift Dzire, Amaze, Aura and similar; City Cabs recommended booking capacity 4 passengers), SUV/MPVs (Innova, Ertiga, Marazzo; 6+1 and 7+1 subject to availability), Toyota Innova Crysta as a separate class (6+1 standard, 7+1 subject to availability), Tempo Travellers (12+1 standard; 18+1 and 24+1 on demand) and premium vehicles such as Fortuner and Innova Hycross. All vehicles are air-conditioned."
       },
       {
         question: "Can I make multiple stops during an outstation trip?",

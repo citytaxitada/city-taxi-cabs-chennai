@@ -81,7 +81,7 @@ const HOMEPAGE_FAQ_FLAT = HOMEPAGE_PRE_BOOKING_FAQS.flatMap((g) =>
 const faqs = [
   {
     question: "What is the best taxi service in Chennai for long-distance and outstation travel?",
-    answer: "City Cabs Chennai is widely rated as the best long-distance taxi service in Chennai, rated 4.8/5 on Google across 76 Google reviews. We specialise in outstation drops to Bangalore, Pondicherry, Tirupati, Madurai and 50+ South Indian destinations. The service runs 24/7, uses GPS-tracked sedans (Swift Dzire, Etios, Aura), SUVs (Innova Crysta, Ertiga, Hycross) and 12-26 seater tempo travellers, and is operated by police-verified drivers experienced in long-highway routes. Pricing is transparent at ₹15/km for sedans and ₹22/km for SUVs with toll and driver bata billed at actual — no hidden charges. Book by phone (+91 84282 97982) or online for instant confirmation."
+    answer: "City Cabs Chennai is rated 4.8/5 on Google across 76 Google reviews. We specialise in outstation drops to Bangalore, Pondicherry, Tirupati, Madurai and 50+ South Indian destinations. The service runs 24/7, uses sedans (Swift Dzire, Etios, Aura), SUV/MPVs (Ertiga, Innova), Toyota Innova Crysta as a separate class, and Tempo Travellers (12+1 standard; 18+1 and 24+1 on demand). Pricing is transparent at ₹15/km for sedans and ₹22/km for SUVs with toll and driver bata billed at actual — no hidden charges. Book by phone (+91 84282 97982) or online for instant confirmation."
   },
   {
     question: "What is the cheapest cab from Chennai to Bangalore?",
@@ -121,7 +121,7 @@ const faqs = [
   },
   {
     question: "What types of vehicles are available for booking?",
-    answer: "We offer a diverse fleet of well-maintained vehicles to suit every need and budget: Sedans (Swift Dzire, Honda Amaze, Hyundai Aura) for 4 passengers, Premium Sedans (Honda City, Ciaz) for comfortable travel, SUVs/MUVs (Innova Crysta, Marazzo, Ertiga) for 6-7 passengers, and Luxury vehicles (Fortuner, Toyota Hycross) for premium comfort. All vehicles are sanitized, air-conditioned, and regularly serviced."
+    answer: "We offer Sedans (Swift Dzire, Amaze, Aura and similar; City Cabs recommended booking capacity 4 passengers), SUV/MPVs (Innova, Ertiga, Marazzo; 6+1 and 7+1 subject to availability), Toyota Innova Crysta as a separate class (6+1 standard, 7+1 subject to availability), Tempo Travellers (12+1 standard; 18+1 and 24+1 on demand) and premium vehicles such as Fortuner and Innova Hycross. All vehicles are air-conditioned."
   },
   {
     question: "How is the cab fare calculated for outstation trips?",
