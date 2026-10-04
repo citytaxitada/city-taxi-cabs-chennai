@@ -91,7 +91,7 @@ const outstationOnewayPricing: {
     formula: `${ONEWAY_RATES.suv.minBillableKm} × ${ONEWAY_RATES.suv.perKm} + ${ONEWAY_RATES.suv.driverBata} + ${ONEWAY_RATES.suv.margin}`,
   },
   {
-    vehicle: "Premium SUV (Toyota Innova Crysta)",
+    vehicle: "Toyota Innova Crysta",
     baseKm: `${ONEWAY_RATES.crysta.minBillableKm} km`,
     basePrice: inr(owMinFare("crysta")),
     extraKm: `${inr(ONEWAY_RATES.crysta.perKm)}/km`,
@@ -132,7 +132,7 @@ const outstationRoundtripPricing = [
     pax: "6/7",
   },
   {
-    vehicle: "Premium SUV (Innova Crysta)",
+    vehicle: "Toyota Innova Crysta",
     baseKmDay: `${ROUNDTRIP_RATES.crysta.minKmPerDay} km/day`,
     perKm: `${inr(ROUNDTRIP_RATES.crysta.perKm)}/km`,
     driverBata: `${inr(ROUNDTRIP_RATES.crysta.driverBata)}/day`,
