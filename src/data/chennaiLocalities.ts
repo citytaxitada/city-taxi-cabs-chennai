@@ -127,7 +127,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     faqs: [
       { question: "What is the cab fare from Velachery to Chennai Airport?", answer: "{AIRPORT_ANSWER}" },
       { question: "Can I get a corporate cab booking from Velachery?", answer: "Yes, City Cabs offers corporate accounts with monthly billing, dedicated relationship managers, and priority booking for IT companies." },
-      { question: "Are SUV cabs available in Velachery for family trips?", answer: "Yes, 7-seater SUVs (Innova, Crysta) and 12-seater Tempo Travellers available. Perfect for family outstation trips." }
+      { question: "Are SUV cabs available in Velachery for family trips?", answer: "Yes, SUVs (Ertiga, Rumion, Innova — 6+1 and 7+1 subject to availability), Toyota Innova Crysta (6+1 standard) and 12+1 Tempo Travellers are available. Perfect for family outstation trips." }
     ],
     latitude: 12.9815,
     longitude: 80.2180,

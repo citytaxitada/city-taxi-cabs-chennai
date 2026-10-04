@@ -35,7 +35,7 @@ const contactFaqs = [
   },
   {
     question: "What are your taxi rates and pricing structure?",
-    answer: "We offer transparent, competitive pricing with no hidden charges. Outstation one-way rates are ₹15/km for a sedan and ₹22/km for an SUV (130 km minimum billable). Round-trip rates are ₹14/km for a sedan and ₹18/km for an SUV with a 250 km/day minimum. Tempo Traveller is ₹23/km. Airport transfers have fixed rates based on distance. Outstation trips are calculated based on distance and duration. Driver allowance (₹500/day sedan, ₹600/day SUV one-way), toll charges and parking fees are additional, except on routes published as an all-inclusive fixed fare. Request a free quote for accurate pricing tailored to your specific journey."
+    answer: "We offer transparent, competitive pricing with no hidden charges. Outstation one-way rates are ₹15/km for a sedan and ₹22/km for an SUV (130 km minimum billable). Round-trip rates are ₹14/km for a sedan and ₹18/km for an SUV with a 250 km/day minimum. Tempo Traveller (12+1) is ₹24/km, calculated as a round trip. Airport transfers have fixed rates based on distance. Outstation trips are calculated based on distance and duration. Driver allowance (₹500/day sedan, ₹600/day SUV one-way), toll charges and parking fees are additional, except on routes published as an all-inclusive fixed fare. Request a free quote for accurate pricing tailored to your specific journey."
   },
   {
     question: "What areas does City Cabs Chennai serve?",

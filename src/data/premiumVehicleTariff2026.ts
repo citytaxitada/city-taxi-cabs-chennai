@@ -75,7 +75,7 @@ export const CRYSTA_TARIFF_2026: PremiumVehicleTariff = {
 export const HYCROSS_TARIFF_2026: PremiumVehicleTariff = {
   id: "hycross",
   name: "Toyota Innova Hycross",
-  seats: "6–7 passengers",
+  seats: "6+1 / 7+1 (subject to availability)",
   airportTransfer: 3000,
   packages: [
     { key: "5hr-50km", hours: 5, km: 50, price: 3000 },

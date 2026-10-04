@@ -195,7 +195,7 @@ const ChennaiToPondicherryTaxi = () => {
     {
       question: "What is the cab fare from Chennai to Pondicherry?",
       answer:
-        "Chennai to Pondicherry one-way drop taxi fare is ₹3,200 for Sedan (Maruti Ciaz, Swift Dzire, Hyundai Aura, Xcent, Toyota Etios) and ₹4,800 for SUV (Toyota Innova, Crysta, Rumion, Mahindra Xylo, Maruti Ertiga) — both fully inclusive of toll, GST and driver bata. Tempo Traveller (12–14 seater) is ₹11,600. Round-trip options: Sedan 1D ₹5,680 / 2D ₹8,900 / 3D ₹12,400 / 4D ₹16,200; SUV 1D ₹8,060 / 2D ₹11,900 / 3D ₹17,300 / 4D ₹22,600.",
+        "Chennai to Pondicherry one-way drop taxi fare is ₹3,200 for Sedan (Maruti Ciaz, Swift Dzire, Hyundai Aura, Xcent, Toyota Etios) and ₹4,800 for SUV (Toyota Innova, Rumion, Mahindra Xylo, Maruti Ertiga) — both fully inclusive of toll, GST and driver bata. Tempo Traveller (12+1) is ₹11,600. Round-trip options: Sedan 1D ₹5,680 / 2D ₹8,900 / 3D ₹12,400 / 4D ₹16,200; SUV 1D ₹8,060 / 2D ₹11,900 / 3D ₹17,300 / 4D ₹22,600.",
     },
     {
       question: "Can international travelers pay by credit or debit card?",
@@ -367,7 +367,7 @@ const ChennaiToPondicherryTaxi = () => {
               },
               {
                 "@type": "Offer",
-                itemOffered: { "@type": "Service", "name": "SUV (Toyota Innova, Crysta, Rumion, Mahindra Xylo, Maruti Ertiga)" },
+                itemOffered: { "@type": "Service", "name": "SUV (Toyota Innova, Rumion, Mahindra Xylo, Maruti Ertiga)" },
                 priceSpecification: { "@type": "PriceSpecification", price: "4800", priceCurrency: "INR" },
               },
               {
@@ -615,7 +615,7 @@ const ChennaiToPondicherryTaxi = () => {
                           <TableCell className="hidden md:table-cell">~$36</TableCell>
                         </TableRow>
                         <TableRow>
-                          <TableCell className="font-medium">SUV (Toyota Innova, Crysta, Rumion, Mahindra Xylo, Maruti Ertiga)</TableCell>
+                          <TableCell className="font-medium">SUV (Toyota Innova, Rumion, Mahindra Xylo, Maruti Ertiga)</TableCell>
                           <TableCell>6-7 Passengers</TableCell>
                           <TableCell className="font-bold text-primary">₹{suvFare}+</TableCell>
                           <TableCell className="hidden md:table-cell">~$54</TableCell>
@@ -944,7 +944,7 @@ const ChennaiToPondicherryTaxi = () => {
                 </h2>
                 <div className="space-y-4 text-muted-foreground leading-relaxed">
                   <p className="text-justify">
-                    Pondicherry is exceptionally family-friendly. <strong>Cottages with private pools</strong> are available at Dune Eco Village, Windflower Resort, Le Pondy and Sea Side Boutique stays. For groups of 8+ travelers, we recommend booking a Tempo Traveller (12–14 seater) which costs roughly ₹11,600 one-way and saves ~30% versus 2-3 sedans.
+                    Pondicherry is exceptionally family-friendly. <strong>Cottages with private pools</strong> are available at Dune Eco Village, Windflower Resort, Le Pondy and Sea Side Boutique stays. For groups of 8+ travelers, we recommend booking a Tempo Traveller (12+1) which costs roughly ₹11,600 one-way and saves ~30% versus 2-3 sedans.
                   </p>
                   <h3 className="text-xl font-semibold text-foreground mt-6">Best Kids' Play Areas & Family Attractions</h3>
                   <ul className="space-y-2">

@@ -281,18 +281,18 @@ export const pageSEO = {
     h1: "Sitemap"
   },
   luxuryCarRental: {
-    title: "Luxury Car Rental Chennai | Innova, Fortuner, Mercedes",
-    description: "Premium chauffeur-driven cars in Chennai — Mercedes, BMW, Innova Crysta, Fortuner, Vellfire. Wedding, corporate, airport luxury transfers. WhatsApp 24/7.",
+    title: "Luxury Car Rental Chennai | Crysta, Carnival, Fortuner",
+    description: "Chauffeur-driven premium cars in Chennai — Innova Crysta, Kia Carnival, Hycross, Fortuner, Vellfire. Wedding, corporate and airport transfers 24/7.",
     keywords: [
       "luxury car rental Chennai", "Innova Crysta hire Chennai", "Toyota Fortuner rental",
-      "Mercedes rental Chennai", "premium cab booking Chennai", "drop taxi service",
+      "Kia Carnival rental Chennai", "premium cab booking Chennai", "drop taxi service",
       "chauffeur driven car Chennai", "Vellfire rental Chennai", "Innova booking Chennai"
     ],
     h1: "Luxury Car Rental in Chennai"
   },
   tempoTraveller: {
-    title: "Tempo Traveller Chennai ₹25/km | 12/17/25 Seater AC 24/7",
-    description: "Hire tempo traveller in Chennai — 12, 17, 20, 26 seater AC vans. Group outstation, weddings, pilgrimage. ₹25/km, push-back seats. WhatsApp book.",
+    title: "Tempo Traveller Chennai ₹24/km | 12+1 Seater AC 24/7",
+    description: "Tempo Traveller hire in Chennai — 12+1 AC, ₹24/km round trip, ₹1,000/day driver bata. 18+1 and 24+1 on demand, subject to availability.",
     keywords: [
       "tempo traveller Chennai", "tempo traveller hire Chennai", "12 seater tempo traveller",
       "minibus rental Chennai", "group travel cab Chennai", "tempo traveller booking",

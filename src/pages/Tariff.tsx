@@ -91,7 +91,7 @@ const outstationOnewayPricing: {
     formula: `${ONEWAY_RATES.suv.minBillableKm} × ${ONEWAY_RATES.suv.perKm} + ${ONEWAY_RATES.suv.driverBata} + ${ONEWAY_RATES.suv.margin}`,
   },
   {
-    vehicle: "Premium SUV (Toyota Innova Crysta)",
+    vehicle: "Toyota Innova Crysta",
     baseKm: `${ONEWAY_RATES.crysta.minBillableKm} km`,
     basePrice: inr(owMinFare("crysta")),
     extraKm: `${inr(ONEWAY_RATES.crysta.perKm)}/km`,
@@ -132,7 +132,7 @@ const outstationRoundtripPricing = [
     pax: "6/7",
   },
   {
-    vehicle: "Premium SUV (Innova Crysta)",
+    vehicle: "Toyota Innova Crysta",
     baseKmDay: `${ROUNDTRIP_RATES.crysta.minKmPerDay} km/day`,
     perKm: `${inr(ROUNDTRIP_RATES.crysta.perKm)}/km`,
     driverBata: `${inr(ROUNDTRIP_RATES.crysta.driverBata)}/day`,
@@ -1151,7 +1151,7 @@ const Tariff = () => {
                   </span>
                   <Car className="h-12 w-12 mx-auto mb-3 text-primary" />
                   <h3 className="font-semibold text-lg mb-2">SUV</h3>
-                  <p className="text-sm text-muted-foreground mb-3 text-justify">Toyota Innova, Crysta, Rumion,  Mahindra Xylo, Maruti Ertiga</p>
+                  <p className="text-sm text-muted-foreground mb-3 text-justify">Toyota Innova, Rumion, Mahindra Xylo, Maruti Ertiga</p>
                   <ul className="text-sm space-y-1 text-left">
                     <li>✓ 5 passengers</li>
                     <li>✓ 4 large bags</li>

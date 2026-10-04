@@ -204,7 +204,7 @@ const RoutePageTemplate = ({
             },
             {
               "@type": "Offer",
-              "itemOffered": { "@type": "Service", "name": published ? "SUV (Maruti Ertiga, Toyota Rumion)" : "SUV (Toyota Innova, Crysta, Rumion,  Mahindra Xylo, Maruti Ertiga)" },
+              "itemOffered": { "@type": "Service", "name": published ? "SUV (Maruti Ertiga, Toyota Rumion)" : "SUV (Toyota Innova, Rumion, Mahindra Xylo, Maruti Ertiga)" },
               "priceSpecification": { "@type": "PriceSpecification", "price": suvFare.replace(/[^0-9]/g, ''), "priceCurrency": "INR" }
             },
             ...(published ? [{
@@ -425,7 +425,7 @@ const RoutePageTemplate = ({
                           <TableCell className="font-bold text-primary">₹{sedanFare}{published ? "" : "+"}</TableCell>
                         </TableRow>
                         <TableRow>
-                          <TableCell className="font-medium">{published ? "SUV (Ertiga, Rumion)" : "SUV (Innova, Crysta)"}</TableCell>
+                          <TableCell className="font-medium">{published ? "SUV (Ertiga, Rumion)" : "SUV (Innova, Ertiga, Rumion)"}</TableCell>
                           <TableCell>6 Passengers</TableCell>
                           <TableCell className="font-bold text-primary">₹{suvFare}{published ? "" : "+"}</TableCell>
                         </TableRow>

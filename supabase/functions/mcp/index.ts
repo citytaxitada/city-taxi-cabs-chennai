@@ -187,7 +187,7 @@ var get_business_info_default = defineTool({
         "Outstation one-way & round-trip cabs",
         "Local half-day / full-day packages",
         "Luxury car rental",
-        "Tempo traveller (12\u201314 seater)",
+        "Tempo Traveller (12+1; 18+1 and 24+1 on demand)",
         "Corporate, night, and wedding cabs"
       ],
       lastVerified: businessFacts.lastVerified,
@@ -717,7 +717,7 @@ var CRYSTA_TARIFF_2026 = {
 var HYCROSS_TARIFF_2026 = {
   id: "hycross",
   name: "Toyota Innova Hycross",
-  seats: "6\u20137 passengers",
+  seats: "6+1 / 7+1 (subject to availability)",
   airportTransfer: 3e3,
   packages: [
     { key: "5hr-50km", hours: 5, km: 50, price: 3e3 },
@@ -1689,7 +1689,7 @@ var get_business_profile_default = defineTool5({
         "Pre-booked Chennai airport transfers",
         "Outstation one-way and round-trip cabs",
         "Local half-day and full-day packages",
-        "Tempo traveller (12\u201314 seater) and premium fleet on request"
+        "Tempo Traveller (12+1; 18+1 and 24+1 on demand) and premium fleet on request"
       ],
       hoursOfOperation: businessFacts.hoursOfOperation,
       languages: businessFacts.languages,
@@ -2816,7 +2816,7 @@ var compare_vehicle_options_default = defineTool14({
     };
     return factResult(
       withProvenance(
-        distanceKm ? `Fare comparison across sedan, SUV, Innova Crysta and tempo traveller for a ${distanceKm} km ${service.replace(/_/g, " ")} trip.` : "City Cabs operates sedan, SUV, Innova Crysta and 12\u201314 seater tempo traveller vehicles.",
+        distanceKm ? `Fare comparison across sedan, SUV, Innova Crysta and tempo traveller for a ${distanceKm} km ${service.replace(/_/g, " ")} trip.` : "City Cabs operates sedan, SUV, Innova Crysta and 12+1 Tempo Traveller vehicles.",
         data,
         {
           source: SOURCES.cityCabs,
