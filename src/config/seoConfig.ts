@@ -281,11 +281,11 @@ export const pageSEO = {
     h1: "Sitemap"
   },
   luxuryCarRental: {
-    title: "Luxury Car Rental Chennai | Innova, Fortuner, Mercedes",
-    description: "Premium chauffeur-driven cars in Chennai — Mercedes, BMW, Innova Crysta, Fortuner, Vellfire. Wedding, corporate, airport luxury transfers. WhatsApp 24/7.",
+    title: "Luxury Car Rental Chennai | Crysta, Carnival, Fortuner",
+    description: "Chauffeur-driven premium cars in Chennai — Innova Crysta, Kia Carnival, Hycross, Fortuner, Vellfire. Wedding, corporate and airport transfers 24/7.",
     keywords: [
       "luxury car rental Chennai", "Innova Crysta hire Chennai", "Toyota Fortuner rental",
-      "Mercedes rental Chennai", "premium cab booking Chennai", "drop taxi service",
+      "Kia Carnival rental Chennai", "premium cab booking Chennai", "drop taxi service",
       "chauffeur driven car Chennai", "Vellfire rental Chennai", "Innova booking Chennai"
     ],
     h1: "Luxury Car Rental in Chennai"
