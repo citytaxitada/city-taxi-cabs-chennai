@@ -22,7 +22,7 @@ const ReliableCabBookingServiceAlias = () => {
   const pageUrl = "https://cabschennai.in/reliable-cab-booking-service-in-chennai";
   const title = "Reliable Cab Booking Service in Chennai – 24/7";
   const description =
-    "Reliable cab booking service in Chennai for airport pickups, outstation drops, corporate travel and weddings. GST invoice, fixed slab fares, verified drivers. Call 84282 97982.";
+    "Reliable cab booking service in Chennai for airport pickups, outstation drops, corporate travel and weddings. GST invoice and fixed slab fares. Call 84282 97982.";
 
   const schema = {
     "@context": "https://schema.org",
@@ -93,8 +93,7 @@ const ReliableCabBookingServiceAlias = () => {
                 airport transfers, outstation trips, corporate employee travel, wedding
                 fleets and full-day local rentals. We dispatch sedans, SUVs, Tempo
                 Travellers and luxury cars across Chennai, Tamil Nadu and South India with
-                a GST invoice, fixed slab fares and verified, police-checked chauffeurs
-                — booked online, on WhatsApp or by phone, 24 hours a day.
+                a GST invoice and fixed slab fares. 24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Button asChild size="lg">

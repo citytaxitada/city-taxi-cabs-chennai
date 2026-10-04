@@ -11,7 +11,7 @@ const TrustStrip = () => {
     { icon: Users, label: "Chennai office · Anna Nagar" },
     { icon: Star, label: GOOGLE_RATING_LABEL },
     { icon: ShieldCheck, label: "TN Tourist Permit · Since 2015" },
-    { icon: BadgeCheck, label: "GST-Registered · GPS Tracked" },
+    { icon: BadgeCheck, label: "GST Invoice Available" },
   ];
 
   return (

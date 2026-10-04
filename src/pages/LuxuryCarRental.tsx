@@ -87,7 +87,7 @@ const fleet = [
 const faqs = [
   {
     q: "What luxury vehicles are available for hire in Chennai?",
-    a: "Our premium fleet includes the Toyota Innova Crysta, Kia Carnival, Toyota Urban Cruiser Hyryder, Toyota Innova Hycross, Toyota Fortuner and Toyota Vellfire, plus Tempo Travellers for groups. A standard Crysta is 6+1; 7+1 options are subject to availability. Every vehicle is chauffeur-driven with a professionally trained driver, making it ideal for airport transfers, corporate travel, wedding car hire, and outstation journeys across Tamil Nadu and South India.",
+    a: "Our premium fleet includes the Toyota Innova Crysta, Kia Carnival, Toyota Urban Cruiser Hyryder, Toyota Innova Hycross, Toyota Fortuner and Toyota Vellfire, plus Tempo Travellers for groups. A standard Crysta is 6+1; 7+1 options are subject to availability. Every vehicle is chauffeur-driven, making it suitable for airport transfers, corporate travel, wedding car hire, and outstation journeys across Tamil Nadu and South India.",
   },
   {
     q: "Can I pre-book a luxury cab for Chennai airport pickup as an international traveler?",
@@ -112,7 +112,7 @@ const faqs = [
 ];
 
 const whyChoose = [
-  { icon: Shield, title: "Verified Professional Chauffeurs", desc: "Background-verified, uniformed drivers trained in executive etiquette, defensive driving, and route optimisation for a safe, premium experience." },
+  { icon: Shield, title: "Chauffeur-Driven Service", desc: "Driver and vehicle details are shared before pickup after booking confirmation." },
   { icon: Globe, title: "Multilingual Driver Support", desc: "Drivers fluent in English, Tamil, and Hindi ensure seamless communication for international travelers, NRIs, and corporate clients arriving at Chennai airport." },
   { icon: Briefcase, title: "Corporate & Event Solutions", desc: "Dedicated fleet for corporate roadshows, wedding convoys, MICE events, and VIP transfers with customised branding and coordination support." },
   { icon: Star, title: "Transparent Premium Pricing", desc: "No surge pricing, no hidden fees. Get an instant WhatsApp quote with complete fare breakdown including tolls, parking, and driver allowance." },
@@ -121,7 +121,7 @@ const whyChoose = [
 export default function LuxuryCarRental() {
   const pageUrl = `${siteConfig.siteUrl}/luxury-car-rental-chennai`;
   const pageTitle = "Luxury Car Rental Chennai | Crysta, Carnival, Fortuner";
-  const pageDescription = "Chauffeur-driven premium cars in Chennai — Innova Crysta, Kia Carnival, Hycross, Fortuner, Vellfire. Wedding, corporate and airport transfers 24/7.";
+  const pageDescription = "Chauffeur-driven premium cars in Chennai — Innova Crysta, Kia Carnival, Hycross, Fortuner, Vellfire. Wedding, corporate and airport transfers on advance booking.";
 
   const schemaData = useMemo(() => ({
     "@context": "https://schema.org",
@@ -287,13 +287,13 @@ export default function LuxuryCarRental() {
                 Planning your arrival at Chennai International Airport (MAA)? City Cabs Chennai offers a seamless <strong>drop cab service from Chennai airport</strong> in luxury vehicles that match international standards of comfort and hospitality. Whether you are an NRI returning home, a corporate executive on a business visit, or an international tourist exploring Tamil Nadu, our premium fleet ensures your ground transportation is as refined as your journey demands.
               </p>
               <p>
-                Our <strong>one way cab booking</strong> platform allows you to pre-book a luxury Innova Crysta, Kia Carnival or Fortuner from anywhere in the world via WhatsApp — no app download required. Simply share your flight details, preferred vehicle, and destination, and our chauffeur will meet you with a name board at the current airport pickup point, ready to assist with luggage and guide you to your vehicle. This hassle-free <strong>private car hire</strong> model is trusted by thousands of international travelers who value punctuality, safety, and comfort.
+                Our <strong>one way cab booking</strong> platform allows you to pre-book a luxury Innova Crysta, Kia Carnival or Fortuner from anywhere in the world via WhatsApp — no app download required. Simply share your flight details, preferred vehicle, and destination, and our chauffeur will meet you with a name board at the current airport pickup point, ready to assist with luggage and guide you to your vehicle. This <strong>private car hire</strong> model provides pre-booked airport and outstation transport.
               </p>
               <p>
-                Beyond airport pickups, our <strong>drop taxi service</strong> extends to popular outstation routes — Chennai to Bangalore, Pondicherry, Tirupati, Coimbatore, Ooty, and across all 38 districts of Tamil Nadu. Every luxury <strong>one way cab booking</strong> includes transparent per-kilometre pricing, real-time GPS tracking shared via WhatsApp, and zero surge pricing regardless of time or season. For corporate clients, we offer GST invoicing, monthly billing cycles, and dedicated account managers to streamline your travel logistics.
+                Beyond airport pickups, our <strong>drop taxi service</strong> extends to popular outstation routes — Chennai to Bangalore, Pondicherry, Tirupati, Coimbatore, Ooty, and across all 38 districts of Tamil Nadu. Every luxury <strong>one way cab booking</strong> includes transparent per-kilometre pricing. For corporate clients, we offer GST invoicing, monthly billing cycles, and dedicated account managers to streamline your travel logistics.
               </p>
               <p>
-                International travelers can also <strong>pre-book luxury taxi</strong> services for multi-day South India tours — from temple circuits covering Madurai, Rameshwaram, and Thanjavur to hill station retreats in Kodaikanal and Munnar. Our multilingual chauffeurs (English, Tamil, Hindi) double as knowledgeable guides, ensuring you experience the culture, cuisine, and heritage of the region with a trusted local companion behind the wheel.
+                International travelers can also <strong>pre-book luxury taxi</strong> services for multi-day South India tours — from temple circuits covering Madurai, Rameshwaram, and Thanjavur to hill station retreats in Kodaikanal and Munnar. Language requirements and itinerary details can be shared when requesting a quote.
               </p>
             </div>
           </div>
@@ -354,7 +354,7 @@ export default function LuxuryCarRental() {
         <section className="py-12 md:py-16 bg-gradient-to-r from-primary/10 to-secondary/10">
           <div className="container px-4 max-w-3xl mx-auto text-center">
             <h2 className="text-2xl sm:text-3xl font-bold mb-4">Ready to Travel in Luxury?</h2>
-            <p className="text-muted-foreground mb-6">WhatsApp us with your travel dates, preferred vehicle, and destination for an instant personalised quote. Available 24/7 for bookings across Chennai and South India.</p>
+            <p className="text-muted-foreground mb-6">WhatsApp us with your travel dates, preferred vehicle, and destination for an instant personalised quote. 24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support.</p>
             <div className="flex flex-wrap justify-center gap-3">
               <a href={`${WHATSAPP_BASE}?text=${encodeURIComponent("Hi, I'd like to enquire about luxury car rental in Chennai.")}`} target="_blank" rel="noopener noreferrer">
                 <Button size="lg" className="gap-2 bg-green-600 hover:bg-green-700 text-white">

@@ -22,9 +22,9 @@ const Footer = lazy(() => import("@/components/Footer"));
  */
 const BookReliableCabsAlias = () => {
   const pageUrl = "https://cabschennai.in/book-reliable-cabs-in-chennai";
-  const title = "Book Reliable Cabs in Chennai – Verified Drivers, 24/7";
+  const title = "Book Reliable Cabs in Chennai – Advance Booking";
   const description =
-    "Book reliable cabs in Chennai with verified drivers, transparent fares and live tracking. Airport pickup, outstation drops and full-day rentals — instant confirmation 24/7.";
+    "Book reliable cabs in Chennai with transparent fares. Airport pickup, outstation drops and full-day rentals on advance booking.";
 
   const schema = {
     "@context": "https://schema.org",
@@ -91,10 +91,9 @@ const BookReliableCabsAlias = () => {
                 Book Reliable Cabs in Chennai
               </h1>
               <p className="text-lg text-muted-foreground max-w-3xl">
-                City Cabs Chennai helps you book a reliable, verified cab in Chennai in
-                under a minute. Whether you need an airport pickup at 3 AM, an outstation
+                City Cabs Chennai helps you request a cab in Chennai online, by phone or WhatsApp. Whether you need an airport pickup at 3 AM, an outstation
                 drop to Tirupati, Pondicherry or Bangalore, or a full-day local rental for
-                meetings and family trips, our 24/7 dispatch confirms instantly with
+                meetings and family trips, advance booking is available with
                 transparent, slab-based fares — no surge, no hidden charges, no last-minute
                 cancellations.
               </p>
@@ -125,12 +124,8 @@ const BookReliableCabsAlias = () => {
               <Card>
                 <CardContent className="p-6">
                   <Shield className="w-8 h-8 text-primary mb-3" />
-                  <h2 className="text-xl font-semibold mb-2">Verified, Trained Drivers</h2>
-                  <p className="text-muted-foreground">
-                    Every chauffeur is police-verified, 5+ years of highway experience,
-                    English/Tamil/Hindi speaking. We share name, photo, vehicle and live
-                    GPS link 24 hours before pickup.
-                  </p>
+                  <h2 className="text-xl font-semibold mb-2">Booking Details</h2>
+                  <p className="text-muted-foreground">Driver and vehicle details are shared before pickup after booking confirmation.</p>
                 </CardContent>
               </Card>
               <Card>
@@ -147,12 +142,9 @@ const BookReliableCabsAlias = () => {
               <Card>
                 <CardContent className="p-6">
                   <CheckCircle2 className="w-8 h-8 text-primary mb-3" />
-                  <h2 className="text-xl font-semibold mb-2">24/7 Instant Confirmation</h2>
+                  <h2 className="text-xl font-semibold mb-2">Service &amp; Support Hours</h2>
                   <p className="text-muted-foreground">
-                    Dispatch runs round the clock. Bookings made before 10 PM are confirmed
-                    in under 15 minutes; airport pickups include flight tracking with 30
-                    minutes of complimentary waiting on domestic arrivals and 60
-                    minutes on international arrivals at MAA.
+                    24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support. Airport waiting terms are shown before confirmation.
                   </p>
                 </CardContent>
               </Card>
