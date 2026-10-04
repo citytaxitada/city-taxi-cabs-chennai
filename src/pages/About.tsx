@@ -23,7 +23,7 @@ export default function About() {
         "@id": "https://cabschennai.in/about#aboutpage",
         "url": "https://cabschennai.in/about",
         "name": "About City Cabs Chennai",
-        "description": "Learn about City Cabs Chennai - Your trusted partner for premium outstation cab services in Chennai.",
+        "description": "About City Cabs Chennai — outstation, one-way and airport cab services from Chennai.",
         "isPartOf": { "@id": "https://cabschennai.in/#website" }
       },
       {
@@ -74,7 +74,7 @@ export default function About() {
         "foundingDate": "2015",
         "founder": { "@id": "https://cabschennai.in/about#founder" },
         "numberOfEmployees": { "@type": "QuantitativeValue", "minValue": 25, "maxValue": 75 },
-        "slogan": "Chennai's Most Trusted Outstation Cab Service",
+        "slogan": "Outstation, airport and one-way cabs from Chennai",
         "knowsAbout": [
           "Outstation taxi service",
           "Chennai International Airport (MAA) transfers",
@@ -86,7 +86,6 @@ export default function About() {
           "South India pilgrimage logistics"
         ],
         "award": [
-          "10,000+ completed outstation trips since 2015",
           "4.8 / 5 rating on Google across 76 Google reviews"
         ],
         "address": {
@@ -133,7 +132,7 @@ export default function About() {
         "@id": "https://cabschennai.in/about#webpage",
         "url": "https://cabschennai.in/about",
         "name": "About City Cabs Chennai",
-        "description": "Professional taxi service in Chennai with experienced drivers and well-maintained fleet.",
+        "description": "About City Cabs Chennai — outstation, one-way and airport cab services from Chennai.",
         "isPartOf": { "@id": "https://cabschennai.in/#website" },
         "datePublished": "2024-01-15",
         "dateModified": new Date().toISOString().split('T')[0]
@@ -161,7 +160,7 @@ export default function About() {
             "name": "Who is City Cabs Outstation?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "City Cabs Outstation is a premier outstation cab service provider based in Chennai, offering reliable, comfortable, and affordable taxi services across Tamil Nadu and South India since many years."
+              "text": "City Cabs Outstation provides pre-booked outstation taxi, one-way drop and Chennai airport transfer services from its Chennai office in Anna Nagar West Extension, covering Tamil Nadu, Andhra Pradesh, Karnataka and Puducherry, with one-way drops into Kerala."
             }
           },
           {
@@ -185,7 +184,7 @@ export default function About() {
             "name": "What types of vehicles do you offer?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "We offer a diverse fleet including Sedans (Swift Dzire, Etios), SUVs (Innova, Ertiga), and Maxi Cabs for groups. All vehicles are well-maintained and air-conditioned."
+              "text": "Sedans (Swift Dzire, Aura, Amaze, Etios and similar; City Cabs recommended booking capacity 4 passengers), SUV/MPVs (Innova, Ertiga, Rumion, Carens, Marazzo; 6+1 and 7+1 subject to availability), Toyota Innova Crysta as its own class (6+1 standard, 7+1 subject to availability), Tempo Travellers (12+1 standard; 18+1 and 24+1 on demand) and premium vehicles. All vehicles are air-conditioned."
             }
           },
           {
@@ -204,7 +203,7 @@ export default function About() {
   const faqs = [
     {
       question: "Who is City Cabs Outstation?",
-      answer: "City Cabs Outstation is a premier outstation cab service provider based in Chennai, offering reliable, comfortable, and affordable taxi services across Tamil Nadu and South India since many years. We've grown to become one of Chennai's most trusted names in outstation travel."
+      answer: "City Cabs Outstation provides pre-booked outstation taxi, one-way drop and Chennai airport transfer services from its Chennai office in Anna Nagar West Extension, covering Tamil Nadu, Andhra Pradesh, Karnataka and Puducherry, with one-way drops into Kerala."
     },
     {
       question: "What areas does City Cabs Outstation serve?",
@@ -216,7 +215,7 @@ export default function About() {
     },
     {
       question: "What types of vehicles do you offer?",
-      answer: "We offer a diverse fleet including Sedans (Swift Dzire, Etios, Hyundai Aura), SUVs (Innova, Ertiga, Crysta), and Maxi Cabs for groups. All vehicles are well-maintained, air-conditioned, and regularly serviced."
+      answer: "Sedans (Swift Dzire, Aura, Amaze, Etios and similar; City Cabs recommended booking capacity 4 passengers), SUV/MPVs (Innova, Ertiga, Rumion, Carens, Marazzo; 6+1 and 7+1 subject to availability), Toyota Innova Crysta as its own class (6+1 standard, 7+1 subject to availability), Tempo Travellers (12+1 standard; 18+1 and 24+1 on demand) and premium vehicles. All vehicles are air-conditioned."
     },
     {
       question: "Is City Cabs Outstation available 24/7?",
@@ -226,7 +225,7 @@ export default function About() {
 
   const seo = {
     title: "About City Cabs Outstation | Trusted Outstation Taxi Since 2015",
-    description: "Chennai's trusted outstation cab provider since 2015. Professional drivers, well-maintained fleet, 24/7 support. Serving 10,000+ happy customers across Tamil Nadu.",
+    description: "City Cabs Chennai: outstation, one-way and airport cabs from Anna Nagar, Chennai since 2015. Sedan, SUV, Crysta and Tempo Traveller. Rated 4.8 on Google.",
     keywords: "City Cabs Outstation, Chennai cab company, trusted taxi service Chennai, about City Cabs, drop taxi Chennai"
   };
 
@@ -266,7 +265,7 @@ export default function About() {
           breadcrumbs={[{ label: "About" }]}
           shareUrl="https://cabschennai.in/about"
           shareTitle="About City Cabs Outstation | Premium Outstation Taxi Service"
-          shareDescription="Your trusted partner for premium outstation cab services in Chennai. Professional drivers, well-maintained fleet, and 24/7 support."
+          shareDescription="Outstation, one-way and airport cab services from Chennai."
         />
         
         <main className="flex-1">
@@ -277,8 +276,8 @@ export default function About() {
                 About City Cabs Outstation
               </h1>
               <p className="text-xl text-center text-muted-foreground max-w-3xl mx-auto text-justify">
-                Your trusted partner for premium outstation taxi services in Chennai. 
-                We believe in making every journey comfortable, safe, and memorable.
+                Pre-booked outstation, one-way drop and Chennai airport cab services,
+                operated from our office in Anna Nagar West Extension, Chennai.
               </p>
             </div>
           </section>
@@ -295,10 +294,9 @@ export default function About() {
                     affordable outstation taxi services that customers can trust.
                   </p>
                   <p className="text-muted-foreground mb-4 text-justify">
-                    Today, we've grown to become one of Chennai's most trusted names in outstation travel, 
-                    serving thousands of happy customers across Tamil Nadu and beyond. Our commitment to 
-                    quality service, professional drivers, and well-maintained vehicles has earned us the 
-                    trust of families and corporate clients alike.
+                    Today we run sedans, SUVs, Innova Crysta, Tempo Travellers and premium vehicles on
+                    airport, one-way and round-trip journeys across Tamil Nadu, Andhra Pradesh, Karnataka
+                    and Puducherry, with one-way drops into Kerala.
                   </p>
                   <p className="text-muted-foreground text-justify">
                     Whether you're planning a family vacation, a business trip, or a weekend getaway, 
@@ -322,9 +320,8 @@ export default function About() {
                   <p className="text-sm text-muted-foreground mb-3">Founder &amp; CEO · Chennai, Tamil Nadu</p>
                   <p className="text-muted-foreground text-justify">
                     Suresh founded City Cabs Chennai in 2015 with a single sedan and a simple promise — transparent
-                    per-km fares, verified drivers and a phone that's always answered. Over a decade later, that
-                    promise still defines the company: every driver is police-verified, every fare is itemised, and
-                    the +91 84282 97982 line is staffed 24/7 by humans, not bots.
+                    per-km fares and a phone that's always answered. Bookings are taken round the clock on
+                    +91 84282 97982, WhatsApp and the website, and driver and vehicle details are shared before pickup.
                   </p>
                 </div>
                 <div className="bg-muted/30 rounded-lg p-6">
@@ -332,9 +329,8 @@ export default function About() {
                   <ul className="space-y-2 text-sm">
                     <li><span className="font-semibold text-foreground">Founded:</span> 2015 in Chennai, Tamil Nadu</li>
                     <li><span className="font-semibold text-foreground">Headquarters:</span> Anna Nagar West Extension, Chennai 600101</li>
-                    <li><span className="font-semibold text-foreground">Fleet:</span> Sedans, SUVs, 12–26 seater tempo travellers, luxury cars</li>
+                    <li><span className="font-semibold text-foreground">Fleet:</span> Sedans, SUV/MPVs, Toyota Innova Crysta, Tempo Travellers (12+1 standard; 18+1 and 24+1 on demand), premium vehicles</li>
                     <li><span className="font-semibold text-foreground">Coverage:</span> Chennai + Tamil Nadu, Andhra Pradesh, Karnataka, Puducherry (Kerala: drop-off only)</li>
-                    <li><span className="font-semibold text-foreground">Completed trips:</span> 10,000+ outstation journeys since 2015</li>
                     <li><span className="font-semibold text-foreground">Rating:</span> 4.8 / 5 on Google · 76 Google reviews</li>
                     <li><span className="font-semibold text-foreground">Availability:</span> 24×7 booking by phone, WhatsApp and web</li>
                     <li><span className="font-semibold text-foreground">Languages:</span> English, Tamil, Hindi, Telugu</li>

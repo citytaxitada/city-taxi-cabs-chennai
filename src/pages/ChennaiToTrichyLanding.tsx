@@ -285,7 +285,6 @@ const ChennaiToTrichyLanding = () => {
                 </p>
                 <div className="flex flex-wrap gap-2 text-xs">
                   <Badge variant="outline">Since 2015</Badge>
-                  <Badge variant="outline">10,000+ trips</Badge>
                   <Badge variant="outline">4.8★ on Google · 76 reviews</Badge>
                   <Badge variant="outline">GST registered</Badge>
                 </div>

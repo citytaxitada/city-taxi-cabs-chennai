@@ -45,7 +45,7 @@ const Index = () => {
         "@id": "https://cabschennai.in/#website",
         "url": "https://cabschennai.in",
         "name": "City Cabs Chennai",
-        "description": "Chennai's most trusted outstation taxi and cab booking service",
+        "description": "Outstation, airport and one-way taxi booking from Chennai",
         "publisher": { "@id": "https://cabschennai.in/#organization" },
         "inLanguage": "en-IN",
         "dateModified": currentDate

@@ -281,8 +281,8 @@ const SriCityHubPage = () => {
             <div className="container px-4 max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-3 text-center text-sm">
               <div className="p-3 rounded-lg border">
                 <ShieldCheck className="w-5 h-5 mx-auto text-primary mb-1" />
-                <p className="font-medium">SEZ-Verified</p>
-                <p className="text-xs text-muted-foreground">COI on file with tenants</p>
+                <p className="font-medium">Documents on request</p>
+                <p className="text-xs text-muted-foreground">Vehicle RC &amp; driver licence</p>
               </div>
               <div className="p-3 rounded-lg border">
                 <Briefcase className="w-5 h-5 mx-auto text-primary mb-1" />

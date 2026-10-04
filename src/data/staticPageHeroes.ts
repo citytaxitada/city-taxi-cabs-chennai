@@ -37,7 +37,7 @@ export const LOCATIONS_HERO_INTRO =
 
 // /cab-booking-chennai — hero intro (text-xl, justify).
 export const CAB_BOOKING_HERO_INTRO =
-  "Experience hassle-free travel with City Cabs Chennai. Whether you need an airport transfer, planning an outstation trip, or require a full-day rental, our reliable cab service ensures comfortable and safe journeys. Professional drivers, well-maintained vehicles, and transparent pricing make us Chennai's most trusted taxi service. Book now for instant confirmation and 24/7 availability.";
+  "Experience hassle-free travel with City Cabs Chennai. Whether you need an airport transfer, planning an outstation trip, or require a full-day rental, our reliable cab service ensures comfortable and safe journeys. Professional drivers, well-maintained vehicles, and transparent pricing are standard on every booking. Book now for instant confirmation and 24/7 availability.";
 
 // /routes — intro paragraph (prose-sm, leading-relaxed). `b: true` = <strong>.
 export const ROUTES_INTRO_SEGMENTS: ReadonlyArray<{ t: string; b?: boolean }> = [
@@ -61,7 +61,7 @@ export const ROUTES_INTRO_SEGMENTS: ReadonlyArray<{ t: string; b?: boolean }> = 
   { t: 'Chennai airport taxi', b: true },
   { t: ' or ' },
   { t: 'one-way drop cab', b: true },
-  { t: " today and experience hassle-free travel with Chennai's most trusted " },
+  { t: " today with City Cabs Chennai for " },
   { t: 'outstation cab booking', b: true },
   { t: ' service. All our drivers are verified, speak multiple languages, and ensure your journey is smooth from door-to-door pickup to safe drop-off at your destination.' },
 ];

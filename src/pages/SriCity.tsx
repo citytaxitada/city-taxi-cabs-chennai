@@ -423,7 +423,7 @@ const SriCity = () => {
               </CardHeader>
               <CardContent className="p-6 space-y-3 text-muted-foreground" style={{ textAlign: "justify" }}>
                 <p>
-                  Looking for <strong>cabs near me in Sri City</strong>? We are the most trusted <strong>taxi service in Sri City</strong>
+                  Looking for <strong>cabs near me in Sri City</strong>? We provide a pre-booked <strong>taxi service in Sri City</strong>
                   with quick dispatch across Tada, Sullurpet and the Sri City SEZ. Our drivers know every gate of the industrial park,
                   every Krea University residence and the safest detours around the Pulicat backwaters.
                 </p>
