@@ -173,10 +173,10 @@ export default function About() {
           },
           {
             "@type": "Question",
-            "name": "Are your drivers verified and professional?",
+            "name": "When are driver and vehicle details shared?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, all our drivers are thoroughly background-verified, professionally trained, and experienced in long-distance travel. They prioritize passenger safety and comfort."
+              "text": "Driver and vehicle details are shared before pickup after the booking is confirmed."
             }
           },
           {
@@ -192,7 +192,7 @@ export default function About() {
             "name": "Is City Cabs Outstation available 24/7?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, our booking and customer support services are available 24/7. You can book a cab any time of day or night for airport transfers, emergency travel, or planned trips."
+              "text": "24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support."
             }
           }
         ]
@@ -210,8 +210,8 @@ export default function About() {
       answer: "We serve Chennai and all major destinations across Tamil Nadu, Andhra Pradesh, Karnataka and Puducherry, with one-way drops into Kerala. Popular routes include Chennai to Bangalore, Pondicherry, Tirupati, Madurai, Coimbatore, Ooty, and many more."
     },
     {
-      question: "Are your drivers verified and professional?",
-      answer: "Yes, all our drivers are thoroughly background-verified, professionally trained, and experienced in long-distance travel. They prioritize passenger safety and comfort, and are familiar with routes across South India."
+      question: "When are driver and vehicle details shared?",
+      answer: "Driver and vehicle details are shared before pickup after the booking is confirmed."
     },
     {
       question: "What types of vehicles do you offer?",
@@ -219,7 +219,7 @@ export default function About() {
     },
     {
       question: "Is City Cabs Outstation available 24/7?",
-      answer: "Yes, our booking and customer support services are available 24/7. You can book a cab any time of day or night for airport transfers, emergency travel, or planned trips."
+      answer: "24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support."
     }
   ];
 
@@ -367,7 +367,7 @@ export default function About() {
                       </div>
                       <h3 className="text-xl font-semibold">Professional Drivers</h3>
                       <p className="text-muted-foreground text-justify">
-                        Experienced, courteous, and trained drivers who prioritize your safety and comfort.
+                        Driver and vehicle details are shared before pickup after confirmation.
                       </p>
                     </div>
                   </CardContent>
@@ -393,9 +393,9 @@ export default function About() {
                       <div className="p-4 bg-primary/10 rounded-full">
                         <Clock className="h-8 w-8 text-primary" />
                       </div>
-                      <h3 className="text-xl font-semibold">24/7 Support</h3>
+                      <h3 className="text-xl font-semibold">Service &amp; Support Hours</h3>
                       <p className="text-muted-foreground text-justify">
-                        Round-the-clock customer support to assist you before, during, and after your journey.
+                        24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support.
                       </p>
                     </div>
                   </CardContent>

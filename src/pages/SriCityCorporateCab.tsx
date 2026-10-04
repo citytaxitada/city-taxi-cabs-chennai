@@ -40,7 +40,7 @@ const SriCityCorporateCab = () => {
     {
       question: "Do you offer monthly corporate cab contracts for Sri City companies?",
       answer:
-        "Yes. We onboard Kimberly-Clark, Daikin, LG Electronics, Isuzu and other SEZ tenants on monthly billing with GST invoicing, fixed per-trip rates and a single point of contact. Minimum commitment is 30 trips/month.",
+        "Yes. Leadership Sedan packages start at ₹65,000/month for 3,000 km, 26 working days and 12 hours/day. Toyota Innova Crysta is ₹120,000/month on the same limits.",
     },
     {
       question: "What is the fare from Chennai Airport (MAA) to Sri City SEZ?",
@@ -50,12 +50,12 @@ const SriCityCorporateCab = () => {
     {
       question: "Can you handle shift transport for SEZ employees?",
       answer:
-        "Yes. We operate sedans, SUVs and 12-seater Tempo Travellers for general/night shifts across Tada, Sri City SEZ and Sullurupeta. Female-employee safe-drop protocol with GPS tracking is standard.",
+        "Yes. Sedans, SUVs and 12+1 Tempo Travellers can be arranged for general and night shifts across Tada, Sri City SEZ and Sullurupeta, subject to advance booking and vehicle confirmation.",
     },
     {
       question: "Do you provide vehicles for KREA University parent and student transfers?",
       answer:
-        "Yes. We are the preferred operator for KREA student MGR Chennai Central transfers — verified drivers, female-employee escort on request, and pre-paid invoicing accepted by parents abroad.",
+        "Yes. Krea University student and parent transfers between MGR Chennai Central and Sri City can be arranged at the published fixed fare.",
     },
     {
       question: "Are GST invoices issued for corporate bookings?",
@@ -65,7 +65,7 @@ const SriCityCorporateCab = () => {
     {
       question: "Can we book a cab from Sri City to Chennai for late-night airport departures?",
       answer:
-        "Yes. 24/7 dispatch from Sri City to Chennai Airport — book at least 90 minutes in advance for early-morning departures. SUV recommended for groups with luggage.",
+        "Yes. 24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support. SUV/MPV or Tempo Traveller options may suit groups with luggage.",
     },
   ];
 
@@ -167,10 +167,7 @@ const SriCityCorporateCab = () => {
                 Sri City <span className="text-primary">Corporate Cab</span> &amp; SEZ Employee Transport
               </h1>
               <p className="text-lg text-muted-foreground" style={{ textAlign: "justify" }}>
-                City Cabs Chennai is the preferred corporate cab operator for the Sri City SEZ — running
-                shift transport, airport transfers and executive drops for Kimberly-Clark, Daikin, LG Electronics, Isuzu, Kellogg's, PepsiCo, Panasonic, Havells, Thermax,
-                Mondelez and KREA University. Monthly contracts with GST invoicing, single point of contact,
-                verified drivers and 24/7 dispatch from Chennai to Sri City, Tada and Sullurupeta.
+                City Cabs Chennai arranges shift transport, airport transfers and executive drops to Sri City SEZ addresses and the Krea University campus. Named Sri City businesses are destination context only and do not imply a client relationship. Monthly contracts include GST invoicing and a single point of contact.
               </p>
               <div className="flex flex-wrap gap-3 mt-6">
                 <Button size="lg" asChild>
@@ -184,7 +181,7 @@ const SriCityCorporateCab = () => {
               </div>
               <p className="text-sm text-muted-foreground mt-4">
                 Starting from <strong className="text-primary">₹3,000</strong> · Sedan one-way Chennai
-                Airport → Sri City · 24/7 available · Trusted by corporate travellers since 2014.
+                Airport → Sri City · 24/7 service on advance booking.
               </p>
             </div>
           </section>
@@ -192,13 +189,12 @@ const SriCityCorporateCab = () => {
           {/* Trusted-by corporates */}
           <section className="container px-4 py-10 max-w-5xl">
             <h2 className="text-2xl md:text-3xl font-bold mb-6 flex items-center gap-2">
-              <Building2 className="h-6 w-6 text-primary" /> Trusted by Sri City Corporates
+              <Building2 className="h-6 w-6 text-primary" /> Sri City Corporate Destinations
             </h2>
             <p className="text-muted-foreground mb-6" style={{ textAlign: "justify" }}>
               The Sri City SEZ houses over 190 companies across electronics, automotive, FMCG and education.
               We service procurement teams across the zone with consistent pricing, fleet availability and
-              audit-clean GST invoicing. The names below reflect the operating environment our drivers
-              navigate daily; for any active commercial relationship please contact our corporate desk.
+              audit-clean GST invoicing. The names below describe destination context only and do not imply a client or contractual relationship.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {corporates.map((c) => (
@@ -247,11 +243,10 @@ const SriCityCorporateCab = () => {
                 <CardContent className="text-sm text-muted-foreground space-y-2">
                   <p>
                     General and night-shift routing across Tada, Sri City SEZ, Gummidipoondi and Sullurupeta.
-                    Female-employee safe-drop protocol with GPS tracking, verified drivers, and shift-anchor
-                    pickups within 5 minutes of scheduled time.
+                    Pickup rosters, passenger contacts and vehicle requirements are confirmed before travel.
                   </p>
                   <p>
-                    Our <Link to="/corporate-cab-chennai" className="text-primary underline">Chennai corporate cab</Link> framework extends to Sri City with identical SLAs.
+                    See our <Link to="/corporate-cab-chennai" className="text-primary underline">Chennai corporate cab</Link> service for additional booking options.
                   </p>
                 </CardContent>
               </Card>
@@ -272,14 +267,12 @@ const SriCityCorporateCab = () => {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-lg">
-                    <Clock className="h-5 w-5 text-primary" /> 24/7 Dispatch &amp; SLA
+                    <Clock className="h-5 w-5 text-primary" /> Service &amp; Support Hours
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="text-sm text-muted-foreground space-y-2">
                   <p>
-                    Round-the-clock control room, dedicated WhatsApp line for corporate bookings, and
-                    guaranteed vehicle replacement within 30 minutes for SEZ shift operations. Monthly
-                    consolidated GST invoices delivered to AP teams by the 3rd of every month.
+                    24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support. Monthly consolidated GST invoicing is available.
                   </p>
                 </CardContent>
               </Card>
@@ -301,11 +294,8 @@ const SriCityCorporateCab = () => {
               </Card>
               <Card>
                 <CardContent className="p-5">
-                  <h3 className="font-semibold mb-2">Verified, Trained Drivers</h3>
-                  <p className="text-muted-foreground">
-                    Background-checked drivers familiar with SEZ gate protocols, visitor pass procedures and
-                    KREA campus access. Female-employee safe-drop included.
-                  </p>
+                  <h3 className="font-semibold mb-2">Booking Coordination</h3>
+                  <p className="text-muted-foreground">Pickup rosters, passenger contacts and vehicle requirements are confirmed before travel.</p>
                 </CardContent>
               </Card>
               <Card>

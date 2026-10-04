@@ -131,7 +131,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
       },
       {
         heading: "How to onboard",
-        body: "Send an RFP or sample roster to booking@cabschennai.in — we share a per-trip fare matrix, draft contract, COI and driver background-verification certificates within 24 hours. Pilot week (no commitment) can be arranged on request.",
+        body: "Send an RFP or sample roster to booking@cabschennai.in. Vehicle requirements, trip schedule, applicable charges and billing terms are confirmed before service begins.",
       },
     ],
     fares: [
@@ -152,7 +152,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     h1: "Sri City Vendor & Supplier Cab",
     badges: ["Vendor Pickups", "GST Invoice", "On-Time SLA", "Multi-Stop"],
     intro:
-      "Sri City SEZ vendor and supplier visits demand on-time arrival, single-window billing and seamless gate access. City Cabs Chennai handles all three — sedan ₹15/km, SUV ₹18/km, Innova ₹22/km — with corporate billing, vehicle and driver documents shared on request, and chauffeurs trained for SEZ security protocols.",
+      "Sri City SEZ vendor and supplier visits demand on-time arrival, single-window billing and seamless gate access. City Cabs Chennai handles all three — sedan ₹15/km, SUV ₹18/km, Innova ₹22/km — with corporate billing and booking details confirmed before travel.",
     highlights: [
       { label: "Vehicle Types", value: "Sedan / SUV / Innova / Tempo" },
       { label: "Per KM", value: "₹14 / ₹18 / ₹20" },
@@ -170,7 +170,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
       },
       {
         heading: "Billing & compliance",
-        body: "All trips ship a GSTIN-bearing tax invoice immediately on completion. Monthly consolidated billing is available for procurement teams; COI, vehicle RC, driver licence and police-verification certificates are shared on request.",
+        body: "All trips ship a GSTIN-bearing tax invoice immediately on completion. Monthly consolidated billing is available for procurement teams; billing requirements are confirmed during onboarding.",
       },
     ],
     fares: [
@@ -178,14 +178,14 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     ],
     faqs: [
       { q: "Can you pick up a supplier from Chennai Airport directly to Sri City?", a: "Yes — MAA → Sri City SEZ vendor gate sedan ₹3,000, SUV ₹4,500, with name placard and GST invoice." },
-      { q: "Can you share vehicle and driver documents for vendor onboarding?", a: "Yes — vehicle RC, driver licence and related documents can be shared on request for your vendor onboarding." },
+      { q: "How are vendor onboarding requirements handled?", a: "Share the required onboarding checklist when requesting the quote. Applicable requirements are reviewed and confirmed before booking." },
       { q: "Is night-time vendor pickup safe?", a: "Night-time vendor pickups are available on advance booking, subject to vehicle confirmation." },
     ],
     ctaLabel: "Book Vendor Transport",
   },
   "sri-city-factory-visit-taxi": {
     slug: "sri-city-factory-visit-taxi",
-    title: "Sri City Factory Visit Taxi | Plant Tour Cab · 8 hrs ₹3,000",
+    title: "Sri City Factory Visit Taxi | Plant Tour Cab on Request",
     description:
       "Sri City factory visit transport for SEZ plant tours, arranged on request and demand basis with charges confirmed before booking.",
     h1: "Sri City Factory & Plant Visit Taxi",
@@ -220,11 +220,11 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     slug: "sri-city-executive-cab",
     title: "Sri City Executive Cab | Crysta · Innova · CEO Transport",
     description:
-      "Executive cab service for Sri City — Innova Crysta, premium SUVs, female-safe protocol. CEO transport, board meetings, airport runs. GST billed monthly.",
+      "Executive cab service for Sri City — Innova Crysta and premium SUVs for leadership travel, board meetings and airport runs. GST billed monthly.",
     h1: "Sri City Executive Cab Service",
-    badges: ["Innova Crysta", "CEO Transport", "Discreet Drivers", "Premium SUV"],
+    badges: ["Innova Crysta", "Leadership Transport", "Monthly Package", "Premium SUV"],
     intro:
-      "Sri City executive cab service for visiting senior leadership travelling to SEZ facilities and the Krea University campus. Innova Crysta and premium SUVs, discreet uniformed drivers, complimentary bottled water and a strict NDA-style confidentiality protocol on conversations.",
+      "Sri City executive cab service for visiting senior leadership travelling to SEZ facilities and the Krea University campus. Toyota Innova Crysta monthly packages are available with published operating limits and variable costs disclosed separately."
     highlights: [
       { label: "Primary Vehicle", value: "Innova Crysta" },
       { label: "Per KM", value: "₹21 (outstation, 250 km/day min)" },
