@@ -18,7 +18,7 @@ const services = [{
   icon: Plane,
   title: "Chennai Airport Taxi Service (MAA)",
   slug: "airport-transfer",
-  shortDescription: "Reliable 24/7 airport cab service for Chennai International Airport with flight tracking, meet & greet service, and punctual pickups for domestic and international terminals.",
+  shortDescription: "Reliable 24/7 airport cab service for Chennai International Airport with flight monitoring on applicable pre-booked bookings, meet & greet service, and punctual pickups for domestic and international terminals.",
   fullDescription: "Book hassle-free Chennai Airport cab services with City Cabs for seamless transfers to and from Chennai International Airport (MAA). Our dedicated airport taxi service operates round-the-clock, serving both domestic and international terminals with flight monitoring on applicable pre-booked bookings. Whether you're arriving at Chennai Airport or need a reliable pickup for your departure, our chauffeurs provide name-board meet-and-greet at the current airport pickup point, assist with luggage handling, and ensure comfortable transportation to any destination within Chennai or outstation locations. We understand the importance of punctuality for airport transfers, which is why our drivers arrive ahead of schedule and, where flight details are provided on a pre-booked trip, pickup times are revised for confirmed delays or early arrivals. Our airport transfer service includes complimentary waiting time, clean and air-conditioned vehicles, and fixed pricing with no surge charges during peak hours or late-night travel.",
   features: ["Flight Monitoring on Pre-Booked Airport Trips", "Meet & Greet at Arrivals", "Complimentary 30-Minute Waiting", "Fixed Rates - No Surge Pricing", "24/7 Airport Pickup & Drop", "Multiple Vehicle Options Available"],
   keywords: "Chennai airport taxi, MAA airport cab, Chennai airport pickup, airport transfer Chennai"
@@ -35,7 +35,7 @@ const services = [{
   title: "Full Day Cab Rental Chennai",
   slug: "full-day-rental",
   shortDescription: "Hire full day cabs in Chennai for 8-12 hours with unlimited stops. Ideal for local sightseeing, business meetings, shopping trips, and family outings across the city.",
-  fullDescription: "Make the most of your day in Chennai with our comprehensive full day cab rental service designed for local travel, sightseeing tours, business meetings, or shopping expeditions. Our full day package typically covers 8 to 12 hours with a generous distance limit of 80-120 kilometers, providing you the flexibility to plan multiple stops without worrying about additional charges. This service is ideal for tourists wanting to explore Chennai's rich cultural heritage including Marina Beach, Kapaleeshwarar Temple, Fort St. George, and Government Museum, or for business professionals attending multiple meetings across different parts of the city. Families can use our full day rental for shopping at T Nagar, visiting amusement parks, or attending social events with the convenience of having a dedicated vehicle and driver at their disposal throughout the day. Our experienced local drivers possess excellent knowledge of Chennai's roads and can suggest efficient routes to avoid traffic congestion, recommend popular restaurants and attractions, and ensure you maximize your time in the city.",
+  fullDescription: "Make the most of your day in Chennai with our comprehensive full day cab rental service designed for local travel, sightseeing tours, business meetings, or shopping expeditions. Our full day package typically covers 8 to 12 hours with a generous distance limit of 80-120 kilometers, providing you the flexibility to plan multiple stops without worrying about additional charges. This service is ideal for tourists wanting to explore Chennai's rich cultural heritage including Marina Beach, Kapaleeshwarar Temple, Fort St. George, and Government Museum, or for business professionals attending multiple meetings across different parts of the city. Families can use our full day rental for shopping at T Nagar, visiting amusement parks, or attending social events with the convenience of having a dedicated vehicle and driver at their disposal throughout the day.",
   features: ["8-12 Hour Flexible Packages", "80-120 KM Distance Included", "Unlimited Stops Within City", "Experienced Local Drivers", "AC Vehicles with Fuel", "Customizable Itinerary"],
   keywords: "full day cab Chennai, Chennai local taxi, city tour cab, full day rental Chennai"
 }, {
@@ -51,7 +51,7 @@ const services = [{
   title: "Customized Tour Packages from Chennai",
   slug: "tour-packages",
   shortDescription: "Multi-day tour packages from Chennai to popular hill stations, pilgrimage sites, and tourist destinations with customizable itinerary planning.",
-  fullDescription: "Discover the beauty of South India with our meticulously crafted multi-day tour packages starting from Chennai. City Cabs offers customized tour cab packages to popular destinations including the hill stations of Ooty, Kodaikanal, Munnar, and Coorg, spiritual centers like Tirupati, Rameshwaram, and Madurai, beach destinations such as Pondicherry and Kanyakumari, and wildlife sanctuaries like Mudumalai and Bandipur. Our tour packages are fully customizable based on your interests, budget, and duration preferences, ranging from 2-day weekend getaways to extensive 7-10 day exploration trips. Each package includes a dedicated vehicle for your entire journey, comfortable accommodation suggestions (booking assistance available), and detailed itinerary planning that covers major attractions, optimal travel times, and recommended dining spots. Our tour cab service allows you to travel at your own pace without the constraints of group tours or public transportation schedules. The driver acts as your guide, sharing local knowledge about historical significance, best photo spots, and hidden gems not found in guidebooks. We offer various vehicle options depending on group size, ensuring everyone travels comfortably with adequate luggage space.",
+  fullDescription: "Discover the beauty of South India with our meticulously crafted multi-day tour packages starting from Chennai. City Cabs offers customized tour cab packages to popular destinations including the hill stations of Ooty, Kodaikanal, Munnar, and Coorg, spiritual centers like Tirupati, Rameshwaram, and Madurai, beach destinations such as Pondicherry and Kanyakumari, and wildlife sanctuaries like Mudumalai and Bandipur. Our tour packages are fully customizable based on your interests, budget, and duration preferences, ranging from 2-day weekend getaways to extensive 7-10 day exploration trips. Each package includes a dedicated vehicle for your entire journey, comfortable accommodation suggestions (booking assistance available), and detailed itinerary planning that covers major attractions, optimal travel times, and recommended dining spots. Our tour cab service allows you to travel at your own pace without the constraints of group tours or public transportation schedules. We offer various vehicle options depending on group size, ensuring everyone travels comfortably with adequate luggage space.",
   features: ["Fully Customizable Itineraries", "2-10 Day Package Options", "Route Planning", "Accommodation Assistance", "Hill Station & Pilgrimage Tours", "All-Inclusive Transparent Pricing"],
   keywords: "Chennai tour packages, Ooty tour from Chennai, Kodaikanal cab package, multi-day taxi tour"
 }, {
@@ -104,24 +104,7 @@ const Services = () => {
         "@id": `https://cabschennai.in/services#${service.slug}`,
         "name": service.title,
         "description": service.shortDescription,
-        "provider": {
-          "@type": "LocalBusiness",
-          "name": "City Cabs Chennai",
-          "telephone": "+918428297982",
-          "email": "booking@cabschennai.in",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
-            "addressLocality": "Chennai",
-            "addressRegion": "Tamil Nadu",
-            "postalCode": "600101",
-            "addressCountry": "IN"
-          },
-          "areaServed": {
-            "@type": "State",
-            "name": "Tamil Nadu"
-          }
-        },
+        "provider": { "@id": "https://cabschennai.in/#organization" },
         "serviceType": "Taxi Service",
         "offers": {
           "@type": "Offer",

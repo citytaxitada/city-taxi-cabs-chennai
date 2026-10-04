@@ -5,10 +5,10 @@ const AboutSection = () => {
       <div className="container px-4">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-6">
-            Chennai's Premier Outstation Cab Service Provider
+            About City Cabs Chennai
           </h2>
           <div className="prose prose-lg max-w-none mb-12">
-            <p className="text-muted-foreground text-justify mb-8">Welcome to City Cabs Chennai, your trusted partner for reliable and comfortable outstation cab services in Chennai. With years of experience in the transportation industry, we have established ourselves as one of the most dependable cab service providers in Tamil Nadu. Our commitment to customer satisfaction and safety has made us the preferred choice for thousands of travelers across Chennai and beyond.</p>
+            <p className="text-muted-foreground text-justify mb-8">Welcome to City Cabs Chennai, your trusted partner for reliable and comfortable outstation cab services in Chennai. With years of experience in the transportation industry, we have established ourselves as one of the most dependable cab service providers in Tamil Nadu. Our Sri City branch serves the Sri City industrial area, and a stationed fleet at our Gummidipoondi operating hub covers the northern corridor.</p>
             
             <div className="grid md:grid-cols-2 gap-6 mb-8">
               <div>
@@ -64,7 +64,7 @@ const AboutSection = () => {
               <Card className="border-primary/20">
                 <CardContent className="pt-6 text-center">
                   <Award className="h-10 w-10 text-primary mx-auto mb-3" />
-                  <p className="font-semibold mb-2">Best Rates</p>
+                  <p className="font-semibold mb-2">Transparent Rates</p>
                   <p className="text-sm text-muted-foreground">
                     Competitive pricing with no hidden costs
                   </p>

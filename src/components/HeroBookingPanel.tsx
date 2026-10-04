@@ -232,8 +232,7 @@ const HeroBookingPanel = () => {
     const normalizedType = serviceType.toLowerCase().replace(/-/g, '_');
     if (normalizedType === "airport_transfer" || normalizedType === "airport-transfer") {
       // Airport Transfer - Sedan pricing slabs (Jun 2026)
-      if (distanceKm <= 10) fare = 700;
-      else if (distanceKm <= 15) fare = 800;
+      if (distanceKm <= 15) fare = 800;
       else if (distanceKm <= 20) fare = 1000;
       else if (distanceKm <= 25) fare = 1200;
       else if (distanceKm <= 30) fare = 1300;

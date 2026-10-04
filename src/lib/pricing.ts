@@ -67,7 +67,7 @@ export const ROUNDTRIP_RATES: Record<FareVehicle, RateRow> = {
 // ─── Airport transfer slabs (unchanged) ────────────────────────────────────
 export const AIRPORT_SLABS: Record<FareVehicle, { maxKm: number; price: number }[]> = {
   sedan: [
-    { maxKm: 10, price: 700 }, { maxKm: 15, price: 800 }, { maxKm: 20, price: 1000 },
+    { maxKm: 15, price: 800 }, { maxKm: 20, price: 1000 },
     { maxKm: 25, price: 1200 }, { maxKm: 30, price: 1300 }, { maxKm: 35, price: 1500 },
     { maxKm: 40, price: 1500 }, { maxKm: 45, price: 1600 }, { maxKm: 50, price: 1700 },
     { maxKm: 55, price: 1800 }, { maxKm: 60, price: 1900 }, { maxKm: 75, price: 2100 },

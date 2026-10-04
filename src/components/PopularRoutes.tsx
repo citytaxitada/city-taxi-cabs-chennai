@@ -14,8 +14,8 @@ const priorityRoutes = [
     from: "Chennai",
     to: "Tirupati",
     slug: "/chennai-to-tirupati-taxi",
-    distance: "140 km",
-    duration: "2.5 hours",
+    distance: "160 km",
+    duration: "~3 hours",
     fareFrom: "₹3,500",
     badge: "Most Booked",
     badgeIcon: TrendingUp,
@@ -28,7 +28,7 @@ const priorityRoutes = [
     slug: "/chennai-to-pondicherry-taxi",
     distance: "150 km",
     duration: "3 hours",
-    fareFrom: "₹3,000",
+    fareFrom: "₹3,200",
     badge: "Popular Weekend",
     badgeIcon: Sparkles,
     contextLabel: "Weekend",
@@ -50,13 +50,13 @@ const priorityRoutes = [
     from: "Chennai",
     to: "Sri City",
     slug: "/sri-city-corporate-cab",
-    distance: "100 km",
-    duration: "2 hours",
+    distance: "",
+    duration: "about 2 hours",
     fareFrom: "₹3,000",
     badge: "Corporate Hub",
     badgeIcon: Sparkles,
     contextLabel: "Corporate",
-    tagline: "SEZ employee transport · Kimberly-Clark · KREA · 24/7",
+    tagline: "SEZ employee transport & corporate drop",
   },
 ];
 
@@ -71,13 +71,13 @@ const routes: Array<{
 }> = [
   { from: "Chennai", to: "Pondicherry", distance: "150 km", duration: "3 hours", slug: "/chennai-to-pondicherry-taxi" },
   { from: "Chennai", to: "Tirupati", distance: "160 km", duration: "3 hours", slug: "/chennai-to-tirupati-taxi" },
-  { from: "Chennai", to: "Nellore", distance: "180 km", duration: "3.5 hours" },
-  { from: "Chennai", to: "Gummidipoondi", distance: "60 km", duration: "1.5 hours" },
+  { from: "Chennai", to: "Nellore", distance: "180 km", duration: "3.5 hours", slug: "/chennai-to-nellore-taxi" },
+  { from: "Chennai", to: "Gummidipoondi", distance: "60 km", duration: "1.5 hours", slug: "/gummidipoondi" },
   { from: "Chennai", to: "Bangalore", distance: "330 km", duration: "6 hours", slug: "/chennai-to-bangalore-taxi" },
-  { from: "Chennai", to: "Sullurupeta", distance: "85 km", duration: "3 hours" },
-  { from: "Chennai", to: "Sri City", distance: "100 km", duration: "2 hours", slug: "/sri-city" },
-  { from: "Chennai", to: "Kanchipuram", distance: "75 km", duration: "1.5 hours" },
-  { from: "Chennai", to: "Vellore", distance: "140 km", duration: "3 hours" },
+  { from: "Chennai", to: "Sullurupeta", distance: "85 km", duration: "3 hours", slug: "/sullurupeta" },
+  { from: "Chennai", to: "Sri City", distance: "", duration: "about 2 hours", slug: "/sri-city" },
+  { from: "Chennai", to: "Kanchipuram", distance: "75 km", duration: "1.5 hours", slug: "/chennai-to-kanchipuram-taxi" },
+  { from: "Chennai", to: "Vellore", distance: "140 km", duration: "3 hours", slug: "/chennai-to-vellore-taxi" },
 ];
 
 const PopularRoutes = () => {
@@ -116,10 +116,10 @@ const PopularRoutes = () => {
               <Link to="/chennai-to-bangalore-taxi" className="text-primary font-medium hover:underline">
                 Chennai to Bangalore taxi
               </Link>
-              {" "}— together accounting for over 60% of our daily bookings. Each is served by sanitized sedans (from ₹15/km), spacious SUVs (from ₹22/km), and group-friendly Tempo Travellers with transparent per-kilometre pricing and 24/7 WhatsApp support.
+              {" "}— together accounting for over 60% of our daily bookings. Each is served by sedans (from ₹15/km), spacious SUVs (from ₹22/km), and group-friendly Tempo Travellers with transparent per-kilometre pricing and 24/7 WhatsApp support.
             </p>
             <p className="text-sm text-muted-foreground leading-relaxed text-justify">
-              City Cabs Chennai offers reliable <strong>drop taxi service</strong> and <strong>one way cab booking</strong> across South India's most popular intercity corridors. NRI visitors can <strong>pre-book their outstation cab from Chennai</strong> before arriving in India, with flight tracking and meet-and-greet service at the airport — accessible from any time zone worldwide.
+              City Cabs Chennai offers reliable <strong>drop taxi service</strong> and <strong>one way cab booking</strong> across South India's most popular intercity corridors. NRI visitors can <strong>pre-book their outstation cab from Chennai</strong> before arriving in India, with flight monitoring on applicable pre-booked airport bookings and meet-and-greet service at the airport — accessible from any time zone worldwide.
             </p>
           </div>
         </div>
@@ -208,7 +208,7 @@ const PopularRoutes = () => {
                   </div>
                 </div>
                 <div className="flex justify-between text-sm text-muted-foreground mb-3">
-                  <span>📍 {route.distance}</span>
+                  {route.distance ? <span>📍 {route.distance}</span> : <span />}
                   <span>⏱️ {route.duration}</span>
                 </div>
                 <div className="flex gap-2">

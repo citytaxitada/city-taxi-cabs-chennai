@@ -767,7 +767,6 @@ var ROUNDTRIP_RATES = {
 };
 var AIRPORT_SLABS = {
   sedan: [
-    { maxKm: 10, price: 700 },
     { maxKm: 15, price: 800 },
     { maxKm: 20, price: 1e3 },
     { maxKm: 25, price: 1200 },

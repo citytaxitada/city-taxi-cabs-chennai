@@ -45,11 +45,11 @@ export const HOMEPAGE_PRE_BOOKING_FAQS: Array<{
     items: [
       {
         question: "Are tolls and driver bata included in the fare?",
-        answer: `The quoted fare includes per-kilometre charges, driver allowance (bata) and our operational margin. Interstate permit and toll charges are billed at actual, disclosed in the quote before you confirm, and shown on the GST invoice. No hidden charges.`,
+        answer: `Per-kilometre fares include driver allowance (bata). Tolls, state permits and parking are billed at actuals and disclosed in the quote before you confirm, except on all-inclusive fixed-fare corridors (Bangalore, Pondicherry, Sullurupeta and Sri City), where the published fare covers them. No hidden charges.`,
       },
       {
         question: "Is it a fixed fare or does the meter run?",
-        answer: `Every outstation, airport transfer and local rental is a fixed all-inclusive fare confirmed before your trip starts — the fare you see at booking is the fare you pay. No meter, no route padding. Extra kilometres (only for local rentals beyond the package) are billed at the pre-agreed per-km rate.`,
+        answer: `There is no meter. Your fare is confirmed before the trip starts; tolls, permits and parking are added at actuals unless you book an all-inclusive fixed-fare corridor (Bangalore, Pondicherry, Sullurupeta and Sri City). Extra kilometres (only for local rentals beyond the package) are billed at the pre-agreed per-km rate.`,
       },
     ],
   },
@@ -84,20 +84,12 @@ const faqs = [
     answer: "City Cabs Chennai is rated 4.8/5 on Google across 76 Google reviews. We specialise in outstation drops to Bangalore, Pondicherry, Tirupati, Madurai and 50+ South Indian destinations. The service runs 24/7, uses sedans (Swift Dzire, Etios, Aura), SUV/MPVs (Ertiga, Innova), Toyota Innova Crysta as a separate class, and Tempo Travellers (12+1 standard; 18+1 and 24+1 on demand). Pricing is transparent at ₹15/km for sedans and ₹22/km for SUVs with toll and driver bata billed at actual — no hidden charges. Book by phone (+91 84282 97982) or online for instant confirmation."
   },
   {
-    question: "What is the cheapest cab from Chennai to Bangalore?",
-    answer: "The cheapest Chennai-to-Bangalore cab is a one-way sedan drop (Swift Dzire / Etios) at ₹6,500 all-inclusive for the 330 km, about 6 hour journey on the standard route via Vellore and Hosur. Round-trip with the same vehicle is ₹14/km plus ₹400/day driver bata. SUV one-way is ₹9,500 all-inclusive and is the value pick for 4+ passengers or heavy luggage. The fixed-fare quote is shown before booking. Book early-morning or post-midnight slots to avoid night surcharges (10-20% between 10 PM and 6 AM)."
-  },
-  {
     question: "Is there a 24/7 outstation taxi service available in Chennai?",
     answer: "24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support. A 10-20% night surcharge applies for trips originating between 10 PM and 6 AM."
   },
   {
     question: "What is the one-way drop taxi fare from Chennai per kilometre?",
-    answer: "Chennai one-way drop taxi fares start at ₹15/km for sedans (Swift Dzire, Etios, Aura), ₹22/km for SUVs (Ertiga, Innova) and ₹24/km for 12+1 tempo travellers (Tempo one-way is calculated automatically as a round trip). Minimum kilometre charges of 130 km apply on shorter routes to cover the driver's empty-return leg. Toll, driver bata and parking are included in the quoted one-way price for transparency — what you see at booking is what you pay. For exact fares to your destination, the homepage booking form returns a live quote in under 10 seconds, or you can call +91 84282 97982 for a verbal quote."
-  },
-  {
-    question: "How do I book an outstation cab from Chennai?",
-    answer: "Booking a cab with City Cabs Chennai is easy! You can book instantly by calling +91 84282 97982, messaging us on WhatsApp at +91 84282 97982, or filling out our online booking form on the website. Our team will confirm your booking within minutes and send you the driver details before your trip. We operate 24/7, so you can book anytime."
+    answer: "Chennai one-way drop taxi fares start at ₹15/km for sedans (Swift Dzire, Etios, Aura), ₹22/km for SUVs (Ertiga, Innova) and ₹24/km for 12+1 tempo travellers (Tempo one-way is calculated automatically as a round trip). Minimum kilometre charges of 130 km apply on shorter routes to cover the driver's empty-return leg. Driver bata is included; tolls, permits and parking are billed at actuals unless you book an all-inclusive fixed-fare corridor (Bangalore, Pondicherry, Sullurupeta and Sri City). For exact fares to your destination, the homepage booking form returns a live quote in under 10 seconds, or you can call +91 84282 97982 for a verbal quote."
   },
   {
     question: "What is the one-way cab fare from Chennai to Bangalore?",
@@ -148,16 +140,8 @@ const faqs = [
     answer: "Chennai to Pondicherry one-way cab fare is ₹3,200 for Sedan, ₹4,800 for SUV and ₹5,500 for Innova Crysta — inclusive of all charges, no hidden charges. The journey covers 150km and takes approximately 3 hours via ECR or OMR route. We recommend the scenic East Coast Road for beautiful views."
   },
   {
-    question: "What is the best cab service in Chennai for outstation travel?",
-    answer: "City Cabs Chennai is rated 4.8/5 on Google across 76 Google reviews for outstation travel. We publish transparent pricing and accept advance bookings for early-morning and late-night travel. Our fleet includes Sedans, SUVs, and Maxi Cabs to suit all group sizes and budgets."
-  },
-  {
     question: "Do you offer cab service for corporate travel and events?",
     answer: "Yes, we provide dedicated corporate travel solutions including employee transportation, airport transfers for business travelers, conference shuttles, and event transportation. We offer monthly billing, GST invoices, and priority booking for corporate clients. Contact us for customized corporate packages."
-  },
-  {
-    question: "Is it safe to book a cab late at night from Chennai?",
-    answer: "24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support. A night surcharge of 10-20% applies for trips between 10 PM and 6 AM."
   },
   {
     question: "Can I book a cab for wedding or special occasions?",
@@ -165,7 +149,7 @@ const faqs = [
   },
   {
     question: "Do you provide child seats or infant carriers in cabs?",
-    answer: "Yes, child safety seats and infant carriers are available on request at no extra charge. Please mention your requirement while booking so we can arrange the appropriate safety seat. Our drivers are trained to properly install and secure child seats for safe travel."
+    answer: "Child seats are available on advance request. Please mention your requirement while booking so we can confirm availability."
   },
   {
     question: "What if my flight is delayed for airport pickup?",
@@ -278,7 +262,7 @@ const FAQ = () => {
             "@context": "https://schema.org",
             "@type": "FAQPage",
             "@id": "https://cabschennai.in/#faqpage",
-            "dateModified": "2026-06-14",
+            "dateModified": "2026-10-04",
             "mainEntity": [...HOMEPAGE_FAQ_FLAT, ...faqs].map(faq => ({
               "@type": "Question",
               "name": faq.question,
