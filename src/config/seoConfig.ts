@@ -291,8 +291,8 @@ export const pageSEO = {
     h1: "Luxury Car Rental in Chennai"
   },
   tempoTraveller: {
-    title: "Tempo Traveller Chennai ₹25/km | 12/17/25 Seater AC 24/7",
-    description: "Hire tempo traveller in Chennai — 12, 17, 20, 26 seater AC vans. Group outstation, weddings, pilgrimage. ₹25/km, push-back seats. WhatsApp book.",
+    title: "Tempo Traveller Chennai ₹24/km | 12+1 Seater AC 24/7",
+    description: "Tempo Traveller hire in Chennai — 12+1 AC, ₹24/km round trip, ₹1,000/day driver bata. 18+1 and 24+1 on demand, subject to availability.",
     keywords: [
       "tempo traveller Chennai", "tempo traveller hire Chennai", "12 seater tempo traveller",
       "minibus rental Chennai", "group travel cab Chennai", "tempo traveller booking",

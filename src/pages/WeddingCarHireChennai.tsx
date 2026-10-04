@@ -21,7 +21,7 @@ const WeddingCarHireChennai = () => {
 
   const faqs = [
     { question: "How much does a wedding car cost in Chennai?", answer: "Wedding car hire starts at ₹5,000 for decorated sedan. Innova Crysta from ₹8,000, Fortuner from ₹12,000, and Mercedes from ₹20,000. Prices include decoration, driver, and 8 hours of service." },
-    { question: "Can you provide guest transport for weddings?", answer: "Yes! We offer tempo travellers (12-26 seater) for wedding guest pickup and drop. Coordinated transport for multiple pickup points. Rates start at ₹25/km for tempo traveller." },
+    { question: "Can you provide guest transport for weddings?", answer: "Yes! We offer Tempo Travellers (12+1 standard; 18+1 and 24+1 on demand) for wedding guest pickup and drop. Coordinated transport for multiple pickup points. Rates start at ₹25/km for tempo traveller." },
     { question: "Do you decorate the wedding car?", answer: "Yes, we offer flower decoration packages for wedding cars. Roses, jasmine, and ribbon decoration options. Basic decoration is complimentary; premium floral decoration available at ₹2,000 extra." },
     { question: "Can I book wedding cars for multiple days?", answer: "Absolutely! Multi-day packages available for engagement, wedding day, and reception. Special rates for 2-3 day bookings. Contact us for custom wedding transport packages." },
     { question: "What luxury cars are available for weddings?", answer: "Innova Crysta, Toyota Fortuner, Mercedes C-Class, Mercedes E-Class, BMW 5 Series, and Toyota Vellfire. All vehicles come chauffeur-driven with professional, uniformed drivers." },
@@ -47,7 +47,7 @@ const WeddingCarHireChennai = () => {
     { name: "Innova Crysta", price: "From ₹8,000", desc: "Premium MPV, ideal for bride/groom" },
     { name: "Toyota Fortuner", price: "From ₹12,000", desc: "Luxury SUV with premium decoration" },
     { name: "Mercedes C/E Class", price: "From ₹20,000", desc: "Ultra-luxury wedding car" },
-    { name: "Tempo Traveller", price: "₹25/km", desc: "12-26 seater for guest transport" },
+    { name: "Tempo Traveller", price: "₹24/km", desc: "12+1 for guest transport (18+1 / 24+1 on demand)" },
   ];
 
   return (

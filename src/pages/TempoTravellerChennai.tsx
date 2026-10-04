@@ -17,8 +17,8 @@ const Footer = lazy(() => import("@/components/Footer"));
 const TempoTravellerChennai = () => {
   const currentDate = new Date().toISOString().split("T")[0];
   const pageUrl = "https://cabschennai.in/tempo-traveller-chennai";
-  const pageTitle = "Tempo Traveller Chennai ₹25/km | 12/17/25 Seater AC 24/7";
-  const pageDescription = "Hire tempo traveller in Chennai — 12, 17, 20, 26 seater AC vans. Group outstation, weddings, pilgrimage. ₹25/km, push-back seats. WhatsApp book.";
+  const pageTitle = "Tempo Traveller Chennai ₹24/km | 12+1 Seater AC 24/7";
+  const pageDescription = "Tempo Traveller hire in Chennai — 12+1 AC, ₹24/km round trip, ₹1,000/day driver bata. 18+1 and 24+1 on demand, subject to availability.";
 
   const faqs = [
     { question: "How much does a tempo traveller cost in Chennai?", answer: "A 12+1 Tempo Traveller is ₹24/km on a round trip, with driver bata ₹1,000/day. One-way Tempo trips are calculated automatically as a round trip. On outstation trips, toll, parking and permit are extra at actuals. The Chennai local 8 hr / 80 km package is ₹7,500. 18+1 and 24+1 Tempo Travellers are available on demand, subject to availability, and are quoted on request." },
@@ -174,7 +174,7 @@ const TempoTravellerChennai = () => {
               <div className="space-y-4 text-muted-foreground leading-relaxed">
                 <p>Hiring a tempo traveller in Chennai is the smartest choice for group travel. Whether you're planning a family pilgrimage to Tirupati, a corporate team outing to Pondicherry, or a wedding guest transfer, our tempo traveller fleet offers spacious, comfortable, and affordable group travel across Tamil Nadu and South India. With City Cabs Chennai, you get transparent per-km pricing with no hidden charges — what we quote is what you pay.</p>
                 <p>Our tempo travellers are equipped with AC, push-back reclining seats, ample luggage space, charging points, and music systems. Every vehicle is regularly serviced and sanitized for your safety. Our experienced drivers are trained for long-distance outstation routes and handle all highway driving with professionalism. Whether it's a 12-seater for a small group or a 26-seater mini bus for a large event, we have the right tempo traveller for your needs.</p>
-                <p>Book your tempo traveller in Chennai for outstation one-way drops starting at ₹25/km, round trips at ₹24/km, and local packages starting at ₹4,500 for 8 hours. NRI and international travelers can pre-book online and pay via UPI, credit card, or cash. Our 24/7 customer support ensures hassle-free group travel from Chennai to any destination in Tamil Nadu, Karnataka, Andhra Pradesh and Puducherry, plus one-way drops into Kerala.</p>
+                <p>Book your tempo traveller in Chennai for outstation trips at ₹24/km (one-way calculated automatically as a round trip), and local packages starting at ₹4,500 for 8 hours. NRI and international travelers can pre-book online and pay via UPI, credit card, or cash. Our 24/7 customer support ensures hassle-free group travel from Chennai to any destination in Tamil Nadu, Karnataka, Andhra Pradesh and Puducherry, plus one-way drops into Kerala.</p>
               </div>
             </div>
           </section>
