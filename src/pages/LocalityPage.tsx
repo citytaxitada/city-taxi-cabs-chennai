@@ -506,7 +506,7 @@ const LocalityPage = () => {
                 Ready to Book Your Cab from {locality.name}?
               </h2>
               <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
-                Get transparent pricing, verified drivers, and doorstep pickup. 
+                Get transparent pricing and doorstep pickup. 
                 Book online or call us for instant confirmation.
               </p>
               <div className="flex flex-wrap gap-3 justify-center">

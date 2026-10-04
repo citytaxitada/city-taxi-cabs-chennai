@@ -67,7 +67,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
       { destination: "Tirupati", distance: "160 km", fare: "₹3,400" }
     ],
     faqs: [
-      { question: "What is the best cab service in T. Nagar for outstation trips?", answer: "City Cabs offers the most reliable outstation service from T. Nagar with transparent pricing, verified drivers, and 24/7 availability." },
+      { question: "What is the best cab service in T. Nagar for outstation trips?", answer: "City Cabs offers the most reliable outstation service from T. Nagar with transparent pricing and advance booking." },
       { question: "How much does a cab from T. Nagar to Pondicherry cost?", answer: "Sedan ₹3,200, SUV ₹4,800, Innova Crysta ₹5,500 — inclusive of all charges, no hidden charges. Journey takes approximately 3 hours via ECR or GST Road." },
       { question: "Can I book a round trip cab from T. Nagar?", answer: "Yes, round trip packages available with 250km minimum billing per day. Driver bata and fuel included. Book via website or call." }
     ],

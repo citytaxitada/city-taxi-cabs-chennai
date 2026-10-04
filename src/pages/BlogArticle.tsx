@@ -294,7 +294,7 @@ const BlogArticle = () => {
               <CardContent className="p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div>
                   <h3 className="text-lg font-semibold text-foreground mb-1">Ready to book your trip?</h3>
-                  <p className="text-sm text-muted-foreground">24/7 booking. Verified drivers. Transparent fares.</p>
+                  <p className="text-sm text-muted-foreground">Advance booking. Transparent fares.</p>
                 </div>
                 <div className="flex gap-3">
                   <a href="tel:+918428297982" className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-5 py-3 rounded-md font-medium min-h-[48px] hover:bg-primary/90">

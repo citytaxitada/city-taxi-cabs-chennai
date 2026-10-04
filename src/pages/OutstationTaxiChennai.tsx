@@ -324,8 +324,8 @@ const OutstationTaxiChennai = () => {
                 <div className="grid sm:grid-cols-3 gap-4">
                   <Card className="text-center p-4">
                     <Shield className="h-8 w-8 text-primary mx-auto mb-2" />
-                    <h3 className="font-semibold mb-1 text-sm sm:text-base">Verified Drivers</h3>
-                    <p className="text-xs text-muted-foreground">Background checks and highway experience verification for all long-distance drivers</p>
+                    <h3 className="font-semibold mb-1 text-sm sm:text-base">Booking Details</h3>
+                    <p className="text-xs text-muted-foreground">Driver and vehicle details shared before pickup</p>
                   </Card>
                   <Card className="text-center p-4">
                     <Clock className="h-8 w-8 text-primary mx-auto mb-2" />
