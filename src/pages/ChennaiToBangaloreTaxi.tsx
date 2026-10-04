@@ -30,7 +30,7 @@ const ChennaiToBangaloreTaxi = () => {
         `Alternate route: ${BANGALORE_ROUTE_2} — AP permit and toll may apply`,
         "Published one-way fares inclusive of all standard charges",
         "Drop at any location in Bengaluru",
-        "Experienced drivers for interstate travel",
+        "Drivers for interstate travel",
         "Early morning and late night service",
       ]}
       faqs={BANGALORE_FAQS.map((f) => ({ question: f.q, answer: f.a }))}

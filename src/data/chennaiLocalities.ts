@@ -67,7 +67,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
       { destination: "Tirupati", distance: "160 km", fare: "₹3,400" }
     ],
     faqs: [
-      { question: "What is the best cab service in T. Nagar for outstation trips?", answer: "City Cabs offers the most reliable outstation service from T. Nagar with transparent pricing, verified drivers, and 24/7 availability." },
+      { question: "What is the best cab service in T. Nagar for outstation trips?", answer: "City Cabs offers the most reliable outstation service from T. Nagar with transparent pricing and advance booking." },
       { question: "How much does a cab from T. Nagar to Pondicherry cost?", answer: "Sedan ₹3,200, SUV ₹4,800, Innova Crysta ₹5,500 — inclusive of all charges, no hidden charges. Journey takes approximately 3 hours via ECR or GST Road." },
       { question: "Can I book a round trip cab from T. Nagar?", answer: "Yes, round trip packages available with 250km minimum billing per day. Driver bata and fuel included. Book via website or call." }
     ],
@@ -184,7 +184,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     ],
     faqs: [
       { question: "What is the cab fare from Tambaram to Chennai Airport?", answer: "Just ₹350-500 for sedan. Tambaram is very close to Chennai Airport (8 km). Book City Cabs for reliable airport transfers." },
-      { question: "Can I book a cab from Tambaram to Madurai?", answer: "Yes, one-way sedan fare to Madurai is ₹8,000-9,000. Journey takes 7-8 hours via NH44. AC vehicle with experienced driver." },
+      { question: "Can I book a cab from Tambaram to Madurai?", answer: "Yes, one-way sedan fare to Madurai is ₹8,000-9,000. Journey takes 7-8 hours via NH44. AC vehicle with driver." },
       { question: "Are there early morning cabs available at Tambaram Railway Station?", answer: "Yes, pre-book City Cabs for station pickups at any hour. We serve all trains arriving at Tambaram Railway Junction." }
     ],
     latitude: 12.9249,

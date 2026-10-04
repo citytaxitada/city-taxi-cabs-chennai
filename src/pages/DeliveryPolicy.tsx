@@ -190,7 +190,7 @@ const DeliveryPolicy = () => {
                 <h2 id="customer-support" className="text-2xl font-semibold text-foreground mb-4 group">
                   <a href="#customer-support" className="no-underline hover:underline">Customer Support</a>
                 </h2>
-                <p>Our 24/7 customer support is available to assist you during your journey:</p>
+                <p>24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support.</p>
                 <p>Phone: +91 8428297982<br/>Email: booking@cabschennai.in</p>
               </section>
             </article>

@@ -23,7 +23,7 @@ const CorporateCabChennai = () => {
     { question: "Do you offer monthly corporate cab packages in Chennai?", answer: "Yes! We offer monthly cab packages starting at ₹18,000/month for sedans. Includes dedicated driver, fixed routes, and GST-compliant invoicing for your company." },
     { question: "Can you provide cabs for employee transport from IT parks?", answer: "Absolutely. We serve all major IT corridors — OMR, Sholinganallur, Porur, Guindy, and Ambattur. Dedicated pick-up/drop service for shift timings including night shifts." },
     { question: "Do you issue GST invoices for corporate bookings?", answer: "Yes, all corporate bookings include GST-compliant invoices. We provide monthly consolidated invoices for easy accounting and expense claims." },
-    { question: "What vehicles are available for corporate travel?", answer: "Sedan (Swift Dzire, Honda Amaze), SUV (Innova Crysta), and Tempo Traveller for group transfers. All vehicles are clean, AC, and GPS-tracked." },
+    { question: "What vehicles are available for corporate travel?", answer: "Sedan (Swift Dzire, Honda Amaze), SUV (Innova Crysta), and Tempo Traveller for group transfers. Vehicle options are subject to availability." },
     { question: "How do I set up a corporate account with City Cabs?", answer: "Call +91 84282 97982 or email booking@cabschennai.in. We'll assign a dedicated account manager, set up billing terms, and onboard your company within 24 hours." },
   ];
 
@@ -109,7 +109,7 @@ const CorporateCabChennai = () => {
               <h2 className="text-2xl md:text-3xl font-bold mb-6">Why Choose City Cabs for Corporate Transport?</h2>
               <div className="space-y-4 text-muted-foreground leading-relaxed">
                 <p>City Cabs Chennai is the preferred corporate cab service provider for IT companies, manufacturing firms, and startups across Chennai. Our corporate taxi packages cover all major IT corridors including OMR (Rajiv Gandhi Salai), Sholinganallur, SIPCOT, Ambattur Industrial Estate, Guindy, and Porur IT Park. We provide dedicated drivers who learn your employees' routes and maintain punctual schedules for every shift, including night shifts and early morning pickups.</p>
-                <p>Our monthly cab package for corporate clients starts at ₹18,000/month with a dedicated sedan and driver. For larger teams, we offer tempo travellers and mini buses at competitive group rates. Every corporate booking includes GPS tracking, trip reports, GST-compliant invoicing, and a dedicated account manager. We handle all compliance requirements including driver verification, vehicle fitness, and insurance documentation.</p>
+                <p>Our monthly cab package for corporate clients starts at ₹18,000/month with a dedicated sedan and driver. For larger teams, we offer tempo travellers and mini buses at competitive group rates. Corporate booking options include trip reports, GST-compliant invoicing and a dedicated account manager. Required documentation can be discussed before contract confirmation.</p>
                 <p>Whether you need employee shuttle services, client airport transfers in premium Innova Crysta, or ad-hoc business travel cabs, City Cabs Chennai delivers reliable corporate transportation with transparent pricing and zero surge charges. Set up your corporate account today and experience hassle-free business travel across Chennai and outstation destinations.</p>
               </div>
             </div>

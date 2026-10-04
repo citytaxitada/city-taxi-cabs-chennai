@@ -222,7 +222,7 @@ export const serviceNetworkContent = {
   },
 
   glossary: [
-    { term: "Dispatch Model", definition: "Single control-room allocation of a verified driver and vehicle to a confirmed booking." },
+    { term: "Dispatch Model", definition: "Allocation of a driver and vehicle to a confirmed booking." },
     { term: "Coverage Matrix", definition: "The mapping of a locality or district to the routes, airports and railway junctions it serves." },
     { term: "Corridor", definition: "A named travel axis — for example the OMR IT corridor or the ECR tourism corridor." },
     { term: "Reverse-Direction Route", definition: "A trip that begins outside Chennai and terminates inside the Chennai coverage zone." },
@@ -240,9 +240,9 @@ export const serviceNetworkContent = {
   workflow: [
     { step: "1. Enquiry", detail: "Customer submits a booking request via website, WhatsApp or phone." },
     { step: "2. Verification", detail: "Dispatch validates pickup locality, destination, vehicle class and timing." },
-    { step: "3. Allocation", detail: "A verified driver and vehicle are assigned from the shared fleet." },
+    { step: "3. Allocation", detail: "A driver and vehicle are assigned from the shared fleet." },
     { step: "4. Confirmation", detail: "Driver details, vehicle number and fare breakdown are shared on WhatsApp." },
-    { step: "5. Trip", detail: "GPS-tracked pickup, in-trip support and toll-inclusive fare execution." },
+    { step: "5. Trip", detail: "Pickup and fare details follow the confirmed booking." },
     { step: "6. Invoice", detail: "GST-compliant invoice and trip receipt issued after completion." },
   ],
 

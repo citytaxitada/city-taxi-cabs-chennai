@@ -309,7 +309,7 @@ const OneWayCabChennai = () => {
                     Our <strong>drop cab service from Chennai airport</strong> is designed with international travelers in mind. You can <strong>pre-book your taxi from overseas</strong> — simply share your flight details — flight monitoring is available for applicable pre-booked airport bookings. No confusion at the terminal, no language barriers with our English-speaking chauffeurs, and no surge pricing regardless of when your flight lands. We accept Visa, Mastercard, UPI, and cash — making payment seamless for visitors from the USA, UK, UAE, Singapore, and beyond.
                   </p>
                   <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-6">
-                    Whether you need a <strong>private car hire in Chennai</strong> for a business meeting in Bangalore or a comfortable ride to Pondicherry's French Quarter, our one-way pricing ensures you never pay for kilometres you don't travel. With GPS-tracked vehicles, 24/7 WhatsApp support accessible from any time zone, and a fleet of sanitized sedans and SUVs, City Cabs delivers airport-grade transfer quality at competitive local rates.
+                    Whether you need a <strong>private car hire in Chennai</strong> for a business meeting in Bangalore or a comfortable ride to Pondicherry's French Quarter, our one-way pricing ensures you never pay for kilometres you don't travel. Sedan and SUV options can be booked by WhatsApp, with fare details confirmed before travel.
                   </p>
                 </div>
 

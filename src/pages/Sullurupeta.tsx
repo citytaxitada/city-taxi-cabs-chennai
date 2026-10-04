@@ -75,7 +75,7 @@ const Sullurupeta = () => {
     },
     {
       q: "Are City Cabs safe for family travel — wife, parents, children — from Sullurupeta?",
-      a: "Absolutely. Every City Cabs vehicle on the Sullurupeta route is GPS-tracked, sanitised after each trip, and driven by police-verified chauffeurs trained in defensive driving. Child-seat requests, female co-passenger preference and senior-citizen assistance are honoured at no extra cost. Live trip-sharing with family is enabled by default.",
+      a: "Driver and vehicle details are shared before pickup after booking confirmation.",
     },
     {
       q: "Which cab models are available for Sullurupeta to Chennai Airport transfers?",
@@ -587,7 +587,7 @@ const Sullurupeta = () => {
               </CardHeader>
               <CardContent>
                 <p style={{ textAlign: "justify" }}>
-                  Every Sullurupeta City Cabs ride is engineered for family travel. Whether you are travelling with your wife, son, daughter, mother, father, in-laws or young children, our drivers are police-verified, our cars are sanitised after every trip, child seats are provided on request, and live trip-sharing keeps your loved ones updated in real time. Women co-passengers can request a senior chauffeur; senior citizens receive door-to-seat assistance at no extra cost.
+                  For family travel, share passenger count, luggage and any specific requirements before booking so the vehicle category can be confirmed.
                 </p>
               </CardContent>
             </Card>

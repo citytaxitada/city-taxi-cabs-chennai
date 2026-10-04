@@ -20,7 +20,7 @@ export const BUSINESS_SUPPORT = [
   "GST Invoice",
   "Corporate Billing",
   "Digital Payments",
-  "24×7 Dispatch",
+  "Advance Booking",
 ] as const;
 
 const entityRows = [
@@ -41,7 +41,7 @@ const ServicePromiseBlock = () => (
       <div className="text-center mb-10">
         <h2 className="text-3xl md:text-4xl font-bold mb-3">Why customers choose City Cabs Chennai</h2>
         <p className="text-base text-muted-foreground max-w-2xl mx-auto">
-          Every promise below is backed by a documented operating procedure — verifiable on the trip receipt, in the GST invoice, or via our 24×7 dispatch line.
+          Each item below describes a published booking or fare policy.
         </p>
       </div>
 

@@ -88,7 +88,7 @@ export interface RouteDetail {
 }
 
 const CITY_CABS_TRUST_NOTE = (destination: string) => 
-  `City Cabs Outstation provides pre-booked outstation cabs from Chennai to ${destination}. Our experienced drivers, well-maintained sedans, SUVs, and maxi cabs, combined with transparent pricing and 24/7 customer support, make us the preferred choice for Chennai airport taxi, one-way drop, and round trip services. Book your reliable Chennai cab today for a hassle-free journey with door-to-door pickup from anywhere in Chennai.`;
+  `City Cabs Outstation provides pre-booked outstation cabs from Chennai to ${destination}. Sedan, SUV and maxi cab options are available with transparent pricing for airport taxi, one-way drop and round-trip services. Book your reliable Chennai cab today for a hassle-free journey with door-to-door pickup from anywhere in Chennai.`;
 
 export const routeDetails: RouteDetail[] = [
   {

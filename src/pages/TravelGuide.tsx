@@ -474,7 +474,7 @@ const TravelGuide = () => {
                   <li>• <strong>Coverage:</strong> Shore Temple, Five Rathas, Arjuna's Penance + Main Kanchipuram temples</li>
                   <li>• <strong>Sedan Package:</strong> ₹6,500 - ₹7,500 (including all waiting time)</li>
                   <li>• <strong>SUV Package:</strong> ₹8,000 - ₹9,500 (for families and groups)</li>
-                  <li>• <strong>Includes:</strong> Experienced driver, fuel, parking, and flexible itinerary</li>
+                  <li>• <strong>Includes:</strong> Driver, fuel, parking, and flexible itinerary</li>
                   <li>• <strong>Best suited for:</strong> First-time visitors to Tamil Nadu, culture and history enthusiasts, photographers, and families</li>
                 </ul>
               </div>

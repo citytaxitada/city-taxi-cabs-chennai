@@ -306,7 +306,7 @@ const Locations = () => {
                 <p>
                   City Cabs Chennai provides reliable outstation taxi services across all major localities 
                   in Chennai. Whether you're in Anna Nagar, T. Nagar, Adyar, Velachery, OMR, or any other 
-                  neighborhood, our experienced drivers offer doorstep pickup for your convenience.
+                  neighborhood, doorstep pickup is available for your convenience.
                 </p>
                 <p>
                   Our Chennai cab service coverage extends to all zones - North Chennai, South Chennai, 
@@ -316,7 +316,7 @@ const Locations = () => {
                 </p>
                 <p>
                   Book your Chennai taxi online or call +91 8428297982 for instant confirmation. 
-                  Transparent pricing, verified drivers, and well-maintained vehicles - sedans, SUVs, 
+                  Transparent pricing and multiple vehicle options - sedans, SUVs, 
                   and Maxi Cabs available for all your travel needs.
                 </p>
               </div>

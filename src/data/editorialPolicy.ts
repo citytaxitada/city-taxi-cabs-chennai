@@ -51,7 +51,7 @@ export const editorialPolicy: EditorialPolicy = {
     },
     {
       name: "Operations Desk",
-      role: "24/7 dispatch team",
+      role: "dispatch team",
       responsibility:
         "Reports live route conditions (diversions, tolls, night restrictions) that feed route pages.",
     },
