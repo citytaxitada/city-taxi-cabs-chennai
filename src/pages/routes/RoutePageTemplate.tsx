@@ -425,7 +425,7 @@ const RoutePageTemplate = ({
                           <TableCell className="font-bold text-primary">₹{sedanFare}{published ? "" : "+"}</TableCell>
                         </TableRow>
                         <TableRow>
-                          <TableCell className="font-medium">{published ? "SUV (Ertiga, Rumion)" : "SUV (Innova, Crysta)"}</TableCell>
+                          <TableCell className="font-medium">{published ? "SUV (Ertiga, Rumion)" : "SUV (Innova, Ertiga, Rumion)"}</TableCell>
                           <TableCell>6 Passengers</TableCell>
                           <TableCell className="font-bold text-primary">₹{suvFare}{published ? "" : "+"}</TableCell>
                         </TableRow>

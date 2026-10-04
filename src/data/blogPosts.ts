@@ -527,7 +527,7 @@ export const blogPosts: BlogPost[] = [
       ] },
       { heading: 'How City Cabs Chennai gets you to Pondicherry safely', id: 'safe-cab', body: [
         'The ECR (East Coast Road) Chennai → Pondicherry run is 150 km and takes ~3.5 hours with a single coffee halt at Mamallapuram or Marakkanam. City Cabs has been running this route since 2014 with verified, background-checked drivers, GPS-tracked vehicles and a 24/7 dispatch desk on +91 84282 97982.',
-        'Fixed one-way fares with no hidden charges: Sedan (Dzire/Etios/Aura/Xcent) ₹3,000+; SUV (Ertiga/Innova/Rumion) ₹4,500; 12–14 seater Tempo Traveller ₹11,600. Tolls (~₹150) and driver bata (₹500–₹700 per overnight halt) are billed transparently — not bundled into a surge price.',
+        'Fixed one-way fares with no hidden charges: Sedan (Dzire/Etios/Aura/Xcent) ₹3,000+; SUV (Ertiga/Innova/Rumion) ₹4,500; 12+1 Tempo Traveller ₹11,600. Tolls (~₹150) and driver bata (₹500–₹700 per overnight halt) are billed transparently — not bundled into a surge price.',
         'Female travellers and families: female-passenger safe-drop confirmation call, child booster seat on request, live GPS share with up to 3 family members, and a "panic" hotline answered in under 60 seconds. We have driven thousands of solo women travellers and Krea/IFMR alumni weekenders on this corridor with a zero-incident record. Book a one-way drop, a round-trip with overnight halt, or a 2-day local package once you arrive in Pondy — City Cabs Chennai will take you there safely, on time and with the care that turns a trip into a memorable moment.',
       ] },
     ],
