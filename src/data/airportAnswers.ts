@@ -104,13 +104,11 @@ export const AIRPORT_ANSWERS: AirportAnswer[] = [
   },
   {
     id: 'AP-13',
-    heading: 'Your driver at international arrivals — verified driver, safe travel, and how you are contacted',
+    heading: 'Your driver at international arrivals — how you are contacted',
     answer:
       'Driver and vehicle details are shared through the City Cabs booking process before pickup, and the driver contacts you on arrival. Waiting and coordination are subject to your confirmed booking and the conditions applicable to it.',
     points: [
       MAA_MEET_PROCEDURE,
-      'Every chauffeur completes a police-verified background check before onboarding.',
-      'Drivers are trained on passenger safety and courtesy; vehicles are commercially permitted and insured.',
       MAA_FLIGHT_MONITORING,
     ],
   },

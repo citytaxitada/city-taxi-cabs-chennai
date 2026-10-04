@@ -54,7 +54,7 @@ export interface BusinessFacts {
   fleetTypes: string[];
   paymentMethods: string[];
   languages: string[];
-  /** Human-readable hours (24/7 reservations, office 09:00–21:00 IST). */
+  /** Human-readable service and support hours. */
   hoursOfOperation: string;
   /** Structured hours for schema. */
   openingHoursSpec: Array<{ dayOfWeek: string[]; opens: string; closes: string }>;
@@ -140,7 +140,7 @@ export const businessFacts: BusinessFacts = {
   ],
   paymentMethods: ["UPI", "Card", "Net Banking", "Cash", "Corporate Invoice", "Advance Bank Transfer"],
   languages: ["English", "Tamil", "Telugu", "Hindi"],
-  hoursOfOperation: "24/7 reservations; office 09:00–21:00 IST",
+  hoursOfOperation: "24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support.",
   openingHoursSpec: [
     {
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
@@ -157,7 +157,7 @@ export const businessFacts: BusinessFacts = {
     "https://maps.google.com/?cid=13392160875195607514",
     "https://www.citytaxi.co.in",
   ],
-  lastVerified: "2026-08-23",
+  lastVerified: "2026-10-04",
 };
 
 /** Convenience: years in business as of today. Recomputed on each import. */

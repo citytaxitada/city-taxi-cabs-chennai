@@ -16,10 +16,9 @@ const RATING_LABEL = GOOGLE_RATING_LABEL;
 const badges: Array<{ icon: typeof Star; label: string; sub: string; source: string }> = [
   { icon: Star,          label: RATING_LABEL,          sub: `Google Business Profile · ${GOOGLE_RATING.reviewCount} reviews`, source: "GOOGLE_RATING" },
   { icon: Users,         label: `Since ${businessFacts.founded}`, sub: "Chennai office · Anna Nagar", source: "businessFacts.founded" },
-  { icon: ShieldCheck,   label: "Verified Drivers",     sub: "Police-checked · GPS tracked",     source: "eeatFacts.safetySops" },
   { icon: IndianRupee,   label: "Fixed Fare",           sub: "No hidden charges",                source: "pricing.ts" },
   { icon: MessageCircle, label: "WhatsApp Confirmation", sub: "Driver details before pickup",    source: "businessFacts.whatsappE164" },
-  { icon: Clock,         label: "24×7 Dispatch",        sub: businessFacts.hoursOfOperation.split(";")[0], source: "businessFacts.hoursOfOperation" },
+  { icon: Clock,         label: "Advance Booking",      sub: businessFacts.hoursOfOperation, source: "businessFacts.hoursOfOperation" },
   { icon: Receipt,       label: "GST Invoice Available", sub: eeatFacts.gstRegistered ? "For corporate & personal" : "", source: "eeatFacts.gstRegistered" },
 ];
 

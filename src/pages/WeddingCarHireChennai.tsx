@@ -24,7 +24,7 @@ const WeddingCarHireChennai = () => {
     { question: "Can you provide guest transport for weddings?", answer: "Yes! We offer Tempo Travellers (12+1 standard; 18+1 and 24+1 on demand) for wedding guest pickup and drop. Coordinated transport for multiple pickup points. Tempo Traveller round trips are ₹24/km." },
     { question: "Do you decorate the wedding car?", answer: "Yes, we offer flower decoration packages for wedding cars. Roses, jasmine, and ribbon decoration options. Basic decoration is complimentary; premium floral decoration available at ₹2,000 extra." },
     { question: "Can I book wedding cars for multiple days?", answer: "Absolutely! Multi-day packages available for engagement, wedding day, and reception. Special rates for 2-3 day bookings. Contact us for custom wedding transport packages." },
-    { question: "What luxury cars are available for weddings?", answer: "Innova Crysta, Toyota Fortuner, Mercedes C-Class, Mercedes E-Class, BMW 5 Series, and Toyota Vellfire. All vehicles come chauffeur-driven with professional, uniformed drivers." },
+    { question: "What luxury cars are available for weddings?", answer: "Innova Crysta, Toyota Fortuner, Mercedes-Benz C-Class, Mercedes-Benz E-Class, and Toyota Vellfire. All vehicles come chauffeur-driven with chauffeur-driven service." },
   ];
 
   const schema = useMemo(() => ({
@@ -108,7 +108,7 @@ const WeddingCarHireChennai = () => {
             <div className="container mx-auto px-4 max-w-4xl">
               <h2 className="text-2xl md:text-3xl font-bold mb-6">Complete Wedding Transport Solutions in Chennai</h2>
               <div className="space-y-4 text-muted-foreground leading-relaxed">
-                <p>Your wedding day deserves the perfect ride. City Cabs Chennai offers premium wedding car hire services with beautifully decorated vehicles for the bride, groom, and family. From elegant Innova Crysta and rugged Fortuner to ultra-luxury Mercedes and BMW, our wedding fleet ensures your special day is memorable. Every wedding car comes with a professional, uniformed chauffeur and complimentary basic flower decoration.</p>
+                <p>Your wedding day deserves the perfect ride. City Cabs Chennai offers premium wedding car hire services with beautifully decorated vehicles for the bride, groom, and family. From elegant Innova Crysta and rugged Fortuner to Mercedes-Benz C-Class and Mercedes-Benz E-Class, our wedding fleet ensures your special day is memorable. Every wedding car comes with a professional, uniformed chauffeur and complimentary basic flower decoration.</p>
                 <p>Beyond the main wedding car, we provide comprehensive guest transport solutions. Our tempo travellers and mini buses can handle large guest groups with coordinated pickups from multiple locations — hotels, railway stations, and airports. We work closely with wedding planners and event managers to ensure seamless transport logistics for engagement ceremonies, wedding functions, reception events, and post-wedding outstation trips.</p>
                 <p>Book your wedding car hire in Chennai well in advance, especially during wedding season (April-June, November-February). NRI families can pre-book the entire wedding transport package online. We offer multi-day packages covering engagement, mehendi, wedding, and reception at discounted rates. Call +91 84282 97982 for a custom wedding transport quotation tailored to your requirements.</p>
               </div>

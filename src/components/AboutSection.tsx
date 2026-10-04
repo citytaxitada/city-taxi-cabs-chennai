@@ -16,8 +16,7 @@ const AboutSection = () => {
                 <p className="text-muted-foreground text-justify">
                   Our outstation cab booking service is designed to provide you with a seamless travel experience. Whether you're 
                   planning a trip from Chennai to Pondicherry, Bangalore, Tirupati, or any other destination, we offer competitive 
-                  rates and well-maintained vehicles. Our professional drivers are experienced, courteous, and familiar with all 
-                  major routes in South India, ensuring your journey is safe and comfortable.
+                  rates and a range of vehicle options. Route and pickup details are confirmed before travel.
                 </p>
               </div>
               <div>
@@ -25,7 +24,7 @@ const AboutSection = () => {
                 <p className="text-muted-foreground text-justify">
                   We specialize in various cab services including one-way taxi service, round-trip bookings, airport transfers, 
                   corporate travel solutions, and wedding car rentals. Our fleet includes sedans, SUVs, and luxury vehicles to 
-                  suit every budget and requirement. With transparent pricing, no hidden charges, and 24/7 customer support, 
+                  suit every budget and requirement. With transparent pricing and advance booking, 
                   we make your travel planning hassle-free.
                 </p>
               </div>
@@ -37,7 +36,7 @@ const AboutSection = () => {
                   <Car className="h-10 w-10 text-primary mx-auto mb-3" />
                   <p className="font-semibold mb-2">Modern Fleet</p>
                   <p className="text-sm text-muted-foreground">
-                    Well-maintained vehicles with GPS tracking
+                    Sedan, SUV and group options
                   </p>
                 </CardContent>
               </Card>
@@ -45,9 +44,9 @@ const AboutSection = () => {
               <Card className="border-primary/20">
                 <CardContent className="pt-6 text-center">
                   <Shield className="h-10 w-10 text-primary mx-auto mb-3" />
-                  <p className="font-semibold mb-2">Safe Travel</p>
+                  <p className="font-semibold mb-2">Booking Details</p>
                   <p className="text-sm text-muted-foreground">
-                    Verified drivers and comprehensive insurance
+                    Driver and vehicle details shared before pickup
                   </p>
                 </CardContent>
               </Card>
@@ -55,9 +54,9 @@ const AboutSection = () => {
               <Card className="border-primary/20">
                 <CardContent className="pt-6 text-center">
                   <Clock className="h-10 w-10 text-primary mx-auto mb-3" />
-                  <p className="font-semibold mb-2">24/7 Availability</p>
+                  <p className="font-semibold mb-2">Advance Booking</p>
                   <p className="text-sm text-muted-foreground">
-                    Round-the-clock booking and support
+                    24/7 service on advance booking
                   </p>
                 </CardContent>
               </Card>

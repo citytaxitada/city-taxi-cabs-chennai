@@ -2,15 +2,13 @@ import { Check } from "lucide-react";
 
 /**
  * Homepage hero value strip — reviewer-ordered by customer priority:
- * Fixed Fare → Verified Drivers → WhatsApp Confirmation → Flight Monitoring
- * → 24×7 Dispatch → Instant Booking.
+ * Fixed Fare → WhatsApp Confirmation → Flight Monitoring → Advance Booking → Instant Booking.
  *
  * Every pill maps to a claim already published in a single source of truth:
  * - Fixed Fare / No Hidden Charges → src/lib/pricing.ts (transparent per-km + fixed operational margin)
- * - Verified Drivers               → src/data/eeatFacts.ts (safetySops)
  * - WhatsApp Confirmation          → src/data/businessFacts.ts (whatsappE164)
  * - Flight Monitoring              → src/data/eeatFacts.ts (airportPickupSops)
- * - 24×7 Dispatch                  → src/data/businessFacts.ts (hoursOfOperation)
+ * - Advance Booking                → src/data/businessFacts.ts (hoursOfOperation)
  * - Instant Booking                → HeroBookingPanel (booking widget)
  *
  * Pure CSS pills, no JS, no images. Rendered above the booking panel so it
@@ -19,10 +17,9 @@ import { Check } from "lucide-react";
 
 export const HERO_VALUE_PILLS = [
   "Fixed Fare",
-  "Verified Drivers",
   "WhatsApp Confirmation",
   "Flight Monitoring",
-  "24×7 Dispatch",
+  "Advance Booking",
   "Instant Booking",
 ] as const;
 
