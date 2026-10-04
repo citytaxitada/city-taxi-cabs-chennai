@@ -365,7 +365,7 @@ export default function About() {
                       <div className="p-4 bg-primary/10 rounded-full">
                         <Users className="h-8 w-8 text-primary" />
                       </div>
-                      <h3 className="text-xl font-semibold">Professional Drivers</h3>
+                      <h3 className="text-xl font-semibold">Pre-Pickup Details</h3>
                       <p className="text-muted-foreground text-justify">
                         Driver and vehicle details are shared before pickup after confirmation.
                       </p>
