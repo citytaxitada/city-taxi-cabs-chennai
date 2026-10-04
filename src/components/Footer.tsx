@@ -81,7 +81,7 @@ const Footer = () => {
               <span className="text-secondary">Chennai</span>
             </p>
             <p className="text-xs text-muted-foreground mt-1 max-w-md">
-              Chennai's most trusted outstation cab service. Safe, comfortable, and affordable rides across Tamil Nadu.
+              Outstation, airport and one-way cabs from Chennai across Tamil Nadu, Andhra Pradesh, Karnataka and Puducherry.
             </p>
           </div>
           <nav className="flex gap-2" aria-label="Social media links">
@@ -317,7 +317,6 @@ const Footer = () => {
         {/* Copyright */}
         <div className="pt-3 text-center text-xs text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} City Cabs Chennai. All rights reserved.</p>
-          <p className="mt-1">Trusted by 10,000+ customers across Tamil Nadu</p>
         </div>
       </div>
     </footer>;

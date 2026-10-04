@@ -61,7 +61,7 @@ export const ROUTES_INTRO_SEGMENTS: ReadonlyArray<{ t: string; b?: boolean }> = 
   { t: 'Chennai airport taxi', b: true },
   { t: ' or ' },
   { t: 'one-way drop cab', b: true },
-  { t: " today and experience hassle-free travel with Chennai's most trusted " },
+  { t: " today with City Cabs Chennai for " },
   { t: 'outstation cab booking', b: true },
   { t: ' service. All our drivers are verified, speak multiple languages, and ensure your journey is smooth from door-to-door pickup to safe drop-off at your destination.' },
 ];

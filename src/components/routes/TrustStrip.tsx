@@ -8,7 +8,7 @@ import { GOOGLE_RATING_LABEL } from "@/config/ratingConfig";
  */
 const TrustStrip = () => {
   const items = [
-    { icon: Users, label: "10,000+ Verified Trips" },
+    { icon: Users, label: "Chennai office · Anna Nagar" },
     { icon: Star, label: GOOGLE_RATING_LABEL },
     { icon: ShieldCheck, label: "TN Tourist Permit · Since 2015" },
     { icon: BadgeCheck, label: "GST-Registered · GPS Tracked" },
