@@ -64,7 +64,7 @@ const Shop = () => {
   {
    icon: Car,
    title: "Luxury Car Rental",
-   desc: "BMW, Mercedes, Audi, Innova Crysta with chauffeur for weddings, executive transfers and special occasions.",
+   desc: "Mercedes-Benz C-Class, Mercedes-Benz E-Class and Innova Crysta with chauffeur for weddings, executive transfers and special occasions.",
    href: "/luxury-car-rental-chennai",
    cta: "Browse Luxury Fleet",
   },

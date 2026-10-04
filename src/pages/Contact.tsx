@@ -718,7 +718,7 @@ export default function Contact() {
           <CardTitle className="text-base text-primary">Safety First</CardTitle>
          </CardHeader>
          <CardContent className="p-6 pt-0 text-sm text-muted-foreground text-justify">
-          Police-verified, drivers. Every vehicle in real time. 24/7 emergency helpline and SOS support for women and solo travellers.
+          Driver and vehicle details are shared before pickup after confirmation. 24/7 service on advance booking; human support is available 05:00–22:00 and AI support 22:01–04:59.
          </CardContent>
         </Card>
         <Card className="brand-border-card rounded-lg">

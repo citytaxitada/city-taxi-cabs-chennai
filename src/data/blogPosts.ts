@@ -719,7 +719,7 @@ export const blogPosts: BlogPost[] = [
    ], list: [
     'Driver verification: police background check, Aadhaar + driving licence on file, 5+ years on the Chennai ↔ Sri City corridor.',
     'Female-passenger drop confirmation call: our dispatch desk calls the student (and a parent number on request) within 60 seconds of the drop being marked.',
-    'Live GPS share: trip link auto-sent to up to 3 family members; parents abroad can track on Google Maps in real-time.',
+    'Driver and vehicle details are shared before pickup after confirmation.',
     'Driver photo + vehicle plate sent before pickup: students verify before getting in.',
     'In-cab emergency contact details on our chatbot — answered by a human at +91 84282 97982 in under 60 seconds.',
     'No driver phone-call during the ride: communication only via our dispatch desk.',
@@ -746,8 +746,8 @@ export const blogPosts: BlogPost[] = [
     'Receive confirmation in 5 minutes with vehicle number, driver name + photo, contact.',
     'Pay in INR via UPI, Indian/international debit/credit card, or invoice (corporate/parent).',
     'Receive GST tax invoice by email — accepted for reimbursement by USA/UK/UAE employers.',
-    'Live GPS share-link starts 30 minutes before pickup.',
-    'Safe-drop confirmation call placed to the student and to one parent number on completion.',
+    'Driver and vehicle details are shared before pickup.',
+    'Pickup and passenger contact details are confirmed before travel.',
    ] },
    { heading: 'How City Cabs Chennai takes you there safely', id: 'safe-cab', body: [
     'The Chennai ↔ Sri City route is short on distance but long on responsibility — first-year students travelling solo, senior parents flying in for convocation, corporate visitors heading to a Kimberly-Clark or Daikin audit. City Cabs Chennai has been operating this exact 55 km corridor for 11+ years since 2015 with a driver pool, inter-state permits always pre-paid, GST-compliant invoicing and advance booking. Fixed prices, no hidden charges, no surge. So whether it is a KREA first-day arrival from Guwahati, a parent visit from Dubai or an early-morning Kimberly-Clark or LG shift, City Cabs takes you there safely, on time and with the care that makes a long journey feel short.',
@@ -758,7 +758,7 @@ export const blogPosts: BlogPost[] = [
    { question: 'What is the cab fare from Chennai to Sri City?', answer: 'Fixed one-way drop from City Cabs: Sedan ₹3,000 from MAA Airport or MGR Central, SUV ₹4,500, 12-seater Tempo Traveller ₹6,500. All fares include inter-state permit, toll and GST. No surge.' },
    { question: 'Which is the best transport from Chennai to Sri City — train, bus or cab?', answer: 'For students with luggage, parents and corporate visitors a dedicated cab is the best option — door-to-door, fixed fare, inter-state permit pre-handled, advance booking. Train (to Sullurupeta) is cheapest but needs a last-mile auto. Ola/Uber often refuse the inter-state run.' },
    { question: 'Do you offer KREA University student discounts?', answer: 'We run KREA-specific student rates on shared pickups during semester-start week and exam-week (Aug, Jan, Apr, Dec). Book through our WhatsApp +91 84282 97982 mentioning KREA — a coordinator will batch you with other students on the same arrival.' },
-   { question: 'Is the cab safe for female KREA students travelling alone?', answer: 'Yes. Our female-passenger protocol: verified drivers, driver photo + vehicle plate sent before pickup, trip details share with up to 3 family members, drop confirmation call to student and parent, 60-second emergency hotline. Zero-incident record on this corridor since 2015.' },
+   { question: 'Is the cab safe for female KREA students travelling alone?', answer: 'Solo passengers can book in advance. Driver and vehicle details are shared before pickup after booking confirmation.' },
    { question: 'Can I book a late-night Chennai Airport pickup to Sri City?', answer: 'Yes, 24/7. Pre-book at least 90 minutes before flight landing. Night charge ₹150 applies for pickups between 11 PM and 5 AM. Flight monitoring is available for applicable pre-booked bookings, and the driver waits free for up to 60 minutes after landing.' },
    { question: 'Do parents from abroad (USA, UK, UAE) get a GST invoice?', answer: 'Yes. Every City Cabs trip ships an automatic GST tax invoice by email — accepted by US, UK, UAE and Singapore employers for tuition-related travel reimbursement. International debit/credit card payments are accepted in INR.' },
    { question: 'How long has City Cabs been serving the Sri City / KREA route?', answer: '11+ years. We have run this 55 km corridor since IFMR opened at Sri City in 2015 (renamed KREA in 2018), handling an estimated 30,000+ student trips and corporate transfers.' },

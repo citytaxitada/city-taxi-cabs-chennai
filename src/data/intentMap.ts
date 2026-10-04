@@ -66,7 +66,7 @@ export const intentMap: IntentEntry[] = [
   intent: "Transactional",
   serviceType: "PremiumChauffeurService",
   uniqueOpening:
-   "Chauffeur-driven luxury sedans and SUVs — Mercedes, BMW, Innova Crysta, Toyota Camry — for Chennai weddings, VIP transfers and corporate roadshows.",
+   "Chauffeur-driven premium vehicles — Mercedes-Benz C-Class, Mercedes-Benz E-Class and Toyota Innova Crysta — for Chennai weddings, executive transfers and corporate roadshows.",
   primaryQuery: "luxury car rental chennai",
   h1Hint: "Luxury Car Rental Chennai — Chauffeur-Driven Premium Fleet",
  },
