@@ -14,34 +14,34 @@ import { eeatFacts } from "@/data/eeatFacts";
 const RATING_LABEL = GOOGLE_RATING_LABEL;
 
 const badges: Array<{ icon: typeof Star; label: string; sub: string; source: string }> = [
-  { icon: Star,          label: RATING_LABEL,          sub: `Google Business Profile · ${GOOGLE_RATING.reviewCount} reviews`, source: "GOOGLE_RATING" },
-  { icon: Users,         label: `Since ${businessFacts.founded}`, sub: "Chennai office · Anna Nagar", source: "businessFacts.founded" },
-  { icon: IndianRupee,   label: "Fixed Fare",           sub: "No hidden charges",                source: "pricing.ts" },
-  { icon: MessageCircle, label: "WhatsApp Confirmation", sub: "Driver details before pickup",    source: "businessFacts.whatsappE164" },
-  { icon: Clock,         label: "Advance Booking",      sub: businessFacts.hoursOfOperation, source: "businessFacts.hoursOfOperation" },
-  { icon: Receipt,       label: "GST Invoice Available", sub: eeatFacts.gstRegistered ? "For corporate & personal" : "", source: "eeatFacts.gstRegistered" },
+ { icon: Star,     label: RATING_LABEL,     sub: `Google Business Profile · ${GOOGLE_RATING.reviewCount} reviews`, source: "GOOGLE_RATING" },
+ { icon: Users,     label: `Since ${businessFacts.founded}`, sub: "Chennai office · Anna Nagar", source: "businessFacts.founded" },
+ { icon: IndianRupee,  label: "Fixed Fare",      sub: "No hidden charges",        source: "pricing.ts" },
+ { icon: MessageCircle, label: "WhatsApp Confirmation", sub: "Driver details before pickup",  source: "businessFacts.whatsappE164" },
+ { icon: Clock,     label: "Advance Booking",   sub: businessFacts.hoursOfOperation, source: "businessFacts.hoursOfOperation" },
+ { icon: Receipt,    label: "GST Invoice Available", sub: eeatFacts.gstRegistered ? "For corporate & personal" : "", source: "eeatFacts.gstRegistered" },
 ];
 
 const ProductTrustBar = () => (
-  <section
-    id="product-trust-bar"
-    aria-label="Trust signals"
-    className="border-y bg-muted/40"
-  >
-    <div className="container px-4 py-4">
-      <ul className="flex flex-wrap items-stretch justify-center gap-x-6 gap-y-3">
-        {badges.map(({ icon: Icon, label, sub }) => (
-          <li key={label} className="flex items-start gap-2 min-w-[150px]">
-            <Icon className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" aria-hidden="true" />
-            <div className="leading-tight">
-              <p className="text-sm font-semibold text-foreground">{label}</p>
-              {sub ? <p className="text-[11px] text-muted-foreground">{sub}</p> : null}
-            </div>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
+ <section
+  id="product-trust-bar"
+  aria-label="Trust signals"
+  className="border-y bg-muted/40"
+ >
+  <div className="container px-4 py-4">
+   <ul className="flex flex-wrap items-stretch justify-center gap-x-6 gap-y-3">
+    {badges.map(({ icon: Icon, label, sub }) => (
+     <li key={label} className="flex items-start gap-2 min-w-[150px]">
+      <Icon className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" aria-hidden="true" />
+      <div className="leading-tight">
+       <p className="text-sm font-semibold text-foreground">{label}</p>
+       {sub ? <p className="text-[11px] text-muted-foreground">{sub}</p> : null}
+      </div>
+     </li>
+    ))}
+   </ul>
+  </div>
+ </section>
 );
 
 export default ProductTrustBar;

@@ -30,13 +30,13 @@
  * together.
  */
 export const GOOGLE_RATING = {
-  /** Average star rating shown on the Google Business Profile. */
-  ratingValue: "4.8",
-  bestRating: "5",
-  /** Number of Google reviews on the profile. */
-  reviewCount: 76,
-  /** ISO date this claim was last verified against the live GBP. */
-  lastVerified: "2026-08-18",
+ /** Average star rating shown on the Google Business Profile. */
+ ratingValue: "4.8",
+ bestRating: "5",
+ /** Number of Google reviews on the profile. */
+ reviewCount: 76,
+ /** ISO date this claim was last verified against the live GBP. */
+ lastVerified: "2026-08-18",
 } as const;
 
 /** Compact trust-bar label, e.g. "4.8★ on Google · 76 reviews". */

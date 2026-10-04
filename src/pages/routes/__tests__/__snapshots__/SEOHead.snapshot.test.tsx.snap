@@ -2,75 +2,75 @@
 
 exports[`SEOHead — full meta snapshots for sample dynamic routes > snapshot for chennai-to-hosur-taxi 1`] = `
 {
-  "canonicalCount": 1,
-  "canonicalFirst": "https://cabschennai.in/chennai-to-hosur-taxi",
-  "descriptionStartsWith": "Chennai to Hosur cab ₹5,200 • 305 km 5.5",
-  "hasOg": true,
-  "hasTwitter": true,
-  "ogImage": "https://cabschennai.in/og-image.jpg",
-  "robots": null,
-  "title": "Chennai to Hosur Taxi ₹5,200 | 24/7 One Way Cab",
-  "twitterCard": "summary_large_image",
-  "twitterImage": "https://cabschennai.in/og-image.jpg",
+ "canonicalCount": 1,
+ "canonicalFirst": "https://cabschennai.in/chennai-to-hosur-taxi",
+ "descriptionStartsWith": "Chennai to Hosur cab ₹5,200 • 305 km 5.5",
+ "hasOg": true,
+ "hasTwitter": true,
+ "ogImage": "https://cabschennai.in/og-image.jpg",
+ "robots": null,
+ "title": "Chennai to Hosur Taxi ₹5,200 | 24/7 One Way Cab",
+ "twitterCard": "summary_large_image",
+ "twitterImage": "https://cabschennai.in/og-image.jpg",
 }
 `;
 
 exports[`SEOHead — full meta snapshots for sample dynamic routes > snapshot for chennai-to-kanyakumari-taxi 1`] = `
 {
-  "canonicalCount": 1,
-  "canonicalFirst": "https://cabschennai.in/chennai-to-kanyakumari-taxi",
-  "descriptionStartsWith": "Chennai to Kanyakumari cab ₹12,500 • 700",
-  "hasOg": true,
-  "hasTwitter": true,
-  "ogImage": "https://cabschennai.in/og-image.jpg",
-  "robots": null,
-  "title": "Chennai to Kanyakumari Taxi ₹12,500 | 24/7 One Way Cab",
-  "twitterCard": "summary_large_image",
-  "twitterImage": "https://cabschennai.in/og-image.jpg",
+ "canonicalCount": 1,
+ "canonicalFirst": "https://cabschennai.in/chennai-to-kanyakumari-taxi",
+ "descriptionStartsWith": "Chennai to Kanyakumari cab ₹12,500 • 700",
+ "hasOg": true,
+ "hasTwitter": true,
+ "ogImage": "https://cabschennai.in/og-image.jpg",
+ "robots": null,
+ "title": "Chennai to Kanyakumari Taxi ₹12,500 | 24/7 One Way Cab",
+ "twitterCard": "summary_large_image",
+ "twitterImage": "https://cabschennai.in/og-image.jpg",
 }
 `;
 
 exports[`SEOHead — full meta snapshots for sample dynamic routes > snapshot for chennai-to-mahabalipuram-taxi 1`] = `
 {
-  "canonicalCount": 1,
-  "canonicalFirst": "https://cabschennai.in/chennai-to-mahabalipuram-taxi",
-  "descriptionStartsWith": "Chennai to Mahabalipuram cab ₹1,800 • 60",
-  "hasOg": true,
-  "hasTwitter": true,
-  "ogImage": "https://cabschennai.in/og-image.jpg",
-  "robots": null,
-  "title": "Chennai to Mahabalipuram Taxi ₹1,800 | 24/7 One Way Cab",
-  "twitterCard": "summary_large_image",
-  "twitterImage": "https://cabschennai.in/og-image.jpg",
+ "canonicalCount": 1,
+ "canonicalFirst": "https://cabschennai.in/chennai-to-mahabalipuram-taxi",
+ "descriptionStartsWith": "Chennai to Mahabalipuram cab ₹1,800 • 60",
+ "hasOg": true,
+ "hasTwitter": true,
+ "ogImage": "https://cabschennai.in/og-image.jpg",
+ "robots": null,
+ "title": "Chennai to Mahabalipuram Taxi ₹1,800 | 24/7 One Way Cab",
+ "twitterCard": "summary_large_image",
+ "twitterImage": "https://cabschennai.in/og-image.jpg",
 }
 `;
 
 exports[`SEOHead — full meta snapshots for sample dynamic routes > snapshot for chennai-to-ooty-taxi 1`] = `
 {
-  "canonicalCount": 1,
-  "canonicalFirst": "https://cabschennai.in/chennai-to-ooty-taxi",
-  "descriptionStartsWith": "Chennai to Ooty cab ₹10,000 • 560 km 9 h",
-  "hasOg": true,
-  "hasTwitter": true,
-  "ogImage": "https://cabschennai.in/og-image.jpg",
-  "robots": null,
-  "title": "Chennai to Ooty Taxi ₹10,000 | 24/7 One Way Cab",
-  "twitterCard": "summary_large_image",
-  "twitterImage": "https://cabschennai.in/og-image.jpg",
+ "canonicalCount": 1,
+ "canonicalFirst": "https://cabschennai.in/chennai-to-ooty-taxi",
+ "descriptionStartsWith": "Chennai to Ooty cab ₹10,000 • 560 km 9 h",
+ "hasOg": true,
+ "hasTwitter": true,
+ "ogImage": "https://cabschennai.in/og-image.jpg",
+ "robots": null,
+ "title": "Chennai to Ooty Taxi ₹10,000 | 24/7 One Way Cab",
+ "twitterCard": "summary_large_image",
+ "twitterImage": "https://cabschennai.in/og-image.jpg",
 }
 `;
 
 exports[`SEOHead — full meta snapshots for sample dynamic routes > snapshot for chennai-to-vellore-taxi 1`] = `
 {
-  "canonicalCount": 1,
-  "canonicalFirst": "https://cabschennai.in/chennai-to-vellore-taxi",
-  "descriptionStartsWith": "Chennai to Vellore cab ₹2,500 • 140 km 3",
-  "hasOg": true,
-  "hasTwitter": true,
-  "ogImage": "https://cabschennai.in/og-image.jpg",
-  "robots": null,
-  "title": "Chennai to Vellore Taxi ₹2,500 | 24/7 One Way Cab",
-  "twitterCard": "summary_large_image",
-  "twitterImage": "https://cabschennai.in/og-image.jpg",
+ "canonicalCount": 1,
+ "canonicalFirst": "https://cabschennai.in/chennai-to-vellore-taxi",
+ "descriptionStartsWith": "Chennai to Vellore cab ₹2,500 • 140 km 3",
+ "hasOg": true,
+ "hasTwitter": true,
+ "ogImage": "https://cabschennai.in/og-image.jpg",
+ "robots": null,
+ "title": "Chennai to Vellore Taxi ₹2,500 | 24/7 One Way Cab",
+ "twitterCard": "summary_large_image",
+ "twitterImage": "https://cabschennai.in/og-image.jpg",
 }
 `;

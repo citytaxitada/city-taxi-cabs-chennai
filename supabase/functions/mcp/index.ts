@@ -2843,7 +2843,7 @@ var editorialPolicy = {
     },
     {
       name: "Operations Desk",
-      role: "24/7 dispatch team",
+      role: "advance booking team",
       responsibility: "Reports live route conditions (diversions, tolls, night restrictions) that feed route pages."
     },
     {

@@ -18,12 +18,12 @@ import { businessFacts } from "@/data/businessFacts";
 export const GBP_CID_URL = "https://maps.google.com/?cid=13392160875195607514";
 
 export interface GbpBusinessOptions {
-  /** Schema @id (page-scoped). Defaults to the sitewide LocalBusiness id. */
-  id?: string;
-  /** Extra areaServed nodes (e.g. Airport, City) to merge with defaults. */
-  areaServed?: object[];
-  /** Additional @type entries (defaults include LocalBusiness + TaxiService). */
-  additionalTypes?: string[];
+ /** Schema @id (page-scoped). Defaults to the sitewide LocalBusiness id. */
+ id?: string;
+ /** Extra areaServed nodes (e.g. Airport, City) to merge with defaults. */
+ areaServed?: object[];
+ /** Additional @type entries (defaults include LocalBusiness + TaxiService). */
+ additionalTypes?: string[];
 }
 
 /**
@@ -32,55 +32,55 @@ export interface GbpBusinessOptions {
  * hasMap (GBP CID), sameAs (with CID), areaServed.
  */
 export function buildGbpLocalBusiness(opts: GbpBusinessOptions = {}) {
-  const hq = businessFacts.headquarters;
-  const sameAs = Array.from(new Set([...businessFacts.sameAs, GBP_CID_URL]));
+ const hq = businessFacts.headquarters;
+ const sameAs = Array.from(new Set([...businessFacts.sameAs, GBP_CID_URL]));
 
-  return {
-    "@type": ["LocalBusiness", "TaxiService", ...(opts.additionalTypes ?? [])],
-    "@id": opts.id ?? "https://cabschennai.in/#localbusiness",
-    name: businessFacts.legalName,
-    image: "https://cabschennai.in/city-cabs-logo-new.webp",
-    logo: "https://cabschennai.in/city-cabs-logo-new.webp",
-    url: businessFacts.website,
-    telephone: businessFacts.phoneE164,
-    email: businessFacts.email,
-    priceRange: "₹₹",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: hq.street,
-      addressLocality: hq.city,
-      addressRegion: hq.state,
-      postalCode: hq.pincode,
-      addressCountry: hq.country,
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: hq.latitude,
-      longitude: hq.longitude,
-    },
-    hasMap: GBP_CID_URL,
-    openingHoursSpecification: businessFacts.openingHoursSpec.map((s) => ({
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: s.dayOfWeek,
-      opens: s.opens,
-      closes: s.closes,
-    })),
-    areaServed: [
-      { "@type": "City", name: "Chennai" },
-      {
-        "@type": "Airport",
-        name: "Chennai International Airport",
-        iataCode: "MAA",
-      },
-      { "@type": "State", name: "Tamil Nadu" },
-      ...(opts.areaServed ?? []),
-    ],
-    knowsLanguage: businessFacts.languages,
-    paymentAccepted: businessFacts.paymentMethods.join(", "),
-    currenciesAccepted: "INR",
-    sameAs,
-    // No aggregateRating: the 4.8 / 76 rating lives on the Google Business
-    // Profile (third-party), so it is shown as visible copy only and must
-    // not be emitted as self-serving review markup.
-  };
+ return {
+  "@type": ["LocalBusiness", "TaxiService", ...(opts.additionalTypes ?? [])],
+  "@id": opts.id ?? "https://cabschennai.in/#localbusiness",
+  name: businessFacts.legalName,
+  image: "https://cabschennai.in/city-cabs-logo-new.webp",
+  logo: "https://cabschennai.in/city-cabs-logo-new.webp",
+  url: businessFacts.website,
+  telephone: businessFacts.phoneE164,
+  email: businessFacts.email,
+  priceRange: "₹₹",
+  address: {
+   "@type": "PostalAddress",
+   streetAddress: hq.street,
+   addressLocality: hq.city,
+   addressRegion: hq.state,
+   postalCode: hq.pincode,
+   addressCountry: hq.country,
+  },
+  geo: {
+   "@type": "GeoCoordinates",
+   latitude: hq.latitude,
+   longitude: hq.longitude,
+  },
+  hasMap: GBP_CID_URL,
+  openingHoursSpecification: businessFacts.openingHoursSpec.map((s) => ({
+   "@type": "OpeningHoursSpecification",
+   dayOfWeek: s.dayOfWeek,
+   opens: s.opens,
+   closes: s.closes,
+  })),
+  areaServed: [
+   { "@type": "City", name: "Chennai" },
+   {
+    "@type": "Airport",
+    name: "Chennai International Airport",
+    iataCode: "MAA",
+   },
+   { "@type": "State", name: "Tamil Nadu" },
+   ...(opts.areaServed ?? []),
+  ],
+  knowsLanguage: businessFacts.languages,
+  paymentAccepted: businessFacts.paymentMethods.join(", "),
+  currenciesAccepted: "INR",
+  sameAs,
+  // No aggregateRating: the 4.8 / 76 rating lives on the Google Business
+  // Profile (third-party), so it is shown as visible copy only and must
+  // not be emitted as self-serving review markup.
+ };
 }

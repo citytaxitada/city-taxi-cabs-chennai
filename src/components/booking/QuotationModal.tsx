@@ -17,437 +17,437 @@ import { QuoteCallbackForm } from "@/components/booking/QuoteCallbackForm";
 import { FLEET_CATEGORIES, categoryForVehicleType } from "@/data/vehicleCapacity";
 
 interface Vehicle {
-  id: string;
-  name: string;
-  vehicle_type: string;
-  pax: number;
-  rate_per_km: number;
-  description: string;
+ id: string;
+ name: string;
+ vehicle_type: string;
+ pax: number;
+ rate_per_km: number;
+ description: string;
 }
 
 interface QuotationModalProps {
-  open: boolean;
-  onClose: () => void;
-  onSelectVehicle: (vehicle: Vehicle, quotedPrice: number, breakdown?: FareBreakdown) => void;
-  distance: number;
-  duration?: number;
-  serviceType: string;
-  adults: number;
-  rentalPackage?: string;
-  days?: number;
-  pickup?: unknown;
-  dropoff?: unknown;
+ open: boolean;
+ onClose: () => void;
+ onSelectVehicle: (vehicle: Vehicle, quotedPrice: number, breakdown?: FareBreakdown) => void;
+ distance: number;
+ duration?: number;
+ serviceType: string;
+ adults: number;
+ rentalPackage?: string;
+ days?: number;
+ pickup?: unknown;
+ dropoff?: unknown;
 }
 
 // Boot space in liters (petrol/diesel variants, not CNG)
 const BOOT_SPACE: Record<string, { liters: number; label: string }> = {
-  sedan: { liters: 378, label: "378L Boot" },
-  suv: { liters: 300, label: "300L Boot" },
-  crysta: { liters: 300, label: "300L Boot" },
-  maxi_cab: { liters: 500, label: "500L Boot" },
+ sedan: { liters: 378, label: "378L Boot" },
+ suv: { liters: 300, label: "300L Boot" },
+ crysta: { liters: 300, label: "300L Boot" },
+ maxi_cab: { liters: 500, label: "500L Boot" },
 };
 
 // Crysta is a distinct vehicle identity with its own pricing; shown even when
 // the vehicles table has no Crysta row.
 const CRYSTA_VEHICLE: Vehicle = {
-  id: "crysta-virtual",
-  name: "Toyota Innova Crysta",
-  vehicle_type: "crysta",
-  pax: FLEET_CATEGORIES.crysta.recommendedPassengers,
-  rate_per_km: 0,
-  description: FLEET_CATEGORIES.crysta.configurationNote,
+ id: "crysta-virtual",
+ name: "Toyota Innova Crysta",
+ vehicle_type: "crysta",
+ pax: FLEET_CATEGORIES.crysta.recommendedPassengers,
+ rate_per_km: 0,
+ description: FLEET_CATEGORIES.crysta.configurationNote,
 };
 
 export const QuotationModal = ({
-  open,
-  onClose,
-  onSelectVehicle,
-  distance,
-  duration = 0,
-  serviceType,
-  adults,
-  rentalPackage,
-  days = 1,
-  pickup,
-  dropoff,
+ open,
+ onClose,
+ onSelectVehicle,
+ distance,
+ duration = 0,
+ serviceType,
+ adults,
+ rentalPackage,
+ days = 1,
+ pickup,
+ dropoff,
 }: QuotationModalProps) => {
-  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [expandedInclusions, setExpandedInclusions] = useState<string | null>(null);
-  const [showBreakdown, setShowBreakdown] = useState<string | null>(null);
-  const [callbackFor, setCallbackFor] = useState<string | null>(null);
-  const locLabel = (v: unknown): string => {
-    const first = Array.isArray(v) ? v[0] : v;
-    if (typeof first === "string") return first.slice(0, 300);
-    const o = first as { value?: string; address?: string } | undefined;
-    return String(o?.value ?? o?.address ?? "").slice(0, 300);
+ const [vehicles, setVehicles] = useState<Vehicle[]>([]);
+ const [loading, setLoading] = useState(true);
+ const [expandedInclusions, setExpandedInclusions] = useState<string | null>(null);
+ const [showBreakdown, setShowBreakdown] = useState<string | null>(null);
+ const [callbackFor, setCallbackFor] = useState<string | null>(null);
+ const locLabel = (v: unknown): string => {
+  const first = Array.isArray(v) ? v[0] : v;
+  if (typeof first === "string") return first.slice(0, 300);
+  const o = first as { value?: string; address?: string } | undefined;
+  return String(o?.value ?? o?.address ?? "").slice(0, 300);
+ };
+
+ useEffect(() => {
+  if (open) {
+   fetchVehicles();
+  }
+ }, [open]);
+
+ const fetchVehicles = async () => {
+  setLoading(true);
+  const { data, error } = await supabase
+   .from('vehicles')
+   .select('*')
+   .order('pax', { ascending: true });
+
+  if (error) {
+   console.error('Error fetching vehicles:', error);
+  } else {
+   const list = (data || []) as Vehicle[];
+   const hasCrysta = list.some((v) => categoryForVehicleType(v.vehicle_type).id === "crysta");
+   if (hasCrysta || list.length === 0) {
+    setVehicles(list);
+   } else {
+    // Insert Crysta after the standard SUV.
+    const idx = list.findIndex((v) => v.vehicle_type === "suv");
+    const next = [...list];
+    next.splice(idx >= 0 ? idx + 1 : next.length, 0, CRYSTA_VEHICLE);
+    setVehicles(next);
+   }
+  }
+  setLoading(false);
+ };
+
+ const exceedsCapacity = (vehiclePax: number) => adults > vehiclePax;
+
+ const getPinned = (vehicleType: string) =>
+  pinnedFareFor(pickup, dropoff, vehicleType, serviceType);
+
+ const getBreakdown = (vehicleType: string): FareBreakdown =>
+  calculateFare({
+   serviceType,
+   vehicleType,
+   distanceKm: distance,
+   days,
+   packageKey: rentalPackage,
+  });
+
+ const interstate = isInterstateTrip(pickup, dropoff);
+
+ // Analytics: one funnel_quote_shown per real displayed vehicle quote (fare > 0).
+ useEffect(() => {
+  if (!open || vehicles.length === 0) return;
+  const locText = (v: unknown): string => {
+   const first = Array.isArray(v) ? v[0] : v;
+   if (typeof first === "string") return first.slice(0, 120);
+   const o = first as { value?: string; address?: string } | undefined;
+   return String(o?.value ?? o?.address ?? "").slice(0, 120);
   };
+  for (const v of vehicles) {
+   const quoted = Math.round(getPinned(v.vehicle_type)?.total ?? getBreakdown(v.vehicle_type).total);
+   if (!(quoted > 0)) continue;
+   trackFunnel("quote_shown", {
+    vehicle: v.vehicle_type,
+    quoted_amount: quoted,
+    currency: "INR",
+    service_type: serviceType,
+    pickup: locText(pickup),
+    drop: locText(dropoff),
+    page_location: window.location.href.split("?")[0],
+   });
+  }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+ }, [open, vehicles]);
 
-  useEffect(() => {
-    if (open) {
-      fetchVehicles();
-    }
-  }, [open]);
 
-  const fetchVehicles = async () => {
-    setLoading(true);
-    const { data, error } = await supabase
-      .from('vehicles')
-      .select('*')
-      .order('pax', { ascending: true });
+ const getVehicleInclusions = (vehicleType: string) => {
+  const baseInclusions = [
+   "Cab charges",
+   "Fuel Charges",
+   "Driver Charges",
+   "Air Conditioning",
+  ];
 
-    if (error) {
-      console.error('Error fetching vehicles:', error);
-    } else {
-      const list = (data || []) as Vehicle[];
-      const hasCrysta = list.some((v) => categoryForVehicleType(v.vehicle_type).id === "crysta");
-      if (hasCrysta || list.length === 0) {
-        setVehicles(list);
-      } else {
-        // Insert Crysta after the standard SUV.
-        const idx = list.findIndex((v) => v.vehicle_type === "suv");
-        const next = [...list];
-        next.splice(idx >= 0 ? idx + 1 : next.length, 0, CRYSTA_VEHICLE);
-        setVehicles(next);
-      }
-    }
-    setLoading(false);
+  if (vehicleType === "sedan") {
+   return [...baseInclusions, "15km (Extra KM Rs. 25 for local only)"];
+  } else if (vehicleType === "suv") {
+   return [...baseInclusions, "20km (Extra KM Rs. 35 for local only)"];
+  } else if (vehicleType === "maxi_cab") {
+   return [...baseInclusions, "20km (Extra KM Rs. 35 for local only)"];
+  }
+  return baseInclusions;
+ };
+
+ const getVehicleExclusions = (vehicleType: string) => {
+  const baseExclusions = [
+   "Airport Parking",
+   "Toll Plaza Fee",
+   "Interstate Permits if required",
+   "Rooftop Carrier",
+  ];
+
+  if (vehicleType === "sedan") {
+   return [...baseExclusions, "Waiting Charges (Rs.150/hour)"];
+  } else if (vehicleType === "suv") {
+   return [...baseExclusions, "Waiting Charges (Rs.200/hour)"];
+  }
+  return baseExclusions;
+ };
+
+ const getVehicleImage = (type: string) => {
+  const images: Record<string, string> = {
+   sedan: sedanImage,
+   suv: suvImage,
+   crysta: suvImage,
+   maxi_cab: maxiCabImage,
   };
+  return images[type] || sedanImage;
+ };
 
-  const exceedsCapacity = (vehiclePax: number) => adults > vehiclePax;
+ const getVehicleDisplayName = (vehicleType: string) =>
+  categoryForVehicleType(vehicleType).displayName;
 
-  const getPinned = (vehicleType: string) =>
-    pinnedFareFor(pickup, dropoff, vehicleType, serviceType);
+ const getServiceLabel = () => {
+  const normalizedType = serviceType.toLowerCase().replace(/-/g, '_');
+  switch (normalizedType) {
+   case "airport_transfer":
+    return "Airport Transfer";
+   case "outstation_oneway":
+    return "Outstation One Way";
+   case "outstation_roundtrip":
+    return `Outstation Round Trip${days > 1 ? ` (${days} days)` : ''}`;
+   case "local_cab":
+    return `Local Rental${rentalPackage ? ` (${rentalPackage.replace('-', ' / ')})` : ''}`;
+   case "halfday":
+    return "Local Half Day";
+   case "fullday":
+    return "Local Full Day";
+   default:
+    return serviceType || "Custom";
+  }
+ };
 
-  const getBreakdown = (vehicleType: string): FareBreakdown =>
-    calculateFare({
-      serviceType,
-      vehicleType,
-      distanceKm: distance,
-      days,
-      packageKey: rentalPackage,
-    });
+ const formatDuration = (mins: number) => {
+  if (mins < 60) return `${Math.round(mins)} min`;
+  const hours = Math.floor(mins / 60);
+  const remainingMins = Math.round(mins % 60);
+  return remainingMins > 0 ? `${hours}h ${remainingMins}m` : `${hours}h`;
+ };
 
-  const interstate = isInterstateTrip(pickup, dropoff);
+ return (
+  <Dialog open={open} onOpenChange={onClose}>
+   <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto p-3 sm:p-4 md:p-6">
+    <DialogHeader className="pb-2">
+     <div className="flex items-center gap-2 mb-2">
+      <Button variant="ghost" size="sm" onClick={onClose} className="h-8 px-2">
+       <ArrowLeft className="h-4 w-4 mr-1" /> Back
+      </Button>
+     </div>
+     <DialogTitle className="text-xl md:text-2xl font-bold text-center">
+      Select Your Vehicle
+     </DialogTitle>
+     <div className="flex flex-wrap justify-center gap-3 sm:gap-4 text-sm mt-2 p-3 bg-muted/50 rounded-lg">
+      <div className="text-center">
+       <span className="text-muted-foreground">Distance</span>
+       <p className="font-bold text-primary">{distance.toFixed(1)} km</p>
+      </div>
+      {duration > 0 && (
+       <div className="text-center">
+        <span className="text-muted-foreground">Duration</span>
+        <p className="font-bold">{formatDuration(duration)}</p>
+       </div>
+      )}
+      <div className="text-center">
+       <span className="text-muted-foreground">Service</span>
+       <p className="font-bold">{getServiceLabel()}</p>
+      </div>
+     </div>
+    </DialogHeader>
 
-  // Analytics: one funnel_quote_shown per real displayed vehicle quote (fare > 0).
-  useEffect(() => {
-    if (!open || vehicles.length === 0) return;
-    const locText = (v: unknown): string => {
-      const first = Array.isArray(v) ? v[0] : v;
-      if (typeof first === "string") return first.slice(0, 120);
-      const o = first as { value?: string; address?: string } | undefined;
-      return String(o?.value ?? o?.address ?? "").slice(0, 120);
-    };
-    for (const v of vehicles) {
-      const quoted = Math.round(getPinned(v.vehicle_type)?.total ?? getBreakdown(v.vehicle_type).total);
-      if (!(quoted > 0)) continue;
-      trackFunnel("quote_shown", {
-        vehicle: v.vehicle_type,
-        quoted_amount: quoted,
-        currency: "INR",
-        service_type: serviceType,
-        pickup: locText(pickup),
-        drop: locText(dropoff),
-        page_location: window.location.href.split("?")[0],
-      });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, vehicles]);
+    {interstate && <InterstateNoticeBanner className="mt-2" pickup={pickup} drop={dropoff} />}
 
+    {loading ? (
+     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+      {[1, 2, 3].map((i) => (
+       <Card key={i} className="p-4">
+        <Skeleton className="w-full h-20 mb-3" />
+        <Skeleton className="h-5 w-3/4 mb-2" />
+        <Skeleton className="h-4 w-1/2 mb-3" />
+        <Skeleton className="h-8 w-full" />
+       </Card>
+      ))}
+     </div>
+    ) : (
+     <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mt-4">
+      {vehicles.map((vehicle) => {
+       const engineBreakdown = getBreakdown(vehicle.vehicle_type);
+       const pinned = getPinned(vehicle.vehicle_type);
+       const breakdown: FareBreakdown = pinned
+        ? {
+          ...engineBreakdown,
+          total: pinned.total,
+          perKm: 0,
+          driverBata: 0,
+          tollEstimate: 0,
+          billableKm: pinned.distanceKm ?? engineBreakdown.billableKm,
+          formula: `Owner-published fixed one-way fare (${pinned.distanceKm ?? engineBreakdown.billableKm} km) — fare inclusive of all charges`,
+         }
+        : engineBreakdown;
+       const quotedPrice = breakdown.total;
+       const isExpanded = expandedInclusions === vehicle.id;
+       const isBreakdownOpen = showBreakdown === vehicle.id;
+       const inclusions = getVehicleInclusions(vehicle.vehicle_type);
+       const exclusions = pinned?.allInclusive
+        ? []
+        : getVehicleExclusions(vehicle.vehicle_type);
+       const category = categoryForVehicleType(vehicle.vehicle_type);
+       const recommended = category.recommendedPassengers;
+       const isOverCapacity = exceedsCapacity(recommended);
+       const bootSpace = BOOT_SPACE[vehicle.vehicle_type];
 
-  const getVehicleInclusions = (vehicleType: string) => {
-    const baseInclusions = [
-      "Cab charges",
-      "Fuel Charges",
-      "Driver Charges",
-      "Air Conditioning",
-    ];
-
-    if (vehicleType === "sedan") {
-      return [...baseInclusions, "15km (Extra KM Rs. 25 for local only)"];
-    } else if (vehicleType === "suv") {
-      return [...baseInclusions, "20km (Extra KM Rs. 35 for local only)"];
-    } else if (vehicleType === "maxi_cab") {
-      return [...baseInclusions, "20km (Extra KM Rs. 35 for local only)"];
-    }
-    return baseInclusions;
-  };
-
-  const getVehicleExclusions = (vehicleType: string) => {
-    const baseExclusions = [
-      "Airport Parking",
-      "Toll Plaza Fee",
-      "Interstate Permits if required",
-      "Rooftop Carrier",
-    ];
-
-    if (vehicleType === "sedan") {
-      return [...baseExclusions, "Waiting Charges (Rs.150/hour)"];
-    } else if (vehicleType === "suv") {
-      return [...baseExclusions, "Waiting Charges (Rs.200/hour)"];
-    }
-    return baseExclusions;
-  };
-
-  const getVehicleImage = (type: string) => {
-    const images: Record<string, string> = {
-      sedan: sedanImage,
-      suv: suvImage,
-      crysta: suvImage,
-      maxi_cab: maxiCabImage,
-    };
-    return images[type] || sedanImage;
-  };
-
-  const getVehicleDisplayName = (vehicleType: string) =>
-    categoryForVehicleType(vehicleType).displayName;
-
-  const getServiceLabel = () => {
-    const normalizedType = serviceType.toLowerCase().replace(/-/g, '_');
-    switch (normalizedType) {
-      case "airport_transfer":
-        return "Airport Transfer";
-      case "outstation_oneway":
-        return "Outstation One Way";
-      case "outstation_roundtrip":
-        return `Outstation Round Trip${days > 1 ? ` (${days} days)` : ''}`;
-      case "local_cab":
-        return `Local Rental${rentalPackage ? ` (${rentalPackage.replace('-', ' / ')})` : ''}`;
-      case "halfday":
-        return "Local Half Day";
-      case "fullday":
-        return "Local Full Day";
-      default:
-        return serviceType || "Custom";
-    }
-  };
-
-  const formatDuration = (mins: number) => {
-    if (mins < 60) return `${Math.round(mins)} min`;
-    const hours = Math.floor(mins / 60);
-    const remainingMins = Math.round(mins % 60);
-    return remainingMins > 0 ? `${hours}h ${remainingMins}m` : `${hours}h`;
-  };
-
-  return (
-    <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto p-3 sm:p-4 md:p-6">
-        <DialogHeader className="pb-2">
-          <div className="flex items-center gap-2 mb-2">
-            <Button variant="ghost" size="sm" onClick={onClose} className="h-8 px-2">
-              <ArrowLeft className="h-4 w-4 mr-1" /> Back
-            </Button>
+       return (
+        <Card key={vehicle.id} className={`p-3 sm:p-4 flex flex-col ${isOverCapacity ? 'border-amber-500/50' : 'hover:border-primary/50 transition-colors'}`}>
+         {isOverCapacity && (
+          <div className="bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-200 text-[10px] px-2 py-1 rounded-full mb-2 text-center">
+           ⚠️ Recommended: {recommended} (You: {adults})
           </div>
-          <DialogTitle className="text-xl md:text-2xl font-bold text-center">
-            Select Your Vehicle
-          </DialogTitle>
-          <div className="flex flex-wrap justify-center gap-3 sm:gap-4 text-sm mt-2 p-3 bg-muted/50 rounded-lg">
-            <div className="text-center">
-              <span className="text-muted-foreground">Distance</span>
-              <p className="font-bold text-primary">{distance.toFixed(1)} km</p>
-            </div>
-            {duration > 0 && (
-              <div className="text-center">
-                <span className="text-muted-foreground">Duration</span>
-                <p className="font-bold">{formatDuration(duration)}</p>
-              </div>
+         )}
+
+         <img
+          src={getVehicleImage(vehicle.vehicle_type)}
+          alt={`${getVehicleDisplayName(vehicle.vehicle_type)} taxi for Chennai outstation trip — City Cabs Chennai`}
+          className="w-full h-20 sm:h-24 object-cover rounded-lg mb-2"
+          loading="lazy"
+          decoding="async"
+          width={200}
+          height={96}
+         />
+
+         <h3 className="text-base sm:text-lg font-bold mb-1">{getVehicleDisplayName(vehicle.vehicle_type)}</h3>
+
+         <div className="flex items-center gap-3 text-xs sm:text-sm text-muted-foreground mb-1">
+          <span className="flex items-center gap-1" title="City Cabs recommended booking capacity">
+           <Users className="h-3.5 w-3.5" />
+           Up to {recommended} passengers
+          </span>
+          {bootSpace && (
+           <span className="flex items-center gap-1">
+            <Briefcase className="h-3.5 w-3.5" />
+            {bootSpace.label}
+           </span>
+          )}
+         </div>
+         <p className="text-[11px] text-muted-foreground mb-2 leading-snug">{category.configurationNote}</p>
+
+
+         <div className="mb-1">
+          <span className="text-2xl sm:text-3xl font-bold text-primary">
+           ₹{Math.round(quotedPrice).toLocaleString('en-IN')}
+          </span>
+         </div>
+
+         <Collapsible open={isBreakdownOpen} onOpenChange={(o) => setShowBreakdown(o ? vehicle.id : null)}>
+          <CollapsibleTrigger asChild>
+           <button className="text-[11px] text-muted-foreground underline underline-offset-2 mb-2 text-left">
+            {isBreakdownOpen ? 'Hide' : 'Show'} fare breakdown
+           </button>
+          </CollapsibleTrigger>
+          <CollapsibleContent>
+           <div className="text-[11px] bg-muted/40 rounded p-2 mb-2 space-y-0.5">
+            <div className="font-mono">{breakdown.formula}</div>
+            {breakdown.perKm > 0 && (
+             <div className="flex justify-between"><span>Base ({breakdown.billableKm} km × ₹{breakdown.perKm})</span><span>₹{breakdown.baseFare.toLocaleString('en-IN')}</span></div>
             )}
-            <div className="text-center">
-              <span className="text-muted-foreground">Service</span>
-              <p className="font-bold">{getServiceLabel()}</p>
-            </div>
-          </div>
-        </DialogHeader>
+            {breakdown.driverBata > 0 && (
+             <div className="flex justify-between"><span>Driver bata{breakdown.days > 1 ? ` × ${breakdown.days}` : ''}</span><span>₹{breakdown.driverBata.toLocaleString('en-IN')}</span></div>
+            )}
+            {breakdown.tollEstimate > 0 && (
+             <div className="flex justify-between"><span>Toll estimate</span><span>₹{breakdown.tollEstimate.toLocaleString('en-IN')}</span></div>
+            )}
+            <div className="flex justify-between font-semibold pt-1 border-t border-border/40"><span>Total</span><span>₹{breakdown.total.toLocaleString('en-IN')}</span></div>
+           </div>
+          </CollapsibleContent>
+         </Collapsible>
 
-        {interstate && <InterstateNoticeBanner className="mt-2" pickup={pickup} drop={dropoff} />}
+         <Collapsible open={isExpanded} onOpenChange={(open) => setExpandedInclusions(open ? vehicle.id : null)}>
+          <CollapsibleTrigger asChild>
+           <Button variant="ghost" size="sm" className="w-full mb-2 text-xs h-8">
+            <span className="flex items-center gap-1">
+             Inclusions
+             {isExpanded ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
+            </span>
+           </Button>
+          </CollapsibleTrigger>
 
-        {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
-            {[1, 2, 3].map((i) => (
-              <Card key={i} className="p-4">
-                <Skeleton className="w-full h-20 mb-3" />
-                <Skeleton className="h-5 w-3/4 mb-2" />
-                <Skeleton className="h-4 w-1/2 mb-3" />
-                <Skeleton className="h-8 w-full" />
-              </Card>
-            ))}
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mt-4">
-            {vehicles.map((vehicle) => {
-              const engineBreakdown = getBreakdown(vehicle.vehicle_type);
-              const pinned = getPinned(vehicle.vehicle_type);
-              const breakdown: FareBreakdown = pinned
-                ? {
-                    ...engineBreakdown,
-                    total: pinned.total,
-                    perKm: 0,
-                    driverBata: 0,
-                    tollEstimate: 0,
-                    billableKm: pinned.distanceKm ?? engineBreakdown.billableKm,
-                    formula: `Owner-published fixed one-way fare (${pinned.distanceKm ?? engineBreakdown.billableKm} km) — fare inclusive of all charges`,
-                  }
-                : engineBreakdown;
-              const quotedPrice = breakdown.total;
-              const isExpanded = expandedInclusions === vehicle.id;
-              const isBreakdownOpen = showBreakdown === vehicle.id;
-              const inclusions = getVehicleInclusions(vehicle.vehicle_type);
-              const exclusions = pinned?.allInclusive
-                ? []
-                : getVehicleExclusions(vehicle.vehicle_type);
-              const category = categoryForVehicleType(vehicle.vehicle_type);
-              const recommended = category.recommendedPassengers;
-              const isOverCapacity = exceedsCapacity(recommended);
-              const bootSpace = BOOT_SPACE[vehicle.vehicle_type];
+          <CollapsibleContent className="space-y-3 mt-2">
+           <div>
+            <h4 className="font-semibold text-xs mb-1.5 text-green-600">✓ Included</h4>
+            <ul className="space-y-0.5">
+             {inclusions.map((item, idx) => (
+              <li key={idx} className="text-[10px] sm:text-xs flex items-start gap-1.5">
+               <Check className="h-2.5 w-2.5 text-green-600 mt-0.5 flex-shrink-0" />
+               <span>{item}</span>
+              </li>
+             ))}
+            </ul>
+           </div>
 
-              return (
-                <Card key={vehicle.id} className={`p-3 sm:p-4 flex flex-col ${isOverCapacity ? 'border-amber-500/50' : 'hover:border-primary/50 transition-colors'}`}>
-                  {isOverCapacity && (
-                    <div className="bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-200 text-[10px] px-2 py-1 rounded-full mb-2 text-center">
-                      ⚠️ Recommended: {recommended} (You: {adults})
-                    </div>
-                  )}
+           {pinned?.allInclusive && (
+            <p className="text-[10px] sm:text-xs text-green-700 dark:text-green-400">
+             Fare inclusive of all charges — toll, permit, GST, parking and driver bata included.
+            </p>
+           )}
 
-                  <img
-                    src={getVehicleImage(vehicle.vehicle_type)}
-                    alt={`${getVehicleDisplayName(vehicle.vehicle_type)} taxi for Chennai outstation trip — City Cabs Chennai`}
-                    className="w-full h-20 sm:h-24 object-cover rounded-lg mb-2"
-                    loading="lazy"
-                    decoding="async"
-                    width={200}
-                    height={96}
-                  />
+           {exclusions.length > 0 && (
+           <div>
+            <h4 className="font-semibold text-xs mb-1.5 text-red-600">✗ Excluded</h4>
+            <ul className="space-y-0.5">
+             {exclusions.map((item, idx) => (
+              <li key={idx} className="text-[10px] sm:text-xs flex items-start gap-1.5">
+               <X className="h-2.5 w-2.5 text-red-600 mt-0.5 flex-shrink-0" />
+               <span>{item}</span>
+              </li>
+             ))}
+            </ul>
+           </div>
+           )}
+          </CollapsibleContent>
+         </Collapsible>
 
-                  <h3 className="text-base sm:text-lg font-bold mb-1">{getVehicleDisplayName(vehicle.vehicle_type)}</h3>
-
-                  <div className="flex items-center gap-3 text-xs sm:text-sm text-muted-foreground mb-1">
-                    <span className="flex items-center gap-1" title="City Cabs recommended booking capacity">
-                      <Users className="h-3.5 w-3.5" />
-                      Up to {recommended} passengers
-                    </span>
-                    {bootSpace && (
-                      <span className="flex items-center gap-1">
-                        <Briefcase className="h-3.5 w-3.5" />
-                        {bootSpace.label}
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-[11px] text-muted-foreground mb-2 leading-snug">{category.configurationNote}</p>
-
-
-                  <div className="mb-1">
-                    <span className="text-2xl sm:text-3xl font-bold text-primary">
-                      ₹{Math.round(quotedPrice).toLocaleString('en-IN')}
-                    </span>
-                  </div>
-
-                  <Collapsible open={isBreakdownOpen} onOpenChange={(o) => setShowBreakdown(o ? vehicle.id : null)}>
-                    <CollapsibleTrigger asChild>
-                      <button className="text-[11px] text-muted-foreground underline underline-offset-2 mb-2 text-left">
-                        {isBreakdownOpen ? 'Hide' : 'Show'} fare breakdown
-                      </button>
-                    </CollapsibleTrigger>
-                    <CollapsibleContent>
-                      <div className="text-[11px] bg-muted/40 rounded p-2 mb-2 space-y-0.5">
-                        <div className="font-mono">{breakdown.formula}</div>
-                        {breakdown.perKm > 0 && (
-                          <div className="flex justify-between"><span>Base ({breakdown.billableKm} km × ₹{breakdown.perKm})</span><span>₹{breakdown.baseFare.toLocaleString('en-IN')}</span></div>
-                        )}
-                        {breakdown.driverBata > 0 && (
-                          <div className="flex justify-between"><span>Driver bata{breakdown.days > 1 ? ` × ${breakdown.days}` : ''}</span><span>₹{breakdown.driverBata.toLocaleString('en-IN')}</span></div>
-                        )}
-                        {breakdown.tollEstimate > 0 && (
-                          <div className="flex justify-between"><span>Toll estimate</span><span>₹{breakdown.tollEstimate.toLocaleString('en-IN')}</span></div>
-                        )}
-                        <div className="flex justify-between font-semibold pt-1 border-t border-border/40"><span>Total</span><span>₹{breakdown.total.toLocaleString('en-IN')}</span></div>
-                      </div>
-                    </CollapsibleContent>
-                  </Collapsible>
-
-                  <Collapsible open={isExpanded} onOpenChange={(open) => setExpandedInclusions(open ? vehicle.id : null)}>
-                    <CollapsibleTrigger asChild>
-                      <Button variant="ghost" size="sm" className="w-full mb-2 text-xs h-8">
-                        <span className="flex items-center gap-1">
-                          Inclusions
-                          {isExpanded ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
-                        </span>
-                      </Button>
-                    </CollapsibleTrigger>
-
-                    <CollapsibleContent className="space-y-3 mt-2">
-                      <div>
-                        <h4 className="font-semibold text-xs mb-1.5 text-green-600">✓ Included</h4>
-                        <ul className="space-y-0.5">
-                          {inclusions.map((item, idx) => (
-                            <li key={idx} className="text-[10px] sm:text-xs flex items-start gap-1.5">
-                              <Check className="h-2.5 w-2.5 text-green-600 mt-0.5 flex-shrink-0" />
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {pinned?.allInclusive && (
-                        <p className="text-[10px] sm:text-xs text-green-700 dark:text-green-400">
-                          Fare inclusive of all charges — toll, permit, GST, parking and driver bata included.
-                        </p>
-                      )}
-
-                      {exclusions.length > 0 && (
-                      <div>
-                        <h4 className="font-semibold text-xs mb-1.5 text-red-600">✗ Excluded</h4>
-                        <ul className="space-y-0.5">
-                          {exclusions.map((item, idx) => (
-                            <li key={idx} className="text-[10px] sm:text-xs flex items-start gap-1.5">
-                              <X className="h-2.5 w-2.5 text-red-600 mt-0.5 flex-shrink-0" />
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      )}
-                    </CollapsibleContent>
-                  </Collapsible>
-
-                  <Button
-                    className="w-full mt-auto text-sm h-9"
-                    onClick={() => onSelectVehicle(vehicle, quotedPrice, breakdown)}
-                  >
-                    Select
-                  </Button>
-                  {callbackFor === vehicle.id ? (
-                    <QuoteCallbackForm
-                      snapshot={{
-                        vehicle: vehicle.vehicle_type,
-                        vehicle_name: getVehicleDisplayName(vehicle.vehicle_type),
-                        quoted_amount: Math.round(quotedPrice),
-                        currency: "INR",
-                        service_type: serviceType,
-                        distance_km: Number(distance.toFixed(1)),
-                        duration_min: duration || undefined,
-                        pickup: locLabel(pickup),
-                        drop: locLabel(dropoff),
-                        all_inclusive: !!pinned?.allInclusive,
-                        formula: breakdown.formula,
-                        shown_at: new Date().toISOString(),
-                      }}
-                    />
-                  ) : (
-                    <button
-                      type="button"
-                      className="text-xs text-primary underline underline-offset-2 mt-2 min-h-[32px]"
-                      onClick={() => setCallbackFor(vehicle.id)}
-                    >
-                      Request a callback for this quote
-                    </button>
-                  )}
-                </Card>
-              );
-            })}
-          </div>
-        )}
-      </DialogContent>
-    </Dialog>
-  );
+         <Button
+          className="w-full mt-auto text-sm h-9"
+          onClick={() => onSelectVehicle(vehicle, quotedPrice, breakdown)}
+         >
+          Select
+         </Button>
+         {callbackFor === vehicle.id ? (
+          <QuoteCallbackForm
+           snapshot={{
+            vehicle: vehicle.vehicle_type,
+            vehicle_name: getVehicleDisplayName(vehicle.vehicle_type),
+            quoted_amount: Math.round(quotedPrice),
+            currency: "INR",
+            service_type: serviceType,
+            distance_km: Number(distance.toFixed(1)),
+            duration_min: duration || undefined,
+            pickup: locLabel(pickup),
+            drop: locLabel(dropoff),
+            all_inclusive: !!pinned?.allInclusive,
+            formula: breakdown.formula,
+            shown_at: new Date().toISOString(),
+           }}
+          />
+         ) : (
+          <button
+           type="button"
+           className="text-xs text-primary underline underline-offset-2 mt-2 min-h-[32px]"
+           onClick={() => setCallbackFor(vehicle.id)}
+          >
+           Request a callback for this quote
+          </button>
+         )}
+        </Card>
+       );
+      })}
+     </div>
+    )}
+   </DialogContent>
+  </Dialog>
+ );
 };

@@ -11,70 +11,70 @@
 import { businessFacts } from "./businessFacts";
 
 export type ProfileCategory =
-  | "map"
-  | "social"
-  | "video"
-  | "professional"
-  | "directory"
-  | "compliance"
-  | "review";
+ | "map"
+ | "social"
+ | "video"
+ | "professional"
+ | "directory"
+ | "compliance"
+ | "review";
 
 export interface OfficialProfile {
-  category: ProfileCategory;
-  platform: string;
-  url: string;
-  /** True if the listing has been claimed / verified by us. */
-  verified: boolean;
-  /** Short human note — what the profile is for. */
-  note?: string;
+ category: ProfileCategory;
+ platform: string;
+ url: string;
+ /** True if the listing has been claimed / verified by us. */
+ verified: boolean;
+ /** Short human note — what the profile is for. */
+ note?: string;
 }
 
 export const officialProfiles: OfficialProfile[] = [
-  {
-    category: "map",
-    platform: "Google Business Profile",
-    url: "https://maps.google.com/?cid=13392160875195607514",
-    verified: true,
-    note: "Primary NAP source — Anna Nagar HQ; used by Google Search, Maps and AI Overviews.",
-  },
-  {
-    category: "social",
-    platform: "Facebook",
-    url: "https://www.facebook.com/www.citytaxi.co.in/",
-    verified: true,
-  },
-  {
-    category: "social",
-    platform: "X (Twitter)",
-    url: "https://x.com/AirportTaxi_Cab",
-    verified: true,
-  },
-  {
-    category: "social",
-    platform: "Instagram",
-    url: "https://www.instagram.com/citycabsoutstation/",
-    verified: true,
-  },
-  {
-    category: "professional",
-    platform: "LinkedIn",
-    url: "https://www.linkedin.com/in/city-taxi-461053227/",
-    verified: true,
-  },
-  {
-    category: "video",
-    platform: "YouTube",
-    url: "https://www.youtube.com/@taxitrends",
-    verified: true,
-    note: "Airport pickup walk-throughs, driver introductions, route previews.",
-  },
-  {
-    category: "directory",
-    platform: "citytaxi.co.in",
-    url: "https://www.citytaxi.co.in",
-    verified: true,
-    note: "Sister brand — same operator, same fleet, alternate booking channel.",
-  },
+ {
+  category: "map",
+  platform: "Google Business Profile",
+  url: "https://maps.google.com/?cid=13392160875195607514",
+  verified: true,
+  note: "Primary NAP source — Anna Nagar HQ; used by Google Search, Maps and AI Overviews.",
+ },
+ {
+  category: "social",
+  platform: "Facebook",
+  url: "https://www.facebook.com/www.citytaxi.co.in/",
+  verified: true,
+ },
+ {
+  category: "social",
+  platform: "X (Twitter)",
+  url: "https://x.com/AirportTaxi_Cab",
+  verified: true,
+ },
+ {
+  category: "social",
+  platform: "Instagram",
+  url: "https://www.instagram.com/citycabsoutstation/",
+  verified: true,
+ },
+ {
+  category: "professional",
+  platform: "LinkedIn",
+  url: "https://www.linkedin.com/in/city-taxi-461053227/",
+  verified: true,
+ },
+ {
+  category: "video",
+  platform: "YouTube",
+  url: "https://www.youtube.com/@taxitrends",
+  verified: true,
+  note: "Airport pickup walk-throughs, driver introductions, route previews.",
+ },
+ {
+  category: "directory",
+  platform: "citytaxi.co.in",
+  url: "https://www.citytaxi.co.in",
+  verified: true,
+  note: "Sister brand — same operator, same fleet, alternate booking channel.",
+ },
 ];
 
 /**
@@ -83,13 +83,13 @@ export const officialProfiles: OfficialProfile[] = [
  * per-page schema that references the sitewide Organization node.
  */
 export const sameAsUrls: string[] = officialProfiles
-  .filter((p) => p.verified)
-  .map((p) => p.url);
+ .filter((p) => p.verified)
+ .map((p) => p.url);
 
 /** Sanity check at import time: business facts sameAs stays consistent. */
 export const sameAsMatchesBusinessFacts: boolean =
-  businessFacts.sameAs.length === sameAsUrls.length &&
-  businessFacts.sameAs.every((u) => sameAsUrls.includes(u));
+ businessFacts.sameAs.length === sameAsUrls.length &&
+ businessFacts.sameAs.every((u) => sameAsUrls.includes(u));
 
 /* ------------------------------------------------------------------ *
  * Google profile registry — Phase 1 (CID / identity source correction)
@@ -108,81 +108,81 @@ export const sameAsMatchesBusinessFacts: boolean =
 export type GoogleProfileRole = "primary-service-area" | "operating-location";
 
 export interface GoogleBusinessProfileRecord {
-  /** Stable key used by later phases. */
-  id: "profile-a" | "profile-b" | "profile-c";
-  /** Public-facing brand shown on the Google profile. */
-  brand: "City Cabs Chennai" | "City Taxi";
-  /** Google Maps CID (owner-confirmed 2026-08-21). */
-  cid: string;
-  mapUrl: string;
-  role: GoogleProfileRole;
-  /** Human label for the locality this profile represents. */
-  locality: string;
-  rating: number;
-  reviewCount: number;
-  /** True only for the profile that represents the canonical website entity. */
-  isCanonicalWebsiteEntity: boolean;
-  /** Phase 1 keeps City Taxi profiles out of all emitted structured data. */
-  emitInStructuredData: boolean;
-  note: string;
+ /** Stable key used by later phases. */
+ id: "profile-a" | "profile-b" | "profile-c";
+ /** Public-facing brand shown on the Google profile. */
+ brand: "City Cabs Chennai" | "City Taxi";
+ /** Google Maps CID (owner-confirmed 2026-08-21). */
+ cid: string;
+ mapUrl: string;
+ role: GoogleProfileRole;
+ /** Human label for the locality this profile represents. */
+ locality: string;
+ rating: number;
+ reviewCount: number;
+ /** True only for the profile that represents the canonical website entity. */
+ isCanonicalWebsiteEntity: boolean;
+ /** Phase 1 keeps City Taxi profiles out of all emitted structured data. */
+ emitInStructuredData: boolean;
+ note: string;
 }
 
 export const googleProfiles: GoogleBusinessProfileRecord[] = [
-  {
-    id: "profile-a",
-    brand: "City Cabs Chennai",
-    cid: "13392160875195607514",
-    mapUrl: "https://maps.google.com/?cid=13392160875195607514",
-    role: "primary-service-area",
-    locality: "Chennai (service area)",
-    rating: 4.8,
-    reviewCount: 76,
-    isCanonicalWebsiteEntity: true,
-    emitInStructuredData: true,
-    note: "Primary business profile for cabschennai.in. Service-area listing — Anna Nagar is historical/fleet-origin context, not a public storefront.",
-  },
-  {
-    id: "profile-b",
-    brand: "City Taxi",
-    cid: "12627201769963955742",
-    mapUrl: "https://maps.google.com/?cid=12627201769963955742",
-    role: "operating-location",
-    locality: "Pazhavanthangal, Chennai",
-    rating: 4.9,
-    reviewCount: 27,
-    isCanonicalWebsiteEntity: false,
-    emitInStructuredData: false,
-    note: "Active operating location under the City Taxi brand. Recorded for Phase 3; not emitted as City Cabs Chennai identity.",
-  },
-  {
-    id: "profile-c",
-    brand: "City Taxi",
-    cid: "5986832973508693242",
-    mapUrl: "https://maps.google.com/?cid=5986832973508693242",
-    role: "operating-location",
-    locality: "Kannambakkam / Gummidipoondi",
-    rating: 5.0,
-    reviewCount: 47,
-    isCanonicalWebsiteEntity: false,
-    emitInStructuredData: false,
-    note: "Active operating location under the City Taxi brand. Recorded for Phase 3; not emitted as City Cabs Chennai identity.",
-  },
+ {
+  id: "profile-a",
+  brand: "City Cabs Chennai",
+  cid: "13392160875195607514",
+  mapUrl: "https://maps.google.com/?cid=13392160875195607514",
+  role: "primary-service-area",
+  locality: "Chennai (service area)",
+  rating: 4.8,
+  reviewCount: 76,
+  isCanonicalWebsiteEntity: true,
+  emitInStructuredData: true,
+  note: "Primary business profile for cabschennai.in. Service-area listing — Anna Nagar is historical/fleet-origin context, not a public storefront.",
+ },
+ {
+  id: "profile-b",
+  brand: "City Taxi",
+  cid: "12627201769963955742",
+  mapUrl: "https://maps.google.com/?cid=12627201769963955742",
+  role: "operating-location",
+  locality: "Pazhavanthangal, Chennai",
+  rating: 4.9,
+  reviewCount: 27,
+  isCanonicalWebsiteEntity: false,
+  emitInStructuredData: false,
+  note: "Active operating location under the City Taxi brand. Recorded for Phase 3; not emitted as City Cabs Chennai identity.",
+ },
+ {
+  id: "profile-c",
+  brand: "City Taxi",
+  cid: "5986832973508693242",
+  mapUrl: "https://maps.google.com/?cid=5986832973508693242",
+  role: "operating-location",
+  locality: "Kannambakkam / Gummidipoondi",
+  rating: 5.0,
+  reviewCount: 47,
+  isCanonicalWebsiteEntity: false,
+  emitInStructuredData: false,
+  note: "Active operating location under the City Taxi brand. Recorded for Phase 3; not emitted as City Cabs Chennai identity.",
+ },
 ];
 
 /** The single profile that represents the canonical cabschennai.in entity. */
 export const canonicalGoogleProfile: GoogleBusinessProfileRecord =
-  googleProfiles.find((p) => p.isCanonicalWebsiteEntity) ?? googleProfiles[0];
+ googleProfiles.find((p) => p.isCanonicalWebsiteEntity) ?? googleProfiles[0];
 
 /** Import-time guard: the canonical map URL must match businessFacts.sameAs. */
 export const canonicalCidMatchesBusinessFacts: boolean =
-  businessFacts.sameAs.includes(canonicalGoogleProfile.mapUrl);
+ businessFacts.sameAs.includes(canonicalGoogleProfile.mapUrl);
 
 export const CATEGORY_LABEL: Record<ProfileCategory, string> = {
-  map: "Maps & Local Search",
-  social: "Social Media",
-  video: "Video",
-  professional: "Professional",
-  directory: "Directories & Sister Brands",
-  compliance: "Compliance & Registration",
-  review: "Review Platforms",
+ map: "Maps & Local Search",
+ social: "Social Media",
+ video: "Video",
+ professional: "Professional",
+ directory: "Directories & Sister Brands",
+ compliance: "Compliance & Registration",
+ review: "Review Platforms",
 };

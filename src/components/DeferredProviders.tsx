@@ -23,20 +23,20 @@ const CookieConsent = lazy(() => import("./CookieConsent"));
 const queryClient = new QueryClient();
 
 const DeferredProviders = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <Suspense fallback={null}>
-        <AssistantStateProvider>
-          <FloatingButtons />
-          <Chatbot />
-          <VoiceAssistant />
-        </AssistantStateProvider>
-        <CookieConsent />
-      </Suspense>
-    </TooltipProvider>
-  </QueryClientProvider>
+ <QueryClientProvider client={queryClient}>
+  <TooltipProvider>
+   <Toaster />
+   <Sonner />
+   <Suspense fallback={null}>
+    <AssistantStateProvider>
+     <FloatingButtons />
+     <Chatbot />
+     <VoiceAssistant />
+    </AssistantStateProvider>
+    <CookieConsent />
+   </Suspense>
+  </TooltipProvider>
+ </QueryClientProvider>
 );
 
 export default DeferredProviders;
