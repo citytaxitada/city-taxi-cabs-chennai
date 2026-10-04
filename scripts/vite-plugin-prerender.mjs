@@ -57,7 +57,7 @@ const STATIC_PAGE_META = {
    'Chennai to Pondicherry drop taxi ₹3,200; Chennai to Tirupati ₹3,500; Chennai to Vellore from ₹2,500.',
    'One-way billing with no return-leg fare on any drop route.',
    'Minimum billing of 130 km applies on short drop routes such as Mahabalipuram and Kanchipuram.',
-   'Police-drivers, trips, live trip sharing and advance booking.',
+   'Drivers, trips and advance booking.',
    'Coverage across every Tamil Nadu district plus inter-state drops to Bangalore, Mysore, Tirupati, Nellore, Hyderabad, Kochi and Trivandrum.',
   ],
   faqs: [

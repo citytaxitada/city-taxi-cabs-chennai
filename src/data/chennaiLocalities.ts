@@ -184,7 +184,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     ],
     faqs: [
       { question: "What is the cab fare from Tambaram to Chennai Airport?", answer: "Just ₹350-500 for sedan. Tambaram is very close to Chennai Airport (8 km). Book City Cabs for reliable airport transfers." },
-      { question: "Can I book a cab from Tambaram to Madurai?", answer: "Yes, one-way sedan fare to Madurai is ₹8,000-9,000. Journey takes 7-8 hours via NH44. AC vehicle with experienced driver." },
+      { question: "Can I book a cab from Tambaram to Madurai?", answer: "Yes, one-way sedan fare to Madurai is ₹8,000-9,000. Journey takes 7-8 hours via NH44. AC vehicle with driver." },
       { question: "Are there early morning cabs available at Tambaram Railway Station?", answer: "Yes, pre-book City Cabs for station pickups at any hour. We serve all trains arriving at Tambaram Railway Junction." }
     ],
     latitude: 12.9249,

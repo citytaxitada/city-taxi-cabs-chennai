@@ -40,7 +40,7 @@ const RoundTripTaxiChennai = () => {
     },
     {
       question: "What's included versus excluded in the package price?",
-      answer: "Included: Vehicle with fuel (per km rate), professional driver, AC throughout, and flexible scheduling. Excluded: Toll fees (paid as actuals), parking charges, inter-state permits for certain routes, hill station entry fees, and driver bata. We provide a detailed breakdown before confirmation."
+      answer: "Included: Vehicle with fuel (per km rate), driver, AC throughout, and flexible scheduling. Excluded: Toll fees (paid as actuals), parking charges, inter-state permits for certain routes, hill station entry fees, and driver bata. We provide a detailed breakdown before confirmation."
     },
     {
       question: "How do night halts work on extended tours?",

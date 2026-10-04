@@ -23,7 +23,7 @@ import { CONTACT_HERO } from "@/data/staticPageHeroes";
 const contactFaqs = [
  {
   question: "What taxi services does City Cabs Chennai offer?",
-  answer: "City Cabs Chennai provides comprehensive taxi services including airport transfers to Chennai International Airport, outstation trips to popular destinations like Pondicherry, Tirupati, Coimbatore, and Bangalore, full-day rentals (12 hours/120 km), half-day rentals (4 hours/40 km), corporate transportation, wedding car rentals, and intercity travel across Tamil Nadu. We operate 24/7 with professional drivers and well-maintained vehicles."
+  answer: "City Cabs Chennai provides comprehensive taxi services including airport transfers to Chennai International Airport, outstation trips to popular destinations like Pondicherry, Tirupati, Coimbatore, and Bangalore, full-day rentals (12 hours/120 km), half-day rentals (4 hours/40 km), corporate transportation, wedding car rentals, and intercity travel across Tamil Nadu. We operate 24/7 with driver and vehicle details shared before pickup and well-maintained vehicles."
  },
  {
   question: "What types of vehicles are available for booking?",
@@ -819,7 +819,7 @@ export default function Contact() {
         We sincerely appreciate your interest in City Cabs Chennai, the leading taxi service provider in Chennai and Tamil Nadu. 
         Whether you're planning an airport transfer, outstation trip, wedding transportation, corporate travel, or daily commute, we're committed to 
         making your journey safe, comfortable, and memorable. Your trust drives us to maintain the highest standards of service, 
-        cleanliness, and punctuality. Our professional drivers and well-maintained fleet are ready to serve you 24/7.
+        cleanliness, and punctuality. Our driver and vehicle details shared before pickup and well-maintained fleet are ready to serve you 24/7.
        </p>
        <p className="text-base text-muted-foreground max-w-2xl mx-auto mb-8 text-justify">
         Thank you for choosing City Cabs Chennai - where every journey matters. We look forward to serving you and making your travel experience exceptional!
@@ -847,7 +847,7 @@ export default function Contact() {
        <div className="max-w-4xl mx-auto">
         <h2 className="text-2xl font-bold text-center mb-6 text-primary">About City Cabs Chennai</h2>
         <p className="text-lg text-muted-foreground text-justify leading-relaxed">
-         Welcome to City Cabs Chennai, your taxi service in Chennai and Tamil Nadu. We specialize in airport transfers, outstation trips, full-day and half-day rentals, and intercity travel. Our professional drivers ensure safe, comfortable, and punctual service 24/7. Located in Anna Nagar West Extension, Chennai, we offer competitive rates, well-maintained vehicles including sedans, SUVs, and maxi cabs, and instant booking through phone, email, or WhatsApp. Whether you need a quick airport pickup, a family trip to Pondicherry, or corporate transportation, City Cabs Chennai delivers reliable service with a smile. Our fleet includes Hyundai Aura sedans, Toyota Innova Crysta SUVs, and Tempo Traveller maxi cabs to accommodate all your travel needs. Contact us today for hassle-free booking and book your next trip with City Cabs Chennai.
+         Welcome to City Cabs Chennai, your taxi service in Chennai and Tamil Nadu. We specialize in airport transfers, outstation trips, full-day and half-day rentals, and intercity travel. Our driver and vehicle details shared before pickup support comfortable, punctual service 24/7. Located in Anna Nagar West Extension, Chennai, we offer competitive rates, well-maintained vehicles including sedans, SUVs, and maxi cabs, and instant booking through phone, email, or WhatsApp. Whether you need a quick airport pickup, a family trip to Pondicherry, or corporate transportation, City Cabs Chennai delivers reliable service with a smile. Our fleet includes Hyundai Aura sedans, Toyota Innova Crysta SUVs, and Tempo Traveller maxi cabs to accommodate all your travel needs. Contact us today for hassle-free booking and book your next trip with City Cabs Chennai.
         </p>
        </div>
       </div>

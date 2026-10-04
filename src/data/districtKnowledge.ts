@@ -550,7 +550,7 @@ export const districtKnowledge: Record<string, DistrictKnowledge> = {
     travelTips: [
       "Tiruttani temple closes 12:30-4 PM — plan morning darshan with a 6 AM Chennai start.",
       "Pulicat Lake bird-watching is best Nov-Feb at sunrise; carry binoculars and avoid weekend midday.",
-      "NH16 northbound has heavy lorry traffic past Gummidipoondi — book an experienced driver for the Tirupati corridor.",
+      "NH16 northbound has heavy lorry traffic past Gummidipoondi — book an driver for the Tirupati corridor.",
     ],
     lastReviewed: today,
   },

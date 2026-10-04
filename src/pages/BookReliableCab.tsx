@@ -19,7 +19,7 @@ export default function BookReliableCab() {
         "@type": "TaxiService",
         "@id": "https://cabschennai.in/cab-booking-chennai#taxiservice",
         "name": "City Cabs Chennai - Reliable Cab Booking Service",
-        "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rentals. Professional drivers, clean vehicles, transparent pricing.",
+        "description": "Book reliable cabs in Chennai for airport transfers, outstation trips, and local rentals. Driver and vehicle details before pickup, clean vehicles, transparent pricing.",
         "provider": {
           "@id": "https://cabschennai.in/cab-booking-chennai#localbusiness"
         },
@@ -108,7 +108,7 @@ export default function BookReliableCab() {
         "@id": "https://cabschennai.in/cab-booking-chennai#webpage",
         "url": "https://cabschennai.in/cab-booking-chennai",
         "name": "Book Reliable Cab in Chennai - City Cabs",
-        "description": "Book reliable cabs in Chennai for all your travel needs. Airport transfers, outstation trips, and local rentals with professional drivers.",
+        "description": "Book reliable cabs in Chennai for all your travel needs. Airport transfers, outstation trips, and local rentals with driver and vehicle details shared before pickup.",
         "isPartOf": { "@id": "https://cabschennai.in/#website" },
         "about": { "@id": "https://cabschennai.in/cab-booking-chennai#taxiservice" }
       },
@@ -162,7 +162,7 @@ export default function BookReliableCab() {
       <SEOHead path="/cab-booking-chennai" />
       <Helmet>
         <title>Book Reliable Cab in Chennai | 24/7 Airport & Outstation Taxi Service</title>
-        <meta name="description" content="Book reliable cabs in Chennai for airport transfers, outstation trips & local rentals. Professional drivers, clean vehicles, transparent pricing. Call +91 8428297982 for instant booking. Available 24/7." />
+        <meta name="description" content="Book reliable cabs in Chennai for airport transfers, outstation trips & local rentals. Driver and vehicle details before pickup, clean vehicles, transparent pricing. Call +91 8428297982 for instant booking. Available 24/7." />
         <meta name="keywords" content="book cab Chennai, reliable taxi Chennai, Chennai airport cab booking, outstation cab Chennai, Chennai to Bangalore cab, Chennai taxi service, cab booking near me, airport transfer Chennai, one way cab Chennai" />
         <meta name="author" content="City Cabs Chennai" />
         
@@ -174,7 +174,7 @@ export default function BookReliableCab() {
         <meta property="og:site_name" content="City Cabs Chennai" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Book Reliable Cab in Chennai" />
-        <meta name="twitter:description" content="24/7 cab booking service in Chennai with professional drivers and transparent pricing." />
+        <meta name="twitter:description" content="24/7 cab booking service in Chennai with driver and vehicle details shared before pickup and transparent pricing." />
         <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
         <script type="application/ld+json">
           {serializeGraph(schemaGraph)}
@@ -264,7 +264,7 @@ export default function BookReliableCab() {
                   </CardHeader>
                   <CardContent>
                     <CardDescription className="text-justify">
-                      12 hours/120 km package for local Chennai trips. Ideal for business meetings, shopping, sightseeing, or family outings. Flexible itinerary with professional driver.
+                      12 hours/120 km package for local Chennai trips. Ideal for business meetings, shopping, sightseeing, or family outings. Flexible itinerary with driver.
                     </CardDescription>
                   </CardContent>
                 </Card>

@@ -57,7 +57,7 @@ const Shop = () => {
   {
    icon: Car,
    title: "Tempo Traveller (12/17/25)",
-   desc: "AC tempo travellers for groups, weddings, corporate outings and pilgrimage trips with experienced drivers.",
+   desc: "AC tempo travellers for groups, weddings, corporate outings and pilgrimage trips with drivers.",
    href: "/tempo-traveller-chennai",
    cta: "Hire Tempo Traveller",
   },

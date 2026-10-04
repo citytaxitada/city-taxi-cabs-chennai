@@ -134,7 +134,7 @@ const TempoTravellerChennai = () => {
             <div className="container mx-auto px-4 text-center max-w-4xl">
               <Badge variant="secondary" className="mb-4"><Users className="w-4 h-4 mr-1" />Group Travel Specialist</Badge>
               <h1 className="text-3xl md:text-5xl font-bold mb-4">Tempo Traveller Hire in Chennai</h1>
-              <p className="speakable-intro text-lg md:text-xl text-muted-foreground mb-6">12+1 Tempo Traveller (18+1 and 24+1 on demand) for outstation trips, pilgrimages, weddings & corporate travel. AC, push-back seats, professional drivers.</p>
+              <p className="speakable-intro text-lg md:text-xl text-muted-foreground mb-6">12+1 Tempo Traveller (18+1 and 24+1 on demand) for outstation trips, pilgrimages, weddings & corporate travel. AC, push-back seats, driver and vehicle details shared before pickup.</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" asChild><Link to="/?service=fullday#booking" rel="nofollow"><Car className="w-5 h-5 mr-2" />Book Tempo Traveller</Link></Button>
                 <Button size="lg" variant="outline" asChild><a href="tel:+918428297982"><Phone className="w-5 h-5 mr-2" />Call: 84282 97982</a></Button>
@@ -173,7 +173,7 @@ const TempoTravellerChennai = () => {
               <h2 className="text-2xl md:text-3xl font-bold mb-6">Why Hire a Tempo Traveller from City Cabs Chennai?</h2>
               <div className="space-y-4 text-muted-foreground leading-relaxed">
                 <p>Hiring a tempo traveller in Chennai is the smartest choice for group travel. Whether you're planning a family pilgrimage to Tirupati, a corporate team outing to Pondicherry, or a wedding guest transfer, our tempo traveller fleet offers spacious, comfortable, and affordable group travel across Tamil Nadu and South India. With City Cabs Chennai, you get transparent per-km pricing with no hidden charges — what we quote is what you pay.</p>
-                <p>Our tempo travellers are equipped with AC, push-back reclining seats, ample luggage space, charging points, and music systems. Every vehicle is regularly serviced and sanitized for your safety. Our experienced drivers are trained for long-distance outstation routes and handle all highway driving with professionalism. Whether it's a 12-seater for a small group or a 26-seater mini bus for a large event, we have the right tempo traveller for your needs.</p>
+                <p>Our tempo travellers are equipped with AC, push-back reclining seats, ample luggage space, charging points, and music systems. Every vehicle is regularly serviced and sanitized for your safety. Our drivers are trained for long-distance outstation routes and handle all highway driving with professionalism. Whether it's a 12-seater for a small group or a 26-seater mini bus for a large event, we have the right tempo traveller for your needs.</p>
                 <p>Book your tempo traveller in Chennai for outstation round trips at ₹24/km (one-way calculated automatically as a round trip), and the 8 hr / 80 km local package at ₹7,500. NRI and international travelers can pre-book online and pay via UPI, credit card, or cash. 24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support. Service covers Tamil Nadu, Karnataka, Andhra Pradesh and Puducherry, plus one-way drops into Kerala.</p>
               </div>
             </div>
@@ -213,7 +213,7 @@ const TempoTravellerChennai = () => {
           <section className="py-12 bg-gradient-to-r from-primary/10 to-secondary/10 text-center">
             <div className="container mx-auto px-4">
               <h2 className="text-2xl md:text-3xl font-bold mb-4">Ready to Book Your Tempo Traveller?</h2>
-              <p className="text-muted-foreground mb-6 max-w-xl mx-auto">Get the best tempo traveller rates in Chennai. Transparent pricing, experienced drivers, AC vehicles.</p>
+              <p className="text-muted-foreground mb-6 max-w-xl mx-auto">Get the best tempo traveller rates in Chennai. Transparent pricing, drivers, AC vehicles.</p>
               <div className="flex flex-wrap gap-3 justify-center">
                 <Button size="lg" asChild><Link to="/#booking">Book Now</Link></Button>
                 <Button size="lg" variant="outline" asChild><a href="tel:+918428297982"><Phone className="w-4 h-4 mr-2" />+91 8428297982</a></Button>

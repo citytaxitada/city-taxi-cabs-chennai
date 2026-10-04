@@ -141,7 +141,7 @@ export const blogPosts: BlogPost[] = [
     id: 'yercaud',
     body: [
      'At 360 km (6h 30m on NH48 + ghat road), Yercaud just edges into "weekend trip" territory but rewards the drive with cooler temperatures (12–22°C), Emerald Lake, Pagoda Point sunset and Lady\'s Seat viewpoint. Less crowded than Ooty/Kodaikanal, lots of homestays.',
-     'Sedan one-way ₹5,500, SUV ₹7,800. Plan minimum 2 nights to make the drive worthwhile. The 20-hairpin ghat from Salem needs an experienced driver.',
+     'Sedan one-way ₹5,500, SUV ₹7,800. Plan minimum 2 nights to make the drive worthwhile. The 20-hairpin ghat from Salem needs an driver.',
     ],
    },
   ],
@@ -152,7 +152,7 @@ export const blogPosts: BlogPost[] = [
    { question: 'Which hill station is closest to Chennai?', answer: 'Yelagiri at 235 km (4h) is the closest true hill station with year-round cool weather. Yercaud and Kolli Hills are at 360 km. Ooty and Kodaikanal are longer 8–9 hour drives.' },
    { question: 'Can I visit Tirupati in one day from Chennai?', answer: 'Yes. Most pilgrims book a midnight pickup, do early-morning darshan at Tirumala, and return by evening — a 16–18 hour round trip. Sedan package ₹4,500–₹5,500.' },
    { question: 'When is the best time to see flamingos at Pulicat Lake?', answer: 'October through March, with peak flamingo numbers in December–February. Visit at dawn for the best viewing and lighting.' },
-   { question: 'Do I need an experienced ghat driver for hill stations?', answer: 'Yes — Tirumala (24 hairpins), Yelagiri (14 hairpins), Yercaud (20 hairpins) and Kodaikanal (32 hairpins) require chauffeurs trained in mountain driving. City Cabs assigns ghat-experienced drivers automatically when you select a hill destination.' },
+   { question: 'Do I need an experienced ghat driver for hill stations?', answer: 'Yes — Tirumala (24 hairpins), Yelagiri (14 hairpins), Yercaud (20 hairpins) and Kodaikanal (32 hairpins) require a suitable vehicle. Driver and vehicle details are shared before pickup after confirmation.' },
   ],
   relatedRoutes: [
    { label: 'Chennai to Pondicherry Taxi', href: '/chennai-to-pondicherry-taxi' },
@@ -341,7 +341,7 @@ export const blogPosts: BlogPost[] = [
   imageAlt: 'Tirumala temple gopuram — Chennai to Tirupati pilgrimage',
   keywords: ['chennai to tirupati one day trip', 'chennai to tirupati cab', 'tirupati darshan booking', 'chennai tirupati taxi package', 'tirumala darshan tips'],
   intro:
-   'A same-day Chennai-to-Tirupati pilgrimage is the most-booked outstation cab package in South India — over 18,000 City Cabs trips a year. With the right planning (correct darshan slot, smart departure time, ghat-experienced driver), you can leave Chennai at midnight, complete Lord Venkateswara darshan by 9 AM, visit Padmavathi Temple and Govindaraja Swamy Temple in town, and be back home by 8 PM. This guide walks through every step.',
+   'A same-day Chennai-to-Tirupati pilgrimage is the most-booked outstation cab package in South India — over 18,000 City Cabs trips a year. With the right planning (correct darshan slot, smart departure time, ghat-driver), you can leave Chennai at midnight, complete Lord Venkateswara darshan by 9 AM, visit Padmavathi Temple and Govindaraja Swamy Temple in town, and be back home by 8 PM. This guide walks through every step.',
   tldr: [
    'Total distance: 160 km Chennai to Tirupati town + 22 km uphill to Tirumala',
    'Best departure window: 11 PM to 1 AM (Chennai pickup)',
@@ -382,7 +382,7 @@ export const blogPosts: BlogPost[] = [
   ],
   faqs: [
    { question: 'Can I complete Tirupati darshan in one day from Chennai?', answer: 'Yes — with a midnight Chennai pickup and pre-booked ₹300 SED darshan ticket, you finish by 9 AM and return to Chennai by 8 PM. The total round trip is 18–20 hours.' },
-   { question: 'How much does a Chennai to Tirupati one-day cab cost?', answer: 'Sedan ₹4,500, SUV ₹6,500, Tempo Traveller (12 seats) ₹11,500. Includes fuel, toll, driver bata, AP inter-state permit and ghat-road experienced driver.' },
+   { question: 'How much does a Chennai to Tirupati one-day cab cost?', answer: 'Sedan ₹4,500, SUV ₹6,500, Tempo Traveller (12 seats) ₹11,500. Includes fuel, toll, driver bata, AP inter-state permit and ghat-road driver.' },
    { question: 'How do I book Tirupati darshan tickets?', answer: 'Visit ttdevasthanams.ap.gov.in, the official TTD portal, create a TTD account and book ₹300 Special Entry Darshan tickets when the quota opens — roughly three months ahead, online only. SED gets you through darshan in 2–4 hours vs 8–12 hours for free Sarva Darshan.' },
    { question: 'What is the best time to start from Chennai?', answer: '11 PM–1 AM departure works best for 5–9 AM darshan slots. This avoids daytime ghat-road congestion and lets you return to Chennai by evening.' },
    { question: 'Is there a dress code at Tirumala?', answer: 'Yes — traditional Indian attire is required for SED ticket holders. Men: dhoti and shirt OR pant and shirt. Women: saree or salwar kameez. Shorts, sleeveless tops and Western dress are not permitted inside the sanctum.' },
@@ -633,7 +633,7 @@ export const blogPosts: BlogPost[] = [
   title: 'Chennai to Sri City Cab Guide ₹3,000 | KREA Transfers',
   h1: 'How to Reach Chennai to Sri City — Cab, Train & KREA University Travel Guide',
   description: 'How to reach Sri City from Chennai — distance, transport options, fixed-fare cab pricing, KREA University student & parent transfers, MGR Central & airport pickups.',
-  excerpt: 'A complete guide to getting from Chennai to Sri City — distances, transport options, fixed-fare cab pricing, KREA University student transfers and female-student safety protocols by City Cabs Chennai.',
+  excerpt: 'A complete guide to getting from Chennai to Sri City — distances, transport options, fixed-fare cab pricing, KREA University student transfers and travel planning for students.',
   author: AUTHOR,
   datePublished: '2026-05-29',
   dateModified: TODAY,
@@ -669,7 +669,7 @@ export const blogPosts: BlogPost[] = [
    { name: 'Kimberly-Clark (Sri City)', lat: 13.5500, lng: 79.9833, type: 'Place' },
   ],
   intro:
-   'Sri City is a 7,500-acre integrated business and education hub on NH-16, 55 km north of Chennai across the Andhra Pradesh border. It is home to 190+ companies — Kimberly-Clark, Daikin, LG Electronics, Isuzu, Mondelez, Kellogg\'s, Colgate, PepsiCo, Panasonic, Havells — and to KREA University (founded as IFMR at Sri City in 2015, renamed KREA in 2018) which now hosts more than 2,000 students from every state in India and 12+ countries. This guide explains every way to reach Sri City from Chennai, why the fixed-fare cab is the easiest option, and how City Cabs Chennai — operating the Chennai ↔ Sri City corridor for 11+ years since IFMR opened — handles airport pickups, MGR Central transfers, parent visits and our female-student safety protocol.',
+   'Sri City is a 7,500-acre integrated business and education hub on NH-16, 55 km north of Chennai across the Andhra Pradesh border. It is home to 190+ companies — Kimberly-Clark, Daikin, LG Electronics, Isuzu, Mondelez, Kellogg\'s, Colgate, PepsiCo, Panasonic, Havells — and to KREA University (founded as IFMR at Sri City in 2015, renamed KREA in 2018) which now hosts more than 2,000 students from every state in India and 12+ countries. This guide explains every way to reach Sri City from Chennai, why the fixed-fare cab is the easiest option, and how City Cabs Chennai — operating the Chennai ↔ Sri City corridor for 11+ years since IFMR opened — handles airport pickups, MGR Central transfers, parent visits and advance-booking coordination.',
   tldr: [
    'Distance: 55 km north of Chennai on NH-16 · ~1 hour 15 minutes',
    'Options: Train (Sullurupeta + last-mile cab), APSRTC bus, or direct cab — cab wins on door-to-door speed and safety',
@@ -714,8 +714,8 @@ export const blogPosts: BlogPost[] = [
     'Internship-window airport runs: early-morning MAA pickups for Bangalore/Mumbai/Delhi internships — confirmed driver name + photo SMS 12 hours ahead.',
     'Convocation week: SUV and Tempo bookings for visiting families — block at least 3 weeks in advance.',
    ] },
-   { heading: 'Female-student safety protocol — what makes us different', id: 'female-safety', body: [
-    'KREA\'s student body is roughly half women, many travelling alone from north and east Indian cities for the first time. Our female-passenger safety protocol is non-negotiable and has been refined over 11 years on this exact route.',
+   { heading: 'Advance-booking coordination', id: 'female-safety', body: [
+    'KREA\'s student body is roughly half women, many travelling alone from north and east Indian cities for the first time. Pickup, passenger contact, driver and vehicle details are confirmed before travel.',
    ], list: [
     'Driver and vehicle details are shared before pickup after booking confirmation.',
     'Female-passenger drop confirmation call: our dispatch desk calls the student (and a parent number on request) within 60 seconds of the drop being marked.',
