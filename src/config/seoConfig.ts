@@ -86,7 +86,7 @@ export const pageSEO = {
   },
   services: {
     title: "Taxi Services in Chennai ₹15/km | Airport, Outstation, Local",
-    description: "All Chennai taxi services in one place — airport ₹800, outstation ₹15/km, local ₹1,800/8hr, tempo, wedding. WhatsApp booking, GST invoice, 24/7 dispatch.",
+    description: "All Chennai taxi services in one place — airport ₹800, outstation ₹15/km, local ₹1,800/8hr, tempo, wedding. WhatsApp booking, GST invoice, advance booking.",
     keywords: [
       "cab services Chennai", "taxi in chennai", "car rental in chennai", "local taxi rental Chennai",
       "drop taxi Chennai", "drop cab service", "cab near me Chennai", "taxi near me Chennai",
@@ -98,13 +98,13 @@ export const pageSEO = {
   },
   about: {
     title: "About City Cabs Chennai | Trusted Taxi Since 2015 · 4.8★",
-    description: "10+ years, 50K+ trips, 4.8★ rating. Verified drivers, GPS-tracked sedan/SUV/tempo fleet. 24/7 support across Chennai & Tamil Nadu. Call 84282 97982.",
+    description: "10+ years, 50K+ trips, 4.8★ rating. Sedan, SUV and Tempo Traveller fleet. Advance booking: 84282 97982.",
     keywords: ["City Cabs Chennai", "Chennai cab company", "trusted taxi service Chennai", "cab service provider Chennai", "best cab company Chennai"],
     h1: "About City Cabs Chennai"
   },
   contact: {
     title: "Contact City Cabs Chennai | 24/7 WhatsApp 84282 97982",
-    description: "Book a Chennai cab in under a minute — call/WhatsApp +91 84282 97982 or email booking@cabschennai.in. 24/7 dispatch for airport, outstation & local.",
+    description: "Book a Chennai cab in under a minute — call/WhatsApp +91 84282 97982 or email booking@cabschennai.in. 24/7 service on advance booking.",
     keywords: ["Chennai taxi contact", "cab booking number Chennai", "City Cabs phone", "book cab Chennai phone", "taxi helpline Chennai"],
     h1: "Contact City Cabs Chennai"
   },
@@ -149,9 +149,9 @@ export const pageSEO = {
     h1: "Compare Best Hotels in Chennai"
   },
   bookReliableCab: {
-    title: "Book Reliable Cab in Chennai ₹15/km | Verified Drivers 24/7",
-    description: "Reliable Chennai cab in 30 sec — verified drivers, GPS tracking, fixed fare. Airport ₹800, outstation ₹15/km. WhatsApp 84282 97982. 4.8★ rated.",
-    keywords: ["book cab Chennai", "reliable taxi Chennai", "verified drivers Chennai", "trusted cab booking", "safe cab service Chennai"],
+    title: "Book Reliable Cab in Chennai ₹15/km | Advance Booking",
+    description: "Reliable Chennai cab booking — transparent fixed and per-km fares. Airport ₹800, outstation ₹15/km. WhatsApp 84282 97982. 4.8★ rated.",
+    keywords: ["book cab Chennai", "reliable taxi Chennai", "advance cab booking Chennai", "trusted cab booking", "safe cab service Chennai"],
     h1: "Book Reliable Cab in Chennai"
   },
   oneWayCab: {
@@ -212,7 +212,7 @@ export const pageSEO = {
   },
   faq: {
     title: "FAQ | Common Questions Answered | City Cabs",
-    description: "Find answers about fares, vehicle types, cancellation policy, payment methods, and 24/7 customer support. Everything you need to know before you ride.",
+    description: "Find answers about fares, vehicle types, cancellation policy, payment methods, and advance booking. Everything you need to know before you ride.",
     keywords: ["Chennai cab FAQ", "taxi booking questions", "cab help Chennai", "cheapest cab service Chennai FAQ"],
     h1: "Frequently Asked Questions"
   },
@@ -270,7 +270,7 @@ export const pageSEO = {
   },
   reliableCabService: {
     title: "Why Choose City Cabs | Trusted & Reliable",
-    description: "Verified drivers, transparent pricing, 24/7 support, and clean vehicles. Discover why thousands trust us for their outstation and airport travel.",
+    description: "Transparent pricing, advance booking and multiple vehicle options. Discover why thousands trust us for their outstation and airport travel.",
     keywords: ["reliable cab Chennai", "trusted taxi service", "why City Cabs", "best cab service Chennai"],
     h1: "Reliable Cab Service in Chennai"
   },
@@ -313,7 +313,7 @@ export const pageSEO = {
   },
   nightTaxi: {
     title: "24 Hour Taxi Chennai | Late Night & Early Morning Cab",
-    description: "Round-the-clock cab service in Chennai. Late-night pickups, early-morning airport runs, red-eye flight transfers. Safe, GPS-tracked, verified drivers.",
+    description: "Late-night pickups, early-morning airport runs and red-eye flight transfers on advance booking.",
     keywords: [
       "night taxi Chennai", "24 hour cab Chennai", "late night taxi Chennai",
       "early morning cab Chennai", "midnight taxi service",

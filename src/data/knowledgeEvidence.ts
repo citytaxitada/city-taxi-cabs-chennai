@@ -652,17 +652,6 @@ const facts: EvidenceFact[] = [
     inFAQ: true,
     inQuickAnswer: false,
   },
-  {
-    id: 'fp-driver-verification',
-    fact: 'Every driver on the AP-TN corridor is police-verified, carries a commercial licence and drives a permit-cleared inter-state vehicle.',
-    source: 'first-party',
-    verified: true,
-    reviewDate: '2026-08-01',
-    usedIn: ['trust-policies', 'human-trust'],
-    inSchema: false,
-    inFAQ: true,
-    inQuickAnswer: false,
-  },
 
   // ---- Gummidipoondi forward-route industrial visitor layer (2026-08-16) ----
   {

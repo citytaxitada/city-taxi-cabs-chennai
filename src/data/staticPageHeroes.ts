@@ -55,15 +55,15 @@ export const ROUTES_INTRO_SEGMENTS: ReadonlyArray<{ t: string; b?: boolean }> = 
   { t: 'Chennai taxi service', b: true },
   { t: ' ensures safe and comfortable travel. Choose from our well-maintained fleet of ' },
   { t: 'Sedan, SUV, and Maxi Cab', b: true },
-  { t: ' vehicles with experienced drivers familiar with all routes. We provide transparent pricing with no hidden charges, ' },
-  { t: '24/7 customer support', b: true },
+  { t: ' vehicle options. We provide transparent pricing with no hidden charges, ' },
+  { t: '24/7 service on advance booking', b: true },
   { t: ', and instant booking confirmation. Book your ' },
   { t: 'Chennai airport taxi', b: true },
   { t: ' or ' },
   { t: 'one-way drop cab', b: true },
   { t: " today with City Cabs Chennai for " },
   { t: 'outstation cab booking', b: true },
-  { t: ' service. All our drivers are verified, speak multiple languages, and ensure your journey is smooth from door-to-door pickup to safe drop-off at your destination.' },
+  { t: ' service. Pickup, route and vehicle details are confirmed before travel.' },
 ];
 export const ROUTES_INTRO = ROUTES_INTRO_SEGMENTS.map((s) => s.t).join('');
 

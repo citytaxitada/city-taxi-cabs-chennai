@@ -336,8 +336,8 @@ const FareClusterPage = () => {
               </div>
               <div className="p-3 rounded-lg border">
                 <Car className="w-5 h-5 mx-auto text-primary mb-1" />
-                <p className="font-medium">GPS Tracked</p>
-                <p className="text-xs text-muted-foreground">Verified drivers</p>
+                <p className="font-medium">Booking Details</p>
+                <p className="text-xs text-muted-foreground">Shared before pickup</p>
               </div>
               <div className="p-3 rounded-lg border">
                 <Clock className="w-5 h-5 mx-auto text-primary mb-1" />

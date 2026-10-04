@@ -73,14 +73,7 @@ export const eeatFacts: EEATFacts = {
   googleBusinessProfile: "https://maps.google.com/?cid=13392160875195607514",
   awards: [],
   memberships: [],
-  safetySops: [
-    "Police-verified driver background check before onboarding",
-    "Monthly vehicle fitness inspection (brake, tyre, lights, AC)",
-    "Live GPS tracking on every trip with admin alerts on route deviation",
-    "First-aid kit and fire extinguisher in every vehicle",
-    "Zero-alcohol policy; random breath checks before long-haul departures",
-    "Driver duty hours capped at 10 hours with mandatory rest break",
-  ],
+  safetySops: [],
   airportPickupSops: [
     "Flight monitoring on applicable pre-booked bookings via the flight number you provide — dispatch is revised to the confirmed landing time",
     `${MAA_WAITING_POLICY.domesticFreeWaitMin}-minute complimentary waiting after wheels-down (domestic) and ${MAA_WAITING_POLICY.internationalFreeWaitMin}-minute (international)`,

@@ -9,9 +9,9 @@ import { PhoneCall, CheckCircle2, UserCheck, MessageSquare, LifeBuoy, FileText }
 export const BOOKING_FLOW_STEPS = [
   { icon: PhoneCall,      label: "Booking",              detail: "Phone · WhatsApp · Web" },
   { icon: CheckCircle2,   label: "Confirmation",         detail: "Within minutes" },
-  { icon: UserCheck,      label: "Driver Assigned",      detail: "Police-verified" },
+  { icon: UserCheck,      label: "Driver Assigned",      detail: "Before pickup" },
   { icon: MessageSquare,  label: "Driver Details Shared",detail: "Name · Photo · Vehicle No." },
-  { icon: LifeBuoy,       label: "Trip Support",         detail: "24×7 live dispatch line" },
+  { icon: LifeBuoy,       label: "Trip Support",         detail: "Human 05:00–22:00 · AI overnight" },
   { icon: FileText,       label: "Invoice Delivered",    detail: "GST invoice by email" },
 ] as const;
 

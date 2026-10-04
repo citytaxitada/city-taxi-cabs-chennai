@@ -85,11 +85,11 @@ const faqs = [
   },
   {
     question: "What is the cheapest cab from Chennai to Bangalore?",
-    answer: "The cheapest Chennai-to-Bangalore cab is a one-way sedan drop (Swift Dzire / Etios) at ₹6,500 all-inclusive for the 330 km, about 6 hour journey on the standard route via Vellore and Hosur. Round-trip with the same vehicle is ₹14/km plus ₹400/day driver bata. SUV one-way is ₹9,500 all-inclusive and is the value pick for 4+ passengers or heavy luggage. Cheapest does not mean compromised — every booking includes a police-verified driver, GPS tracking, toll receipts and 24/7 customer support. Book early-morning or post-midnight slots to avoid night surcharges (10-20% between 10 PM and 6 AM)."
+    answer: "The cheapest Chennai-to-Bangalore cab is a one-way sedan drop (Swift Dzire / Etios) at ₹6,500 all-inclusive for the 330 km, about 6 hour journey on the standard route via Vellore and Hosur. Round-trip with the same vehicle is ₹14/km plus ₹400/day driver bata. SUV one-way is ₹9,500 all-inclusive and is the value pick for 4+ passengers or heavy luggage. The fixed-fare quote is shown before booking. Book early-morning or post-midnight slots to avoid night surcharges (10-20% between 10 PM and 6 AM)."
   },
   {
     question: "Is there a 24/7 outstation taxi service available in Chennai?",
-    answer: "Yes — City Cabs Chennai operates a true 24x7 outstation taxi service from Chennai with no off-hours. Late-night airport drops, pre-dawn Tirupati darshan pickups, red-eye flight transfers and emergency outstation trips are dispatched within minutes of confirmation. The night fleet includes the same verified-driver sedans, SUVs and tempo travellers as daytime, with real-time GPS tracking and SOS-button support. A 10-20% night surcharge applies for trips originating between 10 PM and 6 AM. Booking is via phone, WhatsApp or web — all three are staffed round the clock."
+    answer: "24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support. A 10-20% night surcharge applies for trips originating between 10 PM and 6 AM."
   },
   {
     question: "What is the one-way drop taxi fare from Chennai per kilometre?",
@@ -108,8 +108,8 @@ const faqs = [
     answer: "Yes, we specialize in Chennai Airport (MAA) transfers with reliable pickup and drop services. Flight monitoring is available for applicable pre-booked airport bookings, with name-board meet-and-greet at the current airport pickup point. Airport transfer fares range from ₹800-₹2,500 depending on your destination within Chennai and vehicle type chosen. We're available 24/7 for all domestic and international flights."
   },
   {
-    question: "Are your drivers experienced and verified for outstation trips?",
-    answer: "Absolutely! All our drivers undergo thorough background verification, possess valid licenses, and have extensive experience driving on highways and long-distance routes. They are professionally trained, well-versed with popular routes across Tamil Nadu, Karnataka, Andhra Pradesh and Puducherry, and are committed to passenger safety and comfort throughout the journey."
+    question: "When are driver and vehicle details shared?",
+    answer: "Driver and vehicle details are shared before pickup after the booking is confirmed."
   },
   {
     question: "What is your cancellation policy for cab bookings?",
@@ -133,7 +133,7 @@ const faqs = [
   },
   {
     question: "Do you provide cabs for Tirupati darshan from Chennai?",
-    answer: "Yes, we offer specialized pilgrim packages for Tirupati Balaji darshan from Chennai. Our Tirupati package includes round-trip transportation, experienced drivers familiar with the route and temple timings, waiting time at Tirumala temple, and accommodation of elderly passengers with wheelchair assistance if needed. Package starts from ₹4,500 for sedan and ₹6,500 for SUV."
+    answer: "Yes, we offer specialized pilgrim packages for Tirupati Balaji darshan from Chennai. Our Tirupati package includes round-trip transportation, transport, waiting time at Tirumala temple, and accommodation of elderly passengers with wheelchair assistance if needed. Package starts from ₹4,500 for sedan and ₹6,500 for SUV."
   },
   {
     question: "Is there a minimum kilometer charge for one-way drop trips?",
@@ -149,7 +149,7 @@ const faqs = [
   },
   {
     question: "What is the best cab service in Chennai for outstation travel?",
-    answer: "City Cabs Chennai is rated 4.8/5 on Google across 76 Google reviews for outstation travel. We're known for transparent pricing, verified professional drivers, well-maintained vehicles, and 24/7 customer support. Our fleet includes Sedans, SUVs, and Maxi Cabs to suit all group sizes and budgets."
+    answer: "City Cabs Chennai is rated 4.8/5 on Google across 76 Google reviews for outstation travel. We publish transparent pricing and accept advance bookings for early-morning and late-night travel. Our fleet includes Sedans, SUVs, and Maxi Cabs to suit all group sizes and budgets."
   },
   {
     question: "Do you offer cab service for corporate travel and events?",
@@ -157,7 +157,7 @@ const faqs = [
   },
   {
     question: "Is it safe to book a cab late at night from Chennai?",
-    answer: "Yes, City Cabs operates 24/7 with safety as our priority. All our night trips feature GPS-tracked vehicles, verified drivers with emergency contact numbers, and real-time trip sharing option. Our drivers are experienced in night driving and familiar with all routes. A night surcharge of 10-20% applies for trips between 10 PM and 6 AM."
+    answer: "24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support. A night surcharge of 10-20% applies for trips between 10 PM and 6 AM."
   },
   {
     question: "Can I book a cab for wedding or special occasions?",
@@ -169,7 +169,7 @@ const faqs = [
   },
   {
     question: "What if my flight is delayed for airport pickup?",
-    answer: "Flight monitoring is available for applicable pre-booked airport bookings, so the driver is scheduled against your confirmed landing time. There's no extra charge for flight delays. For delays beyond 1 hour after landing, minimal waiting charges may apply. Our 24/7 support team coordinates with you throughout."
+    answer: "Flight monitoring is available for applicable pre-booked airport bookings, so the driver is scheduled against your confirmed landing time. There's no extra charge for flight delays. For delays beyond 1 hour after landing, minimal waiting charges may apply. Support follows the published service and support hours."
   },
   {
     question: "Can I change my booking date or destination after confirmation?",

@@ -17,15 +17,15 @@ const NightTaxiChennai = () => {
   const currentDate = new Date().toISOString().split("T")[0];
   const pageUrl = "https://cabschennai.in/night-taxi-chennai";
   const pageTitle = "24 Hour Taxi Chennai ₹399 | Late-Night & Early Cab";
-  const pageDescription = "Round-the-clock Chennai cab — late-night pickups, early-morning airport runs, red-eye flights. Women-safe, GPS-tracked, verified drivers. WhatsApp 24/7.";
+  const pageDescription = "Late-night Chennai cab for early-morning airport runs, red-eye flights and outstation trips. 24/7 service on advance booking.";
 
   const faqs = [
-    { question: "Is night taxi service available in Chennai?", answer: "Yes! City Cabs Chennai operates 24/7 including late nights and early mornings. Our night taxi service covers all Chennai localities and outstation routes. Book anytime between 10 PM and 6 AM." },
+    { question: "Is night taxi service available in Chennai?", answer: "24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support." },
     { question: "Is there extra charge for late night cab booking?", answer: "A nominal 10-15% night surcharge applies for trips between 10 PM and 6 AM. This is transparently shown during booking. No hidden charges or surge pricing." },
-    { question: "How safe is a night taxi in Chennai?", answer: "All our night cabs are GPS-tracked with live location sharing. Drivers are verified with background checks. We share driver details, vehicle number, and OTP before every trip. 24/7 helpline for emergencies." },
+    { question: "How safe is a night taxi in Chennai?", answer: "Driver and vehicle details are shared before pickup after the booking is confirmed." },
     { question: "Can I book a late night cab to the airport?", answer: "Absolutely! We specialize in early morning and late night airport transfers. Flight monitoring is available for applicable pre-booked airport bookings, and pre-booked airport trips are serviced 24/7, subject to booking confirmation." },
-    { question: "Do you have women-safe night taxi in Chennai?", answer: "Yes, safety is our priority. All night trips include GPS tracking, live trip sharing with family, verified drivers, and SOS emergency button. We also offer preferred driver options for regular female passengers." },
-    { question: "Can I book a night cab for outstation travel?", answer: "Yes! Many travelers prefer overnight outstation trips to save time. Book a night cab from Chennai to Bangalore, Pondicherry, Tirupati, or any destination. Experienced night drivers available." },
+    { question: "Do you have women-safe night taxi in Chennai?", answer: "Night trips are available on advance booking, subject to vehicle confirmation." },
+    { question: "Can I book a night cab for outstation travel?", answer: "Yes! Many travelers prefer overnight outstation trips to save time. Book a night cab from Chennai to Bangalore, Pondicherry, Tirupati, or any destination. Advance booking is required." },
   ];
 
   const schema = useMemo(() => ({
@@ -45,8 +45,8 @@ const NightTaxiChennai = () => {
 
   const features = [
     { icon: Moon, title: "24/7 Availability", desc: "Book anytime — midnight, 3 AM, or 5 AM" },
-    { icon: Shield, title: "GPS Tracked", desc: "Live location sharing with family" },
-    { icon: Star, title: "Verified Drivers", desc: "Background-checked, experienced night drivers" },
+    { icon: Shield, title: "Booking Confirmed", desc: "Trip details confirmed before travel" },
+    { icon: Star, title: "Driver Details", desc: "Shared before pickup" },
     { icon: Clock, title: "On-Time Pickup", desc: "Punctual even for red-eye flights" },
   ];
 
@@ -79,7 +79,7 @@ const NightTaxiChennai = () => {
             <div className="container mx-auto px-4 text-center max-w-4xl">
               <Badge variant="secondary" className="mb-4"><Moon className="w-4 h-4 mr-1" />24/7 Service</Badge>
               <h1 className="text-3xl md:text-5xl font-bold mb-4">Night Taxi Service in Chennai</h1>
-              <p className="speakable-intro text-lg md:text-xl text-muted-foreground mb-6">Safe, reliable 24-hour cab service for late night travel, early morning airport pickups, and overnight outstation trips. GPS-tracked vehicles with verified drivers.</p>
+              <p className="speakable-intro text-lg md:text-xl text-muted-foreground mb-6">Late-night cab service for early-morning airport pickups and overnight outstation trips. 24/7 service on advance booking.</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" asChild><Link to="/#booking"><Car className="w-5 h-5 mr-2" />Book Night Cab</Link></Button>
                 <Button size="lg" variant="outline" asChild><a href="tel:+918428297982"><Phone className="w-5 h-5 mr-2" />Call: 84282 97982</a></Button>
@@ -104,9 +104,9 @@ const NightTaxiChennai = () => {
             <div className="container mx-auto px-4 max-w-4xl">
               <h2 className="text-2xl md:text-3xl font-bold mb-6">Chennai's Most Trusted Night Cab Service</h2>
               <div className="space-y-4 text-muted-foreground leading-relaxed">
-                <p>Finding a reliable night taxi in Chennai can be challenging, but City Cabs Chennai makes it easy with our round-the-clock cab service. Whether you need a late night cab after a party, an early morning taxi for a 4 AM flight, or a midnight outstation drop to Pondicherry or Bangalore, our 24-hour cab service ensures you always have a safe ride. Every night cab booking includes GPS tracking, live trip sharing, and a verified driver with night driving experience.</p>
-                <p>Our night taxi service covers all Chennai areas including Anna Nagar, T. Nagar, OMR, Velachery, Adyar, Porur, Tambaram, and every locality. We also serve Chennai Airport (MAA) for red-eye flight arrivals and early morning departures. Night surcharge is a transparent 10-15% — no surge pricing, no hidden fees. Book your late night cab in Chennai online or call +91 8428297982 for immediate dispatch.</p>
-                <p>Safety is our top priority for women passengers traveling at night. All vehicles are equipped with panic buttons, and trip details are shared with your emergency contacts automatically. Our drivers undergo thorough background verification and are trained for courteous night-time service. For IT professionals working night shifts, we offer dedicated monthly packages with the same driver for consistent and reliable commutes.</p>
+                <p>Finding a reliable night taxi in Chennai can be challenging, but City Cabs Chennai makes it easy with our round-the-clock cab service. Whether you need a late night cab after a party, an early morning taxi for a 4 AM flight, or a midnight outstation drop to Pondicherry or Bangalore, service is available on advance booking. Driver and vehicle details are shared before pickup after confirmation.</p>
+                <p>Our night taxi service covers all Chennai areas including Anna Nagar, T. Nagar, OMR, Velachery, Adyar, Porur, Tambaram, and every locality. We also serve Chennai Airport (MAA) for red-eye flight arrivals and early morning departures. Night surcharge is a transparent 10-15% — no surge pricing, no hidden fees. Book your late-night cab in Chennai online or call +91 8428297982 in advance.</p>
+                <p>For late-night and early-morning travel, provide the pickup, destination, passenger contact and vehicle requirements when booking.</p>
               </div>
             </div>
           </section>
@@ -128,7 +128,7 @@ const NightTaxiChennai = () => {
           <section className="py-12 bg-gradient-to-r from-primary/10 to-secondary/10 text-center">
             <div className="container mx-auto px-4">
               <h2 className="text-2xl md:text-3xl font-bold mb-4">Need a Cab Right Now?</h2>
-              <p className="text-muted-foreground mb-6 max-w-xl mx-auto">Our night cabs are available 24/7. Call us anytime for instant dispatch.</p>
+              <p className="text-muted-foreground mb-6 max-w-xl mx-auto">24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support.</p>
               <div className="flex flex-wrap gap-3 justify-center">
                 <Button size="lg" asChild><Link to="/#booking">Book Night Cab</Link></Button>
                 <Button size="lg" variant="outline" asChild><a href="tel:+918428297982"><Phone className="w-4 h-4 mr-2" />+91 8428297982</a></Button>

@@ -26,7 +26,7 @@ const DropTaxiChennai = () => {
     { question: "Do drop taxis from Chennai cover Tamil Nadu, AP and Karnataka?", answer: "Yes. Our drop taxi network covers every district in Tamil Nadu, plus inter-state routes to Bangalore, Mysore, Tirupati, Nellore, Hyderabad, Kochi and Trivandrum with valid commercial permits." },
     { question: "Is there a minimum km charge for one-way drop?", answer: "Yes — most drop taxi routes have a 130 km minimum billing. For destinations under 130 km (e.g. Mahabalipuram, Kanchipuram), you pay the minimum slab. Longer routes are billed strictly per actual km." },
     { question: "Can I book a drop taxi from Chennai Airport (MAA)?", answer: "Absolutely. We do airport drop taxi pickups with flight monitoring on applicable pre-booked bookings — the driver meets you with a name board at the current airport pickup point. Common airport drop routes: MAA → Pondicherry ₹3,200 and MAA → Tirupati ₹3,500 (both all-inclusive)." },
-    { question: "How safe and secure is your drop taxi service?", answer: "Every drop cab is GPS-tracked with live trip sharing. Drivers are police-verified, trained in defensive highway driving, and carry valid commercial badges. SOS button, 24/7 control room, and ₹5 lakh passenger insurance on every trip." },
+    { question: "When are driver and vehicle details shared?", answer: "Driver and vehicle details are shared before pickup after the booking is confirmed." },
   ];
 
   const popularDrops = [
@@ -87,7 +87,7 @@ const DropTaxiChennai = () => {
             <div className="container mx-auto px-4 text-center max-w-4xl">
               <Badge variant="secondary" className="mb-4"><IndianRupee className="w-4 h-4 mr-1" />From ₹15/km</Badge>
               <h1 className="text-3xl md:text-5xl font-bold mb-4">Drop Taxi in Chennai — One-Way Drop Cab Service</h1>
-              <p className="speakable-intro text-lg md:text-xl text-muted-foreground mb-6">Pay only for the outward journey. Chennai drop taxi to Bangalore, Pondicherry, Tirupati, Vellore and every Tamil Nadu district from ₹15/km — no return fare, no hidden charges, GPS-tracked safe rides.</p>
+              <p className="speakable-intro text-lg md:text-xl text-muted-foreground mb-6">Pay only for the outward journey. Chennai drop taxi to Bangalore, Pondicherry, Tirupati, Vellore and every Tamil Nadu district from ₹15/km — no return fare, no hidden charges.</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" asChild><Link to="/#booking"><Car className="w-5 h-5 mr-2" />Book Drop Taxi</Link></Button>
                 <Button size="lg" variant="outline" asChild><a href="tel:+918428297982"><Phone className="w-5 h-5 mr-2" />84282 97982</a></Button>
@@ -101,8 +101,8 @@ const DropTaxiChennai = () => {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {[
                   { icon: Route, title: "One-Way Billing", desc: "No return-leg fare. Pay only outbound." },
-                  { icon: Shield, title: "Safe & Secure", desc: "Police-verified drivers, ₹5L insurance" },
-                  { icon: Clock, title: "24/7 Dispatch", desc: "Round-the-clock drop taxi booking" },
+                  { icon: Shield, title: "Booking Details", desc: "Driver and vehicle details before pickup" },
+                  { icon: Clock, title: "Advance Booking", desc: "24/7 service on advance booking" },
                   { icon: Star, title: "4.8★ on Google", desc: "76 Google reviews" },
                 ].map((f, i) => (
                   <Card key={i} className="text-center border-none shadow-sm">
@@ -132,8 +132,8 @@ const DropTaxiChennai = () => {
               <h2 className="text-2xl md:text-3xl font-bold mb-6">Tamil Nadu's Trusted One-Way Drop Taxi Network</h2>
               <div className="space-y-4 text-muted-foreground leading-relaxed">
                 <p>A drop taxi from Chennai is the smart way to travel one-way. Instead of paying for a round-trip outstation cab where you cover empty-return kilometres, you pay only for the actual distance to your destination. Our Chennai drop taxi service operates on transparent per-km pricing (sedan ₹15/km, SUV ₹19/km, Innova ₹22/km) inclusive of toll, driver bata and one-way fuel — making it 40-50% cheaper than traditional round-trip outstation rentals.</p>
-                <p>We run drop taxi services on every major corridor radiating from Chennai: the NH48 to Bangalore and Vellore, NH16 to Nellore and Tirupati, ECR to Pondicherry and Cuddalore, NH45 to Trichy and Madurai, and NH48 South to Coimbatore and Salem. Whether you need a Chennai to Bangalore drop taxi for a job interview, a one-way drop cab to Tirupati for early-morning darshan, or an urgent drop to Pondicherry from Chennai Airport, our 24/7 dispatch team confirms your booking in under 5 minutes.</p>
-                <p>Safety and reliability separate City Cabs Chennai from informal drop taxi operators. Every vehicle is GPS-tracked with live location shared on WhatsApp, drivers carry valid All-India Tourist Permits and are background-verified, and every passenger is covered by ₹5 lakh accidental insurance. We also offer drop taxi services from Chennai Airport (MAA) with flight monitoring on applicable pre-booked bookings and name-board meet-and-greet at the current airport pickup point — ideal for NRI families, business travellers and tourists heading directly outstation after landing.</p>
+                <p>We run drop taxi services on every major corridor radiating from Chennai: the NH48 to Bangalore and Vellore, NH16 to Nellore and Tirupati, ECR to Pondicherry and Cuddalore, NH45 to Trichy and Madurai, and NH48 South to Coimbatore and Salem. Whether you need a Chennai to Bangalore drop taxi for a job interview, a one-way drop cab to Tirupati for early-morning darshan, or an urgent drop to Pondicherry from Chennai Airport, advance booking is available.</p>
+                <p>Driver and vehicle details are shared before pickup after booking confirmation. We also offer drop taxi services from Chennai Airport (MAA) with flight monitoring on applicable pre-booked bookings and name-board meet-and-greet at the current airport pickup point — ideal for NRI families, business travellers and tourists heading directly outstation after landing.</p>
               </div>
             </div>
           </section>

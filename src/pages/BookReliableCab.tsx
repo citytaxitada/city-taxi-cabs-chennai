@@ -167,7 +167,7 @@ export default function BookReliableCab() {
         <meta name="author" content="City Cabs Chennai" />
         
         <meta property="og:title" content="Book Reliable Cab in Chennai - City Cabs" />
-        <meta property="og:description" content="Professional cab booking service in Chennai. Airport transfers, outstation trips, and local rentals with verified drivers." />
+        <meta property="og:description" content="Professional cab booking service in Chennai. Airport transfers, outstation trips, and local rentals with advance booking." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://cabschennai.in/cab-booking-chennai" />
         <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
@@ -248,7 +248,7 @@ export default function BookReliableCab() {
                   </CardHeader>
                   <CardContent>
                     <CardDescription className="text-justify">
-                      One-way and round-trip cabs to Bangalore, Pondicherry, Tirupati, Vellore, and more. Sedan from ₹15/km, SUV from ₹22/km. Clean vehicles and experienced drivers.
+                      One-way and round-trip cabs to Bangalore, Pondicherry, Tirupati, Vellore, and more. Sedan from ₹15/km, SUV from ₹22/km. Vehicle and driver details shared before pickup.
                     </CardDescription>
                   </CardContent>
                 </Card>
@@ -283,10 +283,8 @@ export default function BookReliableCab() {
                       <div className="p-4 bg-primary/10 rounded-full">
                         <Shield className="h-8 w-8 text-primary" />
                       </div>
-                      <h3 className="text-xl font-semibold">Verified Drivers</h3>
-                      <p className="text-muted-foreground text-justify">
-                        All our drivers are background-verified, trained, and experienced. Your safety and comfort are our top priorities on every journey.
-                      </p>
+                      <h3 className="text-xl font-semibold">Booking Details</h3>
+                      <p className="text-muted-foreground text-justify">Driver and vehicle details are shared before pickup after confirmation.</p>
                     </div>
                   </CardContent>
                 </Card>
@@ -325,9 +323,9 @@ export default function BookReliableCab() {
                       <div className="p-4 bg-primary/10 rounded-full">
                         <Clock className="h-8 w-8 text-primary" />
                       </div>
-                      <h3 className="text-xl font-semibold">24/7 Support</h3>
+                      <h3 className="text-xl font-semibold">Service &amp; Support Hours</h3>
                       <p className="text-muted-foreground text-justify">
-                        Round-the-clock booking and customer support. Call, WhatsApp, or email us anytime for immediate assistance.
+                        24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support.
                       </p>
                     </div>
                   </CardContent>
@@ -341,7 +339,7 @@ export default function BookReliableCab() {
             <div className="container mx-auto px-4">
               <h2 className="text-3xl font-bold text-center md:text-left mb-4">Our Vehicle Fleet</h2>
               <p className="text-muted-foreground mb-12 max-w-3xl text-justify">
-                Choose from our range of well-maintained vehicles suitable for different group sizes and travel requirements. All vehicles are regularly serviced, sanitized, and equipped with GPS tracking for your safety.
+                Choose from our range of well-maintained vehicles suitable for different group sizes and travel requirements. Choose the vehicle category based on passenger and luggage requirements.
               </p>
               <div className="grid gap-6 md:grid-cols-3">
                 <Card>

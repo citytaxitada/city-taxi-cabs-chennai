@@ -79,7 +79,7 @@ const faqCategories = [
       },
       {
         question: "Do you provide cabs for Tirupati darshan from Chennai?",
-        answer: "Yes, we offer specialized pilgrim packages for Tirupati Balaji darshan from Chennai. Our Tirupati package includes round-trip transportation, experienced drivers familiar with the route and temple timings, waiting time at Tirumala temple, and accommodation of elderly passengers with wheelchair assistance if needed. Package starts from ₹4,500 for sedan and ₹6,500 for SUV."
+        answer: "Yes, we offer specialized pilgrim packages for Tirupati Balaji darshan from Chennai. Our Tirupati package includes round-trip transportation, transport, waiting time at Tirumala temple, and accommodation of elderly passengers with wheelchair assistance if needed. Package starts from ₹4,500 for sedan and ₹6,500 for SUV."
       },
       {
         question: "Can I book a cab for multiple days or outstation tour packages?",
@@ -92,16 +92,16 @@ const faqCategories = [
     name: "Drivers & Safety",
     faqs: [
       {
-        question: "Are your drivers experienced and verified for outstation trips?",
-        answer: "Absolutely! All our drivers undergo thorough background verification, possess valid licenses, and have extensive experience driving on highways and long-distance routes. They are professionally trained, well-versed with popular routes across Tamil Nadu, Karnataka, Andhra Pradesh and Puducherry, and are committed to passenger safety and comfort throughout the journey."
+        question: "When are driver and vehicle details shared?",
+        answer: "Driver and vehicle details are shared before pickup after the booking is confirmed."
       },
       {
-        question: "Are the cabs equipped with GPS tracking?",
-        answer: "Yes, all our vehicles are equipped with GPS tracking systems. This allows us to monitor trips in real-time, provide accurate ETAs, and ensure your safety throughout the journey. You can also request live location sharing during your trip."
+        question: "How is a booking confirmed?",
+        answer: "The booking confirmation includes the agreed pickup, destination, timing, vehicle category and fare details."
       },
       {
-        question: "What safety measures do you follow?",
-        answer: "We prioritize passenger safety with regular vehicle maintenance, verified drivers with background checks, GPS tracking, sanitized vehicles, first-aid kits in all cabs, 24/7 customer support, and emergency contact protocols. Our drivers are trained in safe driving practices and customer service."
+        question: "What details should I check before pickup?",
+        answer: "Check the confirmed pickup, destination, travel time, vehicle category, fare and the driver and vehicle details shared before pickup."
       }
     ]
   },
@@ -119,7 +119,7 @@ const faqCategories = [
       },
       {
         question: "What happens if the driver is late or doesn't show up?",
-        answer: "In the rare case of driver delay beyond 15 minutes, we provide a 10% discount on your fare. If a driver doesn't show up, we arrange an immediate replacement and provide compensation in the form of future ride credits. Our 24/7 support ensures minimal disruption to your travel plans."
+        answer: "In the rare case of driver delay beyond 15 minutes, we provide a 10% discount on your fare. If a driver doesn't show up, we arrange an immediate replacement and provide compensation in the form of future ride credits. Contact support during the published human support hours."
       }
     ]
   },
@@ -129,7 +129,7 @@ const faqCategories = [
     faqs: [
       {
         question: "Do you operate 24/7?",
-        answer: "Yes, City Cabs Chennai operates 24/7, 365 days a year. Whether you need an early morning airport pickup, late-night drop, or an outstation trip on holidays, we're always available. Our customer support team is also available round the clock."
+        answer: "24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support."
       },
       {
         question: "Can I book a cab for someone else?",

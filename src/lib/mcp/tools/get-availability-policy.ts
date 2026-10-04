@@ -26,7 +26,7 @@ export default defineTool({
 
     return factResult(
       withProvenance(
-        "Pre-booked trips, including Chennai Airport transfers at midnight, are serviced 24/7 subject to booking confirmation. Immediate on-demand dispatch is not offered.",
+        `${businessFacts.hoursOfOperation} Immediate on-demand dispatch is not offered.`,
         data,
         {
           source: SOURCES.cityCabs,

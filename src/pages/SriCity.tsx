@@ -137,20 +137,6 @@ const SriCity = () => {
         },
       },
       {
-        "@type": "Service",
-        "@id": "https://cabschennai.in/sri-city#safefamily",
-        name: "Safe Family & Student Transfer — Chennai MGR Central ↔ Sri City",
-        description:
-          "Dedicated safe-travel service for kids, senior parents and female travellers between Chennai Central (MGR) station and Sri City / Krea University with verified driver, OTP pickup, live trip share and 24×7 family helpline.",
-        provider: { "@id": "https://cabschennai.in/sri-city#localbusiness" },
-        audience: {
-          "@type": "PeopleAudience",
-          suggestedMinAge: 5,
-          audienceType: "Students, unaccompanied minors, senior citizens, female travellers",
-        },
-        areaServed: ["Chennai Central Station", "Sri City", "Krea University", "Tada"],
-      },
-      {
         "@type": "Place",
         "@id": "https://cabschennai.in/sri-city#sricityplace",
         name: "Sri City",
@@ -227,7 +213,7 @@ const SriCity = () => {
           {
             "@type": "Question",
             name: "How do I book cabs in Sri City or cabs near me in Tada?",
-            acceptedAnswer: { "@type": "Answer", text: "Call or WhatsApp +91 84282 97982 24×7 — we dispatch the nearest cab in Sri City, Tada or Sullurpet within minutes for drop taxi, one way taxi or full day local car rental." },
+            acceptedAnswer: { "@type": "Answer", text: "Call or WhatsApp +91 84282 97982. 24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support." },
           },
           {
             "@type": "Question",
@@ -238,11 +224,6 @@ const SriCity = () => {
             "@type": "Question",
             name: "Do you offer local car rental and full day cabs in Sri City?",
             acceptedAnswer: { "@type": "Answer", text: "Yes. Local car rental packages of 4hr/40km, 8hr/80km and 12hr/120km are available for Sri City, Tada and Sullurpet — ideal for industrial visits, Krea events and temple tours." },
-          },
-          {
-            "@type": "Question",
-            name: "Is the MGR Chennai Central to Sri City transfer safe for kids and female travellers?",
-            acceptedAnswer: { "@type": "Answer", text: "Yes. Our Safe Family Transfer includes verified driver photo, OTP-verified pickup at Platform 1 with name placard, live trip share to family, child seat on request, SOS button and a 24×7 family helpline. Female drivers available on advance request." },
           },
           {
             "@type": "Question",
@@ -267,7 +248,7 @@ const SriCity = () => {
           {
             "@type": "Question",
             name: "Do you offer monthly corporate packages for Sri City industrial park?",
-            acceptedAnswer: { "@type": "Answer", text: "Yes. Monthly sedan / SUV packages with GST invoice are available for Isuzu, Colgate, Pepsi, Cadbury, Alstom and other Sri City SEZ employees commuting from Chennai." },
+            acceptedAnswer: { "@type": "Answer", text: "Yes. Leadership Sedan packages start at ₹65,000/month and Toyota Innova Crysta packages are ₹120,000/month. Both include 3,000 km, 26 working days and 12 hours/day." },
           },
           {
             "@type": "Question",
@@ -440,37 +421,14 @@ const SriCity = () => {
               </CardContent>
             </Card>
 
-            {/* Safe family transfer — highlight */}
-            <Card id="safe-family" className="border-2 border-primary/40">
-              <CardHeader className="bg-gradient-to-r from-primary/15 to-secondary/10">
-                <CardTitle className="flex items-center gap-2">
-                  <ShieldCheck className="h-6 w-6 text-primary" /> Chennai MGR Central ↔ Sri City — Safe Family Transfer
-                </CardTitle>
+            <Card id="terminal-fares">
+              <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
+                <CardTitle className="flex items-center gap-2"><Car className="h-6 w-6 text-primary" /> Chennai Terminal ↔ Sri City Fixed Fares</CardTitle>
               </CardHeader>
-              <CardContent className="p-6 space-y-4">
-                <p className="text-muted-foreground" style={{ textAlign: "justify" }}>
-                  Sending your child to Krea University, picking up senior parents arriving on the Howrah Mail, or coordinating a solo
-                  female traveller's late-night arrival at MGR Chennai Central? Our <strong>Safe Family Transfer</strong> is purpose-built
-                  for it — every booking is shadowed by a 24×7 family helpline and live trip share so you can watch the journey from
-                  pickup at Platform 1 all the way to the Sri City gate.
-                </p>
-                <div className="grid md:grid-cols-2 gap-4 text-sm">
-                  <ul className="space-y-2">
-                    <li className="flex gap-2"><ShieldCheck className="h-4 w-4 text-primary mt-1" /><span><strong>Verified driver photo &amp; ID</strong> shared 30 min before pickup</span></li>
-                    <li className="flex gap-2"><Baby className="h-4 w-4 text-primary mt-1" /><span>Free <strong>child safety seat</strong> on request; booster for ages 5–12</span></li>
-                    <li className="flex gap-2"><Phone className="h-4 w-4 text-primary mt-1" /><span><strong>OTP-verified pickup</strong> at Chennai Central Platform 1 with name placard</span></li>
-                    <li className="flex gap-2"><MapPin className="h-4 w-4 text-primary mt-1" /><span><strong>Live GPS trip share</strong> link auto-sent to up to 3 family contacts</span></li>
-                  </ul>
-                  <ul className="space-y-2">
-                    <li className="flex gap-2"><ShieldCheck className="h-4 w-4 text-primary mt-1" /><span><strong>Female driver available</strong> on 24-hr advance booking</span></li>
-                    <li className="flex gap-2"><ShieldCheck className="h-4 w-4 text-primary mt-1" /><span>In-app <strong>SOS button</strong> dialling 112 + our control room</span></li>
-                    <li className="flex gap-2"><Clock className="h-4 w-4 text-primary mt-1" /><span><strong>24×7 family helpline</strong> +91 84282 97982</span></li>
-                    <li className="flex gap-2"><Car className="h-4 w-4 text-primary mt-1" /><span>Door-step drop at Krea hostel / Sri City SEZ gate</span></li>
-                  </ul>
-                </div>
-                <div className="bg-muted p-3 rounded text-sm">
-                  <strong>Fixed fare from MGR Chennai Central (MAS):</strong> Sedan ₹3,000 · SUV ₹4,500 · Innova Crysta ₹5,500 · Tempo Traveller ₹10,500 (one-way, all-inclusive of toll, permit, GST, parking and driver bata).<br /><strong>Koyambedu CMBT:</strong> Sedan ₹3,000 · SUV ₹4,500 · Innova Crysta ₹5,500 · Tempo Traveller ₹10,500. <strong>Kilambakkam Bus Stand:</strong> Sedan ₹3,500 · SUV ₹5,500 · Innova Crysta ₹6,000 · Tempo Traveller ₹11,500. Same fares in both directions, all-inclusive.
-                </div>
+              <CardContent className="p-6 text-sm">
+                <p><strong>MGR Chennai Central and Koyambedu CMBT:</strong> Sedan ₹3,000 · SUV ₹4,500 · Innova Crysta ₹5,500 · Tempo Traveller ₹10,500.</p>
+                <p className="mt-2"><strong>Kilambakkam Bus Stand:</strong> Sedan ₹3,500 · SUV ₹5,500 · Innova Crysta ₹6,000 · Tempo Traveller ₹11,500.</p>
+                <p className="mt-2 text-muted-foreground">Same fares apply in both directions. Toll, permit, GST, parking and driver bata are included.</p>
               </CardContent>
             </Card>
 
@@ -677,12 +635,12 @@ const SriCity = () => {
             <Card id="active-industries">
               <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
                 <CardTitle className="flex items-center gap-2">
-                  <Building2 className="h-6 w-6 text-primary" /> Currently Active Sri City Employers We Serve
+                  <Building2 className="h-6 w-6 text-primary" /> Selected Sri City Employers and Destinations
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-6 space-y-3">
                 <p className="text-sm text-muted-foreground" style={{ textAlign: "justify" }}>
-                  Sri City hosts 200+ operational manufacturers across electronics, personal-care, FMCG, auto, building materials and pharma. Below are the currently operational employers we handle regular corporate, shift, vendor and visitor transport for. For the authoritative live tenant list, refer to <a href="https://www.sricity.in" target="_blank" rel="noopener noreferrer" className="text-primary underline">sricity.in</a>.
+                  Sri City hosts 200+ operational manufacturers across electronics, personal-care, FMCG, auto, building materials and pharma. The names below identify campuses and destinations within the operating environment; they do not imply a client or contractual relationship. For the authoritative live tenant list, refer to <a href="https://www.sricity.in" target="_blank" rel="noopener noreferrer" className="text-primary underline">sricity.in</a>.
                 </p>
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
                   {[
@@ -731,7 +689,7 @@ const SriCity = () => {
                   <div className="border rounded p-4">
                     <p className="font-semibold">KREA University, Sri City</p>
                     <p className="text-muted-foreground text-xs mt-1">
-                      Liberal-arts &amp; interwoven MBA university, Sri City campus (PIN 517646). Chennai admin/head office: <strong>KREA University, Alwarpet, Chennai</strong>. We handle regular Sri City ↔ Alwarpet HO shuttles (90 km · 2 hr 20 min · Sedan ₹3,000), MAA airport transfers for parents &amp; international students, and safe MGR Central pickups for first-year arrivals.
+                      Liberal-arts &amp; interwoven MBA university, Sri City campus (PIN 517646). Chennai admin/head office: <strong>KREA University, Alwarpet, Chennai</strong>. Sri City ↔ Alwarpet transfers can be arranged (90 km · 2 hr 20 min · Sedan ₹3,000), MAA airport transfers for parents &amp; international students, and safe MGR Central pickups for first-year arrivals.
                     </p>
                   </div>
                   <div className="border rounded p-4">
@@ -749,7 +707,7 @@ const SriCity = () => {
                   <div className="border rounded p-4">
                     <p className="font-semibold">Chinmaya Vidyalaya, Sri City</p>
                     <p className="text-muted-foreground text-xs mt-1">
-                      CBSE school serving Sri City families and employees' children. Verified-driver school-run transport on request, plus safe weekend Chennai / Tirupati family cabs. Child seat available.
+                      CBSE school serving Sri City families and employees' children. School-event and family transfers can be arranged on request.
                     </p>
                   </div>
                   <div className="border rounded p-4">
@@ -932,8 +890,7 @@ const SriCity = () => {
             <div className="text-center space-y-4 py-6">
               <h2 className="text-2xl md:text-3xl font-bold">Book your Sri City cab in 30 seconds</h2>
               <p className="text-muted-foreground max-w-2xl mx-auto" style={{ textAlign: "justify" }}>
-                From a quick drop taxi to a monthly corporate package — call, WhatsApp or book online. Safe, GPS-tracked and available
-                across Sri City, Tada and Sullurpet 24×7.
+                From a quick drop taxi to a monthly corporate package — call, WhatsApp or book online. 24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
                 <Button asChild size="lg" className="bg-gradient-to-r from-primary to-secondary min-h-12">

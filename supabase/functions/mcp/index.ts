@@ -83,7 +83,7 @@ var businessFacts = {
   ],
   paymentMethods: ["UPI", "Card", "Net Banking", "Cash", "Corporate Invoice", "Advance Bank Transfer"],
   languages: ["English", "Tamil", "Telugu", "Hindi"],
-  hoursOfOperation: "24/7 reservations; office 09:00\u201321:00 IST",
+  hoursOfOperation: "24/7 service on advance booking. 05:00\u201322:00 human dispatch/support. 22:01\u201304:59 AI support.",
   openingHoursSpec: [
     {
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
@@ -100,7 +100,7 @@ var businessFacts = {
     "https://maps.google.com/?cid=13392160875195607514",
     "https://www.citytaxi.co.in"
   ],
-  lastVerified: "2026-08-23"
+  lastVerified: "2026-10-04"
 };
 var yearsInBusiness = () => (/* @__PURE__ */ new Date()).getFullYear() - businessFacts.founded;
 
@@ -2964,7 +2964,7 @@ var get_availability_policy_default = defineTool16({
     };
     return factResult(
       withProvenance(
-        "Pre-booked trips, including Chennai Airport transfers at midnight, are serviced 24/7 subject to booking confirmation. Immediate on-demand dispatch is not offered.",
+        `${businessFacts.hoursOfOperation} Immediate on-demand dispatch is not offered.`,
         data,
         {
           source: SOURCES.cityCabs,
