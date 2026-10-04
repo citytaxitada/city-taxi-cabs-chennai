@@ -1,10 +1,10 @@
 # Performance Budget Report
 
-_Generated: 2026-10-04T16:56:21.893Z_
+_Generated: 2026-10-04T16:58:24.442Z_
 
 | Artifact | Current | Baseline | Ceiling | Mode | Status |
 |---|---:|---:|---:|:---:|:---:|
-| index.html | 45.2 KB | 31.0 KB | 45.0 KB | raw | **FAIL** |
+| index.html | 44.9 KB | 31.0 KB | 45.0 KB | raw | **DRIFT** |
 | initial-js | 103.9 KB | 141.5 KB | 170.0 KB | gzip | **OK** |
 | react-vendor | 57.5 KB | 57.5 KB | 120.0 KB | gzip | **OK** |
 | initial-css | 18.2 KB | 17.8 KB | 40.0 KB | gzip | **OK** |
@@ -23,8 +23,8 @@ APPROVE_BASELINE=1 node scripts/audit-perf-budget.mjs
 ```
 
 Top 5 largest per-route HTML files (of 512):
-- `airport-transfers/index.html` — 56.6 KB
-- `gummidipoondi/index.html` — 54.7 KB
-- `sullurupeta/index.html` — 51.7 KB
-- `chennai-to-tirupati-taxi/index.html` — 51.4 KB
-- `sri-city/index.html` — 51.2 KB
+- `airport-transfers/index.html` — 56.3 KB
+- `gummidipoondi/index.html` — 54.4 KB
+- `sullurupeta/index.html` — 51.4 KB
+- `chennai-to-tirupati-taxi/index.html` — 51.1 KB
+- `sri-city/index.html` — 50.9 KB
