@@ -224,7 +224,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     h1: "Sri City Executive Cab Service",
     badges: ["Innova Crysta", "Leadership Transport", "Monthly Package", "Premium SUV"],
     intro:
-      "Sri City executive cab service for visiting senior leadership travelling to SEZ facilities and the Krea University campus. Toyota Innova Crysta monthly packages are available with published operating limits and variable costs disclosed separately."
+      "Sri City executive cab service for visiting senior leadership travelling to SEZ facilities and the Krea University campus. Toyota Innova Crysta monthly packages are available with published operating limits and variable costs disclosed separately.",
     highlights: [
       { label: "Primary Vehicle", value: "Innova Crysta" },
       { label: "Per KM", value: "₹21 (outstation, 250 km/day min)" },
