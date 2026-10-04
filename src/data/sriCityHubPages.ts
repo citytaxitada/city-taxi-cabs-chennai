@@ -83,7 +83,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
       },
       {
         heading: "Group transfers and luggage",
-        body: "Innova Crysta seats 7 with 5 large suitcases. The 12-seater Tempo Traveller fits 12 passengers + 12 suitcases — ideal for Krea student batches, Kimberly-Clark shift batches and corporate offsite returns.",
+        body: "Innova Crysta is 6+1 standard (7+1 subject to availability). The Tempo Traveller is 12+1 standard — suited to student groups, shift batches and corporate offsite returns.",
       },
       {
         heading: "Female-passenger safety protocol",
