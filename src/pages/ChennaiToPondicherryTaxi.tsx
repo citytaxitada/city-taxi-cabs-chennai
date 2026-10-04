@@ -195,7 +195,7 @@ const ChennaiToPondicherryTaxi = () => {
     {
       question: "What is the cab fare from Chennai to Pondicherry?",
       answer:
-        "Chennai to Pondicherry one-way drop taxi fare is ₹3,200 for Sedan (Maruti Ciaz, Swift Dzire, Hyundai Aura, Xcent, Toyota Etios) and ₹4,800 for SUV (Toyota Innova, Crysta, Rumion, Mahindra Xylo, Maruti Ertiga) — both fully inclusive of toll, GST and driver bata. Tempo Traveller (12–14 seater) is ₹11,600. Round-trip options: Sedan 1D ₹5,680 / 2D ₹8,900 / 3D ₹12,400 / 4D ₹16,200; SUV 1D ₹8,060 / 2D ₹11,900 / 3D ₹17,300 / 4D ₹22,600.",
+        "Chennai to Pondicherry one-way drop taxi fare is ₹3,200 for Sedan (Maruti Ciaz, Swift Dzire, Hyundai Aura, Xcent, Toyota Etios) and ₹4,800 for SUV (Toyota Innova, Rumion, Mahindra Xylo, Maruti Ertiga) — both fully inclusive of toll, GST and driver bata. Tempo Traveller (12+1) is ₹11,600. Round-trip options: Sedan 1D ₹5,680 / 2D ₹8,900 / 3D ₹12,400 / 4D ₹16,200; SUV 1D ₹8,060 / 2D ₹11,900 / 3D ₹17,300 / 4D ₹22,600.",
     },
     {
       question: "Can international travelers pay by credit or debit card?",
@@ -367,7 +367,7 @@ const ChennaiToPondicherryTaxi = () => {
               },
               {
                 "@type": "Offer",
-                itemOffered: { "@type": "Service", "name": "SUV (Toyota Innova, Crysta, Rumion, Mahindra Xylo, Maruti Ertiga)" },
+                itemOffered: { "@type": "Service", "name": "SUV (Toyota Innova, Rumion, Mahindra Xylo, Maruti Ertiga)" },
                 priceSpecification: { "@type": "PriceSpecification", price: "4800", priceCurrency: "INR" },
               },
               {
@@ -615,7 +615,7 @@ const ChennaiToPondicherryTaxi = () => {
                           <TableCell className="hidden md:table-cell">~$36</TableCell>
                         </TableRow>
                         <TableRow>
-                          <TableCell className="font-medium">SUV (Toyota Innova, Crysta, Rumion, Mahindra Xylo, Maruti Ertiga)</TableCell>
+                          <TableCell className="font-medium">SUV (Toyota Innova, Rumion, Mahindra Xylo, Maruti Ertiga)</TableCell>
                           <TableCell>6-7 Passengers</TableCell>
                           <TableCell className="font-bold text-primary">₹{suvFare}+</TableCell>
                           <TableCell className="hidden md:table-cell">~$54</TableCell>

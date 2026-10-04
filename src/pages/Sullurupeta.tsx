@@ -79,7 +79,7 @@ const Sullurupeta = () => {
     },
     {
       q: "Which cab models are available for Sullurupeta to Chennai Airport transfers?",
-      a: "Sedans (4 passengers + 2 bags): Maruti Swift Dzire, Toyota Etios, Hyundai Aura, Hyundai Xcent, Maruti Ciaz, Tata Zest. SUVs (6–7 passengers + 4 bags): Toyota Innova, Mahindra Xylo, Mahindra Marazzo, Innova Crysta, Toyota Hycross. Tempo Travellers (12 / 17 seater) for group transfers.",
+      a: "Sedans (recommended booking capacity 4 passengers + 2 bags): Swift Dzire, Etios, Aura, Ciaz, Zest and similar. SUVs (Ertiga, Rumion, Innova, Xylo, Marazzo — 6+1 and 7+1 options subject to availability). Toyota Innova Crysta: 6+1 standard, 7+1 subject to availability. Tempo Traveller: 12+1 standard; 18+1 and 24+1 on demand, subject to availability.",
     },
     {
       q: "Do you offer outstation cabs from Sullurupeta to Bangalore, Vellore or Pondicherry?",
@@ -446,7 +446,7 @@ const Sullurupeta = () => {
                 <h3 className="font-semibold text-lg text-primary">Sedan options (4 passengers + 2 bags)</h3>
                 <p>{sedans.join(" · ")}</p>
 
-                <h3 className="font-semibold text-lg text-primary">SUV options (6–7 passengers + 4 bags)</h3>
+                <h3 className="font-semibold text-lg text-primary">SUV options (6+1 / 7+1, subject to availability)</h3>
                 <p>{suvs.join(" · ")}</p>
 
                 <div className="bg-secondary/10 p-4 rounded-lg border-l-4 border-primary">

@@ -30,7 +30,7 @@ export default defineTool({
         "Outstation one-way & round-trip cabs",
         "Local half-day / full-day packages",
         "Luxury car rental",
-        "Tempo traveller (12–14 seater)",
+        "Tempo Traveller (12+1; 18+1 and 24+1 on demand)",
         "Corporate, night, and wedding cabs",
       ],
       lastVerified: businessFacts.lastVerified,

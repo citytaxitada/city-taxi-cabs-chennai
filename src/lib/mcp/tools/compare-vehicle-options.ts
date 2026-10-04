@@ -67,7 +67,7 @@ export default defineTool({
       withProvenance(
         distanceKm
           ? `Fare comparison across sedan, SUV, Innova Crysta and tempo traveller for a ${distanceKm} km ${service.replace(/_/g, " ")} trip.`
-          : "City Cabs operates sedan, SUV, Innova Crysta and 12–14 seater tempo traveller vehicles.",
+          : "City Cabs operates sedan, SUV, Innova Crysta and 12+1 Tempo Traveller vehicles.",
         data,
         {
           source: SOURCES.cityCabs,
