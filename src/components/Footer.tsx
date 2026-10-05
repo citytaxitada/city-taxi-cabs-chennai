@@ -253,7 +253,7 @@ const Footer = () => {
 
         {/* Contact Info - Enhanced NAP */}
         <div className="py-4 border-b">
-          <p className="font-semibold text-xs mb-2">Contact Us - Available 24/7</p>
+          <p className="font-semibold text-xs mb-2">Contact Us</p>
           <address className="not-italic space-y-3 text-xs" itemScope itemType="https://schema.org/LocalBusiness">
             <meta itemProp="name" content="City Cabs Chennai" />
             <div className="flex items-center gap-2">
