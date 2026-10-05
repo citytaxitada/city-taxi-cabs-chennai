@@ -253,7 +253,7 @@ const Footer = () => {
 
         {/* Contact Info - Enhanced NAP */}
         <div className="py-4 border-b">
-          <p className="font-semibold text-xs mb-2">Contact Us - Available 24/7</p>
+          <p className="font-semibold text-xs mb-2">Contact Us</p>
           <address className="not-italic space-y-3 text-xs" itemScope itemType="https://schema.org/LocalBusiness">
             <meta itemProp="name" content="City Cabs Chennai" />
             <div className="flex items-center gap-2">
@@ -283,8 +283,7 @@ const Footer = () => {
             </div>
             <div className="flex items-center gap-1.5">
               <Clock className="h-3 w-3 text-primary" aria-hidden="true" />
-              <span className="text-muted-foreground"><strong>Operating Hours:</strong> 24 Hours, 7 Days a Week | <strong>Response Time:</strong> Within 5 minutes
-              </span>
+              <span className="text-muted-foreground">24/7 on advance booking (05:00–22:00 human support)</span>
             </div>
           </address>
         </div>

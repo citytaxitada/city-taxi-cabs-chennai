@@ -30,7 +30,7 @@ const entityRows = [
   { icon: Plane,    term: "Airports Served",     value: "Chennai (MAA) · Tirupati / Renigunta (TIR)" },
   { icon: Building2,term: "Fleet Types",         value: "Sedan · SUV · Innova Crysta · Tempo Traveller · Luxury" },
   { icon: Languages,term: "Languages",           value: businessFacts.languages.join(", ") },
-  { icon: Clock,    term: "Booking Availability",value: "24×7 · Advance booking supported" },
+  { icon: Clock,    term: "Booking Availability",value: businessFacts.hoursOfOperation },
   { icon: Wallet,   term: "Payment Methods",     value: businessFacts.paymentMethods.join(" · ") },
   { icon: XCircle,  term: "Cancellation",        value: "Free up to 6 hrs before pickup" },
 ];
