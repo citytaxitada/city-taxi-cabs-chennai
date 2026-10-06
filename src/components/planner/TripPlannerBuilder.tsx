@@ -44,7 +44,7 @@ interface RouteResult {
 }
 
 export const TripPlannerBuilder = () => {
-  const { loaded, loadMaps } = useGoogleMaps();
+  const { loaded, error: mapsError } = useGoogleMaps(true);
   const [startId, setStartId] = useState<string>("");
   const [customAddr, setCustomAddr] = useState("");
   const [customCoords, setCustomCoords] = useState<{ lat: number; lng: number } | null>(null);
@@ -112,12 +112,8 @@ export const TripPlannerBuilder = () => {
       setRouteError("Choose your drop-off location first.");
       return;
     }
+    if (!loaded) return;
     setRouteError(null);
-    if (!loaded) {
-      loadMaps();
-      setRouteError("Loading maps… press Build My Route again in a moment.");
-      return;
-    }
     setRouting(true);
     const origin = new google.maps.LatLng(startCoords.lat, startCoords.lng);
     const destination = endMode === "custom" && endCoords
@@ -288,10 +284,11 @@ export const TripPlannerBuilder = () => {
             ))}
           </ul>
         )}
-        <Button className="mt-3 w-full min-h-[48px]" disabled={!startCoords || cart.length === 0 || routing} onClick={buildRoute}>
-          {routing ? "Building route…" : "Build My Route"}
+        <Button className="mt-3 w-full min-h-[48px]" disabled={!loaded || !startCoords || cart.length === 0 || routing} onClick={buildRoute}>
+          {!loaded && !mapsError ? "Loading maps…" : routing ? "Building route…" : "Build My Route"}
         </Button>
         {!startCoords && <p className="text-xs text-muted-foreground mt-1">Choose a start point first.</p>}
+        {mapsError && <p className="text-xs text-destructive mt-1">Maps could not load. Please refresh or request a quote on WhatsApp.</p>}
         {routeError && <p className="text-xs text-destructive mt-1">{routeError}</p>}
       </Card>
 
