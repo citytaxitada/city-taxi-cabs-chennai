@@ -20,6 +20,7 @@ const Contact = lazy(() => import("./pages/Contact"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogArticle = lazy(() => import("./pages/BlogArticle"));
 const Tariff = lazy(() => import("./pages/Tariff"));
+const TripPlanner = lazy(() => import("./pages/TripPlanner"));
 const SriCity = lazy(() => import("./pages/SriCity"));
 const SriCityCorporateCab = lazy(() => import("./pages/SriCityCorporateCab"));
 const Sullurupeta = lazy(() => import("./pages/Sullurupeta"));
@@ -139,6 +140,7 @@ const App = () => (
           <Route path="/blog/:slug" element={<Suspense fallback={<PageLoader />}><BlogArticle /></Suspense>} />
           <Route path="/contact" element={<Suspense fallback={<PageLoader />}><Contact /></Suspense>} />
           <Route path="/tariff" element={<Suspense fallback={<PageLoader />}><Tariff /></Suspense>} />
+          <Route path="/trip-planner" element={<Suspense fallback={<PageLoader />}><TripPlanner /></Suspense>} />
           <Route path="/services" element={<Suspense fallback={<PageLoader />}><ServicesPage /></Suspense>} />
           <Route path="/faq" element={<Suspense fallback={<PageLoader />}><FAQPage /></Suspense>} />
           <Route path="/sri-city" element={<Suspense fallback={<PageLoader />}><SriCity /></Suspense>} />
