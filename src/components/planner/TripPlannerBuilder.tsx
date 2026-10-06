@@ -4,7 +4,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Check, Plus, X, MessageCircle, AlertTriangle } from "lucide-react";
+import { Check, Plus, X, MessageCircle, AlertTriangle, MapPin, Flag, CalendarDays, Clock, Car, Info, ShieldCheck, Route as RouteIcon } from "lucide-react";
 import { LocationAutocomplete } from "@/components/LocationAutocomplete";
 import { BookingForm } from "@/components/booking/BookingForm";
 import { TimePicker } from "@/components/booking/TimePicker";
@@ -236,17 +236,30 @@ export const TripPlannerBuilder = () => {
     distance: route.km,
   };
 
+  const StepHeader = ({ n, title, sub }: { n: number; title: string; sub?: string }) => (
+    <div className="flex items-center gap-3 -mx-4 -mt-4 mb-3 px-4 py-3 rounded-t-lg bg-gradient-to-r from-primary/10 to-secondary/10">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground text-sm font-bold">{n}</span>
+      <div>
+        <h2 className="font-semibold leading-tight">{title}</h2>
+        {sub && <p className="text-xs text-muted-foreground">{sub}</p>}
+      </div>
+    </div>
+  );
+
   return (
     <div className="space-y-4">
       {/* 1. Trip setup */}
-      <Card className="p-4 space-y-4">
-        <h2 className="font-semibold">1. Trip setup</h2>
+      <Card className="p-4 space-y-4 overflow-hidden">
+        <StepHeader n={1} title="Trip setup" sub="Where and when should we pick you up?" />
         <div className="grid gap-4 md:grid-cols-2">
-          <div className="space-y-2">
-            <span className="text-sm font-medium">Pickup location</span>
+          <div className="space-y-2 rounded-lg bg-primary/5 p-3">
+            <span className="flex items-center gap-2 text-sm font-medium">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs font-bold">P</span>
+              <MapPin className="h-4 w-4 text-primary" />Pickup location
+            </span>
             <div className="flex flex-wrap gap-2">
               {PLANNER_START_POINTS.filter((s) => s.coords).map((s) => (
-                <Button key={s.id} size="sm" variant={startId === s.id ? "default" : "outline"} className="min-h-[44px]"
+                <Button key={s.id} size="sm" variant={startId === s.id ? "default" : "outline"} className="min-h-[48px]"
                   onClick={() => { setStartId(s.id); setRoute(null); }}>
                   {s.label}
                 </Button>
@@ -255,12 +268,15 @@ export const TripPlannerBuilder = () => {
             <LocationAutocomplete value={start?.coords ? "" : customAddr} onChange={onCustom}
               placeholder="Or search any Chennai hotel / address" />
           </div>
-          <div className="space-y-2">
-            <span className="text-sm font-medium">Drop location</span>
+          <div className="space-y-2 rounded-lg bg-secondary/5 p-3">
+            <span className="flex items-center gap-2 text-sm font-medium">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-secondary text-secondary-foreground text-xs font-bold">D</span>
+              <Flag className="h-4 w-4 text-secondary" />Drop location
+            </span>
             <div className="flex flex-wrap gap-2">
-              <Button size="sm" variant={endMode === "return" ? "default" : "outline"} className="min-h-[44px]"
+              <Button size="sm" variant={endMode === "return" ? "default" : "outline"} className="min-h-[48px]"
                 onClick={() => { setEndMode("return"); setRoute(null); }}>Return to starting point</Button>
-              <Button size="sm" variant={endMode === "custom" ? "default" : "outline"} className="min-h-[44px]"
+              <Button size="sm" variant={endMode === "custom" ? "default" : "outline"} className="min-h-[48px]"
                 onClick={() => { setEndMode("custom"); setRoute(null); }}>Different drop-off location</Button>
             </div>
             {endMode === "custom" && (
@@ -270,8 +286,8 @@ export const TripPlannerBuilder = () => {
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
-            <label htmlFor="planner-date" className="text-sm font-medium">Pickup Date</label>
-            <Input id="planner-date" type="date" min={todayStr} value={pickupDate} className="min-h-[44px]"
+            <label htmlFor="planner-date" className="flex items-center gap-1.5 text-sm font-medium"><CalendarDays className="h-4 w-4 text-primary" />Pickup Date</label>
+            <Input id="planner-date" type="date" min={todayStr} value={pickupDate} className="min-h-[48px]"
               onChange={(e) => {
                 const v = e.target.value;
                 setPickupDate(v && v < todayStr ? todayStr : v);
@@ -279,31 +295,31 @@ export const TripPlannerBuilder = () => {
               }} />
           </div>
           <div>
-            <span className="text-sm font-medium">Pickup Time</span>
+            <span className="flex items-center gap-1.5 text-sm font-medium"><Clock className="h-4 w-4 text-primary" />Pickup Time</span>
             <TimePicker value={pickupTime} onChange={setPickupTime} selectedDate={pickupDate} placeholder="Select pickup time" />
           </div>
         </div>
       </Card>
 
       {/* 2. Places */}
-      <Card className="p-4">
-        <h2 className="font-semibold mb-2">2. Choose places</h2>
-        <p className="text-xs text-muted-foreground mb-2">A curated selection of popular Chennai places — not a complete list.</p>
-        <div className="mb-3 space-y-1">
-          <span className="text-sm font-medium">Add Custom Stop</span>
+      <Card className="p-4 overflow-hidden">
+        <StepHeader n={2} title="Choose places" sub="A curated selection of popular Chennai places — not a complete list." />
+        <div className="mb-3 space-y-1 rounded-lg border-2 border-dashed border-border p-3">
+          <span className="flex items-center gap-1.5 text-sm font-medium"><Plus className="h-4 w-4 text-primary" />Add Custom Stop</span>
           <div className="flex gap-2">
             <div className="flex-1" key={stopKey}>
               <LocationAutocomplete value={stopAddr} onChange={onStop} placeholder="Search any place to add as a stop" />
             </div>
-            <Button className="min-h-[44px]" disabled={!stopCoords || !stopAddr} onClick={addCustomStop}>
+            <Button className="min-h-[48px]" disabled={!stopCoords || !stopAddr} onClick={addCustomStop}>
               <Plus className="h-4 w-4 mr-1" />Add
             </Button>
           </div>
         </div>
-        <Input placeholder="Search places or areas" value={query} onChange={(e) => setQuery(e.target.value)} className="mb-2" />
+        <Input placeholder="Search places or areas" value={query} onChange={(e) => setQuery(e.target.value)} className="mb-2 min-h-[48px]" />
         <div className="flex flex-wrap gap-1.5 mb-3">
           {["All", ...ATTRACTION_CATEGORIES].map((c) => (
-            <Badge key={c} variant={category === c ? "default" : "outline"} className="cursor-pointer py-1" onClick={() => setCategory(c)}>{c}</Badge>
+            <Badge key={c} variant={category === c ? "default" : "outline"}
+              className={`cursor-pointer py-1.5 px-3 ${category === c ? "" : "hover:bg-primary/10"}`} onClick={() => setCategory(c)}>{c}</Badge>
           ))}
         </div>
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -311,12 +327,18 @@ export const TripPlannerBuilder = () => {
             const on = selected.includes(a.id);
             return (
               <button key={a.id} type="button" onClick={() => toggle(a.id)} aria-pressed={on}
-                className={`text-left rounded-lg border p-3 transition-colors ${on ? "border-primary bg-primary/10" : "border-border hover:bg-muted"}`}>
+                className={`text-left rounded-lg border p-3 transition-all ${on ? "border-primary bg-primary/10 ring-2 ring-primary" : "border-border hover:bg-muted hover:shadow-sm"}`}>
                 <div className="flex items-start justify-between gap-2">
                   <span className="font-medium">{a.name}</span>
-                  {on ? <Check className="h-4 w-4 text-primary shrink-0" /> : <Plus className="h-4 w-4 text-muted-foreground shrink-0" />}
+                  {on
+                    ? <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground shrink-0"><Check className="h-4 w-4" /></span>
+                    : <span className="flex h-6 w-6 items-center justify-center rounded-full bg-muted shrink-0"><Plus className="h-4 w-4 text-muted-foreground" /></span>}
                 </div>
-                <div className="text-xs text-muted-foreground">{a.area} · {a.category} · ~{a.suggestedVisitMinutes} min</div>
+                <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+                  <span>{a.area}</span>
+                  <span className="rounded-full bg-secondary/10 px-2 py-0.5 text-secondary">{a.category}</span>
+                  <span className="rounded-full bg-primary/10 px-2 py-0.5 text-primary">~{a.suggestedVisitMinutes} min</span>
+                </div>
                 <div className="text-xs mt-1">{a.shortDescription}</div>
               </button>
             );
@@ -325,20 +347,22 @@ export const TripPlannerBuilder = () => {
       </Card>
 
       {/* 3. Cart */}
-      <Card className="p-4">
-        <h2 className="font-semibold mb-2">3. Trip cart — {cart.length} place{cart.length === 1 ? "" : "s"} · visit ~{fmt(visitMin)}</h2>
+      <Card className="p-4 overflow-hidden">
+        <StepHeader n={3} title={`Your route — ${cart.length} place${cart.length === 1 ? "" : "s"}`} sub={`Visit time ~${fmt(visitMin)}`} />
         {cart.length === 0 ? <p className="text-sm text-muted-foreground">No places selected yet.</p> : (
-          <ul className="space-y-1">
-            {cart.map((a) => (
-              <li key={a.id} className="flex items-center justify-between text-sm">
+          <ul className="flex flex-wrap gap-2">
+            {cart.map((a, i) => (
+              <li key={a.id} className="flex items-center gap-2 rounded-full bg-muted pl-1 text-sm">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs font-bold">{i + 1}</span>
                 <span>{a.name} <span className="text-muted-foreground">({a.area})</span></span>
-                <Button size="icon" variant="ghost" className="min-h-[44px] min-w-[44px]" aria-label={`Remove ${a.name}`}
+                <Button size="icon" variant="ghost" className="min-h-[48px] min-w-[48px] rounded-full" aria-label={`Remove ${a.name}`}
                   onClick={() => (a.id.startsWith("custom-") ? removeCustom(a.id) : toggle(a.id))}><X className="h-4 w-4" /></Button>
               </li>
             ))}
           </ul>
         )}
-        <Button className="mt-3 w-full min-h-[48px]" disabled={!loaded || !startCoords || cart.length === 0 || routing} onClick={buildRoute}>
+        <Button size="lg" className="mt-3 w-full min-h-[48px] font-semibold" disabled={!loaded || !startCoords || cart.length === 0 || routing} onClick={buildRoute}>
+          <RouteIcon className="h-4 w-4 mr-2" />
           {!loaded && !mapsError ? "Loading maps…" : routing ? "Building route…" : "Build My Route"}
         </Button>
         {!startCoords && <p className="text-xs text-muted-foreground mt-1">Choose a pickup location first.</p>}
@@ -348,26 +372,43 @@ export const TripPlannerBuilder = () => {
 
       {/* 4. Result */}
       {route && (
-        <Card className="p-4 space-y-3">
-          <h2 className="font-semibold">Your Chennai Day Plan</h2>
-          <div className="grid grid-cols-2 gap-2 text-sm">
-            <div className="col-span-2">Pickup: <b>{startLabel}</b></div>
-            <div className="col-span-2">Drop: <b>{endLabel}</b></div>
-            <div>Places: <b>{route.order.length}</b></div>
-            <div>Overall road distance: <b>{Math.round(route.km)} km</b></div>
-            <div>Driving time: <b>{fmt(route.driveMin)}</b></div>
-            <div>Visit time: <b>{fmt(visitMin)}</b></div>
-            <div className="col-span-2">Estimated total: <b>{fmt(totalMin)}</b></div>
+        <Card className="p-4 space-y-3 overflow-hidden">
+          <StepHeader n={4} title="Your Chennai Day Plan" sub="Fare and booking" />
+          <div className="grid gap-2 text-sm sm:grid-cols-2">
+            <div className="flex items-center gap-2"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs font-bold">P</span>Pickup: <b>{startLabel}</b></div>
+            <div className="flex items-center gap-2"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-secondary text-secondary-foreground text-xs font-bold">D</span>Drop: <b>{endLabel}</b></div>
             {pickupDate && pickupTime && (
-              <div className="col-span-2">Pickup: <b>{pickupDate} at {pickupTime}</b>{estimatedEnd && <> · Estimated end: <b>{estimatedEnd}</b></>}</div>
+              <div className="sm:col-span-2">Pickup: <b>{pickupDate} at {pickupTime}</b>{estimatedEnd && <> · Estimated end: <b>{estimatedEnd}</b></>}</div>
             )}
           </div>
-          <p className="text-xs text-muted-foreground">{DISCLAIMER}</p>
+          <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
+            {[
+              { icon: RouteIcon, label: "Overall road distance", value: `${Math.round(route.km)} km`, tone: "bg-primary/10 text-primary" },
+              { icon: Car, label: "Driving time", value: fmt(route.driveMin), tone: "bg-secondary/10 text-secondary" },
+              { icon: MapPin, label: `Visit time · ${route.order.length} places`, value: fmt(visitMin), tone: "bg-primary/10 text-primary" },
+              { icon: Clock, label: "Estimated total", value: fmt(totalMin), tone: "bg-secondary/10 text-secondary" },
+            ].map(({ icon: I, label, value, tone }) => (
+              <div key={label} className="rounded-lg bg-muted/50 p-3">
+                <span className={`mb-1 inline-flex h-7 w-7 items-center justify-center rounded-full ${tone}`}><I className="h-4 w-4" /></span>
+                <div className="text-xs text-muted-foreground">{label}</div>
+                <div className="font-bold">{value}</div>
+              </div>
+            ))}
+          </div>
+          <div className="flex gap-2 rounded-md bg-muted p-3 text-xs text-muted-foreground">
+            <Info className="h-4 w-4 shrink-0 mt-0.5" />
+            <p>{DISCLAIMER}</p>
+          </div>
           <TripPlannerMap directions={route.directions} pickupLabel={startLabel} dropLabel={endLabel} stopNames={stopNames} />
-          <ol className="text-sm space-y-0.5">
-            <li className="text-muted-foreground">P · Pickup: {startLabel}</li>
-            {route.order.map((a, i) => <li key={a.id}>{i + 1}. {a.name}</li>)}
-            <li className="text-muted-foreground">D · {endMode === "custom" ? "Drop-off" : "Return"}: {endLabel}</li>
+          <ol className="relative ml-3 border-l-2 border-primary/30 text-sm space-y-3 py-1">
+            <li className="relative pl-6"><span className="absolute -left-[13px] flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs font-bold">P</span>Pickup: {startLabel}</li>
+            {route.order.map((a, i) => (
+              <li key={a.id} className="relative pl-6">
+                <span className="absolute -left-[13px] flex h-6 w-6 items-center justify-center rounded-full border-2 border-primary bg-background text-primary text-xs font-bold">{i + 1}</span>
+                <span className="font-medium">{a.name}</span> <span className="text-muted-foreground">· ~{a.suggestedVisitMinutes} min</span>
+              </li>
+            ))}
+            <li className="relative pl-6"><span className="absolute -left-[13px] flex h-6 w-6 items-center justify-center rounded-full bg-secondary text-secondary-foreground text-xs font-bold">D</span>{endMode === "custom" ? "Drop-off" : "Return"}: {endLabel}</li>
           </ol>
           {!fits && (
             <div className="flex gap-2 rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm">
@@ -380,20 +421,27 @@ export const TripPlannerBuilder = () => {
           )}
           <div className="flex flex-wrap gap-2">
             {VEHICLES.map((v) => (
-              <Button key={v.id} size="sm" variant={vehicle === v.id ? "default" : "outline"} className="min-h-[44px]" onClick={() => setVehicle(v.id)}>{v.label}</Button>
+              <Button key={v.id} size="sm" variant={vehicle === v.id ? "default" : "outline"} className="min-h-[48px]" onClick={() => setVehicle(v.id)}>
+                <Car className="h-4 w-4 mr-1" />{v.label}
+              </Button>
             ))}
           </div>
-          <div className="text-lg font-semibold">
+          <div className="rounded-lg bg-gradient-to-r from-primary/10 to-secondary/10 p-3 text-lg font-semibold">
             {fare != null ? <>8 hr / 80 km package — ₹{fare.toLocaleString("en-IN")}</> : "Exact fare required for this itinerary"}
+          </div>
+          <div className="flex flex-wrap gap-3 text-xs text-muted-foreground">
+            <span className="flex items-center gap-1"><Clock className="h-3.5 w-3.5 text-primary" />24/7 service</span>
+            <span className="flex items-center gap-1"><ShieldCheck className="h-3.5 w-3.5 text-primary" />Package fare from our tariff</span>
+            <span className="flex items-center gap-1"><MessageCircle className="h-3.5 w-3.5 text-whatsapp" />WhatsApp support</span>
           </div>
           <div className="flex flex-col sm:flex-row gap-2">
             {fare != null && dbVehicle && (
-              <Button className="min-h-[48px]" disabled={!tripDetails} onClick={() => setBookingOpen(true)}>Book this trip</Button>
+              <Button size="lg" className="min-h-[48px] font-semibold" disabled={!tripDetails} onClick={() => setBookingOpen(true)}>Book this trip</Button>
             )}
             {fare != null && dbVehicle && !tripDetails && (
               <p className="text-xs text-muted-foreground self-center">Select pickup date and time to book.</p>
             )}
-            <Button asChild variant="outline" className="min-h-[48px]">
+            <Button asChild size="lg" className="min-h-[48px] bg-whatsapp text-whatsapp-foreground hover:bg-whatsapp/90">
               <a href={waHref} target="_blank" rel="noopener noreferrer">
                 <MessageCircle className="h-4 w-4 mr-2" />{fare != null ? "Share on WhatsApp" : "Request Quote on WhatsApp"}
               </a>
@@ -401,6 +449,7 @@ export const TripPlannerBuilder = () => {
           </div>
         </Card>
       )}
+
 
       {bookingOpen && tripDetails && dbVehicle && fare != null && (
         <BookingForm
