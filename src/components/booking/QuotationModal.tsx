@@ -99,17 +99,9 @@ export const QuotationModal = ({
     if (error) {
       console.error('Error fetching vehicles:', error);
     } else {
-      const list = (data || []) as Vehicle[];
-      const hasCrysta = list.some((v) => categoryForVehicleType(v.vehicle_type).id === "crysta");
-      if (hasCrysta || list.length === 0) {
-        setVehicles(list);
-      } else {
-        // Insert Crysta after the standard SUV.
-        const idx = list.findIndex((v) => v.vehicle_type === "suv");
-        const next = [...list];
-        next.splice(idx >= 0 ? idx + 1 : next.length, 0, CRYSTA_VEHICLE);
-        setVehicles(next);
-      }
+      // Only genuine database vehicle rows are offered; no virtual/fake IDs
+      // can reach create_public_booking.
+      setVehicles((data || []) as Vehicle[]);
     }
     setLoading(false);
   };

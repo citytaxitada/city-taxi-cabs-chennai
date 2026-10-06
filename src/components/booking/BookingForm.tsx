@@ -192,7 +192,7 @@ export const BookingForm = ({
 
       const bookingPayload = {
         service_type: (serviceTypeMap[tripDetails.serviceType] || tripDetails.serviceType),
-        vehicle_id: selectedVehicle.id,
+        vehicle_id: /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(selectedVehicle?.id ?? '')) ? selectedVehicle.id : null,
         pickup_locations: tripDetails.pickupLocations,
         dropoff_locations: tripDetails.dropoffLocations,
         pickup_date: tripDetails.pickupDate,
@@ -361,6 +361,20 @@ export const BookingForm = ({
                   <span className="text-muted-foreground">Date & Time:</span>
                   <span className="font-medium">{tripDetails.pickupDate} at {tripDetails.pickupTime} ({getTimeOfDay(tripDetails.pickupTime)})</span>
                 </div>
+                {tripDetails.pickupLocations?.[0]?.value && (tripDetails.endLocation || tripDetails.estimatedEndTime) && (
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Pickup:</span>
+                    <span className="font-medium text-right">{tripDetails.pickupLocations[0].value}</span>
+                  </div>
+                )}
+                {(tripDetails.endLocation || tripDetails.estimatedEndTime) && (
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Trip End:</span>
+                    <span className="font-medium text-right">
+                      {tripDetails.endLocation}{tripDetails.estimatedEndTime ? ` · est. ${tripDetails.estimatedEndTime}` : ''}
+                    </span>
+                  </div>
+                )}
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Passengers:</span>
                   <span className="font-medium">{tripDetails.adults} Adults, {tripDetails.kids} Kids</span>
@@ -450,7 +464,7 @@ export const BookingForm = ({
               </div>
 
               <div className="space-y-1">
-                <Label htmlFor="notes">Special Requests (Optional)</Label>
+                <Label htmlFor="notes">Customer remarks, special requests, feedback or suggestions</Label>
                 <Textarea
                   id="notes"
                   value={notes.replace(/Flight:\s*[A-Z0-9-]+\s*\|?\s*/i, '')}
@@ -460,7 +474,7 @@ export const BookingForm = ({
                     const newNotes = e.target.value;
                     setNotes(flightPart ? `${flightPart} | ${newNotes}` : newNotes);
                   }}
-                  placeholder="Any special requirements"
+                  placeholder="Add any special requests, remarks, feedback or suggestions"
                   maxLength={1000}
                   rows={2}
                 />
