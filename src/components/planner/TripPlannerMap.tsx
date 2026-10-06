@@ -54,8 +54,15 @@ export const TripPlannerMap = ({ directions, pickupLabel, dropLabel, stopNames }
   }, []);
 
   return (
-    <Card className="w-full h-[280px] md:h-[350px] overflow-hidden relative">
-      <div ref={ref} className="absolute inset-0" aria-label="Trip route map" role="region" />
-    </Card>
+    <div className="space-y-2">
+      <Card className="w-full h-[280px] md:h-[350px] overflow-hidden relative rounded-xl shadow-md">
+        <div ref={ref} className="absolute inset-0" aria-label="Trip route map" role="region" />
+      </Card>
+      <div className="flex flex-wrap gap-3 text-xs text-muted-foreground">
+        <span className="flex items-center gap-1"><span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary text-primary-foreground text-[10px] font-bold">P</span>Pickup</span>
+        <span className="flex items-center gap-1"><span className="flex h-5 w-5 items-center justify-center rounded-full border-2 border-primary text-primary text-[10px] font-bold">1</span>Stops ({stopNames.length})</span>
+        <span className="flex items-center gap-1"><span className="flex h-5 w-5 items-center justify-center rounded-full bg-secondary text-secondary-foreground text-[10px] font-bold">D</span>Drop</span>
+      </div>
+    </div>
   );
 };
