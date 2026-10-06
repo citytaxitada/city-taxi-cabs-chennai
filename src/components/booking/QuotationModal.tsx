@@ -14,7 +14,7 @@ import { pinnedFareFor } from "@/lib/pinnedFare";
 import { InterstateNoticeBanner } from "@/components/InterstateNoticeBanner";
 import { trackFunnel } from "@/lib/funnelTelemetry";
 import { QuoteCallbackForm } from "@/components/booking/QuoteCallbackForm";
-import { FLEET_CATEGORIES, categoryForVehicleType } from "@/data/vehicleCapacity";
+import { categoryForVehicleType } from "@/data/vehicleCapacity";
 
 interface Vehicle {
   id: string;
@@ -47,16 +47,6 @@ const BOOT_SPACE: Record<string, { liters: number; label: string }> = {
   maxi_cab: { liters: 500, label: "500L Boot" },
 };
 
-// Crysta is a distinct vehicle identity with its own pricing; shown even when
-// the vehicles table has no Crysta row.
-const CRYSTA_VEHICLE: Vehicle = {
-  id: "crysta-virtual",
-  name: "Toyota Innova Crysta",
-  vehicle_type: "crysta",
-  pax: FLEET_CATEGORIES.crysta.recommendedPassengers,
-  rate_per_km: 0,
-  description: FLEET_CATEGORIES.crysta.configurationNote,
-};
 
 export const QuotationModal = ({
   open,
@@ -99,17 +89,9 @@ export const QuotationModal = ({
     if (error) {
       console.error('Error fetching vehicles:', error);
     } else {
-      const list = (data || []) as Vehicle[];
-      const hasCrysta = list.some((v) => categoryForVehicleType(v.vehicle_type).id === "crysta");
-      if (hasCrysta || list.length === 0) {
-        setVehicles(list);
-      } else {
-        // Insert Crysta after the standard SUV.
-        const idx = list.findIndex((v) => v.vehicle_type === "suv");
-        const next = [...list];
-        next.splice(idx >= 0 ? idx + 1 : next.length, 0, CRYSTA_VEHICLE);
-        setVehicles(next);
-      }
+      // Only genuine database vehicle rows are offered; no virtual/fake IDs
+      // can reach create_public_booking.
+      setVehicles((data || []) as Vehicle[]);
     }
     setLoading(false);
   };
