@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Check, Plus, X, MessageCircle, AlertTriangle } from "lucide-react";
 import { LocationAutocomplete } from "@/components/LocationAutocomplete";
 import { BookingForm } from "@/components/booking/BookingForm";
+import { TimePicker } from "@/components/booking/TimePicker";
 import { useGoogleMaps } from "@/hooks/useGoogleMaps";
 import { calculateFare, type FareVehicle } from "@/lib/pricing";
 import { categoryForVehicleType } from "@/data/vehicleCapacity";
@@ -56,6 +57,15 @@ export const TripPlannerBuilder = () => {
   const [vehicle, setVehicle] = useState<FareVehicle>("sedan");
   const [dbVehicles, setDbVehicles] = useState<{ id: string; name: string; vehicle_type: string }[]>([]);
   const [bookingOpen, setBookingOpen] = useState(false);
+  const [pickupDate, setPickupDate] = useState("");
+  const [pickupTime, setPickupTime] = useState("");
+  const [endMode, setEndMode] = useState<"return" | "custom">("return");
+  const [endAddr, setEndAddr] = useState("");
+  const [endCoords, setEndCoords] = useState<{ lat: number; lng: number } | null>(null);
+  const todayStr = (() => {
+    const t = new Date();
+    return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+  })();
 
   const start = PLANNER_START_POINTS.find((s) => s.id === startId);
   const startCoords = start?.coords ?? customCoords;
@@ -90,8 +100,18 @@ export const TripPlannerBuilder = () => {
     setRoute(null);
   }, []);
 
+  const onEnd = useCallback((value: string, _p?: string, c?: { lat: number; lng: number }) => {
+    setEndAddr(value);
+    setEndCoords(c ?? null);
+    setRoute(null);
+  }, []);
+
   const buildRoute = () => {
     if (!startCoords || cart.length === 0) return;
+    if (endMode === "custom" && !endCoords) {
+      setRouteError("Choose your drop-off location first.");
+      return;
+    }
     setRouteError(null);
     if (!loaded) {
       loadMaps();
@@ -100,10 +120,13 @@ export const TripPlannerBuilder = () => {
     }
     setRouting(true);
     const origin = new google.maps.LatLng(startCoords.lat, startCoords.lng);
+    const destination = endMode === "custom" && endCoords
+      ? new google.maps.LatLng(endCoords.lat, endCoords.lng)
+      : origin;
     new google.maps.DirectionsService().route(
       {
         origin,
-        destination: origin,
+        destination,
         waypoints: cart.map((a) => ({ location: new google.maps.LatLng(a.lat, a.lng), stopover: true })),
         optimizeWaypoints: true,
         travelMode: google.maps.TravelMode.DRIVING,
@@ -136,7 +159,8 @@ export const TripPlannerBuilder = () => {
         "Chennai One-Day Trip Plan",
         `Start: ${startLabel}`,
         `Stops: ${route.order.map((a, i) => `${i + 1}. ${a.name}`).join(", ")}`,
-        `Return to: ${startLabel}`,
+        `${endMode === "custom" ? "Drop at" : "Return to"}: ${endMode === "custom" ? endAddr : startLabel}`,
+        ...(pickupDate && pickupTime ? [`Pickup: ${pickupDate} ${pickupTime}`] : []),
         `Road distance: ~${Math.round(route.km)} km`,
         `Driving time: ~${fmt(route.driveMin)}`,
         `Visit time: ~${fmt(visitMin)}`,
@@ -146,13 +170,24 @@ export const TripPlannerBuilder = () => {
     : "";
   const waHref = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waText)}`;
 
-  const today = new Date();
-  const tripDetails = route && {
+  const endLabel = endMode === "custom" ? endAddr : startLabel;
+  const estimatedEnd = (() => {
+    if (!route || !pickupDate || !pickupTime) return null;
+    const d = new Date(`${pickupDate}T${pickupTime}:00`);
+    if (isNaN(d.getTime())) return null;
+    d.setMinutes(d.getMinutes() + Math.round(totalMin));
+    const sameDay = d.toDateString() === new Date(`${pickupDate}T00:00:00`).toDateString();
+    const t = d.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true });
+    return sameDay ? t : `${t}, ${d.toLocaleDateString("en-IN", { day: "numeric", month: "short" })}`;
+  })();
+  const tripDetails = route && pickupDate && pickupTime && {
     serviceType: "local-cab",
     pickupLocations: [{ value: startLabel }],
-    dropoffLocations: [...route.order.map((a) => ({ value: a.name })), { value: startLabel }],
-    pickupDate: `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`,
-    pickupTime: "09:00",
+    dropoffLocations: [...route.order.map((a) => ({ value: a.name })), { value: endLabel }],
+    pickupDate,
+    pickupTime,
+    endLocation: endLabel,
+    estimatedEndTime: estimatedEnd,
     adults: 1, kids: 0, bags23kg: 0, bags15kg: 0,
     distance: route.km,
   };
