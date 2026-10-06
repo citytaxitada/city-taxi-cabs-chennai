@@ -241,6 +241,40 @@ export const TripPlannerBuilder = () => {
         </div>
       </Card>
 
+      {/* Pickup date/time + end location */}
+      <Card className="p-4 space-y-3">
+        <h2 className="font-semibold">Pickup &amp; trip end</h2>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div>
+            <label htmlFor="planner-date" className="text-sm font-medium">Pickup Date</label>
+            <Input id="planner-date" type="date" min={todayStr} value={pickupDate} className="min-h-[44px]"
+              onChange={(e) => {
+                const v = e.target.value;
+                setPickupDate(v && v < todayStr ? todayStr : v);
+                setPickupTime("");
+              }} />
+          </div>
+          <div>
+            <span className="text-sm font-medium">Pickup Time</span>
+            <TimePicker value={pickupTime} onChange={setPickupTime} selectedDate={pickupDate} placeholder="Select pickup time" />
+          </div>
+        </div>
+        <div>
+          <span className="text-sm font-medium">End Location</span>
+          <div className="flex flex-wrap gap-2 mt-1">
+            <Button size="sm" variant={endMode === "return" ? "default" : "outline"} className="min-h-[44px]"
+              onClick={() => { setEndMode("return"); setRoute(null); }}>Return to starting point</Button>
+            <Button size="sm" variant={endMode === "custom" ? "default" : "outline"} className="min-h-[44px]"
+              onClick={() => { setEndMode("custom"); setRoute(null); }}>Different drop-off location</Button>
+          </div>
+          {endMode === "custom" && (
+            <div className="mt-2">
+              <LocationAutocomplete value={endAddr} onChange={onEnd} placeholder="Search your drop-off location" />
+            </div>
+          )}
+        </div>
+      </Card>
+
       {/* Step 3 */}
       <Card className="p-4">
         <h2 className="font-semibold mb-2">3. Trip cart — {cart.length} place{cart.length === 1 ? "" : "s"} · visit ~{fmt(visitMin)}</h2>
@@ -268,7 +302,7 @@ export const TripPlannerBuilder = () => {
           <ol className="text-sm list-decimal pl-5">
             <li className="list-none -ml-5 text-muted-foreground">Start: {startLabel}</li>
             {route.order.map((a) => <li key={a.id}>{a.name}</li>)}
-            <li className="list-none -ml-5 text-muted-foreground">Return: {startLabel}</li>
+            <li className="list-none -ml-5 text-muted-foreground">{endMode === "custom" ? "Drop-off" : "Return"}: {endLabel}</li>
           </ol>
           <div className="grid grid-cols-2 gap-2 text-sm">
             <div>Places: <b>{route.order.length}</b></div>
@@ -276,6 +310,9 @@ export const TripPlannerBuilder = () => {
             <div>Driving time: <b>{fmt(route.driveMin)}</b></div>
             <div>Visit time: <b>{fmt(visitMin)}</b></div>
             <div className="col-span-2">Estimated total: <b>{fmt(totalMin)}</b></div>
+            {pickupDate && pickupTime && (
+              <div className="col-span-2">Pickup: <b>{pickupDate} at {pickupTime}</b>{estimatedEnd && <> · Estimated end: <b>{estimatedEnd}</b></>}</div>
+            )}
           </div>
           {!fits && (
             <div className="flex gap-2 rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm">
@@ -296,7 +333,10 @@ export const TripPlannerBuilder = () => {
           </div>
           <div className="flex flex-col sm:flex-row gap-2">
             {fare != null && dbVehicle && (
-              <Button className="min-h-[48px]" onClick={() => setBookingOpen(true)}>Book this trip</Button>
+              <Button className="min-h-[48px]" disabled={!tripDetails} onClick={() => setBookingOpen(true)}>Book this trip</Button>
+            )}
+            {fare != null && dbVehicle && !tripDetails && (
+              <p className="text-xs text-muted-foreground self-center">Select pickup date and time to book.</p>
             )}
             <Button asChild variant="outline" className="min-h-[48px]">
               <a href={waHref} target="_blank" rel="noopener noreferrer">
