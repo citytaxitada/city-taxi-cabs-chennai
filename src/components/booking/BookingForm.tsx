@@ -12,7 +12,13 @@ import { toast } from "sonner";
 import { ReCaptcha, ReCaptchaHandle } from "@/components/ReCaptcha";
 import { trackFunnel, trackEvent } from "@/lib/funnelTelemetry";
 import { attributionPayload } from "@/lib/attribution";
-import { startRazorpayPayment, advanceAmount, type PaymentMode } from "@/lib/razorpay";
+import {
+  startRazorpayPayment,
+  advanceAmount,
+  type PaymentMode,
+  type PaymentState,
+  type PaymentFailure,
+} from "@/lib/razorpay";
 
 
 export function newSubmissionToken(): string {
@@ -34,6 +40,44 @@ export function validationFailurePayload(issues: ReadonlyArray<{ path: ReadonlyA
     service_type: tripDetails?.serviceType,
   };
 }
+
+export interface PaymentIssue {
+  state: Exclude<PaymentState, "PAYMENT_SUCCESS">;
+  reference: string;
+  title: string;
+  message: string;
+}
+
+/** Customer-facing copy per payment outcome. Only a gateway failure says "could not be completed". */
+export function paymentIssueFor(
+  state: PaymentIssue["state"],
+  reference: string,
+  failure?: PaymentFailure,
+): PaymentIssue {
+  if (state === "PAYMENT_FAILED") {
+    return {
+      state,
+      reference,
+      title: "Online payment could not be completed",
+      message: `${failure ? failure.message + " " : ""}Your booking has been saved. You can retry payment or choose Pay to Driver.`,
+    };
+  }
+  if (state === "PAYMENT_CANCELLED") {
+    return {
+      state,
+      reference,
+      title: "Payment not completed",
+      message: "You closed the payment window. Your booking has been saved. You can pay now or choose Pay to Driver.",
+    };
+  }
+  return {
+    state,
+    reference,
+    title: "Checking your payment",
+    message: "We are verifying your payment. Your booking has been saved — please do not pay again; our team will confirm shortly.",
+  };
+}
+
 
 interface BookingFormProps {
   open: boolean;
@@ -91,6 +135,65 @@ export const BookingForm = ({
 
   // How the customer wants to pay
   const [paymentChoice, setPaymentChoice] = useState<"cash" | "advance" | "full">("cash");
+
+  // Saved booking + payment issue: lets the customer retry payment on the
+  // same booking (never a second booking) or switch to Pay to Driver.
+  const savedBookingRef = useRef<{ id: string; reference: string } | null>(null);
+  const [paymentIssue, setPaymentIssue] = useState<PaymentIssue | null>(null);
+  const [retrying, setRetrying] = useState(false);
+  const retryingRef = useRef(false);
+  useEffect(() => {
+    if (open) {
+      savedBookingRef.current = null;
+      setPaymentIssue(null);
+    }
+  }, [open]);
+
+  const finishBooking = (reference: string) =>
+    onSubmitSuccess(reference, tripDetails.pickupDate, tripDetails.pickupTime);
+
+  const runPayment = async (saved: { id: string; reference: string }) => {
+    setPaymentIssue(null);
+    try {
+      await startRazorpayPayment({
+        bookingId: saved.id,
+        customerPhone: phone.trim(),
+        mode: paymentChoice as PaymentMode,
+        onSuccess: () => {
+          setPaymentIssue(null);
+          toast.success("Payment received. Your ride is confirmed!");
+          finishBooking(saved.reference);
+        },
+        onFailed: (failure) => setPaymentIssue(paymentIssueFor("PAYMENT_FAILED", saved.reference, failure)),
+        onCancelled: () => setPaymentIssue(paymentIssueFor("PAYMENT_CANCELLED", saved.reference)),
+        onPending: () => setPaymentIssue(paymentIssueFor("PAYMENT_PENDING", saved.reference)),
+      });
+    } catch (paymentError) {
+      console.error("❌ [PAYMENT]", paymentError);
+      setPaymentIssue(paymentIssueFor("PAYMENT_FAILED", saved.reference));
+    }
+  };
+
+  const retryPayment = async () => {
+    const saved = savedBookingRef.current;
+    if (!saved || retryingRef.current) return;
+    retryingRef.current = true;
+    setRetrying(true);
+    try {
+      await runPayment(saved);
+    } finally {
+      retryingRef.current = false;
+      setRetrying(false);
+    }
+  };
+
+  const payDriverInstead = () => {
+    const saved = savedBookingRef.current;
+    if (!saved) return;
+    setPaymentIssue(null);
+    finishBooking(saved.reference);
+  };
+
 
   
   // Price adjustments
@@ -324,34 +427,15 @@ export const BookingForm = ({
       // CTA button the customer can tap themselves.
 
       succeededRef.current = true;
-      const finishBooking = () =>
-        onSubmitSuccess(booking.booking_reference, tripDetails.pickupDate, tripDetails.pickupTime);
 
       if (paymentChoice !== "cash") {
-        try {
-          await startRazorpayPayment({
-            bookingId: booking.id,
-            customerPhone: phone.trim(),
-            mode: paymentChoice as PaymentMode,
-            onSuccess: () => {
-              toast.success("Payment received. Your ride is confirmed!");
-              finishBooking();
-            },
-            onDismiss: () => {
-              toast.info("Payment cancelled — your booking is saved. You can pay the driver.");
-              finishBooking();
-            },
-          });
-          return;
-        } catch (paymentError: any) {
-          console.error("❌ [PAYMENT]", paymentError);
-          toast.warning(
-            `Booking saved (${booking.booking_reference}), but payment could not start. You can pay the driver.`,
-          );
-        }
+        const saved = { id: booking.id, reference: booking.booking_reference };
+        savedBookingRef.current = saved;
+        await runPayment(saved);
+        return;
       }
 
-      finishBooking();
+      finishBooking(booking.booking_reference);
     } catch (error: any) {
 
       trackFunnel("booking_failed", { reason: error?.code || "unknown" });
