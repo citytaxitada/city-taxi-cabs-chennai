@@ -24,6 +24,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { MapPin, Clock, Car, Phone, IndianRupee, Navigation, CheckCircle, Tag } from "lucide-react";
+import { trackEvent } from "@/lib/funnelTelemetry";
 import RelatedRoutes from "@/components/routes/RelatedRoutes";
 import ServiceAreaDistricts from "@/components/routes/ServiceAreaDistricts";
 import RelatedFareLinks from "@/components/routes/RelatedFareLinks";
@@ -247,8 +248,9 @@ const RoutePageTemplate = ({
     ]
   }), [from, to, distance, duration, sedanFare, suvFare, maxiCabFare, faqs, pageUrl, pageTitle, pageDescription, published]);
 
-  const scrollToBooking = () => {
-    navigate(`/?pickup=${encodeURIComponent(from)}&drop=${encodeURIComponent(to)}#booking`);
+  const scrollToBooking = (ctaType: string = "book_now") => {
+    trackEvent("funnel_cta_clicked", { source_page: `/${slug}`, cta_type: typeof ctaType === "string" ? ctaType : "book_now", route_id: slug, destination: to });
+    navigate(`/?pickup=${encodeURIComponent(from)}&drop=${encodeURIComponent(to)}&routeId=${encodeURIComponent(slug)}#booking`);
   };
 
   return (
@@ -353,7 +355,7 @@ const RoutePageTemplate = ({
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <Button size="lg" onClick={scrollToBooking}>
+                  <Button size="lg" onClick={() => scrollToBooking("book_now")}>
                     <Car className="w-5 h-5 mr-2" />
                     Book Now
                   </Button>
@@ -554,7 +556,7 @@ const RoutePageTemplate = ({
                       </div>
                     </div>
                     <Button asChild size="sm" className="flex-shrink-0">
-                      <Link to={`/?pickup=${encodeURIComponent(to)}&drop=${encodeURIComponent(from)}#booking`} rel="nofollow">
+                      <Link to={`/?pickup=${encodeURIComponent(to)}&drop=${encodeURIComponent(from)}#booking`} rel="nofollow" onClick={() => trackEvent("funnel_cta_clicked", { source_page: `/${slug}`, cta_type: "reverse_route", route_id: slug, destination: from })}>
                         Book {to} → {from}
                       </Link>
                     </Button>
@@ -636,7 +638,7 @@ const RoutePageTemplate = ({
                 Get instant confirmation with driver details. Available 24/7.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button size="lg" variant="secondary" onClick={scrollToBooking}>
+                <Button size="lg" variant="secondary" onClick={() => scrollToBooking("book_now")}>
                   Book Online Now
                 </Button>
                 <Button size="lg" variant="outline" className="bg-transparent border-white text-white hover:bg-white/10" asChild>
@@ -654,7 +656,8 @@ const RoutePageTemplate = ({
         </Suspense>
 
         <MobileStickyCTA
-          onBook={scrollToBooking}
+          onBook={() => scrollToBooking("mobile_sticky_book")}
+          routeId={slug}
           whatsappMessage={`Hi, I want to book a drop taxi from ${from} to ${to}. Please share fare.`}
         />
       </div>
