@@ -1,11 +1,97 @@
 import { supabase } from "@/integrations/supabase/client";
-import { trackVerifiedPurchase } from "@/lib/funnelTelemetry";
+import { trackVerifiedPurchase, trackEvent } from "@/lib/funnelTelemetry";
 
 export type PaymentMode = "full" | "advance";
 
-interface RazorpayWindow extends Window {
-  Razorpay?: new (options: Record<string, unknown>) => { open: () => void };
+export type PaymentState =
+  | "PAYMENT_PENDING"
+  | "PAYMENT_SUCCESS"
+  | "PAYMENT_FAILED"
+  | "PAYMENT_CANCELLED";
+
+/** Customer-safe failure info — never raw gateway payloads. */
+export interface PaymentFailure {
+  reason: string;
+  message: string;
 }
+
+interface RazorpayInstance {
+  open: () => void;
+  close?: () => void;
+  on?: (event: string, cb: (resp: unknown) => void) => void;
+}
+
+interface RazorpayWindow extends Window {
+  Razorpay?: new (options: Record<string, unknown>) => RazorpayInstance;
+}
+
+export const PRODUCTION_HOSTS = ["cabschennai.in", "www.cabschennai.in"];
+
+export const isProductionOrigin = (host: string) => PRODUCTION_HOSTS.includes(host);
+
+const SAFE_REASONS: Record<string, string> = {
+  payment_risk_check_failed:
+    "This payment was blocked by the payment provider's security check.",
+  payment_cancelled: "The payment was not completed.",
+  payment_timed_out: "The payment timed out.",
+  insufficient_funds: "The payment was declined for insufficient funds.",
+  payment_declined: "The payment was declined by your bank.",
+};
+
+/** Turns a Razorpay payment.failed response into customer-safe info. */
+export const toPaymentFailure = (resp: unknown): PaymentFailure => {
+  const err = (resp as { error?: { reason?: unknown } } | null)?.error;
+  const reason = typeof err?.reason === "string" ? err.reason.slice(0, 60) : "unknown";
+  return {
+    reason,
+    message: SAFE_REASONS[reason] ?? "The payment could not be completed.",
+  };
+};
+
+export interface CheckoutCallbacks {
+  onSuccess: () => void;
+  onFailed: (failure: PaymentFailure) => void;
+  onCancelled: () => void;
+  onPending: () => void;
+}
+
+/**
+ * Settles a checkout exactly once. A gateway failure always wins over a later
+ * modal dismissal, so a closed-after-failure window is never called "cancelled",
+ * and a plain dismissal is never called "failed".
+ */
+export const createCheckoutOutcome = (cb: CheckoutCallbacks) => {
+  let state: PaymentState = "PAYMENT_PENDING";
+  let failure: PaymentFailure | null = null;
+  let settled = false;
+  const settle = (next: PaymentState, fn: () => void) => {
+    if (settled) return;
+    settled = true;
+    state = next;
+    fn();
+  };
+  return {
+    get state() {
+      return state;
+    },
+    failed(resp: unknown) {
+      if (settled) return;
+      failure = toPaymentFailure(resp);
+      const f = failure;
+      settle("PAYMENT_FAILED", () => cb.onFailed(f));
+    },
+    dismissed() {
+      if (failure) return; // already reported as failed
+      settle("PAYMENT_CANCELLED", cb.onCancelled);
+    },
+    verified() {
+      settle("PAYMENT_SUCCESS", cb.onSuccess);
+    },
+    unverified() {
+      settle("PAYMENT_PENDING", cb.onPending);
+    },
+  };
+};
 
 let scriptPromise: Promise<void> | null = null;
 
@@ -30,24 +116,22 @@ export const loadRazorpayScript = (): Promise<void> => {
   return scriptPromise;
 };
 
-export interface StartPaymentArgs {
+export interface StartPaymentArgs extends CheckoutCallbacks {
   bookingId: string;
   customerPhone: string;
   mode: PaymentMode;
-  onSuccess: () => void;
-  onDismiss?: () => void;
 }
 
 /**
  * Creates a Razorpay order on the backend (amount is derived server-side from
  * the booking), opens Checkout, then verifies the signature server-side.
+ * Success is reported only after server-side verification.
  */
 export const startRazorpayPayment = async ({
   bookingId,
   customerPhone,
   mode,
-  onSuccess,
-  onDismiss,
+  ...callbacks
 }: StartPaymentArgs): Promise<void> => {
   const [{ data, error }] = await Promise.all([
     supabase.functions.invoke("create-razorpay-order", {
@@ -62,6 +146,18 @@ export const startRazorpayPayment = async ({
 
   const Razorpay = (window as RazorpayWindow).Razorpay;
   if (!Razorpay) throw new Error("Payment window unavailable");
+
+  if (
+    typeof window !== "undefined" &&
+    String(data.keyId || "").startsWith("rzp_live_") &&
+    !isProductionOrigin(window.location.hostname)
+  ) {
+    console.warn(
+      "[PAYMENT] Live Razorpay checkout opened from a non-production site. Razorpay may block it; test live payments on https://cabschennai.in or use test keys here.",
+    );
+  }
+
+  const outcome = createCheckoutOutcome(callbacks);
 
   const rzp = new Razorpay({
     key: data.keyId,
@@ -80,14 +176,15 @@ export const startRazorpayPayment = async ({
     },
     notes: { booking_reference: data.bookingReference },
     theme: { color: "#4285F4" },
-    modal: { ondismiss: () => onDismiss?.() },
+    modal: { ondismiss: () => outcome.dismissed() },
     handler: async (response: Record<string, string>) => {
       const { data: verified, error: verifyError } = await supabase.functions.invoke(
         "verify-razorpay-payment",
         { body: response },
       );
       if (verifyError || !verified?.verified) {
-        throw new Error("Payment could not be verified. Our team will confirm shortly.");
+        outcome.unverified();
+        return;
       }
       // Purchase analytics fires only after server-side signature verification.
       trackVerifiedPurchase({
@@ -96,8 +193,19 @@ export const startRazorpayPayment = async ({
         currency: data.currency,
         mode,
       });
-      onSuccess();
+      outcome.verified();
     },
+  });
+
+  rzp.on?.("payment.failed", (resp) => {
+    const failure = toPaymentFailure(resp);
+    trackEvent("funnel_payment_failed", { reason: failure.reason, mode });
+    outcome.failed(resp);
+    try {
+      rzp.close?.();
+    } catch {
+      /* modal already closed */
+    }
   });
 
   rzp.open();
