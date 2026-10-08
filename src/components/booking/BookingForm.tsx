@@ -664,23 +664,43 @@ export const BookingForm = ({
           )}
         </div>
 
-        <div className="flex justify-between mt-6">
-          <Button 
-            onClick={handleNext} 
-            disabled={loading || verifyingCaptcha} 
-            className="w-full"
-          >
-            {loading || verifyingCaptcha ? (
-              <>
-                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                {verifyingCaptcha ? 'Verifying...' : 'Booking...'}
-              </>
-            ) : (
-              paymentChoice === "cash" ? 'Confirm Booking' : 'Confirm & Pay'
-            )}
-
-          </Button>
-        </div>
+        {paymentIssue ? (
+          <div role="alert" className="mt-6 rounded-lg border border-border bg-muted/50 p-4 space-y-3">
+            <p className="font-semibold">{paymentIssue.title}</p>
+            <p className="text-sm text-muted-foreground">{paymentIssue.message}</p>
+            <p className="text-sm">
+              Booking reference: <strong>{paymentIssue.reference}</strong>
+            </p>
+            <div className="flex flex-col sm:flex-row gap-2">
+              {paymentIssue.state !== "PAYMENT_PENDING" && (
+                <Button onClick={retryPayment} disabled={retrying} className="min-h-12 flex-1">
+                  {retrying ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : null}
+                  {paymentIssue.state === "PAYMENT_CANCELLED" ? "Pay Now" : "Retry Payment"}
+                </Button>
+              )}
+              <Button variant="outline" onClick={payDriverInstead} disabled={retrying} className="min-h-12 flex-1">
+                {paymentIssue.state === "PAYMENT_PENDING" ? "Continue" : "Pay to Driver"}
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <div className="flex justify-between mt-6">
+            <Button 
+              onClick={handleNext} 
+              disabled={loading || verifyingCaptcha || !!savedBookingRef.current} 
+              className="w-full"
+            >
+              {loading || verifyingCaptcha ? (
+                <>
+                  <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                  {verifyingCaptcha ? 'Verifying...' : 'Booking...'}
+                </>
+              ) : (
+                paymentChoice === "cash" ? 'Confirm Booking' : 'Confirm & Pay'
+              )}
+            </Button>
+          </div>
+        )}
       </DialogContent>
     </Dialog>
   );
