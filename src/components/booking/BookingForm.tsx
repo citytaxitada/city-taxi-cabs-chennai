@@ -26,7 +26,7 @@ export function newSubmissionToken(): string {
 }
 
 /** Non-PII validation telemetry: field names and issue codes only, never values. */
-export function validationFailurePayload(issues: Array<{ path: (string | number)[]; code: string }>, tripDetails?: { routeId?: string; serviceType?: string }) {
+export function validationFailurePayload(issues: ReadonlyArray<{ path: ReadonlyArray<PropertyKey>; code: string }>, tripDetails?: { routeId?: string; serviceType?: string }) {
   return {
     step: "passenger_details",
     reason: issues.map((i) => `${String(i.path[0] ?? "form")}:${i.code}`).join(",").slice(0, 100),
