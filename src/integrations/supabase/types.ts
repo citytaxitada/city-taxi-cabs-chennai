@@ -98,6 +98,7 @@ export type Database = {
           cancellation_remarks: string | null
           cancelled_by: string | null
           child_seat_charge: number | null
+          client_submission_token: string | null
           coupon_code: string | null
           created_at: string | null
           customer_address: string | null
@@ -164,6 +165,7 @@ export type Database = {
           cancellation_remarks?: string | null
           cancelled_by?: string | null
           child_seat_charge?: number | null
+          client_submission_token?: string | null
           coupon_code?: string | null
           created_at?: string | null
           customer_address?: string | null
@@ -230,6 +232,7 @@ export type Database = {
           cancellation_remarks?: string | null
           cancelled_by?: string | null
           child_seat_charge?: number | null
+          client_submission_token?: string | null
           coupon_code?: string | null
           created_at?: string | null
           customer_address?: string | null
