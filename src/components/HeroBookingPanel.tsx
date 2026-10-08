@@ -1,4 +1,5 @@
-import { useState, lazy, Suspense, useMemo, useCallback, memo } from "react";
+import { useState, lazy, Suspense, useMemo, useCallback, memo, useEffect } from "react";
+import { useGoogleMaps } from "@/hooks/useGoogleMaps";
 import { Calendar as CalendarIcon, Search, Plus, Users, Baby, Luggage, Plane, ArrowRight, MapPin, Car, RotateCcw, Crown } from "lucide-react";
 
 
@@ -133,24 +134,64 @@ interface Location {
     lng: number;
   };
 }
+const PREFILL_SERVICE_TYPES = ["airport-transfer", "outstation-oneway", "outstation-roundtrip", "local-cab", "luxury-rental"];
+/** Parse route-CTA prefill params (?pickup=&drop=&serviceType=&routeId=). Returns null when none present. */
+export function parseBookingPrefill(search: string): { pickup: string; drop: string; serviceType: string; routeId: string } | null {
+  const p = new URLSearchParams(search);
+  const clean = (v: string | null, max = 200) => (v || "").trim().slice(0, max);
+  const pickup = clean(p.get("pickup"));
+  const drop = clean(p.get("drop"));
+  const st = clean(p.get("serviceType"), 40);
+  const routeId = clean(p.get("routeId"), 120);
+  if (!pickup && !drop && !st && !routeId) return null;
+  return { pickup, drop, serviceType: PREFILL_SERVICE_TYPES.includes(st) ? st : (pickup && drop ? "outstation-oneway" : ""), routeId };
+}
 const HeroBookingPanel = () => {
+  const [prefill] = useState(() => typeof window === "undefined" ? null : parseBookingPrefill(window.location.search));
+  const [routeId] = useState(prefill?.routeId || "");
+  const { loaded: mapsLoaded, loadMaps } = useGoogleMaps();
   const [pickupDate, setPickupDate] = useState("");
   const [pickupTime, setPickupTime] = useState("");
   const [endDate, setEndDate] = useState("");
   const [endTime, setEndTime] = useState("");
-  const [serviceType, setServiceType] = useState("");
+  const [serviceType, setServiceType] = useState(prefill?.serviceType || "");
 
   // Control popovers so selecting a date closes them reliably
   const [pickupDateOpen, setPickupDateOpen] = useState(false);
   const [endDateOpen, setEndDateOpen] = useState(false);
   const [pickupLocations, setPickupLocations] = useState<Location[]>([{
     id: 1,
-    value: ""
+    value: prefill?.pickup || ""
   }]);
   const [dropoffLocations, setDropoffLocations] = useState<Location[]>([{
     id: 1,
-    value: ""
+    value: prefill?.drop || ""
   }]);
+
+  // Route CTA prefill: resolve coordinates with the existing Maps loader.
+  // Only runs when prefill params exist, so the plain homepage stays lazy.
+  useEffect(() => {
+    if (prefill && (prefill.pickup || prefill.drop)) loadMaps();
+  }, [prefill, loadMaps]);
+  useEffect(() => {
+    if (!mapsLoaded || !prefill) return;
+    const g = (window as any).google?.maps;
+    if (!g?.Geocoder) return;
+    const geocoder = new g.Geocoder();
+    const resolve = (text: string, apply: (coords: { lat: number; lng: number }, placeId?: string, address?: string) => void) => {
+      if (!text) return;
+      geocoder.geocode({ address: text, componentRestrictions: { country: "in" } }, (results: any, status: string) => {
+        const r = status === "OK" ? results?.[0] : null;
+        if (!r?.geometry?.location) {
+          trackFunnel("search_blocked", { reason: "prefill_geocode_failed", route_id: routeId });
+          return; // fields stay filled; customer picks from the existing autocomplete
+        }
+        apply({ lat: r.geometry.location.lat(), lng: r.geometry.location.lng() }, r.place_id);
+      });
+    };
+    resolve(prefill.pickup, (coordinates, placeId) => setPickupLocations(prev => prev.map((l, i) => i === 0 && !l.coordinates && l.value === prefill.pickup ? { ...l, coordinates, placeId } : l)));
+    resolve(prefill.drop, (coordinates, placeId) => setDropoffLocations(prev => prev.map((l, i) => i === 0 && !l.coordinates && l.value === prefill.drop ? { ...l, coordinates, placeId } : l)));
+  }, [mapsLoaded, prefill, routeId]);
   const [adults, setAdults] = useState("0");
   const [kids, setKids] = useState("0");
   const [bags23kg, setBags23kg] = useState("0");
@@ -321,7 +362,7 @@ const HeroBookingPanel = () => {
     trackFunnel("booking_start", { vehicle: vehicle?.vehicle_type, price });
   }, []);
   const handleBookingSuccess = useCallback((ref: string, date: string, time: string) => {
-    trackFunnel("booking_succeeded", { ref });
+    trackFunnel("booking_succeeded", { ref, route_id: routeId || undefined });
     setBookingReference(ref);
     setBookingDate(date);
     setBookingTime(time);
@@ -350,8 +391,9 @@ const HeroBookingPanel = () => {
     distance,
     duration,
     flightNumber,
-    rentalPackage
-  }), [serviceType, pickupLocations, dropoffLocations, pickupDate, pickupTime, adults, kids, bags23kg, bags15kg, distance, duration, flightNumber, rentalPackage]);
+    rentalPackage,
+    routeId: routeId || undefined
+  }), [routeId, serviceType, pickupLocations, dropoffLocations, pickupDate, pickupTime, adults, kids, bags23kg, bags15kg, distance, duration, flightNumber, rentalPackage]);
   return <>
         {/* Booking Form - Compact Layout */}
         <Card id="booking" className="max-w-4xl mx-auto p-2 sm:p-3 md:p-4 lg:p-6 border-2 border-primary/20 shadow-xl scroll-mt-24 bg-gradient-to-br from-background via-background to-primary/5">

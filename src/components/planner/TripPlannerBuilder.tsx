@@ -7,6 +7,8 @@ import { Badge } from "@/components/ui/badge";
 import { Check, Plus, X, MessageCircle, AlertTriangle, MapPin, Flag, CalendarDays, Clock, Car, Info, ShieldCheck, Route as RouteIcon } from "lucide-react";
 import { LocationAutocomplete } from "@/components/LocationAutocomplete";
 import { BookingForm } from "@/components/booking/BookingForm";
+import { ConfirmationModal } from "@/components/booking/ConfirmationModal";
+import { trackFunnel } from "@/lib/funnelTelemetry";
 import { TimePicker } from "@/components/booking/TimePicker";
 import { useGoogleMaps } from "@/hooks/useGoogleMaps";
 import { calculateFare, type FareVehicle } from "@/lib/pricing";
@@ -74,6 +76,7 @@ export const TripPlannerBuilder = () => {
   const [vehicle, setVehicle] = useState<FareVehicle>("sedan");
   const [dbVehicles, setDbVehicles] = useState<{ id: string; name: string; vehicle_type: string }[]>([]);
   const [bookingOpen, setBookingOpen] = useState(false);
+  const [confirmation, setConfirmation] = useState<{ ref: string; date: string; time: string } | null>(null);
   const [pickupDate, setPickupDate] = useState("");
   const [pickupTime, setPickupTime] = useState("");
   const [endMode, setEndMode] = useState<"return" | "custom">("return");
@@ -455,10 +458,28 @@ export const TripPlannerBuilder = () => {
         <BookingForm
           open={bookingOpen}
           onClose={() => setBookingOpen(false)}
-          onSubmitSuccess={() => setBookingOpen(false)}
+          onSubmitSuccess={(ref, date, time) => {
+            trackFunnel("booking_succeeded", { ref, source: "trip_planner" });
+            setBookingOpen(false);
+            setConfirmation({ ref, date, time });
+          }}
           tripDetails={tripDetails}
           selectedVehicle={dbVehicle}
           quotedPrice={fare}
+        />
+      )}
+
+      {confirmation && (
+        <ConfirmationModal
+          open={!!confirmation}
+          onClose={() => setConfirmation(null)}
+          bookingReference={confirmation.ref}
+          bookingDate={confirmation.date}
+          bookingTime={confirmation.time}
+          quotedPrice={fare ?? undefined}
+          vehicleType={dbVehicle?.name}
+          fromLocation={startLabel}
+          toLocation={endLabel}
         />
       )}
     </div>

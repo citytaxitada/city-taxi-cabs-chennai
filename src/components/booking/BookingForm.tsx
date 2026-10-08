@@ -15,6 +15,26 @@ import { attributionPayload } from "@/lib/attribution";
 import { startRazorpayPayment, advanceAmount, type PaymentMode } from "@/lib/razorpay";
 
 
+export function newSubmissionToken(): string {
+  try {
+    if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  } catch { /* fall through */ }
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+    const r = (Math.random() * 16) | 0;
+    return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+  });
+}
+
+/** Non-PII validation telemetry: field names and issue codes only, never values. */
+export function validationFailurePayload(issues: ReadonlyArray<{ path: ReadonlyArray<PropertyKey>; code: string }>, tripDetails?: { routeId?: string; serviceType?: string }) {
+  return {
+    step: "passenger_details",
+    reason: issues.map((i) => `${String(i.path[0] ?? "form")}:${i.code}`).join(",").slice(0, 100),
+    route_id: tripDetails?.routeId,
+    service_type: tripDetails?.serviceType,
+  };
+}
+
 interface BookingFormProps {
   open: boolean;
   onClose: () => void;
@@ -35,6 +55,26 @@ export const BookingForm = ({
   quotedPrice
 }: BookingFormProps) => {
   const [step, setStep] = useState(1);
+  // One token per booking attempt: reused for retries/double-clicks,
+  // regenerated after success or when a new booking form is opened.
+  const submissionTokenRef = useRef<string>(newSubmissionToken());
+  const succeededRef = useRef(false);
+  useEffect(() => {
+    if (open) {
+      submissionTokenRef.current = newSubmissionToken();
+      succeededRef.current = false;
+    }
+  }, [open]);
+  const handleDialogChange = (next: boolean) => {
+    if (!next && !succeededRef.current) {
+      trackEvent("funnel_booking_form_abandoned", {
+        step: "passenger_details",
+        route_id: tripDetails?.routeId,
+        service_type: tripDetails?.serviceType,
+      });
+    }
+    if (!next) onClose();
+  };
   const [loading, setLoading] = useState(false);
   
   // Form state
@@ -96,6 +136,7 @@ export const BookingForm = ({
       return true;
     } catch (error) {
       if (error instanceof z.ZodError) {
+        trackEvent("funnel_validation_failed", validationFailurePayload(error.issues, tripDetails));
         toast.error(error.issues[0].message);
       }
       return false;
@@ -214,7 +255,8 @@ export const BookingForm = ({
         total_fare: finalPrice,
         payment_method: paymentChoice === "cash" ? "cash" : "online",
         special_notes: notes.trim() || undefined,
-        attribution: attributionPayload("web_booking")
+        attribution: { ...attributionPayload("web_booking"), ...(tripDetails?.routeId ? { route_id: String(tripDetails.routeId) } : {}) },
+        client_submission_token: submissionTokenRef.current
       };
 
 
@@ -260,9 +302,13 @@ export const BookingForm = ({
       // Send notifications via edge function
       console.log('📧 [NOTIFICATION] Sending notification');
       
-      const { data: notificationData, error: notificationError } = await supabase.functions.invoke('send-booking-notification', {
-        body: { bookingId: booking.id, notificationToken: (booking as any).notification_token }
-      });
+      // Duplicate submit of the same attempt returns the existing booking with
+      // a null notification token — alerts were already sent, so skip.
+      const { data: notificationData, error: notificationError } = (booking as any).notification_token
+        ? await supabase.functions.invoke('send-booking-notification', {
+            body: { bookingId: booking.id, notificationToken: (booking as any).notification_token }
+          })
+        : { data: null, error: null };
 
       if (notificationError) {
         console.error('❌ [NOTIFICATION] Notification error:', notificationError);
@@ -277,6 +323,7 @@ export const BookingForm = ({
       // broken. The ConfirmationModal already shows a prominent WhatsApp
       // CTA button the customer can tap themselves.
 
+      succeededRef.current = true;
       const finishBooking = () =>
         onSubmitSuccess(booking.booking_reference, tripDetails.pickupDate, tripDetails.pickupTime);
 
@@ -321,7 +368,7 @@ export const BookingForm = ({
   };
 
   return (
-    <Dialog open={open} onOpenChange={onClose}>
+    <Dialog open={open} onOpenChange={handleDialogChange}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           {onBack && (

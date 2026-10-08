@@ -1,16 +1,25 @@
 import { Phone, MessageCircle, Car } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { trackEvent } from "@/lib/funnelTelemetry";
 
 interface MobileStickyCTAProps {
   onBook: () => void;
   whatsappMessage?: string;
+  routeId?: string;
 }
 
 /**
  * Mobile-only sticky bottom CTA bar (Call · WhatsApp · Book).
  * Removes friction on the most common path-to-conversion for the drop taxi service.
  */
-const MobileStickyCTA = ({ onBook, whatsappMessage }: MobileStickyCTAProps) => {
+const MobileStickyCTA = ({ onBook, whatsappMessage, routeId }: MobileStickyCTAProps) => {
+  const track = (cta_type: string) =>
+    trackEvent("funnel_cta_clicked", {
+      source_page: typeof window !== "undefined" ? window.location.pathname : undefined,
+      cta_type,
+      route_id: routeId,
+      device: "mobile",
+    });
   const waUrl = `https://wa.me/918428297982${
     whatsappMessage ? `?text=${encodeURIComponent(whatsappMessage)}` : ""
   }`;
@@ -29,7 +38,7 @@ const MobileStickyCTA = ({ onBook, whatsappMessage }: MobileStickyCTAProps) => {
           size="sm"
           className="h-12 flex flex-col gap-0.5 text-xs"
         >
-          <a href="tel:+918428297982" aria-label="Call City Cabs Chennai">
+          <a href="tel:+918428297982" onClick={() => track("mobile_sticky_call")} aria-label="Call City Cabs Chennai">
             <Phone className="h-4 w-4" />
             <span>Call</span>
           </a>
@@ -42,6 +51,7 @@ const MobileStickyCTA = ({ onBook, whatsappMessage }: MobileStickyCTAProps) => {
         >
           <a
             href={waUrl}
+            onClick={() => track("mobile_sticky_whatsapp")}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat on WhatsApp"
@@ -52,7 +62,10 @@ const MobileStickyCTA = ({ onBook, whatsappMessage }: MobileStickyCTAProps) => {
         </Button>
         <Button
           size="sm"
-          onClick={onBook}
+          onClick={() => {
+            if (!routeId) track("mobile_sticky_book");
+            onBook();
+          }}
           className="h-12 flex flex-col gap-0.5 text-xs"
         >
           <Car className="h-4 w-4" />
