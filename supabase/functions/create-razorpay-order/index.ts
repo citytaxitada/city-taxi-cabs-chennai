@@ -14,8 +14,9 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
   try {
-    const keyId = Deno.env.get('RAZORPAY_KEY_ID');
-    const keySecret = Deno.env.get('RAZORPAY_KEY_SECRET');
+    // Trim: pasted keys often carry a trailing space/newline, which Razorpay rejects as 401.
+    const keyId = Deno.env.get('RAZORPAY_KEY_ID')?.trim();
+    const keySecret = Deno.env.get('RAZORPAY_KEY_SECRET')?.trim();
     if (!keyId || !keySecret) {
       return new Response(JSON.stringify({ error: 'Payment gateway not configured' }), {
         status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -87,9 +88,17 @@ Deno.serve(async (req) => {
     if (!rzpRes.ok) {
       const details = await rzpRes.text();
       console.error(`Razorpay order failed [${rzpRes.status}]: ${details}`);
-      return new Response(JSON.stringify({ error: 'Could not start payment', details }), {
-        status: rzpRes.status, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      // Gateway credential/config problems are ours, not the customer's: report a
+      // generic "unavailable" without forwarding Razorpay's raw response.
+      const gatewayAuthFailed = rzpRes.status === 401;
+      return new Response(
+        JSON.stringify({
+          error: gatewayAuthFailed
+            ? 'Online payment is temporarily unavailable. Your booking is saved; you can pay the driver.'
+            : 'Could not start payment',
+        }),
+        { status: gatewayAuthFailed ? 503 : 502, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
+      );
     }
 
     const order = await rzpRes.json();
