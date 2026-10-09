@@ -114,3 +114,75 @@ export const DRIVER_DETAILS_POLICY = {
 
 export const DRIVER_DETAILS_SUMMARY =
   'Driver name, contact number, vehicle model and registration number are shared by WhatsApp and SMS 60–90 minutes before the scheduled pickup, or by 21:00 IST the previous evening for early-morning departures.';
+
+/* ------------------------------------------------------------------ */
+/* International arrival + special assistance (owner brief 2026-10-08) */
+/* ------------------------------------------------------------------ */
+
+/** A — AAI: normal taxi/cab pickup point. */
+export const MAA_STANDARD_PICKUP_POINT = 'West MLCP';
+
+/**
+ * A — the ONLY categories AAI confirms for taxi/cab Arrival-Kerb pickup.
+ * Never add other groups here; they belong in MAA_SPECIAL_ASSISTANCE_REQUESTS.
+ */
+export const MAA_AAI_KERB_PICKUP_CATEGORIES = ['PRM (Persons with Reduced Mobility)', 'Senior Citizens'] as const;
+
+export const MAA_AAI_KERB_RULE =
+  'AAI states that taxis/cabs continue to be permitted to pick up PRM (Persons with Reduced Mobility) and Senior Citizens from the Arrival Kerb at all terminals, subject to applicable airport procedures.';
+
+/** B — requests City Cabs coordinates in advance. NOT automatic AAI exemptions. */
+export const MAA_SPECIAL_ASSISTANCE_REQUESTS = [
+  'Pregnant traveller / expected mother with family members',
+  'Mother travelling with an infant or newborn and family members',
+  'Elderly passenger requiring additional assistance',
+  'Passenger with unusually heavy or numerous bags/suitcases',
+  'Passenger who may have difficulty walking to the normal taxi pickup area',
+  'Patient travelling with attendants',
+  'Other genuine mobility or arrival-assistance requirements',
+] as const;
+
+export const MAA_SPECIAL_ASSISTANCE_LABEL =
+  'Special Airport Pickup Assistance — subject to advance confirmation and applicable airport access/clearance.';
+
+export const MAA_SPECIAL_ASSISTANCE_PROCESS =
+  'Please inform City Cabs in advance. We will coordinate the required airport assistance and confirm the permitted pickup arrangement and applicable charges before the journey.';
+
+/** A — AAI Wi-Fi fact; never claim Wi-Fi fails. */
+export const MAA_WIFI_FACT =
+  'AAI states that Chennai Airport provides free Wi-Fi for 45 minutes, but connecting requires a valid Indian mobile number.';
+
+export const MAA_CONNECTIVITY_NOTE =
+  'Your mobile connectivity may not be ready when you arrive, so a pre-arranged, clearly identified pickup is useful. Pre-arranging the pickup, meeting location and chauffeur details before departure can make arrival simpler.';
+
+/** B — name placard; the placard never grants vehicle access. */
+export const MAA_PLACARD_ANSWER =
+  'Yes. City Cabs can arrange a chauffeur with your name printed on a placard so you can identify your pickup without depending entirely on mobile connectivity after landing. Confirm the airport meeting arrangement in advance.';
+
+export const MAA_PLACARD_NOTE =
+  'The placard helps you identify your chauffeur; it does not change airport vehicle-access rules. The meeting point follows the confirmed airport pickup arrangement for your booking.';
+
+/** B — optional welcome service. Never part of the taxi fare. */
+export const MAA_WELCOME_ITEMS = [
+  'Fresh flower bouquet or flower box',
+  'Chocolates',
+  'Gift hampers or dry fruits',
+  'Fresh drinking water or juices',
+  'Other specifically requested gifts/items',
+] as const;
+
+export const MAA_WELCOME_CHARGE_RULE =
+  'Special welcome arrangements can be requested in advance. They are not included in the taxi fare; the fare and any additional charges are aligned with the selected requirement and confirmed before the booking. Availability of every requested item is not guaranteed.';
+
+export const MAA_WELCOME_CONFIRM_FIELDS = [
+  'Airport meeting/pickup location',
+  'Arrival date and time',
+  'Flight number',
+  'Terminal',
+  'Requested arrangement',
+  'Applicable additional charge',
+] as const;
+
+/** Payment trust — only verified wording. No unimplemented surcharge. */
+export const MAA_PAYMENT_TRUST =
+  'Secure online payment powered by Razorpay (UPI, cards, netbanking and wallets), or pay the driver. No card surcharge is added to the quoted fare.';
