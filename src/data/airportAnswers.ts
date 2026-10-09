@@ -19,7 +19,25 @@ import {
   MAA_FLIGHT_MONITORING,
   MAA_AVAILABILITY,
   AIRPORT_CHARGE_DISCLOSURE,
+  DRIVER_DETAILS_SUMMARY,
+  MAA_WAITING_SUMMARY,
+  MAA_AAI_KERB_RULE,
+  MAA_SPECIAL_ASSISTANCE_LABEL,
+  MAA_SPECIAL_ASSISTANCE_PROCESS,
+  MAA_SPECIAL_ASSISTANCE_REQUESTS,
+  MAA_WIFI_FACT,
+  MAA_CONNECTIVITY_NOTE,
+  MAA_PLACARD_ANSWER,
+  MAA_PLACARD_NOTE,
+  MAA_WELCOME_ITEMS,
+  MAA_WELCOME_CHARGE_RULE,
+  MAA_WELCOME_CONFIRM_FIELDS,
+  MAA_PAYMENT_TRUST,
 } from './airportFacts';
+
+/** Direct answer placed near the top of /airport-transfers. */
+export const INTERNATIONAL_ARRIVAL_ANSWER =
+  'Pre-book your MAA Airport transfer before you fly. City Cabs can coordinate your airport pickup, provide cab/driver details according to the booking process, arrange a name-printed placard, and handle special arrival requests in advance. If you do not yet have an active Indian SIM or mobile internet after landing, a pre-arranged identifiable pickup can reduce the need to depend on live connectivity.';
 
 export interface AirportAnswer {
   /** Audit prompt this passage owns (documentation only, not rendered). */
@@ -95,7 +113,7 @@ export const AIRPORT_ANSWERS: AirportAnswer[] = [
   {
     id: 'AP-12',
     heading: 'Wheelchair, PRM and senior-citizen pickup at Chennai Airport',
-    answer: `${MAA_PRM_EXCEPTION} That is an airport rule under the current arrangement, and it applies alongside the standard pre-booked pickup procedure.`,
+    answer: `${MAA_AAI_KERB_RULE} City Cabs coordinates this pickup in accordance with the applicable AAI airport assistance process.`,
     points: [
       'Please mention accessibility requirements when booking so the City Cabs team can coordinate the appropriate pickup procedure.',
       MAA_PICKUP_GUIDANCE,
@@ -112,4 +130,73 @@ export const AIRPORT_ANSWERS: AirportAnswer[] = [
       MAA_FLIGHT_MONITORING,
     ],
   },
+  {
+    id: 'AP-20',
+    heading: 'Arriving in Chennai without an Indian SIM?',
+    answer: `${MAA_WIFI_FACT} International travellers should not rely entirely on having mobile connectivity immediately after landing.`,
+    points: [
+      MAA_CONNECTIVITY_NOTE,
+      'Share your flight number and terminal at booking so the pickup is planned before you land.',
+      MAA_PLACARD_ANSWER,
+    ],
+  },
+  {
+    id: 'AP-21',
+    heading: 'Name placard airport pickup at Chennai Airport',
+    answer: MAA_PLACARD_ANSWER,
+    points: [
+      'Useful for international arrivals, first-time visitors and travellers without active Indian mobile connectivity.',
+      MAA_PLACARD_NOTE,
+    ],
+  },
+  {
+    id: 'AP-22',
+    heading: 'Airport pickup assistance for passengers who may need extra help',
+    answer: `Normal taxi pickup at Chennai Airport is at West MLCP. ${MAA_AAI_KERB_RULE}`,
+    points: [
+      `${MAA_SPECIAL_ASSISTANCE_LABEL} Requests may include: ${MAA_SPECIAL_ASSISTANCE_REQUESTS.join('; ')}.`,
+      'These special-assistance requests are not automatic Arrival-Kerb permissions.',
+      MAA_SPECIAL_ASSISTANCE_PROCESS,
+      'AAI provides free battery-operated vehicles/courtesy coaches for passenger transfers, and West MLCP has covered access and walkalator facilities. Advance coordination makes the transfer between terminal and pickup area easier for families, patients, infants or heavy luggage.',
+    ],
+  },
+  {
+    id: 'AP-23',
+    heading: 'Know your cab before you arrive',
+    answer: DRIVER_DETAILS_SUMMARY,
+    points: [
+      'Details are shared once a driver is assigned under the booking process — not at the moment of booking.',
+      'Your booking reference is issued when the booking is confirmed.',
+      MAA_WAITING_SUMMARY,
+    ],
+  },
+  {
+    id: 'AP-24',
+    heading: 'Dedicated airport meet & greet and welcome service',
+    answer: `For parents, spouse, children, friends, business guests or VIP guests. ${MAA_WELCOME_CHARGE_RULE}`,
+    points: [
+      `Optional arrangements may include: ${MAA_WELCOME_ITEMS.join('; ')}.`,
+      `Confirmed in advance: ${MAA_WELCOME_CONFIRM_FIELDS.join(', ')}.`,
+      MAA_PAYMENT_TRUST,
+    ],
+  },
+];
+
+/** Direct-answer FAQs for international and special-assistance arrivals. */
+export const INTERNATIONAL_AIRPORT_FAQS: { question: string; answer: string }[] = [
+  { question: 'Where do Chennai Airport taxis normally pick up passengers?', answer: 'Normal taxi/cab pickup at Chennai Airport is at West MLCP. Terminal 1 and Terminal 4 are domestic; Terminal 2 is international.' },
+  { question: 'Can a taxi pick up a senior citizen at the Arrival Kerb?', answer: MAA_AAI_KERB_RULE },
+  { question: 'Can a PRM passenger be picked up at the Arrival Kerb?', answer: MAA_AAI_KERB_RULE },
+  { question: 'Can City Cabs arrange special airport pickup assistance?', answer: `${MAA_SPECIAL_ASSISTANCE_LABEL} ${MAA_SPECIAL_ASSISTANCE_PROCESS}` },
+  { question: 'Can I book a name-placard pickup?', answer: MAA_PLACARD_ANSWER },
+  { question: 'What if I do not have an Indian SIM after landing?', answer: `${MAA_WIFI_FACT} ${MAA_CONNECTIVITY_NOTE}` },
+  { question: 'Can City Cabs arrange pickup for a pregnant traveller?', answer: 'Request special airport assistance in advance; the pickup arrangement will be confirmed according to airport access procedures.' },
+  { question: 'Can City Cabs help a mother travelling with a newborn?', answer: 'Request advance assistance so the most convenient permitted pickup arrangement can be coordinated.' },
+  { question: 'Can City Cabs help passengers with heavy luggage?', answer: 'Request assistance in advance. City Cabs will coordinate the most suitable permitted pickup arrangement and confirm it before travel. An SUV or larger vehicle can be booked for extra luggage.' },
+  { question: 'Can City Cabs arrange a meet-and-greet?', answer: `Yes, on request. ${MAA_PLACARD_ANSWER}` },
+  { question: 'Can you arrange flowers, chocolates or a gift hamper?', answer: MAA_WELCOME_CHARGE_RULE },
+  { question: 'Are welcome gifts included in the taxi fare?', answer: 'No. Welcome gifts and special arrangements are optional and never included in the taxi fare. Any additional charge is confirmed before the booking.' },
+  { question: 'How are special-request charges confirmed?', answer: 'Any additional charge for a special request is quoted and confirmed with you in advance, before the booking is finalised. Nothing is silently added to the taxi fare.' },
+  { question: 'Can I provide my flight number and terminal?', answer: 'Yes. Share your flight number and terminal when booking (Terminal 1/4 domestic, Terminal 2 international). Flight monitoring is available for applicable pre-booked airport bookings using the flight details you provide.' },
+  { question: 'When will cab and driver details be shared?', answer: DRIVER_DETAILS_SUMMARY },
 ];
