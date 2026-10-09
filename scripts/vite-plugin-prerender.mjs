@@ -861,6 +861,19 @@ export function prerenderPlugin() {
        faqs: suf.SULLURUPETA_FAQS,
       };
      }
+     // /airport-transfers answers come from the single airport source so the
+     // crawler HTML never drifts from the React page.
+     const aa = await ssrServer.ssrLoadModule('/src/data/airportAnswers.ts');
+     if (aa.AIRPORT_ANSWERS) {
+      STATIC_PAGE_META['/airport-transfers'] = {
+       ...STATIC_PAGE_META['/airport-transfers'],
+       answers: [
+        { heading: 'Arriving in Chennai from abroad?', answer: aa.INTERNATIONAL_ARRIVAL_ANSWER },
+        ...aa.AIRPORT_ANSWERS.map(a => ({ heading: a.heading, answer: a.answer, points: a.points })),
+        { heading: 'International and special-assistance arrival questions', answer: 'Direct answers for travellers arriving at Chennai Airport (MAA):', points: aa.INTERNATIONAL_AIRPORT_FAQS.map(f => `${f.question} ${f.answer}`) },
+       ],
+      };
+     }
      const tgh = await ssrServer.ssrLoadModule('/src/data/travelGuideHero.ts');
      if (tgh.TRAVEL_GUIDE_HERO_INTRO) {
       STATIC_PAGE_META['/travel-guide'] = { ...STATIC_PAGE_META['/travel-guide'], intro: tgh.TRAVEL_GUIDE_HERO_INTRO, heroStyle: 'travelGuide' };
