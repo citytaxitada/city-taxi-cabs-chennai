@@ -15,10 +15,10 @@ import { supabase } from "@/integrations/supabase/client";
 import QueryIntentBlock from "@/components/seo/QueryIntentBlock";
 import { airportIntent } from "@/data/clusterQueryIntent";
 import { buildGbpLocalBusiness } from "@/lib/gbpLocalBusiness";
-import { AIRPORT_ANSWERS } from "@/data/airportAnswers";
+import { AIRPORT_ANSWERS, INTERNATIONAL_ARRIVAL_ANSWER, INTERNATIONAL_AIRPORT_FAQS } from "@/data/airportAnswers";
 import { serializeGraph } from "@/lib/schemaSerializer";
 import { PINNED_AIRPORT_ROUTES, pinnedAirportOffers } from "@/data/airportPinnedRoutes";
-import { MAA_WAITING_SUMMARY, MAA_WAITING_OVERAGE } from "@/data/airportFacts";
+import { MAA_WAITING_SUMMARY, MAA_WAITING_OVERAGE, MAA_PAYMENT_TRUST, MAA_PLACARD_ANSWER } from "@/data/airportFacts";
 import { CANCELLATION_SUMMARY } from "@/data/cancellationPolicy";
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -109,11 +109,11 @@ const AirportTransfers = () => {
     },
     {
       question: "Do you offer meet & greet service at Chennai Airport?",
-      answer: "Yes! For pre-booked cab pickup, follow the current airport pickup instructions provided for West MLCP (terminals are connected to West MLCP and cab service counters are near its ground-floor entrance); PRM and senior-citizen passengers may continue to be picked up at the arrival kerb. The driver carries a name board. We also assist with luggage and guide you to the vehicle."
+      answer: "Yes! For pre-booked cab pickup, follow the current airport pickup instructions provided for West MLCP (terminals are connected to West MLCP and cab service counters are near its ground-floor entrance); AAI permits taxi/cab Arrival-Kerb pickup for PRM and Senior Citizen passengers, subject to airport procedures. " + MAA_PLACARD_ANSWER
     },
     {
       question: "What payment methods are accepted?",
-      answer: "We accept Cash, UPI (Google Pay, PhonePe, Paytm), Credit/Debit cards, and International cards. 3.5% gateway fee for card payments."
+      answer: MAA_PAYMENT_TRUST
     },
     {
       question: "Can I cancel or modify my airport transfer booking?",
@@ -123,6 +123,7 @@ const AirportTransfers = () => {
       question: "Is Chennai Airport pickup available for international flights?",
       answer: "Yes! We track both domestic and international flights. For international arrivals, we account for immigration and customs clearance time."
     },
+    ...INTERNATIONAL_AIRPORT_FAQS,
     {
       question: "Do you provide child seats or infant carriers?",
       answer: "Yes, child safety seats and infant carriers are available on request at no extra charge. Please mention your requirement while booking."
@@ -351,6 +352,25 @@ const AirportTransfers = () => {
                 </Button>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* International arrival direct answer */}
+        <section id="international-arrivals" className="py-8" aria-labelledby="intl-arrivals-heading">
+          <div className="container mx-auto px-4 max-w-4xl">
+            <Card className="border-primary/30">
+              <CardContent className="p-6">
+                <h2 id="intl-arrivals-heading" className="text-2xl font-bold mb-2 text-foreground flex items-center gap-2">
+                  <Plane className="h-6 w-6 text-primary" aria-hidden="true" /> Arriving in Chennai from abroad?
+                </h2>
+                <p className="text-muted-foreground leading-relaxed">{INTERNATIONAL_ARRIVAL_ANSWER}</p>
+                <ul className="mt-4 grid sm:grid-cols-2 gap-2 text-sm text-foreground">
+                  {["AAI-informed pickup guidance (West MLCP)", "Terminal 1/4 Domestic · Terminal 2 International", "PRM & Senior Citizen kerb pickup per AAI", "Name placard pickup on request", "Cab & driver details before pickup", "Special requests confirmed before charging", "Secure online payment powered by Razorpay", "Booking reference on confirmation"].map((t) => (
+                    <li key={t} className="flex items-start gap-2"><Shield className="h-4 w-4 mt-0.5 text-primary shrink-0" aria-hidden="true" />{t}</li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
           </div>
         </section>
 
