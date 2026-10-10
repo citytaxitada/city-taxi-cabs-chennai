@@ -122,6 +122,7 @@ const pages = [
   { path: '/blog', priority: '0.4', changefreq: 'weekly' },
   { path: '/travel-guide', priority: '0.4', changefreq: 'monthly' },
   { path: '/hotel-comparison', priority: '0.4', changefreq: 'monthly' },
+  { path: '/trip-planner', priority: '0.5', changefreq: 'monthly' },
   { path: '/sri-city', priority: '0.6', changefreq: 'monthly' },
   { path: '/sri-city-corporate-cab', priority: '0.8', changefreq: 'monthly' },
   // Patch 3: Sri City authority hub (6 indexable spoke pages)

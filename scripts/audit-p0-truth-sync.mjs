@@ -652,7 +652,7 @@ requires('46e. /service-network React hero from shared source', 'src/pages/Servi
     '/about/official-profiles', '/blog/chennai-to-sri-city-cab-guide-krea-university',
     '/privacy-policy', '/terms-conditions', '/refund-policy', '/cancellation-policy', '/delivery-policy', '/data-deletion',
     '/outstation-taxi-chennai', '/one-way-cab-chennai', '/tempo-traveller-chennai', '/corporate-cab-chennai',
-    '/night-taxi-chennai', '/wedding-car-hire-chennai', '/faq', '/tamil-nadu', '/about', '/blog', '/hotel-comparison',
+    '/night-taxi-chennai', '/wedding-car-hire-chennai', '/faq', '/tamil-nadu', '/about', '/blog', '/hotel-comparison', '/trip-planner',
   ]);
   const unregistered = fallbackRoutes.filter((r) => !sharedOverrides.has(r) && !PENDING_OR_INTENTIONAL.has(r));
   if (unregistered.length) failures.push(`47a. Generic fallback routes without shared hero or explicit registration: ${unregistered.join(', ')}`);

@@ -213,8 +213,8 @@ const AirportTransfers = () => {
         "@type": "WebPage",
         "@id": "https://cabschennai.in/airport-transfers#webpage",
         "url": "https://cabschennai.in/airport-transfers",
-        "name": "Chennai Airport Cab Booking | Airport Taxi to All 38 TN Districts",
-        "description": "Book Chennai Airport cab to any Tamil Nadu district. 24/7 airport pickup & drop, flight tracking, meet & greet. Sedan ₹15/km, SUV ₹18/km.",
+        "name": "Chennai Airport Taxi | MAA Hotel Transfers & Booking",
+        "description": "Book a Chennai Airport (MAA) transfer to hotels and destinations. Choose a destination, compare vehicles and check your fare before booking.",
         "datePublished": "2024-01-01",
         "dateModified": currentDate,
         "inLanguage": "en-IN",
@@ -278,8 +278,8 @@ const AirportTransfers = () => {
   };
 
   const seo = {
-    title: "Chennai Airport Taxi ₹800 | Velachery, Porur, OMR · 24/7",
-    description: "Chennai Airport (MAA) taxi: Velachery ₹650, Porur ₹750, OMR ₹950, Chromepet ₹550, Pallikaranai ₹700. Sedan ₹800 min · SUV ₹1,500 · flight tracking 24/7.",
+    title: "Chennai Airport Taxi | MAA Hotel Transfers & Booking",
+    description: "Book a Chennai Airport (MAA) transfer to hotels and destinations. Choose a destination, compare vehicles and check your fare before booking.",
     keywords: "Chennai airport taxi, MAA airport cab, airport transfer Chennai, Chennai airport pickup, drop taxi Chennai airport, drop cab service from Chennai airport, one way cab booking, pre-book taxi India, private car hire Chennai, NRI airport transfer"
   };
 
@@ -318,8 +318,8 @@ const AirportTransfers = () => {
           { label: "Airport Transfers" }
         ]}
         shareUrl="https://cabschennai.in/airport-transfers"
-        shareTitle="Chennai Airport Taxi Service | City Cabs"
-        shareDescription="Chennai Airport taxi from ₹800. 24/7 pickup, flight tracking, meet & greet."
+        shareTitle="Chennai Airport Taxi | MAA Hotel Transfers & Booking"
+        shareDescription="Book a Chennai Airport (MAA) transfer to hotels and destinations. Choose a destination, compare vehicles and check your fare before booking."
       />
 
       <main className="min-h-screen bg-background">

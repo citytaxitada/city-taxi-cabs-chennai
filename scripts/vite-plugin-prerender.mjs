@@ -86,8 +86,8 @@ const STATIC_PAGE_META = {
  '/outstation-taxi-chennai': { title: 'Outstation Cabs Chennai ₹15/km | 50+ Destinations 24/7', description: 'Outstation taxi from Chennai — Bangalore ₹6,500, Pondicherry ₹3,200, Tirupati ₹3,500, Madurai from ₹8,500+. Sedan ₹15/km, SUV ₹22/km. WhatsApp 84282 97982.', h1: 'Outstation Taxi from Chennai' },
  '/one-way-cab-chennai': { title: 'One Way Cab Chennai ₹15/km | Drop Taxi · No Return Fare', description: 'One way drop taxi from Chennai ₹15/km sedan, ₹22/km SUV — no return fare. Pondicherry ₹3,200 all-inclusive, Bangalore ₹6,500, Tirupati ₹3,500. 24/7.', h1: 'One Way Cab Service from Chennai' },
  '/airport-transfers': {
-  title: 'Chennai Airport Taxi ₹800 | Velachery, Porur, OMR · 24/7',
-  description: 'Chennai Airport (MAA) taxi: Velachery ₹650, Porur ₹750, OMR ₹950, Chromepet ₹550, Pallikaranai ₹700. Sedan ₹800 min · SUV ₹1,500 · flight tracking 24/7.',
+  title: 'Chennai Airport Taxi | MAA Hotel Transfers & Booking',
+  description: 'Book a Chennai Airport (MAA) transfer to hotels and destinations. Choose a destination, compare vehicles and check your fare before booking.',
   h1: 'Chennai Airport Taxi Service — Fare & Distance from Every Locality',
   intro: 'Chennai International Airport (MAA) is 21 km south-west of the city centre. City Cabs runs 24/7 metered airport transfers from every locality — Velachery, Porur, Chromepet, Pallikaranai, Thiruvanmiyur, Sholinganallur, T.Nagar, Anna Nagar, OMR and ECR — with flight-tracking pickup, sedan minimum ₹800 and SUV minimum ₹1,500. Distances and one-way fares are pre-loaded so you see the exact price before you book.',
   highlights: [
@@ -226,7 +226,8 @@ const STATIC_PAGE_META = {
  '/contact': { title: 'Contact City Cabs Chennai | 24/7 WhatsApp 84282 97982', description: 'Book a Chennai cab in under a minute — call/WhatsApp +91 84282 97982 or email booking@cabschennai.in. advance booking for airport, outstation & local.', h1: 'Contact City Cabs Chennai' },
  '/blog': { title: 'Chennai Travel Blog | Outstation Tips & Route Guides', description: 'Travel guides, route tips, fare breakdowns and South India destination blogs from City Cabs Chennai. New posts every week.', h1: 'Travel Blog' },
  '/travel-guide': { title: 'South India Travel Guide | Best Routes from Chennai 2026', description: 'South India travel guide — best routes from Chennai, must-visit destinations, temple tours, hill stations, beaches, festivals with cab fares.', h1: 'South India Travel Guide' },
- '/hotel-comparison': { title: 'Compare Chennai Hotels | Airport Taxi & Hotel Transfers', description: 'Compare ITC Grand Chola, The Leela Palace, Taj Coromandel and Hyatt Regency Chennai — amenities, locations and pre-booked airport taxi transfers with City Cabs.', h1: 'Hotel Comparison Guide' },
+ '/hotel-comparison': { title: 'Compare Chennai Hotels | Airport Transfer Booking', description: 'Explore selected Chennai hotels and arrange an airport transfer with City Cabs. Choose your hotel, prefill your pickup or drop-off, and check the applicable fare.', h1: 'Compare Best Hotels in Chennai' },
+ '/trip-planner': { title: 'Chennai One-Day Trip Planner | City Cabs Chennai', description: 'Plan a one-day Chennai sightseeing trip: pick places, get an optimised road route and see the matching local cab package fare.', h1: 'Plan Your Trip — Chennai, One Day' },
  '/sri-city': {
   title: 'Chennai to Sri City Taxi ₹15/km | 24/7 Cab · Krea, Tada',
   description: 'Sri City cab: Sedan ₹15/km, SUV ₹22/km. MAA transfer: 90 km, about 2 hours 30 minutes via NH16; sedan ₹3,000 all-inclusive.',

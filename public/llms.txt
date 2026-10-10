@@ -100,7 +100,7 @@ These values mirror the project's canonical fact sources and the published polic
 
 ## Travel Resources
 - [Travel Guide](/travel-guide): South India destination guides, itineraries and trip planning.
-- [Hotel Comparison](/hotel-comparison): Compare South India hotels with cab packages.
+- [Hotel Comparison](/hotel-comparison): Compare Chennai hotels and book airport transfers with City Cabs.
 - [Blog](/blog): Long-form travel guides, fare breakdowns and route tips, updated monthly.
 - [FAQ](/faq): Common questions on fares, cancellation, vehicle types and 24/7 booking.
 - [Reviews](/review): Rated 4.8/5 on Google · 76 Google reviews.
