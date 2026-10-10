@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { Link } from "react-router-dom";
 import { isAllInclusiveTrip, inclusionNoteFor } from "@/data/inclusionCopy";
 import { DRIVER_DETAILS_POLICY } from "@/data/airportFacts";
+import { isAirportText, departureTransferHref, arrivalTransferHref, localCabHref, tripPlannerHref } from "@/data/chennaiHotels";
 
 interface ConfirmationModalProps {
   open: boolean;
@@ -60,6 +61,17 @@ export const ConfirmationModal = ({
   const whatsappMessage = encodeURIComponent(
     `Hi! I have a booking with reference ${bookingReference}. Pickup on ${formatDate(bookingDate)} at ${formatTime(bookingTime)}. I need assistance.`
   );
+
+  // Airport transfer → offer the guest's next journeys. Each one is its own
+  // quote and booking; nothing is booked or charged automatically.
+  const fromAirport = isAirportText(fromLocation);
+  const toAirport = isAirportText(toLocation);
+  const stay = fromAirport && !toAirport ? toLocation : toAirport && !fromAirport ? fromLocation : undefined;
+  const journeyLinks = stay ? [
+    { to: fromAirport ? departureTransferHref(stay) : arrivalTransferHref(stay), label: fromAirport ? "Book return ride to the airport" : "Book airport pickup" },
+    { to: localCabHref(stay), label: "Book a local / full-day cab" },
+    { to: tripPlannerHref(stay), label: "Plan Chennai sightseeing" },
+  ] : [];
 
   const navLinks = [
     { to: "/", label: "Home" },
@@ -172,6 +184,18 @@ export const ConfirmationModal = ({
               </li>
             </ul>
           </div>
+
+          {journeyLinks.length > 0 && (
+            <div className="border border-border rounded-xl p-4 space-y-2">
+              <p className="text-sm font-bold text-foreground">Continue your Chennai journey</p>
+              <p className="text-xs text-muted-foreground">Each trip is quoted and confirmed separately. Mention reference {bookingReference} in the remarks.</p>
+              {journeyLinks.map((l) => (
+                <Button key={l.label} asChild variant="outline" className="w-full min-h-12 justify-start">
+                  <Link to={l.to} onClick={onClose}>{l.label}</Link>
+                </Button>
+              ))}
+            </div>
+          )}
 
           {/* Contact Section with WhatsApp CTA Button */}
           <div className="border border-border rounded-xl p-4 text-center space-y-3">

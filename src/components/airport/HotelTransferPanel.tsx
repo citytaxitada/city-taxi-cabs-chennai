@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { HotelSearchAutocomplete } from "@/components/HotelSearchAutocomplete";
-import { trackFunnel } from "@/lib/funnelTelemetry";
+import { trackEvent } from "@/lib/funnelTelemetry";
 import {
   CHENNAI_HOTELS, arrivalTransferHref, departureTransferHref,
   googleMapsHref, appleMapsHref,
@@ -22,7 +22,7 @@ export const HotelTransferPanel = () => {
 
   const pick = (name: string, area?: string, source = "curated") => {
     setDest({ name, area });
-    trackFunnel("cta_clicked" as never, { source_page: "/airport-transfers", cta_type: `hotel_selected_${source}` } as never);
+    trackEvent("funnel_cta_clicked", { source_page: "/airport-transfers", cta_type: `hotel_selected_${source}` });
   };
 
   const target = dest ?? (freeText.trim() ? { name: freeText.trim().slice(0, 200) } : null);
@@ -97,7 +97,7 @@ export const HotelTransferPanel = () => {
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <Button asChild size="lg">
-                    <Link to={href} onClick={() => trackFunnel("cta_clicked" as never, { source_page: "/airport-transfers", cta_type: `hotel_transfer_${direction}` } as never)}>
+                    <Link to={href} onClick={() => trackEvent("funnel_cta_clicked", { source_page: "/airport-transfers", cta_type: `hotel_transfer_${direction}` })}>
                       Get fare & book
                     </Link>
                   </Button>
