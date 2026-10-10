@@ -621,17 +621,6 @@ const HotelCard = ({
           {isSelected ? <Check className="h-5 w-5" /> : <Plus className="h-5 w-5" />}
         </div>
 
-        {/* Category Badge */}
-        <Badge className={`absolute top-3 left-3 bg-gradient-to-r ${categoryColor} text-white border-0`}>
-          {hotel.category}
-        </Badge>
-
-        {/* Star Rating */}
-        <div className="absolute bottom-3 left-3 flex items-center gap-1 bg-black/60 backdrop-blur-sm rounded-full px-2 py-1">
-          {Array.from({ length: hotel.starRating }).map((_, i) => (
-            <Star key={i} className="h-3 w-3 text-yellow-400 fill-yellow-400" />
-          ))}
-        </div>
 
 
       </div>
@@ -641,19 +630,7 @@ const HotelCard = ({
         <p className="text-sm text-muted-foreground flex items-center gap-1 mb-2">
           <MapPin className="h-3 w-3" /> {hotel.locality}
         </p>
-        <p className="text-xs text-muted-foreground line-clamp-2 mb-3">{hotel.specialty}</p>
 
-        {/* Quick Stats */}
-        <div className="grid grid-cols-2 gap-2 text-xs">
-          <div className="flex items-center gap-1 text-muted-foreground">
-            <Plane className="h-3 w-3 text-primary" />
-            <span>{hotel.distances.airport.km}km to Airport</span>
-          </div>
-          <div className="flex items-center gap-1 text-muted-foreground">
-            <Train className="h-3 w-3 text-secondary" />
-            <span>{hotel.distances.centralStation.km}km to Central</span>
-          </div>
-        </div>
       </CardContent>
     </Card>
   );
@@ -820,7 +797,7 @@ export default function HotelComparison() {
                 Compare Best Hotels in Chennai
               </h1>
               <p className="text-base md:text-lg text-center text-muted-foreground max-w-3xl mx-auto mb-8">
-                Select hotels to compare amenities, distances to railway stations & malls. City Cabs provides trusted Airport Transfers, Outstation Cabs & Local Full-Day services.
+                Select hotels to compare side by side, then arrange an airport transfer. City Cabs provides Airport Transfers, Outstation Cabs & Local Full-Day services.
               </p>
 
               {/* Quick Filter */}
@@ -903,23 +880,8 @@ export default function HotelComparison() {
             </div>
           </section>
 
-          {/* Tabs Navigation */}
-          <section className="py-4 bg-background/80 backdrop-blur-sm sticky top-16 z-30 border-y" ref={comparisonRef}>
-            <div className="container mx-auto px-4">
-              <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-                <TabsList className="grid w-full max-w-3xl mx-auto grid-cols-5 h-12 rounded-full bg-muted p-1">
-                  <TabsTrigger value="overview" className="rounded-full text-xs md:text-sm">Overview</TabsTrigger>
-                  <TabsTrigger value="rooms" className="rounded-full text-xs md:text-sm">Rooms</TabsTrigger>
-                  <TabsTrigger value="dining" className="rounded-full text-xs md:text-sm">Dining</TabsTrigger>
-                  <TabsTrigger value="business" className="rounded-full text-xs md:text-sm">Business</TabsTrigger>
-                  <TabsTrigger value="wedding" className="rounded-full text-xs md:text-sm">Wedding</TabsTrigger>
-                </TabsList>
-              </Tabs>
-            </div>
-          </section>
-
           {/* Hotels Comparison Table */}
-          <section className="py-8 bg-background">
+          <section className="py-8 bg-background" ref={comparisonRef}>
             <div className="container mx-auto px-4">
               <h2 className="text-xl md:text-2xl font-bold text-center mb-2 text-primary">
                 {selectedHotels.length >= 2 ? 'Your Hotel Comparison' : 'Side-by-Side Hotel Comparison'}
@@ -948,9 +910,6 @@ export default function HotelComparison() {
                             loading="lazy"
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                          <Badge className="absolute top-2 left-2 text-[10px] bg-gradient-to-r from-primary to-secondary text-white border-0">
-                            {'⭐'.repeat(hotel.starRating)}
-                          </Badge>
                         </div>
                         <CardContent className="p-3 text-center">
                           <h3 className="font-bold text-sm">{hotel.name}</h3>
@@ -960,255 +919,6 @@ export default function HotelComparison() {
                     ))}
                   </div>
 
-                  {/* Overview Tab Content */}
-                  {activeTab === 'overview' && (
-                    <>
-                      {/* Distance to Railway Stations */}
-                      <Card className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-950/30 dark:to-indigo-950/30 border-blue-200 dark:border-blue-800 mb-3">
-                        <CardContent className="p-4">
-                          <h4 className="font-semibold text-sm mb-3 flex items-center gap-2">
-                            <Train className="h-4 w-4 text-primary" /> Railway Station Distances
-                          </h4>
-                          <div className="space-y-2">
-                            <div className={`grid gap-3 text-xs`} style={{ gridTemplateColumns: `150px repeat(${hotelsToCompare.length}, 1fr)` }}>
-                              <div className="text-muted-foreground">Central Station</div>
-                              {hotelsToCompare.map(hotel => (
-                                <div key={hotel.id} className="text-center font-medium">
-                                  {hotel.distances.centralStation.km}km ({hotel.distances.centralStation.time}min)
-                                </div>
-                              ))}
-                            </div>
-                            <div className={`grid gap-3 text-xs`} style={{ gridTemplateColumns: `150px repeat(${hotelsToCompare.length}, 1fr)` }}>
-                              <div className="text-muted-foreground">Egmore Station</div>
-                              {hotelsToCompare.map(hotel => (
-                                <div key={hotel.id} className="text-center font-medium">
-                                  {hotel.distances.egmoreStation.km}km ({hotel.distances.egmoreStation.time}min)
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-                        </CardContent>
-                      </Card>
-
-                      {/* Distance to Malls */}
-                      <Card className="bg-gradient-to-r from-pink-50 to-rose-50 dark:from-pink-950/30 dark:to-rose-950/30 border-pink-200 dark:border-pink-800 mb-3">
-                        <CardContent className="p-4">
-                          <h4 className="font-semibold text-sm mb-3 flex items-center gap-2">
-                            <ShoppingBag className="h-4 w-4 text-secondary" /> Nearby Malls
-                          </h4>
-                          <div className="space-y-2">
-                            {[
-                              { label: 'Phoenix MarketCity', key: 'phoenixMarketCity' },
-                              { label: 'Express Avenue', key: 'expressAvenue' },
-                              { label: 'VR Chennai', key: 'vrChennai' },
-                              { label: 'Forum Vijaya Mall', key: 'forumVijaya' },
-                            ].map(mall => (
-                              <div key={mall.key} className={`grid gap-3 text-xs`} style={{ gridTemplateColumns: `150px repeat(${hotelsToCompare.length}, 1fr)` }}>
-                                <div className="text-muted-foreground">{mall.label}</div>
-                                {hotelsToCompare.map(hotel => (
-                                  <div key={hotel.id} className="text-center font-medium">
-                                    {(hotel.malls as any)[mall.key].km}km ({(hotel.malls as any)[mall.key].time}min)
-                                  </div>
-                                ))}
-                              </div>
-                            ))}
-                          </div>
-                        </CardContent>
-                      </Card>
-
-                      {/* Key Distances */}
-                      <Card className="bg-gradient-to-r from-orange-50 to-amber-50 dark:from-orange-950/30 dark:to-amber-950/30 border-orange-200 dark:border-orange-800 mb-3">
-                        <CardContent className="p-4">
-                          <h4 className="font-semibold text-sm mb-3 flex items-center gap-2">
-                            <MapPin className="h-4 w-4 text-orange-500" /> Key Locations
-                          </h4>
-                          <div className="space-y-2">
-                            {[
-                              { label: 'Airport', key: 'airport' },
-                              { label: 'Marina Beach', key: 'marinaBeach' },
-                              { label: 'IT Corridor', key: 'itCorridor' },
-                            ].map(loc => (
-                              <div key={loc.key} className={`grid gap-3 text-xs`} style={{ gridTemplateColumns: `150px repeat(${hotelsToCompare.length}, 1fr)` }}>
-                                <div className="text-muted-foreground">{loc.label}</div>
-                                {hotelsToCompare.map(hotel => (
-                                  <div key={hotel.id} className="text-center font-medium">
-                                    {(hotel.distances as any)[loc.key].km}km ({(hotel.distances as any)[loc.key].time}min)
-                                  </div>
-                                ))}
-                              </div>
-                            ))}
-                          </div>
-                        </CardContent>
-                      </Card>
-
-                      {/* Quick Amenities */}
-                      <Card className="bg-gradient-to-r from-purple-50 to-violet-50 dark:from-purple-950/30 dark:to-violet-950/30 border-purple-200 dark:border-purple-800">
-                        <CardContent className="p-4">
-                          <h4 className="font-semibold text-sm mb-3">Quick Amenities</h4>
-                          <div className="space-y-2">
-                            {[
-                              { label: 'Free WiFi', key: 'freeWifi', icon: Wifi },
-                              { label: 'Swimming Pool', key: 'pool', icon: Waves },
-                              { label: 'Gym/Fitness', key: 'gym', icon: Dumbbell },
-                              { label: 'Spa & Sauna', key: 'spa', icon: Sparkles },
-                              { label: 'Airport Shuttle', key: 'airportShuttle', icon: Plane },
-                            ].map(amenity => (
-                              <div key={amenity.key} className={`grid gap-3 text-xs items-center`} style={{ gridTemplateColumns: `150px repeat(${hotelsToCompare.length}, 1fr)` }}>
-                                <div className="text-muted-foreground flex items-center gap-1">
-                                  <amenity.icon className="h-3 w-3" /> {amenity.label}
-                                </div>
-                                {hotelsToCompare.map(hotel => (
-                                  <div key={hotel.id} className="flex justify-center">
-                                    <FeatureCheck value={(hotel.facilities as any)[amenity.key] || (hotel.roomFeatures as any)[amenity.key]} />
-                                  </div>
-                                ))}
-                              </div>
-                            ))}
-                          </div>
-                        </CardContent>
-                      </Card>
-                    </>
-                  )}
-
-                  {/* Room Features Tab */}
-                  {activeTab === 'rooms' && (
-                    <Card className="bg-gradient-to-br from-card to-muted/20">
-                      <CardContent className="p-4">
-                        <h4 className="font-semibold text-sm mb-3 flex items-center gap-2">
-                          <Bed className="h-4 w-4 text-primary" /> Room Features
-                        </h4>
-                        <div className="space-y-2">
-                          {[
-                            { label: 'Suite Styles', key: 'suiteStyles' },
-                            { label: 'Business Class', key: 'businessClass' },
-                            { label: '6-Hour Room Rent', key: 'refreshingRoom6hr' },
-                            { label: '12-Hour Room Rent', key: 'refreshingRoom12hr' },
-                            { label: 'Long Stay Package', key: 'longStay' },
-                            { label: 'City View', key: 'cityView' },
-                            { label: 'Sea View', key: 'seaView' },
-                            { label: 'Soundproof Rooms', key: 'soundproof' },
-                            { label: 'Pet Friendly', key: 'petFriendly' },
-                            { label: 'Disabled Friendly', key: 'disabledFriendly' },
-                            { label: 'Room Service 24/7', key: 'roomService24x7' },
-                            { label: 'Mini Bar', key: 'miniBar' },
-                            { label: 'Work Desk', key: 'workDesk' },
-                            { label: 'Smart TV', key: 'smartTv' },
-                            { label: 'Free WiFi', key: 'freeWifi' },
-                            { label: 'Laundry Service', key: 'laundry' },
-                            { label: 'Ironing', key: 'ironing' },
-                            { label: 'In-Room Safe', key: 'inRoomSafe' },
-                          ].map(feature => (
-                            <div key={feature.key} className={`grid gap-3 text-xs items-center py-1 border-b border-border/50 last:border-0`} style={{ gridTemplateColumns: `150px repeat(${hotelsToCompare.length}, 1fr)` }}>
-                              <div className="text-muted-foreground">{feature.label}</div>
-                              {hotelsToCompare.map(hotel => (
-                                <div key={hotel.id} className="flex justify-center">
-                                  <FeatureCheck value={(hotel.roomFeatures as any)[feature.key]} />
-                                </div>
-                              ))}
-                            </div>
-                          ))}
-                        </div>
-                      </CardContent>
-                    </Card>
-                  )}
-
-                  {/* Dining Tab */}
-                  {activeTab === 'dining' && (
-                    <Card className="bg-gradient-to-br from-card to-muted/20">
-                      <CardContent className="p-4">
-                        <h4 className="font-semibold text-sm mb-3 flex items-center gap-2">
-                          <Utensils className="h-4 w-4 text-primary" /> Dining & Food Options
-                        </h4>
-                        <div className="space-y-2">
-                          {[
-                            { label: 'Complimentary Breakfast', key: 'breakfast' },
-                            { label: 'Complimentary Lunch', key: 'lunch' },
-                            { label: 'Complimentary Dinner', key: 'dinner' },
-                            { label: 'Free Laundry Instead', key: 'freeLaundryInsteadMeals' },
-                            { label: 'F&B Credits', key: 'fbCredits' },
-                            { label: 'Restaurant Inside', key: 'restaurantInside' },
-                            { label: 'Buffet Options', key: 'buffet' },
-                            { label: 'A-la-Carte Options', key: 'alaCarte' },
-                            { label: '24/7 Bar', key: 'bar24x7' },
-                            { label: 'Daily Events/DJ', key: 'dailyEvents' },
-                            { label: 'Cafe/Lounge', key: 'cafeLounge' },
-                            { label: 'In-Room Dining', key: 'inRoomDining' },
-                          ].map(feature => (
-                            <div key={feature.key} className={`grid gap-3 text-xs items-center py-1 border-b border-border/50 last:border-0`} style={{ gridTemplateColumns: `150px repeat(${hotelsToCompare.length}, 1fr)` }}>
-                              <div className="text-muted-foreground">{feature.label}</div>
-                              {hotelsToCompare.map(hotel => (
-                                <div key={hotel.id} className="flex justify-center">
-                                  <FeatureCheck value={(hotel.dining as any)[feature.key]} />
-                                </div>
-                              ))}
-                            </div>
-                          ))}
-                        </div>
-                      </CardContent>
-                    </Card>
-                  )}
-
-                  {/* Business Tab */}
-                  {activeTab === 'business' && (
-                    <Card className="bg-gradient-to-br from-card to-muted/20">
-                      <CardContent className="p-4">
-                        <h4 className="font-semibold text-sm mb-3 flex items-center gap-2">
-                          <Briefcase className="h-4 w-4 text-primary" /> Business Travel Support
-                        </h4>
-                        <div className="space-y-2">
-                          {[
-                            { label: 'Corporate Booking Desk', key: 'corporateDesk' },
-                            { label: 'Workstations', key: 'workstations' },
-                            { label: 'Conference Rooms', key: 'conferenceRooms' },
-                            { label: 'Hybrid Meeting Rooms', key: 'hybridMeetingRooms' },
-                            { label: 'AV Support', key: 'avSupport' },
-                            { label: 'Board Room', key: 'boardRoom' },
-                            { label: 'Event Catering', key: 'eventCatering' },
-                          ].map(feature => (
-                            <div key={feature.key} className={`grid gap-3 text-xs items-center py-1 border-b border-border/50 last:border-0`} style={{ gridTemplateColumns: `150px repeat(${hotelsToCompare.length}, 1fr)` }}>
-                              <div className="text-muted-foreground">{feature.label}</div>
-                              {hotelsToCompare.map(hotel => (
-                                <div key={hotel.id} className="flex justify-center">
-                                  <FeatureCheck value={(hotel.business as any)[feature.key]} />
-                                </div>
-                              ))}
-                            </div>
-                          ))}
-                        </div>
-                      </CardContent>
-                    </Card>
-                  )}
-
-                  {/* Wedding Tab */}
-                  {activeTab === 'wedding' && (
-                    <Card className="bg-gradient-to-br from-card to-muted/20">
-                      <CardContent className="p-4">
-                        <h4 className="font-semibold text-sm mb-3 flex items-center gap-2">
-                          <Heart className="h-4 w-4 text-secondary" /> Wedding & Events
-                        </h4>
-                        <div className="space-y-2">
-                          {[
-                            { label: 'Marriage Function Support', key: 'marriageSupport' },
-                            { label: 'Banquet Capacity', key: 'banquetCapacity' },
-                            { label: 'Decoration Support', key: 'decorationSupport' },
-                            { label: 'Bridal Suite', key: 'bridalSuite' },
-                            { label: 'Photography Support', key: 'photographySupport' },
-                            { label: 'Catering Packages', key: 'cateringPackages' },
-                            { label: 'Wedding Coordinator', key: 'weddingCoordinator' },
-                          ].map(feature => (
-                            <div key={feature.key} className={`grid gap-3 text-xs items-center py-1 border-b border-border/50 last:border-0`} style={{ gridTemplateColumns: `150px repeat(${hotelsToCompare.length}, 1fr)` }}>
-                              <div className="text-muted-foreground">{feature.label}</div>
-                              {hotelsToCompare.map(hotel => (
-                                <div key={hotel.id} className="flex justify-center">
-                                  <FeatureCheck value={(hotel.wedding as any)[feature.key]} />
-                                </div>
-                              ))}
-                            </div>
-                          ))}
-                        </div>
-                      </CardContent>
-                    </Card>
-                  )}
 
                   {/* Booking Buttons Row */}
                   <div className={`grid gap-3 mt-6 pt-4 border-t`} style={{ gridTemplateColumns: `150px repeat(${hotelsToCompare.length}, 1fr)` }}>
@@ -1271,7 +981,7 @@ export default function HotelComparison() {
           <section className="py-6 bg-muted/30">
             <div className="container mx-auto px-4">
               <p className="text-xs text-center text-muted-foreground max-w-3xl mx-auto">
-                <strong>Disclaimer:</strong> Hotel information, and amenities shown are sourced from official websites and public reviews. Actual facilities may vary. For accurate current information, please contact the respective hotels directly. City Cabs Chennai is not affiliated with any of the hotels listed.
+                <strong>Disclaimer:</strong> Star classifications, amenities, ratings, distances and travel times are not shown because they have not been independently verified. Please confirm facilities directly with each hotel. City Cabs Chennai is an independent taxi operator and is not affiliated with any of the hotels listed. Transfer fares are calculated when you enter your pickup and drop-off.
               </p>
             </div>
           </section>
