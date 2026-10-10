@@ -713,8 +713,8 @@ export default function HotelComparison() {
         "@type": "WebPage",
         "@id": "https://cabschennai.in/hotel-comparison#webpage",
         "url": "https://cabschennai.in/hotel-comparison",
-        "name": "Compare Chennai Hotels | Airport Taxi & Hotel Transfers",
-        "description": "Compare ITC Grand Chola, The Leela Palace, Taj Coromandel and Hyatt Regency Chennai — amenities, locations and pre-booked airport taxi transfers with City Cabs.",
+        "name": "Compare Chennai Hotels | Airport Transfer Booking",
+        "description": "Explore selected Chennai hotels and arrange an airport transfer with City Cabs. Choose your hotel, prefill your pickup or drop-off, and check the applicable fare.",
         "datePublished": "2024-01-15",
         "dateModified": "2025-12-18",
         "isPartOf": { "@id": "https://cabschennai.in/#website" }
@@ -747,10 +747,10 @@ export default function HotelComparison() {
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Which is the best 5-star hotel near Chennai Airport?",
+            "name": "Can City Cabs arrange a transfer from Chennai Airport to my hotel?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "ITC Grand Chola is the closest luxury hotel to Chennai Airport at just 8km (20 minutes drive). Other excellent options include Hyatt Regency (10km) and The Leela Palace (12km). City Cabs provides 24/7 airport transfers to all these hotels."
+              "text": "Yes. Choose your hotel on the airport transfers page to prefill the pickup or drop-off, then check the applicable fare before booking. City Cabs is an independent taxi operator and is not affiliated with any hotel."
             }
           },
           {
@@ -766,35 +766,11 @@ export default function HotelComparison() {
             "name": "What is the distance from Chennai Central MGR Railway Station to major hotels?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "From Chennai Central: Taj Coromandel is 5km (15 min), Hyatt Regency is 6km (18 min), The Leela Palace is 8km (20 min), ITC Grand Chola is 12km (30 min). City Cabs offers railway station pickup and drop services."
+              "text": "Distance and journey time depend on the hotel, the route taken and live traffic. Enter your hotel and Chennai Central as pickup or drop-off in the booking form to see the route-based fare. City Cabs offers railway station pickup and drop services."
             }
           },
-          {
-            "@type": "Question",
-            "name": "Which Chennai hotels are near shopping malls?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The Leela Palace is closest to Express Avenue Mall (3km). Forum Vijaya Mall is near ITC Grand Chola (4km). Phoenix MarketCity is accessible from all major hotels within 6-10km. VR Chennai Mall is 5-12km from central hotels."
-            }
-          }
         ]
-      },
-      ...hotels.map((hotel, idx) => ({
-        "@type": "Hotel",
-        "name": hotel.name,
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": hotel.locality,
-          "addressRegion": "Chennai, Tamil Nadu",
-          "addressCountry": "IN"
-        },
-        "starRating": {
-          "@type": "Rating",
-          "ratingValue": String(hotel.starRating),
-          "bestRating": "5",
-          "worstRating": "1"
-        },
-      }))
+      }
     ]
   };
 
@@ -802,19 +778,19 @@ export default function HotelComparison() {
     <>
       <SEOHead path="/hotel-comparison" />
       <Helmet>
-        <title>Compare Chennai Hotels | Airport Taxi & Hotel Transfers</title>
-        <meta name="description" content="Compare ITC Grand Chola, The Leela Palace, Taj Coromandel and Hyatt Regency Chennai — amenities, locations and pre-booked airport taxi transfers with City Cabs." />
+        <title>Compare Chennai Hotels | Airport Transfer Booking</title>
+        <meta name="description" content="Explore selected Chennai hotels and arrange an airport transfer with City Cabs. Choose your hotel, prefill your pickup or drop-off, and check the applicable fare." />
         <meta name="keywords" content="Best Hotels Chennai, Chennai Hotel Comparison, Hotels near Chennai Airport, Hotels near Chennai Central MGR Railway Station, Hotels near Phoenix Mall Chennai, Chennai Business Hotels, 5 Star Hotels Chennai, Airport Transfer Chennai, Chennai Outstation Taxi" />
         
-        <meta property="og:title" content="Compare Best Hotels in Chennai | City Cabs" />
-        <meta property="og:description" content="Compare top 5-star hotels in Chennai with distances to railway stations, malls, and book airport taxi transfers." />
+        <meta property="og:title" content="Compare Chennai Hotels | Airport Transfer Booking" />
+        <meta property="og:description" content="Explore selected Chennai hotels and arrange an airport transfer with City Cabs. Choose your hotel, prefill your pickup or drop-off, and check the applicable fare." />
         <meta property="og:url" content="https://cabschennai.in/hotel-comparison" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
         <meta property="og:site_name" content="City Cabs Chennai" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Compare Best Hotels in Chennai" />
-        <meta name="twitter:description" content="Compare top 5-star hotels in Chennai with amenities, distances, and airport transfer options." />
+        <meta name="twitter:title" content="Compare Chennai Hotels | Airport Transfer Booking" />
+        <meta name="twitter:description" content="Explore selected Chennai hotels and arrange an airport transfer with City Cabs. Choose your hotel, prefill your pickup or drop-off, and check the applicable fare." />
         <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
         
         <script type="application/ld+json">{serializeGraph(schemaData)}</script>
