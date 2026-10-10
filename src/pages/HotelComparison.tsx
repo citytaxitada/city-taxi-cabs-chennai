@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { Helmet } from 'react-helmet';
 import Header from '@/components/Header';
 import SEOHead from '@/components/SEOHead';
+import { arrivalTransferHref } from '@/data/chennaiHotels';
 import PageStickyNav from '@/components/PageStickyNav';
 const Footer = lazy(() => import('@/components/Footer'));
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -632,10 +633,7 @@ const HotelCard = ({
           ))}
         </div>
 
-        {/* Overall Rating */}
-        <div className="absolute bottom-3 right-3 bg-green-500 text-white rounded-full px-2 py-1 text-xs font-bold">
-          {hotel.ratings.overall}/10
-        </div>
+
       </div>
 
       <CardContent className="p-4">
@@ -715,8 +713,8 @@ export default function HotelComparison() {
         "@type": "WebPage",
         "@id": "https://cabschennai.in/hotel-comparison#webpage",
         "url": "https://cabschennai.in/hotel-comparison",
-        "name": "Compare Best Hotels in Chennai | Live Ratings & Airport Transfer",
-        "description": "Compare top 5-star hotels in Chennai with live ratings, amenities, distances to railway stations, malls, and book airport taxi transfers with City Cabs Chennai.",
+        "name": "Compare Chennai Hotels | Airport Taxi & Hotel Transfers",
+        "description": "Compare ITC Grand Chola, The Leela Palace, Taj Coromandel and Hyatt Regency Chennai — amenities, locations and pre-booked airport taxi transfers with City Cabs.",
         "datePublished": "2024-01-15",
         "dateModified": "2025-12-18",
         "isPartOf": { "@id": "https://cabschennai.in/#website" }
@@ -804,8 +802,8 @@ export default function HotelComparison() {
     <>
       <SEOHead path="/hotel-comparison" />
       <Helmet>
-        <title>Compare Best Hotels in Chennai | Railway Station & Mall Distances | City Cabs</title>
-        <meta name="description" content="Compare top 5-star hotels in Chennai - ITC Grand Chola, Leela Palace, Taj Coromandel, Hyatt Regency. Distances to Central/Egmore Railway Stations, Phoenix Mall, Express Avenue. Book airport taxi with City Cabs." />
+        <title>Compare Chennai Hotels | Airport Taxi & Hotel Transfers</title>
+        <meta name="description" content="Compare ITC Grand Chola, The Leela Palace, Taj Coromandel and Hyatt Regency Chennai — amenities, locations and pre-booked airport taxi transfers with City Cabs." />
         <meta name="keywords" content="Best Hotels Chennai, Chennai Hotel Comparison, Hotels near Chennai Airport, Hotels near Chennai Central MGR Railway Station, Hotels near Phoenix Mall Chennai, Chennai Business Hotels, 5 Star Hotels Chennai, Airport Transfer Chennai, Chennai Outstation Taxi" />
         
         <meta property="og:title" content="Compare Best Hotels in Chennai | City Cabs" />
@@ -911,17 +909,17 @@ export default function HotelComparison() {
               {/* CTA Buttons */}
               <div className="flex flex-wrap justify-center gap-3">
                 <Button asChild size="lg" className="rounded-full bg-gradient-to-r from-primary to-blue-600 hover:from-primary/90 hover:to-blue-600/90 shadow-lg">
-                  <Link to="/#home">
+                  <Link to="/airport-transfers#hotel-transfers">
                     <Plane className="h-5 w-5 mr-2" /> Book Airport Taxi
                   </Link>
                 </Button>
                 <Button asChild size="lg" variant="outline" className="rounded-full border-2 border-secondary text-secondary hover:bg-secondary hover:text-white">
-                  <Link to="/#home">
+                  <Link to="/?serviceType=local-cab#booking">
                     <Car className="h-5 w-5 mr-2" /> Full Day Cab
                   </Link>
                 </Button>
                 <Button asChild size="lg" variant="outline" className="rounded-full border-2 border-primary text-primary hover:bg-primary hover:text-white">
-                  <Link to="/#home">
+                  <Link to="/?serviceType=local-cab#booking">
                     <Users className="h-5 w-5 mr-2" /> Toyota Crysta
                   </Link>
                 </Button>
@@ -989,23 +987,6 @@ export default function HotelComparison() {
                   {/* Overview Tab Content */}
                   {activeTab === 'overview' && (
                     <>
-                      {/* Ratings Row */}
-                      <Card className="bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-950/30 dark:to-emerald-950/30 border-green-200 dark:border-green-800 mb-3">
-                        <CardContent className="p-4">
-                          <h4 className="font-semibold text-sm mb-3 flex items-center gap-2">
-                            <Star className="h-4 w-4 text-yellow-500" /> Overall Ratings
-                          </h4>
-                          <div className={`grid gap-3`} style={{ gridTemplateColumns: `150px repeat(${hotelsToCompare.length}, 1fr)` }}>
-                            <div className="text-xs text-muted-foreground">Rating /10</div>
-                            {hotelsToCompare.map(hotel => (
-                              <div key={hotel.id} className="flex justify-center">
-                                <RatingCircle value={hotel.ratings.overall} label="Overall" />
-                              </div>
-                            ))}
-                          </div>
-                        </CardContent>
-                      </Card>
-
                       {/* Distance to Railway Stations */}
                       <Card className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-950/30 dark:to-indigo-950/30 border-blue-200 dark:border-blue-800 mb-3">
                         <CardContent className="p-4">
@@ -1264,7 +1245,7 @@ export default function HotelComparison() {
                           </a>
                         </Button>
                         <Button asChild size="sm" variant="outline" className="w-full text-xs border-secondary text-secondary hover:bg-secondary hover:text-white">
-                          <Link to="/#home">
+                          <Link to={arrivalTransferHref(hotel.name, hotel.locality)}>
                             <Car className="h-3 w-3 mr-1" /> Airport Taxi
                           </Link>
                         </Button>
@@ -1287,7 +1268,7 @@ export default function HotelComparison() {
               </p>
               <div className="grid gap-4 grid-cols-2 md:grid-cols-4 max-w-4xl mx-auto">
                 <Button asChild size="lg" className="h-16 rounded-xl bg-gradient-to-r from-primary to-blue-600 hover:from-primary/90 hover:to-blue-600/90 shadow-lg">
-                  <Link to="/#home">
+                  <Link to="/airport-transfers#hotel-transfers">
                     <Plane className="h-5 w-5 mr-2" /> Airport Transfer
                   </Link>
                 </Button>
@@ -1297,12 +1278,12 @@ export default function HotelComparison() {
                   </Link>
                 </Button>
                 <Button asChild size="lg" variant="outline" className="h-16 rounded-xl border-2 border-secondary text-secondary hover:bg-secondary hover:text-white">
-                  <Link to="/#home">
+                  <Link to="/?serviceType=local-cab#booking">
                     <Clock className="h-5 w-5 mr-2" /> Full Day Cab
                   </Link>
                 </Button>
                 <Button asChild size="lg" variant="outline" className="h-16 rounded-xl border-2 border-primary text-primary hover:bg-primary hover:text-white">
-                  <Link to="/#home">
+                  <Link to="/?serviceType=local-cab#booking">
                     <Users className="h-5 w-5 mr-2" /> Toyota Crysta
                   </Link>
                 </Button>
@@ -1314,7 +1295,7 @@ export default function HotelComparison() {
           <section className="py-6 bg-muted/30">
             <div className="container mx-auto px-4">
               <p className="text-xs text-center text-muted-foreground max-w-3xl mx-auto">
-                <strong>Disclaimer:</strong> Hotel information, ratings, and amenities shown are sourced from official websites and public reviews. Actual facilities may vary. For accurate current information, please contact the respective hotels directly. City Cabs Chennai is not affiliated with any of the hotels listed.
+                <strong>Disclaimer:</strong> Hotel information, and amenities shown are sourced from official websites and public reviews. Actual facilities may vary. For accurate current information, please contact the respective hotels directly. City Cabs Chennai is not affiliated with any of the hotels listed.
               </p>
             </div>
           </section>
