@@ -20,6 +20,7 @@ import { serializeGraph } from "@/lib/schemaSerializer";
 import { PINNED_AIRPORT_ROUTES, pinnedAirportOffers } from "@/data/airportPinnedRoutes";
 import { MAA_WAITING_SUMMARY, MAA_WAITING_OVERAGE, MAA_PAYMENT_TRUST, MAA_PLACARD_ANSWER } from "@/data/airportFacts";
 import { CANCELLATION_SUMMARY } from "@/data/cancellationPolicy";
+import { HotelTransferPanel } from "@/components/airport/HotelTransferPanel";
 const Footer = lazy(() => import("@/components/Footer"));
 
 interface District {
@@ -339,7 +340,7 @@ const AirportTransfers = () => {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" asChild>
-                  <Link to="/?pickup=Chennai+Airport&service=airport_transfer#booking" rel="nofollow">
+                  <Link to="/?pickup=Chennai+Airport&serviceType=airport-transfer#booking" rel="nofollow">
                     <Car className="w-5 h-5 mr-2" />
                     Book Airport Cab Now
                   </Link>
@@ -373,6 +374,8 @@ const AirportTransfers = () => {
             </Card>
           </div>
         </section>
+
+        <HotelTransferPanel />
 
         {/* Answer-first airport questions (crawler-visible, no accordion) */}
         <section id="airport-answers" className="py-10 md:py-12" aria-labelledby="airport-answers-heading">

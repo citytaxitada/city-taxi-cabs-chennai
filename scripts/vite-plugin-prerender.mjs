@@ -870,6 +870,7 @@ export function prerenderPlugin() {
        answers: [
         { heading: 'Arriving in Chennai from abroad?', answer: aa.INTERNATIONAL_ARRIVAL_ANSWER },
         ...aa.AIRPORT_ANSWERS.map(a => ({ heading: a.heading, answer: a.answer, points: a.points })),
+        { heading: 'Popular Hotel Transfers from Chennai MAA Airport', answer: 'Choose your hotel and the booking form opens with the airport and hotel filled in; the fare is calculated from the actual road route for your direction. Hotels listed are popular destinations, not partners of City Cabs.', points: (await ssrServer.ssrLoadModule('/src/data/chennaiHotels.ts')).CHENNAI_HOTELS.map(h => `${h.name} — ${h.area}, Chennai`) },
         { heading: 'International and special-assistance arrival questions', answer: 'Direct answers for travellers arriving at Chennai Airport (MAA):', points: aa.INTERNATIONAL_AIRPORT_FAQS.map(f => `${f.question} ${f.answer}`) },
        ],
       };
