@@ -226,7 +226,7 @@ const STATIC_PAGE_META = {
  '/contact': { title: 'Contact City Cabs Chennai | 24/7 WhatsApp 84282 97982', description: 'Book a Chennai cab in under a minute — call/WhatsApp +91 84282 97982 or email booking@cabschennai.in. advance booking for airport, outstation & local.', h1: 'Contact City Cabs Chennai' },
  '/blog': { title: 'Chennai Travel Blog | Outstation Tips & Route Guides', description: 'Travel guides, route tips, fare breakdowns and South India destination blogs from City Cabs Chennai. New posts every week.', h1: 'Travel Blog' },
  '/travel-guide': { title: 'South India Travel Guide | Best Routes from Chennai 2026', description: 'South India travel guide — best routes from Chennai, must-visit destinations, temple tours, hill stations, beaches, festivals with cab fares.', h1: 'South India Travel Guide' },
- '/hotel-comparison': { title: 'Best Hotels South India | Airport Distance & Cab Fare Guide', description: 'Compare hotels in Pondicherry, Tirupati, Madurai, Ooty, Kodaikanal — distance, cab fare, amenities. Pre-book hotel pickup with City Cabs 24/7.', h1: 'Hotel Comparison Guide' },
+ '/hotel-comparison': { title: 'Compare Chennai Hotels | Airport Taxi & Hotel Transfers', description: 'Compare ITC Grand Chola, The Leela Palace, Taj Coromandel and Hyatt Regency Chennai — amenities, locations and pre-booked airport taxi transfers with City Cabs.', h1: 'Hotel Comparison Guide' },
  '/sri-city': {
   title: 'Chennai to Sri City Taxi ₹15/km | 24/7 Cab · Krea, Tada',
   description: 'Sri City cab: Sedan ₹15/km, SUV ₹22/km. MAA transfer: 90 km, about 2 hours 30 minutes via NH16; sedan ₹3,000 all-inclusive.',
@@ -870,6 +870,7 @@ export function prerenderPlugin() {
        answers: [
         { heading: 'Arriving in Chennai from abroad?', answer: aa.INTERNATIONAL_ARRIVAL_ANSWER },
         ...aa.AIRPORT_ANSWERS.map(a => ({ heading: a.heading, answer: a.answer, points: a.points })),
+        { heading: 'Popular Hotel Transfers from Chennai MAA Airport', answer: 'Choose your hotel and the booking form opens with the airport and hotel filled in; the fare is calculated from the actual road route for your direction. Hotels listed are popular destinations, not partners of City Cabs.', points: (await ssrServer.ssrLoadModule('/src/data/chennaiHotels.ts')).CHENNAI_HOTELS.map(h => `${h.name} — ${h.area}, Chennai`) },
         { heading: 'International and special-assistance arrival questions', answer: 'Direct answers for travellers arriving at Chennai Airport (MAA):', points: aa.INTERNATIONAL_AIRPORT_FAQS.map(f => `${f.question} ${f.answer}`) },
        ],
       };

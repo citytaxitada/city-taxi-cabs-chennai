@@ -91,6 +91,18 @@ export const TripPlannerBuilder = () => {
   const startCoords = start?.coords ?? customCoords;
   const startLabel = start?.coords ? start.label : customAddr || start?.label || "";
 
+  // Prefill start point from ?start= (e.g. hotel from an airport booking).
+  useEffect(() => {
+    const start = new URLSearchParams(window.location.search).get("start")?.trim().slice(0, 200);
+    if (!start) return;
+    setCustomAddr(start);
+    if (!loaded || !window.google?.maps?.Geocoder) return;
+    new window.google.maps.Geocoder().geocode({ address: start, region: "in" }, (res, status) => {
+      const loc = status === "OK" ? res?.[0]?.geometry?.location : undefined;
+      if (loc) setCustomCoords({ lat: loc.lat(), lng: loc.lng() });
+    });
+  }, [loaded]);
+
   useEffect(() => {
     supabase.from("vehicles").select("id,name,vehicle_type").then(({ data }) => {
       if (data) setDbVehicles(data as typeof dbVehicles);
