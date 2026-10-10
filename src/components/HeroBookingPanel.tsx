@@ -1,5 +1,6 @@
 import { useState, lazy, Suspense, useMemo, useCallback, memo, useEffect } from "react";
 import { useGoogleMaps } from "@/hooks/useGoogleMaps";
+import { useLocation } from "react-router-dom";
 import { Calendar as CalendarIcon, Search, Plus, Users, Baby, Luggage, Plane, ArrowRight, MapPin, Car, RotateCcw, Crown } from "lucide-react";
 
 
@@ -147,8 +148,11 @@ export function parseBookingPrefill(search: string): { pickup: string; drop: str
   return { pickup, drop, serviceType: PREFILL_SERVICE_TYPES.includes(st) ? st : (pickup && drop ? "outstation-oneway" : ""), routeId };
 }
 const HeroBookingPanel = () => {
-  const [prefill] = useState(() => typeof window === "undefined" ? null : parseBookingPrefill(window.location.search));
-  const [routeId] = useState(prefill?.routeId || "");
+  // Reactive to SPA navigation: the panel may already be mounted (or mount
+  // before the router commits) when a CTA hands off new prefill params.
+  const location = useLocation();
+  const prefill = useMemo(() => parseBookingPrefill(location.search), [location.search]);
+  const [routeId, setRouteId] = useState(prefill?.routeId || "");
   const { loaded: mapsLoaded, loadMaps } = useGoogleMaps();
   const [pickupDate, setPickupDate] = useState("");
   const [pickupTime, setPickupTime] = useState("");
@@ -167,6 +171,19 @@ const HeroBookingPanel = () => {
     id: 1,
     value: prefill?.drop || ""
   }]);
+
+  // Apply new prefill params when the query string changes. Only non-empty
+  // values overwrite, so valid user input is never blanked.
+  useEffect(() => {
+    if (!prefill) return;
+    if (prefill.serviceType) setServiceType(prefill.serviceType);
+    if (prefill.routeId) setRouteId(prefill.routeId);
+    if (prefill.pickup) setPickupLocations(prev => prev[0]?.value === prefill.pickup ? prev : [{ id: 1, value: prefill.pickup }]);
+    if (prefill.drop) setDropoffLocations(prev => prev[prev.length - 1]?.value === prefill.drop ? prev : [{ id: 1, value: prefill.drop }]);
+    if (location.hash === "#booking") {
+      requestAnimationFrame(() => document.getElementById("booking")?.scrollIntoView({ block: "start" }));
+    }
+  }, [prefill, location.hash]);
 
   // Route CTA prefill: resolve coordinates with the existing Maps loader.
   // Only runs when prefill params exist, so the plain homepage stays lazy.
