@@ -14,7 +14,7 @@ export const HotelSearchAutocomplete = ({
   onSelect,
   className = ""
 }: HotelSearchAutocompleteProps) => {
-  const { loaded } = useGoogleMaps();
+  const { loaded, loadMaps } = useGoogleMaps();
   const [query, setQuery] = useState('');
   const [suggestions, setSuggestions] = useState<google.maps.places.AutocompletePrediction[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -101,7 +101,7 @@ export const HotelSearchAutocomplete = ({
           placeholder={placeholder}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          onFocus={() => suggestions.length > 0 && setShowDropdown(true)}
+          onFocus={() => { if (!loaded) loadMaps(); if (suggestions.length > 0) setShowDropdown(true); }}
           className="pl-9 pr-8 h-10 text-sm"
         />
         {isLoading && (
