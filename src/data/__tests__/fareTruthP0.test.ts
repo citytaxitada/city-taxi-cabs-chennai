@@ -6,6 +6,15 @@ import { ALL_INCLUSIVE_ROUTES, PUBLISHED_FIXED_ONE_WAY_ROUTES } from "@/data/can
 import { routeContentMap } from "@/data/routeContent";
 
 const read = (p: string) => readFileSync(p, "utf-8");
+// Only the airport-drop entry and the /airport-transfers block — other pages
+// (e.g. blog guides) carry their own legitimate figures.
+const prerenderAirport = () => {
+  const s = read("scripts/vite-plugin-prerender.mjs");
+  const drop = s.split("\n").find((l) => l.startsWith(" '/chennai-airport-drop-taxi'")) ?? "";
+  const start = s.indexOf("'/airport-transfers': {");
+  const end = s.indexOf("answers: [", start);
+  return drop + s.slice(start, end);
+};
 
 describe("Airport sedan slabs", () => {
   it("₹800 up to 15 km and ₹1,000 up to 20 km", () => {
@@ -17,7 +26,7 @@ describe("Airport sedan slabs", () => {
     const surfaces = [
       read("src/pages/ChennaiAirportDropTaxi.tsx"),
       read("src/config/seoConfig.ts"),
-      read("scripts/vite-plugin-prerender.mjs"),
+      prerenderAirport(),
     ].join("\n");
     for (const legacy of ["₹699", "₹799", "₹550", "₹650"]) expect(surfaces).not.toContain(legacy);
     expect(read("src/pages/ChennaiAirportDropTaxi.tsx")).toContain('price: "800"');
