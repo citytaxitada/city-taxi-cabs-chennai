@@ -1242,6 +1242,13 @@ var PUBLISHED_PINS = {
     sedan: { fare: 1200, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
     suv: { fare: 1800, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE }
   },
+  // Chennai ↔ Tada fixed one-way fare, inclusive of toll, AP-TN permit,
+  // driver bata and GST — taken from the existing /tada-to-chennai-taxi record.
+  CHENNAI_TADA: {
+    sedan: { fare: 3e3, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: "Published Tada corridor flat fare (reverseRouteContent tada-to-chennai-taxi), all-inclusive." },
+    suv: { fare: 5200, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: "Published Tada corridor flat fare (reverseRouteContent tada-to-chennai-taxi), all-inclusive." },
+    tempo: { fare: 11500, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: "Published Tada corridor flat fare (reverseRouteContent tada-to-chennai-taxi), all-inclusive." }
+  },
   GUMMIDIPOONDI_PONNERI: {
     sedan: { fare: 1e3, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
     suv: { fare: 1600, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE }
@@ -1315,6 +1322,7 @@ var PUBLISHED_DISTANCES = {
   GUMMIDIPOONDI_AIRPORT: 60,
   GUMMIDIPOONDI_SRI_CITY: 32,
   GUMMIDIPOONDI_TADA: 24,
+  CHENNAI_TADA: 85,
   GUMMIDIPOONDI_PONNERI: 22,
   GUMMIDIPOONDI_NELLORE: 110,
   // Sullurupeta town and Sullurupeta Railway Station (SPE) share 32 km.
@@ -1338,6 +1346,7 @@ var ALL_CHARGES_INCLUDED = {
 };
 var ALL_INCLUSIVE_ROUTES = /* @__PURE__ */ new Set([
   "CHENNAI_PONDICHERRY",
+  "CHENNAI_TADA",
   "CHENNAI_AIRPORT_SRI_CITY",
   "CHENNAI_AIRPORT_TIRUPATI",
   "CHENNAI_AIRPORT_TIRUMALA",

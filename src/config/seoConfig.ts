@@ -120,7 +120,7 @@ export const pageSEO = {
   },
   airportTransfers: {
     title: "Chennai Airport Taxi ₹800 | Velachery, Porur, OMR · 24/7",
-    description: "Chennai Airport (MAA) taxi: Velachery ₹650, Porur ₹750, OMR ₹950, Chromepet ₹550, Pallikaranai ₹700. Sedan ₹800 min · SUV ₹1,500 · flight tracking 24/7.",
+    description: "Chennai Airport (MAA) taxi: Chromepet & Velachery ₹800, Porur & Pallikaranai ₹1,000, Sholinganallur ₹1,200. Sedan ₹800 min · SUV ₹1,500.",
     keywords: [
       "Chennai airport taxi", "Velachery to airport distance", "Porur to chennai airport distance",
       "Chromepet to airport distance", "Pallikaranai to airport distance",

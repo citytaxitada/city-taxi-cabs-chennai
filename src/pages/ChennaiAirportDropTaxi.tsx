@@ -19,10 +19,10 @@ const ChennaiAirportDropTaxi = () => {
   const pageUrl = "https://cabschennai.in/chennai-airport-drop-taxi";
   const pageTitle = "Chennai Airport Drop Taxi ₹800 | MAA Terminal 1/2/4 · 24/7";
   const pageDescription =
-    "Chennai Airport drop cab ₹800 from Anna Nagar/T.Nagar, ₹699 from Adyar/Velachery. MAA Terminal 1/2/4. Flight-time alerts, fixed fare. WhatsApp 24/7.";
+    "Chennai Airport drop cab from ₹800 (sedan, up to 15 km) and ₹1,000 up to 20 km. MAA Terminal 1/2/4. Fixed distance-slab fare. WhatsApp 24/7.";
 
   const faqs = [
-    { question: "How much does a Chennai Airport drop taxi cost?", answer: "Airport drop fares depend on pickup zone: ₹800 from Anna Nagar/T.Nagar, ₹699 from Adyar/Velachery, ₹799 from OMR/Sholinganallur, ₹899 from Tambaram, ₹999 from outer Chennai. Fixed pricing — no surge, no surprises." },
+    { question: "How much does a Chennai Airport drop taxi cost?", answer: "Airport drop fares follow fixed distance slabs: sedan ₹800 up to 15 km and ₹1,000 up to 20 km, SUV from ₹1,500. Longer distances use the next published slab, shown in your quote before booking. No surge pricing." },
     { question: "Will the driver track my flight for airport drop?", answer: "For drops, we monitor traffic and ETAs in real time, advise the optimal departure window, and send live driver-tracking links so you always know your ride is on the way before you leave home." },
     { question: "How early should I book the airport drop taxi?", answer: "Book at least 4 hours in advance for guaranteed allocation. Same-day bookings are usually confirmed within 15 minutes during off-peak hours. For 3-7 AM drops, reserve the previous night." },
     { question: "Which Chennai airport terminals do you serve?", answer: "We drop at MAA Terminal 1 and Terminal 4 (domestic) and Terminal 2, the Anna International Terminal (international). Inform terminal number while booking — drivers know all entry roads." },
@@ -31,14 +31,14 @@ const ChennaiAirportDropTaxi = () => {
   ];
 
   const dropZones = [
-    { area: "Anna Nagar", fare: "₹800", time: "30 min" },
-    { area: "T. Nagar", fare: "₹800", time: "35 min" },
-    { area: "Adyar", fare: "₹699", time: "40 min" },
-    { area: "Velachery", fare: "₹699", time: "35 min" },
-    { area: "OMR / Sholinganallur", fare: "₹799", time: "45 min" },
-    { area: "Tambaram", fare: "₹899", time: "30 min" },
-    { area: "Porur", fare: "₹699", time: "30 min" },
-    { area: "Tiruvallur", fare: "₹999", time: "60 min" },
+    { area: "Anna Nagar", fare: "From ₹800", time: "30 min" },
+    { area: "T. Nagar", fare: "From ₹800", time: "35 min" },
+    { area: "Adyar", fare: "From ₹800", time: "40 min" },
+    { area: "Velachery", fare: "From ₹800", time: "35 min" },
+    { area: "OMR / Sholinganallur", fare: "From ₹800", time: "45 min" },
+    { area: "Tambaram", fare: "From ₹800", time: "30 min" },
+    { area: "Porur", fare: "From ₹800", time: "30 min" },
+    { area: "Tiruvallur", fare: "From ₹800", time: "60 min" },
   ];
 
   const schema = useMemo(
@@ -51,7 +51,7 @@ const ChennaiAirportDropTaxi = () => {
           { "@type": "ListItem", position: 2, name: "Airport Transfers", item: "https://cabschennai.in/airport-transfers" },
           { "@type": "ListItem", position: 3, name: "Airport Drop Taxi", item: pageUrl },
         ] },
-        { "@type": "TaxiService", name: "Chennai Airport Drop Taxi (MAA) - City Cabs", provider: { "@id": "https://cabschennai.in/#organization" }, serviceType: "Airport Drop Transfer", areaServed: { "@type": "City", name: "Chennai" }, offers: { "@type": "Offer", priceCurrency: "INR", price: "699", priceSpecification: { "@type": "PriceSpecification", priceCurrency: "INR", price: "699", description: "Starting zone fare to MAA (Adyar / Velachery / Porur)" }, availability: "https://schema.org/InStock" }, hoursAvailable: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], opens: "00:00", closes: "23:59" } },
+        { "@type": "TaxiService", name: "Chennai Airport Drop Taxi (MAA) - City Cabs", provider: { "@id": "https://cabschennai.in/#organization" }, serviceType: "Airport Drop Transfer", areaServed: { "@type": "City", name: "Chennai" }, offers: { "@type": "Offer", priceCurrency: "INR", price: "800", priceSpecification: { "@type": "PriceSpecification", priceCurrency: "INR", price: "800", description: "Sedan airport minimum fare (up to 15 km)" }, availability: "https://schema.org/InStock" }, hoursAvailable: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], opens: "00:00", closes: "23:59" } },
         { "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) },
         buildGbpLocalBusiness({ id: `${pageUrl}#localbusiness` }),
       ],
@@ -123,7 +123,7 @@ const ChennaiAirportDropTaxi = () => {
                   </div>
                 ))}
               </div>
-              <p className="text-xs text-muted-foreground mt-4">Fares shown are for sedan. SUV +₹250. Night surcharge (10 PM – 6 AM): +10%. Toll extra where applicable.</p>
+              <p className="text-xs text-muted-foreground mt-4">Fares shown are sedan starting fares. Exact fare uses the airport distance slab: sedan ₹800 up to 15 km, ₹1,000 up to 20 km; SUV from ₹1,500. Your quote shows the final fare before booking.</p>
             </div>
           </section>
 
@@ -132,7 +132,7 @@ const ChennaiAirportDropTaxi = () => {
               <h2 className="text-2xl md:text-3xl font-bold mb-6">Chennai's Most Reliable Airport Drop Cab Service</h2>
               <div className="space-y-4 text-muted-foreground leading-relaxed">
                 <p>Missing a flight because the cab arrived late is every traveller's nightmare. Our Chennai Airport drop taxi service is engineered to eliminate that risk. Each MAA drop booking is confirmed in advance and driver and vehicle details are shared before pickup. We coordinate departures with terminal-wise traffic patterns — drops to Terminal 2, the Anna International Terminal, leave a buffer for immigration and security queues, while Terminal 1 and Terminal 4 domestic drops account for forecourt congestion.</p>
-                <p>Fixed zone-based pricing is the second pillar of our service. Whether you're flying from Anna Nagar (₹800), OMR (₹799), Tambaram (₹899) or Tiruvallur (₹999), you see the exact fare upfront. There is no surge multiplier, no peak-hour gouging, no per-minute waiting clock. Night surcharge of 10% applies between 10 PM and 6 AM — that's it. Corporate clients get monthly billing, GST invoices and dedicated drivers for executive-grade airport drops.</p>
+                <p>Fixed zone-based pricing is the second pillar of our service. Whether you're flying from Anna Nagar, OMR, Tambaram or Tiruvallur, you see the exact distance-slab fare upfront — sedan from ₹800 up to 15 km and ₹1,000 up to 20 km. There is no surge multiplier, no peak-hour gouging, no per-minute waiting clock. Night surcharge of 10% applies between 10 PM and 6 AM — that's it. Corporate clients get monthly billing, GST invoices and dedicated drivers for executive-grade airport drops.</p>
                 <p>For a 3–6 AM pre-dawn airport drop, book and confirm the pickup in advance. 24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support.</p>
               </div>
             </div>
