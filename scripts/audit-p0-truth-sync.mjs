@@ -161,6 +161,7 @@ requires('6b. eeatFacts consumes the canonical waiting policy', 'src/data/eeatFa
       CHENNAI_AIRPORT_TIRUMALA: /tirumala/i,
       GUMMIDIPOONDI_TIRUPATI: /gummidi\\s\*poondi\/i, \/tirupat/,
       GUMMIDIPOONDI_TIRUMALA: /gummidi\\s\*poondi\/i, \/tirumala/,
+      CHENNAI_TADA: /CHENNAI_TADA/,
       MAS_SRI_CITY: /MAS_SRI_CITY/,
       CBMT_SRI_CITY: /CBMT_SRI_CITY/,
       KILAMBAKKAM_SRI_CITY: /KILAMBAKKAM_SRI_CITY/,
