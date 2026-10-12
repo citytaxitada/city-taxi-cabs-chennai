@@ -560,16 +560,18 @@ export const routeContentMap: Record<string, RouteContent> = {
   },
   // June-2026 Phase 2 — Tada forward route (paired with /tada-to-chennai-taxi reverse)
   'chennai-tada': {
-    tollCharges: '₹140-180',
+    tollCharges: 'Included',
     bestTimeToTravel: 'November to February is ideal for Tada Falls trekking. Pre-dawn departures (04:30–06:30) avoid Chennai exit traffic; expect 90-minute drives off-peak.',
-    routeDescription: 'Book a Chennai to Tada taxi for an 85 km, 2-hour drive via NH-16. Tada is a fast-growing mandal headquarters in Tirupati district just across the TN-AP border, best known for the Tada Falls (Ubbalamadugu Falls) — a popular weekend trekking destination — and as the immediate neighbour of the Sri City SEZ. Our cabs offer door-to-door pickup from anywhere in Chennai including the airport (MAA), OMR, Anna Nagar, T-Nagar, Tambaram and Velachery, with drop at Tada town, the toll plaza, the trekking base or the Sri City entrance. Sedan from ₹3,000, SUV from ₹5,200, Tempo Traveller from ₹11,500. The AP inter-state permit is pre-arranged and included in the quoted fare; toll (₹140-180) and driver bata are billed at actuals and confirmed at booking.',
+    routeDescription: 'Book a Chennai to Tada taxi for an 85 km, 2-hour drive via NH-16. Tada is a fast-growing mandal headquarters in Tirupati district just across the TN-AP border, best known for the Tada Falls (Ubbalamadugu Falls) — a popular weekend trekking destination — and as the immediate neighbour of the Sri City SEZ. Our cabs offer door-to-door pickup from anywhere in Chennai including the airport (MAA), OMR, Anna Nagar, T-Nagar, Tambaram and Velachery, with drop at Tada town, the toll plaza, the trekking base or the Sri City entrance. Flat one-way fare: Sedan ₹3,000, SUV ₹5,200, Tempo Traveller ₹11,500 — inclusive of toll, AP-TN inter-state permit, driver bata and GST.',
     highlights: ['Tada Falls trekking day trips', 'Sri City SEZ corporate transfers', 'Chennai airport (MAA) to Tada direct', 'AP inter-state permit included', 'Weekend group packages with Tempo Traveller', 'Same flat fare from any Chennai pickup'],
     popularStops: ['Madhavaram', 'Ponneri', 'Gummidipoondi', 'Sri City SEZ', 'Tada toll plaza', 'Ubbalamadugu Falls (Tada Falls)'],
-    faqs: baseFaqs('Tada', '85 km', '2 hours', '3,000', '5,200', '₹140-180', [
+    faqs: [
+      { question: 'What is the cab fare from Chennai to Tada?', answer: 'Chennai to Tada is a flat one-way fare: Sedan ₹3,000, SUV ₹5,200, Tempo Traveller ₹11,500 — inclusive of toll, AP-TN inter-state permit, driver bata and GST. No extra charges at the border.' },
+      { question: 'How far is Tada from Chennai?', answer: 'Chennai to Tada is 85 km via NH-16, about 2 hours depending on traffic.' },
       { question: 'Can the cab wait while we trek to Tada Falls?', answer: 'Yes. Our day-trip package includes 6 hours of waiting at the trekking base. The full Ubbalamadugu Falls trek takes 3-4 hours; driver waits at parking and rejoins you at the agreed time. Day-trip from ₹4,800 (sedan).' },
       { question: 'Is AP inter-state permit included for Tada?', answer: 'Yes — Tada is in Andhra Pradesh, just across the TN border. AP inter-state permit is pre-arranged and included in the quoted fare. No additional border charges; e-permit clears in under 5 minutes.' },
       { question: 'Can we combine Tada with Sri City pickup?', answer: 'Yes. A multi-stop trip covering Tada Falls + Sri City SEZ + Chennai is included at no extra charge as long as all stops are along NH-16. Popular for visitor groups combining sightseeing with business calls.' },
-    ]),
+    ],
     permitCharges: 'Included (AP inter-state permit)',
   },
 };

@@ -280,6 +280,13 @@ export const PUBLISHED_PINS: Record<
     sedan: { fare: 1200, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
     suv: { fare: 1800, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
   },
+  // Chennai ↔ Tada fixed one-way fare, inclusive of toll, AP-TN permit,
+  // driver bata and GST — taken from the existing /tada-to-chennai-taxi record.
+  CHENNAI_TADA: {
+    sedan: { fare: 3000, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: "Published Tada corridor flat fare (reverseRouteContent tada-to-chennai-taxi), all-inclusive." },
+    suv: { fare: 5200, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: "Published Tada corridor flat fare (reverseRouteContent tada-to-chennai-taxi), all-inclusive." },
+    tempo: { fare: 11500, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: "Published Tada corridor flat fare (reverseRouteContent tada-to-chennai-taxi), all-inclusive." },
+  },
   GUMMIDIPOONDI_PONNERI: {
     sedan: { fare: 1000, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
     suv: { fare: 1600, verifiedAt: GUMMIDIPOONDI_CONFIRMED_AT, evidence: GUMMIDIPOONDI_EVIDENCE },
@@ -375,6 +382,7 @@ export const PUBLISHED_DISTANCES: Record<string, number> = {
   GUMMIDIPOONDI_AIRPORT: 60,
   GUMMIDIPOONDI_SRI_CITY: 32,
   GUMMIDIPOONDI_TADA: 24,
+  CHENNAI_TADA: 85,
   GUMMIDIPOONDI_PONNERI: 22,
   GUMMIDIPOONDI_NELLORE: 110,
   // Sullurupeta town and Sullurupeta Railway Station (SPE) share 32 km.
@@ -402,6 +410,7 @@ export const ALL_CHARGES_INCLUDED: InclusionPolicy = {
 /** Routes whose published fare is explicitly inclusive of all charges. */
 export const ALL_INCLUSIVE_ROUTES = new Set([
   "CHENNAI_PONDICHERRY",
+  "CHENNAI_TADA",
   "CHENNAI_AIRPORT_SRI_CITY",
   "CHENNAI_AIRPORT_TIRUPATI",
   "CHENNAI_AIRPORT_TIRUMALA",
@@ -432,6 +441,7 @@ export type PricingModel = "PUBLISHED_FIXED_ONE_WAY" | "ENGINE_PER_KM";
 /** Routes presented as a fixed published one-way fare (never as per-km). */
 export const PUBLISHED_FIXED_ONE_WAY_ROUTES = new Set([
   "CHENNAI_PONDICHERRY",
+  "CHENNAI_TADA",
   "CHENNAI_AIRPORT_TIRUPATI",
   "CHENNAI_AIRPORT_TIRUMALA",
   // Gummidipoondi cluster — owner-published fixed one-way totals (2026-09-25).

@@ -259,7 +259,7 @@ export const destinationKnowledge: Record<string, DestinationKnowledge> = {
       highway: "NH16 (Chennai-Kolkata) north — 6-lane divided. Exit at Tada then 8 km on Sri City service road.",
       drivingDistance: "55 km from Chennai Airport; 70 km from Anna Nagar / T Nagar",
       drivingTime: "1 hr 15 min off-peak; 1 hr 45 min during MAA airport rush",
-      tollPlazas: ["Tada toll plaza (₹110 car one-way, ₹165 round trip same day)"],
+      tollPlazas: ["Tada toll plaza (NH-16) — current car rate not published here; check the NHAI toll information system"],
       bestDepartureTime: "For Sri City office reporting at 9 AM, depart Chennai by 7:00 AM. For airport pickups, allow 90 min between flight landing and Sri City gate.",
       fuelStops: ["IOC Ponneri (km 25)", "HP Gummidipoondi (km 45)", "BPCL Tada (km 60)"],
       evCharging: ["Tata Power Sri City SEZ entrance", "Sri City corporate park EV bay"],

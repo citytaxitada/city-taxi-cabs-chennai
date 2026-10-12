@@ -161,6 +161,7 @@ requires('6b. eeatFacts consumes the canonical waiting policy', 'src/data/eeatFa
       CHENNAI_AIRPORT_TIRUMALA: /tirumala/i,
       GUMMIDIPOONDI_TIRUPATI: /gummidi\\s\*poondi\/i, \/tirupat/,
       GUMMIDIPOONDI_TIRUMALA: /gummidi\\s\*poondi\/i, \/tirumala/,
+      CHENNAI_TADA: /CHENNAI_TADA/,
       MAS_SRI_CITY: /MAS_SRI_CITY/,
       CBMT_SRI_CITY: /CBMT_SRI_CITY/,
       KILAMBAKKAM_SRI_CITY: /KILAMBAKKAM_SRI_CITY/,
@@ -557,9 +558,12 @@ fileBanned('43k. /chennai-airport-drop-taxi schema has no ghost ₹599', 'src/pa
   /price: "599"/,
   /Starting fare from central Chennai to MAA/,
 ]);
-requires('43l. /chennai-airport-drop-taxi schema uses visible ₹699 zone fare', 'src/pages/ChennaiAirportDropTaxi.tsx', [
-  /price: "699"/,
-  /Starting zone fare to MAA \(Adyar \/ Velachery \/ Porur\)/,
+requires('43l. /chennai-airport-drop-taxi schema uses the canonical ₹800 sedan airport minimum', 'src/pages/ChennaiAirportDropTaxi.tsx', [
+  /price: "800"/,
+  /Sedan airport minimum fare \(up to 15 km\)/,
+]);
+fileBanned('43l-2. /chennai-airport-drop-taxi publishes no sub-₹800 legacy zone fare', 'src/pages/ChennaiAirportDropTaxi.tsx', [
+  /₹699/, /₹799/, /price: "699"/,
 ]);
 fileBanned('43m. /sri-city metadata has no ₹14/km claim and no MAA sedan ₹3,200', 'src/pages/SriCity.tsx', [
   /₹14\/km/,
