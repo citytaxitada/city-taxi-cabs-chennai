@@ -557,9 +557,12 @@ fileBanned('43k. /chennai-airport-drop-taxi schema has no ghost ₹599', 'src/pa
   /price: "599"/,
   /Starting fare from central Chennai to MAA/,
 ]);
-requires('43l. /chennai-airport-drop-taxi schema uses visible ₹699 zone fare', 'src/pages/ChennaiAirportDropTaxi.tsx', [
-  /price: "699"/,
-  /Starting zone fare to MAA \(Adyar \/ Velachery \/ Porur\)/,
+requires('43l. /chennai-airport-drop-taxi schema uses the canonical ₹800 sedan airport minimum', 'src/pages/ChennaiAirportDropTaxi.tsx', [
+  /price: "800"/,
+  /Sedan airport minimum fare \(up to 15 km\)/,
+]);
+fileBanned('43l-2. /chennai-airport-drop-taxi publishes no sub-₹800 legacy zone fare', 'src/pages/ChennaiAirportDropTaxi.tsx', [
+  /₹699/, /₹799/, /price: "699"/,
 ]);
 fileBanned('43m. /sri-city metadata has no ₹14/km claim and no MAA sedan ₹3,200', 'src/pages/SriCity.tsx', [
   /₹14\/km/,
