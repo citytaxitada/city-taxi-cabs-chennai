@@ -47,6 +47,7 @@ import QueryIntentBlock from "@/components/seo/QueryIntentBlock";
 import CorridorLinkMesh from "@/components/seo/CorridorLinkMesh";
 import { sullurupetaIntent } from "@/data/clusterQueryIntent";
 import { serializeGraph } from "@/lib/schemaSerializer";
+import { toAreaServedNode } from "@/data/areaEntities";
 const Footer = lazy(() => import("@/components/Footer"));
 
 const PAGE_URL = "https://cabschennai.in/sullurupeta";
@@ -177,7 +178,7 @@ const Sullurupeta = () => {
         "name": "Sullurupeta to Chennai Central & Chennai Airport Taxi",
         "description": `${SULLURUPETA_CENTRAL.directAnswer} ${SULLURUPETA_AIRPORT.directAnswer}`,
         "provider": { "@id": `${PAGE_URL}#localbusiness` },
-        "areaServed": ["Sullurupeta", "Sri City", "Tada", "Naidupet", "Chennai Airport", "Tirupati"],
+        "areaServed": ["Sullurupeta", "Sri City", "Tada", "Naidupet", "Chennai Airport", "Tirupati"].map(toAreaServedNode),
         "offers": SULLURUPETA_VEHICLES.map((v) => ({
           "@type": "Offer",
           "name": `Sullurupeta → Chennai Central (${SULLURUPETA_CENTRAL.distanceKm} km) · ${v.label} · one-way, all-inclusive`,
@@ -199,7 +200,8 @@ const Sullurupeta = () => {
           "postalCode": "524121",
           "addressCountry": "IN",
         },
-        "geo": { "@type": "GeoCoordinates", "latitude": "13.6969", "longitude": "80.0186" },
+        "geo": { "@type": "GeoCoordinates", "latitude": 13.7270, "longitude": 80.0240 },
+        "sameAs": ["https://en.wikipedia.org/wiki/Sullurpeta", "https://www.wikidata.org/wiki/Q3528006"],
         "containedInPlace": {
           "@type": "AdministrativeArea",
           "name": "Tirupati District, Andhra Pradesh",
