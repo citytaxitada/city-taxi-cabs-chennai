@@ -12,10 +12,10 @@ import { SRI_CITY_AIRPORT_FACTS } from "./sriCityAirportFacts";
 
 export const SRI_CITY_HERO = {
   introBefore:
-    `City Cabs Chennai runs a pre-booked 24×7 taxi service in Sri City and Tada. Airport transfer: Chennai Airport (MAA) is ${SRI_CITY_AIRPORT_FACTS.distanceKm} km, ${SRI_CITY_AIRPORT_FACTS.durationText}, at a fixed all-inclusive sedan ₹3,000 or SUV ₹4,500. Local connection: Tada Railway Station is 12 km, sedan ₹600. `,
+    `City Cabs Chennai runs pre-booked 24×7 taxis in Sri City and Tada. Airport transfer: Chennai Airport (MAA), ${SRI_CITY_AIRPORT_FACTS.distanceKm} km, ${SRI_CITY_AIRPORT_FACTS.durationText}, sedan ₹3,000 or SUV ₹4,500 all-inclusive. Local: Tada Railway Station 12 km, sedan ₹600. `,
   introStrong: "MGR Chennai Central",
   introMiddle:
-    " carries the same ₹3,000 sedan fare; see our\u00a0",
+    " is also ₹3,000 sedan; see\u00a0",
   linkText: "Chennai to Sri City taxi",
   linkHref: "/chennai-to-sri-city-taxi",
   introAfter: " page.",
