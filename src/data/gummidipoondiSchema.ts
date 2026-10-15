@@ -3,6 +3,7 @@
 // same nodes exist in the static HTML before hydration.
 // SERVICE AREA ONLY — no LocalBusiness, PostalAddress, office, phone or address.
 import { getClusterLeg } from "@/data/clusterLegFacts";
+import { toAreaServedNode } from "@/data/areaEntities";
 
 export const GUMMIDIPOONDI_PAGE_URL = "https://cabschennai.in/gummidipoondi";
 
@@ -34,15 +35,15 @@ export function buildGummidipoondiServiceNodes(): Record<string, unknown>[] {
       name: "Gummidipoondi Taxi & Cab Service",
       provider: { "@id": "https://cabschennai.in/#organization" },
       areaServed: [
-        { "@type": "City", name: "Gummidipoondi", sameAs: "https://en.wikipedia.org/wiki/Gummidipoondi" },
+        toAreaServedNode("Gummidipoondi"),
         { "@type": "Place", name: "SIPCOT Gummidipoondi industrial area" },
         { "@type": "Place", name: "Manallur, Madharpakkam, Kavaraipettai, Elavur (NH-16 corridor)" },
-        { "@type": "City", name: "Ponneri" },
-        { "@type": "City", name: "Tada" },
-        { "@type": "City", name: "Sri City" },
-        { "@type": "City", name: "Sullurupeta" },
-        { "@type": "City", name: "Nellore" },
-        { "@type": "City", name: "Tirupati" },
+        toAreaServedNode("Ponneri"),
+        toAreaServedNode("Tada"),
+        toAreaServedNode("Sri City"),
+        toAreaServedNode("Sullurupeta"),
+        toAreaServedNode("Nellore"),
+        toAreaServedNode("Tirupati"),
       ],
     },
     {
@@ -51,7 +52,7 @@ export function buildGummidipoondiServiceNodes(): Record<string, unknown>[] {
       name: "Gummidipoondi local and outstation cab booking",
       serviceType: "Taxi service",
       provider: { "@id": "https://cabschennai.in/#organization" },
-      areaServed: { "@type": "City", name: "Gummidipoondi" },
+      areaServed: toAreaServedNode("Gummidipoondi"),
       offers: GUMMIDIPOONDI_FARE_ROWS.filter((r) => r.sedan).map((r) => ({
         "@type": "Offer",
         name: `${r.label} — sedan, one way`,

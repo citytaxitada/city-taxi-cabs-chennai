@@ -38,6 +38,7 @@ import QueryIntentBlock from "@/components/seo/QueryIntentBlock";
 import CorridorLinkMesh from "@/components/seo/CorridorLinkMesh";
 import { sriCityIntent } from "@/data/clusterQueryIntent";
 import { serializeGraph } from "@/lib/schemaSerializer";
+import { toAreaServedNode } from "@/data/areaEntities";
 const Footer = lazy(() => import("@/components/Footer"));
 
 const today = new Date().toISOString().split("T")[0];
@@ -124,7 +125,7 @@ const SriCity = () => {
         description:
           "Taxi service in Sri City covering cabs in Tada, drop taxi, one way taxi, full day cabs, outstation cabs and local car rental with airport & MGR Central transfers.",
         provider: { "@id": "https://cabschennai.in/sri-city#localbusiness" },
-        areaServed: ["Sri City", "Tada", "Sullurpet", "Chennai", "Tirupati", "Andhra Pradesh"],
+        areaServed: ["Sri City", "Tada", "Sullurupeta", "Chennai", "Tirupati", "Andhra Pradesh"].map(toAreaServedNode),
         offers: {
           "@type": "Offer",
           priceCurrency: "INR",
@@ -149,7 +150,8 @@ const SriCity = () => {
           postalCode: "517646",
           addressCountry: "IN",
         },
-        geo: { "@type": "GeoCoordinates", latitude: "13.6167", longitude: "80.0333" },
+        geo: { "@type": "GeoCoordinates", latitude: 13.5527, longitude: 80.0254 },
+        sameAs: ["https://en.wikipedia.org/wiki/Sri_City", "https://www.wikidata.org/wiki/Q7585107"],
       },
       {
         "@type": "EducationalOrganization",
