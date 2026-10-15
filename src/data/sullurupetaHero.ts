@@ -1,11 +1,16 @@
 // Shared /sullurupeta hero intro — consumed by React (Sullurupeta.tsx) and the
 // build-time prerender so the static LCP paragraph matches the hydrated one.
+// Answer capsule: figures come from sullurupetaFacts.ts / clusterLegFacts.ts only.
+import { SULLURUPETA_AIRPORT, SULLURUPETA_CENTRAL, SULLURUPETA_FARES } from "./sullurupetaFacts";
+
+const sedan = `₹${SULLURUPETA_FARES.sedan.toLocaleString("en-IN")}`;
+
 export const SULLURUPETA_HERO = {
   introBefore:
-    'City Cabs Chennai is the most reliable taxi service for Sullurupeta (524121), the gateway town to the Satish Dhawan Space Centre SHAR and Pulicat Lake. We operate 24×7 drop taxis, airport transfers, outstation cabs, full-day rentals and "near me" local pickups across Sullurpet, Sri City, Tada, Naidupet, Gummidipoondi and Tirupati — with transparent fares and sedan and SUV options. Booking a one-way Chennai → Sullurpet drop? See our dedicated ',
+    `City Cabs Chennai provides pre-booked 24×7 taxis in Sullurupeta (524121), the gateway to Satish Dhawan Space Centre SHAR and Pulicat Lake. Airport transfer: Chennai Airport (MAA) is ${SULLURUPETA_AIRPORT.distanceKm} km, about ${SULLURUPETA_AIRPORT.durationDisplay}, sedan ${sedan} all-inclusive; Chennai Central is ${SULLURUPETA_CENTRAL.distanceKm} km at the same fare. Local connections: Sri City 25 km, Tada 12 km. See our `,
   linkLabel: 'Chennai to Sullurupeta taxi route page',
   linkHref: '/chennai-to-sullurupeta-taxi',
-  introAfter: ' for fixed fares and the ISRO launch-day package.',
+  introAfter: ' for every vehicle fare.',
 } as const;
 
 export const SULLURUPETA_HERO_INTRO =

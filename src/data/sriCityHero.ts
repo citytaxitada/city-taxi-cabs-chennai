@@ -4,13 +4,18 @@
  * source of truth; the prerender uses `intro` (plain-text join of the same
  * segments) so the static first paint and hydrated hero have identical text
  * and geometry — hydration cannot swap in a larger LCP paragraph.
+ *
+ * Answer capsule: every number comes from sriCityAirportFacts.ts or
+ * clusterLegFacts.ts. Do not type new figures here.
  */
+import { SRI_CITY_AIRPORT_FACTS } from "./sriCityAirportFacts";
+
 export const SRI_CITY_HERO = {
   introBefore:
-    "City Cabs Chennai operates a full taxi service in Sri City covering cabs in Tada, drop taxi, one way taxi, full day cabs, outstation cabs and local car rental. From Krea University students to Sri City SEZ employees and families visiting Sriharikota, our verified fleet of sedans, SUVs and tempo travellers is dispatched 24×7 — including a dedicated safe-family transfer between ",
+    `City Cabs Chennai runs a pre-booked 24×7 taxi service in Sri City and Tada. Airport transfer: Chennai Airport (MAA) is ${SRI_CITY_AIRPORT_FACTS.distanceKm} km, ${SRI_CITY_AIRPORT_FACTS.durationText}, at a fixed all-inclusive sedan ₹3,000 or SUV ₹4,500. Local connection: Tada Railway Station is 12 km, sedan ₹600. `,
   introStrong: "MGR Chennai Central",
   introMiddle:
-    " and Sri City for kids, senior parents and female travellers. For fixed Chennai → Sri City route fares, see our\u00a0",
+    " carries the same ₹3,000 sedan fare; see our\u00a0",
   linkText: "Chennai to Sri City taxi",
   linkHref: "/chennai-to-sri-city-taxi",
   introAfter: " page.",
