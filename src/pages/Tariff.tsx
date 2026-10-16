@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
+import { trackEvent } from "@/lib/funnelTelemetry";
 import Header from "@/components/Header";
 const Footer = lazy(() => import("@/components/Footer"));
 import PageStickyNav from "@/components/PageStickyNav";
@@ -1090,6 +1091,9 @@ const Tariff = () => {
                       <TableHead scope="col" className="font-semibold route-price">
                         Tempo (12)
                       </TableHead>
+                      <TableHead scope="col" className="font-semibold">
+                        Book
+                      </TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -1105,6 +1109,28 @@ const Tariff = () => {
                         <TableCell className="route-price">{route.suv}</TableCell>
                         <TableCell className="route-price">{route.crysta}</TableCell>
                         <TableCell className="route-price">{route.tempo}</TableCell>
+                        <TableCell>
+                          <div className="flex flex-col sm:flex-row gap-2">
+                            <Button asChild size="sm" className="min-h-[44px]">
+                              <Link
+                                to={`/?pickup=Chennai&drop=${encodeURIComponent(route.route.replace(/^Chennai to /, ""))}&serviceType=outstation-oneway&routeId=${encodeURIComponent(route.slug)}#booking`}
+                                onClick={() => trackEvent("funnel_cta_clicked", { source_page: "/tariff", cta_type: "tariff_book_fare", route_id: route.slug })}
+                              >
+                                Book this fare
+                              </Link>
+                            </Button>
+                            <Button asChild size="sm" variant="outline" className="min-h-[44px]">
+                              <a
+                                href={`https://wa.me/918428297982?text=${encodeURIComponent(`Hi City Cabs, I want to book ${route.route} one-way taxi (${route.distance}). Sedan fare shown: ${route.sedan}. Please confirm availability.`)}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => trackEvent("funnel_cta_clicked", { source_page: "/tariff", cta_type: "tariff_whatsapp", route_id: route.slug })}
+                              >
+                                WhatsApp
+                              </a>
+                            </Button>
+                          </div>
+                        </TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
