@@ -1090,6 +1090,9 @@ const Tariff = () => {
                       <TableHead scope="col" className="font-semibold route-price">
                         Tempo (12)
                       </TableHead>
+                      <TableHead scope="col" className="font-semibold">
+                        Book
+                      </TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -1105,6 +1108,28 @@ const Tariff = () => {
                         <TableCell className="route-price">{route.suv}</TableCell>
                         <TableCell className="route-price">{route.crysta}</TableCell>
                         <TableCell className="route-price">{route.tempo}</TableCell>
+                        <TableCell>
+                          <div className="flex flex-col sm:flex-row gap-2">
+                            <Button asChild size="sm" className="min-h-[44px]">
+                              <Link
+                                to={`/?pickup=Chennai&drop=${encodeURIComponent(route.route.replace(/^Chennai to /, ""))}&serviceType=outstation-oneway&routeId=${encodeURIComponent(route.slug)}#booking`}
+                                onClick={() => trackFunnel("cta_click", { cta: "tariff_book_fare", route: route.slug })}
+                              >
+                                Book this fare
+                              </Link>
+                            </Button>
+                            <Button asChild size="sm" variant="outline" className="min-h-[44px]">
+                              <a
+                                href={`https://wa.me/918428297982?text=${encodeURIComponent(`Hi City Cabs, I want to book ${route.route} one-way taxi (${route.distance}). Sedan fare shown: ${route.sedan}. Please confirm availability.`)}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => trackFunnel("cta_click", { cta: "tariff_whatsapp", route: route.slug })}
+                              >
+                                WhatsApp
+                              </a>
+                            </Button>
+                          </div>
+                        </TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
