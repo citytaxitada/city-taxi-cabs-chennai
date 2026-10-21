@@ -297,7 +297,7 @@ const Tariff = () => {
     {
       question: "Are toll charges included in the cab fare?",
       answer:
-        "No, toll charges, parking fees, interstate permit charges, and hill station entry fees are additional and charged as per actuals during the journey.",
+        "For standard per-km trips, toll charges, parking fees, interstate permit charges, and hill station entry fees are additional and charged as per actuals during the journey. Owner-published all-inclusive routes — Chennai ↔ Pondicherry, Tada, Sri City and Bangalore — already include toll, permit, GST, parking and driver bata in the quoted fare.",
     },
     {
       question: "What is the driver bata (allowance) for outstation trips?",
@@ -348,9 +348,8 @@ const Tariff = () => {
       question: "What is the fare from Chennai to Tirupati?",
       answer:
         (() => {
-          const s = routeFare("Tirupati", "sedan", 160);
           const u = routeFare("Tirupati", "suv", 160);
-          return `Chennai to Tirupati (160 km, about 3 hrs) is a published all-inclusive one-way fare: Sedan ${s}, SUV ${u}. No extra toll, permit or driver bata lines are added. Same-day return packages available.`;
+          return `Chennai to Tirupati (160 km, about 3 hrs): the published SUV (Ertiga/Carens) one-way fare is ${u}; toll, AP permit and driver bata are extra at actuals. Sedan and Innova Crysta fares are confirmed at booking. Chennai Airport → Tirupati is a separate all-inclusive transfer (sedan ${inr(3500)}). Same-day return packages available.`;
         })(),
     },
     {
@@ -1091,8 +1090,10 @@ const Tariff = () => {
             </CardHeader>
             <CardContent className="p-6">
               <p className="text-muted-foreground mb-4 text-justify">
-                One-way drop fares for popular destinations. Prices include base fare + minimum km charges. Toll,
-                parking, permit extra.
+                One-way drop fares for popular destinations. Rows marked <strong>All-inclusive</strong> are
+                owner-published fixed fares — toll, permit, GST, parking and driver bata are already included, with no
+                hidden charges. Other rows are per-km engine estimates; toll, parking and interstate permit are extra
+                at actuals.
               </p>
 
               <div className="overflow-x-auto">
@@ -1239,8 +1240,9 @@ const Tariff = () => {
                 <li className="flex items-start gap-2">
                   <IndianRupee className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
                   <span>
-                    All fares are base rates. Toll, parking, interstate permit (₹500-1,500), and hill station fees are
-                    additional.
+                    Per-km and estimated fares are base rates — toll, parking, interstate permit (₹500-1,500), and
+                    hill station fees are additional. Routes published as all-inclusive (Pondicherry, Tada, Sri City,
+                    Bangalore, airport pilgrim transfers) already include toll, permit, GST, parking and driver bata.
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
