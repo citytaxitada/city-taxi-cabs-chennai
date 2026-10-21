@@ -607,14 +607,14 @@ const Tariff = () => {
           item: {
             "@type": "TaxiReservation",
             name: route.route,
-            description: `${route.route} - ${route.distance} - Sedan ${route.sedan}, SUV ${route.suv}`,
+            description: `${route.route} - ${route.distance} - Sedan ${route.sedan ?? "on request"}, SUV ${route.suv ?? "on request"}`,
             pickupLocation: {
               "@type": "Place",
-              name: "Chennai",
+              name: route.from,
             },
             dropoffLocation: {
               "@type": "Place",
-              name: route.route.replace("Chennai to ", ""),
+              name: route.to,
             },
           },
         })),
@@ -1124,23 +1124,40 @@ const Tariff = () => {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {popularRoutesPricing.map((route, index) => (
+                    {popularRoutesPricing.map((route, index) => {
+                      const bookingUrl = `/?pickup=${encodeURIComponent(route.from)}&drop=${encodeURIComponent(route.to)}&serviceType=outstation-oneway&routeId=${encodeURIComponent(route.slug)}#booking`;
+                      const fareCell = (v: string | null, cls: string) =>
+                        v ?? (
+                          <Link to={bookingUrl} className={`${cls} text-sm underline`}>
+                            Custom quote
+                          </Link>
+                        );
+                      return (
                       <TableRow key={index}>
                         <TableCell className="font-medium">
                           <Link to="/routes" className="hover:text-primary hover:underline">
                             {route.route}
                           </Link>
+                          <div className="mt-1">
+                            {route.allInclusive ? (
+                              <Badge variant="secondary">All-inclusive</Badge>
+                            ) : route.pinned ? (
+                              <Badge variant="outline">Fixed fare · toll &amp; permit extra</Badge>
+                            ) : (
+                              <Badge variant="outline">Estimated · toll &amp; permit extra</Badge>
+                            )}
+                          </div>
                         </TableCell>
                         <TableCell>{route.distance}</TableCell>
-                        <TableCell className="route-price text-primary">{route.sedan}</TableCell>
-                        <TableCell className="route-price">{route.suv}</TableCell>
-                        <TableCell className="route-price">{route.crysta}</TableCell>
-                        <TableCell className="route-price">{route.tempo}</TableCell>
+                        <TableCell className="route-price text-primary">{fareCell(route.sedan, "text-primary")}</TableCell>
+                        <TableCell className="route-price">{fareCell(route.suv, "")}</TableCell>
+                        <TableCell className="route-price">{fareCell(route.crysta, "")}</TableCell>
+                        <TableCell className="route-price">{fareCell(route.tempo, "")}</TableCell>
                         <TableCell>
                           <div className="flex flex-col sm:flex-row gap-2">
                             <Button asChild size="sm" className="min-h-[44px]">
                               <Link
-                                to={`/?pickup=Chennai&drop=${encodeURIComponent(route.route.replace(/^Chennai to /, ""))}&serviceType=outstation-oneway&routeId=${encodeURIComponent(route.slug)}#booking`}
+                                to={bookingUrl}
                                 onClick={() => trackEvent("funnel_cta_clicked", { source_page: "/tariff", cta_type: "tariff_book_fare", route_id: route.slug })}
                               >
                                 Book this fare
@@ -1148,7 +1165,7 @@ const Tariff = () => {
                             </Button>
                             <Button asChild size="sm" variant="outline" className="min-h-[44px]">
                               <a
-                                href={`https://wa.me/918428297982?text=${encodeURIComponent(`Hi City Cabs, I want to book ${route.route} one-way taxi (${route.distance}). Sedan fare shown: ${route.sedan}. Please confirm availability.`)}`}
+                                href={`https://wa.me/918428297982?text=${encodeURIComponent(`Hi City Cabs, I want to book ${route.route} one-way taxi (${route.distance}). ${route.sedan ? `Sedan fare shown: ${route.sedan}. ` : ""}Please confirm the fare and availability.`)}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 onClick={() => trackEvent("funnel_cta_clicked", { source_page: "/tariff", cta_type: "tariff_whatsapp", route_id: route.slug })}
@@ -1159,7 +1176,8 @@ const Tariff = () => {
                           </div>
                         </TableCell>
                       </TableRow>
-                    ))}
+                      );
+                    })}
                   </TableBody>
                 </Table>
               </div>
