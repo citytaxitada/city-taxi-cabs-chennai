@@ -17,6 +17,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { serializeGraph } from "@/lib/schemaSerializer";
 import { pinnedFareFor } from "@/lib/pinnedFare";
+import { PUBLISHED_PINS, ALL_INCLUSIVE_ROUTES } from "@/data/canonicalFacts";
 import { TARIFF_HERO, TARIFF_HERO_INTRO_CLASS } from "@/data/tariffHero";
 import {
   PREMIUM_TARIFFS,
@@ -162,24 +163,38 @@ const localPackagePricing = Object.entries(LOCAL_PACKAGES).map(([key, p]) => {
   };
 });
 
-// Popular routes — every fare derived via calculateFare().
-const routeDistances: { route: string; slug: string; km: number }[] = [
-  { route: "Chennai to Pondicherry",   slug: "chennai-to-pondicherry-taxi", km: 160 },
-  { route: "Chennai to Tirupati",      slug: "chennai-to-tirupati-taxi",    km: 140 },
-  { route: "Chennai to Bangalore",     slug: "chennai-to-bangalore-taxi",   km: 330 },
-  { route: "Chennai to Vellore",       slug: "chennai-to-vellore-taxi",     km: 145 },
-  { route: "Chennai to Sri City, Krea University", slug: "sri-city", km: 90 },
-  { route: "Chennai to Madurai",       slug: "chennai-to-madurai-taxi",     km: 460 },
-  { route: "Chennai to Coimbatore",    slug: "chennai-to-coimbatore-taxi",  km: 510 },
-  { route: "Chennai to Trichy",        slug: "chennai-to-trichy-taxi",      km: 330 },
-  { route: "Chennai to Nellore",       slug: "routes",                      km: 180 },
-  { route: "Chennai to Kanchipuram",   slug: "routes",                      km: 75 },
-  { route: "Chennai to Mahabalipuram", slug: "routes",                      km: 60 },
-  { route: "Chennai to Salem",         slug: "routes",                      km: 340 },
-  { route: "Chennai to Ooty",          slug: "routes",                      km: 560 },
-  { route: "Chennai to Kodaikanal",    slug: "routes",                      km: 470 },
-  { route: "Chennai to Rameswaram",    slug: "routes",                      km: 580 },
-  { route: "Chennai to Yercaud",       slug: "routes",                      km: 360 },
+// Popular routes — pinned rows show owner-published fixed fares from
+// PUBLISHED_PINS (canonicalFacts.ts); unpinned rows derive from calculateFare().
+// Distances match allRoutes.ts / PUBLISHED_DISTANCES — never a hand-typed km.
+interface PopularRouteRow {
+  route: string;
+  from: string;
+  to: string;
+  slug: string;
+  km: number;
+  /** Canonical route identity in PUBLISHED_PINS, when the owner has pinned fares. */
+  pinRouteId?: string;
+}
+const routeDistances: PopularRouteRow[] = [
+  { route: "Chennai to Pondicherry",   from: "Chennai", to: "Pondicherry", slug: "chennai-to-pondicherry-taxi", km: 150, pinRouteId: "CHENNAI_PONDICHERRY" },
+  { route: "Chennai to Tirupati",      from: "Chennai", to: "Tirupati",    slug: "chennai-to-tirupati-taxi",    km: 160, pinRouteId: "CHENNAI_TIRUPATI" },
+  { route: "Chennai to Bangalore",     from: "Chennai", to: "Bangalore",   slug: "chennai-to-bangalore-taxi",   km: 330, pinRouteId: "CHENNAI_BANGALORE" },
+  { route: "Chennai to Vellore",       from: "Chennai", to: "Vellore",     slug: "chennai-to-vellore-taxi",     km: 140 },
+  { route: "Chennai to Sri City, Krea University", from: "Chennai", to: "Sri City", slug: "sri-city", km: 90, pinRouteId: "MAS_SRI_CITY" },
+  { route: "Chennai to Gummidipoondi", from: "Chennai", to: "Gummidipoondi", slug: "gummidipoondi", km: 60, pinRouteId: "GUMMIDIPOONDI_CHENNAI" },
+  { route: "Gummidipoondi to Sri City", from: "Gummidipoondi", to: "Sri City", slug: "gummidipoondi", km: 32, pinRouteId: "GUMMIDIPOONDI_SRI_CITY" },
+  { route: "Gummidipoondi to Ponneri", from: "Gummidipoondi", to: "Ponneri", slug: "gummidipoondi", km: 22, pinRouteId: "GUMMIDIPOONDI_PONNERI" },
+  { route: "Chennai to Madurai",       from: "Chennai", to: "Madurai",     slug: "chennai-to-madurai-taxi",     km: 460 },
+  { route: "Chennai to Coimbatore",    from: "Chennai", to: "Coimbatore",  slug: "chennai-to-coimbatore-taxi",  km: 510 },
+  { route: "Chennai to Trichy",        from: "Chennai", to: "Trichy",      slug: "chennai-to-trichy-taxi",      km: 330 },
+  { route: "Chennai to Nellore",       from: "Chennai", to: "Nellore",     slug: "routes",                      km: 180 },
+  { route: "Chennai to Kanchipuram",   from: "Chennai", to: "Kanchipuram", slug: "routes",                      km: 75 },
+  { route: "Chennai to Mahabalipuram", from: "Chennai", to: "Mahabalipuram", slug: "routes",                    km: 60 },
+  { route: "Chennai to Salem",         from: "Chennai", to: "Salem",       slug: "routes",                      km: 340 },
+  { route: "Chennai to Ooty",          from: "Chennai", to: "Ooty",        slug: "routes",                      km: 560 },
+  { route: "Chennai to Kodaikanal",    from: "Chennai", to: "Kodaikanal",  slug: "routes",                      km: 470 },
+  { route: "Chennai to Rameswaram",    from: "Chennai", to: "Rameswaram",  slug: "routes",                      km: 580 },
+  { route: "Chennai to Yercaud",       from: "Chennai", to: "Yercaud",     slug: "routes",                      km: 360 },
 ];
 
 // Owner-published (pinned, all-inclusive) fares always win over the per-km engine.
@@ -188,15 +203,26 @@ const routeFare = (dest: string, v: FareVehicle, km: number) => {
   return inr(pin ? pin.total : calculateFare({ serviceType: "outstation_oneway", vehicleType: v, distanceKm: km }).total);
 };
 const popularRoutesPricing = routeDistances.map((r) => {
-  const dest = r.route.replace(/^Chennai to /, "");
+  const pin = r.pinRouteId ? PUBLISHED_PINS[r.pinRouteId] : undefined;
+  const fare = (v: FareVehicle): string | null => {
+    const p = pin?.[v];
+    if (p) return inr(p.fare);
+    // On a pinned corridor, never publish an engine guess beside owner fares.
+    if (r.pinRouteId) return null;
+    return inr(calculateFare({ serviceType: "outstation_oneway", vehicleType: v, distanceKm: r.km }).total);
+  };
   return {
     route: r.route,
+    from: r.from,
+    to: r.to,
     slug: r.slug,
     distance: `${r.km} km`,
-    sedan:  routeFare(dest, "sedan", r.km),
-    suv:    routeFare(dest, "suv", r.km),
-    crysta: routeFare(dest, "crysta", r.km),
-    tempo:  routeFare(dest, "tempo", r.km),
+    sedan:  fare("sedan"),
+    suv:    fare("suv"),
+    crysta: fare("crysta"),
+    tempo:  fare("tempo"),
+    pinned: Boolean(r.pinRouteId),
+    allInclusive: r.pinRouteId ? ALL_INCLUSIVE_ROUTES.has(r.pinRouteId) : false,
   };
 });
 
@@ -271,7 +297,7 @@ const Tariff = () => {
     {
       question: "Are toll charges included in the cab fare?",
       answer:
-        "No, toll charges, parking fees, interstate permit charges, and hill station entry fees are additional and charged as per actuals during the journey.",
+        "For standard per-km trips, toll charges, parking fees, interstate permit charges, and hill station entry fees are additional and charged as per actuals during the journey. Owner-published all-inclusive routes — Chennai ↔ Pondicherry, Tada, Sri City and Bangalore — already include toll, permit, GST, parking and driver bata in the quoted fare.",
     },
     {
       question: "What is the driver bata (allowance) for outstation trips?",
@@ -322,9 +348,8 @@ const Tariff = () => {
       question: "What is the fare from Chennai to Tirupati?",
       answer:
         (() => {
-          const s = routeFare("Tirupati", "sedan", 160);
           const u = routeFare("Tirupati", "suv", 160);
-          return `Chennai to Tirupati (160 km, about 3 hrs) is a published all-inclusive one-way fare: Sedan ${s}, SUV ${u}. No extra toll, permit or driver bata lines are added. Same-day return packages available.`;
+          return `Chennai to Tirupati (160 km, about 3 hrs): the published SUV (Ertiga/Carens) one-way fare is ${u}; toll, AP permit and driver bata are extra at actuals. Sedan and Innova Crysta fares are confirmed at booking. Chennai Airport → Tirupati is a separate all-inclusive transfer (sedan ${inr(3500)}). Same-day return packages available.`;
         })(),
     },
     {
@@ -582,14 +607,14 @@ const Tariff = () => {
           item: {
             "@type": "TaxiReservation",
             name: route.route,
-            description: `${route.route} - ${route.distance} - Sedan ${route.sedan}, SUV ${route.suv}`,
+            description: `${route.route} - ${route.distance} - Sedan ${route.sedan ?? "on request"}, SUV ${route.suv ?? "on request"}`,
             pickupLocation: {
               "@type": "Place",
-              name: "Chennai",
+              name: route.from,
             },
             dropoffLocation: {
               "@type": "Place",
-              name: route.route.replace("Chennai to ", ""),
+              name: route.to,
             },
           },
         })),
@@ -1065,8 +1090,10 @@ const Tariff = () => {
             </CardHeader>
             <CardContent className="p-6">
               <p className="text-muted-foreground mb-4 text-justify">
-                One-way drop fares for popular destinations. Prices include base fare + minimum km charges. Toll,
-                parking, permit extra.
+                One-way drop fares for popular destinations. Rows marked <strong>All-inclusive</strong> are
+                owner-published fixed fares — toll, permit, GST, parking and driver bata are already included, with no
+                hidden charges. Other rows are per-km engine estimates; toll, parking and interstate permit are extra
+                at actuals.
               </p>
 
               <div className="overflow-x-auto">
@@ -1097,23 +1124,40 @@ const Tariff = () => {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {popularRoutesPricing.map((route, index) => (
+                    {popularRoutesPricing.map((route, index) => {
+                      const bookingUrl = `/?pickup=${encodeURIComponent(route.from)}&drop=${encodeURIComponent(route.to)}&serviceType=outstation-oneway&routeId=${encodeURIComponent(route.slug)}#booking`;
+                      const fareCell = (v: string | null, cls: string) =>
+                        v ?? (
+                          <Link to={bookingUrl} className={`${cls} text-sm underline`}>
+                            Custom quote
+                          </Link>
+                        );
+                      return (
                       <TableRow key={index}>
                         <TableCell className="font-medium">
                           <Link to="/routes" className="hover:text-primary hover:underline">
                             {route.route}
                           </Link>
+                          <div className="mt-1">
+                            {route.allInclusive ? (
+                              <Badge variant="secondary">All-inclusive</Badge>
+                            ) : route.pinned ? (
+                              <Badge variant="outline">Fixed fare · toll &amp; permit extra</Badge>
+                            ) : (
+                              <Badge variant="outline">Estimated · toll &amp; permit extra</Badge>
+                            )}
+                          </div>
                         </TableCell>
                         <TableCell>{route.distance}</TableCell>
-                        <TableCell className="route-price text-primary">{route.sedan}</TableCell>
-                        <TableCell className="route-price">{route.suv}</TableCell>
-                        <TableCell className="route-price">{route.crysta}</TableCell>
-                        <TableCell className="route-price">{route.tempo}</TableCell>
+                        <TableCell className="route-price text-primary">{fareCell(route.sedan, "text-primary")}</TableCell>
+                        <TableCell className="route-price">{fareCell(route.suv, "")}</TableCell>
+                        <TableCell className="route-price">{fareCell(route.crysta, "")}</TableCell>
+                        <TableCell className="route-price">{fareCell(route.tempo, "")}</TableCell>
                         <TableCell>
                           <div className="flex flex-col sm:flex-row gap-2">
                             <Button asChild size="sm" className="min-h-[44px]">
                               <Link
-                                to={`/?pickup=Chennai&drop=${encodeURIComponent(route.route.replace(/^Chennai to /, ""))}&serviceType=outstation-oneway&routeId=${encodeURIComponent(route.slug)}#booking`}
+                                to={bookingUrl}
                                 onClick={() => trackEvent("funnel_cta_clicked", { source_page: "/tariff", cta_type: "tariff_book_fare", route_id: route.slug })}
                               >
                                 Book this fare
@@ -1121,7 +1165,7 @@ const Tariff = () => {
                             </Button>
                             <Button asChild size="sm" variant="outline" className="min-h-[44px]">
                               <a
-                                href={`https://wa.me/918428297982?text=${encodeURIComponent(`Hi City Cabs, I want to book ${route.route} one-way taxi (${route.distance}). Sedan fare shown: ${route.sedan}. Please confirm availability.`)}`}
+                                href={`https://wa.me/918428297982?text=${encodeURIComponent(`Hi City Cabs, I want to book ${route.route} one-way taxi (${route.distance}). ${route.sedan ? `Sedan fare shown: ${route.sedan}. ` : ""}Please confirm the fare and availability.`)}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 onClick={() => trackEvent("funnel_cta_clicked", { source_page: "/tariff", cta_type: "tariff_whatsapp", route_id: route.slug })}
@@ -1132,7 +1176,8 @@ const Tariff = () => {
                           </div>
                         </TableCell>
                       </TableRow>
-                    ))}
+                      );
+                    })}
                   </TableBody>
                 </Table>
               </div>
@@ -1213,8 +1258,9 @@ const Tariff = () => {
                 <li className="flex items-start gap-2">
                   <IndianRupee className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
                   <span>
-                    All fares are base rates. Toll, parking, interstate permit (₹500-1,500), and hill station fees are
-                    additional.
+                    Per-km and estimated fares are base rates — toll, parking, interstate permit (₹500-1,500), and
+                    hill station fees are additional. Routes published as all-inclusive (Pondicherry, Tada, Sri City,
+                    Bangalore, airport pilgrim transfers) already include toll, permit, GST, parking and driver bata.
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
