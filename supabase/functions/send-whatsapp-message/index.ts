@@ -78,7 +78,7 @@ serve(async (req) => {
       cleanPhone = "91" + cleanPhone;
     }
 
-    console.log("Sending WhatsApp message to:", cleanPhone);
+    console.log("Sending WhatsApp message to: ***" + cleanPhone.slice(-4));
 
     let requestBody: any;
 
