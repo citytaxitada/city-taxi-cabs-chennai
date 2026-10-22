@@ -335,11 +335,11 @@ function generateInvoiceHTML(booking: any): string {
                   <tr>
                     <td>
                       <p style="margin: 0 0 5px; font-size: 12px; color: #64748b;">Payment Method</p>
-                      <p style="margin: 0; font-size: 16px; font-weight: 700; color: #1e3a5f; text-transform: uppercase;">${booking.payment_method || 'N/A'}</p>
+                      <p style="margin: 0; font-size: 16px; font-weight: 700; color: #1e3a5f; text-transform: uppercase;">${escapeHtml(booking.payment_method || 'N/A')}</p>
                     </td>
                     <td style="text-align: right;">
                       <span style="display: inline-block; background: ${paymentStatusColor}; color: white; padding: 8px 20px; border-radius: 20px; font-size: 14px; font-weight: 700; text-transform: uppercase;">
-                        ${booking.payment_status || 'PENDING'}
+                        ${escapeHtml(booking.payment_status || 'PENDING')}
                       </span>
                     </td>
                   </tr>

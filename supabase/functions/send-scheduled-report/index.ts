@@ -3,6 +3,9 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.81.1";
 import { Resend } from "https://esm.sh/resend@2.0.0";
 import { getFrom, readSendResult } from "../_shared/email-sender.ts";
 
+const maskEmail = (e: string) => { const [u, d] = String(e).split("@"); return d ? `${u.slice(0, 1)}***@${d}` : "***"; };
+const escapeReportHtml = (v: unknown) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
@@ -103,10 +106,10 @@ serve(async (req) => {
 
           const outcome = readSendResult(`report:${schedule.id}:${email}`, sendResult);
           if (!outcome.ok) {
-            console.error(`Report rejected for ${email} (schedule ${schedule.id}): ${outcome.error}`);
+            console.error(`Report rejected for ${maskEmail(email)} (schedule ${schedule.id}): ${outcome.error}`);
           }
         } catch (emailError) {
-          console.error(`Failed to send to ${email}:`, emailError);
+          console.error(`Failed to send to ${maskEmail(email)} (schedule ${schedule.id}):`, emailError instanceof Error ? emailError.message : 'send error');
         }
       }
 
@@ -292,7 +295,7 @@ function generateReportEmail(data: ReportData, frequency: string, startDate: str
         <h2 class="section-title">Top 5 Routes by Revenue</h2>
         ${data.topRoutes.map(route => `
           <div class="route-item">
-            <div class="route-name">${route.route}</div>
+            <div class="route-name">${escapeReportHtml(route.route)}</div>
             <div class="route-stats">
               <div><strong>${route.count}</strong> bookings</div>
               <div style="color: #667eea; font-weight: bold;">₹${route.revenue.toFixed(2)}</div>

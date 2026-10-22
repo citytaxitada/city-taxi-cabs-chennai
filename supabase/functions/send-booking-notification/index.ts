@@ -126,7 +126,7 @@ async function sendWhatsAppMessage(to: string, message: string): Promise<boolean
       return false;
     }
 
-    console.log("WhatsApp message sent to:", cleanPhone);
+    console.log("WhatsApp message sent to: ***" + cleanPhone.slice(-4));
     return true;
   } catch (error) {
     console.error("WhatsApp send error:", error);

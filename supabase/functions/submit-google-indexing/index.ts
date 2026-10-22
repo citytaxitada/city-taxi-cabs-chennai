@@ -233,7 +233,8 @@ serve(async (req) => {
     }
 
     const body = await req.json().catch(() => ({}));
-    const { urls, submitAll, type = "URL_UPDATED" } = body;
+    const { urls, submitAll } = body;
+    const type = body?.type === "URL_DELETED" ? "URL_DELETED" : "URL_UPDATED";
 
     console.log("Starting Google Indexing API submission...", { urls, submitAll, type });
 
@@ -244,9 +245,23 @@ serve(async (req) => {
     let urlList: string[] = [];
 
     if (urls && Array.isArray(urls) && urls.length > 0) {
-      urlList = urls.map((url: string) => 
-        url.startsWith('http') ? url : `https://${HOST}${url}`
-      );
+      // Only this site's own pages may be submitted with our Google credentials.
+      urlList = urls
+        .filter((url: unknown): url is string => typeof url === 'string' && url.length > 0 && url.length < 2048)
+        .map((url: string) => (url.startsWith('/') ? `https://${HOST}${url}` : url))
+        .filter((url: string) => {
+          try {
+            const u = new URL(url);
+            return u.protocol === 'https:' && u.hostname === HOST;
+          } catch {
+            return false;
+          }
+        });
+      if (urlList.length === 0) {
+        return new Response(JSON.stringify({ error: `Only https://${HOST} URLs can be submitted` }), {
+          status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
     } else if (submitAll) {
       // Fetch all TN locations from database
       const supabaseUrl = Deno.env.get("SUPABASE_URL")!;

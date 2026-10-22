@@ -1,3 +1,4 @@
+import { csvCell } from '@/lib/csv';
 import { recordType, RECORD_TYPE_LABEL } from "@/lib/bookingRecordType";
 import { useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
@@ -257,7 +258,7 @@ export function BookingsTable({ statusFilter: parentStatusFilter = 'all', onStat
 
     const csvContent = [
       headers.join(','),
-      ...rows.map(row => row.map(cell => `"${cell}"`).join(','))
+      ...rows.map(row => row.map(cell => csvCell(cell)).join(','))
     ].join('\n');
 
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });

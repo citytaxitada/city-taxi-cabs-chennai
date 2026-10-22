@@ -118,6 +118,8 @@ export const loadRazorpayScript = (): Promise<void> => {
 
 export interface StartPaymentArgs extends CheckoutCallbacks {
   bookingId: string;
+  /** Per-attempt token saved with the booking; proves the caller created it. */
+  submissionToken: string;
   customerPhone: string;
   mode: PaymentMode;
 }
@@ -129,13 +131,14 @@ export interface StartPaymentArgs extends CheckoutCallbacks {
  */
 export const startRazorpayPayment = async ({
   bookingId,
+  submissionToken,
   customerPhone,
   mode,
   ...callbacks
 }: StartPaymentArgs): Promise<void> => {
   const [{ data, error }] = await Promise.all([
     supabase.functions.invoke("create-razorpay-order", {
-      body: { bookingId, customerPhone, mode },
+      body: { bookingId, submissionToken, customerPhone, mode },
     }),
     loadRazorpayScript(),
   ]);
