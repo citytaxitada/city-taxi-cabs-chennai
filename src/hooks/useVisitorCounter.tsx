@@ -39,7 +39,7 @@ export const useVisitorCounter = (enabled: boolean = true) => {
 
     const handleResponse = (data: any) => {
       if (data?.count) setVisitorCount(data.count);
-      if (data?.todayCount !== undefined) setTodayCount(data.todayCount);
+      if (typeof data?.todayCount === 'number') setTodayCount(data.todayCount);
     };
 
     const run = async () => {
