@@ -6,12 +6,6 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-interface SendMessageRequest {
-  to: string;
-  message: string;
-  templateName?: string;
-  templateParams?: string[];
-}
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -61,7 +55,18 @@ serve(async (req) => {
 
     console.log("Authorized user:", user.id, "role:", roleData.role);
 
-    const { to, message, templateName, templateParams }: SendMessageRequest = await req.json();
+    // Templates only: callers pick a booking and a fixed message type. The
+    // recipient and every word of the message are built server-side from the
+    // booking record; no free text or arbitrary phone numbers are accepted.
+    const body = await req.json().catch(() => ({}));
+    const bookingId = typeof body?.bookingId === "string" ? body.bookingId : "";
+    const type = typeof body?.type === "string" ? body.type : "";
+    const TYPES = ["booking_confirmed", "booking_updated", "driver_assigned", "booking_cancelled"];
+    if (!/^[0-9a-f-]{36}$/i.test(bookingId) || !TYPES.includes(type)) {
+      return new Response(JSON.stringify({ error: "Invalid request" }), {
+        status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
 
     const accessToken = Deno.env.get("WHATSAPP_ACCESS_TOKEN");
     const phoneNumberId = Deno.env.get("WHATSAPP_PHONE_NUMBER_ID");
@@ -70,38 +75,39 @@ serve(async (req) => {
       throw new Error("WhatsApp credentials not configured");
     }
 
-    // Clean phone number (remove non-digits, ensure country code)
-    let cleanPhone = String(to ?? "").replace(/\D/g, "");
-    if (cleanPhone.startsWith("0")) {
-      cleanPhone = "91" + cleanPhone.substring(1);
-    } else if (!cleanPhone.startsWith("91") && cleanPhone.length === 10) {
-      cleanPhone = "91" + cleanPhone;
+    const { data: bk } = await supabase
+      .from("bookings")
+      .select("booking_reference, customer_name, customer_phone, pickup_date, pickup_time, driver_name, driver_phone, driver_vehicle_number")
+      .eq("id", bookingId)
+      .maybeSingle();
+    if (!bk?.customer_phone) {
+      return new Response(JSON.stringify({ error: "Booking not found" }), {
+        status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
     }
 
-    // Recipients are limited to people on a booking (customer or assigned driver) or an enquiry.
-    const last10 = cleanPhone.slice(-10);
-    if (last10.length !== 10) {
+    let cleanPhone = String(bk.customer_phone).replace(/\D/g, "");
+    if (cleanPhone.startsWith("0")) cleanPhone = "91" + cleanPhone.substring(1);
+    else if (!cleanPhone.startsWith("91") && cleanPhone.length === 10) cleanPhone = "91" + cleanPhone;
+    if (cleanPhone.slice(-10).length !== 10) {
       return new Response(JSON.stringify({ error: "Invalid recipient" }), {
         status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
-    const like = `%${last10}`;
-    const [bk, dr, ld] = await Promise.all([
-      supabase.from("bookings").select("id").like("customer_phone", like).limit(1),
-      supabase.from("bookings").select("id").like("driver_phone", like).limit(1),
-      supabase.from("leads").select("id").like("phone", like).limit(1),
-    ]);
-    const known = (bk.data?.length || 0) + (dr.data?.length || 0) + (ld.data?.length || 0) > 0;
-    if (!known) {
-      return new Response(JSON.stringify({ error: "Recipient must be a customer on a booking or enquiry" }), {
-        status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-    if (!templateName && (typeof message !== "string" || message.length === 0 || message.length > 4096)) {
-      return new Response(JSON.stringify({ error: "Invalid message" }), {
-        status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
+
+    const clip = (v: unknown, n = 80) => String(v ?? "").replace(/[\r\n]+/g, " ").slice(0, n);
+    const ref = clip(bk.booking_reference, 20);
+    const when = `${clip(bk.pickup_date, 10)} ${clip(bk.pickup_time, 5)}`.trim();
+    const hi = `Hello ${clip(bk.customer_name, 60)},`;
+    const footer = "\n\nCity Cabs Chennai · +91 8428297982";
+    const message = ({
+      booking_confirmed: `${hi}\nYour booking ${ref} for ${when} is confirmed.`,
+      booking_updated: `${hi}\nYour booking ${ref} for ${when} has been updated. Reply here if anything looks wrong.`,
+      driver_assigned: `${hi}\nDriver for booking ${ref}: ${clip(bk.driver_name, 60)} (${clip(bk.driver_phone, 20)}), vehicle ${clip(bk.driver_vehicle_number, 20)}.`,
+      booking_cancelled: `${hi}\nYour booking ${ref} has been cancelled.`,
+    } as Record<string, string>)[type] + footer;
+    const templateName: string | undefined = undefined;
+    const templateParams: string[] | undefined = undefined;
 
     console.log("Sending WhatsApp message to: ***" + cleanPhone.slice(-4));
 
@@ -131,7 +137,7 @@ serve(async (req) => {
         to: cleanPhone,
         type: "text",
         text: { 
-          preview_url: true,
+          preview_url: false,
           body: message 
         }
       };
@@ -156,13 +162,12 @@ serve(async (req) => {
       throw new Error(result.error?.message || "Failed to send WhatsApp message");
     }
 
-    console.log("WhatsApp message sent successfully:", result);
+    console.log("WhatsApp message sent:", result.messages?.[0]?.id);
 
     return new Response(
       JSON.stringify({ 
         success: true, 
-        messageId: result.messages?.[0]?.id,
-        to: cleanPhone 
+        messageId: result.messages?.[0]?.id 
       }),
       {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
