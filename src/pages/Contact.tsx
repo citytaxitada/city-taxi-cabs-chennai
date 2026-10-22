@@ -454,7 +454,7 @@ export default function Contact() {
         <div className="space-y-6">
          <Card className="brand-border-card rounded-lg">
           <CardHeader>
-           <CardTitle>Contact Information</CardTitle>
+           <CardTitle as="h2">Contact Information</CardTitle>
            <CardDescription>Get in touch with us through any of these channels</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -512,7 +512,7 @@ export default function Contact() {
 
          <Card className="brand-border-card rounded-lg">
           <CardHeader>
-           <CardTitle className="flex items-center gap-2">
+           <CardTitle as="h2" className="flex items-center gap-2">
             <MessageCircle className="h-5 w-5" aria-hidden="true" />
             Quick Links - Instant Support
            </CardTitle>
@@ -551,7 +551,7 @@ export default function Contact() {
         {/* Contact Form */}
         <Card className="brand-border-card rounded-lg">
          <CardHeader>
-          <CardTitle>Send us a Message</CardTitle>
+          <CardTitle as="h2">Send us a Message</CardTitle>
           <CardDescription>Fill out the form below and we'll get back to you soon</CardDescription>
          </CardHeader>
          <CardContent>
