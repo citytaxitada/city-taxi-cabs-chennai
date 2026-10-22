@@ -3,10 +3,10 @@
 // supabase function: mcp
 // Bundled from src/lib/mcp/index.ts by @lovable.dev/mcp-js.
 // src/lib/mcp/index.ts
-import { defineMcp } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { defineMcp } from "npm:@lovable.dev/mcp-js@0.20.1";
 
 // src/lib/mcp/tools/get-business-info.ts
-import { defineTool } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { defineTool } from "npm:@lovable.dev/mcp-js@0.20.1";
 
 // src/data/businessFacts.ts
 var FOUNDED = 2015;
@@ -207,8 +207,8 @@ var get_business_info_default = defineTool({
 });
 
 // src/lib/mcp/tools/list-routes.ts
-import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@0.20.0";
-import { z } from "npm:zod@^4.4.3";
+import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@0.20.1";
+import { z } from "npm:zod@^4.6.7";
 
 // src/data/allRoutes.ts
 var allRoutes = [
@@ -1538,8 +1538,8 @@ var list_routes_default = defineTool2({
 });
 
 // src/lib/mcp/tools/get-route-fare.ts
-import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@0.20.0";
-import { z as z2 } from "npm:zod@^4.4.3";
+import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@0.20.1";
+import { z as z2 } from "npm:zod@^4.6.7";
 var get_route_fare_default = defineTool3({
   name: "get_route_fare",
   title: "Get route fare estimate",
@@ -1600,8 +1600,8 @@ var get_route_fare_default = defineTool3({
 });
 
 // src/lib/mcp/tools/get-tariff.ts
-import { defineTool as defineTool4 } from "npm:@lovable.dev/mcp-js@0.20.0";
-import { z as z3 } from "npm:zod@^4.4.3";
+import { defineTool as defineTool4 } from "npm:@lovable.dev/mcp-js@0.20.1";
+import { z as z3 } from "npm:zod@^4.6.7";
 var rateSummary = (r) => ({
   perKm: r.perKm,
   driverBata: r.driverBata,
@@ -1661,7 +1661,7 @@ var get_tariff_default = defineTool4({
 });
 
 // src/lib/mcp/tools/get-business-profile.ts
-import { defineTool as defineTool5 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { defineTool as defineTool5 } from "npm:@lovable.dev/mcp-js@0.20.1";
 var get_business_profile_default = defineTool5({
   name: "get_business_profile",
   title: "Get business profile",
@@ -1719,7 +1719,7 @@ var get_business_profile_default = defineTool5({
 });
 
 // src/lib/mcp/tools/get-branch-locations.ts
-import { defineTool as defineTool6 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { defineTool as defineTool6 } from "npm:@lovable.dev/mcp-js@0.20.1";
 
 // src/lib/mcp/serviceLocations.ts
 var hq = businessFacts.headquarters;
@@ -1854,7 +1854,7 @@ var get_branch_locations_default = defineTool6({
 });
 
 // src/lib/mcp/tools/get-service-area.ts
-import { defineTool as defineTool7 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { defineTool as defineTool7 } from "npm:@lovable.dev/mcp-js@0.20.1";
 
 // src/data/regionalAuthority.ts
 var AUTHORITY_VERIFIED_AT = "2026-08-23";
@@ -2440,7 +2440,7 @@ var get_service_area_default = defineTool7({
 });
 
 // src/lib/mcp/tools/get-business-reputation.ts
-import { defineTool as defineTool8 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { defineTool as defineTool8 } from "npm:@lovable.dev/mcp-js@0.20.1";
 
 // src/config/ratingConfig.ts
 var GOOGLE_RATING = {
@@ -2488,7 +2488,7 @@ var get_business_reputation_default = defineTool8({
 });
 
 // src/lib/mcp/tools/get-airport-service.ts
-import { defineTool as defineTool9 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { defineTool as defineTool9 } from "npm:@lovable.dev/mcp-js@0.20.1";
 
 // src/data/airportFacts.ts
 var MAA_FACTS_VERIFIED_AT = "2026-08-19";
@@ -2562,7 +2562,7 @@ var get_airport_service_default = defineTool9({
 });
 
 // src/lib/mcp/tools/get-airport-terminals.ts
-import { defineTool as defineTool10 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { defineTool as defineTool10 } from "npm:@lovable.dev/mcp-js@0.20.1";
 var get_airport_terminals_default = defineTool10({
   name: "get_airport_terminals",
   title: "Get Chennai Airport terminal allocation",
@@ -2597,7 +2597,7 @@ var get_airport_terminals_default = defineTool10({
 });
 
 // src/lib/mcp/tools/get-airport-pickup-guidance.ts
-import { defineTool as defineTool11 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { defineTool as defineTool11 } from "npm:@lovable.dev/mcp-js@0.20.1";
 var get_airport_pickup_guidance_default = defineTool11({
   name: "get_airport_pickup_guidance",
   title: "Get Chennai Airport pickup guidance",
@@ -2648,7 +2648,7 @@ var get_airport_pickup_guidance_default = defineTool11({
 });
 
 // src/lib/mcp/tools/get-airport-operating-policy.ts
-import { defineTool as defineTool12 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { defineTool as defineTool12 } from "npm:@lovable.dev/mcp-js@0.20.1";
 var get_airport_operating_policy_default = defineTool12({
   name: "get_airport_operating_policy",
   title: "Get Chennai Airport operating policy",
@@ -2694,8 +2694,8 @@ var get_airport_operating_policy_default = defineTool12({
 });
 
 // src/lib/mcp/tools/search-routes.ts
-import { defineTool as defineTool13 } from "npm:@lovable.dev/mcp-js@0.20.0";
-import { z as z4 } from "npm:zod@^4.4.3";
+import { defineTool as defineTool13 } from "npm:@lovable.dev/mcp-js@0.20.1";
+import { z as z4 } from "npm:zod@^4.6.7";
 function extractDestination(query) {
   let q = query.toLowerCase().trim();
   q = q.replace(/[?.!]+$/g, "");
@@ -2773,8 +2773,8 @@ var search_routes_default = defineTool13({
 });
 
 // src/lib/mcp/tools/compare-vehicle-options.ts
-import { defineTool as defineTool14 } from "npm:@lovable.dev/mcp-js@0.20.0";
-import { z as z5 } from "npm:zod@^4.4.3";
+import { defineTool as defineTool14 } from "npm:@lovable.dev/mcp-js@0.20.1";
+import { z as z5 } from "npm:zod@^4.6.7";
 var VEHICLES2 = [
   { key: "sedan", label: "Sedan / passenger car (Swift Dzire / Aura / Etios or similar)", seats: "City Cabs recommended booking capacity: 4 passengers (manufacturer seating varies by model)" },
   { key: "suv", label: "SUV / MPV (Ertiga / Rumion / Innova or similar)", seats: "6+1 and 7+1 options, subject to availability" },
@@ -2838,7 +2838,7 @@ var compare_vehicle_options_default = defineTool14({
 });
 
 // src/lib/mcp/tools/get-booking-policy.ts
-import { defineTool as defineTool15 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { defineTool as defineTool15 } from "npm:@lovable.dev/mcp-js@0.20.1";
 
 // src/data/editorialPolicy.ts
 var editorialPolicy = {
@@ -2951,7 +2951,7 @@ var get_booking_policy_default = defineTool15({
 });
 
 // src/lib/mcp/tools/get-availability-policy.ts
-import { defineTool as defineTool16 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { defineTool as defineTool16 } from "npm:@lovable.dev/mcp-js@0.20.1";
 var get_availability_policy_default = defineTool16({
   name: "get_availability_policy",
   title: "Get service availability policy",
@@ -2987,7 +2987,7 @@ var get_availability_policy_default = defineTool16({
 });
 
 // src/lib/mcp/tools/get-flight-monitoring-policy.ts
-import { defineTool as defineTool17 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { defineTool as defineTool17 } from "npm:@lovable.dev/mcp-js@0.20.1";
 var get_flight_monitoring_policy_default = defineTool17({
   name: "get_flight_monitoring_policy",
   title: "Get flight monitoring policy",
@@ -3020,7 +3020,7 @@ var get_flight_monitoring_policy_default = defineTool17({
 });
 
 // src/lib/mcp/tools/get-fare-policy.ts
-import { defineTool as defineTool18 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { defineTool as defineTool18 } from "npm:@lovable.dev/mcp-js@0.20.1";
 var get_fare_policy_default = defineTool18({
   name: "get_fare_policy",
   title: "Get fare policy",
@@ -3096,5 +3096,5 @@ var mcp_default = defineMcp({
 });
 
 // lovable-mcp-supabase-entry.ts
-import { createSupabaseHandler } from "npm:@lovable.dev/mcp-js@0.20.0/stacks/supabase";
+import { createSupabaseHandler } from "npm:@lovable.dev/mcp-js@0.20.1/stacks/supabase";
 Deno.serve(createSupabaseHandler(mcp_default, { functionName: "mcp" }));
