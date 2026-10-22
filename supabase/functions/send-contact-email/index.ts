@@ -133,12 +133,8 @@ const handler = async (req: Request): Promise<Response> => {
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
           <h2 style="color: #333;">Thank You for Reaching Out!</h2>
-          <p>Dear ${escapeHtml(name)},</p>
+          <p>Dear Customer,</p>
           <p>We have received your message and will get back to you as soon as possible.</p>
-          <div style="background: #f0f9ff; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #3b82f6;">
-            <p><strong>Your message:</strong></p>
-            <p style="white-space: pre-wrap;">${escapeHtml(message)}</p>
-          </div>
           <p>Our team typically responds within 24 hours during business hours.</p>
           <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd;">
             <p><strong>Contact Information:</strong></p>
