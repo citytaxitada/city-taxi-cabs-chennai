@@ -138,7 +138,7 @@ export const BookingForm = ({
 
   // Saved booking + payment issue: lets the customer retry payment on the
   // same booking (never a second booking) or switch to Pay to Driver.
-  const savedBookingRef = useRef<{ id: string; reference: string } | null>(null);
+  const savedBookingRef = useRef<{ id: string; reference: string; submissionToken: string } | null>(null);
   const [paymentIssue, setPaymentIssue] = useState<PaymentIssue | null>(null);
   const [retrying, setRetrying] = useState(false);
   const retryingRef = useRef(false);
@@ -152,11 +152,12 @@ export const BookingForm = ({
   const finishBooking = (reference: string) =>
     onSubmitSuccess(reference, tripDetails.pickupDate, tripDetails.pickupTime);
 
-  const runPayment = async (saved: { id: string; reference: string }) => {
+  const runPayment = async (saved: { id: string; reference: string; submissionToken: string }) => {
     setPaymentIssue(null);
     try {
       await startRazorpayPayment({
         bookingId: saved.id,
+        submissionToken: saved.submissionToken,
         customerPhone: phone.trim(),
         mode: paymentChoice as PaymentMode,
         onSuccess: () => {
@@ -429,7 +430,7 @@ export const BookingForm = ({
       succeededRef.current = true;
 
       if (paymentChoice !== "cash") {
-        const saved = { id: booking.id, reference: booking.booking_reference };
+        const saved = { id: booking.id, reference: booking.booking_reference, submissionToken: submissionTokenRef.current };
         savedBookingRef.current = saved;
         await runPayment(saved);
         return;

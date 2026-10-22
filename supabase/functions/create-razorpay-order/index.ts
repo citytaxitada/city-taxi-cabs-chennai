@@ -4,6 +4,7 @@ import { z } from 'npm:zod@3';
 
 const BodySchema = z.object({
   bookingId: z.string().uuid(),
+  submissionToken: z.string().min(16).max(128),
   customerPhone: z.string().min(6).max(32),
   mode: z.enum(['full', 'advance']).default('full'),
 });
@@ -29,7 +30,7 @@ Deno.serve(async (req) => {
         status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
-    const { bookingId, customerPhone, mode } = parsed.data;
+    const { bookingId, submissionToken, customerPhone, mode } = parsed.data;
 
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL')!,
@@ -38,11 +39,14 @@ Deno.serve(async (req) => {
 
     const { data: booking, error } = await supabase
       .from('bookings')
-      .select('id, booking_reference, customer_phone, customer_name, customer_email, total_fare, payment_status')
+      .select('id, booking_reference, customer_phone, customer_name, customer_email, total_fare, payment_status, client_submission_token')
       .eq('id', bookingId)
       .maybeSingle();
 
-    if (error || !booking) {
+    // Ownership: the caller must hold the per-attempt token saved with the booking
+    // (only the browser that created it has it) and know the booking phone number.
+    const tokenOk = !!booking?.client_submission_token && booking.client_submission_token === submissionToken;
+    if (error || !booking || !tokenOk) {
       return new Response(JSON.stringify({ error: 'Booking not found' }), {
         status: 404, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
@@ -133,7 +137,7 @@ Deno.serve(async (req) => {
     );
   } catch (e) {
     console.error('create-razorpay-order error:', e);
-    return new Response(JSON.stringify({ error: (e as Error).message }), {
+    return new Response(JSON.stringify({ error: 'Could not start payment' }), {
       status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
   }
