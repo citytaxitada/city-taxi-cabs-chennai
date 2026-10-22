@@ -50,10 +50,12 @@ const handler = async (req: Request): Promise<Response> => {
       );
     }
   } catch (error: any) {
-    console.error("Error in track-visitor function:", error?.message ?? error);
+    // The visitor counter is non-critical: if the counter functions are
+    // unavailable, degrade gracefully instead of failing the page with a 500.
+    console.warn("track-visitor unavailable:", error?.message ?? error);
     return new Response(
-      JSON.stringify({ error: "Internal server error" }),
-      { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      JSON.stringify({ count: null, todayCount: null, unavailable: true }),
+      { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } }
     );
   }
 };
