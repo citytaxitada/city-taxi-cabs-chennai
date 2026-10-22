@@ -1,3 +1,4 @@
+import { csvCell } from '@/lib/csv';
 // Phase 3 · Floating bulk actions bar for selected bookings.
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
@@ -99,7 +100,7 @@ export function BulkActionsBar({ selected, onClear, onDone }: Props) {
       b.total_fare,
       b.status,
     ]);
-    const csv = [headers, ...rows].map((r) => r.map((c) => `"${c}"`).join(',')).join('\n');
+    const csv = [headers, ...rows].map((r) => r.map((c) => csvCell(c)).join(',')).join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
