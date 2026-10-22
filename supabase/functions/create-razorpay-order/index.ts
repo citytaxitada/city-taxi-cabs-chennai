@@ -66,6 +66,15 @@ Deno.serve(async (req) => {
     }
 
     const total = Number(booking.total_fare) || 0;
+    // Fare floor/cap: the smallest published fare is the ₹800 airport slab, so a
+    // tampered lower fare can never be charged online.
+    const MIN_ONLINE_FARE = 800;
+    const MAX_ONLINE_FARE = 200000;
+    if (total > 0 && (total < MIN_ONLINE_FARE || total > MAX_ONLINE_FARE)) {
+      return new Response(JSON.stringify({ error: 'Online payment is not available for this fare. Your booking is saved; you can pay the driver.' }), {
+        status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
     if (total <= 0) {
       return new Response(JSON.stringify({ error: 'Booking has no payable amount' }), {
         status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
