@@ -71,11 +71,36 @@ serve(async (req) => {
     }
 
     // Clean phone number (remove non-digits, ensure country code)
-    let cleanPhone = to.replace(/\D/g, "");
+    let cleanPhone = String(to ?? "").replace(/\D/g, "");
     if (cleanPhone.startsWith("0")) {
       cleanPhone = "91" + cleanPhone.substring(1);
     } else if (!cleanPhone.startsWith("91") && cleanPhone.length === 10) {
       cleanPhone = "91" + cleanPhone;
+    }
+
+    // Recipients are limited to people on a booking (customer or assigned driver) or an enquiry.
+    const last10 = cleanPhone.slice(-10);
+    if (last10.length !== 10) {
+      return new Response(JSON.stringify({ error: "Invalid recipient" }), {
+        status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    const like = `%${last10}`;
+    const [bk, dr, ld] = await Promise.all([
+      supabase.from("bookings").select("id").like("customer_phone", like).limit(1),
+      supabase.from("bookings").select("id").like("driver_phone", like).limit(1),
+      supabase.from("leads").select("id").like("phone", like).limit(1),
+    ]);
+    const known = (bk.data?.length || 0) + (dr.data?.length || 0) + (ld.data?.length || 0) > 0;
+    if (!known) {
+      return new Response(JSON.stringify({ error: "Recipient must be a customer on a booking or enquiry" }), {
+        status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    if (!templateName && (typeof message !== "string" || message.length === 0 || message.length > 4096)) {
+      return new Response(JSON.stringify({ error: "Invalid message" }), {
+        status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
     }
 
     console.log("Sending WhatsApp message to: ***" + cleanPhone.slice(-4));

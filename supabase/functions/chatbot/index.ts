@@ -389,12 +389,15 @@ serve(async (req) => {
       );
     }
 
-    const conversationContext = conversationHistory
-      ?.slice(-6)
-      ?.map((msg: { role: string; content: string }) => 
-        `${msg.role === 'user' ? 'Customer' : 'Assistant'}: ${msg.content}`
+    // Bound cost per request: at most 6 prior turns, each capped and sanitised.
+    const conversationContext = (Array.isArray(conversationHistory) ? conversationHistory : [])
+      .slice(-6)
+      .filter((msg: unknown) => msg && typeof (msg as { content?: unknown }).content === 'string')
+      .map((msg: { role: string; content: string }) =>
+        `${msg.role === 'user' ? 'Customer' : 'Assistant'}: ${sanitizeInput(msg.content).slice(0, 500)}`
       )
-      ?.join('\n') || '';
+      .join('\n')
+      .slice(0, 3000);
 
     const responseStyle = `
 RESPONSE STYLE:
