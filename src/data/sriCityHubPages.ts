@@ -65,7 +65,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     slug: "sri-city-airport-transfer",
     title: "Sri City Airport Transfer | Cab to Chennai Airport",
     description:
-      "Book a Sri City airport transfer to Chennai Airport (MAA). Doorstep pickup from SEZ gates, Tada and Krea University; sedan fares from ₹3,000 with advance booking.",
+      "Book Sri City airport transfers to Chennai Airport (MAA). Doorstep pickup at SEZ gates, Tada and Krea University; sedan fares from ₹3,000 with advance booking.",
     h1: "Sri City Airport Transfer Service",
     badges: ["MAA Drop", "Early Morning OK", "Corporate Billing", "Advance Booking"],
     intro:
