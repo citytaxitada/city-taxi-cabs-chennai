@@ -569,10 +569,15 @@ fileBanned('43m. /sri-city metadata has no ₹14/km claim and no MAA sedan ₹3,
   /₹14\/km/,
   /Sedan ₹3,200 \/ SUV ₹4,500/,
 ]);
-requires('43n. /sri-city metadata + MAA card use canonical rates', 'src/pages/SriCity.tsx', [
+// The approved /sri-city title/description carry no per-km rate; any rate the
+// page still states must be the canonical one.
+requires('43n. /sri-city rate copy + MAA card use canonical rates', 'src/pages/SriCity.tsx', [
   /Sri City Taxi ₹15\/km/,
-  /Sedan ₹15\/km, SUV ₹22\/km/,
   /Sedan ₹3,000 \/ SUV ₹4,500 all-inclusive/,
+]);
+fileBanned('43n-b. /sri-city has no non-canonical sedan/SUV per-km rate', 'src/pages/SriCity.tsx', [
+  /Sedan ₹(?!15\/km)\d+\/km/,
+  /SUV ₹(?!22\/km)\d+\/km/,
 ]);
 fileBanned('43o. /tempo-traveller-chennai has no ₹22/km round-trip claim', 'src/pages/TempoTravellerChennai.tsx', [
   /round trips at ₹22\/km/,
