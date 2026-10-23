@@ -64,7 +64,7 @@ export const routeComparisons: Record<string, RouteComparisonSet> = {
       },
       {
         destination: "Sri City",
-        slug: "chennai-to-sri-city-taxi",
+        slug: "chennai-to-sricity-taxi",
         distanceKm: 55,
         durationHrs: "1h 15m",
         highway: "NH16 via Tada",

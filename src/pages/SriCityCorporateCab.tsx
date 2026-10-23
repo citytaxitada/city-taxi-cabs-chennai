@@ -260,7 +260,7 @@ const SriCityCorporateCab = () => {
                   <p>
                     Vendor visits, audit trips and executive drops between Chennai and Sri City. NH16
                     expressway routing keeps the trip at ~2 hours door to door. See live fares on the{" "}
-                    <Link to="/chennai-to-sri-city-taxi" className="text-primary underline">Chennai to Sri City taxi</Link> page.
+                    <Link to="/chennai-to-sricity-taxi" className="text-primary underline">Chennai to Sri City taxi</Link> page.
                   </p>
                 </CardContent>
               </Card>
@@ -329,7 +329,7 @@ const SriCityCorporateCab = () => {
             <div className="flex flex-wrap gap-3 text-sm">
               <Link to="/sri-city" className="text-primary underline">Sri City Cabs &amp; Tada Taxi</Link>
               <span className="text-muted-foreground">·</span>
-              <Link to="/chennai-to-sri-city-taxi" className="text-primary underline">Chennai to Sri City Taxi</Link>
+              <Link to="/chennai-to-sricity-taxi" className="text-primary underline">Chennai to Sri City Taxi</Link>
               <span className="text-muted-foreground">·</span>
               <Link to="/sullurupeta" className="text-primary underline">Sullurupeta Cabs</Link>
               <span className="text-muted-foreground">·</span>

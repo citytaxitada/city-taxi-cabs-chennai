@@ -693,8 +693,8 @@ export const blogPosts: BlogPost[] = [
    { heading: 'Fixed-fare cab pricing from City Cabs', id: 'cab-pricing', body: [
     'All fares below are one-way drop, inclusive of inter-state permit, toll (one toll plaza at Tada, ~₹85) and GST. No surge, no late-night premium beyond the standard ₹150 night charge (11 PM–5 AM). Driver bata is not charged on one-way drops.',
    ], list: [
-    'Chennai Airport (MAA — T1 / T4 domestic, T2 international) ↔ Sri City — Sedan ₹3,000 · SUV ₹4,500 · Tempo Traveller (12-seat) ₹6,500',
-    'MGR Chennai Central Railway Station ↔ Sri City — Sedan ₹3,000 · SUV ₹4,500 · Tempo ₹6,500',
+    'Chennai Airport (MAA — T1 / T4 domestic, T2 international) ↔ Sri City — Sedan ₹3,000 · SUV ₹4,500 · Tempo Traveller (12-seat) ₹10,500',
+    'MGR Chennai Central Railway Station ↔ Sri City — Sedan ₹3,000 · SUV ₹4,500 · Tempo ₹10,500',
     'Chennai Egmore ↔ Sri City — Sedan ₹3,000 · SUV ₹4,500',
     'Koyambedu CMBT ↔ Sri City — Sedan ₹3,000 · SUV ₹4,500',
     'T Nagar / Nungambakkam ↔ Sri City — Sedan ₹2,700 · SUV ₹4,000',
@@ -755,7 +755,7 @@ export const blogPosts: BlogPost[] = [
   ],
   faqs: [
    { question: 'How far is Sri City from Chennai?', answer: `Sri City is 90 km north of Chennai on NH16. ${SRI_CITY_AIRPORT_TIME_ANSWER}` },
-   { question: 'What is the cab fare from Chennai to Sri City?', answer: 'Fixed one-way drop from City Cabs: Sedan ₹3,000 from MAA Airport or MGR Central, SUV ₹4,500, 12-seater Tempo Traveller ₹6,500. All fares include inter-state permit, toll and GST. No surge.' },
+   { question: 'What is the cab fare from Chennai to Sri City?', answer: 'Fixed one-way drop from City Cabs: Sedan ₹3,000 from MAA Airport or MGR Central, SUV ₹4,500, 12-seater Tempo Traveller ₹10,500. All fares include inter-state permit, toll and GST. No surge.' },
    { question: 'Which is the best transport from Chennai to Sri City — train, bus or cab?', answer: 'For students with luggage, parents and corporate visitors a dedicated cab is the best option — door-to-door, fixed fare, inter-state permit pre-handled, advance booking. Train (to Sullurupeta) is cheapest but needs a last-mile auto. Ola/Uber often refuse the inter-state run.' },
    { question: 'Do you offer KREA University student discounts?', answer: 'We run KREA-specific student rates on shared pickups during semester-start week and exam-week (Aug, Jan, Apr, Dec). Book through our WhatsApp +91 84282 97982 mentioning KREA — a coordinator will batch you with other students on the same arrival.' },
    { question: 'Is the cab safe for female KREA students travelling alone?', answer: 'Solo passengers can book in advance. Driver and vehicle details are shared before pickup after booking confirmation.' },

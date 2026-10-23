@@ -219,8 +219,8 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
     distance: '90 km',
     duration: '2 hours',
     sedanFare: '3,000',
-    suvFare: '5,500',
-    maxiCabFare: '11,500',
+    suvFare: '4,500',
+    maxiCabFare: '10,500',
     tollCharges: '₹140-180',
     forwardSlug: 'chennai-to-sricity-taxi',
     metaTitle: 'Sri City to Chennai Taxi | One-Way Airport Drop',
@@ -289,7 +289,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       {
         question: 'Is there a night surcharge for late-night Sri City pickups?',
         answer:
-          'A flat ₹250 night surcharge applies between 22:00 and 06:00 — disclosed upfront at booking and inclusive of any other charges. The base sedan ₹3,000 / SUV ₹5,500 fare is unchanged; pre-book 4 hours ahead for guaranteed driver allocation on red-eye MAA departures.',
+          'A flat ₹250 night surcharge applies between 22:00 and 06:00 — disclosed upfront at booking and inclusive of any other charges. The base sedan ₹3,000 / SUV ₹4,500 fare is unchanged; pre-book 4 hours ahead for guaranteed driver allocation on red-eye MAA departures.',
       },
       {
         question: 'Can I pay in cash to the driver?',
@@ -305,8 +305,8 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         { label: 'Distance', value: '90 km via NH-16' },
         { label: 'Drive time', value: '1 hr 55 min – 2 hr 15 min' },
         { label: 'Sedan (flat)', value: '₹3,000' },
-        { label: 'SUV (flat)', value: '₹5,500' },
-        { label: 'Tempo Traveller', value: '₹11,500' },
+        { label: 'SUV (flat)', value: '₹4,500' },
+        { label: 'Tempo Traveller', value: '₹10,500' },
         { label: 'MAA airport', value: 'T1 / T2 / T4 all served' },
         { label: 'Toll (NH-16)', value: '₹140–180 · included' },
         { label: 'Availability', value: '24/7 service on advance booking · AP-TN permit included' },
