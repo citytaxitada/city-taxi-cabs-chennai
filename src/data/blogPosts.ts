@@ -630,9 +630,9 @@ export const blogPosts: BlogPost[] = [
 
  {
   slug: 'chennai-to-sri-city-cab-guide-krea-university',
-  title: 'Chennai to Sri City Cab Guide ₹3,000 | KREA Transfers',
+  title: 'Chennai to Sri City Travel Guide | Cabs & Krea',
   h1: 'How to Reach Chennai to Sri City — Cab, Train & KREA University Travel Guide',
-  description: 'How to reach Sri City from Chennai — distance, transport options, fixed-fare cab pricing, KREA University student & parent transfers, MGR Central & airport pickups.',
+  description: 'Explore Chennai to Sri City travel options, route details, Krea University pickups, airport transfers and cab booking guidance for students and visitors.',
   excerpt: 'A complete guide to getting from Chennai to Sri City — distances, transport options, fixed-fare cab pricing, KREA University student transfers and travel planning for students.',
   author: AUTHOR,
   datePublished: '2026-05-29',

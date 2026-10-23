@@ -223,6 +223,8 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
     maxiCabFare: '11,500',
     tollCharges: '₹140-180',
     forwardSlug: 'chennai-to-sricity-taxi',
+    metaTitle: 'Sri City to Chennai Taxi | One-Way Airport Drop',
+    metaDescription: 'Book a Sri City to Chennai taxi from SEZ gates, Krea University or Tada for city and Chennai Airport drops. Select your vehicle and confirm pickup details.',
     pickupZones: [
       'Sri City SEZ Gate-1 (Kimberly-Clark, Daikin, Kobelco, Cadbury, Mondelez)',
       'Sri City Gate-2 (Krea University, Isuzu, PepsiCo, Kellogg’s)',

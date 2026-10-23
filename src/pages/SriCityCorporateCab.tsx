@@ -79,7 +79,7 @@ const SriCityCorporateCab = () => {
           url: pageUrl,
           name: "Sri City Corporate Cab",
           description:
-            "Corporate cab service for Sri City SEZ — monthly contracts, GST invoicing, employee shift transport and airport transfers from ₹3,000.",
+            "Arrange Sri City corporate cabs for employee shifts, factory visits, executive travel and airport drops. Enquire about monthly contracts and GST invoicing.",
           isPartOf: { "@id": "https://cabschennai.in/#website" },
           datePublished: "2024-06-01",
           dateModified: today,
@@ -129,12 +129,12 @@ const SriCityCorporateCab = () => {
     <>
       <SEOHead path="/sri-city-corporate-cab" dateModified={today} />
       <Helmet>
-        <title>Sri City Corporate Cab | SEZ Employee Transport · GST</title>
+        <title>Sri City Corporate Cab | SEZ & Employee Transport</title>
         <meta
           name="description"
-          content="Corporate cab service for Sri City SEZ — monthly contracts, GST invoicing, employee shift transport and airport transfers from ₹3,000."
+          content="Arrange Sri City corporate cabs for employee shifts, factory visits, executive travel and airport drops. Enquire about monthly contracts and GST invoicing."
         />
-        <meta property="og:title" content="Sri City Corporate Cab | SEZ Employee Transport · GST" />
+        <meta property="og:title" content="Sri City Corporate Cab | SEZ & Employee Transport" />
         <meta
           property="og:description"
           content="Corporate cab service for Sri City SEZ — monthly contracts, GST invoicing, employee shift transport and airport transfers from ₹3,000."
