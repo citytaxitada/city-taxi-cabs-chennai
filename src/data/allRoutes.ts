@@ -152,7 +152,9 @@ export const allRoutes: RouteInfo[] = [
     sedanFare: { min: 3000, max: 3500 },
     suvFare: { min: 4500, max: 5500 },
     maxiCabFare: { min: 10500, max: 13000 },
-    hasDetailedInfo: true
+    hasDetailedInfo: true,
+    metaTitle: 'Chennai to Sri City Taxi | One-Way & Airport Cabs',
+    metaDescription: 'Book a Chennai to Sri City taxi via NH-16 for one-way drops, airport transfers and corporate trips. Compare sedan, SUV and Tempo options before travel.'
   },
   {
     id: 'chennai-kanchipuram',

@@ -98,6 +98,8 @@ const DynamicRoutePage = ({ destOverride }: DynamicRoutePageProps = {}) => {
       bestTimeToTravel={content.bestTimeToTravel}
       routeDescription={content.routeDescription}
       slug={`chennai-to-${dest}-taxi`}
+      metaTitle={route.metaTitle}
+      metaDescription={route.metaDescription}
     />
   );
 };
