@@ -101,6 +101,8 @@ export const allRoutes: RouteInfo[] = [
   },
   {
     id: 'chennai-gummidipoondi',
+    metaTitle: 'Chennai to Gummidipoondi Taxi ₹1,800 | SIPCOT Drop Cab',
+    metaDescription: 'Chennai to Gummidipoondi taxi: 60 km in 1.5 hrs via NH-16. Sedan ₹1,800, SUV ₹2,800 fixed fare to town & SIPCOT industrial gates. 24/7 pre-booked drop taxi.',
     from: 'Chennai',
     to: 'Gummidipoondi',
     distance: 60,
