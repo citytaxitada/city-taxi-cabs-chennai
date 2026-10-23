@@ -11,6 +11,9 @@ export interface RouteInfo {
   suvFare: { min: number; max: number };
   maxiCabFare: { min: number; max: number };
   hasDetailedInfo: boolean; // true if detailed route info exists in routeDetails.ts
+  /** Optional exact title/description — must match the prerender output. */
+  metaTitle?: string;
+  metaDescription?: string;
 }
 
 export type DestinationType = 'pilgrimage' | 'beach' | 'hillstation' | 'city' | 'industrial';

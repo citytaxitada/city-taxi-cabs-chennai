@@ -20,9 +20,9 @@ export interface SriCityHubPage {
 export const sriCityHubPages: Record<string, SriCityHubPage> = {
   "chennai-airport-to-sri-city": {
     slug: "chennai-airport-to-sri-city",
-    title: "Chennai Airport to Sri City Taxi ₹3,000 | MAA → SEZ 24/7",
+    title: "Chennai Airport to Sri City Taxi | MAA to SEZ Cabs",
     description:
-      `MAA to Sri City taxi: sedan ₹3,000, SUV ₹4,500, Tempo ₹10,500. ${SRI_CITY_AIRPORT_FACTS.distanceKm} km, ${SRI_CITY_AIRPORT_FACTS.durationText} via NH16. 24/7 advance booking.`,
+      "Book a Chennai Airport (MAA) to Sri City taxi for SEZ gates and Krea University. Sedan from ₹3,000; flight monitoring available for eligible pre-booked pickups.",
     h1: "Chennai Airport (MAA) to Sri City Taxi",
     badges: [`${SRI_CITY_AIRPORT_FACTS.distanceKm} km · ${SRI_CITY_AIRPORT_FACTS.durationText}`, "Flight Tracked", "Advance Booking", "GST Invoice"],
     intro:
@@ -63,9 +63,9 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
   },
   "sri-city-airport-transfer": {
     slug: "sri-city-airport-transfer",
-    title: "Sri City Airport Transfer ₹3,000 | Cab to Chennai MAA 24/7",
+    title: "Sri City Airport Transfer | Cab to Chennai Airport",
     description:
-      `Sri City to MAA cab: sedan ₹3,000, SUV ₹4,500. ${SRI_CITY_AIRPORT_FACTS.distanceKm} km, ${SRI_CITY_AIRPORT_FACTS.durationText} via NH16. 24/7 doorstep pickup.`,
+      "Book a Sri City airport transfer to Chennai Airport (MAA). Doorstep pickup from SEZ gates, Tada and Krea University; sedan fares from ₹3,000 with advance booking.",
     h1: "Sri City Airport Transfer Service",
     badges: ["MAA Drop", "Early Morning OK", "Corporate Billing", "Advance Booking"],
     intro:
@@ -105,9 +105,9 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
   },
   "sri-city-employee-transport": {
     slug: "sri-city-employee-transport",
-    title: "Sri City Employee Transport | SEZ Shift Cab Contract",
+    title: "Sri City Employee Transport | SEZ Shift Cabs",
     description:
-      "Sri City SEZ employee shift transport — sedans, SUVs and 12-seater Tempo Travellers. Monthly contract, GST billing, advance booking for staff transport.",
+      "Plan Sri City SEZ employee transport for general, rotating and night shifts across Sri City, Tada and nearby areas, with monthly billing and GST invoices.",
     h1: "Sri City SEZ Employee Transport",
     badges: ["Monthly Contract", "Shift Logistics", "Advance Booking", "GST Billed"],
     // Named companies describe the SEZ campuses we drive employees and
@@ -146,9 +146,9 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
   },
   "sri-city-vendor-transport": {
     slug: "sri-city-vendor-transport",
-    title: "Sri City Vendor Transport | Supplier Cab · GST Billed",
+    title: "Sri City Vendor Cab | Supplier & Factory Visits",
     description:
-      "Vendor & supplier cab service for visits to Sri City SEZ facilities. Sedan ₹15/km, SUV ₹18/km, GST invoice, on-time SLA.",
+      "Book Sri City vendor transport for supplier visits, factory meetings and multi-stop trips. Share company gate and pickup details to confirm availability.",
     h1: "Sri City Vendor & Supplier Cab",
     badges: ["Vendor Pickups", "GST Invoice", "On-Time SLA", "Multi-Stop"],
     intro:
@@ -185,9 +185,9 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
   },
   "sri-city-factory-visit-taxi": {
     slug: "sri-city-factory-visit-taxi",
-    title: "Sri City Factory Visit Taxi | Plant Tour Cab on Request",
+    title: "Sri City Factory Visit Taxi | SEZ Plant Tours",
     description:
-      "Sri City factory visit transport for SEZ plant tours, arranged on request and demand basis with charges confirmed before booking.",
+      "Reserve Sri City factory visit taxi service for plant tours, investor visits and multi-gate SEZ meetings, with fares confirmed in advance on request.",
     h1: "Sri City Factory & Plant Visit Taxi",
     badges: ["On Request", "Demand Basis", "Multi-Plant Routing", "GST Invoice"],
     intro:
@@ -218,9 +218,9 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
   },
   "sri-city-executive-cab": {
     slug: "sri-city-executive-cab",
-    title: "Sri City Executive Cab | Crysta · Innova · CEO Transport",
+    title: "Sri City Executive Cab | Premium Crysta & SUV",
     description:
-      "Executive cab service for Sri City — Innova Crysta and premium SUVs for leadership travel, board meetings and airport runs. GST billed monthly.",
+      "Executive cab service for Sri City SEZ leadership, visiting directors and VIP airport transfers using premium Innova Crysta and SUVs with corporate invoicing.",
     h1: "Sri City Executive Cab Service",
     badges: ["Innova Crysta", "Leadership Transport", "Monthly Package", "Premium SUV"],
     intro:
