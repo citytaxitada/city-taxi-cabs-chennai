@@ -265,8 +265,8 @@ const STATIC_PAGE_META = {
  // Gummidipoondi local service hub — owner-confirmed 2026-09-25 fare matrix.
  // Gummidipoondi is a SERVICE AREA / stationed-fleet hub, never an office.
  '/gummidipoondi': {
-  title: 'Gummidipoondi Taxi & Cab | SIPCOT · Airport · 24x7',
-  description: 'Gummidipoondi taxi — Tirupati ₹3,800 all-inclusive, Chennai ₹1,800, Chennai Airport (MAA) ₹1,800, Sri City ₹1,500, Sullurupeta ₹2,200. Call +91 84282 97982.',
+  title: 'Gummidipoondi Taxi Service | SIPCOT & Local Cabs',
+  description: 'Book Gummidipoondi taxi service for SIPCOT visits, railway station pickups and local trips. Pre-book sedans and SUVs for Chennai and nearby routes.',
   h1: 'Gummidipoondi Taxi & Cab Service',
   intro: 'City Cabs runs a pre-booked taxi and cab service in Gummidipoondi, a taluk town in Thiruvallur district on the GNT Road / NH-16 corridor between Chennai and the Andhra Pradesh border. Gummidipoondi is a City Cabs service area and stationed-fleet operating hub — sedans, SUVs and Tempo Travellers are dispatched here for local trips, SIPCOT and Manallur industrial visits, railway station and airport transfers, and intercity drops. There is no City Cabs walk-in office in Gummidipoondi; cabs are booked by phone, WhatsApp or online. Gummidipoondi to Tirupati is 114 km at ₹3,800 sedan inclusive of all charges. Gummidipoondi to Chennai is 60 km at ₹1,800 sedan and ₹2,800 SUV, and Chennai Airport (MAA) is 60 km at ₹1,800 sedan and ₹2,800 SUV.',
   highlights: [

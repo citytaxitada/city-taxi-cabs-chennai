@@ -961,6 +961,8 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
 
   'gummidipoondi-to-chennai-taxi': {
     slug: 'gummidipoondi-to-chennai-taxi',
+    metaTitle: 'Gummidipoondi to Chennai Taxi ₹1,800 | MAA Airport Drop',
+    metaDescription: 'Gummidipoondi to Chennai taxi: 60 km via NH-16. Doorstep pickup at SIPCOT gates and railway station; sedan ₹1,800, SUV ₹2,800. Pre-book MAA airport drops.',
     from: 'Gummidipoondi',
     to: 'Chennai',
     distance: '60 km',

@@ -110,6 +110,8 @@ export const allRoutes: RouteInfo[] = [
     sedanFare: { min: 1800, max: 1800 },
     suvFare: { min: 2800, max: 2800 },
     maxiCabFare: { min: 7500, max: 7500 },
+    metaTitle: 'Chennai to Gummidipoondi Taxi ₹1,800 | SIPCOT Drop Cab',
+    metaDescription: 'Chennai to Gummidipoondi taxi: 60 km in 1.5 hrs via NH-16. Sedan ₹1,800, SUV ₹2,800 fixed fare to town & SIPCOT industrial gates. 24/7 pre-booked drop taxi.',
     hasDetailedInfo: true
   },
   {
