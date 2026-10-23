@@ -231,7 +231,7 @@ const STATIC_PAGE_META = {
  '/sri-city': {
   title: 'Sri City Taxi Service | SEZ, Tada & Airport Cabs',
   description: 'Book a Sri City taxi for SEZ gates, Krea University, Tada, local trips and Chennai airport transfers. Choose your vehicle and confirm fare before travel.',
-  h1: 'Chennai to Sri City Taxi — Distance, Fare & Cab Service',
+  h1: 'Sri City Taxi Service — SEZ & Tada Local Cabs',
   intro: 'Chennai to Sri City is 90 km / 2 hours via NH-16 (the Chennai–Kolkata highway) through Gummidipoondi and Tada. City Cabs runs 24/7 sedan and SUV drops to Sri City SEZ, Krea University, Tada Railway Station and every gate inside the Andhra Pradesh industrial corridor. Sedan ₹3,000 one-way, SUV ₹4,500, Innova Crysta ₹5,500. Same fares apply Sri City → Chennai (return drop). Chennai Airport (MAA) to Sri City is 90 km and about 2 hours 30 minutes via the NH16 / Chennai–Nellore corridor.',
   highlights: [
    'Chennai to Sri City distance: 90 km · 2 hrs via NH-16',

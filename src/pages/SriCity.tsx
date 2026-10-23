@@ -378,7 +378,7 @@ const SriCity = () => {
           <section className="bg-gradient-to-r from-primary/10 to-secondary/10 py-12">
             <div className="container px-4">
               <h1 className="text-4xl md:text-5xl font-bold text-center mb-4">
-                Cabs in <span className="text-primary">Sri City &amp; Tada</span> — Chennai ↔ Sri City Taxi
+                Sri City Taxi Service — SEZ &amp; Tada Local Cabs
               </h1>
               <p className="text-center text-lg text-muted-foreground max-w-3xl mx-auto" style={{ textAlign: "justify" }}>
                 {SRI_CITY_HERO.introBefore}
@@ -904,7 +904,7 @@ const SriCity = () => {
                   </a>
                 </Button>
                 <Button asChild size="lg" variant="outline" className="min-h-12">
-                  <Link to="/chennai-to-sri-city-taxi"><Car className="mr-2 h-5 w-5" />See route fares</Link>
+                  <Link to="/chennai-to-sricity-taxi"><Car className="mr-2 h-5 w-5" />See route fares</Link>
                 </Button>
               </div>
             </div>

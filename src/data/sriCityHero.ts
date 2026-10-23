@@ -17,7 +17,7 @@ export const SRI_CITY_HERO = {
   introMiddle:
     " is also ₹3,000 sedan; see\u00a0",
   linkText: "Chennai to Sri City taxi",
-  linkHref: "/chennai-to-sri-city-taxi",
+  linkHref: "/chennai-to-sricity-taxi",
   introAfter: " page.",
 } as const;
 
