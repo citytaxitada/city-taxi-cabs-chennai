@@ -50,7 +50,7 @@ const HomepageQuickCallback = () => {
       setReference(r.reference);
       setDone(true);
       trackFunnel("quick_callback_submitted", { ref: r.reference });
-      toast.success(`We'll call you in 5 minutes — Ref ${r.reference}`);
+      toast.success(r.reference ? `We'll call you in 5 minutes — Ref ${r.reference}` : "We already have your request — our team will contact you shortly");
     } catch (err) {
       console.error("Quick callback failed", err);
       toast.error("Could not submit. Please call +91 84282 97982.");

@@ -49,7 +49,7 @@ const QuickEnquiryForm = ({ from, to }: QuickEnquiryFormProps) => {
       });
       setReference(r.reference);
       setDone(true);
-      toast.success(`Enquiry received — Ref ${r.reference}`);
+      toast.success(r.reference ? `Enquiry received — Ref ${r.reference}` : "We already have your request — our team will contact you shortly");
     } catch (err) {
       console.error("Enquiry submission failed", err);
       toast.error("Could not submit. Please call +91 84282 97982.");
