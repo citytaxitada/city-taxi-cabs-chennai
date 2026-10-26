@@ -17,27 +17,27 @@ const hmacHex = async (secret: string, payload: string) => {
   return Array.from(new Uint8Array(sig)).map((b) => b.toString(16).padStart(2, '0')).join('');
 };
 
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
   try {
-    const keySecret = Deno.env.get('RAZORPAY_KEY_SECRET');
-    if (!keySecret) throw new Error('RAZORPAY_KEY_SECRET is not configured');
+    const keySecret = Deno.env.get('RAZORPAY_KEY_SECRET')?.trim();
+    if (!keySecret) {
+      console.error('RAZORPAY_KEY_SECRET is not configured');
+      return json({ verified: false, error: 'Payment verification unavailable' }, 500);
+    }
 
     const parsed = BodySchema.safeParse(await req.json());
-    if (!parsed.success) {
-      return new Response(JSON.stringify({ error: parsed.error.flatten().fieldErrors }), {
-        status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
-    }
+    if (!parsed.success) return json({ error: parsed.error.flatten().fieldErrors }, 400);
     const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = parsed.data;
 
     const expected = await hmacHex(keySecret, `${razorpay_order_id}|${razorpay_payment_id}`);
     if (expected !== razorpay_signature) {
       console.error('Payment signature mismatch for order', razorpay_order_id);
-      return new Response(JSON.stringify({ verified: false, error: 'Signature mismatch' }), {
-        status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return json({ verified: false, error: 'Signature mismatch' }, 400);
     }
 
     const supabase = createClient(
@@ -47,29 +47,38 @@ Deno.serve(async (req) => {
 
     const { data: order } = await supabase
       .from('payment_orders')
-      .select('id, booking_id, amount')
+      .select('id, booking_id, amount, status, provider_payment_id')
       .eq('provider_order_id', razorpay_order_id)
       .maybeSingle();
 
-    if (!order) {
-      return new Response(JSON.stringify({ verified: false, error: 'Order not found' }), {
-        status: 404, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+    if (!order) return json({ verified: false, error: 'Order not found' }, 404);
+
+    // Idempotency: an order is credited exactly once. A replayed confirmation
+    // (or one already recorded by the webhook) is acknowledged without credit.
+    if (order.status === 'paid') {
+      return json({ verified: order.provider_payment_id === razorpay_payment_id });
     }
 
-    await supabase.from('payment_orders')
+    // Atomic claim: only the request that flips the order to 'paid' may credit it.
+    const { data: claimed } = await supabase
+      .from('payment_orders')
       .update({ status: 'paid', provider_payment_id: razorpay_payment_id })
-      .eq('id', order.id);
+      .eq('id', order.id)
+      .neq('status', 'paid')
+      .select('id');
 
-    // Advance payments must NOT be stamped as fully paid — compare against the trip total.
-    const { data: booking } = await supabase
-      .from('bookings')
-      .select('total_fare, paid_amount')
-      .eq('id', order.booking_id)
-      .maybeSingle();
+    if (!claimed || claimed.length === 0) {
+      return json({ verified: true }); // credited concurrently by another request
+    }
+
+    // paid_amount is recomputed from all paid orders, never incremented.
+    const [{ data: booking }, { data: paidOrders }] = await Promise.all([
+      supabase.from('bookings').select('total_fare').eq('id', order.booking_id).maybeSingle(),
+      supabase.from('payment_orders').select('amount').eq('booking_id', order.booking_id).eq('status', 'paid'),
+    ]);
 
     const total = Number(booking?.total_fare) || 0;
-    const paidAmount = (Number(booking?.paid_amount) || 0) + Number(order.amount);
+    const paidAmount = (paidOrders ?? []).reduce((s, o) => s + (Number(o.amount) || 0), 0);
 
     await supabase.from('bookings').update({
       payment_status: total > 0 && paidAmount < total ? 'partially_paid' : 'paid',
@@ -78,13 +87,9 @@ Deno.serve(async (req) => {
       paid_amount: paidAmount,
     }).eq('id', order.booking_id);
 
-    return new Response(JSON.stringify({ verified: true }), {
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    return json({ verified: true });
   } catch (e) {
     console.error('verify-razorpay-payment error:', e);
-    return new Response(JSON.stringify({ error: (e as Error).message }), {
-      status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    return json({ verified: false, error: 'Payment verification failed' }, 500);
   }
 });
