@@ -125,29 +125,9 @@ const handler = async (req: Request): Promise<Response> => {
     const businessResult = readSendResult("contact:business", businessEmail);
     await markEmail(businessResult.ok ? "sent" : "failed", businessResult.error);
 
-    // Send confirmation email to customer (independent of the business copy)
-    const confirmationEmail = await resend.emails.send({
-      from: getFrom("City Cabs Chennai"),
-      to: [email],
-      subject: "Thank you for contacting City Cabs!",
-      html: `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <h2 style="color: #333;">Thank You for Reaching Out!</h2>
-          <p>Dear Customer,</p>
-          <p>We have received your message and will get back to you as soon as possible.</p>
-          <p>Our team typically responds within 24 hours during business hours.</p>
-          <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd;">
-            <p><strong>Contact Information:</strong></p>
-            <p>📞 Phone: +91 8428297982</p>
-            <p>✉️ Email: booking@cabschennai.in</p>
-            <p>📍 Address: #W 303, 20th St, C-Sector, Anna Nagar West Extension, Chennai, Tamil Nadu 600101, India</p>
-          </div>
-          <p style="margin-top: 30px;">Best regards,<br>The City Cabs Team</p>
-        </div>
-      `,
-    });
-
-    const confirmationResult = readSendResult("contact:confirmation", confirmationEmail);
+    // No confirmation email is sent to the submitted address: it is unverified,
+    // so sending to it would let anyone use this form to email strangers.
+    // The customer sees an on-screen confirmation instead.
 
     // The business copy is the enquiry itself — if it is rejected the lead is
     // lost, so surface a hard failure instead of a silent success.
@@ -156,7 +136,6 @@ const handler = async (req: Request): Promise<Response> => {
         JSON.stringify({
           success: false,
           error: "Could not deliver your enquiry",
-          details: businessResult.error,
         }),
         {
           status: 502,
@@ -169,9 +148,6 @@ const handler = async (req: Request): Promise<Response> => {
       JSON.stringify({
         success: true,
         businessEmailId: businessResult.id,
-        confirmationEmailId: confirmationResult.id,
-        confirmationDelivered: confirmationResult.ok,
-        confirmationError: confirmationResult.ok ? undefined : confirmationResult.error,
       }),
       {
         status: 200,
