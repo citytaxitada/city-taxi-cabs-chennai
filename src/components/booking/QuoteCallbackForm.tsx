@@ -35,7 +35,7 @@ export function QuoteCallbackForm({ snapshot }: { snapshot: QuoteSnapshot }) {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (busy || ref) return;
+    if (busy || ref !== null) return;
     const p = schema.safeParse({ name, phone });
     if (!p.success) return toast.error(p.error.issues[0]?.message ?? "Invalid input");
     setBusy(true);
@@ -51,8 +51,8 @@ export function QuoteCallbackForm({ snapshot }: { snapshot: QuoteSnapshot }) {
         quoted_amount: snapshot.quoted_amount,
         quote_snapshot: snapshot as unknown as Record<string, unknown>,
       });
-      setRef(r.reference);
-      toast.success(`Request received — Ref ${r.reference}`);
+      setRef(r.reference ?? "");
+      toast.success(r.reference ? `Request received — Ref ${r.reference}` : "We already have your request — our team will contact you shortly");
     } catch (err) {
       const msg = String((err as Error)?.message ?? "");
       toast.error(msg.includes("rate_limited") ? "Too many requests. Please call +91 84282 97982." : "Could not submit. Please call +91 84282 97982.");
@@ -61,10 +61,10 @@ export function QuoteCallbackForm({ snapshot }: { snapshot: QuoteSnapshot }) {
     }
   };
 
-  if (ref) {
+  if (ref !== null) {
     return (
       <p className="text-xs flex items-center gap-1.5 text-primary mt-2">
-        <CheckCircle2 className="h-4 w-4" /> We'll call you shortly — Ref {ref}
+        <CheckCircle2 className="h-4 w-4" /> We'll call you shortly{ref ? ` — Ref ${ref}` : ""}
       </p>
     );
   }

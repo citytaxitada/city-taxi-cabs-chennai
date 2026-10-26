@@ -34,8 +34,9 @@ export interface LeadInput {
 }
 
 export interface LeadResult {
-  id: string;
-  reference: string;
+  /** Null for a repeat enquiry: the earlier lead's details are never returned. */
+  id: string | null;
+  reference: string | null;
   duplicate: boolean;
 }
 
@@ -71,11 +72,11 @@ async function doSubmit(input: LeadInput): Promise<LeadResult> {
     .rpc("create_public_lead" as any, { payload: payload as any });
   if (error) throw error;
   const row = (Array.isArray(data) ? data[0] : data) as
-    | { id: string; lead_reference: string; notification_token: string | null; duplicate: boolean }
+    | { id: string | null; lead_reference: string | null; notification_token: string | null; duplicate: boolean }
     | undefined;
-  if (!row?.id) throw new Error("Lead not saved");
+  if (!row || (!row.duplicate && !row.id)) throw new Error("Lead not saved");
 
-  if (!row.duplicate) {
+  if (!row.duplicate && row.id) {
     trackFunnel("lead_submitted", { contact_method: input.contact_method, ref: row.lead_reference });
     trackEvent("generate_lead", {
       lead_type: input.contact_method,
@@ -88,5 +89,7 @@ async function doSubmit(input: LeadInput): Promise<LeadResult> {
         .then(({ error: e }) => e && console.warn("[lead] alert failed (lead saved)", e));
     }
   }
-  return { id: row.id, reference: row.lead_reference, duplicate: !!row.duplicate };
+  return row.duplicate
+    ? { id: null, reference: null, duplicate: true }
+    : { id: row.id, reference: row.lead_reference, duplicate: false };
 }
