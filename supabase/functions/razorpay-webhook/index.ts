@@ -52,7 +52,7 @@ Deno.serve(async (req) => {
 
     const { data: order } = await supabase
       .from('payment_orders')
-      .select('id, booking_id, amount')
+      .select('id, booking_id, amount, status')
       .eq('provider_order_id', orderId)
       .maybeSingle();
 
@@ -64,21 +64,27 @@ Deno.serve(async (req) => {
     const captured = event.event === 'payment.captured' || payment?.status === 'captured';
     const failed = event.event === 'payment.failed';
 
-    await supabase.from('payment_orders').update({
+    // A paid order is final: later or replayed events never change or re-credit it.
+    if (order.status === 'paid') {
+      return new Response(JSON.stringify({ received: true }), {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    const { data: claimed } = await supabase.from('payment_orders').update({
       status: captured ? 'paid' : failed ? 'failed' : 'pending',
       provider_payment_id: payment?.id ?? null,
       failure_reason: failed ? (payment?.error_description ?? 'Payment failed') : null,
       raw_event: event,
-    }).eq('id', order.id);
+    }).eq('id', order.id).neq('status', 'paid').select('id');
 
-    if (captured) {
-      const paid = (Number(payment?.amount) || 0) / 100;
-      const { data: booking } = await supabase
-        .from('bookings')
-        .select('total_fare')
-        .eq('id', order.booking_id)
-        .maybeSingle();
+    if (captured && claimed && claimed.length > 0) {
+      const [{ data: booking }, { data: paidOrders }] = await Promise.all([
+        supabase.from('bookings').select('total_fare').eq('id', order.booking_id).maybeSingle(),
+        supabase.from('payment_orders').select('amount').eq('booking_id', order.booking_id).eq('status', 'paid'),
+      ]);
       const total = Number(booking?.total_fare) || 0;
+      const paid = (paidOrders ?? []).reduce((s, o) => s + (Number(o.amount) || 0), 0);
       await supabase.from('bookings').update({
         payment_status: total > 0 && paid < total ? 'partially_paid' : 'paid',
         payment_method: 'online',
@@ -86,10 +92,11 @@ Deno.serve(async (req) => {
         paid_amount: paid,
       }).eq('id', order.booking_id);
       console.log(`Booking ${order.booking_id} payment captured (₹${paid} of ₹${total})`);
-    } else if (failed) {
+    } else if (failed && claimed && claimed.length > 0) {
       await supabase.from('bookings')
         .update({ payment_status: 'failed' })
-        .eq('id', order.booking_id);
+        .eq('id', order.booking_id)
+        .not('payment_status', 'in', '("paid","partially_paid")');
     }
 
     return new Response(JSON.stringify({ received: true }), {
