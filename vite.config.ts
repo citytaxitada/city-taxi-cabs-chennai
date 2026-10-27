@@ -185,10 +185,14 @@ export default defineConfig(({ mode }) => ({
         manualChunks: {
           // Core React vendor
           'react-vendor': ['react', 'react-dom', 'react-router-dom'],
-          // UI components split by usage pattern
-          'ui-core': ['@radix-ui/react-slot', '@radix-ui/react-tooltip', '@radix-ui/react-dialog', '@radix-ui/react-label'],
-          'ui-forms': ['@radix-ui/react-select', '@radix-ui/react-popover', '@radix-ui/react-checkbox'],
-          'ui-display': ['@radix-ui/react-accordion', '@radix-ui/react-tabs', '@radix-ui/react-progress', '@radix-ui/react-scroll-area'],
+          // All Radix UI primitives in ONE chunk — splitting them across
+          // chunks created a ui-forms <-> ui-core cycle that crashed
+          // production hydration ("L is not a function").
+          'ui-vendor': [
+            '@radix-ui/react-slot', '@radix-ui/react-tooltip', '@radix-ui/react-dialog', '@radix-ui/react-label',
+            '@radix-ui/react-select', '@radix-ui/react-popover', '@radix-ui/react-checkbox',
+            '@radix-ui/react-accordion', '@radix-ui/react-tabs', '@radix-ui/react-progress', '@radix-ui/react-scroll-area',
+          ],
           // Form validation
           'forms': ['zod'],
           // Data fetching
