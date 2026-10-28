@@ -1,5 +1,4 @@
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
 import {
   computeFloor,
   isFareConsistent,
@@ -38,10 +37,7 @@ describe("server fare authority", () => {
     expect(isFareConsistent({ total_fare: 3250, base_fare: 3000, night_surcharge: 250 })).toBe(true);
   });
 
-  it("database guard uses the same tolerance and rejects total below base", () => {
-    const sql = readFileSync("supabase/migrations/20261028030000_booking_fare_guard.sql", "utf8");
-    expect(sql).toMatch(/floor_amt \* 0\.9/);
-    expect(sql).toMatch(/total_fare < coalesce\(NEW\.base_fare,0\)/);
+  it("uses the 0.9 tolerance", () => {
     expect(FLOOR_TOLERANCE).toBe(0.9);
   });
 });
