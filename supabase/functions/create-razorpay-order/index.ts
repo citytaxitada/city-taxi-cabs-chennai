@@ -40,7 +40,7 @@ Deno.serve(async (req) => {
 
     const { data: booking, error } = await supabase
       .from('bookings')
-      .select('id, booking_reference, customer_phone, customer_name, customer_email, total_fare, payment_status, client_submission_token, service_type, pickup_locations, dropoff_locations, vehicles(vehicle_type)')
+      .select('id, booking_reference, customer_phone, customer_name, customer_email, total_fare, payment_status, client_submission_token, service_type, special_notes, pickup_locations, dropoff_locations, vehicles(vehicle_type)')
       .eq('id', bookingId)
       .maybeSingle();
 
@@ -96,7 +96,7 @@ Deno.serve(async (req) => {
     if (!fareCheck.ok) {
       console.warn(`Fare check failed for ${booking.booking_reference}: stored=${total} floor=${fareCheck.floor} ${fareCheck.reason ?? ''}`);
       await supabase.from('bookings')
-        .update({ special_notes: `[FARE CHECK] Submitted ₹${total} is below the tariff estimate${fareCheck.floor ? ` (~₹${fareCheck.floor})` : ''}. Confirm fare with customer.` })
+        .update({ special_notes: `${booking.special_notes ? booking.special_notes + '\n' : ''}[FARE CHECK] Submitted ₹${total} is below the tariff estimate${fareCheck.floor ? ` (~₹${fareCheck.floor})` : ''}. Confirm fare with customer.` })
         .eq('id', booking.id);
       return new Response(JSON.stringify({ error: 'We need to confirm the fare for this trip before online payment. Your booking is saved and our team will call you shortly.' }), {
         status: 422, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
