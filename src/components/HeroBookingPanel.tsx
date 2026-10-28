@@ -621,7 +621,7 @@ const HeroBookingPanel = () => {
 
         {/* Modals - Only render when needed */}
         {showQuotationModal && <Suspense fallback={null}>
-            <QuotationModal open={showQuotationModal} onClose={() => setShowQuotationModal(false)} onSelectVehicle={handleVehicleSelect} distance={distance} duration={duration} serviceType={serviceType} adults={parseInt(adults)} rentalPackage={rentalPackage} pickup={pickupLocations} dropoff={dropoffLocations} onSwitchToRoundTrip={() => { trackFunnel("trip_switched_round_trip"); setServiceType("outstation-roundtrip"); }} />
+            <QuotationModal open={showQuotationModal} onClose={() => setShowQuotationModal(false)} onSelectVehicle={handleVehicleSelect} distance={distance} duration={duration} serviceType={serviceType} adults={parseInt(adults)} rentalPackage={rentalPackage} pickup={pickupLocations} dropoff={dropoffLocations} onSwitchToRoundTrip={() => setServiceType("outstation-roundtrip")} />
           </Suspense>}
 
         {showBookingForm && <Suspense fallback={null}>
