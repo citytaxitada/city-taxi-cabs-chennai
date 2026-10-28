@@ -38,7 +38,7 @@ const placeText = (v: unknown, last = false): string => {
 };
 
 async function roadDistanceKm(from: string, to: string): Promise<number | null> {
-  const key = Deno.env.get('GOOGLE_MAPS_API_KEY');
+  const key = (globalThis as unknown as { Deno: { env: { get(k: string): string | undefined } } }).Deno.env.get('GOOGLE_MAPS_API_KEY');
   if (!key || !from || !to) return null;
   const url = `https://maps.googleapis.com/maps/api/distancematrix/json?origins=${encodeURIComponent(from)}&destinations=${encodeURIComponent(to)}&region=in&key=${key}`;
   try {
