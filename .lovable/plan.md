@@ -1,21 +1,15 @@
-# Vehicle selection fix — status and final check
+# Fix two stale route title tests (test file only)
 
-The approved vehicle-selection plan is already applied in this project only. No other project, database table, price rule or page was changed.
+Only file changed: `src/pages/routes/__tests__/DynamicRoutePage.test.tsx`.
 
-## Already done
-- Four categories always shown: Sedan, SUV, Premium SUV, Maxi Cab. The list does not depend on the database.
-- On a One Way trip, Premium SUV and Maxi Cab ask the customer to switch to Round Trip. All entered details are kept, and the fare is recalculated only after the customer confirms.
-- Verified images are labelled with the model they show. SUV shows a labelled placeholder.
-- Tested through the customer details step on desktop and phone sizes.
+## Change
+- Title: if `route.metaTitle` is defined, expect `document.title` to equal it exactly; otherwise keep the existing generic formula with progressive 60-char fallback.
+- Description: if `route.metaDescription` is defined, expect the meta description to equal it exactly; otherwise keep the existing `Chennai to X cab ₹{fare}` contains-check.
+- H1 check unchanged. No assertions skipped or loosened (bespoke cases become exact-match).
 
-## Remaining step (if approved)
-1. Read the latest build result and confirm the preview builds cleanly.
-2. Re-run only the vehicle tests to confirm they still pass.
-3. Make no further code changes and do not publish. Publishing waits for your separate approval.
+## Not touched
+`allRoutes.ts`, `DynamicRoutePage.tsx`, fares, vehicle selection, routing, database. No publish/deploy.
 
-## Files in scope (already changed, nothing new)
-- src/data/vehicleCatalogue.ts
-- src/components/booking/QuotationModal.tsx
-- src/components/HeroBookingPanel.tsx (one line: the Round Trip switch)
-- src/lib/__tests__/vehicleCatalogue.test.ts
-- AGENTS.md (one project note)
+## Verification
+1. `bunx vitest run src/pages/routes/__tests__/DynamicRoutePage.test.tsx`
+2. `bunx vitest run` — report exact pass/fail counts; any remaining failure reported with cause, not weakened.
