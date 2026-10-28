@@ -43,9 +43,12 @@ describe("DynamicRoutePage — meta + H1 for every dynamic route", () => {
         `Chennai to ${route.to} Taxi ₹${fmt(route.sedanFare.min)} | One Way`,
         `Chennai to ${route.to} Taxi from ₹${fmt(route.sedanFare.min)}`,
       ];
-      const expectedTitle = (
-        candidates.find((t) => t.length <= 60) ?? candidates[candidates.length - 1]
-      ).slice(0, 60);
+      const r = route as typeof route & { metaTitle?: string; metaDescription?: string };
+      const expectedTitle =
+        r.metaTitle ??
+        (
+          candidates.find((t) => t.length <= 60) ?? candidates[candidates.length - 1]
+        ).slice(0, 60);
 
       await waitFor(() => {
         expect(document.title).toBe(expectedTitle);
@@ -54,9 +57,14 @@ describe("DynamicRoutePage — meta + H1 for every dynamic route", () => {
       // Description meta — react-helmet writes async
       await waitFor(() => {
         const desc = document.head.querySelector('meta[name="description"]');
-        expect(desc?.getAttribute("content") ?? "").toContain(
-          `Chennai to ${route.to} cab ₹${fmt(route.sedanFare.min)}`
-        );
+        const content = desc?.getAttribute("content") ?? "";
+        if (r.metaDescription) {
+          expect(content).toBe(r.metaDescription);
+        } else {
+          expect(content).toContain(
+            `Chennai to ${route.to} cab ₹${fmt(route.sedanFare.min)}`
+          );
+        }
       });
 
       // H1 contains destination
