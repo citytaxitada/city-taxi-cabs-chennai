@@ -3,12 +3,10 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Check, X, ChevronDown, ChevronUp, ArrowLeft, Users, Briefcase } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
+import { VEHICLE_CATALOGUE, needsRoundTripSwitch, type CatalogueVehicle } from "@/data/vehicleCatalogue";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Skeleton } from "@/components/ui/skeleton";
-import sedanImage from "@/assets/sedan-hyundai-aura.webp";
-import suvImage from "@/assets/suv-crysta-white.webp";
-import maxiCabImage from "@/assets/maxicab-tempo-traveller.webp";
 import { calculateFare, isInterstateTrip, type FareBreakdown } from "@/lib/pricing";
 import { pinnedFareFor } from "@/lib/pinnedFare";
 import { InterstateNoticeBanner } from "@/components/InterstateNoticeBanner";
@@ -16,14 +14,7 @@ import { trackFunnel } from "@/lib/funnelTelemetry";
 import { QuoteCallbackForm } from "@/components/booking/QuoteCallbackForm";
 import { categoryForVehicleType } from "@/data/vehicleCapacity";
 
-interface Vehicle {
-  id: string;
-  name: string;
-  vehicle_type: string;
-  pax: number;
-  rate_per_km: number;
-  description: string;
-}
+type Vehicle = CatalogueVehicle;
 
 interface QuotationModalProps {
   open: boolean;
@@ -37,6 +28,8 @@ interface QuotationModalProps {
   days?: number;
   pickup?: unknown;
   dropoff?: unknown;
+  /** Called when the customer agrees to switch a One Way trip to Round Trip. */
+  onSwitchToRoundTrip?: () => void;
 }
 
 // Boot space in liters (petrol/diesel variants, not CNG)
@@ -60,9 +53,12 @@ export const QuotationModal = ({
   days = 1,
   pickup,
   dropoff,
+  onSwitchToRoundTrip,
 }: QuotationModalProps) => {
-  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
-  const [loading, setLoading] = useState(true);
+  // Local catalogue: never depends on the database, so the step never renders empty.
+  const vehicles: readonly Vehicle[] = VEHICLE_CATALOGUE;
+  const loading = false;
+  const [switchFor, setSwitchFor] = useState<Vehicle | null>(null);
   const [expandedInclusions, setExpandedInclusions] = useState<string | null>(null);
   const [showBreakdown, setShowBreakdown] = useState<string | null>(null);
   const [callbackFor, setCallbackFor] = useState<string | null>(null);
@@ -71,29 +67,6 @@ export const QuotationModal = ({
     if (typeof first === "string") return first.slice(0, 300);
     const o = first as { value?: string; address?: string } | undefined;
     return String(o?.value ?? o?.address ?? "").slice(0, 300);
-  };
-
-  useEffect(() => {
-    if (open) {
-      fetchVehicles();
-    }
-  }, [open]);
-
-  const fetchVehicles = async () => {
-    setLoading(true);
-    const { data, error } = await supabase
-      .from('vehicles')
-      .select('*')
-      .order('pax', { ascending: true });
-
-    if (error) {
-      console.error('Error fetching vehicles:', error);
-    } else {
-      // Only genuine database vehicle rows are offered; no virtual/fake IDs
-      // can reach create_public_booking.
-      setVehicles((data || []) as Vehicle[]);
-    }
-    setLoading(false);
   };
 
   const exceedsCapacity = (vehiclePax: number) => adults > vehiclePax;
@@ -122,6 +95,7 @@ export const QuotationModal = ({
       return String(o?.value ?? o?.address ?? "").slice(0, 120);
     };
     for (const v of vehicles) {
+      if (needsRoundTripSwitch(v, serviceType)) continue;
       const quoted = Math.round(getPinned(v.vehicle_type)?.total ?? getBreakdown(v.vehicle_type).total);
       if (!(quoted > 0)) continue;
       trackFunnel("quote_shown", {
@@ -135,7 +109,7 @@ export const QuotationModal = ({
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, vehicles]);
+  }, [open, vehicles, serviceType]);
 
 
   const getVehicleInclusions = (vehicleType: string) => {
@@ -172,18 +146,6 @@ export const QuotationModal = ({
     return baseExclusions;
   };
 
-  const getVehicleImage = (type: string) => {
-    const images: Record<string, string> = {
-      sedan: sedanImage,
-      suv: suvImage,
-      crysta: suvImage,
-      maxi_cab: maxiCabImage,
-    };
-    return images[type] || sedanImage;
-  };
-
-  const getVehicleDisplayName = (vehicleType: string) =>
-    categoryForVehicleType(vehicleType).displayName;
 
   const getServiceLabel = () => {
     const normalizedType = serviceType.toLowerCase().replace(/-/g, '_');
@@ -245,7 +207,7 @@ export const QuotationModal = ({
         {interstate && <InterstateNoticeBanner className="mt-2" pickup={pickup} drop={dropoff} />}
 
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
             {[1, 2, 3].map((i) => (
               <Card key={i} className="p-4">
                 <Skeleton className="w-full h-20 mb-3" />
@@ -256,7 +218,7 @@ export const QuotationModal = ({
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mt-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-4">
             {vehicles.map((vehicle) => {
               const engineBreakdown = getBreakdown(vehicle.vehicle_type);
               const pinned = getPinned(vehicle.vehicle_type);
@@ -282,6 +244,7 @@ export const QuotationModal = ({
               const recommended = category.recommendedPassengers;
               const isOverCapacity = exceedsCapacity(recommended);
               const bootSpace = BOOT_SPACE[vehicle.vehicle_type];
+              const locked = needsRoundTripSwitch(vehicle, serviceType);
 
               return (
                 <Card key={vehicle.id} className={`p-3 sm:p-4 flex flex-col ${isOverCapacity ? 'border-amber-500/50' : 'hover:border-primary/50 transition-colors'}`}>
@@ -291,17 +254,30 @@ export const QuotationModal = ({
                     </div>
                   )}
 
-                  <img
-                    src={getVehicleImage(vehicle.vehicle_type)}
-                    alt={`${getVehicleDisplayName(vehicle.vehicle_type)} taxi for Chennai outstation trip — City Cabs Chennai`}
-                    className="w-full h-20 sm:h-24 object-cover rounded-lg mb-2"
-                    loading="lazy"
-                    decoding="async"
-                    width={200}
-                    height={96}
-                  />
+                  {vehicle.image ? (
+                    <figure className="mb-2">
+                      <img
+                        src={vehicle.image}
+                        alt={`${vehicle.imageCaption?.replace("Pictured: ", "") ?? vehicle.name} — ${vehicle.name} taxi, City Cabs Chennai`}
+                        className="w-full h-20 sm:h-24 object-cover rounded-lg"
+                        loading="lazy"
+                        decoding="async"
+                        width={200}
+                        height={96}
+                      />
+                      <figcaption className="text-[10px] text-muted-foreground mt-0.5">{vehicle.imageCaption}</figcaption>
+                    </figure>
+                  ) : (
+                    <div className="w-full h-20 sm:h-24 rounded-lg mb-2 bg-muted flex items-center justify-center text-center px-2 text-[11px] text-muted-foreground" role="img" aria-label={`Placeholder — no verified image for ${vehicle.name}`}>
+                      Representative image unavailable
+                    </div>
+                  )}
 
-                  <h3 className="text-base sm:text-lg font-bold mb-1">{getVehicleDisplayName(vehicle.vehicle_type)}</h3>
+                  <h3 className="text-base sm:text-lg font-bold mb-0.5">{vehicle.name}</h3>
+                  <p className="text-xs text-muted-foreground mb-1">{vehicle.models}</p>
+                  {vehicle.roundTripOnly && (
+                    <span className="inline-block self-start text-[10px] font-medium px-2 py-0.5 rounded-full bg-primary/10 text-primary mb-1">Round Trip only</span>
+                  )}
 
                   <div className="flex items-center gap-3 text-xs sm:text-sm text-muted-foreground mb-1">
                     <span className="flex items-center gap-1" title="City Cabs recommended booking capacity">
@@ -315,9 +291,12 @@ export const QuotationModal = ({
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] text-muted-foreground mb-2 leading-snug">{category.configurationNote}</p>
+                  <p className="text-[11px] text-muted-foreground mb-2 leading-snug">{vehicle.description}</p>
 
 
+                  {locked ? (
+                    <p className="text-sm font-medium mb-2">Available for Round Trip only. Fare shown after switching.</p>
+                  ) : (<>
                   <div className="mb-1">
                     <span className="text-2xl sm:text-3xl font-bold text-primary">
                       ₹{Math.round(quotedPrice).toLocaleString('en-IN')}
