@@ -326,6 +326,8 @@ export const QuotationModal = ({
                     </CollapsibleContent>
                   </Collapsible>
 
+                  </>)}
+
                   <Collapsible open={isExpanded} onOpenChange={(open) => setExpandedInclusions(open ? vehicle.id : null)}>
                     <CollapsibleTrigger asChild>
                       <Button variant="ghost" size="sm" className="w-full mb-2 text-xs h-8">
@@ -373,15 +375,15 @@ export const QuotationModal = ({
 
                   <Button
                     className="w-full mt-auto text-sm h-9"
-                    onClick={() => onSelectVehicle(vehicle, quotedPrice, breakdown)}
+                    onClick={() => locked ? setSwitchFor(vehicle) : onSelectVehicle(vehicle, quotedPrice, breakdown)}
                   >
-                    Select
+                    {locked ? "Switch to Round Trip" : "Select"}
                   </Button>
                   {callbackFor === vehicle.id ? (
                     <QuoteCallbackForm
                       snapshot={{
                         vehicle: vehicle.vehicle_type,
-                        vehicle_name: getVehicleDisplayName(vehicle.vehicle_type),
+                        vehicle_name: `${vehicle.name} (${vehicle.models})`,
                         quoted_amount: Math.round(quotedPrice),
                         currency: "INR",
                         service_type: serviceType,
@@ -409,6 +411,22 @@ export const QuotationModal = ({
           </div>
         )}
       </DialogContent>
+      <AlertDialog open={!!switchFor} onOpenChange={(o) => !o && setSwitchFor(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{switchFor?.name} is available for Round Trip only</AlertDialogTitle>
+            <AlertDialogDescription>
+              Switch this booking to Round Trip? Your pickup, drop, date, time and passenger details stay as entered, and the fare is recalculated for Round Trip.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Keep One Way</AlertDialogCancel>
+            <AlertDialogAction onClick={() => { setSwitchFor(null); onSwitchToRoundTrip?.(); }}>
+              Switch to Round Trip
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </Dialog>
   );
 };
