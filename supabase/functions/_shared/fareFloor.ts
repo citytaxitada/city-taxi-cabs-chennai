@@ -12,7 +12,9 @@ const ONEWAY_PER_KM: Record<Vehicle, number> = { sedan: 15, suv: 22, crysta: 21,
 const ROUND_PER_KM: Record<Vehicle, number> = { sedan: 14, suv: 18, crysta: 21, tempo: 24 };
 const AIRPORT_MIN: Record<Vehicle, number> = { sedan: 800, suv: 1500, crysta: 1500, tempo: 3500 };
 const LOCAL_MIN: Record<Vehicle, number> = { sedan: 1300, suv: 2000, crysta: 2000, tempo: 3500 };
-export const FLOOR_TOLERANCE = 0.6;
+// 0.9 keeps every owner-pinned corridor fare valid (tightest: Gummidipoondi
+// ₹1,800 vs ₹1,950 formula = 92%) while rejecting meaningful under-pricing.
+export const FLOOR_TOLERANCE = 0.9;
 
 const vehicleOf = (raw: string): Vehicle => {
   const k = (raw || '').toLowerCase();
@@ -50,6 +52,29 @@ async function roadDistanceKm(from: string, to: string): Promise<number | null> 
   }
 }
 
+/** Pure tariff floor for a measured trip (no network). */
+export function computeFloor(service: string, vehicle: string, km: number): number {
+  const v = vehicleOf(vehicle);
+  const s = (service || '').toLowerCase();
+  if (s === 'halfday') return LOCAL_MIN[v];
+  if (s === 'airport_transfer') return AIRPORT_MIN[v];
+  if (s === 'outstation_roundtrip' || s === 'fullday') return Math.round(km * 2 * ROUND_PER_KM[v]);
+  // one-way: per-km on measured distance, never below the 130 km minimum billable for cars
+  const billable = v === 'tempo' ? km * 2 : Math.max(km, 130);
+  return Math.round(billable * ONEWAY_PER_KM[v]);
+}
+
+/** Rejects internally inconsistent fare breakdowns (tampered components). */
+export function isFareConsistent(b: {
+  total_fare: number; base_fare?: number | null; night_surcharge?: number | null;
+  extra_baggage_charge?: number | null; child_seat_charge?: number | null;
+}): boolean {
+  const n = (x: unknown) => Number(x) || 0;
+  const parts = [b.base_fare, b.night_surcharge, b.extra_baggage_charge, b.child_seat_charge].map(n);
+  if (parts.some((x) => x < 0) || !(n(b.total_fare) > 0)) return false;
+  return n(b.total_fare) >= n(b.base_fare);
+}
+
 export interface FloorResult { ok: boolean; floor: number | null; reason?: string }
 
 /** Returns ok=false when the stored fare is below what our tariff allows. */
@@ -72,15 +97,6 @@ export async function checkFareFloor(booking: {
   const km = await roadDistanceKm(placeText(booking.pickup_locations), placeText(booking.dropoff_locations, true));
   if (km == null) return { ok: false, floor: null, reason: 'distance_unavailable' };
 
-  let floor: number;
-  if (service === 'airport_transfer') {
-    floor = Math.max(AIRPORT_MIN[v], km <= 15 ? AIRPORT_MIN[v] : 0);
-  } else if (service === 'outstation_roundtrip' || service === 'fullday') {
-    floor = Math.round(km * 2 * ROUND_PER_KM[v]);
-  } else {
-    // one-way: per-km on measured distance, never below the 130 km minimum billable for cars
-    const billable = v === 'tempo' ? km * 2 : Math.max(km, 130);
-    floor = Math.round(billable * ONEWAY_PER_KM[v]);
-  }
+  const floor = computeFloor(service, v, km);
   return { ok: total >= floor * FLOOR_TOLERANCE, floor };
 }
