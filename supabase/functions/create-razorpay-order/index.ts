@@ -1,7 +1,7 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { z } from 'npm:zod@3';
-import { checkFareFloor } from '../_shared/fareFloor.ts';
+import { checkFareFloor, isFareConsistent } from '../_shared/fareFloor.ts';
 
 const BodySchema = z.object({
   bookingId: z.string().uuid(),
@@ -40,7 +40,7 @@ Deno.serve(async (req) => {
 
     const { data: booking, error } = await supabase
       .from('bookings')
-      .select('id, booking_reference, customer_phone, customer_name, customer_email, total_fare, payment_status, client_submission_token, service_type, special_notes, pickup_locations, dropoff_locations, vehicles(vehicle_type)')
+      .select('id, booking_reference, customer_phone, customer_name, customer_email, total_fare, base_fare, night_surcharge, extra_baggage_charge, child_seat_charge, payment_status, client_submission_token, service_type, special_notes, pickup_locations, dropoff_locations, vehicles(vehicle_type)')
       .eq('id', bookingId)
       .maybeSingle();
 
@@ -79,6 +79,12 @@ Deno.serve(async (req) => {
     if (total <= 0) {
       return new Response(JSON.stringify({ error: 'Booking has no payable amount' }), {
         status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    if (!isFareConsistent(booking as never)) {
+      return new Response(JSON.stringify({ error: 'We need to confirm the fare for this trip before online payment. Your booking is saved and our team will call you shortly.' }), {
+        status: 422, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
 
