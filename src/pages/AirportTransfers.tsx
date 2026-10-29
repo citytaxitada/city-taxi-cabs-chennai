@@ -132,7 +132,7 @@ const AirportTransfers = () => {
     },
     {
       question: "How much is a Gummidipoondi to Chennai Airport (MAA) taxi?",
-      answer: "Gummidipoondi to MAA is 60 km / about 1 hr 30 min via NH-16 and the Chennai Outer Ring Road. Flat sedan ₹1,800 and SUV ₹2,800 — inclusive of NH-16 toll, GST, driver bata and terminal parking. Available 24/7 with flight monitoring on applicable pre-booked trips for Terminal 1 / Terminal 4 (Domestic) and Terminal 2 (International)."
+      answer: "Gummidipoondi to MAA is 60 km / about 1 hr 30 min via NH-16 and the Chennai Outer Ring Road. Flat sedan ₹1,800 and SUV ₹2,800; inclusions are confirmed in your quotation. Available 24/7 with flight monitoring on applicable pre-booked trips for Terminal 1 / Terminal 4 (Domestic) and Terminal 2 (International)."
     },
     {
       question: "Can I book a Kavaraipettai to Chennai Airport taxi?",
@@ -140,7 +140,7 @@ const AirportTransfers = () => {
     },
     {
       question: "How do I book a Ponneri to Chennai Airport transfer?",
-      answer: "Ponneri to Chennai Airport (MAA) is 52 km / 1 hr 10 min via GNT Road / NH-16 and the Outer Ring Road. Flat sedan ₹1,800 and SUV ₹2,700. Pre-booked pickups use stationed-fleet service-area dispatch for LNG College, Ponneri railway station and residential addresses. Book online, WhatsApp +91 84282 97982 or call +91 84282 97982."
+      answer: "Ponneri to Chennai Airport (MAA) is 52 km / 1 hr 10 min via GNT Road / NH-16 and the Outer Ring Road. The fare is confirmed in your quotation at booking. Pre-booked pickups use stationed-fleet service-area dispatch for LNG College, Ponneri railway station and residential addresses. Book online, WhatsApp +91 84282 97982 or call +91 84282 97982."
     },
     {
       question: "Which Chennai Airport terminal will my Gummidipoondi / Kavaraipettai / Ponneri cab drop me at?",
@@ -622,8 +622,7 @@ const AirportTransfers = () => {
                     <td className="p-3 font-semibold">Ponneri</td>
                     <td className="p-3">52 km</td>
                     <td className="p-3">1 hr 10 min</td>
-                    <td className="p-3">₹1,800</td>
-                    <td className="p-3">₹2,700</td>
+                    <td className="p-3" colSpan={2}>Quotation confirmed at booking</td>
                     <td className="p-3">GNT Road → NH-16 → ORR</td>
                   </tr>
                 </tbody>
@@ -648,7 +647,7 @@ const AirportTransfers = () => {
               <Card>
                 <CardContent className="pt-5 space-y-2">
                   <h3 className="font-semibold flex items-center gap-2"><Plane className="w-4 h-4 text-primary" />Ponneri → MAA</h3>
-                  <p className="text-sm text-muted-foreground">GNT Road pickup — Ponneri railway station, LNG College, NGO Nagar and residential addresses are covered through stationed-fleet service-area dispatch. 1 hr 10 min door-to-terminal; sedan ₹1,800 all-inclusive.</p>
+                  <p className="text-sm text-muted-foreground">GNT Road pickup — Ponneri railway station, LNG College, NGO Nagar and residential addresses are covered through stationed-fleet service-area dispatch. 1 hr 10 min door-to-terminal; fare confirmed in your quotation.</p>
                   <a href="tel:+918428297982" className="text-sm text-primary hover:underline inline-flex items-center gap-1">Call for Ponneri pickup <ArrowRight className="w-3 h-3" /></a>
                 </CardContent>
               </Card>
@@ -657,7 +656,7 @@ const AirportTransfers = () => {
             <div className="mt-6 rounded-lg border p-4 bg-background">
               <h3 className="font-semibold mb-2">MAA terminal quick reference (shared for all three towns)</h3>
               <ul className="text-sm space-y-1">
-                <li><strong>Terminal 1 (T1)</strong> — Domestic departures: IndiGo, Air India Express, Akasa Air.</li>
+                <li><strong>Terminal 1 (T1)</strong> — Domestic departures and arrivals.</li>
                 <li><strong>Terminal 2 (T2)</strong> — Anna International Terminal; international departures and arrivals.</li>
                 <li><strong>Terminal 4 (T4)</strong> — Domestic departures and arrivals.</li>
               </ul>
