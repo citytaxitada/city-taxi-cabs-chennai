@@ -622,7 +622,8 @@ const AirportTransfers = () => {
                     <td className="p-3 font-semibold">Ponneri</td>
                     <td className="p-3">52 km</td>
                     <td className="p-3">1 hr 10 min</td>
-                    <td className="p-3" colSpan={2}>Quotation confirmed at booking</td>
+                    <td className="p-3">₹1,600</td>
+                    <td className="p-3">₹2,600</td>
                     <td className="p-3">GNT Road → NH-16 → ORR</td>
                   </tr>
                 </tbody>
@@ -647,7 +648,7 @@ const AirportTransfers = () => {
               <Card>
                 <CardContent className="pt-5 space-y-2">
                   <h3 className="font-semibold flex items-center gap-2"><Plane className="w-4 h-4 text-primary" />Ponneri → MAA</h3>
-                  <p className="text-sm text-muted-foreground">GNT Road pickup — Ponneri railway station, LNG College, NGO Nagar and residential addresses are covered through stationed-fleet service-area dispatch. 1 hr 10 min door-to-terminal; fare confirmed in your quotation.</p>
+                  <p className="text-sm text-muted-foreground">GNT Road pickup — Ponneri railway station, LNG College, NGO Nagar and residential addresses are covered through stationed-fleet service-area dispatch. 1 hr 10 min door-to-terminal; fixed fare sedan ₹1,600 / SUV ₹2,600, inclusive of all charges.</p>
                   <a href="tel:+918428297982" className="text-sm text-primary hover:underline inline-flex items-center gap-1">Call for Ponneri pickup <ArrowRight className="w-3 h-3" /></a>
                 </CardContent>
               </Card>
