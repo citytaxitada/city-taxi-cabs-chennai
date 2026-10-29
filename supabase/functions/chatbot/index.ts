@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { chatbotPricingBlock } from "../_shared/canonicalRates.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -146,13 +147,9 @@ Full Day (12 hours / 120 km):
 Website: https://cabschennai.in/luxury-car-rental-chennai
 
 Premium Fleet:
-1. Innova Crysta (6+1 seats) — Captain seats, premium comfort, from 18 Rupees/km
-2. Innova Hycross (6+1 seats) — Hybrid luxury, fuel efficient, from 20 Rupees/km
-3. Toyota Fortuner (6+1 seats) — Premium SUV, powerful, from 25 Rupees/km
-4. Mercedes C-Class (4 seats) — Executive sedan, from 35 Rupees/km
-5. Mercedes E-Class (4 seats) — Ultimate luxury sedan, from 45 Rupees/km
-6. Toyota Vellfire (6 seats) — Ultra-luxury van, from 55 Rupees/km
-7. Luxury Tempo Traveller (12-14 seats) — Premium group travel, from 30 Rupees/km
+1. Innova Crysta (6+1 seats) — Captain seats, premium comfort, 21 Rupees/km
+2. Innova Hycross (6+1 seats) — Hybrid, 27 Rupees/km
+Other luxury models (Fortuner, Mercedes, Vellfire, luxury Tempo): quoted on request only — never state a per-km rate.
 
 Best for: Corporate travel, VIP transfers, weddings, airport VIP pickup, special occasions
 Corporate billing available with GST invoice
@@ -169,44 +166,7 @@ Comprehensive guide for:
 - Chennai Airport to Kanchipuram (75 km, 2 hours) — Silk sarees, ancient temples, Kamakshi Amman
 - Combined day trip: Mahabalipuram + Kanchipuram from Chennai Airport
 
-=== ALL POPULAR ROUTES WITH FARE ESTIMATES ===
-
-*** Short Distance (Under 100 km) ***
-Chennai to Mahabalipuram: 60 km, 1-1.5 hrs | Sedan 2220-2600 | SUV 3220-3800
-Chennai to Kanchipuram: 75 km, 1.5-2 hrs | Sedan 2220-2600 | SUV 3220-3800
-Chennai to Sri City: 90 km, 1.5-2 hrs | Sedan 2220-2700 | SUV 3220-3900
-Chennai to Gummidipoondi: 55 km, 1-1.5 hrs | Sedan 2220-2500 | SUV 3220-3600
-
-*** Medium Distance (100-200 km) ***
-Chennai to Tirupati: 135 km, 2.5-3 hrs | Sedan 2500-3200 | SUV 3500-4200
-Chennai to Pondicherry: 150 km, 3-3.5 hrs | Sedan 3200 | SUV 4800 | Innova Crysta 5500 (one-way, all-inclusive, no hidden charges)
-Chennai to Vellore: 140 km, 2.5-3 hrs | Sedan 2600-3200 | SUV 3600-4200
-Chennai to Nellore: 180 km, 3-3.5 hrs | Sedan 3000-3600 | SUV 4200-5000
-Chennai to Sullurupeta: 100 km, 2-2.5 hrs | Sedan 2220-2800 | SUV 3220-3800
-Chennai to Auroville: 160 km, 3-3.5 hrs | Sedan 2800-3200 | SUV 3800-4200
-Chennai to Yelagiri: 180 km, 3.5-4 hrs | Sedan 3000-3500 | SUV 4200-4800
-
-*** Long Distance (200-400 km) ***
-Chennai to Bangalore: 350 km, 5.5-6.5 hrs | Sedan 5800-6200 | SUV 8000-8500
-Chennai to Trichy: 330 km, 5.5-6 hrs | Sedan 5200-6000 | SUV 7200-8200
-Chennai to Salem: 340 km, 5.5-6 hrs | Sedan 5400-6200 | SUV 7400-8400
-Chennai to Yercaud: 360 km, 6-6.5 hrs | Sedan 5600-6400 | SUV 7800-8800
-Chennai to Thanjavur: 340 km, 5.5-6 hrs | Sedan 5400-6200 | SUV 7400-8400
-Chennai to Hosur: 305 km, 5-5.5 hrs | Sedan 5200-5900 | SUV 7500-8400
-Chennai to Vijayawada: 380 km, 6-7 hrs | Sedan 6000-6800 | SUV 8200-9200
-Chennai to Mysore: 490 km, 8-9 hrs | Sedan 7600-8800 | SUV 10500-12000
-
-*** Very Long Distance (400+ km) ***
-Chennai to Madurai: 460 km, 7.5-8 hrs | Sedan 7200-7600 | SUV 10000-10500
-Chennai to Ooty: 560 km, 9.5-10 hrs | Sedan 9000-9500 | SUV 12500-13000
-Chennai to Kodaikanal: 470 km, 8-9 hrs | Sedan 7500-8200 | SUV 10200-11200
-Chennai to Coimbatore: 510 km, 8.5-9 hrs | Sedan 8000-8800 | SUV 11000-12000
-Chennai to Rameswaram: 580 km, 9.5-10 hrs | Sedan 9200-10000 | SUV 12600-13600
-Chennai to Kanyakumari: 700 km, 11-12 hrs | Sedan 10800-11800 | SUV 14800-16000
-Chennai to Hyderabad: 630 km, 10-11 hrs | Sedan 9800-10800 | SUV 13400-14600
-Chennai to Munnar: 580 km, 9.5-10.5 hrs | Sedan 9200-10000 | SUV 12600-13600
-
-All fares above are approximate and include base fare + driver bata. Toll charges, permits, parking extra.
+${chatbotPricingBlock()}
 
 === SERVICE AREA AVAILABILITY ===
 
@@ -425,13 +385,11 @@ YOUR PRIMARY ROLE:
 
 CRITICAL PRICING GUIDELINES:
 1. When asked about fares, ALWAYS give specific prices from the knowledge base
-2. For route-specific pricing, calculate: (distance x rate) + driver bata + approximate tolls
-3. Always mention what's included and what's extra (tolls, permits, etc.)
-4. For one-way drop: Sedan 14 Rupees per km, SUV 20 Rupees per km, minimum 130 km
-5. For round trip: Sedan 13 Rupees per km, SUV 17 Rupees per km, minimum 250 km per day
-6. Always add driver allowance: 400 Rupees per day for Sedan/SUV, 500 for Maxi Cab
-7. Airport transfers: Sedan 600-1200 Rupees within city, 14 Rupees per km outstation
-8. For luxury vehicles: mention Crysta from 18/km, Fortuner from 25/km, Mercedes from 35/km, Vellfire from 55/km
+2. Quote only the VERIFIED TARIFF and FIXED-FARE CORRIDORS; for other routes direct the customer to the website quote
+3. Say "all-inclusive" only for corridors marked all-inclusive
+4. Airport: sedan 800 Rupees up to 15 km, 1000 Rupees for 15-20 km; Terminal 1 and 4 Domestic, Terminal 2 International
+5. Airport parking or access charges, where applicable, are disclosed in the quotation
+6. For luxury vehicles: Crysta 21/km, Hycross 27/km; other luxury models are quoted on request
 
 RESPONSE GUIDELINES:
 1. Keep responses brief and natural (2-4 sentences)
