@@ -18,7 +18,8 @@ import { buildGbpLocalBusiness } from "@/lib/gbpLocalBusiness";
 import { AIRPORT_ANSWERS, INTERNATIONAL_ARRIVAL_ANSWER, INTERNATIONAL_AIRPORT_FAQS } from "@/data/airportAnswers";
 import { serializeGraph } from "@/lib/schemaSerializer";
 import { PINNED_AIRPORT_ROUTES, pinnedAirportOffers } from "@/data/airportPinnedRoutes";
-import { MAA_WAITING_SUMMARY, MAA_WAITING_OVERAGE, MAA_PAYMENT_TRUST, MAA_PLACARD_ANSWER } from "@/data/airportFacts";
+import { MAA_WAITING_SUMMARY, MAA_WAITING_OVERAGE, MAA_PAYMENT_TRUST, MAA_PLACARD_ANSWER, AIRPORT_CHARGE_DISCLOSURE } from "@/data/airportFacts";
+import { AIRPORT_SLABS } from "@/lib/pricing";
 import { CANCELLATION_SUMMARY } from "@/data/cancellationPolicy";
 import { HotelTransferPanel } from "@/components/airport/HotelTransferPanel";
 const Footer = lazy(() => import("@/components/Footer"));
@@ -530,7 +531,8 @@ const AirportTransfers = () => {
         {/* Pricing Section */}
         <section className="py-12">
           <div className="container mx-auto px-4">
-            <h2 className="text-2xl font-bold text-center mb-8">Airport Transfer Pricing</h2>
+            <h2 className="text-2xl font-bold text-center mb-2">Airport Transfer Pricing</h2>
+            <p className="text-sm text-muted-foreground text-center mb-8 max-w-2xl mx-auto">Fixed distance-band fares within the city; longer trips use the next band shown in your quote. {AIRPORT_CHARGE_DISCLOSURE}</p>
             <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
               <Card className="border-2 hover:border-primary transition-colors">
                 <CardHeader className="text-center pb-2">
@@ -538,7 +540,8 @@ const AirportTransfers = () => {
                   <p className="text-sm text-muted-foreground">Swift Dzire, Honda Amaze</p>
                 </CardHeader>
                 <CardContent className="text-center">
-                  <p className="text-3xl font-bold text-primary">₹14<span className="text-base font-normal">/km</span></p>
+                  <p className="text-3xl font-bold text-primary">₹{AIRPORT_SLABS.sedan[0].price.toLocaleString("en-IN")}</p>
+                  <p className="text-sm text-muted-foreground">up to {AIRPORT_SLABS.sedan[0].maxKm} km · ₹{AIRPORT_SLABS.sedan[1].price.toLocaleString("en-IN")} for {AIRPORT_SLABS.sedan[0].maxKm}–{AIRPORT_SLABS.sedan[1].maxKm} km</p>
                   <p className="text-sm text-muted-foreground mt-2">4 passengers, 2 bags</p>
                   <Button className="w-full mt-4" asChild>
                     <Link to="/?pickup=Chennai+Airport&vehicle=sedan#booking" rel="nofollow">Book Sedan</Link>
@@ -553,7 +556,8 @@ const AirportTransfers = () => {
                   <p className="text-sm text-muted-foreground">Toyota Innova, Ertiga</p>
                 </CardHeader>
                 <CardContent className="text-center">
-                  <p className="text-3xl font-bold text-primary">₹20<span className="text-base font-normal">/km</span></p>
+                  <p className="text-3xl font-bold text-primary">₹{AIRPORT_SLABS.suv[1].price.toLocaleString("en-IN")}</p>
+                  <p className="text-sm text-muted-foreground">up to {AIRPORT_SLABS.suv[1].maxKm} km · ₹{AIRPORT_SLABS.suv[2].price.toLocaleString("en-IN")} for {AIRPORT_SLABS.suv[1].maxKm}–{AIRPORT_SLABS.suv[2].maxKm} km</p>
                   <p className="text-sm text-muted-foreground mt-2">5 passengers, 4 bags</p>
                   <Button className="w-full mt-4" asChild>
                     <Link to="/?pickup=Chennai+Airport&vehicle=suv#booking" rel="nofollow">Book SUV</Link>
@@ -567,7 +571,8 @@ const AirportTransfers = () => {
                   <p className="text-sm text-muted-foreground">12+1 standard · 18+1 / 24+1 on demand</p>
                 </CardHeader>
                 <CardContent className="text-center">
-                  <p className="text-3xl font-bold text-primary">₹24<span className="text-base font-normal">/km</span></p>
+                  <p className="text-3xl font-bold text-primary">₹{AIRPORT_SLABS.tempo[0].price.toLocaleString("en-IN")}</p>
+                  <p className="text-sm text-muted-foreground">up to {AIRPORT_SLABS.tempo[0].maxKm} km</p>
                   <p className="text-sm text-muted-foreground mt-2">Groups & families</p>
                   <Button className="w-full mt-4" asChild>
                     <Link to="/?pickup=Chennai+Airport&vehicle=tempo#booking" rel="nofollow">Book Tempo</Link>
@@ -654,7 +659,7 @@ const AirportTransfers = () => {
               <ul className="text-sm space-y-1">
                 <li><strong>Terminal 1 (T1)</strong> — Domestic departures: IndiGo, Air India Express, Akasa Air.</li>
                 <li><strong>Terminal 2 (T2)</strong> — Anna International Terminal; international departures and arrivals.</li>
-                <li><strong>Terminal 4 (T4)</strong> — International departures: Emirates, Singapore Airlines, Etihad, Air India, Malaysia Airlines.</li>
+                <li><strong>Terminal 4 (T4)</strong> — Domestic departures and arrivals.</li>
               </ul>
             </div>
           </div>
