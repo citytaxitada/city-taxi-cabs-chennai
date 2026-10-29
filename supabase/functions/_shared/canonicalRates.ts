@@ -1,0 +1,118 @@
+// Deno-safe mirror of the approved tariff and airport facts for edge functions.
+// Edge functions cannot import from src/ (Vite aliases, React assets), so the
+// values live here and src/lib/__tests__/edgeCanonicalSync.test.ts fails the
+// build if any value drifts from src/lib/pricing.ts, src/data/canonicalFacts.ts,
+// src/data/premiumVehicleTariff2026.ts or src/data/airportFacts.ts.
+// Never add a fare here that is not in those sources.
+
+export const EDGE_RATES = {
+  oneWay: { sedan: 15, suv: 22, crysta: 21, tempo: 24 },
+  roundTrip: { sedan: 14, suv: 18, crysta: 21, tempo: 24 },
+  hycrossPerKm: 27,
+  oneWayMinKm: 130,
+  roundTripMinKmPerDay: 250,
+} as const;
+
+/** First two sedan airport slabs (src/lib/pricing.ts AIRPORT_SLABS). */
+export const EDGE_AIRPORT_SLABS = [
+  { maxKm: 15, sedan: 800 },
+  { maxKm: 20, sedan: 1000 },
+] as const;
+export const EDGE_AIRPORT_SUV_FROM = 1500;
+
+export const EDGE_TERMINALS = {
+  T1: "Domestic",
+  T2: "International",
+  T4: "Domestic",
+} as const;
+
+export const EDGE_AIRPORT_CHARGE_DISCLOSURE =
+  "Any applicable airport parking, entry or other access charge will be disclosed in the quotation where applicable.";
+
+export interface EdgeCorridor {
+  id: string;
+  label: string;
+  km: number;
+  sedan?: number;
+  suv?: number;
+  /** True only when the route is in ALL_INCLUSIVE_ROUTES. */
+  allInclusive: boolean;
+}
+
+/** Owner-pinned corridors (src/data/canonicalFacts.ts PUBLISHED_PINS). */
+export const EDGE_CORRIDORS: EdgeCorridor[] = [
+  { id: "CHENNAI_PONDICHERRY", label: "Chennai to Pondicherry", km: 150, sedan: 3200, suv: 4800, allInclusive: true },
+  { id: "CHENNAI_AIRPORT_SRI_CITY", label: "Chennai Airport (MAA) to Sri City", km: 90, sedan: 3000, suv: 4500, allInclusive: true },
+  { id: "CHENNAI_BANGALORE", label: "Chennai to Bengaluru", km: 330, sedan: 6500, suv: 9500, allInclusive: true },
+  { id: "CHENNAI_AIRPORT_TIRUPATI", label: "Chennai Airport (MAA) to Tirupati", km: 160, sedan: 3500, suv: 5800, allInclusive: true },
+  { id: "CHENNAI_TIRUPATI", label: "Chennai city to Tirupati", km: 160, suv: 5800, allInclusive: false },
+  { id: "GUMMIDIPOONDI_CHENNAI", label: "Chennai to Gummidipoondi", km: 60, sedan: 1800, suv: 2800, allInclusive: false },
+  { id: "SULLURUPETA_CHENNAI_CENTRAL", label: "Sullurupeta to Chennai Central", km: 85, sedan: 3500, suv: 4500, allInclusive: true },
+];
+
+const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+
+export function corridorLine(c: EdgeCorridor): string {
+  const parts = [`${c.label}: ${c.km} km`];
+  if (c.sedan) parts.push(`Sedan ${inr(c.sedan)}`);
+  if (c.suv) parts.push(`SUV ${inr(c.suv)}`);
+  const note = c.allInclusive
+    ? "fixed one-way fare, all-inclusive"
+    : "fixed one-way fare; inclusions confirmed in the quotation";
+  return `${parts.join(" | ")} (${note})`;
+}
+
+/** Text block injected into the chatbot system prompt. */
+export function chatbotPricingBlock(): string {
+  const r = EDGE_RATES;
+  return `=== VERIFIED TARIFF (only quote these numbers) ===
+Outstation one-way: Sedan ${r.oneWay.sedan} Rupees/km, SUV ${r.oneWay.suv} Rupees/km (minimum ${r.oneWayMinKm} km). Tempo Traveller one-way is billed as a round trip.
+Round trip: Sedan ${r.roundTrip.sedan} Rupees/km, SUV ${r.roundTrip.suv} Rupees/km, Innova Crysta ${r.roundTrip.crysta} Rupees/km, Innova Hycross ${r.hycrossPerKm} Rupees/km, Tempo Traveller ${r.roundTrip.tempo} Rupees/km (minimum ${r.roundTripMinKmPerDay} km per day).
+Chennai Airport transfers (sedan): ${EDGE_AIRPORT_SLABS[0].sedan} Rupees up to ${EDGE_AIRPORT_SLABS[0].maxKm} km, ${EDGE_AIRPORT_SLABS[1].sedan} Rupees for ${EDGE_AIRPORT_SLABS[0].maxKm}-${EDGE_AIRPORT_SLABS[1].maxKm} km; SUV from ${EDGE_AIRPORT_SUV_FROM} Rupees. Longer distances use the quote.
+Airport terminals: Terminal 1 and Terminal 4 are Domestic; Terminal 2 is International.
+${EDGE_AIRPORT_CHARGE_DISCLOSURE}
+
+=== FIXED-FARE CORRIDORS (owner-confirmed) ===
+${EDGE_CORRIDORS.map(corridorLine).join("\n")}
+For any route not listed above, do not state a fare: say the exact fare is shown in the website quote or by calling +91 84282 97982. On per-km trips, tolls, state permits and parking are billed at actuals and shown in the quote.`;
+}
+
+/** WhatsApp auto-reply for price / rate / fare / quote messages. */
+export function whatsappFareReply(): string {
+  const r = EDGE_RATES;
+  return `💰 *City Cabs Chennai - Fare Rates*
+
+*Outstation per km:*
+🚗 Sedan: ₹${r.oneWay.sedan}/km one-way · ₹${r.roundTrip.sedan}/km round trip
+🚙 SUV: ₹${r.oneWay.suv}/km one-way · ₹${r.roundTrip.suv}/km round trip
+🚐 Tempo Traveller: ₹${r.roundTrip.tempo}/km
+
+*Chennai Airport (sedan):* ${inr(EDGE_AIRPORT_SLABS[0].sedan)} up to ${EDGE_AIRPORT_SLABS[0].maxKm} km · ${inr(EDGE_AIRPORT_SLABS[1].sedan)} for ${EDGE_AIRPORT_SLABS[0].maxKm}–${EDGE_AIRPORT_SLABS[1].maxKm} km
+
+Tolls, permits and parking on per-km trips are shown in your quote.
+
+For exact quote, please share:
+📍 Pickup location
+📍 Drop location
+📅 Date & Time
+
+Visit: https://cabschennai.in`;
+}
+
+/** WhatsApp auto-reply for airport messages. */
+export function whatsappAirportReply(): string {
+  return `✈️ *Airport Transfer Service*
+
+Pre-booked pickup & drop at Chennai International Airport (MAA), serviced 24/7 subject to booking confirmation.
+
+📍 Terminal 1 & Terminal 4: Domestic
+📍 Terminal 2: International
+💰 Sedan from ${inr(EDGE_AIRPORT_SLABS[0].sedan)} (up to ${EDGE_AIRPORT_SLABS[0].maxKm} km), ${inr(EDGE_AIRPORT_SLABS[1].sedan)} for ${EDGE_AIRPORT_SLABS[0].maxKm}–${EDGE_AIRPORT_SLABS[1].maxKm} km
+
+• Flight monitoring for applicable pre-booked bookings
+• Meet & Greet on request
+${EDGE_AIRPORT_CHARGE_DISCLOSURE}
+
+Book now: https://cabschennai.in
+📞 +91 8428297982`;
+}
