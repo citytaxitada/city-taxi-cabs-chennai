@@ -84,14 +84,15 @@ BEGIN
   END IF;
 
   -- Duplicate guard: same phone + method + pickup/drop within 10 minutes returns the existing lead.
-  SELECT l.id, l.lead_reference INTO v_existing FROM public.leads l
+  SELECT l.id INTO v_existing FROM public.leads l
    WHERE l.phone = v_phone AND l.contact_method = v_method
      AND coalesce(l.pickup,'') = coalesce(left(payload->>'pickup',300),'')
      AND coalesce(l.drop_location,'') = coalesce(left(payload->>'drop',300),'')
      AND l.created_at > now() - interval '10 minutes'
    ORDER BY l.created_at DESC LIMIT 1;
   IF FOUND THEN
-    id := v_existing.id; lead_reference := v_existing.lead_reference; notification_token := NULL; duplicate := true;
+    -- Never disclose the existing lead's id or reference to an anonymous caller.
+    id := NULL; lead_reference := NULL; notification_token := NULL; duplicate := true;
     RETURN NEXT; RETURN;
   END IF;
 
