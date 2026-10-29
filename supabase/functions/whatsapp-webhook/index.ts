@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import { whatsappFareReply, whatsappAirportReply } from "../_shared/canonicalRates.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -172,41 +173,11 @@ Reply with your pickup location and destination for a quick quote!`;
   }
 
   if (lowerMessage.includes("price") || lowerMessage.includes("rate") || lowerMessage.includes("fare") || lowerMessage.includes("quote")) {
-    return `💰 *City Cabs Chennai - Fare Rates*
-
-*Per KM Rates:*
-🚗 Sedan: ₹12/km
-🚙 SUV: ₹15/km
-🚐 Maxi Cab: ₹22/km
-
-*Additional Charges:*
-• Driver Bata: ₹400/day
-• Night Surcharge (10PM-6AM): 10%
-
-For exact quote, please share:
-📍 Pickup location
-📍 Drop location
-📅 Date & Time
-
-Visit: https://cabschennai.in`;
+    return whatsappFareReply();
   }
 
   if (lowerMessage.includes("airport")) {
-    return `✈️ *Airport Transfer Service*
-
-We provide 24/7 airport pickup & drop service at Chennai International Airport (MAA).
-
-*Features:*
-• Flight tracking
-• Meet & Greet
-• Free waiting time
-• Clean, AC vehicles
-
-📍 Terminal 1 & Terminal 4 coverage
-🕐 24/7 availability
-
-Book now: https://cabschennai.in
-📞 +91 8428297982`;
+    return whatsappAirportReply();
   }
 
   if (lowerMessage.includes("cancel") || lowerMessage.includes("refund")) {
