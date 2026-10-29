@@ -88,7 +88,7 @@ Policy / legal:
 
 *** AIRPORT / RAILWAY STATION TRANSFER PRICING (Fixed Slabs) ***
 Sedan slabs:
-- 0-10 km: 700 | 0-15 km: 800 | 0-20 km: 1000 | 0-25 km: 1200 | 0-30 km: 1300
+- 0-15 km: 800 | 0-20 km: 1000 | 0-25 km: 1200 | 0-30 km: 1300
 - 0-35 km: 1500 | 0-40 km: 1500 | 0-45 km: 1600 | 0-50 km: 1700
 - 0-55 km: 1800 | 0-60 km: 1900 | 0-75-120 km: 2100-2300 Rupees
 SUV slabs:
@@ -100,7 +100,7 @@ Minimum airport fare: Sedan 800, SUV 1500.
 Chennai Airport to Outstation (40+ km, per-km):
 - Sedan: 15 Rupees per kilometer
 - SUV: 22 Rupees per kilometer
-- Maxi Cab: 28 Rupees per kilometer
+- Tempo Traveller: 24 Rupees per kilometer
 
 Night Surcharge: 10% extra between 10 PM to 6 AM
 
@@ -113,7 +113,7 @@ Sedan (Swift Dzire, Hyundai Aura):
 SUV (Innova, Ertiga):
 - Rate: 22 Rupees per kilometer
 - Minimum: 130 km billing = 3300 Rupees (includes return fuel)
-- Driver Allowance: 700 Rupees per day extra
+- Driver Allowance: 600 Rupees per day extra
 
 Maxi Cab / Tempo Traveller (12-14 seater):
 - Rate: 24 Rupees per kilometer
@@ -194,24 +194,23 @@ Visit https://cabschennai.in/locations for all localities.
    - Models: Maruti Swift Dzire, Ciaz, Fronx, Toyota Etios, Yaris, Taisor, Glanza, Hyundai Aura, Xcent, Verna, Honda Amaze, City, Tata Zest, Indigo
    - Boot space: 378 litres
    - Best for: 2-4 passengers with light luggage
-   - Rate: 14 Rupees/km one-way, 13 Rupees/km round trip
+   - Rate: 15 Rupees/km one-way, 14 Rupees/km round trip
 
 2. SUV (6+1 Seater):
    - Models: Toyota Innova, Crysta, Hyrider, Hycross, Mahindra Xylo, Marazzo, XUV300
    - Boot space: 300 litres
    - Best for: Families, groups up to 6
-   - Rate: 20 Rupees/km one-way, 17 Rupees/km round trip
+   - Rate: 22 Rupees/km one-way, 18 Rupees/km round trip
 
 3. MAXI CAB (12-14 Seater):
    - Models: Force Tempo Traveller, Urbania
    - Boot space: 500 litres
    - Best for: Large groups, weddings, corporate events
-   - Rate: 20-28 Rupees/km, 7600 Rupees minimum
+   - Rate: 24 Rupees/km, billed as a round trip (minimum 250 km per day)
 
 === CHENNAI AIRPORT PICKUP INFO ===
-- Driver waits at Airport Arrivals exit with name board
-- Free waiting for international flight delays
-- 30 minutes free waiting after flight lands
+- Pre-booked pickup follows the current airport instructions for West MLCP; name board on request. PRM and senior citizens may be picked up at the Arrival Kerb
+- Free waiting: 30 minutes for domestic and 60 minutes for international arrivals, from actual landing time
 - Driver contact shared via WhatsApp before pickup
 - Clean, sanitized vehicle ready
 - Water bottles and mobile charger available
