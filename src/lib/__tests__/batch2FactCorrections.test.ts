@@ -11,7 +11,7 @@ const whatsapp = read("supabase/functions/whatsapp-webhook/index.ts");
 
 describe("Batch 2 fact corrections", () => {
   it("Gummidipoondi ↔ Chennai/Airport are not canonical all-inclusive routes", () => {
-    const list = ALL_INCLUSIVE_ROUTES as readonly string[];
+    const list = [...(ALL_INCLUSIVE_ROUTES as ReadonlySet<string>)];
     expect(list).not.toContain("GUMMIDIPOONDI_CHENNAI");
     expect(list).not.toContain("GUMMIDIPOONDI_AIRPORT");
   });
