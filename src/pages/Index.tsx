@@ -19,6 +19,7 @@ const BookingFlowStrip = lazy(() => import("@/components/home/BookingFlowStrip")
 const Services = lazy(() => import("@/components/Services"));
 const ServiceCoverage = lazy(() => import("@/components/ServiceCoverage"));
 const HomepageServiceOverview = lazy(() => import("@/components/home/HomepageServiceOverview"));
+const GoogleReviewsBlock = lazy(() => import("@/components/home/GoogleReviewsBlock"));
 const PopularRoutes = lazy(() => import("@/components/PopularRoutes"));
 const AboutSection = lazy(() => import("@/components/AboutSection"));
 const FAQ = lazy(() => import("@/components/FAQ"));
@@ -256,6 +257,11 @@ const Index = () => {
           <div className="cv-auto">
             <Suspense fallback={<SectionLoader />}>
               <HomepageServiceOverview />
+            </Suspense>
+          </div>
+          <div className="cv-auto">
+            <Suspense fallback={<SectionLoader />}>
+              <GoogleReviewsBlock />
             </Suspense>
           </div>
           <div className="cv-auto">
