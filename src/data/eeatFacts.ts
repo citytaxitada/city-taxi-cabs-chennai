@@ -70,7 +70,7 @@ export const eeatFacts: EEATFacts = {
     "Yellow-board commercial registration with Tamil Nadu RTO",
     "GST registration 33AAGFC... (India)",
   ],
-  googleBusinessProfile: "https://maps.google.com/?cid=13392160875195607514",
+  googleBusinessProfile: "https://www.google.com/search?q=City+Cabs+Chennai",
   awards: [],
   memberships: [],
   safetySops: [],

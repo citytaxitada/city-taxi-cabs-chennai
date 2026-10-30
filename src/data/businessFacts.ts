@@ -154,7 +154,7 @@ export const businessFacts: BusinessFacts = {
     "https://www.instagram.com/citycabsoutstation/",
     "https://www.linkedin.com/in/city-taxi-461053227/",
     "https://www.youtube.com/@taxitrends",
-    "https://maps.google.com/?cid=13392160875195607514",
+    "https://www.google.com/search?q=City+Cabs+Chennai",
     "https://www.citytaxi.co.in",
   ],
   lastVerified: "2026-10-04",

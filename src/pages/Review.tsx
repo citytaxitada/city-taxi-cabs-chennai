@@ -13,8 +13,8 @@ import SEOHead from "@/components/SEOHead";
  * NoIndex: this page exists for conversion only, not for organic discovery.
  */
 const GBP_REVIEW_URL =
-  "https://search.google.com/local/writereview?placeid=ChIJ_____CityCabsChennai_____";
-// NOTE: Replace placeid with the real GBP Place ID once available.
+  "https://www.google.com/search?q=City+Cabs+Chennai";
+// Opens the City Cabs Chennai Google listing (same link as the header icon).
 // Until then, the manual fallback below works and the auto-redirect is delayed
 // so visitors can still tap through.
 
