@@ -22,7 +22,7 @@ export const siteConfig = {
     "https://www.instagram.com/citycabsoutstation/",
     "https://www.linkedin.com/in/city-taxi-461053227/",
     "https://www.youtube.com/@taxitrends",
-    "https://maps.google.com/?cid=13392160875195607514"
+    "https://www.google.com/search?q=City+Cabs+Chennai"
   ],
   // Stable Author identity for BlogPosting schema (E-E-A-T signal).
   // Always emit the same @id across articles so AI crawlers (GPTBot,
