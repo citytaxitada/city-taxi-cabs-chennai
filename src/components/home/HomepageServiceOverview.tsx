@@ -118,7 +118,8 @@ const HomepageServiceOverview = () => (
           <p className="text-xs text-muted-foreground mt-2">
             Sedan and SUV one-way trips have a {ONEWAY_RATES.sedan.minBillableKm} km minimum; round trips have a{" "}
             {ROUNDTRIP_RATES.sedan.minKmPerDay} km/day minimum. Tolls, permits and parking are billed at actuals
-            unless a route is marked all-inclusive below.
+            on per-km trips. Fixed-fare routes marked all-inclusive cover them; inclusions on other fixed-fare
+            routes are confirmed in your quotation.
           </p>
           <div className="flex flex-wrap gap-x-4 mt-2 text-sm font-semibold">
             <Link to="/one-way-cab-chennai" className="text-primary hover:underline">One-way cab fares</Link>
@@ -144,7 +145,7 @@ const HomepageServiceOverview = () => (
                   <th scope="row" className="py-1 font-normal">
                     <Link to={r.to} className="text-primary hover:underline">{r.label}</Link>
                   </th>
-                  <td className="py-1 text-muted-foreground whitespace-nowrap">{inr(r.sedan)}{r.allInclusive ? " (all-inclusive)" : " + tolls/permits at actuals"}</td>
+                  <td className="py-1 text-muted-foreground whitespace-nowrap">{inr(r.sedan)}{r.allInclusive ? " (all-inclusive)" : ""}</td>
                   <td className="py-1 text-muted-foreground whitespace-nowrap">{r.km ? `${r.km} km` : "—"}</td>
                 </tr>
               ))}
