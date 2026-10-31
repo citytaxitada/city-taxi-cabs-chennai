@@ -33,11 +33,11 @@ const corridorRows = CORRIDORS.flatMap((c) => {
 const sriCityOffice = businessFacts.branches.find((b) => b.role === "branch");
 const hq = businessFacts.headquarters;
 
-const RATE_ROWS: Array<{ key: keyof typeof ONEWAY_RATES; label: string; oneWay: string }> = [
-  { key: "sedan", label: "Sedan", oneWay: `${inr(ONEWAY_RATES.sedan.perKm)}/km` },
-  { key: "suv", label: "SUV", oneWay: `${inr(ONEWAY_RATES.suv.perKm)}/km` },
-  { key: "crysta", label: "Innova Crysta", oneWay: `${inr(ONEWAY_RATES.crysta.perKm)}/km (${ONEWAY_RATES.crysta.minBillableKm} km min)` },
-  { key: "tempo", label: "Tempo Traveller", oneWay: "Billed as round trip" },
+const RATE_ROWS: Array<{ key: keyof typeof ONEWAY_RATES; label: string; oneWay: string; roundTrip: string }> = [
+  { key: "sedan", label: "Sedan", oneWay: `${inr(ONEWAY_RATES.sedan.perKm)}/km`, roundTrip: `${inr(ROUNDTRIP_RATES.sedan.perKm)}/km` },
+  { key: "suv", label: "SUV", oneWay: `${inr(ONEWAY_RATES.suv.perKm)}/km`, roundTrip: `${inr(ROUNDTRIP_RATES.suv.perKm)}/km` },
+  { key: "crysta", label: "Innova Crysta", oneWay: "Round trip only", roundTrip: `${inr(ROUNDTRIP_RATES.crysta.perKm)}/km (${ROUNDTRIP_RATES.crysta.minKmPerDay} km min)` },
+  { key: "tempo", label: "Tempo Traveller", oneWay: "Billed as round trip", roundTrip: `${inr(ROUNDTRIP_RATES.tempo.perKm)}/km` },
 ];
 
 const HomepageServiceOverview = () => (
@@ -110,7 +110,7 @@ const HomepageServiceOverview = () => (
                 <tr key={r.key} className="border-b border-border/50">
                   <th scope="row" className="py-1 font-normal text-foreground">{r.label}</th>
                   <td className="py-1">{r.oneWay}</td>
-                  <td className="py-1">{inr(ROUNDTRIP_RATES[r.key].perKm)}/km</td>
+                  <td className="py-1">{r.roundTrip}</td>
                 </tr>
               ))}
             </tbody>
@@ -118,7 +118,7 @@ const HomepageServiceOverview = () => (
           <p className="text-xs text-muted-foreground mt-2">
             Sedan and SUV one-way trips have a {ONEWAY_RATES.sedan.minBillableKm} km minimum; round trips have a{" "}
             {ROUNDTRIP_RATES.sedan.minKmPerDay} km/day minimum. Tolls, permits and parking are billed at actuals
-            except on published fixed-fare routes.
+            unless a route is marked all-inclusive below.
           </p>
           <div className="flex flex-wrap gap-x-4 mt-2 text-sm font-semibold">
             <Link to="/one-way-cab-chennai" className="text-primary hover:underline">One-way cab fares</Link>
