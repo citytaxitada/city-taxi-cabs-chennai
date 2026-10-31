@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { businessFacts } from "@/data/businessFacts";
-import { eeatFacts } from "@/data/eeatFacts";
 import { CANCELLATION_SUMMARY } from "@/data/cancellationPolicy";
 import { serializeGraph } from "@/lib/schemaSerializer";
 import { MAA_WAITING_POLICY } from "@/data/airportFacts";
