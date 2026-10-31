@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { businessFacts } from "@/data/businessFacts";
 import { VEHICLE_CATALOGUE } from "@/data/vehicleCatalogue";
 import { ONEWAY_RATES, ROUNDTRIP_RATES } from "@/lib/pricing";
-import { PUBLISHED_PINS, PUBLISHED_DISTANCES } from "@/data/canonicalFacts";
+import { PUBLISHED_PINS, PUBLISHED_DISTANCES, ALL_INCLUSIVE_ROUTES } from "@/data/canonicalFacts";
 import {
   MAA_TERMINAL_SUMMARY,
   MAA_FLIGHT_MONITORING,
@@ -27,7 +27,7 @@ const CORRIDORS: Array<{ id: string; label: string; to: string }> = [
 const corridorRows = CORRIDORS.flatMap((c) => {
   const sedan = PUBLISHED_PINS[c.id]?.sedan?.fare;
   if (!sedan) return [];
-  return [{ ...c, sedan, km: PUBLISHED_DISTANCES[c.id] }];
+  return [{ ...c, sedan, km: PUBLISHED_DISTANCES[c.id], allInclusive: ALL_INCLUSIVE_ROUTES.has(c.id) }];
 });
 
 const sriCityOffice = businessFacts.branches.find((b) => b.role === "branch");
@@ -144,7 +144,7 @@ const HomepageServiceOverview = () => (
                   <th scope="row" className="py-1 font-normal">
                     <Link to={r.to} className="text-primary hover:underline">{r.label}</Link>
                   </th>
-                  <td className="py-1 text-muted-foreground whitespace-nowrap">{inr(r.sedan)}</td>
+                  <td className="py-1 text-muted-foreground whitespace-nowrap">{inr(r.sedan)}{r.allInclusive ? " (all-inclusive)" : " + tolls/permits at actuals"}</td>
                   <td className="py-1 text-muted-foreground whitespace-nowrap">{r.km ? `${r.km} km` : "—"}</td>
                 </tr>
               ))}
