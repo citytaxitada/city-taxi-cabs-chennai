@@ -4,6 +4,7 @@ import { businessFacts } from "@/data/businessFacts";
 import { eeatFacts } from "@/data/eeatFacts";
 import { CANCELLATION_SUMMARY } from "@/data/cancellationPolicy";
 import { serializeGraph } from "@/lib/schemaSerializer";
+import { MAA_WAITING_POLICY } from "@/data/airportFacts";
 
 /**
  * Homepage pre-booking FAQs — reviewer-grouped by category.
@@ -32,7 +33,7 @@ export const HOMEPAGE_PRE_BOOKING_FAQS: Array<{
     items: [
       {
         question: "Do you monitor flight delays for airport pickups?",
-        answer: `Yes — flight monitoring is available for applicable pre-booked airport bookings via the flight number you provide, and dispatch is scheduled against your confirmed landing time. We include ${eeatFacts.flightTrackingFreeWaitMin} minutes of free waiting after wheels-down (domestic) and 90 minutes (international) at no extra charge.`,
+        answer: `Yes — flight monitoring is available for applicable pre-booked airport bookings via the flight number you provide, and dispatch is scheduled against your confirmed landing time. We include ${MAA_WAITING_POLICY.domesticFreeWaitMin} minutes of free waiting after wheels-down (domestic) and ${MAA_WAITING_POLICY.internationalFreeWaitMin} minutes (international) at no extra charge.`,
       },
       {
         question: "Will the driver wait if my flight is delayed?",
