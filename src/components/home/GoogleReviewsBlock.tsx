@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Star, ExternalLink } from "lucide-react";
 import { GOOGLE_REVIEWS } from "@/data/googleReviews";
 import { GOOGLE_RATING_LABEL } from "@/config/ratingConfig";
@@ -24,6 +25,35 @@ const Stars = ({ n }: { n: number }) => (
   </div>
 );
 
+const initials = (name: string) =>
+  name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]!.toUpperCase()).join("");
+
+/** Profile photo with an initial-letter fallback when missing or failing to load. */
+const Avatar = ({ name, src }: { name: string; src?: string }) => {
+  const [failed, setFailed] = useState(!src);
+  if (failed) {
+    return (
+      <span
+        aria-hidden="true"
+        className="w-10 h-10 shrink-0 rounded-full bg-primary/10 text-primary font-semibold text-sm flex items-center justify-center"
+      >
+        {initials(name)}
+      </span>
+    );
+  }
+  return (
+    <img
+      src={src}
+      alt=""
+      width={40}
+      height={40}
+      loading="lazy"
+      onError={() => setFailed(true)}
+      className="w-10 h-10 shrink-0 rounded-full object-cover"
+    />
+  );
+};
+
 const GoogleReviewsBlock = () => (
   <section aria-labelledby="google-reviews-heading" className="py-8">
     <div className="container">
@@ -38,7 +68,7 @@ const GoogleReviewsBlock = () => (
         {GOOGLE_REVIEWS.map((r) => (
           <li key={r.name} className="rounded-lg border bg-card p-4 flex flex-col gap-3">
             <div className="flex items-center gap-3">
-              <img src={r.avatar} alt="" width={40} height={40} loading="lazy" className="w-10 h-10 rounded-full object-cover" />
+              <Avatar name={r.name} src={r.avatar} />
               <div className="flex-1 min-w-0">
                 <p className="font-semibold truncate">{r.name}</p>
                 <p className="text-xs text-muted-foreground">{r.localGuide ? "Local Guide · " : ""}{r.month}</p>

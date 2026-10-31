@@ -33,14 +33,23 @@ const corridorRows = CORRIDORS.flatMap((c) => {
 const sriCityOffice = businessFacts.branches.find((b) => b.role === "branch");
 const hq = businessFacts.headquarters;
 
+const RATE_ROWS: Array<{ key: keyof typeof ONEWAY_RATES; label: string; oneWay: string }> = [
+  { key: "sedan", label: "Sedan", oneWay: `${inr(ONEWAY_RATES.sedan.perKm)}/km` },
+  { key: "suv", label: "SUV", oneWay: `${inr(ONEWAY_RATES.suv.perKm)}/km` },
+  { key: "crysta", label: "Innova Crysta", oneWay: `${inr(ONEWAY_RATES.crysta.perKm)}/km (${ONEWAY_RATES.crysta.minBillableKm} km min)` },
+  { key: "tempo", label: "Tempo Traveller", oneWay: "Billed as round trip" },
+];
+
 const HomepageServiceOverview = () => (
   <section aria-labelledby="home-overview-title" className="py-10 bg-background">
     <div className="container px-4">
       <h2 id="home-overview-title" className="text-2xl md:text-3xl font-bold mb-2">
         City Cabs Chennai at a glance
       </h2>
-      <p className="text-muted-foreground max-w-3xl mb-6">
-        {businessFacts.brandName} has offered pre-booked taxi services since {businessFacts.founded}.{" "}
+      <p id="home-overview-summary" className="text-muted-foreground max-w-3xl mb-6">
+        {businessFacts.brandName} is a Chennai taxi company offering pre-booked airport transfers,
+        one-way and round-trip outstation cabs since {businessFacts.founded}, with offices in{" "}
+        {hq.locality}, {hq.city}{sriCityOffice ? ` and ${sriCityOffice.locality}` : ""}.{" "}
         {businessFacts.hoursOfOperation}
       </p>
 
@@ -87,30 +96,60 @@ const HomepageServiceOverview = () => (
 
         <article>
           <h3 className="text-lg font-semibold mb-2">One-way and round-trip outstation</h3>
-          <ul className="text-sm text-muted-foreground space-y-1.5 list-disc pl-5">
-            <li>Sedan: {inr(ONEWAY_RATES.sedan.perKm)}/km one-way, {inr(ROUNDTRIP_RATES.sedan.perKm)}/km round trip.</li>
-            <li>SUV: {inr(ONEWAY_RATES.suv.perKm)}/km one-way, {inr(ROUNDTRIP_RATES.suv.perKm)}/km round trip.</li>
-            <li>One-way trips bill only the outward journey.</li>
-          </ul>
+          <table className="w-full text-sm">
+            <caption className="sr-only">Outstation per-km base rates by vehicle</caption>
+            <thead>
+              <tr className="text-left border-b">
+                <th scope="col" className="py-1 font-medium">Vehicle</th>
+                <th scope="col" className="py-1 font-medium">One-way</th>
+                <th scope="col" className="py-1 font-medium">Round trip</th>
+              </tr>
+            </thead>
+            <tbody className="text-muted-foreground">
+              {RATE_ROWS.map((r) => (
+                <tr key={r.key} className="border-b border-border/50">
+                  <th scope="row" className="py-1 font-normal text-foreground">{r.label}</th>
+                  <td className="py-1">{r.oneWay}</td>
+                  <td className="py-1">{inr(ROUNDTRIP_RATES[r.key].perKm)}/km</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="text-xs text-muted-foreground mt-2">
+            Sedan and SUV one-way trips have a {ONEWAY_RATES.sedan.minBillableKm} km minimum; round trips have a{" "}
+            {ROUNDTRIP_RATES.sedan.minKmPerDay} km/day minimum. Tolls, permits and parking are billed at actuals
+            except on published fixed-fare routes.
+          </p>
           <div className="flex flex-wrap gap-x-4 mt-2 text-sm font-semibold">
-            <Link to="/one-way-cab-chennai" className="text-primary hover:underline">One-way cabs</Link>
-            <Link to="/outstation-taxi-chennai" className="text-primary hover:underline">Outstation taxi</Link>
-            <Link to="/tariff" className="text-primary hover:underline">Full tariff</Link>
+            <Link to="/one-way-cab-chennai" className="text-primary hover:underline">One-way cab fares</Link>
+            <Link to="/outstation-taxi-chennai" className="text-primary hover:underline">Outstation taxi from Chennai</Link>
+            <Link to="/tariff" className="text-primary hover:underline">Full tariff and charges</Link>
           </div>
         </article>
 
         <article>
           <h3 className="text-lg font-semibold mb-2">Fixed-fare corridors (sedan)</h3>
-          <ul className="text-sm space-y-1.5">
-            {corridorRows.map((r) => (
-              <li key={r.id} className="flex justify-between gap-3">
-                <Link to={r.to} className="text-primary hover:underline">{r.label}</Link>
-                <span className="text-muted-foreground whitespace-nowrap">
-                  {inr(r.sedan)}{r.km ? ` · ${r.km} km` : ""}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <table className="w-full text-sm">
+            <caption className="sr-only">Published fixed sedan fares and distances</caption>
+            <thead>
+              <tr className="text-left border-b">
+                <th scope="col" className="py-1 font-medium">Route</th>
+                <th scope="col" className="py-1 font-medium">Sedan fare</th>
+                <th scope="col" className="py-1 font-medium">Distance</th>
+              </tr>
+            </thead>
+            <tbody>
+              {corridorRows.map((r) => (
+                <tr key={r.id} className="border-b border-border/50">
+                  <th scope="row" className="py-1 font-normal">
+                    <Link to={r.to} className="text-primary hover:underline">{r.label}</Link>
+                  </th>
+                  <td className="py-1 text-muted-foreground whitespace-nowrap">{inr(r.sedan)}</td>
+                  <td className="py-1 text-muted-foreground whitespace-nowrap">{r.km ? `${r.km} km` : "—"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </article>
 
         <article>
@@ -132,7 +171,7 @@ const HomepageServiceOverview = () => (
               <li key={v.id}>
                 <span className="font-medium">{v.name}</span>{" "}
                 <span className="text-muted-foreground">
-                  — {v.models}; up to {v.pax} passengers{v.roundTripOnly ? "; round trip only" : ""}.
+                  — {v.models}; up to {v.pax} passengers, excluding the driver{v.roundTripOnly ? "; round trip only" : ""}.
                 </span>
               </li>
             ))}

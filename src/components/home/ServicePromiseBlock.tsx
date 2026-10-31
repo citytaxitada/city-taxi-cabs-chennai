@@ -101,7 +101,7 @@ const ServicePromiseBlock = () => (
           <p className="mt-4 text-xs text-muted-foreground">
             Full policies: <Link to="/cancellation-policy" className="text-primary hover:underline">Cancellation</Link>
             {" · "}
-            <Link to="/terms" className="text-primary hover:underline">Terms</Link>
+            <Link to="/terms-conditions" className="text-primary hover:underline">Terms</Link>
             {" · "}
             <Link to="/refund-policy" className="text-primary hover:underline">Refunds</Link>
           </p>
