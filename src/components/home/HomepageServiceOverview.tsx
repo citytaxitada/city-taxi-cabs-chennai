@@ -171,7 +171,7 @@ const HomepageServiceOverview = () => (
               <li key={v.id}>
                 <span className="font-medium">{v.name}</span>{" "}
                 <span className="text-muted-foreground">
-                  — {v.models}; up to {v.pax} passengers{v.roundTripOnly ? "; round trip only" : ""}.
+                  — {v.models}; up to {v.pax} passengers, excluding the driver{v.roundTripOnly ? "; round trip only" : ""}.
                 </span>
               </li>
             ))}
