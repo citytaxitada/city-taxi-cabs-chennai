@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { businessFacts } from "@/data/businessFacts";
 import { VEHICLE_CATALOGUE } from "@/data/vehicleCatalogue";
 import { ONEWAY_RATES, ROUNDTRIP_RATES } from "@/lib/pricing";
-import { PUBLISHED_PINS, PUBLISHED_DISTANCES } from "@/data/canonicalFacts";
+import { PUBLISHED_PINS, PUBLISHED_DISTANCES, ALL_INCLUSIVE_ROUTES } from "@/data/canonicalFacts";
 import {
   MAA_TERMINAL_SUMMARY,
   MAA_FLIGHT_MONITORING,
@@ -27,17 +27,17 @@ const CORRIDORS: Array<{ id: string; label: string; to: string }> = [
 const corridorRows = CORRIDORS.flatMap((c) => {
   const sedan = PUBLISHED_PINS[c.id]?.sedan?.fare;
   if (!sedan) return [];
-  return [{ ...c, sedan, km: PUBLISHED_DISTANCES[c.id] }];
+  return [{ ...c, sedan, km: PUBLISHED_DISTANCES[c.id], allInclusive: ALL_INCLUSIVE_ROUTES.has(c.id) }];
 });
 
 const sriCityOffice = businessFacts.branches.find((b) => b.role === "branch");
 const hq = businessFacts.headquarters;
 
-const RATE_ROWS: Array<{ key: keyof typeof ONEWAY_RATES; label: string; oneWay: string }> = [
-  { key: "sedan", label: "Sedan", oneWay: `${inr(ONEWAY_RATES.sedan.perKm)}/km` },
-  { key: "suv", label: "SUV", oneWay: `${inr(ONEWAY_RATES.suv.perKm)}/km` },
-  { key: "crysta", label: "Innova Crysta", oneWay: `${inr(ONEWAY_RATES.crysta.perKm)}/km (${ONEWAY_RATES.crysta.minBillableKm} km min)` },
-  { key: "tempo", label: "Tempo Traveller", oneWay: "Billed as round trip" },
+const RATE_ROWS: Array<{ key: keyof typeof ONEWAY_RATES; label: string; oneWay: string; roundTrip: string }> = [
+  { key: "sedan", label: "Sedan", oneWay: `${inr(ONEWAY_RATES.sedan.perKm)}/km`, roundTrip: `${inr(ROUNDTRIP_RATES.sedan.perKm)}/km` },
+  { key: "suv", label: "SUV", oneWay: `${inr(ONEWAY_RATES.suv.perKm)}/km`, roundTrip: `${inr(ROUNDTRIP_RATES.suv.perKm)}/km` },
+  { key: "crysta", label: "Innova Crysta", oneWay: "Round trip only", roundTrip: `${inr(ROUNDTRIP_RATES.crysta.perKm)}/km (${ROUNDTRIP_RATES.crysta.minKmPerDay} km min)` },
+  { key: "tempo", label: "Tempo Traveller", oneWay: "Billed as round trip", roundTrip: `${inr(ROUNDTRIP_RATES.tempo.perKm)}/km` },
 ];
 
 const HomepageServiceOverview = () => (
@@ -110,7 +110,7 @@ const HomepageServiceOverview = () => (
                 <tr key={r.key} className="border-b border-border/50">
                   <th scope="row" className="py-1 font-normal text-foreground">{r.label}</th>
                   <td className="py-1">{r.oneWay}</td>
-                  <td className="py-1">{inr(ROUNDTRIP_RATES[r.key].perKm)}/km</td>
+                  <td className="py-1">{r.roundTrip}</td>
                 </tr>
               ))}
             </tbody>
@@ -118,7 +118,8 @@ const HomepageServiceOverview = () => (
           <p className="text-xs text-muted-foreground mt-2">
             Sedan and SUV one-way trips have a {ONEWAY_RATES.sedan.minBillableKm} km minimum; round trips have a{" "}
             {ROUNDTRIP_RATES.sedan.minKmPerDay} km/day minimum. Tolls, permits and parking are billed at actuals
-            except on published fixed-fare routes.
+            on per-km trips. Fixed-fare routes marked all-inclusive cover them; inclusions on other fixed-fare
+            routes are confirmed in your quotation.
           </p>
           <div className="flex flex-wrap gap-x-4 mt-2 text-sm font-semibold">
             <Link to="/one-way-cab-chennai" className="text-primary hover:underline">One-way cab fares</Link>
@@ -144,7 +145,7 @@ const HomepageServiceOverview = () => (
                   <th scope="row" className="py-1 font-normal">
                     <Link to={r.to} className="text-primary hover:underline">{r.label}</Link>
                   </th>
-                  <td className="py-1 text-muted-foreground whitespace-nowrap">{inr(r.sedan)}</td>
+                  <td className="py-1 text-muted-foreground whitespace-nowrap">{inr(r.sedan)}{r.allInclusive ? " (all-inclusive)" : ""}</td>
                   <td className="py-1 text-muted-foreground whitespace-nowrap">{r.km ? `${r.km} km` : "—"}</td>
                 </tr>
               ))}
