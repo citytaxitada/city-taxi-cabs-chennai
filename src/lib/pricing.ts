@@ -107,6 +107,21 @@ export const LOCAL_PACKAGES: Record<string, Record<GenericVehicle, number>> = {
   "12hr-120km":{ sedan: 3300, suv: 4700, tempo: 7000 },
 };
 
+// Owner-confirmed local package progression beyond 12 hr / 120 km (sedan/SUV
+// only — no Tempo step is confirmed). Each package level adds 1 hr AND 10 km;
+// exceeding either limit advances one level, never two for the same level.
+export const LOCAL_PACKAGE_STEP: Record<"sedan" | "suv", number> = { sedan: 250, suv: 350 };
+
+export const resolveLocalPackageProgression = (
+  vehicle: "sedan" | "suv",
+  hours: number,
+  km: number,
+): { levels: number; hours: number; km: number; price: number } => {
+  const base = LOCAL_PACKAGES["12hr-120km"][vehicle];
+  const levels = Math.max(0, Math.ceil(hours - 12), Math.ceil((km - 120) / 10));
+  return { levels, hours: 12 + levels, km: 120 + levels * 10, price: base + levels * LOCAL_PACKAGE_STEP[vehicle] };
+};
+
 // ─── Types ─────────────────────────────────────────────────────────────────
 export interface LineItem { label: string; value: string; }
 
