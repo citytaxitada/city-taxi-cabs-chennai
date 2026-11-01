@@ -381,7 +381,7 @@ export const BookingForm = ({
         child_seat_charge: priceBreakdown.childSeat,
         total_fare: finalPrice,
         payment_method: paymentChoice === "cash" ? "cash" : "online",
-        special_notes: notes.trim() || undefined,
+        special_notes: combinedNotes || undefined,
         attribution: { ...attributionPayload("web_booking"), ...(tripDetails?.routeId ? { route_id: String(tripDetails.routeId) } : {}) },
         client_submission_token: submissionTokenRef.current
       };
