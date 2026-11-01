@@ -9,7 +9,9 @@ import SocialShare from "@/components/SocialShare";
 import SEOHead from "@/components/SEOHead";
 import { buildFleetItemList } from "@/data/fleetSchemas";
 import InterstateNoticeBanner from "@/components/InterstateNoticeBanner";
-import { ONEWAY_RATES, ROUNDTRIP_RATES, LOCAL_PACKAGES, AIRPORT_SLABS, calculateFare, type FareVehicle } from "@/lib/pricing";
+import { ONEWAY_RATES, ROUNDTRIP_RATES, LOCAL_PACKAGES, LOCAL_PACKAGE_STEP, resolveLocalPackageProgression, AIRPORT_SLABS, calculateFare, type FareVehicle } from "@/lib/pricing";
+import { FLEET_CATEGORIES } from "@/data/vehicleCapacity";
+import { CANCELLATION_SUMMARY } from "@/data/cancellationPolicy";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -163,6 +165,16 @@ const localPackagePricing = Object.entries(LOCAL_PACKAGES).map(([key, p]) => {
   };
 });
 
+const localFullDay = (["sedan", "suv"] as const).map((id) => ({
+  id,
+  label: id === "sedan" ? "Sedan" : "SUV",
+  models: FLEET_CATEGORIES[id].models.slice(0, 3).join(" / ") + " or similar",
+  pax: FLEET_CATEGORIES[id].recommendedPassengers,
+  base: LOCAL_PACKAGES["12hr-120km"][id],
+  next: resolveLocalPackageProgression(id, 13, 130).price,
+  step: LOCAL_PACKAGE_STEP[id],
+}));
+
 // Popular routes — pinned rows show owner-published fixed fares from
 // PUBLISHED_PINS (canonicalFacts.ts); unpinned rows derive from calculateFare().
 // Distances match allRoutes.ts / PUBLISHED_DISTANCES — never a hand-typed km.
@@ -290,9 +302,14 @@ const Tariff = () => {
         `Chennai Airport sedan transfer starts at ${airportMin} (0-${AIRPORT_SLABS.sedan[0].maxKm} km). SUV starts at ${inr(AIRPORT_SLABS.suv[0].price)}. Innova Crysta city airport transfer is ${inr(CRYSTA_TARIFF_2026.airportTransfer)} and Toyota Hycross ${inr(HYCROSS_TARIFF_2026.airportTransfer)}. Night surcharge (10%) applies between 10 PM - 6 AM.`,
     },
     {
-      question: "What is included in the Local Chennai 8-hour package?",
+      question: "How much is a full-day local car rental in Chennai?",
       answer:
-        `Half Day: 6 hours / 60 km at ${inr(LOCAL_PACKAGES["6hr-60km"].sedan)} (Sedan). Full Day: 12 hours / 120 km at ${inr(LOCAL_PACKAGES["12hr-120km"].sedan)}. Extra hours ₹150/hr, extra km ${inr(ONEWAY_RATES.sedan.perKm)}-${inr(ONEWAY_RATES.suv.perKm)}/km. Toll, parking, and driver allowance are included.`,
+        `The 12 hours / 120 km package is ${inr(LOCAL_PACKAGES["12hr-120km"].sedan)} (Sedan) or ${inr(LOCAL_PACKAGES["12hr-120km"].suv)} (SUV). The next package, 13 hours / 130 km, is ${inr(resolveLocalPackageProgression("sedan", 13, 130).price)} (Sedan) or ${inr(resolveLocalPackageProgression("suv", 13, 130).price)} (SUV) — each further level adds ${inr(LOCAL_PACKAGE_STEP.sedan)} (Sedan) or ${inr(LOCAL_PACKAGE_STEP.suv)} (SUV) for one more hour and 10 km.`,
+    },
+    {
+      question: "How is the next local package level charged?",
+      answer:
+        "The next package level applies whenever either the included hours or the included kilometres are exceeded. Going over both within the same level is charged as one level only. No additional driver bata is charged on local packages; airport pickup or access charges, parking and applicable entry fees are additional at actual cost. Local packages are for city travel — outstation trips use the per-km tariff.",
     },
     {
       question: "Are toll charges included in the cab fare?",
@@ -322,7 +339,7 @@ const Tariff = () => {
     {
       question: "What is the cancellation policy for cab bookings?",
       answer:
-        "Free cancellation up to 6 hours before pickup. 25% charge for 3-6 hours, 50% within 3 hours. No-show is charged 100%. Modifications are free up to 24 hours before pickup.",
+        CANCELLATION_SUMMARY,
     },
     {
       question: "Can I book a round trip cab for multiple days?",
@@ -550,8 +567,8 @@ const Tariff = () => {
       {
         "@type": "Service",
         "@id": "https://cabschennai.in/tariff#local-chennai",
-        name: "Local Chennai Cab Package",
-        description: "Half day (6 hrs / 60 km) and Full day (12 hrs / 120 km) packages for city travel",
+        name: "Local Chennai Car Rental Packages",
+        description: `Hourly local car rental with driver in Chennai, 4 hr / 40 km to 12 hr / 120 km; sedan 13 hr / 130 km ${inr(resolveLocalPackageProgression("sedan", 13, 130).price)}, SUV ${inr(resolveLocalPackageProgression("suv", 13, 130).price)}`,
         provider: { "@id": "https://cabschennai.in#organization" },
         offers: {
           "@type": "Offer",
@@ -991,55 +1008,80 @@ const Tariff = () => {
             </CardContent>
           </Card>
 
-          {/* Local Package Table */}
+          {/* Local Chennai car rental packages — every ₹ from LOCAL_PACKAGES / LOCAL_PACKAGE_STEP */}
           <Card className="mb-8" id="local-chennai">
             <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
-              <CardTitle className="flex items-center gap-2">
+              <CardTitle as="h2" className="flex items-center gap-2">
                 <Clock className="h-6 w-6 text-primary" />
-                Local Chennai Package Tariff
+                Local Chennai Car Rental Packages
               </CardTitle>
             </CardHeader>
-            <CardContent className="p-6">
-              <p className="text-muted-foreground mb-4 text-justify">
-                Flexible packages for city travel, shopping, business meetings, and Chennai sightseeing.
+            <CardContent className="p-6 space-y-6">
+              <p className="text-muted-foreground">
+                Hourly car rental in Chennai with a driver: each package includes a set number of hours and kilometres for city travel, business meetings, shopping and sightseeing. No additional driver bata is charged on these local packages.
               </p>
 
-              <div className="overflow-x-auto">
-                <Table aria-label="Local Package Pricing Table">
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead scope="col" className="font-semibold">
-                        Package
-                      </TableHead>
-                      <TableHead scope="col" className="font-semibold">
-                        Sedan (4)
-                      </TableHead>
-                      <TableHead scope="col" className="font-semibold">
-                        SUV (6/7)
-                      </TableHead>
-                      <TableHead scope="col" className="font-semibold">
-                        Tempo (12)
-                      </TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {localPackagePricing.map((item, index) => (
-                      <TableRow key={index}>
-                        <TableCell className="font-medium">{item.package}</TableCell>
-                        <TableCell className="text-primary font-semibold">{item.sedan}</TableCell>
-                        <TableCell className="text-primary font-semibold">{item.suv}</TableCell>
-                        <TableCell className="text-primary font-semibold">{item.tempo}</TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
+              <section aria-labelledby="local-full-day">
+                <h3 id="local-full-day" className="text-xl font-semibold mb-3">Local Full-Day Car Rental in Chennai</h3>
+                <div className="grid gap-4 md:grid-cols-2">
+                  {localFullDay.map((v) => (
+                    <div key={v.id} className="rounded-lg border p-4">
+                      <h4 className="font-semibold text-lg">{v.label}</h4>
+                      <p className="text-sm text-muted-foreground mb-3">{v.models} · up to {v.pax} passengers, excluding the driver</p>
+                      <dl className="space-y-2">
+                        <div className="flex justify-between gap-4"><dt>12 hours / 120 km</dt><dd className="text-primary font-semibold">{inr(v.base)}</dd></div>
+                        <div className="flex justify-between gap-4"><dt>13 hours / 130 km</dt><dd className="text-primary font-semibold">{inr(v.next)}</dd></div>
+                      </dl>
+                      <p className="text-sm text-muted-foreground mt-3">
+                        The 13 hr / 130 km fare is the next package price — each further package level adds {inr(v.step)} and covers one more hour and 10 km.
+                      </p>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-4 p-4 bg-muted/50 rounded-lg text-sm space-y-2" role="note">
+                  <p><strong>How the package progresses:</strong> the next package level is charged whenever either the included time or the included distance is exceeded. Time and distance limits apply together, so going over both within the same level is charged as one level only.</p>
+                  <p><strong>Driver bata:</strong> not charged on local packages.</p>
+                  <p><strong>Airport pickup, parking and entry charges:</strong> airport pickup or access charges, parking (for example at shopping malls or Marina Beach) and tourist-spot entry fees are additional at actual cost where they apply. They depend on the location and are not included in the package price.</p>
+                </div>
+              </section>
 
-              <div className="mt-4 p-4 bg-muted/50 rounded-lg">
-                <p className="text-sm">
-                  <strong>Extra charges:</strong> Extra hour ₹250/hr | Extra km ₹25 Sedan - Extra hour ₹350/hr | Extra km ₹35 SUV. Either extra hour/extra km any one will be consider for billing (whichever is higher)
+              <section aria-labelledby="local-half-day">
+                <h3 id="local-half-day" className="text-xl font-semibold mb-3">Local Half-Day Taxi and Cab Packages</h3>
+                <div className="overflow-x-auto">
+                  <Table aria-label="Local Chennai car rental package fares">
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead scope="col" className="font-semibold">Package</TableHead>
+                        <TableHead scope="col" className="font-semibold">Sedan (4)</TableHead>
+                        <TableHead scope="col" className="font-semibold">SUV (6)</TableHead>
+                        <TableHead scope="col" className="font-semibold">Tempo (12)</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {localPackagePricing.map((item) => (
+                        <TableRow key={item.package}>
+                          <TableCell className="font-medium">{item.package}</TableCell>
+                          <TableCell className="text-primary font-semibold">{item.sedan}</TableCell>
+                          <TableCell className="text-primary font-semibold">{item.suv}</TableCell>
+                          <TableCell className="text-primary font-semibold">{item.tempo}</TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </div>
+              </section>
+
+              <section aria-labelledby="local-sightseeing">
+                <h3 id="local-sightseeing" className="text-xl font-semibold mb-2">Chennai Local Sightseeing and City Tour Cabs</h3>
+                <p className="text-muted-foreground">
+                  A full-day package suits a Chennai city tour cab — temples, Marina Beach, museums and shopping in one booking — and also works as a business travel cab for multiple meetings. Local packages are for travel within Chennai; for trips out of the city see our{" "}
+                  <Link to="/outstation-taxi-chennai" className="text-primary underline">outstation taxi fares</Link> or the{" "}
+                  <Link to="/one-way-cab-chennai" className="text-primary underline">one-way drop cab service</Link>. For Chennai Airport pickup and drop to your hotel or home, see{" "}
+                  <Link to="/airport-transfers" className="text-primary underline">airport transfers</Link>. Browse all{" "}
+                  <Link to="/services" className="text-primary underline">car rental services with driver</Link> or{" "}
+                  <Link to="/cab-booking-chennai" className="text-primary underline">book a cab online</Link>.
                 </p>
-              </div>
+              </section>
             </CardContent>
           </Card>
 
