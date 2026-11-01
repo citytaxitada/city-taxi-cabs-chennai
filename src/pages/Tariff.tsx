@@ -1011,11 +1011,9 @@ const Tariff = () => {
           {/* Local Chennai car rental packages — every ₹ from LOCAL_PACKAGES / LOCAL_PACKAGE_STEP */}
           <Card className="mb-8" id="local-chennai">
             <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
-              <CardTitle asChild>
-                <h2 className="flex items-center gap-2 text-2xl font-semibold">
-                  <Clock className="h-6 w-6 text-primary" />
-                  Local Chennai Car Rental Packages
-                </h2>
+              <CardTitle as="h2" className="flex items-center gap-2">
+                <Clock className="h-6 w-6 text-primary" />
+                Local Chennai Car Rental Packages
               </CardTitle>
             </CardHeader>
             <CardContent className="p-6 space-y-6">
