@@ -336,9 +336,31 @@ export const BookingForm = ({
         "halfday": "halfday"
       };
 
+      // Catalogue ids (e.g. "cat-sedan") are not database ids: look up the
+      // matching vehicles row by vehicle_type so the booking keeps the choice.
+      const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+      let resolvedVehicleId: string | null = UUID_RE.test(String(selectedVehicle?.id ?? '')) ? selectedVehicle.id : null;
+      if (!resolvedVehicleId && selectedVehicle?.vehicle_type) {
+        try {
+          const { data: vRow } = await supabase
+            .from('vehicles')
+            .select('id')
+            .eq('vehicle_type', selectedVehicle.vehicle_type)
+            .limit(1)
+            .maybeSingle();
+          if (vRow?.id && UUID_RE.test(String(vRow.id))) resolvedVehicleId = vRow.id;
+        } catch (e) {
+          console.warn('⚠️ [BOOKING] Vehicle id lookup failed; recording choice in notes', e);
+        }
+      }
+      const vehicleLabel = selectedVehicle
+        ? `Vehicle chosen: ${selectedVehicle.name ?? selectedVehicle.vehicle_type}${selectedVehicle.vehicle_type ? ` (${selectedVehicle.vehicle_type})` : ''}`
+        : '';
+      const combinedNotes = [vehicleLabel, notes.trim()].filter(Boolean).join(' | ');
+
       const bookingPayload = {
         service_type: (serviceTypeMap[tripDetails.serviceType] || tripDetails.serviceType),
-        vehicle_id: /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(selectedVehicle?.id ?? '')) ? selectedVehicle.id : null,
+        vehicle_id: resolvedVehicleId,
         pickup_locations: tripDetails.pickupLocations,
         dropoff_locations: tripDetails.dropoffLocations,
         pickup_date: tripDetails.pickupDate,
@@ -359,7 +381,7 @@ export const BookingForm = ({
         child_seat_charge: priceBreakdown.childSeat,
         total_fare: finalPrice,
         payment_method: paymentChoice === "cash" ? "cash" : "online",
-        special_notes: notes.trim() || undefined,
+        special_notes: combinedNotes || undefined,
         attribution: { ...attributionPayload("web_booking"), ...(tripDetails?.routeId ? { route_id: String(tripDetails.routeId) } : {}) },
         client_submission_token: submissionTokenRef.current
       };
