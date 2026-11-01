@@ -339,7 +339,7 @@ const Tariff = () => {
     {
       question: "What is the cancellation policy for cab bookings?",
       answer:
-        "Free cancellation up to 6 hours before pickup. 25% charge for 3-6 hours, 50% within 3 hours. No-show is charged 100%. Modifications are free up to 24 hours before pickup.",
+        CANCELLATION_SUMMARY,
     },
     {
       question: "Can I book a round trip cab for multiple days?",
