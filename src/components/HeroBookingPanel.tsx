@@ -469,6 +469,7 @@ const HeroBookingPanel = () => {
                     </SelectItem>)}
                 </SelectContent>
               </Select>
+              <p className="mt-1.5 text-xs text-muted-foreground" data-testid="local-limit-notice">{LOCAL_BOOKING_LIMIT_NOTICE}</p>
             </div>}
 
           {/* Locations Grid */}

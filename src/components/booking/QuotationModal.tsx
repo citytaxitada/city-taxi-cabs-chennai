@@ -7,7 +7,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { VEHICLE_CATALOGUE, needsRoundTripSwitch, type CatalogueVehicle } from "@/data/vehicleCatalogue";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Skeleton } from "@/components/ui/skeleton";
-import { calculateFare, isInterstateTrip, type FareBreakdown } from "@/lib/pricing";
+import { calculateFare, isInterstateTrip, LOCAL_BOOKING_LIMIT_NOTICE, type FareBreakdown } from "@/lib/pricing";
 import { pinnedFareFor } from "@/lib/pinnedFare";
 import { InterstateNoticeBanner } from "@/components/InterstateNoticeBanner";
 import { trackFunnel } from "@/lib/funnelTelemetry";
@@ -202,6 +202,9 @@ export const QuotationModal = ({
               <p className="font-bold">{getServiceLabel()}</p>
             </div>
           </div>
+          {(serviceType === "local-cab" || serviceType === "local_cab") && (
+            <p className="mt-2 text-xs text-muted-foreground text-center" data-testid="local-limit-notice">{LOCAL_BOOKING_LIMIT_NOTICE}</p>
+          )}
         </DialogHeader>
 
         {interstate && <InterstateNoticeBanner className="mt-2" pickup={pickup} drop={dropoff} />}
