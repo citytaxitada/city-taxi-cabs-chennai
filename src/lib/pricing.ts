@@ -112,6 +112,11 @@ export const LOCAL_PACKAGES: Record<string, Record<GenericVehicle, number>> = {
 // exceeding either limit advances one level, never two for the same level.
 export const LOCAL_PACKAGE_STEP: Record<"sedan" | "suv", number> = { sedan: 250, suv: 350 };
 
+/** Owner-approved notice: the online booking form never extends past 12 hr / 120 km;
+ *  excess usage is calculated and confirmed manually by operations. */
+export const LOCAL_BOOKING_LIMIT_NOTICE =
+  "Bookings include up to 12 hours and 120 km. If either limit is exceeded, additional usage will be calculated separately according to the applicable tariff and confirmed by our operations team.";
+
 export const resolveLocalPackageProgression = (
   vehicle: "sedan" | "suv",
   hours: number,

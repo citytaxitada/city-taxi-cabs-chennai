@@ -1,3 +1,4 @@
+import { LOCAL_BOOKING_LIMIT_NOTICE } from "@/lib/pricing";
 import { useState, lazy, Suspense, useMemo, useCallback, memo, useEffect } from "react";
 import { useGoogleMaps } from "@/hooks/useGoogleMaps";
 import { useLocation } from "react-router-dom";
@@ -469,6 +470,7 @@ const HeroBookingPanel = () => {
                     </SelectItem>)}
                 </SelectContent>
               </Select>
+              <p className="mt-1.5 text-xs text-muted-foreground" data-testid="local-limit-notice">{LOCAL_BOOKING_LIMIT_NOTICE}</p>
             </div>}
 
           {/* Locations Grid */}
