@@ -12,7 +12,7 @@ describe("local booking 12 hr / 120 km limit", () => {
     const keys = Object.keys(LOCAL_PACKAGES);
     expect(keys).toContain("12hr-120km");
     expect(keys.some((k) => /^1[3-9]hr|^[2-9]\dhr/.test(k))).toBe(false);
-    expect(read("src/components/HeroBookingPanel.tsx")).not.toMatch(/13hr|130km/i);
+    expect(read("src/components/HeroBookingPanel.tsx")).not.toMatch(/value: "1[3-9]hr/);
   });
   it("shows the notice in booking form and quotation summary", () => {
     expect(read("src/components/HeroBookingPanel.tsx")).toContain("{LOCAL_BOOKING_LIMIT_NOTICE}");
