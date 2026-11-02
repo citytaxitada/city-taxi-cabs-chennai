@@ -127,12 +127,14 @@ Maxi Cab: 24 Rupees/km, minimum 250 km/day, driver allowance 1000 Rupees/day
 
 *** LOCAL PACKAGE PRICING ***
 Half Day (6 hours / 60 km):
-- Sedan: 1800 Rupees | SUV: 1800 Rupees
-- Extra hour: 150 Rupees | Extra km: 15-22 Rupees
+- Sedan: 1800 Rupees | SUV: 2700 Rupees
 
 Full Day (12 hours / 120 km):
-- Sedan: 3300 Rupees | SUV: 3300 Rupees
-- Extra hour: 150 Rupees | Extra km: 15-22 Rupees
+- Sedan: 3300 Rupees | SUV: 4700 Rupees
+- Beyond 12 hours / 120 km: each additional slab of 1 hour plus 10 km costs 250 Rupees (Sedan) or 350 Rupees (SUV)
+- No grace period; the higher of extra-hour slabs and extra-10-km slabs is charged, never both
+- No driver allowance on local packages
+- Tempo Traveller beyond published packages: transfer to live agent for a quote
 
 *** ADDITIONAL CHARGES ***
 - Toll charges: Actual as per highway tolls
