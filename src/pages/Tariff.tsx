@@ -303,7 +303,7 @@ const Tariff = () => {
     {
       question: "How much is a full-day local car rental in Chennai?",
       answer:
-        `The 12 hours / 120 km package is ${inr(LOCAL_PACKAGES["12hr-120km"].sedan)} (Sedan) or ${inr(LOCAL_PACKAGES["12hr-120km"].suv)} (SUV). Beyond that, each additional slab of 1 hour plus 10 km costs ${inr(LOCAL_PACKAGE_STEP.sedan)} (Sedan) or ${inr(LOCAL_PACKAGE_STEP.suv)} (SUV). There is no grace period: exceeding either limit by any amount adds a slab, and the higher of the extra-time and extra-distance slab counts is charged, never both.`,
+        `The 12 hours / 120 km package is ${inr(LOCAL_PACKAGES["12hr-120km"].sedan)} (Sedan) or ${inr(LOCAL_PACKAGES["12hr-120km"].suv)} (SUV). Beyond that, each additional slab of 1 hour plus 10 km costs ${inr(LOCAL_PACKAGE_STEP.sedan)} (Sedan) or ${inr(LOCAL_PACKAGE_STEP.suv)} (SUV). There is no grace period: exceeding either limit by any amount adds a slab, and the higher of the extra-time and extra-distance slab counts is charged, never both. The online booking form accepts packages up to 12 hours / 120 km only; any additional usage is calculated and confirmed manually by our operations team, not charged online.`,
     },
     {
       question: "How is the next local package level charged?",
@@ -1038,7 +1038,7 @@ const Tariff = () => {
                   ))}
                 </div>
                 <div className="mt-4 p-4 bg-muted/50 rounded-lg text-sm space-y-2" role="note">
-                  <p><strong>How the package progresses:</strong> there is no grace period — exceeding 12 hours or 120 km by any amount adds a slab. We count extra-time slabs (per started hour) and extra-distance slabs (per started 10 km) and charge only the higher count, never both. Tempo Traveller trips beyond the published packages are quoted by our live agent.</p>
+                  <p><strong>How the package progresses:</strong> there is no grace period — exceeding 12 hours or 120 km by any amount adds a slab. We count extra-time slabs (per started hour) and extra-distance slabs (per started 10 km) and charge only the higher count, never both. The online booking form covers up to 12 hours / 120 km only — additional usage is calculated and confirmed manually by our operations team after the trip, never collected online. Tempo Traveller trips beyond the published packages are quoted by our live agent.</p>
                   <p><strong>Driver bata:</strong> not charged on local packages.</p>
                   <p><strong>Airport pickup, parking and entry charges:</strong> airport pickup or access charges, parking (for example at shopping malls or Marina Beach) and tourist-spot entry fees are additional at actual cost where they apply. They depend on the location and are not included in the package price.</p>
                 </div>
