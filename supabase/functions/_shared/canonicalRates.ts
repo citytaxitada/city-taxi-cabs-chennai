@@ -90,7 +90,7 @@ export function whatsappFareReply(): string {
 *Chennai Airport (sedan):* ${inr(EDGE_AIRPORT_SLABS[0].sedan)} up to ${EDGE_AIRPORT_SLABS[0].maxKm} km · ${inr(EDGE_AIRPORT_SLABS[1].sedan)} for ${EDGE_AIRPORT_SLABS[0].maxKm}–${EDGE_AIRPORT_SLABS[1].maxKm} km
 
 *Local Chennai full day (12 hr / 120 km):* Sedan ₹3,300 · SUV ₹4,700
-Beyond 12 hr or 120 km: ₹250 (Sedan) / ₹350 (SUV) per extra slab of 1 hour + 10 km, no grace period, higher slab count only. Online booking covers up to 12 hr / 120 km; extra usage is calculated and confirmed manually by our operations team. Tempo Traveller beyond the published package: our live agent will quote.
+For local full-day packages, exceeding either 12 hours or 120 km moves the booking to the next applicable package level. Each additional level costs ₹250 for a Sedan or ₹350 for an SUV and covers an additional 1 hour and 10 km. If both limits are exceeded within the same level, only one increment applies. Additional usage is calculated and confirmed by our operations team. Online booking covers up to 12 hr / 120 km; nothing extra is collected online — it is confirmed manually by our operations team. Tempo Traveller beyond the published package: our live agent will quote.
 
 Tolls, permits and parking on per-km trips are shown in your quote.
 

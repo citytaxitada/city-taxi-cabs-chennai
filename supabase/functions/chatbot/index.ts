@@ -131,8 +131,8 @@ Half Day (6 hours / 60 km):
 
 Full Day (12 hours / 120 km):
 - Sedan: 3300 Rupees | SUV: 4700 Rupees
-- Beyond 12 hours / 120 km: each additional slab of 1 hour plus 10 km costs 250 Rupees (Sedan) or 350 Rupees (SUV)
-- No grace period; the higher of extra-hour slabs and extra-10-km slabs is charged, never both
+- For local full-day packages, exceeding either 12 hours or 120 km moves the booking to the next applicable package level. Each additional level costs 250 Rupees for a Sedan or 350 Rupees for an SUV and covers an additional 1 hour and 10 km. If both limits are exceeded within the same level, only one increment applies. Additional usage is calculated and confirmed by our operations team.
+- There are no separate hourly or per-km surcharges; never describe the extra hour and extra 10 km as separate charges
 - The online booking form accepts local packages up to 12 hours / 120 km only. It does NOT calculate or collect extra charges; any additional usage is calculated and confirmed manually by the operations team
 - No driver allowance on local packages
 - Tempo Traveller beyond published packages: transfer to live agent for a quote

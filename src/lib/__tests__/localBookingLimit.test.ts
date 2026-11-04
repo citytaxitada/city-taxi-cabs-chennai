@@ -27,3 +27,14 @@ describe("local booking 12 hr / 120 km limit", () => {
     }
   });
 });
+
+describe("approved excess-usage wording", () => {
+  it("chatbot, voice and WhatsApp use package-level wording, no separate surcharges", () => {
+    for (const p of ["supabase/functions/chatbot/index.ts", "src/components/VoiceAssistant.tsx", "supabase/functions/_shared/canonicalRates.ts"]) {
+      const s = read(p);
+      expect(s).toContain("moves the booking to the next applicable package level");
+      expect(s).toContain("only one increment applies");
+      expect(s).not.toMatch(/extra slab|additional slab of 1 hour plus 10 km/);
+    }
+  });
+});
