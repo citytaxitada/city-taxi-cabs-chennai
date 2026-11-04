@@ -303,7 +303,7 @@ const Tariff = () => {
     {
       question: "How much is a full-day local car rental in Chennai?",
       answer:
-        `The 12 hours / 120 km package is ${inr(LOCAL_PACKAGES["12hr-120km"].sedan)} (Sedan) or ${inr(LOCAL_PACKAGES["12hr-120km"].suv)} (SUV). Beyond that, each additional slab of 1 hour plus 10 km costs ${inr(LOCAL_PACKAGE_STEP.sedan)} (Sedan) or ${inr(LOCAL_PACKAGE_STEP.suv)} (SUV). There is no grace period: exceeding either limit by any amount adds a slab, and the higher of the extra-time and extra-distance slab counts is charged, never both. The online booking form accepts packages up to 12 hours / 120 km only; any additional usage is calculated and confirmed manually by our operations team, not charged online.`,
+        `The 12 hours / 120 km package is ${inr(LOCAL_PACKAGES["12hr-120km"].sedan)} (Sedan) or ${inr(LOCAL_PACKAGES["12hr-120km"].suv)} (SUV). For local full-day packages, exceeding either 12 hours or 120 km moves the booking to the next applicable package level. Each additional level costs ${inr(LOCAL_PACKAGE_STEP.sedan)} for a Sedan or ${inr(LOCAL_PACKAGE_STEP.suv)} for an SUV and covers an additional 1 hour and 10 km. If both limits are exceeded within the same level, only one increment applies. Additional usage is calculated and confirmed by our operations team. The online booking form accepts packages up to 12 hours / 120 km only; additional usage is not charged online.`,
     },
     {
       question: "How is the next local package level charged?",
@@ -567,7 +567,7 @@ const Tariff = () => {
         "@type": "Service",
         "@id": "https://cabschennai.in/tariff#local-chennai",
         name: "Local Chennai Car Rental Packages",
-        description: `Hourly local car rental with driver in Chennai, 4 hr / 40 km to 12 hr / 120 km; beyond 12 hr / 120 km each 1 hr + 10 km slab is ${inr(LOCAL_PACKAGE_STEP.sedan)} (sedan) or ${inr(LOCAL_PACKAGE_STEP.suv)} (SUV)`,
+        description: `Hourly local car rental with driver in Chennai, 4 hr / 40 km to 12 hr / 120 km; beyond 12 hr / 120 km each additional package level (1 hour and 10 km) is ${inr(LOCAL_PACKAGE_STEP.sedan)} (Sedan) or ${inr(LOCAL_PACKAGE_STEP.suv)} (SUV)`,
         provider: { "@id": "https://cabschennai.in#organization" },
         offers: {
           "@type": "Offer",
@@ -1029,16 +1029,16 @@ const Tariff = () => {
                       <p className="text-sm text-muted-foreground mb-3">{v.models} · up to {v.pax} passengers, excluding the driver</p>
                       <dl className="space-y-2">
                         <div className="flex justify-between gap-4"><dt>12 hours / 120 km</dt><dd className="text-primary font-semibold">{inr(v.base)}</dd></div>
-                        <div className="flex justify-between gap-4"><dt>Each additional slab (1 hour + 10 km)</dt><dd className="text-primary font-semibold">{inr(v.step)}</dd></div>
+                        <div className="flex justify-between gap-4"><dt>Each additional level (1 hour and 10 km)</dt><dd className="text-primary font-semibold">{inr(v.step)}</dd></div>
                       </dl>
                       <p className="text-sm text-muted-foreground mt-3">
-                        One slab covers 1 extra hour and 10 extra km together. Example: 13 hr 20 min or 135 km is 2 slabs ({inr(v.base + 2 * v.step)}).
+                        Each level covers an additional 1 hour and 10 km. Example: 13 hr 20 min or 135 km is 2 levels ({inr(v.base + 2 * v.step)}).
                       </p>
                     </div>
                   ))}
                 </div>
                 <div className="mt-4 p-4 bg-muted/50 rounded-lg text-sm space-y-2" role="note">
-                  <p><strong>How the package progresses:</strong> there is no grace period — exceeding 12 hours or 120 km by any amount adds a slab. We count extra-time slabs (per started hour) and extra-distance slabs (per started 10 km) and charge only the higher count, never both. The online booking form covers up to 12 hours / 120 km only — additional usage is calculated and confirmed manually by our operations team after the trip, never collected online. Tempo Traveller trips beyond the published packages are quoted by our live agent.</p>
+                  <p><strong>How the package progresses:</strong> For local full-day packages, exceeding either 12 hours or 120 km moves the booking to the next applicable package level. Each additional level costs {inr(LOCAL_PACKAGE_STEP.sedan)} for a Sedan or {inr(LOCAL_PACKAGE_STEP.suv)} for an SUV and covers an additional 1 hour and 10 km. If both limits are exceeded within the same level, only one increment applies. Additional usage is calculated and confirmed by our operations team. The online booking form covers up to 12 hours / 120 km only — additional usage is never collected online. Tempo Traveller trips beyond the published packages are quoted by our live agent.</p>
                   <p><strong>Driver bata:</strong> not charged on local packages.</p>
                   <p><strong>Airport pickup, parking and entry charges:</strong> airport pickup or access charges, parking (for example at shopping malls or Marina Beach) and tourist-spot entry fees are additional at actual cost where they apply. They depend on the location and are not included in the package price.</p>
                 </div>
