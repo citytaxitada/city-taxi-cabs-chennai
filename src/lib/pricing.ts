@@ -117,6 +117,24 @@ export const LOCAL_PACKAGE_STEP: Record<"sedan" | "suv", number> = { sedan: 250,
 export const LOCAL_BOOKING_LIMIT_NOTICE =
   "Bookings include up to 12 hours and 120 km. If either limit is exceeded, additional usage will be calculated separately according to the applicable tariff and confirmed by our operations team.";
 
+/** When a local quote uses a different package than the customer selected
+ *  (Premium SUV has no 12 hr / 120 km package), returns the disclosure text. */
+export const quotedLocalPackageNote = (
+  vehicleType: string,
+  selectedPackageKey?: string,
+): { quotedKey: string; label: string; note: string } | null => {
+  if (!selectedPackageKey || normalizeVehicle(vehicleType) !== "crysta") return null;
+  const p = premiumPackageFor(CRYSTA_TARIFF_2026, selectedPackageKey);
+  if (p.key === selectedPackageKey) return null;
+  const label = `${p.hours} hours / ${p.km} km`;
+  const sel = selectedPackageKey.replace(/^(\d+)hr-(\d+)km$/, "$1 hours / $2 km");
+  return {
+    quotedKey: p.key,
+    label,
+    note: `Package: ${label}. Premium SUV has no ${sel} package, so it is quoted using its next applicable package of ${label}.`,
+  };
+};
+
 export const resolveLocalPackageProgression = (
   vehicle: "sedan" | "suv",
   hours: number,
