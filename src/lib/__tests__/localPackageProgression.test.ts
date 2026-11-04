@@ -31,3 +31,13 @@ describe("local package slab pricing", () => {
     expect(LOCAL_PACKAGES["8hr-80km"]).toEqual({ sedan: 2300, suv: 3300, tempo: 7500 });
   });
 });
+
+describe("approved package-level examples", () => {
+  const cases: [number, number, number][] = [[12,120,0],[13,120,1],[12,130,1],[13,130,1],[14,140,2]];
+  for (const [h, km, lv] of cases) {
+    it(`${h} hr / ${km} km = ${lv} level(s)`, () => {
+      expect(r("sedan", h, km)).toMatchObject({ levels: lv, price: 3300 + lv * 250 });
+      expect(r("suv", h, km)).toMatchObject({ levels: lv, price: 4700 + lv * 350 });
+    });
+  }
+});
