@@ -12,6 +12,7 @@ import { toast } from "sonner";
 import { ReCaptcha, ReCaptchaHandle } from "@/components/ReCaptcha";
 import { trackFunnel, trackEvent } from "@/lib/funnelTelemetry";
 import { attributionPayload } from "@/lib/attribution";
+import { quotedLocalPackageNote } from "@/lib/pricing";
 import {
   startRazorpayPayment,
   advanceAmount,
@@ -538,6 +539,18 @@ export const BookingForm = ({
                   <span className="text-muted-foreground">Baggage:</span>
                   <span className="font-medium">{tripDetails.bags23kg} x 23kg, {tripDetails.bags15kg} x 15kg</span>
                 </div>
+                {(() => {
+                  const pkgNote = quotedLocalPackageNote(selectedVehicle?.vehicle_type ?? "", tripDetails.rentalPackage);
+                  return pkgNote ? (
+                    <div className="flex flex-col gap-0.5" data-testid="summary-package-note">
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">Package:</span>
+                        <span className="font-medium">{pkgNote.label}</span>
+                      </div>
+                      <p className="text-xs text-primary">{pkgNote.note}</p>
+                    </div>
+                  ) : null;
+                })()}
                 <div className="flex justify-between text-lg font-bold border-t pt-2 mt-2">
                   <span>Quoted Price:</span>
                   <span className="text-primary">₹{quotedPrice}</span>
