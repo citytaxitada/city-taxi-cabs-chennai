@@ -7,7 +7,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { VEHICLE_CATALOGUE, needsRoundTripSwitch, type CatalogueVehicle } from "@/data/vehicleCatalogue";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Skeleton } from "@/components/ui/skeleton";
-import { calculateFare, isInterstateTrip, LOCAL_BOOKING_LIMIT_NOTICE, type FareBreakdown } from "@/lib/pricing";
+import { calculateFare, isInterstateTrip, LOCAL_BOOKING_LIMIT_NOTICE, quotedLocalPackageNote, type FareBreakdown } from "@/lib/pricing";
 import { pinnedFareFor } from "@/lib/pinnedFare";
 import { InterstateNoticeBanner } from "@/components/InterstateNoticeBanner";
 import { trackFunnel } from "@/lib/funnelTelemetry";
@@ -305,6 +305,12 @@ export const QuotationModal = ({
                       ₹{Math.round(quotedPrice).toLocaleString('en-IN')}
                     </span>
                   </div>
+                  {(() => {
+                    const pkgNote = quotedLocalPackageNote(vehicle.vehicle_type, rentalPackage);
+                    return pkgNote ? (
+                      <p className="text-[11px] font-medium text-primary mb-1 leading-snug" data-testid="quoted-package-note">{pkgNote.note}</p>
+                    ) : null;
+                  })()}
 
                   <Collapsible open={isBreakdownOpen} onOpenChange={(o) => setShowBreakdown(o ? vehicle.id : null)}>
                     <CollapsibleTrigger asChild>
