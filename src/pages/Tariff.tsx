@@ -166,6 +166,53 @@ const localPackagePricing = Object.entries(LOCAL_PACKAGES).map(([key, p]) => {
   };
 });
 
+// Schema offers — scopes come from OUTSTATION_SCOPES / LOCAL_PACKAGE_ROWS so
+// every structured price states its trip type and minimum-distance basis.
+const SCHEMA_VEHICLE_LABEL = { sedan: "Sedan", suv: "SUV", crysta: "Innova Crysta", tempo: "Tempo Traveller" } as const;
+const perKmOffer = (name: string, perKm: number, description: string) => ({
+  "@type": "Offer",
+  name,
+  description,
+  url: "https://cabschennai.in/tariff",
+  seller: { "@id": "https://cabschennai.in/#organization" },
+  priceCurrency: "INR",
+  price: String(perKm),
+  priceSpecification: {
+    "@type": "UnitPriceSpecification",
+    price: String(perKm),
+    priceCurrency: "INR",
+    unitText: "per kilometer",
+    referenceQuantity: { "@type": "QuantitativeValue", value: "1", unitCode: "KMT" },
+    description,
+  },
+  availability: "https://schema.org/InStock",
+});
+function outstationOffers(v: keyof typeof OUTSTATION_SCOPES) {
+  const s = OUTSTATION_SCOPES[v];
+  const label = SCHEMA_VEHICLE_LABEL[v];
+  const out: ReturnType<typeof perKmOffer>[] = [];
+  if (s.oneWay) {
+    out.push(perKmOffer(`${label} one-way outstation taxi`, s.oneWay.perKm,
+      `One-way outstation taxi — ${inr(s.oneWay.perKm)} per km, minimum ${s.oneWay.minKm} km billable.`));
+  }
+  out.push(perKmOffer(`${label} round-trip outstation taxi`, s.roundTrip.perKm,
+    `Round-trip outstation taxi — ${inr(s.roundTrip.perKm)} per km, minimum ${s.roundTrip.minKmPerDay} km per day.`));
+  return out;
+}
+const localPackageOffers = LOCAL_PACKAGE_ROWS.map((r) => ({
+  "@type": "Offer",
+  "@id": `https://cabschennai.in/tariff#local-${r.id}`,
+  name: `Local ${r.vehicle} — ${r.hours} Hours / ${r.km} km`,
+  description: `Chennai local car rental with driver: ${r.vehicle}, ${r.hours} hours / ${r.km} km for ${inr(r.price)}. ${r.note}.`,
+  url: "https://cabschennai.in/tariff#local-chennai",
+  seller: { "@id": "https://cabschennai.in/#organization" },
+  price: String(r.price),
+  priceCurrency: "INR",
+  eligibleDuration: { "@type": "QuantitativeValue", value: r.hours, unitCode: "HUR" },
+  eligibleQuantity: { "@type": "QuantitativeValue", value: r.km, unitCode: "KMT", unitText: "km included" },
+  availability: "https://schema.org/InStock",
+}));
+
 const localFullDay = (["sedan", "suv"] as const).map((id) => ({
   id,
   label: id === "sedan" ? "Sedan" : "SUV",
@@ -461,68 +508,32 @@ const Tariff = () => {
       {
         "@type": "Service",
         "@id": "https://cabschennai.in/tariff#sedan",
-        name: "Sedan Outstation Cab - Chennai",
+        name: "Sedan Outstation Cab - Chennai (One-Way and Round-Trip)",
         description: "Comfortable sedan cab (Swift Dzire, Aura, Etios / similar) for 4 passengers with 3 bags capacity",
         provider: { "@id": "https://cabschennai.in/#organization" },
         serviceType: "Taxi Service",
         areaServed: { "@type": "State", "name": "Tamil Nadu" },
-        offers: {
-          "@type": "Offer",
-          priceCurrency: "INR",
-          price: String(ONEWAY_RATES.sedan.perKm),
-          priceSpecification: {
-            "@type": "UnitPriceSpecification",
-            price: String(ONEWAY_RATES.sedan.perKm),
-            priceCurrency: "INR",
-            unitText: "per kilometer",
-            referenceQuantity: { "@type": "QuantitativeValue", value: "1", unitCode: "KMT" },
-          },
-          availability: "https://schema.org/InStock",
-        },
+        offers: outstationOffers("sedan"),
       },
       {
         "@type": "Service",
         "@id": "https://cabschennai.in/tariff#suv",
-        name: "SUV Outstation Cab - Chennai",
+        name: "SUV Outstation Cab - Chennai (One-Way and Round-Trip)",
         description: "Spacious SUV cab (Innova, Ertiga, Rumion / similar) for 6/7 passengers with 4 bags capacity",
         provider: { "@id": "https://cabschennai.in/#organization" },
         serviceType: "Taxi Service",
         areaServed: { "@type": "State", "name": "Tamil Nadu" },
-        offers: {
-          "@type": "Offer",
-          priceCurrency: "INR",
-          price: String(ONEWAY_RATES.suv.perKm),
-          priceSpecification: {
-            "@type": "UnitPriceSpecification",
-            price: String(ONEWAY_RATES.suv.perKm),
-            priceCurrency: "INR",
-            unitText: "per kilometer",
-            referenceQuantity: { "@type": "QuantitativeValue", value: "1", unitCode: "KMT" },
-          },
-          availability: "https://schema.org/InStock",
-        },
+        offers: outstationOffers("suv"),
       },
       {
         "@type": "Service",
         "@id": "https://cabschennai.in/tariff#crysta",
-        name: "Premium SUV — Toyota Innova Crysta - Chennai",
-        description: "Toyota Innova Crysta — 6+1 standard (7+1 subject to availability) for corporate and long outstation trips",
+        name: "Premium SUV — Toyota Innova Crysta - Chennai (Round-Trip Outstation)",
+        description: "Toyota Innova Crysta — 6+1 standard (7+1 subject to availability). Outstation rate is round-trip only; no one-way Crysta rate is offered.",
         provider: { "@id": "https://cabschennai.in/#organization" },
         serviceType: "Taxi Service",
         areaServed: { "@type": "State", "name": "Tamil Nadu" },
-        offers: {
-          "@type": "Offer",
-          priceCurrency: "INR",
-          price: String(ONEWAY_RATES.crysta.perKm),
-          priceSpecification: {
-            "@type": "UnitPriceSpecification",
-            price: String(ONEWAY_RATES.crysta.perKm),
-            priceCurrency: "INR",
-            unitText: "per kilometer",
-            referenceQuantity: { "@type": "QuantitativeValue", value: "1", unitCode: "KMT" },
-          },
-          availability: "https://schema.org/InStock",
-        },
+        offers: outstationOffers("crysta"),
       },
       {
         "@type": "Service",
@@ -532,19 +543,7 @@ const Tariff = () => {
         provider: { "@id": "https://cabschennai.in/#organization" },
         serviceType: "Taxi Service",
         areaServed: { "@type": "State", "name": "Tamil Nadu" },
-        offers: {
-          "@type": "Offer",
-          priceCurrency: "INR",
-          price: String(ONEWAY_RATES.tempo.perKm),
-          priceSpecification: {
-            "@type": "UnitPriceSpecification",
-            price: String(ONEWAY_RATES.tempo.perKm),
-            priceCurrency: "INR",
-            unitText: "per kilometer",
-            referenceQuantity: { "@type": "QuantitativeValue", value: "1", unitCode: "KMT" },
-          },
-          availability: "https://schema.org/InStock",
-        },
+        offers: outstationOffers("tempo"),
       },
       // Service offerings
       {
@@ -570,16 +569,7 @@ const Tariff = () => {
         name: "Local Chennai Car Rental Packages",
         description: `Hourly local car rental with driver in Chennai, 4 hr / 40 km to 12 hr / 120 km; beyond 12 hr / 120 km each additional package level (1 hour and 10 km) is ${inr(LOCAL_PACKAGE_STEP.sedan)} (Sedan) or ${inr(LOCAL_PACKAGE_STEP.suv)} (SUV)`,
         provider: { "@id": "https://cabschennai.in#organization" },
-        offers: {
-          "@type": "Offer",
-          priceSpecification: {
-            "@type": "PriceSpecification",
-            price: String(LOCAL_PACKAGES["6hr-60km"].sedan),
-            priceCurrency: "INR",
-            minPrice: String(LOCAL_PACKAGES["4hr-40km"].sedan),
-            maxPrice: String(LOCAL_PACKAGES["12hr-120km"].tempo),
-          },
-        },
+        offers: localPackageOffers,
       },
       // BreadcrumbList
       {
