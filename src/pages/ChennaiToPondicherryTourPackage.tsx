@@ -23,8 +23,8 @@ const Footer = lazy(() => import("@/components/Footer"));
 
 const slug = "chennai-to-pondicherry-tour-package";
 const pageUrl = `https://cabschennai.in/${slug}`;
-const pageTitle = "Chennai to Pondicherry Tour Package ₹5,680 | 1–3 Day Cab";
-const pageDescription = "Pondicherry tour package from Chennai with cab — 1D ₹5,680, 2D ₹8,900, 3D ₹12,400. Auroville, Paradise Beach, Promenade, Pichavaram itineraries.";
+const pageTitle = "Chennai to Pondicherry Tour Package ₹5,680 | 1–4 Day Cab";
+const pageDescription = "Pondicherry tour package from Chennai with cab — 1D ₹5,680, 2D ₹8,900, 3D ₹12,400, 4D ₹16,200. Auroville, Paradise Beach, Pichavaram itineraries.";
 
 const itineraries = [
   {
@@ -113,6 +113,10 @@ const ChennaiToPondicherryTourPackage = () => {
           { "@type": "Offer", name: "2 Day Pondicherry tour (Sedan)", price: "8900", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "3 Day Pondicherry tour (Sedan)", price: "12400", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "4 Day Pondicherry tour (Sedan)", price: "16200", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
+          { "@type": "Offer", name: "1 Day Pondicherry tour (SUV)", price: "8060", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
+          { "@type": "Offer", name: "2 Day Pondicherry tour (SUV)", price: "11900", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
+          { "@type": "Offer", name: "3 Day Pondicherry tour (SUV)", price: "17300", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
+          { "@type": "Offer", name: "4 Day Pondicherry tour (SUV)", price: "22600", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
         ],
         itinerary: itineraries.map((it) => ({
           "@type": "ItemList",
@@ -167,7 +171,7 @@ const ChennaiToPondicherryTourPackage = () => {
                 <aside role="note" aria-label="Quick answer" className="speakable-answer not-prose my-4 rounded-lg border border-primary/20 bg-primary/5 px-4 py-3 text-left">
                   <p className="text-base leading-relaxed">
                     <span className="font-semibold text-primary">Quick answer: </span>
-                    Pondicherry tour packages from Chennai start at <strong>₹5,680 (1 day), ₹8,900 (2 days), ₹12,400 (3 days), ₹16,200 (4 days)</strong> in a sedan. Each plan includes a private cab covering French Quarter, Auroville, Paradise Beach and optional Pichavaram + Chidambaram extensions.
+                    Pondicherry tour packages from Chennai start at <strong>₹5,680 (1 day), ₹8,900 (2 days), ₹12,400 (3 days), ₹16,200 (4 days)</strong> in a sedan. The 1-day Sedan tour is inclusive of all charges with up to 300 km included (extra km ₹14/km). Each plan includes a private cab covering French Quarter, Auroville, Paradise Beach and optional Pichavaram + Chidambaram extensions.
                   </p>
                 </aside>
                 <div className="flex flex-col sm:flex-row gap-3 justify-center">

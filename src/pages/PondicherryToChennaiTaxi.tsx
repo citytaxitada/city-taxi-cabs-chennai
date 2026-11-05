@@ -25,7 +25,7 @@ const Footer = lazy(() => import("@/components/Footer"));
 const slug = "pondicherry-to-chennai-taxi";
 const pageUrl = `https://cabschennai.in/${slug}`;
 const pageTitle = "Pondicherry to Chennai Taxi ₹3,200 | One Way Drop";
-const pageDescription = "Pondicherry to Chennai drop taxi — Sedan ₹3,200, SUV ₹4,800 all-inclusive, 150 km via ECR, 3 hr. Auroville & White Town pickup, MAA airport drop.";
+const pageDescription = "Pondicherry to Chennai drop taxi — Sedan ₹3,200, SUV ₹4,800, Crysta ₹5,500 all-inclusive, 150 km via ECR, 3 hr. MAA airport drop included.";
 
 const pondyPickupZones = [
   "French Quarter (Promenade, White Town, Rue Suffren)",
@@ -39,10 +39,10 @@ const pondyPickupZones = [
 ];
 
 const faqs = [
-  { q: "What is the one-way drop fare from Pondicherry to Chennai?", a: "Sedan (Swift Dzire, Etios, Ciaz) is ₹3,200, SUV (Ertiga, Innova) is ₹4,800 and Innova Crysta is ₹5,500 — both fully inclusive of toll, GST and driver bata. This is the published Pondicherry → Chennai drop fare." },
+  { q: "What is the one-way drop fare from Pondicherry to Chennai?", a: "Sedan (Swift Dzire, Etios, Ciaz) is ₹3,200, SUV (Ertiga, Innova) is ₹4,800 and Innova Crysta is ₹5,500 — all fully inclusive of toll, permit, parking, GST and driver bata. These are the same published all-inclusive rates as Chennai → Pondicherry, for the 150 km run via ECR." },
   { q: "Can I get pickup from Auroville or French Quarter hotels?", a: "Yes. Door-to-door pickup is included from anywhere within 10 km of Pondicherry city — Auroville, Matrimandir gate, French Quarter heritage stays, JIPMER, Chunnambar, Serenity Beach, Kalapet, and all bus-stand / railway-station pickups." },
-  { q: "Do you drop at Chennai International Airport (MAA)?", a: "Yes — Pondicherry to MAA terminal drop is included in the ₹3,200 sedan / ₹4,800 SUV fare. Drivers are familiar with both Terminal 1 / Terminal 4 (Domestic) and Terminal 2 (International) and aim to reach 3 hours before international departures." },
-  { q: "How long does Pondicherry to Chennai drive take?", a: "3 hours on ECR (150 km) outside rush hour, 3.5 hours during peak. NH-32 via Tindivanam is 165 km and slightly faster late-night. Drivers pick the live-traffic-optimal route at no extra cost." },
+  { q: "Do you drop at Chennai International Airport (MAA)?", a: "Yes — Pondicherry to MAA terminal drop is included in the ₹3,200 sedan / ₹4,800 SUV / ₹5,500 Innova Crysta fare, with no extra charge for airport parking, toll or permit. Drivers are familiar with both Terminal 1 / Terminal 4 (Domestic) and Terminal 2 (International) and aim to reach 3 hours before international departures." },
+  { q: "How long does Pondicherry to Chennai drive take?", a: "3 hours on ECR (150 km) outside rush hour, 3.5 hours during peak. The fare is fixed for the 150 km ECR route." },
   { q: "Do you offer late-night Pondicherry to Chennai pickups for early flights?", a: "Yes — 24×7 service. A flat ₹250 night surcharge applies between 22:00 and 06:00 to cover the driver's overnight shift. Pre-book 12 hours ahead for guaranteed allocation." },
   { q: "Can I pay in cash to the driver?", a: "Yes. Cash, UPI (PhonePe, Google Pay, Paytm), Visa/Mastercard, Amex and bank transfer all accepted. International cards have a transparent 4% gateway fee; UPI is zero-surcharge." },
   { q: "Is the Pondicherry to Chennai drop cheaper than train or bus?", a: "Bus and train are cheaper per seat (₹250–₹600), but a private sedan at ₹3,200 split between 4 passengers works out to ₹800/person door-to-door — usually cheaper than 4 separate AC bus tickets plus pre/post taxi-to-hotel costs, and faster." },
@@ -73,6 +73,7 @@ const PondicherryToChennaiTaxi = () => {
         offers: [
           { "@type": "Offer", name: "Sedan drop", price: "3200", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "SUV drop", price: "4800", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
+          { "@type": "Offer", name: "Innova Crysta drop", price: "5500", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
         ],
       },
       buildGbpLocalBusiness({
@@ -117,7 +118,7 @@ const PondicherryToChennaiTaxi = () => {
                 <aside role="note" aria-label="Quick answer" className="speakable-answer not-prose my-4 rounded-lg border border-primary/20 bg-primary/5 px-4 py-3 text-left">
                   <p className="text-base leading-relaxed">
                     <span className="font-semibold text-primary">Quick answer: </span>
-                    Pondicherry to Chennai one-way drop taxi is <strong>₹3,200 (Sedan) or ₹4,800 (SUV)</strong>, all-inclusive of toll, tax and driver bata. The 150 km return drive on ECR takes 3 hours. Pickup from Auroville, French Quarter, JIPMER, Chunnambar and all hotels included.
+                    Pondicherry to Chennai one-way drop taxi is <strong>₹3,200 (Sedan), ₹4,800 (SUV) or ₹5,500 (Innova Crysta)</strong> — the same published all-inclusive rates as Chennai → Pondicherry. The 150 km return drive on ECR takes 3 hours. Pickup from Auroville, French Quarter, JIPMER, Chunnambar and all hotels included.
                   </p>
                 </aside>
                 <div className="flex flex-wrap justify-center gap-3 mb-6">
@@ -143,7 +144,7 @@ const PondicherryToChennaiTaxi = () => {
           <section className="py-8 bg-background border-b">
             <div className="container mx-auto px-4">
               <div className="max-w-4xl mx-auto text-sm md:text-base text-muted-foreground text-justify">
-                Heading back from Puducherry? Our <strong>Pondicherry to Chennai drop taxi service</strong> is available 24×7 with door-to-door pickup from Auroville, French Quarter, JIPMER, Chunnambar and Serenity Beach. If you've searched "<strong>cab near me Pondicherry to Chennai</strong>", you'll find the all-inclusive ₹3,200 sedan / ₹4,800 SUV drop fare for this leg — no return-leg loading, MAA airport drop included.
+                Heading back from Puducherry? Our <strong>Pondicherry to Chennai drop taxi service</strong> is available 24×7 with door-to-door pickup from Auroville, French Quarter, JIPMER, Chunnambar and Serenity Beach. If you've searched "<strong>cab near me Pondicherry to Chennai</strong>", you'll find the all-inclusive ₹3,200 sedan / ₹4,800 SUV / ₹5,500 Innova Crysta drop fare for this leg — no return-leg loading, MAA airport drop included.
               </div>
             </div>
           </section>
@@ -176,10 +177,16 @@ const PondicherryToChennaiTaxi = () => {
                           <TableCell className="font-bold text-primary text-lg">₹4,800</TableCell>
                           <TableCell className="hidden md:table-cell">3 hr</TableCell>
                         </TableRow>
+                        <TableRow>
+                          <TableCell className="font-medium">Innova Crysta</TableCell>
+                          <TableCell>6 pax</TableCell>
+                          <TableCell className="font-bold text-primary text-lg">₹5,500</TableCell>
+                          <TableCell className="hidden md:table-cell">3 hr</TableCell>
+                        </TableRow>
                       </TableBody>
                     </Table>
                     <p className="text-sm text-muted-foreground mt-4 text-justify">
-                      Includes toll, GST and driver bata. Night ride (22:00 – 06:00): +₹250. MAA airport drop included at no surcharge. Drops beyond 10 km of central Chennai (e.g. Tambaram, Avadi, Sriperumbudur) charged ₹15/km extra, confirmed before pickup.
+                      Same published all-inclusive rates as Chennai → Pondicherry (150 km via ECR): toll, permit, parking, GST and driver bata included. Night ride (22:00 – 06:00): +₹250. MAA airport drop included with no extra charge for airport parking, toll or permit. Drops beyond 10 km of central Chennai (e.g. Tambaram, Avadi, Sriperumbudur) charged ₹15/km extra, confirmed before pickup.
                     </p>
                   </CardContent>
                 </Card>

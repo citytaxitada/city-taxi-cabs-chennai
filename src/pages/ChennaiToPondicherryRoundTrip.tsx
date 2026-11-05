@@ -24,8 +24,8 @@ const Footer = lazy(() => import("@/components/Footer"));
 
 const slug = "chennai-to-pondicherry-round-trip-taxi";
 const pageUrl = `https://cabschennai.in/${slug}`;
-const pageTitle = "Chennai to Pondicherry Round Trip ₹6,400 | Innova 2-Day";
-const pageDescription = "Chennai to Pondicherry round-trip Innova ₹6,400 (320 km / 2 days, driver bata included). Sedan ₹4,800. Weekend trips, beach hotels. 24/7 booking.";
+const pageTitle = "Chennai to Pondicherry Round Trip ₹5,680 | 1-Day Sedan";
+const pageDescription = "Chennai to Pondicherry round trip: 1-day Sedan ₹5,680 all-inclusive, up to 300 km, extra km ₹14/km. 2D ₹8,900, 3D ₹12,400, 4D ₹16,200. SUV from ₹8,060.";
 
 const sedanPricing = [
   { days: "1 Day Round Trip", fare: "₹5,680", suv: "₹8,060", note: "Same-day return · ideal for day trip with sightseeing" },
@@ -35,10 +35,10 @@ const sedanPricing = [
 ];
 
 const faqs = [
-  { q: "What does the Chennai to Pondicherry round-trip fare include?", a: "The all-inclusive round-trip fare covers the vehicle, fuel, driver bata for the entire duration, all tolls on ECR/NH-32, GST, and 250 km/day usage limit. You only pay extra if your daily kilometre usage exceeds the cap (₹15/km sedan, ₹18/km SUV)." },
+  { q: "What does the Chennai to Pondicherry round-trip fare include?", a: "The 1-day Sedan round trip (₹5,680) is inclusive of all charges and includes up to 300 km; extra kilometres beyond 300 km are ₹14/km. SUV and multi-day packages cover the vehicle, fuel, driver bata for the entire duration, tolls on ECR/NH-32 and GST; their kilometre allowance and any extra-km rate are confirmed in your written quote before booking." },
   { q: "Sedan or SUV — what should I choose for a 2-day Pondicherry round trip?", a: "Choose Sedan (₹8,900) for 1–3 adults with light luggage. Choose SUV (₹11,900) for 4–6 passengers or when carrying heavy bags — Innova Crysta gives more legroom on the ECR and better suspension for backwater day-trips." },
   { q: "Will the same driver and vehicle stay with us for all days?", a: "Yes. One driver and one vehicle remain assigned to your booking for the entire round-trip duration. The driver stays at a hotel near yours; his accommodation is already built into the package — no separate driver lodging payment." },
-  { q: "What is the daily kilometre limit on the round-trip package?", a: "250 km per day inclusive (so 500 km for a 2-day trip, 750 km for 3 days). The Chennai → Pondicherry → Chennai loop is ~300 km, leaving generous buffer for Auroville, Paradise Beach, Pichavaram and other local sightseeing inside the package." },
+  { q: "What is the kilometre limit on the round-trip package?", a: "The 1-day Sedan round trip includes up to 300 km, which covers the Chennai → Pondicherry → Chennai loop (150 km each way via ECR); extra kilometres are ₹14/km. For SUV and 2-, 3- or 4-day packages, the kilometre allowance is confirmed in your written quote." },
   { q: "Can I extend the round trip by one day at the last moment?", a: "Yes — pay the per-day rate (₹2,800 sedan / ₹3,500 SUV) plus actual toll. Inform the driver 4 hours before the planned return so we can confirm vehicle availability." },
   { q: "Is the round-trip fare cheaper than booking two one-way drops?", a: "For 1-day same-day return, a round-trip (₹5,680 sedan) is cheaper than two one-way drops (₹3,200 × 2 = ₹6,400) and you keep the cab for local sightseeing. For multi-day with a long Pondicherry stay, two one-way drops can be cheaper if you don't need a vehicle locally." },
   { q: "What if Pondicherry hotel check-in is delayed and the driver has to wait?", a: "Complimentary waiting of up to 60 minutes at every stop. Beyond that ₹100/hr is charged. The driver is informed in advance about your hotel check-in time to plan rest stops." },
@@ -122,12 +122,12 @@ const ChennaiToPondicherryRoundTrip = () => {
                 <aside role="note" aria-label="Quick answer" className="speakable-answer not-prose my-4 rounded-lg border border-primary/20 bg-primary/5 px-4 py-3 text-left">
                   <p className="text-base leading-relaxed">
                     <span className="font-semibold text-primary">Quick answer: </span>
-                    Chennai → Pondicherry → Chennai round trip costs <strong>₹5,680 (1D), ₹8,900 (2D), ₹12,400 (3D), ₹16,200 (4D)</strong> in a sedan and <strong>₹8,060 / ₹11,900 / ₹17,300 / ₹22,600</strong> in an SUV. All-inclusive of fuel, driver bata, toll and 250 km/day usage.
+                    Chennai → Pondicherry → Chennai round trip costs <strong>₹5,680 (1D), ₹8,900 (2D), ₹12,400 (3D), ₹16,200 (4D)</strong> in a sedan and <strong>₹8,060 / ₹11,900 / ₹17,300 / ₹22,600</strong> in an SUV. The 1-day Sedan fare is inclusive of all charges with up to 300 km included; extra km ₹14/km.
                   </p>
                 </aside>
                 <div className="flex flex-wrap justify-center gap-3 mb-6">
                   <div className="flex items-center gap-2 bg-background/80 px-3 py-2 rounded-lg"><Users className="h-5 w-5 text-primary" /><span className="font-semibold">Same driver</span></div>
-                  <div className="flex items-center gap-2 bg-background/80 px-3 py-2 rounded-lg"><Clock className="h-5 w-5 text-primary" /><span className="font-semibold">250 km/day</span></div>
+                  <div className="flex items-center gap-2 bg-background/80 px-3 py-2 rounded-lg"><Clock className="h-5 w-5 text-primary" /><span className="font-semibold">1-day sedan: 300 km</span></div>
                   <div className="flex items-center gap-2 bg-background/80 px-3 py-2 rounded-lg"><IndianRupee className="h-5 w-5 text-primary" /><span className="font-semibold">All-inclusive</span></div>
                 </div>
                 <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -145,7 +145,7 @@ const ChennaiToPondicherryRoundTrip = () => {
           <section className="py-8 bg-background border-b">
             <div className="container mx-auto px-4">
               <div className="max-w-4xl mx-auto text-sm md:text-base text-muted-foreground text-justify">
-                A <strong>Chennai to Pondicherry round trip cab</strong> keeps the same driver and same vehicle assigned to you for 1–4 days, with 250 km/day usage included and all toll, GST and driver bata baked in. Ideal when you need a <strong>drop taxi service</strong> that doubles as a local sightseeing cab — Auroville, Paradise Beach, French Quarter, Promenade and Pichavaram mangroves are all reachable within the daily kilometre cap. Searching for a "<strong>cab near me</strong>" with same-day return? Sedan round trip is just ₹5,680.
+                A <strong>Chennai to Pondicherry round trip cab</strong> keeps the same driver and same vehicle assigned to you for 1–4 days, with toll, GST and driver bata baked in. The 1-day Sedan round trip includes up to 300 km, all charges inclusive, with extra kilometres at ₹14/km. Ideal when you need a <strong>drop taxi service</strong> that doubles as a local sightseeing cab — Auroville, Paradise Beach, French Quarter, Promenade and Pichavaram mangroves are all reachable with the same cab. Searching for a "<strong>cab near me</strong>" with same-day return? Sedan round trip is just ₹5,680.
               </div>
             </div>
           </section>
@@ -177,7 +177,7 @@ const ChennaiToPondicherryRoundTrip = () => {
                       </TableBody>
                     </Table>
                     <p className="text-sm text-muted-foreground mt-4 text-justify">
-                      All fares are <strong>fully inclusive</strong> of vehicle, fuel, driver bata, driver accommodation, toll, GST and a 250 km/day usage cap. Excess kilometres billed transparently at ₹15/km (sedan) / ₹18/km (SUV). Extra day add-on: ₹2,800 sedan / ₹3,500 SUV plus actual toll.
+                      <strong>1-day Sedan ₹5,680:</strong> inclusive of all charges, up to 300 km included, extra kilometres ₹14/km. SUV and multi-day fares include vehicle, fuel, driver bata, driver accommodation, toll and GST; their kilometre allowance is confirmed in your written quote. Extra day add-on: ₹2,800 sedan / ₹3,500 SUV plus actual toll.
                     </p>
                   </CardContent>
                 </Card>

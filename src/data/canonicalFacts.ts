@@ -147,6 +147,11 @@ const GUMMIDIPOONDI_EVIDENCE =
   "Business owner confirmation, 25 Sep 2026: Gummidipoondi cluster published one-way fares. Gummidipoondi is a service area / stationed-fleet operating hub, not a physical office.";
 
 
+/** Owner confirmation for the Pondicherry corridor reverse and MAA legs. */
+const PONDY_CORRIDOR_CONFIRMED_AT = "2026-11-06";
+const PONDY_CORRIDOR_EVIDENCE =
+  "Business owner confirmation, 6 Nov 2026: Pondicherry → Chennai and Chennai Airport (MAA) → Pondicherry are 150 km via ECR, Sedan ₹3,200 / SUV ₹4,800 / Innova Crysta ₹5,500 one-way, inclusive of all charges including airport parking, toll and interstate permit.";
+
 // ─── Route identity ─────────────────────────────────────────────────────────
 
 /** `chennai-pondicherry` → `CHENNAI_PONDICHERRY`. Deterministic, collision-free. */
@@ -203,6 +208,19 @@ export const PUBLISHED_PINS: Record<
     sedan: { fare: 3200, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE },
     suv: { fare: 4800, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE },
     crysta: { fare: 5500, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE },
+  },
+  // Owner-confirmed 2026-11-06 — MAA → Pondicherry, all-inclusive (airport
+  // parking, toll, interstate permit). Separate identity from the city leg.
+  CHENNAI_AIRPORT_PONDICHERRY: {
+    sedan: { fare: 3200, verifiedAt: PONDY_CORRIDOR_CONFIRMED_AT, evidence: PONDY_CORRIDOR_EVIDENCE },
+    suv: { fare: 4800, verifiedAt: PONDY_CORRIDOR_CONFIRMED_AT, evidence: PONDY_CORRIDOR_EVIDENCE },
+    crysta: { fare: 5500, verifiedAt: PONDY_CORRIDOR_CONFIRMED_AT, evidence: PONDY_CORRIDOR_EVIDENCE },
+  },
+  // Owner-confirmed 2026-11-06 — explicit reverse route identity.
+  PONDICHERRY_CHENNAI: {
+    sedan: { fare: 3200, verifiedAt: PONDY_CORRIDOR_CONFIRMED_AT, evidence: PONDY_CORRIDOR_EVIDENCE },
+    suv: { fare: 4800, verifiedAt: PONDY_CORRIDOR_CONFIRMED_AT, evidence: PONDY_CORRIDOR_EVIDENCE },
+    crysta: { fare: 5500, verifiedAt: PONDY_CORRIDOR_CONFIRMED_AT, evidence: PONDY_CORRIDOR_EVIDENCE },
   },
   CHENNAI_AIRPORT_SRI_CITY: {
     sedan: { fare: 3000, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE },
@@ -364,6 +382,9 @@ export const OWNER_CONFIRMED_AT_VALUE = "2026-08-23";
  */
 export const PUBLISHED_DISTANCES: Record<string, number> = {
   CHENNAI_PONDICHERRY: 150,
+  // Owner-confirmed 2026-11-06 — whole Pondicherry corridor is 150 km.
+  CHENNAI_AIRPORT_PONDICHERRY: 150,
+  PONDICHERRY_CHENNAI: 150,
   CHENNAI_AIRPORT_SRI_CITY: 90,
   // Owner-confirmed 2026-09-24. Airport-origin routes; kept as separate route
   // identities from the city-origin legs even though the distances match.
@@ -410,6 +431,9 @@ export const ALL_CHARGES_INCLUDED: InclusionPolicy = {
 /** Routes whose published fare is explicitly inclusive of all charges. */
 export const ALL_INCLUSIVE_ROUTES = new Set([
   "CHENNAI_PONDICHERRY",
+  // Owner-confirmed 2026-11-06 — Pondicherry reverse and MAA legs.
+  "PONDICHERRY_CHENNAI",
+  "CHENNAI_AIRPORT_PONDICHERRY",
   "CHENNAI_TADA",
   "CHENNAI_AIRPORT_SRI_CITY",
   "CHENNAI_AIRPORT_TIRUPATI",
@@ -441,6 +465,8 @@ export type PricingModel = "PUBLISHED_FIXED_ONE_WAY" | "ENGINE_PER_KM";
 /** Routes presented as a fixed published one-way fare (never as per-km). */
 export const PUBLISHED_FIXED_ONE_WAY_ROUTES = new Set([
   "CHENNAI_PONDICHERRY",
+  "PONDICHERRY_CHENNAI",
+  "CHENNAI_AIRPORT_PONDICHERRY",
   "CHENNAI_TADA",
   "CHENNAI_AIRPORT_TIRUPATI",
   "CHENNAI_AIRPORT_TIRUMALA",
@@ -628,10 +654,65 @@ function airportFact(a: (typeof AIRPORT_SERVICE_FACTS)[number]): CanonicalRouteF
   };
 }
 
+/**
+ * Reverse-direction outstation routes registered as their OWN route identity.
+ * Never inferred from the forward entry.
+ */
+const REVERSE_ROUTE_FACTS: {
+  routeId: string;
+  origin: string;
+  destination: string;
+  aliases: string[];
+  duration: string;
+  path: string;
+}[] = [
+  {
+    routeId: "PONDICHERRY_CHENNAI",
+    origin: "Pondicherry",
+    destination: "Chennai",
+    aliases: [
+      "pondicherry-chennai",
+      "pondicherry to chennai",
+      "puducherry to chennai",
+      "pondy to chennai",
+      "pondicherry to chennai airport",
+    ],
+    duration: "3 hours",
+    path: "/pondicherry-to-chennai-taxi",
+  },
+];
+
+function reverseFact(r: (typeof REVERSE_ROUTE_FACTS)[number]): CanonicalRouteFact {
+  const distanceKm = PUBLISHED_DISTANCES[r.routeId];
+  const pin = PUBLISHED_PINS[r.routeId]?.sedan;
+  return {
+    factId: `FACT_${r.routeId}_ONEWAY`,
+    routeId: r.routeId,
+    origin: r.origin,
+    destination: r.destination,
+    aliases: r.aliases,
+    serviceType: "outstation_oneway",
+    distanceKm,
+    distanceType: "PUBLISHED_ROUTE_DISTANCE",
+    duration: r.duration,
+    destinationType: "city",
+    canonicalUrl: absoluteUrl(r.path),
+    fares: buildFares(r.routeId, "outstation_oneway", distanceKm),
+    inclusions: ALL_INCLUSIVE_ROUTES.has(r.routeId) ? ALL_CHARGES_INCLUDED : OUTSTATION_INCLUSIONS,
+    validFrom: pin?.verifiedAt ?? OWNER_CONFIRMED_AT,
+    validUntil: null,
+    lastVerified: pin?.verifiedAt ?? OWNER_CONFIRMED_AT,
+    status: isBlocked(r.routeId) ? "PENDING_VERIFICATION" : "ACTIVE",
+    confidence: isBlocked(r.routeId) ? "low" : "high",
+    source: pin?.evidence ?? OWNER_EVIDENCE,
+  };
+}
+
 /** THE canonical commercial fact registry. */
 export const canonicalRouteFacts: CanonicalRouteFact[] = [
   ...allRoutes.map(routeFact),
   ...AIRPORT_SERVICE_FACTS.map(airportFact),
+  ...REVERSE_ROUTE_FACTS.map(reverseFact),
 ];
 
 const byRouteId = new Map(canonicalRouteFacts.map((f) => [f.routeId, f]));
