@@ -11,6 +11,7 @@ import { buildFleetItemList } from "@/data/fleetSchemas";
 import InterstateNoticeBanner from "@/components/InterstateNoticeBanner";
 import { ONEWAY_RATES, ROUNDTRIP_RATES, LOCAL_PACKAGES, LOCAL_PACKAGE_STEP, resolveLocalPackageProgression, AIRPORT_SLABS, calculateFare, type FareVehicle } from "@/lib/pricing";
 import { FLEET_CATEGORIES } from "@/data/vehicleCapacity";
+import { LOCAL_PROGRESSION_TEXT, LOCAL_BOOKING_FORM_NOTE, LOCAL_PACKAGE_ROWS, LOCAL_CAPACITY, OUTSTATION_SCOPES } from "@/data/tariffLocalSummary";
 import { CANCELLATION_SUMMARY } from "@/data/cancellationPolicy";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -1029,6 +1030,7 @@ const Tariff = () => {
                       <p className="text-sm text-muted-foreground mb-3">{v.models} · up to {v.pax} passengers, excluding the driver</p>
                       <dl className="space-y-2">
                         <div className="flex justify-between gap-4"><dt>12 hours / 120 km</dt><dd className="text-primary font-semibold">{inr(v.base)}</dd></div>
+                        <div className="flex justify-between gap-4"><dt>13 hours / 130 km (one additional level)</dt><dd className="text-primary font-semibold">{inr(v.base + v.step)}</dd></div>
                         <div className="flex justify-between gap-4"><dt>Each additional level (1 hour and 10 km)</dt><dd className="text-primary font-semibold">{inr(v.step)}</dd></div>
                       </dl>
                       <p className="text-sm text-muted-foreground mt-3">
@@ -1038,7 +1040,8 @@ const Tariff = () => {
                   ))}
                 </div>
                 <div className="mt-4 p-4 bg-muted/50 rounded-lg text-sm space-y-2" role="note">
-                  <p><strong>How the package progresses:</strong> For local full-day packages, exceeding either 12 hours or 120 km moves the booking to the next applicable package level. Each additional level costs {inr(LOCAL_PACKAGE_STEP.sedan)} for a Sedan or {inr(LOCAL_PACKAGE_STEP.suv)} for an SUV and covers an additional 1 hour and 10 km. If both limits are exceeded within the same level, only one increment applies. Additional usage is calculated and confirmed by our operations team. The online booking form covers up to 12 hours / 120 km only — additional usage is never collected online. Tempo Traveller trips beyond the published packages are quoted by our live agent.</p>
+                  <p><strong>How the package progresses:</strong> {LOCAL_PROGRESSION_TEXT} {LOCAL_BOOKING_FORM_NOTE} Tempo Traveller trips beyond the published packages are quoted by our live agent.</p>
+                  <p><strong>Innova Crysta local package:</strong> {inr(LOCAL_PACKAGE_ROWS.find((r) => r.id === "crysta-15h")!.price)} for 15 hours / 150 km (Premium SUV, up to {LOCAL_CAPACITY.crysta} passengers excluding the driver) — not a 12 hours / 120 km package.</p>
                   <p><strong>Driver bata:</strong> not charged on local packages.</p>
                   <p><strong>Airport pickup, parking and entry charges:</strong> airport pickup or access charges, parking (for example at shopping malls or Marina Beach) and tourist-spot entry fees are additional at actual cost where they apply. They depend on the location and are not included in the package price.</p>
                 </div>
