@@ -168,6 +168,8 @@ requires('6b. eeatFacts consumes the canonical waiting policy', 'src/data/eeatFa
       SULLURUPETA_CHENNAI_CENTRAL: /SULLURUPETA_CHENNAI_CENTRAL/,
       SULLURUPETA_AIRPORT: /SULLURUPETA_AIRPORT/,
       CHENNAI_BANGALORE: /CHENNAI_BANGALORE/,
+      PONDICHERRY_CHENNAI: /PONDICHERRY_CHENNAI/,
+      CHENNAI_AIRPORT_PONDICHERRY: /CHENNAI_AIRPORT_PONDICHERRY/,
     };
     const unmirrored = routes.filter((r) => !map[r] || !map[r].test(inclusion));
     if (unmirrored.length) failures.push(`7. inclusionCopy.ts does not mirror ALL_INCLUSIVE_ROUTES: ${unmirrored.join(', ')}`);

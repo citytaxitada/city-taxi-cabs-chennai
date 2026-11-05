@@ -18,6 +18,8 @@ const ALL_INCLUSIVE_PAIRS: Array<[RegExp, RegExp]> = [
   [/chennai/i, /\btada\b/i],
   // CHENNAI_PONDICHERRY
   [/chennai/i, /pondicherr|puducherr|pondy(?!\s*baz)/i],
+  // PONDICHERRY_CHENNAI and CHENNAI_AIRPORT_PONDICHERRY are matched by the
+  // pair above (both directions; "Chennai Airport" contains "chennai").
   // CHENNAI_AIRPORT_SRI_CITY
   [/chennai\s*(international\s*)?airport|\bmaa\b/i, /sri\s*city/i],
   // CHENNAI_AIRPORT_TIRUPATI

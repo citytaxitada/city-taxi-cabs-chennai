@@ -121,7 +121,7 @@ else {
   if (start === -1) fail(`prerender: no entry for ${key}`);
   else {
     const rest = prerender.slice(start + key.length + 4);
-    const next = rest.search(/\n {2}'\//);
+    const next = rest.search(/\n +'\//);
     const block = next === -1 ? rest : rest.slice(0, next);
     for (const v of Object.values(PIN)) {
       if (!block.includes(v)) fail(`prerender ${key}: missing ${v}`);
