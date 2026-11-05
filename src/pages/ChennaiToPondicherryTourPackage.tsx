@@ -23,8 +23,8 @@ const Footer = lazy(() => import("@/components/Footer"));
 
 const slug = "chennai-to-pondicherry-tour-package";
 const pageUrl = `https://cabschennai.in/${slug}`;
-const pageTitle = "Chennai to Pondicherry Tour Package ₹5,680 | 1–3 Day Cab";
-const pageDescription = "Pondicherry tour package from Chennai with cab — 1D ₹5,680, 2D ₹8,900, 3D ₹12,400. Auroville, Paradise Beach, Promenade, Pichavaram itineraries.";
+const pageTitle = "Chennai to Pondicherry Tour Package ₹5,680 | 1–4 Day Cab";
+const pageDescription = "Pondicherry tour package from Chennai with cab — 1D ₹5,680, 2D ₹8,900, 3D ₹12,400, 4D ₹16,200. Auroville, Paradise Beach, Pichavaram itineraries.";
 
 const itineraries = [
   {

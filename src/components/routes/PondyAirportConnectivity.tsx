@@ -23,19 +23,19 @@ const TERMINALS = [
     terminal: "T1 · Domestic",
     pickup: "Current airport pickup point (West MLCP) — driver with name board on request",
     waiting: DOM_WAIT,
-    fare: "₹3,200 Sedan · ₹4,800 SUV",
+    fare: "₹3,200 Sedan · ₹4,800 SUV · ₹5,500 Crysta",
   },
   {
     terminal: "T2 · International (Anna International Terminal)",
     pickup: "Current airport pickup point (West MLCP) — meet & greet after customs",
     waiting: INTL_WAIT,
-    fare: "₹3,200 Sedan · ₹4,800 SUV",
+    fare: "₹3,200 Sedan · ₹4,800 SUV · ₹5,500 Crysta",
   },
   {
     terminal: "T4 · Domestic",
     pickup: "Current airport pickup point (West MLCP) — driver contacts you after landing",
     waiting: DOM_WAIT,
-    fare: "₹3,200 Sedan · ₹4,800 SUV",
+    fare: "₹3,200 Sedan · ₹4,800 SUV · ₹5,500 Crysta",
   },
 ];
 
@@ -64,11 +64,11 @@ const PondyAirportConnectivity = ({
           <Plane className="h-6 w-6 text-primary" aria-hidden="true" /> {title}
         </h2>
         <p className="speakable-answer text-sm md:text-base text-muted-foreground mb-5 text-justify">
-          Chennai International Airport (MAA) is <strong>155 km from Pondicherry</strong> and the
-          transfer takes <strong>3 to 3.5 hours</strong> via ECR (SH-49) or NH-32 through Tindivanam.
+          Chennai International Airport (MAA) is <strong>150 km from Pondicherry</strong> via ECR and the
+          transfer takes <strong>3 to 3.5 hours</strong>.
           The all-inclusive fare for this airport transfer is{" "}
-          <strong>₹3,200 for a sedan and ₹4,800 for an SUV</strong>, with no airport entry or
-          parking surcharge. Flight tracking is complimentary and
+          <strong>₹3,200 for a sedan, ₹4,800 for an SUV and ₹5,500 for an Innova Crysta</strong>,
+          including airport parking, toll and interstate permit — no extra charge for them. Flight tracking is complimentary and
           a ₹250 night surcharge applies for pickups between 22:00 and 06:00.
         </p>
 
