@@ -11,6 +11,7 @@ import { buildFleetItemList } from "@/data/fleetSchemas";
 import InterstateNoticeBanner from "@/components/InterstateNoticeBanner";
 import { ONEWAY_RATES, ROUNDTRIP_RATES, LOCAL_PACKAGES, LOCAL_PACKAGE_STEP, resolveLocalPackageProgression, AIRPORT_SLABS, calculateFare, type FareVehicle } from "@/lib/pricing";
 import { FLEET_CATEGORIES } from "@/data/vehicleCapacity";
+import { LOCAL_PROGRESSION_TEXT, LOCAL_BOOKING_FORM_NOTE, LOCAL_PACKAGE_ROWS, LOCAL_CAPACITY, OUTSTATION_SCOPES } from "@/data/tariffLocalSummary";
 import { CANCELLATION_SUMMARY } from "@/data/cancellationPolicy";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -164,6 +165,52 @@ const localPackagePricing = Object.entries(LOCAL_PACKAGES).map(([key, p]) => {
     tempo: inr(p.tempo),
   };
 });
+
+// Schema offers — scopes come from OUTSTATION_SCOPES / LOCAL_PACKAGE_ROWS so
+// every structured price states its trip type and minimum-distance basis.
+const SCHEMA_VEHICLE_LABEL = { sedan: "Sedan", suv: "SUV", crysta: "Innova Crysta", tempo: "Tempo Traveller" } as const;
+const perKmOffer = (name: string, perKm: number, description: string) => ({
+  "@type": "Offer",
+  name,
+  description,
+  url: "https://cabschennai.in/tariff",
+  seller: { "@id": "https://cabschennai.in/#organization" },
+  priceCurrency: "INR",
+  price: String(perKm),
+  priceSpecification: {
+    "@type": "UnitPriceSpecification",
+    price: String(perKm),
+    priceCurrency: "INR",
+    unitText: "per kilometer",
+    referenceQuantity: { "@type": "QuantitativeValue", value: "1", unitCode: "KMT" },
+    description,
+  },
+  availability: "https://schema.org/InStock",
+});
+function outstationOffers(v: keyof typeof OUTSTATION_SCOPES) {
+  const s = OUTSTATION_SCOPES[v];
+  const label = SCHEMA_VEHICLE_LABEL[v];
+  const out: ReturnType<typeof perKmOffer>[] = [];
+  if (s.oneWay) {
+    out.push(perKmOffer(`${label} one-way outstation taxi`, s.oneWay.perKm,
+      `One-way outstation taxi — ${inr(s.oneWay.perKm)} per km, minimum ${s.oneWay.minKm} km billable.`));
+  }
+  out.push(perKmOffer(`${label} round-trip outstation taxi`, s.roundTrip.perKm,
+    `Round-trip outstation taxi — ${inr(s.roundTrip.perKm)} per km, minimum ${s.roundTrip.minKmPerDay} km per day.`));
+  return out;
+}
+const localPackageOffers = LOCAL_PACKAGE_ROWS.map((r) => ({
+  "@type": "Offer",
+  "@id": `https://cabschennai.in/tariff#local-${r.id}`,
+  name: `Local ${r.vehicle} — ${r.hours} Hours / ${r.km} km`,
+  description: `Chennai local car rental with driver: ${r.vehicle}, ${r.hours} hours / ${r.km} km for ${inr(r.price)}. ${r.note}.`,
+  url: "https://cabschennai.in/tariff#local-chennai",
+  seller: { "@id": "https://cabschennai.in/#organization" },
+  price: String(r.price),
+  priceCurrency: "INR",
+  eligibleDuration: { "@type": "QuantitativeValue", value: r.hours, unitCode: "HUR" },
+  availability: "https://schema.org/InStock",
+}));
 
 const localFullDay = (["sedan", "suv"] as const).map((id) => ({
   id,
@@ -460,68 +507,32 @@ const Tariff = () => {
       {
         "@type": "Service",
         "@id": "https://cabschennai.in/tariff#sedan",
-        name: "Sedan Outstation Cab - Chennai",
+        name: "Sedan Outstation Cab - Chennai (One-Way and Round-Trip)",
         description: "Comfortable sedan cab (Swift Dzire, Aura, Etios / similar) for 4 passengers with 3 bags capacity",
         provider: { "@id": "https://cabschennai.in/#organization" },
         serviceType: "Taxi Service",
         areaServed: { "@type": "State", "name": "Tamil Nadu" },
-        offers: {
-          "@type": "Offer",
-          priceCurrency: "INR",
-          price: String(ONEWAY_RATES.sedan.perKm),
-          priceSpecification: {
-            "@type": "UnitPriceSpecification",
-            price: String(ONEWAY_RATES.sedan.perKm),
-            priceCurrency: "INR",
-            unitText: "per kilometer",
-            referenceQuantity: { "@type": "QuantitativeValue", value: "1", unitCode: "KMT" },
-          },
-          availability: "https://schema.org/InStock",
-        },
+        offers: outstationOffers("sedan"),
       },
       {
         "@type": "Service",
         "@id": "https://cabschennai.in/tariff#suv",
-        name: "SUV Outstation Cab - Chennai",
+        name: "SUV Outstation Cab - Chennai (One-Way and Round-Trip)",
         description: "Spacious SUV cab (Innova, Ertiga, Rumion / similar) for 6/7 passengers with 4 bags capacity",
         provider: { "@id": "https://cabschennai.in/#organization" },
         serviceType: "Taxi Service",
         areaServed: { "@type": "State", "name": "Tamil Nadu" },
-        offers: {
-          "@type": "Offer",
-          priceCurrency: "INR",
-          price: String(ONEWAY_RATES.suv.perKm),
-          priceSpecification: {
-            "@type": "UnitPriceSpecification",
-            price: String(ONEWAY_RATES.suv.perKm),
-            priceCurrency: "INR",
-            unitText: "per kilometer",
-            referenceQuantity: { "@type": "QuantitativeValue", value: "1", unitCode: "KMT" },
-          },
-          availability: "https://schema.org/InStock",
-        },
+        offers: outstationOffers("suv"),
       },
       {
         "@type": "Service",
         "@id": "https://cabschennai.in/tariff#crysta",
-        name: "Premium SUV — Toyota Innova Crysta - Chennai",
-        description: "Toyota Innova Crysta — 6+1 standard (7+1 subject to availability) for corporate and long outstation trips",
+        name: "Premium SUV — Toyota Innova Crysta - Chennai (Round-Trip Outstation)",
+        description: "Toyota Innova Crysta — 6+1 standard (7+1 subject to availability). Outstation rate is round-trip only; no one-way Crysta rate is offered.",
         provider: { "@id": "https://cabschennai.in/#organization" },
         serviceType: "Taxi Service",
         areaServed: { "@type": "State", "name": "Tamil Nadu" },
-        offers: {
-          "@type": "Offer",
-          priceCurrency: "INR",
-          price: String(ONEWAY_RATES.crysta.perKm),
-          priceSpecification: {
-            "@type": "UnitPriceSpecification",
-            price: String(ONEWAY_RATES.crysta.perKm),
-            priceCurrency: "INR",
-            unitText: "per kilometer",
-            referenceQuantity: { "@type": "QuantitativeValue", value: "1", unitCode: "KMT" },
-          },
-          availability: "https://schema.org/InStock",
-        },
+        offers: outstationOffers("crysta"),
       },
       {
         "@type": "Service",
@@ -531,19 +542,7 @@ const Tariff = () => {
         provider: { "@id": "https://cabschennai.in/#organization" },
         serviceType: "Taxi Service",
         areaServed: { "@type": "State", "name": "Tamil Nadu" },
-        offers: {
-          "@type": "Offer",
-          priceCurrency: "INR",
-          price: String(ONEWAY_RATES.tempo.perKm),
-          priceSpecification: {
-            "@type": "UnitPriceSpecification",
-            price: String(ONEWAY_RATES.tempo.perKm),
-            priceCurrency: "INR",
-            unitText: "per kilometer",
-            referenceQuantity: { "@type": "QuantitativeValue", value: "1", unitCode: "KMT" },
-          },
-          availability: "https://schema.org/InStock",
-        },
+        offers: outstationOffers("tempo"),
       },
       // Service offerings
       {
@@ -569,16 +568,7 @@ const Tariff = () => {
         name: "Local Chennai Car Rental Packages",
         description: `Hourly local car rental with driver in Chennai, 4 hr / 40 km to 12 hr / 120 km; beyond 12 hr / 120 km each additional package level (1 hour and 10 km) is ${inr(LOCAL_PACKAGE_STEP.sedan)} (Sedan) or ${inr(LOCAL_PACKAGE_STEP.suv)} (SUV)`,
         provider: { "@id": "https://cabschennai.in#organization" },
-        offers: {
-          "@type": "Offer",
-          priceSpecification: {
-            "@type": "PriceSpecification",
-            price: String(LOCAL_PACKAGES["6hr-60km"].sedan),
-            priceCurrency: "INR",
-            minPrice: String(LOCAL_PACKAGES["4hr-40km"].sedan),
-            maxPrice: String(LOCAL_PACKAGES["12hr-120km"].tempo),
-          },
-        },
+        offers: localPackageOffers,
       },
       // BreadcrumbList
       {
@@ -1029,6 +1019,7 @@ const Tariff = () => {
                       <p className="text-sm text-muted-foreground mb-3">{v.models} · up to {v.pax} passengers, excluding the driver</p>
                       <dl className="space-y-2">
                         <div className="flex justify-between gap-4"><dt>12 hours / 120 km</dt><dd className="text-primary font-semibold">{inr(v.base)}</dd></div>
+                        <div className="flex justify-between gap-4"><dt>13 hours / 130 km (one additional level)</dt><dd className="text-primary font-semibold">{inr(v.base + v.step)}</dd></div>
                         <div className="flex justify-between gap-4"><dt>Each additional level (1 hour and 10 km)</dt><dd className="text-primary font-semibold">{inr(v.step)}</dd></div>
                       </dl>
                       <p className="text-sm text-muted-foreground mt-3">
@@ -1038,7 +1029,8 @@ const Tariff = () => {
                   ))}
                 </div>
                 <div className="mt-4 p-4 bg-muted/50 rounded-lg text-sm space-y-2" role="note">
-                  <p><strong>How the package progresses:</strong> For local full-day packages, exceeding either 12 hours or 120 km moves the booking to the next applicable package level. Each additional level costs {inr(LOCAL_PACKAGE_STEP.sedan)} for a Sedan or {inr(LOCAL_PACKAGE_STEP.suv)} for an SUV and covers an additional 1 hour and 10 km. If both limits are exceeded within the same level, only one increment applies. Additional usage is calculated and confirmed by our operations team. The online booking form covers up to 12 hours / 120 km only — additional usage is never collected online. Tempo Traveller trips beyond the published packages are quoted by our live agent.</p>
+                  <p><strong>How the package progresses:</strong> {LOCAL_PROGRESSION_TEXT} {LOCAL_BOOKING_FORM_NOTE} Tempo Traveller trips beyond the published packages are quoted by our live agent.</p>
+                  <p><strong>Innova Crysta local package:</strong> {inr(LOCAL_PACKAGE_ROWS.find((r) => r.id === "crysta-15h")!.price)} for 15 hours / 150 km (Premium SUV, up to {LOCAL_CAPACITY.crysta} passengers excluding the driver) — not a 12 hours / 120 km package.</p>
                   <p><strong>Driver bata:</strong> not charged on local packages.</p>
                   <p><strong>Airport pickup, parking and entry charges:</strong> airport pickup or access charges, parking (for example at shopping malls or Marina Beach) and tourist-spot entry fees are additional at actual cost where they apply. They depend on the location and are not included in the package price.</p>
                 </div>

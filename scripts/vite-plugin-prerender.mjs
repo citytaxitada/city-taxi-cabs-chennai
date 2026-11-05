@@ -701,6 +701,7 @@ function renderHtml(template, url, meta, hubBlock, today, opts = {}) {
     ${introMdCss}<p class="prerender-hero-intro" style="${introStyle}">${escHtml(meta.intro)}</p>
     ${highlightsList ? `<ul style="color:#374151;line-height:1.8;padding-left:1.25rem;margin:0 0 1.5rem">${highlightsList}</ul>` : ''}
     ${answersList}
+    ${meta.staticSectionHtml || ''}
     <p style="color:#374151;margin:0 0 1.5rem">Call <a href="tel:+918428297982" style="color:#4285F4;font-weight:600">+91 84282 97982</a> or email <a href="mailto:booking@cabschennai.in" style="color:#4285F4">booking@cabschennai.in</a> to book.</p>
     ${faqsList ? `<section><h2 style="font-size:1.5rem;font-weight:700;color:#1e3a5f;margin:1.5rem 0 1rem">Frequently Asked Questions</h2>${faqsList}</section>` : ''}
     ${STATIC_NOSCRIPT_HUB}
@@ -836,6 +837,12 @@ export function prerenderPlugin() {
      if (th.TARIFF_HERO) {
       const T = th.TARIFF_HERO;
       STATIC_PAGE_META['/tariff'] = { ...STATIC_PAGE_META['/tariff'], title: T.title, description: T.description, h1: T.h1, intro: T.intro, heroStyle: 'tariff' };
+     }
+     // Full local package summary (prices, capacities, progression) in the
+     // static HTML — same canonical source as the React page.
+     const tls = await ssrServer.ssrLoadModule('/src/data/tariffLocalSummary.ts');
+     if (tls.renderTariffLocalSummaryHtml) {
+      STATIC_PAGE_META['/tariff'] = { ...STATIC_PAGE_META['/tariff'], staticSectionHtml: tls.renderTariffLocalSummaryHtml() };
      }
      const sh = await ssrServer.ssrLoadModule('/src/data/sriCityHero.ts');
      if (sh.SRI_CITY_HERO_INTRO) {
