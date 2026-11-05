@@ -448,10 +448,6 @@ const Tariff = () => {
         isPartOf: { "@id": "https://cabschennai.in#website" },
         datePublished: "2024-01-15",
         dateModified: new Date().toISOString().split('T')[0],
-        speakable: {
-          "@type": "SpeakableSpecification",
-          cssSelector: [".price-summary", ".faq-answer", ".route-price"],
-        },
       },
       {
         "@type": "WebSite",
