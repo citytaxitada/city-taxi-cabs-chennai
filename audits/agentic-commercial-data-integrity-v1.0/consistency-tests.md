@@ -1,6 +1,6 @@
 # Canonical Commercial Fact Consistency — test run
 
-Generated: 2026-11-05T19:54:35.275Z
+Generated: 2026-11-05T17:54:13.731Z
 
 BLOCKING checks: 41/41 passed
 REPORTED findings (owner decision required, non-blocking unless STRICT=1): 0
@@ -9,7 +9,7 @@ REPORTED findings (owner decision required, non-blocking unless STRICT=1): 0
 
 | Check | Result | Expected | Actual |
 |---|---|---|---|
-| route IDs are unique | PASS | 52 | 52 |
+| route IDs are unique | PASS | 51 | 51 |
 | no alias resolves to two canonical routes | PASS | 0 | 0 |
 | mandatory route present: CHENNAI_PONDICHERRY | PASS | present | present |
 | mandatory route present: CHENNAI_GUMMIDIPOONDI | PASS | present | present |
