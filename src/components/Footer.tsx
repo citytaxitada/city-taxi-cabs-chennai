@@ -266,8 +266,8 @@ const Footer = () => {
               <span className="text-muted-foreground">|</span>
               <div className="flex items-center gap-1.5">
                 <Mail className="h-3 w-3 text-primary" aria-hidden="true" />
-                <a href="mailto:booking@cabschennai.in" className="text-muted-foreground hover:text-primary transition-colors" itemProp="email">
-                  booking@cabschennai.in
+                <a href="mailto:booking@cabschennai.in" className="text-muted-foreground hover:text-primary transition-colors">
+                  <span itemProp="email">booking@cabschennai.in</span>
                 </a>
               </div>
             </div>
