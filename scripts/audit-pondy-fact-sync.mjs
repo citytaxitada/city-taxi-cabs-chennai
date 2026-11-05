@@ -120,7 +120,7 @@ else {
     }
     // Block ends at the next top-level route key.
     const rest = prerender.slice(start + key.length + 4);
-    const nextKey = rest.search(/\n {2}'\//);
+    const nextKey = rest.search(/\n +'\//);
     const block = nextKey === -1 ? rest : rest.slice(0, nextKey);
 
     if (!block.includes("₹3,200")) fail(`prerender ${key}: missing sedan ₹3,200`);
