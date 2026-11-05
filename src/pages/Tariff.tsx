@@ -209,7 +209,6 @@ const localPackageOffers = LOCAL_PACKAGE_ROWS.map((r) => ({
   price: String(r.price),
   priceCurrency: "INR",
   eligibleDuration: { "@type": "QuantitativeValue", value: r.hours, unitCode: "HUR" },
-  eligibleQuantity: { "@type": "QuantitativeValue", value: r.km, unitCode: "KMT", unitText: "km included" },
   availability: "https://schema.org/InStock",
 }));
 
