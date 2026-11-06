@@ -12,7 +12,7 @@ const AboutSection = () => {
             
             <div className="grid md:grid-cols-2 gap-6 mb-8">
               <div>
-                <p className="text-xl font-semibold mb-3">Why Choose Our Cab Service?</h3>
+                <p className="text-xl font-semibold mb-3">Why Choose Our Cab Service?</p>
                 <p className="text-muted-foreground text-justify">
                   Our outstation cab booking service is designed to provide you with a seamless travel experience. Whether you're 
                   planning a trip from Chennai to Pondicherry, Bangalore, Tirupati, or any other destination, we offer competitive 
@@ -20,7 +20,7 @@ const AboutSection = () => {
                 </p>
               </div>
               <div>
-                <p className="text-xl font-semibold mb-3">Comprehensive Cab Solutions</h3>
+                <p className="text-xl font-semibold mb-3">Comprehensive Cab Solutions</p>
                 <p className="text-muted-foreground text-justify">
                   We specialize in various cab services including one-way taxi service, round-trip bookings, airport transfers, 
                   corporate travel solutions, and wedding car rentals. Our fleet includes sedans, SUVs, and luxury vehicles to 
