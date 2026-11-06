@@ -50,8 +50,8 @@ const blockFor = (src, id) => {
 // ── 1. Canonical facts ───────────────────────────────────────────────────
 for (const id of ["CHENNAI_PONDICHERRY", "CHENNAI_AIRPORT_PONDICHERRY", "PONDICHERRY_CHENNAI"]) {
   const pin = blockFor(canonical, id);
-  check(`canonical pins ${id} = 3200/4500/5500`,
-    /sedan: \{ fare: 3200/.test(pin) && /suv: \{ fare: 4500/.test(pin) && /crysta: \{ fare: 5500/.test(pin));
+  check(`canonical pins ${id} = 3200/4800/5500`,
+    /sedan: \{ fare: 3200/.test(pin) && /suv: \{ fare: 4800/.test(pin) && /crysta: \{ fare: 5500/.test(pin));
   check(`canonical distance ${id} = 150`, new RegExp(`\\n  ${id}: 150,`).test(canonical));
   const sets = (name) => {
     const m = canonical.match(new RegExp(`export const ${name} = new Set\\(\\[([\\s\\S]*?)\\]\\)`));
@@ -95,7 +95,7 @@ const airportSurfaces = {
 for (const [name, src] of Object.entries(airportSurfaces)) {
   check(`${name}: no "disclosed in the quotation" parking wording`, !/disclosed in the quotation/i.test(src));
   check(`${name}: parking, toll & permit included`, /parking/i.test(src) && /permit/i.test(src) && /toll/i.test(src));
-  check(`${name}: ₹3,200 / ₹4,500 / ₹5,500`, ["₹3,200", "₹4,500", "₹5,500"].every((f) => src.includes(f)));
+  check(`${name}: ₹3,200 / ₹4,800 / ₹5,500`, ["₹3,200", "₹4,800", "₹5,500"].every((f) => src.includes(f)));
 }
 check("airport page schema offers include 5500", /price: "5500"/.test(airport));
 check("airport page keeps 30/60 min waiting", /60 minutes for international/.test(airport) && /30 minutes for domestic|30-min \(domestic\)/.test(airport));
@@ -109,7 +109,7 @@ for (const [name, src] of Object.entries({
   "AI stack reverse": stackEntry("pondicherry-to-chennai-taxi"),
   "prerender reverse": prerenderEntry("/pondicherry-to-chennai-taxi"),
 })) {
-  check(`${name}: ₹3,200 / ₹4,500 / ₹5,500`, ["₹3,200", "₹4,500", "₹5,500"].every((f) => src.includes(f)));
+  check(`${name}: ₹3,200 / ₹4,800 / ₹5,500`, ["₹3,200", "₹4,800", "₹5,500"].every((f) => src.includes(f)));
   check(`${name}: same all-inclusive rates as Chennai → Pondicherry`, /same published all-inclusive rates/i.test(src));
 }
 check("reverse page schema offers include 5500", /price: "5500"/.test(reverse));
@@ -122,8 +122,8 @@ const rtSurfaces = {
   "prerender round trip": prerenderEntry("/chennai-to-pondicherry-round-trip-taxi"),
 };
 for (const [name, src] of Object.entries(rtSurfaces)) {
-  check(`${name}: no Innova ₹6,400 / sedan ₹4,800 round-trip claim`,
-    !/Innova[^\n'"]{0,40}₹6,400|₹6,400 \| Innova|Sedan ₹4,800|sedan ₹4,800|Sedan round-trip ₹4,800/.test(src));
+  check(`${name}: no Innova ₹6,400 / sedan ₹4,500 round-trip claim`,
+    !/Innova[^\n'"]{0,40}₹6,400|₹6,400 \| Innova|Sedan ₹4,500|sedan ₹4,500|Sedan round-trip ₹4,500/.test(src));
   check(`${name}: 1-day Sedan ₹5,680`, src.includes("₹5,680"));
   check(`${name}: 300 km + ₹14/km`, /300 km/.test(src) && /₹14\/km/.test(src));
   check(`${name}: no generic 250 km/day or ₹15/km`, !/250 km\/day|250 km per day|₹15\/km/.test(src));
