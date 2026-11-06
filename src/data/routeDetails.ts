@@ -125,8 +125,9 @@ export const routeDetails: RouteDetail[] = [
         }
       ],
       estimatedFares: [
-        { vehicleType: "Sedan", fare: "₹3,000 - ₹3,500" },
+        { vehicleType: "Sedan", fare: "₹3,200" },
         { vehicleType: "SUV", fare: "₹4,800" },
+        { vehicleType: "Innova Crysta", fare: "₹5,500" },
         { vehicleType: "Maxi Cab", fare: "₹11,600 - ₹12,000" }
       ],
       trustNote: CITY_CABS_TRUST_NOTE("Pondicherry")
