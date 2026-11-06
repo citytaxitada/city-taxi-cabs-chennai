@@ -50,8 +50,8 @@ const blockFor = (src, id) => {
 // ── 1. Canonical facts ───────────────────────────────────────────────────
 for (const id of ["CHENNAI_PONDICHERRY", "CHENNAI_AIRPORT_PONDICHERRY", "PONDICHERRY_CHENNAI"]) {
   const pin = blockFor(canonical, id);
-  check(`canonical pins ${id} = 3200/4800/5500`,
-    /sedan: \{ fare: 3200/.test(pin) && /suv: \{ fare: 4800/.test(pin) && /crysta: \{ fare: 5500/.test(pin));
+  check(`canonical pins ${id} = 3200/4500/5500`,
+    /sedan: \{ fare: 3200/.test(pin) && /suv: \{ fare: 4500/.test(pin) && /crysta: \{ fare: 5500/.test(pin));
   check(`canonical distance ${id} = 150`, new RegExp(`\\n  ${id}: 150,`).test(canonical));
   const sets = (name) => {
     const m = canonical.match(new RegExp(`export const ${name} = new Set\\(\\[([\\s\\S]*?)\\]\\)`));
@@ -95,7 +95,7 @@ const airportSurfaces = {
 for (const [name, src] of Object.entries(airportSurfaces)) {
   check(`${name}: no "disclosed in the quotation" parking wording`, !/disclosed in the quotation/i.test(src));
   check(`${name}: parking, toll & permit included`, /parking/i.test(src) && /permit/i.test(src) && /toll/i.test(src));
-  check(`${name}: ₹3,200 / ₹4,800 / ₹5,500`, ["₹3,200", "₹4,800", "₹5,500"].every((f) => src.includes(f)));
+  check(`${name}: ₹3,200 / ₹4,500 / ₹5,500`, ["₹3,200", "₹4,500", "₹5,500"].every((f) => src.includes(f)));
 }
 check("airport page schema offers include 5500", /price: "5500"/.test(airport));
 check("airport page keeps 30/60 min waiting", /60 minutes for international/.test(airport) && /30 minutes for domestic|30-min \(domestic\)/.test(airport));
@@ -109,7 +109,7 @@ for (const [name, src] of Object.entries({
   "AI stack reverse": stackEntry("pondicherry-to-chennai-taxi"),
   "prerender reverse": prerenderEntry("/pondicherry-to-chennai-taxi"),
 })) {
-  check(`${name}: ₹3,200 / ₹4,800 / ₹5,500`, ["₹3,200", "₹4,800", "₹5,500"].every((f) => src.includes(f)));
+  check(`${name}: ₹3,200 / ₹4,500 / ₹5,500`, ["₹3,200", "₹4,500", "₹5,500"].every((f) => src.includes(f)));
   check(`${name}: same all-inclusive rates as Chennai → Pondicherry`, /same published all-inclusive rates/i.test(src));
 }
 check("reverse page schema offers include 5500", /price: "5500"/.test(reverse));
@@ -132,7 +132,7 @@ check("round-trip title leads with ₹5,680 1-Day Sedan",
   roundTrip.includes('pageTitle = "Chennai to Pondicherry Round Trip ₹5,680 | 1-Day Sedan"') &&
   prerenderEntry("/chennai-to-pondicherry-round-trip-taxi").includes("title: 'Chennai to Pondicherry Round Trip ₹5,680 | 1-Day Sedan'"));
 check("round-trip schema has no 6400 offer", !/price: "6400"/.test(roundTrip));
-for (const p of ["5680", "8900", "12400", "16200", "8060", "11900", "17300", "22600"]) {
+for (const p of ["5680", "8900", "12400", "16200", "8000", "11900", "17300", "22600"]) {
   check(`round-trip schema offer ${p}`, roundTrip.includes(`price: "${p}"`));
 }
 for (const [name, src] of Object.entries({ "AI stack hub": stackEntry("chennai-to-pondicherry-taxi"), "AI stack tour": stackEntry("chennai-to-pondicherry-tour-package") })) {
@@ -144,7 +144,7 @@ const tourTitle = "Chennai to Pondicherry Tour Package ₹5,680 | 1–4 Day Cab"
 check("tour title 1–4 day (React)", tour.includes(`pageTitle = "${tourTitle}"`));
 check("tour title 1–4 day (prerender)", prerender.includes(`title: '${tourTitle}'`));
 check("no 1–3 day tour copy", !/1–3 Day|1 – 3 days|1–3 days/.test(tour + prerender + stackEntry("chennai-to-pondicherry-tour-package")));
-for (const p of ["5680", "8900", "12400", "16200", "8060", "11900", "17300", "22600"]) {
+for (const p of ["5680", "8900", "12400", "16200", "8000", "11900", "17300", "22600"]) {
   check(`tour schema offer ${p}`, tour.includes(`price: "${p}"`));
 }
 check("hub nav lists 4D ₹16,200 and 1–4 day tour", hubNav.includes("4D ₹16,200") && hubNav.includes("1–4 day"));

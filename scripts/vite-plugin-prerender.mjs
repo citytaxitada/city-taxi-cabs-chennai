@@ -311,7 +311,7 @@ const STATIC_PAGE_META = {
  },
  // Patch 2: Chennai → destination fare cluster (7 indexable pages)
  '/fare-from-chennai-to-bangalore': { title: '', description: '', h1: 'Chennai to Bangalore Taxi Fare', intro: '' }, // title/description/intro derived from fareDestinations.ts at build time
- '/fare-from-chennai-to-pondicherry': { title: 'Chennai to Pondicherry Fare ₹3,200 | One-Way Cab Tariff', description: 'Chennai to Pondicherry taxi fare: sedan ₹3,200, SUV ₹4,800, Innova ₹5,500. 150 km · 3 hrs. All-inclusive, no hidden charges. 24/7 booking.', h1: 'Chennai to Pondicherry Taxi Fare', intro: 'Chennai to Pondicherry is the most-booked weekend route at City Cabs — 150 km along the East Coast Road (ECR) past Mahabalipuram, Kalpakkam and Marakkanam in just 3 hours. Sedan ₹3,200, SUV ₹4,800, Innova Crysta ₹5,500 one-way, inclusive of all charges with no hidden charges. Round-trip 1-day Innova ₹8,000, inclusive of all charges with up to 300 km included; extra kilometres ₹18 each. ECR is scenic; GST/NH32 via Tindivanum is faster in monsoon. 24/7 doorstep pickup with vehicles and chauffeurs.' },
+ '/fare-from-chennai-to-pondicherry': { title: 'Chennai to Pondicherry Fare ₹3,200 | One-Way Cab Tariff', description: 'Chennai to Pondicherry taxi fare: sedan ₹3,200, SUV ₹4,500, Innova ₹5,500. 150 km · 3 hrs. All-inclusive, no hidden charges. 24/7 booking.', h1: 'Chennai to Pondicherry Taxi Fare', intro: 'Chennai to Pondicherry is the most-booked weekend route at City Cabs — 150 km along the East Coast Road (ECR) past Mahabalipuram, Kalpakkam and Marakkanam in just 3 hours. Sedan ₹3,200, SUV ₹4,500, Innova Crysta ₹5,500 one-way, inclusive of all charges with no hidden charges. Round-trip 1-day Innova ₹8,000, inclusive of all charges with up to 300 km included; extra kilometres ₹18 each. ECR is scenic; GST/NH32 via Tindivanum is faster in monsoon. 24/7 doorstep pickup with vehicles and chauffeurs.' },
  '/fare-from-chennai-to-tirupati': { title: '', description: '', h1: 'Chennai to Tirupati Taxi Fare', intro: '' }, // title/description/intro derived from fareDestinations.ts at build time
  '/fare-from-chennai-to-vellore': { title: '', description: '', h1: 'Chennai to Vellore Taxi Fare', intro: '' }, // title/description/intro derived from fareDestinations.ts at build time
  '/fare-from-chennai-to-coimbatore': { title: '', description: '', h1: 'Chennai to Coimbatore Taxi Fare', intro: '' }, // title/description/intro derived from fareDestinations.ts at build time
@@ -327,12 +327,12 @@ const STATIC_PAGE_META = {
  // ===== Patch v2 — CTR-optimized overrides for high-impression / zero-CTR clusters (GSC 2026-Q2) =====
  '/chennai-to-pondicherry-taxi': {
   title: 'Chennai to Pondicherry Taxi ₹3,200 | 150 km ECR · 3 hrs',
-  description: 'Chennai to Pondicherry one-way taxi ₹3,200 sedan, ₹4,800 SUV (150 km, 3 hrs via ECR). All-inclusive drop taxi, no return fare. WhatsApp 84282 97982.',
+  description: 'Chennai to Pondicherry one-way taxi ₹3,200 sedan, ₹4,500 SUV (150 km, 3 hrs via ECR). All-inclusive drop taxi, no return fare. WhatsApp 84282 97982.',
   h1: 'Chennai to Pondicherry Taxi — One-Way Cab & Fare',
-  intro: 'Chennai to Pondicherry is 150 km / 3 hours along the scenic East Coast Road (ECR) past Mahabalipuram, Kalpakkam and Marakkanam. City Cabs runs 24/7 one-way drop taxi at ₹3,200 sedan (Swift Dzire, Etios), ₹4,800 SUV (Ertiga) and ₹5,500 Innova Crysta — inclusive of all charges, no hidden charges and no return-leg charge. Round-trip 1-day Innova ₹8,000, inclusive of all charges with up to 300 km included; extra km ₹18/km. Doorstep pickup from any Chennai locality including Perungudi, Thiruvanmiyur and Velachery.',
+  intro: 'Chennai to Pondicherry is 150 km / 3 hours along the scenic East Coast Road (ECR) past Mahabalipuram, Kalpakkam and Marakkanam. City Cabs runs 24/7 one-way drop taxi at ₹3,200 sedan (Swift Dzire, Etios), ₹4,500 SUV (Ertiga) and ₹5,500 Innova Crysta — inclusive of all charges, no hidden charges and no return-leg charge. Round-trip 1-day Innova ₹8,000, inclusive of all charges with up to 300 km included; extra km ₹18/km. Doorstep pickup from any Chennai locality including Perungudi, Thiruvanmiyur and Velachery.',
   highlights: [
    'Chennai to Pondicherry: 150 km · 3 hrs via ECR',
-   'One-way sedan ₹3,200 · SUV ₹4,800 · Innova Crysta ₹5,500',
+   'One-way sedan ₹3,200 · SUV ₹4,500 · Innova Crysta ₹5,500',
    'Fare inclusive of all charges — no hidden charges',
    'Round-trip 1-day Innova ₹8,000 · up to 300 km · all charges included · extra km ₹18/km',
    'Doorstep pickup from Perungudi, Thiruvanmiyur, Velachery',
@@ -340,83 +340,83 @@ const STATIC_PAGE_META = {
    'Drop taxi · · GST invoice · 24/7 WhatsApp',
   ],
   faqs: [
-   { question: 'What is the Chennai to Pondicherry taxi fare?', answer: 'Chennai to Pondicherry one-way taxi fare is ₹3,200 sedan, ₹4,800 SUV, ₹5,500 Innova Crysta — fixed price inclusive of all charges, no hidden charges and no return charge. Round-trip 1-day Innova ₹8,000, inclusive of all charges with up to 300 km included; extra km ₹18/km.' },
+   { question: 'What is the Chennai to Pondicherry taxi fare?', answer: 'Chennai to Pondicherry one-way taxi fare is ₹3,200 sedan, ₹4,500 SUV, ₹5,500 Innova Crysta — fixed price inclusive of all charges, no hidden charges and no return charge. Round-trip 1-day Innova ₹8,000, inclusive of all charges with up to 300 km included; extra km ₹18/km.' },
    { question: 'How long does Chennai to Pondicherry take by cab?', answer: '3 hours via the East Coast Road (ECR) — 150 km. NH32 via Tindivanam is slightly faster (2 h 45 m) in monsoon when ECR is wet.' },
    { question: 'Is there a one-way drop taxi from Chennai to Pondicherry?', answer: 'Yes — one-way drop sedan ₹3,200 with no return-leg fare. You only pay for the outbound 150 km. WhatsApp 84282 97982 for instant booking.' },
-   { question: 'What is the Chennai to Puducherry taxi price?', answer: 'Same as Pondicherry (Puducherry is the official name): sedan ₹3,200, SUV ₹4,800, Innova Crysta ₹5,500 one-way, inclusive of toll, GST and driver bata.' },
+   { question: 'What is the Chennai to Puducherry taxi price?', answer: 'Same as Pondicherry (Puducherry is the official name): sedan ₹3,200, SUV ₹4,500, Innova Crysta ₹5,500 one-way, inclusive of toll, GST and driver bata.' },
    { question: 'Is the Chennai to Pondicherry fare all-inclusive?', answer: 'Yes. The published Chennai to Pondicherry fare is inclusive of toll, GST, permit, parking and driver bata. There are no hidden charges added at drop.' },
   ],
  },
  '/pondicherry-to-chennai-taxi': {
   title: 'Pondicherry to Chennai Taxi ₹3,200 | One Way Drop',
-  description: 'Pondicherry to Chennai drop taxi — Sedan ₹3,200, SUV ₹4,800, Crysta ₹5,500 all-inclusive, 150 km via ECR, 3 hr. MAA airport drop included.',
+  description: 'Pondicherry to Chennai drop taxi — Sedan ₹3,200, SUV ₹4,500, Crysta ₹5,500 all-inclusive, 150 km via ECR, 3 hr. MAA airport drop included.',
   h1: 'Pondicherry to Chennai Taxi — One-Way Cab & Airport Drop',
-  intro: 'Pondicherry to Chennai is 150 km via ECR — about 3 hours doorstep to doorstep. One-way all-inclusive fares: Sedan ₹3,200, SUV ₹4,800, Innova Crysta ₹5,500 — the same published all-inclusive rates as Chennai to Pondicherry. Drop at Chennai Airport (MAA) is included at the same fare, with no extra charge for parking, toll or permit. Pickup from White Town, Auroville, Promenade Beach, Pondicherry Bus Stand or any hotel.',
+  intro: 'Pondicherry to Chennai is 150 km via ECR — about 3 hours doorstep to doorstep. One-way all-inclusive fares: Sedan ₹3,200, SUV ₹4,500, Innova Crysta ₹5,500 — the same published all-inclusive rates as Chennai to Pondicherry. Drop at Chennai Airport (MAA) is included at the same fare, with no extra charge for parking, toll or permit. Pickup from White Town, Auroville, Promenade Beach, Pondicherry Bus Stand or any hotel.',
   highlights: [
    'Pondicherry → Chennai: 150 km · 3 hrs · ₹3,200 sedan',
-   'SUV ₹4,800 · Innova Crysta ₹5,500 · all-inclusive',
+   'SUV ₹4,500 · Innova Crysta ₹5,500 · all-inclusive',
    'Chennai Airport (MAA) drop at the same fare',
    'Doorstep pickup: White Town, Auroville, Promenade',
    'Flight tracking on airport drops · advance booking',
    'GST invoice · · drivers',
   ],
   faqs: [
-   { question: 'What is the Pondicherry to Chennai taxi fare?', answer: 'Pondicherry to Chennai one-way is Sedan ₹3,200, SUV ₹4,800, Innova Crysta ₹5,500 — all-inclusive for the 150 km / 3 hour run via ECR.' },
-   { question: 'Pondicherry to Chennai Airport drop?', answer: 'Yes — Pondicherry to Chennai Airport (MAA) drop is included in the same all-inclusive fare: Sedan ₹3,200, SUV ₹4,800, Innova Crysta ₹5,500 — no extra charge for parking, toll or permit.' },
+   { question: 'What is the Pondicherry to Chennai taxi fare?', answer: 'Pondicherry to Chennai one-way is Sedan ₹3,200, SUV ₹4,500, Innova Crysta ₹5,500 — all-inclusive for the 150 km / 3 hour run via ECR.' },
+   { question: 'Pondicherry to Chennai Airport drop?', answer: 'Yes — Pondicherry to Chennai Airport (MAA) drop is included in the same all-inclusive fare: Sedan ₹3,200, SUV ₹4,500, Innova Crysta ₹5,500 — no extra charge for parking, toll or permit.' },
    { question: 'Do you pick up from White Town or Auroville?', answer: 'Yes — 24/7 doorstep pickup from White Town, Auroville, Promenade Beach, Pondicherry Bus Stand, ISKCON or any hotel.' },
   ],
  },
 
  '/chennai-airport-to-pondicherry-taxi': {
   title: 'Chennai Airport to Pondicherry Taxi ₹3,200 | MAA → Pondy',
-  description: 'Chennai Airport (MAA) to Pondicherry taxi — Sedan ₹3,200, SUV ₹4,800, Crysta ₹5,500 all-inclusive (parking, toll, permit). 150 km via ECR. 24/7.',
+  description: 'Chennai Airport (MAA) to Pondicherry taxi — Sedan ₹3,200, SUV ₹4,500, Crysta ₹5,500 all-inclusive (parking, toll, permit). 150 km via ECR. 24/7.',
   h1: 'Chennai Airport to Pondicherry Taxi — MAA Direct Drop',
-  intro: 'Chennai Airport (MAA) to Pondicherry is a fixed 150 km via ECR, about 3 to 3.5 hours. Sedan ₹3,200, SUV ₹4,800, Innova Crysta ₹5,500 — all-inclusive, covering airport parking, toll and interstate permit with no extra charge. Includes flight tracking, name placard at terminal arrivals, 30 minutes of complimentary waiting for domestic arrivals and 60 minutes for international arrivals and toll. Most popular with NRI families heading to Pondy beach hotels and Auroville guests.',
+  intro: 'Chennai Airport (MAA) to Pondicherry is a fixed 150 km via ECR, about 3 to 3.5 hours. Sedan ₹3,200, SUV ₹4,500, Innova Crysta ₹5,500 — all-inclusive, covering airport parking, toll and interstate permit with no extra charge. Includes flight tracking, name placard at terminal arrivals, 30 minutes of complimentary waiting for domestic arrivals and 60 minutes for international arrivals and toll. Most popular with NRI families heading to Pondy beach hotels and Auroville guests.',
   highlights: [
    'Chennai Airport (MAA) → Pondicherry: 150 km via ECR · 3 – 3.5 hrs',
-   'Sedan ₹3,200 · SUV ₹4,800 · Innova Crysta ₹5,500 · all-inclusive',
+   'Sedan ₹3,200 · SUV ₹4,500 · Innova Crysta ₹5,500 · all-inclusive',
    'Airport parking, toll and interstate permit included',
    'Flight tracking · name placard · 30 min free wait (domestic) · 60 min (international)',
    'Auroville, White Town, ISKCON drop included in fare',
    'GST invoice for corporate / NRI bookings',
   ],
   faqs: [
-   { question: 'Chennai Airport to Pondicherry taxi fare?', answer: 'Chennai Airport (MAA) to Pondicherry sedan is ₹3,200, SUV ₹4,800, Innova Crysta ₹5,500 — 150 km via ECR, all-inclusive of airport parking, toll and interstate permit.' },
+   { question: 'Chennai Airport to Pondicherry taxi fare?', answer: 'Chennai Airport (MAA) to Pondicherry sedan is ₹3,200, SUV ₹4,500, Innova Crysta ₹5,500 — 150 km via ECR, all-inclusive of airport parking, toll and interstate permit.' },
    { question: 'How long does MAA to Pondicherry take?', answer: '3 to 3.5 hours for the fixed 150 km via ECR.' },
    { question: 'Do you offer flight tracking?', answer: 'Yes — every airport pickup tracks your flight in real-time with 30 minutes of complimentary waiting for domestic arrivals and 60 minutes for international arrivals, name placard at arrivals and direct driver phone share 30 minutes before landing.' },
   ],
  },
  '/chennai-to-pondicherry-one-way-taxi': {
   title: 'Chennai to Pondicherry One-Way Taxi ₹3,200 | Drop · 24/7',
-  description: 'Chennai to Pondicherry one-way drop taxi ₹3,200 sedan, ₹4,800 SUV. All-inclusive, no return fare. 150 km via ECR · 3 hrs. WhatsApp 84282 97982.',
+  description: 'Chennai to Pondicherry one-way drop taxi ₹3,200 sedan, ₹4,500 SUV. All-inclusive, no return fare. 150 km via ECR · 3 hrs. WhatsApp 84282 97982.',
   h1: 'Chennai to Pondicherry One-Way Drop Taxi',
-  intro: 'One-way drop taxi from Chennai to Pondicherry — pay only the outbound 150 km, no empty return-leg charge. Sedan ₹3,200, SUV ₹4,800, Innova Crysta ₹5,500, inclusive of all charges with no hidden charges. 24/7 doorstep pickup, fixed price, .',
+  intro: 'One-way drop taxi from Chennai to Pondicherry — pay only the outbound 150 km, no empty return-leg charge. Sedan ₹3,200, SUV ₹4,500, Innova Crysta ₹5,500, inclusive of all charges with no hidden charges. 24/7 doorstep pickup, fixed price, .',
   highlights: [
    'One-way only — no return charge',
-   'Sedan ₹3,200 · SUV ₹4,800 · Innova Crysta ₹5,500',
+   'Sedan ₹3,200 · SUV ₹4,500 · Innova Crysta ₹5,500',
    '150 km via ECR · 3 hrs',
    'Inclusive of all charges — no hidden charges',
    'Instant WhatsApp confirmation 24/7',
   ],
   faqs: [
-   { question: 'How does the one-way drop taxi work?', answer: 'You pay only the 150 km outbound. We send a cab returning to Chennai anyway, so there is no return-leg charge. Fixed sedan ₹3,200, SUV ₹4,800, Innova Crysta ₹5,500.' },
+   { question: 'How does the one-way drop taxi work?', answer: 'You pay only the 150 km outbound. We send a cab returning to Chennai anyway, so there is no return-leg charge. Fixed sedan ₹3,200, SUV ₹4,500, Innova Crysta ₹5,500.' },
    { question: 'Cheapest one-way Chennai to Pondicherry cab?', answer: 'Sedan ₹3,200 is the cheapest fixed-fare one-way option, inclusive of all charges. WhatsApp 84282 97982 for instant booking.' },
   ],
  },
  '/chennai-to-pondicherry-round-trip-taxi': {
   title: 'Chennai to Pondicherry Round Trip ₹5,680 | 1-Day Sedan',
-  description: 'Chennai to Pondicherry round trip: 1-day Sedan ₹5,680 all-inclusive, up to 300 km, extra km ₹14/km. 2D ₹8,900, 3D ₹12,400, 4D ₹16,200. SUV from ₹8,060.',
+  description: 'Chennai to Pondicherry round trip: 1-day Sedan ₹5,680 all-inclusive, up to 300 km, extra km ₹14/km. 2D ₹8,900, 3D ₹12,400, 4D ₹16,200. SUV from ₹8,000.',
   h1: 'Chennai to Pondicherry Round-Trip Taxi',
-  intro: 'Round-trip Pondicherry cab from Chennai — 1-day Sedan ₹5,680, inclusive of all charges with up to 300 km included and extra kilometres at ₹14/km. Sedan 2D ₹8,900, 3D ₹12,400, 4D ₹16,200; SUV 1D ₹8,060, 2D ₹11,900, 3D ₹17,300, 4D ₹22,600, with the km allowance for SUV and multi-day trips confirmed in your quote. Perfect for Auroville stays, French Quarter weekends and Mahabalipuram + Pondy combo trips.',
+  intro: 'Round-trip Pondicherry cab from Chennai — 1-day Sedan ₹5,680, inclusive of all charges with up to 300 km included and extra kilometres at ₹14/km. Sedan 2D ₹8,900, 3D ₹12,400, 4D ₹16,200; Innova 1D ₹8,000 (300 km incl., extra km ₹18), 2D ₹11,900, 3D ₹17,300, 4D ₹22,600, with the km allowance for SUV and multi-day trips confirmed in your quote. Perfect for Auroville stays, French Quarter weekends and Mahabalipuram + Pondy combo trips.',
   highlights: [
    '1-day Sedan round trip ₹5,680 · all charges included',
    '1-day Sedan: up to 300 km included · extra km ₹14/km',
    'Sedan 2D ₹8,900 · 3D ₹12,400 · 4D ₹16,200',
-   'SUV 1D ₹8,060 · 2D ₹11,900 · 3D ₹17,300 · 4D ₹22,600',
+   'Innova 1D ₹8,000 (300 km incl., extra km ₹18) · 2D ₹11,900 · 3D ₹17,300 · 4D ₹22,600',
    'Add Mahabalipuram stop free of charge',
   ],
   faqs: [
-   { question: 'Chennai to Pondicherry round-trip fare?', answer: '1-day Sedan round trip is ₹5,680, inclusive of all charges with up to 300 km included; extra kilometres are ₹14/km. Sedan 2D ₹8,900, 3D ₹12,400, 4D ₹16,200; SUV 1D ₹8,060, 2D ₹11,900, 3D ₹17,300, 4D ₹22,600.' },
+   { question: 'Chennai to Pondicherry round-trip fare?', answer: '1-day Sedan round trip is ₹5,680, inclusive of all charges with up to 300 km included; extra kilometres are ₹14/km. Sedan 2D ₹8,900, 3D ₹12,400, 4D ₹16,200; Innova 1D ₹8,000 (300 km incl., extra km ₹18), 2D ₹11,900, 3D ₹17,300, 4D ₹22,600.' },
    { question: 'Can I add a Mahabalipuram stop?', answer: 'Yes — Mahabalipuram is on the ECR route, so add a 2-hour stop free of charge. Extra extended stops are billed at ₹150/hour.' },
   ],
  },

@@ -223,7 +223,7 @@ var allRoutes = [
     destinationType: "beach",
     // Owner-published fixed fares (23 Aug 2026) — see src/data/canonicalFacts.ts
     sedanFare: { min: 3200, max: 3200 },
-    suvFare: { min: 4800, max: 4800 },
+    suvFare: { min: 4500, max: 4500 },
     maxiCabFare: { min: 11600, max: 12e3 },
     hasDetailedInfo: true
   },
@@ -1149,7 +1149,7 @@ var CITY_TIRUPATI_EVIDENCE = "Business owner confirmation, 24 Sep 2026 (final SU
 var GUMMIDIPOONDI_CONFIRMED_AT = "2026-09-25";
 var GUMMIDIPOONDI_EVIDENCE = "Business owner confirmation, 25 Sep 2026: Gummidipoondi cluster published one-way fares. Gummidipoondi is a service area / stationed-fleet operating hub, not a physical office.";
 var PONDY_CORRIDOR_CONFIRMED_AT = "2026-11-06";
-var PONDY_CORRIDOR_EVIDENCE = "Business owner confirmation, 6 Nov 2026: Pondicherry \u2192 Chennai and Chennai Airport (MAA) \u2192 Pondicherry are 150 km via ECR, Sedan \u20B93,200 / SUV \u20B94,800 / Innova Crysta \u20B95,500 one-way, inclusive of all charges including airport parking, toll and interstate permit.";
+var PONDY_CORRIDOR_EVIDENCE = "Business owner confirmation, 6 Nov 2026: Pondicherry \u2192 Chennai and Chennai Airport (MAA) \u2192 Pondicherry are 150 km via ECR, Sedan \u20B93,200 / SUV \u20B94,500 / Innova Crysta \u20B95,500 one-way, inclusive of all charges including airport parking, toll and interstate permit.";
 var toRouteId = (slugId) => slugId.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").toUpperCase();
 var CANONICAL_URL_OVERRIDES = {
   // Bespoke pages that take precedence over the generated route in App.tsx.
@@ -1176,13 +1176,13 @@ var PUBLISHED_PINS = {
   // parking, toll, interstate permit). Separate identity from the city leg.
   CHENNAI_AIRPORT_PONDICHERRY: {
     sedan: { fare: 3200, verifiedAt: PONDY_CORRIDOR_CONFIRMED_AT, evidence: PONDY_CORRIDOR_EVIDENCE },
-    suv: { fare: 4800, verifiedAt: PONDY_CORRIDOR_CONFIRMED_AT, evidence: PONDY_CORRIDOR_EVIDENCE },
+    suv: { fare: 4500, verifiedAt: PONDY_CORRIDOR_CONFIRMED_AT, evidence: PONDY_CORRIDOR_EVIDENCE },
     crysta: { fare: 5500, verifiedAt: PONDY_CORRIDOR_CONFIRMED_AT, evidence: PONDY_CORRIDOR_EVIDENCE }
   },
   // Owner-confirmed 2026-11-06 — explicit reverse route identity.
   PONDICHERRY_CHENNAI: {
     sedan: { fare: 3200, verifiedAt: PONDY_CORRIDOR_CONFIRMED_AT, evidence: PONDY_CORRIDOR_EVIDENCE },
-    suv: { fare: 4800, verifiedAt: PONDY_CORRIDOR_CONFIRMED_AT, evidence: PONDY_CORRIDOR_EVIDENCE },
+    suv: { fare: 4500, verifiedAt: PONDY_CORRIDOR_CONFIRMED_AT, evidence: PONDY_CORRIDOR_EVIDENCE },
     crysta: { fare: 5500, verifiedAt: PONDY_CORRIDOR_CONFIRMED_AT, evidence: PONDY_CORRIDOR_EVIDENCE }
   },
   CHENNAI_AIRPORT_SRI_CITY: {

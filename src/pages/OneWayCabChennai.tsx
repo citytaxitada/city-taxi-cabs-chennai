@@ -139,7 +139,7 @@ const OneWayCabChennai = () => {
       route: "Chennai to Pondicherry",
       distance: pondicherryForwardCopy?.distanceText ?? "150 km",
       sedan: pondicherryForwardCopy?.sedanText ?? "₹3,200",
-      suv: pondicherryForwardCopy?.suvText ?? "₹4,800",
+      suv: pondicherryForwardCopy?.suvText ?? "₹4,500",
     },
     { route: "Chennai to Tirupati", distance: "160 km", sedan: "₹3,500", suv: "₹5,800" },
     { route: "Chennai to Bangalore", distance: "330 km", sedan: "₹6,500", suv: "₹9,500" },

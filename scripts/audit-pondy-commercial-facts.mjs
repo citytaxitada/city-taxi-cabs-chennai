@@ -5,7 +5,7 @@
  * Complements `audit-pondy-fact-sync.mjs`. That script guarantees the pinned
  * forward numbers; this one guarantees the COMMERCIAL POLICY around them:
  *
- *   Chennai → Pondicherry · 150 km · Sedan ₹3,200 · SUV ₹4,800 · Crysta ₹5,500
+ *   Chennai → Pondicherry · 150 km · Sedan ₹3,200 · SUV ₹4,500 · Crysta ₹5,500
  *   published fixed one-way · all-inclusive · no extra-charge language ·
  *   no per-km presentation · visible copy === JSON-LD === prerender.
  *
@@ -20,7 +20,7 @@ import { resolve } from "node:path";
 const ROOT = resolve(import.meta.dirname, "..");
 const read = (p) => (existsSync(resolve(ROOT, p)) ? readFileSync(resolve(ROOT, p), "utf8") : null);
 
-const PIN = { sedan: "₹3,200", suv: "₹4,800", crysta: "₹5,500", distance: "150 km" };
+const PIN = { sedan: "₹3,200", suv: "₹4,500", crysta: "₹5,500", distance: "150 km" };
 
 /** Retired forward fares. Any of these on a forward surface is a failure. */
 const RETIRED_FORWARD = [
@@ -169,7 +169,7 @@ if (errors.length) {
   console.error(`\n✗ pondy-commercial-facts: ${errors.length} problem(s)\n`);
   for (const e of errors) console.error(`  - ${e}`);
   console.error(
-    "\nForward Chennai → Pondicherry authority: 150 km · ₹3,200 / ₹4,800 / ₹5,500 · " +
+    "\nForward Chennai → Pondicherry authority: 150 km · ₹3,200 / ₹4,500 / ₹5,500 · " +
       "published fixed one-way · all-inclusive · no per-km presentation.\n",
   );
   process.exit(1);
