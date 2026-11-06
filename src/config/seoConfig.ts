@@ -73,8 +73,8 @@ export const companyNAP = {
 // Each page has UNIQUE title, description, and keywords to prevent cannibalization
 export const pageSEO = {
   home: {
-    title: "Cabs in Chennai ₹15/km | 24/7 Airport & Outstation Taxi",
-    description: "Book Chennai cabs in 30 sec • Airport drop ₹800 • Outstation ₹15/km • Sedan/SUV/Tempo • WhatsApp 84282 97982 • Instant confirmation • Rated 4.8★ on Google.",
+    title: "Chennai Cab Booking | Sri City, Airport, Outstation | City Cabs",
+    description: "Book Chennai cabs for MAA Airport transfers, local rides, outstation one-way drops and round trips to Sri City, Pondicherry and Tirupati. 24/7 booking.",
     keywords: [
       "cabs in chennai", "taxi in chennai", "car rental in chennai", "car travels in chennai",
       "drop taxi", "drop cab Chennai", "one way cab Chennai", "online cab booking",
