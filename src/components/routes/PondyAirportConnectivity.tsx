@@ -23,19 +23,19 @@ const TERMINALS = [
     terminal: "T1 · Domestic",
     pickup: "Current airport pickup point (West MLCP) — driver with name board on request",
     waiting: DOM_WAIT,
-    fare: "₹3,200 Sedan · ₹4,500 SUV · ₹5,500 Crysta",
+    fare: "₹3,200 Sedan · ₹4,800 SUV · ₹5,500 Crysta",
   },
   {
     terminal: "T2 · International (Anna International Terminal)",
     pickup: "Current airport pickup point (West MLCP) — meet & greet after customs",
     waiting: INTL_WAIT,
-    fare: "₹3,200 Sedan · ₹4,500 SUV · ₹5,500 Crysta",
+    fare: "₹3,200 Sedan · ₹4,800 SUV · ₹5,500 Crysta",
   },
   {
     terminal: "T4 · Domestic",
     pickup: "Current airport pickup point (West MLCP) — driver contacts you after landing",
     waiting: DOM_WAIT,
-    fare: "₹3,200 Sedan · ₹4,500 SUV · ₹5,500 Crysta",
+    fare: "₹3,200 Sedan · ₹4,800 SUV · ₹5,500 Crysta",
   },
 ];
 
@@ -67,7 +67,7 @@ const PondyAirportConnectivity = ({
           Chennai International Airport (MAA) is <strong>150 km from Pondicherry</strong> via ECR and the
           transfer takes <strong>3 to 3.5 hours</strong>.
           The all-inclusive fare for this airport transfer is{" "}
-          <strong>₹3,200 for a sedan, ₹4,500 for an SUV and ₹5,500 for an Innova Crysta</strong>,
+          <strong>₹3,200 for a sedan, ₹4,800 for an SUV and ₹5,500 for an Innova Crysta</strong>,
           including airport parking, toll and interstate permit — no extra charge for them. Flight tracking is complimentary and
           a ₹250 night surcharge applies for pickups between 22:00 and 06:00.
         </p>

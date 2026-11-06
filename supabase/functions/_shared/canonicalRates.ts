@@ -41,7 +41,7 @@ export interface EdgeCorridor {
 
 /** Owner-pinned corridors (src/data/canonicalFacts.ts PUBLISHED_PINS). */
 export const EDGE_CORRIDORS: EdgeCorridor[] = [
-  { id: "CHENNAI_PONDICHERRY", label: "Chennai to Pondicherry", km: 150, sedan: 3200, suv: 4500, allInclusive: true },
+  { id: "CHENNAI_PONDICHERRY", label: "Chennai to Pondicherry", km: 150, sedan: 3200, suv: 4800, allInclusive: true },
   { id: "CHENNAI_AIRPORT_SRI_CITY", label: "Chennai Airport (MAA) to Sri City", km: 90, sedan: 3000, suv: 4500, allInclusive: true },
   { id: "CHENNAI_BANGALORE", label: "Chennai to Bengaluru", km: 330, sedan: 6500, suv: 9500, allInclusive: true },
   { id: "CHENNAI_AIRPORT_TIRUPATI", label: "Chennai Airport (MAA) to Tirupati", km: 160, sedan: 3500, suv: 5800, allInclusive: true },

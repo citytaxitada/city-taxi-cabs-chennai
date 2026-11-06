@@ -5,7 +5,7 @@ import type { AICitationStackProps } from "@/components/seo/AICitationStack";
  *
  * Each entry supplies the Quick Facts → Key Takeaways → Summary → Checklist
  * chunks that AI Overviews, Perplexity and ChatGPT Search prefer to quote.
- * Facts are kept identical to the pricing engine (Sedan ₹3,200 / SUV ₹4,500
+ * Facts are kept identical to the pricing engine (Sedan ₹3,200 / SUV ₹4,800
  * one-way) so no page can drift from the canonical fare.
  */
 
@@ -20,21 +20,21 @@ export const PONDY_AI_STACKS: Record<string, Stack> = {
       { label: "Distance", value: "150 km via ECR" },
       { label: "Travel time", value: "3 – 3.5 hours" },
       { label: "Sedan fare", value: "₹3,200 all-inclusive" },
-      { label: "SUV fare", value: "₹4,500 all-inclusive" },
+      { label: "SUV fare", value: "₹4,800 all-inclusive" },
       { label: "Toll & bata", value: "Included" },
       { label: "Night charge", value: "₹250 (22:00 – 06:00)" },
       { label: "Airport pickup", value: "MAA, no surcharge" },
       { label: "Availability", value: "24×7, book on WhatsApp" },
     ],
     keyTakeaways: [
-      "One-way Chennai to Pondicherry drop is ₹3,200 sedan and ₹4,500 SUV, all-inclusive.",
+      "One-way Chennai to Pondicherry drop is ₹3,200 sedan and ₹4,800 SUV, all-inclusive.",
       "You pay only the outbound 150 km — roughly 40–45% cheaper than a round trip.",
       "ECR (SH-49) takes 3–3.5 hours; NH-32 via Tindivanam is 165 km but faster off-peak.",
       "Door-to-door pickup covers all Chennai zones including MAA airport at no extra cost.",
       "Drops within 10 km of Pondicherry city — Auroville, Chunnambar, Kalapet — are included.",
     ],
     summary:
-      "A Chennai to Pondicherry one-way drop taxi costs ₹3,200 for a sedan and ₹4,500 for an SUV, fully inclusive of toll, GST and driver bata. The 150 km ECR drive takes 3 to 3.5 hours with door-to-door pickup anywhere in Chennai, including Chennai International Airport. Night pickups between 22:00 and 06:00 add a flat ₹250. Booking is confirmed instantly over WhatsApp or phone, 24×7.",
+      "A Chennai to Pondicherry one-way drop taxi costs ₹3,200 for a sedan and ₹4,800 for an SUV, fully inclusive of toll, GST and driver bata. The 150 km ECR drive takes 3 to 3.5 hours with door-to-door pickup anywhere in Chennai, including Chennai International Airport. Night pickups between 22:00 and 06:00 add a flat ₹250. Booking is confirmed instantly over WhatsApp or phone, 24×7.",
     checklist: [
       "Share pickup address, drop address, date and time on WhatsApp.",
       "Confirm vehicle type — sedan for 3 pax, SUV for 6 pax.",
@@ -113,7 +113,7 @@ export const PONDY_AI_STACKS: Record<string, Stack> = {
       { label: "Distance", value: "150 km via ECR" },
       { label: "Travel time", value: "3 – 3.5 hours" },
       { label: "Sedan fare", value: "₹3,200 all-inclusive" },
-      { label: "SUV fare", value: "₹4,500 all-inclusive" },
+      { label: "SUV fare", value: "₹4,800 all-inclusive" },
       { label: "Innova Crysta fare", value: "₹5,500 all-inclusive" },
       { label: "Parking, toll & permit", value: "Included in fare" },
       { label: "Terminals", value: "T1, T4 domestic · T2 international" },
@@ -121,14 +121,14 @@ export const PONDY_AI_STACKS: Record<string, Stack> = {
       { label: "Flight tracking", value: "Complimentary" },
     ],
     keyTakeaways: [
-      "MAA airport to Pondicherry is ₹3,200 sedan, ₹4,500 SUV and ₹5,500 Innova Crysta, all-inclusive — airport parking, toll and interstate permit are included, with no extra charge.",
+      "MAA airport to Pondicherry is ₹3,200 sedan, ₹4,800 SUV and ₹5,500 Innova Crysta, all-inclusive — airport parking, toll and interstate permit are included, with no extra charge.",
       "For pre-booked pickup, follow the current airport pickup instructions for West MLCP; the driver meets you with a printed name placard.",
       "Flight tracking is free — dispatch follows actual landing time, not schedule.",
       "Complimentary waiting is 60 minutes for international arrivals and 30 minutes for domestic arrivals.",
       "A ₹250 night charge applies for landings between 22:00 and 06:00.",
     ],
     summary:
-      "A Chennai Airport (MAA) to Pondicherry taxi costs ₹3,200 for a sedan, ₹4,500 for an SUV and ₹5,500 for an Innova Crysta, all-inclusive — airport parking, toll, interstate permit, GST and driver bata are included, with no extra charge for them. The 150 km transfer takes 3 to 3.5 hours via ECR. Terminal 1 and Terminal 4 handle domestic flights and Terminal 2 handles international flights; drivers meet arriving passengers under the current West MLCP pickup arrangement with a name placard. Flight monitoring is available for applicable pre-booked airport bookings at no extra charge, and complimentary waiting is 60 minutes for international arrivals and 30 minutes for domestic arrivals.",
+      "A Chennai Airport (MAA) to Pondicherry taxi costs ₹3,200 for a sedan, ₹4,800 for an SUV and ₹5,500 for an Innova Crysta, all-inclusive — airport parking, toll, interstate permit, GST and driver bata are included, with no extra charge for them. The 150 km transfer takes 3 to 3.5 hours via ECR. Terminal 1 and Terminal 4 handle domestic flights and Terminal 2 handles international flights; drivers meet arriving passengers under the current West MLCP pickup arrangement with a name placard. Flight monitoring is available for applicable pre-booked airport bookings at no extra charge, and complimentary waiting is 60 minutes for international arrivals and 30 minutes for domestic arrivals.",
     checklist: [
       "Send flight number, terminal and landing time when booking.",
       "Save the driver's WhatsApp number shared two hours before landing.",
@@ -144,7 +144,7 @@ export const PONDY_AI_STACKS: Record<string, Stack> = {
       { label: "Distance", value: "150 km via ECR" },
       { label: "Travel time", value: "3 hours" },
       { label: "Sedan fare", value: "₹3,200 all-inclusive" },
-      { label: "SUV fare", value: "₹4,500 all-inclusive" },
+      { label: "SUV fare", value: "₹4,800 all-inclusive" },
       { label: "Innova Crysta fare", value: "₹5,500 all-inclusive" },
       { label: "MAA airport drop", value: "Included, no surcharge" },
       { label: "Night charge", value: "₹250 (22:00 – 06:00)" },
@@ -152,14 +152,14 @@ export const PONDY_AI_STACKS: Record<string, Stack> = {
       { label: "Availability", value: "24×7" },
     ],
     keyTakeaways: [
-      "Pondicherry to Chennai drop taxi is ₹3,200 sedan, ₹4,500 SUV and ₹5,500 Innova Crysta — the same published all-inclusive rates as Chennai to Pondicherry.",
+      "Pondicherry to Chennai drop taxi is ₹3,200 sedan, ₹4,800 SUV and ₹5,500 Innova Crysta — the same published all-inclusive rates as Chennai to Pondicherry.",
       "Chennai International Airport drop is included at no extra charge for parking, toll or permit.",
       "Door-to-door pickup covers Auroville, French Quarter, JIPMER, Chunnambar and Kalapet.",
       "The 150 km ECR drive takes about 3 hours outside peak traffic.",
       "For 4 passengers the fare works out near ₹800 per person, door to door.",
     ],
     summary:
-      "A Pondicherry to Chennai drop taxi costs ₹3,200 for a sedan, ₹4,500 for an SUV and ₹5,500 for an Innova Crysta — the same published all-inclusive rates as Chennai to Pondicherry, covering toll, permit, parking, GST and driver bata, with no return-leg loading. The 150 km ECR drive takes about 3 hours and door-to-door pickup covers Auroville, White Town, JIPMER, Chunnambar and Kalapet. Chennai International Airport drop is included, making it a common choice for early-morning international departures.",
+      "A Pondicherry to Chennai drop taxi costs ₹3,200 for a sedan, ₹4,800 for an SUV and ₹5,500 for an Innova Crysta — the same published all-inclusive rates as Chennai to Pondicherry, covering toll, permit, parking, GST and driver bata, with no return-leg loading. The 150 km ECR drive takes about 3 hours and door-to-door pickup covers Auroville, White Town, JIPMER, Chunnambar and Kalapet. Chennai International Airport drop is included, making it a common choice for early-morning international departures.",
     checklist: [
       "Book 12 hours ahead for pre-dawn airport departures.",
       "Share the exact hotel or guest-house pin in the French Quarter lanes.",
@@ -175,7 +175,7 @@ export const PONDY_AI_STACKS: Record<string, Stack> = {
       { label: "Distance", value: "150 km via ECR" },
       { label: "Travel time", value: "3 – 3.5 hours" },
       { label: "One-way sedan", value: "₹3,200 all-inclusive" },
-      { label: "One-way SUV", value: "₹4,500 all-inclusive" },
+      { label: "One-way SUV", value: "₹4,800 all-inclusive" },
       { label: "Round trip from", value: "₹5,680 (1 day)" },
       { label: "Airport transfer", value: "MAA ↔ Pondicherry ₹3,200" },
       { label: "Night charge", value: "₹250 (22:00 – 06:00)" },
@@ -183,13 +183,13 @@ export const PONDY_AI_STACKS: Record<string, Stack> = {
     ],
     keyTakeaways: [
       "Chennai to Pondicherry by taxi is 150 km on ECR and takes 3 to 3.5 hours.",
-      "One-way drop is ₹3,200 sedan and ₹4,500 SUV, all tolls and driver bata included.",
+      "One-way drop is ₹3,200 sedan and ₹4,800 SUV, all tolls and driver bata included.",
       "Round-trip packages start at ₹5,680 (1-day sedan, up to 300 km, all-inclusive, extra km ₹14/km).",
       "MAA airport pickup or drop carries no surcharge over the standard fare.",
       "Pickup is door-to-door across all Chennai neighbourhoods, 24 hours a day.",
     ],
     summary:
-      "Chennai to Pondicherry is 150 km via East Coast Road and takes 3 to 3.5 hours by taxi. A one-way drop costs ₹3,200 for a sedan and ₹4,500 for an SUV, all-inclusive of toll, GST and driver bata, while the 1-day sedan round trip is ₹5,680 with up to 300 km included (extra km ₹14/km). Chennai International Airport pickups and drops carry no surcharge, and service runs 24×7 with door-to-door pickup.",
+      "Chennai to Pondicherry is 150 km via East Coast Road and takes 3 to 3.5 hours by taxi. A one-way drop costs ₹3,200 for a sedan and ₹4,800 for an SUV, all-inclusive of toll, GST and driver bata, while the 1-day sedan round trip is ₹5,680 with up to 300 km included (extra km ₹14/km). Chennai International Airport pickups and drops carry no surcharge, and service runs 24×7 with door-to-door pickup.",
     checklist: [
       "Choose one-way drop, round trip or tour package.",
       "Confirm sedan (3 pax) or SUV (6 pax) by luggage volume.",
