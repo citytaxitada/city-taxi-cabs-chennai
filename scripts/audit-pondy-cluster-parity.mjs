@@ -50,8 +50,8 @@ const blockFor = (src, id) => {
 // ── 1. Canonical facts ───────────────────────────────────────────────────
 for (const id of ["CHENNAI_PONDICHERRY", "CHENNAI_AIRPORT_PONDICHERRY", "PONDICHERRY_CHENNAI"]) {
   const pin = blockFor(canonical, id);
-  check(`canonical pins ${id} = 3200/4500/5500`,
-    /sedan: \{ fare: 3200/.test(pin) && /suv: \{ fare: 4500/.test(pin) && /crysta: \{ fare: 5500/.test(pin));
+  check(`canonical pins ${id} = 3200/4800/5500`,
+    /sedan: \{ fare: 3200/.test(pin) && /suv: \{ fare: 4800/.test(pin) && /crysta: \{ fare: 5500/.test(pin));
   check(`canonical distance ${id} = 150`, new RegExp(`\\n  ${id}: 150,`).test(canonical));
   const sets = (name) => {
     const m = canonical.match(new RegExp(`export const ${name} = new Set\\(\\[([\\s\\S]*?)\\]\\)`));
@@ -95,7 +95,7 @@ const airportSurfaces = {
 for (const [name, src] of Object.entries(airportSurfaces)) {
   check(`${name}: no "disclosed in the quotation" parking wording`, !/disclosed in the quotation/i.test(src));
   check(`${name}: parking, toll & permit included`, /parking/i.test(src) && /permit/i.test(src) && /toll/i.test(src));
-  check(`${name}: ₹3,200 / ₹4,500 / ₹5,500`, ["₹3,200", "₹4,500", "₹5,500"].every((f) => src.includes(f)));
+  check(`${name}: ₹3,200 / ₹4,800 / ₹5,500`, ["₹3,200", "₹4,800", "₹5,500"].every((f) => src.includes(f)));
 }
 check("airport page schema offers include 5500", /price: "5500"/.test(airport));
 check("airport page keeps 30/60 min waiting", /60 minutes for international/.test(airport) && /30 minutes for domestic|30-min \(domestic\)/.test(airport));
@@ -109,7 +109,7 @@ for (const [name, src] of Object.entries({
   "AI stack reverse": stackEntry("pondicherry-to-chennai-taxi"),
   "prerender reverse": prerenderEntry("/pondicherry-to-chennai-taxi"),
 })) {
-  check(`${name}: ₹3,200 / ₹4,500 / ₹5,500`, ["₹3,200", "₹4,500", "₹5,500"].every((f) => src.includes(f)));
+  check(`${name}: ₹3,200 / ₹4,800 / ₹5,500`, ["₹3,200", "₹4,800", "₹5,500"].every((f) => src.includes(f)));
   check(`${name}: same all-inclusive rates as Chennai → Pondicherry`, /same published all-inclusive rates/i.test(src));
 }
 check("reverse page schema offers include 5500", /price: "5500"/.test(reverse));
@@ -131,6 +131,20 @@ for (const [name, src] of Object.entries(rtSurfaces)) {
 check("round-trip title leads with ₹5,680 1-Day Sedan",
   roundTrip.includes('pageTitle = "Chennai to Pondicherry Round Trip ₹5,680 | 1-Day Sedan"') &&
   prerenderEntry("/chennai-to-pondicherry-round-trip-taxi").includes("title: 'Chennai to Pondicherry Round Trip ₹5,680 | 1-Day Sedan'"));
+// 1-day SUV ₹8,000 must be labelled SUV (never Innova) and carry its own 300 km / ₹18/km rule.
+for (const [name, src] of Object.entries({ ...rtSurfaces, "tour page": tour, "AI stack tour": stackEntry("chennai-to-pondicherry-tour-package"), "llms.txt": llms })) {
+  check(`${name}: 1-day SUV ₹8,000 labelled SUV`, /SUV[^\n]{0,40}₹8,000|₹8,000[^\n]{0,10}\(1 day|SUV ₹8,000/.test(src));
+  check(`${name}: 1-day SUV carries 300 km + ₹18/km`, /₹8,000[^\n]{0,160}300 km[^\n]{0,80}₹18/.test(src) || /SUV[^\n]{0,40}₹8,000[^\n]{0,160}₹18/.test(src));
+  check(`${name}: no Innova label on ₹8,000`, !/Innova(?! Crysta)[^\n,.;]{0,30}₹8,000|Innova 1D|Innova 1 day|1-day Innova/i.test(src));
+}
+check("round-trip schema ₹8,000 offer labelled SUV", /name: "SUV 1 Day Round Trip", price: "8000"/.test(roundTrip));
+check("tour schema ₹8,000 offer labelled SUV", /name: "1 Day Pondicherry tour \(SUV\)", price: "8000"/.test(tour));
+check("no Innova-labelled 8000 schema offer", !/name: "[^"]*Innova[^"]*", price: "8000"/.test(roundTrip + tour));
+check("round-trip table 1D Sedan ₹5,680 / SUV ₹8,000", roundTrip.includes('fare: "₹5,680", suv: "₹8,000"'));
+for (const [d, sd, su] of [["2", "8,900", "11,900"], ["3", "12,400", "17,300"], ["4", "16,200", "22,600"]]) {
+  check(`round-trip ${d}D Sedan ₹${sd} / SUV ₹${su} unchanged`, roundTrip.includes(`fare: "₹${sd}", suv: "₹${su}"`));
+}
+check("hub nav one-way SUV ₹4,800 and 1D SUV ₹8,000", hubNav.includes("₹4,800") && hubNav.includes("1D SUV ₹8,000"));
 check("round-trip schema has no 6400 offer", !/price: "6400"/.test(roundTrip));
 for (const p of ["5680", "8900", "12400", "16200", "8000", "11900", "17300", "22600"]) {
   check(`round-trip schema offer ${p}`, roundTrip.includes(`price: "${p}"`));

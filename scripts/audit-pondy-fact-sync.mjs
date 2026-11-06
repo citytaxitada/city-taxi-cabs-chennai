@@ -5,7 +5,7 @@
  * Guarantees exactly ONE published answer for the forward
  * Chennai → Pondicherry leg:
  *
- *   Sedan ₹3,200 · SUV ₹4,500 · Innova Crysta ₹5,500 · 150 km · one-way ·
+ *   Sedan ₹3,200 · SUV ₹4,800 · Innova Crysta ₹5,500 · 150 km · one-way ·
  *   all-inclusive / no hidden charges
  *
  * Scope is the FORWARD leg only. Reverse (Pondicherry → Chennai),
@@ -19,7 +19,7 @@ import { resolve } from "node:path";
 const ROOT = resolve(import.meta.dirname, "..");
 const read = (p) => (existsSync(resolve(ROOT, p)) ? readFileSync(resolve(ROOT, p), "utf8") : null);
 
-const PIN = { sedan: 3200, suv: 4500, crysta: 5500, distanceKm: 150 };
+const PIN = { sedan: 3200, suv: 4800, crysta: 5500, distanceKm: 150 };
 
 /** Files that publish the forward leg and must never carry a retired value. */
 const FORWARD_FILES = [
@@ -44,9 +44,9 @@ const RETIRED = [
   { pattern: /₹2,240/g, why: "retired engine-derived sedan fare" },
   { pattern: /₹2,880/g, why: "retired engine-derived SUV fare" },
   { pattern: /₹3,000 sedan/gi, why: "retired forward sedan fare" },
-  { pattern: /₹4,800 SUV/gi, why: "retired forward SUV fare" },
+  { pattern: /₹4,500 SUV/gi, why: "retired forward SUV fare" },
   { pattern: /Sedan ₹3,000/gi, why: "retired forward sedan fare" },
-  { pattern: /SUV ₹4,800/gi, why: "retired forward SUV fare" },
+  { pattern: /SUV ₹4,500/gi, why: "retired forward SUV fare" },
 ];
 
 const errors = [];
@@ -80,7 +80,7 @@ if (!copy) fail("src/data/commercialCopy.ts is missing");
 else {
   if (!/from "\.\/canonicalFacts"/.test(copy)) fail("commercialCopy.ts does not read canonicalFacts.ts");
   const codeOnly = copy.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
-  for (const n of [3200, 4500, 5500, 150]) {
+  for (const n of [3200, 4800, 5500, 150]) {
     if (new RegExp(`\\b${n}\\b`).test(codeOnly)) {
       fail(`commercialCopy.ts hardcodes ${n} — it must derive every value from canonicalFacts.ts`);
     }
@@ -124,7 +124,7 @@ else {
     const block = nextKey === -1 ? rest : rest.slice(0, nextKey);
 
     if (!block.includes("₹3,200")) fail(`prerender ${key}: missing sedan ₹3,200`);
-    if (!block.includes("₹4,500")) fail(`prerender ${key}: missing SUV ₹4,500`);
+    if (!block.includes("₹4,800")) fail(`prerender ${key}: missing SUV ₹4,800`);
     if (!block.includes("₹5,500")) fail(`prerender ${key}: missing Innova Crysta ₹5,500`);
     if (!block.includes("150 km")) fail(`prerender ${key}: missing 150 km`);
     for (const bad of ["₹2,240", "₹2,880", "160 km", "165 km"]) {
@@ -142,8 +142,8 @@ else {
 
 // ─── 5. Structured-data offers agree with the pin ───────────────────────────
 const offerChecks = [
-  { file: "src/pages/ChennaiToPondicherryOneWay.tsx", prices: ["3200", "4500", "5500"] },
-  { file: "src/pages/ChennaiToPondicherryTaxi.tsx", prices: ["3200", "4500"] },
+  { file: "src/pages/ChennaiToPondicherryOneWay.tsx", prices: ["3200", "4800", "5500"] },
+  { file: "src/pages/ChennaiToPondicherryTaxi.tsx", prices: ["3200", "4800"] },
 ];
 for (const { file, prices } of offerChecks) {
   const src = read(file);
@@ -153,8 +153,8 @@ for (const { file, prices } of offerChecks) {
       fail(`${file}: no Offer/PriceSpecification with price ${price}`);
     }
   }
-  if (/price(Specification)?[^\n]{0,60}"4800"/.test(src)) {
-    fail(`${file}: schema still publishes retired SUV price 4800`);
+  if (/price(Specification)?[^\n]{0,60}"4500"/.test(src)) {
+    fail(`${file}: schema still publishes retired SUV price 4500`);
   }
   if (/price(Specification)?[^\n]{0,60}"5000"/.test(src)) {
     fail(`${file}: schema still publishes retired Crysta price 5000`);
@@ -167,7 +167,7 @@ if (llms) {
   const lines = llms.split("\n").filter((l) => /chennai-to-pondicherry(-one-way)?-taxi\)/.test(l));
   if (lines.length === 0) fail("llms.txt: no forward Chennai → Pondicherry entry");
   for (const line of lines) {
-    if (!line.includes("₹3,200") || !line.includes("₹4,500") || !line.includes("₹5,500")) {
+    if (!line.includes("₹3,200") || !line.includes("₹4,800") || !line.includes("₹5,500")) {
       fail(`llms.txt: forward line does not carry the full pinned set → ${line.trim().slice(0, 110)}`);
     }
   }
@@ -178,7 +178,7 @@ const stacks = read("src/data/pondyAiStacks.ts");
 if (stacks) {
   const fwd = stacks.match(/One-way Chennai to Pondicherry drop is [^"]+/);
   if (!fwd) fail("pondyAiStacks.ts: forward one-way answer not found");
-  else if (!fwd[0].includes("₹3,200") || !fwd[0].includes("₹4,500")) {
+  else if (!fwd[0].includes("₹3,200") || !fwd[0].includes("₹4,800")) {
     fail(`pondyAiStacks.ts: forward answer drifted → ${fwd[0].slice(0, 110)}`);
   }
 }
@@ -188,7 +188,7 @@ if (errors.length) {
   console.error(`\n✗ pondy-fact-sync: ${errors.length} drift(s) found\n`);
   for (const e of errors) console.error(`  - ${e}`);
   console.error(
-    "\nForward Chennai → Pondicherry authority: Sedan ₹3,200 · SUV ₹4,500 · " +
+    "\nForward Chennai → Pondicherry authority: Sedan ₹3,200 · SUV ₹4,800 · " +
       "Innova Crysta ₹5,500 · 150 km · one-way · all-inclusive.\n",
   );
   process.exit(1);
@@ -196,5 +196,5 @@ if (errors.length) {
 
 console.log(
   "✓ pondy-fact-sync: forward Chennai → Pondicherry publishes one answer " +
-    "(₹3,200 / ₹4,500 / ₹5,500 · 150 km · all-inclusive)",
+    "(₹3,200 / ₹4,800 / ₹5,500 · 150 km · all-inclusive)",
 );

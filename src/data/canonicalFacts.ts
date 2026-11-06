@@ -150,7 +150,7 @@ const GUMMIDIPOONDI_EVIDENCE =
 /** Owner confirmation for the Pondicherry corridor reverse and MAA legs. */
 const PONDY_CORRIDOR_CONFIRMED_AT = "2026-11-06";
 const PONDY_CORRIDOR_EVIDENCE =
-  "Business owner confirmation, 6 Nov 2026: Pondicherry → Chennai and Chennai Airport (MAA) → Pondicherry are 150 km via ECR, Sedan ₹3,200 / SUV ₹4,500 / Innova Crysta ₹5,500 one-way, inclusive of all charges including airport parking, toll and interstate permit.";
+  "Business owner confirmation, 6 Nov 2026: Pondicherry → Chennai and Chennai Airport (MAA) → Pondicherry are 150 km via ECR, Sedan ₹3,200 / SUV ₹4,800 / Innova Crysta ₹5,500 one-way, inclusive of all charges including airport parking, toll and interstate permit.";
 
 // ─── Route identity ─────────────────────────────────────────────────────────
 
@@ -206,20 +206,20 @@ export const PUBLISHED_PINS: Record<
   // Owner-confirmed 2026-08-23. "Fare inclusive of all charges. No Hidden Charges."
   CHENNAI_PONDICHERRY: {
     sedan: { fare: 3200, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE },
-    suv: { fare: 4500, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE },
+    suv: { fare: 4800, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE },
     crysta: { fare: 5500, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE },
   },
   // Owner-confirmed 2026-11-06 — MAA → Pondicherry, all-inclusive (airport
   // parking, toll, interstate permit). Separate identity from the city leg.
   CHENNAI_AIRPORT_PONDICHERRY: {
     sedan: { fare: 3200, verifiedAt: PONDY_CORRIDOR_CONFIRMED_AT, evidence: PONDY_CORRIDOR_EVIDENCE },
-    suv: { fare: 4500, verifiedAt: PONDY_CORRIDOR_CONFIRMED_AT, evidence: PONDY_CORRIDOR_EVIDENCE },
+    suv: { fare: 4800, verifiedAt: PONDY_CORRIDOR_CONFIRMED_AT, evidence: PONDY_CORRIDOR_EVIDENCE },
     crysta: { fare: 5500, verifiedAt: PONDY_CORRIDOR_CONFIRMED_AT, evidence: PONDY_CORRIDOR_EVIDENCE },
   },
   // Owner-confirmed 2026-11-06 — explicit reverse route identity.
   PONDICHERRY_CHENNAI: {
     sedan: { fare: 3200, verifiedAt: PONDY_CORRIDOR_CONFIRMED_AT, evidence: PONDY_CORRIDOR_EVIDENCE },
-    suv: { fare: 4500, verifiedAt: PONDY_CORRIDOR_CONFIRMED_AT, evidence: PONDY_CORRIDOR_EVIDENCE },
+    suv: { fare: 4800, verifiedAt: PONDY_CORRIDOR_CONFIRMED_AT, evidence: PONDY_CORRIDOR_EVIDENCE },
     crysta: { fare: 5500, verifiedAt: PONDY_CORRIDOR_CONFIRMED_AT, evidence: PONDY_CORRIDOR_EVIDENCE },
   },
   CHENNAI_AIRPORT_SRI_CITY: {
@@ -510,7 +510,7 @@ export interface UnresolvedFact {
 
 /**
  * RESOLVED 2026-08-23 by business-owner confirmation:
- *  - CHENNAI_PONDICHERRY: 150 km; sedan ₹3,200 / SUV ₹4,500 / Crysta ₹5,500,
+ *  - CHENNAI_PONDICHERRY: 150 km; sedan ₹3,200 / SUV ₹4,800 / Crysta ₹5,500,
  *    inclusive of all charges, no hidden charges.
  *  - CHENNAI_AIRPORT_SRI_CITY: 90 km; sedan ₹3,000 / SUV ₹4,500 /
  *    Crysta ₹5,500, inclusive of all charges, no hidden charges.
