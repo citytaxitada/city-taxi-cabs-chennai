@@ -135,8 +135,13 @@ check("round-trip title leads with ₹5,680 1-Day Sedan",
 for (const [name, src] of Object.entries({ ...rtSurfaces, "tour page": tour, "AI stack tour": stackEntry("chennai-to-pondicherry-tour-package"), "llms.txt": llms })) {
   check(`${name}: 1-day SUV ₹8,000 labelled SUV`, /SUV[^\n]{0,40}₹8,000|₹8,000[^\n]{0,10}\(1 day|SUV ₹8,000/.test(src));
   check(`${name}: 1-day SUV carries 300 km + ₹18/km`, /₹8,000[^\n]{0,160}300 km[^\n]{0,80}₹18/.test(src) || /SUV[^\n]{0,40}₹8,000[^\n]{0,160}₹18/.test(src));
-  check(`${name}: no Innova label on ₹8,000`, !/Innova(?! Crysta)[^\n,.;]{0,30}₹8,000|Innova 1D|Innova 1 day|1-day Innova/i.test(src));
+  check(`${name}: no Innova label on ₹8,000`, !/Innova(?! Crysta)[^\n,.;]{0,30}₹8,000|Innova 1D|Innova 1 day|1-day Innova(?! Crysta)|Innova Crysta[^\n,.;(]{0,20}₹8,000/i.test(src));
+  check(`${name}: 1-day Innova Crysta ₹9,000 + 300 km + ₹21/km`, /Innova Crysta[^\n]{0,40}₹9,000[^\n]{0,120}₹21/.test(src));
+  check(`${name}: ₹9,000 never labelled SUV`, !/SUV[^\n,.;(]{0,20}₹9,000/.test(src));
 }
+check("round-trip schema ₹9,000 offer labelled Innova Crysta", /name: "Innova Crysta 1 Day Round Trip", price: "9000"/.test(roundTrip));
+check("tour schema ₹9,000 offer labelled Innova Crysta", /name: "Innova Crysta 1 Day Round Trip", price: "9000"/.test(tour));
+check("no Innova-labelled 8000 offer anywhere", !/name: "Innova[^"]*", price: "8000"/.test(roundTrip + tour));
 check("round-trip schema ₹8,000 offer labelled SUV", /name: "SUV 1 Day Round Trip", price: "8000"/.test(roundTrip));
 check("tour schema ₹8,000 offer labelled SUV", /name: "1 Day Pondicherry tour \(SUV\)", price: "8000"/.test(tour));
 check("no Innova-labelled 8000 schema offer", !/name: "[^"]*Innova[^"]*", price: "8000"/.test(roundTrip + tour));
