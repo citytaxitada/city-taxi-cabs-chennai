@@ -195,7 +195,7 @@ const ChennaiToPondicherryTaxi = () => {
     {
       question: "What is the cab fare from Chennai to Pondicherry?",
       answer:
-        "Chennai to Pondicherry one-way drop taxi fare is ₹3,200 for Sedan (Maruti Ciaz, Swift Dzire, Hyundai Aura, Xcent, Toyota Etios) and ₹4,800 for SUV (Toyota Innova, Rumion, Mahindra Xylo, Maruti Ertiga) — both fully inclusive of toll, GST and driver bata. Tempo Traveller (12+1) is ₹11,600. Round-trip options: Sedan 1D ₹5,680 / 2D ₹8,900 / 3D ₹12,400 / 4D ₹16,200; SUV 1D ₹8,000 / 2D ₹11,900 / 3D ₹17,300 / 4D ₹22,600.",
+        "Chennai to Pondicherry one-way drop taxi fare is ₹3,200 for Sedan (Maruti Ciaz, Swift Dzire, Hyundai Aura, Xcent, Toyota Etios) and ₹4,800 for SUV (Toyota Innova, Rumion, Mahindra Xylo, Maruti Ertiga) — both fully inclusive of toll, GST and driver bata. Tempo Traveller (12+1) is ₹11,600. Round-trip options: Sedan 1D ₹5,680 / 2D ₹8,900 / 3D ₹12,400 / 4D ₹16,200; SUV 1D ₹8,000 / 2D ₹11,900 / 3D ₹17,300 / 4D ₹22,600; Innova Crysta 1D ₹9,000 (up to 300 km, extra km ₹21/km).",
     },
     {
       question: "Can international travelers pay by credit or debit card?",

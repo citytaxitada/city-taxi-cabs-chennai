@@ -132,7 +132,13 @@ const MDU = fromRegistry("chennai-madurai");
 const TRY = fromRegistry("chennai-trichy");
 
 /** Published forward Chennai → Pondicherry fares (single source). */
-const PONDY_FARES = withPublishedOneWay(mk(150), "CHENNAI_PONDICHERRY");
+const PONDY_FARES = (() => {
+  const f = withPublishedOneWay(mk(150), "CHENNAI_PONDICHERRY");
+  // Owner-published 1-day round-trip packages (300 km incl., all charges) —
+  // these replace the engine estimate so the fare page shows the fixed rates.
+  const crysta = { ...f.crysta, roundTrip: 9000 };
+  return { ...f, sedan: { ...f.sedan, roundTrip: 5680 }, suv: { ...f.suv, roundTrip: 8000 }, crysta, innova: crysta };
+})();
 
 // Driver bata / night charge for marketing copy (per current rate card).
 const BATA = ONEWAY_RATES.sedan.driverBata; // ₹500
@@ -178,7 +184,7 @@ export const fareDestinations: Record<string, FareDestination> = {
     faqs: [
       { q: "What is the cab fare from Chennai to Pondicherry one way?", a: `Sedan ₹${PONDY_FARES.sedan.oneWay.toLocaleString("en-IN")}, SUV ₹${PONDY_FARES.suv.oneWay.toLocaleString("en-IN")}, Innova Crysta ₹${PONDY_FARES.crysta.oneWay.toLocaleString("en-IN")} for the 150 km ECR route. Fare inclusive of all charges — no hidden charges.` },
       { q: "Is ECR or GST road better for Chennai to Pondicherry?", a: "ECR is scenic and direct (~3 hrs). GST Road is wider but adds 15 km. Most travellers prefer ECR." },
-      { q: "Can I book a round-trip same-day cab to Pondicherry?", a: "Yes — 1-day round trip: Sedan ₹5,680 (up to 300 km, extra kilometres ₹14 each) and SUV ₹8,000 (up to 300 km, extra kilometres ₹18 each), inclusive of all charges." },
+      { q: "Can I book a round-trip same-day cab to Pondicherry?", a: "Yes — 1-day round trip: Sedan ₹5,680 (up to 300 km, extra kilometres ₹14 each) and SUV ₹8,000 (up to 300 km, extra kilometres ₹18 each) and Innova Crysta ₹9,000 (up to 300 km, extra kilometres ₹21 each), inclusive of all charges." },
     ],
   },
   tirupati: {

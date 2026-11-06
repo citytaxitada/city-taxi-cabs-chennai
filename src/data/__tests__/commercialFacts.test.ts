@@ -42,3 +42,13 @@ describe("Sri City → Nellore single authority", () => {
     expect(getClusterLeg("Nellore", "Sri City")?.distance).toBe("100 km");
   });
 });
+
+describe("Pondicherry 1-day round-trip packages", () => {
+  it("fare page shows Sedan ₹5,680, SUV ₹8,000, Innova Crysta ₹9,000", () => {
+    const f = fareDestinations.pondicherry.fares;
+    expect(f.sedan.roundTrip).toBe(5680);
+    expect(f.suv.roundTrip).toBe(8000);
+    expect(f.crysta.roundTrip).toBe(9000);
+    expect(f.suv.oneWay).toBe(4800);
+  });
+});

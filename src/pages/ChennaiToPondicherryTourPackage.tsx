@@ -29,8 +29,8 @@ const pageDescription = "Pondicherry tour package from Chennai with cab — 1D �
 const itineraries = [
   {
     title: "1-Day Pondicherry Highlights",
-    fare: "Sedan ₹5,680 · SUV ₹8,000",
-    note: "1-day Sedan ₹5,680: up to 300 km, all charges included, extra km ₹14/km. 1-day SUV ₹8,000: up to 300 km, all charges included, extra km ₹18/km.",
+    fare: "Sedan ₹5,680 · SUV ₹8,000 · Innova Crysta ₹9,000",
+    note: "1-day Sedan ₹5,680: up to 300 km, all charges included, extra km ₹14/km. 1-day SUV ₹8,000: up to 300 km, all charges included, extra km ₹18/km. 1-day Innova Crysta ₹9,000: up to 300 km, all charges included, extra km ₹21/km.",
     icon: Sun,
     plan: [
       "06:00 — Chennai pickup, ECR drive with breakfast stop at Mahabalipuram",
@@ -114,6 +114,7 @@ const ChennaiToPondicherryTourPackage = () => {
           { "@type": "Offer", name: "2 Day Pondicherry tour (Sedan)", price: "8900", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "3 Day Pondicherry tour (Sedan)", price: "12400", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "4 Day Pondicherry tour (Sedan)", price: "16200", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
+          { "@type": "Offer", name: "Innova Crysta 1 Day Round Trip", price: "9000", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "1 Day Pondicherry tour (SUV)", price: "8000", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "2 Day Pondicherry tour (SUV)", price: "11900", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "3 Day Pondicherry tour (SUV)", price: "17300", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
