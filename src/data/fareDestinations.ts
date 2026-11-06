@@ -132,7 +132,13 @@ const MDU = fromRegistry("chennai-madurai");
 const TRY = fromRegistry("chennai-trichy");
 
 /** Published forward Chennai → Pondicherry fares (single source). */
-const PONDY_FARES = withPublishedOneWay(mk(150), "CHENNAI_PONDICHERRY");
+const PONDY_FARES = (() => {
+  const f = withPublishedOneWay(mk(150), "CHENNAI_PONDICHERRY");
+  // Owner-published 1-day round-trip packages (300 km incl., all charges) —
+  // these replace the engine estimate so the fare page shows the fixed rates.
+  const crysta = { ...f.crysta, roundTrip: 9000 };
+  return { ...f, sedan: { ...f.sedan, roundTrip: 5680 }, suv: { ...f.suv, roundTrip: 8000 }, crysta, innova: crysta };
+})();
 
 // Driver bata / night charge for marketing copy (per current rate card).
 const BATA = ONEWAY_RATES.sedan.driverBata; // ₹500
