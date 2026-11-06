@@ -1169,7 +1169,7 @@ var PUBLISHED_PINS = {
   // Owner-confirmed 2026-08-23. "Fare inclusive of all charges. No Hidden Charges."
   CHENNAI_PONDICHERRY: {
     sedan: { fare: 3200, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE },
-    suv: { fare: 4800, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE },
+    suv: { fare: 4500, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE },
     crysta: { fare: 5500, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE }
   },
   // Owner-confirmed 2026-11-06 — MAA → Pondicherry, all-inclusive (airport

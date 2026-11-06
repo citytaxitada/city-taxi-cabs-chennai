@@ -26,7 +26,7 @@ const PIN = { sedan: "₹3,200", suv: "₹4,500", crysta: "₹5,500", distance: 
 const RETIRED_FORWARD = [
   { pattern: /Pondicherry ₹3,000/gi, why: "retired forward sedan fare" },
   { pattern: /Chennai to Pondicherry[^.\n]{0,80}₹3,000/gi, why: "retired forward sedan fare" },
-  { pattern: /Chennai to Pondicherry[^.\n]{0,80}₹4,500/gi, why: "retired forward SUV fare" },
+  { pattern: /Chennai to Pondicherry[^.\n]{0,80}₹4,800/gi, why: "retired forward SUV fare" },
   { pattern: /Chennai to Pondicherry[^.\n]{0,80}₹5,000/gi, why: "retired forward Crysta fare" },
 ];
 
@@ -126,7 +126,7 @@ else {
     for (const v of Object.values(PIN)) {
       if (!block.includes(v)) fail(`prerender ${key}: missing ${v}`);
     }
-    for (const bad of ["₹4,500", "₹3,000", "/km", "at actuals", "driver bata are extra", "160 km"]) {
+    for (const bad of ["₹3,000", "/km", "at actuals", "driver bata are extra", "160 km"]) {
       if (block.includes(bad)) fail(`prerender ${key}: contradictory value "${bad}"`);
     }
   }
@@ -160,7 +160,7 @@ for (const file of [
 for (const file of ["src/pages/ChennaiToPondicherryOneWay.tsx", "src/pages/ChennaiToPondicherryTaxi.tsx"]) {
   const src = read(file);
   if (!src) continue;
-  for (const bad of ['price: "4500"', 'price: "3000"', 'price: "5000"']) {
+  for (const bad of ['price: "4800"', 'price: "3000"', 'price: "5000"']) {
     if (src.includes(bad)) fail(`${file}: forward schema publishes retired ${bad}`);
   }
 }

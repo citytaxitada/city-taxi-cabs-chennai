@@ -44,9 +44,9 @@ const RETIRED = [
   { pattern: /₹2,240/g, why: "retired engine-derived sedan fare" },
   { pattern: /₹2,880/g, why: "retired engine-derived SUV fare" },
   { pattern: /₹3,000 sedan/gi, why: "retired forward sedan fare" },
-  { pattern: /₹4,500 SUV/gi, why: "retired forward SUV fare" },
+  { pattern: /₹4,800 SUV/gi, why: "retired forward SUV fare" },
   { pattern: /Sedan ₹3,000/gi, why: "retired forward sedan fare" },
-  { pattern: /SUV ₹4,500/gi, why: "retired forward SUV fare" },
+  { pattern: /SUV ₹4,800/gi, why: "retired forward SUV fare" },
 ];
 
 const errors = [];
@@ -153,8 +153,8 @@ for (const { file, prices } of offerChecks) {
       fail(`${file}: no Offer/PriceSpecification with price ${price}`);
     }
   }
-  if (/price(Specification)?[^\n]{0,60}"4500"/.test(src)) {
-    fail(`${file}: schema still publishes retired SUV price 4500`);
+  if (/price(Specification)?[^\n]{0,60}"4800"/.test(src)) {
+    fail(`${file}: schema still publishes retired SUV price 4800`);
   }
   if (/price(Specification)?[^\n]{0,60}"5000"/.test(src)) {
     fail(`${file}: schema still publishes retired Crysta price 5000`);
