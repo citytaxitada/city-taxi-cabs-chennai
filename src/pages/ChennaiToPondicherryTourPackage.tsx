@@ -210,6 +210,7 @@ const ChennaiToPondicherryTourPackage = () => {
                             <span>{it.title}</span>
                           </CardTitle>
                           <p className="text-primary font-semibold text-sm">{it.fare} · all-inclusive cab</p>
+                          {"note" in it && it.note ? <p className="text-xs text-muted-foreground mt-1">{it.note}</p> : null}
                         </CardHeader>
                         <CardContent>
                           <ol className="space-y-2 text-sm text-muted-foreground list-decimal pl-5">
