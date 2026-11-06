@@ -25,10 +25,10 @@ const Footer = lazy(() => import("@/components/Footer"));
 const slug = "chennai-airport-to-pondicherry-taxi";
 const pageUrl = `https://cabschennai.in/${slug}`;
 const pageTitle = "Chennai Airport to Pondicherry Taxi ₹3,200 | MAA → Pondy";
-const pageDescription = "Chennai Airport (MAA) to Pondicherry taxi — Sedan ₹3,200, SUV ₹4,800, Crysta ₹5,500 all-inclusive (parking, toll, permit). 150 km via ECR. 24/7.";
+const pageDescription = "Chennai Airport (MAA) to Pondicherry taxi — Sedan ₹3,200, SUV ₹4,500, Crysta ₹5,500 all-inclusive (parking, toll, permit). 150 km via ECR. 24/7.";
 
 const faqs = [
-  { q: "What is the taxi fare from Chennai Airport to Pondicherry?", a: "MAA airport to Pondicherry is ₹3,200 for a Sedan, ₹4,800 for an SUV and ₹5,500 for an Innova Crysta — all-inclusive, covering airport parking, toll, interstate permit, GST and driver bata. There is no extra charge for parking, toll or permit." },
+  { q: "What is the taxi fare from Chennai Airport to Pondicherry?", a: "MAA airport to Pondicherry is ₹3,200 for a Sedan, ₹4,500 for an SUV and ₹5,500 for an Innova Crysta — all-inclusive, covering airport parking, toll, interstate permit, GST and driver bata. There is no extra charge for parking, toll or permit." },
   { q: "Where will the driver meet me at Chennai Airport?", a: "Yes. Terminal 1 / Terminal 4 handle domestic flights and Terminal 2 handles international flights. For pickup, follow the current airport pickup instructions provided for West MLCP (terminals are connected to West MLCP and cab service counters are near its ground-floor entrance); PRM and senior-citizen passengers may continue to be picked up at the arrival kerb. The driver holds a printed placard with your name. Driver's phone number and live photo are shared on WhatsApp 2 hours before landing." },
   { q: "Do you track international flight delays?", a: "Yes — flight tracking is complimentary. We monitor your flight number via the airline's live feed and dispatch the driver to match the actual landing time, not the scheduled time. No waiting charge for delays up to 90 minutes." },
   { q: "How long is the drive from MAA airport to Pondicherry?", a: "3 to 3.5 hours covering a fixed 150 km via ECR. Drivers exit the airport on GST Road and merge onto ECR at Tambaram or take NH-32 directly based on live traffic." },
@@ -64,7 +64,7 @@ const ChennaiAirportToPondicherryTaxi = () => {
         ],
         offers: [
           { "@type": "Offer", name: "Sedan MAA→Pondicherry", price: "3200", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
-          { "@type": "Offer", name: "SUV MAA→Pondicherry", price: "4800", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
+          { "@type": "Offer", name: "SUV MAA→Pondicherry", price: "4500", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "Innova Crysta MAA→Pondicherry", price: "5500", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
         ],
         potentialAction: {
@@ -116,7 +116,7 @@ const ChennaiAirportToPondicherryTaxi = () => {
                 <aside role="note" aria-label="Quick answer" className="speakable-answer not-prose my-4 rounded-lg border border-primary/20 bg-primary/5 px-4 py-3 text-left">
                   <p className="text-base leading-relaxed">
                     <span className="font-semibold text-primary">Quick answer: </span>
-                    Chennai Airport (MAA) to Pondicherry taxi is <strong>₹3,200 (Sedan), ₹4,800 (SUV) or ₹5,500 (Innova Crysta)</strong>, all-inclusive of airport parking, toll and interstate permit. The 150 km drive via ECR takes 3 to 3.5 hours. Free flight tracking, meet-and-greet at arrivals, and 60-minute waiting included for international flights.
+                    Chennai Airport (MAA) to Pondicherry taxi is <strong>₹3,200 (Sedan), ₹4,500 (SUV) or ₹5,500 (Innova Crysta)</strong>, all-inclusive of airport parking, toll and interstate permit. The 150 km drive via ECR takes 3 to 3.5 hours. Free flight tracking, meet-and-greet at arrivals, and 60-minute waiting included for international flights.
                   </p>
                 </aside>
                 <div className="flex flex-wrap justify-center gap-3 mb-6">
@@ -169,7 +169,7 @@ const ChennaiAirportToPondicherryTaxi = () => {
                         <TableRow>
                           <TableCell className="font-medium">SUV</TableCell>
                           <TableCell>6 pax + 6 large bags</TableCell>
-                          <TableCell className="font-bold text-primary text-lg">₹4,800</TableCell>
+                          <TableCell className="font-bold text-primary text-lg">₹4,500</TableCell>
                           <TableCell className="hidden md:table-cell text-xs">Families, NRI groups</TableCell>
                         </TableRow>
                         <TableRow>

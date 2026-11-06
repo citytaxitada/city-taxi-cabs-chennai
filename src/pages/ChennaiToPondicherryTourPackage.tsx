@@ -29,7 +29,7 @@ const pageDescription = "Pondicherry tour package from Chennai with cab — 1D �
 const itineraries = [
   {
     title: "1-Day Pondicherry Highlights",
-    fare: "Sedan ₹5,680 · SUV ₹8,060",
+    fare: "Sedan ₹5,680 · Innova ₹8,000",
     icon: Sun,
     plan: [
       "06:00 — Chennai pickup, ECR drive with breakfast stop at Mahabalipuram",
@@ -113,7 +113,7 @@ const ChennaiToPondicherryTourPackage = () => {
           { "@type": "Offer", name: "2 Day Pondicherry tour (Sedan)", price: "8900", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "3 Day Pondicherry tour (Sedan)", price: "12400", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "4 Day Pondicherry tour (Sedan)", price: "16200", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
-          { "@type": "Offer", name: "1 Day Pondicherry tour (SUV)", price: "8060", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
+          { "@type": "Offer", name: "1 Day Pondicherry tour (Innova)", price: "8000", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "2 Day Pondicherry tour (SUV)", price: "11900", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "3 Day Pondicherry tour (SUV)", price: "17300", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "4 Day Pondicherry tour (SUV)", price: "22600", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },

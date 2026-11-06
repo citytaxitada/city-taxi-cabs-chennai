@@ -25,10 +25,10 @@ const Footer = lazy(() => import("@/components/Footer"));
 const slug = "chennai-to-pondicherry-round-trip-taxi";
 const pageUrl = `https://cabschennai.in/${slug}`;
 const pageTitle = "Chennai to Pondicherry Round Trip ₹5,680 | 1-Day Sedan";
-const pageDescription = "Chennai to Pondicherry round trip: 1-day Sedan ₹5,680 all-inclusive, up to 300 km, extra km ₹14/km. 2D ₹8,900, 3D ₹12,400, 4D ₹16,200. SUV from ₹8,060.";
+const pageDescription = "Chennai to Pondicherry round trip: 1-day Sedan ₹5,680 all-inclusive, up to 300 km, extra km ₹14/km. 2D ₹8,900, 3D ₹12,400, 4D ₹16,200. SUV from ₹8,000.";
 
 const sedanPricing = [
-  { days: "1 Day Round Trip", fare: "₹5,680", suv: "₹8,060", note: "Same-day return · ideal for day trip with sightseeing" },
+  { days: "1 Day Round Trip", fare: "₹5,680", suv: "₹8,000", note: "Same-day return · ideal for day trip with sightseeing" },
   { days: "2 Days Round Trip", fare: "₹8,900", suv: "₹11,900", note: "1 night Pondicherry + Auroville + Paradise Beach" },
   { days: "3 Days Round Trip", fare: "₹12,400", suv: "₹17,300", note: "Pondicherry + Pichavaram + Chidambaram" },
   { days: "4 Days Round Trip", fare: "₹16,200", suv: "₹22,600", note: "Extended tour — Tranquebar, Karaikal, Velankanni" },
@@ -71,7 +71,7 @@ const ChennaiToPondicherryRoundTrip = () => {
           { "@type": "Offer", name: "Sedan 2 Days Round Trip", price: "8900", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "Sedan 3 Days Round Trip", price: "12400", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "Sedan 4 Days Round Trip", price: "16200", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
-          { "@type": "Offer", name: "SUV 1 Day Round Trip", price: "8060", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
+          { "@type": "Offer", name: "Innova 1 Day Round Trip", price: "8000", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "SUV 2 Days Round Trip", price: "11900", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "SUV 3 Days Round Trip", price: "17300", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "SUV 4 Days Round Trip", price: "22600", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
@@ -122,7 +122,7 @@ const ChennaiToPondicherryRoundTrip = () => {
                 <aside role="note" aria-label="Quick answer" className="speakable-answer not-prose my-4 rounded-lg border border-primary/20 bg-primary/5 px-4 py-3 text-left">
                   <p className="text-base leading-relaxed">
                     <span className="font-semibold text-primary">Quick answer: </span>
-                    Chennai → Pondicherry → Chennai round trip costs <strong>₹5,680 (1D), ₹8,900 (2D), ₹12,400 (3D), ₹16,200 (4D)</strong> in a sedan and <strong>₹8,060 / ₹11,900 / ₹17,300 / ₹22,600</strong> in an SUV. The 1-day Sedan fare is inclusive of all charges with up to 300 km included; extra km ₹14/km.
+                    Chennai → Pondicherry → Chennai round trip costs <strong>₹5,680 (1D), ₹8,900 (2D), ₹12,400 (3D), ₹16,200 (4D)</strong> in a sedan and <strong>₹8,000 / ₹11,900 / ₹17,300 / ₹22,600</strong> in an SUV. The 1-day Sedan fare is inclusive of all charges with up to 300 km included; extra km ₹14/km.
                   </p>
                 </aside>
                 <div className="flex flex-wrap justify-center gap-3 mb-6">

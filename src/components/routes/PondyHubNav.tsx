@@ -16,7 +16,7 @@ interface HubLink {
 
 const LINKS: HubLink[] = [
   { to: "/chennai-to-pondicherry-taxi", label: "Hub · All Pondicherry Cabs", hint: "Distance, fares, sights, hotels", Icon: Compass },
-  { to: "/chennai-to-pondicherry-one-way-taxi", label: "One-Way Drop Taxi", hint: "Sedan ₹3,200 · SUV ₹4,800 · all-inclusive", Icon: Car },
+  { to: "/chennai-to-pondicherry-one-way-taxi", label: "One-Way Drop Taxi", hint: "Sedan ₹3,200 · SUV ₹4,500 · all-inclusive", Icon: Car },
   { to: "/chennai-to-pondicherry-round-trip-taxi", label: "Round Trip Cab", hint: "1D ₹5,680 · 2D ₹8,900 · 3D ₹12,400 · 4D ₹16,200", Icon: RotateCw },
   { to: "/chennai-to-pondicherry-tour-package", label: "Tour Package", hint: "1–4 day Auroville · Paradise Beach itineraries", Icon: MapPinned },
   { to: "/chennai-airport-to-pondicherry-taxi", label: "Airport (MAA) → Pondy", hint: "150 km · ₹3,200 all-inclusive · flight tracking", Icon: Plane },

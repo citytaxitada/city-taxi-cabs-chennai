@@ -14,7 +14,7 @@ describe("Chennai → Pondicherry published commercial authority", () => {
     expect(pondicherryForwardCopy).toBeTruthy();
     expect(pondicherryForwardCopy!.distanceText).toContain("150");
     expect(pondicherryForwardCopy!.sedanText).toContain("3,200");
-    expect(pondicherryForwardCopy!.suvText).toContain("4,800");
+    expect(pondicherryForwardCopy!.suvText).toContain("4,500");
   });
 
   it("carries no extra-charge language and no per-km presentation", () => {
@@ -27,7 +27,7 @@ describe("Chennai → Pondicherry published commercial authority", () => {
     const pondy = fareDestinations.pondicherry;
     expect(pondy?.published?.pricingModel).toBe("PUBLISHED_FIXED_ONE_WAY");
     expect(pondy?.fares.sedan.oneWay).toBe(3200);
-    expect(pondy?.fares.suv.oneWay).toBe(4800);
+    expect(pondy?.fares.suv.oneWay).toBe(4500);
     expect(pondy?.distanceKm).toBe(150);
   });
 });

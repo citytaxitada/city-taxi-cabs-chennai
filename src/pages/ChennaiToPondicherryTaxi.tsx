@@ -76,7 +76,7 @@ const ChennaiToPondicherryTaxi = () => {
   const navigate = useNavigate();
   const pageUrl = `https://cabschennai.in/${slug}`;
   const pageTitle = `Chennai to Pondicherry Taxi ₹3,200 | 150 km ECR · 3 hrs`;
-  const pageDescription = `Chennai to Pondicherry one-way taxi ₹3,200 sedan, ₹4,800 SUV (150 km, 3 hrs via ECR). All-inclusive drop taxi, no return fare. WhatsApp 84282 97982.`;
+  const pageDescription = `Chennai to Pondicherry one-way taxi ₹3,200 sedan, ₹4,500 SUV (150 km, 3 hrs via ECR). All-inclusive drop taxi, no return fare. WhatsApp 84282 97982.`;
   const pageKeywords = [
     "Chennai to Pondicherry cab",
     "Chennai to Puducherry taxi",
@@ -195,7 +195,7 @@ const ChennaiToPondicherryTaxi = () => {
     {
       question: "What is the cab fare from Chennai to Pondicherry?",
       answer:
-        "Chennai to Pondicherry one-way drop taxi fare is ₹3,200 for Sedan (Maruti Ciaz, Swift Dzire, Hyundai Aura, Xcent, Toyota Etios) and ₹4,800 for SUV (Toyota Innova, Rumion, Mahindra Xylo, Maruti Ertiga) — both fully inclusive of toll, GST and driver bata. Tempo Traveller (12+1) is ₹11,600. Round-trip options: Sedan 1D ₹5,680 / 2D ₹8,900 / 3D ₹12,400 / 4D ₹16,200; SUV 1D ₹8,060 / 2D ₹11,900 / 3D ₹17,300 / 4D ₹22,600.",
+        "Chennai to Pondicherry one-way drop taxi fare is ₹3,200 for Sedan (Maruti Ciaz, Swift Dzire, Hyundai Aura, Xcent, Toyota Etios) and ₹4,500 for SUV (Toyota Innova, Rumion, Mahindra Xylo, Maruti Ertiga) — both fully inclusive of toll, GST and driver bata. Tempo Traveller (12+1) is ₹11,600. Round-trip options: Sedan 1D ₹5,680 / 2D ₹8,900 / 3D ₹12,400 / 4D ₹16,200; SUV 1D ₹8,000 / 2D ₹11,900 / 3D ₹17,300 / 4D ₹22,600.",
     },
     {
       question: "Can international travelers pay by credit or debit card?",
@@ -307,7 +307,7 @@ const ChennaiToPondicherryTaxi = () => {
           step: [
             { "@type": "HowToStep", position: 1, name: "Open the booking form", text: "Tap Book Now on this page or visit the homepage booking widget." },
             { "@type": "HowToStep", position: 2, name: "Enter pickup and Pondicherry drop", text: "Pickup address in Chennai (home, hotel, or MAA airport) and drop address in Pondicherry." },
-            { "@type": "HowToStep", position: 3, name: "Pick vehicle and date", text: "Choose Sedan ₹3,200, SUV ₹4,800 or Innova Crysta ₹5,500 (all-inclusive). Select date and time." },
+            { "@type": "HowToStep", position: 3, name: "Pick vehicle and date", text: "Choose Sedan ₹3,200, SUV ₹4,500 or Innova Crysta ₹5,500 (all-inclusive). Select date and time." },
             { "@type": "HowToStep", position: 4, name: "Confirm on WhatsApp", text: "Booking confirmation, driver photo and number arrive on WhatsApp within minutes." },
             { "@type": "HowToStep", position: 5, name: "Pay after the trip", text: "Pay by UPI, card or cash. International cards add 4% gateway fee. GST invoice auto-emailed." },
           ],
@@ -368,7 +368,7 @@ const ChennaiToPondicherryTaxi = () => {
               {
                 "@type": "Offer",
                 itemOffered: { "@type": "Service", "name": "SUV (Toyota Innova, Rumion, Mahindra Xylo, Maruti Ertiga)" },
-                priceSpecification: { "@type": "PriceSpecification", price: "4800", priceCurrency: "INR" },
+                priceSpecification: { "@type": "PriceSpecification", price: "4500", priceCurrency: "INR" },
               },
               {
                 "@type": "Offer",
@@ -476,7 +476,7 @@ const ChennaiToPondicherryTaxi = () => {
                 <aside role="note" aria-label="Quick answer" className="speakable-answer not-prose my-4 rounded-lg border border-primary/20 bg-primary/5 px-4 py-3 text-left">
                   <p className="text-base leading-relaxed">
                     <span className="font-semibold text-primary">Quick answer: </span>
-                    Chennai to Pondicherry taxi costs <strong>₹3,200 (Sedan), ₹4,800 (SUV) or ₹5,500 (Innova Crysta)</strong>, all-inclusive of toll, GST and driver bata. The 150 km drive via ECR takes 3 to 3.5 hours. Book 24×7 on WhatsApp +91 84282 97982.
+                    Chennai to Pondicherry taxi costs <strong>₹3,200 (Sedan), ₹4,500 (SUV) or ₹5,500 (Innova Crysta)</strong>, all-inclusive of toll, GST and driver bata. The 150 km drive via ECR takes 3 to 3.5 hours. Book 24×7 on WhatsApp +91 84282 97982.
                   </p>
                 </aside>
                 <p className="text-lg md:text-xl text-muted-foreground mb-6 text-justify md:text-center">
@@ -1008,7 +1008,7 @@ const ChennaiToPondicherryTaxi = () => {
                     </Card>
                   </div>
                   <p className="text-sm text-muted-foreground mt-4 text-justify">
-                    <strong>Indicative fare in foreign currency (subject to FX):</strong> Sedan ₹3,200 ≈ USD 38 / EUR 35 / GBP 31 / AED 141 / SGD 52 / AUD 58. SUV ₹4,800 ≈ USD 58. Innova Crysta ₹5,500 ≈ USD 66. Tempo Traveller ₹11,600 ≈ USD 140. Final billing always in INR; your card is charged the INR equivalent at your bank's prevailing exchange rate plus 4% gateway.
+                    <strong>Indicative fare in foreign currency (subject to FX):</strong> Sedan ₹3,200 ≈ USD 38 / EUR 35 / GBP 31 / AED 141 / SGD 52 / AUD 58. SUV ₹4,500 ≈ USD 58. Innova Crysta ₹5,500 ≈ USD 66. Tempo Traveller ₹11,600 ≈ USD 140. Final billing always in INR; your card is charged the INR equivalent at your bank's prevailing exchange rate plus 4% gateway.
                   </p>
                 </div>
               </div>
