@@ -122,8 +122,8 @@ const rtSurfaces = {
   "prerender round trip": prerenderEntry("/chennai-to-pondicherry-round-trip-taxi"),
 };
 for (const [name, src] of Object.entries(rtSurfaces)) {
-  check(`${name}: no Innova ₹6,400 / sedan ₹4,500 round-trip claim`,
-    !/Innova[^\n'"]{0,40}₹6,400|₹6,400 \| Innova|Sedan ₹4,500|sedan ₹4,500|Sedan round-trip ₹4,500/.test(src));
+  check(`${name}: no Innova ₹6,400 / sedan ₹4,800 round-trip claim`,
+    !/Innova[^\n'"]{0,40}₹6,400|₹6,400 \| Innova|Sedan ₹4,800|sedan ₹4,800|Sedan round-trip ₹4,800/.test(src));
   check(`${name}: 1-day Sedan ₹5,680`, src.includes("₹5,680"));
   check(`${name}: 300 km + ₹14/km`, /300 km/.test(src) && /₹14\/km/.test(src));
   check(`${name}: no generic 250 km/day or ₹15/km`, !/250 km\/day|250 km per day|₹15\/km/.test(src));
@@ -131,6 +131,20 @@ for (const [name, src] of Object.entries(rtSurfaces)) {
 check("round-trip title leads with ₹5,680 1-Day Sedan",
   roundTrip.includes('pageTitle = "Chennai to Pondicherry Round Trip ₹5,680 | 1-Day Sedan"') &&
   prerenderEntry("/chennai-to-pondicherry-round-trip-taxi").includes("title: 'Chennai to Pondicherry Round Trip ₹5,680 | 1-Day Sedan'"));
+// 1-day SUV ₹8,000 must be labelled SUV (never Innova) and carry its own 300 km / ₹18/km rule.
+for (const [name, src] of Object.entries({ ...rtSurfaces, "tour page": tour, "AI stack tour": stackEntry("chennai-to-pondicherry-tour-package"), "llms.txt": llms })) {
+  check(`${name}: 1-day SUV ₹8,000 labelled SUV`, /SUV[^\n]{0,40}₹8,000|₹8,000[^\n]{0,10}\(1 day|SUV ₹8,000/.test(src));
+  check(`${name}: 1-day SUV carries 300 km + ₹18/km`, /₹8,000[^\n]{0,160}300 km[^\n]{0,80}₹18/.test(src) || /SUV[^\n]{0,40}₹8,000[^\n]{0,160}₹18/.test(src));
+  check(`${name}: no Innova label on ₹8,000`, !/Innova(?! Crysta)[^\n,.;]{0,30}₹8,000|Innova 1D|Innova 1 day|1-day Innova/i.test(src));
+}
+check("round-trip schema ₹8,000 offer labelled SUV", /name: "SUV 1 Day Round Trip", price: "8000"/.test(roundTrip));
+check("tour schema ₹8,000 offer labelled SUV", /name: "1 Day Pondicherry tour \(SUV\)", price: "8000"/.test(tour));
+check("no Innova-labelled 8000 schema offer", !/name: "[^"]*Innova[^"]*", price: "8000"/.test(roundTrip + tour));
+check("round-trip table 1D Sedan ₹5,680 / SUV ₹8,000", roundTrip.includes('fare: "₹5,680", suv: "₹8,000"'));
+for (const [d, sd, su] of [["2", "8,900", "11,900"], ["3", "12,400", "17,300"], ["4", "16,200", "22,600"]]) {
+  check(`round-trip ${d}D Sedan ₹${sd} / SUV ₹${su} unchanged`, roundTrip.includes(`fare: "₹${sd}", suv: "₹${su}"`));
+}
+check("hub nav one-way SUV ₹4,800 and 1D SUV ₹8,000", hubNav.includes("₹4,800") && hubNav.includes("1D SUV ₹8,000"));
 check("round-trip schema has no 6400 offer", !/price: "6400"/.test(roundTrip));
 for (const p of ["5680", "8900", "12400", "16200", "8000", "11900", "17300", "22600"]) {
   check(`round-trip schema offer ${p}`, roundTrip.includes(`price: "${p}"`));
