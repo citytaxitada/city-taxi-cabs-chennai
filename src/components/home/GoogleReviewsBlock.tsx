@@ -44,7 +44,7 @@ const Avatar = ({ name, src }: { name: string; src?: string }) => {
   return (
     <img
       src={src}
-      alt=""
+      alt={`Photo of ${name}`}
       width={40}
       height={40}
       loading="lazy"
