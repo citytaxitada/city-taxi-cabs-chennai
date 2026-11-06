@@ -55,7 +55,7 @@ const HomepageServiceOverview = () => (
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         <article>
-          <h3 className="text-lg font-semibold mb-2">Offices and service area</h3>
+          <p className="text-lg font-semibold mb-2">Offices and service area</h3>
           <dl className="text-sm space-y-2">
             <div>
               <dt className="font-medium">Offices</dt>
@@ -83,7 +83,7 @@ const HomepageServiceOverview = () => (
         </article>
 
         <article>
-          <h3 className="text-lg font-semibold mb-2">Chennai Airport transfers</h3>
+          <p className="text-lg font-semibold mb-2">Chennai Airport transfers</h3>
           <ul className="text-sm text-muted-foreground space-y-1.5 list-disc pl-5">
             <li>{MAA_TERMINAL_SUMMARY}</li>
             <li>{MAA_FLIGHT_MONITORING}</li>
@@ -95,7 +95,7 @@ const HomepageServiceOverview = () => (
         </article>
 
         <article>
-          <h3 className="text-lg font-semibold mb-2">One-way and round-trip outstation</h3>
+          <p className="text-lg font-semibold mb-2">One-way and round-trip outstation</h3>
           <table className="w-full text-sm">
             <caption className="sr-only">Outstation per-km base rates by vehicle</caption>
             <thead>
@@ -129,7 +129,7 @@ const HomepageServiceOverview = () => (
         </article>
 
         <article>
-          <h3 className="text-lg font-semibold mb-2">Fixed-fare corridors (sedan)</h3>
+          <p className="text-lg font-semibold mb-2">Fixed-fare corridors (sedan)</h3>
           <table className="w-full text-sm">
             <caption className="sr-only">Published fixed sedan fares and distances</caption>
             <thead>
@@ -154,7 +154,7 @@ const HomepageServiceOverview = () => (
         </article>
 
         <article>
-          <h3 className="text-lg font-semibold mb-2">Corporate and Sri City travel</h3>
+          <p className="text-lg font-semibold mb-2">Corporate and Sri City travel</h3>
           <p className="text-sm text-muted-foreground">
             Employee, visitor and airport transport for Sri City and the Gummidipoondi industrial belt,
             with GST invoices available for business bookings.
@@ -166,7 +166,7 @@ const HomepageServiceOverview = () => (
         </article>
 
         <article>
-          <h3 className="text-lg font-semibold mb-2">Vehicle categories</h3>
+          <p className="text-lg font-semibold mb-2">Vehicle categories</h3>
           <ul className="text-sm space-y-1.5">
             {VEHICLE_CATALOGUE.map((v) => (
               <li key={v.id}>

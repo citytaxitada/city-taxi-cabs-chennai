@@ -49,7 +49,7 @@ const ServicePromiseBlock = () => (
         {/* Promises — split into two labelled groups */}
         <div className="rounded-xl border bg-card p-6 shadow-sm">
           <div className="mb-5">
-            <h3 className="text-lg font-bold text-primary mb-3 uppercase tracking-wide">Booking Confidence</h3>
+            <p className="text-lg font-bold text-primary mb-3 uppercase tracking-wide">Booking Confidence</h3>
             <ul className="space-y-2">
               {BOOKING_CONFIDENCE.map((p) => (
                 <li key={p} className="flex items-start gap-2 text-sm">
@@ -60,7 +60,7 @@ const ServicePromiseBlock = () => (
             </ul>
           </div>
           <div>
-            <h3 className="text-lg font-bold text-primary mb-3 uppercase tracking-wide">Business Support</h3>
+            <p className="text-lg font-bold text-primary mb-3 uppercase tracking-wide">Business Support</h3>
             <ul className="space-y-2">
               {BUSINESS_SUPPORT.map((p) => (
                 <li key={p} className="flex items-start gap-2 text-sm">
