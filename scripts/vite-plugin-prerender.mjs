@@ -1382,7 +1382,11 @@ export function prerenderPlugin() {
     for (const [d, paths] of dupDescs) console.error(` desc x${paths.length} "${d.slice(0, 70)}…" → ${paths.join(', ')}`);
     throw new Error('[prerender] duplicate title/description detected — fix the route metadata source');
    }
-   const longTitles = [...seenTitles.keys()].filter(t => t.length > 60);
+   // Owner-approved exception (Nov 2026): the homepage title is deliberately
+   // 63 chars — approved verbatim for pixel-fit (~590 px) on mobile/desktop
+   // SERPs. All other routes remain hard-capped at 60 characters.
+   const APPROVED_LONG_TITLES = new Set(['Chennai Cab Booking | Sri City, Airport, Outstation | City Cabs']);
+   const longTitles = [...seenTitles.keys()].filter(t => t.length > 60 && !APPROVED_LONG_TITLES.has(t));
    if (longTitles.length) {
     console.error(`[prerender] ✗ ${longTitles.length} titles longer than 60 characters`);
     for (const t of longTitles) console.error(` ${t.length} chars → "${t}" (${seenTitles.get(t).join(', ')})`);
