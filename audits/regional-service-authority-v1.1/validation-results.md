@@ -1,6 +1,6 @@
 # Regional Service Authority + Local Intent Coverage v1.1 — Validation Results
 
-Generated: 2026-11-07
+Generated: 2026-11-06
 Checks: 48 · Passed: 48 · Failed: 0
 
 Nodes: 62 total — 2 CORE, 4 CORE_CORRIDOR, 4 REGIONAL, 50 SUPPORTED_DESTINATION, 2 NOT_CLAIMED
