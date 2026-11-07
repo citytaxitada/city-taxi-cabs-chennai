@@ -540,7 +540,9 @@ export const BookingForm = ({
                   <span className="font-medium">{tripDetails.bags23kg} x 23kg, {tripDetails.bags15kg} x 15kg</span>
                 </div>
                 {(() => {
-                  const pkgNote = quotedLocalPackageNote(selectedVehicle?.vehicle_type ?? "", tripDetails.rentalPackage);
+                  const pkgNote = (tripDetails.serviceType === "local-cab" || tripDetails.serviceType === "local_cab")
+                    ? quotedLocalPackageNote(selectedVehicle?.vehicle_type ?? "", tripDetails.rentalPackage)
+                    : null;
                   return pkgNote ? (
                     <div className="flex flex-col gap-0.5" data-testid="summary-package-note">
                       <div className="flex justify-between">
