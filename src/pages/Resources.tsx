@@ -67,7 +67,7 @@ const topics: ResourceTopic[] = [
     slug: "corporate",
     title: "Corporate & employee transport",
     description:
-      "Monthly invoicing, employee transport contracts and executive cab options.",
+      "Employee transport and executive cab options, with GST invoices on request.",
     items: [
       { title: "Corporate cab Chennai", path: "/corporate-cab-chennai", summary: "GST invoicing and corporate accounts." },
       { title: "Sri City employee transport", path: "/sri-city-employee-transport", summary: "Shuttle and shift transport for Sri City units." },

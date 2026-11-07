@@ -306,7 +306,7 @@ export const routeContentMap: Record<string, RouteContent> = {
     highlights: ['SIPCOT industrial estate drops', 'Adi Kesava Perumal Temple darshan', 'Punctual for factory shift timings', 'Corporate travel on request', 'Sri Ramanuja birthplace tour', 'Combined Sriperumbudur-Kanchipuram trips'],
     popularStops: ['Poonamallee', 'Sriperumbudur SIPCOT phase 1-3', 'Adi Kesava Perumal Temple', 'Rajiv Gandhi Memorial', 'Kanchipuram (15 km away)', 'Singaperumal Koil'],
     faqs: baseFaqs('Sriperumbudur', '45 km', '1 hour', '1,500', '2,200', '₹50-100', [
-      { question: 'Do you offer monthly factory transfer contracts?', answer: 'Regular Chennai–Sriperumbudur transfers to SIPCOT industrial addresses can be arranged on request. Share your shift schedule for a quote.' },
+      { question: 'Do you offer regular factory transfers?', answer: 'Regular Chennai–Sriperumbudur transfers to SIPCOT industrial addresses can be arranged on request. Share your shift schedule for a quote.' },
       { question: 'Can we visit Kanchipuram from Sriperumbudur?', answer: 'Yes. Kanchipuram (the Silk City) is only 30 km from Sriperumbudur. We offer combined Sriperumbudur-Kanchipuram-Sri Varadaraja Perumal Temple packages — perfect day trip from Chennai. From ₹3,200 (sedan).' },
     ]),
   },
@@ -484,7 +484,7 @@ export const routeContentMap: Record<string, RouteContent> = {
     popularStops: ['Avadi', 'Tiruvallur', 'Arakkonam Junction', 'INS Rajali base', 'Tiruttani (25 km)', 'Kanchipuram (35 km)'],
     faqs: baseFaqs('Arakkonam', '70 km', '1.5 hours', '1,800', '2,700', '₹100-150', [
       { question: 'Can we combine Arakkonam with Tiruttani Murugan temple?', answer: 'Yes — Tiruttani is just 25 km from Arakkonam. Combined Chennai-Arakkonam-Tiruttani Murugan-Tirupati packages are popular. Or as a quick half-day Tiruttani-Sri Kalahasti pilgrimage from Chennai. From ₹3,500.' },
-      { question: 'Do you offer naval personnel transfers?', answer: 'Chennai-Arakkonam INS Rajali transfers and monthly requirements can be requested for quotation.' },
+      { question: 'Do you offer naval personnel transfers?', answer: 'Chennai-Arakkonam INS Rajali transfers can be requested for quotation.' },
     ]),
   },
   'chennai-vellore': {
@@ -526,7 +526,7 @@ export const routeContentMap: Record<string, RouteContent> = {
     tollCharges: '₹150-200',
     bestTimeToTravel: 'Year-round. Most corporate transfers happen Monday-Friday; weekends are quieter and faster.',
     routeDescription: 'Travel from Chennai to Sri City — 90 km north on NH16, just across the Tamil Nadu-Andhra Pradesh border in Tirupati district. Approximately 1.75–2.25 hours. Sri City is a 7,500-acre integrated business city housing 200+ multinational companies including Kimberly-Clark, Daikin, LG Electronics, Isuzu, Kellogg\'s, PepsiCo, Panasonic, Havells, Thermax, Cadbury and Colgate-Palmolive. Our service handles executive airport transfers, factory visits, expat housing pickups, and corporate event transport with English-speaking drivers and premium Innova Crysta fleet.',
-    highlights: ['Sri City SEZ factory transfers', 'Expat & executive premium transport', 'Chennai airport ↔ Sri City direct transfers', 'Combined Sricity-Sullurupeta-Sriharikota trips', 'English-speaking drivers for foreign visitors', 'Corporate monthly contracts with billing'],
+    highlights: ['Sri City SEZ factory transfers', 'Expat & executive premium transport', 'Chennai airport ↔ Sri City direct transfers', 'Combined Sricity-Sullurupeta-Sriharikota trips', 'English-speaking drivers for foreign visitors', 'GST invoices available on request'],
     popularStops: ['Madhavaram', 'Tada (TN-AP border)', 'Sri City Gate-1', 'Sri City SEZ', 'Sullurupeta (25 km)', 'Pulicat Lake'],
     faqs: baseFaqs('Sri City', '90 km', '1.75-2.25 hours', '3,000', '4,500', '₹150-200', [
       { question: 'Do you handle Chennai Airport to Sri City direct transfers?', answer: 'Yes. Direct Chennai Airport (MAA) to Sri City corporate transfers with flight-tracking, Innova Crysta and English-speaking drivers. Fixed price ₹3,000 (sedan) / ₹4,500 (SUV) / ₹5,500 (Innova Crysta), all-inclusive. 90 km, 2-hour journey via NH16. Perfect for visiting executives.' },

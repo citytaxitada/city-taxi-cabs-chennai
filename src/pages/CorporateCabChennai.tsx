@@ -17,14 +17,13 @@ const CorporateCabChennai = () => {
   const currentDate = new Date().toISOString().split("T")[0];
   const pageUrl = "https://cabschennai.in/corporate-cab-chennai";
   const pageTitle = "Corporate Cab Chennai | Employee Transport · GST Invoice";
-  const pageDescription = "Corporate cab service in Chennai — monthly billing, GST invoice, dedicated drivers, IT-park pickups. Employee transport & executive travel. 24/7.";
+  const pageDescription = "Corporate cab service in Chennai — GST invoice on request, IT-park pickups. Employee transport & executive travel. 24/7.";
 
   const faqs = [
-    { question: "Do you offer monthly corporate cab packages in Chennai?", answer: "Yes! We offer monthly cab packages starting at ₹18,000/month for sedans. Includes dedicated driver, fixed routes, and GST-compliant invoicing for your company." },
     { question: "Can you provide cabs for employee transport from IT parks?", answer: "Absolutely. We serve all major IT corridors — OMR, Sholinganallur, Porur, Guindy, and Ambattur. Dedicated pick-up/drop service for shift timings including night shifts." },
-    { question: "Do you issue GST invoices for corporate bookings?", answer: "Yes, all corporate bookings include GST-compliant invoices. We provide monthly consolidated invoices for easy accounting and expense claims." },
+    { question: "Do you issue GST invoices for corporate bookings?", answer: "GST invoices available on request." },
     { question: "What vehicles are available for corporate travel?", answer: "Sedan (Swift Dzire, Honda Amaze), SUV (Innova Crysta), and Tempo Traveller for group transfers. Vehicle options are subject to availability." },
-    { question: "How do I set up a corporate account with City Cabs?", answer: "Call +91 84282 97982 or email booking@cabschennai.in. We'll assign a dedicated account manager, set up billing terms, and onboard your company within 24 hours." },
+    { question: "How do I set up a corporate account with City Cabs?", answer: "Call +91 84282 97982 or email booking@cabschennai.in. Share your travel requirements and we'll confirm a quote. GST invoices available on request." },
   ];
 
   const schema = useMemo(() => ({
@@ -44,7 +43,6 @@ const CorporateCabChennai = () => {
 
   const packages = [
     { name: "Daily Commute", price: "₹1,200/day", desc: "8 hrs / 80 km for daily office commute", icon: Clock },
-    { name: "Monthly Package", price: "₹18,000/mo", desc: "Dedicated sedan, fixed route, same driver", icon: Briefcase },
     { name: "Client Transfer", price: "₹15/km", desc: "One-time or recurring, premium vehicles", icon: Users },
     { name: "Airport CXO", price: "₹2,500", desc: "Premium Innova Crysta airport transfer", icon: Shield },
   ];
@@ -55,7 +53,7 @@ const CorporateCabChennai = () => {
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
-        <meta name="keywords" content="corporate cab Chennai, employee transport Chennai, monthly cab package Chennai, corporate taxi service, office cab booking, IT park cab Chennai, business travel Chennai, company cab service, corporate car rental Chennai, employee shuttle Chennai" />
+        <meta name="keywords" content="corporate cab Chennai, employee transport Chennai, corporate taxi service, office cab booking, IT park cab Chennai, business travel Chennai, company cab service, corporate car rental Chennai, employee shuttle Chennai" />
         <link rel="canonical" href={pageUrl} />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDescription} />
@@ -78,7 +76,7 @@ const CorporateCabChennai = () => {
             <div className="container mx-auto px-4 text-center max-w-4xl">
               <Badge variant="secondary" className="mb-4"><Building2 className="w-4 h-4 mr-1" />Enterprise Solutions</Badge>
               <h1 className="text-3xl md:text-5xl font-bold mb-4">Corporate Cab Service in Chennai</h1>
-              <p className="speakable-intro text-lg md:text-xl text-muted-foreground mb-6">Reliable employee transport, client transfers & business travel. Monthly packages with dedicated drivers, GST invoicing, and 24/7 availability.</p>
+              <p className="speakable-intro text-lg md:text-xl text-muted-foreground mb-6">Reliable employee transport, client transfers & business travel. GST invoices on request and 24/7 availability.</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" asChild><Link to="/#booking"><Briefcase className="w-5 h-5 mr-2" />Get Corporate Quote</Link></Button>
                 <Button size="lg" variant="outline" asChild><a href="tel:+918428297982"><Phone className="w-5 h-5 mr-2" />Call: 84282 97982</a></Button>
@@ -109,7 +107,7 @@ const CorporateCabChennai = () => {
               <h2 className="text-2xl md:text-3xl font-bold mb-6">Why Choose City Cabs for Corporate Transport?</h2>
               <div className="space-y-4 text-muted-foreground leading-relaxed">
                 <p>City Cabs Chennai is the preferred corporate cab service provider for IT companies, manufacturing firms, and startups across Chennai. Our corporate taxi packages cover all major IT corridors including OMR (Rajiv Gandhi Salai), Sholinganallur, SIPCOT, Ambattur Industrial Estate, Guindy, and Porur IT Park. We provide dedicated drivers who learn your employees' routes and maintain punctual schedules for every shift, including night shifts and early morning pickups.</p>
-                <p>Our monthly cab package for corporate clients starts at ₹18,000/month with a dedicated sedan and driver. For larger teams, we offer tempo travellers and mini buses at competitive group rates. Corporate booking options include trip reports, GST-compliant invoicing and a dedicated account manager. Required documentation can be discussed before contract confirmation.</p>
+                <p>For larger teams, we offer tempo travellers and mini buses at competitive group rates. GST invoices available on request.</p>
                 <p>Whether you need employee shuttle services, client airport transfers in premium Innova Crysta, or ad-hoc business travel cabs, City Cabs Chennai delivers reliable corporate transportation with transparent pricing and zero surge charges. Set up your corporate account today and experience hassle-free business travel across Chennai and outstation destinations.</p>
               </div>
             </div>
@@ -132,7 +130,7 @@ const CorporateCabChennai = () => {
           <section className="py-12 bg-gradient-to-r from-primary/10 to-secondary/10 text-center">
             <div className="container mx-auto px-4">
               <h2 className="text-2xl md:text-3xl font-bold mb-4">Set Up Your Corporate Account Today</h2>
-              <p className="text-muted-foreground mb-6 max-w-xl mx-auto">Dedicated account manager, GST invoicing, monthly billing. Trusted by 50+ companies in Chennai.</p>
+              <p className="text-muted-foreground mb-6 max-w-xl mx-auto">GST invoices available on request.</p>
               <div className="flex flex-wrap gap-3 justify-center">
                 <Button size="lg" asChild><a href="mailto:booking@cabschennai.in">Email Us</a></Button>
                 <Button size="lg" variant="outline" asChild><a href="tel:+918428297982"><Phone className="w-4 h-4 mr-2" />+91 8428297982</a></Button>

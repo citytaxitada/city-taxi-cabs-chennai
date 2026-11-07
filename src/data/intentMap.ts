@@ -48,9 +48,9 @@ export const intentMap: IntentEntry[] = [
   intent: "Commercial",
   serviceType: "CorporateEmployeeTransport",
   uniqueOpening:
-   "GST-invoiced monthly corporate cab service for Chennai employee transport, ETS contracts and IT park pickups.",
+   "Corporate cab service for Chennai employee transport and IT park pickups, with GST invoices on request.",
   primaryQuery: "corporate cab chennai",
-  h1Hint: "Corporate Cab Service Chennai — Monthly ETS & GST Invoicing",
+  h1Hint: "Corporate Cab Service Chennai — Employee Transport & GST Invoicing",
  },
  {
   path: "/one-way-cab-chennai",

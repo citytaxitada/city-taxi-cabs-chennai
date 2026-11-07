@@ -71,7 +71,7 @@ export const localityKnowledge: Record<string, LocalityKnowledge> = {
       { to: "Bangalore", slug: "chennai-to-bangalore-taxi", demand: "medium" },
     ],
     businessTravelNote:
-      "Adyar-resident executives travelling to Chennai IT corridor (OMR) typically book 6:45-7:30 AM Sedan; we offer corporate monthly packages with GST invoicing.",
+      "Adyar-resident executives travelling to Chennai IT corridor (OMR) typically book 6:45-7:30 AM Sedan; GST invoices available on request.",
     lastReviewed: today,
   },
 
@@ -304,7 +304,7 @@ export const localityKnowledge: Record<string, LocalityKnowledge> = {
       { to: "Tirupati", slug: "chennai-to-tirupati-taxi", demand: "high" },
     ],
     businessTravelNote:
-      "Largest ETS and corporate-airport demand zone in Chennai. Standard OMR booking pattern: weekday 6:30-8:00 AM Sedan airport drops, Friday-evening Sedan/SUV outstation departures to Pondicherry and Bangalore. GST invoicing and corporate monthly billing supported.",
+      "Largest ETS and corporate-airport demand zone in Chennai. Standard OMR booking pattern: weekday 6:30-8:00 AM Sedan airport drops, Friday-evening Sedan/SUV outstation departures to Pondicherry and Bangalore. GST invoices available on request.",
     lastReviewed: today,
   },
 
@@ -874,7 +874,7 @@ export const localityKnowledge: Record<string, LocalityKnowledge> = {
       { to: "Tirupati", slug: "chennai-to-tirupati-taxi", demand: "high" },
     ],
     businessTravelNote:
-      "RMZ Millenia and Cognizant campus pickup demand drives weekday ETS Sedan/SUV bookings at 6:45-7:30 AM; corporate monthly packages with GST invoicing available for project-bench teams.",
+      "RMZ Millenia and Cognizant campus pickup demand drives weekday ETS Sedan/SUV bookings at 6:45-7:30 AM; GST invoices available on request.",
     lastReviewed: today,
   },
 

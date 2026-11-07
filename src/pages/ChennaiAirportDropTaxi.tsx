@@ -27,7 +27,7 @@ const ChennaiAirportDropTaxi = () => {
     { question: "How early should I book the airport drop taxi?", answer: "Book at least 4 hours in advance for guaranteed allocation. Same-day bookings are usually confirmed within 15 minutes during off-peak hours. For 3-7 AM drops, reserve the previous night." },
     { question: "Which Chennai airport terminals do you serve?", answer: "We drop at MAA Terminal 1 and Terminal 4 (domestic) and Terminal 2, the Anna International Terminal (international). Inform terminal number while booking — drivers know all entry roads." },
     { question: "When are driver and vehicle details shared?", answer: "Driver and vehicle details are shared before pickup after the booking is confirmed." },
-    { question: "Can I get a tax invoice for corporate airport drop?", answer: "Yes. GST tax invoices are issued automatically post-trip, with company billing for monthly corporate accounts. Useful for travel reimbursement and expense reporting." },
+    { question: "Can I get a tax invoice for corporate airport drop?", answer: "Yes. GST invoices available on request." },
   ];
 
   const dropZones = [
@@ -132,7 +132,7 @@ const ChennaiAirportDropTaxi = () => {
               <h2 className="text-2xl md:text-3xl font-bold mb-6">Chennai's Most Reliable Airport Drop Cab Service</h2>
               <div className="space-y-4 text-muted-foreground leading-relaxed">
                 <p>Missing a flight because the cab arrived late is every traveller's nightmare. Our Chennai Airport drop taxi service is engineered to eliminate that risk. Each MAA drop booking is confirmed in advance and driver and vehicle details are shared before pickup. We coordinate departures with terminal-wise traffic patterns — drops to Terminal 2, the Anna International Terminal, leave a buffer for immigration and security queues, while Terminal 1 and Terminal 4 domestic drops account for forecourt congestion.</p>
-                <p>Fixed zone-based pricing is the second pillar of our service. Whether you're flying from Anna Nagar, OMR, Tambaram or Tiruvallur, you see the exact distance-slab fare upfront — sedan from ₹800 up to 15 km and ₹1,000 up to 20 km. There is no surge multiplier, no peak-hour gouging, no per-minute waiting clock. Night surcharge of 10% applies between 10 PM and 6 AM — that's it. Corporate clients get monthly billing, GST invoices and dedicated drivers for executive-grade airport drops.</p>
+                <p>Fixed zone-based pricing is the second pillar of our service. Whether you're flying from Anna Nagar, OMR, Tambaram or Tiruvallur, you see the exact distance-slab fare upfront — sedan from ₹800 up to 15 km and ₹1,000 up to 20 km. There is no surge multiplier, no peak-hour gouging, no per-minute waiting clock. Night surcharge of 10% applies between 10 PM and 6 AM — that's it. GST invoices available on request.</p>
                 <p>For a 3–6 AM pre-dawn airport drop, book and confirm the pickup in advance. 24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support.</p>
               </div>
             </div>

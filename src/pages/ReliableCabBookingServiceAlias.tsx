@@ -124,7 +124,7 @@ const ReliableCabBookingServiceAlias = () => {
                   <Briefcase className="w-8 h-8 text-primary mb-3" />
                   <h2 className="text-xl font-semibold mb-2">Corporate &amp; Employee Travel</h2>
                   <p className="text-muted-foreground">
-                    Monthly billing, dedicated account manager, employee pickup/drop
+                    Employee pickup/drop
                     rosters for Anna Nagar, OMR, ECR, Tambaram, Sri City, Sriperumbudur and
                     other corridors. Audit-ready GST invoices every cycle.
                   </p>

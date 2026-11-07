@@ -107,7 +107,7 @@ const faqs = [
   },
   {
     q: "Is corporate billing and GST invoicing available for luxury car rentals?",
-    a: "Yes. We provide GST-compliant invoicing, corporate billing accounts, and monthly statements for businesses. Many multinational companies and IT firms in Chennai use our luxury fleet for executive travel, client pickups, and employee transportation with dedicated account management.",
+    a: "Yes. GST invoices available on request for executive travel, client pickups and employee transportation.",
   },
 ];
 
@@ -290,7 +290,7 @@ export default function LuxuryCarRental() {
                 Our <strong>one way cab booking</strong> platform allows you to pre-book a luxury Innova Crysta, Kia Carnival or Fortuner from anywhere in the world via WhatsApp — no app download required. Simply share your flight details, preferred vehicle, and destination, and our chauffeur will meet you with a name board at the current airport pickup point, ready to assist with luggage and guide you to your vehicle. This <strong>private car hire</strong> model provides pre-booked airport and outstation transport.
               </p>
               <p>
-                Beyond airport pickups, our <strong>drop taxi service</strong> extends to popular outstation routes — Chennai to Bangalore, Pondicherry, Tirupati, Coimbatore, Ooty, and across all 38 districts of Tamil Nadu. Every luxury <strong>one way cab booking</strong> includes transparent per-kilometre pricing. For corporate clients, we offer GST invoicing, monthly billing cycles, and dedicated account managers to streamline your travel logistics.
+                Beyond airport pickups, our <strong>drop taxi service</strong> extends to popular outstation routes — Chennai to Bangalore, Pondicherry, Tirupati, Coimbatore, Ooty, and across all 38 districts of Tamil Nadu. Every luxury <strong>one way cab booking</strong> includes transparent per-kilometre pricing. For corporate clients, GST invoices are available on request.
               </p>
               <p>
                 International travelers can also <strong>pre-book luxury taxi</strong> services for multi-day South India tours — from temple circuits covering Madurai, Rameshwaram, and Thanjavur to hill station retreats in Kodaikanal and Munnar. Language requirements and itinerary details can be shared when requesting a quote.

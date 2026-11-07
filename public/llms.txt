@@ -31,7 +31,6 @@ These values mirror the project's canonical fact sources and the published polic
 - Cancellation policy: free of charge up to 6 hours before pickup (0% from 24 hours down to the 6-hour mark); 10% of the fare if cancelled less than 6 hours before pickup; 25% for a no-show. If City Cabs cancels, a full refund is issued within 5–7 business days. Force majeure cancellations carry no penalty.
 - Vehicle types and capacity (manufacturer model identity is separate from City Cabs booking capacity; manufacturer seating varies by model): Sedan / passenger car (Swift Dzire, Aura, Amaze, Sunny, Zest, Tigor, Urban Cruiser Taisor, Fronx, Ciaz, Glanza, Baleno, Etios) — City Cabs recommended booking capacity 4 passengers. SUV / MPV (Innova, Xylo, Lodgy, Carens, Ertiga, Rumion, Marazzo) — 6+1 and 7+1 options subject to availability. Toyota Innova Crysta — standard City Cabs service 6+1; 7+1 subject to availability; baby-seat accommodation in a 6+1 Crysta may be arranged where operationally appropriate and available. Premium / Luxury (Toyota Innova Crysta, Kia Carnival, Toyota Urban Cruiser Hyryder, Toyota Innova Hycross, Toyota Fortuner, Toyota Vellfire) — 6+1 and 7+1 options subject to availability. Tempo Traveller — 12+1 standard; 18+1 and 24+1 on demand, subject to availability.
 - Booking channels: cabschennai.in booking form, phone and WhatsApp +91 84282 97982, email booking@cabschennai.in. Bookings are confirmed in advance; airport cabs are pre-booked, not hailed on arrival.
-- Sri City leadership monthly packages: Sedan from ₹65,000/month; Toyota Innova Crysta ₹120,000/month. Both include 3,000 km, 26 working days and 12 hours/day. Toll, parking, interstate permit, night halt, outstation trips, driver food and driver accommodation are variable and charged at actuals with mutual consent.
 - Sri City factory visits: Factory visits can be arranged on request and demand basis. Applicable charges are verified and confirmed before booking.
 
 
@@ -48,7 +47,7 @@ These values mirror the project's canonical fact sources and the published polic
 - [Cab Booking Chennai](/cab-booking-chennai): Reliable cab booking landing with verified-driver guarantee.
 - [Luxury Car Rental](/luxury-car-rental-chennai): Premium fleet — Toyota Innova Crysta (6+1 standard, 7+1 subject to availability), Kia Carnival, Toyota Urban Cruiser Hyryder, Toyota Innova Hycross, Toyota Fortuner, Toyota Vellfire.
 - [Tempo Traveller](/tempo-traveller-chennai): 12+1 Tempo Traveller at ₹24/km round trip (one-way is calculated automatically as a round trip), driver bata ₹1,000/day, toll/parking/permit at actuals on outstation trips; 8 hr/80 km local package ₹7,500. 18+1 and 24+1 on demand, subject to availability.
-- [Corporate Cab](/corporate-cab-chennai): Business travel, monthly billing, GST invoices, dedicated drivers.
+- [Corporate Cab](/corporate-cab-chennai): Business travel, GST invoices on request.
 - [Wedding Car Hire](/wedding-car-hire-chennai): Decorated cars and guest transport packages.
 - [Night Taxi](/night-taxi-chennai): 24-hour cab service for late-night and early-morning pickups.
 - [Drop Taxi Chennai](/drop-taxi-chennai): One-way drop cab to Bangalore, Pondicherry, Tirupati, all TN — pay only outbound km from ₹15/km.
