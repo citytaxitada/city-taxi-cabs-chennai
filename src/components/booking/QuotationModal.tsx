@@ -306,7 +306,9 @@ export const QuotationModal = ({
                     </span>
                   </div>
                   {(() => {
-                    const pkgNote = quotedLocalPackageNote(vehicle.vehicle_type, rentalPackage);
+                    const pkgNote = (serviceType === "local-cab" || serviceType === "local_cab")
+                      ? quotedLocalPackageNote(vehicle.vehicle_type, rentalPackage)
+                      : null;
                     return pkgNote ? (
                       <p className="text-[11px] font-medium text-primary mb-1 leading-snug" data-testid="quoted-package-note">{pkgNote.note}</p>
                     ) : null;
