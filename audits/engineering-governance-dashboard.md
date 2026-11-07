@@ -1,6 +1,6 @@
 # Engineering Governance Dashboard
 
-_Generated: 2026-11-06T06:34:31.763Z_
+_Generated: 2026-11-07T17:32:14.638Z_
 
 | Area | Status |
 |---|:---:|
@@ -16,29 +16,29 @@ _Generated: 2026-11-06T06:34:31.763Z_
 
 - Budget report: `audits/perf-budget-report.md` (age: 0h ago)
 - Rows FAIL: 0, WARN: 0, DRIFT: 1
-- Baseline: `audits/perf-budget-baseline.json` (age: 1h ago)
+- Baseline: `audits/perf-budget-baseline.json` (age: 2h ago)
 - Baseline updates require `APPROVE_BASELINE=1` (manual governance gate).
 
 ## SEO — 🟢 OK
 
 - Uniqueness: `audits/seo-uniqueness.csv` (age: —, rows: 0)
-- Snippet lengths: `audits/snippet-length.csv` (age: 1h ago)
+- Snippet lengths: `audits/snippet-length.csv` (age: 2h ago)
 - Sitemap canonicals: `audits/sitemap-canonicals.csv` (age: —)
 
 ## Schema — 🟢 OK
 
-- Validation: `audits/schema-validation.csv` (age: 1h ago)
+- Validation: `audits/schema-validation.csv` (age: 2h ago)
 - Rating de-duplication: `audits/schema-rating-duplication.csv` (age: —)
 
 ## Entity Integrity — 🟢 OK
 
-- Entity audit: `audits/entity-audit.csv` (age: 1h ago, rows: 247)
+- Entity audit: `audits/entity-audit.csv` (age: 2h ago, rows: 247)
 - Entity budget rules (Organization=1, WebSite=1, no duplicate @id) enforced by audit-entity.mjs.
 
 ## Content Freshness — 🟢 OK
 
-- Registry report: `audits/content-freshness-report.csv` (age: 1h ago, rows: 17)
-- Legacy freshness: `audits/freshness-report.csv` (age: 1h ago)
+- Registry report: `audits/content-freshness-report.csv` (age: 2h ago, rows: 17)
+- Legacy freshness: `audits/freshness-report.csv` (age: 2h ago)
 
 ## Accessibility & Security — ⚪ MANUAL
 
@@ -47,8 +47,8 @@ _Generated: 2026-11-06T06:34:31.763Z_
 
 ## Production Readiness — 🟢 BUILD OK
 
-- Last build artifact: `dist/index.html` (age: 0h ago, size: 44.8 KB)
-- Prerender manifest: `dist/prerender-manifest.js` (age: 0h ago, size: 276.4 KB)
+- Last build artifact: `dist/index.html` (age: 0h ago, size: 44.9 KB)
+- Prerender manifest: `dist/prerender-manifest.js` (age: 0h ago, size: 276.6 KB)
 - Bundle visualizer: `dist/stats.html` (age: 0h ago)
 
 ---

@@ -240,9 +240,7 @@ const Gummidipoondi = () => {
             <div className="container px-4">
               <h2 className="text-2xl font-bold mb-2">Gummidipoondi taxi fares — published one-way rates</h2>
               <p className="text-sm text-muted-foreground mb-4">
-                One-way transfer fares confirmed by the business. Tirupati and Tirumala are
-                published inclusive of all charges; on the other corridors toll, parking and
-                interstate permit are billed at actuals where applicable.
+                One-way transfer fares confirmed by the business. Tirupati and Tirumala are published inclusive of all charges. Gummidipoondi ↔ Chennai: Fares up to 60 km include toll charges. No permit charges apply to this Tamil Nadu route. Inclusions on other corridors are confirmed in your quotation.
               </p>
               <div className="overflow-x-auto rounded-lg border">
                 <table className="w-full text-sm">
