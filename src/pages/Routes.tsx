@@ -249,6 +249,18 @@ const Routes = () => {
           </div>
         </section>
 
+        {/* Regional service hubs */}
+        <section className="py-4">
+          <div className="container px-4">
+            <nav aria-label="Regional service hubs" className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+              <span className="text-muted-foreground">Regional hubs:</span>
+              <Link to="/gummidipoondi" className="text-primary underline underline-offset-4">Gummidipoondi Local Taxi &amp; SIPCOT Cab Service</Link>
+              <Link to="/sri-city" className="text-primary underline underline-offset-4">Sri City Taxi Service</Link>
+              <Link to="/sullurupeta" className="text-primary underline underline-offset-4">Sullurupeta Taxi Service</Link>
+            </nav>
+          </div>
+        </section>
+
         {/* Filters Section */}
         <section className="py-4 border-b sticky top-16 bg-background/95 backdrop-blur-sm z-40">
           <div className="container px-4">

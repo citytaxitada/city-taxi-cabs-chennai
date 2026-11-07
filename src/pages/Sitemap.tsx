@@ -204,6 +204,9 @@ const Sitemap = () => {
                     <Link to="/sri-city" className="block text-sm text-muted-foreground hover:text-primary transition-colors py-1">
                       Sri City Service
                     </Link>
+                    <Link to="/gummidipoondi" className="block text-sm text-muted-foreground hover:text-primary transition-colors py-1">
+                      Gummidipoondi Service
+                    </Link>
                     <Link to="/hotel-comparison" className="block text-sm text-muted-foreground hover:text-primary transition-colors py-1">
                       Hotel Comparison
                     </Link>

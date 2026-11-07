@@ -780,6 +780,14 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
                       Chennai to {data.from} Taxi
                     </Link>
                   </Button>
+                  {data.slug === "gummidipoondi-to-chennai-taxi" && (
+                    <p className="text-sm text-muted-foreground mt-3">
+                      Need a local cab or a trip to Sri City, Tada or Tirupati instead? See the{" "}
+                      <Link to="/gummidipoondi" className="text-primary underline underline-offset-4">
+                        Gummidipoondi taxi and cab service hub
+                      </Link>.
+                    </p>
+                  )}
                 </CardContent>
               </Card>
             </div>

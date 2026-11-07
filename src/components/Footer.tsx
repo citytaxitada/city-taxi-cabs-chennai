@@ -126,6 +126,7 @@ const Footer = () => {
 
             <Link to="/sri-city" className="text-muted-foreground hover:text-primary transition-colors py-1">Sri City Service</Link>
             <Link to="/sullurupeta" className="text-muted-foreground hover:text-primary transition-colors py-1">Sullurupeta Service</Link>
+            <Link to="/gummidipoondi" className="text-muted-foreground hover:text-primary transition-colors py-1">Gummidipoondi Service</Link>
             <a href="https://www.citytaxi.co.in" target="_blank" rel="me noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors py-1">Taxi Service</a>
           </nav>
         </div>
