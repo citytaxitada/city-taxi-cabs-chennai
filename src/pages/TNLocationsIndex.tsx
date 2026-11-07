@@ -400,7 +400,8 @@ const TNLocationsIndex = () => {
                 <p className="mb-3">
                   City Cabs provides reliable outstation service from Chennai to all 38 districts of Tamil Nadu.
                   Whether you need a one-way drop to Thiruvallur, a round trip to Kanchipuram, or airport
-                  transfers to industrial zones like Gummidipoondi SIPCOT, we have you covered.
+                  transfers to industrial zones like{" "}
+                  <Link to="/gummidipoondi" className="text-primary underline underline-offset-4">Gummidipoondi SIPCOT</Link>, we have you covered.
                 </p>
                 <p>
                   Our fleet includes Sedan (Swift Dzire, Aura), SUV (Innova, Ertiga), and Premium vehicles
