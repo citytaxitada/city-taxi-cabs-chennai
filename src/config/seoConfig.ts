@@ -302,10 +302,10 @@ export const pageSEO = {
     h1: "Tempo Traveller Hire in Chennai"
   },
   corporateCab: {
-    title: "Corporate Cab Chennai | Employee Transport | Monthly",
-    description: "Corporate cab service in Chennai — monthly billing, GST invoice, dedicated drivers, IT-park pickups. Employee transport & executive travel. 24/7.",
+    title: "Corporate Cab Chennai | Employee Transport · GST Invoice",
+    description: "Corporate cab service in Chennai — GST invoice on request, IT-park pickups. Employee transport & executive travel. 24/7.",
     keywords: [
-      "corporate cab Chennai", "employee transport Chennai", "monthly cab package Chennai",
+      "corporate cab Chennai", "employee transport Chennai", 
       "corporate taxi service", "office cab booking", "IT park cab Chennai",
       "business travel Chennai", "company cab service", "corporate car rental Chennai"
     ],

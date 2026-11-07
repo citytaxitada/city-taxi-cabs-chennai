@@ -350,7 +350,6 @@ const LOCATION_TYPE_FAQ_FOCUS: Record<string, {
     uniqueQuestions: [
       'Is there cab service to SIPCOT {location}?',
       'How to book corporate cab for IT park visits in {location}?',
-      'Are there monthly package options for employee transportation to {location}?',
       'What is the best time to travel to {location} industrial zone to avoid traffic?',
     ],
     avoidQuestions: ['pilgrimage', 'temple darshan', 'tourist']

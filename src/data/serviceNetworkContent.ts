@@ -55,7 +55,7 @@ export const serviceNetworkContent = {
     "Identify the destination district hub or route page for accurate fare.",
     "Select the correct vehicle class — sedan, SUV or tempo — for group size.",
     "For airport transfers, share the flight number to enable arrival tracking.",
-    "For corporate travel, request a monthly GST invoice at booking time.",
+    "For corporate travel, request a GST invoice at booking time.",
     "For pilgrimage trips, verify darshan timings and temple parking rules.",
     "For medical travel, pre-declare mobility needs so the vehicle is prepared.",
     "Keep a copy of the trip confirmation for toll and inter-state permits.",
@@ -168,7 +168,7 @@ export const serviceNetworkContent = {
 
   corporate: {
     label: "Corporate Travel",
-    intro: "GST-compliant billing, dedicated account managers and monthly ledgers for enterprise coordinators.",
+    intro: "GST invoices available on request for enterprise coordinators.",
     items: [
       { name: "Employee transportation", href: "/corporate-cab-chennai" },
       { name: "Factory shift transport", href: "/sri-city-employee-transport" },

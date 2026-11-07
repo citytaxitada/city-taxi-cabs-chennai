@@ -141,7 +141,7 @@ const faqs = [
   },
   {
     question: "Do you offer cab service for corporate travel and events?",
-    answer: "Yes, we provide dedicated corporate travel solutions including employee transportation, airport transfers for business travelers, conference shuttles, and event transportation. We offer monthly billing, GST invoices, and priority booking for corporate clients. Contact us for customized corporate packages."
+    answer: "Yes, we provide dedicated corporate travel solutions including employee transportation, airport transfers for business travelers, conference shuttles, and event transportation. GST invoices available on request."
   },
   {
     question: "Can I book a cab for wedding or special occasions?",

@@ -279,7 +279,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       {
         question: 'Do you offer GST invoice for corporate booking?',
         answer:
-          'Yes. We issue a fully GST-compliant tax invoice in your company name (Kimberly-Clark, Daikin, LG Electronics, PepsiCo, Kellogg’s, Panasonic, Havells, Krea University, etc.) usable for travel reimbursement. Corporate accounts also get monthly consolidated billing and a dedicated account manager.',
+          'Yes. We issue a fully GST-compliant tax invoice in your company name (Kimberly-Clark, Daikin, LG Electronics, PepsiCo, Kellogg’s, Panasonic, Havells, Krea University, etc.) usable for travel reimbursement.',
       },
       {
         question: 'How long does Sri City to Chennai drive take?',

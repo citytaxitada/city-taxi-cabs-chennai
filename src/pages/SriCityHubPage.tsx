@@ -83,7 +83,7 @@ const SriCityHubPage = () => {
             serviceType: "Corporate Employee Transport",
             name: "Sri City SEZ Corporate Employee Transport",
             description:
-              "Monthly-contract shift transport for employees and visitors travelling to and from Sri City SEZ plants, in sedans, SUVs and 12-seater Tempo Travellers.",
+              "Shift transport on advance booking for employees and visitors travelling to and from Sri City SEZ plants, in sedans, SUVs and 12-seater Tempo Travellers.",
             provider: { "@id": "https://cabschennai.in/#organization" },
             areaServed: [
               { "@type": "City", name: "Sri City" },
@@ -286,7 +286,7 @@ const SriCityHubPage = () => {
               <div className="p-3 rounded-lg border">
                 <Briefcase className="w-5 h-5 mx-auto text-primary mb-1" />
                 <p className="font-medium">GST Invoice</p>
-                <p className="text-xs text-muted-foreground">Monthly consolidated</p>
+                <p className="text-xs text-muted-foreground">Available on request</p>
               </div>
               <div className="p-3 rounded-lg border">
                 <Building2 className="w-5 h-5 mx-auto text-primary mb-1" />

@@ -57,7 +57,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
       { q: "How much is the taxi from Chennai Airport to Sri City?", a: "Sedan ₹3,000, SUV ₹4,500, Innova Crysta ₹5,500, Tempo Traveller ₹10,500 — all inclusive of toll. Driver bata included for one-way airport drops." },
       { q: "How long is the drive from MAA to Sri City?", a: SRI_CITY_AIRPORT_TIME_ANSWER },
       { q: "Do you provide flight tracking and waiting time?", a: "Yes — complimentary waiting after landing is 30 minutes for domestic arrivals and 60 minutes for international arrivals. After that, ₹100 per 30 min applies for sedan, ₹150 for SUV." },
-      { q: "Can I get a GST invoice for this trip?", a: "Yes, all trips ship an automated GST tax invoice. Corporate accounts get monthly consolidated billing." },
+      { q: "Can I get a GST invoice for this trip?", a: "GST invoices available on request." },
     ],
     ctaLabel: "Book MAA → Sri City Cab",
   },
@@ -107,18 +107,16 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     slug: "sri-city-employee-transport",
     title: "Sri City Employee Transport | SEZ Shift Cabs",
     description:
-      "Plan Sri City SEZ employee transport for general, rotating and night shifts across Sri City, Tada and nearby areas, with monthly billing and GST invoices.",
+      "Plan Sri City SEZ employee transport for general, rotating and night shifts across Sri City, Tada and nearby areas. GST invoices available on request.",
     h1: "Sri City SEZ Employee Transport",
-    badges: ["Monthly Contract", "Shift Logistics", "Advance Booking", "GST Billed"],
+    badges: ["Shift Logistics", "Advance Booking", "GST Billed"],
     // Named companies describe the SEZ campuses we drive employees and
     // visitors to — they are location context, not client contracts.
     intro:
-      "We run employee shift transport for staff and visitors travelling to and from the Sri City SEZ, including the campuses of tenants such as Kimberly-Clark, Daikin, Isuzu, Kellogg's, Mondelez, Colgate-Palmolive and Krea University (named here as destinations within the SEZ, not as contracted clients). Sedans, SUVs and 12-seater Tempo Travellers run general and night shifts across Tada, Naidupet, Sullurupeta and Sri City housing with monthly billing and GST invoicing. Leadership Sedan packages start at ₹65,000/month for 3,000 km, 26 working days and 12 hours/day.",
+      "We run employee shift transport for staff and visitors travelling to and from the Sri City SEZ, including the campuses of tenants such as Kimberly-Clark, Daikin, Isuzu, Kellogg's, Mondelez, Colgate-Palmolive and Krea University (named here as destinations within the SEZ, not as contracted clients). Sedans, SUVs and 12-seater Tempo Travellers run general and night shifts across Tada, Naidupet, Sullurupeta and Sri City housing. GST invoices available on request.",
     highlights: [
-      { label: "Leadership Sedan", value: "From ₹65,000/month" },
-      { label: "Monthly Terms", value: "3,000 km · 26 days · 12 hr/day" },
       { label: "Shift Types", value: "General / 2-shift / 3-shift / Night" },
-      { label: "Billing", value: "Monthly GST invoice" },
+      { label: "GST invoice", value: "On request" },
     ],
     sections: [
       {
@@ -135,12 +133,11 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
       },
     ],
     fares: [
-      { vehicle: "Leadership Sedan", route: "3,000 km · 26 working days · 12 hours/day", price: "From ₹65,000/month" },
+      { vehicle: "Sedan / SUV / Tempo Traveller", route: "Shift schedule shared with your roster", price: "Quoted on request" },
     ],
     faqs: [
-      { q: "What is the minimum monthly commitment?", a: "Monthly leadership packages are quoted for 3,000 km, 26 working days and 12 hours/day. Other requirements are quoted on request." },
       { q: "Do you support 3-shift rotating schedules?", a: "Yes — including 3×8 rotating schedules common at Sri City SEZ plants. Drivers are rotated to comply with statutory rest hours." },
-      { q: "Is GST invoicing included?", a: "Yes. Monthly consolidated GST invoice with trip-level appendix is delivered by the 5th of each month." },
+      { q: "Is GST invoicing included?", a: "GST invoices available on request." },
     ],
     ctaLabel: "Request Employee Transport Quote",
   },
@@ -170,7 +167,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
       },
       {
         heading: "Billing & compliance",
-        body: "All trips ship a GSTIN-bearing tax invoice immediately on completion. Monthly consolidated billing is available for procurement teams; billing requirements are confirmed during onboarding.",
+        body: "GST invoices available on request.",
       },
     ],
     fares: [
@@ -222,30 +219,23 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     description:
       "Executive cab service for Sri City SEZ leadership, visiting directors and VIP airport transfers using premium Innova Crysta and SUVs with corporate invoicing.",
     h1: "Sri City Executive Cab Service",
-    badges: ["Innova Crysta", "Leadership Transport", "Monthly Package", "Premium SUV"],
+    badges: ["Innova Crysta", "Leadership Transport", "Premium SUV"],
     intro:
-      "Sri City executive cab service for visiting senior leadership travelling to SEZ facilities and the Krea University campus. Toyota Innova Crysta monthly packages are available with published operating limits and variable costs disclosed separately.",
+      "Sri City executive cab service for visiting senior leadership travelling to SEZ facilities and the Krea University campus. Toyota Innova Crysta outstation trips are ₹21/km with a 250 km/day minimum.",
     highlights: [
       { label: "Primary Vehicle", value: "Innova Crysta" },
       { label: "Per KM", value: "₹21 (outstation, 250 km/day min)" },
-      { label: "Monthly Crysta", value: "₹120,000" },
-      { label: "Monthly Terms", value: "3,000 km · 26 days · 12 hr/day" },
     ],
     sections: [
-      {
-        heading: "Monthly Crysta package",
-        body: "Toyota Innova Crysta is ₹120,000/month for 3,000 km, 26 working days and 12 hours/day.",
-      },
       {
         heading: "Variable costs",
         body: "Toll, parking, interstate permit, night halt, outstation trips, driver food and driver accommodation are variable and charged at actuals with mutual consent.",
       },
     ],
     fares: [
-      { vehicle: "Toyota Innova Crysta", route: "3,000 km · 26 working days · 12 hours/day", price: "₹120,000/month" },
+      { vehicle: "Toyota Innova Crysta", route: "Outstation (250 km/day minimum)", price: "₹21/km" },
     ],
     faqs: [
-      { q: "What is the monthly Crysta package for Sri City?", a: "Toyota Innova Crysta is ₹120,000/month for 3,000 km, 26 working days and 12 hours/day." },
       { q: "Which costs vary?", a: "Toll, parking, interstate permit, night halt, outstation trips, driver food and driver accommodation are variable and charged at actuals with mutual consent." },
     ],
     ctaLabel: "Book Executive Cab",

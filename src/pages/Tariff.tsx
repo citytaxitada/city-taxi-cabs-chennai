@@ -768,7 +768,7 @@ const Tariff = () => {
                 Our <strong>Chennai airport drop cab pricing</strong> starts from just {airportMin} for destinations within {AIRPORT_SLABS.sedan[0].maxKm} km — covering key areas like Meenambakkam, Pallavaram, and Chrompet. For outstation destinations, the one-way <strong>drop taxi service</strong> charges {inr(ONEWAY_RATES.sedan.perKm)}/km (sedan) with a {ONEWAY_RATES.sedan.minBillableKm} km minimum, which translates to significant savings compared to round-trip fares. Toll charges and a {inr(ONEWAY_RATES.sedan.driverBata)} daily driver allowance are the only additions, clearly disclosed before you confirm.
               </p>
               <p className="text-muted-foreground leading-relaxed text-justify">
-                We accept Visa, Mastercard, UPI, Google Pay, and cash — ensuring seamless payment for visitors from the USA, UK, UAE, Australia, and Singapore. Corporate clients benefit from consolidated monthly invoicing. Every fare includes a clean, air-conditioned vehicle with a verified, English-speaking driver and complimentary flight tracking for airport pickups.
+                We accept Visa, Mastercard, UPI, Google Pay, and cash — ensuring seamless payment for visitors from the USA, UK, UAE, Australia, and Singapore. GST invoices available on request. Every fare includes a clean, air-conditioned vehicle with a verified, English-speaking driver and complimentary flight tracking for airport pickups.
               </p>
             </div>
           </div>

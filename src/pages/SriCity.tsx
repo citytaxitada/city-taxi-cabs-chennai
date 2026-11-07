@@ -249,11 +249,6 @@ const SriCity = () => {
           },
           {
             "@type": "Question",
-            name: "Do you offer monthly corporate packages for Sri City industrial park?",
-            acceptedAnswer: { "@type": "Answer", text: "Yes. Leadership Sedan packages start at ₹65,000/month and Toyota Innova Crysta packages are ₹120,000/month. Both include 3,000 km, 26 working days and 12 hours/day." },
-          },
-          {
-            "@type": "Question",
             name: "Can I book a drop taxi during an ISRO launch day at Sriharikota?",
             acceptedAnswer: { "@type": "Answer", text: "Yes. We run launch-day shuttle packages from Chennai to the Sriharikota viewing gallery; advance booking is recommended as demand is high." },
           },
@@ -892,7 +887,7 @@ const SriCity = () => {
             <div className="text-center space-y-4 py-6">
               <h2 className="text-2xl md:text-3xl font-bold">Book your Sri City cab in 30 seconds</h2>
               <p className="text-muted-foreground max-w-2xl mx-auto" style={{ textAlign: "justify" }}>
-                From a quick drop taxi to a monthly corporate package — call, WhatsApp or book online. 24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support.
+                From a quick drop taxi to corporate travel — call, WhatsApp or book online. 24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
                 <Button asChild size="lg" className="bg-gradient-to-r from-primary to-secondary min-h-12">

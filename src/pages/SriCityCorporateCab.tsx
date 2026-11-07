@@ -38,11 +38,6 @@ const SriCityCorporateCab = () => {
 
   const faqs = [
     {
-      question: "Do you offer monthly corporate cab contracts for Sri City companies?",
-      answer:
-        "Yes. Leadership Sedan packages start at ₹65,000/month for 3,000 km, 26 working days and 12 hours/day. Toyota Innova Crysta is ₹120,000/month on the same limits.",
-    },
-    {
       question: "What is the fare from Chennai Airport (MAA) to Sri City SEZ?",
       answer:
         "Sedan ₹3,000, SUV ₹4,500, Tempo Traveller ₹10,500 — all inclusive of tolls and one-way drop charges. Flight tracking is included free for corporate accounts.",
@@ -60,7 +55,7 @@ const SriCityCorporateCab = () => {
     {
       question: "Are GST invoices issued for corporate bookings?",
       answer:
-        "Every corporate trip ships an automated tax invoice with full GST breakdown. Monthly consolidated invoices are available for accounts payable teams.",
+        "GST invoices available on request.",
     },
     {
       question: "Can we book a cab from Sri City to Chennai for late-night airport departures?",
@@ -79,7 +74,7 @@ const SriCityCorporateCab = () => {
           url: pageUrl,
           name: "Sri City Corporate Cab",
           description:
-            "Arrange Sri City corporate cabs for employee shifts, factory visits, executive travel and airport drops. Enquire about monthly contracts and GST invoicing.",
+            "Arrange Sri City corporate cabs for employee shifts, factory visits, executive travel and airport drops. GST invoices available on request.",
           isPartOf: { "@id": "https://cabschennai.in/#website" },
           datePublished: "2024-06-01",
           dateModified: today,
@@ -132,12 +127,12 @@ const SriCityCorporateCab = () => {
         <title>Sri City Corporate Cab | SEZ & Employee Transport</title>
         <meta
           name="description"
-          content="Arrange Sri City corporate cabs for employee shifts, factory visits, executive travel and airport drops. Enquire about monthly contracts and GST invoicing."
+          content="Arrange Sri City corporate cabs for employee shifts, factory visits, executive travel and airport drops. GST invoices available on request."
         />
         <meta property="og:title" content="Sri City Corporate Cab | SEZ & Employee Transport" />
         <meta
           property="og:description"
-          content="Corporate cab service for Sri City SEZ — monthly contracts, GST invoicing, employee shift transport and airport transfers from ₹3,000."
+          content="Corporate cab service for Sri City SEZ — GST invoices on request, employee shift transport and airport transfers from ₹3,000."
         />
         <meta property="og:url" content={pageUrl} />
         <meta property="og:type" content="website" />
@@ -153,7 +148,7 @@ const SriCityCorporateCab = () => {
           ]}
           shareUrl={pageUrl}
           shareTitle="Sri City Corporate Cab | SEZ Employee Transport"
-          shareDescription="Monthly contracts, GST invoicing, SEZ shift transport, airport runs."
+          shareDescription="GST invoices on request, SEZ shift transport, airport runs."
         />
 
         <main className="flex-1">
@@ -167,7 +162,7 @@ const SriCityCorporateCab = () => {
                 Sri City <span className="text-primary">Corporate Cab</span> &amp; SEZ Employee Transport
               </h1>
               <p className="text-lg text-muted-foreground" style={{ textAlign: "justify" }}>
-                City Cabs Chennai arranges shift transport, airport transfers and executive drops to Sri City SEZ addresses and the Krea University campus. Named Sri City businesses are destination context only and do not imply a client relationship. Monthly contracts include GST invoicing and a single point of contact.
+                City Cabs Chennai arranges shift transport, airport transfers and executive drops to Sri City SEZ addresses and the Krea University campus. Named Sri City businesses are destination context only and do not imply a client relationship. GST invoices available on request.
               </p>
               <div className="flex flex-wrap gap-3 mt-6">
                 <Button size="lg" asChild>
@@ -272,7 +267,7 @@ const SriCityCorporateCab = () => {
                 </CardHeader>
                 <CardContent className="text-sm text-muted-foreground space-y-2">
                   <p>
-                    24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support. Monthly consolidated GST invoicing is available.
+                    24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support. GST invoices available on request.
                   </p>
                 </CardContent>
               </Card>
@@ -287,8 +282,7 @@ const SriCityCorporateCab = () => {
                 <CardContent className="p-5">
                   <h3 className="font-semibold mb-2">GST-Ready Invoicing</h3>
                   <p className="text-muted-foreground">
-                    Automated tax invoice on every completed trip with full GST breakdown, plus monthly
-                    consolidated statements for accounts payable.
+                    GST invoices available on request.
                   </p>
                 </CardContent>
               </Card>

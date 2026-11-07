@@ -78,7 +78,7 @@ const Shop = () => {
   {
    icon: Car,
    title: "Corporate Cab Service",
-   desc: "Monthly billing, dedicated account manager, employee transport rosters and GST invoices.",
+   desc: "Employee transport rosters. GST invoices available on request.",
    href: "/corporate-cab-chennai",
    cta: "Set Up Corporate Account",
   },

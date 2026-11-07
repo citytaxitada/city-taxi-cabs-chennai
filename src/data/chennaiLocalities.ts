@@ -126,7 +126,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     ],
     faqs: [
       { question: "What is the cab fare from Velachery to Chennai Airport?", answer: "{AIRPORT_ANSWER}" },
-      { question: "Can I get a corporate cab booking from Velachery?", answer: "Yes, City Cabs offers corporate accounts with monthly billing, dedicated relationship managers, and priority booking for IT companies." },
+      { question: "Can I get a corporate cab booking from Velachery?", answer: "Yes. Corporate cab bookings are available on advance booking. GST invoices available on request." },
       { question: "Are SUV cabs available in Velachery for family trips?", answer: "Yes, SUVs (Ertiga, Rumion, Innova — 6+1 and 7+1 subject to availability), Toyota Innova Crysta (6+1 standard) and 12+1 Tempo Travellers are available. Perfect for family outstation trips." }
     ],
     latitude: 12.9815,
@@ -271,7 +271,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     ],
     faqs: [
       { question: "What is the taxi fare from Guindy to Chennai Airport?", answer: "Just ₹300-450. Guindy is very close to the airport. Book City Cabs for quick 15-20 minute airport transfers." },
-      { question: "Can I book corporate cab services from Guindy Industrial Estate?", answer: "Yes, City Cabs offers corporate accounts with monthly billing, employee transport, and business travel packages." },
+      { question: "Can I book corporate cab services from Guindy Industrial Estate?", answer: "Yes. Employee transport and business travel bookings are available on advance booking. GST invoices available on request." },
       { question: "Are there cabs for IIT Madras faculty and students?", answer: "Yes, special rates for IIT Madras community. Airport pickups, outstation trips, and local travel available." }
     ],
     latitude: 13.0067,
@@ -626,7 +626,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     faqs: [
       { question: "Are cabs available from SIPCOT IT Park?", answer: "Yes, City Cabs provides 24/7 pickup from all IT parks in Sholinganallur. Corporate accounts available." },
       { question: "What is the airport fare from Sholinganallur?", answer: "Airport transfer ₹650-850. Takes 35-45 minutes depending on traffic." },
-      { question: "Can I book daily office cabs from Sholinganallur?", answer: "Yes, monthly corporate packages available for IT employees. Contact for custom quotes." }
+      { question: "Can I book daily office cabs from Sholinganallur?", answer: "Office cab trips can be pre-booked. Contact us with your schedule for a quote." }
     ],
     latitude: 12.9010,
     longitude: 80.2279,
