@@ -23,7 +23,7 @@ const CorporateCabChennai = () => {
     { question: "Can you provide cabs for employee transport from IT parks?", answer: "Absolutely. We serve all major IT corridors — OMR, Sholinganallur, Porur, Guindy, and Ambattur. Dedicated pick-up/drop service for shift timings including night shifts." },
     { question: "Do you issue GST invoices for corporate bookings?", answer: "GST invoices available on request." },
     { question: "What vehicles are available for corporate travel?", answer: "Sedan (Swift Dzire, Honda Amaze), SUV (Innova Crysta), and Tempo Traveller for group transfers. Vehicle options are subject to availability." },
-    { question: "How do I set up a corporate account with City Cabs?", answer: "Call +91 84282 97982 or email booking@cabschennai.in. We'll assign a dedicated account manager, set up billing terms, and onboard your company within 24 hours." },
+    { question: "How do I set up a corporate account with City Cabs?", answer: "Call +91 84282 97982 or email booking@cabschennai.in. Share your travel requirements and we'll confirm a quote. GST invoices available on request." },
   ];
 
   const schema = useMemo(() => ({
