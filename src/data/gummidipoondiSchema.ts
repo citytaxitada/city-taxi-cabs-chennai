@@ -84,7 +84,7 @@ export function renderGummidipoondiStaticSectionHtml(): string {
   }).join("");
   return `<section id="fares" style="margin:1.5rem 0;color:#374151;line-height:1.6">
 <h2 ${h2}>Gummidipoondi taxi fares — published one-way rates</h2>
-<p style="margin:0 0 0.5rem">One-way transfer fares from Gummidipoondi, confirmed by the business. Tirupati and Tirumala are published inclusive of all charges; on the other corridors toll, parking and interstate permit are billed at actuals where applicable.</p>
+<p style="margin:0 0 0.5rem">One-way transfer fares from Gummidipoondi, confirmed by the business. Tirupati and Tirumala are published inclusive of all charges. Gummidipoondi ↔ Chennai: Fares up to 60 km include toll charges. No permit charges apply to this Tamil Nadu route. Inclusions on other corridors are confirmed in your quotation.</p>
 <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:0.9375rem">
 <caption style="text-align:left;font-weight:600;margin-bottom:0.5rem">Gummidipoondi one-way taxi fares (INR)</caption>
 <thead><tr><th scope="col" ${th}>Route (one way)</th><th scope="col" ${th}>Distance</th><th scope="col" ${th}>Drive time</th><th scope="col" ${th}>Sedan (Dzire/Aura)</th><th scope="col" ${th}>SUV (Ertiga/Carens)</th><th scope="col" ${th}>Tempo Traveller</th></tr></thead>

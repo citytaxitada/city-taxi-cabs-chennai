@@ -984,9 +984,8 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
     highlights: [
       'Door-to-door pickup from any Gummidipoondi SIPCOT factory gate, town address or railway station',
       'Chennai International Airport (MAA) terminal drop in 75–90 minutes via NH-16 + Outer Ring Road (ORR)',
-      'Flat all-inclusive fare — toll, GST and driver bata included; no surge',
-      'GST invoice available on request for business travel',
-      'Monthly commute contracts for daily SIPCOT–OMR / Sholinganallur travellers',
+      'Fares up to 60 km include toll charges. No permit charges apply to this Tamil Nadu route.',
+      'GST invoices available on request.',
       'Tempo Traveller (12-seat) for factory shift-batch and vendor delegation transport',
       '24/7 service on advance booking for shift-change pickups and pre-dawn MAA departures',
     ],
@@ -1019,11 +1018,6 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
           'Yes — Gummidipoondi to MAA terminal drop is ₹1,800 sedan / ₹2,800 SUV via NH-16 and the Outer Ring Road (ORR) approach; inclusions are confirmed in your quotation. Drive time is 1 hr 30 min – 1 hr 45 min. Drivers are familiar with Terminal 1 / Terminal 4 (Domestic) and Terminal 2 (International).',
       },
       {
-        question: 'Is there a fixed monthly contract for daily commuters?',
-        answer:
-          'Yes. Monthly commute contracts run at discounted per-trip rates for daily Gummidipoondi–Chennai and SIPCOT–OMR / Sholinganallur routes. Ideal for IT professionals staying in Gummidipoondi and factory management running daily Chennai city commutes. Contact us with route details for a custom quote.',
-      },
-      {
         question: 'Can I book at short notice for late-night travel?',
         answer:
           '24×7 booking is available — typical pickup confirmation in 15–30 minutes. A flat ₹250 night surcharge applies between 22:00 and 06:00. Pre-book 4 hours ahead for guaranteed driver allocation on late-night MAA departures.',
@@ -1031,7 +1025,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       {
         question: 'Do you offer GST invoice for SIPCOT corporate booking?',
         answer:
-          'Yes. GST-compliant tax invoices are issued in your company name, usable for travel reimbursement. Corporate accounts get monthly consolidated billing and a dedicated account manager.',
+          'GST invoices available on request.',
       },
       {
         question: 'How long does the Gummidipoondi to Chennai drive take?',
@@ -1058,8 +1052,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         'MAA airport drop takes 1 hr 30 min – 1 hr 45 min via NH-16 south and the Chennai Outer Ring Road (ORR); leave Gummidipoondi 3 hours before international and 2.5 hours before domestic departures.',
         'Kavaraipettai (10 km south) and Elavur (5 km south) are nearby pre-booked service areas along the NH-16 corridor; quotations are confirmed at booking.',
         'Ponneri (15 km south on GNT Road / NH-16) connects into the same corridor rate and hosts a Chennai suburban rail station for onward links.',
-        'Monthly commute contracts available for daily SIPCOT → OMR / Sholinganallur IT corridor travellers at discounted per-trip pricing.',
-        'GST-compliant tax invoices are available on request for business reimbursement.',
+        'GST invoices available on request.',
         'Tempo Traveller (12-seat) available at ₹7,500 for shift-batch factory transport and vendor delegation visits.',
       ],
       summary:
@@ -1382,7 +1375,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         audience: 'First-time travellers',
         tips: [
           'Quote your SIPCOT gate number or a nearby landmark — the town has several similar-sounding approach roads.',
-          'Confirm the fare inclusions verbally at booking; the quoted figure already contains toll, GST and driver bata.',
+          'Fares up to 60 km include toll charges. No permit charges apply to this Tamil Nadu route.',
           'Keep UPI ready — it avoids the 3.5% card gateway fee.',
         ],
       },
@@ -1390,7 +1383,6 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         audience: 'Corporate and SIPCOT staff',
         tips: [
           'Ask for the GST invoice at booking time, not after the trip, so the company name is captured correctly.',
-          'For recurring travel, a monthly commute contract is cheaper than per-trip booking on the SIPCOT–OMR run.',
           'Book Tempo Traveller shift batches at least four hours ahead so the vehicle is staged before shift end.',
         ],
       },
@@ -1521,7 +1513,6 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         branches: [
           { condition: 'you travel at 06:00, 14:00 or 22:00 shift change', recommendation: 'pre-book — dispatch stages vehicles 30 minutes before each gate change.' },
           { condition: 'you need company reimbursement', recommendation: 'request the GST invoice at booking in the company name.' },
-          { condition: 'you commute daily to OMR or Sholinganallur', recommendation: 'take a monthly commute contract instead of per-trip bookings.' },
           { condition: 'you are moving a vendor delegation or shift batch', recommendation: 'book the 12-seat Tempo Traveller rather than multiple sedans.' },
         ],
         fallback: 'For ad-hoc plant visits a sedan is the default; escalate to SUV only for luggage or 5+ passengers.',
@@ -1558,7 +1549,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       {
         misconception: 'A Gummidipoondi to Chennai taxi charges an inter-state permit.',
         correction:
-          'Gummidipoondi is in Tiruvallur district, Tamil Nadu, so the trip never crosses a state border. No inter-state permit applies; the flat fare covers NH-16 toll, GST and driver bata.',
+          'Gummidipoondi is in Tiruvallur district, Tamil Nadu, so the trip never crosses a state border. Fares up to 60 km include toll charges. No permit charges apply to this Tamil Nadu route.',
         evidenceRef: 'fp-gummidipoondi-no-permit',
       },
       {
