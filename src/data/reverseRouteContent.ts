@@ -775,7 +775,6 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         persona: 'Sri City SEZ employee',
         branches: [
           { condition: 'you travel at 06:00, 14:00 or 22:00 shift change', recommendation: 'book 30 minutes either side of the change to avoid gate queues.' },
-          { condition: 'you commute regularly to Chennai or OMR', recommendation: 'take a monthly commute contract instead of per-trip bookings.' },
           { condition: 'you travel between 22:00 and 06:00', recommendation: 'budget the flat ₹250 night surcharge; the corridor is fastest in this window.' },
         ],
       },
