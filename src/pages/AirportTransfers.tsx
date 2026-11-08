@@ -485,7 +485,7 @@ const AirportTransfers = () => {
             </ul>
             <p className="text-muted-foreground mt-2">{MAA_VEHICLE_FIT_RULE}</p>
             <p className="text-muted-foreground mt-4">Leaving the city for a flight? See <Link to="/chennai-airport-drop-taxi" className="text-primary underline">Chennai Airport drop taxi</Link> for early-morning and midnight departures.</p>
-            <div className="mt-4"><Button asChild><a href="#booking">Reserve your airport taxi</a></Button></div>
+            <div className="mt-4"><Button asChild><a href="/#booking">Reserve your airport taxi</a></Button></div>
           </div>
         </section>
 
