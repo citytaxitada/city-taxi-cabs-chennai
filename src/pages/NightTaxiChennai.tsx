@@ -21,7 +21,7 @@ const NightTaxiChennai = () => {
 
   const faqs = [
     { question: "Is night taxi service available in Chennai?", answer: "24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support." },
-    { question: "Is there extra charge for late night cab booking?", answer: "A nominal 10-15% night surcharge applies for trips between 10 PM and 6 AM. This is transparently shown during booking. No hidden charges or surge pricing." },
+    { question: "Is there extra charge for late night cab booking?", answer: "No night surcharge — the quoted price is the final price. If anything changes, the City Cabs team informs you upfront." },
     { question: "How safe is a night taxi in Chennai?", answer: "Driver and vehicle details are shared before pickup after the booking is confirmed." },
     { question: "Can I book a late night cab to the airport?", answer: "Absolutely! We specialize in early morning and late night airport transfers. Flight monitoring is available for applicable pre-booked airport bookings, and pre-booked airport trips are serviced 24/7, subject to booking confirmation." },
     { question: "Do you have women-safe night taxi in Chennai?", answer: "Night trips are available on advance booking, subject to vehicle confirmation." },
@@ -37,7 +37,7 @@ const NightTaxiChennai = () => {
         { "@type": "ListItem", position: 2, name: "Services", item: "https://cabschennai.in/services" },
         { "@type": "ListItem", position: 3, name: "Night Taxi", item: pageUrl }
       ]},
-      { "@type": "TaxiService", name: "Night Taxi Service Chennai - City Cabs", provider: { "@id": "https://cabschennai.in/#organization" }, serviceType: "Night Taxi Service", offers: { "@type": "Offer", priceCurrency: "INR", price: "399", availability: "https://schema.org/InStock", description: "24/7 night cab from ₹399 base fare with 10-15% night surcharge" }, hoursAvailable: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], opens: "00:00", closes: "23:59" }, areaServed: { "@type": "City", name: "Chennai" } },
+      { "@type": "TaxiService", name: "Night Taxi Service Chennai - City Cabs", provider: { "@id": "https://cabschennai.in/#organization" }, serviceType: "Night Taxi Service", offers: { "@type": "Offer", priceCurrency: "INR", price: "399", availability: "https://schema.org/InStock", description: "24/7 night cab from ₹399 base fare, no night surcharge" }, hoursAvailable: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], opens: "00:00", closes: "23:59" }, areaServed: { "@type": "City", name: "Chennai" } },
       { "@type": "FAQPage", mainEntity: faqs.map(f => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) },
       { "@type": "LocalBusiness", name: "City Cabs Chennai", telephone: "+918428297982", priceRange: "₹₹",   }
     ]
@@ -105,7 +105,7 @@ const NightTaxiChennai = () => {
               <h2 className="text-2xl md:text-3xl font-bold mb-6">Chennai's Most Trusted Night Cab Service</h2>
               <div className="space-y-4 text-muted-foreground leading-relaxed">
                 <p>Finding a reliable night taxi in Chennai can be challenging, but City Cabs Chennai makes it easy with our round-the-clock cab service. Whether you need a late night cab after a party, an early morning taxi for a 4 AM flight, or a midnight outstation drop to Pondicherry or Bangalore, service is available on advance booking. Driver and vehicle details are shared before pickup after confirmation.</p>
-                <p>Our night taxi service covers all Chennai areas including Anna Nagar, T. Nagar, OMR, Velachery, Adyar, Porur, Tambaram, and every locality. We also serve Chennai Airport (MAA) for red-eye flight arrivals and early morning departures. Night surcharge is a transparent 10-15% — no surge pricing, no hidden fees. Book your late-night cab in Chennai online or call +91 8428297982 in advance.</p>
+                <p>Our night taxi service covers all Chennai areas including Anna Nagar, T. Nagar, OMR, Velachery, Adyar, Porur, Tambaram, and every locality. We also serve Chennai Airport (MAA) for red-eye flight arrivals and early morning departures. There is no night surcharge — the quoted price is final. Book your late-night cab in Chennai online or call +91 8428297982 in advance.</p>
                 <p>For late-night and early-morning travel, provide the pickup, destination, passenger contact and vehicle requirements when booking.</p>
               </div>
             </div>

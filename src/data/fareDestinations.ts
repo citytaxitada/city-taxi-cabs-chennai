@@ -246,7 +246,7 @@ export const fareDestinations: Record<string, FareDestination> = {
     stops: ["Vellore", "Krishnagiri", "Dharmapuri", "Salem (A2B)", "Erode", "Tirupur"],
     faqs: [
       { q: "What is the one-way taxi fare from Chennai to Coimbatore?", a: `Sedan ₹${CBE.sedan.oneWay.toLocaleString("en-IN")}, SUV ₹${CBE.suv.oneWay.toLocaleString("en-IN")}, Innova Crysta ₹${CBE.crysta.oneWay.toLocaleString("en-IN")} for 510 km. Toll ~₹950.` },
-      { q: "Is Chennai to Coimbatore night travel safe?", a: "Night travel is available on advance booking. ₹400 night charge applies for 10 PM–6 AM departures." },
+      { q: "Is Chennai to Coimbatore night travel safe?", a: "Night travel is available on advance booking. There is no night charge." },
       { q: "Can I add Pollachi / Valparai in the same trip?", a: `Yes — outstation Innova at ₹${ONEWAY_RATES.crysta.perKm}/km round-trip with 250 km/day minimum.` },
     ],
   },

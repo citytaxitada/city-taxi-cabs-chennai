@@ -307,10 +307,10 @@ export const blogPosts: BlogPost[] = [
    ] },
   ],
   faqs: [
-   { question: 'How much does a cab from Chennai Airport to T. Nagar cost?', answer: 'Sedan ₹600, SUV ₹850, including toll, parking and 30 minutes of complimentary waiting for domestic arrivals and 60 minutes for international arrivals. Add ₹150 night charge for 11 PM–5 AM pickups.' },
+   { question: 'How much does a cab from Chennai Airport to T. Nagar cost?', answer: 'Sedan ₹600, SUV ₹850, including toll, parking and 30 minutes of complimentary waiting for domestic arrivals and 60 minutes for international arrivals. No night charge.' },
    { question: 'Where do I find my pre-booked cab at Chennai Airport?', answer: 'Follow the current airport pickup instructions provided for West MLCP; the terminals are connected to West MLCP and cab service counters are near its ground-floor entrance. Your driver will be there with a City Cabs nameplate, and you\'ll receive the driver name and vehicle number via SMS. PRM and senior-citizen passengers may continue to be picked up at the arrival kerb.' },
    { question: 'Does the cab track my flight?', answer: 'Flight monitoring is available for applicable pre-booked airport bookings using the flight number you provide, so the driver is scheduled against your confirmed landing time.' },
-   { question: 'What if my flight lands at 2 AM?', answer: 'No problem — we operate 24/7. A ₹150 night charge applies for 11 PM–5 AM pickups. Driver is positioned 15 minutes before landing.' },
+   { question: 'What if my flight lands at 2 AM?', answer: 'No problem — we operate 24/7. There is no night charge. Driver is positioned 15 minutes before landing.' },
    { question: 'Can I cancel my airport cab booking?', answer: 'Free cancellation up to 4 hours before pickup. Within 4 hours, ₹200 driver-positioning fee. Airline-cancelled flights are honoured at no charge.' },
    { question: 'How many bags can a sedan fit?', answer: 'A standard sedan (Swift Dzire, Etios) fits 2 large suitcases (28") + 1 medium + 4 cabin bags. For more luggage, book SUV (Innova) or Tempo Traveller.' },
    { question: 'Is there a fixed airport-to-OMR cab fare?', answer: 'Yes. Sedan ₹900 (Sholinganallur area), ₹1,000 (Navalur/Padur), SUV ₹1,300–₹1,500. All inclusive of toll and parking.' },
@@ -577,7 +577,7 @@ export const blogPosts: BlogPost[] = [
    'Airport to Sholinganallur: 24 km, 45 min — Sedan ₹900, SUV ₹1,300',
    'Airport to Navalur/Siruseri: 32 km, 55 min — Sedan ₹1,000, SUV ₹1,500',
    'Airport to Padur/Kelambakkam: 40 km, 1h 15m — Sedan ₹1,200, SUV ₹1,800',
-   'All fares include toll, parking, 30 min free wait (domestic) · 60 min (international); ₹150 night charge 11 PM–5 AM',
+   'All fares include toll, parking, 30 min free wait (domestic) · 60 min (international); no night charge',
   ],
   sections: [
    { heading: 'Fixed cab fares: MAA Airport → OMR stops', id: 'fares-table', list: [
@@ -599,7 +599,7 @@ export const blogPosts: BlogPost[] = [
     'Major tech parks have multiple gates — DLF, Tidel, RMZ Millennia, SIPCOT each span 1–3 km. Share the exact gate number with the driver in advance: "RMZ Millennia Gate 3" not just "RMZ". This saves 10–15 minutes of confusion and the security walk-around. Visitor parking is restricted in most parks; cabs drop at the gate.',
    ] },
    { heading: 'Late-night arrivals (red-eye flights)', id: 'late-night', body: [
-    'Red-eye business travellers arriving at MAA between 1–4 AM into Sholinganallur or Navalur hotels (Hyatt, Hilton, Radisson Blu Sriperumbudur) commonly book sedans. ₹150 night charge applies. The 24 km Sholinganallur run takes only 30 minutes at this hour — vs 60+ minutes in 9 AM peak traffic.',
+    'Red-eye business travellers arriving at MAA between 1–4 AM into Sholinganallur or Navalur hotels (Hyatt, Hilton, Radisson Blu Sriperumbudur) commonly book sedans. No night charge applies. The 24 km Sholinganallur run takes only 30 minutes at this hour — vs 60+ minutes in 9 AM peak traffic.',
    ] },
    { heading: 'Corporate visitor pickups', id: 'corporate-pickup', body: [
     'Hosting a visitor flying into MAA for an OMR office meeting? Pre-book a corporate sedan with name-board: City Cabs provides a printed greeting card with the visitor\'s name at Arrivals, monitors the flight, and SMSs the host once the visitor is in the cab. Add ₹100 for name-board service. Most multinationals on OMR use this for first-time international visitors.',
@@ -610,7 +610,7 @@ export const blogPosts: BlogPost[] = [
   ],
   faqs: [
    { question: 'How much is a cab from Chennai Airport to Sholinganallur?', answer: 'Sedan ₹900, SUV ₹1,300 — fixed fare including toll, parking and 30 minutes of complimentary waiting for domestic arrivals and 60 minutes for international arrivals. Drive distance 24 km, time 45 minutes off-peak.' },
-   { question: 'What is the cab fare from Chennai Airport to Siruseri SIPCOT?', answer: 'Sedan ₹1,000, SUV ₹1,500. Distance 33 km, drive time 1 hour. Add ₹150 night charge for 11 PM–5 AM pickups.' },
+   { question: 'What is the cab fare from Chennai Airport to Siruseri SIPCOT?', answer: 'Sedan ₹1,000, SUV ₹1,500. Distance 33 km, drive time 1 hour. No night charge.' },
    { question: 'How long does it take from Chennai Airport to OMR Tidel Park?', answer: '35 minutes in off-peak hours (18 km via GST and Velachery). 50–60 minutes during 9 AM and 6 PM peaks.' },
    { question: 'Can I share an airport-to-OMR cab with colleagues?', answer: 'Yes — book a sedan (4 passengers) or SUV (6 passengers). The fare is the same whether 1 or 6 passengers travel, so sharing is cost-effective.' },
    { question: 'Is OMR toll included in the cab fare?', answer: 'Yes. The fixed cab fares above are inclusive of OMR toll (₹40–60 each way) and any GST-road toll.' },
@@ -691,7 +691,7 @@ export const blogPosts: BlogPost[] = [
     'By City Cabs Chennai dedicated cab: door-to-door, fixed fare, advance booking, inter-state permit pre-handled, GST invoice — the option chosen by 90% of KREA parents, corporate visitors and SEZ employees.',
    ] },
    { heading: 'Fixed-fare cab pricing from City Cabs', id: 'cab-pricing', body: [
-    'All fares below are one-way drop, inclusive of inter-state permit, toll (one toll plaza at Tada, ~₹85) and GST. No surge, no late-night premium beyond the standard ₹150 night charge (11 PM–5 AM). Driver bata is not charged on one-way drops.',
+    'All fares below are one-way drop, inclusive of inter-state permit, toll (one toll plaza at Tada, ~₹85) and GST. No surge and no night charge. Driver bata is not charged on one-way drops.',
    ], list: [
     'Chennai Airport (MAA — T1 / T4 domestic, T2 international) ↔ Sri City — Sedan ₹3,000 · SUV ₹4,500 · Tempo Traveller (12-seat) ₹10,500',
     'MGR Chennai Central Railway Station ↔ Sri City — Sedan ₹3,000 · SUV ₹4,500 · Tempo ₹10,500',
@@ -759,7 +759,7 @@ export const blogPosts: BlogPost[] = [
    { question: 'Which is the best transport from Chennai to Sri City — train, bus or cab?', answer: 'For students with luggage, parents and corporate visitors a dedicated cab is the best option — door-to-door, fixed fare, inter-state permit pre-handled, advance booking. Train (to Sullurupeta) is cheapest but needs a last-mile auto. Ola/Uber often refuse the inter-state run.' },
    { question: 'Do you offer KREA University student discounts?', answer: 'We run KREA-specific student rates on shared pickups during semester-start week and exam-week (Aug, Jan, Apr, Dec). Book through our WhatsApp +91 84282 97982 mentioning KREA — a coordinator will batch you with other students on the same arrival.' },
    { question: 'Is the cab safe for female KREA students travelling alone?', answer: 'Solo passengers can book in advance. Driver and vehicle details are shared before pickup after booking confirmation.' },
-   { question: 'Can I book a late-night Chennai Airport pickup to Sri City?', answer: 'Yes, 24/7. Pre-book at least 90 minutes before flight landing. Night charge ₹150 applies for pickups between 11 PM and 5 AM. Flight monitoring is available for applicable pre-booked bookings, and the driver waits free for up to 60 minutes after landing.' },
+   { question: 'Can I book a late-night Chennai Airport pickup to Sri City?', answer: 'Yes, 24/7. Pre-book at least 90 minutes before flight landing. There is no night charge. Flight monitoring is available for applicable pre-booked bookings, and the driver waits free for up to 60 minutes after landing.' },
    { question: 'Do parents from abroad (USA, UK, UAE) get a GST invoice?', answer: 'Yes. Every City Cabs trip ships an automatic GST tax invoice by email — accepted by US, UK, UAE and Singapore employers for tuition-related travel reimbursement. International debit/credit card payments are accepted in INR.' },
    { question: 'How long has City Cabs been serving the Sri City / KREA route?', answer: '11+ years. We have run this 55 km corridor since IFMR opened at Sri City in 2015 (renamed KREA in 2018), handling an estimated 30,000+ student trips and corporate transfers.' },
   ],

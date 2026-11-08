@@ -33,7 +33,7 @@ const faqs = [
   { q: "Do you track international flight delays?", a: "Yes — flight tracking is complimentary. We monitor your flight number via the airline's live feed and dispatch the driver to match the actual landing time, not the scheduled time. No waiting charge for delays up to 90 minutes." },
   { q: "How long is the drive from MAA airport to Pondicherry?", a: "3 to 3.5 hours covering a fixed 150 km via ECR. Drivers exit the airport on GST Road and merge onto ECR at Tambaram or take NH-32 directly based on live traffic." },
   { q: "Do you accept international credit cards for airport pickups?", a: "Yes — Visa, Mastercard, American Express, Apple Pay and Google Pay are accepted at a transparent 4% gateway surcharge. UPI and INR cash are zero-surcharge." },
-  { q: "Can I book the airport pickup for a 2 AM landing?", a: "Yes, 24×7 service. Late-night arrivals between 22:00 and 06:00 have a flat ₹250 night surcharge to cover the driver's overnight shift. Pre-book 12 hours in advance for guaranteed allocation." },
+  { q: "Can I book the airport pickup for a 2 AM landing?", a: "Yes, 24×7 service. There is no night surcharge for late-night arrivals. Pre-book 12 hours in advance for guaranteed allocation." },
   { q: "Will the driver help with luggage and waiting time?", a: "Driver assists with luggage from the trolley to the boot. Complimentary waiting is 60 minutes for international arrivals and 30 minutes for domestic — generous enough for immigration, baggage and arrivals walk." },
   { q: "Can I add a hotel stop in Mahabalipuram on the way?", a: "Yes — a one-time stop at Mahabalipuram (Shore Temple / lunch break) is included free for international guests. Longer sightseeing (>30 minutes) is charged at ₹250/half-hour." },
 ];

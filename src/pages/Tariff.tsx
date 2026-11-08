@@ -345,7 +345,7 @@ const Tariff = () => {
     {
       question: "How much does a cab from Chennai Airport to city cost?",
       answer:
-        `Chennai Airport sedan transfer starts at ${airportMin} (0-${AIRPORT_SLABS.sedan[0].maxKm} km). SUV starts at ${inr(AIRPORT_SLABS.suv[0].price)}. Innova Crysta city airport transfer is ${inr(CRYSTA_TARIFF_2026.airportTransfer)} and Toyota Hycross ${inr(HYCROSS_TARIFF_2026.airportTransfer)}. Night surcharge (10%) applies between 10 PM - 6 AM.`,
+        `Chennai Airport sedan transfer starts at ${airportMin} (0-${AIRPORT_SLABS.sedan[0].maxKm} km). SUV starts at ${inr(AIRPORT_SLABS.suv[0].price)}. Innova Crysta city airport transfer is ${inr(CRYSTA_TARIFF_2026.airportTransfer)} and Toyota Hycross ${inr(HYCROSS_TARIFF_2026.airportTransfer)}. There is no night surcharge.`,
     },
     {
       question: "How much is a full-day local car rental in Chennai?",
@@ -398,9 +398,9 @@ const Tariff = () => {
         "Sedan / passenger car: Swift Dzire, Aura, Amaze, Sunny, Zest, Tigor, Urban Cruiser Taisor, Fronx, Ciaz, Glanza, Baleno, Etios — City Cabs recommended booking capacity 4 passengers (manufacturer seating varies by model). SUV / MPV: Innova, Xylo, Lodgy, Carens, Ertiga, Rumion, Marazzo — 6+1 and 7+1 options subject to availability. Toyota Innova Crysta: 6+1 standard, 7+1 subject to availability. Tempo Traveller: 12+1 standard; 18+1 and 24+1 on demand, subject to availability. All are AC.",
     },
     {
-      question: "Is night surcharge applicable and how much?",
+      question: "Is there a night surcharge?",
       answer:
-        "Yes, 10-15% night surcharge applies for pickups between 10 PM - 6 AM. This is displayed upfront during booking. Airport transfers show exact fare including night surcharge.",
+        "No. No night surcharge — the quoted price is the final price. If anything changes, the City Cabs team informs you upfront.",
     },
     {
       question: "Do you provide AC cabs only or non-AC also?",
@@ -839,7 +839,7 @@ const Tariff = () => {
                 <p className="text-sm flex items-start gap-2">
                   <Info className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
                   <span>
-                    <strong>Note:</strong> 10% night surcharge applies for pickups between 10 PM - 6 AM. Meet & greet
+                    <strong>Note:</strong> No night surcharge — the quoted fare is final. Meet & greet
                     service included at airport arrivals.
                   </span>
                 </p>
@@ -1302,7 +1302,7 @@ const Tariff = () => {
                 </li>
                 <li className="flex items-start gap-2">
                   <IndianRupee className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                  <span>Night surcharge 10-15% applies for 10 PM - 6 AM bookings.</span>
+                  <span>No night surcharge — the quoted fare is final.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <IndianRupee className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />

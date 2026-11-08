@@ -25,7 +25,7 @@ export default defineTool({
         "Parking charges at actuals",
         INTERSTATE_NOTICE,
         AIRPORT_CHARGE_DISCLOSURE,
-        "Night surcharge of 10% between 10 PM and 6 AM",
+        "No night surcharge; the quoted price is final",
       ],
       maintenance: editorialPolicy.fareMaintenance,
       cancellationCharges: NEEDS_SOURCE,
@@ -34,7 +34,7 @@ export default defineTool({
 
     return factResult(
       withProvenance(
-        "City Cabs quotes a total fare per vehicle type from a single pricing engine; distance charge, driver bata and operational charges are included, while tolls, parking, permits/state taxes, applicable airport charges and the night surcharge are additional.",
+        "City Cabs quotes a total fare per vehicle type from a single pricing engine; distance charge, driver bata and operational charges are included, while tolls, parking, permits/state taxes, and applicable airport charges are additional; there is no night surcharge.",
         data,
         {
           source: SOURCES.cityCabs,

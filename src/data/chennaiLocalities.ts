@@ -539,7 +539,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     faqs: [
       { question: "Are cabs available from Perungudi IT parks?", answer: "Yes, City Cabs provides pickup from all Perungudi IT parks including Olympia, Ascendas, and others. Corporate billing available." },
       { question: "What is the airport fare from Perungudi?", answer: "Airport transfer ₹500-650. Quick 25-30 minute ride. Flight tracking available." },
-      { question: "Can I book late night cabs from Perungudi?", answer: "Yes, 24/7 service for IT shift drops and pickups. Night surcharge applies after 10 PM." }
+      { question: "Can I book late night cabs from Perungudi?", answer: "Yes, 24/7 service for IT shift drops and pickups. No night surcharge." }
     ],
     latitude: 12.9634,
     longitude: 80.2435,

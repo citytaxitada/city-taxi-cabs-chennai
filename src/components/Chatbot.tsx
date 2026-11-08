@@ -60,7 +60,7 @@ const ALL_TOPICS: Topic[] = [
   { label: "Outstation Per KM Rate", query: "What is the per kilometer rate for outstation one-way drop from Chennai?", category: 'tariff' },
   { label: "Driver Allowance", query: "What is the driver bata allowance for outstation trips?", category: 'tariff' },
   { label: "Toll Charges", query: "Are toll charges included in the cab fare?", category: 'tariff' },
-  { label: "Night Surcharge", query: "Is night surcharge applicable and how much?", category: 'tariff' },
+  { label: "Night Surcharge", query: "Is there a night surcharge?", category: 'tariff' },
   { label: "Minimum Fare", query: "What is the minimum fare for an outstation one-way trip?", category: 'tariff' },
 
   // Popular Routes

@@ -1695,7 +1695,7 @@ var TARIFF = {
   local: LOCAL_PACKAGES,
   airport: AIRPORT_SLABS,
   surcharges: {
-    night: "10% between 10 PM \u2013 6 AM",
+    night: "None \u2014 the quoted price is final",
     interstatePermit: "Interstate permit charges, state entry taxes and border taxes are extra and billed at actuals (not included in the quoted fare).",
     tolls: "Actual highway toll receipts collected from customer"
   }
@@ -3030,7 +3030,7 @@ var get_availability_policy_default = defineTool16({
       preBookedAirportScope: MAA_AVAILABILITY,
       reservations: businessFacts.hoursOfOperation,
       subjectToConfirmation: true,
-      nightTrips: "Late-night and early-morning pre-booked trips are serviced; a night surcharge applies between 10 PM and 6 AM.",
+      nightTrips: "Late-night and early-morning pre-booked trips are serviced with no night surcharge.",
       notClaimed: [
         "guaranteed immediate dispatch",
         "standby fleet held at the airport",
@@ -3105,7 +3105,7 @@ var get_fare_policy_default = defineTool18({
         "Parking charges at actuals",
         INTERSTATE_NOTICE,
         AIRPORT_CHARGE_DISCLOSURE,
-        "Night surcharge of 10% between 10 PM and 6 AM"
+        "No night surcharge; the quoted price is final"
       ],
       maintenance: editorialPolicy.fareMaintenance,
       cancellationCharges: NEEDS_SOURCE,
@@ -3113,7 +3113,7 @@ var get_fare_policy_default = defineTool18({
     };
     return factResult(
       withProvenance(
-        "City Cabs quotes a total fare per vehicle type from a single pricing engine; distance charge, driver bata and operational charges are included, while tolls, parking, permits/state taxes, applicable airport charges and the night surcharge are additional.",
+        "City Cabs quotes a total fare per vehicle type from a single pricing engine; distance charge, driver bata and operational charges are included, while tolls, parking, permits/state taxes, and applicable airport charges are additional; there is no night surcharge.",
         data,
         {
           source: SOURCES.cityCabs,

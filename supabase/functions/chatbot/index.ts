@@ -102,7 +102,7 @@ Chennai Airport to Outstation (40+ km, per-km):
 - SUV: 22 Rupees per kilometer
 - Tempo Traveller: 24 Rupees per kilometer
 
-Night Surcharge: 10% extra between 10 PM to 6 AM
+Night Surcharge: NONE. The quoted price is final; if anything changes, the City Cabs team informs the customer upfront.
 
 *** OUTSTATION ONE-WAY DROP PRICING ***
 Sedan (Swift Dzire, Hyundai Aura):
@@ -142,7 +142,6 @@ Full Day (12 hours / 120 km):
 - Parking fees: Actual as per location
 - Interstate permit: 500-1500 Rupees (if applicable)
 - Hill station entry fees: Actual charges
-- Night surcharge: 10-15% for 10 PM to 6 AM pickups
 - Extra baggage (23kg+): 200 Rupees per bag
 - Child seat: 500 Rupees per trip
 

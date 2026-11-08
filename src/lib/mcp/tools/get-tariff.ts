@@ -38,7 +38,7 @@ const TARIFF = {
   local: LOCAL_PACKAGES,
   airport: AIRPORT_SLABS,
   surcharges: {
-    night: "10% between 10 PM – 6 AM",
+    night: "None — the quoted price is final",
     interstatePermit:
       "Interstate permit charges, state entry taxes and border taxes are extra and billed at actuals (not included in the quoted fare).",
     tolls: "Actual highway toll receipts collected from customer",

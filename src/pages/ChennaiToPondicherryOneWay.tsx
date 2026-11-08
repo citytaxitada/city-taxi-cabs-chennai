@@ -39,7 +39,7 @@ const faqs = [
   { q: "Can I get pickup from anywhere in Chennai?", a: "Yes. Door-to-door pickup is included from any address inside Chennai city limits — Anna Nagar, T. Nagar, OMR, Velachery, Tambaram, Porur, ECR, Adyar, Mylapore, Guindy, Kilpauk, Sholinganallur and 30+ pickup zones. Airport pickup (MAA) is also available without surcharge." },
   { q: "What happens if my drop point in Pondicherry is outside the city?", a: "Drops up to 10 km beyond the official Pondicherry city limit (covering Auroville, Chunnambar, Serenity Beach, Kalapet, JIPMER) are included. Beyond that we charge a transparent ₹15/km extra, confirmed before pickup." },
   { q: "Do you offer one-way taxi from Chennai Airport directly to Pondicherry hotels?", a: "Yes — most international travellers book the airport (MAA) → Pondicherry hotel one-way. Flight monitoring is available for applicable pre-booked bookings; the driver meets you with a name placard at the current airport pickup point, with 60 minutes of free waiting for international flights." },
-  { q: "Is night-time pickup available for early-morning Pondicherry arrivals?", a: "Yes. We operate 24×7 with no night surcharge between 06:00 and 22:00. Pickups between 22:00 and 06:00 add a flat ₹250 night charge to cover the driver's overnight shift." },
+  { q: "Is night-time pickup available for early-morning Pondicherry arrivals?", a: "Yes. We operate 24×7 with no night surcharge at any hour — the quoted fare is final." },
 ];
 
 const ChennaiToPondicherryOneWay = () => {
@@ -213,7 +213,7 @@ const ChennaiToPondicherryOneWay = () => {
                       </TableBody>
                     </Table>
                     <p className="text-sm text-muted-foreground mt-4 text-justify">
-                      Night surcharge (22:00 – 06:00): flat ₹250. International card payments: +4% gateway fee. Drops beyond 10 km of Pondicherry city limit charged at ₹15/km (confirmed before pickup). GST tax invoice emailed after the trip for corporate claims.
+                      No night surcharge. International card payments: +4% gateway fee. Drops beyond 10 km of Pondicherry city limit charged at ₹15/km (confirmed before pickup). GST tax invoice emailed after the trip for corporate claims.
                     </p>
                   </CardContent>
                 </Card>
