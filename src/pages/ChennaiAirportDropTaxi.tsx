@@ -11,6 +11,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Plane, Phone, Shield, Clock, MapPin, CheckCircle, Star, Car } from "lucide-react";
 import { buildGbpLocalBusiness } from "@/lib/gbpLocalBusiness";
 import { serializeGraph } from "@/lib/schemaSerializer";
+import { MAA_DROP_ACCESS_CHARGE, MAA_FREE_ACCESS_RULE, MAA_RESERVATION_CHECKLIST, MAA_VEHICLE_FIT_RULE } from "@/data/airportFacts";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -23,8 +24,9 @@ const ChennaiAirportDropTaxi = () => {
 
   const faqs = [
     { question: "How much does a Chennai Airport drop taxi cost?", answer: "Airport drop fares follow fixed distance slabs: sedan ₹800 up to 15 km and ₹1,000 up to 20 km, SUV from ₹1,500. Longer distances use the next published slab, shown in your quote before booking. No surge pricing." },
-    { question: "Will the driver track my flight for airport drop?", answer: "For drops, we monitor traffic and ETAs in real time, advise the optimal departure window, and send live driver-tracking links so you always know your ride is on the way before you leave home." },
-    { question: "How early should I book the airport drop taxi?", answer: "Book at least 4 hours in advance for guaranteed allocation. Same-day bookings are usually confirmed within 15 minutes during off-peak hours. For 3-7 AM drops, reserve the previous night." },
+    { question: "When should I leave home for my flight?", answer: "Share your flight time when you book and we suggest a pickup time with a traffic buffer. As a guide, reach MAA about 2 hours before a domestic departure and 3 hours before an international departure." },
+    { question: "How early should I book the airport drop taxi?", answer: "Book as early as you can — ideally the day before. For early-morning and midnight departures, reserve the previous evening. Same-day requests are accepted subject to availability." },
+    { question: "Is there an airport parking charge on a drop?", answer: `${MAA_DROP_ACCESS_CHARGE} ${MAA_FREE_ACCESS_RULE}` },
     { question: "Which Chennai airport terminals do you serve?", answer: "We drop at MAA Terminal 1 and Terminal 4 (domestic) and Terminal 2, the Anna International Terminal (international). Inform terminal number while booking — drivers know all entry roads." },
     { question: "When are driver and vehicle details shared?", answer: "Driver and vehicle details are shared before pickup after the booking is confirmed." },
     { question: "Can I get a tax invoice for corporate airport drop?", answer: "Yes. GST invoices available on request." },
