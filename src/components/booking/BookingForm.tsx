@@ -137,6 +137,7 @@ export const BookingForm = ({
 
   // How the customer wants to pay
   const [paymentChoice, setPaymentChoice] = useState<"cash" | "advance" | "full">("cash");
+  const [whatsappFallback, setWhatsappFallback] = useState<string | null>(null);
 
   // Saved booking + payment issue: lets the customer retry payment on the
   // same booking (never a second booking) or switch to Pay to Driver.
@@ -517,7 +518,21 @@ export const BookingForm = ({
         </DialogHeader>
 
         <div className="mt-6">
-          {step === 1 && selectedVehicle && tripDetails && (
+          {whatsappFallback ? (
+            <div className="space-y-4 text-center py-4" role="status">
+              <h3 className="text-xl font-bold text-primary">Booking submitted successfully</h3>
+              <p className="text-muted-foreground">
+                Your booking details are ready. Tap below to send them to City Cabs on WhatsApp for instant confirmation.
+              </p>
+              <Button asChild size="lg" className="w-full min-h-[48px]">
+                <a href={whatsappFallback} target="_blank" rel="noopener noreferrer">Confirm on WhatsApp now</a>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="w-full min-h-[48px]">
+                <a href="tel:+918428297982">Call +91 84282 97982</a>
+              </Button>
+            </div>
+          ) : null}
+          {!whatsappFallback && step === 1 && selectedVehicle && tripDetails && (
             <div className="space-y-4">
               <h3 className="font-semibold text-lg">Trip Summary</h3>
               <div className="bg-muted/50 p-4 rounded-lg space-y-2">
