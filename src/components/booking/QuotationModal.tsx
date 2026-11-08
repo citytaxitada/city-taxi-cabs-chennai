@@ -261,7 +261,8 @@ export const QuotationModal = ({
                     <figure className="mb-2">
                       <img
                         src={vehicle.image}
-                        alt={`${vehicle.imageCaption?.replace("Pictured: ", "") ?? vehicle.name} — ${vehicle.name} taxi, City Cabs Chennai`}
+                        alt={`${vehicle.imageCaption?.replace(/^(Pictured|Representative image): /, "") ?? vehicle.name} — ${vehicle.name} taxi, City Cabs Chennai`}
+                        title={`${vehicle.name} cab — City Cabs Chennai`}
                         className="w-full h-20 sm:h-24 object-cover rounded-lg"
                         loading="lazy"
                         decoding="async"

@@ -464,13 +464,33 @@ export const BookingForm = ({
     } catch (error: any) {
 
       trackFunnel("booking_failed", { reason: error?.code || "unknown" });
-      console.error('❌ [BOOKING] Error:', error.message || 'Unknown error');
-      
-      // Only show error toast if we haven't already shown one (avoid double errors)
-      if (!error.code || error.code === 'PGRST116') {
-        const errorMessage = error?.message || 'Unknown error occurred';
-        toast.error(`Failed to create booking: ${errorMessage}. Please try again or contact support.`);
-      }
+      console.error('❌ [BOOKING] Error:', error?.message || 'Unknown error');
+      toast.dismiss();
+
+      // Fallback: the booking server is unreachable — hand the full booking
+      // to City Cabs on WhatsApp so the customer is never left with an error.
+      const fmt = (locs: any[]) => (locs || []).map((l: any) => l?.value || l?.address || l).filter(Boolean).join(' → ');
+      const lines = [
+        'Hi City Cabs, I would like to book a cab:',
+        '',
+        `Name: ${name.trim()}`,
+        `Phone: ${phone.trim()}`,
+        email.trim() ? `Email: ${email.trim()}` : '',
+        `Service: ${tripDetails?.serviceType ?? ''}`,
+        `Vehicle: ${selectedVehicle?.name ?? selectedVehicle?.vehicle_type ?? ''}`,
+        `Pickup: ${fmt(tripDetails?.pickupLocations)}`,
+        `Drop: ${fmt(tripDetails?.dropoffLocations)}`,
+        `Date & time: ${tripDetails?.pickupDate ?? ''} at ${tripDetails?.pickupTime ?? ''}`,
+        `Passengers: ${tripDetails?.adults ?? 0} adults, ${tripDetails?.kids ?? 0} kids`,
+        `Bags: ${tripDetails?.bags23kg ?? 0} large, ${tripDetails?.bags15kg ?? 0} medium`,
+        tripDetails?.distance ? `Distance: ${Number(tripDetails.distance).toFixed(1)} km` : '',
+        `Quoted fare: ₹${Math.round(finalPrice).toLocaleString('en-IN')}`,
+        `Payment: ${paymentChoice === 'cash' ? 'Cash to driver' : paymentChoice === 'advance' ? 'Advance online' : 'Full online'}`,
+        address.trim() ? `Address: ${address.trim()}` : '',
+        notes.trim() ? `Notes: ${notes.trim()}` : '',
+      ].filter(Boolean).join('\n');
+      setWhatsappFallback(`https://wa.me/918428297982?text=${encodeURIComponent(lines)}`);
+      try { localStorage.setItem('cc_pending_booking', JSON.stringify({ at: new Date().toISOString(), text: lines })); } catch { /* ignore */ }
     } finally {
       setLoading(false);
     }
