@@ -27,9 +27,10 @@ describe("booking vehicle catalogue", () => {
     expect(needsRoundTripSwitch(by("SUV"), "outstation-oneway")).toBe(false);
   });
 
-  it("vehicles without a verified image use a placeholder, not another car", () => {
+  it("vehicle images show a model listed in that category, not another car", () => {
     const suv = VEHICLE_CATALOGUE.find((v) => v.name === "SUV")!;
-    expect(suv.image).toBeNull();
+    expect(suv.imageCaption).toBe("Pictured: Maruti Suzuki Ertiga");
+    expect(suv.models).toMatch(/Ertiga/);
     for (const v of VEHICLE_CATALOGUE) if (v.image) expect(v.imageCaption).toMatch(/^Pictured: /);
   });
 

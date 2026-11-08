@@ -49,7 +49,7 @@ export const VEHICLE_CATALOGUE: readonly CatalogueVehicle[] = [
     description: FLEET_CATEGORIES.suv.configurationNote,
     roundTripOnly: false,
     image: suvImage,
-    imageCaption: "Representative image: Maruti Suzuki Ertiga",
+    imageCaption: "Pictured: Maruti Suzuki Ertiga",
   },
   {
     id: "cat-premium-suv",
