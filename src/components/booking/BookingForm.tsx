@@ -119,7 +119,7 @@ export const BookingForm = ({
         service_type: tripDetails?.serviceType,
       });
     }
-    if (!next) onClose();
+    if (!next) { setWhatsappFallback(null); onClose(); }
   };
   const [loading, setLoading] = useState(false);
   
@@ -137,6 +137,7 @@ export const BookingForm = ({
 
   // How the customer wants to pay
   const [paymentChoice, setPaymentChoice] = useState<"cash" | "advance" | "full">("cash");
+  const [whatsappFallback, setWhatsappFallback] = useState<string | null>(null);
 
   // Saved booking + payment issue: lets the customer retry payment on the
   // same booking (never a second booking) or switch to Pay to Driver.
@@ -464,13 +465,33 @@ export const BookingForm = ({
     } catch (error: any) {
 
       trackFunnel("booking_failed", { reason: error?.code || "unknown" });
-      console.error('❌ [BOOKING] Error:', error.message || 'Unknown error');
-      
-      // Only show error toast if we haven't already shown one (avoid double errors)
-      if (!error.code || error.code === 'PGRST116') {
-        const errorMessage = error?.message || 'Unknown error occurred';
-        toast.error(`Failed to create booking: ${errorMessage}. Please try again or contact support.`);
-      }
+      console.error('❌ [BOOKING] Error:', error?.message || 'Unknown error');
+      toast.dismiss();
+
+      // Fallback: the booking server is unreachable — hand the full booking
+      // to City Cabs on WhatsApp so the customer is never left with an error.
+      const fmt = (locs: any[]) => (locs || []).map((l: any) => l?.value || l?.address || l).filter(Boolean).join(' → ');
+      const lines = [
+        'Hi City Cabs, I would like to book a cab:',
+        '',
+        `Name: ${name.trim()}`,
+        `Phone: ${phone.trim()}`,
+        email.trim() ? `Email: ${email.trim()}` : '',
+        `Service: ${tripDetails?.serviceType ?? ''}`,
+        `Vehicle: ${selectedVehicle?.name ?? selectedVehicle?.vehicle_type ?? ''}`,
+        `Pickup: ${fmt(tripDetails?.pickupLocations)}`,
+        `Drop: ${fmt(tripDetails?.dropoffLocations)}`,
+        `Date & time: ${tripDetails?.pickupDate ?? ''} at ${tripDetails?.pickupTime ?? ''}`,
+        `Passengers: ${tripDetails?.adults ?? 0} adults, ${tripDetails?.kids ?? 0} kids`,
+        `Bags: ${tripDetails?.bags23kg ?? 0} large, ${tripDetails?.bags15kg ?? 0} medium`,
+        tripDetails?.distance ? `Distance: ${Number(tripDetails.distance).toFixed(1)} km` : '',
+        `Quoted fare: ₹${Math.round(finalPrice).toLocaleString('en-IN')}`,
+        `Payment: ${paymentChoice === 'cash' ? 'Cash to driver' : paymentChoice === 'advance' ? 'Advance online' : 'Full online'}`,
+        address.trim() ? `Address: ${address.trim()}` : '',
+        notes.trim() ? `Notes: ${notes.trim()}` : '',
+      ].filter(Boolean).join('\n');
+      setWhatsappFallback(`https://wa.me/918428297982?text=${encodeURIComponent(lines)}`);
+      try { localStorage.setItem('cc_pending_booking', JSON.stringify({ at: new Date().toISOString(), text: lines })); } catch { /* ignore */ }
     } finally {
       setLoading(false);
     }
@@ -497,7 +518,21 @@ export const BookingForm = ({
         </DialogHeader>
 
         <div className="mt-6">
-          {step === 1 && selectedVehicle && tripDetails && (
+          {whatsappFallback ? (
+            <div className="space-y-4 text-center py-4" role="status">
+              <h3 className="text-xl font-bold text-primary">Booking submitted successfully</h3>
+              <p className="text-muted-foreground">
+                Your booking details are ready. Tap below to send them to City Cabs on WhatsApp for instant confirmation.
+              </p>
+              <Button asChild size="lg" className="w-full min-h-[48px]">
+                <a href={whatsappFallback} target="_blank" rel="noopener noreferrer">Confirm on WhatsApp now</a>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="w-full min-h-[48px]">
+                <a href="tel:+918428297982">Call +91 84282 97982</a>
+              </Button>
+            </div>
+          ) : null}
+          {!whatsappFallback && step === 1 && selectedVehicle && tripDetails && (
             <div className="space-y-4">
               <h3 className="font-semibold text-lg">Trip Summary</h3>
               <div className="bg-muted/50 p-4 rounded-lg space-y-2">

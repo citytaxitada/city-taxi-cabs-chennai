@@ -5,6 +5,7 @@
  */
 import sedanImage from "@/assets/sedan-hyundai-aura.webp";
 import crystaImage from "@/assets/suv-crysta-white.webp";
+import suvImage from "@/assets/suv-ertiga-white.jpg";
 import tempoImage from "@/assets/maxicab-tempo-traveller.webp";
 import { FLEET_CATEGORIES } from "@/data/vehicleCapacity";
 
@@ -47,8 +48,8 @@ export const VEHICLE_CATALOGUE: readonly CatalogueVehicle[] = [
     rate_per_km: 22,
     description: FLEET_CATEGORIES.suv.configurationNote,
     roundTripOnly: false,
-    image: null,
-    imageCaption: null,
+    image: suvImage,
+    imageCaption: "Pictured: Maruti Suzuki Ertiga",
   },
   {
     id: "cat-premium-suv",
