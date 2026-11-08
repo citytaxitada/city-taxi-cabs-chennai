@@ -117,17 +117,6 @@ const STATIC_PAGE_META = {
   // Keep the two in sync; facts originate in src/data/airportFacts.ts.
   answers: [
    {
-    heading: 'Airport Pickup vs Airport Drop at MAA: Key Facts',
-    answer: 'Waiting beyond the complimentary window is charged at ₹150 per hour for sedans, ₹200 per hour for SUVs and ₹300 per hour for an Innova Crysta and ₹300 per hour for a Tempo Traveller.',
-    points: [
-     'Airport pickup: airport parking/access and toll charges are extra at actuals as per the current AAI tariff, because the free 10-minute period does not cover commercial taxi pickups.',
-     'Airport drop-off: no airport access charge applies when the cab enters and exits within 10 minutes; any longer stay is charged at actuals as per the current AAI tariff.',
-     'Meet & greet with a name placard is available on request when reserved at least 6 hours before pickup. Shorter-notice requests can be arranged subject to availability.',
-     'Share adults, children, infants, pets, suitcase count, size and weight, extra baggage and wheelchair needs at reservation; the appropriate vehicle is recommended and confirmed based on these details and fleet availability.',
-     'Driver details and written meeting instructions are shared 60–90 minutes before pickup, or by 21:00 IST the previous evening for early-morning pickups. Airport Wi-Fi needs an Indian mobile number, so save them before you fly.',
-    ],
-   },
-   {
     heading: 'How do I get an airport taxi in Chennai, and where is the pickup?',
     answer: 'City Cabs Chennai provides pre-booked Chennai Airport (MAA) taxi pickup and drop, confirmed in advance rather than hailed on arrival. Once a booking is confirmed, your driver contacts you and the pickup follows the current airport instructions for West MLCP.',
     points: [
@@ -889,6 +878,14 @@ export function prerenderPlugin() {
        ...STATIC_PAGE_META['/airport-transfers'],
        answers: [
         { heading: 'Arriving in Chennai from abroad?', answer: aa.INTERNATIONAL_ARRIVAL_ANSWER },
+        ...await (async () => {
+         const af = await ssrServer.ssrLoadModule('/src/data/airportFacts.ts');
+         return [{
+          heading: 'Airport Pickup vs Airport Drop at MAA: Key Facts',
+          answer: af.MAA_TERMINAL_SUMMARY,
+          points: [af.MAA_WAITING_SUMMARY, af.MAA_WAITING_OVERAGE, af.MAA_PICKUP_ACCESS_CHARGE, af.MAA_DROP_ACCESS_CHARGE, af.MAA_FREE_ACCESS_RULE, af.MAA_PLACARD_POLICY, af.MAA_INTL_COMMUNICATION, ...af.MAA_RESERVATION_CHECKLIST, af.MAA_VEHICLE_FIT_RULE],
+         }];
+        })(),
         ...aa.AIRPORT_ANSWERS.map(a => ({ heading: a.heading, answer: a.answer, points: a.points })),
         { heading: 'Popular Hotel Transfers from Chennai MAA Airport', answer: 'Choose your hotel and the booking form opens with the airport and hotel filled in; the fare is calculated from the actual road route for your direction. Hotels listed are popular destinations, not partners of City Cabs.', points: (await ssrServer.ssrLoadModule('/src/data/chennaiHotels.ts')).CHENNAI_HOTELS.map(h => `${h.name} — ${h.area}, Chennai`) },
         { heading: 'International and special-assistance arrival questions', answer: 'Direct answers for travellers arriving at Chennai Airport (MAA):', points: aa.INTERNATIONAL_AIRPORT_FAQS.map(f => `${f.question} ${f.answer}`) },
