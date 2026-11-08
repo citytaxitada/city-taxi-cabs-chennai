@@ -119,7 +119,7 @@ export const BookingForm = ({
         service_type: tripDetails?.serviceType,
       });
     }
-    if (!next) onClose();
+    if (!next) { setWhatsappFallback(null); onClose(); }
   };
   const [loading, setLoading] = useState(false);
   
