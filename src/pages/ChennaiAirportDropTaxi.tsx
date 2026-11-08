@@ -142,6 +142,22 @@ const ChennaiAirportDropTaxi = () => {
 
           <section className="py-12 bg-background">
             <div className="container mx-auto px-4 max-w-4xl">
+              <h2 className="text-2xl md:text-3xl font-bold mb-6">Planning an Early-Morning or Midnight Airport Drop</h2>
+              <div className="space-y-4 text-muted-foreground leading-relaxed">
+                <p>A family in Velachery with a 5:40 AM flight to Delhi books their airport drop the evening before. They share the flight time, and we suggest a pickup with a traffic buffer. The driver name, number and vehicle details arrive by 21:00 IST that night, so nobody has to wait up for a confirmation. That is how an early morning taxi service to Chennai Airport should work: booked online in advance, confirmed, and on time.</p>
+                <p>Midnight taxi bookings for airport transfers follow the same process. At MAA the cab drops you at the departure ramp for Terminal 1, Terminal 4 or Terminal 2. {MAA_DROP_ACCESS_CHARGE}</p>
+                <p className="font-medium text-foreground">When you book, tell us:</p>
+                <ul className="list-disc pl-6 space-y-1">
+                  {MAA_RESERVATION_CHECKLIST.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+                <p>{MAA_VEHICLE_FIT_RULE}</p>
+                <p>Arriving instead of departing? See <Link to="/airport-transfers" className="text-primary underline">Chennai Airport pickup and transfers</Link>. Travelling to another city one way? See <Link to="/drop-taxi-chennai" className="text-primary underline">outstation drop taxi</Link>.</p>
+              </div>
+            </div>
+          </section>
+
+          <section className="py-12 bg-background">
+            <div className="container mx-auto px-4 max-w-4xl">
               <h2 className="text-2xl md:text-3xl font-bold mb-6">Airport Drop Taxi — FAQs</h2>
               <Accordion type="single" collapsible className="space-y-3">
                 {faqs.map((f, i) => (
