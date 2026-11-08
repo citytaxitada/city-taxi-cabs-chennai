@@ -297,7 +297,7 @@ export const blogPosts: BlogPost[] = [
     'For T2 arrivals, allow 45 minutes after landing for immigration and baggage. Flight monitoring is available for applicable pre-booked airport bookings — the driver is scheduled against the confirmed landing time, so you are not left waiting in the heat with luggage. Any applicable airport parking, entry or other access charge will be disclosed in the quotation where applicable.',
    ] },
    { heading: 'Early-morning airport drops (before 5 AM)', id: 'early-morning', body: [
-    'For pre-dawn flights, book the night before to guarantee a vehicle. Driver arrives 90 minutes before flight departure for domestic, 3 hours for international. Pickup window is 4–5 AM most commonly; ₹150 night-charge applies. Helpful tip: keep your boarding pass + ID on top of your bag — security checks start at the airport entry barricade.',
+    'For pre-dawn flights, book the night before to guarantee a vehicle. Driver arrives 90 minutes before flight departure for domestic, 3 hours for international. Pickup window is 4–5 AM most commonly; there is no night charge. Helpful tip: keep your boarding pass + ID on top of your bag — security checks start at the airport entry barricade.',
    ] },
    { heading: 'Red-eye and delayed flights', id: 'red-eye', body: [
     'Flight delayed by 2 hours? Where flight details are provided on a pre-booked trip, monitoring lets us re-schedule the driver against the confirmed landing time. Cancellations within 4 hours of the original pickup are honoured at no charge if the airline cancels the flight (proof: SMS or boarding-pass scan).',
