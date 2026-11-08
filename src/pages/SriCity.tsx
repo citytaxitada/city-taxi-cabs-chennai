@@ -265,7 +265,7 @@ const SriCity = () => {
           {
             "@type": "Question",
             name: "Is night cab service available from Tada to Chennai?",
-            acceptedAnswer: { "@type": "Answer", text: "Yes — 24×7 night taxi service is available from Sri City and Tada to Chennai Airport and city. A 10–20% night surcharge applies between 10 PM and 6 AM." },
+            acceptedAnswer: { "@type": "Answer", text: "Yes — 24×7 night taxi service is available from Sri City and Tada to Chennai Airport and city. There is no night surcharge." },
           },
           {
             "@type": "Question",
@@ -597,7 +597,7 @@ const SriCity = () => {
                   <div className="border rounded-lg p-4"><h3 className="font-semibold text-primary mb-1">Sedan Round Trip</h3><p className="text-2xl font-bold">₹4,500</p><p className="text-xs text-muted-foreground">Same-day return</p></div>
                   <div className="border rounded-lg p-4"><h3 className="font-semibold text-primary mb-1">SUV Round Trip</h3><p className="text-2xl font-bold">₹6,600</p><p className="text-xs text-muted-foreground">Same-day return</p></div>
                 </div>
-                <p className="text-xs text-muted-foreground">One-way airport/Chennai transfer fares are inclusive of all charges — no hidden charges. Night surcharge 10–20% between 10 PM–6 AM. GST invoice on request.</p>
+                <p className="text-xs text-muted-foreground">One-way airport/Chennai transfer fares are inclusive of all charges — no hidden charges. No night surcharge. GST invoice on request.</p>
               </CardContent>
             </Card>
 

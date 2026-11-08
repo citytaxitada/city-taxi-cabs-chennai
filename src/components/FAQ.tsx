@@ -85,7 +85,7 @@ const faqs = [
   },
   {
     question: "Is there a 24/7 outstation taxi service available in Chennai?",
-    answer: "24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support. A 10-20% night surcharge applies for trips originating between 10 PM and 6 AM."
+    answer: "24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support. No night surcharge — the quoted price is the final price. If anything changes, the City Cabs team informs you upfront."
   },
   {
     question: "What is the one-way drop taxi fare from Chennai per kilometre?",
@@ -117,7 +117,7 @@ const faqs = [
   },
   {
     question: "How is the cab fare calculated for outstation trips?",
-    answer: "Outstation one-way fares are calculated at ₹15/km for sedans and ₹22/km for SUVs, with minimum kilometer charges based on the route. Round trip fares are ₹14/km for sedans and ₹18/km for SUVs with a minimum of 250km per day. Additional charges include driver bata (₹500/day sedan, ₹600–₹700/day SUV), toll charges (actual), parking fees, night surcharges (10-20% for trips between 10 PM-6 AM), and applicable GST. We provide transparent pricing with no hidden charges."
+    answer: "Outstation one-way fares are calculated at ₹15/km for sedans and ₹22/km for SUVs, with minimum kilometer charges based on the route. Round trip fares are ₹14/km for sedans and ₹18/km for SUVs with a minimum of 250km per day. Additional charges include driver bata (₹500/day sedan, ₹600–₹700/day SUV), toll charges (actual), parking fees, and applicable GST. We provide transparent pricing with no hidden charges."
   },
   {
     question: "What payment methods do you accept for cab bookings?",

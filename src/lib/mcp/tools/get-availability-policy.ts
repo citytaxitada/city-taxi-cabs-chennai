@@ -16,7 +16,7 @@ export default defineTool({
       reservations: businessFacts.hoursOfOperation,
       subjectToConfirmation: true,
       nightTrips:
-        "Late-night and early-morning pre-booked trips are serviced; a night surcharge applies between 10 PM and 6 AM.",
+        "Late-night and early-morning pre-booked trips are serviced with no night surcharge.",
       notClaimed: [
         "guaranteed immediate dispatch",
         "standby fleet held at the airport",

@@ -289,7 +289,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       {
         question: 'Is there a night surcharge for late-night Sri City pickups?',
         answer:
-          'A flat ₹250 night surcharge applies between 22:00 and 06:00 — disclosed upfront at booking and inclusive of any other charges. The base sedan ₹3,000 / SUV ₹4,500 fare is unchanged; pre-book 4 hours ahead for guaranteed driver allocation on red-eye MAA departures.',
+          'No — there is no night surcharge; the quoted fare is final. The base sedan ₹3,000 / SUV ₹4,500 fare is unchanged; pre-book 4 hours ahead for guaranteed driver allocation on red-eye MAA departures.',
       },
       {
         question: 'Can I pay in cash to the driver?',
@@ -323,7 +323,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       checklist: [
         'Note SEZ gate number, company name and pickup landmark (or Krea block) before booking.',
         'Share your flight number — flight monitoring is available for applicable pre-booked airport bookings.',
-        'For 22:00–06:00 pickups budget a flat ₹250 night surcharge.',
+        'There is no night surcharge for 22:00–06:00 pickups.',
         'Leave 4 hours before international and 3 hours before domestic MAA departures.',
         'Request a GST invoice at booking time for corporate reimbursement.',
         'AP-TN inter-state e-permit is pre-arranged — no border delay.',
@@ -428,7 +428,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         facts: [
           { label: 'Toll (NH-16)', value: '₹140–180 · included' },
           { label: 'AP-TN permit', value: 'Included as e-permit' },
-          { label: 'Night surcharge', value: '₹250 flat, 22:00–06:00' },
+          { label: 'Night surcharge', value: 'None — quoted fare is final' },
           { label: 'Gate surcharge', value: 'None — uniform across all SEZ gates' },
         ],
       },
@@ -775,7 +775,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         persona: 'Sri City SEZ employee',
         branches: [
           { condition: 'you travel at 06:00, 14:00 or 22:00 shift change', recommendation: 'book 30 minutes either side of the change to avoid gate queues.' },
-          { condition: 'you travel between 22:00 and 06:00', recommendation: 'budget the flat ₹250 night surcharge; the corridor is fastest in this window.' },
+          { condition: 'you travel between 22:00 and 06:00', recommendation: 'no night surcharge applies; the corridor is fastest in this window.' },
         ],
       },
       {
@@ -861,7 +861,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       { period: '08:30–10:30', scale: 'hour', pattern: 'Madhavaram, Manali and Tondiarpet congestion at the Chennai entry.', advice: 'Add 30–45 minutes to every estimate.' },
       { period: '10:30–16:00', scale: 'hour', pattern: 'Steady highway traffic and predictable timing.', advice: 'Good window for plant visits and audits.' },
       { period: '17:00–20:00', scale: 'hour', pattern: 'Chennai evening peak plus second-shift change at the SEZ.', advice: 'Avoid for airport departures; leave earlier or after 21:00.' },
-      { period: '22:00–02:00', scale: 'hour', pattern: 'Free-flowing highway; flat ₹250 night surcharge applies.', advice: 'Ideal for night-shift travel and red-eye flights.' },
+      { period: '22:00–02:00', scale: 'hour', pattern: 'Free-flowing highway; no night surcharge.', advice: 'Ideal for night-shift travel and red-eye flights.' },
       { period: 'October–December', scale: 'season', pattern: 'North-east monsoon waterlogging on the Redhills–Manali stretch.', advice: 'Add a 20-minute buffer to every estimate.' },
       { period: 'August–January', scale: 'season', pattern: 'Tada Falls trekking season; weekend demand towards Siddulaiah Kona.', advice: 'Book weekend round trips two days ahead.' },
       { period: 'Semester start and convocation', scale: 'season', pattern: 'Krea, IFMR and IIIT travel triples corridor demand.', advice: 'Block vehicles three to five days in advance.' },
@@ -888,7 +888,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       { intent: 'Campus travel', sampleQuery: 'Krea University to Chennai airport cab', coveredBy: 'Education travel · Campus decision tree', covered: true },
       { intent: 'Alternate airport', sampleQuery: 'Sri City to Tirupati Renigunta airport taxi', coveredBy: 'MAA vs Renigunta comparison', covered: true },
       { intent: 'Mode comparison', sampleQuery: 'Sri City to Chennai train or taxi', coveredBy: 'Taxi vs train vs bus comparison', covered: true },
-      { intent: 'Night travel', sampleQuery: 'Late night cab Sri City to Chennai', coveredBy: 'Timeline · Night surcharge in fare breakdown', covered: true },
+      { intent: 'Night travel', sampleQuery: 'Late night cab Sri City to Chennai', coveredBy: 'Timeline · No night surcharge', covered: true },
       { intent: 'Border rules', sampleQuery: 'AP to TN taxi permit charges', coveredBy: 'What happens at the AP-TN border', covered: true },
       { intent: 'Port access', sampleQuery: 'Sri City to Krishnapatnam port taxi', coveredBy: 'Port connectivity · Logistics decision tree', covered: true },
       { intent: 'Nearby towns', sampleQuery: 'Tada / Sullurupeta to Chennai cab', coveredBy: 'Nearby coverage', covered: true },
@@ -1019,7 +1019,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       {
         question: 'Can I book at short notice for late-night travel?',
         answer:
-          '24×7 booking is available — typical pickup confirmation in 15–30 minutes. A flat ₹250 night surcharge applies between 22:00 and 06:00. Pre-book 4 hours ahead for guaranteed driver allocation on late-night MAA departures.',
+          '24×7 booking is available — typical pickup confirmation in 15–30 minutes. Pre-book 4 hours ahead for guaranteed driver allocation on late-night MAA departures.',
       },
       {
         question: 'Do you offer GST invoice for SIPCOT corporate booking?',
@@ -1059,7 +1059,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       checklist: [
         'Note the exact SIPCOT gate number, unit name and pickup landmark before booking.',
         'Share your flight number — flight monitoring is available for applicable pre-booked airport bookings.',
-        'For 22:00–06:00 pickups budget a flat ₹250 night surcharge.',
+        'There is no night surcharge for 22:00–06:00 pickups.',
         'Leave 3 hours before international and 2.5 hours before domestic MAA departures.',
         'Request a GST invoice at booking time if you need corporate reimbursement.',
         'Prefer UPI or cash to skip the 3.5% card gateway fee.',
@@ -1108,7 +1108,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         {
           question: 'Is the Gummidipoondi to MAA fare the same for early morning red-eye flights?',
           answer:
-            'The base ₹1,800 sedan / ₹2,800 SUV fare applies 06:00–22:00. Between 22:00 and 06:00 a flat ₹250 night surcharge is added — disclosed upfront and no other charges levied. Pre-booking 4 hours ahead guarantees driver allocation for red-eye departures.',
+            'The base ₹1,800 sedan / ₹2,800 SUV fare applies 06:00–22:00. There is no night surcharge at any hour. Pre-booking 4 hours ahead guarantees driver allocation for red-eye departures.',
         },
         {
           question: 'Can I book an airport pickup from Kavaraipettai and Elavur?',
@@ -1175,7 +1175,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         facts: [
           { label: 'Fastest observed window', value: '04:00–06:00 · 75 minutes to MAA' },
           { label: 'Slowest window', value: '08:30–10:30 · up to 2 hr 15 min to MAA' },
-          { label: 'Night surcharge window', value: '22:00–06:00 · flat ₹250' },
+          { label: 'Night surcharge window', value: 'None — quoted fare is final' },
         ],
       },
       {
@@ -1397,7 +1397,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         audience: 'Airport travellers',
         tips: [
           'Share the flight number so monitoring can be applied to the booking and pickup revised for known delays.',
-          'Departures before 06:00 attract the flat ₹250 night surcharge — budget it in advance.',
+          'There is no night surcharge for departures before 06:00.',
           'For arrivals, follow the current airport pickup instructions provided for West MLCP (terminals are connected to West MLCP and cab service counters are near its ground-floor entrance); PRM and senior-citizen passengers may continue to be picked up at the arrival kerb. Our driver carries a name board.',
         ],
       },
@@ -1520,7 +1520,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         id: 'tree-night',
         persona: 'Night-shift or late-night traveller',
         branches: [
-          { condition: 'your pickup is between 22:00 and 06:00', recommendation: 'budget the flat ₹250 night surcharge; the corridor runs fastest in this window.' },
+          { condition: 'your pickup is between 22:00 and 06:00', recommendation: 'no night surcharge applies; the corridor runs fastest in this window.' },
           { condition: 'you finish a night shift at the SIPCOT gate', recommendation: 'book the return leg at booking time — app cabs rarely accept Gummidipoondi pickups after 22:00.' },
           { condition: 'you are a lone woman traveller at night', recommendation: 'confirm driver and vehicle details before departure.' },
         ],
@@ -1566,7 +1566,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       {
         misconception: 'Night travel costs double on this corridor.',
         correction:
-          'A flat ₹250 night surcharge applies to pickups between 22:00 and 06:00. There is no multiplier and no surge pricing at any hour.',
+          'There is no night surcharge, no multiplier and no surge pricing at any hour.',
         evidenceRef: 'fp-night-surcharge',
       },
       {
@@ -1582,7 +1582,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       { period: '08:00–10:00', scale: 'hour', pattern: 'Redhills–Madhavaram congestion at the Chennai entry.', advice: 'Add 30 minutes to every estimate or start earlier.' },
       { period: '10:30–16:00', scale: 'hour', pattern: 'Steady highway traffic and predictable timing.', advice: 'Good window for hospital visits and business meetings.' },
       { period: '17:30–20:30', scale: 'hour', pattern: 'Chennai evening peak plus second-shift change at SIPCOT.', advice: 'Avoid for airport departures; leave earlier or after 21:00.' },
-      { period: '22:00–04:00', scale: 'hour', pattern: 'Free-flowing highway; ₹250 night surcharge applies.', advice: 'Ideal for red-eye international departures.' },
+      { period: '22:00–04:00', scale: 'hour', pattern: 'Free-flowing highway; no night surcharge.', advice: 'Ideal for red-eye international departures.' },
       { period: 'October–December', scale: 'season', pattern: 'North-east monsoon waterlogging on the Redhills–Manali stretch.', advice: 'Add a 20-minute buffer; drivers reroute via the Ponneri bypass.' },
       { period: 'January (Pongal week)', scale: 'season', pattern: 'Factory shutdowns and heavy outbound family travel.', advice: 'Book 3–5 days ahead in both directions.' },
       { period: 'April–June', scale: 'season', pattern: 'Summer heat and college admission travel through Kavaraipettai.', advice: 'Prefer early-morning departures for long waits.' },
@@ -1602,7 +1602,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       { intent: 'Airport', sampleQuery: 'Gummidipoondi to Chennai airport taxi', coveredBy: 'Airport transfer section · Terminal comparison', covered: true },
       { intent: 'Industrial pickup', sampleQuery: 'SIPCOT Gummidipoondi cab to Chennai', coveredBy: 'Industrial ecosystem · Pickup zones', covered: true },
       { intent: 'Mode comparison', sampleQuery: 'Gummidipoondi to Chennai train or taxi', coveredBy: 'Taxi vs train vs bus comparison · Misconceptions', covered: true },
-      { intent: 'Night travel', sampleQuery: 'Late night cab Gummidipoondi to Chennai', coveredBy: 'Timeline · Night surcharge in fare breakdown', covered: true },
+      { intent: 'Night travel', sampleQuery: 'Late night cab Gummidipoondi to Chennai', coveredBy: 'Timeline · No night surcharge', covered: true },
       { intent: 'Port access', sampleQuery: 'Gummidipoondi to Kattupalli port taxi', coveredBy: 'Port decision tree · Entity definitions', covered: true },
       { intent: 'Corporate billing', sampleQuery: 'GST invoice taxi Gummidipoondi to Chennai', coveredBy: 'Corporate decision tree · Trust policies', covered: true },
       { intent: 'Nearby towns', sampleQuery: 'Kavaraipettai / Ponneri to Chennai cab', coveredBy: 'Nearby coverage', covered: true },
@@ -2395,7 +2395,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       {
         question: 'Is late-night Nellore to Chennai service available?',
         answer:
-          'Yes — 24×7. ₹400 night surcharge applies between 22:00 and 06:00 to cover the driver\'s overnight shift. Pre-book 12 hours ahead for guaranteed allocation.',
+          'Yes — 24×7. There is no night surcharge. Pre-book 12 hours ahead for guaranteed allocation.',
       },
     ],
     tldr:
@@ -2425,7 +2425,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         'Confirm exact pickup — Nellore city / Trunk Road hotel / Vedayapalem / Krishnapatnam Port / medical college.',
         'Share your flight number — flight monitoring is available for applicable pre-booked airport bookings.',
         'Leave 5 hours before international and 4.5 hours before domestic MAA departures.',
-        'For 22:00–06:00 pickups budget a flat ₹400 night surcharge.',
+        'There is no night surcharge for 22:00–06:00 pickups.',
         'Request a GST invoice at booking for corporate reimbursement (Nellore medical, port, industrial travel).',
         'Prefer UPI or cash to skip the 3.5% card gateway fee.',
       ],
@@ -2640,7 +2640,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       { metric: 'Nellore → Chennai run time', value: '3 hr 15 min – 3 hr 45 min', basis: 'observed' },
       { metric: 'Nellore → MAA terminal drive time', value: '3 hr 30 min – 4 hr', basis: 'observed' },
       { metric: 'Krishnapatnam Port additional time over city pickup', value: 'about 1 hour', basis: 'observed' },
-      { metric: 'Night surcharge window', value: '22:00–06:00, flat ₹400', basis: 'observed' },
+      { metric: 'Night surcharge window', value: 'None — quoted fare is final', basis: 'observed' },
       { metric: 'Booking confirmation time', value: '15–30 minutes', basis: 'approximate' },
     ],
     communityTips: [
@@ -2762,7 +2762,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         id: 'tree-night',
         persona: 'Night traveller',
         branches: [
-          { condition: 'your pickup is between 22:00 and 06:00', recommendation: 'budget the flat ₹400 night surcharge; the corridor runs fastest then.' },
+          { condition: 'your pickup is between 22:00 and 06:00', recommendation: 'no night surcharge applies; the corridor runs fastest then.' },
           { condition: 'you are booking at short notice after 22:00', recommendation: 'pre-book 12 hours ahead where possible for guaranteed allocation.' },
           { condition: 'you are a lone traveller at night', recommendation: 'confirm driver and vehicle details before departure.' },
         ],
@@ -2796,7 +2796,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       {
         misconception: 'Fares rise on the long Nellore corridor during peak hours.',
         correction:
-          'The corridor fare is flat and quoted at booking. Traffic and hour affect drive time, not the price; only the fixed night surcharge applies after 22:00.',
+          'The corridor fare is flat and quoted at booking. Traffic and hour affect drive time, not the price; there is no night surcharge.',
         evidenceRef: 'fp-flat-fare',
       },
     ],
@@ -2806,7 +2806,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       { period: '08:30–10:30', scale: 'hour', pattern: 'Chennai entry congestion at Madhavaram and Redhills.', advice: 'Add 45–60 minutes to the estimate.' },
       { period: '11:00–16:00', scale: 'hour', pattern: 'Predictable running with one comfort stop near Sullurupeta.', advice: 'Good window for business and hospital travel.' },
       { period: '17:30–20:30', scale: 'hour', pattern: 'Chennai evening peak.', advice: 'Avoid for airport departures; leave earlier or after 21:00.' },
-      { period: '22:00–03:00', scale: 'hour', pattern: 'Free-flowing highway; flat ₹400 night surcharge applies.', advice: 'Suited to red-eye international departures.' },
+      { period: '22:00–03:00', scale: 'hour', pattern: 'Free-flowing highway; no night surcharge.', advice: 'Suited to red-eye international departures.' },
       { period: 'October–December', scale: 'season', pattern: 'North-east monsoon slows the Nellore–Sullurupeta and Redhills stretches.', advice: 'Add a 30-minute buffer on airport runs.' },
       { period: 'Sankranti / Pongal week', scale: 'season', pattern: 'Heavy family travel in both directions across the border.', advice: 'Book three to five days ahead.' },
     ],
@@ -2959,7 +2959,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       {
         question: 'Is late-night Tada to Chennai service available?',
         answer:
-          'Yes — 24×7. ₹250 night surcharge applies between 22:00 and 06:00. Pre-book 8 hours ahead for guaranteed driver allocation.',
+          'Yes — 24×7. There is no night surcharge. Pre-book 8 hours ahead for guaranteed driver allocation.',
       },
     ],
     tldr:
@@ -2988,7 +2988,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       checklist: [
         'Note Tada pickup landmark (town, toll plaza or falls trekking base) at booking time.',
         'Share your flight number — flight monitoring is available for applicable pre-booked airport bookings.',
-        'For 22:00–06:00 pickups budget a flat ₹250 night surcharge.',
+        'There is no night surcharge for 22:00–06:00 pickups.',
         'Leave 3 hr 30 min before international and 2 hr 30 min before domestic MAA departures.',
         'Request a GST invoice at booking time for corporate reimbursement.',
         'For Tada Falls day-trip add-on request a 3-hr or 6-hr waiting package upfront.',
@@ -3214,7 +3214,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       { metric: 'Median Tada border clearance with e-permit', value: 'under 5 minutes', basis: 'observed' },
       { metric: 'Pre-dawn Tada → central Chennai run time', value: 'about 90 minutes', basis: 'observed' },
       { metric: 'Tada → MAA terminal drive time', value: '1 hr 55 min – 2 hr 10 min', basis: 'observed' },
-      { metric: 'Night surcharge window', value: '22:00–06:00, flat ₹250', basis: 'observed' },
+      { metric: 'Night surcharge window', value: 'None — quoted fare is final', basis: 'observed' },
       { metric: 'Booking confirmation time', value: '15–30 minutes', basis: 'approximate' },
     ],
     communityTips: [
@@ -3344,7 +3344,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         id: 'tree-night',
         persona: 'Night or shift traveller',
         branches: [
-          { condition: 'your pickup is between 22:00 and 06:00', recommendation: 'budget the flat ₹250 night surcharge; the corridor runs fastest then.' },
+          { condition: 'your pickup is between 22:00 and 06:00', recommendation: 'no night surcharge applies; the corridor runs fastest then.' },
           { condition: 'you finish a Sri City night shift near Tada', recommendation: 'book the return leg upfront — app cabs rarely accept this pickup after 22:00.' },
           { condition: 'you are a lone traveller at night', recommendation: 'confirm driver and vehicle details before departure.' },
         ],
@@ -3378,7 +3378,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       {
         misconception: 'Night travel from Tada costs double.',
         correction:
-          'A flat ₹250 night surcharge applies to pickups between 22:00 and 06:00. There is no multiplier and no surge at any hour.',
+          'There is no night surcharge, no multiplier and no surge at any hour.',
         evidenceRef: 'fp-night-surcharge',
       },
     ],
@@ -3388,7 +3388,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       { period: '08:00–10:30', scale: 'hour', pattern: 'Redhills–Madhavaram congestion on the Chennai approach.', advice: 'Add 30–45 minutes or depart earlier.' },
       { period: '11:00–16:00', scale: 'hour', pattern: 'Predictable highway running.', advice: 'Good window for meetings and hospital appointments.' },
       { period: '17:30–20:30', scale: 'hour', pattern: 'Chennai evening peak plus second-shift change.', advice: 'Avoid for airport departures.' },
-      { period: '22:00–04:00', scale: 'hour', pattern: 'Free-flowing highway; ₹250 night surcharge applies.', advice: 'Best for red-eye international departures.' },
+      { period: '22:00–04:00', scale: 'hour', pattern: 'Free-flowing highway; no night surcharge.', advice: 'Best for red-eye international departures.' },
       { period: 'November–February', scale: 'season', pattern: 'Tada Falls trekking season and weekend tourist load.', advice: 'Book weekend vehicles two days ahead.' },
       { period: 'October–December', scale: 'season', pattern: 'North-east monsoon slows the Redhills–Manali stretch.', advice: 'Add a 20-minute buffer to airport departures.' },
     ],

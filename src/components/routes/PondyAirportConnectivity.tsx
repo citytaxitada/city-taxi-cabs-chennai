@@ -69,7 +69,7 @@ const PondyAirportConnectivity = ({
           The all-inclusive fare for this airport transfer is{" "}
           <strong>₹3,200 for a sedan, ₹4,800 for an SUV and ₹5,500 for an Innova Crysta</strong>,
           including airport parking, toll and interstate permit — no extra charge for them. Flight tracking is complimentary and
-          a ₹250 night surcharge applies for pickups between 22:00 and 06:00.
+          there is no night surcharge.
         </p>
 
         <Card>

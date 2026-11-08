@@ -566,7 +566,7 @@ const facts: EvidenceFact[] = [
   },
   {
     id: 'fp-night-surcharge',
-    fact: 'A flat ₹250 night surcharge applies to pickups between 22:00 and 06:00.',
+    fact: 'There is no night surcharge; the quoted fare is final.',
     source: 'first-party',
     verified: true,
     reviewDate: '2026-08-01',

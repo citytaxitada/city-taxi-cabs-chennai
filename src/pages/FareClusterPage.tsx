@@ -163,8 +163,8 @@ const FareClusterPage = () => {
                 {fixedOneWay ? intro : (
                   <>
                     Transparent per-km fares for one-way and round-trip cabs from Chennai to {data.destination}.
-                    Sedan, SUV, Innova Crysta and Tempo Traveller — driver bata, GST and night charges shown
-                    up-front. {data.distanceKm} km · {data.driveHours} drive.
+                    Sedan, SUV, Innova Crysta and Tempo Traveller — driver bata and GST shown
+                    up-front, no night surcharge. {data.distanceKm} km · {data.driveHours} drive.
                   </>
                 )}
               </p>
@@ -236,7 +236,7 @@ const FareClusterPage = () => {
                   </>
                 ) : (
                   <>
-                    <li>• Driver bata: ₹{data.driverBata}/day · Night charge: ₹{data.nightCharge} (10 PM–6 AM)</li>
+                    <li>• Driver bata: ₹{data.driverBata}/day · No night surcharge</li>
                     <li>• Toll, parking, inter-state permit and GST extra at actuals</li>
                     <li>• Round-trip includes 1 day stay (additional ₹{data.driverBata}/day for multi-day)</li>
                   </>

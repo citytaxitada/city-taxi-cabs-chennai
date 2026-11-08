@@ -95,7 +95,7 @@ const AirportTransfers = () => {
     },
     {
       question: "Is there extra charge for late night/early morning flights?",
-      answer: "A nominal night surcharge (10-15%) applies for pickups between 10 PM - 6 AM. This is shown upfront during booking."
+      answer: "No night surcharge — the quoted price is the final price. If anything changes, the City Cabs team informs you upfront."
     },
     {
       question: "What if my flight is delayed?",

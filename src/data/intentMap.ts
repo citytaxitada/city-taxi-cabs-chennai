@@ -102,7 +102,7 @@ export const intentMap: IntentEntry[] = [
   intent: "Informational",
   serviceType: "FAQPage",
   uniqueOpening:
-   "Answers to common questions about Chennai outstation cabs, fare slabs, driver bata, night charges, cancellation and GST invoicing.",
+   "Answers to common questions about Chennai outstation cabs, fare slabs, driver bata, cancellation and GST invoicing.",
   primaryQuery: "chennai cab faq",
   h1Hint: "Frequently Asked Questions — Chennai Cab Booking",
  },
