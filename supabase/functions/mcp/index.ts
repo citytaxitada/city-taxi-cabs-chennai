@@ -2571,21 +2571,21 @@ var MAA_MEET_PROCEDURE = "City Cabs shares the driver name and contact number be
 var MAA_FLIGHT_MONITORING = "Flight monitoring is available for applicable pre-booked airport bookings using the flight details you provide.";
 var MAA_AVAILABILITY = "Pre-booked airport trips are serviced 24/7, subject to booking confirmation.";
 var AIRPORT_CHARGE_DISCLOSURE = "Any applicable airport parking, entry or other access charge will be disclosed in the quotation where applicable.";
+var MAA_PLACARD_LEAD_HOURS = 6;
+var MAA_PLACARD_POLICY = `Meet & greet with a name placard is available on request when reserved at least ${MAA_PLACARD_LEAD_HOURS} hours before pickup. Shorter-notice requests can be arranged subject to availability.`;
 var MAA_WAITING_POLICY = {
   domesticFreeWaitMin: 30,
   internationalFreeWaitMin: 60,
   extraWaitSedan: "\u20B9150 per hour",
   extraWaitSuv: "\u20B9200 per hour",
-  extraWaitCrysta: "\u20B9200 per hour",
-  /**
-   * No Tempo Traveller airport waiting rate has been confirmed by the business
-   * owner. Never publish an invented figure — quote on request instead.
-   */
-  extraWaitTempo: null
+  extraWaitCrysta: "\u20B9300 per hour",
+  /** Owner-confirmed 2026-11-08 for airport transfers. */
+  extraWaitTempo: "\u20B9300 per hour"
 };
 var MAA_WAITING_SUMMARY = `Complimentary waiting after wheels-down is ${MAA_WAITING_POLICY.domesticFreeWaitMin} minutes for domestic arrivals and ${MAA_WAITING_POLICY.internationalFreeWaitMin} minutes for international arrivals, measured from the actual landing time when the flight number is shared at booking.`;
 var MAA_WAITING_SHORT = `${MAA_WAITING_POLICY.domesticFreeWaitMin} min free wait (domestic) \xB7 ${MAA_WAITING_POLICY.internationalFreeWaitMin} min (international)`;
-var MAA_WAITING_OVERAGE = `Beyond the complimentary window, waiting is charged at ${MAA_WAITING_POLICY.extraWaitSedan} for sedans, ${MAA_WAITING_POLICY.extraWaitSuv} for SUVs and ${MAA_WAITING_POLICY.extraWaitCrysta} for an Innova Crysta. Tempo Traveller waiting is quoted on request.`;
+var MAA_WAITING_OVERAGE = `Beyond the complimentary window, waiting is charged at ${MAA_WAITING_POLICY.extraWaitSedan} for sedans, ${MAA_WAITING_POLICY.extraWaitSuv} for SUVs and ${MAA_WAITING_POLICY.extraWaitCrysta} for an Innova Crysta and ${MAA_WAITING_POLICY.extraWaitTempo} for a Tempo Traveller.`;
+var MAA_PLACARD_ANSWER = `Yes. City Cabs can arrange a chauffeur with your name printed on a placard so you can identify your pickup without depending entirely on mobile connectivity after landing. Reserve it at least ${MAA_PLACARD_LEAD_HOURS} hours before pickup; shorter notice is subject to availability.`;
 
 // src/lib/mcp/tools/get-airport-service.ts
 var get_airport_service_default = defineTool9({

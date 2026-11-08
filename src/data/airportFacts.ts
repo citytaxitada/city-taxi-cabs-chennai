@@ -72,6 +72,39 @@ export const AIRPORT_CHARGE_DISCLOSURE =
   'Any applicable airport parking, entry or other access charge will be disclosed in the quotation where applicable.';
 
 /**
+ * A — AAI Chennai Airport vehicle-access rule (tariff effective 11 October 2026).
+ * Never publish a specific parking amount; charges follow the current AAI tariff.
+ */
+export const MAA_ACCESS_TARIFF_EFFECTIVE = '2026-10-11';
+
+export const MAA_FREE_ACCESS_RULE =
+  'Under the AAI tariff effective 11 October 2026, the 10-minute free entry-to-exit period applies to private (whiteboard) vehicles for pickup or drop-off and to commercial (yellowboard) vehicles for drop-off only. It does not apply to commercial taxi pickups.';
+
+/** B — how City Cabs bills airport access per direction. */
+export const MAA_PICKUP_ACCESS_CHARGE =
+  'Airport pickup: airport parking/access and toll charges are extra at actuals as per the current AAI tariff, because the free 10-minute period does not cover commercial taxi pickups.';
+
+export const MAA_DROP_ACCESS_CHARGE =
+  'Airport drop-off: no airport access charge applies when the cab enters and exits within 10 minutes; any longer stay is charged at actuals as per the current AAI tariff.';
+
+/** B — meet & greet / placard lead time. Owner-confirmed 2026-11-08. */
+export const MAA_PLACARD_LEAD_HOURS = 6;
+export const MAA_PLACARD_POLICY =
+  `Meet & greet with a name placard is available on request when reserved at least ${MAA_PLACARD_LEAD_HOURS} hours before pickup. Shorter-notice requests can be arranged subject to availability.`;
+
+/** B — reservation details used to recommend a suitable vehicle. */
+export const MAA_RESERVATION_CHECKLIST = [
+  'Number of adults, children and infants',
+  'Pets travelling with you',
+  'Number of suitcases, with approximate size and weight',
+  'Additional or oversized baggage (golf bags, strollers, boxes)',
+  'Wheelchair or other mobility assistance needs',
+] as const;
+
+export const MAA_VEHICLE_FIT_RULE =
+  'Share these details at reservation. The appropriate vehicle is recommended and confirmed based on passenger composition, declared baggage and fleet availability.';
+
+/**
  * B — CANONICAL airport waiting policy. Owner-confirmed 2026-09-24.
  * This is the ONLY source for complimentary waiting durations anywhere on the
  * site (page copy, FAQs, schema, llms.txt, prerender, MCP). Never hard-code a
@@ -82,12 +115,9 @@ export const MAA_WAITING_POLICY = {
   internationalFreeWaitMin: 60,
   extraWaitSedan: '₹150 per hour',
   extraWaitSuv: '₹200 per hour',
-  extraWaitCrysta: '₹200 per hour',
-  /**
-   * No Tempo Traveller airport waiting rate has been confirmed by the business
-   * owner. Never publish an invented figure — quote on request instead.
-   */
-  extraWaitTempo: null,
+  extraWaitCrysta: '₹300 per hour',
+  /** Owner-confirmed 2026-11-08 for airport transfers. */
+  extraWaitTempo: '₹300 per hour',
 } as const;
 
 /** B — one-line canonical waiting sentence for prose and FAQs. */
@@ -100,7 +130,7 @@ export const MAA_WAITING_SHORT =
 
 /** B — waiting charge disclosure beyond the complimentary window. */
 export const MAA_WAITING_OVERAGE =
-  `Beyond the complimentary window, waiting is charged at ${MAA_WAITING_POLICY.extraWaitSedan} for sedans, ${MAA_WAITING_POLICY.extraWaitSuv} for SUVs and ${MAA_WAITING_POLICY.extraWaitCrysta} for an Innova Crysta. Tempo Traveller waiting is quoted on request.`;
+  `Beyond the complimentary window, waiting is charged at ${MAA_WAITING_POLICY.extraWaitSedan} for sedans, ${MAA_WAITING_POLICY.extraWaitSuv} for SUVs and ${MAA_WAITING_POLICY.extraWaitCrysta} for an Innova Crysta and ${MAA_WAITING_POLICY.extraWaitTempo} for a Tempo Traveller.`;
 
 /**
  * B — CANONICAL driver-details notification policy. Owner-confirmed 2026-09-24.
@@ -157,7 +187,7 @@ export const MAA_CONNECTIVITY_NOTE =
 
 /** B — name placard; the placard never grants vehicle access. */
 export const MAA_PLACARD_ANSWER =
-  'Yes. City Cabs can arrange a chauffeur with your name printed on a placard so you can identify your pickup without depending entirely on mobile connectivity after landing. Confirm the airport meeting arrangement in advance.';
+  `Yes. City Cabs can arrange a chauffeur with your name printed on a placard so you can identify your pickup without depending entirely on mobile connectivity after landing. Reserve it at least ${MAA_PLACARD_LEAD_HOURS} hours before pickup; shorter notice is subject to availability.`;
 
 export const MAA_PLACARD_NOTE =
   'The placard helps you identify your chauffeur; it does not change airport vehicle-access rules. The meeting point follows the confirmed airport pickup arrangement for your booking.';
@@ -185,4 +215,8 @@ export const MAA_WELCOME_CONFIRM_FIELDS = [
 
 /** Payment trust — only verified wording. No unimplemented surcharge. */
 export const MAA_PAYMENT_TRUST =
-  'Secure online payment powered by Razorpay (UPI, cards, netbanking and wallets), or pay the driver. No card surcharge is added to the quoted fare.';
+  'Secure online payment powered by Razorpay (UPI, cards, netbanking and wallets), or pay the driver. Payment terms for international cards are confirmed before payment.';
+
+/** B — advance communication for international travellers (no reliance on airport Wi-Fi). */
+export const MAA_INTL_COMMUNICATION =
+  'Driver name, contact number, vehicle details and written meeting instructions are shared by WhatsApp and SMS 60–90 minutes before pickup, or by 21:00 IST the previous evening for early-morning pickups. Save them before you fly: airport Wi-Fi needs an Indian mobile number, so do not rely on it alone.';
