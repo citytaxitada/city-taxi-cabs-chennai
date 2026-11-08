@@ -145,6 +145,33 @@ Disallow: /*?service=
 Disallow: /*?search=
 Disallow: /*?s=
 
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /auth
+Disallow: /reports
+Disallow: /*?pickup=
+Disallow: /*?drop=
+Disallow: /*?vehicle=
+Disallow: /*?service=
+Disallow: /*?search=
+Disallow: /*?s=
+
+User-agent: Claude-User
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /auth
+Disallow: /reports
+Disallow: /*?pickup=
+Disallow: /*?drop=
+Disallow: /*?vehicle=
+Disallow: /*?service=
+Disallow: /*?search=
+Disallow: /*?s=
+
+# Model-training crawler (separate business decision)
 User-agent: ClaudeBot
 Allow: /
 Disallow: /admin

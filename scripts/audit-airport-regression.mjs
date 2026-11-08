@@ -126,27 +126,75 @@ const distFiles = fs.existsSync(distDir)
 
 const targets = [...files, ...distFiles];
 const failures = [];
+const negativeSkips = [];
 
-for (const check of CHECKS) {
-  for (const abs of targets) {
-    const rel = path.relative(ROOT, abs);
-    if (SKIP_FILES.has(rel)) continue;
-    if (ALLOWLIST.some((re) => re.test(rel))) continue;
-    if (rel.includes('tailwind.config')) continue;
-    const content = fs.readFileSync(abs, 'utf8');
-    const lines = content.split('\n');
-    for (const re of check.patterns) {
-      lines.forEach((line, i) => {
+/**
+ * Negative-assertion context: the line DISCLAIMS a claim rather than making it.
+ *  - entries inside a `notClaimed: [ ... ]` array (MCP policy tools)
+ *  - "No … is claimed / is offered" disclaimers
+ *  - test-fixture lines that assert absence (`.not.toContain`, obsolete lists)
+ * Everything else — including production page copy — is still scanned.
+ */
+const NEGATION_LINE = /\bNo\b[^.]*\b(is|are)\s+(claimed|offered)\b/;
+const TEST_NEGATIVE_LINE = /(\.not\.to|obsolete|forbidden|banned)/i;
+const isTestFile = (rel) => /(^|[\\/])__tests__[\\/]|\.test\.(ts|tsx|mjs|js)$/.test(rel);
+
+export function scanContent(rel, content, checks = CHECKS) {
+  const hits = [];
+  const skipped = [];
+  const lines = content.split('\n');
+  let inNotClaimed = false;
+  lines.forEach((line, i) => {
+    if (/notClaimed\s*:\s*\[/.test(line)) inNotClaimed = true;
+    const negative =
+      inNotClaimed || NEGATION_LINE.test(line) || (isTestFile(rel) && TEST_NEGATIVE_LINE.test(line));
+    for (const check of checks) {
+      for (const re of check.patterns) {
         if (re.test(line)) {
-          failures.push({ check: check.id, name: check.name, file: rel, line: i + 1, text: line.trim().slice(0, 160) });
+          const rec = { check: check.id, name: check.name, file: rel, line: i + 1, text: line.trim().slice(0, 160) };
+          (negative ? skipped : hits).push(rec);
+          break;
         }
-      });
+      }
+    }
+    if (inNotClaimed && /\]/.test(line)) inNotClaimed = false;
+  });
+  return { hits, skipped };
+}
+
+// Self-test: genuine contradictions must still fail; disclaimers must not.
+{
+  const fixtures = [
+    ['src/pages/Fake.tsx', 'Our driver waits at the arrival gate with a name board.', true],
+    ['src/pages/Fake.tsx', 'We offer real-time flight tracking on every booking.', true],
+    ['src/pages/Fake.tsx', 'A standby fleet is parked at MAA.', true],
+    ['src/lib/mcp/tools/x.ts', 'notClaimed: [\n  "standby fleet",\n]', false],
+    ['src/lib/mcp/tools/x.ts', '"No guaranteed immediate dispatch or standby fleet is offered."', false],
+    ['src/lib/__tests__/x.test.ts', 'for (const obsolete of ["flag pole"]) {', false],
+    ['src/lib/__tests__/x.test.ts', 'const copy = "meet at the flag pole";', true],
+  ];
+  for (const [rel, text, shouldFail] of fixtures) {
+    const { hits } = scanContent(rel, text);
+    if ((hits.length > 0) !== shouldFail) {
+      console.error(`Self-test failed for ${rel}: "${text}" expected ${shouldFail ? 'a hit' : 'no hit'}`);
+      process.exit(2);
     }
   }
 }
 
+for (const abs of targets) {
+  const rel = path.relative(ROOT, abs);
+  if (SKIP_FILES.has(rel)) continue;
+  if (ALLOWLIST.some((re) => re.test(rel))) continue;
+  if (rel.includes('tailwind.config')) continue;
+  const { hits, skipped } = scanContent(rel, fs.readFileSync(abs, 'utf8'));
+  failures.push(...hits);
+  negativeSkips.push(...skipped);
+}
+
 console.log('Chennai Airport P0/P1 regression audit');
-console.log(`Scanned ${files.length} source files and ${distFiles.length} generated HTML files.\n`);
+console.log(`Scanned ${files.length} source files and ${distFiles.length} generated HTML files.`);
+console.log(`Self-test passed. ${negativeSkips.length} negative-assertion line(s) (disclaimers / test fixtures) not counted.\n`);
 
 const byCheck = new Map();
 for (const f of failures) byCheck.set(f.check, [...(byCheck.get(f.check) || []), f]);

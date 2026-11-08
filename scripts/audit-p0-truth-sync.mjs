@@ -224,13 +224,17 @@ requires('10. canonicalFacts pins Chennai Airport → Tirupati (160 km) and → 
 requires('11. airportFacts publishes hourly waiting overage rates', 'src/data/airportFacts.ts', [
   /extraWaitSedan: '₹150 per hour'/,
   /extraWaitSuv: '₹200 per hour'/,
-  /extraWaitCrysta: '₹200 per hour'/,
-  /extraWaitTempo: null/,
+  /extraWaitCrysta: '₹300 per hour'/,
+  /extraWaitTempo: '₹300 per hour'/,
 ]);
 
-banned('12. No obsolete airport waiting overage or Tempo waiting rate', [
+banned('12. No obsolete airport waiting overage, Tempo quote-on-request or ₹45/₹85 parking wording', [
   /₹100 per 30 minutes/,
-  /extraWaitTempo:\s*'/,
+  /extraWaitTempo:\s*null/,
+  /Tempo Traveller waiting is quoted on request/,
+  /extraWaitCrysta:\s*'₹200/,
+  /₹45 for (the )?(first|next) 10 min/i,
+  /₹85 (till|up to) 30 min/i,
 ]);
 
 // 13. Stale airport → Tirupati values --------------------------------------

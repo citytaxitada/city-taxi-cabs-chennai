@@ -18,7 +18,7 @@ import { buildGbpLocalBusiness } from "@/lib/gbpLocalBusiness";
 import { AIRPORT_ANSWERS, INTERNATIONAL_ARRIVAL_ANSWER, INTERNATIONAL_AIRPORT_FAQS } from "@/data/airportAnswers";
 import { serializeGraph } from "@/lib/schemaSerializer";
 import { PINNED_AIRPORT_ROUTES, pinnedAirportOffers } from "@/data/airportPinnedRoutes";
-import { MAA_WAITING_SUMMARY, MAA_WAITING_OVERAGE, MAA_PAYMENT_TRUST, MAA_PLACARD_ANSWER, AIRPORT_CHARGE_DISCLOSURE } from "@/data/airportFacts";
+import { MAA_WAITING_SUMMARY, MAA_WAITING_OVERAGE, MAA_PAYMENT_TRUST, MAA_PLACARD_ANSWER, AIRPORT_CHARGE_DISCLOSURE, MAA_FREE_ACCESS_RULE, MAA_PICKUP_ACCESS_CHARGE, MAA_DROP_ACCESS_CHARGE, MAA_PLACARD_POLICY, MAA_RESERVATION_CHECKLIST, MAA_VEHICLE_FIT_RULE, MAA_INTL_COMMUNICATION, MAA_TERMINAL_SUMMARY } from "@/data/airportFacts";
 import { AIRPORT_SLABS } from "@/lib/pricing";
 import { CANCELLATION_SUMMARY } from "@/data/cancellationPolicy";
 import { HotelTransferPanel } from "@/components/airport/HotelTransferPanel";
@@ -112,6 +112,10 @@ const AirportTransfers = () => {
     {
       question: "Do you offer meet & greet service at Chennai Airport?",
       answer: "Yes! For pre-booked cab pickup, follow the current airport pickup instructions provided for West MLCP (terminals are connected to West MLCP and cab service counters are near its ground-floor entrance); AAI permits taxi/cab Arrival-Kerb pickup for PRM and Senior Citizen passengers, subject to airport procedures. " + MAA_PLACARD_ANSWER
+    },
+    {
+      question: "Are airport parking or toll charges extra?",
+      answer: `${MAA_PICKUP_ACCESS_CHARGE} ${MAA_DROP_ACCESS_CHARGE}`
     },
     {
       question: "What payment methods are accepted?",
@@ -456,6 +460,32 @@ const AirportTransfers = () => {
             <p className="text-sm text-muted-foreground mt-2">
               Book online, call <a className="underline" href="tel:+918428297982">+91 84282 97982</a> or message us on WhatsApp.
             </p>
+          </div>
+        </section>
+
+        {/* Pickup vs drop facts — citation-ready summary */}
+        <section className="py-12 bg-muted/30" aria-labelledby="maa-pickup-drop-heading">
+          <div className="container mx-auto px-4 max-w-4xl">
+            <h2 id="maa-pickup-drop-heading" className="text-2xl font-bold mb-4">Airport Pickup vs Airport Drop at MAA: Key Facts</h2>
+            <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+              <li>{MAA_TERMINAL_SUMMARY}</li>
+              <li>Airport pickup meeting point: West MLCP, following current AAI pickup instructions.</li>
+              <li>{MAA_WAITING_SUMMARY}</li>
+              <li>{MAA_WAITING_OVERAGE}</li>
+              <li>{MAA_PICKUP_ACCESS_CHARGE}</li>
+              <li>{MAA_DROP_ACCESS_CHARGE}</li>
+              <li>{MAA_FREE_ACCESS_RULE}</li>
+              <li>{MAA_PLACARD_POLICY}</li>
+            </ul>
+            <h3 className="text-lg font-semibold mt-6 mb-2 text-foreground">Flying in from abroad? Book your airport taxi before you travel</h3>
+            <p className="text-muted-foreground">Picture landing at Terminal 2 after a long flight from Dubai or Singapore, with no Indian SIM yet. If you booked a private car with driver for pickup from the airport before leaving home, you already have the driver's name, number and meeting instructions. {MAA_INTL_COMMUNICATION}</p>
+            <h3 className="text-lg font-semibold mt-6 mb-2 text-foreground">What to tell us when you reserve</h3>
+            <ul className="list-disc pl-6 space-y-1 text-muted-foreground">
+              {MAA_RESERVATION_CHECKLIST.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+            <p className="text-muted-foreground mt-2">{MAA_VEHICLE_FIT_RULE}</p>
+            <p className="text-muted-foreground mt-4">Leaving the city for a flight? See <Link to="/chennai-airport-drop-taxi" className="text-primary underline">Chennai Airport drop taxi</Link> for early-morning and midnight departures.</p>
+            <div className="mt-4"><Button asChild><a href="/#booking">Reserve your airport taxi</a></Button></div>
           </div>
         </section>
 

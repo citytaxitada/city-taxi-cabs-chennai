@@ -5,6 +5,10 @@ import { SRI_CITY_AIRPORT_FACTS, SRI_CITY_AIRPORT_TIME_ANSWER } from "./sriCityA
 // Patch B (Plan v1) — June 2026.
 
 import { sriCityNelloreLeg } from "./clusterLegFacts";
+import { AIRPORT_SLABS } from "@/lib/pricing";
+
+const airportSlabFare = (v: "sedan" | "suv", km: number) =>
+  (AIRPORT_SLABS[v].find((s) => km <= s.maxKm) ?? AIRPORT_SLABS[v][AIRPORT_SLABS[v].length - 1]).price;
 
 export type DistanceRow = { from: string; to: string; distance: string; drive: string; sedan: string; suv: string };
 export type FaqRow = { q: string; a: string };
@@ -84,28 +88,39 @@ export const sullurupetaIntent: ClusterIntent = {
   ],
 };
 
+// Airport rows derive fares from the canonical AIRPORT_SLABS so this table can
+// never publish a price that differs from the booking quote.
+const airportRow = (from: string, km: number, drive: string): DistanceRow => ({
+  from,
+  to: "Chennai Airport",
+  distance: `${km} km`,
+  drive,
+  sedan: `₹${airportSlabFare("sedan", km).toLocaleString("en-IN")}`,
+  suv: `₹${airportSlabFare("suv", km).toLocaleString("en-IN")}`,
+});
+
 export const airportIntent: ClusterIntent = {
   heading: "Chennai Airport (MAA) — Distance & Fare from Every Locality",
   intro:
-    "Chennai International Airport (MAA) sits in Meenambakkam, 21 km south-west of T.Nagar. Below is the live distance-and-fare matrix used by City Cabs Chennai for 24/7 metered airport pickup and drop from every major locality — Velachery, Porur, Chromepet, Pallikaranai, Thiruvanmiyur, Sholinganallur, OMR, T.Nagar, Anna Nagar and ECR — with flight tracking and 30 minutes of complimentary waiting for domestic arrivals and 60 minutes for international arrivals.",
+    "Chennai International Airport (MAA) sits in Meenambakkam, 21 km south-west of T.Nagar. Below are the fixed distance-slab fares City Cabs Chennai uses for pre-booked airport pickup and drop from major localities, with 30 minutes of complimentary waiting for domestic arrivals and 60 minutes for international arrivals.",
   distanceRows: [
-    { from: "Velachery", to: "Chennai Airport", distance: "14 km", drive: "30 min", sedan: "₹650", suv: "₹950" },
-    { from: "Porur", to: "Chennai Airport", distance: "18 km", drive: "35 min", sedan: "₹750", suv: "₹1,100" },
-    { from: "Chromepet", to: "Chennai Airport", distance: "9 km", drive: "20 min", sedan: "₹550", suv: "₹900" },
-    { from: "Pallikaranai", to: "Chennai Airport", distance: "16 km", drive: "35 min", sedan: "₹700", suv: "₹1,050" },
-    { from: "Thiruvanmiyur", to: "Chennai Airport", distance: "18 km", drive: "40 min", sedan: "₹750", suv: "₹1,100" },
-    { from: "Sholinganallur", to: "Chennai Airport", distance: "22 km", drive: "45 min", sedan: "₹850", suv: "₹1,250" },
-    { from: "OMR (Siruseri)", to: "Chennai Airport", distance: "32 km", drive: "55 min", sedan: "₹1,150", suv: "₹1,700" },
-    { from: "T.Nagar", to: "Chennai Airport", distance: "16 km", drive: "30 min", sedan: "₹700", suv: "₹1,050" },
-    { from: "Anna Nagar", to: "Chennai Airport", distance: "19 km", drive: "40 min", sedan: "₹800", suv: "₹1,200" },
-    { from: "Adyar", to: "Chennai Airport", distance: "15 km", drive: "30 min", sedan: "₹650", suv: "₹950" },
+    airportRow("Velachery", 14, "30 min"),
+    airportRow("Porur", 18, "35 min"),
+    airportRow("Chromepet", 9, "20 min"),
+    airportRow("Pallikaranai", 16, "35 min"),
+    airportRow("Thiruvanmiyur", 18, "40 min"),
+    airportRow("Sholinganallur", 22, "45 min"),
+    airportRow("OMR (Siruseri)", 32, "55 min"),
+    airportRow("T.Nagar", 16, "30 min"),
+    airportRow("Anna Nagar", 19, "40 min"),
+    airportRow("Adyar", 15, "30 min"),
   ],
   faqs: [
-    { q: "What is the Velachery to Chennai Airport distance?", a: "Velachery to Chennai Airport (MAA) is 14 km via 100ft Road and GST Road — 25–35 minutes by cab. Sedan fixed fare ₹650, SUV ₹950, toll and parking included." },
-    { q: "What is the Porur to Chennai Airport distance and taxi fare?", a: "Porur to MAA airport is 18 km via Mount-Poonamallee Road and GST Road, 30–40 minutes. Sedan ₹750, SUV ₹1,100. Doorstep pickup 24/7." },
-    { q: "How much is a city airport taxi in Chennai?", a: "City Cabs Chennai airport taxi minimum is ₹800 sedan / ₹1,500 SUV for the first 12 km, then ₹15/km sedan and ₹22/km SUV. Most city-area drops fall in the ₹550–₹1,200 sedan range." },
-    { q: "Chromepet to airport distance?", a: "Chromepet to Chennai Airport is just 9 km / 20 minutes — the closest GST-Road suburb. Sedan ₹550, SUV ₹900, with a ₹150 night surcharge between 10 PM and 6 AM." },
-    { q: "Sholinganallur and OMR to airport?", a: "Sholinganallur to MAA is 22 km (₹850 sedan); Siruseri/Navalur on OMR 28–32 km (₹1,050–₹1,150 sedan). Pre-book early-morning international departures with flight tracking." },
-    { q: "Can I get a cab from Chennai airport at any hour?", a: "Pre-booked airport trips are serviced 24/7, subject to booking confirmation. WhatsApp +91 84282 97982 with your flight details and a verified sedan or SUV is assigned once the booking is confirmed." },
+    { q: "What is the Velachery to Chennai Airport distance?", a: `Velachery to Chennai Airport (MAA) is about 14 km via 100ft Road and GST Road — 25–35 minutes by cab. Fixed airport fare: sedan ₹${airportSlabFare("sedan", 14).toLocaleString("en-IN")}, SUV ₹${airportSlabFare("suv", 14).toLocaleString("en-IN")}.` },
+    { q: "What is the Porur to Chennai Airport distance and taxi fare?", a: `Porur to MAA is about 18 km via Mount-Poonamallee Road, 30–40 minutes. Sedan ₹${airportSlabFare("sedan", 18).toLocaleString("en-IN")}, SUV ₹${airportSlabFare("suv", 18).toLocaleString("en-IN")}. Pre-booked doorstep pickup 24/7, subject to confirmation.` },
+    { q: "How much is a city airport taxi in Chennai?", a: "Chennai airport transfers use fixed distance slabs: sedan ₹800 up to 15 km and ₹1,000 up to 20 km; SUV ₹1,500 up to 15 km. Longer distances use the next published slab, shown in your quote before booking." },
+    { q: "Chromepet to airport distance?", a: `Chromepet to Chennai Airport is about 9 km / 20 minutes — the closest GST-Road suburb. Sedan ₹${airportSlabFare("sedan", 9).toLocaleString("en-IN")}, SUV ₹${airportSlabFare("suv", 9).toLocaleString("en-IN")} (minimum airport slab).` },
+    { q: "Sholinganallur and OMR to airport?", a: `Sholinganallur to MAA is about 22 km (sedan ₹${airportSlabFare("sedan", 22).toLocaleString("en-IN")}); Siruseri on OMR about 32 km (sedan ₹${airportSlabFare("sedan", 32).toLocaleString("en-IN")}). Pre-book early-morning departures.` },
+    { q: "Can I get a cab from Chennai airport at any hour?", a: "Pre-booked airport trips are serviced 24/7, subject to booking confirmation. WhatsApp +91 84282 97982 with your flight details; a suitable sedan or SUV is confirmed once the booking is confirmed." },
   ],
 };

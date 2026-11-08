@@ -878,6 +878,14 @@ export function prerenderPlugin() {
        ...STATIC_PAGE_META['/airport-transfers'],
        answers: [
         { heading: 'Arriving in Chennai from abroad?', answer: aa.INTERNATIONAL_ARRIVAL_ANSWER },
+        ...await (async () => {
+         const af = await ssrServer.ssrLoadModule('/src/data/airportFacts.ts');
+         return [{
+          heading: 'Airport Pickup vs Airport Drop at MAA: Key Facts',
+          answer: af.MAA_TERMINAL_SUMMARY,
+          points: [af.MAA_WAITING_SUMMARY, af.MAA_WAITING_OVERAGE, af.MAA_PICKUP_ACCESS_CHARGE, af.MAA_DROP_ACCESS_CHARGE, af.MAA_FREE_ACCESS_RULE, af.MAA_PLACARD_POLICY, af.MAA_INTL_COMMUNICATION, ...af.MAA_RESERVATION_CHECKLIST, af.MAA_VEHICLE_FIT_RULE],
+         }];
+        })(),
         ...aa.AIRPORT_ANSWERS.map(a => ({ heading: a.heading, answer: a.answer, points: a.points })),
         { heading: 'Popular Hotel Transfers from Chennai MAA Airport', answer: 'Choose your hotel and the booking form opens with the airport and hotel filled in; the fare is calculated from the actual road route for your direction. Hotels listed are popular destinations, not partners of City Cabs.', points: (await ssrServer.ssrLoadModule('/src/data/chennaiHotels.ts')).CHENNAI_HOTELS.map(h => `${h.name} — ${h.area}, Chennai`) },
         { heading: 'International and special-assistance arrival questions', answer: 'Direct answers for travellers arriving at Chennai Airport (MAA):', points: aa.INTERNATIONAL_AIRPORT_FAQS.map(f => `${f.question} ${f.answer}`) },

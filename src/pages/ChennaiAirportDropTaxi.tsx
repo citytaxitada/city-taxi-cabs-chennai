@@ -11,6 +11,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Plane, Phone, Shield, Clock, MapPin, CheckCircle, Star, Car } from "lucide-react";
 import { buildGbpLocalBusiness } from "@/lib/gbpLocalBusiness";
 import { serializeGraph } from "@/lib/schemaSerializer";
+import { MAA_DROP_ACCESS_CHARGE, MAA_FREE_ACCESS_RULE, MAA_RESERVATION_CHECKLIST, MAA_VEHICLE_FIT_RULE } from "@/data/airportFacts";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -23,8 +24,9 @@ const ChennaiAirportDropTaxi = () => {
 
   const faqs = [
     { question: "How much does a Chennai Airport drop taxi cost?", answer: "Airport drop fares follow fixed distance slabs: sedan ₹800 up to 15 km and ₹1,000 up to 20 km, SUV from ₹1,500. Longer distances use the next published slab, shown in your quote before booking. No surge pricing." },
-    { question: "Will the driver track my flight for airport drop?", answer: "For drops, we monitor traffic and ETAs in real time, advise the optimal departure window, and send live driver-tracking links so you always know your ride is on the way before you leave home." },
-    { question: "How early should I book the airport drop taxi?", answer: "Book at least 4 hours in advance for guaranteed allocation. Same-day bookings are usually confirmed within 15 minutes during off-peak hours. For 3-7 AM drops, reserve the previous night." },
+    { question: "When should I leave home for my flight?", answer: "Share your flight time when you book and we suggest a pickup time with a traffic buffer. As a guide, reach MAA about 2 hours before a domestic departure and 3 hours before an international departure." },
+    { question: "How early should I book the airport drop taxi?", answer: "Book as early as you can — ideally the day before. For early-morning and midnight departures, reserve the previous evening. Same-day requests are accepted subject to availability." },
+    { question: "Is there an airport parking charge on a drop?", answer: `${MAA_DROP_ACCESS_CHARGE} ${MAA_FREE_ACCESS_RULE}` },
     { question: "Which Chennai airport terminals do you serve?", answer: "We drop at MAA Terminal 1 and Terminal 4 (domestic) and Terminal 2, the Anna International Terminal (international). Inform terminal number while booking — drivers know all entry roads." },
     { question: "When are driver and vehicle details shared?", answer: "Driver and vehicle details are shared before pickup after the booking is confirmed." },
     { question: "Can I get a tax invoice for corporate airport drop?", answer: "Yes. GST invoices available on request." },
@@ -134,6 +136,22 @@ const ChennaiAirportDropTaxi = () => {
                 <p>Missing a flight because the cab arrived late is every traveller's nightmare. Our Chennai Airport drop taxi service is engineered to eliminate that risk. Each MAA drop booking is confirmed in advance and driver and vehicle details are shared before pickup. We coordinate departures with terminal-wise traffic patterns — drops to Terminal 2, the Anna International Terminal, leave a buffer for immigration and security queues, while Terminal 1 and Terminal 4 domestic drops account for forecourt congestion.</p>
                 <p>Fixed zone-based pricing is the second pillar of our service. Whether you're flying from Anna Nagar, OMR, Tambaram or Tiruvallur, you see the exact distance-slab fare upfront — sedan from ₹800 up to 15 km and ₹1,000 up to 20 km. There is no surge multiplier, no peak-hour gouging, no per-minute waiting clock. Night surcharge of 10% applies between 10 PM and 6 AM — that's it. GST invoices available on request.</p>
                 <p>For a 3–6 AM pre-dawn airport drop, book and confirm the pickup in advance. 24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support.</p>
+              </div>
+            </div>
+          </section>
+
+          <section className="py-12 bg-background">
+            <div className="container mx-auto px-4 max-w-4xl">
+              <h2 className="text-2xl md:text-3xl font-bold mb-6">Planning an Early-Morning or Midnight Airport Drop</h2>
+              <div className="space-y-4 text-muted-foreground leading-relaxed">
+                <p>A family in Velachery with a 5:40 AM flight to Delhi books their airport drop the evening before. They share the flight time, and we suggest a pickup with a traffic buffer. The driver name, number and vehicle details arrive by 21:00 IST that night, so nobody has to wait up for a confirmation. That is how an early morning taxi service to Chennai Airport should work: booked online in advance, confirmed, and on time.</p>
+                <p>Midnight taxi bookings for airport transfers follow the same process. At MAA the cab drops you at the departure ramp for Terminal 1, Terminal 4 or Terminal 2. {MAA_DROP_ACCESS_CHARGE}</p>
+                <p className="font-medium text-foreground">When you book, tell us:</p>
+                <ul className="list-disc pl-6 space-y-1">
+                  {MAA_RESERVATION_CHECKLIST.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+                <p>{MAA_VEHICLE_FIT_RULE}</p>
+                <p>Arriving instead of departing? See <Link to="/airport-transfers" className="text-primary underline">Chennai Airport pickup and transfers</Link>. Travelling to another city one way? See <Link to="/drop-taxi-chennai" className="text-primary underline">outstation drop taxi</Link>.</p>
               </div>
             </div>
           </section>
