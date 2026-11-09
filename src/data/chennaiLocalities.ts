@@ -361,7 +361,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
       { destination: "Nellore", distance: "180 km", fare: "₹4,300" }
     ],
     faqs: [
-      { question: "Can I book a cab from Tondiarpet to Tirupati?", answer: "Yes, one-way sedan fare from Tondiarpet to Tirupati is ₹3,300-3,800. Book 24 hours in advance for guaranteed availability." },
+      { question: "Can I book a cab from Tondiarpet to Tirupati?", answer: "Yes, one-way sedan fare from Tondiarpet to Tirupati is ₹3,500. Book 24 hours in advance for guaranteed availability." },
       { question: "Are airport cabs available from Tondiarpet?", answer: "Yes, airport transfer from Tondiarpet costs ₹800-1,000. Pre-book for early morning flights." },
       { question: "What is the best route from Tondiarpet to outstation destinations?", answer: "Via Ponneri-Tada route for Tirupati/Nellore. City Cabs drivers know the fastest routes avoiding traffic." }
     ],
