@@ -332,7 +332,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
       { destination: "Vellore", distance: "140 km", fare: "₹2,900" }
     ],
     faqs: [
-      { question: "How to book a cab from Perambur to Tirupati?", answer: "Call +91 8428297982 or book online. Perambur to Tirupati sedan fare is ₹3,200-3,800. Early morning pickup available for darshan." },
+      { question: "How to book a cab from Perambur to Tirupati?", answer: "Call +91 8428297982 or book online. Perambur to Tirupati sedan fare is ₹3,500. Early morning pickup available for darshan." },
       { question: "Are cabs available from ICF Colony Perambur?", answer: "Yes, City Cabs provides doorstep pickup from ICF Colony and all Perambur areas. 24/7 service available." },
       { question: "What is the taxi fare from Perambur to Chennai Airport?", answer: "Airport transfer from Perambur costs ₹700-900 for sedan. Journey takes 45-60 minutes depending on traffic." }
     ],
@@ -361,7 +361,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
       { destination: "Nellore", distance: "180 km", fare: "₹4,300" }
     ],
     faqs: [
-      { question: "Can I book a cab from Tondiarpet to Tirupati?", answer: "Yes, one-way sedan fare from Tondiarpet to Tirupati is ₹3,300-3,800. Book 24 hours in advance for guaranteed availability." },
+      { question: "Can I book a cab from Tondiarpet to Tirupati?", answer: "Yes, one-way sedan fare from Tondiarpet to Tirupati is ₹3,500. Book 24 hours in advance for guaranteed availability." },
       { question: "Are airport cabs available from Tondiarpet?", answer: "Yes, airport transfer from Tondiarpet costs ₹800-1,000. Pre-book for early morning flights." },
       { question: "What is the best route from Tondiarpet to outstation destinations?", answer: "Via Ponneri-Tada route for Tirupati/Nellore. City Cabs drivers know the fastest routes avoiding traffic." }
     ],
@@ -392,7 +392,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     faqs: [
       { question: "Are cabs available from Chennai Port Royapuram?", answer: "Yes, City Cabs serves Chennai Port area 24/7. Pickup from port gates for outstation and airport travel." },
       { question: "What is the fare from Royapuram to Chennai Central?", answer: "Just ₹200-300 for local transfer. Quick 15-20 minute ride to Chennai Central MGR Railway Station." },
-      { question: "Can I book a cab from Royapuram for Tirupati pilgrimage?", answer: "Yes, one-way fare ₹3,200-3,700. Round trip packages also available with temple darshan time included." }
+      { question: "Can I book a cab from Royapuram for Tirupati pilgrimage?", answer: "Yes, one-way fare ₹3,500. Round trip packages also available with temple darshan time included." }
     ],
     latitude: 13.1100,
     longitude: 80.2920,
@@ -420,7 +420,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     ],
     faqs: [
       { question: "Are cabs available from Ennore Port area?", answer: "Yes, City Cabs serves Ennore Port, thermal plants, and industrial areas 24/7. Shift drop and pickup available." },
-      { question: "What is the taxi fare from Ennore to Tirupati?", answer: "Sedan fare ₹3,000-3,500. Ennore has excellent highway access to Tirupati via Ponneri." },
+      { question: "What is the taxi fare from Ennore to Tirupati?", answer: "Sedan one-way fare ₹3,500. Ennore has excellent highway access to Tirupati via Ponneri." },
       { question: "Can I book a cab from Ennore to Pulicat Lake?", answer: "Yes, day trip to Pulicat Lake starts at ₹1,500. Perfect for bird watching and boating." }
     ],
     latitude: 13.2142,
@@ -448,7 +448,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
       { destination: "Bangalore", distance: "330 km", fare: "₹6,500" }
     ],
     faqs: [
-      { question: "How to book a cab from Kolathur to Tirupati?", answer: "Call +91 8428297982 or book online. Kolathur to Tirupati sedan fare is ₹3,400-3,900. Doorstep pickup available." },
+      { question: "How to book a cab from Kolathur to Tirupati?", answer: "Call +91 8428297982 or book online. Kolathur to Tirupati sedan one-way fare is ₹3,500. Doorstep pickup available." },
       { question: "Are cabs available from Retteri Junction?", answer: "Yes, City Cabs serves Retteri, Villivakkam, and all Kolathur areas. 24/7 booking available." },
       { question: "What is the airport taxi fare from Kolathur?", answer: "Chennai Airport transfer from Kolathur costs ₹700-900. Takes 40-50 minutes via Chennai Bypass." }
     ],
@@ -684,7 +684,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
       { destination: "Pondicherry", distance: "155 km", fare: "₹3,200" }
     ],
     faqs: [
-      { question: "Can I book a cab from Mylapore to Tirupati?", answer: "Yes, one-way sedan fare ₹3,400-3,900. Early morning pickup available for darshan." },
+      { question: "Can I book a cab from Mylapore to Tirupati?", answer: "Yes, one-way sedan fare ₹3,500. Early morning pickup available for darshan." },
       { question: "Are cabs available near Kapaleeshwarar Temple?", answer: "Yes, City Cabs serves all Mylapore areas 24/7. Temple vicinity pickup available." },
       { question: "What is the airport taxi fare from Mylapore?", answer: "Airport transfer ₹550-700. Takes 30-40 minutes via Adyar." }
     ],
@@ -862,7 +862,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     faqs: [
       { question: "Are cabs available from K.K. Nagar 100 Feet Road?", answer: "Yes, City Cabs serves all K.K. Nagar areas 24/7. Pickup from 100 Feet Road, Anna Arch, and all streets." },
       { question: "What is the airport fare from K.K. Nagar?", answer: "Airport transfer ₹400-550. Quick 20-25 minute ride via Guindy." },
-      { question: "Can I book a round trip to Tirupati from K.K. Nagar?", answer: "Yes, round trip packages available with darshan time. Sedan ₹6,500-7,500, SUV ₹9,500-11,000." }
+      { question: "Can I book a round trip to Tirupati from K.K. Nagar?", answer: "Yes, round trip packages available with darshan time. Sedan (Dzire/Aura/Etios) one-day round-trip darshan package from ₹7,400; one-way drop from ₹3,500." }
     ],
     latitude: 13.0333,
     longitude: 80.2000,
@@ -891,7 +891,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     faqs: [
       { question: "How to book a cab from Mogappair to Chennai Airport?", answer: "Call +91 8428297982. Airport transfer ₹650-800. Takes 35-45 minutes via Chennai Bypass." },
       { question: "Are cabs available from Mogappair Golden Flats?", answer: "Yes, doorstep pickup from Golden Flats and all Mogappair areas 24/7." },
-      { question: "What is the taxi fare from Mogappair to Tirupati?", answer: "One-way sedan fare ₹3,300-3,800. Early morning pickup available for darshan." }
+      { question: "What is the taxi fare from Mogappair to Tirupati?", answer: "One-way sedan fare ₹3,500. Early morning pickup available for darshan." }
     ],
     latitude: 13.0833,
     longitude: 80.1750,

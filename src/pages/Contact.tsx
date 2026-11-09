@@ -55,7 +55,7 @@ const contactFaqs = [
  },
  {
   question: "What is the one-way fare from Chennai Airport to popular destinations?",
-  answer: "One-way drop fares from Chennai Airport (MAA): To T Nagar/Anna Nagar: ₹800-1000 (Sedan), To OMR/Velachery: ₹700-900, To Pondicherry: ₹3000-3300, To Tirupati: ₹3500-4200, To Bangalore: ₹6300-7000. Fares include fuel and driver charges. Toll, permit and parking are extra; there is no night surcharge. SUVs cost approximately 40% more. Get exact quotes by sharing your pickup and drop locations."
+  answer: "One-way drop fares from Chennai Airport (MAA): To T Nagar/Anna Nagar: ₹800-1000 (Sedan), To OMR/Velachery: ₹700-900, To Pondicherry: ₹3000-3300, To Tirupati: ₹3,500, To Bangalore: ₹6300-7000. Fares include fuel and driver charges. Toll, permit and parking are extra; there is no night surcharge. SUVs cost approximately 40% more. Get exact quotes by sharing your pickup and drop locations."
  },
  {
   question: "Do you provide airport transfers for both domestic and international terminals?",
