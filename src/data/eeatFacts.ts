@@ -79,7 +79,7 @@ export const eeatFacts: EEATFacts = {
     `${MAA_WAITING_POLICY.domesticFreeWaitMin}-minute complimentary waiting after wheels-down (domestic) and ${MAA_WAITING_POLICY.internationalFreeWaitMin}-minute (international)`,
     "Driver meets you following the current airport pickup instructions for West MLCP with a name board on request; PRM and senior-citizen passengers may be picked up at the arrival kerb",
     DRIVER_DETAILS_SUMMARY,
-    "GST tax invoice auto-emailed within 30 minutes of trip completion",
+    "GST invoices are generated upon request",
   ],
   lastReviewed: new Date().toISOString().slice(0, 10),
 };

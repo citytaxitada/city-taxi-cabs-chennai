@@ -48,9 +48,9 @@ const priorityRoutes = [
   },
   {
     from: "Chennai",
-    to: "Sri City",
+    to: "Sri City Tada",
     slug: "/sri-city-corporate-cab",
-    distance: "",
+    distance: "90 km",
     duration: "about 2 hours",
     fareFrom: "₹3,000",
     badge: "Corporate Hub",
