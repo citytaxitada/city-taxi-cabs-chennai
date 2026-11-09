@@ -289,7 +289,7 @@ export const routeDetails: RouteDetail[] = [
         }
       ],
       estimatedFares: [
-        { vehicleType: "Sedan", fare: "₹3,500 - ₹4,200" },
+        { vehicleType: "Sedan", fare: "₹3,500" },
         { vehicleType: "SUV", fare: "₹5,800" },
         { vehicleType: "Maxi Cab", fare: "₹15,700 - ₹18,500" }
       ],

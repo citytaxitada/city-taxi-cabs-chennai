@@ -235,7 +235,7 @@ var allRoutes = [
     distanceDisplay: "160 km",
     duration: "3 hours",
     destinationType: "pilgrimage",
-    sedanFare: { min: 3500, max: 4200 },
+    sedanFare: { min: 3500, max: 3500 },
     suvFare: { min: 5800, max: 5800 },
     maxiCabFare: { min: 15700, max: 18500 },
     hasDetailedInfo: true

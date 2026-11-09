@@ -85,7 +85,7 @@ export const blogPosts: BlogPost[] = [
     id: 'tirupati',
     body: [
      'At 160 km (3 hours) on the GST/NH16 corridor, Tirupati is the most-booked single-day religious trip from Chennai. The Tirumala temple is reached by a 22-km uphill drive from Tirupati town (additional 45 minutes). Most pilgrims book ₹300 SeegHra Darshan online tickets and aim for the 4 AM darshan slot.',
-     'Cab packages typically include Chennai pickup at midnight, Tirumala darshan by morning, and return by evening (16-18 hour day). Sedan package ₹4,500–₹5,500, SUV ₹6,500–₹7,500. Book a vehicle with experienced ghat-driving chauffeurs — the Tirumala ghat road has 24 hairpin bends.',
+     'Cab packages typically include Chennai pickup at midnight, Tirumala darshan by morning, and return by evening (16-18 hour day). One-way drop from ₹3,500 (Sedan); Sedan (Dzire/Aura/Etios) one-day round-trip darshan package from ₹7,400; SUV and Tempo Traveller packages quoted on request. Book a vehicle with experienced ghat-driving chauffeurs — the Tirumala ghat road has 24 hairpin bends.',
     ],
    },
    {
@@ -150,7 +150,7 @@ export const blogPosts: BlogPost[] = [
    { question: 'Which is the best weekend trip from Chennai?', answer: 'Pondicherry (150 km via ECR, ~3.5h) is consistently the top-rated weekend trip thanks to its French Quarter, Promenade, Auroville, and excellent food scene. 2 days/1 night is ideal.' },
    { question: 'How much does a Chennai to Pondicherry cab cost?', answer: 'One-way drop fare from City Cabs Chennai is ₹3,200 for a sedan, ₹4,800 for an SUV, ₹5,500 for an Innova Crysta and ₹11,600 for a 12-seater Tempo Traveller. 1-day round trip: Sedan ₹5,680 (up to 300 km, extra km ₹14/km) or SUV ₹8,000 (up to 300 km, extra km ₹18/km), all charges included.' },
    { question: 'Which hill station is closest to Chennai?', answer: 'Yelagiri at 235 km (4h) is the closest true hill station with year-round cool weather. Yercaud and Kolli Hills are at 360 km. Ooty and Kodaikanal are longer 8–9 hour drives.' },
-   { question: 'Can I visit Tirupati in one day from Chennai?', answer: 'Yes. Most pilgrims book a midnight pickup, do early-morning darshan at Tirumala, and return by evening — a 16–18 hour round trip. Sedan package ₹4,500–₹5,500.' },
+   { question: 'Can I visit Tirupati in one day from Chennai?', answer: 'Yes. Most pilgrims book a midnight pickup, do early-morning darshan at Tirumala, and return by evening — a 16–18 hour round trip. One-way drop from ₹3,500 (Sedan); Sedan (Dzire/Aura/Etios) one-day round-trip darshan package from ₹7,400.' },
    { question: 'When is the best time to see flamingos at Pulicat Lake?', answer: 'October through March, with peak flamingo numbers in December–February. Visit at dawn for the best viewing and lighting.' },
    { question: 'Do I need an experienced ghat driver for hill stations?', answer: 'Yes — Tirumala (24 hairpins), Yelagiri (14 hairpins), Yercaud (20 hairpins) and Kodaikanal (32 hairpins) require a suitable vehicle. Driver and vehicle details are shared before pickup after confirmation.' },
   ],
@@ -360,7 +360,7 @@ export const blogPosts: BlogPost[] = [
     'For 5 AM Tirumala darshan: depart Chennai 11 PM. Reach Tirupati 2 AM, ghat road climb takes 45 min, reach Tirumala 3 AM, queue starts at 3:30 AM for 5 AM slot. For 9 AM darshan: depart Chennai 2 AM, reach Tirumala 5:30 AM. Avoid daytime ghat-road travel — it gets crowded with private buses and slows the climb to 90+ minutes.',
    ] },
    { heading: 'Step 4 — Cab package & fares', id: 'cab-package', body: [
-    'A standard Chennai-Tirupati one-day cab package is structured as: midnight pickup → Tirupati → Tirumala → darshan wait (cab parked) → Tirupati town temples → return Chennai. Inclusions: fuel, toll, driver bata for the 18–20 hour day, AP inter-state permit. Sedan ₹4,500. SUV ₹6,500. Tempo Traveller (12 seats) ₹11,500.',
+    'A standard Chennai-Tirupati one-day cab package is structured as: midnight pickup → Tirupati → Tirumala → darshan wait (cab parked) → Tirupati town temples → return Chennai. Inclusions: fuel, toll, driver bata for the 18–20 hour day, AP inter-state permit. Sedan (Dzire/Aura/Etios) ₹7,400; SUV and Tempo Traveller quoted on request. A one-way drop is a separate product from ₹3,500 (Sedan).',
    ] },
    { heading: 'Step 5 — Tirumala ghat road essentials', id: 'ghat-road', body: [
     'The Alipiri-Tirumala ghat road has 24 hairpin bends and climbs 700 m. Drivers without ghat-road experience can struggle with brake fade and motion-sickness for passengers. City Cabs auto-assigns ghat-experienced chauffeurs for Tirumala bookings. Pro-tip: motion-sick passengers should chew ginger candy and sit in the middle row.',
@@ -382,7 +382,7 @@ export const blogPosts: BlogPost[] = [
   ],
   faqs: [
    { question: 'Can I complete Tirupati darshan in one day from Chennai?', answer: 'Yes — with a midnight Chennai pickup and pre-booked ₹300 SED darshan ticket, you finish by 9 AM and return to Chennai by 8 PM. The total round trip is 18–20 hours.' },
-   { question: 'How much does a Chennai to Tirupati one-day cab cost?', answer: 'Sedan ₹4,500, SUV ₹6,500, Tempo Traveller (12 seats) ₹11,500. Includes fuel, toll, driver bata, AP inter-state permit and ghat-road driver.' },
+   { question: 'How much does a Chennai to Tirupati one-day cab cost?', answer: 'One-day round-trip darshan package: Sedan (Dzire/Aura/Etios) from ₹7,400; SUV and Tempo Traveller quoted on request. One-way drop from ₹3,500 (Sedan). Package includes fuel, toll, driver bata, AP inter-state permit and ghat-road driver.' },
    { question: 'How do I book Tirupati darshan tickets?', answer: 'Visit ttdevasthanams.ap.gov.in, the official TTD portal, create a TTD account and book ₹300 Special Entry Darshan tickets when the quota opens — roughly three months ahead, online only. SED gets you through darshan in 2–4 hours vs 8–12 hours for free Sarva Darshan.' },
    { question: 'What is the best time to start from Chennai?', answer: '11 PM–1 AM departure works best for 5–9 AM darshan slots. This avoids daytime ghat-road congestion and lets you return to Chennai by evening.' },
    { question: 'Is there a dress code at Tirumala?', answer: 'Yes — traditional Indian attire is required for SED ticket holders. Men: dhoti and shirt OR pant and shirt. Women: saree or salwar kameez. Shorts, sleeveless tops and Western dress are not permitted inside the sanctum.' },
