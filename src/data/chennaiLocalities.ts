@@ -420,7 +420,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     ],
     faqs: [
       { question: "Are cabs available from Ennore Port area?", answer: "Yes, City Cabs serves Ennore Port, thermal plants, and industrial areas 24/7. Shift drop and pickup available." },
-      { question: "What is the taxi fare from Ennore to Tirupati?", answer: "Sedan fare ₹3,000-3,500. Ennore has excellent highway access to Tirupati via Ponneri." },
+      { question: "What is the taxi fare from Ennore to Tirupati?", answer: "Sedan one-way fare ₹3,500. Ennore has excellent highway access to Tirupati via Ponneri." },
       { question: "Can I book a cab from Ennore to Pulicat Lake?", answer: "Yes, day trip to Pulicat Lake starts at ₹1,500. Perfect for bird watching and boating." }
     ],
     latitude: 13.2142,
@@ -448,7 +448,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
       { destination: "Bangalore", distance: "330 km", fare: "₹6,500" }
     ],
     faqs: [
-      { question: "How to book a cab from Kolathur to Tirupati?", answer: "Call +91 8428297982 or book online. Kolathur to Tirupati sedan fare is ₹3,400-3,900. Doorstep pickup available." },
+      { question: "How to book a cab from Kolathur to Tirupati?", answer: "Call +91 8428297982 or book online. Kolathur to Tirupati sedan one-way fare is ₹3,500. Doorstep pickup available." },
       { question: "Are cabs available from Retteri Junction?", answer: "Yes, City Cabs serves Retteri, Villivakkam, and all Kolathur areas. 24/7 booking available." },
       { question: "What is the airport taxi fare from Kolathur?", answer: "Chennai Airport transfer from Kolathur costs ₹700-900. Takes 40-50 minutes via Chennai Bypass." }
     ],
