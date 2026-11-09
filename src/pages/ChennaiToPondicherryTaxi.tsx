@@ -309,7 +309,7 @@ const ChennaiToPondicherryTaxi = () => {
             { "@type": "HowToStep", position: 2, name: "Enter pickup and Pondicherry drop", text: "Pickup address in Chennai (home, hotel, or MAA airport) and drop address in Pondicherry." },
             { "@type": "HowToStep", position: 3, name: "Pick vehicle and date", text: "Choose Sedan ₹3,200, SUV ₹4,800 or Innova Crysta ₹5,500 (all-inclusive). Select date and time." },
             { "@type": "HowToStep", position: 4, name: "Confirm on WhatsApp", text: "Booking confirmation, driver photo and number arrive on WhatsApp within minutes." },
-            { "@type": "HowToStep", position: 5, name: "Pay after the trip", text: "Pay by UPI, card or cash. International cards add 4% gateway fee. GST invoice auto-emailed." },
+            { "@type": "HowToStep", position: 5, name: "Pay after the trip", text: "Pay by UPI, card or cash. International cards add 4% gateway fee. GST invoices are generated upon request." },
           ],
         },
         {

@@ -58,7 +58,7 @@ export const HOMEPAGE_PRE_BOOKING_FAQS: Array<{
     items: [
       {
         question: "Do you issue GST tax invoices?",
-        answer: `Yes. ${businessFacts.legalName} is GST-registered. A tax invoice with our GSTIN is auto-emailed within 30 minutes of trip completion for both personal and corporate bookings.`,
+        answer: `Yes. ${businessFacts.legalName} is GST-registered. GST invoices are generated upon request for both personal and corporate bookings.`,
       },
       {
         question: "What payment methods do you accept?",
@@ -137,11 +137,11 @@ const faqs = [
   },
   {
     question: "How much does a cab from Chennai to Pondicherry cost?",
-    answer: "Chennai to Pondicherry one-way cab fare is ₹3,200 for Sedan, ₹4,500 for SUV and ₹5,500 for Innova Crysta — inclusive of all charges, no hidden charges. The journey covers 150km and takes approximately 3 hours via ECR or OMR route. We recommend the scenic East Coast Road for beautiful views."
+    answer: "Chennai to Pondicherry one-way cab fare is ₹3,200 for Sedan, ₹4,800 for SUV and ₹5,500 for Innova Crysta — inclusive of all charges, no hidden charges. The journey covers 150km and takes approximately 3 hours via ECR or OMR route. We recommend the scenic East Coast Road for beautiful views."
   },
   {
     question: "Do you offer cab service for corporate travel and events?",
-    answer: "Yes, we provide dedicated corporate travel solutions including employee transportation, airport transfers for business travelers, conference shuttles, and event transportation. GST invoices available on request."
+    answer: "Yes, we provide dedicated corporate travel solutions including employee transportation, airport transfers for business travelers, conference shuttles, and event transportation. GST invoices are generated upon request."
   },
   {
     question: "Can I book a cab for wedding or special occasions?",

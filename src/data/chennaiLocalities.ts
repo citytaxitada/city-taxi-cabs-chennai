@@ -68,7 +68,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     ],
     faqs: [
       { question: "What is the best cab service in T. Nagar for outstation trips?", answer: "City Cabs offers the most reliable outstation service from T. Nagar with transparent pricing and advance booking." },
-      { question: "How much does a cab from T. Nagar to Pondicherry cost?", answer: "Sedan ₹3,200, SUV ₹4,500, Innova Crysta ₹5,500 — inclusive of all charges, no hidden charges. Journey takes approximately 3 hours via ECR or GST Road." },
+      { question: "How much does a cab from T. Nagar to Pondicherry cost?", answer: "Sedan ₹3,200, SUV ₹4,800, Innova Crysta ₹5,500 — inclusive of all charges, no hidden charges. Journey takes approximately 3 hours via ECR or GST Road." },
       { question: "Can I book a round trip cab from T. Nagar?", answer: "Yes, round trip packages available with 250km minimum billing per day. Driver bata and fuel included. Book via website or call." }
     ],
     latitude: 13.0418,
@@ -479,7 +479,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
       { destination: "Auroville", distance: "135 km", fare: "₹3,200" }
     ],
     faqs: [
-      { question: "What is the cab fare from Thiruvanmiyur to Pondicherry?", answer: "Sedan ₹3,200, SUV ₹4,500 — all-inclusive. Scenic ECR route takes 2.5-3 hours." },
+      { question: "What is the cab fare from Thiruvanmiyur to Pondicherry?", answer: "Sedan ₹3,200, SUV ₹4,800 — all-inclusive. Scenic ECR route takes 2.5-3 hours." },
       { question: "Can I book a cab from Thiruvanmiyur to Mahabalipuram?", answer: "Yes, one-way fare ₹1,200-1,500. Perfect for day trips to shore temple and monuments." },
       { question: "Are airport cabs available from Thiruvanmiyur?", answer: "Yes, airport transfer ₹600-800. Pre-book for early morning/late night flights." }
     ],

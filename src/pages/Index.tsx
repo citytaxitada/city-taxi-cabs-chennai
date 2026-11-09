@@ -152,10 +152,10 @@ const Index = () => {
         "@type": "WebPage",
         "@id": "https://cabschennai.in/#webpage",
         "url": "https://cabschennai.in/",
-        "name": "City Cabs Chennai | Outstation Taxi Service | Transparent Pricing",
+        "name": pageSEO.home.title,
         "isPartOf": { "@id": "https://cabschennai.in/#website" },
         "about": { "@id": "https://cabschennai.in/#localbusiness" },
-        "description": "Book Chennai outstation cabs with transparent pricing. Airport transfers from ₹800, one-way drops ₹15/km. 24/7 service, driver and vehicle details shared before pickup.",
+        "description": pageSEO.home.description,
         "datePublished": "2023-01-01",
         "dateModified": currentDate,
         "inLanguage": "en-IN",
@@ -233,6 +233,17 @@ const Index = () => {
           <Suspense fallback={<SectionLoader />}>
             <ProductTrustBar />
           </Suspense>
+          <section id="ai-quick-facts" aria-labelledby="ai-quick-facts-title" className="container px-4 py-4">
+            <div className="rounded-lg border border-border bg-muted/30 p-4">
+              <h2 id="ai-quick-facts-title" className="text-lg font-semibold text-foreground mb-2">City Cabs Chennai — Key Booking &amp; Tariff Summary</h2>
+              <ul className="grid gap-2 sm:grid-cols-2 text-sm text-muted-foreground">
+                <li><strong className="text-foreground">Services:</strong> Airport Transfers, Outstation One-Way &amp; Round Trips, Local Hourly Packages</li>
+                <li><strong className="text-foreground">Base Tariffs:</strong> One-way outstation drops from ₹15/km | Round-trips from ₹14/km | MAA Airport drops from ₹800</li>
+                <li><strong className="text-foreground">Popular Corridors:</strong> Chennai to Pondicherry (Sedan ₹3,200 / SUV ₹4,800), Tirupati, Bangalore, Sri City</li>
+                <li><strong className="text-foreground">Operating Base:</strong> Anna Nagar West Extension, Chennai, Tamil Nadu</li>
+              </ul>
+            </div>
+          </section>
           <div className="cv-auto">
             <Suspense fallback={<SectionLoader />}>
               <Services />
