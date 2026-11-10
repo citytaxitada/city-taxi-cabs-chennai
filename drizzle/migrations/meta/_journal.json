@@ -36,6 +36,13 @@
       "when": 1791457792189,
       "tag": "0004_booking_submission_idempotency",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1794332176177,
+      "tag": "0005_notification_token_reject_cancelled",
+      "breakpoints": true
     }
   ]
 }

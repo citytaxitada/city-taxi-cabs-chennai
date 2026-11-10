@@ -42,6 +42,8 @@ export function readSendResult(
   label: string,
   result: { data?: { id?: string } | null; error?: unknown } | null | undefined
 ): { ok: boolean; id?: string; error?: string } {
+  // Never write recipient addresses to logs: mask anything email-shaped.
+  label = label.replace(/[^\s@<>()"',;:]+@[^\s@<>()"',;:]+/g, "[redacted-email]");
   const err = result?.error as { message?: string; name?: string } | undefined;
   if (err) {
     const message = err.message || err.name || JSON.stringify(err);

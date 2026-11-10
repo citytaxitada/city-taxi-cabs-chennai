@@ -297,6 +297,18 @@ const checkRateLimit = (ip: string): { ok: boolean; daily?: boolean } => {
   return { ok: true };
 };
 
+// Global spend cap: bounds total paid AI calls per instance regardless of caller IP.
+const GLOBAL_HOURLY_CAP = 300;
+let globalWindowStart = Date.now();
+let globalCount = 0;
+function checkGlobalCap(): boolean {
+  const now = Date.now();
+  if (now - globalWindowStart > 3600_000) { globalWindowStart = now; globalCount = 0; }
+  globalCount += 1;
+  return globalCount <= GLOBAL_HOURLY_CAP;
+}
+const ALLOWED_ORIGIN_RE = /^https:\/\/((www\.)?cabschennai\.in|[a-z0-9-]+\.lovable\.app|[a-z0-9-]+\.lovableproject\.com)$|^http:\/\/localhost(:\d+)?$/;
+
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
@@ -307,6 +319,17 @@ serve(async (req) => {
                      req.headers.get('cf-connecting-ip') || 
                      'unknown';
     
+    const origin = req.headers.get('origin') || '';
+    if (!ALLOWED_ORIGIN_RE.test(origin)) {
+      return new Response(JSON.stringify({ error: 'Forbidden' }),
+        { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+    }
+    if (!checkGlobalCap()) {
+      return new Response(
+        JSON.stringify({ response: "Our chat assistant is busy right now. Please call or WhatsApp +91 84282 97982 — we're available 24/7." }),
+        { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+    }
+
     const rl = checkRateLimit(clientIP);
     if (!rl.ok) {
       const msg = rl.daily
