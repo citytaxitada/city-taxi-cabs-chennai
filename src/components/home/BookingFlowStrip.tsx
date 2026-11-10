@@ -12,7 +12,7 @@ export const BOOKING_FLOW_STEPS = [
   { icon: UserCheck,      label: "Driver Assigned",      detail: "Before pickup" },
   { icon: MessageSquare,  label: "Driver Details Shared",detail: "Name · Photo · Vehicle No." },
   { icon: LifeBuoy,       label: "Trip Support",         detail: "Human 05:00–22:00 · AI overnight" },
-  { icon: FileText,       label: "Invoice Delivered",    detail: "GST invoice by email" },
+  { icon: FileText,       label: "GST Invoice",    detail: "Generated upon request" },
 ] as const;
 
 const BookingFlowStrip = () => (

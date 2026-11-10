@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { TIRUPATI_PACKAGE_SUMMARY } from "@/data/tirupatiPackageFacts";
 import { businessFacts } from "@/data/businessFacts";
 import { CANCELLATION_SUMMARY } from "@/data/cancellationPolicy";
 import { serializeGraph } from "@/lib/schemaSerializer";
@@ -125,7 +126,7 @@ const faqs = [
   },
   {
     question: "Do you provide cabs for Tirupati darshan from Chennai?",
-    answer: "Yes, we offer specialized pilgrim packages for Tirupati Balaji darshan from Chennai. Our Tirupati package includes round-trip transportation, transport, waiting time at Tirumala temple, and accommodation of elderly passengers with wheelchair assistance if needed. Trip types: one-way drop from ₹3,500 (Sedan); Sedan (Dzire/Aura/Etios) one-day round-trip darshan package from ₹7,400."
+    answer: "Yes, we offer specialized pilgrim packages for Tirupati Balaji darshan from Chennai. Our Tirupati package includes round-trip transportation, transport, waiting time at Tirumala temple, and accommodation of elderly passengers with wheelchair assistance if needed. Trip types: one-way drop from ₹3,500 (Sedan). " + TIRUPATI_PACKAGE_SUMMARY
   },
   {
     question: "Is there a minimum kilometer charge for one-way drop trips?",
