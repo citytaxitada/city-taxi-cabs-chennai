@@ -158,22 +158,16 @@
       </div>
     </noscript>
     <div id="root"><!--PRERENDER_START-->
-      <!-- Homepage-only static hero. Renders real LCP content on `/` (the URL PageSpeed
-           Insights measures) so FCP/LCP fire on the HTML response instead of after
-           React mounts. The inline script below removes this block on every non-`/`
-           route BEFORE first paint, so other URLs keep their route-agnostic shell and
-           the prerender plugin's per-route bodyInjector still controls their content. -->
+      <!-- Homepage-only static hero (removed on non-/ routes by the script below). -->
       <div id="static-home-hero" data-prerender="1">
-        <!-- Header placeholder: same 4rem height + border as the real sticky header,
-             so React mounting the app does not push the hero down (CLS). -->
+        <!-- Header placeholder (CLS). -->
         <div class="ph-header">
           <span class="ph-brand">
             <img src="/city-cabs-logo-64.webp" alt="City Cabs Chennai" width="40" height="40" fetchpriority="high" decoding="async" />
             <span>City Cabs Chennai</span>
           </span>
         </div>
-        <!-- Sticky sub-nav placeholder — mirrors PageStickyNav height so hydration
-             does not push the hero down (measured CLS source). -->
+        <!-- Sticky sub-nav placeholder (CLS). -->
         <div class="ph-stickynav" aria-hidden="true"></div>
         <div class="ph-hero">
           <h1 class="prerender-h1">Cabs in Chennai — Outstation &amp; Airport Drop Taxi Service</h1>
@@ -186,15 +180,7 @@
           <!-- Reserves the exact box the lazy booking panel occupies after hydration. -->
           <div class="ph-booking" aria-hidden="true"></div>
         </div>
-        <section id="ai-quick-facts" aria-labelledby="ai-quick-facts-title" style="max-width:1400px;margin:0 auto;padding:1rem">
-          <h2 id="ai-quick-facts-title">City Cabs Chennai — Key Booking &amp; Tariff Summary</h2>
-          <ul>
-            <li><strong>Services:</strong> Airport Transfers, Outstation One-Way &amp; Round Trips, Local Hourly Packages</li>
-            <li><strong>Base Tariffs:</strong> One-way outstation drops from ₹15/km | Round-trips from ₹14/km | MAA Airport drops from ₹800</li>
-            <li><strong>Popular Corridors:</strong> Chennai to Pondicherry (Sedan ₹3,200 / SUV ₹4,800), Tirupati, Bangalore, Sri City</li>
-            <li><strong>Operating Base:</strong> Anna Nagar West Extension, Chennai, Tamil Nadu</li>
-          </ul>
-        </section>
+                <section id="ai-quick-facts" aria-labelledby="ai-quick-facts-title"><h2 id="ai-quick-facts-title">City Cabs Chennai — Key Booking &amp; Tariff Summary</h2><ul><li><strong>Services:</strong> Airport Transfers, Outstation One-Way &amp; Round Trips, Local Hourly Packages</li><li><strong>Base Tariffs:</strong> One-way outstation drops from ₹15/km | Round-trips from ₹14/km | MAA Airport drops from ₹800</li><li><strong>Popular Corridors:</strong> Chennai to Pondicherry (Sedan ₹3,200 / SUV ₹4,800), Tirupati, Bangalore, Sri City</li><li><strong>Operating Base:</strong> Anna Nagar West Extension, Chennai, Tamil Nadu</li></ul></section>
       </div>
 
     <!--PRERENDER_END--></div>
