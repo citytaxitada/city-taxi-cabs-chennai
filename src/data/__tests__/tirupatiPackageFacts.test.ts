@@ -7,7 +7,6 @@ import {
   TIRUPATI_PACKAGE_SUMMARY,
   tirupatiPackageDayFare,
 } from "@/data/tirupatiPackageFacts";
-import { calculateFare } from "@/lib/pricing";
 
 const price = (k: string) => TIRUPATI_PACKAGES.find((p) => p.key === k)!;
 
@@ -35,6 +34,3 @@ describe("Tirupati one-day darshan package", () => {
     expect(TIRUPATI_PACKAGE_SUMMARY).toContain("agreed with you in advance");
   });
 });
-
-// keep import used for a smoke check that the general engine still exists
-expect(typeof calculateFare).toBe("function");
