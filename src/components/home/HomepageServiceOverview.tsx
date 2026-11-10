@@ -76,6 +76,12 @@ const HomepageServiceOverview = () => (
                 {businessFacts.primaryStates.join(", ")}. Kerala is drop-off only — no pickups in Kerala.
               </dd>
             </div>
+            <div>
+              <dt className="font-medium">Major pickup points</dt>
+              <dd className="text-muted-foreground">
+                Pre-booked cab pickups can be arranged at major Chennai railway stations, bus terminals, airport and business locations, including Chennai Central (MAS), Chennai Egmore, Koyambedu CMBT, Kilambakkam KCBT, Chennai Airport (MAA), Chennai Trade Centre, DLF IT Park, Manapakkam and the OMR IT Corridor, subject to pickup-zone access, vehicle availability and booking confirmation.
+              </dd>
+            </div>
           </dl>
           <Link to="/service-network" className="text-sm font-semibold text-primary hover:underline inline-block mt-2">
             View service network

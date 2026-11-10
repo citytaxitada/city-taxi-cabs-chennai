@@ -1,3 +1,4 @@
+import { TIRUPATI_PACKAGE_SUMMARY } from "@/data/tirupatiPackageFacts";
 // Chennai Localities Data for Location Hub and Locality Pages
 
 export interface ChennaiLocality {
@@ -862,7 +863,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     faqs: [
       { question: "Are cabs available from K.K. Nagar 100 Feet Road?", answer: "Yes, City Cabs serves all K.K. Nagar areas 24/7. Pickup from 100 Feet Road, Anna Arch, and all streets." },
       { question: "What is the airport fare from K.K. Nagar?", answer: "Airport transfer ₹400-550. Quick 20-25 minute ride via Guindy." },
-      { question: "Can I book a round trip to Tirupati from K.K. Nagar?", answer: "Yes, round trip packages available with darshan time. Sedan (Dzire/Aura/Etios) one-day round-trip darshan package from ₹7,400; one-way drop from ₹3,500." }
+      { question: "Can I book a round trip to Tirupati from K.K. Nagar?", answer: "Yes, round trip packages available with darshan time. One-way drop from ₹3,500. " + TIRUPATI_PACKAGE_SUMMARY }
     ],
     latitude: 13.0333,
     longitude: 80.2000,

@@ -164,7 +164,7 @@ const Index = () => {
         // Google Rich Results' "No matches found" validator on first paint.
         "speakable": {
           "@type": "SpeakableSpecification",
-          "cssSelector": ["h1"]
+          "cssSelector": ["#home h1", "#ai-quick-facts"]
         }
       },
       // BreadcrumbList
