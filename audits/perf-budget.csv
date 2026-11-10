@@ -1,5 +1,5 @@
 artifact,current_bytes,baseline_bytes,ceiling_bytes,mode,status
-index.html,45930,31760,46080,raw,DRIFT
+index.html,46731,31760,46080,raw,FAIL
 initial-js,112066,144847,174080,gzip,OK
 react-vendor,59215,58890,122880,gzip,OK
 initial-css,18270,18186,40960,gzip,OK
