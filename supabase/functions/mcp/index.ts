@@ -1146,6 +1146,8 @@ var AIRPORT_TIRU_CONFIRMED_AT = "2026-09-24";
 var AIRPORT_TIRU_EVIDENCE = "Business owner confirmation, 24 Sep 2026: published one-way airport transfer fares \u2014 fare inclusive of all charges.";
 var CITY_TIRUPATI_CONFIRMED_AT = "2026-09-24";
 var CITY_TIRUPATI_EVIDENCE = "Business owner confirmation, 24 Sep 2026 (final SUV matrix): Chennai \u2192 Tirupati 160 km SUV (Ertiga/Carens) \u20B95,800; Chennai \u2192 Tirumala 180 km SUV (Ertiga/Carens) \u20B96,300. The earlier \u20B96,700 SUV fare is cancelled.";
+var CITY_TIRUPATI_SEDAN_CONFIRMED_AT = "2026-11-10";
+var CITY_TIRUPATI_SEDAN_EVIDENCE = "Business owner confirmation, 10 Nov 2026: Chennai city \u2192 Tirupati one-way Sedan \u20B93,500 is final everywhere. Toll, AP permit and driver bata follow the city-origin quotation; the Chennai Airport \u2192 Tirupati transfer remains a separate all-inclusive product.";
 var GUMMIDIPOONDI_CONFIRMED_AT = "2026-09-25";
 var GUMMIDIPOONDI_EVIDENCE = "Business owner confirmation, 25 Sep 2026: Gummidipoondi cluster published one-way fares. Gummidipoondi is a service area / stationed-fleet operating hub, not a physical office.";
 var PONDY_CORRIDOR_CONFIRMED_AT = "2026-11-06";
@@ -1229,11 +1231,12 @@ var PUBLISHED_PINS = {
   },
   // Owner-confirmed 2026-09-24 (final SUV matrix). CITY-ORIGIN Chennai →
   // Tirupati (160 km), a SEPARATE product from Chennai Airport → Tirupati.
-  // Only the SUV (Ertiga/Carens) category is owner-pinned; the other vehicle
+  // Sedan (2026-11-10) and SUV (Ertiga/Carens) are owner-pinned; other vehicle
   // classes remain engine estimates. Not all-inclusive: toll, AP permit and
   // bata apply.
   CHENNAI_TIRUPATI: {
-    suv: { fare: 5800, verifiedAt: CITY_TIRUPATI_CONFIRMED_AT, evidence: CITY_TIRUPATI_EVIDENCE }
+    suv: { fare: 5800, verifiedAt: CITY_TIRUPATI_CONFIRMED_AT, evidence: CITY_TIRUPATI_EVIDENCE },
+    sedan: { fare: 3500, verifiedAt: CITY_TIRUPATI_SEDAN_CONFIRMED_AT, evidence: CITY_TIRUPATI_SEDAN_EVIDENCE }
   },
   // Owner-confirmed 2026-09-24 (final SUV matrix). CITY-ORIGIN Chennai →
   // Tirumala (180 km), SEPARATE from Chennai Airport → Tirumala.
