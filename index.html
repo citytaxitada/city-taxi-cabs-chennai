@@ -188,7 +188,7 @@
       // Strip the homepage static hero on non-`/` routes BEFORE first paint so it
       // can't briefly flash before SPA navigation, and so per-route prerender
       // content from vite-plugin-prerender.mjs stays unique.
-      (function(){try{var p=location.pathname.replace(/\/+$/,'')||'/';if(p!=='/'){var el=document.getElementById('static-home-hero');if(el&&el.parentNode){el.parentNode.removeChild(el);}}}catch(e){}})();
+      (function(){try{var p=location.pathname.replace(/\/+$/,'')||'/';if(p!=='/'){['static-home-hero','static-home-faq'].forEach(function(i){var el=document.getElementById(i);if(el&&el.parentNode){el.parentNode.removeChild(el);}});}}catch(e){}})();
     </script>
     <script type="module" src="/src/main.tsx"></script>
 

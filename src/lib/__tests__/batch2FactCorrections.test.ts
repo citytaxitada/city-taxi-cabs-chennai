@@ -22,12 +22,13 @@ describe("Batch 2 fact corrections", () => {
     expect(gummi.filter((l) => bad.test(l))).toEqual([]);
   });
 
-  it("airport-origin Tirupati sedan ₹3,500 stays separate from city-origin Tirupati", () => {
+  it("airport and city Tirupati are separate identities; city sedan is owner-pinned at ₹3,500 (2026-11-10)", () => {
     const air = EDGE_CORRIDORS.find((c) => c.id === "CHENNAI_AIRPORT_TIRUPATI");
     const city = EDGE_CORRIDORS.find((c) => c.id === "CHENNAI_TIRUPATI") as { sedan?: number; suv?: number } | undefined;
     expect(air?.sedan).toBe(3500);
     expect(city?.suv).toBe(5800);
-    expect(city?.sedan).toBeUndefined();
+    expect(city?.sedan).toBe(3500);
+    expect((city as { allInclusive?: boolean })?.allInclusive).toBe(false);
   });
 
   it("Ponneri → airport has no unsupported fixed fare", () => {

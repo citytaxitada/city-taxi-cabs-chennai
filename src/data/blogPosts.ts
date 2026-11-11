@@ -288,7 +288,7 @@ export const blogPosts: BlogPost[] = [
     'Nungambakkam → MAA: Sedan ₹650, SUV ₹950',
     'Egmore → MAA: Sedan ₹700, SUV ₹1,000',
    ], body: [
-    'All fares are fixed (no surge) and include fuel, toll, parking and 30 minutes of complimentary waiting for domestic arrivals and 60 minutes for international arrivals. Add ₹150 for 11 PM–5 AM pickups.',
+    'Fares are fixed (no surge) and include 30 minutes of complimentary waiting for domestic arrivals and 60 minutes for international arrivals. For airport pickups, parking/access and toll are extra at actuals as per the current AAI tariff. The quoted price is the final price.',
    ] },
    { heading: 'Where to find your pre-booked cab', id: 'pickup-zone', body: [
     'For pre-booked cabs, follow the current airport pickup instructions provided for West MLCP — the terminals are connected to West MLCP and cab service counters are near its ground-floor entrance, with buggy assistance available. PRM and senior-citizen passengers may continue to be picked up at the arrival kerb. You\'ll get an SMS with the driver name and vehicle number; look for the City Cabs nameplate.',
@@ -335,20 +335,20 @@ export const blogPosts: BlogPost[] = [
   excerpt: 'Plan a complete same-day Chennai to Tirupati pilgrimage — when to start, which darshan ticket to book, route options, fares, and what to carry.',
   author: AUTHOR,
   datePublished: '2026-02-12',
-  dateModified: TODAY,
+  dateModified: '2026-11-11',
   category: 'Pilgrimage',
   readMinutes: 8,
   image: 'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=1200&auto=format&fit=crop',
   imageAlt: 'Tirumala temple gopuram — Chennai to Tirupati pilgrimage',
   keywords: ['chennai to tirupati one day trip', 'chennai to tirupati cab', 'tirupati darshan booking', 'chennai tirupati taxi package', 'tirumala darshan tips'],
   intro:
-   'A same-day Chennai-to-Tirupati pilgrimage is the most-booked outstation cab package in South India — over 18,000 City Cabs trips a year. With the right planning (correct darshan slot, smart departure time, ghat-driver), you can leave Chennai at midnight, complete Lord Venkateswara darshan by 9 AM, visit Padmavathi Temple and Govindaraja Swamy Temple in town, and be back home by 8 PM. This guide walks through every step.',
+   'A same-day Chennai-to-Tirupati pilgrimage is a popular outstation cab trip from Chennai. With the right planning (correct darshan slot, smart departure time, ghat-experienced driver), you can leave Chennai just after midnight, complete Lord Venkateswara darshan by 9 AM, visit Padmavathi Temple and Govindaraja Swamy Temple in town, and be back home by 8 PM. This guide walks through every step.',
   tldr: [
    'Total distance: 160 km Chennai to Tirupati town + 22 km uphill to Tirumala',
-   'Best departure window: 11 PM to 1 AM (Chennai pickup)',
+   'Best departure window: 00:00–01:00 IST on the booked date (one-day package runs 00:00–23:59 IST)',
    'Book ₹300 Special Entry Darshan online about three months in advance',
    'One-day darshan package (400 km, one calendar day): Sedan ₹7,400 · SUV ₹9,800 · Innova Crysta ₹11,500 · Tempo Traveller ₹14,500',
-   'Combine with Padmavathi Temple, Govindaraja Swamy & Kanipakam (optional 2nd day)',
+   'City pickup and Chennai Airport pickup are priced as separate products — confirm your pickup origin when booking',
   ],
   sections: [
    { heading: 'Step 1 — Book darshan tickets online (about three months ahead)', id: 'darshan-booking', body: [
@@ -358,13 +358,13 @@ export const blogPosts: BlogPost[] = [
     'Main route: Chennai → NH16 → Naidupet → Renigunta → Tirupati (160 km, about 3h). This is the standard cab route — wide divided highway, all-night truck traffic, fuel stations every 30 km. Alternate route: Chennai → Tiruttani → Puttur → Tirupati (160 km, 3h 30m). Slightly longer and slower but lets you stop at Tiruttani Murugan Temple en route — adds 45 minutes for a quick darshan there.',
    ] },
    { heading: 'Step 3 — Pick the right departure time', id: 'departure', body: [
-    'For 5 AM Tirumala darshan: depart Chennai 11 PM. Reach Tirupati 2 AM, ghat road climb takes 45 min, reach Tirumala 3 AM, queue starts at 3:30 AM for 5 AM slot. For 9 AM darshan: depart Chennai 2 AM, reach Tirumala 5:30 AM. Avoid daytime ghat-road travel — it gets crowded with private buses and slows the climb to 90+ minutes.',
+    'The one-day package covers one calendar day, 00:00–23:59 IST, so the pickup must be at or after 00:00 IST on the booked date. An 11 PM pickup on the previous date crosses two calendar dates and needs an additional-day quote agreed in advance. For an early-morning darshan slot, depart Chennai between 00:00 and 01:00 IST: about 3 hours to Tirupati plus about 45 minutes up the ghat road. For a 9 AM darshan, depart around 2 AM. Avoid daytime ghat-road travel — it gets crowded with private buses and slows the climb to 90+ minutes.',
    ] },
    { heading: 'Step 4 — Cab package & fares', id: 'cab-package', body: [
-    'A standard Chennai-Tirupati one-day cab package is structured as: midnight pickup → Tirupati → Tirumala → darshan wait (cab parked) → Tirupati town temples → return Chennai. Confirm the full inclusions and exclusions in your written quotation before booking. ' + TIRUPATI_PACKAGE_SUMMARY + ' A one-way drop is a separate product from ₹3,500 (Sedan).',
+    'A standard Chennai-Tirupati one-day cab package is structured as: pickup after 00:00 IST on the booked date → Tirupati → Tirumala → darshan wait (cab parked) → Tirupati town temples → return Chennai. Confirm the full inclusions and exclusions in your written quotation before booking. ' + TIRUPATI_PACKAGE_SUMMARY + ' A one-way drop from Chennai city is a separate product: Sedan ₹3,500, with toll, AP permit and driver bata following the city-origin quotation. Chennai Airport → Tirupati is a different all-inclusive transfer (Sedan ₹3,500, SUV ₹5,800, Innova Crysta ₹9,050, Tempo Traveller ₹14,050).',
    ] },
    { heading: 'Step 5 — Tirumala ghat road essentials', id: 'ghat-road', body: [
-    'The Alipiri-Tirumala ghat road has 24 hairpin bends and climbs 700 m. Drivers without ghat-road experience can struggle with brake fade and motion-sickness for passengers. City Cabs auto-assigns ghat-experienced chauffeurs for Tirumala bookings. Pro-tip: motion-sick passengers should chew ginger candy and sit in the middle row.',
+    'The Alipiri-Tirumala ghat road has 24 hairpin bends and climbs 700 m. Drivers without ghat-road experience can struggle with brake fade and motion-sickness for passengers. Ask for a ghat-experienced driver when you book a Tirumala trip. Pro-tip: motion-sick passengers should chew ginger candy and sit in the middle row.',
    ] },
    { heading: 'Step 6 — What to carry on the day', id: 'carry-list', list: [
     'Printed SED darshan ticket(s)',
@@ -378,17 +378,17 @@ export const blogPosts: BlogPost[] = [
     'After Tirumala, your cab brings you back down. Visit Padmavathi Temple in Tiruchanur (5 km from Tirupati town — Goddess Padmavathi is Lord Venkateswara\'s consort, traditionally visited before or after Tirumala). Then Sri Govindaraja Swamy Temple in Tirupati town. Total in-town time: 90 minutes.',
    ] },
    { heading: 'Step 8 — Optional: Kanipakam on the return leg', id: 'kanipakam', body: [
-    'Kanipakam (10 km off NH716, 65 km from Tirupati) houses Sri Varasiddhi Vinayaka Temple — famous for the self-manifested swayambhu Ganesha. Adds 90 minutes to your return trip. Many cab packages allow this stop on request at no extra cost (the route is broadly the same direction).',
+    'Kanipakam (10 km off NH716, 65 km from Tirupati) houses Sri Varasiddhi Vinayaka Temple — famous for the self-manifested swayambhu Ganesha. Adds about 90 minutes to your return trip. Request it at booking: the extra stop is added to your written quotation, and any distance beyond the package 400 km is billed at the published extra-km rate.',
    ] },
   ],
   faqs: [
-   { question: 'Can I complete Tirupati darshan in one day from Chennai?', answer: 'Yes — with a midnight Chennai pickup and pre-booked ₹300 SED darshan ticket, you finish by 9 AM and return to Chennai by 8 PM. The total round trip is 18–20 hours.' },
-   { question: 'How much does a Chennai to Tirupati one-day cab cost?', answer: TIRUPATI_PACKAGE_SUMMARY + ' One-way drop is a separate product from ₹3,500 (Sedan). Confirm the full inclusions and exclusions in your written quotation before booking.' },
+   { question: 'Can I complete Tirupati darshan in one day from Chennai?', answer: 'Yes — with a Chennai pickup shortly after 00:00 IST on the booked date and a pre-booked ₹300 SED darshan ticket, you finish by 9 AM and return to Chennai by 8 PM. The total round trip is 18–20 hours.' },
+   { question: 'How much does a Chennai to Tirupati one-day cab cost?', answer: TIRUPATI_PACKAGE_SUMMARY + ' A one-way drop from Chennai city is a separate product from ₹3,500 (Sedan). Confirm the full inclusions and exclusions in your written quotation before booking.' },
    { question: 'How do I book Tirupati darshan tickets?', answer: 'Visit ttdevasthanams.ap.gov.in, the official TTD portal, create a TTD account and book ₹300 Special Entry Darshan tickets when the quota opens — roughly three months ahead, online only. SED gets you through darshan in 2–4 hours vs 8–12 hours for free Sarva Darshan.' },
-   { question: 'What is the best time to start from Chennai?', answer: '11 PM–1 AM departure works best for 5–9 AM darshan slots. This avoids daytime ghat-road congestion and lets you return to Chennai by evening.' },
+   { question: 'What is the best time to start from Chennai?', answer: 'For the one-day package, depart between 00:00 and 01:00 IST on the booked date for early-morning darshan. An 11 PM pickup on the previous date crosses calendar dates and needs an additional-day quote.' },
    { question: 'Is there a dress code at Tirumala?', answer: 'Yes — traditional Indian attire is required for SED ticket holders. Men: dhoti and shirt OR pant and shirt. Women: saree or salwar kameez. Shorts, sleeveless tops and Western dress are not permitted inside the sanctum.' },
    { question: 'Are phones allowed inside the temple?', answer: 'No. Phones, cameras and electronic items are banned in the inner sanctum. Free lockers are available at the Vaikuntam Queue Complex.' },
-   { question: 'Is driver bata extra?', answer: 'No. Our one-day Tirupati package is all-inclusive — fuel, tolls, AP permit (₹400), driver bata (₹500), and ghat-road handling fee are all bundled into the quoted price.' },
+   { question: 'Is driver bata extra?', answer: 'Package inclusions such as toll, AP permit and driver bata are itemised in your written quotation before you confirm, so you know exactly what the price covers.' },
   ],
   relatedRoutes: [
    { label: 'Chennai to Tirupati Taxi', href: '/chennai-to-tirupati-taxi' },

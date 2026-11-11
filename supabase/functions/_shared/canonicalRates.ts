@@ -45,7 +45,7 @@ export const EDGE_CORRIDORS: EdgeCorridor[] = [
   { id: "CHENNAI_AIRPORT_SRI_CITY", label: "Chennai Airport (MAA) to Sri City", km: 90, sedan: 3000, suv: 4500, allInclusive: true },
   { id: "CHENNAI_BANGALORE", label: "Chennai to Bengaluru", km: 330, sedan: 6500, suv: 9500, allInclusive: true },
   { id: "CHENNAI_AIRPORT_TIRUPATI", label: "Chennai Airport (MAA) to Tirupati", km: 160, sedan: 3500, suv: 5800, allInclusive: true },
-  { id: "CHENNAI_TIRUPATI", label: "Chennai city to Tirupati", km: 160, suv: 5800, allInclusive: false },
+  { id: "CHENNAI_TIRUPATI", label: "Chennai city to Tirupati", km: 160, sedan: 3500, suv: 5800, allInclusive: false },
   { id: "GUMMIDIPOONDI_CHENNAI", label: "Chennai to Gummidipoondi", km: 60, sedan: 1800, suv: 2800, allInclusive: false },
   { id: "SULLURUPETA_CHENNAI_CENTRAL", label: "Sullurupeta to Chennai Central", km: 85, sedan: 3500, suv: 4500, allInclusive: true },
 ];

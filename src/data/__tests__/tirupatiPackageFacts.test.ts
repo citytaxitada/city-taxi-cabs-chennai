@@ -34,3 +34,22 @@ describe("Tirupati one-day darshan package", () => {
     expect(TIRUPATI_PACKAGE_SUMMARY).toContain("agreed with you in advance");
   });
 });
+
+import { HOMEPAGE_FAQS } from "../homepageFaqFacts";
+
+describe("homepage FAQ facts", () => {
+  it("keeps 14–16 direct answers", () => {
+    expect(HOMEPAGE_FAQS.length).toBeGreaterThanOrEqual(14);
+    expect(HOMEPAGE_FAQS.length).toBeLessThanOrEqual(16);
+  });
+  it("states city Tirupati sedan ₹3,500 and airport Tirupati Crysta ₹9,050", () => {
+    const all = HOMEPAGE_FAQS.map((f) => f.answer).join(" ");
+    expect(all).toMatch(/Chennai city to Tirupati one-way drop: Sedan ₹3,500/);
+    expect(all).toMatch(/Innova Crysta ₹9,050/);
+  });
+  it("uses the exact invoice wording and never quotes an airport parking amount", () => {
+    const all = HOMEPAGE_FAQS.map((f) => f.answer).join(" ");
+    expect(all).toMatch(/GST invoices are generated upon request/);
+    expect(all).not.toMatch(/parking[^.:]{0,40}₹\d/i);
+  });
+});

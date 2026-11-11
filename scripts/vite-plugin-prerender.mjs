@@ -809,6 +809,7 @@ export function prerenderPlugin() {
    let routes = [], localities = [], routeContent = {}, reverseRoutes = {}, keepTnSlugs = [], districtKnowledge = {};
    let localityAirportFacts = null;
    let bangaloreFacts = null;
+   let homepageFaqs = [];
    try {
     const ssrServer = await createServer({
      server: { middlewareMode: true },
@@ -826,6 +827,8 @@ export function prerenderPlugin() {
      localityAirportFacts = await ssrServer.ssrLoadModule('/src/data/localityAirportFacts.ts');
      // Owner-confirmed Chennai ↔ Bengaluru facts — same source as the React page.
      bangaloreFacts = await ssrServer.ssrLoadModule('/src/data/bangaloreFacts.ts');
+     // Homepage FAQ — same module the React FAQ component renders from.
+     homepageFaqs = (await ssrServer.ssrLoadModule('/src/data/homepageFaqFacts.ts')).HOMEPAGE_FAQS ?? [];
      const rc = await ssrServer.ssrLoadModule('/src/data/routeContent.ts');
      routeContent = rc.routeContentMap ?? {};
      const rr = await ssrServer.ssrLoadModule('/src/data/reverseRouteContent.ts');
@@ -1375,6 +1378,25 @@ export function prerenderPlugin() {
    if (rootHtml.includes('</body>')) {
     rootHtml = rootHtml.replace('</body>', `<!--PRERENDER_HUB_START-->${hubBlock}<!--PRERENDER_HUB_END--></body>`);
    }
+   // ---- Homepage static FAQ (Nov 2026) ---------------------------------
+   // Non-JS crawlers and AI bots read the same 14–16 answers the React FAQ
+   // renders (src/data/homepageFaqFacts.ts). Placed inside #root so
+   // createRoot replaces it on mount; the inline non-/ script removes it on
+   // SPA-fallback URLs.
+   rootHtml = rootHtml.replace(/<!--PRERENDER_FAQ_START-->[\s\S]*?<!--PRERENDER_FAQ_END-->/g, '');
+   if (homepageFaqs.length && rootHtml.includes('<!--PRERENDER_END-->')) {
+    const escH = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    // FAQPage is expressed as microdata on the visible static answers (one
+    // copy of the text keeps dist/index.html inside its byte budget). React's
+    // FAQ component publishes the FAQPage JSON-LD after mount, and this block
+    // is gone by then, so only one FAQPage exists in either state.
+    const faqHtml = `<section id="static-home-faq" data-prerender="1" itemscope itemtype="https://schema.org/FAQPage"><h2>Frequently Asked Questions</h2>` +
+     homepageFaqs.map((f) => `<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">${escH(f.question)}</h3><p itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><span itemprop="text">${escH(f.answer)}</span></p></div>`).join('') + `</section>`;
+    rootHtml = rootHtml.replace('<!--PRERENDER_END-->', `<!--PRERENDER_FAQ_START-->${faqHtml}<!--PRERENDER_FAQ_END--><!--PRERENDER_END-->`);
+   }
+   // Byte budget: drop authoring comments (keeping PRERENDER_* markers) and
+   // leading indentation from the served homepage. No rendered change.
+   rootHtml = rootHtml.replace(/<!--(?!PRERENDER_)[\s\S]*?-->/g, '').replace(/^[ \t]+/gm, '').replace(/\n{2,}/g, '\n');
    fs.writeFileSync(templatePath, rootHtml, 'utf8');
    const extKb = (externalScript.length / 1024).toFixed(1);
    console.log(`[prerender] externalised route manifest to /prerender-manifest.js (${Object.keys(META_MANIFEST).length} entries, ${extKb} KB, deferred)`);

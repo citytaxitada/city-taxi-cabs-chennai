@@ -26,7 +26,8 @@ const hero        = read("src/components/home/HeroValueStrip.tsx");
 const trust       = read("src/components/home/ProductTrustBar.tsx");
 const promise     = read("src/components/home/ServicePromiseBlock.tsx");
 const flow        = read("src/components/home/BookingFlowStrip.tsx");
-const faq         = read("src/components/FAQ.tsx");
+// Homepage FAQ content lives in src/data/homepageFaqFacts.ts; FAQ.tsx renders it.
+const faq         = read("src/components/FAQ.tsx") + read("src/data/homepageFaqFacts.ts");
 const heroCmp     = read("src/components/Hero.tsx");
 const index       = read("src/pages/Index.tsx");
 const rating      = read("src/config/ratingConfig.ts");

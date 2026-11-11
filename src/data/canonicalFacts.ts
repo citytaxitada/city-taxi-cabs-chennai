@@ -141,6 +141,11 @@ const CITY_TIRUPATI_CONFIRMED_AT = "2026-09-24";
 const CITY_TIRUPATI_EVIDENCE =
   "Business owner confirmation, 24 Sep 2026 (final SUV matrix): Chennai → Tirupati 160 km SUV (Ertiga/Carens) ₹5,800; Chennai → Tirumala 180 km SUV (Ertiga/Carens) ₹6,300. The earlier ₹6,700 SUV fare is cancelled.";
 
+/** Owner confirmation for the city-origin Chennai → Tirupati sedan one-way fare. */
+const CITY_TIRUPATI_SEDAN_CONFIRMED_AT = "2026-11-10";
+const CITY_TIRUPATI_SEDAN_EVIDENCE =
+  "Business owner confirmation, 10 Nov 2026: Chennai city → Tirupati one-way Sedan ₹3,500 is final everywhere. Toll, AP permit and driver bata follow the city-origin quotation; the Chennai Airport → Tirupati transfer remains a separate all-inclusive product.";
+
 /** Owner confirmation for the Gummidipoondi service-area route cluster. */
 const GUMMIDIPOONDI_CONFIRMED_AT = "2026-09-25";
 const GUMMIDIPOONDI_EVIDENCE =
@@ -266,11 +271,12 @@ export const PUBLISHED_PINS: Record<
   },
   // Owner-confirmed 2026-09-24 (final SUV matrix). CITY-ORIGIN Chennai →
   // Tirupati (160 km), a SEPARATE product from Chennai Airport → Tirupati.
-  // Only the SUV (Ertiga/Carens) category is owner-pinned; the other vehicle
+  // Sedan (2026-11-10) and SUV (Ertiga/Carens) are owner-pinned; other vehicle
   // classes remain engine estimates. Not all-inclusive: toll, AP permit and
   // bata apply.
   CHENNAI_TIRUPATI: {
     suv: { fare: 5800, verifiedAt: CITY_TIRUPATI_CONFIRMED_AT, evidence: CITY_TIRUPATI_EVIDENCE },
+    sedan: { fare: 3500, verifiedAt: CITY_TIRUPATI_SEDAN_CONFIRMED_AT, evidence: CITY_TIRUPATI_SEDAN_EVIDENCE },
   },
   // Owner-confirmed 2026-09-24 (final SUV matrix). CITY-ORIGIN Chennai →
   // Tirumala (180 km), SEPARATE from Chennai Airport → Tirumala.

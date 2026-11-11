@@ -23,6 +23,7 @@
  */
 
 import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -30,14 +31,16 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const SITE = 'https://cabschennai.in';
-const today = new Date().toISOString().split('T')[0];
-
+// lastmod policy: only a verifiable, source-specific content date is emitted —
+// the last git commit that touched the source data file. Filesystem mtimes
+// (checkout/build time) and the build date are never used. When no
+// verifiable date exists, <lastmod> is omitted for that URL.
 const mtime = (rel) => {
   try {
-    const d = fs.statSync(path.join(ROOT, rel)).mtime;
-    return d.toISOString().split('T')[0];
+    const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', rel], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : null;
   } catch {
-    return today;
+    return null;
   }
 };
 
@@ -53,7 +56,7 @@ const xmlUrl = ({ loc, lastmod, changefreq, priority }) =>
   [
     '  <url>',
     `    <loc>${loc}</loc>`,
-    `    <lastmod>${lastmod}</lastmod>`,
+    ...(lastmod ? [`    <lastmod>${lastmod}</lastmod>`] : []),
     `    <changefreq>${changefreq}</changefreq>`,
     `    <priority>${priority}</priority>`,
     '  </url>',
@@ -72,7 +75,8 @@ const wrap = (comment, urls) =>
   ].join('\n');
 
 // ---------- PAGES ----------
-const pagesLastmod = today;
+// Static pages have no single page-specific source date → omit lastmod.
+const pagesLastmod = null;
 const pages = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
   // Tier-1 money services
@@ -347,11 +351,13 @@ fs.writeFileSync(
 // Priority sitemap listed FIRST so Google fetches it before the long tail.
 // ONLY priority + long-tail are referenced — per-type sitemaps are no
 // longer indexed (they duplicated every URL → Soft 404).
+const maxLastmod = (entries) => entries.map((e) => e.lastmod).filter(Boolean).sort().pop() || null;
+const childLastmod = { 'sitemap-priority.xml': maxLastmod(priorityEntries), 'sitemap-long-tail.xml': maxLastmod(longTailEntries) };
 const indexXml = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
   ...['sitemap-priority.xml', 'sitemap-long-tail.xml']
-    .map((f) => `  <sitemap>\n    <loc>${SITE}/${f}</loc>\n    <lastmod>${today}</lastmod>\n  </sitemap>`),
+    .map((f) => `  <sitemap>\n    <loc>${SITE}/${f}</loc>${childLastmod[f] ? `\n    <lastmod>${childLastmod[f]}</lastmod>` : ''}\n  </sitemap>`),
   '</sitemapindex>',
   '',
 ].join('\n');
