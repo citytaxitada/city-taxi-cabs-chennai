@@ -34,7 +34,7 @@ const rating      = read("src/config/ratingConfig.ts");
 const biz         = read("src/data/businessFacts.ts");
 
 // 1. Hero pills order
-const pillOrder = ["Fixed Fare", "Verified Drivers", "WhatsApp Confirmation", "Flight Monitoring", "24×7 Dispatch", "Instant Booking"];
+const pillOrder = ["Fixed Fare", "WhatsApp Confirmation", "Flight Monitoring", "Advance Booking", "Instant Booking"];
 const idxs = pillOrder.map((p) => hero.indexOf(`"${p}"`));
 check("hero.pills.order", idxs.every((n, i) => n > 0 && (i === 0 || n > idxs[i - 1])), "priority-ordered pills required");
 
@@ -66,7 +66,7 @@ check("rating.no.stale.claim", stale.length === 0, stale.length ? `stale review 
 check("entity.import.businessFacts", promise.includes('from "@/data/businessFacts"'), "must source from businessFacts");
 
 // 4. Booking flow — 6 steps incl. Trip Support
-["Booking", "Confirmation", "Driver Assigned", "Driver Details Shared", "Trip Support", "Invoice Delivered"]
+["Booking", "Confirmation", "Driver Assigned", "Driver Details Shared", "Trip Support", "GST Invoice"]
   .forEach((s) => check(`flow.step.${s}`, flow.includes(`"${s}"`), `booking flow step "${s}" required`));
 
 // 5. Grouped pre-booking FAQs
