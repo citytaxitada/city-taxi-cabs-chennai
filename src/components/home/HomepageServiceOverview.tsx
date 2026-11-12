@@ -20,6 +20,7 @@ const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 const CORRIDORS: Array<{ id: string; label: string; to: string }> = [
   { id: "CHENNAI_AIRPORT_SRI_CITY", label: "Chennai Airport (MAA) → Sri City", to: "/chennai-airport-to-sri-city" },
   { id: "CHENNAI_PONDICHERRY", label: "Chennai → Pondicherry", to: "/chennai-to-pondicherry-taxi" },
+  { id: "CHENNAI_TIRUPATI", label: "Chennai → Tirupati (one-way)", to: "/chennai-to-tirupati-taxi" },
   { id: "CHENNAI_BANGALORE", label: "Chennai → Bengaluru", to: "/chennai-to-bangalore-taxi" },
   { id: "GUMMIDIPOONDI_CHENNAI", label: "Chennai ↔ Gummidipoondi", to: "/chennai-to-gummidipoondi-taxi" },
 ];
@@ -27,7 +28,8 @@ const CORRIDORS: Array<{ id: string; label: string; to: string }> = [
 const corridorRows = CORRIDORS.flatMap((c) => {
   const sedan = PUBLISHED_PINS[c.id]?.sedan?.fare;
   if (!sedan) return [];
-  return [{ ...c, sedan, km: PUBLISHED_DISTANCES[c.id], allInclusive: ALL_INCLUSIVE_ROUTES.has(c.id) }];
+  const suv = PUBLISHED_PINS[c.id]?.suv?.fare;
+  return [{ ...c, sedan, suv, km: PUBLISHED_DISTANCES[c.id], allInclusive: ALL_INCLUSIVE_ROUTES.has(c.id) }];
 });
 
 const sriCityOffice = businessFacts.branches.find((b) => b.role === "branch");
@@ -135,13 +137,14 @@ const HomepageServiceOverview = () => (
         </article>
 
         <article>
-          <p className="text-lg font-semibold mb-2">Fixed-fare corridors (sedan)</p>
+          <p className="text-lg font-semibold mb-2">Fixed-fare corridors (Sedan and SUV)</p>
           <table className="w-full text-sm">
-            <caption className="sr-only">Published fixed sedan fares and distances</caption>
+            <caption className="sr-only">Published fixed one-way Sedan and SUV fares and distances from Chennai</caption>
             <thead>
               <tr className="text-left border-b">
                 <th scope="col" className="py-1 font-medium">Route</th>
-                <th scope="col" className="py-1 font-medium">Sedan fare</th>
+                <th scope="col" className="py-1 font-medium">Sedan</th>
+                <th scope="col" className="py-1 font-medium">SUV</th>
                 <th scope="col" className="py-1 font-medium">Distance</th>
               </tr>
             </thead>
@@ -151,12 +154,17 @@ const HomepageServiceOverview = () => (
                   <th scope="row" className="py-1 font-normal">
                     <Link to={r.to} className="text-primary hover:underline">{r.label}</Link>
                   </th>
-                  <td className="py-1 text-muted-foreground whitespace-nowrap">{inr(r.sedan)}{r.allInclusive ? " (all-inclusive)" : ""}</td>
-                  <td className="py-1 text-muted-foreground whitespace-nowrap">{r.km ? `${r.km} km` : "—"}</td>
+                  <td className="py-1 pl-2 text-muted-foreground whitespace-nowrap">{inr(r.sedan)}</td>
+                  <td className="py-1 pl-2 text-muted-foreground whitespace-nowrap">{r.suv ? inr(r.suv) : "—"}</td>
+                  <td className="py-1 pl-2 text-muted-foreground whitespace-nowrap">{r.km ? `${r.km} km` : "—"}</td>
                 </tr>
               ))}
             </tbody>
           </table>
+          <p className="text-xs text-muted-foreground mt-2">
+            All-inclusive routes: {corridorRows.filter((r) => r.allInclusive).map((r) => r.label).join(", ") || "none"}.
+            Inclusions on other routes are confirmed in your quotation.
+          </p>
         </article>
 
         <article>
