@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { Resend } from "https://esm.sh/resend@4.0.0";
 import { getFrom } from "../_shared/email-sender.ts";
+import { checkFareFloor, isFareConsistent } from "../_shared/fareFloor.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -240,7 +241,25 @@ serve(async (req) => {
     
     // Calculate total fare - use total_fare or fallback to base_fare
     const displayFare = bookingData.total_fare > 0 ? bookingData.total_fare : bookingData.base_fare;
-    const formattedFare = formatCurrency(displayFare);
+    // Server-side fare check: the public form supplies the fare, so a fare that
+    // is inconsistent or below our published tariff is never shown as a price.
+    let fareVerified = true;
+    if (!isAdminCall) {
+      const b = booking as any;
+      if (!isFareConsistent(b)) fareVerified = false;
+      else {
+        const res = await checkFareFloor({
+          service_type: b.service_type,
+          vehicle_type: b.vehicles?.vehicle_type || b.vehicles?.name || '',
+          pickup_locations: b.pickup_locations,
+          dropoff_locations: b.dropoff_locations,
+          total_fare: displayFare,
+        });
+        fareVerified = res.ok;
+      }
+      if (!fareVerified) console.warn("Fare not verified for booking:", bookingData.booking_reference);
+    }
+    const formattedFare = fareVerified ? formatCurrency(displayFare) : "To be confirmed by City Cabs";
 
     // Service type display name
     const serviceTypeNames: Record<string, string> = {
