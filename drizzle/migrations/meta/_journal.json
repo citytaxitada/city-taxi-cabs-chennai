@@ -43,6 +43,20 @@
       "when": 1794332176177,
       "tag": "0005_notification_token_reject_cancelled",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1794540899390,
+      "tag": "0006_migration",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1794540909276,
+      "tag": "0007_migration",
+      "breakpoints": true
     }
   ]
 }
