@@ -263,6 +263,24 @@ const SriCityHubPage = () => {
                   </Link>
                 ))}
                 <Link
+                  to="/chennai-to-sricity-taxi"
+                  className="flex items-center justify-between gap-2 p-3 rounded-md border bg-card hover:border-primary hover:text-primary transition-colors text-sm"
+                >
+                  <span className="flex items-center gap-2">
+                    <MapPin className="w-4 h-4" /> Chennai to Sri City Taxi
+                  </span>
+                  <ChevronRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  to="/sricity-to-chennai-taxi"
+                  className="flex items-center justify-between gap-2 p-3 rounded-md border bg-card hover:border-primary hover:text-primary transition-colors text-sm"
+                >
+                  <span className="flex items-center gap-2">
+                    <MapPin className="w-4 h-4" /> Sri City to Chennai Taxi
+                  </span>
+                  <ChevronRight className="w-4 h-4" />
+                </Link>
+                <Link
                   to="/sullurupeta"
                   className="flex items-center justify-between gap-2 p-3 rounded-md border bg-card hover:border-primary hover:text-primary transition-colors text-sm"
                 >

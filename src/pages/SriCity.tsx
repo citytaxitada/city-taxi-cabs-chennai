@@ -905,6 +905,22 @@ const SriCity = () => {
             </div>
           </section>
 
+          <section className="container px-4 py-6" aria-labelledby="sri-city-services-nav">
+            <h2 id="sri-city-services-nav" className="text-xl md:text-2xl font-bold mb-3">Sri City Transport Services</h2>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 text-sm">
+              <li><Link to="/sri-city-corporate-cab" className="flex items-center min-h-12 px-3 rounded-md border bg-card hover:text-primary">Corporate Cab</Link></li>
+              <li><Link to="/sri-city-employee-transport" className="flex items-center min-h-12 px-3 rounded-md border bg-card hover:text-primary">Employee Transport</Link></li>
+              <li><Link to="/chennai-airport-to-sri-city" className="flex items-center min-h-12 px-3 rounded-md border bg-card hover:text-primary">Chennai Airport to Sri City</Link></li>
+              <li><Link to="/sri-city-airport-transfer" className="flex items-center min-h-12 px-3 rounded-md border bg-card hover:text-primary">Sri City Airport Transfer</Link></li>
+              <li><Link to="/sri-city-vendor-transport" className="flex items-center min-h-12 px-3 rounded-md border bg-card hover:text-primary">Vendor Transport</Link></li>
+              <li><Link to="/sri-city-factory-visit-taxi" className="flex items-center min-h-12 px-3 rounded-md border bg-card hover:text-primary">Factory Visit Taxi</Link></li>
+              <li><Link to="/sri-city-executive-cab" className="flex items-center min-h-12 px-3 rounded-md border bg-card hover:text-primary">Executive Cab</Link></li>
+              <li><Link to="/chennai-to-sricity-taxi" className="flex items-center min-h-12 px-3 rounded-md border bg-card hover:text-primary">Chennai to Sri City Taxi</Link></li>
+              <li><Link to="/sricity-to-chennai-taxi" className="flex items-center min-h-12 px-3 rounded-md border bg-card hover:text-primary">Sri City to Chennai Taxi</Link></li>
+              <li><Link to="/blog/chennai-to-sri-city-cab-guide-krea-university" className="flex items-center min-h-12 px-3 rounded-md border bg-card hover:text-primary">Krea University Travel Guide</Link></li>
+            </ul>
+          </section>
+
           <CorridorLinkMesh place="Sri City" anchorId="sri-city-corridor-network" />
           <QueryIntentBlock cluster={sriCityIntent} anchorId="sri-city-distance-fare" />
         </main>

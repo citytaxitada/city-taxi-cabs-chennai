@@ -330,6 +330,20 @@ const SriCityCorporateCab = () => {
               <Link to="/airport-transfers" className="text-primary underline">Airport Transfers</Link>
               <span className="text-muted-foreground">·</span>
               <Link to="/corporate-cab-chennai" className="text-primary underline">Corporate Cab Chennai</Link>
+              <span className="text-muted-foreground">·</span>
+              <Link to="/sricity-to-chennai-taxi" className="text-primary underline">Sri City to Chennai Taxi</Link>
+              <span className="text-muted-foreground">·</span>
+              <Link to="/sri-city-employee-transport" className="text-primary underline">Employee Transport</Link>
+              <span className="text-muted-foreground">·</span>
+              <Link to="/chennai-airport-to-sri-city" className="text-primary underline">Chennai Airport to Sri City</Link>
+              <span className="text-muted-foreground">·</span>
+              <Link to="/sri-city-airport-transfer" className="text-primary underline">Sri City Airport Transfer</Link>
+              <span className="text-muted-foreground">·</span>
+              <Link to="/sri-city-vendor-transport" className="text-primary underline">Vendor Transport</Link>
+              <span className="text-muted-foreground">·</span>
+              <Link to="/sri-city-factory-visit-taxi" className="text-primary underline">Factory Visit Taxi</Link>
+              <span className="text-muted-foreground">·</span>
+              <Link to="/sri-city-executive-cab" className="text-primary underline">Executive Cab</Link>
             </div>
           </section>
         </main>
