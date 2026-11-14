@@ -138,12 +138,12 @@ const Services = () => {
     <section id="services" className="relative z-0 bg-background py-16 md:py-24 scroll-mt-[calc(var(--header-h,80px)+16px)]">
       <div className="container px-4 max-w-7xl mx-auto">
         {/* SEO Header Section */}
-        <header className="text-center mb-16">
+        <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
             Professional Cab Services in Chennai
           </h2>
           <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">{SERVICES_SECTION_INTRO}</p>
-        </header>
+        </div>
 
         {/* Services Grid */}
         <div className="space-y-12" ref={servicesRef}>

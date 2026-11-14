@@ -115,9 +115,9 @@ const Header = () => {
   ];
 
   return (
-    <header 
+    <header id="site-header"
       ref={headerRef} 
-      className={`sticky top-0 z-50 w-full border-b transition-all duration-200 ${
+      className={`site-header sticky top-0 z-50 w-full border-b transition-all duration-200 ${
         isScrolled 
           ? 'bg-background shadow-sm' 
           : 'bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60'

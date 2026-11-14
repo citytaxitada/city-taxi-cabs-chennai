@@ -143,7 +143,7 @@ const PopularRoutes = () => {
                         <BadgeIcon className="h-3 w-3" aria-hidden="true" />
                         {route.badge}
                       </Badge>
-                      <span className="inline-flex items-center rounded-full border border-secondary/40 bg-secondary/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-secondary-foreground">
+                      <span className="inline-flex items-center rounded-full border border-secondary/40 bg-secondary/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-secondary">
                         {route.contextLabel}
                       </span>
                     </div>
