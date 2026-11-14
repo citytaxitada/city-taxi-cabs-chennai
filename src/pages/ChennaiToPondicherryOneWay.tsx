@@ -19,7 +19,6 @@ import { Car, Phone, MessageCircle, MapPin, Clock, IndianRupee, CheckCircle, Rou
 import { buildBrand, buildTripSchema, SITE_IMAGE } from "@/data/pondySchemaHelpers";
 import { buildGbpLocalBusiness } from "@/lib/gbpLocalBusiness";
 import { serializeGraph } from "@/lib/schemaSerializer";
-import PondyHubNav from "@/components/routes/PondyHubNav";
 import { pondicherryForwardCopy } from "@/data/commercialCopy";
 
 const Footer = lazy(() => import("@/components/Footer"));
@@ -288,7 +287,6 @@ const ChennaiToPondicherryOneWay = () => {
               </div>
             </div>
           </section>
-          <PondyHubNav />
         </main>
 
         <Suspense fallback={null}><Footer /></Suspense>
